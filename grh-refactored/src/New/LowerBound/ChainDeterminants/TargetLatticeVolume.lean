@@ -25,8 +25,12 @@ variable {P : Parameters} {D : Data P}
 /-- For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms
 `D.TargetForm`. -/
 lemma injective_lift_targetLattice (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) :
-    Function.Injective (D.targetLattice.lift ϑ) :=
-  (D.lowerChainAtLevel_injective ϑ).comp D.TargetForm.injective_subtype
+    Function.Injective (D.targetLattice.lift ϑ) := by
+  obtain ⟨d, h_triangle, -⟩ := D.exists_isTriangle false
+  exact h_triangle.injective_of_inner_eq_mul_weightedChain_of_isometry
+    (t := ϑ) (i := 0) (n := D.m) (by simp) D.TargetForm.subtypeₗᵢ (D.targetLattice.lift ϑ)
+    (by simp [relIndex_ne_zero_of_isLevel, -Fintype.card_pi])
+    (fun y ↦ D.inner_lowerChainAtLevel ϑ y.val y.val)
 
 end New.Data
 

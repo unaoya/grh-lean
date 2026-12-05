@@ -470,6 +470,7 @@ lemma mellin_gaussianTheta_char (hχ_ne : χ ≠ 1) (hχ_parity : χ (-1) = (-1)
 lemma exists_norm_LFunction_le_of_dist_one {r : ℝ} (hr : 0 < r) (hr_half : r < 1 / 2) :
     ∃ C > (0 : ℝ), ∀ {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} {s : ℂ},
       χ ≠ 1 → dist s 1 ≤ r → ‖χ.LFunction s‖ ≤ C * (q : ℝ) ^ (2 * r) := by
+  -- Both parities have a common positive lower bound for the gamma factor on the disc.
   have h_re {s : ℂ} (hs : dist s 1 ≤ r) : |s.re - 1| ≤ r := by
     rw [dist_eq_norm] at hs
     simpa using (abs_re_le_norm (s - 1)).trans hs
@@ -478,6 +479,7 @@ lemma exists_norm_LFunction_le_of_dist_one {r : ℝ} (hr : 0 < r) (hr_half : r <
       fun s hs ↦ by linarith [(abs_le.1 (h_re (Metric.mem_closedBall.1 hs))).1]
   let c₀ := min (c 0) (c 1)
   have hc₀ : 0 < c₀ := lt_min (hc_pos 0) (hc_pos 1)
+  -- Use one integrable majorant on the whole positive real axis.
   let G (t : ℝ) : ℝ := 3 * rexp 1 * (rexp (-t) * t ^ (r - 1))
   have hG : IntegrableOn G (Ioi 0) := (GammaIntegral_convergent hr).const_mul _
   have hG_nonneg : 0 ≤ ∫ t in Ioi 0, G t :=
@@ -542,15 +544,14 @@ lemma exists_norm_LFunction_le_of_dist_one {r : ℝ} (hr : 0 < r) (hr_half : r <
       calc
         _ ≤ t ^ (s.re - 1) * (3 * rexp (-t) / t) := by grw [h_triv]
         _ = 3 * rexp (-t) * t ^ (s.re - 2) := by
-          have h_exp : t ^ (s.re - 2) = t ^ (s.re - 1) / t := by
-            rw [show s.re - 2 = (s.re - 1) - 1 by ring, rpow_sub_one ht.ne']
-          rw [h_exp]
+          conv_rhs => rw [show s.re - 2 = (s.re - 1) - 1 by ring, rpow_sub_one ht.ne']
           ring
         _ ≤ G t * (q : ℝ) ^ (2 * r) := by
           dsimp only [G]
           grw [h_pow, ← h_const, ← h_qpow]
           ring_nf
           rfl
+  -- Integrate the majorant and divide by the lower bound for the gamma factor.
   have h_mellin : ‖gaussianMellin j s * χ.LFunction s‖ ≤
       (∫ t in Ioi 0, G t) * (q : ℝ) ^ (2 * r) := by
     rw [← mellin_gaussianTheta_char hχ hpar (by linarith), mellin, ← integral_mul_const]

@@ -18,6 +18,9 @@ open NumberField Set Nat WeilData Parameters
 
 variable {P : Parameters} (D : Data P)
 
+/-- The twists of modulus prime to `M * N` whose first `m` powers are twists. -/
+abbrev MFoldTwist := ClassField.MFoldTwist D.E (D.M * D.N) D.m
+
 /-! ### The characters of the lifts -/
 
 /-- The character μ_j⁰ = μ♭(υ^{−Δ}χ)^j of U(1)(𝔸). Here μ♭ = `D.chiZero` has weight −κ₀ and trivial

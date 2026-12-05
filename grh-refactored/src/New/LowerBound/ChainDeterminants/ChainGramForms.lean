@@ -24,8 +24,8 @@ The node `(i, n)` of a triangle is the space of the interval `[i + 1, i + n]`: i
 the blocks `i + 1, …, i + n`. The nodes `(i, 0)` are the empty intervals; they carry the space at
 `(0, 0)` negated `i` times. The lift `triangleLift` goes along a right pair and adds the last block.
 The descent `triangleTransposedLift` is a transposed lift along a left pair and removes the first
-block; it stands for the adjoint of the map that adds this block. The ascent `triangleReversedLift`
-is a transposed lift along the reversed pair and adds the first block. The flag `z = false` selects
+block; it stands for the adjoint of the map that adds this block. The transposed lift along the
+reversed pair adds the first block. The flag `z = false` selects
 the chain Y₀, …, Y_m, and `z = true` the second chain, which is untwisted, has blocks of length
 `t - 1` and starts from Y₀ plus a line.
 
@@ -140,6 +140,14 @@ noncomputable section
 namespace DiscreteSeries
 
 open Fintype
+
+/-- `card I + 1 + t ≤ 2 * halfGap` when the base rank is at most one block and
+the block with its extra line fits in the half-gap. -/
+lemma card_add_block_le_two_mul_halfGap {I : Type} [Fintype I] {r t halfGap : ℕ}
+    (number : I ≃ Fin r) (h_rank : r ≤ t) (h_gap : t + 1 ≤ halfGap) :
+    card I + 1 + t ≤ 2 * halfGap := by
+  rw [Fintype.card_congr number, Fintype.card_fin]
+  omega
 
 /-- If the rank of the base and one added block fit in the weight gap, the rank in column `j`
 fits in `j` times the gap. The additional `1` allows for the line in the second triangle.
@@ -293,6 +301,30 @@ lemma isTriangle_and_hasSquareModuli_of_inner
   obtain ⟨κ, hκ, h_pairing⟩ := h_adjoint h i n hi
   exact ⟨κ, hκ, fun t x ↦ ⟨adj t i n x, h_adj i n hi t x, h_pairing t x⟩⟩
 
+/-- `Function.Injective lift` if its squared norms agree, up to a nonzero scalar,
+with those of the weighted chain on an isometrically included space. -/
+lemma IsTriangle.injective_of_inner_eq_mul_weightedChain_of_isometry
+    {I V W Z : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W]
+    [NormedAddCommGroup Z] [InnerProductSpace ℂ Z]
+    {F : ℕ → ℕ → Type} [∀ i n : ℕ, NormedAddCommGroup (F i n)]
+    [∀ i n : ℕ, InnerProductSpace ℂ (F i n)]
+    {m : ℕ} {w : I → ℕ → ℕ} [∀ (t : I) (n : ℕ), NeZero (w t n)]
+    {a : I → ∀ i n : ℕ, F i n →ₗ[ℂ] F i (n + 1)}
+    {d : I → ∀ i n : ℕ, F i (n + 1) →ₗ[ℂ] F (i + 1) n} {j : ∀ i, W →ₗᵢ[ℂ] F i 0}
+    (h_tri : IsTriangle m w a d j) {t : I} {i n : ℕ} (hi : i + n ≤ m)
+    (incl : V →ₗᵢ[ℂ] W) (lift : V →ₗ[ℂ] Z) {c : ℂ} (hc : c ≠ 0)
+    (h_gram : ∀ y, inner ℂ (lift y) (lift y) = c *
+      inner ℂ (weightedChain w a t i n (j i (incl y))) (weightedChain w a t i n (j i (incl y)))) :
+    Function.Injective lift := by
+  refine (injective_iff_map_eq_zero lift).2 fun y hy ↦ ?_
+  apply incl.injective
+  rw [map_zero]
+  refine h_tri.eq_zero_of_weightedChain_eq_zero (t := t) n i hi (incl y) ?_
+  have h := h_gram y
+  rw [hy, inner_zero_left] at h
+  exact (inner_self_eq_zero (𝕜 := ℂ)).1 ((mul_eq_zero.1 h.symm).resolve_left hc)
+
 /-- A realization of a weighted chain whose Gram form is a nonzero multiple
 of the chain Gram form is injective.
 Formerly `New.Data.lowerChainAtLevel_injective` supplied the standard realization. -/
@@ -308,12 +340,9 @@ lemma IsTriangle.injective_of_inner_eq_mul_weightedChain
     (lift : V →ₗ[ℂ] Z) {c : ℂ} (hc : c ≠ 0)
     (h_gram : ∀ y, inner ℂ (lift y) (lift y) = c *
       inner ℂ (weightedChain w a t i n (j i y)) (weightedChain w a t i n (j i y))) :
-    Function.Injective lift := by
-  refine (injective_iff_map_eq_zero lift).2 fun y hy ↦
-    h_tri.eq_zero_of_weightedChain_eq_zero (t := t) n i hi y ?_
-  have h := h_gram y
-  rw [hy, inner_zero_left] at h
-  exact (inner_self_eq_zero (𝕜 := ℂ)).1 ((mul_eq_zero.1 h.symm).resolve_left hc)
+    Function.Injective lift :=
+  h_tri.injective_of_inner_eq_mul_weightedChain_of_isometry hi
+    (LinearIsometry.id : V →ₗᵢ[ℂ] V) lift hc h_gram
 
 /-- Transfer the pairing around a commuting square to the opposite diagonal.
 The descent and ascent are paired after translation on the lower row, which
@@ -1038,19 +1067,10 @@ theorem exists_triangleLift_triangleTransposedLift_comm {P : Parameters} (D : Da
   -- Expand both finite data in point data, for which the square law holds, and apply
   -- `SquareLaw.sum_eq_nextDatum`.
   let dist : D.LiftIndex := ⟨n + 1, n.succ_pos, by omega⟩
-  let ν : ClassField.CriticalPair D.E {w | D.IsChosen w} D.t (4 * D.b) :=
-    ThetaLift.liftCharacterQuotientPair D.chiM D.chiMLocal D.chiM_hasWeight
-      (fun _ hw ↦ FinPlace.residueCharOnDivisors_eq_one_of_not_divides hw)
-      D.t D.gap dist.val D.nat_le_of_hasLogBound
-      ((D.nat_le_of_hasLogBound : D.t ≤ D.gap).trans (Nat.le_mul_of_pos_left _ dist.prop.1))
-      (by
-        grw [(Set.mem_Icc.1 dist.prop).2]
-        exact D.le_of_hasLogBound)
-  have h_gap : card D.RowIndex + 1 + D.t ≤ 2 * D.halfGap := by
-    rw [D.card_rowIndex]
-    have := D.r_add_six_le_t
-    have := D.k_add_t_add_one_le_halfGap
-    omega
+  let ν := D.quotientPair dist
+  have h_gap := card_add_block_le_two_mul_halfGap D.basisNumber
+    (Nat.le_of_add_right_le D.r_add_six_le_t)
+    (by have := D.k_add_t_add_one_le_halfGap; omega : D.t + 1 ≤ D.halfGap)
   have h_bounds :=
     gridSquare_middle_bounds (k := D.k) D.basisNumber z i n D.r_add_six_le_t h_gap
   have h_upperIndex : n + 1 + i = n + i + 1 := by omega
@@ -1307,13 +1327,19 @@ lemma lowerChainUpTo_eq_weightedChain {P : Parameters} (D : Data P) (ϑ : (Class
 
 /-! ## Standard data -/
 
+/-- The cardinality of the Weyl index for the branching columns of the terminal row. -/
+noncomputable abbrev targetWeylDimension {P : Parameters} (D : Data P) : ℕ :=
+  Fintype.card (WeylIndex (D.Y D.m)
+    (branchingColumnCountsAt
+      (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+      (keptColumnsAt D.k D.t D.halfGap)))
+
 /-- Let m = `D.m` be the number of lifts of the data `D`, let ϑ be an m-fold twist, and let x, y be
 forms on Y₀ = `spaceY 0` fixed by J_M, the principal level at the prime divisors of `D.piM`
 (`PrincipalForm`). Their images ι_ϑ x and ι_ϑ y (`lowerChainAtLevel`) are algebraic forms on the
 definite space Y_m, and their inner product, a sum over the classes of the level, is
 [K₀ : J]·d·⟨u x, u y⟩. Here J is the terminal block parabolic level, [K₀ : J] = `stdLevelIndex J`,
-and d is the dimension of the weight on Y_m with column counts `columnsY`, the cardinality of
-`WeylIndex`. The chain u consists of m lifts Y₀ → Y_m, each multiplied by its weight
+and d is `D.targetWeylDimension`, the dimension of the weight on Y_m. The chain u consists of m lifts Y₀ → Y_m, each multiplied by its weight
 `triangleGLCard`. -/
 lemma inner_lowerChainAtLevel {P : Parameters} (D : Data P) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m))
     (x y : D.PrincipalForm (D.spaceY 0)) :
@@ -1322,15 +1348,14 @@ lemma inner_lowerChainAtLevel {P : Parameters} (D : Data P) (ϑ : (ClassField.MF
     inner ℂ (D.lowerChainAtLevel ϑ x) (D.lowerChainAtLevel ϑ y) =
       stdLevelIndex (blockParabolicLevel (D.levelPlaces ϑ).placeAt
         (blockNumber (R := D.RowIndex) (T := Fin D.t) D.m)) *
-        Fintype.card (WeylIndex (D.Y D.m) (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap))) *
+        D.targetWeylDimension *
         inner ℂ (u x.val) (u y.val) := by
   intro u
+  have h_weighted : compUpTo (liftY (D := D) ϑ.toTameChar) D.m = u :=
+    ThetaLift.compUpTo_eq_weightedChain_of_levelIndex
+      (D.levelPlaces ϑ) D.Y (D.triangleLift false ϑ) 0 D.m
   refine LevelForm.inner_eq_mul_inner_of_toAlgForm_eq (D.spaceY D.m) D.isHCParam_paramY
-    (f := u x.val) (g := u y.val) ?_ ?_
-  · rw [← D.lowerChainUpTo_eq_weightedChain ϑ D.m x]
-    rfl
-  · rw [← D.lowerChainUpTo_eq_weightedChain ϑ D.m y]
-    rfl
+    (f := u x.val) (g := u y.val) ?_ ?_ <;> rw [← h_weighted] <;> rfl
 
 section
 
@@ -1367,14 +1392,7 @@ theorem exists_triangleTransposedLift_adjoint_comm {P : Parameters} (D : Data P)
   have h_rev₁ := D.reversedTrianglePair_spec false h_lt
   set Φ₁' := D.reversedTrianglePair false i (n + 1)
   let dist : D.LiftIndex := ⟨n + 1, n.succ_pos, by omega⟩
-  let ν : ClassField.CriticalPair D.E {w | D.IsChosen w} D.t (4 * D.b) :=
-    ThetaLift.liftCharacterQuotientPair D.chiM D.chiMLocal D.chiM_hasWeight
-      (fun _ hw ↦ FinPlace.residueCharOnDivisors_eq_one_of_not_divides hw)
-      D.t D.gap dist.val D.nat_le_of_hasLogBound
-      ((D.nat_le_of_hasLogBound : D.t ≤ D.gap).trans (Nat.le_mul_of_pos_left _ dist.prop.1))
-      (by
-        grw [(Set.mem_Icc.1 dist.prop).2]
-        exact D.le_of_hasLogBound)
+  let ν := D.quotientPair dist
   let χ (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) : MulChar (triangleModulus false ϑ).ResidueRing ℂ :=
     ((triangleModulus false ϑ).charOfTamePart (ν.tamePart * ϑ.tamePart ^ (n + 1)))⁻¹
   have h_tame (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) : IsTameFor (triangleModulus false ϑ)
@@ -1385,11 +1403,9 @@ theorem exists_triangleTransposedLift_adjoint_comm {P : Parameters} (D : Data P)
   have h_primitive (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :
       IsPrimitiveMulChar (χ ϑ) :=
     (D.levelPlaces ϑ.toTameChar).isPrimitiveMulChar_of_isTameFor (h_tame ϑ)
-  have h_gap : card D.RowIndex + 1 + D.t ≤ 2 * D.halfGap := by
-    rw [D.card_rowIndex]
-    have := D.r_add_six_le_t
-    have := D.k_add_t_add_one_le_halfGap
-    omega
+  have h_gap := card_add_block_le_two_mul_halfGap D.basisNumber
+    (Nat.le_of_add_right_le D.r_add_six_le_t)
+    (by have := D.k_add_t_add_one_le_halfGap; omega : D.t + 1 ≤ D.halfGap)
   obtain ⟨h_ranks, h_signs, h_lower, h_higher⟩ :=
     gridSquare_outer_bounds (k := D.k) D.basisNumber false i n D.r_add_six_le_t h_gap
   have h_upperIndex : n + 1 + i = n + i + 1 := by omega

@@ -41,8 +41,7 @@ variable (g₀ : GInf D.E (D.signsY 0))
 
 /-- Apply the Poincaré map at the real point `g₀` with the coefficient `t₀` to a ramified source
 form divided by `scale`. Then project its translate by `s` onto the good forms and multiply by
-the order of the chosen residue group. The former name `projectedPoincare` used the point and
-coefficient supplied by the Bessel system. -/
+the order of the chosen residue group. -/
 def projectedPoincareAt (s : D.chosenGL) : D.RamifiedSourceForm →ₗ[ℂ] D.TargetForm := by
   classical
   let action : Representation ℂ D.chosenGL (D.PrincipalForm (D.spaceY 0)) :=

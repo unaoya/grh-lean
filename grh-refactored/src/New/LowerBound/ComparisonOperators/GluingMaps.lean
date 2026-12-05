@@ -220,7 +220,7 @@ lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : For
   simp only [DividedSplitting.gluingPeriodFactor, Complex.ofReal_pow, Complex.ofReal_natCast,
     mul_assoc] at h_integral
   simp only [glue, glueFactor, DividedSplitting.gluingPeriodFactor, Complex.ofReal_pow,
-    Complex.ofReal_natCast, kernelClassPairing_apply, secondFactorThetaKernel_apply, mul_assoc]
+    Complex.ofReal_natCast, kernelClassPairing_apply, secondFactorThetaKernel, mul_assoc]
   convert h_integral using 1 <;> rfl
 
 /-- The map `Θ°` from the good forms on `W_j` to tuples of forms on `V°` whose copy `i` is
@@ -311,7 +311,7 @@ theorem isOrthogonalToFalseLifts_glue_periodLift (y : D.GoodForm (D.spaceW j)) :
       kernelClassPairing (secondFactorThetaKernel j)
         (fun c : Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM ↦
           (glue (bases := bases) j ϑ L).adjoint Ξ (i, c)) g = 0 := by
-    simp only [kernelClassPairing_apply, secondFactorThetaKernel_apply]
+    simp only [kernelClassPairing_apply, secondFactorThetaKernel]
     have h_adjoint := (splittingV j ϑ).sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomials
       (D.fitsParams_descentPair ϑ j)
       (ThetaLift.liftTamePart_ne_one_of_mem_Q D.chiMLocal ϑ j D.piM D.piM_mul_star
@@ -327,8 +327,7 @@ theorem isOrthogonalToFalseLifts_glue_periodLift (y : D.GoodForm (D.spaceW j)) :
       (fun i' : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM
         (D.untwistedModulus 2) ↦ i'.1)
       (glueLattice j ϑ L) (firstFactor (bases := bases) j ϑ) i (upsilonU1 ^ (D.m / 2 - j : ℤ)) g
-    simpa only [glue, DescentPair.secondFactorKernel_apply, Complex.ofReal_pow,
-      Complex.ofReal_natCast] using! h_adjoint
+    simpa only [glue, Complex.ofReal_pow, Complex.ofReal_natCast] using! h_adjoint
   rw [← adjoint_inner_left, inner_periodLift (bases := bases) j L hL h_series]
   simp [h_kernel]
 

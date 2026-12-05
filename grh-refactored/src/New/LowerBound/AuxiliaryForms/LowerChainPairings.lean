@@ -387,6 +387,64 @@ lemma sum_diagonalLinePeriod_eq_mul_branchingClassPeriod_of_interlacing
     (branchingPairingMatrix_spec hσ h_definite hl' hl h_interlace) V h_sum hK K g u support Ψ
     terminal f f' scale h_left h_right
 
+open Finset in
+/-- The weighted sum of diagonal periods equals `β₀ * (period / |GL(T)|)`, where
+`β₀` is the branching coefficient at the reference level. -/
+lemma sum_diagonalLinePeriod_eq_mul_normalizedBranchingClassPeriod_of_gridNodeLevel
+    {E I X : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] [Fintype I]
+    {ι : GridNode → Type} [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)] {m : ℕ}
+    [Nonempty (ι (false, m, m))]
+    (w : I → FinPlace E) {Q₀ Q : Finset (FinPlace E)}
+    (apart₀ : IsConjApart (Sum.elim w (Subtype.val : ↥Q₀ → FinPlace E)))
+    (apart : IsConjApart (Sum.elim w (Subtype.val : ↥Q → FinPlace E)))
+    (depth : ℕ) [NeZero depth] {M M₀ T T₀ N : Modulus E}
+    (h : M.ideal ≤ N.ideal) (h₀ : M₀.ideal ≤ N.ideal) (hT : M.ideal ≤ T.ideal)
+    (hM : M = (LevelPlaces.ofFamilyAndFinset w Q apart).levelModulus depth)
+    (hM₀ : M₀ = (LevelPlaces.ofFamilyAndFinset w Q₀ apart₀).levelModulus depth)
+    (hT₁ : T = (LevelPlaces.ofFamilyAndFinset w Q apart).levelModulus 1)
+    (hT₀ : T₀ = (LevelPlaces.ofFamilyAndFinset w Q₀ apart₀).levelModulus 1)
+    {s : ∀ z, ι (z, m, m) → ℤˣ} {r : Unit → ℤˣ} {σ : ι (false, m, m) ⊕ Unit ≃ ι (true, m, m)}
+    {hσ : (s false ⊕ᵥ r) ∘ σ.symm = s true}
+    {κ : Bool → InfinitePlace E → ℕ → ℕ} {e : Bool → InfinitePlace E → ℤ}
+    {l : InfinitePlace E → ι (false, m, m) → ℤ} {l' : InfinitePlace E → ι (true, m, m) → ℤ}
+    (hl : IsHCParam (κ false) (e false) (-l))
+    (hl' : IsHCParam (κ true) (e true) l') (h_definite : s true = 1)
+    (h_interlace : ∀ (w : InfinitePlace E) (x : ℤ),
+      (#{j : ι (true, m, m) | x < l' w j} - #{i : ι (false, m, m) | x < l w i} : ℤ) ∈ Icc 0 1)
+    (V : Space E (ι (false, m, m)) (s false)) [V.IsStd] {W : Space E (ι (true, m, m)) (s true)}
+    (h_sum : W = (V.sum (signedSpace E r)).reindex σ hσ)
+    {k : Bool → GInf E (s false) → ℂ} {k' : GInf E (s true) → ℂ} {d : Bool}
+    (hK : ThetaLift.Exchange.IsConjKernelPair k)
+    (K : Subgroup (Gf E (ι (false, m, m)))) [IsLevel K]
+    (h_level : K = gridNodeLevel (ι := ι) M (Ideal.Quotient.factor h) (false, m, m))
+    (g : GInf E (s true)) (u : Gf E Unit)
+    (support : Finset X) (Ψ : X → ℂ)
+    (terminal : X → (z : Bool) → AlgForm (ι (z, m, m)) (κ z) (e z))
+    (f : X → V.Form (k d)) (f' : X → W.Form k') (c : Bool → ℂ) :
+    let index z i := gridNodeResidueLevelIndex (ι := ι) (Ideal.Quotient.factor h) (z, i, m)
+    let reference i := gridNodeResidueLevel (ι := ι) (Ideal.Quotient.factor h₀) (true, i, m)
+    let scale z := c z * index z m / index z 0
+    let β := branchingPairingPeriodFactor σ (κ true) (e true) l l' (h_definite ▸ g)
+    (∀ S ∈ support, (f S).val = ofAlgForm (-l) (s false) (scale false • terminal S false)) →
+    (∀ S ∈ support, (f' S).val = ofAlgForm l' (s true) (scale true • terminal S true)) →
+    (∑ S ∈ support, Ψ S * diagonalLinePeriod hK r σ hσ h_sum u g (f S) (f' S)) =
+      lastPathProportionalFactor T₀ M₀ (ι (false, 0, m)) (reference 0) (reference m) β c *
+        (branchingClassPeriod (n := fun z ↦ ι (z, m, m)) (κ := κ) (e := e)
+          support Ψ K σ hl (fun x ↦ U.block σ (x, u)) terminal /
+          card (GL (ι (false, 0, m)) T.ResidueRing)) := by
+  intro index reference scale β h_left h_right
+  have h_period := sum_diagonalLinePeriod_eq_mul_branchingClassPeriod_of_interlacing
+    hl hl' h_definite h_interlace V h_sum hK K g u support Ψ terminal f f' scale h_left h_right
+  have h_scale :
+      β * scale false * scale true / stdLevelIndex K =
+        lastPathProportionalFactor T₀ M₀ (ι (false, 0, m)) (reference 0) (reference m) β c /
+          card (GL (ι (false, 0, m)) T.ResidueRing) := by
+    rw [h_level]
+    exact lastPathScale_eq_proportionalFactor_div_card_of_twistPlaces (ι := ι)
+      w apart₀ apart depth h h₀ hT hM hM₀ hT₁ hT₀ m β c
+  refine h_period.trans ?_
+  rw [h_scale, div_mul_eq_mul_div, ← mul_div_assoc]
+
 /-- Carry the initial datum through all the turns of a numbered grid. -/
 def numberedLastPathDatum {I Θ : Type} [Fintype I] [DecidableEq I]
     {R : Θ → Type} [∀ θ, CommRing (R θ)] [∀ θ, Fintype (R θ)] {r m : ℕ}
@@ -837,20 +895,9 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
     have h_right (S) : (terminalForm S true φ).val =
         ofAlgForm (param true D.m) (D.gridSigns true 0 D.m D.m) (scale true • terminalAlg S true) :=
       hc true S φ
-    have h_integral := sum_diagonalLinePeriod_eq_mul_branchingClassPeriod_of_interlacing
-      (n := fun z ↦ D.GridIndex z D.m D.m) (κ := columnsOfLastPath) (e := fun z ↦ expAt z D.m)
+    have h_integral := sum_diagonalLinePeriod_eq_mul_normalizedBranchingClassPeriod_of_gridNodeLevel
+      (ι := D.NodeIndex) (m := D.m) (κ := columnsOfLastPath) (e := fun z ↦ expAt z D.m)
       (s := fun z ↦ D.gridSigns z 0 D.m D.m) (σ := D.gridDiagEquiv D.m) (d := true)
-      ((pathWeights false).2.2 D.m le_rfl) ((pathWeights true).2.2 D.m le_rfl)
-      (D.gridSigns_eq_one le_rfl) D.gridParam_interlace (D.gridSpace 0 false D.m D.m)
-      (ThetaLift.gridNodeSpace_diagonal_eq_sum (ι := D.GridIndex) D.gridSigns D.spaceY
-        (fun _ _ ↦ rfl) D.m le_rfl D.gridDiagEquiv
-        (fun _ h ↦ D.sumElim_gridSigns_comp_gridDiagEquiv_symm h))
-      (isConjKernelPair_gridKernel ⟨le_rfl, le_rfl⟩) (level false D.m) g
-      ((gridModulus ϑ).flipScalar Unit ^ D.m) W (Ψ ϑ) terminalAlg
-      (fun S ↦ terminalForm S false y) (fun S ↦ terminalForm S true φ) scale
-      (fun S _ ↦ h_left S) (fun S _ ↦ h_right S)
-    refine h_integral.trans ?_
-    have h_scale := lastPathScale_eq_proportionalFactor_div_card_of_twistPlaces (ι := D.NodeIndex)
       (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
       (D.levelPlaces ClassField.TameChar.one).apart (D.levelPlaces ϑ.toTameChar).apart D.natB
       (ThetaLift.gridModulusIdeal_le_triangleIdeal (D.levelPlaces ϑ.toTameChar)
@@ -859,17 +906,17 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
         (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus (D := D) z 1) rfl rfl true)
       (ThetaLift.gridModulusIdeal_le_triangleIdeal (D.levelPlaces ϑ.toTameChar)
         (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus z ϑ) rfl rfl false)
-      rfl rfl rfl rfl D.m (branch g) rowCoeff
-    dsimp only at h_scale
-    dsimp only [terminalPeriod]
-    have h_scale' : (branch g) * scale false * scale true / stdLevelIndex (level false D.m) =
-        ThetaLift.lastPathProportionalFactor (D.triangleModulus false 1) (D.gridModulus 1)
-          (RowStageIndex (D.n 0) D.t D.m D.m) (reference true 0) (reference true D.m) (branch g) rowCoeff /
-          card (GL (D.GridIndex false 0 D.m) (D.triangleModulus false ϑ).ResidueRing) := h_scale
-    rw [h_scale', div_mul_eq_mul_div, ← mul_div_assoc]
-    simp only [harmonic, expAt, param, reference, W, level, terminalAlg, algebraicChain, kernels,
-      initial, one_mul, rowCoeff]
-    rfl
+      rfl rfl rfl rfl
+      ((pathWeights false).2.2 D.m le_rfl) ((pathWeights true).2.2 D.m le_rfl)
+      (D.gridSigns_eq_one le_rfl) D.gridParam_interlace (D.gridSpace 0 false D.m D.m)
+      (ThetaLift.gridNodeSpace_diagonal_eq_sum (ι := D.GridIndex) D.gridSigns D.spaceY
+        (fun _ _ ↦ rfl) D.m le_rfl D.gridDiagEquiv
+        (fun _ h ↦ D.sumElim_gridSigns_comp_gridDiagEquiv_symm h))
+      (isConjKernelPair_gridKernel ⟨le_rfl, le_rfl⟩) (level false D.m) rfl g
+      ((gridModulus ϑ).flipScalar Unit ^ D.m) W (Ψ ϑ) terminalAlg
+      (fun S ↦ terminalForm S false y) (fun S ↦ terminalForm S true φ) rowCoeff
+      (fun S _ ↦ h_left S) (fun S _ ↦ h_right S)
+    exact h_integral
   exact ⟨c, hc, h_back _ (fun point ↦ ⟨_, h_last point⟩) g⟩
 
 end New.Data

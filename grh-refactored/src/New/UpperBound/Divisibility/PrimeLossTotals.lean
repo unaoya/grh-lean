@@ -6,6 +6,13 @@ import Foundations.Analysis.General.Analysis.HarmonicSums
 /-!
 # Allowed losses by kind of prime
 
+| Notation | Lean |
+| --- | --- |
+| `x₁`, the cutoff for small nonsplit primes | `cutoff : ℝ` |
+| `W(τ)`, the weight at the infinite place `τ` | `W : Φ → ℕ` |
+| `pr e`, multiplication by the partner place of exponent `e` | `pr : ℕ → Equiv.Perm Φ` |
+| `κ(τ, h)`, the count of columns of height `h` at `τ` | `κ : Φ → ℕ → ℕ` |
+
 ## Relation to the literature
 
 Source: new.
@@ -70,6 +77,15 @@ def ordinaryPrimeLoss {E : Type} [Field E] [NumberField E]
     (pr : ℕ → Equiv.Perm (NumberField.InfinitePlace E))
     (cutoff ε collisionLoss : ℝ) : ℝ :=
   collisionLoss + diagramComparisonLossSum d p m rankAt κ pr ∅ cutoff ε
+
+/-- The ordinary prime loss is nonnegative when the collision loss and diagram error are nonnegative. -/
+lemma ordinaryPrimeLoss_nonneg {E : Type} [Field E] [NumberField E]
+    [DecidableEq (NumberField.InfinitePlace E)] (d p m : ℕ) [Fact d.Prime] [Fact p.Prime]
+    (rankAt : ℕ → ℕ) (κ : NumberField.InfinitePlace E → ℕ → ℕ)
+    (pr : ℕ → Equiv.Perm (NumberField.InfinitePlace E))
+    {cutoff ε collisionLoss : ℝ} (hε : 0 ≤ ε) (h_collision : 0 ≤ collisionLoss) :
+    0 ≤ ordinaryPrimeLoss d p m rankAt κ pr cutoff ε collisionLoss :=
+  add_nonneg h_collision (diagramComparisonLossSum_nonneg d p m rankAt κ pr ∅ hε)
 
 open scoped Classical in
 /-- Choose the exceptional or ordinary cost at a small nonsplit prime. Outside the
@@ -224,7 +240,55 @@ lemma le_csSup_components_of_add_mem {S : Set ℝ} {a b : ℝ}
 
 end Analysis
 
+namespace Finset
+
+/-- Two maps preserving equality and conjugacy select the same number of first conjugate
+images, and an element induces a selected image for either both maps or neither. -/
+lemma firstConjugateImage_card_eq_and_mem_iff
+    {A B : Type*} [LinearOrder A] [DecidableEq B] [Star B] (source : Finset A)
+    {f g : A → B}
+    (h_eq : ∀ σ τ, f σ = f τ ↔ g σ = g τ)
+    (h_star : ∀ σ τ, f σ = star (f τ) ↔ g σ = star (g τ)) :
+    #(source.firstConjugateImage f) = #(source.firstConjugateImage g) ∧
+      ∀ τ, f τ ∈ source.firstConjugateImage f ↔ g τ ∈ source.firstConjugateImage g := by
+  classical
+  have h_index {b c : B} (h : ∀ σ, f σ = b ↔ g σ = c) :
+      (source.sort.map f).idxOf b = (source.sort.map g).idxOf c := by
+    simp only [List.idxOf, List.findIdx_map]
+    congr 1
+    funext σ
+    apply Bool.eq_iff_iff.2
+    simpa only [Function.comp_apply, beq_iff_eq] using (h σ)
+  have h_mem (τ : A) :
+      f τ ∈ source.firstConjugateImage f ↔ g τ ∈ source.firstConjugateImage g := by
+    simp only [firstConjugateImage, mem_filter, mem_image,
+      h_index (fun σ ↦ h_eq σ τ), h_index (fun σ ↦ h_star σ τ), h_eq]
+  have h_card (u : A → B) :
+      #((source.firstConjugateImage u).image (source.sort.map u).idxOf) =
+        #(source.firstConjugateImage u) := by
+    apply card_image_of_injOn
+    intro a ha b _ h
+    obtain ⟨σ, hσ, rfl⟩ := mem_image.1 (firstConjugateImage_subset _ _ ha)
+    exact (List.idxOf_inj (List.mem_map.2 ⟨σ, (mem_sort _).2 hσ, rfl⟩)).1 h
+  refine ⟨(h_card f).symm.trans ((congrArg Finset.card ?_).trans (h_card g)), h_mem⟩
+  ext i
+  constructor
+  · rintro hi
+    obtain ⟨w, hw, rfl⟩ := mem_image.1 hi
+    obtain ⟨τ, _, rfl⟩ := mem_image.1 (firstConjugateImage_subset _ _ hw)
+    exact mem_image.2 ⟨g τ, (h_mem τ).1 hw, (h_index (fun σ ↦ h_eq σ τ)).symm⟩
+  · rintro hi
+    obtain ⟨w, hw, rfl⟩ := mem_image.1 hi
+    obtain ⟨τ, _, rfl⟩ := mem_image.1 (firstConjugateImage_subset _ _ hw)
+    exact mem_image.2 ⟨f τ, (h_mem τ).2 hw, h_index (fun σ ↦ h_eq σ τ)⟩
+
+end Finset
+
 namespace New.Data
+
+/-- The column counts `κ(τ, h)` for the initial lifted diagram. -/
+abbrev liftColumnCounts {P : Parameters} (D : Data P) : D.Φ → ℕ → ℕ :=
+  columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
 
 open Finset Real
 
@@ -234,7 +298,7 @@ open Nat in
 /-- The diagram comparison of one lift at a small nonsplit prime costs at most `5 f a / (p m)`. -/
 private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
     (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset D.Φ) :
-    (diagramComparisonLoss P.d p (D.n (j + 1)) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) S D.x₁ (D.x ^ 60)) ≤ D.f * (5 * (D.a / p / D.m)) := by
+    (diagramComparisonLoss P.d p (D.n (j + 1)) D.liftColumnCounts (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) S D.x₁ (D.x ^ 60)) ≤ D.f * (5 * (D.a / p / D.m)) := by
   classical
   let pr (e : ℕ) : Equiv.Perm D.Φ := Equiv.mulLeft (D.placeOfInt (-p ^ e))
   have := D.hasLogUpper_of_le (D.n_mono hj)
@@ -246,10 +310,10 @@ private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
     (D.liftWeight_le_weight_add D.nat_le_of_hasLogBound τ) D.le_of_hasLogBound
   have h_rank : 1 < D.n (j + 1) := by grind [n_apply]
   have h_columns_at_d (τ : D.Φ) :
-      (lowColumnCount (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) τ : ℝ) ≤ D.a / P.d / D.m :=
+      (lowColumnCount D.liftColumnCounts (D.n (j + 1)) τ : ℝ) ≤ D.a / P.d / D.m :=
     (h_low τ).trans D.le_of_hasLogBound
   have h_boxes_at_d (τ : D.Φ) (hτ : τ ∉ D.bPlaces) :
-      (lowBoxCount (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) τ : ℝ) ≤ D.a / P.d / D.m :=
+      (lowBoxCount D.liftColumnCounts (D.n (j + 1)) τ : ℝ) ≤ D.a / P.d / D.m :=
     (h_lowBox τ).trans (by simpa [cast_weight, hτ] using D.le_of_hasLogBound)
   have hp_size : D.HasLogUpper p D.logX₁ := D.hasLogUpper_of_le_of_nonneg hp.1.le p.cast_nonneg
   set u : ℝ := D.a / p / D.m with hu
@@ -258,7 +322,7 @@ private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
     grw [hv_le, one_mul, clog_le_of_le_pow (Nat.lt_pow_self q.out.one_lt).le,
       Nat.ceil_lt_add_one (HasLogBound.pos D).le]
     exact D.le_of_hasLogBound
-  have h_count : D.n (j + 1) ^ 3 * (1 + logb p (max (boxes (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1))) 1 : ℕ)) ≤
+  have h_count : D.n (j + 1) ^ 3 * (1 + logb p (max (boxes D.liftColumnCounts (D.n (j + 1))) 1 : ℕ)) ≤
     u := by
     have h_logBudget : 1 + Real.log (D.f * (D.a : ℝ) + D.f * (D.M : ℝ) + 1) /
         (1 / 2) ≤ D.logB ^ 2 := D.le_of_hasLogBound
@@ -268,19 +332,19 @@ private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
     grw [h_log]
     exact D.le_of_hasLogBound
   have h_jetError : directionJetFactorialLoss p D.f (D.n (j + 1))
-      (boxes (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1))) ≤ D.f * u := by
+      (boxes D.liftColumnCounts (D.n (j + 1))) ≤ D.f * u := by
     refine (directionJetFactorialLoss_le ..).trans ?_
     calc
-      _ = D.f * (D.n (j + 1) ^ 3 * (1 + logb p (max (boxes (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1))) 1 : ℕ))) := by ring
+      _ = D.f * (D.n (j + 1) ^ 3 * (1 + logb p (max (boxes D.liftColumnCounts (D.n (j + 1))) 1 : ℕ))) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left h_count (D.f.cast_nonneg (α := ℝ))
-  have h_col : gammaPrime P.d p * ∑ τ : D.Φ, (lowColumnCount (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) τ : ℝ) ≤
+  have h_col : gammaPrime P.d p * ∑ τ : D.Φ, (lowColumnCount D.liftColumnCounts (D.n (j + 1)) τ : ℝ) ≤
     D.f * u := by
     have hp_two : (2 : ℝ) ≤ p := mod_cast q.out.two_le
     have hp_one : (1 : ℝ) < p := one_lt_two.trans_le hp_two
     have h_inv : (1 / (p - 1) : ℝ) ≤ 2 / p :=
       (div_le_div_iff₀ (sub_pos.2 hp_one) (zero_lt_one.trans hp_one)).2 (by linarith)
     have h_column (τ : D.Φ) :
-        gammaPrime P.d p * lowColumnCount (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) τ ≤ u := calc
+        gammaPrime P.d p * lowColumnCount D.liftColumnCounts (D.n (j + 1)) τ ≤ u := calc
       _ ≤ 2 / p * (D.weight τ + D.x ^ 60) := by
         grw [gammaPrime_le_one_div, h_inv, h_low τ]
       _ ≤ u := by
@@ -290,11 +354,11 @@ private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
     simpa [f, Core.numInfPlaces] using sum_le_sum (s := univ) fun τ _ ↦ h_column τ
   have h_ramified :
       (if p = P.d then 1 / 2 * ∑ τ : D.Φ,
-        columnBoxOverlapBound p (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) S τ (pr 0 τ) 0 else 0) ≤
+        columnBoxOverlapBound p D.liftColumnCounts (D.n (j + 1)) S τ (pr 0 τ) 0 else 0) ≤
       D.f * (2 * u) := by
     split_ifs with h_ram
     · subst p
-      have h_terms : (∑ τ : D.Φ, columnBoxOverlapBound P.d (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) S τ
+      have h_terms : (∑ τ : D.Φ, columnBoxOverlapBound P.d D.liftColumnCounts (D.n (j + 1)) S τ
           (pr 0 τ) 0) ≤ D.f * (3 * u) := by
         calc
           _ ≤ ∑ _τ : D.Φ, 3 * u := by
@@ -304,8 +368,8 @@ private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
                 ⟨towerDeg D.towerExp, rfl⟩ τ :=
               fun h_eq ↦ P.ne_d_of_placeClass_eq D.towerExp h_eq rfl
             have h_row :
-                (heightOneColumns (eraseHeightOne (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) S) (D.n (j + 1)) τ : ℝ) = 0 ∨
-                (heightOneColumns (eraseHeightOne (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) S) (D.n (j + 1)) τ' : ℝ) = 0 := by
+                (heightOneColumns (eraseHeightOne D.liftColumnCounts S) (D.n (j + 1)) τ : ℝ) = 0 ∨
+                (heightOneColumns (eraseHeightOne D.liftColumnCounts S) (D.n (j + 1)) τ' : ℝ) = 0 := by
               obtain h | h : τ ∉ D.aPlaces ∨ τ' ∉ D.aPlaces := by grind [aPlaces]
               · exact .inl (by simp [heightOneColumns_eraseHeightOne_at_rank D.k D.t D.gap D.a D.aPlaces (D.liftWeight 1)
                   h_rank, h])
@@ -313,7 +377,7 @@ private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
                   h_rank, h])
             have h_box : τ ∉ D.bPlaces ∨ τ' ∉ D.bPlaces := by
               grind [placeClass_of_mem_bPlaces]
-            exact columnBoxOverlapBound_zero_le P.d (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) S τ τ'
+            exact columnBoxOverlapBound_zero_le P.d D.liftColumnCounts (D.n (j + 1)) S τ τ'
               (h_columns_at_d τ) (h_columns_at_d τ') h_row
               (h_box.imp (h_boxes_at_d τ) (h_boxes_at_d τ'))
           _ = _ := by simp [f, Core.numInfPlaces]
@@ -324,7 +388,7 @@ private lemma liftDiagramLoss_le {p : ℕ} [q : Fact p.Prime] {j : ℕ}
   unfold diagramComparisonLoss
   change piPrimeValuation P.d p * Fintype.card D.Φ * _ * _ + _ +
     (if p = P.d then 1 / 2 * ∑ τ : D.Φ,
-      columnBoxOverlapBound p (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) S τ (pr 0 τ) 0 else 0) + _ ≤ _
+      columnBoxOverlapBound p D.liftColumnCounts (D.n (j + 1)) S τ (pr 0 τ) 0 else 0) + _ ≤ _
   rw [hf]
   linarith [mul_le_mul_of_nonneg_left h_err (Nat.cast_nonneg (α := ℝ) D.f)]
 
@@ -336,19 +400,85 @@ def fullMarkLoss (p : ℕ) [Fact p.Prime] [PadicPlace p] : ℝ :=
     letI := D.cyclotomicPlaceOrder
     D.aPlaces.firstConjugateImage (inducedPlace (p := p))
   max 0 (markedNeighborLoss (E := D.E) marks (placesInducing marks) D.aPlaces
-      (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (fun j ↦ D.n (j + 1))
+      D.liftColumnCounts (fun j ↦ D.n (j + 1))
       D.m (p.clog D.m) (D.transferExponent p) (D.a / D.x₁)) + D.markedColengthLoss marks
 
-/-- The diagram loss and the uniform allowance for the neighbor and colength losses. -/
+/-- `fullMarkLoss p` at `ι` equals `fullMarkLoss p` at `ι'` when `p` is inert. -/
+lemma fullMarkLoss_eq_of_inert {p : ℕ} [hp : Fact p.Prime] (h_inert : chiK P.d p = -1)
+    (ι ι' : PadicPlace p) : @fullMarkLoss P D p hp ι = @fullMarkLoss P D p hp ι' := by
+  classical
+  let _ := D.cyclotomicPlaceOrder
+  let f (i : PadicPlace p) (τ : D.Φ) : FinPlace D.E := letI := i; inducedPlace τ
+  let M (i : PadicPlace p) := D.aPlaces.firstConjugateImage (f i)
+  let S (i : PadicPlace p) : Finset D.Φ := univ.filter fun τ ↦ f i τ ∈ M i
+  have h_div (i : PadicPlace p) (σ τ : D.Φ) : f i σ = (σ / τ) • f i τ := by
+    let _ : PadicPlace p := i
+    exact (by rw [← inducedPlace_mul, mul_div_cancel] : inducedPlace σ = (σ / τ) • inducedPlace τ)
+  have h_eq (σ τ : D.Φ) : f ι σ = f ι τ ↔ f ι' σ = f ι' τ := by
+    rw [h_div ι σ τ, h_div ι' σ τ, Parameters.smul_eq_self_iff_of_inert
+      (@p_mem_inducedPlace P D.towerExp p hp ι τ) h_inert,
+      Parameters.smul_eq_self_iff_of_inert (@p_mem_inducedPlace P D.towerExp p hp ι' τ) h_inert]
+  have h_star (σ τ : D.Φ) : f ι σ = star (f ι τ) ↔ f ι' σ = star (f ι' τ) := by
+    rw [h_div ι σ τ, h_div ι' σ τ, Parameters.smul_eq_star_iff_of_inert
+      (@p_mem_inducedPlace P D.towerExp p hp ι τ) h_inert,
+      Parameters.smul_eq_star_iff_of_inert (@p_mem_inducedPlace P D.towerExp p hp ι' τ) h_inert]
+  obtain ⟨h_card, h_mem⟩ := D.aPlaces.firstConjugateImage_card_eq_and_mem_iff h_eq h_star
+  have hS : S ι = S ι' := filter_congr fun τ _ ↦ h_mem τ
+  have h_colength (i : PadicPlace p) :
+      (letI := i; D.markedColengthLoss (M i)) =
+        D.m * (12 * ((D.a * #(D.aPlaces ∩ S i) : ℕ) : ℝ) / (D.m * p) +
+          (#(M i) : ℝ) * (1 / (D.m ^ 2 * D.f) * D.collisionExponent p)) := by
+    let _ : PadicPlace p := i
+    unfold markedColengthLoss
+    simp only [sum_add_distrib, ← sum_div, ← mul_sum, sum_const, nsmul_eq_mul,
+      ← Nat.cast_sum, sum_heckeScalingExponent, placesInducing, S]
+    ring
+  have h_cost : (letI := ι; D.markedColengthLoss (M ι)) =
+      (letI := ι'; D.markedColengthLoss (M ι')) := by
+    rw [h_colength ι, h_colength ι', hS, h_card]
+  have h_neighbor :
+      markedNeighborLoss (M ι) (S ι) D.aPlaces D.liftColumnCounts
+        (fun j ↦ D.n (j + 1)) D.m (p.clog D.m) (D.transferExponent p) (D.a / D.x₁) =
+      markedNeighborLoss (M ι') (S ι') D.aPlaces D.liftColumnCounts
+        (fun j ↦ D.n (j + 1)) D.m (p.clog D.m) (D.transferExponent p) (D.a / D.x₁) := by
+    unfold markedNeighborLoss
+    rw [hS, h_card]
+  exact congrArg₂ (fun neighbor colength ↦ max 0 neighbor + colength) h_neighbor h_cost
+
+open scoped Classical in
+/-- The full mark loss at a chosen embedding, with zero for an empty family. -/
+def uniformFullMarkLoss (p : ℕ) [Fact p.Prime] : ℝ :=
+  if h : Nonempty (PadicPlace p) then @fullMarkLoss P D p _ (Classical.choice h) else 0
+
+/-- The exceptional loss is the diagram comparison loss plus the full mark loss.
+At an inert prime the full mark loss is independent of the chosen embedding. -/
 def exceptionalPrimeLoss (p : ℕ) [Fact p.Prime] : ℝ :=
-  (diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)) + sSup (insert 0 (Set.range fun ι : PadicPlace p ↦ @fullMarkLoss P D p _ ι))
+  diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.liftColumnCounts
+    (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60) + D.uniformFullMarkLoss p
+
+private lemma uniformFullMarkLoss_eq_of_inert {p : ℕ} [hp : Fact p.Prime]
+    (h_inert : chiK P.d p = -1) (ι : PadicPlace p) :
+    D.uniformFullMarkLoss p = @fullMarkLoss P D p hp ι := by
+  unfold uniformFullMarkLoss
+  rw [dite_eq_left (Nonempty.intro ι)]
+  exact D.fullMarkLoss_eq_of_inert h_inert _ ι
+
+/-- For inert `p`, the exceptional loss equals the diagram comparison loss plus the full mark
+loss computed at any embedding over `p`. -/
+lemma exceptionalPrimeLoss_eq_of_inert {p : ℕ} [hp : Fact p.Prime]
+    (h_inert : chiK P.d p = -1) (ι : PadicPlace p) :
+    D.exceptionalPrimeLoss p =
+      diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.liftColumnCounts
+        (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60) +
+          @fullMarkLoss P D p hp ι := by
+  rw [exceptionalPrimeLoss, D.uniformFullMarkLoss_eq_of_inert h_inert ι]
 
 open scoped Classical in
 /-- The allowed loss is the indicated local cost at each kind of prime. -/
 def allowedLoss (p : ℕ) : ℝ :=
   primeLossByKind D.smallNonsplitPrimes D.IsExceptional D.N
     (fun p ↦ ordinaryPrimeLoss (E := D.E) P.d p D.m (fun j ↦ D.n (j + 1))
-      (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+      D.liftColumnCounts
       (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) D.x₁ (D.x ^ 60)
       (D.m * ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e))))
     (fun p hp ↦
@@ -365,12 +495,12 @@ def gainExponent (p : ℕ) : ℤ :=
 crediting the amount at erased a-places. -/
 private lemma markedNeighborLoss_le {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) :
-    markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces D.liftColumnCounts
         (fun j ↦ D.n (j + 1)) D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁) ≤ 2 * D.f * D.a / p := by
   have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
   have h_term (j : ℕ) (hj : j < D.m) :
       (#Λ : ℝ) * D.transferExponent p + D.ceilLogLifts p * (∑ σ ∈ placesInducing Λ,
-        (lowColumnCount (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) σ : ℝ)) ≤
+        (lowColumnCount D.liftColumnCounts (D.n (j + 1)) σ : ℝ)) ≤
           2 * D.f * D.a / p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) := by
     -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
     have hp_size : D.HasLogUpper p D.logX₁ :=
@@ -424,67 +554,59 @@ private lemma markedNeighborLoss_le {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
       sum_le_sum fun j hj ↦ h_term j (mem_range.1 hj)
     _ = _ := by simp only [sum_const, card_range, nsmul_eq_mul, mul_add, mul_div_cancel₀ _ hm]
 
-private lemma fullMarkLoss_upper_bound {p : ℕ} [Fact p.Prime]
+private lemma fullMarkLoss_le {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hp : D.IsSmallNonsplit p) (he : D.IsExceptional p) :
-    (17 * D.f * D.a / (p : ℝ)) ∈
-      upperBounds (insert 0 (Set.range fun ι : PadicPlace p ↦ @fullMarkLoss P D p _ ι)) := by
+    D.fullMarkLoss p ≤ 17 * D.f * D.a / (p : ℝ) := by
   classical
-  rintro _ (rfl | ⟨ι, rfl⟩)
-  · positivity
-  · let : PadicPlace p := ι
-    let Λ :=
-      letI := D.cyclotomicPlaceOrder
-      D.aPlaces.firstConjugateImage (inducedPlace (p := p))
-    have h_full : D.IsFullMark Λ := D.fullMark_spec hp.1 he
-    have hΛ := h_full.toIsMarked
-    have h_psize : D.HasLogUpper p D.logX₁ :=
-      D.hasLogUpper_of_le_of_nonneg hp.1.le p.cast_nonneg
-    have h_m : (p : ℝ) / D.m ≤ D.f * D.a := D.le_of_hasLogBound
-    have h_col : D.markedColengthLoss Λ ≤ 15 * D.f * D.a / p := calc
-      _ ≤ (14 * D.f * D.a + (p : ℝ) / D.m) / p := hΛ.markedColengthLoss_le
-      _ ≤ _ := by
-        have h_coeff : (15 * D.f * D.a : ℝ) = 14 * D.f * D.a + D.f * D.a := by ring
-        rw [h_coeff]
-        gcongr
-    have h_neighbor : max 0 (markedNeighborLoss (E := D.E) Λ
-        (placesInducing Λ) D.aPlaces (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (fun j ↦ D.n (j + 1))
-        D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁)) ≤ 2 * D.f * D.a / p :=
-      max_le (by positivity) (markedNeighborLoss_le D hΛ)
-    calc
-      D.fullMarkLoss p ≤ 2 * D.f * D.a / p + 15 * D.f * D.a / p := add_le_add h_neighbor h_col
-      _ = 17 * D.f * D.a / p := by ring
+  let Λ :=
+    letI := D.cyclotomicPlaceOrder
+    D.aPlaces.firstConjugateImage (inducedPlace (p := p))
+  have h_full : D.IsFullMark Λ := D.fullMark_spec hp.1 he
+  have hΛ := h_full.toIsMarked
+  have h_psize : D.HasLogUpper p D.logX₁ :=
+    D.hasLogUpper_of_le_of_nonneg hp.1.le p.cast_nonneg
+  have h_m : (p : ℝ) / D.m ≤ D.f * D.a := D.le_of_hasLogBound
+  have h_col : D.markedColengthLoss Λ ≤ 15 * D.f * D.a / p := calc
+    _ ≤ (14 * D.f * D.a + (p : ℝ) / D.m) / p := hΛ.markedColengthLoss_le
+    _ ≤ _ := by
+      have h_coeff : (15 * D.f * D.a : ℝ) = 14 * D.f * D.a + D.f * D.a := by ring
+      rw [h_coeff]
+      gcongr
+  have h_neighbor : max 0 (markedNeighborLoss (E := D.E) Λ
+      (placesInducing Λ) D.aPlaces D.liftColumnCounts (fun j ↦ D.n (j + 1))
+      D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁)) ≤ 2 * D.f * D.a / p :=
+    max_le (by positivity) (markedNeighborLoss_le D hΛ)
+  calc
+    D.fullMarkLoss p ≤ 2 * D.f * D.a / p + 15 * D.f * D.a / p := add_le_add h_neighbor h_col
+    _ = 17 * D.f * D.a / p := by ring
 
 /-! ## Standard data -/
 
 /-- The diagram and marked neighbor losses bound the lift on the marked source module. -/
 lemma markedGaugeLoss_le_exceptionalPrimeLoss {p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
-    (hp : D.IsSmallNonsplit p) (he : D.IsExceptional p) :
-    diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    (_hp : D.IsSmallNonsplit p) (he : D.IsExceptional p) :
+    diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.liftColumnCounts
       (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)
       + max 0 (markedNeighborLoss (E := D.E) (D.fullMark (p := p))
-      (placesInducing (D.fullMark (p := p))) D.aPlaces (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (fun j ↦ D.n (j + 1))
+      (placesInducing (D.fullMark (p := p))) D.aPlaces D.liftColumnCounts (fun j ↦ D.n (j + 1))
       D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁)) ≤
       D.exceptionalPrimeLoss p := by
   have h_col : 0 ≤ D.markedColengthLoss (D.fullMark (p := p)) := by
     unfold markedColengthLoss
     positivity
-  apply add_le_add le_rfl
-  exact (Analysis.le_csSup_components_of_add_mem (le_max_left _ _) h_col
-    ⟨_, D.fullMarkLoss_upper_bound hp he⟩ (Set.mem_insert_of_mem _ (Set.mem_range_self ι))).1
+  rw [D.exceptionalPrimeLoss_eq_of_inert he.1 ι, fullMarkLoss]
+  exact add_le_add le_rfl (le_add_of_nonneg_right h_col)
 
 /-- The allowed exceptional-prime loss also bounds the colength per source dimension. -/
 lemma markedColengthLoss_le_exceptionalPrimeLoss {p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
-    (hp : D.IsSmallNonsplit p) (he : D.IsExceptional p) :
+    (_hp : D.IsSmallNonsplit p) (he : D.IsExceptional p) :
     D.markedColengthLoss (D.fullMark (p := p)) ≤ D.exceptionalPrimeLoss p := by
-  have h_col : 0 ≤ D.markedColengthLoss (D.fullMark (p := p)) := by
-    unfold markedColengthLoss
-    positivity
-  unfold exceptionalPrimeLoss
-  refine (Analysis.le_csSup_components_of_add_mem (le_max_left _ _) h_col
-    ⟨_, D.fullMarkLoss_upper_bound hp he⟩ (Set.mem_insert_of_mem _ (Set.mem_range_self ι))).2.trans ?_
-  exact le_add_of_nonneg_left (diagramComparisonLossSum_nonneg P.d p D.m (fun j ↦ D.n (j + 1))
-    (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
-    (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ (x₁ := D.x₁) (ε := D.x ^ 60) (by positivity))
+  rw [D.exceptionalPrimeLoss_eq_of_inert he.1 ι]
+  have h_diagram := diagramComparisonLossSum_nonneg P.d p D.m
+    (fun j ↦ D.n (j + 1)) D.liftColumnCounts
+    (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ (x₁ := D.x₁) (ε := D.x ^ 60)
+    (by positivity)
+  exact (le_add_of_nonneg_left (le_max_left 0 _)).trans (le_add_of_nonneg_left h_diagram)
 
 /-- The level term and the three small-prime sums together fit in the error budget. -/
 lemma sum_allowedLoss_mul_log_le (U : Finset ℕ) :
@@ -492,11 +614,11 @@ lemma sum_allowedLoss_mul_log_le (U : Finset ℕ) :
   classical
   let diagram (p : ℕ) :=
     diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1))
-      (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+      D.liftColumnCounts
       (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)
   let marked (p : ℕ) (hp : p ∈ D.smallNonsplitPrimes) : ℝ :=
     letI : Fact p.Prime := ⟨(mem_filter.1 hp).2.1⟩
-    sSup (insert 0 (Set.range fun ι : PadicPlace p ↦ @fullMarkLoss P D p _ ι))
+    D.uniformFullMarkLoss p
   have h_diagram (p : ℕ) (hp : p ∈ D.smallNonsplitPrimes) : diagram p ≤ 5 * D.f * D.a / p := by
     let : Fact p.Prime := ⟨(mem_filter.1 hp).2.1⟩
     unfold diagram diagramComparisonLossSum
@@ -522,8 +644,12 @@ lemma sum_allowedLoss_mul_log_le (U : Finset ℕ) :
     (fun _ hi hmod ho hclog ↦ ⟨hi, hmod, ho, hclog⟩) h_diagram
     (fun p hp he ↦
       let : Fact p.Prime := ⟨(mem_filter.1 hp).2.1⟩
-      csSup_le (Set.insert_nonempty _ _) (D.fullMarkLoss_upper_bound
-        (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hp) he))
+      by
+        unfold marked uniformFullMarkLoss
+        split_ifs with h
+        · let : PadicPlace p := Classical.choice h
+          exact D.fullMarkLoss_le (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hp) he
+        · positivity)
     D.levelPrimeLoss_mul_log_le
   have hf : Fintype.card D.Φ = D.f := rfl
   have h_coeff : (4 * (2 * D.f * D.a + 5 * D.f * D.a) + (2 * D.f * D.a + 5 * D.f * D.a) +

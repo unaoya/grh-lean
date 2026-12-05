@@ -394,29 +394,6 @@ lemma scalarFin_scalingGenerator_mem_chosenLevel {P : Parameters} (D : Data P) {
   exact D.inf_supportedOn_le_chosenLevel (by simp [h_split.natCast_level_mem])
     (D.scalarFin_scalingGenerator_mem_maxCompactAt w _)
 
-/-- Let `D` be admissible data (`New.Data`), with CM field `E = D.E`, prime `N = D.N` and integer
-`π = D.piN` of `E` with `π π̄ = N`, and let `w` be a prime dividing `π`. The chosen scaling
-`z_w = D.scalingGenerator w` is an integral finite idele with `z_w z̄_w = 1` that is `1` off `w` and
-its conjugate and has order `N - 1` modulo `w`; `scalarFin (D.X j) z_w` is its scalar matrix with
-rows indexed by `D.X j`. The `i`-th power of this matrix lies in the level `D.levelX j` if and only
-if `N - 1` divides `i`. -/
-lemma scalarFin_scalingGenerator_pow_mem_levelX_iff {P : Parameters} (D : Data P) {j : ℕ}
-    (w : D.piNPlaces) (i : ℕ) :
-    scalarFin (D.X j) (D.scalingGenerator w) ^ i ∈ D.levelX j ↔ D.N - 1 ∣ i := by
-  have h_mod := Parameters.modEq_one_of_q₂_sq
-    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
-  have h_split := isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
-  have h := AutomorphicForm.scalarFin_divStar_locIdele_pow_mem_lastRowCongruenceLevel_iff
-    (I := D.InitIndex j) (J := (D.chosenLevel : Subgroup (Gf D.E (D.X j)))) h_split
-    (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
-    w levelOf_le_stdLevel
-    (localUnitOfNatResidueNeZero w.val (D.scalingResidue w) (D.scalingResidue_spec w).2.1)
-    (D.scalarFin_scalingGenerator_mem_chosenLevel (j := j) w) i
-  rw [orderOf_localUnitOfNatResidueNeZero] at h
-  have h_order := (D.scalingResidue_spec w).2.2
-  rw [Nat.card_units, card_ResField, h_split.q_eq w w.property] at h_order
-  exact h.trans (by rw [h_order])
-
 /-- The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation
 by scalar matrices. -/
 def centralRep {P : Parameters} (D : Data P) : Representation ℂ (unitary (𝔸f D.E)) D.SourceForm :=

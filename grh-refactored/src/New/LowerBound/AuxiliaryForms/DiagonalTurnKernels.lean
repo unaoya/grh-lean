@@ -12,7 +12,6 @@ exchanged, and a second seesaw moves the period on. This proves the period ident
 
 ## Main definitions and results
 
-* `New.Data.columnPeriod`, `New.Data.rowPeriod`: the integrals over the group of `S`.
 * `ThetaLift.diagonalLinePeriod_proportional_of_columnPeriod`,
   `ThetaLift.rowPeriod_mem_span_of_diagonalLinePeriod`: the two seesaws.
 * `Weil.lineFlipFactor_single_spec`: reversing the line.
@@ -663,84 +662,6 @@ lemma ThetaLift.diagonalLinePeriod_proportional_of_columnPeriod
 namespace New.Data
 
 open MeasureTheory Fintype Function Exchange Finset Space Matrix Submodule
-
-variable {P : Parameters} {D : Data P} {j : ℕ}
-
-/-- The integral `I^S(Ψ; z, p)` over the group of `S = Y^(j+1)_j`, on the path through `(j, j)`. The
-halves `q b` are monotone paths from `(0, m)` to `(j, j + 1)`, and `formMap` carries a form along
-one of them by the matrices of the edges, by a `liftMove` (lift) where the first index grows and a
-`transposedMove` (transposed lift) where the second drops. The `periodPairing` integrates the kernel
-of the line times the form that reaches `S` in the grid of the `Ỹ` times the conjugate form that
-reaches it through `Y^j_j`, translated by the point `z` of the archimedean group `GInf`. This is
-summed against `Ψ` over the tuples `S` in `gridTuplesOn`, one matrix for each edge. The triple `x` holds
-the twist and the two initial forms, and `D.Φ` indexes the infinite places. -/
-def columnPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
-    (Ψ : ∀ ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
-    (p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ) (x : D.PeriodTriple) : ℂ :=
-  ∑ S ∈ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (TwoGridPath.downPath q).edges, Ψ x.1 S *
-    periodPairing (isConjKernelPair_gridKernel ⟨hj.le, hj⟩)
-      (Weil.modKernelWeightAtLeft (D.gridSpace 0 false (j + 1) j) (D.gridSpace 0 true j (j + 1))
-        (signedSpace D.E fun _ : Unit ↦ (-1) ^ j)
-        (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-          D.r_add_one D.t_odd j).symm (orderedGridSubdiagonalMatching_spec D.basisNumber D.k D.t D.m
-          D.r_add_one D.t_odd j)
-        (ThetaLift.gridNodeSpace_subdiagonal_eq_reindex (ι := D.GridIndex) D.gridSigns D.spaceY
-          (fun _ _ ↦ rfl) (D.gridSpace 0 true 0 0) j
-          (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m D.r_add_one D.t_odd j)
-          (orderedGridSubdiagonalMatching_spec D.basisNumber D.k D.t D.m D.r_add_one D.t_odd j)) 1 (gridChar x.1 false j (D.GridIndex false (j + 1) j))
-        (gridModulus x.1) (1, (gridModulus x.1).flipScalar ^ j) ((ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex)
-          (fun i ↦ (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-            D.r_add_one D.t_odd i).symm) D.gridDiagEquiv j).oldColumn S) p) z
-        ((q true).formMap S true (D.gridSpace 0 true)
-          (fun a i ↦ kernelPair (D.gridParam true 0 a i) (D.gridSigns true 0 a i) true)
-          (fun a i ↦ transposedMove (D := D) (ϑ := x.1) (z := true) (a := a) (b := i))
-          (fun a i ↦ liftMove (D := D) (ϑ := x.1) (z := true) (a := a) (b := i)) x.2.2)
-      (liftMove ((ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex)
-          (fun i ↦ (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-            D.r_add_one D.t_odd i).symm) D.gridDiagEquiv j).oldMatrix S).toRows₂
-        (transposedMove ((ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex)
-            (fun i ↦ (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-              D.r_add_one D.t_odd i).symm) D.gridDiagEquiv j).oldMatrix S).toRows₁
-          ((q false).formMap S false (D.gridSpace 0 false)
-            (fun a i ↦ kernelPair (D.gridParam false 0 a i) (D.gridSigns false 0 a i) true)
-            (fun a i ↦ transposedMove (D := D) (ϑ := x.1) (z := false) (a := a) (b := i))
-            (fun a i ↦ liftMove (D := D) (ϑ := x.1) (z := false) (a := a) (b := i)) x.2.1)))
-
-/-- The integral `I^S(Ψ; z, p)` over the group of `S = Y^(j+1)_j`, on the path through
-`(j + 1, j + 1)` that continues the halves `q b`, which are monotone paths from `(0, m)` to
-`(j, j + 1)`: as `columnPeriod`, with the kernel to the line `E ẽ_(j+1)`, and with the conjugate
-form reaching `S` by a lift to `Y^(j+1)_(j+1)` (`liftMove`) and a transposed lift
-(`transposedMove`). -/
-def rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
-    (Ψ : ∀ ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
-    (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ) (x : D.PeriodTriple) : ℂ :=
-  ∑ S ∈ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (TwoGridPath.rightPath q).edges, Ψ x.1 S *
-    periodPairing (isConjKernelPair_gridKernel ⟨hj.le, hj⟩)
-      (Weil.modKernelWeightAtRight (D.gridSpace 0 false (j + 1) j) (D.gridSpace 0 true j (j + 1))
-        (signedSpace D.E fun _ : Unit ↦ (-1) ^ (j + 1))
-        (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-          D.r_add_one D.t_odd j).symm (orderedGridSubdiagonalMatching_spec D.basisNumber D.k D.t D.m
-          D.r_add_one D.t_odd j)
-        (ThetaLift.gridNodeSpace_subdiagonal_eq_reindex (ι := D.GridIndex) D.gridSigns D.spaceY
-          (fun _ _ ↦ rfl) (D.gridSpace 0 true 0 0) j
-          (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m D.r_add_one D.t_odd j)
-          (orderedGridSubdiagonalMatching_spec D.basisNumber D.k D.t D.m D.r_add_one D.t_odd j)) (gridChar x.1 true j (D.GridIndex false (j + 1) j)) WeilData.upsilonU1
-        (gridModulus x.1) (1, (gridModulus x.1).flipScalar ^ (j + 1)) ((ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex)
-          (fun i ↦ (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-            D.r_add_one D.t_odd i).symm) D.gridDiagEquiv j).newRow S) p) z ((q true).formMap S true (D.gridSpace 0 true)
-        (fun a i ↦ kernelPair (D.gridParam true 0 a i) (D.gridSigns true 0 a i) true)
-        (fun a i ↦ transposedMove (D := D) (ϑ := x.1) (z := true) (a := a) (b := i))
-        (fun a i ↦ liftMove (D := D) (ϑ := x.1) (z := true) (a := a) (b := i)) x.2.2)
-      (transposedMove ((ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex)
-          (fun i ↦ (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-            D.r_add_one D.t_odd i).symm) D.gridDiagEquiv j).newMatrix S).toCols₂
-        (liftMove ((ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex)
-            (fun i ↦ (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-              D.r_add_one D.t_odd i).symm) D.gridDiagEquiv j).newMatrix S).toCols₁
-          ((q false).formMap S false (D.gridSpace 0 false)
-            (fun a i ↦ kernelPair (D.gridParam false 0 a i) (D.gridSigns false 0 a i) true)
-            (fun a i ↦ transposedMove (D := D) (ϑ := x.1) (z := false) (a := a) (b := i))
-            (fun a i ↦ liftMove (D := D) (ϑ := x.1) (z := false) (a := a) (b := i)) x.2.1)))
 
 open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The theta kernel is linear in the function `Ψ` on matrices modulo `𝔪`: it is the sum of the

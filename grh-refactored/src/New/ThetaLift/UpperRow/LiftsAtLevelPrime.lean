@@ -274,33 +274,6 @@ local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
 
 /-! ## Standard data -/
 
-/-- Let `φ` be an algebraic form on the definite space `X_j` of rank `n_j = D.n j`, and let `v` be a
-vector of the finite part of the Weil representation of `Hom (X_j, X_{j+1})`. For a function `Ψ` of
-matrices over `LocProd Σ_N`, the product of the completions at the conjugate induced places, write
-`θ Ψ` for the theta lift (`D.liftKernel ϑ j`) from `X_j` to `X_{j+1}` by `schrodingerOpAt Ψ v`. Let
-`Ψ = liftFn f` be a function `f` of matrices modulo `N`, read on integral matrices and extended by
-zero. Let `g`, `k` act on forms by right translation (`algFormRep`) through `embedGL`. Then `θ
-(T ↦ Ψ (k⁻¹ T g)) φ = (χ_{n_{j+1}} g / χ_{n_j} k) • k (θ Ψ (g⁻¹ φ))`, where
-`χ_r` is `χ (det ·) |det ·| ^ (-r / 2)` for the base change `χ` of the
-character of this lift. -/
-lemma lift_schrodingerOpAt_comp (j : ℕ) (v : (D.homX j).finitePart)
-    (f : Matrix (D.X (j + 1)) (D.X j) (Σ_N → ZMod D.N) → ℂ)
-    (g : GL (D.X j) (LocProd Σ_N))
-    (k : GL (D.X (j + 1)) (LocProd Σ_N)) (φ : D.FormX j) :
-    (D.liftKernel ϑ j).lift (schrodingerOpAt (P := Σ_N)
-        (fun T : Matrix (D.X (j + 1)) (D.X j) (LocProd Σ_N) ↦
-          liftFn f (k⁻¹.val * T * g.val)) v) φ =
-      (detCharAt (P := Σ_N) (ThetaLift.chainChar D.chiZero D.chiM D.gap ϑ (j + 1)).baseChange (D.n (j + 1)) g /
-        detCharAt (P := Σ_N) (ThetaLift.chainChar D.chiZero D.chiM D.gap ϑ (j + 1)).baseChange (D.n j) k) •
-        algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry (j + 1)) (embedGL k)
-          ((D.liftKernel ϑ j).lift (schrodingerOpAt (liftFn f) v)
-            (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry j) (embedGL g)⁻¹ φ)) := by
-  have h_even (i : ℕ) : Even (Fintype.card (D.X i)) := by grind [card_X, n_apply]
-  have h_space (i : ℕ) := Weil.Exchange.spaceChar_rankTwist
-    (ν := D.liftChar (ϑ.pow (j + 1)) (j + 1)) (h_even i).two_dvd
-  simpa only [↓h_space, ↓card_X, ThetaLift.chainChar] using
-    (D.liftKernel ϑ j).lift_schrodingerOpAt_comp_of_weilAction (liftKernel_ω ..) v f g k φ
-
 /-- Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite
 datum. -/
 noncomputable def schrodingerOpAtN (j : ℕ) :

@@ -167,11 +167,6 @@ variable {D}
 
 instance (j : ℕ) : Nonempty (D.Y j) := .map (BlockIndex.firstBlock j) inferInstance
 
-/-- The forms on U(Y_j) of the type given by the parameter `New.Data.paramY` and the signs of Y_j,
-with the Petersson product. -/
-abbrev FormY (j : ℕ) : Type :=
-  (D.spaceY j).Form (FormKernel.ofHC (D.paramY j) (D.signsY j))
-
 /-- Forms on `Y_j` of the conjugate type; they are paired with the forms of the lower chain. -/
 abbrev ConjFormY (D : Data P) (j : ℕ) : Type :=
   (D.spaceY j).Form (star (typeKernel (D.paramY j) (D.signsY j)))

@@ -300,13 +300,6 @@ the Hecke operator at each `(w, i)` acts by the scalar `p (w, i)`. -/
 def eigenPart (p : FinPlace D.E × ℕ → ℂ) : Submodule ℂ (D.PrincipalForm V) :=
   ⨅ x : FinPlace D.E × ℕ, ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V).eigenspace (p x)
 
-/-- A principal form lies in `eigenPart V p` exactly when each Hecke operator at `x` acts on it
-by the scalar `p x`. -/
-lemma mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V} :
-    y ∈ D.eigenPart V p ↔ ∀ x : FinPlace D.E × ℕ,
-      (heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V y = p x • y := by
-  simp only [eigenPart, mem_iInf, End.mem_eigenspace_iff]
-
 /-- Let `w` be a split place such that neither it nor its conjugate is a chosen place above the
 level `M`, let `q` be the norm of `w` and `r` the number of elements of `D.RowIndex`, the rank of
 `V`. A form `y` of principal level with Hecke eigensystem `p` is spherical at `w`, and for each
@@ -320,16 +313,6 @@ lemma hasHeckePolynomial_of_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y :
   hasHeckePolynomial_of_mem_iInf_eigenspace_heckeOperatorAtChosenLevel
     (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW V hy hw
 
-/-- Multiply the normalized Hecke factors for a list of pairs of competing eigensystems and
-coordinates. The former name `heckeProjection` referred to the projection onto `q` obtained
-when the listed coordinates distinguish `q` from all competing eigensystems under
-consideration. -/
-noncomputable def heckeSeparatingProduct (q : FinPlace D.E × ℕ → ℂ)
-    (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) : D.heckeAlgebra :=
-  coordinates.foldr (fun (e, x) T ↦
-    let Tₓ : D.heckeAlgebra := heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x
-    (q x - e x)⁻¹ • (T * Tₓ - e x • T)) 1
-
 /-- The forms of principal level with eigensystem `p` are stable under the group algebra of
 `D.chosenGL`. -/
 lemma principalRep_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
@@ -337,26 +320,6 @@ lemma principalRep_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.Princi
     (D.principalRep V).asAlgebraHom x y ∈ D.eigenPart V p :=
   levelRep_bot_apply_mem_iInf_eigenspace_heckeOperatorAtChosenLevel
     (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW V hy x
-
-/-- The simultaneous eigenspaces for distinct Hecke eigensystems are linearly independent. -/
-lemma iSupIndep_eigenPart : iSupIndep (D.eigenPart V) :=
-  iSupIndep.iInf _ fun x ↦
-    End.eigenspaces_iSupIndep ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V)
-
-/-- If the forms of principal level on `V` are finite-dimensional, only finitely many Hecke
-eigensystems occur in a subspace `N`. -/
-lemma finite_setOf_inf_eigenPart_ne_bot [Module.Finite ℂ (D.PrincipalForm V)]
-    (N : Submodule ℂ (D.PrincipalForm V)) :
-    {p : FinPlace D.E × ℕ → ℂ | N ⊓ D.eigenPart V p ≠ ⊥}.Finite :=
-  AutomorphicForm.finite_setOf_inf_iInf_eigenspace_ne_bot
-    (fun x ↦ (heckeOperatorAtChosenLevel
-      (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V) N
-
-/-- The Rayleigh quotient `⟨y, T_x y⟩ / ⟨y, y⟩` of the Hecke operator `T_x`, with value
-`0` for `y = 0`. The former name `heckeEigenvalue` referred to the value of this quotient
-on a nonzero eigenvector. -/
-noncomputable def heckeRayleighQuotient (y : D.PrincipalForm V) (x : FinPlace D.E × ℕ) : ℂ :=
-  inner ℂ y ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V y) / inner ℂ y y
 
 /-- Let `D` be admissible data with CM field `E = D.E`, and `V` a hermitian space over `E` with
 signs `s` at the infinite places. An eigensystem `p` assigns a complex number `p (w, i)` to each

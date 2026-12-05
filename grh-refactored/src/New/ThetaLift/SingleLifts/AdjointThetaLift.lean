@@ -253,37 +253,9 @@ lemma hasSum_inner_rallisOperator {s : ιW → ℤˣ} (j : ℕ) (V : Space D.E �
         have h := D.r_add_six_le_t
         omega)) x rfl
 
-/-- The lift is integration against the kernel: the lift of a form `y` of level `J_M` on `W_j` is
-the integral over `g` in `[U(W_j)]` of `y(g)` times the form `ThetaLift.DescentPair.vectorKernelForm` at
-`g`. -/
-theorem singleLift_eq_integral {j : D.LiftIndex}
-    (y : D.PrincipalForm (signedSpace D.E (D.signsW j))) :
-    D.singleLift ϑ j y = ∫ g : UnitaryGroups.G D.E (D.signsW j),
-      y.val g • (D.descentPair ϑ j).vectorKernelForm g ∂(signedSpace D.E (D.signsW j)).quotMeasure := by
-  have h_lift : D.singleLift ϑ j =
-      (D.descentPair ϑ j).thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) :=
-    dite_eq_left j.property
-  rw [h_lift]
-  exact (D.descentPair ϑ j).thetaLift_eq_integral (D.fitsParams_descentPair ϑ j) y.val
-
 end FixedTwist
 
 /-! ## Standard data -/
-
-variable (ϑ : ClassField.TameChar D.E (D.M * D.N)) in
-/-- For `1 ≤ j ≤ m`, a form `Ξ` on `V_j` has descent `θ Ξ = 0` exactly when it is orthogonal to the
-lifts of all forms of level `J_M` on `W_j`. -/
-theorem normalizedDescent_eq_zero_iff {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).FormV) :
-    (D.descentPair ϑ j).normalizedDescent Ξ = 0 ↔
-      ∀ y : D.PrincipalForm (signedSpace D.E (D.signsW j)), inner ℂ (D.singleLift ϑ j y) Ξ = 0 := by
-  let O := D.descentPair ϑ j
-  let : Module.Finite ℂ (O.PrincipalFormW D.paramW) :=
-    (inferInstance : Module.Finite ℂ (D.PrincipalForm (signedSpace D.E (D.signsW j))))
-  have h_lift : D.singleLift ϑ j = O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) :=
-    dite_eq_left j.property
-  rw [h_lift]
-  exact O.normalizedDescent_eq_zero_iff_inner_thetaLiftAtPrincipalLevel_eq_zero
-    (D.fitsParams_descentPair ϑ j) Ξ
 
 /-- Let `ϑ` be a tame character, that is a weight `0` character of `U(1)(𝔸)` that is at most tamely
 ramified, at a finite set of places, and let `j` lie in `D.LiftIndex`, the integers `1, …, m` for

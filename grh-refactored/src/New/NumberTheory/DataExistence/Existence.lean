@@ -238,7 +238,7 @@ lemma q₁_mul_d_le (h_scale : P.IsLargeScale n y W) (hs : s ≤ 32 * y) :
 
 /-- At a large scale `W`, `2 ^ s ≤ W ^ n` for `s ≤ 32 y`, as `2 ^ s` divides `q₁ d`. -/
 lemma two_pow_le (h_scale : P.IsLargeScale n y W) (hs : s ≤ 32 * y) : 2 ^ s ≤ W ^ n :=
-  (h_scale.q₁_mul_d_le hs).trans' <| mod_cast Nat.le_of_dvd (mul_pos (NeZero.pos _) P.d_prime.pos)
+  (h_scale.q₁_mul_d_le hs).trans' <| mod_cast Nat.le_of_dvd (mul_pos (NeZero.pos _) (Fact.out : P.d.Prime).pos)
     (((pow_dvd_pow 2 s.le_succ).trans P.two_pow_dvd_q₁).mul_right P.d)
 
 /-- Let `W` be a large scale for `y` with exponent `n` under the parameters `P`
@@ -261,7 +261,7 @@ lemma firstMultiple_log_log_bounds (h_scale : P.IsLargeScale n y W) (hs : s ≤ 
       log b ∈ Set.Icc (W ^ 6) (W ^ 6 + 1) ∧
       log (log b) ∈ Set.Icc (6 * log W) (6 * log W + 1) := by
   have hq₁_le : P.q₁ s ≤ W ^ n := by
-    grw [Nat.le_mul_of_pos_right (P.q₁ s) P.d_prime.pos, h_scale.q₁_mul_d_le hs]
+    grw [Nat.le_mul_of_pos_right (P.q₁ s) (Fact.out : P.d.Prime).pos, h_scale.q₁_mul_d_le hs]
   obtain ⟨⟨⟨hb_dvd, hb_lt⟩, hb_min⟩, h_log⟩ :=
     New.firstMultiple_log_log_bounds (NeZero.pos (P.q₁ s)) h_scale.one_le h_scale.add_one_le
       hq₁_le hx₁ hx₁_le
@@ -432,7 +432,7 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
   have hx_pos : (0 : ℝ) < x := by linarith [log_le_self x.cast_nonneg]
   have hW_le : W ≤ exp (log x / 2) :=
     (log_le_iff_le_exp hW_pos).1 (by linarith [log_nonneg hW_one, h_scale.log_W_le])
-  -- ranks and field; `W ≤ m ≤ 2 ^ s ≤ W ^ n` and `q₂ s ^ 2 ≤ W ^ n`
+  -- Choose the ranks and tower exponent, and bound `m` by `W ^ n`.
   obtain ⟨hm, hr, -, hr_upper, hs⟩ :=
     reductionRanks_spec (y := log x) (by linarith)
   let m := binaryPowerAtLeastExpHalf (log x)
@@ -446,11 +446,11 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
   have hm_le : m ≤ W ^ n :=
     h_two_pow.trans' (mod_cast (Nat.le_self_pow (by norm_num) m).trans h_pow.ge)
   have hm_lower : exp (log x / 2) ≤ m := hm.1.2
-  -- places
+  -- Choose sparse places and bound their number before fixing the second scale.
   let T := P.sparsePlaces s n W
   obtain ⟨h_class_T, h_card, h_sparse⟩ := P.sparsePlaces_ranks_spec (by linarith) h_scale.n_pos
     hm_lower hr_upper h_pow hs hW_le h_two_pow (by linarith) h_scale.pow_le h_scale.mul_two_pow_le
-  -- The ranks and sparse places are already determined, before the second scale is chosen.
+  -- For each second scale, choose the digit bound and control the place weights.
   refine ⟨m, r, s, T, h_card, fun x₁ hx₁_lower hx₁_upper ↦ ?_⟩
   have hx₁_pos : (0 : ℝ) < x₁ := by linarith [log_le_self x₁.cast_nonneg]
   have hx₁_le : (x₁ : ℝ) ≤ exp W := (log_le_iff_le_exp hx₁_pos).1 hx₁_upper
@@ -468,7 +468,7 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
   let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / x₁
   have hκ (τ : P.Φ s) : (κ τ : ℝ) ∈ Set.Icc 1 (exp L) := by
     simpa [hb_eq] using ite_mul_div_mem_Icc (mod_cast hx_pos) hx_le hb_ge (τ ∈ T)
-  -- primes and level, from windows that start in `[L, 24 m L] ⊆ [W, W ^ (n + 7)]`
+  -- Restrict the prime-window input to the needed modulus and starts in `[L, 24 m L]`.
   replace h_window (U : ℝ) (h_lower : L ≤ U) (h_upper : U ≤ 24 * m * L) :
       ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W) := by
     have h_top : 24 * L ≤ W ^ 7 := by
@@ -479,6 +479,7 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
     refine h_window _ (by omega) (mod_cast h_modulus) U ⟨by linarith, ?_⟩
     calc U ≤ m * (24 * L) := by linarith
       _ ≤ W ^ (n + 7) := by grw [hm_le, h_top, pow_add]
+  -- Choose the prime pair and its norm element, then the level prime and its norm element.
   have h_classNumber_le : (2 * classNumber P.K + 2) * W ≤ L := by
     grw [h_scale.classNumber_le, ← sq, hL_sq]
   obtain ⟨p₀, p₁, α, h_ne, hp₀, hp₁, h_norm⟩ := P.exists_prime_pair_norm s hW_pos h_classNumber_le

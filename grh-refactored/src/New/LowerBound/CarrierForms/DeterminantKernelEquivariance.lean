@@ -129,8 +129,7 @@ open NumberField (InfinitePlace)
 
 /-- A rational change of the definite points acts on the kernel coordinates
 by the Weyl representation. The determinant powers of the stacked product
-cancel the character powers at every infinite place. Formerly the equivariance
-proof in `New.Data.modKernelBilin_stackedDetProdCoords_equivariant`. -/
+cancel the character powers at every infinite place. -/
 lemma modKernelBilin_stackedDetProdCoords_change_basis
     {E a L N : Type} [Field E] [CMType E] [WeilData E]
     [Fintype a] [DecidableEq a] [Fintype L] [DecidableEq L]
@@ -195,55 +194,5 @@ lemma modKernelBilin_stackedDetProdCoords_change_basis
   rw [h_rep, h_smul, h_smul, mulVec_smul, mulVec_smul, h_coords]
 
 end ThetaLift.Rows
-
-/-! ## Standard data -/
-
-namespace New.Data
-
-open Matrix MvPolynomial Finset Rows ComplexConjugate Complex RingHom
-variable {P : Parameters} {D : Data P} {ϑ : ClassField.TameChar D.E (D.M * D.N)}
-
-/-- Equivariance under rational points. Let Γ and γ' be rational unitary points of the definite
-spaces W^add and V″, and let the constant rows built from Y' be those built from Y multiplied by
-diag(1, Γ)ᵀ at each place. Then γ'⁻¹, acting on vectors of weight μ⁺, carries the complex conjugate
-of the vector l ↦ c 𝖪[H·ζ_l](Γ g, γ' h) for Y' to that of l ↦ c 𝖪[H·ζ_l](g, h) for Y. Here 𝖪 is the
-theta kernel `modKernelBilin` of (W^add, V″) for the datum Ψ modulo 𝔪, with both characters
-`firstFactorChar (D.liftChar ϑ j) D.t D.k j`, and ζ = `stackedDetProdCoords`. -/
-lemma modKernelBilin_stackedDetProdCoords_equivariant (j : D.LiftIndex) (i : (Exchange.RowChoice D.m D.reducedHalfGap D.piM))
-    {Y Y' : Matrix (FlatIndex D.m) (FlatIndex D.m) D.E} {𝔪 : Modulus D.E}
-    (Ψ : Matrix (FirstFactorIndex D.RowIndex D.m j) (AddedIndex D.m j) 𝔪.ResidueRing → ℂ)
-    (Γ : U (stdSpace D.E (AddedIndex D.m j)).J) (γ' : U (stdSpace D.E (FirstFactorIndex D.RowIndex D.m j)).J)
-    (g : Gf D.E (AddedIndex D.m j)) (h : Gf D.E (FirstFactorIndex D.RowIndex D.m j)) (c : ℂ) (H : ℤ)
-    (h_rows : Exchange.constantRows D.m j (D.posRank j) (untwistedDescentPair j).colsPlus (Exchange.RowChoice.rows i) Y' = fun (τ : D.Φ) (k : (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap)) ↦
-      Exchange.constantRows D.m j (D.posRank j) (untwistedDescentPair j).colsPlus (Exchange.RowChoice.rows i) Y τ k *
-        (fromBlocks 1 0 0 ((Γ : Matrix (AddedIndex D.m j) (AddedIndex D.m j) D.E).map (Φ τ)))ᵀ) :
-    (stdSpace D.E (FirstFactorIndex D.RowIndex D.m j)).weightRep (untwistedDescentPair j).colsPlus 0 γ'⁻¹
-        (star (c • modKernelBilin (stdSpace D.E (AddedIndex D.m j)) (stdSpace D.E (FirstFactorIndex D.RowIndex D.m j))
-          (firstFactorChar (D.liftChar ϑ j) D.t D.k j) (firstFactorChar (D.liftChar ϑ j) D.t D.k j) 𝔪
-            (1, (stdSpace D.E (AddedIndex D.m j)).embFin Γ * g)
-          (1, (stdSpace D.E (FirstFactorIndex D.RowIndex D.m j)).embFin γ' * h) Ψ ∘
-            (H • (Exchange.stackedDetProdCoords (untwistedDescentPair j).colsPlus
-          (Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j) (Exchange.rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos))
-          (Exchange.constantRows D.m j (D.posRank j) (untwistedDescentPair j).colsPlus (Exchange.RowChoice.rows i) Y'))))) =
-      star (c • modKernelBilin (stdSpace D.E (AddedIndex D.m j)) (stdSpace D.E (FirstFactorIndex D.RowIndex D.m j))
-        (firstFactorChar (D.liftChar ϑ j) D.t D.k j) (firstFactorChar (D.liftChar ϑ j) D.t D.k j) 𝔪 (1, g) (1, h) Ψ ∘
-          (H • (Exchange.stackedDetProdCoords (untwistedDescentPair j).colsPlus
-          (Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j) (Exchange.rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos))
-          (Exchange.constantRows D.m j (D.posRank j) (untwistedDescentPair j).colsPlus (Exchange.RowChoice.rows i) Y)))) := by
-  have h_char : (firstFactorChar (D.liftChar ϑ j) D.t D.k j).HasWeight
-      (fun τ ↦ -(Fintype.card (Exchange.DetIndex
-        (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) : ℤ))
-      (D.liftTamePart ϑ j) := by
-    simpa only [← sub_eq_add_neg, firstFactorChar_weight_eq_neg_card_detIndex] using
-      firstFactorChar_hasWeight ϑ j
-  exact ThetaLift.Rows.modKernelBilin_stackedDetProdCoords_change_basis
-    (untwistedDescentPair j).colsPlus
-    (Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j)
-      (Exchange.rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos))
-    (Exchange.constantRows D.m j (D.posRank j) (untwistedDescentPair j).colsPlus (Exchange.RowChoice.rows i) Y)
-    (Exchange.constantRows D.m j (D.posRank j) (untwistedDescentPair j).colsPlus (Exchange.RowChoice.rows i) Y')
-    h_char Ψ Γ γ' g h c H h_rows
-
-end New.Data
 
 end

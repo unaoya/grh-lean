@@ -264,11 +264,6 @@ abbrev gain : ℝ :=
 p ≡ ±1 modulo m. -/
 def IsPlusMinusOneModLifts : Prop := D.m ∣ p - 1 ∨ D.m ∣ p + 1
 
-open scoped Classical in
-/-- The unit of the allowed losses at a non-split p < x₁: f a (log b)²/p, times m if p ≡ ±1 modulo
-m. -/
-def loss : ℝ := D.f * D.logB ^ 2 * (D.a / p * (if D.IsPlusMinusOneModLifts p then D.m else 1))
-
 /-- The least natural number 𝔯 with m ≤ p^𝔯 (for p > 1). -/
 def ceilLogLifts : ℕ := p.clog D.m
 
@@ -292,18 +287,10 @@ infinite place named by −p^e is an a-place. -/
 def IsExceptional : Prop :=
   chiK P.d p = -1 ∧ ¬D.IsPlusMinusOneModLifts p ∧ Odd (D.o₀ p) ∧ D.o₀ p ≤ D.ceilLogLifts p
 
-/-- A collision outside ev: e lies in I_p = `ThetaFunction.positivePartnerExponents`, and both τ and its
-product with the place named by −p^e are a-places not in ev. -/
-abbrev IsCollision (ev : Finset D.Φ) (τ : D.Φ) (e : ℕ) : Prop :=
-  ThetaFunction.IsCollision P.d p D.aPlaces ev (fun e ↦ D.placeOfInt (-p ^ e)) τ e
-
 /-- The sum of a/p^e over all pairs (τ, e) that are collisions outside ev
-(`New.Data.IsCollision`). -/
+(`ThetaFunction.IsCollision`). -/
 abbrev collisionSum (ev : Finset D.Φ) : ℝ :=
   ThetaFunction.collisionSum P.d p D.a D.aPlaces ev (fun e ↦ D.placeOfInt (-p ^ e))
-
-/-- The collision loss across all lifts when no a-place has its long row erased. -/
-def collisionLoss : ℝ := D.m * D.collisionSum p ∅
 
 end
 

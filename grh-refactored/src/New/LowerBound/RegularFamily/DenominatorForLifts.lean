@@ -7,11 +7,11 @@ public import New.LowerBound.RegularFamily.LiftSettings
 public import New.ThetaLift.PairLifts.RankOneProjectionBound
 
 /-!
-# Projection denominators for the admissible data
+# Projection denominators for lift generators
 
-Apply the operator construction to lifts with the level, characters and weight bounds of `D`.
-The classes of local lattices and the odd classes give the valuation allowance, and the
-standard class-stabiliser multiple clears the integral pairings.
+The operator construction bounds the denominators for the projection to the lift space and
+for the main-pair lines. The local lattice defects and the odd classes give the valuation
+allowance, and the common class-stabiliser multiple clears the integral pairings.
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -294,6 +294,18 @@ lemma IsLiftSetting.tamePart_twistPlace_eq
   obtain ⟨j, -, hj⟩ := hc.tameExponent_spec
   simp [hj, h_ω _ h_not_chosen]
 
+/-- The split level of the projection operators has a common inertia order for
+both ranks, trivial tame characters off the chosen places and at most
+`4 * Core.numInfPlaces F` places over the level primes. -/
+structure LiftLevel.HasProjectionLevel {F : Type} [Field F] [CMType F]
+    (level : LiftLevel F) (ranks : LiftRankBounds)
+    (ω : (w : FinPlace F) → MulChar (ResField w) ℂ) (groupOrder : ℕ) : Prop where
+  isSplit : level.IsSplit
+  isCommonInertiaOrder : level.IsCommonInertiaOrder (max ranks.r (ranks.t - 1)) groupOrder
+  tamePart_eq_one_off : ∀ w ∉ level.chosenPlaces, ω w = 1
+  card_placesAboveLevel_le : ∀ T : Finset (FinPlace F), (T : Set (FinPlace F)) ⊆ level.placesAboveLevel →
+    T.card ≤ 4 * Core.numInfPlaces F
+
 open Period Lift CoeffRing NumberField in
 open scoped NumberField in
 /-- Lift generators give a scalar operator on each generator that takes the projected integral
@@ -311,14 +323,10 @@ lemma exists_integral_projection_operator
     (apart : IsConjApart (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace F)))
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     -- Level, twist and generators
-    (h_split : level.IsSplit)
-    (h_groupOrder : level.IsCommonInertiaOrder (max ranks.r (ranks.t - 1)) groupOrder)
+    (h_level : level.HasProjectionLevel ranks ω groupOrder)
     (chosenGL_dvd : Nat.card (O.ChosenGL r) ∣ groupOrder)
     (classAut_dvd : ∀ g : Gf F n, Nat.card (classAut (stdSpace F n).Γf (stdLevel F n) g) ∣ groupOrder)
-    (h_ω : ∀ w ∉ level.chosenPlaces, ω w = 1)
     {bad : Finset (FinPlace F)} (h_bad : placesDividing F p ∪ level.placesAboveLevel ⊆ bad)
-    (h_count : ∀ T : Finset (FinPlace F), (T : Set (FinPlace F)) ⊆ level.placesAboveLevel →
-      T.card ≤ 4 * Core.numInfPlaces F)
     {ram sel : ENNReal} (hϑ : IsAuxTwist bad ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
     (h_span : Z ≤ span ℂ
       (liftGenerators level ranks weights ω (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q apart)
@@ -328,10 +336,7 @@ lemma exists_integral_projection_operator
       groupOrder ϑ O E Z sel v₀ d₀) (hv₀_ne : v₀ ≠ 0)
     -- Weights and jumps
     (windows : LiftJumpWindows F)
-    (h_weight : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
-      weights.weight i (InfinitePlace.mk σ) = windows.start i σ + 2 * ranks.t)
-    (h_far : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
-      weights.halfGap / 2 + ranks.t < weights.weight i (InfinitePlace.mk σ))
+    (h_windows : windows.HasWeightEndpoints ranks weights)
     (h_letters : ∀ {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
       {e : F →+* PadicAlgCl p}, IsCompletionGroup e 𝒥.toGp →
       ∀ᶠ A : CoeffRing p in Filter.atTop,
@@ -381,7 +386,7 @@ lemma exists_integral_projection_operator
     (tameDefectValuationCoefficient ranks.r ranks.t weights.halfGap)
     ranks.m ranks.k weights.halfGap windows.highBase
   let localDefect := localDefectPerRankBound (Core.numInfPlaces F) defect
-  let _ : NeZero groupOrder := ⟨h_groupOrder.pos.ne'⟩
+  let _ : NeZero groupOrder := ⟨h_level.isCommonInertiaOrder.pos.ne'⟩
   let places := LevelPlaces.ofFamilyAndFinset chosen ϑ.Q apart
   set A : Set O.FormV := liftGenerators level ranks weights ω places groupOrder ϑ O E Z ⊤ with hA
   have hZ : span ℂ A = Z := span_eq_of_le _ (fun y ⟨_, hy⟩ ↦ hy.mem) h_span
@@ -399,12 +404,12 @@ lemma exists_integral_projection_operator
   obtain ⟨x₀, hx₀⟩ := h_system
   have : Nonempty n := card_pos_iff.1 O.rank_lt.pos
   have h_chosen (i : O.ChosenIndex) : O.chosenPlace i ∈ level.placesAboveLevel :=
-    h_split.chosen_above_level (hc.chosenPlace_mem i)
+    h_level.isSplit.chosen_above_level (hc.chosenPlace_mem i)
   let B := baseLevelOfLabels O groupOrder c classAut_dvd
   obtain ⟨h_base, h_int, h_rep⟩ := baseLevelOfLabels_spec
     (fun _ ↦ (star_mem_placesAbovePrimes level.levelPrime).2) h_chosen h_bad
     hc.range_twistPlace_ofFamilyAndFinset hϑ.1 ϑ.hasWeight ϑ.tamePart_eq_one ϑ.tamePart_ne_one
-    (hc.tamePart_twistPlace_eq h_ω)
+    (hc.tamePart_twistPlace_eq h_level.tamePart_eq_one_off)
     hc.not_isRoot_scaledTypePoly chosenGL_dvd classAut_dvd
   have hx₀_mem : x₀ ∈ 𝓧 := ⟨v₀, ⟨d₀, hv₀.mono le_top⟩, hx₀⟩
   have hx₀_base : x₀ ∈ B.Eigensystem ![] :=
@@ -420,9 +425,9 @@ lemma exists_integral_projection_operator
   have h_length_le : ranks.t ≤ weights.halfGap := by omega
   obtain ⟨g₁, hg₁_gen, hg₁_dvd⟩ :=
     exists_cyclotomicGenerator_pow_sub_one_dvd_of_prime_powers (p := p)
-      h_cyclotomic h_split.levelPrime_prime (h_split.levelPrime_injective.ne (by decide))
-      h_split.norm_eq_levelPrime h_groupOrder.pos
-      (fun i d hd ↦ h_groupOrder.pow_sub_one_dvd i d hd.1
+      h_cyclotomic h_level.isSplit.levelPrime_prime (h_level.isSplit.levelPrime_injective.ne (by decide))
+      h_level.isSplit.norm_eq_levelPrime h_level.isCommonInertiaOrder.pos
+      (fun i d hd ↦ h_level.isCommonInertiaOrder.pow_sub_one_dvd i d hd.1
         ((show d ≤ ranks.t - 1 by have := hd.2; omega).trans (le_max_right _ _)))
       (h_conductor_le.trans h_halfGap_le_sq) (h_length_le.trans h_halfGap_le_sq)
   have h_rank : O.rankDiff ≤ ranks.t := hc.rank_le.2
@@ -437,11 +442,12 @@ lemma exists_integral_projection_operator
       HasLiftLocalDefectBound (fun y : B.Eigensystem u ↦ normalisedRep O y.val.galRep)
         R ϵ x localDefect :=
     eventually_exists_inClass_sum_dualDefect_le (level := level) (ranks := ranks) hc
-      h_split.norm_eq_levelPrime h_split.above_level_chosen_or_conj
-      h_split.levelPrime_prime h_split.levelPrime_injective hR.t_le hR.toIsConjSelfDualOfLevel
+      h_level.isSplit.norm_eq_levelPrime h_level.isSplit.above_level_chosen_or_conj
+      h_level.isSplit.levelPrime_prime h_level.isSplit.levelPrime_injective hR.t_le hR.toIsConjSelfDualOfLevel
       (fun y : B.Eigensystem u ↦ (h_rep K u hu y.val y.prop).1) ϵ x (defect := defect)
       (fun v ↦ normLength_dualDefect_le_of_isSummandClass (localChart p F v).inducesPlace.2
-        hR.toIsMainSummandWeights windows h_weight h_far h_pos hk h_three_t h_sq h_low h_sizes
+        hR.toIsMainSummandWeights windows h_windows.weight_eq_start_add h_windows.halfGap_add_lt_weight
+        h_pos hk h_three_t h_sq h_low h_sizes
         (h_letters (localChart p F v).inducesPlace.2)
         (h_inertia (localChart p F v).inducesPlace.2) (fun j _ ↦ h_large j)
         (fun j hj {_} hx hx_le ↦
@@ -452,9 +458,9 @@ lemma exists_integral_projection_operator
   obtain ⟨J, _, L, s, h_val, h_op⟩ := exists_ellVal_le_and_diagOp_mem_ellIntegralForm
     (level := level) (ranks := ranks) (weights := weights) (levelPlaceCount := 4 * Core.numInfPlaces F)
     (h := cyclotomicLossExponent p (weights.halfGap ^ 2) groupOrder)
-    hc h_split.norm_eq_levelPrime h_split.above_level_chosen_or_conj
-    (h_groupOrder.of_le (le_max_left _ _))
-    (fun _ hv ↦ h_bad (.inr hv)) h_count hϑ h_cyclotomic h_gap h_inf h_small hg₁_gen
+    hc h_level.isSplit.norm_eq_levelPrime h_level.isSplit.above_level_chosen_or_conj
+    (h_level.isCommonInertiaOrder.of_le (le_max_left _ _))
+    (fun _ hv ↦ h_bad (.inr hv)) h_level.card_placesAboveLevel_le hϑ h_cyclotomic h_gap h_inf h_small hg₁_gen
     (fun a ha ↦ hg₁_dvd a (Set.Ioo_subset_Ioo_right h_rank ha))
     h_oddBound (h_odd_length.mono fun _ h a ha ν ↦ h a (ha.trans_le h_rank) ν) (𝓧 := 𝓧) (x₀ := x₀)
     (fun x ⟨v, ⟨d, hd⟩, hvx⟩ ↦ by
@@ -564,19 +570,12 @@ under the integral projection operator estimates for the split level.
 Construct the operator at each nonzero lift generator and assemble them on the span. -/
 theorem denominatorLe_of_lift_generators
     -- Level and twist
-    (h_split : level.IsSplit)
-    (h_groupOrder : level.IsCommonInertiaOrder (max ranks.r (ranks.t - 1)) groupOrder)
-    (h_ω : ∀ w ∉ level.chosenPlaces, ω w = 1)
+    (h_level : level.HasProjectionLevel ranks ω groupOrder)
     {bad : Finset (FinPlace F)} (h_bad : placesDividing F p ∪ level.placesAboveLevel ⊆ bad)
-    (h_count : ∀ T : Finset (FinPlace F), (T : Set (FinPlace F)) ⊆ level.placesAboveLevel →
-      T.card ≤ 4 * Core.numInfPlaces F)
     (hϑ : IsAuxTwist bad ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
     -- Weights and jumps
     (windows : LiftJumpWindows F)
-    (h_weight : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
-      weights.weight i (InfinitePlace.mk σ) = windows.start i σ + 2 * ranks.t)
-    (h_far : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
-      weights.halfGap / 2 + ranks.t < weights.weight i (InfinitePlace.mk σ))
+    (h_windows : windows.HasWeightEndpoints ranks weights)
     (h_letters : ∀ {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
       {e : F →+* PadicAlgCl p}, IsCompletionGroup e 𝒥.toGp →
       ∀ᶠ A : CoeffRing p in Filter.atTop,
@@ -658,14 +657,14 @@ theorem denominatorLe_of_lift_generators
       (fun _ ⟨⟨_, hd⟩, _⟩ ↦ hd.mem) h_span_ne
       (fun _ ⟨⟨d, hd⟩, _⟩ ↦ ⟨d.eigenvalues, hd.hecke_spec.1⟩)
       (fun w ⟨⟨d, hd⟩, hw_ne⟩ ↦ by
-        obtain ⟨G, hG_eig, hG_bound, hG_int⟩ := exists_integral_projection_operator ϑ apart h_split
-          h_groupOrder (chosenGL_dvd w d hd) (classAut_dvd w d hd _ le_rfl) h_ω h_bad h_count
-          hϑ h_sel_ne_top h_span_top hd hw_ne windows h_weight h_far h_letters h_primary_ne
+        obtain ⟨G, hG_eig, hG_bound, hG_int⟩ := exists_integral_projection_operator ϑ apart h_level
+          (chosenGL_dvd w d hd) (classAut_dvd w d hd _ le_rfl) h_bad
+          hϑ h_sel_ne_top h_span_top hd hw_ne windows h_windows h_letters h_primary_ne
           h_primary h_inertia h_large h_three_t h_low h_sizes h_cyclotomic
           h_conductor_gap h_inf h_oddBound h_odd_length
         exact ⟨G, fun u ⟨⟨d', hd'⟩, _⟩ ↦ hG_eig u d' (hd'.mono le_top), hG_bound, hG_int⟩)
   obtain ⟨d, hd⟩ := hv
-  exact denominatorLe_projectionDenominatorValuationBound ι h_groupOrder.pos.ne'
+  exact denominatorLe_projectionDenominatorValuationBound ι h_level.isCommonInertiaOrder.pos.ne'
     (classAut_dvd v d hd _ levelOf_le_stdLevel) Λ h_eig h_int (h_budget v d hd)
 
 /-- At an auxiliary twist, the good lift space and the main-pair lines satisfy
@@ -673,19 +672,12 @@ theorem denominatorLe_of_lift_generators
 The main summands give lift generators for both denominator estimates. -/
 theorem _root_.ThetaLift.Selmer.HasProjectionAndPairingBounds.of_lift_summands
     -- Level and twist
-    (h_split : level.IsSplit)
-    (h_groupOrder : level.IsCommonInertiaOrder (max ranks.r (ranks.t - 1)) groupOrder)
-    (h_ω : ∀ w ∉ level.chosenPlaces, ω w = 1)
+    (h_level : level.HasProjectionLevel ranks ω groupOrder)
     {bad : Finset (FinPlace F)} (h_bad : placesDividing F p ∪ level.placesAboveLevel ⊆ bad)
-    (h_count : ∀ T : Finset (FinPlace F), (T : Set (FinPlace F)) ⊆ level.placesAboveLevel →
-      T.card ≤ 4 * Core.numInfPlaces F)
     (hϑ : IsAuxTwist bad ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
     -- Weights and jumps
     (windows : LiftJumpWindows F)
-    (h_weight : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
-      weights.weight i (InfinitePlace.mk σ) = windows.start i σ + 2 * ranks.t)
-    (h_far : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
-      weights.halfGap / 2 + ranks.t < weights.weight i (InfinitePlace.mk σ))
+    (h_windows : windows.HasWeightEndpoints ranks weights)
     (h_letters : ∀ {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
       {e : F →+* PadicAlgCl p}, IsCompletionGroup e 𝒥.toGp →
       ∀ᶠ A : CoeffRing p in Filter.atTop,
@@ -770,14 +762,14 @@ theorem _root_.ThetaLift.Selmer.HasProjectionAndPairingBounds.of_lift_summands
     HasProjectionAndPairingBounds ι.ιℓ O e₀ Z pairData liftVector projectionBound mainPairBound := by
   classical
   have h_projection := denominatorLe_of_lift_generators (bound := bound)
-    ϑ apart h_split h_groupOrder h_ω h_bad h_count hϑ h_sel_ne_top windows h_weight h_far h_letters
+    ϑ apart h_level h_bad hϑ h_sel_ne_top windows h_windows h_letters
     h_primary_ne h_primary h_inertia h_large h_three_t h_low h_sizes h_cyclotomic
     h_conductor_gap h_inf h_oddBound h_odd_length
     (le_span_liftGenerators_of_mainSummands h_char h_lift_span h_summand)
     chosenGL_dvd classAut_dvd h_budget
   refine ⟨h_projection.clearsProjection h_projection_budget, fun a _ _ hΞ hΞ' ↦ ?_⟩
   have h_pair := denominatorLe_of_lift_generators (bound := bound)
-    ϑ apart h_split h_groupOrder h_ω h_bad h_count hϑ h_sel_ne_top windows h_weight h_far h_letters
+    ϑ apart h_level h_bad hϑ h_sel_ne_top windows h_windows h_letters
     h_primary_ne h_primary h_inertia h_large h_three_t h_low h_sizes h_cyclotomic
     h_conductor_gap h_inf h_oddBound h_odd_length
     (span_pairLift_le_span_liftGenerators (pairData a) (h_pair_char a)
@@ -788,6 +780,116 @@ theorem _root_.ThetaLift.Selmer.HasProjectionAndPairingBounds.of_lift_summands
       (exp_le_exp.2 (h_pair_budget a))
 
 end ProjectionDenominators
+
+section CyclotomicProjectionDenominators
+
+open Period Lift CoeffRing NumberField
+open scoped NumberField
+
+variable {P : Parameters} {stage p levelModulus : ℕ} [ThePrime p] [ι : PadicIso p]
+    {level : LiftLevel (P.E stage)} {ranks : LiftRankBounds} {weights : LiftWeightSchedule (P.E stage)}
+    {ω : (w : FinPlace (P.E stage)) → MulChar (ResField w) ℂ} {groupOrder : ℕ}
+    {I : Type} [Fintype I] {chosen : I → FinPlace (P.E stage)}
+    {ram sel : ENNReal} (ϑ : ClassField.Twist (P.E stage) levelModulus)
+    (apart : IsConjApart (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace (P.E stage))))
+
+/-- At an auxiliary twist in a cyclotomic tower, lifts with a sparse set of high
+places have projection and main-pair denominator bounds. The high-place signs
+give the Kummer letters, the conductor congruence splits the level completions,
+and the odd-class allowance is the bound for the tower conductor. -/
+theorem _root_.ThetaLift.Selmer.HasProjectionAndPairingBounds.of_lift_summands_at_cyclotomicTower
+    -- Level and twist
+    (h_level : level.HasProjectionLevel ranks ω groupOrder)
+    {bad : Finset (FinPlace (P.E stage))} (h_bad : placesDividing (P.E stage) p ∪ level.placesAboveLevel ⊆ bad)
+    (hϑ : IsAuxTwist bad ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
+    -- Weights and jumps
+    (windows : LiftJumpWindows (P.E stage))
+    (h_windows : windows.HasWeightEndpoints ranks weights)
+    (h_sparse : P.IsSparse stage (ranks.k * ranks.t) windows.highPlaces)
+    (h_class : ∀ τ ∈ windows.highPlaces, P.placeClass (P.q₀.dvd_mul_right (towerDeg stage)) τ = -1)
+    (h_degree : Nat.card ((P.E stage) →+* ℂ) ≤ weights.halfGap)
+    (h_cutoff : P.q₀ * P.d ≤ ranks.k * ranks.t) (h_gap : weights.halfGap ^ 3 ≤ (2 ^ stage) ^ 12)
+    -- Local defect bounds
+    {primary : ℕ} (h_primary_ne : primary ≠ 0) (h_primary : ∀ i, level.levelPrime i ∣ primary)
+    (h_split_mod : ∀ j, level.levelPrime j ≡ 1 [MOD P.q₁ stage * P.d])
+    (h_large : ∀ j, ∀ i ≤ ranks.m, ∀ σ : (P.E stage) →+* ℂ,
+      windows.start i σ + 6 * (4 * ranks.t + (weights.halfGap ^ 2 + 1)) +
+        ranks.r ^ 2 * ((ranks.r + ranks.t) * ranks.r + 1) ^ 2 + 2 < level.levelPrime j)
+    (h_three_t : 3 * ranks.t ≤ weights.halfGap)
+    (h_low : 2 * ranks.m * (2 * weights.halfGap) ≤ weights.halfGap ^ 2)
+    (h_sizes : ∀ i ≤ ranks.m, CrystallineSizes (ranks.k * ranks.t) ranks.m weights.halfGap
+      windows.otherBase windows.highBase (windows.shift i) (weights.halfGap ^ 2 + 1) (4 * ranks.t))
+    (h_conductor_gap : P.q₁ stage * P.d + ranks.t < weights.halfGap)
+    (h_inf : 4 ≤ Core.numInfPlaces (P.E stage))
+    {r n Pair : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {pairRank : Pair → Type} [∀ a, Fintype (pairRank a)] [∀ a, DecidableEq (pairRank a)]
+    {O O₀ : DescentPair (P.E stage) r n} {e₀ : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
+    {pairData : ∀ a, LValueData (P.E stage) (pairRank a)} {pairRef : ∀ a, DescentPair (P.E stage) Unit (pairRank a)}
+    {liftVector : ∀ a, (pairData a).descentPair.FormV}
+    {occurs : (FinPlace (P.E stage) × ℕ → ℂ) → Prop} {R : Pair → GalRep p (P.E stage) Unit}
+    {bound : NNReal} {projectionBound mainPairBound : ℝ}
+    (h_char : O.u1Char = O₀.u1Char * ϑ.toAutChar)
+    (h_lift_span : Z ≤ span ℂ {y ∈ Z |
+      (∃ c, y ∈ (typeProjection O c).range ∧ level.IsLiftSetting ranks ω O c
+        (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q apart) ϑ.tamePart ∧
+        (typeProjection O c).range ≤ (O.groupAlgAction e₀).range) ∧
+      ∃ q, occurs q ∧ O.HasLiftHeckePolynomial y (fun w i ↦ q (w, i))})
+    (h_summand : ∀ q, occurs q → ∃ T : GalRep p (P.E stage) r,
+      IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O₀
+        (fun w i ↦ q (w, i)) T ∧
+      ∃ (γ : Gal(Ω/(P.E stage))) (ζ : intQpBar p),
+        HasDivisibleSelmerLengthLe level.placesAboveLevel ϑ.invAvatar T ϑ.Q γ ζ sel)
+    (h_pair_char : ∀ a, (pairData a).descentPair.u1Char = (pairRef a).u1Char * ϑ.toAutChar)
+    (h_pair_setting : ∀ a, level.IsLiftSetting ranks ω (pairData a).descentPair
+      (fun _ ↦ Polynomial.X - 1) (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q apart) ϑ.tamePart)
+    (h_pair_rep : ∀ a, IsConjSelfDualLiftTraceSummand level.placesAboveLevel
+      level groupOrder ranks weights (pairRef a) 1 (R a))
+    (h_pair_selmer : ∀ a, ∃ (γ : Gal(Ω/(P.E stage))) (ζ : intQpBar p),
+      HasDivisibleSelmerLengthLe level.placesAboveLevel ϑ.invAvatar (R a) ϑ.Q γ ζ sel)
+    (h_line : ∀ a, ℂ ∙ liftVector a = ℂ ∙ (pairData a).pairLift)
+    (h_free : ∀ a (g : Gf (P.E stage) Unit), classAut stdRatPoints (pairData a).chosenLevel g = ⊥)
+    (h_projection_budget : (bound : ℝ) * log p ≤ projectionBound)
+    (h_pair_budget : ∀ a, (bound : ℝ) * log p +
+      padicValNat p (Nat.card (StdClasses (pairData a).chosenLevel)) * log p ≤ mainPairBound)
+    (chosenGL_dvd : ∀ {i k : Type} [Fintype i] [DecidableEq i] [Fintype k] [DecidableEq k]
+      {Q : DescentPair (P.E stage) i k} {e : MonoidAlgebra ℂ (Q.ChosenGL i)} {U : Submodule ℂ Q.FormV} v d,
+      IsLiftGenerator level ranks weights ω (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q apart)
+        groupOrder ϑ Q e U sel v d → Nat.card (Q.ChosenGL i) ∣ groupOrder)
+    (classAut_dvd : ∀ {i k : Type} [Fintype i] [DecidableEq i] [Fintype k] [DecidableEq k]
+      {Q : DescentPair (P.E stage) i k} {e : MonoidAlgebra ℂ (Q.ChosenGL i)} {U : Submodule ℂ Q.FormV} v d,
+      IsLiftGenerator level ranks weights ω (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q apart)
+        groupOrder ϑ Q e U sel v d →
+        ∀ K ≤ stdLevel (P.E stage) k, ∀ g : Gf (P.E stage) k, Nat.card (classAut stdRatPoints K g) ∣ groupOrder)
+    (h_budget :
+      let defect := tameCrystallineDefectBound p primary
+        (tameDefectValuationCoefficient ranks.r ranks.t weights.halfGap)
+        ranks.m ranks.k weights.halfGap windows.highBase
+      let localDefect := localDefectPerRankBound (Core.numInfPlaces (P.E stage)) defect
+      let oddBound := oddClassLengthBoundingInteger ranks.t
+        (P.algebraMap_mem_cycloField (s := stage))
+      let error := ribetErrorAtGroupVal ranks.t (Core.numInfPlaces (P.E stage)) (padicValNat p oddBound)
+        (padicValNat p groupOrder) weights.halfGap
+      ∀ {i k : Type} [Fintype i] [DecidableEq i] [Fintype k] [DecidableEq k]
+        {Q : DescentPair (P.E stage) i k} {e : MonoidAlgebra ℂ (Q.ChosenGL i)} {U : Submodule ℂ Q.FormV} v d,
+        IsLiftGenerator level ranks weights ω (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q apart)
+          groupOrder ϑ Q e U sel v d →
+        liftValuationBound (card i) Q.rankDiff ram sel localDefect error + padicValNat p groupOrder ≤
+          card i * bound) :
+    HasProjectionAndPairingBounds ι.ιℓ O e₀ Z pairData liftVector projectionBound mainPairBound := by
+  have h_cyclotomic := P.algebraMap_mem_cycloField (s := stage)
+  exact HasProjectionAndPairingBounds.of_lift_summands ϑ apart h_level h_bad hϑ h_sel_ne_top
+    windows h_windows
+    (fun h_group ↦ eventually_exists_lettersReadThick_of_cyclotomicPlaces h_group
+      h_sparse h_class h_degree h_cutoff h_gap)
+    h_primary_ne h_primary
+    (fun h_group j hj g ↦ mem_range_of_modEq_one h_group (hj.symm ▸ h_split_mod j) g)
+    h_large h_three_t h_low h_sizes h_cyclotomic h_conductor_gap h_inf
+    (oddClassLengthBoundingInteger_ne_zero ranks.t h_cyclotomic)
+    (eventually_length_shaOdd_le (lengthBound := ranks.t) p h_cyclotomic)
+    h_char h_lift_span h_summand h_pair_char h_pair_setting h_pair_rep h_pair_selmer
+    h_line h_free h_projection_budget h_pair_budget chosenGL_dvd classAut_dvd h_budget
+
+end CyclotomicProjectionDenominators
 
 end GoodTwists.Selmer
 

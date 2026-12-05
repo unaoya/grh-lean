@@ -83,28 +83,6 @@ lemma mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → �
     _ = ∑' k, .ofReal (taylor k) := by rw [lintegral_tsum (by fun_prop), tsum_congr lintegral_term]
     _ < ⊤ := (hasSum_re hg.hasSum).summable.tsum_ofReal_lt_top
 
-/-- Let `E` satisfy `|E v| ≤ C e^v` for `v ≥ 0`, and let `β ≥ 0`. If `E v ≤ B e^{(β-1)v}` for large
-`v`, then `E(v) e^v ≤ K e^{βv}` for some `K` and all `v > 0`. -/
-lemma exists_mul_exp_le {C β B : ℝ} (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hβ : 0 ≤ β)
-    (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ B * Real.exp ((β - 1) * v)) :
-    ∃ K : ℝ, ∀ v : ℝ, 0 < v → E v * Real.exp v ≤ K * Real.exp (β * v) := by
-  obtain ⟨Y, hY⟩ := hE_le.exists_forall_of_atTop
-  -- `K ≥ B` serves after `Y`, and `K ≥ |C| e^{2Y}` on the bounded interval.
-  let K := max B (|C| * Y.exp ^ 2)
-  have hK : 0 ≤ K := (by positivity : 0 ≤ |C| * Y.exp ^ 2).trans (le_max_right _ _)
-  refine ⟨K, fun v hv ↦ ?_⟩
-  obtain hYv | hvY := le_total Y v
-  · calc
-      E v * v.exp ≤ B * Real.exp ((β - 1) * v) * v.exp := by grw [hY v hYv]
-      _ = B * Real.exp (β * v) := by rw [mul_assoc, ← Real.exp_add, sub_one_mul, sub_add_cancel]
-      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (exp_nonneg _)
-  · calc
-      E v * v.exp ≤ |C| * v.exp * v.exp := by
-        grw [le_abs_self (E v), hE_growth v hv.le, le_abs_self C]
-      _ ≤ |C| * Y.exp ^ 2 := by grw [mul_assoc, ← sq, hvY]
-      _ ≤ K := le_max_right _ _
-      _ ≤ _ := le_mul_of_one_le_right hK (Real.one_le_exp (by positivity))
-
 /-- Let `E` be measurable with `|E v| ≤ C e^v` for `v ≥ 0`, and let `β ≥ 0`. If `E v ≤ B e^{(β-1)v}`
 for large `v`, then there are a measure `μ` and a real `K` such that, for `re s > β + 2`, the
 integral `∫ e^{-s|v|} ∂μ` converges to `K / (s - β) - ∫₀^∞ E(v) e^{(1-s)v} dv`. -/
@@ -115,8 +93,25 @@ lemma exists_measure_laplace_eq {C β B : ℝ} (hE : Measurable E)
       s.re ∈ integrableExpSet (fun v : ℝ ↦ -|v|) μ ∧
       complexMGF (fun v : ℝ ↦ -|v|) μ s =
         K / (s - β) - ∫ v : ℝ in Ioi 0, E v * cexp ((1 - s) * v) := by
-  -- The measure has the density `K e^{βv} - E(v) e^v ≥ 0` on `v > 0`.
-  obtain ⟨K, hK⟩ := exists_mul_exp_le hE_growth hβ hE_le
+  -- Choose a nonnegative density `K e^{βv} - E(v) e^v` on the positive real axis.
+  have h_density : ∃ K : ℝ, ∀ v : ℝ, 0 < v → E v * Real.exp v ≤ K * Real.exp (β * v) := by
+    obtain ⟨Y, hY⟩ := hE_le.exists_forall_of_atTop
+    -- `K ≥ B` serves after `Y`, and `K ≥ |C| e^{2Y}` on the bounded interval.
+    let K := max B (|C| * Y.exp ^ 2)
+    have hK : 0 ≤ K := (by positivity : 0 ≤ |C| * Y.exp ^ 2).trans (le_max_right _ _)
+    refine ⟨K, fun v hv ↦ ?_⟩
+    obtain hYv | hvY := le_total Y v
+    · calc
+        E v * v.exp ≤ B * Real.exp ((β - 1) * v) * v.exp := by grw [hY v hYv]
+        _ = B * Real.exp (β * v) := by rw [mul_assoc, ← Real.exp_add, sub_one_mul, sub_add_cancel]
+        _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (exp_nonneg _)
+    · calc
+        E v * v.exp ≤ |C| * v.exp * v.exp := by
+          grw [le_abs_self (E v), hE_growth v hv.le, le_abs_self C]
+        _ ≤ |C| * Y.exp ^ 2 := by grw [mul_assoc, ← sq, hvY]
+        _ ≤ K := le_max_right _ _
+        _ ≤ _ := le_mul_of_one_le_right hK (Real.one_le_exp (by positivity))
+  obtain ⟨K, hK⟩ := h_density
   let density (v : ℝ) : ℝ := K * Real.exp (β * v) - E v * Real.exp v
   let μ : Measure ℝ := (volume.restrict (Ioi 0)).withDensity fun v ↦ (density v).toNNReal
   refine ⟨μ, K, fun s hs ↦ ?_⟩

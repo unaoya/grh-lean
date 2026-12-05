@@ -250,23 +250,6 @@ open Fintype
 variable {P : Parameters} {D : Data P}
   {p : ClassField.CriticalPair D.E {w | D.IsChosen w} D.t (4 * D.b)} {n : Type} [Fintype n] [DecidableEq n]
 
-open scoped ComplexOrder in
-/-- With its default sign `1`, `ClassField.CriticalPair.ratio p ϑ` is the ratio of the absolute
-values of the `L`-values at `z` of `(ν ϑ)⁻¹` and of `ν⁻¹`. It is equal to the algebraic part `algPart H
-ϑ = ‖normalizedPairLift H ϑ‖ ^ 2 / N(Q) ^ (card n - 1)`, the normalised squared norm of the lift of `ν ϑ`,
-divided by the same number for the trivial character. -/
-theorem ratio_eq_algPart_div (H : ClassField.CriticalPair.HasLiftRank p n)
-    (ϑ : ClassField.TameChar D.E (D.M * D.N)) :
-    New.Data.CriticalPair.ratio p ϑ = algPart H ϑ / algPart H ClassField.TameChar.one := by
-  exact ClassField.CriticalPair.ratio_eq_algPartAtLevel_div (P := P) (s := D.towerExp)
-    (levelModulus := D.M * D.N) H (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-    (fun χ ↦ (D.levelPlaces χ).apart)
-    (fun χ w hw ↦ by
-      have h := ClassField.CriticalPair.mul_tamePart_eq_one_of_subset (p := p) χ (D.levelPlaces χ)
-        D.range_chosenPlace.symm.subset
-      exact h w (by simpa [levelPlaces, LevelPlaces.ofFamilyAndFinset] using hw))
-    (D.piMBar : ℂ) (p.liftNormalization_ne_zero (s := D.towerExp) (π := (D.piMBar : ℂ)) (by simp) (card n)) D.range_chosenPlace ϑ
-
 /-- There is a constant `A ≠ 0` such that, for every tame character `ϑ`, `integralAlgebraicPart H ϑ`
 is `A` times the `L`-function of `(ν ϑ)⁻¹` at `z`, without the Euler factors at the chosen places
 (`FinPlace.Divides`), the places of the modulus `ϑ.Q` and their conjugates. -/

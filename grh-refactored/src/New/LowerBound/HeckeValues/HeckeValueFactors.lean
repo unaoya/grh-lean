@@ -189,16 +189,6 @@ open Fintype Finset Rows CriticalPair Exchange AutChar
 
 variable {P : Parameters} {D : Data P}
 
-/-- Square the product of the main-pair reciprocals `G a ϑ` and the reciprocals of
-the signed ramified ratios. Multiply by the inverse power of the twist-modulus norm. -/
-abbrev normalizedHeckeValueReciprocal (j : D.LiftIndex)
-    (G : ↥(heckeMainIndices D.m D.k) → (ClassField.Twist D.E (D.M * D.N)) → ℂ) (ϑ : (ClassField.Twist D.E (D.M * D.N))) : ℂ :=
-  ClassField.normalizedHeckeValueReciprocal (heckeMainIndices D.m D.k).attach
-    (lowerExchangeRatioIndices D.m)
-    (fun a ↦ (exchangePair j none).lowerPoint a)
-    (fun b ↦ (exchangePair j b.1).lowerPoint b.2) (fun b ↦ b.1.getD 1)
-    ϑ (ClassField.twistModulusNormExponent (exchangePair j)) (fun a _ ↦ G a)
-
 /-! ## Standard data -/
 
 /-- Let `1 ≤ j ≤ m`, and let `exchangePair j none = (ν_j, z_*)` be the pair made from the character

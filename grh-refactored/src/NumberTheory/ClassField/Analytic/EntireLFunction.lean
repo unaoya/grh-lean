@@ -205,9 +205,10 @@ lemma tendsto_sub_mul_of_continuousAt {f : ℂ → ℂ} (hf : ContinuousAt f s) 
   simpa using ((tendsto_id.sub_const s).mul hf).mono_left nhdsWithin_le_nhds
 
 lemma analyticOrderAt_entireL_ne_top (s : ℂ) : analyticOrderAt (entireL χ) s ≠ ⊤ := by
-  -- An entire function of infinite order at a point is zero, but `entireL χ 1 ≠ 0`.
-  exact fun h_top ↦ entireL_one_ne_zero χ
-    (congrFun ((analyticOrderAt_eq_top_iff_eq_zero s (by fun_prop)).1 h_top) 1)
+  -- The Euler product gives a nonzero value at `2`.
+  have h₂ : 1 < (2 : ℂ).re := by norm_num
+  exact fun h_top ↦ entireL_ne_zero_of_one_lt_re χ h₂
+    (congrFun ((analyticOrderAt_eq_top_iff_eq_zero s (by fun_prop)).1 h_top) 2)
 
 lemma analyticOrderNatAt_entireL_eq_zero_iff (s : ℂ) :
     analyticOrderNatAt (entireL χ) s = 0 ↔ entireL χ s ≠ 0 := by

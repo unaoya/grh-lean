@@ -39,9 +39,9 @@ Steps 1 and 3 do not involve y and come first in this file.
 
 ## Main definitions and results
 
-* `New.Data.averagedKernelDatum_error_le` (sparse sums): for V, V' of ranks at
-  most t and Q homogeneous of degree at most b^(3/2), if λ₁(g) λ₁(g') ≥ b^(−13), then the datum
-  `averagedKernelDatum` at g, g' makes the theta kernel at (g h, g' h') close to c_Q(h, h').
+* `ThetaLift.Rows.averagedKernelDatum_error_le_of_principal_square` estimates the error between
+  the theta kernel at `(g h, g' h')` and the Weil matrix coefficient `c_Q(h, h')` for the datum
+  `averagedKernelDatum` at `g, g'` and a principal square modulus.
 * `New.Data.exists_isPeak_carrierForm`: the carrier `New.Rows.carrierForm` has a peak g₁, and
   λ₁(g₁) ≥ (5 b √b)^(−1/2).
 * `New.Data.carrierCoefficientIntegral_spec`: the carrier coefficient integral F₀ at a carrier peak
@@ -383,10 +383,11 @@ namespace ThetaLift.Rows
 
 open NumberField Matrix MvPolynomial Finset Norms.L2Operator New.Rows Fock WeilData Fintype Prod Sum
 
-/-- The sparse theta kernel at a principal square modulus approximates the Weil matrix
-coefficient. The generator clears the integral denominators, and the different gives the
-separation of nonzero vectors of the homomorphism lattice.
-Formerly `New.Data.averagedKernelDatum_error_le` supplied the standard field and level. -/
+/-- For the sparse datum `Ψ = averagedKernelDatum … Q g g'` at a principal square modulus,
+the theta kernel differs from `c_Q(h, h')` by at most
+`b^(-20 n_*) (‖h‖ ‖h'‖)^(6 n_*) ‖c_Q(1, 1)‖`, with `n_* = kernelSeparationExponent f t`.
+The generator clears the integral denominators, and the different gives the separation of
+nonzero vectors of the homomorphism lattice. -/
 theorem averagedKernelDatum_error_le_of_principal_square
     {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
     [Fintype n'] [DecidableEq n'] [Nonempty n] [Nonempty n'] {s : n → ℤˣ} {s' : n' → ℤˣ}
@@ -1066,127 +1067,6 @@ lemma polyMatrixCoeff_ne_zero_and_norm_le
       simpa [ε] using h_unitary (pairHomInf (h, h')) v
     grw [h_phase, norm_inner_le_norm, h_iso, h_norm]
 
-open MvPolynomial Finset Fintype WeilData in
-/-- The padded-minor coefficient integral is nonzero at a carrier peak.
-At points with sufficiently large first minimum, its restriction is approximated
-by a sum of periods obtained by adjoining the definite companion. -/
-theorem coefficientIntegral_spec_of_paddedMinorProd
-    {E n n' k : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n'] [Nonempty n'] [Fintype k]
-    {m d t : ℕ} [Nonempty (CarrierIndex m)] {s : n → ℤˣ} {s' : n' → ℤˣ}
-    {o : CarrierIndex m → ℤ} {w u₂ u : InfinitePlace E → CarrierIndex m → ℤ}
-    (ho : IsPosFirstOrder (1 ⊕ᵥ -1 : CarrierIndex m → ℤˣ) o)
-    (S : Space E (CarrierIndex m) (1 ⊕ᵥ -1)) (T : Space E n' s')
-    {M q conductor : ℕ} [NeZero M] [NeZero q] [NeZero conductor]
-    (𝔪 : Modulus E) (π : 𝓞 E) [Fact (π ^ 2 ≠ 0)]
-    (h_modulus : 𝔪.ideal = Ideal.span {π ^ 2}) (h_places : Nonempty 𝔪.places)
-    (h_normPi : π * star π = M) (h_alpha : (q : 𝔸f E) * α.val ∈ Ô E)
-    (h_diff : (conductor : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
-    {b : ℝ} (hb : (2 : ℝ) ^ 25 ≤ b) (ht : 14 ≤ t)
-    (h_scale : (2000 * ((t : ℝ) + (2 * (5 * b) + t) + 1) ^ 6 : ℝ) ≤ b ^ 7)
-    (h_separation : ∀ τ : InfinitePlace E, b ^ 6 * ((q : ℝ) / M) ≤
-      √(2 * .pi * (Φ τ WeilData.j).im) *
-        ((b ^ 13)⁻¹ / (6 * conductor * (Core.numInfPlaces E * t : ℝ) ^ 2 * t * t)))
-    (h_tail : 100 * (b * √b + 2 * (2 * kernelSeparationExponent (Core.numInfPlaces E) t : ℕ)) /
-      (b ^ 6) ^ 2 ≤ (b ^ 10)⁻¹)
-    (h_rank : card (CarrierIndex m) ≤ t) (h_rank' : card n' ≤ t)
-    {a χ : AutChar E} {γ ε : InfinitePlace E → ℤ} (ha : a.HasWeight γ 1) (hχ : χ.HasWeight ε 1)
-    (negativeRows : Fin m → n') (positiveRows : k → Fin (2 * m) → n')
-    (negativeExponent : InfinitePlace E → ℕ) (positiveExponent : InfinitePlace E → k → ℕ)
-    (h_neg : ∀ i, s' (negativeRows i) = -1) (h_pos : ∀ k i, s' (positiveRows k i) = 1)
-    (h_neg_inj : negativeRows.Injective) (h_pos_inj : ∀ k, (positiveRows k).Injective)
-    (Y : StdClasses (principalLevel (FlatIndex m) (π ^ 2)) → Matrix (FlatIndex m) (FlatIndex m) E)
-    (hY : ∀ c, IsUnit (Y c))
-    (φ : UnitaryGroups.G E (1 ⊕ᵥ -1 : CarrierIndex m → ℤˣ) → ℂ)
-    (g₀ : UnitaryGroups.G E (1 ⊕ᵥ -1 : CarrierIndex m → ℤˣ))
-    (h_rapid : φ ∈ rapidOfLevel S (π ^ 2)) (h_peak : IsPeak φ g₀)
-    (h_hol : IsAdelicHol o w φ)
-    (ι : UnitaryGroups.G E s →* UnitaryGroups.G E s')
-    (e : GInf E s → GInf E s') (e_one : e 1 = 1)
-    (e_norm : ∀ h, maxOpNorm (e h) ≤ maxOpNorm h)
-    (h_e : ∀ h, ι (h, 1) = (e h, 1))
-    (X : Set (UnitaryGroups.G E s))
-    (h_min : ∀ g ∈ X, (b ^ 13)⁻¹ ≤ (S.move g₀).firstMinimum * (T.move (ι g)).firstMinimum) :
-    let sign : CarrierIndex m → ℤˣ := 1 ⊕ᵥ -1
-    let v := fun _ : InfinitePlace E ↦ (-d ⊕ᵥ card (FlatIndex m) : CarrierIndex m → ℤ)
-    let D₀ := kernelSeparationExponent (Core.numInfPlaces E) t
-    let Q := Exchange.paddedMinorProd negativeRows positiveRows negativeExponent positiveExponent
-    let C := polyMatrixCoeff sign s' γ ε Q
-    let F₀ (h : GInf E s) :=
-      ∫ x, φ (g₀ * (x, 1)) * C x (e h) * holMinorsPi sign v x
-    let I := StdClasses (principalLevel (FlatIndex m) (π ^ 2)) ×
-      (InfinitePlace E → Fin d → Fin (2 * m) → FlatIndex m)
-    let period (i : Matrix (CarrierIndex m) (n' ⊕ FlatIndex m) 𝔪.ResidueRing × I)
-        (g : UnitaryGroups.G E s) :=
-      ∫ x, φ x * modKernel S (T.sum (stdSpace E (FlatIndex m))) a χ 𝔪 (traceChar i.1)
-        (carrierTracePolynomial Q (Exchange.carrierClassMinorProduct i.2.2 (Y i.2.1)))
-        x (G.sum (ι g, (1, i.2.1.out))) ∂S.quotMeasure
-    let holWeight (τ : InfinitePlace E) (i : CarrierIndex m) : ℤ :=
-      if sign i = 1 then -((∑ k, positiveExponent τ k : ℕ) : ℤ) + (NumberFields.Exchange.negCount s' - ε τ)
-      else (card n' - NumberFields.Exchange.negCount s' : ℕ) + (NumberFields.Exchange.negCount s' - ε τ)
-    let antiWeight (τ : InfinitePlace E) (i : CarrierIndex m) : ℤ :=
-      if sign i = 1 then 0 else negativeExponent τ + NumberFields.Exchange.negCount s'
-    (∀ τ, IsKDominant sign o (v τ)) →
-    (∀ τ, IsKDominant sign o (u₂ τ)) →
-    (∀ τ, IsKDominant sign o (u τ)) →
-    (∀ τ, HasHolGap sign (v τ) (holomorphicKernelGap (Core.numInfPlaces E) t)) →
-    (∀ τ, HasHolGap sign (u τ) (holomorphicKernelGap (Core.numInfPlaces E) t)) →
-    (∀ τ i, |(u τ i : ℝ)| ≤ 5 * b) →
-    u₂ = holWeight → u = antiWeight → u = w + v + u₂ →
-    ((∑ τ, ((∑ k, card (Fin (2 * m)) * positiveExponent τ k) +
-      card (Fin m) * negativeExponent τ) : ℕ) : ℝ) ≤ b * √b →
-    F₀ 1 ≠ 0 ∧
-    (∀ h, ‖F₀ h‖ ≤ 2 * ‖φ g₀‖ * ‖C 1 1‖ * b ^ D₀ *
-      (∫ x, ‖holMinorsPi sign u x‖ ^ 2 : ℝ)) ∧
-    ∀ g ∈ X, ∃ c : Matrix (CarrierIndex m) (n' ⊕ FlatIndex m) 𝔪.ResidueRing × I → ℂ, ∀ h,
-      ‖∑ i, c i * period i (g * (h, 1)) - F₀ h‖ ≤
-        2 * (b ^ (19 * D₀))⁻¹ * ‖F₀ 1‖ * maxOpNorm h ^ (6 * D₀) := by
-  intro sign v D₀ Q C F₀ I period holWeight antiWeight
-    hv hu₂ hu hv_gap hu_gap hu_le h_holWeight h_antiWeight h_weight hd
-  let f (x : GInf E sign) := φ (g₀ * (x, 1))
-  let Ψ (g : X) := New.Rows.averagedKernelDatum (S := S) T a χ 𝔪 Q g₀ (ι g.val)
-  let K (g : X) (x : GInf E sign) (y : GInf E s') :=
-    modKernel S T a χ 𝔪 (Ψ g) Q (g₀ * (x, 1)) (ι g.val * (y, 1))
-  obtain ⟨hC_ne, hC_le⟩ := polyMatrixCoeff_ne_zero_and_norm_le sign s' γ ε Q
-    (Exchange.paddedMinorProd_ne_zero negativeExponent positiveExponent h_neg_inj h_pos_inj)
-  have h_reproduce (h_int : MeasureTheory.Integrable (fun x ↦ f x * C x 1 * holMinorsPi sign v x)) :
-      ∫ x, f x * C x 1 * holMinorsPi sign v x =
-        (∫ x, ‖holMinorsPi sign u x‖ ^ 2 : ℝ) * (f 1 * C 1 1) := by
-    rw [h_holWeight] at hu₂ h_weight
-    rw [h_antiWeight] at hu h_weight ⊢
-    exact integral_mul_paddedMinorProd_coefficient negativeRows positiveRows negativeExponent
-      positiveExponent h_neg h_pos γ ε ho (h_hol g₀) hv hu₂ hu h_weight h_int
-  have h_approx (g : X) (x : GInf E sign) (y : GInf E s') :
-      ‖K g x y - C x y‖ ≤ (b ^ (20 * D₀))⁻¹ *
-        (maxOpNorm x * maxOpNorm y) ^ (6 * D₀) * ‖C 1 1‖ :=
-    ThetaLift.Rows.averagedKernelDatum_error_le_of_principal_square 𝔪 π h_modulus h_normPi
-      h_alpha h_diff (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2 ^ 25) hb) h_separation h_tail
-      S T h_rank h_rank' ha hχ
-      (Exchange.eval_smul_paddedMinorProd negativeRows positiveRows negativeExponent positiveExponent)
-      hd (h_min g.val g.property) x y
-  have h_sum (g : X) :
-      ∃ c : Matrix (CarrierIndex m) (n' ⊕ FlatIndex m) 𝔪.ResidueRing × I → ℂ, ∀ h,
-        ∑ i, c i * period i (g.val * (h, 1)) =
-          ∫ x, f x * K g x (e h) * holMinorsPi sign v x := by
-    obtain ⟨c, hc⟩ := ThetaLift.Rows.exists_sum_thetaKernelPeriod_eq_integral_of_pairedDetProd
-      (d := d) ho S T 𝔪 h_modulus h_places ha hχ (Ψ g) Q Y hY φ g₀ h_rapid
-      (integrable_holMinorsPi (t := t) h_rank ho hv hv_gap)
-    refine ⟨c, fun h ↦ ?_⟩
-    have h_point : ι (g.val * (h, 1)) = ι g.val * (e h, 1) := by rw [map_mul, h_e]
-    change _ = ∫ x, f x * modKernel S T a χ 𝔪 (Ψ g) Q (g₀ * (x, 1))
-      (ι g.val * (e h, 1)) * holMinorsPi sign v x
-    rw [← h_point]
-    exact hc (ι (g.val * (h, 1)))
-  obtain ⟨h_ne, h_bound, h_near⟩ := coefficientIntegral_spec_of_kernel_approximation
-    (b := b) (t := t) (f := f) h_scale hb ht h_rank ho hu hv hu_gap hv_gap hu_le
-    (h_hol g₀).continuous (by simpa only [f, mk_one_one, mul_one] using h_peak.ne_zero)
-    (fun x ↦ by simpa only [f, mk_one_one, mul_one] using h_peak.norm_le (g₀ * (x, 1)))
-    C (fun y ↦ by dsimp only [C]; fun_prop [polyMatrixCoeff]) hC_ne hC_le e e_one e_norm
-    h_reproduce K (fun i g h ↦ period i (g.val * (h, 1)))
-    (fun _ _ ↦ by dsimp only [K]; fun_prop [modKernel]) h_approx h_sum
-  refine ⟨h_ne, ?_, fun g hg ↦ h_near ⟨g, hg⟩⟩
-  simpa only [f, mk_one_one, mul_one] using h_bound
-
 end DiscreteSeries
 
 namespace New.Data
@@ -1286,7 +1166,7 @@ lemma exists_isPeak_carrierForm {o : (CarrierIndex D.m) → ℤ} (ho : IsPosFirs
     D.le_of_hasLogBound D.le_of_hasLogBound P.star_sqrtNegDInE ?_
     (h_level _) carrierForm_ne_zero h_hol
   -- The level used is `√(-d)`, with `d = P.d` and `K = ℚ(√(-d))`; its norm `√d` is at most `√b`.
-  simpa [P.d_prime.pos] using D.le_of_hasLogBound
+  simpa [Nat.zero_lt_of_lt P.sixty_four_lt_d] using D.le_of_hasLogBound
 
 /-- The space `W̃ = W_j ⊕ (E^j)⁻ ⊕ E^(3 m - j)`. -/
 noncomputable abbrev paddedSpace : Space D.E (D.RowIndex ⊕ (PadIndex D.m j)) ((padSigns D.m j (D.signsW j))) :=
@@ -1353,21 +1233,69 @@ noncomputable def secondFactorThetaKernel (g : UnitaryGroups.G D.E (D.signsW j))
   (untwistedDescentPair j).secondFactorKernel (upsilonU1 ^ (D.m / 2 - j : ℤ))
     .inl g c.out
 
-/-- Evaluate the kernel of a second-factor class using the polynomial of the given vector. -/
-lemma secondFactorThetaKernel_apply (g : UnitaryGroups.G D.E (D.signsW j)) (c : (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM))
-    (v : WeylIndexFamily (fun _ ↦ (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)) (untwistedDescentPair j).colsMinus → ℂ) :
-    secondFactorThetaKernel j g c v =
-      modKernelStdSpace (rowSpace) (untwistedDescentPair j).charW (upsilonU1 ^ (D.m / 2 - j : ℤ))
-        (untwistedSquareModulus) (Pi.single (inclMatrix (untwistedSquareModulus).ResidueRing .inl) 1)
-        (letterPoly (D.signsW j) (untwistedDescentPair j).numbering (-1)
-          (untwistedDescentPair j).colsMinus v) g c.out :=
-  rfl
-
 variable {j}
 
 end Separation
 
 /-! ## Standard data -/
+
+/-- At the identity of the padded group, the integral against the carrier coefficient is
+the product `(∫ ‖m_anti‖²) * (φ(g₁) * C(1, 1))` by holomorphic reproduction. -/
+private theorem integral_mul_carrierPolynomialCoefficient
+    {o : CarrierIndex D.m → ℤ} (ho : IsPosFirstOrder (1 ⊕ᵥ -1) o)
+    {g₁ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : CarrierIndex D.m → ℤˣ)}
+    (φ_hol : IsAdelicHol o (fun _ : D.Φ ↦ 0 ⊕ᵥ 3 * D.m) (carrierForm D.E D.m))
+    (u₁_dom : ∀ w, IsKDominant (1 ⊕ᵥ -1) o (flatWeight w))
+    (u₃_dom : ∀ w, IsKDominant (1 ⊕ᵥ -1) o (antiWeight w)) :
+    let f (x : GInf D.E (1 ⊕ᵥ -1 : CarrierIndex D.m → ℤˣ)) := carrierForm D.E D.m (g₁ * (x, 1))
+    let C := carrierPolynomialCoefficient j
+    MeasureTheory.Integrable (fun x ↦ f x * C x 1 * holMinorsPi (1 ⊕ᵥ -1) flatWeight x) →
+    ∫ x, f x * C x 1 * holMinorsPi (1 ⊕ᵥ -1) flatWeight x =
+      (∫ x, ‖holMinorsPi (1 ⊕ᵥ -1) antiWeight x‖ ^ 2 : ℝ) * (f 1 * C 1 1) := by
+  intro f C h_int
+  let κ (w : D.Φ) : ℕ := detColumns w + card (FirstFactorIndex D.RowIndex D.m j) + D.m
+  obtain ⟨_, h_neg_rows, h_pos_rows⟩ := paddedRowsSpec
+  let negRows := paddedNegativeRow D.m j D.k rowOfNumber
+  let posRows (k : Fin (D.posRank j)) := paddedPositiveRow D.m j (D.posRank j) rowOfNumber k
+  let posExponent (w : D.Φ) (k : Fin (D.posRank j)) := (untwistedDescentPair j).colsPlus w k
+  have h_dom₂ (w : D.Φ) : IsKDominant (1 ⊕ᵥ -1) o (holWeight w) := by
+    simp [carrierBlockWeight, IsKDominant]
+  have h_weight : antiWeight =
+      (fun _ ↦ (0 ⊕ᵥ 3 * D.m : (CarrierIndex D.m) → ℤ)) + flatWeight +
+        holWeight := by
+    ext w (_ | _) <;> simp [carrierBlockWeight, -card_sum]
+    grind [Exchange.card_firstFactorIndex (R := D.RowIndex) j.2.2, D.card_rowIndex]
+  have h_neg_before : Exchange.negCount (D.signsW j) = D.m - j :=
+    DiscreteSeries.negCount_signsWAt_of_rank_add_one D.basisNumber D.r_add_one j.2.1 j.2.2
+  have h_neg : Exchange.negCount ((padSigns D.m j (D.signsW j))) = D.m := by
+    simp [padSigns_eq_sum, h_neg_before, j.2.2]
+  let ν (w : D.Φ) : ℕ := ∑ k : Fin (D.posRank j), (untwistedDescentPair j).colsPlus w k
+  -- Entry by entry, `holWeight` is the weight `(-ν; rank W̃ - m) + μ₁⁺` and
+  -- `antiWeight` is the weight `(0; κ + m)`.
+  have holomorphicWeight_eq : holWeight = fun (w : D.Φ) (i : (CarrierIndex D.m)) ↦
+      if (1 ⊕ᵥ -1 : _ → ℤˣ) i = 1 then (-ν w + (D.m - (D.m - card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus w h) D.reducedHalfGap))) : ℤ)
+      else (card (D.RowIndex ⊕ (PadIndex D.m j)) - D.m : ℕ) + (D.m - (D.m - card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus w h) D.reducedHalfGap))) := by
+    ext w (_ | _)
+    · simp [ν, carrierBlockWeight]
+    · simp [carrierBlockWeight, ↓card_rowIndex]
+      grind
+  have antiholomorphicWeight_eq : antiWeight = fun (w : D.Φ) (i : (CarrierIndex D.m)) ↦
+      if (1 ⊕ᵥ -1 : _ → ℤˣ) i = 1 then (0 : ℤ) else κ w + D.m := by
+    ext w (_ | _)
+    · simp [carrierBlockWeight]
+    · simp [κ, carrierBlockWeight]
+      ring
+  have h_formula := DiscreteSeries.integral_mul_paddedMinorProd_coefficient
+    (s := padSigns D.m j (D.signsW j)) (f := f) (u₁ := flatWeight)
+    negRows posRows κ posExponent h_neg_rows (fun k ↦ h_pos_rows k)
+    (fun _ ↦ D.m) (fun w ↦ D.m - detColumns w) ho (φ_hol g₁) u₁_dom
+  dsimp only at h_formula
+  rw [h_neg, ← holomorphicWeight_eq, ← antiholomorphicWeight_eq] at h_formula
+  refine h_formula (fun v ↦ ?_) (fun v ↦ ?_) h_weight h_int
+  · rw [← congrFun holomorphicWeight_eq v]
+    exact h_dom₂ v
+  · rw [← congrFun antiholomorphicWeight_eq v]
+    exact u₃_dom v
 
 /-- At a carrier peak `g₁` whose lattice has the indicated first minimum, the coefficient
 integral is nonzero at the identity and bounded on the real group. At each `g` with
@@ -1412,10 +1340,7 @@ theorem carrierCoefficientIntegral_spec (bases : (Exchange.ShortRowBases D.m D.p
     fun w ↦ (h_weights w).1
   have u₁_gap : ∀ w, HasHolGap (1 ⊕ᵥ -1) (flatWeight w) (holomorphicKernelGap D.f D.t) :=
     fun w ↦ (h_weights w).2.1
-  let κ (w : D.Φ) : ℕ :=
-    card (Exchange.DetIndex
-      (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus w h) D.reducedHalfGap) +
-      card (FirstFactorIndex D.RowIndex D.m j) + D.m
+  let κ (w : D.Φ) : ℕ := detColumns w + card (FirstFactorIndex D.RowIndex D.m j) + D.m
   have h_κ_le (w : D.Φ) : (2 * κ w : ℕ) ≤ 5 * D.b := by
     have h_weight : κ w ≤ D.liftWeight j w := by
       refine Exchange.card_detIndex_add_firstFactorIndex_add_le_liftWeightAt D.RowIndex
@@ -1429,90 +1354,84 @@ theorem carrierCoefficientIntegral_spec (bases : (Exchange.ShortRowBases D.m D.p
     grind [liftWeight_le_two_mul_b]
   have u₃_le (w : D.Φ) (i : CarrierIndex D.m) : |(antiWeight w i : ℝ)| ≤ 5 * D.b :=
     ((h_weights w).2.2.2.2 i).trans (h_κ_le w)
-  obtain ⟨⟨h_neg_inj, h_pos_inj⟩, h_neg_rows, h_pos_rows⟩ := paddedRowsSpec
+  obtain ⟨⟨h_neg_inj, h_pos_inj⟩, _, _⟩ := paddedRowsSpec
   have h_flat : flatWeight =
       fun _ ↦ (-D.reducedHalfGap ⊕ᵥ card (FlatIndex D.m) : CarrierIndex D.m → ℤ) := by
     ext w (_ | _) <;> simp [carrierBlockWeight]
-  have h_dom₂ (w : D.Φ) : IsKDominant (1 ⊕ᵥ -1) o (holWeight w) := by
-    simp [carrierBlockWeight, IsKDominant]
-  have h_weight : antiWeight =
-      (fun _ ↦ (0 ⊕ᵥ 3 * D.m : (CarrierIndex D.m) → ℤ)) + flatWeight +
-        holWeight := by
-    ext w (_ | _) <;> simp [carrierBlockWeight, -card_sum]
-    grind [Exchange.card_firstFactorIndex (R := D.RowIndex) j.2.2, D.card_rowIndex]
-  have h_neg_before : Exchange.negCount (D.signsW j) = D.m - j :=
-    DiscreteSeries.negCount_signsWAt_of_rank_add_one D.basisNumber D.r_add_one j.2.1 j.2.2
-  have h_neg : Exchange.negCount ((padSigns D.m j (D.signsW j))) = D.m := by
-    simp [padSigns_eq_sum, h_neg_before, j.2.2]
-  let ν (w : D.Φ) : ℕ := ∑ k : Fin (D.posRank j), (untwistedDescentPair j).colsPlus w k
-  -- Entry by entry, `holWeight` is the weight `(-ν; rank W̃ - m) + μ₁⁺` and
-  -- `antiWeight` is the weight `(0; κ + m)`.
-  have holomorphicWeight_eq : holWeight = fun (w : D.Φ) (i : (CarrierIndex D.m)) ↦
-      if (1 ⊕ᵥ -1 : _ → ℤˣ) i = 1 then (-ν w + (D.m - (D.m - card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus w h) D.reducedHalfGap))) : ℤ)
-      else (card (D.RowIndex ⊕ (PadIndex D.m j)) - D.m : ℕ) + (D.m - (D.m - card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus w h) D.reducedHalfGap))) := by
-    ext w (_ | _)
-    · simp [ν, carrierBlockWeight]
-    · simp [carrierBlockWeight, ↓card_rowIndex]
-      grind
-  have antiholomorphicWeight_eq : antiWeight = fun (w : D.Φ) (i : (CarrierIndex D.m)) ↦
-      if (1 ⊕ᵥ -1 : _ → ℤˣ) i = 1 then (0 : ℤ) else κ w + D.m := by
-    ext w (_ | _)
-    · simp [carrierBlockWeight]
-    · simp [κ, carrierBlockWeight]
-      ring
   have h_degree : ((paddedTotalDegree : ℕ) : ℝ) ≤ D.b * √D.b := by
     have h_scale : (card D.Φ : ℝ) * (2 * (D.m : ℝ) * (5 * D.b)) ≤ D.b * √D.b := by
       simpa using D.le_of_hasLogBound
     exact (Exchange.sum_paddedMinorDegreeAt_le (m := D.m) (extra := D.reducedHalfGap)
       (fun w (h : Fin (D.posRank j)) ↦ (untwistedDescentPair j).colsPlus w h)
       (card (FirstFactorIndex D.RowIndex D.m j)) h_κ_le).trans h_scale
-  have h_result := DiscreteSeries.coefficientIntegral_spec_of_paddedMinorProd
-    (d := D.reducedHalfGap) (m := D.m) (t := D.t) (b := D.b)
-    (u := antiWeight) (u₂ := holWeight) ho S (paddedSpace j)
-    untwistedSquareModulus D.piM (D.ideal_untwistedModulus_eq_span (c := 2))
-    ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 2 false)
-    D.piM_mul_star P.q₁_mul_alpha_mem P.conductor_mem_differentIdeal
-    D.le_of_hasLogBound D.nat_le_of_hasLogBound D.le_of_hasLogBound
-    (fun τ ↦ by simpa [P.phi_weilData_j] using D.le_of_hasLogBound)
-    (by rw [kernelSeparationExponent_eq]; exact D.le_of_hasLogBound)
-    h_rank h_rank' (hasWeight_upsilonU1_pow D.m) (carrierChar_hasWeight_sub_card j)
-    _ _ κ (fun τ (k : Fin (D.posRank j)) ↦ (untwistedDescentPair j).colsPlus τ k)
-    h_neg_rows (fun k ↦ h_pos_rows k) h_neg_inj (fun k ↦ h_pos_inj k)
-    (UnitaryGroups.Space.classBasisRows bases) (fun c ↦ by simp [UnitaryGroups.Space.classBasisRows])
-    (carrierForm D.E D.m) g₁ (φ_level (D.piM ^ 2)) g₁_peak φ_hol
-    ι e (by simp [e, mk_one_one])
-    (maxOpNorm_blockSumOne_le (-1 ⊕ᵥ 1 : PadIndex D.m j → ℤˣ))
-    (fun h ↦ by
-      refine Prod.ext ?_ ?_
-      · rfl
-      · exact (U.sum Matrix.fromBlocks_one).map_one) X
-    (fun g hg ↦ inv_pow_le_firstMinimum_mul j g₁_min hg)
-    (h_flat ▸ u₁_dom) h_dom₂ (fun w ↦ (h_weights w).2.2.1)
-    (h_flat ▸ u₁_gap) (fun w ↦ (h_weights w).2.2.2.1) u₃_le
-    (by rw [h_neg]; exact holomorphicWeight_eq)
-    (by rw [h_neg]; exact antiholomorphicWeight_eq)
-    (h_flat ▸ h_weight)
-    (by simpa only [paddedMinorDegreeAt, Fintype.card_fin, κ] using h_degree)
-  obtain ⟨h_ne, h_bound, h_near⟩ := h_result
-  refine ⟨?_, ?_, fun g hg ↦ ?_⟩
-  · simpa only [← h_flat, carrierCoefficientIntegral, carrierPolynomialCoefficient, e] using h_ne
-  · intro h
-    simpa only [← h_flat, carrierCoefficientIntegral, carrierPolynomialCoefficient,
-      carrierCoefficientIntegralBound, e] using h_bound h
-  · obtain ⟨c, hc⟩ := h_near g (show g ∈ X from hg)
+  let f (x : GInf D.E (1 ⊕ᵥ -1 : CarrierIndex D.m → ℤˣ)) := carrierForm D.E D.m (g₁ * (x, 1))
+  let negRows := paddedNegativeRow D.m j D.k rowOfNumber
+  let posRows (k : Fin (D.posRank j)) := paddedPositiveRow D.m j (D.posRank j) rowOfNumber k
+  let posExponent (w : D.Φ) (k : Fin (D.posRank j)) := (untwistedDescentPair j).colsPlus w k
+  let Q := Exchange.paddedMinorProd negRows posRows κ posExponent
+  let C := carrierPolynomialCoefficient j
+  let a : AutChar D.E := upsilonU1 ^ D.m
+  let χ := carrierChar D.chiZero D.m D.t D.k D.gap j
+  let Ψ (g : X) := New.Rows.averagedKernelDatum (S := S) (paddedSpace j)
+    a χ untwistedSquareModulus Q g₁ (ι g.val)
+  let K (g : X) (x : GInf D.E (1 ⊕ᵥ -1 : CarrierIndex D.m → ℤˣ))
+      (y : GInf D.E (padSigns D.m j (D.signsW j))) :=
+    modKernel S (paddedSpace j) a χ untwistedSquareModulus (Ψ g) Q
+      (g₁ * (x, 1)) (ι g.val * (y, 1))
+  obtain ⟨hC_ne, hC_le⟩ := DiscreteSeries.polyMatrixCoeff_ne_zero_and_norm_le
+    (1 ⊕ᵥ -1) (padSigns D.m j (D.signsW j)) (fun _ ↦ (D.m : ℤ))
+    (fun w ↦ D.m - detColumns w) Q
+    (Exchange.paddedMinorProd_ne_zero κ posExponent h_neg_inj (fun k ↦ h_pos_inj k))
+  have h_approx (g : X) (x : GInf D.E (1 ⊕ᵥ -1 : CarrierIndex D.m → ℤˣ))
+      (y : GInf D.E (padSigns D.m j (D.signsW j))) :
+      ‖K g x y - C x y‖ ≤ (D.b ^ (20 * kernelSeparationExponent D.f D.t))⁻¹ *
+        (maxOpNorm x * maxOpNorm y) ^ (6 * kernelSeparationExponent D.f D.t) * ‖C 1 1‖ :=
+    ThetaLift.Rows.averagedKernelDatum_error_le_of_principal_square
+      untwistedSquareModulus D.piM (D.ideal_untwistedModulus_eq_span (c := 2)) D.piM_mul_star
+      P.q₁_mul_alpha_mem P.conductor_mem_differentIdeal
+      ((by norm_num : (0 : ℝ) < 2 ^ 25).trans_le D.le_of_hasLogBound)
+      (fun τ ↦ by simpa [P.phi_weilData_j] using D.le_of_hasLogBound)
+      (by rw [kernelSeparationExponent_eq]; exact D.le_of_hasLogBound)
+      S (paddedSpace j) h_rank h_rank' (hasWeight_upsilonU1_pow D.m) (carrierChar_hasWeight_sub_card j)
+      (Exchange.eval_smul_paddedMinorProd negRows posRows κ posExponent)
+      (by simpa only [paddedMinorDegreeAt, Fintype.card_fin, κ] using h_degree)
+      (g := g₁) (g' := ι g.val) (inv_pow_le_firstMinimum_mul j g₁_min g.property) x y
+  have h_sum (g : X) :
+      ∃ c : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM untwistedSquareModulus → ℂ,
+        ∀ h, ∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i (g.val * (h, 1)) =
+          ∫ x, f x * K g x (e h) * holMinorsPi (1 ⊕ᵥ -1) flatWeight x := by
+    obtain ⟨c, hc⟩ := ThetaLift.Rows.exists_sum_thetaKernelPeriod_eq_integral_of_pairedDetProd
+      (d := D.reducedHalfGap) ho S (paddedSpace j) untwistedSquareModulus
+      (D.ideal_untwistedModulus_eq_span (c := 2))
+      ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 2 false)
+      (hasWeight_upsilonU1_pow D.m) (carrierChar_hasWeight_sub_card j) (Ψ g) Q
+      (UnitaryGroups.Space.classBasisRows bases) (fun c ↦ by simp [UnitaryGroups.Space.classBasisRows])
+      (carrierForm D.E D.m) g₁ (φ_level (D.piM ^ 2))
+      (integrable_holMinorsPi (t := D.t) h_rank ho
+        (fun τ ↦ (congrFun h_flat τ) ▸ u₁_dom τ)
+        (fun τ ↦ (congrFun h_flat τ) ▸ u₁_gap τ))
     refine ⟨c, fun h ↦ ?_⟩
-    have h_pointwise (x : GInf D.E (D.signsW j)) :
-        (∫ y, carrierForm D.E D.m (g₁ * (y, 1)) *
-          polyMatrixCoeff (1 ⊕ᵥ -1) (padSigns D.m j (D.signsW j)) (fun _ ↦ D.m)
-            (fun τ ↦ D.m - detColumns τ)
-            paddedMinorPolynomial y (e x) *
-          holMinorsPi (1 ⊕ᵥ -1)
-            (fun _ ↦ (-D.reducedHalfGap ⊕ᵥ card (FlatIndex D.m) : CarrierIndex D.m → ℤ)) y) =
-        carrierCoefficientIntegral j g₁ x := by
-      rw [← h_flat]
-      rfl
-    rw [← h_pointwise h, ← h_pointwise 1]
-    exact hc h
+    have h_point : ι (g.val * (h, 1)) = ι g.val * (e h, 1) := by
+      rw [map_mul]
+      exact congrArg (ι g.val * ·) (Prod.ext rfl ((U.sum Matrix.fromBlocks_one).map_one))
+    refine (hc (ι (g.val * (h, 1)))).trans ?_
+    simp only [h_point, ← h_flat, K, f, Ψ]
+    rfl
+  obtain ⟨h_ne, h_bound, h_near⟩ :=
+    DiscreteSeries.coefficientIntegral_spec_of_kernel_approximation
+      (b := D.b) (t := D.t) (f := f) D.le_of_hasLogBound D.le_of_hasLogBound D.nat_le_of_hasLogBound
+      h_rank ho (fun w ↦ (h_weights w).2.2.1) u₁_dom (fun w ↦ (h_weights w).2.2.2.1) u₁_gap u₃_le
+      (φ_hol g₁).continuous (by simpa only [f, mk_one_one, mul_one] using g₁_peak.ne_zero)
+      (fun x ↦ by simpa only [f, mk_one_one, mul_one] using g₁_peak.norm_le (g₁ * (x, 1)))
+      C (fun y ↦ by dsimp only [C, carrierPolynomialCoefficient]; fun_prop [polyMatrixCoeff])
+      hC_ne hC_le e (by simp [e, mk_one_one])
+      (maxOpNorm_blockSumOne_le (-1 ⊕ᵥ 1 : PadIndex D.m j → ℤˣ))
+      (integral_mul_carrierPolynomialCoefficient j ho φ_hol u₁_dom (fun w ↦ (h_weights w).2.2.1))
+      K (fun i g h ↦ traceDatumCarrierPeriod (bases := bases) j i (g.val * (h, 1)))
+      (fun _ _ ↦ by dsimp only [K]; fun_prop [modKernel]) h_approx h_sum
+  refine ⟨h_ne, ?_, fun g hg ↦ h_near ⟨g, hg⟩⟩
+  simpa only [f, C, e, mk_one_one, mul_one, carrierCoefficientIntegral,
+    carrierCoefficientIntegralBound, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using h_bound
 
 end NaturalFormNear
 
@@ -1611,40 +1530,5 @@ variable {P : Parameters} {D : Data P}
 
 local notation "untwistedSquareModulus" =>
   AutomorphicForm.LevelPlaces.levelModulus (D.levelPlaces ClassField.TameChar.one) 2 false
-
-/-- Sparse sums. The data `D` give the CM field `E` with its `f` infinite places `D.Φ`, a large real
-scale `b = D.b`, the numbers `t = D.t` and `n_* = kernelSeparationExponent D.f D.t = 2 f t ^ 3`, and the modulus
-`untwistedModulus 2 = ϖ²`. Let `V`, `V'` be hermitian spaces of ranks at most `t`, let the
-characters `χ`, `χ'` of `U(1)` have weights `γ`, `e` at the infinite places and residue characters
-`ψ`, `ψ'`, and let the polynomial `Q` be homogeneous of degree `d ≤ b ^ (3 / 2)`. Write `λ₁(g)` for
-the first minimum, cut off at `1`, of the lattice of `V` moved by the adelic point `g`, `|h|` for
-the operator norm `maxOpNorm h`, and `c_Q = polyMatrixCoeff s s' γ e Q` for the matrix coefficient
-of the real Weil representation at the Fock vector of `Q`. If `λ₁(g) λ₁(g') ≥ b ^ (-13)`, set
-`Ψ = averagedKernelDatum (S := V) V' χ χ' (D.untwistedModulus 2) Q g g'` on matrices modulo `ϖ²`.
-The theta kernel `modKernel` with data `Ψ`, `Q` at
-`(g h, g' h')` differs from `c_Q(h, h')` by at most
-`b ^ (-20 n_*) (|h| |h'|) ^ (6 n_*) |c_Q(1, 1)|`, for all real points `h`, `h'`. -/
-theorem averagedKernelDatum_error_le {n n' : Type} [Fintype n] [DecidableEq n]
-    [Fintype n'] [DecidableEq n'] [Nonempty n] [Nonempty n'] {s : n → ℤˣ} {s' : n' → ℤˣ}
-    (V : Space D.E n s) (V' : Space D.E n' s') (h_rank : card n ≤ D.t) (h_rank' : card n' ≤ D.t)
-    {χ χ' : AutChar D.E} {γ e : D.Φ → ℤ} {ψ ψ' : (w : FinPlace D.E) → MulChar (ResField w) ℂ}
-    (hχ : χ.HasWeight γ ψ) (hχ' : χ'.HasWeight e ψ') {Q : MvPolynomial (D.Φ × n' × n) ℂ} {d : ℕ}
-    (hQ : ∀ (r : ℝ) (y : D.Φ × n' × n → ℂ), Q.eval (r • y) = r ^ d * Q.eval y)
-    (hd : d ≤ D.b * √D.b) {g : UnitaryGroups.G D.E s} {g' : UnitaryGroups.G D.E s'}
-    (h_min : (D.b ^ 13)⁻¹ ≤ (V.move g).firstMinimum * (V'.move g').firstMinimum) :
-    let Ψ := averagedKernelDatum (S := V) V' χ χ' (untwistedSquareModulus) Q g g'
-    ∀ (h : GInf D.E s) (h' : GInf D.E s'),
-      ‖modKernel V V' χ χ' (untwistedSquareModulus) Ψ Q (g * (h, 1)) (g' * (h', 1)) -
-          polyMatrixCoeff s s' γ e Q h h'‖ ≤
-        (D.b ^ (20 * kernelSeparationExponent D.f D.t))⁻¹ * (maxOpNorm h * maxOpNorm h') ^ (6 * kernelSeparationExponent D.f D.t) *
-          ‖polyMatrixCoeff s s' γ e Q 1 1‖ := by
-  refine ThetaLift.Rows.averagedKernelDatum_error_le_of_principal_square
-    untwistedSquareModulus D.piM (D.ideal_untwistedModulus_eq_span (c := 2)) D.piM_mul_star
-    P.q₁_mul_alpha_mem P.conductor_mem_differentIdeal (by positivity) ?_ ?_
-    V V' h_rank h_rank' hχ hχ' hQ hd h_min
-  · intro w
-    simpa [P.phi_weilData_j] using D.le_of_hasLogBound
-  · rw [kernelSeparationExponent_eq]
-    exact D.le_of_hasLogBound
 
 end New.Data

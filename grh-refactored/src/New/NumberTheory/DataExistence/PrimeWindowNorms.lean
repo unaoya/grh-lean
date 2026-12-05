@@ -150,7 +150,7 @@ private lemma exists_intCoordinates_betaK (d : ℕ) [PrimeSevenModEight d] (x : 
 def betaKNorm (d : ℕ) (a b : ℤ) : ℤ :=
   a ^ 2 + a * b + ((d + 1) / 4 : ℕ) * b ^ 2
 
-private lemma betaKNorm_spec (d : ℕ) [PrimeSevenModEight d] (a b : ℤ) :
+private lemma betaKNorm_spec (d : ℕ) [Fact (d % 4 = 3)] (a b : ℤ) :
     ((a : 𝓞 (QuadField d)) + b * betaK d) * star ((a : 𝓞 (QuadField d)) + b * betaK d) =
       (betaKNorm d a b : 𝓞 (QuadField d)) := by
   simp only [star_add, star_mul', star_intCast, star_betaK, betaKNorm, Int.cast_add, Int.cast_pow,
@@ -164,20 +164,15 @@ def primePairNormCandidates (N : ℕ) : List (ℤ × ℤ) :=
   coords.flatMap fun a ↦ coords.map fun b ↦ (a, b)
 
 /-- Read the first integral solution to the binary quadratic norm equation. -/
-noncomputable def primePairNormElement (d : ℕ) [PrimeSevenModEight d] (N : ℕ) : 𝓞 (QuadField d) :=
+noncomputable def primePairNormElement (d : ℕ) [Fact (d % 4 = 3)] (N : ℕ) : 𝓞 (QuadField d) :=
   let ab := ((primePairNormCandidates N).find? fun ab ↦ betaKNorm d ab.1 ab.2 == (N : ℤ)).getD (0, 0)
   (ab.1 : 𝓞 (QuadField d)) + ab.2 * betaK d
 
-/-- Any solution of the norm equation guarantees that the bounded search succeeds. -/
-lemma primePairNormElement_spec (d : ℕ) [PrimeSevenModEight d] {N : ℕ}
-    (h : ∃ α : 𝓞 (QuadField d), α * star α = N) :
+/-- If `betaKNorm d a b = N`, the search returns an integer `α` with `α * star α = N`. -/
+lemma primePairNormElement_spec_of_betaKNorm_eq (d : ℕ) [Fact (d % 4 = 3)] {N : ℕ} {a b : ℤ}
+    (h_norm : betaKNorm d a b = (N : ℤ)) :
     primePairNormElement d N * star (primePairNormElement d N) = N := by
-  obtain ⟨α, hα⟩ := h
-  obtain ⟨a, b, rfl⟩ := exists_intCoordinates_betaK d α
-  have h_norm : betaKNorm d a b = (N : ℤ) := by
-    rw [betaKNorm_spec] at hα
-    exact_mod_cast hα
-  have hd : d % 8 = 7 := PrimeSevenModEight.mod_eight
+  have hd : d % 4 = 3 := Fact.out
   have hc : (1 : ℤ) ≤ ((d + 1) / 4 : ℕ) := by omega
   have hab : a ^ 2 + b ^ 2 ≤ 2 * (N : ℤ) := by
     have h_nonneg := mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg b)
@@ -216,6 +211,17 @@ lemma primePairNormElement_spec (d : ℕ) [PrimeSevenModEight d] {N : ℕ}
       rw [h_find]
       rfl
     rw [h_eq, betaKNorm_spec, h_result, Int.cast_natCast]
+
+/-- Any solution of the norm equation guarantees that the bounded search succeeds. -/
+lemma primePairNormElement_spec (d : ℕ) [PrimeSevenModEight d] {N : ℕ}
+    (h : ∃ α : 𝓞 (QuadField d), α * star α = N) :
+    primePairNormElement d N * star (primePairNormElement d N) = N := by
+  obtain ⟨α, hα⟩ := h
+  obtain ⟨a, b, rfl⟩ := exists_intCoordinates_betaK d α
+  have h_norm : betaKNorm d a b = (N : ℤ) := by
+    rw [betaKNorm_spec] at hα
+    exact_mod_cast hα
+  exact primePairNormElement_spec_of_betaKNorm_eq d h_norm
 
 /-- Among more split primes of `ℚ(√-d)` than the class number, choose a place above each.
 Some two indices have prime product equal to the norm of the integral element

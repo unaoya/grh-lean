@@ -62,14 +62,8 @@ theorem eq_zero_of_stationary_petersson_restrictions
     (h_rank_entry : card (n ⊕ Unit) + card n + L ≤ β)
     (h_weight : ∀ w, card (n ⊕ Unit) ^ 4 * (6 * B w) ^ (2 * depth + 2) ≤ β)
     (h_log : 10 ^ 30 * ((card (n ⊕ Unit) + card n) ^ 2 * β.log) ^ 3 ≤ gap)
-    (h_rank : 8 * (card n + 1) ^ 2 < A)
-    (h_exponent : 20 * (card (n ⊕ Unit) + card n) ^ 2 < A)
-    (h_dim : 2 * card (InfinitePlace E) * (card n + 1) + 2 ≤ A)
-    (h_cusp : M * cuspConst E n conductor ^ 2 ≤ β)
-    (h_polynomial : 2000 * (card n + L + 1) ^ 6 ≤ β)
-    (h_places : card (InfinitePlace E) ≤ β)
-    (h_generator : ∀ w : InfinitePlace E,
-      (β ^ (20 * A * (card (InfinitePlace E) + 1))) ^ (3 * card n + 2) ≤ ‖Φ w (a : E)‖)
+    (h_sizes : HasDeepLevelSizes E n M conductor a A L
+      (20 * (card (n ⊕ Unit) + card n) ^ 2) β (β ^ (20 * A * (card (InfinitePlace E) + 1))))
     (h_shallow : principalLevel n (M : RingOfIntegers E) ≤ K)
     (h_deep : principalLevel n a ≤ K)
     (h_different : (conductor : RingOfIntegers E) ∈ differentIdeal ℤ (RingOfIntegers E)) :
@@ -83,9 +77,6 @@ theorem eq_zero_of_stationary_petersson_restrictions
           (fun x : G E s ↦ φ (G.reindex (.refl (n ⊕ Unit)) h_signs (.sum (x, 1)) * (g, 1))) = 0) →
       y.val = 0 := by
   cases h_signs
-  have h_sizes : HasDeepLevelSizes E n M conductor a A L
-      (20 * (card (n ⊕ Unit) + card n) ^ 2) β (β ^ (20 * A * (card (InfinitePlace E) + 1))) :=
-    ⟨h_rank, h_exponent, h_dim, h_cusp, h_polynomial, h_places, le_rfl, h_generator⟩
   exact eq_zero_of_deepLevel_petersson_restrictions (h_signs := rfl) h_lower_gap h_upper_gap
     hL h_sizes h_shallow h_deep h_different (stationaryRestrictionPoint h_even h_steep h_steep' hB hl)
     (stationaryRestrictionPoint_spec h_even h_steep h_steep' hB hl hl' hL hL' hβ h_rank_entry h_weight h_log)

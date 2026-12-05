@@ -62,6 +62,29 @@ lemma dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ} (hq₀_pos : 0 < q₀) (h
   · rw [← natCast_eq_zero_iff, hd_succ, natCast_eq_zero_iff]
     exact Nat.not_dvd_of_pos_of_lt (by omega) (by omega)
 
+/-- `d ≡ q₀ / 2 - 1 [MOD q₀]` iff `q₀ ∣ 2 * (d + 1) ∧ ¬ q₀ ∣ d + 1` for positive even `q₀`. -/
+lemma modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ}
+    (hq₀ : 0 < q₀) (hq₀_even : 2 ∣ q₀) :
+    (d ≡ q₀ / 2 - 1 [MOD q₀]) ↔ q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1 := by
+  refine ⟨dvd_two_mul_succ_and_not_dvd_succ hq₀ hq₀_even, fun ⟨hdiv, hnot⟩ ↦ ?_⟩
+  -- The nonzero remainder of `d + 1` has double divisible by `q₀`, so its double is `q₀`.
+  let r := (d + 1) % q₀
+  have hr_lt : r < q₀ := Nat.mod_lt _ hq₀
+  have hr_ne : r ≠ 0 := fun h ↦ hnot (Nat.dvd_of_mod_eq_zero h)
+  have hr_dvd : q₀ ∣ 2 * r := Nat.dvd_of_mod_eq_zero <| by
+    simpa only [r, Nat.mul_mod_mod] using Nat.mod_eq_zero_of_dvd hdiv
+  have hr_lower : q₀ ≤ 2 * r := Nat.le_of_dvd (by omega) hr_dvd
+  have hr_quotient_lt : (2 * r) / q₀ < 2 := (Nat.div_lt_iff_lt_mul hq₀).2 (by omega)
+  have hr_quotient_ge : 1 ≤ (2 * r) / q₀ := (Nat.one_le_div_iff hq₀).2 hr_lower
+  have hr_quotient : (2 * r) / q₀ = 1 := by omega
+  have hr_eq : 2 * r = q₀ := by simpa only [hr_quotient, one_mul] using (Nat.div_mul_cancel hr_dvd).symm
+  have hr_half : r = q₀ / 2 := by omega
+  have h_half_lt : q₀ / 2 < q₀ := by omega
+  have hshift : d + 1 ≡ q₀ / 2 [MOD q₀] :=
+    hr_half.trans (Nat.mod_eq_of_lt h_half_lt).symm
+  have h_half_shift : q₀ / 2 - 1 + 1 = q₀ / 2 := by omega
+  exact Nat.ModEq.add_right_cancel' 1 (by simpa only [h_half_shift] using hshift)
+
 /-! ### One-sided estimates for the prime remainder -/
 
 /-- Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of the parameters `P`. Let
@@ -111,39 +134,24 @@ lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
         rw [D.f_eq_card_aPlaces_mul, Nat.cast_mul]
         field
 
-/-- For large `t` and `c ∈ [0, exp t]`, some integer `x₁` with
-`log x₁ ∈ [t - 1, t²]` satisfies `R_q(x₁) - c R₁(x₁) ≤ exp (-t) (3 + 12c)`. -/
-private lemma eventually_exists_window_primeRemainder_sub_mul_le
+/-- `R_q(x₁) - c R₁(x₁) ≤ exp (-t) (3 + 12c)` for some integer `x₁` with
+`log x₁ ∈ [t - 1, t²]`, whenever `t` is large and `c ∈ [0, exp t]`. -/
+lemma eventually_exists_window_primeRemainder_sub_mul_le
     {d q : ℕ} [Fact d.Prime] [NeZero q] (hd : d ≠ 2) (h_cop : q.Coprime d) :
     ∀ᶠ t : ℝ in atTop, ∀ c ∈ Set.Icc 0 (exp t), ∃ x₁ : ℕ, log x₁ ∈ Set.Icc (t - 1) (t ^ 2) ∧
       primeRemainder d q x₁ - c * primeRemainder d 1 x₁ ≤ exp (-t) * (3 + 12 * c) := by
+  -- Choose a common radius using the analyticity of each numerator.
   let F₀ := primeRemainderLaplaceNumerator d q
   let F₁ := primeRemainderLaplaceNumerator d 1
-  let S := {s : ℂ | AnalyticAt ℂ F₀ s} ∩ {s : ℂ | AnalyticAt ℂ F₁ s}
-  have h_open : IsOpen S := (isOpen_analyticAt ℂ F₀).inter (isOpen_analyticAt ℂ F₁)
-  have h_disc : closedBall (4 : ℂ) 3 ⊆ S := by
-    intro s hs
-    have h_norm : ‖s - 4‖ ≤ 3 := by simpa only [mem_closedBall, dist_eq_norm] using hs
-    have h_re : 1 ≤ s.re := by
-      have h_abs := (abs_le.1 ((Complex.abs_re_le_norm (s - 4)).trans h_norm)).1
-      norm_num [Complex.sub_re] at h_abs
-      linarith
-    -- The closed disc meets the line `re s = 1` only at its tangency point.
-    have hs_domain : s = 1 ∨ 1 < s.re := by
-      rcases h_re.eq_or_lt with h_eq | h_lt
-      · left
-        have h_square := pow_le_pow_left₀ (norm_nonneg _) h_norm 2
-        have h_im := Complex.sq_norm_sub_sq_re (s - 4)
-        norm_num [Complex.sub_re, Complex.sub_im, ← h_eq] at h_im
-        exact Complex.ext h_eq.symm (by norm_num; nlinarith)
-      · exact Or.inr h_lt
-    exact ⟨analyticAt_primeRemainderLaplaceNumerator d q hs_domain,
-      analyticAt_primeRemainderLaplaceNumerator d 1 hs_domain⟩
-  obtain ⟨η, hη, h_thick⟩ :=
-    (isCompact_closedBall (4 : ℂ) 3).exists_thickening_subset_open h_open h_disc
-  rw [thickening_closedBall hη (by norm_num : (0 : ℝ) ≤ 3)] at h_thick
-  have h_closed : closedBall (4 : ℂ) (3 + η / 2) ⊆ S :=
-    (closedBall_subset_ball (by linarith)).trans h_thick
+  obtain ⟨η₀, hη₀, hF₀⟩ := exists_analyticOnNhd_primeRemainderLaplaceNumerator_closedBall_four d q
+  obtain ⟨η₁, hη₁, hF₁⟩ := exists_analyticOnNhd_primeRemainderLaplaceNumerator_closedBall_four d 1
+  let η := min η₀ η₁
+  have hη : 0 < η := lt_min hη₀ hη₁
+  have hF₀' : AnalyticOnNhd ℂ F₀ (closedBall (4 : ℂ) (3 + η)) :=
+    hF₀.mono (closedBall_subset_closedBall (add_le_add (le_refl (3 : ℝ)) (min_le_left η₀ η₁)))
+  have hF₁' : AnalyticOnNhd ℂ F₁ (closedBall (4 : ℂ) (3 + η)) :=
+    hF₁.mono (closedBall_subset_closedBall (add_le_add (le_refl (3 : ℝ)) (min_le_right η₀ η₁)))
+  -- Apply the real window lemma to the two transforms.
   let C₀ := |(logDerivMean d q 1).re| + 5
   let C₁ := |(logDerivMean d 1 1).re| + 5
   have h_meas (a : ℕ) [NeZero a] : Measurable (fun u : ℝ ↦ primeRemainder d a (exp u)) := by
@@ -155,17 +163,18 @@ private lemma eventually_exists_window_primeRemainder_sub_mul_le
       (Complex.isOpen_re_gt 2).mem_nhds (by norm_num)
     filter_upwards [h_half] with s hs using (integral_primeRemainder_eq_dslope hd ha hs).symm
   have h_window := eventually_exists_window_laplace_sub_mul_le (F₁ := F₀) (F₂ := F₁)
-    (C := max C₀ C₁) (half_pos hη) (h_meas q) (h_meas 1)
+    (C := max C₀ C₁) hη (h_meas q) (h_meas 1)
     (fun v hv ↦ (abs_primeRemainder_exp_le d q hv).trans
       (mul_le_mul_of_nonneg_right (le_max_left C₀ C₁) (exp_nonneg _)))
     (fun v hv ↦ (abs_primeRemainder_exp_le d 1 hv).trans
       (mul_le_mul_of_nonneg_right (le_max_right C₀ C₁) (exp_nonneg _)))
-    (fun _ hs ↦ (h_closed hs).1.differentiableAt) (fun _ hs ↦ (h_closed hs).2.differentiableAt)
+    (fun s hs ↦ (hF₀' s hs).differentiableAt) (fun s hs ↦ (hF₁' s hs).differentiableAt)
     (h_transform h_cop) (h_transform (Nat.coprime_one_left d))
   filter_upwards [h_window, eventually_ge_atTop (2 : ℝ)] with t h_window ht c hc
   obtain ⟨u, hu, h_window⟩ := h_window c hc
   have hc₀ : 0 ≤ c := hc.1
   have hu₀ : 0 ≤ u := by linarith [hu.1]
+  have h_decay : exp (-u) ≤ exp (-t) := exp_le_exp.2 (neg_le_neg hu.1)
   let x₁ := ⌊exp u⌋₊
   have h_logx₁ := log_floor_exp_mem_Icc hu₀
   -- Use the lower floor bound for the first remainder and the upper bound for the second.
@@ -198,11 +207,10 @@ private lemma eventually_exists_window_primeRemainder_sub_mul_le
       _ = 2 * exp (-u) := by
         rw [exp_neg]
         field [exp_ne_zero]
-      _ ≤ 2 * exp (-t) := mul_le_mul_of_nonneg_left (exp_le_exp.2 (neg_le_neg hu.1)) (by norm_num)
+      _ ≤ 2 * exp (-t) := mul_le_mul_of_nonneg_left h_decay (by norm_num)
   have h_at_x₁ : primeRemainder d q x₁ - c * primeRemainder d 1 x₁ ≤ exp (-t) * (3 + 12 * c) := by
     have h_one := mul_le_mul_of_nonneg_left h_forward hc₀
-    have h_exp := mul_le_mul_of_nonneg_left (exp_le_exp.2 (neg_le_neg hu.1))
-      (by positivity : 0 ≤ 12 * c)
+    have h_exp := mul_le_mul_of_nonneg_left h_decay (by positivity : 0 ≤ 12 * c)
     nlinarith only [h_reverse, h_window, h_inv, h_one, h_exp]
   exact ⟨x₁, ⟨by linarith [h_logx₁.1, hu.1], h_logx₁.2.trans hu.2⟩, h_at_x₁⟩
 
@@ -236,13 +244,14 @@ lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (hδ : 0 
     calc T x ^ 2 ≤ ((x : ℝ) ^ (δ / 12)) ^ 2 := by
           gcongr
       _ = (x : ℝ) ^ (δ / 6) := by rw [← rpow_mul_natCast hx_pos.le]; congr 1; ring
-  have h_ready := (eventually_exists_data_with_common_place_ratio P hδ hδ_lt).and
-    ((hT.eventually (eventually_exists_window_primeRemainder_sub_mul_le hd_ne h_cop)).and
-      (hT_sq.and ((h_log.eventually_ge_atTop 1).and
-        (((tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp
-          tendsto_natCast_atTop_atTop).eventually_ge_atTop 15))))
-  filter_upwards [h_ready, eventually_ge_atTop 1]
-    with x ⟨h_data, h_window, h_square, h_logx, hx_large⟩ hx
+  -- (i) Take the cutoff where both inputs and the scale estimates hold.
+  have h_data_ready := eventually_exists_data_with_common_place_ratio P hδ hδ_lt
+  have h_window_ready := hT.eventually (eventually_exists_window_primeRemainder_sub_mul_le hd_ne h_cop)
+  have h_sqrt : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (1 / 2 : ℝ)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp tendsto_natCast_atTop_atTop
+  have h_sqrt_ready := h_sqrt.eventually_ge_atTop 15
+  filter_upwards [h_data_ready, h_window_ready, hT_sq, h_log.eventually_ge_atTop 1, h_sqrt_ready,
+    eventually_ge_atTop 1] with x h_data h_window h_square h_logx hx_large hx
   have hx_one : (1 : ℝ) ≤ x := by exact_mod_cast hx
   have hx_pos : (0 : ℝ) < x := one_pos.trans_le hx_one
   -- (ii) The coefficient c is supplied before choosing x₁.
@@ -279,7 +288,6 @@ lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (hδ : 0 
         ≤ (x : ℝ) ^ (-1 : ℝ) * (15 * (x : ℝ) ^ δ) := by gcongr
       _ ≤ (x : ℝ) ^ (-1 : ℝ) * ((x : ℝ) ^ (1 / 2 : ℝ) * (x : ℝ) ^ δ) := by
         gcongr
-        exact hx_large
       _ = (x : ℝ) ^ (-1 / 2 + δ) := by
         rw [← rpow_add hx_pos, ← rpow_add hx_pos]
         congr 1
@@ -320,7 +328,8 @@ theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 16
       d := d
       dvd_q₀ := hq₀
       d_prime := hd_prime.out
-      q₀_dvd_and_not_dvd := dvd_two_mul_succ_and_not_dvd_succ (NeZero.pos q₀) (by omega) hd }
+      q₀_dvd_and_not_dvd :=
+        (modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ (NeZero.pos q₀) (by omega)).1 hd }
   -- It suffices to prove the bound with `7 δ` in place of `ε`, for `0 < δ < 1/100`.
   obtain ⟨δ, hδ, hδ_lt, hδε⟩ : ∃ δ > (0 : ℝ), δ < 1 / 100 ∧ 7 * δ ≤ ε := by
     refine ⟨min (1 / 200) (ε / 7), by positivity, ?_, ?_⟩
@@ -363,13 +372,13 @@ theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 16
 /-- Dirichlet L-functions modulo a positive multiple of `1680` do not vanish in
 `re s > 1/2`, with `s ≠ 1` for a principal character. -/
 theorem LFunction_ne_zero_of_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀)
-    (χ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ : 1 / 2 < ρ.re) (h_pole : χ ≠ 1 ∨ ρ ≠ 1) :
-    χ.LFunction ρ ≠ 0 := by
+    (χ : DirichletCharacter ℂ q₀) {s₀ : ℂ} (hs₀ : 1 / 2 < s₀.re) (h_pole : χ ≠ 1 ∨ s₀ ≠ 1) :
+    χ.LFunction s₀ ≠ 0 := by
   obtain ⟨m, rfl⟩ := hq₀
-  -- The case `ρ = 1` is Dirichlet's theorem.
-  obtain rfl | hρ_ne := eq_or_ne ρ 1
+  -- The case `s₀ = 1` is Dirichlet's theorem.
+  obtain rfl | hs₀_ne := eq_or_ne s₀ 1
   · exact LFunction_apply_one_ne_zero (h_pole.resolve_right (by simp))
-  obtain ⟨β, hβ, hβρ⟩ : ∃ β : ℝ, 1 / 2 < β ∧ β < ρ.re := exists_between hρ
+  obtain ⟨β, hβ, hβs₀⟩ : ∃ β : ℝ, 1 / 2 < β ∧ β < s₀.re := exists_between hs₀
   have hm : 0 < m :=
     Nat.pos_of_ne_zero fun hm ↦ NeZero.ne (1680 * m) (by simp [hm])
   let d₀ := 840 * m - 1
@@ -390,17 +399,17 @@ theorem LFunction_ne_zero_of_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero q₀] (
     rw [hd₀_eq] at hd
     rw [h_exp]
     exact eventually_primeRemainder_le_rpow (dvd_mul_right 1680 m) hd (sub_pos.2 hβ)
-  exact LFunction_ne_zero_of_primeRemainder_le (by omega) hd₀_cop hβ h_bound χ hρ_ne hβρ
+  exact LFunction_ne_zero_of_primeRemainder_le (by omega) hd₀_cop hβ h_bound χ hs₀_ne hβs₀
 
 /-- **Main theorem**, in half-plane form: no Dirichlet `L`-function vanishes in `re s > 1/2`
 (with `s ≠ 1` for a principal character). -/
 theorem grh : DirichletLNonvanishingRightOfHalf := by
-  intro q _ χ ρ hρ h_pole
+  intro q _ χ s₀ hs₀ h_pole
   -- Induce `χ` to a character whose modulus is a multiple of `1680`.
-  have h_induced_pole : χ.changeLevel (dvd_mul_left q 1680) ≠ 1 ∨ ρ ≠ 1 := by
+  have h_induced_pole : χ.changeLevel (dvd_mul_left q 1680) ≠ 1 ∨ s₀ ≠ 1 := by
     simpa only [ne_eq, changeLevel_eq_one_iff] using h_pole
-  have h_induced : (χ.changeLevel (dvd_mul_left q 1680)).LFunction ρ ≠ 0 :=
-    LFunction_ne_zero_of_half_lt_re_of_1680_dvd (dvd_mul_right 1680 q) _ hρ h_induced_pole
+  have h_induced : (χ.changeLevel (dvd_mul_left q 1680)).LFunction s₀ ≠ 0 :=
+    LFunction_ne_zero_of_half_lt_re_of_1680_dvd (dvd_mul_right 1680 q) _ hs₀ h_induced_pole
   -- Inducing multiplies `L(s, χ)` by finitely many factors `1 - χ(p) p ^ (-s)`.
   rw [LFunction_changeLevel _ χ h_pole] at h_induced
   exact left_ne_zero_of_mul h_induced

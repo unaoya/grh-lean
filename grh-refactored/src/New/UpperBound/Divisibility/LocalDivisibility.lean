@@ -84,6 +84,27 @@ open Module Finset Submodule Real Matrix GeneralLinearGroup
 
 namespace AutomorphicForm
 
+/-- If `dual * δ = d`, the standard classes have representatives `r` with
+`r c * dual` and `δ⁻¹ * (r c * d)` both integral above `p`. -/
+lemma exists_integralAbove_classRepresentatives
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (p : ℕ) [Fact p.Prime] (K : Subgroup (Gf E n)) {d dual δ : Gf E n}
+    (h_point : dual * δ = d) :
+    ∃ γ : StdClasses K → U (stdSpace E n).J,
+      (∀ c, stdEmbFin (γ c) * c.out * dual ∈ integralAbove n p) ∧
+      (∀ c, δ⁻¹ * (stdEmbFin (γ c) * c.out * d) ∈ integralAbove n p) := by
+  classical
+  subst d
+  have h_adapt (c : StdClasses K) : ∃ γ : U (stdSpace E n).J,
+      stdEmbFin γ * c.out * dual ∈ integralAbove n p ∧
+        δ⁻¹ * (stdEmbFin γ * c.out * (dual * δ)) ∈ integralAbove n p := by
+    obtain ⟨γ, h_dual, h_diagonal⟩ :=
+      exists_mul_mem_integralAbove p (c.out * dual) δ⁻¹
+    exact ⟨γ, by simpa only [mul_assoc] using h_dual,
+      by simpa only [inv_inv, mul_assoc] using h_diagonal⟩
+  choose γ h_dual h_diagonal using h_adapt
+  exact ⟨γ, h_dual, h_diagonal⟩
+
 open scoped Classical Pointwise in
 /-- The local module at an exceptional small prime is the image of the operator to the given
 power, enlarged by the scalar power of the integral module. Outside the small primes, use
@@ -132,6 +153,89 @@ lemma gainAtPrime_eq_zero_of_split_or_le {Φ : Type*} [Fintype Φ] [Mul Φ]
 end ThetaFunction
 
 namespace ThetaLift
+
+/-- A weighted chain with free levels, jointly invariant data, and p-integral coefficients. -/
+structure IsIntegralWeightedChain
+    {E : Type} [Field E] [CMType E] [WeilData E]
+    {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
+    [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
+    {K : ∀ j, Subgroup (Gf E (n j))} [∀ j, IsLevel (K j)]
+    (ker : ∀ j, Kernel (n j) (n (j + 1)) κ (e j) (e (j + 1)) (K j) (S j))
+    {p : ℕ} [Fact p.Prime] [PadicPlace p] {X : Type}
+    (m : ℕ) (Ψ : X →₀ ℂ) (datum : X → ∀ j, S j) : Prop where
+  /-- Each nonterminal level has trivial class stabilizers. -/
+  free : ∀ j < m, ∀ g : Gf E (n j), classAut stdRatPoints (K j) g = ⊥
+  /-- The coefficients and data are jointly invariant under the intermediate levels. -/
+  invariant : IsJointlyInvariant ker m Ψ.support (fun x ↦ Ψ x • LinearMap.id) datum
+  /-- The p-adic norm of each coefficient in the support is at most one. -/
+  coeffIntegral : ∀ x ∈ Ψ.support, ‖ιₚ (Ψ x)‖ ≤ 1
+
+section StandardChain
+
+variable {P : Parameters} {s p m : ℕ} [Fact p.Prime] [PadicPlace p]
+  {n : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
+  {κ : P.Φ s → ℕ → ℕ} {e η : ℕ → P.Φ s → ℤ}
+  {K : ∀ j, Subgroup (Gf (P.E s) (n j))} [∀ j, IsLevel (K j)]
+  {α β : ℕ → AutChar (P.E s)}
+  {χ ψ : ℕ → (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+  (hκ : ∀ j, IsLiftWeight (n j) (n (j + 1)) κ (η j) (e j))
+  (ha : ∀ j, (α j).HasWeight (e (j + 1)) (χ j))
+  (hb : ∀ j, (β j).HasWeight (η j) (ψ j))
+  {X : Type} {Ψ : X →₀ ℂ}
+  {datum : X → ∀ j, ((stdSpace (P.E s) (n j)).hom
+    (stdSpace (P.E s) (n (j + 1)))).finitePart}
+
+local notation "kernels" =>
+  fun c j ↦ thetaKernel (hκ j) (c * P.jetScale s) (ha j) (hb j) (K j)
+
+/-- At `p ≠ d`, the weighted chain with standard data at `δ` and scale
+`star δ * jetScale` preserves the gauge bound `1` at the identity. -/
+lemma gaugeLe_weightedChainSum_of_standardData_of_prime_ne
+    {δ : NumberField.RingOfIntegers P.K} (hδ : δ ≠ 0) (hd : p ≠ P.d)
+    (h_chain : IsIntegralWeightedChain (p := p) (kernels (star (δ : ℂ))) m Ψ datum)
+    (h_standard : ∀ x ∈ Ψ.support, ∀ j < m, (datum x j).val ∈
+      Parameters.standardData ((stdSpace (P.E s) (n j)).hom
+        (stdSpace (P.E s) (n (j + 1)))) δ)
+    {v : AlgForm (n 0) κ (e 0)} (h_level : v ∈ levelSpace (algFormRep κ (e 0)) (K 0))
+    (hv : GaugeLe (p := p) 1 1 v) :
+    GaugeLe 1 1 (weightedChainSum (kernels (star (δ : ℂ))) Ψ datum m v) := by
+  simpa only [sum_const_zero, rpow_zero] using
+    (gaugeLe_weightedChainSum (kernels (star (δ : ℂ))) (r := fun _ ↦ 0)
+      h_chain.free h_chain.invariant h_chain.coeffIntegral (fun _ ↦ 1)
+      (fun x hx j hj ↦ by
+        simpa only [rpow_zero] using
+          P.mem_raises_one_of_standardData_of_prime_ne hδ hd (h_standard x hx j hj))
+      h_level hv)
+
+/-- At a small nonsplit prime, standard data at `1` give the gauge bound
+`p ^ (collision loss + diagram comparison loss - gain)`. -/
+lemma gaugeLe_weightedChainSum_of_standardData_of_nonsplit
+    {k a : ℕ} (W : P.Φ s → ℕ) (A : Finset (P.Φ s)) {x₁ ε : ℝ}
+    (hm : (m : ℝ) ≠ 0) (hp_small : (p : ℝ) < x₁) (h_nonsplit : chiK P.d p ≠ 1)
+    (hε : 0 ≤ ε)
+    (h_diagram : ∀ j < m, DiagramWeightBounds κ W A (Fintype.card (n (j + 1))) k a x₁ ε)
+    {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1)
+    (h_chain : IsIntegralWeightedChain (p := p) (kernels c) m Ψ datum)
+    (h_standard : ∀ x ∈ Ψ.support, ∀ j < m, (datum x j).val ∈
+      Parameters.standardData ((stdSpace (P.E s) (n j)).hom
+        (stdSpace (P.E s) (n (j + 1)))) 1)
+    {v : AlgForm (n 0) κ (e 0)} (h_level : v ∈ levelSpace (algFormRep κ (e 0)) (K 0))
+    (hv : GaugeLe (p := p) 1 1 v) :
+    let partner (i : ℕ) := P.placeOfInt s (-p ^ i)
+    let loss := New.ordinaryPrimeLoss P.d p m (fun j ↦ Fintype.card (n (j + 1))) κ
+      (fun i ↦ Equiv.mulLeft (partner i)) x₁ ε (m * collisionSum P.d p a A ∅ partner)
+    GaugeLe 1 ((p : ℝ) ^ (loss - gainAtPrime P.d p m k a A partner W))
+      (weightedChainSum (kernels c) Ψ datum m v) := by
+  exact gaugeLe_weightedChainSum_of_empty_diagram_comparison (kernels c)
+    (fun j ↦ Fintype.card (n (j + 1))) W A x₁ ε hm hp_small h_nonsplit hε h_diagram
+    h_chain.free h_chain.invariant h_chain.coeffIntegral
+    (fun x hx j hj ↦
+      mem_raises_neg_divisibilityBound_of_standardData (ha j) (hb j) (hκ j)
+        h_nonsplit hc (h_standard x hx j hj))
+    h_level hv
+
+end StandardChain
 
 open scoped Classical in
 /-- Transfer the ordered split Hecke product through every lift of a jointly invariant chain.
@@ -199,6 +303,46 @@ lemma gaugeLe_weightedChainSum_scaledSplitHeckeAtLevelProduct_pow
     · simpa only [hl, ite_false, Pi.one_apply] using ⟨0, Nat.zero_le order, h_identity l⟩)
   simpa [t, Prod.mk_one_one] using h
 
+open scoped Pointwise in
+/-- On the sum of the transferred lattice and the collision precision lattice,
+the gauge is at most `p ^ (diagram loss + max 0 neighbor loss - gain)`. -/
+lemma gaugeLe_of_mem_markedSource
+    {P : Parameters} {s p m k a : ℕ} [Fact p.Prime] [PadicPlace p]
+    {n V : Type} [Fintype n] [DecidableEq n] [AddCommGroup V] [Module ℂ V]
+    {κ : P.Φ s → ℕ → ℕ} {e : P.Φ s → ℤ}
+    (F : V →ₗ[ℂ] AlgForm (E := P.E s) n κ e)
+    {M : Submodule embValRing V} {T : Module.End embValRing V} {cut : ℕ}
+    (Λ : Finset (FinPlace (P.E s))) (S A : Finset (P.Φ s))
+    (rank : ℕ → ℕ) (order transfer : ℕ) (W : P.Φ s → ℕ) (x₁ ε : ℝ)
+    (hm : (m : ℝ) ≠ 0) (hp_small : (p : ℝ) < x₁) (h_nonsplit : chiK P.d p ≠ 1)
+    (hε : 0 ≤ ε) (h_ne : p ≠ P.d)
+    (h_noCollision : collisionSum P.d p a A S (fun i ↦ P.placeOfInt s (-p ^ i)) = 0)
+    (h_diagram : ∀ j < m, DiagramWeightBounds κ W A (rank j) k a x₁ ε) :
+    let partner (i : ℕ) := P.placeOfInt s (-p ^ i)
+    let comparison := diagramComparisonLossSum P.d p m rank κ
+      (fun i ↦ Equiv.mulLeft (partner i)) ∅ x₁ ε
+    let neighbor := markedNeighborLoss (E := P.E s) Λ S A κ rank m order transfer (a / x₁)
+    let collision := m * collisionSum P.d p a A ∅ partner
+    let gain := gainAtPrime P.d p m k a A partner W
+    (∀ v ∈ M, GaugeLe 1 ((p : ℝ) ^ ∑ j ∈ range m,
+      ((#Λ : ℝ) * transfer + neighborLiftGaugeExponent (E := P.E s) P.d p S κ
+        (P.partner s p) (rank j) order)) (F (T v))) →
+    (∀ v ∈ M, GaugeLe 1 ((p : ℝ) ^ (collision + comparison - gain)) (F v)) →
+    collision ≤ cut →
+    ∀ v ∈ M.map T ⊔ (p : embValRing) ^ cut • M,
+      GaugeLe 1 ((p : ℝ) ^ (comparison + max 0 neighbor - gain)) (F v) := by
+  intro partner comparison neighbor collision gain h_marked h_ordinary h_paid v hv
+  refine GaugeLe.rpow_of_mem_map_sup_smul_of_collision_le F
+    (loss := comparison) (marked := neighbor) (collision := collision) (gain := gain)
+    ?_ ?_ h_paid hv
+  · intro u hu
+    exact gaugeLe_of_marked_diagram_comparison (P := P) (s := s) (k := k) (a := a)
+      Λ S A rank order transfer W x₁ ε hm hp_small h_nonsplit hε h_ne
+      h_noCollision h_diagram (h_marked u hu)
+  · intro u hu
+    rw [add_comm comparison collision]
+    exact h_ordinary u hu
+
 end ThetaLift
 
 namespace New
@@ -236,8 +380,7 @@ noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp 
         D.aPlaces.firstConjugateImage (inducedPlace (p := p))
       let hΛ : D.IsFullMark marks := D.fullMark_spec (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hm).1 he
       scaledSplitHeckeAtLevelProduct (p := p)
-        (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1)
-          (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0))
+        (algFormRep D.liftColumnCounts (D.lastEntry 0))
         (D.levelX 0) IsLevel.le marks.attach.toList (fun l : marks ↦ l.val)
         (fun l ↦ maxCompactAt_le_of_prime_not_dvd_congruenceNorms
           (J := D.levelX 0) (u := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
@@ -260,7 +403,7 @@ lemma localSourceModule_eq_integralSourceForm {P : Parameters} (D : Data P) (p :
 
 /-- For `p` prime to the twist modulus norm `ϑ.normQ`, the composite lift of a ramified form
 in the local source module satisfies `GaugeLe 1 (p ^ (allowedLoss p - gain p))` for the
-chain datum. This is the gauge component of the former `localSourceModule_spec`. -/
+chain datum. -/
 theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p] :
     ∀ (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (Ψ : D.Translations →₀ ℂ) {bound : ℝ},
@@ -277,7 +420,7 @@ theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
         (fun v : D.Φ ↦ -D.liftWeight j v) (ThetaLift.liftTamePart D.chiMLocal (ϑ.pow j) j) := by
     simpa only [← D.liftWeight_add 0, Nat.zero_add] using
       ThetaLift.liftChar_hasWeight D.chiZero_hasWeight D.chiM_hasWeight D.gap (ϑ.pow j) j
-  let columns := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
+  let columns := D.liftColumnCounts
   let kernel (j : ℕ) : Kernel (D.X j) (D.X (j + 1)) columns (D.lastEntry j) (D.lastEntry (j + 1))
       (D.levelX j) (columnHom j).finitePart :=
     ThetaLift.thetaKernel (D.isLiftWeight_columnCount j) (star ↑D.piMBar * P.jetScale D.towerExp)
@@ -293,7 +436,7 @@ theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
         Matrix.GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) d.val =
           diagGL fun i : D.X D.m ↦ if i.isLeft then 1 else
             if star (inducedPlace τ) ∈ D.piNPlaces then Units.mk0 (D.N : ℂ_[p]) NeZero.out else 1)
-      (h_bound : GaugeLe (p := p) (κ := (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))) (e := D.lastEntry D.m)
+      (h_bound : GaugeLe (p := p) (κ := D.liftColumnCounts) (e := D.lastEntry D.m)
         d (p ^ (D.allowedLoss p - D.gain p)) terminal) :
       GaugeLe 1 (p ^ (D.allowedLoss p - D.gain p)) (compositeLift ϑ Ψ φ) := by
     rw [h_lift]
@@ -421,10 +564,10 @@ theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
         -- every `δ`, so lift `j` raises valuations by the diagram divisibility at the empty set.
         have h_raises (x : D.Translations) (hx : x ∈ expanded.support) (j : ℕ) :
             translatedDatum x j ∈ (kernel j).raises 1 1
-              (p ^ (-diagramDivisibilityAt P.d p (P.partner D.towerExp p) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) ∅)) := by
+              (p ^ (-diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.liftColumnCounts (D.n (j + 1)) ∅)) := by
           have h_exponent :
-              diagramDivisibilityAt P.d p (P.partner D.towerExp p) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) ∅ =
-                diagramDivisibilityAt P.d p (P.partner D.towerExp p) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+              diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.liftColumnCounts (D.n (j + 1)) ∅ =
+                diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.liftColumnCounts
                   (Fintype.card (D.X (j + 1))) ∅ := by rw [card_X]
           rw [h_exponent]
           simp only [kernel]
@@ -516,7 +659,7 @@ theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
               (c := star (D.piMBar : ℂ)) ha hb (D.isLiftWeight_columnCount j) h_mark.isExceptional.1 Λ hsupport hbalance
               (norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap) h_standard g hg
             have h_count :
-                (∑ τ ∈ placesInducing Λ, (heightOneColumns (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.n (j + 1)) τ : ℝ)) =
+                (∑ τ ∈ placesInducing Λ, (heightOneColumns D.liftColumnCounts (D.n (j + 1)) τ : ℝ)) =
                   (↑(∑ l ∈ Λ, heckeScalingExponent l) : ℝ) := by
               rw [sum_heckeScalingExponent]
               push_cast
@@ -526,12 +669,12 @@ theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
               Finset.filter_congr fun _ _ ↦ Iff.rfl
             have h_exponent :
                 (∑ τ ∈ placesInducingAt (p := p) Λ,
-                  (heightOneColumns (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (Fintype.card (D.X (j + 1))) τ : ℝ)) +
+                  (heightOneColumns D.liftColumnCounts (Fintype.card (D.X (j + 1))) τ : ℝ)) +
                   neighborLiftGaugeExponent (E := D.E) P.d p (placesInducingAt (p := p) Λ)
-                    (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (P.partner D.towerExp p) (Fintype.card (D.X (j + 1))) (p.clog D.m) =
+                    D.liftColumnCounts (P.partner D.towerExp p) (Fintype.card (D.X (j + 1))) (p.clog D.m) =
                 (↑(∑ l ∈ Λ, heckeScalingExponent l) : ℝ) +
                   neighborLiftGaugeExponent (E := D.E) P.d p (placesInducing Λ)
-                    (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (P.partner D.towerExp p) (D.n (j + 1)) (p.clog D.m) := by
+                    D.liftColumnCounts (P.partner D.towerExp p) (D.n (j + 1)) (p.clog D.m) := by
               rw [h_set, card_X, h_count]
             dsimp only at h
             rw [h_exponent] at h

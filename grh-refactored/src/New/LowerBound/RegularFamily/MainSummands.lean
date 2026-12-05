@@ -36,6 +36,16 @@ namespace GoodTwists.Selmer
 
 open ClassField.GaloisRep Polynomial Fintype Filter
 
+/-- The split level, tame characters and common inertia order used to attach
+a main summand. The tame characters are trivial off the chosen places. -/
+structure LiftLevel.HasMainSummandLevel {E : Type} [Field E] [CMType E]
+    (level : LiftLevel E) (ranks : LiftRankBounds)
+    (ω : (w : FinPlace E) → MulChar (ResField w) ℂ) (order groupOrder : ℕ) : Prop where
+  isSplit : level.IsSplit
+  hasTameOrder : HasLiftTameOrder level ω order
+  isCommonInertiaOrder : level.IsCommonInertiaOrder ranks.r groupOrder
+  tamePart_eq_one_off : ∀ w ∉ level.chosenPlaces, ω w = 1
+
 /-- A nonzero function with the specified Hecke polynomial at each split place off a
 finite family and its conjugates is an eigenform for those polynomials. -/
 theorem isEigenform_of_hasHeckePolyAt_off_family
@@ -112,11 +122,9 @@ theorem exists_isMainSummand_of_sum_tupleIdem
       heckeSplit (rightRegular ℂ (Gf F r) _) hv.isSplit i (L z) = b v i • L z)
     -- Lift setting and weights
     (h_setting : ∀ c ∈ C, level.IsLiftSetting ranks ω O c places 1)
-    (h_level : level.IsSplit) (h_order : HasLiftTameOrder level ω order)
+    (h_level : level.HasMainSummandLevel ranks ω order groupOrder)
     (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1))
     (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
-    (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
-    (h_off : ∀ w ∉ level.chosenPlaces, ω w = 1)
     (hJ : IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight (card r) O.rankDiff
       fun σ : F →+* ℂ ↦ (jumps κ (card r) σ).map fun x : ℤ ↦
         x - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ))) :
@@ -130,14 +138,48 @@ theorem exists_isMainSummand_of_sum_tupleIdem
     refine isEigenform_of_hasHeckePolyAt_off_family O.chosenPlace
       (fun h ↦ hz (hL (h.trans L.map_zero.symm))) ?_
     exact fun v hv ↦ ⟨h_sph v hv.notMem_conjClosure, b v, rfl, h_hecke v hv⟩
-  exact exists_isMainSummand_of_eigenform ι (h_setting c hc) h_level h_order h_rank h_short
-    h_groupOrder h_off hf h_eig h_sph h_label hJ
+  exact exists_isMainSummand_of_eigenform ι (h_setting c hc) h_level.isSplit h_level.hasTameOrder
+    h_rank h_short h_level.isCommonInertiaOrder h_level.tamePart_eq_one_off hf h_eig h_sph h_label hJ
+
+/-- The jumps of the form, after the shift by the descent weight and rank
+difference, satisfy the main-summand window for a piecewise Harish–Chandra parameter. -/
+lemma isMainSummandWeights_of_piecewiseHCParam
+    {F : Type} [Field F] [CMType F] [WeilData F]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair F r n} {κ : Weight F}
+    {ranks : LiftRankBounds} {weights : LiftWeightSchedule F}
+    {parameter : NumberField.InfinitePlace F → ℕ → ℤ} {j : ℕ}
+    (h_card : card r = ranks.r) (h_diff : O.rankDiff = ranks.t) (h_odd : Odd ranks.t)
+    (h_weight : ∀ v, O.weight v = -(weights.weight j v : ℤ))
+    (h_diagram : ∀ v q, q < ranks.r → 2 * parameter v q =
+      2 * (κ.2 v + ∑ i ∈ Finset.Ioo q ranks.r, (κ.1 v i : ℤ)) + ranks.r - 1 - 2 * q)
+    (h_parameter : ∀ v q, parameter v q =
+      if q + 1 < ranks.k then (ranks.k / 2 - 1 - q : ℤ)
+      else weights.halfGap - weights.weight (q + 2 - ranks.k) v)
+    (h_step : ∀ i v, weights.weight i v = weights.weight 0 v + i * (2 * weights.halfGap))
+    (h_ranks : ranks.r + 1 = ranks.k + ranks.m) (h_gap : ranks.k + ranks.t + 1 ≤ weights.halfGap)
+    (hkt : ranks.k ≤ ranks.t) (hk : 0 < ranks.k)
+    (hj : j ∈ Set.Icc 1 ranks.m)
+    (h_window : 2 * ranks.m * (2 * weights.halfGap) ≤ 2 * weights.halfGap ^ 2)
+    (h_above : ∀ v, 2 * weights.halfGap ^ 2 + ranks.t < weights.weight j v) :
+    IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight
+      (card r) O.rankDiff fun σ : F →+* ℂ ↦ (jumps κ (card r) σ).map fun x : ℤ ↦
+        x - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ)) := by
+  have hkr : ranks.k ≤ ranks.r := by
+    have := hj.1
+    have := hj.2
+    omega
+  rw [h_card, h_diff]
+  convert isMainSummandWeights_of_piecewiseParameter h_parameter h_step h_ranks h_gap hkt
+    (hk.trans_le hkr) hk hkr hj h_window h_above using 1
+  funext σ
+  simp only [h_weight, mul_neg, sub_neg_eq_add]
+  exact map_jumps_sub_eq_map_parameter h_odd parameter h_diagram σ _
 
 open scoped Classical in
 /-- A nonzero intersection of the label projection image and a Hecke eigenspace
 gives `∃ T, IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O b T`.
-The shifted Hodge–Tate jumps are computed from the Harish–Chandra parameter
-and the lift weight window. -/
+The shifted Hodge–Tate jumps satisfy the main-summand weight condition. -/
 theorem exists_isMainSummand_of_principal_eigenform
     {F : Type} [Field F] [CMType F] [WeilData F] [EmbeddedNumberField F]
     {p : ℕ} [ThePrime p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -158,36 +200,13 @@ theorem exists_isMainSummand_of_principal_eigenform
           (b x.1 x.2)) ≠ ⊥)
     -- Lift setting and jumps
     (h_setting : ∀ c ∈ C, level.IsLiftSetting ranks ω O c places 1)
-    (h_level : level.IsSplit) (h_order : HasLiftTameOrder level ω order)
+    (h_level : level.HasMainSummandLevel ranks ω order groupOrder)
     (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1))
     (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
-    (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
-    (h_off : ∀ w ∉ level.chosenPlaces, ω w = 1)
-    -- The piecewise Harish–Chandra parameter and the lift weight window
-    {parameter : NumberField.InfinitePlace F → ℕ → ℤ} {j : ℕ}
-    (h_card : card r = ranks.r) (h_diff : O.rankDiff = ranks.t) (h_odd : Odd ranks.t)
-    (h_weight : ∀ v, O.weight v = -(weights.weight j v : ℤ))
-    (h_diagram : ∀ v q, q < ranks.r → 2 * parameter v q =
-      2 * (κ.2 v + ∑ i ∈ Finset.Ioo q ranks.r, (κ.1 v i : ℤ)) + ranks.r - 1 - 2 * q)
-    (h_parameter : ∀ v q, parameter v q =
-      if q + 1 < ranks.k then (ranks.k / 2 - 1 - q : ℤ)
-      else weights.halfGap - weights.weight (q + 2 - ranks.k) v)
-    (h_step : ∀ i v, weights.weight i v = weights.weight 0 v + i * (2 * weights.halfGap))
-    (h_ranks : ranks.r + 1 = ranks.k + ranks.m) (h_gap : ranks.k + ranks.t + 1 ≤ weights.halfGap)
-    (hkt : ranks.k ≤ ranks.t) (hr : 0 < ranks.r) (hk : 0 < ranks.k) (hkr : ranks.k ≤ ranks.r)
-    (hj : j ∈ Set.Icc 1 ranks.m)
-    (h_window : 2 * ranks.m * (2 * weights.halfGap) ≤ 2 * weights.halfGap ^ 2)
-    (h_above : ∀ v, 2 * weights.halfGap ^ 2 + ranks.t < weights.weight j v) :
-    ∃ T : GalRep p F r, IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O b T := by
-  have hJ : IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight
+    (hJ : IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight
       (card r) O.rankDiff fun σ : F →+* ℂ ↦ (jumps κ (card r) σ).map fun x : ℤ ↦
-        x - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ)) := by
-    rw [h_card, h_diff]
-    convert isMainSummandWeights_of_piecewiseParameter h_parameter h_step h_ranks h_gap hkt
-      hr hk hkr hj h_window h_above using 1
-    funext σ
-    simp only [h_weight, mul_neg, sub_neg_eq_add]
-    exact map_jumps_sub_eq_map_parameter h_odd parameter h_diagram σ _
+        x - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ))) :
+    ∃ T : GalRep p F r, IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O b T := by
   let π := levelRep (w := O.chosenPlace) (H := ⊥) (W.formRep (typeKernel l s)) 1
     (MonoidHom.id (O.ChosenGL r)) (by simp)
   obtain ⟨z, ⟨hz_range, hz_eigen⟩, hz⟩ := (Submodule.ne_bot_iff _).1 h_occurs
@@ -202,8 +221,7 @@ theorem exists_isMainSummand_of_principal_eigenform
       L (W.formRep _ g y) = rightRegular ℂ _ _ g (L y) :=
     congrArg Subtype.val (Space.toAlgForm_formRep hκ g y)
   refine exists_isMainSummand_of_sum_tupleIdem ι π (L.domRestrict _) (fun _ ↦ by simp [L])
-    hz h_fixed ?_ (W.toAlgForm hκ z.val).property ?_ ?_ h_setting h_level h_order h_rank h_short
-    h_groupOrder h_off hJ
+    hz h_fixed ?_ (W.toAlgForm hκ z.val).property ?_ ?_ h_setting h_level h_rank h_short hJ
   · intro i
     refine ⟨by simp, fun k x _ hx ↦ ?_⟩
     obtain rfl : reduceGL k = x := Units.ext hx
@@ -234,11 +252,9 @@ lemma mainSummandRep_one_spec
     {order groupOrder : ℕ} {L : LevelPlaces E}
     (ι : PadicIso p)
     (hO : level.IsLiftSetting ranks ω O (fun _ ↦ Polynomial.X - 1) L 1)
-    (h_level : level.IsSplit) (h_order : HasLiftTameOrder level ω order)
+    (h_level : level.HasMainSummandLevel ranks ω order groupOrder)
     (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1))
     (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
-    (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
-    (h_off : ∀ w ∉ level.chosenPlaces, ω w = 1)
     (hz : 1 ≤ z) (h_diff : O.rankDiff = 2 * z - 1)
     -- Rank and reference weight window for the single shifted jump.
     (hzr : z ≤ ranks.r) (hzt : 2 * z - 1 ≤ ranks.t) (hrt : ranks.r ≤ ranks.t) (hj : j ≤ ranks.m)
@@ -248,7 +264,8 @@ lemma mainSummandRep_one_spec
     IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O 1
       (mainSummandRep ι O 1) := by
   let : PadicIso p := ι
-  refine mainSummandRep_spec ι hO h_level h_order h_rank h_short h_groupOrder h_off
+  refine mainSummandRep_spec ι hO h_level.isSplit h_level.hasTameOrder
+    h_rank h_short h_level.isCommonInertiaOrder h_level.tamePart_eq_one_off
     1 (fun _ ↦ {0}) 1 (isRepOfType_one level.placesAboveLevel O) (by simp) ?_
   have h_shift : ((1 : ℕ) - (2 * z - 1 : ℕ) : ℤ) / 2 = 1 - z := by omega
   have h_jump (a : ℤ) : 0 - (1 - z - a) = z - 1 + a := by ring
@@ -274,10 +291,9 @@ lemma mainSummandRep_one_spec_of_mainPair
       (q.lValueData hp.hasLiftRank (TameChar.one : TameChar E modulus) places h_unramified).descentPair
       (fun _ ↦ X - 1) places 1)
     -- Split level and rank bounds.
-    (h_level : level.IsSplit) (h_order : HasLiftTameOrder level ω order)
-    (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1)) (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
-    (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
-    (h_off : ∀ w ∉ level.chosenPlaces, ω w = 1)
+    (h_level : level.HasMainSummandLevel ranks ω order groupOrder)
+    (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1))
+    (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
     (h_room : 2 * ranks.r ≤ ranks.t + 1)
     (h_above : ∀ v, 2 * weights.halfGap ^ 2 + ranks.t < weights.weight j v) :
     let O := (q.lValueData hp.hasLiftRank (TameChar.one : TameChar E modulus) places h_unramified).descentPair
@@ -289,10 +305,66 @@ lemma mainSummandRep_one_spec_of_mainPair
   have h_weight (v : NumberField.InfinitePlace E) :
       q.negWeight v - q.z + 2 * q.z / 2 = q.negWeight v := by
     grind [q.le_negWeight v]
-  exact mainSummandRep_one_spec (z := q.z) (j := j) ι hO h_level h_order h_rank h_short
-    h_groupOrder h_off (by omega) (by simp [DescentPair.rankDiff, h_card])
+  exact mainSummandRep_one_spec (z := q.z) (j := j) ι hO h_level h_rank h_short (by omega) (by simp [DescentPair.rankDiff, h_card])
     hzr (by omega) (by omega) hp.j_mem.2 (c := q.negWeight)
     (fun v ↦ by simp only [h_card, h_weight]) hp.negWeight_le hp.le_negWeight h_above
+
+end GoodTwists.Selmer
+
+namespace DiscreteSeries
+
+/-- `2 * parameter v q = hcParameter d κ r v q` for a numbered parameter that
+decreases strictly with the number. -/
+lemma twice_param_eq_hcParameter_of_strictAnti
+    {Φ I : Type} [Fintype Φ] [Fintype I] {r : ℕ}
+    (number : I ≃ Fin r) {parameter : Φ → ℕ → ℤ} {d : Φ → ℕ → ℕ} {κ : Φ → ℤ}
+    (hκ : IsHCParam d κ (fun v ↦ paramWAt number (parameter v)))
+    (v : Φ) (h_anti : StrictAnti (parameter v)) (q : ℕ) (hq : q < r) :
+    2 * parameter v q = hcParameter d κ r v q := by
+  let i := number.symm ⟨q, hq⟩
+  have h_number : (number i : ℕ) = q := by simp [i]
+  have h_position := decreasingPosition_paramWAt number (parameter v) h_anti i
+  have h_entry := hκ.eq_hcParameter v i
+  rw [h_position, h_number, Fintype.card_congr number, Fintype.card_fin] at h_entry
+  simpa only [paramWAt, h_number] using h_entry
+
+end DiscreteSeries
+
+namespace GoodTwists.Selmer
+
+open Fintype
+
+/-- A numbering in decreasing order reads the piecewise Harish–Chandra
+parameter from its diagram and gives the shifted weights of the main summand. -/
+lemma isMainSummandWeights_of_numberedPiecewiseHCParam
+    {F : Type} [Field F] [CMType F] [WeilData F]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair F r n} {κ : Weight F}
+    {ranks : LiftRankBounds} {weights : LiftWeightSchedule F}
+    {parameter : NumberField.InfinitePlace F → ℕ → ℤ} {j : ℕ}
+    (number : r ≃ Fin ranks.r)
+    (hκ : IsHCParam κ.1 κ.2 (fun v ↦ paramWAt number (parameter v)))
+    (h_anti : ∀ v, StrictAnti (parameter v))
+    (h_diff : O.rankDiff = ranks.t) (h_odd : Odd ranks.t)
+    (h_weight : ∀ v, O.weight v = -(weights.weight j v : ℤ))
+    (h_parameter : ∀ v q, parameter v q =
+      if q + 1 < ranks.k then (ranks.k / 2 - 1 - q : ℤ)
+      else weights.halfGap - weights.weight (q + 2 - ranks.k) v)
+    (h_step : ∀ i v, weights.weight i v = weights.weight 0 v + i * (2 * weights.halfGap))
+    (h_ranks : ranks.r + 1 = ranks.k + ranks.m) (h_gap : ranks.k + ranks.t + 1 ≤ weights.halfGap)
+    (hkt : ranks.k ≤ ranks.t) (hk : 0 < ranks.k)
+    (hj : j ∈ Set.Icc 1 ranks.m)
+    (h_window : 2 * ranks.m * (2 * weights.halfGap) ≤ 2 * weights.halfGap ^ 2)
+    (h_above : ∀ v, 2 * weights.halfGap ^ 2 + ranks.t < weights.weight j v) :
+    IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight
+      (card r) O.rankDiff fun σ : F →+* ℂ ↦ (jumps κ (card r) σ).map fun x : ℤ ↦
+        x - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ)) := by
+  refine isMainSummandWeights_of_piecewiseHCParam
+    (by simpa only [Fintype.card_fin] using Fintype.card_congr number)
+    h_diff h_odd h_weight ?_ h_parameter h_step h_ranks h_gap hkt hk hj h_window h_above
+  intro v q hq
+  simpa only [hcParameter, diagramWeight_apply, Nat.cast_sum] using
+    DiscreteSeries.twice_param_eq_hcParameter_of_strictAnti number hκ v (h_anti v) q hq
 
 end GoodTwists.Selmer
 
@@ -311,14 +383,10 @@ lemma targetParameterAt_eq_hcDiagram {d : D.Φ → ℕ → ℕ} {κ : D.Φ → �
     (hκ : IsHCParam d κ D.paramW) (v : D.Φ) (q : ℕ) (hq : q < D.r) :
     2 * targetParameterAt D.k (D.weight v) D.halfGap q =
       2 * (κ v + ∑ i ∈ Finset.Ioo q D.r, (d v i : ℤ)) + D.r - 1 - 2 * q := by
-  have h_entry := hκ.eq_hcParameter v ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q)
-  simp only [card_rowIndex, hcParameter, diagramWeight_apply, Nat.cast_sum] at h_entry
-  have h_position : decreasingPosition (D.paramW v) ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q) =
-      D.basisNumber ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q) :=
-    DiscreteSeries.decreasingPosition_paramWAt D.basisNumber
-      (targetParameterAt D.k (D.weight v) D.halfGap)
-      (D.targetParameter_strictAnti v) ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q)
-  grind [indexOfNumber, indexOfCappedNumber, paramW, paramWAt]
+  simpa only [hcParameter, diagramWeight_apply, Nat.cast_sum] using
+    DiscreteSeries.twice_param_eq_hcParameter_of_strictAnti D.basisNumber
+      (parameter := fun v ↦ targetParameterAt D.k (D.weight v) D.halfGap)
+      hκ v (D.targetParameter_strictAnti v) q hq
 
 
 end New.Selmer

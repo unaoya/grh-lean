@@ -361,25 +361,6 @@ lemma upOperator_mem_integralFormAt {φ : D.FormX 0}
       (places := P.conjugateInducedPlaces D.towerExp D.N) (D.diagPointN 0) hφ.2 zero_le_one
       (fun y ↦ by rw [psiN, P.norm_map_selfDualAddChar])
 
-/-- Let `𝒜_ι` and `𝒜^L` be the modules of source forms (`D.SourceForm`) that are integral at the
-points `1` and `δ_0 = D.diagPointN 0`. Let `Up = upOperator (D.formRepAtN 0)` be the sum of right
-translates described at `upOperator_mem_sourceForm`. Let `l = D.sumDegreeOf (.inr ())` be the summed
-degree in the last variable of `X_0`. Then the index (`ColengthDvd`) in `𝒜_ι` of the preimage of
-`𝒜^L` under `Up ^ i` divides `N ^ (l (i + 1))`. -/
-lemma colengthDvd_comap_upOperator_pow (i : ℕ) :
-    ColengthDvd (IntegralFormAt D.SourceForm 1)
-      ((IntegralFormAt D.SourceForm (D.diagPointN 0)).comap
-        ((upOperator (D.formRepAtN 0) ^ i).restrictScalars embValRing))
-      (D.N ^ (D.sumDegreeOf (.inr ()) * (i + 1))) := by
-  let T : Module.End ℂ (D.FormX 0) := upOperator (D.formRepAtN 0)
-  have h_pow : (T.restrictScalars embValRing) ^ i = (T ^ i).restrictScalars embValRing := by
-    apply LinearMap.ext
-    intro φ
-    simp only [Module.End.pow_apply, LinearMap.restrictScalars_apply, LinearMap.coe_restrictScalars]
-  simpa only [h_pow, ← pow_mul] using!
-    D.colengthDvd_integralFormAt_diagPointN.comap_pow D.integralFormAt_one_le
-      (T.restrictScalars embValRing) (fun φ hφ ↦ D.upOperator_mem_integralFormAt hφ) i
-
 /-- Exponent obtained by iterating the upward operator through the tower. -/
 def upIntegralExponent := D.sumDegreeOf (.inr ()) * (D.ϱ + 1 + 1)
 

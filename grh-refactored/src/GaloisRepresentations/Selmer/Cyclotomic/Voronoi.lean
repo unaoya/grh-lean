@@ -160,8 +160,14 @@ lemma LFunction_neg_nat_eq_zero_iff (χ : DirichletCharacter ℂ N) (he : e ≠ 
   -- As `L(χ⁻¹, 1 + e) ≠ 0`, the symmetry of the zeros leaves only the poles of the gamma factor;
   -- `-e` is one exactly when `e` has the parity of `χ`. Conversely, at a pole `gammaFactor` has
   -- the value `0`, so the quotient of the completed `L`-function by it is `0`.
+  have h_re : 1 < (1 - (-(e : ℂ))).re := by
+    have h_pos : (0 : ℝ) < e := by exact_mod_cast Nat.pos_of_ne_zero he
+    simp only [Complex.sub_re, Complex.one_re, Complex.neg_re, Complex.natCast_re]
+    linarith
+  have h_nonzero (ψ : DirichletCharacter ℂ N) : ψ.LFunction (1 - (-(e : ℂ))) ≠ 0 :=
+    ψ.LFunction_eq_LSeries h_re ▸ LSeries_ne_zero_of_one_lt_re ψ h_re
   have h_symmetry := gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero χ (-e)
-  simp_all [LFunction_ne_zero_of_one_le_re, LFunction_eq_completed_div_gammaFactor, gammaFactor,
+  simp_all [LFunction_eq_completed_div_gammaFactor, gammaFactor,
     ite_eq_iff, Gammaℝ_eq_zero_iff]
   norm_cast at *
   grind [e.even_or_odd', χ.even_or_odd, neg_one_pow_eq_ite, Even.eval_neg, Odd.eval_neg]

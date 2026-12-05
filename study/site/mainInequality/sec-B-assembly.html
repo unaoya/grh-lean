@@ -14,7 +14,7 @@
 <p><span class="math inline">\(V\)</span>、<span class="math inline">\(W\)</span> を有限次元の複素ベクトル空間、<span class="math inline">\((B_s)_{s \in \Theta}\)</span> を線形写像 <span class="math inline">\(V \to W\)</span> の族とする。内積のある空間の間の線形写像 <span class="math inline">\(A\)</span> について、<span class="math inline">\(\|A\|_{\mathrm{HS}}\)</span> をヒルベルト・シュミットのノルム、<span class="math inline">\(\mathrm{pr}_U\)</span> を部分空間 <span class="math inline">\(U\)</span> への直交射影とする。</p>
 <div class="env def" data-num="7.2.1" id="def:B-spread"><p class="env-head"><span class="env-name">定義 7.2.1</span><span class="env-title">（広がっている族、ほぼ等長）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L34"><code>HasSmallPreimageFinrank</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/HilbertSchmidt.lean#L147"><code>IsNearIsometry</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:38</span>、<span class="src">Foundations/LinearAlgebra/HilbertSchmidt.lean:149</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L34"><code>HasSmallPreimageFinrank</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/HilbertSchmidt.lean#L147"><code>IsNearIsometry</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:34</span>、<span class="src">Foundations/LinearAlgebra/HilbertSchmidt.lean:147</span></p>
 <ol class="ol-arabicparen">
 <li><p>族 <span class="math inline">\((B_s)_s\)</span> が<strong>誤差 <span class="math inline">\(\eta\)</span> で広がっている</strong>とは：<span class="math inline">\(W\)</span> のすべての部分空間 <span class="math inline">\(F\)</span> について、<span class="math inline">\(\alpha = \dim F/\dim W\)</span> として <span class="math display">\[\exists\,s \in \Theta,\qquad \dim B_s^{-1}(F) \;\le\; \Bigl(\frac{1 + \alpha}{2} + \eta\Bigr)\dim V .\]</span></p></li>
 <li><p><span class="math inline">\(A : S \to T\)</span> が<strong>誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長</strong>とは：<span class="math inline">\(S\)</span> のすべての部分空間 <span class="math inline">\(U\)</span> について <span class="math display">\[\dim U - \varepsilon\,\dim S \;\le\; \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2 .\]</span></p></li>
@@ -22,7 +22,7 @@
 </div>
 <div class="env thm" data-num="7.2.2" id="thm:B-one"><p class="env-head"><span class="env-name">定理 7.2.2</span><span class="env-title">（一つの平行移動）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L86"><code>hasSmallPreimageFinrank_of_second_moment</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:93</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L86"><code>hasSmallPreimageFinrank_of_second_moment</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:86</span></p>
 <p>有限群 <span class="math inline">\(\Gamma\)</span> が、内積のある有限次元の空間 <span class="math inline">\(T\)</span> に、<span class="math inline">\(\rho\)</span> でユニタリに働くとする。<span class="math inline">\(\mathrm{pr}_0\)</span> を、すべての <span class="math inline">\(\rho(s)\)</span> と可換な直交射影、<span class="math inline">\(T_0\)</span> をその像、<span class="math inline">\(B : S \to T\)</span> を線形写像、<span class="math inline">\(\varepsilon \ge 0\)</span> とする。</p>
 <ol class="ol-romanparen">
 <li><p><span class="math inline">\(\mathrm{pr}_0\circ B\)</span> は、誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長、</p></li>
@@ -32,12 +32,12 @@
 </div>
 <div class="env thm" data-num="7.2.3" id="thm:B-few"><p class="env-head"><span class="env-name">定理 7.2.3</span><span class="env-title">（少ない個数で、ほぼ張る）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L267"><code>HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:271</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L267"><code>HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:267</span></p>
 <p><span class="math inline">\(V \ne 0\)</span>、<span class="math inline">\(W \ne 0\)</span>、<span class="math inline">\(0 &lt; \varepsilon &lt; \tfrac1{16}\)</span> とし、族 <span class="math inline">\((B_s)_{s \in \Theta}\)</span> が、誤差 <span class="math inline">\(\tfrac32\varepsilon\)</span> で広がっているとする。このとき、有限集合 <span class="math inline">\(t \subset \Theta\)</span> があって <span class="math display">\[\#t\cdot\dim V \;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,\qquad (1 - 16\varepsilon)\dim W \;\le\; \dim\sum_{s \in t}\mathrm{im}\,B_s .\]</span></p>
 </div>
 <div class="env thm" data-num="7.2.4" id="lem:B-restrict"><p class="env-head"><span class="env-name">補題 7.2.4</span><span class="env-title">（源を制限する損）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L331"><code>finrank_biSup_range_le</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:333</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L331"><code>finrank_biSup_range_le</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:331</span></p>
 <p><span class="math inline">\(U \subset V\)</span> を部分空間、<span class="math inline">\(t \subset \Theta\)</span> を有限集合とすると <span class="math display">\[\dim\sum_{s \in t}\mathrm{im}\,B_s \;\le\; \dim\sum_{s \in t}B_s(U) \;+\; \#t\cdot(\dim V - \dim U) .\]</span></p>
 </div>
 <div class="env ex" data-num="7.2.5" id="int:B-general"><p class="env-head"><span class="env-name">解釈 7.2.5</span><span class="env-title">（三つの主張の意味）</span></p>
@@ -67,7 +67,7 @@
 <p><a class="ref" href="#sec:B-general">7.2</a> の三つの主張をつなぐと、データを取らない一つの定理になる。これが、Lean の定理 B である。</p>
 <div class="env thm" data-num="7.2.7" id="int:B-nodata"><p class="env-head"><span class="env-name">定理 7.2.7</span><span class="env-title">（少ない平行移動で、制限した像が、ほぼ張る）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/TheoremB.lean#L30"><code>exists_few_translates_finrank_map_ge</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/TheoremB.lean:33</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/TheoremB.lean#L30"><code>exists_few_translates_finrank_map_ge</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/TheoremB.lean:30</span></p>
 <p>有限群 <span class="math inline">\(\Gamma\)</span> が、内積のある有限次元の空間 <span class="math inline">\(T\)</span> に、<span class="math inline">\(\rho\)</span> でユニタリに働くとする。<span class="math inline">\(\mathrm{pr}_0\)</span> を、すべての <span class="math inline">\(\rho(s)\)</span> と可換な直交射影、<span class="math inline">\(T_0 \ne 0\)</span> をその像、<span class="math inline">\(B : S \to T\)</span> を線形写像（<span class="math inline">\(S \ne 0\)</span>）、<span class="math inline">\(U \subset S\)</span> を部分空間、<span class="math inline">\(0 &lt; \varepsilon &lt; \tfrac{1}{16}\)</span> とする。</p>
 <ol class="ol-romanparen">
 <li><p><span class="math inline">\(\mathrm{pr}_0\circ B\)</span> は、誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長、</p></li>

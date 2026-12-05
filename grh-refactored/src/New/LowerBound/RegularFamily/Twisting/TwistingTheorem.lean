@@ -1,6 +1,6 @@
 module
 
-public import New.LowerBound.RegularFamily.LevelGroupOrders
+public import New.LowerBound.RegularFamily.RepresentationData
 public import NumberTheory.NumberFields.ClassField.Places.LargeResidueField
 public import New.LowerBound.RegularFamily.LocalExponents
 public import KeyTheorems.GoodTwists.Selmer.AuxiliaryTwists
@@ -297,21 +297,14 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
     (atLargerPoint : ∀ pair : CriticalPair (P.E s) allowed pointUpper weightUpper,
       2 ≤ pair.z → TameChar (P.E s) modulus → ℂ)
     -- The integral algebraic part and its interpolation at the larger critical points.
-    (h_interpolates : ∀ (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) hz,
-      ∃ A : ℂ, A ≠ 0 ∧ ∀ ϑ, atLargerPoint pair hz ϑ =
-        A * (pair.character * ϑ.toAutChar)⁻¹.L (allowed ∪ ϑ.Q) pair.z)
-    (h_abs : ∀ (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) hz ϑ,
-      (‖atLargerPoint pair hz ϑ‖ : ℂ) = atLargerPoint pair hz ϑ)
-    (h_integral : ∀ (pair : CriticalPair (P.E s) allowed pointUpper weightUpper)
-      (hz : 2 ≤ pair.z) (ϑ : TameChar (P.E s) modulus),
-      ϑ.IsIntegralMeasure (atLargerPoint pair hz))
+    (h_measure : ∀ (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) hz,
+      pair.IsIntegralLValueMeasure (atLargerPoint pair hz))
     -- The modulus and the arithmetic data of the determinant period at point one.
     (h_finite : allowed.Finite)
     (h_aut : ∀ x : Gf (P.E s) (Fin 2),
       Nat.card (classAut stdRatPoints (stdLevel (P.E s) (Fin 2)) x) ∣ groupOrder)
     (h_level_dvd : ∀ i, level.levelPrime i ∣ modulus) :
     let bad := badPlaces (P.E s) (p * modulus)
-    (h_bad : ↑(placesDividing (P.E s) p) ∪ placesAbovePrimes (P.E s) level.levelPrime ⊆ ↑bad) →
     ∃ τ : ClassField.MFoldTwist (P.E s) modulus m, p.Coprime τ.normQ ∧ ∀ j : Set.Icc 1 m,
       let ξ := τ.powTwist j
       IsAuxTwist bad ξ.Q ξ.invAvatar ε ∧
@@ -326,7 +319,14 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
       ∀ (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) (u : ℤˣ), pair.IsRamified →
         ‖(ιℓ (pair.ratio ξ.toTameChar u)⁻¹ : PadicAlgCl p)‖ ≤
           Real.exp (inverseRatioValuationAtLevelPrime p w.q ε * Real.log p) := by
-  intro bad h_bad
+  intro bad
+  have h_bad : ↑(placesDividing (P.E s) p) ∪ placesAbovePrimes (P.E s) level.levelPrime ⊆ ↑bad := by
+    intro w hw
+    suffices hmem : ↑(p * modulus) ∈ w.asIdeal by
+      simpa [bad, badPlaces] using hmem
+    obtain hp | ⟨i, hi⟩ := hw
+    · simpa using w.asIdeal.mul_mem_right _ hp
+    · exact w.asIdeal.mem_of_dvd (Nat.cast_dvd_cast ((h_level_dvd i).mul_left p)) hi
   let : ∀ i : A ⊕ B, Fintype (i.elim (fun _ ↦ r₀) (fun _ ↦ r₁)) := fun
     | .inl _ => inferInstanceAs (Fintype r₀)
     | .inr _ => inferInstanceAs (Fintype r₁)
@@ -408,9 +408,7 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
     ⟨⟨w, by rw [h_support]; exact Or.inl hw_allowed⟩⟩
   have h_larger (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) (hz : 2 ≤ pair.z) :
       pair.IsTwistMeasure {pair.z} 0 (atLargerPoint pair hz) := by
-    obtain ⟨A, hA, h_value⟩ := h_interpolates pair hz
-    exact pair.isTwistMeasure_of_mul_L hz h_finite h_away (atLargerPoint pair hz) hA h_value
-      (h_abs pair hz) (h_integral pair hz)
+    exact ClassField.CriticalPair.isTwistMeasure_of_mul_L hz h_finite h_away (h_measure pair hz)
   obtain ⟨τ, h_coprime, hτ⟩ := exists_mFoldTwist_of_selmerData
     (m := m) (ε := ε) (B := 4 * ellVal (w.q - 1 : PadicAlgCl p))
     (fun (a : {pair : CriticalPair (P.E s) allowed pointUpper weightUpper // pair.IsRamified} × ℤˣ) ξ ↦
@@ -439,5 +437,90 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
   refine New.Selmer.norm_inv_le_exp_of_ellVal_le (p := p) (x := pair.ratio (τ.powTwist j).toTameChar u)
     (c := 4 * padicValNat p (w.q - 1) + ε) ?_
   simpa only [ENNReal.coe_add, ENNReal.coe_mul, ENNReal.coe_ofNat, ENNReal.coe_natCast] using h_val
+
+open NumberField in
+/-- The level generator selects a reference place over the level prime away
+from `p`. The twist bounds the two Selmer families and gives the inverse-ratio
+logarithmic allowance at that prime. -/
+theorem exists_mFoldTwist_for_two_families_of_generator
+    {P : Parameters} {s p modulus m : ℕ} [ThePrime p] [PadicIso p] [NeZero modulus]
+    {A B r₀ r₁ : Type} [Finite A] [Finite B]
+    [Fintype r₀] [DecidableEq r₀] [Fintype r₁] [DecidableEq r₁]
+    {R₀ : A → GalRep p (P.E s) r₀} {R₁ : B → GalRep p (P.E s) r₁}
+    {level : LiftLevel (P.E s)} {groupOrder : ℕ} {ranks : LiftRankBounds}
+    {weights : LiftWeightSchedule (P.E s)}
+    {allowed : Set (FinPlace (P.E s))} {pointUpper : ℕ} {weightUpper : ℝ}
+    [Finite (CriticalPair (P.E s) allowed pointUpper weightUpper)] {ε : ℝ≥0}
+    (hm : 1 ≤ m) (hε : 0 < ε)
+    -- The main summands and the split level.
+    (h₀ : ∀ i : A, ∃ (t : ℕ) (J : (P.E s →+* ℂ) → Multiset ℤ),
+      IsConjSelfDualWithInertiaBounds (placesAbovePrimes (P.E s) level.levelPrime)
+        level groupOrder ranks weights t J (R₀ i))
+    (h₁ : ∀ i : B, ∃ (t : ℕ) (J : (P.E s →+* ℂ) → Multiset ℤ),
+      IsConjSelfDualWithInertiaBounds (placesAbovePrimes (P.E s) level.levelPrime)
+        level groupOrder ranks weights t J (R₁ i))
+    {a : 𝓞 P.K}
+    (h_norm : a * star a = ((level.levelPrime 0 * level.levelPrime 1 : ℕ) : 𝓞 P.K))
+    (h_prime : ∀ i, Nat.Prime (level.levelPrime i)) (h_distinct : Function.Injective level.levelPrime)
+    (h_split : ∀ i, level.levelPrime i ≡ 1 [MOD P.q₁ s * P.d])
+    (h_order : groupOrder = residueLinearGroupOrder
+      (FinPlace.ofAbovePrimeDividing (star (algebraMap (𝓞 P.K) (𝓞 (P.E s)) a)) level.levelPrime)
+      (ranks.r * ranks.t)) (ht : 0 < ranks.t)
+    -- Ramification and the reference place for the critical-point measures.
+    (h_chosen : level.chosenPlaces =
+      {v | (star (algebraMap (𝓞 P.K) (𝓞 (P.E s)) a)) ∈ v.asIdeal})
+    (h_allowed : allowed = level.chosenPlaces)
+    (atLargerPoint : ∀ pair : CriticalPair (P.E s) allowed pointUpper weightUpper,
+      2 ≤ pair.z → TameChar (P.E s) modulus → ℂ)
+    -- The integral algebraic part and its interpolation at the larger critical points.
+    (h_measure : ∀ (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) hz,
+      pair.IsIntegralLValueMeasure (atLargerPoint pair hz))
+    -- The modulus and the arithmetic data of the determinant period at point one.
+    (h_aut : ∀ x : Gf (P.E s) (Fin 2),
+      Nat.card (classAut stdRatPoints (stdLevel (P.E s) (Fin 2)) x) ∣ groupOrder)
+    (h_level_dvd : ∀ i, level.levelPrime i ∣ modulus) :
+    let bad := badPlaces (P.E s) (p * modulus)
+    ∃ τ : ClassField.MFoldTwist (P.E s) modulus m, p.Coprime τ.normQ ∧ ∀ j : Set.Icc 1 m,
+      let ξ := τ.powTwist j
+      IsAuxTwist bad ξ.Q ξ.invAvatar ε ∧
+      (∀ i : A, ∃ (γ : Gal(Ω/P.E s)) (ζ : intQpBar p),
+        HasDivisibleSelmerLengthLe (placesAbovePrimes (P.E s) level.levelPrime)
+          ξ.invAvatar (R₀ i) ξ.Q γ ζ
+            (twistedSelmerLengthBudget p (Core.numInfPlaces (P.E s)) ranks.r groupOrder ε)) ∧
+      (∀ i : B, ∃ (γ : Gal(Ω/P.E s)) (ζ : intQpBar p),
+        HasDivisibleSelmerLengthLe (placesAbovePrimes (P.E s) level.levelPrime)
+          ξ.invAvatar (R₁ i) ξ.Q γ ζ
+            (twistedSelmerLengthBudget p (Core.numInfPlaces (P.E s)) ranks.r groupOrder ε)) ∧
+      ∀ (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) (u : ℤˣ), pair.IsRamified →
+        ‖(ιℓ (pair.ratio ξ.toTameChar u)⁻¹ : PadicAlgCl p)‖ ≤
+          Real.exp (inverseRatioLogAtPrime p level.levelPrime ε) := by
+  intro bad
+  subst allowed
+  let a' := star (algebraMap (𝓞 P.K) (𝓞 (P.E s)) a)
+  have h_prod : a' * star a' = ((level.levelPrime 0 * level.levelPrime 1 : ℕ) : 𝓞 (P.E s)) := by
+    simpa only [a', star_star] using
+      NumberFields.star_algebraMap_mul_algebraMap_eq_natCast (E := P.E s) h_norm
+  let _ (i : Fin 2) : Fact (level.levelPrime i).Prime := ⟨h_prime i⟩
+  let : NeZero (level.levelPrime 0 * level.levelPrime 1) :=
+    ⟨mul_ne_zero (h_prime 0).ne_zero (h_prime 1).ne_zero⟩
+  have h_factors := NumberFields.mul_star_eq_prime_mul_coprime h_prod h_prime h_distinct
+  let w := offPrimeChosenPlace h_split h_factors p
+  obtain ⟨hw, hw_off, hw_norm⟩ := offPrimeChosenPlace_spec h_split h_factors p
+    (h_distinct.ne Fin.zero_ne_one)
+  have h_level : level.IsSplit := by
+    cases level
+    cases h_chosen
+    exact liftLevel_isSplit_of_generator h_split h_factors h_distinct
+  have hw_chosen : w ∈ level.chosenPlaces := h_chosen.symm ▸ hw
+  obtain ⟨τ, h_coprime, hτ⟩ := exists_mFoldTwist_for_two_families_at_splitLevel
+    hm hε h₀ h₁ h_norm h_prime h_distinct h_split h_order ht hw_chosen hw_off
+    (fun _ h ↦ h_level.chosen_above_level h) hw_chosen h_level.chosen_conj_disjoint
+    atLargerPoint h_measure
+    (h_chosen.symm ▸ FinPlace.finite_divisors_of_mul_star_eq_natCast h_prod) h_aut h_level_dvd
+  refine ⟨τ, h_coprime, fun j ↦ ⟨(hτ j).1, (hτ j).2.1, (hτ j).2.2.1, ?_⟩⟩
+  have h_ratio := (hτ j).2.2.2
+  have hw_q : w.q = level.levelPrime (offPrimeLevelIndex level.levelPrime p) := hw_norm
+  rw [hw_q] at h_ratio
+  exact h_ratio
 
 end GoodTwists.Selmer

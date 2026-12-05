@@ -21,7 +21,7 @@ bounds the rows of these diagrams, and it shows that `μ(X_m)` and `μ(Y_m)` int
   `X_j`.
 * `SchurModule.keptColumnsAt`, `SchurModule.branchingColumnCountsAt`: the columns of the weight on `Y_m`, obtained by
   branching.
-* `SchurModule.doubledColumnParameterAt`, `New.Data.weightX`, `New.Data.liftDiagram`: the doubled parameters and the
+* `SchurModule.doubledColumnParameterAt`, `New.Data.weightX`, `SchurModule.liftDiagramAt`: the doubled parameters and the
   weights of the `X_j`, and the diagrams of the lifts.
 * `New.Data.weightX_eq` and
   `SchurModule.highestWeightEntry_doubledRowParameterAt_eq_lastWeightEntryAt_add_sum`:
@@ -501,24 +501,9 @@ def lastEntry (j : ℕ) (τ : D.Φ) : ℤ :=
 
 /-- Entry `p` of the highest weight `μ(X_j)` at the place `τ`: the decreasing parameter less the
 block `[n_j]`, where `n_j = D.n j` is the rank of `X_j`. Both `doubledColumnParameterAt` and `twiceBlockEntry` are
-doubled, and the division by `2` is exact (`two_mul_weightX`). -/
+doubled, and the division by `2` is exact (`two_mul_highestWeightEntry_doubledColumnParameterAt`). -/
 def weightX (j : ℕ) (τ : D.Φ) (p : ℕ) : ℤ :=
   highestWeightEntry (D.n j) p (doubledColumnParameterAt D.k D.t (firstRowExcessAt D.aPlaces D.a τ) (fun l ↦ D.liftWeight l τ) p)
-
-/-- The division by `2` in the definition of the weight `μ(X_j) = D.weightX j τ` is exact: twice the
-weight is the doubled parameter `doubledColumnParameterAt` less the doubled block `[n_j]`. -/
-lemma two_mul_weightX (j : ℕ) (τ : D.Φ) {p : ℕ} :
-    2 * D.weightX j τ p =
-      doubledColumnParameterAt D.k D.t (firstRowExcessAt D.aPlaces D.a τ) (fun l ↦ D.liftWeight l τ) p - twiceBlockEntry (D.n j) p :=
-  two_mul_highestWeightEntry_doubledColumnParameterAt D.k_even D.t_odd
-    (firstRowExcessAt D.aPlaces D.a τ) (fun l ↦ D.liftWeight l τ) j p
-
-/-- Row `p` at the place `τ` of the diagram `μ_{j+1}^+ = μ(X_j) + κ_{j+1} - n_{j+1} / 2` of lift
-`j + 1`, the theta lift from forms on `U(X_j)` to forms on `U(X_{j+1})`. Here `μ(X_j)` is the weight
-`D.weightX j τ`, `κ_{j+1} = D.liftWeight (j + 1) τ` and `n_j = D.n j` is the rank of `X_j`. The
-diagram has `n_j` rows and is continued by `0`. -/
-def liftDiagram (j : ℕ) (τ : D.Φ) (p : ℕ) : ℤ :=
-  liftDiagramAt (D.n j) (D.n (j + 1)) (D.liftWeight (j + 1) τ) (D.weightX j τ) p
 
 /-! ### The columns and rows of the diagrams -/
 
@@ -532,7 +517,7 @@ lemma weightX_eq (j : ℕ) (τ : D.Φ) {p : ℕ} (hp : p < D.n j) :
     D.t_odd D.k_add_t_add_one_le_halfGap (firstRowExcessAt D.aPlaces D.a τ) (D.weight τ) j hp
 
 /-- The last entry of the weight `μ(X_j)` at `τ` is `n_{j+1} / 2 - κ_{j+1}` plus the number
-`(columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) τ (D.n j)` of columns of full height `n_j` in the diagram `D.liftDiagram j τ` of lift
+`(columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) τ (D.n j)` of columns of full height `n_j` in the diagram at `τ` of lift
 `j + 1`, which has `n_j` rows. Here `n_j = D.n j` is the (even) rank of `X_j` and
 `κ_{j+1} = D.liftWeight (j + 1) τ` is the weight of the character of lift `j + 1`. -/
 lemma lastEntry_eq (j : ℕ) (τ : D.Φ) :
@@ -554,7 +539,7 @@ def sortedParamY (τ : D.Φ) (p : ℕ) : ℤ :=
 /-- Entry `p` of the highest weight `μ(Y_m)` at the place `τ`: the decreasing parameter less the
 block `[n] = ((n - 1) / 2, …, (1 - n) / 2)` for the rank `n = n_m - 1` of `Y_m`. Both
 `D.sortedParamY τ` and `twiceBlockEntry` are doubled, and the division by `2` is exact
-(`two_mul_weightY`). -/
+(`two_mul_highestWeightEntry_doubledRowParameterAt`). -/
 def weightY (τ : D.Φ) (p : ℕ) : ℤ :=
   highestWeightEntry (D.n D.m - 1) p (D.sortedParamY τ p)
 
@@ -564,13 +549,6 @@ that keep their height under branching. -/
 lemma weightY_eq_weightX_add (τ : D.Φ) (p : ℕ) :
     D.weightY τ p = D.weightX D.m τ (p + 1) + (keptColumnsAt D.k D.t D.halfGap) (p + 1) :=
   highestWeightEntry_doubledRowParameterAt_eq_add D.k_pos D.k_even D.t_odd
-    D.k_add_t_add_one_le_halfGap (D.weight τ) (firstRowExcessAt D.aPlaces D.a τ) D.m p
-
-/-- The division by `2` in the definition of the weight `μ(Y_m) = D.weightY τ` is exact: twice the
-weight is the doubled parameter `D.sortedParamY τ` less the doubled block `[n_m - 1]`. -/
-lemma two_mul_weightY (τ : D.Φ) {p : ℕ} :
-    2 * D.weightY τ p = D.sortedParamY τ p - twiceBlockEntry (D.n D.m - 1) p :=
-  two_mul_highestWeightEntry_doubledRowParameterAt D.k_pos D.k_even D.t_odd
     D.k_add_t_add_one_le_halfGap (D.weight τ) (firstRowExcessAt D.aPlaces D.a τ) D.m p
 
 /-- The columns of height `u` that keep their height under branching are at most as many as all

@@ -34,11 +34,11 @@ lemma not_q₂_dvd_mul_pow_mul {P : Parameters} {stage p maxRank liftCount j t :
     (hj : j ∈ Set.Icc 1 liftCount) (ht : t ∈ Set.Icc 1 (4 * maxRank + 2)) (b : ℕ) :
     ¬P.q₂ stage ∣ j * (p ^ b * t) := by
   intro h_dvd
-  -- One of the primes `2` and `5` differs from `p`, and both divide `q₀`.
+  -- One of the primes `2` and `3` differs from `p`, and both divide `q₀`.
   obtain ⟨q, hqp, hq_prime, hq_dvd⟩ : ∃ q : ℕ, q ≠ p ∧ q.Prime ∧ q ∣ P.q₀ := by
     by_cases h_two : 2 = p
-    · exact ⟨5, by omega, Nat.prime_five, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
-    · exact ⟨2, h_two, Nat.prime_two, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
+    · exact ⟨3, by omega, Nat.prime_three, P.three_dvd_q₀⟩
+    · exact ⟨2, h_two, Nat.prime_two, P.two_dvd_q₀⟩
   have h_lt : j * t < q ^ stage :=
     calc j * t ≤ liftCount * (4 * maxRank + 2) := Nat.mul_le_mul hj.2 ht.2
       _ < 2 ^ stage := h_size
@@ -67,7 +67,7 @@ lemma hasLiftTameOrder_of_orderOf_eq {E : Type} [Field E] [NumberField E]
     (h_dvd : ∀ i, (P.q₂ stage) ^ 2 ∣ level.levelPrime i - 1) :
     HasLiftTameOrder level χ (P.q₂ stage) where
   orderOf_at_chosen := h_order
-  three_dvd := dvd_pow ((Nat.dvd_trans (by norm_num) P.dvd_q₀).mul_right P.d) (by omega)
+  three_dvd := dvd_pow (P.three_dvd_q₀.mul_right P.d) (by omega)
   sq_dvd_levelPrime := h_dvd
 
 section SplitGenerator

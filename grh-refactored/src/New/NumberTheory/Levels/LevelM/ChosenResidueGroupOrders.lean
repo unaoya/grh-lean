@@ -93,7 +93,7 @@ open Real Finset Fintype Function
 variable {P : Parameters} {s : ℕ} {a : 𝓞 (P.E s)}
 
 /-- A bijection between infinite places and the places above a split prime that
-divide `a`. This uses the choice already present in `New.Data.chosenEquiv`. -/
+divide `a`. -/
 def infinitePlaceEquivAbovePrimeDividing {p : ℕ} [Fact p.Prime] {c : ℕ}
     (h_split : p ≡ 1 [MOD P.q₁ s * P.d])
     (h_norm : a * star a = p * c ∧ p.Coprime c) :
@@ -262,12 +262,6 @@ open Parameters Real Finset Subgroup Fintype Function Embedding
 
 variable {P : Parameters} {D : Data P} (i : Fin 2) {w : FinPlace D.E} {n : Type} [Fintype n]
   [DecidableEq n]
-
-/-- A chosen bijection from the infinite places of E to the chosen places above p_i. -/
-def chosenEquiv : D.Φ ≃ D.ChosenPlace i :=
-  infinitePlaceEquivAbovePrimeDividing (D.levelPrime_modEq_one i)
-    (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star D.levelPrime_prime
-      D.levelPrime_injective i)
 
 lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f :=
   card_abovePrimeDividing (D.levelPrime_modEq_one i)

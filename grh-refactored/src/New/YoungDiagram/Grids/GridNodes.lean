@@ -188,12 +188,6 @@ lemma gridSigns_true_zero : D.gridSigns true 0 0 0 = Sum.elim (D.signsY 0) 1 := 
     omega
   exact gridSignsAt_true_zero D.basisNumber (h_rank.symm ▸ D.m_even)
 
-/-- Number the base, the horizontal blocks and the vertical blocks consecutively.
-Within each block, list its indices in increasing order of their positions. -/
-def gridIndexNumber (z : Bool) (i j : ℕ) : D.GridIndex z i j ≃
-    Fin ((D.r + z.toNat + i * (D.t + z.toNat)) + j * (D.t - z.toNat)) :=
-  gridIndexNumberAt D.basisNumber D.t z i j
-
 /-- A bijection from the index set of `Y` at `(j, j)` plus one point to that of `Ỹ`. It is the
 identity for `j = 0`. For `j > 0` it matches each sign fiber in increasing order. -/
 def gridDiagEquiv : ∀ j : ℕ, D.GridIndex false j j ⊕ Unit ≃ D.GridIndex true j j :=

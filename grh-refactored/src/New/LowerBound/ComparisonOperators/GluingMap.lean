@@ -424,15 +424,6 @@ def glue (bases : (Exchange.ShortRowBases D.m D.piM)) : FormTuple j →ₗ[ℂ] 
     (fun c : Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM ↦ c.out)
     (firstFactor (bases := bases) j ϑ)
 
-/-- The product forms in the class sums of the gluing map. -/
-lemma glue_apply (bases : (Exchange.ShortRowBases D.m D.piM)) (ζ : FormTuple j) :
-    glue (bases := bases) j ϑ L ζ = (D.M ^ (splittingV j ϑ).denominatorExponent : ℂ) •
-      ∑ b : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) × (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM),
-        stdClassSum (gluingLevel j ϑ b.1.1) fun h : Gf D.E (FirstFactorIndex D.RowIndex D.m j) ↦
-          (splittingV j ϑ).productForm (glueLattice j ϑ L b.1) (h, b.2.out)
-            (firstFactor (bases := bases) j ϑ b.1 h) (ζ b) := by
-  exact (splittingV j ϑ).classProductMap_apply _ _ _ _ _ ζ
-
 end New.Rows
 
 end

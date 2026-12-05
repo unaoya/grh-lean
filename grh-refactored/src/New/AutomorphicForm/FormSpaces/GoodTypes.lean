@@ -167,25 +167,6 @@ the families in `D.goodTupleFamilies`, is a central idempotent (self-adjoint by
 `MatrixAlgebra.IsCentralProj.self_adjoint`). -/
 lemma isCentralProj_e₀ : IsCentralProj D.e₀ := isCentralProj_sum_tupleIdem
 
-open scoped Classical in
-/-- The idempotent `e₀` kills a pure tensor that has a hyperplane sum as a factor. Let `x = (x_v)`
-be a family of elements of the group algebras ℂ[GL_r(𝔽_v)], where `v` runs over the chosen places
-(the finite places of E that divide `D.piM` and one of the two level primes p₀, p₁) and 𝔽_v is the
-residue field. Suppose that at one place `v` the member `x_v` is `FiniteGL.hyperplaneSum χ l`, the sum of
-`χ(det h)⁻¹ h` over the invertible `h = 1 + u lᵀ`, where `l ≠ 0` and `χ` is a character of 𝔽_v with
-`χ ^ q₂ = 1` for `q₂ = (q₀ d) ^ (s + 6)` (`q₀`, `d` the parameters of `P`, `s = D.towerExp`). Then
-`(⊗ x_v) * e₀ = 0`. -/
-lemma hyperplaneSum_mul_e₀
-    {x : ∀ v : Σ i : Fin 2, D.ChosenPlace i,
-      MonoidAlgebra ℂ (GL D.RowIndex (ResField ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) v)))}
-    (v : Σ i : Fin 2, D.ChosenPlace i) {χ : MulChar (ResField ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) v)) ℂ}
-    {l : D.RowIndex → ResField ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) v)} (hχ : χ ^ P.q₂ D.towerExp = 1) (hl : l ≠ 0)
-    (hx : x v = hyperplaneSum χ l) : piTensorElem x * D.e₀ = 0 := by
-  rw [e₀, goodTupleFamilies]
-  exact FiniteGL.piTensorElem_mul_sum_goodTupleFamilies_eq_zero_of_hyperplaneSum
-    (n := D.RowIndex) (C := D.ChosenPlace) (x := x)
-    (k := fun x ↦ ResField (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime x)) v hχ hl hx
-
 end New.Data
 
 end

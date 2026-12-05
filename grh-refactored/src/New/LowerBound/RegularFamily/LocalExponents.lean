@@ -309,13 +309,27 @@ noncomputable def projectionGroupOrderLogCoefficient (placeCount rank length hal
   (4 * placeCount + 3) * rank + 8 * placeCount * length + 3 +
     (4 * length + 1) * halfGap ^ 22 + halfGap
 
+/-- The coefficient of `log groupOrder` with the rank term enlarged by `1 + 2 * length`. -/
+noncomputable abbrev projectionGroupOrderLogCoefficientWithLength
+    (placeCount rank length halfGap : ℕ) : ℝ :=
+  (1 + 2 * (length : ℝ)) * (4 * placeCount + 3) * rank + 8 * placeCount * length + 3 +
+    (4 * length + 1) * halfGap ^ 22 + halfGap
+
+/-- The projection denominator log bound adds the local defect, the level group,
+the odd class bound, and the rank-one class contribution. -/
+noncomputable abbrev projectionDenominatorLogUpperBound
+    (placeCount rank length halfGap steps sourceRank groupOrder conductor : ℕ) (size x : ℝ) : ℝ :=
+  4 * 10 ^ 6 * 27 * (placeCount * ((steps : ℝ) / sourceRank) * size * log size) +
+    projectionGroupOrderLogCoefficientWithLength placeCount rank length halfGap * log groupOrder +
+    length * (4 * (conductor + length + 3) ^ 27 * log 2 + x ^ 30) +
+    x ^ 30 + (1 + 2 * (length : ℝ)) * 2
+
 /-- Enlarging the rank term by the length factor gives the coefficient used in
 the numerical projection denominator budget. -/
 lemma projectionGroupOrderLogCoefficient_le_with_length (placeCount rank length halfGap : ℕ) :
     projectionGroupOrderLogCoefficient placeCount rank length halfGap ≤
-      (1 + 2 * (length : ℝ)) * (4 * placeCount + 3) * rank + 8 * placeCount * length + 3 +
-        (4 * length + 1) * halfGap ^ 22 + halfGap := by
-  unfold projectionGroupOrderLogCoefficient
+      projectionGroupOrderLogCoefficientWithLength placeCount rank length halfGap := by
+  unfold projectionGroupOrderLogCoefficient projectionGroupOrderLogCoefficientWithLength
   have h_length : (0 : ℝ) ≤ length := by positivity
   have h_rank : (0 : ℝ) ≤ (4 * placeCount + 3) * rank := by positivity
   have h_factor : (1 : ℝ) ≤ 1 + 2 * length := by linarith
@@ -438,18 +452,14 @@ lemma projectionDenominatorLogSum_le_of_size_bounds
     (h_count : (120 : ℝ) * halfGap ^ 6 ≤ size)
     (h_level_pos : 0 < level) (h_level : (level : ℝ) ≤ (size : ℝ) ^ 22) :
     let f := Core.numInfPlaces E
-    let coeff : ℝ := (1 + 2 * (length : ℝ)) * (4 * f + 3) * rank + 8 * f * length + 3 +
-      (4 * length + 1) * halfGap ^ 22 + halfGap
     4 * f * localDefectLogSum level (tameDefectValuationCoefficient rank length halfGap)
         steps sourceRank halfGap size +
       projectionGroupOrderLogCoefficient f rank length halfGap * log groupOrder +
       length * oddClassLogBound conductor length (NumberField.classNumber E) +
       (1 + 2 * (length : ℝ)) * 2 + log (Nat.card (StdClasses K)) ≤
-      4 * 10 ^ 6 * 27 * (f * ((steps : ℝ) / sourceRank) * size * log size) +
-        coeff * log groupOrder +
-        length * (4 * (conductor + length + 3) ^ 27 * log 2 + x ^ 30) +
-        x ^ 30 + (1 + 2 * (length : ℝ)) * 2 := by
-  intro f coeff
+      projectionDenominatorLogUpperBound f rank length halfGap steps sourceRank groupOrder conductor size x := by
+  intro f
+  let coeff := projectionGroupOrderLogCoefficientWithLength f rank length halfGap
   have h_defect := localDefectLogSum_le_of_size_bounds h_length h_exponent h_two h_width h_count
     h_level_pos h_level
   have h_coeff : projectionGroupOrderLogCoefficient f rank length halfGap ≤ coeff :=
@@ -465,7 +475,7 @@ lemma projectionDenominatorLogSum_le_of_size_bounds
         (1 + 2 * (length : ℝ)) * 2 + x ^ 30 := by
       unfold oddClassLogBound
       grw [h_defect, h_coeff, h_classNumber, h_rankOne]
-    _ = _ := by ring
+    _ = _ := by unfold projectionDenominatorLogUpperBound; ring
 
 open NumberField in
 /-- Bound the prime sums for the projection and the rank-one pairing by the
@@ -503,15 +513,10 @@ lemma sum_projectionAndPairingLog_le_of_size_bounds
         (tameCrystallineDefectBound p level defect steps sourceRank halfGap size))
       (ribetErrorAtGroupVal length f (padicValNat p oddBound) (padicValNat p groupOrder) halfGap)
       (padicValNat p groupOrder)
-    let coeff : ℝ := (1 + 2 * (length : ℝ)) * (4 * f + 3) * rank + 8 * f * length + 3 +
-      (4 * length + 1) * halfGap ^ 22 + halfGap
-    let budget := 4 * 10 ^ 6 * 27 * (f * ((steps : ℝ) / sourceRank) * size * log size) +
-        coeff * log groupOrder +
-        length * (4 * (conductor + length + 3) ^ 27 * log 2 + x ^ 30) +
-        x ^ 30 + (1 + 2 * (length : ℝ)) * 2
+    let budget := projectionDenominatorLogUpperBound f rank length halfGap steps sourceRank groupOrder conductor size x
     (∑ p ∈ T, (projection p : ℝ) * log p) ≤ budget ∧
     (∑ p ∈ T, projectionPairingLogAtPrime p (Nat.card (StdClasses K)) (projection p)) ≤ budget := by
-  intro f oddBound defect projection coeff budget
+  intro f oddBound defect projection budget
   have h_proj := sum_projectionDenominatorValuationBudget_mul_log_le
     h_cyclotomic f rank length halfGap level steps sourceRank size groupOrder T hT
   have h_budget := projectionDenominatorLogSum_le_of_size_bounds hd G classRank h_rank h_K

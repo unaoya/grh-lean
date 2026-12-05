@@ -235,6 +235,47 @@ lemma prod_normalizedLiftVolumeReciprocal_one_ne_zero
     (h_inj j) (h_inner j) (h_main j) (h_lower j)
 
 
+open Module LinearMap LevelPlaces.LevelForm in
+/-- At the trivial twist, nonzero stage pairings and Hecke values make the
+chain reciprocal nonzero. The archimedean bound adds the comparison and Hecke
+logarithms across the stages. -/
+lemma normalizedChainVolumeReciprocal_one_ne_zero_and_norm_map_le
+    {E r n V A B : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Fintype A]
+    [AddCommGroup V] [Module ℂ V] {m t : ℕ} {e : ℤ}
+    {X : ↥(Icc 1 m) → Type}
+    [∀ j, NormedAddCommGroup (X j)] [∀ j, InnerProductSpace ℂ (X j)] [∀ j, Module.Finite ℂ (X j)]
+    (M : Set (FinPlace E)) (χ : ℕ → AutChar E) (O : ↥(Icc 1 m) → DescentPair E r n)
+    (lift : ∀ j, X j →ₗ[ℂ] (O j).FormV) (T : ∀ j, End ℂ (O j).FormV)
+    (H : ↥(Icc 1 m) → LiftHeckeFactors E A B)
+    (h_factor : chainNormQRatioFactor m t e 1 M ∅ χ = 1)
+    {e₀ : ∀ j, MonoidAlgebra ℂ ((O j).ChosenGL r)}
+    (he : ∀ j, MatrixAlgebra.IsCentralProj (e₀ j))
+    (h_dim : ∀ j, finrank ℂ (X j) = finrank ℂ V)
+    (h_inj : ∀ j, Function.Injective (lift j))
+    (h_span : ∀ j, (lift j).range ≤ Submodule.span ℂ {z | z ∈ ((O j).groupAlgAction (e₀ j)).range ∧
+      ∃ a : FinPlace E → ℕ → ℂ, (O j).HasLiftHeckePolynomial z a})
+    (h_orth : ∀ j (z : (lift j).range), (O j).IsOrthogonalToFalseLifts (e₀ j) (lift j).rangeᗮ (T j z))
+    (h_inner : ∀ j (x : X j), x ≠ 0 → inner ℂ (lift j x) (T j (lift j x)) ≠ 0)
+    {comparison : ℝ} (h_norm : ∀ (σ : ℂ ≃+* ℂ) j (z : (lift j).range),
+      (T j z).normSqAt σ ≤ Real.exp comparison ^ 2 * z.1.normSqAt σ)
+    {a : ↥(Icc 1 m) → A → ℝ} {heckeLog : ℝ}
+    (h_main_ne : ∀ j i, (H j).main i ≠ 0)
+    (h_main_norm : ∀ (σ : ℂ ≃+* ℂ) j i, ‖σ ((H j).main i)‖ ≤ Real.exp (a j i))
+    (h_sum : ∀ j, 2 * ∑ i, a j i ≤ heckeLog)
+    (h_lower : ∀ j, ∀ i ∈ (H j).lower, ((H j).pair i).1⁻¹.L M ((H j).pair i).2 ≠ 0) :
+    let F := normalizedChainVolumeReciprocal V 1 M ∅ χ t e lift T H
+    F ≠ 0 ∧ ∀ σ : ℂ ≃+* ℂ, ‖σ (F)‖ ≤
+      Real.exp (chainReciprocalArchLogBound m (finrank ℂ V) comparison heckeLog) := by
+  dsimp only
+  rw [normalizedChainVolumeReciprocal_eq_prod_of_factor_eq_one h_factor, attach_eq_univ]
+  simp only [one_pow]
+  refine ⟨prod_normalizedLiftVolumeReciprocal_one_ne_zero lift T M H h_inj h_inner h_main_ne h_lower,
+    fun σ ↦ ?_⟩
+  simpa only [Fintype.card_coe, Nat.card_Icc, Nat.add_sub_cancel] using
+    norm_map_prod_normalizedLiftVolumeReciprocal_one_le σ O lift T M H he h_dim h_inj h_span h_orth
+      (h_norm σ) (h_main_norm σ) h_sum h_lower
+
 open Module LinearMap LevelPlaces.LevelForm _root_.Exchange in
 /-- At a prime coprime to the twist modulus, the local chain reciprocal is
 bounded using the ramified ratios between stages and the projection and Hecke
@@ -434,13 +475,9 @@ lemma chainReciprocalLogBound_add_sum_le_of_level_and_weights
     (h_ratioBound : ratioCoefficient *
       log (residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) residueRank) + 2 ≤ ratioBound)
     (h_projectionBound :
-      let f := Core.numInfPlaces (P.E stage)
-      let coeff : ℝ := (1 + 2 * (length : ℝ)) * (4 * f + 3) * rank + 8 * f * length + 3 +
-        (4 * length + 1) * halfGap ^ 22 + halfGap
-      4 * 10 ^ 6 * 27 * (f * ((steps : ℝ) / sourceRank) * size * log size) +
-        coeff * log (residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) residueRank) +
-        length * (4 * (conductor + length + 3) ^ 27 * log 2 + x ^ 30) +
-        x ^ 30 + (1 + 2 * (length : ℝ)) * 2 ≤ projectionBound)
+      projectionDenominatorLogUpperBound (Core.numInfPlaces (P.E stage)) rank length halfGap
+        steps sourceRank (residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) residueRank)
+        conductor size x ≤ projectionBound)
     {Φ : Type} [Fintype Φ] [Mul Φ] (disc : ℕ) [Fact disc.Prime]
     (placeOfInt : ℤ → Φ) (weight : Φ → ℕ) {scale : ℕ} {x₁ : ℝ}
     (hx₁ : 0 < x₁) (h_scaleSize : ⌈x₁⌉₊ ≤ scale)
@@ -528,8 +565,6 @@ lemma chainReciprocalLogBound_add_sum_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.P
     D.chainReciprocalArchLogBound + ∑ p ∈ T, D.chainReciprocalLocalLogBound p ≤
       D.targetDim * (D.m * D.liftDeterminantRatioLogError +
         D.chainDeterminantRatioScalarLogBound - D.mainAmount) := by
-  let a : ℝ := (1 + 2 * D.t) * (4 * D.f + 3) * D.r + 8 * D.f * D.t + 3 +
-    (4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap
   have h_exponent :
       2 * (PadicHodge.Lift.tameCupExponent D.r ((D.r + D.t) * D.r)
         (D.halfGap ^ 2 + 1) (4 * D.t) : ℝ) ≤ 10 ^ 6 * ((D.m : ℝ) / D.k) * D.natB / D.t := by
@@ -555,12 +590,12 @@ lemma chainReciprocalLogBound_add_sum_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.P
   have h_scale : D.x ^ 29 * (1 + log (D.M * D.N : ℕ)) ≤ D.x ^ 30 := by
     rw [Nat.cast_mul, Real.log_mul h_level_pos.ne' (Nat.cast_ne_zero.2 D.N_prime.ne_zero)]
     exact D.le_of_hasLogBound
-  let limit : ℝ := 4 * 10 ^ 6 * 27 * (D.f * ((D.m : ℝ) / D.k) * D.b * D.logB) +
-    a * log D.chosenGroupOrder +
-    D.t * (4 * (D.cyclotomicConductor + D.t + 3) ^ 27 * log 2 + D.x ^ 30) +
-    D.x ^ 30 + (1 + 2 * D.t) * 2
-  have h_limit : limit ≤ D.projectionDenominatorLogBudget := by
-    dsimp only [limit, a, GoodTwists.Selmer.projectionGroupOrderLogCoefficient]
+  have h_limit :
+      GoodTwists.Selmer.projectionDenominatorLogUpperBound D.f D.r D.t D.halfGap
+        D.m D.k D.chosenGroupOrder D.cyclotomicConductor D.b D.x ≤ D.projectionDenominatorLogBudget := by
+    simp only [GoodTwists.Selmer.projectionDenominatorLogUpperBound,
+      GoodTwists.Selmer.projectionGroupOrderLogCoefficientWithLength,
+      show log D.b = D.logB from Real.log_exp _]
     exact D.le_of_hasLogBound
   have h_ratioCoefficient : (8 : ℝ) ≤ (4 * D.f + 3) * D.r := by
     exact_mod_cast (D.nat_le_of_hasLogBound : 8 ≤ (4 * D.f + 3) * D.r)
@@ -582,7 +617,7 @@ lemma chainReciprocalLogBound_add_sum_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.P
     (Nat.cast_pos.1 h_level_pos) (by simpa only [D.exp_logB] using D.M_mem_Icc.2)
     D.levelPrime_prime D.levelPrime_injective D.levelPrime_modEq_one D.piM_mul_star
     D.nat_le_of_hasLogBound h_ratioCoefficient h_ratioBound
-    (by simpa only [← D.exp_logB, Real.log_exp] using! h_limit)
+    (by simpa only [D.cast_natB] using! h_limit)
     P.d D.placeOfInt D.weight
     (exp_pos _ : 0 < D.x₁) (D.nat_le_of_hasLogBound : ⌈D.x₁⌉₊ ≤ D.a)
     (fun τ ↦ (D.weight_mem_Icc τ).1) (fun _ ↦ D.le_of_hasLogBound)
@@ -609,6 +644,13 @@ noncomputable def mainPairReciprocalAtVacuumPoint (j : D.LiftIndex) (a : ↥(hec
   let hp := isMainPair_lowerPoint_exchangePair_none j a.2
   normalizedMainPairReciprocal hp (mainPairEmptyRow_hasEmptyRow hp) (mainPairTestCoefficient hp hq₂ y₀)
 
+/-- The Hecke factors for lift `j` with main-pair reciprocals evaluated at the supplied vacuum point. -/
+noncomputable abbrev liftHeckeFactorsAtVacuumPoint (j : D.LiftIndex)
+    (ϑ : ClassField.Twist D.E (D.M * D.N)) :
+    ThetaLift.LiftHeckeFactors D.E (↥(heckeMainIndices D.m D.k)) (Σ _ : Option ℤˣ, ℕ) :=
+  ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs (exchangePair j)
+    (fun i ↦ mainPairReciprocalAtVacuumPoint hq₂ y₀ j i ϑ) (lowerExchangeRatioIndices D.m)
+
 variable (chainExponent : ℤ)
   (U : ∀ (j : D.LiftIndex) (ϑ : (ClassField.Twist D.E (D.M * D.N))), End ℂ (D.descentPair ϑ j).FormV)
 
@@ -620,11 +662,7 @@ noncomputable def chainVolumeReciprocalAtVacuumPoint (ϑ : (ClassField.MFoldTwis
     {w : FinPlace D.E | D.IsChosen w} ϑ.Q untwistedCharacter D.t chainExponent
     (fun a ↦ D.goodLift (ϑ.powTwist (jOf a)) (jOf a))
     (fun a ↦ U (jOf a) (ϑ.powTwist (jOf a)))
-    (fun a ↦
-      let j := jOf a
-      ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs (exchangePair j)
-        (fun i ↦ mainPairReciprocalAtVacuumPoint hq₂ y₀ j i (ϑ.powTwist j))
-        (lowerExchangeRatioIndices D.m))
+    (fun a ↦ liftHeckeFactorsAtVacuumPoint hq₂ y₀ (jOf a) (ϑ.powTwist (jOf a)))
 
 private lemma chainVolumeReciprocalAtVacuumPoint_one :
     chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U 1 =
@@ -632,8 +670,7 @@ private lemma chainVolumeReciprocalAtVacuumPoint_one :
         let j : D.LiftIndex := ⟨a.1, mem_Icc.1 a.2⟩
         ThetaLift.normalizedLiftVolumeReciprocal (D.goodLift (1 : (ClassField.Twist D.E (D.M * D.N))) j) (U j 1) (1 : (ClassField.Twist D.E (D.M * D.N))).toAutChar
           {w : FinPlace D.E | D.IsChosen w} (1 : (ClassField.Twist D.E (D.M * D.N))).Q
-          (ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs (exchangePair j)
-            (fun i ↦ mainPairReciprocalAtVacuumPoint hq₂ y₀ j i 1) (lowerExchangeRatioIndices D.m)) := by
+          (liftHeckeFactorsAtVacuumPoint hq₂ y₀ j 1) := by
   let ϑ₀ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
   have h_factor : ThetaLift.chainNormQRatioFactor D.m D.t chainExponent ϑ₀.toAutChar
       {w : FinPlace D.E | D.IsChosen w} ϑ₀.Q untwistedCharacter = 1 := by
@@ -651,8 +688,7 @@ private lemma chainVolumeReciprocalAtVacuumPoint_one :
   exact congrArg (fun (t : ClassField.Twist D.E (D.M * D.N)) ↦
     ThetaLift.normalizedLiftVolumeReciprocal (D.goodLift t j) (U j t) t.toAutChar
       {w : FinPlace D.E | D.IsChosen w} t.Q
-      (ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs (exchangePair j)
-        (fun i ↦ mainPairReciprocalAtVacuumPoint hq₂ y₀ j i t) (lowerExchangeRatioIndices D.m)))
+      (liftHeckeFactorsAtVacuumPoint hq₂ y₀ j t))
     (MFoldTwist.one_powTwist j)
 
 variable {U}
@@ -673,11 +709,9 @@ lemma chainVolumeReciprocalAtVacuumPoint_one_ne_zero
     chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U 1 ≠ 0 := by
   let jOf (j : ↥(Icc 1 D.m)) : D.LiftIndex := ⟨j.1, mem_Icc.1 j.2⟩
   let u (j : D.LiftIndex) := D.goodLift (1 : ClassField.Twist D.E (D.M * D.N)) j
-  let G (j : D.LiftIndex) := mainPairReciprocalAtVacuumPoint hq₂ y₀ j
   have h := ThetaLift.prod_normalizedLiftVolumeReciprocal_one_ne_zero
     (fun a ↦ u (jOf a)) (fun a ↦ U (jOf a) 1) {w | D.IsChosen w}
-    (fun a ↦ ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs (exchangePair (jOf a))
-      (fun b ↦ G (jOf a) b 1) (lowerExchangeRatioIndices D.m))
+    (fun a ↦ liftHeckeFactorsAtVacuumPoint hq₂ y₀ (jOf a) 1)
     (fun a ↦ (D.singleLift_injective (j := jOf a) ClassField.TameChar.one).comp Subtype.val_injective)
     (fun a y hy ↦ ((u (jOf a)).adjoint_inner_right y (U (jOf a) 1 (u (jOf a) y))).symm.trans_ne
       (h_pos (jOf a) y hy).ne')
@@ -686,9 +720,10 @@ lemma chainVolumeReciprocalAtVacuumPoint_one_ne_zero
       normalizedMainPairReciprocal_one_ne_zero hp (mainPairEmptyRow_hasEmptyRow hp)
         (mainPairTestCoefficient_spec hp hq₂ y₀ hy₀).1)
     (fun a ↦ ThetaLift.LiftHeckeFactors.lower_lValue_ne_zero_ofSignedCriticalPairs (exchangePair (jOf a))
-      (fun b ↦ G (jOf a) b 1) (lowerExchangeRatioIndices D.m) D.finite_isChosen)
+      (fun b ↦ mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a) b 1)
+      (lowerExchangeRatioIndices D.m) D.finite_isChosen)
   rw [chainVolumeReciprocalAtVacuumPoint_one, attach_eq_univ]
-  simpa only [jOf, u, G, Twist.toAutChar_one, Twist.Q_one] using h
+  simpa only [jOf, u, Twist.toAutChar_one, Twist.Q_one] using h
 
 open scoped Classical in
 /-- At the trivial twist, the archimedean bound is the sum of the bounds for
@@ -701,9 +736,6 @@ lemma norm_map_chainVolumeReciprocalAtVacuumPoint_one_le (σ : ℂ ≃+* ℂ)
       (U j 1 z).normSqAt σ ≤ exp D.comparisonOperatorArchLogBound ^ 2 * z.1.normSqAt σ) :
     ‖σ (chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U 1)‖ ≤
       exp D.chainReciprocalArchLogBound := by
-  let G j := mainPairReciprocalAtVacuumPoint hq₂ y₀ j
-  let H (j : D.LiftIndex) := ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs (exchangePair j)
-    (fun i ↦ G j i 1) (lowerExchangeRatioIndices D.m)
   let α : ℝ := D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ) +
     2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)
   have h_card : (2 : ℝ) * Fintype.card (↥(heckeMainIndices D.m D.k)) = D.k := by
@@ -721,7 +753,8 @@ lemma norm_map_chainVolumeReciprocalAtVacuumPoint_one_le (σ : ℂ ≃+* ℂ)
   have h := ThetaLift.norm_map_prod_normalizedLiftVolumeReciprocal_one_le σ
     (fun j ↦ D.descentPair (1 : ClassField.Twist D.E (D.M * D.N)) (jOf j))
     (fun j ↦ D.goodLift (1 : ClassField.Twist D.E (D.M * D.N)) (jOf j))
-    (fun j ↦ U (jOf j) 1) {w | D.IsChosen w} (fun j ↦ H (jOf j))
+    (fun j ↦ U (jOf j) 1) {w | D.IsChosen w}
+    (fun j ↦ liftHeckeFactorsAtVacuumPoint hq₂ y₀ (jOf j) 1)
     (fun _ ↦ D.isCentralProj_e₀) (fun j ↦ (D.targetDim_eq_finrank_goodForm_spaceW (jOf j)).symm)
     (fun j ↦ (D.singleLift_injective (j := jOf j) ClassField.TameChar.one).comp Subtype.val_injective)
     (fun j ↦ h_span (jOf j)) (fun j ↦ h_orth (jOf j)) (fun j ↦ h_norm (jOf j))
@@ -732,9 +765,10 @@ lemma norm_map_chainVolumeReciprocalAtVacuumPoint_one_le (σ : ℂ ≃+* ℂ)
         (mainPairTestCoefficient_spec hp hq₂ y₀ hy₀).2.1 σ)
     (fun _ ↦ by simp only [sum_const, card_univ, nsmul_eq_mul, ← mul_assoc, h_card, le_refl])
     (fun j ↦ ThetaLift.LiftHeckeFactors.lower_lValue_ne_zero_ofSignedCriticalPairs (exchangePair (jOf j))
-      (fun i ↦ G (jOf j) i 1) (lowerExchangeRatioIndices D.m) D.finite_isChosen)
+      (fun i ↦ mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf j) i 1)
+      (lowerExchangeRatioIndices D.m) D.finite_isChosen)
   rw [chainVolumeReciprocalAtVacuumPoint_one, attach_eq_univ]
-  simpa only [Fintype.card_coe, Nat.card_Icc, Nat.add_sub_cancel, α, jOf, H, G,
+  simpa only [Fintype.card_coe, Nat.card_Icc, Nat.add_sub_cancel, α, jOf,
     Twist.toAutChar_one, Twist.Q_one] using h
 
 /-- Evaluate the reciprocal at the good twist of coprime modulus supplied at

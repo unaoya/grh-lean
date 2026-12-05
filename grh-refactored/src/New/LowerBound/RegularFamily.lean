@@ -75,12 +75,19 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
     have h_order : HasLiftTameOrder level D.chiMLocal (P.q₂ D.towerExp) :=
       hasLiftTameOrder_of_orderOf_eq (P := P) (stage := D.towerExp)
         (fun _ hw ↦ FinPlace.orderOf_residueCharOnDivisors hw) D.dvd_levelPrime_sub_one
+    have h_mainLevel : level.HasMainSummandLevel ranks D.chiMLocal (P.q₂ D.towerExp)
+        D.chosenGroupOrder :=
+      ⟨h_split, h_order, h_groupOrder, fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw⟩
     have h_rank : ∃ a : ℕ, D.r = 3 ^ (a + 1) := ⟨rankPowerIndex 3 D.r, D.ternaryPowerIndex_spec⟩
     have h_short : AvoidsShortTamePowers (P.q₂ D.towerExp) p D.r D.m :=
       avoidsShortTamePowers_of_mul_lt D.nat_lt_of_hasLogBound
     let systems : Set (FinPlace D.E × ℕ → ℂ) :=
       {q | D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥}
-    have : Finite systems := D.finite_setOf_inf_eigenPart_ne_bot _ _
+    have : Finite systems :=
+      AutomorphicForm.finite_setOf_inf_iInf_eigenspace_ne_bot
+        (fun x ↦ (heckeOperatorAtChosenLevel
+          (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val (D.spaceW D.m))
+        (D.GoodForm (D.spaceW D.m))
     have h_summands (a : D.LiftIndex × systems) : ∃ T : GalRep p D.E D.RowIndex,
         IsConjSelfDualLiftTraceSummand level.placesAboveLevel level D.chosenGroupOrder ranks weights
           (D.descentPair ClassField.TameChar.one a.1) (fun w i ↦ a.2.val (w, i)) T := by
@@ -99,15 +106,15 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
         (C := D.goodTupleFamilies) (b := fun w i ↦ a.2.val (w, i))
         ι W hκ a.2.prop
         (fun _ hc ↦ isLiftSetting_of_goodTupleFamilies (1 : ClassField.Twist D.E (D.M * D.N)) j hc)
-        h_split h_order h_rank h_short h_groupOrder
-        (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw)
-        (parameter := fun v ↦ targetParameterAt D.k (D.weight v) D.halfGap)
-        (j := j) (card_rowIndex D) (by simp [DescentPair.rankDiff, ranks]) D.t_odd (fun _ ↦ rfl)
-        (targetParameterAt_eq_hcDiagram hκ)
+        h_mainLevel h_rank h_short ?_
+      refine isMainSummandWeights_of_numberedPiecewiseHCParam
+        (parameter := fun v ↦ targetParameterAt D.k (D.weight v) D.halfGap) (j := j)
+        D.basisNumber hκ D.targetParameter_strictAnti
+        (by simp [DescentPair.rankDiff, ranks]) D.t_odd (fun _ ↦ rfl)
         (fun v q ↦ targetParameterAt_eq D.k (D.weight v) D.halfGap q) ?_
         D.r_add_one D.k_add_t_add_one_le_halfGap
         (D.k_le_r.trans (Nat.le_of_add_right_le D.r_add_six_le_t))
-        D.nat_le_of_hasLogBound D.k_pos D.k_le_r j.property ?_
+        D.k_pos j.property ?_
         (fun _ ↦ D.nat_lt_of_hasLogBound)
       · intro i v
         simpa only [zero_add, Data.gap] using D.liftWeight_add 0 v i
@@ -116,63 +123,59 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
     let R₁ (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) : GalRep p D.E Unit :=
       mainSummandRep ι
         (pair.val.1.lValueData pair.prop.hasLiftRank (1 : ClassField.Twist D.E (D.M * D.N))).descentPair 1
-    have hR₁ (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) :
-      IsConjSelfDualLiftTraceSummand level.placesAboveLevel level D.chosenGroupOrder ranks weights
-        (pair.val.1.lValueData pair.prop.hasLiftRank (1 : ClassField.Twist D.E (D.M * D.N))).descentPair 1
-        (R₁ pair) := by
-      obtain ⟨⟨q, j⟩, hq : q.IsMainPair j⟩ := pair
-      refine mainSummandRep_one_spec_of_mainPair (modulus := D.M * D.N)
-        ι (D.levelPlaces ClassField.TameChar.one) hq
-        (isLiftSetting_of_mainPair (1 : ClassField.Twist D.E (D.M * D.N)) hq)
-        h_split h_order h_rank h_short h_groupOrder
-        (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) ?_
-        (fun _ ↦ D.nat_lt_of_hasLogBound)
+    have h_room : 2 * ranks.r ≤ ranks.t + 1 := by
       change 2 * D.r ≤ D.t + 1
       have ht : D.t = 5 * D.r := rfl
       omega
+    have hR₁ (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) :=
+      mainSummandRep_one_spec_of_mainPair (modulus := D.M * D.N) (j := pair.val.2.val)
+        (ranks := ranks) (weights := weights) ι (D.levelPlaces ClassField.TameChar.one) pair.prop
+        (isLiftSetting_of_mainPair (1 : ClassField.Twist D.E (D.M * D.N)) pair.prop)
+        h_mainLevel h_rank h_short h_room (fun v ↦
+          (D.nat_lt_of_hasLogBound : 2 * D.halfGap ^ 2 + D.t < D.liftWeight pair.val.2 v))
     let : PadicIso p := ι
-    -- Apply the general theorem for the bad places and the tame generator at a chosen place `w₀`
-    -- that is prime to `p`, with `ε = 2 ^ (-p)`.
-    let w₀ := GoodTwists.Selmer.offPrimeChosenPlace D.levelPrime_modEq_one h_factors p
-    have ⟨hw₀, hw₀ℓ, hq⟩ := GoodTwists.Selmer.offPrimeChosenPlace_spec D.levelPrime_modEq_one
-      h_factors p (D.levelPrime_injective.ne (by decide))
+    have h_small {k : ℕ} (hk : k ≤ 2 * D.n D.m) : (2 * k) ^ 2 < D.levelPrime 0 := by
+      have hk' : k ≤ 4 * D.n D.m := hk.trans (by omega)
+      exact (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 hk') 2).trans_lt D.nat_lt_of_hasLogBound
+    have h_stab {k : Type} [Fintype k] [DecidableEq k] (hk : Fintype.card k ≤ 2 * D.n D.m)
+        {K : Subgroup (Gf D.E k)} (hK : K ≤ stdLevel D.E k) (g : Gf D.E k) :
+        Nat.card (classAut stdRatPoints K g) ∣ D.chosenGroupOrder :=
+      AutomorphicForm.card_classAut_dvd_residueLinearGroupOrder_of_twoPrimeDivisors D.levelPrime 0
+        (D.levelPrime_modEq_one 0) (h_factors 0) (h_small hk) (hk.trans D.nat_le_of_hasLogBound) hK g
+    have h_free : ∀ g : Gf D.E Unit, classAut stdRatPoints D.chosenLevel g = ⊥ :=
+      AutomorphicForm.classAut_eq_bot_of_le_levelOf_twoPrimeDivisors D.levelPrime 0
+        (D.levelPrime_modEq_one 0) (h_factors 0)
+        (h_small (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)) le_rfl
+    let H (pair : D.CriticalPair) (hz : 2 ≤ pair.z) : pair.HasLiftRank (Fin (2 * pair.z)) :=
+      ⟨Fintype.card_fin _, hz⟩
+    have h_measures (pair : D.CriticalPair) (hz : 2 ≤ pair.z) :=
+      pair.integralAlgebraicPartAtLevel_measure_spec (H pair hz)
+        (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.range_chosenPlace
+        (fun χ ↦ (D.levelPlaces χ).apart) (D.piMBar : ℂ) (by simp)
+        D.M D.chosenGroupOrder
+        (fun χ ↦ by
+          simpa only [ClassField.TameChar.normQ, Data.M, pow_one] using
+            LevelPlaces.mul_twistNorm_mem_levelModulus_of_splitDivisors D.levelPrime
+              D.levelPrime_injective D.piM_ne_zero D.piM_mul_star D.levelPrime_modEq_one
+              χ.Q (D.levelPlaces χ).apart 1) h_free
+        (fun _ hK g ↦ h_stab
+          ((H pair hz).1.trans_le (Nat.mul_le_mul_left 2
+            (pair.z_mem.2.trans D.nat_le_of_hasLogBound))) hK g)
+        (fun _ _ _ ↦ norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
     have hm : 1 ≤ D.m := D.nat_le_of_hasLogBound
     let ε := twistRamificationAllowance p
     have hε : 0 < ε := by unfold ε twistRamificationAllowance; positivity
-    obtain ⟨τ, h_coprime, hτ⟩ := GoodTwists.Selmer.exists_mFoldTwist_for_two_families_at_splitLevel
+    obtain ⟨τ, h_coprime, hτ⟩ := GoodTwists.Selmer.exists_mFoldTwist_for_two_families_of_generator
       (s := D.towerExp) (modulus := D.M * D.N) (R₀ := R) (R₁ := R₁)
       (level := level)
       (allowed := {w | D.IsChosen w}) (pointUpper := D.t) (weightUpper := 4 * D.b)
       hm hε (fun a ↦ ⟨_, (hR a).left⟩) (fun b ↦ ⟨_, (hR₁ b).left⟩)
       (a := D.piMBar) (by simpa only [Nat.cast_mul] using D.piMBar_mul_star)
-      D.levelPrime_prime D.levelPrime_injective D.levelPrime_modEq_one rfl D.t_odd.pos hw₀ hw₀ℓ
-      (fun _ h ↦ mem_placesAbovePrimes_of_mem_factor D.levelPrime D.piM_mul_star h)
-      hw₀ (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h)
-      (fun pair hz ↦ New.Data.CriticalPair.integralAlgebraicPart
-        (show pair.HasLiftRank (Fin (2 * pair.z)) from ⟨Fintype.card_fin _, hz⟩))
-      (fun pair hz ↦ ⟨_, New.Data.CriticalPair.integralAlgPartMultiplier_spec
-        (show pair.HasLiftRank (Fin (2 * pair.z)) from ⟨Fintype.card_fin _, hz⟩)⟩)
-      (fun _ _ ϑ ↦ by
-        rw [New.Data.CriticalPair.integralAlgebraicPart, New.Data.CriticalPair.algPart]
-        simp)
-      (fun pair hz ϑ ↦ New.Data.CriticalPair.isIntegralMeasure_integralAlgebraicPart
-        (show pair.HasLiftRank (Fin (2 * pair.z)) from ⟨Fintype.card_fin _, hz⟩) ϑ)
-      D.finite_isChosen
-      (fun x ↦ D.card_classAut_dvd_chosenGroupOrder (by simpa using D.nat_le_of_hasLogBound) le_rfl x)
+      D.levelPrime_prime D.levelPrime_injective D.levelPrime_modEq_one rfl D.t_odd.pos rfl rfl
+      (fun pair hz ↦ New.Data.CriticalPair.integralAlgebraicPart (H pair hz))
+      h_measures
+      (fun x ↦ h_stab (by simpa using D.nat_le_of_hasLogBound) le_rfl x)
       (fun i ↦ dvd_mul_of_dvd_left (by fin_cases i <;> simp [level, Data.M]) D.N)
-      (placesDividing_union_subset_badPlaces p D.levelPrime D.N)
-    have h_aux (j : D.LiftIndex) := (hτ j).1
-    have h_selmer (j : D.LiftIndex) := (hτ j).2.1
-    have h_selmer₁ (j : D.LiftIndex) := (hτ j).2.2.1
-    have h_ratio (j : D.LiftIndex) (pair : D.CriticalPair) (s : ℤˣ) (hp : pair.IsRamified) :
-        ‖ι.ιℓ (pair.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (D.regularRatioLogBound p) := by
-      have h := (hτ j).2.2.2 pair s hp
-      have hq' : w₀.q = D.levelPrime (offPrimeLevelIndex D.levelPrime p) := hq
-      rw [hq'] at h
-      exact h
-    have h_free : ∀ g : Gf D.E Unit, classAut stdRatPoints D.chosenLevel g = ⊥ :=
-      D.classAut_eq_bot_of_le_chosenLevel le_rfl
-        (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)
     let sel := twistedSelmerLengthBudget p D.f D.r D.chosenGroupOrder (twistRamificationAllowance p)
     let error := ribetErrorAtGroupVal D.t D.f
       (padicValNat p (oddClassLengthBoundingInteger D.t (P.algebraMap_mem_cycloField (s := D.towerExp))))
@@ -182,18 +185,18 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
         _ ≤ D.f := D.f_mem_Icc.1
     let windows := LiftJumpWindows.ofLiftWeights D.bPlaces D.offWeight D.natB D.halfGap D.t
     have h_three_t : 3 * D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
-    have h_window (i : ℕ) (σ : D.E →+* ℂ) :
-        windows.start i σ + 2 * D.t = D.liftWeight i (.mk σ) ∧
-          D.halfGap / 2 + D.t < D.liftWeight i (.mk σ) := by
-      have h := LiftJumpWindows.start_ofLiftWeights_spec D.bPlaces D.offWeight D.natB D.t_odd.pos h_three_t i σ
+    have h_windows : windows.HasWeightEndpoints ranks weights := by
+      refine LiftJumpWindows.hasWeightEndpoints_ofLiftWeights (ranks := ranks) (weights := weights)
+        D.bPlaces D.offWeight D.natB D.t_odd.pos h_three_t ?_
+      intro i _ σ
       by_cases hσ : NumberField.InfinitePlace.mk σ ∈ D.bPlaces <;>
-        simpa [windows, Data.liftWeight, Data.weight_eq_ite, hσ] using h
+        simp [weights, Data.liftWeight, Data.weight_eq_ite, hσ]
     have h_large (n : Fin 2) (i : ℕ) (hi : i ≤ D.m) (σ : D.E →+* ℂ) :
         windows.start i σ + 6 * (4 * D.t + (D.halfGap ^ 2 + 1)) +
           D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2 + 2 < D.levelPrime n := by
-      dsimp only [windows, LiftJumpWindows.start, LiftJumpWindows.ofLiftWeights]
-      grw [Nat.sub_le, hi]
-      split_ifs <;> exact D.nat_lt_of_hasLogBound
+      rw [Nat.add_assoc, Nat.add_assoc]
+      exact LiftJumpWindows.start_ofLiftWeights_add_lt D.bPlaces hi σ
+        D.nat_lt_of_hasLogBound D.nat_lt_of_hasLogBound
     have h_sizes (i : ℕ) (hi : i ≤ D.m) :
         CrystallineSizes (D.k * D.t) D.m D.halfGap windows.otherBase windows.highBase
           (windows.shift i) (D.halfGap ^ 2 + 1) (4 * D.t) :=
@@ -201,10 +204,15 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
         hi D.nat_le_of_hasLogBound D.nat_le_of_hasLogBound
         D.nat_le_of_hasLogBound D.nat_le_of_hasLogBound D.lt_of_hasLogBound
         D.nat_lt_of_hasLogBound D.nat_le_of_hasLogBound
-    refine ⟨τ, h_coprime, h_ratio, fun j ↦ ?_⟩
+    have h_projectionLevel : level.HasProjectionLevel ranks D.chiMLocal D.chosenGroupOrder :=
+      ⟨h_split, h_projectionOrder, fun _ h ↦ D.chiMLocal_eq_one_of_not_isChosen h,
+        fun T hT ↦ GoodTwists.Selmer.card_le_of_subset_placesAbovePrimes
+          D.levelPrime_modEq_one h_factors (T := T) hT⟩
+    refine ⟨τ, h_coprime, fun j ↦ (hτ j).2.2.2, fun j ↦ ?_⟩
+    obtain ⟨h_aux, h_selmer, h_selmer₁, _⟩ := hτ j
     let ϑ := τ.powTwist j
-    refine HasProjectionAndPairingBounds.of_lift_summands
-      (F := D.E) (p := p) (ι := ι)
+    refine HasProjectionAndPairingBounds.of_lift_summands_at_cyclotomicTower
+      (P := P) (stage := D.towerExp) (p := p) (ι := ι)
       (Pair := {pair : D.CriticalPair // pair.IsMainPair j})
       (pairRank := fun a ↦ ClassField.RankOneIndex a.val.z)
       (O := D.descentPair ϑ j) (e₀ := D.e₀) (Z := (D.goodLift ϑ j).range)
@@ -213,39 +221,37 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
       (level := level) (ranks := ranks) (weights := weights) (ω := D.chiMLocal)
       (groupOrder := D.chosenGroupOrder) (ram := twistRamificationAllowance p)
       (chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (sel := sel) ϑ (D.levelPlaces ϑ).apart
-      h_split h_projectionOrder (fun _ h ↦ D.chiMLocal_eq_one_of_not_isChosen h)
-      (placesDividing_union_subset_badPlaces p D.levelPrime D.N)
-      (fun T hT ↦ GoodTwists.Selmer.card_le_of_subset_placesAbovePrimes
-        D.levelPrime_modEq_one h_factors (T := T) hT) (h_aux j) ENNReal.coe_ne_top
-      windows (fun i _ σ ↦ (h_window i σ).1.symm) (fun i _ σ ↦ (h_window i σ).2)
-      ?_ (primary := D.M) (NeZero.ne _) ?_ ?_ h_large
-      h_three_t D.nat_le_of_hasLogBound h_sizes
-      (P.algebraMap_mem_cycloField (s := D.towerExp))
-      D.nat_lt_of_hasLogBound h_inf
-      (oddClassLengthBoundingInteger_ne_zero D.t (P.algebraMap_mem_cycloField (s := D.towerExp)))
-      (GoodTwists.Selmer.eventually_length_shaOdd_le (lengthBound := D.t) p
-        (P.algebraMap_mem_cycloField (s := D.towerExp)))
+      h_projectionLevel (placesDividing_union_subset_badPlaces p D.levelPrime D.N)
+      h_aux ENNReal.coe_ne_top windows h_windows D.sparse D.placeClass_of_mem_bPlaces
+      (by simpa [NumberField.Embeddings.card, finrank_eq_two_mul_card_infinitePlace] using
+        (D.nat_le_of_hasLogBound : 2 * D.f ≤ D.halfGap))
+      D.nat_le_of_hasLogBound D.nat_le_of_hasLogBound
+      (primary := D.M) (NeZero.ne _) ?_ D.levelPrime_modEq_one h_large
+      h_three_t D.nat_le_of_hasLogBound h_sizes D.nat_lt_of_hasLogBound h_inf
       (O₀ := D.descentPair ClassField.TameChar.one j)
       (occurs := fun q ↦ q ∈ systems)
       (pairRef := fun a ↦ (a.val.lValueData a.prop.hasLiftRank (1 : ClassField.Twist D.E (D.M * D.N))).descentPair)
       (R := fun a ↦ R₁ ⟨(a.val, j), a.prop⟩)
       (bound := projectionDenominatorValuationBound D p)
-      ?_ (range_goodLift_le_span_hasLiftHeckePolynomial j ϑ)
-      (fun q hq ↦ ⟨R (j, ⟨q, hq⟩), hR (j, ⟨q, hq⟩), h_selmer j (j, ⟨q, hq⟩)⟩)
+      ?_ (by
+        let _ : Module.Finite ℂ ((D.descentPair ϑ j).PrincipalFormW D.paramW) :=
+          inferInstanceAs (Module.Finite ℂ (D.PrincipalForm (D.spaceW j)))
+        refine range_thetaLiftAtPrincipalLevel_le_span_hasLiftHeckePolynomial
+          (level := level) (ranks := ranks) (D.descentPair ϑ j)
+          (chosenDecEq := Classical.decEq _)
+          (D.fitsParams_descentPair ϑ j) (D.singleLift ϑ j) (dite_eq_left j.property) (D.GoodForm (D.spaceW D.m))
+          (D.eigenPart (D.spaceW D.m)) D.goodTupleFamilies rfl
+          (fun _ hc ↦ isLiftSetting_of_goodTupleFamilies ϑ j hc) ?_
+        intro q hq h_bot
+        exact hq (D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW D.m) h_bot))
+      (fun q hq ↦ ⟨R (j, ⟨q, hq⟩), hR (j, ⟨q, hq⟩), h_selmer (j, ⟨q, hq⟩)⟩)
       ?_ (fun a ↦ New.Selmer.isLiftSetting_of_mainPair ϑ a.prop)
-      (fun a ↦ hR₁ ⟨(a.val, j), a.prop⟩) (fun a ↦ h_selmer₁ j ⟨(a.val, j), a.prop⟩)
+      (fun a ↦ hR₁ ⟨(a.val, j), a.prop⟩) (fun a ↦ h_selmer₁ ⟨(a.val, j), a.prop⟩)
       (fun a ↦ a.val.span_liftNormalization_smul_pairLift_eq (generator := (D.piMBar : ℂ)) (by simp)
         (a.val.lValueData a.prop.hasLiftRank ϑ))
       (fun _ ↦ h_free) ?_ ?_ ?_ ?_ ?_
-    · intro Γ _ _ _ e h_group
-      exact eventually_exists_lettersReadThick_of_cyclotomicPlaces h_group D.sparse D.placeClass_of_mem_bPlaces
-        (by simpa [NumberField.Embeddings.card, finrank_eq_two_mul_card_infinitePlace] using
-          (D.nat_le_of_hasLogBound : 2 * D.f ≤ D.halfGap))
-        D.nat_le_of_hasLogBound D.nat_le_of_hasLogBound
     · intro i
       fin_cases i <;> simp [level, Data.M]
-    · intro Γ _ _ _ e h_group i hi g
-      exact mem_range_of_modEq_one h_group (hi.symm ▸ D.levelPrime_modEq_one i) g
     · have h_one : (ClassField.TameChar.one : ClassField.TameChar D.E (D.M * D.N)).toAutChar = 1 := rfl
       simp [descentPair, ThetaLift.liftChar_eq, h_one]
     · intro a
@@ -258,12 +264,14 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
     · intro i k _ _ _ _ Q e U v d hd
       have hc := hd.type_spec.2.1
       rw [hc.toLevelPlaces_eq]
-      exact D.card_GL_dvd_chosenGroupOrder (hc.rank_le.left.trans D.nat_le_of_hasLogBound)
+      exact NumberFields.card_GL_dvd_residueLinearGroupOrder
+        (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+        (hc.rank_le.left.trans D.nat_le_of_hasLogBound)
     · intro i k _ _ _ _ Q e U v d hd K hK g
       have h_card : Fintype.card k ≤ 2 * D.n D.m :=
         hd.type_spec.2.1.card_target_le_add_rank_bounds.trans (by
           grind [Data.n_apply, mul_le_mul_left D.ten_thousand_le_m D.t])
-      exact D.card_classAut_dvd_chosenGroupOrder h_card hK g
+      exact h_stab h_card hK g
     · dsimp only
       intro i k _ _ _ _ Q e U v d hd
       have hc := hd.type_spec.2.1

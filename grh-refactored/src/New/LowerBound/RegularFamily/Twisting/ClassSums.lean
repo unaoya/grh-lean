@@ -398,12 +398,24 @@ theorem isTwistMeasure_of_scaled_detPeriod
     simp only [norm_mul, mul_pow, ofReal_mul, pow_one, h_sq]
     ring
 
+/-- `F` interpolates the partial critical `L`-values with a single nonzero factor,
+takes nonnegative values, and is an integral measure at each tame modulus. -/
+structure IsIntegralLValueMeasure
+    {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
+    {pointUpper level : ℕ} {weightUpper : ℝ}
+    (pair : CriticalPair E allowed pointUpper weightUpper) (F : TameChar E level → ℂ) : Prop where
+  /-- The same nonzero complex factor applies to every tame character. -/
+  interpolates : ∃ A : ℂ, A ≠ 0 ∧ ∀ ϑ,
+    F ϑ = A * (pair.character * ϑ.toAutChar)⁻¹.L (allowed ∪ ϑ.Q) pair.z
+  /-- The values are fixed by taking the complex norm. -/
+  norm_eq : ∀ ϑ, (‖F ϑ‖ : ℂ) = F ϑ
+  /-- At each modulus the values come from one integral measure. -/
+  isIntegralMeasure : ∀ ϑ : TameChar E level, ϑ.IsIntegralMeasure F
+
 open scoped Classical in
 /-- A nonnegative integral measure proportional to the partial `L`-values
 at a critical point at least two interpolates their norm ratios. At a new place
-and its conjugate the two omitted Euler factors have exponent `pair.z`.
-Formerly `New.Data.CriticalPair.isTwistMeasure_integralAlgebraicPart` and
-`New.Data.CriticalPair.integralAlgebraicPart_insert`. -/
+and its conjugate the two omitted Euler factors have exponent `pair.z`. -/
 theorem isTwistMeasure_of_mul_L
     {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -411,11 +423,9 @@ theorem isTwistMeasure_of_mul_L
     (hz : 2 ≤ pair.z) (h_allowed : allowed.Finite)
     (h_disjoint : ∀ (ϑ : TameChar E level) (v : FinPlace E),
       v ∈ ϑ.Q → v ∉ allowed ∧ star v ∉ allowed)
-    (F : TameChar E level → ℂ) {A : ℂ} (hA : A ≠ 0)
-    (h_value : ∀ ϑ, F ϑ = A * (pair.character * ϑ.toAutChar)⁻¹.L (allowed ∪ ϑ.Q) pair.z)
-    (h_abs : ∀ ϑ, (‖F ϑ‖ : ℂ) = F ϑ)
-    (h_measure : ∀ ϑ : TameChar E level, ϑ.IsIntegralMeasure F) :
+    {F : TameChar E level → ℂ} (h_measure : pair.IsIntegralLValueMeasure F) :
     pair.IsTwistMeasure {pair.z} 0 F := by
+  obtain ⟨⟨A, hA, h_value⟩, h_abs, h_measure⟩ := h_measure
   have h_one : F TameChar.one = A * pair.character⁻¹.L allowed pair.z := by
     simpa [show (TameChar.one : TameChar E level).toAutChar = 1 from rfl,
       show (TameChar.one : TameChar E level).Q = ∅ from rfl] using h_value TameChar.one

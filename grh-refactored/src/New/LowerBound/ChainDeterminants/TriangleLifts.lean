@@ -95,23 +95,7 @@ def triangleTransposedLift (Φ : D.EdgePoly z n (n + 1)) (Ψ : Matrix (D.GridInd
     Φ Ψ (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
     (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n))
 
-/-- The transposed lift along the reversed pair, from forms at the node `(i + 1, n)` to forms at the
-node `(i, n + 1)`, with polynomial `Φ` and finite datum `Ψ`. -/
-def triangleReversedLift (Φ : D.EdgePoly z (n + 1) n) (Ψ : Matrix (D.GridIndex z 0 n) (D.GridIndex z 0 (n + 1))
-        (triangleModulus z ϑ).ResidueRing → ℂ) :
-    D.TriangleForm z (i + 1) n →ₗ[ℂ] D.TriangleForm z i (n + 1) :=
-  modTransposedLift (D.gridSpace i z 0 (n + 1)) (D.gridSpace (i + 1) z 0 n) (D.leftPairChar z ϑ i)
-    Φ Ψ (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n))
-    (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
-
 variable {i n}
-
-/-- The Fourier transform of the complex conjugate of a finite datum, a datum for the edge read
-backwards. -/
-def fourierDatum {n' : ℕ} (Ψ : Matrix (D.GridIndex z 0 n') (D.GridIndex z 0 n)
-        (triangleModulus z ϑ).ResidueRing → ℂ) : Matrix (D.GridIndex z 0 n) (D.GridIndex z 0 n')
-        (triangleModulus z ϑ).ResidueRing → ℂ :=
-  matrixFourier (triangleModulus z ϑ).primAddChar (star Ψ)
 
 /-- For `i + n < D.m`, the kernels, characters and polynomial of the lift from the node `(i, n)` to
 the node `(i, n + 1)` form an edge (`IsEdgeFamily`). -/

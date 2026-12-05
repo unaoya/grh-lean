@@ -186,27 +186,6 @@ open Rows Gf Seesaw IsTopologicalGroup Finset UniqueFactorizationMonoid Multiset
 
 variable {P : Parameters} {D : Data P} (ϑ : (ClassField.TameChar D.E (D.M * D.N)))
 
-open scoped Classical in
-/-- A local congruence level at all places of `Q` that stays integral after conjugation. -/
-def conjCongruenceExponent {j : ℕ} (x : Gf D.E (D.Y j)) : ℕ :=
-  (eventually_conj_localCongruence_le ϑ.Q x).exists.choose
-
-open scoped Classical in
-/-- If `x` is integral outside `Q ∪ Q̄`, the specified power of a conjugate of an element in
-`levelY ϑ j` lies in the lattice stabiliser. -/
-lemma conjPow_mem_stdLevel {j : ℕ} {x : Gf D.E (D.Y j)}
-    (hx : ∀ w : FinPlace D.E, ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w) :
-    ∀ u ∈ levelY ϑ j, (x * u * x⁻¹) ^ ϑ.normQ ^ conjCongruenceExponent ϑ x ∈
-      stdLevel D.E (D.Y j) := by
-  intro u hu
-  have hu_int := levelOf_le_stdLevel hu
-  refine conjPow_mem_stdLevel_of_localCongruence hx hu_int
-    (fun w hw ↦ (ClassField.TameChar.normQ_mem_and_notMem_level_factors ϑ D.piM D.piM_mul_star (.inl hw)).1) ?_
-    (eventually_conj_localCongruence_le ϑ.Q x).exists.choose_spec
-  intro w hw
-  exact mem_localCongruence_zero.2
-    ⟨mem_stdLevel_iff.1 hu_int w, congrFun (mem_levelOf.1 hu).2 (.inr ⟨w, hw⟩)⟩
-
 /-- An idele that generates the ideal `Q`: the generator of `π_M Q` divided by that of `π_M`. -/
 noncomputable def twistIdele : (𝔸f D.E)ˣ :=
   let h_norm := NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star

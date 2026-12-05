@@ -62,6 +62,28 @@ lemma pairedAlgForm_mem_smoothInvariants {E n n' : Type} [Field E] [CMType E]
 
 end AutomorphicForm.IsBranchingPairing
 
+namespace ThetaLift
+
+/-- The two last-row chains have the prescribed edge weights and tame characters,
+with both sets of supporting places covered by the grid modulus. -/
+structure HasLastPathCharacterData {E : Type} [Field E] [CMType E] (M : Modulus E)
+    (source target : Bool → ℕ → AutChar E)
+    (base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ)
+    (chosen Q : Set (FinPlace E))
+    (sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ) : Prop where
+  /-- The grid modulus covers the support sets of both local characters. -/
+  places_subset : chosen ∪ Q ⊆ M.places
+  /-- The base character is trivial away from the chosen places. -/
+  base_eq_one : ∀ w ∉ chosen, base w = 1
+  /-- The twist character is trivial away from the twist places. -/
+  twist_eq_one : ∀ w ∉ Q, twist w = 1
+  /-- The source character at each edge has the given weight and tame part. -/
+  source_hasWeight : ∀ z j, (source z j).HasWeight (sourceWeight z j) (gridLiftTamePart base twist z j)
+  /-- The target character at each edge has the given weight and tame part. -/
+  target_hasWeight : ∀ z j, (target z j).HasWeight (targetWeight z j) (gridLiftTamePart base twist z j)
+
+end ThetaLift
+
 namespace ThetaLift.IsGridPathDatum
 
 open Finset Subgroup AutomorphicForm.Rows MatrixAlgebra.Exchange TensorChain
@@ -78,11 +100,9 @@ lemma sum_lastColumnPairing_omega_invariant
     (σ : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
     (source target : Bool → ℕ → AutChar E)
     {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
-    {chosen Q : Set (FinPlace E)} (h_places : chosen ∪ Q ⊆ M.places)
-    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ w ∉ Q, twist w = 1)
+    {chosen Q : Set (FinPlace E)}
     {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
-    (h_source : ∀ z j, (source z j).HasWeight (sourceWeight z j) (gridLiftTamePart base twist z j))
-    (h_target : ∀ z j, (target z j).HasWeight (targetWeight z j) (gridLiftTamePart base twist z j))
+    (h_chars : HasLastPathCharacterData M source target base twist chosen Q sourceWeight targetWeight)
     {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
     (hΨ : IsGridPathDatum
       (gridLevelAndDiagonalGroup m (fun z ↦ level z 0) (fun j ↦ blockInlGL (σ j)))
@@ -138,8 +158,10 @@ lemma sum_lastColumnPairing_omega_invariant
           (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) g {rowEdge z j m} =
         pairChar (s := 1) (s' := 1) (source z j) (target z j)
           ((1, (u z j).val), 1, (u z (j + 1)).val) := by
-        have hs := gridLiftChar_apply_det M h_places (h_source z j) h_base h_twist 1 (u z (j + 1))
-        have ht := gridLiftChar_apply_det M h_places (h_target z j) h_base h_twist 1 (u z j)
+        have hs := gridLiftChar_apply_det M h_chars.places_subset (h_chars.source_hasWeight z j)
+          h_chars.base_eq_one h_chars.twist_eq_one 1 (u z (j + 1))
+        have ht := gridLiftChar_apply_det M h_chars.places_subset (h_chars.target_hasWeight z j)
+          h_chars.base_eq_one h_chars.twist_eq_one 1 (u z j)
         simp [hs, ht, gridEdgeCharProd, gridEdgeResidueCharacter, hg, div_eq_mul_inv]
       rw [h_char]
       exact pairWeilFinite_gridEdgeVacuumDatum M vacuum S (rowEdge z j m) (source z j) (target z j)
@@ -174,11 +196,9 @@ lemma sum_lastColumnAlgebraicPairing_mul_level
     (σ : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
     (source target : Bool → ℕ → AutChar E)
     {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
-    {chosen Q : Set (FinPlace E)} (h_places : chosen ∪ Q ⊆ M.places)
-    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ w ∉ Q, twist w = 1)
+    {chosen Q : Set (FinPlace E)}
     {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
-    (h_source : ∀ z j, (source z j).HasWeight (sourceWeight z j) (gridLiftTamePart base twist z j))
-    (h_target : ∀ z j, (target z j).HasWeight (targetWeight z j) (gridLiftTamePart base twist z j))
+    (h_chars : HasLastPathCharacterData M source target base twist chosen Q sourceWeight targetWeight)
     {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
     (hΨ : IsGridPathDatum
       (gridLevelAndDiagonalGroup (ι := ι) m (fun z ↦ gridNodeResidueLevel ρ (z, 0, m))
@@ -226,7 +246,7 @@ lemma sum_lastColumnAlgebraicPairing_mul_level
   set β' := tensorChainEvaluation (k true) m (φ true) (U.block (σ m) (g, v))
   convert sum_lastColumnPairing_omega_invariant M vacuum
       (fun z j ↦ gridNodeResidueLevel (ι := ι) ρ (z, j, m))
-      σ source target h_places h_base h_twist h_source h_target hΨ a ha pair β β' <;>
+      σ source target h_chars hΨ a ha pair β β' <;>
     simp [a, ← hβ, ← hβ', ← h_action false, ← h_action true, chain_equivariant, hφ, ← map_mul]
 
 end ThetaLift.IsGridPathDatum
@@ -245,11 +265,9 @@ lemma lastColumnPeriodTermCount_spec
     (σ : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
     (source target : Bool → ℕ → AutChar E)
     {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
-    {chosen Q : Set (FinPlace E)} (h_places : chosen ∪ Q ⊆ M.places)
-    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ w ∉ Q, twist w = 1)
+    {chosen Q : Set (FinPlace E)}
     {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
-    (h_source : ∀ z j, (source z j).HasWeight (sourceWeight z j) (gridLiftTamePart base twist z j))
-    (h_target : ∀ z j, (target z j).HasWeight (targetWeight z j) (gridLiftTamePart base twist z j))
+    (h_chars : HasLastPathCharacterData M source target base twist chosen Q sourceWeight targetWeight)
     {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
     (hΨ : IsGridPathDatum
       (gridLevelAndDiagonalGroup (ι := ι) m (fun z ↦ gridNodeResidueLevel ρ (z, 0, m))
@@ -333,7 +351,7 @@ lemma lastColumnPeriodTermCount_spec
       (V := WeylIndex (ι (false, m, m)) (κ false) → ℂ)
       (V' := WeylIndex (ι (true, m, m)) (κ true) → ℂ)
       M vacuum (fun z j ↦ gridNodeResidueLevel (ι := ι) ρ (z, j, m))
-      σ source target h_places h_base h_twist h_source h_target hΨ
+      σ source target h_chars hΨ
     refine sum_pairing_chain_mem_nsmul
       (k := k) (Φ := fun z S j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m))
       (φ := φ) (c := Ψ) (p := point) (pair := pair) ?_ ?_
@@ -379,7 +397,7 @@ lemma lastColumnPeriodTermCount_spec
   refine classIntegral_mem_nsmul (h_free false m le_rfl) ?_ h_sum_both_chains
   rintro _ ⟨u, hu, rfl⟩ g
   exact sum_lastColumnAlgebraicPairing_mul_level M ρ vacuum σ source target
-    h_places h_base h_twist h_source h_target hΨ k h_action φ hφ pair (M.flipScalar Unit ^ m) u hu g
+    h_chars hΨ k h_action φ hφ pair (M.flipScalar Unit ^ m) u hu g
 
 end ThetaLift.IsGridPathDatum
 

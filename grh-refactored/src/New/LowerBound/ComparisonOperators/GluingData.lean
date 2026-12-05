@@ -225,17 +225,6 @@ def splittingV : DividedSplitting (FirstFactorIndex D.RowIndex D.m j) (Exchange.
       · simp only [Fintype.card_sum, Fintype.card_fin]
         omega
 
-/-- The level `J_Λ` on `V″` of a matrix `Λ` modulo `ϖ²`. It is `rowFixingLevel` for the rows of `Λ`
-and of `ϖ • 1`: its elements are `1` modulo `ϖ` and fix `Λ` modulo `ϖ²`, and modulo `ϖ² Q`, for `Q`
-the product of the twist places, their columns off the indices of `W_j` are those of the identity
-matrix. -/
-abbrev gluingLevel
-    (Λ : Matrix (CarrierIndex D.m) (FirstFactorIndex D.RowIndex D.m j)
-      (D.descentPair ϑ j).chosenModulusSq.ResidueRing) :
-    Subgroup (Gf D.E (FirstFactorIndex D.RowIndex D.m j)) :=
-  rowFixingLevel (D.descentPair ϑ j).toLevelPlaces ((splittingV j ϑ).stackOverGenScalar Λ)
-    (splittingV j ϑ).fixedEmb
-
 /-- For each residue matrix used in gluing, the lattice at the chosen places for the trivial
 twist. Its point is used at every twist. -/
 abbrev GluingLattices :=

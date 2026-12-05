@@ -193,7 +193,7 @@ lemma mul_branchingClassPeriod_mem_embValRing
       h_branch.norm_mul_flipScalar_pairing_le_one M hp h_modulus hα hα_inv m hx hy
     simpa [denominator, mul_assoc] using h_pair
   obtain ⟨-, h_sum⟩ := lastColumnPeriodTermCount_spec
-    (ι := ι) (κ := κ) (e := e) M ρ vacuum σ source target h_places h_base h_twist h_source h_target
+    (ι := ι) (κ := κ) (e := e) M ρ vacuum σ source target ⟨h_places, h_base, h_twist, h_source, h_target⟩
     hΨ k h_action φ hφ hl hl' h_interlace h_free h_rank cleared ιₚ h_step
     (fun z g ↦ by simpa [cleared] using h_int z g) h_end
   let integralMultiples : AddSubgroup ℂ := embValRing.toAddSubgroup.comap
@@ -370,7 +370,7 @@ lemma norm_branchingClassPeriod_le_of_classCount_le
       _ ≤ _ := h_branch.norm_le _ h_boxes _ _
       _ ≤ R := by grw [hx', hy']
   obtain ⟨hL, h_sum⟩ := lastColumnPeriodTermCount_spec
-    (ι := ι) (κ := κ) (e := e) M ρ vacuum diag source target h_places h_base h_twist h_source h_target
+    (ι := ι) (κ := κ) (e := e) M ρ vacuum diag source target ⟨h_places, h_base, h_twist, h_source, h_target⟩
     hΨ k h_action φ hφ hl hl' h_interlace h_free h_rank (fun z j _ ↦ reached z j)
     (a := 1) (B := R) σ.toRingHom h_step
     (fun z g ↦ by simpa [reached] using Real.sqrt_le_sqrt (h_init z g)) h_end

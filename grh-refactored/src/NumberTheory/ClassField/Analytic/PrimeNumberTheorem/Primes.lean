@@ -134,6 +134,57 @@ private lemma exists_entireL_eq_of_sq_eq_one {M k : ℕ} [NeZero M] (hM : 4 ∣ 
     · simp [entireL, hχ₀_one, mt h_one.1 hχ₀_one, h_LFunction (.inl hχ₀_one)]
   exact ⟨χ₀, funext fun z ↦ (h_entire z).symm⟩
 
+/-- The Cauchy and Euler-product bounds imply `η * ‖L'(s, χ)‖ < ‖L(s, χ)‖` for
+`|s - 1| ≤ η`, `0 < η ≤ min r 1`, and `χ² ≠ 1`, if `L(·, χ)` and `L(·, χ²)` are bounded by `B` on
+`|s - 1| ≤ 2*r` and `(2/η)^3 * (3*η*(B/r))^4 * B < 1`. -/
+lemma ClassField.mul_norm_deriv_lt_norm_LFunction_of_sq_ne_one {N : ℕ} [NeZero N]
+    {χ : DirichletCharacter ℂ N} (h_sq : χ ^ 2 ≠ 1) {r η B : ℝ} (hη : 0 < η)
+    (hηr : η ≤ r) (hη_one : η ≤ 1)
+    (hB : ∀ {z : ℂ}, dist z 1 ≤ r + r → ‖χ.LFunction z‖ ≤ B)
+    (hB_sq : ∀ {z : ℂ}, dist z 1 ≤ r + r → ‖(χ ^ 2).LFunction z‖ ≤ B)
+    (h_product : (2 / η) ^ 3 * (3 * η * (B / r)) ^ 4 * B < 1)
+    {s : ℂ} (hs : ‖s - 1‖ ≤ η) :
+    η * ‖deriv χ.LFunction s‖ < ‖χ.LFunction s‖ := by
+  have hχ : χ ≠ 1 := fun h ↦ h_sq (by simp [h])
+  have hr : 0 < r := hη.trans_le hηr
+  let D : ℝ := B / r
+  have h_diff := differentiable_LFunction hχ
+  -- Cauchy bounds the derivative throughout the smaller disc.
+  have hD (z : ℂ) (hz : z ∈ Metric.closedBall 1 η) : ‖deriv χ.LFunction z‖ ≤ D := by
+    apply norm_deriv_le_of_forall_mem_sphere_norm_le hr h_diff.diffContOnCl
+    intro w hw
+    exact hB ((dist_triangle w z 1).trans (add_le_add (Metric.mem_sphere.1 hw).le
+      ((Metric.mem_closedBall.1 hz).trans hηr)))
+  -- Compare the value on the small disc with the value at the Euler-product point.
+  let t : ℂ := 1 + η
+  have ht : dist t 1 = η := by simp [t, dist_eq_norm, abs_of_pos hη]
+  have ht_re : t.re = 1 + η := by simp [t]
+  have hs_ball : s ∈ Metric.closedBall 1 η := Metric.mem_closedBall.2 (by simpa [dist_eq_norm] using hs)
+  have hD_nonneg : 0 ≤ D := (norm_nonneg _).trans (hD s hs_ball)
+  have ht_ball : t ∈ Metric.closedBall 1 η := Metric.mem_closedBall.2 ht.le
+  have h_dist : ‖t - s‖ ≤ 2 * η := by
+    rw [← dist_eq_norm]
+    linarith [dist_triangle_right t s 1, ht, Metric.mem_closedBall.1 hs_ball]
+  have h_move : ‖χ.LFunction t - χ.LFunction s‖ ≤ D * ‖t - s‖ :=
+    (convex_closedBall (1 : ℂ) η).norm_image_sub_le_of_norm_deriv_le (fun z _ ↦ h_diff z)
+      hD hs_ball ht_ball
+  by_contra! hL_s
+  have hL_t : ‖χ.LFunction t‖ ≤ 3 * η * D := calc
+    _ ≤ ‖χ.LFunction t - χ.LFunction s‖ + ‖χ.LFunction s‖ := norm_le_norm_sub_add _ _
+    _ ≤ D * (2 * η) + η * D := by grw [h_move, h_dist, hL_s, hD s hs_ball]
+    _ = _ := by ring
+  have h_triv : ‖LFunctionTrivChar N t‖ ≤ 2 / η := calc
+    _ ≤ 1 + η⁻¹ := by
+      rw [LFunctionTrivChar, DirichletCharacter.LFunction_eq_LSeries _ (by linarith)]
+      exact norm_LSeries_char_le 1 (inv_pos.2 hη) (by simp [ht_re])
+    _ ≤ _ := by rw [div_eq_mul_inv]; linarith [(one_le_inv₀ hη).2 hη_one]
+  -- The product bound contradicts the supposed smallness of the value at `s`.
+  have h_prod : 1 ≤ (2 / η) ^ 3 * (3 * η * D) ^ 4 * B := by
+    have h341 : 1 ≤ ‖LFunctionTrivChar N t‖ ^ 3 * ‖χ.LFunction t‖ ^ 4 * ‖(χ ^ 2).LFunction t‖ := by
+      simpa [t, norm_mul, norm_pow] using χ.norm_LFunction_product_ge_one hη 0
+    exact h341.trans (by gcongr; exact hB_sq (ht.trans_le (by linarith)))
+  exact h_product.not_ge h_prod
+
 /-- For `4 ∣ M` and `A` fixed, for all large `X` the following holds for every `k > 1`, every
 Dirichlet character `χ` mod `M ^ k` with `M ^ k ≤ X ^ A`, and every `s` with `|s - 1| ≤ 1 / X`:
 `entireL χ s ≠ 0` and `|logDeriv (entireL χ) s| ≤ X`. Here `entireL χ` is the entire function equal
@@ -203,39 +254,6 @@ lemma ClassField.eventually_norm_logDeriv_entireL_le_near_one (A : ℕ) {M : ℕ
     have hB {χ₀ : DirichletCharacter ℂ N} (hχ₀ : χ₀ ≠ 1) {z : ℂ} (hz : dist z 1 ≤ r + r) :
         ‖χ₀.LFunction z‖ ≤ B := by
       simpa only [B, show 2 * (r + r) = 4 * r by ring] using h_bound hχ₀ hz
-    have h_diff := differentiable_LFunction hχ
-    have hD (z : ℂ) (hz : z ∈ Metric.closedBall 1 η) : ‖deriv χ.LFunction z‖ ≤ D := by
-      apply norm_deriv_le_of_forall_mem_sphere_norm_le hr h_diff.diffContOnCl
-      intro w hw
-      exact hB hχ ((dist_triangle w z 1).trans (add_le_add (Metric.mem_sphere.1 hw).le
-        ((Metric.mem_closedBall.1 hz).trans hηr)))
-    -- Compare the value on the small disc with the value at the Euler-product point.
-    let t : ℂ := 1 + η
-    have ht : dist t 1 = η := by simp [t, dist_eq_norm, abs_of_pos hη]
-    have ht_re : t.re = 1 + η := by simp [t]
-    have hs_ball : s ∈ Metric.closedBall 1 η := Metric.mem_closedBall.2 (by simpa [dist_eq_norm] using hs)
-    have ht_ball : t ∈ Metric.closedBall 1 η := Metric.mem_closedBall.2 ht.le
-    have h_dist : ‖t - s‖ ≤ 2 * η := by
-      rw [← dist_eq_norm]
-      linarith [dist_triangle_right t s 1, ht, Metric.mem_closedBall.1 hs_ball]
-    have h_move : ‖χ.LFunction t - χ.LFunction s‖ ≤ D * ‖t - s‖ :=
-      (convex_closedBall (1 : ℂ) η).norm_image_sub_le_of_norm_deriv_le (fun z _ ↦ h_diff z)
-        hD hs_ball ht_ball
-    by_contra! hL
-    have hL_s : ‖χ.LFunction s‖ ≤ η * ‖deriv χ.LFunction s‖ := by simpa [entireL, hχ] using hL
-    have hL_t : ‖χ.LFunction t‖ ≤ 3 * η * D := calc
-      _ ≤ ‖χ.LFunction t - χ.LFunction s‖ + ‖χ.LFunction s‖ := norm_le_norm_sub_add _ _
-      _ ≤ D * (2 * η) + η * D := by grw [h_move, h_dist, hL_s, hD s hs_ball]
-      _ = _ := by ring
-    have h_triv : ‖LFunctionTrivChar N t‖ ≤ 2 / η := calc
-      _ ≤ 1 + η⁻¹ := by
-        rw [LFunctionTrivChar, DirichletCharacter.LFunction_eq_LSeries _ (by linarith)]
-        exact norm_LSeries_char_le 1 (inv_pos.2 hη) (by simp [ht_re])
-      _ ≤ _ := by rw [div_eq_mul_inv]; linarith [(one_le_inv₀ hη).2 hη_one]
-    have h_prod : 1 ≤ (2 / η) ^ 3 * (3 * η * D) ^ 4 * B := by
-      have h341 : 1 ≤ ‖LFunctionTrivChar N t‖ ^ 3 * ‖χ.LFunction t‖ ^ 4 * ‖(χ ^ 2).LFunction t‖ := by
-        simpa [t, norm_mul, norm_pow] using χ.norm_LFunction_product_ge_one hη 0
-      exact h341.trans (by gcongr; exact hB h_sq (ht.trans_le (by linarith)))
     have h_product_eq : (2 / η) ^ 3 * (3 * η * D) ^ 4 * B = C * η * (N : ℝ) ^ (20 * r) := by
       have h_powers : ((N : ℝ) ^ (4 * r)) ^ 4 * (N : ℝ) ^ (4 * r) = (N : ℝ) ^ (20 * r) := by
         rw [← rpow_mul_natCast hN.le, ← rpow_add hN]
@@ -250,11 +268,14 @@ lemma ClassField.eventually_norm_logDeriv_entireL_le_near_one (A : ℕ) {M : ℕ
       have h_cast : (N : ℝ) ≤ X ^ A := by simpa [N] using hq
       rw [mul_comm (20 * r) (A : ℝ), rpow_natCast_mul hX_pos.le]
       exact rpow_le_rpow (by positivity) h_cast (by positivity)
-    rw [h_product_eq] at h_prod
     have h_le : C * η * (N : ℝ) ^ (20 * r) ≤ C * X ^ (20 * r * A - 1) := calc
       _ ≤ C * η * X ^ (20 * r * A) := by gcongr
       _ = _ := by rw [rpow_sub_one hX_pos.ne']; dsimp only [η]; ring
-    exact h_small.not_ge (h_prod.trans h_le)
+    have h_product : (2 / η) ^ 3 * (3 * η * D) ^ 4 * B < 1 :=
+      h_product_eq.trans_lt (h_le.trans_lt h_small)
+    simpa [entireL, hχ] using
+      mul_norm_deriv_lt_norm_LFunction_of_sq_ne_one h_sq hη hηr hη_one (hB hχ) (hB h_sq) h_product hs
+  -- Divide the derivative bound by the nonzero value.
   have h_pos : 0 < ‖entireL χ s‖ := (mul_nonneg hη.le (norm_nonneg _)).trans_lt hL
   refine ⟨norm_pos_iff.1 h_pos, ?_⟩
   rw [logDeriv_apply, norm_div, div_le_iff₀ h_pos]

@@ -166,18 +166,6 @@ lemma IsNearPair.end_ne_start {P : Parameters} {s L : ℕ} {S : Finset (P.Φ s)}
 
 end CyclotomicTower.Parameters
 
-namespace New.Data
-
-variable {P : Parameters}
-
-/-! ## Near pairs of `b`-places -/
-
-/-- A near pair at the tower level of `D` with both places in `D.bPlaces`. -/
-abbrev IsNearPair (D : Data P) (p : ℕ) (τ : D.Φ) (e : ℕ) : Prop :=
-  P.IsNearPair D.towerExp D.bPlaces p τ e
-
-end New.Data
-
 /-! ## The losses allowed in the sharpness bound -/
 
 namespace New
@@ -264,11 +252,6 @@ variable {P : Parameters}
 /-- The number `n♯ = ⌈6 b / k⌉` of factors given up at each place, for the numbers `b` and `k` of
 the data `D`. -/
 noncomputable def lossFactorCount (D : Data P) : ℕ := ⌈6 * D.b / D.k⌉₊
-
-/-- `x ^ 42 ≤ n♯ = ⌈6 b / k⌉` for the numbers `x`, `b` and `k` of the data `D`, as `b` is far larger
-than `x` and `k`. -/
-lemma x_pow_le_lossFactorCount (D : Data P) : D.x ^ 42 ≤ D.lossFactorCount :=
-  (D.le_of_hasLogBound : D.x ^ 42 ≤ (⌈6 * D.b / D.k⌉₊ : ℝ))
 
 end Data
 

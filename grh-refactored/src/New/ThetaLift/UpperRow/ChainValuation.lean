@@ -238,14 +238,6 @@ lemma GaugeLe.restrictToY_of_diag {d : Gf D.E (D.X D.m)}
       simpa only [branching, h_exponent_block] using h_branch.1 ℂ_[p] g s y hy)
     (fun _ ↦ rfl) hφ
 
-/-- For `p ≠ N`, a form that has gauge at most `c` at every point has a restriction to `Y_m` with
-the same bound. -/
-lemma GaugeLe.restrictToY (hp : p ≠ D.N) {c : ℝ} {φ : D.FormX D.m} (hφ : GaugeLe 1 c φ) :
-    GaugeLe 1 c (D.restrictToY φ) :=
-  restrictToY_of_diag D
-    (by simp [Parameters.natCast_notMem_and_star_notMem_placesDividingLevelGenerator_of_ne (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star hp, p_mem_inducedPlace,
-      Units.ext_iff]) hφ
-
 end New.Data
 
 end RestrictionGauge

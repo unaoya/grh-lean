@@ -273,12 +273,6 @@ lemma targetParameter_strictAnti : StrictAnti (targetParameterAt D.k (D.weight �
     have h_size := D.k_add_t_add_one_le_halfGap
     omega)
 
-/-- For `D.posRank j = D.k + j - 1 ≤ p`, the entry `p` of the target parameter lies at least
-`D.halfGap` below the centre `-D.liftWeight j τ`. -/
-lemma targetParameter_add_liftWeight_le_neg_halfGap {p : ℕ} (hp : D.posRank j ≤ p) :
-    targetParameterAt D.k (D.weight τ) D.halfGap p + D.liftWeight j τ ≤ -D.halfGap :=
-  targetParameterAt_add_liftWeightAt_le_neg_halfGap D.k_pos hp
-
 /-- The centre `-D.liftWeight j τ` is at distance at least `D.halfGap` from the entries of
 `targetParameterAt D.k (D.weight τ) D.halfGap`. The entry `p` lies above it if `p < D.posRank j = k + j - 1`, and below it
 otherwise. -/

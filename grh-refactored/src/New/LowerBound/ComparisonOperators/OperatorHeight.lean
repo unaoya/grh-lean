@@ -347,6 +347,112 @@ theorem comparisonOperator_isOrthogonalToFalseLifts_of_period
   exact O.isOrthogonalToFalseLifts_smul_comp_adjoint u G period (a * hk ^ 2 : ℂ)
     e₀ h_adjoint.2 h_orthogonal z
 
+section GluedProductFamily
+
+open scoped ComplexOrder NumberFields.HasFiniteType
+open AutomorphicForm.Rows LevelPlaces New.Rows
+
+variable {E r n N m a I J P X U W : Type} [Field E] [CMType E] [WeilData E]
+    [Nontrivial (InfinitePlace E)]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
+    [Fintype a] [Fintype I] [Fintype J] [Fintype W]
+    [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    (O : P → DescentPair E r n) (z : r ↪ m) (V : ∀ t, DividedSplitting N m a (O t) z)
+    (s : ∀ t, I → Matrix a N (O t).chosenModulusSq.ResidueRing)
+    (L : ∀ t, I → DividedLattice (O t)) (x : J → Gf E m)
+    (y : ∀ t, I → Gf E N → WeylValueSpace N (O t).colsPlus)
+    {M : ℕ} [NeZero M]
+
+local notation "glueMap" => (fun t ↦ DividedSplitting.classProductMap (V t)
+  (M ^ DividedSplitting.denominatorExponent (V t) : ℂ) (s t) (L t) x (y t))
+
+/-- For the class-product gluing operators `G t`, the pairing of
+`A * H ^ 2 • G t ∘ₗ (G t).adjoint`
+has ratio `value t / value t₀`, and the operators annihilate the pairing with false lifts on
+the images of the source lifts. At `t₀` their squared norm grows by at most
+`exp (S + T + S / 2 + frame) ^ 2`. At allowed primes they preserve integral forms.
+The isometries `e t` identify the second-factor tuple spaces with a common period space.
+The carrier estimates concern the first factors of the glued products in all four conclusions. -/
+theorem comparisonOperator_spec_of_gluedProductFamily
+    (t₀ : P) {A rank gap q : ℕ} (hA : 0 < A) {b S T : ℝ} (allowed : P → ℕ → Prop)
+    (u : ∀ t, X →ₗ[ℂ] (O t).FormV) (h_source : Module.finrank ℂ X ≠ 0)
+    (e₀ : ∀ t, MonoidAlgebra ℂ ((O t).ChosenGL r))
+    (hL : ∀ t i, (V t).IsGlued (s t i) (L t i))
+    (h_carrier : ∀ t i h,
+      (∀ (p : ℕ) [Fact p.Prime] (ι : PadicPlace p), allowed t p →
+        weylGauge (ι := ι) (O t).colsPlus 0 h (y t i h) ≤ 1) ∧
+      (t = t₀ → ∀ σ : ℂ ≃+* ℂ, weylNormSq (σ ∘ y t i h) ≤ exp T))
+    (e : ∀ t, U ≃ₗᵢ[ℂ] PiLp 2 (fun _ : I × J ↦ WeylValueSpace m (O t).colsMinus))
+    (period : X →ₗ[ℂ] U) {H : ℤ}
+    (h_hook : ∀ t, hookNumber (O t).colsMinus (rankAt fun _ ↦ m) = H)
+    {c value : P → ℂ} {C : ℂ}
+    (h_period : ∀ t, period.IsScaledAdjointPeriod (u t) (glueMap t ∘ₗ (e t).toLinearMap) (c t))
+    (h_ratio : ∀ t, (‖c t‖ : ℂ) ^ 2 = C / value t)
+    (h_orth : ∀ t v, (O t).IsOrthogonalToFalseLifts (e₀ t) (u t).rangeᗮ (glueMap t (e t (period v))))
+    (h_rank : Fintype.card m ≤ rank) (h_columns : ∀ τ i, (O t₀).colsMinus τ i ≤ gap)
+    (h_outer : (Nat.card (StdClasses (O t₀).levelGroup) : ℝ) ≤ exp b)
+    (h_inner : ∀ i,
+      (Nat.card (StdClasses (rowFixingLevel (O t₀).toLevelPlaces
+        ((V t₀).stackOverGenScalar (s t₀ i)) (V t₀).fixedEmb)) : ℝ) ≤ exp b)
+    (h_stabilizer : ∀ t g, Nat.card (classAut stdRatPoints (O t).levelGroup g) ∣ A)
+    (h_scale : (M ^ (V t₀).denominatorExponent : ℝ) ^ 2 *
+      (exp b * ((Fintype.card (I × J) : ℝ) * (exp b * A)) ^ 2) ≤ exp S)
+    (f : ∀ t, W → (O t).ChosenIndex)
+    (h_family : ∀ t, IsCommonResidueCardSubfamily (O t).chosenPlace (f t) q)
+    (h_size : (2 * Fintype.card N) ^ 2 < q)
+    (hM : ∀ t, (M : RingOfIntegers E) ∈ ((O t).levelModulus 1 false).ideal) :
+    let comp (t : P) := (O t).comparisonOperator (glueMap t) A H
+    let U₀ := (O t₀).pullbackComparison (u t₀) (comp t₀)
+    let boxes := Fintype.card (InfinitePlace E) * (rank * (rank * gap))
+    let frame := (boxes : ℝ) * (↑(rank + 1) : ℝ) + 6 * ((boxes : ℝ) * boxes)
+    (value t₀ ≠ 0 ∧ (∀ v, v ≠ 0 → 0 < inner ℂ v (U₀ v)) ∧
+      ∀ t v w, inner ℂ (u t v) (comp t (u t w)) =
+        value t / value t₀ * inner ℂ v (U₀ w)) ∧
+    (∀ t (φ : (u t).range), (O t).IsOrthogonalToFalseLifts (e₀ t) (u t).rangeᗮ (comp t φ)) ∧
+    (∀ φ σ, (comp t₀ φ).normSqAt σ ≤ exp (S + T + S / 2 + frame) ^ 2 * φ.normSqAt σ) ∧
+    ∀ t p [Fact p.Prime] (ι : PadicPlace p) (φ : (O t).FormV), allowed t p →
+      φ ∈ IntegralForm ι → comp t φ ∈ IntegralForm ι := by
+  intro comp U₀ boxes frame
+  let G (t : P) := glueMap t ∘ₗ (e t).toLinearMap
+  have h_comp (t : P) : (O t).comparisonOperator (G t) A H = comp t := by
+    apply LinearMap.ext
+    intro v
+    simp only [comp, G, comparisonOperator, LinearMap.smul_apply, LinearMap.comp_apply,
+      LinearMap.adjoint_comp, LinearIsometryEquiv.adjoint_toLinearMap_eq_symm,
+      LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv,
+      LinearIsometryEquiv.apply_symm_apply]
+  have hH : H ≠ 0 := by
+    rw [← h_hook t₀]
+    exact ne_of_gt hookNumber_pos
+  have h_pair := comparisonOperator_pairing_of_period O u G period t₀ A H hA
+    hH h_source h_period h_ratio
+  refine ⟨by simpa only [h_comp] using h_pair, ?_, ?_, ?_⟩
+  · intro t φ
+    rw [← h_comp t]
+    exact (O t).comparisonOperator_isOrthogonalToFalseLifts_of_period
+      (u t) (G t) period A H (e₀ t) h_source (h_period t) (h_orth t) φ
+  · intro φ σ
+    have h_arch := normSqAt_comparisonOperator_le_of_productForms (V t₀)
+      (fun i : I × J ↦ rowFixingLevel (O t₀).toLevelPlaces
+        ((V t₀).stackOverGenScalar (s t₀ i.1)) (V t₀).fixedEmb)
+      (fun i ↦ L t₀ i.1) (fun i ↦ x i.2) (fun i ↦ y t₀ i.1)
+      h_rank h_columns h_outer (fun i ↦ h_inner i.1)
+      (fun g ↦ Nat.le_of_dvd hA (h_stabilizer t₀ g))
+      (fun i h τ ↦ (h_carrier t₀ i.1 h).2 rfl τ) h_scale φ σ
+    rw [h_hook t₀] at h_arch
+    exact h_arch
+  · intro t p _ ι φ hp hφ
+    have h_integral := comparisonOperator_mem_integralForm_of_productForms (V t)
+      (fun i : I × J ↦ s t i.1) (fun i ↦ L t i.1) (fun i ↦ hL t i.1)
+      (fun i ↦ x i.2) (fun i ↦ y t i.1) (h_family t) h_size (hM t) A (h_stabilizer t) ι
+      (fun ι' i h ↦ (h_carrier t i.1 h).1 p ι' hp) hφ
+    rw [h_hook t] at h_integral
+    exact h_integral
+
+end GluedProductFamily
+
 end ThetaLift.DescentPair
 
 namespace New.Data
@@ -390,7 +496,7 @@ lemma comparisonOp_mem_integralForm (bases : (Exchange.ShortRowBases D.m D.piM))
     (by gcongr : _ ≤ (2 * (4 * D.n D.m)) ^ 2).trans_lt D.nat_lt_of_hasLogBound
   have hM : ↑D.M ∈ ((D.descentPair ϑ j).levelModulus 1 false).ideal :=
     D.ideal_untwistedModulus_eq_span.ge (by simp [← piM_mul_star, Ideal.mul_mem_right])
-  simpa only [glue, DividedSplitting.classProductMap, gluingLevel, hookNumberMinus] using!
+  simpa only [glue, DividedSplitting.classProductMap, hookNumberMinus] using!
     comparisonOperator_mem_integralForm_of_productForms
     (I := Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2) ×
       Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM)
@@ -537,7 +643,7 @@ lemma normSqAt_comparisonOp_le (bases : (Exchange.ShortRowBases D.m D.piM))
     linarith only [hST, h_frame, (by positivity : 0 ≤ T)]
   have h_exp := exp_le_exp.2 h_total
   have h_sq := pow_le_pow_left₀ (exp_pos _).le h_exp 2
-  simpa only [glue, DividedSplitting.classProductMap, gluingLevel, hookNumberMinus] using!
+  simpa only [glue, DividedSplitting.classProductMap, hookNumberMinus] using!
     h_op.trans (mul_le_mul_of_nonneg_right h_sq (normSqAt_nonneg φ σ))
 
 end Gluing

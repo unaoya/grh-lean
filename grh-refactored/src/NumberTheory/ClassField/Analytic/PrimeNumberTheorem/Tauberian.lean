@@ -10,9 +10,11 @@ slopes of functions holomorphic on a disc of radius `3 + η` about `4` with `η 
 window `[t, t²]` contains a point `u` with `E₁(u) - X E₂(u) ≤ e^{-t}` for every `0 ≤ X ≤ e^t`.
 Cauchy's estimate controls the moments `∫₀^∞ v^k e^{-3 v} Eᵢ(v) dv`.
 
-## Relation to the literature
+## Origin of the window estimate
 
-Source: undetermined.
+The moment estimate for the Laplace transform yields a point in the window `[t, t²]`.
+The window lemma was proved for this argument. It gives the same conclusion as
+`IsPolar.exists_window_sub_mul_le` in the compact version of the proof.
 -/
 
 open ClassField MatrixAlgebra NumberFields
@@ -110,7 +112,11 @@ lemma norm_iteratedDeriv_dslope_le {F : ℂ → ℂ} {H η M : ℝ} (hH : 0 ≤ 
         linarith [(hF s (sphere_subset_closedBall hs)).right,
           (hF 1 (ball_subset_closedBall h_one)).right]
 
-private lemma laplace_moment_le {E : ℝ → ℝ} {C η M : ℝ} {F : ℂ → ℂ}
+/-- `|∫₀^∞ v^k e^(-3v) E(v) dv| ≤ k! (2M/η) / (3+η)^k`.
+The moment is integrable. The bound follows from the Cauchy estimate for the Laplace transform,
+written near `4` as `dslope F 1` with `F` holomorphic and bounded by `M` on the closed disc
+of radius `3 + η` about `4`. -/
+lemma laplace_moment_le {E : ℝ → ℝ} {C η M : ℝ} {F : ℂ → ℂ}
     (hE : Measurable E) (h_growth : ∀ v ≥ 0, |E v| ≤ C * rexp v) (hη : 0 < η)
     (hF : ∀ s ∈ closedBall (4 : ℂ) (3 + η), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ M)
     (h_transform : dslope F 1 =ᶠ[𝓝 (4 : ℂ)]
@@ -136,14 +142,101 @@ private lemma laplace_moment_le {E : ℝ → ℝ} {C η M : ℝ} {F : ℂ → �
     norm_one, one_pow, one_mul, norm_real, Real.norm_eq_abs] at h_bound
   exact h_bound
 
+/-- The bound
+`0 ≤ exp (7*t - R*v) + exp (2*t - t² - v) + exp (-3*v) * (E₁ v - X * E₂ v - exp (-t))`
+holds for `v > 0` if `E₁ u - X * E₂ u > exp (-t)` throughout `[t, t²]` and the given growth
+bounds hold. The two exponential terms control the tails. -/
+private lemma laplace_window_weight_nonneg {E₁ E₂ : ℝ → ℝ} {t X R : ℝ}
+    (hR_lt : R < 4) (ht : 0 ≤ t) (hX₀ : 0 ≤ X) (h_coeff : t + t * X + 1 ≤ rexp (2 * t))
+    (h_growth₁ : ∀ v ≥ 0, |E₁ v| ≤ t * rexp v)
+    (h_growth₂ : ∀ v ≥ 0, |E₂ v| ≤ t * rexp v)
+    (h_window : ∀ u ∈ Icc t (t ^ 2), rexp (-t) < E₁ u - X * E₂ u)
+    {v : ℝ} (hv : 0 < v) :
+    0 ≤ rexp (7 * t) * rexp (-R * v) + rexp (2 * t - t ^ 2) * rexp (-v) +
+      rexp (-3 * v) * (E₁ v - X * E₂ v - rexp (-t)) := by
+  have hL : 0 ≤ rexp (7 * t) * rexp (-R * v) := by positivity
+  have hU : 0 ≤ rexp (2 * t - t ^ 2) * rexp (-v) := by positivity
+  have h₁ := h_growth₁ v hv.le
+  have h₂ := h_growth₂ v hv.le
+  have h_small : rexp (-t) ≤ rexp v := Real.exp_le_exp.2 (by linarith [hv])
+  have h_lower : -rexp (2 * t - 2 * v) ≤ rexp (-3 * v) * (E₁ v - X * E₂ v - rexp (-t)) :=
+    calc -rexp (2 * t - 2 * v) = rexp (-3 * v) * (-(rexp (2 * t) * rexp v)) := by
+          rw [mul_neg, ← Real.exp_add, ← Real.exp_add]
+          ring_nf
+      _ ≤ rexp (-3 * v) * (-((t + t * X + 1) * rexp v)) := by gcongr
+      _ ≤ rexp (-3 * v) * (E₁ v - X * E₂ v - rexp (-t)) := by
+        apply mul_le_mul_of_nonneg_left _ (Real.exp_nonneg _)
+        nlinarith [(abs_le.1 h₁).1, mul_le_mul_of_nonneg_left (abs_le.1 h₂).2 hX₀]
+  by_cases h_left : v < t
+  · have h_le : rexp (2 * t - 2 * v) ≤ rexp (7 * t) * rexp (-R * v) := by
+      rw [← Real.exp_add, Real.exp_le_exp]
+      nlinarith [mul_le_mul_of_nonneg_right hR_lt.le hv.le]
+    linarith
+  by_cases h_right : t ^ 2 < v
+  · have h_le : rexp (2 * t - 2 * v) ≤ rexp (2 * t - t ^ 2) * rexp (-v) := by
+      rw [← Real.exp_add, Real.exp_le_exp]
+      linarith
+    linarith
+  have hG : 0 ≤ rexp (-3 * v) * (E₁ v - X * E₂ v - rexp (-t)) := mul_nonneg (Real.exp_nonneg _)
+    (sub_nonneg.2 (h_window v ⟨le_of_not_gt h_left, le_of_not_gt h_right⟩).le)
+  linarith
+
+/-- For the indicated moment order `k`, the bound
+`exp (7*t) * k! / R^(k+1) + exp (2*t - t²) * k! + k! * exp (2*t) / R^k
+  < exp (-t) * k! / 3^(k+1)` compares the two tail moments and the window error with the negative
+moment term. -/
+private lemma laplace_window_tail_moments_lt {t R : ℝ} {k : ℕ}
+    (hR : 3 < R) (ht₉ : 9 ≤ t) (hk_upper : (k : ℝ) < t ^ 2 / 9 + 1)
+    (hk_log : 11 * t ≤ k * (Real.log R - Real.log 3)) :
+    rexp (7 * t) * ((k ! : ℝ) / R ^ (k + 1)) + rexp (2 * t - t ^ 2) * k ! +
+      (k ! : ℝ) * rexp (2 * t) / R ^ k < rexp (-t) * ((k ! : ℝ) / 3 ^ (k + 1)) := by
+  have hR_pos : 0 < R := by linarith
+  have ht : 0 ≤ t := by linarith
+  have h_log_gap : 0 < Real.log R - Real.log 3 := sub_pos.2 (Real.log_lt_log (by norm_num) hR)
+  -- Compare the three positive terms to one third of the negative term.
+  have h_log3 := Real.log_three_lt_d9
+  have h_third : rexp (-t) / (3 : ℝ) ^ (k + 2) =
+      rexp (-t - (↑(k + 2) : ℝ) * Real.log 3) := by
+    rw [Real.exp_sub, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 3)]
+  have h_compare {a : ℝ} {j : ℕ} (h : a - j * Real.log R < -t - (↑(k + 2) : ℝ) * Real.log 3) :
+      rexp a / R ^ j < rexp (-t) / (3 : ℝ) ^ (k + 2) := by
+    rw [h_third, ← Real.exp_log hR_pos, ← Real.exp_nat_mul, ← Real.exp_sub]
+    simpa only [Real.exp_lt_exp] using h
+  have h_left_tail : rexp (7 * t) / R ^ (k + 1) < rexp (-t) / (3 : ℝ) ^ (k + 2) := by
+    apply h_compare
+    push_cast
+    linarith only [hk_log, h_log_gap, ht₉, h_log3]
+  have h_middle : rexp (2 * t) / R ^ k < rexp (-t) / (3 : ℝ) ^ (k + 2) := by
+    apply h_compare
+    push_cast
+    linarith only [hk_log, ht₉, h_log3]
+  have h_right_tail : rexp (2 * t - t ^ 2) < rexp (-t) / (3 : ℝ) ^ (k + 2) := by
+    rw [h_third, Real.exp_lt_exp]
+    push_cast
+    nlinarith only [ht₉, hk_upper, mul_nonneg ht (sub_nonneg.2 ht₉),
+      mul_le_mul_of_nonneg_right h_log3.le (by positivity : 0 ≤ (k : ℝ) + 2)]
+  have h_fact : (0 : ℝ) < k ! := by exact_mod_cast Nat.factorial_pos k
+  have h_sum : (k ! : ℝ) *
+      (rexp (7 * t) / R ^ (k + 1) + rexp (2 * t - t ^ 2) + rexp (2 * t) / R ^ k) <
+        (k ! : ℝ) * (rexp (-t) / (3 : ℝ) ^ (k + 1)) := by
+    apply mul_lt_mul_of_pos_left _ h_fact
+    rw [pow_succ (3 : ℝ) (k + 1), ← div_div] at h_left_tail h_middle h_right_tail
+    linarith only [h_left_tail, h_middle, h_right_tail]
+  convert h_sum using 1 <;> ring
+
 private lemma exists_window_of_laplace_moments {E₁ E₂ : ℝ → ℝ} {C B R : ℝ}
     (hR : 3 < R) (hR_lt : R < 4)
-    (h_growth : ∀ i : Fin 2, ∀ v ≥ 0, |(![E₁, E₂] i) v| ≤ C * rexp v)
-    (h_moments : ∀ i : Fin 2, ∀ k : ℕ,
-      IntegrableOn (fun v : ℝ ↦ v ^ k * rexp (-3 * v) * (![E₁, E₂] i) v) (Ioi 0) ∧
-        |∫ v : ℝ in Ioi 0, v ^ k * rexp (-3 * v) * (![E₁, E₂] i) v| ≤ k ! * B / R ^ k) :
+    (h_growth₁ : ∀ v ≥ 0, |E₁ v| ≤ C * rexp v)
+    (h_growth₂ : ∀ v ≥ 0, |E₂ v| ≤ C * rexp v)
+    (h_moments₁ : ∀ k : ℕ,
+      IntegrableOn (fun v : ℝ ↦ v ^ k * rexp (-3 * v) * E₁ v) (Ioi 0) ∧
+        |∫ v : ℝ in Ioi 0, v ^ k * rexp (-3 * v) * E₁ v| ≤ k ! * B / R ^ k)
+    (h_moments₂ : ∀ k : ℕ,
+      IntegrableOn (fun v : ℝ ↦ v ^ k * rexp (-3 * v) * E₂ v) (Ioi 0) ∧
+        |∫ v : ℝ in Ioi 0, v ^ k * rexp (-3 * v) * E₂ v| ≤ k ! * B / R ^ k) :
     ∀ᶠ t : ℝ in atTop, ∀ X ∈ Icc 0 (rexp t),
       ∃ u ∈ Icc t (t ^ 2), E₁ u - X * E₂ u ≤ rexp (-t) := by
+  -- Fix the moment order so that the factor `(3 / R)^k` is at most `exp (-11 * t)`.
   have hR_pos : 0 < R := by linarith
   have h_log_gap : 0 < Real.log R - Real.log 3 := sub_pos.2 (Real.log_lt_log (by norm_num) hR)
   filter_upwards [eventually_ge_atTop C, eventually_ge_atTop B, eventually_ge_atTop (9 : ℝ),
@@ -168,43 +261,17 @@ private lemma exists_window_of_laplace_moments {E₁ E₂ : ℝ → ℝ} {C B R 
   let L (v : ℝ) := rexp (7 * t) * rexp (-R * v)
   let U (v : ℝ) := rexp (2 * t - t ^ 2) * rexp (-v)
   let G (v : ℝ) := rexp (-3 * v) * (E₁ v - X * E₂ v - rexp (-t))
-  have h_nonneg (v : ℝ) (hv : v ∈ Ioi (0 : ℝ)) : 0 ≤ L v + U v + G v := by
-    have hL : 0 ≤ L v := by positivity
-    have hU : 0 ≤ U v := by positivity
-    have h₁ : |E₁ v| ≤ t * rexp v := (h_growth 0 v hv.le).trans (by gcongr)
-    have h₂ : |E₂ v| ≤ t * rexp v := (h_growth 1 v hv.le).trans (by gcongr)
-    have h_small : rexp (-t) ≤ rexp v := Real.exp_le_exp.2 (by linarith [hv.out])
-    have h_lower : -rexp (2 * t - 2 * v) ≤ G v :=
-      calc -rexp (2 * t - 2 * v) = rexp (-3 * v) * (-(rexp (2 * t) * rexp v)) := by
-            rw [mul_neg, ← Real.exp_add, ← Real.exp_add]
-            ring_nf
-        _ ≤ rexp (-3 * v) * (-((t + t * X + 1) * rexp v)) := by gcongr
-        _ ≤ G v := by
-          apply mul_le_mul_of_nonneg_left _ (Real.exp_nonneg _)
-          nlinarith [(abs_le.1 h₁).1, mul_le_mul_of_nonneg_left (abs_le.1 h₂).2 hX₀]
-    by_cases h_left : v < t
-    · have h_le : rexp (2 * t - 2 * v) ≤ L v := by
-        dsimp only [L]
-        rw [← Real.exp_add, Real.exp_le_exp]
-        nlinarith [mul_le_mul_of_nonneg_right hR_lt.le hv.le]
-      linarith
-    by_cases h_right : t ^ 2 < v
-    · have h_le : rexp (2 * t - 2 * v) ≤ U v := by
-        dsimp only [U]
-        rw [← Real.exp_add, Real.exp_le_exp]
-        linarith
-      linarith
-    have hG : 0 ≤ G v := mul_nonneg (Real.exp_nonneg _)
-      (sub_nonneg.2 (h_window v ⟨le_of_not_gt h_left, le_of_not_gt h_right⟩).le)
-    linarith
+  have h_nonneg (v : ℝ) (hv : v ∈ Ioi (0 : ℝ)) : 0 ≤ L v + U v + G v :=
+    laplace_window_weight_nonneg hR_lt ht hX₀ h_coeff
+      (fun w hw ↦ (h_growth₁ w hw).trans (by gcongr))
+      (fun w hw ↦ (h_growth₂ w hw).trans (by gcongr)) h_window hv
   obtain ⟨hL_int, hL_eq⟩ := integrableOn_and_integral_pow_mul_exp_neg_mul hR_pos k
   obtain ⟨hU_int, hU_eq⟩ :=
     integrableOn_and_integral_pow_mul_exp_neg_mul (by norm_num : 0 < (1 : ℝ)) k
   obtain ⟨h₃_int, h₃_eq⟩ :=
     integrableOn_and_integral_pow_mul_exp_neg_mul (by norm_num : 0 < (3 : ℝ)) k
-  obtain ⟨h₁_int, h₁_eq⟩ := h_moments 0 k
-  obtain ⟨h₂_int, h₂_eq⟩ := h_moments 1 k
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h₁_int h₁_eq h₂_int h₂_eq
+  obtain ⟨h₁_int, h₁_eq⟩ := h_moments₁ k
+  obtain ⟨h₂_int, h₂_eq⟩ := h_moments₂ k
   -- Integrate the nonnegative majorant against the k-th moment weight.
   have h_integral : 0 ≤ ∫ v : ℝ in Ioi 0, v ^ k * (L v + U v + G v) :=
     setIntegral_nonneg measurableSet_Ioi fun v hv ↦ mul_nonneg (pow_nonneg hv.le _) (h_nonneg v hv)
@@ -240,41 +307,8 @@ private lemma exists_window_of_laplace_moments {E₁ E₂ : ℝ → ℝ} {C B R 
         gcongr
         calc B + B * X ≤ t + t * X := by gcongr
           _ ≤ rexp (2 * t) := by linarith
-  -- Compare the three positive terms to one third of the negative term.
-  have h_log3 := Real.log_three_lt_d9
-  have h_compare {a b : ℝ} {j l : ℕ} (hb : 0 < b) :
-      rexp a / b ^ j < rexp (-t) / (3 : ℝ) ^ l ↔
-        a - j * Real.log b < -t - l * Real.log 3 := by
-    rw [← Real.exp_log hb, ← Real.exp_log (by norm_num : (0 : ℝ) < 3)]
-    simp only [← Real.exp_nat_mul, ← Real.exp_sub, Real.exp_lt_exp, Real.log_exp]
-  have h_first : rexp (7 * t) / R ^ (k + 1) < rexp (-t) / (3 : ℝ) ^ (k + 2) := by
-    apply (h_compare hR_pos).2
-    push_cast
-    linarith only [hk_log, h_log_gap, ht₉, h_log3]
-  have h_middle : rexp (2 * t) / R ^ k < rexp (-t) / (3 : ℝ) ^ (k + 2) := by
-    apply (h_compare hR_pos).2
-    push_cast
-    linarith only [hk_log, ht₉, h_log3]
-  have h_last : rexp (2 * t - t ^ 2) < rexp (-t) / (3 : ℝ) ^ (k + 2) := by
-    have h_exponent : 2 * t - t ^ 2 - (↑(0 : ℕ) : ℝ) * Real.log 1 <
-        -t - (↑(k + 2) : ℝ) * Real.log 3 := by
-      push_cast
-      simp only [zero_mul, sub_zero]
-      nlinarith only [ht₉, hk_upper, mul_nonneg ht (sub_nonneg.2 ht₉),
-        mul_le_mul_of_nonneg_right h_log3.le (by positivity : 0 ≤ (k : ℝ) + 2)]
-    simpa only [pow_zero, div_one] using
-      (h_compare (by norm_num : (0 : ℝ) < 1)).2 h_exponent
-  have h_fact : (0 : ℝ) < k ! := by exact_mod_cast Nat.factorial_pos k
-  have h_sum : (k ! : ℝ) *
-      (rexp (7 * t) / R ^ (k + 1) + rexp (2 * t - t ^ 2) + rexp (2 * t) / R ^ k) <
-        (k ! : ℝ) * (rexp (-t) / (3 : ℝ) ^ (k + 1)) := by
-    apply mul_lt_mul_of_pos_left _ h_fact
-    rw [pow_succ (3 : ℝ) (k + 1), ← div_div] at h_first h_middle h_last
-    linarith only [h_first, h_middle, h_last]
-  have h_scaled :
-      rexp (7 * t) * ((k ! : ℝ) / R ^ (k + 1)) + rexp (2 * t - t ^ 2) * k ! +
-        (k ! : ℝ) * rexp (2 * t) / R ^ k < rexp (-t) * ((k ! : ℝ) / 3 ^ (k + 1)) := by
-    convert h_sum using 1 <;> ring
+  -- The resulting upper bound is strictly smaller than the negative moment term.
+  have h_scaled := laplace_window_tail_moments_lt hR ht₉ hk_upper hk_log
   linarith only [h_integral, h_moment_sum, h_scaled]
 
 /-- If near `4` both transforms `∫₀^∞ Eᵢ(v) e^{(1-s)v} dv` are slopes of functions holomorphic on a disc of
@@ -304,16 +338,11 @@ lemma eventually_exists_window_laplace_sub_mul_le {E₁ E₂ : ℝ → ℝ} {F�
       (fun s hs ↦ (hF s (h_disc hs)).continuousAt.continuousWithinAt)
   obtain ⟨M₁, hM₁⟩ := h_bound hF₁
   obtain ⟨M₂, hM₂⟩ := h_bound hF₂
-  have h_growth (i : Fin 2) : ∀ v ≥ 0, |(![E₁, E₂] i) v| ≤ C * rexp v := by
-    fin_cases i
-    · exact h_growth₁
-    · exact h_growth₂
   refine exists_window_of_laplace_moments (R := 3 + η') (B := 2 * max M₁ M₂ / η')
-    (by linarith) (by linarith) h_growth fun i k ↦ ?_
-  fin_cases i
+    (by linarith) (by linarith) h_growth₁ h_growth₂ ?_ ?_
   · exact laplace_moment_le hE₁ h_growth₁ hη'_pos
-      (fun s hs ↦ ⟨hF₁ s (h_disc hs), (hM₁ s hs).trans (le_max_left _ _)⟩) h_transform₁ k
+      (fun s hs ↦ ⟨hF₁ s (h_disc hs), (hM₁ s hs).trans (le_max_left _ _)⟩) h_transform₁
   · exact laplace_moment_le hE₂ h_growth₂ hη'_pos
-      (fun s hs ↦ ⟨hF₂ s (h_disc hs), (hM₂ s hs).trans (le_max_right _ _)⟩) h_transform₂ k
+      (fun s hs ↦ ⟨hF₂ s (h_disc hs), (hM₂ s hs).trans (le_max_right _ _)⟩) h_transform₂
 
 end ClassField

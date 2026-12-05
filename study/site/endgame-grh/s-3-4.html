@@ -7,10 +7,10 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-main-to-rh.html">3 主不等式から、リーマン予想へ</a></div>
 <h2 id="s-3-4"><span class="secno" data-lv="1">3.4</span> 入力：極の型、ランダウの補題、<span class="math inline">\(d\)</span> の選び方</h2>
 <p>ここから後は、剰余の上からの評価から、<span class="math inline">\(L\)</span> 関数の零点が無いことを出す。片側の判定法（定理 <a class="ref" href="s-3-5.html#thm:criterion">3.26</a>）の材料を三つ、主張だけ述べる：剰余のラプラス変換は <span class="math inline">\(L\)</span> 関数の零点に極を持つこと（補題 <a class="ref" href="#lem:polar">3.22</a>）、ランダウの補題（補題 <a class="ref" href="#lem:landau">3.24</a>）、素数 <span class="math inline">\(d\)</span> の選び方（補題 <a class="ref" href="#lem:choose-d">3.25</a>）。留数の符号の読み（解釈 <a class="ref" href="#rem:residue-sign">3.23</a>）は、判定法の筋の要なので、ここに置く。</p>
-<h3 id="zztok445zz-極の型と剰余の留数"><span class="secno" data-lv="2">3.4.1</span> 極の型と、剰余の留数</h3>
+<h3 id="zztok446zz-極の型と剰余の留数"><span class="secno" data-lv="2">3.4.1</span> 極の型と、剰余の留数</h3>
 <div class="env def" data-num="3.20" id="def:polar"><p class="env-head"><span class="env-name">定義 3.20</span><span class="env-title">（極の型）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L78"><code>IsPolar</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/Analytic/EntireLFunction.lean:82</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L78"><code>IsPolar</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/Analytic/EntireLFunction.lean:78</span></p>
 <p>関数 <span class="math inline">\(E : \mathbb{R} \to \mathbb{R}\)</span> と <span class="math inline">\(r : \mathbb{C} \to \mathbb{C}\)</span> について、次の二つが成り立つとき <span class="math inline">\(E\)</span> は<strong>留数 <span class="math inline">\(r\)</span> の極の型</strong>（<span class="lean"><code>IsPolar E r</code></span>）であるという。</p>
 <ul>
 <li><p>（可測）<span class="math inline">\(E\)</span> は可測。</p></li>
@@ -34,7 +34,7 @@
 </div>
 <div class="env thm" data-num="3.22" id="lem:polar"><p class="env-head"><span class="env-name">補題 3.22</span><span class="env-title">（剰余は、極の型である）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L477"><code>isPolar_primeRemainder</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:486</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L507"><code>isPolar_primeRemainder</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:507</span></p>
 <p><span class="math inline">\(d \ne 2\)</span> を素数、<span class="math inline">\(q\)</span> を <span class="math inline">\(d\)</span> と素な正の整数とする。<span class="math inline">\(E_\psi\)</span>、<span class="math inline">\(E_{\psi\chi_K}\)</span> は定義 <a class="ref" href="s-1-3.html#def:entireL">1.5</a> の整関数とする。関数 <span class="math inline">\(v \mapsto R_{d,q}(e^v)\)</span> は、留数 <span class="math display">\[r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\bigl( \operatorname{ord}_s E_\psi - \operatorname{ord}_s E_{\psi\chi_K} \bigr) \qquad (s\in\mathbb{C})\]</span> の極の型（定義 <a class="ref" href="#def:polar">3.20</a>）である。和は法 <span class="math inline">\(q\)</span> のディリクレ指標 <span class="math inline">\(\psi\)</span> の全体にわたる。</p>
 </div>
 <p><span class="math inline">\(s = 0, 1\)</span> では、<span class="math inline">\(r(s)\)</span> の分母が <span class="math inline">\(0\)</span> になる。Lean の割り算の約束で、そこでの値は <span class="math inline">\(0\)</span> である。</p>
@@ -47,7 +47,7 @@
 <li><p>(i) 実数 <span class="math inline">\(x&gt;\beta\)</span> で <span class="math inline">\(\operatorname{Re}r(x)\ge0\)</span>（実軸の上で、留数が負にならない）。</p></li>
 <li><p>(ii) 実数 <span class="math inline">\(B\)</span> と、十分大きい実数 <span class="math inline">\(v\)</span> で <span class="math inline">\(E(v)\le B\,e^{(\beta-1)v}\)</span>（片側の評価。判定法では <span class="math inline">\(B=1\)</span>）。</p></li>
 </ul>
-<p>証明は、(ii) から、実数 <span class="math inline">\(C&#39;\)</span> で <span class="math inline">\(C&#39;e^{\beta v}-E(v)e^{v}\ge0\)</span>（<span class="math inline">\(v&gt;0\)</span>）となるものを取り、これを密度とする非負の測度を作る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L86"><code>exists_mul_exp_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L108"><code>exists_measure_laplace_eq</code></a>。付録 D）。<strong>正値性は、片側の評価そのものから来る。</strong>重み <span class="math inline">\(\lambda_{d,q}\)</span> の符号は、仮定にも証明にも出ない（付録 C の注意 <a class="ref" href="s-C-2.html#rem:residue-sign-lean">C.9</a>）。</p>
+<p>証明は、(ii) から、実数 <span class="math inline">\(C&#39;\)</span> で <span class="math inline">\(C&#39;e^{\beta v}-E(v)e^{v}\ge0\)</span>（<span class="math inline">\(v&gt;0\)</span>）となるものを取り、これを密度とする非負の測度を作る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L86"><code>exists_measure_laplace_eq</code></a>。付録 D）。<strong>正値性は、片側の評価そのものから来る。</strong>重み <span class="math inline">\(\lambda_{d,q}\)</span> の符号は、仮定にも証明にも出ない（付録 C の注意 <a class="ref" href="s-C-2.html#rem:residue-sign-lean">C.9</a>）。</p>
 <p><strong>(3) 見える零点と、見えない零点。</strong>(i) が言うのは、実軸の上で留数が負にならないことである。</p>
 <ul>
 <li><p>正の留数（ひねっていない <span class="math inline">\(L(s,\psi)\)</span> の零点）は、(i) を壊さない。ランダウの補題の結論 <span class="math inline">\(r(s_0)=0\)</span>（<span class="math inline">\(\operatorname{Re}s_0&gt;\beta\)</span>）で除かれる。<strong>片側の評価が見つける零点</strong>である。</p></li>
@@ -61,7 +61,7 @@
 <h3 id="zztok477zz-ランダウの補題"><span class="secno" data-lv="2">3.4.2</span> ランダウの補題</h3>
 <div class="env thm" data-num="3.24" id="lem:landau"><p class="env-head"><span class="env-name">補題 3.24</span><span class="env-title">（Landau）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L219"><code>IsPolar.landau</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L224"><span class="src">Lib/Analytic/Landau.lean:224</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L214"><code>IsPolar.landau</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L219"><span class="src">Lib/Analytic/Landau.lean:219</span></a></p>
 <p>次を仮定する（<span class="math inline">\(E\)</span> は極の型の一般の関数で、剰余に限らない）。</p>
 <ul>
 <li><p><span class="math inline">\(E:\mathbb{R}\to\mathbb{R}\)</span> は、留数 <span class="math inline">\(r:\mathbb{C}\to\mathbb{C}\)</span> の極の型（定義 <a class="ref" href="#def:polar">3.20</a>）。</p></li>
@@ -75,7 +75,7 @@
 <h3 id="zztok484zz-素数-d-の選び方"><span class="secno" data-lv="2">3.4.3</span> 素数 <span class="math inline">\(d\)</span> の選び方</h3>
 <div class="env thm" data-num="3.25" id="lem:choose-d"><p class="env-head"><span class="env-name">補題 3.25</span><span class="env-title">（素数 <span class="math inline">\(d\)</span> の選び方）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L845"><code>exists_entireL_quadTwist_ne_zero</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L851"><span class="src">Lib/Analytic/QuadraticTwist.lean:851</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L849"><code>exists_entireL_quadTwist_ne_zero</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L855"><span class="src">Lib/Analytic/QuadraticTwist.lean:855</span></a></p>
 <p>次を仮定する（<span class="math inline">\(N\)</span>、<span class="math inline">\(\beta\)</span>、<span class="math inline">\(H\)</span>、<span class="math inline">\(a\)</span> は、この補題で任意に取るもの）。</p>
 <ul>
 <li><p><span class="math inline">\(N\)</span> は正の偶数（<span class="math inline">\(2\mid N\)</span>）。</p></li>

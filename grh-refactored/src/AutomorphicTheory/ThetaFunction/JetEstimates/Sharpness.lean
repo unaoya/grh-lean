@@ -8,8 +8,7 @@ public import New.JetEstimates.Sharpness.AdmissibleData
 `ThetaFunction.sharpnessVacuumScale_spec_of_tightFrame` attains the local bound for a tight frame and specified
 couplings.
 
-`New.Data.sharpnessVacuumScale_spec_of_degreeConditions` bounds the valuation of an attained
+`ThetaFunction.sharpnessVacuumScale_spec_of_levelFrame` bounds the valuation of an attained
 coefficient using local degree estimates and gives a multiplicative bound for the conjugates of
-`ThetaFunction.sharpnessVacuumScale`. The uniform degree window gives
-`New.Data.sharpnessVacuumScale_spec`.
+`ThetaFunction.sharpnessVacuumScale`.
 -/

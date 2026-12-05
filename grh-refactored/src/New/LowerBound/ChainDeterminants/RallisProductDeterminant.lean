@@ -277,6 +277,103 @@ theorem exists_inner_chain_eq_of_rallis
       ac_rfl
 
 open Module LinearMap Multiplicative MatrixAlgebra Subgroup _root_.Exchange in
+/-- The normalized reciprocal times the squared chain determinant is independent
+of the twist when the chain and its stages have compatible Rallis Gram pairings.
+The chain Gram factor has the given modulus exponent and quotient ratios. -/
+lemma normalizedChainVolumeReciprocal_mul_normDet_sq_eq_of_gram_pairings
+    {E V : Type} [Field E] [CMType E] [WeilData E]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    {level m t k pointUpper : ℕ} {e : ℤ} {weightUpper : ℝ}
+    {X : ↥(Icc 1 m) → Type}
+    {Y : MFoldTwist E level m → ↥(Icc 1 m) → Type}
+    {Z : MFoldTwist E level m → Type}
+    [∀ j, NormedAddCommGroup (X j)] [∀ j, InnerProductSpace ℂ (X j)] [∀ j, Module.Finite ℂ (X j)]
+    [∀ v j, NormedAddCommGroup (Y v j)] [∀ v j, InnerProductSpace ℂ (Y v j)] [∀ v j, Module.Finite ℂ (Y v j)]
+    [∀ v, NormedAddCommGroup (Z v)] [∀ v, InnerProductSpace ℂ (Z v)] [∀ v, Module.Finite ℂ (Z v)]
+    (M : Set (FinPlace E)) (χ : ℕ → AutChar E)
+    (Θ : ∀ v, V →ₗ[ℂ] Z v) (lift : ∀ v j, X j →ₗ[ℂ] Y v j)
+    (T : ∀ v j, End ℂ (Y v j))
+    (pairs : ↥(Icc 1 m) → Option ℤˣ → CriticalPair E M pointUpper weightUpper)
+    (G : ↥(Icc 1 m) → ↥(heckeMainIndices m k) → ClassField.Twist E level → ℂ)
+    (A : ∀ j, End ℂ (X j))
+    (R : MFoldTwist E level m → ∀ i : Fin m, End ℂ (X ⟨i + 1, mem_Icc.2 ⟨Nat.succ_le_succ (Nat.zero_le _), i.isLt⟩⟩))
+    (S : MFoldTwist E level m → ℕ → End ℂ V)
+    {a : Fin m → ℂ}
+    (h_dim : 0 < finrank ℂ V) (h_dimStage : ∀ j, finrank ℂ (X j) = finrank ℂ V)
+    {c q : MFoldTwist E level m → ℂ}
+    (h_gram : ∀ w x y, inner ℂ (Θ w x) (Θ w y) = c w * (q w) ^ m * inner ℂ x (rallisProduct m (S w) y))
+    (h_modulus : ClassField.HasAbsUpToNormPower (fun w : MFoldTwist E level m ↦ w.normQ) c
+      (∏ i ∈ Ioc 0 m, ∏ j ∈ Ioc i m, quotientRatio χ M t i j) e)
+    (h_inj : ∀ w, Function.Injective (Θ w))
+    (h_rallisStage : ∀ w (i : Fin m),
+      let j : ↥(Icc 1 m) := ⟨i + 1, mem_Icc.2 ⟨Nat.succ_le_succ (Nat.zero_le _), i.isLt⟩⟩
+      ∀ x y, inner ℂ (lift w j x) (lift w j y) = a i * q w * inner ℂ x (R w i y))
+    (h_det : ∀ w (i : Fin m), (R w i).det = (S w i).det)
+    (ha : ∀ i, a i ≠ 0)
+    (quotients : Set.Icc 1 m → CriticalPair E M t weightUpper)
+    (h_quotientChar : ∀ n i, (quotients n).character = χ (i + n.val) / χ i)
+    (h_quotientZ : ∀ n, (quotients n).z = t)
+    (h_quotientRam : ∀ n, (quotients n).IsRamified)
+    (h_points : ∀ j i, (pairs j i).z = i.elim (mainPairPoint m k) (signPoint m))
+    (h_finite : M.Finite) (h_disjoint : ∀ v : MFoldTwist E level m, Disjoint M (v.Q : Set (FinPlace E)))
+    (hG : ∀ j i (v : MFoldTwist E level m),
+      G j i (v.powTwist ⟨j.1, mem_Icc.1 j.2⟩) * ((pairs j none).lowerPoint i).ratio (v.powTwist ⟨j.1, mem_Icc.1 j.2⟩).toTameChar = G j i 1)
+    (h_lift_inj : ∀ v j, Function.Injective (lift v j))
+    (h_base : ∀ j, (∏ i : Option ℤˣ, (lValueProd M (pairs j i).character⁻¹ (pairs j i).z : ℝ) : ℂ) ≠ 0)
+    (h_pairing : ∀ (v : MFoldTwist E level m) j,
+      let base : ℂ := ∏ i : Option ℤˣ, (lValueProd M (pairs j i).character⁻¹ (pairs j i).z : ℝ)
+      let twisted : ℂ := ∏ i : Option ℤˣ, (lValueProd (M ∪ v.Q)
+        ((pairs j i).character * (v.powTwist ⟨j.1, mem_Icc.1 j.2⟩).toAutChar ^ (i.getD 1 : ℤ))⁻¹ (pairs j i).z : ℝ)
+      ∀ x y, inner ℂ (lift v j x) (T v j (lift v j y)) = twisted / base * inner ℂ x (A j y))
+    (v v₀ : MFoldTwist E level m) :
+    let H (w : MFoldTwist E level m) (j : ↥(Icc 1 m)) :=
+      LiftHeckeFactors.ofSignedCriticalPairs (pairs j) (fun i ↦ G j i (w.powTwist ⟨j.1, mem_Icc.1 j.2⟩))
+        (lowerExchangeRatioIndices m)
+    normalizedChainVolumeReciprocal V v.toAutChar M v.Q χ t e (lift v) (T v) (H v) *
+        ((Θ v).normDet : ℂ) ^ 2 =
+      normalizedChainVolumeReciprocal V v₀.toAutChar M v₀.Q χ t e (lift v₀) (T v₀) (H v₀) *
+        ((Θ v₀).normDet : ℂ) ^ 2 := by
+  intro H
+  let K (j : ↥(Icc 1 m)) : ℂ :=
+    (A j).det * (∏ i ∈ (heckeMainIndices m k).attach, G j i 1) ^ (2 * finrank ℂ (X j))
+  let stage (i : Fin m) : ↥(Icc 1 m) := ⟨i + 1, mem_Icc.2 ⟨Nat.succ_le_succ (Nat.zero_le _), i.isLt⟩⟩
+  let stageEquiv : Fin m ≃ ↥(Icc 1 m) := Equiv.ofBijective stage ⟨fun i j hij ↦
+    Fin.ext (Nat.add_right_cancel (congrArg Subtype.val hij)), fun j ↦ by
+      have hj := mem_Icc.1 j.prop
+      exact ⟨⟨j.val - 1, by omega⟩, Subtype.ext (by dsimp [stage]; omega)⟩⟩
+  obtain ⟨h_ratioOne, h_ratioNonneg⟩ := quotientRatio_prod_one_and_nonneg (levelModulus := level)
+    χ quotients h_finite h_quotientChar h_quotientZ h_quotientRam
+  obtain ⟨_, h_factorization⟩ := normDet_sq_eq_baseFactor_mul_prod_of_rallis
+    Θ (fun w i ↦ lift w (stage i)) S R 1 h_dim (fun i ↦ h_dimStage (stage i))
+    h_gram h_rallisStage h_det ha h_modulus
+    (by simp [ClassField.toAutChar_one_and_toTwist_one_and_Q_one
+      (E := E) (levelModulus := level) (m := m)])
+    (by simpa only [Finset.prod_apply] using h_ratioOne)
+    (fun w ↦ by simpa only [Finset.prod_apply] using h_ratioNonneg w)
+    (h_inj 1) (fun i ↦ h_lift_inj 1 (stage i))
+  let C := chainDeterminantFactor Finset.univ (Θ 1) (fun i ↦ lift 1 (stage i))
+  let qNorm (w : MFoldTwist E level m) : ℂ := chainNormQRatioFactor m t e w.toAutChar M w.Q χ
+  let reciprocal (w : MFoldTwist E level m) (j : ↥(Icc 1 m)) :=
+    normalizedLiftVolumeReciprocal (lift w j) (T w j) (w.toAutChar ^ j.1) M w.Q (H w j)
+  let stageDet (w : MFoldTwist E level m) (j : ↥(Icc 1 m)) : ℂ := ((lift w j).normDet : ℂ) ^ 2
+  let Vdet (w : MFoldTwist E level m) : ℂ := ((Θ w).normDet : ℂ) ^ 2
+  have h_factors (w : MFoldTwist E level m) :
+      Vdet w = ((C : ℂ) * qNorm w) ^ finrank ℂ V * ∏ j ∈ (Icc 1 m).attach, stageDet w j := by
+    have h_reindex := Fintype.prod_equiv stageEquiv (fun i ↦ stageDet w (stage i)) (stageDet w)
+      (fun _ ↦ rfl)
+    rw [Finset.attach_eq_univ, ← h_reindex]
+    simpa only [Vdet, C, qNorm, stageDet, chainNormQRatioFactor, quotientRatio,
+      MFoldTwist.toAutChar, TameChar.pow_Q, TameChar.pow_toAutChar, TameChar.normQ,
+      Complex.ofReal_mul, Finset.prod_apply] using h_factorization w
+  have h_ne (w : MFoldTwist E level m) : Vdet w ≠ 0 :=
+    pow_ne_zero _ (Complex.ofReal_ne_zero.mpr (((Θ w).normDet_ne_zero_tfae.out 5 1).mp (h_inj w)))
+  refine Finset.inv_pow_mul_prod_mul_eq_of_factorization (Icc 1 m).attach
+    (C : ℂ) (finrank ℂ V) qNorm Vdet reciprocal stageDet K h_factors h_ne (fun w j _ ↦ ?_) v v₀
+  exact ThetaLift.normalizedLiftVolumeReciprocal_mul_normDet_sq (pairs j) (h_points j)
+    (w.powTwist ⟨j.1, mem_Icc.1 j.2⟩) h_finite (h_disjoint w) (G j) (fun i ↦ hG j i w)
+    (lift w j) (h_lift_inj w j) (T w j) (A j) (h_base j) (h_pairing w j)
+
+open Module LinearMap Multiplicative MatrixAlgebra Subgroup _root_.Exchange in
 /-- The product of the normalized chain reciprocal and the chain Gram determinant
 is independent of the twist. The inter-stage factor in the chain determinant and
 the factors at each lift cancel separately. Use the signed critical pairs
@@ -345,7 +442,6 @@ lemma normalizedChainVolumeReciprocal_mul_normDet_sq_eq
     (residueCard_eq_twistNorm : ∀ ϑ, Nat.card ((O ϑ).levelModulus 0).ResidueRing = ϑ.normQ)
     (gramFactor_div_matrixCard : ∀ ϑ, (O ϑ).gramFactor / matrixCard ϑ = chosenFactor * (O ϑ).twistFactor)
     (h_dim : 0 < finrank ℂ V) (h_dimStage : ∀ j, finrank ℂ (X j) = finrank ℂ V)
-    (h_inj : ∀ v, Function.Injective (Θ v))
     (h_rallisStage : ∀ w (i : Fin m),
       let j : ↥(Icc 1 m) := ⟨i + 1, mem_Icc.2 ⟨Nat.succ_le_succ (Nat.zero_le _), i.isLt⟩⟩
       ∀ x y, inner ℂ (lift w j x) (lift w j y) = a i * (O w).twistFactor * inner ℂ x (R w i y))
@@ -376,50 +472,224 @@ lemma normalizedChainVolumeReciprocal_mul_normDet_sq_eq
       normalizedChainVolumeReciprocal V v₀.toAutChar M v₀.Q χ t e (lift v₀) (T v₀) (H v₀) *
         ((Θ v₀).normDet : ℂ) ^ 2 := by
   intro H e
+  by_cases h_weyl : weylCard = 0
+  · have h_zero (w : MFoldTwist E level m) : Θ w = 0 := by
+      ext x
+      have h := h_inner w x x
+      rw [h_weyl, Nat.cast_zero, mul_zero, zero_mul] at h
+      exact (inner_self_eq_zero (𝕜 := ℂ)).1 h
+    simp [h_zero, LinearMap.normDet_zero, h_dim.ne']
+  have h_inj (w : MFoldTwist E level m) : Function.Injective (Θ w) := by
+    have h_const :
+        (stdLevelIndex (blockParabolicLevel (O w).placeAt (blockNumber (R := Row) (T := Tail) m)) :
+          ℂ) * weylCard ≠ 0 := by
+      simp [relIndex_ne_zero_of_isLevel, -Fintype.card_pi, h_weyl]
+    exact h_triangle.injective_of_inner_eq_mul_weightedChain_of_isometry
+      (t := w) (i := 0) (n := m) (by simp) incl (Θ w) h_const (fun x ↦ h_inner w x x)
   obtain ⟨c, h_modulus, h_gram⟩ := exists_inner_chain_eq_of_rallis
     (E := E) (U := V) (V := W) (R := Row) (T := Tail) (level := level) (m := m) (blockRank := t)
     (F := F) (Z := Z) (w := order) (a := up) (d := down) (j := embed) (ratio := quotientRatio χ M t)
     h_triangle h_moduli incl Θ S firstFactor matrixCard (Coset := Coset) term h_first h_rallis
     O₀ O chosenIndexEquiv h_places h₀ h_incl h_orders weylCard chosenFactor
     h_inner residueCard_eq_twistNorm gramFactor_div_matrixCard
-  let K (j : ↥(Icc 1 m)) : ℂ :=
-    (A j).det * (∏ i ∈ (heckeMainIndices m k).attach, G j i 1) ^ (2 * finrank ℂ (X j))
-  let stage (i : Fin m) : ↥(Icc 1 m) := ⟨i + 1, mem_Icc.2 ⟨Nat.succ_le_succ (Nat.zero_le _), i.isLt⟩⟩
-  let stageEquiv : Fin m ≃ ↥(Icc 1 m) := Equiv.ofBijective stage ⟨fun i j hij ↦
-    Fin.ext (Nat.add_right_cancel (congrArg Subtype.val hij)), fun j ↦ by
-      have hj := mem_Icc.1 j.prop
-      exact ⟨⟨j.val - 1, by omega⟩, Subtype.ext (by dsimp [stage]; omega)⟩⟩
-  obtain ⟨h_ratioOne, h_ratioNonneg⟩ := quotientRatio_prod_one_and_nonneg (levelModulus := level)
-    χ quotients h_finite h_quotientChar h_quotientZ h_quotientRam
-  obtain ⟨_, h_factorization⟩ := normDet_sq_eq_baseFactor_mul_prod_of_rallis
-    Θ (fun w i ↦ lift w (stage i)) S R 1 h_dim (fun i ↦ h_dimStage (stage i))
-    h_gram h_rallisStage h_det ha h_modulus
-    (by simp [ClassField.toAutChar_one_and_toTwist_one_and_Q_one
-      (E := E) (levelModulus := level) (m := m)])
-    (by simpa only [Finset.prod_apply] using h_ratioOne)
-    (fun w ↦ by simpa only [Finset.prod_apply] using h_ratioNonneg w)
-    (h_inj 1) (fun i ↦ h_lift_inj 1 (stage i))
-  let C := chainDeterminantFactor Finset.univ (Θ 1) (fun i ↦ lift 1 (stage i))
-  let qNorm (w : MFoldTwist E level m) : ℂ := chainNormQRatioFactor m t e w.toAutChar M w.Q χ
-  let reciprocal (w : MFoldTwist E level m) (j : ↥(Icc 1 m)) :=
-    normalizedLiftVolumeReciprocal (lift w j) (T w j) (w.toAutChar ^ j.1) M w.Q (H w j)
-  let stageDet (w : MFoldTwist E level m) (j : ↥(Icc 1 m)) : ℂ := ((lift w j).normDet : ℂ) ^ 2
-  let Vdet (w : MFoldTwist E level m) : ℂ := ((Θ w).normDet : ℂ) ^ 2
-  have h_factors (w : MFoldTwist E level m) :
-      Vdet w = ((C : ℂ) * qNorm w) ^ finrank ℂ V * ∏ j ∈ (Icc 1 m).attach, stageDet w j := by
-    have h_reindex := Fintype.prod_equiv stageEquiv (fun i ↦ stageDet w (stage i)) (stageDet w)
-      (fun _ ↦ rfl)
-    rw [Finset.attach_eq_univ, ← h_reindex]
-    simpa only [Vdet, C, qNorm, stageDet, chainNormQRatioFactor, quotientRatio,
-      MFoldTwist.toAutChar, TameChar.pow_Q, TameChar.pow_toAutChar, TameChar.normQ,
-      Complex.ofReal_mul, Finset.prod_apply] using h_factorization w
-  have h_ne (w : MFoldTwist E level m) : Vdet w ≠ 0 :=
-    pow_ne_zero _ (Complex.ofReal_ne_zero.mpr (((Θ w).normDet_ne_zero_tfae.out 5 1).mp (h_inj w)))
-  refine Finset.inv_pow_mul_prod_mul_eq_of_factorization (Icc 1 m).attach
-    (C : ℂ) (finrank ℂ V) qNorm Vdet reciprocal stageDet K h_factors h_ne (fun w j _ ↦ ?_) v v₀
-  exact ThetaLift.normalizedLiftVolumeReciprocal_mul_normDet_sq (pairs j) (h_points j)
-    (w.powTwist ⟨j.1, mem_Icc.1 j.2⟩) h_finite (h_disjoint w) (G j) (fun i ↦ hG j i w)
-    (lift w j) (h_lift_inj w j) (T w j) (A j) (h_base j) (h_pairing w j)
+  exact normalizedChainVolumeReciprocal_mul_normDet_sq_eq_of_gram_pairings
+    M χ Θ lift T pairs G A R S h_dim h_dimStage h_gram h_modulus h_inj h_rallisStage h_det ha
+    quotients h_quotientChar h_quotientZ h_quotientRam h_points h_finite h_disjoint hG h_lift_inj
+    h_base h_pairing v v₀
+
+open Multiplicative MatrixAlgebra Subgroup in
+/-- The first-arrow pairing and the Rallis pairing are sums of the same coset
+terms, with the first-arrow scalar and cardinality in the first sum. -/
+structure HasRallisFirstArrowSums {E U W : Type} [Field E] [CMType E]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U]
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W]
+    {level m : ℕ} {F : ℕ → Type}
+    [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℂ (F i)]
+    {Coset : MFoldTwist E level m → Type}
+    (sourceOrder : MFoldTwist E level m → ℕ)
+    (firstLift : MFoldTwist E level m → ∀ i, W →ₗ[ℂ] F i)
+    (incl : U →ₗᵢ[ℂ] W) (S : MFoldTwist E level m → ℕ → End ℂ U)
+    (firstFactor : ℕ → ℂ) (matrixCard : MFoldTwist E level m → ℂ)
+    (term : ∀ v : MFoldTwist E level m, ℕ → W → U → Coset v → ℂ) : Prop where
+  firstArrow_hasSum : ∀ i < m, ∀ v x y,
+    HasSum (fun q ↦ firstFactor i * (term v i x y q / matrixCard v))
+      (sourceOrder v * inner ℂ (firstLift v i x) (firstLift v i (incl y)))
+  rallis_hasSum : ∀ i < m, ∀ v x y,
+    HasSum (term v i x y) (inner ℂ x (incl (S v i y)))
+
+open MatrixAlgebra Subgroup _root_.Exchange in
+/-- The first-block levels have the same chosen places. The group and residue
+ring orders and the Gram factor give the scalar at the terminal level. -/
+structure HasRallisTerminalLevel {E Row Tail : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype Row] [DecidableEq Row] [Fintype Tail] [DecidableEq Tail]
+    {level m : ℕ} (O₀ : DescentPair E Row (Row ⊕ Tail))
+    (O : MFoldTwist E level m → DescentPair E Row (Row ⊕ Tail))
+    (indexEquiv : ∀ v, O₀.ChosenIndex ≃ (O v).ChosenIndex)
+    (order : MFoldTwist E level m → ℕ → ℕ)
+    (matrixCard : MFoldTwist E level m → ℂ) (chosenFactor : ℂ) : Prop where
+  chosenPlace_eq : ∀ v i, O₀.chosenPlace i = (O v).chosenPlace (indexEquiv v i)
+  initial_incl : O₀.incl = Function.Embedding.inl
+  twisted_incl : ∀ v, (O v).incl = Function.Embedding.inl
+  groupOrders : ∀ v,
+    order v 0 = Fintype.card (GL Row ((O v).levelModulus 1).ResidueRing) ∧
+    order v 1 = Fintype.card (GL (Row ⊕ Tail) ((O v).levelModulus 1).ResidueRing) ∧
+    order v m = Fintype.card (GL (BlockIndex Row Tail m) ((O v).levelModulus 1).ResidueRing)
+  residueCard_eq : ∀ v, Nat.card ((O v).levelModulus 0).ResidueRing = v.normQ
+  gramFactor_div_eq : ∀ v, (O v).gramFactor / matrixCard v = chosenFactor * (O v).twistFactor
+
+open Multiplicative MatrixAlgebra Subgroup LevelPlaces.LevelForm ProductFormula _root_.Exchange in
+/-- The normalized reciprocal times the squared volume determinant is constant
+over twists. The reciprocal at the trivial twist is nonzero and has an
+archimedean bound. At each chosen good twist it has a bound at its finite prime.
+The first-arrow sums and terminal level give the chain Gram identity. -/
+theorem exists_normalizedChainVolumeReciprocal_of_rallis
+    {E V W Row Tail : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype Row] [DecidableEq Row] [Fintype Tail] [DecidableEq Tail]
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    {level m t k : ℕ} {weightUpper : ℝ}
+    {X : ↥(Icc 1 m) → Type}
+    {Z : MFoldTwist E level m → Type}
+    [∀ j, NormedAddCommGroup (X j)] [∀ j, InnerProductSpace ℂ (X j)] [∀ j, Module.Finite ℂ (X j)]
+    [∀ v, NormedAddCommGroup (Z v)] [∀ v, InnerProductSpace ℂ (Z v)] [∀ v, Module.Finite ℂ (Z v)]
+    (M : Set (FinPlace E)) (χ : ℕ → AutChar E)
+    (Θ : ∀ v, V →ₗ[ℂ] Z v)
+    (stageSpace : MFoldTwist E level m → ↥(Icc 1 m) → DescentPair E Row (Row ⊕ Tail))
+    (lift : ∀ v j, X j →ₗ[ℂ] (stageSpace v j).FormV)
+    (T : ∀ v j, End ℂ (stageSpace v j).FormV)
+    (pairs : ↥(Icc 1 m) → Option ℤˣ → CriticalPair E M t weightUpper)
+    (G : ↥(Icc 1 m) → ↥(heckeMainIndices m k) → ClassField.Twist E level → ℂ)
+    (A : ∀ j, End ℂ (X j))
+    (R : MFoldTwist E level m → ∀ i : Fin m, End ℂ (X ⟨i + 1, mem_Icc.2 ⟨Nat.succ_le_succ (Nat.zero_le _), i.isLt⟩⟩))
+    (S : MFoldTwist E level m → ℕ → End ℂ V)
+    {a : Fin m → ℂ}
+    {F : ℕ → ℕ → Type}
+    [∀ i n, NormedAddCommGroup (F i n)] [∀ i n, InnerProductSpace ℂ (F i n)]
+    {order : MFoldTwist E level m → ℕ → ℕ} [∀ ϑ i, NeZero (order ϑ i)]
+    {up : (ϑ : MFoldTwist E level m) → ∀ i n, F i n →ₗ[ℂ] F i (n + 1)}
+    {down : (ϑ : MFoldTwist E level m) → ∀ i n, F i (n + 1) →ₗ[ℂ] F (i + 1) n}
+    {embed : ∀ i, W →ₗᵢ[ℂ] F i 0}
+    (h_triangle : MatrixAlgebra.Exchange.IsTriangle m order up down embed)
+    (h_moduli : MatrixAlgebra.Exchange.HasSquareModuli m order
+      (fun c (b : Multiplicative ℤ × (MFoldTwist E level m → ℝ)) ↦
+        ClassField.HasAbsUpToNormPower (fun ϑ : MFoldTwist E level m ↦ ϑ.normQ) c b.2 b.1.toAdd)
+      (fun i k ↦ (Multiplicative.ofAdd ((t : ℤ) ^ 2), quotientRatio χ M t i k))
+      (Multiplicative.ofAdd ((t : ℤ) ^ 2), 1) up down)
+    (incl : V →ₗᵢ[ℂ] W) (firstFactor : ℕ → ℂ)
+    (matrixCard : MFoldTwist E level m → ℂ)
+    {Coset : MFoldTwist E level m → Type}
+    (term : ∀ ϑ : MFoldTwist E level m, ℕ → W → V → Coset ϑ → ℂ)
+    (h_sums : HasRallisFirstArrowSums (fun v ↦ order v 0)
+      (fun v i ↦ (up v i 0).comp (embed i).toLinearMap) incl S firstFactor matrixCard term)
+    (O₀ : DescentPair E Row (Row ⊕ Tail)) [IsEmpty O₀.TwistIndex]
+    (O : MFoldTwist E level m → DescentPair E Row (Row ⊕ Tail))
+    (chosenIndexEquiv : ∀ ϑ, O₀.ChosenIndex ≃ (O ϑ).ChosenIndex)
+    (weylCard : ℕ) (chosenFactor : ℂ)
+    (h_level : HasRallisTerminalLevel O₀ O chosenIndexEquiv order matrixCard chosenFactor)
+    (h_inner : ∀ (ϑ : MFoldTwist E level m) (x y : V),
+      inner ℂ (Θ ϑ x) (Θ ϑ y) =
+        (stdLevelIndex (blockParabolicLevel (O ϑ).placeAt (blockNumber (R := Row) (T := Tail) m)) : ℂ) *
+        weylCard * inner ℂ (MatrixAlgebra.Exchange.weightedChain order up ϑ 0 m (embed 0 (incl x)))
+          (MatrixAlgebra.Exchange.weightedChain order up ϑ 0 m (embed 0 (incl y))))
+    (h_dim : 0 < finrank ℂ V) (h_dimStage : ∀ j, finrank ℂ (X j) = finrank ℂ V)
+    (h_rallisStage : ∀ w (i : Fin m),
+      let j : ↥(Icc 1 m) := ⟨i + 1, mem_Icc.2 ⟨Nat.succ_le_succ (Nat.zero_le _), i.isLt⟩⟩
+      ∀ x y, inner ℂ (lift w j x) (lift w j y) = a i * (O w).twistFactor * inner ℂ x (R w i y))
+    (h_det : ∀ w (i : Fin m), (R w i).det = (S w i).det)
+    (ha : ∀ i, a i ≠ 0)
+    (quotients : Set.Icc 1 m → CriticalPair E M t weightUpper)
+    (h_quotientChar : ∀ n i, (quotients n).character = χ (i + n.val) / χ i)
+    (h_quotientZ : ∀ n, (quotients n).z = t)
+    (h_quotientRam : ∀ n, (quotients n).IsRamified)
+    (h_points : ∀ j i, (pairs j i).z = i.elim (mainPairPoint m k) (signPoint m))
+    (h_finite : M.Finite) (h_disjoint : ∀ v : MFoldTwist E level m, Disjoint M (v.Q : Set (FinPlace E)))
+    (hG : ∀ j i (v : MFoldTwist E level m),
+      G j i (v.powTwist ⟨j.1, mem_Icc.1 j.2⟩) * ((pairs j none).lowerPoint i).ratio (v.powTwist ⟨j.1, mem_Icc.1 j.2⟩).toTameChar = G j i 1)
+    (h_lift_inj : ∀ v j, Function.Injective (lift v j))
+    (h_base : ∀ j, (∏ i : Option ℤˣ, (lValueProd M (pairs j i).character⁻¹ (pairs j i).z : ℝ) : ℂ) ≠ 0)
+    (h_pairing : ∀ (v : MFoldTwist E level m) j,
+      let base : ℂ := ∏ i : Option ℤˣ, (lValueProd M (pairs j i).character⁻¹ (pairs j i).z : ℝ)
+      let twisted : ℂ := ∏ i : Option ℤˣ, (lValueProd (M ∪ v.Q)
+        ((pairs j i).character * (v.powTwist ⟨j.1, mem_Icc.1 j.2⟩).toAutChar ^ (i.getD 1 : ℤ))⁻¹ (pairs j i).z : ℝ)
+      ∀ x y, inner ℂ (lift v j x) (T v j (lift v j y)) = twisted / base * inner ℂ x (A j y))
+    {e₀ : ∀ v j, MonoidAlgebra ℂ ((stageSpace v j).ChosenGL Row)}
+    (he : ∀ j, MatrixAlgebra.IsCentralProj (e₀ 1 j))
+    (h_span : ∀ j, (lift 1 j).range ≤ Submodule.span ℂ
+      {z | z ∈ ((stageSpace 1 j).groupAlgAction (e₀ 1 j)).range ∧
+        ∃ b : FinPlace E → ℕ → ℂ, (stageSpace 1 j).HasLiftHeckePolynomial z b})
+    (h_orth : ∀ v j (z : (lift v j).range),
+      (stageSpace v j).IsOrthogonalToFalseLifts (e₀ v j) (lift v j).rangeᗮ (T v j z))
+    (h_nonzero : ∀ j (x : X j), x ≠ 0 → inner ℂ (lift 1 j x) (T 1 j (lift 1 j x)) ≠ 0)
+    {comparisonLog mainLog : ℝ} {mainLogAt : ↥(Icc 1 m) → ↥(heckeMainIndices m k) → ℝ}
+    (h_norm : ∀ (σ : ℂ ≃+* ℂ) j (z : (lift 1 j).range),
+      (T 1 j z).normSqAt σ ≤ Real.exp comparisonLog ^ 2 * z.1.normSqAt σ)
+    (h_main_ne : ∀ j i, G j i 1 ≠ 0)
+    (h_main_norm : ∀ (σ : ℂ ≃+* ℂ) j i, ‖σ (G j i 1)‖ ≤ Real.exp (mainLogAt j i))
+    (h_main_sum : ∀ j, 2 * ∑ i, mainLogAt j i ≤ mainLog)
+    (hm : Even m) (hk : Even k)
+    (h_lower_ram : ∀ j, ∀ a ∈ lowerExchangeRatioIndices m, ((pairs j a.1).lowerPoint a.2).IsRamified)
+    (θ : PrimePadicIso → MFoldTwist E level m)
+    (h_coprime : ∀ ι, (ι.prime : ℕ).Coprime (θ ι).normQ)
+    {ratioLog projectionLog pairingLog primeSumLog : PrimePadicIso → ℝ}
+    (h_ratio : ∀ (ι : PrimePadicIso) (j : ↥(Icc 1 m)) (p : CriticalPair E M t weightUpper) (u : ℤˣ),
+      p.IsRamified → ‖ι.iso (p.ratio ((θ ι).powTwist ⟨j.1, mem_Icc.1 j.2⟩).toTameChar u)⁻¹‖ ≤
+        Real.exp (ratioLog ι))
+    (h_clears : ∀ ι j, ∃ Λ : End ℂ (lift (θ ι) j).range,
+      ThetaLift.Selmer.ClearsProjectionAt ι.iso (stageSpace (θ ι) j) (e₀ (θ ι) j)
+        (lift (θ ι) j).range (projectionLog ι) Λ)
+    (h_integral : ∀ ι j (z : (lift (θ ι) j).range),
+      (z : (stageSpace (θ ι) j).FormV) ∈ IntegralForm ι.place → T (θ ι) j z ∈ IntegralForm ι.place)
+    (h_main_padic : ∀ ι j i,
+      ‖ι.iso (G j i ((θ ι).powTwist ⟨j.1, mem_Icc.1 j.2⟩))‖ ≤
+        Real.exp (pairingLog ι + 2 * ratioLog ι + 2 * primeSumLog ι)) :
+    ∃ f : MFoldTwist E level m → ℂ,
+      (∀ v, f v * ((Θ v).normDet : ℂ) ^ 2 = f 1 * ((Θ 1).normDet : ℂ) ^ 2) ∧
+      f 1 ≠ 0 ∧
+      (∀ σ : ℂ ≃+* ℂ, ‖σ (f 1)‖ ≤
+        Real.exp (chainReciprocalArchLogBound m (finrank ℂ V) comparisonLog mainLog)) ∧
+      ∀ ι : PrimePadicIso, (ι.prime : ℕ).Coprime (θ ι).normQ ∧
+        ‖ι.iso (f (θ ι))‖ ≤
+          Real.exp (chainReciprocalLocalLogBound (finrank ℂ V) m t (ratioLog ι)
+            (liftReciprocalLocalLogBound (finrank ℂ V) (Fintype.card Row) k m (projectionLog ι)
+              (pairingLog ι) (ratioLog ι) (primeSumLog ι))) := by
+  let e := chainModulusExponent m t (lastLevelIndexExponent Row Tail m)
+  let H (w : MFoldTwist E level m) (j : ↥(Icc 1 m)) :=
+    LiftHeckeFactors.ofSignedCriticalPairs (pairs j) (fun i ↦ G j i (w.powTwist ⟨j.1, mem_Icc.1 j.2⟩))
+      (lowerExchangeRatioIndices m)
+  let f (w : MFoldTwist E level m) :=
+    normalizedChainVolumeReciprocal V w.toAutChar M w.Q χ t e (lift w) (T w) (H w)
+  have h_product (w : MFoldTwist E level m) :
+      f w * ((Θ w).normDet : ℂ) ^ 2 = f 1 * ((Θ 1).normDet : ℂ) ^ 2 :=
+    normalizedChainVolumeReciprocal_mul_normDet_sq_eq (Y := fun v j ↦ (stageSpace v j).FormV)
+      M χ Θ lift T pairs G A R S
+      h_triangle h_moduli incl firstFactor matrixCard term h_sums.firstArrow_hasSum h_sums.rallis_hasSum
+      O₀ O chosenIndexEquiv h_level.chosenPlace_eq h_level.initial_incl h_level.twisted_incl h_level.groupOrders
+      weylCard chosenFactor h_inner h_level.residueCard_eq h_level.gramFactor_div_eq
+      h_dim h_dimStage h_rallisStage h_det ha quotients h_quotientChar h_quotientZ h_quotientRam
+      h_points h_finite h_disjoint hG h_lift_inj h_base h_pairing w 1
+  have h_factor : chainNormQRatioFactor m t e 1 M ∅ χ = 1 :=
+    chainNormQRatioFactor_one_of_criticalPairs e χ quotients h_finite h_quotientChar h_quotientZ
+  let H₁ (j : ↥(Icc 1 m)) :=
+    LiftHeckeFactors.ofSignedCriticalPairs (pairs j) (fun i ↦ G j i 1) (lowerExchangeRatioIndices m)
+  have h_one : f 1 = normalizedChainVolumeReciprocal V 1 M ∅ χ t e (lift 1) (T 1) H₁ := by
+    simp only [f, H, H₁, MFoldTwist.toAutChar, MFoldTwist.toTwist_one, Twist.toAutChar_one,
+      Twist.Q_one, MFoldTwist.one_powTwist]
+  obtain ⟨h_ne, h_arch⟩ := normalizedChainVolumeReciprocal_one_ne_zero_and_norm_map_le
+    (V := V) M χ (stageSpace 1) (lift 1) (T 1) H₁ h_factor he h_dimStage (h_lift_inj 1)
+    h_span (h_orth 1) h_nonzero h_norm h_main_ne h_main_norm h_main_sum
+    (fun j ↦ LiftHeckeFactors.lower_lValue_ne_zero_ofSignedCriticalPairs (pairs j) (fun i ↦ G j i 1)
+      (lowerExchangeRatioIndices m) h_finite)
+  refine ⟨f, h_product, h_one ▸ h_ne, h_one ▸ h_arch, fun ι ↦ ⟨h_coprime ι, ?_⟩⟩
+  let jOf (j : Set.Icc 1 m) : ↥(Icc 1 m) := ⟨j.1, mem_Icc.2 j.2⟩
+  exact norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection (V := V)
+    (X := fun j ↦ X (jOf j)) (e₀ := fun j ↦ e₀ (θ ι) (jOf j)) ι e (θ ι) χ quotients
+    (fun j ↦ stageSpace (θ ι) (jOf j)) (fun j ↦ lift (θ ι) (jOf j)) (fun j ↦ T (θ ι) (jOf j))
+    (fun j ↦ pairs (jOf j)) (fun j i ↦ G (jOf j) i ((θ ι).powTwist j))
+    hm hk (fun j ↦ h_dimStage (jOf j)) (h_coprime ι) h_quotientChar h_quotientZ
+    (fun j a _ ↦ h_quotientRam j) (fun j ↦ h_lower_ram (jOf j))
+    (fun j ↦ h_ratio ι (jOf j)) (fun j ↦ h_lift_inj (θ ι) (jOf j))
+    (fun j ↦ h_clears ι (jOf j)) (fun j ↦ h_integral ι (jOf j))
+    (fun j ↦ h_orth (θ ι) (jOf j)) (fun j ↦ h_main_padic ι (jOf j))
 
 end ThetaLift
 
@@ -519,10 +789,6 @@ lemma chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero
       (D.gridWeight (!false) (0 + i) (D.GridIndex false 0 1))
       (D.gridParam false i 0 0) (D.gridParam false i 0 1)
   let O := D.descentPair .one 1
-  let weylCard := Fintype.card (WeylIndex (D.Y D.m)
-    (branchingColumnCountsAt
-      (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
-      (keptColumnsAt D.k D.t D.halfGap)))
   let : IsEmpty O.TwistIndex := ⟨nofun⟩
   obtain ⟨d, h_triangle, h_moduli⟩ := D.exists_isTriangle false
   have h := ThetaLift.normalizedChainVolumeReciprocal_mul_normDet_sq_eq
@@ -537,7 +803,7 @@ lemma chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero
     (fun i hi ϑ x y ↦ (D.triangleFirstLiftRallis_spec false i hi ϑ y.val).2 x.val)
     (fun i _ ϑ x y ↦ D.hasSum_inner_rallisOperator (ϑ.pow (i + 1)) (i + 1) (D.spaceY 0) x y.val)
     O (fun ϑ ↦ D.descentPair ϑ 1) (fun _ ↦ Equiv.refl _) (fun _ _ ↦ rfl)
-    rfl (fun _ ↦ rfl) (fun _ ↦ ⟨rfl, rfl, rfl⟩) weylCard O.chosenFactor
+    rfl (fun _ ↦ rfl) (fun _ ↦ ⟨rfl, rfl, rfl⟩) D.targetWeylDimension O.chosenFactor
     (fun ϑ x y ↦ D.inner_lowerChainAtLevel ϑ x.val y.val)
     (fun ϑ ↦ calc
       Nat.card ((D.descentPair ϑ 1).levelModulus 0).ResidueRing =
@@ -550,7 +816,6 @@ lemma chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero
             (D.levelPlaces ϑ.toTameChar).apart 0)
     (fun ϑ ↦ (D.descentPair ϑ 1).gramFactor_div_card)
     h_target.pos (fun j ↦ (D.targetDim_eq_finrank_goodForm_spaceW (jOf j)).symm)
-    (fun w ↦ (D.lowerChainAtLevel_injective w).comp D.TargetForm.injective_subtype)
     (fun w i ↦ (h_stage w i).1) (fun w i ↦ (h_stage w i).2)
     (fun i ↦ (D.adjoint_singleLift_comp_eq (index i)).1) D.quotientPair
     (fun n i ↦ ThetaLift.quotientPair_character D.chiZero D.chiM D.gap i n.val)

@@ -90,6 +90,56 @@ theorem range_lift_le_span_hasLiftHeckePolynomial
       ⟨hy_range, ⟨c, hy_c, h_setting c hc, hc_range⟩, q, h_ref q hq, h_poly q y hy.2⟩
     exact subset_span hy_candidates
 
+open NumberField in
+/-- The lifts of the projected principal forms are spanned by lifts of
+simultaneous eigenforms with a single local label. The eigensystems of the
+spanning lifts occur in the reference space. -/
+theorem range_thetaLiftAtPrincipalLevel_le_span_hasLiftHeckePolynomial
+    {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
+    {r n : Type} [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
+    {W : Type} [AddCommGroup W] [Module ℂ W]
+    (O : DescentPair E r n) [chosenDecEq : DecidableEq O.ChosenIndex]
+    {l : InfinitePlace E → r → ℤ} (h_fit : O.FitsParams l) [Module.Finite ℂ (O.PrincipalFormW l)]
+    (lift : O.PrincipalFormW l →ₗ[ℂ] O.FormV)
+    (h_lift : lift = O.thetaLiftAtPrincipalLevel h_fit)
+    (refGood : Submodule ℂ W) (refEigenPart : (FinPlace E × ℕ → ℂ) → Submodule ℂ W)
+    (labels : Finset (∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]))
+    {e₀ : MonoidAlgebra ℂ (O.ChosenGL r)} (h_sum : ∑ c ∈ labels, tupleIdem r c = e₀)
+    {level : LiftLevel E} {ranks : LiftRankBounds} {places : LevelPlaces E}
+    {ω θ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (h_setting : ∀ c ∈ labels, level.IsLiftSetting ranks ω O c places θ) :
+    let ρ := levelRep (w := O.chosenPlace) (H := ⊥) (O.W.formRep (typeKernel l O.signs)) 1
+      (MonoidHom.id (O.ChosenGL r)) (by simp)
+    let eigenPart (q : FinPlace E × ℕ → ℂ) :=
+      ⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel O.chosenPlace l x).val O.W).eigenspace (q x)
+    (∀ q, (ρ.asAlgebraHom e₀).range ⊓ eigenPart q ≠ ⊥ → refGood ⊓ refEigenPart q ≠ ⊥) →
+    let restricted := lift.domRestrict (ρ.asAlgebraHom e₀).range
+    restricted.range ≤ span ℂ
+      {y ∈ restricted.range |
+        (∃ c, y ∈ (typeProjection O c).range ∧ level.IsLiftSetting ranks ω O c places θ ∧
+          (typeProjection O c).range ≤ (O.groupAlgAction e₀).range) ∧
+        ∃ q, refGood ⊓ refEigenPart q ≠ ⊥ ∧ O.HasLiftHeckePolynomial y (fun w i ↦ q (w, i))} := by
+  intro ρ eigenPart h_ref restricted
+  subst lift
+  refine range_lift_le_span_hasLiftHeckePolynomial O (O.thetaLiftAtPrincipalLevel h_fit) ρ
+    eigenPart refGood refEigenPart labels h_sum ?_
+    (iSup_iInf_eigenspace_heckeOperatorAtChosenLevel_eq_top O.chosenPlace l O.W) ?_
+    h_ref ?_ h_setting
+  · intro g y
+    exact O.thetaLift_formRep h_fit _ (reduceFamily_liftResidue (w := O.chosenPlace) g) y.val
+  · intro q y hy c _
+    let _ : IsConjApart O.chosenPlace := O.isConjApart_chosenPlace
+    exact levelRep_bot_apply_mem_iInf_eigenspace_heckeOperatorAtChosenLevel O.chosenPlace l O.W
+      hy (tupleIdem r c)
+  · intro q y hy
+    apply O.hasLiftHeckePolynomial_thetaLift h_fit
+    intro w hw h_off
+    have h_sub : Set.range O.chosenPlace ⊆ O.places := fun _ ⟨i, hi⟩ ↦ ⟨.inl i, hi⟩
+    have h_chosen : w ∉ (Set.range O.chosenPlace).conjClosure :=
+      fun h ↦ h_off (h.imp (fun hw ↦ h_sub hw) (fun hw ↦ h_sub hw))
+    exact hasHeckePolynomial_of_mem_iInf_eigenspace_heckeOperatorAtChosenLevel O.chosenPlace l O.W
+      hy ⟨hw, h_chosen⟩
+
 end GoodTwists.Selmer
 
 namespace ClassField.CriticalPair

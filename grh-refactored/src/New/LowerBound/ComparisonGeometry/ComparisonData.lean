@@ -978,23 +978,6 @@ variable (D) in
 /-- The number `t = D.t` is five times the rank `r` of `W_j`. -/
 lemma t_eq_five_mul_r : D.t = 5 * D.r := rfl
 
-/-- Twice the sum of the number of determinants in the positive columns at `τ` (`DetIndex j τ`), the
-rank of `V″` and `m` is at most `5 b`, with `b = D.b` the size parameter of the weights
-`D.liftWeight j`. -/
-lemma two_mul_card_detIndex_add_le :
-    (2 * (card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + card (FirstFactorIndex D.RowIndex D.m j) + D.m) : ℕ) ≤ 5 * D.b := by
-  have le_liftWeight :
-      card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + card (FirstFactorIndex D.RowIndex D.m j) + D.m ≤ D.liftWeight j τ := by
-    refine Exchange.card_detIndex_add_firstFactorIndex_add_le_liftWeightAt D.RowIndex
-      (weight := D.weight τ) D.k_pos j.property.1 j.2.2 D.k_even D.k_add_t_add_one_le_halfGap ?_
-    rw [D.card_rowIndex, D.t_eq_five_mul_r]
-    have := D.hundred_mul_m_le_k
-    have := D.k_le_r
-    have := D.k_pos
-    omega
-  grw [le_liftWeight]
-  grind [liftWeight_le_two_mul_b]
-
 /-- Let `D` be admissible data, `1 ≤ j ≤ m`, `τ` an infinite place and `W_j` the hermitian space
 with signs `D.signsW j`. The weight `conjHolomorphicWeight j τ` on the basis of `W_j`, the highest
 weight of the lowest `K`-type for the parameter `-D.paramW τ`, is the sum of two staircase weights.

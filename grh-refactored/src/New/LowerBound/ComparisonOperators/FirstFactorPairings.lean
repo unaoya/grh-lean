@@ -77,14 +77,6 @@ def firstFactor (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.Choi
     WeylIndex (FirstFactorIndex D.RowIndex D.m j) (untwistedDescentPair j).colsPlus → ℂ :=
   star (leftSideSeriesScale j • firstFactorSeries (bases := bases) j ϑ i h)
 
-/-- The theta series `Ξ_{ϑ,i} (g) = ⟨φ″_{ϑ,i}, θ″_{ϑ,Λ} (g, ·)⟩` on `U(W_j)`. It is the sum
-(`kernelClassSum`) over the classes `h` of level `J_Λ` of the theta kernel `θ″_{ϑ,Λ}` of
-`(W_j, V″)` at `(g, h)`, with datum given by the rows of `Λ` stacked over those of `ϖ • 1`
-(`stackOverGenScalar`) and polynomial given by `φ″_{ϑ,i} (h)`. -/
-def firstFactorPairing (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) (g : G D.E (D.signsW j)) : ℂ :=
-  kernelClassSum (D.descentPair ϑ j) (firstFactorChar (D.liftChar ϑ j) D.t D.k j) ((splittingV j ϑ).stackOverGenScalar i.1)
-    (splittingV j ϑ).fixedEmb (fun h ↦ star (firstFactor (bases := bases) j ϑ i h)) g
-
 end New.Rows
 
 end

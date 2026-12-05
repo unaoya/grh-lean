@@ -155,6 +155,37 @@ lemma schur_apply_eq_mul_kroneckerPi_of_initialColumnCounts
   intro I columns h_card h_row c z i j
   exact schur_apply_eq_mul_kroneckerPi_of_oneRowPlaces q index h_card h_row c z i j
 
+open HeckeColength.Columns in
+/-- Over the `p`-integral ring, the Schur matrix of a rational matrix has an integral model
+if that matrix is locally integral at the embeddings where the columns can be nonempty. -/
+lemma exists_integralSchur_of_localIntGL_on_support
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    [Fintype J] [DecidableEq J] {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {κ : J → ℕ → ℕ} (S : Finset J) (h_rank : 1 < Fintype.card n)
+    (h_empty : ∀ τ ∉ S, ∀ h : ℕ, 0 < h → h < Fintype.card n → κ τ h = 0)
+    (emb : J → E →+* ℂ) (γ : GL n E)
+    (h_integral : ∀ τ ∈ S, let v := placeOfEmb (ιₚ.comp (emb τ))
+      localGL v γ ∈ localIntGL n v) :
+    ∃ A : GL (WeylIndex n κ) embValRing,
+      schur κ (fun τ ↦ γ.val.map (emb τ)) = A.val.map embValRing.subtype := by
+  let g (τ : J) : GL n embValRing :=
+    if hτ : τ ∈ S then
+      let v := placeOfEmb (ιₚ.comp (emb τ))
+      let toIntegral : valuationRingAt v →+* embValRing :=
+        (emb τ).restrict _ _ fun _ ↦ (isEquiv_placeOfEmb _).le_one_iff_le_one.2
+      intGL.map toIntegral ⟨γ, localGL_mem_localIntGL_iff.1 (h_integral τ hτ)⟩
+    else 1
+  let A : GL (WeylIndex n κ) embValRing :=
+    (MonoidHom.toHomUnits (weylRep κ 0)) g
+  have hA : A.val = schur κ (fun τ ↦ (g τ).val) := by
+    simp [A, weylRep]
+  refine ⟨A, ?_⟩
+  rw [hA, ← schur_map .refl]
+  apply schur_eq_of_eq_at_nonempty_columns S h_rank h_empty
+  intro τ hτ
+  simp only [g, dite_eq_left hτ]
+  rfl
+
 end SchurModule
 
 namespace AutomorphicForm
@@ -467,6 +498,75 @@ lemma isOntoUpToColength_scaledSplitHeckeAtLevel_of_edgeCoordinates
     simp [Space.finrank_levelSpace_formTranslation (stdSpace E n) (κ, 0) 1 h_free]
   rw [h_dim, ← h_range]
   exact T.elementary_divisors hp_nonunit h_size J 𝓔 f h_lift j₀
+
+open scoped Classical in
+/-- A Frobenius cycle of one-row weights gives an upper bound
+`(3 * divisorConstant + θ * j₀) * dim` on the truncated colength of the scaled Hecke operator.
+The remaining nonempty weights read integral transition matrices away from the marked pair. -/
+lemma isOntoUpToColength_scaledSplitHeckeAtLevel_of_oneRowCycle
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {k N p r a : ℕ} [NeZero N] [Fact p.Prime] [PadicPlace p]
+    {l : FinPlace E} {K : Subgroup (Gf E n)} [IsLevel K]
+    (hl : l.IsSplit) (hp_mem : (p : 𝓞 E) ∈ l.asIdeal) (hp_val : l.valuation E p = exp (-1))
+    (hK : maxCompactAt n l ≤ K)
+    (h_free : ∀ g : Gf E n, classAut stdRatPoints K g = ⊥)
+    (q : n ≃ Fin k) (h_rank : 1 < Fintype.card n)
+    {κ : InfinitePlace E → ℕ → ℕ} (A : Finset (InfinitePlace E))
+    {Q : InfinitePlace E → Prop} (t : ZMod N ≃ Subtype Q)
+    (h_row : ∀ i : ZMod N, ∀ h : ℕ, 0 < h → h < Fintype.card n →
+      κ (t i) h = if h = 1 then a else 0)
+    (h_empty : ∀ τ ∉ A, ∀ h : ℕ, 0 < h → h < Fintype.card n → κ τ h = 0)
+    (h_away : ∀ τ ∈ A, ¬Q τ → let v := placeOfEmb (weightEmbedding ιₚ τ)
+      v ≠ l ∧ star v ≠ l)
+    (T : FrobeniusCycle N (valuationRingAt l) embValRing)
+    (hp_nonunit : ¬IsUnit (T.p : embValRing)) (hTp : T.p = p)
+    (hι : ∀ (i : ZMod N) (x : valuationRingAt l),
+      T.embedding i x = (if T.isEven i then Φ (t i).val else (Φ (t i).val).comp conj) x)
+    {θ : ℝ} (h_size : T.IsLargeDegree k a r θ) (j₀ : ℕ) :
+    let S := levelSpace (algFormRep κ 0) K 1
+    let M := (IntegralFormAt S 1).comap (S.subtype.restrictScalars embValRing)
+    IsOntoUpToColength (p : embValRing) M j₀
+      (scaledSplitHeckeAtLevel (p := p) (algFormRep κ 0) K IsLevel.le hK
+        hl r (a * #{i : ZMod N | T.isEven i}))
+      ((3 * divisorConstant N T.P k a r + θ * j₀) * Module.finrank ℂ S) := by
+  intro S M
+  obtain ⟨C⟩ := nonempty_heckeEdges r K hl q hp_mem
+  let H := WeylIndex n fun τ : {τ : InfinitePlace E // ¬Q τ} ↦ κ τ
+  let J : WeylIndex n κ ≃ Exponents N k a × H :=
+    (Equiv.piEquivPiSubtypeProd Q _).trans
+      ((t.piCongr fun i ↦ (oneRowMonomialEquiv C.numbering.symm h_rank (h_row i)).symm.trans
+        (Equiv.piUnique _)).symm.prodCongr (Equiv.refl _))
+  let active : Finset {τ : InfinitePlace E // ¬Q τ} := univ.filter fun τ ↦ τ.val ∈ A
+  have h_transition (edge : ClassEdges K l k r) :
+      ∃ B : GL H embValRing,
+        schur (fun τ : {τ : InfinitePlace E // ¬Q τ} ↦ κ τ)
+          (fun τ : {τ : InfinitePlace E // ¬Q τ} ↦
+            (C.rationalPart edge).val.val.map ((Φ τ.val).comp conj)) = B.val.map embValRing.subtype := by
+    refine SchurModule.exists_integralSchur_of_localIntGL_on_support active h_rank
+      (fun τ hτ ↦ h_empty τ (fun h ↦ hτ (mem_filter.2 ⟨mem_univ _, h⟩)))
+      (fun τ ↦ (Φ τ.val).comp conj) (C.rationalPart edge).val ?_
+    intro τ hτ
+    obtain ⟨h_ne, h_ne_star⟩ := h_away τ (mem_filter.1 hτ).2 τ.prop
+    exact C.localGL_rationalPart_mem_localIntGL edge (natCast_mem_placeOfEmb _) h_ne h_ne_star
+  choose B hB using h_transition
+  let coordinates : S ≃ₗ[ℂ] (StdClasses K → WeylIndex n κ → ℂ) :=
+    freeLevelEquiv stdEmbFin ((stdSpace E n).weightRep κ 0) 1 h_free C.mk_rep
+  let F : (StdClasses K → WeylIndex n κ → embValRing) →ₗ[embValRing] S :=
+    coordinates.symm.toLinearMap.restrictScalars _ ∘ₗ
+      ((Algebra.linearMap embValRing ℂ).compLeft _).compLeft _
+  have h_eval (G : StdClasses K → WeylIndex n κ → embValRing) (x : StdClasses K) :
+      (F G).val.val (C.rep x) = fun i ↦ (G x i : ℂ) :=
+    congrFun (coordinates.apply_symm_apply (fun c i ↦ (G c i : ℂ))) x
+  have h_range : F.range = M :=
+    AutomorphicForm.range_eq_integralFormAt_one_of_values C.mk_rep C.rep_mem_integralAbove F h_eval
+  have h_result := isOntoUpToColength_scaledSplitHeckeAtLevel_of_edgeCoordinates C hK h_free hp_val
+    T hp_nonunit hTp (fun i ↦ Φ (t i).val) hι κ J B (fun edge i j ↦ by
+      have h_factor := SchurModule.schur_apply_eq_mul_kroneckerPi_of_oneRowPlaces C.numbering t
+        h_rank h_row (fun x ↦ if T.isEven x then (p : ℂ) else 1)
+        (fun τ ↦ (C.rationalPart edge).val.val.map ((Φ τ).comp conj)) i j
+      rw [hB edge] at h_factor
+      exact h_factor) F h_eval h_range h_size j₀
+  simpa only [hTp] using h_result
 
 /-! ## Standard data -/
 

@@ -47,6 +47,51 @@ lemma LiftJumpWindows.start_ofLiftWeights_spec {E : Type} [Field E]
   · simp only [SchurModule.liftWeightAt, SchurModule.shiftedWeightAt, Nat.add_mul, one_mul]
     omega
 
+/-- The weight at each allowed lift index equals the window start plus twice the
+lift length, and is above the lower threshold for the window estimate. -/
+structure LiftJumpWindows.HasWeightEndpoints {E : Type} [Field E]
+    (windows : LiftJumpWindows E) (ranks : LiftRankBounds) (weights : LiftWeightSchedule E) : Prop where
+  weight_eq_start_add : ∀ i ≤ ranks.m, ∀ σ : E →+* ℂ,
+    weights.weight i (InfinitePlace.mk σ) = windows.start i σ + 2 * ranks.t
+  halfGap_add_lt_weight : ∀ i ≤ ranks.m, ∀ σ : E →+* ℂ,
+    weights.halfGap / 2 + ranks.t < weights.weight i (InfinitePlace.mk σ)
+
+/-- A schedule obtained by shifting either base by the lift weight has the
+prescribed window endpoints. -/
+lemma LiftJumpWindows.hasWeightEndpoints_ofLiftWeights {E : Type} [Field E]
+    (highPlaces : Finset (InfinitePlace E)) (otherBase highBase : ℕ)
+    {ranks : LiftRankBounds} {weights : LiftWeightSchedule E}
+    (h_pos : 0 < ranks.t) (h_gap : 3 * ranks.t ≤ weights.halfGap)
+    (h_weight : ∀ i ≤ ranks.m, ∀ σ : E →+* ℂ,
+      weights.weight i (InfinitePlace.mk σ) =
+        SchurModule.liftWeightAt
+          (ite (InfinitePlace.mk σ ∈ highPlaces)
+            (h := Classical.dec (InfinitePlace.mk σ ∈ highPlaces)) highBase otherBase)
+          weights.halfGap i) :
+    (ofLiftWeights highPlaces otherBase highBase weights.halfGap ranks.t).HasWeightEndpoints
+      ranks weights := by
+  constructor
+  · intro i hi σ
+    rw [h_weight i hi σ]
+    exact (start_ofLiftWeights_spec highPlaces otherBase highBase h_pos h_gap i σ).1.symm
+  · intro i hi σ
+    rw [h_weight i hi σ]
+    exact (start_ofLiftWeights_spec highPlaces otherBase highBase h_pos h_gap i σ).2
+
+/-- A bound on each base weight plus the shift at the largest allowed index and
+the extra loss bounds every window start with that loss. -/
+lemma LiftJumpWindows.start_ofLiftWeights_add_lt {E : Type} [Field E]
+    (highPlaces : Finset (InfinitePlace E)) {otherBase highBase halfGap length m i extra limit : ℕ}
+    (hi : i ≤ m) (σ : E →+* ℂ)
+    (h_other : otherBase + (m * (2 * halfGap) + halfGap) + extra < limit)
+    (h_high : highBase + (m * (2 * halfGap) + halfGap) + extra < limit) :
+    (ofLiftWeights highPlaces otherBase highBase halfGap length).start i σ + extra < limit := by
+  dsimp only [LiftJumpWindows.start, ofLiftWeights]
+  grw [Nat.sub_le, hi]
+  split_ifs
+  · exact h_high
+  · exact h_other
+
 /-- The Kummer letters read membership in the specified sparse set and the signs
 of the embeddings above it. Formerly `New.Selmer.eventually_exists_lettersReadThick_of_admissibleData`. -/
 lemma eventually_exists_lettersReadThick_of_cyclotomicPlaces {P : Parameters} {stage p : ℕ}
@@ -69,8 +114,12 @@ lemma eventually_exists_lettersReadThick_of_cyclotomicPlaces {P : Parameters} {s
       (fixes_emb_of_fixes_rootsOfUnity (apply_eq_self_of_mem_inertiaGroup h_cond hg))
   · intro h_cond
     exact (le_of_dvd one_le (hp.out.dvd_of_dvd_pow (h_cond.trans P.q₁_mul_d_dvd_q₂))).trans h_cutoff
-  · refine fun h_cond ↦ le_of_not_ge fun h_le ↦ h_cond ?_
-    have h_dvd : p ∣ P.q₀ := (hp.out.dvd_primorial_iff.mpr h_le).trans (.trans (by cbv) P.dvd_q₀)
+  · intro h_cond
+    by_contra h_seven
+    have h_small : p ≤ 6 := by omega
+    apply h_cond
+    have h_dvd : p ∣ P.q₀ :=
+      (hp.out.dvd_primorial_iff.mpr h_small).trans ((by decide : primorial 6 ∣ 1680).trans P.dvd_q₀)
     exact (h_dvd.mul_right _).mul_right _
   · intro hℓ a b ha hb g₀ g₁ g₂ h_mem₀ h_mem₂ h_act₀ h_act₁
     have h_log : p.log (halfGap ^ 3) ≤ stage * 12 := by

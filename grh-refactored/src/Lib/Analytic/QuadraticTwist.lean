@@ -631,23 +631,27 @@ lemma sum_thetaTailIntegral_le (j : Fin 2) {δ : ℝ} (hδ : 0 < δ) :
     sum_add_distrib, add_mul]
   exact add_le_add (hC T hT α hα) (hC T hT _ (norm_mul_moebius_le_one hα))
 
-/-- For a fixed residue class `c` mod `8`, the Legendre symbol at each odd prime in the class
-is the Jacobi symbol `(-d/n°)` times a factor of absolute value at most one depending on `c` and
-`n`. Here `n°` is the odd part of `n`. -/
-lemma legendreSym_eq_jacobiSym_ordCompl (c : ℕ) :
-    ∃ ε : ℕ → ℤ, (∀ n, ‖(ε n : ℂ)‖ ≤ 1) ∧
-      ∀ {d : ℕ} [Fact d.Prime], Odd d → d % 8 = c → ∀ {n : ℕ}, n ≠ 0 →
-        legendreSym d n = ε n * J(-d | ordCompl[2] n) := by
-  -- The two factors account for the power of 2 and for the sign in reciprocity.
-  let ε (n : ℕ) : ℤ := χ₈ c ^ n.factorization 2 * J(-χ₄ c | ordCompl[2] n)
-  refine ⟨ε, fun n ↦ ?_, fun {d} _ hd hc {n} hn ↦ ?_⟩
-  · have hχ : ‖(χ₈ c : ℂ)‖ ≤ 1 := by
-      rcases isQuadratic_χ₈ (c : ZMod 8) with h | h | h <;> simp [h]
-    simp only [ε, Int.cast_mul, Int.cast_pow, norm_mul, norm_pow]
-    calc
-      _ ≤ 1 * ‖(J(-χ₄ c | ordCompl[2] n) : ℂ)‖ :=
-        mul_le_mul_of_nonneg_right (pow_le_one₀ (norm_nonneg _) hχ) (norm_nonneg _)
-      _ ≤ 1 := by simpa using norm_jacobiSym_le_one (-χ₄ c) (ordCompl[2] n)
+/-- `legendreSymOrdComplFactor c n = χ₈(c) ^ v₂(n) * J(-χ₄(c) | n°)`, where `n°` is
+the odd part of `n`. It accounts for the power of `2` and the sign in quadratic reciprocity. -/
+def legendreSymOrdComplFactor (c n : ℕ) : ℤ :=
+  χ₈ c ^ n.factorization 2 * J(-χ₄ c | ordCompl[2] n)
+
+/-- The correction factor has `‖(legendreSymOrdComplFactor c n : ℂ)‖ ≤ 1`. -/
+lemma norm_legendreSymOrdComplFactor_le_one (c n : ℕ) :
+    ‖(legendreSymOrdComplFactor c n : ℂ)‖ ≤ 1 := by
+  have hχ : ‖(χ₈ c : ℂ)‖ ≤ 1 := by
+    rcases isQuadratic_χ₈ (c : ZMod 8) with h | h | h <;> simp [h]
+  simp only [legendreSymOrdComplFactor, Int.cast_mul, Int.cast_pow, norm_mul, norm_pow]
+  calc
+    _ ≤ 1 * ‖(J(-χ₄ c | ordCompl[2] n) : ℂ)‖ :=
+      mul_le_mul_of_nonneg_right (pow_le_one₀ (norm_nonneg _) hχ) (norm_nonneg _)
+    _ ≤ 1 := by simpa using norm_jacobiSym_le_one (-χ₄ c) (ordCompl[2] n)
+
+/-- For an odd prime `d` with `d % 8 = c` and `n ≠ 0`,
+`legendreSym d n = legendreSymOrdComplFactor c n * J(-d | n°)`, where `n°` is the odd part of `n`. -/
+lemma legendreSym_eq_jacobiSym_ordCompl (c : ℕ) {d : ℕ} [Fact d.Prime]
+    (hd : Odd d) (hc : d % 8 = c) {n : ℕ} (hn : n ≠ 0) :
+    legendreSym d n = legendreSymOrdComplFactor c n * J(-d | ordCompl[2] n) := by
   obtain ⟨k, m, hm, rfl⟩ := exists_eq_two_pow_mul_odd hn
   have h_fact : (2 ^ k * m).factorization 2 = k := by
     rw [Nat.factorization_mul (pow_ne_zero _ (by decide)) (by rintro rfl; simp at hm),
@@ -657,7 +661,7 @@ lemma legendreSym_eq_jacobiSym_ordCompl (c : ℕ) :
     rw [χ₄_nat_mod_four d, χ₄_nat_mod_four c, ← hc]
     simp [Nat.mod_mod_of_dvd _ (by decide : 4 ∣ 8)]
   have h₈ : J(2 | d) = χ₈ c := by rw [jacobiSym.at_two hd, χ₈_nat_mod_eight, hc]
-  simp only [ε, h_fact, Nat.mul_div_cancel_left _ (pow_pos Nat.zero_lt_two k)]
+  simp only [legendreSymOrdComplFactor, h_fact, Nat.mul_div_cancel_left _ (pow_pos Nat.zero_lt_two k)]
   calc
     _ = χ₈ c ^ k * J(m | d) := by simp [to_jacobiSym, mul_left, pow_left, h₈]
     _ = χ₈ c ^ k * (J(χ₄ c | m) * J(d | m)) := by
@@ -700,14 +704,15 @@ open scoped Classical in
 /-- Let `ψ` be primitive modulo `M`, `δ > 0` and `H` real. Then only `O(T ^ (2 - δ))` primes
 `d ≡ c mod 8` for a fixed odd `c` with `M d ≤ T²` and prime to `M` have a twist `ψ (·/d)` whose `L`-function has a zero
 in the box `re s ≥ 1/2 + 9 δ`, `|im s| ≤ H` (`IsPrimeWithTwistZero`): each has
-`thetaTailIntegral > T ^ (2 δ)`, and the sum of these integrals is `≪ T ^ (2 + δ)`. -/
+`thetaTailIntegral > T ^ (2 δ)`, and the sum of these integrals is `≪ T ^ (2 + δ)`.
+The natural representative `c` matches the use of `2 * i + 1` in the four-class sum and the natural
+argument of `χ₄`. If `8 ≤ c`, the counted set is empty since `d % 8 < 8`. -/
 lemma exists_card_zero_quadTwist_le {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {M : ℕ} [NeZero M]
     {ψ : DirichletCharacter ℂ M} (hψ : ψ.IsPrimitive) {c : ℕ} (hc : Odd c) :
     ∃ C : ℝ, ∀ᶠ T : ℝ in atTop,
       #{d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = c ∧ M.Coprime d ∧ M * d ≤ T ^ 2 ∧
         IsPrimeWithTwistZero ψ (1 / 2 + 9 * δ) H d} ≤ C * T ^ (2 - δ) := by
   -- The fixed residue determines both the coefficient correction and the parity.
-  obtain ⟨ε, hε, h_rec⟩ := legendreSym_eq_jacobiSym_ordCompl c
   have hχ₄ : χ₄ c = 1 ∨ χ₄ c = -1 := by
     rcases odd_mod_four_iff.mp (odd_iff.mp hc) with h | h
     · exact Or.inl (χ₄_nat_one_mod_four h)
@@ -719,17 +724,16 @@ lemma exists_card_zero_quadTwist_le {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {M : ℕ
     · exact ⟨1, by simp [h, hc₄]⟩
     · exact ⟨1, by simp [h, hc₄]⟩
     · exact ⟨0, by simp [h, hc₄]⟩
-  let α (n : ℕ) : ℂ := ψ n * ε n
+  let α (n : ℕ) : ℂ := ψ n * legendreSymOrdComplFactor c n
   have hα (n : ℕ) : ‖α n‖ ≤ 1 := by
-    dsimp only [α]
-    rw [norm_mul]
-    calc
-      _ ≤ 1 * ‖(ε n : ℂ)‖ := mul_le_mul_of_nonneg_right (ψ.norm_le_one n) (norm_nonneg _)
-      _ ≤ 1 := by simpa using hε n
+    simpa only [α, norm_mul] using
+      (mul_le_of_le_one_left (norm_nonneg (legendreSymOrdComplFactor c n : ℂ))
+        (ψ.norm_le_one n)).trans (norm_legendreSymOrdComplFactor_le_one c n)
   obtain ⟨C, hC⟩ := sum_thetaTailIntegral_le j hδ
   refine ⟨C, ?_⟩
   filter_upwards [eventually_rpow_lt_thetaTailIntegral j hδ H, eventually_gt_atTop 0]
     with T h_lines hT
+  -- Every zero in the box forces a lower bound for its prime's tail integral.
   let F (v : ℕ) : ℝ := thetaTailIntegral j (fun n : ℕ ↦ α n * J(-v | ordCompl[2] n)) T
   have h_large (d : ℕ) (h8 : d % 8 = c) (hM : M.Coprime d) (hd : M * d ≤ T ^ 2)
       (h_twist : IsPrimeWithTwistZero ψ (1 / 2 + 9 * δ) H d) : T ^ (2 * δ) < F d := by
@@ -745,7 +749,7 @@ lemma exists_card_zero_quadTwist_le {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {M : ℕ
       exact (show quadTwist ψ d (-1) = ψ (-1) * (χ₄ c : ℂ) by simpa using h_eval).trans hj
     have h_coeff (n : ℕ+) : quadTwist ψ d n = α n * J(-d | ordCompl[2] (n : ℕ)) := by
       have h_eval := quadTwist_apply ψ d (n : ℕ)
-      rw [h_rec hd_odd h8 n.ne_zero, Int.cast_mul] at h_eval
+      rw [legendreSym_eq_jacobiSym_ordCompl c hd_odd h8 n.ne_zero, Int.cast_mul] at h_eval
       simpa [α, mul_assoc] using h_eval
     simpa only [F, thetaTailIntegral, thetaSeries, gaussianTheta, h_coeff] using
       h_lines (isPrimitive_quadTwist hψ hd_two hM) (quadTwist_ne_one ψ d hd_two hM)
