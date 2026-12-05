@@ -2498,7 +2498,7 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 
 人が決めた方針：後半は、数学としては、これ以上短くならない（重さは、ひねった L の実の零点を、d を動かして避けることから来る）。やるのは、**何に依存するかを、はっきりさせる**ことと、**読みやすくする**こと。主張が補題として決まっている所は、短いほうがよい（詰めて読めなくするのではなく、要らない中間の宣言や、同じ事実の二重の述べ方を、無くす）。
 
-1. **極の型の定義から、使われていない条件を外す。** `IsPolar` の条件のうち、「(s − 1)Φ(s) が Re s ≥ 1 で解析的」は、ランダウの補題 `IsPolar.landau` で使われていない（文書役が確かめた。もう一度、確かめてから）。外せば、`isPolar_primeRemainder` は、非零性を何も使わない、式の計算になる（いまは、この条件のために、直線 Re s = 1 の上の非零性を借りている）。s = 1 に極が無いこと（G(1) が実数であること）は、残す。
+1. **（訂正、2026-12-05）極の型の定義。** 先に「`IsPolar` の条件のうち、(s − 1)Φ(s) が Re s ≥ 1 で解析的、は使われていないので外す」と書いたが、**誤り**：その条件は短い版（grh-compact）の定義のもので、いまの版の `IsPolar`（EntireLFunction.lean）には、もう無い。いまの版で弱められるのは、`Meromorphic Φ`（ℂ 全体）→ `MeromorphicOn Φ {s | 0 < s.re}` と、`IsPolar.landau` の `0 < β` → `0 ≤ β`（調べの試しのファイルで通った）。効き目は小さい（「判定法が使う変換の接続は Re s > 0 まで」が主張に見える）。入れるかは任せる。あわせて、`IsPolar.landau` の仮定「十分大きい v で E v ≤ e^{(β−1)v}」は、定数倍 K e^{(β−1)v} を許す形にできるはず（読んだ判断）。そうすれば、片側の評価の証明の最後の段（定数を指数の余りに吸収する）が、要らなくなるかを見る。
 2. **ラプラス変換の入口を、一つに。** 剰余のラプラス変換が (G(s)/s − c)/(s − 1) である、という一つの事実を、いま、後半のための `isPolar_primeRemainder` と、前半（窓の補題）のための `primeRemainderLaplaceNumerator`、`primeRemainderLaplace_eq_dslope`、`analyticAt_primeRemainderLaplaceNumerator`、`tendsto_primeRemainderLaplace_one` の、二通りで述べている。一つの形に揃える（どちらに寄せるかは、任せる。1 の後なら、窓の補題が要る解析性は、s = 1 の近くの円板についての一つの補題にできるはず＝段 3 の円板の話と同じ所）。
 3. **留数の補題二つ**（`tendsto_sub_mul_logDerivMean`、`tendsto_logDerivMean_residue`）：前のものが、後のものにしか使われないなら、一つに。
 4. **三線定理の帯を Re s ≤ 2 に**（`three_lines_bound_of_LFunction_eq_zero`、`eventually_rpow_lt_thetaTailIntegral`。Lib/Analytic/QuadraticTwist.lean）。下界の長方形を [1/2, 2] にすれば、Re s = 1 の上の非零性（Mathlib）を借りず、Re s > 1（オイラー積）だけで済む（文書役が、試しのファイルで通ることを確かめた：主張の ≤ 1 を ≤ 2 に、長方形の 1 を 2 に、2 行を 3 行に）。これで、後半の議論が、直線の上の非零性を使う所が無くなる。
@@ -2507,6 +2507,17 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 7. d の選び方の主張（箱の全体で非零）は、**弱めない**。判定法が実際に使うのは一点と実の区間だけだが、零点密度の評価は箱の形で述べるのが自然で、弱めても証明は短くならない。
 
 1・2・4 が済むと、最後の定理が、数学として依るのは、L(1, χ) ≠ 0 の型の事実（ディリクレの定理：Σ log p / p の発散）、オイラー積（Re s > 1 の非零）、主不等式、になる見込み。済んだら、依存を、報告に書く（どの宣言が、Mathlib の `LFunction_ne_zero_of_one_le_re` を、まだ引くか。引く所が残るなら、どこで、なぜ）。
+
+### レーン F へ：使われていない仮定を外す（2026-12-05、文書役の調べ。検査済み 7bcc22901 で、試しのファイルを Lean で通したものと、読んだ判断を分けて書く。段 3・後半の整理と合わせて）
+
+試しのファイルの写し：study/private/endgame-second-half/unused-hyps/（T1_landau、T2_1680、T3_class、T5_three_mod_eight、T6_one_mod_eight）。目的は、主張から要らない条件を取り除き、最後の定理が何に依存するかを、主張の形で読めるようにすること。
+
+- **(a) 18480 → 1680（Lean で通した、T2）。** `eventually_primeRemainder_le_rpow` の `18480 ∣ q₀` のうち、使うのは `Parameters.dvd_q₀ : 1680 ∣ q₀` だけ。因数 11 は、どこにも使われていない。`grh` も q₀ = 1680 q、d₀ = 840 q − 1 で通る。仮定の無いゴールの定理も、1680 の倍数で述べる。
+- **(b) d の選び方の `h_class` の重複（Lean で通した、T3）。** `exists_entireL_quadTwist_ne_zero` の `h_class` の「N.Coprime d」は、`IsUnit a` と d ≡ a から出る。外す。
+- **(c) `Data.primeRemainder_le`（読んだ判断）。** データの欄 `towerDeg_le_card_bPlaces_mul`（#Φ_a ≤ #Φ_b log b）は、#Φ_b > 0 を出すためだけに使っている。そのことが分かる形に（注釈、または、#Φ_b > 0 の補題を一つ）。
+- **(d) データの存在の結論 c ∈ (0, x^ε]（読んだ判断）。** 使い手が使うのは 0 ≤ c と c ≤ x^ε。小さい。任せる。
+- **(e) 窓の補題の、変換の等式の範囲（読んだ判断）。** 「Re s > 2 のすべての s」のうち、使うのは s = 4 の近傍。小さい。任せる。
+- **(f) 人の判断を待つもの（まだ、やらない）：d ≡ 7 (mod 8) を、d の選び方から外す。** 悪い素数の数え上げ `exists_card_zero_quadTwist_le` は、d ≡ 3 (mod 8)（係数に (−1)^{v₂(n)} を入れる。T5）でも、d ≡ 1 (mod 8)（係数に (−1/n°) を入れる。T6）でも、同じ証明で通った。類を mod 8 で分ければ「d は奇数」で足りる見込み（ここは読んだ判断）。そうすると、片側の判定法の `8 ∣ q₀`、`d₀ % 8 = 7` は「2 ∣ q₀」程度になり、7 (mod 8) は主不等式の側（Parameters の d ≡ q₀/2 − 1）だけの要請だと、主張の形から読めるようになる。ただし、証明は場合分けで長くなる。
 
 ### そのほか
 
