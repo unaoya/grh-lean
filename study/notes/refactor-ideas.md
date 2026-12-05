@@ -1602,3 +1602,17 @@ Lean の側の考え：
 
 扱い：上界の側の点検（同じ日の追記）と合わせて、**済んだ主題の直しの一覧**に入れる。code-quality.md 7.7 に足す候補：「下の補題の仮定の和を並べただけの、使い手が一つの包みを、一般の定理として立てない」。
 - （2026-12-05、人の言葉。監視から）数の不等式の束二つ（`HasDeepLevelSizes`、`SharpnessDegreeConditions`）は、「使う所と述べている所が近くて、目印がはっきりするなら、一旦そのままでよい」。code-quality.md 7.7 (d) に、その旨を足した。残る直し：`eq_zero_of_stationary_petersson_restrictions` が、同じ 8 個をばらして並べ、中で詰め直している（束を取る形に）。`SharpnessDegreeConditions` の (4) は、素数ごとの付値の評価で、中身のある主張（束の欄でなく、補題に）。(1)(3) は `IsDegreeInWeightInterval` と重なる。
+
+## 2026-12-05 追記：主不等式の文書の食い違いを Lean（snap-20261205-1）で確かめて直した時に出た、Lean の側の考え（まだ依頼していない。主不等式の側なので、五つのレーンの持ち場）
+
+確かめた結果（文書は直した）：Y_{m−1} と Y_m の二つが定値（負の個数は ⌊(m−j)/2⌋。標準の空間として置くのは Y_m だけ）。c₁ = −1 − C（C = chowlaSelbergConst）。素数の和は、x₁ 未満の素数を全部含む集合の上で等式、任意の有限集合で不等式。(H7) は `mainAmount_nonneg`（数論のファイル。F の章の受け持ちではない）。p₀、p₁ は、素数ごとの評価では下界の側でだけ特別（上界の側には M として量に入るだけ）。p_N が打ち消す相手は超過一つ、窓の大きさが効く所は三つ。Ĝ の和は P_ns ∪ {p_N}。
+
+Lean の側の候補：
+- Y_{m−1} が定値であることの補題（signsY = 1 が m − 1 ≤ j で成り立つ形）と、spaceY の注釈。
+- c₁ に名前を付けた定義と、c₁ = −1 − C の補題（いまは `mainPrimeSum` の中に `(logDerivMean P.d 1 1).re` と直に書いてある）。
+- 素数の和の等式版（x₁ 未満の素数全部の上で Σ 2 fin_p log p = Σ_τ s_fin）。
+- `mul_remainder_le_of_short_family`（ShortFamilyBound.lean）の変数名 R、M、E、β、A、C、a、c、e を、意味の分かる名前に（文書は Rem、Main、Err、b_aux。C はチョウラ・セルバーグの定数の字とぶつかる）。注釈の「Source: undetermined」。
+- `star_inequality` の中の let（`gainPrimes`、`roundedGainSum`、archError、finiteError）を、名前の付いた定義に。
+- γ_p = v_p Σ_{e ∈ I_p} p^{−e} の補題。(H7) の補題が数論のファイルに在ることを、注釈で名指し。
+- 長い行が下界の側に出ない理由をつなぐ補題（Y_m の重さに第一行が残らないことと、主な組の重さの窓）。いまは、窓は定義で与えてあり、つなぐ補題は無い（二度探した）。
+- 非公開の `New.two_mul_sum_gainAtPrime_mul_log` は、文書の要の等式。公開か、名前のある補題に。
