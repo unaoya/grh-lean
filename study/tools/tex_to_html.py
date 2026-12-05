@@ -373,6 +373,11 @@ def main():
     src = src.replace("\\qedhere", "")  # 証明の終わりの印の位置の指定。HTML では要らない（数式の中に残ると、そのまま表示される）
     preamble, body = src.split("\\begin{document}", 1)
     body = body.split("\\end{document}")[0]
+    # 付録の節の題が「付録 A：…」で始まる時（節に番号を付けない文書の書き方）、頭の「付録 A：」は落とす（番号 A を、こちらで付けるので）
+    if "\\appendix" in body:
+        head, tail = body.split("\\appendix", 1)
+        tail = re.sub(r"(\\section\*?\{)付録\s*[A-Z]\s*[：:]\s*", r"\1", tail)
+        body = head + "\\appendix" + tail
     tm = re.search(r"\\title\{", preamble)
     title = re.sub(r"\\\\(\[[^\]]*\])?|\\large|\\Large", " ", braced(preamble, tm.end() - 1)[0]).strip() if tm else os.path.basename(a.tex)
     title = re.sub(r"\s+", " ", title)
