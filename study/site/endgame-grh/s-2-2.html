@@ -7,16 +7,16 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="s-2.html">2 Alpöge の証明の設定と主不等式</a></div>
 <h2 id="s-2-2"><span class="secno" data-lv="1">2.2</span> 主不等式</h2>
 <p>主不等式の左辺に出てくる量 <span class="math inline">\(\mathrm{rem}\)</span> を、先に定義する。</p>
-<div class="env def" data-num="2.4" id="def:rem"><p class="env-head"><span class="env-name">定義 2.4</span><span class="env-title">（素数の和と、ずれ）</span></p>
+<div class="env def" data-num="2.6" id="def:rem"><p class="env-head"><span class="env-name">定義 2.6</span><span class="env-title">（素数の和と、ずれ）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSums.lean#L23"><code>primeSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L77"><code>mainPrimeSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L84"><code>totalRemainder</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSums.lean#L23"><span class="src">New/NumberTheory/PrimeSums/PrimeSums.lean:23</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L77"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:77</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L84"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:84</span></a></p>
-<p>許容されるデータ <span class="math inline">\(D\)</span> に対し、<span class="math inline">\(\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))\)</span>（定義 <a class="ref" href="s-1-3.html#def:lambda">1.3</a> の <span class="math inline">\(\lambda_{d,1}\)</span>。法 <span class="math inline">\(1\)</span> なので類の条件は無い）、<span class="math inline">\(a = xb\)</span>（定義 <a class="ref" href="s-2-1.html#def:data">2.3</a>）、<span class="math inline">\(c_{d,1}\)</span> を定義 <a class="ref" href="s-1-3.html#def:R">1.5</a> の定数 <span class="math inline">\(c_{d,q}\)</span> の <span class="math inline">\(q = 1\)</span> の場合（<span class="math inline">\(c_{d,1} = \operatorname{Re}G_{d,1}(1)\)</span>）として <span class="math display">\[\begin{aligned}
+<p>許容されるデータ <span class="math inline">\(D\)</span> に対し、<span class="math inline">\(\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))\)</span>（定義 <a class="ref" href="s-1-3.html#def:lambda">1.3</a> の <span class="math inline">\(\lambda_{d,1}\)</span>。法 <span class="math inline">\(1\)</span> なので類の条件は無い）、<span class="math inline">\(a = xb\)</span>（定義 <a class="ref" href="s-2-1.html#def:data">2.4</a>）、<span class="math inline">\(c_{d,1}\)</span> を定義 <a class="ref" href="s-1-3.html#def:R">1.8</a> の定数 <span class="math inline">\(c_{d,q}\)</span> の <span class="math inline">\(q = 1\)</span> の場合（<span class="math inline">\(c_{d,1} = \operatorname{Re}G_{d,1}(1)\)</span>）として <span class="math display">\[\begin{aligned}
   s_{\mathrm{fin}}(y,\sigma) &amp;= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- w(-n\sigma) \bigr)_+ \qquad (y \in \mathbb{R},\ \sigma \in \Phi),\\
   s_{\mathrm{main}} &amp;= a\Bigl( \log a - \frac1f\sum_{\tau\in\Phi} \log w(\tau) + c_{d,1} \Bigr),\\
-  \mathrm{rem} &amp;= \sum_{\tau\in\Phi_a} \bigl( s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}} \bigr)\end{aligned}\]</span> とおく。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、<span class="math inline">\(\tau \in \Phi_a\)</span> にわたる <span class="math inline">\(s_{\mathrm{fin}}(a,\tau)\)</span> の平均の主項（期待値）である。</p>
+  \mathrm{rem} &amp;= \sum_{\tau\in\Phi_a} \bigl( s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}} \bigr)\end{aligned}\]</span> とおく。</p>
 </div>
-<div class="env ex" data-num="2.5"><p class="env-head"><span class="env-name">注意 2.5</span></p>
-<p><strong>解釈</strong>（推測を含む）：<span class="math inline">\(s_{\mathrm{fin}}(y,\tau)\)</span> は、主不等式の証明の中では、有限素点での割り切れ方の勘定から来る量で、無限素点での大きさと、積公式の中で比べられる（「主不等式の証明」の 1 章の解釈「積公式の使い方」「階乗の絵」と、4 章の解釈「<span class="math inline">\(s_{\mathrm{fin}}\)</span> が生まれる場所」）。<span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(s_{\mathrm{fin}}(a,\tau)\)</span> の、主項 <span class="math inline">\(s_{\mathrm{main}}\)</span> からのずれの合計で、主不等式は、それを上から抑える。この文書では、主不等式の証明は読んでいない。</p>
+<div class="env ex" data-num="2.7" id="int:sfin"><p class="env-head"><span class="env-name">解釈 2.7</span><span class="env-title">（<span class="math inline">\(s_{\mathrm{fin}}\)</span> と <span class="math inline">\(\mathrm{rem}\)</span> の読み方）</span></p>
+<p> <span class="math inline">\(s_{\mathrm{main}}\)</span> は、<span class="math inline">\(\tau \in \Phi_a\)</span> にわたる <span class="math inline">\(s_{\mathrm{fin}}(a,\tau)\)</span> の平均の主項（期待値）である。<span class="math inline">\(s_{\mathrm{fin}}(y,\tau)\)</span> は、主不等式の証明の中では、有限素点での割り切れ方の勘定から来る量で、無限素点での大きさと、積公式の中で比べられる（「主不等式の証明」の 1 章の解釈「積公式の使い方」「階乗の絵」と、4 章の解釈「<span class="math inline">\(s_{\mathrm{fin}}\)</span> が生まれる場所」）。<span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(s_{\mathrm{fin}}(a,\tau)\)</span> の、主項 <span class="math inline">\(s_{\mathrm{main}}\)</span> からのずれの合計で、主不等式は、それを上から抑える。この文書では、主不等式の証明は読んでいない。</p>
 </div>
 <p>以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。主不等式に出てくる量は、次の五つである。</p>
 <div class="center">
@@ -33,46 +33,46 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(b\)</span></td>
 <td style="text-align: left;">一番大きいスケール（整数）</td>
-<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 1</td>
+<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.4</a> の 1</td>
 <td style="text-align: left;"><code>natB</code>（欄）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(a\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(a = xb\)</span>（<span class="math inline">\(x\)</span> は小さい方のスケール）</td>
-<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 1</td>
+<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.4</a> の 1</td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L223"><code>Data.a</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(m\)</span></td>
 <td style="text-align: left;">持ち上げの数。<span class="math inline">\(2\)</span> のべきで <span class="math inline">\(\sqrt x \le m \le 2\sqrt x\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 2</td>
+<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.4</a> の 2</td>
 <td style="text-align: left;"><code>m</code>（欄）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(f\)</span></td>
 <td style="text-align: left;">体 <span class="math inline">\(E\)</span> の無限素点の数。<span class="math inline">\(f = \#\Phi = \varphi(q_0)\,\#\Phi_a\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:E">2.2</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:E">2.3</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L199"><code>Data.f</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{rem}\)</span></td>
 <td style="text-align: left;">ずれ。<span class="math inline">\(\tau \in \Phi_a\)</span> にわたる <span class="math inline">\(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\)</span> の和</td>
-<td style="text-align: left;">定義 <a class="ref" href="#def:rem">2.4</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="#def:rem">2.6</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L84"><code>totalRemainder</code></a></td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<div class="env thm" data-num="2.6"><p class="env-head"><span class="env-name">定理 2.6</span><span class="env-title">（主不等式）</span></p>
-<p><span class="anchor" id="thm:star"></span></p>
+<div class="env thm" data-num="2.8" id="thm:star"><p class="env-head"><span class="env-name">定理 2.8</span><span class="env-title">（主不等式）</span></p>
+
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><span class="src">New/MainInequality/MainInequality.lean:106</span></a></p>
 <p>パラメータ <span class="math inline">\(P\)</span> の任意の許容されるデータ <span class="math inline">\(D\)</span> について <span class="math display">\[m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .\]</span></p>
 </div>
 <p>主不等式の証明は、別の文書「主不等式の証明」で解説する。話の軸は、<strong>一つの数 <span class="math inline">\(W \ne 0\)</span> についての積公式の各項（各素点での大きさの対数）を、互いにうまく打ち消し合うように上から評価して、意味のある不等式を出す</strong>ことである：積公式があるので上界の和は負になれず、打ち消した後に <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> と誤差の項が残る（その文書の 1 章）。</p>
 <p>その文書は、三つの部と付録からなる。第 I 部「筋」（1〜3 章：主張と話の軸、舞台、抽象的な形と当てはめ）、第 II 部「なぜ、打ち消し合うか」（4〜5 章：テータ持ち上げたち、辻褄を合わせるパラメータ）、第 III 部「六つの項を、評価する」（6〜11 章：短いベクトルの長さ（無限素点）、短いベクトルの指数（有限素点）、短いベクトルが張ること、体積の逆数 <span class="math inline">\(F\)</span>、良いひねり、補うベクトル）、付録 A 記録、B 記号の表、C 発想の経緯。以前の呼び名の定理 A(a)、A(b)、B は 6〜8 章（上界の側）、定理 C は 9 章（体積の逆数 <span class="math inline">\(F\)</span>。下界の側）にあたる。</p>
-<p>定理 <a class="ref" href="#thm:star">2.6</a> は、その文書の 1 章の節「示すこと」の定理（主不等式）と同じものである。主不等式の中の数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> が、主不等式の証明の中で、対象として何か（<span class="math inline">\(m\)</span> はテータ持ち上げの本数、<span class="math inline">\(f\)</span> は <span class="math inline">\(E\)</span> の無限素点の数、など）は、その文書の 1 章の節「<span class="math inline">\(\mathrm{rem}\)</span> は、素数の和の剰余で書ける」の解釈「四つの数は、対象として何か」に在る。主不等式より後で、四つの数がどう効くか（<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は両辺で打ち消し合い、評価の強さを決めるのは <span class="math inline">\(m\)</span> だけであること）は、この文書の章「前半：主不等式から片側の評価へ」の段階 1 の注意 <a class="ref" href="s-3-1.html#rem:four-numbers">3.4</a> に在る。<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> の程度に取る理由は 1 章の節「なぜ、<span class="math inline">\(m\)</span> 本か」と、5 章の節「<span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号」にある。データの大きさの条件が証明のどこで要るか（5 章）、<span class="math inline">\(b\)</span> の素点の集合 <span class="math inline">\(\Phi_b\)</span> が疎であることの役目（4 章の解釈「<span class="math inline">\(s_{\mathrm{fin}}\)</span> が生まれる場所」）、<span class="math inline">\(p_N\)</span> の窓の大きさ（2 章、5 章）も、その文書が扱う。どこまで確かめたかは、その文書の各章の「確かさ」に書いてある。この文書では証明に立ち入らず、以下、定理 <a class="ref" href="#thm:star">2.6</a> からリーマン予想までの流れを解説する。</p>
-<div class="env ex" data-num="2.7"><p class="env-head"><span class="env-name">注意 2.7</span><span class="env-title">（大きさ）</span></p>
-<p>一つの <span class="math inline">\(\tau\)</span> あたり <span class="math inline">\(s_{\mathrm{fin}}(a,\tau)\)</span> は <span class="math inline">\(a\log(\cdot)\)</span> 程度。<span class="math inline">\(f = \varphi(q_0)\#\Phi_a\)</span> なので、定理 <a class="ref" href="#thm:star">2.6</a> は「<span class="math inline">\(\tau\)</span> あたりの平均のずれは <span class="math inline">\(\varphi(q_0)\,a(\log b)^5/m\)</span> 以下」と言い換えられる。素朴な大きさに比べて <span class="math inline">\(1/m \approx x^{-1/2}\)</span> だけ小さい。</p>
+<p>定理 <a class="ref" href="#thm:star">2.8</a> は、その文書の 1 章の節「示すこと」の定理（主不等式）と同じものである。主不等式の中の数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> が、主不等式の証明の中で、対象として何か（<span class="math inline">\(m\)</span> はテータ持ち上げの本数、<span class="math inline">\(f\)</span> は <span class="math inline">\(E\)</span> の無限素点の数、など）は、その文書の 1 章の節「<span class="math inline">\(\mathrm{rem}\)</span> は、素数の和の剰余で書ける」の解釈「四つの数は、対象として何か」に在る。主不等式より後で、四つの数がどう効くか（<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は両辺で打ち消し合い、評価の強さを決めるのは <span class="math inline">\(m\)</span> だけであること）は、この文書の章「前半：主不等式から片側の評価へ」の段階 1 の解釈 <a class="ref" href="s-3-1.html#rem:four-numbers">3.7</a> に在る。<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> の程度に取る理由は 1 章の節「なぜ、<span class="math inline">\(m\)</span> 本か」と、5 章の節「<span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号」にある。データの大きさの条件が証明のどこで要るか（5 章）、<span class="math inline">\(b\)</span> の素点の集合 <span class="math inline">\(\Phi_b\)</span> が疎であることの役目（4 章の解釈「<span class="math inline">\(s_{\mathrm{fin}}\)</span> が生まれる場所」）、<span class="math inline">\(p_N\)</span> の窓の大きさ（2 章、5 章）も、その文書が扱う。どこまで確かめたかは、その文書の各章の「確かさ」に書いてある。この文書では証明に立ち入らず、以下、定理 <a class="ref" href="#thm:star">2.8</a> からリーマン予想までの流れを解説する。</p>
+<div class="env ex" data-num="2.9" id="int:star-size"><p class="env-head"><span class="env-name">解釈 2.9</span><span class="env-title">（主不等式の大きさ）</span></p>
+<p> 一つの <span class="math inline">\(\tau\)</span> あたり <span class="math inline">\(s_{\mathrm{fin}}(a,\tau)\)</span> は <span class="math inline">\(a\log(\cdot)\)</span> 程度。<span class="math inline">\(f = \varphi(q_0)\#\Phi_a\)</span> なので、定理 <a class="ref" href="#thm:star">2.8</a> は「<span class="math inline">\(\tau\)</span> あたりの平均のずれは <span class="math inline">\(\varphi(q_0)\,a(\log b)^5/m\)</span> 以下」と言い換えられる。素朴な大きさに比べて <span class="math inline">\(1/m \approx x^{-1/2}\)</span> だけ小さい。</p>
 </div>
 
 <div class="pager"><span><a href="s-2-1.html">← 2.1 パラメータと許容されるデータ</a></span><span><a href="sec-flow.html">2.3 主不等式から、リーマン予想への流れ →</a></span></div></main></div></body></html>

@@ -1,30 +1,179 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5.8 補助の補題：床の評価（C）と、D — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
+<title>5.8 変えた後に、何に依るか — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>前半：主不等式から片側の評価へ</a></li><li><a href="s-4.html" class=""><span class="no">4</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-5.html" class=""><span class="no">5</span>書き直しの議論：形式化を変えると、こうなるはず</a><ol><li><a href="s-5-1.html" class=""><span class="no">5.1</span>何を変えるか（見取り図）</a></li><li><a href="s-5-2.html" class=""><span class="no">5.2</span>データの存在（入力 1。<span class="math inline">\(x_1\)</span> を引数に取る形）</a></li><li><a href="sec-plan-B.html" class=""><span class="no">5.3</span>B：<span class="math inline">\(s=1\)</span> の近くの円板</a></li><li><a href="s-5-4.html" class=""><span class="no">5.4</span>A：窓の補題</a></li><li><a href="s-5-5.html" class=""><span class="no">5.5</span>主不等式の四つの定数 <span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(m\)</span> は、主不等式から先で、どう効くか</a></li><li><a href="s-5-6.html" class=""><span class="no">5.6</span>データごとの片側の上界（筋 2）</a></li><li><a href="s-5-7.html" class=""><span class="no">5.7</span>片側の評価（筋 3）</a></li><li><a href="s-5-8.html" class="cur"><span class="no">5.8</span>補助の補題：床の評価（C）と、D</a></li><li><a href="sec-plan-line.html" class=""><span class="no">5.9</span>後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか</a></li><li><a href="s-5-10.html" class=""><span class="no">5.10</span>後半のゴール：法が <span class="math inline">\(18480\)</span> の倍数のときの非消滅</a></li><li><a href="sec-plan-twice.html" class=""><span class="no">5.11</span>ラプラス変換を、前半と後半で、二度使うのは、なぜか</a></li><li><a href="sec-plan-strength.html" class=""><span class="no">5.12</span>使う事実の強さと、代わりの議論の難しさ</a></li><li><a href="s-5-13.html" class=""><span class="no">5.13</span>変えた後に、何に依るか</a></li><li><a href="s-5-14.html" class=""><span class="no">5.14</span>大きさの見積もり</a></li><li><a href="s-5-15.html" class=""><span class="no">5.15</span>残る問い</a></li></ol></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>前半：主不等式から片側の評価へ</a></li><li><a href="s-4.html" class=""><span class="no">4</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-5.html" class=""><span class="no">5</span>書き直しの議論：形式化を変えると、こうなるはず</a><ol><li><a href="s-5-1.html" class=""><span class="no">5.1</span>何を変えるか（見取り図）</a></li><li><a href="s-5-2.html" class=""><span class="no">5.2</span>済んだもの：次の取り込みで、本文に移す</a></li><li><a href="s-5-3.html" class=""><span class="no">5.3</span>検査待ち：レーンの手元で済んだもの</a></li><li><a href="s-5-4.html" class=""><span class="no">5.4</span>まだのもの</a></li><li><a href="sec-plan-line.html" class=""><span class="no">5.5</span>後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか</a></li><li><a href="sec-plan-twice.html" class=""><span class="no">5.6</span>ラプラス変換を、前半と後半で、二度使うのは、なぜか</a></li><li><a href="sec-plan-strength.html" class=""><span class="no">5.7</span>使う事実の強さと、代わりの議論の難しさ</a></li><li><a href="s-5-8.html" class="cur"><span class="no">5.8</span>変えた後に、何に依るか</a></li><li><a href="s-5-9.html" class=""><span class="no">5.9</span>大きさ：足した分と、消した分</a></li><li><a href="s-5-10.html" class=""><span class="no">5.10</span>残る問い</a></li></ol></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="s-5.html">5 書き直しの議論：形式化を変えると、こうなるはず</a></div>
-<h2 id="s-5-8"><span class="secno" data-lv="1">5.8</span> 補助の補題：床の評価（C）と、D</h2>
-<p>床の評価は、片側の評価の証明の段 (iii)（窓の点 <span class="math inline">\(e^u\)</span> から整数の <span class="math inline">\(x_1\)</span> へ）と段 (v)（整数から実数へ）の二か所で使う、補助の補題である。片側の評価の筋の中でなく、剰余の定義の近くに、一般の事実として置く（レーン F の項 7）。検査済みの版 <code>ee9b71324</code> では、直接の計算に替わったが、置き場所は、まだ <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a> だった。検査済みの版 <code>7bcc22901</code> では、同じ主張が <code>ClassField.primeRemainder_sub_primeRemainder_floor_le</code> として、剰余の定義のファイル（<code>NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:108</code>）に移った。片側の評価の証明は、こちらを引く。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a> の同じ名前の補題は、この補題をそのまま返す一行の証明として残っている（<code>grh-view/</code> で見た）。</p>
-<div class="env ex" data-num="5.11" id="rem:plan-floor"><p class="env-head"><span class="env-name">注意 5.11</span><span class="env-title">（床の評価（済み）：整数部分との差（直接の計算））</span></p>
-<p> いまの版の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L164"><code>primeRemainder_sub_primeRemainder_floor_le</code></a>（<span class="math inline">\(y\ge2\)</span> で <span class="math inline">\(R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor)\le26/y\)</span>）の、積分表示を使わない証明。（2026-12-05、Lean で通った。検査済みの版 <code>ee9b71324</code>）：下の両向きの式が、同じ名前の補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L164"><code>New.primeRemainder_sub_primeRemainder_floor_le</code></a> として通った（<span class="math inline">\(y\ge1\)</span>、<span class="math inline">\(N=\lfloor y\rfloor\)</span> で <span class="math inline">\(-(y-N)/(\varphi(q)N)\le R_{d,q}(y)-R_{d,q}(N)\le12(y-N)/y\)</span>）。証明は、下の筋のとおり：<span class="math inline">\(N\)</span> までの和と <span class="math inline">\(y\)</span> までの和が同じなので、差を <span class="math inline">\(\bigl(\sum_{n\le N}\lambda_{d,q}(n)\bigr)(y-N)/(yN)-\log(y/N)/\varphi(q)\)</span> と書き、チェビシェフの評価を <span class="math inline">\(N\)</span> に当てる。下界には <span class="math inline">\(\log(y/N)\le(y-N)/N\)</span> を使う（いまのコード <span class="src">grh-view</span> の証明を、書き手が読んだ）。実数での片側の評価に足す誤差は、<span class="math inline">\(26/y\)</span> から <span class="math inline">\(12/y\)</span> になった。短い版には、対応する補題が無い（短い版のデータは実数のスケールで、整数から実数への段が無い）。</p>
-<p><span class="math inline">\(d\)</span> を素数、<span class="math inline">\(q\)</span> を正の整数、<span class="math inline">\(y\ge1\)</span> とし、<span class="math inline">\(A_{d,q}(y)=\sum_{n\le y}\lambda_{d,q}(n)\)</span>（定義 <a class="ref" href="s-1-3.html#def:lambda">1.3</a>）とする。このとき <span class="math display">\[R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor) = A_{d,q}(y)\Bigl(\frac{1}{\lfloor y\rfloor}-\frac1y\Bigr) - \frac{\log y-\log\lfloor y\rfloor}{\varphi(q)},\]</span> したがって <span class="math display">\[-\frac{y-\lfloor y\rfloor}{\varphi(q)\,\lfloor y\rfloor} \le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor) \le \frac{12\,(y-\lfloor y\rfloor)}{y},\]</span> とくに <span class="math inline">\(-1/\lfloor y\rfloor\le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor)\le12/y\)</span>。</p>
+<h2 id="s-5-8"><span class="secno" data-lv="1">5.8</span> 変えた後に、何に依るか</h2>
+<p>最後の定理（定理 <a class="ref" href="s-4-3.html#thm:grh">4.39</a>）が、主不等式の外で依る解析数論の結果を、いまと、変えた後で並べる。この節は、結果ごとの一覧と、注釈の文献を本体とする。非零性の事実を強さで並べ、段ごとに、どの強さを入力に使うかを見た整理は、節「使う事実の強さと、代わりの議論の難しさ」 に在り、ここでは重ねない。「注釈」の欄は、Lean のファイルの注釈の原文の言い方と、注釈が挙げる文献で、既知の結果かどうかを、この文書で判定したものではない（調査の報告の 4 節と、書き手が注釈を読んだもの）。文献は、注釈に在るものだけを挙げる。MV は Montgomery–Vaughan, <em>Multiplicative Number Theory I</em>, 2007。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">結果</th>
+<th style="text-align: left;">いま</th>
+<th style="text-align: left;">変えた後</th>
+<th style="text-align: left;">注釈の言い方と文献</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">算術級数の素数定理（定理 <a class="ref" href="s-3-2.html#thm:pnt">3.14</a>）</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">Known result: “Prime number theorem in arithmetic progressions with an error term that saves every power of the logarithm. It is a case of the Siegel–Walfisz theorem.” MV Cor. 11.19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">タウバー型の定理（零点の無い領域から誤差項へ）</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">Known result: “the passage from a zero-free region to the error term of the prime number theorem.” MV Section 6.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">古典的な零点の無い領域</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使わない（A・B）</td>
+<td style="text-align: left;">Known result: “the classical zero-free region, in the crude form with a power of the logarithm that the 3-4-1 inequality gives directly.” MV ch. 11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(L\)</span> 関数の増え方</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使わない（A・B）</td>
+<td style="text-align: left;">Known result: “the bound <span class="math inline">\(L(s,\chi)\ll\log(N|s|)\)</span> near re <span class="math inline">\(s=1\)</span> and away from the pole. It is proved here for <span class="math inline">\(\mathsf{f}_\chi\)</span> and with a square in place of the first power.” MV Lemma 10.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">窓の補題（注意 <a class="ref" href="s-5-2.html#rem:plan-window">5.5</a>）</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">短い版：“Localised one-sided bounds and sign changes for prime-sum errors are known. Related work: Pintz, On the sign changes of <span class="math inline">\(\pi(x)-\mathrm{li}(x)\)</span>, 1976–78; Kaczorowski, On sign-changes in the remainder-term of the prime-number formula, 1984.” 短い版の <span class="src">grh-compact/REFERENCES.md</span> では、Pintz は “not compared, no place given”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span> の近くの円板での非零性（注意 <a class="ref" href="s-5-4.html#rem:plan-disc">5.12</a>）</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">短い版の素数の窓のファイルの冒頭：“From a small zero-free disc at 1, this file only finds one prime …”。円板そのものの文献は、注釈に無い</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">固定した円板での上界（注意 <a class="ref" href="s-5-4.html#rem:plan-Lbound">5.11</a>）とテータ級数</td>
+<td style="text-align: left;">テータ級数だけ使う（<span class="math inline">\(d\)</span> の選び方）</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">テータ級数のファイル：Known result: “the transformation formula and the Mellin transform of the theta series of a Dirichlet character.” Davenport; MV ch. 10。上界そのものの文献は、注釈に無い</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3-4-1 の不等式</td>
+<td style="text-align: left;">使う（零点の無い領域の中）</td>
+<td style="text-align: left;">使う（円板の中）</td>
+<td style="text-align: left;">零点の無い領域の注釈の文言に “the 3-4-1 inequality”。Mathlib の <code>norm_LFunction_product_ge_one</code>。文献の名前は無い</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(L(1,\chi)\ne0\)</span>（主指標でない指標。一点での非零性）</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う（窓の補題、素数の窓の実の指標の所、極の型の <span class="math inline">\(s=1\)</span>、定理 <a class="ref" href="s-4-3.html#thm:grh">4.39</a> の (0)）</td>
+<td style="text-align: left;">Mathlib の <code>LFunction_apply_one_ne_zero</code>。注釈に文献は無い</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s=1\)</span> の、ほかの点 <span class="math inline">\(1+it\)</span>（<span class="math inline">\(t\ne0\)</span>）での非零性</td>
+<td style="text-align: left;">議論として使う（段ごとは、節「使う事実の強さと、代わりの議論の難しさ」 の二つめの表）</td>
+<td style="text-align: left;">議論としては、<span class="math inline">\(d\)</span> の選び方の場合分けだけで、外せる（同じ表）。Lean の依存には名前が残る</td>
+<td style="text-align: left;">Mathlib の <code>LFunction_ne_zero_of_one_le_re</code>。注釈に文献は無い</td>
+</tr>
+</tbody>
+</table></div>
 </div>
-<p>書き手の計算（定義 <a class="ref" href="s-1-3.html#def:R">1.5</a> と、Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L77"><code>primeRemainder</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L58"><code>lambdaKSum</code></a> の定義に照らした）。<span class="math inline">\(R_{d,q}(z)=\sum_{n\le z}\lambda_{d,q}(n)(1/n-1/z)-\log z/\varphi(q)-c_{d,q}\)</span> で、和の範囲 <span class="math inline">\(\{n:n\le z\}\)</span> は、<span class="math inline">\(z=y\)</span> でも <span class="math inline">\(z=\lfloor y\rfloor\)</span> でも同じ <span class="math inline">\(\{1,\dots,\lfloor y\rfloor\}\)</span> である。だから <span class="math inline">\(1/n\)</span> の項と <span class="math inline">\(c_{d,q}\)</span> は打ち消し合い、残るのが上の等式である。</p>
-<ul>
-<li><p>上から：第二項は <span class="math inline">\(0\)</span> 以下。第一項の和の範囲は <span class="math inline">\(\{1,\dots,\lfloor y\rfloor\}\)</span> なので <span class="math inline">\(A_{d,q}(y)=A_{d,q}(\lfloor y\rfloor)\)</span>。<span class="math inline">\(\lambda_{d,q}\le2\Lambda\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L97"><code>lambdaKResidueClass_le_two_mul_vonMangoldt</code></a>）と、チェビシェフの評価 <span class="math inline">\(\sum_{n\le z}\Lambda(n)\le6z\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/PrimeSums/VonMangoldtSums.lean#L20"><code>sum_Icc_vonMangoldt_le_six_mul</code></a>）を <span class="math inline">\(z=\lfloor y\rfloor\)</span> で使って <span class="math inline">\(A_{d,q}(y)\le12\lfloor y\rfloor\)</span>。<span class="math inline">\(1/\lfloor y\rfloor-1/y=(y-\lfloor y\rfloor)/(y\lfloor y\rfloor)\)</span> なので、第一項は <span class="math inline">\(12(y-\lfloor y\rfloor)/y\)</span> 以下。</p></li>
-<li><p>下から：第一項は <span class="math inline">\(0\)</span> 以上（<span class="math inline">\(\lambda_{d,q}\ge0\)</span>）。第二項は、<span class="math inline">\(\log(1+h)\le h\)</span> から <span class="math inline">\(-\log(y/\lfloor y\rfloor)/\varphi(q)\ge-(y-\lfloor y\rfloor)/(\varphi(q)\lfloor y\rfloor)\)</span>。</p></li>
-</ul>
-<p>上からの評価 <span class="math inline">\(12/y\)</span> は、いまの版の主張（<span class="math inline">\(y\ge2\)</span> で <span class="math inline">\(26/y\)</span>）より強く、<span class="math inline">\(y\ge2\)</span> の仮定も要らない。下界の段では、<span class="math inline">\(\lambda_{d,q}\ge0\)</span>（注意 <a class="ref" href="s-1-3.html#rem:nonneg">1.4</a>）を使う。</p>
-<p><strong>前の下書きとの違い。</strong>この注意の前の下書きは、<span class="math inline">\(A_{d,q}(y)\le12y\)</span> とだけ見て、上からの評価を <span class="math inline">\(12/\lfloor y\rfloor\)</span>（<span class="math inline">\(y\ge2\)</span> で <span class="math inline">\(24/y\)</span>）にとどめ、調査の報告の「<span class="math inline">\(12/y\)</span>」と食い違うとしていた。<span class="math inline">\(A_{d,q}(y)=A_{d,q}(\lfloor y\rfloor)\)</span> に、チェビシェフの評価を <span class="math inline">\(\lfloor y\rfloor\)</span> で当てれば、報告のとおり <span class="math inline">\(12/y\)</span> が出る（書き手の計算）。</p>
-<p><strong>道 B の窓の点にも使える。</strong>上の両側の評価を、注意 <a class="ref" href="s-5-7.html#rem:plan-x1">5.10</a> のように向きを選んで使えば（<span class="math inline">\(q_0\)</span> の剰余には下からの評価、法 <span class="math inline">\(1\)</span> の剰余には上からの評価）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L110"><code>abs_primeRemainder_sub_le</code></a> は要らない。使い手を、いまの版の <span class="src">grh-snapshot/src/</span> の全体で <code>grep -rnw</code> して確かめた：</p>
-<ul>
-<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L45"><code>countError</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L50"><code>abs_countError_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L62"><code>intervalIntegrable_countError_div_sq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L77"><code>primeRemainder_eq_integral_countError_sub</code></a> の使い手は、<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean</span> の中だけ。</p></li>
-<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L110"><code>abs_primeRemainder_sub_le</code></a> の使い手は、同じファイルの <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L132"><code>abs_primeRemainder_exp_sub_le</code></a>（:142）と、床の補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L164"><code>primeRemainder_sub_primeRemainder_floor_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L172"><span class="src">New/OneSidedBound.lean:172</span></a>）の二つ。</p></li>
-<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L132"><code>abs_primeRemainder_exp_sub_le</code></a> の使い手は、素数定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L200"><code>eventually_abs_primeRemainder_le</code></a>（:214）だけ。</p></li>
-</ul>
-<p>だから、A（素数定理を消す）と C（床の補題を直接の計算にする）をすると、この六つ（ファイルの前半の五つと <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L132"><code>abs_primeRemainder_exp_sub_le</code></a>）は、どこからも使われなくなる（<code>grep</code> による。ビルドでは確かめていない）。直接の計算が使う <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/PrimeSums/VonMangoldtSums.lean#L20"><code>sum_Icc_vonMangoldt_le_six_mul</code></a>（いまの使い手は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L50"><code>abs_countError_le</code></a> だけ）と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L97"><code>lambdaKResidueClass_le_two_mul_vonMangoldt</code></a> は残る。</p>
-<p><strong>D。</strong><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L218"><code>tendsto_primeRemainder</code></a>（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）は、最後の定理に使われていない。素数定理の系として在るので、A と一緒に消える。ただし、定義 <a class="ref" href="s-1-3.html#def:R">1.5</a> の後の説明（「<span class="math inline">\(c_{d,q}\)</span> は、ちょうど <span class="math inline">\(R_{d,q}(x)\to0\)</span> となる定数」）と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L77"><code>primeRemainder</code></a> の docstring と <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a> の冒頭の注釈が、この定理を引いている。消すなら、その言い方を「<span class="math inline">\(c_{d,q}=\operatorname{Re}G_{d,q}(1)\)</span>」に直すか、「Lean では示していない」と断る。検査済みの版 <code>7bcc22901</code> でも、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L218"><code>tendsto_primeRemainder</code></a> は在り、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L77"><code>primeRemainder</code></a> の docstring と <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a> の冒頭の注釈は、まだ「<span class="math inline">\(R_q(x)\to0\)</span> となる定数」と書いている（<code>grh-view/</code> で見た）。レーン F の報告によれば、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Criterion.lean"><span class="src">New/Criterion.lean</span></a> にも、収束で定数を説明する注釈があり、項 8 で <span class="math inline">\(c=\operatorname{Re}G_q(1)\)</span> に直すのが整合する。</p>
+<p>（続き：いまも、変えた後も使うもの）</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">結果</th>
+<th style="text-align: left;">いま</th>
+<th style="text-align: left;">変えた後</th>
+<th style="text-align: left;">注釈の言い方と文献</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">素数の窓</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">Known result: “…It is a consequence of the Siegel–Walfisz theorem. Only one prime is found, in a long window, …” MV Cor. 11.19（短い版は “weak form of the Siegel-Walfisz theorem”）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">チェビシェフの評価</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L50"><code>abs_countError_le</code></a> の docstring に “by Chebyshev’s bound”。文献の名前は無い</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ラプラス変換の計算（直交性と部分和）</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">“computed by orthogonality of characters and partial summation. Source: Davenport, Multiplicative Number Theory”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ランダウの補題</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">Known result: “Landau’s lemma on Dirichlet integrals of one sign.” MV Lemma 15.1（Widder, The Laplace Transform, 1941, II Thm 5b）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">二次のひねりの零点密度</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">Known result: “zero density for quadratic twists by mean values over real characters.” Jutila, Acta Arith. 27 (1975); Heath-Brown, Acta Arith. 72 (1995)。Form here: “a weak density bound …”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ポリヤ・ヴィノグラードフの不等式</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">Known result: “the Pólya–Vinogradov inequality for sums of a non-principal Dirichlet character.” Pólya 1918, Vinogradov 1918; Davenport; MV Thm 9.18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ディリクレの発散 <span class="math inline">\(\sum_{p\equiv a}\log p/p=\infty\)</span></td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方の docstring：“played against the divergence of <span class="math inline">\(\sum\log p/p\)</span> over the class (Dirichlet)”。Mathlib の <code>not_summable_residueClass_prime_div</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">片側の評価から、零点の無い半平面</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">In the literature: “a one-sided bound for a weighted sum over primes <span class="math inline">\(\equiv1\)</span> modulo <span class="math inline">\(q\)</span> gives a zero-free half-plane if there are no real zeros.” Related work: Suzuki, arXiv 2411.07436, 2024; MV §15.1–15.2; Landau 1905</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">関数等式（半平面から臨界線へ）</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">Known result: “the passage from the half-plane to the critical line by the functional equation.”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Behrend 型の構成</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">Known result: “Behrend’s construction for several equations at once.” Shapira, Acta Arith. 2006（after Behrend, PNAS 32, 1946）; compare Alon–Shapira (2006), Lemma 4.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">類群の鳩の巣</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">使う</td>
+<td style="text-align: left;">文献は注釈に無い</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>一覧から消えるのは、上の四行：<strong>算術級数の素数定理、タウバー型の定理、古典的な零点の無い領域、<span class="math inline">\(L\)</span> 関数の増え方</strong>。入るのは、窓の補題と、<span class="math inline">\(s=1\)</span> の近くの円板（固定した円板での上界を含む）。残るものは、ディリクレの <span class="math inline">\(L(1,\chi)\ne0\)</span>（と、Mathlib の形では直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の全体。非零性の強さで見た整理は、節「使う事実の強さと、代わりの議論の難しさ」）、3-4-1 の不等式、テータ級数、ポリヤ・ヴィノグラードフ、零点密度、ランダウの補題、関数等式、Behrend 型の構成、類群の鳩の巣、チェビシェフの評価。素数の窓（ジーゲル–ウォルフィッツの弱い形）は残るが、入力が <span class="math inline">\(s=1\)</span> の近くのことだけになる。</p>
 
-<div class="pager"><span><a href="s-5-7.html">← 5.7 片側の評価（筋 3）</a></span><span><a href="sec-plan-line.html">5.9 後半は、直線 \(\operatorname{Re}s=1\) の上の非零性を、どこで使うか →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-plan-strength.html">← 5.7 使う事実の強さと、代わりの議論の難しさ</a></span><span><a href="s-5-9.html">5.9 大きさ：足した分と、消した分 →</a></span></div></main></div></body></html>

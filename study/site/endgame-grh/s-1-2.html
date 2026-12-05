@@ -36,18 +36,18 @@
 <tr class="odd">
 <td style="text-align: left;">Alpöge の証明</td>
 <td style="text-align: left;"><span class="math inline">\(\lambda_{d,q}(n)\)</span></td>
-<td style="text-align: left;">類 <span class="math inline">\(1\)</span> の、<span class="math inline">\(K\)</span> で非分裂の <br> 素数べき <span class="math inline">\(A_{d,q}(x)\)</span></td>
+<td style="text-align: left;">類 <span class="math inline">\(1\)</span> の素数べき <span class="math inline">\(n\)</span> で <br> <span class="math inline">\(\chi_K(n)\ne1\)</span> のもの <span class="math inline">\(A_{d,q}(x)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(x/\varphi(q)\)</span></td>
-<td style="text-align: left;">法 <span class="math inline">\(q\)</span> の <span class="math inline">\(L(s,\chi)\)</span> と <br> <span class="math inline">\(L(s,\chi\chi_K)\)</span></td>
+<td style="text-align: left;">法 <span class="math inline">\(q\)</span> の <span class="math inline">\(L(s,\chi)\)</span> と <br> <span class="math inline">\(L(s,\chi\chi_K)\)</span>（位数の差）</td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <p>三つ目が上の二つと違うのは、次の三点である。</p>
 <ol class="ol-plain">
-<li><p><strong>誤差そのものではなく、その平均を見る。</strong>剰余 <span class="math inline">\(R_{d,q}(x)\)</span> は、数え上げの誤差 <span class="math inline">\(A_{d,q}(t) - t/\varphi(q)\)</span> を、<span class="math inline">\(x\)</span> より先で重み <span class="math inline">\(1/t^2\)</span> で積分したものである。そのため指数が <span class="math inline">\(1\)</span> 下がる。</p></li>
-<li><p><strong>片側の評価だけを使う。</strong>上の二つは絶対値の評価 <span class="math inline">\(O(\cdot)\)</span> だが、主不等式から出るのは、上からの評価 <span class="math inline">\(R_{d,q}(x) \le x^{-1/2+\varepsilon}\)</span> だけである。片側だけで零点の無い領域が出るのは、ランダウの補題による（片側の評価そのものが、正値性を与える）。ただし、片側の評価からは見えない零点（ひねった <span class="math inline">\(L\)</span> 関数の、実軸の上の零点）があり、それは素数 <span class="math inline">\(d\)</span> の選び方で避ける（注意 <a class="ref" href="s-4-1.html#rem:residue-sign">4.7</a>）。</p></li>
-<li><p><strong>使う向きは一方だけ。</strong>上の二つは同値だが、Alpöge の証明で使うのは「誤差の評価 <span class="math inline">\(\Rightarrow\)</span> 零点が無い」の向きだけである。</p></li>
+<li><p><strong>誤差そのものではなく、その平均を見る。</strong>剰余 <span class="math inline">\(R_{d,q}(x)\)</span> は、<span class="math inline">\(x\)</span> までの和に係数 <span class="math inline">\(1/n-1/x\)</span> を付けたもの（数え上げ <span class="math inline">\(A_{d,q}\)</span> を重み <span class="math inline">\(1/t^2\)</span> で <span class="math inline">\(1\)</span> から <span class="math inline">\(x\)</span> まで積分したもの）から、主項と定数を引いたものである。そのため指数が <span class="math inline">\(1\)</span> 下がる。この重みの素数定理を認めれば、<span class="math inline">\(R_{d,q}(x)\)</span> は、<span class="math inline">\(x\)</span> より先の誤差の、重み <span class="math inline">\(1/t^2\)</span> の平均（の符号を変えたもの）と読める（解釈 <a class="ref" href="s-1-3.html#int:R-tail">1.11</a>）。</p></li>
+<li><p><strong>片側の評価だけを使う。</strong>上の二つは絶対値の評価 <span class="math inline">\(O(\cdot)\)</span> だが、主不等式から出るのは、上からの評価 <span class="math inline">\(R_{d,q}(x) \le x^{-1/2+\varepsilon}\)</span> だけである。片側だけで零点の無い領域が出るのは、ランダウの補題による（片側の評価そのものが、正値性を与える）。ただし、片側の評価からは見えない零点（ひねった <span class="math inline">\(L\)</span> 関数の、実軸の上の零点）があり、それは素数 <span class="math inline">\(d\)</span> の選び方で避ける（解釈 <a class="ref" href="s-4-1.html#rem:residue-sign">4.10</a>）。</p></li>
+<li><p><strong>同値ではなく、使う向きは一方だけ。</strong>上の二つは同値だが、三つ目では「零点の位置 <span class="math inline">\(\Rightarrow\)</span> 誤差の評価」の向きしか、そのままでは言えない（誤差に現れるのは、二種類の零点の位数の差で、打ち消し合いうる）。Alpöge の証明で使うのは、逆の「誤差の評価 <span class="math inline">\(\Rightarrow\)</span> 零点が無い」の向きで、打ち消し合いは、素数 <span class="math inline">\(d\)</span> を類の中で動かして避ける。</p></li>
 </ol>
 <p>以下、上の二つと同じ順に述べる：重みと数え上げ（定義 <a class="ref" href="s-1-1.html#def:vonmangoldt">1.1</a>、<a class="ref" href="s-1-1.html#def:chebyshev">1.2</a> にあたる）、主項と零点（素数定理と GRH にあたる）、そのあとに違いの三点。</p>
 
