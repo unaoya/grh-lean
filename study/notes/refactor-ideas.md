@@ -1638,3 +1638,16 @@ Lean の側の候補：
 パラメータの合同式の、二つの形を一つに：正の偶数 q₀ で、(d ≡ q₀/2 − 1 [MOD q₀]) ↔ (q₀ ∣ 2(d+1) ∧ ¬ q₀ ∣ d+1)（順向きは既存の `New.dvd_two_mul_succ_and_not_dvd_succ`、逆向きは F が一時ファイルで Lean に通した）。案：`FieldTower.lean` の `Parameters` の欄を `d_modEq : d ≡ q₀/2 − 1 [MOD q₀]` にし、いまの `Parameters.q₀_dvd_and_not_dvd` を、同じ署名の、導く補題にする（使い手は、その補題を使う）。文書のパラメータの定義は、もう d ≡ q₀/2 − 1 (mod q₀) と書いているので、Lean が文書の形に揃う。
 
 五つのレーンの、当てはめの三分けの合計（2026-12-05 夕方）：D についての事実 141、略記とその補題 19、途中の定理 177。
+
+## 2026-12-05 追記：ヤング図形の行と列の地図を作り、文書に入れた時に出た、Lean の側の考え（主不等式の側。五つのレーンの持ち場。まだ依頼していない）
+
+調べの記録は、公開しない場所 study/private/young-diagram/young-diagram-map.md。要点：図形は列の本数 `columnCountsAt` で定義し、行は `diagramWeight` で読む。大きさ（無限素点）は行で数え（`jetRowSize`、`rowSizeSumAt`）、割り切れ方（有限素点）は列の本数と箱の数で数える（`predictedDivisibility`、`columnBoxOverlapBound`、`DiagramWeightBounds`）。
+
+- `firstRowExcessAt`（注釈は long-row excess）：中身は、長い行の長さ＝高さ 1 の列の本数 a·[τ ∈ Φ_a]。文書の「超過」（m(s_∞(a) − s_main)）とぶつかる。名前の案：`heightOneCountAt`、`longRowLengthAt`。使い手は 151。
+- 直接の使い手の無い宣言：`New.Data.liftDiagram`、`liftDiagramAt_columnStageRank_le`、`doubledRowParameterAt_columnStageRank_add`、`_sub_one`（最後の定理の閉包は、未確認）。
+- `rowCollisionSum`、`IsCollision` の注釈で「行」と「列」が混ざっている。
+- `lowColumnCount`、`lowBoxCount` の low は「高さが N 未満」の意で、実際に数えるのは高さ k 以上の列。逆の印象を与える。
+- `hookNumber`：中身は最高ウェイトのベクトルのノルム（一行の図形では ∏ ℓ!）。次元ではない。一般の図形でフック長の積と同じかは、示されていない。
+- 行の長さの途中の上界 ℓ ≤ ℓ^main + (j+1)Δ + Δ/2 が、証明の中の局所の事実にとどまっている（文書が引くので、補題にできる）。
+- 「高い列で箱を失う分 ＋ e_m ＝ −m·halfGap」を直接述べる補題が無い（いまは二つの補題の差）。
+- `columnCountAt` の注釈の (k+t+1)/2 を、`cast_columnCountAt_rank` と同じ n₁/2 の形に。

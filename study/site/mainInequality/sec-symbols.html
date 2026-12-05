@@ -233,7 +233,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\kappa_X\)</span>、<span class="math inline">\(\ell_{\tau,i}(n)\)</span></td>
-<td style="text-align: left;">ヤング図形（列の高さと本数）。行の長さ <span class="math inline">\(\ell_{\tau,i}(n) = \sum_{i &lt; h &lt; n}\kappa_{X,\tau}(h)\)</span></td>
+<td style="text-align: left;">ヤング図形（列の高さと本数）。行の長さ <span class="math inline">\(\ell_{\tau,i}(n) = \sum_{i &lt; h &lt; n}\kappa_{X,\tau}(h)\)</span>。高さ <span class="math inline">\(1\)</span> の列 <span class="math inline">\(\kappa_{X,\tau}(1)\)</span> が長い行、高さ <span class="math inline">\(k\)</span> の列 <span class="math inline">\(\kappa_{X,\tau}(k)\)</span> が短い行（行と列の辞書は解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">2.2.5</a>）</td>
 <td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">2.2.3</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/YoungDiagram/General/TowerWeights.lean#L35"><code>SchurModule.columnCountAt</code></a></td>
 </tr>
@@ -252,19 +252,19 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(K_j\)</span></td>
 <td style="text-align: left;">レベル：整、<span class="math inline">\(\pi_M\)</span> の上で <span class="math inline">\(\equiv 1\)</span>、最後の行 <span class="math inline">\(\equiv (0, \dots, 0, 1) \bmod \pi_N\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.5</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceLevel.lean#L47"><code>levelX</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\bar{\mathsf G}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.9</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(e_0\)</span>、<span class="math inline">\(\tilde{e}_0\)</span></td>
 <td style="text-align: left;">良い型の中心の冪等元。<span class="math inline">\(\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.9</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean#L151"><code>Data.e₀</code></a></td>
 </tr>
 <tr class="even">
@@ -301,37 +301,37 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}_X\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}(X_0)^{K_0}\)</span>（源の保型形式）</td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.5</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceForms.lean#L28"><code>SourceForm</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{\varphi \in \mathcal{A}_X : \sum_{i=0}^{p_N-2}R(z_w)^i\varphi = 0\ (\forall\,w \in P_N)\}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.5</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L471"><code>RamifiedSourceForm</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\|\xi\|_{\iota,g}\)</span></td>
 <td style="text-align: left;">ゲージ <span class="math inline">\(\max_I|(\rho_j(g_\iota^{-1})\iota(\xi))_I|_p\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.5</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L149"><code>weylGauge</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,p, \iota, g)\}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.5</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">2.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/Integrality.lean#L36"><code>integralRamified</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(U(Y_0)(\mathbb{A})\)</span> の上の、型 <span class="math inline">\(\varsigma\)</span>、レベル <span class="math inline">\(K^{\mathrm{pr}}\)</span> の保型形式</td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.9</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L70"><code>PrincipalForm</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{T}\)</span>、<span class="math inline">\(\mathrm{dim}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span>、<span class="math inline">\(\mathrm{dim} = \dim_{\mathbb{C}}\mathcal{T}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">2.2.9</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L88"><code>TargetForm</code></a></td>
 </tr>
 <tr class="even">
@@ -641,7 +641,7 @@
 <h4 id="同じ文字で別のものを指す所">同じ文字で、別のものを指す所</h4>
 <p>本文では、文脈で区別している。主なもの：</p>
 <ul>
-<li><p><span class="math inline">\(d\)</span>：素数（<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>）。目標の次元は <span class="math inline">\(\dim\mathcal{T}\)</span>（式の中では <span class="math inline">\(\mathrm{dim}\)</span>。<a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a> の断り）で、<span class="math inline">\(d\)</span> では書かない。<a class="ref" href="part-C.html#part:C">8</a> 以降では、射影の分母 <span class="math inline">\(d_p\)</span>、<span class="math inline">\(d = (d_p)_p\)</span> もある。</p></li>
+<li><p><span class="math inline">\(d\)</span>：素数（<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>）。目標の次元は <span class="math inline">\(\dim\mathcal{T}\)</span>（式の中では <span class="math inline">\(\mathrm{dim}\)</span>。<a class="ref" href="sec-stage-spaces.html#def:target">2.2.9</a> の断り）で、<span class="math inline">\(d\)</span> では書かない。<a class="ref" href="part-C.html#part:C">8</a> 以降では、射影の分母 <span class="math inline">\(d_p\)</span>、<span class="math inline">\(d = (d_p)_p\)</span> もある。</p></li>
 <li><p><span class="math inline">\(w\)</span>：重さ <span class="math inline">\(w(\tau)\)</span> と、<span class="math inline">\(E\)</span> の有限素点 <span class="math inline">\(w\)</span>（<span class="math inline">\(w \in P_N\)</span>、<span class="math inline">\(w \mid \pi_M\)</span>）。<span class="math inline">\(\bar{w}\)</span> も、重さの幾何平均と、素点の共役の二つ（<a class="ref" href="sec-stage-data.html#def:MI-primes">2.1.3</a>）。</p></li>
 <li><p><span class="math inline">\(V_j\)</span>：ワイル加群（<a class="ref" href="sec-stage-spaces.html#sub:def:forms">2.2.3</a>）と、補助の空間（<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">8.3.1</a>）。</p></li>
 <li><p><span class="math inline">\(t\)</span>：<span class="math inline">\(t = 5r\)</span> と、線形形式 <span class="math inline">\(t\)</span>（<a class="ref" href="sec-stage-maps.html#def:poincare">2.3.1</a>）、平行移動の集合 <span class="math inline">\(t \subset \bar{\mathsf G}\)</span>（<a class="ref" href="sec-MI-application.html#sec:MI-inputs">2.5.1</a>）、<span class="math inline">\(\bar{\mathsf G}\)</span> の元 <span class="math inline">\(t\)</span>。</p></li>
@@ -650,7 +650,7 @@
 <li><p><span class="math inline">\(M\)</span> は <span class="math inline">\(p_0p_1\)</span>、<span class="math inline">\(E\)</span> は CM 体、<span class="math inline">\(R_q\)</span> は素数の和の剰余だけに使う。抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">1.3.2</a>）の量は、頭が大文字の <span class="math inline">\(\mathrm{Main}\)</span>、<span class="math inline">\(\mathrm{Rem}\)</span>（当てはめると <span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(m\cdot\mathrm{rem}\)</span>）と、誤差 <span class="math inline">\(\mathrm{Err}\)</span>、<span class="math inline">\(\mathrm{Err}_p\)</span>、補うベクトルの大きさ <span class="math inline">\(b_{\mathrm{aux}}\)</span> で書く（<a class="ref" href="sec-MI-assembly.html#sec:MI-check">4.7.1</a> の表）。</p></li>
 <li><p><span class="math inline">\(G\)</span>：利得の和と、群 <span class="math inline">\(G_j\)</span>、<a class="ref" href="part-C.html#part:C">8</a> の <span class="math inline">\(G(\vartheta)\)</span>（<a class="ref" href="sec-C-hecke.html#def:C-G">8.8.1</a>）。<span class="math inline">\(F\)</span>：体積の逆数と、保型形式 <span class="math inline">\(F\)</span>（<a class="ref" href="sec-stage-spaces.html#sub:def:forms">2.2.3</a>）。<a class="ref" href="part-tools.html#part:tools">3</a> の、局所的な <span class="math inline">\(F(\varpi z)\)</span>（正規形）と <span class="math inline">\(F_{c,\phi}\)</span>（テータ関数のテイラー級数）。</p></li>
 <li><p><span class="math inline">\(\varpi\)</span>：<span class="math inline">\(p\)</span> の上の素元 <span class="math inline">\(\pi_p\)</span> の、決まった冪根（正規形。解釈 <a class="ref" href="sec-jet.html#int:sfin-birth">3.4.9</a>。定義 <a class="ref" href="sec-jet.html#def:predicted">3.4.4</a> の <span class="math inline">\(\varpi_p\)</span>）と、似た記号の別物 <span class="math inline">\(\varpi_{\mathrm{jet}}\)</span>（テータ関数のテイラー級数の変数の尺度。周期から決まる複素数。定義 <a class="ref" href="sec-jet.html#def:jetmatrix">3.4.1</a>）。<span class="math inline">\(v_p\)</span> と <span class="math inline">\(v(\pi_p)\)</span> は同じもの（<span class="math inline">\(\pi_p\)</span> の付値。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeNotation.lean#L93"><code>piPrimeValuation</code></a>）で、文書では <span class="math inline">\(v_p\)</span> と書く。<span class="math inline">\(I_p \subset I_p^{\circ}\)</span>（正の元だけ。違うのは <span class="math inline">\(p = d\)</span> の <span class="math inline">\(e = 0\)</span>）。</p></li>
-<li><p><span class="math inline">\(c\)</span>：共体積、行の長さ <span class="math inline">\(c(\tau)\)</span>、類 <span class="math inline">\(c \bmod q\)</span>、座標 <span class="math inline">\(c\)</span>。<span class="math inline">\(L\)</span>：誤差の量 <span class="math inline">\(u\log b\)</span> と、<span class="math inline">\(L\)</span> 値。<span class="math inline">\(\Lambda\)</span>：フォン・マンゴルトの関数と、格子 <span class="math inline">\(\Lambda\)</span>（<a class="ref" href="sec-MI-tool.html#sec:MI-picture">1.3.3</a>）。</p></li>
+<li><p><span class="math inline">\(c\)</span>：共体積、臨界の組の重さ <span class="math inline">\(c(\tau)\)</span>（階数 <span class="math inline">\(1\)</span> の持ち上げの行の長さは <span class="math inline">\(c(\tau) - z\)</span>）、類 <span class="math inline">\(c \bmod q\)</span>、座標 <span class="math inline">\(c\)</span>。上の列の、高さ <span class="math inline">\(k\)</span> の列の本数は <span class="math inline">\(\kappa_{X,\tau}(k)\)</span> と書き、<span class="math inline">\(c(\tau)\)</span> とは書かない（解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">2.2.5</a>）。<span class="math inline">\(L\)</span>：誤差の量 <span class="math inline">\(u\log b\)</span> と、<span class="math inline">\(L\)</span> 値。<span class="math inline">\(\Lambda\)</span>：フォン・マンゴルトの関数と、格子 <span class="math inline">\(\Lambda\)</span>（<a class="ref" href="sec-MI-tool.html#sec:MI-picture">1.3.3</a>）。</p></li>
 </ul>
 <h4 id="用語の対応古い呼び名といまの呼び名">用語の対応：古い呼び名と、いまの呼び名</h4>
 

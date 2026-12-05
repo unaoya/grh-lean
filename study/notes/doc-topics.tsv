@@ -22,6 +22,10 @@ data	データ：数と体	2 章
 special-primes-def	三つの特別な素数：定義と短い読み	2 章
 spaces-signs	二つの列の空間、次元と符号（数）	2 章
 forms	空間と保型形式、ヤング図形（定義）	2 章
+young-dict	ヤング図形の行と列の辞書（列で定義し、行で読む。持ち上げ一本で足されるもの。言葉の対応）	2 章
+young-count	ヤング図形の二通りの数え方（大きさは行、割り切れ方は列と箱）。実際の行の長さと主な長さ	2 章
+young-toy	ヤング図形の小さい例（m = 4。おもちゃの数）	2 章
+diagram-parts-terms	図形の部分ごとに、六つの項のどこに入るか	III 部の頭
 maps	ポアンカレ写像、目標への写像	2 章
 quantities	主な量 s_∞、s_fin、main、rem の定義と読み	2 章
 rem-reading	rem は何のずれか、重さ w がどの類をどこまで数えるか、s_main	2 章

@@ -12,8 +12,65 @@
 <p class="caption">図 1：積公式の六つの項（解釈 <a href="#int:MI-fourparts" data-reference-type="ref" data-reference="int:MI-fourparts">[int:MI-fourparts]</a> の表）と、打ち消し合う組。青い線で結んだ二組が、同じ種類の素点の中で消える：短い行の大きさ（無限素点。<span class="math inline">\(y\)</span> と <span class="math inline">\(F\)</span>）と、短い行の割り切れ方（有限素点。<span class="math inline">\(y\)</span> と <span class="math inline">\(F\)</span>）。本数の差 <span class="math inline">\(\mathrm{dim} - n\)</span> の分は、<span class="math inline">\((n - \mathrm{dim})\,\mathrm{main} \le 0\)</span> として捨てる。長い行（赤）には、<span class="math inline">\(F\)</span> の側に相手が無く、大きさ <span class="math inline">\(s_{\mathrm{main}}\)</span>（超過は <span class="math inline">\(p_N\)</span> で払った後）と、割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> のずれが、<span class="math inline">\(-n\,m\cdot\mathrm{rem}\)</span> として残る。<span class="math inline">\(F\)</span> の有限素点の欄は、上界（以下）。</p>
 <p><span class="anchor" id="fig:MI-sixterms"></span></p>
 </div>
-<div class="env ex" data-num="1.5.1" id="int:MI-fourparts"><p class="env-head"><span class="env-name">解釈 1.5.1</span><span class="env-title">（同じ種類の素点どうしで、<span class="math inline">\(y\)</span> と <span class="math inline">\(F\)</span> が打ち消し、長い行のずれだけが残る）</span></p>
-<p><span class="anchor" id="int:MI-product-lower"></span><span class="anchor" id="int:MI-cancel-condition"></span> 持ち上げた形式の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」を、ヤング図形の行ごとに足す。行は二種類：短い行（長さ <span class="math inline">\(w(\tau)\)</span>。<span class="math inline">\(k\)</span> 本）と、長い行（長さ <span class="math inline">\(a\)</span>。<span class="math inline">\(a\)</span> の素点 <span class="math inline">\(\Phi_a\)</span> だけ）。主な量は、短い行の和 <span class="math inline">\(\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span> で、長い行のずれは <span class="math inline">\(\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span> である（<span class="math inline">\(s_\infty\)</span> は大きさ、<span class="math inline">\(s_{\mathrm{fin}}\)</span> は割り切れ方、<span class="math inline">\(s_{\mathrm{main}}\)</span> は <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の平均の主項。定義 <a class="ref" href="sec-stage-quantities.html#def:quantities">2.4.1</a>、<a class="ref" href="sec-stage-data.html#def:MI-primes">2.1.3</a>）。積公式の和に入る主な項を、因子と素点の種類で並べると（持ち上げ <span class="math inline">\(m\)</span> 本ぶん。ノルムの二乗の単位。誤差と、<span class="math inline">\(G - \hat{G}\)</span> を省く）</p>
+<div class="env ex" data-num="1.5.1" id="int:MI-parts-terms-main"><p class="env-head"><span class="env-name">解釈 1.5.1</span><span class="env-title">（図形の部分ごとに、どの項に入るか）</span></p>
+<p> 持ち上げた形式の重さは、ヤング図形である（列と行の言葉は、解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">2.2.5</a>）。図形の部分ごとに、積公式の六つの項のどこに入るかを並べる（主な三つの部分だけ。<span class="math inline">\(y\)</span> 一本・<span class="math inline">\(F\)</span> 一次元あたり、持ち上げ <span class="math inline">\(m\)</span> 本ぶん。ノルムの二乗の単位。<span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_{\mathrm{fin}}\)</span>、<span class="math inline">\(s_{\mathrm{main}}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span> は定義 <a class="ref" href="sec-stage-quantities.html#def:quantities">2.4.1</a>）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 14%" />
+<col style="width: 15%" />
+<col style="width: 3%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">図形の部分</th>
+<th style="text-align: left;"><span class="math inline">\(y\)</span>・無限</th>
+<th style="text-align: left;"><span class="math inline">\(y\)</span>・有限</th>
+<th style="text-align: left;"><span class="math inline">\(z\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span>・無限</th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span>・有限</th>
+<th style="text-align: left;">残るもの</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">長い行：高さ <span class="math inline">\(1\)</span> の列 <span class="math inline">\(a\)</span> 本（<span class="math inline">\(\tau \in \Phi_a\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(+\,m\,\#\Phi_a\)</span> <span class="math inline">\(s_\infty(a)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\sum_{\tau \in \Phi_a}\)</span> <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">無い</td>
+<td style="text-align: left;">無い</td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\cdot\mathrm{rem}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">長い行の分岐：<span class="math inline">\(X_m \to Y_m\)</span> で、高さ <span class="math inline">\(1\)</span> の列が全部、箱を失う</td>
+<td style="text-align: left;"><span class="math inline">\(-\,\#\Phi_a\,a\log p_N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> で割る分は、格子の取り替えで、整のまま</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">端数 <span class="math inline">\(\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}})\)</span> <span class="math inline">\(- a\log p_N\bigr)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">短い行：高さ <span class="math inline">\(k\)</span> の列 <span class="math inline">\(\approx w(\tau)\)</span> 本（箱 <span class="math inline">\(\approx k\,w(\tau)\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(+\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_{\mathrm{fin}}(w(\tau), \tau)\)</span> 以下</td>
+<td style="text-align: left;"><span class="math inline">\((n - \mathrm{dim})\)</span> <span class="math inline">\(\mathrm{main} \le 0\)</span>（捨てる）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>長い行の二つの行を合わせると、<span class="math inline">\(y\)</span> の無限素点の <span class="math inline">\(m\,\#\Phi_a\,s_\infty(a)\)</span> が、<span class="math inline">\(m\,\#\Phi_a\,s_{\mathrm{main}}\)</span>（<span class="math inline">\(\mathrm{rem}\)</span> の中に入る）と、端数に分かれる（解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-excess-shift">2.4.4</a>）。誤差に入る細かい部分（第 <span class="math inline">\(0\)</span> 行に乗った高さ <span class="math inline">\(k\)</span> の列、高い列、高さ <span class="math inline">\(1\)</span> 以外の列の本数、箱の数、衝突、印の素点、<span class="math inline">\(Y_m\)</span> の高い列、<span class="math inline">\(X_0\)</span> の箱、補助の道の図形）まで含めた表と、各欄の Lean の根拠は、第 III 部の前置きの解釈 <a class="ref" href="sec-MI-ground.html#int:MI-parts-terms">4.7.9</a>。</p>
+</div>
+<div class="env ex" data-num="1.5.2" id="int:MI-fourparts"><p class="env-head"><span class="env-name">解釈 1.5.2</span><span class="env-title">（同じ種類の素点どうしで、<span class="math inline">\(y\)</span> と <span class="math inline">\(F\)</span> が打ち消し、長い行のずれだけが残る）</span></p>
+<p><span class="anchor" id="int:MI-product-lower"></span><span class="anchor" id="int:MI-cancel-condition"></span> 持ち上げた形式の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」を、ヤング図形の部分ごとに足す（大きさは行ごとに、割り切れ方は列と箱で数える。解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-count">2.2.6</a>）。部分は二種類：短い行（主な長さ <span class="math inline">\(w(\tau)\)</span>。<span class="math inline">\(k\)</span> 本。高さ <span class="math inline">\(k\)</span> の列が <span class="math inline">\(w(\tau)\)</span> 本ほど。実際の長さは、高い列の分だけ長く、はみ出しは誤差に入れる）と、長い行（長さ <span class="math inline">\(a\)</span>。高さ <span class="math inline">\(1\)</span> の列 <span class="math inline">\(a\)</span> 本。<span class="math inline">\(a\)</span> の素点 <span class="math inline">\(\Phi_a\)</span> だけ）。主な量は、短い行の和 <span class="math inline">\(\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span> で、長い行のずれは <span class="math inline">\(\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span> である（<span class="math inline">\(s_\infty\)</span> は大きさ、<span class="math inline">\(s_{\mathrm{fin}}\)</span> は割り切れ方、<span class="math inline">\(s_{\mathrm{main}}\)</span> は <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の平均の主項。定義 <a class="ref" href="sec-stage-quantities.html#def:quantities">2.4.1</a>、<a class="ref" href="sec-stage-data.html#def:MI-primes">2.1.3</a>）。積公式の和に入る主な項を、因子と素点の種類で並べると（持ち上げ <span class="math inline">\(m\)</span> 本ぶん。ノルムの二乗の単位。誤差と、<span class="math inline">\(G - \hat{G}\)</span> を省く）</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -60,7 +117,7 @@
 </ul>
 <p><strong>打ち消しの条件。</strong>短い行が消えるには、<span class="math inline">\(y\)</span> の上界と <span class="math inline">\(F\)</span> の上界に、同じ量（一次元あたり <span class="math inline">\(m\,k\sum_\tau s_\infty(w(\tau))\)</span> と <span class="math inline">\(m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span>）が、誤差なしで出なければならない。無限素点では、内積公式による正確な値、有限素点では、jet の評価の鋭さ（上と下の評価の一致）で、主項が同じ二つの別の不等式を示している（仕組みと、<span class="math inline">\(y\)</span> の側と <span class="math inline">\(F\)</span> の側の違いの表は、解釈 <a class="ref" href="sec-jet.html#int:upper-lower-match">3.4.10</a>。何で合わせてあるかは、<a class="ref" href="sec-match-params.html#sec:match-params">4.1</a>。打ち消し合う量の種類は、解釈 <a class="ref" href="part-design.html#int:MI-param-roles">4.0.1</a> の終わり）。利得 <span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> は、差 <span class="math inline">\(G - \hat{G}\)</span> だけが残る。</p>
 </div>
-<div class="env ex" data-num="1.5.2" id="int:MI-ell"><p class="env-head"><span class="env-name">解釈 1.5.2</span><span class="env-title">（長さの上界 <span class="math inline">\(\ell\)</span> は、この勘定を、書き直したもの）</span></p>
+<div class="env ex" data-num="1.5.3" id="int:MI-ell"><p class="env-head"><span class="env-name">解釈 1.5.3</span><span class="env-title">（長さの上界 <span class="math inline">\(\ell\)</span> は、この勘定を、書き直したもの）</span></p>
 
 <ul>
 <li><p>Lean の式では、<span class="math inline">\(-m\cdot\mathrm{rem}\)</span> は、無限素点の上界（長さ <span class="math inline">\(\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon\)</span>。<span class="math inline">\(\ell\)</span> は、持ち上げた形式のノルムの二乗の上界の、対数）の中に見える。</p></li>

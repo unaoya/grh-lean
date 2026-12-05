@@ -14,7 +14,7 @@
 <li><p><strong>根拠の定理の一覧</strong>（2026-12-05）：調査の担当が、<code>grh-snapshot</code> で、宣言の主張と、証明の中での使われ方（どの補題を呼ぶか）を見て作った。書き手は、すべての名前が版に在ること、場所の行、共有の主な呼び出し（シーソー、正規形、良いひねり）を、確かめた。主張だけ見たもの、証明の一部だけ見たものは、表の場所の欄に書いた。「何を言うか」は、主張を短く写したもので、丸めていないが、一部は言葉で縮めた。「既知の結果」の欄は、Lean のファイルの注釈だけによる（書き手は、既知かどうかを判定していない）。</p></li>
 <li><p><strong>主張だけ見たもの</strong>：正規形 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean#L382"><code>CyclotomicTower.Parameters.hasNormalForm_atRoot</code></a>、シーソー恒等式 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1191"><code>New.Data.seesaw_identity</code></a>、周期の分母 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L112"><code>ThetaLift.IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing</code></a> など（表の場所の欄）。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a> は、主張も見ていない。<span class="math inline">\(p_N\)</span> での損（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L29"><code>ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting</code></a>）と例外の素数の欄の「何を言うか」は、指数の形だけを書き、損の量の式は写していない。</p></li>
 <li><p><strong>各項の上界の式</strong>は、表の頭の定理の主張から写した（組み立ての証明 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a> の本文と照らした）。</p></li>
-<li><p>決着していないことは、この前置きの終わりの解釈 <a class="ref" href="#int:MI-ch3-uncertain">4.7.9</a> に、まとめた。</p></li>
+<li><p>決着していないことは、この前置きの終わりの解釈 <a class="ref" href="#int:MI-ch3-uncertain">4.7.10</a> に、まとめた。</p></li>
 </ul>
 </div>
 <p><strong>一つの数 <span class="math inline">\(W\)</span> の、素点ごとの書き方。</strong>無限素点 <span class="math inline">\(\sigma\)</span> では、ひねらない形 <span class="math inline">\(F(1)\cdot\det\langle\Theta_1v, \Theta_1v\rangle\)</span>、有限素点 <span class="math inline">\(\iota\)</span>（<span class="math inline">\(p\)</span> の上）では、<span class="math inline">\(\iota\)</span> のための良いひねり <span class="math inline">\(\xi_\iota\)</span> での形 <span class="math inline">\(F(\xi_\iota)\cdot\det\langle\Theta_{\xi_\iota}v, \Theta_{\xi_\iota}v\rangle\)</span> で測る（解釈 <a class="ref" href="sec-MI-product.html#int:MI-product-why">1.4.1</a>）。素点 <span class="math inline">\(\iota\)</span> での <span class="math inline">\(W\)</span> の指数を <span class="math inline">\(\beta_p\)</span> と書くと（<span class="math inline">\(|\iota(W)|_p \le p^{\beta_p}\)</span>）、足し算である（補題 <a class="ref" href="sec-MI-tool.html#lem:C-product">1.3.9</a>）： <span class="math display">\[\beta_p\log p \;=\; 2\,e_p\log p \;+\; n&#39;\cdot\mathrm{aux}_p \;+\; \mathrm{chain}_p .\]</span> 記号：<span class="math inline">\(G\)</span> は利得の和、<span class="math inline">\(\hat{G}\)</span> はそれを整数に丸めた和（<a class="ref" href="sec-accounts.html#sec:accounts">4.2</a>）。<span class="math inline">\(\varepsilon\)</span>、<span class="math inline">\(I_0\)</span>、<span class="math inline">\(L\)</span>、<span class="math inline">\(E_{\mathrm{lift}}\)</span>、<span class="math inline">\(E_{\mathrm{scal}}\)</span> は誤差の量（<a class="ref" href="sec-MI-application.html#sec:MI-inputs">2.5.1</a>、<a class="ref" href="sec-MI-assembly.html#sec:MI-check">4.7.1</a>）。<span class="math inline">\(\mathrm{chain}_p = \mathrm{Err}_p\log p\)</span> は、素点ごとの <span class="math inline">\(F\)</span> の上界（(H3)。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean#L170"><code>ThetaLift.chainReciprocalLocalLogBound</code></a>）、<span class="math inline">\(\mathrm{aux}_p = c_p\log p\)</span> は、補うベクトルの分母（(H6)）、<span class="math inline">\(\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)\)</span> は、素数の和の、<span class="math inline">\(p\)</span> での項（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L256"><code>gain</code></a>。解釈 <a class="ref" href="sec-jet.html#int:sfin-birth">3.4.9</a>）。<span class="math inline">\(n&#39; = \mathrm{dim} - n\)</span> は、補うベクトルの本数。</p>
@@ -497,7 +497,169 @@
 <li><p>7 の枠組みは、保型形式もテータも使わない。文献の名前が注釈に在るのは、主に 4・5（<span class="math inline">\(L\)</span> 値、鋭さ）、3（二次モーメント）、7（行列式の評価）である。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="4.7.9" id="int:MI-ch3-uncertain"><p class="env-head"><span class="env-name">解釈 4.7.9</span><span class="env-title">（この前置きの、決着していないこと）</span></p>
+<div class="env ex" data-num="4.7.9" id="int:MI-parts-terms"><p class="env-head"><span class="env-name">解釈 4.7.9</span><span class="env-title">（図形の部分ごとに、どの項に入るか（全部の部分））</span></p>
+<p> <a class="ref" href="part-assembly.html#part:assembly">1</a> の解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-parts-terms-main">1.5.1</a> の表を、誤差に入る部分まで広げる。単位は、<span class="math inline">\(y\)</span> 一本・<span class="math inline">\(F\)</span> 一次元あたり、持ち上げ <span class="math inline">\(m\)</span> 本ぶん、ノルムの二乗。列と行の言葉は、解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">2.2.5</a>。各行の根拠（Lean）は、表の後に、行の番号で並べる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 9%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">図形の部分</th>
+<th style="text-align: left;"><span class="math inline">\(y\)</span>・無限</th>
+<th style="text-align: left;"><span class="math inline">\(y\)</span>・有限</th>
+<th style="text-align: left;"><span class="math inline">\(z\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span>・無限</th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span>・有限</th>
+<th style="text-align: left;">残るもの</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(1) 長い行：高さ <span class="math inline">\(1\)</span> の列 <span class="math inline">\(a\)</span> 本（<span class="math inline">\(\tau \in \Phi_a\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(+\,m\,\#\Phi_a\)</span> <span class="math inline">\(s_\infty(a)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\sum_{\tau \in \Phi_a}\)</span> <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">無い</td>
+<td style="text-align: left;">無い</td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\cdot\mathrm{rem}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(2) 長い行の分岐：高さ <span class="math inline">\(1\)</span> の列が全部、箱を失う</td>
+<td style="text-align: left;"><span class="math inline">\(-\,\#\Phi_a\,a\log p_N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> で割る分は、格子の取り替えで整のまま</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">端数 <span class="math inline">\(\le 32\,f\,a\log b\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(3) 短い行：高さ <span class="math inline">\(k\)</span> の列 <span class="math inline">\(\approx w\)</span> 本（箱 <span class="math inline">\(\approx k\,w\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(+\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+\,m\,k\sum_\tau\)</span> <span class="math inline">\(s_{\mathrm{fin}}(w(\tau), \tau)\)</span> 以下</td>
+<td style="text-align: left;"><span class="math inline">\((n - \mathrm{dim})\)</span> <span class="math inline">\(\mathrm{main} \le 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(4) 第 <span class="math inline">\(0\)</span> 行に乗った、高さ <span class="math inline">\(k\)</span> の列</td>
+<td style="text-align: left;"><span class="math inline">\(\log(a + w + 1)\cdot w\)</span> 程度</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(5) 高い列（高さ <span class="math inline">\(n_j\)</span>、<span class="math inline">\(\Delta - (t + 1)\)</span> 本）と、<span class="math inline">\(\kappa_{X,\tau}(k) - w(\tau)\)</span></td>
+<td style="text-align: left;">一行あたりの余り <span class="math inline">\(\le (\Delta/2)^2\)</span></td>
+<td style="text-align: left;">丸め <span class="math inline">\(\varepsilon = x^{60}\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(6) 高さ <span class="math inline">\(1\)</span> 以外の列の本数 <span class="math inline">\(a&#39;_\tau \approx w\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">損 <span class="math inline">\(\gamma_p\sum_\tau a&#39;_\tau\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(7) 箱の数 <span class="math inline">\(\mathrm{B}(\kappa)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tfrac12\mathrm{B}(\kappa)/L\)</span>（<span class="math inline">\(L = a + 1\)</span>）</td>
+<td style="text-align: left;">階乗の損（<span class="math inline">\(\log_p\mathrm{B}(\kappa)\)</span> を通して）</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(8) 長い行どうしの衝突（<span class="math inline">\(\tau, \tau&#39; \in \Phi_a\)</span>）</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">一つにつき <span class="math inline">\(-\,a/p^e\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(9) 印の素点で消した長い行</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">消した箱の利得を戻し、近くの損を払う</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差（例外の素数）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(10) 分岐で箱を失う高い列と、<span class="math inline">\(e_m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+\,f\,m\,\tfrac{\Delta}{2}\log p_N\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差（<span class="math inline">\(E_{\mathrm{res}}\)</span> の二つめの項）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(11) <span class="math inline">\(Y_m\)</span> の高い列（高さ <span class="math inline">\(\ge k\)</span>）の箱 <span class="math inline">\(\le f\,n_m^2\,\Delta\)</span></td>
+<td style="text-align: left;">分岐の行列のノルム <span class="math inline">\(E_{\mathrm{br}} = 6\,l\log l\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(12) <span class="math inline">\(X_0\)</span> の箱 <span class="math inline">\(\le f\,a\)</span></td>
+<td style="text-align: left;">源の短い形式の定数 <span class="math inline">\(B_0\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差 <span class="math inline">\(\log B_0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(13) 補助の道の図形</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">フック数 <span class="math inline">\(\le (L^L)^3\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">誤差（<span class="math inline">\(b_{\mathrm{aux}}\)</span>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>根拠</strong>（どれも、主張か定義を読んだ。(10) と <span class="math inline">\(E_{\mathrm{res}}\)</span> の対応は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean#L25"><code>ThetaLift.restrictionLogError</code></a> の定義と、それを <span class="math inline">\(m\,\Delta/2\)</span> で呼ぶ所（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean"><span class="src">New/UpperBound/Size/CompositeLiftSize.lean</span></a>）で確かめた）。</p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(y\)</span>・無限：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Sizes/RowSize.lean#L83"><code>ThetaLift.sum_tower_rowSizeSumAt_le</code></a> の主項（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L472"><code>New.Data.chainSize</code></a>）。<span class="math inline">\(y\)</span>・有限：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean#L32"><code>ThetaFunction.gainAtPrime</code></a> の一つめの項と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L166"><code>New.two_mul_sum_gainAtPrime_mul_log</code></a>。<span class="math inline">\(F\)</span> の側に無いのは、解釈 <a class="ref" href="sec-jet.html#int:upper-lower-match">3.4.10</a> の三つの理由。</p></li>
+<li><p>制限のスカラー（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean#L203"><code>New.Data.restrictToY</code></a>）の指数の和 <span class="math inline">\(\#\Phi_a\,a - f\,m\,\Delta/2\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/Weights.lean#L138"><code>SchurModule.sum_branchingWeightSumDiff_eq</code></a>）。<span class="math inline">\(p_N\)</span> の上の素点では <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ChainValuation.lean#L192"><code>New.Data.GaugeLe.restrictToY_of_diag</code></a>。端数は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean#L31"><code>ThetaLift.stirlingLevelExcess</code></a> と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L304"><code>New.mul_jetSize_sub_logMean_sub_logLevel_le</code></a>。</p></li>
+<li><p><span class="math inline">\(y\)</span>・無限：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean#L26"><code>ThetaLift.rowMainLengthAt</code></a> の短い部分。<span class="math inline">\(y\)</span>・有限：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean#L32"><code>ThetaFunction.gainAtPrime</code></a> の二つめの項（箱の数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean#L27"><code>SchurModule.lowBoxCount</code></a> <span class="math inline">\(\approx k\,w\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/YoungDiagram/General/DiagramWeightBounds.lean#L57"><code>ThetaFunction.DiagramWeightBounds</code></a>）。<span class="math inline">\(F\)</span> の側は、階数 <span class="math inline">\(1\)</span> の持ち上げの一行の図形で、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean#L156"><code>ThetaLift.chainReciprocalArchLogBound</code></a> と、<span class="math inline">\(2k\,\mathrm{fin}_p\log p\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumBounds.lean#L105"><code>ThetaFunction.sum_localPrimeSumTotal_mul_log_le</code></a>）。前置きの一覧の 4・5。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Kernels/JetRowCosts.lean#L50"><code>ThetaLift.jetRowSize_add_le</code></a>：<span class="math inline">\(s_\infty(\kappa_{X,\tau}(1) + w) \le s_\infty(\kappa_{X,\tau}(1)) + s_\infty(w) + \log(\kappa_{X,\tau}(1) + w + 1)\cdot w\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean#L41"><code>ThetaLift.rowSizeSlackAt</code></a> に入る（補題 <a class="ref" href="sec-connect.html#sub:thm:rows">5.4.4</a>）。</p></li>
+<li><p><span class="math inline">\(y\)</span>・無限：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Sizes/RowSize.lean#L16"><code>SchurModule.diagramWeight_le_rowMainLength_add_halfGap_sq</code></a> から <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean#L41"><code>ThetaLift.rowSizeSlackAt</code></a>。<span class="math inline">\(y\)</span>・有限：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/YoungDiagram/General/DiagramWeightBounds.lean#L57"><code>ThetaFunction.DiagramWeightBounds</code></a> の <span class="math inline">\(\varepsilon\)</span> が、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/DiagramComparison.lean#L37"><code>ThetaFunction.diagramComparisonLoss</code></a> の一つめの項 <span class="math inline">\(v_p\,f\,\lceil\log_p x_1\rceil\cdot 2\varepsilon\)</span> に入る。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/DiagramComparison.lean#L37"><code>ThetaFunction.diagramComparisonLoss</code></a> の二つめの項（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean#L23"><code>SchurModule.lowColumnCount</code></a>）。</p></li>
+<li><p><span class="math inline">\(y\)</span>・無限：定理 <a class="ref" href="sec-jet.html#thm:jetsize">3.4.3</a> の <span class="math inline">\(\tfrac12\sum\ell_{\tau,i}/L\)</span>（<span class="math inline">\(x^{50}\)</span> に入る。解釈 <a class="ref" href="sec-jet.html#int:jet">3.4.7</a>）。<span class="math inline">\(y\)</span>・有限：定理 <a class="ref" href="sec-jet.html#thm:jetdiv">3.4.6</a> (2) の <span class="math inline">\((\sum_{h &lt; n&#39;}h)\,f\,n&#39;(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/MinorDirectionJets.lean#L50"><code>directionJetFactorialLoss</code></a>）。図形には、箱の数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/Weil/ThetaExpansions/ThetaJets.lean#L117"><code>ThetaFunction.boxes</code></a> を通してだけ依る。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/DiagramComparison.lean#L22"><code>ThetaFunction.rowCollisionSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean#L48"><code>ThetaFunction.collisionSum</code></a>。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean#L31"><code>SchurModule.eraseHeightOne</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation.lean#L22"><code>New.markedNeighborLoss</code></a>（例外の素数。定義 <a class="ref" href="sec-stage-quantities.html#def:primenumbers">2.4.7</a> (4)）。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean#L25"><code>ThetaLift.restrictionLogError</code></a> の定義は <span class="math inline">\(E_{\mathrm{br}} + f\cdot(m\,\Delta/2)\cdot\log p_N\)</span>（定理 A(a) の証明が、重さのずらしに <span class="math inline">\(m\,\Delta/2\)</span> を入れる）。<span class="math inline">\(-m\,\Delta/2\)</span> の列の言葉は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/Weights.lean#L121"><code>SchurModule.branchingWeightSumDiff_eq_sum_columnLoss</code></a> と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/Weights.lean#L100"><code>SchurModule.branchingWeightSumDiff_eq_firstRowExcess_sub</code></a> の差（解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">4.2.3</a>）。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean#L139"><code>New.Data.tallColumnBoxBound</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean#L143"><code>New.Data.branchingLogNormSqBound</code></a>。長い行の箱は、ここに入らない。</p></li>
+<li><p>箱の数 <span class="math inline">\(\le f\,a\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/SourceDiagramBoxes.lean#L13"><code>SchurModule.sum_height_mul_columnCountsAt_le</code></a>）を、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/TheoremASpanning.lean#L155"><code>New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top</code></a> の証明が使う。</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/General/LinearAlgebra/SchurModule/WeylKernel.lean#L129"><code>SchurModule.hookNumber_le</code></a>（箱の数 <span class="math inline">\(\le L\)</span> なら、フック数 <span class="math inline">\(\le (L^L)^3\)</span>）。前置きの一覧の 6。</p></li>
+</ol>
+</div>
+<div class="env ex" data-num="4.7.10" id="int:MI-ch3-uncertain"><p class="env-head"><span class="env-name">解釈 4.7.10</span><span class="env-title">（この前置きの、決着していないこと）</span></p>
 
 <ul>
 <li><p><strong>jet の大きさの共通の補題。</strong>1（定理 A(a)）と 4（<span class="math inline">\(F\)</span> の無限素点）の評価が、共通の補題を経るかは、確かめていない（量 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L266"><code>jetSize</code></a> は同じ）。</p></li>

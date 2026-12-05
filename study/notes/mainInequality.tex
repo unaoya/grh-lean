@@ -722,11 +722,31 @@ $F$、有限素点 & $F(\xi_\iota)$ の大きさ（$\iota$ のための良いひ
 \end{figure}
 %% END YV67
 
+%% BLOCK id=CE1N kind=interp role=summary topic=diagram-parts-terms
+%%   lean=sum_tower_rowSizeSumAt_le,gainAtPrime,restrictToY,sum_branchingWeightSumDiff_eq,stirlingLevelExcess,rowMainLengthAt,DiagramWeightBounds
+%%   uses=ERTF,RSWB,7QKC basis=lean-statement collated=snap-20261205-2
+\begin{interpretation}[図形の部分ごとに、どの項に入るか]\label{int:MI-parts-terms-main}
+持ち上げた形式の重さは、ヤング図形である（列と行の言葉は、解釈~\ref{int:MI-young-dict}）。図形の部分ごとに、積公式の六つの項のどこに入るかを並べる（主な三つの部分だけ。$y$ 一本・$F$ 一次元あたり、持ち上げ $m$ 本ぶん。ノルムの二乗の単位。$s_\infty$、$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$\mathrm{rem}$ は定義~\ref{def:quantities}）。
+\begin{center}\footnotesize\setlength{\tabcolsep}{2pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.03\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+図形の部分 & $y$・無限 & $y$・有限 & $z$ & $F$・無限 & $F$・有限 & 残るもの \\
+\midrule
+長い行：高さ $1$ の列 $a$ 本（$\tau \in \Phi_a$） & $+\,m\,\#\Phi_a$ $s_\infty(a)$ & $-\,m\sum_{\tau \in \Phi_a}$ $s_{\mathrm{fin}}(a, \tau)$ & --- & 無い & 無い & $-\,m\cdot\mathrm{rem}$ \\[2pt]
+長い行の分岐：$X_m \to Y_m$ で、高さ $1$ の列が全部、箱を失う & $-\,\#\Phi_a\,a\log p_N$ & $p_N$ で割る分は、格子の取り替えで、整のまま & --- & --- & --- & 端数 $\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}})$ $- a\log p_N\bigr)$ \\[2pt]
+短い行：高さ $k$ の列 $\approx w(\tau)$ 本（箱 $\approx k\,w(\tau)$） & $+\,m\,k\sum_\tau$ $s_\infty(w(\tau))$ & $-\,m\,k\sum_\tau$ $s_{\mathrm{fin}}(w(\tau), \tau)$ & --- & $-\,m\,k\sum_\tau$ $s_\infty(w(\tau))$ & $+\,m\,k\sum_\tau$ $s_{\mathrm{fin}}(w(\tau), \tau)$ 以下 & $(n - \mathrm{dim})$ $\mathrm{main} \le 0$（捨てる） \\
+\bottomrule
+\end{tabular}
+\end{center}
+長い行の二つの行を合わせると、$y$ の無限素点の $m\,\#\Phi_a\,s_\infty(a)$ が、$m\,\#\Phi_a\,s_{\mathrm{main}}$（$\mathrm{rem}$ の中に入る）と、端数に分かれる（解釈~\ref{int:MI-excess-shift}）。誤差に入る細かい部分（第 $0$ 行に乗った高さ $k$ の列、高い列、高さ $1$ 以外の列の本数、箱の数、衝突、印の素点、$Y_m$ の高い列、$X_0$ の箱、補助の道の図形）まで含めた表と、各欄の Lean の根拠は、第 III 部の前置きの解釈~\ref{int:MI-parts-terms}。
+\end{interpretation}
+%% END CE1N
+
 %% BLOCK id=CPT5 kind=interp role=main topic=cancel-remain
 %%   lean=directionAmount_sub_remainder_add_two_mul_sum_gain_eq,two_mul_sum_gainAtPrime_mul_log,chainReciprocalArchLogBound,chainReciprocalLocalLogBound
-%%   uses=M7ZS,2VXT basis=lean-statement collated=snap-20261205-1
+%%   uses=M7ZS,2VXT,RSWB,CE1N basis=lean-statement collated=snap-20261205-2
 \begin{interpretation}[同じ種類の素点どうしで、$y$ と $F$ が打ち消し、長い行のずれだけが残る]\label{int:MI-fourparts}\label{int:MI-product-lower}\label{int:MI-cancel-condition}
-持ち上げた形式の「大きさ $-$ 割り切れ方」を、ヤング図形の行ごとに足す。行は二種類：短い行（長さ $w(\tau)$。$k$ 本）と、長い行（長さ $a$。$a$ の素点 $\Phi_a$ だけ）。主な量は、短い行の和 $\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ で、長い行のずれは $\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ である（$s_\infty$ は大きさ、$s_{\mathrm{fin}}$ は割り切れ方、$s_{\mathrm{main}}$ は $s_{\mathrm{fin}}(a, \tau)$ の平均の主項。定義~\ref{def:quantities}、\ref{def:MI-primes}）。積公式の和に入る主な項を、因子と素点の種類で並べると（持ち上げ $m$ 本ぶん。ノルムの二乗の単位。誤差と、$G - \hat{G}$ を省く）
+持ち上げた形式の「大きさ $-$ 割り切れ方」を、ヤング図形の部分ごとに足す（大きさは行ごとに、割り切れ方は列と箱で数える。解釈~\ref{int:MI-young-count}）。部分は二種類：短い行（主な長さ $w(\tau)$。$k$ 本。高さ $k$ の列が $w(\tau)$ 本ほど。実際の長さは、高い列の分だけ長く、はみ出しは誤差に入れる）と、長い行（長さ $a$。高さ $1$ の列 $a$ 本。$a$ の素点 $\Phi_a$ だけ）。主な量は、短い行の和 $\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ で、長い行のずれは $\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ である（$s_\infty$ は大きさ、$s_{\mathrm{fin}}$ は割り切れ方、$s_{\mathrm{main}}$ は $s_{\mathrm{fin}}(a, \tau)$ の平均の主項。定義~\ref{def:quantities}、\ref{def:MI-primes}）。積公式の和に入る主な項を、因子と素点の種類で並べると（持ち上げ $m$ 本ぶん。ノルムの二乗の単位。誤差と、$G - \hat{G}$ を省く）
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
 \toprule
@@ -1086,7 +1106,7 @@ $Y_j$（$0 \le j \le m$） & $\dim Y_j = r + jt$ & $\bigl(r + jt - \nu_j,\ \nu_j
 %% END 647N
 
 %% BLOCK id=DV6H kind=def topic=forms
-%%   lean=X,columnCountAt,lastEntry,weylNormSq,AlgForm,FormX basis=lean-statement collated=snap-20261205-1
+%%   lean=X,columnCountAt,cast_columnCountAt_rank,lastEntry,weylNormSq,AlgForm,FormX basis=lean-statement collated=snap-20261205-2
 \begin{definition}[上の列の空間と、ワイル加群]\label{sub:def:forms}
 \leanhead{\lean{Data.X}、\lean{SchurModule.columnCountAt}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{New/Setting/Sizes/LiftIndices.lean:34、Representations/SchurModule/YoungDiagram/General/TowerWeights.lean:38、New/YoungDiagram/Weights/WeightParameters.lean:499、Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean:291、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:140、New/AutomorphicForm/Spaces/Forms.lean:163}
 $0 \le j \le m$ とする。
@@ -1103,7 +1123,7 @@ $0 \le j \le m$ とする。
 列の高さ $h$ & 本数 $\kappa_{X,\tau}(h)$ & 呼び名 \\
 \midrule
 $1$ & $a$（$\tau \in \Phi_a$）、$0$（$\tau \notin \Phi_a$） & 長い行（一本）を作る \\
-$n_0 = k$ & $c(\tau) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$ & 短い行（$k$ 本）を作る \\
+$n_0 = k$ & $\kappa_{X,\tau}(k) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$ & 短い行（$k$ 本）を作る \\
 $n_i$（$i \ge 1$） & $\Delta - (t + 1)$ & 段ごとに足す分 \\
 ほか & $0$ & \\
 \bottomrule
@@ -1111,7 +1131,7 @@ $n_i$（$i \ge 1$） & $\Delta - (t + 1)$ & 段ごとに足す分 \\
 \end{center}
 階数 $n$ で読んだ第 $i$ 行の長さは $\ell_{\tau,i}(n) = \sum_{i < h < n}\kappa_{X,\tau}(h)$（$0 \le i < n$）：高さが $n$ 未満の列だけが入る。$n = n_j$ では
 \[
-  \ell_{\tau,i}(n_j) \;=\; \underbrace{[\,i = 0,\ \tau \in \Phi_a\,]\cdot a}_{\text{高さ } 1} \;+\; \underbrace{[\,i < k,\ j \ge 1\,]\cdot c(\tau)}_{\text{高さ } k} \;+\; \underbrace{\#\{l : 1 \le l < j,\ n_l > i\}\cdot\bigl(\Delta - (t + 1)\bigr)}_{\text{高さ } n_l}
+  \ell_{\tau,i}(n_j) \;=\; \underbrace{[\,i = 0,\ \tau \in \Phi_a\,]\cdot a}_{\text{高さ } 1} \;+\; \underbrace{[\,i < k,\ j \ge 1\,]\cdot\kappa_{X,\tau}(k)}_{\text{高さ } k} \;+\; \underbrace{\#\{l : 1 \le l < j,\ n_l > i\}\cdot\bigl(\Delta - (t + 1)\bigr)}_{\text{高さ } n_l}
 \]
 （$[\ \cdot\ ]$ は、条件が成り立てば $1$、そうでなければ $0$。Lean の定義 \lean{SchurModule.columnCountAt} の場合分けから、手で書き直した式。この定義は、$k$、$t$、$\Delta$、$w_1(\tau)$、高さ $1$ の列の本数を引数に取る一般の形で、データの値を入れたものが \lean{SchurModule.columnCountsAt}）。行列式のべきは $e_0(\tau) = 0$、$e_j(\tau) = \lfloor n_{j-1}/2\rfloor - w_j(\tau)$（$j \ge 1$）。
 \item $V_j$ を、$\prod_{\tau \in \Phi}GL_{n_j}(\mathbb{C})$ の、重さ $(\kappa_X, e_j)$ のワイル加群とする：$\tau$ ごとに、行の長さ $\ell_{\tau,i}(n_j)$ のヤング図形の表現に、行列式の $e_j(\tau)$ 乗を掛けたものの、テンソル積。$V_j$ は、決まった座標 $V_j = \mathbb{C}^{I_j}$ と、整数成分の正定値のグラム行列 $\mathsf{G}_j$ を持つ。$\rho_j : \prod_\tau GL_{n_j}(\mathbb{C}) \to GL(V_j)$ をその表現とし、$\Gamma_j$ は、埋め込み $\tau$ たちを通して $V_j$ に働く。
@@ -1132,16 +1152,247 @@ $n_i$（$i \ge 1$） & $\Delta - (t + 1)$ & 段ごとに足す分 \\
 %% END DV6H
 
 %% BLOCK id=09RH kind=interp role=main topic=forms
-%%   lean=columnCountAt uses=DV6H basis=reading collated=snap-20261205-1
+%%   lean=columnCountAt,cast_columnCountAt_rank uses=DV6H basis=lean-statement collated=snap-20261205-2
 \begin{interpretation}[$\kappa_X$ は、階数ごとに、どの行を見せるか]\label{int:MI-kappaX}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{$\kappa_X$ は、$j$ によらない一つの図形}で、階数 $n_j$ では、高さが $n_j$ 未満の列だけが行の長さに入る。
 \item $X_0$（階数 $k$）では、見えるのは高さ $1$ の列だけ：$\ell_{\tau,0}(k) = a$（$\tau \in \Phi_a$）、ほかは $0$（\textbf{長い行}一本）。
-\item $X_1$ では、高さ $k$ の列が見えて、上から $k$ 本の行が約 $w(\tau)$ だけ長くなる（\textbf{短い行} $k$ 本）。
+\item $X_1$ では、高さ $k$ の列が見えて、上から $k$ 本の行が $\kappa_{X,\tau}(k) = w(\tau) + \tfrac32\Delta - \tfrac{n_1}{2}$ だけ長くなる（\textbf{短い行} $k$ 本。主な長さは $w(\tau)$ で、実際は、それより長い。解釈~\ref{int:MI-young-count}）。
 \item その先は、どの行も $\Delta - (t + 1)$ ずつ長くなる。
 \end{itemize}
+行と列の言葉の対応は、次の解釈。
 \end{interpretation}
 %% END 09RH
+
+%% BLOCK id=ERTF kind=interp role=main topic=young-dict
+%%   lean=columnCountAt,columnCountsAt,cast_columnCountAt_rank,cast_columnCountAt_stage_succ,diagramWeight,liftDiagramAt_eq_sum_columnCountAt,weightX_eq,firstRowExcessAt,heightOneColumns,lowColumnCount,lowBoxCount,keptColumnsAt,branchingColumnsAt,weightY_eq_weightX_add,keptColumns_eq_zero_of_lt_k,liftDiagramAt_columnStageRank_zero,liftDiagramAt_columnStageRank_succ,IsLiftWeight,isLiftWeight_columnCount,lastEntry_eq,hookNumber,hookNumber_eq_prod_factorial,WeylIndex
+%%   uses=DV6H,09RH basis=lean-statement collated=snap-20261205-2
+\begin{interpretation}[行と列の辞書：図形は列で定義し、行で読む]\label{int:MI-young-dict}
+\textbf{列で定義する。}素点 $\tau \in \Phi$ ごとに、高さ $h$ の列の本数 $\kappa_{X,\tau}(h)$ を決める（\lean{SchurModule.columnCountAt}。データの値を入れたものが \lean{SchurModule.columnCountsAt} で、入れるのは $k$、$t$、間隔 $\Delta$、$w_1(\tau)$、高さ $1$ の列の本数 $a\cdot[\tau \in \Phi_a]$）：
+\[
+  \kappa_{X,\tau}(h) \;=\; \begin{cases}
+  a\cdot[\,\tau \in \Phi_a\,] & (h = 1), \\
+  w_1(\tau) - n_1/2 & (h = n_0 = k), \\
+  \Delta - (t + 1) & (h = n_j,\ j \ge 1), \\
+  0 & (\text{ほかの } h).
+  \end{cases}
+\]
+二つめは、定義~\ref{sub:def:forms} の表の $w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$ と同じ数である（$n_1 = k + t + 1$ は偶数。\lean{SchurModule.cast_columnCountAt_rank}）。$w_1(\tau) = w(\tau) + \tfrac32\Delta$ なので、$\kappa_{X,\tau}(k) = w(\tau) + \tfrac32\Delta - \tfrac{n_1}{2}$ で、$w(\tau)$ ちょうどではない。高さ $k$ の列の本数を、$c(\tau)$ とは書かない（$c(\tau)$ は、臨界の組の重さ。解釈~\ref{int:upper-lower-match}）。
+
+\textbf{行で読む。}階数 $N$ で読んだ第 $i$ 行の長さは、\textbf{その行より高く、$N$ より低い列の本数}である：
+\[
+  \ell_{\tau,i}(N) \;=\; \sum_{i < h < N}\kappa_{X,\tau}(h)
+\]
+（\lean{MatrixAlgebra.diagramWeight}）。持ち上げ $j$（$X_j \to X_{j+1}$）の jet が使う図形は、同じ $\kappa_X$ を $N = n_{j+1}$ で読んだもの（\lean{SchurModule.liftDiagramAt_eq_sum_columnCountAt}）で、$X_{j+1}$ の重さから行列式の冪を除いたものと同じである：$\mu(X_{j+1})_i = e_{j+1}(\tau) + \ell_{\tau,i}(n_{j+1})$（$i < n_{j+1}$。\lean{New.Data.weightX_eq}）。
+
+\textbf{辞書。}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+行の言葉（この文書の呼び名） & 列の言葉と、式 & Lean \\
+\midrule
+長い行（第 $0$ 行の、長さ $a$ の部分。$\tau \in \Phi_a$ だけ） & 高さ $1$ の列 $\kappa_{X,\tau}(1) = a\cdot[\tau \in \Phi_a]$ 本。一本が箱一つなので、行の長さ・列の本数・箱の数が、どれも $a$ & \lean{SchurModule.firstRowExcessAt}（下の注意）、\lean{SchurModule.heightOneColumns}（$a_\tau$） \\[2pt]
+短い行（第 $0$〜$k - 1$ 行の、主な長さ $w(\tau)$ の部分。$k$ 本。どの $\tau$ にも） & 高さ $k$ の列 $\kappa_{X,\tau}(k)$ 本（$\approx w(\tau)$）。箱は $k\,\kappa_{X,\tau}(k)$ 個（$\approx k\,w(\tau)$） & \lean{SchurModule.cast_columnCountAt_rank} \\[2pt]
+段ごとに伸びる分 & 高さ $n_j$（$j \ge 1$）の列 $\Delta - (t + 1)$ 本。読む階数 $N > n_j$ で見える & \lean{SchurModule.cast_columnCountAt_stage_succ} \\[2pt]
+（割り切れ方の勘定で使う数） & 高さ $1$ 以外の列の本数 $a'_\tau = \sum_{h < N,\ h \ne 1}\kappa_{X,\tau}(h)$、その箱の数 $l_\tau = \sum_{h < N,\ h \ne 1}h\,\kappa_{X,\tau}(h)$（定義~\ref{def:predicted}） & \lean{SchurModule.lowColumnCount}、\lean{SchurModule.lowBoxCount}。名前の low は、注釈では「高さが $N$ 未満」の意で、数えるのは高さ $k$ 以上の列 \\[2pt]
+分岐（$X_m \to Y_m$）で残す列 & 高さ $h = k + j(t + 1)$ の列のうち、$\mathrm{kept}(h) = \Delta/2 - (t + 1)/2$ 本は高さを保つ。$h < k$ では $\mathrm{kept}(h) = 0$ & \lean{SchurModule.keptColumnsAt}、\lean{New.Data.keptColumns_eq_zero_of_lt_k} \\[2pt]
+分岐で箱を失う列 & 残りの $\kappa_{X,\tau}(h) - \mathrm{kept}(h)$ 本は、箱を一つ失って高さ $h - 1$ になる。$Y_m$ の高さ $h$ の列は $\mathrm{kept}(h) + \kappa_{X,\tau}(h + 1) - \mathrm{kept}(h + 1)$ 本。重さでは $\mu(Y_m)_i = \mu(X_m)_{i+1} + \mathrm{kept}(i + 1)$ & \lean{SchurModule.branchingColumnsAt}、\lean{New.Data.weightY_eq_weightX_add} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{言葉の対応（ここで一度決め、ほかの所は、これに合わせる）。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{長い行}は、高さ $1$ の列 $\kappa_{X,\tau}(1)$ 本のことで、長さで言うときは「長い行の長さ $a$」。Lean は、この数を \lean{SchurModule.firstRowExcessAt} と呼び、注釈で long-row excess と言うが、この文書の「超過」（$\#\Phi_a\cdot m(s_\infty(a) - s_{\mathrm{main}})$。解釈~\ref{int:MI-excess2}）とは、別の量である。この文書では、Lean の \lean{SchurModule.firstRowExcessAt} を「長い行の長さ」「高さ $1$ の列の本数」と呼び、「超過」「余り」とは呼ばない。
+\item \textbf{短い行}は、上の列（$X_j$）では、高さ $k$ の列 $\kappa_{X,\tau}(k)$ 本が作る、$k$ 本の行である。下界の側（階数 $1$ の持ち上げ）の「短い行」は、形が違い、素点ごとに一行（高さ $1$ の列 $c(\tau) - z$ 本）である。二つが合わせてあるのは、形ではなく、長さ・本数・尺度である（解釈~\ref{int:upper-lower-match}）。
+\item \textbf{行の長さ}は、大きさ（無限素点）の勘定の言葉である。割り切れ方（有限素点）の勘定は、列の本数と、箱の数で書く（解釈~\ref{int:MI-young-count}）。「長い行」「短い行」という呼び名は、どちらの勘定でも使う。
+\item \textbf{余り}は、行の長さの、主な長さからのはみ出し（補題~\ref{sub:lem:rowmain}）だけに使う。
+\end{itemize}
+
+\textbf{持ち上げ一本で、何が足されるか。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{最初の一本}（$X_0 \to X_1$。読む階数が $k$ から $n_1$ へ）：高さ $k$ の列 $\kappa_{X,\tau}(k)$ 本が見えて、第 $0$〜$k - 1$ 行が、それだけ伸びる：$\ell_{\tau,i}(n_1) = [\,i = 0\,]\cdot\kappa_{X,\tau}(1) + \kappa_{X,\tau}(k)$（$i < k$。\lean{SchurModule.liftDiagramAt_columnStageRank_zero}）。
+\item \textbf{その先}（持ち上げ $j$ から $j + 1$ へ。読む階数が $n_{j+1}$ から $n_{j+2}$ へ）：高さ $n_{j+1}$ の列 $\Delta - (t + 1)$ 本が見える：
+\[
+  \ell_{\tau,i}(n_{j+2}) \;=\; \ell_{\tau,i}(n_{j+1}) + \bigl(\Delta - (t + 1)\bigr)\qquad(0 \le i < n_{j+1})
+\]
+（\lean{SchurModule.liftDiagramAt_columnStageRank_succ}）。伸びるのは、第 $0$〜$n_{j+1} - 1$ 行の全部で、持ち上げ $j$ の図形で空だった第 $n_j$〜$n_{j+1} - 1$ 行（$t + 1$ 本）も、長さ $\Delta - (t + 1)$ になる。階数が $t + 1$ 増えるので、その下に、空の行が $t + 1$ 本加わる。
+\item \textbf{$\Delta - (t + 1)$ は、自由に選ぶ数ではない。}持ち上げの重さの条件（\lean{ThetaLift.IsLiftWeight}）は三つで、(i) 高さが $n_j$ と $n_{j+1}$ の間の列は無い、(ii) 階数が増える、(iii) $e_j(\tau) = \bigl(n_{j+1}/2 - w_{j+1}(\tau)\bigr) + \kappa_{X,\tau}(n_j)$（\lean{New.Data.isLiftWeight_columnCount}、\lean{New.Data.lastEntry_eq}）。(iii) に $e_j(\tau) = n_{j-1}/2 - w_j(\tau)$（$j \ge 1$）を入れると
+\[
+  \kappa_{X,\tau}(n_j) \;=\; \bigl(w_{j+1}(\tau) - w_j(\tau)\bigr) - \frac{n_{j+1} - n_{j-1}}{2} \;=\; \Delta - (t + 1)
+\]
+で、指標の重さの間隔 $\Delta$ と、階数の増分 $t + 1$ から決まる（この計算は書き手）。$j = 0$ では、$e_0 = 0$ から $\kappa_{X,\tau}(k) = w_1(\tau) - n_1/2$ が決まる。条件に縛られないのは、高さ $1$〜$k - 1$ の列（$X_0$ の重さ）で、高さ $1$ に $a\cdot[\tau \in \Phi_a]$ 本、高さ $2$〜$k - 1$ に $0$ 本と置いたのは、定義（\lean{SchurModule.columnCountAt}）の選択である。
+\end{itemize}
+
+\textbf{フック数。}Lean の \lean{SchurModule.hookNumber}（この文書の「フック数」）は、ワイル加群の次元ではなく、最高ウェイトのベクトル $f$（先頭の $h$ 次の主小行列式の $\kappa_{X,\tau}(h)$ 乗の積）の、フォックの内積でのノルム $\langle f, f\rangle$ である。一行の図形では $\prod_\tau\ell_\tau!$（\lean{ThetaLift.LValueData.hookNumber_eq_prod_factorial}）。ワイル加群の次元は、添字の集合 \lean{SchurModule.WeylIndex} の元の個数である。一般の図形で、フック長の積と一致するかは、確かめていない。
+
+\textbf{確かさ。}定義（\lean{SchurModule.columnCountAt}、\lean{SchurModule.columnCountsAt}、\lean{MatrixAlgebra.diagramWeight}、\lean{SchurModule.firstRowExcessAt}、\lean{SchurModule.heightOneColumns}、\lean{SchurModule.lowColumnCount}、\lean{SchurModule.lowBoxCount}、\lean{SchurModule.keptColumnsAt}、\lean{SchurModule.branchingColumnsAt}、\lean{ThetaLift.IsLiftWeight}、\lean{SchurModule.hookNumber}）と、ここに挙げた補題の主張を、印 \texttt{snap-20261205-2} で読んだ。$\kappa_{X,\tau}(n_j)$ の式は、補題の主張からの書き手の計算。
+\end{interpretation}
+%% END ERTF
+
+%% BLOCK id=RSWB kind=interp role=main topic=young-count
+%%   lean=jetRowSize,rowSizeSumAt,predictedDivisibility,columnBoxOverlapBound,DiagramWeightBounds,diagramWeightBounds_columnCountsAt,rowMainLengthAt,diagramWeight_le_rowMainLength_add_halfGap_sq
+%%   uses=ERTF,DV6H basis=lean-proof collated=snap-20261205-2
+\begin{interpretation}[二通りの数え方：大きさは行で、割り切れ方は列と箱で]\label{int:MI-young-count}
+\textbf{大きさ（無限素点）は、行で数える。}一行の値段は $s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$（\lean{ThetaLift.jetRowSize}）で、持ち上げ $j$ の図形の大きさは、行ごとに足す：$S_j = \sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell_{\tau,i}(n_{j+1})\bigr)$（\lean{ThetaLift.rowSizeSumAt}。定義~\ref{def:diagramsize}）。同じ箱の数でも、長い行にまとまっているほど大きい（$\log\ell!$）ので、箱ごとには数えられない。
+
+\textbf{割り切れ方（有限素点）は、列の本数と、箱の数で数える。}予想の値 $\mathrm{D}_p$（定義~\ref{def:predicted}。\lean{ThetaFunction.predictedDivisibility}）に入るのは、箱の数 $\mathrm{B}(\kappa)$ と、$a_\tau$、$a'_\tau$、$l_\tau$（\lean{ThetaFunction.columnBoxOverlapBound}）で、行の長さは入らない。上の列の図形について、Lean が割り切れ方の評価に渡す仮定は、次の四つである（\lean{ThetaFunction.DiagramWeightBounds}。$W = w$、$N = n_{j+1}$、$\varepsilon = x^{60}$ で成り立つことが \lean{ThetaFunction.diagramWeightBounds_columnCountsAt}）：
+\[
+  a_\tau = a\cdot[\,\tau \in \Phi_a\,],\qquad \frac{a}{x_1} \le w(\tau) \le a,\qquad a'_\tau \le w(\tau) + \varepsilon,\qquad k\,w(\tau) \le l_\tau \le k\,w(\tau) + \varepsilon .
+\]
+これを、$\mathrm{D}_p$ の正の部分の形（解釈~\ref{int:sfin-birth} の (6)）に入れる。相手の素点を $\tau' = u(-p^e)\tau$ と書く。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{長い行の項} $\bigl(a_\tau/p^e - a_{\tau'} - a'_{\tau'}\bigr)_+$：引く相手は、\textbf{相手の素点の列の本数} $a_{\tau'} + a'_{\tau'}$ である（$\tau' \notin \Phi_a$ なら $a_{\tau'} = 0$ で、$a'_{\tau'} \approx w(\tau')$）。
+\item \textbf{短い行の項} $\bigl(l_\tau/p^e - l_{\tau'}\bigr)_+$：箱の数が、どちらの素点でも $k\cdot w$ に近いので、$\approx k\bigl(w(\tau)/p^e - w(\tau')\bigr)_+$。\textbf{係数 $k$ は、箱の数が $k\cdot w$ であることから来る}（高さ $k$ の列が $w$ 本ほど）。引く $w(\tau')$ は、相手の素点の、高さ $k$ の列の本数（$l_{\tau'}/k$）である。
+\item 相手の列の本数 $w(\tau')$ が、相手の短い行の主な長さと同じ数になるのは、行の長さが「その行より高い列の本数」だから（第 $1$〜$k - 1$ 行の長さは、主に、高さ $k$ の列の本数）である。
+\item $a'_\tau/p^e$ は、対を取るたびに払う分で、図形の比べの損に入る（\lean{ThetaFunction.diagramComparisonLoss} の二つめの項 $\gamma_p\sum_\tau a'_\tau$）。
+\end{itemize}
+
+\textbf{実際の行の長さと、主な長さ。}持ち上げ $j$ の図形（$N = n_{j+1}$）の行の長さは、定義~\ref{sub:def:forms} の式で $j$ を $j + 1$ にしたもので、短い行（$1 \le i < k$）では
+\[
+  \ell_{\tau,i}(n_{j+1}) \;=\; \kappa_{X,\tau}(k) + j\bigl(\Delta - (t + 1)\bigr) \;=\; w(\tau) + \tfrac32\Delta - \tfrac{n_1}{2} + j\bigl(\Delta - (t + 1)\bigr),
+\]
+第 $0$ 行は、これに $\kappa_{X,\tau}(1)$ を足したもの。だから、短い行の長さは $w(\tau)$ ちょうどではない。主な長さ $\ell^{\mathrm{main}}_{\tau,i} = [\,i = 0\,]\cdot\kappa_{X,\tau}(1) + [\,i < k\,]\cdot w(\tau)$（\lean{ThetaLift.rowMainLengthAt}。定義~\ref{sub:def:rowmain}）と、はみ出す余りに分けて扱う。Lean の評価の道（\lean{SchurModule.diagramWeight_le_rowMainLength_add_halfGap_sq} の証明）は、高さの段ごとの帰納で、どの行でも
+\[
+  \ell_{\tau,i}(n_{j+1}) \;\le\; \ell^{\mathrm{main}}_{\tau,i} + (j + 1)\Delta + \frac{\Delta}{2} \;=\; \ell^{\mathrm{main}}_{\tau,i} + \bigl(w_{j+1}(\tau) - w(\tau)\bigr)
+\]
+を示し、データの条件 $m\Delta + \Delta/2 \le (\Delta/2)^2$ で、余りを $(\Delta/2)^2$ 以下にする（補題~\ref{sub:lem:rowmain}）。割り切れ方の側では、同じはみ出しを、上の仮定の $\varepsilon = x^{60}$ で吸収する。数の例は、解釈~\ref{int:MI-young-toy} と図~\ref{fig:MI-young-toy}。
+
+\textbf{確かさ。}定義（\lean{ThetaLift.jetRowSize}、\lean{ThetaLift.rowSizeSumAt}、\lean{ThetaLift.rowMainLengthAt}、\lean{ThetaFunction.predictedDivisibility}、\lean{ThetaFunction.columnBoxOverlapBound}、\lean{ThetaFunction.DiagramWeightBounds}）を読み、\lean{SchurModule.diagramWeight_le_rowMainLength_add_halfGap_sq} は証明を、\lean{ThetaFunction.diagramWeightBounds_columnCountsAt} は主張を読んだ。短い行の項の「$\approx$」は、$\varepsilon$ を省いた読みで、Lean の正確な形は \lean{ThetaFunction.le_divisibilityBound_for_diagrams}（主張だけ読んだ）。
+\end{interpretation}
+%% END RSWB
+
+%% BLOCK id=MR2X kind=interp role=main topic=young-toy
+%%   lean=columnCountAt,keptColumnsAt,diagramWeight,lastEntry,liftWeightAt,weightY_eq_weightX_add,branchingWeightSumDiff_eq_firstRowExcess_sub,branchingWeightSumDiff_eq_sum_columnLoss
+%%   uses=ERTF,RSWB basis=hand-calc collated=snap-20261205-2
+\begin{interpretation}[小さい例：$m = 4$ の図形]\label{int:MI-young-toy}
+\textbf{おもちゃの数である。}$k = 2$、$t = 1$、$\Delta = 18$（$\Delta/2 = 9$）、$w(\tau) = 60$、$a = 200$、$m = 4$。実際のデータ（$k \ge 100m$、$t = 5r$、$\Delta/2 = r^8$ など）とは桁が違い、データの条件も満たさない。行の長さの上界の補題（補題~\ref{sub:lem:rowmain}）の仮定 $k + t + 1 \le \Delta/2$（$4 \le 9$）と $m\Delta + \Delta/2 \le (\Delta/2)^2$（$81 \le 81$）は満たす。下の数は、書き手が、Lean の定義（\lean{SchurModule.columnCountAt}、\lean{SchurModule.keptColumnsAt}、\lean{MatrixAlgebra.diagramWeight}、\lean{New.Data.lastEntry}、\lean{SchurModule.liftWeightAt}）の式を、そのまま写して計算したものである。
+
+\textbf{数。}$n_j = 2, 4, 6, 8, 10$、$w_j = 69, 87, 105, 123, 141$、$e_j = 0, -86, -103, -120, -137$（$j = 0, \dots, 4$）。列の本数は、$\tau \in \Phi_a$ で $\kappa_{X,\tau}(1) = 200$、$\kappa_{X,\tau}(2) = 87 - 2 = 85$、$\kappa_{X,\tau}(4) = \kappa_{X,\tau}(6) = \kappa_{X,\tau}(8) = \kappa_{X,\tau}(10) = 16$。$\tau \notin \Phi_a$ では、高さ $1$ の列が無い（ほかは同じ）。残す列は $\mathrm{kept}(h) = 9 - 1 = 8$（$h = 2, 4, 6, 8, \dots$）。
+
+\textbf{持ち上げ $j$ の図形の、行の長さ。}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\toprule
+$j$（読む階数） & 行の長さ（$\tau \in \Phi_a$） & 主な長さ & 余りの最大（$\le (j + 1)\Delta + \Delta/2$） \\
+\midrule
+$0$（$4$） & $(285, 85)$ & $(260, 60)$ & $25$（$\le 27$） \\
+$1$（$6$） & $(301, 101, 16, 16)$ & $(260, 60, 0, 0)$ & $41$（$\le 45$） \\
+$2$（$8$） & $(317, 117, 32, 32, 16, 16)$ & $(260, 60, 0, \dots)$ & $57$（$\le 63$） \\
+$3$（$10$） & $(333, 133, 48, 48, 32, 32, 16, 16)$ & $(260, 60, 0, \dots)$ & $73$（$\le 81$） \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\tau \notin \Phi_a$ では、第 $0$ 行から $200$ を引いたもの（$j = 3$ で $(133, 133, 48, \dots)$）。余りの最大は、短い行の $\kappa_{X,\tau}(k) - w(\tau) + j(\Delta - (t + 1)) = 25 + 16j$ で、どの $j$ でも $(\Delta/2)^2 = 81$ 以下。持ち上げ一本ごとに、どの行も $16 = \Delta - (t + 1)$ ずつ伸び、行が $2 = t + 1$ 本増える。
+
+\textbf{分岐の後（$X_4 \to Y_4$）。}$X_4$（階数 $10$）の図形は、持ち上げ $3$ の図形に、空の行を二本足したもの。$Y_4$（階数 $9$）の列は、$\tau \in \Phi_a$ でも $\tau \notin \Phi_a$ でも、高さ $1$ が $85 - 8 = 77$ 本、高さ $2$〜$8$ が $8$ 本ずつで、行の長さは $(133, 56, 48, 40, 32, 24, 16, 8, 0)$（行列式の冪 $e_4 = -137$ を除いた数）。$\mu(Y_4)_i = \mu(X_4)_{i+1} + \mathrm{kept}(i + 1)$ を、すべての $i$ で確かめた（例：$56 = 48 + 8$）。\textbf{第 $0$ 行 $333$（長い行 $200$ を含む）が落ち、$Y_4$ の第 $0$ 行は、$X_4$ の第 $1$ 行 $133$ になる}：高さ $1$ の列 $200$ 本は、高さ $0$ になって消える。
+
+\textbf{分岐の指数}（制限のスカラーの、$\bar\pi_N$ の冪。解釈~\ref{int:MI-pNflow}）。$\tau \in \Phi_a$ で
+\[
+  \sum_{i < 10}\mu(X_4)_i - \sum_{i < 9}\mu(Y_4)_i \;=\; 164 \;=\; a - m\cdot\tfrac{\Delta}{2} \;=\; 200 - 36 .
+\]
+列で数えても、箱を失う列の本数と $e_4$ の和で、$(200 + 77 + 3 \cdot 8) - 137 = 164$。$\tau \notin \Phi_a$ では $(77 + 3 \cdot 8) - 137 = -36$。
+\end{interpretation}
+%% END MR2X
+
+%% BLOCK id=N695 kind=figure role=summary topic=young-toy
+%%   lean=columnCountAt,keptColumnsAt,branchingColumnsAt uses=MR2X basis=hand-calc collated=snap-20261205-2
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(0,0)}]
+\node[anchor=south west,font=\scriptsize,inner sep=1pt] at (0,0.05) {$X_0$（階数 $k = 2$）：長い行だけ};
+\fill[red!35] (0.000,0.000) rectangle (2.200,-0.220);
+\draw[line width=0.3pt] (0.000,0) rectangle (2.200,-0.220);
+\node[font=\tiny,anchor=west,inner sep=1pt] at (2.250,-0.110) {$200$};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\node[anchor=south west,font=\scriptsize,inner sep=1pt] at (0,0.05) {持ち上げ $0$（$X_0\to X_1$。階数 $n_1 = 4$ で読む）};
+\fill[blue!30] (0.000,0.000) rectangle (2.975,-0.440);
+\draw[line width=0.3pt] (0.000,0) rectangle (2.975,-0.440);
+\fill[red!35] (2.975,0.000) rectangle (5.175,-0.220);
+\draw[line width=0.3pt] (2.975,0) rectangle (5.175,-0.220);
+\node[font=\tiny,anchor=west,inner sep=1pt] at (5.225,-0.110) {$285$};
+\node[font=\tiny,anchor=west,inner sep=1pt] at (5.225,-0.330) {$85$};
+\end{scope}
+\begin{scope}[shift={(0,-1.25)}]
+\node[anchor=south west,font=\scriptsize,inner sep=1pt] at (0,0.05) {持ち上げ $1$（$X_1\to X_2$。階数 $n_2 = 6$ で読む）};
+\fill[green!30] (0.000,0.000) rectangle (0.560,-0.880);
+\draw[line width=0.3pt] (0.000,0) rectangle (0.560,-0.880);
+\fill[blue!30] (0.560,0.000) rectangle (3.535,-0.440);
+\draw[line width=0.3pt] (0.560,0) rectangle (3.535,-0.440);
+\fill[red!35] (3.535,0.000) rectangle (5.735,-0.220);
+\draw[line width=0.3pt] (3.535,0) rectangle (5.735,-0.220);
+\node[font=\tiny,anchor=west,inner sep=1pt] at (5.785,-0.110) {$301$};
+\node[font=\tiny,anchor=west,inner sep=1pt] at (5.785,-0.330) {$101$};
+\end{scope}
+\begin{scope}[shift={(8.4,-1.25)}]
+\node[anchor=south west,font=\scriptsize,inner sep=1pt] at (0,0.05) {持ち上げ $2$（$X_2\to X_3$。階数 $n_3 = 8$ で読む）};
+\fill[green!50] (0.000,0.000) rectangle (0.560,-1.320);
+\draw[line width=0.3pt] (0.000,0) rectangle (0.560,-1.320);
+\fill[green!30] (0.560,0.000) rectangle (1.120,-0.880);
+\draw[line width=0.3pt] (0.560,0) rectangle (1.120,-0.880);
+\fill[blue!30] (1.120,0.000) rectangle (4.095,-0.440);
+\draw[line width=0.3pt] (1.120,0) rectangle (4.095,-0.440);
+\fill[red!35] (4.095,0.000) rectangle (6.295,-0.220);
+\draw[line width=0.3pt] (4.095,0) rectangle (6.295,-0.220);
+\node[font=\tiny,anchor=west,inner sep=1pt] at (6.345,-0.110) {$317$};
+\node[font=\tiny,anchor=west,inner sep=1pt] at (6.345,-0.330) {$117$};
+\end{scope}
+\begin{scope}[shift={(0,-3.0)}]
+\node[anchor=south west,font=\scriptsize,inner sep=1pt] at (0,0.05) {持ち上げ $3$（$X_3\to X_4$。階数 $n_4 = 10$ で読む）};
+\fill[green!70!black] (0.000,0.000) rectangle (0.560,-1.760);
+\draw[line width=0.3pt] (0.000,0) rectangle (0.560,-1.760);
+\fill[green!50] (0.560,0.000) rectangle (1.120,-1.320);
+\draw[line width=0.3pt] (0.560,0) rectangle (1.120,-1.320);
+\fill[green!30] (1.120,0.000) rectangle (1.680,-0.880);
+\draw[line width=0.3pt] (1.120,0) rectangle (1.680,-0.880);
+\fill[blue!30] (1.680,0.000) rectangle (4.655,-0.440);
+\draw[line width=0.3pt] (1.680,0) rectangle (4.655,-0.440);
+\fill[red!35] (4.655,0.000) rectangle (6.855,-0.220);
+\draw[line width=0.3pt] (4.655,0) rectangle (6.855,-0.220);
+\node[font=\tiny,anchor=west,inner sep=1pt] at (6.905,-0.110) {$333$};
+\node[font=\tiny,anchor=west,inner sep=1pt] at (6.905,-0.330) {$133$};
+\end{scope}
+\begin{scope}[shift={(8.4,-3.0)}]
+\node[anchor=south west,font=\scriptsize,inner sep=1pt] at (0,0.05) {$Y_4$（階数 $n_4 - 1 = 9$。分岐の後）};
+\fill[green!70!black] (0.000,0.000) rectangle (0.280,-1.760);
+\draw[line width=0.3pt] (0.000,0) rectangle (0.280,-1.760);
+\fill[green!70!black!35!white] (0.280,0.000) rectangle (0.560,-1.540);
+\draw[densely dotted,line width=0.3pt] (0.280,0) rectangle (0.560,-1.540);
+\fill[green!50] (0.560,0.000) rectangle (0.840,-1.320);
+\draw[line width=0.3pt] (0.560,0) rectangle (0.840,-1.320);
+\fill[green!22] (0.840,0.000) rectangle (1.120,-1.100);
+\draw[densely dotted,line width=0.3pt] (0.840,0) rectangle (1.120,-1.100);
+\fill[green!30] (1.120,0.000) rectangle (1.400,-0.880);
+\draw[line width=0.3pt] (1.120,0) rectangle (1.400,-0.880);
+\fill[green!12] (1.400,0.000) rectangle (1.680,-0.660);
+\draw[densely dotted,line width=0.3pt] (1.400,0) rectangle (1.680,-0.660);
+\fill[blue!30] (1.680,0.000) rectangle (1.960,-0.440);
+\draw[line width=0.3pt] (1.680,0) rectangle (1.960,-0.440);
+\fill[blue!12] (1.960,0.000) rectangle (4.655,-0.220);
+\draw[densely dotted,line width=0.3pt] (1.960,0) rectangle (4.655,-0.220);
+\draw[red!60!black,densely dashed,line width=0.4pt] (5.405,0) rectangle (7.605,-0.220);
+\node[font=\tiny,text=red!60!black,anchor=north,align=center] at (6.505,-0.220) {$X_4$ の高さ $1$ の列 $200$ 本：\\高さ $0$ になって消える};
+\node[font=\tiny,anchor=west,inner sep=1pt] at (4.705,-0.110) {$133$};
+\node[font=\tiny,anchor=west,inner sep=1pt] at (4.705,-0.330) {$56$};
+\end{scope}
+\fill[red!35] (0,-5.25) rectangle (0.35,-5.47); \draw[line width=0.3pt] (0,-5.25) rectangle (0.35,-5.47);
+\node[font=\scriptsize,anchor=west] at (0.4,-5.36) {高さ $1$ の列（長い行。$a = 200$ 本。幅を縮めて描いた）};
+\fill[blue!30] (8.4,-5.25) rectangle (8.75,-5.47); \draw[line width=0.3pt] (8.4,-5.25) rectangle (8.75,-5.47);
+\node[font=\scriptsize,anchor=west] at (8.8,-5.36) {高さ $k = 2$ の列（短い行。$85$ 本）};
+\fill[green!30] (0,-5.67) rectangle (0.35,-5.89); \draw[line width=0.3pt] (0,-5.67) rectangle (0.35,-5.89);
+\node[font=\scriptsize,anchor=west] at (0.4,-5.78) {高さ $n_1 = 4$ の列（$16$ 本）};
+\fill[green!50] (8.4,-5.67) rectangle (8.75,-5.89); \draw[line width=0.3pt] (8.4,-5.67) rectangle (8.75,-5.89);
+\node[font=\scriptsize,anchor=west] at (8.8,-5.78) {高さ $n_2 = 6$ の列（$16$ 本）};
+\fill[green!70!black] (0,-6.09) rectangle (0.35,-6.31); \draw[line width=0.3pt] (0,-6.09) rectangle (0.35,-6.31);
+\node[font=\scriptsize,anchor=west] at (0.4,-6.2) {高さ $n_3 = 8$ の列（$16$ 本）};
+\fill[blue!12] (8.4,-6.09) rectangle (8.75,-6.31); \draw[line width=0.3pt,densely dotted] (8.4,-6.09) rectangle (8.75,-6.31);
+\node[font=\scriptsize,anchor=west] at (8.8,-6.2) {分岐で箱を一つ失った列（点線。色は、もとの列）};
+\end{tikzpicture}
+\caption{小さい例（$m = 4$、$\tau \in \Phi_a$。おもちゃの数で、実際のデータとは桁が違う。解釈~\ref{int:MI-young-toy}）。図形は、左から、高い列の順に並べた（行の長さは、その行より高い列の本数）。横の縮尺：高さ $1$ の列（長い行、$200$ 本）だけを縮めて描き、ほかは箱の数に比例。右の数は、第 $0$ 行と第 $1$ 行の長さ。持ち上げ一本ごとに、高さ $n_j$ の列（緑）が $16$ 本ずつ足される。$Y_4$ では、高さ $1$ の列が全部消え（破線）、ほかの列は、$8$ 本が高さを保ち、残りが箱を一つ失う（点線の枠）。だから、$Y_4$ の第 $0$ 行は、$X_4$ の第 $1$ 行 $133$ と同じ長さになる。}\label{fig:MI-young-toy}
+\end{figure}
+%% END N695
 
 %% BLOCK id=70F7 kind=def topic=forms
 %%   lean=levelX,SourceForm,scalingGenerator,ramifiedSourceProjection,RamifiedSourceForm,weylGauge,integralRamified
@@ -1293,13 +1544,14 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 %% END N9KM
 
 %% BLOCK id=2FJY kind=interp role=main topic=sfin-classes
-%%   lean=weightedPrimeSum uses=9RF9 basis=hand-calc collated=snap-20261205-1
+%%   lean=weightedPrimeSum
+%%   uses=9RF9,RSWB basis=hand-calc collated=snap-20261205-2
 \begin{interpretation}[$s_{\mathrm{fin}}$ は、何を数えるか：どの類を、どこまで]\label{int:MI-excess}\label{int:MI-excess-classes}
 \textbf{重みを付けた和。}リーマンのゼータ関数の場合に、$\pi(x)$ の代わりに $\psi(x) = \sum_{n \le x}\Lambda(n)$ を使うのと同じ理由で、素数を $\Lambda$ の重みで数え、さらに $1/\nu - 1/y$ の重みを付けた、長さ $y$ の和を使う。$s_{\mathrm{fin}}$ は、はじめから、この形である：$y = a/w$ と置くと
 \[
   \sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w\Bigr)_+ \;=\; a\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr) .
 \]
-$1/\nu$ の重みが付くので、個数での $\sqrt{x}$ は、この和では $x^{-1/2}$ に当たる。$(a/\nu - w)_+$ は、長さ $a$ の行と、長さ $w$ の行の、割り切れ方の差を、$\nu$ ごとに数えたもので、構成から出てくる。和の変数 $\nu$ は自然数だが、$\Lambda_K(\nu)$ は素数の冪でだけ $0$ でないので、実質は、素数を動く。$a$ は、全体に掛かる因子で、和が届く\textbf{長さ}は $y = a/w$ である。個数 $\pi(x; q, c)$ は、証明のどこにも出てこない。
+$1/\nu$ の重みが付くので、個数での $\sqrt{x}$ は、この和では $x^{-1/2}$ に当たる。$(a/\nu - w)_+$ は、長い行（高さ $1$ の列 $a$ 本）の割り切れ方から、相手の素点の列の本数 $w$ を引いたものを、$\nu$ ごとに数えたもので、構成から出てくる（列の言葉は、解釈~\ref{int:MI-young-count}）。和の変数 $\nu$ は自然数だが、$\Lambda_K(\nu)$ は素数の冪でだけ $0$ でないので、実質は、素数を動く。$a$ は、全体に掛かる因子で、和が届く\textbf{長さ}は $y = a/w$ である。個数 $\pi(x; q, c)$ は、証明のどこにも出てこない。
 
 \textbf{簡単な場合の絵：一つの類だけ短く、ほかは長く数える。}$u(\nu) \in (\mathbb{Z}/q_1)^\times \cong \Phi$ は、$\nu$ が、$q_1$ を法として、どの類にいるかを測る。話を簡単にするため、$q_1 = q_0 = q$、$\Phi_a = \{1\}$、$\Phi_b = \{-1\}$ の場合を考え、$\tau = 1$ とする。行き先 $\sigma = u(-\nu)$ は「$-\nu$ の類」で、重さは、$\nu \equiv 1 \bmod q$ なら $w = b$（長さ $a/b = x$）、それ以外なら $w = a/x_1$（長さ $x_1$）。だから
 \[
@@ -1371,14 +1623,14 @@ $\mathrm{rem}$ & $\tau \in \Phi_a$ で足したズレ。主な項は $R_{q_0}(x)
 %% END D8X5
 
 %% BLOCK id=PD6W kind=interp role=main topic=main-vs-smain
-%%   uses=9RF9,K520 basis=reading collated=snap-20261205-1
+%%   uses=9RF9,K520,RSWB basis=reading collated=snap-20261205-2
 \begin{interpretation}[$\mathrm{main}$ と $s_{\mathrm{main}}$ は、別の量]\label{int:MI-main-vs-smain}
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
 \toprule
  & $s_{\mathrm{main}}$ & $\mathrm{main}$ \\
 \midrule
-どの行か & 長い行（長さ $a$。a-place） & 短い行（長さ $w(\tau)$。各素点に $k$ 本、持ち上げ $m$ 本ぶん） \\
+どの行か & 長い行（長さ $a$。a-place） & 短い行（主な長さ $w(\tau)$。各素点に $k$ 本、持ち上げ $m$ 本ぶん） \\
 中身 & 割り切れ方 $s_{\mathrm{fin}}(a, \tau)$ の、$\Phi_a$ についての平均の主項（基準線。足して引く） & 大きさ $-$ 割り切れ方、そのもの \\
 近似か & 均等な分布での値（式で定めた数） & 仮定なしの、実際の値 \\
 役目 & $s_{\mathrm{fin}}(a, \tau)$ から引いて、ズレ $\mathrm{rem}$ を作る & 上界の側と下界の側で、打ち消す \\
@@ -1549,13 +1801,14 @@ $G$、$\hat{G}$ は、上の表の式（$\mathrm{gain}_p$ は利得、$g_p \in \
 %% END 3ETZ
 
 %% BLOCK id=C1DR kind=table role=main topic=lifts-overview
-%%   lean=negCount_gridSigns,isStd_spaceY_of_le,carrierForm basis=reading collated=snap-20261205-1
+%%   lean=negCount_gridSigns,isStd_spaceY_of_le,carrierForm
+%%   basis=reading collated=snap-20261205-2 uses=RSWB
 \begin{center}\footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
 \toprule
 持ち上げ（どこから、どこへ） & 次元と符号 & (b) 無限素点（図形の行） & (c) 有限素点 & (d) 指標、ひねり & 測り方と役目（扱う所） \\
 \midrule
-上の列 $X_j \to X_{j+1}$ & $\dim X_j = k + j(t + 1)$。すべて定値 & ヤング図形どうしの、同時調和多項式。段ごとに、高さ $n_j$ の列を足す。行は、長い行（長さ $a$。$\Phi_a$ の素点）と、短い行（長さ $w(\tau)$） & 整な真空の平行移動 $T(x_j)\phi^\circ$ を、有限個の係数 $\Psi(\mathbf{x})$ で結合。\textbf{係数に自由度}。係数の四つの条件（定義~\ref{sub:def:weak} の (a)〜(d)）が、jet の評価の仮定 & ひねった版も在る。シーソーの係数は、ひねりごと & \textbf{jet で測る}：大きさ（定理 A(a)。部品 2、定理~\ref{sub:thm:onekernel}）と、割り切れ方（定理 A(b)。\ref{sec:Ab-onestep}）。上からの評価。源の形式を、測れる所へ運ぶ（\ref{sec:chain}、\ref{sec:seesaw}） \\[3pt]
+上の列 $X_j \to X_{j+1}$ & $\dim X_j = k + j(t + 1)$。すべて定値 & ヤング図形どうしの、同時調和多項式。段ごとに、高さ $n_j$ の列を足す。行は、長い行（長さ $a$。$\Phi_a$ の素点）と、短い行（主な長さ $w(\tau)$） & 整な真空の平行移動 $T(x_j)\phi^\circ$ を、有限個の係数 $\Psi(\mathbf{x})$ で結合。\textbf{係数に自由度}。係数の四つの条件（定義~\ref{sub:def:weak} の (a)〜(d)）が、jet の評価の仮定 & ひねった版も在る。シーソーの係数は、ひねりごと & \textbf{jet で測る}：大きさ（定理 A(a)。部品 2、定理~\ref{sub:thm:onekernel}）と、割り切れ方（定理 A(b)。\ref{sec:Ab-onestep}）。上からの評価。源の形式を、測れる所へ運ぶ（\ref{sec:chain}、\ref{sec:seesaw}） \\[3pt]
 下の列 $Y_j \to Y_{j+1}$ & $\dim Y_j = r + jt$。負の個数 $\lceil\tfrac{m-1-j}{2}\rceil$。$Y_{m-1}$、$Y_m$ が定値（標準の空間として置くのは $Y_m$） & 離散系列のパラメータが対応する、同時調和多項式 & レベルの素点（選んだ素点と、ひねりの $Q$）で、指示関数。ほかは真空。\textbf{自由度は無い} & $j + 1$ 本目に、$\psi^{j+1}$ & 測らない。体積を知りたい相手（$\Theta_\psi$）。定値でない空間を通るので、内積公式で運ぶ（\ref{part:C}） \\[3pt]
 補助 $u_j : W_j \to V_j$（$1 \le j \le m$） & $\dim W_j = r$、符号 $(k + j - 1,\ m - j)$。$\dim V_j = r + t$、定値 & 型を合わせる調和多項式 & 「随伴の後に持ち上げ $=$ ラリスの級数 $\times$ 定数」が成り立つ形のデータ & $j$ 本目と同じ指標 & 測らない。下の列の $j$ 本目の体積を、行き先が定値の持ち上げの体積として実現し、内積公式で $L$ 値に（\ref{sec:C-steps123}） \\[3pt]
 階数 $1$：$U(1) \to U(2z)$（$1 \le z \le t$） & 行き先は、階数 $2z$ の定値の空間 & 素点 $\tau$ ごとに、長さ $c(\tau) - z$ の行、一つ & \textbf{鋭いデータ}（内積公式を、剰余類の和で使える形）。持ち上げるのは、定数関数 $1$ & 指標 $\nu\psi$（臨界の組の指標 $\times$ ひねり） & \textbf{jet で測る}：ノルムの下界（無限素点は等式）と、割り切れ方の上限（$p$ 進は鋭さ）。$L$ 値を、測れる形式のノルムにする。$\mathrm{main}$ が、ここから出る（\ref{sec:C-step5}、\ref{sec:C-step6}） \\[3pt]
@@ -1701,11 +1954,11 @@ $m$ 本の持ち上げ & $m$ 個の行列の積の、有限和 \\
 %% END 4GY7
 
 %% BLOCK id=BWHP kind=interp role=main topic=lift-inputs
-%%   lean=IsLiftWeight,isLiftWeight_columnCount,IsSharp
-%%   uses=4GY7 basis=lean-statement collated=snap-20261205-1
+%%   lean=IsLiftWeight,isLiftWeight_columnCount,IsSharp,columnCountAt,lastEntry_eq
+%%   uses=4GY7,ERTF basis=lean-statement collated=snap-20261205-2
 \begin{interpretation}[なぜ、その入力に決めるか：共通の原理]
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{無限素点：型の対応が、ほとんど全部を決める。}持ち上げの前後で、型（重さ、または、離散系列のパラメータ）が対応する、という条件（定値どうしでは \lean{IsLiftWeight}：高さが $n_j$ と $n_{j+1}$ の間の列は無い、など。定値でない所では、パラメータの対応）が、同時調和多項式と、ヤング図形の列の本数を、\textbf{強制する}。段ごとに足す、高さ $n_j$ の列の本数 $\Delta - (t + 1)$ は、選んだ数ではない：指標の重さの間隔 $\Delta$ と、階数の増分 $t + 1$ から決まる（\lean{isLiftWeight_columnCount}）。\textbf{自由に選べるのは、高さ $1$ の列（長い行）だけ}で、そこに、$\Phi_a$ の素点で $a$ 本を置く。長い行は、型の対応に縛られない、ただ一つの自由度を使って、入れてある。
+\item \textbf{無限素点：型の対応が、ほとんど全部を決める。}持ち上げの前後で、型（重さ、または、離散系列のパラメータ）が対応する、という条件（定値どうしでは \lean{IsLiftWeight}：高さが $n_j$ と $n_{j+1}$ の間の列は無い、など。定値でない所では、パラメータの対応）が、同時調和多項式と、ヤング図形の列の本数を、\textbf{強制する}。段ごとに足す、高さ $n_j$ の列の本数 $\Delta - (t + 1)$ は、選んだ数ではない：指標の重さの間隔 $\Delta$ と、階数の増分 $t + 1$ から決まる（\lean{isLiftWeight_columnCount}。$j = 0$ の条件からは、高さ $k$ の列の本数 $w_1(\tau) - n_1/2$ も決まる。計算は解釈~\ref{int:MI-young-dict}）。\textbf{条件に縛られないのは、高さ $1$〜$k - 1$ の列（$X_0$ の重さ）である。}そのうち、高さ $1$ に、$\Phi_a$ の素点で $a$ 本を置き、高さ $2$〜$k - 1$ を $0$ 本にしたのは、定義（\lean{SchurModule.columnCountAt}）での選択である。長い行は、型の対応に縛られない自由度を使って、入れてある。
 \item \textbf{有限素点：レベルの素点のデータは、一つの形に統一してある。}下の列、補助の持ち上げ、階数 $1$ の持ち上げ、格子の道の、どれも、「包含の行列を選ぶ、指示関数」（ひねりの素点では、指標つき）である。レベルの外は、真空。この一つの形から、三つの性質が、同時に出る：
 \begin{itemize}[nosep]
 \item レベルと、従順な指標で、正しく変換する（持ち上げが、決まったレベルの空間に入る）。
@@ -1859,8 +2112,8 @@ $c = \pi_M$ のとき $\tfrac12 s_\infty(\ell)$（定義~\ref{def:quantities}）
 %% END KH0U
 
 %% BLOCK id=K4DN kind=interp role=main topic=sfin-birth
-%%   lean=HasNormalForm,hasNormalForm_atRoot,hasNormalForm_jetSeries_atRoot,norm_jet_minorProd_le_of_charges,norm_schurJet_jetSeries_le_of_charges,norm_pow_sub_conj_partner_le,norm_conj_pow_sub_partner_le,reducePiPrime_galOfPartner_star_eq_pow,forall_map_galOfPlaceInt_eq_pow_iff,partner,directionJetFactorialLoss,predictedDivisibility_eq_posPart,le_divisibilityBound_sub_liftDiagramLoss,one_sub_chiK_pow_div_two,norm_jet_jetSeries_le_one,katz_divisibility_bound,leastValLE_of_unit_coefficients,minorProd_eq_sum,mul_norm_schurJet_le_of_minorProd_bound,piPrimeValuation,positivePartnerExponents,gammaPrime
-%%   uses=PRYF,A6HY,UQ49 basis=lean-proof collated=snap-20261205-1
+%%   lean=HasNormalForm,hasNormalForm_atRoot,hasNormalForm_jetSeries_atRoot,norm_jet_minorProd_le_of_charges,norm_schurJet_jetSeries_le_of_charges,norm_pow_sub_conj_partner_le,norm_conj_pow_sub_partner_le,reducePiPrime_galOfPartner_star_eq_pow,forall_map_galOfPlaceInt_eq_pow_iff,partner,directionJetFactorialLoss,predictedDivisibility_eq_posPart,le_divisibilityBound_sub_liftDiagramLoss,one_sub_chiK_pow_div_two,norm_jet_jetSeries_le_one,katz_divisibility_bound,leastValLE_of_unit_coefficients,minorProd_eq_sum,mul_norm_schurJet_le_of_minorProd_bound,piPrimeValuation,positivePartnerExponents,gammaPrime,DiagramWeightBounds
+%%   uses=PRYF,A6HY,UQ49,RSWB basis=lean-proof collated=snap-20261205-2
 \begin{interpretation}[$s_{\mathrm{fin}}$ が生まれる場所：正規形から、割り切れ方へ]\label{int:sfin-birth}
 
 知りたい量 $s_{\mathrm{fin}}$ が、証明の中で、実際に生まれるのは、\textbf{テータ関数のテイラー級数の正規形から、jet が素数 $p$ で、どれだけ割り切れるかを数える}所である。
@@ -1890,7 +2143,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \[
   \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau) - (\text{衝突}) - (\text{損}) \;\le\; \mathrm{D}_p ,\qquad s_p(y, \tau) = v_p\sum_{e \in I_p}\Bigl(\frac{y}{p^e} - w\bigl(u(-p^e)\tau\bigr)\Bigr)_+
 \]
-（不等式。\lean{le_divisibilityBound_sub_liftDiagramLoss}。損は、合わせて $5fa/(pm)$ 以下）。左辺の頭の二項が、$\mathrm{gain}_p/m$ である。
+（不等式。\lean{le_divisibilityBound_sub_liftDiagramLoss}。損は、合わせて $5fa/(pm)$ 以下）。左辺の頭の二項が、$\mathrm{gain}_p/m$ である。\textbf{列の言葉では}：短い行の係数 $k$ は、箱の数が $l_\tau \approx k\,w(\tau)$（高さ $k$ の列が $w(\tau)$ 本ほど）であることから来る。引く相手 $w(\tau')$ は、相手の素点 $\tau'$ の\textbf{列の本数}（長い行の項では $a_{\tau'} + a'_{\tau'}$、短い行の項では $l_{\tau'}/k$）で、行の長さではない（Lean の仮定 \lean{ThetaFunction.DiagramWeightBounds}：$a'_\tau \le w(\tau) + \varepsilon$、$k\,w(\tau) \le l_\tau \le k\,w(\tau) + \varepsilon$。解釈~\ref{int:MI-young-count}）。
 \end{enumerate}
 最後に、$2\log p$ を掛けて、$p$ について足すと、$s_{\mathrm{fin}}(y, \tau) = \sum_p2\log p\cdot s_p(y, \tau)$（等式）。
 
@@ -1923,7 +2176,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 
 %% BLOCK id=N6DJ kind=interp role=main topic=upper-lower-match,long-rows-absent
 %%   lean=firstRowExcessAt,weightY_eq_weightX_add,keptColumns_eq_zero_of_lt_k,CriticalPair,IsMainPair,liftWeight,rowLength_mem_Icc,mainPairTestCoefficient_spec,localPrimeSumTotal,primeSum_eq_sum_localPrimeSum,sum_localPrimeSumTotal_mul_log_le
-%%   uses=K4DN,KH0U basis=lean-statement collated=snap-20261205-1
+%%   uses=K4DN,KH0U,ERTF,MR2X basis=lean-statement collated=snap-20261205-2
 \begin{interpretation}[上と下の勘定：短い行は消え、長い行は残る]\label{int:upper-lower-match}
 \textbf{上と下の勘定}（係数まで合う）。
 \begin{center}\small
@@ -1946,7 +2199,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \toprule
  & $y$ の側（長さ、指数） & $F$ の側（体積） \\
 \midrule
-図形の行 & 長い行（長さ $a$。$\Phi_a$）と、短い行（$w(\tau)$。$k$ 本） & 素点ごとに一行（長さ $c(\tau) - z$。$w(\tau)$ から $x^{42}$ 以内）。長い行は、無い \\[2pt]
+図形の行 & 長い行（長さ $a$。$\Phi_a$）と、短い行（主な長さ $w(\tau)$。$k$ 本） & 素点ごとに一行（長さ $c(\tau) - z$。$w(\tau)$ から $x^{42}$ 以内）。長い行は、無い \\[2pt]
 不等式の向き & jet の上界（大きさは小さい、割り切れ方は大きい） & ノルムの下界（$F$ は、体積の逆数） \\[2pt]
 無限素点 & jet の行列の積の、大きさの上界 & 内積公式で、等式。単調性で、$w(\tau)$ に下げる所だけ、不等式 \\[2pt]
 有限素点 & 正規形から、割り切れ方の下界 & 同じ正規形を、逆向きに（鋭さ）。ある係数の付値が $\mathrm{fin}_p$ 以下 \\[2pt]
@@ -1958,7 +2211,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 
 \textbf{長い行が、下界の側に出ない理由。}次の三つの段で、Lean で確かめられる。
 \begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
-\item \textbf{空間の側：長い行は、上の列の重さにだけ入り、$Y_m$ への分岐で消える。}長い行は、源 $X_0$ の重さの、第一行の余り（$\Phi_a$ の素点で、高さ $1$ の列 $a$ 本。\lean{firstRowExcessAt}）である。$X_m$ から $Y_m$ への分岐では、$\mu(Y_m)_i = \mu(X_m)_{i+1} + (\text{高さ } i + 1 \text{ の列のうち、高さを保つものの数})$（\lean{weightY_eq_weightX_add}）で、高さが $k$ より小さい列は、高さを保たない（\lean{keptColumns_eq_zero_of_lt_k}）。だから、第一行（高さ $1$ の $a$ 本）は、$Y_m$ の重さには残らない。
+\item \textbf{空間の側：長い行は、上の列の重さにだけ入り、$Y_m$ への分岐で消える。}長い行は、源 $X_0$ の重さの、高さ $1$ の列（$\Phi_a$ の素点で $a$ 本。Lean の名前は \lean{firstRowExcessAt} で、この文書の「超過」とは別の量。解釈~\ref{int:MI-young-dict}）である。$X_m$ から $Y_m$ への分岐では、$\mu(Y_m)_i = \mu(X_m)_{i+1} + (\text{高さ } i + 1 \text{ の列のうち、高さを保つものの数})$（\lean{weightY_eq_weightX_add}）で、高さが $k$ より小さい列は、高さを保たない（\lean{keptColumns_eq_zero_of_lt_k}）。だから、高さ $1$ の列 $a$ 本は、全部、箱を失って高さ $0$ になり、$Y_m$ の重さには残らない（$Y_m$ の第 $0$ 行は、$X_m$ の第 $1$ 行から作られる。例は図~\ref{fig:MI-young-toy}）。
 \item \textbf{$L$ 値の側：下界の側が測る組の重さは、$4b$ 以下で、$w$ だけから決まる。}下界の側が測るのは、臨界の組 $(\nu, z)$ の $L$ 値で、組の重さは $z \le c(\tau) \le 4b$（\lean{ClassField.CriticalPair} の、重さの上限。データでは $4b$）。主な組は、さらに $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（\lean{ClassField.CriticalPair.IsMainPair}。$w_j$ は \lean{Data.liftWeight}、重さ $w$ と間隔 $\Delta$ だけから作る）。$a = xb > 4b$ なので、長さ $a$ の行は、現れない。主な組の行の長さは $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$（\lean{ClassField.CriticalPair.IsMainPair.rowLength_mem_Icc}）。
 \item \textbf{鋭さの側：下界の側の素数の項は、$w$ だけで決まる。}試験の形式との内積の下界の指数は $\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$（\lean{mainPairTestCoefficient_spec} の中の \lean{localPrimeSumTotal}。引数は、重さ $w$ だけ）で、$a$ は入らない。
 \end{enumerate}
@@ -2031,7 +2284,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 %% END PTNS
 
 %% BLOCK id=A9WZ kind=interp role=main topic=match-params
-%%   uses=C1DR,80BB basis=reading collated=snap-20261205-1
+%%   uses=C1DR,80BB,RSWB basis=reading collated=snap-20261205-2
 \begin{interpretation}[合わせることと、そのためのパラメータ]
 「何と何を、合わせるか」ごとに、そのために決めてあるパラメータを並べる。
 \begin{center}\footnotesize
@@ -2041,7 +2294,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \midrule
 1 & \textbf{上の列で測ったベクトルが、下の列の像である}（シーソー） & 階数：$\dim Y_0 - \dim X_0 = m - 1$、一本ごとに、上は $t + 1$、下は $t$ 増える（弦が $1$ ずつ短くなる）。上の列の係数 $\Psi$ を、シーソーが要求するテンソルに合わせる（自由度の使い道）。弦の真ん中 $-p_N$ と、$X_j$ のレベル（$\pi_N$ を法とする条件） & \ref{sec:seesaw}、解釈~\ref{int:MI-m-twosources} \\[3pt]
 2 & \textbf{下の列が、定値の空間に着く} & 中心 $-w_1, \dots, -w_m$（$w_j = w + (2j + 1)\tfrac{\Delta}{2}$）と、$Y_0$ のパラメータを、中心の間に、交互に置くこと。負の個数が、弦の側と一致する。持ち上げ一本で、中心を一つ入れる（長さ $t$ の塊） & 解釈~\ref{int:MI-m-twosources} \\[3pt]
-3 & \textbf{短い行が、上と下で、同じ量を出して、消える}（$\mathrm{main}$） & 上の列の短い行の長さ $w(\tau)$（$k$ 本）と、階数 $1$ の持ち上げの行の長さ $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$。本数：主な組 $k/2$ 個を二乗して $k$ 本ぶん、持ち上げ $m$ 本。\textbf{正規化が共通}：どちらも、尺度 $\pi_M\cdot\varpi_{\mathrm{jet}}$ と、真空の尺度の冪で、正規化してある（Lean で確かめた。下の「正規化が共通であること」）。行の長さのずれは、無限素点では単調性、有限素点では数 $t$ で払う & 解釈~\ref{int:upper-lower-match}、\ref{int:MI-main-intent} \\[3pt]
+3 & \textbf{短い行が、上と下で、同じ量を出して、消える}（$\mathrm{main}$） & 上の列の短い行の主な長さ $w(\tau)$（$k$ 本。持ち上げ $j$ の図形での実際の長さは $w(\tau) + \tfrac32\Delta - \tfrac{n_1}{2} + j(\Delta - (t + 1))$。解釈~\ref{int:MI-young-count}）と、階数 $1$ の持ち上げの行の長さ $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$。本数：主な組 $k/2$ 個を二乗して $k$ 本ぶん、持ち上げ $m$ 本。\textbf{正規化が共通}：どちらも、尺度 $\pi_M\cdot\varpi_{\mathrm{jet}}$ と、真空の尺度の冪で、正規化してある（Lean で確かめた。下の「正規化が共通であること」）。行の長さのずれは、無限素点では単調性、有限素点では数 $t$ で払う & 解釈~\ref{int:upper-lower-match}、\ref{int:MI-main-intent} \\[3pt]
 4 & \textbf{長い行が、下の側に出ない} & 長い行は、高さ $1$ の列（$\Phi_a$ の素点で $a$ 本）にする。$X_m$ から $Y_m$ への分岐で、高さが $k$ より小さい列は、残らない & 解釈~\ref{int:upper-lower-match} \\[3pt]
 5 & \textbf{長い行の、大きさの超過を消す} & 素数 $p_N$ の窓：$\log p_N \approx m\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi)$。制限のスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ & 解釈~\ref{int:MI-pNflow}、\ref{int:MI-excess2} \\[3pt]
 6 & \textbf{残る量が、知りたい素数の和になる} & 体 $K$（重み $\Lambda_K$、周期 $\Omega$）。素点の集合 $\Phi_a$（$1 \bmod q_0$）と $\Phi_b$（$-1 \bmod q_0$）。重さ：$\Phi_b$ で $b$、ほかで $a/x_1$。相手の素点 $u(-\nu)\tau$ の重さが、どの類を、どこまで数えるかを決める & 解釈~\ref{int:MI-excess}、\ref{int:sfin-birth} \\[3pt]
@@ -2096,14 +2349,14 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 %% END UCGM
 
 %% BLOCK id=MQBD kind=interp role=main topic=normalization
-%%   lean=liftKernel,normalizedPairLift,exists_isJetConjugation,jetSize,gain,mainAmount
-%%   uses=A9WZ,UQ49,KH0U basis=lean-statement collated=snap-20261205-1
+%%   lean=liftKernel,normalizedPairLift,exists_isJetConjugation,jetSize,gain,mainAmount,hookNumber
+%%   uses=A9WZ,UQ49,KH0U,ERTF basis=lean-statement collated=snap-20261205-2
 \begin{interpretation}[正規化が共通であること（表の 3）]
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{同じ二つの定数で、正規化してある。}上の列の核（\lean{Data.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測り（Lean では \texttt{star piMBar * jetScale}。平行移動の整性は、共役の $\bar\pi_M x_j$ で述べる）、データは、整な真空（真空 $\times$ 真空の尺度の、階数乗）の平行移動である。階数 $1$ の持ち上げ（\lean{normalizedPairLift}）は、持ち上げに、（真空の尺度）${}^{\text{階数}}\cdot(\pi_M\cdot\varpi_{\mathrm{jet}})^{\text{行の長さの和}}$ を掛けたものである。
 \item \textbf{上の列での損は、$0$ である。}$\pi_M$ と $\bar\pi_M$ が噛み合って損が $0$ になる仕組みと、なぜ共役かは、\ref{sec:jet} の解釈~\ref{int:jet}。
 \item \textbf{$M/\Omega$ は、両側で、同じ仕組みから出る。}$M$ は $|\sigma(\pi_M)|^2 = M$ から、$\Omega$ は、共役を取ったときの尺度 $|t|^2 = \Omega^{-1}$ から（\lean{exists_isJetConjugation}。上の列の大きさの定理も、階数 $1$ のノルムの等式も、この同じ補題を通る。これは \lean{norm_gal_periodFactor_div_mul_areaScale_sq} を使って証明してある。出どころの詳しいことは、解釈~\ref{int:jet-measures}）。だから、両側に、同じ関数 \lean{jetSize}（$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$）が出る。\textbf{換算の定数は、無い。}
-\item \textbf{階乗の出どころは、違う。}上の列では、コーシー型の評価（$\rho^\ell \le \ell!\,e^{\cdots}$）から。階数 $1$ では、内積公式の側の、フック数（行一つの図形で $\ell!$）から。真空の尺度は、上では誤差の項になり、下では、同じ階数の組との比を取るので、消える。
+\item \textbf{階乗の出どころは、違う。}上の列では、コーシー型の評価（$\rho^\ell \le \ell!\,e^{\cdots}$）から。階数 $1$ では、内積公式の側の、フック数（\lean{SchurModule.hookNumber}。ワイル加群の次元ではなく、最高ウェイトのベクトルのノルム。行一つの図形で $\ell!$。解釈~\ref{int:MI-young-dict}）から。真空の尺度は、上では誤差の項になり、下では、同じ階数の組との比を取るので、消える。
 \item \textbf{有限素点でも、尺度は同じ}で、素数の和の $p$ での項は、両側とも、同じ関数 \lean{gain}。$\mathrm{main}$ は、両側とも、同じ \lean{mainAmount} として出る。
 \item \textbf{行の長さは、どちらも、ちょうど $w(\tau)$ ではない。}本当は、どちらも、持ち上げの重さ $w_j(\tau) = w(\tau) + (2j + 1)\tfrac{\Delta}{2}$ の近くにある（主な組の指標が、$j$ 本目の持ち上げの重さに結びついているから）。Lean は、どちらも、\textbf{共通の基準 $w(\tau)$} と比べている：上の列は、短い行の長さ $\le w(\tau) + h_2^2$、階数 $1$ は、$c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$。ずれの費用：上の列は、無限素点で、箱の数ぶんの損、有限素点で、図形の比べの損（丸め $x^{60}$）。階数 $1$ は、無限素点で、単調性（向きが有利なので、ただ）、有限素点で、数 $t$（$|\sigma(t)| \le \exp(fmb/k)$）。
 \end{itemize}
@@ -2271,8 +2524,8 @@ jet の行列の積から、直接出るのは、大きさの合計 $S = m\bigl(
 %% END 4LS2
 
 %% BLOCK id=9GG8 kind=interp role=main topic=excess-pN
-%%   lean=bigOmega,re_logDerivMean_one,jetSize_sub_logMean_le,mul_jetSize_sub_logMean_sub_logLevel_le,logLevelMin
-%%   uses=4LS2 basis=lean-proof collated=snap-20261205-1
+%%   lean=bigOmega,re_logDerivMean_one,jetSize_sub_logMean_le,mul_jetSize_sub_logMean_sub_logLevel_le,logLevelMin,firstRowExcessAt
+%%   uses=4LS2,ERTF basis=lean-proof collated=snap-20261205-2
 \begin{interpretation}[「超過」とは何か。$p_N$ で消す]\label{int:MI-excess2}
 長さ $a$ の長い行一本について、二つの量を比べる。
 \begin{itemize}[leftmargin=*,nosep]
@@ -2287,7 +2540,7 @@ jet の行列の積から、直接出るのは、大きさの合計 $S = m\bigl(
 \[
   s_\infty(a) - s_{\mathrm{main}} \;\le\; a\log\frac{\bar{w}\,M\,\mathrm{rd}_E}{2\pi} + 1 + \frac{\log a}{2}
 \]
-（スターリングの評価。\lean{New.jetSize_sub_logMean_le}）。これを\textbf{超過}と呼んでいる：素数が均等に分布していても、長い行では、大きさが、割り切れ方より、これだけ余る。持ち上げ $m$ 本で $m$ 倍になり、$a\,m\log b$ の定数倍の、大きな正の量である。これが残ると、知りたい量 $\mathrm{rem}$（ズレ）が埋もれる。
+（スターリングの評価。\lean{New.jetSize_sub_logMean_le}）。これを\textbf{超過}と呼んでいる（Lean が \lean{SchurModule.firstRowExcessAt}（long-row excess）と呼ぶのは、長い行の長さ $a$ そのもので、ここの「超過」とは別の量。解釈~\ref{int:MI-young-dict}）：素数が均等に分布していても、長い行では、大きさが、割り切れ方より、これだけ余る。持ち上げ $m$ 本で $m$ 倍になり、$a\,m\log b$ の定数倍の、大きな正の量である。これが残ると、知りたい量 $\mathrm{rem}$（ズレ）が埋もれる。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{短い行では、この問題は起きない}（$\mathrm{main}$ として、上界の側と下界の側に出て、打ち消す）。\textbf{長い行は、上界の側にしか出ない}（解釈~\ref{int:upper-lower-match}）ので、別の手段で消す。それが $p_N$ である（窓 $p_N^-$ の決め方と、打ち消しの仕組みは、解釈~\ref{int:MI-pNflow}）。
 \item \textbf{消えた後に残るもの}：ズレ $m\cdot\mathrm{rem}$ と、窓の幅・指数のずれ（$m - 1$ と $m$、$b^{-15/2}$）から来る端数。端数は $m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N \le 32\,a\log b$（\lean{New.mul_jetSize_sub_logMean_sub_logLevel_le}）。証明：窓の下端（\lean{Parameters.logLevelMin}、\texttt{Data.log\_N\_mem}（構造体の欄））
@@ -2300,14 +2553,18 @@ jet の行列の積から、直接出るのは、大きさの合計 $S = m\bigl(
 %% END 9GG8
 
 %% BLOCK id=JHG4 kind=interp role=main topic=pN-flow
-%%   lean=restrictToY,branchingWeightSumDiff,weylNormSq_smul_mulVec_le_of_mul_star,mul_jetSize_sub_logMean_sub_logLevel_le,diagPointN,gaugeLe_weightedChainSum,gaugeLe_pairedTensorLift_sum_of_commuting,directLiftExponentSum,schrodingerOpAt_directDatum_mem_raises_of_denominator_places,gluedDoubleLiftChainFactor_spec,gluedPairLiftWeightSum,gluedLiftExponent,levelPrimeLoss,levelPrimeLossAt,of_branching_restriction,levelPrimeLoss_mul_log_le,mul_remainder_le_of_short_family
-%%   uses=9GG8 basis=lean-proof collated=snap-20261205-1
+%%   lean=restrictToY,branchingWeightSumDiff,weylNormSq_smul_mulVec_le_of_mul_star,mul_jetSize_sub_logMean_sub_logLevel_le,diagPointN,gaugeLe_weightedChainSum,gaugeLe_pairedTensorLift_sum_of_commuting,directLiftExponentSum,schrodingerOpAt_directDatum_mem_raises_of_denominator_places,gluedDoubleLiftChainFactor_spec,gluedPairLiftWeightSum,gluedLiftExponent,levelPrimeLoss,levelPrimeLossAt,of_branching_restriction,levelPrimeLoss_mul_log_le,mul_remainder_le_of_short_family,branchingWeightSumDiff_eq_sum_columnLoss,branchingWeightSumDiff_eq_firstRowExcess_sub,keptColumnsAt
+%%   uses=9GG8,ERTF,MR2X basis=lean-proof collated=snap-20261205-2
 \begin{interpretation}[$p_N$ を選んだことが、どこに現れるか]\label{int:MI-pNflow}
 \textbf{打ち消しは、一つの代数的数 $\bar\pi_N$ で行われる。}$X_m$ から $Y_m$ への制限の写像（\lean{Data.restrictToY}）は、定義の中で、スカラー
 \[
   \prod_{\tau \in \Phi}\tau(\bar\pi_N)^{-n_\tau},\qquad n_\tau = |\mu(X_m)_\tau| - |\mu(Y_m)_\tau|
 \]
-を掛ける。$n_\tau$ は、重さの成分の和の差である（\lean{SchurModule.branchingWeightSumDiff}）。$\pi_N\bar\pi_N = p_N$ なので、すべての無限素点で $|\tau(\bar\pi_N)|^2 = p_N$。だから、このスカラーは、
+を掛ける。$n_\tau$ は、重さの成分の和の差である（\lean{SchurModule.branchingWeightSumDiff}）。\textbf{列の言葉では}、$n_\tau$ は、分岐で箱を失う列の本数と、行列式の冪 $e_m(\tau)$ の和で（\lean{SchurModule.branchingWeightSumDiff_eq_sum_columnLoss}。$\mathrm{kept}$ は解釈~\ref{int:MI-young-dict} の表）、それは、長い行の長さから $m\,\Delta/2$ を引いたものに等しい（\lean{SchurModule.branchingWeightSumDiff_eq_firstRowExcess_sub}）：
+\[
+  n_\tau \;=\; \sum_{0 < h < n_m}\bigl(\kappa_{X,\tau}(h) - \mathrm{kept}(h)\bigr) + e_m(\tau) \;=\; \kappa_{X,\tau}(1) - m\,\frac{\Delta}{2} .
+\]
+高さ $1$ の列は一本も高さを保たない（$\mathrm{kept}(1) = 0$）ので、$\kappa_{X,\tau}(1) = a\cdot[\tau \in \Phi_a]$ 本が、全部、箱を一つずつ失う。\textbf{「超過を $p_N$ で消す」のは、図形の言葉では、高さ $1$ の列が、分岐で、全部、箱を失う分である}（$\tau \in \Phi_a$ ごとに $\bar\pi_N^{-a}$）。高さ $k$ 以上の列で箱を失う分と $e_m(\tau)$ を合わせると、二つの等式の差で $-m\,\Delta/2$ になり（書き手の計算）、これが、下の表の「重さの差の分の費用」$f\,m\,\tfrac{\Delta}{2}\log p_N$ である（$m = 4$ の例は解釈~\ref{int:MI-young-toy}）。$\pi_N\bar\pi_N = p_N$ なので、すべての無限素点で $|\tau(\bar\pi_N)|^2 = p_N$。だから、このスカラーは、
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{無限素点では、大きさを小さくする。}二乗ノルムに $p_N^{-\sum_\tau n_\tau}$ が掛かる（\lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}）。
 \[
@@ -2670,11 +2927,11 @@ Lean の証明の構造から読める理由は、次のとおり（「一つで
 %% END 4DC8
 
 %% BLOCK id=KKCT kind=interp role=main topic=m-gain
-%%   lean=liftDiagramAt_eq_sum_columnCountAt,sum_tower_rowSizeSumAt_le,directionAmount_sub_remainder_add_two_mul_sum_gain_eq,two_mul_card_heckeMainIndices
-%%   uses=4DC8 basis=lean-proof collated=snap-20261205-1
+%%   lean=liftDiagramAt_eq_sum_columnCountAt,sum_tower_rowSizeSumAt_le,directionAmount_sub_remainder_add_two_mul_sum_gain_eq,two_mul_card_heckeMainIndices,firstRowExcessAt
+%%   uses=4DC8,ERTF basis=lean-proof collated=snap-20261205-2
 \begin{interpretation}[$m$ の得：$\mathrm{rem}$ が、$m$ 回数えられる]\label{int:MI-m-gainside}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{同じ長い行が、$m$ 本の図形の、どれにも入っている。}持ち上げとともに行が伸びるのではない。$j$ 本目の持ち上げの図形は、$j$ によらない、同じ列の数で書ける（\lean{SchurModule.liftDiagramAt_eq_sum_columnCountAt}）。高さ $1$ の列は、$\Phi_a$ の素点で $a$ 本、ほかで $0$ 本。出どころは、$X_0$ の重さの、第一行の余りである。
+\item \textbf{同じ長い行が、$m$ 本の図形の、どれにも入っている。}長い行の部分は、持ち上げとともに伸びるのではない（持ち上げ一本ごとに伸びるのは、高い列の $\Delta - (t + 1)$ の分だけ）。$j$ 本目の持ち上げの図形は、$j$ によらない、同じ列の数で書ける（\lean{SchurModule.liftDiagramAt_eq_sum_columnCountAt}）。高さ $1$ の列は、$\Phi_a$ の素点で $a$ 本、ほかで $0$ 本。出どころは、$X_0$ の重さの、高さ $1$ の列である（Lean の名前は \lean{SchurModule.firstRowExcessAt}。解釈~\ref{int:MI-young-dict}）。
 \item \textbf{大きさの側}：一本ごとに $s_\infty(a)$ を一回数え、$m$ 本で $m\cdot\#\Phi_a\cdot s_\infty(a)$（\lean{ThetaLift.sum_tower_rowSizeSumAt_le}）。\textbf{割り切れの側}：一本ごとに $s_{\mathrm{fin}}(a, \tau)$ が一回ずつ出る（利得の定義 $\mathrm{gain}_p = m\cdot(\cdots)$ と、一本ごとの下界）。
 \item \textbf{$p_N$ が引くのは、$a\log p_N$ の一回だけ}で、それを、$m(s_\infty(a) - s_{\mathrm{main}})$ に合わせて取ってある。だから、恒等式（\lean{New.directionAmount_sub_remainder_add_two_mul_sum_gain_eq}）で、$s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}$ の $m$ 個ぶんが、$-m\cdot\mathrm{rem}$ として残る。
 \item \textbf{下の側に、長い行は無い}（理由は、\ref{sec:jet} の解釈~\ref{int:upper-lower-match}）。下の側に出るのは、短い行だけ：主な組は、一本あたり $k/2$ 個（\lean{two_mul_card_heckeMainIndices}：$2\cdot\#(\text{主な組}) = k$）で、ノルムの二乗で $2$ 倍になるので、$\mathrm{main}$ の式では、一本あたり $k$ 本、$m$ 本で $mk$ 本ぶんの行になる。
@@ -3580,6 +3837,51 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \end{interpretation}
 %% END 2E0U
 
+%% BLOCK id=7QKC kind=interp role=main topic=diagram-parts-terms
+%%   lean=sum_tower_rowSizeSumAt_le,chainSize,gainAtPrime,two_mul_sum_gainAtPrime_mul_log,restrictToY,sum_branchingWeightSumDiff_eq,restrictToY_of_diag,stirlingLevelExcess,mul_jetSize_sub_logMean_sub_logLevel_le,rowMainLengthAt,DiagramWeightBounds,lowBoxCount,chainReciprocalArchLogBound,sum_localPrimeSumTotal_mul_log_le,jetRowSize_add_le,diagramWeight_le_rowMainLength_add_halfGap_sq,rowSizeSlackAt,diagramComparisonLoss,lowColumnCount,directionJetFactorialLoss,boxes,rowCollisionSum,collisionSum,eraseHeightOne,markedNeighborLoss,restrictionLogError,branchingWeightSumDiff_eq_sum_columnLoss,branchingWeightSumDiff_eq_firstRowExcess_sub,tallColumnBoxBound,branchingLogNormSqBound,sum_height_mul_columnCountsAt_le,hookNumber_le
+%%   uses=ERTF,RSWB,CE1N,QYJJ,E32S,XHCM,1LB7,S7W1 basis=lean-statement collated=snap-20261205-2
+\begin{interpretation}[図形の部分ごとに、どの項に入るか（全部の部分）]\label{int:MI-parts-terms}
+\ref{part:assembly} の解釈~\ref{int:MI-parts-terms-main} の表を、誤差に入る部分まで広げる。単位は、$y$ 一本・$F$ 一次元あたり、持ち上げ $m$ 本ぶん、ノルムの二乗。列と行の言葉は、解釈~\ref{int:MI-young-dict}。各行の根拠（Lean）は、表の後に、行の番号で並べる。
+\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+図形の部分 & $y$・無限 & $y$・有限 & $z$ & $F$・無限 & $F$・有限 & 残るもの \\
+\midrule
+(1) 長い行：高さ $1$ の列 $a$ 本（$\tau \in \Phi_a$） & $+\,m\,\#\Phi_a$ $s_\infty(a)$ & $-\,m\sum_{\tau \in \Phi_a}$ $s_{\mathrm{fin}}(a, \tau)$ & --- & 無い & 無い & $-\,m\cdot\mathrm{rem}$ \\[2pt]
+(2) 長い行の分岐：高さ $1$ の列が全部、箱を失う & $-\,\#\Phi_a\,a\log p_N$ & $p_N$ で割る分は、格子の取り替えで整のまま & --- & --- & --- & 端数 $\le 32\,f\,a\log b$ \\[2pt]
+(3) 短い行：高さ $k$ の列 $\approx w$ 本（箱 $\approx k\,w$） & $+\,m\,k\sum_\tau$ $s_\infty(w(\tau))$ & $-\,m\,k\sum_\tau$ $s_{\mathrm{fin}}(w(\tau), \tau)$ & --- & $-\,m\,k\sum_\tau$ $s_\infty(w(\tau))$ & $+\,m\,k\sum_\tau$ $s_{\mathrm{fin}}(w(\tau), \tau)$ 以下 & $(n - \mathrm{dim})$ $\mathrm{main} \le 0$ \\[2pt]
+(4) 第 $0$ 行に乗った、高さ $k$ の列 & $\log(a + w + 1)\cdot w$ 程度 & --- & --- & --- & --- & 誤差 \\[2pt]
+(5) 高い列（高さ $n_j$、$\Delta - (t + 1)$ 本）と、$\kappa_{X,\tau}(k) - w(\tau)$ & 一行あたりの余り $\le (\Delta/2)^2$ & 丸め $\varepsilon = x^{60}$ & --- & --- & --- & 誤差 \\[2pt]
+(6) 高さ $1$ 以外の列の本数 $a'_\tau \approx w$ & --- & 損 $\gamma_p\sum_\tau a'_\tau$ & --- & --- & --- & 誤差 \\[2pt]
+(7) 箱の数 $\mathrm{B}(\kappa)$ & $\tfrac12\mathrm{B}(\kappa)/L$（$L = a + 1$） & 階乗の損（$\log_p\mathrm{B}(\kappa)$ を通して） & --- & --- & --- & 誤差 \\[2pt]
+(8) 長い行どうしの衝突（$\tau, \tau' \in \Phi_a$） & --- & 一つにつき $-\,a/p^e$ & --- & --- & --- & 誤差 \\[2pt]
+(9) 印の素点で消した長い行 & --- & 消した箱の利得を戻し、近くの損を払う & --- & --- & --- & 誤差（例外の素数） \\[2pt]
+(10) 分岐で箱を失う高い列と、$e_m$ & $+\,f\,m\,\tfrac{\Delta}{2}\log p_N$ & --- & --- & --- & --- & 誤差（$E_{\mathrm{res}}$ の二つめの項） \\[2pt]
+(11) $Y_m$ の高い列（高さ $\ge k$）の箱 $\le f\,n_m^2\,\Delta$ & 分岐の行列のノルム $E_{\mathrm{br}} = 6\,l\log l$ & --- & --- & --- & --- & 誤差 \\[2pt]
+(12) $X_0$ の箱 $\le f\,a$ & 源の短い形式の定数 $B_0$ & --- & --- & --- & --- & 誤差 $\log B_0$ \\[2pt]
+(13) 補助の道の図形 & --- & --- & フック数 $\le (L^L)^3$ & --- & --- & 誤差（$b_{\mathrm{aux}}$） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{根拠}（どれも、主張か定義を読んだ。(10) と $E_{\mathrm{res}}$ の対応は、\lean{ThetaLift.restrictionLogError} の定義と、それを $m\,\Delta/2$ で呼ぶ所（\src{New/UpperBound/Size/CompositeLiftSize.lean}）で確かめた）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item $y$・無限：\lean{ThetaLift.sum_tower_rowSizeSumAt_le} の主項（\lean{New.Data.chainSize}）。$y$・有限：\lean{ThetaFunction.gainAtPrime} の一つめの項と、\lean{New.two_mul_sum_gainAtPrime_mul_log}。$F$ の側に無いのは、解釈~\ref{int:upper-lower-match} の三つの理由。
+\item 制限のスカラー（\lean{New.Data.restrictToY}）の指数の和 $\#\Phi_a\,a - f\,m\,\Delta/2$（\lean{SchurModule.sum_branchingWeightSumDiff_eq}）。$p_N$ の上の素点では \lean{New.Data.GaugeLe.restrictToY_of_diag}。端数は \lean{ThetaLift.stirlingLevelExcess} と \lean{New.mul_jetSize_sub_logMean_sub_logLevel_le}。
+\item $y$・無限：\lean{ThetaLift.rowMainLengthAt} の短い部分。$y$・有限：\lean{ThetaFunction.gainAtPrime} の二つめの項（箱の数 \lean{SchurModule.lowBoxCount} $\approx k\,w$。\lean{ThetaFunction.DiagramWeightBounds}）。$F$ の側は、階数 $1$ の持ち上げの一行の図形で、\lean{ThetaLift.chainReciprocalArchLogBound} と、$2k\,\mathrm{fin}_p\log p$（\lean{ThetaFunction.sum_localPrimeSumTotal_mul_log_le}）。前置きの一覧の 4・5。
+\item \lean{ThetaLift.jetRowSize_add_le}：$s_\infty(\kappa_{X,\tau}(1) + w) \le s_\infty(\kappa_{X,\tau}(1)) + s_\infty(w) + \log(\kappa_{X,\tau}(1) + w + 1)\cdot w$。\lean{ThetaLift.rowSizeSlackAt} に入る（補題~\ref{sub:thm:rows}）。
+\item $y$・無限：\lean{SchurModule.diagramWeight_le_rowMainLength_add_halfGap_sq} から \lean{ThetaLift.rowSizeSlackAt}。$y$・有限：\lean{ThetaFunction.DiagramWeightBounds} の $\varepsilon$ が、\lean{ThetaFunction.diagramComparisonLoss} の一つめの項 $v_p\,f\,\lceil\log_p x_1\rceil\cdot 2\varepsilon$ に入る。
+\item \lean{ThetaFunction.diagramComparisonLoss} の二つめの項（\lean{SchurModule.lowColumnCount}）。
+\item $y$・無限：定理~\ref{thm:jetsize} の $\tfrac12\sum\ell_{\tau,i}/L$（$x^{50}$ に入る。解釈~\ref{int:jet}）。$y$・有限：定理~\ref{thm:jetdiv} (2) の $(\sum_{h < n'}h)\,f\,n'(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)$（\lean{directionJetFactorialLoss}）。図形には、箱の数 \lean{ThetaFunction.boxes} を通してだけ依る。
+\item \lean{ThetaFunction.rowCollisionSum}、\lean{ThetaFunction.collisionSum}。
+\item \lean{SchurModule.eraseHeightOne}、\lean{New.markedNeighborLoss}（例外の素数。定義~\ref{def:primenumbers} (4)）。
+\item \lean{ThetaLift.restrictionLogError} の定義は $E_{\mathrm{br}} + f\cdot(m\,\Delta/2)\cdot\log p_N$（定理 A(a) の証明が、重さのずらしに $m\,\Delta/2$ を入れる）。$-m\,\Delta/2$ の列の言葉は、\lean{SchurModule.branchingWeightSumDiff_eq_sum_columnLoss} と \lean{SchurModule.branchingWeightSumDiff_eq_firstRowExcess_sub} の差（解釈~\ref{int:MI-pNflow}）。
+\item \lean{New.Data.tallColumnBoxBound}、\lean{New.Data.branchingLogNormSqBound}。長い行の箱は、ここに入らない。
+\item 箱の数 $\le f\,a$（\lean{SchurModule.sum_height_mul_columnCountsAt_le}）を、\lean{New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top} の証明が使う。
+\item \lean{SchurModule.hookNumber_le}（箱の数 $\le L$ なら、フック数 $\le (L^L)^3$）。前置きの一覧の 6。
+\end{enumerate}
+\end{interpretation}
+%% END 7QKC
+
 %% BLOCK id=6A0W kind=box topic=open-points
 %%  basis=reading collated=snap-20261205-1
 \begin{interpretation}[この前置きの、決着していないこと]\label{int:MI-ch3-uncertain}
@@ -4299,7 +4601,7 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 \end{lemma}
 第 $0$ 行の主な長さは $\kappa_{X,\tau}(1) + w(\tau)$ で、余りは、どの行でも $(\Delta/2)^2$ である。第 $0$ 行に乗っている高さ $k$ の列の分 $b + \lfloor a/x_1\rfloor$ は、次の補題の証明の中で、$s_\infty(\kappa_{X,\tau}(1) + w(\tau)) \le s_\infty(\kappa_{X,\tau}(1)) + s_\infty(w(\tau)) + c_{\mathrm{box}}(b + \lfloor a/x_1\rfloor)$ の形で払う（証明の本文を読んだ）。下の説明の $\ell^{\mathrm{slack}}_i$ は、$i = 0$ で $b + \lfloor a/x_1\rfloor + (\Delta/2)^2$、$i > 0$ で $(\Delta/2)^2$ を指す（記号は、以前の定義のもの）。
 
-実際の行の長さは、高々、次のとおりである（証明の本文による）：第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$、第 $k$ 行より下は $m\Delta$。ここで $w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$。
+補題の証明の本文（印 \texttt{snap-20261205-2} で読んだ）は、高さの段ごとの帰納で、どの行でも $\ell_{\tau,i}(n_{j+1}) \le \ell^{\mathrm{main}}_{\tau,i} + (j + 1)\Delta + \Delta/2 = \ell^{\mathrm{main}}_{\tau,i} + \bigl(w_{j+1}(\tau) - w(\tau)\bigr)$（$w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$）を示し、データの条件 $m\Delta + \Delta/2 \le (\Delta/2)^2$ で、右辺を $\ell^{\mathrm{main}}_{\tau,i} + (\Delta/2)^2$ にする。つまり、第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$ 以下、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$ 以下、第 $k$ 行より下は $(j + 1)\Delta + \Delta/2$ 以下。正確な長さ（短い行で $\kappa_{X,\tau}(k) + j(\Delta - (t + 1))$）は、解釈~\ref{int:MI-young-count}。（同じ形の上界を述べる \lean{SchurModule.liftDiagramAt_columnStageRank_le}（第 $k$ 行より下は $m\Delta$ 以下）もあるが、直接の使い手が無く、評価の道は、上の補題である。）
 
 \begin{lemma}[図形の大きさの勘定]\label{sub:thm:rows}
 \leanhead{\lean{ThetaLift.sum_tower_rowSizeSumAt_le}、\lean{ThetaLift.rowSizeBoxCostAt}、\lean{ThetaLift.rowSizeSlackAt}、\texttt{rowSizeSlack\_le\_errorUnit\_div\_two}（印 \texttt{snap-20261204-1} で消えた。代わり：\texttt{Real.log\_pow}）}{New/YoungDiagram/Sizes/RowSize.lean:85、AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean:38、AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean:43}
@@ -4580,7 +4882,7 @@ $\sum_{\tau}n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。
 定理~\ref{sub:thm:restrict} は、制限が上限ノルムをどれだけ変えるかの上界である：$\|\mathrm{res}\,F\|_{\infty,\sigma}^2 \le \exp\bigl(E_{\mathrm{br}} - (\#\Phi_a\cdot a - fm\Delta/2)\log p_N\bigr)\cdot\|F\|_{\infty,\sigma}^2$。定理は点ごとの形で、これより強い（右辺が、対応する一点での値）。Lean の証明は、一般の補題（数 $\pi$ で $\pi\bar\pi = p_N$ となるものと、ノルムの倍率が分かっている整数成分の行列について）に、今の $\pi_N$ と分岐の行列を入れている。$E_{\mathrm{br}} \le x^{70}$。
 \end{interpretation}
 
-$Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制限すると消える。消えた箱一つにつき $\bar\pi_N$ で一回割るので、長い行一本（箱 $a$ 個）につき、ノルムの二乗が $p_N^{-a}$ 倍になる。
+$Y_m$ の重さには、$X_m$ の高さ $1$ の列が残らない：長い行は、$Y_m$ に制限すると消える。制限のスカラーの $\bar\pi_N$ の指数 $n_\tau$ は、\textbf{箱を失う列一本につき一回}と、行列式の冪 $e_m(\tau)$ の和である：$n_\tau = \sum_{0 < h < n_m}\bigl(\kappa_{X,\tau}(h) - \mathrm{kept}(h)\bigr) + e_m(\tau)$（\lean{SchurModule.branchingWeightSumDiff_eq_sum_columnLoss}。$\mathrm{kept}$ は解釈~\ref{int:MI-young-dict}）。高さ $1$ の列では、列一本が箱一つで、全部が箱を失うので、長い行一本（箱 $a$ 個）につき $a$ 回割り、ノルムの二乗が $p_N^{-a}$ 倍になる。高さ $k$ 以上の列で箱を失う分と $e_m(\tau)$ を合わせると $-m\Delta/2$ で（\lean{SchurModule.branchingWeightSumDiff_eq_firstRowExcess_sub} との差。書き手の計算）、これが $E_{\mathrm{res}}$ の二つめの項 $f\,m\,\tfrac{\Delta}{2}\log p_N$ になる。
 
 \textbf{長い行の釣り合い。}サブゴールの右辺の行の和の中で、長い行の大きさ $m\,\#\Phi_a\,s_\infty(a)$ は、とても大きい。制限で $p_N^{-\#\Phi_a\,a}$ 倍になる分と合わせると、補題~\ref{lem:numbers} により
 \[
@@ -7964,7 +8266,7 @@ $S_M$、$S_{\mathrm{crys}}$ など & 良いひねりの費用の出る、素数�
 $X_j$ & $E^{n_j}$。標準のエルミート形式（定値）。上の列 $X_0 \to \cdots \to X_m$ & \ref{sub:def:forms} & \lean{Data.X} \\
 $Y_j$ & 階数 $r + jt$、符号 $(r + jt - \nu_j, \nu_j)$。下の列 $Y_0 \to \cdots \to Y_m$ & \ref{def:MI-spaces} & \lean{Data.Y}、\lean{Data.spaceY} \\
 $\Gamma_j$、$G_j$ & $\Gamma_j = U(X_j)(\mathbb{Q})$、$G_j = U(X_j)(\mathbb{A}_f)$ & \ref{sub:def:forms} & \\
-$\kappa_X$、$\ell_{\tau,i}(n)$ & ヤング図形（列の高さと本数）。行の長さ $\ell_{\tau,i}(n) = \sum_{i < h < n}\kappa_{X,\tau}(h)$ & \ref{sub:def:forms} & \lean{SchurModule.columnCountAt} \\
+$\kappa_X$、$\ell_{\tau,i}(n)$ & ヤング図形（列の高さと本数）。行の長さ $\ell_{\tau,i}(n) = \sum_{i < h < n}\kappa_{X,\tau}(h)$。高さ $1$ の列 $\kappa_{X,\tau}(1)$ が長い行、高さ $k$ の列 $\kappa_{X,\tau}(k)$ が短い行（行と列の辞書は解釈~\ref{int:MI-young-dict}） & \ref{sub:def:forms} & \lean{SchurModule.columnCountAt} \\
 $V_j$（ワイル加群） & 重さ $(\kappa_X, e_j)$ のワイル加群 $\mathbb{C}^{I_j}$、グラム行列 $\mathsf{G}_j$ & \ref{sub:def:forms} & \\
 $W_j$、$V_j$（補助の空間） & 下界の証明の補助の空間（$\dim W_j = r$、$\dim V_j = r + t$） & \ref{def:C-auxspaces} & \lean{Data.spaceW} \\
 $K_j$ & レベル：整、$\pi_M$ の上で $\equiv 1$、最後の行 $\equiv (0, \dots, 0, 1) \bmod \pi_N$ & \ref{def:forms} & \lean{levelX} \\
@@ -8048,7 +8350,7 @@ $c_1$ & $\mathrm{Re}\,G_1(1) = -1 - C$（虚二次体だけで決まる定数）
 \item $M$ は $p_0p_1$、$E$ は CM 体、$R_q$ は素数の和の剰余だけに使う。抽象的な形（\ref{sec:MI-abstract}）の量は、頭が大文字の $\mathrm{Main}$、$\mathrm{Rem}$（当てはめると $\mathrm{main}$、$m\cdot\mathrm{rem}$）と、誤差 $\mathrm{Err}$、$\mathrm{Err}_p$、補うベクトルの大きさ $b_{\mathrm{aux}}$ で書く（\ref{sec:MI-check} の表）。
 \item $G$：利得の和と、群 $G_j$、\ref{part:C} の $G(\vartheta)$（\ref{def:C-G}）。$F$：体積の逆数と、保型形式 $F$（\ref{sub:def:forms}）。\ref{part:tools} の、局所的な $F(\varpi z)$（正規形）と $F_{c,\phi}$（テータ関数のテイラー級数）。
 \item $\varpi$：$p$ の上の素元 $\pi_p$ の、決まった冪根（正規形。解釈~\ref{int:sfin-birth}。定義~\ref{def:predicted} の $\varpi_p$）と、似た記号の別物 $\varpi_{\mathrm{jet}}$（テータ関数のテイラー級数の変数の尺度。周期から決まる複素数。定義~\ref{def:jetmatrix}）。$v_p$ と $v(\pi_p)$ は同じもの（$\pi_p$ の付値。\lean{piPrimeValuation}）で、文書では $v_p$ と書く。$I_p \subset I_p^{\circ}$（正の元だけ。違うのは $p = d$ の $e = 0$）。
-\item $c$：共体積、行の長さ $c(\tau)$、類 $c \bmod q$、座標 $c$。$L$：誤差の量 $u\log b$ と、$L$ 値。$\Lambda$：フォン・マンゴルトの関数と、格子 $\Lambda$（\ref{sec:MI-picture}）。
+\item $c$：共体積、臨界の組の重さ $c(\tau)$（階数 $1$ の持ち上げの行の長さは $c(\tau) - z$）、類 $c \bmod q$、座標 $c$。上の列の、高さ $k$ の列の本数は $\kappa_{X,\tau}(k)$ と書き、$c(\tau)$ とは書かない（解釈~\ref{int:MI-young-dict}）。$L$：誤差の量 $u\log b$ と、$L$ 値。$\Lambda$：フォン・マンゴルトの関数と、格子 $\Lambda$（\ref{sec:MI-picture}）。
 \end{itemize}
 
 \paragraph{用語の対応：古い呼び名と、いまの呼び名}\leavevmode\par\nopagebreak
