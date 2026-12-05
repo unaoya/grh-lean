@@ -1,0 +1,49 @@
+# 文書のブロックのタグ（%% BLOCK … topic=…）に使う、事柄の語彙。道具：study/tools/block_tags.py
+# 欄：事柄の記号	日本語の名前	詳しい説明（role=main）を置く所
+# 「主不等式の証明」（mainInequality.tex）。章は、組み替えの後の章立て（1 主張と仕組み、2 舞台、3 テータ持ち上げ、4 パラメータ、III 部の頭）
+statement	主不等式の主張と、その読み	1 章
+route	証明の道筋	1 章
+product-formula	積公式の補題と、その使い方（上界の和は負になれない）	1 章
+abstract-form	抽象的な形（設定、理想の形、現実の形）	1 章
+lean-layers	Lean の四つの層と、抽象的な形との対応	1 章
+exponent-iota	指数、一つの ι での評価	1 章
+one-number-W	測る一つの数 W と、六つの項	1 章
+cancel-remain	何が消えて、何が残るか（絵）	1 章
+factorial-picture	階乗の絵（大きさと割り切れ方）	1 章
+why-m-picture	なぜ m 本か（絵）	1 章
+rem-identity	rem は、素数の和の剰余で書ける	1 章
+four-numbers-objects	四つの数 a、b、f、m は、対象として何か	2 章
+data	データ：数と体	2 章
+special-primes-def	三つの特別な素数：定義と短い読み	2 章
+spaces-signs	二つの列の空間、次元と符号（数）	2 章
+forms	空間と保型形式、ヤング図形（定義）	2 章
+maps	ポアンカレ写像、目標への写像	2 章
+quantities	主な量 s_∞、s_fin、main、rem の定義と読み	2 章
+rem-reading	rem は何のずれか、重さ w がどの類をどこまで数えるか、s_main	2 章
+prime-numbers	素数ごとの数：利得、損、割り切れる指数（定義）	2 章
+application	当てはめ：抽象的な形と具体的な対象の対応、七つの仮定の実現	2 章
+lifts-overview	テータ持ち上げの全体像（出てくる持ち上げの表）	3 章
+lift-data	持ち上げ一本のデータ（何が強いられるか）	3 章
+lift-to-jet	持ち上げから jet へ（定値、有限和、行列の積、テイラー係数）	3 章
+definite-groups	測れるのは、定値の群の上だけ	3 章
+jet-estimates	jet の評価（大きさと割り切れ方）	3 章
+sfin-birth	s_fin が生まれる場所	3 章
+upper-lower-match	上と下の評価の一致（鋭さ、不等式の向き、y の側と F の側）	3 章
+long-rows-absent	長い行が、下界の側に出ない理由	3 章
+match-params	何と何を合わせるか（持ち上げの間で）	4 章
+accounts	量の勘定：ℓ と S、利得 2G を分けて持つ理由	4 章
+excess-pN	超過と p_N（端数、Ω と c_1）	4 章
+m-balance	m の役目、m ≈ √x の釣り合い	4 章
+m-shape	m と空間の形（次元の差、符号の進み方の理由）	4 章
+error-origins	f m² b の型の誤差の、三つの出どころ	4 章
+special-primes-role	三つの特別な素数の役目、q_2² の合同条件	4 章
+scales	大きさの条件、x の冪の一覧、何が自由で何が決まるか	4 章
+assembly	組み立て：六つの段、数を入れる確かめ、全体図、Lean のどこで消えるか	4 章
+prime-kinds	素数は種類で分けて評価する	4 章
+six-terms-grounds	六つの項の式の細部と、根拠の定理の一覧	III 部の頭
+after-main-inequality	主不等式より後の話（一言と、もう一つの文書への参照だけ）	もう一つの文書
+certainty	確かさ（出どころと、読んだ範囲）	章の頭の箱
+open-points	決着していないこと	章の終わり
+guide	道案内（章・節の頭の案内、読み方）	つなぎ
+history	経過の記録	付録
+symbols	記号の表	付録

@@ -30,6 +30,8 @@
             (4) 語彙に無い事柄 (5) uses の行き先 (6) lean の名前が版に在るか
             (7) 主張が変わった宣言に触れているブロック (8) タグの付いていない環境
             (9) 手で書いた章・節の番号（「3 章」「5.2 節」など。\\ref で引くべきもの）
+            (10) どのブロックにも入っていない本文の行（タグを付け始めた文書では、0 でなければならない。
+                 見出しの行と空行のほかは、全部、どれか一つのブロックに入る。入れ子は不可）
   block_tags.py new-id <tex>... [-n 個数]                まだ使っていない id を出す
   block_tags.py topics <tex>...                         事柄ごとに、ブロックを並べる（重複を見る）
 """
@@ -142,6 +144,23 @@ def untagged_envs(lines, blocks):
         m = re.match(r"\\begin\{(definition|theorem|lemma|proposition|corollary|interpretation|remark)\}", ln)
         if m and not any(a <= n <= e for a, e in spans):
             out.append((n, ln[:70]))
+    return out
+
+
+def outside_lines(lines, blocks):
+    """本文（\\begin{document} から \\end{document}）のうち、どのブロックにも入っていない行。
+    見出し（\\section など）、\\appendix、\\maketitle、\\tableofcontents、空行、注釈だけの行は、数えない。"""
+    spans = [(b["line"], b["end"]) for b in blocks]
+    try:
+        a = next(i for i, ln in enumerate(lines, 1) if ln.startswith("\\begin{document}"))
+        z = next(i for i, ln in enumerate(lines, 1) if ln.startswith("\\end{document}"))
+    except StopIteration:
+        a, z = 0, len(lines) + 1
+    skip = re.compile(r"^\s*$|^\s*%|^\\(section|subsection|subsubsection|appendix|maketitle|tableofcontents|part|newpage|clearpage|linenumbers|nolinenumbers)\b")
+    out = []
+    for n, ln in enumerate(lines, 1):
+        if a < n < z and not skip.match(ln) and not any(x <= n <= e for x, e in spans):
+            out.append((n, ln[:60]))
     return out
 
 
@@ -271,6 +290,10 @@ def main():
         un = untagged_envs(lines, b)
         total = sum(1 for ln in lines if re.match(r"\\begin\{(definition|theorem|lemma|proposition|corollary|interpretation|remark)\}", ln))
         print(f"== {os.path.basename(p)}：ブロック {len(b)}、環境 {total} のうちタグの無いもの {len(un)}")
+        out = outside_lines(lines, b)
+        print(f"   どのブロックにも入っていない本文の行：{len(out)}" + ("".join(f"\n      {n}: {t}" for n, t in out[:8]) if b and out else ""))
+        if b and out:
+            probs.append(f"{os.path.basename(p)}: ブロックの外に、本文の行が {len(out)} 行在る（区切りが読み取れない）")
         hand = []
         for n, ln in enumerate(lines, 1):
             if ln.startswith("%"):
