@@ -1619,4 +1619,4 @@ Lean の側の候補：
 
 ## 2026-12-05 追記：配置の整理の時の材料（レーン F の案 F-4-5。いまは動かさない）
 
-`NumberTheory/ClassField/Analytic/PrimeNumberTheorem/` の二つのファイルは、素数定理もタウバー型の定理も持たなくなった。名前の案：`Tauberian.lean` → `LaplaceWindows.lean`、`Primes.lean` → `PrimesInLogWindow.lean`。フォルダの名前（`PrimeNumberTheorem`）も、合わなくなっている。読み込んでいるファイル：`New/OneSidedBound.lean`、`New/NumberTheory/DataExistence/BehrendPlaces.lean`、`PrimeWindowNorms.lean`、`Representations/FiniteGL/BadTypeCoefficients.lean`。
+`NumberTheory/ClassField/Analytic/PrimeNumberTheorem/` の二つのファイルは、素数定理もタウバー型の定理も持たなくなった。名前の案：`Tauberian.lean` → `LaplaceWindows.lean`、`Primes.lean` → `PrimesInLogWindow.lean`。**人が、この名前でよい、と決めた（2026-12-05）。動かすのは、配置の整理の時。**フォルダの名前（`PrimeNumberTheorem`）も、合わなくなっている。読み込んでいるファイル：`New/OneSidedBound.lean`、`New/NumberTheory/DataExistence/BehrendPlaces.lean`、`PrimeWindowNorms.lean`、`Representations/FiniteGL/BadTypeCoefficients.lean`。
