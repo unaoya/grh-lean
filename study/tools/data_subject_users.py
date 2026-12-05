@@ -2,7 +2,7 @@
 """ある定数（既定 `New.Data`）を型で取る宣言ごとに、使い手がどこに在るかを数える（配置の整理の、移せるかの判定に）。
 
 使い方：data_subject_users.py <表のフォルダ> <出力.tsv> --exits <出口の宣言…> [--app New.Application] [--const New.Data]
-                              [--lane <持ち場>] [--rounds <出力のフォルダ>]
+                              [--lane <持ち場>] [--rounds <出力のフォルダ>] [--outside <モジュールの頭…>]
 
 - 表は dump_decls.lean の decls.decls.tsv・decls.deps.tsv。
 - 「使い手」は、その宣言を型か値で直に参照する宣言（自動生成の宣言は、在るモジュールで数える）。
@@ -25,6 +25,8 @@
   出口・共有のモジュールに在るものは 0。自動生成の宣言は、使い手としては数え、一覧には出さない。
   一覧の列「いま移せる」：その持ち場の宣言のうち、使い手が、出口・共有のモジュールか、同じく移せる同じ持ち場の宣言だけ
   のもの（ほかの持ち場が移るのを待たずに、ひとかたまりで移せる）。持ち場 × 回の数を、標準出力に。
+- `--outside P…`：P で始まるモジュール（例 New.NumberTheory.DataExistence）を、持ち場によらず「対象外」に数える
+  （Data の定義・存在の側。共有のファイルへ移す対象でないもの）。
 - 標準出力：在る場所ごとの宣言の数と、「主題に在り、主題の使い手（同じ＋ほか）が 0」の数。
 """
 import argparse, collections, csv, sys
@@ -38,6 +40,7 @@ def main():
     ap.add_argument('--app', default='New.Application'); ap.add_argument('--const', default='New.Data')
     ap.add_argument('--lane')
     ap.add_argument('--rounds')
+    ap.add_argument('--outside', nargs='*', default=[])
     a = ap.parse_args()
     rd = lambda p: csv.DictReader(open(p, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)
     info = {r['name']: r for r in rd(a.tables + '/decls.decls.tsv')}
@@ -63,7 +66,8 @@ def main():
     if a.rounds:
         import os
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from data_files_by_lane import lane
+        from data_files_by_lane import lane as lane0
+        lane = lambda m: '対象外' if any(m.startswith(p) for p in a.outside) else lane0(m)
         INF = 10 ** 6
         for d0 in takes:
             stack = [d0]
