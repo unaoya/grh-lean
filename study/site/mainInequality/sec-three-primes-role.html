@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-design.html">5 辻褄を合わせるパラメータ</a></div>
 <h2 id="sec:three-primes-role"><span class="secno" data-lv="1">5.4</span> 三つの特別な素数の、役目</h2>
 <p><span class="anchor"></span></p>
-<p>定義は、<a class="ref" href="part-stage.html#sec:MI-primes">2.0.1</a>（定義 <a class="ref" href="part-stage.html#def:MI-primes">2.0.2</a>）。何のためにあるのかと、<span class="math inline">\(M\)</span> の側が二つである理由を、Lean の定義と証明から読める範囲でまとめる。</p>
+<p>定義は、<a class="ref" href="sec-stage-data.html#sec:MI-primes">2.1.2</a>（定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">2.1.2</a>）。何のためにあるのかと、<span class="math inline">\(M\)</span> の側が二つである理由を、Lean の定義と証明から読める範囲でまとめる。</p>
 <div class="env ex" data-num="5.4.1" id="int:MI-primes"><p class="env-head"><span class="env-name">解釈 5.4.1</span><span class="env-title">（それぞれの役目）</span></p>
 
 <div class="center">
@@ -39,7 +39,7 @@
 </table></div>
 </div>
 <ul>
-<li><p><strong><span class="math inline">\(p_N\)</span> は、一つの目的のための素数である。</strong><span class="math inline">\(m\)</span> 本の持ち上げの、長い行の超過を、<span class="math inline">\(a\log p_N\)</span> で打ち消す（仕組みは、解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">5.2.2</a>）。定義 <a class="ref" href="part-stage.html#def:MI-primes">2.0.2</a> (2) の窓の下の端 <span class="math inline">\(p_N^-\)</span> は、そのための大きさである。代わりに、<span class="math inline">\(p = p_N\)</span> での割り切れ方の損 <span class="math inline">\(\mathrm{err}_{p_N}\)</span> と、源を分岐した形式に限る損 <span class="math inline">\(f/(p_N - 1)\)</span> を払う。</p></li>
+<li><p><strong><span class="math inline">\(p_N\)</span> は、一つの目的のための素数である。</strong><span class="math inline">\(m\)</span> 本の持ち上げの、長い行の超過を、<span class="math inline">\(a\log p_N\)</span> で打ち消す（仕組みは、解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">5.2.2</a>）。定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">2.1.2</a> (2) の窓の下の端 <span class="math inline">\(p_N^-\)</span> は、そのための大きさである。代わりに、<span class="math inline">\(p = p_N\)</span> での割り切れ方の損 <span class="math inline">\(\mathrm{err}_{p_N}\)</span> と、源を分岐した形式に限る損 <span class="math inline">\(f/(p_N - 1)\)</span> を払う。</p></li>
 <li><p><strong><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> は、構成の全体に関わる。</strong>持ち上げの核、形式のレベル、平行移動に使う群、良い形式の定義、良いひねりの上界に、出てくる。</p></li>
 <li><p><strong>ほかに、手前で決まっている素数</strong>：虚二次体 <span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span> の <span class="math inline">\(d\)</span>、円分体の導手に入る <span class="math inline">\(2, 3, 5, 7\)</span>。<span class="math inline">\(D\)</span> でなく、体の塔の側で決まる。<strong>後から、その都度選ぶもの</strong>：証明の中で動く素数 <span class="math inline">\(p\)</span>、良いひねりの導手の素点 <span class="math inline">\(Q\)</span>（<span class="math inline">\(p\)</span> と埋め込みごと）、例外の素数での印の素点。</p></li>
 </ul>
@@ -47,7 +47,7 @@
 <div class="env ex" data-num="5.4.2" id="int:MI-twoprimes"><p class="env-head"><span class="env-name">解釈 5.4.2</span><span class="env-title">（<span class="math inline">\(M\)</span> の側が、二つである理由）</span></p>
 <p> Lean の証明の構造から読める理由は、次のとおり（「一つでは通らない」は、判断）。</p>
 <ul>
-<li><p><strong>一番確かな理由：どの素数 <span class="math inline">\(p\)</span> についても、<span class="math inline">\(p\)</span> と違う、<span class="math inline">\(M\)</span> の側の素数が、一つ要る。</strong>良いひねりの族（<a class="ref" href="part-twists.html#part:twists">10</a>）は、すべての素数 <span class="math inline">\(p\)</span> について、ひねりを取る。その存在の証明は、<span class="math inline">\(p\)</span> の上に無い、選んだ素点 <span class="math inline">\(w_0\)</span> を使う（<span class="math inline">\(w_0\)</span> は <span class="math inline">\(p_{i(p)}\)</span> の上。定義 <a class="ref" href="part-stage.html#def:MI-primes">2.0.2</a> (3)）。</p>
+<li><p><strong>一番確かな理由：どの素数 <span class="math inline">\(p\)</span> についても、<span class="math inline">\(p\)</span> と違う、<span class="math inline">\(M\)</span> の側の素数が、一つ要る。</strong>良いひねりの族（<a class="ref" href="part-twists.html#part:twists">10</a>）は、すべての素数 <span class="math inline">\(p\)</span> について、ひねりを取る。その存在の証明は、<span class="math inline">\(p\)</span> の上に無い、選んだ素点 <span class="math inline">\(w_0\)</span> を使う（<span class="math inline">\(w_0\)</span> は <span class="math inline">\(p_{i(p)}\)</span> の上。定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">2.1.2</a> (3)）。</p>
 <ul>
 <li><p>ひねりの定理：<span class="math inline">\(w_0\)</span> での馴分岐の惰性の生成元から、セルマーのデータと、<span class="math inline">\(L\)</span> 値の系を作る。<span class="math inline">\(r_p = 4v_p(\mathrm{N}w_0 - 1) + 2^{-p}\)</span> は、ここから出る。</p></li>
 <li><p>主成分のガロア表現：<span class="math inline">\(p\)</span> と違う <span class="math inline">\(p_l\)</span> の上の、原始的なラベルの素点での惰性から、像が大きいことを出す。</p></li>

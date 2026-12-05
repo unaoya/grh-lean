@@ -9,7 +9,7 @@
 <p><span class="anchor"></span></p>
 <div class="env ex" data-num="9.1.1" id="int:MI-F-what"><p class="env-head"><span class="env-name">解釈 9.1.1</span><span class="env-title">（<span class="math inline">\(F\)</span> とは何か。なぜ、比にするか）</span></p>
 
-<p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、この章の補題と定義の主張（補題 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">9.5.2</a>、定理 <a class="ref" href="sec-C-liftcost.html#thm:C-liftcost">9.10.3</a>、補題 <a class="ref" href="sec-C-hecke.html#lem:C-G">9.8.2</a>、定義 <a class="ref" href="sec-C-liftcost.html#def:C-Fj">9.10.2</a>、<a class="ref" href="sec-C-chain.html#def:C-F">9.5.3</a>）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 <span class="lean"><code>HasAbsUpToNormPower</code></span> は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。</p>
+<p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、この章の補題と定義の主張（補題 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">9.5.2</a>、定理 <a class="ref" href="sec-C-liftcost.html#thm:C-liftcost">9.10.3</a>、補題 <a class="ref" href="sec-C-hecke.html#lem:C-G">9.8.2</a>、定義 <a class="ref" href="sec-C-liftcost.html#def:C-Fj">9.10.2</a>、<a class="ref" href="sec-C-chain.html#def:C-F">9.5.3</a>）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/ChainGramForms.lean#L1429"><code>exists_isTriangle</code></a> は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。</p>
 <p><strong>なぜ、ひねるか。</strong>ひねらない体積の、<span class="math inline">\(p\)</span> 進の大きさは、抑えられない：<span class="math inline">\(L\)</span> 値の比や、射影の分母が、<span class="math inline">\(p\)</span> で、割れうるからである。そこで、素点 <span class="math inline">\(\iota\)</span> ごとに、それらが、<span class="math inline">\(p\)</span> で、ほとんど割れないひねり <span class="math inline">\(\xi_\iota\)</span> を選び、ひねった体積で評価する。無限素点は、ひねらないまま、測る。ひねった体積と、もとの体積をつなぐ補正が、<span class="math inline">\(F\)</span> である。</p>
 <p><strong><span class="math inline">\(F\cdot\)</span> 体積が、ひねりによらないのは、そうなるように、式で作ってあるからである。</strong>体積を、等式で運ぶと（<a class="ref" href="sec-C-flow.html#sec:C-flow">9.2</a> の段 (1)〜(5)）、ひねりによる部分は、「値の分かる因子の積」になり、値の分からない定数は、ひねりによらない。<span class="math inline">\(F\)</span> は、その値の分かる因子の、逆数を並べたものである。</p>
 <p><strong>等式に出る数は、三種類。</strong></p>
@@ -69,7 +69,7 @@
 </div>
 <div class="env ex" data-num="9.1.2" id="int:MI-product-plan"><p class="env-head"><span class="env-name">解釈 9.1.2</span><span class="env-title">（積公式は、組み立ての側にある：定理 C の今の形）</span></p>
 
-<p class="note"><strong>確かさ。</strong>Lean の形（印 <code>snap-20261204-1</code>）の主張による。この章の本文は、まだ、以前の形（定理 C が、族 <span class="math inline">\(y\)</span> を仮定に取る形。<a class="ref" href="sec-stateC.html#sec:stateC">9.15</a>）のままで書いてある所がある。以前の形からの変わり方は、<a class="ref" href="sec-history.html#sec:history">A.1</a>。</p>
+<p class="note"><strong>確かさ。</strong>Lean の形（印 <code>snap-20261204-1</code>）の主張による。この章の本文は、まだ、以前の形（定理 C が、族 <span class="math inline">\(y\)</span> を仮定に取る形。<a class="ref" href="sec-stateC.html#sec:stateC">9.15</a>）のままで書いてある所がある。以前の形からの変わり方は、<a class="ref" href="sec-history.html#sec:history">A.1</a>。印 <code>snap-20261205-1</code> で、この章の宣言の多くは、<span class="math inline">\(D\)</span> を取らない一般の形に替わった。名前と場所は合わせたが、主張は書き直していない（第 III 部の頭の断り書き）。</p>
 <p><strong>今の形。</strong>積公式は、ひねり付きの格子についての一般の定理（格子の定理）として、一度だけ述べる。体積の側は、族 <span class="math inline">\(y\)</span> を取らない主張になり、条件つきの主張でなく、テータ持ち上げの列についての主張として読める。上界と下界が出会う所は、格子の定理の証明の中に、見える。今の形の、定理ごとの一覧は、<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract-lean">3.1.4</a>。</p>
 </div>
 

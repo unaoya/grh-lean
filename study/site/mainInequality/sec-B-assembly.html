@@ -54,7 +54,7 @@
 <p>定理 <a class="ref" href="#int:B-nodata">8.2.7</a> に、<span class="math inline">\(\Gamma = \bar{\mathsf G}\)</span>、<span class="math inline">\(T = \mathcal{A}(Y_0)\)</span>、<span class="math inline">\(\mathrm{pr}_0 = \rho(e_0)\)</span>、<span class="math inline">\(T_0 = \mathcal{T}\)</span>、<span class="math inline">\(S = \mathcal{A}_X\)</span>（座標を取ったもの）、<span class="math inline">\(B = P\)</span>（定義 <a class="ref" href="#def:B-scaled">8.2.9</a>）、<span class="math inline">\(U = \mathcal{A}_X^{\mathrm{ram}}\)</span>、<span class="math inline">\(\varepsilon = \varepsilon_{\mathrm{sp}}\)</span> を入れる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a> の証明の本文を読んだ）。確かめる仮定は、次のとおり。</p>
 <ol class="ol-plain">
 <li><p><span class="math inline">\(\rho\)</span> はユニタリ、<span class="math inline">\(\rho(e_0)\)</span> は、すべての <span class="math inline">\(\rho(s)\)</span> と可換な直交射影（<span class="math inline">\(e_0\)</span> は中心的な冪等元）。</p></li>
-<li><p><span class="math inline">\(\mathcal{T} \ne 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean#L159"><code>Data.targetDim_pos</code></a>。証明は、ポアンカレ写像を使わない：二つの、<span class="math inline">\(M\)</span> の側の素数の射影の跡から出す。担当の申告による）。</p></li>
+<li><p><span class="math inline">\(\mathcal{T} \ne 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean#L185"><code>Data.targetDim_pos</code></a>。証明は、ポアンカレ写像を使わない：二つの、<span class="math inline">\(M\)</span> の側の素数の射影の跡から出す。担当の申告による）。</p></li>
 <li><p><span class="math inline">\(0 &lt; \varepsilon_{\mathrm{sp}} &lt; \tfrac1{16}\)</span>（<span class="math inline">\(b \ge 1000\)</span> から。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L41"><code>Data.poincareSpanningError_pos</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L48"><code>Data.poincareSpanningError_lt_one_div_sixteen</code></a>）。</p></li>
 <li><p>ほぼ等長（定理 <a class="ref" href="#thm:B-isometry">8.2.10</a>）と、二次モーメント（定理 <a class="ref" href="#thm:B-moment">8.2.11</a>）。誤差は、どちらも <span class="math inline">\(\varepsilon_{\mathrm{sp}}\)</span> 以下（最大を取ってあるので）。</p></li>
 </ol>
@@ -82,7 +82,7 @@
 <ul>
 <li><p><strong>仮定は三つの数</strong>：ほぼ等長の誤差、二次モーメントの誤差（どちらも <span class="math inline">\(\varepsilon\)</span> 以下であればよい）、<span class="math inline">\(U\)</span> の余次元。結論の二つの数は、それらの式である。保型形式も、データも、出てこない。</p></li>
 <li><p><strong>データへの当てはめ</strong>は、仮定を埋めることだけである（<a class="ref" href="#sec:B-apply">8.2.5</a>）。当てはめる場所は、主不等式の組み立ての所（人が決めた方針：データが現れるのは、最後の組み立てだけ）。</p></li>
-<li><p><strong>置き場所</strong>：一般の線形代数のフォルダ（<span class="src">New/LinearAlgebra</span>）。データへの当てはめの補助は <span class="src">New/MainInequality/Application</span>。</p></li>
+<li><p><strong>置き場所</strong>：一般の線形代数のフォルダ（<span class="src">Foundations/LinearAlgebra</span>。主張は <span class="src">Foundations/LinearAlgebra/TheoremB.lean</span>）。データへの当てはめの補助は <span class="src">New/MainInequality/Application</span>。</p></li>
 </ul>
 </div>
 <h4 id="二つの入力">二つの入力</h4>
@@ -94,7 +94,7 @@
 </div>
 <div class="env thm" data-num="8.2.10" id="thm:B-isometry"><p class="env-head"><span class="env-name">定理 8.2.10</span><span class="env-title">（ほぼ等長）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/NearIsometry.lean#L25"><code>Data.isNearIsometry_e₀_comp_scaledPoincare</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/NearIsometry.lean#L21"><span class="src">New/BesselPoincare/NearIsometry.lean:21</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/NearIsometry.lean#L61"><code>Data.isNearIsometry_e₀_comp_scaledPoincare</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/NearIsometry.lean#L61"><span class="src">New/BesselPoincare/NearIsometry.lean:61</span></a></p>
 <p><span class="math inline">\(\rho(e_0)\circ P\)</span> は、誤差 <span class="math inline">\(b^{-6} + 4\,b^{-4}\)</span> でほぼ等長である。</p>
 </div>
 <div class="env thm" data-num="8.2.11" id="thm:B-moment"><p class="env-head"><span class="env-name">定理 8.2.11</span><span class="env-title">（二次モーメント）</span></p>

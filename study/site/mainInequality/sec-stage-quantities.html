@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.4 量：大きさ、割り切れ方、利得 — 主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、話の軸</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a><ol><li><a href="sec-stage-data.html" class=""><span class="no">2.1</span>データ：数と体、三つの特別な素数</a></li><li><a href="sec-stage-spaces.html" class=""><span class="no">2.2</span>空間：二つの列、符号、保型形式</a></li><li><a href="sec-stage-maps.html" class=""><span class="no">2.3</span>写像：ポアンカレ写像と、目標への写像</a></li><li><a href="sec-stage-quantities.html" class="cur"><span class="no">2.4</span>量：大きさ、割り切れ方、利得</a></li></ol></li><li><a href="part-framework.html" class=""><span class="no">3</span>抽象的な形と、当てはめ</a></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">5</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">6</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">8</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">9</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">10</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">11</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-stage.html">2 舞台：データ、空間、量</a></div>
+<h2 id="sec:stage-quantities"><span class="secno" data-lv="1">2.4</span> 量：大きさ、割り切れ方、利得</h2>
+<p><span class="anchor"></span></p>
+<h3 id="zztok504zz-主な量"><span class="secno" data-lv="2">2.4.1</span> 主な量</h3>
+<p><span class="anchor" id="sec:stage-main-quantities"></span></p>
+<div class="env def" data-num="2.4.1" id="def:quantities"><p class="env-head"><span class="env-name">定義 2.4.1</span><span class="env-title">（主な量）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L266"><code>jetSize</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean#L20"><code>ClassField.weightedPrimeSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean#L28"><code>ClassField.directionAmount</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L435"><code>mainAmount</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L440"><code>mainPrimeSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L447"><code>totalRemainder</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L261"><span class="src">New/Setting/Data.lean:261</span></a>、<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:20</span>、<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:28</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L436"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:436</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L436"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:436</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L442"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:442</span></a></p>
+<p><span class="math inline">\(\Lambda\)</span> をフォン・マンゴルトの関数、<span class="math inline">\(\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\)</span> とする。</p>
+<ol class="ol-arabicparen">
+<li><p><strong>jet の大きさ</strong>：自然数 <span class="math inline">\(j\)</span> について <span class="math inline">\(s_\infty(j) = \log j! + j\log(M/\Omega)\)</span>。<span class="math inline">\(M\)</span>、<span class="math inline">\(\Omega\)</span> は、データで決まる正の数（<span class="math inline">\(M = p_0p_1\)</span> は二つの素数の積、<span class="math inline">\(\Omega = e^{\gamma - \mathrm{Re}\,L&#39;/L(1,\chi_K)}\cdot 2\pi/\mathrm{rd}_E\)</span> は、<span class="math inline">\(K\)</span> と <span class="math inline">\(E\)</span> で決まる数）。</p></li>
+<li><p><strong>素数の和</strong>：実数 <span class="math inline">\(y\)</span> と <span class="math inline">\(\tau \in \Phi\)</span> について <span class="math inline">\(s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+\)</span>。<span class="math inline">\((u)_+ = \max(u, 0)\)</span>。<span class="math inline">\(-\nu\tau = u(-\nu)\tau \in \Phi\)</span>（定義 <a class="ref" href="sec-stage-data.html#def:data">2.1.1</a> の <span class="math inline">\(u\)</span>）。Lean の定義 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean#L20"><code>ClassField.weightedPrimeSum</code></a> は、素数 <span class="math inline">\(d\)</span>、長さ <span class="math inline">\(a\)</span>、写像 <span class="math inline">\(u\)</span>、重さ <span class="math inline">\(w\)</span> を引数に取る一般の形で、データの値を入れたものが <span class="math inline">\(s_{\mathrm{fin}}\)</span> である。</p></li>
+<li><p><strong>主項</strong>：<span class="math inline">\(\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span>。和 <span class="math inline">\(\sum_{\tau \in \Phi}(\cdots)\)</span> は、<span class="math inline">\(d\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(u\)</span>、<span class="math inline">\(w\)</span>、<span class="math inline">\(s_\infty\)</span> を引数に取る一般の定義 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean#L28"><code>ClassField.directionAmount</code></a> に、データの値を入れたもの。</p></li>
+<li><p><strong>期待値</strong>：<span class="math inline">\(s_{\mathrm{main}} = a\bigl(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1\bigr)\)</span>。<span class="math inline">\(c_1\)</span> は、虚二次体だけで決まる定数。</p></li>
+<li><p><strong>ずれ</strong>：<span class="math inline">\(\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span>。</p></li>
+</ol>
+</div>
+<p>足し引きの勘定（超過、<span class="math inline">\(p_N\)</span>、利得、長さの上界）は、<a class="ref" href="sec-accounts.html#sec:accounts">5.2</a>。</p>
+<div class="env ex" data-num="2.4.2" id="int:MI-symbols"><p class="env-head"><span class="env-name">解釈 2.4.2</span><span class="env-title">（記号は、何を表すか：<span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_{\mathrm{fin}}\)</span>、<span class="math inline">\(\Omega\)</span>）</span></p>
+
+<ul>
+<li><p><span class="math inline">\(s_\infty(\ell)\)</span> は、<span class="math inline">\(\ell\)</span> 階の微分（jet）の大きさの対数の目安、<span class="math inline">\(s_{\mathrm{fin}}(\ell, \tau)\)</span> は、同じ微分が素数でどれだけ割り切れるかを、素数について足したものの目安である。</p></li>
+<li><p><span class="math inline">\(\Omega\)</span> は、<span class="math inline">\(K\)</span> に虚数乗法を持つ楕円曲線の周期に当たる量である：因子 <span class="math inline">\(e^{\gamma - \mathrm{Re}\,L&#39;/L(1,\chi_K)}\)</span> は、チョウラ・セルバーグの公式で、その周期の大きさを表す（Lean の名前も <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean#L79"><code>chowlaSelbergConst</code></a>）。テータ関数のテイラー係数（jet）は、この周期で正規化して測るので、<span class="math inline">\(s_\infty\)</span> に <span class="math inline">\(\Omega\)</span> が入る（定理 <a class="ref" href="sec-jet.html#thm:jetsize">4.4.3</a>）。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="2.4.3" id="int:MI-why"><p class="env-head"><span class="env-name">解釈 2.4.3</span><span class="env-title">（なぜ、この量か：知りたいのは <span class="math inline">\(s_{\mathrm{fin}}\)</span> で、それは jet の割り切れ方として出る）</span></p>
+<p> <strong>知りたいのは、<span class="math inline">\(s_{\mathrm{fin}}\)</span> である。</strong>正確には、長い行の <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の、平均からのズレ（<span class="math inline">\(\mathrm{rem}\)</span>。解釈 <a class="ref" href="#int:MI-excess">2.4.4</a>）。そして、<strong><span class="math inline">\(s_{\mathrm{fin}}\)</span> は、jet の割り切れ方として出てくる</strong>：テータ関数を CM 点で微分したもの（jet）が、素数で、どれだけ割り切れるかを、素数について足すと、<span class="math inline">\(s_{\mathrm{fin}}\)</span> になる。だから、証明は、次のように作ってある。</p>
+<ol class="ol-arabicparen">
+<li><p>jet が成分に出てくる対象（持ち上げた保型形式）を作る。</p></li>
+<li><p>その割り切れ方に、知りたい素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> が入る。</p></li>
+<li><p>割り切れ方だけを取り出す方法は無いので、大きさ <span class="math inline">\(s_\infty\)</span> も一緒に測り、各素点の上界の和が、負になれないこと（積公式。解釈 <a class="ref" href="sec-MI-tool.html#int:MI-productidea">1.3.1</a>）を使う。</p></li>
+<li><p>知りたい部分のほかを、消す（短い行は、上界の側と下界の側で。長い行の主項は、<span class="math inline">\(p_N\)</span> で）。</p></li>
+<li><p>残るのが、<span class="math inline">\(s_{\mathrm{fin}}\)</span> のズレ <span class="math inline">\(\mathrm{rem}\)</span> についての不等式である。</p></li>
+</ol>
+<p><span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(\mathrm{main}\)</span>、超過、<span class="math inline">\(p_N\)</span>、良いひねりなどは、すべて、<span class="math inline">\(s_{\mathrm{fin}}\)</span> のズレだけを残すための、周りの仕掛けである。行の長さと、重さの選び方（長い行 <span class="math inline">\(a\)</span>、短い行 <span class="math inline">\(w\)</span>、<span class="math inline">\(\Phi_a\)</span> と <span class="math inline">\(\Phi_b\)</span>）が、どの類の素数を、どの長さまで数えた和が出るかを、決めている。</p>
+<p><strong>大きさ <span class="math inline">\(s_\infty\)</span> と、割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}\)</span> は、同じ階乗を、無限素点と有限素点から見たものである</strong>（大づかみの絵。解釈 <a class="ref" href="sec-MI-tool.html#int:MI-allplaces">1.3.2</a> の「階乗の絵」。正確な出方は、解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a>）。</p>
+<p><strong>どの量に、<span class="math inline">\(s_\infty\)</span> と <span class="math inline">\(s_{\mathrm{fin}}\)</span> が入るか。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 44%" />
+<col style="width: 17%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">式</th>
+<th style="text-align: left;"><span class="math inline">\(s_\infty\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(s_{\mathrm{fin}}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span></td>
+<td style="text-align: left;">入る（短い行）</td>
+<td style="text-align: left;">入る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">超過</td>
+<td style="text-align: left;"><span class="math inline">\(\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)\)</span></td>
+<td style="text-align: left;">入る（長い行）</td>
+<td style="text-align: left;">入らない（平均 <span class="math inline">\(s_{\mathrm{main}}\)</span> で代える）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{rem}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span></td>
+<td style="text-align: left;">入らない</td>
+<td style="text-align: left;">入る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2G\)</span></td>
+<td style="text-align: left;">割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}\)</span> の、長い行と短い行の合計（<span class="math inline">\(G\)</span> は利得の和。式は、解釈 <a class="ref" href="sec-accounts.html#int:MI-gain">5.2.3</a>）</td>
+<td style="text-align: left;">入らない</td>
+<td style="text-align: left;">入る</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>jet の行列の積から、直接出るのは、大きさの合計 <span class="math inline">\(S = m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\bigr)\)</span> で、<span class="math inline">\(s_\infty\)</span> だけでできている。そこに、<span class="math inline">\(s_{\mathrm{fin}}\)</span> と <span class="math inline">\(s_{\mathrm{main}}\)</span> を、足して引いて、上の四つに書き分ける（解釈 <a class="ref" href="sec-accounts.html#int:MI-ell-detail">5.2.4</a>）。<span class="math inline">\(\mathrm{rem}\)</span> に <span class="math inline">\(s_\infty\)</span> が入らないので、<span class="math inline">\(\mathrm{rem}\)</span> は、素数の分布だけの量になる。</p>
+</div>
+<h3 id="zztok533zz-mathrmrem-と-s_mathrmmain-の読み方"><span class="secno" data-lv="2">2.4.2</span> <span class="math inline">\(\mathrm{rem}\)</span> と <span class="math inline">\(s_{\mathrm{main}}\)</span> の読み方</h3>
+<p><span class="anchor" id="sec:stage-rem-reading"></span></p>
+<p><span class="math inline">\(\mathrm{rem}\)</span> が何のずれか、<span class="math inline">\(s_{\mathrm{main}}\)</span> が何の基準かを、順に読む。</p>
+<div class="env ex" data-num="2.4.4" id="int:MI-excess"><p class="env-head"><span class="env-name">解釈 2.4.4</span><span class="env-title">（<span class="math inline">\(\mathrm{rem}\)</span> は、何のずれか：素数の分布の、均等からのズレ）</span></p>
+<p> <span class="math inline">\(s_{\mathrm{fin}}\)</span>、<span class="math inline">\(s_{\mathrm{main}}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span> は、もとの問題（算術級数の中の素数の分布）を、この構成の言葉に書いたものである。どの類を、どこまで数えるかは、解釈 <a class="ref" href="#int:MI-excess-classes">2.4.5</a>、<span class="math inline">\(\tau\)</span> と <span class="math inline">\(s_{\mathrm{main}}\)</span> は、解釈 <a class="ref" href="#int:MI-excess-shift">2.4.6</a>。</p>
+<p><strong>示したいこと。</strong><span class="math inline">\(q\)</span> と素な類 <span class="math inline">\(c \bmod q\)</span> に入る、<span class="math inline">\(x\)</span> 以下の素数の個数を <span class="math inline">\(\pi(x; q, c)\)</span> と書く。</p>
+<ol class="ol-romanparen">
+<li><p><strong>どの類にも、無限個ある</strong>（ディリクレの算術級数定理）。</p></li>
+<li><p><strong>割合は、均等である</strong>（算術級数の素数定理）：<span class="math inline">\(\pi(x; q, c) \sim \pi(x)/\varphi(q)\)</span>（<span class="math inline">\(x \to \infty\)</span>）。</p></li>
+<li><p><strong>均等からのズレは、<span class="math inline">\(\sqrt{x}\)</span> の程度である</strong>（一般リーマン予想と同値）：<span class="math inline">\(\pi(x; q, c) - \mathrm{Li}(x)/\varphi(q) = O(x^{1/2 + \varepsilon})\)</span>。</p></li>
+</ol>
+<p>(i)、(ii) は、知られた定理。この証明が示すのは (iii) である。主項は <span class="math inline">\(x/\log x\)</span> の大きさなので、ズレは、相対的に <span class="math inline">\(x^{-1/2}\)</span> ほど：<span class="math inline">\(x\)</span> 個のものを、無作為に <span class="math inline">\(\varphi(q)\)</span> 個の箱に入れた時の揺れと、同じ程度である。一般リーマン予想を仮定しないで分かっているズレの上界は、<span class="math inline">\(x\exp(-c\sqrt{\log x})\)</span> の程度で、<span class="math inline">\(x\)</span> のどんな冪も節約できていない。</p>
+<p><strong>個数でなく、重みを付けた和で測る。</strong>リーマンのゼータ関数の場合に、<span class="math inline">\(\pi(x)\)</span> の代わりに <span class="math inline">\(\psi(x) = \sum_{n \le x}\Lambda(n)\)</span> を使うのと同じ理由で、素数を <span class="math inline">\(\Lambda\)</span> の重みで数える。ここでは、さらに <span class="math inline">\(1/\nu - 1/y\)</span> の重みを付けた、長さ <span class="math inline">\(y\)</span> の和 <span class="math display">\[\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr)\]</span> を使う。<span class="math inline">\(1/\nu\)</span> の重みが付くので、個数での <span class="math inline">\(\sqrt{x}\)</span> は、この和では <span class="math inline">\(x^{-1/2}\)</span> に当たる。<span class="math inline">\(s_{\mathrm{fin}}\)</span> は、はじめから、この形である：<span class="math inline">\(y = a/w\)</span> と置くと <span class="math display">\[\sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w\Bigr)_+ \;=\; a\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr) .\]</span> <span class="math inline">\((a/\nu - w)_+\)</span> は、長さ <span class="math inline">\(a\)</span> の行と、長さ <span class="math inline">\(w\)</span> の行の、割り切れ方の差を、<span class="math inline">\(\nu\)</span> ごとに数えたもので、構成から出てくる。和の変数 <span class="math inline">\(\nu\)</span> は自然数だが、<span class="math inline">\(\Lambda_K(\nu)\)</span> は素数の冪でだけ <span class="math inline">\(0\)</span> でないので、実質は、素数を動く。<span class="math inline">\(a\)</span> は、全体に掛かる因子で、和が届く<strong>長さ</strong>は <span class="math inline">\(y = a/w\)</span> である。個数 <span class="math inline">\(\pi(x; q, c)\)</span> は、証明のどこにも出てこない。</p>
+<p><strong>結果</strong>（補題 <a class="ref" href="sec-MI-to-primes.html#lem:MI-remeq">1.8.2</a>。等式）。<span class="math inline">\(R_q(y)\)</span> を、<span class="math inline">\(q\)</span> を法として <span class="math inline">\(1\)</span> の類の、長さ <span class="math inline">\(y\)</span> の和から、主項を引いたもの（定義 <a class="ref" href="sec-MI-to-primes.html#def:MI-R">1.8.1</a>）とすると <span class="math display">\[\mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .\]</span> 主な項は <span class="math inline">\(R_{q_0}(x)\)</span>：解釈 <a class="ref" href="#int:MI-excess-classes">2.4.5</a> の絵の、「類 <span class="math inline">\(1\)</span> を、長さ <span class="math inline">\(x\)</span> まで数えた部分」のズレである。長さ <span class="math inline">\(x_1\)</span> の項は、<span class="math inline">\(\#\Phi_b\)</span> で割ると、括弧 <span class="math inline">\(R_{q_0}(x_1) - c\,R_1(x_1)\)</span>（<span class="math inline">\(c = \#\Phi_a/\#\Phi_b\)</span>）の形でまとまって残る。これは、個々に評価するのでなく、<span class="math inline">\(x_1\)</span> を、それが小さくなる点に選んで、小さくする（下の解釈 <a class="ref" href="#int:MI-excess-classes">2.4.5</a> の終わり）。</p>
+<p><strong><span class="math inline">\(m\)</span> の役目。</strong><span class="math inline">\(m\)</span> は、<span class="math inline">\(\mathrm{rem}\)</span> の中には入っていない。証明が、ズレをどこまで強く抑えられるか（持ち上げの本数）である（もう一つの文書（主不等式からリーマン予想まで）の 3 章の節「主不等式を、剰余の言葉に」の解釈「四つの数 <span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(m\)</span> は、主不等式より後で、どう効くか」）。示すのは、上からの評価だけで、そこから零点の位置を出す、片側の判定法を使う（主不等式からリーマン予想までの文書）。この証明がしているのは、同じズレを、保型形式を持ち上げた時の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」として表し、各素点での上界の和が負になれないこと（積公式。解釈 <a class="ref" href="sec-MI-tool.html#int:MI-productidea">1.3.1</a>）を使うことである。</p>
+<p>一文にすると：<span class="math inline">\(q_0\)</span> を法として <span class="math inline">\(1\)</span> の類の素数を、長さ <span class="math inline">\(x\)</span> まで、ほかを、長さ <span class="math inline">\(x_1\)</span> まで数えた和の、均等な場合からのズレが <span class="math inline">\(\mathrm{rem}\)</span> で、それが、<span class="math inline">\(1/m \approx x^{-1/2}\)</span> の程度以下である。<span class="math inline">\(\tau\)</span> ごとの和 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> が、この形で出てくる理由（長い行の割り切れ方）は、jet の割り切れ方の定理の中身で、<a class="ref" href="sec-lift-jet.html#sec:lift-jet">4.3</a> に書いてある。</p>
+</div>
+<div class="env ex" data-num="2.4.5" id="int:MI-excess-classes"><p class="env-head"><span class="env-name">解釈 2.4.5</span><span class="env-title">（どの類を、どこまで数えるか：重さ <span class="math inline">\(w\)</span> と、長さ <span class="math inline">\(x_1\)</span>）</span></p>
+<p> <strong>簡単な場合の絵：一つの類だけ短く、ほかは長く数える。</strong><span class="math inline">\(u(\nu) \in (\mathbb{Z}/q_1)^\times \cong \Phi\)</span> は、<span class="math inline">\(\nu\)</span> が、<span class="math inline">\(q_1\)</span> を法として、どの類にいるかを測る。話を簡単にするため、<span class="math inline">\(q_1 = q_0 = q\)</span>、<span class="math inline">\(\Phi_a = \{1\}\)</span>、<span class="math inline">\(\Phi_b = \{-1\}\)</span> の場合を考え、<span class="math inline">\(\tau = 1\)</span> とする。行き先 <span class="math inline">\(\sigma = u(-\nu)\)</span> は「<span class="math inline">\(-\nu\)</span> の類」で、重さは、<span class="math inline">\(\nu \equiv 1 \bmod q\)</span> なら <span class="math inline">\(w = b\)</span>（長さ <span class="math inline">\(a/b = x\)</span>）、それ以外なら <span class="math inline">\(w = a/x_1\)</span>（長さ <span class="math inline">\(x_1\)</span>）。だから <span class="math display">\[s_{\mathrm{fin}}(a, 1) \;=\; a\Bigl[\ \underbrace{\sum_{\substack{\nu \le x \\ \nu \equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1x\Bigr)}_{\text{類 } 1 \text{ の素数。長さ } x \text{ まで}} \;+\; \underbrace{\sum_{\substack{\nu \le x_1 \\ \nu \not\equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1{x_1}\Bigr)}_{\text{ほかの類の素数。長さ } x_1 \text{ まで}}\ \Bigr] .\]</span></p>
+<ul>
+<li><p><strong>重さ <span class="math inline">\(w\)</span> は、類ごとに、どこまで数えるかを決めている。</strong>重さが大きい類（<span class="math inline">\(b\)</span>）は短く、小さい類（<span class="math inline">\(a/x_1\)</span>）は長く数える。</p></li>
+<li><p><strong><span class="math inline">\(x_1\)</span> は、<span class="math inline">\(x\)</span> より、ずっと大きい</strong>（<span class="math inline">\(x_1 \ge x^{10^6}\)</span>）。長さ <span class="math inline">\(x_1\)</span> まで数えた和のズレは、知りたい量ではなく、<span class="math inline">\(x_1\)</span> の選び方で小さくする（下の「遠くでは、選んで小さくする」）。</p></li>
+<li><p><strong>分からないのは、類 <span class="math inline">\(1\)</span> を、長さ <span class="math inline">\(x\)</span> まで数えた部分だけである。</strong>ここに、均等からのズレが見える。</p></li>
+</ul>
+<p>重さを二種類にしてあるのは、一つの類だけを、知りたい長さ <span class="math inline">\(x\)</span> で切り、ほかは、長さ <span class="math inline">\(x_1\)</span> まで延ばすためである。<span class="math inline">\(b\)</span> の素点が「知りたい類」の印で、<span class="math inline">\(x_1\)</span> は「ズレを、選び方で小さくできる長さ」である。<span class="math inline">\(-\nu\)</span> のマイナスのため、「<span class="math inline">\(\nu \equiv 1\)</span>」が「<span class="math inline">\(\Phi_b \equiv -1\)</span>」に対応する。マイナスは、正規形の相手の素点が、フロベニウスと複素共役の合成で決まることから出る（解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a> の (2)）。</p>
+<p><strong>遠くでは、選んで小さくする。近くは、主不等式で抑える。</strong>主不等式を <span class="math inline">\(R_{q_0}(x)\)</span> について解くと、長さ <span class="math inline">\(x_1\)</span> の項は、括弧 <span class="math inline">\(R_{q_0}(x_1) - c\,R_1(x_1)\)</span>（<span class="math inline">\(c = \#\Phi_a/\#\Phi_b\)</span>）として残る。Lean は、これを素数定理で評価しない（前の版には、素数定理で長さ <span class="math inline">\(x_1\)</span> でのズレを <span class="math inline">\(x^{-2}\)</span> 以下にする補題 <code>eventually_abs_primeRemainder_exp_le</code> が在ったが、印 <code>snap-20261205-1</code> で、素数定理の系統ごと消えた）。いまの筋では、比 <span class="math inline">\(c\)</span> を先に決め（データの存在の定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L506"><code>New.eventually_exists_data_with_common_place_ratio</code></a>。<span class="math inline">\(c\)</span> は <span class="math inline">\(x_1\)</span> によらない）、<span class="math inline">\(x_1\)</span> を、窓 <span class="math inline">\(10^6\log x \le \log x_1 \le x^{\varepsilon/6}\)</span> の中から、括弧が小さくなる点に選ぶ（窓の補題）。詳しくは、もう一つの文書（主不等式からリーマン予想まで）の 3 章の節「入力：データの存在と、窓の補題」。一方、長さ <span class="math inline">\(x\)</span> でのズレが <span class="math inline">\(x^{-1/2}\)</span> 程度であることは、主不等式で示す。</p>
+</div>
+<div class="env ex" data-num="2.4.6" id="int:MI-excess-shift"><p class="env-head"><span class="env-name">解釈 2.4.6</span><span class="env-title">（<span class="math inline">\(\tau\)</span> と <span class="math inline">\(s_{\mathrm{main}}\)</span>：ずらし、平均の主項、<span class="math inline">\(\Phi_a\)</span> での和）</span></p>
+<p> <strong>一般の場合：<span class="math inline">\(\tau\)</span> は、ずらしである。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、平均の主項（基準線）である。</strong>一般には、和を、行き先の素点 <span class="math inline">\(\sigma = u(-\nu)\tau\)</span> で分ける： <span class="math display">\[s_{\mathrm{fin}}(a, \tau) \;=\; \sum_{\sigma \in \Phi}\ \sum_{\substack{\nu \le a/w(\sigma) \\ u(-\nu)\tau = \sigma}}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w(\sigma)\Bigr) .\]</span> <span class="math inline">\(\tau\)</span> は、重さの配置を、<span class="math inline">\(\tau\)</span> だけずらす：<span class="math inline">\(\tau\)</span> を変えると、「短く数える類」が、別の類に移る。<span class="math inline">\(\tau\)</span> を <span class="math inline">\(\Phi\)</span> の全体で動かすと、<span class="math inline">\(\nu\)</span> ごとに、行き先 <span class="math inline">\(\sigma\)</span> も <span class="math inline">\(\Phi\)</span> の全体を、ちょうど一回ずつ動くので、類の条件が消える。<span class="math inline">\(Y = a/w(\sigma)\)</span> として、<span class="math inline">\(\sum_{\nu \le Y}\Lambda_K(\nu)/\nu \approx \log Y + C\)</span>、<span class="math inline">\(\sum_{\nu \le Y}\Lambda_K(\nu) \approx Y\)</span>（<span class="math inline">\(\Lambda_K = \Lambda\cdot(1 - \chi_K)\)</span> の平均は <span class="math inline">\(1\)</span>。<span class="math inline">\(C\)</span> は <span class="math inline">\(K\)</span> で決まる定数）から <span class="math display">\[\frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;\approx\; \frac1f\sum_{\sigma \in \Phi}a\bigl(\log a - \log w(\sigma) + C - 1\bigr) \;=\; a\Bigl(\log a - \frac1f\sum_{\sigma \in \Phi}\log w(\sigma) + c_1\Bigr) \;=\; s_{\mathrm{main}} .\]</span> <span class="math inline">\(\tfrac1f\sum_\sigma\log w(\sigma) = \log\bar{w}\)</span> は、重さの幾何平均の対数である。つまり、<span class="math inline">\(s_{\mathrm{main}}\)</span> は、<span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の、出発点 <span class="math inline">\(\tau\)</span> についての平均の主項で、「素数が、<span class="math inline">\(q_1\)</span> を法とする類に、均等に分布している」と仮定した時の値でもある。<span class="math inline">\(\tau\)</span> によらない。Lean の注釈は、「<span class="math inline">\(\Phi_a\)</span> での平均の主項」と言う：<span class="math inline">\(\#\Phi_a\cdot s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)\)</span> は等式で（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L440"><code>mainPrimeSum</code></a>）、右辺が、<span class="math inline">\(\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)\)</span> の主項である。<span class="math inline">\(\Phi\)</span> の全体での平均と、主項は同じになる（書き手の計算）。</p>
+<p><strong><span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(\Phi_a\)</span> から出発した時の、平均からのズレである。</strong><span class="math inline">\(\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span>。<span class="math inline">\(\Phi\)</span> の全体で足せば、上の式から、ズレは打ち消す。<span class="math inline">\(\Phi_a\)</span> だけで足すのは、長さ <span class="math inline">\(a\)</span> の行を持つのが <span class="math inline">\(\tau \in \Phi_a\)</span> だけで、構成が出す和が、はじめから <span class="math inline">\(\Phi_a\)</span> についての和だからである。足すと、<span class="math inline">\(q_0\)</span> を法とする類だけの話になる：<span class="math inline">\(\tau \in \Phi_a\)</span>（<span class="math inline">\(\equiv 1 \bmod q_0\)</span>）と、<span class="math inline">\(\sigma \in \Phi_b\)</span>（<span class="math inline">\(\equiv -1 \bmod q_0\)</span>）について、<span class="math inline">\(u(-\nu)\tau = \sigma\)</span> なら <span class="math inline">\(\nu \equiv 1 \bmod q_0\)</span>。逆に、<span class="math inline">\(\nu \equiv 1 \bmod q_0\)</span> と <span class="math inline">\(\sigma \in \Phi_b\)</span> を決めると、<span class="math inline">\(\tau = u(-\nu)^{-1}\sigma \in \Phi_a\)</span> が一つ決まる。だから、<span class="math inline">\(\tau \in \Phi_a\)</span> と <span class="math inline">\(\sigma \in \Phi_b\)</span> についての二重の和は、<span class="math inline">\(\nu \equiv 1 \bmod q_0\)</span> についての一つの和の、<span class="math inline">\(\#\Phi_b\)</span> 倍になる。<span class="math inline">\(q_1\)</span> を法とする細かい類は、足すと消える。</p>
+<p><strong>まとめ</strong>（解釈 <a class="ref" href="#int:MI-excess">2.4.4</a>〜<a class="ref" href="#int:MI-excess-shift">2.4.6</a> の記号）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">記号</th>
+<th style="text-align: left;">役目</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(b\)</span> の素点 <span class="math inline">\(\Phi_b\)</span></td>
+<td style="text-align: left;">「短く数える類」の印。長さ <span class="math inline">\(x = a/b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">それ以外の素点</td>
+<td style="text-align: left;">「長く数える類」。長さ <span class="math inline">\(x_1\)</span>（ここは、もう分かっている）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">全体に掛かる因子。主不等式の両辺で消える。長さを決めるのは、<span class="math inline">\(a\)</span> と重さの比</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">印の配置の、ずらし。一つの類を選ぶのではない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s_{\mathrm{main}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_a\)</span> についての平均の主項（基準線。足して引く。解釈 <a class="ref" href="#int:MI-main-vs-smain">2.4.7</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{rem}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau \in \Phi_a\)</span> で足したズレ。主な項は <span class="math inline">\(R_{q_0}(x)\)</span>。見る類は、<span class="math inline">\(q_1\)</span> でなく、<span class="math inline">\(q_0\)</span> を法として <span class="math inline">\(1\)</span> の類</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;">ズレを、どこまで強く抑えられるか。<span class="math inline">\(\mathrm{rem}\)</span> には入らない</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="env ex" data-num="2.4.7" id="int:MI-main-vs-smain"><p class="env-head"><span class="env-name">解釈 2.4.7</span><span class="env-title">（<span class="math inline">\(\mathrm{main}\)</span> と <span class="math inline">\(s_{\mathrm{main}}\)</span> は、別の量）</span></p>
+
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><span class="math inline">\(s_{\mathrm{main}}\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">どの行か</td>
+<td style="text-align: left;">長い行（長さ <span class="math inline">\(a\)</span>。a-place）</td>
+<td style="text-align: left;">短い行（長さ <span class="math inline">\(w(\tau)\)</span>。各素点に <span class="math inline">\(k\)</span> 本、持ち上げ <span class="math inline">\(m\)</span> 本ぶん）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">中身</td>
+<td style="text-align: left;">割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の、<span class="math inline">\(\Phi_a\)</span> についての平均の主項（基準線。足して引く）</td>
+<td style="text-align: left;">大きさ <span class="math inline">\(-\)</span> 割り切れ方、そのもの</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">近似か</td>
+<td style="text-align: left;">均等な分布での値（式で定めた数）</td>
+<td style="text-align: left;">仮定なしの、実際の値</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">役目</td>
+<td style="text-align: left;"><span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> から引いて、ズレ <span class="math inline">\(\mathrm{rem}\)</span> を作る</td>
+<td style="text-align: left;">上界の側と下界の側で、打ち消す</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong><span class="math inline">\(\mathrm{main}\)</span> の意図。</strong>持ち上げた形式の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」は、行ごとの和で、短い行の分が <span class="math inline">\(\mathrm{main}\)</span>、長い行の分が、超過と <span class="math inline">\(m\cdot\mathrm{rem}\)</span> である。<span class="math inline">\(\mathrm{main}\)</span> は、とても大きい（行が <span class="math inline">\(mkf\)</span> 本）が、値を知る必要がない：上界の側（定理 A(a)）の上界にも、下界の側（体積の側。<a class="ref" href="part-C.html#part:C">9</a>）の下界にも、同じ式で出て、組み立てで消える。だから、短い行については、素数の分布を、何も仮定しない。使う性質は、消えることと、<span class="math inline">\(\mathrm{main} \ge 0\)</span> だけである。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">短い行の出どころ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">上界の側</td>
+<td style="text-align: left;">ヤング図形 <span class="math inline">\(\kappa_X\)</span> の、高さ <span class="math inline">\(k\)</span> の列：各 <span class="math inline">\(\tau\)</span> に、長さ約 <span class="math inline">\(w(\tau)\)</span> の行が <span class="math inline">\(k\)</span> 本。持ち上げ <span class="math inline">\(m\)</span> 本</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">下界の側</td>
+<td style="text-align: left;">体積を <span class="math inline">\(L\)</span> 値に落とした後、<span class="math inline">\(L\)</span> 値を、小さい持ち上げ（<span class="math inline">\(U(1)\)</span> から定値の <span class="math inline">\(U(2z)\)</span> へ）のノルムに戻す所。主な組 <span class="math inline">\((\nu, z)\)</span> 一つが、各 <span class="math inline">\(\tau\)</span> に、一行（長さ <span class="math inline">\(c(\tau) - z\)</span>）を出す。持ち上げ一本あたり <span class="math inline">\(k/2\)</span> 個の組（理由は解釈 <a class="ref" href="sec-match-params.html#int:MI-mainpairs">5.1.4</a>）、ノルムの二乗で <span class="math inline">\(2\)</span> 倍、持ち上げ <span class="math inline">\(m\)</span> 本</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>下界の側で形を合わせているのは、補助の空間 <span class="math inline">\(V_j\)</span> の図形ではなく、<span class="math inline">\(L\)</span> 値の組 <span class="math inline">\((\nu, z)\)</span> の取り方である。長い行は、源 <span class="math inline">\(X_0\)</span> の形式の重さから来るもので、下界の側の <span class="math inline">\(L\)</span> 値（指標の重さは <span class="math inline">\(z \le c(\tau) \le 4b\)</span>）には、出ない。</p>
+</div>
+<div class="env ex" data-num="2.4.8" id="int:MI-smain-where"><p class="env-head"><span class="env-name">解釈 2.4.8</span><span class="env-title">（<span class="math inline">\(s_{\mathrm{main}}\)</span> は、どこに出てくるか：足して引く、基準の値）</span></p>
+<p> <strong><span class="math inline">\(s_{\mathrm{main}}\)</span> は、構成からは出てこない。勘定の中で、足して引く、基準の値である。</strong><span class="math inline">\(s_\infty\)</span> と <span class="math inline">\(s_{\mathrm{fin}}\)</span> は、jet の評価（ヤング図形の行ごとの、大きさと割り切れ方）から出る。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、そこには出ない。Lean で <span class="math inline">\(s_{\mathrm{main}}\)</span> を使うのは、次の三か所だけである。</p>
+<ol class="ol-arabicparen">
+<li><p><strong><span class="math inline">\(\mathrm{rem}\)</span> の定義</strong>と、それを素数の和の剰余で書く補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L255"><code>New.sum_classOne_weightedPrimeSum_sub_logMean_eq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L440"><code>mainPrimeSum</code></a>）。数論の側。</p></li>
+<li><p><strong>超過の評価</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L281"><code>New.jetSize_sub_logMean_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L304"><code>New.mul_jetSize_sub_logMean_sub_logLevel_le</code></a>）。スターリングと、<span class="math inline">\(p_N\)</span> の窓。</p></li>
+<li><p><strong>定理 A(a) の、大きさの上界の書き直し</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean#L31"><code>stirlingLevelExcess</code></a>）。長い行の分を <span class="math display">\[m\sum_{\tau \in \Phi_a}\bigl(s_\infty(a) - s_{\mathrm{fin}}(a, \tau)\bigr) \;=\; \underbrace{\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)}_{\text{超過。}a\log p_N\text{ と打ち消す}} \;-\; m\cdot\mathrm{rem}\]</span> と分ける。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、右辺で、足して引いているだけである。</p></li>
+</ol>
+<p>だから、<span class="math inline">\(s_{\mathrm{main}}\)</span> は、「長い行の分のうち、どこまでを <span class="math inline">\(p_N\)</span> で消し、どこからをズレとして残すか」の、切り分けの線である。線の引き方を変えても、(3) の左辺は変わらない。<span class="math inline">\(s_{\mathrm{main}}\)</span> を、平均の主項に取ってあるのは、残りの <span class="math inline">\(\mathrm{rem}\)</span> が、ちょうど、数論の量 <span class="math inline">\(R_{q_0}(x)\)</span> になるようにするためである。</p>
+</div>
+<h3 id="zztok561zz-素数ごとの数"><span class="secno" data-lv="2">2.4.3</span> 素数ごとの数</h3>
+<p><span class="anchor" id="sec:stage-prime-numbers"></span></p>
+<p>素数 <span class="math inline">\(p\)</span> ごとに決まる数を、定義する。</p>
+<div class="env def" data-num="2.4.9" id="def:primenumbers"><p class="env-head"><span class="env-name">定義 2.4.9</span><span class="env-title">（素数ごとの数：利得、損、割り切れる指数）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L256"><code>Data.gain</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean#L32"><code>ThetaFunction.gainAtPrime</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L347"><code>allowedLoss</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L75"><code>New.primeLossByKind</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L359"><code>gainExponent</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L256"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean:256</span></a>、<span class="src">AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean:32</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L347"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean:347</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L75"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean:75</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L359"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean:359</span></a></p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(\mathcal{P}_{\mathrm{ns}} = \{p \text{ 素数} : p &lt; x_1,\ \chi_K(p) \ne 1\}\)</span>。素数 <span class="math inline">\(p\)</span> について、<span class="math inline">\(v_p = \tfrac12\)</span>（<span class="math inline">\(p = d\)</span>）、<span class="math inline">\(v_p = 1\)</span>（<span class="math inline">\(p \ne d\)</span>）、<span class="math inline">\(I_p = \{e \ge 1 : e \text{ 奇数}\}\)</span>（<span class="math inline">\(\chi_K(p) = -1\)</span>）、<span class="math inline">\(I_p = \{e \ge 1\}\)</span>（<span class="math inline">\(p = d\)</span>）、<span class="math inline">\(I_p = \emptyset\)</span>（<span class="math inline">\(\chi_K(p) = 1\)</span>）。</p></li>
+<li><p>実数 <span class="math inline">\(y\)</span>、<span class="math inline">\(\tau \in \Phi\)</span> について <span class="math inline">\(s_p(y, \tau) = v_p\sum_{e \in I_p}\bigl(y/p^e - w(u(-p^e)\tau)\bigr)_+\)</span>。</p></li>
+<li><p><span class="math inline">\(\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau)\Bigr)\)</span>。Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L256"><code>Data.gain</code></a> は、<span class="math inline">\(d\)</span>、<span class="math inline">\(p\)</span>、<span class="math inline">\(m\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(e \mapsto u(-p^e)\)</span>、<span class="math inline">\(w\)</span> を引数に取る一般の定義 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean#L32"><code>ThetaFunction.gainAtPrime</code></a> に、データの値を入れたもの。</p></li>
+<li><p><span class="math inline">\(\mathrm{err}_p\)</span> は、素数の種類ごとに、その素数で証明が出す損の量として定義する（定義 <a class="ref" href="sec-proofAb.html#def:Ab-kinds">7.3.8</a>）。<span class="math inline">\(p \in \mathcal{P}_{\mathrm{ns}}\)</span> で例外でなければ、衝突の損と図形の比べの損の和。例外なら、図形の比べの損と、印の付いた加群の損。<span class="math inline">\(p = p_N\)</span> では、重さの和とフーリエ変換の分母。ほかの <span class="math inline">\(p\)</span> では <span class="math inline">\(\mathrm{err}_p = 0\)</span>。上界は、<span class="math inline">\(\epsilon_p = m\)</span>（<span class="math inline">\(p \equiv \pm1 \bmod m\)</span>）、<span class="math inline">\(\epsilon_p = 1\)</span>（それ以外）として、順に <span class="math inline">\(7f\frac{a}{p}\epsilon_p\)</span>、<span class="math inline">\(22f\frac{a}{p}\)</span>、<span class="math inline">\(2mfb\)</span>。Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L347"><code>allowedLoss</code></a> は、この場合分けを、種類ごとの損を引数に取る一般の定義 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L75"><code>New.primeLossByKind</code></a> で書いたもの。</p></li>
+<li><p><span class="math inline">\(g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}\)</span>。<span class="math inline">\(p \notin \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}\)</span> では <span class="math inline">\(g_p = 0\)</span>。</p></li>
+</ol>
+</div>
+<p>目標への写像（定義 <a class="ref" href="sec-stage-maps.html#def:maps">2.3.3</a>）は、これらの数を使わない。使うのは、定理 A(a) の大きさ（<span class="math inline">\(\mathrm{gain}_p\)</span>）と、定理 A(b) の指数（<span class="math inline">\(\mathrm{err}_p\)</span>、<span class="math inline">\(g_p\)</span>）である。利得の意味（解釈 <a class="ref" href="sec-accounts.html#int:MI-gain">5.2.3</a>）と、足し引きの勘定は、<a class="ref" href="sec-accounts.html#sec:accounts">5.2</a>。</p>
+<div class="env ex" data-num="2.4.10" id="int:cB"><p class="env-head"><span class="env-name">解釈 2.4.10</span><span class="env-title">（<span class="math inline">\(\mathrm{gain}_p\)</span> の行き先。前の形の定数 <span class="math inline">\(c_B\)</span>）</span></p>
+<p> 二つの定理（定理 A(a)、A(b)。<a class="ref" href="sec-stateAa.html#sec:stateAa">6.3</a>、<a class="ref" href="sec-stateAb.html#sec:stateAb">7.1</a>）は、同じ写像 <span class="math inline">\(s\mathfrak{p}\)</span> について、同じ数 <span class="math inline">\(\mathrm{gain}_p\)</span> を、別の側で言う。</p>
+<ul>
+<li><p><strong>大きさ</strong>（定理 A(a)）：<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2\)</span> の上界に、<span class="math inline">\(+2\sum_{p}\mathrm{gain}_p\log p\)</span> が入る（大きい）。</p></li>
+<li><p><strong>割り切れ方</strong>（定理 A(b)）：素数 <span class="math inline">\(p\)</span> ごとに、<span class="math inline">\(s\mathfrak{p}\,\varphi\)</span> は、ほぼ <span class="math inline">\(p^{g_p}\)</span> で割り切れる（<span class="math inline">\(p^{-g_p}\cdot s\mathfrak{p}\,\varphi\)</span> が、余長の小さい範囲で整）。</p></li>
+</ul>
+<p>二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：<span class="math inline">\(\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/GainExponentBounds.lean#L84"><code>sum_gain_mul_log_sub_sum_gainExponent_mul_log_le</code></a>）。</p>
+<p><strong>前の形。</strong>以前の Lean は、正の有理数 <span class="math inline">\(c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}\)</span> を掛けた写像 <span class="math inline">\(c_B\cdot s\mathfrak{p}\)</span>（「正規化したポアンカレ写像」）で、二つの定理を述べていた：<span class="math inline">\(c_B\)</span> を掛けると、大きさは <span class="math inline">\(c_B^2\)</span> 倍になって <span class="math inline">\(\mathrm{gain}_p\)</span> の項が消え、<span class="math inline">\(|c_B|_p = p^{g_p}\)</span> なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義 <a class="ref" href="sec-stateAb.html#def:index">7.1.4</a>）で持つ。<span class="math inline">\(c_B\)</span> を掛けた版は、主不等式が使わないので、Lean から消した。</p>
+<p><strong><span class="math inline">\(\#\bar{\mathsf G}\)</span>。</strong><span class="math inline">\(\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0\)</span> の中の <span class="math inline">\(\#\bar{\mathsf G}\)</span> は、<span class="math inline">\(e_0\)</span> の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題 <a class="ref" href="sec-connect.html#lem:goodproj">6.4.22</a> の <span class="math inline">\((\#\bar{\mathsf G})^4\)</span>）。<span class="math inline">\(c_{\mathrm{ss}}\)</span> は、<span class="math inline">\(0\)</span> でない複素数というだけなので、同じようには扱えない（解釈 <a class="ref" href="sec-seesaw.html#int:cssuse">6.2.7</a>）。</p>
+</div>
+<div class="env ex" data-num="2.4.11" id="int:MI-ch2-uncertain"><p class="env-head"><span class="env-name">解釈 2.4.11</span><span class="env-title">（この章の、確かでない所）</span></p>
+
+<ul>
+<li><p><strong>量の意味</strong>（解釈 <a class="ref" href="#int:MI-excess">2.4.4</a>〜<a class="ref" href="#int:MI-excess-shift">2.4.6</a>）。次のものは、書き手の計算で、Lean の補題と照らしていない：簡単な場合の式（解釈 <a class="ref" href="#int:MI-excess-classes">2.4.5</a>）、「<span class="math inline">\(\Phi\)</span> の全体での平均と、主項は同じ」と、<span class="math inline">\(\Phi_a\)</span> で足した時の数え方（解釈 <a class="ref" href="#int:MI-excess-shift">2.4.6</a>）。</p></li>
+<li><p><strong>「大きさと割り切れ方は、同じ階乗を、二つの側から見たもの」</strong>（解釈 <a class="ref" href="#int:MI-why">2.4.3</a>）は、書き手の理解で、Lean の主張として確かめたものではない（jet の評価の定理を読む時に、確かめる）。</p></li>
+<li><p><strong>符号の個数</strong>（定義 <a class="ref" href="sec-stage-spaces.html#def:MI-spaces">2.2.1</a> の表）は、手で数えたもの。</p></li>
+<li><p><strong>符号の、残る問い</strong>（解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-m-signs">2.2.2</a>）：パラメータを、中心と交互に置く理由（推測まで。解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">5.3.5</a>）。弦の真ん中が <span class="math inline">\(-p_N\)</span> である理由（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">5.3.5</a> に、調査の報告による説明がある）。空間 <span class="math inline">\(S\)</span> の正の個数 <span class="math inline">\(2m\)</span> は、条件を満たす範囲から選んだ一つで、それを確かめたのは手の計算まで（<a class="ref" href="sec-match-params.html#sec:match-params">5.1</a> の「比較作用素と、空間 <span class="math inline">\(S\)</span>」）。</p></li>
+<li><p><strong>書いていないもの</strong>：目標の空間の、無限素点での型（定義 <a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a> (2) のパラメータ <span class="math inline">\(\varsigma\)</span>）の式と、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> の構成（定義 <a class="ref" href="sec-stage-maps.html#def:lower">2.3.2</a>）。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="sec-stage-maps.html">← 2.3 写像：ポアンカレ写像と、目標への写像</a></span><span><a href="part-framework.html">3 抽象的な形と、当てはめ →</a></span></div></main></div></body></html>
