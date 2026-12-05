@@ -17,6 +17,8 @@ def lane(m):
         return 'F'
     if m.startswith(('New.NumberTheory.Marked', 'New.YoungDiagram')):
         return 'F'   # 12-05 22:35 に、D（Marked）と E（YoungDiagram）から。F の手が空いたので
+    if m.startswith('New.ThetaLift.UpperRow'):
+        return 'E'   # 12-06 09:00 に、C から（途中の 18 件。使い手が上界の側）
     if m.startswith('New.NumberTheory.Levels'):
         return 'A'   # 12-06 04:50 に、D から（D は出口に集中）
     if m in ('New.LowerBound.ChainDeterminants.TriangleLifts', 'New.LowerBound.ChainDeterminants.ChainGramForms',
