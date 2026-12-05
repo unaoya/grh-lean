@@ -402,7 +402,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 
 その文書は、三つの部と付録からなる。第 I 部「筋」（1〜3 章：主張と話の軸、舞台、抽象的な形と当てはめ）、第 II 部「なぜ、打ち消し合うか」（4〜5 章：テータ持ち上げたち、辻褄を合わせるパラメータ）、第 III 部「六つの項を、評価する」（6〜11 章：短いベクトルの長さ（無限素点）、短いベクトルの指数（有限素点）、短いベクトルが張ること、体積の逆数 $F$、良いひねり、補うベクトル）、付録 A 記録、B 記号の表、C 発想の経緯。以前の呼び名の定理 A(a)、A(b)、B は 6〜8 章（上界の側）、定理 C は 9 章（体積の逆数 $F$。下界の側）にあたる。
 
-定理~\ref{thm:star} は、その文書の 1 章の節「示すこと」の定理（主不等式）と同じものである。主不等式の中の数 $m$、$f$、$a$、$b$ の役目（$f$、$a$、$b$ は両辺で打ち消し合い、評価の強さを決めるのは $m$ だけであること）は、その文書の 1 章の節「主不等式から、素数の和の評価へ」の解釈「四つの数は、どこに入るか」に、$m$ を $\sqrt{x}$ の程度に取る理由は 1 章の節「なぜ、$m$ 本か」と、5 章の節「$m$ の役目：$\sqrt{x}$ と、空間の符号」にある。データの大きさの条件が証明のどこで要るか（5 章）、$b$ の素点の集合 $\Phi_b$ が疎であることの役目（4 章の解釈「$s_{\mathrm{fin}}$ が生まれる場所」）、$p_N$ の窓の大きさ（2 章、5 章）も、その文書が扱う。どこまで確かめたかは、その文書の各章の「確かさ」に書いてある。この文書では証明に立ち入らず、以下、定理~\ref{thm:star} からリーマン予想までの流れを解説する。
+定理~\ref{thm:star} は、その文書の 1 章の節「示すこと」の定理（主不等式）と同じものである。主不等式の中の数 $m$、$f$、$a$、$b$ が、主不等式の証明の中で、対象として何か（$m$ はテータ持ち上げの本数、$f$ は $E$ の無限素点の数、など）は、その文書の 1 章の節「$\mathrm{rem}$ は、素数の和の剰余で書ける」の解釈「四つの数は、対象として何か」に在る。主不等式より後で、四つの数がどう効くか（$f$、$a$、$b$ は両辺で打ち消し合い、評価の強さを決めるのは $m$ だけであること）は、この文書の章「前半：主不等式から片側の評価へ」の段階 1 の注意~\ref{rem:four-numbers} に在る。$m$ を $\sqrt{x}$ の程度に取る理由は 1 章の節「なぜ、$m$ 本か」と、5 章の節「$m$ の役目：$\sqrt{x}$ と、空間の符号」にある。データの大きさの条件が証明のどこで要るか（5 章）、$b$ の素点の集合 $\Phi_b$ が疎であることの役目（4 章の解釈「$s_{\mathrm{fin}}$ が生まれる場所」）、$p_N$ の窓の大きさ（2 章、5 章）も、その文書が扱う。どこまで確かめたかは、その文書の各章の「確かさ」に書いてある。この文書では証明に立ち入らず、以下、定理~\ref{thm:star} からリーマン予想までの流れを解説する。
 
 \begin{remark}[大きさ]
 一つの $\tau$ あたり $s_{\mathrm{fin}}(a,\tau)$ は $a\log(\cdot)$ 程度。$f = \varphi(q_0)\#\Phi_a$ なので、定理~\ref{thm:star} は「$\tau$ あたりの平均のずれは $\varphi(q_0)\,a(\log b)^5/m$ 以下」と言い換えられる。素朴な大きさに比べて $1/m \approx x^{-1/2}$ だけ小さい。
@@ -528,7 +528,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 「疎でなければ、鋭さの評価が成り立たない」ことまでは、確かめていない：確かめたのは、データが疎を条件に持つことと、その使い手である。$x_1$ での剰余の片づけ方は、いまの版では、$x_1$ を遠くに決めておいて、素数定理（補題~\ref{lem:x1}）。書き直しの予定では、$x_1$ を、窓の中から選ぶ（注意~\ref{rem:plan-window}、\ref{rem:plan-x1}）：主不等式の側が $x_1$ に求めるのは、上の不等式だけなので、その範囲で動かせる。
 
 \begin{corollary}[主不等式から、データごとの片側の上界]\label{cor:Rx}
-\leanhead{\lean{Data.primeRemainder_le}}{New/OneSidedBound.lean:33}
+\leanhead{\lean{Data.primeRemainder_le}}{New/OneSidedBound.lean:39}
 許容されるデータ $D$ について
 \[
   R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| .
@@ -561,6 +561,34 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 \end{proof}
 
 \interp 丸めているのは、段 2（遠い点の項を、絶対値にする）と、段 4（比を $\log b$ にする）の二か所である。段 1 と段 3 は、等式である。書き直しの予定（「書き直しの議論」の章）では、この二つの丸めを、やめる：段 1 の括弧 $R_{d,q_0}(x_1) - \tfrac{\#\Phi_a}{\#\Phi_b}R_{d,1}(x_1)$ を、そのまま残し、比も $c = \#\Phi_a/\#\Phi_b$ のまま書く。
+
+\begin{remark}[四つの数 $a$、$b$、$f$、$m$ は、主不等式より後で、どう効くか]\label{rem:four-numbers}
+\interp 系~\ref{cor:Rx} の証明の段 1〜3 だけ（等式と、主不等式。段 2 で遠い点の項を絶対値に落とす前）を合わせると
+\begin{align*}
+  R_{d,q_0}(x)
+  &\le \frac{f\,(\log b)^5}{m\,\#\Phi_b} + \Bigl( R_{d,q_0}(x_1) - \frac{\#\Phi_a}{\#\Phi_b}\,R_{d,1}(x_1) \Bigr)\\
+  &= \frac{\varphi(q_0)}{m}\cdot\frac{\#\Phi_a}{\#\Phi_b}\cdot(\log b)^5 + \Bigl( R_{d,q_0}(x_1) - \frac{\#\Phi_a}{\#\Phi_b}\,R_{d,1}(x_1) \Bigr)
+\end{align*}
+である（二行めは $f = \varphi(q_0)\,\#\Phi_a$）。ここで $x = a/b$（定義~\ref{def:data} の $a = xb$）。この式の中で、主不等式の数がどう残るかを読む。
+\begin{itemize}[nosep]
+  \item \textbf{欲しいもの}は、片側の評価 $R_{d,q_0}(x) \le x^{-1/2+\varepsilon}$（大きい $x$ で。上からだけ。定理~\ref{thm:onesided}）である。これがあれば、後半の片側の判定法（定理~\ref{thm:criterion}）で、$\operatorname{Re}s > 1/2$ に零点が無いことが出る。$R_{d,q}$ は $1/n$ の重みの和なので、$x^{-1/2}$ は、ふつうの素数の和の誤差で言えば $\sqrt{x}$ に当たる（章「誤差項とは何か」の小節「違い 1：指数が $1$ 下がる」）。
+  \item \textbf{$x$}：評価したい点。$\mathrm{rem}$ には、$R_{d,q_0}(x)$ の引数として入る（補題~\ref{lem:rem}）。対象の数としては、二つの重さの比 $a/b$ である：$b$ の素点では重さが $b$ で、素数の和の項 $(a/n-b)_+=b\,(x/n-1)_+$ が $n<x$ で切れる（補題~\ref{lem:rem} の証明）。
+  \item \textbf{$a$}：\textbf{消える。}$\mathrm{rem}$ は $a$ に比例し（補題~\ref{lem:rem}）、主不等式の右辺にも $a$ が一つ掛かる（段 3 で約される）。効くのは、比 $x=a/b$ を通してだけ。
+  \item \textbf{$f$}：\textbf{ほぼ消える。}$\mathrm{rem}$ には、素点の個数 $\#\Phi_b$、$\#\Phi_a$ として入る。$f=\varphi(q_0)\,\#\Phi_a$ が、分母の $\#\Phi_b$ と組になり、残るのは $\varphi(q_0)$ と、比 $\#\Phi_a/\#\Phi_b\le\log b$（段 4）。つまり、右辺の $f$ と、$\log b$ ひとつを除いて消える。$f$ を大きくしても、不等式は緩くならない：$\mathrm{rem}$ も、同じ割合で大きくなる。
+  \item \textbf{$b$}：$R_{d,q}$ の引数には入らない。役目は二つ。(1) $a$ と組んで、剰余を測る点 $x=a/b$ を決める（上の $x$ の項）。(2) 損の因子 $(\log b)^6$（段 4 の後）。データは $\log b\le2x^{\varepsilon}$ で取れる（系~\ref{cor:scales}）ので、$(\log b)^6\le(2x^{\varepsilon})^6=64x^{6\varepsilon}$。ここから $\varepsilon$ が出る。逆に言えば、$b$ は $\exp(x^{\varepsilon})$ まで大きく取れる、ほぼ自由な数である。「主不等式の証明」の 5 章の小節「主不等式の証明の中の、大きさの比べ」の (iii)（$b \ge x^{93}$、$b \ge 9x_1^2$ など）に大きな余裕があるのは、このため。
+  \item \textbf{$m$}：\textbf{得。}$\mathrm{rem}$ には、入っていない。第一項の $1/m\le x^{-1/2}$（$\sqrt x\le m$）が、指数 $-1/2$ になる（命題~\ref{prop:int} の後の注意）。評価の強さを決める、ただ一つの数である。$m$ を $\sqrt{x}$ より大きく取れない理由（誤差の釣り合い）は、「主不等式の証明」の 1 章の節「なぜ、$m$ 本か」と、5 章の解釈「$m \approx \sqrt{x}$ は、二種類の誤差の釣り合いである」。
+  \item \textbf{$x_1$}：補助の、もっと大きい切れ目で、括弧の中に出る遠い点。$R_{d,q_0}(x_1)$、$R_{d,1}(x_1)$ は、素数定理で小さい（$x^{-2}$ 以下。補題~\ref{lem:x1}）。主不等式の証明の側で $x_1$ に課される条件は、補題~\ref{lem:rem} の後の解釈「$x_1$ の役割」。要る大きさの、書き手の見立ては、「主不等式の証明」の 5 章の解釈「大きな数の条件は、何のためか」。
+\end{itemize}
+\textbf{まとめ。}主不等式から先で本当に効くのは $m$ だけである。$b$ は損の側。$a$ と $f$ は大きさの基準で、割り算で消える。$a$、$f$、$b$ は、両辺で打ち消し合う、舞台の大きさである（証明が動くために、大きく取る）。主不等式の証明の中では、四つの数は、それぞれ対象の性質である：$a$ は $a$ の素点での重さの図形の長い行の長さ、$b$ は $\Phi_b$ の素点での重さ、$f$ は $E$ の無限素点の数、$m$ はテータ持ち上げの本数（「主不等式の証明」の 1 章の節「$\mathrm{rem}$ は、素数の和の剰余で書ける」の解釈「四つの数は、対象として何か」の表）。そこでは四つとも働くが、主不等式を出た後は、上の割り算で、$m$ のほかは比と対数だけが残る。
+
+主不等式から先で残るのは、四つの関係だけである。
+\begin{itemize}[nosep]
+  \item 比 $x=a/b$。
+  \item $\sqrt x\le m$。
+  \item $\log b\le2x^{\varepsilon}$。
+  \item $\#\Phi_a/\#\Phi_b\le\log b$：$\Phi_b$ が少なすぎないこと。データの存在では、$\Phi_b$ は疎な集合（\lean{CyclotomicTower.Parameters.sparsePlaces_ranks_spec} の docstring によれば、少なくとも $\mathrm{towerDeg}(s)/W^6$ 個の素点の、疎な集合。$W=x^{\varepsilon/6}$。作り方は、命題~\ref{prop:exists} の後の注意のとおり Behrend 型の集合）で、$W^6\le\log b$ から $\#\Phi_a=\mathrm{towerDeg}(s)\le\#\Phi_b\log b$ が出る（\src{New/NumberTheory/DataExistence/Existence.lean} の \texttt{towerDeg\_le} の欄の証明。主張と、その一行を読んだ）。疎であること（主不等式の証明が要る。使い手は、補題~\ref{lem:rem} の後の解釈「$x_1$ の役割」に挙げた二か所）と、少なすぎないこと（ここで要る）の釣り合いを、Behrend 型の構成が取っている。
+\end{itemize}
+\end{remark}
 
 \subsection{段階 2：片側の評価}
 
@@ -1971,37 +1999,9 @@ $s=1$ の近くで要るものは、指標によって違う（$\widehat{\mathca
 
 \subsection{主不等式の四つの定数 $a$、$b$、$f$、$m$ は、主不等式から先で、どう効くか}
 
-\textbf{この節は、予定の話ではない。}いまの版の定理~\ref{thm:star}、補題~\ref{lem:rem}、系~\ref{cor:Rx} の式の読みで、いまの Lean でも成り立つ。
+四つの数 $a$、$b$、$f$、$m$ が、主不等式から先でどう効くか（$a$ と $f$ は割り算で消え、$b$ は損の因子 $(\log b)^6$ になり、評価の強さを決めるのは $m$ だけであること。残るのは四つの関係 $x=a/b$、$\sqrt x\le m$、$\log b\le2x^{\varepsilon}$、$\#\Phi_a/\#\Phi_b\le\log b$ だけであること）は、予定の話ではなく、いまの版の定理~\ref{thm:star}、補題~\ref{lem:rem}、系~\ref{cor:Rx} の式の読みで、いまの Lean でも成り立つ。それは、章「前半：主不等式から片側の評価へ」の段階 1 の注意~\ref{rem:four-numbers} に書いた。ここには、書き直しの予定に関わる所だけを書く。
 
-計算そのものは、系~\ref{cor:Rx} の証明の段 1〜3 である：主不等式（定理~\ref{thm:star}）$m\cdot\mathrm{rem}\le f\,a\,(\log b)^5$ に、補題~\ref{lem:rem} の等式を $R_{d,q_0}(x)$ について解いたもの（段 1）を入れると（段 2 の、絶対値に落とす前）
-\[
-  R_{d,q_0}(x) \le \frac{f\,(\log b)^5}{m\,\#\Phi_b} + \Bigl( R_{d,q_0}(x_1) - \frac{\#\Phi_a}{\#\Phi_b}\,R_{d,1}(x_1) \Bigr).
-\]
-ここで $x=a/b$（定義~\ref{def:data} の $a=xb$）。$f=\varphi(q_0)\,\#\Phi_a$ を入れると（段 3）、第一項は $\varphi(q_0)\,(\#\Phi_a/\#\Phi_b)\,(\log b)^5/m$ になる。以下の表は、この式の中で、四つの数がどう残るかの読みである。
-
-\begin{center}
-\small
-\begin{tabular}{p{0.06\linewidth}p{0.84\linewidth}}
-\toprule
-数 & 主不等式から先での役目 \\
-\midrule
-$a$ & \textbf{消える。}$\mathrm{rem}$ は $a$ に比例し（補題~\ref{lem:rem}）、右辺にも $a$ が一つ掛かる。効くのは、比 $x=a/b$ を通してだけ。 \\
-$b$ & 二つ。(1) $a$ と組んで、剰余を測る点 $x=a/b$ を決める：$b$ の素点では重さが $b$ で、素数の和の項 $(a/n-b)_+=b\,(x/n-1)_+$ が $n<x$ で切れる（補題~\ref{lem:rem} の証明）。(2) 損の因子 $(\log b)^6$。$\log b\le2x^{\varepsilon}$（系~\ref{cor:scales}）が要り、ここから $\varepsilon$ が出る。 \\
-$f$ & \textbf{ほぼ消える。}$f=\varphi(q_0)\,\#\Phi_a$ が、分母の $\#\Phi_b$ と組になる。残るのは $\varphi(q_0)$ と、比 $\#\Phi_a/\#\Phi_b\le\log b$。 \\
-$m$ & \textbf{得。}第一項の $1/m\le x^{-1/2}$（$\sqrt x\le m$）が、指数 $-1/2$ になる。 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-まとめると、主不等式から先で本当に効くのは $m$ だけである。$b$ は損の側（$(\log b)^6\le(2x^{\varepsilon})^6=64x^{6\varepsilon}$）。$a$ と $f$ は大きさの基準で、割り算で消える。主不等式の証明の中では、四つの数は、それぞれ対象の性質である：$a$ は $a$ の素点での重さの図形の長い行の長さ、$b$ は $\Phi_b$ の素点での重さ、$f$ は $E$ の無限素点の数、$m$ はテータ持ち上げの本数（「主不等式の証明」の 1 章の解釈「四つの数は、どこに入るか」の表）。そこでは四つとも働くが、主不等式を出た後は、上の割り算で、$m$ のほかは比と対数だけが残る。
-
-主不等式から先で残るのは、四つの関係だけである。
-\begin{itemize}[nosep]
-  \item 比 $x=a/b$。
-  \item $\sqrt x\le m$。
-  \item $\log b\le2x^{\varepsilon}$。
-  \item $\#\Phi_a/\#\Phi_b\le\log b$：$\Phi_b$ が少なすぎないこと。データの存在では、$\Phi_b$ は疎な集合（\lean{CyclotomicTower.Parameters.sparsePlaces_ranks_spec} の docstring によれば、少なくとも $\mathrm{towerDeg}(s)/W^6$ 個の素点の、疎な集合。$W=x^{\varepsilon/6}$。作り方は、命題~\ref{prop:exists} の後の注意のとおり Behrend 型の集合）で、$W^6\le\log b$ から $\#\Phi_a=\mathrm{towerDeg}(s)\le\#\Phi_b\log b$ が出る（\src{New/NumberTheory/DataExistence/Existence.lean} の \texttt{towerDeg\_le} の欄の証明。主張と、その一行を読んだ）。疎であること（主不等式の証明が要る。使い手は、補題~\ref{lem:rem} の後の解釈「$x_1$ の役割」に挙げた二か所）と、少なすぎないこと（ここで要る）の釣り合いを、Behrend 型の構成が取っている。
-\end{itemize}
+注意~\ref{rem:four-numbers} の式は、系~\ref{cor:Rx} の証明の段 2 で遠い点の項を絶対値に落とす前の形で、括弧 $R_{d,q_0}(x_1)-(\#\Phi_a/\#\Phi_b)R_{d,1}(x_1)$ を残している。比 $\#\Phi_a/\#\Phi_b$ も、段 4 で $\log b$ に丸める前のまま出ている。
 
 五つめの数 $x_1$ は、括弧 $R_{d,q_0}(x_1)-(\#\Phi_a/\#\Phi_b)R_{d,1}(x_1)$ の中に出る、遠い点である（主不等式の証明の側で $x_1$ に課される条件は、補題~\ref{lem:rem} の後の解釈「$x_1$ の役割」）。主不等式は $R_{d,q_0}(x)$ を、この遠い点での値と比べることしかできない。いまの版は、括弧を素数定理で消す（定理~\ref{thm:pnt}、補題~\ref{lem:x1}）。書き直しの予定（A）では、窓の補題（節「A：窓の補題」）で消す（片側の評価の証明の段 (iii)）。この節の式の、括弧を残した形が、次の節の筋 2 である。
 
