@@ -17,7 +17,8 @@
 - 図（tikzpicture）は、一つずつ lualatex で PDF にし、pdftocairo で SVG にして埋める（中身が同じなら作り直さない）。
 - 本文の変換は pandoc（--mathjax）。pandoc が扱えない所（定理環境の番号、Lean の名前、enumerate の番号の形、図）は、
   先に目印に置き換えて、後で HTML に戻す。
-読むだけの道具ではない：出力のフォルダの中の *.html と fig-*.svg、style.css を作り直す（ほかのファイルは触らない）。
+- \\bref{ID}（ブロックの id で引く参照。block_tags.py）：同じ文書の中は \\ref と同じ。別の文書は、そのブロックの在るページへのリンク。
+読むだけの道具ではない：出力のフォルダの中の *.html と fig-*.svg、style.css、anchors.tsv（ラベル → ページ）を作り直す（ほかのファイルは触らない）。
 """
 import argparse
 import hashlib
@@ -392,6 +393,36 @@ def main():
     date = re.search(r"\\date\{([^}]*)\}", preamble)
     date = date.group(1) if date else ""
     c = Conv(a)
+    # \bref{ID}：ブロックの id で引く参照（block_tags.py brefs と同じ表）。同じ文書の中は \ref の形に直して、下の仕組みに任せる。
+    # 別の文書は、そのブロックの在るページへのリンク（行き先は、その文書の出力のフォルダの anchors.tsv。無ければ目次へ）
+    if "\\bref{" in body:
+        import block_tags
+        nd = os.path.dirname(os.path.abspath(a.tex))
+        docs = sorted(os.path.join(nd, f) for f in os.listdir(nd) if f.endswith(".tex") and not f.endswith(".brefs.tex")
+                      and "\n%% BLOCK " in open(os.path.join(nd, f), encoding="utf-8").read())
+        tab = block_tags.bref_table(docs)
+        me = os.path.basename(a.tex)
+        anchors, noanchor = {}, set()
+
+        def bref(m):
+            if m.group(1) not in tab:
+                return "[??" + m.group(1) + "]"
+            b, doc, dtitle = tab[m.group(1)]
+            txt = block_tags.bref_text(b, doc == me, dtitle)
+            if doc == me:
+                return txt
+            stem = os.path.splitext(doc)[0]
+            if stem not in anchors:
+                f = os.path.join(os.path.dirname(os.path.abspath(a.out)), stem, "anchors.tsv")
+                anchors[stem] = dict(ln.rstrip("\n").split("\t") for ln in open(f, encoding="utf-8")) if os.path.exists(f) else {}
+            page = anchors[stem].get(b["anchor"])
+            if not page:
+                noanchor.add(m.group(1))
+            href = f"../{stem}/{page}#{b['anchor']}" if page else f"../{stem}/index.html"
+            return c.put(f'<a class="ref" href="{html.escape(href)}">') + txt + c.put("</a>")
+        body = re.sub(r"\\bref\{([^}]*)\}", bref, body)
+        if noanchor:
+            print(f"別の文書への参照で、行き先のページが分からないもの {len(noanchor)}（相手の文書を先に作ってから、もう一度回す）：{sorted(noanchor)[:8]}")
     pre = c.pre(body, preamble)
     # pandoc に渡す：本文で使う簡単なマクロだけ前に置く
     # 数式のマクロ：引数の無い \newcommand で、中身が \math…・\operatorname で始まるものと、\DeclareMathOperator。
@@ -514,6 +545,8 @@ def main():
                           body=fix_refs(body_h, pg["file"]), prev=lnk(prv, "← ", ""), next=lnk(nxt, "", " →"))
         open(os.path.join(a.out, pg["file"]), "w", encoding="utf-8").write(out)
     open(os.path.join(a.out, "style.css"), "w", encoding="utf-8").write(CSS)
+    # ラベル → ページ（別の文書から、\bref で引く時の行き先）
+    open(os.path.join(a.out, "anchors.tsv"), "w", encoding="utf-8").write("".join(f"{k}\t{v}\n" for k, v in sorted(where.items())))
     left = sum(len(re.findall(r"ZZ[A-Z]+\w*ZZ", open(os.path.join(a.out, p["file"]), encoding="utf-8").read())) for p in allp)
     missing = sorted({m for p in allp for m in re.findall(r'<a class="ref" data-ref="([^"]*)"', p["html"]) if m not in where})
     print(f"ページ {len(allp)}（章 {sum(1 for p in pages if p['lv'] == 1)}、セクション {sum(1 for p in pages if p['lv'] == 2)}）、図 {len(set(c.figs))}、"

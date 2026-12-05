@@ -70,6 +70,9 @@
 \author{Claude \and Naoya Umezaki（ZEN University, ZMC）}
 \date{2026年12月2日から}
 
+% ブロックの id で引く参照（別の文書のブロックも引ける）。表は block_tags.py brefs が作る（<文書>.brefs.tex）
+\makeatletter\DeclareRobustCommand{\bref}[1]{\@ifundefined{bref@#1}{\textbf{[??#1]}}{\@nameuse{bref@#1}}}\makeatother
+\InputIfFileExists{\jobname.brefs.tex}{}{}
 \begin{document}
 \maketitle
 \linenumbers
@@ -85,7 +88,7 @@
 
 %% BLOCK id=NPRJ kind=link topic=guide,after-main-inequality
 %%   basis=reading collated=snap-20261205-1
-Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{主不等式}の証明を書く文書である。主不等式からリーマン予想までは、別の文書（主不等式からリーマン予想まで）にある。この文書に置くのは、主不等式の主張を読むのに要る所まで（$\mathrm{rem}$ を素数の和の剰余で書く等式。\ref{sec:MI-to-primes}）で、そこから $R_{q_0}(x)$ の片側の上界を出す所から先は、その文書の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」から始まる。
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{主不等式}の証明を書く文書である。主不等式からリーマン予想までは、別の文書（主不等式からリーマン予想まで）にある。この文書に置くのは、主不等式の主張を読むのに要る所まで（$\mathrm{rem}$ を素数の和の剰余で書く等式。\ref{sec:MI-to-primes}）で、そこから $R_{q_0}(x)$ の片側の上界を出す所から先は、\bref{sec:rem-words} から始まる。
 %% END NPRJ
 
 %% BLOCK id=5VHH kind=prose role=summary topic=route
@@ -795,7 +798,7 @@ $\mathrm{main} \ge 0$ なので $(n - \mathrm{dim})\,\mathrm{main} \le 0$ は捨
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[ずれは $m$ 回数えられ、誤差は二種類。釣り合いが $m \approx \sqrt{x}$]\label{int:MI-feeling}
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{評価の強さを決めるのは、$m$ だけである。}$m$ は、$\mathrm{rem}$ には入っていない。証明の側の数（持ち上げの本数）で、主不等式の左辺に、掛ける数として現れるだけである。ほかの数 $a$、$f$、$b$ は、両辺で打ち消し合う、舞台の大きさである（主不等式より後で、四つの数がどう効くかは、もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」）。
+\item \textbf{評価の強さを決めるのは、$m$ だけである。}$m$ は、$\mathrm{rem}$ には入っていない。証明の側の数（持ち上げの本数）で、主不等式の左辺に、掛ける数として現れるだけである。ほかの数 $a$、$f$、$b$ は、両辺で打ち消し合う、舞台の大きさである（主不等式より後で、四つの数がどう効くかは、\bref{GABB}）。
 \item \textbf{ずれは、$m$ 回数えられる。}同じ長い行が、$m$ 本の持ち上げの図形の、どれにも入っていて、一本ごとに $s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}$ が一回ずつ出る（解釈~\ref{int:MI-m-gainside}）。
 \item \textbf{誤差は二種類。}$m$ によらない $f\,a$ の型と、$f\,m^2\,b$ の型がある。相対的なずれ $\mathrm{rem}/(f\,a)$ について
 \[
@@ -859,7 +862,7 @@ $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）�
 
 %% BLOCK id=202R kind=prose role=pointer topic=after-main-inequality
 %%   lean=primeRemainder_le uses=YV01 basis=reading collated=snap-20261205-1
-主不等式（定理~\ref{thm:MI}）を、この等式に入れて、$R_{q_0}(x)$ について解くと、$R_{q_0}(x)$ の片側の上界になる。その上界と、そこから先で四つの数 $m$、$f$、$a$、$b$ がどう効くかは、もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」に在る。その文書では、剰余を、素数 $d$ を添えて $R_{d,q}$ と書く（この文書の $R_q$ と同じもの）。四つの数が、証明の中で対象として何かは、解釈~\ref{int:MI-four}（\ref{part:stage}）。
+主不等式（定理~\ref{thm:MI}）を、この等式に入れて、$R_{q_0}(x)$ について解くと、$R_{q_0}(x)$ の片側の上界になる。その上界と、そこから先で四つの数 $m$、$f$、$a$、$b$ がどう効くかは、\bref{sec:rem-words} に在る。その文書では、剰余を、素数 $d$ を添えて $R_{d,q}$ と書く（この文書の $R_q$ と同じもの）。四つの数が、証明の中で対象として何かは、解釈~\ref{int:MI-four}（\ref{part:stage}）。
 %% END 202R
 
 \subsection{この先の読み方}\label{sec:MI-reading-guide}
@@ -1540,7 +1543,7 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 
 %% BLOCK id=N9KM kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
-\noindent 定義~\ref{def:quantities} の量を、(2) $s_{\mathrm{fin}}$、(4) $s_{\mathrm{main}}$、(5) $\mathrm{rem}$、(3) $\mathrm{main}$ の順に読む。$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$\mathrm{rem}$ は、もとの問題（算術級数の中の素数の分布）を、この構成の言葉に書いたものである。示したいのは、$q$ と素な類の、$x$ 以下の素数の分布の、均等な場合からのズレが、$\sqrt{x}$ の程度であること（一般リーマン予想と同値。ディリクレの定理と、算術級数の素数定理は、知られた定理。一般リーマン予想を仮定しない上界は、$x\exp(-c\sqrt{\log x})$ の程度）で、その背景は、もう一つの文書（主不等式からリーマン予想まで）の章「誤差項とは何か」に在る。
+\noindent 定義~\ref{def:quantities} の量を、(2) $s_{\mathrm{fin}}$、(4) $s_{\mathrm{main}}$、(5) $\mathrm{rem}$、(3) $\mathrm{main}$ の順に読む。$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$\mathrm{rem}$ は、もとの問題（算術級数の中の素数の分布）を、この構成の言葉に書いたものである。示したいのは、$q$ と素な類の、$x$ 以下の素数の分布の、均等な場合からのズレが、$\sqrt{x}$ の程度であること（一般リーマン予想と同値。ディリクレの定理と、算術級数の素数定理は、知られた定理。一般リーマン予想を仮定しない上界は、$x\exp(-c\sqrt{\log x})$ の程度）で、その背景は、\bref{sec:error-term} に在る。
 %% END N9KM
 
 %% BLOCK id=2FJY kind=interp role=main topic=sfin-classes
@@ -1559,7 +1562,7 @@ $1/\nu$ の重みが付くので、個数での $\sqrt{x}$ は、この和では
 \]
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{重さ $w$ は、類ごとに、どこまで数えるかを決めている。}重さが大きい類（$b$）は短く、小さい類（$a/x_1$）は長く数える。$b$ の素点が「知りたい類」の印で、$x_1$ は「ズレを、選び方で小さくできる長さ」である。
-\item \textbf{$x_1$ は、$x$ より、ずっと大きい}（$x_1 \ge x^{10^6}$）。長さ $x_1$ まで数えた和のズレは、知りたい量ではない。主不等式の後で、$x_1$ を選んで小さくする（比 $c = \#\Phi_a/\#\Phi_b$ を先に決め、$x_1$ を窓の中から選ぶ。もう一つの文書の章「主不等式から、リーマン予想へ」の節「入力：データの存在と、窓の補題」）。
+\item \textbf{$x_1$ は、$x$ より、ずっと大きい}（$x_1 \ge x^{10^6}$）。長さ $x_1$ まで数えた和のズレは、知りたい量ではない。主不等式の後で、$x_1$ を選んで小さくする（比 $c = \#\Phi_a/\#\Phi_b$ を先に決め、$x_1$ を窓の中から選ぶ。\bref{sec:inputs-data-window}）。
 \item \textbf{分からないのは、類 $1$ を、長さ $x$ まで数えた部分だけである。}ここに、均等からのズレが見える。
 \end{itemize}
 $-\nu$ のマイナスのため、「$\nu \equiv 1$」が「$\Phi_b \equiv -1$」に対応する。マイナスは、正規形の相手の素点が、フロベニウスと複素共役の合成で決まることから出る（解釈~\ref{int:sfin-birth} の (2)）。
@@ -2272,7 +2275,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \end{center}
 一つのパラメータが、一つの項だけに効くのではない。同じヤング図形が、長さと指数の両方を決め、同じ重さ $w$ が、上と下の両方に出る。だから、「打ち消すように合わせる」ことができる。（役目の名前 (い)(ろ)(は) は、解釈~\ref{int:MI-m-balance} の、誤差の種類 (甲)(乙) とは、別である。）
 
-\textbf{打ち消し合う量は、いくつもある。}短い行（$\mathrm{main}$。$y$ と $F$ の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ $m$ 本と、レベル $p_N$ の間）、そして $f$、$a$、$b$（$\mathrm{rem}$ と右辺の間。もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」の解釈「四つの数 $a$、$b$、$f$、$m$ は、主不等式より後で、どう効くか」）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。\textbf{打ち消しには、二種類ある。}構造から、自動的に起きるもの（$\mathrm{main}$、利得、$f$・$a$・$b$）と、データの大きさを合わせて、起こすもの（無限素点での超過：$\log p_N \approx m\log(\bar{w}M\,\mathrm{rd}_E/2\pi)$ と、$p_N$ を選ぶ。解釈~\ref{int:MI-pNflow}）。後者の代償が、$p_N$ での損で、$f\,m^2\,b$ の型の誤差の一つになる（\ref{sec:MI-why-m}。三つの出どころは、解釈~\ref{int:MI-origins}）。
+\textbf{打ち消し合う量は、いくつもある。}短い行（$\mathrm{main}$。$y$ と $F$ の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ $m$ 本と、レベル $p_N$ の間）、そして $f$、$a$、$b$（$\mathrm{rem}$ と右辺の間。\bref{GABB}）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。\textbf{打ち消しには、二種類ある。}構造から、自動的に起きるもの（$\mathrm{main}$、利得、$f$・$a$・$b$）と、データの大きさを合わせて、起こすもの（無限素点での超過：$\log p_N \approx m\log(\bar{w}M\,\mathrm{rd}_E/2\pi)$ と、$p_N$ を選ぶ。解釈~\ref{int:MI-pNflow}）。後者の代償が、$p_N$ での損で、$f\,m^2\,b$ の型の誤差の一つになる（\ref{sec:MI-why-m}。三つの出どころは、解釈~\ref{int:MI-origins}）。
 \end{interpretation}
 %% END 80BB
 
@@ -3015,7 +3018,7 @@ $e$ の中の $3m$（\lean{denominatorExponent}）は、\textbf{空間 $S$ の�
 %%   uses=3JJY,4DC8 basis=guess collated=snap-20261205-1
 \begin{interpretation}[見立て：$m^2$ の損は、避けられないか（推測）]\label{int:MI-m-unavoidable}
 \begin{itemize}[leftmargin=*,nosep]
-\item 主不等式は、相対的な誤差が $(\log b)^5/m$ 以下、と言っている（$R_{q_0}$ の形での言い直しは、もう一つの文書（主不等式からリーマン予想まで）の系「主不等式から、データごとの片側の上界」）。もし、$m$ を $\sqrt{x}$ より、ずっと大きく取れたら、素数の和の誤差が $x^{-1/2}$ より、ずっと小さい、という評価になる。これは、臨界線の上に零点があることから出る、下からの評価（$\Omega$ 型）と、合わない。
+\item 主不等式は、相対的な誤差が $(\log b)^5/m$ 以下、と言っている（$R_{q_0}$ の形での言い直しは、\bref{WP87}）。もし、$m$ を $\sqrt{x}$ より、ずっと大きく取れたら、素数の和の誤差が $x^{-1/2}$ より、ずっと小さい、という評価になる。これは、臨界線の上に零点があることから出る、下からの評価（$\Omega$ 型）と、合わない。
 \item だから、この方法で $m^2 \lesssim x$ を破ることは、原理的にできないはずで、\textbf{どれかの $m^2$ の損は、必ず残る}。どの出どころが、その役を担うのかは、Lean からは、分からない。
 \item $p_N$ の損は、作り方による面がある（$m$ 本ぶんの超過を、一つの素数で払う）。素数を何個かに分けても、$\sum\log p$ は $m$ に比例するので、「組の数 $\times$ 要る $\log$」の積は、残りそうである。
 \end{itemize}
@@ -3094,11 +3097,11 @@ $x$ から、式で決まる & $m$、$r$、$s$ & $m$ は、$\sqrt{x}$ 以上の�
 
 \textbf{数の間の、制約の関係}（どの数が、何のために、どの範囲に縛られるか）と、数の出どころ（$10^6$、$22$、$5$、$8$、$t = 5r$ の $5$）は、解釈~\ref{int:MI-bignumbers}。
 
-\textbf{精度の $\varepsilon$ は、どこから来るか。}主不等式から出る評価の精度は、$\log b$ の冪で決まり、$\log b$ は、$x$ の小さい冪 $x^{\varepsilon}$ より小さくは取れない。出どころは、\textbf{三つの特別な素数に課す合同条件の法 $q_2^2$ が、$x$ の冪の大きさであること}である（法が大きいのは、体 $E$ の次数 $f \approx x^{11}$ が $x$ の冪だからで、それは $f > r^2$（解釈~\ref{int:MI-bignumbers}）から来る）。鎖 $x \to m, r \to f \to q_2^2 \to \log b \ge x^{\varepsilon} \to$ 精度 $x^{-1/2+6\varepsilon}$ の一段ずつの説明は、主不等式より後の話なので、もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「入力：データの存在と、窓の補題」の解釈「精度の $\varepsilon$ は、どこから来るか」に在る。
+\textbf{精度の $\varepsilon$ は、どこから来るか。}主不等式から出る評価の精度は、$\log b$ の冪で決まり、$\log b$ は、$x$ の小さい冪 $x^{\varepsilon}$ より小さくは取れない。出どころは、\textbf{三つの特別な素数に課す合同条件の法 $q_2^2$ が、$x$ の冪の大きさであること}である（法が大きいのは、体 $E$ の次数 $f \approx x^{11}$ が $x$ の冪だからで、それは $f > r^2$（解釈~\ref{int:MI-bignumbers}）から来る）。鎖 $x \to m, r \to f \to q_2^2 \to \log b \ge x^{\varepsilon} \to$ 精度 $x^{-1/2+6\varepsilon}$ の一段ずつの説明は、主不等式より後の話なので、\bref{S0W5}に在る。
 
 \textbf{三つの特別な素数の合同条件 $\equiv 1 \bmod q_2^2$} の理由は、\ref{sec:three-primes-role} の解釈~\ref{int:MI-q2}。$\omega$ の位数の条件と、その使い道は、\ref{part:twists} の解釈~\ref{int:C-omega-order}。
 
-\textbf{どこまでが、問題の側か。}$x$ と、類（$q_0$）は、問題の側。ほかの数（$b$、$r$、$f$、$\Delta$、$x_1$、三つの素数、$\Phi_b$）は、証明の側の、舞台の作りで、結論の強さ（$1/m$）を決める証明の側の数は、$m$ だけである（$b$ は、両辺で打ち消して、結論には $\log b$ の冪しか残らない）。主不等式より後で、四つの数がどう効くかは、もう一つの文書（主不等式からリーマン予想まで）の解釈「四つの数 $a$、$b$、$f$、$m$ は、主不等式より後で、どう効くか」。
+\textbf{どこまでが、問題の側か。}$x$ と、類（$q_0$）は、問題の側。ほかの数（$b$、$r$、$f$、$\Delta$、$x_1$、三つの素数、$\Phi_b$）は、証明の側の、舞台の作りで、結論の強さ（$1/m$）を決める証明の側の数は、$m$ だけである（$b$ は、両辺で打ち消して、結論には $\log b$ の冪しか残らない）。主不等式より後で、四つの数がどう効くかは、\bref{GABB}。
 \end{interpretation}
 %% END L5DY
 
@@ -3180,8 +3183,8 @@ $p_N$ & $\log p_N \approx m\log(\bar{w}M\mathrm{rd}_E/2\pi)$ & 長い行の超�
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{$x^{10^6} \le x_1$。}証明の中の誤差は、ほとんどが、$x$ の冪の形である（$\log K_{\mathrm{cl}} \le x^{99}$、補助の形式の $x^{202}b^2$、$\Delta \approx x^{40}$ など）。それらを、一つずつ追わずに、「$x_1$ 以下」とまとめるために、$x_1$ を、$x$ の、証明に出てくるどの冪よりも大きく取る。表に在る $x$ の冪は、高々、数百乗である。
 \item \textbf{$x_1^{10^6} \le b$。}同じ理由。$x_1$ の冪の形の誤差（$m^2tx_1$、$2x_1^2$、$10mx_1$ など）を、「$b$ 以下」とまとめる。
-\item \textbf{$x_1$ そのものの役目}は、余裕とは別にある：素数の和を、知りたい類は長さ $x$ まで、ほかは長さ $x_1$ まで数え、長さ $x_1$ の項を、括弧 $R_{q_0}(x_1) - c\,R_1(x_1)$ が小さくなる点 $x_1$ を窓の中から選ぶことで、小さくする（解釈~\ref{int:MI-excess-classes}）。窓 $10^6\log x \le \log x_1 \le x^{\varepsilon/6}$ の上端 $x^{\varepsilon/6}$ は、窓の補題からではなく、精度の $\varepsilon$ の鎖（解釈~\ref{int:MI-parameters} の段落「精度の $\varepsilon$ は、どこから来るか」。一段ずつの説明は、もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「入力：データの存在と、窓の補題」の解釈「精度の $\varepsilon$ は、どこから来るか」。法 $q_2^2$ が $x$ の冪であること）から来ている。
-\item \textbf{$(\log b)^{100} \le x$。}主不等式の右辺の $\log b$ の冪を、$x^{\varepsilon}$ に吸収するため（もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」の解釈「四つの数 $a$、$b$、$f$、$m$ は、主不等式より後で、どう効くか」）。
+\item \textbf{$x_1$ そのものの役目}は、余裕とは別にある：素数の和を、知りたい類は長さ $x$ まで、ほかは長さ $x_1$ まで数え、長さ $x_1$ の項を、括弧 $R_{q_0}(x_1) - c\,R_1(x_1)$ が小さくなる点 $x_1$ を窓の中から選ぶことで、小さくする（解釈~\ref{int:MI-excess-classes}）。窓 $10^6\log x \le \log x_1 \le x^{\varepsilon/6}$ の上端 $x^{\varepsilon/6}$ は、窓の補題からではなく、精度の $\varepsilon$ の鎖（解釈~\ref{int:MI-parameters} の段落「精度の $\varepsilon$ は、どこから来るか」。一段ずつの説明は、\bref{S0W5}。法 $q_2^2$ が $x$ の冪であること）から来ている。
+\item \textbf{$(\log b)^{100} \le x$。}主不等式の右辺の $\log b$ の冪を、$x^{\varepsilon}$ に吸収するため（\bref{GABB}）。
 \end{itemize}
 
 \textbf{$22$（$f \approx m^{22}$）：$f$ は、$r^2$ より大きくなければならない。}$2^s = m^{22}$、$q_1 = 3\,l_0\,2^s\,q_0$ で、$f$ は $m^{22} \le f \le q_1$ の範囲にある（\lean{f_mem_Icc}）。$m \ge \sqrt{x}$ なので、$m^{22} \ge x^{11}$。これを要る所が、二つ見つかった。
@@ -3500,7 +3503,7 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 \midrule
 (1) $c_1$（\lean{New.jetSize_sub_logMean_le}） & $s_\infty(a)$ の $a\,c_1$ と、$s_{\mathrm{main}}$ の $a\,c_1$（$\Omega$ と $c_1$ が同じ定数で定義してあるので、定義を開くだけの等式。解釈~\ref{int:MI-excess2}）。$a\log a$ と $\pm a$ は、スターリングで消える & $\varepsilon$ の中（\lean{compositeLiftLogError} の第 4 項 \lean{stirlingLevelExcess}） \\[2pt]
 (2) 超過と $a\log p_N$（\lean{New.mul_jetSize_sub_logMean_sub_logLevel_le}） & $m\,a\bigl(\tfrac1f\sum_\tau\log w(\tau) + \log\tfrac{M\,\mathrm{rd}_E}{2\pi}\bigr)$ が、$p_N$ の窓の下端（\texttt{Data.log\_N\_mem}（構造体の欄））で、ちょうど消える。端数 $\le 32\,a\log b$ & 同じ $\varepsilon$ の中。$\#\Phi_a \le f$ を掛けて $32\,f\,a\log b$（\lean{New.card_mul_jetSize_sub_logMean_sub_logLevel_le}） \\[2pt]
-(3) 素数の和の主項（\lean{New.sum_classOne_weightedPrimeSum_sub_logMean_eq}） & $\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項 $a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)$（\lean{mainPrimeSum}）が、$\#\Phi_a\,s_{\mathrm{main}}$ に等しい（\lean{mainPrimeSum}）。等式 & 四つの層の外。最後の \lean{Data.primeRemainder_le}（もう一つの文書（主不等式からリーマン予想まで）の、前半の段階 1 の系）で、$\mathrm{rem}$ を $R_q$ に言い換える所だけ \\
+(3) 素数の和の主項（\lean{New.sum_classOne_weightedPrimeSum_sub_logMean_eq}） & $\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項 $a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)$（\lean{mainPrimeSum}）が、$\#\Phi_a\,s_{\mathrm{main}}$ に等しい（\lean{mainPrimeSum}）。等式 & 四つの層の外。最後の \lean{Data.primeRemainder_le}（\bref{WP87}）で、$\mathrm{rem}$ を $R_q$ に言い換える所だけ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -3577,7 +3580,7 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 \node[draw, line width=0.9pt, align=center] (S) at (79,-99) {\textbf{主不等式}\\ $m\cdot\mathrm{rem} \le 8L + 4I_0 \le f\,a\,(\log b)^5$};
 \draw[->] (L.south -| S) -- node[lab, right] {誤差をまとめ、$n \ge \mathrm{dim}/2$ で割る} (S);
 \end{tikzpicture}
-\caption{不等式の評価の全体図。真ん中の六つの枠が、六つの項（図~\ref{fig:MI-sixterms}）で、格子の定理（\ref{sec:MI-abstract}）の仮定 (H1)〜(H6) の形で書いた。左右の枠は、それを与える章の定理。それらを格子の定理に入れると、主不等式になる（\ref{sec:MI-assembly}）。太い枠と $\bigstar$ は、本当の釣り合いが入る所：$f\,m^2\,b$ の型の誤差は、定理 A(b) と、体積の逆数 $F$ の $\bigstar$。定理 A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差、定理 B（ポアンカレ写像）の $\bigstar$ は、$k$ と $\varrho$ の条件。矢印の横の記号は、渡る量。各枠の根拠の定理の一覧は、\ref{sec:MI-ground}。主不等式から先（素数の和の等式と、$R_{q_0}(x)$ の片側の上界）は、もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」。}\label{fig:MI-estimates}
+\caption{不等式の評価の全体図。真ん中の六つの枠が、六つの項（図~\ref{fig:MI-sixterms}）で、格子の定理（\ref{sec:MI-abstract}）の仮定 (H1)〜(H6) の形で書いた。左右の枠は、それを与える章の定理。それらを格子の定理に入れると、主不等式になる（\ref{sec:MI-assembly}）。太い枠と $\bigstar$ は、本当の釣り合いが入る所：$f\,m^2\,b$ の型の誤差は、定理 A(b) と、体積の逆数 $F$ の $\bigstar$。定理 A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差、定理 B（ポアンカレ写像）の $\bigstar$ は、$k$ と $\varrho$ の条件。矢印の横の記号は、渡る量。各枠の根拠の定理の一覧は、\ref{sec:MI-ground}。主不等式から先（素数の和の等式と、$R_{q_0}(x)$ の片側の上界）は、\bref{sec:main-to-rh}。}\label{fig:MI-estimates}
 \end{figure}
 %% END 4Y3D
 
@@ -3585,7 +3588,7 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 %%   uses=4Y3D basis=reading collated=snap-20261205-1
 \begin{interpretation}[図の読み方]\label{int:MI-estimates}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{主不等式の先}（意図だけ）。主不等式を、$\mathrm{rem}$ の等式（補題~\ref{lem:MI-remeq}）に入れて割ると、$R_{q_0}(x)$ の片側の上界になり、右辺の $1/m$ が $x^{-1/2}$ になる（$m \ge \sqrt{x}$）。$\log b$ の冪は、最後の定理に効かず、\textbf{効くのは、$m$ をどこまで大きく取れるか（$m^2 \lesssim x$）だけ}である。その先は、もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」。
+\item \textbf{主不等式の先}（意図だけ）。主不等式を、$\mathrm{rem}$ の等式（補題~\ref{lem:MI-remeq}）に入れて割ると、$R_{q_0}(x)$ の片側の上界になり、右辺の $1/m$ が $x^{-1/2}$ になる（$m \ge \sqrt{x}$）。$\log b$ の冪は、最後の定理に効かず、\textbf{効くのは、$m$ をどこまで大きく取れるか（$m^2 \lesssim x$）だけ}である。その先は、\bref{sec:rem-words}。
 \item \textbf{主不等式は、六つの項の組み立て。}定理 A(a)（\ref{part:A}）が $y$ の長さ（格子の定理の中で、アダマールで共体積 $c$ に直す）を、定理 A(b)（\ref{part:Ab}）が指数の和 $\delta$ を、定理 B（\ref{part:B}）が個数 $n$、$\#t$ を、体積の逆数（\ref{part:C}）と良いひねり（\ref{part:twists}）が $F$ の二つを、補う族（\ref{part:aux}）が $z$ の二つを与え、積公式の不等式（格子の定理）に入れる。$\mathrm{main}$ は両辺で消え、$m\cdot\mathrm{rem}$ が、誤差の和で抑えられる。
 \item \textbf{$\bigstar$ は、本当の釣り合いが入る所である。}$f\,m^2\,b$ の型の誤差は、定理 A(b) と、体積の逆数 $F$ の $\bigstar$（$p_N$ での損。比較作用素の分母と、射影の分母）。定理 A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差（超過の残り $32fa\log b$）、定理 B（ポアンカレ写像）の $\bigstar$ は、$k$ と $\varrho$ の条件（$p_N$ の窓、$512000\,n^9 \le k$。$n = m/2$ なので $1000\,m^9 \le k$）。$m^2 \lesssim x$ なら、$f\,m^2\,b$ は、$f\,a = f\,x\,b$ の定数倍に収まる（解釈~\ref{int:MI-m-balance}）。本当の大きさの概算は、下の表。
 \item \textbf{素数ごとの評価は、三か所}：定理 A(b) の $\mathrm{err}_p$・$\mathrm{gain}_p$（素数の種類：分解／小さい非分裂（$\pm1 \bmod m$、例外、$p = d$）／$p_N$）、良いひねりの $\rho_p$・$\pi_p$・$d_p$（$p > 2b$／$p \le 2b$／$p_0, p_1$／$N_{\mathrm{GL}}$ などを割る素数）、素数の和（大きさ $x$、$x_1$ と、$q_0$ を法とする類）。どれも、素数ごとの数を作って、和を一度だけ取る。
@@ -3814,7 +3817,7 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}（\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean:26}） & 現実の形：$n \mathrm{Rem} \le n\varepsilon + 2n(G - \hat{G}) + 2\delta + \mathrm{Err} + A + (\mathrm{dim} - n)(b_{\mathrm{aux}} + C)$。$\mathrm{dim}\,\mathrm{Main} = n\,\mathrm{Main} + n'\mathrm{Main}$ と分け、$n'\mathrm{Main} \ge 0$ を捨てる & \lean{MatrixAlgebra.exists_extend_basis_of_span_eq_top}、\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le} & \\[2pt]
 \lean{New.Data.mul_totalRemainder_le_of_short_target_family}（\src{New/MainInequality/Application/VolumeProductFormula.lean:45}） & 上の式（$\mathrm{Rem} = m\cdot\mathrm{rem}$）。良いひねり $\theta$ を一度取り、体積の側と補助の形式に渡す & \lean{New.Data.chainReciprocalLogBound_add_sum_le}（$A_\infty + \sum_p\mathrm{chain}_p \le \mathrm{dim}(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$）、\lean{New.Data.sum_auxiliaryScalarInverseLocalLogBound_le}、\lean{New.Data.mainAmount_nonneg} & \\[2pt]
 \lean{star_inequality}（\src{New/MainInequality/MainInequality.lean:111}） & $m\cdot\mathrm{rem} \le fa(\log b)^5$ & 1〜3 の定理、\lean{New.Data.sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}（$G - \hat{G} \le u + b$）、\lean{New.Data.compositeLiftLogError_le_errorUnit} & 注釈（大きさと割り切れ方による素数の和の評価）：Pritsker 2005、Granville–Stark 2000、Bombieri 1973、van Frankenhuijsen 2008 \\[2pt]
-\lean{Data.primeRemainder_le}（\src{New/OneSidedBound.lean:73}） & もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」の系「主不等式から、データごとの片側の上界」 &\lean{New.sum_classOne_weightedPrimeSum_sub_logMean_eq}（補題~\ref{lem:MI-remeq}） & \\
+\lean{Data.primeRemainder_le}（\src{New/OneSidedBound.lean:73}） & \bref{WP87} &\lean{New.sum_classOne_weightedPrimeSum_sub_logMean_eq}（補題~\ref{lem:MI-remeq}） & \\
 \end{groundtable}
 \endgroup
 %% END DERU
@@ -4580,7 +4583,7 @@ $\lambda_\tau(n) = (\ell_{\tau,i}(n))_{i}$ は、$\kappa_{X,\tau}$ を階数 $n$
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{第 $0$ 行に乗っている、高さ $k$ の列の分}（図の、第 $0$ 行の左の部分）。$w(\tau)$ 本ほど。余りの中で、一番大きい。$b + \lfloor a/x_1\rfloor$ 以下。
 \item \textbf{高さ $k$ の列の本数と、$w(\tau)$ のずれ。}本数は $w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$ で、$w(\tau)$ から、$\Delta$ の定数倍ずれる（持ち上げで、重さがずれる分）。
-\item \textbf{高い列。}一段ごとに $\Delta - (t + 1)$ 本。間隔 $\Delta$ は、下の列の、定値でない空間の上の保型形式を扱うために入れてある数で、上の列の図形の高い列は、その副産物である（上界の議論そのものには要らない。別の文書「主不等式の証明」の、間隔の節による）。
+\item \textbf{高い列。}一段ごとに $\Delta - (t + 1)$ 本。間隔 $\Delta$ は、下の列の、定値でない空間の上の保型形式を扱うために入れてある数で、上の列の図形の高い列は、その副産物である（上界の議論そのものには要らない。\ref{sec:MI-big} の、$\Delta$ の条件の項）。
 \end{itemize}
 後の二つを合わせて、どの行でも $(\Delta/2)^2$ 以下、と丸めてある。
 

@@ -37,6 +37,14 @@
       タグを付け終えた範囲だけを確かめる時に使う。
   block_tags.py new-id <tex>... [-n 個数]                まだ使っていない id を出す
   block_tags.py topics <tex>...                         事柄ごとに、ブロックを並べる（重複を見る）
+  block_tags.py brefs <tex>...                          ブロックの id で引く参照（\\bref{ID}）の表を作る
+      文書ごとに、隣に <文書>.brefs.tex を書く（作られるファイル。手で直さない）。文書の前文が、それを読む。
+      渡した文書の全部のブロックが、どの文書からも引ける。出る文字は：
+      ID には、見出しのラベル（sec:… など）も書ける（章・節の全体を指す時）。
+        同じ文書の中：「定理~\\ref{ラベル}」の形（番号は TeX が付ける）。ラベルの無いブロックは、節の \\ref か、節の題
+        別の文書：「『文書の題』の章『…』の定理『題』」の形（番号は書かない。題で指す）
+      サイト（tex_to_html.py）は、同じ表を使い、別の文書への参照を、そのブロックの在るページへのリンクにする。
+      check は、(11) \\bref の行き先が在るか、も見る。ブロックを足した・動かした・題を変えた後は、brefs を回し直す。
 """
 import argparse
 import collections
@@ -61,6 +69,9 @@ HEAD = re.compile(r"^%% BLOCK\b(.*)$")
 CONT = re.compile(r"^%%\s{2,}(\S.*)$")
 END = re.compile(r"^%% END\s+(\S+)\s*$")
 SECT = re.compile(r"^\\(section|subsection|subsubsection)\*?\{")
+ENV_NAME = {"definition": "定義", "theorem": "定理", "lemma": "補題", "proposition": "命題", "corollary": "系",
+            "interpretation": "解釈", "remark": "注意", "example": "例", "question": "問い", "observation": "観察"}
+BREF = re.compile(r"\\bref\{([^}]*)\}")
 
 
 def fields(text):
@@ -88,6 +99,7 @@ def parse(path):
     """ブロックの一覧と、問題の一覧を返す。"""
     lines = open(path, encoding="utf-8").read().split("\n")
     blocks, problems, sec, cur = [], [], ["", "", ""], None
+    seclab, last_label = ["", "", ""], ""
     i = 0
     while i < len(lines):
         ln = lines[i]
@@ -95,8 +107,12 @@ def parse(path):
         if m:
             lvl = ["section", "subsection", "subsubsection"].index(m.group(1))
             sec[lvl] = braced(ln, ln.index("{"))
+            # 見出しのラベル：同じ行か、次の行に在るもの
+            lm = re.search(r"\\label\{([^}]*)\}", ln) or (re.match(r"\s*\\label\{([^}]*)\}", lines[i + 1]) if i + 1 < len(lines) else None)
+            seclab[lvl] = lm.group(1) if lm else ""
             for k in range(lvl + 1, 3):
                 sec[k] = ""
+                seclab[k] = ""
         m = HEAD.match(ln)
         if m:
             text, j = m.group(1), i + 1
@@ -110,7 +126,10 @@ def parse(path):
                    "topic": f.get("topic", ""), "lean": f.get("lean", ""), "uses": f.get("uses", ""),
                    "basis": f.get("basis", ""), "collated": f.get("collated", ""),
                    "file": os.path.basename(path), "line": i + 1, "end": 0, "section": " / ".join(x for x in sec if x),
-                   "label": "", "title": "", "body": []}
+                   "label": "", "title": "", "body": [],
+                   "sec_top": sec[0], "sec_in": next((x for x in reversed(sec) if x), ""),
+                   "seclabel": next((x for x, t in zip(reversed(seclab), reversed(sec)) if t), ""),
+                   "anchor": last_label, "env": ""}
             for k in f:
                 if k not in cur:
                     problems.append(f"{path}:{i + 1}: 知らない欄 {k}")
@@ -127,6 +146,10 @@ def parse(path):
                 body = "\n".join(cur.pop("body"))
                 lab = re.search(r"\\label\{([^}]*)\}", body)
                 cur["label"] = lab.group(1) if lab else ""
+                if lab:
+                    cur["anchor"] = lab.group(1)
+                ev = re.search(r"\\begin\{(" + "|".join(ENV_NAME) + r")\}", body)
+                cur["env"] = ev.group(1) if ev else ""
                 t = next((x for x in re.finditer(r"\\begin\{([\w*]+)\}\[", body) if x.group(1) not in UNTITLED_ENVS), None)
                 if t:
                     cur["title"] = braced("{" + body[t.end():].split("\n")[0].replace("]", "}", 1), 0)[:60]
@@ -138,6 +161,9 @@ def parse(path):
             continue
         if cur is not None:
             cur["body"].append(ln)
+        if not ln.startswith("%"):
+            for lm in re.finditer(r"\\label\{([^}]*)\}", ln):
+                last_label = lm.group(1)
         i += 1
     if cur is not None:
         problems.append(f"{path}:{cur['line']}: ブロック {cur['id']} が閉じていない")
@@ -198,9 +224,92 @@ def new_ids(used, n, seed):
     return out
 
 
+def doc_title(path):
+    """文書の題（\\title の、最初の改行より前）。"""
+    src = open(path, encoding="utf-8").read()
+    m = re.search(r"\\title\{", src)
+    if not m:
+        return os.path.splitext(os.path.basename(path))[0]
+    return re.split(r"\\\\", braced(src, m.end() - 1))[0].strip()
+
+
+def sections(path):
+    """ラベルの付いた見出しの一覧（ブロックと同じ形の辞書。kind は section。id はラベル）。"""
+    lines = open(path, encoding="utf-8").read().split("\n")
+    sec, out = ["", "", ""], []
+    for i, ln in enumerate(lines):
+        m = SECT.match(ln)
+        if not m:
+            continue
+        lvl = ["section", "subsection", "subsubsection"].index(m.group(1))
+        sec[lvl] = braced(ln, ln.index("{"))
+        for k in range(lvl + 1, 3):
+            sec[k] = ""
+        labs = re.findall(r"\\label\{([^}]*)\}", ln + (lines[i + 1] if i + 1 < len(lines) and lines[i + 1].lstrip().startswith("\\label") else ""))
+        for lab in labs:
+            out.append({"id": lab, "kind": "section", "label": lab, "anchor": lab, "seclabel": lab, "title": "", "env": "",
+                        "sec_top": sec[0], "sec_in": sec[lvl], "file": os.path.basename(path), "line": i + 1})
+    return out
+
+
+def bref_text(b, same, title):
+    """\\bref{ID} の出す文字（TeX）。same：引く側と同じ文書か。title：ブロックの在る文書の題。"""
+    name = ENV_NAME.get(b["env"], "") if b["kind"] in ("def", "thm", "interp", "remark") else \
+        {"figure": "図", "table": "表"}.get(b["kind"], "")
+    if same and b["kind"] == "section":
+        return "\\ref{" + b["label"] + "}"
+    if same:
+        lab = b["label"]
+        if lab and b["kind"] != "proof":
+            if lab.startswith("eq:"):
+                return "式~\\eqref{" + lab + "}"
+            if lab.startswith("sec:") or lab.startswith("part:") or lab.startswith("app:"):
+                return "\\ref{" + lab + "}"
+            if lab.startswith("fig:"):
+                name = "図"
+            elif lab.startswith("tab:"):
+                name = "表"
+            return (name + "~" if name else "") + "\\ref{" + lab + "}"
+        if b["seclabel"]:
+            return "\\ref{" + b["seclabel"] + "}"
+        return "節「" + b["sec_in"] + "」" if b["sec_in"] else "（" + b["id"] + "）"
+    t = "「" + title + "」"
+    if b["sec_top"]:
+        t += "の" + ("" if b["sec_top"].startswith("付録") else "章") + "「" + b["sec_top"] + "」"
+    if b["title"] and name:
+        t += "の" + name + "「" + b["title"] + "」"
+    elif b["sec_in"] and b["sec_in"] != b["sec_top"]:
+        t += "の節「" + b["sec_in"] + "」"
+    return t
+
+
+def bref_table(paths):
+    """{id: (ブロック, 文書のファイル名, 文書の題)}。"""
+    tab = {}
+    for p in paths:
+        title = doc_title(p)
+        for b in sections(p) + parse(p)[0]:
+            tab[b["id"]] = (b, os.path.basename(p), title)
+    return tab
+
+
+def write_brefs(paths):
+    tab = bref_table(paths)
+    for p in paths:
+        me = os.path.basename(p)
+        out = os.path.splitext(p)[0] + ".brefs.tex"
+        with open(out, "w", encoding="utf-8") as f:
+            f.write("% 作られるファイル（block_tags.py brefs）。手で直さない。\\bref{ID} の出す文字の表\n\\makeatletter\n")
+            for i in sorted(tab):
+                b, doc, title = tab[i]
+                f.write("\\@namedef{bref@" + i + "}{" + bref_text(b, doc == me, title) + "}\n")
+            f.write("\\makeatother\n")
+        print(f"参照の表：{out}（ブロックと見出し {len(tab)}）")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["index", "check", "new-id", "topics"])
+    ap.add_argument("cmd", choices=["index", "check", "new-id", "topics", "brefs"])
     ap.add_argument("tex", nargs="+")
     ap.add_argument("--out")
     ap.add_argument("--version")
@@ -216,6 +325,10 @@ def main():
         allb += b
         probs += pr
         per[p] = (b, lines)
+
+    if a.cmd == "brefs":
+        write_brefs(a.tex)
+        return
 
     if a.cmd == "new-id":
         used = {b["id"] for b in allb}
@@ -266,6 +379,14 @@ def main():
         for u in filter(None, b["uses"].split(",")):
             if u not in ids:
                 probs.append(f"{w}: uses={u} の行き先が無い")
+    seclabs = {x["id"] for p in a.tex for x in sections(p)}
+    for p, (b, lines) in per.items():
+        for n, ln in enumerate(lines, 1):
+            if ln.startswith("%"):
+                continue
+            for m in BREF.finditer(ln):
+                if m.group(1) not in ids and m.group(1) not in seclabs:
+                    probs.append(f"{os.path.basename(p)}:{n}: \\bref{{{m.group(1)}}} の行き先が無い（渡した文書の中に、その id のブロックが無い）")
     vocab = None
     if os.path.exists(a.topics):
         vocab = {r[0] for r in csv.reader(open(a.topics, encoding="utf-8"), delimiter="\t") if r and not r[0].startswith("#")}

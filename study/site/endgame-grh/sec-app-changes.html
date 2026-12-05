@@ -3,7 +3,7 @@
 <title>G もとのコードからの変更点 — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="sec-app-window.html" class=""><span class="no">A</span>窓の補題</a></li><li><a href="sec-app-exists.html" class=""><span class="no">B</span>データの存在</a></li><li><a href="sec-app-laplace.html" class=""><span class="no">C</span>剰余のラプラス変換と、留数</a></li><li><a href="sec-app-landau.html" class=""><span class="no">D</span>ランダウの補題</a></li><li><a href="sec-choose-d-proof.html" class=""><span class="no">E</span>素数 <span class="math inline">\(d\)</span> の選び方の証明</a></li><li><a href="sec-app-views.html" class=""><span class="no">F</span>片側の判定法の見方</a></li><li><a href="sec-app-changes.html" class="cur"><span class="no">G</span>もとのコードからの変更点</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="sec-app-window.html" class=""><span class="no">A</span>窓の補題</a></li><li><a href="sec-app-exists.html" class=""><span class="no">B</span>データの存在</a></li><li><a href="sec-app-laplace.html" class=""><span class="no">C</span>剰余のラプラス変換と、留数</a></li><li><a href="sec-app-landau.html" class=""><span class="no">D</span>ランダウの補題</a></li><li><a href="sec-choose-d-proof.html" class=""><span class="no">E</span>素数 <span class="math inline">\(d\)</span> の選び方の証明</a></li><li><a href="sec-app-views.html" class=""><span class="no">F</span>片側の判定法の見方</a></li><li><a href="sec-app-changes.html" class="cur"><span class="no">G</span>もとのコードからの変更点</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1 id="sec:app-changes"><span class="secno" data-lv="0">G</span> もとのコードからの変更点</h1>
 <p><span class="anchor"></span></p>
@@ -31,19 +31,19 @@
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">遠い点 <span class="math inline">\(x_1\)</span> での剰余</td>
 <td style="text-align: left;"><span class="math inline">\(x_1\)</span> を遠くに決め、素数定理（この重みと算術級数の版。タウバー型の証明）で、<span class="math inline">\(|R_{d,q}(x_1)|\le x^{-2}\)</span></td>
-<td style="text-align: left;">窓の補題（補題 <a class="ref" href="s-3-2.html#lem:window">3.11</a>）で、括弧 <span class="math inline">\(R_{d,q_0}(x_1)-c\,R_{d,1}(x_1)\)</span> が小さくなる <span class="math inline">\(x_1\)</span> を、窓の中から選ぶ。素数定理と、その補題（<span class="math inline">\(25\)</span> 宣言）は、消した</td>
+<td style="text-align: left;">窓の補題（補題 <a class="ref" href="sec-inputs-data-window.html#lem:window">3.11</a>）で、括弧 <span class="math inline">\(R_{d,q_0}(x_1)-c\,R_{d,1}(x_1)\)</span> が小さくなる <span class="math inline">\(x_1\)</span> を、窓の中から選ぶ。素数定理と、その補題（<span class="math inline">\(25\)</span> 宣言）は、消した</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">データの存在</td>
 <td style="text-align: left;"><span class="math inline">\(x_1=\lfloor\exp(x^{\varepsilon/6})\rfloor\)</span> と決めて作る</td>
-<td style="text-align: left;">比 <span class="math inline">\(c=\#\Phi_a/\#\Phi_b\)</span> を先に決め、<span class="math inline">\(x_1\)</span> は、窓 <span class="math inline">\(10^6\log x\le\log x_1\le x^{\varepsilon/6}\)</span> の中で自由（命題 <a class="ref" href="s-3-2.html#prop:exists">3.8</a>）</td>
+<td style="text-align: left;">比 <span class="math inline">\(c=\#\Phi_a/\#\Phi_b\)</span> を先に決め、<span class="math inline">\(x_1\)</span> は、窓 <span class="math inline">\(10^6\log x\le\log x_1\le x^{\varepsilon/6}\)</span> の中で自由（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.8</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">データごとの上界</td>
 <td style="text-align: left;">遠い点の項を絶対値に、比を <span class="math inline">\(\log b\)</span> に、丸める</td>
-<td style="text-align: left;">括弧と比 <span class="math inline">\(c\)</span> を、丸めずに残す（系 <a class="ref" href="s-3-1.html#cor:Rx">3.5</a>）</td>
+<td style="text-align: left;">括弧と比 <span class="math inline">\(c\)</span> を、丸めずに残す（系 <a class="ref" href="sec-rem-words.html#cor:Rx">3.5</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4</td>
