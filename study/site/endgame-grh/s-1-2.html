@@ -46,7 +46,7 @@
 <p>三つ目が上の二つと違うのは、次の三点である。</p>
 <ol class="ol-plain">
 <li><p><strong>誤差そのものではなく、その平均を見る。</strong>剰余 <span class="math inline">\(R_{d,q}(x)\)</span> は、数え上げの誤差 <span class="math inline">\(A_{d,q}(t) - t/\varphi(q)\)</span> を、<span class="math inline">\(x\)</span> より先で重み <span class="math inline">\(1/t^2\)</span> で積分したものである。そのため指数が <span class="math inline">\(1\)</span> 下がる。</p></li>
-<li><p><strong>片側の評価だけを使う。</strong>上の二つは絶対値の評価 <span class="math inline">\(O(\cdot)\)</span> だが、主不等式から出るのは、上からの評価 <span class="math inline">\(R_{d,q}(x) \le x^{-1/2+\varepsilon}\)</span> だけである。片側だけで零点の無い領域が出るのは、重みが非負だから。</p></li>
+<li><p><strong>片側の評価だけを使う。</strong>上の二つは絶対値の評価 <span class="math inline">\(O(\cdot)\)</span> だが、主不等式から出るのは、上からの評価 <span class="math inline">\(R_{d,q}(x) \le x^{-1/2+\varepsilon}\)</span> だけである。片側だけで零点の無い領域が出るのは、ランダウの補題による（片側の評価そのものが、正値性を与える）。ただし、片側の評価からは見えない零点（ひねった <span class="math inline">\(L\)</span> 関数の、実軸の上の零点）があり、それは素数 <span class="math inline">\(d\)</span> の選び方で避ける（注意 <a class="ref" href="s-5-1.html#rem:residue-sign">5.7</a>）。</p></li>
 <li><p><strong>使う向きは一方だけ。</strong>上の二つは同値だが、Alpöge の証明で使うのは「誤差の評価 <span class="math inline">\(\Rightarrow\)</span> 零点が無い」の向きだけである。</p></li>
 </ol>
 <p>以下、上の二つと同じ順に述べる：重みと数え上げ（定義 <a class="ref" href="s-1-1.html#def:vonmangoldt">1.1</a>、<a class="ref" href="s-1-1.html#def:chebyshev">1.2</a> にあたる）、主項と零点（素数定理と GRH にあたる）、そのあとに違いの三点。</p>
