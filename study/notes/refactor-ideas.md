@@ -1616,3 +1616,7 @@ Lean の側の候補：
 - γ_p = v_p Σ_{e ∈ I_p} p^{−e} の補題。(H7) の補題が数論のファイルに在ることを、注釈で名指し。
 - 長い行が下界の側に出ない理由をつなぐ補題（Y_m の重さに第一行が残らないことと、主な組の重さの窓）。いまは、窓は定義で与えてあり、つなぐ補題は無い（二度探した）。
 - 非公開の `New.two_mul_sum_gainAtPrime_mul_log` は、文書の要の等式。公開か、名前のある補題に。
+
+## 2026-12-05 追記：配置の整理の時の材料（レーン F の案 F-4-5。いまは動かさない）
+
+`NumberTheory/ClassField/Analytic/PrimeNumberTheorem/` の二つのファイルは、素数定理もタウバー型の定理も持たなくなった。名前の案：`Tauberian.lean` → `LaplaceWindows.lean`、`Primes.lean` → `PrimesInLogWindow.lean`。フォルダの名前（`PrimeNumberTheorem`）も、合わなくなっている。読み込んでいるファイル：`New/OneSidedBound.lean`、`New/NumberTheory/DataExistence/BehrendPlaces.lean`、`PrimeWindowNorms.lean`、`Representations/FiniteGL/BadTypeCoefficients.lean`。
