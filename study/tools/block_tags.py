@@ -19,7 +19,8 @@
   lean     触れている Lean の宣言（最後の成分の名前でよい。コンマで複数）
   uses     依存するブロックの id（コンマで複数）
   basis    lean-statement（主張を読んだ）/ lean-proof（証明を読んだ）/ lean-run（Lean を動かした）/
-           hand-calc（手の計算）/ reading（読み・見立て）/ guess（推測）
+           hand-calc（手の計算）/ reading（読み・見立て）/ guess（推測）/
+           report（調査・作業の担当の報告による。書き手は Lean を読んでいない）
   collated 最後に Lean と照らした印
 
 使い方：
@@ -47,9 +48,14 @@ import sys
 
 KINDS = {"def", "thm", "proof", "interp", "remark", "prose", "table", "figure", "box", "link"}
 ROLES = {"main", "summary", "pointer", ""}
-BASES = {"lean-statement", "lean-proof", "lean-run", "hand-calc", "reading", "guess", ""}
+BASES = {"lean-statement", "lean-proof", "lean-run", "hand-calc", "reading", "guess", "report", ""}
 ENV_KIND = {"definition": "def", "theorem": "thm", "lemma": "thm", "proposition": "thm", "corollary": "thm",
             "interpretation": "interp", "remark": "remark", "proof": "proof"}
+# 題（[…]）を取らない環境（[…] が、題でなく、組版の選択肢であるもの）
+UNTITLED_ENVS = {"enumerate", "itemize", "description", "tabular", "tabularx", "center", "figure", "table",
+                 "align", "align*", "equation", "tikzpicture", "minipage", "Verbatim", "BVerbatim", "tcolorbox"}
+# 検査 (8) で数える環境（行の頭の \begin{…}）。証明も、ブロックに入っていなければならない
+ENV_BEGIN = re.compile(r"\\begin\{(" + "|".join(ENV_KIND) + r")\}")
 ALPHABET = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ"   # I と O は使わない
 HEAD = re.compile(r"^%% BLOCK\b(.*)$")
 CONT = re.compile(r"^%%\s{2,}(\S.*)$")
@@ -121,7 +127,7 @@ def parse(path):
                 body = "\n".join(cur.pop("body"))
                 lab = re.search(r"\\label\{([^}]*)\}", body)
                 cur["label"] = lab.group(1) if lab else ""
-                t = re.search(r"\\begin\{(\w+)\}\[", body)
+                t = next((x for x in re.finditer(r"\\begin\{([\w*]+)\}\[", body) if x.group(1) not in UNTITLED_ENVS), None)
                 if t:
                     cur["title"] = braced("{" + body[t.end():].split("\n")[0].replace("]", "}", 1), 0)[:60]
                 cur["leanrefs"] = sorted(set(re.findall(r"\\lean(?:br|h)?\{([^}]*)\}", body)))
@@ -139,11 +145,11 @@ def parse(path):
 
 
 def untagged_envs(lines, blocks):
-    """タグの付いていない環境（定義・定理・解釈・注意）の行。"""
+    """タグの付いていない環境（定義・定理・解釈・注意・証明）の行。"""
     spans = [(b["line"], b["end"]) for b in blocks]
     out = []
     for n, ln in enumerate(lines, 1):
-        m = re.match(r"\\begin\{(definition|theorem|lemma|proposition|corollary|interpretation|remark)\}", ln)
+        m = ENV_BEGIN.match(ln)
         if m and not any(a <= n <= e for a, e in spans):
             out.append((n, ln[:70]))
     return out
@@ -291,7 +297,7 @@ def main():
         print("\n".join(hit[:200]))
     for p, (b, lines) in per.items():
         un = untagged_envs(lines, b)
-        total = sum(1 for ln in lines if re.match(r"\\begin\{(definition|theorem|lemma|proposition|corollary|interpretation|remark)\}", ln))
+        total = sum(1 for ln in lines if ENV_BEGIN.match(ln))
         print(f"== {os.path.basename(p)}：ブロック {len(b)}、環境 {total} のうちタグの無いもの {len(un)}")
         out = outside_lines(lines, b)
         if a.lines:
