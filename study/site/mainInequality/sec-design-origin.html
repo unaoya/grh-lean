@@ -3,7 +3,7 @@
 <title>C.1 発想の経緯：著者の言葉から — 主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、話の軸</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-framework.html" class=""><span class="no">3</span>抽象的な形と、当てはめ</a></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">5</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">6</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">8</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">9</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">10</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">11</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a><ol><li><a href="sec-design-origin.html" class="cur"><span class="no">C.1</span>発想の経緯：著者の言葉から</a></li></ol></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">4</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">5</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">7</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">8</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">9</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">10</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a><ol><li><a href="sec-design-origin.html" class="cur"><span class="no">C.1</span>発想の経緯：著者の言葉から</a></li></ol></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-origin.html">C 発想の経緯</a></div>
 <h2 id="sec:design-origin"><span class="secno" data-lv="1">C.1</span> 発想の経緯：著者の言葉から</h2>
 <p><span class="anchor"></span></p>
@@ -33,7 +33,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\sqrt{x}\)</span> 本は、強制される</td>
-<td style="text-align: left;">二種類の誤差の釣り合い <span class="math inline">\(\mathrm{rem}/(f\,a) \lesssim 1/m + m/x\)</span>。最小が <span class="math inline">\(m = \sqrt{x}\)</span>（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">5.3.6</a>）</td>
+<td style="text-align: left;">二種類の誤差の釣り合い <span class="math inline">\(\mathrm{rem}/(f\,a) \lesssim 1/m + m/x\)</span>。最小が <span class="math inline">\(m = \sqrt{x}\)</span>（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">4.3.6</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ステパノフ型の行列式</td>
@@ -45,11 +45,11 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">テータ持ち上げが、<span class="math inline">\(2\)</span> を持ち上げた</td>
-<td style="text-align: left;">主不等式の左辺の <span class="math inline">\(m\)</span>：長い行のずれが、<span class="math inline">\(m\)</span> 回数えられる（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-gainside">5.3.7</a>）。「<span class="math inline">\(2\)</span> が <span class="math inline">\(m\)</span> になった」は、書き手の推測</td>
+<td style="text-align: left;">主不等式の左辺の <span class="math inline">\(m\)</span>：長い行のずれが、<span class="math inline">\(m\)</span> 回数えられる（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-gainside">4.3.7</a>）。「<span class="math inline">\(2\)</span> が <span class="math inline">\(m\)</span> になった」は、書き手の推測</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">周期の行列式</td>
-<td style="text-align: left;">シーソーで運ぶベッセル周期（<a class="ref" href="sec-seesaw.html#sec:seesaw">6.2</a>）と、その値を並べたグラム行列式</td>
+<td style="text-align: left;">シーソーで運ぶベッセル周期（<a class="ref" href="sec-seesaw.html#sec:seesaw">5.2</a>）と、その値を並べたグラム行列式</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">テータは <span class="math inline">\(\Delta\)</span>、ポアンカレ級数は <span class="math inline">\(\mathrm{Frob}\)</span>、シーソーは <span class="math inline">\(C \times C\)</span></td>
@@ -57,7 +57,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">符号が定まること、整性</td>
-<td style="text-align: left;">測れるのは、定値の群の上だけ（<a class="ref" href="sec-lifts-overview.html#sec:lifts-overview">4.1</a> の原則）。整な格子</td>
+<td style="text-align: left;">測れるのは、定値の群の上だけ（<a class="ref" href="sec-lifts-overview.html#sec:lifts-overview">3.1</a> の原則）。整な格子</td>
 </tr>
 </tbody>
 </table></div>

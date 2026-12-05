@@ -3,14 +3,14 @@
 <title>主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、話の軸</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-framework.html" class=""><span class="no">3</span>抽象的な形と、当てはめ</a></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">5</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">6</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">8</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">9</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">10</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">11</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">4</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">5</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">7</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">8</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">9</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">10</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1>主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</h1><p class="crumb">Claude 、 Naoya Umezaki（ZEN University, ZMC）　2026年12月2日から　<a href="../notes/mainInequality.pdf">PDF 版</a></p><div class="center">
 <p class="note">この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。</p>
 </div>
 <h2 id=""><span class="secno" data-lv="0"></span> この文書について</h2>
-<p>Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、<strong>主不等式</strong>の証明を書く文書である。主不等式からリーマン予想までは、別の文書（主不等式からリーマン予想まで）にある。この文書に置くのは、主不等式の主張を読むのに要る所まで（<span class="math inline">\(\mathrm{rem}\)</span> を素数の和の剰余で書く等式。<a class="ref" href="sec-MI-to-primes.html#sec:MI-to-primes">1.8</a>）で、そこから <span class="math inline">\(R_{q_0}(x)\)</span> の片側の上界を出す所から先は、その文書の 3 章の節「主不等式を、剰余の言葉に」から始まる。</p>
-<p><strong>話の軸。</strong>主不等式の証明は、一つの数 <span class="math inline">\(W \ne 0\)</span> についての積公式（各素点での大きさの対数の和が <span class="math inline">\(0\)</span>）を使う。<strong>積公式の各項を、互いに、うまく打ち消し合うように、上から評価する</strong>ことで、意味のある不等式を出す。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である。この文書の、ほかの部分は、すべて、この一文の、どこかを受け持つ：どの数 <span class="math inline">\(W\)</span> か（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.4</a>。抽象的な形は <a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>）、なぜ、打ち消し合うか（第 II 部：<a class="ref" href="part-tools.html#part:tools">4</a>、<a class="ref" href="part-design.html#part:design">5</a>）、各項を、何で評価するか（第 III 部：<a class="ref" href="part-A.html#part:A">6</a>〜<a class="ref" href="part-aux.html#part:aux">11</a>）、何が残るか（<a class="ref" href="sec-MI-cancel-remain.html#sec:MI-cancel-remain">1.5</a>）。</p>
+<p>Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、<strong>主不等式</strong>の証明を書く文書である。主不等式からリーマン予想までは、別の文書（主不等式からリーマン予想まで）にある。この文書に置くのは、主不等式の主張を読むのに要る所まで（<span class="math inline">\(\mathrm{rem}\)</span> を素数の和の剰余で書く等式。<a class="ref" href="sec-MI-to-primes.html#sec:MI-to-primes">1.7</a>）で、そこから <span class="math inline">\(R_{q_0}(x)\)</span> の片側の上界を出す所から先は、その文書の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」から始まる。</p>
+<p><strong>話の軸。</strong>主不等式の証明は、一つの数 <span class="math inline">\(W \ne 0\)</span> についての積公式（各素点での大きさの対数の和が <span class="math inline">\(0\)</span>）を使う。<strong>積公式の各項を、互いに、うまく打ち消し合うように、上から評価する</strong>ことで、意味のある不等式を出す。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である。この文書の、ほかの部分は、すべて、この一文の、どこかを受け持つ：どの数 <span class="math inline">\(W\)</span> か（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.4</a>。抽象的な形は <a class="ref" href="sec-MI-tool.html#sec:MI-abstract">1.3.2</a>）、なぜ、打ち消し合うか（第 II 部：<a class="ref" href="part-tools.html#part:tools">3</a>、<a class="ref" href="part-design.html#part:design">4</a>）、各項を、何で評価するか（第 III 部：<a class="ref" href="part-A.html#part:A">5</a>〜<a class="ref" href="part-aux.html#part:aux">10</a>）、何が残るか（<a class="ref" href="sec-MI-cancel-remain.html#sec:MI-cancel-remain">1.5</a>）。</p>
 <p><strong>この文書の原則。</strong></p>
 <ul>
 <li><p><strong>定理と定義の環境の中身は、Lean のコードを翻訳したものである。</strong>Lean の宣言（定理の主張、定義の本体）を LLM（Claude）が読み、それに対応する形で、自然言語と数式に直した。人が、数学として自然な形に述べ直したものではない。見出しの次の行に、もとの Lean の宣言の名前と、ファイルの場所を小さい字で書く。翻訳が正しいことを、人が一つずつ確かめたわけではない。確かなのは、Lean のコードの方である。</p></li>
@@ -20,31 +20,524 @@
 <p>文書は、三つの部と、付録でできている。番号は、「章.節.小節」の三段である。調べた経過と、訂正の記録は、付録 A（<a class="ref" href="sec-history.html#sec:history">A.1</a>）にまとめた。</p>
 <p><strong>第 I 部　筋</strong></p>
 <ol class="ol-plain">
-<li><p><strong>主張と、話の軸</strong>（<a class="ref" href="part-assembly.html#part:assembly">1</a>）：主不等式、積公式の使い方、六つの項、何が消えて、何が残るか。</p></li>
-<li><p><strong>舞台</strong>（<a class="ref" href="part-stage.html#part:stage">2</a>）：データ、特別な素数、空間、保型形式、写像、量。</p></li>
-<li><p><strong>抽象的な形と、当てはめ</strong>（<a class="ref" href="part-framework.html#part:framework">3</a>）：ひねり付きの格子の定理と、その Lean の部品、仮定 (H1)〜(H7) の実現、組み立ての六つの段、数を入れた確認。</p></li>
+<li><p><strong>主張と、不等式が出る仕組み</strong>（<a class="ref" href="part-assembly.html#part:assembly">1</a>）：主不等式、積公式の使い方と、抽象的な形（ひねり付きの格子の定理と、その Lean の部品）、六つの項、何が消えて、何が残るか。</p></li>
+<li><p><strong>舞台</strong>（<a class="ref" href="part-stage.html#part:stage">2</a>）：データ、特別な素数、空間、保型形式、写像、量。当てはめ（抽象的な形との対応、仮定 (H1)〜(H7) の実現、入力）。</p></li>
 </ol>
 <p><strong>第 II 部　なぜ、打ち消し合うか</strong></p>
 <ol class="ol-plain">
-<li><p><strong>テータ持ち上げたち</strong>（<a class="ref" href="part-tools.html#part:tools">4</a>）：出てくる持ち上げ、そのデータ、定値の群、持ち上げから jet へ、<span class="math inline">\(s_{\mathrm{fin}}\)</span> が生まれる場所、jet の評価。</p></li>
-<li><p><strong>辻褄を合わせるパラメータ</strong>（<a class="ref" href="part-design.html#part:design">5</a>）：パラメータの三つの役目、何と何を合わせるか、量の勘定（超過、<span class="math inline">\(p_N\)</span>、利得）、<span class="math inline">\(m\)</span> の役目（<span class="math inline">\(m \approx \sqrt{x}\)</span> の釣り合い、得と損、符号）、三つの特別な素数の役目、大きさの条件、評価の全体図、素数の種類。</p></li>
+<li><p><strong>テータ持ち上げたち</strong>（<a class="ref" href="part-tools.html#part:tools">3</a>）：出てくる持ち上げ、そのデータ、定値の群、持ち上げから jet へ、<span class="math inline">\(s_{\mathrm{fin}}\)</span> が生まれる場所、jet の評価。</p></li>
+<li><p><strong>辻褄を合わせるパラメータ</strong>（<a class="ref" href="part-design.html#part:design">4</a>）：パラメータの三つの役目、何と何を合わせるか、量の勘定（超過、<span class="math inline">\(p_N\)</span>、利得）、<span class="math inline">\(m\)</span> の役目（<span class="math inline">\(m \approx \sqrt{x}\)</span> の釣り合い、得と損、符号）、三つの特別な素数の役目、大きさの条件、素数の種類。組み立て（六つの段、数を入れた確認、評価の全体図）。</p></li>
 </ol>
-<p><strong>第 III 部　六つの項を、評価する</strong></p>
+<p><strong>第 III 部　六つの項を、評価する</strong>（頭に、番号の無い前置き「六つの項と、根拠の定理」（<span class="ref">ここ</span>）を置く）</p>
 <ol class="ol-plain">
-<li><p><strong>短いベクトルの長さ（無限素点）</strong>（<a class="ref" href="part-A.html#part:A">6</a>）：上の列、シーソー恒等式、定理 A(a)。</p></li>
-<li><p><strong>短いベクトルの指数（有限素点）</strong>（<a class="ref" href="part-Ab.html#part:Ab">7</a>）：定理 A(b)、単因子の定理。</p></li>
-<li><p><strong>短いベクトルが張ること</strong>（<a class="ref" href="part-B.html#part:B">8</a>）：定理 B、ポアンカレ写像、平行移動した像。</p></li>
-<li><p><strong>体積の逆数 <span class="math inline">\(F\)</span></strong>（<a class="ref" href="part-C.html#part:C">9</a>）：<span class="math inline">\(F\)</span> とは何か、体積の等式、段 (1)〜(6)。本文は、以前の定理 C の形（印 <code>snap-20261204-1</code> で消えた）で書いてある所が、残っている。</p></li>
-<li><p><strong>良いひねり</strong>（<a class="ref" href="part-twists.html#part:twists">10</a>）。</p></li>
-<li><p><strong>補うベクトル</strong>（<a class="ref" href="part-aux.html#part:aux">11</a>）：補助の形式。</p></li>
+<li><p><strong>短いベクトルの長さ（無限素点）</strong>（<a class="ref" href="part-A.html#part:A">5</a>）：上の列、シーソー恒等式、定理 A(a)。</p></li>
+<li><p><strong>短いベクトルの指数（有限素点）</strong>（<a class="ref" href="part-Ab.html#part:Ab">6</a>）：定理 A(b)、単因子の定理。</p></li>
+<li><p><strong>短いベクトルが張ること</strong>（<a class="ref" href="part-B.html#part:B">7</a>）：定理 B、ポアンカレ写像、平行移動した像。</p></li>
+<li><p><strong>体積の逆数 <span class="math inline">\(F\)</span></strong>（<a class="ref" href="part-C.html#part:C">8</a>）：<span class="math inline">\(F\)</span> とは何か、体積の等式、段 (1)〜(6)。本文は、以前の定理 C の形（印 <code>snap-20261204-1</code> で消えた）で書いてある所が、残っている。</p></li>
+<li><p><strong>良いひねり</strong>（<a class="ref" href="part-twists.html#part:twists">9</a>）。</p></li>
+<li><p><strong>補うベクトル</strong>（<a class="ref" href="part-aux.html#part:aux">10</a>）：補助の形式。</p></li>
 </ol>
 <p><strong>付録</strong>：記録（<a class="ref" href="part-notes.html#part:notes">A</a>。調べた経過と、定義の形についての議論）、記号の表（<a class="ref" href="sec-symbols.html#sec:symbols">B</a>）、発想の経緯（<a class="ref" href="part-origin.html#part:origin">C</a>。著者の言葉から）。</p>
 <ul>
 <li><p><strong>注意。</strong>grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。</p></li>
-<li><p><strong>版。</strong>Lean の宣言の名前と場所は、リファクタリング中の版（印 <code>snap-20261205-1</code>）のもの。この印も、設定のデータ <span class="math inline">\(D\)</span> を途中の定理から外す書き換えの、途中である。第 I 部・第 II 部（1〜5 章）の定理・定義の環境の主張は、いまの版の Lean の形に合わせた。<strong>第 III 部（6〜11 章）の定理・定義の主張は、前の印（<code>snap-20261204-1</code>）までの形（設定のデータ <span class="math inline">\(D\)</span> を引数に取る形）で書いてある。</strong>いまの版では、その多くが、<span class="math inline">\(D\)</span> を取らず、要る性質を仮定に書いた、一般の形に替わっている（<span class="math inline">\(D\)</span> を型で取る宣言：定理 1,609 → 575、定義ほか 795 → 370）。名前と場所は、いまの版に合わせてある。主張の書き直しは、この書き換えが済んでから行う。Lean の宣言が消えたものには、「印 <code>snap-20261204-1</code> で消えた」「印 <code>snap-20261205-1</code> で消えた」と、代わりを書いてある（代わりは、作業の担当の対応表による）。</p></li>
+<li><p><strong>版。</strong>Lean の宣言の名前と場所は、リファクタリング中の版（印 <code>snap-20261205-1</code>）のもの。この印も、設定のデータ <span class="math inline">\(D\)</span> を途中の定理から外す書き換えの、途中である。第 I 部・第 II 部（<a class="ref" href="part-assembly.html#part:assembly">1</a>〜<a class="ref" href="part-design.html#part:design">4</a>）の定理・定義の環境の主張は、いまの版の Lean の形に合わせた。<strong>第 III 部（<a class="ref" href="part-A.html#part:A">5</a>〜<a class="ref" href="part-aux.html#part:aux">10</a>）の定理・定義の主張は、前の印（<code>snap-20261204-1</code>）までの形（設定のデータ <span class="math inline">\(D\)</span> を引数に取る形）で書いてある。</strong>いまの版では、その多くが、<span class="math inline">\(D\)</span> を取らず、要る性質を仮定に書いた、一般の形に替わっている（<span class="math inline">\(D\)</span> を型で取る宣言：定理 1,609 → 575、定義ほか 795 → 370）。名前と場所は、いまの版に合わせてある。主張の書き直しは、この書き換えが済んでから行う。Lean の宣言が消えたものには、「印 <code>snap-20261204-1</code> で消えた」「印 <code>snap-20261205-1</code> で消えた」と、代わりを書いてある（代わりは、作業の担当の対応表による）。</p></li>
 <li><p><strong>記号の表。</strong>記号と、その定義の場所、Lean の名前は、付録の記号の表（<a class="ref" href="sec-symbols.html#sec:symbols">B</a>）にまとめた。</p></li>
 <li><p><strong>書き方。</strong>定理・定義の環境の中は、Lean の主張の形で書く。人がどう考えるとよいかは、「解釈」の環境に書く。読んでいない所は、その場に書く。</p></li>
-<li><p><strong>古い呼び方。</strong>第 III 部の本文には、もとの別々の文書の呼び方が、残っている所がある。「定理 A の部」は <a class="ref" href="part-A.html#part:A">6</a> と <a class="ref" href="part-Ab.html#part:Ab">7</a>、「定理 C の部」「下の側の評価の部」は <a class="ref" href="part-C.html#part:C">9</a>、「ポアンカレ写像の部」は <a class="ref" href="part-PM.html#part:PM">8.3</a>、「良いひねりの部」は <a class="ref" href="part-twists.html#part:twists">10</a> のことである。第 III 部の「定理 C」は、以前の形（族 <span class="math inline">\(y\)</span> を仮定に取る定理。印 <code>snap-20261204-1</code> で消えた。<a class="ref" href="sec-stateC.html#sec:stateC">9.15</a>）のことである。</p></li>
+<li><p><strong>古い呼び方。</strong>第 III 部の本文には、もとの別々の文書の呼び方が、残っている所がある。「定理 A の部」は <a class="ref" href="part-A.html#part:A">5</a> と <a class="ref" href="part-Ab.html#part:Ab">6</a>、「定理 C の部」「下の側の評価の部」は <a class="ref" href="part-C.html#part:C">8</a>、「ポアンカレ写像の部」は <a class="ref" href="part-PM.html#part:PM">7.3</a>、「良いひねりの部」は <a class="ref" href="part-twists.html#part:twists">9</a> のことである。第 III 部の「定理 C」は、以前の形（族 <span class="math inline">\(y\)</span> を仮定に取る定理。印 <code>snap-20261204-1</code> で消えた。<a class="ref" href="sec-stateC.html#sec:stateC">8.15</a>）のことである。</p></li>
 </ul>
-<div class="toc"><h3>目次</h3><ol><li><a href="part-assembly.html">1　主張と、話の軸</a><ol><li><a href="sec-MI-statement.html">1.1　示すこと</a></li><li><a href="sec-MI-route.html">1.2　証明の道筋</a></li><li><a href="sec-MI-tool.html">1.3　道具は一つ：積公式</a></li><li><a href="sec-MI-product.html">1.4　測る数 <span class="math inline">\(W\)</span> と、六つの項</a></li><li><a href="sec-MI-cancel-remain.html">1.5　何が消えて、何が残るか</a></li><li><a href="sec-MI-why-m.html">1.6　なぜ、<span class="math inline">\(m\)</span> 本か</a></li><li><a href="sec-MI-picture.html">1.7　絵：短いベクトルと、共体積の大きい格子</a></li><li><a href="sec-MI-to-primes.html">1.8　<span class="math inline">\(\mathrm{rem}\)</span> は、素数の和の剰余で書ける</a></li><li><a href="sec-MI-reading-guide.html">1.9　この先の読み方</a></li></ol></li><li><a href="part-stage.html">2　舞台：データ、空間、量</a><ol><li><a href="sec-stage-data.html">2.1　データ：数と体、三つの特別な素数</a></li><li><a href="sec-stage-spaces.html">2.2　空間：二つの列、符号、保型形式</a></li><li><a href="sec-stage-maps.html">2.3　写像：ポアンカレ写像と、目標への写像</a></li><li><a href="sec-stage-quantities.html">2.4　量：大きさ、割り切れ方、利得</a></li></ol></li><li><a href="part-framework.html">3　抽象的な形と、当てはめ</a><ol><li><a href="sec-MI-abstract.html">3.1　抽象的な形：不等式が出る仕組み</a></li><li><a href="sec-C-lattice.html">3.2　Lean の部品：指数、一つの <span class="math inline">\(\iota\)</span> での評価、積公式</a></li><li><a href="sec-MI-application.html">3.3　当てはめ：設定と、七つの仮定の実現</a></li><li><a href="sec-MI-inputs.html">3.4　入力：具体的な数</a></li><li><a href="sec-MI-assembly.html">3.5　組み立て：六つの段</a></li><li><a href="sec-MI-ground.html">3.6　六つの項と、根拠の定理</a></li><li><a href="sec-MI-check.html">3.7　確かめ：現実の形に、数を入れる</a></li></ol></li><li><a href="part-tools.html">4　テータ持ち上げたち</a><ol><li><a href="sec-lifts-overview.html">4.1　テータ持ち上げの全体像：出てくる持ち上げと、その関係</a></li><li><a href="sec-lifts-data.html">4.2　持ち上げのデータと、辻褄を合わせるパラメータ</a></li><li><a href="sec-lift-jet.html">4.3　テータ持ち上げと jet を結ぶ原理</a></li><li><a href="sec-jet.html">4.4　jet の評価：持ち上げ一本の、大きさと割り切れ方</a></li></ol></li><li><a href="part-design.html">5　辻褄を合わせるパラメータ</a><ol><li><a href="sec-match-params.html">5.1　何と何を、合わせるか</a></li><li><a href="sec-accounts.html">5.2　量の勘定：超過、<span class="math inline">\(p_N\)</span>、利得、長さの上界</a></li><li><a href="sec-MI-m.html">5.3　<span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</a></li><li><a href="sec-three-primes-role.html">5.4　三つの特別な素数の、役目</a></li><li><a href="sec-MI-scales.html">5.5　大きさの条件と、誤差の出どころ</a></li><li><a href="sec-MI-estimates.html">5.6　不等式の評価の全体図</a></li><li><a href="sec-MI-primekinds.html">5.7　素数の種類：三つの側を、並べる</a></li></ol></li><li><a href="part-A.html">6　短いベクトルの長さ（無限素点）：定理 A(a)</a><ol><li><a href="sec-chain.html">6.1　上の列の反復持ち上げ（二つの証明に共通）</a></li><li><a href="sec-seesaw.html">6.2　シーソー恒等式</a></li><li><a href="sec-stateAa.html">6.3　定理 A(a)：大きさ</a></li><li><a href="sec-connect.html">6.4　定理 A(a) の証明</a></li></ol></li><li><a href="part-Ab.html">7　短いベクトルの指数（有限素点）：定理 A(b)</a><ol><li><a href="sec-stateAb.html">7.1　定理 A(b)：割り切れ方</a></li><li><a href="sec-compare.html">7.2　二つの証明の対応</a></li><li><a href="sec-proofAb.html">7.3　定理 A(b) の証明</a></li><li><a href="sec-elemdiv.html">7.4　単因子の定理</a></li><li><a href="sec-unverified.html">7.5　確かめていない所</a></li></ol></li><li><a href="part-B.html">8　短いベクトルが張ること：定理 B と、ポアンカレ写像</a><ol><li><a href="sec-MI-spanning.html">8.1　定理 B：張ること（線形代数と、当てはめ）</a></li><li><a href="sec-B-assembly.html">8.2　張ること（定理 B）：証明の組み立て</a></li><li><a href="part-PM.html">8.3　ポアンカレ写像：ほぼ等長と、二次モーメント</a></li><li><a href="sec-MI-translates.html">8.4　なぜ、平行移動した像を使うのか</a></li></ol></li><li><a href="part-C.html">9　体積の逆数 <span class="math inline">\(F\)</span></a><ol><li><a href="sec-F-what.html">9.1　<span class="math inline">\(F\)</span> とは何か</a></li><li><a href="sec-C-flow.html">9.2　全体の流れ：同じ内積公式を、二回、逆の向きに使う</a></li><li><a href="sec-C-auxspaces.html">9.3　補助の空間</a></li><li><a href="sec-C-steps123.html">9.4　段 (1)〜(3)：体積を、一本ずつの持ち上げの体積に分ける</a></li><li><a href="sec-C-chain.html">9.5　反復持ち上げの行列式</a></li><li><a href="sec-C-comparison.html">9.6　段 (4)：比較作用素。<span class="math inline">\(Z_j\)</span> の比を、<span class="math inline">\(L\)</span> 値の比に直す</a></li><li><a href="sec-C-step5.html">9.7　段 (5)：<span class="math inline">\(L\)</span> 値を、小さい持ち上げのノルムに戻す</a></li><li><a href="sec-C-hecke.html">9.8　ヘッケ値の比</a></li><li><a href="sec-C-step6.html">9.9　段 (6)：小さい持ち上げを、jet で測る</a></li><li><a href="sec-C-liftcost.html">9.10　持ち上げ一本の費用</a></li><li><a href="sec-C-wheretwists.html">9.11　良いひねりは、どこで効くか</a></li><li><a href="sec-C-squares.html">9.12　交換の正方形</a></li><li><a href="sec-C-qa.html">9.13　質疑と調査で、整理し直したこと（2026-12-04）</a></li><li><a href="sec-C-open.html">9.14　分かっていないこと</a></li><li><a href="sec-stateC.html">9.15　今の Lean の形：定理 C</a></li></ol></li><li><a href="part-twists.html">10　良いひねり</a><ol><li><a href="sec-C-goodtwists.html">10.1　良いひねりの族（良いひねりのまとまりの出口）</a></li><li><a href="sec-C-twistproof.html">10.2　良いひねりの存在：証明</a></li></ol></li><li><a href="part-aux.html">11　補うベクトル：補助の形式</a><ol><li><a href="sec-C-aux.html">11.1　補助の保型形式</a></li></ol></li><li><a href="part-notes.html">A　記録：調べた経過と、定義の形についての議論</a><ol><li><a href="sec-history.html">A.1　調べた経過と、訂正</a></li><li><a href="sec-C-defissue.html">A.2　論点の記録：指数と高さを、量にしたこと</a></li></ol></li><li><a href="sec-symbols.html">B　記号の表</a><ol></ol></li><li><a href="part-origin.html">C　発想の経緯</a><ol><li><a href="sec-design-origin.html">C.1　発想の経緯：著者の言葉から</a></li></ol></li></ol></div>
-<div class="pager"><span></span><span><a href="part-assembly.html">1 主張と、話の軸 →</a></span></div></main></div></body></html>
+<h2 id=""><span class="secno" data-lv="0"></span> 第 III 部の前置き：六つの項と、根拠の定理</h2>
+<p>1636ZZ</p>
+<p><strong>第 III 部　六つの項を、評価する</strong>（<a class="ref" href="part-A.html#part:A">5</a>〜<a class="ref" href="part-aux.html#part:aux">10</a>）。六つの項の表（解釈 <a class="ref" href="sec-MI-product.html#int:MI-sixterms">1.4.1</a>）の各欄を、一章ずつ受け持つ。この前置きには、項ごとの根拠の定理の一覧を置く。</p>
+<div class="note"><p><strong>この前置きの確かさ。</strong></p>
+<ul>
+<li><p><strong>根拠の定理の一覧</strong>（2026-12-05）：調査の担当が、<code>grh-snapshot</code> で、宣言の主張と、証明の中での使われ方（どの補題を呼ぶか）を見て作った。書き手は、すべての名前が版に在ること、場所の行、共有の主な呼び出し（シーソー、正規形、良いひねり）を、確かめた。主張だけ見たもの、証明の一部だけ見たものは、表の場所の欄に書いた。「何を言うか」は、主張を短く写したもので、丸めていないが、一部は言葉で縮めた。「既知の結果」の欄は、Lean のファイルの注釈だけによる（書き手は、既知かどうかを判定していない）。</p></li>
+<li><p>確かでない所は、この前置きの終わりの解釈 <a class="ref" href="#int:MI-ch3-uncertain">4.7.13</a> に、まとめた。</p></li>
+</ul>
+</div>
+<p>六つの項（と、<span class="math inline">\(y\)</span> の本数）ごとに、その上界の形を決めている Lean の定理を、上の層から、二、三層下まで並べる（全部の補題ではない。確かさは、この前置きの頭の箱）。</p>
+<p><strong>1. <span class="math inline">\(y\)</span>、無限素点（長さ。定理 A(a)）</strong></p>
+<p>何の上界か：<span class="math inline">\(\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}\)</span>、<span class="math inline">\(\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon\)</span>、<span class="math inline">\(\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\)</span>受け持つ章：<a class="ref" href="part-A.html#part:A">5</a></p>
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 21%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lean の定理（場所）</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">次の層</th>
+<th style="text-align: left;">既知の結果（Lean の注釈の文献）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/TheoremASpanning.lean#L155"><code>New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/TheoremASpanning.lean#L159"><span class="src">New/UpperBound/TheoremASpanning.lean:159</span></a>）</td>
+<td style="text-align: left;">整な <span class="math inline">\(\varphi \in \mathcal{A}_X^{\mathrm{ram}}\)</span> で、すべての <span class="math inline">\(s\)</span>、<span class="math inline">\(\sigma\)</span> で <span class="math inline">\(\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + B + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\bigr)\)</span> となるものが、<span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span> を張る（<span class="math inline">\(\log B_0 \le B\)</span>）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1181"><code>New.Data.IsSeesawScale</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean#L342"><code>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L196"><code>New.directionAmount_sub_remainder_add_two_mul_sum_gain_eq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/ProjectedLiftSpanning.lean#L28"><code>ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1191"><code>New.Data.seesaw_identity</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1203"><span class="src">New/UpperBound/Seesaw/SeesawIdentity.lean:1203</span></a>。主張だけ）</td>
+<td style="text-align: left;">シーソー恒等式：<span class="math inline">\(c_{\mathrm{ss}} \in \mathbb{C}^\times\)</span> があって、<span class="math inline">\(\Theta_\psi(\mathcal{P}\varphi)\)</span> は、合成持ち上げの <span class="math inline">\(\varphi\)</span> での値の <span class="math inline">\(c_{\mathrm{ss}}\)</span> 倍（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1181"><code>New.Data.IsSeesawScale</code></a> の形）</td>
+<td style="text-align: left;">（主張だけ見た）</td>
+<td style="text-align: left;">注釈の関連文献：B. Wang 2025、Gomez–Zhu 2014、Gan–Ichino 2016、Gross 1999、Hsieh–Namikawa 2015、X. Zhang 2022</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean#L342"><code>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code></a>（<span class="src">AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:362</span>）</td>
+<td style="text-align: left;">jet の大きさ：jet の行列を当てたベクトルの <span class="math inline">\(\sigma\)</span> でのノルム <span class="math inline">\(\le\)</span>（jet の大きさの上界）<span class="math inline">\(\cdot\)</span>（もとのノルム）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean#L198"><code>CyclotomicTower.Parameters.norm_jet_le_of_isVacuumCombination</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean#L302"><code>CyclotomicTower.Parameters.hasConjugateGrowth_schurCoeffPoly</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean#L76"><code>ThetaLift.chainConjugateNormBound_of_jointInvariance</code></a>（<span class="src">AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:78</span>。証明は一部）</td>
+<td style="text-align: left;">反復持ち上げの値は、行列の積の和：大きさは、類の数と <span class="math inline">\(\bigl(\sum_t\|\sigma(\Psi_t)\|\bigr)\cdot\prod_jc_j\cdot B\)</span> の積以下</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/LiftChains.lean#L362"><code>ThetaLift.apply_kernelProduct_le_prod_mul</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean#L36"><code>ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star</code></a>（<span class="src">AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean:40</span>。主張だけ）</td>
+<td style="text-align: left;"><span class="math inline">\(Y_m\)</span> への制限：ノルムの二乗 <span class="math inline">\(\le \exp\bigl(L - (\sum_\tau\beta_\tau)\log p_N\bigr)\cdot\)</span>（もとのノルムの二乗）。<span class="math inline">\(p_N\)</span> の制限のスカラー</td>
+<td style="text-align: left;">（主張だけ見た）</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L196"><code>New.directionAmount_sub_remainder_add_two_mul_sum_gain_eq</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L198"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:198</span></a>）</td>
+<td style="text-align: left;">等式 <span class="math inline">\(\mathrm{main} - m\cdot\mathrm{rem} + 2G = m\,\#\Phi_a\,s_{\mathrm{main}} + m\,k\sum_\tau s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L166"><code>New.two_mul_sum_gainAtPrime_mul_log</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumBounds.lean#L52"><code>ThetaFunction.primeSum_eq_sum_localPrimeSum</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean#L105"><code>New.Data.compositeLiftLogError</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean#L31"><code>ThetaLift.stirlingLevelExcess</code></a>（<span class="src">AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean:33</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean:33</span>。定義）</td>
+<td style="text-align: left;"><span class="math inline">\(E_{\mathrm{comp}}\)</span> は四つの和で、四つめが <span class="math inline">\(\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N\bigr)\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean#L123"><code>New.Data.compositeLiftLogError_le_errorUnit</code></a>（<span class="math inline">\(E_{\mathrm{comp}} \le u\)</span>。主不等式の証明が使う）</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L304"><code>New.mul_jetSize_sub_logMean_sub_logLevel_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L307"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:307</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log p_N \le 32\,a\log b\)</span>（超過を <span class="math inline">\(p_N\)</span> で払った端数）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L281"><code>New.jetSize_sub_logMean_le</code></a>（スターリング）、<code>Data.log_N_mem</code>（構造体の欄）</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>2. <span class="math inline">\(y\)</span>、有限素点（割り切れ方。定理 A(b)）</strong></p>
+<p>何の上界か：<span class="math inline">\(N_{\iota,\psi}(y) \le p^{e_p}\)</span>、<span class="math inline">\(e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p\)</span>。足して <span class="math inline">\(\sum_{p \in U}e_p\log p \le \mathrm{dim}\,I_0 - n\,\hat{G}\)</span>（この和は、主不等式の証明の中の段）受け持つ章：<a class="ref" href="part-Ab.html#part:Ab">6</a></p>
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 21%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lean の定理（場所）</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">次の層</th>
+<th style="text-align: left;">既知の結果（Lean の注釈の文献）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincareLocalBounds.lean#L381"><code>New.Data.exists_targetMinorCoordinates_projectedPoincare</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincareLocalBounds.lean#L385"><span class="src">New/UpperBound/ProjectedPoincareLocalBounds.lean:385</span></a>）</td>
+<td style="text-align: left;">素数ごとの余長 <span class="math inline">\(\kappa_p \le \mathrm{err}_p\cdot\dim\mathcal{A}_X\)</span> と、<span class="math inline">\(p\)</span> で許されるひねり <span class="math inline">\(\psi\)</span> で、指数 <span class="math inline">\(\le p^{\#t\,\kappa_p - n\,g_p}\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/LocalMinorBounds.lean#L20"><code>ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L261"><code>New.Data.localSourceModule_gauge</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1181"><code>New.Data.IsSeesawScale</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/LocalMinorBounds.lean#L20"><code>ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le</code></a>（<span class="src">NumberTheory/ProductFormula/TwistedLattice/LocalMinorBounds.lean:23</span>）</td>
+<td style="text-align: left;">源の側の余長から、小行列式のノルム <span class="math inline">\(\le p^{\#t\,\kappa_p - n\,g_p}\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/PrimeColength.lean#L120"><code>ProductFormula.coordinateMinorNorm_le_of_colengthNorm</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L261"><code>New.Data.localSourceModule_gauge</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LocalDivisibility.lean#L264"><span class="src">New/UpperBound/Divisibility/LocalDivisibility.lean:264</span></a>）</td>
+<td style="text-align: left;">素数ごとの加群の元 <span class="math inline">\(\varphi\)</span> について、合成持ち上げのゲージ <span class="math inline">\(\le p^{\mathrm{err}_p - \mathrm{gain}_p}\)</span>（素数の種類で場合分け）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/RestrictedChainValuation.lean#L46"><code>ThetaLift.gaugeLe_weightedChainSum_of_empty_diagram_comparison</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation.lean#L79"><code>AutomorphicForm.GaugeLe.rpow_of_mem_map_sup_smul_of_collision_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L29"><code>ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting</code></a></td>
+<td style="text-align: left;">注釈の関連文献：X. Zhang 2022、Berger 2009、Prasanna 2006、Rallis 1982、V. Lafforgue 2011、Z. Liu 2025</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/VacuumJetBounds.lean#L150"><code>CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges_factorialLoss</code></a>（<span class="src">AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/VacuumJetBounds.lean:168</span>）</td>
+<td style="text-align: left;">jet の割り切れ方：jet の行列の成分の <span class="math inline">\(|\iota(\cdot)|_p\)</span> は、<span class="math inline">\(p\)</span> の（充填の電荷 <span class="math inline">\(-\)</span> 予測の割り切れ方 <span class="math inline">\(+\)</span> 階乗の損）乗以下</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetNormalForm.lean#L139"><code>CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean#L382"><code>CyclotomicTower.Parameters.hasNormalForm_atRoot</code></a>（<span class="src">AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean:390</span>。主張だけ）</td>
+<td style="text-align: left;">正規形：<span class="math inline">\(\|\varpi\| = p^{-v(\varpi)}\)</span>、惰性の素数で <span class="math inline">\(\lambda_{e0}\)</span> は単数、テータ関数の積は正規形を持つ</td>
+<td style="text-align: left;">（主張だけ見た）</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation.lean#L79"><code>AutomorphicForm.GaugeLe.rpow_of_mem_map_sup_smul_of_collision_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation.lean#L81"><span class="src">New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation.lean:81</span></a>）</td>
+<td style="text-align: left;">例外の素数：ヘッケ作用素の積の <span class="math inline">\(m\)</span> 乗の像（と、衝突の指数での <span class="math inline">\(p\)</span> 冪倍）の上で、ゲージは、<span class="math inline">\(p\)</span> の（損 <span class="math inline">\(-\,\mathrm{gain}_p\)</span>）乗以下</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/RestrictedChainValuation.lean#L46"><code>ThetaLift.gaugeLe_weightedChainSum_of_empty_diagram_comparison</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L29"><code>ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L31"><span class="src">New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean:31</span></a>。証明は冒頭だけ）</td>
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> での損：ゲージ <span class="math inline">\(\le p_N^{\mathrm{err}_{p_N}}\)</span> の形</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/LiftsAtLevelPrime.lean#L497"><code>New.Data.gluedDoubleLiftChainFactor_spec</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L489"><code>New.Data.sum_allowedLoss_mul_log_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L490"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean:490</span></a>。証明は前半）</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{p \in U}\mathrm{err}_p\log p \le u\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/Analysis/General/Analysis/HarmonicSums.lean#L57"><code>Analysis.sum_mul_log_le_of_two_congruence_classes</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/Analysis/General/Analysis/HarmonicSums.lean#L35"><code>Analysis.sum_mul_log_le_of_le_div</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>3. <span class="math inline">\(y\)</span> の本数（定理 B。ポアンカレ写像）</strong></p>
+<p>何の上界か：<span class="math inline">\(n \ge (1 - 4/b^2)\,\mathrm{dim}\)</span>、<span class="math inline">\(\#t\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\,\mathrm{dim}\)</span>（<span class="math inline">\(n\)</span> の下界は、主不等式の証明の中の段）受け持つ章：<a class="ref" href="part-B.html#part:B">7</a></p>
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 21%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lean の定理（場所）</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">次の層</th>
+<th style="text-align: left;">既知の結果（Lean の注釈の文献）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/TheoremB.lean#L30"><code>MatrixAlgebra.exists_few_translates_finrank_map_ge</code></a>（<span class="src">Foundations/LinearAlgebra/TheoremB.lean:33</span>）</td>
+<td style="text-align: left;">ほぼ等長（誤差 <span class="math inline">\(\epsilon\)</span>）と二次モーメントから、<span class="math inline">\(t\)</span> があって <span class="math inline">\(\#t\cdot\dim S \le \tfrac52\bigl(1 + \log(16\epsilon)^{-1}\bigr)\dim\)</span>、<span class="math inline">\((1 - 16\epsilon)\dim - \#t(\dim S - \dim U)\)</span> は、<span class="math inline">\(s \in t\)</span> の像の和の次元以下</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L86"><code>MatrixAlgebra.hasSmallPreimageFinrank_of_second_moment</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L267"><code>MatrixAlgebra.HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L331"><code>MatrixAlgebra.finrank_biSup_range_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L267"><code>MatrixAlgebra.HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range</code></a>（<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:271</span>）</td>
+<td style="text-align: left;">貪欲に選ぶ：<span class="math inline">\(\#t\cdot\dim V \le \tfrac52(1 + \log(16\epsilon)^{-1})\dim W\)</span>、<span class="math inline">\((1 - 16\epsilon)\dim W\)</span> は、像の和の次元以下</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L243"><code>MatrixAlgebra.HasSmallPreimageFinrank.exists_codim_le_max</code></a></td>
+<td style="text-align: left;">注釈：Welch 1974（二次モーメントからの階数の評価）、Wolsey 1982（貪欲な被覆）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L86"><code>MatrixAlgebra.hasSmallPreimageFinrank_of_second_moment</code></a>（<span class="src">Foundations/LinearAlgebra/FewTranslates.lean:93</span>。証明は冒頭だけ）</td>
+<td style="text-align: left;">二次モーメントから、逆像の次元が小さい（<span class="math inline">\(\tfrac32\epsilon\)</span>）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/FewTranslates.lean#L56"><code>MatrixAlgebra.sq_sum_hilbertSchmidtNorm_orthoProj_comp_le</code></a></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/NearIsometry.lean#L61"><code>New.Data.isNearIsometry_e₀_comp_scaledPoincare</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/NearIsometry.lean#L66"><span class="src">New/BesselPoincare/NearIsometry.lean:66</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(e_0 \circ \mathcal{P}\)</span> は、誤差 <span class="math inline">\(b^{-6} + 4b^{-4}\)</span> で、ほぼ等長</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/NearIsometry.lean#L163"><code>PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean#L48"><code>PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/SecondMoment.lean#L81"><code>New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/SecondMoment.lean#L86"><span class="src">New/MainInequality/Application/SecondMoment.lean:86</span></a>）</td>
+<td style="text-align: left;">二次モーメント：<span class="math inline">\(\mathrm{dim}\cdot\sum_s\|L^*\rho(s)L\|_{\mathrm{HS}}^2 \le \#\bar{\mathsf G}\cdot\frac{1 + 4b^{-4}}{1 - b^{-4}}\cdot(\dim)^2\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/SecondMoment.lean#L211"><code>PoincareMap.BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean#L48"><code>PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare</code></a>（<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean:50</span>）</td>
+<td style="text-align: left;">ベッセル周期で作ったポアンカレ写像は、振幅の区画を持つ</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a>（主張も見ていない）</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationDimensions.lean#L52"><code>New.Data.le_finrank_ramifiedSourceForm</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationDimensions.lean#L54"><span class="src">New/AutomorphicForm/SourceForms/RamificationDimensions.lean:54</span></a>）</td>
+<td style="text-align: left;">分岐した源の空間 <span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span> の余次元は小さい（不足 <span class="math inline">\(4\,\mathrm{dim}/b^2\)</span> の半分の出どころ）</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4. <span class="math inline">\(F\)</span>、無限素点（と、等式 (H1)）</strong></p>
+<p>何の上界か：<span class="math inline">\(|\sigma(F(1))| \le e^{A_\infty}\)</span>、<span class="math inline">\(A_\infty = m\,\mathrm{dim}\bigl(3fmb(\log b)^2 + k\bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2(\tfrac{fm}{k}\,b + 3x^{34})\bigr)\bigr)\)</span>。<span class="math inline">\(F(\psi)Z(\psi) = F(1)Z(1)\)</span>受け持つ章：<a class="ref" href="part-C.html#part:C">8</a></p>
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 21%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lean の定理（場所）</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">次の層</th>
+<th style="text-align: left;">既知の結果（Lean の注釈の文献）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L188"><code>New.Data.exists_normalizedChainVolume_at_goodTwists</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L190"><span class="src">New/LowerBound/TheoremC.lean:190</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> があって、<span class="math inline">\(F(\psi)Z(\psi) = F(1)Z(1)\)</span>、<span class="math inline">\(F(1) \ne 0\)</span>、<span class="math inline">\(|\sigma(F(1))| \le e^{A_\infty}\)</span>、<span class="math inline">\(|\iota(F(\theta_\iota))|_p \le e^{\mathrm{chain}_p}\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L465"><code>New.Data.chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L689"><code>New.Data.norm_map_chainVolumeReciprocalAtVacuumPoint_one_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L738"><code>New.Data.norm_padic_chainVolumeReciprocalAtVacuumPoint_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ComparisonOperators/OperatorHeight.lean#L376"><code>New.Data.comparisonOp_pairing</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L465"><code>New.Data.chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L467"><span class="src">New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:467</span></a>）</td>
+<td style="text-align: left;">等式 <span class="math inline">\(F(\psi)Z(\psi) = F(1)Z(1)\)</span>（(H1)）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L30"><code>ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/SingleLiftVolumeReciprocal.lean#L60"><code>ThetaLift.normalizedLiftVolumeReciprocal_mul_normDet_sq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L272"><code>New.Data.normalizedMainPairReciprocal_mul_ratio</code></a></td>
+<td style="text-align: left;">次の層のファイルの注釈：Böcherer–Dummigan–Schulze-Pillot 2012、X. Zhang 2018、Hida 1981</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L30"><code>ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L34"><span class="src">New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:34</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\det\Theta_\psi|^2 = X_\psi^{\,\mathrm{dim}}\prod_j|\det\Theta^{(j)}|^2\)</span>。<span class="math inline">\(X_\psi\)</span> は、<span class="math inline">\(C\,q_\psi^{e/2}\)</span> と、ヘッケ値の比 <span class="math inline">\((i &lt; j)\)</span> の積。<span class="math inline">\(\Theta^{(j)}\)</span> は <span class="math inline">\(j\)</span> 本目の持ち上げ</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L168"><code>ThetaLift.exists_inner_chain_eq_of_rallis</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/RallisDeterminant.lean#L34"><code>ThetaLift.normDet_sq_eq_mul_prod_of_rallis</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L168"><code>ThetaLift.exists_inner_chain_eq_of_rallis</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L171"><span class="src">New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:171</span></a>）</td>
+<td style="text-align: left;">反復持ち上げのグラム形式（ラリスの内積公式）：<span class="math inline">\(\langle\Theta_\psi x, \Theta_\psi y\rangle = c(\psi)\,\epsilon_\psi^{\,m}\,\langle x, H_\psi y\rangle\)</span>。<span class="math inline">\(\epsilon_\psi\)</span> はひねりの因子、<span class="math inline">\(H_\psi\)</span> はヘッケ作用素の積</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/RallisPairing.lean#L34"><code>MatrixAlgebra.Exchange.IsTriangle.exists_inner_weightedChain_eq_rallisProduct</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/ChainGramForms.lean#L1306"><code>New.Data.inner_lowerChainAtLevel</code></a></td>
+<td style="text-align: left;">次の層のファイルの注釈：Gan–Qiu–Takeda 2014、Bruinier–Funke 2010、He 2005</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L689"><code>New.Data.norm_map_chainVolumeReciprocalAtVacuumPoint_one_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L691"><span class="src">New/LowerBound/ChainVolumeBounds.lean:691</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\sigma(F(1))| \le e^{A_\infty}\)</span>。<span class="math inline">\(3fmb(\log b)^2\)</span> は比較作用素の行列式、<span class="math inline">\(k(\cdots)\)</span> は主な組</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/DescentPair/CompressionBounds.lean#L156"><code>ThetaLift.DescentPair.norm_map_det_compressToRange_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ComparisonOperators/OperatorHeight.lean#L403"><code>New.Data.normSqAt_comparisonOp_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/General/Groups/FiniteProductCancellation.lean#L69"><code>Finset.norm_map_inv_mul_prod_inv_sq_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/General/Groups/FiniteProductCancellation.lean#L117"><code>Finset.norm_map_inv_pow_mul_prod_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ComparisonOperators/OperatorHeight.lean#L376"><code>New.Data.comparisonOp_pairing</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ComparisonOperators/OperatorHeight.lean#L379"><span class="src">New/LowerBound/ComparisonOperators/OperatorHeight.lean:379</span></a>）</td>
+<td style="text-align: left;">比較作用素：<span class="math inline">\(\langle\Theta x&#39;, U_\psi\Theta y\rangle = \frac{h(\psi)}{h(1)}\langle x&#39;, U_0y\rangle\)</span>（<span class="math inline">\(h\)</span> はヘッケ値の積）、<span class="math inline">\(U_0\)</span> は正定値</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/CarrierForms/ClassSumExchanges.lean#L1540"><code>New.Data.exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L248"><code>New.Data.norm_map_normalizedMainPairReciprocal_one_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L249"><span class="src">New/LowerBound/HeckeValues/MainPairReciprocal.lean:249</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\sigma(G(1))| \le \exp\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fm}{k}\,b + 3x^{34})\bigr)\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/UntwistedPairNorm.lean#L97"><code>ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/TestFormPairings.lean#L1247"><code>New.Data.mainPairTestCoefficient_spec</code></a></td>
+<td style="text-align: left;">注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/UntwistedPairNorm.lean#L97"><code>ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/UntwistedPairNorm.lean#L100"><span class="src">New/LowerBound/HeckeValues/UntwistedPairNorm.lean:100</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\sigma(\mu)| \le \exp\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau))\bigr)\)</span>（主な組の持ち上げのノルム。<span class="math inline">\(s_\infty\)</span> は jet の大きさ）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/PairLifts/PairLiftConjugateNorm.lean#L345"><code>ClassField.CriticalPair.log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_eq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Kernels/JetRowCosts.lean#L41"><code>ThetaLift.jetRowSize_le_add</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5. <span class="math inline">\(F\)</span>、有限素点</strong></p>
+<p>何の上界か：<span class="math inline">\(|\iota(F(\xi_\iota))|_p \le e^{\mathrm{chain}_p}\)</span>、<span class="math inline">\(\mathrm{chain}_p = \mathrm{dim}\binom{m}{2}t\,\rho_p + m\,\mathrm{dim}\bigl(r\,\pi_p + k(d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p) + 10\,m\,\rho_p\bigr)\)</span>。<span class="math inline">\(\sum_{p \in U}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span>受け持つ章：<a class="ref" href="part-C.html#part:C">8</a>、<a class="ref" href="part-twists.html#part:twists">9</a></p>
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 21%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lean の定理（場所）</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">次の層</th>
+<th style="text-align: left;">既知の結果（Lean の注釈の文献）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L738"><code>New.Data.norm_padic_chainVolumeReciprocalAtVacuumPoint_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L740"><span class="src">New/LowerBound/ChainVolumeBounds.lean:740</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(p \nmid q_{\theta_\iota}\)</span>、<span class="math inline">\(|\iota(F(\theta_\iota))|_p \le e^{\mathrm{chain}_p}\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/LValues/FinitePlaceRatioBounds.lean#L23"><code>ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/DescentPair/CompressionBounds.lean#L115"><code>ThetaLift.DescentPair.norm_padic_det_compressToRange_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/HeckeValueFactors.lean#L103"><code>ClassField.CriticalPair.norm_padic_normalizedHeckeValueReciprocal_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L283"><code>New.Data.norm_padic_normalizedMainPairReciprocal_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L285"><span class="src">New/LowerBound/HeckeValues/MainPairReciprocal.lean:285</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\iota(G(\psi))|_p \le \exp\bigl(d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p\bigr)\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/TestFormPairings.lean#L1247"><code>New.Data.mainPairTestCoefficient_spec</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean#L52"><code>ThetaLift.norm_padic_testFormReciprocal_le</code></a></td>
+<td style="text-align: left;">注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/TestFormPairings.lean#L1247"><code>New.Data.mainPairTestCoefficient_spec</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/TestFormPairings.lean#L1254"><span class="src">New/LowerBound/HeckeValues/TestFormPairings.lean:1254</span></a>。証明は中盤まで）</td>
+<td style="text-align: left;">試験の形式 <span class="math inline">\(\Xi\)</span> があって、<span class="math inline">\(|\iota(c_0\,\varrho(\psi))|_p\cdot p^{-\mathrm{fin}_p} \le |\iota\langle\Xi, \varphi_\psi\rangle|_p\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Sharpness/AdmissibleData.lean#L371"><code>New.Data.sharpnessVacuumScale_spec</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Sharpness/AdmissibleData.lean#L371"><code>New.Data.sharpnessVacuumScale_spec</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Sharpness/AdmissibleData.lean#L384"><span class="src">New/JetEstimates/Sharpness/AdmissibleData.lean:384</span></a>）</td>
+<td style="text-align: left;">鋭さ：<span class="math inline">\(t \ne 0\)</span>、<span class="math inline">\(|\sigma(t)| \le \exp(fmb/k)\)</span>、ある jet の係数について <span class="math inline">\(p^{-\mathrm{fin}_p} \le |\iota(\cdots)|_p\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/BoundAttained.lean#L39"><code>ThetaFunction.sharpnessVacuumScale_spec_of_tightFrame</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/BoundAttained.lean#L39"><code>ThetaFunction.sharpnessVacuumScale_spec_of_tightFrame</code></a>（<span class="src">AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/BoundAttained.lean:45</span>）</td>
+<td style="text-align: left;">局所の下界が、ちょうど達せられる</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/GeneralCases.lean#L253"><code>ThetaFunction.leastValLE_twelve_of_couplings</code></a>（その中で正規形 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean#L382"><code>CyclotomicTower.Parameters.hasNormalForm_atRoot</code></a>）</td>
+<td style="text-align: left;">注釈：Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001、Bannai–Kobayashi 2016（一つの曲線の場合）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumBounds.lean#L105"><code>ThetaFunction.sum_localPrimeSumTotal_mul_log_le</code></a>（<span class="src">AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumBounds.lean:108</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{p \in T}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumBounds.lean#L52"><code>ThetaFunction.primeSum_eq_sum_localPrimeSum</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily.lean#L21"><code>New.exists_isRegularFamily</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily.lean#L26"><span class="src">New/LowerBound/RegularFamily.lean:26</span></a>）</td>
+<td style="text-align: left;">良いひねりの族 <span class="math inline">\(\theta\)</span>：<span class="math inline">\(p \nmid q_{\theta_\iota}\)</span>、<span class="math inline">\(L\)</span> 値の比の逆数 <span class="math inline">\(\le e^{\rho_p}\)</span>、射影の分母 <span class="math inline">\(\pi_p\)</span>、<span class="math inline">\(d_p\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily.lean#L21"><code>exists_isRegularFamily</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/DenominatorForLifts.lean#L299"><code>GoodTwists.Selmer.exists_integral_projection_operator</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/DenominatorForLifts.lean#L303"><span class="src">New/LowerBound/RegularFamily/DenominatorForLifts.lean:303</span></a>。主張と証明の冒頭）</td>
+<td style="text-align: left;">射影の分母：作用素 <span class="math inline">\(G\)</span> があって、偽の持ち上げに直交する整な形式の射影を、<span class="math inline">\(G\)</span> で整にでき、<span class="math inline">\(G\)</span> のスカラーの付値は上界以下</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean#L457"><code>GoodTwists.Selmer.denominatorLe_projectionDenominatorValuationBound</code></a></td>
+<td style="text-align: left;">次の層のファイルの注釈：Dasgupta–Kakde–Silliman–Wang 2023、Dotto–Thorne 2026、Martin–Wakatsuki 2024</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>6. <span class="math inline">\(z\)</span>（補う族）、無限素点と有限素点</strong></p>
+<p>何の上界か：<span class="math inline">\(\|\Theta_1z_i\|_\sigma^2 \le e^{b_{\mathrm{aux}}}\)</span>、<span class="math inline">\(b_{\mathrm{aux}} = x^{99} + x^{202}b^2\)</span>。<span class="math inline">\(|\iota(|\gamma(\xi_\iota)|^{-2})|_p \le \exp(2m^2t\,\rho_p)\)</span>、足して <span class="math inline">\(b_\gamma = 2m^2t\,x_1\)</span>受け持つ章：<a class="ref" href="part-aux.html#part:aux">10</a></p>
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 21%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lean の定理（場所）</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">次の層</th>
+<th style="text-align: left;">既知の結果（Lean の注釈の文献）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L284"><code>New.Data.exists_spanningAuxiliaryForms_at_goodTwists</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L286"><span class="src">New/LowerBound/TheoremC.lean:286</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma \ne 0\)</span> があって、補助の形式（<span class="math inline">\(\gamma(\psi)\Theta_\psi z\)</span> が整、<span class="math inline">\(\|\Theta_1z\|_\sigma^2 \le e^{b_{\mathrm{aux}}}\)</span>）が <span class="math inline">\(\mathcal{T}\)</span> を張り、<span class="math inline">\(|\iota(|\gamma(\theta_\iota)|^{-2})|_p \le \exp(2m^2t\,\rho_p)\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryFormSpanning.lean#L962"><code>New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L263"><code>New.Data.norm_padic_inv_sq_le_of_norm_eq_turnRatio</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LowerChainPairings.lean#L586"><code>New.Data.exists_firstPathPeriodTransfer</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryFormSpanning.lean#L962"><code>New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryFormSpanning.lean#L965"><span class="src">New/LowerBound/AuxiliaryFormSpanning.lean:965</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\gamma(\psi)|\)</span> は、<span class="math inline">\(q_\psi^{e/2}\)</span> と、比 <span class="math inline">\((i, j)\)</span> の積で、補助の形式が張る。<span class="math inline">\(e^{b_{\mathrm{aux}}}\)</span> は、類の因子 <span class="math inline">\(e^{x^{99}}\)</span> と、フック数 <span class="math inline">\(h\)</span> を使った <span class="math inline">\((h\,N\,C)^2 \le e^{x^{202}b^2}\)</span> の積</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean#L112"><code>ThetaLift.span_auxiliaryLifts_of_gridRestriction</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L112"><code>ThetaLift.IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L281"><code>ThetaLift.IsGridPathDatum.norm_branchingClassPeriod_le_of_classCount_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/General/LinearAlgebra/SchurModule/WeylKernel.lean#L129"><code>SchurModule.hookNumber_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean#L112"><code>ThetaLift.span_auxiliaryLifts_of_gridRestriction</code></a>（<span class="src">AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean:116</span>）</td>
+<td style="text-align: left;">持ち上げが、ノルムの二乗が、類の因子と <span class="math inline">\((h\,N\,C)^2\)</span> の積以下（<span class="math inline">\(h\)</span> はフック数）のもので張る</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/PeriodLiftSpanning.lean#L65"><code>ThetaLift.span_shortLifts_of_periodPairing</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean#L56"><code>ThetaLift.normSqAt_lift_scaledCentralProjection_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/General/ShortLevelForms.lean#L25"><code>UnitaryGroups.Space.span_isIntegralAndWeylNormSqLe_levelSpace</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L112"><code>ThetaLift.IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L114"><span class="src">New/LowerBound/AuxiliaryForms/LastPathBounds.lean:114</span></a>。主張だけ）</td>
+<td style="text-align: left;">周期の分母：<span class="math inline">\(0 &lt; N \le \exp(x^{99}b^2)\)</span> で、周期の <span class="math inline">\(N\)</span> 倍は整</td>
+<td style="text-align: left;">（主張だけ見た）</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L281"><code>ThetaLift.IsGridPathDatum.norm_branchingClassPeriod_le_of_classCount_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L283"><span class="src">New/LowerBound/AuxiliaryForms/LastPathBounds.lean:283</span></a>。証明は前半）</td>
+<td style="text-align: left;">周期の <span class="math inline">\(\sigma\)</span> での大きさは <span class="math inline">\(\exp(x^{200}b^2)\sqrt{B}\sqrt{B&#39;}\)</span> 以下</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L60"><code>CyclotomicTower.Parameters.sqrt_weylNormSq_vacuumDatum_indicator_le_of_boxes_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L263"><code>New.Data.norm_padic_inv_sq_le_of_norm_eq_turnRatio</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L265"><span class="src">New/LowerBound/TheoremC.lean:265</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\iota(|\gamma(\theta_\iota)|^{-2})|_p \le \exp(2m^2t\,\rho_p)\)</span>（<span class="math inline">\(m^2\)</span> 個の比、各 <span class="math inline">\(t\)</span> 個、二乗）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/LValues/FinitePlaceRatioBounds.lean#L23"><code>ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L176"><code>New.Data.sum_auxiliaryScalarInverseLocalLogBound_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L177"><span class="src">New/LowerBound/TheoremC.lean:177</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{p \in T}2m^2t\,\rho_p \le 2m^2t\,x_1\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/LocalExponents.lean#L237"><code>GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/LocalExponents.lean#L270"><code>GoodTwists.Selmer.inverseRatioLogSumBound_le_of_dvd</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>7. 枠組み（積公式から、主不等式と片側の評価まで）</strong></p>
+<p>何の上界か：<span class="math inline">\(0 \le \alpha + \sum_pe_p\log p\)</span>。<span class="math inline">\(n\cdot m\cdot\mathrm{rem} \le n\,\varepsilon + 2n(G - \hat{G}) + 2\,\mathrm{dim}\,I_0 + \mathrm{dim}(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma)\)</span>。<span class="math inline">\(m\cdot\mathrm{rem} \le fa(\log b)^5\)</span>受け持つ章：<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">1.3.2</a>、<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">4.7</a>、<a class="ref" href="sec-MI-to-primes.html#sec:MI-to-primes">1.7</a></p>
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 21%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lean の定理（場所）</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">次の層</th>
+<th style="text-align: left;">既知の結果（Lean の注釈の文献）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L85"><code>ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le</code></a>（<span class="src">NumberTheory/ProductFormula/RationalProductFormula.lean:87</span>）</td>
+<td style="text-align: left;">補題 <a class="ref" href="sec-MI-tool.html#lem:C-rational">1.3.10</a>：<span class="math inline">\(H \ne 0\)</span>、<span class="math inline">\(|\sigma H| \le e^{\alpha}\)</span>、<span class="math inline">\(|\iota H|_p \le p^{e_p}\)</span>、<span class="math inline">\(\alpha + \sum_{p \in U}e_p\log p \le c\)</span> なら <span class="math inline">\(0 \le c\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L30"><code>ProductFormula.log_product_formula</code></a>（<span class="math inline">\(\log|q| + \sum_p\log|q|_p = 0\)</span>）</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Covolume.lean#L87"><code>ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le</code></a>（<span class="src">NumberTheory/ProductFormula/TwistedLattice/Covolume.lean:93</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\|T y_i\|_\sigma^2 \le e^h\)</span> なら、共体積 <span class="math inline">\(\le n\,h\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/General/MatrixMinors/GramDeterminant.lean#L119"><code>MatrixAlgebra.norm_det_formGram_le</code></a></td>
+<td style="text-align: left;">注釈：アダマールの不等式</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/ProductFormula.lean#L158"><code>ProductFormula.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq</code></a>（<span class="src">NumberTheory/ProductFormula/ProductFormula.lean:163</span>）</td>
+<td style="text-align: left;">補題 <a class="ref" href="sec-MI-tool.html#lem:C-product">1.3.9</a>：<span class="math inline">\(|\iota(F(1)\det\mathrm{Gram})|_p \le \exp(2e\log p + n&#39;g + a)\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/ProductFormula.lean#L101"><code>ProductFormula.TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul</code></a></td>
+<td style="text-align: left;">注釈の関連文献：Bost 2001、Laurent 1994</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a>（<span class="src">NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean:30</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(-B \le c + 2\delta + n&#39;(h + G&#39;)\)</span>（<span class="math inline">\(W = F(1)\det\mathrm{Gram}(y, z)\)</span> に積公式）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Covolume.lean#L98"><code>ProductFormula.TwistedLattice.CovolumeLe.sumElim</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/ProductFormula.lean#L158"><code>ProductFormula.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L85"><code>ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L23"><code>ProductFormula.TwistedLattice.mul_remainder_le_of_short_family</code></a>（<span class="src">NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean:26</span>）</td>
+<td style="text-align: left;">現実の形：<span class="math inline">\(n \mathrm{Rem} \le n\varepsilon + 2n(G - \hat{G}) + 2\delta + \mathrm{err} + A + (\mathrm{dim} - n)(b_{\mathrm{aux}} + C)\)</span>。<span class="math inline">\(\mathrm{dim}\,\mathrm{Main} = n\,\mathrm{Main} + n&#39;\mathrm{Main}\)</span> と分け、<span class="math inline">\(n&#39;\mathrm{Main} \ge 0\)</span> を捨てる</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/General/MatrixMinors/GramDeterminant.lean#L38"><code>MatrixAlgebra.exists_extend_basis_of_span_eq_top</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Covolume.lean#L87"><code>ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean#L42"><code>New.Data.mul_totalRemainder_le_of_short_target_family</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean#L45"><span class="src">New/MainInequality/Application/VolumeProductFormula.lean:45</span></a>）</td>
+<td style="text-align: left;">上の式（<span class="math inline">\(\mathrm{Rem} = m\cdot\mathrm{rem}\)</span>）。良いひねり <span class="math inline">\(\theta\)</span> を一度取り、体積の側と補助の形式に渡す</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L513"><code>New.Data.chainReciprocalLogBound_add_sum_le</code></a>（<span class="math inline">\(A_\infty + \sum_p\mathrm{chain}_p \le \mathrm{dim}(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})\)</span>）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean#L176"><code>New.Data.sum_auxiliaryScalarInverseLocalLogBound_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L486"><code>New.Data.mainAmount_nonneg</code></a></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L111"><span class="src">New/MainInequality/MainInequality.lean:111</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(m\cdot\mathrm{rem} \le fa(\log b)^5\)</span></td>
+<td style="text-align: left;">〜3 の定理、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/GainExponentBounds.lean#L84"><code>New.Data.sum_gain_mul_log_sub_sum_gainExponent_mul_log_le</code></a>（<span class="math inline">\(G - \hat{G} \le u + b\)</span>）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean#L123"><code>New.Data.compositeLiftLogError_le_errorUnit</code></a></td>
+<td style="text-align: left;">注釈（大きさと割り切れ方による素数の和の評価）：Pritsker 2005、Granville–Stark 2000、Bombieri 1973、van Frankenhuijsen 2008</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L66"><code>Data.primeRemainder_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L72"><span class="src">New/OneSidedBound.lean:72</span></a>）</td>
+<td style="text-align: left;">もう一つの文書（主不等式からリーマン予想まで）の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」の系「主不等式から、データごとの片側の上界」</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L255"><code>New.sum_classOne_weightedPrimeSum_sub_logMean_eq</code></a>（補題 <a class="ref" href="sec-MI-to-primes.html#lem:MI-remeq">1.7.2</a>）</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="env ex" data-num="4.7.12" id="int:MI-ground"><p class="env-head"><span class="env-name">解釈 4.7.12</span><span class="env-title">（一覧から読めること）</span></p>
+
+<ul>
+<li><p><strong>シーソー恒等式は、1 と 2 で共有。</strong><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1191"><code>New.Data.seesaw_identity</code></a> は主不等式の証明で一度だけ呼ばれ、同じスケールが、定理 A(a)（<span class="math inline">\(\psi = 1\)</span>）と定理 A(b)（<span class="math inline">\(p\)</span> で許される <span class="math inline">\(\psi\)</span>）に渡る。係数の展開 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ChainDatumExpansion.lean#L382"><code>New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq</code></a> も、二つで共有。</p></li>
+<li><p><strong>正規形は、2 と 5 で共有。</strong><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean#L382"><code>CyclotomicTower.Parameters.hasNormalForm_atRoot</code></a> を、2 は jet の割り切れ方の上界（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetNormalForm.lean#L139"><code>CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot</code></a> を経て）で、5 は鋭さ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/GeneralCases.lean#L253"><code>ThetaFunction.leastValLE_twelve_of_couplings</code></a> から、惰性と小さい素数の場合に）で呼ぶ。向きは逆である（解釈 <a class="ref" href="sec-MI-assembly.html#int:MI-shortrows">4.7.2</a> の終わりの表）。5 の無限素点の分（<span class="math inline">\(|\sigma(t)|\)</span>）は、正規形を使わない。</p></li>
+<li><p><strong>jet の大きさは、1 と 4 で、量（<span class="math inline">\(s_\infty\)</span>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L266"><code>jetSize</code></a>）は同じだが、通る定理は別。</strong>1 は jet の行列のノルム（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean#L342"><code>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination</code></a>）、4 は主な組の持ち上げのノルムの対数の等式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/PairLifts/PairLiftConjugateNorm.lean#L345"><code>ClassField.CriticalPair.log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_eq</code></a>）。共通の補題を経るかは、確かめていない。</p></li>
+<li><p><strong>ラリスの内積公式は、等式 (H1) でだけ使う。</strong><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean#L168"><code>ThetaLift.exists_inner_chain_eq_of_rallis</code></a> は <span class="math inline">\(F(\psi)Z(\psi) = F(1)Z(1)\)</span> の証明に入り、4・5 の上界の証明にも、6 にも、出てこない。4 と 5 は、<span class="math inline">\(F\)</span> の形を通して、それに依る。</p></li>
+<li><p><strong>良いひねりは、5 と 6 で共有。</strong>当てはめが <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily.lean#L21"><code>New.exists_isRegularFamily</code></a> の <span class="math inline">\(\theta\)</span> を一度取り、体積の側と補助の形式の両方に渡す。<span class="math inline">\(L\)</span> 値の比の <span class="math inline">\(p\)</span> 進の評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/LValues/FinitePlaceRatioBounds.lean#L23"><code>ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le</code></a> と、和 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/LocalExponents.lean#L237"><code>GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le</code></a> も、5 と 6 の両方で使う。6 が使うのは、良いひねりの条件のうち、比の逆数（<span class="math inline">\(\rho_p\)</span>）だけ。</p></li>
+<li><p><strong>短い形式が張ること</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/General/ShortForms.lean#L264"><code>AutomorphicForm.span_isShort_eq_top</code></a>）は、1（射影した持ち上げが張る）と 6（補助の形式が張る）の両方から呼ばれる。</p></li>
+<li><p><strong>誤差の単位 <span class="math inline">\(u\)</span></strong> は、1 の <span class="math inline">\(E_{\mathrm{comp}} \le u\)</span> と、2 の <span class="math inline">\(\sum_p\mathrm{err}_p\log p \le u\)</span> の右辺に共通。定理 B の個数 <span class="math inline">\(\#t\cdot\dim\mathcal{A}_X\)</span>（3）は、2 の和の段に入る。</p></li>
+<li><p><strong>比較作用素と、行列式の合成の補題</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/General/Groups/FiniteProductCancellation.lean#L117"><code>Finset.norm_map_inv_pow_mul_prod_le</code></a>）は、4 と 5 で共有。</p></li>
+<li><p>7 の枠組みは、保型形式もテータも使わない。文献の名前が注釈に在るのは、主に 4・5（<span class="math inline">\(L\)</span> 値、鋭さ）、3（二次モーメント）、7（行列式の評価）である。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="4.7.13" id="int:MI-ch3-uncertain"><p class="env-head"><span class="env-name">解釈 4.7.13</span><span class="env-title">（この前置きの、確かでない所）</span></p>
+
+<ul>
+<li><p><strong>根拠の定理の一覧</strong>（<span class="ref">ここ</span>）：正規形 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean#L382"><code>CyclotomicTower.Parameters.hasNormalForm_atRoot</code></a>、シーソー恒等式 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L1191"><code>New.Data.seesaw_identity</code></a>、周期の分母 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/LastPathBounds.lean#L112"><code>ThetaLift.IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing</code></a> などは、主張だけ見た。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a> は、主張も見ていない。jet の大きさの、1（定理 A(a)）と 4（<span class="math inline">\(F\)</span> の無限素点）の評価が、共通の補題を経るかは、確かめていない。<span class="math inline">\(p_N\)</span> での損（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L29"><code>ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting</code></a>）と例外の素数の欄の「何を言うか」は、指数の形だけを書き、損の量の式は写していない。</p></li>
+</ul>
+</div>
+<div class="toc"><h3>目次</h3><ol><li><a href="part-assembly.html">1　主張と、不等式が出る仕組み</a><ol><li><a href="sec-MI-statement.html">1.1　示すこと</a></li><li><a href="sec-MI-route.html">1.2　証明の道筋</a></li><li><a href="sec-MI-tool.html">1.3　積公式と、抽象的な形</a></li><li><a href="sec-MI-product.html">1.4　測る数 <span class="math inline">\(W\)</span> と、六つの項</a></li><li><a href="sec-MI-cancel-remain.html">1.5　何が消えて、何が残るか</a></li><li><a href="sec-MI-why-m.html">1.6　なぜ、<span class="math inline">\(m\)</span> 本か</a></li><li><a href="sec-MI-to-primes.html">1.7　<span class="math inline">\(\mathrm{rem}\)</span> は、素数の和の剰余で書ける</a></li><li><a href="sec-MI-reading-guide.html">1.8　この先の読み方</a></li></ol></li><li><a href="part-stage.html">2　舞台：データ、空間、量</a><ol><li><a href="sec-stage-data.html">2.1　データ：数と体、三つの特別な素数</a></li><li><a href="sec-stage-spaces.html">2.2　空間：二つの列、符号、保型形式</a></li><li><a href="sec-stage-maps.html">2.3　写像：ポアンカレ写像と、目標への写像</a></li><li><a href="sec-stage-quantities.html">2.4　量：大きさ、割り切れ方、利得</a></li><li><a href="sec-MI-application.html">2.5　当てはめ：抽象的な形との対応</a></li></ol></li><li><a href="part-tools.html">3　テータ持ち上げたち</a><ol><li><a href="sec-lifts-overview.html">3.1　テータ持ち上げの全体像：出てくる持ち上げと、その関係</a></li><li><a href="sec-lifts-data.html">3.2　持ち上げのデータと、辻褄を合わせるパラメータ</a></li><li><a href="sec-lift-jet.html">3.3　テータ持ち上げと jet を結ぶ原理</a></li><li><a href="sec-jet.html">3.4　jet の評価：持ち上げ一本の、大きさと割り切れ方</a></li></ol></li><li><a href="part-design.html">4　辻褄を合わせるパラメータ</a><ol><li><a href="sec-match-params.html">4.1　何と何を、合わせるか</a></li><li><a href="sec-accounts.html">4.2　量の勘定：超過、<span class="math inline">\(p_N\)</span>、利得、長さの上界</a></li><li><a href="sec-MI-m.html">4.3　<span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</a></li><li><a href="sec-three-primes-role.html">4.4　三つの特別な素数の、役目</a></li><li><a href="sec-MI-scales.html">4.5　大きさの条件と、誤差の出どころ</a></li><li><a href="sec-MI-primekinds.html">4.6　素数の種類：三つの側を、並べる</a></li><li><a href="sec-MI-assembly.html">4.7　組み立て：六つの段と、全体図</a></li></ol></li><li><a href="part-A.html">5　短いベクトルの長さ（無限素点）：定理 A(a)</a><ol><li><a href="sec-chain.html">5.1　上の列の反復持ち上げ（二つの証明に共通）</a></li><li><a href="sec-seesaw.html">5.2　シーソー恒等式</a></li><li><a href="sec-stateAa.html">5.3　定理 A(a)：大きさ</a></li><li><a href="sec-connect.html">5.4　定理 A(a) の証明</a></li></ol></li><li><a href="part-Ab.html">6　短いベクトルの指数（有限素点）：定理 A(b)</a><ol><li><a href="sec-stateAb.html">6.1　定理 A(b)：割り切れ方</a></li><li><a href="sec-compare.html">6.2　二つの証明の対応</a></li><li><a href="sec-proofAb.html">6.3　定理 A(b) の証明</a></li><li><a href="sec-elemdiv.html">6.4　単因子の定理</a></li><li><a href="sec-unverified.html">6.5　確かめていない所</a></li></ol></li><li><a href="part-B.html">7　短いベクトルが張ること：定理 B と、ポアンカレ写像</a><ol><li><a href="sec-MI-spanning.html">7.1　定理 B：張ること（線形代数と、当てはめ）</a></li><li><a href="sec-B-assembly.html">7.2　張ること（定理 B）：証明の組み立て</a></li><li><a href="part-PM.html">7.3　ポアンカレ写像：ほぼ等長と、二次モーメント</a></li><li><a href="sec-MI-translates.html">7.4　なぜ、平行移動した像を使うのか</a></li></ol></li><li><a href="part-C.html">8　体積の逆数 <span class="math inline">\(F\)</span></a><ol><li><a href="sec-F-what.html">8.1　<span class="math inline">\(F\)</span> とは何か</a></li><li><a href="sec-C-flow.html">8.2　全体の流れ：同じ内積公式を、二回、逆の向きに使う</a></li><li><a href="sec-C-auxspaces.html">8.3　補助の空間</a></li><li><a href="sec-C-steps123.html">8.4　段 (1)〜(3)：体積を、一本ずつの持ち上げの体積に分ける</a></li><li><a href="sec-C-chain.html">8.5　反復持ち上げの行列式</a></li><li><a href="sec-C-comparison.html">8.6　段 (4)：比較作用素。<span class="math inline">\(Z_j\)</span> の比を、<span class="math inline">\(L\)</span> 値の比に直す</a></li><li><a href="sec-C-step5.html">8.7　段 (5)：<span class="math inline">\(L\)</span> 値を、小さい持ち上げのノルムに戻す</a></li><li><a href="sec-C-hecke.html">8.8　ヘッケ値の比</a></li><li><a href="sec-C-step6.html">8.9　段 (6)：小さい持ち上げを、jet で測る</a></li><li><a href="sec-C-liftcost.html">8.10　持ち上げ一本の費用</a></li><li><a href="sec-C-wheretwists.html">8.11　良いひねりは、どこで効くか</a></li><li><a href="sec-C-squares.html">8.12　交換の正方形</a></li><li><a href="sec-C-qa.html">8.13　質疑と調査で、整理し直したこと（2026-12-04）</a></li><li><a href="sec-C-open.html">8.14　分かっていないこと</a></li><li><a href="sec-stateC.html">8.15　今の Lean の形：定理 C</a></li></ol></li><li><a href="part-twists.html">9　良いひねり</a><ol><li><a href="sec-C-goodtwists.html">9.1　良いひねりの族（良いひねりのまとまりの出口）</a></li><li><a href="sec-C-twistproof.html">9.2　良いひねりの存在：証明</a></li></ol></li><li><a href="part-aux.html">10　補うベクトル：補助の形式</a><ol><li><a href="sec-C-aux.html">10.1　補助の保型形式</a></li></ol></li><li><a href="part-notes.html">A　記録：調べた経過と、定義の形についての議論</a><ol><li><a href="sec-history.html">A.1　調べた経過と、訂正</a></li><li><a href="sec-C-defissue.html">A.2　論点の記録：指数と高さを、量にしたこと</a></li></ol></li><li><a href="sec-symbols.html">B　記号の表</a><ol></ol></li><li><a href="part-origin.html">C　発想の経緯</a><ol><li><a href="sec-design-origin.html">C.1　発想の経緯：著者の言葉から</a></li></ol></li></ol></div>
+<div class="pager"><span></span><span><a href="part-assembly.html">1 主張と、不等式が出る仕組み →</a></span></div></main></div></body></html>

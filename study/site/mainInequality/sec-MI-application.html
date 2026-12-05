@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3.3 当てはめ：設定と、七つの仮定の実現 — 主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<title>2.5 当てはめ：抽象的な形との対応 — 主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、話の軸</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-framework.html" class=""><span class="no">3</span>抽象的な形と、当てはめ</a><ol><li><a href="sec-MI-abstract.html" class=""><span class="no">3.1</span>抽象的な形：不等式が出る仕組み</a></li><li><a href="sec-C-lattice.html" class=""><span class="no">3.2</span>Lean の部品：指数、一つの <span class="math inline">\(\iota\)</span> での評価、積公式</a></li><li><a href="sec-MI-application.html" class="cur"><span class="no">3.3</span>当てはめ：設定と、七つの仮定の実現</a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">3.4</span>入力：具体的な数</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">3.5</span>組み立て：六つの段</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">3.6</span>六つの項と、根拠の定理</a></li><li><a href="sec-MI-check.html" class=""><span class="no">3.7</span>確かめ：現実の形に、数を入れる</a></li></ol></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">5</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">6</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">8</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">9</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">10</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">11</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
-<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-framework.html">3 抽象的な形と、当てはめ</a></div>
-<h2 id="sec:MI-application"><span class="secno" data-lv="1">3.3</span> 当てはめ：設定と、七つの仮定の実現</h2>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a><ol><li><a href="sec-stage-data.html" class=""><span class="no">2.1</span>データ：数と体、三つの特別な素数</a></li><li><a href="sec-stage-spaces.html" class=""><span class="no">2.2</span>空間：二つの列、符号、保型形式</a></li><li><a href="sec-stage-maps.html" class=""><span class="no">2.3</span>写像：ポアンカレ写像と、目標への写像</a></li><li><a href="sec-stage-quantities.html" class=""><span class="no">2.4</span>量：大きさ、割り切れ方、利得</a></li><li><a href="sec-MI-application.html" class="cur"><span class="no">2.5</span>当てはめ：抽象的な形との対応</a></li></ol></li><li><a href="part-tools.html" class=""><span class="no">3</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">4</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">5</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">7</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">8</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">9</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">10</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-stage.html">2 舞台：データ、空間、量</a></div>
+<h2 id="sec:MI-application"><span class="secno" data-lv="1">2.5</span> 当てはめ：抽象的な形との対応</h2>
 <p><span class="anchor"></span></p>
-<p>抽象的な形（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>）の「現実の形」に、具体的な対象と数を入れると、主不等式が、本当に出るかを、確かめる。使う定理（仮定 (H1)〜(H7) を実現するもの）は、後の節（<a class="ref" href="#sec:MI-H-setting">3.3.1</a>〜<a class="ref" href="#sec:MI-H7">3.3.8</a>）に、仮定ごとに置く。</p>
+<p>抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">1.3.2</a>）の「現実の形」に、具体的な対象と数を入れると、主不等式が、本当に出るかを、確かめる（数を入れた計算は、<a class="ref" href="part-design.html#part:design">4</a> の終わりの <a class="ref" href="sec-MI-assembly.html#sec:MI-check">4.7.2</a>）。使う定理（仮定 (H1)〜(H7) を実現するもの）は、下の小節（<a class="ref" href="#sec:MI-H-setting">2.5.1</a>〜<a class="ref" href="#sec:MI-H7">2.5.8</a>）に、仮定ごとに置く。</p>
 <p><strong>具体的な入力との対応。</strong></p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -30,38 +30,38 @@
 <td style="text-align: left;">定義 <a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a>、<a class="ref" href="sec-stage-maps.html#def:lower">2.3.2</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Rem}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(m\cdot\mathrm{rem}\)</span>（素数の分布のズレ）</td>
 <td style="text-align: left;">解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-excess">2.4.4</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(M\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{Main}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span>（短い行の、大きさ <span class="math inline">\(-\)</span> 割り切れ方）</td>
 <td style="text-align: left;">解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-main-vs-smain">2.4.7</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(G\)</span>、<span class="math inline">\(\hat{G}\)</span></td>
 <td style="text-align: left;">利得の和 <span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> と、整数に丸めた <span class="math inline">\(\sum_pg_p\log p\)</span></td>
-<td style="text-align: left;">解釈 <a class="ref" href="sec-accounts.html#int:MI-ell-detail">5.2.4</a></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-accounts.html#int:MI-ell-detail">4.2.4</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(H1)</td>
 <td style="text-align: left;">反復持ち上げの行列式の等式。<span class="math inline">\(F\)</span> は、<span class="math inline">\(L\)</span> 値の比などから、式で作る</td>
-<td style="text-align: left;">ラリスの内積公式（等式）。<a class="ref" href="sec-C-chain.html#sec:C-chain">9.5</a></td>
+<td style="text-align: left;">ラリスの内積公式（等式）。<a class="ref" href="sec-C-chain.html#sec:C-chain">8.5</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(H2)</td>
 <td style="text-align: left;"><span class="math inline">\(F(1)\)</span> の、無限素点での大きさ</td>
-<td style="text-align: left;">内積公式による、主な組の持ち上げのノルムの正確な値（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/UntwistedPairNorm.lean#L97"><code>ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le</code></a>。単調性で <span class="math inline">\(w(\tau)\)</span> に下げる所だけ不等式。<a class="ref" href="sec-C-flow.html#sec:C-flow">9.2</a>）</td>
+<td style="text-align: left;">内積公式による、主な組の持ち上げのノルムの正確な値（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/UntwistedPairNorm.lean#L97"><code>ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le</code></a>。単調性で <span class="math inline">\(w(\tau)\)</span> に下げる所だけ不等式。<a class="ref" href="sec-C-flow.html#sec:C-flow">8.2</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(H3)</td>
 <td style="text-align: left;">良いひねりの存在と、<span class="math inline">\(F(\xi_\iota)\)</span> の <span class="math inline">\(p\)</span> 進の大きさ</td>
-<td style="text-align: left;">ガロア表現の側の議論（<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">10.1</a>）。主な組の分は、jet の鋭さ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Sharpness/AdmissibleData.lean#L371"><code>sharpnessVacuumScale_spec</code></a>。解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a>）</td>
+<td style="text-align: left;">ガロア表現の側の議論（<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">9.1</a>）。主な組の分は、jet の鋭さ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Sharpness/AdmissibleData.lean#L371"><code>sharpnessVacuumScale_spec</code></a>。解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">3.3.6</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(H4<span class="math inline">\(&#39;\)</span>)</td>
-<td style="text-align: left;">短い形式が、<span class="math inline">\(n \ge (1 - 4/b^2)\,d\)</span> 本</td>
+<td style="text-align: left;">短い形式が、<span class="math inline">\(n \ge (1 - 4/b^2)\,\mathrm{dim}\)</span> 本</td>
 <td style="text-align: left;">定理 A(a) と定理 B。<strong>上回り（シーソー）は、ここで使う</strong></td>
 </tr>
 <tr class="odd">
@@ -71,8 +71,8 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">(H6)</td>
-<td style="text-align: left;">補助の形式。<span class="math inline">\(\beta = b_{\mathrm{aux}}\)</span>、<span class="math inline">\(\sum_pc_p\log p = b_\gamma\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-C-aux.html#sec:C-aux">11.1</a></td>
+<td style="text-align: left;">補助の形式。大きさ <span class="math inline">\(b_{\mathrm{aux}}\)</span>、<span class="math inline">\(\sum_pc_p\log p = b_\gamma\)</span></td>
+<td style="text-align: left;"><a class="ref" href="sec-C-aux.html#sec:C-aux">10.1</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(H7)</td>
@@ -82,10 +82,10 @@
 </tbody>
 </table></div>
 </div>
-<div class="env ex" data-num="3.3.1"><p class="env-head"><span class="env-name">解釈 3.3.1</span><span class="env-title">（上の列（四角形）と、補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span> は、主張には現れない）</span></p>
-<p>上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>（シーソーの四角形の上の辺）は、(H4<span class="math inline">\(&#39;\)</span>)、(H5<span class="math inline">\(&#39;\)</span>) を示すための道具である。補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span>（<a class="ref" href="sec-C-auxspaces.html#sec:C-auxspaces">9.3</a>）は、体積の側、(H1)〜(H3) を示すための道具である。主張は、下の列 <span class="math inline">\(\Theta_\psi\)</span> と目標の空間 <span class="math inline">\(\mathcal{T}\)</span> だけで述べられ、どちらも、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">3.5</a>）の六つの段は、現実の形の証明に、具体的な数を入れたものである。</p>
+<div class="env ex" data-num="2.5.1"><p class="env-head"><span class="env-name">解釈 2.5.1</span><span class="env-title">（上の列（四角形）と、補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span> は、主張には現れない）</span></p>
+<p>上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>（シーソーの四角形の上の辺）は、(H4<span class="math inline">\(&#39;\)</span>)、(H5<span class="math inline">\(&#39;\)</span>) を示すための道具である。補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span>（<a class="ref" href="sec-C-auxspaces.html#sec:C-auxspaces">8.3</a>）は、体積の側、(H1)〜(H3) を示すための道具である。主張は、下の列 <span class="math inline">\(\Theta_\psi\)</span> と目標の空間 <span class="math inline">\(\mathcal{T}\)</span> だけで述べられ、どちらも、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">4.7</a>）の六つの段は、現実の形の証明に、具体的な数を入れたものである。</p>
 </div>
-<h3 id="zztok721zz-設定の実現"><span class="secno" data-lv="2">3.3.1</span> 設定の実現</h3>
+<h3 id="zztok712zz-設定の実現"><span class="secno" data-lv="2">2.5.1</span> 設定の実現</h3>
 <p><span class="anchor" id="sec:MI-H-setting"></span></p>
 <p>抽象的な形の設定（空間、ひねり、写像、整な構造、許されるひねり、ノルム）を、実際には、次のように取る。</p>
 <div class="center">
@@ -104,24 +104,24 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(V\)</span>、<span class="math inline">\(d\)</span></td>
-<td style="text-align: left;">目標の保型形式の空間 <span class="math inline">\(\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span>、<span class="math inline">\(d = \dim\mathcal{T}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(V\)</span>、<span class="math inline">\(\mathrm{dim}\)</span></td>
+<td style="text-align: left;">目標の保型形式の空間 <span class="math inline">\(\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span>、<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span></td>
 <td style="text-align: left;">定義 <a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Tw}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(m\)</span> 重のひねり <span class="math inline">\(\mathrm{Tw}^{(m)}\)</span>（馴分岐の指標で、導手の素点で <span class="math inline">\(\psi^n \ne 1\)</span>、<span class="math inline">\(1 \le n \le m\)</span>）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-C-goodtwists.html#def:C-twists">10.1.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-C-goodtwists.html#def:C-twists">9.1.1</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(T_\psi\)</span>、<span class="math inline">\(W_\psi\)</span></td>
 <td style="text-align: left;">ひねった、下の反復持ち上げ <span class="math inline">\(\Theta_\psi\)</span>。行き先は、定値の空間 <span class="math inline">\(Y_m\)</span> の上の、<span class="math inline">\(\psi\)</span> のレベルと指標の形式</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stage-maps.html#def:lower">2.3.2</a>、<a class="ref" href="sec-chain.html#def:twists">6.1.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stage-maps.html#def:lower">2.3.2</a>、<a class="ref" href="sec-chain.html#def:twists">5.1.1</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\Lambda_{\psi,\iota}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\iota\)</span> で整な形式（値のゲージが <span class="math inline">\(1\)</span> 以下）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stateAb.html#def:integral">7.1.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stateAb.html#def:integral">6.1.1</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(p\)</span> で許される</td>
@@ -131,50 +131,114 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\|\cdot\|_\sigma\)</span></td>
 <td style="text-align: left;">共役のノルム（二乗和のノルム）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stateAa.html#def:norms">6.3.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stateAa.html#def:norms">5.3.1</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">体積、指数</td>
 <td style="text-align: left;"><span class="math inline">\(Z(\psi) = \det(\Theta_\psi^{*}\Theta_\psi)\)</span>、小行列式のノルム <span class="math inline">\(N_{\iota,\psi}\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-C-lattice.html#def:C-volume">3.2.1</a>、<a class="ref" href="sec-stateAb.html#def:index">7.1.4</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-MI-tool.html#def:C-volume">1.3.8</a>、<a class="ref" href="sec-stateAb.html#def:index">6.1.4</a></td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <p>Lean では、これが、ひねり付きの格子 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/TargetLattice.lean#L46"><code>Data.targetLattice</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/TargetLattice.lean"><span class="src">New/ThetaLift/LowerRow/TargetLattice.lean</span></a>）である。「<span class="math inline">\(\bar\iota\)</span> で整なものと、<span class="math inline">\(\iota\)</span> で整なものの内積は整」は、<span class="math inline">\(Y_m\)</span> のレベルが十分小さい（類の固定群が自明）ことから出る。データ、空間、形式の定義は、<a class="ref" href="part-stage.html#part:stage">2</a> にある。</p>
-<h3 id="zztok735zz-仮定-h1体積の等式"><span class="secno" data-lv="2">3.3.2</span> 仮定 (H1)：体積の等式</h3>
+<h3 id="zztok726zz-仮定-h1体積の等式"><span class="secno" data-lv="2">2.5.2</span> 仮定 (H1)：体積の等式</h3>
 <p><span class="anchor" id="sec:MI-H1"></span></p>
 <p><strong>言っていること。</strong>関数 <span class="math inline">\(F\)</span> があって、<span class="math inline">\(F(\psi)\,Z(\psi)\)</span> が、ひねり <span class="math inline">\(\psi\)</span> によらない。<span class="math inline">\(F\)</span> は、ひねった体積 <span class="math inline">\(Z(\psi)\)</span> を、ひねらない体積 <span class="math inline">\(Z(1)\)</span> に換算する係数で、一つの数 <span class="math inline">\(W\)</span> を、ひねらない形と、ひねった形の、二通りに書けるようにする（解釈 <a class="ref" href="sec-MI-product.html#int:MI-product">1.4.1</a>）。</p>
-<p><strong>実現。</strong>反復持ち上げの行列式の等式（補題 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">9.5.2</a>）から、<span class="math inline">\(F\)</span> を、式で作る（定義 <a class="ref" href="sec-C-chain.html#def:C-F">9.5.3</a>。持ち上げ一本ごとの <span class="math inline">\(F_j\)</span> の積と、スカラーの比）。根拠は、ラリスの内積公式で、等式である：体積が、<span class="math inline">\(L\)</span> 値の積に書ける。場所は、<a class="ref" href="sec-C-chain.html#sec:C-chain">9.5</a>、<a class="ref" href="sec-C-liftcost.html#sec:C-liftcost">9.10</a>。</p>
-<h3 id="zztok742zz-仮定-h2体積の下界"><span class="secno" data-lv="2">3.3.3</span> 仮定 (H2)：体積の下界</h3>
+<p><strong>実現。</strong>反復持ち上げの行列式の等式（補題 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">8.5.2</a>）から、<span class="math inline">\(F\)</span> を、式で作る（定義 <a class="ref" href="sec-C-chain.html#def:C-F">8.5.3</a>。持ち上げ一本ごとの <span class="math inline">\(F_j\)</span> の積と、スカラーの比）。根拠は、ラリスの内積公式で、等式である：体積が、<span class="math inline">\(L\)</span> 値の積に書ける。場所は、<a class="ref" href="sec-C-chain.html#sec:C-chain">8.5</a>、<a class="ref" href="sec-C-liftcost.html#sec:C-liftcost">8.10</a>。</p>
+<h3 id="zztok733zz-仮定-h2体積の下界"><span class="secno" data-lv="2">2.5.3</span> 仮定 (H2)：体積の下界</h3>
 <p><span class="anchor" id="sec:MI-H2"></span></p>
-<p><strong>言っていること。</strong><span class="math inline">\(F(1)\)</span> は、無限素点で小さい：<span class="math inline">\(|\sigma(F(1))| \le e^{-d\cdot M + E}\)</span>。<span class="math inline">\(F(1)\)</span> は、ひねらない体積の、正規化した逆数なので、「体積は <span class="math inline">\(e^{d\cdot M}\)</span> の程度以上」という、体積の下界である。ここで、<span class="math inline">\(M = \mathrm{main}\)</span>（短い行の、大きさ <span class="math inline">\(-\)</span> 割り切れ方）が出る。</p>
-<p><strong>実現。</strong><span class="math inline">\(F\)</span> の三つの性質のうちの、無限素点での評価（補題 <a class="ref" href="sec-C-chain.html#lem:C-chainF">9.5.4</a>、定理 <a class="ref" href="sec-C-liftcost.html#thm:C-liftcost">9.10.3</a>）。<span class="math inline">\(L\)</span> 値を、小さい持ち上げ（<span class="math inline">\(U(1)\)</span> から定値の <span class="math inline">\(U(2z)\)</span> へ）のノルムに戻し、jet で測る（<a class="ref" href="sec-C-flow.html#sec:C-flow">9.2</a>、解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-main-vs-smain">2.4.7</a>）。誤差は、(H3) の素点ごとの分と合わせて、<span class="math inline">\(E + \sum_pa_p\log p \le d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})\)</span> の形で出る。</p>
-<p><strong>誤差の分け方。</strong><span class="math inline">\(F(1)\)</span> の無限素点での上界は <span class="math inline">\(|\sigma(F(1))| \le e^{A_\infty}\)</span> で、<span class="math inline">\(A_\infty\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean#L156"><code>ThetaLift.chainReciprocalArchLogBound</code></a>： <span class="math display">\[A_\infty \;=\; m\,d\Bigl(3fmb(\log b)^2 + k\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr)\Bigr) .\]</span> (H2) の形 <span class="math inline">\(e^{-d\cdot M + E}\)</span> に合わせて、<span class="math inline">\(E = A_\infty + d\cdot\mathrm{main}\)</span> と置く（Lean の <code>archError</code>）。素点ごとの分 <span class="math inline">\(a_p\log p\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean#L170"><code>ThetaLift.chainReciprocalLocalLogBound</code></a> で、その和の上界は <span class="math inline">\(d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) - E\)</span> と置く（Lean の <code>finiteError</code>）。これが上界になるのは、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L513"><code>New.Data.chainReciprocalLogBound_add_sum_le</code></a> による： <span class="math display">\[A_\infty + \sum_{p \in U}a_p\log p \;\le\; d\,\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr) .\]</span> <span class="math inline">\(A_\infty\)</span> の中の <span class="math inline">\(-m\,k\,d\sum_\tau s_\infty(w(\tau))\)</span> と、素点ごとの分の中の素数の和が、この補題の最後の等式の段で合わさって、<span class="math inline">\(-d\cdot\mathrm{main}\)</span> になる（二つの上界が別々に在ることと、素点の種類ごとの打ち消しは、解釈 <a class="ref" href="sec-MI-assembly.html#int:MI-story-in-lean">3.5.4</a>、<a class="ref" href="sec-MI-assembly.html#int:MI-shortrows">3.5.2</a>）。</p>
-<h3 id="zztok753zz-仮定-h3良いひねり"><span class="secno" data-lv="2">3.3.4</span> 仮定 (H3)：良いひねり</h3>
+<p><strong>言っていること。</strong><span class="math inline">\(F(1)\)</span> は、無限素点で小さい：<span class="math inline">\(|\sigma(F(1))| \le e^{-\mathrm{dim}\cdot \mathrm{Main} + \mathrm{err}}\)</span>。<span class="math inline">\(F(1)\)</span> は、ひねらない体積の、正規化した逆数なので、「体積は <span class="math inline">\(e^{\mathrm{dim}\cdot \mathrm{Main}}\)</span> の程度以上」という、体積の下界である。ここで、<span class="math inline">\(\mathrm{Main} = \mathrm{main}\)</span>（短い行の、大きさ <span class="math inline">\(-\)</span> 割り切れ方）が出る。</p>
+<p><strong>実現。</strong><span class="math inline">\(F\)</span> の三つの性質のうちの、無限素点での評価（補題 <a class="ref" href="sec-C-chain.html#lem:C-chainF">8.5.4</a>、定理 <a class="ref" href="sec-C-liftcost.html#thm:C-liftcost">8.10.3</a>）。<span class="math inline">\(L\)</span> 値を、小さい持ち上げ（<span class="math inline">\(U(1)\)</span> から定値の <span class="math inline">\(U(2z)\)</span> へ）のノルムに戻し、jet で測る（<a class="ref" href="sec-C-flow.html#sec:C-flow">8.2</a>、解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-main-vs-smain">2.4.7</a>）。誤差は、(H3) の素点ごとの分と合わせて、<span class="math inline">\(\mathrm{err} + \sum_p\mathrm{err}_p\log p \le \mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})\)</span> の形で出る。</p>
+<p><strong>誤差の分け方。</strong><span class="math inline">\(F(1)\)</span> の無限素点での上界は <span class="math inline">\(|\sigma(F(1))| \le e^{A_\infty}\)</span> で、<span class="math inline">\(A_\infty\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean#L156"><code>ThetaLift.chainReciprocalArchLogBound</code></a>： <span class="math display">\[A_\infty \;=\; m\,\mathrm{dim}\Bigl(3fmb(\log b)^2 + k\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr)\Bigr) .\]</span> (H2) の形 <span class="math inline">\(e^{-\mathrm{dim}\cdot \mathrm{Main} + \mathrm{err}}\)</span> に合わせて、<span class="math inline">\(\mathrm{err} = A_\infty + \mathrm{dim}\cdot\mathrm{main}\)</span> と置く（Lean の <code>archError</code>）。素点ごとの分 <span class="math inline">\(\mathrm{err}_p\log p\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean#L170"><code>ThetaLift.chainReciprocalLocalLogBound</code></a> で、その和の上界は <span class="math inline">\(\mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) - \mathrm{err}\)</span> と置く（Lean の <code>finiteError</code>）。これが上界になるのは、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L513"><code>New.Data.chainReciprocalLogBound_add_sum_le</code></a> による： <span class="math display">\[A_\infty + \sum_{p \in U}\mathrm{err}_p\log p \;\le\; \mathrm{dim}\,\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr) .\]</span> <span class="math inline">\(A_\infty\)</span> の中の <span class="math inline">\(-m\,k\,\mathrm{dim}\sum_\tau s_\infty(w(\tau))\)</span> と、素点ごとの分の中の素数の和が、この補題の最後の等式の段で合わさって、<span class="math inline">\(-\mathrm{dim}\cdot\mathrm{main}\)</span> になる（二つの上界が別々に在ることと、素点の種類ごとの打ち消しは、解釈 <a class="ref" href="sec-MI-assembly.html#int:MI-story-in-lean">4.7.4</a>、<a class="ref" href="sec-MI-assembly.html#int:MI-shortrows">4.7.2</a>）。</p>
+<h3 id="zztok744zz-仮定-h3良いひねり"><span class="secno" data-lv="2">2.5.4</span> 仮定 (H3)：良いひねり</h3>
 <p><span class="anchor" id="sec:MI-H3"></span></p>
 <p><strong>言っていること。</strong>素点 <span class="math inline">\(\iota\)</span>（<span class="math inline">\(p\)</span> の上）ごとに、<span class="math inline">\(p\)</span> で許されるひねり <span class="math inline">\(\xi_\iota\)</span> があって、<span class="math inline">\(F(\xi_\iota)\)</span> が、<span class="math inline">\(\iota\)</span> で、あまり大きくない。ひねった体積が、<span class="math inline">\(p\)</span> で、割れすぎないことに当たる。ひねりは、<span class="math inline">\(\iota\)</span> ごとに選ぶ：すべての素数に同時に効く、一つのひねりは、作っていない。</p>
-<p><strong>実現。</strong>良いひねりの族の存在（定理 <a class="ref" href="sec-C-goodtwists.html#thm:C-goodtwists">10.1.9</a>。<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">10.1</a>）。条件は、導手が <span class="math inline">\(p\)</span> と素、<span class="math inline">\(L\)</span> 値の比の逆数が <span class="math inline">\(p\)</span> で <span class="math inline">\(e^{\rho_p}\)</span> まで、射影の分母が <span class="math inline">\(\pi_p\)</span>、<span class="math inline">\(d_p\)</span> まで。素数ごとの数と、その和は、定義 <a class="ref" href="sec-C-goodtwists.html#def:C-localexp">10.1.5</a>、補題 <a class="ref" href="sec-C-goodtwists.html#lem:C-sums">10.1.10</a>。費用が出るのは、有限個の、難しい素数である（解釈 <a class="ref" href="sec-C-goodtwists.html#int:C-primekinds">10.1.12</a>）。証明は、ガロア表現の側の議論で、<a class="ref" href="sec-C-twistproof.html#sec:C-twistproof">10.2</a>。</p>
-<h3 id="zztok761zz-仮定-h4短いベクトル"><span class="secno" data-lv="2">3.3.5</span> 仮定 (H4<span class="math inline">\(&#39;\)</span>)：短いベクトル</h3>
+<p><strong>実現。</strong>良いひねりの族の存在（定理 <a class="ref" href="sec-C-goodtwists.html#thm:C-goodtwists">9.1.9</a>。<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">9.1</a>）。条件は、導手が <span class="math inline">\(p\)</span> と素、<span class="math inline">\(L\)</span> 値の比の逆数が <span class="math inline">\(p\)</span> で <span class="math inline">\(e^{\rho_p}\)</span> まで、射影の分母が <span class="math inline">\(\pi_p\)</span>、<span class="math inline">\(d_p\)</span> まで。素数ごとの数と、その和は、定義 <a class="ref" href="sec-C-goodtwists.html#def:C-localexp">9.1.5</a>、補題 <a class="ref" href="sec-C-goodtwists.html#lem:C-sums">9.1.10</a>。費用が出るのは、有限個の、難しい素数である（解釈 <a class="ref" href="sec-C-goodtwists.html#int:C-primekinds">9.1.12</a>）。証明は、ガロア表現の側の議論で、<a class="ref" href="sec-C-twistproof.html#sec:C-twistproof">9.2</a>。</p>
+<h3 id="zztok752zz-仮定-h4短いベクトル"><span class="secno" data-lv="2">2.5.5</span> 仮定 (H4<span class="math inline">\(&#39;\)</span>)：短いベクトル</h3>
 <p><span class="anchor" id="sec:MI-H4"></span></p>
-<p><strong>言っていること。</strong>一次独立な <span class="math inline">\(y_1, \dots, y_n \in \mathcal{T}\)</span> があって、送った先 <span class="math inline">\(\Theta_1y_i\)</span> が、すべての無限素点で短い：<span class="math inline">\(\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}\)</span>、<span class="math inline">\(\ell = M - R + 2G + \varepsilon\)</span>。</p>
+<p><strong>言っていること。</strong>一次独立な <span class="math inline">\(y_1, \dots, y_n \in \mathcal{T}\)</span> があって、送った先 <span class="math inline">\(\Theta_1y_i\)</span> が、すべての無限素点で短い：<span class="math inline">\(\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}\)</span>、<span class="math inline">\(\ell = \mathrm{Main} - \mathrm{Rem} + 2G + \varepsilon\)</span>。</p>
 <p><strong>実現。</strong>二つの定理を合わせる。</p>
 <ul>
-<li><p><strong>定理 A(a)</strong>（<a class="ref" href="sec-stateAa.html#sec:stateAa">6.3</a>）：源の形式 <span class="math inline">\(\varphi\)</span> で、整で、<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}\)</span> となるものが、分岐した源の空間を張る。上回り（シーソー恒等式）で、jet の行列の積に直して測る（解釈 <a class="ref" href="sec-accounts.html#int:MI-ell-detail">5.2.4</a>）。</p></li>
-<li><p><strong>定理 B</strong>（<a class="ref" href="sec-MI-spanning.html#sec:MI-spanning">8.1</a>）：平行移動した像 <span class="math inline">\(s\mathfrak{p}\)</span>（<span class="math inline">\(s \in t\)</span>）を合わせると、<span class="math inline">\(\mathcal{T}\)</span> の <span class="math inline">\((1 - 4/b^2)\)</span> 倍以上の次元を張る。</p></li>
+<li><p><strong>定理 A(a)</strong>（<a class="ref" href="sec-stateAa.html#sec:stateAa">5.3</a>）：源の形式 <span class="math inline">\(\varphi\)</span> で、整で、<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}\)</span> となるものが、分岐した源の空間を張る。上回り（シーソー恒等式）で、jet の行列の積に直して測る（解釈 <a class="ref" href="sec-accounts.html#int:MI-ell-detail">4.2.4</a>）。</p></li>
+<li><p><strong>定理 B</strong>（<a class="ref" href="sec-MI-spanning.html#sec:MI-spanning">7.1</a>）：平行移動した像 <span class="math inline">\(s\mathfrak{p}\)</span>（<span class="math inline">\(s \in t\)</span>）を合わせると、<span class="math inline">\(\mathcal{T}\)</span> の <span class="math inline">\((1 - 4/b^2)\)</span> 倍以上の次元を張る。</p></li>
 </ul>
-<p>その像の中から、一次独立な族を、<span class="math inline">\(n \ge (1 - 4/b^2)\,d\)</span> 本選ぶ（組み立ての段 (1)）。<span class="math inline">\(R = m\cdot\mathrm{rem}\)</span>、<span class="math inline">\(M = \mathrm{main}\)</span>、<span class="math inline">\(G\)</span> は利得の和（解釈 <a class="ref" href="sec-accounts.html#int:MI-gain">5.2.3</a>）、<span class="math inline">\(\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\)</span>。</p>
-<h3 id="zztok767zz-仮定-h5指数"><span class="secno" data-lv="2">3.3.6</span> 仮定 (H5<span class="math inline">\(&#39;\)</span>)：指数</h3>
+<p>その像の中から、一次独立な族を、<span class="math inline">\(n \ge (1 - 4/b^2)\,\mathrm{dim}\)</span> 本選ぶ（組み立ての段 (1)）。<span class="math inline">\(\mathrm{Rem} = m\cdot\mathrm{rem}\)</span>、<span class="math inline">\(\mathrm{Main} = \mathrm{main}\)</span>、<span class="math inline">\(G\)</span> は利得の和（解釈 <a class="ref" href="sec-accounts.html#int:MI-gain">4.2.3</a>）、<span class="math inline">\(\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\)</span>。</p>
+<h3 id="zztok758zz-仮定-h5指数"><span class="secno" data-lv="2">2.5.6</span> 仮定 (H5<span class="math inline">\(&#39;\)</span>)：指数</h3>
 <p><span class="anchor" id="sec:MI-H5"></span></p>
 <p><strong>言っていること。</strong>同じ族 <span class="math inline">\(y\)</span> について、素点 <span class="math inline">\(\iota\)</span> と、<span class="math inline">\(p\)</span> で許されるすべてのひねり <span class="math inline">\(\psi\)</span> で、指数が <span class="math inline">\(p^{e_p}\)</span> 以下。<span class="math inline">\(e_p\)</span> は、負になりうる：像が <span class="math inline">\(p^{g_p}\)</span> で割り切れる分、指数が小さくなる。</p>
-<p><strong>実現。</strong>定理 A(b)（<a class="ref" href="sec-stateAb.html#sec:stateAb">7.1</a>）。<span class="math inline">\(e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p\)</span>。素数について足すと、<span class="math inline">\(\sum_pe_p\log p \le d\,I_0 - n\,\hat{G}\)</span>（組み立ての段 (2)）。これも、上回りで測る：同じ jet の行列を、<span class="math inline">\(p\)</span> 進で評価する。損 <span class="math inline">\(\mathrm{err}_p\)</span> は、素数の種類ごとに決まる（定義 <a class="ref" href="sec-proofAb.html#def:Ab-kinds">7.3.8</a>）。</p>
-<h3 id="zztok771zz-仮定-h6補うベクトル"><span class="secno" data-lv="2">3.3.7</span> 仮定 (H6)：補うベクトル</h3>
+<p><strong>実現。</strong>定理 A(b)（<a class="ref" href="sec-stateAb.html#sec:stateAb">6.1</a>）。<span class="math inline">\(e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p\)</span>。素数について足すと、<span class="math inline">\(\sum_pe_p\log p \le \mathrm{dim}\,I_0 - n\,\hat{G}\)</span>（組み立ての段 (2)）。これも、上回りで測る：同じ jet の行列を、<span class="math inline">\(p\)</span> 進で評価する。損 <span class="math inline">\(\mathrm{err}_p\)</span> は、素数の種類ごとに決まる（定義 <a class="ref" href="sec-proofAb.html#def:Ab-kinds">6.3.8</a>）。</p>
+<h3 id="zztok762zz-仮定-h6補うベクトル"><span class="secno" data-lv="2">2.5.7</span> 仮定 (H6)：補うベクトル</h3>
 <p><span class="anchor" id="sec:MI-H6"></span></p>
-<p><strong>言っていること。</strong>短いベクトルは <span class="math inline">\(n &lt; d\)</span> 本しか無いので、残り <span class="math inline">\(d - n\)</span> 本を、別のベクトル <span class="math inline">\(z_i\)</span> で補う。<span class="math inline">\(z_i\)</span> は、短くはないが、大きさ（<span class="math inline">\(e^{\beta}\)</span>）と、整にするためのスカラー <span class="math inline">\(\gamma\)</span> の分母（<span class="math inline">\(p^{c_p}\)</span>）が、分かっている。</p>
-<p><strong>実現。</strong>補助の形式（<a class="ref" href="sec-C-aux.html#sec:C-aux">11.1</a>。定義 <a class="ref" href="sec-C-aux.html#def:C-aux">11.1.1</a>、定理 <a class="ref" href="sec-C-aux.html#thm:C-aux">11.1.2</a>、補題 <a class="ref" href="sec-C-aux.html#lem:C-auxheight">11.1.4</a>）。補助の形式が、<span class="math inline">\(\mathcal{T}\)</span> を張るので、どの族 <span class="math inline">\(y\)</span> にも、その中から選んで補える。<span class="math inline">\(\beta = b_{\mathrm{aux}}\)</span>、<span class="math inline">\(\sum_pc_p\log p = b_\gamma\)</span>。費用は <span class="math inline">\((d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b\)</span>（組み立ての段 (4)）。</p>
-<h3 id="zztok777zz-仮定-h7m-ge-0"><span class="secno" data-lv="2">3.3.8</span> 仮定 (H7)：<span class="math inline">\(M \ge 0\)</span></h3>
+<p><strong>言っていること。</strong>短いベクトルは <span class="math inline">\(n &lt; \mathrm{dim}\)</span> 本しか無いので、残り <span class="math inline">\(\mathrm{dim} - n\)</span> 本を、別のベクトル <span class="math inline">\(z_i\)</span> で補う。<span class="math inline">\(z_i\)</span> は、短くはないが、大きさ（<span class="math inline">\(e^{b_{\mathrm{aux}}}\)</span>）と、整にするためのスカラー <span class="math inline">\(\gamma\)</span> の分母（<span class="math inline">\(p^{c_p}\)</span>）が、分かっている。</p>
+<p><strong>実現。</strong>補助の形式（<a class="ref" href="sec-C-aux.html#sec:C-aux">10.1</a>。定義 <a class="ref" href="sec-C-aux.html#def:C-aux">10.1.1</a>、定理 <a class="ref" href="sec-C-aux.html#thm:C-aux">10.1.2</a>、補題 <a class="ref" href="sec-C-aux.html#lem:C-auxheight">10.1.4</a>）。補助の形式が、<span class="math inline">\(\mathcal{T}\)</span> を張るので、どの族 <span class="math inline">\(y\)</span> にも、その中から選んで補える。大きさは <span class="math inline">\(b_{\mathrm{aux}}\)</span>、<span class="math inline">\(\sum_pc_p\log p = b_\gamma\)</span>。費用は <span class="math inline">\((\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \le \mathrm{dim}\,b\)</span>（組み立ての段 (4)）。</p>
+<h3 id="zztok768zz-仮定-h7mathrmmain-ge-0"><span class="secno" data-lv="2">2.5.8</span> 仮定 (H7)：<span class="math inline">\(\mathrm{Main} \ge 0\)</span></h3>
 <p><span class="anchor" id="sec:MI-H7"></span></p>
-<p><strong>言っていること。</strong>体積の下界は <span class="math inline">\(d\cdot M\)</span>、長さの上界に出るのは <span class="math inline">\(n\cdot M\)</span> で、差 <span class="math inline">\((d - n)M\)</span> が残る。<span class="math inline">\(M \ge 0\)</span> なら、符号が有利なので、捨てられる。</p>
+<p><strong>言っていること。</strong>体積の下界は <span class="math inline">\(\mathrm{dim}\cdot \mathrm{Main}\)</span>、長さの上界に出るのは <span class="math inline">\(n\cdot \mathrm{Main}\)</span> で、差 <span class="math inline">\((\mathrm{dim} - n)\mathrm{Main}\)</span> が残る。<span class="math inline">\(\mathrm{Main} \ge 0\)</span> なら、符号が有利なので、捨てられる。</p>
 <p><strong>実現。</strong><span class="math inline">\(\mathrm{main} \ge 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L486"><code>mainAmount_nonneg</code></a>）。短い行の、大きさ <span class="math inline">\(-\)</span> 割り切れ方が、<span class="math inline">\(0\)</span> 以上であること。</p>
+<h3 id="zztok771zz-入力具体的な数"><span class="secno" data-lv="2">2.5.9</span> 入力：具体的な数</h3>
+<p><span class="anchor" id="sec:MI-inputs"></span></p>
+<h4 id="記号">記号。</h4>
+<p><span class="anchor" id="sec:MI-notation"></span>組み立てで使う記号：<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>（目標の次元）、<span class="math inline">\(n\)</span>（作る族の個数）、 <span class="math display">\[u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad L = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .\]</span></p>
+<p>証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、<a class="ref" href="part-tools.html#part:tools">3</a> と、第 III 部（<a class="ref" href="part-A.html#part:A">5</a>〜<a class="ref" href="part-aux.html#part:aux">10</a>）にある。数を入れた計算は、<a class="ref" href="sec-MI-assembly.html#sec:MI-check">4.7.2</a>。各入力の根拠の定理を、下の層まで並べた一覧は、<span class="ref">ここ</span>。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:93%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 36%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">入力</th>
+<th style="text-align: left;">渡すもの</th>
+<th style="text-align: left;">そこから来る量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">定理 B</td>
+<td style="text-align: left;">平行移動の集合 <span class="math inline">\(t \subset \bar{\mathsf G}\)</span></td>
+<td style="text-align: left;">個数：<span class="math inline">\(\#t\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\,\mathrm{dim} \le 5\,\mathrm{dim}\log(1 + 2b^2)\)</span>。不足：<span class="math inline">\(\mathrm{dim} - n \le 4\,\mathrm{dim}/b^2\)</span>（ほぼ等長の誤差の分 <span class="math inline">\(2\,\mathrm{dim}/b^2\)</span> と、源を分岐した形式に限る分 <span class="math inline">\(2\,\mathrm{dim}/b^2\)</span>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">定理 A(a)</td>
+<td style="text-align: left;">整で、すべての <span class="math inline">\(s\)</span>、<span class="math inline">\(\sigma\)</span> で <span class="math inline">\(\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}\)</span> となる <span class="math inline">\(\varphi\)</span> が、<span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span> を張る</td>
+<td style="text-align: left;"><span class="math inline">\(\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">定理 A(b)</td>
+<td style="text-align: left;">各 <span class="math inline">\(\iota\)</span> と、許されるひねり <span class="math inline">\(\psi\)</span> で、族の指数（小行列式のノルムの対数）<span class="math inline">\(\le e_p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">当てはめの中で取り出すもの</td>
+<td style="text-align: left;">体積の側の <span class="math inline">\(F\)</span> と、良いひねりの族（(H1)〜(H3)）。補助の形式（(H6)）</td>
+<td style="text-align: left;"><span class="math inline">\(E_{\mathrm{lift}}\)</span>、<span class="math inline">\(E_{\mathrm{scal}}\)</span>、<span class="math inline">\(b_{\mathrm{aux}}\)</span>、<span class="math inline">\(b_\gamma\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">アダマール（格子の定理の中）</td>
+<td style="text-align: left;">族の長さから、共体積 <span class="math inline">\(\le n\,\ell\)</span></td>
+<td style="text-align: left;">（足す量は無い）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>ここで <span class="math display">\[G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p\]</span> （<span class="math inline">\(\mathrm{gain}_p\)</span> は利得、<span class="math inline">\(g_p \in \mathbb{Z}\)</span> は、それを整数に丸めた、割り切れる指数）。ほかに、目標の次元 <span class="math inline">\(\mathrm{dim} &gt; 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean#L185"><code>targetDim_pos</code></a>）と、<span class="math inline">\(\mathrm{main} \ge 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L486"><code>mainAmount_nonneg</code></a>）を使う。</p>
+<p><strong>入力の側で、すでに丸めてある不等式</strong>（この文書の証明は、これらを、そのまま使う）： <span class="math display">\[\begin{aligned}
+  \log B_0 &amp;\le u, &amp; E_{\mathrm{comp}} &amp;\le u, &amp; \log K_{\mathrm{cl}} &amp;\le x^{99}, \\
+  G - \hat{G} &amp;\le u + b, &amp; \sum_{p \in U}\mathrm{err}_p\log p &amp;\le u .\end{aligned}\]</span></p>
+<div class="env ex" data-num="2.5.2" id="int:MI-ch2-uncertain"><p class="env-head"><span class="env-name">解釈 2.5.2</span><span class="env-title">（この章の、確かでない所）</span></p>
 
-<div class="pager"><span><a href="sec-C-lattice.html">← 3.2 Lean の部品：指数、一つの \(\iota\) での評価、積公式</a></span><span><a href="sec-MI-inputs.html">3.4 入力：具体的な数 →</a></span></div></main></div></body></html>
+<ul>
+<li><p><strong>量の意味</strong>（解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-excess">2.4.4</a>〜<a class="ref" href="sec-stage-quantities.html#int:MI-excess-shift">2.4.6</a>）。次のものは、書き手の計算で、Lean の補題と照らしていない：簡単な場合の式（解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-excess-classes">2.4.5</a>）、「<span class="math inline">\(\Phi\)</span> の全体での平均と、主項は同じ」と、<span class="math inline">\(\Phi_a\)</span> で足した時の数え方（解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-excess-shift">2.4.6</a>）。</p></li>
+<li><p><strong>「大きさと割り切れ方は、同じ階乗を、二つの側から見たもの」</strong>（解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-why">2.4.3</a>）は、書き手の理解で、Lean の主張として確かめたものではない（jet の評価の定理を読む時に、確かめる）。</p></li>
+<li><p><strong>符号の個数</strong>（定義 <a class="ref" href="sec-stage-spaces.html#def:MI-spaces">2.2.1</a> の表）は、手で数えたもの。</p></li>
+<li><p><strong>符号の、残る問い</strong>（解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-m-signs">2.2.2</a>）：パラメータを、中心と交互に置く理由（推測まで。解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">4.3.5</a>）。弦の真ん中が <span class="math inline">\(-p_N\)</span> である理由（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">4.3.5</a> に、調査の報告による説明がある）。空間 <span class="math inline">\(S\)</span> の正の個数 <span class="math inline">\(2m\)</span> は、条件を満たす範囲から選んだ一つで、それを確かめたのは手の計算まで（<a class="ref" href="sec-match-params.html#sec:match-params">4.1</a> の「比較作用素と、空間 <span class="math inline">\(S\)</span>」）。</p></li>
+<li><p><strong>書いていないもの</strong>：目標の空間の、無限素点での型（定義 <a class="ref" href="sec-stage-spaces.html#def:target">2.2.6</a> (2) のパラメータ <span class="math inline">\(\varsigma\)</span>）の式と、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> の構成（定義 <a class="ref" href="sec-stage-maps.html#def:lower">2.3.2</a>）。</p></li>
+<li><p><strong>(H7)</strong>：<span class="math inline">\(\mathrm{main} \ge 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L486"><code>mainAmount_nonneg</code></a>）の証明は、読んでいない。</p></li>
+<li><p><strong>仮定ごとの「実現」</strong>（<a class="ref" href="#sec:MI-H1">2.5.2</a>〜<a class="ref" href="#sec:MI-H7">2.5.8</a>）の確かさは、それを受け持つ章の、確かさの箱と、終わりの解釈による。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="sec-stage-quantities.html">← 2.4 量：大きさ、割り切れ方、利得</a></span><span><a href="part-tools.html">3 テータ持ち上げたち →</a></span></div></main></div></body></html>
