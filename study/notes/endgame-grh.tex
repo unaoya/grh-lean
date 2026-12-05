@@ -1240,6 +1240,17 @@ $d$ を $d\equiv7\pmod8$ の素数、$n$ を正の整数とする。このとき
 \]
 の形だけである（大きい項だけを残して和を下から抑える）。これを $t=T^{2\delta}$、$F(v)=J(c_{\psi,v},T)$ で使う。
 
+\begin{remark}[二乗平均で平均を抑え、平均で個数を抑える]\label{rem:cd-moments}
+\interp A-2 の評価は、二段になっている。$v$ を $0<v\le\lfloor T^2\rfloor$ の上で一様に取るときの平均を $\mathbb{E}_v$ と書く（和を、項の数で割ったもの。言葉の上の比喩で、確率論の道具は使わない。下の式は、$\lfloor T^2\rfloor$ と $T^2$ の違いを無視した、大づかみの形である）。
+\begin{enumerate}[nosep]
+  \item \textbf{二乗平均}（補題~\ref{lem:cd-mean}）：$\mathbb{E}_v|\theta_{\alpha,v}(u)|^2\le C\,u^{-2\delta}$。二乗を展開すると、組 $(n,n')$ の和になる。$(nn')^\circ$ が平方数の組（対角の項）は、$v$ の和が自明に $T^2$ の大きさで、そのまま残る。それ以外の組は、$\sum_v(-v/(nn')^\circ)$ が、ポリヤ--ヴィノグラードフ（補題~\ref{lem:cd-pv}）で、ほぼ打ち消し合う。
+  \item \textbf{二乗平均から、平均へ}（補題~\ref{lem:cd-sumJ} の証明の段 1。コーシー--シュワルツ）：$\mathbb{E}_v|\theta_{\alpha,v}(u)|\le\bigl(\mathbb{E}_v|\theta_{\alpha,v}(u)|^2\bigr)^{1/2}\le\sqrt{C}\,u^{-\delta}$。
+  \item \textbf{$u$ について積分する}（補題~\ref{lem:cd-sumJ}）：$du/u$ で $u>1/T$ を積分して、$\mathbb{E}_v\,J(c_{\alpha,v},T)\le C'\,T^{\delta}$。
+  \item \textbf{平均から、個数へ}（補題~\ref{lem:cd-count} の証明の段 4）：$\#S(T)\cdot T^{2\delta}\le\sum_vJ(c_{\psi,v},T)\le C'\,T^{2+\delta}$。つまり、$J>T^{2\delta}$ となる $v$ の割合は、$C'\,T^{-\delta}$ 以下である。
+\end{enumerate}
+個数を数えるのに使うのは、$J$ の平均（4）だけである。二乗平均（1）は、その平均を抑えるための途中の段で、要る理由は、打ち消し合い（対角の項だけが残ること）が、二乗を展開して初めて使えるからである：絶対値 $|\theta_{\alpha,v}(u)|$ のままでは、$v$ についての和を、内側に入れられない。符号がばらばらな和の大きさを、二乗の和で測るのと、同じ形である。
+\end{remark}
+
 \begin{proof}[補題~\ref{lem:cd-count} の証明]
 （Lean の証明を読み、その段の順に書く。）方針：$d\in S(T)$ ごとに補題~\ref{lem:cd-zero-J} で $J>T^{2\delta}$。その $J$ は、相互法則（補題~\ref{lem:cd-reciprocity}）により補題~\ref{lem:cd-sumJ} の族の $v=d$ の項である。$J\ge0$ なので、$S(T)$ の上の和を、$v\le T^2$ の全体の和で抑えられる。
 
