@@ -13,7 +13,7 @@
 <p><span class="math inline">\(1680 = 16\cdot 3\cdot 5\cdot 7\)</span> の倍数 <span class="math inline">\(q_0\)</span> と、素数 <span class="math inline">\(d\)</span> で <span class="math inline">\(d \equiv q_0/2 - 1 \pmod{q_0}\)</span> を満たすものの組 <span class="math inline">\(P = (q_0, d)\)</span> を、パラメータという。<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>、<span class="math inline">\(\chi_K = (\cdot/d)\)</span> とおく。</p>
 </div>
 <div class="env ex" data-num="2.2" id="rem:param-1680"><p class="env-head"><span class="env-name">注意 2.2</span><span class="env-title">（<span class="math inline">\(1680\)</span> と <span class="math inline">\(18480\)</span>）</span></p>
-<p> Lean の構造体の欄は <code>dvd_q₀ : 1680 ∣ q₀</code>（<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean</span>。読んで確かめた）。片側の評価（定理 <a class="ref" href="s-3-2.html#thm:onesided">3.18</a>）と定理 <a class="ref" href="s-4-3.html#thm:grh">4.39</a> の主張は <span class="math inline">\(18480 = 1680\cdot11\)</span> の倍数で述べてあるが、証明が使うのは <span class="math inline">\(1680\mid q_0\)</span> だけである（片側の評価の証明は、仮定 <span class="math inline">\(18480\mid q_0\)</span> から <span class="math inline">\(1680\mid18480\)</span> でこの欄を作る。因数 <span class="math inline">\(11\)</span> は使われない）。検査済みの版で、仮定を <span class="math inline">\(1680\)</span> に替えた写しが通ることを確かめた（調整役の報告による）。Lean の主張は、まだ <span class="math inline">\(18480\)</span> である。合同式 <span class="math inline">\(d\equiv q_0/2-1\)</span> は、Lean では「<span class="math inline">\(q_0\mid2(d+1)\)</span> かつ <span class="math inline">\(q_0\nmid d+1\)</span>」と述べてある。</p>
+<p> Lean の構造体の欄は <code>dvd_q₀ : 1680 ∣ q₀</code>（<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean</span>。読んで確かめた）。片側の評価（定理 <a class="ref" href="s-3-2.html#thm:onesided">3.19</a>）と定理 <a class="ref" href="s-4-3.html#thm:grh">4.39</a> の主張は <span class="math inline">\(18480 = 1680\cdot11\)</span> の倍数で述べてあるが、証明が使うのは <span class="math inline">\(1680\mid q_0\)</span> だけである（片側の評価の証明は、仮定 <span class="math inline">\(18480\mid q_0\)</span> から <span class="math inline">\(1680\mid18480\)</span> でこの欄を作る。因数 <span class="math inline">\(11\)</span> は使われない）。検査済みの版で、仮定を <span class="math inline">\(1680\)</span> に替えた写しが通ることを確かめた（調整役の報告による）。Lean の主張は、まだ <span class="math inline">\(18480\)</span> である。合同式 <span class="math inline">\(d\equiv q_0/2-1\)</span> は、Lean では「<span class="math inline">\(q_0\mid2(d+1)\)</span> かつ <span class="math inline">\(q_0\nmid d+1\)</span>」と述べてある。</p>
 </div>
 <div class="env def" data-num="2.3" id="def:E"><p class="env-head"><span class="env-name">定義 2.3</span><span class="env-title">（体 <span class="math inline">\(E\)</span> と無限素点）</span></p>
 
@@ -65,7 +65,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(m \ge \sqrt x\)</span></td>
-<td style="text-align: left;">命題 <a class="ref" href="s-3-2.html#prop:int">3.16</a>（指数 <span class="math inline">\(-1/2\)</span>）</td>
+<td style="text-align: left;">命題 <a class="ref" href="s-3-2.html#prop:int">3.17</a>（指数 <span class="math inline">\(-1/2\)</span>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">スケールの条件（<span class="math inline">\(x \ll x_1 \ll b\)</span>）</td>

@@ -712,6 +712,21 @@ $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、�
 $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、スケール $x$ の許容されるデータで $\log b \le 2x^\varepsilon$、$\sqrt x \le m$、$x^{\varepsilon/12} \le \log x_1$ のものが在る。
 \end{corollary}
 
+\begin{interpretation}[精度の $\varepsilon$ は、どこから来るか：$x \to q_2 \to \log b \to$ 精度、という一本の鎖]\label{int:epsilon-chain}
+（Lean の \lean{IsLargeScale}、\lean{largeScaleRank}、\lean{IsAdmissibleData} を読んでの、書き手のまとめ。$r$、$q_2$、$p_0$、$p_1$、$p_N$ は、定義~\ref{def:data} で割愛した、データの欄である。）
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{結論の精度は、$\log b$ の冪で決まる。}主不等式から出る評価は $R_{d,q_0}(x) \le \varphi(q_0)(\log b)^6/m + \cdots$（系~\ref{cor:Rx}）。$m \ge \sqrt{x}$ なので、$\log b \approx x^{\varepsilon}$ なら、精度は $x^{-1/2 + 6\varepsilon}$。$\varepsilon$ を小さく取れるほど、よい。
+\item \textbf{$\log b$ は、$x$ の冪より小さくは、取れない。}三つの素数 $p_0$、$p_1$、$p_N$ は、$\equiv 1 \bmod q_2^2$ でなければならない。$q_2 = (q_0d)^{s + 6}$ で、$s$ は $\log x$ の定数倍（$2^s = m^{22} \approx x^{11}$）なので、\textbf{法 $q_2^2$ は、$x$ の冪の大きさである}。大きさ $b^{10}$ ほどの素数を、この法の算術級数の中に、決まった窓の中で見つけるには、ジーゲル・ヴァルフィッシュの定理を使い、法が、$\log(\text{素数})$ の冪以下でなければならない：存在の定理の条件は $q_2^2 \le W^n$（$W = \log x_1$、$\log b = W^6$）。だから、$W$ は、$x$ の（小さい）冪以上でなければならず、$W = x^{\varepsilon/6}$、$n \approx 99\,q_0d/(\varepsilon/6)$ と取る。$n$ は、いくらでも大きく取れるので、$\varepsilon > 0$ は、いくらでも小さくできるが、$0$ には、できない。
+\item \textbf{$\log b = (\log x_1)^6$。}$b$ は、$\exp(W^6)$ を超える、$q_1x_1$ の最小の倍数である。$6$ 乗は、疎な集合 $\Phi_b$ の大きさから来る：存在の定理が作る集合は、$\#\Phi_b \ge \#\Phi_a/W^6$ で、データの条件 $\#\Phi_b\cdot\log b \ge \#\Phi_a$ を満たすには、$\log b \ge W^6$ が要る。この条件は、系~\ref{cor:Rx} の証明の段 4 で、$\#\Phi_a \le \#\Phi_b\log b$ として使われ、$\log b$ ひとつ分の損になる。
+\item \textbf{$\varepsilon < \tfrac1{100}$。}データの条件 $(\log b)^{100} \le x$ から（$x^{100\varepsilon} \le x$）。存在の定理の条件では、$(e\,W^6)^{100} \le x$。
+\end{enumerate}
+つまり、\textbf{精度の $\varepsilon$ の出どころは、三つの特別な素数に課す合同条件の法 $q_2^2$ が、$x$ の冪の大きさであること}である。法が大きいのは、体 $E$ の次数 $f \approx x^{11}$ が、$x$ の冪だからで、それは、$f > r^2$ から来る（「主不等式の証明」の 5 章の、大きな数についての解釈）。鎖を、一本にすると
+\[
+  x \;\longrightarrow\; m \approx \sqrt{x},\ r \approx x^5 \;\longrightarrow\; f \approx x^{11} \;\longrightarrow\; q_2^2 \approx x^{O(1)} \;\longrightarrow\; \log b \ge x^{\varepsilon} \;\longrightarrow\; \text{精度 } x^{-1/2 + 6\varepsilon} .
+\]
+三つの素数が $\equiv 1 \bmod q_2^2$ でなければならない理由は、主不等式の証明の側の話で、「主不等式の証明」の 5 章の同じ所に在る。この解釈は、いまの版（$x_1 = \lfloor\exp(x^{\varepsilon/6})\rfloor$ と決めて作る形）の言葉で書いてある。書き直しの後は、$x_1$ は窓の中から選び、$W = x^{\varepsilon/6}$ は、$\log x_1$ の上端になる（章「書き直しの議論」の注意~\ref{rem:plan-exists}）。鎖の形は、変わらない。
+\end{interpretation}
+
 \subsubsection{素数定理}
 
 {\small \textbf{読んでいない所。}定理~\ref{thm:pnt}（素数定理）の、タウバー型の証明の中身。その入力の、古典的な零点の無い領域（\lean{eventually_norm_logDeriv_entireL_le}）と、$L$ 関数の増え方の証明の全体（データの存在の中の、素数の窓も、これを入力に使う）。どちらも、書き直し（A・B）で消える予定である（章「書き直しの議論」）。}

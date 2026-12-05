@@ -16,7 +16,7 @@
 <li><p>(ウ)：Lean の依存には直線の補題の名前が出るが、議論として使うのは <span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（オイラー積）、<span class="math inline">\(s=1\)</span> の一点、実軸の点 <span class="math inline">\(x\ge1\)</span> のどれかだけ。</p></li>
 </ul>
 <p>結論を先に書き、根拠（使い手の一覧、段ごとの答え、短い版、判定法の二つの版）を後の小節に置く。</p>
-<h3 id="zztok968zz-結論"><span class="secno" data-lv="2">5.5.1</span> 結論</h3>
+<h3 id="zztok976zz-結論"><span class="secno" data-lv="2">5.5.1</span> 結論</h3>
 <p>段ごとの答えを、二つの版で、表にまとめる。①は一点での非零性 <span class="math inline">\(L(1,\chi)\ne0\)</span>、②は直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性 <span class="math inline">\(L(1+it,\chi)\ne0\)</span> で、記号は節「使う事実の強さと、代わりの議論の難しさ」の小節「三つの強さ」の表のもの。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:91%;">
@@ -88,7 +88,7 @@
 </div>
 <p><strong>最後の定理は、数学として、直線の上の非零性に依らない形にできる（見立て）。</strong>A・B と、<span class="math inline">\(d\)</span> の選び方の直しの後、主不等式の外で要る非零性は、<span class="math inline">\(s=1\)</span> での <span class="math inline">\(L(1,\chi)\ne0\)</span> と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> のオイラー積だけになる。主不等式の側で見つけた使い手（小節「使い手の一覧」の参考の表の、Voronoi の補題とディリクレの定理）も、<span class="math inline">\(\operatorname{Re}s\ge2\)</span> と実の区間 <span class="math inline">\([1,2]\)</span> だけを使う（<code>grep</code> で見つけた範囲で。主不等式の側を網羅的に調べたのではない）。ただし、Lean の依存からは、直線の補題の名前は消えない（小節「入力 2：窓の補題」の段落「何が要らなくなるか」の段落「数学として要るものと、Lean の依存に現れる名前は、別である」）。</p>
 <p><strong>非零性の補題を、当てる点で分ける（コードの書き換えの考え）。</strong><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_ne_zero</code></a>（<span class="math inline">\(\operatorname{Re}s\ge1\)</span>）と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L170"><code>analyticAt_logDerivMean_of_one_le_re</code></a> の使い手は、どれも <span class="math inline">\(\operatorname{Re}s&gt;1\)</span>、<span class="math inline">\(s=1\)</span>、実数 <span class="math inline">\(x\ge1\)</span> にしか当てていない。<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の版（オイラー積）、<span class="math inline">\(s=1\)</span> の版、実軸の半直線 <span class="math inline">\([1,\infty)\)</span> の版に分ければ、主張から、どの点を使うかが読める。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L173"><code>analyticOrderAt_entireL_ne_top</code></a> は <span class="math inline">\(s=1\)</span> でなく <span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の一点（たとえば <span class="math inline">\(s=2\)</span>）から出せる。Lean の依存の上では、Mathlib の直線の補題の名前は残る。</p>
-<h3 id="zztok978zz-使い手の一覧"><span class="secno" data-lv="2">5.5.2</span> 使い手の一覧</h3>
+<h3 id="zztok986zz-使い手の一覧"><span class="secno" data-lv="2">5.5.2</span> 使い手の一覧</h3>
 <p><strong>後半。</strong>行の番号は、いまの版のファイルの行。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -215,7 +215,7 @@
 </table></div>
 </div>
 <p>前半の古典的な零点の無い領域（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean#L199"><code>eventually_norm_logDeriv_entireL_le</code></a>。<span class="math inline">\(\operatorname{Re}s\ge1-l^{-25}\)</span>、<span class="math inline">\(|s|\le e^l\)</span>）は、主張が直線の上の点を含み、議論として直線の上の非零性（より強いもの）を示している。ただし、Mathlib の直線の補題は引かない（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/</span> の中で、非零性の補題を引くのは上の :39 の一か所だけ。<code>grep</code> による。零点の無い領域の証明の全体は読んでいない）。これは A・B で消える。</p>
-<h3 id="zztok1012zz-段ごとの答え"><span class="secno" data-lv="2">5.5.3</span> 段ごとの答え</h3>
+<h3 id="zztok1020zz-段ごとの答え"><span class="secno" data-lv="2">5.5.3</span> 段ごとの答え</h3>
 <p>いまの版の、段ごとの根拠。どの段も、証明を読んで判定した（「読んだもの」の欄）。表に入らない説明は、表の後に置く。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -292,7 +292,7 @@
 <li><p><span class="math inline">\(\operatorname{Re}s&gt;2\)</span> の零点は、オイラー積（Mathlib の <code>LFunction_eq_LSeries</code> と <code>LSeries_ne_zero_of_one_lt_re</code>）で外す</p></li>
 </ul>
 <p>とすれば、箱の中の <span class="math inline">\(\operatorname{Re}s\ge1\)</span> の零点も、三線定理の議論で <span class="math inline">\(J(\chi,T)&gt;T^{2\delta}\)</span> を与える。ひねった <span class="math inline">\(L\)</span> が直線の上の点に零点を持つ <span class="math inline">\(d\)</span> は、「悪い素数」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L728"><code>IsBadPrime</code></a>）として数えられるだけで、零点密度の評価（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L734"><code>zero_density_quadTwist</code></a>、<span class="math inline">\(O(X^{1-\delta/2})\)</span>）は変わらない。数学として、零点密度の議論は、箱を <span class="math inline">\(\operatorname{Re}s\le1\)</span> で切る必要がない。<span class="math inline">\(\operatorname{Re}s\ge1\)</span> での非零性は、この段の便宜の場合分けである。この直しの主張は、節「まだのもの」の小節「<span class="math inline">\(d\)</span> の選び方の直し（段 4）」の注意 <a class="ref" href="s-5-4.html#rem:plan-three-lines">5.13</a>。</p>
-<h3 id="zztok1059zz-短い版ではどうか"><span class="secno" data-lv="2">5.5.4</span> 短い版では、どうか</h3>
+<h3 id="zztok1067zz-短い版ではどうか"><span class="secno" data-lv="2">5.5.4</span> 短い版では、どうか</h3>
 <p>短い版で同じ補題の使い手を <code>grep -rnw</code> で挙げ（<span class="src">grh-compact/src/</span>）、証明を読んだ。短い版の <code>entireL_ne_zero</code>（<span class="src">grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:55</span>）は、いまの版と同じ主張（<span class="math inline">\(\operatorname{Re}s\ge1\)</span> で <span class="math inline">\(E_\chi(s)\ne0\)</span>）である。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -333,7 +333,7 @@
 </table></div>
 </div>
 <p><strong>条件 (c) は、ランダウの補題で使われない（確かめた）。</strong>短い版の <code>IsPolar.landau</code>（<span class="src">grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:88</span>）は、最初の <code>obtain ⟨⟨m, C, Φ, M, hC, e, -, h⟩, Y, hY⟩ := h, …</code> で (c) の成分を <code>-</code> で捨てている。判定法も (c) を直接には引かない。(c) を取り出すのは、窓の補題の <code>IsPolar.eventually_moment_le</code>（<span class="src">grh-compact/src/New/Endgame/OneSidedCriterion.lean:41</span>、<code>h.elim fun m ⟨C, Φ, _, hC, e, A, _⟩</code> の <code>A</code>）だけである。だから (c) は、窓の補題のためだけの条件である。</p>
-<h3 id="zztok1070zz-片側の判定法の二つの版の違い"><span class="secno" data-lv="2">5.5.5</span> 片側の判定法の、二つの版の違い</h3>
+<h3 id="zztok1078zz-片側の判定法の二つの版の違い"><span class="secno" data-lv="2">5.5.5</span> 片側の判定法の、二つの版の違い</h3>
 <p><span class="anchor" id="sec:plan-criterion-two"></span></p>
 <p>小節「段ごとの答え」と「短い版では、どうか」に分けて書いた判定法の根拠を、証明の部品ごとに、二つの版で並べる（並べ直しで、新しく確かめたことは無い。違いの結論は、小節「結論」）。役目の順に並べる。Lean の証明は <span class="math inline">\(d\)</span> を最初に選ぶので順が違い、括弧に定理 <a class="ref" href="s-4-1.html#thm:criterion">4.13</a> の証明の段 1〜7 との対応を書く。主張は、短い版（<code>entireL_ne_zero_of_primeError_le</code>、<span class="src">grh-compact/src/New/Endgame/OneSidedCriterion.lean:28</span>）も同じ形で、結論が <span class="math inline">\(E_\chi(s)\ne0\)</span>（<span class="math inline">\(s=1\)</span> を除かない）である所だけが違う。</p>
 <div class="center">
