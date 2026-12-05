@@ -1681,3 +1681,12 @@ P の欄：`dvd_q₀ : 1680 ∣ q₀`、`d_prime`、`q₀_dvd_and_not_dvd : q₀
 補い（同じ日）：
 - **5040 乗根の全部を使う補題**は `ClassField.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne`（GaloisRepresentations/Existence/Shimura/HeckeTower/HeckeData.lean）：K の分解する素点 u（d と素）と、E の二つの素点 a、b に対し、u の上の素点 v で、v も v̄ も a、b と違うものが在る。証明：避けられないなら、p の上の素点は高々 4 個。E の中の ℚ(ζ_m) で、p ∤ m なら素点の数は φ(m)/(p の位数) ≥ φ(m)/(指数)。m = 80（φ = 32、指数 4）と m = 63（φ = 36、指数 6）で、どちらも 4 を超えるので p ∣ 80 かつ p ∣ 63。互いに素なので矛盾。5040 = 80·63。使い手：志村多様体の整モデルのデータの存在（PELDataExistence.lean）、セルマー群の二次の降下（QuadraticStep、SplitCase）。書き換えの考え：仮定を「互いに素な m₁、m₂ で 4·(指数) < φ(m_i) となるものの原始根を含む」にすれば、5040 という数が主張から消える。ほかの使い手は 84 乗根で足りる。上流なので、配置の整理の時の検討の材料（人：適当な時期に）。
 - **配置の整理の時に直す、どのレーンの持ち場でもない上流の二つ**（その場での導き直し）：NumberTheory/CyclotomicTower/NumberTheory/Field/CyclotomicDifferent.lean:303（4 ∣ q₀）、PrimeDecomposition.lean:367（分解しない p は q₁ を割らない）。レーン E の持ち場の四つ（AutomorphicTheory/ThetaFunction の JetNormalForm.lean:164、ResolutionForms.lean:83、NormalForm.lean:115、CurveTheta/Exponent.lean の leastCongruentDegree_lt）も、ほかのレーンの上流なので、同じ時に（E は、案だけ出す）。
+
+## 2026-12-05：主不等式の当てはめの出口（C）。段 3 の後の、直しの候補
+
+出口を畳む段 2 で、`mul_totalRemainder_le_of_short_target_family`（`VolumeProductFormula.lean`）の証明が 47 → 130 行になった。監視が、レーン C の作業中のソースで、証明の `have` と注釈の並びを読んだ結果（全部の精読ではない。文書役は、まだ読んでいない。次の印で確かめる）：
+
+- 増えた分は、大きさの比べと丸め（`h_ratioCoefficient`、`h_ratioBudget`、`h_residueRank`、`h_exponent`、`h_basis`、`h_index`、`h_scale`、`h_class`、`h_projectionBudget`。どれも `D.le_of_hasLogBound`／`nat_le_of_hasLogBound` で閉じる一行〜数行）。消えた途中の D 版が持っていた丸め（$x^{29}$、$x^{30}$）が、出口に集まった形で、数学の議論の段が出口に戻ったものではない。`code-quality.md` 7.7 (c)（丸めは、当てはめの側で一度）には沿う。
+- 直しの候補 (a)：証明の中に `let` が五つ在る（`archBound`、`archError`、`volumeError`、`finiteError`、`localBound`）。名前の付いた量（定義か略記）にする。主不等式の六つの項に当たる量なら、文書の記号（$\mathrm{Err}$ など）と揃える。
+- 直しの候補 (b)：丸めの一行ずつが 9 個並ぶ。大きさの比べを、まとめて名前を付ける（レーン F に頼んだのと同じ形：「この大きさの条件の束から、この九つの不等式が出る」という一つの補題）。出口は 60〜80 行になる見込み（監視の見立て）。
+- 文書の側：(b) の補題ができれば、主不等式の文書の「主不等式の証明の中の、大きさの比べ」の小節が、その補題と一対一に対応する。
