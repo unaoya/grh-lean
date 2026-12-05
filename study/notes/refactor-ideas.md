@@ -1557,3 +1557,4 @@ Lean の側の考え：
 - （項 8 に渡した）`AdmissibleFieldBounds.floor_lower`（Existence.lean）は使い手が無い。古い注釈（OneSidedBound.lean の冒頭の「prime number theorem at a much larger cut-off」、FieldTower.lean・Data.lean の docstring が `New.eventually_exists_data` を引く、`primeRemainder` の docstring が `tendsto_primeRemainder` を引く）。重複（`New.primeRemainder_sub_primeRemainder_floor_le`、旧 `eventually_exists_data` の準備の部分）。
 - （配置の整理の時）窓の補題と残る道具を Tauberian.lean から主張に合った名前のファイルへ。窓の系を公開して PrimeError.lean の `primeRemainderLaplace_eq_dslope` の近くへ。`laplace_moment_le` も公開。
 - （人の判断を待つ）窓の系を s=1 の近くの円板だけで示す（議論から直線の上の s≠1 が消える。段 3 の B と同じ向き）。窓の補題の仮定を Fin 2 の族 `![E₁, E₂] i` でなく、二つの関数について二つずつ書く形に。名前 `eventually_exists_data_at_natX₁` を主張から付ける。
+- （2026-12-05、人の決定）窓の系を s = 1 の近くの円板だけで示すことは、段 3（B）に含めて頼む。引き継ぎに書いた。

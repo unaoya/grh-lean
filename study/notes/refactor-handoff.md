@@ -2473,6 +2473,14 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 - 重複：`New.primeRemainder_sub_primeRemainder_floor_le`（ClassField の版をそのまま返す）。旧 `eventually_exists_data` が最後の定理に使われないなら消す（使われない、の基準は、最後の定理に使うか）。残すなら、新しい定理の特殊化として一、二行に。
 - 置き場所・公開（窓の系、`laplace_moment_le`、Tauberian.lean の名前）は、配置の整理の時。いまは動かさない。
 
+### レーン F へ：段 3（B）に含めるもの——窓の系を、s = 1 の近くの円板だけで（2026-12-05、人の決定）
+
+段 3（s = 1 の近くの円板での非零性で、古典的な零点の無い領域を使わなくする）に、次を含める。段 2 の項 8 が済んでから。
+
+- いまの窓の系（OneSidedBound.lean の非公開の `eventually_exists_window_primeRemainder_sub_mul_le`）は、閉円板 {|s − 4| ≤ 3} の上の解析性を、Re s ≥ 1 の全体の解析性（`analyticAt_primeRemainderLaplaceNumerator`。直線 Re s = 1 の上の s ≠ 1 での非零性 `entireL_ne_zero` を経る）から出している。
+- 閉円板 {|s − 4| ≤ 3} が直線 Re s = 1 に触れるのは s = 1 の一点だけ。だから要るのは、Re s > 1 での解析性（オイラー積）と、s = 1 の近くの小さな円板での解析性（段 3 の円板の補題）だけのはず。この形に書き直し、前半の議論が、直線の上の s ≠ 1 での非零性を経ないようにする。
+- 目的は、最後の定理が、数学として何に依るかを、はっきりさせること（件数や行数ではない）。長くなりすぎる・不自然になるなら、試した形と理由を報告に。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
