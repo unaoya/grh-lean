@@ -2464,6 +2464,15 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 
 **大きさの見込み**（調査による。機械の集計と推測）：消えるのは、約 53 宣言・約 1,140 行。足すのは、170〜220 行。
 
+### レーン F へ：項 8（消す）のついでに見てほしいもの（2026-12-05、文書役。文書の最後の章を検査済み 7bcc22901 と照らして出たもの）
+
+どれも小さい。項 8 の中で、無理のない範囲で。合わないと判断したら、理由を報告に。
+
+- `AdmissibleFieldBounds` の欄 `floor_lower : W - 1 ≤ log ⌊exp W⌋₊`（Existence.lean）：定義のほかに使い手が無い（grep）。消せるなら消す。
+- 古くなった注釈：OneSidedBound.lean の冒頭（「the prime number theorem at a much larger cut-off x₁」）。FieldTower.lean と Data.lean の docstring が `New.eventually_exists_data` を引く所。`primeRemainder` の docstring が `tendsto_primeRemainder` を引く所。
+- 重複：`New.primeRemainder_sub_primeRemainder_floor_le`（ClassField の版をそのまま返す）。旧 `eventually_exists_data` が最後の定理に使われないなら消す（使われない、の基準は、最後の定理に使うか）。残すなら、新しい定理の特殊化として一、二行に。
+- 置き場所・公開（窓の系、`laplace_moment_le`、Tauberian.lean の名前）は、配置の整理の時。いまは動かさない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

@@ -1548,3 +1548,12 @@ D をほどくと、もともと一つだったものが別々の引数になり
 - d ≡ 7 (mod 8) を本当に使うのは、この補題の中だけ：相互法則の (2/d) = 1、d ≡ 3 (mod 4)、ひねりの偶奇が d によらないこと。留数の補題は d ≠ 2 に弱めてあるので、片側の判定法がこの合同条件を持つ理由は、ここだけ。
 - `exists_card_zero_quadTwist_le` の集合の範囲 0 < d ≤ ⌊T²⌋ は、M d ≤ T² から出る（体裁の話）。
 - 質疑のまとめと Lean の食い違い（文書は Lean に従った）：収束は一点 s = 1 − δ/4 で示す。β < 1 を使うのは Mathlib の補題の仮定の一か所。左の線の定数は C = 9 + G² で δ によらない。平均値の後にコーシー–シュワルツの段が在る。
+
+## 2026-12-05 追記：レーン F の段 2（項 4〜7）を、文書の最後の章と照らして出てきたこと（検査済み 7bcc22901）
+
+照らした結果：窓の補題・データの存在・データごとの上界・片側の評価は、主張が予定と合った。食い違いは三つ：(1) モーメントの評価は短い版の形でなく k!(2M/η)/(3+η)^k、(2) 窓の系は s=1 の近くの円板でなく Re s ≥ 1 の全体の解析性（直線の上の s≠1 の非零性 `entireL_ne_zero` を経る）、(3) 整数の点の括弧の項は e^{-t} ≤ x^{-1} などで直ちに抑える。足された量は、宣言 7、約 290 行＋片側の評価の伸び約 140 行（見積もりの 100〜150 行より多い）。
+
+Lean の側の考え：
+- （項 8 に渡した）`AdmissibleFieldBounds.floor_lower`（Existence.lean）は使い手が無い。古い注釈（OneSidedBound.lean の冒頭の「prime number theorem at a much larger cut-off」、FieldTower.lean・Data.lean の docstring が `New.eventually_exists_data` を引く、`primeRemainder` の docstring が `tendsto_primeRemainder` を引く）。重複（`New.primeRemainder_sub_primeRemainder_floor_le`、旧 `eventually_exists_data` の準備の部分）。
+- （配置の整理の時）窓の補題と残る道具を Tauberian.lean から主張に合った名前のファイルへ。窓の系を公開して PrimeError.lean の `primeRemainderLaplace_eq_dslope` の近くへ。`laplace_moment_le` も公開。
+- （人の判断を待つ）窓の系を s=1 の近くの円板だけで示す（議論から直線の上の s≠1 が消える。段 3 の B と同じ向き）。窓の補題の仮定を Fin 2 の族 `![E₁, E₂] i` でなく、二つの関数について二つずつ書く形に。名前 `eventually_exists_data_at_natX₁` を主張から付ける。
