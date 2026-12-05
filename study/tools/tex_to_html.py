@@ -374,7 +374,14 @@ def main():
     c = Conv(a)
     pre = c.pre(body, preamble)
     # pandoc に渡す：本文で使う簡単なマクロだけ前に置く
-    macros = "\n".join(m.group(0) for m in re.finditer(r"^\\newcommand\{\\(interp|Cp|cO)\}.*$", preamble, re.M))
+    # 数式のマクロ：引数の無い \newcommand で、中身が \math…・\operatorname で始まるものと、\DeclareMathOperator。
+    # 文書ごとに違うので、前文から拾う（以前は Cp と cO だけを決め打ちにしていて、ほかは HTML で生のまま出ていた）
+    mathmac = {m.group(1): m.group(2) for m in
+               re.finditer(r"^\\newcommand\{\\([A-Za-z]+)\}\{(\\(?:math[a-z]+|operatorname)\{[^{}]*\}(?:_[A-Za-z0-9])?)\}\s*$", preamble, re.M)}
+    mathmac.update({m.group(1): r"\operatorname{" + m.group(2) + "}" for m in
+                    re.finditer(r"^\\DeclareMathOperator\*?\{\\([A-Za-z]+)\}\{([^{}]*)\}", preamble, re.M)})
+    macros = "\n".join([m.group(0) for m in re.finditer(r"^\\newcommand\{\\(interp)\}.*$", preamble, re.M)]
+                       + [r"\newcommand{\%s}{%s}" % kv for kv in mathmac.items()])
     def box(t):   # \fbox{\parbox{幅}{中身}} を、枠つきの段落にする
         t = t.replace(r"\mbox{}\par\noindent\fbox", r"\noindent\fbox")   # 見出しの行を詰まらせないための空の箱（PDF 用）
         while True:
@@ -447,7 +454,7 @@ def main():
             return f'<a class="ref" href="{"" if where[lab] == me else where[lab]}#{lab}">{m.group(2)}</a>'
         return re.sub(r'<a class="ref" data-ref="([^"]*)">(.*?)</a>', f, t)
 
-    mj = "{" + ",".join(f"{k}:'{v}'" for k, v in (("Cp", "\\\\\\\\mathbb{C}_p"), ("cO", "\\\\\\\\mathcal{O}"))) + "}"
+    mj = "{" + ",".join("%s:'%s'" % (k, v.replace("\\", "\\\\\\\\")) for k, v in mathmac.items()) + "}"
     plain = lambda t: re.sub(r"<[^>]+>", "", t)  # noqa: E731
 
     def side(me):
