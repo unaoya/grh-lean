@@ -153,6 +153,9 @@ class Conv:
             inner = re.sub(r"\\endfirsthead|\\endhead|\\endlastfoot", "", inner)
             inner = re.sub(r"\\bottomrule\s*\\endfoot", "", inner)
             inner = inner.replace("\\endfoot", "")
+            # 表の途中の見出しの行（\multicolumn{n}{…}{題}）は、一列めに題を置いた行にする（pandoc が、列の指定つきの形を読めない）
+            inner = re.sub(r"\\multicolumn\{(\d+)\}\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}\{((?:[^{}]|\{[^{}]*\})*)\}",
+                           lambda mm: mm.group(2) + " &" * (int(mm.group(1)) - 1), inner)
             return "\\begin{center}\\small\n\\begin{tabular}" + spec + inner + "\\bottomrule\n\\end{tabular}\n\\end{center}"
         body = re.sub(r"\\begin\{longtable\}(\{(?:[^{}]|\{[^{}]*\})*\})(.*?)\\end\{longtable\}", longtable, body, flags=re.S)
         # 一回目：番号と、ラベルの表
