@@ -8,7 +8,7 @@
 <h2 id="sec:MI-tool"><span class="secno" data-lv="1">1.3</span> 積公式と、抽象的な形</h2>
 <p><span class="anchor"></span><span class="anchor" id="part:framework"></span></p>
 <p>証明の道具は、積公式一つである。この節では、まず、積公式の補題と、その使い方（上界の和は、負になれない）を見る。次に、主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張（抽象的な形）として述べる：設定（<a class="ref" href="#sec:MI-abstract">1.3.2</a>）、理想の形（<a class="ref" href="#sec:MI-picture">1.3.3</a>。格子の絵と、正確な形）、現実の形（<a class="ref" href="#sec:MI-abstract-partial">1.3.4</a>）。最後に、Lean での形（<a class="ref" href="#sec:MI-abstract-lean">1.3.5</a>。四つの層）と、証明の部品（<a class="ref" href="#sec:C-lattice">1.3.6</a>）を置く。抽象的な形に、具体的な対象を入れる所は、<a class="ref" href="part-stage.html#part:stage">2</a> の終わりの <a class="ref" href="sec-MI-application.html#sec:MI-application">2.5</a>、組み立ての段と、数を入れた確かめは、<a class="ref" href="part-design.html#part:design">4</a> の終わりの <a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">4.7</a> に置く。</p>
-<h3 id="zztok166zz-積公式上界の和は負になれない"><span class="secno" data-lv="2">1.3.1</span> 積公式：上界の和は、負になれない</h3>
+<h3 id="zztok168zz-積公式上界の和は負になれない"><span class="secno" data-lv="2">1.3.1</span> 積公式：上界の和は、負になれない</h3>
 <p><span class="anchor" id="sec:MI-product-formula"></span></p>
 <div class="env thm" data-num="1.3.1" id="lem:C-rational"><p class="env-head"><span class="env-name">補題 1.3.1</span><span class="env-title">（積公式：すべての素点で抑えた、<span class="math inline">\(0\)</span> でない数）</span></p>
 <p><span class="anchor" id="lem:MI-product"></span></p>
@@ -60,7 +60,7 @@
 <li><p><strong>両方を、積公式で合わせて、初めて、素数についての和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> が、大きさ <span class="math inline">\(s_\infty\)</span> と比べられる。</strong>知りたい量（素数の分布）は、<span class="math inline">\(p\)</span> 進の側に入っていて、それを取り出す相手が、無限素点の側の大きさである。</p></li>
 </ul>
 </div>
-<h3 id="zztok195zz-抽象的な形設定"><span class="secno" data-lv="2">1.3.2</span> 抽象的な形：設定</h3>
+<h3 id="zztok197zz-抽象的な形設定"><span class="secno" data-lv="2">1.3.2</span> 抽象的な形：設定</h3>
 <p><span class="anchor" id="sec:MI-abstract"></span></p>
 <p>主不等式の証明の骨組みを、保型形式もテータも出てこない、ひねり付きの格子と、計量の付いたベクトル空間だけの主張として、取り出したものである。この枠組みの対象を、仮定を満たすように、結論が主不等式になるように、実際に作ることが、証明の中身である。<strong>Lean に在る</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L23"><code>ProductFormula.TwistedLattice.mul_remainder_le_of_short_family</code></a>。<a class="ref" href="#sec:MI-abstract-lean">1.3.5</a>）。</p>
 <ul>
@@ -74,7 +74,7 @@
 <li><p><strong>体積</strong>：<span class="math inline">\(Z(\psi) = \det(T_\psi^{*}T_\psi)\)</span>。<span class="math inline">\(T_\psi^{*}\)</span> は随伴で、数として定めるには、<span class="math inline">\(V\)</span> に内積を一つ決める。下の仮定 (H1) は、比 <span class="math inline">\(Z(\psi)/Z(1)\)</span> だけの主張で、結論も、内積の取り方によらない。<span class="math inline">\(v_1, \dots, v_d \in V\)</span> について、送った先のグラム行列式は、<span class="math inline">\(\det\bigl(\langle T_\psi v_i, T_\psi v_k\rangle\bigr) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)\)</span>：送ったベクトルが張る平行体の体積（の二乗）は、写像の倍率と、もとの平行体の体積の積である。</p></li>
 <li><p><strong>指数</strong>：<span class="math inline">\(V\)</span> の元の族 <span class="math inline">\(y = (y_1, \dots, y_n)\)</span> について、<span class="math inline">\(N_{\iota,\psi}(y)\)</span>。<span class="math inline">\(T_\psi y_i\)</span> たちが、格子 <span class="math inline">\(\Lambda_{\psi,\iota}\)</span> に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義 <a class="ref" href="sec-stateAb.html#def:index">6.1.4</a> の形）。</p></li>
 </ul>
-<h3 id="zztok200zz-理想の形短いベクトルと共体積の大きい格子"><span class="secno" data-lv="2">1.3.3</span> 理想の形：短いベクトルと、共体積の大きい格子</h3>
+<h3 id="zztok202zz-理想の形短いベクトルと共体積の大きい格子"><span class="secno" data-lv="2">1.3.3</span> 理想の形：短いベクトルと、共体積の大きい格子</h3>
 <p><span class="anchor" id="sec:MI-picture"></span><span class="anchor" id="sec:MI-abstract-ideal"></span></p>
 <div class="env ex" data-num="1.3.5" id="int:MI-lattice"><p class="env-head"><span class="env-name">解釈 1.3.5</span><span class="env-title">（格子の言葉で言うと（絵））</span></p>
 <p> 主不等式の証明は、数の幾何の形をしている：<strong>共体積の大きい格子の中に、短いベクトルは、独立には、そう多く取れない。</strong>舞台は、目標の空間 <span class="math inline">\(\mathcal{T}\)</span>（<span class="math inline">\(\dim\mathcal{T}\)</span> 次元）を、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> で送った先である。</p>
@@ -184,7 +184,7 @@
 </tbody>
 </table></div>
 </div>
-<h3 id="zztok216zz-現実の形短いベクトルが基底に足りない"><span class="secno" data-lv="2">1.3.4</span> 現実の形：短いベクトルが、基底に足りない</h3>
+<h3 id="zztok218zz-現実の形短いベクトルが基底に足りない"><span class="secno" data-lv="2">1.3.4</span> 現実の形：短いベクトルが、基底に足りない</h3>
 <p><span class="anchor" id="sec:MI-abstract-partial"></span></p>
 <p><strong>理想の形は、そのままでは実現できない。</strong>(H4) を満たす、<span class="math inline">\(V\)</span> の基底は、取れない。取れるのは、<span class="math inline">\(n &lt; \mathrm{dim}\)</span> 本の、一次独立な、短いベクトルだけである。そこで、残りの <span class="math inline">\(\mathrm{dim} - n\)</span> 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。少し複雑になるが、同じ仕組みで、不等式が出る。</p>
 <p><strong>仮定の変え方。</strong>(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、<span class="math inline">\(n\)</span> 本についての仮定に替え、二つ足す。新しい誤差の数：<span class="math inline">\(b_{\mathrm{aux}}\)</span>（補うベクトルの大きさ）、<span class="math inline">\(c_p\)</span>（和の読み方は、理想の形と同じ）。</p>
@@ -245,7 +245,7 @@
 <li><p><strong>なぜ、部分空間で済ませないか</strong>（書き手の考え）。<span class="math inline">\(y\)</span> が張る部分空間 <span class="math inline">\(V_0 \subset V\)</span> に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、<span class="math inline">\(T_\psi|_{V_0}\)</span> の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、<span class="math inline">\(V\)</span> の全体での行列式についてのものである。だから、<span class="math inline">\(V\)</span> の基底まで補って、全体の行列式に戻す。</p></li>
 </ul>
 </div>
-<h3 id="zztok224zz-lean-に在るもの四つの層"><span class="secno" data-lv="2">1.3.5</span> Lean に在るもの：四つの層</h3>
+<h3 id="zztok226zz-lean-に在るもの四つの層"><span class="secno" data-lv="2">1.3.5</span> Lean に在るもの：四つの層</h3>
 <p><span class="anchor" id="sec:MI-abstract-lean"></span></p>
 <p>この節の形の定理が、Lean に在る（<span class="src">NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean</span>、<span class="src">NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean</span>）。Lean での重ねを「層」と呼ぶ（組み立ての「六つの段」（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">4.7</a>）とは別）。定理 C（以前の形）との関係は、解釈 <a class="ref" href="sec-F-what.html#int:MI-product-plan">8.1.2</a>。</p>
 <div class="env ex" data-num="1.3.7" id="int:MI-lean-layers"><p class="env-head"><span class="env-name">解釈 1.3.7</span><span class="env-title">（Lean の四つの層と、抽象的な形の対応）</span></p>
@@ -304,7 +304,7 @@
 <li><p><strong>最後の定理は、長い一本の証明である。</strong>量を、証明の中で置きながら進むので、六つの項のどれを作っているかは、名前からは読めない。有限素点の側の言葉は、「素点 <span class="math inline">\(p\)</span> での上界」でなく、格子の指数と、小行列式のノルムである。</p></li>
 </ul>
 </div>
-<h3 id="zztok255zz-lean-の部品指数と一つの-iota-での評価"><span class="secno" data-lv="2">1.3.6</span> Lean の部品：指数と、一つの <span class="math inline">\(\iota\)</span> での評価</h3>
+<h3 id="zztok257zz-lean-の部品指数と一つの-iota-での評価"><span class="secno" data-lv="2">1.3.6</span> Lean の部品：指数と、一つの <span class="math inline">\(\iota\)</span> での評価</h3>
 <p><span class="anchor" id="sec:C-lattice"></span></p>
 <p>指数（定義 <a class="ref" href="sec-stateC.html#def:C-index">8.15.2</a>）は、ひねり一つごとの、式で定めた数である（定義の形についての議論は、<a class="ref" href="sec-C-defissue.html#sec:C-defissue">A.2</a>）。積公式の補題は、上の補題 <a class="ref" href="#lem:C-rational">1.3.1</a>。</p>
 <div class="env def" data-num="1.3.8" id="def:C-volume"><p class="env-head"><span class="env-name">定義 1.3.8</span><span class="env-title">（持ち上げの体積）</span></p>
