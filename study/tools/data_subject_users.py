@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ある定数（既定 `New.Data`）を型で取る宣言ごとに、使い手がどこに在るかを数える（配置の整理の、移せるかの判定に）。
 
-使い方：data_subject_users.py <表のフォルダ> <出力.tsv> --exits <出口の宣言…> [--app New.Application] [--const New.Data]
+使い方：data_subject_users.py <表のフォルダ> <出力.tsv> --exits <出口の宣言…> [--app MainProof.Data] [--const New.Data]
                               [--lane <持ち場>] [--rounds <出力のフォルダ>] [--outside <モジュールの頭…>]
 
 - 表は dump_decls.lean の decls.decls.tsv・decls.deps.tsv。
@@ -37,7 +37,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('tables'); ap.add_argument('out')
     ap.add_argument('--exits', nargs='+', required=True)
-    ap.add_argument('--app', default='New.Application'); ap.add_argument('--const', default='New.Data')
+    ap.add_argument('--app', default='MainProof.Data'); ap.add_argument('--const', default='New.Data')
     ap.add_argument('--lane')
     ap.add_argument('--rounds')
     ap.add_argument('--outside', nargs='*', default=[])
