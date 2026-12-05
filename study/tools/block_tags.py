@@ -35,6 +35,27 @@
                  見出しの行と空行のほかは、全部、どれか一つのブロックに入る。入れ子は不可）
       --lines を渡すと、(10) は、その行の範囲（両端を含む。いくつでも）の中だけを数える。
       タグを付け終えた範囲だけを確かめる時に使う。
+  block_tags.py check <tex>... --style [--style-strict]
+      書き方の目印（study/notes/writing-style.md）を、文書ごとに数える。件数と、最初の数件（行、ブロックの id、前後の文字）を出す。
+      既定では、目印として数を出すだけ（問題に数えない）。--style-strict を付けると、0 でないもの（参考のものを除く）を問題に数える。
+      注釈（% から行末まで）、verbatim の中、\\lean・\\texttt・\\src・\\leanat・\\leanhead・\\label・\\ref・\\eqref・\\bref・\\url の引数の中は、見ない
+      （(16) だけは、版の印が \\texttt の中に書かれるので、注釈と verbatim だけを除いて見る）。
+      writing-style.md の 15 節の 4 の一覧と、(12)〜(20) が、この順に対応する。(21)〜(23) は、10 節の 2、13 節の 1、10 節の 1 の目印。
+            (12) 式の中の日本語（$…$、\\(…\\)、\\[…\\]、equation・align・gather・multline・cases など。\\text{…} などの中も数える）
+            (13) 定理・定義の環境の中の「割愛」「ここで」「なお、」「つまり」
+            (14) 手で書いた付録の文字（付録 A など。\\section の題の中のものは別に数える）
+            (15) 一人称（筆者・私の・私は・我々）
+            (16) 本文の章の、版の記録（コミット・snap-20・grh 版では・以前の版・前の印。冒頭、「この文書について」、
+                 題に「変更点」を含む付録の中のものは、参考として別に数える）
+            (17) 式の中の \\ref・\\eqref・\\lean・\\bref
+            (18) L 関数の引数の z・t・\\rho、\\zeta の z・\\rho、零点 $\\rho$、\\sigma \\in \\Phi、素数の意味の \\ell
+            (19) kind と環境の食い違い（両方の向き。文書が \\newtheorem で足した環境も、見出しの名前で振り分ける）
+            (20) 証明の段の番号の飛び・戻り（行の頭か \\textbf{ の直後の「(i)」「段 1」「(1)」。証明ごと、種類ごと。
+                 始めは 1。場合の前置きの (0) は許す）
+            (21) role=summary で三行を超えるブロック（参考：role=pointer で五行を超えるもの）
+            (22) basis= が空のブロック
+            (23) 参考：記号の表の字が、その定義のラベルより前に、式の中に出る所（字ごとの件数と最初の一件。
+                 記号の表は、ラベルが sec:symbols で始まる節か、題が「記号の表」の節の表。無ければ飛ばす）
   block_tags.py new-id <tex>... [-n 個数]                まだ使っていない id を出す
   block_tags.py topics <tex>...                         事柄ごとに、ブロックを並べる（重複を見る）
   block_tags.py brefs <tex>...                          ブロックの id で引く参照（\\bref{ID}）の表を作る
@@ -310,6 +331,437 @@ def write_brefs(paths):
         print(f"参照の表：{out}（ブロックと見出し {len(tab)}）")
 
 
+# ---- 書き方の目印（check --style）。study/notes/writing-style.md の 15 節の 4 ----
+
+JA = re.compile(r"[\u3005\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff66-\uff9f]")   # ひらがな・カタカナ・漢字
+# 引数の中を見ない命令（Lean の名前、ファイルの名前、ラベル）。\leanhead は二つの引数の両方
+MASK_CMDS = ["leanhead", "leanat", "leanbr", "leanh", "lean", "texttt", "src", "label", "eqref", "ref",
+             "brefs", "bref", "url"]
+MASK_CMD = re.compile(r"\\(" + "|".join(MASK_CMDS) + r")(?![A-Za-z])\*?\s*\{")
+VERB_ENVS = ["verbatim", "verbatim*", "Verbatim", "BVerbatim", "lstlisting", "minted"]
+# 式の環境（* つきも）。cases は、ふつう式の中に在るが、外に在っても式として数える
+MATH_ENV = re.compile(r"\\begin\{((?:equation|align|alignat|gather|multline|flalign|eqnarray|displaymath|math|cases)\*?)\}")
+MATH_START = re.compile(r"\$|\\[\[(]|\\begin\{")
+THM_ENVS = {"definition", "theorem", "lemma", "proposition", "corollary"}
+ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8, "ix": 9, "x": 10,
+         "xi": 11, "xii": 12, "xiii": 13, "xiv": 14, "xv": 15}
+
+
+def escaped(s, i):
+    """s[i] の直前に、奇数個の \\ が在るか（\\$ のように、字そのものを表しているか）。"""
+    k = i - 1
+    while k >= 0 and s[k] == "\\":
+        k -= 1
+    return (i - 1 - k) % 2 == 1
+
+
+def find_unescaped(s, tok, start):
+    while True:
+        j = s.find(tok, start)
+        if j < 0 or not escaped(s, j):
+            return j
+        start = j + 1
+
+
+TEXT_ARG = re.compile(r"\\(?:text[a-z]*|mbox|hbox)\s*\{")
+
+
+def close_dollar(s, tok, start):
+    """$ で始めた式を閉じる $ の位置。式の中の \\text{…} などの引数は飛ばす（その中の $…$ で閉じないように）。"""
+    j = start
+    while True:
+        k = find_unescaped(s, tok, j)
+        if k < 0:
+            return k
+        m = TEXT_ARG.search(s, j, k)
+        if not m or escaped(s, m.start()):
+            return k
+        j = m.end() + len(braced(s, m.end() - 1))
+
+
+def blank(chars, a, b):
+    """chars[a:b] を空白にする（改行は残す。位置と行番号は変わらない）。"""
+    for k in range(a, min(b, len(chars))):
+        if chars[k] != "\n":
+            chars[k] = " "
+
+
+def masked_texts(src):
+    """(注釈と verbatim を消した文字列, それに加えて MASK_CMDS の引数も消した文字列)。長さと行は src と同じ。"""
+    ch = list(src)
+    for env in VERB_ENVS:
+        for m in re.finditer(r"\\begin\{" + re.escape(env) + r"\}", src):
+            e = src.find("\\end{" + env + "}", m.end())
+            blank(ch, m.end(), e if e >= 0 else len(src))
+    for m in re.finditer(r"\\verb\*?([^A-Za-z\s])", src):
+        e = src.find(m.group(1), m.end())
+        blank(ch, m.end(), e if e >= 0 else m.end())
+    s = "".join(ch)
+    for m in re.finditer("%", s):
+        if not escaped(s, m.start()):
+            e = s.find("\n", m.start())
+            blank(ch, m.start(), e if e >= 0 else len(s))
+    cm = "".join(ch)
+    for m in MASK_CMD.finditer(cm):
+        if escaped(cm, m.start()):
+            continue
+        i = m.end() - 1
+        inner = braced(cm, i)
+        blank(ch, i + 1, i + 1 + len(inner))
+        if m.group(1) == "leanhead":
+            j = i + len(inner) + 2
+            while j < len(cm) and cm[j] in " \t":
+                j += 1
+            if j < len(cm) and cm[j] == "{":
+                inner2 = braced(cm, j)
+                blank(ch, j + 1, j + 1 + len(inner2))
+    return cm, "".join(ch)
+
+
+def math_spans(s):
+    """式の範囲 [(始め, 終わり)] と、閉じない式の始めの位置の一覧。検査 (12)・(17)・(18)・(23) で共有する。
+    $…$、$$…$$、\\(…\\)、\\[…\\]、式の環境。\\$ は字。$…$ が空行（段落の切れ目）をまたぐ時は、閉じていないとみなす。
+    外側の式だけを返す（\\[…\\] の中の cases などは、外側に含まれる）。"""
+    out, bad, i = [], [], 0
+    while True:
+        m = MATH_START.search(s, i)
+        if not m:
+            break
+        i = m.start()
+        if escaped(s, i):
+            i += 1
+            continue
+        if s[i] == "$":
+            tok = "$$" if s.startswith("$$", i) else "$"
+            j = close_dollar(s, tok, i + len(tok))
+            if j < 0 or re.search(r"\n[ \t]*\n", s[i:j]):
+                bad.append(i)
+                i += len(tok)
+                continue
+            out.append((i, j + len(tok)))
+            i = j + len(tok)
+            continue
+        if s[i + 1] in "[(":
+            close = "\\]" if s[i + 1] == "[" else "\\)"
+            j = find_unescaped(s, close, i + 2)
+            if j < 0:
+                bad.append(i)
+                i += 2
+                continue
+            out.append((i, j + 2))
+            i = j + 2
+            continue
+        me = MATH_ENV.match(s, i)
+        if me:
+            end = "\\end{" + me.group(1) + "}"
+            j = s.find(end, me.end())
+            if j < 0:
+                bad.append(i)
+                i = me.end()
+                continue
+            out.append((i, j + len(end)))
+            i = j + len(end)
+            continue
+        i += 7
+    return out, bad
+
+
+def env_spans(s, names):
+    """環境の範囲 [(名前, 始め, 終わり)]（\\begin の頭から \\end の終わりまで。同じ名前の入れ子も数える）。"""
+    out = []
+    for name in names:
+        b, e = "\\begin{" + name + "}", "\\end{" + name + "}"
+        stack = []
+        for m in re.finditer(re.escape(b) + "|" + re.escape(e), s):
+            if m.group(0) == b:
+                stack.append(m.start())
+            elif stack:
+                out.append((name, stack.pop(), m.end()))
+    return sorted(out, key=lambda x: x[1])
+
+
+def theorem_kinds(cm):
+    """前文の \\newtheorem を読み、{環境の名前: kind} を作る（見出しの名前で振り分ける）。ENV_KIND が土台。"""
+    kinds = dict(ENV_KIND)
+    pre = cm[:cm.find("\\begin{document}")] if "\\begin{document}" in cm else cm
+    for m in re.finditer(r"\\newtheorem\*?\{([^}]*)\}\s*(?:\[[^\]]*\])?\s*\{", pre):
+        disp = braced(pre, m.end() - 1)
+        if "解釈" in disp:
+            kinds[m.group(1)] = "interp"
+        elif "定義" in disp:
+            kinds[m.group(1)] = "def"
+        elif any(w in disp for w in ("定理", "補題", "命題")) or disp.startswith("系"):
+            kinds[m.group(1)] = "thm"
+        elif "注意" in disp:
+            kinds[m.group(1)] = "remark"
+    return kinds
+
+
+DECOR_BEFORE = re.compile(r"\\(?:math[a-z]+|operatorname|bar|hat|tilde|widehat|widetilde|overline|check|vec)\s*\{?\s*$")
+
+
+def symbol_pattern(t):
+    """記号の表の一列めの $…$ の中身から、(表示, 正規表現)。土台の字と最初の添字まで。読めなければ None。"""
+    t = t.strip()
+    m = re.match(r"(\\(?:mathrm|mathcal|mathbf|mathsf|mathfrak|mathbb|mathscr|operatorname|bar|hat|tilde|widehat"
+                 r"|widetilde|overline|check|vec)\s*(?:\{[^{}]*\}|\\[A-Za-z]+|[A-Za-z])|\\[A-Za-z]+|[A-Za-z])", t)
+    if not m:
+        return None
+    base, rest = m.group(1), t[m.end():]
+    pat = re.escape(base)
+    show = base
+    ms = re.match(r"\s*_\s*(\{\s*)?(\\(?:mathrm|mathcal|mathbf|mathsf|operatorname)\s*\{[^{}]*\}|\\[A-Za-z]+|[A-Za-z0-9])", rest)
+    if ms:
+        pat += r"\s*_\s*\{?\s*" + re.escape(ms.group(2))
+        show += "_" + ms.group(2)
+    else:
+        pat += r"(?!\s*_)"   # 添字の付いた形は、別の記号（形ごとに一つの意味）
+    if base[0].isalpha():
+        pat = r"(?<![\\A-Za-z])" + pat
+    if show[-1].isalpha():
+        pat += r"(?![A-Za-z])"
+    return show, pat
+
+
+def symbol_table(cm, lines):
+    """記号の表（ラベルが sec:symbols で始まる節か、題が「記号の表」の節）の行を読む。
+    [(表示, 正規表現, [定義のラベル])]。表が無ければ None。定義の列は、\\ref を含む最後の列。"""
+    sl = cm.split("\n")
+    start = None
+    for n, ln in enumerate(sl):
+        m = SECT.match(ln)
+        if m and m.group(1) == "section":
+            nxt = sl[n + 1] if n + 1 < len(sl) else ""
+            if re.search(r"\\label\{sec:symbols", ln + nxt) or "記号の表" in braced(ln, ln.index("{")):
+                start = n
+                break
+    if start is None:
+        return None
+    end = next((k for k in range(start + 1, len(sl)) if re.match(r"^\\section\*?\{", sl[k])), len(sl))
+    text = "\n".join(sl[start:end])
+    rows, seen = [], set()
+    for row in re.split(r"\\\\", text):
+        cells = [c for c in re.split(r"(?<!\\)&", row)]
+        if len(cells) < 2:
+            continue
+        refcols = [c for c in cells[1:] if "\\ref{" in c]
+        if not refcols:
+            continue
+        labs = re.findall(r"\\ref\{([^}]*)\}", refcols[-1])
+        for mm in re.finditer(r"(?<!\\)\$([^$]+)\$", cells[0]):
+            sp = symbol_pattern(mm.group(1))
+            if sp and sp[0] not in seen:
+                seen.add(sp[0])
+                rows.append((sp[0], sp[1], labs))
+    return rows, start + 1, end
+
+
+def style_checks(path, blocks, strict):
+    """書き方の目印 (12)〜(23) を数えて出す。strict の時は、0 でないもの（参考を除く）の問題の一覧を返す。"""
+    src = open(path, encoding="utf-8").read()
+    lines = src.split("\n")
+    name = os.path.basename(path)
+    cm, full = masked_texts(src)
+    starts = [0]
+    for ln in lines:
+        starts.append(starts[-1] + len(ln) + 1)
+
+    def lineno(pos):
+        lo, hi = 0, len(starts) - 1
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if starts[mid] <= pos:
+                lo = mid
+            else:
+                hi = mid - 1
+        return lo + 1
+
+    blk = {}
+    for b in blocks:
+        for n in range(b["line"], b["end"] + 1):
+            blk[n] = b["id"]
+
+    def item(pos, width=24):
+        n = lineno(pos)
+        ctx = src[max(starts[n - 1], pos - width):pos + width].replace("\n", " ")
+        return (n, blk.get(n, "-"), ctx)
+
+    try:
+        doc_a = next(i for i, ln in enumerate(lines, 1) if ln.startswith("\\begin{document}"))
+        doc_z = next(i for i, ln in enumerate(lines, 1) if ln.startswith("\\end{document}"))
+    except StopIteration:
+        doc_a, doc_z = 0, len(lines) + 1
+    body = lambda n: doc_a < n < doc_z
+    spans, bad = math_spans(full)
+    spans = [(x, y) for x, y in spans if body(lineno(x))]
+    res = []   # (番号, 題, 件の一覧, 参考か)
+
+    # (12) 式の中の日本語：式ごとに一件
+    it = []
+    for x, y in spans:
+        m = JA.search(full, x, y)
+        if m:
+            it.append(item(m.start()))
+    res.append((12, "式の中の日本語", it, False))
+
+    # (13) 定理・定義の環境の中の説明の目印
+    it = []
+    for env, x, y in env_spans(full, sorted(THM_ENVS)):
+        for m in re.compile("割愛|ここで|なお、|つまり").finditer(full, x, y):
+            if lineno(m.start()) not in {n for n, _, _ in it}:   # 一行に一件
+                it.append(item(m.start()))
+    res.append((13, "定理・定義の環境の中の「割愛」「ここで」「なお、」「つまり」", sorted(set(it)), False))
+
+    # (14) 手で書いた付録の文字（見出しの題の中は別）
+    it, head = [], []
+    for m in re.finditer(r"付録\s*[A-Z](?![A-Za-z])", full):
+        n = lineno(m.start())
+        if body(n):
+            (head if SECT.match(lines[n - 1]) else it).append(item(m.start()))
+    res.append((14, "本文の、手で書いた付録の文字", it, False))
+    res.append((14, "参考：見出しの題の中の、手で書いた付録の文字", head, True))
+
+    # (15) 一人称
+    it = [item(m.start()) for m in re.finditer("筆者|私の|私は|我々", full) if body(lineno(m.start()))]
+    res.append((15, "一人称（筆者・私の・私は・我々）", it, False))
+
+    # (16) 本文の章の、版の記録。冒頭・「この文書について」・変更点の付録は、参考として別に数える
+    first_sec = next((i for i, ln in enumerate(lines, 1) if ln.startswith("\\section{")), len(lines) + 1)
+    appx = next((i for i, ln in enumerate(lines, 1) if ln.startswith("\\appendix")), 0)
+    excl, cur = set(), False
+    for n, ln in enumerate(lines, 1):
+        m = SECT.match(ln)
+        if m and m.group(1) == "section":
+            title = braced(ln, ln.index("{"))
+            cur = (ln.startswith("\\section*") and title.strip() == "この文書について") or \
+                  (bool(appx) and n > appx and "変更点" in title)
+        if n < first_sec or cur:
+            excl.add(n)
+    it, ref = [], []
+    for m in re.finditer(r"コミット|snap-20|grh\s*版では|以前の版|前の印", cm):
+        n = lineno(m.start())
+        if body(n):
+            (ref if n in excl else it).append(item(m.start()))
+    res.append((16, "本文の章の、版の記録", it, False))
+    res.append((16, "参考：冒頭・「この文書について」・変更点の付録の中の、版の記録", ref, True))
+
+    # (17) 式の中の参照
+    it = []
+    for x, y in spans:
+        for m in re.compile(r"\\(?:eqref|ref|leanbr|leanh|lean|brefs|bref)\{").finditer(full, x, y):
+            it.append(item(m.start()))
+    res.append((17, "式の中の \\ref・\\eqref・\\lean・\\bref", it, False))
+
+    # (18) L 関数の引数の字、素点の σ、素数の ℓ（種類ごと）
+    pats = [("L(z/t/\\rho)", r"(?<![A-Za-z\\])L'?\(\s*(?:z|t|\\rho)\b"),
+            ("\\zeta(z/\\rho)", r"\\zeta\(\s*(?:z|\\rho)\b"),
+            ("零点 $\\rho$", r"零点\s*(?:の\s*)?\$\s*\\rho\b"),
+            ("\\sigma\\in\\Phi", r"\\sigma\s*\\in\s*\\Phi"),
+            ("素数の \\ell", r"\\ell(?![A-Za-z])(?!\s*_\s*\{?\s*\\tau)")]
+    for lab, pat in pats:
+        it = [item(m.start()) for m in re.finditer(pat, full) if body(lineno(m.start()))]
+        res.append((18, "字：" + lab, it, False))
+
+    # (19) kind と環境の食い違い（両方の向き）
+    kinds = theorem_kinds(cm)
+    cml = cm.split("\n")
+    it = []
+    for b in blocks:
+        txt = "\n".join(cml[b["line"] - 1:b["end"]])
+        have = {kinds[e] for e in re.findall(r"\\begin\{([A-Za-z*]+)\}", txt) if e in kinds}
+        if b["kind"] in set(ENV_KIND.values()) and b["kind"] not in have:
+            it.append((b["line"], b["id"], f"kind={b['kind']} なのに、その環境が無い（在る環境：{','.join(sorted(have)) or 'なし'}）"))
+        for k in sorted(have - {b["kind"]}):
+            it.append((b["line"], b["id"], f"kind={b['kind']} のブロックに、{k} の環境が在る"))
+    res.append((19, "kind と環境の食い違い", it, False))
+
+    # (20) 証明の段の番号の飛び・戻り
+    step = re.compile(r"(?:^[ \t]*|\\textbf\{\s*|\\item\s*\[\s*)(?:段\s*\(?\s*(\d+)\s*\)?|\((\d+)\)|\(([ivx]+)\))", re.M)
+    it = []
+    for env, x, y in env_spans(full, ["proof"]):
+        seqs = collections.defaultdict(list)
+        for m in step.finditer(full, x, y):
+            if m.group(1):
+                seqs["段 N"].append((int(m.group(1)), m.start()))
+            elif m.group(2):
+                seqs["(N)"].append((int(m.group(2)), m.start()))
+            elif m.group(3) in ROMAN:
+                seqs["(i)"].append((ROMAN[m.group(3)], m.start()))
+        for kind, seq in seqs.items():
+            nums = [v for v, _ in seq]
+            prev = None
+            for v, pos in seq:
+                # 始めは 1（場合の前置きの (0) も許す）。その後は、一つずつ増える
+                if (prev is None and v > 1) or (prev is not None and v != prev + 1):
+                    n, bid, _ = item(pos)
+                    what = f"始めが {v}" if prev is None else f"{prev} の次が {v}"
+                    it.append((n, bid, f"{kind} の並び {nums}：{what}（証明は {lineno(x)} 行から）"))
+                prev = v
+    res.append((20, "証明の段の番号の飛び・戻り", it, False))
+
+    # (21) 長い summary（参考：長い pointer）
+    def nlines(b):
+        return sum(1 for ln in lines[b["line"]:b["end"] - 1] if ln.strip() and not ln.lstrip().startswith("%"))
+    it = [(b["line"], b["id"], f"topic={b['topic']}、{nlines(b)} 行") for b in blocks if b["role"] == "summary" and nlines(b) > 3]
+    ref = [(b["line"], b["id"], f"topic={b['topic']}、{nlines(b)} 行") for b in blocks if b["role"] == "pointer" and nlines(b) > 5]
+    res.append((21, "role=summary で三行を超えるブロック", it, False))
+    res.append((21, "参考：role=pointer で五行を超えるブロック", ref, True))
+
+    # (22) basis の無いブロック
+    it = [(b["line"], b["id"], f"kind={b['kind']}") for b in blocks if not b["basis"]]
+    res.append((22, "basis= が空のブロック", it, False))
+
+    # (23) 参考：定義の前に使われている記号
+    tab = symbol_table(cm, lines)
+    sym_out = []
+    if tab is None:
+        sym_note = "記号の表が無い（飛ばした）"
+    else:
+        rows, ta, tz = tab
+        labline = {}
+        for n, ln in enumerate(cml, 1):
+            for m in re.finditer(r"\\label\{([^}]*)\}", ln):
+                labline.setdefault(m.group(1), n)
+        nolab = 0
+        for show, pat, labs in rows:
+            ls = [labline[l] for l in labs if l in labline]
+            if not ls:
+                nolab += 1
+                continue
+            dl = min(ls)
+            rx = re.compile(pat)
+            hits = []
+            for x, y in spans:
+                if lineno(x) >= dl:
+                    break
+                if ta <= lineno(x) <= tz:
+                    continue
+                # 飾りの中の字（\mathcal{P} の P など）は、別の記号
+                hits += [h.start() for h in rx.finditer(full, x, y)
+                         if not (show[0].isalpha() and DECOR_BEFORE.search(full, max(0, h.start() - 16), h.start()))]
+            if hits:
+                sym_out.append((show, dl, len(hits), item(hits[0])))
+        sym_note = f"表の字 {len(rows)}（定義のラベルがこの文書に無いもの {nolab}）のうち、定義より前に式に出るもの {len(sym_out)}"
+
+    # 出す
+    print(f"== 書き方の目印（--style）：{name}" + (f"（閉じない式の始め {len(bad)}）" if bad else ""))
+    for num, title, its, isref in res:
+        print(f"   ({num}) {title}：{len(its)}")
+        for n, bid, ctx in its[:4]:
+            print(f"      {n} [{bid}]: {ctx}")
+    print(f"   ({23}) 参考：定義より前に使われている記号：{sym_note}")
+    for show, dl, cnt, (n, bid, ctx) in sym_out[:60]:
+        print(f"      ${show}$（定義 {dl} 行）：{cnt} 件。最初 {n} [{bid}]: {ctx}")
+    if len(sym_out) > 60:
+        print(f"      …ほか {len(sym_out) - 60} 字")
+    out = []
+    if strict:
+        for num, title, its, isref in res:
+            if its and not isref:
+                out.append(f"{name}: 書き方の目印 ({num}) {title} が {len(its)} 件")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["index", "check", "new-id", "topics", "brefs"])
@@ -320,6 +772,8 @@ def main():
     ap.add_argument("--changed")
     ap.add_argument("-n", type=int, default=10)
     ap.add_argument("--lines", nargs="+", default=[], help="(10) を数える行の範囲（例：79-127 150-1515）")
+    ap.add_argument("--style", action="store_true", help="check：書き方の目印 (12)〜(23) を数える")
+    ap.add_argument("--style-strict", action="store_true", help="check：書き方の目印で 0 でないもの（参考を除く）を問題に数える")
     a = ap.parse_args()
 
     allb, probs, per = [], [], {}
@@ -453,6 +907,9 @@ def main():
         print(f"   手で書いた章・節の番号：この文書を指すもの {len(own)}、別の文書を指すもの {len(hand) - len(own)}")
         for n, kind, ctx in own[:12]:
             print(f"      {n}: …{ctx}…")
+    if a.style or a.style_strict:
+        for p, (b, lines) in per.items():
+            probs += style_checks(p, b, a.style_strict)
     print(f"== 問題：{len(probs)}")
     for x in probs[:200]:
         print("  " + x)
