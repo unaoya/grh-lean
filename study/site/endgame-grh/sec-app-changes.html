@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G もとのコードからの変更点 — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="sec-app-window.html" class=""><span class="no">A</span>窓の補題</a></li><li><a href="sec-app-exists.html" class=""><span class="no">B</span>データの存在</a></li><li><a href="sec-app-laplace.html" class=""><span class="no">C</span>剰余のラプラス変換と、留数</a></li><li><a href="sec-app-landau.html" class=""><span class="no">D</span>ランダウの補題</a></li><li><a href="sec-choose-d-proof.html" class=""><span class="no">E</span>素数 <span class="math inline">\(d\)</span> の選び方の証明</a></li><li><a href="sec-app-views.html" class=""><span class="no">F</span>片側の判定法の見方</a></li><li><a href="sec-app-changes.html" class="cur"><span class="no">G</span>もとのコードからの変更点</a></li><li><a href="sec-app-plan.html" class=""><span class="no">H</span>書き直しの議論の残り</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:app-changes"><span class="secno" data-lv="0">G</span> もとのコードからの変更点</h1>
+<p><span class="anchor"></span></p>
+<p>この文書が解説する、主不等式より後の部分（主不等式からリーマン予想まで）は、もとのコード（grh 版。コミット <code>9721527</code>）から、書き換えてある。書き換えは、主張と証明の整理で、<strong>最終の定理の主張、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.8</a>）、許容されるデータの定義は、変えていない</strong>。ここに、何が変わったかを、短くまとめる。変更の目的は、最後の定理が、主不等式のほかに、数学として何に依るかを、はっきりさせることである（行数を減らすことではない）。</p>
+<p><strong>確かさ。</strong>下の表の 1〜4 は、照合の版（印 <code>snap-20261205-1</code>、コミット <code>8c69459f3</code>）に入っていて、この文書の本文と付録 A〜C は、その形で書いてある（書き手が Lean を読んだ）。5〜10 は、その後の検査済みの版（<code>01fda04f7</code>。全体のビルドと公理の検査を通ったもの）に入った、と書き換えの担当の報告に在るもので、書き手は、まだ Lean と照らしていない。この文書の定理・定義は、5〜10 については、まだ、もとの形（<span class="math inline">\(18480\)</span>、<span class="math inline">\(d\equiv7\pmod8\)</span> など）のままである。次に印を取り込む時に、照らして、本文を合わせる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:88%;">
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 20%" />
+<col style="width: 30%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">所</th>
+<th style="text-align: left;">もとのコード</th>
+<th style="text-align: left;">いま</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">遠い点 <span class="math inline">\(x_1\)</span> での剰余</td>
+<td style="text-align: left;"><span class="math inline">\(x_1\)</span> を遠くに決め、素数定理（この重みと算術級数の版。タウバー型の証明）で、<span class="math inline">\(|R_{d,q}(x_1)|\le x^{-2}\)</span></td>
+<td style="text-align: left;">窓の補題（補題 <a class="ref" href="s-3-2.html#lem:window">3.11</a>）で、括弧 <span class="math inline">\(R_{d,q_0}(x_1)-c\,R_{d,1}(x_1)\)</span> が小さくなる <span class="math inline">\(x_1\)</span> を、窓の中から選ぶ。素数定理と、その補題（<span class="math inline">\(25\)</span> 宣言）は、消した</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">データの存在</td>
+<td style="text-align: left;"><span class="math inline">\(x_1=\lfloor\exp(x^{\varepsilon/6})\rfloor\)</span> と決めて作る</td>
+<td style="text-align: left;">比 <span class="math inline">\(c=\#\Phi_a/\#\Phi_b\)</span> を先に決め、<span class="math inline">\(x_1\)</span> は、窓 <span class="math inline">\(10^6\log x\le\log x_1\le x^{\varepsilon/6}\)</span> の中で自由（命題 <a class="ref" href="s-3-2.html#prop:exists">3.8</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">データごとの上界</td>
+<td style="text-align: left;">遠い点の項を絶対値に、比を <span class="math inline">\(\log b\)</span> に、丸める</td>
+<td style="text-align: left;">括弧と比 <span class="math inline">\(c\)</span> を、丸めずに残す（系 <a class="ref" href="s-3-1.html#cor:Rx">3.5</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">整数から実数へ</td>
+<td style="text-align: left;">剰余の積分表示から <span class="math inline">\(R(y)-R(\lfloor y\rfloor)\le 26/y\)</span></td>
+<td style="text-align: left;">和が変わらないことからの直接の計算。両向きの評価（補題 <a class="ref" href="s-3-3.html#lem:floor">3.14</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">素数の窓の入力（データの存在の中）</td>
+<td style="text-align: left;">古典的な零点の無い領域と、<span class="math inline">\(L\)</span> 関数の増え方</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span> の近くの、固定した円板での評価。零点の無い領域は、使わない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">窓の系が要る解析性</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s\ge1\)</span> の全体（直線の上の非零性を経る）</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（オイラー積）と、<span class="math inline">\(s=1\)</span> の近く</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方の中の、三線定理</td>
+<td style="text-align: left;">帯 <span class="math inline">\(\operatorname{Re}s\le1\)</span>。直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を借りる</td>
+<td style="text-align: left;">帯 <span class="math inline">\(\operatorname{Re}s\le2\)</span>。非零性は、オイラー積から</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">極の型と、ランダウの補題</td>
+<td style="text-align: left;">変換は全平面で有理型。<span class="math inline">\(\beta&gt;0\)</span>。評価は <span class="math inline">\(E(v)\le e^{(\beta-1)v}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;0\)</span> で有理型。<span class="math inline">\(\beta\ge0\)</span>。評価は、定数倍を許す。剰余のラプラス変換の式は、窓の補題と極の型の補題で、同じ一つの補題を使う</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">仮定</td>
+<td style="text-align: left;">片側の評価と最後の定理は、<span class="math inline">\(18480\)</span> の倍数。片側の判定法と <span class="math inline">\(d\)</span> の選び方は、<span class="math inline">\(8\mid q_0\)</span>、<span class="math inline">\(d\equiv7\pmod8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1680\)</span> の倍数（因数 <span class="math inline">\(11\)</span> は、使われていなかった）。片側の判定法と <span class="math inline">\(d\)</span> の選び方は、<span class="math inline">\(2\mid q_0\)</span>：<span class="math inline">\(d\)</span> を <span class="math inline">\(\bmod\,8\)</span> の四つの類に分けて、足す（解釈 <a class="ref" href="s-E-6.html#int:cd-other-classes">E.15</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">証明の分け方、名前</td>
+<td style="text-align: left;">片側の評価の証明は一つ。悪い素数の述語の名前は、役目から（<code>IsBadPrime</code>）</td>
+<td style="text-align: left;">窓の系（整数の点）、整数の点での評価（命題 <a class="ref" href="s-3-3.html#prop:int">3.15</a>）、定理の三つ。名前は、主張から（<code>IsPrimeInClassWithTwistZero</code>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>結果として、何に依るか。</strong>もとのコードでは、最後の定理は、主不等式のほかに、素数定理（直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性に当たる強さ）と、古典的な零点の無い領域（誤差つきの素数定理に当たる強さ）を、議論として使っていた。書き換えの後は、主不等式のほかに使う、<span class="math inline">\(L\)</span> 関数の非零性は、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（オイラー積）と、<span class="math inline">\(s=1\)</span> の一点（ディリクレの定理：類の素数についての <span class="math inline">\(\sum\log p/p\)</span> の発散）だけになる見込みである（節「何に依るか」。5〜7 を Lean と照らして、確かめる）。片側の判定法は、法と類についての条件が「法は偶数、類は既約」だけの、一般の主張になり、<span class="math inline">\(d\equiv7\pmod8\)</span> は、主不等式の側（パラメータの条件）だけの要請であることが、主張の形から読める。</p>
+<p><strong>変わらないもの。</strong>議論の筋（主不等式 <span class="math inline">\(\to\)</span> 片側の評価 <span class="math inline">\(\to\)</span> 片側の判定法 <span class="math inline">\(\to\)</span> 非消滅 <span class="math inline">\(\to\)</span> リーマン予想）。片側の判定法の中身（留数の符号、ランダウの補題、素数 <span class="math inline">\(d\)</span> を選んで、ひねった側の零点を避けること）。<span class="math inline">\(d\)</span> の選び方の証明（零点密度）の方法。</p>
+
+<div class="pager"><span><a href="sec-app-views.html">← F 片側の判定法の見方</a></span><span><a href="sec-app-plan.html">H 書き直しの議論の残り →</a></span></div></main></div></body></html>
