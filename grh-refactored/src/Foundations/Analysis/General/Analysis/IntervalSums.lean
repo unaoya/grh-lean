@@ -4,6 +4,7 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Sums over intervals of natural numbers
@@ -26,6 +27,15 @@ lemma sum_Ico_odd_length_cast (k u : ℕ) :
     sum_add_distrib, sum_const, card_range, smul_eq_mul]
   norm_cast
   linarith
+
+/-- Sum the progression `k + 1, k + 3, …, k + 2n - 1`. -/
+lemma sum_range_add_linear (n k : ℕ) :
+    ∑ a ∈ range n, (a + (k + 1) + a) = n * (n + k) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, ih]
+    ring
 
 end Finset
 

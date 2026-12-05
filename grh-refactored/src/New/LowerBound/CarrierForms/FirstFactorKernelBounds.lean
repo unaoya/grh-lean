@@ -18,13 +18,230 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 @[expose] public section
 
+open _root_.Exchange (CarrierIndex FlatIndex FirstFactorIndex AddedIndex)
+
+open _root_.Exchange (firstFactorChar)
+
 noncomputable section
+
+namespace New.Rows
+
+open NumberField (InfinitePlace)
+open Matrix MvPolynomial ThetaLift.Rows
+
+/-- A normalized constant kernel is integral when its source point is integral
+and its source character has weight zero. Translate the target by a rational
+point before applying the estimate for integral points. -/
+lemma IsModKernelScale.norm_le_one_constant_of_integral_source
+    {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
+    {P : Parameters} {s δ : ℕ} {c : ℂ} (hc : IsModKernelScale L N P s δ 0 c)
+    {a b : AutChar (P.E s)} {eb : InfinitePlace (P.E s) → ℤ}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    (ha : a.HasWeight 0 ψ) (hb : b.HasWeight eb ψ') {q : ℕ}
+    {𝔪 : Modulus (P.E s)} (h_modulus : ↑(q * δ) ∈ 𝔪.ideal)
+    {Ψ : Matrix N L 𝔪.ResidueRing → ℂ}
+    (h_datum : ∀ x, Ψ x ∈ Seesaw.integralAway q)
+    {p : ℕ} [Fact p.Prime] [PadicPlace p] (hp : p.Coprime q)
+    {g : Gf (P.E s) L} (h_integral : g ∈ integralAbove L p) (h : Gf (P.E s) N) :
+    ‖ιₚ (c * modKernelStdSpace (stdSpace (P.E s) L) a b 𝔪 Ψ 1 (1, g) h)‖ ≤ 1 := by
+  obtain ⟨γ, hγ, -⟩ := exists_mul_mem_integralAbove p h 1 (stdSpace (P.E s) N)
+  have h_inv : modKernelStdSpace (stdSpace (P.E s) L) a b 𝔪 Ψ 1 (1, g)
+      ((stdSpace (P.E s) N).embFin γ * h) =
+      modKernelStdSpace (stdSpace (P.E s) L) a b 𝔪 Ψ 1 (1, g) h := by
+    simpa using modKernelStdSpace_embFin_mul ha hb 𝔪 Ψ 1 1 γ g h
+  rw [← h_inv]
+  exact hc.norm_le_one ha hb h_modulus h_datum (isHomogeneous_one _ _) hp
+    h_integral hγ (one_mem _)
+
+/-- When both characters have weight zero, the source may also be translated
+to an integral point. This gives the bound for the twisted weight-zero
+character formerly stated as `New.Data.norm_mul_modKernelStdSpace_twistedChiMPow_le_one`. -/
+lemma IsModKernelScale.norm_le_one_constant_of_weight_zero
+    {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
+    {P : Parameters} {s δ : ℕ} {c : ℂ} (hc : IsModKernelScale L N P s δ 0 c)
+    {a b : AutChar (P.E s)}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    (ha : a.HasWeight 0 ψ) (hb : b.HasWeight 0 ψ') {q : ℕ}
+    {𝔪 : Modulus (P.E s)} (h_modulus : ↑(q * δ) ∈ 𝔪.ideal)
+    {Ψ : Matrix N L 𝔪.ResidueRing → ℂ}
+    (h_datum : ∀ x, Ψ x ∈ Seesaw.integralAway q)
+    {p : ℕ} [Fact p.Prime] [PadicPlace p] (hp : p.Coprime q)
+    (g : Gf (P.E s) L) (h : Gf (P.E s) N) :
+    ‖ιₚ (c * modKernelStdSpace (stdSpace (P.E s) L) a b 𝔪 Ψ 1 (1, g) h)‖ ≤ 1 := by
+  obtain ⟨γ, hγ, -⟩ := exists_mul_mem_integralAbove p g 1 (stdSpace (P.E s) L)
+  have h_inv : modKernelStdSpace (stdSpace (P.E s) L) a b 𝔪 Ψ 1
+      (1, (stdSpace (P.E s) L).embFin γ * g) h =
+      modKernelStdSpace (stdSpace (P.E s) L) a b 𝔪 Ψ 1 (1, g) h := by
+    simpa using modKernelStdSpace_embFin_mul ha hb 𝔪 Ψ 1 γ 1 g h
+  rw [← h_inv]
+  exact hc.norm_le_one_constant_of_integral_source ha hb h_modulus h_datum hp hγ h
+
+/-- Transpose a basis matrix in an adelic lattice and multiply by a rational
+point whose translate lies in the integral level. The entries remain integral
+at the given place. -/
+lemma norm_mul_transpose_le_one_of_isIntMatrix
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (Y : Matrix n n E) (g : Gf E n)
+    (h_basis : IsIntMatrix (Ô E) (((g⁻¹ : Gf E n) : Matrix n n (𝔸f E)) *
+      Yᵀ.map (algebraMap E (𝔸f E)))) {p : ℕ} [Fact p.Prime]
+    (σ : E →+* ℂ_[p]) {γ : U (stdSpace E n).J}
+    (h_integral : (stdSpace E n).embFin γ * g ∈ integralAbove n p) (i k : n) :
+    ‖σ ((Y * (γ : Matrix n n E)ᵀ) i k)‖ ≤ 1 := by
+  -- The matrix γ Yᵀ = (γ g)(g⁻¹ Yᵀ) becomes a product of integral matrices.
+  let Z : Matrix n n (𝔸f E) :=
+    ((g⁻¹ : Gf E n) : Matrix n n (𝔸f E)) *
+      Yᵀ.map (algebraMap E (𝔸f E))
+  have hZ_map : IsIntMatrix NormedField.valuation.integer (Z.map (adeleExtension σ)) :=
+    fun a b ↦ norm_adeleExtension_le_one σ (h_basis a b)
+  have h_prod : IsIntMatrix NormedField.valuation.integer
+      (((γ : Matrix n n E) * Yᵀ).map σ) := by
+    simpa [Z, ← Matrix.map_mul, mul_assoc, Function.comp_def] using
+      (adeleExtension_mem_intGL σ h_integral).isIntMatrix.mul hZ_map
+  have h_entry :
+      ‖σ (((γ : Matrix n n E) * Yᵀ) k i)‖ ≤ 1 := h_prod k i
+  simpa [Matrix.mul_apply, mul_comm] using h_entry
+
+end New.Rows
+
+namespace ThetaLift.Rows
+
+open NumberField (InfinitePlace)
+open Matrix MvPolynomial AutomorphicForm.Rows ComplexConjugate
+
+/-- Move the two blocks and the target to integral adelic points using rational
+translations. The change of the basis rows and the Weyl action transfer the
+integral coordinate bound back to the original gauge. -/
+lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one_of_integral_basis
+    {E N : Type} [Field E] [CMType E] [WeilData E] [Fintype N] [DecidableEq N]
+    {m j r extra : ℕ} {κ : InfinitePlace E → ℕ → ℕ}
+    (e : Fin (2 * m) ⊕ N ≃ Fin r ⊕ Exchange.AddedIndex m j)
+    (rows : InfinitePlace E → Fin extra → Fin (2 * m) → Exchange.FlatIndex m)
+    (Y : Matrix (Exchange.FlatIndex m) (Exchange.FlatIndex m) E)
+    (x : Gf E (Exchange.FlatIndex m)) (w : Gf E (Exchange.CarrierIndex m))
+    (h_basis : IsIntMatrix (Ô E)
+      (((x⁻¹ : Gf E (Exchange.FlatIndex m)) :
+        Matrix (Exchange.FlatIndex m) (Exchange.FlatIndex m) (𝔸f E)) *
+        Yᵀ.map (algebraMap E (𝔸f E))))
+    {χ : AutChar E} {ψ : (v : FinPlace E) → MulChar (ResField v) ℂ}
+    (h_char : χ.HasWeight
+      (fun τ ↦ -(Fintype.card (Exchange.DetIndex (fun i : Fin r ↦ κ τ i) extra) : ℤ)) ψ)
+    {𝔪 : Modulus E} (Ψ : Matrix N (Exchange.AddedIndex m j) 𝔪.ResidueRing → ℂ)
+    (c : ℂ) (H : ℤ) {p : ℕ} [Fact p.Prime] [PadicPlace p] :
+    let ζ Y₀ := Exchange.stackedDetProdCoords κ e (Exchange.constantRows m j r κ rows Y₀)
+    let vector Y₀ (g : Gf E (Exchange.AddedIndex m j)) (h : Gf E N) :=
+      star (c • modKernelBilin (stdSpace E (Exchange.AddedIndex m j)) (stdSpace E N)
+        χ χ 𝔪 (1, g) (1, h) Ψ ∘ (H • ζ Y₀))
+    (∀ g' ∈ integralAbove (Exchange.AddedIndex m j) p, ∀ h' ∈ integralAbove N p,
+      ∀ Y₀ : Matrix (Exchange.FlatIndex m) (Exchange.FlatIndex m) E,
+        (∀ τ i k, ‖ιₚ (conj (Φ τ (Y₀ i k)))‖ ≤ 1) →
+        ∀ l, ‖ιₚ (vector Y₀ g' h' l)‖ ≤ 1) →
+    ∀ h, weylGauge κ 0 h (vector Y (U.blockSumOne (1, U.blockSumOne (x, w))) h) ≤ 1 := by
+  let g : Gf E (AddedIndex m j) := U.blockSumOne (1, U.blockSumOne (x, w))
+  refine fun h_int h ↦ ?_
+  obtain ⟨γ₁, hγ₁, -⟩ := exists_mul_mem_integralAbove p x 1 (stdSpace E (FlatIndex m))
+  obtain ⟨γ₂, hγ₂, -⟩ := exists_mul_mem_integralAbove p w 1 (stdSpace E (CarrierIndex m))
+  obtain ⟨γ, hγ, -⟩ := exists_mul_mem_integralAbove p h 1 (stdSpace E N)
+  let Γ : U (stdSpace E (AddedIndex m j)).J := U.blockSumOne (1, U.blockSumOne (γ₁, γ₂))
+  let Y' : Matrix (FlatIndex m) (FlatIndex m) E := Y * (γ₁ : Matrix (FlatIndex m) (FlatIndex m) E)ᵀ
+  have hΓ : (stdSpace E (AddedIndex m j)).embFin Γ * g ∈ integralAbove (AddedIndex m j) p :=
+    New.Rows.blockSumOne_mul_mem_integralAbove (γ := 1) (by simp)
+      (New.Rows.blockSumOne_mul_mem_integralAbove hγ₁ hγ₂)
+  have h_rows := Exchange.constantRows_mul_transpose_eq_mul_fromBlocks_at (j := j) (r := r)
+    κ rows Y (γ₁ : Matrix (FlatIndex m) (FlatIndex m) E) (γ₂ : Matrix (CarrierIndex m) (CarrierIndex m) E)
+  have hY' (τ : InfinitePlace E) (i k : FlatIndex m) : ‖ιₚ (conj (Φ τ (Y' i k)))‖ ≤ 1 :=
+    New.Rows.norm_mul_transpose_le_one_of_isIntMatrix Y x h_basis ((ιₚ.comp conj).comp (Φ τ))
+      hγ₁ i k
+  have h_equiv := modKernelBilin_stackedDetProdCoords_change_basis κ e
+    (Exchange.constantRows m j r κ rows Y) (Exchange.constantRows m j r κ rows Y')
+    h_char Ψ Γ γ g h c H h_rows
+  dsimp only [g] at h_equiv
+  dsimp only at h_int ⊢
+  rw [← h_equiv, ← weylGauge_embFin, Representation.self_inv_apply, weylGauge_le_one_iff _ hγ]
+  exact h_int _ hΓ _ hγ Y' hY'
+
+end ThetaLift.Rows
+
+open Matrix Finset ThetaLift.Rows in
+/-- Each summand of the added datum is a value of a finite additive character,
+so the datum is integral at the allowed primes. -/
+lemma Exchange.addedDatum_mem_integralAway
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m j : ℕ) (modulus chosen : Modulus E)
+    (reduce : modulus.ResidueRing →+* chosen.ResidueRing)
+    (u : Matrix (CarrierIndex m) (FirstFactorIndex n m j) chosen.ResidueRing)
+    (x : Matrix (FirstFactorIndex n m j) (AddedIndex m j) modulus.ResidueRing) (d : ℕ) :
+    Exchange.addedDatum m j modulus chosen reduce u x ∈ Seesaw.integralAway d := by
+  have h_char (y : Matrix (FirstFactorIndex n m j) (CarrierIndex m) chosen.ResidueRing) :
+      traceChar u y ∈ Seesaw.integralAway d := fun _ _ _ ι ↦
+    ((ι.compAddChar _).norm_apply _).le
+  unfold Exchange.addedDatum
+  split
+  · exact sum_mem fun g _ ↦ h_char _
+  · exact zero_mem _
+
+open Matrix Finset Fintype ThetaLift.Rows in
+/-- Each conjugate of the added datum is bounded by the number of terms in its
+sum of values of a finite additive character. -/
+lemma Exchange.norm_map_addedDatum_le
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m j : ℕ) (modulus chosen : Modulus E)
+    (reduce : modulus.ResidueRing →+* chosen.ResidueRing)
+    (u : Matrix (CarrierIndex m) (FirstFactorIndex n m j) chosen.ResidueRing)
+    (σ : ℂ ≃+* ℂ) (x : Matrix (FirstFactorIndex n m j) (AddedIndex m j) modulus.ResidueRing) :
+    ‖σ (Exchange.addedDatum m j modulus chosen reduce u x)‖ ≤
+      card (GL (CarrierIndex m) chosen.ResidueRing) := by
+  unfold Exchange.addedDatum
+  split
+  · simpa using! norm_sum_le_of_le univ fun _ _ ↦ ((σ.toRingHom.compAddChar _).norm_apply _).le
+  · simp
+
+open Real Fintype NeZero in
+/-- Bound the squared first-factor size by adding the logarithmic bounds for the
+class numbers, the kernel factors, the residue general linear group and the denominator. -/
+lemma Exchange.firstFactorSize_sq_le_exp_of_logBound
+    {E : Type} [Field E] [CMType E]
+    (𝔪 : Modulus E) (φ : ℂ ≃+* ℂ) {m g M n e d : ℕ} {H : ℤ} {a b L : ℝ}
+    (hg : 0 < g) (hM : 0 < M) (hH : 0 < H)
+    (h_denominator : H ≤ ((M : ℤ) ^ n) ^ 3)
+    (h_carrier : Nat.card (StdClasses (stdLevel E (CarrierIndex m))) ≤ exp a)
+    (h_source : Nat.card (StdClasses (stdLevel E (Fin m))) ≤ exp a)
+    (h_residue : Nat.card 𝔪.ResidueRing ≤ (M ^ 2) ^ e)
+    (h_log : 4 * log g + 2 * (a + (a + (b + b +
+      (b + 2 * (e * (2 * m + m) ^ 2) * log M +
+        (n * 3 * 2 * log M / 2 + 9 * d * log M / 2))))) ≤ L) :
+    ‖φ (g ^ 2)‖ ^ 2 *
+        (Nat.card (StdClasses (stdLevel E (CarrierIndex m))) *
+          (Nat.card (StdClasses (stdLevel E (Fin m))) *
+            (exp b * exp b *
+              (exp b * Fintype.card (GL (CarrierIndex m) 𝔪.ResidueRing) *
+                √((H : ℝ) ^ 2 * (M ^ 9) ^ d))))) ^ 2 ≤ exp L := by
+  have : NeZero g := ⟨hg.ne'⟩
+  have : NeZero M := ⟨hM.ne'⟩
+  have h_group : card (GL (CarrierIndex m) 𝔪.ResidueRing) ≤
+      ((M ^ 2) ^ e) ^ Fintype.card (CarrierIndex m) ^ 2 := by
+    rw [card_eq_nat_card]
+    exact (card_GL_le _).trans (Nat.pow_le_pow_left h_residue _)
+  grw [h_carrier, h_source, h_denominator, h_group, ← le_exp_of_log_le]
+  all_goals simp [log_mul, ne, log_sqrt, pos, sqrt_eq_zero', ← pow_mul]
+  simpa only [mul_assoc] using h_log
+
+/-- Bound the ranks of the source, carrier, and two padded spaces for the three kernels. -/
+lemma Exchange.carrierKernelRanks_le_of_bounds {R : Type} [Fintype R]
+    {m j gap : ℕ} (hj : j ≤ m)
+    (h_first : Fintype.card R + 9 * m + 1 ≤ gap) (h_added : 12 * m + 1 ≤ gap) :
+    Fintype.card (Fin m) ≤ gap ∧ Fintype.card (CarrierIndex m) ≤ gap ∧
+      Fintype.card (Fin j) ≤ gap ∧ Fintype.card (FirstFactorIndex R m j) ≤ gap ∧
+      Fintype.card (AddedIndex m j) ≤ gap := by
+  have h_main : Fintype.card (FirstFactorIndex R m j) ≤ gap :=
+    (Exchange.card_firstFactorIndex (R := R) hj).trans_le h_first
+  refine ⟨?_, ?_, ?_, h_main, ?_⟩ <;>
+    simp only [AddedIndex, CarrierIndex, FlatIndex, Fintype.card_fin, Fintype.card_sum] <;> omega
 
 namespace New.Data
 
 open Real Matrix Finset Rows MvPolynomial Ideal ComplexConjugate Sum Fintype NeZero RingHom
 
-variable {P : Parameters} {D : Data P} {ϑ : D.TameChar}
+variable {P : Parameters} {D : Data P} {ϑ : (ClassField.TameChar D.E (D.M * D.N))}
 
 /-- Let `q` be the bound on the number of determinants, `n ≤ (10 m + 1) q` a degree with `n ≤ D.M`
 and `0 < H ≤ (n ^ n) ^ 3` a denominator. Then the constant `chosenGroupOrder ^ 2`, the two class
@@ -38,10 +255,10 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
     (hn : n ≤ (10 * D.m + 1) * q) (hn_le_M : n ≤ D.M) (H_pos : 0 < H)
     (H_le : H ≤ (n ^ n) ^ 3) (φ : ℂ ≃+* ℂ) :
     ‖φ (D.chosenGroupOrder ^ 2)‖ ^ 2 *
-        (Nat.card (StdClasses (stdLevel D.E D.CarrierIndex)) *
+        (Nat.card (StdClasses (stdLevel D.E (CarrierIndex D.m))) *
           (Nat.card (StdClasses (stdLevel D.E (Fin D.m))) *
             (rexp D.x₁ * rexp D.x₁ *
-              (rexp D.x₁ * Fintype.card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) *
+              (rexp D.x₁ * Fintype.card (GL (CarrierIndex D.m) (D.untwistedModulus 2).ResidueRing) *
                 √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q)))))) ^ 2 ≤
       rexp (D.f * D.m * D.b * D.logB ^ 2) := by
   -- The scales bound the logarithm of the product after the class-number, residue-ring,
@@ -54,7 +271,7 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
       D.f * D.m * D.b * D.logB ^ 2 := by
     grw [hn, hq]
     exact D.le_of_hasLogBound
-  have h_carrier : card D.CarrierIndex ≤ D.n D.m := by simpa using D.nat_le_of_hasLogBound
+  have h_carrier : card (CarrierIndex D.m) ≤ D.n D.m := by simpa using D.nat_le_of_hasLogBound
   have h_fin : card (Fin D.m) ≤ D.n D.m := by simpa using D.nat_le_of_hasLogBound
   have h_classes {l : Type} [Fintype l] [DecidableEq l] (hl : Fintype.card l ≤ D.n D.m) :
       Nat.card (StdClasses (stdLevel D.E l)) ≤ exp (D.x ^ 29) := by
@@ -66,161 +283,24 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
       (D.M ^ 2) ^ (2 * Core.numInfPlaces D.E) :=
     Modulus.card_residueRing_le (D.ideal_untwistedModulus_eq_span.ge
       (by simp [← piM_mul_star, Ideal.mem_span_singleton])) (NeZero.pos _)
-  have h_group : Fintype.card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) ≤
-      ((D.M ^ 2) ^ (2 * Core.numInfPlaces D.E)) ^ Fintype.card D.CarrierIndex ^ 2 := by
-    rw [card_eq_nat_card]
-    exact (card_GL_le _).trans (Nat.pow_le_pow_left h_residue _)
-  grw [h_classes h_carrier, h_classes h_fin, h_denominator, h_group, ← le_exp_of_log_le]
-  -- The goals left are the inequality of logarithms, which is `h_scale`, and positivity conditions.
-  all_goals simp [log_mul, ne, log_sqrt, pos, sqrt_eq_zero', ← pow_mul]
-  simpa only [mul_assoc] using h_scale
-
-/-- For rational rows `Y` belonging to the lattice of a finite adelic point `g`, the entries of
-`Y * γᵀ` are `p`-integral if the translate `γ g` is integral above `p`. -/
-lemma norm_mul_transpose_le_one_of_isIntMatrix
-    (Y : Matrix D.FlatIndex D.FlatIndex D.E) (g : Gf D.E D.FlatIndex)
-    (hY : IsIntMatrix (Ô D.E)
-      (((g⁻¹ : Gf D.E D.FlatIndex) : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
-        Yᵀ.map (algebraMap D.E (𝔸f D.E)))) {p : ℕ} [Fact p.Prime]
-    (σ : D.E →+* ℂ_[p]) {γ : U (stdSpace D.E D.FlatIndex).J}
-    (hγ : (stdSpace D.E D.FlatIndex).embFin γ * g ∈ integralAbove D.FlatIndex p)
-    (x z : D.FlatIndex) :
-    ‖σ ((Y * (γ : Matrix D.FlatIndex D.FlatIndex D.E)ᵀ) x z)‖ ≤ 1 := by
-  -- The matrix γ Yᵀ = (γ g)(g⁻¹ Yᵀ) becomes a product of integral matrices.
-  let Z : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E) :=
-    ((g⁻¹ : Gf D.E D.FlatIndex) : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
-      Yᵀ.map (algebraMap D.E (𝔸f D.E))
-  have hZ_map : IsIntMatrix NormedField.valuation.integer (Z.map (adeleExtension σ)) :=
-    fun a b ↦ norm_adeleExtension_le_one σ (hY a b)
-  have h_prod : IsIntMatrix NormedField.valuation.integer
-      (((γ : Matrix D.FlatIndex D.FlatIndex D.E) * Yᵀ).map σ) := by
-    simpa [Z, ← Matrix.map_mul, mul_assoc, Function.comp_def] using
-      (adeleExtension_mem_intGL σ hγ).isIntMatrix.mul hZ_map
-  have h_entry :
-      ‖σ (((γ : Matrix D.FlatIndex D.FlatIndex D.E) * Yᵀ) z x)‖ ≤ 1 := h_prod z x
-  simpa [Matrix.mul_apply, mul_comm] using h_entry
-
-/-- Let v(Y, g, h) be the vector l ↦ conj (c 𝖪[H·ζ_l](g, h)). Here ζ = `stackedDetProdCoords j i Y`,
-and 𝖪 is the theta kernel of the standard definite spaces W^add on `AddedIndex j` and V″ on
-`FirstFactorIndex j`, with both characters `firstFactorChar ϑ j` for the tame character `ϑ` and a
-datum `Ψ` on matrices modulo the modulus `𝔪`. Suppose that v(Y, g', h') has `p`-integral coordinates
-under `ιₚ : ℂ → ℂ_[p]` whenever the finite adelic points `g'`, `h'` have integral components at the
-primes above `p` (`integralAbove`) and the entries of `Y`, embedded in ℂ by `Φ τ`, are `p`-integral
-under `ιₚ ∘ conj`. Let g be the block diagonal point (`U.blockSumOne`) with blocks `1`, the
-representative in U(W♭) of the class of `i`, and `w` in U(E^{3m}). Then v(`D.shortRows i`, g, h) has
-gauge at most one at every `h` (`weylGauge`): all coordinates of h⁻¹ · ιₚ(v) have norm at most
-one. -/
-lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (bases : D.ShortRowBases)
-    (h_bases : bases.IsShort) (j : D.LiftIndex) (i : D.RowChoice)
-    {𝔪 : Modulus D.E} (Ψ : Matrix (FirstFactorIndex j) (AddedIndex j) 𝔪.ResidueRing → ℂ)
-    {p : ℕ} [Fact p.Prime] [PadicPlace p] (c : ℂ) (H : ℤ)
-    (h_int : ∀ g' ∈ integralAbove (AddedIndex j) p, ∀ h' ∈ integralAbove (FirstFactorIndex j) p,
-      ∀ Y : Matrix D.FlatIndex D.FlatIndex D.E,
-        (∀ (τ : D.Φ) (x z : D.FlatIndex), ‖ιₚ (conj (Φ τ (Y x z)))‖ ≤ 1) →
-        ∀ l : WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus,
-          ‖ιₚ (conj (c * modKernelStdSpace (stdSpace D.E (AddedIndex j)) (firstFactorChar ϑ j)
-            (firstFactorChar ϑ j) 𝔪 Ψ (H • stackedDetProdCoords j i Y l) (1, g') h'))‖ ≤ 1)
-    (w : Gf D.E D.CarrierIndex) (h : Gf D.E (FirstFactorIndex j)) :
-    weylGauge (untwistedDescentPair j).colsPlus 0 h
-      (star (c • modKernelBilin (stdSpace D.E (AddedIndex j)) (stdSpace D.E (FirstFactorIndex j))
-        (firstFactorChar ϑ j) (firstFactorChar ϑ j) 𝔪
-          (1, U.blockSumOne (1, U.blockSumOne (i.classRep, w))) (1, h)
-        Ψ ∘ (H • stackedDetProdCoords j i (D.shortRows (bases := bases) i)))) ≤ 1 := by
-  -- Weak approximation: rational points move the two blocks and h into the integral points.
-  obtain ⟨γ₁, hγ₁, -⟩ := exists_mul_mem_integralAbove p i.classRep 1 (stdSpace D.E D.FlatIndex)
-  obtain ⟨γ₂, hγ₂, -⟩ := exists_mul_mem_integralAbove p w 1 (stdSpace D.E D.CarrierIndex)
-  obtain ⟨γ', hγ', -⟩ := exists_mul_mem_integralAbove p h 1 (stdSpace D.E (FirstFactorIndex j))
-  -- Move `g` by the block matrix Γ; the short basis becomes Y'.
-  let g : Gf D.E (AddedIndex j) := U.blockSumOne (1, U.blockSumOne (i.classRep, w))
-  let Γ : U (stdSpace D.E (AddedIndex j)).J := U.blockSumOne (1, U.blockSumOne (γ₁, γ₂))
-  let Y' : Matrix D.FlatIndex D.FlatIndex D.E :=
-    D.shortRows (bases := bases) i * (γ₁ : Matrix D.FlatIndex D.FlatIndex D.E)ᵀ
-  have hΓ : (stdSpace D.E (AddedIndex j)).embFin Γ * g ∈ integralAbove (AddedIndex j) p :=
-    blockSumOne_mul_mem_integralAbove (γ := 1) (by simp) (blockSumOne_mul_mem_integralAbove hγ₁ hγ₂)
-  have h_rows : constantRows j i Y' = fun (τ : D.Φ) (k : DetIndex j τ) ↦
-      constantRows j i (D.shortRows (bases := bases) i) τ k *
-        (fromBlocks 1 0 0 ((Γ : Matrix (AddedIndex j) (AddedIndex j) D.E).map (Φ τ)))ᵀ :=
-    constantRows_mul_transpose_eq_mul_fromBlocks ..
-  have hY : IsIntMatrix (Ô D.E)
-      (((i.classRep⁻¹ : Gf D.E D.FlatIndex) : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
-        (D.shortRows (bases := bases) i)ᵀ.map (algebraMap D.E (𝔸f D.E))) := by
-    simpa [shortRows, RowChoice.classRep] using (h_bases i.1).1
-  have hY' (τ : D.Φ) (x z : D.FlatIndex) : ‖ιₚ (conj (Φ τ (Y' x z)))‖ ≤ 1 :=
-    norm_mul_transpose_le_one_of_isIntMatrix _ _ hY ((ιₚ.comp conj).comp (Φ τ)) hγ₁ x z
-  -- By equivariance the gauge at h is the gauge of the vector for Y' at the integral point γ' h,
-  -- where gauge ≤ 1 means that all coordinates are integral.
-  rw [← modKernelBilin_stackedDetProdCoords_equivariant j i Ψ Γ γ' g h c H h_rows,
-    ← weylGauge_embFin,
-    Representation.self_inv_apply, weylGauge_le_one_iff _ hγ']
-  exact h_int _ hΓ _ hγ' Y' hY'
-
-/-- Let `ϑ` be a tame character with set of places Q, let ϖ be the product of the chosen places, and
-let `u`, `x` be matrices modulo ϖ² and ϖ²Q. The datum `addedDatum ϑ j u x` is `0` or a sum, over
-GL_{3m}(O_E/ϖ²), of values of the additive character attached to `u`. For each `n` it has norm at
-most one under all ring maps `ℂ → ℂ_[p]` with `p` a prime coprime to `n`
-(`ThetaLift.Seesaw.integralAway`). -/
-lemma addedDatum_mem_integralAway {ϑ : D.TameChar} (j : D.LiftIndex)
-    (u : Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing)
-    (x : Matrix (FirstFactorIndex j) (AddedIndex j) (D.twistModulus ϑ 2).ResidueRing) (n : ℕ) :
-    addedDatum ϑ j u x ∈ Seesaw.integralAway n := by
-  -- The values of an additive character of a finite group are roots of unity.
-  have h_char (y : Matrix (FirstFactorIndex j) D.CarrierIndex (D.untwistedModulus 2).ResidueRing) :
-      traceChar u y ∈ Seesaw.integralAway n := fun _ _ _ ι ↦
-    ((ι.compAddChar _).norm_apply _).le
-  rw [addedDatum]
-  split
-  · exact sum_mem fun g _ ↦ h_char _
-  · exact zero_mem _
-
-/-- Every conjugate of a value of `New.Data.addedDatum`, for a matrix `u` modulo ϖ², has absolute
-value at most the order of GL over the residue ring of `D.untwistedModulus 2` (the modulus ϖ², ϖ
-the product of the chosen places), the number of terms in the sum defining it. -/
-lemma norm_map_addedDatum_le (j : D.LiftIndex)
-    (u : Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing)
-      (σ : ℂ ≃+* ℂ)
-    (x : Matrix (FirstFactorIndex j) (AddedIndex j) (D.twistModulus ϑ 2).ResidueRing) :
-    ‖σ (addedDatum ϑ j u x)‖ ≤ card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) := by
-  -- The value is 0 or a sum, over this group, of values of an additive character.
-  rw [addedDatum]
-  split
-  · simpa using! norm_sum_le_of_le univ fun _ _ ↦ ((σ.toRingHom.compAddChar _).norm_apply _).le
-  · simp
+  exact Exchange.firstFactorSize_sq_le_exp_of_logBound (D.untwistedModulus 2) φ
+    (NeZero.pos D.chosenGroupOrder) (NeZero.pos D.M) H_pos h_denominator
+    (h_classes h_carrier) (h_classes h_fin) h_residue (by simpa using h_scale)
 
 /-- The ranks of the five spaces in the three kernels are at most the gap `Δ = D.gap`. -/
 lemma card_le_gap (j : D.LiftIndex) :
     card (Fin D.m) ≤ D.gap ∧
-    card D.CarrierIndex ≤ D.gap ∧
+    card (CarrierIndex D.m) ≤ D.gap ∧
     card (Fin j) ≤ D.gap ∧
-    card (FirstFactorIndex j) ≤ D.gap ∧
-    card (AddedIndex j) ≤ D.gap := by
+    card (FirstFactorIndex D.RowIndex D.m j) ≤ D.gap ∧
+    card (AddedIndex D.m j) ≤ D.gap := by
   have h_gap : 40 * D.k ≤ D.gap := mod_cast (D.le_of_hasLogBound : (40 * D.k : ℝ) ≤ D.gap)
-  grind [card_sum, card_rowIndex, Fintype.card_fin]
-
-/-- Let ζ = `stackedDetProdCoords j i Y` be the vector of coordinates of the product
-of determinants, polynomials in variables indexed by an infinite place in `D.Φ`, a row in
-`FirstFactorIndex j` and a column in `AddedIndex j`. Evaluate `H • ζ` at a point `z` whose
-`σ`-conjugates are at most `M ^ 4`, where `M = D.M`, and apply `σ`. The entries of `Y`
-have the same bound after each embedding and `σ`. If `q` bounds the total number
-of determinants, the root of the squared norm (`SchurModule.weylNormSq`) of the result is at most
-`√(H ^ 2 (M ^ 9) ^ ((12 m + 1) q))`, with `m = D.m`. -/
-lemma sqrt_weylNormSq_smul_eval_stackedDetProdCoords_le (j : D.LiftIndex) (i : D.RowChoice)
-    (Y : Matrix D.FlatIndex D.FlatIndex D.E) {q : ℕ}
-    (hq : ∑ τ : D.Φ, card (DetIndex j τ) ≤ q) (H : ℤ) (σ : ℂ ≃+* ℂ)
-    (hY : ∀ (τ : D.Φ) (x y : D.FlatIndex), ‖σ (Φ τ (Y x y))‖ ≤ D.M ^ 4)
-    {z : D.Φ × FirstFactorIndex j × AddedIndex j → ℂ}
-    (hz : ∀ x : D.Φ × FirstFactorIndex j × AddedIndex j, ‖σ (z x)‖ ≤ D.M ^ 4) :
-    √(weylNormSq (σ ∘ eval z ∘ (H • stackedDetProdCoords j i Y))) ≤
-      √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q)) := by
-  have h_coords : weylNormSq ((σ : ℂ →+* ℂ) ∘ eval z ∘ stackedDetProdCoords j i Y) ≤
-      ↑(D.M ^ 9) ^ ((12 * D.m + 1) * ∑ τ : D.Φ, card (DetIndex j τ)) :=
-    weylNormSq_comp_eval_stackedDetProdCoords_le j i Y hY hz
-  have h_smul : eval z ∘ (H • stackedDetProdCoords j i Y) =
-      (H : ℂ) • eval z ∘ stackedDetProdCoords j i Y := by simp [funext_iff]
-  -- The scalar `H` multiplies the squared norm by `H ^ 2`, and `M ^ 9 ≥ 1` lets `q` replace the
-  -- number of determinants.
-  grw (transparency := default) [h_smul, weylNormSq_comp_smul, h_coords, hq]
-  · simp
-  · exact D.le_of_hasLogBound
+  have h_rank := D.r_add_one
+  have h_m := D.hundred_mul_m_le_k
+  have hk := D.k_pos
+  refine Exchange.carrierKernelRanks_le_of_bounds j.property.2 ?_ (by omega)
+  rw [D.card_rowIndex]
+  omega
 
 /-- Duality for a vector `v` of homogeneous polynomials of degree `n`. Its coordinates are indexed
 by the basis `WeylIndex N κ` of the Weyl module of GL_N whose diagram at each `τ : T` has `κ τ h`
@@ -245,133 +325,75 @@ lemma sqrt_weylNormSq_comp_le_of_eval_le {T N ι : Type} [Fintype T] [DecidableE
     simpa [dotProduct] using (hf (eval z ∘ v)).trans (hv_le z hz)
   simpa [dotProduct] using hθ _ hQ_hom hQ_le
 
-/-- Let `p` be a prime with an embedding `ιₚ : ℂ → ℂ_[p]` (`PadicPlace p`). A vector `y` of weight
-μ⁺ = `(untwistedDescentPair j).colsPlus` is `p`-integral at `h` if `weylGauge μ⁺ 0 h y ≤ 1`: all
-coordinates of h⁻¹ · ιₚ(y) have norm at most one. Let every `f w v` be `p`-integral at `h`. Then so
-is their double class sum over U(E^{3m}) and U(E^m) (`stdClassSum`, the sum of the values at class
-representatives divided by the orders of the stabilisers), multiplied by the square of
-`D.chosenGroupOrder`, which is a common multiple of these orders. -/
-lemma weylGauge_stdClassSum_stdClassSum_le_one {j : D.LiftIndex} {p : ℕ} [Fact p.Prime]
-    [PadicPlace p] (h : Gf D.E (FirstFactorIndex j))
-    {f : Gf D.E D.CarrierIndex → Gf D.E (Fin D.m) →
-      WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus → ℂ}
-    (hf : ∀ (w : Gf D.E D.CarrierIndex) (v : Gf D.E (Fin D.m)),
-      weylGauge (untwistedDescentPair j).colsPlus 0 h (f w v) ≤ 1) :
-    weylGauge (untwistedDescentPair j).colsPlus 0 h
-      ((D.chosenGroupOrder ^ 2 : ℂ) •
-        stdClassSum (stdLevel D.E D.CarrierIndex) fun w : Gf D.E D.CarrierIndex ↦
-          stdClassSum (stdLevel D.E (Fin D.m)) (f w)) ≤ 1 := by
-  -- Each of the two class sums takes one factor `D.chosenGroupOrder`, a multiple of the orders of
-  -- all the stabilisers.
-  let A : ℕ := D.chosenGroupOrder
-  have h_carrier : card D.CarrierIndex ≤ 2 * D.n D.m := by simpa using D.nat_le_of_hasLogBound
-  have h_fin : card (Fin D.m) ≤ 2 * D.n D.m := by simpa using D.nat_le_of_hasLogBound
-  have h_inner (w : Gf D.E D.CarrierIndex) :
-      weylGauge (untwistedDescentPair j).colsPlus 0 h
-        ((A : ℂ) • stdClassSum (stdLevel D.E (Fin D.m)) (f w)) ≤ 1 := by
-    simpa [A] using weylGauge_classSum_le_one h (card_classAut_dvd_chosenGroupOrder h_fin le_rfl)
-      (c := 1) (f := f w) fun v ↦ by simpa using hf w v
-  simpa [A, sq] using
-    weylGauge_classSum_le_one h (card_classAut_dvd_chosenGroupOrder h_carrier le_rfl) h_inner
+/-- Bound the Weyl vector obtained by evaluating polynomial coordinates with a
+scaled theta kernel. Test the vector against unit dual vectors and use the
+kernel estimate on their homogeneous linear combinations. -/
+lemma _root_.New.Rows.IsModKernelScale.sqrt_weylNormSq_comp_modKernelBilin_le
+    {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
+    {P : Parameters} {s δ d : ℕ} {c : ℂ} (hc : IsModKernelScale L N P s δ d c)
+    {a b : AutChar (P.E s)} {ea eb : NumberField.InfinitePlace (P.E s) → ℤ}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    {𝔪 : Modulus (P.E s)} {Ψ : Matrix N L 𝔪.ResidueRing → ℂ}
+    {ρ X B C : ℝ} (h_radius : IsKernelPolydiscRadius P s δ d ρ)
+    (h_scale : modKernelConjugateBound L N P s δ d 𝔪 ≤ Real.exp X)
+    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ') {A : ℕ}
+    (h_datum : ∀ (σ : ℂ ≃+* ℂ) (x : Matrix N L 𝔪.ResidueRing), ‖σ (Ψ x)‖ ≤ A)
+    (σ : ℂ ≃+* ℂ) {κ : NumberField.InfinitePlace (P.E s) → ℕ → ℕ}
+    (v : WeylIndex N κ → MvPolynomial (NumberField.InfinitePlace (P.E s) × N × L) ℂ)
+    (h_degree : ∀ l, (v l).IsHomogeneous d)
+    (h_eval : ∀ z, (∀ i, ‖σ (z i)‖ ≤ ρ) → √(weylNormSq (σ ∘ eval z ∘ v)) ≤ B)
+    {u : ℂ} (h_multiplier : ‖σ u‖ ≤ C) (g : Gf (P.E s) L) (h : Gf (P.E s) N) :
+    √(weylNormSq (σ ∘ (u • c • modKernelBilin (stdSpace (P.E s) L) (stdSpace (P.E s) N)
+      a b 𝔪 (1, g) (1, h) Ψ) ∘ v)) ≤ C * (Real.exp X * A * B) := by
+  refine sqrt_weylNormSq_comp_le_of_eval_le σ _ h_degree h_eval ?_
+  intro Q hQ hQ_le
+  have h_kernel :
+      ‖σ (c * modKernelBilin (stdSpace (P.E s) L) (stdSpace (P.E s) N)
+        a b 𝔪 (1, g) (1, h) Ψ Q)‖ ≤ Real.exp X * A * B :=
+    hc.norm_map_le h_radius h_scale ha hb h_datum hQ σ hQ_le g h
+  simpa [smul_eq_mul, mul_assoc] using norm_mul_le_of_le h_multiplier h_kernel
 
-/-- Let `q` = |D.Φ| (natB + offWeight + Δ + m Δ) be the bound on the number of determinants, with
-the weights `D.natB`, `D.offWeight` and the gap Δ = `D.gap`. Let `n ≤ (10 m + 1) q`, `n ≤ M` for
-M = `D.M`, and `0 < H ≤ (n ^ n) ^ 3`. Let every vector `F w v` have `φ`-conjugate of norm at most
-exp(3 x₁) |GL_{3m}(O_E/ϖ²)| √(H² M^{9 (12 m + 1) q}), where x₁ = `D.x₁` is a size parameter of the
-data and ϖ² = `D.untwistedModulus 2` is the square of the product of the chosen places. Then the
-double class sum of `F`, multiplied by the square of `D.chosenGroupOrder` (a common multiple of the
-orders of the stabilisers), has `φ`-conjugate of squared norm at most exp(f m b log² b), for the
-number f = `D.f` of infinite places, the weight b = `D.b` and log b = `D.logB`. -/
-lemma weylNormSq_stdClassSum_stdClassSum_le {j : D.LiftIndex} {q n : ℕ} {H : ℤ}
-    (hq : q = Fintype.card D.Φ * (D.natB + D.offWeight + D.gap + D.m * D.gap))
-    (hn : n ≤ (10 * D.m + 1) * q) (hn_le_M : n ≤ D.M) (H_pos : 0 < H)
-    (H_le : H ≤ (n ^ n) ^ 3) (φ : ℂ ≃+* ℂ)
-    {F : Gf D.E D.CarrierIndex → Gf D.E (Fin D.m) →
-      WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus → ℂ}
-    (hF : ∀ (w : Gf D.E D.CarrierIndex) (v : Gf D.E (Fin D.m)),
-      √(weylNormSq (φ ∘ F w v)) ≤ rexp D.x₁ * rexp D.x₁ *
-        (rexp D.x₁ * card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) *
-          √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q)))) :
-    weylNormSq (φ ∘ ((D.chosenGroupOrder ^ 2 : ℂ) •
-        stdClassSum (stdLevel D.E D.CarrierIndex) fun w : Gf D.E D.CarrierIndex ↦
-          stdClassSum (stdLevel D.E (Fin D.m)) (F w))) ≤
-      rexp (D.f * D.m * D.b * D.logB ^ 2) := by
-  -- Each class sum multiplies the bound by its class number; the rest is numerical.
-  have h_sum : √(weylNormSq (φ ∘ stdClassSum (stdLevel D.E D.CarrierIndex)
-        fun w : Gf D.E D.CarrierIndex ↦ stdClassSum (stdLevel D.E (Fin D.m)) (F w))) ≤
-      Nat.card (StdClasses (stdLevel D.E D.CarrierIndex)) *
-        (Nat.card (StdClasses (stdLevel D.E (Fin D.m))) *
-        (rexp D.x₁ * rexp D.x₁ *
-          (rexp D.x₁ * card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) *
-            √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q))))) :=
-    sqrt_weylNormSq_classSum_le φ fun w ↦ sqrt_weylNormSq_classSum_le φ (hF w)
-  grw (transparency := default) [weylNormSq_comp_smul, (sqrt_le_iff.1 h_sum).2]
-  exact firstFactorSize_sq_le_exp hq hn hn_le_M H_pos H_le φ
+/-- Multiplying by a common multiple of the stabilizer orders for each class
+sum preserves the gauge bound through a double class sum. Formerly the
+class-sum step in `New.Data.weylGauge_stdClassSum_stdClassSum_le_one`. -/
+lemma _root_.AutomorphicForm.Rows.weylGauge_sq_smul_stdClassSum_stdClassSum_le_one
+    {E L N V : Type} [Field E] [CMType E]
+    [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
+    [Fintype V] [DecidableEq V] {κ : NumberField.InfinitePlace E → ℕ → ℕ}
+    {p : ℕ} [Fact p.Prime] [PadicPlace p] (h : Gf E V) {A : ℕ}
+    (h_left : ∀ w : Gf E L, Nat.card (classAut stdRatPoints (stdLevel E L) w) ∣ A)
+    (h_right : ∀ v : Gf E N, Nat.card (classAut stdRatPoints (stdLevel E N) v) ∣ A)
+    {f : Gf E L → Gf E N → WeylIndex V κ → ℂ}
+    (hf : ∀ w v, weylGauge κ 0 h (f w v) ≤ 1) :
+    weylGauge κ 0 h ((A ^ 2 : ℂ) • stdClassSum (stdLevel E L)
+      fun w ↦ stdClassSum (stdLevel E N) (f w)) ≤ 1 := by
+  have h_inner (w : Gf E L) :
+      weylGauge κ 0 h ((A : ℂ) • stdClassSum (stdLevel E N) (f w)) ≤ 1 := by
+    simpa using weylGauge_classSum_le_one h h_right (c := 1) (f := f w)
+      (fun v ↦ by simpa using hf w v)
+  simpa [pow_two] using weylGauge_classSum_le_one h h_left h_inner
 
-/-- For `y` of weight `κ = (untwistedDescentPair j).colsPlus`, the two bounds are
-`weylGauge κ 0 h y ≤ 1` at each prime coprime to `ϑ.normQ`, and
-`weylNormSq (φ ∘ y) ≤ exp (f * m * b * log b ^ 2)` at every automorphism `φ` when `ϑ.Q = ∅`.
-Here `f` is the number of infinite places and `b` is the weight parameter. -/
-structure IsIntegralAndSmall (ϑ : D.TameChar) (j : D.LiftIndex) (h : Gf D.E (FirstFactorIndex j))
-    (y : WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus → ℂ) : Prop where
-  /-- `y` is `p`-integral at `h` for every prime `p` that does not divide `ϑ.normQ`. -/
-  weylGauge_le_one (p : ℕ) [Fact p.Prime] [PadicPlace p] (hp : p.Coprime ϑ.normQ) :
-    weylGauge (untwistedDescentPair j).colsPlus 0 h y ≤ 1
-  /-- If `ϑ.Q` is empty, all conjugates of `y` have squared norm at most exp(f m b log² b). -/
-  weylNormSq_le (hQ : ϑ.Q = ∅) (φ : ℂ ≃+* ℂ) :
-    weylNormSq (φ ∘ y) ≤ Real.exp (D.f * D.m * D.b * D.logB ^ 2)
+/-- Each class sum increases the conjugate Weyl norm by at most its class
+number. Apply an explicit numerical bound after squaring the estimate. -/
+lemma _root_.AutomorphicForm.Rows.weylNormSq_smul_stdClassSum_stdClassSum_le
+    {E L N V : Type} [Field E] [CMType E]
+    [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
+    [Fintype V] [DecidableEq V] {κ : NumberField.InfinitePlace E → ℕ → ℕ}
+    (σ : ℂ ≃+* ℂ) (z : ℂ) {B C : ℝ}
+    {f : Gf E L → Gf E N → WeylIndex V κ → ℂ}
+    (h_size : ‖σ z‖ ^ 2 * (Nat.card (StdClasses (stdLevel E L)) *
+      (Nat.card (StdClasses (stdLevel E N)) * B)) ^ 2 ≤ C)
+    (hf : ∀ w v, √(weylNormSq (σ ∘ f w v)) ≤ B) :
+    weylNormSq (σ ∘ (z • stdClassSum (stdLevel E L)
+      fun w ↦ stdClassSum (stdLevel E N) (f w))) ≤ C := by
+  have h_sum : √(weylNormSq (σ ∘ stdClassSum (stdLevel E L)
+      fun w ↦ stdClassSum (stdLevel E N) (f w))) ≤ Nat.card (StdClasses (stdLevel E L)) *
+        (Nat.card (StdClasses (stdLevel E N)) * B) :=
+    sqrt_weylNormSq_classSum_le σ fun w ↦ sqrt_weylNormSq_classSum_le σ (hf w)
+  rw [weylNormSq_comp_smul]
+  exact (mul_le_mul_of_nonneg_left (sqrt_le_iff.1 h_sum).2 (sq_nonneg _)).trans h_size
 
-/-- Let `ϑ` be a tame character and χ′ = χ^j ϑ, where χ = `D.chiM` is the fixed character of U(1)(𝔸)
-of weight `0` and tame part `D.chiMLocal`. Take the theta kernel of the standard definite spaces
-(E^m, E^{3m}) with characters χ′ and `1`, unit modulus, datum `1` and polynomial `1`, and a constant
-`c` that normalises such kernels. For every prime `p` with an embedding `ιₚ : ℂ → ℂ_[p]`, the image
-of `c` times the kernel has norm at most one at all finite adelic points `v`, `w`. -/
-lemma norm_mul_modKernelStdSpace_twistedChiMPow_le_one {ϑ : D.TameChar} {j : D.LiftIndex} {c : ℂ}
-    (hc : IsModKernelScale (Fin D.m) D.CarrierIndex D 0 c) {p : ℕ} [Fact p.Prime] [PadicPlace p]
-    (v : Gf D.E (Fin D.m)) (w : Gf D.E D.CarrierIndex) :
-    ‖ιₚ (c * modKernelStdSpace (stdSpace D.E (Fin D.m)) (twistedChiMPow ϑ j) 1 (unitModulus D.E) 1 1
-      (1, v) w)‖ ≤ 1 := by
-  -- Move v and w into the integral points; the kernel does not change, as the polynomial is 1 and
-  -- both characters have weight 0.
-  obtain ⟨γv, hγv, -⟩ := exists_mul_mem_integralAbove p v 1 (stdSpace D.E (Fin D.m))
-  obtain ⟨γw, hγw, -⟩ := exists_mul_mem_integralAbove p w 1 (stdSpace D.E D.CarrierIndex)
-  have h_char := twistedChiMPow_hasWeight ϑ j
-  have h_inv : modKernelStdSpace (stdSpace D.E (Fin D.m)) (twistedChiMPow ϑ j) 1 (unitModulus D.E)
-      1 1 (1, (stdSpace D.E (Fin D.m)).embFin γv * v)
-        ((stdSpace D.E D.CarrierIndex).embFin γw * w) =
-      modKernelStdSpace (stdSpace D.E (Fin D.m)) (twistedChiMPow ϑ j) 1 (unitModulus D.E) 1 1
-        (1, v) w := by
-    simp [modKernelStdSpace_embFin_mul h_char .one]
-  rw [← h_inv]
-  exact hc.norm_le_one (q := 1) h_char .one Submodule.mem_top (by simp) (isHomogeneous_one _ _)
-    p.coprime_one_right hγv hγw (one_mem _)
-
-/-- Take the theta kernel `modKernelStdSpace` of (E^j, V″), with V″ the standard definite space on
-the index set `FirstFactorIndex j`, for the characters `1` and `b`, a datum `Ψ` modulo `𝔪` and the
-polynomial `1`. Let `c` be a constant that normalises such kernels. Let `b` have weight `e` at the
-infinite places `D.Φ` and tame part `ψ`, a character of the residue field `ResField w` at each
-finite place `w`. Let `𝔪` contain `q * D.M ^ 2`, with `D.M` the integer `M` of the data. Let the
-values of `Ψ` have norm at most one under all ring maps `ℂ → ℂ_[p]` with `p` a prime coprime to `q`.
-Let `p` be a prime coprime to `q`, and let `h` lie in `Gf D.E (FirstFactorIndex j)`, the finite
-adelic unitary group of V″. Then the image under `ιₚ : ℂ → ℂ_[p]` of `c` times the kernel at `1` and
-`h` has norm at most one. -/
-lemma norm_mul_modKernelStdSpace_one_le_one {j : D.LiftIndex} {c : ℂ}
-    (hc : IsModKernelScale (Fin j) (FirstFactorIndex j) D 0 c) {b : AutChar D.E} {e : D.Φ → ℤ}
-    {ψ : (w : FinPlace D.E) → MulChar (ResField w) ℂ} (hb : b.HasWeight e ψ) {q : ℕ}
-    {𝔪 : Modulus D.E} (h𝔪 : ↑(q * D.M ^ 2) ∈ 𝔪.ideal)
-    {Ψ : Matrix (FirstFactorIndex j) (Fin j) 𝔪.ResidueRing → ℂ}
-    (hΨ : ∀ x : Matrix (FirstFactorIndex j) (Fin j) 𝔪.ResidueRing, Ψ x ∈ Seesaw.integralAway q)
-    {p : ℕ} [Fact p.Prime] [PadicPlace p] (hp : p.Coprime q) (h : Gf D.E (FirstFactorIndex j)) :
-    ‖ιₚ (c * modKernelStdSpace (stdSpace D.E (Fin j)) 1 b 𝔪 Ψ 1 (1, 1) h)‖ ≤ 1 := by
-  -- Move h into the integral points; the kernel does not change, as the polynomial and the first
-  -- character are 1.
-  obtain ⟨γ, hγ, -⟩ := exists_mul_mem_integralAbove p h 1 (stdSpace D.E (FirstFactorIndex j))
-  have h_inv : modKernelStdSpace (stdSpace D.E (Fin j)) 1 b 𝔪 Ψ 1 1
-      ((stdSpace D.E (FirstFactorIndex j)).embFin γ * h) =
-      modKernelStdSpace (stdSpace D.E (Fin j)) 1 b 𝔪 Ψ 1 1 h := by
-    simpa [Prod.mk_one_one] using modKernelStdSpace_embFin_mul .one hb 𝔪 Ψ 1 1 γ 1 h
-  simpa [h_inv, Prod.mk_one_one] using
-    hc.norm_le_one .one hb h𝔪 hΨ (isHomogeneous_one _ _) hp (one_mem _) hγ (one_mem _)
+/-! ## Standard data -/
 
 end New.Data
 

@@ -1,6 +1,8 @@
 module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.WeylFrameBounds
+public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.MovedTightFrame
 public import AutomorphicTheory.ThetaLift.DescentPair.DescentPairSplitPlaces
 public import New.ThetaLift.SingleLifts.ChainGoodLifts
 public import New.LowerBound.ComparisonOperators.GluingMaps
@@ -29,385 +31,429 @@ open GoodTwists
 
 open ProductFormula
 
+namespace ThetaLift.DescentPair
+
+open NumberField Real Space LinearMap LevelPlaces.LevelForm
+
+/-- Bound the norm of the comparison operator using the class count, shape of the Weyl frame,
+and the norm bound of the linear map on arbitrary tuples. The frame of tuples and its
+cardinality estimate are constructed from these data.
+Formerly `New.Data.normSqAt_comparisonOp_le` supplied the standard lift data. -/
+lemma normSqAt_comparisonOperator_le_of_weyl_bounds
+    {E r n u I : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype u] [DecidableEq u] [Fintype I]
+    (O : DescentPair E r n) (κ : InfinitePlace E → ℕ → ℕ)
+    (G : (PiLp 2 fun _ : I ↦ WeylValueSpace u κ) →ₗ[ℂ] O.FormV)
+    {a t g : ℕ} {A : ℝ} (ha : 1 ≤ a)
+    (h_rank : Fintype.card u ≤ t) (h_columns : ∀ τ i, κ τ i ≤ g)
+    {denominator correction : ℝ} (h_denominator : 1 ≤ denominator) (h_correction : 1 ≤ correction)
+    (h_scaledClasses : denominator ^ 2 *
+      (correction * ((Fintype.card I : ℝ) * (correction * a)) ^ 2) ≤ exp A)
+    (h_budget : let boxes := Fintype.card (InfinitePlace E) * (t * (t * g))
+      (boxes : ℝ) * (↑(t + 1) : ℝ) + 6 * ((boxes : ℝ) * boxes) ≤ A / 4)
+    (h_map : ∀ v τ, (G v).normSqAt τ ≤ exp (2 * A) * WeylValueSpace.mappedNormSqSum τ v)
+    (φ : O.FormV) (σ : ℂ ≃+* ℂ) :
+    (O.comparisonOperator G a (hookNumber κ (rankAt fun _ ↦ u)) φ).normSqAt σ ≤
+      exp (3 * A) ^ 2 * φ.normSqAt σ := by
+  let δ (_ : I) : U (stdSpace E u).J := 1
+  let f := AutomorphicForm.tightFrameFormTuple κ 0 δ
+  obtain ⟨h_frame, -, h_norm⟩ := AutomorphicForm.tightFrameFormTuple_spec (κ := κ) (e := 0) δ
+  let J := I × ColumnFilling (fun _ ↦ u) κ
+  let hk : ℤ := hookNumber κ (rankAt fun _ ↦ u)
+  let N : ℝ := Fintype.card J * (a * (hk : ℝ) ^ 2)
+  have h_image (i : J) (τ : ℂ ≃+* ℂ) :
+      (G (f i)).normSqAt τ ≤ exp (2 * A) * (hk : ℝ) ^ 2 :=
+    (h_map (f i) τ).trans (mul_le_mul_of_nonneg_left (h_norm i τ) (exp_nonneg _))
+  have h_general :
+      (O.comparisonOperator G a hk φ).normSqAt σ ≤
+        (exp (2 * A) * N) ^ 2 * φ.normSqAt σ := by
+    have h : (O.comparisonOperator G a hk φ).normSqAt σ ≤
+        ((a : ℝ) * Fintype.card J * (exp (2 * A) * (hk : ℝ) ^ 2)) ^ 2 * φ.normSqAt σ :=
+      O.normSqAt_smul_comp_adjoint_apply_le_of_frame_bound
+        G f a h_frame (by positivity) h_image σ φ
+    convert h using 2
+    dsimp [N]
+    ring
+  have h_classes : ((Fintype.card I : ℝ) * a) ^ 2 ≤ exp A := calc
+    _ = (1 : ℝ) ^ 2 * (1 * ((Fintype.card I : ℝ) * (1 * a)) ^ 2) := by simp
+    _ ≤ denominator ^ 2 * (correction * ((Fintype.card I : ℝ) * (correction * a)) ^ 2) := by gcongr
+    _ ≤ _ := h_scaledClasses
+  have h_degree := sum_mul_columns_le_of_rank_and_columns_le
+    (n := fun _ ↦ u) (fun _ ↦ h_rank) h_columns
+  have h_fill := card_columnFilling_mul_hookNumber_sq_le_exp
+    (n := fun _ ↦ u) (t := t + 1) (Nat.succ_pos _)
+    (fun _ ↦ h_rank.trans t.le_succ) h_degree
+  have h_frame_count : (Fintype.card I : ℝ) * N ^ 2 ≤ exp (2 * A) := by
+    have h := card_mul_card_prod_mul_hookNumber_sq_le_exp
+      (I := I) (n := fun _ ↦ u) (κ := κ) ha h_classes (h_fill.trans (exp_le_exp.2 h_budget))
+    simpa only [show A / 2 + A + 2 * (A / 4) = 2 * A by ring] using h
+  have hN_sq : N ^ 2 ≤ exp (2 * A) := by
+    refine le_trans ?_ h_frame_count
+    by_cases h_zero : Fintype.card I = 0
+    · simp [N, J, Fintype.card_prod, h_zero]
+    · exact le_mul_of_one_le_left (sq_nonneg _) (Nat.one_le_cast.2 (Nat.one_le_iff_ne_zero.2 h_zero))
+  have h_sq : (exp (2 * A) * N) ^ 2 ≤ exp (3 * A) ^ 2 := calc
+    _ = exp (2 * A) ^ 2 * N ^ 2 := mul_pow _ _ _
+    _ ≤ exp (2 * A) ^ 2 * exp (2 * A) := mul_le_mul_of_nonneg_left hN_sq (sq_nonneg _)
+    _ = _ := by simp only [← exp_nat_mul, ← exp_add]; ring_nf
+  exact h_general.trans (mul_le_mul_of_nonneg_right h_sq (normSqAt_nonneg φ σ))
+
+open scoped NumberFields.HasFiniteType in
+open AutomorphicForm.Rows New.Rows in
+/-- For the sum of product forms scaled by `M ^ V.denominatorExponent`, the class counts,
+stabilizer orders and first-factor norm bound control the image of the Weyl frame.
+Together with the column bound, these give the norm bound for the comparison operator. -/
+lemma normSqAt_comparisonOperator_le_of_productForms
+    {E r n N m a I : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
+    [Fintype a] [Fintype I]
+    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    (K : I → Subgroup (Gf E N)) [∀ i, IsLevel (K i)]
+    (L : I → DividedLattice O)
+    (x : I → Gf E m) (y : I → Gf E N → WeylValueSpace N O.colsPlus)
+    {M A t g : ℕ} [NeZero M] (hA : 1 ≤ A)
+    (h_rank : Fintype.card m ≤ t) (h_columns : ∀ τ i, O.colsMinus τ i ≤ g)
+    {b T : ℝ}
+    (h_outer : (Nat.card (StdClasses O.levelGroup) : ℝ) ≤ exp b)
+    (h_inner : ∀ i, (Nat.card (StdClasses (K i)) : ℝ) ≤ exp b)
+    (h_aut : ∀ h, Nat.card (classAut stdEmbFin.range O.levelGroup h) ≤ A)
+    (h_y : ∀ i h (τ : ℂ ≃+* ℂ), weylNormSq (τ ∘ y i h) ≤ exp T)
+    (h_scale : (M ^ V.denominatorExponent : ℝ) ^ 2 *
+      (exp b * ((Fintype.card I : ℝ) * (exp b * A)) ^ 2) ≤ exp T)
+    (h_budget : let boxes := Fintype.card (InfinitePlace E) * (t * (t * g))
+      (boxes : ℝ) * (↑(t + 1) : ℝ) + 6 * ((boxes : ℝ) * boxes) ≤ T / 4)
+    (φ : O.FormV) (σ : ℂ ≃+* ℂ) :
+    let F (i : I) (h : Gf E N) := V.productForm (L i) (h, x i) (y i h) ∘ₗ
+      PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) i
+    let G := scaledSumOfClassMaps K (M ^ V.denominatorExponent : ℂ) F
+    (O.comparisonOperator G A (hookNumber O.colsMinus (rankAt fun _ ↦ m)) φ).normSqAt σ ≤
+      exp (3 * T) ^ 2 * φ.normSqAt σ := by
+  intro F G
+  have h_classes : 1 ≤ (Nat.card (StdClasses O.levelGroup) : ℝ) :=
+    Nat.one_le_cast.mpr Nat.card_pos
+  refine O.normSqAt_comparisonOperator_le_of_weyl_bounds O.colsMinus G hA h_rank h_columns
+    (one_le_pow₀ (Nat.one_le_cast.2 (NeZero.one_le (n := M)))) (h_classes.trans h_outer)
+    h_scale h_budget (fun ζ τ ↦ ?_) φ σ
+  have hc : ‖τ (M ^ V.denominatorExponent : ℂ)‖ ^ 2 *
+      (exp b * ((Fintype.card I : ℝ) * (exp b * A)) ^ 2) ≤ exp T := by
+    simpa only [map_pow, map_natCast, norm_pow, Complex.norm_natCast] using h_scale
+  exact normSqAt_scaledSumOfProductForms_le V K L x _ y ζ τ
+    h_outer h_inner h_aut (fun i h ↦ h_y i h τ) hc
+
+open ComplexConjugate in
+/-- A gluing map that takes integral conjugate Weyl tuples to integral forms
+gives an integral comparison operator whenever its stabilizer multiplier is
+divisible by the class stabilizer orders.
+Formerly `New.Data.comparisonOp_mem_integralForm` supplied the standard gluing map. -/
+lemma comparisonOperator_mem_integralForm_of_gluing
+    {E r n u I : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype u] [DecidableEq u] [Fintype I]
+    (O : DescentPair E r n) (κ : InfinitePlace E → ℕ → ℕ)
+    (g : I → Gf E u) (G : (PiLp 2 fun _ : I ↦ WeylValueSpace u κ) →ₗ[ℂ] O.FormV)
+    (a : ℕ) (h_stabilizer : ∀ y : Gf E n,
+      Nat.card (classAut stdRatPoints O.levelGroup y) ∣ a)
+    {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
+    (h_glue : ∀ (ι' : PadicPlace p) {ζ}, IsIntegralConjugateWeylTuple ι' 0 g ζ →
+      G ζ ∈ IntegralForm ι') {φ : O.FormV} (hφ : φ ∈ IntegralForm ι) :
+    O.comparisonOperator G a (hookNumber κ (rankAt fun _ ↦ u)) φ ∈ IntegralForm ι := by
+  have h_exists (i : I) : ∃ γ : U (stdSpace E u).J,
+      (stdSpace E u).embFin γ * g i ∈ integralAbove u p :=
+    (exists_mul_mem_integralAbove p (g i) 1).imp fun _ ↦ And.left
+  choose δ hδ using h_exists
+  let f := AutomorphicForm.tightFrameFormTuple κ 0 δ
+  obtain ⟨h_frame, h_coord, -⟩ := AutomorphicForm.tightFrameFormTuple_spec (κ := κ) (e := 0) δ
+  have h_int (ι' : PadicPlace p) (i : I × ColumnFilling (fun _ ↦ u) κ) :
+      G (f i) ∈ IntegralForm ι' := by
+    refine h_glue ι' fun b ↦ ?_
+    have hz := h_coord i b
+    rw [← weylGauge_embFin, weylGauge_le_one_iff (ι := ⟨ι'.ιₚ.comp conj⟩) _ (hδ b), hz]
+    simp [IsUltrametricDist.norm_intCast_le_one]
+  simpa only [comparisonOperator] using
+    O.smul_comp_adjoint_apply_mem_integralForm G f a h_frame h_stabilizer
+      ι (h_int ι) (h_int ⟨ι.ιₚ.comp conj⟩) hφ
+
+open AutomorphicForm.Rows LevelPlaces New.Rows in
+/-- The comparison operator of the scaled sum of product forms preserves
+`IntegralForm ι` when the first factors have gauge at most one and the
+row-fixing levels have trivial class stabilizers by the residue-cardinality bound.
+The power of `M` clears the denominators of the product forms. -/
+lemma comparisonOperator_mem_integralForm_of_productForms
+    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
+    [Nontrivial (InfinitePlace E)]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
+    [Fintype a] [Fintype I] [Fintype J]
+    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    (s : I → Matrix a N O.chosenModulusSq.ResidueRing)
+    (L : I → DividedLattice O) (hL : ∀ i, V.IsGlued (s i) (L i))
+    (x : I → Gf E m) (y : I → Gf E N → WeylValueSpace N O.colsPlus)
+    (f : J → O.ChosenIndex) (h_places : (O.chosenPlace ∘ f).Injective)
+    (h_card : Fintype.card J = Core.numInfPlaces E)
+    {q : ℕ} (h_q : ∀ j, (O.chosenPlace (f j)).q = q)
+    (h_size : (2 * Fintype.card N) ^ 2 < q)
+    {M : ℕ} [NeZero M]
+    (hM : (M : RingOfIntegers E) ∈ (O.levelModulus 1 false).ideal)
+    (A : ℕ) (h_stabilizer : ∀ g : Gf E n, Nat.card (classAut stdRatPoints O.levelGroup g) ∣ A)
+    {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
+    (hy : ∀ (ι' : PadicPlace p) i h, weylGauge (ι := ι') O.colsPlus 0 h (y i h) ≤ 1)
+    {φ : O.FormV} (hφ : φ ∈ IntegralForm ι) :
+    let K (i : I) := rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (s i)) V.fixedEmb
+    let F (i : I) (h : Gf E N) := V.productForm (L i) (h, x i) (y i h) ∘ₗ
+      PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) i
+    O.comparisonOperator (scaledSumOfClassMaps K (M ^ V.denominatorExponent : ℂ) F)
+      A (hookNumber O.colsMinus (rankAt fun _ ↦ m)) φ ∈ IntegralForm ι := by
+  intro K F
+  refine O.comparisonOperator_mem_integralForm_of_gluing O.colsMinus x _ A h_stabilizer
+    ι (fun ι' ζ hζ ↦ ?_) hφ
+  refine scaledSumOfClassMaps_mem_of_trivial_stabilizers K _ F ζ (IntegralForm ι').toAddSubmonoid
+    (fun i h ↦ classAut_eq_bot_of_sq_lt_residueCard_on_subfamily f h_places h_card h_q h_size
+      (rowFixingLevel_le_levelOf V (s i)) h) ?_
+  intro i h
+  obtain ⟨B, hB⟩ := (hL i).exists_cols_eq_zero
+  exact smul_productForm_mem_integralForm ι' V (L i) hM B hB h (x i) (y i h) (ζ i)
+    (hy ι' i h) (hζ i)
+
+open scoped ComplexOrder in
+/-- When the adjoint of each gluing map takes the lift to a scalar multiple of
+one injective period map, the pullback of the comparison operator is positive
+at the reference parameter and scales by the ratio of Hecke values.
+Formerly `New.Data.comparisonOp_pairing` supplied the standard lift and gluing maps. -/
+theorem comparisonOperator_pairing_of_period
+    {E r n S U T : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [NormedAddCommGroup S] [InnerProductSpace ℂ S] [Module.Finite ℂ S]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    (O : T → DescentPair E r n) (u : ∀ t, S →ₗ[ℂ] (O t).FormV)
+    (G : ∀ t, U →ₗ[ℂ] (O t).FormV) (period : S →ₗ[ℂ] U) (t₀ : T)
+    (a : ℕ) (hk : ℤ) (ha : 0 < a) (hhk : hk ≠ 0)
+    (h_source : Module.finrank ℂ S ≠ 0) (h_period : Function.Injective period)
+    {c value : T → ℂ} {C : ℂ}
+    (h_comp : ∀ t, c t • (G t).adjoint ∘ₗ u t = period)
+    (h_norm : ∀ t, (‖c t‖ : ℂ) ^ 2 = C / value t) :
+    value t₀ ≠ 0 ∧
+    let compOp (t : T) := (O t).comparisonOperator (G t) a hk
+    let pulledBack := (O t₀).pullbackComparison (u t₀) (compOp t₀)
+    (∀ y, y ≠ 0 → 0 < inner ℂ y (pulledBack y)) ∧
+    ∀ t x y, inner ℂ (u t x) (compOp t (u t y)) =
+      value t / value t₀ * inner ℂ x (pulledBack y) := by
+  have h_adjoint t := MatrixAlgebra.ne_zero_and_adjoint_apply_eq_inv_smul_of_smul_comp_eq
+    (u t) (G t) period h_source h_period (h_comp t)
+  have h_constant_ne : C ≠ 0 := fun h_zero ↦ by simpa [h_zero, (h_adjoint t₀).1] using h_norm t₀
+  have h_ratio t : value t / value t₀ = (‖c t₀‖ : ℂ) ^ 2 / (‖c t‖ : ℂ) ^ 2 := by
+    rw [h_norm t₀, h_norm t, div_div_div_cancel_left' _ _ h_constant_ne]
+  have h_value : value t₀ ≠ 0 := fun h_zero ↦ by simpa [h_zero, (h_adjoint t₀).1] using h_norm t₀
+  let A : ℝ := a * (hk : ℝ) ^ 2
+  have hA : 0 < A :=
+    mul_pos (Nat.cast_pos.2 ha) (sq_pos_of_ne_zero (Int.cast_ne_zero.2 hhk))
+  have h_pairing t := MatrixAlgebra.inner_smul_comp_adjoint_pos_and_ratio
+    (u t) (u t₀) (G t) (G t₀) period h_period A hA
+    (h_adjoint t₀).1 (h_adjoint t).2 (h_adjoint t₀).2
+  refine ⟨h_value, fun y hy ↦ ?_, fun t x y ↦ ?_⟩
+  · rw [pullbackComparison, comp_apply, (u t₀).adjoint_inner_right]
+    simpa only [comparisonOperator, A, comp_apply, Complex.ofReal_mul, Complex.ofReal_pow,
+      Complex.ofReal_natCast, Complex.ofReal_intCast] using (h_pairing t₀).1 y hy
+  · rw [pullbackComparison, comp_apply, (u t₀).adjoint_inner_right, h_ratio t]
+    simpa only [comparisonOperator, A, comp_apply, Complex.ofReal_mul, Complex.ofReal_pow,
+      Complex.ofReal_natCast, Complex.ofReal_intCast] using (h_pairing t).2 x y
+
+/-- If the scaled adjoint of the gluing map sends the lift to an injective
+period map, the comparison operator inherits the orthogonality of the glued
+period images to the false lifts.
+Formerly `New.Data.comparisonOp_isOrthogonalToFalseLifts` used the standard
+period identity. -/
+theorem comparisonOperator_isOrthogonalToFalseLifts_of_period
+    {E r n S U : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [AddCommGroup S] [Module ℂ S] [Module.Finite ℂ S]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    (O : DescentPair E r n) (u : S →ₗ[ℂ] O.FormV) (G : U →ₗ[ℂ] O.FormV)
+    (period : S →ₗ[ℂ] U) (a : ℕ) (hk : ℤ) (e₀ : MonoidAlgebra ℂ (O.ChosenGL r))
+    (h_source : Module.finrank ℂ S ≠ 0) (h_period : Function.Injective period)
+    {c : ℂ} (h_comp : c • G.adjoint ∘ₗ u = period)
+    (h_orthogonal : ∀ x, O.IsOrthogonalToFalseLifts e₀ u.rangeᗮ (G (period x)))
+    (z : u.range) :
+    O.IsOrthogonalToFalseLifts e₀ u.rangeᗮ (O.comparisonOperator G a hk z) := by
+  have h_adjoint := MatrixAlgebra.ne_zero_and_adjoint_apply_eq_inv_smul_of_smul_comp_eq
+    u G period h_source h_period h_comp
+  exact O.isOrthogonalToFalseLifts_smul_comp_adjoint u G period (a * hk ^ 2 : ℂ)
+    e₀ h_adjoint.2 h_orthogonal z
+
+end ThetaLift.DescentPair
+
 namespace New.Data
 
 open Matrix NumberField Function ComplexConjugate IsAlgClosed Module Real Finset DescentPair Rows
 open LinearMap Space «GL» LevelPlaces.LevelForm Selmer IsUltrametricDist
 open scoped ComplexOrder
 
-section Operator
-
-variable {P : Parameters} {D : Data P}
-
-/-- The untwisted pullback is `Θ₁.adjoint ∘ₗ U 1 ∘ₗ Θ₁`, where `Θ₁ = D.goodLift 1 j`. -/
-noncomputable def untwistedComparison (j : D.LiftIndex)
-    (U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV) : End ℂ (D.GoodForm (D.spaceW j)) :=
-  (D.goodLift (1 : D.Twist) j).adjoint ∘ₗ U 1 ∘ₗ D.goodLift (1 : D.Twist) j
-
-/-- The operator `U_ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`. Here `glue_ϑ = glue j ϑ L`
-is the linear map that builds a form on `V_j` from a tuple of forms on `V°`,
-`hk = hookNumberMinus j` is the hook number of the diagram `μ⁻` (the weight of the forms on `V°`),
-and `n_Aut = D.chosenGroupOrder` is a multiple of the orders of all stabilisers. -/
-noncomputable def comparisonOp (bases : D.ShortRowBases) (j : D.LiftIndex) (L : GluingLattices j) (ϑ : D.Twist) : End ℂ (D.descentPair ϑ j).FormV :=
-  (D.chosenGroupOrder * hookNumberMinus j ^ 2 : ℂ) •
-    glue (bases := bases) j ϑ L ∘ₗ (glue (bases := bases) j ϑ L).adjoint
-
-end Operator
-
 variable {P : Parameters} {D : Data P}
 
 section Gluing
 
-/-- The index set of the frame of tuples of forms on `V°`: an index `ChoiceIndex j` of a component
-of the tuple (a matrix modulo `D.piM ^ 2` with a row choice), a class of `U(V°)` at principal level
-`D.piM ^ 2`, and a basis tensor of the shape `μ⁻ = (untwistedDescentPair j).colsMinus`, the column
-counts of the negative sign for the descent pair at the trivial twist. -/
-abbrev TightFrameIndex (j : D.LiftIndex) : Type :=
-  (ChoiceIndex j × D.SecondFactorClasses) ×
-    ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus
-
-open scoped Classical in
-/-- For the integer frame vector `v` of `T`, the moved vector is
-`star (weightRep κ 0 γ⁻¹ (star v))`, where `κ = (untwistedDescentPair j).colsMinus`. -/
-noncomputable def movedTightFrameVector (j : D.LiftIndex)
-    (γ : U (stdSpace D.E D.SecondFactorIndex).J)
-    (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus) :
-    WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ :=
-  star ((stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 γ⁻¹
-    (star (Int.cast ∘ GL.tightFrameVector T)))
-
-/-- Let `V° = stdSpace D.E D.SecondFactorIndex` be the standard definite hermitian space over the CM
-field `D.E` of the data `D`, with basis `D.SecondFactorIndex`. Let `γ` be an element of its rational
-unitary group `U (stdSpace D.E D.SecondFactorIndex).J`. Let
-`μ⁻ = (untwistedDescentPair j).colsMinus` be the family of Young diagrams, one at each infinite
-place and given by its column counts. The group acts by `weightRep μ⁻ 0` on coordinate vectors
-indexed by the standard fillings `WeylIndex` of `μ⁻`. The vectors `η T = movedTightFrameVector j γ T`
-form a tight frame indexed by fillings `T` of `μ⁻` with increasing columns (`ColumnFilling`). They satisfy (a)
-`∑ T, ⟨η T, ξ⟩ η T = hk² ξ` for all `ξ`, where `hk = hookNumberMinus j` is the hook number of `μ⁻`
-and `⟨·, ·⟩ = gramForm` is the Hermitian form of the integer Gram matrix; (b) `γ` takes the complex
-conjugate of each `η T` to an integer vector; (c) each has squared norm (`weylNormSq`, for that
-form) at most `hk²` after every automorphism of `ℂ`. -/
-lemma movedTightFrameVector_spec (j : D.LiftIndex)
-    (γ : U (stdSpace D.E D.SecondFactorIndex).J) :
-    let η := movedTightFrameVector j γ;
-      (∀ ξ : WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ,
-        ∑ T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus,
-          gramForm (η T) ξ • η T = (hookNumberMinus j : ℂ) ^ 2 • ξ) ∧
-      (∀ T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus,
-        (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 γ
-          (star (η T)) = Int.cast ∘ GL.tightFrameVector T) ∧
-      ∀ (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus)
-        (σ : ℂ ≃+* ℂ),
-        weylNormSq (σ ∘ η T) ≤ (hookNumberMinus j : ℝ) ^ 2 := by
-  -- Move the integral frame of `GL.tightFrameVector` by the unitary map `ξ ↦ star (γ⁻¹ (star ξ))`.
-  classical
-  let W : Type := WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ
-  let η := GL.tightFrameVector (n := fun _ ↦ D.SecondFactorIndex)
-    (κ := (untwistedDescentPair j).colsMinus)
-  obtain ⟨h_sum, h_norm⟩ := GL.tightFrameVector_spec (n := fun _ ↦ D.SecondFactorIndex)
-    (κ := (untwistedDescentPair j).colsMinus)
-  have h_frame (ξ : W) :
-      ∑ T, gramForm (Int.cast ∘ η T) ξ • (Int.cast ∘ η T : W) =
-        (hookNumberMinus j : ℂ) ^ 2 • ξ := h_sum ξ
-  let ρ : Representation ℂ (U (stdSpace D.E D.SecondFactorIndex).J) W :=
-    (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0
-  let u (δ : U (stdSpace D.E D.SecondFactorIndex).J) : W →ₗ[ℂ] W :=
-    { toFun := fun ξ ↦ star (ρ δ (star ξ))
-      map_add' ξ ξ' := by rw [star_add, map_add, star_add]
-      map_smul' := by simp }
-  have h_inv (δ : U (stdSpace D.E D.SecondFactorIndex).J) (ξ : W) : u δ⁻¹ (u δ ξ) = ξ := by simp [u]
-  have h_move (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus) :
-      movedTightFrameVector j γ T = u γ⁻¹ (Int.cast ∘ η T) := rfl
-  dsimp only
-  simp only [h_move]
-  refine ⟨fun ξ ↦ ?_, fun T ↦ ?_, fun T σ ↦ ?_⟩
-  · have h_unitary (ξ' : W) : gramForm (u γ⁻¹ ξ') ξ = gramForm ξ' (u γ ξ) := by
-      have h_conj : gramForm (u γ⁻¹ ξ') (u γ⁻¹ (u γ ξ)) =
-          gramForm (star (star ξ')) (star (star (u γ ξ))) :=
-        gramForm_map_weightRep (e := 0) conj γ⁻¹ (star ξ') (star (u γ ξ))
-      rwa [h_inv, star_star, star_star] at h_conj
-    calc ∑ T, gramForm (u γ⁻¹ (Int.cast ∘ η T)) ξ • u γ⁻¹ (Int.cast ∘ η T)
-      _ = u γ⁻¹ (∑ T, gramForm (Int.cast ∘ η T) (u γ ξ) • Int.cast ∘ η T) := by simp [h_unitary]
-      _ = (hookNumberMinus j : ℂ) ^ 2 • ξ := by rw [h_frame, map_smul, h_inv]
-  · have h_real : star (Int.cast ∘ η T : W) = Int.cast ∘ η T := funext fun _ ↦ by simp
-    simp [u, ρ, h_real]
-    rfl
-  · -- After `σ` the map `u` is still unitary, and `σ` fixes the integer vector `ξ`.
-    let ξ : W := Int.cast ∘ η T
-    have h_fix : σ ∘ ξ = ξ := funext fun i ↦ map_intCast σ (η T i)
-    have h_value : (weylNormSq (σ ∘ u γ⁻¹ ξ) : ℂ) = weylNormSq (σ ∘ star (star ξ)) := by
-      rw [coe_weylNormSq, coe_weylNormSq]
-      exact gramForm_map_weightRep (e := 0) (σ.toRingHom.comp conj) γ⁻¹ (star ξ) (star ξ)
-    rw [star_star, h_fix] at h_value
-    exact (Complex.ofReal_injective h_value).le.trans (h_norm T)
-
-open scoped Classical in
-/-- The tuple is `Pi.single a.1 (movedTightFrameVector j (δ a.1.2) a.2)` with the `ℓ²` norm. -/
-noncomputable def tightFrameFormTuple (j : D.LiftIndex)
-    (δ : D.SecondFactorClasses → U (stdSpace D.E D.SecondFactorIndex).J)
-    (a : TightFrameIndex j) : FormTuple j :=
-  .toLp 2 (Pi.single a.1 (movedTightFrameVector j (δ a.1.2) a.2))
-
-open scoped Classical in
-/-- The integral coordinates at `b = a.1` are `GL.tightFrameVector a.2`. Every other component is zero. -/
-noncomputable def tightFrameIntegralCoords (j : D.LiftIndex) (a : TightFrameIndex j)
-    (b : ChoiceIndex j × D.SecondFactorClasses) :
-    WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ :=
-  if b = a.1 then GL.tightFrameVector a.2 else 0
-
-/-- A tuple (`FormTuple j`) has one form for each `i` in the finite set `ChoiceIndex j`, given by
-its values at the classes `c` in `D.SecondFactorClasses`, the double cosets of `U(V°)(𝔸_f)` by the
-rational points and a principal congruence subgroup. The values are coordinate vectors, indexed by
-standard fillings (`WeylIndex`), of the representation `weightRep` whose weight is the family of
-Young diagrams `μ⁻ = (untwistedDescentPair j).colsMinus`. Let `δ c` be an element of the rational
-unitary group of `V°` for each class `c`. For `f a = tightFrameFormTuple j δ a`, with `a` in
-`TightFrameIndex j`, we have (a) `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all `ζ`, where `hk` is the hook number of `μ⁻`; (b) `δ c`
-takes the complex conjugate of the value of `f a` at `(i, c)` to an integer vector; (c) squared norm
-(`formTupleNormSq`) at most `hk²` at every automorphism of `ℂ`. -/
-lemma tightFrameFormTuple_spec (j : D.LiftIndex)
-    (δ : D.SecondFactorClasses → U (stdSpace D.E D.SecondFactorIndex).J) :
-    let f := tightFrameFormTuple j δ;
-      (∀ ζ : FormTuple j,
-        ∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a = (hookNumberMinus j : ℂ) ^ 2 • ζ) ∧
-      (∀ (a : TightFrameIndex j) (i : ChoiceIndex j) (c : D.SecondFactorClasses),
-        (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 (δ c)
-          (star (f a (i, c))) = Int.cast ∘ tightFrameIntegralCoords j a (i, c)) ∧
-      ∀ (a : TightFrameIndex j) (σ : ℂ ≃+* ℂ),
-        formTupleNormSq σ (f a) ≤ (hookNumberMinus j : ℝ) ^ 2 := by
-  -- The tuple `f (b, T)` is the vector `η b T` of the moved frame at `b`, and `0` elsewhere.
-  classical
-  intro f
-  let η (b : ChoiceIndex j × D.SecondFactorClasses) := movedTightFrameVector j (δ b.2)
-  have h_frame (b : ChoiceIndex j × D.SecondFactorClasses) := (movedTightFrameVector_spec j (δ b.2)).1
-  have h_coord (b : ChoiceIndex j × D.SecondFactorClasses) :=
-    (movedTightFrameVector_spec j (δ b.2)).2.1
-  have h_norm (b : ChoiceIndex j × D.SecondFactorClasses) := (movedTightFrameVector_spec j (δ b.2)).2.2
-  -- The metric of `SecondFactorFormValues` is the form of the Gram matrix.
-  have h_inner (ξ ξ' : SecondFactorFormValues j) : inner ℂ ξ ξ' = gramForm ξ ξ' :=
-    dotProduct_comm ..
-  refine ⟨fun ζ ↦ ?_, fun a i c ↦ ?_, fun a σ ↦ ?_⟩
-  · have h_coeff (a : TightFrameIndex j) : inner ℂ (f a) ζ = gramForm (η a.1 a.2) (ζ a.1) := by
-      rw [← h_inner, PiLp.inner_apply, Fintype.sum_eq_single a.1 fun b hb ↦ by simp [f, tightFrameFormTuple, hb]]
-      simp [f, tightFrameFormTuple, η]
-    ext1 b
-    calc (∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a) b
-      _ = ∑ T, gramForm (η b T) (ζ b) • η b T := by
-        simp only [h_coeff]
-        simp [Fintype.sum_prod_type (α₁ := ChoiceIndex j × D.SecondFactorClasses), f,
-          tightFrameFormTuple, η, Pi.single_apply]
-      _ = ((hookNumberMinus j : ℂ) ^ 2 • ζ) b := h_frame b (ζ b)
-  · rcases eq_or_ne (i, c) a.1 with hb | hb
-    · simpa [f, tightFrameFormTuple, tightFrameIntegralCoords, ← hb] using h_coord (i, c) a.2
-    · simp [f, tightFrameFormTuple, tightFrameIntegralCoords, hb]
-  · rw [formTupleNormSq, Fintype.sum_eq_single a.1 fun b hb ↦ by simp [f, tightFrameFormTuple, hb, weylNormSq]]
-    simpa [f, tightFrameFormTuple, η] using h_norm a.1 a.2 σ
+/-! ## Standard data -/
 
 /-- Let `ϑ` be a twist (a tame character of `U(1)`, ramified at a finite set `Q` of places), `p` a
 prime that does not divide the product `ϑ.normQ` of the norms of the places in `Q`, and `ι` a ring
 homomorphism `ℂ → ℂ_[p]`. A form on `V_j`, the target of the `j`-th lift, is integral at `ι`
 (`IntegralForm ι`) if for every `g` the vector `g⁻¹ ι (φ g)` has coordinates of norm at most `1`.
-The operator `comparisonOp j L ϑ`, an integer multiple of the gluing map `glue j ϑ L` after its adjoint,
+The comparison operator built from the gluing map, the stabilizer multiplier and the hook number
 takes integral forms to integral forms. -/
-lemma comparisonOp_mem_integralForm (bases : D.ShortRowBases)
-    (h_bases : bases.IsShort) {j : D.LiftIndex} {ϑ : D.Twist} {p : ℕ} [Fact p.Prime]
+lemma comparisonOp_mem_integralForm (bases : (Exchange.ShortRowBases D.m D.piM))
+    (h_bases : UnitaryGroups.Space.IsShortBasisFamily (P.q₁ D.towerExp * P.d) bases) {j : D.LiftIndex} {ϑ : (ClassField.Twist D.E (D.M * D.N))} {p : ℕ} [Fact p.Prime]
     (L : GluingLattices j) (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) (ι : PadicPlace p) (hp : p.Coprime ϑ.normQ) {φ : (D.descentPair ϑ j).FormV}
     (hφ : φ ∈ IntegralForm ι) :
-    comparisonOp (bases := bases) j L ϑ φ ∈ IntegralForm ι := by
-  -- Take the frame `f` at representatives that are integral above `p`. The forms `φ′ = glue (f a)`
-  -- are integral at `ι` and at its conjugate, so the coefficients `n_Aut ⟨φ′, φ⟩` are integral.
-  have h_exists (c : D.SecondFactorClasses) : ∃ γ : U (stdSpace D.E D.SecondFactorIndex).J,
-      (stdSpace D.E D.SecondFactorIndex).embFin γ * c.out ∈ integralAbove D.SecondFactorIndex p :=
-    (exists_mul_mem_integralAbove p c.out 1).imp fun _ ↦ And.left
-  choose δ hδ using h_exists
-  let f := tightFrameFormTuple j δ
-  obtain ⟨h_frame, h_coord, -⟩ := tightFrameFormTuple_spec j δ
-  have h_int (ι' : PadicPlace p) (a : TightFrameIndex j) :
-      glue (bases := bases) j ϑ L (f a) ∈ IntegralForm ι' := by
-    refine glue_mem_integralForm (bases := bases) (h_bases := h_bases) j ϑ L hL ι' hp fun b ↦ ?_
-    have hz := h_coord a b.1 b.2
-    -- The gauge at a rational translate is the gauge of the translated vector.
-    rw [← weylGauge_embFin, weylGauge_le_one_iff (ι := ⟨ι'.ιₚ.comp conj⟩) _ (hδ b.2), hz]
-    simp [IsUltrametricDist.norm_intCast_le_one]
-  simpa only [comparisonOp] using
-    ThetaLift.DescentPair.smul_comp_adjoint_apply_mem_integralForm
-      (D.descentPair ϑ j) (glue (bases := bases) j ϑ L) f D.chosenGroupOrder h_frame
-      (D.card_classAut_dvd_chosenGroupOrder (card_rowIndex_sum_fin_le_two_mul_n D) levelOf_le_stdLevel)
-      ι (h_int ι) (h_int ⟨ι.ιₚ.comp conj⟩) hφ
+    (D.descentPair ϑ j).comparisonOperator (glue (bases := bases) j ϑ L)
+      D.chosenGroupOrder (hookNumberMinus j) φ ∈ IntegralForm ι := by
+  have h_rank : Fintype.card (D.RowIndex ⊕ Fin D.t) ≤ 2 * D.n D.m :=
+    (Exchange.card_rowIndex_sum_fin_le (R := D.RowIndex)
+      (by simpa only [D.card_rowIndex] using D.t_eq_five_mul_r)
+      (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 6 * D.r ≤ D.n D.m))).trans (by omega)
+  have h_first_rank : Fintype.card (Exchange.FirstFactorIndex D.RowIndex D.m j) ≤
+      4 * D.n D.m := by
+    have h_first := Exchange.card_firstFactorIndex_le (R := D.RowIndex)
+      (n := D.n D.m) j.property.2
+      (by simpa only [D.card_rowIndex] using D.r_add_one)
+      (D.nat_lt_of_hasLogBound : 100 * D.m + 9 < D.k)
+      (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 6 * D.r ≤ D.n D.m))
+    omega
+  have h_size : (2 * Fintype.card (Exchange.FirstFactorIndex D.RowIndex D.m j)) ^ 2 <
+      D.levelPrime 0 :=
+    (by gcongr : _ ≤ (2 * (4 * D.n D.m)) ^ 2).trans_lt D.nat_lt_of_hasLogBound
+  have hM : ↑D.M ∈ ((D.descentPair ϑ j).levelModulus 1 false).ideal :=
+    D.ideal_untwistedModulus_eq_span.ge (by simp [← piM_mul_star, Ideal.mul_mem_right])
+  simpa only [glue, gluingLevel, hookNumberMinus] using!
+    comparisonOperator_mem_integralForm_of_productForms
+    (I := Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2) ×
+      Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM)
+    (splittingV j ϑ) (fun i ↦ i.1.1) (fun i ↦ glueLattice j ϑ L i.1)
+    (fun i ↦ by
+      have h_glued := hL i.1.1
+      exact { h_glued with }) (fun i ↦ i.2.out)
+    (fun i h ↦ firstFactor (bases := bases) j ϑ i.1 h)
+    (fun w : D.ChosenPlace 0 ↦ ⟨0, w⟩) Subtype.val_injective (D.card_chosenPlace 0)
+    (fun w ↦ D.q_eq_levelPrime w.property.right) h_size (M := D.M) hM
+    D.chosenGroupOrder (D.card_classAut_dvd_chosenGroupOrder h_rank levelOf_le_stdLevel) ι
+    (fun ι' i h ↦
+      let _ : PadicPlace p := ι'
+      weylGauge_firstFactor_le_one (bases := bases) (h_bases := h_bases) j ϑ i.1 h p hp) hφ
 
-/-- A tuple of forms on the definite space `V°` has one value for each pair of an index in
-`ChoiceIndex j` and a class in `D.SecondFactorClasses`. The number of these pairs, times the square
-of `#(TightFrameIndex j) n_Aut hk²`, is at most `exp (2 f m b log² b)`. Here `TightFrameIndex j` is
-the set of such pairs together with a filling with increasing columns of the Young diagrams `μ⁻`
-that give the weight of the forms on `V°`, `hk = hookNumberMinus j` is the hook number of `μ⁻` and
-`n_Aut = D.chosenGroupOrder` is a multiple of the orders of all stabilisers; `f = D.f` is the number
-of infinite places, `m = D.m` the number of lifts in the chain and `b = D.b`, with `log b = D.logB`,
-the weight at the infinite places in `D.bPlaces`. -/
-lemma card_prod_mul_card_tightFrameIndex_mul_sq_le (j : D.LiftIndex) :
-    Fintype.card (ChoiceIndex j × D.SecondFactorClasses) *
-        (Fintype.card (TightFrameIndex j) * (D.chosenGroupOrder * hookNumberMinus j ^ 2) : ℝ) ^ 2 ≤
-      exp (2 * (D.f * D.m * D.b * D.logB ^ 2)) := by
-  set A : ℝ := D.f * D.m * D.b * D.logB ^ 2 with hA
-  set N : ℝ := Nat.cast (Fintype.card (ChoiceIndex j × D.SecondFactorClasses))
-  have h_aut : (1 : ℝ) ≤ D.chosenGroupOrder := mod_cast NeZero.one_le
-  have h_classes : (N * D.chosenGroupOrder) ^ 2 ≤ exp A := by
-    have hM : (1 : ℝ) ≤ D.M := mod_cast NeZero.one_le
-    have hb : 1 ≤ exp D.b := one_le_exp (exp_pos _).le
-    -- `M_pow_denominatorExponent_sq_mul_le_exp` has further factors `M` and `exp b`, all of which
-    -- are at least `1`.
-    calc (N * D.chosenGroupOrder) ^ 2
-      _ = (1 ^ (splittingV j 1).denominatorExponent) ^ 2 *
-        (1 * (N * (1 * D.chosenGroupOrder)) ^ 2) := by simp
-      _ ≤ (D.M ^ (splittingV j 1).denominatorExponent) ^ 2 *
-          (exp D.b * (N * (exp D.b * D.chosenGroupOrder)) ^ 2) := by gcongr
-      _ ≤ exp A := M_pow_denominatorExponent_sq_mul_le_exp j
-  have h_root : N * D.chosenGroupOrder ≤ exp (A / 2) := by
-    refine le_of_sq_le_sq ?_ (exp_pos _).le
-    rwa [← exp_nat_mul, Nat.cast_two, mul_div_cancel₀ _ two_ne_zero]
-  have h_card : N ≤ exp (A / 2) := (le_mul_of_one_le_right (Nat.cast_nonneg _) h_aut).trans h_root
-  calc
-    _ = N * (N * D.chosenGroupOrder) ^ 2 * (Nat.card (ColumnFilling (fun _ ↦ D.SecondFactorIndex)
-        (untwistedDescentPair j).colsMinus) * hookNumberMinus j ^ 2) ^ 2 := by
-      rw [Fintype.card_prod _ (ColumnFilling _ _), Nat.card_eq_fintype_card, Nat.cast_mul]
-      ring
-    _ ≤ exp (A / 2) * exp A * exp (A / 4) ^ 2 := by
-      have h_fill := card_columnFilling_mul_hookNumberMinus_sq_le j
-      rw [← hA] at h_fill
-      grw [h_classes, h_card, h_fill]
-    _ = exp (2 * A) := by
-      simp only [← exp_nat_mul, ← exp_add]
-      ring_nf
-
-/-- Let `φ` be a form on `V_j`, the target of the `j`-th lift at the trivial twist `1`, and
-`φ.normSqAt σ` the weighted sum over classes of the squared norms of its values after applying an
-automorphism `σ` of `ℂ`. The operator `U_1 = comparisonOp j L 1`, a multiple of the gluing map
-`glue j 1 L` after its adjoint, multiplies this number by at most `exp (6 f m b log² b)`. Here
-`f = D.f` is the number of infinite places, `m = D.m` the number of lifts and `b = D.b` the weight
-parameter, with `log b = D.logB`. -/
-lemma normSqAt_comparisonOp_le (bases : D.ShortRowBases)
-    (h_bases : bases.IsShort) (j : D.LiftIndex) (L : GluingLattices j)
-    (φ : (D.descentPair (1 : D.Twist) j).FormV)
-    (σ : ℂ ≃+* ℂ) :
-    (comparisonOp (bases := bases) j L 1 φ).normSqAt σ ≤
-      exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * φ.normSqAt σ := by
-  set A : ℝ := D.f * D.m * D.b * D.logB ^ 2
-  let f := tightFrameFormTuple j 1
-  obtain ⟨h_frame, -, h_norm⟩ := tightFrameFormTuple_spec j 1
-  let G := glue (bases := bases) j (1 : D.Twist) L
-  let hk : ℝ := hookNumberMinus j
-  let σ' := (starRingAut.trans σ).trans starRingAut
-  let N : ℝ := Fintype.card (TightFrameIndex j) * (D.chosenGroupOrder * hk ^ 2)
-  have h_general :
-      (comparisonOp (bases := bases) j L 1 φ).normSqAt σ ≤
-        ((D.chosenGroupOrder : ℝ) * ∑ a, √((G (f a)).normSqAt σ) *
-          √((G (f a)).normSqAt σ')) ^ 2 * φ.normSqAt σ := by
-    simpa only [comparisonOp] using
-      (D.descentPair (1 : D.Twist) j).normSqAt_smul_comp_adjoint_apply_le
-        G f D.chosenGroupOrder h_frame σ φ
-  have h_image (a : TightFrameIndex j) (τ : ℂ ≃+* ℂ) :
-      (G (f a)).normSqAt τ ≤ exp (2 * A) * hk ^ 2 :=
-    (normSqAt_glue_le j L (bases := bases) (h_bases := h_bases) (f a) τ).trans
-      (mul_le_mul_of_nonneg_left (h_norm a τ) (exp_nonneg _))
-  have h_term (a : TightFrameIndex j) :
-      √((G (f a)).normSqAt σ) * √((G (f a)).normSqAt σ') ≤ exp (2 * A) * hk ^ 2 := by
-    calc
-      _ ≤ √(exp (2 * A) * hk ^ 2) * √(exp (2 * A) * hk ^ 2) := by
-        gcongr
-        · exact h_image a σ
-        · exact h_image a σ'
-      _ = _ := mul_self_sqrt (by positivity)
-  have h_sum :
-      (D.chosenGroupOrder : ℝ) * ∑ a, √((G (f a)).normSqAt σ) *
-        √((G (f a)).normSqAt σ') ≤ exp (2 * A) * N := by
-    calc
-      _ ≤ (D.chosenGroupOrder : ℝ) *
-          ∑ _a : TightFrameIndex j, exp (2 * A) * hk ^ 2 :=
-        mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun a _ ↦ h_term a) (Nat.cast_nonneg _)
-      _ = _ := by simp only [sum_const, card_univ, nsmul_eq_mul, N]; ring
-  have hN_sq : N ^ 2 ≤ exp (2 * A) := by
-    refine le_trans ?_ (card_prod_mul_card_tightFrameIndex_mul_sq_le j)
-    by_cases h_zero : Fintype.card (ChoiceIndex j × D.SecondFactorClasses) = 0
-    · have hz : Fintype.card (TightFrameIndex j) = 0 := by
-        rw [Fintype.card_prod _ (ColumnFilling _ _), h_zero, zero_mul]
-      simp [N, hz]
-    · have h_one : (1 : ℝ) ≤ Fintype.card (ChoiceIndex j × D.SecondFactorClasses) :=
-        Nat.one_le_cast.2 (Nat.one_le_iff_ne_zero.2 h_zero)
-      exact le_mul_of_one_le_left (sq_nonneg _) h_one
-  have h_sq :
-      ((D.chosenGroupOrder : ℝ) * ∑ a, √((G (f a)).normSqAt σ) *
-        √((G (f a)).normSqAt σ')) ^ 2 ≤ exp (3 * A) ^ 2 := by
-    calc
-      _ ≤ (exp (2 * A) * N) ^ 2 := pow_le_pow_left₀ (by positivity) h_sum _
-      _ = exp (2 * A) ^ 2 * N ^ 2 := mul_pow _ _ _
-      _ ≤ exp (2 * A) ^ 2 * exp (2 * A) := mul_le_mul_of_nonneg_left hN_sq (sq_nonneg _)
-      _ = _ := by simp only [← exp_nat_mul, ← exp_add]; ring_nf
-  exact h_general.trans (mul_le_mul_of_nonneg_right h_sq (normSqAt_nonneg φ σ))
+/-- The comparison pairing and orthogonality to the false lifts from the same
+period map obtained by the third exchange. -/
+theorem comparisonOp_pairing_and_isOrthogonalToFalseLifts (bases : (Exchange.ShortRowBases D.m D.piM)) (j : D.LiftIndex)
+    (h_source : finrank ℂ (D.GoodForm (D.spaceW j)) ≠ 0) (L : GluingLattices j)
+    (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) :
+    let U (ϑ : (ClassField.Twist D.E (D.M * D.N))) := (D.descentPair ϑ j).comparisonOperator (glue (bases := bases) j ϑ L)
+      D.chosenGroupOrder (hookNumberMinus j)
+    let U₀ := (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).pullbackComparison (D.goodLift (1 : (ClassField.Twist D.E (D.M * D.N))) j) (U 1)
+    (heckeValueProd j 1 ≠ 0 ∧
+      (∀ y : D.GoodForm (D.spaceW j), y ≠ 0 → 0 < inner ℂ y (U₀ y)) ∧
+      ∀ (ϑ : ClassField.Twist D.E (D.M * D.N)) (x y : D.GoodForm (D.spaceW j)),
+        inner ℂ (D.goodLift ϑ j x) (U ϑ (D.goodLift ϑ j y)) =
+          heckeValueProd j ϑ / heckeValueProd j 1 * inner ℂ x (U₀ y)) ∧
+    ∀ (ϑ : ClassField.Twist D.E (D.M * D.N)) (z : (D.goodLift ϑ j).range),
+      (D.descentPair ϑ j).IsOrthogonalToFalseLifts D.e₀ (D.goodLift ϑ j).rangeᗮ (U ϑ z) := by
+  obtain ⟨C, c, hc⟩ := exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases := bases) j
+  have h_series ϑ := (hc ϑ).2
+  let period := periodLift (bases := bases) j L (c 1)
+  have h_period := periodLift_injective (bases := bases) j L hL h_series
+  have h_comp (ϑ : ClassField.Twist D.E (D.M * D.N)) :
+      c ϑ • (glue (bases := bases) j ϑ L).adjoint ∘ₗ D.goodLift ϑ j = period :=
+    twistFactor_smul_adjoint_glue_comp (bases := bases) j ϑ L hL h_series
+  refine ⟨ThetaLift.DescentPair.comparisonOperator_pairing_of_period
+    (fun (ϑ : ClassField.Twist D.E (D.M * D.N)) ↦ D.descentPair ϑ j)
+    (fun ϑ ↦ D.goodLift ϑ j) (fun ϑ ↦ glue (bases := bases) j ϑ L) period
+    1 D.chosenGroupOrder (hookNumberMinus j) (NeZero.pos _) (ne_of_gt hookNumber_pos)
+    h_source h_period h_comp (fun ϑ ↦ (hc ϑ).1), ?_⟩
+  intro ϑ z
+  exact (D.descentPair ϑ j).comparisonOperator_isOrthogonalToFalseLifts_of_period
+    (D.goodLift ϑ j) (glue (bases := bases) j ϑ L) period D.chosenGroupOrder
+    (hookNumberMinus j) D.e₀ h_source h_period (h_comp ϑ)
+    (isOrthogonalToFalseLifts_glue_periodLift (bases := bases) j ϑ L hL h_series) z
 
 /-- The comparison pairing at a twist is the Hecke-value ratio times the untwisted
 pairing. The untwisted Hecke value is nonzero and the untwisted pullback is positive
 on nonzero good forms. -/
-theorem comparisonOp_pairing (bases : D.ShortRowBases) (j : D.LiftIndex)
+theorem comparisonOp_pairing (bases : (Exchange.ShortRowBases D.m D.piM)) (j : D.LiftIndex)
     (h_source : finrank ℂ (D.GoodForm (D.spaceW j)) ≠ 0) (L : GluingLattices j)
     (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) :
     heckeValueProd j 1 ≠ 0 ∧
-    let U := comparisonOp (bases := bases) j L
-    let U₀ := untwistedComparison j U
+    let U (ϑ : (ClassField.Twist D.E (D.M * D.N))) := (D.descentPair ϑ j).comparisonOperator (glue (bases := bases) j ϑ L)
+      D.chosenGroupOrder (hookNumberMinus j)
+    let U₀ := (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).pullbackComparison (D.goodLift (1 : (ClassField.Twist D.E (D.M * D.N))) j) (U 1)
     (∀ y : D.GoodForm (D.spaceW j), y ≠ 0 → 0 < inner ℂ y (U₀ y)) ∧
-    ∀ (ϑ : D.Twist) (y' y : D.GoodForm (D.spaceW j)),
+    ∀ (ϑ : (ClassField.Twist D.E (D.M * D.N))) (y' y : D.GoodForm (D.spaceW j)),
       inner ℂ (D.goodLift ϑ j y') (U ϑ (D.goodLift ϑ j y)) =
         heckeValueProd j ϑ / heckeValueProd j 1 * inner ℂ y' (U₀ y) := by
-  obtain ⟨C, c, hc⟩ := exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases := bases) j
-  have h_series ϑ := (hc ϑ).2
-  have h_norm ϑ := (hc ϑ).1
-  have h_period := periodLift_injective (bases := bases) j L hL h_series
-  have h_adjoint (ϑ : D.Twist) :=
-    MatrixAlgebra.ne_zero_and_adjoint_apply_eq_inv_smul_of_smul_comp_eq
-      (D.goodLift ϑ j) (glue (bases := bases) j ϑ L) (periodLift (bases := bases) j L (c 1))
-      h_source h_period (twistFactor_smul_adjoint_glue_comp (bases := bases) j ϑ L hL h_series)
-  have h_ne (ϑ : D.Twist) := (h_adjoint ϑ).1
-  have h_constant_ne : C ≠ 0 := fun h_zero ↦ by simpa [h_zero, h_ne 1] using h_norm 1
-  have h_ratio (ϑ : D.Twist) :
-      heckeValueProd j ϑ / heckeValueProd j 1 = (‖c 1‖ : ℂ) ^ 2 / (‖c ϑ‖ : ℂ) ^ 2 := by
-    rw [h_norm 1, h_norm ϑ, div_div_div_cancel_left' _ _ h_constant_ne]
-  have h_one : heckeValueProd j 1 ≠ 0 := fun h_zero ↦ by
-    simpa [h_zero, h_ne 1] using h_norm 1
-  have h_untwisted (y' y : D.GoodForm (D.spaceW j)) :
-      inner ℂ y' (untwistedComparison j (comparisonOp (bases := bases) j L) y) =
-        inner ℂ (D.goodLift (1 : D.Twist) j y') (comparisonOp (bases := bases) j L 1 (D.goodLift (1 : D.Twist) j y)) :=
-    (D.goodLift (1 : D.Twist) j).adjoint_inner_right _ _
-  let A : ℝ := D.chosenGroupOrder * hookNumberMinus j ^ 2
-  have hA : 0 < A :=
-    mul_pos (Nat.cast_pos.2 (NeZero.pos _)) (sq_pos_of_pos (Int.cast_pos.2 hookNumber_pos))
-  have h_pairing (ϑ : D.Twist) :=
-    MatrixAlgebra.inner_smul_comp_adjoint_pos_and_ratio
-      (D.goodLift ϑ j) (D.goodLift (1 : D.Twist) j) (glue (bases := bases) j ϑ L)
-      (glue (bases := bases) j 1 L) (periodLift (bases := bases) j L (c 1))
-      h_period A hA (h_ne 1) (h_adjoint ϑ).2 (h_adjoint 1).2
-  refine ⟨h_one, fun y hy ↦ ?_, fun ϑ y' y ↦ ?_⟩
-  · rw [h_untwisted]
-    simpa only [comparisonOp, A, Complex.ofReal_mul, Complex.ofReal_pow,
-      Complex.ofReal_natCast, Complex.ofReal_intCast] using (h_pairing 1).1 y hy
-  · rw [h_untwisted, h_ratio ϑ]
-    simpa only [comparisonOp, A, Complex.ofReal_mul, Complex.ofReal_pow,
-      Complex.ofReal_natCast, Complex.ofReal_intCast] using (h_pairing ϑ).2 y' y
+  exact (comparisonOp_pairing_and_isOrthogonalToFalseLifts bases j h_source L hL).1
 
 /-- The comparison operator sends the range of the lift to forms orthogonal to the false lifts.
 Here the adjoint of the gluing map on a lift is determined by the common period map. -/
-theorem comparisonOp_isOrthogonalToFalseLifts (bases : D.ShortRowBases) (j : D.LiftIndex)
+theorem comparisonOp_isOrthogonalToFalseLifts (bases : (Exchange.ShortRowBases D.m D.piM)) (j : D.LiftIndex)
     (h_source : finrank ℂ (D.GoodForm (D.spaceW j)) ≠ 0) (L : GluingLattices j)
-    (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) (ϑ : D.Twist)
+    (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) (ϑ : (ClassField.Twist D.E (D.M * D.N)))
     (z : (D.goodLift ϑ j).range) :
     IsOrthogonalToFalseLifts (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).rangeᗮ
-      (comparisonOp (bases := bases) j L ϑ z) := by
-  obtain ⟨_, c, hc⟩ := exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases := bases) j
-  have h_series t := (hc t).2
-  let period := periodLift (bases := bases) j L (c 1)
-  have h_period : Injective period := periodLift_injective (bases := bases) j L hL h_series
-  have h_adjoint := MatrixAlgebra.ne_zero_and_adjoint_apply_eq_inv_smul_of_smul_comp_eq
-    (D.goodLift ϑ j) (glue (bases := bases) j ϑ L) period h_source h_period
-    (twistFactor_smul_adjoint_glue_comp (bases := bases) j ϑ L hL h_series)
-  exact (D.descentPair ϑ j).isOrthogonalToFalseLifts_smul_comp_adjoint (D.goodLift ϑ j)
-    (glue (bases := bases) j ϑ L) period (D.chosenGroupOrder * hookNumberMinus j ^ 2 : ℂ)
-    D.e₀ h_adjoint.2 (isOrthogonalToFalseLifts_glue_periodLift (bases := bases) j ϑ L hL h_series) z
+      ((D.descentPair ϑ j).comparisonOperator (glue (bases := bases) j ϑ L)
+        D.chosenGroupOrder (hookNumberMinus j) z) := by
+  exact (comparisonOp_pairing_and_isOrthogonalToFalseLifts bases j h_source L hL).2 ϑ z
+
+/-- Let `φ` be a form on `V_j`, the target of the `j`-th lift at the trivial twist `1`, and
+`φ.normSqAt σ` the weighted sum over classes of the squared norms of its values after applying an
+automorphism `σ` of `ℂ`. The operator `U_1`, a multiple of the gluing map
+`glue j 1 L` after its adjoint, multiplies this number by at most `exp (6 f m b log² b)`. Here
+`f = D.f` is the number of infinite places, `m = D.m` the number of lifts and `b = D.b` the weight
+parameter, with `log b = D.logB`. -/
+lemma normSqAt_comparisonOp_le (bases : (Exchange.ShortRowBases D.m D.piM))
+    (h_bases : UnitaryGroups.Space.IsShortBasisFamily (P.q₁ D.towerExp * P.d) bases) (j : D.LiftIndex) (L : GluingLattices j)
+    (φ : (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).FormV)
+    (σ : ℂ ≃+* ℂ) :
+    ((D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).comparisonOperator (glue (bases := bases) j 1 L)
+      D.chosenGroupOrder (hookNumberMinus j) φ).normSqAt σ ≤
+      exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * φ.normSqAt σ := by
+  have h_second : Fintype.card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) ≤ D.t :=
+    Exchange.card_secondFactorIndex_le D.card_rowIndex.le (by
+      rw [D.card_rowIndex, D.t_eq_five_mul_r]
+      omega)
+  have h_rank : Fintype.card (D.RowIndex ⊕ Fin D.t) ≤ 2 * D.n D.m :=
+    (Exchange.card_rowIndex_sum_fin_le (R := D.RowIndex)
+      (by simpa only [D.card_rowIndex] using D.t_eq_five_mul_r)
+      (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 6 * D.r ≤ D.n D.m))).trans
+      (by omega)
+  have h_firstRank : Fintype.card (Exchange.FirstFactorIndex D.RowIndex D.m j) ≤ 2 * D.n D.m :=
+    Exchange.card_firstFactorIndex_le j.2.2
+      (by simpa only [D.card_rowIndex] using D.r_add_one)
+      (D.nat_lt_of_hasLogBound : 100 * D.m + 9 < D.k)
+      (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 6 * D.r ≤ D.n D.m))
+  have hπ : D.piM ^ 2 ∈
+      ((D.descentPair (1 : ClassField.Twist D.E (D.M * D.N)) j).levelModulus 2).ideal := by
+    with_unfolding_all
+      exact D.ideal_untwistedModulus_eq_span.ge (by simp)
+  have h_class {u : Type} [Fintype u] [DecidableEq u] (hu : Fintype.card u ≤ 2 * D.n D.m) :
+      Nat.card (StdClasses (principalLevel u (D.piM ^ 2))) ≤ exp D.b := by
+    have h_level : principalLevel u ((D.M ^ 2 : ℕ) : RingOfIntegers D.E) ≤
+        principalLevel u (D.piM ^ 2) := principalLevel_le_of_dvd (by simp [← piM_mul_star])
+    exact (D.card_stdClasses_le_exp_mul_log _ hu h_level).trans (exp_le_exp.2 D.le_of_hasLogBound)
+  simpa only [glue, hookNumberMinus] using!
+    normSqAt_comparisonOperator_le_of_productForms
+      (I := Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2) ×
+        Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM)
+      (splittingV j 1) (fun i ↦ gluingLevel j 1 i.1.1) (fun i ↦ glueLattice j 1 L i.1)
+      (fun i ↦ i.2.out) (fun i h ↦ firstFactor (bases := bases) j 1 i.1 h)
+      (M := D.M) (A := D.chosenGroupOrder) NeZero.one_le h_second (g := D.gap)
+      (fun τ i ↦ SchurModule.negativeColumnCount_targetParameterAt_le D.k_pos
+        (D.weight τ) D.halfGap D.t j.property.1 (D.r - i))
+      (b := D.b) (T := D.f * D.m * D.b * D.logB ^ 2)
+      ((Nat.cast_le.2 (card_stdClasses_levelGroup_le_of_mem_levelModulus
+        (D.descentPair (1 : ClassField.Twist D.E (D.M * D.N)) j) hπ)).trans (h_class h_rank))
+      (fun i ↦ (Nat.cast_le.2 (card_stdClasses_rowFixingLevel_le_of_mem_levelModulus
+        (splittingV j 1) i.1.1 hπ)).trans (h_class h_firstRank))
+      (fun h ↦ Nat.le_of_dvd (NeZero.pos _)
+        (D.card_classAut_dvd_chosenGroupOrder h_rank levelOf_le_stdLevel h))
+      (fun i h τ ↦ weylNormSq_firstFactor_le (bases := bases) (h_bases := h_bases) j i.1 h τ)
+      (M_pow_denominatorExponent_sq_mul_le_exp j) (by simpa using D.le_of_hasLogBound) φ σ
 
 end Gluing
 

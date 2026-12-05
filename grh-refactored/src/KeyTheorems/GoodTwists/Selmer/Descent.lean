@@ -6,6 +6,8 @@ public import KeyTheorems.GoodTwists.Selmer.OneSystem
 public import KeyTheorems.GoodTwists.Selmer.ResidueKernelLengths
 public import KeyTheorems.GoodTwists.Selmer.QuotientLevels
 
+import Foundations.Analysis.General.Analysis.ExtendedNaturalSums
+
 /-!
 # The descent
 
@@ -139,18 +141,6 @@ lemma exists_unit_residue_notMem {O : Type} [CommRing O] [IsLocalRing O]
   obtain ⟨s, rfl⟩ := residue_surjective r
   obtain ⟨hs_unit, hs_bad⟩ : IsUnit s ∧ residue O s ∉ bad := by simpa using hr
   exact ⟨hs_unit.unit, hs_bad⟩
-
-/-- Strict monotonicity of finite sums in `ℕ∞`: if `f ≤ g` on `s`, the terms of `g` are finite and
-`f b < g b` for some `b ∈ s`, then the sum of `f` is smaller than the sum of `g`. -/
-lemma sum_lt_sum_of_ne_top {α : Type} {s : Finset α} {f g : α → ℕ∞} (h_le : ∀ a ∈ s, f a ≤ g a)
-    (h_fin : ∀ a ∈ s, g a ≠ ⊤) {b : α} (hb : b ∈ s) (h_lt : f b < g b) :
-    ∑ a ∈ s, f a < ∑ a ∈ s, g a := by
-  classical
-  have h_rest : ∑ a ∈ s.erase b, f a ≤ ∑ a ∈ s.erase b, g a :=
-    sum_le_sum fun a ha ↦ h_le a (mem_of_mem_erase ha)
-  rw [← add_sum_erase s f hb, ← add_sum_erase s g hb]
-  refine WithTop.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ?_ h_rest) h_lt h_rest
-  exact ENat.sum_ne_top.2 fun a ha ↦ h_fin a (mem_of_mem_erase ha)
 
 variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
   {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)}
@@ -500,7 +490,7 @@ lemma exists_slope_totalTiedLength_lt [Fintype ι] [DecidableEq ι] {ϖ : O} {e 
       ((T i).frobInTameImage J x i (ϖ ^ k) P l)]
     exact ENat.lt_add_left (ne_top_of_le_ne_top (h_fin i k hk) (length_mono inf_le_left))
       (pos_iff_ne_zero.2 (mt relLength_eq_zero.1 h_fail))
-  exact ⟨u⁻¹, sum_lt_sum_of_ne_top (fun (j, m) h_mem ↦ h_le j m (mem_product.1 h_mem).2)
+  exact ⟨u⁻¹, ENat.sum_lt_sum_of_ne_top (fun (j, m) h_mem ↦ h_le j m (mem_product.1 h_mem).2)
     (fun (j, m) h_mem ↦ h_fin j m (mem_product.1 h_mem).2) (mk_mem_product (mem_univ i) hk) h_lt⟩
 
 /-- Let `IsTiedPrimes p S₀ V W N P₀ J x` hold: primes outside `S₀` with data and slopes to level
@@ -608,15 +598,17 @@ lemma tiedPrimeCountBound_eq_one_add_totalTiedLengthBound [Fintype ι] {ϖ : O}
     length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations (O ⧸ I))) h_ideal
 
 open IsDiscreteValuationRing in
-/-- Descent. Let `E` be a CM field, `Gal(Ω/E)` the Galois group of the algebraic closure `Ω` of
+/-- For every `N > M`, there is a set of tied auxiliary primes `J` with
+`#J ≤ tiedPrimeCountBound T M` for which each tied Selmer group modulo `p ^ M` has length at most
+`(T i).globalTerm + (T i).placesTerm`.
+
+Let `E` be a CM field, `Gal(Ω/E)` the Galois group of the algebraic closure `Ω` of
 `ℚ` over it, `p` a prime, `O` the integer ring of a finite extension of `ℚ_p`, and `T i` finitely
 many Selmer data: Galois lattices `O ^ (n i)` of rank `card (n i)` with local conditions, unramified
 outside the finite set `S₀` of places, on which `det(g - 1) ≠ 0` for `g = g₀, g₀^{-c}`, where
 `g^{-c}` is the inverse of the complex conjugate of `g`. Let `g₀` be inertial at a place of `S₀`
 prime to `p`, let `W` be a neighbourhood of `g₀`, and let the residue field have more than
-`2 · card (n i) · v(p ^ M) + 1` elements for all `i`. There is an integer `s` such that for every
-`N > M` there is a set `J` of at most `s` primes that satisfies `IsTiedPrimes` and whose tied
-Selmer groups modulo `p ^ M` have length at most `globalTerm + placesTerm`.
+`2 · card (n i) · v(p ^ M) + 1` elements for all `i`.
 
 `IsTiedPrimes` says that the primes `v ∈ J` have prime norm, that they and their conjugates are
 distinct and outside `S₀`, and that each carries slopes `(x v).2` and data `(x v).1` (place,

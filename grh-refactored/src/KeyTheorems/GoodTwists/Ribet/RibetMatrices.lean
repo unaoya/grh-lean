@@ -16,7 +16,7 @@ Source: new. Matrices of tied rows with bounded determinants in Ribet's method, 
 proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -358,7 +358,8 @@ lemma exists_unit_rows_mem_tiedRows [DVR O] [DecidableEq G] {t : ℕ} {ξ : Fin 
     have hZ : ∀ c ∈ Z, IsCharacterCocycle u (ξ e) δ γ a c :=
       isCharacterCocycle_of_tiedRows u hz (hξγ e) c₁ (LinearMap.funLeft _ _ inl) le_rfl
     exact exists_unit_row (polyChar J (ξ e)) N (coordRows J (W ⊕ s₀ ⊕ s)) (ribetGenerators δ s₀ s) z
-      hp (smul_mem_tiedRows u) (coordRows_gen_sub_single_mem_tiedRows u hz) (fun _ ↦ rfl) F
+      hp (smul_mem_tiedRows u) (coordRows_gen_sub_single_mem_tiedRows u hz)
+      (ribetGenerators_inr_inr δ s₀ s) F
       (fun _ _ ↦ rfl) (h_detect e Z hZ) i
   choose rows h_rows h_eval using h_one
   let order := List.ofFn (id : Fin t → Fin t)
@@ -389,8 +390,8 @@ lemma exists_sum_mul_det_of_mem_fittingIdeal_evalRowAtChar {S₀ S' : Type} [Fin
       ∑ i : Fin l, w i * (B i).det = d := by
   unfold characterRowImage at hd
   obtain ⟨l, w, B, B₁, hB₁, hB₁_eq, hw⟩ := exists_sum_mul_det_of_mem_fittingIdeal_map hd
-  let B' (i : Fin l) (j : S') := clearPivotRow ν (B₁ i j)
-  have h_clear (i : Fin l) (j : S') := clearPivotRow_spec (polyChar J χ) hν hν_eq (hB₁ i j)
+  let B' (i : Fin l) (j : S') := subCoordinateLinearCombination ν (B₁ i j)
+  have h_clear (i : Fin l) (j : S') := subCoordinateLinearCombination_spec (polyChar J χ) hν hν_eq (hB₁ i j)
   exact ⟨l, w, B, B', fun i j ↦ (h_clear i j).1, fun i j ↦ (h_clear i j).2.1,
     fun i j ↦ (h_clear i j).2.2.trans (hB₁_eq i j), hw⟩
 

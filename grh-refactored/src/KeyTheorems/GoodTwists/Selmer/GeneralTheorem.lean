@@ -3,6 +3,8 @@ module
 public import KeyTheorems.GoodTwists.Selmer.Line
 public import KeyTheorems.GoodTwists.Selmer.RootsOfUnity
 
+import Foundations.LinearAlgebra.General.Groups.PrimePowerOrder
+
 /-!
 # Twisting, general form
 
@@ -10,11 +12,12 @@ For finitely many Selmer data and Stickelberger systems (under the hypotheses of
 `GoodTwists.Selmer.exists_anticyclotomic_twist`) there is one anticyclotomic character whose first `m`
 powers have short Selmer groups, values of small valuation at the elements of the systems, and
 values far from `1` at the tame generators. The character is `∏ ζ_𝔮 ^ λ_𝔮`, with the `λ_𝔮` of
-`GoodTwists.Selmer.exists_twistPolynomials` and roots of unity `ζ_𝔮` from
-`GoodTwists.Selmer.exists_evaluationRootCutoff`.
+`GoodTwists.Selmer.twistPolynomialAuxiliaryBudget_spec` and roots of unity `ζ_𝔮` from
+`GoodTwists.Selmer.exists_rootsOfUnity_ellVal_eval_le_of_harmonic`.
 
 * `GoodTwists.Selmer.IsSmallTwist`: the bounds for one character.
-* `GoodTwists.Selmer.exists_rootsOfUnity_ellVal_eval_le`: roots of unity that serve all powers up to `m`.
+* `GoodTwists.Selmer.exists_rootsOfUnity_ellVal_eval_le_of_harmonic`:
+  roots of unity that serve all powers up to `m`.
 * `GoodTwists.Selmer.exists_anticyclotomic_twist`: one twist that works for all powers up to `m`.
 
 Notions from other files:
@@ -58,17 +61,17 @@ variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [Nu
   {O : CoeffRing p} (T : ∀ i : ι, SelmerDatum p S₀ g₀ O.1 (n i))
   (Y : κ → StickelbergerSystem p S₀ g₀)
 
-/-- The exponent of the prime in the order of a twist. -/
-noncomputable def smallTwistExponent (ψ : Gal(Ω/E) →* PadicAlgCl p) : ℕ :=
+/-- The exponent of `p` in the order of the twist character `ψ`. The former name
+`smallTwistExponent` referred to the exponent of the power that kills a twist of `p`-power order. -/
+noncomputable def twistOrderPrimeExponent (ψ : Gal(Ω/E) →* PadicAlgCl p) : ℕ :=
   (orderOf ψ).factorization p
 
 omit [NumberField.IsCMField E] in
-/-- A character killed by an `p`-power is killed by the power read from its order. -/
-lemma smallTwistExponent_spec [NumberField.IsCMField E] {ψ : Gal(Ω/E) →* PadicAlgCl p} {N : ℕ}
-    (hψ : ψ ^ p ^ N = 1) : ψ ^ p ^ smallTwistExponent ψ = 1 := by
-  have hℓ : p.Prime := Fact.out
-  obtain ⟨d, -, hd⟩ := (Nat.dvd_prime_pow hℓ).1 (orderOf_dvd_of_pow_eq_one hψ)
-  rw [smallTwistExponent, hd, Nat.factorization_pow_self hℓ, ← hd]
+/-- A character killed by a power of `p` is killed by the power read from its order. -/
+lemma twistOrderPrimeExponent_spec [NumberField.IsCMField E] {ψ : Gal(Ω/E) →* PadicAlgCl p} {N : ℕ}
+    (hψ : ψ ^ p ^ N = 1) : ψ ^ p ^ twistOrderPrimeExponent ψ = 1 := by
+  unfold twistOrderPrimeExponent
+  rw [← orderOf_eq_prime_pow_factorization Fact.out hψ]
   exact pow_orderOf_eq_one ψ
 
 open scoped Classical in
@@ -87,7 +90,7 @@ structure IsSmallTwist (ε : ℝ≥0) (Q : Finset (FinPlace E)) (ψ : Gal(Ω/E) 
   decomposition groups above `p`. -/
   isFromU1 : IsFromU1 (placesDividing E p) Q ψ
   /-- The power read from the order of `ψ` kills it. -/
-  pow_spec : ψ ^ p ^ smallTwistExponent ψ = 1
+  pow_spec : ψ ^ p ^ twistOrderPrimeExponent ψ = 1
   /-- At each prime of `Q` the supplied element lies in inertia and acts nontrivially. -/
   ramification_spec (v : Q) :
     ramificationElement v ∈ inertiaAbove {(v : FinPlace E)} ∧ ψ (ramificationElement v) ≠ 1
@@ -194,34 +197,29 @@ lemma normLength_ne_top {b : ℕ∞} (hb : b ≠ ⊤) : O.normLength b ≠ ⊤ :
   lift b to ℕ using hb
   exact ENNReal.coe_ne_top
 
-/-- A rational radius for the error budget `ε` at `s` places.
-The radius is `1 / (⌈s / ε⌉₊ + 1)`. -/
-def rationalRadius (s : ℕ) (ε : ℝ≥0) : ℚ≥0 := 1 / (⌈(s : ℝ≥0) / ε⌉₊ + 1 : ℕ)
+/-- A rational radius from the error budget `ε` at `s` places, given by
+`1 / (⌈s / ε⌉₊ + 1)`. The former name `rationalRadius` referred to this radius. -/
+def rationalRadiusFromBudget (s : ℕ) (ε : ℝ≥0) : ℚ≥0 := 1 / (⌈(s : ℝ≥0) / ε⌉₊ + 1 : ℕ)
 
-/-- The explicit rational radius is positive and its total cost is at most `ε`. -/
-lemma rationalRadius_spec (s : ℕ) {ε : ℝ≥0} (hε : 0 < ε) :
-    0 < rationalRadius s ε ∧ s * (rationalRadius s ε : ℝ≥0) ≤ ε := by
-  let k := ⌈(s : ℝ≥0) / ε⌉₊
-  have hk : (s : ℝ≥0) / ε ≤ (k : ℝ≥0) + 1 := (Nat.le_ceil _).trans (le_add_of_nonneg_right zero_le_one)
-  have hs := (div_le_iff₀ hε).mp hk
+/-- A positive error budget gives a positive radius whose total cost is at most `ε`. -/
+lemma rationalRadiusFromBudget_spec (s : ℕ) {ε : ℝ≥0} (hε : 0 < ε) :
+    0 < rationalRadiusFromBudget s ε ∧ s * (rationalRadiusFromBudget s ε : ℝ≥0) ≤ ε := by
   constructor
-  · unfold rationalRadius
+  · unfold rationalRadiusFromBudget
     positivity
-  · unfold rationalRadius
+  · unfold rationalRadiusFromBudget
     push_cast
-    rw [mul_one_div, div_le_iff₀ (by positivity)]
-    simpa [k, mul_comm] using hs
+    rw [mul_one_div, div_le_iff₀ (by positivity), mul_comm ε, ← div_le_iff₀ hε]
+    exact (Nat.le_ceil _).trans (le_add_of_nonneg_right zero_le_one)
 
 namespace TwistPolynomials
 
 variable {T Y} {s₀ N : ℕ} {r : ℚ≥0} (X : TwistPolynomials T Y s₀ r N) {ζ : X.auxPrimes → intQpBar p}
 
-/-- The character `ψ = ∏ ζ_𝔮 ^ λ_𝔮`, a product over the primes `𝔮` of `X.auxPrimes`, for twist
-polynomials `X` with homomorphisms `λ_𝔮 = X.primeChar 𝔮` to `ℤ / p ^ N`, and for roots of unity
-`ζ_𝔮` of order dividing `p ^ N` in the ring `intQpBar p` of integers of `PadicAlgCl p`. The
-parameters `s₀` (at least twice the number of primes) and `r` (a lower bound for the valuations of
-the points of `X`) play no part in the definition. -/
-abbrev twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^ N = 1) :
+/-- The product `ψ = ∏ ζ_v ^ λ_v` over the auxiliary primes of `X`, using the homomorphisms
+`λ_v = X.primeChar v` to `ℤ / p ^ N` and roots `ζ_v` of order dividing `p ^ N`. The construction
+is `pointChar` for this finite family. -/
+def twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^ N = 1) :
     Gal(Ω/E) →* PadicAlgCl p :=
   pointChar X.primeChar (fun v ↦ (ζ v : PadicAlgCl p)) hζ
 
@@ -240,13 +238,14 @@ lemma coe_pow_apply_pow_eq_one (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p)
 lemma twist_pow (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^ N = 1) (j : ℕ) :
     X.twist hζ ^ j = X.twist (ζ := ζ ^ j) (X.coe_pow_apply_pow_eq_one hζ j) := by
   ext g
-  simp [← prod_pow, pow_right_comm]
+  simp [twist_apply, ← prod_pow, pow_right_comm]
 
 /-- The twist by roots of unity of order dividing `p ^ N` has order dividing `p ^ N`. -/
 lemma twist_pow_eq_one (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^ N = 1) :
     X.twist hζ ^ p ^ N = 1 := by
+  rw [X.twist_pow hζ (p ^ N)]
   ext g
-  simp [← prod_pow, pow_right_comm, hζ]
+  simp [twist_apply, Pi.pow_apply, SubmonoidClass.coe_pow, hζ]
 
 /-- Let `Q = X.auxPrimes` be the auxiliary primes of the twist polynomials `X`, and let
 `ψ = X.twist hζ` be the twist by `p ^ N`-th roots of unity `ζ v`, for `v ∈ Q`. Then `ψ` is locally
@@ -254,8 +253,9 @@ constant and `ψ(Art y) = η(y / ȳ)` for a character `η` of the finite ideles 
 on `Eˣ` and on the ideles that are units away from `p`, arbitrary above `p` and congruent to `1` at
 the primes of `Q` not above `p`. -/
 lemma isFromU1_twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^ N = 1) :
-    IsFromU1 (placesDividing E p) X.auxPrimes (X.twist hζ) :=
-  isFromU1_pointChar hζ fun v _ ↦ (X.isFromU1_primeChar v).mono (by simp)
+    IsFromU1 (placesDividing E p) X.auxPrimes (X.twist hζ) := by
+  unfold twist
+  exact isFromU1_pointChar hζ fun v _ ↦ (X.isFromU1_primeChar v).mono (by simp)
 
 open scoped Classical in
 /-- The inertia element of `X` at `v` when `w = v`, and its inverse conjugate otherwise.
@@ -376,7 +376,7 @@ lemma isSmallTwist_twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^
       ellVal (eval (fun v : X.auxPrimes ↦ ζ v - 1) (X.systemPoly k)).val ≤ (Y k).β + ε) :
     IsSmallTwist T Y ε X.auxPrimes (X.twist hζ) (fun v ↦ X.twistInertiaElement v v) where
   isFromU1 := X.isFromU1_twist hζ
-  pow_spec := smallTwistExponent_spec (X.twist_pow_eq_one hζ)
+  pow_spec := twistOrderPrimeExponent_spec (X.twist_pow_eq_one hζ)
   ramification_spec v := by
     obtain ⟨hg, h_value⟩ := X.twistInertiaElement_spec hζ v (.inl rfl)
     have h_finite : ellVal (ζ v - 1).val ≠ ⊤ :=
@@ -394,16 +394,25 @@ lemma isSmallTwist_twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^
 
 end TwistPolynomials
 
-/-- Let natural numbers `s₀` and `m ≥ 1`, a rational `r > 0`, finitely many finite bounds `β i` and
-`ε > 0` be given, and write `v` for the valuation `ellVal` on the ring `intQpBar p` of integers of
-`PadicAlgCl p`. There is an `h₀` with the following property. If the `P i` are integral polynomials
+/-- The sum of the valuation bounds indexed by a polynomial and a power in `[1, m]`.
+Each polynomial's bound occurs `m` times. -/
+noncomputable def powerEvaluationValuationBudget {α : Type} [Finite α] (m : ℕ) (β : α → ℝ≥0∞) : ℝ≥0 :=
+  letI : Fintype α := Fintype.ofFinite α
+  (∑ entry : α × Set.Icc 1 m, β entry.1).toNNReal
+
+/-- Given a cutoff `h₀` satisfying the harmonic bound for the total valuation budget over all
+polynomials and powers in `[1, m]`, the same roots work for all these powers. Write `v` for
+the valuation `ellVal` on `intQpBar p`. If the `P i` are integral polynomials
 in at most `s₀` variables and the coordinates of the points `x i` have valuation at least `r`, with
 `v(P i (x i)) ≤ β i`, then there are roots of unity `ζ_u` of order dividing `p ^ h₀`, one for each
 variable `u`, with `v(ζ_u - 1) ≤ r / m` and `v(P i ((ζ_u ^ j - 1)_u)) ≤ v(P i (x i)) + ε` for
-`1 ≤ j ≤ m`. -/
-lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {r : ℚ≥0} (hr : 0 < r)
-    [Finite ι] {β : ι → ℝ≥0∞} (hβ : ∀ i : ι, β i ≠ ⊤) {ε : ℝ≥0} (hε : 0 < ε) :
-    ∃ h₀ : ℕ, ∀ (σ : Type) [Fintype σ] (P : ι → MvPolynomial σ (intQpBar p))
+`1 ≤ j ≤ m`. The former `exists_rootsOfUnity_ellVal_eval_le` expressed the choice of cutoff
+by an existential. -/
+lemma exists_rootsOfUnity_ellVal_eval_le_of_harmonic (s₀ : ℕ) {m : ℕ} {r : ℚ≥0}
+    [Finite ι] {β : ι → ℝ≥0∞} (hβ : ∀ i : ι, β i ≠ ⊤) {ε : ℝ≥0}
+    {h₀ : ℕ} (h_harmonic : powerEvaluationValuationBudget m β + 1 <
+      evaluationCoordinateLoss s₀ ε * ∑ h ∈ radiusExponents p (r / m) h₀, ((h : ℝ≥0) + 1)⁻¹) :
+    ∀ (σ : Type) [Fintype σ] (P : ι → MvPolynomial σ (intQpBar p))
       (x : ι → σ → intQpBar p), Fintype.card σ ≤ s₀ →
       (∀ (i : ι) (u : σ), (r : ℝ≥0) ≤ ellVal (x i u).val) →
       (∀ i : ι, ellVal (eval (x i) (P i)).val ≤ β i) →
@@ -415,13 +424,16 @@ lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {
             ellVal (eval (x i) (P i)).val + ε := by
   -- Apply the case of one exponent to the polynomials `P^{(j)}` that arise from `P` by putting
   -- `(1 + X) ^ j - 1` for each variable `X`, with points `x'` such that `(1 + x') ^ j = 1 + x`.
-  have : Fintype ι := Fintype.ofFinite ι
-  let B := (∑ entry : ι × Set.Icc 1 m, β entry.1).toNNReal
-  have hB : (B : ℝ≥0∞) = ∑ entry : ι × Set.Icc 1 m, β entry.1 :=
-    ENNReal.coe_toNNReal (ENNReal.sum_ne_top.2 fun entry _ ↦ hβ entry.1)
-  have hrm : 0 < r / m := by positivity
-  obtain ⟨h₀, h_roots⟩ := exists_evaluationRootCutoff (p := p) s₀ hrm B hε
-  refine ⟨h₀, fun σ _ P x h_card hx hP ↦ ?_⟩
+  let : Fintype ι := Fintype.ofFinite ι
+  let B := powerEvaluationValuationBudget m β
+  have h_finite : (∑ entry : ι × Set.Icc 1 m, β entry.1) ≠ ⊤ :=
+    ENNReal.sum_ne_top.2 fun entry _ ↦ hβ entry.1
+  have hB : (B : ℝ≥0∞) = ∑ entry : ι × Set.Icc 1 m, β entry.1 := by
+    unfold B powerEvaluationValuationBudget
+    exact ENNReal.coe_toNNReal h_finite
+  obtain ⟨ζ₀, hζ₀⟩ := exists_isPrimitiveRoot_pow (p := p) h₀
+  have h_roots := evaluationRoots_spec_of_primitiveRoot (p := p) s₀ (ρ := r / m) B (ε := ε) h_harmonic hζ₀
+  intro σ _ P x h_card hx hP
   let Ppow (entry : ι × Set.Icc 1 m) : MvPolynomial σ (intQpBar p) :=
     aeval (fun u : σ ↦ ((1 + X u) ^ (entry.2 : ℕ) - 1 : MvPolynomial σ (intQpBar p))) (P entry.1)
   have eval_Ppow (entry : ι × Set.Icc 1 m) (y : σ → intQpBar p) :
@@ -444,7 +456,14 @@ lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {
   refine ⟨ζ, hζ, hζ_far, fun i j hj ↦ ?_⟩
   simpa only [h_eq, eval_Ppow, add_sub_cancel] using hζ_val (i, ⟨j, hj⟩)
 
-/-- The twisting theorem, general form. Let `E` be a CM number field inside the algebraic closure
+/-- There are an auxiliary set `Q` and an anticyclotomic character `ψ` such that every power
+`χ = ψ ^ j` with `1 ≤ j ≤ m` satisfies the following bounds.
+* the Selmer group of each `T i` twisted by `χ` has normalised length at most `β_T + ε`;
+* `v(χ(Θ_Q)) ≤ β + ε` for each `Y k`;
+* `∑ v(χ(γ_w) - 1) ≤ ε`, over the primes `w` of `Q` and their conjugates, for any generators `γ_w`
+  of tame inertia above `w`.
+
+Let `E` be a CM number field inside the algebraic closure
 `Ω` of `ℚ`, let `p` be a prime, `v` the valuation of `PadicAlgCl p` with `v(p) = 1`, and `O` the
 ring of integers of a finite Galois extension of `ℚ_p`; lengths are scaled so that
 `len (O / p) = 1`. Let `S₀` be a finite set of places of `E` that contains those above `p`, and let
@@ -460,15 +479,10 @@ ring of integers of a finite Galois extension of `ℚ_p`; lengths are scaled so 
 The ring `O` is large enough: `IsTorsionLevel T M` says that `M > β_T + 1` for each datum and that
 the residue field of `O` has more than `2 rank(T i) a + 1` elements, where `a` is the unscaled
 length of `O / p ^ M` (`frequently_lt_card_residueField` gives such rings). Let `m ≥ 1` and `ε > 0`.
-Then there are an auxiliary set `Q` (primes of prime norm such that neither they nor their
-conjugates lie in `S₀` and their conjugates lie outside `Q`) and a character `ψ` of `Gal(Ω/E)` such
-that each `χ` among `ψ, …, ψ ^ m` satisfies `IsSmallTwist`. That is, `χ` comes by `y ↦ y / ȳ` from
-an idele class character of tame level `Q` trivial above `p`, has `p`-power order, is ramified at
-every prime of `Q`, and
-* the Selmer group of each `T i` twisted by `χ` has length at most `β_T + ε`;
-* `v(χ(Θ_Q)) ≤ β + ε` for each `Y k`;
-* `∑ v(χ(γ_w) - 1) ≤ ε`, over the primes `w` of `Q` and their conjugates, for any generators `γ_w`
-  of tame inertia above `w`. -/
+The primes in `Q` have prime norm. They and their conjugates lie outside `S₀`, and the conjugates
+also lie outside `Q`. Each power satisfies `IsSmallTwist`: it comes by `y ↦ y / ȳ` from an idele
+class character of tame level `Q` trivial above `p`, has `p`-power order, and ramifies at every
+prime of `Q`. -/
 theorem exists_anticyclotomic_twist [Finite ι] [Finite κ] (hS₀ : placesDividing E p ⊆ S₀)
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E p)) {M : ℕ} (hM : IsTorsionLevel T M)
     {m : ℕ} (hm : 1 ≤ m) {ε : ℝ≥0} (hε : 0 < ε) :
@@ -481,18 +495,26 @@ theorem exists_anticyclotomic_twist [Finite ι] [Finite κ] (hS₀ : placesDivid
   wlog hε_one : ε < 1 generalizing ε with h_small
   · obtain ⟨Q, ψ, g, hQ, hψ⟩ := h_small one_half_pos one_half_lt_one
     exact ⟨Q, ψ, g, hQ, fun j hj ↦ (hψ j hj).mono T Y (one_half_lt_one.le.trans (not_lt.1 hε_one))⟩
-  -- Choose `s₀`, then `r`, then `h₀`, and only then the level `N ≥ h₀` and the polynomials.
-  obtain ⟨s₀, hs₀, h_eventually⟩ : ∃ s₀ : ℕ, 1 ≤ s₀ ∧ ∀ r : ℚ≥0, 0 < r → s₀ * r < 1 →
-      ∀ᶠ N : ℕ in atTop, Nonempty (TwistPolynomials T Y s₀ r N) :=
-    exists_twistPolynomials T Y hg₀ hM
-  let r := rationalRadius s₀ (ε / 2)
-  obtain ⟨hr_pos, hr_ε⟩ := rationalRadius_spec s₀ (half_pos hε)
+  -- Fix the prime bound, the radius and the root exponent before choosing the level.
+  let s₀ := twistPolynomialAuxiliaryBudget T Y M
+  obtain ⟨hs₀, h_eventually⟩ :
+      1 ≤ s₀ ∧ ∀ r : ℚ≥0, 0 < r → s₀ * r < 1 → ∀ᶠ N : ℕ in atTop, Nonempty (TwistPolynomials T Y s₀ r N) :=
+    twistPolynomialAuxiliaryBudget_spec T Y hg₀ hM
+  let r := rationalRadiusFromBudget s₀ (ε / 2)
+  obtain ⟨hr_pos, hr_ε⟩ := rationalRadiusFromBudget_spec s₀ (half_pos hε)
   have hr_one : s₀ * r < 1 := mod_cast (hr_ε.trans (half_le_self hε.le)).trans_lt hε_one
   let β : ι ⊕ κ → ℝ≥0∞ := Sum.elim (fun i ↦ O.normLength (T i).β) fun k ↦ (Y k).β
   have hβ : ∀ s : ι ⊕ κ, β s ≠ ⊤ :=
     Sum.forall.2 ⟨fun i ↦ normLength_ne_top (T i).β_ne_top, fun k ↦ (Y k).β_ne_top⟩
-  obtain ⟨h₀, h_roots⟩ := exists_rootsOfUnity_ellVal_eval_le (p := p) s₀ hm hr_pos
-    (β := fun s ↦ β s + 1) (fun s ↦ ENNReal.add_ne_top.2 ⟨hβ s, ENNReal.one_ne_top⟩) (half_pos hε)
+  let B := powerEvaluationValuationBudget m fun s ↦ β s + 1
+  have h_radius : 0 < r / m := by positivity
+  have h_loss : 0 < evaluationCoordinateLoss s₀ (ε / 2) := by
+    unfold evaluationCoordinateLoss
+    positivity
+  obtain ⟨h₀, h_harmonic⟩ := exists_lt_mul_sum_radiusExponents (p := p) h_radius (B + 1) h_loss
+  have h_roots := exists_rootsOfUnity_ellVal_eval_le_of_harmonic (p := p) s₀ (m := m) (r := r)
+    (β := fun s ↦ β s + 1) (fun s ↦ ENNReal.add_ne_top.2 ⟨hβ s, ENNReal.one_ne_top⟩)
+    (ε := ε / 2) h_harmonic
   obtain ⟨N, ⟨X⟩, hN⟩ : ∃ N : ℕ, Nonempty (TwistPolynomials T Y s₀ r N) ∧ h₀ ≤ N :=
     ((h_eventually r hr_pos hr_one).and (eventually_ge_atTop h₀)).exists
   let P : ι ⊕ κ → MvPolynomial X.auxPrimes (intQpBar p) := Sum.elim X.datumPoly X.systemPoly

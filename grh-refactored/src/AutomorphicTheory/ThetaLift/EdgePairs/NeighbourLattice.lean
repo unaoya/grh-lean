@@ -1,6 +1,5 @@
 module
 
-public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation -- shake: keep
 public import AutomorphicTheory.ThetaLift.EdgePairs.PairScaling
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
@@ -8,41 +7,22 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import AutomorphicTheory.Weil.DualPair.TwoEdges
 public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
 public import AutomorphicTheory.ThetaLift.Weil.Periods.ConstantTerm
-public import New.NumberTheory.Twists.TwistConductorPlaces
-public import New.NumberTheory.Levels.LevelM.ChosenIdeles
-public import New.YoungDiagram.Grids.TargetParameter
-public import New.AutomorphicForm.Levels.TwistLevels
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
-public import New.YoungDiagram.Indices.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
-public import New.YoungDiagram.Indices.LiftRanks
-public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.Levels.SourceForms
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueTranslations
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
-public import New.Setting.Sizes.ResidueCharacterOrder
-public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Sizes.ArithmeticScaleBounds
-public import New.Setting.Sizes.ScaleAndTowerBounds
-public import New.NumberTheory.Twists.TameCharacters
-public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights.Weights
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
@@ -51,7 +31,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import New.YoungDiagram.Grids.Parameters
 
 /-!
 # The neighbour lattice of a pair of edges
@@ -81,7 +60,7 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace AutomorphicForm.Seesaw.IsSplitSquarefree
 end AutomorphicForm.Seesaw.IsSplitSquarefree

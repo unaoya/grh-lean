@@ -3,7 +3,6 @@ module
 public import KeyTheorems.GoodTwists.LiftRepresentations.CrystallineLetters
 public import KeyTheorems.GoodTwists.LiftRepresentations.MainSummandWeights
 public import KeyTheorems.GoodTwists.LiftRepresentations.LevelAndWeights
-public import New.Setting.Sizes.Magnitudes
 
 /-!
 # The defect of the dual of a summand at a place above p
@@ -49,7 +48,7 @@ See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work. See `Ga
 sources.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -57,7 +56,7 @@ open GoodTwists
 
 section OnePlaceDefect
 
-open New Selmer Period Lift CoeffRing Module Nat NeZero NumberField Data Finset
+open Selmer Period Lift CoeffRing Module Nat NeZero NumberField Finset
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The signed far jumps are within `maxString` of `start + 2 * maxString`.

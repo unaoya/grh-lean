@@ -49,28 +49,16 @@ namespace New
 
 namespace Data
 variable {P : Parameters} (D : Data P) (g : GInf D.E (D.signsY 0))
-  (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
+  (t : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ)
 
 /-- The Poincaré map `𝒫 : 𝒜(X₀) → 𝒜(Y₀)` for an archimedean point `g` of `G₀` and a linear form
 `t`: the form `𝒫 φ` represents the Bessel period of `φ`. The measure on `[R₀]` is `besselMeasure`;
 another Haar measure on `R₀(𝔸)` would multiply `𝒫` by a positive constant, which can be absorbed
 in `t`. -/
-def poincareAt (g : GInf D.E (D.signsY 0)) (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) :
+def poincareAt (g : GInf D.E (D.signsY 0)) (t : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) :
     D.SourceForm →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) :=
   rieszMap ((D.gradingY 0).besselPeriodOn (odd_two_mul_add_one D.ϱ)
     D.SourceForm (D.PrincipalForm (D.spaceY 0)) g t)
-
-/-- The defining property of the Poincaré map `𝒫 = D.poincareAt g t`. Let `g` be an archimedean
-point of the unitary group `G₀` of `Y₀`, let `φ` be a source form and `t` a linear form on the Weyl
-module `ρ = conjWeylRep` of its values. Let `y` be a form on `G₀` of level `D.chosenLevel` whose
-archimedean type is the discrete series of doubled parameter `D.paramW`. Then the Petersson product
-`⟨y, 𝒫 φ⟩` is the Bessel period `∫_{[R₀]} 𝒲_φ (r) conj (y (r g)) dr`. -/
-theorem inner_poincareAt (φ : D.SourceForm) (y : D.PrincipalForm (D.spaceY 0)) :
-    inner ℂ y (D.poincareAt g t φ) =
-      ∫ r : (D.gradingY 0).besselGroup,
-        (D.gradingY 0).sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1)))
-        ∂(D.gradingY 0).besselMeasure :=
-  inner_rieszMap _ φ y
 
 end Data
 

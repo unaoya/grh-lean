@@ -13,7 +13,7 @@ Source: new. Part of the proof of `HeckeColength.FrobeniusCycle.elementary_divis
 this proof.
 -/
 
-open New Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
+open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
 
 @[expose] public section
 

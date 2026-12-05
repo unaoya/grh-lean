@@ -48,7 +48,7 @@ Source: new. An algebraic form of Ribet's method to first order with one element
 combinations, shown for this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -107,7 +107,7 @@ lemma det_polyAction_rowValue {ι : Type} [Fintype ι] {gen : ι → G} {z : G �
   funext x
   have h_comb : Fintype.linearCombination O (fun i x ↦ u x (gen i) - 1)
       (linearCombination O z ω) x = linearCombination O (fun g : G ↦ u x g - 1) ω := by
-    simp [hz, linearCombination, Finsupp.sum]
+    simp [hz.linearCombination_eq, linearCombination, Finsupp.sum]
   rw [polyAction_rowValue_coordRows, h_comb]
   simp [det_apply']
 
@@ -140,8 +140,8 @@ lemma exists_mulVec_eq_add_mul_of_mem_tiedRows {ι : Type} [Fintype ι] {gen : �
   have h_gen (g : G) (x : Y) :
       polyAction J (u x) (.single g 1) = polyAction J (u x) (coords g) + 1 := by
     dsimp only [coords]
-    rw [polyAction_rowValue_coordRows, hz g, polyAction_single, one_smul, map_sub, map_one,
-      sub_add_cancel]
+    rw [polyAction_rowValue_coordRows, hz.linearCombination_eq g, polyAction_single, one_smul,
+      map_sub, map_one, sub_add_cancel]
   obtain ⟨b, hb, m, hm, h_sum⟩ : ∃ b ∈ traceLeftIdeal u 𝒥,
       ∃ m ∈ augmentationIdeal (O := O) (G := G) J, b + m * ρ₀ = V (R j) := by
     obtain ⟨b, hb, _, ⟨m, hm, rfl⟩, h_sum⟩ := mem_sup.1 (tieIdeal_le u 𝒥 h𝒥 (mem_comap.1 (hR j)))
@@ -154,7 +154,7 @@ lemma exists_mulVec_eq_add_mul_of_mem_tiedRows {ι : Type} [Fintype ι] {gen : �
   let b' := b + (m - m') * ρ₀
   obtain ⟨hb', hm', h_eq⟩ :=
     spanCoordinateCombination_spec 𝒥 (fun x ↦ polyAction J (u x)) (polyChar J 1) h_aug _
-      coords (fun g ↦ V_mem _) h_gen ρ₀ hb (RingHom.mem_ker.1 hm)
+      coords (fun g ↦ V_mem _) h_gen ρ₀ hb (mem_augmentationIdeal.1 hm)
   exact ⟨b', hb', m', hm', h_eq⟩
 
 /-- If `S` holds the variables `X j`, the map from `O[X j]` to the constant families factors through
@@ -480,7 +480,7 @@ lemma exists_smul_eq_zero_of_mem_ribetCocyclesIn [DVR O] [Fintype Y] {r : Type} 
   -- The value at `g` is the combination of the values at the generators with coefficients `z g`.
   have h_val (g : G) : c g = ∑ i : Empty ⊕ s₀ ⊕ (∅ : Finset G), z g i • c (gen i) := by
     have h_g : Fintype.linearCombination O (fun i x ↦ u x (gen i) - 1) (z g) =
-        fun x ↦ u x g - 1 := hz g
+        fun x ↦ u x g - 1 := hz.linearCombination_eq g
     have hθ : linearCombination O (fun (g : G) (x : Y) ↦ u x g - 1)
         (Finsupp.single g 1 - ∑ i : Empty ⊕ s₀ ⊕ (∅ : Finset G), Finsupp.single (gen i) (z g i)) =
           0 := by
@@ -653,9 +653,9 @@ lemma exists_isCommonRibetElement_addVal_le (u : Y → G →* Matrix σ σ O)
         MvPolynomial.C (σ := J) C := by
     simpa [η, polyChar_single] using map_dvd (MvPolynomial.C (σ := J)) (hC_dvd e)
   choose w hw using h_dvd
-  let q (e : Fin t) : (MvPolynomial J O)[G] := characterIsolator η (.single a 1) e (w e)
+  let q (e : Fin t) : (MvPolynomial J O)[G] := scaledOtherCharacterRootProduct η (.single a 1) e (w e)
   have hq (e e' : Fin t) : polyChar J (ξ e') (q e) = if e' = e then .C C else 0 :=
-    characterIsolator_spec η (.single a 1) (hw e) e'
+    scaledOtherCharacterRootProduct_spec η (.single a 1) (hw e) e'
   -- Generators: the `δ v`, a finite `s₀` whose `u · g - 1` span all the others, and `s`.
   obtain ⟨s₀, z, hz⟩ : ∃ (s₀ : Finset G) (z : G → W ⊕ s₀ ⊕ s → O),
       AreCoordinates u (ribetGenerators δ s₀ s) z := exists_areCoordinates_ribetGenerators u δ s

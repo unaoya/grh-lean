@@ -1,53 +1,46 @@
 module
 
-public import New.BesselPoincare.AmplitudeBlocks
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.GoodTypes
+public import KeyTheorems.PoincareMap.Series.FittingSpaceGroups
 
-/-!
-# Good types on the two residue groups
+/-! # Good types on the two residue groups -/
 
-The product of the central idempotents for the allowed tuples acts by
-the good projection. The coefficient at the identity measures the share
-discarded by each idempotent.
--/
-
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open FiniteGL Matrix MatrixAlgebra NumberFields
 
 @[expose] public section
 
-open PoincareMap
+namespace PoincareMap.BesselSeriesData
 
-open FiniteGL
+open Finset Fintype
 
-namespace New.Data
-
-open Module Submodule Filling BesselSeriesData Fintype
-
-variable {P : Parameters} (D : Data P)
-
-/-- The tensor product of the two idempotents `D.filling.goodIdempotentAbove (P.q₂ D.towerExp) i` acts through
-the reindexed principal-level representation as the projector `D.e₀` onto the good forms. -/
-lemma levelRepresentation_goodIdempotentAbove_eq :
-    (D.filling.levelRepresentation (D.principalRep (D.spaceY 0))).asAlgebraHom (piTensorElem (D.filling.goodIdempotentAbove (P.q₂ D.towerExp))) =
-      (D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀ := by
+open scoped Classical in
+/-- Under the residue-group reindexing, the tensor product of the two good idempotents
+acts as the sum of the idempotents for the corresponding families of good tuples. -/
+lemma levelRepresentation_goodIdempotentAbove_eq
+    {E : Type} [Field E] [CMType E] {𝔰 : Shape}
+    (S : BesselSeriesData E 𝔰) (M : ℕ) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    (ρ : Representation ℂ (∀ w : Σ i : Fin 2, S.chosenPlaces i,
+      GL 𝔰.BesselIndex (ResField w.2.val)) W) :
+    let tuples := (piFinset fun i : Fin 2 ↦ goodTuples
+        (k := fun w : S.chosenPlaces i ↦ ResField w.val) M (Fintype.card 𝔰.BesselIndex)).map
+      (Equiv.piCurry fun i (w : S.chosenPlaces i) ↦ Polynomial (ResField w.val)).symm.toEmbedding
+    (S.levelRepresentation ρ).asAlgebraHom (piTensorElem (S.goodIdempotentAbove M)) =
+      ρ.asAlgebraHom (∑ c ∈ tuples, tupleIdem 𝔰.BesselIndex c) := by
   classical
-  have : Fintype D.chosenGL := .ofFinite D.chosenGL
-  let e : D.filling.ResidueGL ≃* D.chosenGL := D.filling.residueGLMulEquivChosenGL
-  have h_coeff (s : D.filling.ResidueGL) :
-      (piTensorElem (D.filling.goodIdempotentAbove (P.q₂ D.towerExp))).coeff s = D.e₀.coeff (e s) := by
+  intro tuples
+  let e := S.residueGLMulEquivChosenGL
+  let _ := Fintype.ofFinite (∀ w : Σ i : Fin 2, S.chosenPlaces i, GL 𝔰.BesselIndex (ResField w.2.val))
+  have h_coeff (s : S.ResidueGL) :
+      (piTensorElem (S.goodIdempotentAbove M)).coeff s =
+        (∑ c ∈ tuples, tupleIdem 𝔰.BesselIndex c).coeff (e s) := by
     have h_uncurry : e s = Sigma.uncurry s :=
-      funext fun w ↦ D.filling.residueGLMulEquivChosenGL_apply s w.1 w.2
-    have h_e₀ (x : D.chosenGL) :
-        D.e₀.coeff x = ∑ c ∈ D.goodTupleFamilies, (tupleIdem D.RowIndex c).coeff x := by
-      rw [e₀, MonoidAlgebra.coeff_sum]
-      exact map_sum (Finsupp.applyAddHom x) _ _
-    rw [h_e₀, h_uncurry]
-    simp [-Fin.prod_univ_two, goodIdempotentAbove, goodTupleFamilies, tupleIdem, Finset.prod_univ_sum,
+      funext fun w ↦ S.residueGLMulEquivChosenGL_apply s w.1 w.2
+    rw [MonoidAlgebra.coeff_sum, h_uncurry]
+    simp [-Fin.prod_univ_two, goodIdempotentAbove, tuples, tupleIdem, Finset.prod_univ_sum,
       Finset.sum_apply', piTensorElem, groupAlgElem, Fintype.prod_sigma, Sigma.uncurry]
-    rfl
   simp_rw [asAlgebraHom_eq_sum]
   refine Fintype.sum_equiv e.toEquiv _ _ fun s ↦ ?_
   rw [h_coeff]
   rfl
 
-end New.Data
+end PoincareMap.BesselSeriesData

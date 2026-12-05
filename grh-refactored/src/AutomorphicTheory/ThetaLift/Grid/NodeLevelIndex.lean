@@ -13,11 +13,20 @@ At other nodes it is the order of the group over the target residue ring.
 Source: known.
 -/
 
-open Ideal.Quotient Matrix New.Data NumberFields NumberFields.Modulus UnitaryGroups
+open Ideal.Quotient Matrix NumberFields NumberFields.Modulus UnitaryGroups
 
 @[expose] public section
 
 namespace ThetaLift
+
+/-- The cosets of a node's residue level are finite over a finite ring. This applies to the
+standard node quotient previously enumerated by `New.Data.fintypeQuotientNodeLevel`. -/
+noncomputable instance instFintypeQuotientGridNodeResidueLevel
+    {R A : Type*} [CommRing R] [Fintype R] [CommRing A]
+    {ι : GridNode → Type*} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
+    (reduce : R →+* A) (p : GridNode) :
+    Fintype (GL (ι p) R ⧸ gridNodeResidueLevel (ι := ι) reduce p) :=
+  .ofFinite _
 
 variable {E : Type} [Field E] [CMType E]
     {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]

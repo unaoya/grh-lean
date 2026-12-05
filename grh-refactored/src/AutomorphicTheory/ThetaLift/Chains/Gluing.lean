@@ -7,7 +7,7 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.EmbeddedMatrices
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueData
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueTranslations
 
 /-!
 # Gluing two finite theta data at split places
@@ -17,7 +17,7 @@ pole and its conjugate row. The Schrödinger operator expresses this translation
 sum in terms of residue data.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

@@ -25,6 +25,12 @@ def inducedPlace (σ : P.Φ s) : FinPlace (P.E s) := placeOfEmb (ιₚ.comp (Φ 
 
 end Definition
 
+open scoped Classical in
+/-- The conjugates of the finite places above `p` induced by the fixed p-adic embedding. -/
+def Parameters.conjugateInducedPlaces (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p] :
+    Finset (FinPlace (P.E s)) :=
+  Finset.univ.image fun τ : P.Φ s ↦ star (inducedPlace (p := p) τ)
+
 section Multiplication
 
 variable {P : Parameters} {s p : ℕ} [hq : Fact p.Prime]

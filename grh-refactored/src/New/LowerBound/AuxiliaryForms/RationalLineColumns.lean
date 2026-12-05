@@ -1,3 +1,0 @@
-module
-
-public import Representations.UnitaryGroups.Adelic.Reduction.RationalLineColumns

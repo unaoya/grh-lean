@@ -29,14 +29,25 @@ def scaledInclusion : D.RamifiedSourceForm →ₗ[ℂ] D.SourceForm :=
   (scale⁻¹ : ℂˣ).val • D.RamifiedSourceForm.subtype
 
 variable (g₀ : GInf D.E (D.signsY 0))
-  (t₀ : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
+  (t₀ : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
 
 /-- Apply the Poincaré map at the real point `g₀` with the coefficient `t₀` to a ramified source
 form divided by `scale`. Then project its translate by `s` onto the good forms and multiply by
 the order of the chosen residue group. The former name `projectedPoincare` used the point and
 coefficient supplied by the Bessel system. -/
-def projectedPoincareAt (s : D.chosenGL) : D.RamifiedSourceForm →ₗ[ℂ] D.TargetForm :=
-  (D.goodProjTranslate s ∘ₗ D.poincareAt g₀ t₀) ∘ₗ D.scaledInclusion scale
+def projectedPoincareAt (s : D.chosenGL) : D.RamifiedSourceForm →ₗ[ℂ] D.TargetForm := by
+  classical
+  let action : Representation ℂ D.chosenGL (D.PrincipalForm (D.spaceY 0)) :=
+    levelRep ((D.spaceY 0).formRep (typeKernel D.paramW (D.signsY 0))) 1
+      (MonoidHom.id D.chosenGL) (by simp)
+  let idempotent : MonoidAlgebra ℂ D.chosenGL :=
+    ∑ c ∈ D.goodTupleFamilies, FiniteGL.tupleIdem D.RowIndex c
+  let projection : D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] D.TargetForm :=
+    (action.asAlgebraHom idempotent).rangeRestrict
+  let period := (D.gradingY 0).besselPeriodOn (odd_two_mul_add_one D.ϱ)
+    D.SourceForm (D.PrincipalForm (D.spaceY 0)) g₀ t₀
+  exact (((Nat.card D.chosenGL : ℂ) • (projection ∘ₗ action s)) ∘ₗ rieszMap period) ∘ₗ
+    D.scaledInclusion scale
 
 /-- Evaluate the projected map at a ramified source form using the scaled inclusion. -/
 lemma projectedPoincareAt_apply (s : D.chosenGL) (φ : D.RamifiedSourceForm) :
@@ -48,19 +59,7 @@ lemma range_projectedPoincareAt (s : D.chosenGL) :
     (D.projectedPoincareAt g₀ t₀ scale s).range =
       D.RamifiedSourceForm.map (D.goodProjTranslate s ∘ₗ D.poincareAt g₀ t₀) := by
   simp [projectedPoincareAt, scaledInclusion, LinearMap.range_smul, LinearMap.range_comp]
-
-variable {g₀ t₀}
-
-/-- With seesaw scale `scale` for `poincareAt g₀ t₀`, every tame character has a chain datum
-whose composite lift equals the lower chain of the normalized Poincaré image on ramified source
-forms. -/
-lemma exists_lowerChain_poincare_eq
-    (h_scale : IsSeesawScale t₀ g₀ scale) (ϑ : D.TameChar) :
-    ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ D.seesawChainCoeffBound ∧ ∀ φ : D.RamifiedSourceForm,
-      D.lowerChain ϑ (D.poincareAt g₀ t₀ (D.scaledInclusion scale φ)) =
-        compositeLift ϑ Ψ φ := by
-  obtain ⟨Ψ, hΨ, h_eq⟩ := h_scale ϑ
-  exact ⟨Ψ, hΨ, fun φ ↦ by simp [scaledInclusion, h_eq]⟩
+  rfl
 
 end New.Data
 

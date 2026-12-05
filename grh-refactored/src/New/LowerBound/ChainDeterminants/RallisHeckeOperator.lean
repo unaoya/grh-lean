@@ -20,23 +20,24 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 open PoincareMap
 
-namespace New
+namespace UnitaryGroups.Gf
 
-namespace Data
+/-- The standard level inside the off-level group. Formerly
+`New.Data.pairingLevel`. -/
+noncomputable def pairingLevel
+    {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (S : Set (FinPlace E)) : Subgroup (Gf.trivialOn n S) :=
+  (stdLevel E n).subgroupOf (Gf.trivialOn n S)
 
-open Module Submodule LinearMap Gf MonoidAlgebra Representation
+/-- The stabilizer in the standard off-level group of the right coset
+translated by `g`. Formerly `New.Data.pairingStabilizer`. -/
+noncomputable def pairingStabilizer
+    {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {S : Set (FinPlace E)} (g : Gf.trivialOn n S) : Subgroup (pairingLevel (n := n) S) :=
+  ((pairingLevel (n := n) S).comap (MulAut.conj g⁻¹).toMonoidHom).subgroupOf (pairingLevel (n := n) S)
 
-variable {P : Parameters} (D : Data P) {s s' : D.RowIndex → ℤˣ}
-
-/-- The principal level inside the off-level group used in the translate pairing. -/
-noncomputable def pairingLevel : Subgroup D.offLevelGroup :=
-  (stdLevel D.E D.RowIndex).subgroupOf D.offLevelGroup
-
-/-- The stabilizer inside the level of the right coset translated by `g`. -/
-noncomputable def pairingStabilizer (g : D.offLevelGroup) : Subgroup D.pairingLevel :=
-  (D.pairingLevel.comap (MulAut.conj g⁻¹).toMonoidHom).subgroupOf D.pairingLevel
-
-/-- The standard level inside the subgroup of finite points trivial at `S` is compact. -/
+/-- The standard level inside the subgroup of finite points trivial at `S` is compact. Formerly
+`New.Data.isCompact_stdLevel_subgroupOf_trivialOn`. -/
 lemma isCompact_stdLevel_subgroupOf_trivialOn
     {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n] (S : Set (FinPlace E)) :
     IsCompact ((stdLevel E n).subgroupOf (trivialOn n S) : Set (trivialOn n S)) := by
@@ -48,65 +49,92 @@ lemma isCompact_stdLevel_subgroupOf_trivialOn
     exact isClosed_biInter fun w _ ↦ isClosed_eq (continuous_atPlace w) continuous_const
   exact h_closed.isClosedEmbedding_subtypeVal.isCompact_preimage isCompact_stdLevel
 
-/-- The finite cosets used to define the translate pairing operator. -/
-@[instance_reducible] noncomputable def pairingCosetFintype (g : D.offLevelGroup) :
-    Fintype (D.pairingLevel ⧸ D.pairingStabilizer g) :=
-  let K := D.pairingLevel
-  have h_compact : IsCompact (K : Set D.offLevelGroup) :=
-    isCompact_stdLevel_subgroupOf_trivialOn (Set.range D.chosenPlace)
-  have h_open : IsOpen (K.comap (MulAut.conj g⁻¹).toMonoidHom : Set D.offLevelGroup) :=
+/-- The finite cosets in the average of translates. Formerly
+`New.Data.pairingCosetFintype`. -/
+@[instance_reducible] noncomputable def pairingCosetFintype
+    {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {S : Set (FinPlace E)} (g : Gf.trivialOn n S) :
+    Fintype (pairingLevel (n := n) S ⧸ pairingStabilizer g) :=
+  let offLevel := Gf.trivialOn n S
+  let K := pairingLevel (n := n) S
+  have h_compact : IsCompact (K : Set offLevel) := isCompact_stdLevel_subgroupOf_trivialOn S
+  have h_open : IsOpen (K.comap (MulAut.conj g⁻¹).toMonoidHom : Set offLevel) :=
     (IsTopologicalGroup.continuous_conj g⁻¹).isOpen_preimage _
       (isOpen_stdLevel.preimage continuous_subtype_val)
-  (D.pairingStabilizer g).fintypeOfIndexNeZero (h_compact.relIndex_ne_zero h_open)
+  (pairingStabilizer g).fintypeOfIndexNeZero (h_compact.relIndex_ne_zero h_open)
 
-/-- Average the translates by `k γ` over the right cosets `k H` of the stabilizer
-`H = K ∩ γ K γ⁻¹` in the standard level inside the off-level group. -/
-noncomputable def translatePairingOperator {γ : Gf D.E D.RowIndex}
-    (hγ : γ ∈ D.offLevelGroup) : D.heckeAlgebra :=
-  let g : D.offLevelGroup := ⟨γ, hγ⟩
-  letI := D.pairingCosetFintype g
-  (Fintype.card (D.pairingLevel ⧸ D.pairingStabilizer g) : ℂ)⁻¹ •
-    D.sphericalHeckeOperator (D.mem_sphericalAlgebra_of_mem_universalLevelAlgebra
-      (doubleCosetSum_mem_universalLevelAlgebra D.pairingLevel
-        (isCompact_stdLevel_subgroupOf_trivialOn (Set.range D.chosenPlace))
-        (isOpen_stdLevel.preimage continuous_subtype_val) g))
+end UnitaryGroups.Gf
 
-/-- The translate pairing operator gives the inner product with the translated form. -/
-lemma translatePairingOperator_spec {γ : Gf D.E D.RowIndex}
-    (hγ : γ ∈ D.offLevelGroup) :
-    let p := D.translatePairingOperator hγ
-    ∀ {s : D.RowIndex → ℤˣ} (W : Space D.E D.RowIndex s)
-      (z y : D.PrincipalForm W),
-      inner ℂ z (p.val W y) = inner ℂ z.val (W.formRep (FormKernel.ofHC D.paramW s) γ y) := by
+namespace AutomorphicForm
+
+open Module Submodule LinearMap Gf MonoidAlgebra Representation
+
+/-- The Hecke operator averaging the translates over the finite cosets
+of the stabilizer in the standard off-level group. Formerly
+`New.Data.translatePairingOperator`. -/
+noncomputable def translatePairingOperator
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {S : Set (FinPlace E)} (J : Subgroup (Gf E n)) (l : NumberField.InfinitePlace E → n → ℤ)
+    (h_J : J ≤ stdLevel E n) (h_fixedLevel : stdLevel E n ⊓ Gf.trivialOn n S ≤ J)
+    {γ : Gf E n} (hγ : γ ∈ Gf.trivialOn n S) :
+    (sphericalHeckeActionOnForms (Gf.trivialOn n S) J l).range :=
+  let offLevel := Gf.trivialOn n S
+  let g : offLevel := ⟨γ, hγ⟩
+  let K := Gf.pairingLevel (n := n) S
+  letI := Gf.pairingCosetFintype g
+  (Fintype.card (K ⧸ Gf.pairingStabilizer g) : ℂ)⁻¹ •
+    (sphericalHeckeActionOnForms offLevel J l).rangeRestrict
+      ⟨doubleCosetSum K g,
+        mapDomain_mem_universalLevelAlgebra h_J h_fixedLevel
+          (doubleCosetSum_mem_universalLevelAlgebra K
+            (Gf.isCompact_stdLevel_subgroupOf_trivialOn S)
+            (isOpen_stdLevel.preimage continuous_subtype_val) g)⟩
+
+/-- The matrix coefficient of the average is the matrix coefficient of
+the translate. Formerly `New.Data.translatePairingOperator_spec`. -/
+lemma translatePairingOperator_spec
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {S : Set (FinPlace E)} (J : Subgroup (Gf E n)) (l : NumberField.InfinitePlace E → n → ℤ)
+    (h_J : J ≤ stdLevel E n) (h_fixedLevel : stdLevel E n ⊓ Gf.trivialOn n S ≤ J)
+    {γ : Gf E n} (hγ : γ ∈ Gf.trivialOn n S) :
+    let p := translatePairingOperator J l h_J h_fixedLevel hγ
+    ∀ {s : n → ℤˣ} (W : Space E n s) (z y : W.levelFormSubmodule (typeKernel l s) J 1),
+      inner ℂ z (p.val W y) = inner ℂ z.val (W.formRep (typeKernel l s) γ y) := by
   -- The operator is the mean of the translations by `k γ` over the cosets `k H` in
   -- `K = K₀ ∩ G^M`. The group `H = K ∩ γ K γ⁻¹` is open in the compact group `K`.
-  let g : D.offLevelGroup := ⟨γ, hγ⟩
-  let K := D.pairingLevel
-  let H := D.pairingStabilizer g
-  let h_fin := D.pairingCosetFintype g
+  let offLevel := Gf.trivialOn n S
+  let g : offLevel := ⟨γ, hγ⟩
+  let K := Gf.pairingLevel (n := n) S
+  let H := Gf.pairingStabilizer g
+  let h_fin := Gf.pairingCosetFintype g
   let a := doubleCosetSum K g
-  have hK_compact : IsCompact (K : Set D.offLevelGroup) :=
-    isCompact_stdLevel_subgroupOf_trivialOn (Set.range D.chosenPlace)
-  have hK_open : IsOpen (K : Set D.offLevelGroup) := isOpen_stdLevel.preimage continuous_subtype_val
-  have ha : a ∈ D.sphericalAlgebra := D.mem_sphericalAlgebra_of_mem_universalLevelAlgebra
-    (doubleCosetSum_mem_universalLevelAlgebra K hK_compact hK_open g)
-  let p := D.sphericalHeckeOperator ha
-  have hp {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.PrincipalForm V) :=
-    D.sphericalHeckeOperator_spec ha V y
+  have hK_compact : IsCompact (K : Set offLevel) :=
+    Gf.isCompact_stdLevel_subgroupOf_trivialOn S
+  have hK_open : IsOpen (K : Set offLevel) := isOpen_stdLevel.preimage continuous_subtype_val
+  have ha : a ∈ sphericalAlgebraAtLevel offLevel J :=
+    mapDomain_mem_universalLevelAlgebra h_J h_fixedLevel
+      (doubleCosetSum_mem_universalLevelAlgebra K hK_compact hK_open g)
+  let p :=
+    (sphericalHeckeActionOnForms offLevel J l).rangeRestrict ⟨a, ha⟩
+  have hp {s : n → ℤˣ} (V : Space E n s) (y : V.levelFormSubmodule (typeKernel l s) J 1) :
+      (p.val V y).val =
+        (V.formRep (typeKernel l s)).asAlgebraHom (mapDomain offLevel.subtype a) y :=
+    AutomorphicForm.coe_sphericalHeckeActionOnForms_apply
+      offLevel J l ⟨a, ha⟩ V y
   dsimp only
   refine fun {s} W z y ↦ ?_
-  let π := W.formRep (typeKernel D.paramW s)
-  let J : Subgroup (Gf D.E D.RowIndex) := stdLevel D.E D.RowIndex ⊓ D.offLevelGroup
-  let r (q : K ⧸ H) : Gf D.E D.RowIndex := q.out.val.val * γ
-  have h_mem (q : K ⧸ H) (_ : q ∈ Finset.univ) : r q ∈ DoubleCoset.doubleCoset γ J J :=
-    DoubleCoset.mem_doubleCoset.2 ⟨q.out.val.val, ⟨q.out.prop, q.out.val.prop⟩, 1, J.one_mem, by simp [r]⟩
-  have h_fixed (x : D.PrincipalForm W) : x.val ∈ levelSpace π J :=
+  let π := W.formRep (typeKernel l s)
+  let ambientLevel : Subgroup (Gf E n) := stdLevel E n ⊓ offLevel
+  let r (q : K ⧸ H) : Gf E n := q.out.val.val * γ
+  have h_mem (q : K ⧸ H) (_ : q ∈ Finset.univ) : r q ∈ DoubleCoset.doubleCoset γ ambientLevel ambientLevel :=
+    DoubleCoset.mem_doubleCoset.2 ⟨q.out.val.val, ⟨q.out.prop, q.out.val.prop⟩, 1, ambientLevel.one_mem, by simp [r]⟩
+  have h_fixed (x : W.levelFormSubmodule (typeKernel l s) J 1) : x.val ∈ levelSpace π ambientLevel :=
     mem_levelSpace_iff_forall_apply_eq.2 fun k hk ↦
-      mem_levelSpace_iff_forall_apply_eq.1 x.prop k (inf_trivialOn_le_levelOf hk)
-  have h_act : Representation.asAlgebraHom (π.comp D.offLevelGroup.subtype) a y.val =
+      mem_levelSpace_iff_forall_apply_eq.1 x.prop k (h_fixedLevel hk)
+  have h_act : Representation.asAlgebraHom (π.comp offLevel.subtype) a y.val =
       ∑ q : K ⧸ H, π (r q) y.val := by
-    let ρ := π.comp D.offLevelGroup.subtype
-    let rep (q : K ⧸ H) : D.offLevelGroup := q.out.val * g
+    let ρ := π.comp offLevel.subtype
+    let rep (q : K ⧸ H) : offLevel := q.out.val * g
     have hy : y.val ∈ levelSpace ρ K := mem_levelSpace_iff_forall_apply_eq.2 fun k hk ↦
       mem_levelSpace_iff_forall_apply_eq.1 (h_fixed y) k.val ⟨hk, k.prop⟩
     have h_rep_mem (q : K ⧸ H) (_ : q ∈ Finset.univ) : rep q ∈ DoubleCoset.doubleCoset g K K :=
@@ -115,14 +143,14 @@ lemma translatePairingOperator_spec {γ : Gf D.E D.RowIndex}
         (h : (rep q)⁻¹ * rep q' ∈ K) : q = q' := by
       rw [← q.out_eq', ← q'.out_eq']
       refine QuotientGroup.eq.2 ?_
-      simpa [rep, H, pairingStabilizer, Subgroup.mem_subgroupOf, mul_assoc] using h
-    have h_rep_cover (k : D.offLevelGroup) (hk : k ∈ K) :
+      simpa [rep, H, Gf.pairingStabilizer, Subgroup.mem_subgroupOf, mul_assoc] using h
+    have h_rep_cover (k : offLevel) (hk : k ∈ K) :
         ∃ q ∈ (Finset.univ : Finset (K ⧸ H)), (rep q)⁻¹ * (k * g) ∈ K := by
       let l : K := ⟨k, hk⟩
       let q : K ⧸ H := l
       refine ⟨q, Finset.mem_univ _, ?_⟩
       have h : q.out⁻¹ * l ∈ H := QuotientGroup.eq.1 q.out_eq'
-      simpa [rep, H, pairingStabilizer, Subgroup.mem_subgroupOf, l, mul_assoc] using h
+      simpa [rep, H, Gf.pairingStabilizer, Subgroup.mem_subgroupOf, l, mul_assoc] using h
     let : CompactSpace K := isCompact_iff_compactSpace.1 hK_compact
     have h_hecke := NumberFields.isHeckeFunction_doubleCoset (A := ℂ) (K := K) hK_open g
     calc
@@ -140,101 +168,176 @@ lemma translatePairingOperator_spec {γ : Gf D.E D.RowIndex}
   change inner ℂ z ((h_fin.card : ℂ)⁻¹ • (p.val W y)) = inner ℂ z.val (π γ y)
   rw [inner_smul_right, h_sum, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero), one_mul]
 
-/-- The number of matrices modulo the twist level between the two spaces used in the Rallis
-sum. This is the denominator of its finite vacuum coefficient. -/
-noncomputable def rallisResidueMatrixCount (ϑ : D.TameChar) : ℕ :=
-  Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)
+end AutomorphicForm
 
-/-- Multiply the translated matrix coefficient by the vacuum coefficient divided by
-`rallisResidueMatrixCount` to obtain a term of the Rallis sum. -/
-noncomputable def rallisTermCoefficient (ϑ : D.TameChar) (j : ℕ)
-    (i : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ) : ℂ :=
-  SiegelWeil.vacuumCoeff (Fintype.card (D.Y 1)) (D.descentPair ϑ j).charV (SiegelWeil.cosetRep i : Gf D.E D.RowIndex) /
-    D.rallisResidueMatrixCount ϑ
+namespace ThetaLift.SiegelWeil
 
-/-- The Rallis coset representative is trivial at the prescribed level places. -/
-lemma rallisCosetRep_mem (ϑ : D.TameChar)
-    (i : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ) :
-    (SiegelWeil.cosetRep i : Gf D.E D.RowIndex) ∈ D.offLevelGroup :=
-  mem_trivialOn.2 fun w ⟨x, hx⟩ ↦ by
-    have hw : w ∈ (D.twistModulus ϑ 1).places := (Rows.places_levelModulus ..).ge ⟨.inl x, hx⟩
-    simp [mem_supportedOn.1 (SiegelWeil.cosetRep i).prop, hw]
+open AutomorphicForm NumberField Module LinearMap Gf
 
-/-- The weighted translation operator for a term of the Rallis sum. -/
-noncomputable def rallisTermOperator (ϑ : D.TameChar) (j : ℕ)
-    (i : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ) : D.heckeAlgebra :=
-  D.rallisTermCoefficient ϑ j i • D.translatePairingOperator (D.rallisCosetRep_mem ϑ i)
+/-- The number of residue matrices between the two factors. Formerly
+`New.Data.rallisResidueMatrixCount`. -/
+noncomputable def rallisResidueMatrixCount {E : Type} [Field E] [CMType E]
+    (m n : Type) [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (modulus : Modulus E) : ℕ :=
+  Fintype.card (m × n → modulus.ResidueRing)
 
-/-- The matrix coefficient of the weighted translate is the corresponding term of the Rallis sum. -/
-lemma rallisTermOperator_spec (ϑ : D.TameChar) (j : ℕ)
-    (i : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ)
-    {s : D.RowIndex → ℤˣ} (W : Space D.E D.RowIndex s) (z y : D.PrincipalForm W) :
-    D.rallisTerm ϑ j W z y i = inner ℂ z ((D.rallisTermOperator ϑ j i).val W y) := by
-  let γ : Gf D.E D.RowIndex := SiegelWeil.cosetRep i
-  let p := D.translatePairingOperator (D.rallisCosetRep_mem ϑ i)
-  have hp := D.translatePairingOperator_spec (D.rallisCosetRep_mem ϑ i) W z y
-  let coeff := D.rallisTermCoefficient ϑ j i
-  calc D.rallisTerm ϑ j W z y i
-      = coeff * inner ℂ z.val (W.formRep (typeKernel D.paramW s) γ y) := by
-        rw [rallisTerm, SiegelWeil.cosetTerm, mul_div_right_comm]
-        rfl
+/-- The vacuum coefficient divided by the number of residue matrices.
+Formerly `New.Data.rallisTermCoefficient`. -/
+noncomputable def rallisTermCoefficient
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
+    (i : Gf E n ⧸ localLevel n modulus.places.conjClosureᶜ) : ℂ :=
+  vacuumCoeff (Fintype.card m) χ (cosetRep i : Gf E n) / rallisResidueMatrixCount m n modulus
+
+/-- The chosen Rallis representative is trivial at any set of places
+contained in the support of its modulus. Formerly `New.Data.rallisCosetRep_mem`. -/
+lemma rallisCosetRep_mem
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (modulus : Modulus E) {S : Set (FinPlace E)} (hS : S ⊆ modulus.places)
+    (i : Gf E n ⧸ localLevel n modulus.places.conjClosureᶜ) :
+    (SiegelWeil.cosetRep i : Gf E n) ∈ Gf.trivialOn n S := by
+  exact mem_trivialOn.2 fun w hw ↦ by
+    simp [mem_supportedOn.1 (cosetRep i).prop, hS hw]
+
+/-- The translate weighted by the normalized vacuum coefficient. Formerly
+`New.Data.rallisTermOperator`. -/
+noncomputable def rallisTermOperator
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
+    {S : Set (FinPlace E)} (hS : S ⊆ modulus.places)
+    (J : Subgroup (Gf E n)) (l : InfinitePlace E → n → ℤ)
+    (h_J : J ≤ stdLevel E n) (h_fixedLevel : stdLevel E n ⊓ Gf.trivialOn n S ≤ J)
+    (i : Gf E n ⧸ localLevel n modulus.places.conjClosureᶜ) :
+    (sphericalHeckeActionOnForms (Gf.trivialOn n S) J l).range :=
+  rallisTermCoefficient m modulus χ i •
+    AutomorphicForm.translatePairingOperator J l h_J h_fixedLevel (rallisCosetRep_mem modulus hS i)
+
+/-- The matrix coefficient of each weighted translate is the normalized
+Rallis term. Formerly `New.Data.rallisTermOperator_spec`. -/
+lemma rallisTermOperator_spec
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
+    {S : Set (FinPlace E)} (hS : S ⊆ modulus.places)
+    (J : Subgroup (Gf E n)) (l : InfinitePlace E → n → ℤ)
+    (h_J : J ≤ stdLevel E n) (h_fixedLevel : stdLevel E n ⊓ Gf.trivialOn n S ≤ J)
+    (i : Gf E n ⧸ localLevel n modulus.places.conjClosureᶜ)
+    {s : n → ℤˣ} (W : Space E n s) (z y : W.levelFormSubmodule (typeKernel l s) J 1) :
+    SiegelWeil.cosetTerm (Fintype.card m) χ modulus.places.conjClosureᶜ z.val y.val i /
+      rallisResidueMatrixCount m n modulus =
+      inner ℂ z ((rallisTermOperator m modulus χ hS J l h_J h_fixedLevel i).val W y) := by
+  let γ : Gf E n := cosetRep i
+  let p := AutomorphicForm.translatePairingOperator J l h_J h_fixedLevel (rallisCosetRep_mem modulus hS i)
+  have hp := AutomorphicForm.translatePairingOperator_spec J l h_J h_fixedLevel (rallisCosetRep_mem modulus hS i) W z y
+  let coeff := rallisTermCoefficient m modulus χ i
+  calc
+    _ = coeff * inner ℂ z.val (W.formRep (typeKernel l s) γ y) := by
+      rw [cosetTerm, mul_div_right_comm]
+      rfl
     _ = inner ℂ z (coeff • p.val W y) := by rw [← hp, inner_smul_right]
+    _ = _ := rfl
 
-variable (V : Space D.E D.RowIndex s) (V' : Space D.E D.RowIndex s')
+/-- The Hecke term in the Rallis series, with the original vacuum coefficient. -/
+noncomputable def rallisSeriesHeckeTerm
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
+    {S : Set (FinPlace E)} (hS : S ⊆ modulus.places)
+    (J : Subgroup (Gf E n)) (l : InfinitePlace E → n → ℤ)
+    (h_J : J ≤ stdLevel E n) (h_fixedLevel : stdLevel E n ⊓ Gf.trivialOn n S ≤ J)
+    (i : Gf E n ⧸ localLevel n modulus.places.conjClosureᶜ) :
+    (sphericalHeckeActionOnForms (Gf.trivialOn n S) J l).range :=
+  (rallisResidueMatrixCount m n modulus : ℂ) •
+    rallisTermOperator m modulus χ hS J l h_J h_fixedLevel i
 
-/-- The residue-matrix normalization gives the Rallis series as matrix coefficients of the
-same scaled Hecke terms acting in each space of principal forms. -/
-lemma hasSum_rescaled_rallisTerm [_hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
-    (ϑ : D.TameChar) (j : ℕ) (z y : D.PrincipalForm V) :
-    HasSum (fun i ↦ inner ℂ z (((D.rallisResidueMatrixCount ϑ : ℂ) •
-      D.rallisTermOperator ϑ j i).val V y)) (inner ℂ z (D.rallisOperator ϑ j V y)) := by
-  have h : HasSum (fun i ↦ (D.rallisResidueMatrixCount ϑ : ℂ) * D.rallisTerm ϑ j V z y i)
-      (inner ℂ z (D.rallisOperator ϑ j V y)) :=
-    (D.hasSum_inner_rallisOperator ϑ j V z y).congr_fun fun _ ↦ by
-      unfold rallisResidueMatrixCount
-      exact mul_div_cancel₀ _ NeZero.out
-  simpa only [D.rallisTermOperator_spec, Subalgebra.coe_smul, Pi.smul_apply, LinearMap.smul_apply,
-    ← inner_smul_right] using h
+/-- Rescaling the weighted translates recovers the Rallis series with its
+original vacuum coefficients. Formerly `New.Data.hasSum_rescaled_rallisTerm`. -/
+lemma hasSum_rescaled_rallisTerm
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
+    {S : Set (FinPlace E)} (hS : S ⊆ modulus.places)
+    (J : Subgroup (Gf E n)) (l : InfinitePlace E → n → ℤ)
+    (h_J : J ≤ stdLevel E n) (h_fixedLevel : stdLevel E n ⊓ Gf.trivialOn n S ≤ J)
+    {s : n → ℤˣ} (W : Space E n s) (z y : W.levelFormSubmodule (typeKernel l s) J 1)
+    {value : ℂ}
+    (h_sum : HasSum (cosetTerm (Fintype.card m) χ modulus.places.conjClosureᶜ z.val y.val) value) :
+    HasSum (fun i ↦ inner ℂ z ((rallisSeriesHeckeTerm m modulus χ hS J l h_J h_fixedLevel i).val W y))
+      value := by
+  refine h_sum.congr_fun fun i ↦ ?_
+  simp only [rallisSeriesHeckeTerm, Subalgebra.coe_smul, Pi.smul_apply, LinearMap.smul_apply,
+    inner_smul_right]
+  rw [← rallisTermOperator_spec m modulus χ hS J l h_J h_fixedLevel i W z y]
+  unfold rallisResidueMatrixCount
+  exact mul_div_cancel₀ _ NeZero.out
 
-/-- Let the parameter `D.paramW` have gap `D.gap` for the signs of `V`. The series of Rallis'
-formula (`New.Data.rallisOperator`) preserves the good forms of `V`, as it acts as a spherical Hecke
-operator. This is its restriction to the good forms. -/
-noncomputable def rallisOnGood [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
-    (ϑ : D.TameChar) (j : ℕ) : End ℂ (D.GoodForm V) :=
-  (D.rallisOperator ϑ j V).restrict fun y hy ↦ by
-    let ρ := (Pi.evalAlgHom ℂ _ V).comp ((Pi.evalAlgHom ℂ _ s).comp D.heckeAlgebra.val)
-    obtain ⟨p, hp, -⟩ := ρ.exists_eq_actions_of_hasSum_inner ρ
-      (fun i ↦ (D.rallisResidueMatrixCount ϑ : ℂ) • D.rallisTermOperator ϑ j i)
-      (D.rallisOperator ϑ j V) (D.rallisOperator ϑ j V)
-      (D.hasSum_rescaled_rallisTerm V ϑ j) (D.hasSum_rescaled_rallisTerm V ϑ j)
-    rw [← hp]
-    exact (D.heckeOnGood V p ⟨y, hy⟩).prop
+end ThetaLift.SiegelWeil
 
-lemma coe_rallisOnGood_apply [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
-    (ϑ : D.TameChar) (j : ℕ) (y : D.GoodForm V) :
-    (D.rallisOnGood V ϑ j y : D.PrincipalForm V) = D.rallisOperator ϑ j V y :=
+namespace LinearMap
+
+open Module
+
+/-- If the matrix coefficients of an endomorphism are limits of coefficients
+from one algebra action, it restricts to every invariant subspace.
+Formerly `New.Data.rallisOnGood`. -/
+noncomputable def restrictOfHasSumInner
+    {A U I : Type*} [Semiring A] [Algebra ℂ A]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    (ρ : A →ₐ[ℂ] End ℂ U) (terms : I → A) (R : End ℂ U) (F : Submodule ℂ U)
+    (h_preserve : ∀ a y, y ∈ F → ρ a y ∈ F)
+    (h_sum : ∀ x y, HasSum (fun i ↦ inner ℂ x (ρ (terms i) y)) (inner ℂ x (R y))) : End ℂ F :=
+  R.restrict fun y hy ↦ by
+    obtain ⟨a, ha, -⟩ := ρ.exists_eq_actions_of_hasSum_inner ρ terms R R h_sum h_sum
+    rw [← ha]
+    exact h_preserve a y hy
+
+/-- The simultaneous limits of two actions have equal determinants on their
+invariant subspaces if every element of the algebra has equal determinants
+there. Formerly `New.Data.det_rallisOnGood_eq`. -/
+theorem det_restrictOfHasSumInner_eq
+    {A U V I : Type*} [Semiring A] [Algebra ℂ A]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    (ρ : A →ₐ[ℂ] End ℂ U) (σ : A →ₐ[ℂ] End ℂ V) (terms : I → A)
+    (R : End ℂ U) (R' : End ℂ V) (F : Submodule ℂ U) (F' : Submodule ℂ V)
+    (h_preserve : ∀ a y, y ∈ F → ρ a y ∈ F)
+    (h_preserve' : ∀ a y, y ∈ F' → σ a y ∈ F')
+    (h_sum : ∀ x y, HasSum (fun i ↦ inner ℂ x (ρ (terms i) y)) (inner ℂ x (R y)))
+    (h_sum' : ∀ x y, HasSum (fun i ↦ inner ℂ x (σ (terms i) y)) (inner ℂ x (R' y)))
+    (h_det : ∀ a, ((ρ a).restrict (h_preserve a)).det = ((σ a).restrict (h_preserve' a)).det) :
+    (restrictOfHasSumInner ρ terms R F h_preserve h_sum).det =
+      (restrictOfHasSumInner σ terms R' F' h_preserve' h_sum').det := by
+  obtain ⟨a, ha, ha'⟩ := ρ.exists_eq_actions_of_hasSum_inner σ terms R R' h_sum h_sum'
+  have h_left : restrictOfHasSumInner ρ terms R F h_preserve h_sum =
+      (ρ a).restrict (h_preserve a) := by
+    ext x : 2
+    exact LinearMap.congr_fun ha.symm x
+  have h_right : restrictOfHasSumInner σ terms R' F' h_preserve' h_sum' =
+      (σ a).restrict (h_preserve' a) := by
+    ext x : 2
+    exact LinearMap.congr_fun ha'.symm x
+  rw [h_left, h_right, h_det]
+
+/-- A common series computes the Gram form of a restricted lift and identifies its
+Rallis determinant with that on the reference subspace. Formerly
+`New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero`
+proved these two properties separately for each stage. -/
+theorem restrictOfHasSumInner_gram_and_det
+    {A U V W I : Type*} [Semiring A] [Algebra ℂ A]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Module.Finite ℂ W]
+    (ρ : A →ₐ[ℂ] End ℂ U) (σ : A →ₐ[ℂ] End ℂ V) (terms : I → A)
+    (R : End ℂ U) (R' : End ℂ V) (F : Submodule ℂ U) (F' : Submodule ℂ V)
+    (h_preserve : ∀ a y, y ∈ F → ρ a y ∈ F)
+    (h_preserve' : ∀ a y, y ∈ F' → σ a y ∈ F')
+    (h_sum : ∀ x y, HasSum (fun i ↦ inner ℂ x (ρ (terms i) y)) (inner ℂ x (R y)))
+    (h_sum' : ∀ x y, HasSum (fun i ↦ inner ℂ x (σ (terms i) y)) (inner ℂ x (R' y)))
+    (h_det : ∀ a, ((ρ a).restrict (h_preserve a)).det = ((σ a).restrict (h_preserve' a)).det)
+    (u : V →ₗ[ℂ] W) {c : ℂ} (h_gram : u.adjoint ∘ₗ u = c • R') :
+    let R₀ := restrictOfHasSumInner ρ terms R F h_preserve h_sum
+    let R₁ := restrictOfHasSumInner σ terms R' F' h_preserve' h_sum'
+    (∀ x y : F', inner ℂ (u x) (u y) = c * inner ℂ x (R₁ y)) ∧ R₁.det = R₀.det := by
+  intro R₀ R₁
+  refine ⟨fun x y ↦ ?_, (det_restrictOfHasSumInner_eq ρ σ terms R R' F F' h_preserve h_preserve'
+    h_sum h_sum' h_det).symm⟩
+  rw [← adjoint_inner_right, ← comp_apply, h_gram, smul_apply, inner_smul_right]
   rfl
 
-/-- Let `V`, `V'` be hermitian spaces with signs `s`, `s'`, and let the parameter `D.paramW` have
-gap `D.gap` for both. Let `D.rallisOnGood V ϑ j` be the series of Rallis' formula for the tame
-character `ϑ` and the descent pair `D.descentPair ϑ j`, restricted to the good forms of `V`. It has
-the same determinant as the corresponding operator on the good forms of `V'`. -/
-theorem det_rallisOnGood_eq [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
-    [hs' : ∀ v : D.Φ, (toHCParam s' (D.paramW v)).HasGap D.gap] (ϑ : D.TameChar) (j : ℕ) :
-    (D.rallisOnGood V ϑ j).det = (D.rallisOnGood V' ϑ j).det := by
-  let ρ := (Pi.evalAlgHom ℂ _ V).comp ((Pi.evalAlgHom ℂ _ s).comp D.heckeAlgebra.val)
-  let ρ' := (Pi.evalAlgHom ℂ _ V').comp ((Pi.evalAlgHom ℂ _ s').comp D.heckeAlgebra.val)
-  obtain ⟨p, hp, hp'⟩ := ρ.exists_eq_actions_of_hasSum_inner ρ'
-    (fun i ↦ (D.rallisResidueMatrixCount ϑ : ℂ) • D.rallisTermOperator ϑ j i)
-    (D.rallisOperator ϑ j V) (D.rallisOperator ϑ j V')
-    (D.hasSum_rescaled_rallisTerm V ϑ j) (D.hasSum_rescaled_rallisTerm V' ϑ j)
-  have h_good {t : D.RowIndex → ℤˣ} (W : Space D.E D.RowIndex t)
-      [ht : ∀ v : D.Φ, (toHCParam t (D.paramW v)).HasGap D.gap]
-      (hW : p.val W = D.rallisOperator ϑ j W) : D.rallisOnGood W ϑ j = D.heckeOnGood W p := by
-    ext y : 2
-    rw [coe_rallisOnGood_apply, coe_heckeOnGood_apply, hW]
-  rw [h_good V hp, h_good V' hp', D.det_heckeOnGood_eq V V']
-
-end Data
-
-end New
+end LinearMap

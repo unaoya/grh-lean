@@ -17,175 +17,189 @@ open Exchange
 
 noncomputable section
 
-namespace New.Data
+namespace AutomorphicForm.LevelPlaces
 
-open Matrix Fintype LValueData LevelPlaces Parameters Complex Circle Finset Exchange Rows
+variable {E : Type} [Field E] [CMType E]
 
-variable {P : Parameters} {D : Data P} {pair : CriticalPair (P := P) D} {n : Type} [Fintype n]
-  [DecidableEq n] (H : pair.HasLiftRank n) (ϑ : D.TameChar)
+/-- A class at the chosen level together with a family of units at the twist places. -/
+abbrev PairLiftIndex (places : LevelPlaces E) : Type :=
+  StdClasses (n := Unit) (levelOf places.chosenPlace ⊥) × TwistGL places Unit
 
-namespace CriticalPair
+/-- The finite point of the pair lift attached to a class and a family of twist residues. -/
+abbrev pairLiftPoint (places : LevelPlaces E) (a : places.PairLiftIndex) : Gf E Unit :=
+  a.1.out * places.twistResidueLift a.2
+
+end AutomorphicForm.LevelPlaces
+
+namespace ThetaLift.LValueData
+
+open Matrix Fintype Finset LevelPlaces Rows
+
+variable {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+
+/-- The vacuum with the identity block condition at the level of the lift, scaled by
+`a ^ card (n × Unit)`. -/
+def scaledPointDatum (X : LValueData E n) (a : ℂ) :
+    ((stdSpace E Unit).hom (stdSpace E n)).finitePart :=
+  a ^ card (n × Unit) •
+    vacuumDatum (stdSpace E Unit) (stdSpace E n) (X.descentPair.levelModulus 1)
+      X.descentPair.identityBlockIndicator
+
+/-- The kernel evaluated on the scaled point datum, with the derivatives scaled by `c`. -/
+abbrev scaledPointKernel (X : LValueData E n) (a c : ℂ) :
+    Gf E Unit → Gf E n → WeylIndexFamily (fun _ ↦ n) X.descentPair.columnCount → ℂ :=
+  X.kernelValue c (X.scaledPointDatum a)
+
+/-- Rescaling the vacuum by `a` and the derivatives by `c` gives a sum over the twist residues. -/
+lemma smul_kernelForm_apply_scaled (X : LValueData E n) (a c : ℂ)
+    (g : Gf E Unit) (h : Gf E n) :
+    (a ^ card n * c ^ boxes X.descentPair.columnCount (card n)) • X.kernelForm g h =
+      ∑ u : TwistGL X.toLevelPlaces Unit,
+        X.scaledPointKernel a c (g * X.toLevelPlaces.twistResidueLift u) h := by
+  have h_form : X.kernelForm g h = ∑ u : TwistGL X.toLevelPlaces Unit, X.kernelValue 1
+      (vacuumDatum (stdSpace E Unit) (stdSpace E n) (X.descentPair.levelModulus 1)
+        X.descentPair.identityBlockIndicator) (g * X.toLevelPlaces.twistResidueLift u) h := by
+    simp [vacuumDatum, kernelForm_apply, kernelValue, DescentPair.blockDatum_eq_sum_modDatum,
+      sum_mulVec, rep_apply_apply]
+  simp [h_form, smul_sum, kernelValue, scaledPointDatum, smul_smul, smul_mulVec,
+    schurJet_jetSeries_eq_smul X.isLiftWeight c]
+
+/-- At a free chosen level, the scaled lift is the sum of its scaled point kernels over
+the source classes and the twist residues. -/
+lemma smul_pairLift_apply (X : LValueData E n) (a c : ℂ)
+    (h_aut : ∀ g : Gf E Unit, classAut stdRatPoints X.chosenLevel g = ⊥)
+    (h : Gf E n) :
+    ((a ^ card n * c ^ boxes X.descentPair.columnCount (card n)) • X.pairLift :
+      X.descentPair.FormV) h =
+      ∑ u : X.toLevelPlaces.PairLiftIndex,
+        X.scaledPointKernel a c (X.toLevelPlaces.pairLiftPoint u) h := by
+  have h_lift := X.pairLift_eq_sum_kernelForm h_aut DoubleCoset.out_eq'
+  rw [sum_prod_type, h_lift]
+  simp only [apply_eq_evalForm, map_smul, map_sum, LevelPlaces.pairLiftPoint, smul_sum]
+  refine Finset.sum_congr rfl fun u _ ↦ ?_
+  simpa only [apply_eq_evalForm] using X.smul_kernelForm_apply_scaled a c u.out h
+
+/-- The Gram pairing of two scaled point kernels, summed over the target classes at the
+level of the lift. The kernel is sampled at the chosen representatives of the classes. -/
+def kernelPairing (X : LValueData E n)
+    (K : Gf E Unit → Gf E n → WeylIndexFamily (fun _ ↦ n) X.descentPair.columnCount → ℂ)
+    (u v : X.toLevelPlaces.PairLiftIndex) : ℂ :=
+  classSum stdRatPoints X.descentPair.levelGroup fun k : Gf E n ↦
+    gramForm (K (X.toLevelPlaces.pairLiftPoint v) k) (K (X.toLevelPlaces.pairLiftPoint u) k)
+
+end ThetaLift.LValueData
+
+namespace New.Data.CriticalPair
+
+variable {P : Parameters} {D : Data P} {pair : CriticalPair (P := P) D}
 
 /-- For a critical pair `pair = (ν, z)`, a bound `D.t ≤ exp l` on the number `D.t`, which bounds `z`,
 is also the bound `z ≤ exp l`. -/
 instance {l : ℝ} [D.HasLogUpper D.t l] : D.HasLogUpper pair.z l := D.hasLogUpper_of_le pair.z_mem.2
 
-/-! ### The lift as a sum of kernel values, and its integrality -/
+end New.Data.CriticalPair
 
-/-- The point datum of the pair `pair` at the modulus `Q` of `ϑ`, a Schwartz function on the finite
-adelic points of `Hom(E, E^n)`. It is the vacuum off the chosen places (the places of the two level
-primes of `D`) and the places of `Q`; at these places it is the indicator `identityBlockIndicator`,
-taken modulo `levelModulus 1` (the product of all of them), of the columns that reduce to one fixed
-basis vector at the chosen places and have the entry `1` in that position at the places of `Q`. The
-factor `P.vacuumScale D.towerExp ^ card n` makes the vacuum integral; here `lValueData H ϑ` is the
-lift data of `pair` twisted by `ϑ`. -/
-def pointDatum : ((stdSpace D.E Unit).hom (stdSpace D.E n)).finitePart :=
-  P.vacuumScale D.towerExp ^ Fintype.card (n × Unit) •
-    vacuumDatum (stdSpace D.E Unit) (stdSpace D.E n) ((lValueData H ϑ).descentPair.levelModulus 1)
-      (lValueData H ϑ).descentPair.identityBlockIndicator
+namespace ClassField.CriticalPair
 
-/-- The kernel of the pair `pair` twisted by `ϑ`: for finite points `g` of `U(1)` and `h` of `U(2 z)`,
-the vector of derivatives at zero (jet) of the theta function of `pointDatum H ϑ` at `(g, h)`, in
-the weight `κ` of the lift, with one coordinate for each index in the basis `WeylIndexFamily` of
-that weight. The variables are scaled by `star D.piMBar * P.jetScale D.towerExp`: the period scale
-of the Taylor series at the exponent `D.towerExp` that picks the field `D.E` in its tower, times the
-conjugate of `D.piMBar`, an integer of `P.K` of norm the product of the two level primes. -/
-abbrev pointKernel :
-    Gf D.E Unit → Gf D.E n → WeylIndexFamily (fun _ ↦ n) (lValueData H ϑ).descentPair.columnCount →
-      ℂ :=
-  (lValueData H ϑ).kernelValue (star ↑D.piMBar * P.jetScale D.towerExp) (pointDatum H ϑ)
+open Matrix Fintype ThetaLift.LValueData LevelPlaces Parameters Complex Circle Finset Rows
 
-/-- Let `pair = (ν, z)` be a critical pair with `z ≥ 2`, let `n` have `2 z` elements (hypothesis `H`),
-let `ϑ` be a tame character, and let `g`, `h` be finite adelic points of `U(1)` and `U(n)` over
-`D.E`. For `X = lValueData H ϑ`, the lift data of `ν ϑ`, the form `X.kernelForm g` on `U(n)` is the
-theta kernel at `g` of the block datum `X.descentPair.blockDatum`, with unscaled derivatives. Its
-value at `h`, times the normalising factor, is the sum of the values of the scaled theta kernel
-`pointKernel H ϑ` at `(g * twistResidueLift A, h)`. Here `A` runs over the families of units of the
-residue fields at the modulus of `ϑ`, and `twistResidueLift A` is an integral lift of `A⁻¹`.
+variable {P : Parameters} {s levelModulus pointUpper : ℕ} {weightUpper : ℝ}
+  {n I : Type} [Fintype n] [DecidableEq n] [Fintype I]
+  {allowed : Set (FinPlace (P.E s))} {p : CriticalPair (P.E s) allowed pointUpper weightUpper}
+  (H : p.HasLiftRank n) (chosen : I → FinPlace (P.E s))
+  (h_apart : ∀ ϑ : ClassField.TameChar (P.E s) levelModulus,
+    IsConjApart (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace (P.E s))))
+  (h_unram : ∀ (ϑ : ClassField.TameChar (P.E s) levelModulus) (w : FinPlace (P.E s)),
+    w ∉ Set.range chosen ∪ ↑ϑ.Q → p.tamePart w * ϑ.tamePart w = 1)
+  (πM : ℂ)
+  (h_aut : ∀ g : Gf (P.E s) Unit,
+    classAut stdRatPoints (levelOf (n := Unit) chosen ⊥) g = ⊥)
+  (ϑ : ClassField.TameChar (P.E s) levelModulus)
+  {ϑ' : ClassField.TameChar (P.E s) levelModulus} (hQ : ϑ'.Q = ϑ.Q)
 
-The factor is `a ^ card n * b ^ pair.rowLengthSum`. The number `a = P.vacuumScale D.towerExp` makes the
-vacuum Schwartz function of rank one integral. The number `b` scales the variables of the Taylor
-series: it is the period scale `P.jetScale D.towerExp` times the conjugate of `D.piMBar`, an integer
-of `P.K` of norm `D.M`. -/
-lemma smul_kernelForm_apply (H : pair.HasLiftRank n) (ϑ : D.TameChar) (g : Gf D.E Unit)
-    (h : Gf D.E n) :
-    (P.vacuumScale D.towerExp ^ card n * (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^
-      pair.rowLengthSum) •
-        (lValueData H ϑ).kernelForm g h =
-      ∑ A : TwistGL (D.levelPlaces ϑ) Unit,
-        pointKernel H ϑ (g * (D.levelPlaces ϑ).twistResidueLift A) h := by
-  let X : LValueData D.E n := lValueData H ϑ
-  have boxes_eq : boxes X.descentPair.columnCount (card n) = pair.rowLengthSum := by
-    simp [X, boxes, DescentPair.columnCount, mixedWeight, (lValueData H ϑ).one_lt_card,
-      Pi.single_apply]
-  have form_eq : X.kernelForm g h = ∑ A : TwistGL (D.levelPlaces ϑ) Unit, X.kernelValue 1
-      (vacuumDatum (stdSpace D.E Unit) (stdSpace D.E n) (X.descentPair.levelModulus 1)
-        X.descentPair.identityBlockIndicator) (g * (D.levelPlaces ϑ).twistResidueLift A) h := by
-    simp [X, vacuumDatum, kernelForm_apply, kernelValue, DescentPair.blockDatum_eq_sum_modDatum,
-      sum_mulVec, rep_apply_apply]
-  -- the two scales of `pointKernel` come out of the datum and of the jets as powers
-  simp [X, form_eq, smul_sum, kernelValue, pointDatum, boxes_eq, smul_smul, smul_mulVec,
-    schurJet_jetSeries_eq_smul (isLiftWeight _) (_ * _)]
-
-/-- Let `pair = (ν, z)` be a critical pair with `z ≥ 2`, let `n` have `2 z` elements (hypothesis `H`),
-and let `ϑ` be a tame character. The form `normalizedPairLift H ϑ` is the normalised theta lift of `ν ϑ`
-from `U(1)` to `U(n)`; the character is part of the Weil action, so that the function lifted is the
-constant `1`. Its value at a finite adelic point `h` of `U(n)` is the sum of the values of the theta
-kernel `pointKernel H ϑ` at `(c.1.out * twistResidueLift c.2, h)`. Here `c.1` runs over the double
-cosets of the finite adelic `U(1)` by its rational points and `D.chosenLevel`, `c.1.out` is a
-representative, `c.2` runs over the families of units of the residue fields at the modulus of `ϑ`,
-and `twistResidueLift c.2` is an integral lift of the inverse family. -/
-lemma normalizedPairLift_apply (H : pair.HasLiftRank n) (ϑ : D.TameChar) (h : Gf D.E n) :
-    normalizedPairLift H ϑ h =
-      ∑ c : StdClasses (n := Unit) D.chosenLevel × TwistGL (D.levelPlaces ϑ) Unit,
-        pointKernel H ϑ (c.1.out * (D.levelPlaces ϑ).twistResidueLift c.2) h := by
-  -- the classes of `U(1)` at this level have no automorphisms, so the class sum is a plain sum
-  have classAut_eq (g : Gf D.E Unit) : classAut (stdSpace D.E Unit).Γf D.chosenLevel g = ⊥ :=
-    D.classAut_eq_bot_of_le_chosenLevel le_rfl (by simpa using D.nat_le_of_hasLogBound) g
-  have lift_eq : (lValueData H ϑ).pairLift =
-      ∑ c : StdClasses (n := Unit) D.chosenLevel, (lValueData H ϑ).kernelForm c.out := by
-    change classSum (stdSpace D.E Unit).Γf D.chosenLevel (lValueData H ϑ).kernelForm = _
-    rw [classSum, ← finsum_eq_sum_of_fintype]
-    exact finsum_congr fun c ↦ by simp [classAut_eq]
-  rw [sum_prod_type, normalizedPairLift, lift_eq]
-  simp only [← smul_kernelForm_apply, apply_eq_evalForm, map_smul, map_sum, smul_sum]
-
-/-! ## Dependence on the twist -/
-
-/-- The index set of the sum in `normalizedPairLift_apply`: pairs of a class of `U(1)` at the principal
-level at the chosen places and a family of units of the residue fields at the modulus of `ϑ`. -/
-abbrev NormalizedPairLiftIndex : Type :=
-  StdClasses (n := Unit) D.chosenLevel × TwistGL (D.levelPlaces ϑ) Unit
-
-/-- The finite point of `U(1)` attached to an index: the representative of the class times
-`twistResidueLift` of the family of units, a lift of the inverse family. -/
-abbrev liftPoint (a : NormalizedPairLiftIndex ϑ) : Gf D.E Unit :=
-  a.1.out * (D.levelPlaces ϑ).twistResidueLift a.2
-
-/-- Let `pair = (ν, z)` be a pair with `z ≥ 2`, let `n` have `2 z` elements, and let `ϑ`, `ϑ'` be tame
-characters with the same modulus. The value of the lift of `ν ϑ'` at a finite point `h` of `U(n)` is
-the sum over `a` of `ϑ'(det (1, g))⁻¹` times the value at `(g, h)` of the theta kernel of `pair`
-twisted by `ϑ.pow 0`, the trivial character regarded as tame of modulus `ϑ.Q`. Here `a` is a class
-of `U(1)` at the principal level at the chosen places with a family of units of the residue fields
-at the modulus, `g = liftPoint ϑ a` is the finite point of `U(1)` attached to `a`, and `(1, g)` is
-the adelic point with component `1` at the infinite places and finite part `g`. -/
-lemma normalizedPairLift_apply_eq_sum_smul (H : pair.HasLiftRank n) (ϑ : D.TameChar) {ϑ' : D.TameChar}
-    (hQ : ϑ'.Q = ϑ.Q) (h : Gf D.E n) :
-    normalizedPairLift H ϑ' h = ∑ a : NormalizedPairLiftIndex ϑ,
-      (ϑ'.toAutChar.1 (G.det (s := 1) (1, liftPoint ϑ a)) : ℂ)⁻¹ •
-        pointKernel H (ϑ.pow 0) (liftPoint ϑ a) h := by
-  obtain ⟨χ, Q, ψ, hasWeight, ψ_eq_one, star_notMem, coprime⟩ := ϑ'
+include h_aut hQ in
+/-- For twists with the same modulus at common chosen places, the normalized lift is the sum
+of the point kernels for the zero power of `ϑ` with the character values of `ϑ'⁻¹` as coefficients.
+The points are representatives of the chosen-level classes times the lifts of the twist residues. -/
+lemma normalizedPairLiftAtLevel_apply_eq_sum_smul (h : Gf (P.E s) n) :
+    let X (χ : ClassField.TameChar (P.E s) levelModulus) :=
+      ClassField.CriticalPair.lValueData H χ
+        (LevelPlaces.ofFamilyAndFinset chosen χ.Q (h_apart χ))
+        (fun w hw ↦ h_unram χ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
+    let lift (χ : ClassField.TameChar (P.E s) levelModulus) :=
+      ClassField.CriticalPair.normalizedPairLiftAtLevel H χ (X χ).toLevelPlaces
+        (X χ).unramified πM
+    lift ϑ' h = ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex,
+      (ϑ'.toAutChar.1 (G.det (s := 1) (1, (X ϑ).toLevelPlaces.pairLiftPoint a)) : ℂ)⁻¹ •
+        (X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
+          ((X ϑ).toLevelPlaces.pairLiftPoint a) h := by
+  intro X lift
+  have h_apply (χ : ClassField.TameChar (P.E s) levelModulus) :
+      lift χ h = ∑ u : (X χ).toLevelPlaces.PairLiftIndex,
+        (X χ).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
+          ((X χ).toLevelPlaces.pairLiftPoint u) h := by
+    have h_boxes : boxes (X χ).descentPair.columnCount (card n) = p.rowLengthSum := by
+      simp [X, boxes, DescentPair.columnCount, mixedWeight, (X χ).one_lt_card, Pi.single_apply]
+    dsimp only [lift]
+    rw [ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul]
+    simpa only [h_boxes] using
+      (X χ).smul_pairLift_apply (P.vacuumScale s) (star πM * P.jetScale s) h_aut h
+  have h_char (χ : ClassField.TameChar (P.E s) levelModulus) :
+      (X χ).u1Char = p.character * χ.toAutChar := rfl
+  rw [h_apply]
+  obtain ⟨Q, χ, star_notMem, coprime⟩ := ϑ'
   obtain rfl : Q = ϑ.Q := hQ
-  -- the character is a scalar factor of the Weil action (`pairWeil_apply`); the point datum and
-  -- the points `liftPoint` depend on the modulus only
-  simp [normalizedPairLift_apply, TameChar.pow, kernelValue, pairWeil_apply, rankTwist, smul_smul,
-    smul_mulVec]
-  -- the scalar factors of the two sides agree up to their order
-  ac_rfl
+  -- The datum and the source points depend on the modulus.
+  simp [h_char, LevelPlaces.pairLiftPoint, ClassField.TameChar.pow,
+    ClassField.TameChar.toAutChar, kernelValue, pairWeil_apply, rankTwist, smul_smul, smul_mulVec]
+  refine Finset.sum_congr rfl fun a _ ↦ ?_
+  -- Move the scalar from the twist to the front of the Weil factor.
+  rw [mul_left_comm]
+  exact congrArg₂ (· • ·) rfl rfl
 
-/-- The class sum over `U(2 z)`, at the level of the lift, of the Gram pairing of the values at
-`liftPoint ϑ b` and `liftPoint ϑ a` of the kernel of the trivial character of modulus `ϑ.Q`. A
-single term of the lift need not have this level; the sum is taken at fixed representatives of the
-classes. -/
-def kernelPairing (a b : NormalizedPairLiftIndex ϑ) : ℂ :=
-  classSum stdRatPoints (lValueData H ϑ).descentPair.levelGroup fun k : Gf D.E n ↦
-    gramForm (pointKernel H (ϑ.pow 0) (liftPoint ϑ b) k) (pointKernel H (ϑ.pow 0) (liftPoint ϑ a) k)
-
-/-- Let `pair = (ν, z)` be a critical pair with `z ≥ 2`, let `n` have `2 z` elements (hypothesis `H`),
-and let `ϑ`, `ϑ'` be tame characters with the same modulus. The squared norm of the theta lift
-`normalizedPairLift H ϑ'` of `ν ϑ'` to `U(n)` (the class sum, at the level of the lift, of the Gram
-pairings of its values with themselves) is the sum of the numbers
-`ϑ'(det (g b / g a)) * kernelPairing H ϑ a b`, where `g a` is the adelic point of `U(1)` with
-component `1` at the infinite places and finite part `liftPoint ϑ a`. Here `a`, `b` run over
-`NormalizedPairLiftIndex ϑ`, and `kernelPairing H ϑ a b` is the same class sum for the kernels of `pair`
-twisted by the trivial character of that modulus, taken at `g b` and `g a`. -/
-lemma norm_sq_normalizedPairLift_eq_sum (H : pair.HasLiftRank n) (ϑ : D.TameChar) {ϑ' : D.TameChar}
-    (hQ : ϑ'.Q = ϑ.Q) :
-    (‖normalizedPairLift H ϑ'‖ : ℂ) ^ 2 =
-      ∑ a : NormalizedPairLiftIndex ϑ, ∑ b : NormalizedPairLiftIndex ϑ,
-        ϑ'.toAutChar.1 (G.det (s := 1) ((1, liftPoint ϑ b) / (1, liftPoint ϑ a))) *
-          kernelPairing H ϑ a b := by
-  -- the level depends on the modulus only
-  have levelGroup_eq : (lValueData H ϑ').descentPair.levelGroup =
-      (lValueData H ϑ).descentPair.levelGroup := by
+include h_aut hQ in
+/-- The squared norm of the normalized lift for `ϑ'` is the sum of kernel pairings for the
+zero power of a twist `ϑ` with the same modulus, weighted by the value of `ϑ'` at the
+determinant of the quotient of the source points. -/
+lemma norm_sq_normalizedPairLiftAtLevel_eq_sum :
+    let X (χ : ClassField.TameChar (P.E s) levelModulus) :=
+      ClassField.CriticalPair.lValueData H χ
+        (LevelPlaces.ofFamilyAndFinset chosen χ.Q (h_apart χ))
+        (fun w hw ↦ h_unram χ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
+    let lift := ClassField.CriticalPair.normalizedPairLiftAtLevel H ϑ' (X ϑ').toLevelPlaces
+      (X ϑ').unramified πM
+    (‖lift‖ : ℂ) ^ 2 =
+      ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex, ∑ b : (X ϑ).toLevelPlaces.PairLiftIndex,
+        ϑ'.toAutChar.1 (G.det (s := 1)
+          ((1, (X ϑ).toLevelPlaces.pairLiftPoint b) / (1, (X ϑ).toLevelPlaces.pairLiftPoint a))) *
+          (X ϑ).kernelPairing
+            ((X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)) a b := by
+  intro X lift
+  have h_level : (X ϑ').descentPair.levelGroup = (X ϑ).descentPair.levelGroup := by
     obtain ⟨⟩ := ϑ'
     cases hQ
     rfl
-  let c (a : NormalizedPairLiftIndex ϑ) : Circle := ϑ'.toAutChar.1 (G.det (s := 1) (1, liftPoint ϑ a))
-  calc (‖normalizedPairLift H ϑ'‖ : ℂ) ^ 2
-      = classSum stdRatPoints (lValueData H ϑ).descentPair.levelGroup fun k : Gf D.E n ↦
-          gramForm (normalizedPairLift H ϑ' k) (normalizedPairLift H ϑ' k) := by
-        simp [← coe_algebraMap, ← inner_self_eq_norm_sq_to_K, inner, levelGroup_eq,
+  let c (a : (X ϑ).toLevelPlaces.PairLiftIndex) : Circle :=
+    ϑ'.toAutChar.1 (G.det (s := 1) (1, (X ϑ).toLevelPlaces.pairLiftPoint a))
+  let pairing := (X ϑ).kernelPairing
+    ((X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s))
+  have h_eval (h : Gf (P.E s) n) :
+      lift h = ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex, (c a : ℂ)⁻¹ •
+        (X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
+          ((X ϑ).toLevelPlaces.pairLiftPoint a) h :=
+    normalizedPairLiftAtLevel_apply_eq_sum_smul H chosen h_apart h_unram πM h_aut ϑ hQ h
+  calc (‖lift‖ : ℂ) ^ 2
+      = classSum stdRatPoints (X ϑ).descentPair.levelGroup fun k : Gf (P.E s) n ↦
+          gramForm (lift k) (lift k) := by
+        simp [← coe_algebraMap, ← inner_self_eq_norm_sq_to_K, inner, h_level,
           LevelForm.innerAt_eq_stdClassSum]
-    -- expand both arguments of the sesquilinear form; `conj (c b)⁻¹ = c b`
-    _ = ∑ a : NormalizedPairLiftIndex ϑ, ∑ b : NormalizedPairLiftIndex ϑ,
-          (c a : ℂ)⁻¹ * (c b * kernelPairing H ϑ a b) := by
-        simp [c, normalizedPairLift_apply_eq_sum_smul H ϑ hQ, mul_sum, classSum_sum, ← coe_inv_eq_conj,
-          ← mul_classSum, kernelPairing]
-    _ = _ := by simp_rw [c, map_div, Circle.coe_div, div_eq_inv_mul, mul_assoc]
+    -- Expand the sesquilinear form using that the coefficients lie on the circle.
+    _ = ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex, ∑ b : (X ϑ).toLevelPlaces.PairLiftIndex,
+          (c a : ℂ)⁻¹ * (c b * pairing a b) := by
+        simp [c, h_eval, mul_sum, classSum_sum, ← coe_inv_eq_conj,
+          ← mul_classSum, pairing, LValueData.kernelPairing]
+    _ = _ := by simp_rw [c, map_div, Circle.coe_div, div_eq_inv_mul, mul_assoc, pairing]
 
-end CriticalPair
-
-end New.Data
+end ClassField.CriticalPair
 
 end

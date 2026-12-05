@@ -940,6 +940,17 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
   exact h_transfer_eq h_tame h_matched c h_exchange η g
 
 omit [WeilData E] in
+/-- With no rows to stack, the determinant polynomial on the positive columns is the product
+of the standard determinants at the infinite places. -/
+lemma renameRowsCols_stackedDetProd_emptyRows (k : InfinitePlace E → ℕ) :
+    renameRowsCols id (⇑(Equiv.sumEmpty a Empty) ∘ Sum.inl)
+      (stackedDetProd (Equiv.emptySum Empty a)
+        (0 : (τ : InfinitePlace E) → Fin (k τ) → Matrix Empty a ℂ)) =
+      ∏ τ : InfinitePlace E, variableMinor τ id id ^ k τ := by
+  simp [stackedDet, ← Matrix.det_reindex_self (.emptySum Empty a), Matrix.det_apply,
+    variableMinor, stackedDetProd]
+
+omit [WeilData E] in
 omit [WeilData E] [DecidableEq n] [Fintype b] [DecidableEq b] in
 /-- For `b` empty the polynomial `signedBlockDeterminantPoly` is `1`, being a product of empty determinants. -/
 lemma signedBlockDeterminantPoly_of_isEmpty [IsEmpty b] (f : p ⊕ l ≃ b) (σW : m ⊕ l ≃ n)
@@ -969,24 +980,23 @@ lemma modKernel_one_of_isEmpty [IsEmpty b] {t : b → ℤˣ} {s : n → ℤˣ} (
   simp [modKernel, modDatum, pairTheta, pairWeil, h_triv, h_vac, Modulus.liftFn_one,
     schrodingerOp_boxIndicator, Modulus.isConjDisjoint_places]
 
-/-- For a space `V'` of rank zero and a hermitian space `W` with signs `s`, the integral over the
-quotient of `U(V')` by its rational points (`quotMeasure`) of `α (det x)⁻¹` times the theta kernel
-`modKernel` of `(V', W)` at `(x, g)`, with both characters `υ ^ l` (`upsilonU1` is `υ`) and data the
-constant function `1` modulo `𝔪` and `signedBlockDeterminantPoly f σW η` (here the constant polynomial `1`), is
-`1`. -/
-lemma integral_modKernel_signedBlockDeterminantPoly_of_isEmpty [IsEmpty b] {s : n → ℤˣ} (W : Space E n s)
+/-- For a space `V'` of rank zero, the signed-block polynomial is constant and the theta integral
+over `U(V')` gives the character `α` evaluated at the determinant of `g`.
+This generalises `integral_modKernel_signedBlockDeterminantPoly_of_isEmpty`. -/
+lemma integral_modKernel_signedBlockDeterminantPoly_eq_char_of_isEmpty
+    [IsEmpty b] {s : n → ℤˣ} (W : Space E n s)
     (f : p ⊕ l ≃ b) (V' : Space E b (blockSigns f)) (σW : m ⊕ l ≃ n) {𝔪 : Modulus E}
-    (α : AutChar E) {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)]
+    (α β : AutChar E) {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)]
     (η : (τ : InfinitePlace E) → ι τ → Matrix p m ℂ) (g : G E s) :
-    ∫ x : G E (blockSigns f),
-        (α.val x.det : ℂ)⁻¹ *
-          modKernel V' W (upsilonU1 ^ card l) (upsilonU1 ^ card l) 𝔪 1 (signedBlockDeterminantPoly f σW η) x g
-        ∂V'.quotMeasure = 1 := by
-  have hl : IsEmpty l := Function.isEmpty (f ∘ Sum.inr)
-  have h_integrand (x : G E (blockSigns f)) : (α.val x.det : ℂ)⁻¹ *
-      modKernel V' W (upsilonU1 ^ card l) (upsilonU1 ^ card l) 𝔪 1 (signedBlockDeterminantPoly f σW η) x g = 1 := by
-    simp [signedBlockDeterminantPoly_of_isEmpty, modKernel_one_of_isEmpty, Subsingleton.eq_one x]
-  simpa only [h_integrand] using V'.integral_one_quotMeasure_of_isEmpty
+    ∫ x : G E (blockSigns f), modKernel V' W α β 𝔪 1 (signedBlockDeterminantPoly f σW η) x g
+      ∂V'.quotMeasure = α.val g.det := by
+  calc
+    _ = (α.val g.det : ℂ) * ∫ _ : G E (blockSigns f), (1 : ℂ) ∂V'.quotMeasure := by
+      rw [← integral_const_mul]
+      refine integral_congr_ae (.of_forall fun x ↦ ?_)
+      simpa only [signedBlockDeterminantPoly_of_isEmpty, mul_one] using
+        modKernel_one_of_isEmpty V' W α β 𝔪 x g
+    _ = _ := by rw [V'.integral_one_quotMeasure_of_isEmpty, mul_one]
 
 end Exchange
 

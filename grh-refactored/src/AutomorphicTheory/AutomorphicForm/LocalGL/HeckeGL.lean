@@ -1,6 +1,6 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
+public import AutomorphicTheory.AutomorphicForm.General.LastRowCongruence
 public import Representations.UnitaryGroups.Adelic.Unitary.ResidueData
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
@@ -604,6 +604,23 @@ lemma sub_one_mem_span_iff_atPlace {g : Gf E n} {i j : n} (hg : g ∈ stdLevel E
   refine (and_iff_right h_int_entry).trans (forall₂_congr fun u _ ↦ ?_)
   -- At `u`, the entry of `g - 1` is the entry of `g_u - 1`.
   aesop (add simp Matrix.one_apply)
+
+/-- For an integral subgroup `J`, last-row congruence modulo `a` is tested by the valuation
+of each entry of the last row at the places dividing `a`. -/
+lemma mem_lastRowCongruenceLevel_iff_localValuation
+    {J : Subgroup (Gf E (n ⊕ Unit))} (hJ : J ≤ stdLevel E (n ⊕ Unit))
+    {g : Gf E (n ⊕ Unit)} :
+    g ∈ lastRowCongruenceLevel J a ↔
+      g ∈ J ∧ ∀ w : FinPlace E, a ∈ w.asIdeal → ∀ j : n ⊕ Unit,
+        v (((g.atPlace w).val - 1) (Sum.inr ()) j) ≤ w.intValuation a := by
+  rw [mem_lastRowCongruenceLevel]
+  refine and_congr_right fun hg ↦ ?_
+  have hint := hJ hg
+  have hrow : g.val ∈ congruenceGL (Ô E ∙ algebraMap (𝓞 E) (𝔸f E) a) Sum.inr ↔
+      ∀ j : n ⊕ Unit, (g.val.val - 1) (Sum.inr ()) j ∈ Ô E ∙ algebraMap (𝓞 E) (𝔸f E) a :=
+    ⟨fun h j ↦ h.2 () j, fun h ↦ ⟨hint, fun _ ↦ h⟩⟩
+  rw [hrow, forall_congr' (fun _ ↦ sub_one_mem_span_iff_atPlace hint)]
+  tauto
 
 /-- Suppose that for every place `w` in `S`, neither `w` nor its conjugate `star w` contains `a`.
 Then every element of `UnitaryGroups.stdLevel E n` lying in `UnitaryGroups.Gf.supportedOn n S` lies in

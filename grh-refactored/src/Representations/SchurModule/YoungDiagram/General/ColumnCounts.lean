@@ -37,7 +37,57 @@ lemma eraseHeightOne_empty : eraseHeightOne κ ∅ = κ := by
   ext τ h
   simp [eraseHeightOne]
 
+/-- Erasing the columns of height one at `S` leaves the truncated count unchanged at every
+other place. -/
+lemma heightOneColumns_eraseHeightOne_eq_ite (S : Finset Φ) (τ : Φ) :
+    heightOneColumns (eraseHeightOne κ S) N τ = if τ ∈ S then 0 else heightOneColumns κ N τ := by
+  by_cases hτ : τ ∈ S
+  · simp [heightOneColumns, eraseHeightOne, hτ]
+  · simp [heightOneColumns, eraseHeightOne, hτ]
+
 end
+
+/-- A single column height contributes at least its height times a lower bound on its count. -/
+lemma mul_le_lowBoxCount_of_column {Φ : Type*} (κ : Φ → ℕ → ℕ) (τ : Φ) {N k w : ℕ}
+    (hk : k < N) (hk₁ : k ≠ 1) (hw : w ≤ κ τ k) : k * w ≤ lowBoxCount κ N τ := by
+  calc
+    k * w ≤ k * (if k = 1 then 0 else κ τ k) := by
+      simpa only [ite_eq_right hk₁] using Nat.mul_le_mul_left k hw
+    _ ≤ lowBoxCount κ N τ :=
+      single_le_sum (f := fun h ↦ h * (if h = 1 then 0 else κ τ h)) (by simp)
+        (mem_range.mpr hk)
+
+/-- Summing a uniform column bound with one exceptional height bounds the low column count. -/
+lemma lowColumnCount_le_of_columnBound {Φ : Type*} (κ : Φ → ℕ → ℕ) (τ : Φ)
+    {N k w₁ gap : ℕ}
+    (h : ∀ i < N, i ≠ 1 → κ τ i ≤ (if i = k then w₁ else 0) + gap) :
+    lowColumnCount κ N τ ≤ w₁ + N * gap := by
+  calc
+    lowColumnCount κ N τ ≤ ∑ i ∈ range N, ((if i = k then w₁ else 0) + gap) := by
+      apply sum_le_sum
+      intro i hi
+      by_cases h₁ : i = 1
+      · simp [h₁]
+      · exact (ite_eq_right h₁).trans_le (h i (mem_range.mp hi) h₁)
+    _ = (if k < N then w₁ else 0) + N * gap := by
+      simp [sum_add_distrib]
+    _ ≤ _ := Nat.add_le_add_right (by split <;> simp) _
+
+/-- Weighting the column bound by height bounds the number of boxes in the low columns. -/
+lemma lowBoxCount_le_of_columnBound {Φ : Type*} (κ : Φ → ℕ → ℕ) (τ : Φ) {N k w₁ gap : ℕ}
+    (h : ∀ i < N, i ≠ 1 → κ τ i ≤ (if i = k then w₁ else 0) + gap) :
+    lowBoxCount κ N τ ≤ k * w₁ + (N * (N - 1) / 2) * gap := by
+  calc
+    lowBoxCount κ N τ ≤ ∑ i ∈ range N, i * ((if i = k then w₁ else 0) + gap) := by
+      apply sum_le_sum
+      intro i hi
+      apply Nat.mul_le_mul_left
+      by_cases h₁ : i = 1
+      · simp [h₁]
+      · exact (ite_eq_right h₁).trans_le (h i (mem_range.mp hi) h₁)
+    _ = (if k < N then k * w₁ else 0) + (N * (N - 1) / 2) * gap := by
+      simp [mul_add, sum_add_distrib, mul_ite, ← sum_mul, sum_range_id]
+    _ ≤ _ := Nat.add_le_add_right (by split <;> simp) _
 
 section
 

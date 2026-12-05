@@ -15,7 +15,7 @@ Source: new. Bounds on a common Ribet element and the operators on the spaces of
 this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -67,7 +67,9 @@ lemma integralDetOneSub_spec {p : ℕ} [ThePrime p] {n : Type} [Fintype n] [Deci
   refine ⟨h_value, fun h_zero ↦ h_reg ?_⟩
   rw [Polynomial.IsRoot.def, Matrix.eval_charpoly, map_one, ← h_value, h_zero, map_zero]
 
-/-- The constant in the factor for a supplied group element is its integral determinant. -/
+/-- For each supplied `elt k`, set `value k` to the integral value of
+`det (1 - u (index k) (elt k))`. These values are nonzero, and the product of the factors
+`value k - det (1 - u x (elt k))` vanishes at every `x` in the range of `index`. -/
 lemma integralDetOneSub_product_spec {p : ℕ} [ThePrime p] {K Y G n : Type} [Fintype K]
     [Fintype n] [DecidableEq n] (u : Y → G → Matrix n n (PadicAlgCl p))
     (h_int : ∀ (x : Y) (g : G) (i : ℕ), ‖(u x g).charpoly.coeff i‖ ≤ 1)
@@ -116,9 +118,9 @@ lemma normalizingAvatar_tameGenerator {E : Type} [Field E] [CMType E] [WeilData 
     (normalizingAvatar O hA.tameGenerator : PadicAlgCl p) = 1 := by
   rw [normalizingAvatar_eq_of_isFrob_inv hA hw 0 (inv_mem hA.tameGenerator.prop), pow_zero]
 
-/-- The family of lifted systems has a common Ribet element for the specified trace
-ideal. The coefficient at the base system has the valuation bound after multiplication
-by the square of the common inertia order. -/
+/-- The family of lifted systems has a common Ribet element for the specified trace ideal.
+For its coefficient `d` at the base system, `ellVal (groupOrder ^ 2 * d)` is at most
+`liftValuationBound` with the given Selmer length, ramification, local defect and triangle error. -/
 lemma exists_isCommonRibetElement_ellVal_le {E : Type} [Field E] [CMType E]
     [CMFieldWithRoot5040 E] [WeilData E] {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -188,11 +190,10 @@ lemma exists_isCommonRibetElement_ellVal_le {E : Type} [Field E] [CMType E]
           localDefect (ribetError O.rankDiff levelPlaceCount (padicValNat p oddBound)
             (padicValNat p groupOrder) separation budget) := hd_le
 
-/-- For a family of lifts with bounded twisted Selmer length at the base system, construct
-a diagonal operator on a level chosen by the Taylor–Wiles argument. The operator clears
-the integral form after multiplication by the two group orders. Its eigenvalue at the base
-system is controlled by the local defect, the Selmer length, the ramification, and the
-cost of the selected triangle. -/
+/-- Given a family of lifts with bounded twisted Selmer length, choose a Taylor–Wiles level
+and a diagonal operator with eigenvalues `s x`. At the base system,
+`ellVal (groupOrder ^ 2 * s x)` is bounded by `liftValuationBound`. Under the stated conditions
+on the base-level forms, `groupOrder • groupOrder • B.diagOp s y` belongs to `EllIntegralForm`. -/
 lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {E : Type} [Field E] [CMType E]
     [CMFieldWithRoot5040 E] [WeilData E] {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
@@ -335,6 +336,33 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {E : Type} [Field E] [CMTy
   · refine h_op l hl groupOrder hl_int y hy h_supp fun s' hs' ↦ ?_
     exact h_agree s' fun x hx h_not_weak ↦ hs' x (h_factor ⟨x, hx⟩ h_not_weak)
 
+/-- At a split place prime to `p` and outside the level places, the Hecke polynomial operator
+at `O.liftHeckeRoot w` kills every nonzero form with the Hecke polynomial of a weak lift. -/
+lemma heckePolyOnForms_eq_zero_of_isWeakLift {E : Type} [Field E] [CMType E] [WeilData E]
+    [EmbeddedNumberField E] {p : ℕ} [ThePrime p] [PadicIso p] {r n : Type}
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
+    {O : DescentPair E r n} {w : FinPlace E} (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure)
+    (hw_not_above_p : (p : NumberField.RingOfIntegers E) ∉ w.asIdeal)
+    {x : Isotypic (stdSpace E n) (O.columnCount, O.detExp)} {v : O.FormV}
+    (hx : v.toSmoothForm ∈ x.val) (hv₀ : v.toSmoothForm ≠ 0) (h_weak : IsWeakLift O x)
+    (h_hecke : HasHeckePolyAt (toSmoothForm v :
+      Gf E n → WeylIndex n (O.columnCount, O.detExp).1 → ℂ) w hw (x.heckePolyAt w)) :
+    O.heckePolyOnForms hw hS (O.liftHeckeRoot w) v = 0 := by
+  -- The numbers `O.charW.frobValue r w * q ^ i`, `i < O.rankDiff`, are roots of the Hecke
+  -- polynomial of `v` at `w`. The last of them is `(O.liftHeckeRoot w)⁻¹`, so the reversed
+  -- polynomial, by which `O.heckePolyOnForms` acts, vanishes at `O.liftHeckeRoot w`.
+  have h_root : (x.heckePolyAt w).IsRoot (O.charW.frobValue r w * w.q ^ (O.rankDiff - 1)) :=
+    isRoot_hecke_chain hx hv₀ h_weak hw_not_above_p h_hecke (by simp [O.rank_lt])
+  obtain ⟨h_fix, t, h_poly, ht⟩ := h_hecke
+  have h_root_ne : O.charW.frobValue r w * w.q ^ (O.rankDiff - 1) ≠ 0 := by
+    simp [AutChar.frobValue]
+  have h_eval : heckePolyEval n w t (O.liftHeckeRoot w) = 0 := by
+    rw [h_poly, IsRoot.def, eval_heckePoly w t h_root_ne] at h_root
+    rw [DescentPair.liftHeckeRoot]
+    exact (mul_eq_zero.1 h_root).resolve_left (pow_ne_zero _ h_root_ne)
+  rw [O.heckePolyOnForms_eq_smul hw hS (hasHeckePolynomial_of_heckeSplit h_fix ht), h_eval,
+    zero_smul]
+
 /-- There is a split place `w`, off the places of `O` and their conjugates, at which the Hecke
 polynomial operator, evaluated at the number `O.liftHeckeRoot w` (the inverse of the largest root
 `υ q ^ (O.rankDiff - 1)` of the chain that a theta lift has in its Hecke polynomial, with `q` the
@@ -365,19 +393,6 @@ lemma exists_heckePolyOnForms_eq_zero {E : Type} [Field E] [CMType E] [WeilData 
     Gf E n → WeylIndex n (O.columnCount, O.detExp).1 → ℂ) w hw
       (x.heckePolyAt w) :=
     hasHeckePolyAt_of_mem_eigenformAt (h_eigen x ⟨v.toSmoothForm, hv, hv₀⟩ hv) hw
-  -- The numbers `O.charW.frobValue r w * q ^ i`, `i < O.rankDiff`, are roots of the Hecke
-  -- polynomial of `v` at `w`. The last of them is `(O.liftHeckeRoot w)⁻¹`, so the reversed
-  -- polynomial, by which `O.heckePolyOnForms` acts, vanishes at `O.liftHeckeRoot w`.
-  have h_root : (x.heckePolyAt w).IsRoot (O.charW.frobValue r w * w.q ^ (O.rankDiff - 1)) :=
-    isRoot_hecke_chain (mem_inf.1 hv).1 hv₀ h_weak hℓ h_hecke (by simp [O.rank_lt])
-  obtain ⟨h_fix, t, h_poly, ht⟩ := h_hecke
-  have h_root_ne : O.charW.frobValue r w * w.q ^ (O.rankDiff - 1) ≠ 0 := by
-    simp [AutChar.frobValue]
-  have h_eval : heckePolyEval n w t (O.liftHeckeRoot w) = 0 := by
-    rw [h_poly, IsRoot.def, eval_heckePoly w t h_root_ne] at h_root
-    rw [DescentPair.liftHeckeRoot]
-    exact (mul_eq_zero.1 h_root).resolve_left (pow_ne_zero _ h_root_ne)
-  rw [O.heckePolyOnForms_eq_smul hw hS (hasHeckePolynomial_of_heckeSplit h_fix ht), h_eval,
-    zero_smul]
+  exact heckePolyOnForms_eq_zero_of_isWeakLift hw hS hℓ (mem_inf.1 hv).1 hv₀ h_weak h_hecke
 
 end GoodTwists.Selmer

@@ -1,60 +1,52 @@
 module
 
-public import New.YoungDiagram.Grids.GridCentres
+public import AutomorphicTheory.Weil.YoungDiagram.Parameters.GridCentres
+public import New.YoungDiagram.Weights.WeightColumns
+public import Representations.DiscreteSeries.YoungDiagram.General.GridParameters
 
-/-! # The centres and parameter of the descent pair -/
+/-! # Order and size of the doubled target parameter -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open SchurModule
 
 @[expose] public section
 
-open Exchange
+namespace DiscreteSeries
 
-noncomputable section
+/-- The doubled entries have the reverse order of their basis numbers. -/
+lemma paramWAt_lt_iff {I : Type*} {r : ℕ} (number : I ≃ Fin r)
+    {target : ℕ → ℤ} (h_target : StrictAnti target) {a b : I} :
+    paramWAt number target a < paramWAt number target b ↔ number b < number a := by
+  simpa [paramWAt] using h_target.lt_iff_gt (a := (number a : ℕ)) (b := (number b : ℕ))
 
-namespace New.Data
+/-- The initial block and the tail of the doubled target parameter are bounded
+by ten times the lift weight at stage `2 * m`. -/
+lemma abs_paramWAt_le {I : Type*} {r : ℕ} (number : I ≃ Fin r)
+    (k m weight halfGap bound : ℕ) (h_rank : r + 1 = k + m)
+    (hk : k ≤ halfGap)
+    (h_bound : 10 * liftWeightAt weight halfGap (2 * m) ≤ bound) (i : I) :
+    |paramWAt number (targetParameterAt k weight halfGap) i| ≤ (bound : ℤ) := by
+  have h_top := halfGap_le_liftWeightAt weight halfGap (2 * m)
+  have h_number := (number i).isLt
+  rw [paramWAt, targetParameterAt_eq, abs_le]
+  split_ifs with h_initial
+  · omega
+  · have h_stage : (number i : ℕ) + 2 - k ≤ 2 * m := by omega
+    have h_weight : liftWeightAt weight halfGap ((number i : ℕ) + 2 - k) ≤
+        liftWeightAt weight halfGap (2 * m) := by
+      simp only [liftWeightAt, shiftedWeightAt]
+      gcongr
+    omega
 
-open Finset Nat Fintype Exchange
+/-- A real bound for the lift weight gives the same estimate with the ceiling
+of twenty times the size parameter. -/
+lemma abs_paramWAt_le_of_liftWeight_le {I : Type*} {r : ℕ} (number : I ≃ Fin r)
+    (k m weight halfGap bound : ℕ) (b : ℝ) (h_rank : r + 1 = k + m) (hk : k ≤ halfGap)
+    (h_weight : (liftWeightAt weight halfGap (2 * m) : ℝ) ≤ 2 * b)
+    (h_bound : ⌈20 * b⌉₊ ≤ bound) (i : I) :
+    |paramWAt number (targetParameterAt k weight halfGap) i| ≤ (bound : ℤ) := by
+  apply abs_paramWAt_le number k m weight halfGap bound h_rank hk _ i
+  refine le_trans ?_ h_bound
+  rify
+  linarith [Nat.le_ceil (20 * b)]
 
-variable {P : Parameters} (D : Data P)
-
-/-- At `τ`, the doubled parameter 2ς = `D.paramW τ` is strictly decreasing in the basis number:
-`D.paramW τ a < D.paramW τ b` exactly when `D.basisNumber b < D.basisNumber a`. -/
-lemma paramW_lt_iff (τ : D.Φ) {a b : D.RowIndex} :
-    D.paramW τ a < D.paramW τ b ↔ D.basisNumber b < D.basisNumber a := by
-  simp [paramW, (D.targetParameter_strictAnti τ).lt_iff_gt]
-
-/-- The system of centres (`Weil.CentreSystem`) at τ for the j-th descent pair: its stem is the
-doubled target parameter {2ς_p : p < r}, and its only centre is the down centre `.inr (j - 1)`, at
-−w_j and with a block of length t. -/
-def descentCentres (τ : D.Φ) (j : D.LiftIndex) : CentreSystem (ℕ ⊕ ℕ) :=
-  { D.gridCentres τ false with centres := {.inr (j - 1)} }
-
-/-- The standard descent at `j` takes the same target parameter and lift weights at `τ`. -/
-lemma descentCentres_eq_descentCentresAt (τ : D.Φ) (j : D.LiftIndex) :
-    D.descentCentres τ j =
-      descentCentresAt D.r D.t j (D.targetParameter τ) (fun l ↦ D.liftWeight l τ) :=
-  rfl
-
-/-- The value of the centre `.inr (j - 1)` of `D.descentCentres τ j` is `-D.liftWeight j τ`, minus
-the weight at `τ` of the character of the `j`-th lift. -/
-lemma descentCentres_centre (τ : D.Φ) (j : D.LiftIndex) :
-    (D.descentCentres τ j).centre (.inr (j - 1)) = -D.liftWeight j τ := by
-  rw [D.descentCentres_eq_descentCentresAt]
-  exact descentCentresAt_centre D.r D.t j (D.targetParameter τ) (fun l ↦ D.liftWeight l τ) j.prop.1
-
-/-- When the block of the only centre of `New.Data.descentCentres` is present, every entry has the
-sign +. -/
-lemma sign_descentCentres (τ : D.Φ) (j : D.LiftIndex) (y : ℤ) :
-    (D.descentCentres τ j).sign (insert (.inr (j - 1)) ∅) y = 1 := by
-  rw [D.descentCentres_eq_descentCentresAt]
-  exact sign_descentCentresAt D.r D.t j (D.targetParameter τ) (fun l ↦ D.liftWeight l τ) y
-
-/-- The entries of `D.paramW v`, twice the Harish-Chandra parameter at the place `v` of the discrete
-series on G₁, have absolute value at most `3 a`, where `a = D.a` is a size parameter of D. -/
-lemma abs_paramW_le (v : D.Φ) (i : D.RowIndex) : |D.paramW v i| ≤ ↑(3 * D.a) :=
-  (D.abs_gridParam_le (z := false) v bot_le bot_le i).trans (mod_cast D.nat_le_of_hasLogBound)
-
-end New.Data
-
-end
+end DiscreteSeries

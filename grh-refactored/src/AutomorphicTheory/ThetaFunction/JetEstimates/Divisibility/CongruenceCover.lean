@@ -10,7 +10,7 @@ The two minimum terms in the predicted deduction are the costs of choosing the c
 The product of the moduli recovers the cost of the choices.
 -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

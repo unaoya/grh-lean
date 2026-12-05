@@ -1,67 +1,49 @@
 module
 
-public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
-public import New.ThetaLift.SingleLifts.AdjointThetaLift
+public import AutomorphicTheory.ThetaLift.DescentPair.ThetaLift
+public import AutomorphicTheory.ThetaLift.DescentPair.LiftPairings
 
 /-!
 # Hecke polynomials of a single lift
 
-Apply the eigensystem decomposition to the lift from the principal-level forms and prove
-that its image is killed by the Hecke operator at the lift root.
+The Hecke polynomials transfer along a theta lift. An eigensystem decomposition of
+the source then shows that the Hecke operator at the lift root kills the image.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open AutomorphicForm ClassField NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
-open PoincareMap
+namespace ThetaLift.DescentPair
 
-namespace New.Data
+variable {E r n : Type} [Field E] [CMType E] [WeilData E]
+  [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
 
-open Matrix Finset Fintype SiegelWeil Rows Space DescentPair LevelPlaces Fin Function Sum AutChar
+/-- If a form on the source has the Hecke polynomials of `p` at the split places off the level,
+its theta lift has the lift polynomials of `p`. The former name
+`hasLiftHeckePolynomial_singleLift` referred to the lift at principal level. -/
+lemma hasLiftHeckePolynomial_thetaLift [Nonempty r] (O : DescentPair E r n)
+    {l : NumberField.InfinitePlace E → r → ℤ} (hfit : O.FitsParams l)
+    {p : FinPlace E → ℕ → ℂ} {y : O.FormW l}
+    (h_eigen : ∀ (w : FinPlace E) (hw : star w ≠ w), w ∉ O.places.conjClosure →
+      HasHeckePolynomial (O.W.formRep (FormKernel.ofHC l O.signs)) hw (heckePolyEval r w (p w)) y) :
+    O.HasLiftHeckePolynomial (O.thetaLift hfit y) p :=
+  fun w hw hw_off ↦ O.hasHeckePolynomial_thetaLift hfit hw hw_off (h_eigen w hw hw_off)
 
-attribute [local instance low] Fintype.ofFinite
+/-- If the source is spanned by subspaces whose lifts have the Hecke polynomials of their
+eigensystems, the Hecke polynomial at the lift root kills the whole image. The former name
+`heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero` referred to the lift at principal level. -/
+lemma heckePolyOnForms_liftHeckeRoot_eq_zero_of_iSup_eq_top
+    (O : DescentPair E r n) {V : Type} [AddCommGroup V] [Module ℂ V]
+    {w : FinPlace E} (hw : star w ≠ w) (hw_off : w ∉ O.places.conjClosure)
+    (lift : V →ₗ[ℂ] O.FormV) (eigen : (FinPlace E × ℕ → ℂ) → Submodule ℂ V)
+    (h_top : ⨆ p, eigen p = ⊤)
+    (h_poly : ∀ p (y : V), y ∈ eigen p → O.HasLiftHeckePolynomial (lift y) (fun w i ↦ p (w, i)))
+    (y : V) :
+    O.heckePolyOnForms hw hw_off (O.liftHeckeRoot w) (lift y) = 0 := by
+  let comp := O.heckePolyOnForms hw hw_off (O.liftHeckeRoot w) ∘ₗ lift
+  have h_eigen (p : FinPlace E × ℕ → ℂ) : eigen p ≤ LinearMap.ker comp :=
+    fun x hx ↦ heckePolyOnForms_liftHeckeRoot_eq_zero hw hw_off (h_poly p x hx)
+  exact h_top.ge.trans (iSup_le h_eigen) Submodule.mem_top
 
-variable {P : Parameters} (D : Data P)
-
-/-- Let `ϑ` be a tame character, let `1 ≤ j ≤ m`, and let `y` be a form of level `J_M` on `W_j` in
-`D.eigenPart (D.spaceW j) p`: each `D.heckeOperator (w, i)`, which is `T_{w,i}` at a split place `w`
-not above `M` and `0` elsewhere, acts on `y` by `p (w, i)`. Then at each split `w` with `w`, `w̄`
-off the chosen places and those of the twist, the lift `D.singleLift ϑ j y` is spherical. Its Hecke
-polynomial is the q-Pochhammer polynomial of rank `t` times the rank `r` polynomial of the
-eigenvalues `p (w, ·)`, both at rescaled variables. -/
-theorem hasLiftHeckePolynomial_singleLift (ϑ : D.TameChar) {j : D.LiftIndex}
-    {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm (D.spaceW j)}
-    (hy : y ∈ D.eigenPart (D.spaceW j) p) :
-    (D.descentPair ϑ j).HasLiftHeckePolynomial (D.singleLift ϑ j y) fun (w : FinPlace D.E) (i : ℕ) ↦
-      p (w, i) := by
-  intro w hw hw_off
-  -- The chosen places are among the places of the pair.
-  have h_off : w ∉ (Set.range D.chosenPlace).conjClosure := by simp_all [descentPair, levelPlaces]
-  rw [D.singleLift_apply]
-  exact (D.descentPair ϑ j).hasHeckePolynomial_thetaLift (D.fitsParams_descentPair ϑ j) hw hw_off
-    (D.hasHeckePolynomial_of_mem_eigenPart _ hy ⟨hw, h_off⟩)
-
-/-- Let `ϑ` be a tame character, let `1 ≤ j ≤ m`, and let `w` be a split place such that `w` and
-`w̄` are neither chosen places nor places of the twist. The Hecke polynomial operator
-`H_w(X) = ∑_i (−X)^i q^{i(i−1)/2} T_{w,i}` on the forms on `V_j`, at the value `X = (α q^{t−1})⁻¹`,
-kills the lift `D.singleLift ϑ j y` of every form `y` of level `J_M` on `W_j`. Here `q` is the norm
-of `w` and `α` is the Frobenius value at `w` of the character `(D.descentPair ϑ j).charW`, the
-character of the pair on the side of `W_j`. -/
-theorem heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero (ϑ : D.TameChar) {j : D.LiftIndex}
-    {w : FinPlace D.E} (hw : star w ≠ w) (hw_off : w ∉ (D.descentPair ϑ j).places.conjClosure)
-    (y : D.PrincipalForm (D.spaceW j)) :
-    (D.descentPair ϑ j).heckePolyOnForms hw hw_off ((D.descentPair ϑ j).liftHeckeRoot w)
-      (D.singleLift ϑ j y) = 0 := by
-  -- The forms with an eigensystem span, and the lift of such a form is killed.
-  let heckeCompLift : D.PrincipalForm (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
-    (D.descentPair ϑ j).heckePolyOnForms hw hw_off ((D.descentPair ϑ j).liftHeckeRoot w) ∘ₗ
-      D.singleLift ϑ j
-  have h_eigen (p : FinPlace D.E × ℕ → ℂ) :
-      D.eigenPart (D.spaceW j) p ≤ LinearMap.ker heckeCompLift :=
-    fun x hx ↦ heckePolyOnForms_liftHeckeRoot_eq_zero hw hw_off
-      (D.hasLiftHeckePolynomial_singleLift ϑ hx)
-  exact (D.iSup_eigenPart_eq_top (D.spaceW j)).ge.trans (iSup_le h_eigen) Submodule.mem_top
-
-end New.Data
+end ThetaLift.DescentPair

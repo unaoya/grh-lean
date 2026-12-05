@@ -2,6 +2,9 @@ module
 
 public import NumberTheory.NumberFields.General.NumberTheory.GaussValuation
 
+import Foundations.Analysis.General.Analysis.MultisetSums
+import NumberTheory.NumberFields.General.NumberTheory.IntegralRootsOfUnity
+
 /-!
 # Roots of unity `ζ` with polynomials hardly more divisible at `ζ - 1` than at given points
 
@@ -56,40 +59,44 @@ variable {p : ℕ} [ThePrime p]
 
 variable (p) in
 /-- The number `ρ_h = 1 / φ(p ^ h)`, where `φ` is Euler's totient. For `h ≥ 1` it is the valuation
-`v(ζ - 1)`, normalised by `v p = 1`, for `ζ` of order `p ^ h`. -/
-def rootRadius (h : ℕ) : ℚ≥0 := (Nat.totient (p ^ h) : ℚ≥0)⁻¹
+`v(ζ - 1)`, normalised by `v p = 1`, for `ζ` of order `p ^ h`.
+The former name `rootRadius` referred to this valuation of the distance from the root to `1`. -/
+def invTotientPrimePow (h : ℕ) : ℚ≥0 := (Nat.totient (p ^ h) : ℚ≥0)⁻¹
 
+/-- The totient `φ(p ^ h)` is positive for every `h`, including `h = 0`. -/
 lemma totient_pow_pos (h : ℕ) : 0 < Nat.totient (p ^ h) :=
   Nat.totient_pos.2 (pow_pos (Fact.out : p.Prime).pos h)
 
-lemma coe_rootRadius (h : ℕ) :
-    ((rootRadius p h : ℝ≥0) : ℝ≥0∞) = (Nat.totient (p ^ h) : ℝ≥0∞)⁻¹ := by
-  rw [rootRadius, NNRat.cast_inv, NNRat.cast_natCast,
+/-- Casting the reciprocal to `ℝ≥0∞` gives the reciprocal of the cast totient. -/
+lemma coe_invTotientPrimePow (h : ℕ) :
+    ((invTotientPrimePow p h : ℝ≥0) : ℝ≥0∞) = (Nat.totient (p ^ h) : ℝ≥0∞)⁻¹ := by
+  rw [invTotientPrimePow, NNRat.cast_inv, NNRat.cast_natCast,
     ENNReal.coe_inv (Nat.cast_ne_zero.2 (totient_pow_pos h).ne'), ENNReal.coe_natCast]
 
 /-- For `h ≥ 1` and a primitive `p ^ h`-th root of unity `ζ` in `ℤ̄_p = intQpBar p`, the valuation
 `v(ζ - 1)`, where `v = ellVal` is normalised by `v p = 1`, is the radius `ρ_h = 1 / φ(p ^ h)`. -/
-lemma ellVal_sub_one_eq_rootRadius {h : ℕ} (hh : 1 ≤ h) {ζ : intQpBar p}
-    (hζ : IsPrimitiveRoot ζ (p ^ h)) : ellVal (ζ - 1).val = (rootRadius p h : ℝ≥0) := by
+lemma ellVal_sub_one_eq_invTotientPrimePow {h : ℕ} (hh : 1 ≤ h) {ζ : intQpBar p}
+    (hζ : IsPrimitiveRoot ζ (p ^ h)) : ellVal (ζ - 1).val = (invTotientPrimePow p h : ℝ≥0) := by
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, h = k + 1 := Nat.exists_eq_add_of_le' hh
-  rw [ellVal_sub_one_of_isPrimitiveRoot hζ, coe_rootRadius]
+  rw [ellVal_sub_one_of_isPrimitiveRoot hζ, coe_invTotientPrimePow]
 
+/-- The totients `φ(p ^ (k + 1))` are strictly increasing in `k`. -/
 lemma strictMono_totient_pow_succ : StrictMono fun k : ℕ ↦ Nat.totient (p ^ (k + 1)) := by
   have hℓ : p.Prime := Fact.out
   simp only [Nat.totient_prime_pow_succ hℓ]
   exact (pow_right_strictMono₀ hℓ.one_lt).mul_const (Nat.sub_pos_of_lt hℓ.one_lt)
 
-/-- The radii `rootRadius p h` with `h ≥ 1` are distinct. -/
-lemma rootRadius_injOn : Set.InjOn (rootRadius p) (Set.Ici 1) := by
+/-- The radii `invTotientPrimePow p h` with `h ≥ 1` are distinct. -/
+lemma invTotientPrimePow_injOn : Set.InjOn (invTotientPrimePow p) (Set.Ici 1) := by
   intro h hh h' hh' h_eq
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hh
   obtain ⟨k', rfl⟩ := Nat.exists_eq_add_of_le' hh'
   exact congrArg (· + 1)
-    (strictMono_totient_pow_succ.injective (by simpa [rootRadius] using h_eq))
+    (strictMono_totient_pow_succ.injective (by simpa [invTotientPrimePow] using h_eq))
 
-/-- For `ρ > 0`, all large `h` have `rootRadius p h = 1 / φ(p ^ h) ≤ ρ`. -/
-lemma eventually_rootRadius_le {ρ : ℚ≥0} (hρ : 0 < ρ) :
-    ∀ᶠ h : ℕ in atTop, rootRadius p h ≤ ρ := by
+/-- For `ρ > 0`, all large `h` have `invTotientPrimePow p h = 1 / φ(p ^ h) ≤ ρ`. -/
+lemma eventually_invTotientPrimePow_le {ρ : ℚ≥0} (hρ : 0 < ρ) :
+    ∀ᶠ h : ℕ in atTop, invTotientPrimePow p h ≤ ρ := by
   filter_upwards [eventually_ge_atTop (⌈ρ⁻¹⌉₊ + 1)] with h hh
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' (le_of_add_le_right hh)
   have h_totient : ⌈ρ⁻¹⌉₊ ≤ Nat.totient (p ^ (k + 1)) :=
@@ -97,21 +104,24 @@ lemma eventually_rootRadius_le {ρ : ℚ≥0} (hρ : 0 < ρ) :
   exact inv_le_of_inv_le₀ hρ ((Nat.le_ceil _).trans (Nat.cast_le.2 h_totient))
 
 variable (p) in
-/-- The exponents `h` with `1 ≤ h ≤ h₀` and `ρ_h ≤ ρ`, where `ρ_h = rootRadius p h`. -/
-def radiusExponents (ρ : ℚ≥0) (h₀ : ℕ) : Finset ℕ := {h ∈ Icc 1 h₀ | rootRadius p h ≤ ρ}
+/-- The exponents `h` with `1 ≤ h ≤ h₀` and `ρ_h ≤ ρ`, where `ρ_h = invTotientPrimePow p h`. -/
+def radiusExponents (ρ : ℚ≥0) (h₀ : ℕ) : Finset ℕ :=
+  {h ∈ Icc 1 h₀ | invTotientPrimePow p h ≤ ρ}
 
 omit [ThePrime p] in
+/-- Membership asks for an exponent between `1` and `h₀` whose radius `1 / φ(p ^ h)`
+is at most `ρ`. -/
 lemma mem_radiusExponents {ρ : ℚ≥0} {h h₀ : ℕ} :
-    h ∈ radiusExponents p ρ h₀ ↔ 1 ≤ h ∧ h ≤ h₀ ∧ rootRadius p h ≤ ρ := by
+    h ∈ radiusExponents p ρ h₀ ↔ 1 ≤ h ∧ h ≤ h₀ ∧ invTotientPrimePow p h ≤ ρ := by
   rw [radiusExponents, mem_filter, mem_Icc, and_assoc]
 
 /-- Let `ρ > 0` and `δ > 0`. As the harmonic series diverges, there is an `h₀` such that `δ` times
 the sum of `1 / (h + 1)` over `radiusExponents p ρ h₀` (the `h` with `1 ≤ h ≤ h₀` and
-`rootRadius p h = 1 / φ(p ^ h) ≤ ρ`) exceeds `B`. -/
+`invTotientPrimePow p h = 1 / φ(p ^ h) ≤ ρ`) exceeds `B`. -/
 lemma exists_lt_mul_sum_radiusExponents {ρ : ℚ≥0} {δ : ℝ≥0} (hρ : 0 < ρ) (B : ℝ≥0) (hδ : 0 < δ) :
     ∃ h₀ : ℕ, B < δ * ∑ h ∈ radiusExponents p ρ h₀, ((h : ℝ≥0) + 1)⁻¹ := by
-  obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ h ≥ N, 1 ≤ h ∧ rootRadius p h ≤ ρ :=
-    eventually_atTop.1 ((eventually_ge_atTop 1).and (eventually_rootRadius_le hρ))
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ h ≥ N, 1 ≤ h ∧ invTotientPrimePow p h ≤ ρ :=
+    eventually_atTop.1 ((eventually_ge_atTop 1).and (eventually_invTotientPrimePow_le hρ))
   have h_diverges : ∀ᶠ n : ℕ in atTop,
       (B : ℝ) / δ + ∑ h ∈ range N, 1 / ((h : ℝ) + 1) < ∑ h ∈ range n, 1 / ((h : ℝ) + 1) :=
     Real.tendsto_sum_range_one_div_nat_succ_atTop.eventually_gt_atTop _
@@ -146,10 +156,9 @@ open Classical in
 lemma card_rootsOfValuation_mul (g : (intQpBar p)[X]) (r : ℚ≥0) (c : ℝ≥0∞) :
     (rootsOfValuation g r).card * c =
       (g.roots.map fun α : intQpBar p ↦ if ellVal α.val = (r : ℝ≥0) then c else 0).sum := by
-  rw [rootsOfValuation]
-  induction g.roots using Multiset.induction_on with
-  | empty => simp
-  | cons α s ih => by_cases hα : ellVal α.1 = (r : ℝ≥0) <;> simp [hα, ← ih, add_mul, add_comm]
+  simpa [rootsOfValuation, nsmul_eq_mul] using
+    Multiset.card_filter_nsmul_eq_sum_map_ite g.roots
+      (fun α : intQpBar p ↦ ellVal α.val = (r : ℝ≥0)) c
 
 /-- Let `v = ellVal` be the valuation on `ℚ̄_p` with `v p = 1`, let `g = ∑ y_i Y ^ i` be a
 polynomial over the valuation ring `ℤ̄_p = intQpBar p`, and let `v_r(g) = gaussVal r g` be its Gauss
@@ -177,13 +186,13 @@ lemma ellVal_eval_add_card_mul (g : (intQpBar p)[X]) {r : ℚ≥0} {y : intQpBar
 
 open Classical in
 /-- Let `α` be in the valuation ring `ℤ̄_p = intQpBar p` of `ℚ̄_p` and `v = ellVal` the valuation
-with `v p = 1`. At most one radius `ρ_h = rootRadius p h = 1 / φ(p ^ h)` with `h` in
+with `v p = 1`. At most one radius `ρ_h = invTotientPrimePow p h = 1 / φ(p ^ h)` with `h` in
 `radiusExponents p ρ h₀` equals `v(α)`, so the sum of these radii is at most `min (v(α)) ρ`. -/
-lemma sum_rootRadius_filter_le_min {ρ : ℚ≥0} {h₀ : ℕ} (α : intQpBar p) :
-    ∑ h ∈ radiusExponents p ρ h₀ with ellVal α.1 = (rootRadius p h : ℝ≥0),
-      ((rootRadius p h : ℝ≥0) : ℝ≥0∞) ≤ min (ellVal α.1) (ρ : ℝ≥0) := by
+lemma sum_invTotientPrimePow_filter_le_min {ρ : ℚ≥0} {h₀ : ℕ} (α : intQpBar p) :
+    ∑ h ∈ radiusExponents p ρ h₀ with ellVal α.1 = (invTotientPrimePow p h : ℝ≥0),
+      ((invTotientPrimePow p h : ℝ≥0) : ℝ≥0∞) ≤ min (ellVal α.1) (ρ : ℝ≥0) := by
   obtain h_empty | ⟨k, hk⟩ :=
-    {h ∈ radiusExponents p ρ h₀ | ellVal α.1 = (rootRadius p h : ℝ≥0)}.eq_empty_or_nonempty
+    {h ∈ radiusExponents p ρ h₀ | ellVal α.1 = (invTotientPrimePow p h : ℝ≥0)}.eq_empty_or_nonempty
   · simp [h_empty]
   · obtain ⟨hk_mem, hk_val⟩ := mem_filter.1 hk
     obtain ⟨hk_one, -, hk_radius⟩ := mem_radiusExponents.1 hk_mem
@@ -191,25 +200,25 @@ lemma sum_rootRadius_filter_le_min {ρ : ℚ≥0} {h₀ : ℕ} (α : intQpBar p)
     · exact le_min le_rfl (mod_cast hk_radius)
     · intro h hh h_ne
       obtain ⟨hh_mem, hh_val⟩ := mem_filter.1 hh
-      have h_radii : rootRadius p h = rootRadius p k := mod_cast hh_val.symm.trans hk_val
-      exact absurd (rootRadius_injOn (mem_radiusExponents.1 hh_mem).1 hk_one h_radii) h_ne
+      have h_radii : invTotientPrimePow p h = invTotientPrimePow p k := mod_cast hh_val.symm.trans hk_val
+      exact absurd (invTotientPrimePow_injOn (mem_radiusExponents.1 hh_mem).1 hk_one h_radii) h_ne
 
 /-- Let `v = ellVal` be the valuation on `ℚ̄_p` with `v p = 1`, and let `g = ∑ y_i Y ^ i` be a
-polynomial over `ℤ̄_p = intQpBar p`. Let `ρ_h = rootRadius p h = 1 / φ(p ^ h)`, and let
+polynomial over `ℤ̄_p = intQpBar p`. Let `ρ_h = invTotientPrimePow p h = 1 / φ(p ^ h)`, and let
 `R_h = rootsOfValuation g ρ_h` be the multiset of roots of `g` in `ℤ̄_p` of valuation `ρ_h`, counted
 with multiplicity. The sum of `#R_h ρ_h` over `radiusExponents p ρ h₀` is at most the Gauss
 valuation `gaussVal ρ g = min_i (v(y_i) + ρ i)`. -/
 lemma sum_card_rootsOfValuation_mul_le {ρ : ℚ≥0} {h₀ : ℕ} (g : (intQpBar p)[X]) :
-    ∑ h ∈ radiusExponents p ρ h₀, (rootsOfValuation g (rootRadius p h)).card *
-      ((rootRadius p h : ℝ≥0) : ℝ≥0∞) ≤ gaussVal ρ g := by
+    ∑ h ∈ radiusExponents p ρ h₀, (rootsOfValuation g (invTotientPrimePow p h)).card *
+      ((invTotientPrimePow p h : ℝ≥0) : ℝ≥0∞) ≤ gaussVal ρ g := by
   classical
   -- A root lies in at most one `R_h`, and its summand `min (v(α)) ρ` in `v_ρ(g)` is then `ρ_h`.
   calc _ = (g.roots.map fun α ↦
-          ∑ h ∈ radiusExponents p ρ h₀ with ellVal α.1 = (rootRadius p h : ℝ≥0),
-            ((rootRadius p h : ℝ≥0) : ℝ≥0∞)).sum := by
+          ∑ h ∈ radiusExponents p ρ h₀ with ellVal α.1 = (invTotientPrimePow p h : ℝ≥0),
+            ((invTotientPrimePow p h : ℝ≥0) : ℝ≥0∞)).sum := by
         simp only [sum_filter, Multiset.sum_map_sum, card_rootsOfValuation_mul]
     _ ≤ (g.roots.map fun α ↦ min (ellVal α.1) (ρ : ℝ≥0)).sum :=
-        Multiset.sum_map_le_sum_map _ _ fun α _ ↦ sum_rootRadius_filter_le_min α
+        Multiset.sum_map_le_sum_map _ _ fun α _ ↦ sum_invTotientPrimePow_filter_le_min α
     _ ≤ gaussVal ρ g := le_add_self.trans_eq (gaussVal_eq_add_sum_roots g).symm
 
 /-- Some admissible radius has weighted root count at most `δ / (h + 1)`. -/
@@ -217,11 +226,11 @@ lemma exists_le_weighted_rootCount {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0}
     (h_harmonic : B < δ * ∑ h ∈ radiusExponents p ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
     {g : (intQpBar p)[X]} (hg : gaussVal ρ g ≤ B) :
     ∃ h ∈ radiusExponents p ρ h₀,
-      (rootsOfValuation g (rootRadius p h)).card * (rootRadius p h : ℝ≥0) ≤ δ / (h + 1) := by
+      (rootsOfValuation g (invTotientPrimePow p h)).card * (invTotientPrimePow p h : ℝ≥0) ≤ δ / (h + 1) := by
   classical
   by_contra! h_many
   have h_count : ∑ h ∈ radiusExponents p ρ h₀,
-      (rootsOfValuation g (rootRadius p h)).card * (rootRadius p h : ℝ≥0) ≤ B :=
+      (rootsOfValuation g (invTotientPrimePow p h)).card * (invTotientPrimePow p h : ℝ≥0) ≤ B :=
     mod_cast (sum_card_rootsOfValuation_mul_le g).trans hg
   refine h_harmonic.not_ge (le_trans ?_ h_count)
   simpa [mul_sum, div_eq_mul_inv] using sum_le_sum fun h hh ↦ (h_many h hh).le
@@ -257,21 +266,6 @@ lemma sum_min_ellVal_sub_le {α : intQpBar p} (hα : IsUnit (1 + α)) (h : ℕ) 
     _ ≤ gaussVal 1 f := by simp [gaussVal_eq_add_sum_roots (ρ := 1)]
     _ ≤ h + 1 := by simpa [h_val] using gaussVal_le_coeff (ρ := 1) f 1
 
-/-- A primitive root in the algebraic closure is integral. -/
-lemma primitiveRoot_mem_intQpBar {h : ℕ} {ζ : PadicAlgCl p} (hζ : IsPrimitiveRoot ζ (p ^ h)) :
-    ζ ∈ intQpBar p :=
-  (hζ.isOfFinOrder (pow_ne_zero h (Fact.out : p.Prime).ne_zero)).norm_eq_one.le
-
-/-- A primitive root in the algebraic closure, read in the valuation ring. -/
-def integralPrimitiveRoot {h : ℕ} (ζ : PadicAlgCl p) (hζ : IsPrimitiveRoot ζ (p ^ h)) :
-    intQpBar p :=
-  ⟨ζ, primitiveRoot_mem_intQpBar hζ⟩
-
-/-- Reading the root in the valuation ring preserves its order. -/
-lemma integralPrimitiveRoot_spec {h : ℕ} {ζ : PadicAlgCl p} (hζ : IsPrimitiveRoot ζ (p ^ h)) :
-    IsPrimitiveRoot (integralPrimitiveRoot ζ hζ) (p ^ h) :=
-  IsPrimitiveRoot.coe_submonoidClass_iff.1 hζ
-
 /-- The valuation ring `ℤ̄_p = intQpBar p` of `ℚ̄_p` contains a primitive `p ^ h`-th root of
 unity. -/
 lemma exists_isPrimitiveRoot_pow (h : ℕ) : ∃ ζ : intQpBar p, IsPrimitiveRoot ζ (p ^ h) := by
@@ -280,18 +274,18 @@ lemma exists_isPrimitiveRoot_pow (h : ℕ) : ∃ ζ : intQpBar p, IsPrimitiveRoo
   exact ⟨integralPrimitiveRoot ζ hζ, integralPrimitiveRoot_spec hζ⟩
 
 /-- Some primitive `p ^ h`-th root has total truncated valuation at most
-`R.card * rootRadius p h * (h + 1)`. -/
+`R.card * invTotientPrimePow p h * (h + 1)`. -/
 lemma exists_primitiveRoot_le_sumTruncatedValuation (h : ℕ)
     {ζ₀ : intQpBar p} (hζ₀ : IsPrimitiveRoot ζ₀ (p ^ h))
     {R : Multiset (intQpBar p)} (hR : ∀ α ∈ R, IsUnit (1 + α)) :
     ∃ ζ : intQpBar p, IsPrimitiveRoot ζ (p ^ h) ∧
       (R.map fun α : intQpBar p ↦ min (ellVal (ζ - 1 - α).val) 1).sum ≤
-        R.card * ((rootRadius p h : ℝ≥0) : ℝ≥0∞) * (h + 1) := by
+        R.card * ((invTotientPrimePow p h : ℝ≥0) : ℝ≥0∞) * (h + 1) := by
   have : NeZero (p ^ h) := ⟨pow_ne_zero h (Fact.out : p.Prime).ne_zero⟩
   set μ : Finset (intQpBar p) := primitiveRoots (p ^ h) (intQpBar p)
-  set c : ℝ≥0∞ := ((rootRadius p h : ℝ≥0) : ℝ≥0∞) with hc
+  set c : ℝ≥0∞ := ((invTotientPrimePow p h : ℝ≥0) : ℝ≥0∞) with hc
   have h_card : #μ * c = 1 := by
-    simp [μ, hζ₀.card_primitiveRoots, hc, coe_rootRadius, ENNReal.mul_inv_cancel,
+    simp [μ, hζ₀.card_primitiveRoots, hc, coe_invTotientPrimePow, ENNReal.mul_inv_cancel,
       (totient_pow_pos h).ne']
   have h_total : ∑ ζ ∈ μ, (R.map fun α ↦ min (ellVal (ζ - 1 - α).val) 1).sum ≤
       ∑ _ζ ∈ μ, R.card * c * (h + 1) :=
@@ -316,21 +310,21 @@ lemma isUnit_one_add_of_ellVal_pos {α : intQpBar p} (hα : 0 < ellVal α.val) :
 `v_r(g) = gaussVal r g = min_i (v(y_i) + r i)` for the Gauss valuation of a polynomial
 `g = ∑ y_i Y ^ i` over the ring `ℤ̄_p = intQpBar p` of integral elements. Let `δ < 1`, and let `δ`
 times the sum of `1 / (h + 1)` over the exponents `1 ≤ h ≤ h₀` with `ρ_h ≤ ρ` exceed `B`, where
-`ρ_h = rootRadius p h = 1 / φ(p ^ h)`. If `v_ρ(g) ≤ B`, then for one of these exponents `h` and some
-`ζ` of order `p ^ h` we have `v(g(ζ - 1)) ≤ v_{ρ_h}(g) + δ`. -/
+`ρ_h = invTotientPrimePow p h = 1 / φ(p ^ h)`. If `v_ρ(g) ≤ B`, then there is such an exponent `h`
+and a root `ζ` of order `p ^ h` with `v(g(ζ - 1)) ≤ v_{ρ_h}(g) + δ`. -/
 theorem exists_primitiveRoot_eval_le {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0} (hδ : δ < 1)
     (h_harmonic : B < δ * ∑ h ∈ radiusExponents p ρ h₀, ((h : ℝ≥0) + 1)⁻¹)
     {g : (intQpBar p)[X]} (hg : gaussVal ρ g ≤ B) {ζ₀ : intQpBar p}
     (hζ₀ : IsPrimitiveRoot ζ₀ (p ^ h₀)) :
     ∃ h ∈ radiusExponents p ρ h₀, ∃ ζ : intQpBar p, IsPrimitiveRoot ζ (p ^ h) ∧
-      ellVal (g.eval (ζ - 1)).val ≤ gaussVal (rootRadius p h) g + δ := by
+      ellVal (g.eval (ζ - 1)).val ≤ gaussVal (invTotientPrimePow p h) g + δ := by
   obtain ⟨h, hh, h_few⟩ := exists_le_weighted_rootCount h_harmonic hg
   obtain ⟨h_one, hh₀, -⟩ := mem_radiusExponents.1 hh
   have h_prim : IsPrimitiveRoot (ζ₀ ^ p ^ (h₀ - h)) (p ^ h) :=
     hζ₀.pow (pow_pos (Fact.out : p.Prime).pos _) (by rw [← pow_add, Nat.sub_add_cancel hh₀])
-  set R : Multiset (intQpBar p) := rootsOfValuation g (rootRadius p h)
+  set R : Multiset (intQpBar p) := rootsOfValuation g (invTotientPrimePow p h)
   have h_unit : ∀ α ∈ R, IsUnit (1 + α) := fun α hα ↦ isUnit_one_add_of_ellVal_pos <| by
-    simp [ellVal_of_mem_rootsOfValuation hα, coe_rootRadius]
+    simp [ellVal_of_mem_rootsOfValuation hα, coe_invTotientPrimePow]
   obtain ⟨ζ, hζ, h_average⟩ := exists_primitiveRoot_le_sumTruncatedValuation h h_prim h_unit
   have h_min : (R.map fun α ↦ min (ellVal (ζ - 1 - α).val) 1).sum ≤ δ :=
     h_average.trans (mod_cast (le_div_iff₀ (by positivity)).1 h_few)
@@ -344,12 +338,12 @@ theorem exists_primitiveRoot_eval_le {ρ : ℚ≥0} {h₀ : ℕ} {B δ : ℝ≥0
     exact (min_eq_left h_lt.le).symm
   refine ⟨h, hh, ζ, hζ, ?_⟩
   calc ellVal (g.eval (ζ - 1)).val
-      ≤ ellVal (g.eval (ζ - 1)).val + R.card * ((rootRadius p h : ℝ≥0) : ℝ≥0∞) := le_self_add
-    _ = gaussVal (rootRadius p h) g + (R.map fun α ↦ ellVal (ζ - 1 - α).val).sum :=
-        ellVal_eval_add_card_mul g (ellVal_sub_one_eq_rootRadius h_one hζ)
-    _ = gaussVal (rootRadius p h) g + (R.map fun α ↦ min (ellVal (ζ - 1 - α).val) 1).sum := by
+      ≤ ellVal (g.eval (ζ - 1)).val + R.card * ((invTotientPrimePow p h : ℝ≥0) : ℝ≥0∞) := le_self_add
+    _ = gaussVal (invTotientPrimePow p h) g + (R.map fun α ↦ ellVal (ζ - 1 - α).val).sum :=
+        ellVal_eval_add_card_mul g (ellVal_sub_one_eq_invTotientPrimePow h_one hζ)
+    _ = gaussVal (invTotientPrimePow p h) g + (R.map fun α ↦ min (ellVal (ζ - 1 - α).val) 1).sum := by
         rw [Multiset.map_congr rfl h_not_one]
-    _ ≤ gaussVal (rootRadius p h) g + δ := add_le_add_right h_min _
+    _ ≤ gaussVal (invTotientPrimePow p h) g + δ := add_le_add_right h_min _
 
 /-! ### Several variables -/
 
@@ -417,17 +411,17 @@ lemma exists_updateCoordinate_le [DecidableEq σ] [Fintype ι] {ρ : ℚ≥0} {h
     simpa [gaussVal_prod] using (sum_le_sum fun i _ ↦ h_old i).trans hP
   obtain ⟨h, hh, ζ, hζ, h_prod_eval⟩ := exists_primitiveRoot_eval_le hδ h_harmonic h_prod hζ₀
   obtain ⟨h_one, hh₀, h_radius⟩ := mem_radiusExponents.1 hh
-  have hζ_val : ellVal (ζ - 1).val = (rootRadius p h : ℝ≥0) :=
-    ellVal_sub_one_eq_rootRadius h_one hζ
+  have hζ_val : ellVal (ζ - 1).val = (invTotientPrimePow p h : ℝ≥0) :=
+    ellVal_sub_one_eq_invTotientPrimePow h_one hζ
   have h_compare (i : ι) :
-      gaussVal (rootRadius p h) (g i) ≤ ellVal (MvPolynomial.eval (x i) (P i)).val :=
+      gaussVal (invTotientPrimePow p h) (g i) ≤ ellVal (MvPolynomial.eval (x i) (P i)).val :=
     (gaussVal_mono h_radius (g i)).trans (h_old i)
-  have h_compare_sum : ∑ i : ι, gaussVal (rootRadius p h) (g i) ≤
+  have h_compare_sum : ∑ i : ι, gaussVal (invTotientPrimePow p h) (g i) ≤
       ∑ i : ι, ellVal (MvPolynomial.eval (x i) (P i)).val := sum_le_sum fun i _ ↦ h_compare i
   have h_sum :
-      ∑ i : ι, ellVal ((g i).eval (ζ - 1)).val ≤ ∑ i : ι, gaussVal (rootRadius p h) (g i) + δ := by
+      ∑ i : ι, ellVal ((g i).eval (ζ - 1)).val ≤ ∑ i : ι, gaussVal (invTotientPrimePow p h) (g i) + δ := by
     rwa [gaussVal_prod, eval_prod, ellVal_prod] at h_prod_eval
-  have h_each (i : ι) : ellVal ((g i).eval (ζ - 1)).val ≤ gaussVal (rootRadius p h) (g i) + δ :=
+  have h_each (i : ι) : ellVal ((g i).eval (ζ - 1)).val ≤ gaussVal (invTotientPrimePow p h) (g i) + δ :=
     le_add_of_sum_le_sum_add (fun k ↦ gaussVal_le_eval (g k) hζ_val.ge)
       (ne_top_of_le_ne_top ENNReal.coe_ne_top (h_compare_sum.trans hP)) h_sum i
   simp only [h_eval] at h_sum h_each

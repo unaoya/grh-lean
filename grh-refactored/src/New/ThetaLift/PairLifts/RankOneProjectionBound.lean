@@ -30,7 +30,7 @@ noncomputable section
 
 namespace New
 
-open Matrix Submodule Real Seesaw LValueData
+open Matrix Submodule Real Seesaw ThetaLift.LValueData
 
 variable {E n : Type} [Field E] [CMType E]
   [Fintype n] [DecidableEq n] (Y : LValueData E n)

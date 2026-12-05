@@ -27,7 +27,7 @@ variable {P : Parameters} (D : Data P)
 
 /-- The source forms on `X₀`, fixed by the initial level `D.levelX 0`. -/
 abbrev SourceForm :=
-  levelSpace (algFormRep D.columnCount (D.lastEntry 0)) (D.levelX 0) 1
+  levelSpace (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0)) (D.levelX 0) 1
 
 end New.Data
 

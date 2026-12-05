@@ -111,6 +111,14 @@ lemma _root_.CyclotomicTower.IsFromU1.mul (hχ : IsFromU1 S I χ) (hχ' : IsFrom
     fun a ha h_one ↦ by simp [η_unit a ha h_one, η'_unit a ha h_one],
     fun x g hx ↦ by simp [η_artin x g hx, η'_artin x g hx]⟩
 
+open CyclotomicTower.IsFromU1 in
+/-- A finite product of characters coming from `U(1)` with fixed level and triviality sets
+also comes from `U(1)` with the same conditions. -/
+lemma _root_.CyclotomicTower.IsFromU1.finset_prod {σ : Type*} (s : Finset σ)
+    (f : σ → Gal(Ω/E) →* C) (h_f : ∀ j ∈ s, IsFromU1 S I (f j)) :
+    IsFromU1 S I (∏ j ∈ s, f j) :=
+  Finset.prod_induction f _ (fun _ _ ↦ IsFromU1.mul) IsFromU1.one h_f
+
 end Characters
 
 /-- Let `I'` be a finite set of places of a CM field that is auxiliary for `S`: its places have
@@ -160,23 +168,15 @@ lemma divStarClass_surjective (Q : Finset (FinPlace E)) :
 
 variable {Q}
 
-/-- A chosen element of the Galois group that lifts `Art y`, for a chosen finite idele `y` with
-`y / ȳ` in the class `c`. -/
-def galoisLift (c : U1ClassGroup Q) : Gal(Ω/E) :=
-  (artinMap Gal(Ω/E) (Function.surjInv (divStarClass_surjective Q) c)).out
-
 open CyclotomicTower.IsFromU1 in
-/-- Let `E` be a CM field, `Gal(Ω/E)` its absolute Galois group, and `Q` a finite set of places of
-`E`. Let the character `χ` of `Gal(Ω/E)` satisfy `χ(Art y) = η(y / ȳ)` for an idele class character
-`η` of modulus `Q` that is trivial at the places of `S` and their conjugates (`IsFromU1 S Q χ`). If
-the image of `g` in the abelianised Galois group is the Artin symbol of the idele `y`, then `χ` has
-the same value at `g` and at `galoisLift (divStarClass Q y)`, the chosen Galois element for the
-class of `y / ȳ` in `Cl_Q`. -/
-lemma _root_.CyclotomicTower.IsFromU1.apply_galoisLift {C : Type*} [CommMonoid C] {S : Set (FinPlace E)}
-    {χ : Gal(Ω/E) →* C} (hχ : IsFromU1 S Q χ) {y : (𝔸f E)ˣ} {g : Gal(Ω/E)}
-    (hy : artinMap Gal(Ω/E) y = g) : χ (galoisLift (divStarClass Q y)) = χ g := by
-  -- On norm-one ideles the idele character of `χ` factors through a homomorphism `η'` on `Cl_Q`;
-  -- both sides are the value of `η'` at the class of `y / ȳ`.
+/-- If two finite ideles give the same norm-one class in `Cl_Q`, a character from `U(1)` of modulus
+`Q` takes the same value on their Artin symbols. -/
+lemma _root_.CyclotomicTower.IsFromU1.apply_eq_of_divStarClass_eq {C : Type*} [CommMonoid C]
+    {S : Set (FinPlace E)} {χ : Gal(Ω/E) →* C} (hχ : IsFromU1 S Q χ)
+    {y z : (𝔸f E)ˣ} {g h : Gal(Ω/E)}
+    (hy : artinMap Gal(Ω/E) y = g) (hz : artinMap Gal(Ω/E) z = h)
+    (h_class : divStarClass Q y = divStarClass Q z) : χ g = χ h := by
+  -- The restriction of the idele character to norm-one ideles descends to `Cl_Q`.
   obtain ⟨η, η_principal, η_unit, η_artin⟩ : ∃ η : (𝔸f E)ˣ →* C,
       (∀ x : Eˣ, η (principalIdele x) = 1) ∧ (∀ a ∈ idelesUnitOff (Set.conjClosure S),
         (∀ w ∈ (Q : Set _) \ S.conjClosure, Valued.v ((ideleAt w a).val - 1) < 1) → η a = 1) ∧
@@ -189,18 +189,32 @@ lemma _root_.CyclotomicTower.IsFromU1.apply_galoisLift {C : Type*} [CommMonoid C
     · exact η_unit _ (idelesUnitOff_mono bot_le h_unit) fun w ⟨hw, _⟩ ↦ h_one w hw
   have hη' (x : (𝔸f E)ˣ) : η' (divStarClass Q x) = η (x / star x) :=
     congrArg η (Units.ext rfl : Unitary.toUnits (divStar x) = x / star x)
-  -- By definition, `galoisLift` lifts the Artin symbol of a chosen preimage `z` of the class.
+  calc χ g = η (y / star y) := η_artin y g hy
+    _ = η' (divStarClass Q y) := (hη' y).symm
+    _ = η' (divStarClass Q z) := congrArg η' h_class
+    _ = χ h := (hη' z).trans (η_artin z h hz).symm
+
+/-- A chosen element of the Galois group that lifts `Art y`, for a chosen finite idele `y` with
+`y / ȳ` in the class `c`. -/
+def galoisLift (c : U1ClassGroup Q) : Gal(Ω/E) :=
+  (artinMap Gal(Ω/E) (Function.surjInv (divStarClass_surjective Q) c)).out
+
+/-- Reading a character from `U(1)` at the chosen Galois representative gives its value at any
+Artin representative of the same norm-one class. -/
+lemma _root_.CyclotomicTower.IsFromU1.apply_galoisLift {C : Type*} [CommMonoid C] {S : Set (FinPlace E)}
+    {χ : Gal(Ω/E) →* C} (hχ : IsFromU1 S Q χ) {y : (𝔸f E)ˣ} {g : Gal(Ω/E)}
+    (hy : artinMap Gal(Ω/E) y = g) : χ (galoisLift (divStarClass Q y)) = χ g := by
   let z : (𝔸f E)ˣ := Function.surjInv (divStarClass_surjective Q) (divStarClass Q y)
   have h_lift : artinMap Gal(Ω/E) z = galoisLift (divStarClass Q y) := (Quotient.out_eq _).symm
-  calc χ (galoisLift (divStarClass Q y)) = η (z / star z) := η_artin z _ h_lift
-    _ = η' (divStarClass Q y) := by rw [← hη', Function.surjInv_eq (divStarClass_surjective Q)]
-    _ = χ g := by rw [hη', η_artin y g hy]
+  exact hχ.apply_eq_of_divStarClass_eq h_lift hy (Function.surjInv_eq (divStarClass_surjective Q) _)
 
 variable {O R R' : Type*} [CommSemiring O] [AddCommMonoid R] [Module O R] [AddCommMonoid R']
   [Module O R']
 
-/-- The value of a function `f` on the Galois group, read on `Cl_Q` through `galoisLift` and
-extended linearly, at an element of the group ring of `Cl_Q`. -/
+/-- On a group-ring element `∑ a_c [c]`, the value is `∑ a_c • f (galoisLift c)`, using
+the chosen Galois representative of each norm-one class. For a character from `U(1)` of modulus
+`Q`, the value on each basis element is independent of the Artin representative by
+`IsFromU1.apply_eq_of_divStarClass_eq`. -/
 def groupRingEval (f : Gal(Ω/E) → R) (a : MonoidAlgebra O (U1ClassGroup Q)) : R :=
   Finsupp.linearCombination O (fun c ↦ f (galoisLift c)) a.coeff
 
@@ -229,8 +243,10 @@ signs. -/
 def eulerFactor : K :=
   (exps.map fun e ↦ ∏ ε : ℤˣ, (1 - a ^ (ε : ℤ) * (q : K) ^ (-e))).prod
 
+/-- An empty exponent list gives the empty product. -/
 lemma eulerFactor_nil : eulerFactor [] a q = 1 := rfl
 
+/-- Prepending an exponent multiplies the Euler factor by its two sign factors. -/
 lemma eulerFactor_cons (e : ℤ) : eulerFactor (e :: exps) a q =
     (1 - a * (q : K) ^ (-e)) * (1 - a⁻¹ * (q : K) ^ (-e)) * eulerFactor exps a q := by
   simp [eulerFactor]
@@ -280,10 +296,10 @@ namespace StickelbergerSystem
 
 variable {p} {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} (Y : StickelbergerSystem p S₀ g₀)
 
-/-- For a Stickelberger system `Y`, the number `β = v(1(Θ_∅)) + ∑_e 2 v(ϑ(g₀) - 1)`. Here `v` is
-the `p`-adic valuation `ellVal`, `ϑ = Y.twistChar`, `g₀` is the Galois element at which the system
-has `ϑ(g₀) ≠ 1`, `e` runs over the list `Y.exponents`, and `1(Θ_∅)` is the value of the trivial
-character at the group-ring element `Θ_∅ = Y.element ∅`. -/
+/-- The Stickelberger bound is `β = v(1(Θ_∅)) + r * (2 * v(ϑ(g₀) - 1))`, where `r` is the length
+of `Y.exponents` and `v = ellVal`. The first term is the valuation of the trivial character on
+`Y.element ∅`. The second counts the two sign factors for each exponent using
+`ϑ = Y.twistChar`. -/
 def β : ℝ≥0∞ :=
   ellVal (groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl p) (Y.element ∅)) +
     Y.exponents.length * (2 * ellVal (Y.twistChar g₀ - 1 : PadicAlgCl p))

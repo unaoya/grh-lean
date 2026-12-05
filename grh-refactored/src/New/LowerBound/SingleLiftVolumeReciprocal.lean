@@ -28,7 +28,7 @@ Notions from other files:
 * `glue j ϑ L` is the gluing map `glue_ϑ` from tuples of forms on `V°` (`FormTuple j`) to forms on
   `V_j`. The period map `periodLift j L c₁` is `c₁` times the adjoint of gluing after the lift at
   the trivial twist, for a lattice family `L` and a third-exchange coefficient `c₁`.
-  Here `V°` is the standard definite space with basis `D.SecondFactorIndex`.
+  Here `V°` is the standard definite space with basis `Exchange.SecondFactorIndex`.
 * `heckeValueProd j ϑ` is a product of three real numbers `Exchange.lValueProd` (norms of places
   times squared moduli of partial Hecke `L`-values at integers), for the three characters of
   `exchangePair j` twisted by `ϑ` or its inverse.
@@ -53,6 +53,101 @@ open Exchange
 
 open ProductFormula
 
+namespace ThetaLift
+
+open Module LinearMap Finset
+
+/-- The Gram determinant cancels the twisted Hecke comparison in the normalized
+reciprocal of a lift with signed critical pairs. The resulting factor uses the
+reference pairing and the main-pair test values at the trivial twist. -/
+lemma normalizedLiftVolumeReciprocal_mul_normDet_sq
+    {E X V : Type} [Field E] [CMType E]
+    [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    {levelModulus pointUpper m k : ℕ} {weightUpper : ℝ} {M : Set (FinPlace E)}
+    (pairs : Option ℤˣ → ClassField.CriticalPair E M pointUpper weightUpper)
+    (h_points : ∀ i, (pairs i).z = i.elim (mainPairPoint m k) (signPoint m))
+    (ϑ : ClassField.Twist E levelModulus) (h_finite : M.Finite)
+    (h_disjoint : Disjoint M (ϑ.Q : Set (FinPlace E)))
+    (G : ↥(heckeMainIndices m k) → ClassField.Twist E levelModulus → ℂ)
+    (hG : ∀ a, G a ϑ * ((pairs none).lowerPoint a).ratio ϑ.toTameChar = G a 1)
+    (lift : X →ₗ[ℂ] V) (h_inj : Function.Injective lift)
+    (T : End ℂ V) (A : End ℂ X) :
+    let base : ℂ := ∏ i : Option ℤˣ, (lValueProd M (pairs i).character⁻¹ (pairs i).z : ℝ)
+    let twisted : ℂ := ∏ i : Option ℤˣ, (lValueProd (M ∪ ϑ.Q)
+        ((pairs i).character * ϑ.toAutChar ^ (i.getD 1 : ℤ))⁻¹ (pairs i).z : ℝ)
+    base ≠ 0 →
+    (∀ x y, inner ℂ (lift x) (T (lift y)) = twisted / base * inner ℂ x (A y)) →
+    normalizedLiftVolumeReciprocal lift T ϑ.toAutChar M ϑ.Q
+      (LiftHeckeFactors.ofSignedCriticalPairs pairs (fun i ↦ G i ϑ) (lowerExchangeRatioIndices m)) *
+        (lift.normDet : ℂ) ^ 2 =
+      A.det * (∏ i ∈ (heckeMainIndices m k).attach, G i 1) ^ (2 * finrank ℂ X) := by
+  intro base twisted h_base h_inner
+  let R := ClassField.normalizedHeckeValueReciprocal (heckeMainIndices m k).attach
+    (lowerExchangeRatioIndices m) (fun a ↦ (pairs none).lowerPoint a)
+    (fun b ↦ (pairs b.1).lowerPoint b.2) (fun b ↦ b.1.getD 1)
+    ϑ (ClassField.twistModulusNormExponent pairs) (fun a _ ↦ G a)
+  have h_cancel : R * twisted = (∏ a ∈ (heckeMainIndices m k).attach, G a 1) ^ 2 * base :=
+    ClassField.CriticalPair.normalizedHeckeValueReciprocal_mul_exchangeProd
+      m k pairs h_points ϑ h_finite h_disjoint G hG
+  have h_ratio : R * (twisted / base) = (∏ a ∈ (heckeMainIndices m k).attach, G a 1) ^ 2 := by
+    rw [← mul_div_assoc, h_cancel, mul_div_cancel_right₀ _ h_base]
+  rw [pow_mul]
+  simpa only [R, normalizedLiftVolumeReciprocal, LiftHeckeFactors.ofSignedCriticalPairs,
+    ClassField.normalizedHeckeValueReciprocal, ClassField.CriticalPair.ratio,
+    ClassField.TameChar.normQ, Finset.attach_eq_univ] using
+    MatrixAlgebra.det_compressToRange_mul_pow_mul_normDet_sq lift h_inj T A h_inner h_ratio
+
+/-- Every lower factor of a signed critical-pair family is evaluated at a
+nonzero untwisted L-value. -/
+lemma LiftHeckeFactors.lower_lValue_ne_zero_ofSignedCriticalPairs
+    {E A : Type} [Field E] [CMType E] {M : Set (FinPlace E)}
+    {pointUpper : ℕ} {weightUpper : ℝ}
+    (pairs : Option ℤˣ → CriticalPair E M pointUpper weightUpper)
+    (main : A → ℂ) (lower : Finset (Σ _ : Option ℤˣ, ℕ)) (hM : M.Finite) :
+    let H := LiftHeckeFactors.ofSignedCriticalPairs pairs main lower
+    ∀ i ∈ H.lower, (H.pair i).1⁻¹.L M (H.pair i).2 ≠ 0 := by
+  intro _ i _
+  let p := (pairs i.1).lowerPoint i.2
+  exact p.hasWeight.inv.L_ne_zero hM (neg_ne_zero.2 p.neg_negWeight_ne_zero) p.one_le_cast_z
+
+/-- For the trivial twist, only the main Hecke factors remain in the normalized
+reciprocal, since the remaining ratios at that twist equal one. -/
+lemma normalizedLiftVolumeReciprocal_one_eq
+    {E X V A B : Type} [Field E] [CMType E] [Fintype A]
+    [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    (u : X →ₗ[ℂ] V) (T : End ℂ V) (M : Set (FinPlace E)) (H : LiftHeckeFactors E A B)
+    (h_lower : ∀ i ∈ H.lower, (H.pair i).1⁻¹.L M (H.pair i).2 ≠ 0) :
+    normalizedLiftVolumeReciprocal u T 1 M ∅ H =
+      (MatrixAlgebra.compressToRange u T).det * ((∏ i, H.main i) ^ 2) ^ finrank ℂ X := by
+  have h_ratios : (∏ i ∈ H.lower,
+      (((H.pair i).1.lValueNormRatio 1 M ∅ (H.pair i).2 : ℝ) : ℂ)⁻¹) = 1 := by
+    refine prod_eq_one fun i hi ↦ ?_
+    simp [ClassField.AutChar.lValueNormRatio, h_lower i hi]
+  rw [normalizedLiftVolumeReciprocal]
+  simp only [prod_empty, Nat.cast_one, one_pow, inv_one, one_mul, one_zpow, Finset.coe_empty,
+    h_ratios, mul_one]
+
+/-- At the trivial twist, the normalized reciprocal is nonzero when the
+comparison pairing is nonzero on each nonzero vector and the main factors
+are nonzero. -/
+lemma normalizedLiftVolumeReciprocal_one_ne_zero
+    {E X V A B : Type} [Field E] [CMType E] [Fintype A]
+    [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    (u : X →ₗ[ℂ] V) (T : End ℂ V) (M : Set (FinPlace E)) (H : LiftHeckeFactors E A B)
+    (h_inj : Function.Injective u)
+    (h_inner : ∀ x : X, x ≠ 0 → inner ℂ (u x) (T (u x)) ≠ 0)
+    (h_main : ∀ i, H.main i ≠ 0)
+    (h_lower : ∀ i ∈ H.lower, (H.pair i).1⁻¹.L M (H.pair i).2 ≠ 0) :
+    normalizedLiftVolumeReciprocal u T 1 M ∅ H ≠ 0 := by
+  rw [normalizedLiftVolumeReciprocal_one_eq u T M H h_lower]
+  exact mul_ne_zero (MatrixAlgebra.det_compressToRange_ne_zero_of_inner_ne_zero u h_inj T h_inner)
+    (pow_ne_zero _ (pow_ne_zero _ (prod_ne_zero_iff.2 fun i _ ↦ h_main i)))
+
+end ThetaLift
+
 namespace New.Data
 
 open Matrix NumberField Function ComplexConjugate IsAlgClosed Module Real Finset DescentPair Rows
@@ -66,55 +161,5 @@ for one lift, per dimension. -/
 noncomputable def liftDeterminantRatioLogError (D : Data P) : ℝ :=
   (3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.projectionDenominatorLogBudget) +
     (10 * D.m * D.x₁ + D.k * D.mainPairInverseRatioLogError)
-
-/-- The signed exchange characters, evaluation points, and main-pair test
-values for the normalized reciprocal at a given lift and twist. -/
-noncomputable def liftHeckeFactors (j : D.LiftIndex) (ϑ : D.Twist)
-    (G : ↥(heckeMainIndices D) → D.Twist → ℂ) :
-    ThetaLift.LiftHeckeFactors D.E ↥(heckeMainIndices D) (Σ _ : Option ℤˣ, ℕ) where
-  exponent := heckeRatioExponent j
-  main a := G a ϑ
-  lower := lowerExchangeRatioIndices D
-  pair b :=
-    let p := (exchangePair j b.1).lowerPoint b.2
-    (p.character, p.z)
-  sign b := b.1.getD 1
-
-/-- The normalized reciprocal of a good lift at its twist. -/
-noncomputable def normalizedLiftVolumeReciprocal (j : D.LiftIndex) (ϑ : D.Twist)
-    (T : End ℂ (D.descentPair ϑ j).FormV) (G : ↥(heckeMainIndices D) → D.Twist → ℂ) : ℂ :=
-  ThetaLift.normalizedLiftVolumeReciprocal (D.goodLift ϑ j) T ϑ.toAutChar
-    {w : FinPlace D.E | D.IsChosen w} ϑ.Q (liftHeckeFactors j ϑ G)
-
-/-- The same reciprocal with its Hecke part named separately. -/
-lemma normalizedLiftVolumeReciprocal_eq (j : D.LiftIndex) (ϑ : D.Twist)
-    (T : End ℂ (D.descentPair ϑ j).FormV) (G : ↥(heckeMainIndices D) → D.Twist → ℂ) :
-    normalizedLiftVolumeReciprocal j ϑ T G =
-      (MatrixAlgebra.compressToRange (D.goodLift ϑ j) T).det *
-        normalizedHeckeValueReciprocal j G ϑ ^ finrank ℂ (D.GoodForm (D.spaceW j)) := by
-  rw [normalizedLiftVolumeReciprocal, ThetaLift.normalizedLiftVolumeReciprocal,
-    normalizedHeckeValueReciprocal, Finset.attach_eq_univ]
-  rfl
-
-/-- Multiplying the reciprocal by the squared lift determinant cancels the twist dependence. -/
-lemma normalizedLiftVolumeReciprocal_mul_normDet_sq (j : D.LiftIndex)
-    {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV}
-    (G : ↥(heckeMainIndices D) → D.Twist → ℂ)
-    (hG : ∀ (a : ↥(heckeMainIndices D)) (ϑ : D.Twist),
-      G a ϑ * ((exchangePair j none).lowerPoint a).ratio ϑ = G a 1) (ϑ : D.Twist)
-    (h_one : heckeValueProd j 1 ≠ 0)
-    (h_inner : ∀ y' y : D.GoodForm (D.spaceW j),
-      inner ℂ (D.goodLift ϑ j y') (U ϑ (D.goodLift ϑ j y)) =
-        heckeValueProd j ϑ / heckeValueProd j 1 * inner ℂ y' (untwistedComparison j U y)) :
-    normalizedLiftVolumeReciprocal j ϑ (U ϑ) G * ((D.goodLift ϑ j).normDet : ℂ) ^ 2 =
-      (untwistedComparison j U).det *
-        (∏ a ∈ (heckeMainIndices D).attach, G a 1) ^ (2 * D.targetDim) := by
-  have h_hecke : normalizedHeckeValueReciprocal j G ϑ * (heckeValueProd j ϑ / heckeValueProd j 1) =
-      (∏ a ∈ (heckeMainIndices D).attach, G a 1) ^ 2 := by
-    rw [← mul_div_assoc, normalizedHeckeValueReciprocal_mul_heckeValueProd j G hG,
-      mul_div_cancel_right₀ _ h_one]
-  rw [normalizedLiftVolumeReciprocal_eq, D.targetDim_eq_finrank_goodForm_spaceW j, pow_mul]
-  exact MatrixAlgebra.det_compressToRange_mul_pow_mul_normDet_sq (D.goodLift ϑ j)
-    (by simp [singleLift_injective]) (U ϑ) (untwistedComparison j U) h_inner h_hecke
 
 end New.Data

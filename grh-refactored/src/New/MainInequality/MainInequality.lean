@@ -37,7 +37,7 @@ Notions from other files:
   scales `x`, `x₁`, `b` in prescribed ranges (`D.logB = log b`), the number `D.m` of lifts, a set
   of places of the CM field `D.E`, the `b`-places, which carry the weight `b`, and primes for the
   levels. `D.a = x b`, and `D.f` is the number of infinite places of `D.E`.
-* `D.projectedPoincareAt D.besselPoint D.besselForm scale s`: the projected translate from the
+* `D.projectedPoincareAt period.1 period.2 scale s`: the projected translate from the
   ramified source `D.RamifiedSourceForm` to the good target `D.TargetForm`, scaled by the
   inverse seesaw constant.
 * `D.integralRamified`: the source forms that are integral at every `ι : PrimePadicIso`.
@@ -61,13 +61,13 @@ Notions from other files:
   the signed index. The difference is paid by the prime loss and rounding bounds.
 * The constant `c₁ = (logDerivMean d 1 1).re`, between the period and the expected value
   `a (log (a / κ̄) + c₁)` of the prime sums:
-  `jetSize_sub_mainPrimeSum_le`.
+  `New.jetSize_sub_logMean_le`.
 * The excesses `a log (κ̄ M rd_E / 2π)` of the `m` lifts, against `a log N`, up to `O(a log b)`.
   Here `κ̄` is the geometric mean of the weights `κ` over the `f` places and `rd_E` is the root
   discriminant of `E`:
-  `mul_jetSize_sub_mainPrimeSum_sub_le`.
+  `New.mul_jetSize_sub_logMean_sub_logLevel_le`.
 * The main terms `log x`, `log x₁` and `c₁` of the prime sums, against their expected value:
-  `totalRemainder_eq`.
+  `New.sum_classOne_weightedPrimeSum_sub_logMean_eq`.
 * A constant that depends on `q₀`, between the two cut-offs: `sum_aPlaces_primeSum`.
 
 ## The errors per dimension
@@ -112,13 +112,15 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
   -- Choose many independent images of short integral forms and use their index bound
   -- in the product formula for the target lattice.
-  obtain ⟨scale, h_scale⟩ := seesaw_identity D.besselForm D.besselPoint
-  let projected := D.projectedPoincareAt D.besselPoint D.besselForm scale
+  let period := D.filling_fits.besselPeriodInputs (fun v ↦ (D.besselSystemWithAverage v).2)
+  obtain ⟨scale, h_scale⟩ := seesaw_identity (D := D) period.2 period.1
+  let projected := D.projectedPoincareAt period.1 period.2 scale
   have h_dim_pos := D.targetDim_pos
   let spanError := D.poincareSpanningError
   let translateFactor : ℝ := 5 / 2 * (1 + log (16 * spanError)⁻¹)
   have : Fintype D.chosenGL := .ofFinite D.chosenGL
-  let ramifiedCoords := D.RamifiedSourceForm.map D.sourceFormCoords.toLinearMap
+  let sourceCoords : D.SourceForm ≃ₗ[ℂ] _ := D.filling_fits.translatedSourceFormCoords (D.latticeScale 0)
+  let ramifiedCoords := D.RamifiedSourceForm.map sourceCoords.toLinearMap
   let ρ : Representation ℂ D.chosenGL (D.PrincipalForm (D.spaceY 0)) := D.principalRep (D.spaceY 0)
   let pr₀ := ρ.asAlgebraHom D.e₀
   let scaledPoincare : _ →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) := D.filling_fits.scaledPoincare
@@ -142,13 +144,13 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     (D.isCentralProj_e₀.isSymmetricProjection h_unitary) h_comm h_dim_pos ramifiedCoords
     D.poincareSpanningError_pos D.poincareSpanningError_lt_one_div_sixteen h_near h_moment
   have ht_card : #translateSet * finrank ℂ D.SourceForm ≤ translateFactor * D.targetDim := by
-    simpa only [← D.sourceFormCoords.finrank_eq] using h_count
+    simpa only [← sourceCoords.finrank_eq] using h_count
   have h_image :
       (⨆ s ∈ translateSet, ramifiedCoords.map (pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ scaledPoincare)) =
         ⨆ s ∈ translateSet, (projected s).range :=
     iSup_congr fun s ↦ iSup_congr fun _ ↦ D.map_scaledPoincare_eq_range_projectedPoincareAt scale s
   have h_dim : finrank ℂ ramifiedCoords = finrank ℂ D.RamifiedSourceForm :=
-    D.sourceFormCoords.finrank_map_eq _
+    sourceCoords.finrank_map_eq _
   have hε_pos : 0 < spanError := D.poincareSpanningError_pos
   have hb : 1000 ≤ D.b := D.filling.thousand_le_b
   have hb₁ : 1 ≤ D.b := D.filling.one_le_b
@@ -234,7 +236,7 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   have h_fill : (D.targetDim : ℝ) - missingDim ≤
       finrank ℂ ↥(⨆ g ∈ translateSet, (projected g).range) := by
     have h_target_rank : finrank ℂ pr₀.range = D.targetDim := rfl
-    rw [h_image, h_dim, ← D.sourceFormCoords.finrank_eq, h_target_rank] at h_fill_raw
+    rw [h_image, h_dim, ← sourceCoords.finrank_eq, h_target_rank] at h_fill_raw
     dsimp only [missingDim, spanError]
     linarith [h_fill_raw]
   let loss : ℝ := D.f * D.a * D.logB ^ 4
@@ -277,7 +279,7 @@ theorem star_inequality {P : Parameters} (D : Data P) :
         exact ⟨g, hg, φ, D.integralRamified_subset_integralRamifiedAt ι hφ_int, hφ_eq⟩)
   let e (p : ℕ) : ℝ :=
     #translateSet * (finrank ℂ D.SourceForm * D.allowedLoss p) - n * (D.gainExponent p : ℝ)
-  have he (ι : PrimePadicIso) (ϑ : D.MFoldTwist) (hϑ : Nat.Coprime ι.prime ϑ.normQ) :
+  have he (ι : PrimePadicIso) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) (hϑ : Nat.Coprime ι.prime ϑ.normQ) :
       (D.targetIndexNorm ι ϑ (coords ϑ ι.prime) y : ℝ) ≤
         ((ι.prime : ℕ) : ℝ) ^ e ι.prime := by
     refine (h_minors ι ϑ hϑ).2.trans
@@ -313,13 +315,13 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   have h_remainder := mul_totalRemainder_le_of_short_target_family
     (G := gainSum) (Ghat := roundedGainSum) (ε := shortLengthError) (δ := D.targetDim * indexPerDim)
     D.finrank_targetForm_ne_zero h_indep hy_short gainPrimes
-    (fun p hp ↦ D.prime_of_mem_smallNonsplitPrimes_union hp) coords
+    (fun p hp ↦ Nat.prime_of_mem_filter_prime_union_singleton D.N_prime hp) coords
     (fun ι ϑ hϑ ↦ (h_minors ι ϑ hϑ).1) he
     (fun U hU h_sub ↦ by linarith only [he_sum U hU h_sub])
   -- Bound the costs of the normalized volume and completing the family.
   have h_volume_completion :
       D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound) +
-        ((D.targetDim : ℝ) - n) * (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqLogBound) ≤
+        ((D.targetDim : ℝ) - n) * (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b + ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁) ≤
       D.targetDim * (loss + 2 * D.b) := by
     have hb : 0 < D.b := HasLogBound.pos D
     have hx₁ : 0 ≤ D.x₁ := (HasLogBound.pos D).le
@@ -355,18 +357,18 @@ theorem star_inequality {P : Parameters} (D : Data P) :
           D.m.choose 2 ≤ D.m * D.m)
       exact (mul_le_mul_of_nonneg_right h_card (by positivity)).trans
         (D.le_of_hasLogBound : D.m * D.m * (D.t * D.x₁) ≤ D.b)
-    have h_aux_norm : D.auxiliaryFormLogNormSqBound ≤ 2 * D.x₁ ^ 2 * D.b ^ 2 := by
-      unfold auxiliaryFormLogNormSqBound
+    have h_aux_norm : ThetaLift.auxiliaryFormLogNormSqBound D.x D.b ≤ 2 * D.x₁ ^ 2 * D.b ^ 2 := by
+      unfold ThetaLift.auxiliaryFormLogNormSqBound
       exact D.le_of_hasLogBound
-    have h_aux_denom : D.auxiliaryScalarInverseNormSqLogBound ≤ D.b := by
-      unfold auxiliaryScalarInverseNormSqLogBound
+    have h_aux_denom : ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁ ≤ D.b := by
+      unfold ThetaLift.auxiliaryScalarInverseNormSqLogBound
       exact D.le_of_hasLogBound
     have h_few : (D.targetDim : ℝ) - n ≤ 4 / D.b ^ 2 * D.targetDim := by
       linarith [h_many, h_missing]
     have h_cost : 4 * (2 * D.x₁ ^ 2 + D.b⁻¹) ≤ D.b := D.le_of_hasLogBound
     have h_completion :
         ((D.targetDim : ℝ) - n) *
-          (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqLogBound) ≤
+          (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b + ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁) ≤
         D.targetDim * D.b := by
       calc
         _ ≤ ((D.targetDim : ℝ) - n) * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) :=

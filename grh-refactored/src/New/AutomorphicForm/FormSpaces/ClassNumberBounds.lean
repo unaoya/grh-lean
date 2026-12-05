@@ -1,5 +1,7 @@
 module
 
+public import New.NumberTheory.Levels.LevelN.Size
+public import New.NumberTheory.Levels.LevelM.ChosenPlaces
 public import New.NumberTheory.Twists.TameCharacters
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 
@@ -62,9 +64,38 @@ lemma card_stdClasses_le_shortBasis_mul_pow {E : Type} [Field E] [CMType E]
   simp only [shortBasisConst]
   gcongr <;> exact NeZero.one_le
 
+/-- The count of short-basis classes and the congruence index give separate
+bounds for the constant term and the logarithmic term in the exponent. -/
+lemma card_stdClasses_le_exp_add_log_of_shortBasis
+    {E : Type} [Field E] [CMType E]
+    {d : ℕ} [NeZero d] (hd : (d : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
+    {n : Type} [Fintype n] [DecidableEq n] {K : Subgroup (Gf E n)} (G r : ℕ) [NeZero G]
+    (hn : Fintype.card n ≤ r) (hK : principalLevel n (G : 𝓞 E) ≤ K)
+    {B₀ B₁ : ℝ}
+    (h_basis : let f := Core.numInfPlaces E
+      let c : ℕ := 1 + 2 * (6 * d * (f * r) ^ 2) ^ 3
+      (4 * f * r ^ 2 : ℕ) * Real.log c ≤ B₀)
+    (h_index : (2 * Core.numInfPlaces E * r ^ 2 : ℕ) ≤ B₁) :
+    Nat.card (StdClasses K) ≤ exp (B₀ + B₁ * Real.log G) := by
+  let f := Core.numInfPlaces E
+  let c := 1 + 2 * (6 * d * (f * r) ^ 2) ^ 3
+  have h_bound : Nat.card (StdClasses K) ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) :=
+    card_stdClasses_le_shortBasis_mul_pow hd G r hn hK
+  have hG : (1 : ℝ) ≤ G := by exact_mod_cast (NeZero.one_le : 1 ≤ G)
+  calc
+    (Nat.card (StdClasses K) : ℝ) ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) := by
+      exact_mod_cast h_bound
+    _ = exp ((4 * f * r ^ 2 : ℕ) * Real.log c + (2 * f * r ^ 2 : ℕ) * Real.log G) := by
+      rw [exp_add, exp_nat_mul, exp_nat_mul, exp_log (by positivity),
+        exp_log (cast_pos.2 (NeZero.pos G))]
+    _ ≤ exp (B₀ + B₁ * Real.log G) :=
+      exp_le_exp.2 (add_le_add h_basis (mul_le_mul_of_nonneg_right h_index (Real.log_nonneg hG)))
+
 end UnitaryGroups.Space
 namespace New
 end New
+
+/-! ## Standard data -/
 
 namespace New.Data
 
@@ -84,20 +115,15 @@ lemma card_stdClasses_le_exp_mul_log {n : Type} [Fintype n] [DecidableEq n]
   let f : ℕ := Core.numInfPlaces D.E
   let r : ℕ := 2 * D.n D.m
   let c : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * r) ^ 2) ^ 3
-  have h_bound : Nat.card (StdClasses K) ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) :=
-    Space.card_stdClasses_le_shortBasis_mul_pow P.conductor_mem_differentIdeal G r hn hK
-  have h_log_c : 4 * f * (r : ℝ) ^ 2 * Real.log c ≤ D.x ^ 29 := by
+  have h_log_c : ((4 * f * r ^ 2 : ℕ) : ℝ) * Real.log c ≤ D.x ^ 29 := by
+    simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
     simpa only [r, c, f, cast_mul, cast_ofNat] using D.le_of_hasLogBound
   have h_exponent : 2 * f * (r : ℝ) ^ 2 ≤ D.x ^ 29 := by
     simpa only [r, f, cast_mul, cast_ofNat] using D.le_of_hasLogBound
-  calc (Nat.card (StdClasses K) : ℝ)
-    _ ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) := by exact_mod_cast h_bound
-    _ = exp ((4 * f * r ^ 2 : ℕ) * Real.log c + (2 * f * r ^ 2 : ℕ) * Real.log G) := by
-      rw [exp_add, exp_nat_mul, exp_nat_mul, exp_log (by positivity),
-        exp_log (cast_pos.2 (NeZero.pos G))]
-    _ ≤ exp (D.x ^ 29 * (1 + .log G)) := by
-      push_cast
-      grw [h_log_c, h_exponent, mul_add, mul_one]
+  simpa only [mul_add, mul_one] using Space.card_stdClasses_le_exp_add_log_of_shortBasis
+    (B₀ := D.x ^ 29) (B₁ := D.x ^ 29) P.conductor_mem_differentIdeal G r hn hK
+    h_log_c
+    (by push_cast; exact h_exponent)
 
 /-- The admissible data `D` give a CM field `E = D.E`, the length `x = D.x` of the prime sum, the
 level primes with product `M = D.M`, a further prime level `N = D.N`, and integers `D.piM`, `D.piN`

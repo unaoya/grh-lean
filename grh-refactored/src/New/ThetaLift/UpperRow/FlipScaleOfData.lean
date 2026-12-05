@@ -1,38 +1,37 @@
 module
 
-public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 public import AutomorphicTheory.ThetaLift.Chains.FlipScale
 
-/-! # Finite scaling for the glued spaces of the admissible data -/
+/-! # Finite scaling under negation with an auxiliary idele -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open ClassField NumberFields Weil
 
 @[expose] public section
 
 noncomputable section
 
-namespace New.Data
+namespace ThetaLift.Seesaw
 
-open Seesaw WeilData Weil
+open WeilData Weil
 
-variable {P : Parameters} (D : Data P)
+variable {E : Type} [Field E] [CMType E] [WeilData E]
 
-/-- Let `η = normNegOne` be the chosen unit of norm `-1`, `α` the idele of the Weil data and
-`c = D.chosenIdele`. The idele `flipScale = η̄ ᾱ / α` times `a / ā`, for `a = D.ideleA = α / c̄`,
-is `η̄` times `divStar D.chosenIdele`. -/
-lemma flipScale_mul_divStar_ideleA :
-    (flipScale D.E : 𝔸f D.E) * divStar D.ideleA =
-      star (normNegOne (E := D.E) : 𝔸f D.E) * (divStar D.chosenIdele).val := by
-  -- The factors `α` and `ᾱ` cancel.
-  have h_units : star WeilData.α * WeilData.α⁻¹ * (D.ideleA * star D.ideleA⁻¹) =
-      D.chosenIdele * star D.chosenIdele⁻¹ := by
-    simp [ideleA, div_eq_mul_inv, star_mul', mul_comm, mul_left_comm]
-  have h_adeles : (↑(star WeilData.α * WeilData.α⁻¹ : (𝔸f D.E)ˣ) : 𝔸f D.E) * divStar D.ideleA =
-      (divStar D.chosenIdele).val := by
+/-- Let `η = normNegOne` be the chosen unit of norm `-1` and `α` the idele of the Weil data.
+Multiplying `flipScale = η̄ ᾱ / α` by `a / ā` for `a = α / c̄` gives `η̄ (c / c̄)`.
+The name `flipScale_mul_divStar_ideleA` referred to the auxiliary idele `a`. -/
+lemma flipScale_mul_divStar_div_star (c : (𝔸f E)ˣ) :
+    (flipScale E : 𝔸f E) * (divStar (WeilData.α / star c)).val =
+      star (UnitaryGroups.Weil.normNegOne (E := E) : 𝔸f E) * (divStar c).val := by
+  let a := WeilData.α / star c
+  have h_units : star WeilData.α * WeilData.α⁻¹ * (a * star a⁻¹) =
+      c * star c⁻¹ := by
+    simp [a, div_eq_mul_inv, star_mul', mul_comm, mul_left_comm]
+  have h_adeles : (↑(star WeilData.α * WeilData.α⁻¹ : (𝔸f E)ˣ) : 𝔸f E) * (divStar a).val =
+      (divStar c).val := by
     rw [coe_divStar, ← Units.coe_star, ← Units.val_mul, ← Units.val_mul, h_units,
       Units.val_mul, Units.coe_star, coe_divStar]
   rw [coe_flipScale, mul_assoc, h_adeles]
 
-end New.Data
+end ThetaLift.Seesaw
 
 end

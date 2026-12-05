@@ -58,18 +58,20 @@ namespace New.Data
 
 open Real Matrix Finset Rows MvPolynomial Ideal ComplexConjugate Sum Fintype NeZero RingHom
 
-variable {P : Parameters} {D : Data P} {ϑ : D.TameChar}
+variable {P : Parameters} {D : Data P} {ϑ : (ClassField.TameChar D.E (D.M * D.N))}
 
 /-- With `M = D.M`, the integer `ϑ.normQ * M ^ c` lies in the ideal of the modulus
 `D.twistModulus ϑ c`: the `c`-th power of the product of the chosen places (the places
-`D.chosenPlace` of the data) times the product of the places in `ϑ.Q`. -/
+`(FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)` of the data) times the product of the places in `ϑ.Q`. -/
 lemma normQ_mul_M_pow_mem_modulus {c : ℕ} :
     ↑(ϑ.normQ * D.M ^ c) ∈ (D.twistModulus ϑ c).ideal := by
   -- `D.M` lies in the product `(D.piM)` of the chosen places, and each norm `w.q` in `w`.
-  have hM_mem : ↑D.M ∈ ∏ i, (D.chosenPlace i).1 := by
-    rw [← span_piM D, mem_span_singleton]
+  have hM_mem : ↑D.M ∈ ∏ i, ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) i).1 := by
+    rw [← NumberFields.span_singleton_eq_prod_asIdeal (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.piM_ne_zero D.range_chosenPlace
+      D.isConjApart_chosenPlace.injective D.intValuation_piM, mem_span_singleton]
     exact Dvd.intro _ D.piM_mul_star
-  rw [TameChar.normQ, ← ϑ.Q.prod_coe_sort FinPlace.q, Nat.cast_mul, Nat.cast_pow, Nat.cast_prod]
+  simp only [ClassField.TameChar.normQ, ClassField.TameChar.normQ_eq_prod_places,
+    Nat.cast_mul, Nat.cast_pow, Nat.cast_prod]
   exact mul_mem_mul_rev (pow_mem_pow hM_mem c) (prod_mem_prod fun w _ ↦ absNorm_mem w.1.1)
 
 end New.Data

@@ -16,7 +16,7 @@ Changes of basis at the nodes permute the supported tuples.
 Source: known.
 -/
 
-open Finset Function Matrix New.Data
+open Finset Function Matrix
 
 @[expose] public section
 
@@ -128,7 +128,7 @@ lemma card_gridTuplesOn_le {w : Finset (GridNode × GridNode)} {r : ℕ}
 
 /-- A two-grid path of length `m` has at most `2 * m` edges. Apply the uniform
 matrix bound using rank bounds only on nodes in its grid. -/
-lemma card_gridTuplesOn_path_le {m r : ℕ} (Γ : New.TwoGridPath m)
+lemma card_gridTuplesOn_path_le {m r : ℕ} (Γ : ThetaLift.TwoGridPath m)
     (h_rank : ∀ p : GridNode, p.2 ≤ (m, m) → Fintype.card (ι p) ≤ r) :
     #(gridTuplesOn R ι Γ.edges) ≤ (Fintype.card R ^ r ^ 2) ^ (2 * m) := by
   have h_card : #Γ.edges ≤ 2 * m := by
@@ -137,12 +137,12 @@ lemma card_gridTuplesOn_path_le {m r : ℕ} (Γ : New.TwoGridPath m)
       (Γ.half z).card_edges_le
     have h_union : #Γ.edges ≤ #((Γ.half false).edges false) + #((Γ.half true).edges true) :=
       card_union_le _ _
-    grind [New.TwoGridPath.diagonalIndex_le]
+    grind [ThetaLift.TwoGridPath.diagonalIndex_le]
   have h_ends (e : GridNode × GridNode) (he : e ∈ Γ.edges) :
       Fintype.card (ι e.1) ≤ r ∧ Fintype.card (ι e.2) ≤ r := by
     obtain ⟨z, hz⟩ : ∃ z : Bool, e ∈ (Γ.half z).edges z := by
-      simpa [New.TwoGridPath.edges] using he
-    obtain ⟨-, -, -, hp_le, hq_le⟩ := New.GridPath.eq_and_le_of_mem_edges hz
+      simpa [ThetaLift.TwoGridPath.edges] using he
+    obtain ⟨-, -, -, hp_le, hq_le⟩ := ThetaLift.GridPath.eq_and_le_of_mem_edges hz
     have hq : e.2.2 ≤ (m, m) := hq_le.trans ⟨Γ.diagonalIndex_le, le_rfl⟩
     exact ⟨h_rank e.1 (hp_le.trans hq), h_rank e.2 hq⟩
   exact (card_gridTuplesOn_le h_ends).trans
@@ -154,7 +154,7 @@ end Supported
 each tuple supported on the last path. -/
 def lastPathPeriodTermCount (R : Type*) [Zero R] [Fintype R]
     (ι : GridNode → Type*) [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)] (m N : ℕ) : ℕ :=
-  N * (gridTuplesOn R ι (New.TwoGridPath.last m).edges).card
+  N * (gridTuplesOn R ι (ThetaLift.TwoGridPath.last m).edges).card
 
 
 section Action

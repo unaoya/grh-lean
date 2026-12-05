@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Normed.Field.Basic
 
@@ -19,6 +20,25 @@ the multiplicativity of the norm.
 @[expose] public section
 
 namespace Finset
+
+/-- If the product of the pairs `a χ * b χ` is `v ^ |G|`, every `ψ` factors as `φ * χ`
+with `m v ≤ m (a φ * b χ)` for a multiplicative map `m` into an ordered monoid with zero.
+This generalises `New.Data.exists_mul_eq_norm_map_le_norm_map_mul`. -/
+lemma exists_mul_eq_le_map_mul_of_pow_eq_prod {G K M : Type*} [Group G] [Fintype G]
+    [CommMonoid K] [LinearOrderedCommMonoidWithZero M] (m : K →* M) {a b : G → K} {v : K}
+    (hv : v ^ Fintype.card G = ∏ χ : G, a χ * b χ) (ψ : G) :
+    ∃ φ χ : G, φ * χ = ψ ∧ m v ≤ m (a φ * b χ) := by
+  -- The map `χ ↦ ψ / χ` permutes the first factors, so one product is at least the geometric mean.
+  obtain ⟨χ, -, h_max⟩ := exists_max_image univ (fun χ ↦ m (a (ψ / χ) * b χ)) univ_nonempty
+  refine ⟨ψ / χ, χ, div_mul_cancel ..,
+    le_of_pow_le_pow_left₀ (n := Fintype.card G) Fintype.card_ne_zero zero_le ?_⟩
+  have h_perm : ∏ x : G, m (a (ψ / x)) = ∏ x : G, m (a x) :=
+    (Equiv.divLeft ψ).prod_comp (m ∘ a)
+  calc
+    m v ^ Fintype.card G = ∏ χ, m (a (ψ / χ) * b χ) := by
+      simp only [← map_pow, hv, map_prod, map_mul, prod_mul_distrib, h_perm]
+    _ ≤ ∏ _ : G, m (a (ψ / χ) * b χ) := prod_le_prod h_max
+    _ = m (a (ψ / χ) * b χ) ^ Fintype.card G := prod_const _
 
 /-- Cancel the nonzero scalar and the factors in the second family against
 their inverses, and combine corresponding factors in the first family. -/

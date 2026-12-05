@@ -17,7 +17,7 @@ of the Dirichlet `L`-functions modulo `q` and of their twists by `χ_K`.
 * `ClassField.primeRemainder`: `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - re G_q(1)`.
 * `ClassField.LSeries_lambdaKResidueClass_eq_add_logDerivMean`: for odd `d` prime to `q`, the Dirichlet
   series of `λ` is `s / (φ(q) (s - 1)) + G_q(s)` in `re s > 1`.
-* `ClassField.isPolar_primeRemainder`: for `d ≡ 7` modulo `8` prime to `q`, the transform of
+* `ClassField.isPolar_primeRemainder`: for a prime `d ≠ 2` prime to `q`, the transform of
   `v ↦ R_q(e ^ v)` has at most simple poles in `re s > 0`, none at `1`, and at `s ≠ 1` with the
   residue `(n(s) - n'(s)) / (φ(q) s (1 - s))`, where `n(s)` and `n'(s)` are the sums of the orders
   at `s` of these `L`-functions and of their twists.
@@ -76,9 +76,7 @@ def logDerivMean [NeZero q] (s : ℂ) : ℂ :=
 
 /-- The remainder `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - c_q`, with
 `λ = lambdaKResidueClass d q` and `c_q = re G_q(1)`, `G_q = logDerivMean d q`; see
-`primeRemainder_eq_sum_posPart`. For odd `d` prime to `q` this is the constant for which
-`R_q(x) → 0` as `x → ∞`, as `tendsto_primeRemainder` in `NumberTheory.ClassField.NumberTheory.Zeros.PrimeNumberTheorem`
-proves. -/
+`primeRemainder_eq_sum_posPart`. -/
 def primeRemainder [NeZero q] (x : ℝ) : ℝ :=
   lambdaKSum d q 0 x - lambdaKSum d q 1 x - x.log / φ q - re (logDerivMean d q 1)
 
@@ -102,6 +100,55 @@ lemma lambdaKResidueClass_le_two_mul_vonMangoldt (n : ℕ) :
   obtain ⟨h_chi_nonneg, h_chi_le⟩ := one_sub_chiK_mem_Icc d n
   rw [lambdaKResidueClass, mul_comm 2]
   exact mul_le_mul (residueClass_le 1 n) h_chi_le h_chi_nonneg vonMangoldt_nonneg
+
+/-- For `y ≥ 1`, the difference `R_q(y) - R_q(⌊y⌋)` lies between
+`-(y - ⌊y⌋) / (φ(q) ⌊y⌋)` and `12 (y - ⌊y⌋) / y`. -/
+lemma primeRemainder_sub_primeRemainder_floor_le {d : ℕ} [Fact d.Prime] {q : ℕ} [NeZero q] {y : ℝ}
+    (hy : 1 ≤ y) :
+    -(y - ⌊y⌋₊) / (q.totient * (⌊y⌋₊ : ℝ)) ≤
+        primeRemainder d q y - primeRemainder d q ⌊y⌋₊ ∧
+      primeRemainder d q y - primeRemainder d q ⌊y⌋₊ ≤ 12 * (y - ⌊y⌋₊) / y := by
+  set N := ⌊y⌋₊ with hN
+  have hy_pos : 0 < y := one_pos.trans_le hy
+  have hN_le : (N : ℝ) ≤ y := Nat.floor_le hy_pos.le
+  have hN_pos : (0 : ℝ) < N := by
+    have h_lt : y < (N : ℝ) + 1 := Nat.lt_floor_add_one y
+    linarith
+  have h_totient : (0 : ℝ) < q.totient := Nat.cast_pos.2 (Nat.totient_pos.2 (NeZero.pos q))
+  let A := ∑ n ∈ Icc 0 N, lambdaKResidueClass d q n
+  have h_weight (n : ℕ) : lambdaKResidueClass d q n / n * (n : ℝ) = lambdaKResidueClass d q n := by
+    obtain rfl | hn := eq_or_ne n 0
+    · simp
+    · exact div_mul_cancel₀ _ (Nat.cast_ne_zero.2 hn)
+  -- The upper indices agree, so the terms weighted by 1/n and the constant term cancel.
+  have h_diff : primeRemainder d q y - primeRemainder d q N =
+      A * ((y - N) / (y * N)) - Real.log (y / N) / q.totient := by
+    simp only [primeRemainder, lambdaKSum_eq_sum_Icc_zero, Nat.floor_natCast, ← hN,
+      pow_zero, div_one, mul_one, pow_one, h_weight, Real.log_div hy_pos.ne' hN_pos.ne']
+    dsimp only [A]
+    field
+  have hA_nonneg : 0 ≤ A := sum_nonneg fun n _ ↦ lambdaKResidueClass_nonneg d q n
+  have hA_le : A ≤ 12 * (N : ℝ) := by
+    have h_chebyshev : ∑ n ∈ Icc 0 N, vonMangoldt n ≤ 6 * (N : ℝ) := by
+      simpa only [Nat.floor_natCast] using sum_Icc_vonMangoldt_le_six_mul hN_pos.le
+    calc A ≤ ∑ n ∈ Icc 0 N, 2 * vonMangoldt n :=
+          sum_le_sum fun n _ ↦ lambdaKResidueClass_le_two_mul_vonMangoldt n
+      _ = 2 * ∑ n ∈ Icc 0 N, vonMangoldt n := (mul_sum ..).symm
+      _ ≤ 12 * (N : ℝ) := by linarith
+  have h_gap : 0 ≤ (y - N) / (y * N) := div_nonneg (sub_nonneg.2 hN_le) (by positivity)
+  have h_log_nonneg : 0 ≤ Real.log (y / N) := log_nonneg ((one_le_div hN_pos).2 hN_le)
+  have h_log_le : Real.log (y / N) ≤ (y - N) / N := by
+    simpa only [sub_div, div_self hN_pos.ne'] using log_le_sub_one_of_pos (div_pos hy_pos hN_pos)
+  rw [h_diff]
+  constructor
+  · calc -(y - N) / (q.totient * (N : ℝ)) = -((y - N) / N / q.totient) := by ring
+      _ ≤ -(Real.log (y / N) / q.totient) := neg_le_neg (div_le_div_of_nonneg_right h_log_le h_totient.le)
+      _ ≤ A * ((y - N) / (y * N)) - Real.log (y / N) / q.totient := by
+        linarith [mul_nonneg hA_nonneg h_gap]
+  · calc A * ((y - N) / (y * N)) - Real.log (y / N) / q.totient
+        ≤ A * ((y - N) / (y * N)) := sub_le_self _ (div_nonneg h_log_nonneg h_totient.le)
+      _ ≤ 12 * (N : ℝ) * ((y - N) / (y * N)) := mul_le_mul_of_nonneg_right hA_le h_gap
+      _ = 12 * (y - N) / y := by field
 
 lemma lambdaKResidueClass_le_two_mul (n : ℕ) : lambdaKResidueClass d q n ≤ 2 * n :=
   calc
@@ -408,6 +455,13 @@ variable (d q) in
 def primeRemainderLaplaceNumerator (s : ℂ) : ℂ :=
   logDerivMean d q s / s - re (logDerivMean d q 1)
 
+variable (d q) in
+/-- The Laplace numerator `G_q(s) / s - re G_q(1)` is analytic for `re s ≥ 1`. -/
+lemma analyticAt_primeRemainderLaplaceNumerator {s : ℂ} (hs : 1 ≤ s.re) :
+    AnalyticAt ℂ (primeRemainderLaplaceNumerator d q) s :=
+  ((analyticAt_logDerivMean_of_one_le_re d q hs).div analyticAt_id
+    (ne_zero_of_re_pos (zero_lt_one.trans_le hs))).sub analyticAt_const
+
 /-- Away from the point `1`, the continued transform is the slope of the numerator based at `1`. -/
 lemma primeRemainderLaplace_eq_dslope (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs : s ≠ 1) :
     primeRemainderLaplaceNumerator d q s / (s - 1) =
@@ -420,9 +474,7 @@ numerator. -/
 lemma tendsto_primeRemainderLaplace_one (hd : d ≠ 2) (h_cop : q.Coprime d) :
     Tendsto (fun s : ℂ ↦ primeRemainderLaplaceNumerator d q s / (s - 1)) (𝓝[≠] 1)
       (𝓝 (deriv (primeRemainderLaplaceNumerator d q) 1)) := by
-  have h_num : AnalyticAt ℂ (primeRemainderLaplaceNumerator d q) 1 :=
-    ((analyticAt_logDerivMean_of_one_le_re d q one_re.ge).div
-      analyticAt_id one_ne_zero).sub analyticAt_const
+  have h_num := analyticAt_primeRemainderLaplaceNumerator d q one_re.ge
   have h_slope : Tendsto (dslope (primeRemainderLaplaceNumerator d q) 1) (𝓝[≠] 1)
       (𝓝 (dslope (primeRemainderLaplaceNumerator d q) 1 1)) :=
     (continuousAt_dslope_same.2 h_num.differentiableAt).continuousWithinAt.tendsto
@@ -430,7 +482,7 @@ lemma tendsto_primeRemainderLaplace_one (hd : d ≠ 2) (h_cop : q.Coprime d) :
   exact h_slope.congr' (eventually_nhdsWithin_of_forall fun s hs ↦
     (primeRemainderLaplace_eq_dslope hd h_cop hs).symm)
 
-/-- **Poles.** Let `d ≡ 7 mod 8` be a prime coprime to `q ≥ 1`, `χ_K = (·/d)` the character of
+/-- **Poles.** Let `d ≠ 2` be a prime coprime to `q ≥ 1`, `χ_K = (·/d)` the character of
 `K = ℚ(√-d)`, and `R_q = primeRemainder d q`. The conclusion `IsPolar` says three things. The
 function `v ↦ R_q(e ^ v)` is measurable. There is a constant `C` with `|R_q(e ^ v)| ≤ C e ^ v` for
 `v ≥ 0`. The transform `∫₀^∞ R_q(e ^ v) e ^ ((1 - s) v) dv` continues from `re s > 2` to a
@@ -439,13 +491,12 @@ there. It has no pole at `1`, where the formula below is a division by zero, of 
 residue at `s ≠ 1` is `∑_ψ (ord_s E_ψ - ord_s E_{ψ χ_K}) / (φ(q) s (1 - s))`, summed over the
 characters `ψ` mod `q`, where `quadTwist ψ d = ψ χ_K` and `E_χ = entireL χ` is `L(s, χ)`, times
 `s - 1` if `χ` is principal. -/
-lemma isPolar_primeRemainder (hd : d % 8 = 7) (h_cop : q.Coprime d) :
+lemma isPolar_primeRemainder (hd_ne : d ≠ 2) (h_cop : q.Coprime d) :
     IsPolar (fun v : ℝ ↦ primeRemainder d q (Real.exp v)) fun s : ℂ ↦
       (∑ ψ : DirichletCharacter ℂ q,
         (analyticOrderNatAt (entireL ψ) s - analyticOrderNatAt (entireL (quadTwist ψ d)) s : ℂ)) /
         φ q / (s * (1 - s)) := by
   -- The continuation is `F s / (s - 1)` with `F s = G_q(s) / s - c_q`, which vanishes at `1`.
-  have hd_ne : d ≠ 2 := by lia
   let c : ℝ := re (logDerivMean d q 1)
   let F := primeRemainderLaplaceNumerator d q
   have h_meas : Measurable fun v : ℝ ↦ primeRemainder d q (rexp v) := by

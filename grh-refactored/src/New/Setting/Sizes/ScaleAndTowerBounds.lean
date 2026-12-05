@@ -41,7 +41,7 @@ lemma x₁_pow_le_sqrt_b : D.x₁ ^ (3 * l₀ D.towerExp ^ 2) ≤ √D.b := by
 /-! ### Ranks and invariants of the field
 
 The numbers `m`, `k` are even and `r`, `t` are odd by the imported lemmas `m_even`, `k_even`,
-`r_odd`, `t_odd`; hence every `n_j = k + j (t + 1)` is even (`New.Data.n_even`). -/
+`r_odd`, `t_odd`; hence every `n_j = k + j (t + 1)` is even (`DiscreteSeries.columnStageRank_even`). -/
 
 /-- The rank `m = D.m` and the exponent `s = D.towerExp` of the field `E = P.E s` of the data `D`
 satisfy `m ^ 22 = 2 ^ s`. -/

@@ -2,7 +2,11 @@ module
 
 public import GaloisRepresentations.Existence.General.Geometry.HolomorphicJets
 public import NumberTheory.NumberFields.General.NumberTheory.EmbeddingsAndDifferent
-public import AutomorphicTheory.ThetaFunction.CMConstants.VacuumCMConstants
+public import NumberTheory.NumberFields.General.NumberTheory.RootDiscriminant
+public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
+public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
+public import Representations.DiscreteSeries.YoungDiagram.General.GridParameters
+public import Representations.SchurModule.YoungDiagram.General.TowerWeights
 public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
 
 /-!
@@ -48,14 +52,6 @@ noncomputable section
 
 open NumberField Set
 open Real (exp log)
-
-/-- A bound for the constants that depend on `q₀` and `d` only. It is the sum of the constant
-`P.vacuumBoundConst` in the bound for the conjugates of the integral vacuum, `2 d + 6`, `q₀`, the
-absolute value of `chowlaSelbergConst d = γ - Re L'/L(1, χ_K)`, and `∑_w |log ‖Φ'(w)‖|`, where `w`
-runs over the complex roots of the cyclotomic polynomial `Φ` of order `q₀`. -/
-def CyclotomicTower.Parameters.constantBound (P : Parameters) : ℝ :=
-  P.vacuumBoundConst + (2 * P.d + 6) + (P.q₀ + |chowlaSelbergConst P.d| +
-    ∑ w ∈ primitiveRoots P.q₀ ℂ, |log ‖(Polynomial.cyclotomic P.q₀ ℂ).derivative.eval w‖|)
 
 /-- A set `T` of infinite places of `P.E s`, viewed in `(ℤ/q₁)ˣ` with `q₁ = P.q₁ s`, is sparse for
 the primes up to `L` if for all primes `ℓ ≤ L` and integers `0 < i < j < l₀ s` there are no places
@@ -231,11 +227,11 @@ identity place otherwise. -/
 abbrev placeOfInt (j : ℤ) : D.Φ := P.placeOfInt D.towerExp j
 
 /-- The ranks `n_j = k + j (t + 1)`. -/
-def n (j : ℕ) : ℕ := D.k + j * (D.t + 1)
+abbrev n (j : ℕ) : ℕ := DiscreteSeries.columnStageRank D.k D.t j
 
 /-- The rank in stage zero is `k`. -/
 @[simp]
-lemma n_apply_zero : D.n 0 = D.k := by simp [n]
+lemma n_apply_zero : D.n 0 = D.k := by simp [n, DiscreteSeries.columnStageRank]
 
 /-- In stage `j` the rank is `k + j * (t + 1)`. -/
 lemma n_apply (j : ℕ) : D.n j = D.k + j * (D.t + 1) := rfl
@@ -243,7 +239,7 @@ lemma n_apply (j : ℕ) : D.n j = D.k + j * (D.t + 1) := rfl
 /-- The number `k + j - 1`. In the `j`-th step, `1 ≤ j ≤ m`, of the chain of theta lifts it is the
 number of plus signs of the diagonal hermitian space `W_j = New.Data.spaceW` of rank `r` over `E`,
 whose signs are `New.Data.signsW`. -/
-abbrev posRank (j : ℕ) : ℕ := D.k + j - 1
+abbrev posRank (j : ℕ) : ℕ := DiscreteSeries.positiveRankAt D.k j
 
 instance (j : Fin 2) : Fact (D.levelPrime j).Prime := ⟨D.levelPrime_prime j⟩
 
@@ -256,11 +252,13 @@ def aPlaces : Finset D.Φ := {τ : D.Φ | P.placeClass (P.q₀.dvd_mul_right
 
 /-- The number `κ(σ) + (i + 1) Δ / 2`, where `κ = D.weight` and `Δ / 2 = D.halfGap` is half the
 gap. -/
-def shiftedWeight (i : ℕ) (σ : D.Φ) : ℕ := D.weight σ + (i + 1) * D.halfGap
+def shiftedWeight (i : ℕ) (σ : D.Φ) : ℕ :=
+  SchurModule.shiftedWeightAt (D.weight σ) D.halfGap i
 
 /-- The natural weight magnitude `κ_j(σ) = κ(σ) + (j + 1/2) Δ`. The character of the
 `j`-th lift has signed weight `-(κ_j(σ) : ℤ)`. -/
-def liftWeight (j : ℕ) (σ : D.Φ) : ℕ := D.shiftedWeight (2 * j) σ
+def liftWeight (j : ℕ) (σ : D.Φ) : ℕ :=
+  SchurModule.liftWeightAt (D.weight σ) D.halfGap j
 
 /-- The unit of loss `f a log³ b`, with `f` the number of infinite places and `a = x b`. -/
 abbrev errorUnit : ℝ := D.f * D.a * D.logB ^ 3
@@ -278,12 +276,6 @@ The bounds for `N₋` do not involve the level `N`, so they can be used to const
 namespace New
 
 open Real Module
-
-/-- The root discriminant of a number field is at least `1`. -/
-lemma one_le_rootDiscr (K : Type*) [Field K] [NumberField K] : 1 ≤ rootDiscr K := by
-  have h_one : (1 : ℝ) ≤ |(discr K : ℝ)| := mod_cast Int.one_le_abs (discr_ne_zero K)
-  rw [rootDiscr_def, Int.cast_abs]
-  exact one_le_rpow h_one (by positivity)
 
 /-- If a positive integer `c` lies in the different of the number field `K`, then the root
 discriminant of `K` lies between `1` and `c`. -/

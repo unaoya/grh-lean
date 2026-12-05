@@ -67,6 +67,24 @@ lemma stdClassSumNegPhase_spec {m : ℕ} [NeZero m] :
       star_inj.2 (h_sum (G.neg.symm y))
   simpa [← smul_eq_mul, ← smul_def, ← modKernelBilin_apply, ← smul_assoc] using h_star
 
+variable {E} in
+/-- Combine the two exchange coefficients for the carrier class sum, with the conjugation phase
+of the standard spaces and the correction at the residue of norm `-1`. -/
+def carrierClassSumFactor (m : ℕ) {𝔪 : Modulus E} (χ : MulChar 𝔪.ResidueRing ℂ)
+    (γ₁ γ₂ : ℂ) : ℂ :=
+  γ₂ * star γ₁ * stdClassSumNegPhase E m / χ 𝔪.normNegOne ^ m
+
+variable {E} in
+/-- The phase and the residue character have norm one, so the squared norms of the two exchange
+coefficients multiply. -/
+lemma norm_carrierClassSumFactor_sq (m : ℕ) [NeZero m] {𝔪 : Modulus E}
+    (χ : MulChar 𝔪.ResidueRing ℂ) (γ₁ γ₂ : ℂ) :
+    ‖carrierClassSumFactor m χ γ₁ γ₂‖ ^ 2 = ‖γ₂‖ ^ 2 * ‖γ₁‖ ^ 2 := by
+  have h_phase : ‖stdClassSumNegPhase E m‖ = 1 := (stdClassSumNegPhase_spec E (m := m)).1
+  have h_eta : ‖χ 𝔪.normNegOne‖ = 1 :=
+    (χ.isOfFinOrder 𝔪.normNegOne.isUnit.isOfFinOrder).norm_eq_one
+  simp [carrierClassSumFactor, h_phase, h_eta, mul_pow]
+
 end Conjugation
 
 section FockCoefficient

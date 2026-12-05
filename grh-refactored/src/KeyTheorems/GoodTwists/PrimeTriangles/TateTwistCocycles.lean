@@ -51,7 +51,7 @@ Source: new. The even part of cocycles of Tate twists and the triangle cost, sho
 See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -119,17 +119,18 @@ lemma apply_withConjInv_false_eq_neg {e ν : ℕ} {w : J → FinPlace E} {τ φ 
   obtain ⟨h_eq_one, h_dvd⟩ : cyclotomicInv p E O (withConjInv τ (j, false)) = 1 ∧
       ∀ i : ℕ, (p ^ ν : ↑O) ∣ cyclotomicInv p E O (withConjInv φ (j, false)) ^ i - 1 :=
     hw.cyclotomicInv_withConjInv_eq_one_and_dvd O (j, false)
-  have h_τ : cyclotomicChar Ω p (τ j) = 1 := by simpa [cyclotomicInv, idOrConjInv] using h_eq_one
+  have h_τ : cyclotomicChar Ω p (τ j) = 1 := by simpa [cyclotomicInv, withConjInv_false] using h_eq_one
   have h_φ (x : QuotSpan (p ^ ν : ↑O)) :
       algebraMap ℤ_[p] O (cyclotomicChar Ω p (φ j)) ^ e • x = x := by
-    simpa [cyclotomicInv, idOrConjInv, sub_smul, sub_eq_zero] using
+    simpa [cyclotomicInv, withConjInv_false, sub_smul, sub_eq_zero] using
       smul_quot_eq_zero_of_dvd (h_dvd e) x
   have h_inv (g : Gal(Ω/E))
       (h_trivial : ∀ x : QuotSpan (p ^ ν : ↑O),
         algebraMap ℤ_[p] O (cyclotomicChar Ω p g) ^ e • x = x) :
       z (conjGal g)⁻¹ = -z (conjGal g) := by
     simp [cocycle_apply_inv h_coc, h_trivial, tateTwist, cyclotomicInv, funext_iff]
-  exact ⟨h_inv (τ j) (fun x ↦ by simp [h_τ]), h_inv (φ j) h_φ⟩
+  simpa only [withConjInv_false] using
+    And.intro (h_inv (τ j) (fun x ↦ by simp [h_τ])) (h_inv (φ j) h_φ)
 
 open Matrix.Module in
 /-- Let `z` be a cocycle of `Gal(Ω/E)` with values in `(O/p^ν)(-e)`, the Tate twist `O(-e)` modulo

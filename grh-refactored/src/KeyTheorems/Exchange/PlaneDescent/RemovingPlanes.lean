@@ -487,6 +487,17 @@ noncomputable def planeExchangeFactor
   | .ofNat z => planeConstantTermFactor A targetSplit σ' σ 𝔠 measureFactor true z
   | .negSucc z => planeConstantTermFactor A targetSplit σ' σ 𝔠 measureFactor false z
 
+omit [WeilData E] in
+private lemma planeExchangeFactor_norm_and_succ {μ : NumberField.InfinitePlace E → ℤ}
+    (𝔠 : SplitTameChar E μ) (e : ℤ) {C : ℝ} {γ : ℂ} (hC : 0 < C)
+    (hγ : ‖γ‖ = C * lSharp 𝔠 (lValueProdStepIndex e : ℝ)) :
+    γ ≠ 0 ∧ ‖γ‖ ^ 2 * lValueProdInt 𝔠 e = C ^ 2 * lValueProdInt 𝔠 (e + 1) := by
+  have h_one : 1 ≤ (lValueProdStepIndex e : ℝ) := by
+    cases e <;> simp [lValueProdStepIndex]
+  refine ⟨norm_pos_iff.1 ((mul_pos hC (lSharp_pos 𝔠 h_one)).trans_eq hγ.symm), ?_⟩
+  rw [hγ, lValueProdInt_succ_eq_lSharp_sq_mul]
+  ring
+
 /-- The constant term on the upper pair is the lower theta integral times a nonzero
 coefficient. Its squared norm changes the L-value factor by one step with a fixed positive scale.
 The former name `exists_planeExchange_size` stated existence of the size before recording the
@@ -519,14 +530,10 @@ lemma planeExchangeSize_spec
     refine ⟨sq_pos_of_ne_zero hC_pos.ne', fun 𝔠 ↦ ?_⟩
     let γ := planeConstantTermFactor A targetSplit σ' σ 𝔠 c true z
     obtain ⟨hγ : ‖γ‖ = C * lSharp 𝔠 (z + 1), h_term⟩ := h_plane 𝔠
-    have hγ_pos : 0 < ‖γ‖ := (mul_pos hC_pos (lSharp_pos 𝔠 (by simp))).trans_eq hγ.symm
-    refine ⟨norm_pos_iff.1 hγ_pos, ?_, fun x hx w hw g ↦ ?_⟩
-    · have h_ratio : ‖γ‖ ^ 2 * lValueProdInt 𝔠 (z : ℤ) =
-          C ^ 2 * lValueProdInt 𝔠 ((z : ℤ) + 1) := by
-        rw [hγ, lValueProdInt_succ]
-        ring
-      exact h_ratio
-    · simpa only [removePlaneVector, h_rank] using h_term x hx w hw 1 g (.inl rfl)
+    obtain ⟨hγ_ne, h_ratio⟩ := planeExchangeFactor_norm_and_succ 𝔠 (z : ℤ) hC_pos
+      (by simpa [lValueProdStepIndex] using hγ)
+    refine ⟨hγ_ne, h_ratio, fun x hx w hw g ↦ ?_⟩
+    simpa only [removePlaneVector, h_rank] using h_term x hx w hw 1 g (.inl rfl)
   | negSucc z =>
     simp only [planeExchangeSize, planeExchangeFactor, h_rank]
     have h_rank' : targetRankSubHalfCommonRank (card n) (card r) = -(z + 1) :=
@@ -537,13 +544,10 @@ lemma planeExchangeSize_spec
     refine ⟨sq_pos_of_ne_zero hC_pos.ne', fun 𝔠 ↦ ?_⟩
     let γ := planeConstantTermFactor A targetSplit σ' σ 𝔠 c false z
     obtain ⟨hγ : ‖γ‖ = C * lSharp 𝔠 (z + 1), h_term⟩ := h_plane 𝔠
-    have hγ_pos : 0 < ‖γ‖ := (mul_pos hC_pos (lSharp_pos 𝔠 (by simp))).trans_eq hγ.symm
-    refine ⟨norm_pos_iff.1 hγ_pos, ?_, fun x hx w hw g ↦ ?_⟩
-    · have h_ratio : ‖γ‖ ^ 2 * lValueProdInt 𝔠 (-(z + 1)) = C ^ 2 * lValueProdInt 𝔠 (-z) := by
-        rw [hγ, lValueProdInt_neg]
-        ring
-      simpa [Int.negSucc_eq] using h_ratio
-    · simpa only [removePlaneVector, h_rank] using h_term x hx w hw 1 g (.inl rfl)
+    obtain ⟨hγ_ne, h_ratio⟩ := planeExchangeFactor_norm_and_succ 𝔠 (Int.negSucc z) hC_pos
+      (by simpa [lValueProdStepIndex] using hγ)
+    refine ⟨hγ_ne, h_ratio, fun x hx w hw g ↦ ?_⟩
+    simpa only [removePlaneVector, h_rank] using h_term x hx w hw 1 g (.inl rfl)
 
 /-- A standard exchange with coefficient `c` descends to coefficient `c * vacuum / γ`, where `vacuum`
 is the vacuum factor of the small side and `γ` is the constant-term factor of the large side. -/

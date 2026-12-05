@@ -58,6 +58,128 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
+namespace AutomorphicForm
+
+open Submodule Module ComplexOrder
+
+/-- A simultaneous eigenvector at the split places away from the level has
+the Rayleigh quotients as its eigenvalues for the operators at the chosen level. -/
+lemma heckeOperatorAtChosenLevel_apply_eq_rayleigh_smul
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {s : n → ℤˣ} (u : J → FinPlace E) (l : NumberField.InfinitePlace E → n → ℤ)
+    (V : Space E n s) (y : V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1)
+    (hy : ∀ (w : FinPlace E) (hw : IsSplitOffLevel (Set.range u) w) (i : ℕ), ∃ c : ℂ,
+      heckeSplit (V.formRep (typeKernel l s)) hw.isSplit i y = c • y.val)
+    (x : FinPlace E × ℕ) :
+    (heckeOperatorAtChosenLevel u l x).val V y =
+      (inner ℂ y ((heckeOperatorAtChosenLevel u l x).val V y) / inner ℂ y y) • y := by
+  by_cases h_zero : y = 0
+  · simp [h_zero]
+  obtain ⟨w, i⟩ := x
+  by_cases hw : IsSplitOffLevel (Set.range u) w
+  · obtain ⟨c, hc⟩ := hy w hw i
+    have h_eigen : (heckeOperatorAtChosenLevel u l (w, i)).val V y = c • y :=
+      Subtype.ext (by rw [coe_heckeOperatorAtChosenLevel_apply u l V hw, hc, coe_smul])
+    rw [h_eigen, inner_smul_right, mul_div_cancel_right₀ _ (inner_self_ne_zero.2 h_zero)]
+  · simp [heckeOperatorAtChosenLevel_eq_zero_of_not_splitOffLevel u l (w, i) hw]
+
+/-- The principal level space is spanned by the simultaneous eigenspaces
+of the Hecke operators at the chosen level. -/
+theorem iSup_iInf_eigenspace_heckeOperatorAtChosenLevel_eq_top
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {s : n → ℤˣ} (u : J → FinPlace E) (l : NumberField.InfinitePlace E → n → ℤ) (V : Space E n s)
+    [h_dim : Module.Finite ℂ (V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1)] :
+    ⨆ q : FinPlace E × ℕ → ℂ,
+        (⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel u l x).val V).eigenspace (q x)) = ⊤ := by
+  let W := V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1
+  let ρ := V.formRep (typeKernel l s)
+  let I : Type := {w : FinPlace E // IsSplitOffLevel (Set.range u) w} × ℕ
+  have h_unitary : IsUnitary ρ (innerₛₗ ℂ) := ⟨fun z hz ↦ by simp [hz], V.inner_formRep⟩
+  have h_span : W ≤ span ℂ {z | z ∈ W ∧
+      ∃ c : I → ℂ, ∀ x : I, heckeSplit ρ x.1.prop.isSplit x.2 z = c x • z} :=
+    h_unitary.le_span_hecke_eigenvectors (fun w hw ↦ ⟨hw.isSplit, hw.star⟩)
+      (fun w hw ↦ levelSpace_anti (maxCompactAt_le_levelOf hw.notMem_conjClosure))
+      fun w hw i z hz ↦
+        heckeSplit_mem_levelSpace hw.isSplit i
+          (levelSpace_anti (maxCompactAt_le_levelOf hw.notMem_conjClosure) hz)
+          levelOf_le_stdLevel hz
+  rw [eq_top_iff, ← map_le_map_iff_of_injective W.injective_subtype, map_subtype_top]
+  refine h_span.trans (span_le.2 ?_)
+  rintro z ⟨hz, c, hc⟩
+  let y : W := ⟨z, hz⟩
+  let q x := inner ℂ y ((heckeOperatorAtChosenLevel u l x).val V y) / inner ℂ y y
+  let eigenSpace (d : FinPlace E × ℕ → ℂ) :=
+    ⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel u l x).val V).eigenspace (d x)
+  have hq : y ∈ eigenSpace q := by
+    refine (mem_iInf _).2 fun x ↦ End.mem_eigenspace_iff.2 ?_
+    exact heckeOperatorAtChosenLevel_apply_eq_rayleigh_smul u l V y
+      (fun w hw i ↦ ⟨c (⟨w, hw⟩, i), hc (⟨w, hw⟩, i)⟩) x
+  exact mem_map_of_mem (mem_iSup_of_mem (p := eigenSpace) q hq)
+
+/-- A simultaneous eigenvector for the Hecke operators at principal level
+evaluates the Hecke polynomial at each split place away from the level. -/
+lemma hasHeckePolynomial_of_mem_iInf_eigenspace_heckeOperatorAtChosenLevel
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {s : n → ℤˣ} (u : J → FinPlace E) (l : NumberField.InfinitePlace E → n → ℤ)
+    (V : Space E n s) {p : FinPlace E × ℕ → ℂ}
+    {y : V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1} {w : FinPlace E}
+    (hy : y ∈ ⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel u l x).val V).eigenspace (p x))
+    (hw : IsSplitOffLevel (Set.range u) w) :
+    HasHeckePolynomial (V.formRep (typeKernel l s)) hw.isSplit
+      (heckePolyEval n w fun i : ℕ ↦ p (w, i)) y.val := by
+  refine hasHeckePolynomial_of_heckeSplit
+    (levelSpace_anti (maxCompactAt_le_levelOf hw.notMem_conjClosure) y.prop) fun i ↦ ?_
+  have h_eigen := End.mem_eigenspace_iff.1 ((mem_iInf _).1 hy (w, i))
+  rw [← coe_heckeOperatorAtChosenLevel_apply u l V hw, h_eigen, coe_smul]
+
+/-- Multiplying a Hecke operator by an affine factor of one of the chosen
+operators acts on a simultaneous eigenvector by the corresponding scalar factor. -/
+lemma smul_mul_heckeOperatorAtChosenLevel_sub_smul_apply_of_mem_iInf_eigenspace
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {s : n → ℤˣ} (u : J → FinPlace E) (l : NumberField.InfinitePlace E → n → ℤ)
+    (V : Space E n s) {d : FinPlace E × ℕ → ℂ}
+    {y : V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1}
+    (hy : y ∈ ⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel u l x).val V).eigenspace (d x))
+    (T : (sphericalHeckeActionOnForms (Gf.trivialOn n (Set.range u)) (levelOf u ⊥) l).range)
+    (x : FinPlace E × ℕ) (a b : ℂ) :
+    let Tₓ := heckeOperatorAtChosenLevel u l x
+    (a • (T * Tₓ - b • T)).val V y = (a * (d x - b)) • T.val V y := by
+  intro Tₓ
+  have h_eigen : Tₓ.val V y = d x • y := End.mem_eigenspace_iff.1 ((mem_iInf _).1 hy x)
+  simp [h_eigen, ← sub_smul, ← mul_smul]
+
+/-- Only finitely many simultaneous eigenspaces meet a given submodule
+nontrivially in a finite-dimensional space. -/
+lemma finite_setOf_inf_iInf_eigenspace_ne_bot {K I M : Type*} [Field K]
+    [AddCommGroup M] [Module K M] [Module.Finite K M]
+    (T : I → End K M) (N : Submodule K M) :
+    {d : I → K | N ⊓ (⨅ x : I, (T x).eigenspace (d x)) ≠ ⊥}.Finite := by
+  have h_indep : iSupIndep (fun d : I → K ↦ ⨅ x : I, (T x).eigenspace (d x)) :=
+    iSupIndep.iInf _ fun x ↦ (T x).eigenspaces_iSupIndep
+  exact finite_ne_bot_of_iSupIndep (h_indep.mono fun _ ↦ inf_le_right)
+
+/-- A list of normalized separating factors acts on a simultaneous eigenvector
+by the product of the corresponding scalar factors. -/
+lemma heckeSeparatingProduct_apply_of_mem_iInf_eigenspace
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {s : n → ℤˣ} (u : J → FinPlace E) (l : NumberField.InfinitePlace E → n → ℤ)
+    (V : Space E n s) {d : FinPlace E × ℕ → ℂ}
+    {y : V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1}
+    (hy : y ∈ ⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel u l x).val V).eigenspace (d x))
+    (q : FinPlace E × ℕ → ℂ) (coordinates : List ((FinPlace E × ℕ → ℂ) × (FinPlace E × ℕ))) :
+    let T := coordinates.foldr (fun (e, x) T ↦
+      (q x - e x)⁻¹ • (T * heckeOperatorAtChosenLevel u l x - e x • T)) 1
+    T.val V y = (coordinates.map (fun (e, x) ↦ (q x - e x)⁻¹ * (d x - e x))).prod • y := by
+  induction coordinates with
+  | nil => simp
+  | cons ex coordinates ih =>
+    obtain ⟨e, x⟩ := ex
+    simp only [List.foldr_cons]
+    rw [smul_mul_heckeOperatorAtChosenLevel_sub_smul_apply_of_mem_iInf_eigenspace u l V hy, ih]
+    simp only [List.map_cons, List.prod_cons, smul_smul]
+
+end AutomorphicForm
+
 namespace New
 
 open Submodule MonoidAlgebra Representation Gf Module ComplexOrder
@@ -109,19 +231,52 @@ lemma exists_separatingCoordinateProduct {I K : Type*} [Field K]
       List.mem_map.mpr ⟨(d, x), hx, by simp⟩
     exact List.prod_eq_zero h_zero
 
-namespace Data
+end New
+
+namespace AutomorphicForm
+
+open Module Submodule
+
+open scoped Classical in
+/-- A finite set of eigensystems admits a common separating Hecke product
+for every signature and hermitian space at the chosen level. -/
+lemma exists_heckeSeparatingProduct_coordinates_atChosenLevel
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (u : J → FinPlace E) (l : NumberField.InfinitePlace E → n → ℤ)
+    (q : FinPlace E × ℕ → ℂ) (F : Finset (FinPlace E × ℕ → ℂ)) :
+    ∃ coordinates : List ((FinPlace E × ℕ → ℂ) × (FinPlace E × ℕ)),
+      let T := coordinates.foldr (fun (e, x) T ↦
+        (q x - e x)⁻¹ • (T * heckeOperatorAtChosenLevel u l x - e x • T)) 1
+      ∀ d ∈ insert q F, ∀ {s : n → ℤˣ} {V : Space E n s},
+        ∀ y : V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1,
+          y ∈ (⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel u l x).val V).eigenspace (d x)) →
+          T.val V y = if d = q then y else 0 := by
+  obtain ⟨coordinates, h_coordinates⟩ := New.exists_separatingCoordinateProduct q F
+  refine ⟨coordinates, ?_⟩
+  intro T d hd s V y hy
+  rw [heckeSeparatingProduct_apply_of_mem_iInf_eigenspace u l V hy q coordinates, h_coordinates d hd]
+  split_ifs <;> simp
+
+end AutomorphicForm
+
+/-! ## Standard data -/
+
+namespace New.Data
+
+open Submodule MonoidAlgebra Representation Gf Module ComplexOrder
 
 variable {P : Parameters} (D : Data P) {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s)
 
 /-- The part of the forms of principal level on `V` for the eigensystem `p`: the forms on which
-each `D.heckeOperator (w, i)` acts by the scalar `p (w, i)`. -/
+the Hecke operator at each `(w, i)` acts by the scalar `p (w, i)`. -/
 def eigenPart (p : FinPlace D.E × ℕ → ℂ) : Submodule ℂ (D.PrincipalForm V) :=
-  ⨅ x : FinPlace D.E × ℕ, ((D.heckeOperator x).val V).eigenspace (p x)
+  ⨅ x : FinPlace D.E × ℕ, ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V).eigenspace (p x)
 
 /-- A principal form lies in `eigenPart V p` exactly when each Hecke operator at `x` acts on it
 by the scalar `p x`. -/
 lemma mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V} :
-    y ∈ D.eigenPart V p ↔ ∀ x : FinPlace D.E × ℕ, (D.heckeOperator x).val V y = p x • y := by
+    y ∈ D.eigenPart V p ↔ ∀ x : FinPlace D.E × ℕ,
+      (heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V y = p x • y := by
   simp only [eigenPart, mem_iInf, End.mem_eigenspace_iff]
 
 /-- Let `w` be a split place such that neither it nor its conjugate is a chosen place above the
@@ -130,19 +285,12 @@ level `M`, let `q` be the norm of `w` and `r` the number of elements of `D.RowIn
 complex `X` the operator `∑_{i ≤ r} (-X)^i q^{i(i-1)/2} T_{w,i}`, the Hecke polynomial at `X`,
 multiplies it by `∑_{i ≤ r} (-X)^i q^{i(i-1)/2} p (w, i)`. -/
 lemma hasHeckePolynomial_of_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
-    {w : FinPlace D.E} (hy : y ∈ D.eigenPart V p) (hw : D.IsSplitOffLevel w) :
+    {w : FinPlace D.E} (hy : y ∈ D.eigenPart V p)
+    (hw : AutomorphicForm.IsSplitOffLevel (Set.range (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)) w) :
     HasHeckePolynomial (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit
       (heckePolyEval D.RowIndex w fun i : ℕ ↦ p (w, i)) y.val :=
-  hasHeckePolynomial_of_heckeSplit (D.principalForm_le_sphericalAt V hw y.prop) fun i ↦ by
-    rw [← D.coe_heckeOperator_apply V hw, (D.mem_eigenPart V).1 hy, coe_smul]
-
-/-- Let `T` be in the Hecke algebra, `T_x = D.heckeOperator x` for a pair `x = (w, i)`, and `a, b`
-complex numbers. On a form `y` of principal level with eigensystem `d`, the operator
-`a (T T_x - b T)` acts as `a (d x - b) T`. -/
-lemma smul_mul_heckeOperator_sub_smul_apply {d : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
-    (hy : y ∈ D.eigenPart V d) (T : D.heckeAlgebra) (x : FinPlace D.E × ℕ) (a b : ℂ) :
-    (a • (T * D.heckeOperator x - b • T)).val V y = (a * (d x - b)) • T.val V y := by
-  simp [(D.mem_eigenPart V).1 hy x, ← sub_smul, ← mul_smul]
+  hasHeckePolynomial_of_mem_iInf_eigenspace_heckeOperatorAtChosenLevel
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW V hy hw
 
 /-- Multiply the normalized Hecke factors for a list of pairs of competing eigensystems and
 coordinates. The former name `heckeProjection` referred to the projection onto `q` obtained
@@ -150,43 +298,9 @@ when the listed coordinates distinguish `q` from all competing eigensystems unde
 consideration. -/
 noncomputable def heckeSeparatingProduct (q : FinPlace D.E × ℕ → ℂ)
     (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) : D.heckeAlgebra :=
-  coordinates.foldr (fun (e, x) T ↦ (q x - e x)⁻¹ • (T * D.heckeOperator x - e x • T)) 1
-
-/-- Prepending a coordinate multiplies the previous operator by its normalized factor. -/
-lemma heckeSeparatingProduct_cons (q e : FinPlace D.E × ℕ → ℂ) (x : FinPlace D.E × ℕ)
-    (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) :
-    D.heckeSeparatingProduct q ((e, x) :: coordinates) =
-      (q x - e x)⁻¹ • (D.heckeSeparatingProduct q coordinates * D.heckeOperator x -
-        e x • D.heckeSeparatingProduct q coordinates) :=
-  rfl
-
-/-- On an eigenvector with system `d`, an arbitrary list of separating factors acts by the
-product of their scalars `(q x - e x)⁻¹ * (d x - e x)`. -/
-lemma heckeSeparatingProduct_apply_eigenPart {d : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
-    (hy : y ∈ D.eigenPart V d) (q : FinPlace D.E × ℕ → ℂ)
-    (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) :
-    (D.heckeSeparatingProduct q coordinates).val V y =
-      (coordinates.map (fun (e, x) ↦ (q x - e x)⁻¹ * (d x - e x))).prod • y := by
-  induction coordinates with
-  | nil => simp [heckeSeparatingProduct]
-  | cons hx coordinates ih =>
-    obtain ⟨e, x⟩ := hx
-    rw [heckeSeparatingProduct_cons, D.smul_mul_heckeOperator_sub_smul_apply V hy, ih]
-    simp only [List.map_cons, List.prod_cons, smul_smul]
-
-open scoped Classical in
-/-- For an eigensystem `q` and a finite set `F` of eigensystems, a list of separating coordinates
-gives a Hecke operator that acts as the identity on the `q`-part of every `V` and as zero on the
-`d`-part for every `d ∈ F` other than `q`. -/
-lemma exists_heckeSeparatingProduct_coordinates (q : FinPlace D.E × ℕ → ℂ)
-    (F : Finset (FinPlace D.E × ℕ → ℂ)) :
-    ∃ coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ)), ∀ d ∈ insert q F,
-      ∀ {s : D.RowIndex → ℤˣ} {V : Space D.E D.RowIndex s}, ∀ y ∈ D.eigenPart V d,
-        (D.heckeSeparatingProduct q coordinates).val V y = if d = q then y else 0 := by
-  obtain ⟨coordinates, h_coordinates⟩ := exists_separatingCoordinateProduct q F
-  refine ⟨coordinates, fun d hd s V y hy ↦ ?_⟩
-  rw [D.heckeSeparatingProduct_apply_eigenPart V hy, h_coordinates d hd]
-  split_ifs <;> simp
+  coordinates.foldr (fun (e, x) T ↦
+    let Tₓ : D.heckeAlgebra := heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x
+    (q x - e x)⁻¹ • (T * Tₓ - e x • T)) 1
 
 /-- The forms of principal level with eigensystem `p` are stable under the group algebra of
 `D.chosenGL`. -/
@@ -194,77 +308,44 @@ lemma principalRep_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.Princi
     (hy : y ∈ D.eigenPart V p) (x : ℂ[D.chosenGL]) :
     (D.principalRep V).asAlgebraHom x y ∈ D.eigenPart V p := by
   refine (D.mem_eigenPart V).2 fun z ↦ ?_
-  rw [← End.mul_apply, (D.commute_heckeAlgebra_principalRep V _ x).eq, End.mul_apply,
-    (D.mem_eigenPart V).1 hy z, map_smul]
+  have h_comm : Commute ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW z).val V)
+      ((D.principalRep V).asAlgebraHom x) :=
+    commute_sphericalHeckeActionOnForms_levelRep_bot (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW
+      (heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW z) V x
+  rw [← End.mul_apply, h_comm.eq, End.mul_apply, (D.mem_eigenPart V).1 hy z, map_smul]
 
 /-- The simultaneous eigenspaces for distinct Hecke eigensystems are linearly independent. -/
 lemma iSupIndep_eigenPart : iSupIndep (D.eigenPart V) :=
-  iSupIndep.iInf _ fun x ↦ End.eigenspaces_iSupIndep ((D.heckeOperator x).val V)
+  iSupIndep.iInf _ fun x ↦
+    End.eigenspaces_iSupIndep ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V)
 
 /-- If the forms of principal level on `V` are finite-dimensional, only finitely many Hecke
 eigensystems occur in a subspace `N`. -/
 lemma finite_setOf_inf_eigenPart_ne_bot [Module.Finite ℂ (D.PrincipalForm V)]
     (N : Submodule ℂ (D.PrincipalForm V)) :
     {p : FinPlace D.E × ℕ → ℂ | N ⊓ D.eigenPart V p ≠ ⊥}.Finite :=
-  finite_ne_bot_of_iSupIndep ((D.iSupIndep_eigenPart V).mono fun _ ↦ inf_le_right)
+  AutomorphicForm.finite_setOf_inf_iInf_eigenspace_ne_bot
+    (fun x ↦ (heckeOperatorAtChosenLevel
+      (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V) N
 
 /-- The Rayleigh quotient `⟨y, T_x y⟩ / ⟨y, y⟩` of the Hecke operator `T_x`, with value
 `0` for `y = 0`. The former name `heckeEigenvalue` referred to the value of this quotient
 on a nonzero eigenvector. -/
 noncomputable def heckeRayleighQuotient (y : D.PrincipalForm V) (x : FinPlace D.E × ℕ) : ℂ :=
-  inner ℂ y ((D.heckeOperator x).val V y) / inner ℂ y y
-
-/-- Let `y` be a form of principal level on `V` that is an eigenvector of the Hecke operator
-`T_{w,i}` for every `i` and every split place `w` away from the level `M`. Then `y` lies in
-`D.eigenPart V p` for the eigensystem given by the Hecke pairings. -/
-lemma heckeRayleighQuotient_spec {y : D.PrincipalForm V}
-    (hy : ∀ (w : FinPlace D.E) (hw : D.IsSplitOffLevel w) (i : ℕ), ∃ c : ℂ,
-      heckeSplit (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit i y = c • y.val) :
-    y ∈ D.eigenPart V (D.heckeRayleighQuotient V y) := by
-  have h_eigen (x : FinPlace D.E × ℕ) : ∃ c : ℂ, (D.heckeOperator x).val V y = c • y := by
-    obtain ⟨w, i⟩ := x
-    by_cases hw : D.IsSplitOffLevel w
-    · obtain ⟨c, hc⟩ := hy w hw i
-      exact ⟨c, Subtype.ext (by rw [D.coe_heckeOperator_apply V hw, hc, coe_smul])⟩
-    · exact ⟨0, by simp [D.heckeOperator_eq_zero_of_not_splitOffLevel (w, i) hw]⟩
-  refine (D.mem_eigenPart V).2 fun x ↦ ?_
-  by_cases h_zero : y = 0
-  · simp [h_zero]
-  · obtain ⟨c, hc⟩ := h_eigen x
-    have h_value : D.heckeRayleighQuotient V y x = c := by
-      rw [heckeRayleighQuotient, hc, inner_smul_right,
-        mul_div_cancel_right₀ _ (inner_self_ne_zero.2 h_zero)]
-    rwa [h_value]
+  inner ℂ y ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V y) / inner ℂ y y
 
 /-- Let `D` be admissible data with CM field `E = D.E`, and `V` a hermitian space over `E` with
 signs `s` at the infinite places. An eigensystem `p` assigns a complex number `p (w, i)` to each
 finite place `w` of `E` and natural number `i`, and `D.eigenPart V p` consists of the forms of
-principal level on `V` on which each `D.heckeOperator (w, i)` acts by `p (w, i)`. If the forms of
+principal level on `V` on which the Hecke operator at each `(w, i)` acts by `p (w, i)`. If the forms of
 principal level on `V` are finite-dimensional, they are the sum of these parts over all `p`. -/
 lemma iSup_eigenPart_eq_top (D : Data P) {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s)
     [Module.Finite ℂ (D.PrincipalForm V)] :
     ⨆ p : FinPlace D.E × ℕ → ℂ, D.eigenPart V p = ⊤ := by
-  -- By the spectral theorem for the commuting normal operators `T_{w,i}`, the forms of principal
-  -- level lie in the span of their joint eigenvectors.
-  let ρ := V.formRep (typeKernel D.paramW s)
-  let I : Type := {w : FinPlace D.E // D.IsSplitOffLevel w} × ℕ
-  have h_unitary : IsUnitary ρ (innerₛₗ ℂ) := ⟨fun z hz ↦ by simp [hz], V.inner_formRep⟩
-  have h_span : D.PrincipalForm V ≤ span ℂ {z | z ∈ D.PrincipalForm V ∧
-      ∃ c : I → ℂ, ∀ x : I, heckeSplit ρ x.1.prop.isSplit x.2 z = c x • z} :=
-    h_unitary.le_span_hecke_eigenvectors (fun w hw ↦ ⟨hw.isSplit, hw.star⟩)
-      (fun w hw ↦ D.principalForm_le_sphericalAt V hw)
-      fun w hw i z hz ↦ D.heckeSplit_mem_principalForm V hw i hz
-  rw [eq_top_iff, ← map_le_map_iff_of_injective (D.PrincipalForm V).injective_subtype,
-    map_subtype_top]
-  refine h_span.trans (span_le.2 ?_)
-  -- Each joint eigenvector `z` lies in the part of some eigensystem.
-  rintro z ⟨hz, c, hc⟩
-  have hp := D.heckeRayleighQuotient_spec V (y := ⟨z, hz⟩)
-    fun w hw i ↦ ⟨c (⟨w, hw⟩, i), hc (⟨w, hw⟩, i)⟩
-  exact mem_map_of_mem (mem_iSup_of_mem _ hp)
+  exact AutomorphicForm.iSup_iInf_eigenspace_heckeOperatorAtChosenLevel_eq_top
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW V
+    (h_dim := inferInstanceAs (Module.Finite ℂ (D.PrincipalForm V)))
 
-end Data
-
-end New
+end New.Data
 
 end

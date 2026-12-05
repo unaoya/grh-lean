@@ -25,19 +25,20 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
-namespace New.Data
+namespace ThetaLift
 
-open Finset Real Parameters Stirling
+open Finset Real
 
 /-- The norm exponent for one translate, from the vacuum bound, the number of jet
 variables, and the Schur growth exponent of the rows. -/
-noncomputable def jetMapConjugateExponent {P : Parameters} (D : Data P) (j : ℕ) : ℝ :=
-  P.vacuumConjugateExponent D.towerExp (D.n (j + 1) * D.n j) +
-    Fintype.card (P.Φ D.towerExp) * (D.n (j + 1) * D.n j) * log (2 * ((D.a : ℝ) + 1) + 2) +
-    ((∑ τ : D.Φ, ∑ i ∈ range (D.n j),
-      (diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i) : ℝ) /
-        (D.a + 1)) + D.rowSizeSum j) / 2
+def jetMapConjugateExponentAt {Φ : Type} [Fintype Φ]
+    (vacuum : ℝ) (sourceRank targetRank a : ℕ) (ranks : Φ → ℕ) (columns : Φ → ℕ → ℕ)
+    (jetSize : ℕ → ℝ) : ℝ :=
+  vacuum +
+    Fintype.card Φ * (targetRank * sourceRank) * log (2 * ((a : ℝ) + 1) + 2) +
+    ((∑ τ : Φ, ∑ i ∈ range sourceRank, (diagramWeight ranks columns (τ, i) : ℝ) / (a + 1)) +
+      rowSizeSumAt sourceRank targetRank columns jetSize) / 2
 
-end New.Data
+end ThetaLift
 
 end

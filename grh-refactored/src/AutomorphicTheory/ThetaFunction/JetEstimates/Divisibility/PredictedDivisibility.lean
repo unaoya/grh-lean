@@ -2,11 +2,10 @@ module
 
 public import AutomorphicTheory.ThetaFunction.YoungDiagram.General.DiagramWeightBounds
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeNotation
-public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 
 /-! # Predicted divisibility for a truncated diagram -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

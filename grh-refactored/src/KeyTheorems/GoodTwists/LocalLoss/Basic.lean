@@ -3,7 +3,6 @@ module
 public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.LocalConditions
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
-public import New.Setting.Data
 public import KeyTheorems.GoodTwists.Ribet.RelationsGraph
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts -- shake: keep
 public import KeyTheorems.GoodTwists.Selmer.LocalRelations
@@ -45,10 +44,8 @@ this proof; sources of the inputs are in Lib.PadicHodge.BlochKato.
 See `GaloisRepresentations.PadicHodge.BlochKato` and `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
-namespace New.Selmer
-end New.Selmer
 namespace NumberFields.Selmer.IsCompletionGroup
 end NumberFields.Selmer.IsCompletionGroup
 
@@ -57,17 +54,6 @@ end NumberFields.Selmer.IsCompletionGroup
 open GoodTwists
 
 noncomputable section
-
-namespace New
-namespace Selmer
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
-end New.Selmer
-namespace NumberFields.Selmer.IsCompletionGroup
-open New.Selmer
-end NumberFields.Selmer.IsCompletionGroup
-namespace New.Selmer
-end Selmer
-end New
 
 namespace GoodTwists
 namespace Selmer
@@ -248,7 +234,7 @@ lemma tateTwist_smul [CMFieldWithRoot5040 E] {O : CoeffRing p} {A : ClosurePlace
 
 variable [PadicIso p]
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer NumberFields.Selmer.IsCompletionGroup in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer NumberFields.Selmer.IsCompletionGroup in
 open NumberFields.Selmer.IsCompletionGroup in
 /-- Let `j : Γ → Gp p` be an open embedding whose image is the group of elements that fix `e E`
 pointwise (`IsCompletionGroup e j`). Then `g` and `g'` give the same complex embedding
@@ -259,7 +245,7 @@ lemma _root_.NumberFields.Selmer.IsCompletionGroup.complexEmbeddingOf_eq_iff (hj
   -- the left side says that `g⁻¹` and `g'⁻¹` agree on `e E`, the right that `g * g'⁻¹` fixes it
   simp [complexEmbeddingOf, g.symm_apply_eq, eq_comm, RingHom.ext_iff, h_range]
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer NumberFields.Selmer.IsCompletionGroup in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer NumberFields.Selmer.IsCompletionGroup in
 open NumberFields.Selmer.IsCompletionGroup in
 /-- Let `j : Γ → Gp p` be an open embedding whose image is the group of elements that fix `e E`
 pointwise. The index of this image is the number of distinct complex embeddings

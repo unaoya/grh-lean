@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.Exchange.Squares.GridTurnMatrixLaws
+public import Representations.DiscreteSeries.YoungDiagram.General.GridIndices
 
 /-!
 # Matching and transferring path data across a grid turn
@@ -9,7 +10,7 @@ public import KeyTheorems.Exchange.Squares.GridTurnMatrixLaws
 Source: undetermined.
 -/
 
-open Exchange Finset Fintype Function Matrix MatrixAlgebra New.Data
+open DiscreteSeries Exchange Finset Fintype Function Matrix MatrixAlgebra
 
 @[expose] public section
 
@@ -239,3 +240,41 @@ lemma sum_eq_of_squareLaw (hc : c.IsTurn G χ w) {Ψ : GridEdgeTuple R ι → �
 end IsTurn
 
 end ThetaLift.GridCorner
+
+namespace ThetaLift.GridCorner.IsTurn
+
+variable {I R : Type} [Fintype I] [DecidableEq I] [CommRing R] [Fintype R] {t j : ℕ}
+
+local notation "Node" => (fun p : GridNode ↦
+  GridNodeIndex I t (Prod.fst p) (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p)))
+
+local instance : ∀ p : GridNode, Fintype (Node p) := fun _ ↦ inferInstance
+local instance : ∀ p : GridNode, DecidableEq (Node p) := fun _ ↦ inferInstance
+
+/-- If the column pairing is the Fourier sum of the row pairings, the square law transfers the
+column period sum to the row period sum, with the two factors from these identities. -/
+lemma periodSum_eq_of_columnFourier_and_squareLaw
+    {corner : GridCorner Node (GridNodeIndex I t false (j + 1) j) Unit}
+    {G : Subgroup (GridNodeFamily R Node)} {χ : GridNode × GridNode → MulChar R ℂ}
+    {w : Finset (GridNode × GridNode)} (hc : corner.IsTurn G χ w)
+    {Ψ Ψ' : GridEdgeTuple R Node → ℂ} {ψ : AddChar R ℂ}
+    {σ : Node corner.low ⊕ Node corner.high ≃ Node corner.fst ⊕ GridNodeIndex I t false (j + 1) j}
+    {J : Type} {c C : ℂ}
+    {L : J → Matrix (Node corner.high) (Node corner.fst ⊕ GridNodeIndex I t false (j + 1) j) R → ℂ}
+    {L' : J → Matrix (Node corner.fst ⊕ GridNodeIndex I t false (j + 1) j) (Node corner.low) R → ℂ}
+    {f : GridEdgeTuple R Node → Matrix Unit (GridNodeIndex I t false (j + 1) j) R → J}
+    {columnValue : GridEdgeTuple R Node → ℂ}
+    (h_column : ∀ S, columnValue S = c * ∑ v',
+      ψ (v' * corner.oldColumn S).trace * L' (f S v') (corner.oldMatrix S))
+    (h_law : ∀ i, SquareLaw (corner.matchingCharacter χ) σ C (L i) (L' i))
+    (h_match : ∀ S v', AreMatched ⊤ σ (corner.matchingCharacter χ)
+      (fun X ↦ Ψ (corner.newTuple S X v')) (corner.columnFourier ψ Ψ' S v'))
+    (hf : DependsOn f w) :
+    ∑ S ∈ gridTuplesOn R Node (corner.oldEdges w), Ψ' S * columnValue S =
+      c * (C * ∑ S ∈ gridTuplesOn R Node (corner.newEdges w),
+        Ψ S * L (f S (corner.newRow S)) (corner.newMatrix S)) := by
+  rw [← hc.sum_eq_of_squareLaw h_match h_law hf, mul_sum]
+  refine sum_congr rfl fun S _ ↦ ?_
+  rw [h_column, mul_left_comm]
+
+end ThetaLift.GridCorner.IsTurn

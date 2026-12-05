@@ -107,15 +107,16 @@ lemma isFrob_familyPlaceIndex {x : I → FrobeniusDatum E} {u : FinPlace (maxima
   exact isFrob_of_primeBelowPlus_eq _ h_prime
 
 variable (p) in
-/-- The set `S₀` of the primes of `F` above `p` or below a member of the finite family `x`. -/
-def familyPrimes [Finite I] (x : I → FrobeniusDatum E) :
+/-- The set `S₀` of the primes of `F` above `p` or below a member of the finite family `x`.
+The former name `familyPrimes` referred to the primes below the given family. -/
+def placesAbovePOrBelowFamily [Finite I] (x : I → FrobeniusDatum E) :
     Finset (FinPlace (maximalRealSubfield E)) :=
   (Set.toFinite (placesDividing (maximalRealSubfield E) p ∪
     Set.range fun i : I ↦ primeBelowPlus (x i).place)).toFinset
 
-lemma mem_familyPrimes [Finite I] {x : I → FrobeniusDatum E}
+lemma mem_placesAbovePOrBelowFamily [Finite I] {x : I → FrobeniusDatum E}
     {u : FinPlace (maximalRealSubfield E)} :
-    u ∈ familyPrimes p x ↔
+    u ∈ placesAbovePOrBelowFamily p x ↔
       (p : 𝓞 (maximalRealSubfield E)) ∈ u.asIdeal ∨ ∃ i : I, primeBelowPlus (x i).place = u :=
   Set.Finite.mem_toFinset _
 
@@ -168,12 +169,12 @@ def kummerSetting [Finite I] {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuS
   ρ_eq_one_of_isComplexConj hc :=
     tateTwistPlus_ρ_eq_one e (cyclotomicPlusMod_eq_one ν
       (cyclotomicPlus_eq_one_of_isComplexConj hc))
-  localPrimes := familyPrimes p x
+  localPrimes := placesAbovePOrBelowFamily p x
   unramified := by
     rintro g ⟨u, hu, hg⟩
     exact tateTwistPlus_ρ_eq_one e (cyclotomicPlusMod_eq_one ν
       (cyclotomicPlus_eq_one_of_mem_inertiaAbove
-      ⟨u, fun hℓ ↦ hu (mem_familyPrimes.2 (.inl hℓ)), hg⟩))
+      ⟨u, fun hℓ ↦ hu (mem_placesAbovePOrBelowFamily.2 (.inl hℓ)), hg⟩))
   place := familyPlace x
   isPlaceOver := isPlaceOver_familyPlace
   allowed u := .pi {g | (p : 𝓞 (maximalRealSubfield E)) ∈ u.asIdeal → cyclotomicPlus p E g = 1} ⊥
@@ -182,7 +183,7 @@ def kummerSetting [Finite I] {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuS
     have g_triv : cyclotomicPlusMod p E ν g = 1 := by
       by_cases hℓ : (p : 𝓞 (maximalRealSubfield E)) ∈ u.asIdeal
       exacts [cyclotomicPlusMod_eq_one ν (hg hℓ), cyclotomicPlusMod_eq_one_of_mem_decompGroup hx
-        ((mem_familyPrimes.1 hu).resolve_left hℓ) hℓ g.property]
+        ((mem_placesAbovePOrBelowFamily.1 hu).resolve_left hℓ) hℓ g.property]
     change (tateTwistPlus p E ν e).ρ g a - a = 0
     simp [tateTwistPlus_ρ_eq_one e g_triv]
 
@@ -310,7 +311,7 @@ lemma two_nsmul_comp_ofGalPlus_mem_cocycles {ν e : ℕ} {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} {hx : ∀ i : I, IsNuSplitPlace ν (x i)} {z : Gal(Ω/E) → ZMod (p ^ ν)}
     (hz : z ∈ Z1 (charRep (ZMod (p ^ ν)) (cyclotomicCharMod Ω (p ^ ν) ^ e)⁻¹))
     (h_even : ∀ g : Gal(Ω/E), z (conjGal g) = z g) {P : Set (FinPlace (maximalRealSubfield E))}
-    (hP : ∀ u ∈ familyPrimes p x, u ∉ P)
+    (hP : ∀ u ∈ placesAbovePOrBelowFamily p x, u ∉ P)
     (h_unr : ∀ g ∈ inertiaAbove (primeBelowPlus ⁻¹'
       (placesDividing (maximalRealSubfield E) p ∪ P)ᶜ), z g = 0)
     (h_loc : ∀ g ∈ shaLocalSet p E 1, z g = 0) (h_frob : ∀ i : I, z (x i).frob = 0) :
@@ -344,12 +345,12 @@ lemma two_nsmul_comp_ofGalPlus_mem_cocycles {ν e : ℕ} {I : Type} [Finite I]
     rw [h_sq g hg_cyc, ← hs]
     simpa [X] using hs_zero
   -- Below `x`: inertia and a Frobenius element topologically generate the decomposition group.
-  have h_below {u : FinPlace (maximalRealSubfield E)} (hu : u ∈ familyPrimes p x)
+  have h_below {u : FinPlace (maximalRealSubfield E)} (hu : u ∈ placesAbovePOrBelowFamily p x)
       (hℓ : (p : 𝓞 (maximalRealSubfield E)) ∉ u.asIdeal) {g : Gal(Ω/maximalRealSubfield E)}
       (hg : g ∈ decompGroup Gal(Ω/maximalRealSubfield E) (familyPlace x u)) :
       (2 • X).1 g = 0 := by
     have h_place : IsPlaceOver (familyPlace x u) u := isPlaceOver_familyPlace u
-    have h_below := (mem_familyPrimes.1 hu).resolve_left hℓ
+    have h_below := (mem_placesAbovePOrBelowFamily.1 hu).resolve_left hℓ
     let i := familyPlaceIndex h_below
     have hi := isFrob_familyPlaceIndex h_below
     refine Z1.eq_zero_on_decompGroup (2 • X) h_place hi
@@ -361,7 +362,7 @@ lemma two_nsmul_comp_ofGalPlus_mem_cocycles {ν e : ℕ} {I : Type} [Finite I]
   refine ⟨⟨(2 • X).2, ?_⟩, ?_, h_complex⟩
   · -- Off `S₀ ∪ P` the prime lies in particular off `p` and `P`.
     rintro g ⟨u, hu, hg⟩
-    exact h_ine g ⟨u, fun h ↦ hu (h.imp_left fun hℓ ↦ mem_familyPrimes.2 (.inl hℓ)), hg⟩
+    exact h_ine g ⟨u, fun h ↦ hu (h.imp_left fun hℓ ↦ mem_placesAbovePOrBelowFamily.2 (.inl hℓ)), hg⟩
   rintro u hu ⟨g, hg⟩ hg_cyc
   by_cases hℓ : (p : 𝓞 (maximalRealSubfield E)) ∈ u.asIdeal
   exacts [h_above hℓ hg (hg_cyc hℓ), h_below hu hℓ hg]
@@ -391,7 +392,7 @@ for `w` that vanishes at the Frobenius elements of `x`. Then `∑ j, ψ(φ_j) ·
 `φ_j` is the Frobenius element of `w j`. -/
 theorem IsKummerMap.sum_eq_zero {ν e : ℕ} {I : Type} [Finite I] {x : I → FrobeniusDatum E}
     {hx : ∀ i : I, IsNuSplitPlace ν (x i)} {T : Finset (FinPlace (maximalRealSubfield E))}
-    {ψ : Gal(Ω/E) → ZMod (p ^ ν)} (hψ : IsKummerMap e hx T ψ) (hT : familyPrimes p x ⊆ T)
+    {ψ : Gal(Ω/E) → ZMod (p ^ ν)} (hψ : IsKummerMap e hx T ψ) (hT : placesAbovePOrBelowFamily p x ⊆ T)
     {J : Type} [Fintype J] {w : J → FrobeniusDatum E} (hw : ∀ j : J, IsNuSplitPlace ν (w j))
     (w_inj : Injective fun j : J ↦ primeBelowPlus (w j).place)
     (w_notMem : ∀ j : J, primeBelowPlus (w j).place ∉ T) {γ : J → Gal(Ω/E)}
@@ -490,7 +491,7 @@ inertia at `w j`. -/
 theorem IsKummerMap.nsmul_apply_tameGenerator_eq_zero {ν e : ℕ} {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} {hx : ∀ i : I, IsNuSplitPlace ν (x i)}
     {T : Finset (FinPlace (maximalRealSubfield E))}
-    {ψ : Gal(Ω/E) → ZMod (p ^ ν)} (hψ : IsKummerMap e hx T ψ) (hT : familyPrimes p x ⊆ T)
+    {ψ : Gal(Ω/E) → ZMod (p ^ ν)} (hψ : IsKummerMap e hx T ψ) (hT : placesAbovePOrBelowFamily p x ⊆ T)
     {J : Type} [Fintype J] {w : J → FrobeniusDatum E} (hw : ∀ i : J, IsNuSplitPlace ν (w i))
     (w_inj : Injective fun i : J ↦ primeBelowPlus (w i).place)
     (w_notMem : ∀ i : J, primeBelowPlus (w i).place ∉ T)
@@ -696,7 +697,7 @@ theorem exists_card_lt_finrank_kummerReductions {ν : ℕ} (hν : 0 < ν) (e : �
     (h_places : 4 ≤ card (InfinitePlace E)) {I : Type} [Fintype I] {x : I → FrobeniusDatum E}
     (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (x_inj : Injective fun i : I ↦ primeBelowPlus (x i).place) :
-    ∃ T : Finset (FinPlace (maximalRealSubfield E)), familyPrimes p x ⊆ T ∧
+    ∃ T : Finset (FinPlace (maximalRealSubfield E)), placesAbovePOrBelowFamily p x ⊆ T ∧
       card I < Module.finrank (ZMod p) (kummerReductions e hx T) := by
   classical
   let D := kummerSetting e hx
@@ -713,7 +714,7 @@ theorem exists_card_lt_finrank_kummerReductions {ν : ℕ} (hν : 0 < ν) (e : �
     (IsAddCyclic.card_nsmulAddMonoidHom_ker (ZMod (p ^ ν)) p).trans
       (by simp [Nat.gcd_eq_right hℓ_dvd])
   obtain ⟨T, hT, h_count⟩ : ∃ T : Finset (FinPlace (maximalRealSubfield E)),
-      familyPrimes p x ⊆ T ∧
+      placesAbovePOrBelowFamily p x ⊆ T ∧
         p ^ (#{u ∈ D.localPrimes | ↑p ∉ u.1} + 1) ≤ Nat.card (D.reductions p T) :=
     -- The last argument is the definition of the local conditions above `p` in `kummerSetting`.
     D.exists_pow_le_card_reductions hℓ_dvd (by rwa [card_infinitePlace_eq_card_infinitePlace E])
@@ -722,7 +723,7 @@ theorem exists_card_lt_finrank_kummerReductions {ν : ℕ} (hν : 0 < ν) (e : �
   refine ⟨T, hT, ?_⟩
   have h_primes : card I ≤ #{u ∈ D.localPrimes | ↑p ∉ u.1} :=
     card_le_card_of_injOn (fun i ↦ primeBelowPlus (x i).place)
-      (by simp [D, kummerSetting, mem_familyPrimes, (hx _).1]) x_inj.injOn
+      (by simp [D, kummerSetting, mem_placesAbovePOrBelowFamily, (hx _).1]) x_inj.injOn
   have h_pow : p ^ (card I + 1) ≤ p ^ Module.finrank (ZMod p) (kummerReductions e hx T) := calc
     _ ≤ p ^ (#{u ∈ D.localPrimes | ↑p ∉ u.1} + 1) := Nat.pow_le_pow_right NeZero.one_le (by gcongr)
     _ ≤ Nat.card (D.reductions p T) := h_count

@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaFunction.IntegralVacuum
+public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.IndicatorValuations
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.GeneralCases
 

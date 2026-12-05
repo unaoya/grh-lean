@@ -3,10 +3,10 @@ module
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
 
 /-!
-# Gluing: the descent of product forms and the denominators
+# Descent of product forms on glued lattices
 
 This file treats forms on the definite space `V = V″ ⊕ V°` glued, in
-`New.LowerBound.ComparisonOperator.GluedLattices`, from a vector for `V″` and a vector for `V°`
+`AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices`, from a vector for `V″` and a vector for `V°`
 across a change of lattice at the chosen places.
 
 The data are a descent pair `O` (`ThetaLift.DescentPair`), with the space `W = O.W` of rank `r`, and a
@@ -23,20 +23,16 @@ the columns of the matrix that is `(1; 0)` on both summands, by `L″_s = {u | s
 handled through the integral matrix `ϖ γ⁻¹`.
 
 This file computes the descent to `W` of product forms on a glued lattice, from which the slices
-of a lift are read off. It also bounds the p-adic gauge of the Cartan product at the point
-`(h, h') γ`.
+of a lift are read off.
 
 ## Main definitions and results
 
-* Slices of lifts. `New.Rows.DividedSplitting.normalizedDescent_productForm`: if `V.IsGlued s L` and
+* Slices of lifts. `New.Rows.DividedSplitting.normalizedDescent_productForm`: if
+  `V.HasBlockNormalisation s L` and
   `b * b' = O.charV`, the descent to `W` of a product form is the complex conjugate of the product
   of `L.weilScalar` with a sum over the congruence group, whose terms are products of a kernel on
   `V″` and one on `V°`. `New.Rows.DividedSplitting.normalizedDescent_stdClassSum_productForm`: the
   same for the sum of product forms over the classes, with `New.Rows.kernelClassSum` on `V″`.
-* The denominators. `New.Rows.DividedSplitting.weylGauge_cartanProduct_le`: for a glued lattice, a
-  natural number `M ≠ 0` divisible by `ϖ` and points `h`, `h'` on the two summands, the gauge of
-  the product of two vectors at the point `(h, h') γ` (with `(h, h')` made block diagonal along
-  `V.ε : N ⊕ m ≃ n`) is at most `‖M‖⁻¹ ^ V.denominatorExponent` times their gauges.
 
 Notions from other files:
 * `ThetaLift.DescentPair`: A descent pair: chosen places and twist places, a space W of rank r with
@@ -58,8 +54,8 @@ Notions from other files:
 
 Source: undetermined. The products of forms arise from the congruence classes of the glued lattices.
 
-See `New.LowerBound.ComparisonOperator.GluingMaps` and
-`New.LowerBound.ComparisonOperator.FirstFactorBounds` for related work.
+See `New.LowerBound.ComparisonOperators.GluingMaps` and
+`New.LowerBound.ComparisonOperators.FirstFactorBounds` for related work.
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -81,7 +77,7 @@ open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows W
 The descent `O.normalizedDescent` pairs a form on `V` with the theta kernel; it is adjoint to the
 lift from `W`. So the slices of a lift are read off from the descents of product forms.
 
-* `New.Rows.DividedSplitting.normalizedDescent_classForm_mul`: the descent of the form supported on
+* `New.Rows.DividedLattice.normalizedDescent_classForm_mul`: the descent of the form supported on
   the class of `h * L.point` is the complex conjugate of the product of `L.weilScalar` with a kernel
   at `h`. The datum of the kernel at `S` is nonzero only when `(ϖ γ⁻¹) S ≡ ϖ (1; 0)` modulo `ϖ²`.
   There it is a product of values of `O.tamePart` on determinants at the places of `Q`.
@@ -166,19 +162,20 @@ lemma idem_mul_mem_of_inv_mul_mem (x : Matrix n r (𝔸f E))
     ← Matrix.mul_assoc, hw, hπ] using mem_Ô.1 h_sum w
 
 omit [DecidableEq N] in
-/-- Let `ϖ` generate the product of the chosen places, with class `V.genResidue` modulo `ϖ²`, let
+/-- Let `ϖ` generate the product of the chosen places, with class `O.genResidue` modulo `ϖ²`, let
 `Q` be the product of the twist places, and let `ι` be the inclusion matrix of `O.incl : r ↪ n`. The
 map `liftFn` extends a function on matrices modulo `ϖ² Q` to adelic vectors `x`, by `0` where `x` is
 not integral at the places of `ϖ² Q`. Consider two functions of `T`, supported on `ϖ T ≡ ϖ ι` and on
 `(ϖ γ⁻¹) T ≡ ϖ ι` modulo `ϖ²`, where `γ = L.point` and `L.reducedScaledInverse` is `ϖ γ⁻¹` modulo `ϖ²`. On
 its support each is the product over the twist places of the residue characters `O.tamePart` at the
 determinant of the rows `O.incl` of `T`. Then the extension of the first at `γ⁻¹ x` equals that of
-the second at `x`. -/
-lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
+the second at `x`. Formerly `New.Rows.DividedSplitting.liftFn_datum_point_inv_mul`. -/
+lemma _root_.New.Rows.DividedLattice.liftFn_datum_point_inv_mul
+    (L : DividedLattice O) (x : n × r → 𝔸f E) :
     (O.levelModulus 2).liftFn
         ((fun T : Matrix n r (O.levelModulus 2).ResidueRing ↦
-          if V.genResidue • T.map reduceToChosenModulusSq =
-              V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
+          if O.genResidue • T.map reduceToChosenModulusSq =
+              O.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
             ∏ i : O.TwistIndex, O.tamePart (O.placeAt (inr i))
               ((T.map (levelResidueAt (inr i))).submatrix O.incl id).det
           else 0) ∘ vecToMatrix)
@@ -186,13 +183,14 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
       (O.levelModulus 2).liftFn
         ((fun T : Matrix n r (O.levelModulus 2).ResidueRing ↦
           if L.reducedScaledInverse * T.map reduceToChosenModulusSq =
-              V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
+              O.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
             ∏ i : O.TwistIndex, O.tamePart ((O.chosenPlace ⊕ᵥ O.twistPlace) (inr i))
               ((T.map (levelResidueAt (inr i))).submatrix O.incl id).det
           else 0) ∘ vecToMatrix) x := by
   classical
   -- Each side is `0` unless its vector, `γ⁻¹ x` or `x`, is integral on the level.
   simp only [liftFn_apply, vecToMatrix, Function.comp_apply, DividedLattice.reducedScaledInverse,
+    DescentPair.genResidue,
     Matrix.map,
     smul_of, ← ext_iff, of_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply, Gf.coe_inv,
     Prod.forall, factor_reduction, modulusResidue_reduction, mul_apply, MulMemClass.mk_mul_mk,
@@ -223,9 +221,9 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
       -- as `genResidue ^ 2 = 0`, the entries of `genIdele ^ 2 γ⁻¹ x` vanish modulo `ϖ²`, so
       -- `γ⁻¹ x` is integral (`reduction_levelModulus_eq_zero_iff`), against `h_inv_mul`.
       refine (h_inv_mul fun i j ↦ ?_).elim
-      simpa [mul_assoc, mul_apply, mul_sum, mul_left_comm, sq,
+      simpa [DescentPair.genResidue, mul_assoc, mul_apply, mul_sum, mul_left_comm, sq,
         reduction_levelModulus_eq_zero_iff.2, ← map_mul, reduction_levelModulus_eq_zero_iff,
-        ← map_sum, Matrix.one_apply] using congrArg (V.genResidue * ·) (h_cond i j)
+        ← map_sum, Matrix.one_apply] using congrArg (O.genResidue * ·) (h_cond i j)
     all_goals rfl
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -241,14 +239,14 @@ characters `O.charW`, `O.charV` of the two spaces, the Fock polynomial `O.fockPo
 conjugate vector, and the following function of `S` modulo `ϖ² Q`. It is `0` unless
 `(ϖ γ⁻¹) S ≡ ϖ • inclMatrix _ O.incl` modulo `ϖ²`, and it is then the product over the twist places,
 those of `Q`, of the residue characters `O.tamePart` at the determinant of the rows `O.incl` of
-`S`. -/
-lemma normalizedDescent_classForm_mul [WeilData E]
-    (v : WeylIndex n O.columnCount → ℂ) (g : G E O.signs) (h : Gf E n) :
+`S`. Formerly `New.Rows.DividedSplitting.normalizedDescent_classForm_mul`. -/
+lemma _root_.New.Rows.DividedLattice.normalizedDescent_classForm_mul [WeilData E]
+    (L : DividedLattice O) (v : WeylIndex n O.columnCount → ℂ) (g : G E O.signs) (h : Gf E n) :
     O.normalizedDescent (classForm O (h * L.point) v) g =
       conj (L.weilScalar * modKernelStdSpace O.W O.charW O.charV (O.levelModulus 2)
         (fun S : Matrix n r (O.levelModulus 2).ResidueRing ↦
           if L.reducedScaledInverse * S.map reduceToChosenModulusSq =
-            V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
+            O.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
           ∏ i : O.TwistIndex, O.tamePart ((O.chosenPlace ⊕ᵥ O.twistPlace) (inr i))
             ((S.map (levelResidueAt (inr i))).submatrix O.incl id).det
           else 0)
@@ -262,18 +260,20 @@ lemma normalizedDescent_classForm_mul [WeilData E]
       detOn (O.levelModulus 2).places L.point.val = detOn (Set.range O.chosenPlace)
         L.point.val := by
     aesop (add simp [places_levelModulus, atPlace_twistPlace_eq_one, Set.Sum.elim_range])
-  rw [normalizedDescent_classForm]
-  -- `erw`: the kernel has the datum and the two points only up to unfolding their pairings.
   -- Write the point as `(g, h) * (1, γ)`, so that `γ` acts on the datum.
-  erw [← mul_one g, ← Prod.one_mk_mul_one_mk, modKernel, ← Prod.mk_mul_mk, pairTheta_mul,
-    pairWeil_integrated_fin, pairWeil_schrodingerOp_of_mem_supportedOn (isConjDisjoint_places _)
+  have h_point : (g, ((1, h * L.point) : G E (1 : n → ℤˣ))) =
+      (g, (1, h)) * ((1, 1), (1, L.point)) := by simp
+  rw [normalizedDescent_classForm, modKernel, h_point, pairTheta_mul]
+  rw [modDatum, pairWeil_integrated_fin,
+    pairWeil_schrodingerOp_of_mem_supportedOn (isConjDisjoint_places _)
       (one_mem _) h_supp_level, h_det]
-  simp [pairTheta, DescentPair.residueBlockDatum, ← V.genResidue_smul_eq_inclMatrix_iff,
+  simp [pairTheta, DescentPair.residueBlockDatum, ← O.genResidue_smul_eq_inclMatrix_iff,
     DividedLattice.weilScalar,
     -elim_inl, -elim_inr, -coe_units_inv]
   congr with x
-  exact V.liftFn_datum_point_inv_mul x
+  exact L.liftFn_datum_point_inv_mul x
 
+omit [DecidableEq n] in
 /-- Let `Y` be invertible modulo `ϖ²` and `1` modulo `ϖ`, let `k = liftMod Y` be its chosen lift to
 an integral unitary point, reduced at a place by `stdLevel.reduceAt`, and let `x` be a matrix modulo
 `ϖ² Q`. Suppose that the rows `S` of `x Y` in `N` satisfy `w S = w ι` modulo `ϖ²`, where
@@ -300,18 +300,18 @@ lemma prod_twist_det_eq_inv_mul_charOfTamePart {s : Matrix a N O.chosenModulusSq
         ∏ᶠ j, O.tamePart ((O.chosenPlace ⊕ᵥ O.twistPlace) j) (levelResidueAt j t) :=
     (finprod_comp_equiv (.trans (.ofInjective _ O.apart.1)
       (.subtypeEquivRight fun _ ↦ by rw [places_levelModulus]))).symm
-  -- The rows `V.genResidue • 1` in `V.stackOverGenScalar s` give `S ≡ inclMatrix V.fixedEmb`
+  -- The rows `O.genResidue • 1` in `V.stackOverGenScalar s` give `S ≡ inclMatrix V.fixedEmb`
   -- modulo `ϖ` for the rows `S` of `x Y` in `N`.
   let S : Matrix N r (O.levelModulus 2).ResidueRing :=
     (x * ((O.levelModulus 2).reductionGL (liftMod Y.val)).val).submatrix (V.ε ∘ inl) id
-  have hS : V.genResidue • S.map reduceToChosenModulusSq =
-      V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing V.fixedEmb := by
+  have hS : O.genResidue • S.map reduceToChosenModulusSq =
+      O.genResidue • inclMatrix O.chosenModulusSq.ResidueRing V.fixedEmb := by
     simpa [S, stackOverGenScalar, ← submatrix_map] using congrArg toRows₂ h_stack_mul_eq
   -- So at the chosen places the rows `V.fixedEmb` of `S` have determinant `1`.
   have h_tame (i : O.ChosenIndex) :
       O.tamePart ((O.chosenPlace ⊕ᵥ O.twistPlace) (inl i))
         (levelResidueAt (inl i) (S.submatrix V.fixedEmb id).det) = 1 := by
-    simp [RingHom.map_det, ← submatrix_map, (V.genResidue_smul_eq_inclMatrix_iff S V.fixedEmb).1 hS,
+    simp [RingHom.map_det, ← submatrix_map, (O.genResidue_smul_eq_inclMatrix_iff S V.fixedEmb).1 hS,
       inclMatrix, -elim_inl]
 
   -- At the places of `Q` the lift of `Y` reduces to `1`.
@@ -329,7 +329,7 @@ variable {s : Matrix a N O.chosenModulusSq.ResidueRing} {b b' : AutChar E}
 open scoped Classical in
 /-- Let `V.ε : N ⊕ m ≃ n` split the standard definite space on `n` as `V″ ⊕ V°`, with indices `N`
 and `m`. Let `ϖ` generate the product of the chosen places, let the lattice `L` with point `γ` be
-glued for `s` (`IsGlued`), and let the characters `b`, `b'` have product `O.charV`. The product form
+block normalisable for `s`, and let the characters `b`, `b'` have product `O.charV`. The product form
 is the form supported on the class of `diag(h, h') γ` built from the Cartan product of `y` and `η`.
 Its descent to `O.W` is, at `g`, the complex conjugate of `L.weilScalar = χ(δ) / √|δ| ^ #r` (`δ` the
 determinant of `γ` at the chosen places, `χ` attached to `O.charW`) times a sum over `Y` in
@@ -343,7 +343,7 @@ determinant of the rows `e = V.fixedEmb` of `σ` if `w σ ≡ w * inclMatrix _ e
 * On `V°`, at `h'`: the datum is the indicator of the inclusion matrix of `z : r ↪ m`, and the
 polynomial is that of `star η` in the basis vectors of sign `-1`. -/
 lemma normalizedDescent_productForm [DecidableEq m] [Fintype a] [WeilData E]
-    (hL : V.IsGlued s L) (hb : b * b' = O.charV) (h : Gf E N)
+    (hL : V.HasBlockNormalisation s L) (hb : b * b' = O.charV) (h : Gf E N)
     (h' : Gf E m) (y : WeylIndex N O.colsPlus → ℂ) (η : WeylIndex m O.colsMinus → ℂ)
     (g : G E O.signs) :
     O.normalizedDescent (V.productForm L (h, h') y η) g =
@@ -360,7 +360,7 @@ lemma normalizedDescent_productForm [DecidableEq m] [Fintype a] [WeilData E]
   -- rule for sums `modKernelStdSpace_block` and move the lift of `Y` into the finite datum. Both
   -- sides are then values of the bilinear form `modKernelBilin`, and it remains to compare the
   -- finite data and the polynomials.
-  rw [V.productForm_apply, V.normalizedDescent_classForm_mul]
+  rw [V.productForm_apply, L.normalizedDescent_classForm_mul]
   simp_rw [← modKernel_factor levelModulus_ideal_le, ← modKernelStdSpace_block V.ε, hb,
     modKernel_mul_stdLevel_left, ← modKernelBilin_apply, ← LinearMap.sum_apply, ← map_sum]
   refine congrArg conj (congrArg (L.weilScalar * ·)
@@ -381,7 +381,7 @@ lemma normalizedDescent_productForm [DecidableEq m] [Fintype a] [WeilData E]
     rw [h_star, fockPoly_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2]
 
 open scoped Classical in
-/-- Let the lattice `L` with point `γ` be glued for `s`, and let `b * b' = O.charV`. Fix a point
+/-- Let the lattice `L` with point `γ` have block normalisation for `s`, and let `b * b' = O.charV`. Fix a point
 `h'` of `Gf E m` on `V°`. Sum (`stdClassSum`) the forms supported on the class of `diag(h, h') γ`
 and built from `φ h` and `η` (`productForm`) over the classes `h` of level `rowFixingLevel`. The
 descent `O.normalizedDescent` of this sum to `O.W` is, at `g`, the complex conjugate of
@@ -390,7 +390,7 @@ term of `Y` is `kernelClassSum`, the theta kernel of `O.W` and `V″` summed ove
 the theta kernel `modKernelStdSpace` of `O.W` and `V°` at `h'`. Both are taken at `g` times
 `liftMod Y`, an integral lift of `Y`. -/
 lemma normalizedDescent_stdClassSum_productForm [DecidableEq m] [Fintype a] [WeilData E]
-    (hL : V.IsGlued s L) (hb : b * b' = O.charV)
+    (hL : V.HasBlockNormalisation s L) (hb : b * b' = O.charV)
     (h' : Gf E m) (φ : Gf E N → WeylIndex N O.colsPlus → ℂ) (η : WeylIndex m O.colsMinus → ℂ)
     (g : G E O.signs) :
     O.normalizedDescent
@@ -416,234 +416,5 @@ end DividedSplitting
 end GluedFormTheta
 
 end New.Rows
-
-/-!
-## A p-adic gauge bound for the Cartan product
-
-In this section `V` is a divided splitting of the descent pair `O` along `z`, `p` is a prime, `ι` is
-a p-adic place (an embedding of ℂ in ℂ_p) and `M` is a nonzero natural number. The bounds assume
-that `M` is divisible by `ϖ`.
-
-* `New.Rows.DividedSplitting.denominatorExponent`: the exponent of `M` that the change of lattice
-  costs. On `V″`, where the columns of the diagram are long, it costs `card a` for each column,
-  whatever the height.
-
-The gauge `AutomorphicForm.weylGauge κ e g ξ` is the largest `p`-adic absolute value of a coordinate of `g⁻¹`
-applied to `ι ∘ ξ` in the weight `(κ, e)`. The place `ι` is not a positional argument. It comes from
-the `PadicPlace p` instance, or it is given by name as `(ι := …)`.
--/
-
-namespace New.Rows.DividedSplitting
-open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
-
-open Matrix ComplexConjugate Finset Fintype IsUltrametricDist Ideal Modulus
-
-variable {E r n N m a : Type} {l : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r]
-  [Fintype n] [DecidableEq n] [Fintype N] [Fintype m] [Fintype a] [Fintype l]
-  {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
-  {p : ℕ} [Fact p.Prime] [ι : PadicPlace p] {M : ℕ} [NeZero M]
-
-/-- The exponent of `M` in the denominator: at each infinite place `τ`, `card a` times the number of
-columns of `O.colsPlus` of height below `card N` (a column has distinct entries, so at most `card a`
-of them lie in the range of `V.dividedEmb`, the copy of `a` in `N`), plus `card m` times the number
-of columns of `O.colsMinus` of height below `card m`, a bound for the number of their boxes. In both
-diagrams the entry at `τ h` counts the columns of height `h`. -/
-noncomputable def denominatorExponent : ℕ :=
-  ∑ τ : NumberField.InfinitePlace E,
-    (#(univ.map V.dividedEmb) * ∑ h ∈ range (Fintype.card N), O.colsPlus τ h +
-      Fintype.card m * ∑ h ∈ range (Fintype.card m), O.colsMinus τ h)
-
-omit [PadicPlace p] in
-/-- For a prime `p`, a natural number `M ≠ 0` and a set `S` of indices, the Schur matrix of weight
-`κ` over `ℂ_[p]` of the diagonal matrix that is `M⁻¹` on `S` and `1` elsewhere has entries of p-adic
-norm at most `‖M‖⁻¹ ^ (Σ_τ #S · c_τ)`, with c_τ the number of columns of `κ τ` of height below
-`card l` (`κ τ h` counts those of height `h`). -/
-lemma norm_schur_diagonal_piecewise_inv_le [DecidableEq l] (S : Finset l)
-    (κ : NumberField.InfinitePlace E → ℕ → ℕ) (i j : WeylIndex l κ) :
-    ‖schur κ (fun _ : NumberField.InfinitePlace E ↦
-        diagonal (S.piecewise (M : l → ℂ_[p])⁻¹ 1)) i j‖ ≤
-      ‖(M : ℂ_[p])‖⁻¹ ^
-        (∑ τ : NumberField.InfinitePlace E, #S * (range (card l)).sum (κ τ)) := by
-  -- The diagonal entry at a filling `i` is `M⁻¹` to the number of entries of `i` in `S`. These
-  -- number at most the boxes in the first `#S` rows, and a row has one box at most in each column.
-  simp only [schur_diagonal, diagonal_apply]
-  split_ifs with hij
-  swap
-  · simp
-  have h_entry : ∏ τ : NumberField.InfinitePlace E, ∏ b : l,
-      S.piecewise (M : l → ℂ_[p])⁻¹ 1 b ^ tableauWeight i τ b =
-        (M : ℂ_[p])⁻¹ ^ ∑ τ : NumberField.InfinitePlace E, ∑ b ∈ S, tableauWeight i τ b := by
-    simp [piecewise, prod_pow_eq_pow_sum]
-  rw [h_entry, norm_pow, norm_inv] -- the exponent is the number of entries in `S`
-  gcongr with τ
-  · simp [one_le_inv₀, NeZero.ne, norm_natCast_le_one]
-  · calc
-      _ ≤ ∑ k ∈ range #S, diagramWeight _ κ (τ, k) := (sum_tableauWeight_le i τ S).1
-      _ ≤ ∑ _k ∈ range #S, (range (Fintype.card l)).sum (κ τ) := sum_le_sum fun k _ ↦ by
-        simpa only [diagramWeight_apply] using sum_le_sum_of_subset fun h hh ↦ by simp_all
-      _ = _ := by simp
-
-omit [Fintype a] in
-/-- The bound for one block of columns `f : l → n`. Let `ι` be a p-adic place, with map
-`ιₚ : ℂ → ℂ_[p]`, and let `M ≠ 0` lie in the ideal `(ϖ) = O.levelModulus 1 false`, the product of
-the chosen places of `O`. Let `κ` have no column of height in `[card l, card n)`. Let `γ = L.point`
-be a point of the finite adelic unitary group `Gf E n` at the chosen places with `ϖ γ⁻¹` integral,
-and `L.reducedScaledInverse` the matrix `ϖ γ⁻¹` modulo `ϖ²`. After an invertible change of its
-`f`-columns, let those with index `j ∉ S` be killed by `V.genResidue`, the class of `ϖ`. Let the
-`f`-columns of `g⁻¹` be those of `h⁻¹` placed along `f`. Read the `f`-columns of `(g γ)⁻¹` in
-`ℂ_[p]` at each `τ` by the extension (`adeleExtension`) of the embedding `weightEmbedding ιₚ τ` of
-`E` to the finite adeles. Then their Schur matrix sends `ιₚ ∘ v` to a vector of norm at most
-`‖M‖⁻¹ ^ (Σ_τ #S · c_τ)` times `weylGauge κ 0 h v`, the sup norm of `h⁻¹` applied to `ιₚ ∘ v` in
-weight `κ` twisted by the power `0` of the determinant. Here c_τ is the number of columns of `κ τ`
-of height below `card l`. -/
-lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
-    (hM : (M : NumberField.RingOfIntegers E) ∈ (O.levelModulus 1 false).ideal)
-    (L : DividedLattice O) {κ : NumberField.InfinitePlace E → ℕ → ℕ} {h : Gf E l}
-    {v : WeylIndex l κ → ℂ} {g : Gf E n} {S : Finset l} {f : l → n}
-    (hκ_cols : HasColumnsBelow n l κ)
-    (hS : ∃ K : GL l O.chosenModulusSq.ResidueRing, ∀ i : n, ∀ j : l, j ∉ S →
-      V.genResidue * (L.reducedScaledInverse.submatrix id f * K.val) i j = 0)
-    (h_cols : g⁻¹.val.val.submatrix id f = inclMatrix (𝔸f E) f * h⁻¹.val.val) :
-    ‖schur κ (fun τ : NumberField.InfinitePlace E ↦
-        ((g * L.point)⁻¹.val.val.submatrix id f).map
-          (adeleExtension (weightEmbedding ιₚ τ))) *ᵥ ιₚ ∘ v‖ ≤
-      ‖(M : ℂ_[p])‖⁻¹ ^
-          (∑ τ : NumberField.InfinitePlace E, #S * (range (Fintype.card l)).sum (κ τ)) *
-        weylGauge κ 0 h v := by
-  -- Lift `K` to an integral `k` and write `h = h' k⁻¹`; the gauges at `h` and `h'` agree. With
-  -- `h'` again called `h`, the `f`-columns of `(g γ)⁻¹` factor as `A * Δ * h⁻¹`, with `A` integral
-  -- at all places and `Δ` diagonal (`M⁻¹` on `S`, `1` elsewhere). The Schur matrix of `A` does not
-  -- increase norms; that of `Δ` is diagonal.
-  obtain ⟨k, hk⟩ : ∃ k : stdLevel E l, ∀ i : n, ∀ j : l, j ∉ S →
-      V.genResidue *
-        (L.reducedScaledInverse.submatrix id f * (O.chosenModulusSq.reductionGL k).val) i j = 0 :=
-    reductionGL_surjective.exists.1 hS
-  obtain ⟨h, rfl⟩ := mul_right_surjective k⁻¹.val h
-  rw [weylGauge_mul_of_mem_integralAbove h (stdLevel_le_localLevel k⁻¹.2)]
-  let A : Matrix n l (𝔸f E) := of fun (i : n) (j : l) ↦
-    (L.point⁻¹.val.val.submatrix id f * k.val.val.val) i j * if j ∈ S then (M : 𝔸f E) else 1
-  let Δ : Matrix l l ℂ_[p] := diagonal (S.piecewise (M : l → ℂ_[p])⁻¹ 1)
-  -- `A` is integral because the integral matrix `ϖ A` vanishes modulo the chosen places: the
-  -- columns in `S` are multiples of `M`, and `ϖ` times the others is 0 modulo `ϖ²` by `hk`.
-  have hA (i : n) (j : l) : A i j ∈ Ô E := by
-    have h_red : (O.levelModulus 1 false).reduction
-        ((∑ c : l, ⟨O.genIdele * L.point⁻¹.val.val i (f c), L.mul_inv_mem i (f c)⟩ *
-            ⟨k.val.val.val c j, k.2.isIntMatrix c j⟩) *
-          if j ∈ S then (M : Ô E) else 1) = 0 := by
-      split
-      · -- `M` lies in the ideal of the modulus.
-        simp_all [← Quotient.eq_zero_iff_mem]
-      · -- By `hk`, `ϖ` times the sum is `0` modulo `ϖ²`.
-        simp_all [mul_apply, DividedLattice.reducedScaledInverse, reductionGL, ← map_mul, ← map_sum,
-          reduction_levelModulus_eq_zero_iff, sq, mul_assoc]
-    convert reduction_levelModulus_eq_zero_iff.1 h_red
-    by_cases hj : j ∈ S <;> simp [A, hj, mul_apply, mul_assoc, ← mul_sum]
-  let φ (τ : NumberField.InfinitePlace E) := adeleExtension (E := E) (weightEmbedding ιₚ τ)
-  have h_inv : (g * L.point)⁻¹.val.val.submatrix id f =
-      L.point⁻¹.val.val.submatrix id f * k.val.val.val * h⁻¹.val.val := by
-    simp_all [← Matrix.mul_assoc, mul_inclMatrix, submatrix_mul (e₂ := id)]
-  have h_factor (τ : NumberField.InfinitePlace E) :
-      ((g * L.point)⁻¹.val.val.submatrix id f).map (φ τ) =
-        A.map (φ τ) * Δ * h⁻¹.val.val.map (φ τ) := by
-    rw [h_inv, Matrix.map_mul]
-    congr 1 with i j
-    by_cases hj : j ∈ S <;> simp [A, Δ, hj, NeZero.ne, mul_apply, diagonal_apply]
-  -- the vector whose norm is the gauge of `v` at `h`
-  let w : WeylIndex l κ → ℂ_[p] :=
-    schur κ (fun τ : NumberField.InfinitePlace E ↦ h⁻¹.val.val.map (φ τ)) *ᵥ ιₚ ∘ v
-  calc
-    _ = ‖schur κ (fun τ ↦ A.map (φ τ)) *ᵥ schur κ (fun _ ↦ Δ) *ᵥ w‖ := by
-      simp only [w, mulVec_mulVec, ← Matrix.mul_assoc, hκ_cols.schur_mul_schur, ← h_factor, φ]
-    _ ≤ ‖schur κ (fun _ ↦ Δ) *ᵥ w‖ :=
-      norm_schur_mulVec_le hκ_cols.1 (fun τ i j ↦ norm_adeleExtension_le_one _ (hA i j)) _
-    _ ≤ _ * ‖w‖ := norm_mulVec_le (norm_schur_diagonal_piecewise_inv_le (M := M) S κ) w
-    _ = _ := by simp [weylGauge, weylRep, w, φ, -map_inv]
-
-/-- The inverse of a block diagonal unitary point has the inverse of its first block
-in the columns indexed by that block. -/
-private lemma block_inv_columns_inl [DecidableEq m] [DecidableEq N] (e : N ⊕ m ≃ n)
-    (h : Gf E N) (h' : Gf E m) :
-    (U.block e (h, h'))⁻¹.val.val.submatrix id (e ∘ .inl) =
-      inclMatrix (𝔸f E) (e ∘ .inl) * h⁻¹.val.val := by
-  simp [reindex_equiv e, ← ext_iff, Matrix.mul_apply, ← map_inv, Matrix.one_apply]
-
-/-- The inverse of a block diagonal unitary point has the inverse of its second block
-in the columns indexed by that block. -/
-private lemma block_inv_columns_inr [DecidableEq m] [DecidableEq N] (e : N ⊕ m ≃ n)
-    (h : Gf E N) (h' : Gf E m) :
-    (U.block e (h, h'))⁻¹.val.val.submatrix id (e ∘ .inr) =
-      inclMatrix (𝔸f E) (e ∘ .inr) * h'⁻¹.val.val := by
-  simp [reindex_equiv e, ← ext_iff, Matrix.mul_apply, ← map_inv, Matrix.one_apply]
-
--- Keeps definitional checks from unfolding the finite sums.
-/-- Let `V.ε : N ⊕ m ≃ n` split the indices, let `ι` be a p-adic place, and let `M ≠ 0` lie in the
-ideal of `O.levelModulus 1 false`, the product of the chosen places of `O`. Let the lattice `L` with
-point `γ = L.point` be glued for `s`. The diagrams `O.colsPlus` and `O.colsMinus` count the columns
-of each height at each infinite place. The vector `y` has the first weight in the letters `N` and
-`η` has the second in the letters `m`. Their product `cartanProduct V.ε 1 y η` includes both in the
-letters `n` (it is moved by `1`) and projects their tensor product to the weight with column numbers
-`O.columnCount` and determinant exponents `O.detExp`. Then the gauge of the product at
-`U.block V.ε (h, h') * γ`, with `U.block` the block diagonal matrix, is at most
-`‖M‖⁻¹ ^ V.denominatorExponent` times the gauge of `y` at `h` and the gauge of `star η` at `h'`, the
-latter through the conjugate embedding. -/
-lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
-    (hM : (M : NumberField.RingOfIntegers E) ∈ (O.levelModulus 1 false).ideal)
-    {s : Matrix a N O.chosenModulusSq.ResidueRing} {L : DividedLattice O} (hL : V.IsGlued s L)
-    (h : Gf E N) (h' : Gf E m) (y : WeylIndex N O.colsPlus → ℂ)
-    (η : WeylIndex m O.colsMinus → ℂ) :
-    weylGauge (ι := ι) O.columnCount O.detExp (U.block V.ε (h, h') * L.point)
-        (cartanProduct V.ε 1 y η) ≤
-      ‖(M : ℂ_[p])‖⁻¹ ^ V.denominatorExponent *
-        (weylGauge (ι := ι) O.colsPlus 0 h y *
-          weylGauge (ι := ⟨ιₚ.comp conj⟩) O.colsMinus 0 h' (star η)) := by
-  -- `cartanProduct` is an integral matrix applied to the tensor product of two Schur images, one
-  -- for each block of `V.ε`; so its norm is at most the product of their norms.
-  -- `norm_schur_inv_cols_le_weylGauge` bounds each.
-  set g : Gf E n := U.block V.ε (h, h') * L.point
-  -- The block `N`: only the columns in the image of `V.dividedEmb` cost a power of `M`.
-  have h_big : ‖schur O.colsPlus (fun τ : NumberField.InfinitePlace E ↦
-        (g⁻¹.val.val.submatrix id (V.ε ∘ .inl)).map
-          (adeleExtension (weightEmbedding ιₚ τ))) *ᵥ ιₚ ∘ y‖ ≤
-      ‖(M : ℂ_[p])‖⁻¹ ^ (∑ τ : NumberField.InfinitePlace E,
-          #(univ.map V.dividedEmb) * (range (card N)).sum (O.colsPlus τ)) *
-        weylGauge (ι := ι) O.colsPlus 0 h y :=
-    V.norm_schur_inv_cols_le_weylGauge hM L V.hasColumnsBelow.1 hL.exists_cols_eq_zero
-      (block_inv_columns_inl V.ε h h')
-  -- The block `m`, read through the conjugate embedding: every column may cost a power of `M`.
-  have h_small : ‖schur O.colsMinus (fun τ : NumberField.InfinitePlace E ↦
-        (g⁻¹.val.val.submatrix id (V.ε ∘ .inr)).map
-          (adeleExtension (weightEmbedding (ιₚ.comp conj) τ))) *ᵥ ιₚ.comp conj ∘ star η‖ ≤
-      ‖(M : ℂ_[p])‖⁻¹ ^ (∑ τ : NumberField.InfinitePlace E,
-          card m * (range (card m)).sum (O.colsMinus τ)) *
-        weylGauge (ι := ⟨ιₚ.comp conj⟩) O.colsMinus 0 h' (star η) :=
-    V.norm_schur_inv_cols_le_weylGauge (ι := ⟨ιₚ.comp conj⟩) (S := univ) hM L V.hasColumnsBelow.2
-      (by simp) (block_inv_columns_inr V.ε h h')
-  -- Move the action of `g⁻¹` into `cartanProduct` (`weylRep_mulVec_cartanProduct`) and split the
-  -- power of `M` by blocks.
-  -- `erw`: `O.columnCount` and `O.detExp` are the mixed weight and its twist by unfolding.
-  have h_star : ιₚ ∘ η = ιₚ.comp conj ∘ star η :=
-    funext fun k ↦ congrArg ιₚ (star_star (η k)).symm
-  erw [weylGauge, map_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2 (f := ιₚ),
-    h_star, weylRep_mulVec_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2]
-  rw [denominatorExponent, sum_add_distrib, pow_add, mul_mul_mul_comm]
-  refine (norm_mulVec_le (c := 1) (by simp [norm_intCast_le_one]) _).trans
-    ((one_mul _).trans_le ?_)
-  -- `g` is unitary, so the transpose of `g` is the conjugate of `g⁻¹`, and conjugation on `E`
-  -- turns the conjugate embedding back into the given one.
-  have h_transpose (τ : NumberField.InfinitePlace E) :
-      ((GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ))
-          g⁻¹.val)⁻¹).valᵀ.submatrix id (V.ε ∘ .inr) =
-        (g⁻¹.val.val.submatrix id (V.ε ∘ .inr)).map
-          (adeleExtension (weightEmbedding (ιₚ.comp conj) τ)) := by
-    let F : Gf E n →* GL n ℂ_[p] :=
-      (GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ))).comp (Subgroup.subtype _)
-    have h_inv : (F g⁻¹)⁻¹ = F g := by rw [← map_inv, inv_inv]
-    exact (congrArg (fun A : GL n ℂ_[p] ↦ A.valᵀ.submatrix id (V.ε ∘ .inr)) h_inv).trans
-      (congrArg (fun A : GL n ℂ_[p] ↦ A.val.submatrix id (V.ε ∘ .inr))
-        (map_inv_weightEmbedding_comp_conj (j := ι) g τ)).symm
-  exact norm_mul_le_of_le ((pi_norm_comp_le (_ *ᵥ _) _).trans h_big)
-    ((pi_norm_comp_le (_ *ᵥ _) _).trans (by simpa only [h_transpose] using h_small))
-
-end New.Rows.DividedSplitting
 
 end

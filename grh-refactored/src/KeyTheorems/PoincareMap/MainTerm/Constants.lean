@@ -2,7 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.MainTerm.SiegelStep.Gram
 public import KeyTheorems.PoincareMap.MainTerm.GlobalSieve
-public import New.Setting.Data
+public import NumberTheory.NumberFields.General.NumberTheory.RootDiscriminant
 
 /-!
 # Constants in the main-term bound
@@ -14,7 +14,7 @@ The sieve constants and the constants from the Siegel estimate give the main-ter
 Source: new. Constants of the main-term bound of the Poincaré map estimate, set up for this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

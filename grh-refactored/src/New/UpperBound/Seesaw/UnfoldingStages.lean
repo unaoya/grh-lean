@@ -1,18 +1,20 @@
 module
 
+public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import New.NumberTheory.Sizes.LevelPrimes
 public import New.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.ThetaLift.Weil.Periods.Unfolding
+public import AutomorphicTheory.ThetaLift.Weil.Periods.TransposedLift
 public import AutomorphicTheory.ThetaLift.Weil.Periods.BesselOrbitBounds
 public import AutomorphicTheory.ThetaLift.EdgePairs.ZeroTermLatticeMaps
-public import New.UpperBound.Seesaw.Sandwich
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLatticeBounds
 public import New.ThetaLift.LowerRow.RowChain
 public import New.ThetaLift.UpperRow.RamifiedLiftVanishing
 public import AutomorphicTheory.ThetaLift.EdgePairs.CompositeThetaIntegral
 public import AutomorphicTheory.ThetaLift.EdgePairs.BesselConstantTerms
-public import New.UpperBound.Seesaw.EdgePairEvaluation
+public import AutomorphicTheory.ThetaLift.EdgePairs.EvaluationCoordinates
 
-public import New.UpperBound.Seesaw.UnfoldingStageEvaluation
+public import AutomorphicTheory.ThetaLift.Weil.Periods.IntegratedBesselCoefficients
 
 /-!
 # Local support bounds for the unfolding of the chain of lifts
@@ -26,165 +28,181 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 @[expose] public section
 
-namespace New.Data
+namespace AutomorphicForm.IsSplitLevel
+
+/-- At a level place, neither it nor its conjugate is among the smaller chosen places
+or the support of the twist. -/
+lemma notMem_conjClosure_chosen_twist {E I : Type} [Field E] [CMType E]
+    {S : Finset (FinPlace E)} {N m : ℕ} [Fact N.Prime] (hS : IsSplitLevel S N)
+    {w : FinPlace E} (hw : w ∈ S) (chosen : I → FinPlace E) (ϑ : ClassField.TameChar E m)
+    (h_bound : ∀ u ∈ Set.range chosen, u.q < N) (h_div : N ∣ m) :
+    w ∉ (Set.range (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace E))).conjClosure := by
+  have h_w := hS.natCast_level_mem w hw
+  have h_star := (hS.natCast_mem_iff (star w)).2 (.inr (by simpa only [star_star] using hw))
+  obtain ⟨h_chosen, h_chosen_star⟩ :=
+    FinPlace.not_mem_and_star_not_mem_of_q_eq (hS.q_eq w hw) h_bound
+  have h_both : (w ∉ Set.range chosen ∧ w ∉ ϑ.Q) ∧ star w ∉ Set.range chosen ∧ star w ∉ ϑ.Q :=
+    ⟨⟨h_chosen, ϑ.notMem_Q_of_natCast_mem h_div h_w⟩, h_chosen_star,
+      ϑ.notMem_Q_of_natCast_mem h_div h_star⟩
+  simpa using h_both
+
+end AutomorphicForm.IsSplitLevel
+
+namespace ThetaLift.Seesaw
+
+open UnitaryGroups.Space NumberField
+
+open scoped NumberField in
+open TensorProduct in
+/-- A paired chain invariant under diagonal scalar translation kills a form with
+zero cyclic scalar sum if the target translation fixes one of the pairs. -/
+theorem doubleLiftChain_eq_zero_of_centralRep_sum_eq_zero
+    {E : Type} [Field E] [CMType E] [WeilData E]
+    {n S : ℕ → Type} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    [∀ i, AddCommGroup (S i)] [∀ i, Module ℂ (S i)]
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
+    {K : ∀ i, Subgroup (Gf E (n i))} [∀ i, IsLevel (K i)]
+    (k : ∀ i, Kernel (n i) (n (i + 1)) κ (e i) (e (i + 1)) (K i) (S i))
+    (z : unitary (𝔸f E))
+    (hz : ∀ i, (k i).ω (scalarFin (n i) z, scalarFin (n (i + 1)) z) = 1)
+    {τ : ∀ i, S (2 * i) ⊗[ℂ] S (2 * i + 1)} {i p : ℕ} (hi : i < p)
+    (h_fix : TensorProduct.map LinearMap.id
+      ((k (2 * i + 1)).ω (1, scalarFin (n (2 * i + 1 + 1)) z)) (τ i) = τ i)
+    {J : Subgroup (Gf E (n 0))} {χ : J →* ℂ} {r : ℕ}
+    (φ : levelSpace (algFormRep κ (e 0)) J χ) (hr : (r : ℂ) ≠ 0)
+    (h_period : (algFormCentralRep (κ := κ) (e := e 0) (J := J) (χ := χ) z) ^ r = 1)
+    (h_sum : (∑ l ∈ Finset.range r, (algFormCentralRep z) ^ l) φ = 0) :
+    doubleLiftChain k τ p φ.val = 0 := by
+  let ψ := orbitPrimitive (algFormCentralRep z) r φ
+  rw [coe_orbitPrimitive_algFormCentralRep z r φ hr h_period h_sum]
+  exact ThetaLift.doubleLiftChain_sub_translate_eq_zero k hz hi h_fix ψ.val
+
+open Function in
+/-- After replacing the next outer point, the next Bessel function is the
+unfolded function from the original earlier points evaluated at the translated argument. -/
+theorem unfoldBesselChainFromForm_update_succ
+    {E : Type} [Field E] [CMType E] [WeilData E]
+    {I X : ℕ → Type} [∀ j, Fintype (I j)] [∀ j, DecidableEq (I j)]
+    [∀ j, Fintype (X j)] [∀ j, DecidableEq (X j)]
+    {ε : ∀ j, I j → ℤˣ} {V : ∀ j, Space E (I j) (ε j)} {N : E} {m : ℕ}
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}
+    (Y : ∀ j, j ≤ m → Grading (V j) N (X j) (m - j))
+    (α : ℕ → AutChar E) (datum : ∀ j, 𝒮 ((V j).hom (V (j + 1))))
+    (t : (WeylIndex (X 0) κ → ℂ) →ₗ[ℂ] ℂ) (φ : AlgForm (E := E) (X 0) κ e)
+    (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j))
+    (j : ℕ) (hj : j + 1 ≤ m) (x : G E (ε (j + 1)))
+    (r : (Y (j + 1) hj).besselGroup) :
+    unfoldBesselChainFromForm Y α datum t φ
+        (fun i ↦ (update ξ (j + 1) x.1 i, update y (j + 1) x.2 i)) (j + 1) hj r =
+      unfoldBesselStageFromForm Y α datum t φ (fun i ↦ (ξ i, y i)) j (Nat.le_of_succ_le hj)
+        (Y (j + 1) hj) (r.val * x) := by
+  rw [unfoldBesselChainFromForm_succ, unfoldBesselStageFromForm_update Y α datum t φ ξ y
+    x.1 x.2 j (Nat.le_of_succ_le hj) j.lt_succ_self (Y (j + 1) hj)]
+  simp
+
+open Function MeasureTheory in
+/-- Updating the next outer point sends the integral against a normalized
+transposed lift to the next Bessel period, with the original unfolding
+evaluated at the translated argument on the left. -/
+theorem integral_unfoldBesselStageFromForm_mul_transposedFormLift
+    {E : Type} [Field E] [CMType E] [WeilData E]
+    {I X : ℕ → Type} [∀ j, Fintype (I j)] [∀ j, DecidableEq (I j)]
+    [∀ j, Fintype (X j)] [∀ j, DecidableEq (X j)]
+    {ε : ∀ j, I j → ℤˣ} {V : ∀ j, Space E (I j) (ε j)} {N : E} {m : ℕ}
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e₀ : NumberField.InfinitePlace E → ℤ}
+    (Y : ∀ j, j ≤ m → Grading (V j) N (X j) (m - j))
+    (α : ℕ → AutChar E) (datum : ∀ j, 𝒮 ((V j).hom (V (j + 1))))
+    (t : (WeylIndex (X 0) κ → ℂ) →ₗ[ℂ] ℂ) (φ : AlgForm (E := E) (X 0) κ e₀)
+    (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j))
+    (j : ℕ) (hj : j + 1 ≤ m) (x : G E (ε (j + 1)))
+    (J : Subgroup (Gf E (I (j + 1)))) {X' : Type} [Fintype X'] [DecidableEq X']
+    (Y' : Grading (V (j + 1 + 1)) N X' (m - (j + 1) - 1))
+    {e₁ : GInf E (ε (j + 1)) → ℂ} {e₂ : GInf E (ε (j + 1 + 1)) → ℂ}
+    (z : (V (j + 1 + 1)).Form e₂)
+    (hW : (Y (j + 1) hj).IsEquivariant (unfoldBesselChainFromForm Y α datum t φ
+      (fun i ↦ (update ξ (j + 1) x.1 i, update y (j + 1) x.2 i)) (j + 1) hj))
+    (hArrow : IsArrow (pairThetaKer (V (j + 1)) (V (j + 1 + 1))
+      (rankTwist (α (j + 1)) (I (j + 1))) (rankTwist (α (j + 1)) (I (j + 1 + 1)))).swap
+      e₂ e₁ (datum (j + 1))) :
+    let z' := ((stdLevelIndex J : ℂ) • formLift (pairThetaKer (V (j + 1)) (V (j + 1 + 1))
+        (rankTwist (α (j + 1)) (I (j + 1))) (rankTwist (α (j + 1)) (I (j + 1 + 1)))).swap
+        e₂ e₁ (datum (j + 1))) z
+    ∫ r : (Y (j + 1) hj).besselGroup,
+      unfoldBesselStageFromForm Y α datum t φ (fun i ↦ (ξ i, y i)) j (Nat.le_of_succ_le hj)
+        (Y (j + 1) hj) (r.val * x) * z' (r.val * x) ∂(Y (j + 1) hj).besselMeasure =
+      stdLevelIndex J * ∫ h : G E (ε (j + 1 + 1)),
+        unfoldBesselStageFromForm Y α datum t φ
+          (fun i ↦ (update ξ (j + 1) x.1 i, update y (j + 1) x.2 i)) (j + 1) hj Y' h *
+          z h ∂Y'.ratBessel.quotMeasure := by
+  let g' (i : ℕ) := (update ξ (j + 1) x.1 i, update y (j + 1) x.2 i)
+  refine Eq.trans ?_ (Grading.integral_mul_transposedFormLift (Y := Y (j + 1) hj) Y'
+    (rankTwist (α (j + 1))) (datum (j + 1)) J (g' (j + 1)) hW z hArrow)
+  refine integral_congr_ae (Filter.Eventually.of_forall fun r ↦ ?_)
+  simp only [g', unfoldBesselChainFromForm_update_succ, update_self, Prod.eta]
+
+/-- At the next stage with an odd string, vanishing on the definite block gives
+vanishing on the translated Bessel orbit. Earlier stages only use the points through
+stage `j`. -/
+lemma unfoldBesselStageFromForm_eq_zero_of_inclX
+    {E : Type} [Field E] [CMType E] [WeilData E]
+    {I X : ℕ → Type} [∀ j, Fintype (I j)] [∀ j, DecidableEq (I j)]
+    [∀ j, Fintype (X j)] [∀ j, DecidableEq (X j)]
+    {ε : ∀ j, I j → ℤˣ} {V : ∀ j, Space E (I j) (ε j)} {N : E} {m : ℕ}
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    (Y : ∀ j, j ≤ m → Grading (V j) N (X j) (m - j))
+    (α : ℕ → AutChar E) (datum : ∀ j, 𝒮 ((V j).hom (V (j + 1))))
+    (t : (WeylIndex (X 0) κ → ℂ) →ₗ[ℂ] ℂ) (φ : AlgForm (E := E) (X 0) κ e)
+    (g g' : ∀ j, G E (ε j)) (j : ℕ) (hj : j + 1 ≤ m)
+    (h_agree : ∀ i ≤ j, g i = g' i) (hOdd : Odd m) (h_odd' : Odd (m - (j + 1)))
+    (hConst : ∀ i (hi : i + 1 ≤ m),
+      (Y (i + 1) hi).genericConst = (Y i (Nat.le_of_succ_le hi)).genericConst)
+    (h_zero : ∀ a : G E (1 : X (j + 1) → ℤˣ),
+      unfoldBesselStageFromForm Y α datum t φ g' j (Nat.le_of_succ_le hj) (Y (j + 1) hj)
+        ((Y (j + 1) hj).inclX a * g' (j + 1)) = 0)
+    (r : (Y (j + 1) hj).besselGroup) :
+    unfoldBesselStageFromForm Y α datum t φ g j (Nat.le_of_succ_le hj) (Y (j + 1) hj)
+      (r.val * g' (j + 1)) = 0 := by
+  rw [unfoldBesselStageFromForm_eq_of_eqOn Y α datum t φ j (Nat.le_of_succ_le hj)
+    (Y (j + 1) hj) h_agree, ← unfoldBesselChainFromForm_succ Y α datum t φ g' j hj r]
+  have h_equiv := isEquivariant_unfoldBesselChainFromForm Y α datum t φ g' hOdd hConst (j + 1) hj
+  have h_all := h_equiv.eq_zero_of_inclX h_odd' fun a ↦ by
+    rw [unfoldBesselChainFromForm_succ]
+    exact h_zero a
+  exact congrFun h_all r
+
+end ThetaLift.Seesaw
+
+namespace UnitaryGroups.Grading
 
 open scoped Pointwise
+open AutomorphicForm.Seesaw
 
-open MeasureTheory Function UniqueFactorizationMonoid Multiset IsDedekindDomain.HeightOneSpectrum
-  Seesaw Space Grading stdLattice Rows Prod Modulus ProbabilityTheory TensorChain
-variable {P : Parameters} {D : Data P}
+/-- The shift of the projected lattice supplies the lower bound at the next stage.
+If the lattice cannot split at a level place when the next string is odd, this also
+forces the upper bound. -/
+lemma hasLatticeBounds_of_shift_and_not_splits
+    {E X X' I I' : Type} [Field E] [CMType E]
+    [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+    [Fintype I] [DecidableEq I] [Fintype I'] [DecidableEq I']
+    {ε : I → ℤˣ} {ε' : I' → ℤˣ} {V : Space E I ε} {V' : Space E I' ε'}
+    {N : E} {s k : ℕ} {Y : Grading V N X s} {Y' : Grading V' N (X' ⊕ Unit) (s - 1)}
+    {a π q : (𝔸f E)ˣ} {u : unitary (𝔸f E)} {S : Finset (FinPlace E)}
+    {x : Gf E I} {x' : Gf E I'}
+    (hL : Y'.SpansLattice a π u) (hπ : IsSplitSquarefree S N π)
+    (hq : ∀ w : FinPlace E, w ∈ S ∨ star w ∈ S → Valued.v (q.val w) = 1)
+    {shift : (𝔸f E)ˣ}
+    (h_shift_one : (Y.latticePlus 1).map ((Y.stringMapFin Y').restrictScalars (Ô E)) =
+      shift.val • Y'.latticeMinus 1)
+    (h_upper : q.val ^ k • Y.latticeMinus x ≤ Y.latticeMinus 1)
+    (h_shift : (star q / shift).val •
+      (Y.latticePlus x).map ((Y.stringMapFin Y').restrictScalars (Ô E)) ≤ Y'.latticeMinus x')
+    (h_not_splits : Odd (s - 1) → ∀ w ∈ S, ¬Y'.LatticeSplitsAt w x') :
+    Y'.HasLatticeBounds q.val (k + 1) x' := by
+  have h_lower := smul_latticeMinus_le_of_map_latticePlus h_shift_one h_upper h_shift
+  obtain h_bounds | ⟨hs, w, hw, h_split⟩ := hL.hasLatticeBounds_or_latticeSplitsAt hπ hq h_lower
+  · exact h_bounds
+  · exact (h_not_splits hs w hw h_split).elim
 
-/-- The unfolded value `𝒲_{2j+2}(γ (a, x))` is zero if the conjugated scaling
-`x⁻¹ z_w x` belongs to `levelY ϑ (2j+2)`, for each Bessel element `γ` and archimedean point `a`.
-Here `w` divides `π_N = D.piN` and `z_w = D.scalingGenerator w` acts on the definite part
-`X_{2j+2}` by scalar multiplication and on the string by the identity. The level condition
-requires integrality and reduction to `1` at the chosen places and at the places of `ϑ.Q`.
-The function `𝒲_{2j+2}` comes from the ramified source form `φ`, the linear form `t`, and the
-points `(ξ k, y k)` of `U(Y_k)`. -/
-lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
-    (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
-    (hφ : φ ∈ D.RamifiedSourceForm) (j : ℕ)
-    (hj : 2 * j + 1 + 1 ≤ 2 * D.ϱ + 1) (w : D.piNPlaces)
-    (γ : (D.gradingY (2 * j + 1 + 1) hj).besselGroup)
-    (a : GInf D.E (D.signsY (2 * j + 1 + 1))) {x : Gf D.E (D.Y (2 * j + 1 + 1))}
-    (hx : x⁻¹ * ((D.gradingY (2 * j + 1 + 1) hj).inclXFin
-      (scalarFin (D.X (2 * j + 1 + 1)) (D.scalingGenerator w)) * x) ∈ levelY ϑ (2 * j + 1 + 1)) :
-    unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY (2 * j + 1 + 1) hj) (γ.val * (a, x)) =
-      0 := by
-  -- Take `(a, x)` as the outer variable: the function is a coefficient of a chain of lifts of `φ`.
-  let y' : ∀ k : ℕ, Gf D.E (D.Y k) := update y (2 * j + 1 + 1) x
-  let ξ' : ∀ k : ℕ, GInf D.E (D.signsY k) := update ξ (2 * j + 1 + 1) a
-  have h_succ (r : (D.gradingY (2 * j + 1 + 1) hj).besselGroup) :
-      unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj r =
-        unfoldStage ϑ t φ ξ' y' (2 * j + 1) (Nat.le_of_succ_le hj) (D.gradingY _ hj)
-          (r.val * (ξ' (2 * j + 1 + 1), y' (2 * j + 1 + 1))) := by
-    unfold unfoldStageOn unfoldStage
-    exact unfoldBesselChainFromForm_succ (I := D.Y) (X := D.X) (V := D.spaceY) (m := 2 * D.ϱ + 1)
-      (fun k hk ↦ D.gradingY k hk) (fun k ↦ D.chainChar ϑ (k + 1))
-      (datumY ϑ) t φ.1 (fun k ↦ (ξ' k, y' k)) (2 * j + 1) hj r
-  have h_at := h_succ γ
-  simp only [ξ', y', update_self] at h_at
-  have h_update :
-      unfoldStage ϑ t φ ξ' y' (2 * j + 1) (by omega) (D.gradingY _ hj) =
-        unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY _ hj) :=
-    unfoldBesselStageFromForm_eq_of_eqOn (fun k hk ↦ D.gradingY k hk)
-      (fun k ↦ D.chainChar ϑ (k + 1)) (datumY ϑ) t φ.1
-      (g := fun k ↦ (ξ' k, y' k)) (g' := fun k ↦ (ξ k, y k))
-      (2 * j + 1) (by omega) (D.gradingY _ hj)
-      (fun _ hk ↦ by simp only [ξ', y', update_of_ne (Nat.lt_succ_of_le hk).ne])
-  rw [← h_update, ← h_at]
-  have h_fix := map_evaluatedDatum_of_conj_mem ϑ y' j hj (by simpa only [y', update_self] using hx)
-  have h_zero := D.doubleLiftChain_eq_zero_of_ramified ϑ w j.lt_succ_self h_fix hφ
-  have h_mid : j < D.ϱ := by omega
-  obtain ⟨l, hl⟩ := exists_unfoldStage_eq_algFormCoeff t ξ' j (by omega)
-    (D.middlePairData j h_mid) (D.middlePairPoint j h_mid)
-    (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) (D.doubleLiftEvalY_of_lt j h_mid)
-    (ξ' (2 * j + 2))
-  have h_levi (g : UnitaryGroups.G D.E (1 : D.X (2 * j + 2) → ℤˣ)) :
-      unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj
-        ⟨(D.gradingY _ hj).inclX g, (D.gradingY _ hj).inclX_mem_besselGroup g⟩ = 0 := by
-    rw [h_succ, hl ϑ φ y' g, h_zero]
-    simp [algFormCoeff_apply]
-  have h_equiv :
-      (D.gradingY _ hj).IsEquivariant (unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj) := by
-    unfold unfoldStageOn
-    exact isEquivariant_unfoldBesselChainFromForm (I := D.Y) (X := D.X) (V := D.spaceY) (m := 2 * D.ϱ + 1)
-      (fun k hk ↦ D.gradingY k hk) (fun k ↦ D.chainChar ϑ (k + 1))
-      (datumY ϑ) t φ.1 (fun k ↦ (ξ' k, y' k)) (by simp) (fun _ _ ↦ rfl) (2 * j + 1 + 1) hj
-  have h_fn := h_equiv.eq_zero_of_inclX ⟨D.ϱ - (j + 1), by omega⟩ h_levi
-  rw [h_fn]
-  rfl
+end UnitaryGroups.Grading
 
-/-- The unfolded value `𝒲_{2j+2}(γ (a, x))` is zero if the lattice of `x` splits along
-`X_{2j+2}` at a place `w` dividing `π_N = D.piN`. This holds for each Bessel element `γ`
-and archimedean point `a`. Splitting means that the projection to the span of the string at
-`w` belongs to the lattice. The function `𝒲_{2j+2}` comes from the tame character `ϑ`, the
-ramified source form `φ`, the linear form `t`, and the points `(ξ k, y k)` of `U(Y_k)`. -/
-lemma unfoldStage_eq_zero_of_latticeSplitsAt (ϑ : D.TameChar)
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
-    (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
-    (hφ : φ ∈ D.RamifiedSourceForm) (j : ℕ)
-    (hj : 2 * j + 1 + 1 ≤ 2 * D.ϱ + 1) (w : D.piNPlaces)
-    (γ : (D.gradingY (2 * j + 1 + 1) hj).besselGroup)
-    (a : GInf D.E (D.signsY (2 * j + 1 + 1))) {x : Gf D.E (D.Y (2 * j + 1 + 1))}
-    (hx : (D.gradingY (2 * j + 1 + 1) hj).LatticeSplitsAt w x) :
-    unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY (2 * j + 1 + 1) hj) (γ.val * (a, x)) =
-      0 := by
-  obtain ⟨hz_int, hz_off⟩ := D.isScalingAt_scalingGenerator w
-  have hw_ne : star w.1 ≠ w.1 := fun h ↦
-    D.isSplitSquarefree_piNIdele.star_notMem w w.2 (by simp [h])
-  -- The level is maximal above `w`.
-  have w_notMem : w.1 ∉ (Set.range (D.levelPlaces ϑ).placeAt).conjClosure := by
-    suffices (¬D.IsChosen w.1 ∧ w.1 ∉ ϑ.Q) ∧ ¬D.IsChosen (star w.1) ∧ star w.1 ∉ ϑ.Q by
-      simpa [levelPlaces, range_chosenPlace]
-    obtain ⟨h_chosen, h_chosen_star⟩ :=
-      D.not_isChosen_of_N_mem ((isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).natCast_level_mem w.1 w.2)
-    exact ⟨⟨h_chosen, notMem_Q_of_mem_piNPlaces ϑ (.inl w.2)⟩, h_chosen_star,
-      notMem_Q_of_mem_piNPlaces ϑ (.inr (by simp))⟩
-  exact unfoldStage_eq_zero_of_scalingGenerator ϑ t φ ξ y hφ j hj w γ a
-    (maxCompactAt_le_levelOf w_notMem (hx.conj_scalarFin_mem hw_ne hz_int hz_off))
-
-/-- If the unfolded value `𝒲_j(a, x) ≠ 0` and the lattice `Λ'` of `r' x` is graded,
-then `q̄ ^ j Λ⁻ ⊆ Λ'⁻` and `q ^ j Λ'⁻ ⊆ Λ⁻`. The point `r'` belongs to the finite Bessel
-subgroup. Here `Λ` is the lattice of `1` in `Y_j`, and `Λ⁻` and `Λ'⁻` are the intersections
-with the span of the string of `2 ϱ + 1 - j` basis vectors. The idele `q = twistIdele ϑ`
-generates the product of the places of the modulus `ϑ.Q` and `q̄` is its complex conjugate.
-The function `𝒲_j` is obtained after `j = k + 1 ≤ 2 ϱ + 1` unfolding steps from `ϑ`, the
-ramified source form `φ`, a linear form `t` on its values, and adelic points `(ξ i, y i)`
-with `y 0 ∈ D.chosenLevel`. -/
-lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
-    (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
-    (hφ : φ ∈ D.RamifiedSourceForm)
-    (hy₀ : y 0 ∈ D.chosenLevel) (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ + 1)
-    (a : GInf D.E (D.signsY (k + 1))) (x : Gf D.E (D.Y (k + 1)))
-    (h_ne : unfoldStage ϑ t φ ξ y k (by omega) (D.gradingY (k + 1) hk) (a, x) ≠ 0)
-    {r' : Gf D.E (D.Y (k + 1))} (hr' : r' ∈ (D.gradingY (k + 1) hk).besselFin)
-    (h_graded' : (D.gradingY (k + 1) hk).IsGraded ((D.spaceY (k + 1)).lattice (r' * x))) :
-    (D.gradingY (k + 1) hk).HasLatticeBounds (twistIdele ϑ).val (k + 1) (r' * x) := by
-  refine ThetaLift.Seesaw.hasLatticeBounds_of_unfoldBesselStageFromForm_ne_zero
-    (m := 2 * D.ϱ + 1) (fun j hj ↦ D.gradingY j hj)
-    (fun j ↦ D.chainChar ϑ (j + 1)) (datumY ϑ) t φ.1
-    (fun j ↦ (ξ j, y j)) (twistIdele ϑ) ?_ ?_ k hk (a, x) h_ne r' hr' h_graded'
-  · intro γ
-    exact (D.spansLattice_gradingY 0 _).hasBoundedOrbit_zero _ (snd_mem_besselFin _ γ⁻¹.2)
-      (by simpa using levelOf_le_stdLevel hy₀)
-  · intro k hk
-    dsimp only
-    intro γ g h_orbit term_ne h_ne r' hr' h_graded'
-    obtain ⟨a, x⟩ := g
-    obtain ⟨r, hr, h_graded, h_bounds⟩ := h_orbit
-    -- Frequency: a non-zero term forces the shifted projection `Λ⁺`, scaled by
-    -- `star (twistIdele ϑ) / D.ideleA`, of the lattice at stage `k` into `latticeMinus` at stage
-    -- `k + 1`.
-    have h_freq : (star (twistIdele ϑ) / D.ideleA).val •
-        ((D.gradingY k).latticePlus (r * (γ.1 * (ξ k, y k)).2)).map
-          (((D.gradingY k).stringMapFin (D.gradingY (k + 1) hk)).restrictScalars (Ô D.E)) ≤
-        (D.gradingY (k + 1) hk).latticeMinus (r' * x) := by
-      rw [ideleA, twistIdele, star_div, div_div_div_cancel_right]
-      exact smul_map_stringMapFin_latticePlus_le term_ne (D.twistModulus ϑ 1).generator
-        (fun _ ↦ finHeisenbergOp_generator_smul_pointDatumY ϑ k) hr h_graded hr' h_graded'
-    -- Sandwich: with the upper bound at stage `k` this gives the lower bound at stage `k + 1`.
-    have h_lower : star (twistIdele ϑ).val ^ (k + 1) • (D.gradingY (k + 1) hk).latticeMinus 1 ≤
-        (D.gradingY (k + 1) hk).latticeMinus (r' * x) :=
-      smul_latticeMinus_le_of_map_latticePlus (map_stringMapFin_latticePlus_gradingY k hk)
-        h_bounds.upper
-        h_freq
-    have hq_unit (w : FinPlace D.E) (hw : w ∈ D.piNPlaces ∨ star w ∈ D.piNPlaces) :
-        Valued.v ((twistIdele ϑ).val w) = 1 := by
-      rw [valued_twistIdele, ite_eq_right (notMem_Q_of_mem_piNPlaces ϑ hw)]
-    obtain h_bounds' | ⟨h_odd, w, hw, h_split⟩ :=
-      (D.spansLattice_gradingY (k + 1) hk).hasLatticeBounds_or_latticeSplitsAt
-        D.isSplitSquarefree_piNIdele
-        hq_unit h_lower
-    · exact h_bounds'
-    -- Otherwise the lattice splits at a place above `π_N`, where ramification makes `𝒲_j` vanish.
-    obtain ⟨j, rfl⟩ : Odd k := ⟨k / 2, h_odd.elim (by omega)⟩
-    let r₀ : (D.gradingY (2 * j + 1 + 1) hk).besselGroup := ⟨(1, r'), hr'⟩
-    have h_zero : unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY (2 * j + 1 + 1) hk)
-        (a, x) = 0 := by
-      simpa [r₀] using unfoldStage_eq_zero_of_latticeSplitsAt ϑ t φ ξ y hφ j hk ⟨w, hw⟩ r₀⁻¹ a h_split
-    exact (h_ne h_zero).elim
-
-end New.Data
+end

@@ -2,7 +2,6 @@ module
 
 public import AutomorphicTheory.ThetaLift.Chains.FlipScale
 public import AutomorphicTheory.ThetaLift.EdgePairs.NeighbourVacuum
-public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 
 /-!
 # Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations
@@ -42,7 +41,7 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace UnitaryGroups.Grading
 end UnitaryGroups.Grading

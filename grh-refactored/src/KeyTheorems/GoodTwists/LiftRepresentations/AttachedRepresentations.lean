@@ -2,9 +2,6 @@ module
 
 public import KeyTheorems.GoodTwists.LiftRepresentations.SelmerHypotheses
 public import KeyTheorems.GoodTwists.LiftRepresentations.LatticeMatrices
-public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.NumberTheory.Twists.CriticalPairRamification
-public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 
@@ -43,7 +40,7 @@ For sources see `Lib.GaloisRep.Main.OddRank`, `Lib.PadicHodge.Crystalline.Regula
 `KeyTheorems.GoodTwists.LiftRepresentations.RowsFromEigensystems`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -81,7 +78,7 @@ end LabelRoots
 
 section CrudeBounds
 
-open Matrix Finset Topology NeZero Data FinPlace
+open Matrix Finset Topology NeZero FinPlace
 
 attribute [local instance low] Fintype.ofFinite
 
@@ -106,7 +103,7 @@ end GoodTwists
 
 section ConjugateSelfDual
 
-open Matrix Polynomial Filter Fintype New ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep Selmer.GaloisRep
+open Matrix Polynomial Filter Fintype ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep Selmer.GaloisRep
 
 variable {E : Type} [Field E] [CMType E]
 

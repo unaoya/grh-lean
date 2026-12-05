@@ -2,6 +2,7 @@ module
 
 public import New.NumberTheory.Twists.LiftCharacters
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
+public import AutomorphicTheory.ThetaLift.EdgePairs.GluedVacuumTensors
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.EmbeddedMatrices
@@ -23,7 +24,7 @@ public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
-public import New.ThetaLift.UpperRow.LiftLawsModuloN
+public import AutomorphicTheory.ThetaLift.Chains.LiftLawsModuloN
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
@@ -54,6 +55,79 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
+namespace SchurModule
+
+open Matrix Fintype
+
+/-- The exponent of the scalar block at `τ`: the number of columns of heights below the rank
+that lose a box at `τ`, plus the determinant exponent. -/
+def branchingScalarExponent {Φ : Type} [Fintype Φ] (rank : Φ → ℕ) (γ : Φ → ℕ → ℕ)
+    (e : Φ → ℤ) (τ : Φ) : ℤ :=
+  diagramWeight rank γ (τ, 0) + e τ
+
+/-- An integral matrix that intertwines the two Weyl modules with the scalar block action,
+has squared norm bounded by `bound`, and spans the unitary intertwiners. -/
+structure IsBranchingMap
+    {Φ : Type} [Fintype Φ] [DecidableEq Φ]
+    {n N : Φ → Type} [∀ τ, Fintype (n τ)] [∀ τ, DecidableEq (n τ)]
+    [∀ τ, Fintype (N τ)] [∀ τ, DecidableEq (N τ)]
+    (ι : ∀ τ, n τ ⊕ Unit ≃ N τ)
+    (κ κ₀ γ : Φ → ℕ → ℕ) (e e₀ : Φ → ℤ)
+    (br : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N κ) ℤ) (bound : ℝ) : Prop where
+  /-- The action of a block matrix on the larger module goes through the smaller module,
+  multiplied by its scalar block raised to the branching exponent. -/
+  mul_weylRep (R : Type) [Field R] [CharZero R]
+      (g : (τ : Φ) → GL (n τ) R) (s : Φ → Rˣ) (x : (τ : Φ) → GL (N τ) R)
+      (hx : ∀ τ, (x τ).val =
+        GL.blockScalar ι (fun τ ↦ (g τ).val) (fun τ ↦ (s τ).val) τ) :
+    br.map (Int.cast : ℤ → R) * weylRep κ e x =
+      (∏ τ : Φ, s τ ^ branchingScalarExponent (rankAt N) γ e τ) •
+        (weylRep κ₀ e₀ g * br.map (Int.cast : ℤ → R))
+  /-- The bound on the squared operator norm of the branching matrix. -/
+  weylNormSq_le (ξ : WeylIndexFamily N κ → ℂ) :
+    weylNormSq (br.map (Int.cast : ℤ → ℂ) *ᵥ ξ) ≤ bound * weylNormSq ξ
+  /-- The maps equivariant for the unitary block group are multiples of this matrix. -/
+  spans : SpansBranchingMaps ι e₀ e (br.map (Int.cast : ℤ → ℂ))
+
+open Finset in
+/-- Bound the total number of boxes in tall columns using an upper bound on the heights
+and an upper bound on the number of columns at each height. -/
+lemma sum_tallColumn_boxes_le {Φ : Type} [Fintype Φ] {κ : Φ → ℕ → ℕ}
+    {rank : Φ → ℕ} {q N C : ℕ} (h_rank : ∀ τ, rank τ ≤ N)
+    (h_columns : ∀ τ h, q ≤ h → κ τ h ≤ C) :
+    (∑ τ : Φ, ∑ h ∈ Ico q (rank τ), h * κ τ h) ≤ ∑ _ : Φ, N * (N * C) := by
+  refine sum_le_sum fun τ _ ↦ ?_
+  refine (sum_le_card_nsmul _ _ (N * C) fun h hh ↦ ?_).trans ?_
+  · obtain ⟨h_lo, h_hi⟩ := mem_Ico.1 hh
+    exact Nat.mul_le_mul (h_hi.le.trans (h_rank τ)) (h_columns τ h h_lo)
+  · have h_heights : #(Ico q (rank τ)) ≤ N := by
+      rw [Nat.card_Ico]
+      exact (Nat.sub_le _ _).trans (h_rank τ)
+    exact Nat.mul_le_mul_right _ h_heights
+
+open Finset in
+/-- Interlacing column data give an integral branching map with squared operator norm at most
+`exp (6 L log L)` when `L` bounds the boxes in the retained tall columns. -/
+lemma isBranchingMap_branchingMatrix
+    {Φ : Type} [Fintype Φ] [DecidableEq Φ]
+    {n N : Φ → Type} [∀ τ, Fintype (n τ)] [∀ τ, DecidableEq (n τ)]
+    [∀ τ, Fintype (N τ)] [∀ τ, DecidableEq (N τ)]
+    (ι : ∀ τ, n τ ⊕ Unit ≃ N τ)
+    {κ γ κ' : Φ → ℕ → ℕ} (κ₀ : Φ → ℕ → ℕ) (q : ℕ) (e e₀ : Φ → ℤ) (hκ : γ + κ' = κ)
+    (hκ₀ : ∀ τ : Φ, ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = κ' τ h + γ τ (h + 1))
+    (hq : ∀ τ : Φ, ∀ i < q, κ' τ i = 0) (he₀ : ∀ τ : Φ, e₀ τ = e τ + κ' τ (rankAt n τ))
+    (L : ℕ) (h_boxes : ∑ τ : Φ, ∑ h ∈ Ico q (rankAt n τ), h * κ₀ τ h ≤ L) :
+    IsBranchingMap ι κ κ₀ γ e e₀ (branchingMatrix ι κ₀ q hκ)
+      (Real.exp (6 * (L : ℝ) * Real.log L)) := by
+  obtain ⟨h_equivariant, h_norm, h_span⟩ := branchingMatrix_spec ι κ₀ q e e₀ hκ hκ₀ hq he₀
+  refine ⟨h_equivariant, fun ξ ↦ (h_norm L h_boxes ξ).trans ?_, h_span⟩
+  refine mul_le_mul_of_nonneg_right ?_ (weylNormSq_nonneg ξ)
+  apply Real.le_exp_of_log_le
+  simp only [Real.log_pow, Nat.cast_ofNat]
+  exact le_of_eq (by ring)
+
+end SchurModule
+
 section ColumnDefs
 
 open Matrix Finset Subgroup Ideal Fintype
@@ -70,80 +144,58 @@ def tallColumnBoxBound : ℕ := ∑ _ : D.Φ, D.n D.m * (D.n D.m * D.gap)
 noncomputable def branchingLogNormSqBound : ℝ :=
   6 * (D.tallColumnBoxBound : ℝ) * Real.log D.tallColumnBoxBound
 
-/-- The properties of a branching map from the Weyl module of the weight `μ(X_m)` to that of
-`μ(Y_m)`. The weights have the column numbers `D.columnCount` and `D.columnsY`, and both have the
-determinant exponents `D.lastEntry D.m`. -/
-structure IsBranchingMap
-    (br : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ)
-    (bound : ℝ) : Prop where
-  /-- Over every field of characteristic zero, `br` takes the action of `y = diag (g, z)` to
-  `∏ τ, z τ ^ n_τ` times the action of `g`, where `n_τ = D.branchExponent τ` is the sum of the
-  entries of `μ(X_m)` at `τ` less that of `μ(Y_m)`. -/
-  mul_weylRep (R : Type) [Field R] [CharZero R] (g : D.Φ → GL (D.Y D.m) R) (z : D.Φ → Rˣ)
-    (y : D.Φ → GL (D.X D.m) R)
-    (hy : ∀ τ : D.Φ, (y τ).val = GL.blockScalar (fun _ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
-      (fun τ : D.Φ ↦ (g τ).val) (fun τ : D.Φ ↦ (z τ).val) τ) :
-    br.map ((↑) : ℤ → R) * weylRep D.columnCount (D.lastEntry D.m) y =
-      (∏ τ : D.Φ, z τ ^ D.branchExponent τ) •
-        (weylRep D.columnsY (D.lastEntry D.m) g * br.map ((↑) : ℤ → R))
-  /-- The square of the operator norm of `br` is at most `bound`. -/
-  weylNormSq_le (ξ : WeylIndex (D.X D.m) D.columnCount → ℂ) :
-    weylNormSq (br.map (↑) *ᵥ ξ) ≤ bound * weylNormSq ξ
-  /-- Every complex matrix that is equivariant for the elements `diag (g, 1)`, `g` unitary, is a
-  multiple of `br`. -/
-  spans : SpansBranchingMaps (fun _ ↦ D.lastIndexEquiv.sumCongr (.refl Unit)) (D.lastEntry D.m)
-    (D.lastEntry D.m) (br.map (↑))
+local notation "sourceColumns" =>
+  columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
 
-/-- The number of boxes in columns of height at least `k` and below the full height is
-at most `tallColumnBoxBound`, summed over the infinite places. -/
-lemma tallColumnBoxBound_spec :
-    ∑ τ : D.Φ, ∑ u ∈ Ico D.k (card (D.Y D.m)), u * D.columnsY τ u ≤
-      D.tallColumnBoxBound := by
-  refine sum_le_sum fun τ _ ↦ ?_
-  rw [card_Y_m]
-  refine (sum_le_card_nsmul _ _ (D.n D.m * D.gap) fun u hu ↦ ?_).trans ?_
-  · exact Nat.mul_le_mul (by grind) (D.columnsY_le τ (mem_Ico.1 hu).1)
-  · exact Nat.mul_le_mul_right _ (by grind [Nat.card_Ico])
+local notation "keptColumns" => keptColumnsAt D.k D.t D.halfGap
 
-/-- The identity `(cols - kept) + kept = cols` partitions the source columns into those that
-lose a box and those that keep their height. -/
-lemma branchingColumnSplit :
-    (D.columnCount - fun _ ↦ D.keptColumns) + (fun _ ↦ D.keptColumns) = D.columnCount :=
-  tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u
+/-- The properties of a branching map between the standard final column and row weights. -/
+abbrev IsBranchingMap
+    (br : Matrix (WeylIndex (RowStageIndex (D.n 0) D.t D.m D.m) (branchingColumnCountsAt sourceColumns keptColumns))
+      (WeylIndex (D.X D.m) sourceColumns) ℤ) (bound : ℝ) : Prop :=
+  SchurModule.IsBranchingMap (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
+    sourceColumns (branchingColumnCountsAt sourceColumns keptColumns)
+    (sourceColumns - (fun _ ↦ keptColumns)) (D.lastEntry D.m) (D.lastEntry D.m) br bound
+
+variable {D} in
+/-- The bound on the squared operator norm of the standard branching matrix. -/
+lemma IsBranchingMap.weylNormSq_le
+    {br : Matrix (WeylIndex (RowStageIndex (D.n 0) D.t D.m D.m) (branchingColumnCountsAt sourceColumns keptColumns))
+      (WeylIndex (D.X D.m) sourceColumns) ℤ} {bound : ℝ}
+    (h : D.IsBranchingMap br bound) (ξ : WeylIndex (D.X D.m) sourceColumns → ℂ) :
+    weylNormSq (br.map (Int.cast : ℤ → ℂ) *ᵥ ξ) ≤ bound * weylNormSq ξ :=
+  SchurModule.IsBranchingMap.weylNormSq_le h ξ
 
 /-- The integral branching map from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`. -/
-def branching : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ :=
+def branching :
+    Matrix (WeylIndex (RowStageIndex (D.n 0) D.t D.m D.m)
+      (branchingColumnCountsAt sourceColumns keptColumns)) (WeylIndex (D.X D.m) sourceColumns) ℤ :=
   branchingMatrix (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
-    D.columnsY D.k D.branchingColumnSplit
+    (branchingColumnCountsAt sourceColumns keptColumns) D.k
+    (tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u)
+
+/-! ## Standard data -/
 
 /-- The branching map is equivariant for block matrices, satisfies the norm bound, and spans
 the unitary intertwiners. -/
 lemma isBranchingMap_branching :
     D.IsBranchingMap D.branching (Real.exp D.branchingLogNormSqBound) := by
-  -- The weights interlace: the columns counted by `keptColumns` keep their height, the others lose
-  -- a box. As `keptColumns` vanishes below height `k`, the norm bound omits the heights below `k`.
   have h_last (τ : D.Φ) :
-      D.lastEntry D.m τ = D.lastEntry D.m τ + D.keptColumns (card (D.Y D.m)) := by
+      D.lastEntry D.m τ = D.lastEntry D.m τ + keptColumns (card (RowStageIndex (D.n 0) D.t D.m D.m)) := by
     rw [card_Y_m, keptColumns_n_sub_one, Nat.cast_zero, add_zero]
-  have h_interlace (τ : D.Φ) (u : ℕ) (_ : u ∈ Ioo 0 (card (D.Y D.m))) :
-      D.columnsY τ u = D.keptColumns u + (D.columnCount τ (u + 1) - D.keptColumns (u + 1)) := rfl
-  obtain ⟨h_equivariant, h_norm, h_span⟩ := branchingMatrix_spec
-    (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit)) D.columnsY D.k (D.lastEntry D.m)
-    (D.lastEntry D.m) D.branchingColumnSplit h_interlace
-    (fun _ _ ↦ D.keptColumns_eq_zero_of_lt_k) h_last
-  refine ⟨fun R _ _ g z y hy ↦ ?_, fun ξ ↦ ?_, h_span⟩
-  · rw [branching, h_equivariant R g z y hy]
-    simp only [diagramWeight_apply, rankAt, card_X, branchExponent_eq_sum_columns, Pi.sub_apply]
-  · refine (h_norm D.tallColumnBoxBound D.tallColumnBoxBound_spec ξ).trans
-      (mul_le_mul_of_nonneg_right ?_ (weylNormSq_nonneg ξ))
-    apply Real.le_exp_of_log_le
-    simp only [branchingLogNormSqBound, Real.log_pow, Nat.cast_ofNat]
-    exact le_of_eq (by ring)
+  refine SchurModule.isBranchingMap_branchingMatrix
+    (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
+    (branchingColumnCountsAt sourceColumns keptColumns) D.k (D.lastEntry D.m)
+    (D.lastEntry D.m) (tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u)
+    (fun _ _ _ ↦ rfl) (fun _ _ ↦ D.keptColumns_eq_zero_of_lt_k) h_last D.tallColumnBoxBound
+    (SchurModule.sum_tallColumn_boxes_le
+      (fun _ ↦ by simpa only [rankAt, card_Y_m] using Nat.sub_le (D.n D.m) 1)
+      (fun τ _ hu ↦ D.columnsY_le τ hu))
 
 /-- The homomorphism g ↦ diag(g, 1) from the finite adelic unitary group on Y_m to that on X_m,
 relabelling along `New.Data.lastIndexEquiv`. -/
 def borderU :
-    U (1 : Matrix (D.Y D.m) (D.Y D.m) (𝔸f D.E)) →*
+    U (1 : Matrix (RowStageIndex (D.n 0) D.t D.m D.m) (RowStageIndex (D.n 0) D.t D.m D.m) (𝔸f D.E)) →*
       U (1 : Matrix (D.InitIndex D.m ⊕ Unit) (D.InitIndex D.m ⊕ Unit) (𝔸f D.E)) :=
   (U.block (R := 𝔸f D.E) (D.lastIndexEquiv.sumCongr (Equiv.refl Unit))).comp
     (MonoidHom.inl (U 1) (U (1 : Matrix Unit Unit (𝔸f D.E))))
@@ -151,13 +203,13 @@ def borderU :
 /-- The restriction of algebraic forms from X_m to Y_m: restrict to points diag(h,1), apply the
 branching matrix, and multiply by ∏_τ τ(π̄)^{−n_τ}, τ read as its embedding in the CM type. -/
 def restrictToY :
-    AlgForm (D.InitIndex D.m ⊕ Unit) D.columnCount (D.lastEntry D.m) →ₗ[ℂ]
-      AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
+    AlgForm (D.InitIndex D.m ⊕ Unit) sourceColumns (D.lastEntry D.m) →ₗ[ℂ]
+      AlgForm (RowStageIndex (D.n 0) D.t D.m D.m) (branchingColumnCountsAt sourceColumns keptColumns) (D.lastEntry D.m) :=
   let ε := D.lastIndexEquiv.sumCongr (Equiv.refl Unit)
-  let β : U (stdSpace D.E (D.Y D.m)).J →*
+  let β : U (stdSpace D.E (RowStageIndex (D.n 0) D.t D.m D.m)).J →*
       U (stdSpace D.E (D.InitIndex D.m ⊕ Unit)).J :=
     (U.block (R := D.E) ε).comp (MonoidHom.inl (U 1) (U (1 : Matrix Unit Unit D.E)))
-  (∏ τ : NumberField.InfinitePlace D.E, Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) •
+  (∏ τ : NumberField.InfinitePlace D.E, Φ τ (star ↑D.piN) ^ (-branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ))) •
     AutomorphicForm.SmoothForm.restrictAlong D.borderU β (D.branching.map (↑)).mulVecLin
       (by
         refine (U.isClosedEmbedding_coe isUnit_one).continuous_iff.2 (.matrix_reindex ?_ ..)
@@ -166,11 +218,20 @@ def restrictToY :
       (fun γ ↦ AutomorphicForm.block_embFin ε γ)
       (by
         intro γ v
-        simp only [stdSpace_weightRep_apply, mulVecLin_apply, mulVec_mulVec]
-        rw [D.isBranchingMap_branching.mul_weylRep _ _ 1, Finset.prod_eq_one, one_smul]
+        have h_last (τ : D.Φ) :
+            D.lastEntry D.m τ = D.lastEntry D.m τ +
+              keptColumnsAt D.k D.t D.halfGap (Fintype.card (RowStageIndex (D.n 0) D.t D.m D.m)) := by
+          rw [card_Y_m, keptColumns_n_sub_one, Nat.cast_zero, add_zero]
+        have h_branch := SchurModule.branchingMatrix_spec
+          (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
+          (branchingColumnCountsAt sourceColumns keptColumns) D.k (D.lastEntry D.m) (D.lastEntry D.m)
+          (tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u)
+          (fun _ _ _ ↦ rfl) (fun _ _ ↦ D.keptColumns_eq_zero_of_lt_k) h_last
+        simp only [stdSpace_weightRep_apply, mulVecLin_apply, mulVec_mulVec, branching]
+        rw [h_branch.1 _ _ 1, Finset.prod_eq_one, one_smul]
         · simp
         · intro τ
-          let γ₀ : U (1 : Matrix (D.Y D.m) (D.Y D.m) D.E) := γ
+          let γ₀ : U (1 : Matrix (RowStageIndex (D.n 0) D.t D.m D.m) (RowStageIndex (D.n 0) D.t D.m D.m) D.E) := γ
           have h_block : (β γ).val = (U.block ε (γ₀, 1)).val := rfl
           rw [h_block]
           simp [ε, γ₀, ← ext_iff, GL.blockScalar])
@@ -183,17 +244,17 @@ namespace New.Data
 
 section LiftKernelDefs
 
-variable {P : Parameters} {D : Data P} (ϑ : D.TameChar) (j : ℕ)
+variable {P : Parameters} {D : Data P} (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ)
 
-/-- The column numbers `D.columnCount` and determinant exponents `D.lastEntry j` form a lift weight
+/-- The column numbers `(columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))` and determinant exponents `D.lastEntry j` form a lift weight
 (`IsLiftWeight`) from `X_j = D.X j` to `X_{j+1}` along the exponent ⌊n_{j+1} / 2⌋ - κ_{j+1}. That
 is, n_j < n_{j+1}, and no column has a height strictly between n_j and n_{j+1}. Also,
 `D.lastEntry j τ` is this exponent plus the number of columns of height n_j at `τ`. -/
-lemma isLiftWeight_columnCount (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) D.columnCount
+lemma isLiftWeight_columnCount (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
     (fun τ : D.Φ ↦ (Fintype.card (D.X (j + 1)) / 2 : ℕ) - D.liftWeight (j + 1) τ)
       (D.lastEntry j) := by
-  have h_rank : Fintype.card (D.X j) < Fintype.card (D.X (j + 1)) := by grind [card_X, n_succ]
-  refine ⟨fun τ ↦ ⟨h_rank.le, fun u hu ↦ D.columnCount_eq_zero_of_mem_Ioo j τ ?_⟩, h_rank,
+  have h_rank : Fintype.card (D.X j) < Fintype.card (D.X (j + 1)) := by grind [card_X, columnStageRank_succ]
+  refine ⟨fun τ ↦ ⟨h_rank.le, fun u hu ↦ columnCountAt_eq_zero_of_mem_Ioo_columnStageRanks (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k) D.t D.gap (D.liftWeight 1 τ) (firstRowExcessAt D.aPlaces D.a τ) j ?_⟩, h_rank,
     funext fun τ ↦ ?_⟩
   · simpa only [rankAt, card_X] using hu
   · rw [lastEntry_eq, card_X, card_X, Int.natCast_ediv, Nat.cast_ofNat]
@@ -211,14 +272,14 @@ scaled by π_M times the period `P.jetScale D.towerExp`, where π_M is the conju
 `D.piMBar` of K of norm `D.M`. -/
 @[simps! -isSimp ω]
 def liftKernel :
-    Kernel (D.X j) (D.X (j + 1)) D.columnCount (D.lastEntry j) (D.lastEntry (j + 1))
+    Kernel (D.X j) (D.X (j + 1)) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry j) (D.lastEntry (j + 1))
       (D.levelX j)
       (D.homX j).finitePart :=
   -- Both characters are twists of `chainChar ϑ (j + 1)`, whose weight is
   -- `-D.liftWeight (j + 1)`; the twist by the rank `n_j` raises this weight to `lastEntry (j + 1)`.
   thetaKernel (D.isLiftWeight_columnCount j) (star ↑D.piMBar * P.jetScale D.towerExp)
     (((D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist
-      (n := D.X j)).of_weight_eq (by grind [lastEntry, card_X]))
+      (n := D.X j)).of_weight_eq (by grind [lastEntry, lastWeightEntryAt, card_X]))
     (D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist (D.levelX j)
 
 /-- Tuples (x_j) of finite adelic matrices with rows X_{j+1} and columns X_j, the translations
@@ -230,20 +291,6 @@ X_{j+1}) translated by the finite Heisenberg operator of x_j. -/
 def translateDatum (x : D.Translations) (j : ℕ) : (D.homX j).finitePart :=
   (D.homX j).heisenbergFinPart (x j) ⟨P.intVacuum (homX j), SMulMemClass.smul_mem _ (by simp)⟩
 
-/-- The linear map ∑_x Ψ(x)·C_x from algebraic forms of stage 0 to stage j, where C_x is the chain
-(`ThetaLift.chain`) of j theta lifts with data Φ x. -/
-abbrev chainCombination (Ψ : D.Translations →₀ ℂ)
-    (Φ : D.Translations → ∀ i : ℕ, (D.homX i).finitePart) (j : ℕ) : D.FormX 0 →ₗ[ℂ] D.FormX j :=
-  ThetaLift.weightedChainSum (D.liftKernel ϑ) Ψ Φ j
-
-/-- The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum,
-followed by the restriction to `Y_m`. The composite lift of a chain datum has this form, with `Ψ`
-obtained by expanding its glued tensor
-(`IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq`). -/
-def restrictedChain (Ψ : D.Translations →₀ ℂ) :
-    D.SourceForm →ₗ[ℂ] AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
-  D.restrictToY ∘ₗ chainCombination ϑ Ψ D.translateDatum D.m ∘ₗ D.SourceForm.subtype
-
 end LiftKernelDefs
 
 section GoodDatumDefs
@@ -252,94 +299,56 @@ open Seesaw Space
 
 open scoped TensorProduct
 
-variable {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+variable {P : Parameters} {D : Data P} (ϑ : ClassField.TameChar D.E (D.M * D.N))
 
-/-- The tuples of translations that become integral at all places prime to `q` after multiplication
-by the conjugate of `D.piM`. -/
-def admissibleTranslations (q : ℕ) : Set D.Translations :=
-  {t : D.Translations | ∀ j : ℕ, t j ∈ translations (D.X (j + 1) × D.X j) q (star ↑D.piM)}
-
-/-- Tensors of finite data for the chain `X_0 → ⋯ → X_m`, grouped by double lifts. -/
-abbrev ChainTensor (D : Data P) : Type :=
-  TensorChain (fun i : ℕ ↦ (D.homX (2 * i)).finitePart ⊗[ℂ] (D.homX (2 * i + 1)).finitePart)
-    (D.ϱ + 1)
-
-/-- A tensor is jointly invariant if the levels of `X_0, …, X_{m-1}` fix it under the Weil actions
-for `ϑ`, with the identity on `X_m`. -/
-def ChainTensor.IsInvariant (ϑ : D.TameChar) (w : D.ChainTensor) : Prop :=
-  ∀ b : ∀ j : ℕ, D.levelX j, b (2 * D.ϱ + 2) = 1 →
-    TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j : ℕ ↦ b j) (D.ϱ + 1) w = w
-
-variable (D) in
-/-- The tensor of the translates of the integral vacuum by `t`, glued in each double lift. -/
-noncomputable def gluedVacuum (t : D.Translations) : D.ChainTensor :=
-  TensorChain.pure (fun i ↦ doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
-    (D.translateDatum t (2 * i) ⊗ₜ D.translateDatum t (2 * i + 1))) (D.ϱ + 1)
-
-/-- The tensor `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j`. The former name `plainTensor`
-referred to this sum of translated vacua before applying the gluing map. -/
-noncomputable def vacuumTranslateTensorSum (Ψ : D.Translations →₀ ℂ) : D.ChainTensor :=
-  Ψ.sum fun (x : D.Translations) (c : ℂ) ↦ c • TensorChain.pure
-    (fun i : ℕ ↦ D.translateDatum x (2 * i) ⊗ₜ D.translateDatum x (2 * i + 1)) (D.ϱ + 1)
-
-/-- The glued tensor `φ^ch = Glue φ♭`, with `Glue` applied to each term of `φ♭`. -/
-noncomputable def gluedTensor (Ψ : D.Translations →₀ ℂ) : D.ChainTensor :=
-  Ψ.sum fun (x : D.Translations) (c : ℂ) ↦ c • D.gluedVacuum x
-
-/-- The tuples of translations that vanish at all places prime to `q`. -/
-def supportedTranslations (q : ℕ) : Set D.Translations :=
-  {t | ∀ (j : ℕ) (i : D.X (j + 1) × D.X j) (w : FinPlace D.E), ↑q ∉ w.asIdeal → t j i w = 0}
+local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
+  (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
 
 /-- `Ψ` is a chain datum for the tame character `ϑ` of weight 0 whose tame part is supported
 on the finite set `ϑ.Q`. Let `q` be the product of their norms and `M` the
 principal level `D.M`. The translations in the support of `Ψ` vanish at the places prime to `M q`
-and lie in `admissibleTranslations q`; the values of `Ψ` are integral away from `q`, with
+and lie in `Seesaw.weightedChainTranslations`; the values of `Ψ` are integral away from `q`, with
 denominator `1`; if `ϑ.Q` is empty, then `∑ x, |σ (Ψ x)| ≤ bound` for every automorphism
 `σ` of `ℂ`; and the glued tensor is jointly invariant. -/
 structure IsChainDatum (Ψ : D.Translations →₀ ℂ) (bound : ℝ) : Prop extends IsAdmissibleCoeffs
-    (D.admissibleTranslations ϑ.normQ ∩ D.supportedTranslations (D.M * ϑ.normQ))
+    (Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)) ∩
+      Seesaw.translationsSupportedOn D.X
+      {w : FinPlace D.E | ↑(D.M * ϑ.normQ) ∈ w.asIdeal})
     ϑ.normQ 1 (ϑ.Q = ∅) bound Ψ where
   /-- The glued tensor is jointly invariant. -/
-  isInvariant : (gluedTensor Ψ).IsInvariant ϑ
+  isInvariant : IsPairedTensorInvariant (D.liftKernel ϑ) (D.ϱ + 1)
+    (ThetaLift.Seesaw.gluedScaledVacuumTensorSum (fun j ↦ stdSpace D.E (D.X j))
+      (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex placesDividingPiN D.N)
+      (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ)
 
 /-- The translations in the support of a chain datum for `ϑ` are admissible for the norm of its
 set `Q` of places: times the conjugate of `D.piM` they are integral away from that norm. -/
-lemma IsChainDatum.mem_admissibleTranslations {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+lemma IsChainDatum.mem_admissibleTranslations
+    {ϑ : ClassField.TameChar D.E (D.M * D.N)} {Ψ : D.Translations →₀ ℂ}
     {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) {x : D.Translations} (hx : x ∈ Ψ.support) :
-    x ∈ D.admissibleTranslations ϑ.normQ :=
+    x ∈ Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)) :=
   Set.inter_subset_left (hΨ.support_subset x hx)
-
-/-- The restriction map `restrictToY` on forms on `X_l`, for a number `l` equal to `m`. -/
-noncomputable def restrictToYOfEq {l : ℕ} (hl : D.m = l) :
-    D.FormX l →ₗ[ℂ] AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m) := by
-  subst hl
-  exact D.restrictToY
-
-/-- At `F l` with `l = m`, the map `restrictToYOfEq` takes the value `restrictToY (F m)`. -/
-lemma restrictToYOfEq_apply {l : ℕ} (hl : D.m = l) (F : ∀ j : ℕ, D.FormX j) :
-    restrictToYOfEq hl (F l) = D.restrictToY (F D.m) := by
-  subst hl
-  rfl
-
-/-- The composite of the `ϱ + 1` double lifts of a form on `X_0`, as a linear map on the
-tensor of their data. The abbreviation lets `TensorChain.lift_pure` evaluate this map directly
-on the pure tensor `gluedVacuum x`. -/
-noncomputable abbrev chainOfTensor (ϑ : D.TameChar) (φ : D.FormX 0) :
-    D.ChainTensor →ₗ[ℂ] D.FormX (2 * D.ϱ + 2) :=
-  TensorChain.lift (TensorChain.liftInPairs fun j : ℕ ↦ (D.liftKernel ϑ j).lift) φ (D.ϱ + 1)
 
 /-- The composite lift: the chain of double lifts with the glued tensor of `Ψ` as data, followed by
 the restriction of forms from `X_m` to `Y_m`. -/
-noncomputable def compositeLift (ϑ : D.TameChar) (Ψ : D.Translations →₀ ℂ) (φ : D.SourceForm) :
-    AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
-  restrictToYOfEq D.m_eq_two_mul_varrho_add_two (chainOfTensor ϑ φ (gluedTensor Ψ))
+noncomputable def compositeLift
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (Ψ : D.Translations →₀ ℂ) (φ : D.SourceForm) :
+    AlgForm (E := D.E) (RowStageIndex (D.n 0) D.t D.m D.m) (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
+  D.restrictToY
+    (LinearEquiv.cast (R := ℂ) (M := fun j ↦ D.FormX j) D.m_eq_two_mul_varrho_add_two.symm
+      (pairedTensorLift (D.liftKernel ϑ) (D.ϱ + 1) φ
+        (ThetaLift.Seesaw.gluedScaledVacuumTensorSum (fun j ↦ stdSpace D.E (D.X j))
+          (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex placesDividingPiN D.N)
+          (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ)))
 
 /-- A weak chain datum: the coefficients `Ψ` of a jointly invariant sum of translates of the
 integral vacuum. The conditions are those of a chain datum, but there is no gluing, the translations
 need not vanish anywhere and may have denominators above `N`, and the coefficient norm is at most
 `bound` if `ϑ.Q` is empty. -/
 structure IsWeakChainDatum (Ψ : D.Translations →₀ ℂ) (bound : ℝ) : Prop extends
-    IsAdmissibleCoeffs (D.admissibleTranslations (ϑ.normQ * D.N)) ϑ.normQ 1 (ϑ.Q = ∅)
+    IsAdmissibleCoeffs
+      (Seesaw.weightedChainTranslations D.X (ϑ.normQ * D.N) (star (D.piM : 𝔸f D.E)))
+      ϑ.normQ 1 (ϑ.Q = ∅)
       bound Ψ where
   /-- The tensor `∑ x, Ψ x • ⊗ⱼ translateDatum x j` is jointly invariant. -/
   isJointlyInvariant : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support

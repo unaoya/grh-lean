@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Tactic.Field
+import Mathlib.Tactic.GRewrite
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -52,6 +54,34 @@ lemma div_le_sub_one_of_two_le {x y : ℝ} (hx : 2 ≤ x) (hy : 2 ≤ y) :
   calc
     x / y ≤ x / 2 := div_le_div_of_nonneg_left (by linarith) (by norm_num) hy
     _ ≤ x - 1 := by linarith
+
+/-- For a natural base at least two, its integer logarithm is at most twice the natural logarithm. -/
+lemma natLog_le_two_mul_log {base : ℕ} (hbase : 2 ≤ base) (H : ℕ) :
+    (Nat.log base H : ℝ) ≤ 2 * Real.log H := by
+  have hbase_real : (2 : ℝ) ≤ base := by exact_mod_cast hbase
+  have h_half : (2 : ℝ)⁻¹ ≤ log base := by
+    calc (2 : ℝ)⁻¹ = 1 - 2⁻¹ := by norm_num
+      _ ≤ log 2 := one_sub_inv_le_log_of_pos two_pos
+      _ ≤ log base := log_le_log two_pos hbase_real
+  calc (Nat.log base H : ℝ) ≤ logb base H := natLog_le_logb H base
+    _ = log H / log base := by rw [logb]
+    _ ≤ log H / 2⁻¹ := div_le_div_of_nonneg_left (log_natCast_nonneg H) (by norm_num) h_half
+    _ = 2 * log H := by rw [div_inv_eq_mul, mul_comm]
+
+/-- Bound a product with a squared power and the square of a product of scalars by summing
+their logarithmic bounds. -/
+lemma natCast_pow_sq_mul_exp_mul_sq_le_exp
+    {M N G l e : ℕ} (hM : (1 : ℝ) ≤ M) (hG : 0 < G) (hl : l ≤ e)
+    {a b : ℝ} (hN : (N : ℝ) ≤ exp a) :
+    ((M : ℝ) ^ l) ^ 2 * (exp b * ((N : ℝ) * (exp b * G)) ^ 2) ≤
+      exp (2 * (e * log M) + (b + 2 * (a + (b + log G)))) := by
+  have h_denominator : ((M : ℝ) ^ l) ^ 2 ≤ exp (2 * (e * log M)) := by
+    grw [hl]
+    refine le_exp_of_log_le ?_
+    simp (disch := positivity) only [log_pow, Nat.cast_ofNat, le_refl]
+  grw [h_denominator, hN]
+  refine le_exp_of_log_le ?_
+  simp (disch := positivity) only [log_mul, log_pow, log_exp, Nat.cast_ofNat, le_refl]
 
 end Analysis
 

@@ -1,25 +1,23 @@
 module
 
-public import New.Setting.Data
 public import NumberTheory.NumberFields.General.NumberTheory.IntegralElementsNorm
-public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 
 /-!
-# The p-adic size of the chosen-level generator
-
-The conjugate of the integral generator `D.piMBar` has p-adic norm at most `1`.
+# The p-adic norm of a complex conjugate of an algebraic integer
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open NumberFields
 
 @[expose] public section
 
-namespace New.Data
+namespace NumberFields
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
+/-- The complex conjugate of an algebraic integer has p-adic norm at most one
+under the specified embedding. The former name `New.Data.norm_star_piMBar_le_one`
+applied this to the chosen-level generator. -/
+lemma norm_padic_star_le_one_of_isIntegral
+    {p : ℕ} [Fact p.Prime] [PadicPlace p] {a : ℂ}
+    (ha : IsIntegral ℤ a) : ‖ιₚ (star a)‖ ≤ 1 :=
+  norm_le_one_of_isIntegral (ιₚ.comp (starRingEnd _)) ha
 
-/-- The p-adic norm of `star D.piMBar` at the specified embedding is at most `1`. -/
-lemma norm_star_piMBar_le_one : ‖ιₚ (star D.piMBar)‖ ≤ 1 :=
-  norm_le_one_of_isIntegral (ιₚ.comp (starRingEnd _)) D.piMBar.prop.algebraMap
-
-end New.Data
+end NumberFields

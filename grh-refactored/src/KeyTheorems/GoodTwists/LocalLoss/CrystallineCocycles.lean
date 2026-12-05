@@ -3,6 +3,8 @@ module
 public import GaloisRepresentations.PadicHodge.Lifting.CupOrthogonalityBounds
 public import KeyTheorems.GoodTwists.LocalLoss.CrystallineRanks
 
+import Foundations.Analysis.General.Analysis.LogEstimates
+
 /-!
 # The crystalline defect for lattices with jumps in windows
 
@@ -43,7 +45,7 @@ proof.
 See `KeyTheorems.GoodTwists.LiftRepresentations.CrystallineDefect` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -58,7 +60,7 @@ open GoodTwists
 
 section CrystallineBound
 
-open New Lift Nat Module Finset Period Real
+open Lift Nat Module Finset Period Real
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The crystalline loss `crystallineLoss h b p` is the `p`-adic valuation of `(2 b)!` times the
@@ -96,16 +98,10 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.
 /-- If `H ≤ 4 b` and `2 log (4 b) < m`, then `⌊log_p H⌋ < m`, because `log p ≥ 1 / 2`. -/
 lemma GoodTwists.Selmer.natLog_lt_of_two_mul_log_lt {p H b m : ℕ} [hp : ThePrime p]
     (hm : 2 * Real.log (4 * b : ℝ) < m) (hH : H ≤ 4 * b) : p.log H < m := by
-  have h_half : (2 : ℝ)⁻¹ ≤ Real.log p := by
-    grw [← hp.out.two_le, cast_two, ← one_sub_inv_le_log_of_pos two_pos]
-    norm_num
-  have h_nonneg : 0 ≤ Real.log (4 * b : ℝ) := by exact_mod_cast log_natCast_nonneg (4 * b)
   rw [← Nat.cast_lt (α := ℝ)]
-  calc (p.log H : ℝ) ≤ p.log (4 * b) := by grw [hH]
-    _ ≤ logb p (4 * b : ℕ) := natLog_le_logb _ _
-    _ = Real.log (4 * b : ℝ) / Real.log p := by simp [logb]
-    _ ≤ Real.log (4 * b : ℝ) / 2⁻¹ := by gcongr
-    _ = 2 * Real.log (4 * b : ℝ) := by ring
+  calc (p.log H : ℝ) ≤ p.log (4 * b) := Nat.cast_le.mpr (Nat.log_mono_right hH)
+    _ ≤ 2 * Real.log (4 * b : ℝ) := by
+      simpa only [Nat.cast_mul, Nat.cast_ofNat] using Analysis.natLog_le_two_mul_log hp.out.two_le (4 * b)
     _ < m := hm
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in

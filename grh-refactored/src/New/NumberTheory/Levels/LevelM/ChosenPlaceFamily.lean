@@ -1,30 +1,27 @@
 module
 
 public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 
-/-!
-# The finite family of chosen places
+/-! # Finite families of places above a prime -/
 
-The family forgets the index (i) and records the underlying place in (E).
--/
-
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open NumberField NumberFields
 
 @[expose] public section
 
-noncomputable section
+namespace NumberFields.FinPlace
 
-namespace New.Data
+/-- Only finitely many places can divide both an integer and a rational prime.
+This supplies the enumeration formerly specific to `New.Data.ChosenPlace`. -/
+noncomputable instance instFintypeAbovePrimeDividing
+    {E : Type*} [Field E] [NumberField E] (π : 𝓞 E) (p : ℕ) [Fact p.Prime] :
+    Fintype (AbovePrimeDividing π p) := by
+  have hp : (p : 𝓞 E) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have h_places := finite_divisors hp
+  have h_both : {w : FinPlace E | w.Divides π ∧ w.Divides (p : 𝓞 E)}.Finite :=
+    h_places.subset fun _ hw ↦ hw.2
+  exact h_both.fintype
 
-variable {P : Parameters} (D : Data P) (i : Fin 2)
+end NumberFields.FinPlace
 
-/-- The map sending a pair (i, w), with w a chosen place above the prime p_i = `D.levelPrime i`, to
-the underlying finite place w of E. The chosen places above p_i (`New.Data.ChosenPlace`) are the
-finite places of E that divide both p_i and `D.piM`, the complex conjugate of the integer
-`D.piMBar` of K of norm p₀p₁. -/
-def chosenPlace (x : Σ i : Fin 2, D.ChosenPlace i) : NumberFields.FinPlace D.E := x.2.val
-
-/-- There are only finitely many chosen places above the prime p_i = `D.levelPrime i`. -/
-instance : Fintype (D.ChosenPlace i) := (D.finite_isChosen.sep _).fintype
-
-end New.Data
+end

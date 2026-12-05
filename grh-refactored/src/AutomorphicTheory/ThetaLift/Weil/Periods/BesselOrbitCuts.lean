@@ -49,17 +49,16 @@ structure IsIntegralBoundedOrbitCover (Y : Grading V N X s) (J : Subgroup (Gf E 
 
 open scoped Pointwise in
 /-- A finite cut exists for bounded Bessel orbits when the level is integral
-and its conjugates by points integral off the modulus have the indicated
-power in the lattice stabiliser. -/
+and for each point integral off the modulus some power of the modulus norm
+sends the conjugated level into the lattice stabiliser. -/
 theorem exists_integralBoundedOrbitCover (Y : Grading V N X s)
     (J : Subgroup (Gf E ι)) [IsLevel J] (hJ : J ≤ stdLevel E ι)
     (Q : Finset (FinPlace E)) (a : (𝔸f E)ˣ) (k : ℕ)
     (hUnit : ∀ w : FinPlace E, w ∉ Q → Valued.v (a.val w) = 1)
     (hNorm : ∀ w : FinPlace E, w ∈ Q ∨ star w ∈ Q → ↑(∏ v ∈ Q, v.q) ∈ w.asIdeal)
-    (n : Gf E ι → ℕ)
     (hPower : ∀ x : Gf E ι, (∀ w : FinPlace E, ¬(w ∈ Q ∨ star w ∈ Q) →
       x.atPlace w ∈ localIntGL ι w) →
-      ∀ u ∈ J, (x * u * x⁻¹) ^ (∏ v ∈ Q, v.q) ^ n x ∈ stdLevel E ι) :
+      ∃ e : ℕ, ∀ u ∈ J, (x * u * x⁻¹) ^ (∏ v ∈ Q, v.q) ^ e ∈ stdLevel E ι) :
     ∃ T, Y.IsIntegralBoundedOrbitCover J Q a k T := by
   obtain ⟨C, hC_finite, hC_supp, hC_meets⟩ :=
     Y.exists_finite_representatives (Q := (Q : Set (FinPlace E))) a k hUnit
@@ -76,7 +75,7 @@ theorem exists_integralBoundedOrbitCover (Y : Grading V N X s)
   obtain ⟨h_stable, h_integral, h_dvd⟩ :=
     coverCut_spec (S := S) (q := ∏ v ∈ Q, v.q)
       (B := localLevel ι {w : FinPlace E | ↑(∏ v ∈ Q, v.q) ∉ w.asIdeal})
-      hJ h_compact hR h_reps (fun _ hx ↦ mem_localLevel.2 fun w _ ↦ mem_stdLevel_iff.1 hx w) n
+      hJ h_compact hR h_reps (fun _ hx ↦ mem_localLevel.2 fun w _ ↦ mem_stdLevel_iff.1 hx w)
       (fun x hx ↦ ⟨fun w hw ↦ h_off x hx w (fun hwQ ↦ hw (hNorm w hwQ)),
         hPower x (h_off x hx)⟩) hC_meets
   refine ⟨_, h_stable, h_integral, fun x hx ↦ h_dvd x (.inl hx), fun x hx ↦ ?_⟩

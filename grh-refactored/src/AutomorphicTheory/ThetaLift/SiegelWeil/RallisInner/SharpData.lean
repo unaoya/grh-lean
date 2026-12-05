@@ -67,7 +67,7 @@ taken at integers k at least 2, and the trivial character of U(1) is lifted to a
 with the tame Hecke character entering through the splitting. The squared norm is an explicit
 constant times the L-value, and the lift is integral. Galois conjugates of the lift belong to
 conjugate characters. This file contains only the local sum and the Euler product; the norm formula
-is `New.LValueData.inner_trivialLift_self_eq_L`. Source: G. Shimura, On some arithmetic properties
+is `ThetaLift.LValueData.inner_pairLift_self_eq_L`. Source: G. Shimura, On some arithmetic properties
 of modular forms of one and several variables, Ann. of Math. 102 (1975); method: T. Yang, Theta
 liftings and Hecke L-functions, J. reine angew. Math. 485 (1997); Harris, Li, Skinner, The Rallis
 inner product formula and p-adic L-functions (2005); Finis, Ann. of Math. 163 (2006).

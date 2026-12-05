@@ -5,7 +5,7 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.EmbeddedMatrices
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueData
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueTranslations
 
 /-!
 # The finite Weil action at split places
@@ -15,7 +15,7 @@ Its equivariance transports the datum by the two local matrices and multiplies t
 result by their determinant characters.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace UnitaryGroups.Space
 end UnitaryGroups.Space

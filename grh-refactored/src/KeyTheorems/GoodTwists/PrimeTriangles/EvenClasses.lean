@@ -74,9 +74,16 @@ def evenClasses (O : CoeffRing p) (S : Set (FinPlace E)) (ν : ℕ) (e : ℕ) :
     (∀ g : Gal(Ω/E), c (conjGal g) = c g) ∧ ∀ g ∈ shaLocalSet p E 1, c g = 0}
 
 /-- The family indexed by two copies `J × Bool` of `J`, with value `τ j` at `(j, true)` and
-`(conjGal (τ j))⁻¹` at `(j, false)`. -/
+`(conjGal (τ j))⁻¹` at `(j, false)`. The abbreviation keeps both evaluations computational. -/
 noncomputable abbrev withConjInv (τ : J → Gal(Ω/E)) (k : J × Bool) : Gal(Ω/E) :=
   idOrConjInv k.2 (τ k.1)
+
+/-- The `true` side gives the original element. -/
+lemma withConjInv_true (τ : J → Gal(Ω/E)) (j : J) : withConjInv τ (j, true) = τ j := rfl
+
+/-- The `false` side gives the inverse of the conjugate element. -/
+lemma withConjInv_false (τ : J → Gal(Ω/E)) (j : J) :
+    withConjInv τ (j, false) = (conjGal (τ j))⁻¹ := rfl
 
 /-- A finite set of cyclotomic-kernel elements that, together with `a`, detects Selmer
 cocycles unramified off `p`, with a Frobenius reading of the even classes at each point. -/
@@ -172,17 +179,22 @@ lemma IsTameGeneratorFamily.cyclotomicInv_withConjInv_eq_one_and_dvd {p : ℕ} [
     cyclotomicInv p E O (withConjInv τ k) = 1 ∧
     ∀ e : ℕ, (p ^ ν : ↑O) ∣ cyclotomicInv p E O (withConjInv φ k) ^ e - 1 := by
   -- The cyclotomic character is invariant under `conjGal`, so only `τ j` and `φ j` matter.
-  obtain ⟨h_off, h_fix, A, hA, hτ⟩ := hw k.1
+  obtain ⟨j, b⟩ := k
+  obtain ⟨h_off, h_fix, A, hA, hτ⟩ := hw j
   refine ⟨?_, fun e ↦ ?_⟩
   · -- `τ j` lies in an inertia group at `w j`, which is not above `p`.
-    have h_cyc_τ : cyclotomicChar Ω p (τ k.1) = 1 := by
+    have h_cyc_τ : cyclotomicChar Ω p (τ j) = 1 := by
       rw [← hτ]
-      exact cyclotomicChar_eq_one_of_mem_inertiaAbove ⟨w k.1, h_off, A, hA, hA.tameGenerator.2⟩
-    cases hk : k.2 <;> simp [idOrConjInv, cyclotomicInv, hk, h_cyc_τ]
+      exact cyclotomicChar_eq_one_of_mem_inertiaAbove ⟨w j, h_off, A, hA, hA.tameGenerator.2⟩
+    cases b with
+    | false => simp [withConjInv_false, cyclotomicInv, h_cyc_τ]
+    | true => simp [withConjInv_true, cyclotomicInv, h_cyc_τ]
   · -- `φ j` fixes the roots of unity of order `p ^ ν`.
-    have h_mod : (cyclotomicCharMod Ω (p ^ ν) ((withConjInv φ k)⁻¹ ^ e)).1 = (1 : ℕ) := by
-      cases hk : k.2 <;> simp_all [idOrConjInv, cyclotomicCharMod_prime_pow_eq]
-    have h_dvd : (p : ℤ_[p]) ^ ν ∣ (cyclotomicChar Ω p ((withConjInv φ k)⁻¹ ^ e)).val - (1 : ℕ) :=
+    have h_mod : (cyclotomicCharMod Ω (p ^ ν) ((withConjInv φ (j, b))⁻¹ ^ e)).1 = (1 : ℕ) := by
+      cases b with
+      | false => simp_all [withConjInv_false, cyclotomicCharMod_prime_pow_eq]
+      | true => simp_all [withConjInv_true, cyclotomicCharMod_prime_pow_eq]
+    have h_dvd : (p : ℤ_[p]) ^ ν ∣ (cyclotomicChar Ω p ((withConjInv φ (j, b))⁻¹ ^ e)).val - (1 : ℕ) :=
       (pow_dvd_cyclotomicChar_sub_iff ν).2 h_mod
     simpa [cyclotomicInv] using map_dvd (algebraMap ℤ_[p] O) h_dvd
 

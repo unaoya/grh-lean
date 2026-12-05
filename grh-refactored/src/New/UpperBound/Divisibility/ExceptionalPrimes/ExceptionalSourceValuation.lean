@@ -32,153 +32,74 @@ noncomputable def markedNeighborLoss {E : Type} [Field E] [NumberField E]
 
 end New
 
-namespace New.Data
+namespace ThetaLift
 
-section FixedPrime
+/-- When the erased places remove every collision, the marked chain pays only the
+diagram comparison and the net marked neighbor costs, less the gain. -/
+lemma gaugeLe_of_marked_diagram_comparison
+    {P : Parameters} {s p m k a : ℕ} [Fact p.Prime] [PadicPlace p]
+    {n : Type} [Fintype n] [DecidableEq n]
+    {columns : P.Φ s → ℕ → ℕ} {e : P.Φ s → ℤ}
+    (Λ : Finset (FinPlace (P.E s))) (S A : Finset (P.Φ s))
+    (rank : ℕ → ℕ) (orderBound transfer : ℕ) (W : P.Φ s → ℕ) (x₁ ε : ℝ)
+    (hm : (m : ℝ) ≠ 0) (hp_small : (p : ℝ) < x₁) (h_nonsplit : chiK P.d p ≠ 1) (hε : 0 ≤ ε)
+    (h_ne : p ≠ P.d)
+    (h_noCollision : collisionSum P.d p a A S (fun i ↦ P.placeOfInt s (-p ^ i)) = 0)
+    (h_diagram : ∀ j < m, DiagramWeightBounds columns W A (rank j) k a x₁ ε)
+    {v : AlgForm (E := P.E s) n columns e}
+    (h_gauge : GaugeLe 1 ((p : ℝ) ^ ∑ j ∈ range m,
+      ((#Λ : ℝ) * transfer +
+        neighborLiftGaugeExponent (E := P.E s) P.d p S columns (P.partner s p) (rank j) orderBound)) v) :
+    let partner (i : ℕ) := P.placeOfInt s (-p ^ i)
+    GaugeLe 1 ((p : ℝ) ^
+      (diagramComparisonLossSum P.d p m rank columns (fun i ↦ Equiv.mulLeft (partner i)) ∅ x₁ ε +
+        markedNeighborLoss (E := P.E s) Λ S A columns rank m orderBound transfer (a / x₁) -
+        gainAtPrime P.d p m k a A partner W)) v := by
+  let partner (i : ℕ) := P.placeOfInt s (-p ^ i)
+  have h_noCollision' : collisionSum P.d p a A S partner = 0 := h_noCollision
+  have h_loss :
+      diagramComparisonLossSum P.d p m rank columns (fun i ↦ Equiv.mulLeft (partner i)) S x₁ ε =
+        diagramComparisonLossSum P.d p m rank columns (fun i ↦ Equiv.mulLeft (partner i)) ∅ x₁ ε := by
+    simp [diagramComparisonLossSum, diagramComparisonLoss, h_ne]
+  have h_div := sum_neg_diagramDivisibilityAt_le_comparison P.d p m k a rank columns W partner A S
+    x₁ ε hm hp_small h_nonsplit hε h_diagram
+  simp only [h_noCollision', piPrimeValuation_of_ne h_ne, one_mul, zero_sub, h_loss] at h_div
+  refine h_gauge.rpow_mono ?_
+  have h_partner : P.partner s p = fun i τ ↦ partner i * τ := rfl
+  unfold markedNeighborLoss neighborLiftGaugeExponent
+  rw [h_partner]
+  simp only [partner, sum_add_distrib, sum_sub_distrib, sum_neg_distrib, Nat.cast_sum] at h_div ⊢
+  linarith only [h_div]
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
-  {Λ : Finset (FinPlace D.E)}
+end ThetaLift
 
-variable {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
-
-/-- The marked transfer and the low columns together cost at most `2 f a / p` after
-crediting the amount at erased a-places. -/
-lemma IsMarked.markedNeighborLoss_le (hΛ : D.IsMarked Λ) :
-    markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces D.columnCount
-        (fun j ↦ D.n (j + 1)) D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁) ≤ 2 * D.f * D.a / p := by
-  have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
-  have h_term (j : ℕ) (hj : j < D.m) :
-      (#Λ : ℝ) * D.transferExponent p + D.ceilLogLifts p * (∑ σ ∈ placesInducing Λ,
-        (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ)) ≤
-          2 * D.f * D.a / p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) := by
-    -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
-    have hp_size : D.HasLogUpper p D.logX₁ :=
-      D.hasLogUpper_of_le_of_nonneg hΛ.isSmallNonsplit.1.le p.cast_nonneg
-    have hp_pos : 0 < p := hp.1.pos
-    have h_place (σ : D.Φ) (hσ : σ ∈ placesInducing Λ) :
-        D.ceilLogLifts p * (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ) ≤ D.a / p / D.m + ite (σ ∈ D.aPlaces) (D.a / D.x₁)
-          0 := by
-      obtain ⟨h_inert, -, h_odd, h_order⟩ := hΛ.isExceptional
-      -- A place inducing a prime of `Λ` is not a b-place, so it has about `a / x₁` low columns.
-      grw [lowColumns_le hj σ, hΛ.cast_weight_eq σ (.inl (by simpa using hσ))]
-      obtain hpm | hmp := le_total p D.m
-      · grw [hpm]
-        split <;> simpa using D.le_of_hasLogBound
-      · -- Here `ceilLogLifts p = 1`, so the odd number `o₀ p ≤ ceilLogLifts p` is `1`: the orbit of
-        -- the a-place that induces `inducedPlace σ` under `-p` consists of a-places, and `σ` lies on
-        -- it.
-        have h_one : D.ceilLogLifts p = 1 := Nat.clog_eq_one D.nat_le_of_hasLogBound hmp
-        have h_aPlace : σ ∈ D.aPlaces := by
-          have h_induced : inducedPlace σ ∈ Λ := by simpa using hσ
-          obtain ⟨τ, ha, hind⟩ := hΛ.inducingAPlace_spec h_induced
-          grind [inducedPlace_eq_or_star_iff, aPlaces, one_pow, o₀,
-            orderOf_eq_one_iff]
-        grw [h_one, ite_eq_left h_aPlace, add_comm]
-        simpa using D.le_of_hasLogBound
-    grw [mul_sum, sum_le_sum h_place, hΛ.card_le, transferExponent]
-    have h_count : #(placesInducing Λ) ≤ D.f := card_le_univ _
-    have h_transfer :
-        (D.f ^ 2 * D.ceilLogLifts p * (D.n D.m + D.ceilLogLifts p) * p : ℝ) ≤
-          D.f * D.a / D.m := D.le_of_hasLogBound
-    have h_places : (↑(#(placesInducing Λ)) * D.a / D.m : ℝ) ≤ D.f * D.a / D.m := by
-      gcongr
-    suffices (D.f ^ 2 * D.ceilLogLifts p * (D.n D.m + D.ceilLogLifts p) * p +
-        #(placesInducing Λ) * D.a / D.m : ℝ) ≤ 2 * D.f * D.a / D.m by
-      simpa [inter_comm, ← add_assoc, sum_add_distrib, field] using this
-    exact (add_le_add h_transfer h_places).trans_eq (by ring)
-  unfold markedNeighborLoss
-  apply sub_le_iff_le_add.2
-  calc
-    _ ≤ ∑ _j ∈ range D.m, (2 * D.f * D.a / p / D.m +
-      #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁)) :=
-      sum_le_sum fun j hj ↦ h_term j (mem_range.1 hj)
-    _ = _ := by simp only [sum_const, card_range, nsmul_eq_mul, mul_add, mul_div_cancel₀ _ hm]
-
-/-- On the image of the marked Hecke product, the chain loses the diagram comparison sum and
-the transfers and low columns at the mark, after crediting the erased a-places. -/
-theorem IsWeakChainDatum.gaugeLe_chain_of_isFullMark (hΨ : IsWeakChainDatum ϑ Ψ bound)
-    (hQ : p.Coprime ϑ.normQ)
-    {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hΛ : D.IsFullMark Λ) :
-    GaugeLe 1 (p ^ (diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.columnCount
-      (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)
-      + markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces D.columnCount
-        (fun j ↦ D.n (j + 1)) D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁) - D.gain p))
-      (chainCombination ϑ Ψ D.translateDatum D.m ((hΛ.scaledHeckeOperatorProduct ^ D.m) v).val) := by
-  have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
-  have h_ne : p ≠ P.d := ne_of_chiK_ne_zero (by simp [hΛ.isExceptional.chiK_eq_neg_one])
-  refine (hΨ.gaugeLe_chain_scaledHeckeOperator_pow hQ hΛ.toIsMarked hv).rpow_mono ?_
-  calc
-    _ ≤ ∑ j ∈ range D.m, ((#Λ : ℝ) * D.transferExponent p +
-        D.ceilLogLifts p * (∑ σ ∈ placesInducing Λ,
-          (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ)) +
-        (diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)) -
-        (#(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) + D.gain p / D.m)) := by
-      refine sum_le_sum fun j hj ↦ ?_
-      have h_bound := le_divisibilityBound_sub_liftDiagramLoss (mem_range.1 hj)
-        hΛ.isSmallNonsplit (placesInducing Λ)
-      have h_diagram : (diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) (placesInducing Λ) D.x₁ (D.x ^ 60)) = (diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)) := by
-        simp [diagramComparisonLoss, h_ne]
-      rw [hΛ.collisionSum_placesInducing_eq_zero, h_diagram, piPrimeValuation_of_ne h_ne] at h_bound
-      simp only [neighborLiftGaugeExponent, Nat.cast_sum]
-      linarith
-    _ = _ := by
-      simp only [sum_sub_distrib, sum_add_distrib, sum_const, card_range, nsmul_eq_mul,
-        diagramComparisonLossSum, markedNeighborLoss]
-      rw [mul_div_cancel₀ _ hm]
-      ring
+namespace AutomorphicForm.GaugeLe
 
 open scoped Pointwise in
-/-- On the source module `Y ^ m M + p ^ j_p M`, the chain at the terminal rank has gauge at most
-`p` raised to the diagram comparison loss plus the nonnegative part of the marked neighbor loss,
-less the gain, when `p` is prime to the twist modulus norm `ϑ.normQ`.
-The module `M` consists of source forms integral at the embedding `ιₚ`, and
-`j_p = collisionExponent p = ⌈2 m f a / p⌉`. The operator `Y` is the product of the
-Hecke operators at the full mark `Λ`, scaled at each `l ∈ Λ` by `p ^ heckeScalingExponent l`.
-A full mark at `p < x₁` is disjoint from its conjugate, consists of primes induced by a-places,
-and contains the prime of each a-place or its conjugate. The weak datum `Ψ` gives the
-expanded chain of `m` single theta lifts ending at `X_m`. -/
-lemma IsWeakChainDatum.gaugeLe_chain_on_fullMarkModule (hΨ : IsWeakChainDatum ϑ Ψ bound)
-    (hQ : p.Coprime ϑ.normQ) (hΛ : D.IsFullMark Λ) {φ : D.SourceForm}
-    (hφ : φ ∈ D.IntegralSourceForm.map (hΛ.scaledHeckeOperatorProduct ^ D.m) ⊔
-      (p : embValRing) ^ D.collisionExponent p • D.IntegralSourceForm) :
-    GaugeLe 1 (p ^ (diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.columnCount
-      (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)
-      + max 0 (markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces D.columnCount
-        (fun j ↦ D.n (j + 1)) D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁)) - D.gain p))
-      (chainCombination ϑ Ψ D.translateDatum D.m φ.val) := by
-  let chainMap := (chainCombination ϑ Ψ D.translateDatum D.m).comp
-    D.SourceForm.subtype
-  refine (GaugeLe.rpow_of_mem_sup chainMap
-    (a := diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.columnCount
-      (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)
-      + markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces D.columnCount
-        (fun j ↦ D.n (j + 1)) D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁) - D.gain p)
-    (b := diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.columnCount
-      (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60) - D.gain p) ?_ ?_ hφ).rpow_mono ?_
+/-- Combine the image lattice with a lattice scaled by a prime power. If the power
+pays for the collision loss on the latter, only the positive part of the marked loss remains. -/
+lemma rpow_of_mem_map_sup_smul_of_collision_le
+    {E n V : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    [AddCommGroup V] [Module ℂ V]
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}
+    {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
+    (F : V →ₗ[ℂ] AlgForm (E := E) n κ e) {M : Submodule embValRing V}
+    {T : Module.End embValRing V} {cut : ℕ} {loss marked collision gain : ℝ}
+    (hM : ∀ v ∈ M, GaugeLe 1 ((p : ℝ) ^ (loss + marked - gain)) (F (T v)))
+    (h_unmarked : ∀ v ∈ M, GaugeLe 1 ((p : ℝ) ^ (loss + collision - gain)) (F v))
+    (h_paid : collision ≤ cut) {v : V} (hv : v ∈ M.map T ⊔ (p : embValRing) ^ cut • M) :
+    GaugeLe 1 ((p : ℝ) ^ (loss + max 0 marked - gain)) (F v) := by
+  refine (rpow_of_mem_sup F (a := loss + marked - gain) (b := loss - gain) ?_ ?_ hv).rpow_mono ?_
   · rintro _ ⟨u, hu, rfl⟩
-    exact hΨ.gaugeLe_chain_of_isFullMark hQ hu hΛ
-  · rintro _ ⟨v, hv, rfl⟩
-    have hp_pos : (0 : ℝ) < p := mod_cast hp.1.pos
-    have h_paid : D.collisionLoss p ≤ D.collisionExponent p :=
-      mul_collisionSum_le_collisionExponent
-    have h_norm : ‖ιₚ ((p : ℂ) ^ D.collisionExponent p)‖ = p ^ (-D.collisionExponent p : ℝ) := by
+    exact hM u hu
+  · rintro _ ⟨u, hu, rfl⟩
+    have h_norm : ‖ιₚ ((p : ℂ) ^ cut)‖ = p ^ (-cut : ℝ) := by
       simp [norm_p_eq_inv, rpow_neg]
-    have h_chain : GaugeLe 1
-        (p ^ (D.collisionLoss p + diagramComparisonLossSum P.d p D.m
-          (fun j ↦ D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e)))
-          ∅ D.x₁ (D.x ^ 60) - D.gain p))
-        (chainMap v) := hΨ.gaugeLe_chain_collisionSum hQ hv hΛ.isSmallNonsplit
-    have h_scaled := h_chain.smul ((p : ℂ) ^ D.collisionExponent p)
-    rw [h_norm, ← rpow_add hp_pos, ← map_smul] at h_scaled
-    exact h_scaled.rpow_mono (by linarith)
-  exact max_le
-    (by linarith [le_max_right 0 (markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces
-      D.columnCount (fun j ↦ D.n (j + 1)) D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁))])
-    (by linarith [le_max_left 0 (markedNeighborLoss (E := D.E) Λ (placesInducing Λ) D.aPlaces
-      D.columnCount (fun j ↦ D.n (j + 1)) D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁))])
+    have h_scaled := (h_unmarked u hu).smul ((p : ℂ) ^ cut)
+    rw [h_norm, ← rpow_add (Nat.cast_pos.2 hp.1.pos), ← map_smul] at h_scaled
+    exact h_scaled.rpow_mono (by linarith only [h_paid])
+  exact max_le (by linarith only [le_max_right 0 marked]) (by linarith only [le_max_left 0 marked])
 
-end FixedPrime
-
-end New.Data
+end AutomorphicForm.GaugeLe
 
 end

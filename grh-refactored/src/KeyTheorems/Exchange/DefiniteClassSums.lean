@@ -124,7 +124,7 @@ open NumberField (InfinitePlace)
 variable (E : Type) [Field E] [CMType E] [WeilData E]
 
 /-- The reciprocal of the determinant-kernel class sum evaluated at the identity. This is the
-normalizing coefficient used in `exists_mul_stdClassSum_modKernelStdSpace_eq_one`. -/
+normalizing coefficient in `exists_pos_stdDetClassSumReciprocal_spec`. -/
 noncomputable def stdDetClassSumReciprocal {m : ℕ} (k : InfinitePlace E → ℕ)
     {𝔪 : Modulus E} (α : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ) : ℂ :=
   (stdClassSum (stdLevel E (Fin m))
@@ -134,7 +134,7 @@ noncomputable def stdDetClassSumReciprocal {m : ℕ} (k : InfinitePlace E → �
 
 /-- Normalization of the standard class sum in positive even rank. Let `E` be a CM field,
 let `m = 2e > 0`, and fix exponents `k τ` at the infinite
-places `τ`. This was `New.Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one`, in the namespace for row data.
+places `τ`. Formerly `exists_mul_stdClassSum_modKernelStdSpace_eq_one`.
 For fixed `m` and `k`, the positive constant `C` serves for every modulus and tame datum.
 For a character `α` of weight `-k` tame for `(𝔪, χ)`, the coefficient `γ` equals the reciprocal of
 the class sum at the identity (`stdDetClassSumReciprocal`). It satisfies (a)
@@ -144,10 +144,11 @@ group of the standard definite space `I_m = stdSpace E (Fin m)`. The kernel `θ 
 is the theta kernel of `I_m` with itself, `y_τ` is the `m × m` matrix of variables at `τ`, and
 `Σ_h = stdClassSum` is the sum, with weights `1 / #Aut`, over the double cosets of the rational
 points and `stdLevel`, the stabilizer of the standard lattice. -/
-lemma exists_mul_stdClassSum_modKernelStdSpace_eq_one {m : ℕ} [NeZero m] (hm_even : Even m)
+lemma exists_pos_stdDetClassSumReciprocal_spec {m : ℕ} [NeZero m] (hm_even : Even m)
     (k : InfinitePlace E → ℕ) :
     ∃ C > (0 : ℝ), ∀ {𝔪 : Modulus E} {α : AutChar E} {χ : MulChar 𝔪.ResidueRing ℂ},
-      IsTameFor 𝔪 α (fun τ : InfinitePlace E ↦ -k τ) χ → ∃ γ : ℂ,
+      IsTameFor 𝔪 α (fun τ : InfinitePlace E ↦ -k τ) χ →
+        let γ := stdDetClassSumReciprocal E (m := m) k α χ
         -- (a)
         ‖γ‖ ^ 2 = C / lValueProd 𝔪.places (α⁻¹ * upsilonU1 ^ (m / 2)) (m / 2) ∧
         -- (b)
@@ -173,15 +174,13 @@ lemma exists_mul_stdClassSum_modKernelStdSpace_eq_one {m : ℕ} [NeZero m] (hm_e
             (∏ τ : InfinitePlace E, variableMinor τ id id ^ k τ) g) = 1 := by
     obtain ⟨ζ, -, h_norm, h_sum⟩ := h_match (α := α) (χ := χ) (by simpa using h_tame)
     refine ⟨ζ, by simpa using h_norm, fun g ↦ ?_⟩
-    convert! h_sum 0 (areMatched_det_one _ χ) α g
-    -- With no rows to add, the polynomial `stackedDet` is the product of powers of determinants.
-    · simp [stackedDet, ← det_reindex_self (.emptySum Empty (Fin m)), det_apply, variableMinor,
-        stackedDetProd]
-    -- Up to the factor `α (det x)⁻¹` the kernel with the zero space has the standard characters.
-    · rw [← integral_modKernel_signedBlockDeterminantPoly_of_isEmpty (stdSpace E (Fin m)) (.sumEmpty Empty Empty)
-        (stdSpace E Empty) (.sumEmpty (Fin m) Empty) (𝔪 := 𝔪) (ι := fun τ ↦ Fin (k τ)) α 0 g]
-      refine integral_congr_ae (.of_forall fun x ↦ ?_)
-      simpa using (modKernel_twist _ _ 1 1 𝔪 1 α 1 _ x g).symm
+    have h_sum' := h_sum 0 (areMatched_det_one _ χ) α g
+    have h_integral := integral_modKernel_signedBlockDeterminantPoly_eq_char_of_isEmpty
+      (stdSpace E (Fin m)) (.sumEmpty Empty Empty) (stdSpace E Empty) (.sumEmpty (Fin m) Empty)
+      (𝔪 := 𝔪) (α / α) α (ι := fun τ ↦ Fin (k τ)) 0 g
+    rw [renameRowsCols_stackedDetProd_emptyRows (a := Fin m) k, h_integral] at h_sum'
+    have h_col : (⇑(Equiv.emptySum Empty (Fin m)) ∘ Sum.inr) = id := rfl
+    simpa [h_col] using h_sum'
   by_cases h_exists : ∃ (𝔪 : Modulus E) (α : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ),
       IsTameFor 𝔪 α (fun τ : InfinitePlace E ↦ -k τ) χ
   · obtain ⟨𝔪, α, χ, h_tame⟩ := h_exists
@@ -191,9 +190,9 @@ lemma exists_mul_stdClassSum_modKernelStdSpace_eq_one {m : ℕ} [NeZero m] (hm_e
       simpa [hκ] using h_sum 1
     refine ⟨‖κ‖ ^ 2 / K, div_pos (pow_pos (norm_pos_iff.2 hκ) _) hK, fun {𝔪 α χ} h_tame ↦ ?_⟩
     obtain ⟨ζ, h_norm, h_sum⟩ := h_eval h_tame
-    let γ := stdDetClassSumReciprocal E (m := m) k α χ
-    have hγ : κ / ζ = γ := eq_inv_of_mul_eq_one_left (h_sum 1)
-    refine ⟨γ, ?_, fun g ↦ ?_⟩
+    have hγ : κ / ζ = stdDetClassSumReciprocal E (m := m) k α χ :=
+      eq_inv_of_mul_eq_one_left (h_sum 1)
+    refine ⟨?_, fun g ↦ ?_⟩
     · rw [← hγ, norm_div, div_pow, h_norm, div_div]
     · rw [← hγ]
       exact h_sum g

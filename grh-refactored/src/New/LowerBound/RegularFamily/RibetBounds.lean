@@ -13,156 +13,152 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 open GoodTwists
 
-namespace New.Selmer
+namespace GoodTwists.Selmer
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer ThetaLift.Selmer
-open GoodTwists.Selmer
 
 open Matrix Polynomial Fintype Module Filter ENNReal Finset CoeffRing
 open IsDiscreteValuationRing (addVal)
 open NeZero OddPart PadicInt Units
 
-section Constants
-
-variable {P : Parameters} (D : Data P) (p : ℕ)
-
 open scoped Classical in
-/-- For every sufficiently large coefficient ring `O`, the valuation of `oddClassLengthBoundingInteger D` bounds
-the length of the odd classes `shaOdd` in `(O/p^ν)(-e)`, for all `e < t` and all `ν`. -/
-lemma eventually_length_shaOdd_le [ThePrime p] : ∀ᶠ O : CoeffRing p in atTop, ∀ e < D.t, ∀ ν : ℕ,
-    length O (shaOdd p D.E O e ν) ≤ addVal O (oddClassLengthBoundingInteger D) := by
+/-- The least integer satisfying the odd-class bounds for a field embedded in the
+cyclotomic field of the given conductor bounds the lengths in large coefficient
+rings. Formerly `New.Selmer.eventually_length_shaOdd_le`. -/
+lemma eventually_length_shaOdd_le {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E]
+    [Algebra E Ω] {conductor lengthBound : ℕ} [NeZero conductor] (p : ℕ) [ThePrime p]
+    (h_cyclotomic : ∀ x : E, algebraMap E Ω x ∈ cycloField conductor) :
+    ∀ᶠ O : CoeffRing p in atTop, ∀ e < lengthBound, ∀ ν : ℕ,
+      length O (shaOdd p E O e ν) ≤
+        addVal O (Nat.find (exists_length_shaOdd_le conductor lengthBound E h_cyclotomic)) := by
   obtain ⟨-, -, h_odd⟩ :=
-    (Nat.find_spec (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E D.algebraMap_mem_cycloField))
+    Nat.find_spec (exists_length_shaOdd_le conductor lengthBound E h_cyclotomic)
   exact (eventually_exists_isPrimitiveRoot _).mono fun O hO ↦ h_odd p O ⟨hO, inferInstance⟩
-
-variable {D p}
-
-/-- Each valuation contribution is bounded separately before normalising by the actual
-rank `r'`: the Selmer length, the ramification with coefficient `2 t'`, the local defect
-with coefficient `r'`, the Ribet error and the stabiliser order. -/
-lemma add_denominatorError_le_mul_projectionDenominatorValuationBound {r' t' : ℕ} (hr' : 1 ≤ r')
-    (ht' : t' ≤ D.t) {sel ram : ℝ≥0∞} (h_sel : sel ≤ twistedSelmerLengthBound p D)
-    (h_ram : ram ≤ twistRamificationAllowance p) :
-    sel + 2 * t' * ram + r' * localDefectBound D p + denominatorError D p +
-      padicValNat p D.chosenGroupOrder ≤ r' * projectionDenominatorValuationBound D p := by
-  set selBound : ℝ≥0∞ := ↑(twistedSelmerLengthBound p D)
-  set ramBound : ℝ≥0∞ := ↑(twistRamificationAllowance p)
-  set loc : ℝ≥0∞ := ↑(localDefectBound D p)
-  set v : ℝ≥0∞ := ↑(padicValNat p D.chosenGroupOrder)
-  have h_one : (1 : ℝ≥0∞) ≤ r' := Nat.one_le_cast.2 hr'
-  calc
-    _ ≤ selBound + 2 * D.t * ramBound + r' * loc + denominatorError D p + v := by gcongr
-    _ = r' * loc + 1 * (selBound + 2 * D.t * ramBound + denominatorError D p + v) := by ring
-    _ ≤ r' * loc + r' * (selBound + 2 * D.t * ramBound + denominatorError D p + v) := by gcongr
-    _ = r' * projectionDenominatorValuationBound D p := by
-      simp [projectionDenominatorValuationBound, selBound, ramBound, loc, v, mul_add, add_assoc]
-
-end Constants
 
 section LocalDefectSum
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p] [PadicIso p]
-  {r : Type} [Fintype r] [DecidableEq r] {t : ℕ}
+variable {E : Type} [Field E] [CMFieldWithRoot5040 E] {p : ℕ} [ThePrime p] [PadicIso p]
+  {r : Type} [Fintype r] [DecidableEq r] {t lengthBound : ℕ}
 
 omit [DecidableEq r] in
 open NumberField in
-/-- At each place `v` above `p`, a summand costs the local degree (the index of the decomposition
-group in the absolute Galois group of `ℚ_p`) times its rank times the explicit number
-`defectBound D p`, divided by `D.t` for a character. For a main summand of rank `r' = card r ≥ 1`
-and `t ≤ D.t` characters the total is at most `r' · localDefectBound D p`. -/
-lemma sum_index_mul_defectBound_le (hr : 1 ≤ card r) (ht : t ≤ D.t) :
-    ∑ i : Option (Fin t), ∑ v : placesDividing D.E p,
-      ((localChart p D.E v).toGp.range.index : ℝ≥0∞) *
-        (card (SummandCoordIndex r i) * (defectBound D p / (if i = none then 1 else D.t : ℕ)) :
+/-- Sum the local degrees times the defect allowances for the main summand and
+the characters. Formerly `New.Selmer.sum_index_mul_defectBound_le`. -/
+lemma sum_index_mul_defectBound_le (defect : NNReal)
+    (h_length : 0 < lengthBound) (hr : 1 ≤ card r) (ht : t ≤ lengthBound) :
+    ∑ i : Option (Fin t), ∑ v : placesDividing E p,
+      ((localChart p E v).toGp.range.index : ℝ≥0∞) *
+        (card (SummandCoordIndex r i) * (defect / (if i = none then 1 else lengthBound : ℕ)) :
           NNReal) ≤
-      card r * localDefectBound D p := by
+      card r * localDefectPerRankBound (Core.numInfPlaces E) defect := by
   classical
   -- The local degree at `v` counts the embeddings of `E` that belong to `v`, out of `2 f`.
-  have h_degrees : ∑ v : placesDividing D.E p, (localChart p D.E v).toGp.range.index ≤ 2 * D.f :=
+  have h_degrees : ∑ v : placesDividing E p, (localChart p E v).toGp.range.index ≤ 2 * Core.numInfPlaces E :=
     calc
-      _ = ∑ v : placesDividing D.E p, ∑ σ : D.E →+* ℂ with
-            ∃ g : Gp p, complexEmbeddingOf ((localChart p D.E v).e.comp (algebraMap D.E Ω)) g = σ,
+      _ = ∑ v : placesDividing E p, ∑ σ : E →+* ℂ with
+            ∃ g : Gp p, complexEmbeddingOf ((localChart p E v).e.comp (algebraMap E Ω)) g = σ,
               1 := by
-        simp [(localChart p D.E _).inducesPlace.2.index_eq_card_range, Fintype.card_subtype]
-      _ ≤ 2 * D.f := by
+        simp [(localChart p E _).inducesPlace.2.index_eq_card_range, Fintype.card_subtype]
+      _ ≤ 2 * Core.numInfPlaces E := by
         simpa [Embeddings.card, finrank_eq_two_mul_card_infinitePlace] using
-          sum_complexEmbeddingOf_le fun _ : D.E →+* ℂ ↦ 1
-  -- The main summand costs `r' defectBound`, and the characters together cost at most as much.
+          sum_complexEmbeddingOf_le fun _ : E →+* ℂ ↦ 1
+  -- The characters together cost at most as much as the main summand.
   have h_blocks : ∑ i : Option (Fin t),
-      (card (SummandCoordIndex r i) * (defectBound D p / (if i = none then 1 else D.t : ℕ)) :
+      (card (SummandCoordIndex r i) * (defect / (if i = none then 1 else lengthBound : ℕ)) :
         NNReal) ≤
-      2 * card r * defectBound D p :=
+      2 * card r * defect :=
     calc
-      _ = card r * defectBound D p + t * (defectBound D p / D.t) := by simp [SummandCoordIndex]
-      _ ≤ card r * defectBound D p + (card r * D.t : ℕ) * (defectBound D p / D.t) := by
-        grw [ht, ← Nat.le_mul_of_pos_left D.t hr]
-      _ = 2 * card r * defectBound D p := by
+      _ = card r * defect + t * (defect / lengthBound) := by simp [SummandCoordIndex]
+      _ ≤ card r * defect + (card r * lengthBound : ℕ) * (defect / lengthBound) := by
+        grw [ht, ← Nat.le_mul_of_pos_left lengthBound hr]
+      _ = 2 * card r * defect := by
         push_cast
-        field [Nat.cast_ne_zero.2 D.t_odd.pos.ne']
+        field [Nat.cast_ne_zero.2 h_length.ne']
   calc
-    _ = ((∑ v : placesDividing D.E p, (localChart p D.E v).toGp.range.index : ℕ) : ℝ≥0∞) *
+    _ = ((∑ v : placesDividing E p, (localChart p E v).toGp.range.index : ℕ) : ℝ≥0∞) *
           (∑ i : Option (Fin t), card (SummandCoordIndex r i) *
-            (defectBound D p / (if i = none then 1 else D.t : ℕ)) : NNReal) := by
+            (defect / (if i = none then 1 else lengthBound : ℕ)) : NNReal) := by
       rw [Nat.cast_sum, ENNReal.ofNNReal_finsetSum, Finset.sum_mul_sum, sum_comm]
-    _ ≤ ((2 * D.f : ℕ) : ℝ≥0∞) * (2 * card r * defectBound D p : NNReal) := by gcongr
-    _ = card r * localDefectBound D p := by
-      rw [localDefectBound]
+    _ ≤ ((2 * Core.numInfPlaces E : ℕ) : ℝ≥0∞) * (2 * card r * defect : NNReal) := by gcongr
+    _ = card r * localDefectPerRankBound (Core.numInfPlaces E) defect := by
+      rw [localDefectPerRankBound]
       push_cast
       ring
 
 end LocalDefectSum
 
-section Comparison
+/-- A larger string length and a larger common valuation bound the Ribet error.
+Formerly `New.Selmer.ribetError_le_denominatorError`. -/
+lemma ribetError_le_of_bounds {length stringLength levelPlaces oddVal groupVal halfGap h : ℕ}
+    (ht : stringLength ≤ length) (hh : h ≤ groupVal) :
+    ribetError stringLength levelPlaces oddVal groupVal (halfGap * h) (halfGap ^ 22 * h) ≤
+      ribetError length levelPlaces oddVal groupVal (halfGap * groupVal) (halfGap ^ 22 * groupVal) := by
+  unfold ribetError
+  gcongr
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
-
-omit [ThePrime p] in
-/-- The valuation costs of the standard triangle fit the denominator allowance. -/
-lemma ribetError_le_denominatorError {stringLength h : ℕ} (ht : stringLength ≤ D.t)
-    (hh : h ≤ padicValNat p D.chosenGroupOrder) :
-    ribetError stringLength (4 * D.f) (padicValNat p (oddClassLengthBoundingInteger D))
-      (padicValNat p D.chosenGroupOrder) (D.halfGap * h) (D.halfGap ^ 22 * h) ≤ denominatorError D p := by
-  unfold ribetError denominatorError
-  calc
-    _ ≤ D.t * padicValNat p (oddClassLengthBoundingInteger D) + 2 * (4 * D.f) * D.t * padicValNat p D.chosenGroupOrder +
-          2 * padicValNat p D.chosenGroupOrder +
-          ((4 * D.t + 1) * (D.halfGap ^ 22 * padicValNat p D.chosenGroupOrder) +
-            D.halfGap * padicValNat p D.chosenGroupOrder) := by gcongr
-    _ = _ := by ring
-
-end Comparison
-
-/-- A generator of the cyclotomic image exists and satisfies the explicit loss bound. -/
-lemma exists_cyclotomicGenerator_pow_sub_one_dvd {P : Parameters} (D : Data P) (p : ℕ)
-    [ThePrime p] :
-    ∃ γ : AbsGal D, (cyclotomicChar Ω p).IsGeneratorModKer γ ∧
-      ∀ a ∈ Set.Ioo 0 D.t,
-        (cyclotomicChar Ω p γ ^ a).val - 1 ∣
-          p ^ cyclotomicLossExponent p (D.halfGap ^ 2) D.chosenGroupOrder := by
+open scoped NumberField in
+/-- A generator of the cyclotomic image has bounded power differences.
+For a small coefficient prime, use a Frobenius at the other level prime
+and the given divisibility of its power differences. -/
+lemma exists_cyclotomicGenerator_pow_sub_one_dvd_of_prime_powers
+    {E : Type} [Field E] [CMFieldWithRoot5040 E]
+    {conductor p length halfGap groupOrder : ℕ} [ThePrime p] [NeZero conductor]
+    (h_cyclotomic : ∀ x : E, algebraMap E Ω x ∈ cycloField conductor)
+    {q : Fin 2 → ℕ} (h_prime : ∀ i, (q i).Prime) (h_distinct : q 0 ≠ q 1)
+    (h_norm : ∀ (w : FinPlace E) i, (q i : 𝓞 E) ∈ w.asIdeal → w.q = q i)
+    (h_group : 0 < groupOrder)
+    (h_power : ∀ i d, d ∈ Set.Ioo 0 length → q i ^ d - 1 ∣ groupOrder)
+    (h_cond : conductor ≤ halfGap ^ 2) (h_length : length ≤ halfGap ^ 2) :
+    ∃ γ : Gal(Ω/E), (cyclotomicChar Ω p).IsGeneratorModKer γ ∧
+      ∀ d ∈ Set.Ioo 0 length,
+        (cyclotomicChar Ω p γ ^ d).val - 1 ∣ p ^ cyclotomicLossExponent p (halfGap ^ 2) groupOrder := by
   have h_four : (2 ^ 2 : ℤ_[p]) = 4 := by norm_num
-  obtain ⟨γ, hγ⟩ : ∃ γ : AbsGal D, (cyclotomicChar Ω p).IsGeneratorModKer γ :=
-    exists_isGeneratorModKer (continuous_cyclotomicChar p) fun g ↦ by
-      simpa [h_four] using four_dvd_cyclotomicChar_sub_one g
-  refine ⟨γ, hγ, fun a ha ↦ cyclotomicChar_generator_pow_sub_one_dvd hγ ?_⟩
-  by_cases hℓ : p ≤ D.halfGap ^ 2
-  · let v := offPrimeChosenPlace D p
-    let i := offPrimeLevelIndex D p
-    obtain ⟨-, ⟨-, hv⟩, hq⟩ := offPrimeChosenPlace_spec D p
-    obtain ⟨φ, hφ⟩ : ∃ φ : AbsGal D, IsFrob (placeOver v) v.q φ :=
-      v.isPlaceOver_placeOver.exists_isFrob (AbsGal D)
-    have h_cyc : (cyclotomicChar Ω p φ).val = D.levelPrime i := by
-      rw [hφ.cyclotomicChar_eq p (v.isPlaceOver_placeOver.valuation_natCast_eq_one_iff.2 hv), hq]
-    have h_dvd : D.levelPrime i ^ a - 1 ∣ D.chosenGroupOrder :=
-      levelPrime_pow_sub_one_dvd_chosenGroupOrder D ⟨ha.1, ha.2.le.trans D.nat_le_of_hasLogBound⟩
+  obtain ⟨γ, hγ⟩ : ∃ γ : Gal(Ω/E), (cyclotomicChar Ω p).IsGeneratorModKer γ :=
+    exists_isGeneratorModKer (continuous_cyclotomicChar (Γ := Gal(Ω/E)) p) fun g ↦ by
+      simpa only [h_four] using four_dvd_cyclotomicChar_sub_one (E := E) (p := p) g
+  refine ⟨γ, hγ, fun d hd ↦ cyclotomicChar_generator_pow_sub_one_dvd hγ ?_⟩
+  by_cases hℓ : p ≤ halfGap ^ 2
+  · let i := offPrimeLevelIndex q p
+    let _ : Fact (q i).Prime := ⟨h_prime i⟩
+    obtain ⟨v, hv⟩ := FinPlace.exists_natCast_mem E (q i)
+    have h_off : (p : 𝓞 E) ∉ v.asIdeal := fun hp ↦
+      offPrimeLevelIndex_ne h_distinct p ((FinPlace.charP_quotient v hv).eq _
+        (FinPlace.charP_quotient v hp))
+    obtain ⟨φ, hφ⟩ : ∃ φ : Gal(Ω/E), IsFrob (placeOver v) v.q φ :=
+      v.isPlaceOver_placeOver.exists_isFrob (Gal(Ω/E))
+    have h_cyc : (cyclotomicChar Ω p φ).val = q i := by
+      rw [hφ.cyclotomicChar_eq p (v.isPlaceOver_placeOver.valuation_natCast_eq_one_iff.2 h_off),
+        h_norm v i hv]
     simpa only [cyclotomicLossExponent, ite_eq_left hℓ] using
-      pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal φ
-        (D.levelPrime_prime i).pos (Nat.pos_of_ne_zero (NeZero.ne _)) h_cyc h_dvd
-  · have h_cond : D.cyclotomicConductor ≤ D.halfGap ^ 2 := D.nat_le_of_hasLogBound
-    have h_coprime : p.Coprime D.cyclotomicConductor :=
+      pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal φ (h_prime i).pos h_group h_cyc (h_power i d hd)
+  · have h_coprime : p.Coprime conductor :=
       Nat.coprime_of_lt_prime (NeZero.ne _) (h_cond.trans_lt (lt_of_not_ge hℓ)) Fact.out
-    have ht : D.t ≤ D.halfGap ^ 2 := D.nat_le_of_hasLogBound
-    have ha_lt : a < D.t := ha.2
+    have hd_lt : d < length := hd.2
     simpa only [cyclotomicLossExponent, ite_eq_right hℓ, pow_zero] using
-      one_mem_cyclotomicPowerDifferenceIdeal D.algebraMap_mem_cycloField h_coprime ha.1
-        (by omega : a < p - 1)
+      one_mem_cyclotomicPowerDifferenceIdeal h_cyclotomic h_coprime hd.1
+        (by omega : d < p - 1)
 
-end New.Selmer
+/-! ## Standard data -/
+
+/-- The cyclotomic image has a generator whose powers satisfy the loss bound.
+Formerly `New.Selmer.exists_cyclotomicGenerator_pow_sub_one_dvd`. -/
+lemma exists_cyclotomicGenerator_pow_sub_one_dvd {P : Parameters} {stage p : ℕ} [ThePrime p]
+    [CMFieldWithRoot5040 (P.E stage)] {a : NumberField.RingOfIntegers (P.E stage)}
+    {q : Fin 2 → ℕ} [∀ i, Fact (q i).Prime] {length rank halfGap : ℕ}
+    (h_cyclotomic : ∀ x : P.E stage, algebraMap (P.E stage) Ω x ∈ cycloField (P.q₁ stage * P.d))
+    (h_split : ∀ i, q i ≡ 1 [MOD P.q₁ stage * P.d])
+    (h_norm : ∀ i, a * star a = q i * q i.rev ∧ (q i).Coprime (q i.rev))
+    (h_distinct : q 0 ≠ q 1) (h_rank : length ≤ rank)
+    (h_cond : P.q₁ stage * P.d ≤ halfGap ^ 2) (h_length : length ≤ halfGap ^ 2) :
+    ∃ γ : Gal(Ω/P.E stage), (cyclotomicChar Ω p).IsGeneratorModKer γ ∧
+      ∀ d ∈ Set.Ioo 0 length,
+        (cyclotomicChar Ω p γ ^ d).val - 1 ∣
+          p ^ cyclotomicLossExponent p (halfGap ^ 2)
+            (residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) rank) := by
+  exact exists_cyclotomicGenerator_pow_sub_one_dvd_of_prime_powers h_cyclotomic
+    (fun i ↦ Fact.out) h_distinct (fun _ i hv ↦
+      CyclotomicTower.Parameters.q_eq_of_modEq_one (h_split i) hv)
+    (Nat.pos_of_ne_zero (NeZero.ne _))
+    (fun _ _ hd ↦ levelPrime_pow_sub_one_dvd_residueLinearGroupOrder h_split h_norm
+      ⟨hd.1, hd.2.le.trans h_rank⟩) h_cond h_length
+
+end GoodTwists.Selmer

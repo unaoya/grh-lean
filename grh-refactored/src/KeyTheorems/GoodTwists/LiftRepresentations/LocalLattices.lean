@@ -6,8 +6,9 @@ public import KeyTheorems.GoodTwists.LocalLoss.CrystallineCocycles
 /-!
 # Tame classes from roots of unity and lattices read at a place above p
 
-This file passes local properties of an p-adic representation R of the Galois group of E to lattices
-over a coefficient ring O. Classes of polynomials defined by roots of unity are shown to be tame.
+The local properties of a p-adic representation of the Galois group of E pass to lattices
+over a coefficient ring O. A finite multiset of roots of unity supplies two polynomials
+that certify a tame type.
 Conjugate self-dual representations of given level are shown to be trivial on inertia away from p, M
 and their level, where M = p₀p₁ is the product of the primes p₀, p₁ of the data.
 
@@ -40,10 +41,14 @@ Notions from other files:
 Source: new. Tame classes and local properties of lattices at places above p, in the setting of this
 proof.
 
-See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work.
+At a principal level prime, `isTameType_atLevelPrime` applies the root calculation to the
+inertia spectrum. The Teichmüller representative in an unramified Witt ring bounds the degree
+of each minimal polynomial. The equivariant inclusion of a lattice carries periods and jumps
+to those of the ambient representation. These local conditions enter the sum of defects
+in `TraceRelations`, which in turn bounds the coefficient of the Ribet element.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace New.Selmer
 end New.Selmer
@@ -77,11 +82,13 @@ variable {E : Type} [Field E] [CMFieldWithRoot5040 E]
   {p : ℕ} [ThePrime p] {O : CoeffRing p}
   {n : Type} [Fintype n] [DecidableEq n]
 
-/-- Let M be a multiset of at most N elements of ℚ̄_p, each a root of X^(p^a − 1) − 1 for some
-1 ≤ a ≤ r, and K a property of polynomials over O that holds for all those vanishing on M. Then
-`IsTameType p r (N * r) K` holds, that is, K holds for X^e − 1, with e the least common multiple of
-the p^i − 1 for 1 ≤ i ≤ r, and for (the image over O of) some monic polynomial over ℤ_p of degree
-at most Nr. -/
+/-- Suppose `M` contains at most `N` roots, each of order dividing `p ^ a - 1` for some
+`1 ≤ a ≤ r`. Let `e` be the least common multiple of these possible orders
+`p ^ a - 1`. The polynomial `X ^ e - 1` vanishes on every element of `M`.
+The product of the minimal polynomials of the elements of `M` over `ℤ_[p]` also vanishes
+on `M`. It is monic and has degree at most `N * r` since each root is a Teichmüller lift
+in a Witt ring of rank at most `r` over `ℤ_[p]`. A property `K` of all polynomials over
+`O` vanishing on `M` therefore holds for both witnesses of `IsTameType p r (N * r) K`. -/
 lemma isTameType_of_roots {N r : ℕ} {K : O[X] → Prop} {M : Multiset (PadicAlgCl p)}
     (h_card : card M ≤ N) (h_root : ∀ y ∈ M, ∃ a ∈ Set.Icc 1 r, y ^ (p ^ a - 1) = 1)
     (hK : ∀ Q : O[X], (∀ y ∈ M, Q.aeval y = 0) → K Q) :
@@ -115,7 +122,9 @@ lemma isTameType_of_roots {N r : ℕ} {K : O[X] → Prop} {M : Multiset (PadicAl
     simp [hc, pow_mul, hya]
   · simpa [q, map_multiset_prod] using ⟨y, hy, minpoly.aeval ℤ_[p] y⟩
 
-/-- The lattice of `ρ` restricted to the decomposition group at the place `v` above `p`. -/
+/-- Use the coordinate lattice `m → O` at a place `v` above `p`. An element `s` of the
+decomposition group acts by the matrix `ρ s.val` on column vectors. The abbreviation makes
+both the coordinate module and this action available by definitional reduction. -/
 noncomputable abbrev localLattice {m : Type} [Fintype m] [DecidableEq m]
     (ρ : Gal(Ω/E) →* Matrix m m O) (v : placesDividing E p) :
     Lift.GalLattice O (decompGroup (Gal(Ω/E)) (placeOver v.val)) :=
@@ -153,7 +162,8 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.
 open Selmer.IsLatticeIn in
 /-- Let u be a lattice in R, that is, conjugate to R over ℚ̄_p. Then there is an injective map F
 from Oⁿ to ℚ̄_pⁿ that is semilinear for the inclusion `O.val.val` of O, sends the standard basis to
-a basis, and carries the action of u to that of R. -/
+a basis, and carries the action of u to that of R. If a conjugating matrix `B` is supplied,
+`latticeVectorMap B` and `latticeVectorMap_spec` give this map and its properties. -/
 lemma _root_.Selmer.IsLatticeIn.exists_equivariant_embedding {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
     (hu : IsLatticeIn R u) :
     ∃ (F : (n → ↑O) →ₗ[ℤ_[p]] (n → PadicAlgCl p))
@@ -191,7 +201,9 @@ decomposition group at w, acts on the residue field of ℚ̄_p as x ↦ x^(1/p^m
 m) on a representation ρ on T (`IsKilledBy`) if ρ is potentially crystalline and the polynomial
 vanishes at the B_max-linear operator on B_max ⊗ T that extends φ^m s ⊗ ρ(s), with φ the Frobenius,
 from the elements fixed by all g near 1. If the polynomial Q over O, read in ℚ̄_p, kills (s, m) on R
-at w, then Q kills (s, m) on u at w. -/
+at w, then Q kills (s, m) on u at w. The injective map `F` from the lattice to the ambient
+representation commutes with the action of the decomposition group and is semilinear for
+the inclusion `O → ℚ̄_p`. These properties pass the annihilation relation to the lattice. -/
 lemma _root_.Selmer.IsLatticeIn.isKilledBy_localLattice {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
     (hu : IsLatticeIn R u) {w : placesDividing E p}
     {s : decompGroup (Gal(Ω/E)) (placeOver w.val)} {m : ℕ} {Q : O[X]}

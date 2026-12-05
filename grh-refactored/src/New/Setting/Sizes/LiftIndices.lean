@@ -1,6 +1,7 @@
 module
 
 public import New.Setting.Sizes.Magnitudes
+public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 
 /-!
 # Stage indices and the number of lifts
@@ -23,14 +24,14 @@ abbrev LiftIndex : Set ℕ := Icc 1 D.m
 variable (j : ℕ)
 
 /-- The number ϱ = ⌊m/2⌋ − 1 of hyperbolic planes of Y₀, where m is the number of lifts. -/
-def ϱ : ℕ := D.m / 2 - 1
+abbrev ϱ : ℕ := DiscreteSeries.rowHyperbolicRank D.m
 
 /-- The basis indices of X_j other than the last: a set with n_j − 1 elements. -/
 abbrev InitIndex : Type := Fin (D.n j - 1)
 
 /-- The basis index set of X_j: n_j − 1 indices together with one extra point for the last basis
 vector. -/
-abbrev X : Type := D.InitIndex j ⊕ Unit
+abbrev X : Type := DiscreteSeries.ColumnBasisIndex (D.n j)
 
 /-- The number of lifts satisfies m = 2ϱ + 2, where ϱ = `New.Data.ϱ` is ⌊m/2⌋ − 1 truncated at
 zero; so m is even and at least 2. -/
@@ -38,7 +39,7 @@ zero; so m is even and at least 2. -/
 lemma m_eq_two_mul_varrho_add_two : D.m = 2 * D.ϱ + 2 := by
   have hm := D.two_le_m
   have he := Nat.even_iff.1 D.m_even
-  rw [ϱ]
+  simp only [ϱ, DiscreteSeries.rowHyperbolicRank]
   omega
 
 end New.Data

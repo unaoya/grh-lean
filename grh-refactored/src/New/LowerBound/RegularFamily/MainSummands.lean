@@ -12,6 +12,7 @@ public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.ThetaLift.LowerRow.RowLiftData
 public import New.ThetaLift.SingleLifts.ParamWOrdering
 public import New.YoungDiagram.Indices.RowIndices
+public import New.YoungDiagram.Indices.LabelsAndIndexTypes
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
 
@@ -31,227 +32,249 @@ open PoincareMap
 
 open FiniteGL
 
+namespace GoodTwists.Selmer
+
+open ClassField.GaloisRep Polynomial Fintype Filter
+
+/-- A nonzero function with the specified Hecke polynomial at each split place off a
+finite family and its conjugates is an eigenform for those polynomials. -/
+theorem isEigenform_of_hasHeckePolyAt_off_family
+    {F : Type} [Field F] [CMType F] [HasPrimitiveRoot5040 F]
+    {r I M : Type} [Fintype r] [DecidableEq r] [Fintype I] (chosen : I → FinPlace F)
+    {f : Gf F r → M → ℂ} (hf : f ≠ 0) {Q : FinPlace F → ℂ[X]}
+    (h_hecke : ∀ (v : FinPlace F) (hv : IsSplitOffLevel (Set.range chosen) v),
+      HasHeckePolyAt f v hv.isSplit (Q v)) : IsEigenform f Q := by
+  classical
+  refine ⟨hf, (eventually_notMem_star_notMem 1 (Finset.image chosen ⊤)).mono ?_⟩
+  exact fun v h_off h_prime ↦ ⟨_, h_hecke v ⟨isSplit_of_q_prime h_prime, by simp_all⟩⟩
+
+open scoped Classical in
+/-- A nonzero vector fixed by the sum of the allowed tensor idempotents has a tuple of
+one-block local labels in that family. -/
+lemma exists_productLabel_of_sum_tupleIdem
+    {F : Type} [Field F] [CMType F] [WeilData F]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair F r n} [chosenDecEq : DecidableEq O.ChosenIndex]
+    {V M : Type} [AddCommGroup V] [Module ℂ V]
+    (π : Representation ℂ (O.ChosenGL r) V) (L : V →ₗ[ℂ] Gf F r → M → ℂ)
+    (hL : Function.Injective L)
+    {C : Finset (∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X])} {z : V}
+    (hz : z ≠ 0) (h_fixed : π.asAlgebraHom (∑ c ∈ C, tupleIdem r c) z = z)
+    (h_type : ∀ i : O.ChosenIndex, HasParahoricType (L z)
+      (O.isConjApart_chosenPlace.star_ne i i) (.refl r) 0 1
+      (1 : Fin 0 → MulChar (ResField (O.chosenPlace i)) ℂ)
+      (fun x ↦ L (π (Pi.mulSingle i x) z))) :
+    ∃ c ∈ C, ∀ i : O.ChosenIndex,
+      HasProductLabel (L z) (O.isConjApart_chosenPlace.star_ne i i)
+        (faithfulChar (ResField (O.chosenPlace i))) (card r) (c i) 1
+        (fun l : Fin 0 ↦ Fintype.card {_a : r // (0 : Fin 1) = l.succ}) := by
+  classical
+  obtain ⟨c, hc, hcz_ne⟩ : ∃ c ∈ C, π.asAlgebraHom (tupleIdem r c) z ≠ 0 :=
+    C.exists_ne_zero_of_sum_ne_zero (by simpa using h_fixed.trans_ne hz)
+  refine ⟨c, hc, fun i ↦ ?_⟩
+  let T := faithfulChar (ResField (O.chosenPlace i))
+  have h_scaled : HasProductLabel (L z) (O.isConjApart_chosenPlace.star_ne i i) T
+      (card r) ((c i).scaleRoots (charName T 1).val) 1
+      (fun l : Fin 0 ↦ Fintype.card {_a : r // (0 : Fin 1) = l.succ}) :=
+    HasParahoricType.hasProductLabel _ hL
+      (fun h_zero ↦ hcz_ne (piTensorElem_apply_eq_zero i h_zero)) (h_type i) nofun nofun
+  have h_name : charName T (1 : MulChar (ResField (O.chosenPlace i)) ℂ) = 1 := map_one _
+  rw [h_name, Units.val_one, scaleRoots_one] at h_scaled
+  exact h_scaled
+
+open scoped Classical in
+/-- A nonzero principal-level vector in the image of the sum of the allowed label
+idempotents gives a main summand for its Hecke eigensystem. The selected places and the
+one-block local actions determine the labels used for the attached representation.
+The standard eigensystems are handled in `New.exists_isRegularFamily`. -/
+theorem exists_isMainSummand_of_sum_tupleIdem
+    {F : Type} [Field F] [CMType F] [WeilData F] [EmbeddedNumberField F]
+    {p : ℕ} [ThePrime p]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair F r n} [chosenDecEq : DecidableEq O.ChosenIndex] {level : LiftLevel F} {ranks : LiftRankBounds}
+    {weights : LiftWeightSchedule F} {ω : (w : FinPlace F) → MulChar (ResField w) ℂ}
+    {order groupOrder : ℕ} {places : LevelPlaces F} {κ : Weight F}
+    {V : Type} [AddCommGroup V] [Module ℂ V]
+    (ι : PadicIso p)
+    -- Principal-level form and its local actions
+    (π : Representation ℂ (O.ChosenGL r) V)
+    (L : V →ₗ[ℂ] Gf F r → WeylIndex r κ.1 → ℂ) (hL : Function.Injective L)
+    {C : Finset (∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X])} {z : V}
+    (hz : z ≠ 0) (h_fixed : π.asAlgebraHom (∑ c ∈ C, tupleIdem r c) z = z)
+    (h_type : ∀ i : O.ChosenIndex, HasParahoricType (L z)
+      (O.isConjApart_chosenPlace.star_ne i i) (.refl r) 0 1
+      (1 : Fin 0 → MulChar (ResField (O.chosenPlace i)) ℂ)
+      (fun x ↦ L (π (Pi.mulSingle i x) z)))
+    (hf : L z ∈ (stdSpace F r).AlgebraicForm κ)
+    (h_principal : L z ∈ levelSpace (rightRegular ℂ (Gf F r) _) (levelOf O.chosenPlace ⊥))
+    {b : FinPlace F → ℕ → ℂ}
+    (h_hecke : ∀ (v : FinPlace F) (hv : IsSplitOffLevel (Set.range O.chosenPlace) v) (i : ℕ),
+      heckeSplit (rightRegular ℂ (Gf F r) _) hv.isSplit i (L z) = b v i • L z)
+    -- Lift setting and weights
+    (h_setting : ∀ c ∈ C, level.IsLiftSetting ranks ω O c places 1)
+    (h_level : level.IsSplit) (h_order : HasLiftTameOrder level ω order)
+    (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1))
+    (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
+    (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
+    (h_off : ∀ w ∉ level.chosenPlaces, ω w = 1)
+    (hJ : IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight (card r) O.rankDiff
+      fun σ : F →+* ℂ ↦ (jumps κ (card r) σ).map fun x : ℤ ↦
+        x - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ))) :
+    ∃ T : GalRep p F r, IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O b T := by
+  classical
+  obtain ⟨c, hc, h_label⟩ := exists_productLabel_of_sum_tupleIdem π L hL hz h_fixed h_type
+  have h_sph (v : FinPlace F) (hv : v ∉ (Set.range O.chosenPlace).conjClosure) :
+      L z ∈ sphericalAt (rightRegular ℂ (Gf F r) (WeylIndex r κ.1 → ℂ)) v :=
+    levelSpace_anti (maxCompactAt_le_levelOf hv) h_principal
+  have h_eig : IsEigenform (L z) (fun v ↦ heckePoly v.q (card r) (b v)) := by
+    refine isEigenform_of_hasHeckePolyAt_off_family O.chosenPlace
+      (fun h ↦ hz (hL (h.trans L.map_zero.symm))) ?_
+    exact fun v hv ↦ ⟨h_sph v hv.notMem_conjClosure, b v, rfl, h_hecke v hv⟩
+  exact exists_isMainSummand_of_eigenform ι (h_setting c hc) h_level h_order h_rank h_short
+    h_groupOrder h_off hf h_eig h_sph h_label hJ
+
+open scoped Classical in
+/-- A principal-level eigenform fixed by the allowed idempotents gives a main summand.
+Transport the form, its local residue action and its off-level Hecke eigensystem to algebraic
+forms before applying the main-summand theorem. Compute its shifted Hodge–Tate jumps from the
+piecewise Harish–Chandra parameter and the lift weight window. Formerly
+`New.Selmer.exists_isMainSummand_descentPair` made this transport for the standard family. -/
+theorem exists_isMainSummand_of_principal_eigenform
+    {F : Type} [Field F] [CMType F] [WeilData F] [EmbeddedNumberField F]
+    {p : ℕ} [ThePrime p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair F r n} [chosenDecEq : DecidableEq O.ChosenIndex]
+    {level : LiftLevel F} {ranks : LiftRankBounds} {weights : LiftWeightSchedule F}
+    {ω : (w : FinPlace F) → MulChar (ResField w) ℂ}
+    {order groupOrder : ℕ} {places : LevelPlaces F} {κ : Weight F}
+    {s : r → ℤˣ} {l : NumberField.InfinitePlace F → r → ℤ}
+    -- Analytic form, weights and Hecke eigensystem
+    (ι : PadicIso p) (W : Space F r s) [W.IsStd] (hκ : IsHCParam κ.1 κ.2 l)
+    {z : W.levelFormSubmodule (typeKernel l s) (levelOf O.chosenPlace ⊥) 1}
+    (hz : z ≠ 0) {C : Finset (∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X])}
+    (h_fixed : (levelRep (w := O.chosenPlace) (H := ⊥) (W.formRep (typeKernel l s)) 1
+      (MonoidHom.id (O.ChosenGL r)) (by simp)).asAlgebraHom (∑ c ∈ C, tupleIdem r c) z = z)
+    {b : FinPlace F → ℕ → ℂ}
+    (h_eigen : ∀ (v : FinPlace F) (i : ℕ),
+      (heckeOperatorAtChosenLevel O.chosenPlace l (v, i)).val W z = b v i • z)
+    -- Lift setting and jumps
+    (h_setting : ∀ c ∈ C, level.IsLiftSetting ranks ω O c places 1)
+    (h_level : level.IsSplit) (h_order : HasLiftTameOrder level ω order)
+    (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1))
+    (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
+    (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
+    (h_off : ∀ w ∉ level.chosenPlaces, ω w = 1)
+    -- The piecewise Harish–Chandra parameter and the lift weight window
+    {parameter : NumberField.InfinitePlace F → ℕ → ℤ} {j : ℕ}
+    (h_card : card r = ranks.r) (h_diff : O.rankDiff = ranks.t) (h_odd : Odd ranks.t)
+    (h_weight : ∀ v, O.weight v = -(weights.weight j v : ℤ))
+    (h_diagram : ∀ v q, q < ranks.r → 2 * parameter v q =
+      2 * (κ.2 v + ∑ i ∈ Finset.Ioo q ranks.r, (κ.1 v i : ℤ)) + ranks.r - 1 - 2 * q)
+    (h_parameter : ∀ v q, parameter v q =
+      if q + 1 < ranks.k then (ranks.k / 2 - 1 - q : ℤ)
+      else weights.halfGap - weights.weight (q + 2 - ranks.k) v)
+    (h_step : ∀ i v, weights.weight i v = weights.weight 0 v + i * (2 * weights.halfGap))
+    (h_ranks : ranks.r + 1 = ranks.k + ranks.m) (h_gap : ranks.k + ranks.t + 1 ≤ weights.halfGap)
+    (hkt : ranks.k ≤ ranks.t) (hr : 0 < ranks.r) (hk : 0 < ranks.k) (hkr : ranks.k ≤ ranks.r)
+    (hj : j ∈ Set.Icc 1 ranks.m)
+    (h_window : 2 * ranks.m * (2 * weights.halfGap) ≤ 2 * weights.halfGap ^ 2)
+    (h_above : ∀ v, 2 * weights.halfGap ^ 2 + ranks.t < weights.weight j v) :
+    ∃ T : GalRep p F r, IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O b T := by
+  have hJ : IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight
+      (card r) O.rankDiff fun σ : F →+* ℂ ↦ (jumps κ (card r) σ).map fun x : ℤ ↦
+        x - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ)) := by
+    rw [h_card, h_diff]
+    convert isMainSummandWeights_of_piecewiseParameter h_parameter h_step h_ranks h_gap hkt
+      hr hk hkr hj h_window h_above using 1
+    funext σ
+    simp only [h_weight, mul_neg, sub_neg_eq_add]
+    exact map_jumps_sub_eq_map_parameter h_odd parameter h_diagram σ _
+  let π := levelRep (w := O.chosenPlace) (H := ⊥) (W.formRep (typeKernel l s)) 1
+    (MonoidHom.id (O.ChosenGL r)) (by simp)
+  let L : W.Form (typeKernel l s) →ₗ[ℂ] Gf F r → WeylIndex r κ.1 → ℂ :=
+    (AlgForm r κ.1 κ.2).subtype ∘ₗ (W.toAlgForm hκ).toLinearMap
+  have h_equiv (g : Gf F r) (y : W.Form (typeKernel l s)) :
+      L (W.formRep _ g y) = rightRegular ℂ _ _ g (L y) :=
+    congrArg Subtype.val (Space.toAlgForm_formRep hκ g y)
+  refine exists_isMainSummand_of_sum_tupleIdem ι π (L.domRestrict _) (fun _ ↦ by simp [L])
+    hz h_fixed ?_ (W.toAlgForm hκ z.val).property ?_ ?_ h_setting h_level h_order h_rank h_short
+    h_groupOrder h_off hJ
+  · intro i
+    refine ⟨by simp, fun k x _ hx ↦ ?_⟩
+    obtain rfl : reduceGL k = x := Units.ext hx
+    have h_lift := apply_liftResidue_eq
+      (π := W.formRep (typeKernel l s)) (χ := (1 : (⊥ : Subgroup (O.ChosenGL r)) →* ℂ)) z _
+      (reduceFamily_ofSplitPlace (w := O.chosenPlace) i k)
+    simp only [LinearMap.domRestrict_apply]
+    simpa [-Matrix.GeneralLinearGroup.val_det_apply] using!
+      ((congrArg L h_lift).trans (h_equiv _ z.val)).symm
+  · simp [← h_equiv, mem_levelSpace.1 z.property]
+  · intro v hv i
+    have h_scalar : heckeSplit (W.formRep _) hv.isSplit i z.val = b v i • z.val := by
+      rw [← coe_heckeOperatorAtChosenLevel_apply O.chosenPlace l W hv, h_eigen, Submodule.coe_smul]
+    simp only [LinearMap.domRestrict_apply]
+    rw [← map_heckeSplit hv.isSplit i L (fun g _ ↦ h_equiv g z.val), h_scalar, map_smul]
+
+open ClassField.GaloisRep in
+/-- For a rank-one descent pair with rank difference `2 * z - 1`, the trivial
+representation gives a main summand with Hecke eigenvalues one when its character
+weight lies in the window of the reference weight. Formerly
+`New.Selmer.isMainSummandWeights_mainPair` supplied the shifted-jump bound. -/
+lemma mainSummandRep_one_spec
+    {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
+    {p : ℕ} [ThePrime p] {n : Type} [Fintype n] [DecidableEq n]
+    {O : DescentPair E Unit n} {z j : ℕ}
+    {level : LiftLevel E} {ranks : LiftRankBounds} {weights : LiftWeightSchedule E}
+    {ω : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    {order groupOrder : ℕ} {L : LevelPlaces E}
+    (ι : PadicIso p)
+    (hO : level.IsLiftSetting ranks ω O (fun _ ↦ Polynomial.X - 1) L 1)
+    (h_level : level.IsSplit) (h_order : HasLiftTameOrder level ω order)
+    (h_rank : ∃ a : ℕ, ranks.r = 3 ^ (a + 1))
+    (h_short : AvoidsShortTamePowers order p ranks.r ranks.m)
+    (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
+    (h_off : ∀ w ∉ level.chosenPlaces, ω w = 1)
+    (hz : 1 ≤ z) (h_diff : O.rankDiff = 2 * z - 1)
+    -- Rank and reference weight window for the single shifted jump.
+    (hzr : z ≤ ranks.r) (hzt : 2 * z - 1 ≤ ranks.t) (hrt : ranks.r ≤ ranks.t) (hj : j ≤ ranks.m)
+    {c : NumberField.InfinitePlace E → ℕ} (h_weight : ∀ v, O.weight v = -(c v : ℤ))
+    (hc : ∀ v, c v ≤ weights.weight j v) (hc_ge : ∀ v, weights.weight j v + ranks.r ≤ c v + ranks.t)
+    (hB_lt : ∀ v, 2 * weights.halfGap ^ 2 + ranks.t < weights.weight j v) :
+    IsConjSelfDualLiftTraceSummand level.placesAboveLevel level groupOrder ranks weights O 1
+      (mainSummandRep ι O 1) := by
+  let : PadicIso p := ι
+  refine mainSummandRep_spec ι hO h_level h_order h_rank h_short h_groupOrder h_off
+    1 (fun _ ↦ {0}) 1 (isRepOfType_one level.placesAboveLevel O) (by simp) ?_
+  have h_shift : ((1 : ℕ) - (2 * z - 1 : ℕ) : ℤ) / 2 = 1 - z := by omega
+  have h_jump (a : ℤ) : 0 - (1 - z - a) = z - 1 + a := by ring
+  have hJ := isMainSummandWeights_of_rankOne (k := ranks.k) hz hzr hzt hrt hj c hc hc_ge hB_lt
+  simp only [Fintype.card_unit, h_diff, h_shift, Multiset.map_singleton, h_jump]
+  simpa only [h_weight, mul_neg, sub_eq_add_neg] using hJ
+
+end GoodTwists.Selmer
+
 namespace New.Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
-section RowJumps
-
-open NumberField Multiset Data Int
+open NumberField Data
 
 variable {P : Parameters} {D : Data P}
 
-/-- Let `1 ≤ j ≤ m` (`D.LiftIndex`, `m = D.m`). At a complex embedding `σ`, over the infinite place
-`v`, take as jumps (Hodge–Tate weights) the `r = D.r` integers `t / 2 - ε (λ_q + w_j)`, `q < r`, of
-the `j`-th descent pair. Here `t = D.t`, `ε = cmSign σ` is `1` on the CM type and `-1` off it,
-`λ_q = D.targetParameter v q` is the fixed parameter of the rank `r` group, and
-`w_j = D.liftWeight j v` is minus the weight of the character of the lift. These jumps satisfy
-`IsMainSummandWeights`. -/
-lemma isMainSummandWeights_descentPair {j : ℕ} (hj : j ∈ D.LiftIndex) :
-    IsMainSummandWeights D.r D.t D.m D.k D.halfGap D.liftWeight D.r D.t fun σ : D.E →+* ℂ ↦ (Multiset.range D.r).map fun q : ℕ ↦
-      D.t / 2 -
-      cmSign σ * (D.targetParameter (InfinitePlace.mk σ) q + D.liftWeight j
-        (InfinitePlace.mk σ)) := by
-  have hStep (i : ℕ) (v : D.Φ) :
-      D.liftWeight i v = D.liftWeight 0 v + i * (2 * D.halfGap) := by
-    simpa only [zero_add, Data.gap] using D.liftWeight_add 0 v i
-  refine isMainSummandWeights_of_piecewiseParameter D.targetParameter_eq hStep D.r_add_one
-    D.k_add_t_add_one_le_halfGap (D.k_le_r.trans (Nat.le_of_add_right_le D.r_add_six_le_t))
-    D.nat_le_of_hasLogBound D.k_pos D.k_le_r hj ?_ ?_
-  · exact (D.nat_le_of_hasLogBound : 2 * D.m * D.gap ≤ 2 * D.halfGap ^ 2)
-  · intro v
-    exact D.nat_lt_of_hasLogBound
-
-/-- Let `pair` be a main pair for `j` (`IsMainPair`): an integer `z = pair.z` and a character of `U(1)` of
-weight `-c`, `c = pair.negWeight`, with in particular `m < z ≤ r` and `w_j + r - t ≤ c ≤ w_j`, where
-`w_j = D.liftWeight j` is minus the weight of the character of the `j`-th lift. At a complex
-embedding `σ` over the infinite place `v`, take the single jump (Hodge–Tate weight)
-`z - 1 - ε c v`, with `ε = cmSign σ` equal to `1` on the CM type and `-1` off it. These jumps
-satisfy `IsMainSummandWeights`, the conditions on the jumps of a rank one
-representation that is paired with `2 z - 1` consecutive powers of the inverse cyclotomic character:
-each is low or within `t` of `-ε w_j`, few are small, and at most one at `σ` and its conjugate is
-negative. -/
-lemma isMainSummandWeights_mainPair {pair : D.CriticalPair} {j : ℕ} (hp : pair.IsMainPair j) :
-    IsMainSummandWeights D.r D.t D.m D.k D.halfGap D.liftWeight 1 (2 * pair.z - 1) fun σ : D.E →+* ℂ ↦
-      {(pair.z - 1 - cmSign σ * pair.negWeight (InfinitePlace.mk σ) : ℤ)} := by
-  obtain ⟨hz_gt : D.m < pair.z, hz_le : pair.z ≤ D.r⟩ := hp.z_mem
-  have hzt : 2 * pair.z - 1 ≤ D.t := by
-    have ht : D.t = 5 * D.r := rfl
-    omega
-  apply isMainSummandWeights_of_rankOne (z := pair.z) (j := j) (by omega) hz_le hzt
-    (Nat.le_of_add_right_le D.r_add_six_le_t) hp.j_mem.2 pair.negWeight hp.negWeight_le hp.le_negWeight
-  intro v
-  exact D.nat_lt_of_hasLogBound
-
-end RowJumps
-
-/-! ## One main summand for all twists, and main summands from eigensystems of good forms -/
-
-section DescentPairs
-
-open Matrix Polynomial Fintype Filter Data GaloisRep AutChar LinearMap Space Subtype
-  SiegelWeil Finset
-
-variable {P : Parameters} {D : Data P}
-
-/-- Let the weight `(d, κ)` give at each infinite place `v` of the CM field `D.E` (the type `D.Φ`) a
-shape `d v` and an integer `κ v`, and suppose that its doubled Harish-Chandra parameter is
-`D.paramW`, twice the target parameter `λ_q = D.targetParameter v q` in rank `r = D.r`. Put
-`t = D.t`, and at a complex embedding `σ` over `v` let `ε = cmSign σ` be `1` on the CM type and
-`-1` off it. Then the jumps (Hodge–Tate weights) of `(d, κ)` at `σ`, lowered by
-`(r - t) / 2 + ε w` for any integer `w`, are the numbers `t / 2 - ε (λ_q + w)` for `q < r`. -/
-lemma map_jumps_sub_eq_map_targetParameter {d : D.Φ → ℕ → ℕ} {κ : D.Φ → ℤ}
-    (hκ : IsHCParam d κ D.paramW) (σ : D.E →+* ℂ) (w : ℤ) :
-    (jumps (d, κ) D.r σ).map (fun u : ℤ ↦ u - ((D.r - D.t) / 2 + cmSign σ * w)) =
-      (Multiset.range D.r).map fun q : ℕ ↦
-        (D.t / 2 - cmSign σ * (D.targetParameter (NumberField.InfinitePlace.mk σ) q + w) : ℤ) := by
-  refine map_jumps_sub_eq_map_parameter D.t_odd D.targetParameter ?_ σ w
-  intro v q hq
-  have h_entry := hκ.eq_hcParameter v (D.rowIndexOfNumber q)
+/-- For the standard descent pair, the doubled target parameter equals the corresponding
+entry of the Harish–Chandra diagram in decreasing order.
+Formerly `map_jumps_sub_eq_map_targetParameter` combined this computation with the shift of the jumps. -/
+lemma targetParameterAt_eq_hcDiagram {d : D.Φ → ℕ → ℕ} {κ : D.Φ → ℤ}
+    (hκ : IsHCParam d κ D.paramW) (v : D.Φ) (q : ℕ) (hq : q < D.r) :
+    2 * targetParameterAt D.k (D.weight v) D.halfGap q =
+      2 * (κ v + ∑ i ∈ Finset.Ioo q D.r, (d v i : ℤ)) + D.r - 1 - 2 * q := by
+  have h_entry := hκ.eq_hcParameter v ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q)
   simp only [card_rowIndex, hcParameter, diagramWeight_apply, Nat.cast_sum] at h_entry
-  grind [Data.rowIndexOfNumber, paramW, decreasingPosition_paramW]
+  have h_position : decreasingPosition (D.paramW v) ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q) =
+      D.basisNumber ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q) :=
+    DiscreteSeries.decreasingPosition_paramWAt D.basisNumber
+      (targetParameterAt D.k (D.weight v) D.halfGap)
+      (D.targetParameter_strictAnti v) ((indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)) q)
+  grind [indexOfNumber, indexOfCappedNumber, paramW, paramWAt]
 
-/-- A nonzero function with Hecke polynomial `Q w` at every split place `w` off the chosen places
-and their conjugates is an eigenform for the system `Q`. -/
-theorem _root_.New.Data.isEigenform_of_hasHeckePolyAt
-    {n : Type} [Fintype n] [DecidableEq n] (D : Data P) {M : Type}
-    {f : Gf D.E n → M → ℂ} (hf : f ≠ 0) {Q : FinPlace D.E → ℂ[X]}
-    (h_eig : ∀ (w : FinPlace D.E) (hw : D.IsSplitOffLevel w), HasHeckePolyAt f w hw.isSplit (Q w)) :
-    IsEigenform f Q := by
-  classical
-  -- Almost every `w` has `w` and `star w` off `chosenPlace`; if its norm is prime it is also split.
-  refine ⟨hf, (eventually_notMem_star_notMem 1 (Finset.image D.chosenPlace ⊤)).mono ?_⟩
-  exact fun w h_off h_prime ↦ ⟨_, h_eig w ⟨isSplit_of_q_prime h_prime, by simp_all⟩⟩
-
--- Keeps definitional checks from unfolding the finite sums.
-/-- Let the Hecke eigenvalues `eigenvalues (w, i)` occur in a nonzero good form on `D.spaceW D.m`: a form of
-principal level at the chosen places, in the image of the idempotent `D.e₀`. Let `O` be the `j`-th
-descent pair of the trivial twist, `1 ≤ j ≤ m = D.m`: its two spaces have dimensions `r = D.r` and
-`r + t`, `t = D.t`, and its character has weight `-D.liftWeight j`. Then some `r`-dimensional
-`p`-adic Galois representation `T` of `D.E` has `IsConjSelfDualLiftTraceSummand O` for `eigenvalues`. -/
-theorem exists_isMainSummand_descentPair {p : ℕ} [ThePrime p] (ι : PadicIso p)
-    {eigenvalues : FinPlace D.E × ℕ → ℂ}
-    (h_ne_bot : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) eigenvalues ≠ ⊥) (j : D.LiftIndex) :
-    ∃ T : GalRep p D.E D.RowIndex,
-      AdmissibleMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ eigenvalues (w, i))
-        T := by
-  classical
-  -- A nonzero good form `z` with system `eigenvalues` is not killed by the idempotent of some good tuple `c`.
-  -- Its algebraic form `L z` is an eigenform with labels `c`; `mainSummandRep_spec`
-  -- makes the main summand out of the attached representation.
-  set W : Space D.E D.RowIndex (D.signsW D.m) := D.spaceW D.m
-  obtain ⟨z, ⟨hz_good, hz_eig⟩, hz_ne : z ≠ 0⟩ := (Submodule.ne_bot_iff _).1 h_ne_bot
-  have hκ := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
-  set d := Exchange.regularParameterColumns D.paramW
-  set κ := Exchange.regularParameterDetExp D.paramW
-  -- `L` sends a form on `W` to its algebraic form of weight `(d, κ)`, a function on `Gf`
-  let L : W.Form (typeKernel D.paramW _) →ₗ[ℂ] Gf D.E D.RowIndex → WeylIndex D.RowIndex d → ℂ :=
-    (AlgForm D.RowIndex d κ).subtype ∘ₗ (W.toAlgForm hκ).toLinearMap
-  have L_equiv (g : Gf D.E D.RowIndex) (y : W.Form (typeKernel D.paramW _)) :
-      L (W.formRep _ g y) = rightRegular ℂ _ _ g (L y) :=
-    congrArg Subtype.val (toAlgForm_formRep hκ g y)
-  -- the action of the product of the finite groups at the chosen places
-  let π : Representation ℂ D.chosenGL (D.PrincipalForm W) := D.principalRep W
-  let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair .one j
-  -- `e₀` fixes `z` and is the sum of the `tupleIdem c` over the good tuples `c`
-  have h_fixed : π.asAlgebraHom D.e₀ z = z := (D.isCentralProj_e₀.1.map _).mem_range_iff.1 hz_good
-  obtain ⟨c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X], hc_good, hcz_ne⟩ :
-      ∃ c ∈ D.goodTupleFamilies, π.asAlgebraHom (tupleIdem D.RowIndex c) z ≠ 0 :=
-    D.goodTupleFamilies.exists_ne_zero_of_sum_ne_zero (by simpa [e₀] using h_fixed.trans_ne hz_ne)
-  have h_setting : AdmissibleLiftSetting O c 1 := isLiftSetting_descentPair D 1 j hc_good
-  have h_level : L z ∈ levelSpace (rightRegular ℂ (Gf D.E D.RowIndex) _) D.chosenLevel := by
-    simp [← L_equiv, mem_levelSpace.1 z.property]
-  have h_form : L z ∈ (stdSpace D.E D.RowIndex).AlgebraicForm (d, κ) := (toAlgForm _ hκ z.val).property
-  have h_eig : IsEigenform (L z) fun w : FinPlace D.E ↦
-      heckePoly w.q (card D.RowIndex) fun i : ℕ ↦ eigenvalues (w, i) := by
-    refine D.isEigenform_of_hasHeckePolyAt (by simpa [L]) fun w hw ↦
-      ⟨levelSpace_anti (maxCompactAt_le_levelOf hw.notMem_conjClosure) h_level,
-        fun i ↦ eigenvalues (w, i), rfl, fun i ↦ ?_⟩
-    -- `L` commutes with the Hecke operators, and these act on `z` by the scalars `eigenvalues`
-    have h_scalar : heckeSplit (W.formRep _) hw.isSplit i z.val = eigenvalues (w, i) • z.val := by
-      rw [← D.coe_heckeOperator_apply _ hw, (D.mem_eigenPart _).1 hz_eig, Submodule.coe_smul]
-    rw [← map_heckeSplit hw.isSplit i L, h_scalar, map_smul]
-  -- at a chosen place, `GL_r(O_w)` acts on `L z` through `π`: a parahoric type with one block
-  have h_type (i : O.ChosenIndex) : HasParahoricType (L z) (O.isConjApart_chosenPlace.star_ne i i)
-      (.refl D.RowIndex) 0 1 (1 : Fin 0 → MulChar (ResField (O.chosenPlace i)) ℂ)
-      fun x ↦ L (π (Pi.mulSingle i x) z) := by
-    refine ⟨by simp, fun k x hk hx ↦ ?_⟩
-    obtain rfl : reduceGL k = x := Units.ext hx
-    -- on `z`, the lift of the reduction of `k` that defines `π` acts as `k` itself
-    have h_lift := apply_liftResidue_eq
-      (π := W.formRep (typeKernel D.paramW (D.signsW D.m)))
-      (χ := (1 : (⊥ : Subgroup D.chosenGL) →* ℂ)) z _
-      (reduceFamily_ofSplitPlace (w := D.chosenPlace) i k)
-    simpa [-GeneralLinearGroup.val_det_apply] using!
-      ((congrArg L h_lift).trans (L_equiv _ z.val)).symm
-  have L_inj : Function.Injective (L.domRestrict (D.PrincipalForm W)) := fun _ ↦ by simp [L]
-  have h_label (i : O.ChosenIndex) : HasProductLabel (L z)
-      (O.isConjApart_chosenPlace.star_ne i i) (faithfulChar (ResField (O.chosenPlace i)))
-      (card D.RowIndex) (c i) 1
-      (fun l : Fin 0 ↦ Fintype.card {a : D.RowIndex // (0 : Fin 1) = l.succ}) := by
-    let T := faithfulChar (ResField (O.chosenPlace i))
-    have h_scaled : HasProductLabel (L z) (O.isConjApart_chosenPlace.star_ne i i) T
-        (card D.RowIndex) ((c i).scaleRoots (charName T 1).val) 1
-        (fun l : Fin 0 ↦ Fintype.card {a : D.RowIndex // (0 : Fin 1) = l.succ}) :=
-      HasParahoricType.hasProductLabel _ L_inj
-        (fun h_zero ↦ hcz_ne (piTensorElem_apply_eq_zero i h_zero)) (h_type i) nofun nofun
-    have h_name : charName T (1 : MulChar (ResField (O.chosenPlace i)) ℂ) = 1 := map_one _
-    rw [h_name, Units.val_one, scaleRoots_one] at h_scaled
-    exact h_scaled
-  have h_setting' : D.liftLevel.IsLiftSetting D.liftRankBounds D.chiMLocal O c (D.levelPlaces TameChar.one) 1 :=
-    h_setting
-  refine exists_isMainSummand_of_eigenform ι h_setting' D.liftLevel_isSplit D.hasLiftTameOrder
-    D.liftRank_pow_three (D.avoidsShortTamePowers p)
-    D.liftLevel_commonInertiaOrder (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) h_form h_eig
-    (fun v hv ↦ levelSpace_anti (maxCompactAt_le_levelOf hv) h_level) h_label ?_
-  have h_weight (v : D.Φ) : O.weight v = -D.liftWeight j v := rfl
-  have h_rankDiff : O.rankDiff = D.t := by simp [DescentPair.rankDiff]
-  simpa only [card_rowIndex, h_rankDiff, h_weight, mul_neg, sub_neg_eq_add,
-    map_jumps_sub_eq_map_targetParameter hκ, liftRankBounds, liftWeightSchedule] using
-    isMainSummandWeights_descentPair j.property
-
-end DescentPairs
 
 end New.Selmer
-
-open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
-
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
-/-- The representation for a main pair is the rank-one twist of the trivial representation. -/
-noncomputable def New.Selmer.mainPairSummandRep {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
-    (ι : PadicIso p) (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) :
-    GalRep p D.E Unit :=
-  mainSummandRep ι (pair.val.1.lValueData pair.prop.hasLiftRank (1 : D.Twist)).descentPair 1
-
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
-/-- A critical pair `(ν, z)` is a main pair for an index `1 ≤ j ≤ m` if `m < z ≤ r`, the tame part
-of `ν` is `D.chiMLocal ^ j`, and the weight `-c` of `ν` has `w + r - t ≤ c ≤ w` at each infinite
-place, for `w = D.liftWeight j`. Here `m` is the number of lifts, `r = D.r`, `t = D.t`, and
-`D.chiMLocal` is the fixed family of residue characters that is trivial off the chosen places. The
-data `lValueData` describe the theta lift of `ν`, untwisted, from `U(1)` to `U(2 z)`. Then there is
-an `p`-adic representation `T` of rank one that is a main summand (`IsConjSelfDualLiftTraceSummand`) for this lift
-and the constant system `1` of Hecke eigenvalues: `T` satisfies `IsConjSelfDualWithInertiaBounds`, and for every
-twist of the lift the Galois representations attached to lifted eigenforms have, up to
-normalisation, the trace of the twisted `T` plus a string of characters. -/
-lemma New.Selmer.mainPairSummandRep_spec {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
-    {ι : PadicIso p} (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) :
-    AdmissibleMainSummand (pair.val.1.lValueData pair.prop.hasLiftRank (1 : D.Twist)).descentPair 1
-      (mainPairSummandRep ι pair) := by
-  obtain ⟨⟨q, j⟩, hq : q.IsMainPair j⟩ := pair
-  -- the main summand comes from the trivial representation, whose only jump is `0`
-  let O := (q.lValueData hq.hasLiftRank (1 : D.Twist)).descentPair
-  have h_lift : D.liftLevel.IsLiftSetting D.liftRankBounds D.chiMLocal O (fun _ ↦ Polynomial.X - 1) (D.levelPlaces TameChar.one) 1 :=
-    isLiftSetting_mainPair 1 hq
-  refine mainSummandRep_spec ι h_lift D.liftLevel_isSplit D.hasLiftTameOrder
-    D.liftRank_pow_three (D.avoidsShortTamePowers p)
-    D.liftLevel_commonInertiaOrder (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) 1 (fun _ ↦ {0}) 1
-    (isRepOfType_one (placesAboveM D) _) (by simp) ?_
-  -- the shifted jump is that of `isMainSummandWeights_mainPair`
-  obtain ⟨h_card, hz_large⟩ : Fintype.card (RankOneIndex q.z) = 2 * q.z ∧ 2 ≤ q.z :=
-    hq.hasLiftRank
-  have h_weight (v : D.Φ) : q.negWeight v - q.z + 2 * q.z / 2 = q.negWeight v := by
-    grind [q.le_negWeight v]
-  have h_shift : ((1 : ℕ) - (2 * q.z - 1 : ℕ) : ℤ) / 2 = 1 - q.z := by omega
-  have h_jump (s c z : ℤ) : 0 - (1 - z - s * -c) = z - 1 - s * c := by ring
-  simpa only [DescentPair.rankDiff, Fintype.card_unit, h_card, h_weight, h_shift,
-    Multiset.map_singleton, h_jump, O, liftRankBounds, liftWeightSchedule] using isMainSummandWeights_mainPair hq

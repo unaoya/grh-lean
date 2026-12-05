@@ -47,7 +47,7 @@ Source: new. Chains of roots of Hecke polynomials for the weak lifts of this pro
 subspaces of forms.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -61,6 +61,17 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 Congruences are coefficientwise modulo the maximal ideal of the integers of ℚ̄_p (norm < 1).
 -/
+
+open Finset Polynomial Patching in
+/-- If each polynomial `e k` takes the value `1` at `1`, their product does too. The product
+also supplies a common multiple for the remainder in every chain of roots. -/
+lemma hasRootChain_map_prod {K R : Type*} [Fintype K] [CommSemiring R]
+    (f : R →+* ℂ) {P : K → ℂ[X]} {e : K → R[X]} {q d : ℂ} {rank : ℕ}
+    (he : ∀ k, (e k).eval 1 = 1) (hchain : ∀ k, HasRootChain (P k) ((e k).map f) q d rank) :
+    (∏ k, e k).eval 1 = 1 ∧ ∀ k, HasRootChain (P k) ((∏ i, e i).map f) q d rank := by
+  refine ⟨by simp [eval_prod, he], fun k ↦ ?_⟩
+  obtain ⟨S, hS, h_dvd⟩ := hchain k
+  exact ⟨S, hS, h_dvd.trans (Polynomial.map_dvd f (Finset.dvd_prod_of_mem e (Finset.mem_univ k)))⟩
 
 section HeckeString
 
@@ -142,88 +153,77 @@ lemma normalizedIntegralMultiple_coeffs {A A' B C : (PadicAlgCl p)[X]} (hB : B.M
   refine ⟨fun i ↦ ?_, hA_ne⟩
   simpa [mul_inv_le_iff₀ (norm_pos_iff.2 hA_ne)] using (hA_int i).trans hA_one
 
-open Classical in
-/-- The exponents up to the degree for which the eigenvalues avoid `1`. -/
-noncomputable def rootAvoidingIndices (poly : (PadicAlgCl p)[X]) (y : PadicAlgCl p) : Finset ℕ :=
-  (Finset.range (poly.natDegree + 1)).filter fun i ↦ ∀ μ ∈ poly.roots, 1 ≤ ‖1 - y ^ i * μ‖₊
-
-/-- The least exponent in the finite search, defaulting to zero if the set is empty. -/
-noncomputable def rootAvoidingIndex (poly : (PadicAlgCl p)[X]) (y : PadicAlgCl p) : ℕ :=
-  (rootAvoidingIndices poly y).min.untopD 0
-
-/-- The finite search finds an exponent for which the eigenvalues avoid `1`. -/
-lemma rootAvoidingIndex_spec {poly : (PadicAlgCl p)[X]} (hp : poly ≠ 0)
+/-- One of the first `poly.natDegree + 1` exponents moves every scaled root at least unit distance
+from `1`. Each root can exclude at most one exponent. -/
+lemma exists_pow_mul_root_distance_ge_one {poly : (PadicAlgCl p)[X]} (hp : poly ≠ 0)
     {y : PadicAlgCl p} (hy : ∀ j ∈ Set.Icc 1 poly.natDegree, ‖y ^ j - 1‖ = 1) :
-    ∀ μ ∈ poly.roots, 1 ≤ ‖1 - y ^ (rootAvoidingIndex poly y) * μ‖₊ := by
+    ∃ i ≤ poly.natDegree, ∀ μ ∈ poly.roots, 1 ≤ ‖1 - y ^ i * μ‖₊ := by
   classical
-  have h_exists : ∃ i < poly.natDegree + 1, ∀ μ ∈ poly.roots, 1 ≤ ‖1 - y ^ i * μ‖₊ := by
-    -- Each root μ has y^i μ ≡ 1 for at most one i ≤ deg poly, and there are at most deg poly roots.
-    by_contra! h_all
-    choose μ h_root h_lt using
-      fun i : Fin (poly.natDegree + 1) ↦ h_all i i.isLt
-    replace h_lt (i : Fin (poly.natDegree + 1)) :
-        valuation (1 - y ^ (i : ℕ) * μ i) < 1 := h_lt i
-    have h_ne (i j : Fin (poly.natDegree + 1)) (hij : i < j) : μ i ≠ μ j := by
-      intro h_eq
-      -- `y^i μ` is a unit, so `y^j μ − y^i μ = y^i μ (y^(j−i) − 1)` is one too; but it is the
-      -- difference of two numbers of norm < 1.
-      have h_unit : valuation (y ^ (i : ℕ) * μ i) = 1 := by
-        simpa using valuation.map_one_sub_of_lt (h_lt i)
-      have h_step : valuation (y ^ (j - i : ℕ) - 1) = 1 := NNReal.eq (hy _ (by grind))
-      have h_factor : 1 - y ^ (i : ℕ) * μ i - (1 - y ^ (j : ℕ) * μ j) =
-          y ^ (i : ℕ) * μ i * (y ^ (j - i : ℕ) - 1) := by
-        rw [← h_eq, ← pow_sub_mul_pow y (show (i : ℕ) ≤ j from hij.le)]
-        ring
-      exact (valuation.map_sub_lt (h_lt i) (h_lt j)).ne
-        (by rw [h_factor, map_mul, h_unit, h_step, mul_one])
-    exact hp <| eq_zero_of_natDegree_lt_card_of_eval_eq_zero poly (Function.Injective.of_lt_imp_ne h_ne)
-      (fun i ↦ isRoot_of_mem_roots (h_root i)) (by simp)
-  obtain ⟨i, hi, hgood⟩ := h_exists
-  have h_mem : i ∈ rootAvoidingIndices poly y := by
-    simpa only [rootAvoidingIndices, Finset.mem_filter, Finset.mem_range] using And.intro hi hgood
-  obtain ⟨j, hj⟩ := Finset.min_of_mem h_mem
-  have h_j : j ∈ rootAvoidingIndices poly y := Finset.mem_of_min hj
-  simp only [rootAvoidingIndices, Finset.mem_filter] at h_j
-  simpa only [rootAvoidingIndex, hj, WithTop.untopD_coe] using h_j.2
+  by_contra! h_all
+  choose μ h_root h_lt using
+    fun i : Fin (poly.natDegree + 1) ↦ h_all i (Nat.le_of_lt_succ i.isLt)
+  replace h_lt (i : Fin (poly.natDegree + 1)) :
+      valuation (1 - y ^ (i : ℕ) * μ i) < 1 := h_lt i
+  have h_ne (i j : Fin (poly.natDegree + 1)) (hij : i < j) : μ i ≠ μ j := by
+    intro h_eq
+    -- The difference has norm one by factorization, and norm less than one by the two exclusions.
+    have h_unit : valuation (y ^ (i : ℕ) * μ i) = 1 := by
+      simpa using valuation.map_one_sub_of_lt (h_lt i)
+    have h_step : valuation (y ^ (j - i : ℕ) - 1) = 1 := NNReal.eq (hy _ (by grind))
+    have h_factor : 1 - y ^ (i : ℕ) * μ i - (1 - y ^ (j : ℕ) * μ j) =
+        y ^ (i : ℕ) * μ i * (y ^ (j - i : ℕ) - 1) := by
+      have h_le : (i : ℕ) ≤ j := hij.le
+      rw [← h_eq, ← pow_sub_mul_pow y h_le]
+      ring
+    exact (valuation.map_sub_lt (h_lt i) (h_lt j)).ne
+      (by rw [h_factor, map_mul, h_unit, h_step, mul_one])
+  exact hp <| eq_zero_of_natDegree_lt_card_of_eval_eq_zero poly (Function.Injective.of_lt_imp_ne h_ne)
+    (fun i ↦ isRoot_of_mem_roots (h_root i)) (by simp)
 
-/-- A continuous family of matrices whose values along `δ i` are `y ^ i • A` has
-`‖charpoly (T φ) (1)‖ ≥ 1` in a neighbourhood of the point indexed by the selected exponent.
-The norm hypothesis on `y ^ j - 1` is needed only up to the degree of the characteristic polynomial. -/
-lemma eventually_one_le_norm_charpoly_eval_one {G n : Type*} [TopologicalSpace G]
-    [Fintype n] [DecidableEq n] {T : G → Matrix n n (PadicAlgCl p)} (hT : Continuous T)
-    (δ : ℕ → G) {y : PadicAlgCl p} {A : Matrix n n (PadicAlgCl p)}
-    (hTδ : ∀ i : ℕ, T (δ i) = y ^ i • A) (hy : ∀ j ∈ Set.Icc 1 A.charpoly.natDegree, ‖y ^ j - 1‖ = 1) :
-    ∀ᶠ φ : G in nhds (δ (rootAvoidingIndex A.charpoly y)),
-      1 ≤ ‖(T φ).charpoly.eval 1‖ := by
-  let i := rootAvoidingIndex A.charpoly y
-  have hi := rootAvoidingIndex_spec (charpoly_monic A).ne_zero hy
-  have h_det : (1 - T (δ i)).det = (A.charpoly.roots.map fun μ ↦ 1 - y ^ i * μ).prod := by
-    have h_aeval := det_aeval_neg_eq_prod_roots A (1 + y ^ i • X : (PadicAlgCl p)[X])
-    simpa [hTδ, sub_eq_add_neg] using h_aeval
-  have h_one_le : 1 ≤ valuation (1 - T (δ i)).det := by
+/-- If all roots of the characteristic polynomial of `T x` are at least unit distance from
+`1`, the same lower bound on the norm of the characteristic polynomial at `1` holds in a
+neighbourhood of `x`. Here `T x = u • A`, and the root distances are computed from `A`. -/
+lemma eventually_one_le_norm_charpoly_eval_one_of_root_distances {G n : Type*}
+    [TopologicalSpace G] [Fintype n] [DecidableEq n]
+    {T : G → Matrix n n (PadicAlgCl p)} (hT : Continuous T)
+    {x : G} {A : Matrix n n (PadicAlgCl p)} {u : PadicAlgCl p}
+    (hTx : T x = u • A) (hu : ∀ μ ∈ A.charpoly.roots, 1 ≤ ‖1 - u * μ‖₊) :
+    ∀ᶠ φ : G in nhds x, 1 ≤ ‖(T φ).charpoly.eval 1‖ := by
+  have h_det : (1 - T x).det = (A.charpoly.roots.map fun μ ↦ 1 - u * μ).prod := by
+    have h_aeval := det_aeval_neg_eq_prod_roots A (1 + u • X : (PadicAlgCl p)[X])
+    simpa [hTx, sub_eq_add_neg] using h_aeval
+  have h_one_le : 1 ≤ valuation (1 - T x).det := by
     rw [h_det, map_multiset_prod, Multiset.map_map]
-    exact Multiset.one_le_prod_map hi
-  -- The open unit ball is closed, so its complement pulls back to a neighbourhood of δ i.
+    exact Multiset.one_le_prod_map hu
+  -- The complement of the open unit ball is open for this ultrametric norm.
   have h_closed : IsClosed ((fun φ : G ↦ (1 - T φ).det) ⁻¹' Metric.ball 0 1) :=
     (isClosed_ball 0 1).preimage (by fun_prop)
   filter_upwards [h_closed.compl_mem_nhds (by simpa using NNReal.coe_mono h_one_le)] with φ hφ
   simpa [eval_charpoly] using hφ
 
-/-- Let T be a continuous function from a topological space G to n × n matrices over ℚ̄_p.
-Let δ_i be a sequence of points of G with T(δ_i) = y^i A, and let y^j − 1 have norm one for
-1 ≤ j ≤ 4n + 2. Then for some i, ‖det(1 − T(φ))‖ ≥ 1 for all φ near δ_i. -/
-lemma eventually_rootAvoidingIndex_spec {G n : Type*} [TopologicalSpace G]
-    [Fintype n] [DecidableEq n] {T : G → Matrix n n (PadicAlgCl p)} (hT : Continuous T)
-    (δ : ℕ → G) {y : PadicAlgCl p} {A : Matrix n n (PadicAlgCl p)}
-    (hTδ : ∀ i : ℕ, T (δ i) = y ^ i • A) (hy : ∀ j ∈ Set.Icc 1 (4 * card n + 2), ‖y ^ j - 1‖ = 1) :
-    ∀ᶠ φ : G in nhds (δ (rootAvoidingIndex A.charpoly y)),
-      1 ≤ ‖(T φ).charpoly.eval 1‖ := by
-  exact eventually_one_le_norm_charpoly_eval_one hT δ hTδ
-    (fun j hj ↦ hy j (by grind [charpoly_natDegree_eq_dim]))
+/-- If `ρ γ = y • 1` and `ψ γ = 1`, an exponent at most the dimension gives a translate
+whose neighbourhood has twisted characteristic polynomials with norm at least one at `1`. -/
+lemma exists_eventually_one_le_norm_charpoly_eval_one_of_scalar
+    {G n : Type*} [Group G] [TopologicalSpace G] [Fintype n] [DecidableEq n]
+    {ρ : G →* GL n (PadicAlgCl p)} (hρ : Continuous ρ)
+    {ψ : G →* PadicAlgCl p} (hψ : Continuous ψ) (g γ : G) (N : ℕ) {y : PadicAlgCl p}
+    (hγ : (ρ γ).val = y • 1) (hψγ : ψ γ = 1)
+    (hy : ∀ j ∈ Set.Icc 1 (card n), ‖(y ^ N) ^ j - 1‖ = 1) :
+    let T (φ : G) : Matrix n n (PadicAlgCl p) := ψ φ • (ρ φ).val
+    ∃ i ≤ card n, ∀ᶠ φ in nhds ((γ ^ i) ^ N * g), 1 ≤ ‖(T φ).charpoly.eval 1‖ := by
+  intro T
+  have hT : Continuous T := hψ.smul (Units.continuous_val.comp hρ)
+  have h_scale (k : ℕ) : T ((γ ^ k) ^ N * g) = (y ^ N) ^ k • T g := by
+    simp [T, hψγ, hγ, _root_.smul_pow, smul_comm (ψ g), pow_right_comm y]
+  have h_pow : ∀ j ∈ Set.Icc 1 (T g).charpoly.natDegree, ‖(y ^ N) ^ j - 1‖ = 1 := by
+    simpa only [charpoly_natDegree_eq_dim] using hy
+  obtain ⟨i, hi, h_roots⟩ :=
+    exists_pow_mul_root_distance_ge_one (charpoly_monic (T g)).ne_zero h_pow
+  refine ⟨i, by simpa only [charpoly_natDegree_eq_dim] using hi, ?_⟩
+  exact eventually_one_le_norm_charpoly_eval_one_of_root_distances hT (h_scale i) h_roots
 
-/-- Let M be an n × n matrix over ℚ̄_p and u a number of norm one. Call two numbers congruent if
-their difference has norm less than one, that is, lies in the maximal ideal. If the i-th
-coefficients of H and of char M are congruent, then so are those of u^n·H(u⁻¹X) and char (uM). -/
+/-- If `‖u‖ = 1`, the norm of coefficient `i` of `u^n H(u⁻¹ X) - charpoly (u • M)`
+is less than one whenever `‖(M.charpoly - H).coeff i‖ < 1`. Here `n` is the matrix dimension. -/
 lemma norm_coeff_comp_sub_charpoly_smul_lt_one {n : Type*} [Fintype n] [DecidableEq n]
     {M : Matrix n n (PadicAlgCl p)} {H : (PadicAlgCl p)[X]} {u : PadicAlgCl p} (hu : ‖u‖ = 1)
     {i : ℕ} (h_lt : ‖(M.charpoly - H).coeff i‖ < 1) :

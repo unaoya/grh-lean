@@ -32,8 +32,9 @@ variable {P : Parameters} (D : Data P)
 /-- Integrality at every place implies integrality at `ι`. -/
 lemma integralRamified_subset_integralRamifiedAt (ι : PrimePadicIso) :
     letI := ι.place
-    D.integralRamified ⊆ (D.IntegralSourceForm.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers) : Set D.RamifiedSourceForm) :=
-  fun _ hφ ↦ hφ ι
+    D.integralRamified ⊆ (D.IntegralSourceForm.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers) : Set D.RamifiedSourceForm) := by
+  rw [integralRamified, Set.ofPred_forall]
+  exact Set.iInter_subset _ ι
 
 end New.Data
 

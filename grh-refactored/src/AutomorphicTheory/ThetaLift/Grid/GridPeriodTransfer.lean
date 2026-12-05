@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.ModulusNormPowers
-public import New.LowerBound.GridPaths.Paths
+public import AutomorphicTheory.ThetaLift.Grid.Paths
 
 /-!
 # Composition of period transfers on a grid
@@ -15,7 +15,7 @@ of roots of unity.
 Source: undetermined.
 -/
 
-open Finset New
+open Finset
 
 @[expose] public section
 

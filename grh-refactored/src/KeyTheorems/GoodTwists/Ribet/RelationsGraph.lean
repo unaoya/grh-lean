@@ -134,6 +134,36 @@ lemma ribetCocycles.graphSubrepresentation_spec [Finite X] [IsNoetherianRing O] 
     exact Subtype.ext (Prod.ext h_fst (by simpa [N, graphMap, L, C] using h_snd))
   · exact ⟨(.single g 1, v), by simp [N, graphMap]⟩
 
+/-- For some depth `e`, two elements with equal matrices modulo `a ^ e` have equal cocycle
+values. At the Artin–Rees depth, the matrix component determines the value in the graph. -/
+lemma ribetCocycles.exists_forall_apply_eq_of_reduction_eq [Finite X] [IsNoetherianRing O]
+    {a : O} {c : G → d → QuotSpan a} (hc : c ∈ ribetCocycles u ρ a) :
+    ∃ e : ℕ, ∀ ⦃g g' : G⦄,
+      (fun x ↦ (u x g').map (span {a ^ e}).mkQ) =
+      (fun x ↦ (u x g).map (span {a ^ e}).mkQ) → c g' = c g := by
+  obtain ⟨k, hk⟩ := exists_graphStabilizationIndex u a
+  obtain ⟨h_inj, h_graph⟩ := graphSubrepresentation_spec u ρ hc hk
+  refine ⟨k + 1, fun g g' h_red ↦ ?_⟩
+  have h_diff :
+      (fun x i j ↦ u x g' i j - u x g i j) ∈
+        Set.range (Pi.map fun _ : X ↦ Pi.map fun _ : σ ↦ Pi.map fun _ : σ ↦
+          (a ^ (k + 1) * ·)) := by
+    simp only [Set.range_piMap, Set.mem_pi, Set.mem_univ, true_implies]
+    intro x i j
+    obtain ⟨v, hv⟩ := mk_span_eq_iff_dvd_sub.1 (congrFun₃ h_red x i j)
+    exact ⟨v, hv.symm⟩
+  obtain ⟨v, hv⟩ := h_diff
+  let V : X → Matrix σ σ O := fun x ↦ Matrix.of (v x)
+  have h_coord :
+      (fun x ↦ u x g' - 1) + a ^ (k + 1) • 0 = (fun x ↦ u x g - 1) + a ^ (k + 1) • V := by
+    ext x i j
+    have h_entry : a ^ (k + 1) * V x i j = u x g' i j - u x g i j := congrFun₃ hv x i j
+    simp only [Pi.add_apply, Pi.smul_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
+      smul_eq_mul, Pi.zero_apply, Matrix.zero_apply, mul_zero, add_zero, h_entry]
+    abel
+  exact congrArg (Prod.snd ∘ Subtype.val)
+    (h_inj (a₁ := ⟨_, h_graph g' 0⟩) (a₂ := ⟨_, h_graph g V⟩) h_coord)
+
 end Cocycles
 
 end GoodTwists.Selmer

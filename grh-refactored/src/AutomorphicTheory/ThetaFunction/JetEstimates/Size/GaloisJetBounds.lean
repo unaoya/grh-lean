@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.ThetaFunction.GaloisConjugation
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumCombinations
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace CyclotomicTower.Parameters
 end CyclotomicTower.Parameters

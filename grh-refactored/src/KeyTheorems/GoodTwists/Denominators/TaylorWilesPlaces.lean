@@ -18,7 +18,7 @@ Source: new. Choice of a triangle of places and of factors of Hecke polynomials 
 shown for this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -30,8 +30,8 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units
 
-/-- For a power strictly between zero and `p - 1`, the cyclotomic power-difference ideal
-contains one when the field lies in a cyclotomic field of conductor prime to `p`. -/
+/-- The ideal of `a`-th power differences of the cyclotomic character contains `1` if
+`0 < a < p - 1` and `E` lies in a cyclotomic field of conductor prime to `p`. -/
 lemma one_mem_cyclotomicPowerDifferenceIdeal {E : Type} [Field E] [EmbeddedNumberField E]
     {p N : ℕ} [ThePrime p] [NeZero N]
     (h_cyclotomic : ∀ x : E, algebraMap E Ω x ∈ cycloField N)
@@ -58,8 +58,8 @@ lemma one_mem_cyclotomicPowerDifferenceIdeal {E : Type} [Field E] [EmbeddedNumbe
   have h_ne : (b : ZMod p) ^ a ≠ 1 := pow_ne_one_of_lt_orderOf ha_pos.ne' (by rwa [h_order])
   simpa [hσb, sub_eq_zero] using h_ne
 
-/-- If a cyclotomic character value is `q` and `q ^ a - 1` divides `N`, then the ideal
-for the `a`-th power contains the `p`-part of `N`. -/
+/-- If a cyclotomic character value is `q` and `q ^ a - 1` divides `N`, then
+`p ^ padicValNat p N` belongs to the ideal of `a`-th power differences. -/
 lemma pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal {E : Type} [Field E] [EmbeddedNumberField E]
     {p : ℕ} [ThePrime p] (g : Gal(Ω/E)) {q a N : ℕ} (hq : 0 < q) (hN : 0 < N)
     (h_cyc : (cyclotomicChar Ω p g).val = q) (h_dvd : q ^ a - 1 ∣ N) :
@@ -79,14 +79,14 @@ lemma pow_padicValNat_mem_cyclotomicPowerDifferenceIdeal {E : Type} [Field E] [E
 noncomputable def cyclotomicLossExponent (p threshold groupOrder : ℕ) : ℕ :=
   if p ≤ threshold then padicValNat p groupOrder else 0
 
-/-- The loss is at most the valuation of the group order, and vanishes above the threshold. -/
+/-- The loss is at most `padicValNat p groupOrder`. It is `0` when `threshold < p`. -/
 lemma cyclotomicLossExponent_spec (p threshold groupOrder : ℕ) :
     cyclotomicLossExponent p threshold groupOrder ≤ padicValNat p groupOrder ∧
       (p ≤ threshold ∨ cyclotomicLossExponent p threshold groupOrder = 0) := by
   by_cases h : p ≤ threshold <;> simp [cyclotomicLossExponent, h]
 
-/-- A supplied generator satisfies the cyclotomic divisibility if the stipulated power lies in
-the power-difference ideal. -/
+/-- For a generator `γ` of the cyclotomic image, the difference `χ(γ)^a - 1` divides
+`p ^ loss` when `p ^ loss` lies in the ideal of `a`-th power differences. -/
 lemma cyclotomicChar_generator_pow_sub_one_dvd {E : Type} [Field E] [EmbeddedNumberField E]
     {p : ℕ} [ThePrime p] {γ : Gal(Ω/E)} (hγ : (cyclotomicChar Ω p).IsGeneratorModKer γ)
     {a loss : ℕ} (h_mem : (p : ℤ_[p]) ^ loss ∈
@@ -144,8 +144,9 @@ lemma auxTwist_eq_one_of_mem_inertiaAbove {E : Type} [Field E] [CMType E] [Embed
       exact h_notMem (by rwa [star_star])
   exact h_anti.eq_one_of_mem_inertiaAbove γ ⟨v, h_off, h_inertia⟩
 
-/-- Let `ψ` be a character from the norm-one torus with auxiliary modulus, and let `B` be base data base Hecke eigenspaces have normalised Galois representations with integral
-characteristic polynomials. Let inertia act on `R` by a scalar of large order. For every `ν`
+/-- Let `ψ` be a character from the norm-one torus with auxiliary modulus. Suppose the Hecke
+eigenspaces of `B` have normalised Galois representations with integral characteristic
+polynomials, and inertia acts on `R` by a scalar of large order. For every `ν`
 and `g` there is `δ` with trivial cyclotomic character such that, along the filter `mostFrobeniiAt`
 at `δ ^ p ^ ν * g`, a place `y.place` with Frobenius `y.frob` satisfies: (a) the place avoids
 `S` and is off the base level; (b) if the system `x` is a weak lift and its polynomial
@@ -199,14 +200,11 @@ lemma exists_eventually_hasRootChain_mostFrobeniiAt {E : Type}
     cyclotomicChar_eq_one_of_mem_inertiaAbove ⟨v, hv_off, h_inertia⟩
   -- Multiplying by a suitable power of `γ` moves the eigenvalues of the twist `T` away from `1`.
   let T (φ : Gal(Ω/E)) : Matrix r r (PadicAlgCl p) := ψ φ • (R φ).val
-  have hT_cont : Continuous T :=
-    h_anti.isLocallyConstant.continuous.smul (continuous_val.comp hR)
-  have hT_scale (i : ℕ) : T ((γ ^ i) ^ p ^ ν * g) = (y ^ p ^ ν) ^ i • T g := by
-    simp [T, h_twist, hγy, _root_.smul_pow, smul_comm (ψ g), pow_right_comm y]
-  let i := rootAvoidingIndex (T g).charpoly (y ^ p ^ ν)
-  have hi : ∀ᶠ φ : Gal(Ω/E) in nhds ((γ ^ i) ^ p ^ ν * g),
-      1 ≤ ‖(T φ).charpoly.eval 1‖ :=
-    eventually_rootAvoidingIndex_spec hT_cont _ hT_scale (hy ν)
+  have h_norm (j : ℕ) (hj : j ∈ Set.Icc 1 (card r)) : ‖(y ^ p ^ ν) ^ j - 1‖ = 1 :=
+    hy ν j ⟨hj.1, hj.2.trans (by omega)⟩
+  obtain ⟨i, -, hi⟩ :=
+    exists_eventually_one_le_norm_charpoly_eval_one_of_scalar hR h_anti.isLocallyConstant.continuous
+      g γ (p ^ ν) hγy h_twist h_norm
   let F : Filter (FrobeniusDatum E) := mostFrobeniiAt E ((γ ^ i) ^ p ^ ν * g)
   have hF : F ≤ mostFrobenii E := inf_le_left
   have h_good : ∀ᶠ z : FrobeniusDatum E in F, z.place ∉ S :=
@@ -228,8 +226,9 @@ satisfies `u ^ a - 1 ∣ p ^ h` for `0 < a < O.rankDiff`. Under the conductor an
 conditions, for each `ν > 0` there are places of norm `1` modulo `p ^ ν` forming an
 `IsPrimeTriangle` for `g₁⁻¹`, with separation exponent `halfGap * h` and total loss
 `halfGap ^ 22 * h`. They avoid `S` and the base level. At each of these places, all weak
-lifts congruent to `x₀` have the indicated chain of roots after normalisation, and their
-remaining factors divide a common integral polynomial with value `1` at `1`. -/
+lifts congruent to `x₀` have the normalised factor `∏ i < O.rankDiff, (X - q ^ i)`, where `q`
+is the residue field size. Their remaining factors divide a common integral polynomial `e j`
+with `(e j).eval 1 = 1`. -/
 lemma exists_taylorWilesPlaces_hasRootChain {E : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
     [WeilData E] {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
@@ -315,9 +314,10 @@ lemma exists_taylorWilesPlaces_hasRootChain {E : Type} [Field E] [CMType E] [CMF
     exact h_congr _ k
   choose e h_string he using h_shape
   have : Fintype Near := Fintype.ofFinite Near
-  refine ⟨Q, h_triangle, h_good, h_offLevel, fun j ↦ ∏ x : Near, e j x,
-    by simp [eval_prod, he], fun j x h_congr h_weak ↦ ?_⟩
-  obtain ⟨S, hS, h_dvd⟩ := h_string j ⟨x, h_congr, h_weak⟩
-  exact ⟨S, hS, h_dvd.trans (Polynomial.map_dvd _ (Finset.dvd_prod_of_mem _ (Finset.mem_univ _)))⟩
+  have h_prod (j : J) : (∏ x : Near, e j x).eval 1 = 1 ∧
+      ∀ x : Near, HasShape x.val (Q.frobData j) (∏ z : Near, e j z) :=
+    hasRootChain_map_prod (algebraMap EllAdicIntegers ℂ) (he j) (h_string j)
+  exact ⟨Q, h_triangle, h_good, h_offLevel, fun j ↦ ∏ x : Near, e j x,
+    fun j ↦ (h_prod j).1, fun j x h_congr h_weak ↦ (h_prod j).2 ⟨x, h_congr, h_weak⟩⟩
 
 end GoodTwists.Selmer

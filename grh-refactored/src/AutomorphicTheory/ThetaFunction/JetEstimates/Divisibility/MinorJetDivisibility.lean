@@ -1,6 +1,5 @@
 module
 
-public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 public import Representations.SchurModule.YoungDiagram.General.ProductsOfMinors
 public import Foundations.LinearAlgebra.NumberTheory.General.FactorialValuation
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.NullFrames
@@ -60,7 +59,7 @@ special values of real analytic Eisenstein series, 1988; Bannai–Kobayashi–Ya
 convergence of the p-adic sigma function, 2017.
 -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

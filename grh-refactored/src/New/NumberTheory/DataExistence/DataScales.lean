@@ -152,19 +152,18 @@ lemma pow_mul_exp_le_exp_pow_six {n : ℕ} {W : ℝ} (hW : 1 ≤ W) (hn : n + 1 
     _ = exp ((n + 1) * W) := by rw [← exp_nat_mul, ← exp_add, add_one_mul]
     _ ≤ exp (W ^ 6) := by grw [hn, ← sq, pow_le_pow_right₀ hW (by norm_num : 2 ≤ 6)]
 
-/-- The scale `b`, the least multiple of `q x₁` above `exp (W ^ 6)`, where `x₁ = ⌊exp W⌋` and
+/-- The scale `b`, the least multiple of `q x₁` above `exp (W ^ 6)`, where `0 < x₁ ≤ exp W` and
 `q ≤ W ^ n`: `log b` lies in `[W ^ 6, W ^ 6 + 1]`, and `log log b` in `[6 log W, 6 log W + 1]`. -/
-lemma firstMultiple_log_log_bounds {q n : ℕ} {W : ℝ} (hq : 0 < q) (hW : 1 ≤ W)
-    (hn : n + 1 ≤ W) (hq_le : q ≤ W ^ n) :
-    let b := firstMultipleAboveExp (q * ⌊exp W⌋₊) (W ^ 6)
-    IsLeast {b : ℕ | q * ⌊exp W⌋₊ ∣ b ∧ exp (W ^ 6) < b} b ∧
+lemma firstMultiple_log_log_bounds {q n x₁ : ℕ} {W : ℝ} (hq : 0 < q) (hW : 1 ≤ W)
+    (hn : n + 1 ≤ W) (hq_le : q ≤ W ^ n) (hx₁ : 0 < x₁) (hx₁_le : (x₁ : ℝ) ≤ exp W) :
+    let b := firstMultipleAboveExp (q * x₁) (W ^ 6)
+    IsLeast {b : ℕ | q * x₁ ∣ b ∧ exp (W ^ 6) < b} b ∧
       log b ∈ Set.Icc (W ^ 6) (W ^ 6 + 1) ∧
       log (log b) ∈ Set.Icc (6 * log W) (6 * log W + 1) := by
   have hW_pow : 1 ≤ W ^ 6 := one_le_pow₀ hW
-  have h_step_le : (q * ⌊exp W⌋₊ : ℕ) ≤ exp (W ^ 6) := by
-    grw [← pow_mul_exp_le_exp_pow_six hW hn, Nat.cast_mul, hq_le, Nat.floor_le (exp_pos W).le]
-  obtain ⟨hb, h_lower, h_upper⟩ := firstMultipleAboveExp_spec
-    (mul_pos hq (Nat.floor_pos.2 (one_le_exp (by linarith)))) h_step_le
+  have h_step_le : (q * x₁ : ℕ) ≤ exp (W ^ 6) := by
+    grw [← pow_mul_exp_le_exp_pow_six hW hn, Nat.cast_mul, hq_le, hx₁_le]
+  obtain ⟨hb, h_lower, h_upper⟩ := firstMultipleAboveExp_spec (mul_pos hq hx₁) h_step_le
   have h_log_pow : log (W ^ 6) = 6 * log W := by simp
   refine ⟨hb, ⟨h_lower, h_upper⟩, h_log_pow.ge.trans (log_le_log (by linarith) h_lower), ?_⟩
   rw [← h_log_pow, log_le_iff_le_exp (by linarith), exp_add, exp_log (by linarith)]

@@ -2,10 +2,11 @@ module
 
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.ResolutionForms
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PartnerWeightSums
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicFactorials
 
 /-! # Valuation bounds at split, inert and ramified primes from the frame and degrees -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

@@ -17,7 +17,7 @@ edges. Its values are bounded sums of roots of unity.
 Source: known.
 -/
 
-open Fintype Finset Function Matrix MatrixAlgebra New.Data
+open Fintype Finset Function Matrix MatrixAlgebra
 
 @[expose] public section
 
@@ -125,6 +125,134 @@ def gridLevelAndDiagonalGroup (m : ℕ)
     g ∈ gridLevelAndDiagonalGroup m level diagonal ↔
       (∀ z : Bool, g (z, 0, m) ∈ level z) ∧
         ∀ a : ℕ, g (true, a, a) = diagonal a (g (false, a, a)) := Iff.rfl
+
+/-- Cosets at the nodes of the two first columns, excluding their top nodes. -/
+abbrev FirstPathLevelCosets (m : ℕ)
+    (level : ∀ z : Bool, ∀ i : ℕ, Subgroup (GL (ι (z, 0, i)) R)) :=
+  ∀ p : Bool × Fin m, GL (ι (p.1, 0, p.2)) R ⧸ level p.1 p.2
+
+namespace FirstPathLevelCosets
+
+variable {m : ℕ} {level : ∀ z : Bool, ∀ i : ℕ, Subgroup (GL (ι (z, 0, i)) R)}
+
+/-- Representatives of the cosets, extended by the identity at the other nodes. -/
+noncomputable def out (x : FirstPathLevelCosets m level) : GridNodeFamily R ι
+  | (z, 0, i) => if h : i < m then (x (z, ⟨i, h⟩)).out else 1
+  | _ => 1
+
+/-- Choose representatives, coupling the two nodes at the base by `diagonal`. -/
+noncomputable def family (diagonal : GL (ι (false, 0, 0)) R →* GL (ι (true, 0, 0)) R)
+    (x : FirstPathLevelCosets m level) : GridNodeFamily R ι :=
+  Function.update x.out (true, 0, 0) (diagonal (x.out (false, 0, 0)))
+
+end FirstPathLevelCosets
+
+/-- The first path datum is the weighted sum of translates of the point datum over the
+first-path level cosets. The weighting uses the determinant characters of the edges. -/
+noncomputable def firstPathDatum (m : ℕ)
+    (level : ∀ z : Bool, ∀ i : ℕ, Subgroup (GL (ι (z, 0, i)) R))
+    [∀ p : Bool × Fin m, Fintype (GL (ι (p.1, 0, p.2)) R ⧸ level p.1 p.2)]
+    (diagonal : GL (ι (false, 0, 0)) R →* GL (ι (true, 0, 0)) R)
+    (χ : GridNode × GridNode → MulChar R ℂ) (pointDatum : GridEdgeTuple R ι → ℂ)
+    (S : GridEdgeTuple R ι) : ℂ :=
+  ∑ x : FirstPathLevelCosets m level,
+    gridEdgeCharProd χ (x.family diagonal) (TwoGridPath.first m).edges *
+      pointDatum (gridTupleAction (x.family diagonal) S)
+
+/-- The weighted sum of first-path translates is fixed by a compatible family of matrices when
+changing a coset representative by a node level element fixes the weighted point datum. -/
+lemma firstPathDatum_gridTupleAction (m : ℕ)
+    (level : ∀ z : Bool, ∀ i : ℕ, Subgroup (GL (ι (z, 0, i)) R))
+    [∀ p : Bool × Fin m, Fintype (GL (ι (p.1, 0, p.2)) R ⧸ level p.1 p.2)]
+    (diagonal : GL (ι (false, 0, 0)) R →* GL (ι (true, 0, 0)) R)
+    (χ : GridNode × GridNode → MulChar R ℂ) (pointDatum : GridEdgeTuple R ι → ℂ)
+    (h_trivial : level false 0 = ⊥)
+    (h_fixed : ∀ k : GridNodeFamily R ι, (∀ z : Bool, ∀ i ≤ m, k (z, 0, i) ∈ level z i) →
+      ∀ S, gridEdgeCharProd χ k (TwoGridPath.first m).edges * pointDatum (gridTupleAction k S) = pointDatum S)
+    (g : GridNodeFamily R ι) (hg_end : ∀ z : Bool, g (z, 0, m) ∈ level z m)
+    (hg_diagonal : g (true, 0, 0) = diagonal (g (false, 0, 0))) (S : GridEdgeTuple R ι) :
+    gridEdgeCharProd χ g (TwoGridPath.first m).edges *
+      firstPathDatum m level diagonal χ pointDatum (gridTupleAction g S) =
+      firstPathDatum m level diagonal χ pointDatum S := by
+  let σ : Equiv.Perm (FirstPathLevelCosets m level) :=
+    Equiv.piCongrRight fun p ↦ MulAction.toPerm (g (p.1, 0, p.2))
+  rw [firstPathDatum, firstPathDatum, mul_sum,
+    ← Equiv.sum_comp σ fun y ↦ _ * pointDatum (gridTupleAction (y.family diagonal) S)]
+  refine sum_congr rfl fun x _ ↦ ?_
+  have h_coset (z : Bool) (i : ℕ) (hi : i ≤ m) :
+      ((σ x).out (z, 0, i))⁻¹ * (g (z, 0, i) * x.out (z, 0, i)) ∈ level z i := by
+    obtain rfl | hi := hi.eq_or_lt
+    · simp [FirstPathLevelCosets.out, hg_end]
+    · simp [FirstPathLevelCosets.out, ← QuotientGroup.eq, σ, ← MulAction.Quotient.mk_smul_out, hi]
+  have h_zero : ((σ x).out (false, 0, 0))⁻¹ * (g (false, 0, 0) * x.out (false, 0, 0)) = 1 := by
+    have hz := h_coset false 0 m.zero_le
+    rw [h_trivial] at hz
+    exact Subgroup.mem_bot.1 hz
+  let k := ((σ x).family diagonal)⁻¹ * (g * x.family diagonal)
+  have h_level (z : Bool) (i : ℕ) (hi : i ≤ m) : k (z, 0, i) ∈ level z i := by
+    by_cases h_corner : ((z, 0, i) : GridNode) = (true, 0, 0)
+    · cases h_corner
+      simp [k, FirstPathLevelCosets.family, hg_diagonal, ← map_inv, ← map_mul, h_zero]
+    · simp [k, FirstPathLevelCosets.family, h_coset z i hi, h_corner]
+  rw [← h_fixed k h_level (gridTupleAction ((σ x).family diagonal) S)]
+  simp only [k, ← mul_assoc, ← gridEdgeCharProd_mul, ← gridTupleAction_mul, mul_inv_cancel, one_mul]
+
+/-- If the period transforms by the edge characters under the coset representatives, the weighted
+coset sum multiplies its pairing with the first-path point datum by the number of cosets. -/
+lemma sum_firstPathDatum_mul [Fintype R] (m : ℕ)
+    (level : ∀ z : Bool, ∀ i : ℕ, Subgroup (GL (ι (z, 0, i)) R))
+    [∀ p : Bool × Fin m, Fintype (GL (ι (p.1, 0, p.2)) R ⧸ level p.1 p.2)]
+    (diagonal : GL (ι (false, 0, 0)) R →* GL (ι (true, 0, 0)) R)
+    (χ : GridNode × GridNode → MulChar R ℂ) (pointDatum period : GridEdgeTuple R ι → ℂ)
+    (h_period : ∀ x : FirstPathLevelCosets m level, ∀ S,
+      period (gridTupleAction (x.family diagonal) S) =
+        gridEdgeCharProd χ (x.family diagonal) (TwoGridPath.first m).edges * period S) :
+    ∑ S ∈ gridTuplesOn R ι (TwoGridPath.first m).edges,
+        firstPathDatum m level diagonal χ pointDatum S * period S =
+      (Fintype.card (FirstPathLevelCosets m level) : ℂ) *
+        ∑ S ∈ gridTuplesOn R ι (TwoGridPath.first m).edges, pointDatum S * period S := by
+  have h_translate (x : FirstPathLevelCosets m level) :
+      ∑ S ∈ gridTuplesOn R ι (TwoGridPath.first m).edges,
+          gridEdgeCharProd χ (x.family diagonal) (TwoGridPath.first m).edges *
+            pointDatum (gridTupleAction (x.family diagonal) S) * period S =
+        ∑ S ∈ gridTuplesOn R ι (TwoGridPath.first m).edges, pointDatum S * period S := by
+    rw [← sum_gridTuplesOn_gridTupleAction (x.family diagonal) fun S ↦ pointDatum S * period S]
+    refine sum_congr rfl fun S _ ↦ ?_
+    rw [h_period]
+    exact (mul_assoc _ _ _).trans (mul_left_comm _ _ _)
+  simp only [firstPathDatum, sum_mul]
+  rw [sum_comm, sum_eq_card_nsmul fun x _ ↦ h_translate x, card_univ, nsmul_eq_mul]
+
+/-- A family of cosets on the two initial columns, excluding their top nodes, is bounded by
+the product of the local matrix counts, and hence by `N ^ (2 * m)` for a common bound `N`. -/
+lemma card_firstPathLevelCosets_le [Fintype R] {m N : ℕ}
+    (H : ∀ p : Bool × Fin m, Subgroup (GL (ι (p.1, 0, p.2)) R))
+    [∀ p, Fintype (GL (ι (p.1, 0, p.2)) R ⧸ H p)]
+    (h_bound : ∀ p : Bool × Fin m,
+      Fintype.card (Matrix (ι (p.1, 0, p.2)) (ι (p.1, 0, p.2)) R) ≤ N) :
+    Fintype.card (∀ p : Bool × Fin m, GL (ι (p.1, 0, p.2)) R ⧸ H p) ≤ N ^ (2 * m) := by
+  classical
+  rw [Fintype.card_pi]
+  refine (prod_le_pow_card univ _ N fun p _ ↦ ?_).trans_eq (by simp)
+  calc
+    _ ≤ Fintype.card (GL (ι (p.1, 0, p.2)) R) :=
+      Fintype.card_le_of_surjective _ QuotientGroup.mk_surjective
+    _ ≤ Fintype.card (Matrix (ι (p.1, 0, p.2)) (ι (p.1, 0, p.2)) R) :=
+      Fintype.card_le_of_injective _ Units.val_injective
+    _ ≤ N := h_bound p
+
+/-- The number of coset families on the first path is the product of the node level indices. -/
+lemma card_firstPathLevelCosets_eq {m : ℕ}
+    (level : ∀ z : Bool, ∀ i : ℕ, Subgroup (GL (ι (z, 0, i)) R))
+    [∀ p : Bool × Fin m, Fintype (GL (ι (p.1, 0, p.2)) R ⧸ level p.1 p.2)] :
+    Fintype.card (∀ p : Bool × Fin m, GL (ι (p.1, 0, p.2)) R ⧸ level p.1 p.2) =
+      ∏ i ∈ range m, (level false i).index * (level true i).index := by
+  have h_index (p : Bool × Fin m) :
+      Fintype.card (GL (ι (p.1, 0, p.2)) R ⧸ level p.1 p.2) = (level p.1 p.2).index := by
+    rw [Subgroup.index_eq_card, Nat.card_eq_fintype_card]
+  have h_index_at (z : Bool) (i : Fin m) := h_index (z, i)
+  rw [Fintype.card_pi, Fintype.prod_prod_type, Fintype.prod_bool, mul_comm]
+  simp only [h_index_at, prod_range, prod_mul_distrib]
 
 /-- A vertical edge raises the first coordinate in the upper grid or keeps it fixed in the lower grid. -/
 abbrev IsGridVerticalEdge (p q : GridNode) : Prop := p.1 ↔ p.2.1 ≠ q.2.1

@@ -70,6 +70,16 @@ abbrev weightedChainSum {X : Type*} (Ψ : X →₀ ℂ) (Φ : X → ∀ i : ℕ,
     AlgForm (n 0) κ (e 0) →ₗ[ℂ] AlgForm (n j) κ (e j) :=
   Ψ.sum fun x c ↦ c • chain k (Φ x) j
 
+/-- The weighted chain restricted to a source subspace and followed by the linear restriction of
+the final forms. The name `New.Data.restrictedChain` denoted this map for the translates of the
+vacuum and the restriction from the final column space to the final row space. -/
+def restrictWeightedChainSum {X : Type*} {r : Type} [Fintype r] [DecidableEq r]
+    {κ' : NumberField.InfinitePlace E → ℕ → ℕ} {e' : NumberField.InfinitePlace E → ℤ}
+    (Ψ : X →₀ ℂ) (Φ : X → ∀ j : ℕ, S j) (m : ℕ)
+    (A : Submodule ℂ (AlgForm (n 0) κ (e 0)))
+    (res : AlgForm (n m) κ (e m) →ₗ[ℂ] AlgForm r κ' e') : A →ₗ[ℂ] AlgForm r κ' e' :=
+  res ∘ₗ weightedChainSum k Ψ Φ m ∘ₗ A.subtype
+
 open MatrixAlgebra.TensorChain in
 /-- Simultaneously moving the input by `a 0` and factor `i` by `ω(a i, a (i + 1))`
 moves the output of the chain by `a m`.
@@ -160,12 +170,33 @@ def doubleLiftChain (Φ : (j : ℕ) → S (2 * j) ⊗[ℂ] S (2 * j + 1)) :
     ∀ p : ℕ, AlgForm (n (2 * 0)) κ (e (2 * 0)) →ₗ[ℂ] AlgForm (n (2 * p)) κ (e (2 * p)) :=
   compUpTo fun i ↦ liftInPairs (fun j ↦ (k j).lift) i (Φ i)
 
+/-- The chain of paired lifts applied to an input form, as a linear map in the tensor of data. -/
+abbrev pairedTensorLift (m : ℕ) (φ : AlgForm (n 0) κ (e 0)) :
+    TensorChain (fun i ↦ S (2 * i) ⊗[ℂ] S (2 * i + 1)) m →ₗ[ℂ]
+      AlgForm (n (2 * m)) κ (e (2 * m)) :=
+  TensorChain.lift (TensorChain.liftInPairs fun j ↦ (k j).lift) φ m
+
+/-- Lifting a weighted sum of tensors grouped in pairs gives the corresponding weighted sum of
+the chains of single lifts. -/
+lemma pairedTensorLift_sum_pure {X : Type*} (m : ℕ) (φ : AlgForm (n 0) κ (e 0))
+    (Ψ : X →₀ ℂ) (Φ : X → ∀ j, S j) :
+    pairedTensorLift k m φ (Ψ.sum fun x c ↦ c •
+      TensorChain.pure (fun i ↦ Φ x (2 * i) ⊗ₜ Φ x (2 * i + 1)) m) =
+    weightedChainSum k Ψ Φ (2 * m) φ := by
+  simp [pairedTensorLift, chain, Finsupp.sum, compUpTo_liftInPairs_tmul]
+
 /-- For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space
 S_{2i} ⊗ S_{2i+1}. -/
 def twoKernelAction (a : ∀ j : ℕ, Gf E (n j)) (i : ℕ) :
     S (2 * i) ⊗[ℂ] S (2 * i + 1) →ₗ[ℂ] S (2 * i) ⊗[ℂ] S (2 * i + 1) :=
   map ((k (2 * i)).ω (a (2 * i), a (2 * i + 1)))
     ((k (2 * i + 1)).ω (a (2 * i + 1), a (2 * i + 1 + 1)))
+
+/-- The levels of a chain fix the tensor of paired data when the terminal component is trivial. -/
+def IsPairedTensorInvariant (m : ℕ)
+    (t : TensorChain (fun i ↦ S (2 * i) ⊗[ℂ] S (2 * i + 1)) m) : Prop :=
+  ∀ b : ∀ j : ℕ, K j, b (2 * m) = 1 →
+    TensorChain.map (twoKernelAction k fun j ↦ b j) m t = t
 
 /-- Fix `φ` and `g`. The value at `g` of the chain applied to `φ` is a linear function
 `β : TensorChain S j →ₗ[ℂ] (WeylIndex (n j) κ → ℂ)` of the pure tensor `Φ (j - 1) ⊗ ⋯ ⊗ Φ 0` of the
@@ -195,10 +226,9 @@ omit [∀ j, IsLevel (K j)] in
 single factors if every paired kernel action with trivial terminal component fixes the sum. -/
 theorem IsJointlyInvariant.of_pairedTensor_sum_fixed {X : Type*}
     (m : ℕ) (Ψ : X →₀ ℂ) (Φ : X → ∀ j : ℕ, S j)
-    (h_fix : ∀ b : ∀ j : ℕ, K j, b (2 * m) = 1 →
-      let t := Ψ.sum fun x c ↦ c • TensorChain.pure
-        (fun i ↦ Φ x (2 * i) ⊗ₜ Φ x (2 * i + 1)) m
-      TensorChain.map (twoKernelAction k fun j ↦ b j) m t = t) :
+    (h_fix : IsPairedTensorInvariant k m
+      (Ψ.sum fun x c ↦ c • TensorChain.pure
+        (fun i ↦ Φ x (2 * i) ⊗ₜ Φ x (2 * i + 1)) m)) :
     IsJointlyInvariant k (2 * m) Ψ.support (fun x ↦ Ψ x • LinearMap.id) Φ := by
   let regroup : TensorChain (fun i ↦ S (2 * i) ⊗[ℂ] S (2 * i + 1)) m →ₗ[ℂ]
       TensorChain S (2 * m) :=

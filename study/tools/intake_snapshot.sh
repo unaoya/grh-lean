@@ -23,7 +23,8 @@ TAG="$1"; BUILD=0; [ "$2" = "--build" ] && BUILD=1
 [ -n "$TAG" ] || { echo "使い方：sh study/tools/intake_snapshot.sh <印> [--build]"; exit 2; }
 T=study/tools
 # mainproof.tex は、2026-12-02 で更新を止めた（古い版）。名前と場所の付け替えも、もうしない
-DOCS="study/notes/endgame-grh.tex study/notes/mainInequality.tex"
+# 文書の一部だけを対象にする時は、環境変数 INTAKE_DOCS で渡す（ほかの作業が編集している文書を外す、など）
+DOCS="${INTAKE_DOCS:-study/notes/endgame-grh.tex study/notes/mainInequality.tex}"
 EDDOCS="grh-refactored/README.md grh-refactored/GUIDE.md grh-refactored/INDEX.md grh-refactored/CONTENTS.md"
 URL=https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/
 say() { echo; echo "== $*"; }

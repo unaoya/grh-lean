@@ -57,7 +57,7 @@ lemma shiftedWeight_mem_Icc {i : ℕ} (hi : i ≤ 4 * D.m) (σ : D.Φ) :
     (D.shiftedWeight i σ : ℝ) ∈ Icc (D.weight σ : ℝ) (D.weight σ + D.x ^ 42) := by
   have h_gap : ((4 * D.m + 1) * D.halfGap : ℝ) ≤ D.x ^ 42 := D.le_of_hasLogBound
   have hi_real : (i : ℝ) ≤ 4 * D.m := mod_cast hi
-  rw [shiftedWeight]
+  rw [shiftedWeight, SchurModule.shiftedWeightAt]
   push_cast
   exact ⟨le_add_of_nonneg_right (by positivity), by grw [hi_real, h_gap]⟩
 

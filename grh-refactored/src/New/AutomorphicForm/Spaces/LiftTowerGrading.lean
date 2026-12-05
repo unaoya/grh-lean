@@ -42,6 +42,45 @@ end New.Data
 
 noncomputable section
 
+namespace NumberFields
+
+open Ideal WeilData Valued
+open scoped NumberField
+
+/-- Self-duality of the Weil idele gives the valuation of the inverse different
+generator after division by the conjugate generator of the chosen-place modulus. -/
+lemma valuation_neg_inv_j_mul_norm_mul_different_eq_divideByStarGeneratorIdele
+    {E : Type} [Field E] [CMType E] [WeilArithmeticData E]
+    (a δ : 𝓞 E) (ha : a ≠ 0)
+    (h_apart : ∀ w : FinPlace E, a ∈ w.asIdeal → a ∉ (star w).asIdeal)
+    {M : ℕ} (h_norm : a * star a = (M : 𝓞 E))
+    (h_different : differentIdeal ℤ (𝓞 E) = span {δ}) (w : FinPlace E) :
+    let b := divideByStarGeneratorIdele a ha h_apart WeilData.α
+    v (((-(WeilData.j * (M * δ) : E)⁻¹ : E) : 𝔸f E) w) =
+      v ((b.val * star b.val) w) := by
+  intro b
+  let j : E := WeilData.j
+  let α : (𝔸f E)ˣ := WeilData.α
+  have h_delta : w.valuation E δ =
+      .exp (-multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E))) := by
+    rw [w.valuation_of_algebraMap, h_different,
+      w.intValuation_eq_exp_neg_multiplicity (ne_zero_of_differentIdeal_eq_span h_different)]
+  have h_unit : v ((algebraMap E (𝔸f E) j * α.val * star α.val : 𝔸f E) w) *
+      w.valuation E δ = 1 := by
+    refine (congrArg₂ HMul.hMul (WeilData.self_dual w) h_delta).trans ?_
+    rw [← WithZero.exp_add, add_neg_cancel, WithZero.exp_zero]
+  have h_at : (((-(j * (M * δ) : E)⁻¹ : E) : 𝔸f E) w) =
+      algebraMap E (LocField w) (-(j * (M * δ) : E)⁻¹) := rfl
+  rw [h_at, v_algebraMap_eq_valuation, Valuation.map_neg, map_inv₀, map_mul, map_mul]
+  refine inv_eq_of_mul_eq_one_right ?_
+  calc
+    _ = w.valuation E j * v ((α.val * star α.val : 𝔸f E) w) * w.valuation E δ := by
+      rw [valuation_norm_divideByStarGeneratorIdele a ha h_apart α h_norm w]
+      simp only [b, α, mul_assoc, mul_comm, mul_left_comm]
+    _ = 1 := by simpa [v_algebraMap_eq_valuation, mul_assoc] using h_unit
+
+end NumberFields
+
 namespace New.Data
 
 open Rows Ideal WeilData Valued Parameters Gf stdLevel
@@ -51,6 +90,8 @@ variable {P : Parameters} (D : Data P)
 
 open scoped Pointwise
 
+/-! ## Standard data -/
+
 /-- Let `D` be admissible data, with field `E = P.E D.towerExp`, level `M = D.M = p₀ p₁` and
 `D.m = 2 ϱ + 2` lifts (`ϱ = D.ϱ`), and let `k ≤ 2 ϱ + 1`, that is `k < D.m`. The grading
 `D.gradingY k` presents the hermitian space `Y_k = D.spaceY k` over `E` as an orthonormal part plus
@@ -59,40 +100,19 @@ a string of `2 ϱ + 1 - k` vectors with antidiagonal Gram matrix, and carries th
 the completion at `w`, this constant has the valuation of `a ā`.
 Here `j` and `α` are the purely imaginary element and the finite idele of the Weil data of `E`,
 `δ_E = P.deltaE D.towerExp` generates the different of `E`, and
-`a = D.ideleA = α / star D.chosenIdele`. -/
+`a = NumberFields.divideByStarGeneratorIdele = α / star NumberFields.generatorIdele`. -/
 lemma v_gradingY_genericConst_eq_ideleA_mul_star {k : ℕ} {hk : k ≤ 2 * D.ϱ + 1} (w : FinPlace D.E) :
     v (((D.gradingY k hk).genericConst.val : 𝔸f D.E) w) =
-      v ((D.ideleA.val * star D.ideleA.val) w) := by
-  let j : D.E := WeilData.j
-  let α : (𝔸f D.E)ˣ := WeilData.α
-  -- The order of `j α ᾱ` is minus the order of the different, which `δ_E` generates, so
-  -- `j α ᾱ δ_E` is a unit at `w`. As `α ᾱ` has the valuation of `a ā M`, so is `j M δ_E a ā`.
-  have h_deltaE : w.valuation D.E (P.deltaE D.towerExp) =
-      .exp (-multiplicity w.asIdeal (differentIdeal ℤ (𝓞 D.E))) := by
-    rw [w.valuation_of_algebraMap, differentIdeal_eq_span_deltaE,
-      w.intValuation_eq_exp_neg_multiplicity
-        (ne_zero_of_differentIdeal_eq_span differentIdeal_eq_span_deltaE)]
-  have h_unit : v ((algebraMap D.E (𝔸f D.E) j * α.val * star α.val : 𝔸f D.E) w) *
-      w.valuation D.E (P.deltaE D.towerExp) = 1 := by
-    refine (congrArg₂ HMul.hMul (v_weilData_j_mul_alpha_mul_star w) h_deltaE).trans ?_
-    rw [← WithZero.exp_add, add_neg_cancel, WithZero.exp_zero]
-  have h_genericConst : v (((D.gradingY k hk).genericConst.val : 𝔸f D.E) w) =
-      (w.valuation D.E j * (w.valuation D.E (D.M : D.E) * w.valuation D.E
-        (P.deltaE D.towerExp)))⁻¹ := by
-    change v (algebraMap D.E (LocField w) (-(j * (D.M * P.deltaE D.towerExp) : D.E)⁻¹)) = _
-    rw [v_algebraMap_eq_valuation, Valuation.map_neg, map_inv₀, map_mul, map_mul]
-  refine h_genericConst.trans (inv_eq_of_mul_eq_one_right ?_)
-  calc w.valuation D.E j * (w.valuation D.E (D.M : D.E) * w.valuation D.E (P.deltaE D.towerExp)) *
-        v ((D.ideleA.val * star D.ideleA.val) w)
-    _ = w.valuation D.E j * v ((α.val * star α.val : 𝔸f D.E) w) *
-        w.valuation D.E (P.deltaE D.towerExp) := by
-        rw [D.v_alpha_mul_star_eq_ideleA_norm_mul_M]
-        ac_rfl
-    _ = 1 := by simpa [v_algebraMap_eq_valuation, mul_assoc] using h_unit
+      v (((NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val * star (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val) w) := by
+  exact NumberFields.valuation_neg_inv_j_mul_norm_mul_different_eq_divideByStarGeneratorIdele
+    D.piM (P.deltaE D.towerExp) D.piM_ne_zero
+    (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h)
+    D.piM_mul_star P.differentIdeal_eq_span_deltaE w
+
 
 /-- Let `k ≤ 2 ϱ + 1`, where `ϱ = D.ϱ`. The grading `D.gradingY k` presents the hermitian space
 `Y_k = D.spaceY k` over `E` as an orthonormal part, with last vector `y`, plus a string of
-`s = 2 ϱ + 1 - k` vectors. Let `a = D.ideleA`, let `π = D.piNIdele` be the principal idele of the
+`s = 2 ϱ + 1 - k` vectors. Let `a = NumberFields.divideByStarGeneratorIdele`, let `π = (Seesaw.principalIdeleOfNormEq D.piN_mul_star)` be the principal idele of the
 integer `D.piN` of `E` with `π π̄ = D.N`, and let `u = D.latticeScale k = (a / ā) ^ ⌈(2 ϱ + 2 -
 k) / 2⌉`. Then the finite adelic basis `xFin` of `Y_k` spans the same lattice over `Ô` as the
 following basis `AutomorphicForm.gradedLatticeBasis`. For odd `s`, multiply the string vectors by `u` and
@@ -100,28 +120,28 @@ replace `y` by `y / π̄ + u z / (π π̄)`, with `z` the middle vector of the s
 multiply the first half of the string by `u / a` and the second half by `u ā`. All other vectors are
 unchanged. -/
 lemma spansLattice_gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
-    (D.gradingY k hk).SpansLattice D.ideleA D.piNIdele (D.latticeScale k) := by
+    (D.gradingY k hk).SpansLattice (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale k) := by
   have hk_lt : k < D.m := by grind
   -- By definition of `SpansLattice` and of the index equivalence of `D.gradingY k`:
   change ∃ g ∈ intGL (D.Y k) (Ô D.E), (D.spaceY k).xFin.val =
-    gradedLatticeBasis (D.indexEquivY k hk_lt) D.ideleA D.piNIdele (D.latticeScale k) * g.val
+    gradedLatticeBasis (D.indexEquivY k hk_lt) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale k) * g.val
   exact ⟨D.spaceYFiniteChange k hk_lt, D.spaceYFiniteChange_mem k hk_lt, D.spaceY_xFin_eq k hk_lt⟩
 
 variable {D} in
 /-- For consecutive gradings `D.gradingY k` and `D.gradingY (k + 1)`, the finite string map
 `stringMapFin` between them sends `latticePlus 1` of `Y_k` (the projection `Λ_k⁺` of the standard
-lattice to the span of the string) onto `D.ideleA • latticeMinus 1` of `Y_{k+1}`, that is onto
-`𝔞 Λ_{k+1}⁻`, where the idele `D.ideleA` generates `𝔞`. -/
+lattice to the span of the string) onto `NumberFields.divideByStarGeneratorIdele • latticeMinus 1` of `Y_{k+1}`, that is onto
+`𝔞 Λ_{k+1}⁻`, where the idele `NumberFields.divideByStarGeneratorIdele` generates `𝔞`. -/
 lemma map_stringMapFin_latticePlus_gradingY (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ + 1) :
     ((D.gradingY k).latticePlus 1).map
         (((D.gradingY k).stringMapFin (D.gradingY (k + 1) hk)).restrictScalars (Ô D.E)) =
-      D.ideleA.val • (D.gradingY (k + 1) hk).latticeMinus 1 := by
-  have h_spans (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) : (D.gradingY j hj).SpansLattice D.ideleA D.piNIdele
-      (divStar D.ideleA ^ ((2 * D.ϱ + 1 - j + 2) / 2)) := by
+      (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val • (D.gradingY (k + 1) hk).latticeMinus 1 := by
+  have h_spans (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) : (D.gradingY j hj).SpansLattice (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star)
+      (divStar (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) ^ ((2 * D.ϱ + 1 - j + 2) / 2)) := by
     rw [show 2 * D.ϱ + 1 - j + 2 = D.m - j + 1 by have := D.m_eq_two_mul_varrho_add_two; omega]
     exact D.spansLattice_gradingY j hj
   exact (h_spans k _).map_stringMapFin_latticePlus (h_spans (k + 1) hk)
-    D.isSplitSquarefree_piNIdele rfl D.v_gradingY_genericConst_eq_ideleA_mul_star
+    (Seesaw.isSplitSquarefree_principalIdeleOfNormEq (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star) rfl D.v_gradingY_genericConst_eq_ideleA_mul_star
 
 end New.Data
 
@@ -149,7 +169,7 @@ def lastIndexEquiv : D.Y D.m ≃ D.InitIndex D.m :=
   e.trans (finCongr (by
     have h_card : card (D.Y D.m) = card (D.InitIndex D.m) := by
       simp only [BlockIndex.card, card_sum, Fintype.card_fin, card_unique]
-      grind [ϱ, n]
+      grind [DiscreteSeries.rowHyperbolicRank, n_apply]
     simpa only [BlockIndex.card, D.card_rowIndex, Fintype.card_fin] using h_card))
 
 variable (D) in

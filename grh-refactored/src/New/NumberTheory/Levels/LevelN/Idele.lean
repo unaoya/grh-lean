@@ -3,37 +3,43 @@ module
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
 
-/-! # The principal idele at level N -/
+/-! # Principal ideles of split prime norm -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open CyclotomicTower NumberFields NumberField
 
 @[expose] public section
 
-noncomputable section
+namespace AutomorphicForm.Seesaw
 
-namespace New.Data
+/-- The principal finite idele of an algebraic integer whose norm is a prime.
+The former name `New.Data.piNIdele` used the standard level generator. -/
+noncomputable def principalIdeleOfNormEq
+    {E : Type*} [Field E] [CMType E] {N : ℕ} [Fact N.Prime] {a : 𝓞 E}
+    (h_norm : a * star a = N) : (𝔸f E)ˣ :=
+  have ha : a ≠ 0 :=
+    left_ne_zero_of_mul (h_norm.trans_ne (Nat.cast_ne_zero.mpr (Fact.out : N.Prime).ne_zero))
+  principalIdele (Units.mk0 a (by exact_mod_cast ha) : Eˣ)
 
-open Ideal Seesaw
-
-variable {P : Parameters} (D : Data P)
-
-/-- The principal finite idele of E given by the nonzero element π. -/
-def piNIdele : (𝔸f D.E)ˣ :=
-  have h_piN : D.piN ≠ 0 := left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _))
-  principalIdele (Units.mk0 D.piN (by exact_mod_cast h_piN) : D.Eˣ)
-
-/-- The principal idele of `π` satisfies `N = π π̄`, is a uniformiser at the places `D.piNPlaces`
-that divide `π` and a unit elsewhere, and no place of `D.piNPlaces` has its conjugate there. -/
-lemma isSplitSquarefree_piNIdele : IsSplitSquarefree D.piNPlaces D.N D.piNIdele := by
-  refine ⟨?_, fun w ↦ ?_, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).star_notMem⟩
-  · simp [piNIdele, ← map_mul, ← coe_star_ringOfIntegers, piN_mul_star]
-  · have h_val : Valued.v (D.piNIdele.val w) = w.intValuation D.piN :=
+/-- If the prime norm is split in the tower, the principal idele is a uniformiser at
+the places dividing its generator and a unit elsewhere. The former name
+`New.Data.isSplitSquarefree_piNIdele` applied this to the standard level. -/
+lemma isSplitSquarefree_principalIdeleOfNormEq
+    {P : Parameters} {s N : ℕ} [Fact N.Prime] {a : 𝓞 (P.E s)}
+    (h_mod : N ≡ 1 [MOD P.q₁ s * P.d]) (h_norm : a * star a = N) :
+    IsSplitSquarefree
+      (placesDividingLevelGenerator a
+        (left_ne_zero_of_mul (h_norm.trans_ne (Nat.cast_ne_zero.mpr (Fact.out : N.Prime).ne_zero))))
+      N (principalIdeleOfNormEq h_norm) := by
+  refine ⟨?_, fun w ↦ ?_, (isSplitLevel_placesDividingLevelGenerator h_mod h_norm).star_notMem⟩
+  · simp [principalIdeleOfNormEq, ← map_mul, ← coe_star_ringOfIntegers, h_norm]
+  · have h_val : Valued.v ((principalIdeleOfNormEq h_norm).val w) = w.intValuation a :=
       v_algebraMap_eq_intValuation _
     rw [h_val]
     split_ifs with hw
-    · exact D.intValuation_piN (by simpa [piNPlaces] using hw)
-    · simpa [piNPlaces] using hw
+    · exact Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod h_norm
+        (mem_placesDividingLevelGenerator.1 hw)
+    · simpa using hw
 
-end New.Data
+end AutomorphicForm.Seesaw
 
 end

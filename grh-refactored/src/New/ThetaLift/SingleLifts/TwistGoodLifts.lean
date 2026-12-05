@@ -34,7 +34,7 @@ definite space `V` of rank `D.r + D.t`; `D.descentPair ϑ j` is the datum of thi
 forms are the forms fixed by the principal congruence subgroup at the chosen places that lie in the
 image of `D.e₀`, an idempotent of the group algebra of the product of the groups `GL_r (k_w)` over
 the residue fields `k_w` of the chosen places. -/
-noncomputable abbrev goodLift (ϑ : D.TameChar) (j : ℕ) :
+noncomputable abbrev goodLift (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ) :
     D.GoodForm (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
   D.singleLift ϑ j ∘ₗ (D.GoodForm (D.spaceW j)).subtype
 

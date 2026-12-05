@@ -1,41 +1,27 @@
 module
 
-public import New.Setting.Data
+public import NumberTheory.NumberFields.General.NumberTheory.CMEmbeddingNorms
 
 /-!
-# The archimedean norm of the chosen-place product
-
-The squared norm of the image of the conjugate factor of `M` is `M`.
+# Squared absolute values of CM embeddings
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open NumberField
 
 @[expose] public section
 
-noncomputable section
+namespace NumberFields
 
-section SizeEstimates
+/-- If a CM element times its conjugate is a natural number, that number is
+the squared absolute value at every complex embedding. The former name
+`New.Data.norm_map_star_piMBar_sq` applied this to the conjugate generator
+of the level. -/
+lemma norm_embedding_sq_of_mul_star_eq_natCast
+    {E : Type*} [Field E] [NumberField E] [IsCMField E]
+    (φ : E →+* ℂ) {a : E} {M : ℕ} (h : a * star a = (M : E)) :
+    ‖φ a‖ ^ 2 = (M : ℝ) := by
+  rw [norm_embedding_eq_sqrt_of_mul_star_eq_natCast φ h, Real.sq_sqrt (Nat.cast_nonneg M)]
 
-namespace New.Data
-
-open Nat ArithmeticFunction Finset Real NumberField NeZero Subgroup
-
-variable {P : Parameters} (D : Data P)
-
-/-- The integer `D.piMBar` of `K ⊆ ℂ` has norm `M = D.M`, so the image of its conjugate under any
-automorphism `σ` of `ℂ` has squared absolute value `M`. -/
-lemma norm_map_star_piMBar_sq (σ : ℂ ≃+* ℂ) : ‖σ (star (D.piMBar : P.K).val)‖ ^ 2 = D.M := by
-  let ι : P.K →+* ℂ := σ.toRingHom.comp (ComplexEmbedding.conjugate P.K.val.toRingHom)
-  have hι (z : P.K) : ι z = σ (star z.val) := rfl
-  have h_norm : (D.piMBar : P.K) * star (D.piMBar : P.K) = D.M := by
-    simpa [M] using congrArg (algebraMap (𝓞 P.K) P.K) D.piMBar_mul_star
-  have h_conj : ‖ι (star (D.piMBar : P.K))‖ = ‖ι D.piMBar‖ := by simp
-  calc ‖σ (star (D.piMBar : P.K).val)‖ ^ 2
-    _ = ‖ι D.piMBar‖ * ‖ι (star (D.piMBar : P.K))‖ := by rw [h_conj, hι, sq]
-    _ = D.M := by rw [← norm_mul, ← map_mul, h_norm, map_natCast, Complex.norm_natCast]
-
-end New.Data
-
-end SizeEstimates
+end NumberFields
 
 end

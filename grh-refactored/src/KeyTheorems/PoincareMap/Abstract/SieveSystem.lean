@@ -42,7 +42,10 @@ open MeasureTheory Finset Function Matrix ComplexOrder
 
 namespace PoincareMap
 
-/-- The gain at the ratio `r`: the function `r ^ k * min 1 r ^ 6`. -/
+/-- The gain at the ratio `r` is `r ^ k * min 1 r ^ 6`. For an inverse absolute value at a
+complex place, the sixth power supplies the inverse cube of the archimedean height factor.
+Combined with the inverse cube of the denominator norm, it gives the decay used in
+`sum_frequencies_le`. -/
 def dampedPower (k : ℕ) (r : ℝ) : ℝ := r ^ k * min 1 r ^ 6
 
 /-- The weight of a head `p` (with entries in `ℂˣ`) of length `i` at a real place. It is zero unless

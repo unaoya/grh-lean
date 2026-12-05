@@ -3,6 +3,10 @@ module
 public import KeyTheorems.GoodTwists.Selmer.OneSystem
 public import KeyTheorems.GoodTwists.Selmer.StickelbergerSystems
 
+import Foundations.PowerSeries.General.Algebra.PolynomialDivisibility
+import NumberTheory.NumberFields.General.NumberTheory.IntegralRootsOfUnity
+import NumberTheory.NumberFields.General.NumberTheory.PadicCongruenceValuations
+
 /-!
 # Stickelberger systems on a line
 
@@ -61,13 +65,13 @@ lemma isFromU1_pointChar {E σ R : Type} [Field E] [EmbeddedNumberField E] [Numb
     [CommRing R] [Fintype σ] {q : ℕ} [NeZero q] {S I : Set (FinPlace E)}
     {h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)} {ζ : σ → R} (hζ : ∀ j : σ, ζ j ^ q = 1)
     (h_fromU1 : ∀ j : σ, ζ j ≠ 1 → IsFromU1 S I (h j)) : IsFromU1 S I (pointChar h ζ hζ) := by
-  let factor (j : σ) : Gal(Ω/E) →* R := (AddChar.zmodChar q (hζ j)).toMonoidHom.comp (h j)
-  have h_prod : pointChar h ζ hζ = ∏ j : σ, factor j :=
-    MonoidHom.ext fun g ↦ by simp [factor, AddChar.zmodChar_apply]
-  rw [h_prod]
-  refine prod_induction factor _ (fun _ _ ↦ IsFromU1.mul) IsFromU1.one fun j _ ↦ ?_
+  rw [pointChar_eq_prod_comp_zmodChar]
+  refine IsFromU1.finset_prod _ _ fun j _ ↦ ?_
   by_cases hj : ζ j = 1
-  · rw [show factor j = 1 from MonoidHom.ext fun g ↦ by simp [factor, AddChar.zmodChar_apply, hj]]
+  · have h_one : (AddChar.zmodChar q (hζ j)).toMonoidHom.comp (h j) = 1 := by
+      ext g
+      simp [AddChar.zmodChar_apply, hj]
+    rw [h_one]
     exact IsFromU1.one
   · exact (h_fromU1 j hj).map _
 
@@ -99,63 +103,6 @@ section Valuation
 
 variable {p : ℕ} [ThePrime p] {a b c : PadicAlgCl p} {M : ℝ≥0∞}
 
-/-- The ultrametric inequality for the valuation `v = ellVal` of `ℚ̄_p`. -/
-lemma le_ellVal_add (ha : M ≤ ellVal a) (hb : M ≤ ellVal b) : M ≤ ellVal (a + b) := by
-  obtain h | h := le_max_iff.1 (IsUltrametricDist.norm_add_le_max a b)
-  · exact ha.trans (ellVal_le_ellVal h)
-  · exact hb.trans (ellVal_le_ellVal h)
-
-lemma ellVal_eq_of_lt_ellVal_sub (h_lt : ellVal b < ellVal (a - b)) : ellVal a = ellVal b := by
-  have h_norm : ‖a - b‖ < ‖b‖ := lt_of_not_ge fun h_le ↦ h_lt.not_ge (ellVal_le_ellVal h_le)
-  refine ellVal_congr_norm ?_
-  simpa [max_eq_right h_norm.le] using IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h_norm.ne
-
-/-- For units `a` and `b`, the differences `a⁻¹ - b⁻¹` and `a - b` have the same valuation. -/
-lemma ellVal_inv_sub_inv (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) : ellVal (a⁻¹ - b⁻¹) = ellVal (a - b) := by
-  refine ellVal_congr_norm ?_
-  rw [inv_sub_inv (norm_ne_zero_iff.1 (by simp [ha])) (norm_ne_zero_iff.1 (by simp [hb])),
-    norm_div, norm_mul, ha, hb, mul_one, div_one, norm_sub_rev]
-
-/-- For a unit `a`, the valuation of `a ^ k - 1` is at least that of `a - 1`, for every integer
-`k`. -/
-lemma ellVal_sub_one_le_ellVal_zpow_sub_one (ha : ‖a‖ = 1) (k : ℤ) :
-    ellVal (a - 1) ≤ ellVal (a ^ k - 1) := by
-  have h_nat (n : ℕ) : ellVal (a - 1) ≤ ellVal (a ^ n - 1) := by
-    simpa using dvd_iff_ellVal_le.1 (sub_one_dvd_pow_sub_one (⟨a, ha.le⟩ : intQpBar p) n)
-  obtain ⟨n, rfl | rfl⟩ : ∃ n : ℕ, k = n ∨ k = -n := k.eq_nat_or_neg
-  · simpa using h_nat n
-  · calc ellVal (a - 1) ≤ ellVal (a ^ n - 1) := h_nat n
-      _ = ellVal (a ^ (-n : ℤ) - 1) := by
-        simpa using (ellVal_inv_sub_inv (a := a ^ n) (by simp [ha]) norm_one).symm
-
-/-- If `‖a‖ = 1`, and `a ≡ b` and `c ≡ 1` up to valuation `M > v(b - 1)`, where `v = ellVal`, then
-`v(1 - a * c) = v(b - 1)`. -/
-lemma ellVal_one_sub_mul_eq (ha : ‖a‖ = 1) (hab : M ≤ ellVal (a - b)) (hc : M ≤ ellVal (c - 1))
-    (hb : ellVal (b - 1) < M) : ellVal (1 - a * c) = ellVal (b - 1) := by
-  have h_congr : M ≤ ellVal (a * c - 1 - (b - 1)) := by
-    rw [show a * c - 1 - (b - 1) = a * (c - 1) + (a - b) by ring]
-    exact le_ellVal_add (hc.trans_eq (ellVal_congr_norm (by simp [ha]))) hab
-  rw [ellVal_congr_norm (norm_sub_rev 1 (a * c)), ellVal_eq_of_lt_ellVal_sub (hb.trans_le h_congr)]
-
-/-- Let `a`, `b` and `q` be `p`-adic units with `a ≡ b` and `q ≡ 1` up to valuation
-`M > v(b - 1)`. Then `(1 - a q ^ k) (1 - a⁻¹ q ^ k)` has valuation at most `2 v(b - 1)`, since each
-factor has the valuation of `b - 1`. -/
-lemma ellVal_one_sub_mul_one_sub_inv_le {q : PadicAlgCl p} (k : ℤ) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
-    (hq_norm : ‖q‖ = 1) (hab : M ≤ ellVal (a - b)) (hq : M ≤ ellVal (q - 1))
-    (hM : ellVal (b - 1) < M) :
-    ellVal ((1 - a * q ^ k) * (1 - a⁻¹ * q ^ k)) ≤ 2 * ellVal (b - 1) := by
-  have hq_zpow : M ≤ ellVal (q ^ k - 1) :=
-    hq.trans (ellVal_sub_one_le_ellVal_zpow_sub_one hq_norm k)
-  have hab_inv : M ≤ ellVal (a⁻¹ - b⁻¹) := hab.trans (ellVal_inv_sub_inv ha hb).ge
-  have hb_inv : ellVal (b⁻¹ - 1) = ellVal (b - 1) := by
-    rw [← ellVal_inv_sub_inv hb norm_one, inv_one]
-  calc ellVal ((1 - a * q ^ k) * (1 - a⁻¹ * q ^ k))
-      ≤ ellVal (1 - a * q ^ k) + ellVal (1 - a⁻¹ * q ^ k) := ellVal_mul_le
-    _ = ellVal (b - 1) + ellVal (b⁻¹ - 1) := by
-        rw [ellVal_one_sub_mul_eq ha hab hq_zpow hM,
-          ellVal_one_sub_mul_eq (by simp [ha]) hab_inv hq_zpow (hb_inv.trans_lt hM)]
-    _ = 2 * ellVal (b - 1) := by rw [hb_inv, two_mul]
-
 /-- Let `a`, `b` and `q` be `p`-adic units with `a ≡ b` and `q ≡ 1` up to valuation `M`, and let
 `M > 2 r v(b - 1)`, where `r` is the length of the list `exps`. Then the product
 `eulerFactor exps a q` of the factors `1 - a ^ (±1) q ^ (-e)`, `e ∈ exps`, has valuation at most
@@ -175,7 +122,7 @@ lemma ellVal_eulerFactor_le {q : ℕ} (exps : List ℤ) (ha : ‖a‖ = 1) (hb :
       ih (le_self_add.trans_lt hM)
     have h_head : ellVal ((1 - a * (q : PadicAlgCl p) ^ (-e)) *
         (1 - a⁻¹ * (q : PadicAlgCl p) ^ (-e))) ≤ 2 * ellVal (b - 1) :=
-      ellVal_one_sub_mul_one_sub_inv_le (-e) ha hb hq_norm hab hq hb_lt
+      NumberFields.ellVal_one_sub_mul_one_sub_inv_le (-e) ha hb hq_norm hab hq hb_lt
     rw [eulerFactor_cons, add_comm]
     exact ellVal_mul_le.trans (add_le_add h_head h_tail)
 
@@ -274,21 +221,19 @@ since these are the `q` distinct roots of this monic polynomial. -/
 lemma one_add_X_pow_sub_one_dvd {q : ℕ} [NeZero q] {D : (intQpBar p)[X]}
     (hD : ∀ ζ : intQpBar p, ζ ^ q = 1 → D.eval (ζ - 1) = 0) : (1 + X) ^ q - 1 ∣ D := by
   obtain ⟨η, hη⟩ : ∃ η : PadicAlgCl p, IsPrimitiveRoot η q := HasEnoughRootsOfUnity.prim
-  let ζ : intQpBar p := ⟨η, (hη.isOfFinOrder (NeZero.ne q)).norm_eq_one.le⟩
-  have hζ : IsPrimitiveRoot ζ q := IsPrimitiveRoot.coe_submonoidClass_iff.1 hη
+  let ζ : intQpBar p := NumberFields.integralPrimitiveRoot η hη
+  have hζ : IsPrimitiveRoot ζ q := NumberFields.integralPrimitiveRoot_spec hη
   have h_monic : IsMonicOfDegree ((1 + X) ^ q - 1 : (intQpBar p)[X]) q := by
     simpa [add_comm] using ((isMonicOfDegree_X_add_one (1 : intQpBar p)).pow q).sub
       (natDegree_one.trans_lt (by simpa using NeZero.pos q))
   have h_inj : Set.InjOn (fun i : ℕ ↦ ζ ^ i - 1) (range q) :=
     fun i hi j hj h_eq ↦ hζ.injOn_pow hi hj (sub_left_injective h_eq)
-  have h_degree : (D %ₘ ((1 + X) ^ q - 1)).degree < #(range q) :=
-    (degree_modByMonic_lt D h_monic.monic).trans_eq <| by
-      simp [degree_eq_natDegree h_monic.monic.ne_zero, h_monic.natDegree_eq]
-  have h_eval (i : ℕ) : (D %ₘ ((1 + X) ^ q - 1)).eval (ζ ^ i - 1) = 0 := by
-    have h_root : (ζ ^ i) ^ q = 1 := by rw [pow_right_comm, hζ.pow_eq_one, one_pow]
-    simp [modByMonic_eq_sub_mul_div, hD _ h_root, h_root]
-  rw [← modByMonic_eq_zero_iff_dvd h_monic.monic]
-  exact eq_zero_of_degree_lt_of_eval_index_eq_zero (range q) h_inj h_degree fun i _ ↦ h_eval i
+  have h_root (i : ℕ) : (ζ ^ i) ^ q = 1 := by
+    rw [pow_right_comm, hζ.pow_eq_one, one_pow]
+  exact h_monic.monic.dvd_of_eval_index_eq_zero (range q) h_inj
+    (by simp [degree_eq_natDegree h_monic.monic.ne_zero, h_monic.natDegree_eq])
+    (fun i _ ↦ by simp [h_root i])
+    (fun i _ ↦ hD _ (h_root i))
 
 /-- If `v(y) ≥ ρ` for the valuation `v = ellVal`, with `ρ ≤ 1`, then `(1 + y) ^ p ^ N - 1` has
 valuation at least `N * ρ`. -/
@@ -317,7 +262,7 @@ lemma ellVal_eval_le_gaussVal_of_generic {ρ : ℚ≥0} (hρ : ρ ≤ 1) {N j : 
       _ ≤ ellVal ((1 + y) ^ j * P.eval y - R.eval y).val := dvd_iff_ellVal_le.1 h_dvd
   calc ellVal (P.eval y).val
       ≤ ellVal ((1 + y) ^ j * P.eval y).val := dvd_iff_ellVal_le.1 (dvd_mul_left _ _)
-    _ = ellVal (R.eval y).val := ellVal_eq_of_lt_ellVal_sub (by rwa [← AddSubgroupClass.coe_sub])
+    _ = ellVal (R.eval y).val := NumberFields.ellVal_eq_of_lt_ellVal_sub (by rwa [← AddSubgroupClass.coe_sub])
     _ = gaussVal ρ R := h_generic
 
 /-- Let `(1 + X) ^ j P ≡ R` modulo `(1 + X) ^ p ^ N - 1`, where the Gauss valuation `v_ρ(R)` is less
@@ -427,10 +372,10 @@ variable {U : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {N : ℕ} {P₀ : F
   {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)}
 
 open scoped Classical in
-/-- The norm relation of a Stickelberger system along tied primes. If `ζ ^ p ^ N = 1`, the value of
-the character `ζ ^ h_{P₀}` at `Θ_J` is its value at `Θ_{P₀}` times the product, over `v ≠ P₀` in `J`
-and all `e`, of `(1 - a q ^ (-e)) (1 - a⁻¹ q ^ (-e))` (`eulerFactor`), where `a = ϑ(φ_v) ζ` and `q`
-is the norm of `v`. -/
+/-- For `ψ = ζ ^ h_{P₀}`, the norm relation reads
+`ψ(Θ_J) = ψ(Θ_{P₀}) * ∏_{v ∈ J.erase P₀} eulerFactor exps (ϑ(φ_v) * ζ) (Norm v)`.
+At each of those Frobenius elements `φ_v`, the character `ψ` takes the value `ζ` because
+`h_{P₀}(φ_v) = 1`. -/
 lemma groupRingEval_element_eq_mul_prod_eulerFactor (h_tied : IsTiedPrimes p S₀ U W N P₀ J x)
     {ζ : PadicAlgCl p} (hζ : ζ ^ p ^ N = 1) :
     groupRingEval ((AddChar.zmodChar (p ^ N) hζ).toMonoidHom.comp (x P₀).1.character)
@@ -447,18 +392,15 @@ lemma groupRingEval_element_eq_mul_prod_eulerFactor (h_tied : IsTiedPrimes p S�
     simpa [hψ_def, h_tied.char_frob_eq_ite v (mem_of_mem_erase hv) (ne_of_mem_erase hv) P₀
       h_tied.first_mem] using AddChar.zmodChar_apply' hζ 1
   have h_union : {P₀} ∪ J.erase P₀ = J := by rw [← insert_eq, insert_erase h_tied.first_mem]
-  calc groupRingEval ψ (Y.element J)
-      = groupRingEval ψ (Y.element {P₀}) * ∏ v ∈ J.erase P₀,
-          eulerFactor Y.exponents ((Y.twistChar (x v).1.frob : PadicAlgCl p) * ψ (x v).1.frob)
-            v.q := by
-        conv_lhs => rw [← h_union]
-        exact Y.groupRingEval_element_union (disjoint_singleton_left.2 (notMem_erase P₀ J))
-          (h_tied.auxiliary.mono h_union.subset) hψ
-          (fun v hv ↦ (h_tied.isAuxPrimeDataAt v (mem_of_mem_erase hv)).isPlaceOver)
-          (fun v hv ↦ (h_tied.isAuxPrimeDataAt v (mem_of_mem_erase hv)).isFrob)
-    _ = groupRingEval ψ (Y.element {P₀}) * ∏ v ∈ J.erase P₀,
-          eulerFactor Y.exponents ((Y.twistChar (x v).1.frob : PadicAlgCl p) * ζ) v.q :=
-        congrArg _ (prod_congr rfl fun v hv ↦ by rw [hψ_frob v hv])
+  have h_local (v : FinPlace E) (hv : v ∈ J.erase P₀) :=
+    h_tied.isAuxPrimeDataAt v (mem_of_mem_erase hv)
+  have h_norm_relation := Y.groupRingEval_element_union
+    (disjoint_singleton_left.2 (notMem_erase P₀ J))
+    (h_tied.auxiliary.mono h_union.subset) hψ
+    (fun v hv ↦ (h_local v hv).isPlaceOver)
+    (fun v hv ↦ (h_local v hv).isFrob)
+  rw [h_union] at h_norm_relation
+  exact h_norm_relation.trans (congrArg _ (prod_congr rfl fun v hv ↦ by rw [hψ_frob v hv]))
 
 open scoped Classical in
 /-- The product of the Euler polynomials at primes of `J` other than `P₀`. The norm of each

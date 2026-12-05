@@ -60,7 +60,7 @@ The estimates on deep forms count roots with multiplicity, as in Stepanov's meth
 [Bombieri, Counting points on curves over finite fields](https://www.numdam.org/item/SB_1972-1973__15__234_0/).
 -/
 
-open New Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
+open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
 
 @[expose] public section
 

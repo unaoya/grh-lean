@@ -4,10 +4,7 @@ public import KeyTheorems.PoincareMap.MainTerm.BigCell
 public import KeyTheorems.PoincareMap.MainTerm.Constants
 public import KeyTheorems.PoincareMap.MainTerm.FiniteSieve.SieveSystem
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.SecondMoment
-public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.YoungDiagram.Indices.RowIndices
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Twists.TameCharacters
 
 /-!
 # Main-term bound for the second moment over open reductions fixing given vectors
@@ -53,7 +50,7 @@ Relative trace formulae toward Bessel and Fourier–Jacobi periods, 2014; Siegel
 Theorie der quadratischen Formen, 1935.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

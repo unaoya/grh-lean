@@ -130,43 +130,50 @@ theorem schrodingerOpAt_directDatum_mem_raises_at_basis
 
 end New
 
-namespace New.Data
+namespace ThetaLift
 
-open NumberField Finset Parameters Seesaw Ideal Quotient Space Kernel QuadField Real Matrix IsSplitLevel
+open NumberField Finset Parameters Seesaw Ideal Real IsSplitLevel
 
-variable {P : Parameters} (D : Data P) [PadicPlace D.N]
-
-/-- The direct datum at `Σ_N`, in bases of `L_j` and
-`L_{j+1}`, on a translate of the integral vacuum raises `N`-adic gauges from
-`δ_j = D.diagPointN j` to `δ_{j+1}` by a factor at most `N ^ (2 f n_{j+1} n_j)`. -/
-lemma schrodingerOpAtN_directDatum_mem_raises (ϑ : D.TameChar) (x : D.Translations) {j : ℕ} :
-    D.schrodingerOpAtN ϑ j directDatum (D.translateDatum x j) ∈
-      (D.liftKernel ϑ j).raises (p := D.N) (D.diagPointN j) (D.diagPointN (j + 1))
-        ((D.N : ℝ) ^ (2 * D.f * (D.n (j + 1) * D.n j))) := by
-  let δ := D.inducedBetaDifference
-  obtain ⟨hδ, hδ_mem⟩ := D.inducedBetaDifference_spec
-  obtain ⟨𝔪, hS, h𝔪⟩ : ∃ 𝔪 : Modulus D.E,
-      𝔪.places = Set.range ((↑) : D.nonInducedPlaces → FinPlace D.E) ∧
-      (univ.inf fun w : D.nonInducedPlaces ↦ w.1.asIdeal) ≤ 𝔪.ideal :=
+/-- The local denominator conditions give a modulus for the direct datum. The gauge exponent
+counts the matrix entries over the local fields of the chosen rational prime. -/
+theorem schrodingerOpAt_directDatum_mem_raises_of_denominator_places
+    {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
+    {κ : P.Φ s → ℕ → ℕ} {e ea eb : P.Φ s → ℤ}
+    {K : Subgroup (Gf (P.E s) (L ⊕ Unit))} {a b : AutChar (P.E s)}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ')
+    (hκ : IsLiftWeight (L ⊕ Unit) (N ⊕ Unit) κ eb e)
+    (places : Finset (FinPlace (P.E s))) [IsSplitLevel places p]
+    (δ : 𝓞 P.K) (hδ : 1 ≤ ‖ιₚ (star (δ : ℂ) * P.d)‖)
+    (hδ_places : ∀ w ∈ places, star (algebraMap (𝓞 P.K) (𝓞 (P.E s)) δ) ∈ w.asIdeal)
+    {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1)
+    (x : (N ⊕ Unit) × (L ⊕ Unit) → 𝔸f (P.E s))
+    (g₀ : Gf (P.E s) (L ⊕ Unit)) (g₁ : Gf (P.E s) (N ⊕ Unit)) :
+    let V := (stdSpace (P.E s) (L ⊕ Unit)).hom (stdSpace (P.E s) (N ⊕ Unit))
+    let ker := thetaKernel hκ (c * P.jetScale s) ha hb K
+    let φ := V.heisenbergFinPart x (integralVacuumFinPart P V)
+    ker.ω (g₀, g₁) (IsSplitLevel.schrodingerOpAt (P := places) IsSplitLevel.directDatum φ) ∈
+      ker.raises (p := p) g₀ g₁
+        ((p : ℝ) ^ (2 * Fintype.card (NumberField.InfinitePlace (P.E s)) *
+          (Fintype.card (N ⊕ Unit) * Fintype.card (L ⊕ Unit)))) := by
+  obtain ⟨𝔪, h_places, h_ideal⟩ : ∃ 𝔪 : Modulus (P.E s),
+      𝔪.places = Set.range ((↑) : places → FinPlace (P.E s)) ∧
+      (univ.inf fun w : places ↦ w.1.asIdeal) ≤ 𝔪.ideal :=
     exists_modulus_places_eq (by simp [star_notMem])
-  let δ' : 𝓞 D.E := star (algebraMap (𝓞 P.K) (𝓞 D.E) δ)
-  have hδ'_mem : δ' ∈ 𝔪.ideal := by
-    suffices ∀ w ∈ D.nonInducedPlaces, δ' ∈ w.1 from h𝔪 (by simpa)
-    simpa [δ', nonInducedPlaces] using hδ_mem
-  have hmod : IsDirectDatumModulus (p := D.N) D.nonInducedPlaces 𝔪 δ :=
-    ⟨by simpa using hS, h𝔪 (by simpa using natCast_level_mem), hδ'_mem⟩
-  have h_card : Fintype.card (D.X (j + 1) × D.X j) = D.n (j + 1) * D.n j := by
-    simp only [Fintype.card_prod, card_X]
-  have h_denominator : (absNorm (span {(D.N : 𝓞 D.E)}) : ℝ) ^ Fintype.card (D.X (j + 1) × D.X j) =
-      (D.N : ℝ) ^ (2 * D.f * (D.n (j + 1) * D.n j)) := by
-    rw [absNorm_span_natCast, RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace, h_card,
-      Nat.cast_pow, ← pow_mul, ← rpow_natCast]
-  rw [schrodingerOpAtN, LinearMap.comp_apply, LinearMap.llcomp_apply, liftKernel, ← h_denominator]
-  exact schrodingerOpAt_directDatum_mem_raises_at_basis
-    (P := P) (s := D.towerExp) (p := D.N) (c := star (D.piMBar : ℂ))
-    _ _ (D.isLiftWeight_columnCount j) D.nonInducedPlaces 𝔪 δ hmod hδ
-    norm_star_piMBar_le_one (x j) (D.diagPointN j) (D.diagPointN (j + 1))
+  have h_mod : IsDirectDatumModulus (p := p) places 𝔪 δ :=
+    ⟨by simpa using h_places, h_ideal (by simpa using natCast_level_mem),
+      h_ideal (by simpa using hδ_places)⟩
+  have h_norm : (absNorm (span {(p : 𝓞 (P.E s))}) : ℝ) ^
+      Fintype.card ((N ⊕ Unit) × (L ⊕ Unit)) =
+      (p : ℝ) ^ (2 * Fintype.card (NumberField.InfinitePlace (P.E s)) *
+        (Fintype.card (N ⊕ Unit) * Fintype.card (L ⊕ Unit))) := by
+    rw [absNorm_span_natCast, RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace,
+      Fintype.card_prod, Nat.cast_pow, ← pow_mul, ← rpow_natCast]
+  dsimp only
+  rw [← h_norm]
+  exact schrodingerOpAt_directDatum_mem_raises_at_basis ha hb hκ places 𝔪 δ h_mod hδ hc x g₀ g₁
 
-end New.Data
+end ThetaLift
 
 end

@@ -24,7 +24,8 @@ namespace AutomorphicForm
 open Matrix Units
 
 /-- The group of residual matrices that are trivial at the selected places and block upper
-triangular at the twist places. -/
+triangular at the twist places. The previous name `New.Data.lastResidueLevel` referred to the
+reductions that cut out the terminal level of the lower theta chain. -/
 def blockParabolicResidueLevel {E n I J B : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [LinearOrder B]
     (w : I ⊕ J → FinPlace E) (block : n → B) :
@@ -108,6 +109,36 @@ def blockParabolicDetChar {E n I B L : Type} [Field E] [CMType E]
     (ψ : ∀ i : I, L → MulChar (ResField (w i)) ℂ) : parabolicResidueGroup w block →* ℂ :=
   blockDiagonalDetChar w block selected ψ
     (fun _ hg i ↦ (Subgroup.mem_pi Set.univ).1 hg i (Set.mem_univ i))
+
+section ResidualDeterminantCharacter
+
+variable {E n I J B L : Type} [Field E] [CMType E]
+  [Fintype n] [DecidableEq n] [LinearOrder B] [Fintype I] [Fintype J] [Fintype L]
+
+/-- Restrict the product of the diagonal determinant characters to the residual level, where the
+chosen components are trivial and the twist components are block upper triangular.
+The previous name `New.Data.lastLevelChar` referred to the character at the terminal level
+of the lower theta chain. -/
+def blockParabolicResidueDetChar (w : I ⊕ J → FinPlace E)
+    (block : n → B) (selected : L → B)
+    (χ : ∀ i : I ⊕ J, L → MulChar (ResField (w i)) ℂ) :
+    blockParabolicResidueLevel w block →* ℂ :=
+  (blockParabolicDetChar w block selected χ).comp
+    (Subgroup.inclusion fun _ hg ↦ (Subgroup.mem_pi Set.univ).2
+      fun i _ ↦ mem_parabolic_of_mem_blockParabolicResidueLevel hg i)
+
+/-- Evaluate the residual character by taking the selected diagonal determinants at each place. -/
+lemma blockParabolicResidueDetChar_apply (w : I ⊕ J → FinPlace E)
+    (block : n → B) (selected : L → B)
+    (χ : ∀ i : I ⊕ J, L → MulChar (ResField (w i)) ℂ)
+    (g : blockParabolicResidueLevel w block) :
+    blockParabolicResidueDetChar w block selected χ g =
+      ∏ i, ∏ l, χ i l ((g.val i).val.toSquareBlock block (selected l)).det := by
+  rw [blockParabolicResidueDetChar, MonoidHom.comp_apply,
+    blockParabolicDetChar, blockDiagonalDetChar_apply]
+  rfl
+
+end ResidualDeterminantCharacter
 
 end AutomorphicForm
 

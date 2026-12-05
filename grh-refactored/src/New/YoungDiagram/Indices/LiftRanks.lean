@@ -22,8 +22,8 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
 
-lemma card_X : card (D.X j) = D.n j := by
-  simpa using Nat.sub_add_cancel (by grind [n] : 1 ≤ D.n j)
+lemma card_X : card (D.X j) = D.n j :=
+  card_columnBasisIndex (by grind [n_apply])
 
 end New.Data
 

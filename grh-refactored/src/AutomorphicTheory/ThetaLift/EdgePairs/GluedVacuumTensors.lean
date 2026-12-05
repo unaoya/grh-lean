@@ -62,6 +62,21 @@ def gluedScaledVacuumTensor (z : ℂ) (m : ℕ) (t : ∀ j, I (j + 1) × I j →
   pure (fun i ↦ glue i (translatedScaledVacuum V z (2 * i) (t (2 * i)) ⊗ₜ
     translatedScaledVacuum V z (2 * i + 1) (t (2 * i + 1)))) m
 
+/-- The tensor of translated scaled vacua grouped by pairs of consecutive edges before gluing. -/
+def ungluedScaledVacuumTensor (z : ℂ) (m : ℕ) (t : ∀ j, I (j + 1) × I j → 𝔸f E) :
+    TensorChain (PairFinitePart V) m :=
+  gluedScaledVacuumTensor V (fun _ ↦ LinearMap.id) z m t
+
+/-- The finitely supported sum of glued tensors of translated scaled vacua. -/
+def gluedScaledVacuumTensorSum (glue : ∀ i, Module.End ℂ (PairFinitePart V i)) (z : ℂ) (m : ℕ)
+    (Ψ : (∀ j, I (j + 1) × I j → 𝔸f E) →₀ ℂ) : TensorChain (PairFinitePart V) m :=
+  Ψ.sum fun x c ↦ c • gluedScaledVacuumTensor V glue z m x
+
+/-- The finitely supported sum of tensors of translated scaled vacua before gluing. -/
+def ungluedScaledVacuumTensorSum (z : ℂ) (m : ℕ)
+    (Ψ : (∀ j, I (j + 1) × I j → 𝔸f E) →₀ ℂ) : TensorChain (PairFinitePart V) m :=
+  Ψ.sum fun x c ↦ c • ungluedScaledVacuumTensor V z m x
+
 /-- Divide the evaluation scale of each pair by the normalization of its two edge vacua. -/
 def gluedScaledVacuumScale (z : ℂ) (C : ℕ → ℂ) (m : ℕ) : ℂ :=
   ∏ i ∈ range m, C i / (edgeVacuumPower V z (2 * i) * edgeVacuumPower V z (2 * i + 1))

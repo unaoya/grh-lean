@@ -14,7 +14,7 @@ characters into a character of its residue ring.
 Source: known.
 -/
 
-open ClassField Fintype New.Data NumberFields
+open ClassField Fintype NumberFields
 
 @[expose] public section
 

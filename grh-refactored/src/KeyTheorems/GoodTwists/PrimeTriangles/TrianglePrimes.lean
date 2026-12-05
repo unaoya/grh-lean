@@ -166,7 +166,7 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 `5040`-th root of unity and at least four infinite places. Let `ν > 0`, and let `G_ν ≤ Gal(Ω/E)` be
 the subgroup that fixes the `p ^ ν`-th roots of unity. Let `x` be a finite family of split places
 above distinct primes of the real subfield `F`, and let `v i : G_ν → ℤ/p` be any maps with the same
-indices. Then for some finite set `T` of primes of `F` that contains `familyPrimes p x` (the primes
+indices. Then for some finite set `T` of primes of `F` that contains `placesAbovePOrBelowFamily p x` (the primes
 above `p` or below the `x i`), some Kummer map `ψ` of exponent `e` for `x` off `T` has its reduction
 `G_ν → ℤ/p` outside the span of the `v i`. -/
 lemma GoodTwists.Selmer.exists_isKummerMap_notMem_span {p : ℕ} {E : Type} [ThePrime p] [Field E]
@@ -175,9 +175,9 @@ lemma GoodTwists.Selmer.exists_isKummerMap_notMem_span {p : ℕ} {E : Type} [The
     (primeBelow_inj : Injective fun i : I ↦ primeBelowPlus (x i).place)
     (v : I → (cyclotomicCharMod (Γ := Gal(Ω/E)) Ω (p ^ ν)).ker → ZMod p) :
     ∃ (T : Finset (FinPlace (NumberField.maximalRealSubfield E))) (ψ : Gal(Ω/E) → ZMod (p ^ ν)),
-      familyPrimes p x ⊆ T ∧ IsKummerMap e hx T ψ ∧
+      placesAbovePOrBelowFamily p x ⊆ T ∧ IsKummerMap e hx T ψ ∧
         reductionModL ψ ∉ Submodule.span (ZMod p) (Set.range v) := by
-  obtain ⟨T, hT, h_dim⟩ : ∃ T, familyPrimes p x ⊆ T ∧
+  obtain ⟨T, hT, h_dim⟩ : ∃ T, placesAbovePOrBelowFamily p x ⊆ T ∧
       Fintype.card I < Module.finrank (ZMod p) (kummerReductions e hx T) :=
     exists_card_lt_finrank_kummerReductions hν e h_inf_places hx primeBelow_inj
   by_contra! h_mem
@@ -447,7 +447,7 @@ structure GoodTwists.Selmer.TriangleEntry.MayFollow {p : ℕ} {E : Type} [ThePri
     q.kummerCandidate
   /-- The primes to avoid include the primes of the real subfield above `p` or below an earlier
   place of exponent `e`. -/
-  familyPrimes_subset : familyPrimes p (fun i : {i : K | ty i = e} ↦ (f i).frobeniusDatum) ⊆
+  familyPrimes_subset : placesAbovePOrBelowFamily p (fun i : {i : K | ty i = e} ↦ (f i).frobeniusDatum) ⊆
     q.avoidedPrimes
   /-- Modulo `p` the new map is independent of the earlier maps of exponent `e`. -/
   notMem_span : reductionModL q.kummerCandidate ∉

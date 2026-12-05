@@ -43,6 +43,41 @@ columns of the identity outside the image of `e`. -/
 abbrev FixesColsOff (e : r ↪ N) (z : Matrix N N R) : Prop :=
   z * (1 - inclMatrix R e * (inclMatrix R e)ᵀ) = 1 - inclMatrix R e * (inclMatrix R e)ᵀ
 
+omit [DecidableEq r] in
+/-- A matrix fixing the columns outside `e` is the identity plus the difference on the
+columns indexed by `e`, put back in those columns. -/
+lemma FixesColsOff.eq_one_add_mul_inclMatrix_transpose {e : r ↪ N} {z : Matrix N N R}
+    (hz : FixesColsOff e z) : z = 1 + ((z - 1) * inclMatrix R e) * (inclMatrix R e)ᵀ := by
+  linear_combination (norm := noncomm_ring [Matrix.mul_assoc]) hz
+
+private lemma submatrix_id_one_add_mul_inclMatrix_transpose (e : r ↪ N) (u : Matrix N r R) :
+    (1 + u * (inclMatrix R e)ᵀ).submatrix id e = inclMatrix R e + u := by
+  simp [← mul_inclMatrix, Matrix.add_mul, Matrix.mul_assoc, inclMatrix_transpose_mul_self]
+
+/-- The determinant of a matrix fixing the columns outside `e` is the determinant of the
+square minor on the rows and columns indexed by `e`. -/
+lemma FixesColsOff.det_submatrix_eq {e : r ↪ N} {z : Matrix N N R} (hz : FixesColsOff e z) :
+    (z.submatrix e e).det = z.det := by
+  change ((z.submatrix id e).submatrix e id).det = z.det
+  rw [hz.eq_one_add_mul_inclMatrix_transpose, submatrix_id_one_add_mul_inclMatrix_transpose,
+    ← inclMatrix_transpose_mul, Matrix.mul_add, inclMatrix_transpose_mul_self, det_one_add_mul_comm]
+
+/-- On a matrix fixing the columns outside `e`, checking that `w` is fixed after applying
+`φ` reduces to checking the columns indexed by `e`. -/
+lemma FixesColsOff.mul_map_submatrix_eq_iff {e : r ↪ N} {z : Matrix N N R}
+    (hz : FixesColsOff e z) (φ : R →+* S) (w : Matrix c N S) :
+    w * (z.submatrix id e).map φ = w * inclMatrix S e ↔ w * z.map φ = w := by
+  let u := (z - 1) * inclMatrix R e
+  have h_eq : z = 1 + u * (inclMatrix R e)ᵀ := hz.eq_one_add_mul_inclMatrix_transpose
+  rw [h_eq, submatrix_id_one_add_mul_inclMatrix_transpose]
+  -- Both equations express `w * u.map φ = 0`.
+  have h_w_all : w * (1 + u * (inclMatrix R e)ᵀ).map φ = w ↔ w * u.map φ = 0 := by
+    simp [Matrix.map_add, map_inclMatrix, Matrix.mul_add, transpose_map, ← w.mul_assoc,
+      (mul_left_injective_of_inv _ _ (inclMatrix_transpose_mul_self e)).eq_iff'
+        (Matrix.zero_mul _)]
+  rw [h_w_all]
+  simp [Matrix.map_add, map_inclMatrix, Matrix.mul_add]
+
 /-- The row stabilizer consists of `A` satisfying both `A * P = P` and `w * A.map φ = w`.
 Here `P = 1 - inclMatrix R e * (inclMatrix R e)ᵀ` projects off the columns indexed by `e`. The action
 on `P` is by left multiplication and the action on `w` is by right multiplication. -/
@@ -76,23 +111,9 @@ lemma columnDatum_mul_ite_eq_ite_mem_rowStabilizer (χ : MulChar R ℂ) (φ : R 
   -- matrix.
   have h_datum (hz : FixesColsOff e z) :
       columnDatum χ φ w e (z.submatrix id e) = if w * z.map φ = w then χ z.det else 0 := by
-    obtain ⟨u, rfl⟩ : ∃ u : Matrix N r R, z = 1 + u * (inclMatrix R e)ᵀ :=
-      ⟨(z - 1) * inclMatrix R e, by
-        linear_combination (norm := noncomm_ring [Matrix.mul_assoc]) hz⟩
-    -- For `z = 1 + u * (inclMatrix R e)ᵀ`: the columns `e` and their minor on the rows `e`.
-    have h_cols : (1 + u * (inclMatrix R e)ᵀ).submatrix id e = inclMatrix R e + u := by
-      simp [← mul_inclMatrix, Matrix.add_mul, Matrix.mul_assoc, inclMatrix_transpose_mul_self]
-    have h_det : ((inclMatrix R e + u).submatrix e id).det = (1 + u * (inclMatrix R e)ᵀ).det := by
-      rw [← inclMatrix_transpose_mul, Matrix.mul_add, inclMatrix_transpose_mul_self,
-        det_one_add_mul_comm]
-    -- Both conditions on `w` say `w * u.map φ = 0`, as `(inclMatrix S e)ᵀ` cancels on the right.
-    have h_w_cols : w * (inclMatrix R e + u).map φ = w * inclMatrix S e ↔ w * u.map φ = 0 := by
-      simp [Matrix.map_add, map_inclMatrix, Matrix.mul_add]
-    have h_w_all : w * (1 + u * (inclMatrix R e)ᵀ).map φ = w ↔ w * u.map φ = 0 := by
-      simp [Matrix.map_add, map_inclMatrix, Matrix.mul_add, transpose_map, ← w.mul_assoc,
-        (mul_left_injective_of_inv _ _ (inclMatrix_transpose_mul_self e)).eq_iff'
-          (Matrix.zero_mul _)]
-    simp only [columnDatum, h_cols, h_det, h_w_cols, h_w_all]
+    rw [columnDatum, hz.mul_map_submatrix_eq_iff φ w]
+    change (if w * z.map φ = w then χ (z.submatrix e e).det else 0) = _
+    rw [hz.det_submatrix_eq]
   have h_mem (Z : GL N R) :
       Z ∈ rowStabilizer φ w e ↔ FixesColsOff e Z.1 ∧ w * Z.1.map φ = w := .rfl
   split_ifs with h_fixes hz hz

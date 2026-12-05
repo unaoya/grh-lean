@@ -11,7 +11,7 @@ Source: new. A consequence of `HeckeColength.FrobeniusCycle.elementary_divisors`
 proof.
 -/
 
-open New Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
+open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
 
 @[expose] public section
 

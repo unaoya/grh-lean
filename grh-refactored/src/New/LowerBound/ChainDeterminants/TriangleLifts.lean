@@ -55,7 +55,7 @@ lemma flipPoly_map_conj_involutive (s : N → ℤˣ) (t : N' → ℤˣ)
 
 /-! ### Left and reversed pairs, descents and ascents -/
 
-variable {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i n : ℕ)
+variable {P : Parameters} (D : Data P) (z : Bool) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) (i n : ℕ)
 
 /-- The kernels at infinity of the node `(i, n)` of the triangle: that of the parameter `gridParam`
 for `b = false`, and that of its negative for `b = true`.
@@ -70,11 +70,6 @@ inverse of the character `gridChar ϑ (!z) (0 + i)` of the first lift `triangleL
 abbrev leftPairChar (M : Type) [Fintype M] : AutChar D.E :=
   oppositeChar (D.gridChar ϑ (!z) (0 + i)) M
 
-/-- The left pair uses the inverse edge character times the rank power of the splitting character. -/
-lemma leftPairChar_eq (M : Type) [Fintype M] :
-    D.leftPairChar z ϑ i M = (D.gridChar ϑ (!z) (0 + i) M)⁻¹ * upsilonU1 ^ card M :=
-  oppositeChar_eq _ _
-
 /-- Polynomial data at infinity for an edge from a node in column `n` to a node in column `n'`. -/
 abbrev EdgePoly (n' : ℕ) : Type :=
   MvPolynomial (NumberField.InfinitePlace D.E × D.GridIndex z 0 n' × D.GridIndex z 0 n) ℂ
@@ -82,18 +77,19 @@ abbrev EdgePoly (n' : ℕ) : Type :=
 /-- The polynomial `Φ` makes an edge (`IsEdgeFamily`) along the left pair, from the node
 `(i + 1, n)` to the node `(i, n + 1)`, with the characters `leftPairChar` of row `i`. -/
 abbrev IsLeftPair (Φ : D.EdgePoly z n (n + 1)) : Prop :=
-  IsEdgeFamily (fun ϑ : D.MFoldTwist ↦ D.leftPairChar z ϑ i) (D.triangleKernel z (i + 1) n)
+  IsEdgeFamily (fun ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m) ↦ D.leftPairChar z ϑ i) (D.triangleKernel z (i + 1) n)
     (D.triangleKernel z i (n + 1)) true Φ
 
 /-- The polynomial `Φ` makes an edge along the reversed pair, from the node `(i, n + 1)` to the
 node `(i + 1, n)`, each space with its character in `IsLeftPair`. -/
 abbrev IsReversedPair (Φ : D.EdgePoly z (n + 1) n) : Prop :=
-  IsEdgeFamily (fun ϑ : D.MFoldTwist ↦ D.leftPairChar z ϑ i) (D.triangleKernel z i (n + 1))
+  IsEdgeFamily (fun ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m) ↦ D.leftPairChar z ϑ i) (D.triangleKernel z i (n + 1))
     (D.triangleKernel z (i + 1) n) true Φ
 
 /-- The transposed lift along the left pair, from forms at the node `(i, n + 1)` to forms at the
 node `(i + 1, n)`, with polynomial `Φ` and finite datum `Ψ`. -/
-def triangleTransposedLift (Φ : D.EdgePoly z n (n + 1)) (Ψ : D.EdgeDatum z ϑ n (n + 1)) :
+def triangleTransposedLift (Φ : D.EdgePoly z n (n + 1)) (Ψ : Matrix (D.GridIndex z 0 (n + 1)) (D.GridIndex z 0 n)
+        (triangleModulus z ϑ).ResidueRing → ℂ) :
     D.TriangleForm z i (n + 1) →ₗ[ℂ] D.TriangleForm z (i + 1) n :=
   modTransposedLift (D.gridSpace (i + 1) z 0 n) (D.gridSpace i z 0 (n + 1)) (D.leftPairChar z ϑ i)
     Φ Ψ (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
@@ -101,7 +97,8 @@ def triangleTransposedLift (Φ : D.EdgePoly z n (n + 1)) (Ψ : D.EdgeDatum z ϑ 
 
 /-- The transposed lift along the reversed pair, from forms at the node `(i + 1, n)` to forms at the
 node `(i, n + 1)`, with polynomial `Φ` and finite datum `Ψ`. -/
-def triangleReversedLift (Φ : D.EdgePoly z (n + 1) n) (Ψ : D.EdgeDatum z ϑ (n + 1) n) :
+def triangleReversedLift (Φ : D.EdgePoly z (n + 1) n) (Ψ : Matrix (D.GridIndex z 0 n) (D.GridIndex z 0 (n + 1))
+        (triangleModulus z ϑ).ResidueRing → ℂ) :
     D.TriangleForm z (i + 1) n →ₗ[ℂ] D.TriangleForm z i (n + 1) :=
   modTransposedLift (D.gridSpace i z 0 (n + 1)) (D.gridSpace (i + 1) z 0 n) (D.leftPairChar z ϑ i)
     Φ Ψ (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n))
@@ -111,13 +108,15 @@ variable {i n}
 
 /-- The Fourier transform of the complex conjugate of a finite datum, a datum for the edge read
 backwards. -/
-def fourierDatum {n' : ℕ} (Ψ : D.EdgeDatum z ϑ n n') : D.EdgeDatum z ϑ n' n :=
+def fourierDatum {n' : ℕ} (Ψ : Matrix (D.GridIndex z 0 n') (D.GridIndex z 0 n)
+        (triangleModulus z ϑ).ResidueRing → ℂ) : Matrix (D.GridIndex z 0 n) (D.GridIndex z 0 n')
+        (triangleModulus z ϑ).ResidueRing → ℂ :=
   matrixFourier (triangleModulus z ϑ).primAddChar (star Ψ)
 
 /-- For `i + n < D.m`, the kernels, characters and polynomial of the lift from the node `(i, n)` to
 the node `(i, n + 1)` form an edge (`IsEdgeFamily`). -/
 lemma isEdgeFamily_triangleKernel (h_lt : i + n < D.m) :
-    IsEdgeFamily (fun ϑ : D.MFoldTwist ↦ D.gridChar ϑ (!z) (n + i)) (D.triangleKernel z i n)
+    IsEdgeFamily (fun ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m) ↦ D.gridChar ϑ (!z) (n + i)) (D.triangleKernel z i n)
       (D.triangleKernel z i (n + 1)) false (D.gridHarmonic i false (!z) (n + i) z 0 n 0 (n + 1)) :=
   isEdgeFamily_of_paramsCorrespond _ false (fun ϑ ↦ gridChar_hasWeight ϑ (!z) (n + i) _)
     (fun ϑ ↦ gridChar_hasWeight ϑ (!z) (n + i) _)

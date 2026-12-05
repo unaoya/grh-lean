@@ -143,7 +143,7 @@ natural number that the data assign to it. The number `D.liftWeight j σ`, the w
 character used in step `j` of the chain of theta lifts, is `κ(σ) + j Δ + Δ / 2`, where
 `Δ = D.gap = 2 r ^ 8` and `Δ / 2 = D.halfGap`. -/
 lemma liftWeight_eq (j : ℕ) (σ : D.Φ) : D.liftWeight j σ = D.weight σ + j * D.gap + D.halfGap := by
-  rw [liftWeight, shiftedWeight, gap]
+  rw [liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt, gap]
   ring
 
 /-- Increasing the index by `i` adds exactly `i * D.gap` to the weight. -/

@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators
 public import New.ThetaLift.PairLifts.CharacterLiftNorm -- shake: keep
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds
-public import New.NumberTheory.PrimeSums.LocalPrimeSums
+public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
 public import AutomorphicTheory.AutomorphicForm.General.ShortForms
 public import New.AutomorphicForm.Levels.SourceLevelMembership
 public import New.AutomorphicForm.SourceForms.RamificationProjection

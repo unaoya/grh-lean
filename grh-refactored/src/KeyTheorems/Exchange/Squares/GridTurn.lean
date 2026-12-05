@@ -10,7 +10,7 @@ public import KeyTheorems.Exchange.Squares.InvertibleCompletions
 Source: undetermined.
 -/
 
-open Exchange Function Matrix MatrixAlgebra New.Data
+open Exchange Function Matrix MatrixAlgebra
 
 @[expose] public section
 

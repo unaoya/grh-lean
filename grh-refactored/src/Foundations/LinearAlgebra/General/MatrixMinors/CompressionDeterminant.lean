@@ -18,7 +18,7 @@ and invariance of the determinant under conjugation.
 
 namespace MatrixAlgebra
 
-open Function Module LinearMap InnerProductSpace IsAlgClosed
+open Function Module LinearMap InnerProductSpace
 
 /-- Restrict `T` to the range of `u` and project its values orthogonally back to that range. -/
 noncomputable def compressToRange {U V : Type}
@@ -49,6 +49,23 @@ lemma normDet_sq_mul_det_compression {U V : Type}
   rw [h_comp, det_comp, LinearMap.det_conj, ← normDet_sq, RCLike.ofReal_pow]
   rfl
 
+/-- If the diagonal pairing of `T` on the image of an injective map never vanishes on a
+nonzero vector, the determinant of its compression to that image is nonzero. -/
+lemma det_compressToRange_ne_zero_of_inner_ne_zero
+    {U V : Type} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    (u : U →ₗ[ℂ] V) (hu : Injective u) (T : End ℂ V)
+    (h_inner : ∀ y : U, y ≠ 0 → inner ℂ (u y) (T (u y)) ≠ 0) :
+    (compressToRange u T).det ≠ 0 := by
+  let A := u.adjoint ∘ₗ T ∘ₗ u
+  have h_ker : ker A = ⊥ := by
+    refine ker_eq_bot'.2 fun y hy ↦ by_contra fun hy_ne ↦ ?_
+    have h_pairing : inner ℂ y (A y) = inner ℂ (u y) (T (u y)) :=
+      u.adjoint_inner_right y (T (u y))
+    exact h_inner y hy_ne (by rw [← h_pairing, hy, inner_zero_right])
+  have h_det : A.det ≠ 0 := fun h_zero ↦ (det_eq_zero_iff_ker_ne_bot.1 h_zero) h_ker
+  exact right_ne_zero_of_mul ((normDet_sq_mul_det_compression T hu).trans_ne h_det)
+
 /-- If the inner products induced by `T` on the image of `u` are `ρ` times those induced by
 `A` on the source, the Gram determinant of `u` times the determinant of the compression
 is `det A * ρ ^ finrank ℂ U`. -/
@@ -65,20 +82,19 @@ lemma normDet_sq_mul_det_compression_of_inner_eq_smul {U V : Type}
   rw [normDet_sq_mul_det_compression T hu, h_comp, LinearMap.det_smul]
   exact mul_comm _ _
 
-/-- If every eigenvalue `α` of `u` satisfies `‖f α‖ ≤ B`, then `‖f u.det‖ ≤ B ^ finrank ℂ L`.
-The determinant is the product of the roots of the characteristic polynomial, with multiplicity. -/
-lemma norm_map_det_le_pow {K L : Type} [NormedField K] [AddCommGroup L] [Module ℂ L]
-    [Module.Finite ℂ L] (f : ℂ →+* K) (u : End ℂ L) {B : ℝ}
-    (h_eigen : ∀ (α : ℂ) (z : L), u.HasEigenvector α z → ‖f α‖ ≤ B) :
-    ‖f u.det‖ ≤ B ^ finrank ℂ L := by
-  let N : ℂ →* ℝ := (normHom (α := K)).toMonoidHom.comp f.toMonoidHom
-  have h : N u.det ≤ B ^ finrank ℂ L := by
-    rw [End.det_eq_prod_roots_charpoly_of_splits (splits _), map_multiset_prod,
-      ← u.charpoly_natDegree, ← card_roots_eq_natDegree]
+/-- If the characteristic polynomial of `u` splits and every eigenvalue `α` satisfies
+`‖f α‖ ≤ B`, then `‖f u.det‖ ≤ B ^ finrank F L`. The determinant is the product of the roots
+of the characteristic polynomial, with multiplicity. -/
+lemma norm_map_det_le_pow {F K L : Type*} [Field F] [NormedField K] [AddCommGroup L]
+    [Module F L] [Module.Finite F L] (f : F →+* K) (u : End F L) (h_split : u.charpoly.Splits)
+    {B : ℝ} (h_eigen : ∀ α, u.HasEigenvalue α → ‖f α‖ ≤ B) :
+    ‖f u.det‖ ≤ B ^ finrank F L := by
+  let N : F →* ℝ := (normHom (α := K)).toMonoidHom.comp f.toMonoidHom
+  have h : N u.det ≤ B ^ finrank F L := by
+    rw [End.det_eq_prod_roots_charpoly_of_splits h_split, map_multiset_prod,
+      ← u.charpoly_natDegree, h_split.natDegree_eq_card_roots]
     refine Multiset.prod_map_le_pow_card (fun α _ ↦ norm_nonneg (f α)) fun α hα ↦ ?_
-    obtain ⟨z, hz⟩ := ((End.hasEigenvalue_iff_isRoot_charpoly u α).2
-      (Polynomial.isRoot_of_mem_roots hα)).exists_hasEigenvector
-    exact h_eigen α z hz
+    exact h_eigen α ((End.hasEigenvalue_iff_isRoot_charpoly u α).2 (Polynomial.isRoot_of_mem_roots hα))
   exact h
 
 /-- When the pullback pairing for `T` is `ρ` times the pairing for `A`, multiplying the

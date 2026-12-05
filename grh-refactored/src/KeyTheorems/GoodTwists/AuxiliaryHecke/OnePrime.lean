@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
 
+import Foundations.LinearAlgebra.General.Groups.Transfer
+
 /-!
 # Norms, logarithms and first-order deformations of the norm
 
@@ -254,6 +256,17 @@ lemma familyCofactor_spec {𝒜 : J → Subring R}
       familyCoeff]
   · rw [← commutingProd_update, familyCoeff, piecewise_insert]
 
+/-- The norm of the factor `Γ j`, viewed in its coefficient subring `𝒜 j`. -/
+def factorNorm (ρ : (∀ j : J, Γ j) →* R) {𝒜 : J → Subring R}
+    (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) (j : J) : 𝒜 j :=
+  ⟨∑ g : Γ j, ρ (Pi.mulSingle j g), sum_mem fun g _ ↦ hρ j g⟩
+
+omit [Fintype J] in
+/-- In the ambient ring, the norm of `Γ j` is the sum of `ρ` over that factor. -/
+lemma coe_factorNorm (ρ : (∀ j : J, Γ j) →* R) {𝒜 : J → Subring R}
+    (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) (j : J) :
+    (factorNorm ρ hρ j : R) = ∑ g : Γ j, ρ (Pi.mulSingle j g) := rfl
+
 /-- The coefficient at a set `S` of variables in the product `∏ (Nm j + α j * der j)`.
 Here `Nm j` is the sum of `ρ` over the factor `Γ j`, and the two coefficients for each `j`
 lie in `𝒜 j`. Factors with distinct indices commute. -/
@@ -261,18 +274,14 @@ noncomputable def normFamilyCoefficients (ρ : (∀ j : J, Γ j) →* R) (𝒜 :
     (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
     (h_der : ∀ j : J, der j ∈ 𝒜 j) : Finset J → R :=
-  let Nm (j : J) : 𝒜 j := ⟨∑ g : Γ j, ρ (Pi.mulSingle j g), sum_mem fun g _ ↦ hρ j g⟩
-  let der' (j : J) : 𝒜 j := ⟨der j, h_der j⟩
-  familyCoeff h𝒜 Nm der'
+  familyCoeff h𝒜 (factorNorm ρ hρ) (fun j ↦ ⟨der j, h_der j⟩)
 
 /-- The explicit cofactor in the recurrence for `normFamilyCoefficients`. -/
 noncomputable def normFamilyCofactor (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
     (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
     (h_der : ∀ j : J, der j ∈ 𝒜 j) (S : Finset J) (j : J) : R :=
-  let Nm (j : J) : 𝒜 j := ⟨∑ g : Γ j, ρ (Pi.mulSingle j g), sum_mem fun g _ ↦ hρ j g⟩
-  let der' (j : J) : 𝒜 j := ⟨der j, h_der j⟩
-  familyCofactor h𝒜 Nm der' S j
+  familyCofactor h𝒜 (factorNorm ρ hρ) (fun i ↦ ⟨der i, h_der i⟩) S j
 
 /-- An element that commutes with each coefficient subring commutes with every coefficient. -/
 lemma commute_normFamilyCoefficients
@@ -291,7 +300,7 @@ lemma normFamilyCoefficients_empty
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
     (h_der : ∀ j : J, der j ∈ 𝒜 j) :
     normFamilyCoefficients ρ 𝒜 h𝒜 hρ h_der ∅ = ∑ g : (j : J) → Γ j, ρ g :=
-  familyCoeff_empty ρ h𝒜 hρ (fun _ ↦ rfl) _
+  familyCoeff_empty ρ h𝒜 hρ (coe_factorNorm ρ hρ) _
 
 /-- Inserting `j` replaces the norm of the factor `Γ j` by its derivative. -/
 lemma normFamilyCoefficients_cofactor
@@ -304,7 +313,7 @@ lemma normFamilyCoefficients_cofactor
         normFamilyCofactor ρ 𝒜 h𝒜 hρ h_der S j * ∑ g : Γ j, ρ (Pi.mulSingle j g) ∧
       normFamilyCoefficients ρ 𝒜 h𝒜 hρ h_der (insert j S) =
         normFamilyCofactor ρ 𝒜 h𝒜 hρ h_der S j * der j :=
-  familyCofactor_spec h𝒜 _ _ hj
+  familyCofactor_spec h𝒜 (factorNorm ρ hρ) (fun i ↦ ⟨der i, h_der i⟩) hj
 
 /-- For `j ∉ S`, the coefficient of `∏_{i ∈ S} X i` in `G (t - X j r)` is `t` times that in `G`. -/
 lemma coeff_mul_C_sub_X_mul_C_of_notMem {J T : Type*} [CommRing T] (G : MvPolynomial J T)
@@ -593,11 +602,9 @@ the character `g ↦ g 0 0` of the stabiliser in `GL_N(F)` of the line of the fi
 transfer of `l ∘ firstEntry` to `GL_N(F)` is `l ∘ det`. -/
 lemma transfer_comp_firstEntry {A : Type*} [CommGroup A] (l : Fˣ →* A) :
     (l.comp (firstEntry (N := N))).transfer = l.comp GeneralLinearGroup.det := by
-  -- The transfer is a product over the cosets, and `l` commutes with products.
+  rw [MonoidHom.transfer_comp]
   ext g
-  rw [MonoidHom.comp_apply, ← transfer_firstEntry, MonoidHom.transfer_def _ default,
-    MonoidHom.transfer_def _ default]
-  simp [Subgroup.leftTransversals.diff, map_prod]
+  exact congrArg l (transfer_firstEntry g)
 
 end FiniteField
 

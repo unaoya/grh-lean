@@ -16,13 +16,13 @@ unity.
 Source: new. Letters of Kummer charts for a CM field, used in the local bounds of this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
 open GoodTwists
 
-open New Selmer Period Lift CoeffRing Module Nat NeZero NumberField Data Finset
+open Selmer Period Lift CoeffRing Module Nat NeZero NumberField Finset
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- A relation between two letters determines the action on roots of unity: if `ζ` in `O` is a

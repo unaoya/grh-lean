@@ -20,79 +20,72 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 open ProductFormula
 
-namespace New.Data
+namespace ClassField
 
-/-!
-## Lifts, ramified pairs, main pairs and regular families
+/-- At each prime and embedding, the twist has prime-to-`p` modulus and the inverse
+L-value ratios of ramified critical pairs have the given logarithmic bound.
+This generalizes `New.Data.HasCoprimeModuliAndInverseRatioBounds`. -/
+structure HasCoprimeModuliAndInverseRatioBounds
+    {E : Type} [Field E] [CMType E] {levelModulus m : ℕ}
+    (allowed : Set (FinPlace E)) (pointUpper : ℕ) (weightUpper : ℝ)
+    (θ : PrimePadicIso → MFoldTwist E levelModulus m) (ratioBound : ℕ → ℝ) : Prop where
+  /-- The norm of the modulus of `θ ι` is prime to the prime of `ι`. -/
+  coprime (ι : PrimePadicIso) : Nat.Coprime ι.prime (θ ι).normQ
+  /-- The bound at `ι` for the inverse ratio of the `j`-th power, with either sign. -/
+  norm_inv_ratio_le (ι : PrimePadicIso) (j : ↥(Set.Icc 1 m))
+    (pair : CriticalPair E allowed pointUpper weightUpper) (s : ℤˣ) (hp : pair.IsRamified) :
+    ‖ι.iso (pair.ratio ((θ ι).powTwist j).toTameChar s)⁻¹‖ ≤ Real.exp (ratioBound ι.prime)
 
-Valuations at an embedding `ι : ℂ ≃ ℚ̄_p` are written as norms:
-`v_ι(y) ≥ -β_p` reads `‖ι y‖ ≤ exp (β_p log p)`.
--/
+end ClassField
 
-section FitTwists
+namespace ThetaLift.Selmer
 
-open Set Selmer
-
-variable {P : Parameters} (D : Data P)
-
-open scoped Classical in
-/-- Let `Z` be the space of lifts from `W_j` for the twist `ϑ`, the range of `D.goodLift ϑ j` in the
-forms on the space `V` of the lift datum `D.descentPair ϑ j`, and let `pr` be the orthogonal
-projection to `Z`. Some operator `Λ` on `Z` has `log |ι (det Λ)| ≥ -(dim Z) r β` for `r = D.r`,
-and makes `Λ (pr y)` integral at `ι` for every form `y` integral at `ι` and orthogonal to the
-false lifts. A form is integral (`IntegralForm`) if all its values lie in the unit ball of the
-`p`-adic gauge at `ι`. The false lifts (`IsOrthogonalToFalseLifts`) are the forms orthogonal to `Z`,
-in the image of the idempotent `D.e₀`, that are killed by the Hecke polynomial at its test value at
-some split place off the level. -/
-def ClearsProjection {p : ℕ} [Fact p.Prime] (embedding : ℂ ≃+* PadicAlgCl p) (ϑ : D.Twist) (j : ℕ)
-    (β : ℝ) : Prop :=
-  ∃ Λ : Module.End ℂ (D.goodLift ϑ j).range,
-    Selmer.ClearsProjectionAt embedding (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).range β Λ
-
-/-- At the given embedding, the determinant which clears the projection to all lifts has the
-logarithmic allowance `projectionBound`. The main-pair projection pairings have
-logarithmic bound `mainPairBound`.
-The former name `HasDenominatorsLe` referred to the common role of these two bounds in clearing
-lift denominators. -/
-structure HasProjectionAndPairingBounds {p : ℕ} [Fact p.Prime] (embedding : ℂ ≃+* PadicAlgCl p) (ϑ : D.Twist) (j : ℕ)
+/-- The projection to `Z` is cleared by an operator with controlled determinant.
+On test forms the projection to each specified lift line has bounded pairing.
+This generalizes `New.Data.HasProjectionAndPairingBounds`. -/
+structure HasProjectionAndPairingBounds
+    {E r n Pair : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {pairRank : Pair → Type} [∀ a, Fintype (pairRank a)] [∀ a, DecidableEq (pairRank a)]
+    {p : ℕ} [Fact p.Prime] (embedding : ℂ ≃+* PadicAlgCl p)
+    (O : DescentPair E r n) (e₀ : MonoidAlgebra ℂ (O.ChosenGL r))
+    (Z : Submodule ℂ O.FormV) (pairData : ∀ a, LValueData E (pairRank a))
+    (liftVector : ∀ a, (pairData a).descentPair.FormV)
     (projectionBound mainPairBound : ℝ) : Prop where
   /-- An operator of controlled determinant clears the denominator of the projection. -/
-  clearsProjection : D.ClearsProjection embedding ϑ j projectionBound
-  /-- For a main pair for `j` and two test forms (`IsTestForm`: integral above `p` and orthogonal to
-  the false lifts in the kernel of the adjoint of the lift), the inner product of the projections to
-  the line of the lift of the constant function, with the vacuum and derivative scales, has norm at most
-  `exp mainPairBound` at the given embedding. -/
-  mainPair (pair : D.CriticalPair) (hp : pair.IsMainPair j)
-    {Ξ Ξ' : (pair.lValueData hp.hasLiftRank ϑ).descentPair.FormV}
-    (hΞ : (pair.lValueData hp.hasLiftRank ϑ).descentPair.IsTestForm p Ξ)
-    (hΞ' : (pair.lValueData hp.hasLiftRank ϑ).descentPair.IsTestForm p Ξ') :
-    ‖embedding (inner ℂ ((ℂ ∙ CriticalPair.normalizedPairLift hp.hasLiftRank ϑ).starProjection Ξ)
-      ((ℂ ∙ CriticalPair.normalizedPairLift hp.hasLiftRank ϑ).starProjection Ξ'))‖ ≤ Real.exp mainPairBound
+  clearsProjection : ∃ Λ : Module.End ℂ Z,
+    ClearsProjectionAt embedding O e₀ Z projectionBound Λ
+  /-- The pairings of the projections of test forms to the chosen lift line are bounded. -/
+  mainPair (a : Pair) {Ξ Ξ' : (pairData a).descentPair.FormV}
+    (hΞ : (pairData a).descentPair.IsTestForm p Ξ)
+    (hΞ' : (pairData a).descentPair.IsTestForm p Ξ') :
+    ‖embedding (inner ℂ ((ℂ ∙ liftVector a).starProjection Ξ)
+      ((ℂ ∙ liftVector a).starProjection Ξ'))‖ ≤ Real.exp mainPairBound
 
-/-- At each prime and embedding, the twist has prime-to-`p` modulus and its ramified inverse
-ratios have the indicated logarithmic norm bound.
-The former name `HasSmallRatios` referred to the small norms of inverse ratios used to choose
-twists. -/
-structure HasCoprimeModuliAndInverseRatioBounds (θ : PrimePadicIso → D.MFoldTwist) (ratioBound : ℕ → ℝ) : Prop where
-  /-- The norm of the modulus of `θ ι` is prime to the prime of `ι`. -/
-  coprime (ι : PrimePadicIso) : Nat.Coprime ι.1 (θ ι).normQ
-  /-- The bound at `ι` for the inverse ratio of the `j`-th power, with either sign. -/
-  norm_inv_ratio_le (ι : PrimePadicIso) (j : D.LiftIndex) (pair : D.CriticalPair)
-    (s : ℤˣ) (hp : pair.IsRamified) :
-    ‖ι.iso (pair.ratio ((θ ι).powTwist j) s)⁻¹‖ ≤ Real.exp (ratioBound ι.prime)
-
-/-- A family satisfying the three local bounds: one for the inverse ratio, one for the
-projection to all lifts, and one for the pairings at the main pairs.
-The former name `IsRegularFamily` referred to a family of twists with the local estimates
-required for the height bounds. -/
-structure HasPrimewiseTwistBounds (θ : PrimePadicIso → D.MFoldTwist)
+/-- At each prime and power, the twist satisfies the inverse-ratio bound and the two
+projection bounds for the supplied lift spaces and main-pair vectors.
+This generalizes `New.Data.HasPrimewiseTwistBounds`. -/
+structure HasPrimewiseTwistBounds
+    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {levelModulus m : ℕ}
+    {Pair : ↥(Set.Icc 1 m) → Type} {pairRank : ∀ j, Pair j → Type}
+    [∀ j a, Fintype (pairRank j a)] [∀ j a, DecidableEq (pairRank j a)]
+    (allowed : Set (FinPlace E)) (pointUpper : ℕ) (weightUpper : ℝ)
+    (θ : PrimePadicIso → ClassField.MFoldTwist E levelModulus m)
+    (descent : ClassField.TameChar E levelModulus → ↥(Set.Icc 1 m) → DescentPair E r n)
+    (levelElement : ∀ ϑ j, MonoidAlgebra ℂ ((descent ϑ j).ChosenGL r))
+    (liftRange : ∀ ϑ j, Submodule ℂ (descent ϑ j).FormV)
+    (pairData : ∀ (_ : ClassField.TameChar E levelModulus) j (a : Pair j),
+      LValueData E (pairRank j a))
+    (liftVector : ∀ ϑ j a, (pairData ϑ j a).descentPair.FormV)
     (ratioBound projectionBound mainPairBound : ℕ → ℝ) : Prop
-    extends D.HasCoprimeModuliAndInverseRatioBounds θ ratioBound where
-  /-- The two denominator estimates at the specified embedding and power. -/
-  hasDenominatorsLe (j : D.LiftIndex) (ι : PrimePadicIso) :
-    D.HasProjectionAndPairingBounds ι.2 ((θ ι).powTwist j) j
-      (projectionBound ι.prime) (mainPairBound ι.prime)
+    extends toHasCoprimeModuliAndInverseRatioBounds :
+      ClassField.HasCoprimeModuliAndInverseRatioBounds allowed pointUpper weightUpper θ ratioBound where
+  /-- The two projection estimates at the specified embedding and power. -/
+  hasDenominatorsLe (j : ↥(Set.Icc 1 m)) (ι : PrimePadicIso) :
+    let ϑ := ((θ ι).powTwist j).toTameChar
+    HasProjectionAndPairingBounds ι.2 (descent ϑ j) (levelElement ϑ j) (liftRange ϑ j)
+      (pairData ϑ j) (liftVector ϑ j) (projectionBound ι.prime) (mainPairBound ι.prime)
 
-end FitTwists
-
-end New.Data
+end ThetaLift.Selmer

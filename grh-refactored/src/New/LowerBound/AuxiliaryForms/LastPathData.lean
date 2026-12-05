@@ -1,11 +1,14 @@
 module
 
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AlgebraicLevelFamilies
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BranchingPairingBounds
 public import AutomorphicTheory.ThetaLift.Grid.EdgeVacuumData
 public import AutomorphicTheory.ThetaLift.Grid.NodeLevelIndex
+public import AutomorphicTheory.ThetaLift.Grid.PathWeights
 public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
 public import New.LowerBound.AuxiliaryForms.GridFirstColumns
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
+public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
 
 /-!
 # Interlacing weights and the last path datum
@@ -55,270 +58,124 @@ lemma le_div_two_add_of_paramsCorrespond {γ γ' : InfinitePlace E → ℤ} {l :
 
 end New.Exchange
 
-namespace New.Data
+namespace DiscreteSeries
 
-/-!
-## The last path: weights, levels, kernels and the finite sum
+/-- Increasing the rank by twice the step and the lift weight by the gap
+changes the determinant weight by the step minus the gap. -/
+lemma gridWeightAt_eq_add_gap_sub_step (z : Bool) (r w step gap : ℕ) (h_step : step ≤ gap) :
+    gridWeightAt z r w = gridWeightAt z (r + 2 * step) (w + gap) + (gap - step : ℕ) := by
+  unfold gridWeightAt
+  omega
 
-On the last path all spaces are positive definite. Its two halves run through the nodes `(z, j, m)`,
-`j ≤ m`, which are the spaces `Y^j_m` and `Ỹ^m_j`.
--/
+end DiscreteSeries
 
-section LastPathDefs
+namespace ThetaLift
 
-open Fintype Subgroup Exchange Matrix
+open Fintype
+open NumberField (InfinitePlace)
 
-variable {P : Parameters} (D : Data P) (z : Bool) (j : ℕ)
+/-- The initial regular parameter determines the short columns. At every later
+rank the prescribed column multiplicity is the same step. -/
+def lastPathColumnsFromHalves {Φ : Type} (n : ℕ → Type)
+    [∀ j, Fintype (n j)] [DecidableEq (n 0)]
+    (step : ℕ) (e : Φ → ℤ) (l : Φ → n 0 → ℤ) : Φ → ℕ → ℕ :=
+  columnsFromHalves (fun _ ↦ (Set.range fun j ↦ card (n j)).indicator (fun _ ↦ step)) e l
 
-/-- The index type of the space at the node `(z, j, m)` of the last path, which is `Y^j_m` if
-`z = false` and `Ỹ^m_j` if `z = true`. Here `D` is a choice of admissible data for the parameters
-`P`, `m = D.m` is the number of lifts, and `GridIndex` indexes the coordinates at a node. -/
-abbrev LastPathIndex : Type := D.GridIndex z j D.m
+/-- The sorted halves of the initial definite parameter determine its columns.
+Prescribed column multiplicities at higher ranks propagate this weight along the path. -/
+lemma pathWeights_of_columnsFromHalves
+    {E : Type} [Field E] [NumberField E] {ι : ℕ → Type}
+    [∀ j, Fintype (ι j)] [DecidableEq (ι 0)]
+    (lowerWeight upperWeight : ℕ → InfinitePlace E → ℤ)
+    (l : ∀ j, InfinitePlace E → ι j → ℤ) {s : ι 0 → ℤˣ} {m d c : ℕ}
+    (hm : 1 ≤ m) (h_rank : StrictMono fun j ↦ card (ι j))
+    (h_gap : ∀ w, (toHCParam s (l 0 w)).HasGap c)
+    (h_weight : ∀ j w, lowerWeight j w = upperWeight (j + 1) w + d)
+    (h_edge : ∀ j, j + 1 ≤ m →
+      ParamsCorrespond (lowerWeight j) (upperWeight j) (l j) (l (j + 1)) 1 1) :
+    let κ := lastPathColumnsFromHalves ι d (upperWeight 0) (l 0)
+    (∀ j, IsLiftWeight (ι j) (ι (j + 1)) κ (upperWeight j)
+      (liftSourceDetExp (ι j) κ (upperWeight j))) ∧
+    (∀ j, lowerWeight j = liftSourceDetExp (ι (j + 1)) κ (upperWeight (j + 1))) ∧
+    ∀ j ≤ m, IsHCParam κ (liftSourceDetExp (ι j) κ (upperWeight j)) (l j) := by
+  dsimp only [lastPathColumnsFromHalves]
+  obtain ⟨h_first, h_above⟩ := columnsFromHalves_spec
+    (fun _ ↦ (Set.range fun j ↦ card (ι j)).indicator (fun _ ↦ d)) h_gap
+    (New.Exchange.le_div_two_add_of_paramsCorrespond (h_edge 0 hm) (h_rank one_pos))
+  exact pathWeights_of_columnMultiplicities _ lowerWeight upperWeight l
+    h_rank h_above h_weight h_first h_edge
 
-/-- Column multiplicities on the last path. The sorted gaps of the initial parameter give these multiplicities, with extra columns at the subsequent ranks. -/
-def lastPathColumns : D.Φ → ℕ → ℕ :=
-  columnsFromHalves (fun _ ↦ (Set.range fun j ↦ card (D.LastPathIndex z j)).indicator
-    fun _ ↦ D.gap - D.t - z.toNat) (D.gridWeight z 0 (D.LastPathIndex z 1))
-    (-D.gridParam z 0 0 D.m)
+/-- One rank step and one weight step propagate the column data along a grid row.
+The comparison between layers two steps apart gives the determinant shift. -/
+lemma lastPathWeights_of_gridStages
+    {E : Type} [Field E] [NumberField E] {n : ℕ → Type}
+    [∀ j, Fintype (n j)] [DecidableEq (n 0)]
+    {s : n 0 → ℤˣ} (z : Bool) (t gap m : ℕ)
+    (weight : ℕ → InfinitePlace E → ℕ) (l : ∀ j, InfinitePlace E → n j → ℤ)
+    (ht : 0 < t) (hm : 1 ≤ m)
+    (h_rank : ∀ j, card (n (j + 1)) = card (n j) + (t + z.toNat))
+    (h_step : t + z.toNat ≤ gap)
+    (h_weight : ∀ j w, weight (j + 1) w = weight j w + gap)
+    (h_gap : ∀ w, (toHCParam s (l 0 w)).HasGap gap)
+    (h_edge : ∀ j, j + 1 ≤ m →
+      ParamsCorrespond
+        (fun w ↦ gridWeightAt z (card (n j)) (weight j w))
+        (fun w ↦ gridWeightAt z (card (n (j + 1))) (weight j w)) (l j) (l (j + 1)) 1 1) :
+    let lower (j : ℕ) (w : InfinitePlace E) := gridWeightAt z (card (n j)) (weight j w)
+    let upper (j : ℕ) (w : InfinitePlace E) := gridWeightAt z (card (n (j + 1))) (weight j w)
+    let κ := lastPathColumnsFromHalves n (gap - t - z.toNat) (upper 0) (l 0)
+    (∀ j, IsLiftWeight (n j) (n (j + 1)) κ (upper j)
+      (liftSourceDetExp (n j) κ (upper j))) ∧
+    (∀ j, lower j = liftSourceDetExp (n (j + 1)) κ (upper (j + 1))) ∧
+    ∀ j ≤ m, IsHCParam κ (liftSourceDetExp (n j) κ (upper j)) (l j) := by
+  intro lower upper κ
+  have h_mono : StrictMono fun j ↦ card (n j) :=
+    strictMono_nat_of_lt_succ fun j ↦ by
+      rw [h_rank]
+      omega
+  refine pathWeights_of_columnsFromHalves (s := s) (m := m) (d := gap - t - z.toNat) (c := gap)
+    lower upper l hm h_mono h_gap ?_ h_edge
+  intro j w
+  have h_rank_two : card (n (j + 1 + 1)) = card (n j) + 2 * (t + z.toNat) := by
+    rw [h_rank (j + 1), h_rank j]
+    ring
+  dsimp only [lower, upper]
+  rw [h_rank_two, h_weight, Nat.sub_sub]
+  exact gridWeightAt_eq_add_gap_sub_step z _ _ _ _ h_step
 
-/-- Determinant powers on the last path. The determinant power is the upper-end weight plus the multiplicity at the current rank. -/
-def lastPathDetExp (j : ℕ) (τ : D.Φ) : ℤ :=
-  D.gridWeight z j (D.LastPathIndex z (j + 1)) τ + D.lastPathColumns z τ (card (D.LastPathIndex z j))
+/-- The weighted class integral of pairs of terminal forms, evaluated at a finite point
+of the lower group and at its translated block embedding in the upper group. -/
+def branchingClassPeriod {E α : Type} [Field E] [CMType E] {n : Bool → Type}
+    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)] [Nonempty (n false)]
+    {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
+    {e : Bool → NumberField.InfinitePlace E → ℤ}
+    {l : NumberField.InfinitePlace E → n false → ℤ}
+    (support : Finset α) (Ψ : α → ℂ) (K : Subgroup (Gf E (n false)))
+    (σ : n false ⊕ Unit ≃ n true) (hl : IsHCParam (κ false) (e false) (-l))
+    (point : Gf E (n false) → Gf E (n true))
+    (terminal : α → (z : Bool) → AlgForm (n z) (κ z) (e z)) : ℂ :=
+  ∑ S ∈ support, Ψ S * classIntegral stdRatPoints K fun g ↦
+    branchingPairingBilin σ (κ true) (e true) hl ((terminal S false).val g)
+      ((terminal S true).val (point g))
 
-/-- The last-path columns and determinant powers satisfy the lift-weight law on every edge.
-At node `i`, the grid weight at the old rank equals `D.lastPathDetExp z (i + 1)`.
-For `i ≤ D.m`, the Harish-Chandra parameter of these columns and powers is
-`-D.gridParam z 0 i D.m`. -/
-theorem lastPathWeights_spec :
-    (∀ i : ℕ, IsLiftWeight (D.LastPathIndex z i) (D.LastPathIndex z (i + 1)) (D.lastPathColumns z)
-      (D.gridWeight z i (D.LastPathIndex z (i + 1))) (D.lastPathDetExp z i)) ∧
-    (∀ i : ℕ, D.gridWeight z i (D.LastPathIndex z i) = D.lastPathDetExp z (i + 1)) ∧
-    ∀ i ≤ D.m, IsHCParam (D.lastPathColumns z) (D.lastPathDetExp z i) (-D.gridParam z 0 i D.m) := by
-  -- Choose `κ` to fit the parameter at `j = 0`, with `D.gap - D.t - z` columns of each height
-  -- `card (ι j)`, `j ≥ 1`, and no other columns higher than `card (ι 0)`. The parameters at larger
-  -- `j` follow by induction: across an edge where the weight lifts, parameters correspond exactly
-  -- when the second is that of the new weight.
-  let ι : ℕ → Type := D.LastPathIndex z
-  have h_edge (j : ℕ) (hj : j + 1 ≤ D.m) :
-      ParamsCorrespond (D.gridWeight z j (ι j)) (D.gridWeight z j (ι (j + 1)))
-        (-D.gridParam z 0 j D.m) (-D.gridParam z 0 (j + 1) D.m) 1 1 := by
-    simpa [gridSigns_eq_one] using D.paramsCorrespond_grid_succ_left z j D.m hj le_rfl
-  have h_mono : StrictMono fun j ↦ card (ι j) :=
-    strictMono_nat_of_lt_succ (by simp [ι, card_gridIndex, D.t_odd.pos])
-  have hm : 1 ≤ D.m := D.nat_le_of_hasLogBound
-  let κ₁ : ℕ → ℕ := (Set.range fun j ↦ card (ι j)).indicator fun _ ↦ D.gap - D.t - z.toNat
-  let κ := D.lastPathColumns z
-  let e := D.lastPathDetExp z
-  obtain ⟨h_param, h_above⟩ := columnsFromHalves_spec (fun _ ↦ κ₁)
-    (fun w ↦ (D.hasGap_gridParam w z 0 0 D.m).neg)
-    (le_div_two_add_of_paramsCorrespond (h_edge 0 hm) (h_mono one_pos))
-  change IsHCParam κ (e 0) _ at h_param
-  change ∀ w : D.Φ, ∀ k > card (ι 0), κ w k = κ₁ k at h_above
-  have h_up (j : ℕ) :
-      IsLiftWeight (ι j) (ι (j + 1)) κ (D.gridWeight z j (ι (j + 1))) (e j) := by
-    refine ⟨fun τ ↦ ⟨(h_mono j.lt_add_one).le, fun k hk ↦ ?_⟩, h_mono j.lt_add_one, rfl⟩
-    obtain ⟨h_lower, h_upper⟩ := Finset.mem_Ioo.1 hk
-    have h_not_rank (i : ℕ) : card (ι i) ≠ k :=
-      h_mono.monotone.ne_of_lt_of_lt_nat j h_lower h_upper i
-    rw [h_above τ k ((h_mono.monotone j.zero_le).trans_lt h_lower)]
-    simp [κ₁, h_not_rank]
-  have h_next (j : ℕ) : D.gridWeight z j (ι j) = e (j + 1) := by
-    ext τ
-    have h_columns : κ τ (card (ι (j + 1))) = D.gap - D.t - z.toNat := by
-      simp [h_above τ _ (h_mono j.succ_pos), κ₁]
-    change _ = D.gridWeight z (j + 1) (ι (j + 1 + 1)) τ + κ τ (card (ι (j + 1)))
-    rw [h_columns]
-    -- `D.liftWeight` grows by `D.gap` from `j + 1` to `j + 2`, and half the rank by `D.t + z` in
-    -- two steps.
-    simp only [gridWeight, card_gridIndex, ι]
-    cases z <;> grind
-  refine ⟨h_up, h_next, fun j hj ↦ ?_⟩
-  induction j with
-  | zero => exact h_param
-  | succ j ih =>
-    change IsHCParam κ (e (j + 1)) _
-    rw [← h_next j]
-    exact ((ih (by lia)).paramsCorrespond_iff (h_up j)).1 (h_edge j hj)
+/-- A node in a nonzero column is standard when the signs are positive and its lower
+first-column space is standard. All other spaces in the column are signed coordinate spaces. -/
+lemma isStd_gridNodeSpace_succ {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
+    {ι : Bool → ℕ → ℕ → Type} [∀ z i j, Fintype (ι z i j)] [∀ z i j, DecidableEq (ι z i j)]
+    (ε : (z : Bool) → ℕ → (i j : ℕ) → ι z i j → ℤˣ)
+    (lowerColumn : ∀ j, Space E (ι false 0 j) (ε false 0 0 j))
+    (upperOrigin : Space E (ι true 0 0) (ε true 0 0 0))
+    (h_origin : ∀ z o, -(ε z o 0 0) = ε z (o + 1) 0 0)
+    {z : Bool} {i j : ℕ} (h_col : (lowerColumn (j + 1)).IsStd)
+    (h_sign : ε z 0 i (j + 1) = 1) :
+    (gridNodeSpace ε lowerColumn upperOrigin h_origin 0 z i (j + 1)).IsStd := by
+  cases i with
+  | zero =>
+    cases z
+    · exact h_col
+    · exact isStd_signedSpace h_sign
+  | succ i => cases z <;> exact isStd_signedSpace h_sign
 
-/-- The weight at the node `(z, j, m)` goes up to the rank of the node `(z, j + 1, m)`, along the
-weight at the upper end of the character of the edge between them. -/
-lemma isLiftWeight_lastPathColumns :
-    IsLiftWeight (D.LastPathIndex z j) (D.LastPathIndex z (j + 1)) (D.lastPathColumns z)
-      (D.gridWeight z j (D.LastPathIndex z (j + 1))) (D.lastPathDetExp z j) := by
-  exact (D.lastPathWeights_spec z).1 j
-
-/-- The weight at the lower end of the character of the edge from `(z, j, m)` to `(z, j + 1, m)` is
-the exponent of the determinant at `(z, j + 1, m)`. -/
-lemma gridWeight_eq_lastPathDetExp :
-    D.gridWeight z j (D.LastPathIndex z j) = D.lastPathDetExp z (j + 1) := by
-  exact (D.lastPathWeights_spec z).2.1 j
-
-/-- For `j ≤ m`, the weight at the node `(z, j, m)` has the doubled Harish-Chandra parameter
-`-gridParam z 0 j m`. -/
-lemma isHCParam_lastPathColumns {j : ℕ} (hj : j ≤ D.m) :
-    IsHCParam (D.lastPathColumns z) (D.lastPathDetExp z j) (-D.gridParam z 0 j D.m) := by
-  exact (D.lastPathWeights_spec z).2.2 j hj
-
-/-- Values at `(z, j, m)` are Weyl coordinates in the basis of `lastPathColumns`. An algebraic
-form evaluated at an adelic point therefore has this same coordinate type. -/
-abbrev LastPathVector : Type := WeylIndex (D.LastPathIndex z j) (D.lastPathColumns z) → ℂ
-
-/-- Algebraic forms at the node `(z, j, m)`, of the weight given by `lastPathColumns` and
-`lastPathDetExp`. -/
-abbrev LastPathForm : Type := AlgForm (D.LastPathIndex z j) (D.lastPathColumns z)
-  (D.lastPathDetExp z j)
-
-/-- Finite data for the theta lift along the edge from `(z, j, m)` to `(z, j + 1, m)`. In the space
-of data on the matrices (`hom`) between the standard spaces of the two ranks, this is the span
-(`finitePart`) of the translates of the vacuum under the finite Heisenberg operators. The theta
-kernel uses this `finitePart` directly when tensoring with the real Fock vector. -/
-abbrev LastPathFiniteDatum : Type :=
-  ((stdSpace D.E (D.LastPathIndex z j)).hom (stdSpace D.E (D.LastPathIndex z (j + 1)))).finitePart
-
-/-- The normalized integer branching matrix is a branching pairing for the weights and
-parameters at the nodes `(true, m, m)` and `(false, m, m)`. -/
-lemma isBranchingPairing_lastPathBranching :
-    IsBranchingPairing (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
-      (D.lastPathDetExp true D.m)
-      (D.lastPathDetExp false D.m)
-      (D.gridParam false 0 D.m D.m) (-D.gridParam true 0 D.m D.m)
-      (branchingPairingMatrix (D.gridDiagEquiv D.m) (D.lastPathColumns true) (D.lastPathDetExp true D.m)
-        (D.isHCParam_lastPathColumns false le_rfl))
-      (fun g ↦ branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (D.lastPathColumns true)
-        (D.lastPathDetExp true D.m) (D.gridParam false 0 D.m D.m) (-D.gridParam true 0 D.m D.m)
-        (D.gridSigns_eq_one le_rfl ▸ g)) :=
-  branchingPairingMatrix_spec (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
-    (D.gridSigns_eq_one le_rfl)
-    (D.isHCParam_lastPathColumns true le_rfl) (D.isHCParam_lastPathColumns false le_rfl)
-    D.gridParam_interlace
-
-/-- The spaces of the last path are standard positive definite spaces. -/
-instance isStd_gridSpace_last {D : Data P} {z : Bool} {i : ℕ} :
-    (D.gridSpace 0 z i D.m).IsStd := by
-  -- The space is `Y_m` at `z = false`, `i = 0`, and diagonal with all signs `1` at the other nodes.
-  -- Writing `D.m` as a successor decides the case distinction in `gridSpace`.
-  have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
-  obtain _ | i := i
-  · cases z
-    · exact D.isStd_spaceY_last
-    · rw [hm]; exact isStd_signedSpace (D.gridSigns_eq_one hm.le)
-  · rw [hm]; cases z <;> exact isStd_signedSpace (D.gridSigns_eq_one hm.le)
-
-variable {D}
-
-/-- The rank at the node `(z, j, m)` with `j ≤ m` is at most `2 n_m`, twice the rank `n_m = D.n m`
-in the sequence `n_j = k + j (t + 1)` of the data. -/
-lemma card_lastPathIndex_le (z : Bool) {j : ℕ} (hj : j ≤ D.m) :
-    card (D.LastPathIndex z j) ≤ 2 * D.n D.m :=
-  D.card_gridIndex_le hj le_rfl
-
-/-- At the node `(z, j, m)` with `j ≤ m` the exponents of the determinant are at most `⌈20 b⌉` in
-absolute value, where `b = D.b` is the large weight of the data. -/
-lemma natAbs_lastPathDetExp_le (z : Bool) {j : ℕ} (hj : j ≤ D.m) (τ : D.Φ) :
-    (D.lastPathDetExp z j τ).natAbs ≤ ⌈20 * D.b⌉₊ :=
-  natAbs_le_of_isHCParam (D.isHCParam_lastPathColumns z hj)
-    (by simpa using D.abs_gridParam_le τ hj le_rfl)
-
-/-- At the node `(z, j, m)` with `j ≤ m`, the number of boxes of the weight `D.lastPathColumns z` is
-at most `b r ^ 4`, where `b` is `D.natB` and `r` is `D.r`. -/
-lemma boxes_lastPathColumns_le_natB_mul (z : Bool) {j : ℕ} (hj : j ≤ D.m) :
-    boxes (D.lastPathColumns z) (card (D.LastPathIndex z j)) ≤ D.natB * D.r ^ 4 := by
-  have h_entry (τ : D.Φ) (i : D.LastPathIndex z j) :
-      |(-D.gridParam z 0 j D.m) τ i| ≤ (⌈20 * D.b⌉₊ : ℕ) := by
-    simpa using D.abs_gridParam_le τ hj le_rfl i
-  calc boxes (D.lastPathColumns z) (card (D.LastPathIndex z j))
-      ≤ card D.Φ * card (D.LastPathIndex z j) * ⌈20 * D.b⌉₊ :=
-        boxes_le_card_mul_of_isHCParam (D.isHCParam_lastPathColumns z hj) h_entry
-    _ ≤ card D.Φ * (2 * D.n D.m) * ⌈20 * D.b⌉₊ := by grw [card_lastPathIndex_le z hj]
-    -- This compares orders of magnitude of the constants of `D`.
-    _ ≤ D.natB * D.r ^ 4 := by simpa using D.nat_le_of_hasLogBound
-
-section Twist
-
-variable (ϑ : D.MFoldTwist) (z : Bool) (j : ℕ)
-
-/-- The character at the lower end of the edge from `(z, j, m)` to `(z, j + 1, m)` has as its weight
-the exponent of the determinant at `(z, j + 1, m)`. On integral finite points its tame part
-is `gridLiftTamePart` with the twist `ϑ`. -/
-lemma gridChar_hasWeight_lastPathDetExp :
-    (gridChar ϑ z j (D.LastPathIndex z j)).HasWeight (D.lastPathDetExp z (j + 1))
-      (gridLiftTamePart D.chiMLocal ϑ.tamePart z j) := by
-  rw [← D.gridWeight_eq_lastPathDetExp z j]
-  exact gridChar_hasWeight ϑ z j (D.LastPathIndex z j)
-
-/-- The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar`
-at the two ends and the level at `(z, j, m)`. The derivatives in the Taylor series of the theta
-functions are scaled by the constant `jetScale` of the field `D.E = P.E D.towerExp`. -/
-def lastPathKernel : Kernel (D.LastPathIndex z j) (D.LastPathIndex z (j + 1)) (D.lastPathColumns z)
-    (D.lastPathDetExp z j) (D.lastPathDetExp z (j + 1))
-    (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))
-    (D.LastPathFiniteDatum z j) :=
-  thetaKernel (D.isLiftWeight_lastPathColumns z j) (1 * P.jetScale D.towerExp)
-    (gridChar_hasWeight_lastPathDetExp ϑ z j) (gridChar_hasWeight ϑ z j (D.LastPathIndex z (j + 1)))
-    (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))
-
-/-- The two forms have the levels at the outer ends of the last path: `J(𝔪)` for the conjugate form
-`y false` on `Y_m` and `J(𝔟)` for the form `y true` on `Ỹ^m_0`. -/
-def FixedByOuterLevels (y : ∀ z : Bool, D.GridForm z 0 D.m) : Prop :=
-  ∀ z : Bool, (D.gridSpace 0 z 0 D.m).toAlgForm (D.isHCParam_lastPathColumns z zero_le) (y z) ∈
-    levelSpace (algFormRep (D.lastPathColumns z) (D.lastPathDetExp z 0))
-      (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, 0, D.m))
-
-/-- The outer-level condition is membership of each algebraic form in its own level space. -/
-lemma fixedByOuterLevels_iff {y : ∀ z : Bool, D.GridForm z 0 D.m} :
-    FixedByOuterLevels ϑ y ↔
-      ∀ z : Bool, (D.gridSpace 0 z 0 D.m).toAlgForm (D.isHCParam_lastPathColumns z zero_le) (y z) ∈
-        levelSpace (algFormRep (D.lastPathColumns z) (D.lastPathDetExp z 0))
-          (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, 0, D.m)) :=
-  Iff.rfl
-
-end Twist
-
-variable {ϑ : D.MFoldTwist}
-
-/-- The algebraic form of `F` on the outer node `(z, 0, m)`, lifted along the first `j` edges of the
-half `z` of the last path with the data that the tuple `S` gives. -/
-def lastPathChain (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (z : Bool) (j : ℕ) (F : D.GridForm z 0 D.m) :
-    D.LastPathForm z j :=
-  chain (lastPathKernel ϑ z) (fun j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-      (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) j
-    ((D.gridSpace 0 z 0 D.m).toAlgForm (D.isHCParam_lastPathColumns z zero_le) F)
-
-/-- Compare a last-path chain with the general chain on the same kernels and edge data. -/
-lemma lastPathChain_eq_chain (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex)
-    (z : Bool) (j : ℕ) (F : D.GridForm z 0 D.m) :
-    lastPathChain S z j F =
-      chain (lastPathKernel ϑ z) (fun j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-      (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) j
-        ((D.gridSpace 0 z 0 D.m).toAlgForm (D.isHCParam_lastPathColumns z zero_le) F) := rfl
-
-/-- Before the first lift, the chain contains the algebraic form of the input. -/
-lemma lastPathChain_zero (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex)
-    (z : Bool) (F : D.GridForm z 0 D.m) :
-    lastPathChain S z 0 F =
-      (D.gridSpace 0 z 0 D.m).toAlgForm (D.isHCParam_lastPathColumns z zero_le) F := rfl
-
-/-- The next value is the lift of the preceding value with the datum on that edge. -/
-lemma lastPathChain_succ (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex)
-    (z : Bool) (j : ℕ) (F : D.GridForm z 0 D.m) :
-    lastPathChain S z (j + 1) F =
-      (lastPathKernel ϑ z j).lift (gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-      (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) (lastPathChain S z j F) := rfl
-
-/-- The finite sum `Ξ` on the last path. An `ThetaLift.GridEdgeTuple` is a matrix modulo `𝔪` for each pair of
-nodes, and `gridTuplesOn` lists the tuples `S` that vanish off the edges of the last path. For each such
-`S` the two chains of lifts of `y false` and `y true` are paired and integrated over the finite
-points of `Y^m_m` modulo the rational points; `Ξ` is the sum of these integrals against `Ψ S`. -/
-def lastPathPeriod (Ψ : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ) (y : ∀ z : Bool, D.GridForm z 0 D.m) : ℂ :=
-  ∑ S ∈ gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges, Ψ S *
-    classIntegral stdRatPoints (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (false, D.m, D.m))
-      fun h : Gf D.E (D.LastPathIndex false D.m) ↦
-        (branchingPairingBilin (D.gridDiagEquiv D.m) (D.lastPathColumns true)
-          (D.lastPathDetExp true D.m) (D.isHCParam_lastPathColumns false le_rfl)) ((lastPathChain S false D.m (y false)).val h)
-          ((lastPathChain S true D.m (y true)).val (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m h))
-
-end LastPathDefs
-
-end New.Data
+end ThetaLift
 
 end

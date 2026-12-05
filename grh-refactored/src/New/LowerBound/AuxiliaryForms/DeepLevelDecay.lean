@@ -4,7 +4,8 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.OrbitalUnfol
 public import AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspOscillation
 public import Representations.DiscreteSeries.StationaryPeriod
 public import New.YoungDiagram.Grids.SteepNumbering
-public import New.LowerBound.AuxiliaryForms.DeepLevelPeriods
+public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PrincipalLevelPeriods
+public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.QuotientPeriods
 public import Representations.DiscreteSeries.SteepParameters
 public import New.YoungDiagram.Indices.RowIndices
 public import New.AutomorphicForm.Levels.ChosenLevel
@@ -58,7 +59,7 @@ lemma New.Exchange.typeKernel_eq_formalDegreeProduct_mul {E n : Type} [Field E] 
     (l : NumberField.InfinitePlace E → HCParam s) (g : GInf E s) :
     typeKernel l s g =
       (∏ w : NumberField.InfinitePlace E, ((l w).formalDegree : ℂ)) *
-        translatedCoeff l 1 1 g :=
+        AutomorphicForm.translatedTypeCoefficient l 1 1 g :=
   typeKernel_eq_formalDegreeProduct_mul_translatedTypeCoefficient l g
 
 end DeepLevelTest

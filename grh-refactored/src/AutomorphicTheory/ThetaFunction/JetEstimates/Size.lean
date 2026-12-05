@@ -1,7 +1,6 @@
 module
 
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds
-public import New.NumberTheory.Sizes.JetSizeBound
 
 /-!
 # Archimedean size of Schur jets

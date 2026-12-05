@@ -67,11 +67,4 @@ abbrev goodProjTranslate (s : D.chosenGL) :
   (Nat.card D.chosenGL : ℂ) •
     ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ D.principalRep (D.spaceY 0) s
 
-/-- The underlying principal-level form after translation and projection. -/
-lemma coe_goodProjTranslate_apply (s : D.chosenGL)
-    (z : D.PrincipalForm (D.spaceY 0)) :
-    (D.goodProjTranslate s z).val = (Nat.card D.chosenGL : ℂ) •
-      ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀) (D.principalRep (D.spaceY 0) s z) :=
-  rfl
-
 end New.Data

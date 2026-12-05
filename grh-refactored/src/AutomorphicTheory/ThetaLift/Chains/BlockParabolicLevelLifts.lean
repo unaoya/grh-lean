@@ -37,6 +37,13 @@ variable {E R T : Type} [Field E] [CMType E] [Fintype R] [DecidableEq R]
 local notation "Y" => BlockIndex R T m
 local notation "H" => blockParabolicResidueLevel S.placeAt (blockNumber (R := R) (T := T) m)
 
+/-- Lift the prescribed matrix on the first block at the chosen places, with identity reduction
+on the other blocks and at the twist places. The previous name `New.Data.firstBlockLift`
+referred to this lift on the terminal space of the lower theta chain. -/
+def liftFirstBlockResidue (s : S.ChosenGL R) :
+    stdLevel E Y :=
+  liftResidue (firstBlockHom S (BlockIndex.firstBlock (T := T) m) s)
+
 /-- The terminal lift intertwines an integral translation with the action of the first
 block on the source and the determinant characters of the remaining diagonal blocks. -/
 def HasBlockParabolicLiftLaw : Prop :=
@@ -50,12 +57,12 @@ def HasBlockParabolicLiftLaw : Prop :=
       (∏ x, ∏ l : Fin m, ψ x l ((g x).val.toSquareBlock (blockNumber m) l.succ).det) •
         L (ρ s v)
 
-/-- At `liftResidue (firstBlockHom S … s)`, right translation of `L v` is `L (ρ s v)`.
+/-- At `liftFirstBlockResidue S m s`, right translation of `L v` is `L (ρ s v)`.
 The later diagonal blocks are identities, so their determinant characters are one. -/
 lemma algForm_firstBlockLift (h_action : HasBlockParabolicLiftLaw S m ρ L ψ)
     (s : S.ChosenGL R) (v : V) :
     L (ρ s v) =
-      algFormRep κ e (liftResidue (firstBlockHom S (BlockIndex.firstBlock (T := T) m) s)).val
+      algFormRep κ e (liftFirstBlockResidue (T := T) S m s).val
         (L v) := by
   let g := firstBlockHom S (BlockIndex.firstBlock (T := T) m) s
   have h_row (x : S.ChosenIndex ⊕ S.TwistIndex) (a b : Y) (ha : blockNumber m a ≠ 0) :
@@ -71,7 +78,8 @@ lemma algForm_firstBlockLift (h_action : HasBlockParabolicLiftLaw S m ρ L ψ)
   have h_block (x : S.ChosenIndex ⊕ S.TwistIndex) (l : Fin m) :
       (g x).val.toSquareBlock (blockNumber m) l.succ = 1 := by
     simp +contextual [← ext_iff, one_apply, toSquareBlock_def, h_row]
-  simpa [h_block] using (h_action s v (liftResidue g) g (reduceFamily_liftResidue g)
+  simpa [h_block, liftFirstBlockResidue] using
+    (h_action s v (liftResidue g) g (reduceFamily_liftResidue g)
     h_tri h_first).symm
 
 /-- The terminal action law imposes the residual character on the parabolic level
@@ -121,7 +129,7 @@ lemma blockParabolicLevelLift_apply_firstBlock (χ : H →* ℂ) (h_action : Has
     (s : S.ChosenGL R) (v : V) (g : Gf E Y) :
     (blockParabolicLevelLift (R := R) (T := T) S m ρ L ψ χ h_action hχ (ρ s v)).val.val g =
       (blockParabolicLevelLift (R := R) (T := T) S m ρ L ψ χ h_action hχ v).val.val
-        (g * (liftResidue (firstBlockHom S (BlockIndex.firstBlock (T := T) m) s)).val) := by
+        (g * (liftFirstBlockResidue (T := T) S m s).val) := by
   exact congrArg (fun f : AlgForm (E := E) Y κ e ↦ f.val g) (algForm_firstBlockLift S m ρ L ψ h_action s v)
 
 end ThetaLift

@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Series.FittingSpaceGroups
+public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 
 /-!
@@ -268,6 +269,15 @@ def sourceFormCoords (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
     S.classAut_eq_bot Quot.out_eq ≪≫ₗ LinearEquiv.piCongrRight
     (fun _ ↦ h.weylBesselEquiv) ≪≫ₗ LinearEquiv.symm
       (WithLp.linearEquiv .. ≪≫ₗ LinearEquiv.curry ..)
+
+/-- Translate a source form by the scalar `z`, then take its Bessel coordinates in the
+fitting graded space. -/
+def translatedSourceFormCoords (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (z : unitary (𝔸f E)) :
+    levelSpace (algFormRep kw 0) S.sourceLevel ≃ₗ[ℂ] EuclideanSpace ℂ (S.Classes × S.BesselCoord) :=
+  LinearMap.GeneralLinearGroup.toLinearEquiv
+    ((algFormCentralRep (κ := kw) (e := 0) (J := S.sourceLevel) (χ := 1)).asGroupHom z) ≪≫ₗ
+      X.sourceFormCoords
 
 /-- If V fits the filling data S with weight kw, then `S.sourceDim` is the number of classes times
 the dimension of the representation of weight kw. -/

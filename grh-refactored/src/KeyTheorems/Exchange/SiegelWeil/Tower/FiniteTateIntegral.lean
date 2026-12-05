@@ -142,6 +142,25 @@ theorem lValueProdInt_neg (z : ℕ) :
   rw [← Int.natCast_succ, lValueProdInt_neg_natCast, lValueProdInt_neg_natCast, lValueProd_succ,
     mul_inv, mul_inv_cancel_left₀ (pow_pos (lSharp_pos 𝔠 (by simp)) 2).ne']
 
+/-- The positive Tate argument in the step from the integer index `e` to `e + 1`. -/
+def lValueProdStepIndex : ℤ → ℕ
+  | .ofNat z => z + 1
+  | .negSucc z => z + 1
+
+/-- Consecutive integer indices differ by the square of the Tate factor at their step index. -/
+theorem lValueProdInt_succ_eq_lSharp_sq_mul (e : ℤ) :
+    lValueProdInt 𝔠 (e + 1) =
+      lSharp 𝔠 (lValueProdStepIndex e : ℝ) ^ 2 * lValueProdInt 𝔠 e := by
+  cases e with
+  | ofNat z =>
+    simpa [lValueProdStepIndex] using lValueProdInt_succ 𝔠 z
+  | negSucc z =>
+    have h_index : (Int.negSucc z : ℤ) + 1 = -(z : ℤ) := by
+      rw [Int.negSucc_eq]
+      ring
+    rw [h_index, lValueProdStepIndex, Int.negSucc_eq, Nat.cast_add, Nat.cast_one]
+    exact lValueProdInt_neg 𝔠 z
+
 /-! ### Tate's integral at the finite places -/
 
 open scoped Classical in

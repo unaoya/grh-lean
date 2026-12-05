@@ -16,188 +16,165 @@ open FiniteGL
 
 open New Selmer Period Lift CoeffRing Module Nat NeZero NumberField Data Finset
 
-open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- The high-weight places and root of unity of admissible data meet the hypotheses for
-reading membership and signs from the Kummer letters. -/
-lemma New.Selmer.eventually_exists_lettersReadThick_of_admissibleData {P : Parameters} {D : Data P} {p : ℕ}
+namespace GoodTwists.Selmer
+
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
+open PadicHodge.Selmer ThetaLift.Selmer
+
+/-- The Kummer letters read membership in the specified sparse set and the signs
+of the embeddings above it. Formerly `New.Selmer.eventually_exists_lettersReadThick_of_admissibleData`. -/
+lemma eventually_exists_lettersReadThick_of_cyclotomicPlaces {P : Parameters} {stage p : ℕ}
     [hp : ThePrime p] [PadicIso p] {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
-    {e : D.E →+* PadicAlgCl p} (h_group : IsCompletionGroup e 𝒥.toGp) :
+    {e : P.E stage →+* PadicAlgCl p} (h_group : IsCompletionGroup e 𝒥.toGp)
+    {places : Finset (P.Φ stage)} {cutoff halfGap : ℕ}
+    (h_sparse : P.IsSparse stage cutoff places)
+    (h_class : ∀ τ ∈ places, P.placeClass (P.q₀.dvd_mul_right (towerDeg stage)) τ = -1)
+    (h_degree : Nat.card (P.E stage →+* ℂ) ≤ halfGap)
+    (h_cutoff : P.q₀ * P.d ≤ cutoff) (h_gap : halfGap ^ 3 ≤ (2 ^ stage) ^ 12) :
     ∀ᶠ O : CoeffRing p in Filter.atTop,
       ∃ (k : KummerChart ⟨Γ⟩) (ζ : k.LetterRoot (Γ := ⟨Γ⟩) O) (T : ℂ_[p] → Prop) (s : ℂ_[p] → ℤˣ),
         LettersReadThick k (fun g : Gp p ↦ coefficientEmbedding O g ζ)
-          (fun g : Gp p ↦ InfinitePlace.mk (complexEmbeddingOf e g) ∈ D.bPlaces)
-          (fun g : Gp p ↦ cmSign (complexEmbeddingOf e g)) (D.k * D.t) D.halfGap T s := by
-  refine eventually_exists_lettersReadThick h_group (conductor := D.cyclotomicConductor)
-    P.isPrimitiveRoot_zeta ?_ ?_ ?_ ?_ (fun h {g g'} hg hg' ↦ cmSign_eq_of_mem_bPlaces hg hg' h) ?_
-  · simpa [Embeddings.card, finrank_eq_two_mul_card_infinitePlace] using D.nat_le_of_hasLogBound
+          (fun g : Gp p ↦ InfinitePlace.mk (complexEmbeddingOf e g) ∈ places)
+          (fun g : Gp p ↦ cmSign (complexEmbeddingOf e g)) cutoff halfGap T s := by
+  refine eventually_exists_lettersReadThick h_group (conductor := P.q₁ stage * P.d)
+    P.isPrimitiveRoot_zeta h_degree ?_ ?_ ?_ (fun h {g g'} hg hg' ↦ cmSign_eq_of_mem_bPlaces h_class hg hg' h) ?_
   · intro h_cond g hg
     exact (h_group.2 g).mpr
       (fixes_emb_of_fixes_rootsOfUnity (apply_eq_self_of_mem_inertiaGroup h_cond hg))
   · intro h_cond
-    exact (le_of_dvd one_le (hp.out.dvd_of_dvd_pow (h_cond.trans P.q₁_mul_d_dvd_q₂))).trans
-      D.nat_le_of_hasLogBound
+    exact (le_of_dvd one_le (hp.out.dvd_of_dvd_pow (h_cond.trans P.q₁_mul_d_dvd_q₂))).trans h_cutoff
   · refine fun h_cond ↦ le_of_not_ge fun h_le ↦ h_cond ?_
     have h_dvd : p ∣ P.q₀ := (hp.out.dvd_primorial_iff.mpr h_le).trans (.trans (by cbv) P.dvd_q₀)
     exact (h_dvd.mul_right _).mul_right _
   · intro hℓ a b ha hb g₀ g₁ g₂ h_mem₀ h_mem₂ h_act₀ h_act₁
-    have h_log : p.log (D.halfGap ^ 3) ≤ D.towerExp * 12 := by
-      have h_size : D.halfGap ^ 3 ≤ (2 ^ D.towerExp) ^ 12 := D.nat_le_of_hasLogBound
-      simpa [← pow_mul 2] using log_mono .refl hp.out.one_lt h_size
-    obtain ⟨hb_pos, hb_lt, h_short⟩ : 0 < b ∧ b < a + b ∧ a + b ≤ 27 * D.towerExp := by
+    have h_log : p.log (halfGap ^ 3) ≤ stage * 12 := by
+      simpa [← pow_mul 2] using log_mono .refl hp.out.one_lt h_gap
+    obtain ⟨hb_pos, hb_lt, h_short⟩ : 0 < b ∧ b < a + b ∧ a + b ≤ 27 * stage := by
       rw [mem_Icc] at ha hb
       omega
-    exact notMem_bPlaces_of_short_arc h_mem₀ h_mem₂ h_act₀ h_act₁ hℓ hb_pos hb_lt
-      (h_short.trans_lt (mul_lt_l₀ D.towerExp))
+    exact notMem_bPlaces_of_short_arc h_sparse h_mem₀ h_mem₂ h_act₀ h_act₁ hℓ hb_pos hb_lt
+      (h_short.trans_lt (mul_lt_l₀ stage))
 
-open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- Let `j : Γ → Gp p` identify `Γ` with the completion group of an embedding `e` of `D.E`
-(`IsCompletionGroup e j`). If `p ≡ 1` modulo `D.cyclotomicConductor`, then all of `Gp p` fixes the
-image of `E`, so `j` is onto. -/
-lemma New.Selmer.mem_range_of_modEq_one {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
-    {Γ : Type} [Group Γ] [TopologicalSpace Γ] {e : D.E →+* PadicAlgCl p} {j : Γ →* Gp p}
-    (hj : IsCompletionGroup e j) (hℓ : p ≡ 1 [MOD D.cyclotomicConductor]) (g : Gp p) :
+/-- If `p ≡ 1` modulo the conductor, the completion group of any embedding of the
+tower field is all of `Gp p`. Formerly `New.Selmer.mem_range_of_modEq_one`. -/
+lemma mem_range_of_modEq_one {P : Parameters} {stage p : ℕ} [ThePrime p]
+    {Γ : Type} [Group Γ] [TopologicalSpace Γ] {e : P.E stage →+* PadicAlgCl p} {j : Γ →* Gp p}
+    (hj : IsCompletionGroup e j) (hℓ : p ≡ 1 [MOD P.q₁ stage * P.d]) (g : Gp p) :
     g ∈ j.range := by
   refine (hj.2 g).2 (fixes_emb_of_fixes_rootsOfUnity fun z hz ↦ ?_)
   obtain ⟨a, ha⟩ : ∃ a : ℕ, g z = z ^ p ^ a :=
     exists_apply_eq_pow (P.not_dvd_q₁_mul_d_of_modEq_one hℓ) hz g
   simp [ha, pow_eq_pow_of_modEq (hℓ.pow a) hz]
 
-open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- At a level prime the doubled tame cup-product exponent fits the local loss even
-after division by any positive `x ≤ D.t`. -/
-lemma New.Selmer.two_mul_tame_exponent_le_defectBound {P : Parameters} (D : Data P) (n : Fin 2)
-    {x : ℕ} (hx_pos : 0 < x) (hx_le : x ≤ D.t) :
-    2 * (PadicHodge.Lift.tameCupExponent D.r ((D.r + D.t) * D.r)
-      (D.halfGap ^ 2 + 1) (4 * D.t) : NNReal) ≤ defectBound D (D.levelPrime n) / x := by
-  have h_val : 1 ≤ padicValNat (D.levelPrime n) D.M :=
-    one_le_padicValNat_of_dvd out (by fin_cases n <;> simp [M])
+/-- At a prime dividing the level, its tame loss pays for the doubled cup-product
+exponent after division by any positive `x ≤ length`.
+Formerly `New.Selmer.two_mul_tame_exponent_le_defectBound`. -/
+lemma two_mul_tame_exponent_le_tameCrystallineDefectBound
+    {p level rank length steps sourceRank halfGap size x : ℕ} [Fact p.Prime]
+    (h_level_ne : level ≠ 0) (h_level : p ∣ level) (hx_pos : 0 < x) (hx_le : x ≤ length) :
+    2 * (PadicHodge.Lift.tameCupExponent rank ((rank + length) * rank)
+      (halfGap ^ 2 + 1) (4 * length) : NNReal) ≤
+      tameCrystallineDefectBound p level (tameDefectValuationCoefficient rank length halfGap)
+        steps sourceRank halfGap size / x := by
+  have h_val : 1 ≤ padicValNat p level :=
+    one_le_padicValNat_of_dvd h_level_ne h_level
   rw [le_div_iff₀ (Nat.cast_pos.2 hx_pos)]
   calc
-    _ ≤ (tameDefectCoefficient D : NNReal) := by
-      simp only [tameDefectCoefficient, Nat.cast_mul, Nat.cast_ofNat]
-      rw [mul_comm (D.t : NNReal)]
+    _ ≤ (tameDefectValuationCoefficient rank length halfGap : NNReal) := by
+      simp only [tameDefectValuationCoefficient, Nat.cast_mul, Nat.cast_ofNat]
+      rw [mul_comm (length : NNReal)]
       gcongr
-    _ ≤ (tameDefectCoefficient D : NNReal) * padicValNat (D.levelPrime n) D.M := by
+    _ ≤ (tameDefectValuationCoefficient rank length halfGap : NNReal) * padicValNat p level := by
       exact le_mul_of_one_le_right' (Nat.one_le_cast.2 h_val)
-    _ ≤ defectBound D (D.levelPrime n) := le_add_of_nonneg_right (by positivity)
+    _ ≤ _ := le_add_of_nonneg_right (by positivity)
 
-open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- Let `t = D.t = 5 D.r` and `0 < x ≤ t`. Then
-`10⁵ (ρ ⌊2 λ / (k t)⌋ m + ⌊ρ m / (k x)⌋ λ) ≤ ρ · defectBound D p / x`, with
-`defectBound D p` contributing `3 · 10⁵ (m / k) λ` from the crystalline term. Here `m = D.m`,
-`k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, and
-`λ = crystallineLoss h₂ b p` is the `p`-adic valuation of
-`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
-`h₂ = D.halfGap = D.r ^ 8`. The left side is the bound of
-`GoodTwists.Selmer.normLength_dualDefect_le_of_crystallineSizes` for a lattice of rank `ρ`, with `Q = k t`
-and `μ = ⌊ρ m / (k x)⌋`. -/
-lemma New.Selmer.crystalline_bound_le_defectBound {P : Parameters} (D : Data P) (p ρ : ℕ) {x : ℕ}
-    (hx_pos : 0 < x) (hx_le : x ≤ D.t) :
-    ((10 ^ 5 * (ρ * (2 * crystallineLoss D.halfGap D.natB p / (D.k * D.t) * D.m) +
-      ρ * D.m / (D.k * x) * crystallineLoss D.halfGap D.natB p) : ℕ) : NNReal) ≤
-      ρ * (defectBound D p / x) := by
-  have hk_pos : 0 < D.k := D.k_pos
-  set v : ℕ := crystallineLoss D.halfGap D.natB p with hv
-  have h_div : ((2 * v / (D.k * D.t) : ℕ) : NNReal) ≤ 2 * v / (D.k * x) := by
+/-- The crystalline term pays for the two contributions involving the local loss
+from the Kummer and Sen terms. Formerly `New.Selmer.crystalline_bound_le_defectBound`. -/
+lemma crystalline_bound_le_tameCrystallineDefectBound
+    {p level tameCoefficient length steps sourceRank halfGap size : ℕ}
+    (h_sourceRank : 0 < sourceRank) (ρ : ℕ) {x : ℕ} (hx_pos : 0 < x) (hx_le : x ≤ length) :
+    ((10 ^ 5 * (ρ * (2 * crystallineLoss halfGap size p / (sourceRank * length) * steps) +
+      ρ * steps / (sourceRank * x) * crystallineLoss halfGap size p) : ℕ) : NNReal) ≤
+      ρ * (tameCrystallineDefectBound p level tameCoefficient steps sourceRank halfGap size / x) := by
+  set v : ℕ := crystallineLoss halfGap size p with hv
+  have h_div : ((2 * v / (sourceRank * length) : ℕ) : NNReal) ≤ 2 * v / (sourceRank * x) := by
     grw [cast_div_le, ← hx_le]
     simp
-  have h_low : ((ρ * D.m / (D.k * x) : ℕ) : NNReal) ≤ ρ * D.m / (D.k * x) :=
+  have h_low : ((ρ * steps / (sourceRank * x) : ℕ) : NNReal) ≤ ρ * steps / (sourceRank * x) :=
     cast_div_le.trans_eq (by simp)
-  calc _ ≤ (10 ^ 5 * (ρ * (2 * v / (D.k * x) * D.m) + ρ * D.m / (D.k * x) * v) : NNReal) := by
+  calc _ ≤ (10 ^ 5 * (ρ * (2 * v / (sourceRank * x) * steps) + ρ * steps / (sourceRank * x) * v) : NNReal) := by
          push_cast
          gcongr
          norm_num
-    _ = 3 * 10 ^ 5 * ρ * D.m * v / (D.k * x) := by
+    _ = 3 * 10 ^ 5 * ρ * steps * v / (sourceRank * x) := by
       field_simp
       ring
-    _ = ρ * ((3 * 10 ^ 5 * (D.m / D.k) * v) / x) := by
+    _ = ρ * ((3 * 10 ^ 5 * (steps / sourceRank) * v) / x) := by
       field_simp
-    _ ≤ ρ * (defectBound D p / x) := by
-      rw [defectBound, ← hv]
+    _ ≤ _ := by
+      rw [tameCrystallineDefectBound, ← hv]
       gcongr
       exact le_add_of_nonneg_left (by positivity)
 
-open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- The data satisfy the size conditions `CrystallineSizes` with `Q = D.k * D.t`, `m = D.m`,
-`h = D.halfGap`, `G = D.offWeight`, `b = D.natB`, `η = h² + 1`, `W = 4 D.t` and the shift
-`δ = i D.gap + h - 2 D.t`, for `i ≤ D.m`; each condition is a comparison of logarithmic scales. -/
-lemma New.Selmer.crystallineSizes_data {P : Parameters} (D : Data P) {i : ℕ} (hi : i ≤ D.m) :
-    CrystallineSizes (D.k * D.t) D.m D.halfGap D.offWeight D.natB
-      (i * D.gap + D.halfGap - 2 * D.t) (D.halfGap ^ 2 + 1) (4 * D.t) := by
-  have h_shift : i * D.gap + D.halfGap - 2 * D.t < D.halfGap ^ 2 + 1 := by
+/-- The maximum lift index controls the shift for every lift window.
+Formerly `New.Selmer.crystallineSizes_data`. -/
+lemma crystallineSizes_of_shift_bound {Q m h G b gap t i : ℕ} (hi : i ≤ m)
+    (h_pos : 0 < Q) (h_sq : 99 * (Q * Q + (4 * t + 1) * Q + Q + 4 * t + m) ≤ h)
+    (h_cube : 99 * h ^ 3 ≤ G) (h_mul : 99 * (G * h ^ 3 + G) ≤ b)
+    (h_log : 2 * Real.log (4 * b : ℝ) < m) (h_shift : m * gap + h < h ^ 2 + 1)
+    (h_low : 99 * ((h ^ 2 + 1 + 4 * t) * Q + (h ^ 2 + 1) + h) ≤ h ^ 3) :
+    CrystallineSizes Q m h G b (i * gap + h - 2 * t) (h ^ 2 + 1) (4 * t) := by
+  have h_i : i * gap + h - 2 * t < h ^ 2 + 1 := by
     grw [sub_le, hi]
-    exact D.nat_lt_of_hasLogBound
-  exact ⟨D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound,
-    D.nat_le_of_hasLogBound, D.lt_of_hasLogBound, h_shift, D.nat_le_of_hasLogBound⟩
+    exact h_shift
+  exact ⟨h_pos, h_sq, h_cube, h_mul, h_log, h_i, h_low⟩
 
-open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- The bound of `GoodTwists.Selmer.normLength_dualDefect_le_of_isSummandClass`, with the clauses of
-`GoodTwists.Selmer.IsSummandClass` as separate hypotheses. Let `𝒥.toGp : Γ → G_p` be an open embedding onto
-the elements of `G_p = Gal(ℚ̄_p / ℚ_p)` that fix `e E`, where `E = D.E`. Let the multisets `J σ`,
-for the complex embeddings `σ` of `E`, be the weights of a main summand (`IsMainSummandWeights`):
-`1 ≤ r ≤ D.r`, `t ≤ D.t = 5 D.r`, each member `u` of `J σ` has `h₂ / 2 ≤ |u| ≤ 4 m h₂` or lies
-within `D.t` of `∓ w_i(σ)` for one lift weight `w_i = D.liftWeight i` with `i ≤ m`, at most
-`r m / k` members have `|u| ≤ 2 h₂²`, and at most `r` members of `J σ` and `J σ̄` together are
-negative. Let the coefficient ring `O` be large. The class `InClass F K U` of lattices (given by
-admissibility along `F`, polynomial conditions `K s` on inertia and allowed Hodge–Tate jumps `U γ`)
-is crystalline without condition on inertia, or tame: `p` is one of the two level primes
-`D.levelPrime n`, and for each `s` in inertia (`IsWeilPair (𝒥.toGp s) 0`) the condition `K s` on
-polynomials holds for `X ^ e' - 1`, with `e'` the least common multiple of the `p ^ a - 1` for
-`1 ≤ a ≤ D.r`, and for a monic polynomial over `ℤ_p` of degree at most `(D.r + D.t) D.r`
-(`IsTameType`). Each member of `U γ` is a jump of a summand `L i`. At the embedding
-`coefficientEmbedding O g : a ↦ g a` of `O`, the main summand `L none`, of rank `r`, has the jumps
-`J σ` for the complex embedding `σ = complexEmbeddingOf e g` given by `g`, and `L (some c)` has the
-single jump `c`. If `L c` lies in the class, the defect of its Tate dual, the length of the
-crystalline cocycles modulo those orthogonal, under cup products, to the crystalline cocycles of the
-lattices in the class, normalised so that `O / p` has length `1`, is at most
-`[G_p : Γ] · rank (L c) · defectBound D p / x`, where `x = 1` for the main summand and `x = D.t`
-otherwise. Here `defectBound D p = tameDefectCoefficient D · v_p(M) + 3 · 10⁵ (m / k) λ`, where
-`m = D.m`, `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the
-product of the two level primes, and `λ = crystallineLoss h₂ b p` is the `p`-adic valuation of
-`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
-`h₂ = D.halfGap = D.r ^ 8`. -/
-lemma New.Selmer.summand_defect_le_at_place {P : Parameters} {p : ℕ} {Γ : Type} {D : Data P}
-    [hp : ThePrime p] [PadicIso p] [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
-    {e : D.E →+* PadicAlgCl p} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ}
-    (h_weights : IsMainSummandWeights D.r D.t D.m D.k D.halfGap D.liftWeight r t J) (h_group : IsCompletionGroup e 𝒥.toGp) :
+/-- For the prescribed ranks and jump windows over a cyclotomic tower, bound the
+defect at `p` by the sum of the tame and crystalline losses.
+Formerly `New.Selmer.summand_defect_le_at_place`. -/
+lemma summand_defect_le_at_place {P : Parameters} {stage p : ℕ} {Γ : Type}
+    [ThePrime p] [PadicIso p] [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
+    {e : P.E stage →+* PadicAlgCl p} {r t : ℕ} {J : (P.E stage →+* ℂ) → Multiset ℤ}
+    {ranks : LiftRankBounds} {weights : LiftWeightSchedule (P.E stage)}
+    (h_weights : IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight r t J)
+    (h_group : IsCompletionGroup e 𝒥.toGp) (windows : LiftJumpWindows (P.E stage))
+    (h_weight : ∀ i ≤ ranks.m, ∀ σ : P.E stage →+* ℂ,
+      weights.weight i (InfinitePlace.mk σ) = windows.start i σ + 2 * ranks.t)
+    (h_far : ∀ i ≤ ranks.m, ∀ σ : P.E stage →+* ℂ,
+      weights.halfGap / 2 + ranks.t < weights.weight i (InfinitePlace.mk σ))
+    (h_pos : 0 < ranks.t) (hk : 0 < ranks.k) (h_small : 3 * ranks.t ≤ weights.halfGap)
+    (h_sq : 2 ≤ weights.halfGap ^ 2)
+    (h_low : 2 * ranks.m * (2 * weights.halfGap) ≤ weights.halfGap ^ 2)
+    (h_sizes : ∀ i ≤ ranks.m, CrystallineSizes (ranks.k * ranks.t) ranks.m weights.halfGap
+      windows.otherBase windows.highBase (windows.shift i) (weights.halfGap ^ 2 + 1) (4 * ranks.t))
+    (h_sparse : P.IsSparse stage (ranks.k * ranks.t) windows.highPlaces)
+    (h_class : ∀ τ ∈ windows.highPlaces, P.placeClass (P.q₀.dvd_mul_right (towerDeg stage)) τ = -1)
+    (h_degree : Nat.card (P.E stage →+* ℂ) ≤ weights.halfGap)
+    (h_cutoff : P.q₀ * P.d ≤ ranks.k * ranks.t)
+    (h_gap : weights.halfGap ^ 3 ≤ (2 ^ stage) ^ 12)
+    {level : ℕ} {levelPrime : Fin 2 → ℕ}
+    (h_level_ne : level ≠ 0) (h_level : ∀ n, levelPrime n ∣ level)
+    (h_split : ∀ n, levelPrime n ≡ 1 [MOD P.q₁ stage * P.d])
+    (h_large : ∀ n, ∀ i ≤ ranks.m, ∀ σ : P.E stage →+* ℂ,
+      windows.start i σ + 6 * (4 * ranks.t + (weights.halfGap ^ 2 + 1)) +
+        ranks.r ^ 2 * ((ranks.r + ranks.t) * ranks.r + 1) ^ 2 + 2 < levelPrime n) :
     ∀ᶠ O : CoeffRing p in Filter.atTop,
       ∀ {L : Option (Fin t) → GalLattice O Γ} {F : Filter Γ} {K : Γ → Polynomial O → Prop}
-        {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ}
-        (_h_class : IsSummandClass D.levelPrime D.r D.t r (fun g ↦ J (complexEmbeddingOf e g))
-          L F K U)
-        (c : Option (Fin t)) (_h_mem : InClass F K U (L c)),
-        O.normLength (dualDefect (InClass F K U) (L c).tateDual) ≤
-          𝒥.toGp.range.index *
-            ↑(finrank O (L c) * (defectBound D p / (if c = none then 1 else D.t : ℕ))) := by
-  let windows : LiftJumpWindows D.E :=
-    ⟨D.bPlaces, D.offWeight, D.natB, fun i ↦ i * D.gap + D.halfGap - 2 * D.t⟩
-  have h_small : 3 * D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
-  have h_sq : 2 ≤ D.halfGap ^ 2 := by nlinarith [D.t_odd.pos]
-  have h_weight (i : ℕ) (_ : i ≤ D.m) (σ : D.E →+* ℂ) :
-      D.liftWeight i (.mk σ) = windows.start i σ + 2 * D.t := by
-    simp only [liftWeight_eq, weight_eq_ite, windows, LiftJumpWindows.start]
-    split_ifs <;> omega
-  have h_far (i : ℕ) (_ : i ≤ D.m) (σ : D.E →+* ℂ) :
-      D.halfGap / 2 + D.t < D.liftWeight i (InfinitePlace.mk σ) := by
-    have hw : D.halfGap ≤ D.liftWeight i (InfinitePlace.mk σ) := by grind
-    have ht := D.t_odd.pos
-    omega
-  have h_large (n : Fin 2) (i : ℕ) (hi : i ≤ D.m) (σ : D.E →+* ℂ) :
-      windows.start i σ + 6 * (4 * D.t + (D.halfGap ^ 2 + 1)) +
-        D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2 + 2 < D.levelPrime n := by
-    dsimp only [windows, LiftJumpWindows.start]
-    grw [sub_le, hi]
-    split_ifs <;> exact D.nat_lt_of_hasLogBound
-  have h_low : 2 * D.m * (2 * D.halfGap) ≤ D.halfGap ^ 2 := D.nat_le_of_hasLogBound
-  filter_upwards [normLength_dualDefect_le_of_isSummandClass h_group
-    (ranks := ⟨D.r, D.t, D.m, D.k⟩) (weights := ⟨D.halfGap, D.liftWeight⟩)
-    h_weights windows h_weight h_far D.t_odd.pos D.k_pos h_small h_sq h_low
-    (fun _ hi ↦ crystallineSizes_data D hi) (eventually_exists_lettersReadThick_of_admissibleData (D := D) h_group)
-    (levelPrime := D.levelPrime)
-    (fun n hn ↦ mem_range_of_modEq_one h_group (by simpa only [hn] using D.levelPrime_modEq_one n))
-    (fun n _ ↦ h_large n)
-    (defect := defectBound D p)
-    (fun n hn _ hx hx_le ↦ by
-      simpa only [hn] using two_mul_tame_exponent_le_defectBound D n hx hx_le)
-    (crystalline_bound_le_defectBound D p)] with O h_bound
-  exact h_bound
+        {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ},
+        IsSummandClass levelPrime ranks.r ranks.t r (fun g ↦ J (complexEmbeddingOf e g)) L F K U →
+        ∀ c : Option (Fin t), InClass F K U (L c) →
+          O.normLength (dualDefect (InClass F K U) (L c).tateDual) ≤
+            𝒥.toGp.range.index * ↑(finrank O (L c) *
+              (tameCrystallineDefectBound p level
+                (tameDefectValuationCoefficient ranks.r ranks.t weights.halfGap)
+                ranks.m ranks.k weights.halfGap windows.highBase /
+                  (if c = none then 1 else ranks.t : ℕ))) := by
+  refine normLength_dualDefect_le_of_isSummandClass h_group h_weights windows h_weight h_far
+    h_pos hk h_small h_sq h_low h_sizes
+    (eventually_exists_lettersReadThick_of_cyclotomicPlaces h_group h_sparse h_class h_degree h_cutoff h_gap)
+    (fun n hn g ↦ mem_range_of_modEq_one h_group (hn.symm ▸ h_split n) g)
+    (fun n _ ↦ h_large n) ?_ (crystalline_bound_le_tameCrystallineDefectBound hk)
+  intro n hn x hx_pos hx_le
+  exact two_mul_tame_exponent_le_tameCrystallineDefectBound h_level_ne (hn.symm ▸ h_level n) hx_pos hx_le
+
+end GoodTwists.Selmer

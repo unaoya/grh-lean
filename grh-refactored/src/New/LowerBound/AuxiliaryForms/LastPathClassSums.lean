@@ -16,365 +16,371 @@ open FiniteGL
 
 noncomputable section
 
-namespace New.Data
+namespace AutomorphicForm.IsBranchingPairing
 
-/-!
-## The last path: the sum over classes
+open Matrix Subgroup
 
-The invariance of a path datum makes the integrand of the sum `Ξ = lastPathPeriod` invariant under
-the levels, in each variable. These levels are sufficiently small, so `Ξ` is a plain sum over tuples
-of classes.
--/
+/-- The pairing of two algebraic forms with a fixed finite point on the added line is
+smooth and invariant under the lower rational group. -/
+lemma pairedAlgForm_mem_smoothInvariants {E n n' : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
+    {s : n → ℤˣ} {t : n' → ℤˣ} {r : Unit → ℤˣ} {σ : n ⊕ Unit ≃ n'}
+    {hσ : (s ⊕ᵥ r) ∘ σ.symm = t}
+    {κ κ' : NumberField.InfinitePlace E → ℕ → ℕ}
+    {e e' : NumberField.InfinitePlace E → ℤ}
+    {l : NumberField.InfinitePlace E → n → ℤ}
+    {l' : NumberField.InfinitePlace E → n' → ℤ}
+    {B : Matrix (WeylIndex n κ') (WeylIndex n' κ) ℤ} {C : GInf E t → ℂ}
+    (hB : IsBranchingPairing hσ e e' l l' B C)
+    (η : AlgForm n κ' e') (φ : AlgForm n' κ e) (u : Gf E Unit) :
+    (fun g : Gf E n ↦ η.val g ⬝ᵥ B.map (↑) *ᵥ φ.val (U.block σ (g, u))) ∈
+      smoothInvariants stdRatPoints := by
+  obtain ⟨h_open, h_aut⟩ := η.2
+  obtain ⟨h_open', h_aut'⟩ := φ.2
+  constructor
+  · rintro _ ⟨γ, rfl⟩ g
+    have h_block : U.block σ ((stdSpace E n).embFin γ * g, u) =
+        (stdSpace E n').embFin (U.block σ (γ, 1)) * U.block σ (g, u) := by
+      simp [← map_mul, ← block_embFin]
+    have h_left := (h_aut γ g).trans (stdSpace_weightRep_apply ..)
+    have h_right := (h_aut' (U.block σ (γ, 1)) (U.block σ (g, u))).trans
+      (stdSpace_weightRep_apply ..)
+    dsimp only
+    rw [h_block, h_left, h_right]
+    exact (hB.equivariant_spec.1 E ℂ _ γ 1 _ _).trans (by simp)
+  · let incl : Gf E n →* Gf E n' := (U.block σ).comp (.inl _ _)
+    have h_block_continuous : Continuous (fun a : Gf E n ↦
+        (G.blockEmb (e := σ) (s := 1) Sum.elim_one_one.symm ⟨⟨1, a⟩, 1⟩).2) := by
+      fun_prop
+    have h_cont : Continuous incl := h_block_continuous
+    refine Subgroup.isOpen_mono (H₁ := rightStabilizer η.val ⊓
+      comap incl (rightStabilizer φ.val)) ?_ (.and h_open (h_open'.preimage h_cont))
+    rintro a ⟨ha_left, ha_right⟩ g
+    have h_right : φ.val (U.block σ (g * a, u)) = φ.val (U.block σ (g, u)) := by
+      simpa [incl, ← map_mul] using ha_right (U.block σ (g, u))
+    simp [ha_left g, h_right]
 
-section LastPathPairingTerms
+end AutomorphicForm.IsBranchingPairing
 
-open Finset Subgroup Pointwise Exchange Rows Matrix TensorChain
+namespace ThetaLift.IsGridPathDatum
 
-variable {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist} {N : ℕ} {Ψ : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ}
+open Finset Subgroup AutomorphicForm.Rows MatrixAlgebra.Exchange TensorChain
 
-/-- Let `g` be a family of invertible matrices modulo `gridModulus ϑ` at the nodes. Let the integral
-points `u`, `u'` reduce modulo `gridModulus ϑ` to the values of `g` at the ends `(z, j, m)`,
-`(z, j + 1, m)` of the edge `rowEdge z j D.m` of the last path. For a tuple `S` of matrices on the
-edges, `gridTupleAction g S` has the matrix `(g q)⁻¹ * S (p, q) * g p` on the edge from `p` to `q`. Then
-the action `ω` of `(u, u')` for `lastPathKernel ϑ z j` takes the datum `gridEdgeVacuumDatum` of
-`gridTupleAction g S` on this edge to that of `S`, times `gridEdgeCharProd χ g`, the value of the character of
-the edge. -/
-lemma lastPathKernel_omega_lastPathEdgeDatum {g : GridNodeFamily (gridModulus ϑ).ResidueRing D.NodeIndex} {z : Bool} {j : ℕ}
-    {u : stdLevel D.E (D.LastPathIndex z j)} {u' : stdLevel D.E (D.LastPathIndex z (j + 1))}
-    (hu : g (z, j, D.m) = (gridModulus ϑ).reductionGL u)
-    (hu' : g (z, j + 1, D.m) = (gridModulus ϑ).reductionGL u') (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) :
-    (lastPathKernel ϑ z j).ω (u.val, u'.val) (gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-      (P.vacuumScale D.towerExp)
-      (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) (rowEdge z j D.m)) =
-      ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
-        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g {rowEdge z j D.m} •
-        gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ) (P.vacuumScale D.towerExp) S
-          (rowEdge z j D.m) := by
-  have h_char : ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
-    (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g {rowEdge z j D.m} =
-      pairChar (s := 1) (s' := 1) (gridChar ϑ z j (D.LastPathIndex z j))
-        (gridChar ϑ z j (D.LastPathIndex z (j + 1))) ((1, u.1), 1, u'.1) := by
-    simp [gridChar_det, ThetaLift.gridEdgeCharProd, gridEdgeResidueCharacter, hu, hu', div_eq_mul_inv]
-  rw [h_char, gridEdgeVacuumDatum, gridEdgeVacuumDatum, map_smul, smul_comm]
-  congr 1
-  -- What remains is the action of `pairWeil` on the indicator of the matrix of the edge.
-  refine Subtype.ext ?_
-  simp_rw [vacuumDatum, ← modDatum_vacVector]
-  exact pairWeil_modDatum_single _ _ (by simp [ThetaLift.gridTupleAction, hu, hu'])
-
-/-- Let `Ψ` be a path datum: a function of the matrices on the edges, fixed by admissible families
-up to the characters of the edges, with sums of roots of unity as values. Let `a` be a family of
-elements of the levels along the last path with `a true m = diag (a false m, 1)`. Then moving the
-data of all lifts by `a` does not change the sum against `Ψ` of the pairings of linear images `β`,
-`β'` of the two tensors `pure` of data. -/
-lemma IsPathDatum.sum_lastPathPairing_omega_invariant
-    (hΨ : ThetaLift.IsGridPathDatum
-      (ThetaLift.gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
-        (fun z ↦ ThetaLift.gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
-        (fun a ↦ Exchange.blockInlGL (D.gridDiagEquiv a)))
-      (ThetaLift.gridEdgeResidueCharacter (gridModulus ϑ) (ThetaLift.gridLiftTamePart D.chiMLocal ϑ.tamePart)) N (TwoGridPath.last D.m).edges Ψ)
-    (a : ∀ (z : Bool) (j : ℕ), gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))
-    (ha : (a true D.m).val = U.block (D.gridDiagEquiv D.m) ((a false D.m).val, 1))
-    (β : TensorChain (D.LastPathFiniteDatum false) D.m →ₗ[ℂ] D.LastPathVector false D.m)
-    (β' : TensorChain (D.LastPathFiniteDatum true) D.m →ₗ[ℂ] D.LastPathVector true D.m) :
-    let pair := branchingPairingBilin (D.gridDiagEquiv D.m) (D.lastPathColumns true)
-      (D.lastPathDetExp true D.m) (D.isHCParam_lastPathColumns false le_rfl)
-    ∑ S ∈ gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges, Ψ S * pair
-        (β (pure (fun j : ℕ ↦ (lastPathKernel ϑ false j).ω ((a false j).val, (a false (j + 1)).val)
-          (gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-            (P.vacuumScale D.towerExp) S (rowEdge false j D.m))) D.m))
-        (β' (pure (fun j : ℕ ↦ (lastPathKernel ϑ true j).ω ((a true j).val, (a true (j + 1)).val)
-          (gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-            (P.vacuumScale D.towerExp) S (rowEdge true j D.m))) D.m)) =
-      ∑ S ∈ gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges, Ψ S * pair
-        (β (pure (fun j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-          (P.vacuumScale D.towerExp) S (rowEdge false j D.m)) D.m))
-        (β' (pure (fun j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-          (P.vacuumScale D.towerExp) S (rowEdge true j D.m)) D.m)) := by
-  dsimp only
-  -- The residues of `a` form an admissible family, and `Ψ` is fixed by such families up to the
-  -- characters of the edges.
-  have h_mem (z : Bool) (j : ℕ) : ∃ u : stdLevel D.E (D.LastPathIndex z j),
-      (gridModulus ϑ).reductionGL u ∈ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, j, D.m) ∧ u.1 = (a z j).1 := (a z j).2
+/-- The sum of a bilinear pairing of the two chains of finite vacuum data is invariant
+under the column levels when the terminal integral matrices are related by block inclusion.
+At each edge the Weil action contributes the residue determinant character. -/
+lemma sum_lastColumnPairing_omega_invariant
+    {E : Type} [Field E] [CMType E] [WeilData E]
+    {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
+    {V V' : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [Module ℂ V']
+    (M : Modulus E) (vacuum : ℂ) {m N : ℕ}
+    (level : ∀ (z : Bool) (j : ℕ), Subgroup (GL (ι (z, j, m)) M.ResidueRing))
+    (σ : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
+    (source target : Bool → ℕ → AutChar E)
+    {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
+    {chosen Q : Set (FinPlace E)} (h_places : chosen ∪ Q ⊆ M.places)
+    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ w ∉ Q, twist w = 1)
+    {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (h_source : ∀ z j, (source z j).HasWeight (sourceWeight z j) (gridLiftTamePart base twist z j))
+    (h_target : ∀ z j, (target z j).HasWeight (targetWeight z j) (gridLiftTamePart base twist z j))
+    {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
+    (hΨ : IsGridPathDatum
+      (gridLevelAndDiagonalGroup m (fun z ↦ level z 0) (fun j ↦ blockInlGL (σ j)))
+      (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) N (TwoGridPath.last m).edges Ψ)
+    (a : ∀ (z : Bool) (j : ℕ), M.levelOfSubgroup (level z j))
+    (ha : (a true m).val = U.block (σ m) ((a false m).val, 1))
+    (pair : V →ₗ[ℂ] V' →ₗ[ℂ] ℂ)
+    (β : TensorChain (fun i ↦ ((stdSpace E (ι (false, i, m))).hom
+      (stdSpace E (ι (false, i + 1, m)))).finitePart) m →ₗ[ℂ] V)
+    (β' : TensorChain (fun i ↦ ((stdSpace E (ι (true, i, m))).hom
+      (stdSpace E (ι (true, i + 1, m)))).finitePart) m →ₗ[ℂ] V') :
+    ∑ S ∈ gridTuplesOn M.ResidueRing ι (TwoGridPath.last m).edges, Ψ S * pair
+        (β (pure (fun j ↦ (pairWeilFinite (stdSpace E (ι (false, j, m)))
+            (stdSpace E (ι (false, j + 1, m))) (source false j) (target false j))
+            ((a false j).val, (a false (j + 1)).val)
+            (gridEdgeVacuumDatum M vacuum S (rowEdge false j m))) m))
+        (β' (pure (fun j ↦ (pairWeilFinite (stdSpace E (ι (true, j, m)))
+            (stdSpace E (ι (true, j + 1, m))) (source true j) (target true j))
+            ((a true j).val, (a true (j + 1)).val)
+            (gridEdgeVacuumDatum M vacuum S (rowEdge true j m))) m)) =
+      ∑ S ∈ gridTuplesOn M.ResidueRing ι (TwoGridPath.last m).edges, Ψ S * pair
+        (β (pure (fun j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge false j m)) m))
+        (β' (pure (fun j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge true j m)) m)) := by
+  have h_mem (z : Bool) (j : ℕ) : ∃ u : stdLevel E (ι (z, j, m)),
+      M.reductionGL u ∈ level z j ∧ u.1 = (a z j).1 := (a z j).2
   choose u hu h_val using h_mem
   simp_rw [← h_val] at *
-  -- The family on the grids: `u` modulo `𝔪` at the nodes of the last path, `1` elsewhere.
-  let g : GridNodeFamily (gridModulus ϑ).ResidueRing D.NodeIndex := fun ⟨z, j, b⟩ ↦
-    Pi.mulSingle (M := fun b : ℕ ↦ GL (D.GridIndex z j b) _) D.m
-      ((gridModulus ϑ).reductionGL (u z j)) b
-  have hg (z : Bool) (j : ℕ) : g (z, j, D.m) = (gridModulus ϑ).reductionGL (u z j) :=
+  -- Form the family on both grids by reducing along the last column and using identity elsewhere.
+  let g : GridNodeFamily M.ResidueRing ι := fun ⟨z, j, b⟩ ↦
+    Pi.mulSingle (M := fun b : ℕ ↦ GL (ι (z, j, b)) _) m (M.reductionGL (u z j)) b
+  have hg (z : Bool) (j : ℕ) : g (z, j, m) = M.reductionGL (u z j) :=
     Pi.mulSingle_eq_same ..
-  have h_adm : g ∈ gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
-      (fun z ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
-      (fun a ↦ blockInlGL (D.gridDiagEquiv a)) := by
+  have h_adm : g ∈ gridLevelAndDiagonalGroup m (fun z ↦ level z 0)
+      (fun j ↦ blockInlGL (σ j)) := by
     refine ⟨fun z ↦ by simpa [hg] using hu z 0, fun j ↦ ?_⟩
-    obtain rfl | hj := eq_or_ne D.m j
-    · -- At `(m, m)` this is `ha`, reduced modulo `𝔪`.
-      have h_int := block_mem_stdLevel (D.gridDiagEquiv D.m) (u false D.m) 1
-      have h_red := map_stdLevel_block (gridModulus ϑ).reduction (D.gridDiagEquiv D.m) (u false D.m) 1
-      rw [hg, hg, (Subtype.ext ha : u true D.m = ⟨_, h_int⟩)]
+    obtain rfl | hj := eq_or_ne m j
+    · have h_int := block_mem_stdLevel (σ m) (u false m) 1
+      have h_red := map_stdLevel_block M.reduction (σ m) (u false m) 1
+      rw [hg, hg, (Subtype.ext ha : u true m = ⟨_, h_int⟩)]
       simpa using! h_red
     · simp [g, hj, Prod.mk_one_one]
-  -- Acting by `u` on the data of `gridTupleAction g S` gives those of `S`, times the characters.
-  have h_pure (z : Bool) (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) :
-      pure (fun j : ℕ ↦ (lastPathKernel ϑ z j).ω (u z j, (u z (j + 1)).1)
-          (gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-            (P.vacuumScale D.towerExp)
-            (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) (rowEdge z j D.m))) D.m =
-        (∏ j ∈ range D.m, ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
-          (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g {rowEdge z j D.m}) • pure (fun j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-            (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) D.m :=
-    pure_smul (fun j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-      (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) _ D.m fun j _ ↦
-      lastPathKernel_omega_lastPathEdgeDatum (hg z j) (hg z (j + 1)) S
-  have h_char_ne_zero : ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
-    (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g (TwoGridPath.last D.m).edges ≠ 0 :=
-    (ThetaLift.isOfFinOrder_gridEdgeCharProd
-      (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart))
-      g (TwoGridPath.last D.m).edges).isUnit.ne_zero
+  -- On a moved tuple each vacuum is scaled by the corresponding residue character.
+  have h_pure (z : Bool) (S : GridEdgeTuple M.ResidueRing ι) :
+      pure (fun j ↦ (pairWeilFinite (stdSpace E (ι (z, j, m)))
+          (stdSpace E (ι (z, j + 1, m))) (source z j) (target z j))
+          ((u z j).val, (u z (j + 1)).val)
+          (gridEdgeVacuumDatum M vacuum (gridTupleAction g S) (rowEdge z j m))) m =
+        (∏ j ∈ range m, gridEdgeCharProd
+          (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) g {rowEdge z j m}) •
+          pure (fun j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m)) m :=
+    pure_smul (fun j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m)) _ m fun j _ ↦ by
+      have h_char : gridEdgeCharProd
+          (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) g {rowEdge z j m} =
+        pairChar (s := 1) (s' := 1) (source z j) (target z j)
+          ((1, (u z j).val), 1, (u z (j + 1)).val) := by
+        have hs := gridLiftChar_apply_det M h_places (h_source z j) h_base h_twist 1 (u z (j + 1))
+        have ht := gridLiftChar_apply_det M h_places (h_target z j) h_base h_twist 1 (u z j)
+        simp [hs, ht, gridEdgeCharProd, gridEdgeResidueCharacter, hg, div_eq_mul_inv]
+      rw [h_char]
+      exact pairWeilFinite_gridEdgeVacuumDatum M vacuum S (rowEdge z j m) (source z j) (target z j)
+        g (u z j) (u z (j + 1)) (hg z j) (hg z (j + 1))
+  have h_char_ne_zero : gridEdgeCharProd
+    (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) g (TwoGridPath.last m).edges ≠ 0 :=
+    (isOfFinOrder_gridEdgeCharProd
+      (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) g (TwoGridPath.last m).edges).isUnit.ne_zero
   refine mul_left_cancel₀ h_char_ne_zero ?_
   rw [← hΨ.sum_gridTupleAction (g := g) h_adm, mul_sum]
   refine sum_congr rfl fun S _ ↦ ?_
   have h_edgeChars : gridEdgeCharProd
-      (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart))
-      g (TwoGridPath.last D.m).edges =
-      ∏ z : Bool, ∏ j ∈ range D.m, ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
-        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g {rowEdge z j D.m} := by
-    simp only [ThetaLift.gridEdgeCharProd, prod_singleton, TwoGridPath.prod_edges_last]
-  simp only [h_pure, h_edgeChars, Fintype.prod_bool, map_smul,
-    LinearMap.smul_apply, smul_eq_mul]
+      (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) g (TwoGridPath.last m).edges =
+      ∏ z : Bool, ∏ j ∈ range m, gridEdgeCharProd
+        (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) g {rowEdge z j m} := by
+    simp only [gridEdgeCharProd, prod_singleton, TwoGridPath.prod_edges_last]
+  simp only [h_pure, h_edgeChars, Fintype.prod_bool, map_smul, LinearMap.smul_apply, smul_eq_mul]
   ring
 
--- Keeps definitional checks from unfolding the finite sums.
-/-- Let `S` be a tuple of matrices on the edges, which gives the data of the lifts, and let
-`y false`, `y true` be forms at the outer ends of the last path. Lift both forms `m = D.m` times
-along the last path (`lastPathChain`), to `Y^m_m` and `Ỹ^m_m`. Consider the function that sends a
-finite point `h` of `Y^m_m` to `AutomorphicForm.branchingPairingBilin` applied to the value of the
-first lift at `h` and the value of the second lift at the associated `branchingFlipPoint`. It lies in
-`smoothInvariants stdRatPoints`: it is smooth and left invariant under the rational points. -/
-lemma lastPathPairing_lastPathChain_mem_smoothInvariants (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex)
-    (y : ∀ z : Bool, D.GridForm z 0 D.m) :
-    (fun h : Gf D.E (D.LastPathIndex false D.m) ↦
-      branchingPairingBilin (D.gridDiagEquiv D.m) (D.lastPathColumns true)
-        (D.lastPathDetExp true D.m) (D.isHCParam_lastPathColumns false le_rfl)
-        ((lastPathChain S false D.m (y false)).val h)
-        ((lastPathChain S true D.m (y true)).val
-          (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m h))) ∈
-      smoothInvariants stdRatPoints := by
-  -- Each lift is an algebraic form: it has an open stabiliser and is automorphic.
-  obtain ⟨h_open, h_aut⟩ := (lastPathChain S false D.m (y false)).2
-  obtain ⟨h_open', h_aut'⟩ := (lastPathChain S true D.m (y true)).2
-  constructor
-  · -- Both lifts are automorphic, and the pairing is invariant under `diag(γ, 1)`.
-    rintro _ ⟨γ, rfl⟩ g
-    have h_equiv := D.isBranchingPairing_lastPathBranching.equivariant_spec.1
-    have h_point : branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m
-        ((stdSpace D.E (D.LastPathIndex false D.m)).embFin γ * g) =
-        (stdSpace D.E (D.LastPathIndex true D.m)).embFin (U.block (D.gridDiagEquiv D.m) (γ, 1)) *
-          branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g := by
-      simp [branchingFlipPoint, ← map_mul, ← block_embFin]
-    have h_false := (h_aut γ g).trans (stdSpace_weightRep_apply ..)
-    have h_true := (h_aut' (U.block (D.gridDiagEquiv D.m) (γ, 1))
-      (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)).trans
-      (stdSpace_weightRep_apply ..)
-    dsimp only
-    rw [h_point, h_false, h_true]
-    exact (h_equiv D.E ℂ _ γ 1 _ _).trans (by simp)
-  · -- The stabiliser contains the open intersection of that of the first lift with the
-    -- preimage of that of the second under `h ↦ diag(h, 1)`.
-    let incl : Gf D.E (D.LastPathIndex false D.m) →* Gf D.E (D.LastPathIndex true D.m) :=
-      (U.block (D.gridDiagEquiv D.m)).comp (.inl _ _)
-    have h_cont : Continuous incl := by
-      change Continuous fun h : Gf D.E (D.LastPathIndex false D.m) ↦
-        (G.blockEmb (s := 1) Sum.elim_one_one.symm ⟨⟨1, h⟩, 1⟩).2
-      fun_prop
-    refine Subgroup.isOpen_mono (H₁ := rightStabilizer (lastPathChain S false D.m (y false)).1 ⊓
-      comap incl (rightStabilizer (lastPathChain S true D.m (y true)).1)) ?_
-      (.and h_open (h_open'.preimage h_cont))
-    rintro a ⟨ha_false, ha_true⟩ g
-    have h_true : (lastPathChain S true D.m (y true)).1
-        (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m (g * a)) =
-        (lastPathChain S true D.m (y true)).1
-          (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g) := by
-      simpa [incl, branchingFlipPoint, ← map_mul] using
-        ha_true (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)
-    simp [ha_false g, h_true]
+end ThetaLift.IsGridPathDatum
 
-/-- Let `Ψ` be a path datum (`ThetaLift.IsGridPathDatum G χ N`) for the edges of the last path `TwoGridPath.last D.m`.
-It is a function of tuples `S` of matrices modulo `𝔪 = gridModulus ϑ` on those edges. Let the forms
-`y false`, `y true` have the levels at the outer ends of the path. For each `S`, lift both forms
-`m = D.m` times with the data given by `S` (`lastPathChain`). Apply
-`AutomorphicForm.branchingPairingBilin` to the values of the lifts at a finite point `g` of
-`Y^m_m` and at the corresponding `branchingFlipPoint` of `Ỹ^m_m`. The sum over `S` of
-`Ψ S` times this pairing does not change if `g` is replaced by `g * u`.
-Here `u` is an integral point whose reduction modulo `𝔪` lies in the residue level
-at `Y^m_m`.
-The proof uses `tensorChainEvaluation`. -/
-lemma IsPathDatum.sum_lastPathPairing_mul_level (hΨ : ThetaLift.IsGridPathDatum
-  (ThetaLift.gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
-    (fun z ↦ ThetaLift.gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
-    (fun a ↦ Exchange.blockInlGL (D.gridDiagEquiv a)))
-  (ThetaLift.gridEdgeResidueCharacter (gridModulus ϑ) (ThetaLift.gridLiftTamePart D.chiMLocal ϑ.tamePart)) N (TwoGridPath.last D.m).edges Ψ)
-    {y : ∀ z : Bool, D.GridForm z 0 D.m} (hy : FixedByOuterLevels ϑ y)
-    {u : stdLevel D.E (D.LastPathIndex false D.m)}
-    (hu : (gridModulus ϑ).reductionGL u ∈ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (false, D.m, D.m))
-    (g : Gf D.E (D.LastPathIndex false D.m)) :
-    let pair := branchingPairingBilin (D.gridDiagEquiv D.m) (D.lastPathColumns true)
-      (D.lastPathDetExp true D.m) (D.isHCParam_lastPathColumns false le_rfl)
-    ∑ S ∈ gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges, Ψ S *
-        pair ((lastPathChain S false D.m (y false)).val (g * u.val))
-          ((lastPathChain S true D.m (y true)).val
-            (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m (g * u.val))) =
-      ∑ S ∈ gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges, Ψ S *
-        pair ((lastPathChain S false D.m (y false)).val g)
-          ((lastPathChain S true D.m (y true)).val
-            (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)) := by
+namespace ThetaLift.IsGridPathDatum
+
+open Finset Subgroup Matrix AutomorphicForm.Rows MatrixAlgebra.Exchange TensorChain
+
+/-- The sum of pairings of two algebraic chains is invariant under right translation
+by the terminal level on the smaller group. -/
+lemma sum_lastColumnAlgebraicPairing_mul_level
+    {E A : Type} [Field E] [CMType E] [WeilData E] [CommRing A]
+    {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
+    (M : Modulus E) (ρ : M.ResidueRing →+* A) (vacuum : ℂ) {m N : ℕ}
+    (σ : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
+    (source target : Bool → ℕ → AutChar E)
+    {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
+    {chosen Q : Set (FinPlace E)} (h_places : chosen ∪ Q ⊆ M.places)
+    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ w ∉ Q, twist w = 1)
+    {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (h_source : ∀ z j, (source z j).HasWeight (sourceWeight z j) (gridLiftTamePart base twist z j))
+    (h_target : ∀ z j, (target z j).HasWeight (targetWeight z j) (gridLiftTamePart base twist z j))
+    {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
+    (hΨ : IsGridPathDatum
+      (gridLevelAndDiagonalGroup (ι := ι) m (fun z ↦ gridNodeResidueLevel ρ (z, 0, m))
+        (fun j ↦ blockInlGL (σ j)))
+      (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) N (TwoGridPath.last m).edges Ψ)
+    {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
+    {e : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (k : ∀ (z : Bool) (j : ℕ), Kernel (ι (z, j, m)) (ι (z, j + 1, m)) (κ z)
+      (e z j) (e z (j + 1)) (gridNodeLevel (ι := ι) M ρ (z, j, m))
+      ((stdSpace E (ι (z, j, m))).hom (stdSpace E (ι (z, j + 1, m)))).finitePart)
+    (h_action : ∀ z j, (k z j).ω =
+      pairWeilFinite (stdSpace E (ι (z, j, m)))
+        (stdSpace E (ι (z, j + 1, m))) (source z j) (target z j))
+    (φ : ∀ z : Bool, AlgForm (ι (z, 0, m)) (κ z) (e z 0))
+    (hφ : ∀ z : Bool, φ z ∈ levelSpace (algFormRep (κ z) (e z 0))
+      (gridNodeLevel (ι := ι) M ρ (z, 0, m)))
+    (pair : (WeylIndex (ι (false, m, m)) (κ false) → ℂ) →ₗ[ℂ]
+      (WeylIndex (ι (true, m, m)) (κ true) → ℂ) →ₗ[ℂ] ℂ)
+    (v : Gf E Unit) (u : stdLevel E (ι (false, m, m)))
+    (hu : M.reductionGL u ∈ gridNodeResidueLevel (ι := ι) ρ (false, m, m))
+    (g : Gf E (ι (false, m, m))) :
+    let value (z : Bool) (S : GridEdgeTuple M.ResidueRing ι) :=
+      (chain (k z) (fun i ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z i m)) m (φ z)).val
+    ∑ S ∈ gridTuplesOn M.ResidueRing ι (TwoGridPath.last m).edges, Ψ S * pair
+        (value false S (g * u.val)) (value true S (U.block (σ m) (g * u.val, v))) =
+      ∑ S ∈ gridTuplesOn M.ResidueRing ι (TwoGridPath.last m).edges, Ψ S * pair
+        (value false S g) (value true S (U.block (σ m) (g, v))) := by
   dsimp only
-  -- Act by `u` and `diag(u, 1)` at the node `(m, m)` of the two grids.
-  have h_int := block_mem_stdLevel (D.gridDiagEquiv D.m) u 1
-  have h_red := map_stdLevel_block (gridModulus ϑ).reduction (D.gridDiagEquiv D.m) u 1
-  have h_level : U.block (D.gridDiagEquiv D.m) (u.1, 1) ∈ gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (true, D.m, D.m) := by
+  -- Reduce the block matrix at the terminal node.
+  have h_int := block_mem_stdLevel (σ m) u 1
+  have h_red := map_stdLevel_block M.reduction (σ m) u 1
+  have h_ker := gridNodeResidueLevel_le_ker (ι := ι) ρ (false, m, m) hu
+  have h_level : U.block (σ m) (u.val, 1) ∈ gridNodeLevel (ι := ι) M ρ (true, m, m) := by
     refine ⟨⟨_, h_int⟩, ?_, rfl⟩
-    -- By `h_red` its residue is `diag(r, 1)`, where `r` is that of `u` and lies in the level.
-    simp_all [Modulus.reductionGL, gridNodeResidueLevel, m_eq_two_mul_varrho_add_two, Units.ext_iff,
+    simp_all [Modulus.reductionGL, gridNodeResidueLevel, Units.ext_iff,
       ← submatrix_map, fromBlocks_map]
-  -- The family that is `u`, `diag(u, 1)` at `(m, m)` in the two grids and `1` elsewhere.
-  let a : ∀ (z : Bool) (j : ℕ), gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m)
-    | false => Pi.mulSingle D.m ⟨u.1, u, hu, rfl⟩
-    | true => Pi.mulSingle D.m ⟨U.block (D.gridDiagEquiv D.m) (u.1, 1), h_level⟩
-  have ha : (a true D.m).1 = U.block (D.gridDiagEquiv D.m) ((a false D.m).1, 1) := by simp [a]
-  -- The values of the two chains at `g` and its branching point are linear images of the tensors
-  -- of their data.
-  have hβ :=
-    tensorChainEvaluation_spec (lastPathKernel ϑ false) D.m
-      ((D.gridSpace 0 false 0 D.m).toAlgForm (D.isHCParam_lastPathColumns false zero_le) (y false)) g
-  set β :=
-    tensorChainEvaluation (lastPathKernel ϑ false) D.m
-      ((D.gridSpace 0 false 0 D.m).toAlgForm (D.isHCParam_lastPathColumns false zero_le) (y false)) g
-  have hβ' :=
-    tensorChainEvaluation_spec (lastPathKernel ϑ true) D.m
-      ((D.gridSpace 0 true 0 D.m).toAlgForm (D.isHCParam_lastPathColumns true zero_le) (y true))
-      (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)
-  set β' :=
-    tensorChainEvaluation (lastPathKernel ϑ true) D.m
-      ((D.gridSpace 0 true 0 D.m).toAlgForm (D.isHCParam_lastPathColumns true zero_le) (y true))
-      (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)
-  convert IsPathDatum.sum_lastPathPairing_omega_invariant hΨ a ha β β' <;>
-    simp [a, lastPathChain_eq_chain, ← hβ, ← hβ', chain_equivariant,
-      (fixedByOuterLevels_iff ϑ).1 hy _, branchingFlipPoint, ← map_mul]
+  let a : ∀ (z : Bool) (j : ℕ), gridNodeLevel (ι := ι) M ρ (z, j, m)
+    | false => Pi.mulSingle m ⟨u.val, u, hu, rfl⟩
+    | true => Pi.mulSingle m ⟨U.block (σ m) (u.val, 1), h_level⟩
+  have ha : (a true m).val = U.block (σ m) ((a false m).val, 1) := by simp [a]
+  -- The evaluations of the chains are linear in their tensors of finite data.
+  have hβ := tensorChainEvaluation_spec (k false) m (φ false) g
+  set β := tensorChainEvaluation (k false) m (φ false) g
+  have hβ' := tensorChainEvaluation_spec (k true) m (φ true) (U.block (σ m) (g, v))
+  set β' := tensorChainEvaluation (k true) m (φ true) (U.block (σ m) (g, v))
+  convert sum_lastColumnPairing_omega_invariant M vacuum
+      (fun z j ↦ gridNodeResidueLevel (ι := ι) ρ (z, j, m))
+      σ source target h_places h_base h_twist h_source h_target hΨ a ha pair β β' <;>
+    simp [a, ← hβ, ← hβ', ← h_action false, ← h_action true, chain_equivariant, hφ, ← map_mul]
 
-/-- If the initial values satisfy `IsReached` and each lift preserves it, suppose the terminal
-pairings `a` satisfy `‖σ (M * a)‖ ≤ R`. The last-path period is in the repeated sum of
-`{a | ‖σ (M * a)‖ ≤ R}`, with number of summands `L` times the product of the `2 * D.m + 1`
-level class counts. Here `L = lastPathPeriodTermCount` is the tuple count times the allowance `N` of roots per tuple, at most
-`N * edgeMatrixCountBound ϑ ^ (2 * D.m)`. -/
-lemma lastPathPeriodTermCount_spec {ϑ : D.MFoldTwist} {N : ℕ} {Ψ : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ}
-    (hΨ : ThetaLift.IsGridPathDatum
-      (ThetaLift.gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
-        (fun z ↦ ThetaLift.gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
-        (fun a ↦ Exchange.blockInlGL (D.gridDiagEquiv a)))
-      (ThetaLift.gridEdgeResidueCharacter (gridModulus ϑ) (ThetaLift.gridLiftTamePart D.chiMLocal ϑ.tamePart)) N (TwoGridPath.last D.m).edges Ψ)
-    {y : ∀ z : Bool, D.GridForm z 0 D.m} (hy : FixedByOuterLevels ϑ y)
-    (IsReached : ∀ (z : Bool) (j : ℕ), Gf D.E (D.LastPathIndex z j) → D.LastPathVector z j → Prop)
-    {F : Type*} {M : ℂ} {R : ℝ} [NormedField F] (σ : ℂ →+* F)
-    (h_step : ∀ (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (z : Bool), ∀ j < D.m, ∀ (g : Gf D.E (D.LastPathIndex z j))
-      (h : Gf D.E (D.LastPathIndex z (j + 1))) (v : D.LastPathVector z j), IsReached z j g v →
-      IsReached z (j + 1) h ((lastPathKernel ϑ z j).jetMap
-        ((lastPathKernel ϑ z j).ω (g, h) (gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-          (P.vacuumScale D.towerExp) S (rowEdge z j D.m))) v))
-    (h_start : ∀ (z : Bool) (g : Gf D.E (D.LastPathIndex z 0)),
-      IsReached z 0 g (((D.gridSpace 0 z 0 D.m).toAlgForm (D.isHCParam_lastPathColumns z zero_le) (y z)).val g))
-    (h_bound : ∀ {g : Gf D.E (D.LastPathIndex false D.m)} {v' : D.LastPathVector false D.m}
-      {v : D.LastPathVector true D.m}, IsReached false D.m g v' →
-      IsReached true D.m (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g) v →
-      ‖σ (M * (branchingPairingBilin (D.gridDiagEquiv D.m) (D.lastPathColumns true)
-        (D.lastPathDetExp true D.m) (D.isHCParam_lastPathColumns false le_rfl)) v' v)‖ ≤ R) :
-    let L := lastPathPeriodTermCount (gridModulus ϑ).ResidueRing D.NodeIndex D.m N
-    L ≤ N * edgeMatrixCountBound ϑ ^ (2 * D.m) ∧ lastPathPeriod Ψ y ∈
-      (L * ∏ z : Bool, ∏ j ∈ range (D.m + (!z).toNat),
-        Nat.card (StdClasses (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m)))) • {a : ℂ | ‖σ (M * a)‖ ≤ R} := by
-  -- The sum against `Ψ` is invariant under the levels, so the last integral and both chains of
-  -- lifts are plain sums over classes. Each term is a sum over the tuples `S` of pairings of
-  -- reached vectors, with coefficients `Ψ S`.
-  let pair := branchingPairingBilin (D.gridDiagEquiv D.m) (D.lastPathColumns true)
-    (D.lastPathDetExp true D.m) (D.isHCParam_lastPathColumns false le_rfl)
-  let W : Finset (ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) := gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges
-  let A : Set ℂ := {a : ℂ | ‖σ (M * a)‖ ≤ R}
-  let classes (z : Bool) : ℕ := ∏ j ∈ range D.m, Nat.card (StdClasses (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m)))
-  -- For the half `z` and the tuple `S`: the tensor of the data of the lifts, and the lifted form.
-  let data (z : Bool) (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) : TensorChain (D.LastPathFiniteDatum z) D.m :=
-    pure (fun j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-      (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) D.m
-  let value (z : Bool) (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) :
-      Gf D.E (D.LastPathIndex z D.m) → D.LastPathVector z D.m :=
-    (lastPathChain S z D.m (y z)).val
-  have h_free (z : Bool) (j : ℕ) (hj : j ≤ D.m) :
-      ∀ g : Gf D.E (D.LastPathIndex z j), classAut stdRatPoints (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m)) g = ⊥ :=
-    D.classAut_eq_bot_of_le_chosenLevel ((gridNodeLevel_le_principalLevel (ι := D.NodeIndex)
-        (gridModulus_ideal_le_triangleModulus_ideal ϑ true) (gridModulus_one_ideal (D := D))
-        (z, j, D.m)).trans
-      (D.principalLevel_le_chosenLevel piM_dvd_gridLevelGen)) (card_lastPathIndex_le z hj)
-  -- As `Ψ S` is a sum of at most `N` roots of unity, each tuple gives `N` numbers in `A`.
-  have h_tuples {g : Gf D.E (D.LastPathIndex false D.m)}
-      {v' : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → D.LastPathVector false D.m} {v : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → D.LastPathVector true D.m}
-      (hv' : ∀ S ∈ W, IsReached false D.m g (v' S))
-      (hv : ∀ S ∈ W, IsReached true D.m (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g) (v S)) :
-      ∑ S ∈ W, Ψ S * pair (v' S) (v S) ∈ #W • N • A := by
+end ThetaLift.IsGridPathDatum
+
+namespace ThetaLift.IsGridPathDatum
+
+open Finset Subgroup Pointwise Matrix AutomorphicForm.Rows MatrixAlgebra.Exchange TensorChain
+
+/-- Bound the number of reached pairings in the last-column period. The free
+class sums contribute a class count at each internal node and at the lower terminal
+node. The tuple count and the order bound on each coefficient give the remaining factors. -/
+lemma lastColumnPeriodTermCount_spec
+    {E A F : Type} [Field E] [CMType E] [WeilData E] [CommRing A] [NormedField F]
+    {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
+    (M : Modulus E) (ρ : M.ResidueRing →+* A) (vacuum : ℂ) {m N rank : ℕ}
+    (σ : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
+    (source target : Bool → ℕ → AutChar E)
+    {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
+    {chosen Q : Set (FinPlace E)} (h_places : chosen ∪ Q ⊆ M.places)
+    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ w ∉ Q, twist w = 1)
+    {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (h_source : ∀ z j, (source z j).HasWeight (sourceWeight z j) (gridLiftTamePart base twist z j))
+    (h_target : ∀ z j, (target z j).HasWeight (targetWeight z j) (gridLiftTamePart base twist z j))
+    {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
+    (hΨ : IsGridPathDatum
+      (gridLevelAndDiagonalGroup (ι := ι) m (fun z ↦ gridNodeResidueLevel ρ (z, 0, m))
+        (fun j ↦ blockInlGL (σ j)))
+      (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) N (TwoGridPath.last m).edges Ψ)
+    {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
+    {e : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (k : ∀ (z : Bool) (j : ℕ), Kernel (ι (z, j, m)) (ι (z, j + 1, m)) (κ z)
+      (e z j) (e z (j + 1)) (gridNodeLevel (ι := ι) M ρ (z, j, m))
+      ((stdSpace E (ι (z, j, m))).hom (stdSpace E (ι (z, j + 1, m)))).finitePart)
+    (h_action : ∀ z j, (k z j).ω =
+      pairWeilFinite (stdSpace E (ι (z, j, m)))
+        (stdSpace E (ι (z, j + 1, m))) (source z j) (target z j))
+    (φ : ∀ z : Bool, AlgForm (ι (z, 0, m)) (κ z) (e z 0))
+    (hφ : ∀ z : Bool, φ z ∈ levelSpace (algFormRep (κ z) (e z 0))
+      (gridNodeLevel (ι := ι) M ρ (z, 0, m)))
+    [Nonempty (ι (false, m, m))]
+    {l : NumberField.InfinitePlace E → ι (false, m, m) → ℤ}
+    {l' : NumberField.InfinitePlace E → ι (true, m, m) → ℤ}
+    (hl : IsHCParam (κ false) (e false m) (-l))
+    (hl' : IsHCParam (κ true) (e true m) l')
+    (h_interlace : ∀ (w : NumberField.InfinitePlace E) (x : ℤ),
+      (#{j : ι (true, m, m) | x < l' w j} - #{i : ι (false, m, m) | x < l w i} : ℤ) ∈ Icc 0 1)
+    (h_free : ∀ (z : Bool) (j : ℕ), j ≤ m → ∀ g : Gf E (ι (z, j, m)),
+      classAut stdRatPoints (gridNodeLevel (ι := ι) M ρ (z, j, m)) g = ⊥)
+    (h_rank : ∀ p : GridNode, p.2 ≤ (m, m) → Fintype.card (ι p) ≤ rank)
+    (reached : ∀ (z : Bool) (j : ℕ), Gf E (ι (z, j, m)) →
+      (WeylIndex (ι (z, j, m)) (κ z) → ℂ) → Prop)
+    {a : ℂ} {B : ℝ} (embedding : ℂ →+* F)
+    (h_step : ∀ (S : GridEdgeTuple M.ResidueRing ι) (z : Bool), ∀ j < m,
+      ∀ (g : Gf E (ι (z, j, m))) (h : Gf E (ι (z, j + 1, m)))
+        (x : WeylIndex (ι (z, j, m)) (κ z) → ℂ), reached z j g x →
+        reached z (j + 1) h ((k z j).jetMap
+          ((k z j).ω (g, h) (gridEdgeVacuumDatum M vacuum S (rowEdge z j m))) x))
+    (h_start : ∀ (z : Bool) (g : Gf E (ι (z, 0, m))), reached z 0 g ((φ z).val g))
+    (h_bound : ∀ {g : Gf E (ι (false, m, m))}
+      {x : WeylIndex (ι (false, m, m)) (κ false) → ℂ}
+      {y : WeylIndex (ι (true, m, m)) (κ true) → ℂ}, reached false m g x →
+      reached true m (branchingFlipPoint M (σ m) m g) y →
+      ‖embedding (a * branchingPairingBilin (σ m) (κ true) (e true m) hl x y)‖ ≤ B) :
+    let L := lastPathPeriodTermCount M.ResidueRing ι m N
+    let terminal (S : GridEdgeTuple M.ResidueRing ι) (z : Bool) :=
+      chain (k z) (fun j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m)) m (φ z)
+    L ≤ N * edgeMatrixCountBound M.ResidueRing rank ^ (2 * m) ∧
+      branchingClassPeriod (n := fun z ↦ ι (z, m, m)) (κ := κ) (e := fun z ↦ e z m)
+        (gridTuplesOn M.ResidueRing ι (TwoGridPath.last m).edges) Ψ
+        (gridNodeLevel (ι := ι) M ρ (false, m, m)) (σ m) hl
+        (branchingFlipPoint M (σ m) m) terminal ∈
+      (L * ∏ z : Bool, ∏ j ∈ range (m + (!z).toNat),
+        Nat.card (StdClasses (gridNodeLevel (ι := ι) M ρ (z, j, m)))) •
+        {x : ℂ | ‖embedding (a * x)‖ ≤ B} := by
+  let pair := branchingPairingBilin (σ m) (κ true) (e true m) hl
+  let W := gridTuplesOn M.ResidueRing ι (TwoGridPath.last m).edges
+  let bounded : Set ℂ := {x : ℂ | ‖embedding (a * x)‖ ≤ B}
+  let classes (z : Bool) := ∏ j ∈ range m,
+    Nat.card (StdClasses (gridNodeLevel (ι := ι) M ρ (z, j, m)))
+  let terminal (S : GridEdgeTuple M.ResidueRing ι) (z : Bool) :=
+    chain (k z) (fun j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m)) m (φ z)
+  let value (z : Bool) (S : GridEdgeTuple M.ResidueRing ι) := (terminal S z).val
+  -- Each tuple contributes at most N terms because its coefficient is a sum of roots of unity.
+  have h_tuples {g : Gf E (ι (false, m, m))}
+      {x : GridEdgeTuple M.ResidueRing ι → (WeylIndex (ι (false, m, m)) (κ false) → ℂ)}
+      {y : GridEdgeTuple M.ResidueRing ι → (WeylIndex (ι (true, m, m)) (κ true) → ℂ)}
+      (hx : ∀ S ∈ W, reached false m g (x S))
+      (hy : ∀ S ∈ W, reached true m (branchingFlipPoint M (σ m) m g) (y S)) :
+      ∑ S ∈ W, Ψ S * pair (x S) (y S) ∈ #W • N • bounded := by
     rw [← sum_const]
     refine Set.finsetSum_mem_finsetSum _ _ _ fun S hS ↦ ?_
-    have h_pair : ‖σ (M * pair (v' S) (v S))‖ ≤ R := h_bound (hv' S hS) (hv S hS)
-    have h_zero : 0 ∈ A := by simpa [A] using (norm_nonneg _).trans h_pair
+    have h_pair : ‖embedding (a * pair (x S) (y S))‖ ≤ B := h_bound (hx S hS) (hy S hS)
+    have h_zero : 0 ∈ bounded := by simpa [bounded] using (norm_nonneg _).trans h_pair
     refine (hΨ.isSumOfRootsOfUnity S).mul_mem_nsmul h_zero fun c hc ↦ ?_
-    have h_norm : ‖σ c‖ = 1 := (σ.isOfFinOrder hc).norm_eq_one
+    have h_norm : ‖embedding c‖ = 1 := (embedding.isOfFinOrder hc).norm_eq_one
     rwa [Set.mem_ofPred_eq, mul_left_comm, map_mul, norm_mul, h_norm, one_mul]
-  have h_sum_both_chains (g : Gf D.E (D.LastPathIndex false D.m)) :
-      ∑ S ∈ W, Ψ S * pair (value false S g)
-        (value true S (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)) ∈
-        classes false • classes true • #W • N • A := by
-    let point : (z : Bool) → Gf D.E (D.LastPathIndex z D.m) :=
-      fun z ↦ z.rec g (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)
-    refine ThetaLift.sum_pairing_chain_mem_nsmul
-      (k := lastPathKernel ϑ) (Φ := fun z S j ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
-        (P.vacuumScale D.towerExp) S (rowEdge z j D.m))
-      (φ := fun z ↦ (D.gridSpace 0 z 0 D.m).toAlgForm (D.isHCParam_lastPathColumns z zero_le) (y z)) (c := Ψ) (p := point)
-      (pair := pair) ?_ ?_ (fun z j hj ↦ h_free z j hj.le) ((fixedByOuterLevels_iff ϑ).1 hy) IsReached
-      (fun z S _ ↦ h_step S z) h_start ?_
-    · intro β a ha β'
-      have h_ends : (1 : gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (true, D.m, D.m)).val =
-          U.block (D.gridDiagEquiv D.m) ((a D.m).val, 1) := by
-        simp [ha, Prod.mk_one_one]
-      simpa [pair, data, Prod.mk_one_one] using
-        IsPathDatum.sum_lastPathPairing_omega_invariant hΨ (Bool.rec a 1) h_ends β' β
-    · intro β a ha β'
-      have h_ends : (a D.m).val =
-          U.block (D.gridDiagEquiv D.m) ((1 : gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (false, D.m, D.m)).val, 1) := by
-        simp [ha, Prod.mk_one_one]
-      simpa [pair, data, Prod.mk_one_one] using
-        IsPathDatum.sum_lastPathPairing_omega_invariant hΨ (Bool.rec 1 a) h_ends β β'
+  have h_sum_both_chains (g : Gf E (ι (false, m, m))) :
+      ∑ S ∈ W, Ψ S * pair (value false S g) (value true S (branchingFlipPoint M (σ m) m g)) ∈
+        classes false • classes true • #W • N • bounded := by
+    let point : (z : Bool) → Gf E (ι (z, m, m)) :=
+      fun z ↦ z.rec g (branchingFlipPoint M (σ m) m g)
+    have h_omega := sum_lastColumnPairing_omega_invariant
+      (ι := ι) (m := m)
+      (V := WeylIndex (ι (false, m, m)) (κ false) → ℂ)
+      (V' := WeylIndex (ι (true, m, m)) (κ true) → ℂ)
+      M vacuum (fun z j ↦ gridNodeResidueLevel (ι := ι) ρ (z, j, m))
+      σ source target h_places h_base h_twist h_source h_target hΨ
+    refine sum_pairing_chain_mem_nsmul
+      (k := k) (Φ := fun z S j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m))
+      (φ := φ) (c := Ψ) (p := point) (pair := pair) ?_ ?_
+      (fun z j hj ↦ h_free z j hj.le) hφ reached (fun z S _ ↦ h_step S z) h_start ?_
+    · intro β u hu β'
+      have h_ends : (1 : gridNodeLevel (ι := ι) M ρ (true, m, m)).val =
+          U.block (σ m) ((u m).val, 1) := by
+        simp [hu, Prod.mk_one_one]
+      have h_move := h_omega (Bool.rec u 1) h_ends pair β' β
+      simp [pair, Prod.mk_one_one, ← h_action false] at h_move
+      exact h_move
+    · intro β u hu β'
+      have h_ends : (u m).val =
+          U.block (σ m) ((1 : gridNodeLevel (ι := ι) M ρ (false, m, m)).val, 1) := by
+        simp [hu, Prod.mk_one_one]
+      have h_move := h_omega (Bool.rec 1 u) h_ends pair β β'
+      simp [pair, Prod.mk_one_one, ← h_action true] at h_move
+      exact h_move
     · intro β hβ
       exact h_tuples (hβ false) (hβ true)
   -- The integrands are smooth and left invariant, so the integral commutes with the sum.
-  have h_swap : lastPathPeriod Ψ y = classIntegral stdRatPoints (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (false, D.m, D.m)) fun g ↦
-      ∑ S ∈ W, Ψ S * pair (value false S g)
-        (value true S (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m g)) :=
-    (classIntegral_sum W (fun S ↦ .mulLeft (Ψ S)) 1
-      (fun S ↦ lastPathPairing_lastPathChain_mem_smoothInvariants S y) (by simp [pair, value])).symm
-  have h_count : ∏ z : Bool, ∏ j ∈ range (D.m + (!z).toNat),
-      Nat.card (StdClasses (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))) =
-        classes true * classes false * Nat.card (StdClasses (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (false, D.m, D.m))) := by
+  have h_swap : branchingClassPeriod (n := fun z ↦ ι (z, m, m)) (κ := κ) (e := fun z ↦ e z m)
+      W Ψ (gridNodeLevel (ι := ι) M ρ (false, m, m)) (σ m) hl
+      (branchingFlipPoint M (σ m) m) terminal =
+      classIntegral stdRatPoints (gridNodeLevel (ι := ι) M ρ (false, m, m)) fun g ↦
+        ∑ S ∈ W, Ψ S * pair (value false S g) (value true S (branchingFlipPoint M (σ m) m g)) := by
+    unfold branchingClassPeriod
+    have h_signs : ((1 : ι (false, m, m) → ℤˣ) ⊕ᵥ (1 : Unit → ℤˣ)) ∘ (σ m).symm =
+        (1 : ι (true, m, m) → ℤˣ) := by simp
+    have h_branch := branchingPairingMatrix_spec h_signs rfl hl' hl h_interlace
+    exact (classIntegral_sum W (fun S ↦ .mulLeft (Ψ S)) 1
+      (fun S ↦ h_branch.pairedAlgForm_mem_smoothInvariants (terminal S false) (terminal S true)
+        (M.flipScalar Unit ^ m))
+      (by simp [pair, value, branchingPairingBilin, branchingFlipPoint])).symm
+  have h_count : ∏ z : Bool, ∏ j ∈ range (m + (!z).toNat),
+      Nat.card (StdClasses (gridNodeLevel (ι := ι) M ρ (z, j, m))) =
+        classes true * classes false * Nat.card (StdClasses (gridNodeLevel (ι := ι) M ρ (false, m, m))) := by
     simp [classes, prod_range_succ, mul_assoc]
-  have h_tuple_count : W.card ≤ edgeMatrixCountBound ϑ ^ (2 * D.m) :=
-    card_gridTuplesOn_path_le (R := (gridModulus ϑ).ResidueRing) (ι := D.NodeIndex)
-      (TwoGridPath.last D.m) fun p hp ↦ D.card_gridIndex_le hp.1 hp.2
+  have h_tuple_count : W.card ≤ edgeMatrixCountBound M.ResidueRing rank ^ (2 * m) :=
+    card_gridTuplesOn_path_le (R := M.ResidueRing) (ι := ι) (TwoGridPath.last m) h_rank
   refine ⟨Nat.mul_le_mul_left N h_tuple_count, ?_⟩
   rw [h_swap, h_count, lastPathPeriodTermCount, mul_nsmul, mul_nsmul, mul_nsmul, mul_nsmul]
-  refine classIntegral_mem_nsmul (h_free false D.m le_rfl) ?_ h_sum_both_chains
-  -- The integrand is right invariant under the level of `Y^m_m`.
+  refine classIntegral_mem_nsmul (h_free false m le_rfl) ?_ h_sum_both_chains
   rintro _ ⟨u, hu, rfl⟩ g
-  exact IsPathDatum.sum_lastPathPairing_mul_level hΨ hy hu g
+  exact sum_lastColumnAlgebraicPairing_mul_level M ρ vacuum σ source target
+    h_places h_base h_twist h_source h_target hΨ k h_action φ hφ pair (M.flipScalar Unit ^ m) u hu g
 
-end LastPathPairingTerms
-
-end New.Data
+end ThetaLift.IsGridPathDatum
 
 end

@@ -14,7 +14,8 @@ field, the places, the scales and the primes in turn.
   and any `b`-places and primes that have the required properties.
 * `New.eventually_exists_data_of_isAdmissibleData`: at every large `x` such data are the fields
   (`New.Data.HasFields`) of the data `New.Data`.
-* `New.eventually_exists_data`: admissible data exist at every large `x`.
+* `New.eventually_exists_data_with_common_place_ratio`: for large `x`, admissible data exist at every `x₁` in
+  the logarithmic window, with a single place-count ratio independent of `x₁`.
 
 Notions from other files:
 * `P : Parameters` fixes `q₀` and the prime `d` with `K = ℚ(√-d)`; at the exponent `s` it gives
@@ -42,8 +43,9 @@ integer, with a fixed number of digits and the explicit count of points on a sph
 /-!
 ## Existence of admissible data at every large integer x
 
-The ranks `m`, `r`, the exponent `s`, the field and the scales `x₁`, `b` come from `x`. The places
-of weight `b` are `-g ^ e` with `g = 1 + 3 l₀ q₀` and `e` in a set of Behrend's type. The primes
+The ranks `m`, `r`, the exponent `s` and the field come from `x`. The places of weight `b` are
+`-g ^ e` with `g = 1 + 3 l₀ q₀` and `e` in a set of Behrend's type. The chosen `x₁` determines `b`.
+The primes
 `p₀`, `p₁` and `N` come from windows for primes in progressions, the element of norm `p₀ p₁` from
 a pigeonhole argument in the class group of `K`, and the element of norm `N` from a sum of two
 squares. The windows are those of `exists_prime_modEq_one_log_mem`, a consequence of the
@@ -69,12 +71,12 @@ open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 /-! ### Admissible data -/
 
 open CyclotomicTower.Parameters in
-/-- The admissible data at the integer `x` and the real `W`. The ranks `m`, `r`, the exponent `s`
-and the scales `x₁ = ⌊exp W⌋` and `b` are determined by `x` and `W`; the set `T` of `b`-places (the
+/-- The admissible data at the integers `x`, `x₁` and the real `W`. The ranks `m`, `r` and the
+exponent `s` depend on `x`; the scale `b` depends on `x₁` and `W`; the set `T` of `b`-places (the
 infinite places of `P.E s` that get the weight `b`), the
 primes `p₀ = g 0`, `p₁ = g 1`, `N` and the elements `α`, `β` with `α ᾱ = p₀ p₁` and `β β̄ = N` are
 any with the listed properties. -/
-structure _root_.CyclotomicTower.Parameters.IsAdmissibleData (P : Parameters) (x : ℕ) (W : ℝ) (m r s b : ℕ)
+structure _root_.CyclotomicTower.Parameters.IsAdmissibleData (P : Parameters) (x x₁ : ℕ) (W : ℝ) (m r s b : ℕ)
     (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)) : Prop where
   /-- `m` is the least power of `2` with `m ≥ √x`. -/
   isLeast_m : IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ √x ≤ n} m
@@ -83,7 +85,7 @@ structure _root_.CyclotomicTower.Parameters.IsAdmissibleData (P : Parameters) (x
   /-- `s = 22 log₂ m`. -/
   two_pow_eq : 2 ^ s = m ^ 22
   /-- `b` is the least multiple of `q₁ x₁` that exceeds `exp (W ^ 6)`. -/
-  isLeast_b : IsLeast {c : ℕ | P.q₁ s * ⌊exp W⌋₊ ∣ c ∧ exp (W ^ 6) < c} b
+  isLeast_b : IsLeast {c : ℕ | P.q₁ s * x₁ ∣ c ∧ exp (W ^ 6) < c} b
   /-- The `b`-places are `≡ -1` modulo `q₀`. -/
   placeClass_eq_neg_one : ∀ σ ∈ T, P.placeClass (P.q₀.dvd_mul_right (towerDeg s)) σ = -1
   /-- There are at least `towerDeg s / log b` of them. -/
@@ -106,21 +108,21 @@ structure _root_.CyclotomicTower.Parameters.IsAdmissibleData (P : Parameters) (x
   N_modEq_one : N ≡ 1 [MOD P.q₂ s ^ 2]
   /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, for the weights `b` on `T` and `x b / x₁` elsewhere. -/
   log_N_mem :
-    let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / ⌊exp W⌋₊
+    let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / x₁
     log N ∈ Set.Icc (P.logLevelMin s m κ (g 0 * g 1) (log b))
       (P.logLevelMin s m κ (g 0 * g 1) (log b) + √(log b))
   /-- `β` times its complex conjugate is `N`. -/
   β_mul_star : β * star β = N
 
-/-- The fields of the admissible data `D` are the given values, with `x₁ = ⌊exp W⌋`. The arguments
+/-- The fields of the admissible data `D` are the given values, including the scale `x₁`. The arguments
 are those of `Parameters.IsAdmissibleData`. The heterogeneous equality `≍` is used where the type of
 a field depends on `D.towerExp`. -/
-structure Data.HasFields {P : Parameters} (D : Data P) (x : ℕ) (W : ℝ) (m r s b : ℕ)
+structure Data.HasFields {P : Parameters} (D : Data P) (x x₁ m r s b : ℕ)
     (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)) : Prop where
   /-- The length of the prime sum is `x`. -/
   natX_eq : D.natX = x
-  /-- The scale `x₁` is `⌊exp W⌋`. -/
-  natX₁_eq : D.natX₁ = ⌊exp W⌋₊
+  /-- The scale `D.natX₁` is `x₁`. -/
+  natX₁_eq : D.natX₁ = x₁
   /-- The scale `D.natB` is `b`. -/
   natB_eq : D.natB = b
   /-- The rank `D.m` is `m`. -/
@@ -248,12 +250,13 @@ lemma q₁_mul_d_le_exp (h_scale : P.IsLargeScale n y W) (hs : s ≤ 32 * y) {L 
     ← pow_mul_exp_le_exp_pow_six h_scale.one_le h_scale.add_one_le, ← one_le_exp hW, mul_one]
 
 /-- Let the real `W` be a large scale for the real `y`, and let `s` be a natural number with
-`s ≤ 32 y`. The least multiple `b` of `P.q₁ s * ⌊exp W⌋` above `exp (W ^ 6)` is positive, in the
+`s ≤ 32 y`. For `0 < x₁ ≤ exp W`, the least multiple `b` of `P.q₁ s * x₁` above `exp (W ^ 6)` is positive, in the
 form `exp (log b) = b`; it has `log b` in `[W ^ 6, W ^ 6 + 1]` and `log log b` in
 `[6 log W, 6 log W + 1]`. -/
-lemma firstMultiple_log_log_bounds (h_scale : P.IsLargeScale n y W) (hs : s ≤ 32 * y) :
-    let b := firstMultipleAboveExp (P.q₁ s * ⌊exp W⌋₊) (W ^ 6)
-    IsLeast {c : ℕ | P.q₁ s * ⌊exp W⌋₊ ∣ c ∧ exp (W ^ 6) < c} b ∧
+lemma firstMultiple_log_log_bounds (h_scale : P.IsLargeScale n y W) (hs : s ≤ 32 * y)
+    {x₁ : ℕ} (hx₁ : 0 < x₁) (hx₁_le : (x₁ : ℝ) ≤ exp W) :
+    let b := firstMultipleAboveExp (P.q₁ s * x₁) (W ^ 6)
+    IsLeast {c : ℕ | P.q₁ s * x₁ ∣ c ∧ exp (W ^ 6) < c} b ∧
       exp (log b) = b ∧
       log b ∈ Set.Icc (W ^ 6) (W ^ 6 + 1) ∧
       log (log b) ∈ Set.Icc (6 * log W) (6 * log W + 1) := by
@@ -261,7 +264,7 @@ lemma firstMultiple_log_log_bounds (h_scale : P.IsLargeScale n y W) (hs : s ≤ 
     grw [Nat.le_mul_of_pos_right (P.q₁ s) P.d_prime.pos, h_scale.q₁_mul_d_le hs]
   obtain ⟨⟨⟨hb_dvd, hb_lt⟩, hb_min⟩, h_log⟩ :=
     New.firstMultiple_log_log_bounds (NeZero.pos (P.q₁ s)) h_scale.one_le h_scale.add_one_le
-      hq₁_le
+      hq₁_le hx₁ hx₁_le
   exact ⟨⟨⟨hb_dvd, hb_lt⟩, hb_min⟩, exp_log ((exp_pos (W ^ 6)).trans hb_lt), h_log⟩
 
 end IsLargeScale
@@ -270,35 +273,35 @@ namespace New
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
 /-- Numerical bounds needed for the fields of the explicit datum in `IsAdmissibleData.toData`. -/
-structure AdmissibleFieldBounds (P : Parameters) (x m r s b : ℕ) (W : ℝ) : Prop where
+structure AdmissibleFieldBounds (P : Parameters) (x x₁ m r s b : ℕ) (W : ℝ) : Prop where
   exp_logX : exp (log x) = x
-  exp_logX₁ : exp (log ⌊exp W⌋₊) = ⌊exp W⌋₊
+  exp_logX₁ : exp (log x₁) = x₁
   exp_logB : exp (log b) = b
   constantBound_le : 1e12 * P.constantBound ≤ log (log b)
   mul_log_logB_le_logX : 100 * log (log b) ≤ log x
-  logX_le_logX₁ : 1e6 * log x ≤ log ⌊exp W⌋₊
-  logX₁_le_logB : 1e6 * log ⌊exp W⌋₊ ≤ log b
-  log_logX₁_le_log_logB : 6 * log (log ⌊exp W⌋₊) ≤ log (log b)
+  logX_le_logX₁ : 1e6 * log x ≤ log x₁
+  logX₁_le_logB : 1e6 * log x₁ ≤ log b
+  log_logX₁_le_log_logB : 6 * log (log x₁) ≤ log (log b)
   m_mem : (m : ℝ) ∈ Set.Icc (exp (log x / 2)) (2 * exp (log x / 2))
   r_mem : (r : ℝ) ∈ Set.Icc (exp (5 * log x)) (3 * exp (5 * log x))
   binaryRank_eq : m = binaryPowerAtLeastExpHalf (log x)
   ternaryRank_eq : r = ternaryPowerAtLeastExpFiveMul (log x)
   towerExponent_eq : s = reductionTowerExponent (log x)
   towerExp_le : s ≤ 32 * log x
-  dvd_natB : P.q₁ s * ⌊exp W⌋₊ ∣ b
-  floor_lower : W - 1 ≤ log ⌊exp W⌋₊
+  dvd_natB : P.q₁ s * x₁ ∣ b
   logB_mem : log b ∈ Set.Icc (W ^ 6) (W ^ 6 + 1)
 
 open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
 /-- Let `W` be a large scale for `log x`, and let admissible data at `x` and `W` be given. A term
 `D : Data P` bundles such objects and scales `x`, `x₁` with the inequalities `(log b) ^ 100 ≤ x`,
 `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b`, `(log x₁) ^ 6 ≤ log b`, `10¹² P.constantBound ≤ log log b`,
-`m ∈ [√x, 2 √x]` and `r ∈ [x⁵, 3 x⁵]`. There is a `D` whose fields equal the given objects, with
-`x₁ = ⌊exp W⌋` (`Data.HasFields`). Moreover `W - 1 ≤ log x₁` and `W ^ 6 ≤ log b ≤ W ^ 6 + 1`. -/
-lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
+`m ∈ [√x, 2 √x]` and `r ∈ [x⁵, 3 x⁵]`. There is a `D` whose fields equal the given objects, including the scale `x₁` (`Data.HasFields`). Moreover `W ^ 6 ≤ log b ≤ W ^ 6 + 1`. -/
+lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x x₁ n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
-    (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) :
-    AdmissibleFieldBounds P x m r s b W := by
+    (h_adm : P.IsAdmissibleData x x₁ W m r s b T g α N β)
+    (h_scale : P.IsLargeScale n (log x) W)
+    (hx₁_lower : 1e6 * log x ≤ log x₁) (hx₁_upper : log x₁ ≤ W) :
+    AdmissibleFieldBounds P x x₁ m r s b W := by
   have hW_one : 1 ≤ W := h_scale.one_le
   have hy : 100 ≤ log x := h_scale.hundred_le
   have hx_pos : (0 : ℝ) < x := by linarith [log_le_self x.cast_nonneg]
@@ -317,25 +320,25 @@ lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_bounds {P : Para
   rw [← hs_eq] at hs
   have hm := And.intro hm.1.2 hm_upper
   have hr := And.intro hr.1.2 hr_upper
-  have h_scale_b := h_scale.firstMultiple_log_log_bounds hs
+  have hx₁_pos : (0 : ℝ) < x₁ := by linarith [log_le_self x₁.cast_nonneg]
+  have hx₁_le : (x₁ : ℝ) ≤ exp W := (log_le_iff_le_exp hx₁_pos).1 hx₁_upper
+  have h_scale_b := h_scale.firstMultiple_log_log_bounds hs (by exact_mod_cast hx₁_pos) hx₁_le
   dsimp only at h_scale_b
   have hb_eq_scale := h_adm.isLeast_b.unique h_scale_b.1
   rw [← hb_eq_scale] at h_scale_b
   obtain ⟨hb, hb_eq, h_log_b, h_log_log_lower, h_log_log_upper⟩ := h_scale_b
-  obtain ⟨⟨hb_dvd : P.q₁ s * ⌊exp W⌋₊ ∣ b, -⟩, -⟩ := hb
-  obtain ⟨hx₁_lower : W - 1 ≤ log ⌊exp W⌋₊, hx₁_upper : log ⌊exp W⌋₊ ≤ W⟩ :=
-    log_floor_exp_mem_Icc (zero_le_one.trans hW_one)
+  obtain ⟨⟨hb_dvd : P.q₁ s * x₁ ∣ b, -⟩, -⟩ := hb
   have hb_large : 2e8 * W ≤ log b := by
     nlinarith only [pow_le_pow_right₀ hW_one (by norm_num : 2 ≤ 6), h_log_b.1, h_scale.mul_y_le_W,
       hy]
-  have h_log_log : log (log ⌊exp W⌋₊) ≤ log W :=
-    log_le_log (by linarith [h_scale.mul_y_le_W]) hx₁_upper
+  have h_log_log : log (log x₁) ≤ log W :=
+    log_le_log (by linarith) hx₁_upper
   exact ⟨exp_log hx_pos,
-    exp_log (mod_cast Nat.floor_pos.2 (one_le_exp (by linarith))),
+    exp_log hx₁_pos,
     hb_eq,
     by linarith [h_scale.const_le, log_nonneg hW_one],
     by linarith [h_scale.log_W_le],
-    by linarith [h_scale.mul_y_le_W],
+    hx₁_lower,
     by linarith,
     by linarith,
     hm,
@@ -345,26 +348,27 @@ lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_bounds {P : Para
     hs_eq,
     hs,
     hb_dvd,
-    hx₁_lower,
     h_log_b⟩
 
 open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
 /-- The reduction data `D : Data P` with the given ranks, scales, levels, and defining integers. -/
 
-noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
+noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P : Parameters} {x x₁ n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
-    (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) : Data P :=
-  let bounds := h_adm.toData_bounds h_scale
+    (h_adm : P.IsAdmissibleData x x₁ W m r s b T g α N β)
+    (h_scale : P.IsLargeScale n (log x) W)
+    (hx₁_lower : 1e6 * log x ≤ log x₁) (hx₁_upper : log x₁ ≤ W) : Data P :=
+  let bounds := h_adm.toData_bounds h_scale hx₁_lower hx₁_upper
   { h_adm with
     m, r, towerExp := s, levelPrime := g, N
-    natX := x, natX₁ := ⌊exp W⌋₊, natB := b
-    logX := log x, logX₁ := log ⌊exp W⌋₊, logB := log b
+    natX := x, natX₁ := x₁, natB := b
+    logX := log x, logX₁ := log x₁, logB := log b
     bPlaces := T, piMBar := α, piN := β
     levelPrime_prime := h_adm.levelPrime_prime
     levelPrime_modEq_one_q₂_sq := h_adm.levelPrime_modEq_one
     levelPrime_injective := h_adm.levelPrime_injective
     N_modEq_one_q₂_sq := h_adm.N_modEq_one
-    weight τ := if τ ∈ T then b else x * b / ⌊exp W⌋₊
+    weight τ := if τ ∈ T then b else x * b / x₁
     exp_logX := bounds.exp_logX
     exp_logX₁ := bounds.exp_logX₁
     exp_logB := bounds.exp_logB
@@ -387,41 +391,27 @@ noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P :
     levelPrime_mem i := by simpa only [bounds.exp_logB] using h_adm.levelPrime_mem i
     piMBar_mul_star := h_adm.α_mul_star, piN_mul_star := h_adm.β_mul_star }
 
-open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
-/-- The data `D = h_adm.toData h_scale` have the specified fields and satisfy `W - 1 ≤ D.logX₁`
-and `D.logB ∈ [W ^ 6, W ^ 6 + 1]`. -/
-lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_spec {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
-    {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
-    (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) :
-    let D := h_adm.toData h_scale
-    D.HasFields x W m r s b T g α N β ∧
-      W - 1 ≤ D.logX₁ ∧
-      D.logB ∈ Set.Icc (W ^ 6) (W ^ 6 + 1) := by
-  have bounds := h_adm.toData_bounds h_scale
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, .rfl, rfl, rfl, rfl, .rfl⟩, bounds.floor_lower, bounds.logB_mem⟩
-
-/-- **Admissible data are fields of the data.** Let `0 < ε < 1 / 100`. For every large enough
-integer `x`, any admissible data (`Parameters.IsAdmissibleData`) at `x` and `W = x ^ (ε / 6)` are
-the fields of some `D : Data P` (`Data.HasFields`). This `D` has `x ^ (ε / 6) - 1 ≤ D.logX₁`, and
-`D.logB` lies in `[x ^ ε, x ^ ε + 1]`. -/
+/-- For large `x` and `10⁶ log x ≤ log x₁ ≤ x^(ε/6)`, admissible data with scales `x, x₁`
+are the fields of a `D : Data P` with `x^ε ≤ D.logB ≤ x^ε + 1`. -/
 theorem eventually_exists_data_of_isAdmissibleData (P : Parameters) {ε : ℝ} (hε : 0 < ε)
     (hε_lt : ε < 1 / 100) :
-    ∀ᶠ x : ℕ in atTop, ∀ (m r s b : ℕ) (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ)
-      (β : 𝓞 (P.E s)), P.IsAdmissibleData x ((x : ℝ) ^ (ε / 6)) m r s b T g α N β →
-      ∃ D : Data P,
-        D.HasFields x ((x : ℝ) ^ (ε / 6)) m r s b T g α N β ∧
-        (x : ℝ) ^ (ε / 6) - 1 ≤ D.logX₁ ∧
+    ∀ᶠ x : ℕ in atTop, ∀ (x₁ m r s b : ℕ) (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K)
+      (N : ℕ) (β : 𝓞 (P.E s)), 1e6 * log x ≤ log x₁ → log x₁ ≤ (x : ℝ) ^ (ε / 6) →
+      P.IsAdmissibleData x x₁ ((x : ℝ) ^ (ε / 6)) m r s b T g α N β →
+      ∃ D : Data P, D.HasFields x x₁ m r s b T g α N β ∧ #D.bPlaces = #T ∧
         D.logB ∈ Set.Icc ((x : ℝ) ^ ε) ((x : ℝ) ^ ε + 1) := by
-  filter_upwards [P.largeScaleRank_spec hε hε_lt] with x hx m r s b T g α N β h_adm
-  let D := h_adm.toData hx
-  obtain ⟨hD, hX, hB⟩ := h_adm.toData_spec hx
-  exact ⟨D, hD, hX, by simpa only [rpow_div_six_pow_six] using hB⟩
+  filter_upwards [P.largeScaleRank_spec hε hε_lt] with x hx x₁ m r s b T g α N β hlo hhi h_adm
+  let D := h_adm.toData hx hlo hhi
+  have bounds := h_adm.toData_bounds hx hlo hhi
+  have h_logB : D.logB = log b := rfl
+  refine ⟨D, ⟨rfl, rfl, rfl, rfl, rfl, rfl, .rfl, rfl, rfl, rfl, .rfl⟩, rfl, ?_⟩
+  simpa only [h_logB, rpow_div_six_pow_six] using bounds.logB_mem
 
 open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsLargeScale in
 /-- Let `W` be a large scale for `y = log x` with exponent `n`. Let the windows `[U, U + W]` with
 `W ≤ U ≤ W ^ (n + 7)` hold logarithms of primes `≡ 1` modulo the powers `(q₀ d) ^ k ≤ W ^ (n + 7)`,
 `k > 1`. Then admissible data exist at `x` and `W`: the least powers `m ≥ √x` of `2` and `r ≥ x⁵` of
-`3`; `s` with `2 ^ s = m ^ 22`; the least multiple `b > exp (W ^ 6)` of `P.q₁ s * ⌊exp W⌋`; a sparse
+`3`; `s` with `2 ^ s = m ^ 22`; the least multiple `b > exp (W ^ 6)` of `P.q₁ s * x₁`; a sparse
 set `T` of at least `towerDeg s / log b` infinite places of `E = P.E s` of class `-1` modulo `q₀`;
 distinct primes `g 0`, `g 1` in `[b¹⁰, b¹¹]` and a prime `N` with `log N` in the interval of length
 `√(log b)` that starts at `P.logLevelMin`, all `≡ 1` modulo `(q₀ d) ^ (2 (s + 6))`; and integers `α`
@@ -431,8 +421,10 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
     (h_window : ∀ k : ℕ, 1 < k → ((P.q₀ * P.d : ℕ) : ℝ) ^ k ≤ W ^ (n + 7) →
       ∀ U ∈ Set.Icc W (W ^ (n + 7)), ∃ p : ℕ,
         p.Prime ∧ p ≡ 1 [MOD (P.q₀ * P.d) ^ k] ∧ log p ∈ Set.Icc U (U + W)) :
-    ∃ (m r s b : ℕ) (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)),
-      P.IsAdmissibleData x W m r s b T g α N β := by
+    ∃ (m r s : ℕ) (T : Finset (P.Φ s)), (towerDeg s : ℝ) ≤ #T * W ^ 6 ∧
+      ∀ x₁ : ℕ, 1e6 * log x ≤ log x₁ → log x₁ ≤ W →
+        ∃ (b : ℕ) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)),
+          P.IsAdmissibleData x x₁ W m r s b T g α N β := by
   have hW_one : 1 ≤ W := h_scale.one_le
   have hW_pos : 0 < W := by linarith
   have hy : 100 ≤ log x := h_scale.hundred_le
@@ -458,17 +450,22 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
   let T := P.sparsePlaces s n W
   obtain ⟨h_class_T, h_card, h_sparse⟩ := P.sparsePlaces_ranks_spec (by linarith) h_scale.n_pos
     hm_lower hr_upper h_pow hs hW_le h_two_pow (by linarith) h_scale.pow_le h_scale.mul_two_pow_le
-  -- scales and weights
-  let b := firstMultipleAboveExp (P.q₁ s * ⌊exp W⌋₊) (W ^ 6)
-  obtain ⟨hb, hb_eq, hL, -⟩ : IsLeast _ b ∧ exp (log b) = b ∧ _ ∧ _ := h_scale.firstMultiple_log_log_bounds hs
+  -- The ranks and sparse places are already determined, before the second scale is chosen.
+  refine ⟨m, r, s, T, h_card, fun x₁ hx₁_lower hx₁_upper ↦ ?_⟩
+  have hx₁_pos : (0 : ℝ) < x₁ := by linarith [log_le_self x₁.cast_nonneg]
+  have hx₁_le : (x₁ : ℝ) ≤ exp W := (log_le_iff_le_exp hx₁_pos).1 hx₁_upper
+  let b := firstMultipleAboveExp (P.q₁ s * x₁) (W ^ 6)
+  obtain ⟨hb, hb_eq, hL, -⟩ : IsLeast _ b ∧ exp (log b) = b ∧ _ ∧ _ :=
+    h_scale.firstMultiple_log_log_bounds hs (by exact_mod_cast hx₁_pos) hx₁_le
   set L : ℝ := log b
   have hL_sq : W ^ 2 ≤ L := (pow_le_pow_right₀ hW_one (by norm_num)).trans hL.1
   have hL_large : 2e8 * W ≤ L := by nlinarith only [hL_sq, h_large, hy]
   have hm_mul : L ≤ m * L := le_mul_of_one_le_left (by linarith) (by linarith)
-  have hx_le : x ≤ ⌊exp W⌋₊ := Nat.le_floor ((log_le_iff_le_exp hx_pos).1 (by linarith))
-  have hb_ge : ⌊exp W⌋₊ ≤ b :=
+  have hx_le : x ≤ x₁ := by
+    exact_mod_cast (log_le_log_iff hx_pos hx₁_pos).1 (by linarith)
+  have hb_ge : x₁ ≤ b :=
     Nat.le_of_dvd (mod_cast (exp_pos L).trans_eq hb_eq) (dvd_of_mul_left_dvd hb.1.1)
-  let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / ⌊exp W⌋₊
+  let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / x₁
   have hκ (τ : P.Φ s) : (κ τ : ℝ) ∈ Set.Icc 1 (exp L) := by
     simpa [hb_eq] using ite_mul_div_mem_Icc (mod_cast hx_pos) hx_le hb_ge (τ ∈ T)
   -- primes and level, from windows that start in `[L, 24 m L] ⊆ [W, W ^ (n + 7)]`
@@ -494,7 +491,7 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
   obtain ⟨hN, hN_mod, hN_log, hβ⟩ := P.levelPrimeInLogWindow_spec hm_two
     (by linarith) hL_sq hκ (hp₀.mul_mem_Icc hp₁) (h_scale.q₁_mul_d_le_exp hs hL.1)
     fun U hU ↦ h_window U (hm_mul.trans hU.1) hU.2
-  exact ⟨m, r, s, b, T, ![p₀, p₁], α, N, P.primeNormElement s N,
+  exact ⟨b, ![p₀, p₁], α, N, P.primeNormElement s N,
     { isLeast_m := by simpa [exp_half, exp_log hx_pos] using hm
       isLeast_r := by simpa [exp_five_mul_log hx_pos] using hr
       two_pow_eq := h_pow, isLeast_b := hb
@@ -506,40 +503,43 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
       α_mul_star := h_norm
       N_prime := hN, N_modEq_one := hN_mod, log_N_mem := hN_log, β_mul_star := hβ }⟩
 
-/-- **Existence of the data.** A term `D : Data P` consists of integer scales `x`, `x₁`, `b` with
-`(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁` and `x₁ ^ 10⁶ ≤ b`, ranks `m`, `r`, the exponent `s` with
-`2 ^ s = m ^ 22`, a large sparse set of infinite places of `E = K(ζ_{q₁})`, and primes `p₀ ≠ p₁`,
-`N` of prescribed size and residue with `p₀ p₁ = α ᾱ` in `K = P.K` and `N = β β̄` in `E`. For
-`0 < ε < 1 / 100` such a `D` exists at every large integer `x`, with `x₁ = ⌊exp (x ^ (ε / 6))⌋` and
-`b` the least multiple of `q₁ x₁` that exceeds `exp (x ^ ε)`; `m` is the least power of `2` with
-`m ≥ √x` and `r` the least power of `3` with `r ≥ x⁵`. Then `x ^ (ε / 6) - 1 ≤ log x₁` and
-`x ^ ε ≤ log b ≤ x ^ ε + 1`. -/
-theorem eventually_exists_data (P : Parameters) {ε : ℝ} (hε : 0 < ε) (hε_lt : ε < 1 / 100) :
-    ∀ᶠ x : ℕ in atTop, ∃ D : Data P,
-      D.natX = x ∧
-      D.natX₁ = ⌊exp ((x : ℝ) ^ (ε / 6))⌋₊ ∧
-      IsLeast {b : ℕ | D.q₁ * D.natX₁ ∣ b ∧ exp ((x : ℝ) ^ ε) < b} D.natB ∧
-      IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ √x ≤ n} D.m ∧
-      IsLeast {n : ℕ | (∃ j : ℕ, n = 3 ^ j) ∧ (x : ℝ) ^ 5 ≤ n} D.r ∧
-      (x : ℝ) ^ (ε / 6) - 1 ≤ D.logX₁ ∧
-      D.logB ∈ Set.Icc ((x : ℝ) ^ ε) ((x : ℝ) ^ ε + 1) := by
+/-- For every large integer `x`, there is a ratio `c ∈ (0, x^ε]` such that each integer `x₁` with
+`10⁶ log x ≤ log x₁ ≤ x^(ε/6)` gives data with `log b ≤ 2 x^ε`, `√x ≤ m` and
+`#Φ_a / #Φ_b = c`. The ranks and sparse places determine `c` before `x₁` is chosen.
+The former name `eventually_exists_data_at_natX₁` referred to the specified integer second scale. -/
+theorem eventually_exists_data_with_common_place_ratio (P : Parameters) {ε : ℝ}
+    (hε : 0 < ε) (hε_lt : ε < 1 / 100) :
+    ∀ᶠ x : ℕ in atTop, ∃ c ∈ Set.Ioc (0 : ℝ) ((x : ℝ) ^ ε),
+      ∀ x₁ : ℕ, 1e6 * log x ≤ log x₁ → log x₁ ≤ (x : ℝ) ^ (ε / 6) →
+        ∃ D : Data P, D.natX = x ∧ D.natX₁ = x₁ ∧ D.logB ≤ 2 * (x : ℝ) ^ ε ∧
+          √(x : ℝ) ≤ D.m ∧ (#D.aPlaces : ℝ) / #D.bPlaces = c := by
   let n := P.largeScaleRank ε
-  have h_scale := P.largeScaleRank_spec hε hε_lt
   have h_four : 4 ∣ P.q₀ * P.d := Dvd.dvd.mul_right (.trans (by norm_num) P.dvd_q₀) P.d
   have hW : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (ε / 6)) atTop atTop :=
     (tendsto_rpow_atTop (by positivity)).comp tendsto_natCast_atTop_atTop
-  filter_upwards [h_scale, hW.eventually (exists_prime_modEq_one_log_mem _ (n + 7) h_four),
-    eventually_exists_data_of_isAdmissibleData P hε hε_lt] with x hx h_window h_data
-  -- admissible data exist, and they are the fields of the data `D`
-  obtain ⟨m, r, s, b, T, g, α, N, β, h_adm⟩ := hx.exists_isAdmissibleData h_window
-  obtain ⟨D, h_fields, h_logX₁, h_logB⟩ := h_data m r s b T g α N β h_adm
-  obtain rfl : D.m = m := h_fields.m_eq
-  obtain rfl : D.r = r := h_fields.r_eq
-  obtain rfl : D.natB = b := h_fields.natB_eq
-  obtain rfl : D.towerExp = s := h_fields.towerExp_eq
-  have h_natB : IsLeast {b : ℕ | D.q₁ * D.natX₁ ∣ b ∧ exp ((x : ℝ) ^ ε) < b} D.natB := by
-    simpa only [h_fields.natX₁_eq, rpow_div_six_pow_six] using h_adm.isLeast_b
-  exact ⟨D, h_fields.natX_eq, h_fields.natX₁_eq, h_natB, h_adm.isLeast_m, h_adm.isLeast_r, h_logX₁,
-    h_logB⟩
+  filter_upwards [P.largeScaleRank_spec hε hε_lt,
+    hW.eventually (exists_prime_modEq_one_log_mem _ (n + 7) h_four),
+    eventually_exists_data_of_isAdmissibleData P hε hε_lt, eventually_ge_atTop 1]
+    with x hx h_window h_data hx_one
+  obtain ⟨m, r, s, T, h_card, h_exists⟩ := hx.exists_isAdmissibleData h_window
+  have h_deg_pos : (0 : ℝ) < towerDeg s := Nat.cast_pos.2 <| by
+    rw [towerDeg]
+    exact Nat.mul_pos (pow_pos (by decide : 0 < (3 : ℕ)) _) (pow_pos (by decide : 0 < (2 : ℕ)) _)
+  have hT_pos : (0 : ℝ) < #T := by
+    by_contra! hT
+    exact h_deg_pos.not_ge (h_card.trans (mul_nonpos_of_nonpos_of_nonneg hT (by positivity)))
+  refine ⟨(towerDeg s : ℝ) / #T, ⟨div_pos h_deg_pos hT_pos, ?_⟩, fun x₁ hlo hhi ↦ ?_⟩
+  · rw [div_le_iff₀ hT_pos, mul_comm, ← rpow_div_six_pow_six]
+    exact h_card
+  obtain ⟨b, g, α, N, β, h_adm⟩ := h_exists x₁ hlo hhi
+  obtain ⟨D, h_fields, h_bPlaces, h_logB⟩ := h_data x₁ m r s b T g α N β hlo hhi h_adm
+  have h_one : 1 ≤ (x : ℝ) ^ ε := one_le_rpow (by exact_mod_cast hx_one) hε.le
+  refine ⟨D, h_fields.natX_eq, h_fields.natX₁_eq, by linarith [h_logB.2], ?_, ?_⟩
+  · rw [h_fields.m_eq]
+    exact h_adm.isLeast_m.1.2
+  · have h_aPlaces : #D.aPlaces = towerDeg D.towerExp :=
+      Parameters.card_placeClass_eq_one_eq_towerDeg (P := P)
+        (P.q₀.dvd_mul_right (towerDeg D.towerExp))
+    rw [h_aPlaces, h_bPlaces, h_fields.towerExp_eq]
 
 end New

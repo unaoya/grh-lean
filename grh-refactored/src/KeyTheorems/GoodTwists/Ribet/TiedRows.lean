@@ -17,7 +17,7 @@ hypotheses the ideal is contained in the sum of the trace left ideal and `I ρ�
 Source: new. Tied rows and the tie ideal in Ribet's method, defined for this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -161,9 +161,14 @@ lemma mem_traceLeftIdeal_of_forall {r : (MvPolynomial J O)[G]}
   subset_span h_trace
 
 /-- The augmentation ideal of `O[X j][G]`: the kernel of the trivial character. -/
-noncomputable abbrev augmentationIdeal (J : Type) :
+noncomputable def augmentationIdeal (J : Type) :
     Submodule (MvPolynomial J O)[G] (MvPolynomial J O)[G] :=
   RingHom.ker (polyChar J (1 : G →* O))
+
+/-- An element of the group ring is in the augmentation ideal if the trivial character kills it. -/
+lemma mem_augmentationIdeal {r : (MvPolynomial J O)[G]} :
+    r ∈ augmentationIdeal (O := O) (G := G) J ↔ polyChar J (1 : G →* O) r = 0 :=
+  RingHom.mem_ker
 
 /-- The group ring element that ties `τ k` to `φ k` at `k = (j, b)` is
 `(τ k - 1) - X j * (ε j)(φ k) * (φ k - 1)`. -/
@@ -241,15 +246,30 @@ lemma C_algebraMap_trace (A : Matrix σ σ O) :
       ((Algebra.ofId O (MvPolynomial J O)).mapMatrix A).trace := by
   simp [trace]
 
-/-- The generators in Ribet's method: the `δ w`, then the elements of `s₀`, then those of `s`. -/
+/-- The sum of the generator family `δ` and the inclusions of `s₀` and `s` into `G`.
+The abbreviation lets each of the three restrictions compute by the corresponding sum inclusion. -/
 abbrev ribetGenerators {W' : Type} (δ : W' → G) (s₀ s : Finset G) : W' ⊕ s₀ ⊕ s → G :=
   δ ⊕ᵥ ((↑) ⊕ᵥ (↑))
 
+omit [Group G] in
+/-- On the right summand, the generator is the included element of `s`. -/
+lemma ribetGenerators_inr_inr {W' : Type} (δ : W' → G) (s₀ s : Finset G) (g : s) :
+    ribetGenerators δ s₀ s (.inr (.inr g)) = (g : G) := rfl
+
 /-- The `z g` are coordinates of the `u · g - 1` in the `u · gen i - 1`: for all `g` and `x`,
 `u x g - 1 = ∑ z g i (u x (gen i) - 1)`. -/
-abbrev AreCoordinates {ι : Type} [Fintype ι] (gen : ι → G) (z : G → ι → O) : Prop :=
+def AreCoordinates {ι : Type} [Fintype ι] (gen : ι → G) (z : G → ι → O) : Prop :=
   ∀ g : G, Fintype.linearCombination O (fun (i : ι) (x : Y) ↦ u x (gen i) - 1) (z g) =
     fun x : Y ↦ u x g - 1
+
+variable {u} in
+/-- At `g`, the coordinates express `u · g - 1` as a linear combination of the generator differences. -/
+lemma AreCoordinates.linearCombination_eq {ι : Type} [Fintype ι] {gen : ι → G}
+    {z : G → ι → O} (hz : AreCoordinates u gen z) (g : G) :
+    Fintype.linearCombination O (fun (i : ι) (x : Y) ↦ u x (gen i) - 1) (z g) =
+      fun x : Y ↦ u x g - 1 := by
+  rw [AreCoordinates] at hz
+  exact hz g
 
 end SetUp
 
@@ -278,12 +298,13 @@ lemma polyAction_rowValue_coordRows_of_areCoordinates (hz : AreCoordinates u gen
     (g : G) :
     polyAction J (u x) (rowValue J gen (coordRows J ι (z g))) =
       polyAction J (u x) (MonoidAlgebra.single g 1) - 1 := by
-  simp only [polyAction_rowValue_coordRows, hz g, polyAction_single, one_smul, map_sub, map_one]
+  simp only [polyAction_rowValue_coordRows, hz.linearCombination_eq g, polyAction_single,
+    one_smul, map_sub, map_one]
 
 /-- The element `∑ w i (gen i - 1)` of every row `w` lies in the augmentation ideal. -/
 lemma rowValue_mem_augmentationIdeal (w : ι → (MvPolynomial J O)[G]) :
     rowValue J gen w ∈ augmentationIdeal (O := O) (G := G) J := by
-  simp [RingHom.mem_ker, rowValue_apply, polyChar_single]
+  simp [mem_augmentationIdeal, rowValue_apply, polyChar_single]
 
 /-- A row whose element `∑ r i (gen i - 1)` is killed by every `u x` is tied, that is, its element
 lies in the tie ideal. -/
@@ -327,7 +348,7 @@ lemma coordRows_linearCombination_mem_tiedRows (hz : AreCoordinates u gen z) (θ
   refine mem_tiedRows_of_forall_eq_zero u fun x ↦ ?_
   have h_comb : Fintype.linearCombination O (fun (i : ι) (y : Y) ↦ u y (gen i) - 1)
       (linearCombination O z θ) = linearCombination O (fun (g : G) (y : Y) ↦ u y g - 1) θ := by
-    simp only [Finsupp.apply_linearCombination, Function.comp_def, hz]
+    simp only [Finsupp.apply_linearCombination, Function.comp_def, hz.linearCombination_eq]
   rw [polyAction_rowValue_coordRows, h_comb, hθ, Pi.zero_apply, map_zero]
 
 /-- `p` times a row is tied: its element lies in `p` times the augmentation ideal. -/
@@ -398,7 +419,7 @@ lemma sub_one_smul_normaliserRow_mem_tiedRows {ι : Type} [Fintype ι] {gen : ι
       g₁ * (rowValue J gen (normaliserRow z γ a c₁) - tiedNormaliser J γ a c₁) := by
     rw [map_smul, smul_eq_mul, mul_sub, add_sub_cancel]
   have h_aug : g₁ ∈ augmentationIdeal (O := O) (G := G) J := by
-    simp [hg₁, RingHom.mem_ker, polyChar_single]
+    simp [hg₁, mem_augmentationIdeal, polyChar_single]
   have h_ker : rowValue J gen (normaliserRow z γ a c₁) - tiedNormaliser J γ a c₁ ∈
       ⨅ x : Y, RingHom.ker (polyAction J (u x)) := by
     simp [RingHom.mem_ker, polyAction_rowValue_normaliserRow u hz]

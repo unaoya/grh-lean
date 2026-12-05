@@ -11,13 +11,13 @@ Source: new. The trivial representation in rank one as a main summand for the de
 proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 open GoodTwists
 
-open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
+open Selmer Submodule GaloisRep Polynomial Multiset Finset Real
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- A descent pair `O` consists of the data of a theta lift from a hermitian space `W` to one of

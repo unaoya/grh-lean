@@ -2,7 +2,7 @@ module
 
 public import Mathlib.GroupTheory.Index
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-public import New.LowerBound.GridPaths.Paths
+public import AutomorphicTheory.ThetaLift.Grid.Paths
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
 
@@ -19,7 +19,7 @@ product of the denominators for the lifts.
 Source: known.
 -/
 
-open Fintype Finset Matrix New New.Data NumberFields SchurModule
+open Fintype Finset Matrix NumberFields SchurModule
 
 @[expose] public section
 
@@ -75,6 +75,12 @@ noncomputable def lastPathLiftCoeff {R : Type} [CommRing R]
   | 0 => 1
   | j + 1 => harmonicCoeff j * lastPathLiftCoeff ι vacuum harmonicCoeff level j /
       edgeVacuumScale vacuum (ι j) (ι (j + 1)) / (level (j + 1)).index
+
+/-- The first power clears the vacuum denominator at the residue level for each infinite place.
+The second uses the box bound `natB * rowRank ^ 4` for the Schur module. -/
+def liftDenominator (M natB infinitePlaces columnRank d rowRank : ℕ) : ℕ :=
+  (M ^ natB) ^ (2 * infinitePlaces * (2 * columnRank * (2 * columnRank))) *
+    (M ^ natB * d) ^ (natB * rowRank ^ 4)
 
 /-- The pairing denominator together with the denominators of the lifts on every edge of
 the two halves of a grid path. -/

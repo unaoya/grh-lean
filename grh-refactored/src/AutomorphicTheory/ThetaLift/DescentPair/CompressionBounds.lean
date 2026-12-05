@@ -129,7 +129,8 @@ lemma norm_padic_det_compressToRange_le {E r n U : Type} [Field E] [CMType E] [W
       Real.exp (finrank ℂ u.range * (Fintype.card r * β)) := by
   obtain ⟨h_det, hΛ_integral⟩ := h_clears
   have h_one : ‖ι (Λ * MatrixAlgebra.compressToRange u T).det‖ ≤ 1 ^ finrank ℂ u.range := by
-    refine MatrixAlgebra.norm_map_det_le_pow ι.toRingHom _ fun α z hz ↦ ?_
+    refine MatrixAlgebra.norm_map_det_le_pow ι.toRingHom _ (IsAlgClosed.splits _) fun α hα ↦ ?_
+    obtain ⟨z, hz⟩ := hα.exists_hasEigenvector
     -- An eigenvector can be scaled to an integral form of valuation zero.
     obtain ⟨c, -, h_int, h_least⟩ :=
       exists_smul_mem_integralForm_maximal (Subtype.coe_ne_coe.2 hz.2) (PadicPlace.ofIso ι)
@@ -168,7 +169,8 @@ lemma norm_map_det_compressToRange_le {E r n U : Type} [Field E] [CMType E] [Wei
     (σ : ℂ ≃+* ℂ) {B : ℝ} (hB : 0 ≤ B)
     (h_norm : ∀ z : u.range, (T z).normSqAt σ ≤ B ^ 2 * z.1.normSqAt σ) :
     ‖σ (MatrixAlgebra.compressToRange u T).det‖ ≤ B ^ finrank ℂ u.range := by
-  refine MatrixAlgebra.norm_map_det_le_pow σ.toRingHom _ fun α z hz ↦ ?_
+  refine MatrixAlgebra.norm_map_det_le_pow σ.toRingHom _ (IsAlgClosed.splits _) fun α hα ↦ ?_
+  obtain ⟨z, hz⟩ := hα.exists_hasEigenvector
   have hz_pos : 0 < z.1.normSqAt σ := normSqAt_pos (Subtype.coe_ne_coe.2 hz.2) σ
   have h_proj : (u.range.starProjection (T z)).normSqAt σ ≤ (T z).normSqAt σ :=
     O.normSqAt_starProjection_le hw hw_off he h_range (h_orthogonal z) σ

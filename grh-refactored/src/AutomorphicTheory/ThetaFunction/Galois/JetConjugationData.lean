@@ -4,7 +4,7 @@ public import AutomorphicTheory.ThetaFunction.Galois.ConjugateTranslates
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw
-public import New.Setting.Data
+public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.CyclotomicFrames
 
@@ -18,7 +18,7 @@ Weil representations, and `finVec x` is the adelic vector with finite part `α x
 archimedean part, for the idele `α` of the Weil data.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

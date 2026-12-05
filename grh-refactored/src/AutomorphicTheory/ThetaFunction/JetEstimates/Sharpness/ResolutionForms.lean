@@ -2,7 +2,6 @@ module
 
 public import AutomorphicTheory.ThetaFunction.ThetaProducts.Resolution
 public import AutomorphicTheory.ThetaFunction.LeastValuation
-public import New.NumberTheory.PrimeSums.NearPairs
 public import AutomorphicTheory.ThetaFunction.Bridge.Scale -- shake: keep
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts
 
@@ -15,7 +14,7 @@ of the identity. At an inert prime the theta product along the frame has a norma
 leading coefficients, giving a least valuation at most zero along six copies in every degree.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace CyclotomicTower.Parameters
 end CyclotomicTower.Parameters

@@ -419,19 +419,19 @@ lemma GoodTwists.Selmer.anticyclotomicChar_of_frob_fixes_roots_spec {E : Type} [
   simpa using hlg_u₀
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
-/-- Let `q` be a unit at all places off `T`, let the places of `R` lie off `T`, and let `y x` be a
-`q`-th root of `x`. Then an element of the normal closure of the inertia groups above `R` fixes the
-`q`-th roots of unity and the roots `y u` of each element `u` of a set `s` of `T`-units. -/
+/-- If `R` lies off `T` and `q` is a unit off `T`, the normal closure of the inertia groups
+above `R` fixes the `q`-th roots of unity and the specified `q`-th roots of the `T`-units in `s`. -/
 lemma GoodTwists.Selmer.mem_ker_inf_stabilizer_of_mem_normalClosure {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E]
     {q : ℕ} [NeZero q] {T R : Set (FinPlace E)} (hRT : ∀ w ∈ R, w ∉ T)
     (hq : ∀ (w : FinPlace E) (A : ClosurePlace), w ∉ T → IsPlaceOver A w → A (q : Ω) = 1)
-    {y : E → Ω} (hy : ∀ x : E, y x ^ q = algebraMap E Ω x) (s : Finset (Additive (T.unit E)))
+    (s : Finset (Additive (T.unit E))) {y : s → Ω}
+    (hy : ∀ u : s, y u ^ q = algebraMap E Ω (u.val.toMul : Eˣ))
     {z : Gal(Ω/E)} (hz_mem : z ∈ normalClosure (inertiaAbove R)) :
     z ∈ (cyclotomicCharMod Ω q).ker ⊓
-      ⨅ u : s, MulAction.stabilizer Gal(Ω/E) (y (u.val.toMul : Eˣ)) := by
+      ⨅ u : s, MulAction.stabilizer Gal(Ω/E) (y u) := by
   let U : Subgroup Gal(Ω/E) :=
-    (cyclotomicCharMod Ω q).ker ⊓ ⨅ u : s, MulAction.stabilizer Gal(Ω/E) (y (u.val.toMul : Eˣ))
+    (cyclotomicCharMod Ω q).ker ⊓ ⨅ u : s, MulAction.stabilizer Gal(Ω/E) (y u)
   -- the inertia groups in question lie in `U` together with all their conjugates
   have h_ine : inertiaAbove R ⊆ U.normalCore := by
     rintro g ⟨w, hw, A, hA, hg⟩ b
@@ -441,7 +441,7 @@ lemma GoodTwists.Selmer.mem_ker_inf_stabilizer_of_mem_normalClosure {E : Type} [
       mem_iInf.2 fun u ↦ ?_⟩
     -- `u` is a unit at `w`, so inertia above `w` fixes its `q`-th roots
     have hu_unit : w.valuation E (u.val.toMul : Eˣ) = 1 := u.val.toMul.property w (hRT w hw)
-    exact Cohomology.inertia_fixes_root_of_unit (hg.conj b) hq_unit (hy _)
+    exact Cohomology.inertia_fixes_root_of_unit (hg.conj b) hq_unit (hy u)
       (hA_conj.valuationVia_eq_one_iff.2 hu_unit) (by simp)
   exact U.normalCore_le (U.normalCore.normalClosure_le_normal h_ine hz_mem)
 
@@ -505,18 +505,18 @@ lemma GoodTwists.Selmer.exists_isAuxPrimeDataAt {E : Type} [Field E]
   obtain ⟨h_finite, -⟩ := SUnit.dirichlet_unit_theorem (K := E) hT
   obtain ⟨s, hs⟩ : ∃ s : Finset (Additive (T.unit E)),
       Submodule.span ℤ (s : Set (Additive (T.unit E))) = ⊤ := h_finite.fg_top
-  have h_root (x : E) : ∃ y : Ω, y ^ p ^ N = algebraMap E Ω x :=
-    Variety.IsAbsIntegrallyClosed.exists_pow_eq (p ^ N) (algebraMap E Ω x)
+  have h_root (u : s) : ∃ y : Ω, y ^ p ^ N = algebraMap E Ω (u.val.toMul : Eˣ) :=
+    Variety.IsAbsIntegrallyClosed.exists_pow_eq (p ^ N) (algebraMap E Ω (u.val.toMul : Eˣ))
   choose y hy using h_root
   -- `U` fixes the roots of unity of order `p ^ N` and the roots of the generators of the `T`-units
   let U : Subgroup Gal(Ω/E) :=
     (cyclotomicCharMod Ω (p ^ N)).ker ⊓
-      ⨅ u : s, MulAction.stabilizer Gal(Ω/E) (y (u.val.toMul : Eˣ))
+      ⨅ u : s, MulAction.stabilizer Gal(Ω/E) (y u)
   have hU_open : IsOpen (SetLike.coe U) := isOpen_ker_cyclotomicCharMod.1.inter
     (by simp [isOpen_iInter_of_finite, stabilizer_isOpen_of_isIntegral])
   -- the inertia groups in question sit at places off `T`, so `z` lies in `U`
   have hz : z ∈ U := by
-    refine mem_ker_inf_stabilizer_of_mem_normalClosure ?_ (fun _ _ ↦ hℓ) hy s hz_mem
+    refine mem_ker_inf_stabilizer_of_mem_normalClosure ?_ (fun _ _ ↦ hℓ) s hy hz_mem
     rintro w ⟨hwR, hw⟩ hwT
     have hw_conj : w ∈ (↑S ∪ placesDividing E p).conjClosure := hRT w hwR hwT
     simp_all
@@ -533,7 +533,7 @@ lemma GoodTwists.Selmer.exists_isAuxPrimeDataAt {E : Type} [Field E]
   obtain ⟨u₀, hu₀⟩ := hA.exists_isTameUnit
   have h_fix (u : Additive (T.unit E)) (hu : u ∈ s) :
       ∃ z : Ω, z ^ p ^ N = algebraMap E Ω (u.toMul : Eˣ) ∧ σ • z = z :=
-    ⟨y (u.toMul : Eˣ), hy _, mem_iInf.1 hσ_root ⟨u, hu⟩⟩
+    ⟨y ⟨u, hu⟩, hy ⟨u, hu⟩, mem_iInf.1 hσ_root ⟨u, hu⟩⟩
   have h_chars := anticyclotomicChar_of_frob_fixes_roots_spec
     h_gen hs hp hk hPT hP_ne_star hA hσ h_fix hu₀
   dsimp only at h_chars
@@ -580,6 +580,20 @@ open scoped Classical in
     Finset (FinPlace E) :=
   S ∪ (J ∪ J.image star)
 
+open scoped Classical in
+/-- On sets of places, `unionWithConj S J` adds the conjugation closure of `J` to `S`. -/
+lemma coe_unionWithConj {E : Type} [Field E] [EmbeddedNumberField E]
+    [NumberField.IsCMField E] (S J : Finset (FinPlace E)) :
+    (unionWithConj S J : Set (FinPlace E)) = (S : Set (FinPlace E)) ∪ Set.conjClosure ↑J := by
+  have h_star (v : FinPlace E) : v ∈ J.image star ↔ star v ∈ J := by
+    rw [Finset.mem_image]
+    refine ⟨?_, fun hv ↦ ⟨star v, hv, star_star v⟩⟩
+    rintro ⟨w, hw, rfl⟩
+    simpa only [star_star] using hw
+  ext v
+  simp only [unionWithConj, Finset.mem_coe, Finset.mem_union, h_star, Set.conjClosure,
+    Set.mem_union, Set.mem_preimage]
+
 /-- Enlarging the auxiliary set also enlarges its union with the base set and both conjugate sides. -/
 lemma unionWithConj_mono_right {E : Type} [Field E] [EmbeddedNumberField E]
     [NumberField.IsCMField E] (S : Finset (FinPlace E)) {J₁ J₂ : Finset (FinPlace E)}
@@ -596,8 +610,13 @@ lemma exists_auxiliary_pair_of_mem_sdiff_unionWithConj
     {S J R : Finset (FinPlace E)} {v : FinPlace E}
     (hv : v ∈ (unionWithConj S J : Set (FinPlace E)) \ unionWithConj S R) :
     v ∉ S ∧ ∃ w ∈ J \ R, v = w ∨ v = star w := by
-  grind only [unionWithConj, = Finset.mem_union, = Finset.mem_image, = Finset.mem_sdiff,
-    = Set.mem_sdiff, = Finset.mem_coe]
+  simp only [coe_unionWithConj, Set.conjClosure, Set.mem_sdiff, Set.mem_union,
+    Set.mem_preimage, Finset.mem_coe] at hv
+  have hS : v ∉ S := fun h ↦ hv.2 (.inl h)
+  refine ⟨hS, ?_⟩
+  rcases hv.1.resolve_left hS with hJ | hJ
+  · exact ⟨v, Finset.mem_sdiff.2 ⟨hJ, fun h ↦ hv.2 (.inr (.inl h))⟩, .inl rfl⟩
+  · exact ⟨star v, Finset.mem_sdiff.2 ⟨hJ, fun h ↦ hv.2 (.inr (.inr h))⟩, .inr (star_star v).symm⟩
 
 /-- The character `g ↦ ∏ j, y j ^ h j g` of `G`, for characters `h j` to `ℤ/q` and `q`-th roots of
 unity `y j`. -/
@@ -606,6 +625,13 @@ unity `y j`. -/
   toFun g := ∏ j : σ, y j ^ (h j g).toAdd.val
   map_one' := by simp
   map_mul' := by simp [ZMod.val_add, ← pow_eq_pow_mod, hy, pow_add, Finset.prod_mul_distrib]
+
+/-- The point character is the product of the finite characters composed with root evaluation. -/
+lemma pointChar_eq_prod_comp_zmodChar {G O σ : Type} [CommRing O] [Fintype σ]
+    [Monoid G] {q : ℕ} [NeZero q] (h : σ → G →* Multiplicative (ZMod q))
+    (y : σ → O) (hy : ∀ j : σ, y j ^ q = 1) :
+    pointChar h y hy = ∏ j : σ, (AddChar.zmodChar q (hy j)).toMonoidHom.comp (h j) :=
+  MonoidHom.ext fun g ↦ by simp [AddChar.zmodChar_apply]
 
 /-- The reduction of the matrix representation `ρ` modulo `l ^ M`. -/
 def reduceModPow {G O n : Type} [CommRing O] [Fintype n] [DecidableEq n] [Monoid G] (l M : ℕ)

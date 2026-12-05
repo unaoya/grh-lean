@@ -1,5 +1,6 @@
 module
 
+public import New.Setting.Sizes.Weights
 public import AutomorphicTheory.ThetaFunction.IntegralVacuum
 public import New.ThetaLift.Kernels.DefiniteKernelScale
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Size
@@ -31,7 +32,8 @@ Notions from other files:
   the pairing `P(∂) F (0)` of a polynomial `P` with a power series `F`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries
+  MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -76,27 +78,6 @@ lemma norm_modKernelScaleAt_mul_modKernelStdSpace_le_one {P : Parameters} {s δ 
   rw [← jet_eq, ← hQ₀]
   exact norm_jet_jetSeries_le_one (by exact_mod_cast hδ) (pairWeil_mem_standardData ha hb h_std hg hh) _
 
-/-- Let the automorphic characters `a`, `b` of `U(1)` have exponents `ea`, `eb` at the infinite
-places and residue characters `ψ`, `ψ'`, let `𝔪` contain `q * D.M ^ 2`, let the values of `Ψ` be
-integral at all primes coprime to `q`, and let `Q` be homogeneous of degree `d`. Let `p` be a prime
-coprime to `q`; the instance `PadicPlace p` chooses an embedding `ιₚ : ℂ → ℂ_p`, with valuation ring
-`embValRing ⊆ ℂ`. If the finite adelic points `g`, `h` are integral above `p` and `Q` has
-coefficients in `embValRing`, then the kernel times `modKernelScale L N D d` has `p`-adic norm at
-most `1`. -/
-lemma norm_modKernelScale_mul_modKernelStdSpace_le_one {P : Parameters} {D : Data P} {d : ℕ}
-    {a b : AutChar D.E} {ea eb : InfinitePlace D.E → ℤ}
-    {ψ ψ' : (w : FinPlace D.E) → MulChar (ResField w) ℂ} {𝔪 : Modulus D.E}
-    {Ψ : Matrix N L 𝔪.ResidueRing → ℂ} {Q : MvPolynomial (InfinitePlace D.E × N × L) ℂ}
-    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ') {q : ℕ} (hq : ↑(q * D.M ^ 2) ∈ 𝔪.ideal)
-    (hΨ : ∀ x : Matrix N L 𝔪.ResidueRing, Ψ x ∈ Seesaw.integralAway q) (hQ : Q.IsHomogeneous d)
-    {p : ℕ} [Fact p.Prime] [PadicPlace p] (hp : p.Coprime q) {g : Gf D.E L} {h : Gf D.E N}
-    (hg : g ∈ integralAbove L p) (hh : h ∈ integralAbove N p)
-    (hQ_int : Q ∈ (MvPolynomial.map embValRing.subtype).range) :
-    ‖ιₚ (modKernelScale L N D d * modKernelStdSpace (stdSpace D.E L) a b 𝔪 Ψ Q (1, g) h)‖ ≤ 1 := by
-  simpa only [modKernelScale_eq_modKernelScaleAt] using
-    (norm_modKernelScaleAt_mul_modKernelStdSpace_le_one (P := P) (s := D.towerExp)
-      (pow_ne_zero _ (NeZero.ne D.M)) ha hb hq hΨ hQ hp hg hh hQ_int)
-
 /-- Growth of a homogeneous polynomial `Q` of degree `d` under an automorphism `σ` of `ℂ`: a bound
 `B` for `‖σ (Q z)‖` on the polydisc `‖σ (z i)‖ ≤ ρ` gives the bound `B * t ^ d` on the polydisc
 `‖σ (z i)‖ ≤ t * ρ`. -/
@@ -114,19 +95,6 @@ lemma norm_map_eval_le_of_isHomogeneous {ι : Type*} {Q : MvPolynomial ι ℂ} {
     hB _ fun i ↦ by simpa [u, abs_of_pos ht, inv_mul_le_iff₀ ht] using hz i
   rw [h_eval] at h_scaled
   simpa [u, abs_of_pos ht, inv_mul_le_iff₀ (pow_pos ht d), mul_comm B] using h_scaled
-
-/-- Let `M = D.M` be the principal level of the data `D` and `d ≤ M`. For every automorphism `σ` of
-`ℂ`, the number `‖σ (M ^ 2 * P.d)‖ ^ 2 / Ω` times `2 * d + 2` is at most `(M ^ 4) ^ 2`. Here `P.d`
-is the prime with `K = ℚ(√-P.d)`, and `Ω = P.bigOmega D.towerExp` is
-`exp (γ - Re L'/L(1, χ_K)) * 2π` divided by the root discriminant of the field `D.E` (`γ` is Euler's
-constant). -/
-lemma norm_map_sq_div_bigOmega_mul_le {P : Parameters} {D : Data P} {d : ℕ} (hd : d ≤ D.M)
-    (σ : ℂ ≃+* ℂ) :
-    ‖σ (D.M ^ 2 * P.d)‖ ^ 2 / P.bigOmega D.towerExp * (2 * d + 2) ≤ (D.M ^ 4) ^ 2 := by
-  have hΩ : 0 < P.bigOmega D.towerExp := bigOmega_pos
-  -- `σ` fixes the natural numbers, and the claim follows from the sizes of the logarithms.
-  grw [show ‖σ (D.M ^ 2 * P.d)‖ = D.M ^ 2 * P.d by simp, hd]
-  exact D.le_of_hasLogBound
 
 /-- A homogeneous polynomial bounded on a polydisc has exponential growth on the quadratic
 balls determined by the jet scale and its degree. -/
@@ -150,35 +118,36 @@ lemma hasConjugateGrowth_of_polydisc {P : Parameters} {s δ d : ℕ} {ι : Type*
   exact norm_map_eval_le_of_isHomogeneous hQ σ hB (exp_pos R)
     fun i ↦ le_of_sq_le_sq (coord_le i) (mul_nonneg (exp_nonneg _) hρ.1.le)
 
-/-- The constants in the bound for the conjugates of the theta kernel are at most `exp D.x₁`. The
-data `D` for the parameters `P` fix a cut-off `D.x₁` (a large integer), a rank `D.r` (a power of
-`3`), a level `D.M` and a CM field `D.E = P.E s` with `s = D.towerExp`, generated over
-`K = ℚ(√-P.d)` by a root of unity of order `P.q₁ s`; `P.Φ s` is the set of its infinite places, and
-`P.constantBound` bounds the constants that depend on `P` only. Let `L`, `N` have at most
-`D.gap = 2 * D.r ^ 8` elements, let `d ≤ D.M`, and let the ideal `𝔪` of `𝓞 D.E` contain `D.M ^ 2`.
-The three factors are the cleared denominator, the number of matrices over
-`𝔪.ResidueRing = 𝓞 D.E / 𝔪`, and the exponential in `Parameters.jetSizeBound`. -/
-lemma M_pow_mul_card_mul_exp_le {P : Parameters} {D : Data P} {d : ℕ} {𝔪 : Modulus D.E}
-    (hL : card L ≤ D.gap) (hN : card N ≤ D.gap) (hd : d ≤ D.M) (h𝔪 : ↑(D.M ^ 2) ∈ 𝔪.ideal) :
-    ((D.M : ℝ) ^ 2) ^ (2 * Core.numInfPlaces D.E * card (N × L)) * card (N × L → 𝔪.ResidueRing) *
-        exp (P.vacuumConjugateExponent D.towerExp (card (N × L)) +
-          card (P.Φ D.towerExp × N × L) * log (2 * d + 2)) ≤
-      exp D.x₁ := by
-  let k : ℕ := 2 * Core.numInfPlaces D.E * card (N × L)
-  let e : ℝ := P.vacuumConjugateExponent D.towerExp (card (N × L)) +
-    card (P.Φ D.towerExp × N × L) * log (2 * d + 2)
-  have h_card : (card (N × L → 𝔪.ResidueRing) : ℝ) ≤ (D.M ^ 2) ^ k := by
+/-- At principal level `M`, the residue count is bounded by a power of `M ^ 2`.
+Together with the denominator and jet factors, this bounds all three factors by `exp X`
+when the corresponding logarithmic upper bound is `X`. -/
+lemma M_pow_mul_card_mul_exp_le {P : Parameters} {s M g d : ℕ} [NeZero M]
+    {𝔪 : Modulus (P.E s)} {X : ℝ}
+    (hL : card L ≤ g) (hN : card N ≤ g) (hd : d ≤ M) (h𝔪 : ↑(M ^ 2) ∈ 𝔪.ideal)
+    (hlog :
+      let k := 2 * Core.numInfPlaces (P.E s) * (g * g)
+      (k : ℝ) * (2 * log M) + (k : ℝ) * (2 * log M) +
+          (|P.constantBound| * ((P.q₁ s * (g * g) + 1) ^ 2 : ℕ) +
+            ↑(card (P.Φ s) * (g * g)) * log ↑(2 * M + 2)) ≤ X) :
+    modKernelConjugateBound L N P s (M ^ 2) d 𝔪 ≤ exp X := by
+  let k : ℕ := 2 * Core.numInfPlaces (P.E s) * card (N × L)
+  let e : ℝ := P.vacuumConjugateExponent s (card (N × L)) +
+    card (P.Φ s × N × L) * log (2 * d + 2)
+  have h_card : (card (N × L → 𝔪.ResidueRing) : ℝ) ≤ (M ^ 2) ^ k := by
     rw [card_fun, card_eq_nat_card (α := 𝔪.ResidueRing), pow_mul]
     exact_mod_cast Nat.pow_le_pow_left (𝔪.card_residueRing_le h𝔪 one_le) _
-  have h_pow : ((D.M : ℝ) ^ 2) ^ k = exp (k * (2 * log D.M)) := by
+  have h_pow : ((M : ℝ) ^ 2) ^ k = exp (k * (2 * log M)) := by
     simp [exp_nat_mul, two_mul, sq, exp_add, exp_log, NeZero.pos]
-  -- Insert the three size bounds; the rest is a comparison of logarithmic sizes.
-  have h_log : k * (2 * log D.M) + k * (2 * log D.M) + e ≤ D.x₁ := by
+  have h_log : k * (2 * log M) + k * (2 * log M) + e ≤ X := by
     simp only [k, e, vacuumConjugateExponent, card_prod]
     norm_cast
     grw [le_abs_self P.constantBound, hd, hL, hN]
-    exact D.le_of_hasLogBound
-  grw [h_card, h_pow, ← exp_add, ← exp_add, h_log]
+    exact hlog
+  calc
+    modKernelConjugateBound L N P s (M ^ 2) d 𝔪 =
+        ((M : ℝ) ^ 2) ^ k * card (N × L → 𝔪.ResidueRing) * exp e := by
+      simp [modKernelConjugateBound, k, e]
+    _ ≤ _ := by grw [h_card, h_pow, ← exp_add, ← exp_add, h_log]
 
 /-- The conjugate norm of the normalized theta kernel is bounded by the actual denominator,
 residue matrix count and vacuum and polynomial factors. -/
@@ -216,30 +185,28 @@ lemma norm_map_modKernelScaleAt_mul_modKernelStdSpace_le {P : Parameters} {s δ 
     _ = (δ : ℝ) ^ denomExp * card (N × L → 𝔪.ResidueRing) * exp e * A * B := by ring
     _ = _ := rfl
 
-/-- Compare the exact kernel bound with the uniform bound at the principal level. -/
-lemma IsModKernelScale.norm_map_le {P : Parameters} {D : Data P} {d : ℕ} {c : ℂ}
-    (hc : IsModKernelScale L N D d c)
-    {a b : AutChar D.E} {ea eb : InfinitePlace D.E → ℤ}
-    {ψ ψ' : (w : FinPlace D.E) → MulChar (ResField w) ℂ} {𝔪 : Modulus D.E}
-    {Ψ : Matrix N L 𝔪.ResidueRing → ℂ} {Q : MvPolynomial (InfinitePlace D.E × N × L) ℂ}
-    (hL : card L ≤ D.gap) (hN : card N ≤ D.gap) (hd : d ≤ D.M) (ha : a.HasWeight ea ψ)
-    (hb : b.HasWeight eb ψ') (h𝔪 : ↑(D.M ^ 2) ∈ 𝔪.ideal) {A : ℕ}
+/-- A bound on the conjugate factor gives a uniform bound for the scaled kernel
+on a polydisc of admissible radius. -/
+lemma IsModKernelScale.norm_map_le {P : Parameters} {s δ d : ℕ} {c : ℂ}
+    (hc : IsModKernelScale L N P s δ d c)
+    {a b : AutChar (P.E s)} {ea eb : InfinitePlace (P.E s) → ℤ}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ} {𝔪 : Modulus (P.E s)}
+    {Ψ : Matrix N L 𝔪.ResidueRing → ℂ} {Q : MvPolynomial (InfinitePlace (P.E s) × N × L) ℂ}
+    {ρ X : ℝ} (hρ : IsKernelPolydiscRadius P s δ d ρ)
+    (h_scale : modKernelConjugateBound L N P s δ d 𝔪 ≤ exp X)
+    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ') {A : ℕ}
     (hA : ∀ (τ : ℂ ≃+* ℂ) (x : Matrix N L 𝔪.ResidueRing), ‖τ (Ψ x)‖ ≤ A) (hQ : Q.IsHomogeneous d)
-    (σ : ℂ ≃+* ℂ) {B : ℝ} (hB : ∀ z : InfinitePlace D.E × N × L → ℂ,
-      (∀ i : InfinitePlace D.E × N × L, ‖σ (z i)‖ ≤ D.M ^ 4) → ‖σ (Q.eval z)‖ ≤ B)
-    (g : Gf D.E L) (h : Gf D.E N) :
-    ‖σ (c * modKernelStdSpace (stdSpace D.E L) a b 𝔪 Ψ Q (1, g) h)‖ ≤
-      exp D.x₁ * A * B := by
-  have hρ : IsKernelPolydiscRadius P D.towerExp (D.M ^ 2) d (D.M ^ 4) :=
-    ⟨pow_pos (by exact_mod_cast NeZero.pos D.M) _, by simpa using norm_map_sq_div_bigOmega_mul_le hd σ⟩
-  have hB₀ : 0 ≤ B := (norm_nonneg _).trans (hB 0 (by simp))
+    (σ : ℂ ≃+* ℂ) {B : ℝ}
+    (hB : ∀ z : InfinitePlace (P.E s) × N × L → ℂ,
+      (∀ i, ‖σ (z i)‖ ≤ ρ) → ‖σ (Q.eval z)‖ ≤ B)
+    (g : Gf (P.E s) L) (h : Gf (P.E s) N) :
+    ‖σ (c * modKernelStdSpace (stdSpace (P.E s) L) a b 𝔪 Ψ Q (1, g) h)‖ ≤
+      exp X * A * B := by
+  have hB₀ : 0 ≤ B := (norm_nonneg _).trans (hB 0 (by simp [hρ.1.le]))
   calc
-    _ ≤ modKernelConjugateBound L N P D.towerExp (D.M ^ 2) d 𝔪 * A * B :=
+    _ ≤ modKernelConjugateBound L N P s δ d 𝔪 * A * B :=
       hc.norm_map_le_of_polydisc ha hb hA hQ σ hρ hB g h
-    _ ≤ _ := by
-      unfold modKernelConjugateBound
-      push_cast
-      grw [M_pow_mul_card_mul_exp_le hL hN hd h𝔪]
+    _ ≤ _ := by gcongr
 
 /-- The scale built from the denominator, vacuum constant and jet scale is nonzero,
 gives integral values at finite places, and bounds all conjugates by the residue and jet factors. -/
@@ -270,7 +237,7 @@ theorem modKernelScale_spec_of_modulus
           modKernelConjugateBound L N P s δ ell 𝔪 * A * B) := by
   dsimp only
   refine ⟨?_, ?_, ?_⟩
-  · simp [modKernelScaleAt, hδ, NeZero.ne]
+  · exact modKernelScaleAt_ne_zero L N P hδ
   · intro q p hpFact hPlace hq hp hΨ g hg h hh hQ_int
     exact norm_modKernelScaleAt_mul_modKernelStdSpace_le_one hδ ha hb hq hΨ hQ hp hg hh hQ_int
   · intro _ ρ hρ σ A B hA hB g h
@@ -279,12 +246,14 @@ theorem modKernelScale_spec_of_modulus
 /-- The normalization is nonzero, clears denominators and satisfies the bound with the actual
 residue and jet factors. -/
 lemma modKernelScale_spec (L N : Type) [Fintype L] [DecidableEq L] [Fintype N]
-    [DecidableEq N] {P : Parameters} (D : Data P) (d : ℕ) :
-    (modKernelScale L N D d) ≠ 0 ∧ IsModKernelScale L N D d (modKernelScale L N D d) := by
-  refine ⟨modKernelScale_ne_zero L N D d, norm_modKernelScale_mul_modKernelStdSpace_le_one, ?_⟩
-  intro a b ea eb ψ ψ' 𝔪 Ψ Q ha hb A hA hQ σ ρ B hρ hB g h
-  rw [modKernelScale_eq_modKernelScaleAt]
-  exact norm_map_modKernelScaleAt_mul_modKernelStdSpace_le ha hb hA hQ σ hρ hB g h
+    [DecidableEq N] (P : Parameters) (s δ d : ℕ) (hδ : δ ≠ 0) :
+    let c := modKernelScaleAt P s δ d L N
+    c ≠ 0 ∧ IsModKernelScale L N P s δ d c := by
+  refine ⟨modKernelScaleAt_ne_zero L N P hδ, ?_, ?_⟩
+  · intro a b ea eb ψ ψ' 𝔪 Ψ Q
+    exact norm_modKernelScaleAt_mul_modKernelStdSpace_le_one hδ
+  · intro a b ea eb ψ ψ' 𝔪 Ψ Q ha hb A hA hQ σ ρ B hρ hB g h
+    exact norm_map_modKernelScaleAt_mul_modKernelStdSpace_le ha hb hA hQ σ hρ hB g h
 
 
 end New.Rows

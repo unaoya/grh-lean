@@ -1,5 +1,9 @@
 module
 
+public import KeyTheorems.Exchange.DefiniteSpace.CarrierIndices
+public import Representations.DiscreteSeries.HarishChandra.BasisOrder
+public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.KernelSeparationBounds
+public import KeyTheorems.Exchange.DefiniteSpace.CarrierCharacters
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.HolomorphicData
 public import New.YoungDiagram.Indices.LabelsAndIndexTypes
@@ -15,7 +19,7 @@ public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.Indices.RowIndices
-public import New.ThetaLift.UpperRow.LiftLawsModuloN
+public import AutomorphicTheory.ThetaLift.Chains.LiftLawsModuloN
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
@@ -114,8 +118,222 @@ end New.Rows
 
 The objects of the third exchange for admissible data `D` (`New.Data`), a tame character `ϑ`
 (`New.Data.TameChar`) and an index `j`. The spaces `V″` and `V°` are the standard definite spaces
-(all signs `+1`) on the index sets `New.Data.FirstFactorIndex` and `New.Data.SecondFactorIndex`.
+(all signs `+1`) on the index sets `Exchange.FirstFactorIndex` and `New.Data.SecondFactorIndex`.
 -/
+
+namespace UnitaryGroups.Space
+
+open Ideal Matrix Fintype NumberField
+
+/-- The columns of each basis belong to the lattice of its class and its
+entries at all complex embeddings obey the short-basis bound. Formerly
+`New.Data.ShortRowBases.IsShort`. -/
+def IsShortBasisFamily
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {K : Subgroup (Gf E n)} (N : ℕ) (B : StdClasses K → GL n E) : Prop :=
+  ∀ c : StdClasses K,
+    IsIntMatrix (Ô E)
+      (((c.out⁻¹).val.val : Matrix n n (𝔸f E)) * (B c).val.map (algebraMap E (𝔸f E))) ∧
+    ∀ (φ : E →+* ℂ) (i j : n), ‖φ (B c i j)‖ ≤ shortBasisConst E n N
+
+/-- Construct a short basis for every class in a finite family using the
+short-basis theorem for each class. Formerly `New.Data.exists_shortRowBases`. -/
+lemma exists_shortBasisFamily
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (K : Subgroup (Gf E n)) [Finite (StdClasses K)]
+    {N : ℕ} [NeZero N] (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
+    ∃ B : StdClasses K → GL n E, IsShortBasisFamily N B := by
+  classical
+  let C := StdClasses K
+  let _ : Fintype C := Fintype.ofFinite C
+  have h_fin (t : Finset C) : ∃ B : (StdClasses K → GL n E), ∀ c ∈ t,
+      IsIntMatrix (Ô E)
+        (((c.out⁻¹).val.val : Matrix n n (𝔸f E)) *
+          (B c).val.map (algebraMap E (𝔸f E))) ∧
+      ∀ (φ : E →+* ℂ) (i j : n),
+        ‖φ (B c i j)‖ ≤ Space.shortBasisConst E n N := by
+    induction t using Finset.induction_on with
+    | empty =>
+      exact ⟨fun _ ↦ 1, by simp⟩
+    | @insert c t hct ih =>
+      obtain ⟨B, hB⟩ := ih
+      obtain ⟨Y, hY⟩ := exists_short_basis_stdSpace h_diff c.out
+      refine ⟨Function.update B c Y, fun q hq ↦ ?_⟩
+      rcases Finset.mem_insert.1 hq with rfl | hq
+      · simpa using hY
+      · have h_ne : q ≠ c := fun he ↦ hct (he ▸ hq)
+        simpa [Function.update_of_ne h_ne] using hB q hq
+  obtain ⟨B, hB⟩ := h_fin Finset.univ
+  exact ⟨B, fun c ↦ hB c (Finset.mem_univ c)⟩
+
+/-- The basis for the class `c`, written as rows. Formerly `New.Data.shortRows`. -/
+def classBasisRows
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {K : Subgroup (Gf E n)} (bases : StdClasses K → GL n E) (c : StdClasses K) :
+    Matrix n n E :=
+  (bases c).valᵀ
+
+end UnitaryGroups.Space
+
+namespace ClassField.AutChar
+
+/-- The product of a power of a character and a tame character. Formerly
+`New.Data.twistedChiMPow`. -/
+def twistedPower {E : Type} [Field E] [CMType E] {level : ℕ}
+    (χ : AutChar E) (j : ℕ) (ϑ : TameChar E level) : AutChar E :=
+  χ ^ j * ϑ.toAutChar
+
+/-- A power of a weight-zero character times a weight-zero tame twist still
+has weight zero. Formerly `New.Data.twistedChiMPow_hasWeight`. -/
+lemma twistedPower_hasWeight {E : Type} [Field E] [CMType E] {level : ℕ}
+    {χ : AutChar E} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (hχ : χ.HasWeight 0 ψ) (j : ℕ) (ϑ : TameChar E level) :
+    (χ.twistedPower j ϑ).HasWeight 0 (ThetaLift.liftTamePart ψ ϑ j) := by
+  simpa [twistedPower, ThetaLift.liftTamePart_eq] using (hχ.zpow (j : ℤ)).mul ϑ.hasWeight
+
+end ClassField.AutChar
+
+namespace Exchange
+
+open Matrix MvPolynomial Sum NumberField Rows WeilData
+
+/-- The product of the minors on the padded space, with one negative minor
+per place and positive minors indexed by the column heights. The row maps
+and the exponents specify the two families. Formerly `New.Data.paddedMinorProd`. -/
+def paddedMinorProd
+    {Φ n a b h : Type} [Fintype Φ] [Fintype h]
+    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    (negativeRows : b → n) (positiveRows : h → a → n)
+    (negativeExponent : Φ → ℕ) (positiveExponent : Φ → h → ℕ) :
+    MvPolynomial (Φ × n × (a ⊕ b)) ℂ :=
+  ∏ τ : Φ,
+    MatrixAlgebra.Rows.variableMinor τ negativeRows inr ^ negativeExponent τ *
+      ∏ k : h, MatrixAlgebra.Rows.variableMinor τ (positiveRows k) inl ^ positiveExponent τ k
+
+/-- The paired determinants for the selected rows of the basis matrix, using
+the positive columns of the carrier space. Formerly
+`New.Data.carrierClassMinorProduct`. -/
+def carrierClassMinorProduct
+    {E n : Type} [Field E] [CMType E] [Fintype n] {m r : ℕ}
+    (rows : NumberField.InfinitePlace E → Fin r → Fin (2 * m) → n) (Y : Matrix n n E) :
+    MvPolynomial (NumberField.InfinitePlace E × n × CarrierIndex m) ℂ :=
+  pairedDetProd (fun τ r c ↦ X ⟨τ, r, inl c⟩) fun w k ↦
+    (Y.map (Φ w)).submatrix (rows w k) id
+
+/-- The product of the two polynomials after including their rows in separate
+blocks. Formerly `New.Data.carrierTracePolynomial`. -/
+def carrierTracePolynomial {Φ n n' a : Type}
+    (padded : MvPolynomial (Φ × n × a) ℂ) (paired : MvPolynomial (Φ × n' × a) ℂ) :
+    MvPolynomial (Φ × (n ⊕ n') × a) ℂ :=
+  renameRowsCols inl id padded * renameRowsCols inr id paired
+
+/-- The indices of the second factor: the original rows and the remaining
+padding after the first factor. Formerly `New.Data.SecondFactorIndex`. -/
+abbrev SecondFactorIndex (R : Type) (m t r : ℕ) : Type :=
+  R ⊕ Fin (t - 9 * m - 1 - r)
+
+/-- The second factor has rank at most the available rank when the original row rank is at
+most both the rank used to calculate the padding and the available rank. -/
+lemma card_secondFactorIndex_le {R : Type} [Fintype R] {m t r : ℕ}
+    (h_rows : Fintype.card R ≤ r) (h_available : Fintype.card R ≤ t) :
+    Fintype.card (SecondFactorIndex R m t r) ≤ t := by
+  simp only [SecondFactorIndex, Fintype.card_sum, Fintype.card_fin]
+  omega
+
+/-- The classes of the second factor at principal level `π ^ 2`.
+Formerly `New.Data.SecondFactorClasses`. -/
+abbrev SecondFactorClasses
+    {E : Type} [Field E] [CMType E] (R : Type) [Fintype R] [DecidableEq R]
+    (m t r : ℕ) (π : 𝓞 E) : Type :=
+  StdClasses (UnitaryGroups.principalLevel (SecondFactorIndex R m t r) (π ^ 2))
+
+/-- A class at principal level `π ^ 2` and, at each infinite place, `extra`
+lists of `2 * m` rows in the definite space `FlatIndex m`. Formerly
+`New.Data.RowChoice`. -/
+abbrev RowChoice {E : Type} [Field E] [CMType E] (m extra : ℕ) (π : 𝓞 E) : Type :=
+  StdClasses (UnitaryGroups.principalLevel (FlatIndex m) (π ^ 2)) ×
+    (InfinitePlace E → Fin extra → Fin (2 * m) → FlatIndex m)
+
+/-- A rational basis for each class of the definite space `FlatIndex m`
+at principal level `π ^ 2`. Formerly `New.Data.ShortRowBases`. -/
+abbrev ShortRowBases {E : Type} [Field E] [CMType E] (m : ℕ) (π : 𝓞 E) : Type :=
+  StdClasses (UnitaryGroups.principalLevel (FlatIndex m) (π ^ 2)) → GL (FlatIndex m) E
+
+/-- A residue matrix together with a class and a selection of rows. Formerly
+`New.Data.ChoiceIndex`. -/
+abbrev ChoiceIndex {E : Type} [Field E] [CMType E] (R : Type)
+    (m j extra : ℕ) (π : 𝓞 E) (modulus : Modulus E) : Type :=
+  Matrix (CarrierIndex m) (FirstFactorIndex R m j) modulus.ResidueRing × RowChoice m extra π
+
+/-- The first factor consists of the original rows, `3 * m` padding
+indices and `6 * m + 1` definite indices. Formerly
+`New.Data.card_firstFactorIndex`. -/
+lemma card_firstFactorIndex {R : Type} [Fintype R] {m j : ℕ} (hj : j ≤ m) :
+    Fintype.card (FirstFactorIndex R m j) = Fintype.card R + 9 * m + 1 := by
+  simp only [FirstFactorIndex, PadIndex, FlatIndex, Fintype.card_sum, Fintype.card_fin]
+  omega
+
+/-- Multiplication by the splitting character shifts the weight of the
+carrier by its prescribed exponent and leaves the tame part trivial.
+Formerly `New.Data.carrierChar_hasWeight`. -/
+lemma carrierChar_hasWeight
+    {E : Type} [Field E] [CMType E] [WeilData E] {base : AutChar E}
+    {w₀ w : NumberField.InfinitePlace E → ℕ} (m t k gap j : ℕ)
+    (h_base : base.HasWeight (fun τ ↦ -(w₀ τ : ℤ)) 1)
+    (h_weight : ∀ τ, w τ = w₀ τ + j * gap) :
+    (carrierChar base m t k gap j).HasWeight
+      (fun τ ↦ ↑(m + firstFactorCharExp t k j) - w τ) 1 := by
+  let e : ℤ := ↑(m + firstFactorCharExp t k j) - j * gap
+  have h_mul : (carrierChar base m t k gap j).HasWeight
+      ((fun τ : NumberField.InfinitePlace E ↦ -(w₀ τ : ℤ)) + fun _ ↦ e) (1 * 1) :=
+    h_base.mul (hasWeight_upsilonU1_zpow e)
+  simpa only [h_weight, Nat.cast_add, Nat.cast_mul, e, Pi.add_def, one_mul,
+    ← sub_sub, neg_add_eq_sub, sub_right_comm] using h_mul
+
+/-- One determinant for each column of every height below `rank`, followed
+by the determinants at the extra columns of height `rank`. Formerly
+`New.Data.DetIndex`. -/
+abbrev DetIndex {rank : ℕ} (columnCount : Fin rank → ℕ) (extra : ℕ) : Type :=
+  (Σ h : Fin rank, Fin (columnCount h)) ⊕ Fin extra
+
+/-- A twist of a weight-zero power is tame at a modulus whose support is the
+disjoint union of the two residue-character supports. Formerly
+`New.Data.isTameFor_twistedChiMPow`. -/
+lemma isTameFor_twistedPower {E : Type} [Field E] [CMType E] {level : ℕ}
+    {χ : AutChar E} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    {allowed : Set (FinPlace E)} (j : ℕ) (ϑ : Twist E level) (modulus : Modulus E)
+    (hχ : χ.HasWeight 0 ψ)
+    (h_places : modulus.places = allowed ∪ (ϑ.Q : Set (FinPlace E)))
+    (h_nonempty : Nonempty ↑modulus.places)
+    (h_support : ∀ w, (ψ ^ (j : ℤ)) w ≠ 1 ↔ w ∈ allowed)
+    (h_disjoint : Disjoint allowed (ϑ.Q : Set (FinPlace E))) :
+    IsTameFor modulus (χ.twistedPower j ϑ.toTameChar) 0
+      (modulus.charOfTamePart (ThetaLift.liftTamePart ψ ϑ.toTameChar j)) := by
+  refine ⟨h_nonempty, _, AutChar.twistedPower_hasWeight hχ j ϑ.toTameChar, fun w ↦ ?_, rfl⟩
+  have h_twist : ϑ.tamePart w ≠ 1 ↔ w ∈ ϑ.Q :=
+    ⟨fun hn ↦ not_not.mp fun hw ↦ hn (ϑ.tamePart_eq_one w hw), ϑ.tamePart_ne_one w⟩
+  have h_fixed (hn : (ψ ^ (j : ℤ)) w ≠ 1) : ϑ.tamePart w = 1 :=
+    ϑ.tamePart_eq_one w (fun hw ↦ Set.disjoint_left.1 h_disjoint ((h_support w).1 hn) hw)
+  rw [ThetaLift.liftTamePart_eq, Pi.mul_apply, h_places, Set.mem_union,
+    ← h_support w, Finset.mem_coe, ← h_twist]
+  by_cases hw : (ψ ^ (j : ℤ)) w = 1
+  · simp [hw]
+  · simp [h_fixed hw]
+
+/-- The lift character is weighted by the stage and gap. Multiplying by the
+splitting character adds the first-factor exponent and has trivial tame part. -/
+lemma firstFactorChar_liftChar_hasWeight
+    {E : Type} [Field E] [CMType E] [WeilData E] {levelModulus : ℕ}
+    {χ₀ χ : AutChar E} {κ₀ : NumberField.InfinitePlace E → ℕ}
+    {ω : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (h₀ : χ₀.HasWeight (fun v ↦ -(κ₀ v : ℤ)) 1) (hχ : χ.HasWeight 0 ω)
+    (gap t k j : ℕ) (ϑ : TameChar E levelModulus) :
+    (firstFactorChar (ThetaLift.liftChar χ₀ χ gap ϑ j) t k j).HasWeight
+      (fun v ↦ (firstFactorCharExp t k j : ℤ) + -((κ₀ v + j * gap : ℕ) : ℤ))
+      (ThetaLift.liftTamePart ω ϑ j) :=
+  (ThetaLift.liftChar_hasWeight h₀ hχ gap ϑ j).mul_upsilonU1_pow _
+
+end Exchange
 
 namespace New.Data
 
@@ -127,279 +345,416 @@ instance : NeZero D.m := .of_gt D.ten_thousand_le_m
 
 /-! ### Index sets and the numbering of the basis -/
 
-/-- The index set with 2m + m elements, in two blocks, of the space S of signature (2m, m). -/
-abbrev CarrierIndex : Type := Fin (2 * D.m) ⊕ Fin D.m
-
-/-- The index set, with 6m + 1 elements, of the definite space W♭ = I_{6m+1}. -/
-abbrev FlatIndex : Type := Fin (6 * D.m + 1)
-
-/-- The indices of `V°` are `D.RowIndex ⊕ Fin (D.t - 9 * D.m - 1 - D.r)`.
-The subtractions in the size of the second block are in `ℕ`. -/
-abbrev SecondFactorIndex : Type := D.RowIndex ⊕ Fin (D.t - 9 * D.m - 1 - D.r)
-
-/-- The set of classes of U(V°) at principal level ϖ²: double cosets of U(V°)(𝔸_f) by the
-rational points and the congruence subgroup modulo ϖ². -/
-abbrev SecondFactorClasses : Type := StdClasses (principalLevel D.SecondFactorIndex (D.piM ^ 2))
-
 /-! ### Choices of classes and rows -/
 
-/-- The part of a choice that lives on W♭ = I_{6m+1}: a class of U(W♭) at principal level ϖ² and,
-for each infinite place, Δ′ lists of 2m row indices among 6m + 1. Here
-Δ′ = `D.reducedHalfGap` = r⁸ − (t + 1)/2 is the size of the second block of `New.Data.DetIndex`:
-the number of columns of the partition μ⁺ of the greatest height k + j − 1. -/
-abbrev RowChoice : Type :=
-  StdClasses (principalLevel D.FlatIndex (D.piM ^ 2)) ×
-    (D.Φ → Fin D.reducedHalfGap → Fin (2 * D.m) → D.FlatIndex)
-
-/-- Rational bases indexed by the classes of the standard definite space on `D.FlatIndex` at
-principal level `D.piM ^ 2`. -/
-abbrev ShortRowBases :=
-  StdClasses (principalLevel D.FlatIndex (D.piM ^ 2)) → GL D.FlatIndex D.E
-
-variable {D} in
-/-- The columns of every basis belong to the lattice of its class, and all their complex
-embeddings obey the short-basis bound. -/
-def ShortRowBases.IsShort (B : D.ShortRowBases) : Prop :=
-  ∀ c : StdClasses (principalLevel D.FlatIndex (D.piM ^ 2)), IsIntMatrix (Ô D.E)
-        (((c.out⁻¹).val.val : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
-          (B c).val.map (algebraMap D.E (𝔸f D.E))) ∧
-      ∀ (φ : D.E →+* ℂ) (i j : D.FlatIndex),
-        ‖φ (B c i j)‖ ≤ Space.shortBasisConst D.E D.FlatIndex (P.q₁ D.towerExp * P.d)
-
-/-- Construct the finite family of short bases by extending the assignment by one class at a
-time, using the short-basis theorem for that class. -/
-lemma exists_shortRowBases : ∃ B : D.ShortRowBases, B.IsShort := by
-  classical
-  let C := StdClasses (principalLevel D.FlatIndex (D.piM ^ 2))
-  let _ : Fintype C := Fintype.ofFinite C
-  have h_fin (t : Finset C) : ∃ B : D.ShortRowBases, ∀ c ∈ t,
-      IsIntMatrix (Ô D.E)
-        (((c.out⁻¹).val.val : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
-          (B c).val.map (algebraMap D.E (𝔸f D.E))) ∧
-      ∀ (φ : D.E →+* ℂ) (i j : D.FlatIndex),
-        ‖φ (B c i j)‖ ≤ Space.shortBasisConst D.E D.FlatIndex (P.q₁ D.towerExp * P.d) := by
-    induction t using Finset.induction_on with
-    | empty =>
-      exact ⟨fun _ ↦ 1, by simp⟩
-    | @insert c t hct ih =>
-      obtain ⟨B, hB⟩ := ih
-      obtain ⟨Y, hY⟩ := Space.exists_short_basis_stdSpace P.conductor_mem_differentIdeal c.out
-      refine ⟨Function.update B c Y, fun q hq ↦ ?_⟩
-      rcases Finset.mem_insert.1 hq with rfl | hq
-      · simpa using hY
-      · have h_ne : q ≠ c := fun he ↦ hct (he ▸ hq)
-        simpa [Function.update_of_ne h_ne] using hB q hq
-  obtain ⟨B, hB⟩ := h_fin Finset.univ
-  exact ⟨B, fun c ↦ hB c (Finset.mem_univ c)⟩
-
-/-- Write the basis of the class of `i` as rows. -/
-def shortRows (bases : D.ShortRowBases) (i : D.RowChoice) : Matrix D.FlatIndex D.FlatIndex D.E :=
-  (bases i.1).valᵀ
-
-variable {D} (ϑ : D.TameChar) (j : D.LiftIndex)
+variable {D} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : D.LiftIndex)
 
 /-! ### Characters, padding, the polynomial and the functions `𝖥_i` -/
-
-/-- The character χ′ = χ^j·ϑ of [U(1)], for the fixed weight-zero character χ of tame part ω and
-a tame character ϑ. -/
-def twistedChiMPow : AutChar D.E := D.chiM ^ j.val * ϑ.toAutChar
-
-/-- The character `twistedChiMPow ϑ j = D.chiM ^ j * ϑ` has weight `0` at every infinite place. Its
-tame part is `D.liftTamePart ϑ j = D.chiMLocal ^ j * ϑ.tamePart`, where `D.chiMLocal` is the tame
-part of `D.chiM`. -/
-lemma twistedChiMPow_hasWeight : (twistedChiMPow ϑ j).HasWeight 0 (D.liftTamePart ϑ j) := by
-  simpa [twistedChiMPow, liftTamePart] using (D.chiM_hasWeight.zpow j).mul ϑ.hasWeight
-
-/-- The padding indices of `W_j` are `Fin j ⊕ Fin (2 * D.m + (D.m - j))`.
-The first block has sign `-1` and the second has sign `+1`. The difference `D.m - j` is in `ℕ`. -/
-abbrev PadIndex : Type := Fin j ⊕ Fin (2 * D.m + (D.m - j))
-
-/-- The index set of V″ and of W′: the r indices of W_j, the padding `New.Data.PadIndex` and the
-indices of W♭. -/
-abbrev FirstFactorIndex : Type := (D.RowIndex ⊕ PadIndex j) ⊕ D.FlatIndex
-
-/-- The signs of the padded space W_j ⊕ I_j⁻ ⊕ I_{3m−j}: those of W_j, then −1 on j indices and +1
-on 2m + (m − j) indices. -/
-abbrev padSigns : D.RowIndex ⊕ PadIndex j → ℤˣ := D.signsW j ⊕ᵥ (-1 ⊕ᵥ 1)
-
-/-- The original signs followed by the negative and positive padding. -/
-lemma padSigns_eq_sum : padSigns j = D.signsW j ⊕ᵥ (-1 ⊕ᵥ 1) :=
-  rfl
-
-/-- An original row keeps its sign. -/
-lemma padSigns_inl (a : D.RowIndex) : padSigns j (.inl a) = D.signsW j a :=
-  rfl
-
-/-- The first padding block has sign `-1`. -/
-lemma padSigns_inr_inl (a : Fin j) : padSigns j (.inr (.inl a)) = -1 :=
-  rfl
-
-/-- The second padding block has sign `1`. -/
-lemma padSigns_inr_inr (a : Fin (2 * D.m + (D.m - j))) :
-    padSigns j (.inr (.inr a)) = 1 :=
-  rfl
-
-/-- The m chosen negative rows of the padded W_j: i < m goes to the i-th index of the padding block
-of size j if i < j, and to `New.Data.rowIndexOfNumber`(k + i − 1) otherwise. -/
-def negIndex (i : Fin D.m) : D.RowIndex ⊕ PadIndex j :=
-  if hi : i.1 < j then inr (inl ⟨i, hi⟩) else inl (D.rowIndexOfNumber (D.posRank i))
-
-/-- The 2m constant rows for a column of height h < r₊ = k + j − 1, all basis vectors: i < 2m goes
-to the basis vector number h + i of W_j if h + i < r₊, and otherwise to index i of the positive
-padding block. -/
-def posRowIndex (h : ℕ) (i : Fin (2 * D.m)) : D.RowIndex ⊕ PadIndex j :=
-  if h + i.1 < D.posRank j then inl (D.rowIndexOfNumber (h + ↑i)) else inr
-    (inr (i.castAdd (D.m - j)))
 
 /-- The j-th descent pair `New.Data.descentPair` at the trivial character: the data of the lift from
 W_j to I_{r+t}, with a `numbering` of the basis vectors of W_j and the numbers `colsPlus τ h`,
 `colsMinus τ h` of columns of height h of two partitions μ⁺, μ⁻ at each infinite place τ. -/
 abbrev untwistedDescentPair : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) :=
-  D.descentPair TameChar.one j
-
-/-- The index set of the determinants at the place τ, one for each column of the partition μ⁺.
-Let r₊ = `D.posRank j` = k + j − 1, with k = r + 1 − m, be the number of plus signs of W_j. For each
-height h < r₊ there are `(untwistedDescentPair j).colsPlus τ h` indices, the number of columns of
-height h that the data of the j-th lift assign to μ⁺; for the height r₊ there are
-Δ′ = `D.reducedHalfGap` indices. -/
-abbrev DetIndex (τ : InfinitePlace D.E) : Type :=
-  (Σ h : Fin (D.posRank j), Fin ((untwistedDescentPair j).colsPlus τ h)) ⊕ Fin D.reducedHalfGap
-
-/-- The fixed polynomial P = ∏_τ det(y⁻_τ)^{e′(τ)} ∏_{h<k+j−1} det(y_{τ,h})^{k⁺(τ,h)}, with
-e′(τ) = #`New.Data.DetIndex`(τ) + #`New.Data.FirstFactorIndex` + m and k⁺ the column counts
-`colsPlus` of `New.Data.untwistedDescentPair`. Here y⁻_τ is the m × m block of variables in the rows
-`New.Data.negIndex` and the negative columns, and y_{τ,h} the 2m × 2m block in the rows
-`New.Data.posRowIndex` for h and the positive columns. -/
-def paddedMinorProd :
-    MvPolynomial (InfinitePlace D.E × (D.RowIndex ⊕ PadIndex j) × (Fin (2 * D.m) ⊕ Fin D.m)) ℂ :=
-  ∏ τ : InfinitePlace D.E,
-    variableMinor τ (negIndex j) inr ^ (card (DetIndex j τ) + card (FirstFactorIndex j) + D.m) *
-      ∏ h : Fin (D.posRank j),
-        variableMinor τ (posRowIndex j h) inl ^ (untwistedDescentPair j).colsPlus τ h
-
-/-- The natural number j + ⌊(t + k − 1)/2⌋, the exponent of υ in `New.Data.firstFactorChar`. -/
-def firstFactorCharExp : ℕ := j + (D.t + D.k - 1) / 2
-
-/-- The exponent is the lift index plus the natural-number half of `t + k - 1`. -/
-lemma firstFactorCharExp_eq : firstFactorCharExp j = j + (D.t + D.k - 1) / 2 :=
-  rfl
-
-/-- The character μ♭·υ^{m + j + ⌊(t+k−1)/2⌋ − jΔ} of [U(1)]. Here μ♭ = `D.chiZero` is a fixed
-character of weight −κ_0 = `-D.liftWeight 0` and trivial tame part, υ = `upsilonU1` has weight 1,
-and Δ = `D.gap` = 2r⁸ is the difference κ_{j+1} − κ_j. It is ν♭·υ^m, where ν♭ = ν″/χ′ is the
-quotient of `New.Data.firstFactorChar` by `New.Data.twistedChiMPow`, which is free of the twist. -/
-def carrierChar : AutChar D.E := D.chiZero * upsilonU1 ^
-  (↑(D.m + firstFactorCharExp j) - j * D.gap : ℤ)
-
-/-- Let `j` with `1 ≤ j ≤ m` be the index of a lift. The character `carrierChar j` of `U(1)(𝔸)` has
-weight `m + firstFactorCharExp j - κ_j` and trivial tame part, where `κ_j = D.liftWeight j`. -/
-lemma carrierChar_hasWeight :
-    (carrierChar j).HasWeight
-      (fun σ : InfinitePlace D.E ↦ ↑(D.m + firstFactorCharExp j) - D.liftWeight j σ) 1 := by
-  let upsilonExp : ℤ := ↑(D.m + firstFactorCharExp j) - j * D.gap
-  have h_mul : (carrierChar j).HasWeight
-      ((fun σ : D.Φ ↦ (-D.liftWeight 0 σ : ℤ)) + fun _ ↦ upsilonExp) (1 * 1) :=
-    D.chiZero_hasWeight.mul (hasWeight_upsilonU1_zpow upsilonExp)
-  -- the weights agree because `κ_j = κ_0 + j Δ`
-  have liftWeight_eq (σ : D.Φ) : (D.liftWeight j σ : ℤ) = D.liftWeight 0 σ + j * D.gap := by grind
-  simpa only [liftWeight_eq, upsilonExp, Pi.add_def, one_mul, ← sub_sub, neg_add_eq_sub,
-    sub_right_comm] using h_mul
-
-/-- The character ν″ = μ_j⁰ϑ·υ^{j + ⌊(t+k−1)/2⌋} of [U(1)], with μ_j⁰ϑ = `New.Data.liftChar` the
-character of the j-th lift. -/
-def firstFactorChar : AutChar D.E := D.liftChar ϑ j * upsilonU1 ^ firstFactorCharExp j
-
-/-- The first-factor character is the lift character times the indicated power of the
-splitting character. -/
-lemma firstFactorChar_eq : firstFactorChar ϑ j = D.liftChar ϑ j * upsilonU1 ^ firstFactorCharExp j :=
-  rfl
+  D.descentPair ClassField.TameChar.one j
 
 /-- The splitting character contributes `firstFactorCharExp` to the weight and has trivial tame
 part, so the tame part of the first-factor character is that of the lift. -/
 instance firstFactorChar_hasWeight :
-    (firstFactorChar ϑ j).HasWeight (fun τ : D.Φ ↦ firstFactorCharExp j + -D.liftWeight j τ)
-      (D.liftTamePart ϑ j) :=
-  D.hasWeight_liftChar.mul_upsilonU1_pow _
-
-/-- The choices: pairs of a 3m × rk V″ matrix Λ modulo ϖ² and an element of `New.Data.RowChoice`,
-which is a class at level ϖ² of U(W♭) with selections of rows. -/
-abbrev ChoiceIndex : Type :=
-  Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing × D.RowChoice
-
-/-- The paired determinants of the selected rows of `Y`, using the positive columns of the carrier
-space. -/
-def carrierClassMinorProduct (rows : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E) :
-    MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ :=
-  pairedDetProd (fun τ r c ↦ MvPolynomial.X ⟨τ, r, inl c⟩) fun w k ↦
-    (Y.map (Φ w)).submatrix (rows.2 w k) id
-
-/-- The product of the minors on the padded space and the paired determinants of the selected rows
-of `Y`, each included in its own row block. -/
-def carrierTracePolynomial (rows : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E) :
-    MvPolynomial (D.Φ × FirstFactorIndex j × D.CarrierIndex) ℂ :=
-  renameRowsCols inl id (paddedMinorProd j) *
-    renameRowsCols inr id (carrierClassMinorProduct rows Y)
+    (firstFactorChar (D.liftChar ϑ j) D.t D.k j).HasWeight (fun τ : D.Φ ↦ firstFactorCharExp D.t D.k j + -D.liftWeight j τ)
+      (D.liftTamePart ϑ j) := by
+  simpa only [← D.liftWeight_add 0, Nat.zero_add] using
+    Exchange.firstFactorChar_liftChar_hasWeight D.chiZero_hasWeight D.chiM_hasWeight D.gap D.t D.k j ϑ
 
 /-- The function `𝖥_i(g)` on `U(W_j)`, for a choice `i`: a matrix `Λ = i.1` modulo `ϖ²`, and a class
 and rows `i.2`. It is the integral, for the measure `UnitaryGroups.Space.quotMeasure` on the unitary group
 of the space `S` of signature `(2m, m)` modulo its rational points, of the carrier
 `New.Rows.carrierForm` times the theta kernel of `S` and `W′ = W_j ⊕ padding ⊕ W♭`, taken at
 `(g, 1, h♭)` with `h♭` the representative of the class. The characters are `υ^m` and
-`carrierChar j = ν♭ υ^m`, so the kernel is that with standard characters divided by `ν♭` on `U(S)`.
+`carrierChar D.chiZero D.m D.t D.k D.gap j = ν♭ υ^m`, so the kernel is that with standard characters divided by `ν♭` on `U(S)`.
 The finite datum is the additive character `traceChar Λ` of the matrices modulo `ϖ²`. The
 polynomial is `P = New.Data.paddedMinorProd` on the padded `W_j` times the product of determinants
-`P♭ = SchurModule.pairedDetProd` on `W♭`, which pairs the chosen rows of `New.Data.shortRows` with the
+`P♭ = SchurModule.pairedDetProd` on `W♭`, which pairs the chosen rows of `UnitaryGroups.Space.classBasisRows` with the
 variables in the positive columns.
 Formerly `choiceFn`. -/
-def traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
+def traceDatumCarrierPeriod (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
   ∫ x : UnitaryGroups.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
     modKernel (signedSpace D.E (1 ⊕ᵥ -1))
-      -- the second space, with index set `FirstFactorIndex j`
+      -- the second space, with index set `(FirstFactorIndex D.RowIndex D.m j)`
       (((D.spaceW j).sum
           ((stdSpace D.E (Fin j)).neg.sum (stdSpace D.E (Fin (2 * D.m + (D.m - j)))))).sum
-        (stdSpace D.E D.FlatIndex))
-      (upsilonU1 ^ D.m) (carrierChar j) (D.untwistedModulus 2) (traceChar i.1)
-      (carrierTracePolynomial j i.2 (D.shortRows (bases := bases) i.2))
+        (stdSpace D.E (FlatIndex D.m)))
+      (upsilonU1 ^ D.m) (carrierChar D.chiZero D.m D.t D.k D.gap j) (D.untwistedModulus 2) (traceChar i.1)
+      (carrierTracePolynomial
+        (paddedMinorProd ((paddedNegativeRow D.m j D.k (indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r)))) (fun h : Fin (D.posRank j) ↦ (paddedPositiveRow D.m j (D.posRank j) (indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r))) h)
+          (fun τ ↦ card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + card (FirstFactorIndex D.RowIndex D.m j) + D.m)
+          (fun τ h ↦ (untwistedDescentPair j).colsPlus τ h))
+        (carrierClassMinorProduct (m := D.m) i.2.2 (UnitaryGroups.Space.classBasisRows bases i.2.1)))
       x (G.sum (G.sum (g, 1), i.2.1.out)) ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure
 
 end New.Data
 
 /-! ## Determinant count and character exponent at each infinite place -/
 
+open Finset in
+/-- The determinant count for the consecutive differences of a decreasing
+parameter telescopes above the cutoff. -/
+lemma Exchange.card_detIndex_eq_shiftedParameter_sub
+    (rank extra : ℕ) (entries : ℕ → ℤ) (cut : ℤ)
+    (h_entries : StrictAnti entries) (h_cut : ∀ i < rank, cut ≤ entries i) :
+    (Fintype.card (DetIndex (fun i : Fin rank ↦
+      (entries (i - 1) - (entries i ⊔ cut) - 1).toNat) extra) : ℤ) =
+      (entries 0 + 1) - (entries (rank - 1) + (max rank 1 : ℕ)) + extra := by
+  let shifted (h : ℕ) : ℤ := entries (h - 1) + (max h 1 : ℕ)
+  let columns (h : ℕ) := (entries (h - 1) - (entries h ⊔ cut) - 1).toNat
+  change (Fintype.card (DetIndex (fun i : Fin rank ↦ columns i) extra) : ℤ) =
+    shifted 0 - shifted rank + extra
+  have h_diff (i : ℕ) (hi : i ∈ range rank) :
+      (columns i : ℤ) = shifted i - shifted (i + 1) := by
+    simp only [columns, shifted, max_eq_left (h_cut i (mem_range.1 hi)), Nat.add_sub_cancel]
+    by_cases h_zero : i = 0
+    · simp [h_zero]
+    · have h_prev : i - 1 < i := by omega
+      have := h_entries h_prev
+      omega
+  have h_card : Fintype.card (DetIndex (fun i : Fin rank ↦ columns i) extra) =
+      ∑ i ∈ range rank, columns i + extra := by
+    simp [Finset.sum_range]
+  simp only [h_card, Nat.cast_add, Nat.cast_sum]
+  rw [sum_congr rfl h_diff, sum_range_sub']
+
+/-- The telescoped target parameter gives the number of determinants and the
+complementary exponent in the first-factor character. -/
+lemma Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt
+    {k t gap j weight : ℕ} (hk : 0 < k) (hj : 0 < j) (h_even : Even k)
+    (h_gap : k + t + 1 ≤ gap) :
+    let p := positiveRankAt k j
+    let cols (h : ℕ) := (targetParameterAt k weight gap (h - 1) -
+      (targetParameterAt k weight gap h ⊔ ((t : ℤ) / 2 - liftWeightAt weight gap j)) - 1).toNat
+    Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (gap - (t + 1) / 2)) +
+      firstFactorCharExp t k j = liftWeightAt weight gap j := by
+  intro p cols
+  obtain ⟨u, hu⟩ := h_even
+  let shifted (l : ℕ) : ℤ := targetParameterAt k weight gap (l - 1) + (max l 1 : ℕ)
+  have h_first : shifted 0 = (k : ℤ) / 2 := by
+    have hk' : 1 < k := by omega
+    simp [shifted, targetParameterAt_eq, hk']
+  have hp : p = k + j - 1 := rfl
+  have h_last : shifted p = (k : ℤ) + j - 1 + gap - liftWeightAt weight gap j := by
+    have h_pos : 1 ≤ p := by omega
+    have h_tail : ¬(p - 1 + 1 < k) := by omega
+    have h_index : p - 1 + 2 - k = j := by omega
+    simp only [shifted, max_eq_left h_pos, targetParameterAt_eq, ite_eq_right h_tail, h_index]
+    omega
+  have h_two_gap : 2 * gap ≤ liftWeightAt weight gap j := by
+    obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj.ne'
+    exact two_mul_halfGap_le_liftWeightAt_succ weight gap i
+  have h_card :
+      (Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (gap - (t + 1) / 2)) : ℤ) =
+        shifted 0 - shifted p + (gap - (t + 1) / 2 : ℕ) := by
+    refine Exchange.card_detIndex_eq_shiftedParameter_sub p (gap - (t + 1) / 2)
+      (targetParameterAt k weight gap) ((t : ℤ) / 2 - liftWeightAt weight gap j)
+      (strictAnti_targetParameterAt k weight gap (by omega)) ?_
+    intro h hh
+    have h_above := halfGap_le_targetParameterAt_add_liftWeightAt (k := k) (by omega) h_two_gap hh
+    omega
+  have h_half : (t + k - 1) / 2 = (t + 1) / 2 + k / 2 - 1 := by omega
+  zify
+  rw [h_card, h_first, h_last]
+  simp only [firstFactorCharExp_eq, Nat.cast_add, h_half]
+  omega
+
+/-- Bound the number of determinants by the lift weight at an upper weight and stage. -/
+lemma Exchange.card_detIndex_le_of_weight_le {k t halfGap j m weight upper : ℕ}
+    (hk : 0 < k) (hj : 0 < j) (h_even : Even k) (h_gap : k + t + 1 ≤ halfGap)
+    (hjm : j ≤ m) (h_weight : weight ≤ upper) :
+    let p := positiveRankAt k j
+    let cols (h : ℕ) := (targetParameterAt k weight halfGap (h - 1) -
+      (targetParameterAt k weight halfGap h ⊔ ((t : ℤ) / 2 - liftWeightAt weight halfGap j)) - 1).toNat
+    Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (halfGap - (t + 1) / 2)) ≤
+      liftWeightAt upper halfGap m := by
+  intro p cols
+  have h_count :
+      Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (halfGap - (t + 1) / 2)) +
+        firstFactorCharExp t k j = liftWeightAt weight halfGap j :=
+    Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt hk hj h_even h_gap
+  calc
+    _ ≤ liftWeightAt weight halfGap j := h_count ▸ Nat.le_add_right _ _
+    _ ≤ liftWeightAt upper halfGap m :=
+      Nat.add_le_add h_weight (Nat.mul_le_mul_right halfGap (by omega))
+
+/-- A rank bound for the first factor leaves room for its rank and the chain length
+in the lift weight after counting the determinant factors. -/
+lemma Exchange.card_detIndex_add_firstFactorIndex_add_le_liftWeightAt
+    (R : Type) [Fintype R] {k t gap j m weight : ℕ}
+    (hk : 0 < k) (hj : 0 < j) (hjm : j ≤ m) (h_even : Even k)
+    (h_gap : k + t + 1 ≤ gap)
+    (h_rank : 2 * (Fintype.card R + 10 * m + 1 - j) + 1 ≤ t + k) :
+    let p := positiveRankAt k j
+    let cols (h : ℕ) := (targetParameterAt k weight gap (h - 1) -
+      (targetParameterAt k weight gap h ⊔ ((t : ℤ) / 2 - liftWeightAt weight gap j)) - 1).toNat
+    Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (gap - (t + 1) / 2)) +
+      Fintype.card (FirstFactorIndex R m j) + m ≤ liftWeightAt weight gap j := by
+  intro p cols
+  have h_index : Fintype.card (FirstFactorIndex R m j) + m ≤ firstFactorCharExp t k j := by
+    rw [card_firstFactorIndex hjm, firstFactorCharExp_eq]
+    omega
+  have h_weight :
+      Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (gap - (t + 1) / 2)) +
+        firstFactorCharExp t k j = liftWeightAt weight gap j :=
+    card_detIndex_add_firstFactorCharExp_eq_liftWeightAt hk hj h_even h_gap
+  omega
+
 /-- Let `D` be admissible data, `1 ≤ j ≤ m` and `τ` an infinite place. The `j`-th lift goes from the
 unitary group of `W_j`, of rank `r`, to the definite unitary group of rank `r + t`; its character
 has weight `-κ_j` at `τ`, with `κ_j = D.liftWeight j τ`. The set `DetIndex j τ` has one element for
 each column of the partition `μ⁺` that belongs to the plus signs of `W_j` at `τ`, so its cardinality
-is the largest part `μ₁⁺`. Then `μ₁⁺ + firstFactorCharExp j = κ_j`, where
-`firstFactorCharExp j = j + ⌊(t + k - 1) / 2⌋` with `t = D.t = 5 r` and `k = D.k = r + 1 - m`. -/
+is the largest part `μ₁⁺`. Then `μ₁⁺ + firstFactorCharExp D.t D.k j = κ_j`, where
+`firstFactorCharExp D.t D.k j = j + ⌊(t + k - 1) / 2⌋` with `t = D.t = 5 r` and `k = D.k = r + 1 - m`. -/
 lemma New.Data.card_detIndex_add_firstFactorCharExp {P : Parameters} {D : Data P} (j : D.LiftIndex)
-    (τ : D.Φ) : Fintype.card (DetIndex j τ) + firstFactorCharExp j = D.liftWeight j τ := by
-  -- For `h < D.posRank j` the number of columns is `targetParameter τ (h - 1) - targetParameter τ h
-  -- - 1` if `h ≠ 0` and `0` if `h = 0`; these are the successive differences of `shiftedParam`, so
-  -- their sum telescopes.
-  let shiftedParam (l : ℕ) : ℤ := D.targetParameter τ (l - 1) + (l ⊔ 1 : ℕ)
-  have h_first : shiftedParam 0 = D.k / 2 := by grind [targetParameter_eq]
-  have h_last : shiftedParam (D.posRank j) = D.k + j - 1 + D.halfGap - D.liftWeight j τ := by
-    grind [targetParameter_eq]
-  have h_diff (h : ℕ) (h_mem : h ∈ Finset.range (D.posRank j)) :
-      ((untwistedDescentPair j).colsPlus τ h : ℤ) = shiftedParam h - shiftedParam (h + 1) := by
-    grind [targetParameter_eq, descentPair]
-  have h_card : Fintype.card (DetIndex j τ) =
-      ∑ h ∈ Finset.range (D.posRank j), (untwistedDescentPair j).colsPlus τ h +
-        D.reducedHalfGap := by
-    simp [Finset.sum_range]
-  -- `k` is even and positive
-  have h_half : (D.t + D.k - 1) / 2 = (D.t + 1) / 2 + D.k / 2 - 1 := by grind
-  zify [h_card]
-  rw [Finset.sum_congr rfl h_diff, Finset.sum_range_sub', h_first, h_last]
-  grind [reducedHalfGap, firstFactorCharExp_eq]
+    (τ : D.Φ) : Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + firstFactorCharExp D.t D.k j = D.liftWeight j τ := by
+  exact Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt
+    (weight := D.weight τ) D.k_pos j.property.1 D.k_even D.k_add_t_add_one_le_halfGap
+
+/-- The first-factor splitting exponent minus the lift weight is the negative determinant count. -/
+lemma Exchange.firstFactorCharExp_sub_liftWeightAt_eq_neg_card_detIndex
+    {k t halfGap j weight : ℕ} (hk : 0 < k) (hj : 0 < j) (h_even : Even k)
+    (h_gap : k + t + 1 ≤ halfGap) :
+    let p := positiveRankAt k j
+    let cols (h : ℕ) := (targetParameterAt k weight halfGap (h - 1) -
+      (targetParameterAt k weight halfGap h ⊔ ((t : ℤ) / 2 - liftWeightAt weight halfGap j)) - 1).toNat
+    (firstFactorCharExp t k j : ℤ) - liftWeightAt weight halfGap j =
+      -(Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (halfGap - (t + 1) / 2)) : ℤ) := by
+  intro p cols
+  have h_count :
+      Fintype.card (DetIndex (fun h : Fin p ↦ cols h) (halfGap - (t + 1) / 2)) +
+        firstFactorCharExp t k j = liftWeightAt weight halfGap j :=
+    Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt hk hj h_even h_gap
+  omega
 
 /-- At each infinite place, the first-factor character has weight minus the number of
 determinant factors contributed by the positive columns. -/
 lemma New.Data.firstFactorChar_weight_eq_neg_card_detIndex {P : Parameters} {D : Data P}
     (j : D.LiftIndex) (τ : D.Φ) :
-    (firstFactorCharExp j : ℤ) - D.liftWeight j τ = -(Fintype.card (DetIndex j τ) : ℤ) := by
-  have h := card_detIndex_add_firstFactorCharExp j τ
+    (firstFactorCharExp D.t D.k j : ℤ) - D.liftWeight j τ = -(Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) : ℤ) := by
+  exact Exchange.firstFactorCharExp_sub_liftWeightAt_eq_neg_card_detIndex
+    (weight := D.weight τ) D.k_pos j.property.1 D.k_even D.k_add_t_add_one_le_halfGap
+
+/-- The chosen cut gives a lower bound on the number of negative columns at the cut height. -/
+lemma Exchange.lowerBound_negativeColumns_at_targetCut
+    {k r t m j weight halfGap bound : ℕ}
+    (hk : 0 < k) (hj : 0 < j) (hjm : j ≤ m) (hr : r + 1 = k + m)
+    (ht : 0 < t) (h_gap : bound + t ≤ halfGap) :
+    bound ≤
+      (targetParameterAt k weight halfGap (r - (m - j) - 1) ⊓
+          (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) -
+        targetParameterAt k weight halfGap (r - (m - j)) - 1).toNat := by
+  let i := r - (m - j)
+  change bound ≤ (targetParameterAt k weight halfGap (i - 1) ⊓
+    (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) -
+      targetParameterAt k weight halfGap i - 1).toNat
+  have hi : i + 1 - k = j := by dsimp [i]; omega
+  have h_prev : i - 1 + 1 - k = j - 1 := by dsimp [i]; omega
+  have h_cut : ¬ i + 1 < k := by dsimp [i]; omega
+  have h_prev_cut : ¬ i - 1 + 1 < k := by dsimp [i]; omega
+  simp only [targetParameterAt, ite_eq_right h_cut, ite_eq_right h_prev_cut, hi, h_prev, liftWeightAt, shiftedWeightAt]
+  have h_prev_mul : (2 * (j - 1) + 1 + 1) * halfGap = (2 * j) * halfGap := by
+    congr 1
+    omega
+  have h_mul : (2 * j + 1 + 1) * halfGap = (2 * j) * halfGap + 2 * halfGap := by ring
+  have h_lift_mul : (2 * j + 1) * halfGap = (2 * j) * halfGap + halfGap := by ring
+  rw [h_prev_mul, h_mul, h_lift_mul]
+  push_cast
+  have h_gap_int : (bound : ℤ) + t ≤ halfGap := by exact_mod_cast h_gap
+  omega
+
+open Fintype Finset in
+/-- Each negative staircase sum includes the column count at the negative rank. -/
+lemma ThetaLift.DescentPair.FitsParams.colsMinus_negCount_le_sum
+    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
+    (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
+    {c : r} (hc : O.signs c = -1) {upper : ℕ} (h_upper : negCount O.signs < upper) :
+    O.colsMinus τ (negCount O.signs) ≤
+      ∑ i ∈ Finset.Ioo (O.numbering c) upper, O.colsMinus τ i := by
+  classical
+  have h_number : O.numbering c < negCount O.signs := by
+    rw [h_fit.numbering_eq τ c, negCount, Fintype.card_subtype]
+    let S := (Finset.univ : Finset r).filter (fun a ↦ O.signs a = -1)
+    let T := (Finset.univ : Finset r).filter
+      (fun a ↦ O.signs a = O.signs c ∧ O.signs c * l τ c < O.signs c * l τ a)
+    change T.card < S.card
+    have hc_mem : c ∈ S := by simp [S, hc]
+    have h_subset : T ⊆ S.erase c := by
+      intro a ha
+      simp only [T, mem_filter, mem_univ, true_and] at ha
+      refine mem_erase.2 ⟨?_, by simp [S, ha.1.trans hc]⟩
+      rintro rfl
+      exact (lt_irrefl _ ha.2)
+    have h_card := Finset.card_le_card h_subset
+    rw [Finset.card_erase_of_mem hc_mem] at h_card
+    have h_pos : 0 < S.card := Finset.card_pos.2 ⟨c, hc_mem⟩
+    omega
+  exact Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) (Finset.mem_Ioo.2 ⟨h_number, h_upper⟩)
+
+open Finset in
+/-- A bound on the number of negative columns at the cut also bounds each
+negative row's staircase sum. -/
+lemma ThetaLift.DescentPair.FitsParams.lowerBound_sum_colsMinus_of_targetCut
+    {E I n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype I] [DecidableEq I] [Fintype n] [DecidableEq n]
+    {O : DescentPair E I n} {l : NumberField.InfinitePlace E → I → ℤ}
+    (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
+    {k r t m j weight halfGap bound upper : ℕ}
+    (hk : 0 < k) (hj : 0 < j) (hjm : j ≤ m) (hr : r + 1 = k + m)
+    (ht : 0 < t) (h_gap : bound + t ≤ halfGap)
+    (number : I ≃ Fin r) (h_signs : O.signs = signsWAt number k j)
+    (h_cols : O.colsMinus τ (m - j) =
+      (targetParameterAt k weight halfGap (r - (m - j) - 1) ⊓
+          (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) -
+        targetParameterAt k weight halfGap (r - (m - j)) - 1).toNat)
+    (h_upper : m - j < upper) {i : I} (hi : O.signs i = -1) :
+    bound ≤ ∑ a ∈ Finset.Ioo (O.numbering i) upper, O.colsMinus τ a := by
+  have h_count : negCount O.signs = m - j := by
+    rw [h_signs]
+    exact DiscreteSeries.negCount_signsWAt_of_rank_add_one number hr hj hjm
+  have h_cut := Exchange.lowerBound_negativeColumns_at_targetCut (weight := weight) hk hj hjm hr ht h_gap
+  have h_sum := h_fit.colsMinus_negCount_le_sum τ hi (upper := upper) (by rwa [h_count])
+  rw [h_count, h_cols] at h_sum
+  exact h_cut.trans h_sum
+
+/-- Every doubled target parameter entry is bounded by twice the last lift weight. -/
+lemma DiscreteSeries.abs_paramWAt_le_two_mul_liftWeightAt
+    {I : Type*} {r k m weight halfGap : ℕ} (number : I ≃ Fin r)
+    (h_rank : r + 1 = k + m) (h_k : k ≤ halfGap) (x : I) :
+    |paramWAt number (targetParameterAt k weight halfGap) x| ≤
+      (2 * liftWeightAt weight halfGap m : ℕ) := by
+  have h_number := (number x).isLt
+  have h_top := halfGap_le_liftWeightAt weight halfGap m
+  rw [paramWAt, targetParameterAt_eq, abs_le]
+  split_ifs with h_initial
+  · omega
+  · have h_stage : (number x : ℕ) + 2 - k ≤ m := by omega
+    have h_weight : liftWeightAt weight halfGap ((number x : ℕ) + 2 - k) ≤
+        liftWeightAt weight halfGap m := by
+      simp only [liftWeightAt, shiftedWeightAt]
+      gcongr
+    have h_tail := halfGap_le_liftWeightAt weight halfGap ((number x : ℕ) + 2 - k)
+    omega
+
+/-- The lowest K-type vector is bounded by the parameter entries and the
+two root counts. The bound also applies when the parameter has no specified gap. -/
+lemma DiscreteSeries.abs_lowestKType_le_of_abs_param_le
+    {I : Type} [Fintype I] {sign : I → ℤˣ} {l : HCParam sign} {L : ℕ}
+    (hL : ∀ a : I, |l a| ≤ (L : ℤ)) (x : I) :
+    |l.lowestKType x| ≤ (L + 2 * Fintype.card I : ℕ) := by
+  have hp := abs_le.1 (hL x)
+  have h_all := abs_le.1 (abs_twoRho_le ⊤ x l)
+  have h_compact := abs_le.1 (abs_twoRho_le (fun a b : I ↦ sign a = sign b) x l)
+  rw [HCParam.lowestKType, paramAddRho, abs_le]
+  push_cast
+  omega
+
+/-- Bound the lowest K-type for the negated target parameter from its last lift weight. -/
+lemma DiscreteSeries.abs_lowestKType_neg_paramWAt_le
+    {I : Type} [Fintype I] {r k m weight halfGap : ℕ} {sign : I → ℤˣ}
+    (number : I ≃ Fin r) (h_rank : r + 1 = k + m) (h_k : k ≤ halfGap) (x : I) :
+    |(toHCParam sign (-(paramWAt number (targetParameterAt k weight halfGap)))).lowestKType x| ≤
+      (2 * liftWeightAt weight halfGap m + 2 * r : ℕ) := by
+  have h_card : Fintype.card I = r := by
+    simpa only [Fintype.card_fin] using Fintype.card_congr number
+  simpa only [h_card] using abs_lowestKType_le_of_abs_param_le
+    (l := toHCParam sign (-(paramWAt number (targetParameterAt k weight halfGap))))
+    (L := 2 * liftWeightAt weight halfGap m)
+    (fun a ↦ by simpa only [Pi.neg_apply, abs_neg] using
+      abs_paramWAt_le_two_mul_liftWeightAt number h_rank h_k a) x
+
+open Finset in
+/-- The numbering is strictly reversed relative to signed parameters within one sign. -/
+lemma ThetaLift.DescentPair.FitsParams.numbering_lt_iff_signed_param_gt
+    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
+    (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
+    {a b : r} (h_sign : O.signs a = O.signs b) :
+    O.numbering a < O.numbering b ↔
+      (O.signs b : ℤ) * l τ b < (O.signs a : ℤ) * l τ a := by
+  classical
+  rw [h_fit.numbering_eq τ a, h_fit.numbering_eq τ b, h_sign]
+  let val (c : r) := (O.signs b : ℤ) * l τ c
+  let above (c : r) := (Finset.univ : Finset r).filter
+    (fun i ↦ O.signs i = O.signs b ∧ val c < val i)
+  change (above a).card < (above b).card ↔ val b < val a
+  constructor
+  · intro h
+    by_contra! hab
+    have h_subset : above b ⊆ above a := by
+      intro i hi
+      simp only [above, mem_filter, mem_univ, true_and] at hi ⊢
+      exact ⟨hi.1, hab.trans_lt hi.2⟩
+    exact (not_lt_of_ge (Finset.card_le_card h_subset)) h
+  · intro hba
+    have ha_mem : a ∈ above b := by simp [above, h_sign, hba]
+    have h_subset : above a ⊆ (above b).erase a := by
+      intro i hi
+      simp only [above, mem_filter, mem_univ, true_and] at hi
+      refine mem_erase.2 ⟨?_, by simp [above, hi.1, hba.trans hi.2]⟩
+      rintro rfl
+      exact lt_irrefl _ hi.2
+    have h_card := Finset.card_le_card h_subset
+    rw [Finset.card_erase_of_mem ha_mem] at h_card
+    have h_pos : 0 < (above b).card := Finset.card_pos.2 ⟨a, ha_mem⟩
+    omega
+
+/-- The fitted parameter separates rows of the same sign, so its numbering gives
+a positive-first order without any extra ordering data. -/
+lemma ThetaLift.DescentPair.FitsParams.isPosFirstOrder_positiveFirstOrder
+    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
+    (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E) :
+    IsPosFirstOrder O.signs (positiveFirstOrder O.signs O.numbering) := by
+  refine DiscreteSeries.isPosFirstOrder_positiveFirstOrder _ _ fun a b h_sign h_number ↦ ?_
+  have h_signed : (O.signs a : ℤ) * l τ a = (O.signs b : ℤ) * l τ b := by
+    apply le_antisymm
+    · apply le_of_not_gt
+      rw [← h_fit.numbering_lt_iff_signed_param_gt τ h_sign, h_number]
+      exact lt_irrefl _
+    · apply le_of_not_gt
+      rw [← h_fit.numbering_lt_iff_signed_param_gt τ h_sign.symm, h_number]
+      exact lt_irrefl _
+  rw [h_sign] at h_signed
+  exact (h_fit.paramsCorrespond τ).hasGap_left.injective
+    (mul_left_cancel₀ (Units.ne_zero (O.signs b)) h_signed)
+
+/-- Within a sign, the positive-first order increases the parameters. -/
+lemma ThetaLift.DescentPair.FitsParams.param_lt_of_positiveFirstOrder_lt
+    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
+    (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
+    {a b : r} (h_sign : O.signs a = O.signs b)
+    (h_order : positiveFirstOrder O.signs O.numbering a < positiveFirstOrder O.signs O.numbering b) :
+    l τ a < l τ b := by
+  obtain h_pos | h_neg := Int.units_eq_one_or (O.signs b)
+  · have h_num : O.numbering b < O.numbering a := by
+      simpa [positiveFirstOrder, h_pos, h_sign.trans h_pos] using h_order
+    simpa [h_pos, h_sign.trans h_pos] using
+      (h_fit.numbering_lt_iff_signed_param_gt τ h_sign.symm).1 h_num
+  · have h_num : O.numbering a < O.numbering b := by
+      simpa [positiveFirstOrder, h_neg, h_sign.trans h_neg] using h_order
+    simpa [h_neg, h_sign.trans h_neg] using
+      (h_fit.numbering_lt_iff_signed_param_gt τ h_sign).1 h_num
+
+/-- Adding weights adds the lower bounds for their gaps between the two signs. -/
+lemma DiscreteSeries.HasHolGap.add
+    {r : Type} {s : r → ℤˣ} {u v : r → ℤ} {p q : ℕ}
+    (hu : HasHolGap s u p) (hv : HasHolGap s v q) :
+    HasHolGap s (u + v) (p + q) := by
+  intro a b ha hb
+  have h₁ := hu a b ha hb
+  have h₂ := hv a b ha hb
+  simp only [Pi.add_apply, Nat.cast_add]
   omega
 
 namespace New.Data
@@ -416,37 +771,6 @@ section SeparationWeights
 open Fintype Int
 
 variable {P : Parameters} (D : Data P)
-
-/-- The exponent parameter is `n_* = 2 * D.f * D.t ^ 3`, where `D.f` counts the infinite places of
-`D.E` and `D.t = 5 * D.r`. -/
-def nStar : ℕ := D.f * (2 * D.t ^ 3)
-
-/-- The separation exponent is twice the cube of the rank bound for each infinite place. -/
-lemma nStar_eq : nStar D = D.f * (2 * D.t ^ 3) :=
-  rfl
-
-/-- The gap `300 * nStar D` separating the positive and negative blocks of holomorphic weights
-in the kernel separation argument. -/
-abbrev holomorphicKernelGap : ℕ := 300 * nStar D
-
-/-- Twice the rank `r` of `W_j` is at most the real number `b = D.b`, the size parameter of the
-weights `D.liftWeight j`. -/
-lemma two_mul_r_le_b : 2 * D.r ≤ D.b := D.le_of_hasLogBound
-
-/-- The column bound `D.t` and the required separation `D.holomorphicKernelGap` fit inside
-`D.halfGap = D.r ^ 8`. The same inequality supplies the gap for the two carrier kernel weights. -/
-lemma mul_nStar_add_t_le_halfGap : D.holomorphicKernelGap + D.t ≤ D.halfGap := by
-  rw [holomorphicKernelGap, nStar_eq]
-  exact D.nat_le_of_hasLogBound
-
-/-- The separation exponent is positive. -/
-lemma nStar_pos : 0 < nStar D := by
-  rw [nStar_eq]
-  exact D.nat_le_of_hasLogBound
-
-/-- The gap between the two sign blocks is at least one. -/
-lemma one_le_holomorphicKernelGap : 1 ≤ D.holomorphicKernelGap :=
-  Nat.mul_pos (by decide) D.nStar_pos
 
 /-- The staircase weight at a column `c` of sign `s c = 1`. The staircase has `k η i` minors of
 size `i` and sign `η`, the number `o c` is the place of `c` among the columns of its sign, and `γ`
@@ -466,15 +790,176 @@ lemma _root_.New.staircaseWeight_of_eq_neg_one {n r : Type} [Fintype n] {s : r �
     staircaseWeight n s o k γ c = γ + card n + ∑ i ∈ .Ioo (o c) (card n), (k (-1) i : ℤ) := by
   simp [hc, staircaseWeight, vacuumWeight]
 
+/-- A staircase weight is weakly decreasing within each sign in positive-first order. -/
+lemma _root_.ThetaLift.isKDominant_staircaseWeight
+    {n r : Type} [Fintype n] (s : r → ℤˣ) (o : r → ℕ) (k : ℤˣ → ℕ → ℕ) (γ : ℤ) :
+    IsKDominant s (positiveFirstOrder s o) (staircaseWeight n s o k γ) := by
+  intro a b h_sign h_order
+  obtain h_pos | h_neg := units_eq_one_or (s b)
+  · have h_numbers : o b < o a := by
+      simpa [positiveFirstOrder, h_pos, h_sign.trans h_pos] using h_order
+    rw [staircaseWeight_of_eq_one h_pos, staircaseWeight_of_eq_one (h_sign.trans h_pos)]
+    gcongr
+  · have h_numbers : o a < o b := by
+      simpa [positiveFirstOrder, h_neg, h_sign.trans h_neg] using h_order
+    rw [staircaseWeight_of_eq_neg_one h_neg, staircaseWeight_of_eq_neg_one (h_sign.trans h_neg)]
+    gcongr
+
+/-- The sum of two staircase weights for the same numbering is dominant in positive-first order. -/
+lemma _root_.ThetaLift.isKDominant_add_staircaseWeight
+    {n n' r : Type} [Fintype n] [Fintype n'] (s : r → ℤˣ) (o : r → ℕ)
+    (k k' : ℤˣ → ℕ → ℕ) (γ γ' : ℤ) :
+    IsKDominant s (positiveFirstOrder s o)
+      (staircaseWeight n s o k γ + staircaseWeight n' s o k' γ') := by
+  intro a b h_sign h_order
+  exact add_le_add (ThetaLift.isKDominant_staircaseWeight (n := n) s o k γ a b h_sign h_order)
+    (ThetaLift.isKDominant_staircaseWeight (n := n') s o k' γ' a b h_sign h_order)
+
+/-- The negative staircase sum gives a lower bound for the gap between signs. -/
+lemma _root_.ThetaLift.hasHolGap_staircaseWeight_of_neg_columns
+    {n r : Type} [Fintype n] (s : r → ℤˣ) (o : r → ℕ) (k : ℤˣ → ℕ → ℕ) (γ : ℤ) (gap : ℕ)
+    (h_gap : ∀ b, s b = -1 → gap ≤ ∑ i ∈ Finset.Ioo (o b) (card n), k (-1) i) :
+    HasHolGap s (staircaseWeight n s o k γ) gap := by
+  intro a b ha hb
+  have h_lower : (gap : ℤ) ≤ ∑ i ∈ Finset.Ioo (o b) (card n), (k (-1) i : ℤ) := by
+    exact_mod_cast h_gap b hb
+  have h_nonneg : 0 ≤ ∑ i ∈ Finset.Ioo (o a) (card n), (k 1 i : ℤ) := by positivity
+  rw [staircaseWeight_of_eq_one ha, staircaseWeight_of_eq_neg_one hb]
+  omega
+
+/-- The negative columns at the target cut give a gap between the signs of the staircase weight. -/
+lemma _root_.ThetaLift.DescentPair.FitsParams.hasHolGap_staircaseWeight_of_targetCut
+    {E I n N : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype I] [DecidableEq I] [Fintype n] [DecidableEq n] [Fintype N]
+    {O : DescentPair E I n} {l : NumberField.InfinitePlace E → I → ℤ}
+    (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
+    {k r t m j weight halfGap bound : ℕ} (γ : ℤ)
+    (hk : 0 < k) (hj : 0 < j) (hjm : j ≤ m) (hr : r + 1 = k + m)
+    (ht : 0 < t) (h_gap : bound + t ≤ halfGap)
+    (number : I ≃ Fin r) (h_signs : O.signs = signsWAt number k j)
+    (h_cols : O.colsMinus τ (m - j) =
+      (targetParameterAt k weight halfGap (r - (m - j) - 1) ⊓
+        (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) -
+          targetParameterAt k weight halfGap (r - (m - j)) - 1).toNat)
+    (h_upper : m - j < Fintype.card N) :
+    HasHolGap O.signs
+      (staircaseWeight N O.signs O.numbering (Pi.single (-1) (O.colsMinus τ)) γ) bound := by
+  refine ThetaLift.hasHolGap_staircaseWeight_of_neg_columns O.signs O.numbering _ γ bound fun b hb ↦ ?_
+  simpa only [Pi.single_eq_same] using
+    h_fit.lowerBound_sum_colsMinus_of_targetCut τ hk hj hjm hr ht h_gap number h_signs
+      h_cols h_upper hb
+
+/-- The staircase weight separates by sign when the columns vanish above
+the corresponding ranks and the total rank is their sum. -/
+lemma _root_.ThetaLift.staircaseWeight_eq_add_of_bounded_columns
+    {r n nPlus nMinus : Type} [Fintype n] [Fintype nPlus] [Fintype nMinus]
+    (s : r → ℤˣ) (o : r → ℕ) (plus minus : ℕ → ℕ) (a b : ℤ)
+    (h_card : card n = card nPlus + card nMinus)
+    (h_plus : ∀ i, card nPlus ≤ i → plus i = 0)
+    (h_minus : ∀ i, card nMinus ≤ i → minus i = 0) :
+    staircaseWeight n s o (fun η ↦ if η = 1 then plus else minus) (a + b) =
+      staircaseWeight nPlus s o (Pi.single 1 plus) a +
+        staircaseWeight nMinus s o (Pi.single (-1) minus) b := by
+  funext c
+  have h_sum (N : ℕ) (k : ℕ → ℕ) (hN : N ≤ card n) (h_zero : ∀ i, N ≤ i → k i = 0) :
+      ∑ i ∈ Finset.Ioo (o c) N, (k i : ℤ) =
+        ∑ i ∈ Finset.Ioo (o c) (card n), (k i : ℤ) := by
+    refine Finset.sum_subset (Finset.Ioo_subset_Ioo_right hN) fun i hi hn ↦ ?_
+    have h_lower := (Finset.mem_Ioo.1 hi).1
+    have h_i : N ≤ i := by
+      exact Nat.le_of_not_gt fun h_lt ↦ hn (Finset.mem_Ioo.2 ⟨h_lower, h_lt⟩)
+    simp [h_zero i h_i]
+  obtain h_pos | h_neg := units_eq_one_or (s c)
+  · have hN : card nPlus ≤ card n := by omega
+    simp only [Pi.add_apply, staircaseWeight_of_eq_one h_pos, Pi.single_eq_same,
+      Pi.single_eq_of_ne (units_ne_neg_self 1), Pi.zero_apply, Nat.cast_zero, Finset.sum_const_zero,
+      sub_zero, ite_true, ← h_sum _ _ hN h_plus]
+    ring
+  · have hN : card nMinus ≤ card n := by omega
+    simp only [Pi.add_apply, staircaseWeight_of_eq_neg_one h_neg, Pi.single_eq_same,
+      Pi.single_eq_of_ne (units_ne_neg_self 1).symm, Pi.zero_apply, Nat.cast_zero, Finset.sum_const_zero,
+      add_zero, ite_eq_right (units_ne_neg_self 1).symm, ← h_sum _ _ hN h_minus]
+    rw [h_card, Nat.cast_add]
+    ring
+
+/-- At the two factor ranks the lowest K-type splits into the staircases of
+the two signs, provided the corresponding diagrams fit those ranks. -/
+lemma _root_.Exchange.lowestKType_eq_add_staircaseWeight_of_factorRanks
+    {E R : Type} [Field E] [CMType E] [WeilData E] [Fintype R] [DecidableEq R]
+    {m t r k j : ℕ} {O : DescentPair E R (R ⊕ Fin t)}
+    {param : NumberField.InfinitePlace E → R → ℤ} (h_fit : O.FitsParams param) (τ : NumberField.InfinitePlace E)
+    (hR : card R = r) (hj : j ≤ m) (hm : Even m)
+    (h_rank : r + 1 = k + m) (h_size : r + 9 * m + 1 ≤ t)
+    (h_plus : ∀ h, r + 9 * m + 1 ≤ h → O.colsPlus τ h = 0)
+    (h_minus : ∀ h, t - 9 * m - 1 ≤ h → O.colsMinus τ h = 0) :
+    (toHCParam O.signs (-param τ)).lowestKType =
+      staircaseWeight (FirstFactorIndex R m j) O.signs O.numbering (Pi.single 1 (O.colsPlus τ))
+        (-(firstFactorCharExp t k j + O.weight τ)) +
+      staircaseWeight (SecondFactorIndex R m t r) O.signs O.numbering (Pi.single (-1) (O.colsMinus τ))
+        (-(m / 2 - j)) := by
+  let nPlus := FirstFactorIndex R m j
+  let nMinus := SecondFactorIndex R m t r
+  let a : ℤ := -(firstFactorCharExp t k j + O.weight τ)
+  let b : ℤ := -(m / 2 - j)
+  have h_total : card (R ⊕ Fin t) = r + t := by simp [hR]
+  have h_first : card nPlus = r + 9 * m + 1 := by
+    simpa only [nPlus, hR] using Exchange.card_firstFactorIndex (R := R) hj
+  have h_second : card nMinus = t - 9 * m - 1 := by
+    simp only [nMinus, SecondFactorIndex, card_sum, card_fin, hR]
+    omega
+  have h_card : card (R ⊕ Fin t) = card nPlus + card nMinus := by
+    rw [h_total, h_first, h_second]
+    omega
+  have h_shift : -((card (R ⊕ Fin t) / 2 : ℕ) + O.weight τ : ℤ) = a + b := by
+    obtain ⟨u, hu⟩ := hm
+    simp only [a, b, h_total, firstFactorCharExp_eq]
+    omega
+  calc
+    _ = staircaseWeight (R ⊕ Fin t) O.signs O.numbering
+        (fun η ↦ if η = 1 then O.colsPlus τ else O.colsMinus τ) (a + b) := by
+      rw [← h_shift]
+      exact funext (h_fit.lowestKType_eq_staircaseWeight τ)
+    _ = _ := ThetaLift.staircaseWeight_eq_add_of_bounded_columns
+      O.signs O.numbering (O.colsPlus τ) (O.colsMinus τ) a b h_card
+      (fun h hh ↦ h_plus h (h_first ▸ hh)) (fun h hh ↦ h_minus h (h_second ▸ hh))
+
+/-- At the two factor ranks, the holomorphic gap of the lowest K-type
+comes from the negative columns at the target cut. -/
+lemma _root_.Exchange.hasHolGap_lowestKType_of_targetCut
+    {E R : Type} [Field E] [CMType E] [WeilData E] [Fintype R] [DecidableEq R]
+    {m t r k j weight halfGap bound : ℕ} {O : DescentPair E R (R ⊕ Fin t)}
+    {param : NumberField.InfinitePlace E → R → ℤ}
+    (h_fit : O.FitsParams param) (τ : NumberField.InfinitePlace E)
+    (hR : card R = r) (hk : 0 < k) (hj : 0 < j) (hjm : j ≤ m) (hm : Even m)
+    (hr : r + 1 = k + m) (ht : 0 < t) (h_size : r + 9 * m + 1 ≤ t)
+    (h_gap : bound + t ≤ halfGap)
+    (number : R ≃ Fin r) (h_signs : O.signs = signsWAt number k j)
+    (h_cols : O.colsMinus τ (m - j) =
+      (targetParameterAt k weight halfGap (r - (m - j) - 1) ⊓
+        (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) -
+          targetParameterAt k weight halfGap (r - (m - j)) - 1).toNat)
+    (h_plus : ∀ h, r + 9 * m + 1 ≤ h → O.colsPlus τ h = 0)
+    (h_minus : ∀ h, t - 9 * m - 1 ≤ h → O.colsMinus τ h = 0) :
+    HasHolGap O.signs (toHCParam O.signs (-param τ)).lowestKType bound := by
+  have h_upper : m - j < card (SecondFactorIndex R m t r) := by
+    simp only [SecondFactorIndex, card_sum, card_fin, hR]
+    omega
+  have h_pos := ThetaLift.hasHolGap_staircaseWeight_of_neg_columns
+    (n := FirstFactorIndex R m j) O.signs O.numbering (Pi.single 1 (O.colsPlus τ))
+    (-(firstFactorCharExp t k j + O.weight τ)) 0 fun _ _ ↦ Nat.zero_le _
+  have h_neg := h_fit.hasHolGap_staircaseWeight_of_targetCut τ (N := SecondFactorIndex R m t r)
+    (-(m / 2 - j)) hk hj hjm hr ht h_gap number h_signs h_cols h_upper
+  rw [Exchange.lowestKType_eq_add_staircaseWeight_of_factorRanks h_fit τ hR hjm hm hr h_size h_plus h_minus]
+  simpa only [zero_add] using h_pos.add h_neg
+
 variable {D} (j : D.LiftIndex) (τ : D.Φ)
 
 /-- The integer-valued order on the basis of W_j, for an index 1 ≤ j ≤ m of a lift. Let o(c) be
 `(untwistedDescentPair j).numbering c`: the number `D.basisNumber c` for a positive vector c and
 r − 1 − `D.basisNumber c` for a negative one. The order is −1 − o(c) on positive and o(c) on
 negative vectors. Positive vectors come first, in reversed order. -/
-def orderW (c : D.RowIndex) : ℤ :=
-  if D.signsW j c = 1 then -1 - (untwistedDescentPair j).numbering c
-  else (untwistedDescentPair j).numbering c
+abbrev orderW (c : D.RowIndex) : ℤ :=
+  positiveFirstOrder (D.signsW j) (untwistedDescentPair j).numbering c
 
 /-- The weight u of the conjugates of good forms: the highest weight of the lowest K-type
 (`DiscreteSeries.HCParam.lowestKType`) of the parameter with the signs of W_j and the negated doubled parameter
@@ -486,50 +971,27 @@ abbrev conjHolomorphicWeight : HCParam (D.signsW j) :=
 in the negative letters is μ⁻ = `(untwistedDescentPair j).colsMinus τ`, that of the j-th descent
 pair at τ. Its shift is j − ⌊m/2⌋. -/
 def kernelWeight : D.RowIndex → ℤ :=
-  staircaseWeight D.SecondFactorIndex (D.signsW j) (untwistedDescentPair j).numbering
+  staircaseWeight (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (D.signsW j) (untwistedDescentPair j).numbering
     (Pi.single (-1) ((untwistedDescentPair j).colsMinus τ)) (-(D.m / 2 - j))
-
-lemma kernelWeight_of_eq_one {c : D.RowIndex} (hc : D.signsW j c = 1) :
-    kernelWeight j τ c = j - D.m / 2 := by
-  simp [kernelWeight, staircaseWeight_of_eq_one hc]
-
-/-- The kernel weight `kernelWeight j τ c` at a basis vector `c` of `W_j` with `D.signsW j c = -1`
-is the sum of three terms. The first is the shift `j - D.m / 2`. The second is the rank
-`card D.SecondFactorIndex` of `V°`. The third is the number of columns of μ⁻ of height `x` with
-`numbering c < x < card D.SecondFactorIndex`. -/
-lemma kernelWeight_of_eq_neg_one {c : D.RowIndex} (hc : D.signsW j c = -1) :
-    kernelWeight j τ c = j - D.m / 2 + card D.SecondFactorIndex +
-      ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering c) (card D.SecondFactorIndex),
-        ((untwistedDescentPair j).colsMinus τ x : ℤ) := by
-  rw [kernelWeight, staircaseWeight_of_eq_neg_one hc, Pi.single_eq_same, neg_sub]
-
-variable (D) in
-/-- Six times the rank `r` of `W_j` is at most the largest rank `n_m = D.n m`. -/
-lemma six_mul_r_le_n : 6 * D.r ≤ D.n D.m := D.nat_le_of_hasLogBound
-
-variable (D) in
-/-- The size assumptions give `100 * D.m + 9 < D.k`. Together with `D.r + 1 = D.k + D.m`,
-this bounds the ranks of the padded factors and verifies their indexing in `hasColumnsBelow_colsPlus`. -/
-lemma hundred_mul_m_add_nine_lt_k : 100 * D.m + 9 < D.k := D.nat_lt_of_hasLogBound
 
 variable (D) in
 /-- The number `t = D.t` is five times the rank `r` of `W_j`. -/
 lemma t_eq_five_mul_r : D.t = 5 * D.r := rfl
 
-/-- The index set of `V″` has `r + 9 m + 1` elements: `r` for `W_j`, `3 m` for the padding and
-`6 m + 1` for `W♭`. -/
-lemma card_firstFactorIndex : card (FirstFactorIndex j) = D.r + 9 * D.m + 1 := by
-  grind [card_sum, card_rowIndex, card_fin, j.2.2]
-
 /-- Twice the sum of the number of determinants in the positive columns at `τ` (`DetIndex j τ`), the
 rank of `V″` and `m` is at most `5 b`, with `b = D.b` the size parameter of the weights
 `D.liftWeight j`. -/
 lemma two_mul_card_detIndex_add_le :
-    (2 * (card (DetIndex j τ) + card (FirstFactorIndex j) + D.m) : ℕ) ≤ 5 * D.b := by
+    (2 * (card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + card (FirstFactorIndex D.RowIndex D.m j) + D.m) : ℕ) ≤ 5 * D.b := by
   have le_liftWeight :
-      card (DetIndex j τ) + card (FirstFactorIndex j) + D.m ≤ D.liftWeight j τ := by
-    rw [← card_detIndex_add_firstFactorCharExp j τ, card_firstFactorIndex]
-    grind [firstFactorCharExp_eq]
+      card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + card (FirstFactorIndex D.RowIndex D.m j) + D.m ≤ D.liftWeight j τ := by
+    refine Exchange.card_detIndex_add_firstFactorIndex_add_le_liftWeightAt D.RowIndex
+      (weight := D.weight τ) D.k_pos j.property.1 j.2.2 D.k_even D.k_add_t_add_one_le_halfGap ?_
+    rw [D.card_rowIndex, D.t_eq_five_mul_r]
+    have := D.hundred_mul_m_le_k
+    have := D.k_le_r
+    have := D.k_pos
+    omega
   grw [le_liftWeight]
   grind [liftWeight_le_two_mul_b]
 
@@ -539,113 +1001,51 @@ weight of the lowest `K`-type for the parameter `-D.paramW τ`, is the sum of tw
 Here `staircaseWeight n s o k γ` takes at a vector `c` the value `γ - N` if `s c = 1` and
 `γ + card n + N` if `s c = -1`, with `N` the sum of `k (s c) i` over `o c < i < card n`. In both
 weights `o` is the `numbering` of the vectors within each sign by `untwistedDescentPair j`, the data
-of the lift from `W_j` to the definite space of rank `r + t`. The first has `n = FirstFactorIndex j`
+of the lift from `W_j` to the definite space of rank `r + t`. The first has `n = (FirstFactorIndex D.RowIndex D.m j)`
 of cardinality `r + 9 m + 1`, the column counts `colsPlus τ` in sign `+1`, none in sign `-1`, and
-`γ = D.liftWeight j τ - firstFactorCharExp j`. The second, `kernelWeight j τ`, has
+`γ = D.liftWeight j τ - firstFactorCharExp D.t D.k j`. The second, `kernelWeight j τ`, has
 `n = D.SecondFactorIndex`, the column counts `colsMinus τ` in sign `-1` and `γ = j - ⌊m / 2⌋`. -/
 lemma conjHolomorphicWeight_eq_add_kernelWeight {P : Parameters} {D : Data P} (j : D.LiftIndex)
     (τ : D.Φ) :
     conjHolomorphicWeight j τ =
-      staircaseWeight (FirstFactorIndex j) (D.signsW j) (untwistedDescentPair j).numbering
+      staircaseWeight (FirstFactorIndex D.RowIndex D.m j) (D.signsW j) (untwistedDescentPair j).numbering
           (Pi.single 1 ((untwistedDescentPair j).colsPlus τ))
-          (-(firstFactorCharExp j + -D.liftWeight j τ)) +
+          (-(firstFactorCharExp D.t D.k j + -D.liftWeight j τ)) +
         kernelWeight j τ := by
-  -- By `lowestKType_eq_staircaseWeight` the left side is one staircase weight for
-  -- `V_j = I_{r + t}`, whose sum runs up to the rank `r + t = 6 r`. The sums on the right stop at
-  -- the ranks of `V″` and `V°`; the missing terms vanish.
-  ext c
-  set O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := untwistedDescentPair j with hO
-  have card_eq : card (D.RowIndex ⊕ Fin D.t) = 6 * D.r := by
-    grind [card_rowIndex_sum_fin, t_eq_five_mul_r]
-  have eq_staircaseWeight : conjHolomorphicWeight j τ c =
-      staircaseWeight (D.RowIndex ⊕ Fin D.t) (D.signsW j) O.numbering
-        (fun η : ℤˣ ↦ if η = 1 then O.colsPlus τ else O.colsMinus τ)
-        (-((card (D.RowIndex ⊕ Fin D.t) / 2 : ℕ) + -D.liftWeight j τ)) c :=
-    (D.fitsParams_descentPair .one j).lowestKType_eq_staircaseWeight τ c
-  rw [eq_staircaseWeight, Pi.add_apply]
-  obtain pos | neg := units_eq_one_or (D.signsW j c)
-  · have cols_zero (x : ℕ) (hx : card (FirstFactorIndex j) ≤ x) : O.colsPlus τ x = 0 := by
-      grind [descentPair, card_firstFactorIndex j]
-    have h_sum : ∑ x ∈ .Ioo (O.numbering c) (card (FirstFactorIndex j)), (O.colsPlus τ x : ℤ) =
-        ∑ x ∈ .Ioo (O.numbering c) (6 * D.r), (O.colsPlus τ x : ℤ) :=
-      Finset.sum_subset (Finset.Ioo_subset_Ioo_right (by grind [card_firstFactorIndex j]))
-        (by grind)
-    simp only [staircaseWeight_of_eq_one pos, kernelWeight_of_eq_one j τ pos,
-      Pi.single_eq_same, ite_true, h_sum, card_eq]
-    grind [firstFactorCharExp_eq]
-  · have card_small : card D.SecondFactorIndex = D.t - 9 * D.m - 1 := by
-      grind [card_sum, card_fin, card_rowIndex]
-    have cols_zero (x : ℕ) (hx : card D.SecondFactorIndex ≤ x) : O.colsMinus τ x = 0 := by
-      grind [descentPair]
-    have h_sum : ∑ x ∈ .Ioo (O.numbering c) (card D.SecondFactorIndex), (O.colsMinus τ x : ℤ) =
-        ∑ x ∈ .Ioo (O.numbering c) (6 * D.r), (O.colsMinus τ x : ℤ) :=
-      Finset.sum_subset (Finset.Ioo_subset_Ioo_right (by grind)) (by grind)
-    simp only [staircaseWeight_of_eq_neg_one neg, kernelWeight_of_eq_neg_one j τ neg, ← hO, h_sum,
-      Pi.single_eq_of_ne (units_ne_neg_self 1).symm, ite_eq_right (units_ne_neg_self 1).symm,
-      card_eq, Pi.zero_apply, Finset.sum_const]
-    grind [card_firstFactorIndex j, firstFactorCharExp_eq]
-
-/-- At a basis vector `c` of `W_j` of sign `+1`, the weight `conjHolomorphicWeight j τ` is the
-integer `κ_j - firstFactorCharExp j + j - ⌊m / 2⌋` minus the number of columns of the partition `μ⁺`
-whose height `x` lies strictly between the number of `c` and the cardinality `r + 9 m + 1` of
-`FirstFactorIndex j`. Here `(untwistedDescentPair j).colsPlus τ x` counts the columns of `μ⁺` of
-height `x`, `κ_j = D.liftWeight j τ`, and all subtractions are in `ℤ`. -/
-lemma conjHolomorphicWeight_of_eq_one {c : D.RowIndex} (hc : D.signsW j c = 1) :
-    conjHolomorphicWeight j τ c = D.liftWeight j τ - firstFactorCharExp j + (j - D.m / 2) -
-      ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering c) (card (FirstFactorIndex j)),
-        ((untwistedDescentPair j).colsPlus τ x : ℤ) := by
-  rw [conjHolomorphicWeight_eq_add_kernelWeight, Pi.add_apply, staircaseWeight_of_eq_one hc,
-    kernelWeight_of_eq_one j τ hc, Pi.single_eq_same]
-  ring
-
-/-- At a basis vector `c` of `W_j` of sign `−1`, the weight `conjHolomorphicWeight j τ c` equals
-`kernelWeight j τ c` plus `D.liftWeight j τ - firstFactorCharExp j + card (FirstFactorIndex j)`, an
-amount that does not depend on `c`. -/
-lemma conjHolomorphicWeight_of_eq_neg_one {c : D.RowIndex} (hc : D.signsW j c = -1) :
-    conjHolomorphicWeight j τ c =
-      D.liftWeight j τ - firstFactorCharExp j + card (FirstFactorIndex j) + kernelWeight j τ c := by
-  rw [conjHolomorphicWeight_eq_add_kernelWeight, Pi.add_apply, staircaseWeight_of_eq_neg_one hc]
-  simp [sub_eq_add_neg, add_comm]
-
-/-- At a basis vector `c` of `W_j` of sign `−1` in `D.signsW j`, consider the sum of
-`(untwistedDescentPair j).colsMinus τ x`, the number of columns of height `x` of `μ⁻`. The sum runs
-over `x` strictly between `(untwistedDescentPair j).numbering c` and the cardinality of
-`SecondFactorIndex`. It is at least `300 * nStar D`. -/
-lemma mul_nStar_le_sum_colsMinus {c : D.RowIndex} (hc : D.signsW j c = -1) :
-    D.holomorphicKernelGap ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering c) (card D.SecondFactorIndex),
-      (untwistedDescentPair j).colsMinus τ x := by
-  calc D.holomorphicKernelGap ≤ (untwistedDescentPair j).colsMinus τ (D.m - j) := by
-        grind [descentPair, D.mul_nStar_add_t_le_halfGap]
-    _ ≤ _ := Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) <| by
-        grind [descentPair, signsW, units_ne_neg_self, card_sum, card_fin]
+  have h_size : D.r + 9 * D.m + 1 ≤ D.t := by
+    have h_k : 100 * D.m + 9 < D.k := D.nat_lt_of_hasLogBound
+    have := D.k_le_r
+    have := D.t_eq_five_mul_r
+    omega
+  refine Exchange.lowestKType_eq_add_staircaseWeight_of_factorRanks
+    (D.fitsParams_descentPair .one j) τ D.card_rowIndex j.2.2 D.m_even D.r_add_one h_size ?_ ?_
+  · intro h hh
+    grind [descentPair]
+  · intro h hh
+    grind [descentPair]
 
 /-- The entries of the weight `conjHolomorphicWeight j τ` are at most `5 b` in modulus, with
 `b = D.b`. -/
 lemma abs_conjHolomorphicWeight_le (c : D.RowIndex) :
     |(conjHolomorphicWeight j τ c : ℝ)| ≤ 5 * D.b := by
-  -- The weight exceeds a bound for the parameter by at most the rank `r`.
-  have param_le (a : D.RowIndex) : |(-D.paramW τ) a| ≤ (2 * D.liftWeight (D.m + 1) τ : ℕ) := by
-    grind [Pi.neg_apply, paramW, targetParameter_eq]
-  have liftWeight_le : D.liftWeight (D.m + 1) τ ≤ 2 * D.b :=
-    D.liftWeight_le_two_mul_b (by grind) τ
-  grw [← cast_abs, abs_lowestKType_le (D.hasGap_paramW _ τ).neg param_le, card_rowIndex]
+  have h_weight : D.liftWeight D.m τ ≤ 2 * D.b :=
+    D.liftWeight_le_two_mul_b (by omega) τ
+  have h_param := DiscreteSeries.abs_lowestKType_neg_paramWAt_le (sign := D.signsW j)
+    (weight := D.weight τ) (halfGap := D.halfGap) D.basisNumber D.r_add_one
+    (by have := D.k_add_t_add_one_le_halfGap; omega) c
+  have h_parameter : D.paramW τ = paramWAt D.basisNumber (targetParameterAt D.k (D.weight τ) D.halfGap) := rfl
+  have h_bound : |conjHolomorphicWeight j τ c| ≤ (2 * D.liftWeight D.m τ + 2 * D.r : ℕ) := by
+    simpa only [conjHolomorphicWeight, h_parameter, liftWeight] using h_param
+  grw [← cast_abs, h_bound]
   push_cast
-  linarith [D.two_mul_r_le_b]
+  linarith [(D.le_of_hasLogBound : (2 * D.r : ℝ) ≤ D.b)]
 
 /-- For `1 ≤ j ≤ m` and an infinite place `τ`, the weight `kernelWeight j τ` on the basis of `W_j`
 is `K`-dominant for the order `orderW j`. That is, on basis vectors of one sign `D.signsW j`, it
 decreases weakly along this order. -/
 lemma isKDominant_kernelWeight : IsKDominant (D.signsW j) (orderW j) (kernelWeight j τ) := by
-  -- The weight is constant on positive vectors. On negative vectors it is a constant plus a
-  -- staircase sum, which decreases as its starting point grows.
-  intro a b h_sign h_order
-  obtain pos | neg := units_eq_one_or (D.signsW j b)
-  · rw [kernelWeight_of_eq_one j τ pos, kernelWeight_of_eq_one j τ (h_sign.trans pos)]
-  · have numbering_lt :
-        (untwistedDescentPair j).numbering a < (untwistedDescentPair j).numbering b := by
-      simpa [orderW, neg, h_sign.trans neg] using h_order
-    rw [kernelWeight_of_eq_neg_one j τ neg, kernelWeight_of_eq_neg_one j τ (h_sign.trans neg)]
-    gcongr
+  exact ThetaLift.isKDominant_staircaseWeight (n := Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)
+    (D.signsW j) (untwistedDescentPair j).numbering _ _
 
 /-- Let `1 ≤ j ≤ m`, let `τ` be an infinite place and `D.signsW j` the signs of the basis vectors of
 the hermitian space `W_j`. The weight `conjHolomorphicWeight j τ` is `K`-dominant for the order
@@ -653,94 +1053,66 @@ the hermitian space `W_j`. The weight `conjHolomorphicWeight j τ` is `K`-domina
 decreases weakly along this order on vectors of one sign. -/
 lemma isKDominant_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.LiftIndex) (τ : D.Φ) :
     IsKDominant (D.signsW j) (orderW j) (conjHolomorphicWeight j τ) := by
-  -- On positive vectors the weight is a constant minus a staircase sum; on negative vectors it is
-  -- a constant plus the kernel weight.
-  intro a b h_sign h_order
-  show conjHolomorphicWeight j τ b ≤ conjHolomorphicWeight j τ a
-  obtain pos | neg := units_eq_one_or (D.signsW j b)
-  · have numbering_lt :
-        (untwistedDescentPair j).numbering b < (untwistedDescentPair j).numbering a := by
-      simpa [orderW, pos, h_sign.trans pos] using h_order
-    rw [conjHolomorphicWeight_of_eq_one j τ pos,
-      conjHolomorphicWeight_of_eq_one j τ (h_sign.trans pos)]
-    gcongr
-  · rw [conjHolomorphicWeight_of_eq_neg_one j τ neg,
-      conjHolomorphicWeight_of_eq_neg_one j τ (h_sign.trans neg)]
-    gcongr
-    exact isKDominant_kernelWeight j τ a b h_sign h_order
+  rw [conjHolomorphicWeight_eq_add_kernelWeight]
+  exact ThetaLift.isKDominant_add_staircaseWeight (n := FirstFactorIndex D.RowIndex D.m j)
+    (n' := Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)
+    (D.signsW j) (untwistedDescentPair j).numbering _ _ _ _
 
 /-- Every entry of the weight `kernelWeight j τ` at an index of sign `-1` in `D.signsW j` exceeds
-every entry at an index of sign `+1` by at least `300 * nStar D`. -/
-lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) D.holomorphicKernelGap := by
-  intro a b pos neg
-  have sum_ge : (D.holomorphicKernelGap : ℤ) ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering b)
-      (card D.SecondFactorIndex), ((untwistedDescentPair j).colsMinus τ x : ℤ) :=
-    mod_cast mul_nStar_le_sum_colsMinus j τ neg
-  rw [kernelWeight_of_eq_one j τ pos, kernelWeight_of_eq_neg_one j τ neg]
-  omega
+every entry at an index of sign `+1` by at least `300 * kernelSeparationExponent D.f D.t`. -/
+lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) (holomorphicKernelGap D.f D.t) := by
+  have h_gap : holomorphicKernelGap D.f D.t + D.t ≤ D.halfGap := by
+    rw [holomorphicKernelGap, kernelSeparationExponent_eq]
+    exact D.nat_le_of_hasLogBound
+  refine (D.fitsParams_descentPair .one j).hasHolGap_staircaseWeight_of_targetCut τ
+    (N := Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (weight := D.weight τ) _ D.k_pos j.2.1 j.2.2 D.r_add_one D.t_odd.pos
+    h_gap D.basisNumber rfl rfl ?_
+  rw [card_sum, Fintype.card_fin, D.card_rowIndex]
+  have h_base : D.m - (j : ℕ) < D.r := by
+    have h_rank := D.r_add_one
+    have h_k := D.k_pos
+    have h_j : 0 < (j : ℕ) := j.2.1
+    have h_jm : (j : ℕ) ≤ D.m := j.2.2
+    omega
+  exact h_base.trans_le (Nat.le_add_right _ _)
 
 /-- Every entry of the weight `conjHolomorphicWeight j τ` at a vector of sign `-1` exceeds every
-entry at a vector of sign `+1` by at least `300 n_*`. Here `n_* = nStar D = 2 f t ^ 3`, with
+entry at a vector of sign `+1` by at least `300 n_*`. Here `n_* = kernelSeparationExponent D.f D.t = 2 f t ^ 3`, with
 `f = D.f` the number of infinite places of `D.E` and `t = D.t = 5 r` for the rank `r` of `W_j`. -/
 lemma hasHolGap_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.LiftIndex) (τ : D.Φ) :
-    HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) D.holomorphicKernelGap := by
-  -- `conjHolomorphicWeight - kernelWeight` is larger at negative than at positive vectors.
-  intro a b pos neg
-  have kernel_gap : kernelWeight j τ a + D.holomorphicKernelGap ≤ kernelWeight j τ b :=
-    hasHolGap_kernelWeight j τ a b pos neg
-  have sum_nonneg : 0 ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering a)
-      (card (FirstFactorIndex j)), ((untwistedDescentPair j).colsPlus τ x : ℤ) := by positivity
-  rw [conjHolomorphicWeight_of_eq_one j τ pos, conjHolomorphicWeight_of_eq_neg_one j τ neg]
-  rw [kernelWeight_of_eq_one j τ pos] at kernel_gap
-  omega
+    HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) (holomorphicKernelGap D.f D.t) := by
+  have h_size : D.r + 9 * D.m + 1 ≤ D.t := by
+    have h_k : 100 * D.m + 9 < D.k := D.nat_lt_of_hasLogBound
+    have := D.k_le_r
+    have := D.t_eq_five_mul_r
+    omega
+  have h_gap : holomorphicKernelGap D.f D.t + D.t ≤ D.halfGap := by
+    rw [holomorphicKernelGap, kernelSeparationExponent_eq]
+    exact D.nat_le_of_hasLogBound
+  refine Exchange.hasHolGap_lowestKType_of_targetCut
+    (D.fitsParams_descentPair .one j) τ (weight := D.weight τ) D.card_rowIndex D.k_pos j.2.1 j.2.2
+    D.m_even D.r_add_one D.t_odd.pos h_size h_gap D.basisNumber rfl rfl ?_ ?_
+  · intro h hh
+    grind [descentPair]
+  · intro h hh
+    grind [descentPair]
+
 
 variable {j}
 
 /-- The order `orderW j` on the basis of `W_j` has distinct values and puts every vector of sign
 `+1` before every vector of sign `−1` (`IsPosFirstOrder`). -/
 lemma isPosFirstOrder_orderW : IsPosFirstOrder (D.signsW j) (orderW j) := by
-  grind [IsPosFirstOrder, Function.Injective, D.basisNumber.injective, orderW, descentPair,
-    units_ne_neg_self]
+  exact (D.fitsParams_descentPair .one j).isPosFirstOrder_positiveFirstOrder 1
 
 /-- If two basis vectors of W_j have the same sign under `New.Data.signsW` and the first comes
 before the second in `New.Data.orderW`, then the doubled row parameter `New.Data.paramW` at τ is
 smaller at the first. -/
 lemma paramW_lt_of_orderW_lt (a b : D.RowIndex) (h_sign : D.signsW j a = D.signsW j b)
     (h_order : orderW j a < orderW j b) : D.paramW τ a < D.paramW τ b := by
-  -- The parameter decreases strictly in `D.basisNumber`, and so does `orderW` on vectors of one
-  -- sign.
-  have number_lt : D.basisNumber b < D.basisNumber a := by grind [orderW, descentPair]
-  rwa [paramW_lt_iff]
+  exact (D.fitsParams_descentPair .one j).param_lt_of_positiveFirstOrder_lt τ h_sign h_order
 
 end SeparationWeights
-
-/-!
-## Places of the modulus of a twist and tameness of twisted characters
-
-For a twist `ϑ` and `c ≠ 0`, the modulus `D.twistModulus ϑ c` is the `c`-th power of the product of
-the chosen places (`New.Data.IsChosen`) times the product of the places in `ϑ.Q`.
--/
-
-section TwistTameness
-
-variable {P : Parameters} {D : Data P}
-
-/-- Let `j : D.LiftIndex`, that is `1 ≤ j ≤ m`, let `c ≠ 0` and let `ϑ` be a twist, ramified exactly
-on the set of places `ϑ.Q`. The modulus `D.twistModulus ϑ c` is the `c`-th power of the product of
-the chosen places times the product of the places in `ϑ.Q`. The character `twistedChiMPow ϑ j` =
-χ^j·ϑ, with χ = `D.chiM` of tame part ω = `D.chiMLocal`, has weight 0 and ramifies exactly at the
-places dividing this modulus, with the character ∏_w ω_w^j ϑ_w of the residue ring. -/
-lemma isTameFor_twistedChiMPow {c : ℕ} [NeZero c] (j : D.LiftIndex) (ϑ : D.Twist) :
-    Exchange.IsTameFor (D.twistModulus ϑ c) (twistedChiMPow ϑ j) 0
-      (Modulus.charOfTamePart (D.twistModulus ϑ c) (D.liftTamePart ϑ j)) := by
-  -- the tame part is `D.chiMLocal ^ j * ϑ.tamePart`, and `D.chiMLocal ^ j` is non-trivial exactly
-  -- at the chosen places
-  have h_weight := twistedChiMPow_hasWeight ϑ j
-  unfold liftTamePart at h_weight ⊢
-  exact isTameFor_of_hasWeight ϑ h_weight
-    (chiMLocal_zpow_ne_one_iff_isChosen j (by grind) (by grind))
-
-end TwistTameness
 
 end New.Data
 

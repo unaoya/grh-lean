@@ -11,7 +11,7 @@ public import KeyTheorems.Exchange.Squares.GridTurnConditions
 Source: undetermined.
 -/
 
-open New New.Data
+open DiscreteSeries
 
 @[expose] public section
 

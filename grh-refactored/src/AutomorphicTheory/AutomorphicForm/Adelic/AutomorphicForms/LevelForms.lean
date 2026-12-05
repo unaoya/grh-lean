@@ -65,6 +65,17 @@ structure LevelPlaces where
   /-- No place of either family equals another place or the conjugate of one. -/
   apart : IsConjApart (chosenPlace ⊕ᵥ twistPlace)
 
+/-- Form the level places from an indexed family and a finite set whose combined family is
+injective and contains no conjugate pair. -/
+def LevelPlaces.ofFamilyAndFinset {I : Type} [Fintype I]
+    (w : I → FinPlace E) (Q : Finset (FinPlace E))
+    (h : IsConjApart (w ⊕ᵥ (Subtype.val : ↥Q → FinPlace E))) : LevelPlaces E where
+  ChosenIndex := I
+  TwistIndex := ↥Q
+  chosenPlace := w
+  twistPlace := Subtype.val
+  apart := h
+
 variable {n : Type} [Fintype n] [DecidableEq n]
 
 /-- If none of the places `u i` is `w` or `w̄`, then every element of K₀ = `UnitaryGroups.stdLevel` supported

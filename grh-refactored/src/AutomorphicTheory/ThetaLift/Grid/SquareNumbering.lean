@@ -1,7 +1,7 @@
 module
 
 public import Foundations.LinearAlgebra.General.LinearAlgebra.FiniteIndexEquivalences
-public import New.YoungDiagram.General.GridIndices
+public import Representations.DiscreteSeries.YoungDiagram.General.GridIndices
 
 /-!
 # Numbering the opposite vertices of a grid square
@@ -10,7 +10,7 @@ public import New.YoungDiagram.General.GridIndices
 Source: known.
 -/
 
-open New
+open DiscreteSeries
 
 @[expose] public section
 

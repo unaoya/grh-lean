@@ -10,7 +10,7 @@ public import KeyTheorems.Exchange.Squares.GridTurn
 Source: undetermined.
 -/
 
-open Exchange Finset Matrix New.Data
+open Exchange Finset Matrix
 
 @[expose] public section
 

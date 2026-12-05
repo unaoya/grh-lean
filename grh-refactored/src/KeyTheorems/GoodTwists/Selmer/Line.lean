@@ -4,12 +4,13 @@ public import NumberTheory.NumberFields.General.NumberTheory.CoefficientInclusio
 public import KeyTheorems.GoodTwists.Selmer.Descent
 public import KeyTheorems.GoodTwists.Selmer.StickelbergerLine
 public import KeyTheorems.GoodTwists.Selmer.Untied
+public import Mathlib.Algebra.Order.Floor.Extended
 
 /-!
 # Restriction to a line
 
-For Selmer data and Stickelberger systems there is an integer `s₀` such that, for each radius `r`
-with `0 < r` and `s₀ r < 1` and each large `N`, we find auxiliary primes `𝔮` and, for each datum and
+For Selmer data and Stickelberger systems, set
+`s₀ = GoodTwists.Selmer.twistPolynomialAuxiliaryBudget T Y M`. For each radius `r` with `0 < r` and `s₀ r < 1` and each large `N`, we find auxiliary primes `𝔮` and, for each datum and
 each system, a polynomial `P` in variables `X_𝔮`. At a point `x = (ζ_𝔮 - 1)_𝔮` given by `p ^ N`-th
 roots of unity, `v(P(x))` bounds the length of the twisted Selmer group of a datum `T` if it is less
 than `β_T + 1`, and `P(x)` is the twisted value of a system. At some point with coordinates of
@@ -27,8 +28,8 @@ for both.
   `GoodTwists.Selmer.SelmerDatum.exists_boundsSelmer_ellVal_eval_le`: the choice of `P⁰`, of `y` and of the
   polynomial `P` of a datum.
 * `GoodTwists.Selmer.IsTorsionLevel`: the power `p ^ M` modulo which the Selmer modules are computed.
-* `GoodTwists.Selmer.TwistPolynomials`, `GoodTwists.Selmer.exists_twistPolynomials`: the primes, polynomials and
-  points.
+* `GoodTwists.Selmer.TwistPolynomials` and `GoodTwists.Selmer.twistPolynomialAuxiliaryBudget_spec`:
+  the primes, polynomials and points.
 
 Letters: for a set of tied primes (`GoodTwists.Selmer.IsTiedPrimes`), `J` is the set `Q` of all auxiliary
 primes, `P₀ ∈ J` is the first prime `𝔮₀`, and `d` attaches to `v ∈ J` a Frobenius element, a tame
@@ -71,24 +72,19 @@ open Module Submodule Ideal IsDiscreteValuationRing
 variable {O : Type} [CommRing O] [DVR O]
   {E n : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n]
 
-/-- Multiply the supplied denominators of the coordinates of the finitely many values. -/
-noncomputable def commonSelmerDenominator (values : Finset (n → DivisibleQuot O))
-    (d : DivisibleQuot O → O) : O :=
-  ∏ v ∈ values, ∏ i : n, d (v i)
-
-omit [DecidableEq n] in
-/-- The product is nonzero and annihilates every listed value. -/
-lemma commonSelmerDenominator_spec [DecidableEq n]
-    (values : Finset (n → DivisibleQuot O))
-    (d : DivisibleQuot O → O) (hd_ne : ∀ y, d y ≠ 0) (hd : ∀ y, d y • y = 0) :
-    commonSelmerDenominator values d ≠ 0 ∧
-      ∀ v ∈ values, ∀ i : n, commonSelmerDenominator values d • v i = 0 := by
-  refine ⟨by simp [commonSelmerDenominator, Finset.prod_ne_zero_iff, hd_ne], fun v hv i ↦ ?_⟩
-  have h_dvd : d (v i) ∣ commonSelmerDenominator values d :=
-    calc d (v i) ∣ ∏ j : n, d (v j) := Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
-      _ ∣ commonSelmerDenominator values d := Finset.dvd_prod_of_mem _ hv
-  obtain ⟨c, hc⟩ := h_dvd
-  rw [hc, mul_comm, mul_smul, hd, smul_zero]
+/-- A finite set of elements of `Frac(O) / O` has a common nonzero denominator. -/
+lemma exists_smul_eq_zero_divisibleQuot_on_finset (values : Finset (DivisibleQuot O)) :
+    ∃ a : O, a ≠ 0 ∧ ∀ y ∈ values, a • y = 0 := by
+  classical
+  induction values using Finset.induction_on with
+  | empty => exact ⟨1, one_ne_zero, by simp⟩
+  | insert y values _ ih =>
+    obtain ⟨a, ha, h_values⟩ := ih
+    obtain ⟨b, hb, h_y⟩ := exists_smul_eq_zero_divisibleQuot y
+    refine ⟨a * b, mul_ne_zero ha hb, fun z hz ↦ ?_⟩
+    rcases Finset.mem_insert.1 hz with rfl | hz
+    · rw [mul_smul, h_y, smul_zero]
+    · rw [mul_comm a b, mul_smul, h_values z hz, smul_zero]
 
 /-- The Selmer group of locally constant cocycles for `ρ` that are unramified outside `S` and obey
 `L`, with coefficients in `DivisibleQuot O = Frac(O) / O`, is a torsion module: a member `z` takes
@@ -96,13 +92,14 @@ finitely many values, so a common denominator kills it. -/
 lemma exists_smul_eq_zero_of_mem_selmerModule (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E))
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (z : selmerModule ρ S L (DivisibleQuot O)) :
     ∃ a : O, a ≠ 0 ∧ a • z = 0 := by
+  classical
   obtain ⟨z, hz⟩ := z
-  choose d hd_ne hd using exists_smul_eq_zero_divisibleQuot (O := O)
   obtain ⟨-, -, -, h_const⟩ := mem_selmerModule_iff.1 hz
-  let values := h_const.range_finite.toFinset
-  obtain ⟨h_ne, h_smul⟩ := commonSelmerDenominator_spec values d hd_ne hd
-  exact ⟨commonSelmerDenominator values d, h_ne,
-    Subtype.ext (funext₂ fun g i ↦ h_smul (z g) (by simp [values]) i)⟩
+  let vectors := h_const.range_finite.toFinset
+  let coordinates := vectors.biUnion fun v ↦ Finset.univ.image v
+  obtain ⟨a, ha, h_zero⟩ := exists_smul_eq_zero_divisibleQuot_on_finset coordinates
+  refine ⟨a, ha, Subtype.ext (funext₂ fun g i ↦ h_zero (z g i) ?_)⟩
+  exact Finset.mem_biUnion.2 ⟨z g, by simp [vectors], Finset.mem_image.2 ⟨i, Finset.mem_univ _, rfl⟩⟩
 
 /-- Let `O` be a discrete valuation ring with valuation `v = addVal O` and let `a ∈ O` be nonzero.
 Consider the Selmer groups of locally constant cocycles for `ρ` that are unramified outside `S` and
@@ -218,11 +215,11 @@ lemma tieRelations_union {O n ι : Type} [CommRing O] [Fintype n] [DecidableEq n
   simp only [tieRelations, Set.mem_union, Set.mem_range, Prod.exists, Subtype.exists, mem_union,
     exists_prop, or_and_right, exists_or]
 
-/-- The polynomial `P` bounds the length of `Sel(x)`, the Selmer module modulo `p ^ M` of the twist
-of `ρ` by `ψ_x(g) = ∏ (1 + x_j) ^ (h_j g)`: we have `len Sel(x) ≤ v(P(x))` at all points `x` over
-all discrete valuation rings of characteristic zero over `O`, not only where `ψ_x` is a
-character. -/
-def BoundsSelmer (p : ℕ) {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+/-- At every point `x` over a characteristic-zero discrete valuation ring over `O`, the
+specialized Selmer module modulo `p ^ M` has length at most `v(P(x))`. Its specialization
+uses `ψ_x(g) = ∏ (1 + x_j) ^ (h_j g)`, whether or not this is a character.
+The former name `BoundsSelmer` referred to this pointwise length bound. -/
+def BoundsSelmerLengthByValuation (p : ℕ) {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
     {O n σ : Type} [CommRing O] [Fintype n] [DecidableEq n] [Fintype σ] {q : ℕ} (M : ℕ)
     (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)) (ρ : Gal(Ω/E) →* Matrix n n O)
     (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (P : MvPolynomial σ O) : Prop :=
@@ -341,7 +338,8 @@ following property. Let `e : O → O'` be a discrete valuation ring of character
 with a map `f` to `ℤ̄_p = intQpBar p` that reflects divisibility, let `y ∈ O'` with
 `ellVal (f y) ≥ r`, and let `x = (a_v y)_{v ∈ J}`, where `a = lineDirection P₀ J d i` has
 `a_{P₀} = 1` and `a_v = s_v` otherwise. Then some polynomial `P` bounds the length of the Selmer
-module of the characters `(d v).1.character` at all points (`BoundsSelmer`), and `P(x)` divides
+module of the characters `(d v).1.character` at all points
+(`BoundsSelmerLengthByValuation`), and `P(x)` divides
 `P⁰(y) P¹(y)` in `ℤ̄_p`. Here `P¹ = tiePolynomial` is the product of the `det ((1 + Y) ρ(g) - 1)`
 over the Frobenius elements `g = φ_v` of the primes `v` of `J` other than `P₀` and their conjugate
 inverses. -/
@@ -356,7 +354,7 @@ lemma exists_boundsSelmer_and_eval_dvd {O : Type} [CommRing O] [PadicIntegerRing
         (y : O') (_hf_reflects : ∀ z z' : O', f z ∣ f z' → z ∣ z')
         (_hy_val : (r : ℝ≥0) ≤ ellVal (f y).val),
         ∃ P : MvPolynomial J O,
-          BoundsSelmer p M (fun v : J ↦ (d v).1.character) T.ρ (unionWithConj T.places J)
+          BoundsSelmerLengthByValuation p M (fun v : J ↦ (d v).1.character) T.ρ (unionWithConj T.places J)
             T.classRelations P ∧
           MvPolynomial.eval (fun v : J ↦ f.comp e (lineDirection P₀ J d i v) * f y)
               (P.map (f.comp e)) ∣
@@ -372,7 +370,7 @@ lemma exists_boundsSelmer_and_eval_dvd {O : Type} [CommRing O] [PadicIntegerRing
   obtain ⟨G, hG_sharp, hG_bound⟩ : ∃ G : MvPolynomial J O,
       addVal O (G.eval₂ (.id O) fun _ ↦ 0) =
         length O (selmerAtPoint p M lam T.ρ S L₀ (.id O) fun _ ↦ 0) ∧
-      BoundsSelmer p M lam T.ρ S L₀ G :=
+      BoundsSelmerLengthByValuation p M lam T.ρ S L₀ G :=
     exists_sharp_polynomial h_lam (T.isLocallyConstant M) (finite_toSet _) L₀ (.id O) fun _ ↦ 0
   refine ⟨restrictToLine a G, ?_, fun O' _ _ _ e f y hf_reflects hy_val ↦ ?_⟩
   · have h_zero : (restrictToLine a G).coeff 0 = G.eval₂ (.id O) fun _ ↦ 0 := by
@@ -384,7 +382,7 @@ lemma exists_boundsSelmer_and_eval_dvd {O : Type} [CommRing O] [PadicIntegerRing
       Submodule O' (Gal(Ω/E) → n → QuotSpan (p ^ M : O')) := selmerAtPoint p M lam T.ρ S L e x
   obtain ⟨P, hP_sharp, hP_bound⟩ : ∃ P : MvPolynomial J O,
       addVal O' (P.eval₂ e x) = length O' (Sel T.classRelations) ∧
-      BoundsSelmer p M lam T.ρ S T.classRelations P :=
+      BoundsSelmerLengthByValuation p M lam T.ρ S T.classRelations P :=
     exists_sharp_polynomial h_lam (T.isLocallyConstant M) (finite_toSet _) T.classRelations e x
   have h_norm (α : O') (hα : y ∣ α - 1) : (p ^ M : O') ∣ ∑ j ∈ range (p ^ N), α ^ j :=
     pow_dvd_geom_sum f hf_reflects hr hN (hy_val.trans (dvd_iff_ellVal_le.1 (map_dvd f hα)))
@@ -403,7 +401,7 @@ lemma exists_boundsSelmer_and_eval_dvd {O : Type} [CommRing O] [PadicIntegerRing
 
 /-- Let `P` bound, at all points `x`, the length of the Selmer module `Sel(x)` modulo `p ^ M` of the
 twist of `T` at `x`, unramified outside `S ∪ J ∪ J̄` and with the relations `T.classRelations`
-(`BoundsSelmer`), for characters `λ_v = lam v` to `ℤ / q`. Let `e : O → O'` be a ring map to a
+(`BoundsSelmerLengthByValuation`), for characters `λ_v = lam v` to `ℤ / q`. Let `e : O → O'` be a ring map to a
 discrete valuation ring `O'` of characteristic zero, with valuation `v = addVal O'`, and let the
 `ζ_v ∈ O'` be `q`-th roots of unity. At `x = (ζ_v - 1)_v` the module `Sel(x)` is the Selmer group
 `Sel_J(T ψ)` modulo `p ^ M` for `ψ = ∏ ζ_v ^ λ_v` (`pointChar`). So if `v(P(x)) < v(p ^ M)`, where
@@ -412,7 +410,8 @@ coefficients in `Frac(O') / O'` (`divisibleLength`). -/
 lemma divisibleLength_pointChar_le {O : Type} [CommRing O] [PadicIntegerRing O p]
     (T : SelmerDatum p S₀ g₀ O n) {σ O' : Type} [Fintype σ] [CommRing O'] [DVR O'] [CharZero O']
     {q : ℕ} [NeZero q] {lam : σ → Gal(Ω/E) →* Multiplicative (ZMod q)} {P : MvPolynomial σ O}
-    (hP : BoundsSelmer p M lam T.ρ (unionWithConj T.places J) T.classRelations P) (e : O →+* O')
+    (hP : BoundsSelmerLengthByValuation p M lam T.ρ (unionWithConj T.places J) T.classRelations P)
+    (e : O →+* O')
     {ζ : σ → O'} (hζ : ∀ v : σ, ζ v ^ q = 1)
     (h_lt : addVal O' (P.eval₂ e fun v : σ ↦ ζ v - 1) < addVal O' (p ^ M)) :
     T.divisibleLength J e (pointChar lam ζ hζ) ≤
@@ -437,7 +436,7 @@ for the index `i` of `T`; a cocycle `z` is tied at `w` if `z(γ_w) = s_w • z(�
 the conjugate prime. Let `T` modulo `p ^ M` be trivial at the elements with the property `V i`, and
 let `N ≠ 0`, `2 rank(T) #J ≤ s₀`, `r ≤ 1` and `M ≤ N r`. If the Selmer group modulo `p ^ M` that is
 tied at the primes of `J` other than `P₀` has length at most `β_T`, then some `P` bounds the length
-of the Selmer module of these characters at all points (`BoundsSelmer`), and
+of the Selmer module of these characters at all points (`BoundsSelmerLengthByValuation`), and
 `v(P(x₀)) ≤ O.normLength β_T + s₀ r` at a point `x₀` over `ℤ̄_p`
 whose coordinates have valuation at least `r`.
 Here `v = ellVal` has `v(p) = 1`, and `normLength` multiplies the length `β_T` by the valuation of a
@@ -452,7 +451,7 @@ theorem exists_boundsSelmer_ellVal_eval_le {O : CoeffRing p} (T : SelmerDatum p 
       (∀ v : J, (r : ℝ≥0) ≤ ellVal (x₀ v).val) ∧
       ellVal (MvPolynomial.eval x₀ (P.map O.toIntQpBar)).val ≤
         O.normLength T.β + s₀ * (r : ℝ≥0) ∧
-      BoundsSelmer p M (fun v : J ↦ (d v).1.character) T.ρ (unionWithConj T.places J)
+      BoundsSelmerLengthByValuation p M (fun v : J ↦ (d v).1.character) T.ρ (unionWithConj T.places J)
         T.classRelations P := by
   -- Take `x₀` on the line at a parameter `y` that is generic for `p₀ = P⁰` and `p₁ = P¹`: they
   -- attain their Gauss valuations of radius `r` at `y`. Then `v(P(x₀)) ≤ v_r(P⁰) + v_r(P¹)`.
@@ -475,7 +474,7 @@ theorem exists_boundsSelmer_ellVal_eval_le {O : CoeffRing p} (T : SelmerDatum p 
   have hy' : O'.toIntQpBar y' = y := rfl
   let x₀ (v : J) : intQpBar p := O.toIntQpBar (lineDirection P₀ J d i v) * y
   obtain ⟨P, hP, h_dvd⟩ : ∃ P : MvPolynomial J O.val,
-      BoundsSelmer p M (fun v : J ↦ (d v).1.character) T.ρ (unionWithConj T.places J)
+      BoundsSelmerLengthByValuation p M (fun v : J ↦ (d v).1.character) T.ρ (unionWithConj T.places J)
         T.classRelations P ∧
       MvPolynomial.eval x₀ (P.map O.toIntQpBar) ∣ p₀.eval y * p₁.eval y := by
     simpa only [CoeffRing.toIntQpBar_comp_inclusion, hy', ← hp₀, ← hp₁] using h_bound_dvd O'.val
@@ -492,14 +491,14 @@ theorem exists_boundsSelmer_ellVal_eval_le {O : CoeffRing p} (T : SelmerDatum p 
 element `g₀`: a lattice with Galois action, unramified outside `S = T.places ⊆ S₀`. Let `P` bound,
 at all points, the length of the Selmer module modulo `p ^ M` of the twist of `T` by the characters
 `λ_v = lam v` to `ℤ / q`, unramified outside `S ∪ J ∪ J̄` and with the relations `T.classRelations`,
-the local conditions above `p` and vanishing at `T.γ` (`BoundsSelmer`). Let the `ζ_v ∈ ℤ̄_p` be
+the local conditions above `p` and vanishing at `T.γ` (`BoundsSelmerLengthByValuation`). Let the `ζ_v ∈ ℤ̄_p` be
 `q`-th roots of unity, `x = (ζ_v - 1)_v` and `ψ = ∏ ζ_v ^ λ_v` (`pointChar`). If `v(P(x)) < M`,
 where `v = ellVal` has `v(p) = 1`, then over all large coefficient rings the normalised length of
 `Sel_J(T ψ)` with divisible coefficients is at most `v(P(x))` (`TwistedLengthLe`). -/
 lemma twistedLengthLe_pointChar {O : CoeffRing p} (T : SelmerDatum p S₀ g₀ O.val n)
     {σ : Type} [Fintype σ] {q : ℕ} [NeZero q]
     {lam : σ → Gal(Ω/E) →* Multiplicative (ZMod q)} {P : MvPolynomial σ O.val}
-    (hP : BoundsSelmer p M lam T.ρ (unionWithConj T.places J) T.classRelations P)
+    (hP : BoundsSelmerLengthByValuation p M lam T.ρ (unionWithConj T.places J) T.classRelations P)
     (ζ : σ → intQpBar p) (hζ : ∀ v : σ, (ζ v : PadicAlgCl p) ^ q = 1)
     (h_lt : ellVal (MvPolynomial.eval (fun v : σ ↦ ζ v - 1) (P.map O.toIntQpBar)).val < M) :
     T.TwistedLengthLe J (pointChar lam (fun v : σ ↦ (ζ v : PadicAlgCl p)) hζ)
@@ -652,7 +651,7 @@ lemma nonempty_twistPolynomials_of_isTiedPrimes (T : ∀ i : ι, SelmerDatum p S
   have h_datum (i : ι) : ∃ (P : MvPolynomial J O.val) (x : J → intQpBar p),
       (∀ v : J, (r : ℝ≥0) ≤ ellVal (x v).val) ∧
       ellVal (eval x (P.map O.toIntQpBar)).val ≤ O.normLength (T i).β + s₀ * (r : ℝ≥0) ∧
-      BoundsSelmer p M lam (T i).ρ (unionWithConj (T i).places J) (T i).classRelations P :=
+      BoundsSelmerLengthByValuation p M lam (T i).ρ (unionWithConj (T i).places J) (T i).classRelations P :=
     (T i).exists_boundsSelmer_ellVal_eval_le h_primes (Nat.ne_zero_of_lt hMN) i (fun _ hg ↦ hg)
       ((T i).length_tiedSelmer_erase_le h_primes hMN i (fun _ hg ↦ hg) (h_frob_datum i) (h_tied i))
       (h_card (h_rank i)) hr_one hN
@@ -695,27 +694,33 @@ def twistPolynomialSizeBound [Fintype ι] [Fintype κ]
 
 /-- An integral bound strictly above every number `β + 1` of the systems. -/
 noncomputable def stickelbergerLevelBound [Fintype κ] (Y : κ → StickelbergerSystem p S₀ g₀) : ℕ :=
-  univ.sup fun k ↦ ⌊((Y k).β + 1).toReal⌋₊ + 1
+  univ.sup fun k ↦ ⌊(Y k).β + 1⌋ₑ.toNat + 1
 
 /-- Each system has `β + 1` strictly below the common integral bound. -/
 lemma lt_stickelbergerLevelBound [Fintype κ] (Y : κ → StickelbergerSystem p S₀ g₀) (k : κ) :
     (Y k).β + 1 < (stickelbergerLevelBound Y : ℝ≥0∞) := by
-  let b : ℝ≥0∞ := (Y k).β + 1
-  have hb : b ≠ ⊤ := by simp [b, (Y k).β_ne_top]
-  let m := ⌊b.toReal⌋₊ + 1
-  have h₁ : b < (m : ℝ≥0∞) := by
-    apply (ENNReal.toReal_lt_toReal hb (by simp)).mp
-    rw [ENNReal.toReal_natCast]
-    simpa only [m, Nat.cast_add, Nat.cast_one] using Nat.lt_floor_add_one b.toReal
-  have h₂ : m ≤ stickelbergerLevelBound Y :=
-    Finset.le_sup (f := fun k ↦ ⌊((Y k).β + 1).toReal⌋₊ + 1) (Finset.mem_univ k)
-  exact h₁.trans_le (by exact_mod_cast h₂)
+  have h_floor : ⌊(Y k).β + 1⌋ₑ ≠ ⊤ :=
+    ENat.floor_eq_top.not.2 (ENNReal.add_ne_top.2 ⟨(Y k).β_ne_top, ENNReal.one_ne_top⟩)
+  have h_bound : ⌊(Y k).β + 1⌋ₑ.toNat + 1 ≤ stickelbergerLevelBound Y :=
+    Finset.le_sup (f := fun k ↦ ⌊(Y k).β + 1⌋ₑ.toNat + 1) (Finset.mem_univ k)
+  have h_lt : ⌊(Y k).β + 1⌋ₑ < (stickelbergerLevelBound Y : ℕ∞) := by
+    rw [← ENat.natCast_toNat h_floor]
+    exact_mod_cast Nat.lt_of_succ_le h_bound
+  simpa only [ENat.toENNReal_coe] using ENat.floor_lt.1 h_lt
+
+/-- The bound `2 * c * (1 + s)` for the auxiliary primes and polynomial evaluations, where
+`c` bounds the ranks and exponent-list lengths, and `s` bounds the tied prime count. -/
+noncomputable def twistPolynomialAuxiliaryBudget (T : ∀ i : ι, SelmerDatum p S₀ g₀ O.val (n i))
+    (Y : κ → StickelbergerSystem p S₀ g₀) [Finite ι] [Finite κ] (M : ℕ) : ℕ :=
+  letI : Fintype ι := Fintype.ofFinite ι
+  letI : Fintype κ := Fintype.ofFinite κ
+  2 * twistPolynomialSizeBound n Y * (1 + tiedPrimeCountBound T M)
 
 /-- Let finitely many Selmer data `T i` and Stickelberger systems `Y k` be given, and let `g₀` lie
 in an inertia group above a place of `S₀` prime to `p`. Let `M > β_T + 1` for all data and let the
 residue field of `O` have more than `2 rank(T i) len(O / p ^ M) + 1` elements (`IsTorsionLevel`).
-There is an integer `s₀ ≥ 1` such that for every rational `r > 0` with `s₀ r < 1` and every large
-`N` the following exist (`TwistPolynomials`), where `v(p) = 1` and `β_T` and the lengths of Selmer
+Take `s₀ = twistPolynomialAuxiliaryBudget T Y M`. For every rational `r > 0` with `s₀ r < 1`
+and every large `N` the following exist (`TwistPolynomials`), where `v(p) = 1` and `β_T` and the lengths of Selmer
 groups are scaled so that `O / p` has length `1`.
 * A set `Q` of at most `s₀ / 2` primes of prime norm that lie outside `S₀`, with conjugates outside
   `S₀` and `Q` (`IsAuxiliary`).
@@ -727,12 +732,14 @@ groups are scaled so that `O / p` has length `1`.
 
 For `p ^ N`-th roots of unity `ζ_𝔮` put `ψ = ∏ ζ_𝔮 ^ λ_𝔮` and `x = (ζ_𝔮 - 1)_𝔮`. For a system,
 `P(x)` is the value of `ψ` at its element `Θ_Q`. For a datum `T` with `v(P(x)) < β_T + 1`, the
-Selmer group `Sel_Q(T ψ)` with divisible coefficients has length at most `v(P(x))`. -/
-theorem exists_twistPolynomials (T : ∀ i : ι, SelmerDatum p S₀ g₀ O.val (n i))
+Selmer group `Sel_Q(T ψ)` with divisible coefficients has length at most `v(P(x))`. The former
+`exists_twistPolynomials` expressed the uniformity of this bound in `r` by an existential. -/
+theorem twistPolynomialAuxiliaryBudget_spec (T : ∀ i : ι, SelmerDatum p S₀ g₀ O.val (n i))
     (Y : κ → StickelbergerSystem p S₀ g₀) [Finite ι] [Finite κ]
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E p)) {M : ℕ} (hM : IsTorsionLevel T M) :
-    ∃ s₀ : ℕ, 1 ≤ s₀ ∧ ∀ r : ℚ≥0, 0 < r → s₀ * r < 1 →
-      ∀ᶠ N : ℕ in atTop, Nonempty (TwistPolynomials T Y s₀ r N) := by
+    1 ≤ twistPolynomialAuxiliaryBudget T Y M ∧
+      ∀ r : ℚ≥0, 0 < r → twistPolynomialAuxiliaryBudget T Y M * r < 1 →
+        ∀ᶠ N : ℕ in atTop, Nonempty (TwistPolynomials T Y (twistPolynomialAuxiliaryBudget T Y M) r N) := by
   -- Descend all data at once, with the Frobenius element of the first prime near `g₀`, and take the
   -- polynomials and points of the resulting set of tied primes.
   let : Fintype ι := Fintype.ofFinite ι
@@ -758,7 +765,7 @@ theorem exists_twistPolynomials (T : ∀ i : ι, SelmerDatum p S₀ g₀ O.val (
   have h_descent := exists_isTiedPrimes_length_le_with_bound T hg₀ M hM.lt_card_residueField hW
   -- The bound `s` includes the first prime; the summand `1` only makes `s₀` positive.
   have hs₀ : 1 ≤ 2 * c * (1 + s) := Nat.succ_le_of_lt (by positivity)
-  refine ⟨2 * c * (1 + s), hs₀, fun r hr₀ hr ↦ ?_⟩
+  refine ⟨hs₀, fun r hr₀ hr ↦ ?_⟩
   have h_large (K : ℕ) : ∀ᶠ N : ℕ in atTop, K ≤ N * r :=
     (tendsto_natCast_atTop_atTop.atTop_mul_const hr₀).eventually_ge_atTop _
   filter_upwards [eventually_gt_atTop M, h_large M, h_large M'] with N hMN hN hN'

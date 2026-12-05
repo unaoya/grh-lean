@@ -1,5 +1,6 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Chains.RallisOperators
 public import Foundations.LinearAlgebra.WeightedTriangleChains
 public import AutomorphicTheory.ThetaLift.DescentPair.BlockMass
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
@@ -44,16 +45,16 @@ lemma exists_inner_weightedChain_eq_rallisProduct
       ∀ (t : I) (x : V) (y : U),
         inner ℂ (weightedChain w a t 0 m (j 0 x)) (weightedChain w a t 0 m (j 0 (s y))) =
           κ t * ((w t 0 : ℂ) * w t 1 ^ m / w t m) / (r t) ^ m *
-            inner ℂ x (s (((List.range m).map (S t)).prod y)) := by
+            inner ℂ x (s (ThetaLift.rallisProduct m (S t) y)) := by
   obtain ⟨κ, hκ, h_inner⟩ := exists_inner_weightedChain_eq h_tri h_moduli
     (fun t i ↦ (r t)⁻¹ • S t i) hC hS m 0 (zero_add m)
   refine ⟨κ, hκ, fun t x y ↦ ?_⟩
   have h_prod : ((List.range' 0 m).map fun i ↦ (r t)⁻¹ • S t i).prod =
-      (r t)⁻¹ ^ m • ((List.range m).map (S t)).prod := by
-    simpa [Function.comp_def, ← List.range_eq_range'] using
+      (r t)⁻¹ ^ m • ThetaLift.rallisProduct m (S t) := by
+    simpa [ThetaLift.rallisProduct, Function.comp_def, ← List.range_eq_range'] using
       (List.smul_prod ((List.range m).map (S t)) (r t)⁻¹).symm
   have h_map : s (((List.range' 0 m).map fun i ↦ (r t)⁻¹ • S t i).prod y) =
-      (r t)⁻¹ ^ m • s (((List.range m).map (S t)).prod y) := by
+      (r t)⁻¹ ^ m • s (ThetaLift.rallisProduct m (S t) y) := by
     rw [h_prod, LinearMap.smul_apply, map_smul]
   rw [div_eq_mul_inv _ (r t ^ m), mul_assoc _ (r t ^ m)⁻¹, ← inv_pow,
     ← inner_smul_right, ← h_map]

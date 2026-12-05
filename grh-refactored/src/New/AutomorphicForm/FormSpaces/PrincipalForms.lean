@@ -33,11 +33,38 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
+namespace AutomorphicForm
+
+/-- An order-`B` cusp kernel follows from gap `2 * B` when the rank contribution
+to the gap threshold is at most `B`. -/
+lemma isCuspKernel_typeKernel_of_hasGap_two_mul {E n : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] [Nonempty n] {s : n → ℤˣ} {B : ℕ}
+    (l : NumberField.InfinitePlace E → n → ℤ) (h_size : 500 * Fintype.card n ^ 3 ≤ B)
+    (h_gap : ∀ v, (toHCParam s (l v)).HasGap (2 * B)) :
+    IsCuspKernel B (typeKernel (E := E) l s) := by
+  refine isCuspKernel_typeKernel fun v ↦ (h_gap v).mono ?_
+  simp only [gapThreshold]
+  omega
+
+/-- For a parameter of sufficiently large gap, the space of forms of trivial
+character at an open level is finite-dimensional. -/
+lemma finite_levelFormSubmodule_of_hasGap_two_mul {E n : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] [Nonempty n] {s : n → ℤˣ} {B : ℕ}
+    (V : Space E n s) (l : NumberField.InfinitePlace E → n → ℤ)
+    (K : OpenSubgroup (Gf E n)) (h_size : 500 * Fintype.card n ^ 3 ≤ B)
+    (h_gap : ∀ v, (toHCParam s (l v)).HasGap (2 * B)) :
+    Module.Finite ℂ (V.levelFormSubmodule (typeKernel l s) K.toSubgroup 1) :=
+  V.finite_levelSpace (isCuspKernel_typeKernel_of_hasGap_two_mul l h_size h_gap) K
+
+end AutomorphicForm
+
+/-! ## Standard data -/
+
 namespace New.Data
 
 open Ideal Seesaw
 
-variable {P : Parameters} (D : Data P) (ϑ : D.TameChar) (j : ℕ) {s : D.RowIndex → ℤˣ}
+variable {P : Parameters} (D : Data P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) {s : D.RowIndex → ℤˣ}
   (V : Space D.E D.RowIndex s) {w : FinPlace D.E}
 
 /-- The forms on `V` fixed by `D.chosenLevel` with trivial character, using
@@ -79,18 +106,19 @@ variable {s : D.RowIndex → ℤˣ}
 has gap `D.gap` for the signs `s`, then the product kernel `typeKernel D.paramW s` is a cusp kernel
 of order `D.halfGap`, half the gap. -/
 theorem isCuspKernel_typeKernel_paramW [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap] :
-    IsCuspKernel D.halfGap (FormKernel.ofHC D.paramW s) := by
-  -- `isCuspKernel_typeKernel` asks for the gap `500 r³ + halfGap`, and `500 r³ ≤ halfGap`.
-  have h_size : 500 * D.r ^ 3 ≤ D.halfGap := D.nat_le_of_hasLogBound
-  refine isCuspKernel_typeKernel fun v ↦ (hs v).mono ?_
-  rw [gapThreshold, card_rowIndex, gap]
-  omega
+    IsCuspKernel D.halfGap (FormKernel.ofHC D.paramW s) :=
+  AutomorphicForm.isCuspKernel_typeKernel_of_hasGap_two_mul D.paramW
+    (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 500 * D.r ^ 3 ≤ D.halfGap))
+    hs
 
 variable [∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap] in
 /-- If at each infinite place 2ς is a parameter of gap h for the signs s of V, the forms on V of
 parameter ς and principal level at the chosen places make up a finite-dimensional space. -/
 instance {V : Space D.E D.RowIndex s} : Module.Finite ℂ (D.PrincipalForm V) :=
-  V.finite_levelSpace D.isCuspKernel_typeKernel_paramW ⟨levelOf D.chosenPlace ⊥, isOpen_levelOf⟩
+  AutomorphicForm.finite_levelFormSubmodule_of_hasGap_two_mul (B := D.halfGap) V D.paramW
+    ⟨levelOf (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) ⊥, isOpen_levelOf⟩
+    (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 500 * D.r ^ 3 ≤ D.halfGap))
+    (inferInstanceAs (∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap))
 
 end RowKernel
 

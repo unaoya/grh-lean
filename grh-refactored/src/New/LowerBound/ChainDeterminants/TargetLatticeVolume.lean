@@ -24,7 +24,7 @@ variable {P : Parameters} {D : Data P}
 
 /-- For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms
 `D.TargetForm`. -/
-lemma injective_lift_targetLattice (ϑ : D.MFoldTwist) :
+lemma injective_lift_targetLattice (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) :
     Function.Injective (D.targetLattice.lift ϑ) :=
   (D.lowerChainAtLevel_injective ϑ).comp D.TargetForm.injective_subtype
 

@@ -98,6 +98,17 @@ noncomputable def _root_.AutomorphicForm.LevelPlaces.levelModulus (c : ℕ) (b :
     obtain ⟨⟨i, hi⟩, ⟨j, hj⟩⟩ := And.intro (h_place w hw) (h_place (star w) hw')
     exact h_conj i j (by rw [hi, hj])
 
+/-- A positive power of a nonempty chosen level contributes a place to the modulus. -/
+lemma _root_.AutomorphicForm.LevelPlaces.nonempty_levelModulus_places
+    [Nonempty S.ChosenIndex] (c : ℕ) [NeZero c] (b : Bool) :
+    Nonempty (S.levelModulus c b).places := by
+  obtain ⟨i⟩ := ‹Nonempty S.ChosenIndex›
+  refine ⟨S.chosenPlace i, ?_⟩
+  calc
+    (S.levelModulus c b).ideal ≤ (∏ j, (S.chosenPlace j).asIdeal) ^ c := mul_le_left
+    _ ≤ ∏ j, (S.chosenPlace j).asIdeal := pow_le_self NeZero.out
+    _ ≤ (S.chosenPlace i).asIdeal := Rows.prod_places_le_iff.2 ⟨i, rfl⟩
+
 open AutomorphicForm.LevelPlaces in
 /-- The modulus M·Q is the product of the chosen places and the twist places of S. -/
 lemma _root_.AutomorphicForm.LevelPlaces.ideal_levelModulus_one :

@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.HeckeColength.Pieri.RootLemma
-public import New.LinearAlgebra.AdjugateConjugation
+public import Foundations.LinearAlgebra.General.LinearAlgebra.AdjugateConjugation
 public import Foundations.LinearAlgebra.InterlacingGeometry.RootVectors
 
 /-!
@@ -67,7 +67,7 @@ powers for `GL₂` over finite fields.
 [Ghate and Jana, Modular representations of GL₂ over finite fields using calculus](https://arxiv.org/abs/2308.10246).
 -/
 
-open New FormalSeries MatrixAlgebra SchurModule
+open FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 

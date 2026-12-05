@@ -14,86 +14,92 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 open GoodTwists
 
-namespace New.Selmer
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
-open GoodTwists.Selmer
+namespace GoodTwists.Selmer
 
-variable {p : ℕ} [ThePrime p] {P : Parameters} {D : Data P}
+open CyclotomicTower.Parameters NumberField
 
-/-- Let `D` be the data of the construction with parameters `P`, so that `D.m` is the number of
-lifts and `D.r` the rank of the target, and let `1 ≤ j ≤ D.m`, `1 ≤ t ≤ 4 * D.r + 2`. Let
-`s = D.towerExp`
-be the exponent with `2 ^ s = D.m ^ 22`. The number `P.q₂ s` is a multiple of `P.q₀ ^ s` and is the
-order of the fixed residue field characters `D.chiMLocal` at the chosen places of `D.E` above the
-level. It does not divide `j * t` times a power of `p`. -/
-lemma not_q₂_dvd_mul_pow_mul {j t : ℕ} (hj : j ∈ Set.Icc 1 D.m)
-    (ht : t ∈ Set.Icc 1 (4 * D.r + 2)) (b : ℕ) : ¬P.q₂ D.towerExp ∣ j * (p ^ b * t) := by
-  -- For a prime `q ≠ p` dividing `q₀` we would get `q ^ D.towerExp ∣ j * t`, but
-  -- `0 < j * t < q ^ D.towerExp`.
+/-- A short positive exponent times a power of the coefficient prime cannot be
+divisible by the tame order. Formerly `New.Selmer.not_q₂_dvd_mul_pow_mul`. -/
+lemma not_q₂_dvd_mul_pow_mul {P : Parameters} {stage p maxRank liftCount j t : ℕ} [ThePrime p]
+    (h_size : liftCount * (4 * maxRank + 2) < 2 ^ stage)
+    (hj : j ∈ Set.Icc 1 liftCount) (ht : t ∈ Set.Icc 1 (4 * maxRank + 2)) (b : ℕ) :
+    ¬P.q₂ stage ∣ j * (p ^ b * t) := by
   intro h_dvd
-  -- one of the primes `2` and `5`, which divide `1680` and hence `q₀`
-  obtain ⟨q, hpℓ, hp_prime, hp_dvd⟩ : ∃ q : ℕ, q ≠ p ∧ q.Prime ∧ q ∣ P.q₀ := by
+  -- One of the primes `2` and `5` differs from `p`, and both divide `q₀`.
+  obtain ⟨q, hqp, hq_prime, hq_dvd⟩ : ∃ q : ℕ, q ≠ p ∧ q.Prime ∧ q ∣ P.q₀ := by
     by_cases h_two : 2 = p
     · exact ⟨5, by omega, Nat.prime_five, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
     · exact ⟨2, h_two, Nat.prime_two, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
-  have h_lt : j * t < q ^ D.towerExp :=
-    calc j * t ≤ D.m * (4 * D.r + 2) := Nat.mul_le_mul hj.2 ht.2
-      _ < 2 ^ D.towerExp := D.nat_lt_of_hasLogBound
-      _ ≤ q ^ D.towerExp := Nat.pow_le_pow_left hp_prime.two_le _
-  have h_pow_dvd : q ^ D.towerExp ∣ p ^ b * (j * t) :=
-    calc q ^ D.towerExp ∣ P.q₂ D.towerExp := by
-          grw [hp_dvd.mul_right P.d, Parameters.q₂, ← le_self_add]
+  have h_lt : j * t < q ^ stage :=
+    calc j * t ≤ liftCount * (4 * maxRank + 2) := Nat.mul_le_mul hj.2 ht.2
+      _ < 2 ^ stage := h_size
+      _ ≤ q ^ stage := Nat.pow_le_pow_left hq_prime.two_le _
+  have h_pow_dvd : q ^ stage ∣ p ^ b * (j * t) :=
+    calc q ^ stage ∣ P.q₂ stage := by
+          grw [hq_dvd.mul_right P.d, Parameters.q₂, ← le_self_add]
       _ ∣ j * (p ^ b * t) := h_dvd
       _ = p ^ b * (j * t) := mul_left_comm _ _ _
   exact Nat.not_dvd_of_pos_of_lt (mul_pos hj.1 ht.1) h_lt
-    ((Nat.coprime_pow_primes D.towerExp b hp_prime Fact.out hpℓ).dvd_mul_left.1 h_pow_dvd)
+    ((Nat.coprime_pow_primes stage b hq_prime Fact.out hqp).dvd_mul_left.1 h_pow_dvd)
 
-end New.Selmer
+/-- The size bound gives avoidance of all the short tame powers at once.
+Formerly `New.Data.avoidsShortTamePowers`. -/
+lemma avoidsShortTamePowers_of_mul_lt {P : Parameters} {stage p maxRank liftCount : ℕ} [ThePrime p]
+    (h_size : liftCount * (4 * maxRank + 2) < 2 ^ stage) :
+    AvoidsShortTamePowers (P.q₂ stage) p maxRank liftCount :=
+  fun _ hj _ ht b ↦ not_q₂_dvd_mul_pow_mul h_size hj ht b
 
-namespace New.Data
-
-open Selmer
-
-variable {P : Parameters} (D : Data P)
-
-/-- The ranks and number of lifts used in the bounds for the standard family. -/
-def liftRankBounds : LiftRankBounds :=
-  ⟨D.r, D.t, D.m, D.k⟩
-
-lemma liftRank_pow_three : ∃ a : ℕ, D.liftRankBounds.r = 3 ^ (a + 1) :=
-  ⟨rankPowerIndex 3 D.r, D.ternaryPowerIndex_spec⟩
-
-/-- The high weights and half their separation in the standard family. -/
-noncomputable def liftWeightSchedule : LiftWeightSchedule D.E :=
-  ⟨D.halfGap, D.liftWeight⟩
-
-/-- The principal level and the selected half of its places in the standard family. -/
-noncomputable def liftLevel : LiftLevel D.E :=
-  ⟨D.levelPrime, {w | D.IsChosen w}⟩
-
-lemma liftLevel_isSplit : D.liftLevel.IsSplit where
-  levelPrime_prime := D.levelPrime_prime
-  levelPrime_injective := D.levelPrime_injective
-  chosen_conj_disjoint _ hw := (hw : D.IsChosen _).not_star
-  chosen_above_level _ hw := (hw : D.IsChosen _).mem_placesAboveM
-  above_level_chosen_or_conj _ _ hi :=
-    or_iff_not_imp_left.2 ((D.isChosen_star_iff hi).2)
-  norm_eq_levelPrime _ _ := D.q_eq_levelPrime
-
-lemma hasLiftTameOrder : HasLiftTameOrder D.liftLevel D.chiMLocal (P.q₂ D.towerExp) where
-  orderOf_at_chosen _ hw := D.orderOf_chiMLocal hw
+/-- The tame character has the required order for the given level.
+Formerly `New.Data.hasLiftTameOrder`. -/
+lemma hasLiftTameOrder_of_orderOf_eq {E : Type} [Field E] [NumberField E]
+    {P : Parameters} {stage : ℕ} {level : LiftLevel E}
+    {χ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (h_order : ∀ w ∈ level.chosenPlaces, orderOf (χ w) = P.q₂ stage)
+    (h_dvd : ∀ i, (P.q₂ stage) ^ 2 ∣ level.levelPrime i - 1) :
+    HasLiftTameOrder level χ (P.q₂ stage) where
+  orderOf_at_chosen := h_order
   three_dvd := dvd_pow ((Nat.dvd_trans (by norm_num) P.dvd_q₀).mul_right P.d) (by omega)
-  sq_dvd_levelPrime := D.dvd_levelPrime_sub_one
+  sq_dvd_levelPrime := h_dvd
 
-lemma liftLevel_commonInertiaOrder :
-    D.liftLevel.IsCommonInertiaOrder D.liftRankBounds.r D.chosenGroupOrder where
-  pos := Nat.pos_of_ne_zero (NeZero.ne _)
+section SplitGenerator
+
+variable {P : Parameters} {stage : ℕ} {a : 𝓞 (P.E stage)} {q : Fin 2 → ℕ}
+  [∀ i, Fact (q i).Prime]
+  (h_split : ∀ i, q i ≡ 1 [MOD P.q₁ stage * P.d])
+  (h_norm : ∀ i, a * star a = q i * q i.rev ∧ (q i).Coprime (q i.rev))
+
+include h_split h_norm in
+/-- The prime divisors of the generator define a split level.
+Formerly `New.Data.liftLevel_isSplit`. -/
+lemma liftLevel_isSplit_of_generator (h_injective : Function.Injective q) :
+    (⟨q, {w | a ∈ w.asIdeal}⟩ : LiftLevel (P.E stage)).IsSplit where
+  levelPrime_prime i := Fact.out
+  levelPrime_injective := h_injective
+  chosen_conj_disjoint _ hw := not_mem_star_of_mem h_split h_norm hw
+  chosen_above_level := by
+    intro w hw
+    have h_product : a * star a = (q 0 * q 1 : ℕ) := by
+      have h_rev : (0 : Fin 2).rev = 1 := by decide
+      simpa only [Nat.cast_mul, h_rev] using (h_norm (0 : Fin 2)).1
+    have h_range : w ∈ Set.range (FinPlace.ofAbovePrimeDividing a q) := by
+      rw [FinPlace.range_ofAbovePrimeDividing h_product]
+      exact hw
+    obtain ⟨⟨i, _, _, hi⟩, rfl⟩ := h_range
+    exact ⟨i, hi⟩
+  above_level_chosen_or_conj _ _ hi :=
+    or_iff_not_imp_left.2 (divides_star_iff_ofAbovePrimeDividing h_split h_norm hi).2
+  norm_eq_levelPrime _ i := q_eq_of_modEq_one (h_split i)
+
+include h_split h_norm in
+/-- The product of residue group orders is a common inertia order up to the
+allowed rank. Formerly `New.Data.liftLevel_commonInertiaOrder`. -/
+lemma liftLevel_commonInertiaOrder_of_generator {maxRank rank : ℕ} (h_rank : maxRank ≤ rank) :
+    (⟨q, {w | a ∈ w.asIdeal}⟩ : LiftLevel (P.E stage)).IsCommonInertiaOrder maxRank
+      (residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) rank) where
+  pos := NeZero.pos _
   pow_sub_one_dvd _ _ hd hd_le :=
-    levelPrime_pow_sub_one_dvd_chosenGroupOrder D
-      ⟨hd, hd_le.trans (D.nat_le_of_hasLogBound : D.r ≤ D.r * D.t)⟩
+    levelPrime_pow_sub_one_dvd_residueLinearGroupOrder h_split h_norm ⟨hd, hd_le.trans h_rank⟩
 
-lemma avoidsShortTamePowers (p : ℕ) [ThePrime p] :
-    AvoidsShortTamePowers (P.q₂ D.towerExp) p D.liftRankBounds.r D.liftRankBounds.m :=
-  fun _ hj _ hu b ↦ not_q₂_dvd_mul_pow_mul (D := D) hj hu b
+end SplitGenerator
 
-end New.Data
+end GoodTwists.Selmer

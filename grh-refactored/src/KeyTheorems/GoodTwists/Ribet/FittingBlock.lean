@@ -15,7 +15,7 @@ determinants.
 Source: new. Trace ideals and common Ribet elements for the families of this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -264,19 +264,20 @@ lemma orderedFactorProduct_spec {Λ A B E I : Type} [CommRing Λ] [Ring A] [Ring
     rw [List.map_map]
     exact List.mem_map.mpr ⟨x, hx, hψ x⟩
 
-/-- Evaluate the product that vanishes on all characters except `η e`, then scale by `w`. -/
-noncomputable def characterIsolator {Λ A E : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
+/-- Evaluate `∏ k ≠ e, (X - C (η k a))` at `a` and scale by `w`.
+The former name `characterIsolator` referred to its vanishing under the other characters. -/
+noncomputable def scaledOtherCharacterRootProduct {Λ A E : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
     [Fintype E] [DecidableEq E] (η : E → A →ₐ[Λ] Λ) (a : A) (e : E) (w : Λ) : A :=
   w • aeval a (∏ k ∈ ({e}ᶜ : Finset E), (X - Polynomial.C (η k a)))
 
-/-- The isolator has the prescribed value if `w` is the given quotient. -/
-lemma characterIsolator_spec {Λ A E : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
+/-- The scaled product takes the value `c` under `η e` and vanishes under the other characters. -/
+lemma scaledOtherCharacterRootProduct_spec {Λ A E : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
     [Fintype E] [DecidableEq E] (η : E → A →ₐ[Λ] Λ) (a : A) {e : E} {c w : Λ}
     (hw : c = (∏ k ∈ ({e}ᶜ : Finset E), (η e a - η k a)) * w) (e' : E) :
-    η e' (characterIsolator η a e w) = if e' = e then c else 0 := by
-  have h_value : η e' (characterIsolator η a e w) =
+    η e' (scaledOtherCharacterRootProduct η a e w) = if e' = e then c else 0 := by
+  have h_value : η e' (scaledOtherCharacterRootProduct η a e w) =
       w * ∏ k ∈ {e}ᶜ, (η e' a - η k a) := by
-    rw [characterIsolator, map_smul, ← aeval_algHom_apply]
+    rw [scaledOtherCharacterRootProduct, map_smul, ← aeval_algHom_apply]
     simp
   rw [h_value]
   split_ifs with he
@@ -304,7 +305,7 @@ lemma exists_sum_mul_det_of_mem_fittingIdeal_map {R ι M : Type} [CommRing R] [F
   exact ⟨l, w, B, B', hB', hB'_eq, by simp [hB_det, ← hw]⟩
 
 /-- The ideal spanned by the monomials that do not divide `∏ X j`. -/
-noncomputable abbrev nonDivisorIdeal (O J : Type) [CommRing O] [Fintype J] :
+noncomputable def nonDivisorIdeal (O J : Type) [CommRing O] [Fintype J] :
     Ideal (MvPolynomial J O) :=
   restrictSupportIdeal O (Set.Iic (∑ j : J, Finsupp.single j 1))ᶜ (isLowerSet_Iic _).compl
 
@@ -543,8 +544,9 @@ lemma exists_unit_row {O G : Type} [CommRing O] [DVR O] {Λ A W S₀ : Type} [Co
   exact ⟨w, hw, fun j ↦ by simpa [hE, Pi.single_apply] using congrFun hw_eq j⟩
 
 /-- Subtract the linear combination `∑ i : S₀, w (inr (inl i)) • ν i` from the row `w`.
-The coefficients are the coordinates of `w` in the middle block. -/
-def clearPivotRow {A W S₀ S : Type} [Ring A] [Fintype S₀]
+The coefficients are the coordinates of `w` in the middle block.
+The former name `clearPivotRow` referred to eliminating the middle coordinates using pivot rows. -/
+def subCoordinateLinearCombination {A W S₀ S : Type} [Ring A] [Fintype S₀]
     (ν : S₀ → W ⊕ S₀ ⊕ S → A) (w : W ⊕ S₀ ⊕ S → A) : W ⊕ S₀ ⊕ S → A :=
   w - ∑ i : S₀, w (inr (inl i)) • ν i
 
@@ -552,18 +554,18 @@ def clearPivotRow {A W S₀ S : Type} [Ring A] [Fintype S₀]
 vectors on the `S₀`-coordinates. Subtracting multiples of them turns a row `w ∈ N` into a row of `N`
 that is zero under `η` on the `S₀`-coordinates; on the `S`-coordinates it is the result of
 eliminating the `S₀`-coordinates of `w` by the `ν i`. -/
-lemma clearPivotRow_spec {Λ A W S₀ S : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
+lemma subCoordinateLinearCombination_spec {Λ A W S₀ S : Type} [CommRing Λ] [Ring A] [Algebra Λ A]
     [Fintype S₀] [DecidableEq S₀] [Fintype S] [DecidableEq S] (η : A →ₐ[Λ] Λ)
     {N : Submodule A (W ⊕ S₀ ⊕ S → A)} {ν : S₀ → W ⊕ S₀ ⊕ S → A} (hν : ∀ i : S₀, ν i ∈ N)
     (hν_eq : ∀ i j : S₀, η (ν i (inr (inl j))) = if j = i then 1 else 0)
     {w : W ⊕ S₀ ⊕ S → A} (hw : w ∈ N) :
-    let w' := clearPivotRow ν w
+    let w' := subCoordinateLinearCombination ν w
     w' ∈ N ∧ (∀ i : S₀, η (w' (inr (inl i))) = 0) ∧
       (fun j : S ↦ η (w' (inr (inr j)))) =
         vecMulLinear
           (fromRows (-of fun (i : S₀) (j : S) ↦ η (ν i (inr (inr j)))) (1 : Matrix S S Λ))
           fun l : S₀ ⊕ S ↦ η (w (inr l)) := by
-  dsimp only [clearPivotRow]
+  dsimp only [subCoordinateLinearCombination]
   refine ⟨sub_mem hw (sum_mem fun i _ ↦ N.smul_mem _ (hν i)), fun i ↦ ?_, funext fun j ↦ ?_⟩
   · simp [hν_eq]
   · simp [vecMul_eq_sum, one_apply, sub_eq_neg_add]

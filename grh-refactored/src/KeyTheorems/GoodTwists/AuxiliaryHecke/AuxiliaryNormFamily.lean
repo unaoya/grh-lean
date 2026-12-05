@@ -60,7 +60,7 @@ of p-adic groups I, 1980; Clozel–Harris–Taylor, Automorphy for some l-adic l
 §3.4), 2008.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace New.Patching
 end New.Patching
@@ -218,22 +218,22 @@ theorem _root_.Selmer.Patching.BaseLevel.tameTraceDerivative_spec (hQ : ∀ j : 
     have q_one : ((Q.place j).q : R) = 1 := by
       simpa [(FinPlace.one_lt_q _).le, sub_eq_zero]
         using hσ_char.symm.dvd.trans (Q.dvd_q_sub_one j).natCast
-    rw [← tameTrace_one]
-    calc _ = -(σ (cosetNorm ρ K) * σ (B ZMod.valMinAbs * heckeAction (tameTrace Q hN j 1 g)) *
+    rw [← traceDiffAtTameGenerator_one]
+    calc _ = -(σ (cosetNorm ρ K) * σ (B ZMod.valMinAbs * heckeAction (traceDiffAtTameGenerator Q hN j 1 g)) *
             σ (cosetNormInv ρ K)) := by
           simp only [tameTraceDerivative, cosetDerivative, Nat.succ_sub_one, neg_mul, map_neg,
             map_mul, mul_assoc]
-          rw [← (comm (tameTrace Q hN j 1 g)).eq]
+          rw [← (comm (traceDiffAtTameGenerator Q hN j 1 g)).eq]
       _ = -(σ (cosetNorm ρ K * weightedSum (D.lineRep Q j) P.indLine ZMod.valMinAbs *
-            cosetNormInv ρ K) * σ (heckeAction (tameTrace Q hN j poly g))) := by
-          rw [map_aevalHecke_valMinAbs_mul_tameTrace hQ hN ha hB hσ]
+            cosetNormInv ρ K) * σ (heckeAction (traceDiffAtTameGenerator Q hN j poly g))) := by
+          rw [map_aevalHecke_valMinAbs_mul_traceDiffAtTameGenerator hQ hN ha hB hσ]
           simp only [map_mul, mul_assoc, (comm _).eq]
-      _ = -σ (weightedSum ρ P.indDet ZMod.valMinAbs * heckeAction (tameTrace Q hN j poly g)) := by
+      _ = -σ (weightedSum ρ P.indDet ZMod.valMinAbs * heckeAction (traceDiffAtTameGenerator Q hN j poly g)) := by
           rw [lineRep, map_cosetNorm_mul_weightedSum_mul_cosetNormInv ρ hσ_char, P.transfer_indLine,
             map_mul]
       _ = -(σ ((ρ P.diamond - 1) * weightedSum ρ P.indDet ZMod.valMinAbs) *
             σ (heckeAction (traceElement hN poly (Q.frobData j).frob g))) := by
-          rw [weightedSum_indDet_mul_tameTrace hQ hN ha, map_mul]
+          rw [weightedSum_indDet_mul_traceDiffAtTameGenerator hQ hN ha, map_mul]
       _ = _ := by
           rw [map_sub_one_mul_weightedSum_valMinAbs ρ hσ_char _ P.indDet_diamond,
             map_traceElement_sub_pow_mul Q hN σ q_one H t' g, neg_mul, neg_neg, map_mul]

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.NumberTheory.MulChar.Lemmas
-public import New.LowerBound.GridPaths.Paths
+public import AutomorphicTheory.ThetaLift.Grid.Paths
 
 /-!
 # Matrices and determinant characters on the edges of the grids
@@ -14,7 +14,7 @@ nodes act on the tuples, and the edge characters give a multiplicative factor fo
 Source: known.
 -/
 
-open Finset Matrix New.Data
+open Finset Matrix
 
 @[expose] public section
 

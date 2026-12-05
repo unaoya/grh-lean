@@ -4,7 +4,7 @@ public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.Predicte
 
 /-! # The summed deduction in the predicted divisibility -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

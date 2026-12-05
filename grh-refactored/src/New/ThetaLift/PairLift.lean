@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
-public import New.ThetaLift.PairLifts.PairLiftGaloisEquivariance
+public import AutomorphicTheory.ThetaLift.DescentPair.PairLiftGaloisEquivariance
 
 /-!
 # The pair lift and its norm

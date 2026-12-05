@@ -21,12 +21,33 @@ namespace ThetaLift
 
 open Real Submodule
 
-variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+/-- The ratio of an algebraic part to the squared norm of a lift.
+The former name `New.Data.untwistedNormMultiplier` referred to the integral
+algebraic part of the empty-row pair and the norm of the untwisted main lift. -/
+noncomputable def algebraicPartDivNormSq {V : Type} [Norm V]
+    (algebraicPart : ℂ) (φ : V) : ℂ :=
+  algebraicPart / (‖φ‖ : ℂ) ^ 2
+
+variable {V : Type} [NormedAddCommGroup V]
 
 /-- Weight the inverse squared norm of a lift by an integral scalar and a
 test coefficient with its complex conjugate. -/
 noncomputable def testFormReciprocal (Q : ℕ) (A c : ℂ) (φ : V) : ℂ :=
   (Q : ℂ) * (A * (c * star c)) / (‖φ‖ : ℂ) ^ 2
+
+/-- At modulus norm one the coefficient and its conjugate multiply the ratio of the
+algebraic part to the squared norm. -/
+lemma testFormReciprocal_one (A c : ℂ) (φ : V) :
+    testFormReciprocal 1 A c φ = algebraicPartDivNormSq A φ * (c * star c) := by
+  simp only [testFormReciprocal, algebraicPartDivNormSq, Nat.cast_one, one_mul, div_mul_eq_mul_div]
+
+/-- The test-form reciprocal is nonzero when its scalar factors and its lift are nonzero. -/
+lemma testFormReciprocal_ne_zero {Q : ℕ} {A c : ℂ} {φ : V}
+    (hQ : Q ≠ 0) (hA : A ≠ 0) (hc : c ≠ 0) (hφ : φ ≠ 0) :
+    testFormReciprocal Q A c φ ≠ 0 := by
+  simp [testFormReciprocal, hQ, hA, hc, hφ]
+
+variable [InnerProductSpace ℂ V]
 
 /-- Bound the normalized reciprocal from pairings with two test forms. The
 conjugate pairing estimates control the product of the test coefficients,

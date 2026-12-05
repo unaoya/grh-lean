@@ -1,73 +1,94 @@
 module
 
-public import New.NumberTheory.Marked.MarkedPlaces
 public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
+public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
 
-/-!
-# Bounds for the low columns inducing marked places
--/
+/-! # Bounds for the low columns inducing marked places -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open CyclotomicTower Finset MatrixAlgebra Nat NumberFields SchurModule
 
 @[expose] public section
 
-noncomputable section
+namespace SchurModule
 
-namespace New.Data
+variable (P : Parameters) {s p : ℕ} [Fact p.Prime] [PadicPlace p]
+  (residueClass : P.Φ s →* (ZMod P.q₀)ˣ) (k t gap N m a : ℕ) (A B S : Finset (P.Φ s)) (W firstWeight : P.Φ s → ℕ) (x x₁ : ℝ)
 
-/-! ## The cost of the low columns at the places inducing `Λ` -/
+local notation "columns" => columnCountsAt k t gap firstWeight (firstRowExcessAt A a)
 
-section LowColumns
+variable (hm : 2 ≤ m) (hx₁ : 0 < x₁)
+  (h_a : ∀ v, v ∈ A ↔ residueClass v = 1)
+  (h_b : ∀ v ∈ B, residueClass v = -1)
+  (h_mark : ∀ v ∈ S, ∃ u ∈ A, inducedPlace (p := p) v = inducedPlace (p := p) u)
+  (h_weight : ∀ v, (W v : ℝ) = a / (if v ∈ B then x else x₁))
+  (h_inert : chiK P.d p = -1)
+  (h_odd : Odd (orderOf (residueClass (P.placeOfInt s (-(p : ℤ))))))
+  (h_order : orderOf (residueClass (P.placeOfInt s (-(p : ℤ)))) ≤ p.clog m)
+  (h_first : ∀ v ∈ S, (firstWeight v : ℝ) ≤ W v + x ^ 42)
+  (h_budget : x ^ 42 + N * gap ≤ x ^ 60)
+  (h_small : (p.clog m : ℝ) * ((a : ℝ) / x₁ + x ^ 60) ≤ (a : ℝ) / m / m)
+  (h_large : x ^ 60 ≤ (a : ℝ) / p / m)
 
-open Finset Real Nat
+include hm hx₁ h_a h_b h_mark h_weight h_inert h_odd h_order h_first h_budget h_small h_large
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [q : Fact p.Prime] {j : ℕ}
+/-- A place above a marked prime has the small weight. If the prime is at least the
+number of lifts, its orbit stays in the a-places and contributes the long-row credit. -/
+lemma clog_mul_lowColumnCount_at_markedPlace_le (v : P.Φ s) (hv : v ∈ S) :
+    (p.clog m : ℝ) * lowColumnCount columns N v ≤
+      (a : ℝ) / p / m + (if v ∈ A then (a : ℝ) / x₁ else 0) := by
+  obtain ⟨u, hu, h_same⟩ := h_mark v hv
+  obtain ⟨i, hi⟩ := (inducedPlace_eq_or_star_iff h_inert v u).1 (.inl h_same)
+  let c := residueClass (P.placeOfInt s (-p))
+  have h_class : residueClass v = c ^ i := by
+    rw [hi, map_mul, map_pow, (h_a u).1 hu, mul_one]
+  have h_order_one : c ^ orderOf c = 1 := pow_orderOf_eq_one c
+  have h_nb : v ∉ B := by
+    intro h_mem
+    have h_neg : c ^ i = -1 := h_class.symm.trans (h_b v h_mem)
+    have h_bad : (1 : (ZMod P.q₀)ˣ) = -1 := by
+      calc
+        1 = (c ^ orderOf c) ^ i := by rw [h_order_one, one_pow]
+        _ = (c ^ i) ^ orderOf c := pow_right_comm _ _ _
+        _ = -1 := by
+          rw [h_neg]
+          exact h_odd.neg_one_pow (α := (ZMod P.q₀)ˣ)
+    exact P.d_pow_ne_neg_one 0 (by simpa using congrArg Units.val h_bad)
+  have h_low := lowColumnsAt_le k t gap a A firstWeight N v (W v) x (h_first v hv) h_budget
+  rw [h_weight v, ite_eq_right h_nb] at h_low
+  refine (mul_le_mul_of_nonneg_left h_low (Nat.cast_nonneg _)).trans ?_
+  obtain hpm | hmp := le_total p m
+  · have hp : (0 : ℝ) < p := Nat.cast_pos.2 (Fact.out : p.Prime).pos
+    have h_credit : 0 ≤ (if v ∈ A then (a : ℝ) / x₁ else 0) := by
+      split_ifs
+      · exact div_nonneg (Nat.cast_nonneg _) hx₁.le
+      · exact le_rfl
+    calc
+      _ ≤ (a : ℝ) / m / m := h_small
+      _ ≤ (a : ℝ) / p / m :=
+        div_le_div_of_nonneg_right
+          (div_le_div_of_nonneg_left (Nat.cast_nonneg _) hp (Nat.cast_le.2 hpm)) (Nat.cast_nonneg _)
+      _ ≤ _ := le_add_of_nonneg_right h_credit
+  · have h_one : p.clog m = 1 := clog_eq_one hm hmp
+    have h_order_le : orderOf c ≤ 1 := h_order.trans_eq h_one
+    have h_order_pos : 0 < orderOf c := h_odd.pos
+    have h_order_eq : orderOf c = 1 := by omega
+    have hc : c = 1 := by simpa only [h_order_eq, pow_one] using h_order_one
+    have ha : v ∈ A := (h_a v).2 (by rw [h_class, hc, one_pow])
+    rw [h_one, Nat.cast_one, one_mul, ite_eq_left ha]
+    linarith
 
-/-- Let `j < m`, the number of lifts, and let the set `Λ` of primes of `E` be marked: it is disjoint
-from its conjugate, its primes are induced by a-places, and `p < x₁` is exceptional. Let `L` be the
-number of low columns, those of height below the rank `n_{j+1}` and other than `1`, in the diagrams
-`D.columnCount` at the places that induce a prime of `Λ`. Let `r = ceilLogLifts p` be least with
-`m ≤ p ^ r`, and `ν_p = transferExponent p = r f (n_m + r)`, where `f` is the number of infinite
-places and `n_i = D.n i`. Then `#Λ ν_p + r L` is at most `loss p / m`, plus `a / x₁` for each
-a-place inducing a prime of `Λ`. Here `a = x b` is the product of two scales of the data, and
-`loss p` is `f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
-lemma IsMarked.card_mul_transferExponent_add_sum_lowColumns_le (hj : j < D.m) [PadicPlace p]
-    {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) :
-    #Λ * D.transferExponent p + D.ceilLogLifts p * ∑ σ ∈ placesInducing Λ, lowColumnCount D.columnCount (D.n (j + 1)) σ ≤
-      D.loss p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) := by
-  -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
-  have hp_size : D.HasLogUpper p D.logX₁ :=
-    D.hasLogUpper_of_le_of_nonneg hΛ.isSmallNonsplit.1.le p.cast_nonneg
-  have hp : 0 < p := q.1.pos
-  have h_place (σ : D.Φ) (hσ : σ ∈ placesInducing Λ) :
-      D.ceilLogLifts p * (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ) ≤ D.a / p / D.m + ite (σ ∈ D.aPlaces) (D.a / D.x₁)
-        0 := by
-    obtain ⟨h_inert, -, h_odd, h_order⟩ := hΛ.isExceptional
-    -- A place inducing a prime of `Λ` is not a b-place, so it has about `a / x₁` low columns.
-    grw [lowColumns_le hj σ, hΛ.cast_weight_eq σ (.inl (by simpa using hσ))]
-    obtain hpm | hmp := le_total p D.m
-    · grw [hpm]
-      split <;> simpa using D.le_of_hasLogBound
-    · -- Here `ceilLogLifts p = 1`, so the odd number `o₀ p ≤ ceilLogLifts p` is `1`: the orbit of
-      -- the a-place that induces `inducedPlace σ` under `-p` consists of a-places, and `σ` lies on
-      -- it.
-      have h_one : D.ceilLogLifts p = 1 := clog_eq_one D.nat_le_of_hasLogBound hmp
-      have h_aPlace : σ ∈ D.aPlaces := by
-        have h_induced : inducedPlace σ ∈ Λ := by simpa using hσ
-        obtain ⟨τ, ha, hind⟩ := hΛ.inducingAPlace_spec h_induced
-        grind [inducedPlace_eq_or_star_iff, aPlaces, one_pow, o₀,
-          orderOf_eq_one_iff]
-      grw [h_one, ite_eq_left h_aPlace, add_comm]
-      simpa using D.le_of_hasLogBound
-  grw [cast_sum, mul_sum, sum_le_sum h_place, ← le_loss, hΛ.card_le, transferExponent]
-  -- What remains once the sums over the a-places cancel holds by orders of magnitude.
-  suffices (D.f ^ 2 * D.ceilLogLifts p * (D.n D.m + D.ceilLogLifts p) * p +
-      #(placesInducing Λ) * D.a / D.m : ℝ) ≤ D.f * D.a * D.logB ^ 2 / D.m by
-    simpa [inter_comm, ← add_assoc, sum_add_distrib, field]
-  exact D.le_of_hasLogBound
+/-- Summing the place estimates adds the credits at the a-places and a uniform
+allowance for each place inducing a marked prime. -/
+lemma card_mul_transfer_add_sum_lowColumnCount_at_markedPlaces_le
+    (markCount transfer : ℕ) (budget : ℝ)
+    (h_total : (markCount : ℝ) * transfer + #S * ((a : ℝ) / p / m) ≤ budget) :
+    (markCount : ℝ) * transfer + (p.clog m : ℝ) * ∑ v ∈ S, (lowColumnCount columns N v : ℝ) ≤
+      budget + #(A ∩ S) * ((a : ℝ) / x₁) := by
+  rw [mul_sum]
+  have h_sum := sum_le_sum (s := S) (fun v hv ↦
+    clog_mul_lowColumnCount_at_markedPlace_le P (p := p) residueClass k t gap N m a A B S W firstWeight x x₁
+      hm hx₁ h_a h_b h_mark h_weight h_inert h_odd h_order h_first h_budget h_small h_large v hv)
+  simp [sum_add_distrib, inter_comm, nsmul_eq_mul] at h_sum
+  linarith
 
-end LowColumns
-
-end New.Data
-
-end
+end SchurModule

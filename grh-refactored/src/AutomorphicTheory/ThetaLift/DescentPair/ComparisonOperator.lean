@@ -22,6 +22,22 @@ namespace ThetaLift.DescentPair
 
 open Space LevelPlaces LevelPlaces.LevelForm Submodule
 
+/-- The comparison operator formed from a gluing map, a stabilizer multiplier and a hook number. -/
+noncomputable def comparisonOperator
+    {E r n U : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    (O : DescentPair E r n) (G : U →ₗ[ℂ] O.FormV) (A : ℕ) (hk : ℤ) : Module.End ℂ O.FormV :=
+  (A * hk ^ 2 : ℂ) • G ∘ₗ G.adjoint
+
+/-- Pull back a comparison operator along a lift by composing with the lift and its adjoint. -/
+noncomputable def pullbackComparison
+    {E r n U : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    (O : DescentPair E r n) (Θ : U →ₗ[ℂ] O.FormV) (T : Module.End ℂ O.FormV) : Module.End ℂ U :=
+  Θ.adjoint ∘ₗ T ∘ₗ Θ
+
 /-- Orthogonality of the glued period images to the false lifts implies the
 same orthogonality for the scaled comparison operator on the lift range. -/
 lemma isOrthogonalToFalseLifts_smul_comp_adjoint
@@ -138,6 +154,30 @@ lemma normSqAt_smul_comp_adjoint_apply_le {U I : Type} [NormedAddCommGroup U]
     _ ≤ (((A : ℝ) * ∑ i, √((G (f i)).normSqAt σ) * √((G (f i)).normSqAt σ')) *
           √(φ.normSqAt σ)) ^ 2 := pow_le_pow_left₀ (Finset.sum_nonneg fun _ _ ↦ sqrt_nonneg _) h_sum _
     _ = _ := by rw [mul_pow, sq_sqrt (normSqAt_nonneg φ σ)]
+
+/-- A common bound on the squared norms of the frame images gives a bound in terms of the
+number of frame vectors and the stabilizer multiplier. -/
+lemma normSqAt_smul_comp_adjoint_apply_le_of_frame_bound
+    {U I : Type} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U] [Fintype I]
+    (O : DescentPair E r n) (G : U →ₗ[ℂ] O.FormV) (f : I → U) (A : ℕ) {κ : ℂ}
+    (h_frame : ∀ x : U, ∑ i, inner ℂ (f i) x • f i = κ • x)
+    {C : ℝ} (hC : 0 ≤ C)
+    (h_image : ∀ (i : I) (τ : ℂ ≃+* ℂ), (G (f i)).normSqAt τ ≤ C)
+    (σ : ℂ ≃+* ℂ) (φ : O.FormV) :
+    ((((A : ℂ) * κ) • (G ∘ₗ G.adjoint)) φ).normSqAt σ ≤
+      ((A : ℝ) * Fintype.card I * C) ^ 2 * φ.normSqAt σ := by
+  let σ' := (starRingAut.trans σ).trans starRingAut
+  have h_term (i : I) : √((G (f i)).normSqAt σ) * √((G (f i)).normSqAt σ') ≤ C := calc
+    _ ≤ √C * √C :=
+      mul_le_mul (sqrt_le_sqrt (h_image i σ)) (sqrt_le_sqrt (h_image i σ')) (sqrt_nonneg _) (sqrt_nonneg _)
+    _ = C := mul_self_sqrt hC
+  have h_sum : (A : ℝ) * ∑ i, √((G (f i)).normSqAt σ) * √((G (f i)).normSqAt σ') ≤
+      (A : ℝ) * Fintype.card I * C := calc
+    _ ≤ (A : ℝ) * ∑ _i : I, C :=
+      mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ ↦ h_term i) (Nat.cast_nonneg _)
+    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc]
+  exact (O.normSqAt_smul_comp_adjoint_apply_le G f A h_frame σ φ).trans
+    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) h_sum _) (normSqAt_nonneg φ σ))
 
 end Norm
 

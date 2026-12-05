@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Basic
-public import New.LowerBound.GridPaths.Paths
+public import AutomorphicTheory.ThetaLift.Grid.Paths
 
 /-!
 # Maps of automorphic forms along grid paths
@@ -10,7 +10,7 @@ The maps on the steps of the grid compose along a monotone path. The spaces at t
 archimedean types of the forms remain explicit in the source and target of each map.
 -/
 
-open New NumberFields UnitaryGroups
+open NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -43,8 +43,8 @@ lemma gridPathFormMap_congr {z : Bool}
     {downMap' : ∀ a b, (V a (b + 1)).Form (κ a (b + 1)) →ₗ[ℂ] (V a b).Form (κ a b)}
     {rightMap' : ∀ a b, (V a b).Form (κ a b) →ₗ[ℂ] (V (a + 1) b).Form (κ (a + 1) b)}
     (p : GridPath a₀ b₀ a b)
-    (h_down : ∀ i j, Data.columnEdge z i j ∈ p.edges z → downMap i j = downMap' i j)
-    (h_right : ∀ i j, Data.rowEdge z i j ∈ p.edges z → rightMap i j = rightMap' i j) :
+    (h_down : ∀ i j, ThetaLift.columnEdge z i j ∈ p.edges z → downMap i j = downMap' i j)
+    (h_right : ∀ i j, ThetaLift.rowEdge z i j ∈ p.edges z → rightMap i j = rightMap' i j) :
     gridPathFormMap V κ downMap rightMap p = gridPathFormMap V κ downMap' rightMap' p := by
   induction p with
   | nil => rfl

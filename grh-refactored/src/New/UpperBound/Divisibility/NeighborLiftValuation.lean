@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.Sizes.SourceBoxCounts
+public import Representations.SchurModule.YoungDiagram.General.SourceBoxCounts
 public import New.AutomorphicForm.SourceForms.Integrality
 public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
 public import New.NumberTheory.Twists.TwistConductorPlaces
@@ -350,84 +350,5 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
   exact rpow_le_rpow_of_exponent_le (mod_cast hp.1.pos) h_exponent
 
 end New
-
-namespace New.Data
-
-variable {P : Parameters} {D : Data P} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-  {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)}
-
-open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
-
-/-- **One lift, evaluated at a neighbor.** Let `Λ` be a marked set of primes of the CM field
-`E = D.E` above `p`, and let `ϑ` be a twist. The finite adelic unitary groups of the definite spaces
-`X_j` and `X_{j+1}` act by the twisted Weil action `ω` on the data of the theta lift
-`D.liftKernel ϑ j` from forms on `X_j` to forms on `X_{j+1}`. Let `φ` be a standard datum of level
-one: a `p`-integral combination of translates of the integral vacuum by points integral above `p`.
-Let the component of `g` at each `l ∈ Λ` lie in the double coset `basicDoubleCoset` of
-`diag(ϖ 1_i, 1)` for some `i ≤ 𝔯`, with `𝔯 = D.ceilLogLifts p`, the least exponent with `m ≤ p ^ 𝔯`
-for `m = D.m` the number of lifts. Then the kernel of the datum `ω (1, g) φ` multiplies `p`-adic
-gauges of weight vectors by at most `p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighbor lift exponent)`
-(`Kernel.raises`). Here `heckeScalingExponent l` is `D.a` times the number of places in `D.aPlaces`
-that induce `l`, and the neighbor lift exponent is `𝔯` times the number of columns of height below `n_{j+1}` and
-different from one at the places inducing a prime of `Λ`, less the diagram divisibility on that set. -/
-lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) {j : ℕ}
-    {φ : (D.homX j).finitePart} (hφ : φ.val ∈ standardData (D.homX j) 1)
-    {g : (l : Λ) → GL (D.X (j + 1)) (LocField l.val)}
-    (hg : ∀ l : Λ, ∃ i ≤ D.ceilLogLifts p, g l ∈ basicDoubleCoset (D.X (j + 1)) l.val i) :
-    (D.liftKernel ϑ j).ω (1, ofSplitPlaces hΛ.star_notMem g) φ ∈
-      (D.liftKernel ϑ j).raises 1 1 (p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighborLiftGaugeExponent (E := D.E) P.d p (placesInducing Λ) D.columnCount (P.partner D.towerExp p) (D.n (j + 1)) (D.ceilLogLifts p))) := by
-  classical
-  have hsupport : IsConjugateNeighborSupport (p := p) Λ :=
-    ⟨hΛ.star_notMem, fun l hl ↦ hΛ.valuation_natCast_eq_exp_neg_one hl, fun i hi τ ↦ by
-      have h_odd : Odd i := by rwa [partnerExponents_of_inert hΛ.isExceptional.1] at hi
-      exact D.inducedPlace_neg_pow_mul_of_odd hΛ.isExceptional.1 h_odd τ⟩
-  have hbalance (l : FinPlace D.E) (hl : l ∈ Λ) :
-      (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = l), D.lastEntry (j + 1) τ) =
-      (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = star l), D.lastEntry (j + 1) τ) := by
-    have h_entries :
-        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = l),
-          (D.lastEntry (j + 1) τ : ℝ)) =
-        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = star l),
-          (D.lastEntry (j + 1) τ : ℝ)) := by
-      simpa only [lastEntry, Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel] using
-        hΛ.sum_inducedPlace_eq_sum_star hl (j + 1)
-          (fun w ↦ ((D.n j / 2 - w : ℤ) : ℝ))
-    exact_mod_cast h_entries
-  have h_weight :
-      (fun τ : D.Φ ↦ (Fintype.card (D.X j) / 2 : ℕ) - D.liftWeight (j + 1) τ : D.Φ → ℤ) =
-        D.lastEntry (j + 1) := by grind [lastEntry, card_X]
-  have ha := ((D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist
-    (n := D.X j)).of_weight_eq h_weight
-  have hb := (D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist
-    (n := D.X (j + 1))
-  have h := omega_ofSplitPlaces_mem_raises_of_neighbors
-    (P := P) (s := D.towerExp) (r := D.ceilLogLifts p) (K := D.levelX j)
-    (c := star (D.piMBar : ℂ)) ha hb (D.isLiftWeight_columnCount j) hΛ.isExceptional.1 Λ hsupport hbalance
-    norm_star_piMBar_le_one hφ g hg
-  have h_height (τ : D.Φ) :
-      (heightOneColumns D.columnCount (D.n (j + 1)) τ : ℝ) = if τ ∈ D.aPlaces then (D.a : ℝ) else 0 := by
-    simpa [eraseHeightOne_empty] using (heightOneColumns_eraseHeightOne (D := D) j ∅ τ)
-  have h_count :
-      (∑ τ ∈ placesInducing Λ, (heightOneColumns D.columnCount (D.n (j + 1)) τ : ℝ)) =
-        (↑(∑ l ∈ Λ, heckeScalingExponent l) : ℝ) := by
-    rw [sum_heckeScalingExponent]
-    push_cast
-    simp [h_height, inter_comm, mul_comm]
-  have h_set : placesInducingAt (p := p) Λ = placesInducing Λ :=
-    Finset.filter_congr fun _ _ ↦ Iff.rfl
-  have h_exponent :
-      (∑ τ ∈ placesInducingAt (p := p) Λ,
-        (heightOneColumns D.columnCount (Fintype.card (D.X (j + 1))) τ : ℝ)) +
-        neighborLiftGaugeExponent (E := D.E) P.d p (placesInducingAt (p := p) Λ)
-          D.columnCount (P.partner D.towerExp p) (Fintype.card (D.X (j + 1))) (D.ceilLogLifts p) =
-      (↑(∑ l ∈ Λ, heckeScalingExponent l) : ℝ) +
-        neighborLiftGaugeExponent (E := D.E) P.d p (placesInducing Λ)
-          D.columnCount (P.partner D.towerExp p) (D.n (j + 1)) (D.ceilLogLifts p) := by
-    rw [h_set, card_X, h_count]
-  dsimp only at h
-  rw [h_exponent] at h
-  exact h
-
-end New.Data
 
 end

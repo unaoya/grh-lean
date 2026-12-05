@@ -13,9 +13,9 @@ those coordinates at the added definite space.
 
 ## Main definitions
 
-* `New.Data.constantRows` gives the constant rows of each determinant.
-* `New.Data.stackedDetProdCoords` gives the Weyl coordinates of their product.
-* `New.Data.addedDatum` and `New.Data.leftSideSeries` give the datum and the series.
+* `Exchange.constantRows` gives the constant rows of each determinant.
+* `Exchange.stackedDetProdCoords` gives the Weyl coordinates of their product.
+* `Exchange.addedDatum` and `Exchange.leftSideSeries` give the datum and the series.
 
 ## Relation to the literature
 
@@ -26,146 +26,122 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 @[expose] public section
 
+open _root_.Exchange (positiveColumnEquiv constantRowUnitColumn)
+
+open _root_.Exchange (CarrierIndex FlatIndex FirstFactorIndex AddedIndex)
+
+open _root_.Exchange (firstFactorChar)
+
 noncomputable section
 
-namespace New.Data
+namespace Exchange
 
-section LineDefs
+open NumberField Matrix
 
-open Matrix Rows WeilData Fintype U Sum Equiv
+variable {E : Type} [Field E] [CMType E] {m j extra : ℕ} {π : 𝓞 E}
+  {R : Type} {modulus : Modulus E}
 
-variable {P : Parameters} {D : Data P} (ϑ : D.TameChar) (j : D.LiftIndex)
+/-- The chosen representative of the class. Formerly `New.Data.RowChoice.classRep`. -/
+abbrev RowChoice.classRep (i : RowChoice m extra π) : Gf E (FlatIndex m) := i.1.out
 
-/-- The chosen representative h♭ in U(W♭)(𝔸_f) of the class in `i`. -/
-abbrev RowChoice.classRep (i : D.RowChoice) : Gf D.E D.FlatIndex := i.1.out
+/-- For each infinite place and each list, the selected rows. Formerly `New.Data.RowChoice.rows`. -/
+abbrev RowChoice.rows (i : RowChoice m extra π) :
+    InfinitePlace E → Fin extra → Fin (2 * m) → FlatIndex m := i.2
 
-/-- The row indices chosen in `i`: `i.rows τ k` is the k-th list of 2m rows at the place τ. -/
-abbrev RowChoice.rows (i : D.RowChoice) :
-    D.Φ → Fin D.reducedHalfGap → Fin (2 * D.m) → D.FlatIndex := i.2
+/-- The residue matrix of a choice. Formerly `New.Data.ChoiceIndex.matrix`. -/
+abbrev ChoiceIndex.matrix (i : ChoiceIndex R m j extra π modulus) :
+    Matrix (CarrierIndex m) (FirstFactorIndex R m j) modulus.ResidueRing := i.1
 
-/-- The matrix Λ modulo ϖ² of the choice `i`. -/
-abbrev ChoiceIndex.matrix {j : D.LiftIndex} (i : ChoiceIndex j) :
-    Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing := i.1
+/-- The class and the selected rows. Formerly `New.Data.ChoiceIndex.rowChoice`. -/
+abbrev ChoiceIndex.rowChoice (i : ChoiceIndex R m j extra π modulus) : RowChoice m extra π := i.2
 
-/-- The class h♭ and the rows of the choice `i`. -/
-abbrev ChoiceIndex.rowChoice {j : D.LiftIndex} (i : ChoiceIndex j) : D.RowChoice := i.2
+open Sum Rows ThetaLift.Rows
 
-/-- The index set of the definite space W^add = E^{3m−j} ⊕ W♭ ⊕ E^{3m}, with W♭ = E^{6m+1}. -/
-abbrev AddedIndex : Type := Fin (2 * D.m + (D.m - j)) ⊕ D.FlatIndex ⊕ D.CarrierIndex
-
-/-- The two groupings of the summands of W: as W_j ⊕ (E^j)⁻ ⊕ W^add, and as E^{3m} ⊕ W′, where
-E^{3m} is on `D.CarrierIndex` and W′ = W_j ⊕ (E^j)⁻ ⊕ E^{3m−j} ⊕ W♭ is on `D.FirstFactorIndex j`. -/
-def regroupEquiv : D.RowIndex ⊕ Fin j ⊕ AddedIndex j ≃ D.CarrierIndex ⊕ FirstFactorIndex j :=
-  -- the inverse moves `D.CarrierIndex` to the end and reassociates
-  ((sumComm ..).trans ((sumAssoc ..).trans
-    ((sumAssoc ..).trans (sumCongr (Equiv.refl D.RowIndex) (sumAssoc ..))))).symm
-
-/-- A bijection, chosen from equality of cardinalities, from 2m indices together with those of V″
-to `D.posRank j = k + j − 1` indices together with those of W^add. -/
-def posEquiv : Fin (2 * D.m) ⊕ FirstFactorIndex j ≃ Fin (D.posRank j) ⊕ AddedIndex j :=
-  equivOfCardEq <| by
-    -- `↓` counts `D.RowIndex` as a whole; what is left is `D.r + j = D.posRank j + D.m`
-    simp [↓card_rowIndex]
-    grind
-
-/-- The column supporting a constant unit row of a determinant of height `h`. When
-`h + a` lies past the positive indices of W_j, row `a` instead uses its column on E^{3m−j}. -/
-def constantRowUnitColumn (h : Fin (D.posRank j)) (a : Fin (2 * D.m)) :
-    Fin (D.posRank j) ⊕ AddedIndex j :=
-  if ha : (h + a : ℕ) < D.posRank j then Sum.inl ⟨h + a, ha⟩
-  else inr (Sum.inl (a.castAdd (D.m - j)))
-
-/-- The constant rows: a matrix 𝖼 with 2m rows for each column of μ⁺ at the place τ
-(`DetIndex j τ`). Its columns are the r₊ = `D.posRank j` positive indices of W_j and the indices of
-W^add. For a column of height h < r₊, row a is the basis vector of W_j at the positive index h + a
-if h + a < r₊, and the basis vector number a of E^{3m−j} otherwise. For the l-th column of height
-r₊, the rows are the rows `i.rows τ l` of τ(Y), placed in the columns of W♭. -/
-def constantRows (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
-    (τ : NumberField.InfinitePlace D.E) :
-    DetIndex j τ → Matrix (Fin (2 * D.m)) (Fin (D.posRank j) ⊕ AddedIndex j) ℂ :=
-  (fun h ↦ (inclMatrix ℂ (constantRowUnitColumn j h.1))ᵀ) ⊕ᵥ
-    fun k : Fin D.reducedHalfGap ↦
-      fromCols 0 (fromCols 0 (fromCols ((Y.map (Φ τ)).submatrix (i.rows τ k) id) 0))
-
-/-- At a height below the positive rank, each constant row is a unit row at its designated column. -/
-lemma constantRows_inl_apply (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
-    (τ : D.Φ) (h : Σ h : Fin (D.posRank j), Fin ((untwistedDescentPair j).colsPlus τ h))
-    (a : Fin (2 * D.m)) (b : Fin (D.posRank j) ⊕ AddedIndex j) :
-    constantRows j i Y τ (.inl h) a b = (1 : Matrix _ _ ℂ) b (constantRowUnitColumn j h.1 a) :=
-  rfl
-
-/-- At the full positive rank the chosen rows of `τ(Y)` occupy the W♭ block. -/
-lemma constantRows_inr (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
-    (τ : D.Φ) (k : Fin D.reducedHalfGap) :
-    constantRows j i Y τ (.inr k) =
-      fromCols 0 (fromCols 0 (fromCols ((Y.map (Φ τ)).submatrix (i.rows τ k) id) 0)) :=
-  rfl
-
-/-- The polynomial map ζ: the coordinates, in the columns X at the positive indices of W_j
-(`firstColsCoord`), of the product P_V of the determinants det(𝖼; X z), with 𝖼 from
-`constantRows j i Y` and the rows of variables indexed by V″. Here `firstColsCoord` reads P_V as a
-polynomial in X with coefficients in z (`inFirstCols`) and takes its coordinate at a basis index of
-weight μ⁺ (`WeylIndexFamily`). So each coordinate is a polynomial in the variables z in the columns
-of W^add. -/
-def stackedDetProdCoords (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E) :
-    WeylIndexFamily (fun _ : NumberField.InfinitePlace D.E ↦ FirstFactorIndex j)
-      (untwistedDescentPair j).colsPlus →
-      MvPolynomial (NumberField.InfinitePlace D.E × FirstFactorIndex j × AddedIndex j) ℂ :=
-  firstColsCoord (untwistedDescentPair j).colsPlus
-    (stackedDetProd (posEquiv j) (constantRows j i Y))
-
-/-- The coordinate at a Weyl basis index is obtained from the first columns of the determinant
-product. -/
-lemma stackedDetProdCoords_apply (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
-    (l : WeylIndexFamily (fun _ : NumberField.InfinitePlace D.E ↦ FirstFactorIndex j)
-      (untwistedDescentPair j).colsPlus) :
-    stackedDetProdCoords j i Y l =
-      firstColsCoord (untwistedDescentPair j).colsPlus
-        (stackedDetProd (posEquiv j) (constantRows j i Y)) l := rfl
-
-/-- The reduction homomorphism O_E/ϖ²Q → O_E/ϖ², where ϖ is the product of the chosen places and Q
-the product of the places in `ϑ.Q`. -/
-abbrev forgetTwist : (D.twistModulus ϑ 2).ResidueRing →+* (D.untwistedModulus 2).ResidueRing :=
-  reduceToChosenModulusSq
-
-/-- The datum Ψ^add on matrices `z` modulo ϖ²Q with columns in W^add, for the matrix Λ = `u` modulo
-ϖ² (`D.untwistedModulus 2`, ϖ the product of the chosen places). It is `0` unless
-the columns on E^{3m−j} and W♭ are those of the identity matrix on `FirstFactorIndex j`. In that
-case it is ψ_Λ^inv(z′), the sum over `g` in GL_{3m}(O_E/ϖ²) of ψ_Λ (`ThetaLift.Rows.traceChar u`,
-y ↦ ψ(tr(y Λ)) for a primitive additive character ψ) at z′ g, where z′ consists of the columns on
-E^{3m} modulo ϖ². -/
-def addedDatum (u : Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing)
-    (z : Matrix (FirstFactorIndex j) (AddedIndex j) (D.twistModulus ϑ 2).ResidueRing) : ℂ :=
-  if z.submatrix id (Sum.map id Sum.inl) = inclMatrix (D.twistModulus ϑ 2).ResidueRing
-    (.map (inr ∘ inr) id)
-    then
-    ∑ g : GL D.CarrierIndex _, traceChar u (z.toCols₂.toCols₂.map (forgetTwist ϑ) * g.1)
+/-- With the prescribed identity columns, sum the trace character over the
+invertible matrices of the carrier block. Formerly `New.Data.addedDatum`. -/
+def addedDatum
+    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m j : ℕ) (modulus chosen : Modulus E) (reduce : modulus.ResidueRing →+* chosen.ResidueRing)
+    (u : Matrix (CarrierIndex m) (FirstFactorIndex n m j) chosen.ResidueRing)
+    (z : Matrix (FirstFactorIndex n m j) (AddedIndex m j) modulus.ResidueRing) : ℂ :=
+  if z.submatrix id (Sum.map id Sum.inl) = inclMatrix modulus.ResidueRing (.map (inr ∘ inr) id)
+  then
+    ∑ g : GL (CarrierIndex m) _, traceChar u (z.toCols₂.toCols₂.map reduce * g.1)
   else 0
 
-/-- The coordinate l of the series Υ at h, for the choice `i`: the kernel of ((E^j)⁻, V″)
-at (1, h), whose datum is the indicator of the columns of the identity matrix, times the class sum
-over h′ in U(E^{3m}) of 𝖺(h′) χ′(h′) 𝖪[ζ_l]((1, h♭, h′), h). Here 𝖺χ′ is `New.Rows.carrierCoeff` at
-the character χ′ = χ^j ϑ (`twistedChiMPow`), a class sum of theta kernels of (E^m, E^{3m}). 𝖪 is the
-kernel of (W^add, V″) with both characters ν″ = `firstFactorChar` and the datum Ψ^add =
-`New.Data.addedDatum` for the matrix Λ of `i`, and ζ = `New.Data.stackedDetProdCoords` is formed
-with the short basis `D.shortRows` at the class h♭ of `i`. The first kernel has characters
-`upsilonU1 ^ j` (υ on the norm-one ideles) and ν″, and `blockSumOne` forms the block diagonal point
-(1, h♭, h′). -/
-def leftSideSeries (bases : D.ShortRowBases) (i : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j))
-    (l : WeylIndexFamily (fun _ : NumberField.InfinitePlace D.E ↦ FirstFactorIndex j)
-      (untwistedDescentPair j).colsPlus) : ℂ :=
-  modKernelStdSpace (stdSpace D.E (Fin j)).neg (upsilonU1 ^ j.val) (firstFactorChar ϑ j)
-    (D.twistModulus ϑ 2)
-      (Pi.single (inclMatrix (D.twistModulus ϑ 2).ResidueRing (Sum.inl ∘ inr ∘ Sum.inl)) 1) 1 1 h *
-    stdClassSum (stdLevel D.E D.CarrierIndex) fun c : Gf D.E D.CarrierIndex ↦
-      carrierCoeff D.m (twistedChiMPow ϑ j) c *
-        modKernelStdSpace (stdSpace D.E (AddedIndex j)) (firstFactorChar ϑ j) (firstFactorChar ϑ j)
-          (D.twistModulus ϑ 2)
-          (addedDatum ϑ j i.matrix) (stackedDetProdCoords j i.rowChoice (D.shortRows (bases := bases) i.rowChoice) l)
-          (1, blockSumOne (1, blockSumOne (i.rowChoice.classRep, c))) h
+/-- The unit rows below the positive rank and the selected basis rows at the
+full positive rank. Formerly `New.Data.constantRows`. -/
+def constantRows
+    {E : Type} [Field E] [CMType E] (m stage rank : ℕ) {extra : ℕ}
+    (columnCount : NumberField.InfinitePlace E → ℕ → ℕ)
+    (rows : NumberField.InfinitePlace E → Fin extra → Fin (2 * m) → FlatIndex m)
+    (Y : Matrix (FlatIndex m) (FlatIndex m) E) (τ : NumberField.InfinitePlace E) :
+    DetIndex (fun h : Fin rank ↦ columnCount τ h) extra →
+      Matrix (Fin (2 * m)) (Fin rank ⊕ AddedIndex m stage) ℂ :=
+  (fun h ↦ (inclMatrix ℂ (constantRowUnitColumn m stage rank h.1))ᵀ) ⊕ᵥ
+    fun k : Fin extra ↦ fromCols 0 (fromCols 0 (fromCols ((Y.map (Φ τ)).submatrix (rows τ k) id) 0))
 
-end LineDefs
+/-- Below the positive rank, each constant row is a unit row at the
+designated column. Formerly `New.Data.constantRows_inl_apply`. -/
+lemma constantRows_inl_apply
+    {E : Type} [Field E] [CMType E] (m stage rank : ℕ) {extra : ℕ}
+    (columnCount : NumberField.InfinitePlace E → ℕ → ℕ)
+    (rows : NumberField.InfinitePlace E → Fin extra → Fin (2 * m) → FlatIndex m)
+    (Y : Matrix (FlatIndex m) (FlatIndex m) E) (τ : NumberField.InfinitePlace E)
+    (h : Σ h : Fin rank, Fin (columnCount τ h)) (a : Fin (2 * m)) (b : Fin rank ⊕ AddedIndex m stage) :
+    constantRows m stage rank columnCount rows Y τ (.inl h) a b =
+      (1 : Matrix _ _ ℂ) b (constantRowUnitColumn m stage rank h.1 a) :=
+  rfl
 
-end New.Data
+/-- At the full positive rank, put the selected basis rows in the definite
+block. Formerly `New.Data.constantRows_inr`. -/
+lemma constantRows_inr
+    {E : Type} [Field E] [CMType E] (m stage rank : ℕ) {extra : ℕ}
+    (columnCount : NumberField.InfinitePlace E → ℕ → ℕ)
+    (rows : NumberField.InfinitePlace E → Fin extra → Fin (2 * m) → FlatIndex m)
+    (Y : Matrix (FlatIndex m) (FlatIndex m) E) (τ : NumberField.InfinitePlace E) (k : Fin extra) :
+    constantRows m stage rank columnCount rows Y τ (.inr k) =
+      fromCols 0 (fromCols 0 (fromCols ((Y.map (Φ τ)).submatrix (rows τ k) id) 0)) :=
+  rfl
+
+/-- The row rank with negative padding is the positive rank plus the
+negative carrier rank. Formerly `New.Data.rowRank_add_stage_eq_posRank_add_chainLength`. -/
+lemma rowRank_add_stage_eq_posRank_add_chainLength (r k m j : ℕ)
+    (hr : r + 1 = k + m) (hk : 0 < k) :
+    r + j = DiscreteSeries.positiveRankAt k j + m := by
+  unfold DiscreteSeries.positiveRankAt
+  omega
+
+/-- The Weyl coordinates in the first columns of a product of stacked
+determinants. Formerly `New.Data.stackedDetProdCoords`. -/
+def stackedDetProdCoords
+    {Φ a N L : Type} [Fintype Φ] [Fintype a] [DecidableEq a] [Fintype N]
+    [DecidableEq N] [Fintype L] [DecidableEq L] {rank : ℕ} {ι : Φ → Type}
+    [∀ τ, Fintype (ι τ)] (columnCount : Φ → ℕ → ℕ)
+    (order : a ⊕ N ≃ Fin rank ⊕ L) (rows : ∀ τ, ι τ → Matrix a (Fin rank ⊕ L) ℂ) :
+    WeylIndexFamily (fun _ : Φ ↦ N) columnCount → MvPolynomial (Φ × N × L) ℂ :=
+  firstColsCoord columnCount (stackedDetProd order rows)
+
+/-- Coordinate `l` of the first-factor series at `h`. The theta kernel on the negative
+space has characters υ^j and ν and finite datum given by the identity columns. The other
+factor is the carrier-weighted class sum of the added-space kernel with characters ν, ν,
+datum `addedDatum`, and polynomial ζ_l at the block-diagonal point `(1, rowRep, c)`.
+The character χ enters the carrier coefficient. Formerly `New.Data.leftSideSeries`. -/
+def leftSideSeries
+    {E n ι : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (m j : ℕ) (modulus chosen : Modulus E) (reduce : modulus.ResidueRing →+* chosen.ResidueRing)
+    (ν χ : AutChar E) (u : Matrix (CarrierIndex m) (FirstFactorIndex n m j) chosen.ResidueRing)
+    (rowRep : Gf E (FlatIndex m))
+    (ζ : ι → MvPolynomial (InfinitePlace E × FirstFactorIndex n m j × AddedIndex m j) ℂ)
+    (h : Gf E (FirstFactorIndex n m j)) (l : ι) : ℂ :=
+  modKernelStdSpace (stdSpace E (Fin j)).neg (WeilData.upsilonU1 ^ j) ν modulus
+      (Pi.single (inclMatrix modulus.ResidueRing (Sum.inl ∘ inr ∘ Sum.inl)) 1) 1 1 h *
+    stdClassSum (stdLevel E (CarrierIndex m)) fun c : Gf E (CarrierIndex m) ↦
+      New.Rows.carrierCoeff m χ c *
+        modKernelStdSpace (stdSpace E (AddedIndex m j)) ν ν modulus
+          (addedDatum (n := n) m j modulus chosen reduce u) (ζ l)
+          (1, U.blockSumOne (1, U.blockSumOne (rowRep, c))) h
+
+end Exchange
 
 end

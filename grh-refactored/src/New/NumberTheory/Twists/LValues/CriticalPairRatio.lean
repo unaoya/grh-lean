@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.NumberTheory.Twists.LValues.HeckeValueNormRatios
+public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRatios
 public import New.NumberTheory.Twists.CriticalPairs
 
 /-!
@@ -30,9 +30,8 @@ variable {P : Parameters} {D : Data P}
 `|L(z, (ν ϑ^s)⁻¹)| / |L(z, ν⁻¹)|`, as a complex number. Both L-functions omit the Euler factors at
 the chosen places and their conjugates. The numerator also omits those at the places `Q` of `ϑ` and
 their conjugates. -/
-noncomputable def CriticalPair.ratio (p : D.CriticalPair) (ϑ : D.TameChar) (s : ℤˣ := 1) : ℂ :=
-  (p.character.lValueNormRatio (ϑ.toAutChar ^ (s : ℤ))
-    {w : FinPlace D.E | D.IsChosen w} ϑ.Q p.z : ℂ)
+noncomputable abbrev CriticalPair.ratio (p : D.CriticalPair) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (s : ℤˣ := 1) : ℂ :=
+  ClassField.CriticalPair.ratio p ϑ s
 
 end LValueRatio
 

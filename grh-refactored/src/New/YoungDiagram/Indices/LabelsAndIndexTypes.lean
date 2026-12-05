@@ -1,33 +1,18 @@
 module
 
-public import New.YoungDiagram.Indices.RowIndices
+public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 
-/-!
-# Row indices from numbers
-
-The conversion from a numbered index to the corresponding row index.
--/
-
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+/-! # Row indices from numbers -/
 
 @[expose] public section
 
-noncomputable section
+namespace DiscreteSeries
 
-namespace New.Data
+/-- Invert a numbering, capping the input at the last number of the nonempty range. -/
+def indexOfNumber {I : Type*} {r : ℕ} (number : I ≃ Fin r)
+    (hr : 0 < r) (i : ℕ) : I :=
+  indexOfCappedNumber number ⟨r - 1, Nat.sub_lt hr Nat.zero_lt_one⟩ i
 
-variable {P : Parameters} (D : Data P)
-
-/-- The inverse of the numbering `New.Data.basisNumber`: the index in `New.Data.RowIndex` that has
-number min(i, r − 1). -/
-def rowIndexOfNumber (i : ℕ) : D.RowIndex := D.basisNumber.symm ⟨i ⊓ (D.r - 1), by grind⟩
-
-/-- The standard inverse numbering caps at the last basis number `D.r - 1`. -/
-lemma rowIndexOfNumber_eq_indexOfCappedNumber (i : ℕ) :
-    D.rowIndexOfNumber i =
-      indexOfCappedNumber D.basisNumber ⟨D.r - 1, by grind⟩ i :=
-  rfl
-
-end New.Data
+end DiscreteSeries
 
 end

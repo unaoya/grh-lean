@@ -1,6 +1,5 @@
 module
 
-public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 public import Representations.SchurModule.YoungDiagram.General.ProductsOfMinors
 public import Foundations.LinearAlgebra.NumberTheory.General.FactorialValuation
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.NullFrames
@@ -15,7 +14,7 @@ linear forms with a determinant factor for each column. The direction variables 
 cardinality given by the sum of their heights and the numbers of places and rows.
 -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

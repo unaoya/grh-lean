@@ -10,7 +10,7 @@ public import AutomorphicTheory.ThetaLift.Grid.GridEdgeData
 Source: undetermined.
 -/
 
-open Function Matrix New.Data
+open Function Matrix
 
 @[expose] public section
 

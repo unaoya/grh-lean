@@ -1,3 +1,0 @@
-module
-
-public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.QuotientPeriods

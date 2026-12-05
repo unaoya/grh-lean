@@ -1,6 +1,6 @@
 module
 
-public import New.LowerBound.GridPaths.Paths
+public import AutomorphicTheory.ThetaLift.Grid.Paths
 
 /-!
 # The corner of a turn in a grid path
@@ -9,7 +9,7 @@ public import New.LowerBound.GridPaths.Paths
 Source: undetermined.
 -/
 
-open Finset New.Data
+open Finset
 
 @[expose] public section
 

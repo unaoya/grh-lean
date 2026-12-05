@@ -37,9 +37,9 @@ open Complex Filter Nat Real Set MeasureTheory Topology
 /-- **One-sided criterion.** Let `q₀` be a positive multiple of `8`, let `d₀ ≡ 7` mod `8` be prime
 to `q₀`, and let `β > 1/2`. Suppose that for each prime `d ≡ d₀` mod `q₀` the remainder
 `primeRemainder d q₀ x = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q₀) - c` is at most `x ^ (β - 1)`
-for all large `x`; here `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q₀` and `0` otherwise, and `c` is
-the constant for which the remainder tends to `0`. Then `L(ρ, ψ) ≠ 0` for every character `ψ` modulo
-`q₀` and every `ρ ≠ 1` with `re ρ > β`. -/
+for all large `x`; here `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q₀` and `0` otherwise, and
+`c = re (logDerivMean d q₀ 1)`. Then `L(ρ, ψ) ≠ 0` for every character `ψ` modulo `q₀` and every
+`ρ ≠ 1` with `re ρ > β`. -/
 theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}
     (hd₀_mod : d₀ % 8 = 7) (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)
     (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →
@@ -66,7 +66,7 @@ theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (h
       (analyticOrderNatAt (entireL χ) s - analyticOrderNatAt (entireL (quadTwist χ d)) s : ℂ)) /
       φ q₀ / (s * (1 - s))
   have h_polar : IsPolar (fun v : ℝ ↦ primeRemainder d q₀ v.exp) r :=
-    isPolar_primeRemainder hd_mod hd_cop
+    isPolar_primeRemainder (fun hd_two ↦ by norm_num [hd_two] at hd_mod) hd_cop
   have hr (s : ℂ) (h_re : β < s.re) (h_im : |s.im| ≤ |ρ.im|) :
       r s = n s / φ q₀ / (s * (1 - s)) := by
     have h_twist_order (χ : DirichletCharacter ℂ q₀) :

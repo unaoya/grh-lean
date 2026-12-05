@@ -26,4 +26,13 @@ noncomputable def lValueNormRatio (ν η : AutChar E) (M Q : Set (FinPlace E)) (
 noncomputable def lValueNormRatioProd (ν η : AutChar E) (M Q : Set (FinPlace E)) (t : ℕ) : ℝ :=
   ∏ z ∈ Finset.Icc 1 t, ν.lValueNormRatio η M Q z
 
+/-- At the trivial twist with no additional omitted places, the product of norm ratios is one
+when the denominator L-values are nonzero. -/
+lemma lValueNormRatioProd_one_empty
+    (ν : AutChar E) (M : Set (FinPlace E)) (t : ℕ)
+    (h_nonzero : ∀ z ∈ Finset.Icc 1 t, ν⁻¹.L M z ≠ 0) :
+    ν.lValueNormRatioProd 1 M ∅ t = 1 := by
+  unfold lValueNormRatioProd
+  exact Finset.prod_eq_one fun z hz ↦ by simp [lValueNormRatio, h_nonzero z hz]
+
 end ClassField.AutChar

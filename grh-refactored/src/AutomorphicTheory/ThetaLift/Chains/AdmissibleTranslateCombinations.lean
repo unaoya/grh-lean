@@ -58,6 +58,35 @@ place `w` not dividing `q`, for every index `i`. -/
 abbrev translations (ι : Type*) (q : ℕ) (d : 𝔸f E) : AddSubgroup (ι → 𝔸f E) :=
   weightedTranslations (E := E) q fun _ : ι ↦ d
 
+/-- Chains of translations whose components are integral away from `q` after multiplication by
+`d`. -/
+def weightedChainTranslations (I : ℕ → Type*) (q : ℕ) (d : 𝔸f E) :
+    Set (∀ j, I (j + 1) × I j → 𝔸f E) :=
+  {t | ∀ j, t j ∈ translations (I (j + 1) × I j) q d}
+
+lemma mem_weightedChainTranslations {I : ℕ → Type*} {q : ℕ} {d : 𝔸f E}
+    {x : ∀ j, I (j + 1) × I j → 𝔸f E} :
+    x ∈ weightedChainTranslations I q d ↔ ∀ j, x j ∈ translations (I (j + 1) × I j) q d :=
+  Iff.rfl
+
+variable {I : ℕ → Type*}
+
+/-- Translation tuples whose components vanish outside the specified places. -/
+def translationsSupportedOn (I : ℕ → Type*) (S : Set (FinPlace E)) :
+    Set (∀ j, I (j + 1) × I j → 𝔸f E) :=
+  {t | ∀ j i w, w ∉ S → t j i w = 0}
+
+lemma mem_translationsSupportedOn {S : Set (FinPlace E)} {t : ∀ j, I (j + 1) × I j → 𝔸f E} :
+    t ∈ translationsSupportedOn I S ↔ ∀ j i w, w ∉ S → t j i w = 0 := Iff.rfl
+
+/-- Keep the components of each translation at the places in `S`. -/
+def restrictChainTranslation (S : Set (FinPlace E)) (x : ∀ j, I (j + 1) × I j → 𝔸f E) :
+    ∀ j, I (j + 1) × I j → 𝔸f E :=
+  fun j ↦ idem S • x j
+
+lemma restrictChainTranslation_eq_smul (S : Set (FinPlace E)) (x : ∀ j, I (j + 1) × I j → 𝔸f E) :
+    restrictChainTranslation S x = fun j ↦ idem S • x j := rfl
+
 end
 
 end Seesaw

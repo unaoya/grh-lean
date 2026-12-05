@@ -16,97 +16,65 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 open Module Finset Submodule Real
 
-namespace New.Data
+namespace CyclotomicTower.Parameters
 
-section FixedPrime
-
-variable {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
-  {Λ : Finset (FinPlace D.E)}
-
-/-! ## The valuation of the chains of lifts of a weak chain datum -/
-
-variable {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
-
-/-- Let `Ψ` be a weak chain datum for the twist `ϑ`: coefficients, subject to integrality and
-invariance conditions, of tuples of translations. Let `p` be a prime prime to the norm of the level
-of `ϑ` and different from the level `N` and from `d`, the prime parameter that defines the quadratic
-character `χ_K`. Then the combination with coefficients `Ψ` of chains of `m` theta lifts, sends an integral source form `v` to an integral form: in `GaugeLe 1 1`, the first `1`
-is the base point, the second the bound on the `p`-adic gauge. -/
-lemma IsWeakChainDatum.gaugeLe_chain_one (hΨ : IsWeakChainDatum ϑ Ψ bound)
-    (hQ : p.Coprime ϑ.normQ) {v : D.SourceForm}
-    (hv : v ∈ D.IntegralSourceForm) (hN : p ≠ D.N) (hd : p ≠ P.d) :
-    GaugeLe 1 1 (chainCombination ϑ Ψ D.translateDatum D.m v.val) := by
-  -- The data are standard for `δ = piMBar` and the scale is `star δ`, so each lift multiplies
-  -- gauges by at most a power of `‖ιₚ d‖⁻¹ = 1`.
+/-- A standard datum at scale `star δ * P.jetScale s) preserves the gauge bound when
+the rational prime does not divide the quadratic prime parameter. -/
+lemma mem_raises_one_of_standardData_of_prime_ne
+    (P : Parameters) {s p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
+    {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
+    {κ : P.Φ s → ℕ → ℕ} {e ea eb : P.Φ s → ℤ}
+    {K : Subgroup (Gf (P.E s) n)} {a b : AutChar (P.E s)}
+    {χ χ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    {ha : a.HasWeight ea χ} {hb : b.HasWeight eb χ'} {hκ : IsLiftWeight n n' κ eb e}
+    {v : ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
+    {δ : NumberField.RingOfIntegers P.K} (hδ : δ ≠ 0) (hd : p ≠ P.d)
+    (hv : v.val ∈ standardData ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) δ) :
+    v ∈ (thetaKernel hκ (star (δ : ℂ) * P.jetScale s) ha hb K).raises 1 1 1 := by
   have h_norm_d : ‖(P.d : PadicComplex p)‖ = 1 :=
     ((p.coprime_primes hp.1 P.d_prime).2 hd).norm_natCast_eq_one _
-  have h_ratio : ‖ιₚ (star (D.piMBar : ℂ))‖ / ‖ιₚ (star (D.piMBar : ℂ) * P.d)‖ = 1 := by
-    simp [h_norm_d]
-  have h_raises (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
-      D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ (0 : ℝ)) := by
-    suffices h : D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1
-        ((‖ιₚ (star (D.piMBar : ℂ))‖ / ‖ιₚ (star (D.piMBar : ℂ) * P.d)‖) ^
-          boxes D.columnCount (Fintype.card (D.X (j + 1)))) by
-      simpa only [h_ratio, one_pow, rpow_zero] using h
-    exact P.mem_raises_of_standardData (c := star D.piMBar) D.piMBar_ne_zero
-      (hΨ.translateDatum_mem_standardData hQ hN hx j (.inl rfl))
-  have h_free (j : ℕ) (hj : j < D.m) :
-      ∀ g : Gf D.E (D.X j), classAut stdRatPoints (D.levelX j) g = ⊥ := by
-    apply D.classAut_eq_bot_of_le_chosenLevel inf_le_left
-    rw [card_X]
-    have hjm := D.n_mono hj.le
-    omega
-  have h_chain := ThetaLift.gaugeLe_weightedChainSum (D.liftKernel ϑ) (r := fun _ ↦ 0) h_free
-    hΨ.isJointlyInvariant (fun x _ ↦ by simpa using hΨ.integral x p hQ ιₚ)
-    (fun _ ↦ 1) (fun x hx j _ ↦ h_raises x hx j) v.prop hv.2
-  simpa only [sum_const_zero, rpow_zero] using h_chain
+  have h_ratio : ‖ιₚ (star (δ : ℂ))‖ / ‖ιₚ (star (δ : ℂ) * P.d)‖ = 1 := by
+    simp [h_norm_d, hδ]
+  simpa only [h_ratio, one_pow] using
+    (P.mem_raises_of_standardData (ha := ha) (hb := hb) (hκ := hκ) (K := K)
+      (c := star (δ : ℂ)) hδ hv)
 
-/-- Let `Ψ` be a weak chain datum for the twist `ϑ`, and `p < x₁` a non-split prime
-(`IsSmallNonsplit`) prime to the norm of the level of `ϑ`. For an integral source form `v`, the
-image under the combination with coefficients `Ψ` of chains of `m` theta lifts has valuation at
-least the gain minus the sum of the diagram comparison losses and the collision loss. -/
-lemma IsWeakChainDatum.gaugeLe_chain_collisionSum (hΨ : IsWeakChainDatum ϑ Ψ bound)
-    (hQ : p.Coprime ϑ.normQ)
-    {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hp_small : D.IsSmallNonsplit p) :
-    GaugeLe 1 (p ^ (D.collisionLoss p + (diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)) - D.gain p)) (chainCombination ϑ Ψ D.translateDatum D.m v.val) := by
-  obtain ⟨hp_M, hp_N, -⟩ := hp_small.not_dvd_M_mul_N
-  have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
-  -- As `p` does not divide `D.M`, the product of the two level primes, the data are standard for
-  -- every `δ`, so lift `j` raises valuations by the diagram divisibility at the empty set.
-  have h_raises (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
-      D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1
-        (p ^ (-diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (D.n (j + 1)) ∅)) := by
-    have h_exponent :
-        diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (D.n (j + 1)) ∅ =
-          diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount
-            (Fintype.card (D.X (j + 1))) ∅ := by rw [card_X]
-    rw [h_exponent, liftKernel]
-    exact mem_raises_neg_divisibilityBound_of_standardData _ _ _ hp_small.2 norm_star_piMBar_le_one
-      (hΨ.translateDatum_mem_standardData hQ hp_N hx j (.inr hp_M))
-  have h_free (j : ℕ) (hj : j < D.m) :
-      ∀ g : Gf D.E (D.X j), classAut stdRatPoints (D.levelX j) g = ⊥ := by
-    apply D.classAut_eq_bot_of_le_chosenLevel inf_le_left
-    rw [card_X]
-    have hjm := D.n_mono hj.le
-    omega
-  have h_chain := ThetaLift.gaugeLe_weightedChainSum (D.liftKernel ϑ)
-    (r := fun j ↦ -diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (D.n (j + 1)) ∅) h_free
-    hΨ.isJointlyInvariant (fun x _ ↦ by simpa using hΨ.integral x p hQ ιₚ)
-    (fun _ ↦ 1) (fun x hx j _ ↦ h_raises x hx j) v.prop hv.2
+end CyclotomicTower.Parameters
+
+namespace ThetaLift
+
+/-- With all height-one columns retained, the comparison of the diagrams bounds the
+gauge of the chain by the collision and comparison losses less the gain. -/
+lemma gaugeLe_weightedChainSum_of_empty_diagram_comparison
+    {P : Parameters} {s p m k a : ℕ} [Fact p.Prime] [PadicPlace p]
+    {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
+    [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
+    {columns : P.Φ s → ℕ → ℕ} {e : ℕ → P.Φ s → ℤ}
+    {K : ∀ j, Subgroup (Gf (P.E s) (n j))} [∀ j, IsLevel (K j)]
+    (ker : ∀ j, Kernel (n j) (n (j + 1)) columns (e j) (e (j + 1)) (K j) (S j))
+    {X : Type*} {Ψ : X →₀ ℂ} {datum : X → ∀ j, S j}
+    (rank : ℕ → ℕ) (W : P.Φ s → ℕ) (A : Finset (P.Φ s)) (x₁ ε : ℝ)
+    (hm : (m : ℝ) ≠ 0) (hp_small : (p : ℝ) < x₁) (h_nonsplit : chiK P.d p ≠ 1) (hε : 0 ≤ ε)
+    (h_diagram : ∀ j < m, DiagramWeightBounds columns W A (rank j) k a x₁ ε)
+    (h_free : ∀ j < m, ∀ g : Gf (P.E s) (n j), classAut stdRatPoints (K j) g = ⊥)
+    (h_inv : IsJointlyInvariant ker m Ψ.support (fun x ↦ Ψ x • LinearMap.id) datum)
+    (h_int : ∀ x ∈ Ψ.support, ‖ιₚ (Ψ x)‖ ≤ 1)
+    (h_raise : ∀ x ∈ Ψ.support, ∀ j < m, datum x j ∈ (ker j).raises 1 1
+      ((p : ℝ) ^ (-diagramDivisibilityAt P.d p (P.partner s p) columns (rank j) ∅)))
+    {v : AlgForm (n 0) columns (e 0)} (h_level : v ∈ levelSpace (algFormRep columns (e 0)) (K 0))
+    (hv : GaugeLe 1 1 v) :
+    let partner (i : ℕ) := P.placeOfInt s (-p ^ i)
+    GaugeLe 1 ((p : ℝ) ^ (m * collisionSum P.d p a A ∅ partner +
+      diagramComparisonLossSum P.d p m rank columns (fun i ↦ Equiv.mulLeft (partner i)) ∅ x₁ ε -
+      gainAtPrime P.d p m k a A partner W)) (weightedChainSum ker Ψ datum m v) := by
+  have h_chain := gaugeLe_weightedChainSum ker
+    (r := fun j ↦ -diagramDivisibilityAt P.d p (P.partner s p) columns (rank j) ∅)
+    h_free h_inv h_int (fun _ ↦ 1) h_raise h_level hv
   refine h_chain.rpow_mono ?_
-  calc
-    _ ≤ ∑ j ∈ range D.m, (D.collisionSum p ∅ - D.gain p / D.m + (diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60))) := by
-      refine sum_le_sum fun j hj ↦ ?_
-      have h_bound := le_divisibilityBound_sub_liftDiagramLoss (mem_range.1 hj) hp_small ∅
-      simp only [inter_empty, card_empty, Nat.cast_zero, mul_zero, zero_mul, add_zero] at h_bound
-      linarith
-    _ = _ := by
-      simp only [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, diagramComparisonLossSum, collisionLoss]
-      rw [mul_sub, mul_div_cancel₀ _ hm_pos.ne']
-      ring
+  simpa only [inter_empty, card_empty, Nat.cast_zero, mul_zero, zero_mul, sub_zero] using!
+    sum_neg_diagramDivisibilityAt_le_comparison P.d p m k a rank columns W
+      (fun i ↦ P.placeOfInt s (-p ^ i)) A ∅ x₁ ε hm hp_small h_nonsplit hε h_diagram
 
-end FixedPrime
-
-end New.Data
+end ThetaLift
 
 end

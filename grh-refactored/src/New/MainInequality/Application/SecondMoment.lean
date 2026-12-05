@@ -67,7 +67,7 @@ theorem sum_hilbertSchmidtNorm_scaledPoincare_sq_le [Fintype D.chosenGL] :
   -- The bound holds for the group with the chosen places sorted by primes; uncurry the index.
   have h_blocks : D.filling.HasAmplitudeBlocks
       (D.filling.levelRepresentation (D.principalRep (D.spaceY 0))) L :=
-    D.hasAmplitudeBlocks_scaledPoincare
+    D.filling_fits.hasAmplitudeBlocks_scaledPoincare
   refine le_of_eq_of_le (Eq.symm ?_)
     (h_blocks.sum_hilbertSchmidtNorm_sq_le
       D.filling_hasBesselLocalBounds (fun s x y ↦ Space.inner_formRep ..))

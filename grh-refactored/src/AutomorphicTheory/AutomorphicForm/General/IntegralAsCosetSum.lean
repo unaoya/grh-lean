@@ -10,7 +10,7 @@ and a finite `T ⊆ H ⧸ J`:
 * `AutomorphicForm.Seesaw.coverMultiplicity`: the number of classes in `S ⧸ (S ⊓ A)` that have a
   representative `r` with `t ∈ r • T` (zero if infinite).
 * `AutomorphicForm.Seesaw.coverCut_spec`: for `H = UnitaryGroups.Gf E ι`, levels `J ≤ A` and a
-  compact `D` on which the `q ^ n`-th powers of conjugates of `J` fall into `A`, a `T` stable under
+  compact `D` where each point has a power of `q` sending its conjugates of `J` into `A`, a `T` stable under
   `S ⊓ A` whose multiplicities divide powers of `q` at the points of `T` and at the points with a
   given property that forces their `S`-orbit to meet `D`.
 * `UnitaryGroups.Grading.cutIntegral_spec`: if the periods of a function over the Bessel
@@ -207,8 +207,8 @@ lemma coverCut_spec {S A J : Subgroup (Gf E ι)} [IsLevel A] [IsLevel J]
     (hJA : J ≤ A) {D : Set (Gf E ι)} {q : ℕ} {B : Subgroup (Gf E ι)} (hD_compact : IsCompact D)
     {C : Set (Gf E ι ⧸ J)} (hC : C ⊆ mk '' D)
     (h_reps : BijOn (orbit S) C (orbit S '' (mk '' D)))
-    {W : Gf E ι → Prop} (hAB : A ≤ B) (n : Gf E ι → ℕ)
-    (hD_mem_pow : ∀ x ∈ D, x ∈ B ∧ ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ n x ∈ A)
+    {W : Gf E ι → Prop} (hAB : A ≤ B)
+    (hD_mem_pow : ∀ x ∈ D, x ∈ B ∧ ∃ e : ℕ, ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ e ∈ A)
     (hW_orbit : ∀ x : Gf E ι, W x → ∃ r ∈ S, r * x ∈ D) :
     let T := coverCut (S := S) (A := A) hD_compact hC
     (∀ p : S, ↑p ∈ A → ∀ t : Gf E ι ⧸ J, t ∈ T ↔ p • t ∈ T) ∧
@@ -240,7 +240,8 @@ lemma coverCut_spec {S A J : Subgroup (Gf E ι)} [IsLevel A] [IsLevel J]
     obtain ⟨r, hr⟩ : ∃ r : S, r • t = y := orbit_eq_iff.1 h_orbit.symm
     obtain ⟨x, hx, rfl⟩ : ∃ x ∈ D, (x : Gf E ι ⧸ J) = t := hC ht
     rw [← hr, coverMultiplicity_smul, coverMultiplicity_eq_index_stabilizer T h_reps.injOn mem_T ht]
-    exact stabilizerIndex_dvd_explicit_pow hJA (hD_mem_pow x hx).2
+    obtain ⟨e, h_power⟩ := (hD_mem_pow x hx).2
+    exact stabilizerIndex_dvd_explicit_pow hJA h_power
 
 /-- Let `A` and `J` be levels in the finite adelic unitary group `Gf E ι`, let `η` be a left
 invariant measure on the subgroup `S` giving `S ⊓ A` mass one, and let the finite set `T` of cosets

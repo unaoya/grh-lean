@@ -70,7 +70,7 @@ fields, 2009; Green, Polynomial representations of GL_n, 1980; Donkin, On Schur 
 algebras I, 1986.
 -/
 
-open New FormalSeries MatrixAlgebra SchurModule
+open FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 

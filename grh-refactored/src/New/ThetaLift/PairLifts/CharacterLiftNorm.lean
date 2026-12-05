@@ -5,8 +5,8 @@ public import AutomorphicTheory.ThetaLift.DescentPair.ThetaLift
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.NumberTheory.Twists.CriticalPairs
-public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
-public import New.ThetaLift.PairLifts.PairLiftLocalFactors
+public import AutomorphicTheory.ThetaLift.DescentPair.CriticalCharacterPairLift
+public import AutomorphicTheory.ThetaLift.DescentPair.PairLiftLocalFactors
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
 public import AutomorphicTheory.ThetaLift.DescentPair.VectorKernel
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
@@ -30,7 +30,7 @@ public import AutomorphicTheory.Weil.DualPair.WeilAction
 Let `p = (ν, z)` be a critical pair (`New.Data.CriticalPair`) with `z ≥ 2` and `ϑ` a tame character
 with set of places `Q`. The first section defines the lift `φ` of `ν ϑ` from `U(1)` to the definite
 `U(2 z)`, a denominator for its values, and its normalized squared norm. The second section works
-with any lift data `X` (`New.LValueData`) and the lift `X.pairLift`, which differs from `φ` by
+with any lift data `X` (`ThetaLift.LValueData`) and the lift `X.pairLift`, which differs from `φ` by
 the scales of the vacuum and of the derivatives. For even rank `2 k ≥ 4` its squared norm is an
 explicit multiple of the value at `k` of the partial Hecke `L`-function of `X.u1Char⁻¹`, where
 `X.u1Char` is the character of the data.
@@ -43,22 +43,22 @@ explicit multiple of the value at `k` of the partial Hecke `L`-function of `X.u1
 * `New.Data.CriticalPair.algPart`: the squared norm of `φ` divided by `N(Q) ^ (2 z - 1)`;
   `New.Data.CriticalPair.integralAlgebraicPart` is its multiple by
   `n_L = chosenGroupOrder * denomBound ^ 2`.
-* `New.LValueData.pairLift_eq_smul_thetaLiftOfOne`: `X.pairLift` is the theta lift of the constant
+* `ThetaLift.LValueData.pairLift_eq_smul_thetaLiftOfOne`: `X.pairLift` is the theta lift of the constant
   function `1` times the index of the level of `U(1)`.
-* `New.LValueData.hasLiftHeckePolynomial_pairLift`: at split places off the level,
+* `ThetaLift.LValueData.hasLiftHeckePolynomial_pairLift`: at split places off the level,
   `X.pairLift` is spherical, with the Hecke polynomials of a lift of the trivial system
   (`ThetaLift.DescentPair.HasLiftHeckePolynomial`).
-* `New.LValueData.inner_thetaLift_constForm_self`: Rallis' inner product formula
+* `ThetaLift.LValueData.inner_thetaLift_constForm_self`: Rallis' inner product formula
   `ThetaLift.SiegelWeil.IsSharp.petersson_lift_eq_integral` for the constant `1`. It gives the squared
   norm of the theta lift of `1` as a multiple of the sum of the coefficients of the vacuum.
 
 Notions from other files:
 * `New.Data.TameChar`: a character of `U(1)(𝔸)` of weight `0` whose tame part is supported on a
   finite set `Q` of places of norm prime to `D.M * D.N`, with `Q` disjoint from its conjugate.
-* `New.LValueData`: two families of split places (`chosenPlace`, and `twistPlace` for `Q`), row
+* `ThetaLift.LValueData`: two families of split places (`chosenPlace`, and `twistPlace` for `Q`), row
   lengths `rowLength`, and a character `u1Char` of `U(1)(𝔸)` whose tame part is trivial off these
   places.
-* `New.LValueData.descentPair`: the descent datum (`ThetaLift.DescentPair`) attached to the data. Its
+* `ThetaLift.LValueData.descentPair`: the descent datum (`ThetaLift.DescentPair`) attached to the data. Its
   source is the definite line, and its weight has one row of length `rowLength τ` at each infinite
   place `τ`.
 * `CyclotomicTower.Parameters.vacuumScale`, `CyclotomicTower.Parameters.jetScale`: the scaling factor of the vacuum, and the
@@ -87,6 +87,101 @@ noncomputable section
 
 section AlgebraicPartDefs
 
+namespace ClassField.CriticalPair
+
+variable {E n : Type} [Field E] [CMType E] [Fintype n]
+  {allowed : Set (FinPlace E)} {pointUpper levelModulus : ℕ} {weightUpper : ℝ}
+  {p : CriticalPair E allowed pointUpper weightUpper}
+
+/-- The product of the two residue characters is trivial off the level if the level contains
+both the allowed places of the critical pair and the support of the tame twist. -/
+protected lemma mul_tamePart_eq_one_of_subset (ϑ : ClassField.TameChar E levelModulus)
+    (places : LevelPlaces E) (h_allowed : allowed ⊆ Set.range places.chosenPlace)
+    (h_twist : (ϑ.Q : Set (FinPlace E)) ⊆ Set.range places.twistPlace := by
+      intro w hw
+      exact ⟨⟨w, hw⟩, rfl⟩) :
+    ∀ w ∉ places.places, p.tamePart w * ϑ.tamePart w = 1 := by
+  intro w hw
+  have h_p : w ∉ allowed := fun h ↦ by
+    obtain ⟨i, hi⟩ := h_allowed h
+    exact hw ⟨.inl i, hi⟩
+  have h_ϑ : w ∉ ϑ.Q := fun h ↦ by
+    obtain ⟨i, hi⟩ := h_twist h
+    exact hw ⟨.inr i, hi⟩
+  rw [p.tamePart_eq_one w h_p, ϑ.tamePart_eq_one w h_ϑ, mul_one]
+
+/-- The rank-`n` lift data of the critical pair twisted by `ϑ`, with row lengths
+`p.negWeight τ - p.z` and the character `p.character * ϑ.toAutChar`. -/
+protected abbrev lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameChar E levelModulus)
+    (places : LevelPlaces E)
+    (h_unramified : ∀ w ∉ places.places, p.tamePart w * ϑ.tamePart w = 1) : LValueData E n where
+  toLevelPlaces := places
+  rowLength := fun τ ↦ p.negWeight τ - p.z
+  u1Char := p.character * ϑ.toAutChar
+  tamePart := p.tamePart * ϑ.tamePart
+  hasWeight := by simpa [H, p.le_negWeight] using p.hasWeight.mul ϑ.hasWeight
+  one_lt_card := by lia
+  unramified := h_unramified
+
+/-- A denominator for a lift at level `M`, where `f` is the number of infinite places,
+`d` the prime of the quadratic field and `p.z` the critical point. -/
+protected def liftDenominator (p : CriticalPair E allowed pointUpper weightUpper) (M f d : ℕ) : ℕ :=
+  M ^ (2 * f * (2 * p.z)) * (M * d) ^ p.rowLengthSum
+
+end ClassField.CriticalPair
+
+namespace ClassField.CriticalPair
+
+open Fintype
+
+variable {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+  {allowed : Set (FinPlace (P.E s))} {pointUpper levelModulus : ℕ} {weightUpper : ℝ}
+  {p : CriticalPair (P.E s) allowed pointUpper weightUpper}
+
+/-- The scalar for a lift of rank `rank`, with the integral vacuum scale and the derivative scale
+formed from the level generator `π` and the jet scale at step `s` of the tower. -/
+protected noncomputable abbrev liftNormalization
+    (p : CriticalPair (P.E s) allowed pointUpper weightUpper) (π : ℂ) (rank : ℕ) : ℂ :=
+  P.vacuumScale s ^ rank * (star π * P.jetScale s) ^ p.rowLengthSum
+
+variable (H : p.HasLiftRank n) (ϑ : ClassField.TameChar (P.E s) levelModulus)
+  (places : LevelPlaces (P.E s))
+  (h_unramified : ∀ w ∉ places.places, p.tamePart w * ϑ.tamePart w = 1) (π : ℂ)
+
+/-- The lift scaled by the integral vacuum factor and the derivative scale. -/
+protected def normalizedPairLiftAtLevel :
+    (ClassField.CriticalPair.lValueData H ϑ places h_unramified).descentPair.FormV :=
+  p.liftNormalization π (card n) •
+    (ClassField.CriticalPair.lValueData H ϑ places h_unramified).pairLift
+
+/-- The normalized lift is scaled by the explicit powers of the vacuum and derivative scales. -/
+protected lemma normalizedPairLiftAtLevel_eq_scale_smul :
+    ClassField.CriticalPair.normalizedPairLiftAtLevel H ϑ places h_unramified π =
+      (P.vacuumScale s ^ card n * (star π * P.jetScale s) ^ p.rowLengthSum) •
+        (ClassField.CriticalPair.lValueData H ϑ places h_unramified).pairLift := rfl
+
+attribute [eqns ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul]
+  ClassField.CriticalPair.normalizedPairLiftAtLevel
+
+/-- The algebraic part of the L-value is the squared norm of the normalized lift divided by
+the norm of the twist modulus to the power `card n - 1`. -/
+protected def algPartAtLevel : ℂ :=
+  ‖ClassField.CriticalPair.normalizedPairLiftAtLevel H ϑ places h_unramified π‖ ^ 2 /
+    ϑ.normQ ^ (card n - 1)
+
+/-- Write the algebraic part in terms of the squared norm of the normalized lift. -/
+protected lemma algPartAtLevel_eq_norm_sq_div :
+    ClassField.CriticalPair.algPartAtLevel H ϑ places h_unramified π =
+      ‖ClassField.CriticalPair.normalizedPairLiftAtLevel H ϑ places h_unramified π‖ ^ 2 /
+        ϑ.normQ ^ (card n - 1) := rfl
+
+/-- The multiple of the algebraic part that clears denominators and stabilizer orders. -/
+protected def integralAlgebraicPartAtLevel (M f groupOrder : ℕ) : ℂ :=
+  (groupOrder * p.liftDenominator M f P.d ^ 2 : ℕ) *
+    ClassField.CriticalPair.algPartAtLevel H ϑ places h_unramified π
+
+end ClassField.CriticalPair
+
 open Fintype
 
 namespace New.Data.CriticalPair
@@ -99,24 +194,15 @@ sum of the row lengths. -/
 def denomBound : ℕ := D.M ^ (2 * D.f * (2 * p.z)) * (D.M * P.d) ^ p.rowLengthSum
 
 variable {p : D.CriticalPair} {n : Type} [Fintype n] [DecidableEq n] (H : p.HasLiftRank n)
-  (ϑ : D.TameChar)
+  (ϑ : (ClassField.TameChar D.E (D.M * D.N)))
 
-/-- The lift data `New.LValueData` for the pair `p = (ν, z)` twisted by the tame character `ϑ`, when
+/-- The lift data `ThetaLift.LValueData` for the pair `p = (ν, z)` twisted by the tame character `ϑ`, when
 `n` has `2 z ≥ 4` elements: the chosen places together with the set `Q` of `ϑ`, the row lengths
 `c τ - z` and the character `ν ϑ`. -/
-abbrev lValueData : LValueData D.E n where
-  toLevelPlaces := D.levelPlaces ϑ
-  rowLength := fun τ ↦ p.negWeight τ - p.z
-  u1Char := p.character * ϑ.toAutChar
-  tamePart := p.tamePart * ϑ.tamePart
-  hasWeight := by simpa [H, le_negWeight] using p.hasWeight.mul ϑ.hasWeight
-  one_lt_card := by lia
-  unramified := by simp_all [levelPlaces, ϑ.tamePart_eq_one, tamePart_eq_one, range_chosenPlace]
-
-/-- At rank `rank` the scalar of the critical lift is `vacuumScale ^ rank` times
-`(star piMBar * jetScale) ^ p.rowLengthSum`, with `piMBar` the chosen integer of norm `D.M`. -/
-noncomputable abbrev algPartLiftScale (p : D.CriticalPair) (rank : ℕ) : ℂ :=
-  P.vacuumScale D.towerExp ^ rank * (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum
+abbrev lValueData : LValueData D.E n :=
+  ClassField.CriticalPair.lValueData H ϑ (D.levelPlaces ϑ)
+    (ClassField.CriticalPair.mul_tamePart_eq_one_of_subset ϑ (D.levelPlaces ϑ)
+      D.range_chosenPlace.symm.subset)
 
 /-- The lift `φ` of `ν ϑ`, an algebraic form on the definite `U(n)` with the weight, level and level
 character of the descent datum `(lValueData H ϑ).descentPair` (the space `ThetaLift.DescentPair.FormV`).
@@ -125,26 +211,13 @@ vacuum integral, and by the power `rowLengthSum` of the scale `star piMBar * jet
 derivatives. Both scales are taken at `towerExp = D.towerExp`, the exponent that selects the field
 `D.E = P.E towerExp`. -/
 def normalizedPairLift : (lValueData H ϑ).descentPair.FormV :=
-  p.algPartLiftScale (card n) • (lValueData H ϑ).pairLift
-
-/-- The normalized lift is scaled by the explicit powers of the vacuum and derivative scales. -/
-lemma normalizedPairLift_eq_scale_smul :
-    normalizedPairLift H ϑ =
-      (P.vacuumScale D.towerExp ^ card n *
-        (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum) •
-        (lValueData H ϑ).pairLift := rfl
-
-attribute [eqns normalizedPairLift_eq_scale_smul] normalizedPairLift
+  (P.vacuumScale D.towerExp ^ card n *
+    (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum) • (lValueData H ϑ).pairLift
 
 /-- The algebraic part `L^alg(z, ν ϑ) = ‖φ‖ ^ 2 / N(Q) ^ (2 z - 1)`, viewed in `ℂ`: the squared norm
 of the lift `φ = normalizedPairLift H ϑ`, divided by a power of the product `N(Q)` of the norms of the
 places in the set `Q` of `ϑ`. -/
 def algPart : ℂ := ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1)
-
-/-- The algebraic part of the L-value is `‖φ‖² / N(Q)^(card n - 1)`, with
-`φ = normalizedPairLift H ϑ`. -/
-lemma algPart_eq_norm_sq_div :
-    algPart H ϑ = ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1) := rfl
 
 /-- The multiple `n_L L^alg(z, ν ϑ)` of `algPart H ϑ` by the natural number
 `n_L = chosenGroupOrder * denomBound ^ 2`. -/
@@ -157,7 +230,7 @@ end AlgebraicPartDefs
 /-!
 ## The lift of the constant function and the squared norm
 
-This section concerns the unscaled lift `New.LValueData.pairLift` from `U(1)` to the definite
+This section concerns the unscaled lift `ThetaLift.LValueData.pairLift` from `U(1)` to the definite
 `U(n)`, for lift data `X`. Here `ClassField.AutChar.L μ S` is the `L`-function of `x ↦ μ(x / x̄)` without
 the factors at `S` and its conjugates, and `SchurModule.hookNumber` is the squared Fock norm of the highest
 vector of a weight.
@@ -178,7 +251,7 @@ positive definite hermitian space of rank one over the CM field `E`, with adelic
 `U(1) = G E X.descentPair.signs`. The constant function `1` on this group is a form of parameter
 `0`: it is automorphic, bounded, and fixed by right convolution over the real points with
 `typeKernel 0 X.descentPair.signs` if this kernel is integrable (`UnitaryGroups.Space.IsForm`). -/
-lemma LValueData.isForm_const_one :
+lemma _root_.ThetaLift.LValueData.isForm_const_one :
     X.descentPair.W.IsForm (FormKernel.ofHC 0 X.descentPair.signs) fun _ : G E X.descentPair.signs ↦
       1 := by
   -- It is the function attached to the constant algebraic form whose value is a unit vector.
@@ -191,20 +264,20 @@ lemma LValueData.isForm_const_one :
   exact isForm_ofAlgForm X.isHCParam_zero ψ
 
 /-- The constant function `1` as a form of parameter `0` on the source line of `X.descentPair`. -/
-def LValueData.constForm : X.descentPair.FormW 0 :=
+def _root_.ThetaLift.LValueData.constForm : X.descentPair.FormW 0 :=
   ⟨fun _ ↦ 1, X.isForm_const_one⟩
 
 /-- The theta lift of the constant function `1` on the source line of `X.descentPair`. -/
-noncomputable def LValueData.thetaLiftOfOne [WeilData E] : X.descentPair.FormV :=
+noncomputable def _root_.ThetaLift.LValueData.thetaLiftOfOne [WeilData E] : X.descentPair.FormV :=
   X.descentPair.thetaLift X.fitsParams_descentPair X.constForm
 
 /-- Evaluate the theta lift of `1` using the constant form on the source line. -/
-lemma LValueData.thetaLiftOfOne_eq [WeilData E] :
+lemma _root_.ThetaLift.LValueData.thetaLiftOfOne_eq [WeilData E] :
     X.thetaLiftOfOne = X.descentPair.thetaLift X.fitsParams_descentPair X.constForm := rfl
 
 /-- The lift `X.pairLift` is the theta lift `Θ_W 1` of the constant function `1` on `U(1)`, times
 the index of the principal level at the chosen places. -/
-theorem LValueData.pairLift_eq_smul_thetaLiftOfOne [WeilData E] :
+theorem _root_.ThetaLift.LValueData.pairLift_eq_smul_thetaLiftOfOne [WeilData E] :
     X.pairLift = (stdLevelIndex X.chosenLevel : ℂ) •
       X.thetaLiftOfOne := by
   -- Pair both sides with a form `y`. As `Θ_W 1 = ∫ θ_W(g, ·) dg`, the product with `Θ_W 1` is the
@@ -226,7 +299,7 @@ theorem LValueData.pairLift_eq_smul_thetaLiftOfOne [WeilData E] :
           rw [DescentPair.thetaLift_eq_integral, ← inner_conj_symm, ← integral_inner
             (X.descentPair.integrable_smul_vectorKernelForm X.fitsParams_descentPair X.constForm),
             ← integral_conj]
-          simp [constForm, DescentPair.normalizedDescent_eq_inner_vectorKernelForm]
+          simp [LValueData.constForm, DescentPair.normalizedDescent_eq_inner_vectorKernelForm]
       _ = _ := integral_quotMeasure_eq_classSum h_descent.rat_mul h_avg _ h_level
         h_descent.continuous
   rw [inner_smul_left, map_natCast, X.thetaLiftOfOne_eq, h_lift, h_sum, mul_inv_cancel_left₀ (by simp)]
@@ -236,7 +309,7 @@ eigenvalues. That is, at a split place `w` of norm `q` with neither `w` nor `w̄
 `X`, it is spherical with Hecke polynomial `∏_{l < N - 1} (1 - q ^ l α T) * (1 - q ^ (N - 1) α β⁻¹
 T)`. Here `N = card n`, and `α`, `β` are the values `ClassField.AutChar.frobValue` at `w` of the characters
 `charW`, `charV` of the descent datum `X.descentPair`, for the spaces of ranks `1` and `N`. -/
-lemma LValueData.hasLiftHeckePolynomial_pairLift [WeilData E] :
+lemma _root_.ThetaLift.LValueData.hasLiftHeckePolynomial_pairLift [WeilData E] :
     X.descentPair.HasLiftHeckePolynomial X.pairLift 1 := by
   intro w hw hw_off
   -- The constant `1` on `U(1)` has the polynomial `1 - Y`; transfer it along the theta lift.
@@ -270,7 +343,7 @@ lemma LValueData.hasLiftHeckePolynomial_pairLift [WeilData E] :
   `b = charV = X.u1Char * upsilonU1 ^ (N / 2)` and `finMultiplier` the multiplier of the Weil
   representation. Here `g` runs over representatives of the finite points of `U(1)` modulo those
   integral at every place other than the places of `X` and their conjugates. -/
-theorem LValueData.inner_thetaLift_constForm_self [WeilData E] (h_rank : 2 < Fintype.card n) :
+theorem _root_.ThetaLift.LValueData.inner_thetaLift_constForm_self [WeilData E] (h_rank : 2 < Fintype.card n) :
     inner ℂ (X.descentPair.thetaLift X.fitsParams_descentPair X.constForm)
         (X.descentPair.thetaLift X.fitsParams_descentPair X.constForm) =
       (stdSpace E Unit).quotMeasure.real .univ * (stdSpace E n).quotMeasure.real .univ /
@@ -333,7 +406,7 @@ the places `w` of `E`, is `ζ_F(2 k)` for the maximal real subfield `F` when `E`
 `F` at the finite places, which this lemma does not assume. Setting the signs to zero on
 `X.places.conjClosure`, the places of `X` and their conjugates, omits these factors, and so
 multiplies the product by `1 - q ^ (-card n)` for each place of `X` of norm `q`. -/
-lemma LValueData.eulerProd_indicator_placeSign {k : ℕ} (h_rank : 2 * k = card n) (hk : 1 < k) :
+lemma _root_.ThetaLift.LValueData.eulerProd_indicator_placeSign {k : ℕ} (h_rank : 2 * k = card n) (hk : 1 < k) :
     eulerProd (X.places.conjClosureᶜ.indicator placeSign) k =
       eulerProd (K := E) placeSign k *
         ∏ i : X.ChosenIndex ⊕ X.TwistIndex, (1 - (((X.placeAt i).q : ℂ) ^ Fintype.card n)⁻¹) := by
@@ -366,7 +439,7 @@ noncomputable def pairLiftVolumeFactor (E : Type) [Field E] [CMType E]
 
 /-- The factor in the squared norm of the pair lift coming from volumes, chosen places,
 the hook number and the Weyl dimension. -/
-noncomputable def LValueData.pairLiftNormFactor [WeilData E] : ℂ :=
+noncomputable def _root_.ThetaLift.LValueData.pairLiftNormFactor [WeilData E] : ℂ :=
   pairLiftVolumeFactor E n * (∏ i : X.ChosenIndex, ((X.chosenPlace i).q - 1) : ℕ) *
     hookNumber X.descentPair.columnCount (rankAt fun _ : NumberField.InfinitePlace E ↦ n) *
     card (WeylIndex n X.descentPair.columnCount)
@@ -386,7 +459,7 @@ the product of the numbers `q - 1` of the places `X.chosenPlace`, the hook numbe
 `L = X.u1Char⁻¹.L X.places` is the `L`-function of the character `x ↦ μ(x / x̄)⁻¹` of `E`, without
 the factors at the places of `X` and their conjugates, and `N(Q)` is the product of the norms of the
 places `X.twistPlace`. -/
-lemma LValueData.inner_pairLift_self_eq_L [WeilData E]
+lemma _root_.ThetaLift.LValueData.inner_pairLift_self_eq_L [WeilData E]
     {k : ℕ} (h_rank : 2 * k = card n) (hk : 1 < k) :
     pairLiftVolumeFactor E n ≠ 0 ∧
     inner ℂ X.pairLift X.pairLift =

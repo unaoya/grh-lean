@@ -1,5 +1,6 @@
 module
 
+public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import New.NumberTheory.Sizes.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
@@ -25,6 +26,225 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
+namespace AutomorphicForm
+
+open NumberField Matrix Valued
+
+/-- A scalar supported at a place dividing the congruence generator and its
+conjugate has one local congruence to check, provided the conjugate lies
+outside the places dividing the generator. -/
+theorem scalarFin_pow_mem_lastRowCongruenceLevel_iff
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    {a : 𝓞 E} {ha : a ≠ 0} {N : ℕ}
+    (h_split : IsSplitLevel (placesDividingLevelGenerator a ha) N)
+    (h_val : ∀ u : FinPlace E, a ∈ u.asIdeal → u.intValuation a = WithZero.exp (-1))
+    (w : placesDividingLevelGenerator a ha) {J : Subgroup (Gf E (I ⊕ Unit))}
+    (hJ : J ≤ stdLevel E (I ⊕ Unit)) (z : unitary (𝔸f E))
+    (hz : scalarFin (I ⊕ Unit) z ∈ J)
+    (h_supp : ∀ u : FinPlace E, u ≠ w.val → star u ≠ w.val → z.val u = 1) (i : ℕ) :
+    scalarFin (I ⊕ Unit) z ^ i ∈ lastRowCongruenceLevel J a ↔ v (z.val w ^ i - 1) < 1 := by
+  rw [mem_lastRowCongruenceLevel_iff_localValuation hJ, and_iff_right (pow_mem hz i)]
+  have h_lt (x : WithZero (Multiplicative ℤ)) : x < 1 ↔ x ≤ .exp (-1) := by
+    simp [← WithZero.lt_mul_exp_iff_le, ← WithZero.exp_add]
+  have h_entry (u : FinPlace E) :
+      ((scalarFin (I ⊕ Unit) z ^ i).atPlace u).val - 1 =
+        Matrix.diagonal fun _ ↦ z.val u ^ i - 1 := by
+    simp [← map_pow, scalarFin_atPlace, ← diagonal_one, diagonal_sub]
+  simp +contextual only [h_entry, h_val, h_lt]
+  refine ⟨fun h_cong ↦ ?_, fun h_cong u hu b ↦ ?_⟩
+  · simpa only [diagonal_apply_eq] using h_cong w (mem_placesDividingLevelGenerator.1 w.property) (.inr ())
+  obtain rfl | hne := eq_or_ne u w
+  · cases b <;> simp [h_cong]
+  · have h_star : star u ≠ w := fun h_eq ↦
+      h_split.star_notMem u (mem_placesDividingLevelGenerator.2 hu)
+        (by simpa only [h_eq] using w.property)
+    simp [h_supp u hne h_star]
+
+open Finset Module in
+/-- The kernel dimension of the action of a product of factors is at most the
+sum of the kernel dimensions of their individual actions. -/
+lemma finrank_ker_algHom_prod_le_sum
+    {A J V : Type} [CommRing A] [Algebra ℂ A] [AddCommGroup V] [Module ℂ V]
+    [Module.Finite ℂ V] (ρ : A →ₐ[ℂ] End ℂ V) (f : J → A) (s : Finset J) :
+    finrank ℂ (ρ (∏ i ∈ s, f i)).ker ≤ ∑ i ∈ s, finrank ℂ (ρ (f i)).ker := by
+  induction s using Finset.cons_induction with
+  | empty =>
+    rw [Finset.prod_empty, map_one, Finset.sum_empty, Module.End.one_eq_id, LinearMap.ker_id, finrank_bot]
+  | cons i s hi ih =>
+    rw [Finset.prod_cons, map_mul, Finset.sum_cons]
+    exact (finrank_ker_mul_le _ _).trans (Nat.add_le_add_left ih _)
+
+open NumberField in
+/-- On forms fixed by a level, a central translation has trivial (m)-th power
+if the (m)-th power of its scalar matrix belongs to that level. -/
+lemma algFormCentralRep_pow_eq_one_of_mem
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {J : Subgroup (Gf E n)} {z : unitary (𝔸f E)} {m : ℕ}
+    (hz : scalarFin n z ^ m ∈ J) :
+    (algFormCentralRep (κ := κ) (e := e) (J := J) (χ := 1) z) ^ m = 1 := by
+  refine LinearMap.ext fun φ ↦ Subtype.ext ?_
+  rw [← map_pow] at hz ⊢
+  rw [coe_algFormCentralRep_apply]
+  simpa using mem_levelSpace.1 φ.property ⟨_, hz⟩
+
+/-- A power of the norm-one idele of a local unit meets the last-row
+congruence exactly when the residue unit's order divides the exponent. -/
+lemma scalarFin_divStar_locIdele_pow_mem_lastRowCongruenceLevel_iff
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    {a : 𝓞 E} {ha : a ≠ 0} {N : ℕ}
+    (h_split : IsSplitLevel (placesDividingLevelGenerator a ha) N)
+    (h_val : ∀ u : FinPlace E, a ∈ u.asIdeal → u.intValuation a = WithZero.exp (-1))
+    (w : placesDividingLevelGenerator a ha) {J : Subgroup (Gf E (I ⊕ Unit))}
+    (hJ : J ≤ stdLevel E (I ⊕ Unit)) (x : (LocInt w.val).unitGroup)
+    (hz : scalarFin (I ⊕ Unit) (divStar (locIdele w.val x)) ∈ J) (i : ℕ) :
+    scalarFin (I ⊕ Unit) (divStar (locIdele w.val x)) ^ i ∈ lastRowCongruenceLevel J a ↔
+      orderOf ((LocInt w.val).unitGroupToResidueFieldUnits x) ∣ i := by
+  have h_star : star w.val ≠ w.val :=
+    (ne_of_mem_of_not_mem w.property (h_split.star_notMem w w.property)).symm
+  exact (scalarFin_pow_mem_lastRowCongruenceLevel_iff h_split h_val w hJ _ hz
+    (New.Data.divStar_locIdele_mem_Ô_and_eq_one w.val x).2 i).trans
+    (New.Data.valuation_divStar_locIdele_pow_sub_one_lt_one_iff w.val x h_star i)
+
+/-- The residue-field unit group determines a power that acts trivially on
+the forms fixed by the last-row congruence level. -/
+lemma algFormCentralRep_divStar_locIdele_pow_eq_one
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {a : 𝓞 E} {ha : a ≠ 0} {N : ℕ}
+    (h_split : IsSplitLevel (placesDividingLevelGenerator a ha) N)
+    (h_val : ∀ u : FinPlace E, a ∈ u.asIdeal → u.intValuation a = WithZero.exp (-1))
+    (w : placesDividingLevelGenerator a ha) {J : Subgroup (Gf E (I ⊕ Unit))}
+    (hJ : J ≤ stdLevel E (I ⊕ Unit)) (x : (LocInt w.val).unitGroup)
+    (hz : scalarFin (I ⊕ Unit) (divStar (locIdele w.val x)) ∈ J) :
+    (algFormCentralRep (κ := κ) (e := e) (J := lastRowCongruenceLevel J a) (χ := 1)
+      (divStar (locIdele w.val x))) ^ (N - 1) = 1 := by
+  let residue : (ResField w.val)ˣ := (LocInt w.val).unitGroupToResidueFieldUnits x
+  have h_order := _root_.orderOf_dvd_natCard residue
+  rw [Nat.card_units, card_ResField, h_split.q_eq w w.property] at h_order
+  exact algFormCentralRep_pow_eq_one_of_mem
+    ((scalarFin_divStar_locIdele_pow_mem_lastRowCongruenceLevel_iff
+      h_split h_val w hJ x hz (N - 1)).2 h_order)
+
+open Finset Module in
+/-- The product of the complementary cyclic averages of the local norm-one
+scalars projects onto the common kernel of their cyclic sums. -/
+lemma isProj_cyclicAverageComplementProduct_algFormCentralRep_divStar_locIdele
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {a : 𝓞 E} {ha : a ≠ 0} {N : ℕ}
+    (h_split : IsSplitLevel (placesDividingLevelGenerator a ha) N)
+    (h_val : ∀ u : FinPlace E, a ∈ u.asIdeal → u.intValuation a = WithZero.exp (-1))
+    (h_N : 1 < N) {J : Subgroup (Gf E (I ⊕ Unit))}
+    (hJ : J ≤ stdLevel E (I ⊕ Unit))
+    (x : ∀ w : placesDividingLevelGenerator a ha, (LocInt w.val).unitGroup)
+    (hx : ∀ w : placesDividingLevelGenerator a ha,
+      scalarFin (I ⊕ Unit) (divStar (locIdele w.val (x w))) ∈ J) :
+    let ρ := algFormCentralRep (κ := κ) (e := e) (J := lastRowCongruenceLevel J a) (χ := 1)
+    let z := fun w : placesDividingLevelGenerator a ha ↦ divStar (locIdele w.val (x w))
+    LinearMap.IsProj
+      (⨅ w : placesDividingLevelGenerator a ha, LinearMap.ker (∑ i ∈ range (N - 1), ρ (z w) ^ i))
+      (cyclicAverageComplementProduct ρ.asAlgebraHom (fun w ↦ MonoidAlgebra.of ℂ _ (z w))
+        (fun _ ↦ N - 1)) := by
+  intro ρ z
+  simpa only [Representation.asAlgebraHom_of] using
+    isProj_cyclicAverageComplementProduct ρ.asAlgebraHom
+      (fun w ↦ MonoidAlgebra.of ℂ _ (z w)) (fun _ ↦ N - 1)
+      (fun _ ↦ Nat.cast_ne_zero.2 (Nat.sub_ne_zero_of_lt h_N))
+      (fun w ↦ by
+        simpa only [Representation.asAlgebraHom_of, ρ, z] using
+          (algFormCentralRep_divStar_locIdele_pow_eq_one (κ := κ) (e := e)
+            h_split h_val w hJ (x w) (hx w)))
+
+open Finset Module in
+/-- The ramification projection and the product of central differences
+have the same range on forms of last-row congruence level. -/
+lemma range_cyclicAverageComplementProduct_algFormCentralRep_divStar_locIdele_eq_range
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {a : 𝓞 E} {ha : a ≠ 0} {N : ℕ}
+    (h_split : IsSplitLevel (placesDividingLevelGenerator a ha) N)
+    (h_val : ∀ u : FinPlace E, a ∈ u.asIdeal → u.intValuation a = WithZero.exp (-1))
+    (h_N : 1 < N) {J : Subgroup (Gf E (I ⊕ Unit))}
+    (hJ : J ≤ stdLevel E (I ⊕ Unit))
+    (x : ∀ w : placesDividingLevelGenerator a ha, (LocInt w.val).unitGroup)
+    (hx : ∀ w : placesDividingLevelGenerator a ha,
+      scalarFin (I ⊕ Unit) (divStar (locIdele w.val (x w))) ∈ J) :
+    let ρ := algFormCentralRep (κ := κ) (e := e) (J := lastRowCongruenceLevel J a) (χ := 1)
+    let z := fun w : placesDividingLevelGenerator a ha ↦ divStar (locIdele w.val (x w))
+    (cyclicAverageComplementProduct ρ.asAlgebraHom (fun w ↦ MonoidAlgebra.of ℂ _ (z w))
+        (fun _ ↦ N - 1)).range =
+      (ρ.asAlgebraHom (∏ w : placesDividingLevelGenerator a ha, (1 - MonoidAlgebra.of ℂ _ (z w)))).range := by
+  intro ρ z
+  have h_proj := isProj_cyclicAverageComplementProduct_algFormCentralRep_divStar_locIdele
+    (κ := κ) (e := e) h_split h_val h_N hJ x hx
+  exact h_proj.range.trans
+    (iInf_ker_sum_pow_eq_range ρ z (Nat.cast_ne_zero.2 (Nat.sub_ne_zero_of_lt h_N))
+      (fun w ↦ algFormCentralRep_divStar_locIdele_pow_eq_one (κ := κ) (e := e)
+        h_split h_val w hJ (x w) (hx w)))
+
+open Finset Module in
+/-- The kernel dimension lost to a product of complementary operators is at most
+the sum of the dimension bounds for the individual kernels. -/
+lemma finrank_ker_algHom_prod_one_sub_le
+    {A J V : Type} [CommRing A] [Algebra ℂ A] [AddCommGroup V] [Module ℂ V]
+    [Module.Finite ℂ V] (ρ : A →ₐ[ℂ] End ℂ V) (f : J → A) (s : Finset J)
+    (loss : J → ℝ)
+    (h_loss : ∀ i ∈ s, (finrank ℂ (1 - ρ (f i)).ker : ℝ) ≤ loss i * finrank ℂ V) :
+    (finrank ℂ (ρ (∏ i ∈ s, (1 - f i))).ker : ℝ) ≤
+      (∑ i ∈ s, loss i) * finrank ℂ V := by
+  have h_prod := finrank_ker_algHom_prod_le_sum ρ (fun i ↦ 1 - f i) s
+  calc
+    _ ≤ ∑ i ∈ s, (finrank ℂ (ρ (1 - f i)).ker : ℝ) := by exact_mod_cast h_prod
+    _ ≤ ∑ i ∈ s, loss i * finrank ℂ V := by
+      refine sum_le_sum fun i hi ↦ ?_
+      rw [map_sub, map_one]
+      exact h_loss i hi
+    _ = _ := (sum_mul ..).symm
+
+open NumberField Module in
+/-- At free levels, the scalar-fixed forms have dimension equal to the original
+dimension divided by the index of the enlarged level. -/
+lemma finrank_ker_one_sub_algFormCentralRep_eq_inv_relIndex
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {J : Subgroup (Gf E n)} (z : unitary (𝔸f E))
+    [hJ : IsLevel J] [hK : IsLevel (J ⊔ Subgroup.zpowers (scalarFin n z))]
+    (h_free : ∀ g : Gf E n, classAut stdRatPoints J g = ⊥)
+    (h_larger_free : ∀ g : Gf E n,
+      classAut stdRatPoints (J ⊔ Subgroup.zpowers (scalarFin n z)) g = ⊥) :
+    (finrank ℂ (1 - algFormCentralRep (κ := κ) (e := e) (J := J) (χ := 1) z).ker : ℝ) =
+      (J.relIndex (J ⊔ Subgroup.zpowers (scalarFin n z)) : ℝ)⁻¹ *
+        finrank ℂ (levelSpace (algFormRep κ e) J 1) := by
+  have h_index := hK.isCompact.relIndex_ne_zero hJ.isOpen
+  rw [← div_eq_inv_mul, eq_div_iff (Nat.cast_ne_zero.mpr h_index), mul_comm]
+  exact finrank_ker_one_sub_algFormCentralRep_mul_relIndex z h_free h_larger_free
+
+/-- An integral scalar supported at a finite place and its conjugate belongs
+to the maximal compact subgroup at that place. -/
+lemma scalarFin_mem_maxCompactAt_of_integral_of_eq_one_off_pair
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    (w : FinPlace E) {z : unitary (𝔸f E)} (h_int : z.val ∈ Ô E)
+    (h_supp : ∀ u : FinPlace E, u ≠ w → star u ≠ w → z.val u = 1) :
+    scalarFin I z ∈ maxCompactAt I w := by
+  refine ⟨mem_stdLevel.2 fun i j ↦ ?_, Gf.mem_supportedOn.2 fun u hu hu_star ↦ Units.ext ?_⟩
+  · simp [scalarFin, diagonal_apply, ite_mem, h_int]
+  · rw [scalarFin_atPlace, h_supp u hu hu_star]
+    exact diagonal_one
+
+/-- The scalar obtained by dividing a local unit's idele by its conjugate lies
+in the maximal compact subgroup at that place. -/
+lemma scalarFin_divStar_locIdele_mem_maxCompactAt
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    (w : FinPlace E) (x : (LocInt w).unitGroup) :
+    scalarFin I (divStar (locIdele w x)) ∈ maxCompactAt I w := by
+  obtain ⟨h_int, h_supp⟩ := New.Data.divStar_locIdele_mem_Ô_and_eq_one w x
+  exact scalarFin_mem_maxCompactAt_of_integral_of_eq_one_off_pair w h_int h_supp
+
+end AutomorphicForm
+
+/-! ## Standard data -/
+
 namespace New
 
 open NumberField Matrix Finset Fintype Submodule Space
@@ -42,8 +262,14 @@ lies in the principal congruence subgroup `D.chosenLevel`. -/
 lemma inf_supportedOn_le_chosenLevel {P : Parameters} (D : Data P) {j : ℕ}
     {S : Set (FinPlace D.E)} (hS : ∀ w ∈ S, ↑D.N ∈ w.asIdeal) :
     stdLevel D.E (D.X j) ⊓ Gf.supportedOn (D.X j) S ≤ D.chosenLevel :=
-  (inf_supportedOn_le_principalLevel fun w hw ↦ D.not_isChosen_of_N_mem (hS w hw)).trans
-    (D.principalLevel_le_chosenLevel dvd_rfl)
+  (inf_supportedOn_le_principalLevel fun w hw ↦
+    (FinPlace.not_mem_and_star_not_mem_of_q_eq (S := {u | D.IsChosen u})
+      (P.q_eq_of_modEq_one (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) (hS w hw)) (fun u hu ↦ by
+        obtain ⟨i, -, hi⟩ := D.isChosen_iff.1 hu
+        rw [D.q_eq_levelPrime hi]
+        exact D.nat_lt_of_hasLogBound))).trans
+    (principalLevel_le_levelOf_of_dvd (w := (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime))
+      (fun ⟨_, _, hw, _⟩ ↦ hw) dvd_rfl)
 
 /-- The scalings at a prime `w` dividing `π = D.piN`: the integral ideles of norm one that are `1`
 off `w` and its conjugate. -/
@@ -55,7 +281,7 @@ open scoped Classical in
 noncomputable def scalingResidue {P : Parameters} (D : Data P) (w : D.piNPlaces) : ℕ :=
   letI : Fintype (ResField w.val) := Fintype.ofFinite _
   have h_card : Fintype.card (ResField w.val) = D.N := by
-    rw [Fintype.card_eq_nat_card, card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).q_eq w w.property]
+    rw [Fintype.card_eq_nat_card, card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star).q_eq w w.property]
   Nat.find (exists_natCast_orderOf_eq_natCard_units D.N_prime h_card)
 
 open scoped Classical in
@@ -66,7 +292,7 @@ lemma scalingResidue_spec {P : Parameters} (D : Data P) (w : D.piNPlaces) :
       orderOf (D.scalingResidue w : ResField w.val) = Nat.card (ResField w.val)ˣ := by
   let _ : Fintype (ResField w.val) := Fintype.ofFinite _
   have h_card : Fintype.card (ResField w.val) = D.N := by
-    rw [Fintype.card_eq_nat_card, card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).q_eq w w.property]
+    rw [Fintype.card_eq_nat_card, card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star).q_eq w w.property]
   exact Nat.find_spec (exists_natCast_orderOf_eq_natCard_units D.N_prime h_card)
 
 /-- The norm-one idele from the local unit given by the least residue of full order at `w`.
@@ -81,34 +307,13 @@ lemma isScalingAt_scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlace
     D.IsScalingAt w (D.scalingGenerator w) :=
   divStar_locIdele_mem_Ô_and_eq_one w.val _
 
-/-- The `i`-th power of the component at `w` is congruent to one modulo `w`
-if and only if `D.N - 1` divides `i`. -/
-lemma valuation_scalingGenerator_pow_sub_one_lt_one_iff {P : Parameters} (D : Data P)
-    (w : D.piNPlaces) (i : ℕ) :
-    v ((D.scalingGenerator w).val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i := by
-  have h_split : star w.val ≠ w.val :=
-    (ne_of_mem_of_not_mem w.property ((isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).star_notMem w w.property)).symm
-  rw [scalingGenerator, valuation_divStar_locIdele_pow_sub_one_lt_one_iff _ _ h_split,
-    orderOf_localUnitOfNatResidueNeZero, (D.scalingResidue_spec w).2.2, Nat.card_units,
-    card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).q_eq w w.property]
-
-/-- The scalar matrix of a scaling `z` at `w` (integral, and `1` off `w` and its conjugate) lies in
-the maximal compact subgroup at `w`. -/
-lemma scalarFin_mem_maxCompactAt_of_isScalingAt {P : Parameters} (D : Data P) (w : D.piNPlaces)
-    (ι : Type) [Fintype ι] [DecidableEq ι] {z : unitary (𝔸f D.E)} (hz : D.IsScalingAt w z) :
-    scalarFin ι z ∈ maxCompactAt ι w := by
-  obtain ⟨h_int, h_supp⟩ := hz
-  refine ⟨mem_stdLevel.2 fun i j ↦ ?_, Gf.mem_supportedOn.2 fun u hu hu_star ↦ Units.ext ?_⟩
-  · simp [scalarFin, diagonal_apply, ite_mem, h_int]
-  · rw [scalarFin_atPlace, h_supp u hu hu_star]
-    exact diagonal_one
-
 /-- The scalar matrix of the chosen scaling `z_w = D.scalingGenerator w` lies in the maximal compact
 subgroup at `w`. -/
 lemma scalarFin_scalingGenerator_mem_maxCompactAt {P : Parameters} (D : Data P) (w : D.piNPlaces)
     (ι : Type) [Fintype ι] [DecidableEq ι] :
     scalarFin ι (D.scalingGenerator w) ∈ maxCompactAt ι w :=
-  D.scalarFin_mem_maxCompactAt_of_isScalingAt w ι (D.isScalingAt_scalingGenerator w)
+  AutomorphicForm.scalarFin_divStar_locIdele_mem_maxCompactAt (I := ι) w.val
+    (localUnitOfNatResidueNeZero w.val (D.scalingResidue w) (D.scalingResidue_spec w).2.1)
 
 /-- The scalar matrix, of size `D.X j`, of the chosen scaling `z_w = D.scalingGenerator w` lies in
 the principal congruence subgroup `D.chosenLevel`. -/
@@ -116,7 +321,7 @@ lemma scalarFin_scalingGenerator_mem_chosenLevel {P : Parameters} (D : Data P) {
     (w : D.piNPlaces) :
     scalarFin (D.X j) (D.scalingGenerator w) ∈ D.chosenLevel := by
   have h_split : IsSplitLevel D.piNPlaces D.N :=
-    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
+    isSplitLevel_placesDividingLevelGenerator (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star
   exact D.inf_supportedOn_le_chosenLevel (by simp [h_split.natCast_level_mem])
     (D.scalarFin_scalingGenerator_mem_maxCompactAt w _)
 
@@ -129,62 +334,37 @@ if `N - 1` divides `i`. -/
 lemma scalarFin_scalingGenerator_pow_mem_levelX_iff {P : Parameters} (D : Data P) {j : ℕ}
     (w : D.piNPlaces) (i : ℕ) :
     scalarFin (D.X j) (D.scalingGenerator w) ^ i ∈ D.levelX j ↔ D.N - 1 ∣ i := by
-  rw [← D.valuation_scalingGenerator_pow_sub_one_lt_one_iff w i, mem_levelX,
-    and_iff_right (pow_mem (D.scalarFin_scalingGenerator_mem_chosenLevel w) i)]
-  have h_lt (x : WithZero (Multiplicative ℤ)) : x < 1 ↔ x ≤ .exp (-1) := by
-    simp [← WithZero.lt_mul_exp_iff_le, ← WithZero.exp_add]
-  -- At a place `u` the matrix `z_w ^ i - 1` is the scalar `(z_w u) ^ i - 1`.
-  have h_entry (u : FinPlace D.E) :
-      ((scalarFin (D.X j) (D.scalingGenerator w) ^ i).atPlace u).val - 1 =
-        Matrix.diagonal fun _ ↦ (D.scalingGenerator w).val u ^ i - 1 := by
-    simp [← map_pow, scalarFin_atPlace, ← diagonal_one, diagonal_sub]
-  simp only [h_entry, h_lt]
-  -- The congruence at `w` is the condition on the right; at the other `u ∣ π` the scaling is `1`.
-  refine ⟨fun h_cong ↦ ?_, fun h_cong u hu b ↦ ?_⟩
-  · simpa only [diagonal_apply_eq] using h_cong w w.property (.inr ())
-  obtain rfl | hne := eq_or_ne u w
-  · cases b <;> simp [h_cong]
-  · have h_split : IsSplitLevel D.piNPlaces D.N :=
-      isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
-    have h_star : star u ≠ w := fun h_eq ↦
-      h_split.star_notMem u hu (by simpa only [h_eq] using w.property)
-    simp [(D.isScalingAt_scalingGenerator w).2 u hne h_star]
+  have h_mod := Parameters.modEq_one_of_q₂_sq
+    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_split := isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
+  have h := AutomorphicForm.scalarFin_divStar_locIdele_pow_mem_lastRowCongruenceLevel_iff
+    (I := D.InitIndex j) (J := (D.chosenLevel : Subgroup (Gf D.E (D.X j)))) h_split
+    (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
+    w levelOf_le_stdLevel
+    (localUnitOfNatResidueNeZero w.val (D.scalingResidue w) (D.scalingResidue_spec w).2.1)
+    (D.scalarFin_scalingGenerator_mem_chosenLevel (j := j) w) i
+  rw [orderOf_localUnitOfNatResidueNeZero] at h
+  have h_order := (D.scalingResidue_spec w).2.2
+  rw [Nat.card_units, card_ResField, h_split.q_eq w w.property] at h_order
+  exact h.trans (by rw [h_order])
 
 /-- The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation
 by scalar matrices. -/
 def centralRep {P : Parameters} (D : Data P) : Representation ℂ (unitary (𝔸f D.E)) D.SourceForm :=
   algFormCentralRep
 
-/-- On the underlying forms, `z` acts by right translation by its scalar matrix. -/
-lemma coe_centralRep_apply {P : Parameters} (D : Data P) (z : unitary (𝔸f D.E)) (φ : D.SourceForm) :
-    (D.centralRep z φ).val = algFormRep D.columnCount (D.lastEntry 0) (scalarFin (D.X 0) z) φ.val :=
-  rfl
-
-/-- Let `D` be admissible data for the parameters `P`, with CM field `E = D.E`, prime `N = D.N` and
-integer `π = D.piN` of `E` with `π π̄ = N`, and let `w` be a prime dividing `π`. The finite adelic
-unitary group of `X_j` acts by right translation (`algFormRep`) on the algebraic forms whose weight
-at each infinite place `τ` has `D.columnCount τ h` columns of height `h` and last entry
-`D.lastEntry j τ`; `levelSpace` is the subspace fixed by the level `D.levelX j`. On it a finite
-idele `z` with `z z̄ = 1` acts by translation by its scalar matrix (`algFormCentralRep`). For
-`z = D.scalingGenerator w`, which is `1` off `w` and its conjugate and has order `N - 1` modulo `w`,
-the `(N - 1)`-th power of this operator is the identity. -/
-lemma algFormCentralRep_scalingGenerator_pow {P : Parameters} (D : Data P) {j : ℕ}
-    (w : D.piNPlaces) :
-    (algFormCentralRep (D.scalingGenerator w) :
-      End ℂ (levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j) 1)) ^ (D.N - 1) =
-        1 := by
-  refine LinearMap.ext fun φ ↦ Subtype.ext ?_
-  have h_mem : scalarFin (D.X j) (D.scalingGenerator w) ^ (D.N - 1) ∈ D.levelX j :=
-    (D.scalarFin_scalingGenerator_pow_mem_levelX_iff w (D.N - 1)).2 dvd_rfl
-  rw [← map_pow] at h_mem ⊢
-  rw [coe_algFormCentralRep_apply]
-  simpa using mem_levelSpace.1 φ.property ⟨_, h_mem⟩
-
 /-- On `D.SourceForm` at stage zero, the central action of `scalingGenerator w` has
 `(N - 1)`-th power equal to the identity. -/
 lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : Data P) (w : D.piNPlaces) :
-    D.centralRep (D.scalingGenerator w) ^ (D.N - 1) = 1 :=
-  D.algFormCentralRep_scalingGenerator_pow w
+    D.centralRep (D.scalingGenerator w) ^ (D.N - 1) = 1 := by
+  have h_mod := Parameters.modEq_one_of_q₂_sq
+    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  exact AutomorphicForm.algFormCentralRep_divStar_locIdele_pow_eq_one
+    (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star)
+    (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
+    w levelOf_le_stdLevel
+    (localUnitOfNatResidueNeZero w.val (D.scalingResidue w) (D.scalingResidue_spec w).2.1)
+    (D.scalarFin_scalingGenerator_mem_chosenLevel w)
 
 /-- Since `D.N` is prime, `D.N - 1` is nonzero in the complex numbers. -/
 lemma cast_N_sub_one_ne_zero {P : Parameters} (D : Data P) : (↑(D.N - 1) : ℂ) ≠ 0 :=
@@ -202,12 +382,17 @@ def ramifiedSourceProjection {P : Parameters} (D : Data P) : Module.End ℂ D.So
 private lemma ramifiedSourceProjection_isProj {P : Parameters} (D : Data P) :
     LinearMap.IsProj (⨅ w : D.piNPlaces, LinearMap.ker (∑ i ∈ range (D.N - 1),
       D.centralRep (D.scalingGenerator w) ^ i)) D.ramifiedSourceProjection := by
-  simpa only [ramifiedSourceProjection, Representation.asAlgebraHom_of] using
-    isProj_cyclicAverageComplementProduct D.centralRep.asAlgebraHom
-      (fun w : D.piNPlaces ↦ MonoidAlgebra.of ℂ _ (D.scalingGenerator w))
-      (fun _ ↦ D.N - 1) (fun _ ↦ D.cast_N_sub_one_ne_zero)
-      (fun w ↦ by simpa only [Representation.asAlgebraHom_of] using
-        D.centralRep_scalingGenerator_pow_eq_one w)
+  have h_mod := Parameters.modEq_one_of_q₂_sq
+    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  exact AutomorphicForm.isProj_cyclicAverageComplementProduct_algFormCentralRep_divStar_locIdele
+    (I := D.InitIndex 0) (J := D.chosenLevel)
+    (κ := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    (e := D.lastEntry 0)
+    (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star)
+    (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
+    D.N_prime.one_lt levelOf_le_stdLevel
+    (fun w ↦ localUnitOfNatResidueNeZero w.val (D.scalingResidue w) (D.scalingResidue_spec w).2.1)
+    (fun w ↦ D.scalarFin_scalingGenerator_mem_chosenLevel w)
 
 /-- The projection `q = D.ramifiedSourceProjection` satisfies `q * q = q`. -/
 lemma ramifiedSourceProjection_isIdempotentElem {P : Parameters} (D : Data P) :
@@ -217,7 +402,7 @@ lemma ramifiedSourceProjection_isIdempotentElem {P : Parameters} (D : Data P) :
 /-- The ramified source forms, cut out in the level `D.levelX 0` by the projection
 `∏ w, (1 - q_w)` that kills the cyclic mean at each prime `w ∣ π`. -/
 def RamifiedSourceForm {P : Parameters} (D : Data P) : Submodule ℂ D.SourceForm :=
-  projectedLevelSpace (algFormRep D.columnCount (D.lastEntry 0)) (D.levelX 0) 1
+  projectedLevelSpace (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0)) (D.levelX 0) 1
     D.ramifiedSourceProjection D.ramifiedSourceProjection_isIdempotentElem
 
 /-- The ramified source forms are exactly the vectors killed by every cyclic sum at `w ∣ π`. -/
@@ -239,10 +424,18 @@ by right translation by its scalar matrix. The ramified source forms, those whos
 `z_w ^ i`, `0 ≤ i < N - 1`, have sum `0` for each `w`, are the image of `D.ramifyingOp univ`, the
 product of the operators `1 - z_w` over all `w` dividing `π`. -/
 lemma ramifiedSourceForm_eq_range {P : Parameters} (D : Data P) :
-    D.RamifiedSourceForm = (D.ramifyingOp univ).range :=
-  D.ramifiedSourceForm_eq_iInf_ker.trans
-    (iInf_ker_sum_pow_eq_range D.centralRep D.scalingGenerator D.cast_N_sub_one_ne_zero
-      D.centralRep_scalingGenerator_pow_eq_one)
+    D.RamifiedSourceForm = (D.ramifyingOp univ).range := by
+  have h_mod := Parameters.modEq_one_of_q₂_sq
+    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  exact AutomorphicForm.range_cyclicAverageComplementProduct_algFormCentralRep_divStar_locIdele_eq_range
+    (I := D.InitIndex 0) (J := D.chosenLevel)
+    (κ := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    (e := D.lastEntry 0)
+    (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star)
+    (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
+    D.N_prime.one_lt levelOf_le_stdLevel
+    (fun w ↦ localUnitOfNatResidueNeZero w.val (D.scalingResidue w) (D.scalingResidue_spec w).2.1)
+    (fun w ↦ D.scalarFin_scalingGenerator_mem_chosenLevel w)
 
 /-- If a level `K` contains the scalar matrix of the chosen scaling `z_w = D.scalingGenerator w`,
 then the index in `K` of its intersection with the level `D.levelX 0` is at least `N - 1`. -/
@@ -295,52 +488,21 @@ lemma finrank_ker_one_sub_scalingGenerator_eq {P : Parameters} (D : Data P) (w :
   have h_rank : Fintype.card (D.X 0) ≤ 2 * D.n D.m := by
     rw [card_X]
     exact (D.n_mono D.m.zero_le).trans (Nat.le_mul_of_pos_left _ two_pos)
-  have h_free : ∀ g : Gf D.E (D.X 0), classAut stdRatPoints (D.scalingLevel w) g = ⊥ :=
-    D.classAut_eq_bot_of_le_chosenLevel (D.scalingLevel_le_chosenLevel w) h_rank
   let : IsLevel (D.levelX 0 ⊔ zpowers (scalarFin (D.X 0) (D.scalingGenerator w))) :=
     D.isLevel_scalingLevel w
-  have h_dim : (D.scalingRelIndex w : ℝ) *
-      finrank ℂ (1 - D.centralRep (D.scalingGenerator w)).ker =
-      finrank ℂ D.SourceForm :=
-    finrank_ker_one_sub_algFormCentralRep_mul_relIndex
-      (κ := D.columnCount) (e := D.lastEntry 0) (J := D.levelX 0)
-      (D.scalingGenerator w) D.classAut_levelX_zero_eq_bot h_free
-  have h_index : 0 < D.scalingRelIndex w :=
-    (Nat.sub_pos_of_lt D.N_prime.one_lt).trans_le (D.N_sub_one_le_scalingRelIndex w)
-  rw [← div_eq_inv_mul, eq_div_iff (Nat.cast_ne_zero.mpr h_index.ne'), mul_comm]
-  exact h_dim
-
-/-- The product of the operators `1 - z_w` over the empty set acts as the identity. -/
-lemma ramifyingOp_empty {P : Parameters} (D : Data P) : D.ramifyingOp ∅ = 1 := by
-  simp [ramifyingOp]
-
-/-- Adding a prime `w ∉ s` to `s` multiplies `D.ramifyingOp s` on the left by `1 - z_w`, where
-`z_w = D.scalingGenerator w` acts on source forms through `D.centralRep`. -/
-lemma ramifyingOp_cons {P : Parameters} (D : Data P) (w : D.piNPlaces) {s : Finset D.piNPlaces}
-    (hw : w ∉ s) :
-    D.ramifyingOp (cons w s hw) = (1 - D.centralRep (D.scalingGenerator w)) * D.ramifyingOp s := by
-  simp [ramifyingOp]
+  exact AutomorphicForm.finrank_ker_one_sub_algFormCentralRep_eq_inv_relIndex
+    (D.scalingGenerator w) D.classAut_levelX_zero_eq_bot
+    (D.classAut_eq_bot_of_le_chosenLevel (D.scalingLevel_le_chosenLevel w) h_rank)
 
 /-- The kernel of the ramifying operator loses at most the sum of the proportions fixed by the
 individual scalar actions. -/
 lemma finrank_ker_ramifyingOp_le_sum {P : Parameters} (D : Data P) (s : Finset D.piNPlaces) :
     finrank ℂ (D.ramifyingOp s).ker ≤
       (∑ w ∈ s, (D.scalingRelIndex w : ℝ)⁻¹) * finrank ℂ D.SourceForm := by
-  induction s using cons_induction with
-  | empty => simp [ramifyingOp_empty, End.one_eq_id]
-  | cons w s hw ih =>
-    have h_ker : finrank ℂ (D.ramifyingOp (cons w s hw)).ker ≤
-        finrank ℂ (1 - D.centralRep (D.scalingGenerator w)).ker +
-          finrank ℂ (D.ramifyingOp s).ker := by
-      rw [D.ramifyingOp_cons w hw]
-      exact finrank_ker_mul_le _ _
-    calc (finrank ℂ (D.ramifyingOp (cons w s hw)).ker : ℝ)
-        ≤ finrank ℂ (1 - D.centralRep (D.scalingGenerator w)).ker +
-            finrank ℂ (D.ramifyingOp s).ker := by exact_mod_cast h_ker
-      _ ≤ (D.scalingRelIndex w : ℝ)⁻¹ * finrank ℂ D.SourceForm +
-            (∑ u ∈ s, (D.scalingRelIndex u : ℝ)⁻¹) * finrank ℂ D.SourceForm :=
-          add_le_add (D.finrank_ker_one_sub_scalingGenerator_eq w).le ih
-      _ = _ := by rw [sum_cons, add_mul]
+  refine AutomorphicForm.finrank_ker_algHom_prod_one_sub_le D.centralRep.asAlgebraHom
+    (fun w ↦ MonoidAlgebra.of ℂ _ (D.scalingGenerator w)) s
+    (fun w ↦ (D.scalingRelIndex w : ℝ)⁻¹) fun w _ ↦ ?_
+  rw [Representation.asAlgebraHom_of, D.finrank_ker_one_sub_scalingGenerator_eq]
 
 end Data
 

@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
+public import AutomorphicTheory.ThetaLift.DescentPair.CriticalCharacterPairLift
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
 public import AutomorphicTheory.ThetaLift.DescentPair.VectorKernel
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes

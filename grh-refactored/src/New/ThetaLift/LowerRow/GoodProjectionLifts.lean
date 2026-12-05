@@ -4,6 +4,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Conjugat
 public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.ThetaLift.LowerRow.RowChain
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
+public import AutomorphicTheory.ThetaLift.Chains.CentralProjection
 public import Mathlib.Algebra.Order.Chebyshev
 
 /-!
@@ -17,277 +18,147 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 @[expose] public section
 
+namespace AutomorphicForm.LevelPlaces.LevelForm
+
+open NumberField
+
+/-- Right translation by a point normalizing the level preserves the class sum of conjugated
+squared Gram norms of a level form. -/
+lemma classSum_weylNormSq_translate_eq_normSqAt {E n : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] {S : LevelPlaces E}
+    {H : Subgroup (∀ i : S.ChosenIndex ⊕ S.TwistIndex, GL n (ResField (S.placeAt i)))}
+    {χ : H →* ℂ} {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    (φ : S.LevelForm H χ κ e) (σ : ℂ ≃+* ℂ) {a : Gf E n}
+    (ha : a ∈ Subgroup.normalizer (levelOf S.placeAt H : Set (Gf E n))) :
+    classSum stdRatPoints (levelOf S.placeAt H)
+      (fun g : Gf E n ↦ weylNormSq (σ ∘ φ (g * a))) = φ.normSqAt σ := by
+  let K := levelOf S.placeAt H
+  let f (g : Gf E n) : ℝ := weylNormSq (σ ∘ φ g)
+  have h_left : stdRatPoints.FixesLeft f := by
+    rintro _ ⟨γ, rfl⟩ g
+    have h_equivariant : φ (stdEmbFin γ * g) =
+        (stdSpace E n).weightRep κ e γ (φ g) := φ.val.2.2 γ g
+    have h_gram := congrArg Complex.re (gramForm_map_weightRep (e := e) σ γ (φ g) (φ g))
+    simpa [f, h_equivariant, weylNormSq, gramForm_apply] using h_gram
+  have h_right : K ≤ rightStabilizer f := by
+    intro k hk g
+    have h_norm : ‖σ (χ (levelOf.reduction S.placeAt H ⟨k, hk⟩))‖ = 1 :=
+      (σ.toRingHom.isOfFinOrder (χ.isOfFinOrder (isMulTorsion_of_finite _))).norm_eq_one
+    simp only [f, apply_mul_eq_smul φ hk, weylNormSq_comp_smul, h_norm, one_pow, one_mul]
+  have h_conj : K.comap (MulAut.conj a) = K := by
+    ext k
+    exact (Subgroup.mem_normalizer_iff.1 ha k).symm
+  have h_translate := classSum_eq_relIndex_smul (Γ := stdRatPoints) le_rfl a h_conj
+    (fun g ↦ apply_doubleCoset_out h_left h_right (g * a))
+  simpa only [Subgroup.relIndex_self, Nat.cast_one, one_smul, normSqAt, K, f] using h_translate
+
+open MonoidAlgebra in
+/-- For an integral level form, the sum of its integral right translates weighted by
+`|G|` times the coefficients of a central idempotent of `ℂ[G]` has Weyl gauge at most one. -/
+lemma weylGauge_sum_centralProj_rightTranslate_le_one {E n G : Type}
+    [Field E] [CMType E] [Fintype n] [DecidableEq n] [Group G] [Fintype G]
+    {S : LevelPlaces E}
+    {H : Subgroup (∀ i : S.ChosenIndex ⊕ S.TwistIndex, GL n (ResField (S.placeAt i)))}
+    {χ : H →* ℂ} {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {p : ℕ} [Fact p.Prime] (j : PadicPlace p) {a : ℂ[G]} (ha : IsCentralProj a)
+    {φ : S.LevelForm H χ κ e} (hφ : φ ∈ IntegralForm j)
+    (k : G → stdLevel E n) (g : Gf E n) :
+    weylGauge κ e g (∑ t : G, (Nat.card G * a.coeff t) • φ (g * (k t).val)) ≤ 1 := by
+  refine weylGauge_sum_le _ zero_le_one fun t _ ↦ ?_
+  have h_int : IsIntegral ℤ (Nat.card G * a.coeff t) := ha.isChar_card_mul_coeff.isIntegral t
+  rw [weylGauge_smul, ← weylGauge_mul_of_mem_integralAbove
+    (hk := stdLevel_le_localLevel (k t).property)]
+  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_le_one_of_isIntegral _ h_int)).trans (hφ _)
+
+end AutomorphicForm.LevelPlaces.LevelForm
+
+namespace MatrixAlgebra.IsCentralProj
+
+open Finset MonoidAlgebra
+
+/-- The sum of the conjugated coefficient norms of a central idempotent over a subset of the
+finite group is at most the order of the group. -/
+lemma sum_norm_map_coeff_le_card {G : Type*} [Group G] [Finite G] {e : ℂ[G]}
+    (h : IsCentralProj e) (σ : ℂ ≃+* ℂ) (S : Finset G) :
+    (∑ t ∈ S, ‖σ (e.coeff t)‖) ≤ Nat.card G := by
+  classical
+  let : Fintype G := Fintype.ofFinite G
+  calc
+    _ ≤ ∑ _t ∈ S, (1 : ℝ) := sum_le_sum fun t _ ↦ by
+      simpa using (h.map σ).norm_coeff_le_one t
+    _ = (S.card : ℝ) := by simp
+    _ ≤ Nat.card G := by
+      rw [Nat.card_eq_fintype_card]
+      exact_mod_cast S.card_le_univ
+
+end MatrixAlgebra.IsCentralProj
+
+namespace ThetaLift
+
+open NumberField
+
+/-- When a lift intertwines a finite group action with right translation, its value on a scaled
+projection of a translate is the coefficient-weighted sum of the translated values. -/
+lemma lift_scaledCentralProjection_translate_apply
+    {H U E n : Type} [Group H] [Fintype H] [AddCommGroup U] [Module ℂ U]
+    [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {S : LevelPlaces E}
+    {K : Subgroup (∀ i : S.ChosenIndex ⊕ S.TwistIndex, GL n (ResField (S.placeAt i)))}
+    {χ : K →* ℂ} {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {L : U →ₗ[ℂ] S.LevelForm K χ κ e} {ρ : Representation ℂ H U} {ε : MonoidAlgebra ℂ H}
+    {rightTranslate : H → stdLevel E n}
+    (h_translate : ∀ (t : H) (y : U) (g : Gf E n),
+      L (ρ t y) g = L y (g * (rightTranslate t : Gf E n))) (s : H) (y : U) (g : Gf E n) :
+    L (scaledCentralProjection ρ ε (ρ s y)).val g =
+      ∑ t : H, (Nat.card H * ε.coeff t) • L y (g * (rightTranslate (t * s) : Gf E n)) := by
+  rw [lift_scaledCentralProjection_apply (ε := ε) h_translate (ρ s y) g]
+  refine Finset.sum_congr rfl fun t _ ↦ congrArg (fun w ↦ (Nat.card H * ε.coeff t) • w) ?_
+  calc
+    _ = L (ρ t (ρ s y)) g := (h_translate t (ρ s y) g).symm
+    _ = L (ρ (t * s) y) g := by rw [map_mul, Module.End.mul_apply]
+    _ = _ := h_translate (t * s) y g
+
+end ThetaLift
+
 namespace New.Data
 
 open Finset Real LevelPlaces.LevelForm NumberField
 
 attribute [local instance low] Fintype.ofFinite
 
+/-! ## Standard data -/
+
 /-- Let `𝖦 = D.chosenGL` be the finite group `∏ GL_r(𝔽_w)` over the chosen places `w` above `p₀`,
 `p₁`, let `e₀ = D.e₀` be the good idempotent in `ℂ[𝖦]`, and let `ι = lowerChain ϑ` be the composite
 of the `m` lifts from `Y₀` to `Y_m` for the tame character `ϑ`. For `s ∈ 𝖦` and a form `z` of
 principal level on `Y₀`, evaluate `ι (|𝖦| e₀ s z)` at the last residue level and at `g`. Its value
-is the sum over `t ∈ 𝖦` of `|𝖦| e₀(t)` times the value of `ι z` at `g * firstBlockLift ϑ (t * s)`. -/
-lemma lowerChainAtLevel_goodProjTranslate_apply {P : Parameters} {D : Data P} (ϑ : D.TameChar)
-    (s : D.chosenGL) (z : ↥(D.PrincipalForm (D.spaceY 0))) (g : Gf D.E (D.Y D.m)) :
+is the sum over `t ∈ 𝖦` of `|𝖦| e₀(t)` times the value of `ι z` at the translate of `g`
+by the lift of `t * s` in the first block. -/
+lemma lowerChainAtLevel_goodProjTranslate_apply {P : Parameters} {D : Data P}
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (s : D.chosenGL)
+    (z : ↥(D.PrincipalForm (D.spaceY 0))) (g : Gf D.E (D.Y D.m)) :
     lowerChainAtLevel ϑ (D.goodProjTranslate s z).val g =
       ∑ t : D.chosenGL, (Nat.card D.chosenGL * D.e₀.coeff t) • (lowerChain ϑ z).val
-        (g * firstBlockLift ϑ (t * s)) := by
-  -- Expand the action of `e₀` as a sum over `𝖦`; the lift turns the action of `t * s` into right
-  -- translation by `firstBlockLift ϑ (t * s)`.
-  have h_translate (u : D.chosenGL) :
-      lowerChain ϑ (D.principalRep (D.spaceY 0) u z) =
-        algFormRep D.columnsY (D.lastEntry D.m) (firstBlockLift ϑ u) (lowerChain ϑ z) :=
-    ThetaLift.algForm_firstBlockLift (R := D.RowIndex) (T := Fin D.t)
-      (D.levelPlaces ϑ) D.m (D.principalRep (D.spaceY 0)) (lowerChain ϑ)
-      (fun x l ↦ chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x))
-      (fun s y k g hk h_tri h_first ↦ by
-        have h := algFormRep_lowerChain ϑ s y k g hk h_tri h_first
-        rw [AutomorphicForm.blockParabolicDetChar, AutomorphicForm.blockDiagonalDetChar_apply] at h
-        exact h)
-      u z
-  calc
-    _ = (lowerChain ϑ (D.goodProjTranslate s z).val).val g := rfl
-    _ = _ := by
-      rw [D.coe_goodProjTranslate_apply]
-      simp [asAlgebraHom_eq_sum, ← Module.End.mul_apply, sum_mul, ← map_mul,
-        h_translate, smul_sum, mul_smul]
-
-/-- If `c • lowerChainAtLevel ϑ z` is integral at `j`, so is `c • lowerChainAtLevel ϑ`
-applied to the underlying form of `D.goodProjTranslate s z`.
-Here `D.goodProjTranslate s z` is `|𝖦| e₀ s z`, where `𝖦 = D.chosenGL` is the product
-of the residue groups and `e₀ = D.e₀` cuts out the good forms. Integrality at the ring
-homomorphism `j : ℂ → ℂ_p` means that the coordinates of `φ(g)`, mapped by `j` and moved
-by `g⁻¹`, have norm at most `1` for every `g`. -/
-lemma goodProjTranslate_mem_integralForm {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime]
-    (j : PadicPlace p) {ϑ : D.TameChar} {c : ℂ} {z : ↥(D.PrincipalForm (D.spaceY 0))}
-    (h_integral : c • lowerChainAtLevel ϑ z ∈ IntegralForm j) (s : D.chosenGL) :
-    c • lowerChainAtLevel ϑ (D.goodProjTranslate s z).val ∈ IntegralForm j := by
-  -- The value at `g` is a sum of values of `c • lowerChainAtLevel ϑ z` at integral right translates
-  -- of `g`, with algebraic integers as coefficients; the gauge is ultrametric.
-  intro g
-  have h_value : (c • lowerChainAtLevel ϑ (D.goodProjTranslate s z).val).val.val g =
-      ∑ t : D.chosenGL, (Nat.card D.chosenGL * D.e₀.coeff t) •
-        c • (lowerChain ϑ z).val (g * firstBlockLift ϑ (t * s)) := by
-    calc
-      _ = c • lowerChainAtLevel ϑ (D.goodProjTranslate s z).val g := rfl
-      _ = _ := by
-        rw [lowerChainAtLevel_goodProjTranslate_apply, smul_sum]
-        simp only [smul_comm c]
-  rw [h_value]
-  refine weylGauge_sum_le _ zero_le_one fun t _ ↦ ?_
-  have h_int : IsIntegral ℤ (Nat.card D.chosenGL * D.e₀.coeff t) :=
-    D.isCentralProj_e₀.isChar_card_mul_coeff.isIntegral _
-  rw [weylGauge_smul, ← weylGauge_mul_of_mem_integralAbove
-    (hk := stdLevel_le_localLevel (firstBlockLift ϑ (t * s)).2)]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (norm_le_one_of_isIntegral _ h_int)).trans
-    (h_integral _)
-
-section
-
-variable {P : Parameters} (D : Data P)
-
-private lemma lowerChainAtLevel_principalRep_apply (s : D.chosenGL)
-    (z : D.PrincipalForm (D.spaceY 0)) (g : Gf D.E (D.Y D.m)) :
-    lowerChainAtLevel TameChar.one (D.principalRep (D.spaceY 0) s z) g =
-      lowerChainAtLevel TameChar.one z (g * firstBlockLift TameChar.one s) :=
-  congrArg (fun (φ : AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m)) ↦ φ.val g)
-    (ThetaLift.algForm_firstBlockLift (R := D.RowIndex) (T := Fin D.t)
-      (D.levelPlaces TameChar.one) D.m (D.principalRep (D.spaceY 0)) (lowerChain TameChar.one)
-      (fun x l ↦ chainTamePart TameChar.one l ((D.levelPlaces TameChar.one).placeAt x))
-      (fun s y k g hk h_tri h_first ↦ by
-        have h := algFormRep_lowerChain TameChar.one s y k g hk h_tri h_first
-        rw [AutomorphicForm.blockParabolicDetChar, AutomorphicForm.blockDiagonalDetChar_apply] at h
-        exact h)
-      s z)
-
-/-- The action on principal forms preserves the squared norm of the trivially twisted lift. -/
-lemma normSqAt_lowerChainAtLevel_principalRep (s : D.chosenGL) (σ : ℂ ≃+* ℂ)
-    (z : D.PrincipalForm (D.spaceY 0)) :
-    (lowerChainAtLevel TameChar.one (D.principalRep (D.spaceY 0) s z)).normSqAt σ =
-      (lowerChainAtLevel TameChar.one z).normSqAt σ := by
-  let K := lastLevel (D := D) TameChar.one
-  let a : Gf D.E (D.Y D.m) := firstBlockLift TameChar.one s
-  let φ := lowerChainAtLevel TameChar.one z
-  let f (g : Gf D.E (D.Y D.m)) : ℝ := weylNormSq (σ ∘ φ g)
-  -- A rational point preserves the Gram norm, and a level element scales by a root of unity.
-  have hf_left : stdRatPoints.FixesLeft f := by
-    rintro _ ⟨γ, rfl⟩ g
-    have h_equivariant : φ (stdEmbFin γ * g) =
-        (stdSpace D.E (D.Y D.m)).weightRep D.columnsY (D.lastEntry D.m) γ (φ g) :=
-      φ.val.2.2 γ g
-    have h_gram := congrArg Complex.re
-      (gramForm_map_weightRep (e := D.lastEntry D.m) σ γ (φ g) (φ g))
-    simpa [f, h_equivariant, weylNormSq, gramForm_apply] using h_gram
-  have hf_right : K ≤ rightStabilizer f := by
-    intro k hk g
-    have h_norm : ‖σ ((lastLevelChar TameChar.one)
-        (levelOf.reduction (D.levelPlaces TameChar.one).placeAt (lastResidueLevel TameChar.one)
-          ⟨k, hk⟩))‖ = 1 :=
-      (σ.toRingHom.isOfFinOrder ((lastLevelChar TameChar.one).isOfFinOrder
-        (isMulTorsion_of_finite _))).norm_eq_one
-    simp only [f, apply_mul_eq_smul φ hk, weylNormSq_comp_smul, h_norm, one_pow, one_mul]
-  have ha : a ∈ Subgroup.normalizer (K : Set _) := by
-    let : IsEmpty (D.levelPlaces TameChar.one).TwistIndex :=
-      ⟨fun w ↦ Finset.notMem_empty w.val w.property⟩
-    have h_residue : lastResidueLevel (D := D) TameChar.one = ⊥ :=
-      AutomorphicForm.blockParabolicResidueLevel_eq_bot_of_isEmpty
-        (D.levelPlaces TameChar.one).placeAt (blockNumber D.m)
-    simpa only [K, lastLevel, h_residue, a] using
-      (AutomorphicForm.stdLevel_le_normalizer_levelOf_bot
-        (D.levelPlaces TameChar.one).placeAt (firstBlockLift TameChar.one s).property)
-  have h_conj : K.comap (MulAut.conj a) = K := by
-    ext k
-    exact (Subgroup.mem_normalizer_iff.1 ha k).symm
-  have h_sum : classSum stdRatPoints K (fun g ↦ f (g * a)) = classSum stdRatPoints K f := by
-    have h_translate := classSum_eq_relIndex_smul (Γ := stdRatPoints) le_rfl a h_conj
-      (fun g ↦ apply_doubleCoset_out hf_left hf_right (g * a))
-    simpa only [Subgroup.relIndex_self, Nat.cast_one, one_smul] using h_translate
-  have h_eq (g : Gf D.E (D.Y D.m)) :
-      (lowerChainAtLevel TameChar.one (D.principalRep (D.spaceY 0) s z)) g = φ (g * a) :=
-    lowerChainAtLevel_principalRep_apply D s z g
-  simpa only [normSqAt, h_eq, K, f, φ] using h_sum
-
-/-- On the trivially twisted lifts, the translate of the scaled good projection increases
-the squared norm by at most the fourth power of the order of the chosen finite group. -/
-lemma normSqAt_lowerChainAtLevel_goodProjTranslate_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ)
-    (z : D.PrincipalForm (D.spaceY 0)) :
-    (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤
-      (Nat.card D.chosenGL : ℝ) ^ 4 * (D.lowerChainAtLevel TameChar.one z).normSqAt σ := by
-  classical
-  let c : ℝ := Nat.card D.chosenGL
-  let K := lastLevel (D := D) TameChar.one
-  let φ := D.lowerChainAtLevel TameChar.one z
-  let ψ := D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val
-  let v (g : Gf D.E (D.Y D.m)) (t : D.chosenGL) :=
-    D.lowerChainAtLevel TameChar.one (D.principalRep (D.spaceY 0) (t * s) z) g
-  let w (g : Gf D.E (D.Y D.m)) (t : D.chosenGL) :=
-    (Nat.card D.chosenGL * D.e₀.coeff t) • v g t
-  have h_card : (Fintype.card D.chosenGL : ℝ) = c := by
-    exact congrArg (fun n : ℕ ↦ (n : ℝ)) (Nat.card_eq_fintype_card (α := D.chosenGL)).symm
-  have h_nonneg : 0 ≤ c := Nat.cast_nonneg _
-  -- The conjugated central idempotent has coefficients of absolute value at most one.
-  have h_term (g : Gf D.E (D.Y D.m)) (t : D.chosenGL) :
-      weylNormSq (σ ∘ w g t) ≤ c ^ 2 * weylNormSq (σ ∘ v g t) := by
-    have h_coeff : ‖σ (D.e₀.coeff t)‖ ≤ 1 := by
-      simpa using (D.isCentralProj_e₀.map σ).norm_coeff_le_one t
-    have h_norm : ‖σ (Nat.card D.chosenGL * D.e₀.coeff t)‖ ≤ c := by
-      rw [map_mul, norm_mul, map_natCast, Complex.norm_natCast]
-      exact (mul_le_mul_of_nonneg_left h_coeff h_nonneg).trans_eq (mul_one _)
-    simp only [w, weylNormSq_comp_smul]
-    gcongr
-    exact weylNormSq_nonneg _
-  -- Apply the Gram triangle inequality and finite Cauchy–Schwarz at each point.
-  have h_point (g : Gf D.E (D.Y D.m)) :
-      weylNormSq (σ ∘ ψ g) ≤ c ^ 3 * ∑ t : D.chosenGL, weylNormSq (σ ∘ v g t) := by
-    have h_split : ψ g = ∑ t : D.chosenGL, w g t := by
-      rw [lowerChainAtLevel_goodProjTranslate_apply]
-      refine sum_congr (Finset.ext fun t ↦ by simp) fun t _ ↦ ?_
-      exact congrArg ((Nat.card D.chosenGL * D.e₀.coeff t) • ·)
-        (lowerChainAtLevel_principalRep_apply D (t * s) z g).symm
-    rw [h_split]
-    calc
-      _ = √(weylNormSq (σ ∘ ∑ t : D.chosenGL, w g t)) ^ 2 :=
-        (Real.sq_sqrt (weylNormSq_nonneg _)).symm
-      _ ≤ (∑ t : D.chosenGL, √(weylNormSq (σ ∘ w g t))) ^ 2 := by
-        gcongr
-        exact sqrt_weylNormSq_sum_le σ univ (w g)
-      _ ≤ c * ∑ t : D.chosenGL, weylNormSq (σ ∘ w g t) := by
-        simpa only [Real.sq_sqrt (weylNormSq_nonneg _), card_univ, h_card] using
-          (sq_sum_le_card_mul_sum_sq (s := (univ : Finset D.chosenGL))
-            (f := fun t ↦ √(weylNormSq (σ ∘ w g t))))
-      _ ≤ c * ∑ t : D.chosenGL, c ^ 2 * weylNormSq (σ ∘ v g t) := by
-        gcongr with t _
-        exact h_term g t
-      _ = _ := by rw [← mul_sum, ← mul_assoc, ← pow_succ']
-  -- Sum with the class weights and use invariance for each translated form.
-  calc
-    ψ.normSqAt σ ≤ classSum stdRatPoints K (fun g ↦
-        c ^ 3 * ∑ t : D.chosenGL, weylNormSq (σ ∘ v g t)) := by
-      simp only [normSqAt, classSum, finsum_eq_sum_of_fintype]
-      exact sum_le_sum fun i _ ↦
-        smul_le_smul_of_nonneg_left (h_point i.out) (by positivity)
-    _ = c ^ 3 * ∑ t : D.chosenGL, φ.normSqAt σ := by
-      rw [← mul_classSum, classSum_sum]
-      congr 1
-      exact sum_congr rfl fun t _ ↦ normSqAt_lowerChainAtLevel_principalRep D (t * s) σ z
-    _ = _ := by
-      rw [sum_const, card_univ, nsmul_eq_mul, h_card, ← mul_assoc, ← pow_succ]
-
-end
-
-/-- The squared norm of the scaled good projection is bounded by the target class count, the
-sum of the absolute values of the projection coefficients, and a pointwise bound on the lift. -/
-lemma normSqAt_goodProjTranslate_le_classCount {P : Parameters} {D : Data P} {σ : ℂ ≃+* ℂ}
-    {z : ↥(D.PrincipalForm (D.spaceY 0))} {s : D.chosenGL} {B : ℝ}
-    (hB : ∀ g : Gf D.E (D.Y D.m), weylNormSq (σ ∘ (D.lowerChain TameChar.one z).val g) ≤ exp B) :
-    (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤
-      Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) *
-        ((Nat.card D.chosenGL : ℝ) * ∑ t : D.chosenGL, ‖σ (D.e₀.coeff t)‖) ^ 2 * exp B := by
-  classical
-  let coeff (t : D.chosenGL) : ℂ := Nat.card D.chosenGL * D.e₀.coeff t
-  let v (t : D.chosenGL) (g : Gf D.E (D.Y D.m)) : WeylIndex (D.Y D.m) D.columnsY → ℂ :=
-    (D.lowerChain TameChar.one z).val (g * firstBlockLift TameChar.one (t * s))
-  have h_value (g : Gf D.E (D.Y D.m)) :
-      D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val g =
-        ∑ t : D.chosenGL, coeff t • v t g := by
-    rw [lowerChainAtLevel_goodProjTranslate_apply]
-    exact sum_congr (Finset.ext fun t ↦ by simp) fun _ _ ↦ rfl
-  rw [normSqAt]
-  simp only [h_value]
-  calc
-    _ ≤ Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) *
-        (∑ t, ‖σ (coeff t)‖) ^ 2 * exp B :=
-      AutomorphicForm.classSum_weylNormSq_sum_smul_le _ σ coeff v (exp_nonneg B) fun _ g ↦ hB _
-    _ = _ := by
-      simp only [coeff, map_mul, map_natCast, norm_mul, Complex.norm_natCast, ← mul_sum]
-      congr 4
-      exact sum_congr (Finset.ext fun t ↦ by simp) fun _ _ ↦ rfl
+        (g * ThetaLift.liftFirstBlockResidue (T := Fin D.t) (D.levelPlaces ϑ) D.m (t * s)) := by
+  let ρ := D.principalRep (D.spaceY 0)
+  let rightTranslate := ThetaLift.liftFirstBlockResidue (R := RowBasisIndex (D.n 0) D.m)
+    (T := Fin D.t) (D.levelPlaces ϑ) D.m
+  have h_translate (u : D.chosenGL) (y : D.PrincipalForm (D.spaceY 0)) (a : Gf D.E (D.Y D.m)) :
+      lowerChainAtLevel ϑ (ρ u y) a = lowerChainAtLevel ϑ y (a * rightTranslate u) :=
+    congrArg (fun f ↦ f.val a) <|
+      ThetaLift.algForm_firstBlockLift (R := RowBasisIndex (D.n 0) D.m) (T := Fin D.t)
+        (D.levelPlaces ϑ) D.m ρ (lowerChain ϑ)
+        (fun x l ↦ chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x))
+        (fun a y k g hk h_tri h_first ↦ by
+          have h := algFormRep_lowerChain ϑ a y k g hk h_tri h_first
+          rw [AutomorphicForm.blockParabolicDetChar, AutomorphicForm.blockDiagonalDetChar_apply] at h
+          exact h) u y
+  exact ThetaLift.lift_scaledCentralProjection_translate_apply (ε := D.e₀) h_translate s z g
 
 /-- The conjugated coefficients of the central idempotent each have absolute value at most one. -/
 lemma sum_norm_map_e₀_coeff_le_card {P : Parameters} (D : Data P) (σ : ℂ ≃+* ℂ)
     (S : Finset D.chosenGL) :
-    (∑ t ∈ S, ‖σ (D.e₀.coeff t)‖) ≤ Nat.card D.chosenGL := by
-  classical
-  calc
-    _ ≤ ∑ _t ∈ S, (1 : ℝ) := sum_le_sum fun t _ ↦ by
-      simpa using (D.isCentralProj_e₀.map σ).norm_coeff_le_one t
-    _ = (S.card : ℝ) := by simp
-    _ ≤ Nat.card D.chosenGL := by
-      rw [Nat.card_eq_fintype_card]
-      exact_mod_cast S.card_le_univ
-
-/-- Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. The map `lowerChain` is
-the composite of the `m` lifts from forms of principal level on `Y₀` to algebraic forms on `Y_m`. If
-every value of `lowerChain TameChar.one z`, conjugated by `σ`, has squared norm at most `exp B`,
-then the lift `φ` of `D.goodProjTranslate s z`, that is of `|𝖦| e₀ s z`, has
-`normSqAt φ σ ≤ exp (x ^ 99 + B)`. Here `x = D.x` is the scale, `𝖦 = D.chosenGL` is a finite product
-of groups `GL_r` over residue fields and `e₀ = D.e₀` is the central idempotent of `ℂ[𝖦]` that cuts
-out the good part. -/
-lemma normSqAt_goodProjTranslate_le {P : Parameters} {D : Data P} {σ : ℂ ≃+* ℂ}
-    {z : ↥(D.PrincipalForm (D.spaceY 0))} {s : D.chosenGL} {B : ℝ}
-    (hB : ∀ g : Gf D.E (D.Y D.m), weylNormSq (σ ∘ (D.lowerChain TameChar.one z).val g) ≤ exp B) :
-    (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤
-      exp (D.x ^ 99 + B) := by
-  classical
-  -- The level contains the principal level `D.piM * D.piN`, so there are at most `exp (x ^ 30)`
-  -- classes.
-  have h_mem (i) : D.piM * D.piN ∈ ((D.levelPlaces TameChar.one).placeAt i).asIdeal := by
-    obtain ⟨i, v, h_above, hv⟩ | ⟨v, hv⟩ := i
-    exacts [Ideal.mul_mem_right _ _ h_above, nomatch hv]
-  have h_class : (Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) : ℝ) ≤ exp (D.x ^ 30) :=
-    D.card_stdClasses_le_exp (principalLevel_le_levelOf h_mem) (D.card_Y_le le_rfl)
-  have h_scale : exp (D.x ^ 30) * Nat.card D.chosenGL ^ 4 ≤ exp (D.x ^ 99) := by
-    grw [Nat.le_of_dvd Fin.pos' (D.card_GL_dvd_chosenGroupOrder D.nat_le_of_hasLogBound),
-      le_exp_log D.chosenGroupOrder]
-    exact D.le_of_hasLogBound D.lt_of_hasLogBound
-  calc
-    _ ≤ _ := normSqAt_goodProjTranslate_le_classCount hB
-    _ ≤ exp (D.x ^ 30) * ((Nat.card D.chosenGL : ℝ) * Nat.card D.chosenGL) ^ 2 * exp B := by
-      gcongr
-      exact D.sum_norm_map_e₀_coeff_le_card σ _
-    _ = (exp (D.x ^ 30) * Nat.card D.chosenGL ^ 4) * exp B := by ring
-    _ ≤ _ := by rw [exp_add]; gcongr
-
+    (∑ t ∈ S, ‖σ (D.e₀.coeff t)‖) ≤ Nat.card D.chosenGL :=
+  D.isCentralProj_e₀.sum_norm_map_coeff_le_card σ S
 
 end New.Data

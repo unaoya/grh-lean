@@ -1,19 +1,16 @@
 module
 
 public import KeyTheorems.GoodTwists.LiftRepresentations.MainSummandWeights
+public import New.Setting.Data
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
-
-namespace New.Selmer
-end New.Selmer
 
 @[expose] public section
 
 noncomputable section
 
-namespace New.Selmer
+namespace GoodTwists.Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
-open GoodTwists.Selmer
 
 /-!
 ## Spacing and signs of the b-places in a Galois orbit
@@ -22,48 +19,48 @@ For `e : E → ℚ̄_p`, each `g` gives a complex embedding `GoodTwists.Selmer.c
 an infinite place. The infinite places of `E` form a group identified with `(ℤ/q₁)ˣ` through the
 action on the root of unity `CyclotomicTower.Parameters.ζ`.
 
-The results use two properties of the set `D.bPlaces` of b-places: its members have class `-1`
-modulo `q₀` (`New.Data.placeClass_of_mem_bPlaces`) and it is sparse (`New.Data.sparse`).
+For a set of high-weight places, the results use its sparseness and the fact
+that each of its members has class `-1` modulo `q₀`.
 -/
 
 section BPlaceSpacing
 
 open Fact Int ZMod IsCyclotomicExtension Parameters IsAlgClosed
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact p.Prime]
+variable {P : Parameters} {stage p : ℕ} [hp : Fact p.Prime]
 
-/-- The field `D.E` of the data `D` lies in the cyclotomic field of order
-`D.cyclotomicConductor = q₁ d`. So an element `g` of `Gp p = Gal(ℚ̄_p/ℚ_p)` that fixes every `ζ` in
-`ℚ̄_p` with `ζ ^ D.cyclotomicConductor = 1` has `g (e x) = e x` for every embedding `e : D.E → ℚ̄_p`
-and every `x`. -/
-lemma fixes_emb_of_fixes_rootsOfUnity {e : D.E →+* PadicAlgCl p} {g : Gp p}
-    (h_roots : ∀ ζ : PadicAlgCl p, ζ ^ D.cyclotomicConductor = 1 → g ζ = ζ) (x : D.E) :
+/-- The field `P.E stage` lies in the cyclotomic field of conductor `P.q₁ stage * P.d`.
+A p-adic Galois element fixing those roots of unity fixes the image of every embedding
+of `P.E stage`. Formerly `New.Selmer.fixes_emb_of_fixes_rootsOfUnity`. -/
+lemma fixes_emb_of_fixes_rootsOfUnity {e : (P.E stage) →+* PadicAlgCl p} {g : Gp p}
+    (h_roots : ∀ ζ : PadicAlgCl p, ζ ^ (P.q₁ stage * P.d) = 1 → g ζ = ζ) (x : (P.E stage)) :
     g (e x) = e x := by
   -- `e` extends to an embedding `ψ` of the cyclotomic field, which a root of unity generates
-  let _ : Algebra (P.E D.towerExp) (cycloField (P.q₁ D.towerExp * P.d)) := toCycloField.toAlgebra
-  obtain ⟨ψ, hψ⟩ : ∃ ψ : cycloField D.cyclotomicConductor →ₐ[ℚ] PadicAlgCl p,
-      ψ.domRestrict D.E = e.toRatAlgHom :=
-    surjective_domRestrict_of_isAlgebraic (E := cycloField D.cyclotomicConductor) e.toRatAlgHom
-  have h_zeta : g (ψ (zeta D.cyclotomicConductor ℚ _)) = ψ (zeta D.cyclotomicConductor ℚ _) :=
+  let _ : Algebra (P.E stage) (cycloField (P.q₁ stage * P.d)) := toCycloField.toAlgebra
+  obtain ⟨ψ, hψ⟩ : ∃ ψ : cycloField (P.q₁ stage * P.d) →ₐ[ℚ] PadicAlgCl p,
+      ψ.domRestrict (P.E stage) = e.toRatAlgHom :=
+    surjective_domRestrict_of_isAlgebraic (E := cycloField (P.q₁ stage * P.d)) e.toRatAlgHom
+  have h_zeta : g (ψ (zeta (P.q₁ stage * P.d) ℚ _)) = ψ (zeta (P.q₁ stage * P.d) ℚ _) :=
     h_roots _ (by rw [← map_pow, zeta_pow, map_one])
   have h_fix : (g.restrictScalars ℚ : PadicAlgCl p →ₐ[ℚ] PadicAlgCl p).comp ψ = ψ :=
-    ((zeta_spec D.cyclotomicConductor ℚ _).powerBasis ℚ).algHom_ext h_zeta
-  have hx : ψ (algebraMap D.E (cycloField D.cyclotomicConductor) x) = e x := DFunLike.congr_fun hψ x
+    ((zeta_spec (P.q₁ stage * P.d) ℚ _).powerBasis ℚ).algHom_ext h_zeta
+  have hx : ψ (algebraMap (P.E stage) (cycloField (P.q₁ stage * P.d)) x) = e x := DFunLike.congr_fun hψ x
   rw [← hx]
   exact DFunLike.congr_fun h_fix _
 
-/-- A complex embedding `σ` sends `√-d` to `cmSign σ` times the chosen square root of `-d`. -/
-lemma map_sqrtNegDInE_eq_cmSign_mul (σ : D.E →+* ℂ) :
-    σ (P.sqrtNegDInE D.towerExp) = cmSign σ * QuadField.sqrtNegD P.d := by
+/-- A complex embedding `σ` sends `√-d` to `cmSign σ` times the chosen square root of `-d`.
+Formerly `New.Selmer.map_sqrtNegDInE_eq_cmSign_mul`. -/
+lemma map_sqrtNegDInE_eq_cmSign_mul (σ : (P.E stage) →+* ℂ) :
+    σ (P.sqrtNegDInE stage) = cmSign σ * QuadField.sqrtNegD P.d := by
   -- `σ` or its conjugate is chosen by the CM type at its place, and conjugation negates `√-d`
   obtain hσ | hσ := Φ_mk_eq_or_star_eq σ <;> rw [← hσ] <;> simp [cmSign, ← RCLike.star_def]
 
-/-- Let `E = K(ζ)` with `K = ℚ(√-d)` and `ζ = P.ζ D.towerExp` a root of unity. For an infinite place
+/-- Let `E = K(ζ)` with `K = ℚ(√-d)` and `ζ = P.ζ stage` a root of unity. For an infinite place
 `w` of `E`, `Φ w` is the embedding at `w` that belongs to the CM type, the one that sends `√-d` to
 the chosen complex root. For a complex embedding `σ` with place `w`, `Φ w` sends `ζ` to
-`σ ζ ^ cmSign σ`. -/
-lemma map_zeta_eq_zpow_cmSign (σ : D.E →+* ℂ) :
-    Φ (NumberField.InfinitePlace.mk σ) (P.ζ D.towerExp) = σ (P.ζ D.towerExp) ^ (cmSign σ).val := by
+`σ ζ ^ cmSign σ`. Formerly `New.Selmer.map_zeta_eq_zpow_cmSign`. -/
+lemma map_zeta_eq_zpow_cmSign (σ : (P.E stage) →+* ℂ) :
+    Φ (NumberField.InfinitePlace.mk σ) (P.ζ stage) = σ (P.ζ stage) ^ (cmSign σ).val := by
   obtain hσ | hσ := Φ_mk_eq_or_star_eq σ
   · -- `σ` is the embedding chosen by the CM type at its place: sign `1`
     rw [← hσ]
@@ -74,16 +71,16 @@ lemma map_zeta_eq_zpow_cmSign (σ : D.E →+* ℂ) :
 
 variable [PadicIso p]
 
-/-- Let `P` be the parameters of the data `D`, `ζ = P.ζ D.towerExp` the root of unity of order `q₁`
+/-- Let `ζ = P.ζ stage` be the root of unity of order `q₁`
 in `E`, `e : E → ℚ̄_p`, and `g`, `g'` in `Gp p = Gal(ℚ̄_p/ℚ_p)`, with complex embeddings
 `σ = complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e` and `σ' = ι⁻¹ ∘ g'⁻¹ ∘ e` for the fixed `ι : ℂ ≃ ℚ̄_p`.
 Suppose `g' * g⁻¹` raises `e ζ ^ p ^ a` to the power `p ^ n`. Let `y` be the ratio of the places of
-`σ` and `σ'` in the group `P.Φ D.towerExp ≃ (ℤ/q₁)ˣ` of infinite places of `E`. For `m ∣ q₁` prime
+`σ` and `σ'` in the group `P.Φ stage ≃ (ℤ/q₁)ˣ` of infinite places of `E`. For `m ∣ q₁` prime
 to `p ^ a`, the reduction `P.placeClass hm y` of `y` modulo `m` is
-`cmSign σ * cmSign σ' * p ^ n`. -/
-lemma placeClass_eq_cmSign_mul_pow (e : D.E →+* PadicAlgCl p) (g g' : Gp p) (a n : ℕ)
-    (h_act : (g' * g⁻¹) (e (P.ζ D.towerExp) ^ p ^ a) = (e (P.ζ D.towerExp) ^ p ^ a) ^ p ^ n)
-    {y : P.Φ D.towerExp} (m : ℕ) (hm : m ∣ P.q₁ D.towerExp) (h_coprime : (p ^ a).Coprime m)
+`cmSign σ * cmSign σ' * p ^ n`. Formerly `New.Selmer.placeClass_eq_cmSign_mul_pow`. -/
+lemma placeClass_eq_cmSign_mul_pow (e : (P.E stage) →+* PadicAlgCl p) (g g' : Gp p) (a n : ℕ)
+    (h_act : (g' * g⁻¹) (e (P.ζ stage) ^ p ^ a) = (e (P.ζ stage) ^ p ^ a) ^ p ^ n)
+    {y : P.Φ stage} (m : ℕ) (hm : m ∣ P.q₁ stage) (h_coprime : (p ^ a).Coprime m)
     (hy : NumberField.InfinitePlace.mk (complexEmbeddingOf e g') * y =
       NumberField.InfinitePlace.mk (complexEmbeddingOf e g)) :
     (P.placeClass hm y).val =
@@ -91,13 +88,13 @@ lemma placeClass_eq_cmSign_mul_pow (e : D.E →+* PadicAlgCl p) (g g' : Gp p) (a
   -- A place sends `P.ζ` to the value of its embedding or to the inverse, according to `cmSign`, and
   -- `y` acts on `P.ζ` as the power `k`, its class mod `q₁`. Comparing the two places on `P.ζ`
   -- gives an equation between powers of the primitive root `z`, hence a congruence of exponents.
-  set z : PadicAlgCl p := e (P.ζ D.towerExp)
-  set k : ℕ := (P.placeMulEquiv D.towerExp y : ZMod (P.q₁ D.towerExp)).val
-  have z_prim : IsPrimitiveRoot z (P.q₁ D.towerExp) :=
+  set z : PadicAlgCl p := e (P.ζ stage)
+  set k : ℕ := (P.placeMulEquiv stage y : ZMod (P.q₁ stage)).val
+  have z_prim : IsPrimitiveRoot z (P.q₁ stage) :=
     isPrimitiveRoot_zeta.map_of_injective e.injective
   have h_places :
-      complexEmbeddingOf e g (P.ζ D.towerExp) ^ (cmSign (complexEmbeddingOf e g)).val =
-        (complexEmbeddingOf e g' (P.ζ D.towerExp) ^ (cmSign (complexEmbeddingOf e g')).val) ^
+      complexEmbeddingOf e g (P.ζ stage) ^ (cmSign (complexEmbeddingOf e g)).val =
+        (complexEmbeddingOf e g' (P.ζ stage) ^ (cmSign (complexEmbeddingOf e g')).val) ^
           k := by
     rw [← map_zeta_eq_zpow_cmSign, ← map_zeta_eq_zpow_cmSign, ← hy, phi_mul, galOfPlace_zeta,
       map_pow]
@@ -115,7 +112,7 @@ lemma placeClass_eq_cmSign_mul_pow (e : D.E →+* PadicAlgCl p) (g g' : Gp p) (a
         rw [← h_act, map_pow, ← zpow_natCast, ← zpow_natCast, zpow_comm]
       _ = z ^ ((s' : ℤ) * k * p ^ a) := by
         simp only [h_padic, ← zpow_natCast, ← zpow_mul, Nat.cast_pow]
-  have h_dvd : (P.q₁ D.towerExp : ℤ) ∣ (p ^ n * s - s' * k) * p ^ a := by
+  have h_dvd : (P.q₁ stage : ℤ) ∣ (p ^ n * s - s' * k) * p ^ a := by
     have z_ne : z ≠ 0 := z_prim.ne_zero (NeZero.ne _)
     rw [← z_prim.zpow_eq_one_iff_dvd, sub_mul, zpow_sub₀ z_ne, h_pow,
       div_self (zpow_ne_zero _ z_ne)]
@@ -130,61 +127,64 @@ lemma placeClass_eq_cmSign_mul_pow (e : D.E →+* PadicAlgCl p) (g g' : Gp p) (a
       simp [k, placeClass, unitsMap, ← mul_assoc, ← Int.cast_mul]
     _ = (s * s' : ℤ) * p ^ n := by simp [h_mod, mul_comm, mul_left_comm, mul_assoc]
 
-/-- Spacing of the b-places `D.bPlaces`, the sparse set of infinite places of `E` of weight `b` in
-the data `D`. Let `e : E → ℚ̄_p` for a prime `p ≤ D.k * D.t = (D.r + 1 - D.m) * (5 * D.r)`, and let
-`0 < i < n < l₀ s`, where `s = D.towerExp` and `l₀ s` is the least power of `3` above `27 s`. Let
+/-- Spacing in a sparse set of infinite places of `E`. Let `e : E → ℚ̄_p` for a prime
+`p ≤ cutoff`, and let `0 < i < n < l₀ stage`, where `l₀ stage` is the least power of `3` above
+`27 * stage`. Let
 `g' * g⁻¹` and `g' * g₁⁻¹` in `Gp p` raise `e ζ ^ p ^ a` to the powers `p ^ n` and `p ^ i`, where
-`ζ = P.ζ s` generates `E` over `K = ℚ(√-d)`. Each `γ` in `Gp p = Gal(ℚ̄_p/ℚ_p)` gives the complex
+`ζ = P.ζ stage` generates `E` over `K = ℚ(√-d)`. Each `γ` in `Gp p = Gal(ℚ̄_p/ℚ_p)` gives the complex
 embedding `complexEmbeddingOf e γ = ι⁻¹ ∘ γ⁻¹ ∘ e`, for the fixed `ι : ℂ ≃ ℚ̄_p`. If the embeddings
-given by `g` and `g'` lie over b-places, then the one given by `g₁` does not. -/
-lemma notMem_bPlaces_of_short_arc {e : D.E →+* PadicAlgCl p} {g g' g₁ : Gp p} {a i n : ℕ}
-    (h_mem : NumberField.InfinitePlace.mk (complexEmbeddingOf e g) ∈ D.bPlaces)
-    (h_mem' : NumberField.InfinitePlace.mk (complexEmbeddingOf e g') ∈ D.bPlaces)
-    (h_act : (g' * g⁻¹) (e (P.ζ D.towerExp) ^ p ^ a) = (e (P.ζ D.towerExp) ^ p ^ a) ^ p ^ n)
-    (h_act₁ : (g' * g₁⁻¹) (e (P.ζ D.towerExp) ^ p ^ a) = (e (P.ζ D.towerExp) ^ p ^ a) ^ p ^ i)
-    (hℓ_le : p ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ D.towerExp) :
-    NumberField.InfinitePlace.mk (complexEmbeddingOf e g₁) ∉ D.bPlaces := by
+given by `g` and `g'` lie over the sparse set, then the one given by `g₁` does not.
+Formerly `New.Selmer.notMem_bPlaces_of_short_arc`. -/
+lemma notMem_bPlaces_of_short_arc {places : Finset (P.Φ stage)} {cutoff : ℕ}
+    (h_sparse : P.IsSparse stage cutoff places)
+    {e : (P.E stage) →+* PadicAlgCl p} {g g' g₁ : Gp p} {a i n : ℕ}
+    (h_mem : NumberField.InfinitePlace.mk (complexEmbeddingOf e g) ∈ places)
+    (h_mem' : NumberField.InfinitePlace.mk (complexEmbeddingOf e g') ∈ places)
+    (h_act : (g' * g⁻¹) (e (P.ζ stage) ^ p ^ a) = (e (P.ζ stage) ^ p ^ a) ^ p ^ n)
+    (h_act₁ : (g' * g₁⁻¹) (e (P.ζ stage) ^ p ^ a) = (e (P.ζ stage) ^ p ^ a) ^ p ^ i)
+    (hℓ_le : p ≤ cutoff) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ stage) :
+    NumberField.InfinitePlace.mk (complexEmbeddingOf e g₁) ∉ places := by
   -- By `placeClass_eq_cmSign_mul_pow`, the ratios of the places of `g₁` and `g` to that of `g'` are
   -- `± p ^ i` and `± p ^ n` modulo the part of `q₁` prime to `p`, which the sparseness of
-  -- `D.bPlaces` excludes.
+  -- `places` excludes.
   intro h_mem₁
-  have h_coprime : (p ^ a).Coprime (ordCompl[p] D.q₁) :=
-    (Nat.coprime_ordCompl hp.out (NeZero.ne D.q₁)).pow_left a
-  let place (γ : Gp p) : P.Φ D.towerExp := NumberField.InfinitePlace.mk (complexEmbeddingOf e γ)
-  have h_ratio₁ : (P.placeClass (Nat.ordCompl_dvd D.q₁ p) (place g₁ / place g')).val =
+  have h_coprime : (p ^ a).Coprime (ordCompl[p] (P.q₁ stage)) :=
+    (Nat.coprime_ordCompl hp.out (NeZero.ne (P.q₁ stage))).pow_left a
+  let place (γ : Gp p) : P.Φ stage := NumberField.InfinitePlace.mk (complexEmbeddingOf e γ)
+  have h_ratio₁ : (P.placeClass (Nat.ordCompl_dvd (P.q₁ stage) p) (place g₁ / place g')).val =
       (cmSign (complexEmbeddingOf e g₁) * cmSign (complexEmbeddingOf e g') : ℤ) * p ^ i :=
     placeClass_eq_cmSign_mul_pow e g₁ g' a i h_act₁ _ _ h_coprime
       (mul_div_cancel (place g') (place g₁))
-  have h_ratio : (P.placeClass (Nat.ordCompl_dvd D.q₁ p) (place g / place g')).val =
+  have h_ratio : (P.placeClass (Nat.ordCompl_dvd (P.q₁ stage) p) (place g / place g')).val =
       (cmSign (complexEmbeddingOf e g) * cmSign (complexEmbeddingOf e g') : ℤ) * p ^ n :=
     placeClass_eq_cmSign_mul_pow e g g' a n h_act _ _ h_coprime
       (mul_div_cancel (place g') (place g))
-  exact D.sparse p hp.out hℓ_le i n hi_pos hi_lt hn_lt
+  exact h_sparse p hp.out hℓ_le i n hi_pos hi_lt hn_lt
     ⟨place g', h_mem', place g₁, h_mem₁, place g, h_mem,
       cmSign (complexEmbeddingOf e g₁) * cmSign (complexEmbeddingOf e g'),
       cmSign (complexEmbeddingOf e g) * cmSign (complexEmbeddingOf e g'), h_ratio₁, h_ratio⟩
 
-/-- Let the prime `p` divide `D.cyclotomicConductor = q₁ d`, let `e : E → ℚ̄_p`, and let `g`, `g'`
-be in `Gp p = Gal(ℚ̄_p/ℚ_p)`. Suppose the complex embeddings
-`complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e` and `ι⁻¹ ∘ g'⁻¹ ∘ e`, for the fixed `ι : ℂ ≃ ℚ̄_p`, both
-lie over b-places: members of the set `D.bPlaces` of infinite places of `E` of weight `b`, all of
-class `-1` modulo `q₀`. Then both or neither belong to the CM type, so their signs `cmSign`
-agree. -/
-lemma cmSign_eq_of_mem_bPlaces {e : D.E →+* PadicAlgCl p} {g g' : Gp p}
-    (h_mem : NumberField.InfinitePlace.mk (complexEmbeddingOf e g) ∈ D.bPlaces)
-    (h_mem' : NumberField.InfinitePlace.mk (complexEmbeddingOf e g') ∈ D.bPlaces)
-    (hℓ_cond : p ∣ D.cyclotomicConductor) :
+/-- Suppose `p` divides the conductor and the infinite places of
+`complexEmbeddingOf e g` and `complexEmbeddingOf e g'` lie in a set whose members all have
+class `-1` modulo `q₀`. Then the two embeddings have the same `cmSign`.
+Formerly `New.Selmer.cmSign_eq_of_mem_bPlaces`. -/
+lemma cmSign_eq_of_mem_bPlaces {places : Finset (P.Φ stage)}
+    (h_class : ∀ τ ∈ places, P.placeClass (P.q₀.dvd_mul_right (towerDeg stage)) τ = -1)
+    {e : (P.E stage) →+* PadicAlgCl p} {g g' : Gp p}
+    (h_mem : NumberField.InfinitePlace.mk (complexEmbeddingOf e g) ∈ places)
+    (h_mem' : NumberField.InfinitePlace.mk (complexEmbeddingOf e g') ∈ places)
+    (hℓ_cond : p ∣ (P.q₁ stage * P.d)) :
     cmSign (complexEmbeddingOf e g) = cmSign (complexEmbeddingOf e g') := by
   -- Suppose the signs are opposite, and split by whether `p` divides `q₁` or `p = d`.
   by_contra h_ne
   have h_neg : cmSign (complexEmbeddingOf e g) = -cmSign (complexEmbeddingOf e g') :=
     units_ne_iff_eq_neg.1 h_ne
-  by_cases hℓ_q₁ : p ∣ D.q₁
+  by_cases hℓ_q₁ : p ∣ (P.q₁ stage)
   · -- `p ∣ q₁`: `g * g'⁻¹` sends `x = (1 + √-d) / 2` to `1 - x`, so both have the same norm;
     -- it is `< 1` as `p` divides `x * (1 - x)`, against `x + (1 - x) = 1`.
-    set x : PadicAlgCl p := e (P.betaKInE D.towerExp)
-    have sqrt_sum : complexEmbeddingOf e g (P.sqrtNegDInE D.towerExp) +
-        complexEmbeddingOf e g' (P.sqrtNegDInE D.towerExp) = 0 := by
+    set x : PadicAlgCl p := e (P.betaKInE stage)
+    have sqrt_sum : complexEmbeddingOf e g (P.sqrtNegDInE stage) +
+        complexEmbeddingOf e g' (P.sqrtNegDInE stage) = 0 := by
       rw [map_sqrtNegDInE_eq_cmSign_mul, map_sqrtNegDInE_eq_cmSign_mul, h_neg]
       simp
     -- apply `g ∘ ιℓ` to `sqrt_sum`
@@ -197,8 +197,8 @@ lemma cmSign_eq_of_mem_bPlaces {e : D.E →+* PadicAlgCl p} {g g' : Gp p}
     have norm_eq : ‖1 - x‖ = ‖x‖ := by simpa [← x_conj] using dist_smul (g * g'⁻¹) x 0
     have x_mul : x * (1 - x) = ((P.d + 1) / 4 : ℕ) := by
       simpa [map_ofNat] using congrArg
-        (fun w : NumberField.RingOfIntegers (P.E D.towerExp) ↦ e w)
-          (P.betaKInE_mul_one_sub D.towerExp)
+        (fun w : NumberField.RingOfIntegers (P.E stage) ↦ e w)
+          (P.betaKInE_mul_one_sub stage)
     have norm_mul_lt : ‖x‖ * ‖x‖ < 1 :=
       calc
         ‖x‖ * ‖x‖ = ‖(((P.d + 1) / 4 : ℕ) : PadicAlgCl p)‖ := by rw [← x_mul, norm_mul, norm_eq]
@@ -211,21 +211,21 @@ lemma cmSign_eq_of_mem_bPlaces {e : D.E →+* PadicAlgCl p} {g g' : Gp p}
     -- both `-d ^ n` and `1` modulo `q₀` (b-places have class `-1`); but no power of `d` is `-1`.
     have ℓ_eq : p = P.d :=
       (Nat.prime_dvd_prime_iff_eq out out).1 ((hp.out.dvd_mul.1 hℓ_cond).resolve_left hℓ_q₁)
-    have hζ_pow : (e (P.ζ D.towerExp) ^ p ^ 0) ^ D.q₁ = 1 := by
+    have hζ_pow : (e (P.ζ stage) ^ p ^ 0) ^ (P.q₁ stage) = 1 := by
       simp [← map_pow, isPrimitiveRoot_zeta.pow_eq_one]
     obtain ⟨n, hn⟩ : ∃ n : ℕ,
-        (g' * g⁻¹) (e (P.ζ D.towerExp) ^ p ^ 0) = (e (P.ζ D.towerExp) ^ p ^ 0) ^ p ^ n :=
+        (g' * g⁻¹) (e (P.ζ stage) ^ p ^ 0) = (e (P.ζ stage) ^ p ^ 0) ^ p ^ n :=
       exists_apply_eq_pow hℓ_q₁ hζ_pow (g' * g⁻¹)
-    let τ : P.Φ D.towerExp := NumberField.InfinitePlace.mk (complexEmbeddingOf e g)
-    let τ' : P.Φ D.towerExp := NumberField.InfinitePlace.mk (complexEmbeddingOf e g')
-    have hq₀_dvd : P.q₀ ∣ P.q₁ D.towerExp := P.q₀.dvd_mul_right (towerDeg D.towerExp)
+    let τ : P.Φ stage := NumberField.InfinitePlace.mk (complexEmbeddingOf e g)
+    let τ' : P.Φ stage := NumberField.InfinitePlace.mk (complexEmbeddingOf e g')
+    have hq₀_dvd : P.q₀ ∣ P.q₁ stage := P.q₀.dvd_mul_right (towerDeg stage)
     have h_ratio : (P.placeClass hq₀_dvd (τ / τ')).val =
         (cmSign (complexEmbeddingOf e g) * cmSign (complexEmbeddingOf e g') : ℤ) * p ^ n :=
       placeClass_eq_cmSign_mul_pow e g g' 0 n hn P.q₀ hq₀_dvd (by simp) (mul_div_cancel τ' τ)
     have h_one : (1 : ZMod P.q₀) = -P.d ^ n := by
-      simpa [τ, τ', D.placeClass_of_mem_bPlaces, h_mem, h_mem', h_neg, ℓ_eq] using h_ratio
+      simpa [τ, τ', h_class, h_mem, h_mem', h_neg, ℓ_eq] using h_ratio
     exact P.d_pow_ne_neg_one n (by rw [h_one, neg_neg])
 
 end BPlaceSpacing
 
-end New.Selmer
+end GoodTwists.Selmer

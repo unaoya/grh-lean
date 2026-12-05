@@ -10,7 +10,7 @@ public import KeyTheorems.Exchange.Squares.GridTurnConditions
 Source: undetermined.
 -/
 
-open Exchange Finset Fintype Function Matrix MatrixAlgebra New.Data
+open Exchange Finset Fintype Function Matrix MatrixAlgebra
 
 @[expose] public section
 

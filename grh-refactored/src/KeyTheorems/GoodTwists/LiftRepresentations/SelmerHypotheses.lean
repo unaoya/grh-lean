@@ -8,8 +8,6 @@ public import KeyTheorems.GoodTwists.LiftRepresentations.LevelAndWeights
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
-public import New.Setting.Data.CyclotomicPlaceOrder
-public import New.AutomorphicForm.Levels.ChosenLevelPlaces
 
 /-!
 # Bad places, p-adic avatars and hypotheses on conjugate self-dual representations
@@ -46,7 +44,7 @@ proof; sources on avatars are in Lib.ClassField.Avatar.LocalGlobalCompatibility.
 See `Lib.ClassField.Avatar.LocalGlobalCompatibility` for sources.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

@@ -22,6 +22,32 @@ open Exchange
 
 open PoincareMap
 
+namespace UnitaryGroups.Space
+
+/-- For a definite standard space, the dimension at a free level is the
+relative index times the mass times the product of compact formal degrees. -/
+theorem finrank_levelSpace_eq_mass_mul_formalDegree
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {s : n → ℤˣ} (V : Space E n s) [V.IsStd]
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}
+    {l : NumberField.InfinitePlace E → n → ℤ} (h : IsHCParam κ e l)
+    (K : Subgroup (Gf E n)) [IsLevel K]
+    (h_free : ∀ g : Gf E n, classAut (stdSpace E n).embFin.range K g = ⊥) :
+    (Module.finrank ℂ (levelSpace (V.formRep (typeKernel l s)) K) : ℝ) =
+      K.relIndex (stdLevel E n) * mass E (Fintype.card n) *
+        ∏ v : NumberField.InfinitePlace E, (toHCParam 1 (l v)).formalDegree := by
+  calc
+    _ = (Module.finrank ℂ (levelSpace (algFormRep (n := n) κ e) K) : ℝ) :=
+      mod_cast (V.algFormEquiv h K).finrank_eq.symm
+    _ = _ := by
+      rw [Space.finrank_levelSpace_formTranslation (stdSpace E n) (κ, e) 1 h_free,
+        Nat.cast_mul, card_classes_eq_classSum h_free, classSum_one_of_le (IsLevel.le (K := K)),
+        classSum_stdRatPoints_eq_mass, Module.finrank_pi, ← h.prod_formalDegree]
+
+end UnitaryGroups.Space
+
+/-! ## Standard data -/
+
 namespace New.Data
 
 variable {P : Parameters} (D : Data P)
@@ -32,26 +58,9 @@ parameter `D.paramW v` for the definite signs. Here `Ḡ = D.chosenGL` and `mass
 lemma finrank_principalForm_spaceW :
     (Module.finrank ℂ (D.PrincipalForm (D.spaceW D.m)) : ℝ) =
       Nat.card D.chosenGL * mass D.E D.r * ∏ v : D.Φ, (toHCParam 1 (D.paramW v)).formalDegree := by
-  -- These are algebraic forms of a free level, so their dimension is the class number times the
-  -- dimension of the weight `(κ, e)`, which is the product of the compact formal degrees.
-  have h_wt := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
-  set κ := Exchange.regularParameterColumns D.paramW
-  set e := Exchange.regularParameterDetExp D.paramW
-  have h_free (g : Gf D.E D.RowIndex) :
-      classAut (stdSpace D.E D.RowIndex).embFin.range D.chosenLevel g = ⊥ :=
-    D.classAut_eq_bot_of_le_chosenLevel le_rfl D.nat_le_of_hasLogBound g
-  -- the level has index `Nat.card D.chosenGL` in the maximal one, whose class sum is the mass
-  have h_classes :
-      classSum (stdSpace D.E D.RowIndex).embFin.range D.chosenLevel 1 =
-        (Nat.card D.chosenGL * mass D.E D.r : ℝ) := by
-    rw [classSum_one_of_le levelOf_le_stdLevel, relIndex_levelOf, classSum_stdRatPoints_eq_mass,
-      Subgroup.index_bot, card_rowIndex]
-  calc (Module.finrank ℂ (D.PrincipalForm (D.spaceW D.m)) : ℝ)
-      = Module.finrank ℂ (levelSpace (algFormRep (n := D.RowIndex) κ e) D.chosenLevel) :=
-        mod_cast (Space.algFormEquiv _ h_wt _).finrank_eq.symm
-    _ = _ := by
-      rw [Space.finrank_levelSpace_formTranslation (stdSpace D.E D.RowIndex) (κ, e) 1 h_free,
-        Nat.cast_mul, card_classes_eq_classSum h_free,
-        h_classes, Module.finrank_pi, ← h_wt.prod_formalDegree]
+  have h := (D.spaceW D.m).finrank_levelSpace_eq_mass_mul_formalDegree
+    (Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW) D.chosenLevel
+    (D.classAut_eq_bot_of_le_chosenLevel le_rfl D.nat_le_of_hasLogBound)
+  simpa only [relIndex_levelOf, Subgroup.index_bot, card_rowIndex] using h
 
 end New.Data

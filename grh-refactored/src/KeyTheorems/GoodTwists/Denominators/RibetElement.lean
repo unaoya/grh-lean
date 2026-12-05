@@ -60,7 +60,7 @@ for GL2, 2023; Bellaïche–Chenevier, Families of Galois representations and Se
 Urban, Selmer groups and the Eisenstein–Klingen ideal, 2001.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace New.Selmer
 end New.Selmer
@@ -227,8 +227,11 @@ lemma _root_.Selmer.IsLatticeIn.det_one_sub {E : Type} [Field E] [EmbeddedNumber
   rw [Finsupp.linearCombination_single, neg_one_smul, neg_sub, ← hF, ← map_one F, ← map_sub]
   exact (hF_det _).1
 
-/-- Sum the defects of the local lattices of `T` above `p`. -/
-noncomputable def mainLatticeDefect {E : Type} [Field E] [CMFieldWithRoot5040 E]
+/-- Sum the defects of the local Tate dual lattices of `T` above `p`. Each defect is the
+length of crystalline cocycles modulo the cup-product orthogonal for the specified class.
+Formerly `mainLatticeDefect`, since the sum is the local loss for the main summand in the
+Ribet construction. -/
+noncomputable def sumLocalTateDualDefects {E : Type} [Field E] [CMFieldWithRoot5040 E]
     {O : CoeffRing p} (T : Gal(Ω/E) →* Matrix r r O)
     (F : ∀ v : placesDividing E p, Filter (decompGroup (Gal(Ω/E)) (placeOver v.val)))
     (C : ∀ v : placesDividing E p, decompGroup (Gal(Ω/E)) (placeOver v.val) → O[X] → Prop)
@@ -279,16 +282,16 @@ lemma mainLatticeSelmerBound_spec {E : Type} [Field E] [CMFieldWithRoot5040 E]
     (γ : Gal(Ω/E)) {sel : ℝ≥0∞} (h_selT : O.normLength (crystallineSelmerLength ramifiedPlaces T Q γ) ≤ sel)
     (h_fin : sel ≠ ⊤) :
     length O (ribetCocyclesVanishingOn u T (DivisibleQuot O) (.range (withConjInv τ)) γ) ≤
-        mainLatticeSelmerBound ramifiedPlaces T Q γ (mainLatticeDefect T F C U) ∧
-      mainLatticeSelmerBound ramifiedPlaces T Q γ (mainLatticeDefect T F C U) ≠ ⊤ ∧
-      O.normLength (mainLatticeDefect T F C U) +
+        mainLatticeSelmerBound ramifiedPlaces T Q γ (sumLocalTateDualDefects T F C U) ∧
+      mainLatticeSelmerBound ramifiedPlaces T Q γ (sumLocalTateDualDefects T F C U) ≠ ⊤ ∧
+      O.normLength (sumLocalTateDualDefects T F C U) +
           ∑ e : Fin t, O.normLength (crystallineColength (tateTwist p E O e) u ν) ≤
         card r * localDefect := by
-  let lossT := mainLatticeDefect T F C U
+  let lossT := sumLocalTateDualDefects T F C U
   have h_loc : O.normLength lossT + ∑ e : Fin t,
       O.normLength (crystallineColength (tateTwist p E O e) u ν) ≤
       card r * localDefect := by
-    dsimp only [lossT, mainLatticeDefect]
+    dsimp only [lossT, sumLocalTateDualDefects]
     grw [← h_sum, sum_option, map_sum]
     refine add_le_add le_rfl (sum_le_sum fun e _ ↦ ?_)
     rw [← map_sum]
@@ -407,7 +410,7 @@ lemma ribet_columns {E : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
     h_def (T π) (R₀ π) u' (hu'_block π) hu' (h_tw π).isLatticeIn hT_loc
   replace h_selT : O.normLength (crystallineSelmerLength level.placesAboveLevel (T π) Q (γ π)) ≤ sel := h_selT π rfl
   have hw : IsTameGeneratorFamily ν w τ φ := h_tri.isTameGeneratorFamily
-  let lossT := mainLatticeDefect (T π) F C U
+  let lossT := sumLocalTateDualDefects (T π) F C U
   obtain ⟨h_length, h_finite, h_loc⟩ :=
     mainLatticeSelmerBound_spec (localDefect := localDefect) hw hu_cl hT_cl h_sum hu'_cont hu'_unr
       ((h_tw π).twistRep_eq_one_of_mem_inertiaAbove hψ hR_unr) (γ π) h_selT h_fin

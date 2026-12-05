@@ -151,20 +151,15 @@ variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [Nu
 /-- The group `U ∩ U^c` of the elements `g` such that `g` and `g^c = conjGal g` lie in the kernel
 `U = T.reductionKer M N` of the action on `T / p ^ M` and on the `p ^ N`-th roots of unity. It
 contains `H = T.sahGroup` and the inertia groups at auxiliary primes. -/
-def reductionKerInfConj (M N : ℕ) : Subgroup Gal(Ω/E) :=
-  (T.reductionKer M N).toSubgroup ⊓ (T.reductionKer M N).toSubgroup.comap conjGal
+def reductionKerInfConj (M N : ℕ) : OpenSubgroup Gal(Ω/E) :=
+  let U := (T.reductionKer M N).toOpenSubgroup
+  U ⊓ OpenSubgroup.comap conjGal continuous_conjGal U
 
 lemma mem_reductionKerInfConj {g : Gal(Ω/E)} :
     g ∈ T.reductionKerInfConj M N ↔ g ∈ T.reductionKer M N ∧ conjGal g ∈ T.reductionKer M N :=
   Iff.rfl
 
-/-- The group `T.reductionKerInfConj M N = U ∩ U^c` is open. It consists of the `g` such that `g`
-and `g^c = conjGal g` lie in `U = T.reductionKer M N`. It is open because `U` is open and
-conjugation is continuous. -/
-lemma isOpen_reductionKerInfConj : IsOpen (T.reductionKerInfConj M N : Set Gal(Ω/E)) :=
-  (T.reductionKer M N).isOpen.inter ((T.reductionKer M N).isOpen.preimage continuous_conjGal)
-
-lemma sahGroup_le_reductionKerInfConj : T.sahGroup ≤ T.reductionKerInfConj M N := fun _ hh ↦
+lemma sahGroup_le_reductionKerInfConj : T.sahGroup ≤ (T.reductionKerInfConj M N).toSubgroup := fun _ hh ↦
   T.mem_reductionKerInfConj.2
   ⟨T.mem_reductionKer_of_mem_sahGroup hh,
     T.mem_reductionKer_of_mem_sahGroup (conjGal_mem_sahGroup hh)⟩
@@ -253,7 +248,7 @@ lemma exists_isNewAuxiliaryPrime (hp : IsTiedPrimes p S₀ V W N P₀ J x)
     J.eventually_all.2 fun v hv ↦ (hp.isAuxPrimeDataAt v hv).isLocallyConstant.eventually_eq _
   obtain ⟨P, hP, h_prime, l, ⟨hφX, hφU, hφ_char⟩, h_self, hl⟩ :=
     exists_isAuxPrimeDataAt N (J.erase P₀) R'.finite_toSet h_target <| Filter.Eventually.and hX <|
-      (T.isOpen_reductionKerInfConj.eventually_mem <|
+      ((T.reductionKerInfConj M N).isOpen.eventually_mem <|
         mul_mem (T.γ₀_mem_reductionKerInfConj hp) (T.sahGroup_le_reductionKerInfConj hh)).and
           h_near_char
   obtain ⟨hPJ, hPS, hPR, hPJ', hPS', hPR'⟩ :
@@ -477,7 +472,7 @@ lemma mirrorForm_self_eq_zero {hp : IsTiedPrimes p S₀ V W N P₀ J x}
     h_pair.sub (h_pair.comp_continuous continuous_conjGal)
   have h_near : ∀ᶠ u in nhds g,
       mirrorForm z y t u u = mirrorForm z y t g g ∧ u ∈ T.reductionKerInfConj M N :=
-    (h_lc.eventually_eq g).and <| T.isOpen_reductionKerInfConj.eventually_mem <|
+    (h_lc.eventually_eq g).and <| (T.reductionKerInfConj M N).isOpen.eventually_mem <|
       mul_mem (T.γ₀_mem_reductionKerInfConj hp) (T.sahGroup_le_reductionKerInfConj hh)
   obtain ⟨P, l, hl, hPR, hPR', h_same, hφ, hφ_conj⟩ :
       ∃ (P : FinPlace E) (l : AuxPrimeData E (p ^ N)),

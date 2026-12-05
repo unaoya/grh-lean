@@ -85,7 +85,8 @@ lemma formConst_mul_lintegral_le [Nonempty I]
     simp [floorModulus, PlaceData.blockRank, Nat.sub_sub, ← pow_mul, pi_pos.le]
   have scale_eq : (hF.gauge hL).loss = .ofReal L ^ 2 := by simp [RealPlaceSizes.gauge]
   grw [h_shells, min_le_right, unit_le, scale_eq]
-  -- `haarRatio`, `card I` and the volumes cancel: it remains to compare powers of `π`, `ρ` and `L`.
+  -- After the normalizing factors cancel, the exponent of `L` comes from the gauge loss
+  -- `L ^ 2` and from bounding `ρ ^ (9999 * 𝔰.n)` by the corresponding power of `L`.
   suffices h_powers :
       π ^ 𝔰.k * ρ ^ (9999 * 𝔰.n) * L ^ (2 * (400000000 * 𝔰.n ^ 4)) *
           π ^ (2 * ((𝔰.k - 5) * 𝔰.ϱ)) ≤
@@ -170,7 +171,9 @@ lemma lintegral_formMajorant_ne_top [Nonempty I]
 /-- Let `ρ`, `s`, `b` be the sizes of a cut Bessel function, `0 < r` and `1 ≤ L`, and let `H ≥ 0`
 satisfy `L ^ n ^ 6 ≤ ρ ^ n ^ 6 * H`. At `t = max 1 (ρ ^ 24 * r)`, the bound for the sum over all
 shells (`formConst_mul_lintegral_le`) is at most `scaledVolumeRatio * b ^ (2000 n ^ 9) * dampedPower
-(k - n ^ 7) r⁻¹ * H`. -/
+(k - n ^ 7) r⁻¹ * H`. The shell sum uses `10 ^ 8 * n ^ 4` powers of `t` from the
+denominator. The remaining exponent gives `k - n ^ 7` powers of `ρ ^ 24 / t` and six powers of
+`t⁻¹`. -/
 lemma shell_bound_le_dampedPower (hF : IsCutBessel F rep ρ s b F₀ f) {r H : ℝ} (r_pos : 0 < r)
     (one_le_L : 1 ≤ L) (H_nonneg : 0 ≤ H) (L_le : L ^ 𝔰.n ^ 6 ≤ ρ ^ 𝔰.n ^ 6 * H) :
     𝔰.scaledVolumeRatio * L ^ (10 ^ 9 * 𝔰.n ^ 4) * ρ ^ (24 * 𝔰.k) *
@@ -184,10 +187,10 @@ lemma shell_bound_le_dampedPower (hF : IsCutBessel F rep ρ s b F₀ f) {r H : �
   obtain ⟨K, hK⟩ : ∃ K : ℕ, 𝔰.k = 𝔰.n ^ 7 + K := exists_add_of_le hF.pow_seven_le_k
   obtain ⟨N, hN⟩ : ∃ N : ℕ, 𝔰.ϱ = 10 ^ 8 + N := exists_add_of_le hF.ten_pow_le_varrho
   -- The exponent bounds use `10 ^ 8 ≤ 𝔰.ϱ` and `𝔰.n ^ 7 + K = 𝔰.k = s + 3 * 𝔰.n + 6`.
-  have exp_L : 10 ^ 9 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 := by
+  have h_length_exponent : 10 ^ 9 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 := by
     simp only [Shape.n, hN]
     lia
-  have exp_t : 10 ^ 8 * 𝔰.n ^ 4 + (K + 6) ≤ s := by
+  have h_decay_exponent : 10 ^ 8 * 𝔰.n ^ 4 + (K + 6) ≤ s := by
     simp only [hF.k_eq, Shape.n, hN] at hK ⊢
     lia
   set t : ℝ := max 1 (ρ ^ 24 * r)
@@ -205,7 +208,7 @@ lemma shell_bound_le_dampedPower (hF : IsCutBessel F rep ρ s b F₀ f) {r H : �
   calc
     _ ≤ 𝔰.scaledVolumeRatio * (ρ ^ 𝔰.n ^ 6 * H) * ρ ^ (24 * 𝔰.k) *
         t ^ (10 ^ 8 * 𝔰.n ^ 4) / t ^ (10 ^ 8 * 𝔰.n ^ 4 + (K + 6)) := by
-      grw [exp_L, L_le, ← exp_t]
+      grw [h_length_exponent, L_le, ← h_decay_exponent]
     _ = 𝔰.scaledVolumeRatio * (ρ ^ 𝔰.n ^ 6 * ρ ^ (24 * 𝔰.n ^ 7)) *
         ((ρ ^ 24 / t) ^ K * t⁻¹ ^ 6) * H := by
       simp [hK, field, pow_add, div_pow, mul_add, pow_mul]

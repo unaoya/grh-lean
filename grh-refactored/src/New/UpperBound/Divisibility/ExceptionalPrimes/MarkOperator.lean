@@ -4,33 +4,11 @@ public import New.NumberTheory.Marked.ExceptionalPrimeBounds
 public import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
 
 /-!
-# Elementary divisors of one scaled Hecke operator on the integral source forms
+# The colength loss attached to a marked Frobenius cycle
 
-Let `l` be a place of a marked set `Λ` above a prime `p`, and write `o₀ = D.o₀ p`. This file
-applies the theorem on elementary divisors, `HeckeColength.FrobeniusCycle.elementary_divisors`, to the
-normalised Hecke operator `New.Data.IsMarked.scaledHeckeOperator` at `l`, acting on the integral
-source forms `New.Data.IntegralSourceForm`. The a-places that induce `l` or its conjugate form one
-orbit under the place named by `-p ^ o₀` (`New.Data.aPlaceOrbit_spec`), where the place
-named by an integer acts on infinite places by multiplication. This orbit gives a Frobenius cycle.
-
-## Main definitions and results
-
-* `New.Data.IsMarked.markedFrobeniusCycle_spec`: the four designated fields of the marked Frobenius cycle.
-* `New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator`: the operator keeps the integral source
-  forms and is onto modulo `p ^ j₀` up to a bounded colength.
-
-Notions from other files:
-* `MatrixAlgebra.IsOntoUpToColength`: The endomorphism `y` keeps `M`, and for some natural number `i ≤ c` the
-  sum `y (M) + p ^ j₀ • M` has index dividing `p ^ i` in `M` (in the sense of `MatrixAlgebra.ColengthDvd`):
-  `y` is onto on `M` modulo `p ^ j₀` up to an index `p ^ i`.
-* `New.Data.IsMarked`: a marked set `Λ` of primes of `E` is disjoint from its complex conjugate,
-  each of its primes is induced by an a-place (an element of `D.aPlaces`), `p` is exceptional
-  (`New.Data.IsExceptional`), and `p` is below `D.x₁` and not split in the imaginary quadratic
-  field.
-* `New.Data.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
-* `HeckeColength.FrobeniusCycle`: ring maps `T.embedding i : W → R` for `i` in `ℤ/N`, alternately even and
-  odd, with `T.embedding (i + 1) ≡ T.embedding i ^ P` modulo `p`, where `P = p ^ frobExp` and the
-  residue field of `W` has `P ^ N` elements.
+The places inducing a marked prime correspond to the even letters of a Frobenius cycle.
+The two inverse-power terms in its elementary divisor estimate then give a bound in
+terms of the degree at those letters and the number of lifts.
 
 ## Relation to the literature
 
@@ -43,105 +21,50 @@ supersingularities, 2019; Liu–Truong–Xiao–Zhao, Slopes of modular forms an
 2023; Fakhruddin–Pilloni, Hecke operators and the coherent cohomology of Shimura varieties, 2021.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis
 
 @[expose] public section
 
-open HeckeColength
+namespace HeckeColength.FrobeniusCycle
 
-namespace New.Data
+open Finset Real
 
-open Finset ZMod Nat Columns Parameters RingHom Module Real IsLocalization AtPrime NumberField
+/-- The places above the marked prime are counted by the even letters of its orbit. -/
+lemma card_filter_place_eq_card_isEven
+    {N : ℕ} [NeZero N] {W R J B : Type} [CommRing W] [IsLocalRing W] [CommRing R]
+    [DecidableEq J] [DecidableEq B] [Star B] (T : FrobeniusCycle N W R)
+    (S : Finset J) (place : J → B) (v : B) (s : ZMod N → J)
+    (h_inj : Function.Injective s)
+    (h_range : ∀ x, x ∈ Set.range s ↔ x ∈ S ∧ (place x = v ∨ place x = star v))
+    (h_even : ∀ i, T.isEven i = decide (place (s i) = v)) :
+    #{x ∈ S | place x = v} = #{i : ZMod N | T.isEven i} := by
+  have h_image : {x ∈ S | place x = v} = image s {i : ZMod N | T.isEven i} := by
+    ext x
+    simp only [mem_filter, mem_image, mem_univ, true_and, h_even, decide_eq_true_eq]
+    constructor
+    · rintro ⟨hx, h_place⟩
+      obtain ⟨i, rfl⟩ : x ∈ Set.range s := (h_range x).2 ⟨hx, .inl h_place⟩
+      exact ⟨i, h_place, rfl⟩
+    · rintro ⟨i, hi, rfl⟩
+      exact ⟨((h_range (s i)).1 ⟨i, rfl⟩).1, hi⟩
+  rw [h_image, card_image_of_injective _ h_inj]
 
-/-- Let `Λ` be a marked set of finite places above `p`, let `l ∈ Λ`, and let `j₀` be a natural
-number. The scaled Hecke operator at `l` acts on `D.SourceForm`, the forms of weight `D.columnCount`
-and level `D.levelX 0`; it is `p ^ A` times the Hecke operator of index `r` at `l`, where
-`A = D.heckeScalingExponent l` is `D.a` times the number of a-places inducing `l` and
-`r = D.ceilLogLifts p` is least with `m ≤ p ^ r`. It maps the module of integral source forms (gauge
-at most `1`) to itself, and it is onto modulo `p ^ j₀` up to an index dividing `p ^ i` for some
-natural `i ≤ (12 A / (m p) + j₀ / (m ^ 2 f)) * dim`, the divisions being those of real numbers. Here
-`m = D.m` and `f = D.f` are the numerical parameters of `D`, and `dim` is the complex dimension of
-`D.SourceForm`. -/
-theorem IsMarked.isOntoUpToColength_scaledHeckeOperator {P : Parameters} {p : ℕ} {D : Data P}
-    [Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (j₀ : ℕ)
-    {l : FinPlace D.E} (hl : l ∈ Λ) :
-    IsOntoUpToColength (p : embValRing) D.IntegralSourceForm j₀ (hΛ.scaledHeckeOperator ⟨l, hl⟩)
-      ((12 * D.heckeScalingExponent l / (D.m * p) + 1 / (D.m ^ 2 * D.f) * j₀) *
-        finrank ℂ D.SourceForm) := by
-  classical
-  -- The a-places that induce `l` or `star l` form one orbit `t` under the place named by `-p ^ o₀`.
-  -- Apply the bound for the edge Hecke operator to the Frobenius cycle of this orbit.
-  have h_odd := hΛ.isExceptional.odd_o₀
-  obtain ⟨hp_lt, h_nonsplit⟩ := hΛ.isSmallNonsplit
-  obtain ⟨τ, hτ, hτl⟩ := hΛ.inducingAPlace_spec hl
-  set N : ℕ := orderOf (D.placeOfInt (-p) ^ D.o₀ p) with hN_def
-  have hN : orderOf (D.placeOfInt (-p)) = D.o₀ p * N := by
-    have h_dvd : D.o₀ p ∣ orderOf (D.placeOfInt (-p)) := orderOf_map_dvd _ _
-    rw [hN_def, orderOf_pow_of_dvd h_odd.pos.ne' h_dvd, Nat.mul_div_cancel' h_dvd]
-  have : NeZero N := .of_pos (orderOf_pos _)
-  let t : ZMod N → D.Φ := D.aPlaceOrbit p τ
-  obtain ⟨ht_inj, ht_succ, ht_range⟩ : t.Injective ∧
-      (∀ i : ZMod N, t (i + 1) = D.placeOfInt (-p ^ D.o₀ p) * t i) ∧
-      ∀ σ : D.Φ, σ ∈ Set.range t ↔
-        σ ∈ D.aPlaces ∧ (inducedPlace σ = l ∨ inducedPlace σ = star l) := by
-    simpa only [hτl] using D.aPlaceOrbit_spec hΛ.isExceptional.chiK_eq_neg_one h_odd hτ
-  have ht_ind (i : ZMod N) : inducedPlace (t i) = l ∨ inducedPlace (t i) = star l :=
-    ((ht_range _).1 ⟨i, rfl⟩).2
-  let T := hΛ.markedFrobeniusCycle hl hN ht_succ ht_ind
-  obtain ⟨hT_p, hT_o₀, hT_even, hT_ι⟩ : T.p = p ∧ T.frobExp = D.o₀ p ∧
-      (∀ i : ZMod N, T.isEven i = decide (inducedPlace (t i) = l)) ∧
-      ∀ i : ZMod N, T.embedding i = letterEmbedding (t i) (ht_ind i) :=
-    hΛ.markedFrobeniusCycle_spec hl hN ht_succ ht_ind
-  have h_nonunit : ¬IsUnit (T.p : embValRing) := by
-    simpa only [hT_p] using not_isUnit_natCast_embValRing
-  have hι (i : ZMod N) (x : l.valuationSubringAtPrime D.E) :
-      T.embedding i x = (if T.isEven i then Φ (t i) else (Φ (t i)).comp (starRingEnd D.E)) x := by
-    simp only [hT_ι, hT_even, decide_eq_true_eq, coe_letterEmbedding, embeddingToward]
-  have h_exponent : heckeScalingExponent l = D.a * #{i : ZMod N | T.isEven i} := by
-    have h_image : {σ ∈ D.aPlaces | inducedPlace σ = l} = image t {i : ZMod N | T.isEven i} := by
-      ext σ
-      simp only [mem_filter, mem_image, mem_univ, true_and, hT_even, decide_eq_true_eq]
-      constructor
-      · rintro ⟨hσ_top, hσ_ind⟩
-        obtain ⟨i, rfl⟩ : σ ∈ Set.range t := (ht_range σ).2 ⟨hσ_top, .inl hσ_ind⟩
-        exact ⟨i, hσ_ind, rfl⟩
-      · rintro ⟨i, hi, rfl⟩
-        exact ⟨((ht_range (t i)).1 ⟨i, rfl⟩).1, hi⟩
-    rw [heckeScalingExponent, h_image, card_image_of_injective _ ht_inj]
-  have hfrobExp_pos : 0 < T.frobExp := h_odd.pos.trans_eq hT_o₀.symm
-  have hfrobExp_le : T.frobExp ≤ D.ceilLogLifts T.p := by
-    simpa only [hT_o₀, hT_p] using hΛ.isExceptional.o₀_le_ceilLogLifts
-  have h_large : T.IsLargeDegree D.k D.a (D.ceilLogLifts p) (1 / (D.m ^ 2 * D.f)) := by
-    have hm : D.m ≤ T.frobExp * N :=
-      (le_of_dvd (orderOf_pos _) hΛ.isExceptional.m_dvd_orderOf).trans_eq (by rw [hN, hT_o₀])
-    have h_five : 5 ≤ p := P.five_le_of_chiK_ne_one Fact.out h_nonsplit
-    rw [← hT_p] at h_five hp_lt
-    have h_large_at_cycle :
-        T.IsLargeDegree D.k D.a (D.ceilLogLifts T.p) (1 / (D.m ^ 2 * D.f)) := by
-      let : Fact T.p.Prime := ⟨T.prime⟩
-      refine
-        { block_pos := hfrobExp_pos.trans_le hfrobExp_le
-          two_mul_block_le := D.nat_le_of_hasLogBound
-          proportion_pos := one_div_pos.2 (HasLogBound.pos D)
-          proportion_le_one := D.le_of_hasLogBound
-          degree_pow_le := ?_
-          le_degree := ?_ }
-      · exact D.a_pow_four_le_pow_pow (by omega : 3 ≤ T.p) hm
-      · exact D.mul_log_pow_five_mul_pow_le_a hp_lt hfrobExp_le orderOf_le_card_univ
-    simpa only [hT_p] using h_large_at_cycle
-  have h_cost : 3 * divisorConstant N T.P D.k D.a (D.ceilLogLifts p) ≤
-      12 * D.heckeScalingExponent l / (D.m * p) := by
-    let : Fact T.p.Prime := ⟨T.prime⟩
-    simpa only [divisorConstant, FrobeniusCycle.P, hT_p, h_exponent] using
-      D.three_mul_card_mul_inverse_powers_le (p := T.p) hfrobExp_pos hfrobExp_le T.card_isEven_add_self
-  -- The constant of the Frobenius cycle is at most the stated one.
-  obtain ⟨h_stable, i, hi, h_index⟩ :
-      IsOntoUpToColength (p : embValRing) D.IntegralSourceForm j₀ (hΛ.scaledHeckeOperator ⟨l, hl⟩)
-        ((3 * divisorConstant N T.P D.k D.a (D.ceilLogLifts p) + 1 / (D.m ^ 2 * D.f) * j₀) *
-          finrank ℂ D.SourceForm) := by
-    simpa only [hT_p] using Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle hΛ hl
-      l.valuationSubringAtPrime_eq_valuationSubring T h_nonunit hT_p (.ofInjective t ht_inj)
-      ht_range hι h_exponent h_large j₀
-  exact ⟨h_stable, i, hi.trans (by grw [h_cost]), h_index⟩
+/-- The divisor constant of the Frobenius cycle is bounded using the half of its letters
+above the marked prime. This is the numerical bound for
+`New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator`. -/
+lemma three_mul_divisorConstant_le
+    {N : ℕ} [NeZero N] {W R : Type} [CommRing W] [IsLocalRing W] [CommRing R]
+    (T : FrobeniusCycle N W R) {m k degree : ℕ}
+    (hm : (0 : ℝ) < m) (hk : (0 : ℝ) < k)
+    (h_rank : (T.p.clog m ^ 2 * m : ℝ) ≤ k)
+    (he_pos : 0 < T.frobExp) (he : T.frobExp ≤ T.p.clog m) :
+    3 * divisorConstant N T.P k degree (T.p.clog m) ≤
+      12 * (degree * #{i : ZMod N | T.isEven i} : ℕ) / (m * T.p) := by
+  let : Fact T.p.Prime := ⟨T.prime⟩
+  simpa only [divisorConstant, FrobeniusCycle.P] using
+    Analysis.three_mul_card_mul_inverse_powers_le (p := T.p) (m := m) (k := k) (degree := degree)
+      hm hk h_rank he_pos he T.card_isEven_add_self
 
-end New.Data
+end HeckeColength.FrobeniusCycle
+
+end

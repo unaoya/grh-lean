@@ -12,35 +12,55 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
+namespace LinearMap
+
+open Module
+
+/-- A bound on the fraction of the dimension in the kernel gives the complementary
+lower bound on the dimension of the range. -/
+lemma mul_finrank_le_finrank_range_of_finrank_ker_le
+    {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
+    [AddCommGroup W] [Module ℂ W] (T : V →ₗ[ℂ] W) (loss : ℝ)
+    (h_ker : (finrank ℂ T.ker : ℝ) ≤ loss * finrank ℂ V) :
+    (1 - loss) * finrank ℂ V ≤ finrank ℂ T.range := by
+  have h_rank : (finrank ℂ T.range : ℝ) + finrank ℂ T.ker = finrank ℂ V := by
+    exact_mod_cast T.finrank_range_add_finrank_ker
+  linarith
+
+/-- If the kernel loses at most the sum of finitely many dimension proportions,
+a common bound on the proportions gives a lower bound on the rank. -/
+lemma mul_finrank_le_finrank_range_of_finrank_ker_le_sum
+    {V W I : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
+    [AddCommGroup W] [Module ℂ W] (T : V →ₗ[ℂ] W) (s : Finset I)
+    (loss : I → ℝ) (bound : ℝ) (h_loss : ∀ i ∈ s, loss i ≤ bound)
+    (h_ker : (finrank ℂ T.ker : ℝ) ≤ (∑ i ∈ s, loss i) * finrank ℂ V) :
+    (1 - s.card * bound) * finrank ℂ V ≤ finrank ℂ T.range := by
+  refine T.mul_finrank_le_finrank_range_of_finrank_ker_le _ ?_
+  refine h_ker.trans (mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _))
+  calc
+    _ ≤ ∑ _i ∈ s, bound := Finset.sum_le_sum h_loss
+    _ = _ := by simp [nsmul_eq_mul]
+
+end LinearMap
+
+/-! ## Standard data -/
+
 namespace New.Data
 
 open Finset Module
-
-/-- The ramified subspace loses at most the sum of the reciprocals of the actual relative
-indices of the scalar enlargements. -/
-lemma le_finrank_ramifiedSourceForm_of_scalingIndices {P : Parameters} (D : Data P) :
-    (1 - ∑ w : D.piNPlaces, (D.scalingRelIndex w : ℝ)⁻¹) * finrank ℂ D.SourceForm ≤
-      finrank ℂ D.RamifiedSourceForm := by
-  have h_rank : (finrank ℂ D.RamifiedSourceForm + finrank ℂ (D.ramifyingOp univ).ker : ℝ) =
-      finrank ℂ D.SourceForm := by
-    rw [ramifiedSourceForm_eq_range, ← Nat.cast_add, LinearMap.finrank_range_add_finrank_ker]
-  have h_ker := D.finrank_ker_ramifyingOp_le_sum univ
-  linarith
 
 /-- The ramified source forms have dimension at least `1 - f / (N - 1)` times the dimension of all
 source forms, where `f` is the number of infinite places of `E`. -/
 lemma le_finrank_ramifiedSourceForm {P : Parameters} (D : Data P) :
     (1 - D.f / (D.N - 1 : ℝ)) * finrank ℂ D.SourceForm ≤ finrank ℂ D.RamifiedSourceForm := by
   have h_card : D.piNPlaces.card = D.f :=
-    card_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
-  have h_sum : ∑ w : D.piNPlaces, (D.scalingRelIndex w : ℝ)⁻¹ ≤ D.f / (D.N - 1) := calc
-    _ ≤ ∑ _ : D.piNPlaces, (D.N - 1 : ℝ)⁻¹ :=
-      sum_le_sum fun w _ ↦ D.inv_scalingRelIndex_le_inv_N_sub_one w
-    _ = _ := by simp [sum_const, nsmul_eq_mul, h_card, div_eq_mul_inv]
-  calc
-    _ ≤ (1 - ∑ w : D.piNPlaces, (D.scalingRelIndex w : ℝ)⁻¹) * finrank ℂ D.SourceForm :=
-      mul_le_mul_of_nonneg_right (sub_le_sub_left h_sum 1) (Nat.cast_nonneg _)
-    _ ≤ _ := D.le_finrank_ramifiedSourceForm_of_scalingIndices
+    card_placesDividingLevelGenerator (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star
+  rw [ramifiedSourceForm_eq_range]
+  simpa [h_card, div_eq_mul_inv] using
+    (D.ramifyingOp univ).mul_finrank_le_finrank_range_of_finrank_ker_le_sum univ
+      (fun w ↦ (D.scalingRelIndex w : ℝ)⁻¹) (D.N - 1 : ℝ)⁻¹
+      (fun w _ ↦ D.inv_scalingRelIndex_le_inv_N_sub_one w)
+      (D.finrank_ker_ramifyingOp_le_sum univ)
 
 /-- The proportion `f / (N - 1)` is at most `b⁻⁸`, because `f ≤ b` and `b⁹ + 1 ≤ N`. -/
 lemma f_div_N_sub_one_le {P : Parameters} (D : Data P) : D.f / (D.N - 1 : ℝ) ≤ (D.b ^ 8)⁻¹ := by
