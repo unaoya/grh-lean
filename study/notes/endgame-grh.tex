@@ -1792,6 +1792,7 @@ $d$ の選び方 & $\operatorname{Re}s>1$（三線定理の右の線 $\operatorn
 \bottomrule
 \end{tabular}
 \end{center}
+% TODO（次の印の取り込みの時）：検査済み c6eec7c44 で、Voronoi.lean の 164 行は LFunction_ne_zero_of_one_le_re を引かなくなった（Re s > 1 の L 級数の非零性に替わった）。印に入ったら、表の行と、この段落の「一か所だけ」を「どこにも無い」に直す。証明だけの変更なので、block_tags.py check --changed には掛からない。
 上の三つの Mathlib の補題は、Mathlib のディリクレの定理（\texttt{not\_summable\_residueClass\_prime\_div}。$d$ の選び方が引く。主不等式の側からも届く）の証明の中に在る。ゼータの \texttt{riemannZeta\_ne\_zero\_of\_one\_le\_re} は、どちらの定理からも届かない。\textbf{プロジェクトの中で、この補題を直に引くのは}、\src{GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean} の 164 行 の一か所だけである（\texttt{grep}）。これは、主不等式の側（\lean{New.star_inequality} の依存の閉包に入ることを、同じプログラムで確かめた）で、この文書の範囲の外である。この文書が扱う宣言（主不等式より後）は、どれも、この補題を直には引かない。
 %% END QN9F
 
