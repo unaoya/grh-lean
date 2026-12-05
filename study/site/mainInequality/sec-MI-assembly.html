@@ -9,7 +9,7 @@
 <p><span class="anchor"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean"><span class="src">New/MainInequality/MainInequality.lean</span></a>。</p>
 <p>この章で合わせたものを、組み立てる。抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">1.3.2</a>）に、当てはめ（<a class="ref" href="sec-MI-application.html#sec:MI-application">2.5</a>）の対象と数を入れる六つの段と、各段の数を入れた計算（<a class="ref" href="#sec:MI-check">4.7.1</a>）、段と Lean の補題の対応（どこで消えるか。<a class="ref" href="#sec:MI-lean-steps">4.7.2</a>）、不等式の評価の全体図（<a class="ref" href="#sec:MI-estimates">4.7.3</a>）を置く。六つの項の上界の式と、根拠の定理の一覧は、第 III 部の前置き（<a class="ref" href="sec-MI-ground.html#sec:MI-ground">第 III 部の前置き</a>）に置く。</p>
-<h3 id="zztok1575zz-六つの段と数を入れた確かめ"><span class="secno" data-lv="2">4.7.1</span> 六つの段と、数を入れた確かめ</h3>
+<h3 id="zztok1579zz-六つの段と数を入れた確かめ"><span class="secno" data-lv="2">4.7.1</span> 六つの段と、数を入れた確かめ</h3>
 <p><span class="anchor" id="sec:MI-check"></span></p>
 <p>入れる数の記号（<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>、<span class="math inline">\(u = fa(\log b)^3\)</span>、<span class="math inline">\(L = u\log b\)</span>、<span class="math inline">\(\mathcal{B}\)</span>）と、入力の側で丸めてある不等式は、<a class="ref" href="sec-MI-application.html#sec:MI-inputs">2.5.1</a>。抽象的な形の量との対応は、当てはめの表（<a class="ref" href="sec-MI-application.html#sec:MI-application">2.5</a>）。証明は、六つの段でできている。<strong>段の番号は、この六つに固定する</strong>（<a class="ref" href="sec-MI-scales.html#sec:MI-comparisons">4.5.4</a> の表も、この番号を使う）。各段に、Lean の証明の式と、数を入れた計算を付ける（順は、Lean の証明の行の順）。</p>
 <ol class="ol-arabicparen">
@@ -33,7 +33,7 @@
 <div class="env ex" data-num="4.7.2"><p class="env-head"><span class="env-name">解釈 4.7.2</span><span class="env-title">（素数についての和の読み方）</span></p>
 <p><span class="math inline">\(e_p\)</span> は、有限個の素数（<span class="math inline">\(\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}\)</span>）でだけ <span class="math inline">\(0\)</span> でないが、<strong>体積の側の <span class="math inline">\(\mathrm{Err}_p\)</span> は、すべての素数で <span class="math inline">\(0\)</span> でない</strong>（良いひねりの数に、<span class="math inline">\(2^{-p}\)</span> の項がある。定義 <a class="ref" href="sec-C-goodtwists.html#def:C-localexp">9.1.5</a>）。補うベクトルの <span class="math inline">\(c_p\)</span> が、どの素数で <span class="math inline">\(0\)</span> でないかは、確かめていない。だから、「有限個の <span class="math inline">\(p\)</span> を除いて <span class="math inline">\(0\)</span>」とは仮定できない。Lean は、和の仮定を、「決まった有限集合 <span class="math inline">\(S\)</span> を含む、すべての有限集合 <span class="math inline">\(U\)</span> について、<span class="math inline">\(\sum_{p \in U} \le\)</span> 上界」の形で述べる（補題 <a class="ref" href="sec-MI-tool.html#lem:C-rational">1.3.1</a> の仮定 (3)）。抽象的な形も、この形で書いてある。</p>
 </div>
-<h3 id="zztok1606zz-組み立ての段とlean-の補題どこで消えるか"><span class="secno" data-lv="2">4.7.2</span> 組み立ての段と、Lean の補題：どこで消えるか</h3>
+<h3 id="zztok1610zz-組み立ての段とlean-の補題どこで消えるか"><span class="secno" data-lv="2">4.7.2</span> 組み立ての段と、Lean の補題：どこで消えるか</h3>
 <p><span class="anchor" id="sec:MI-lean-steps"></span></p>
 <div class="env ex" data-num="4.7.3" id="int:MI-cancel"><p class="env-head"><span class="env-name">解釈 4.7.3</span><span class="env-title">（組み立ての段と、Lean の補題：どこで消えるか）</span></p>
 <p><span class="anchor" id="int:MI-shortrows"></span><span class="anchor" id="int:MI-fine"></span><span class="anchor" id="int:MI-story-in-lean"></span> Lean の四つの層（積公式、芯、現実の形、当てはめ）と、話の軸の形になっている所・外れている所は、<a class="ref" href="part-assembly.html#part:assembly">1</a> の解釈 <a class="ref" href="sec-MI-tool.html#int:MI-lean-layers">1.3.7</a>。何が消えて、何が残るか（絵）は、解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-fourparts">1.5.2</a>。ここには、組み立ての段と、打ち消しが起きる Lean の補題の対応だけを置く。</p>
@@ -117,7 +117,7 @@
 </div>
 <p>(1)(2) を、長さの上界 <span class="math inline">\(\ell\)</span> に組み立てるのは、定理 A(a) の当てはめ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/TheoremASpanning.lean#L275"><code>span_setOf_normSqAt_projectedPoincare_le_eq_top</code></a> で、そこでの等式（大きさの合計 <span class="math inline">\(-\,\#\Phi_a\,a\log p_N = \mathrm{main} - m\cdot\mathrm{rem} + 2G +\)</span> 端数）は、解釈 <a class="ref" href="sec-accounts.html#int:MI-ell-detail">4.2.4</a>。だから、(1)(2) は <span class="math inline">\(\varepsilon\)</span> に、(3) は主不等式の後に入り、四つの層（解釈 <a class="ref" href="sec-MI-tool.html#int:MI-lean-layers">1.3.7</a>）のどこにも現れない。</p>
 </div>
-<h3 id="zztok1648zz-不等式の評価の全体図"><span class="secno" data-lv="2">4.7.3</span> 不等式の評価の全体図</h3>
+<h3 id="zztok1652zz-不等式の評価の全体図"><span class="secno" data-lv="2">4.7.3</span> 不等式の評価の全体図</h3>
 <p><span class="anchor" id="sec:MI-estimates"></span></p>
 <p>主な主張を、不等式の評価だけに注目して、一枚にまとめる。「何を評価すると、何が評価できるか」の流れである。数の出どころと丸めは、各章の解釈（解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">4.2.3</a>、<a class="ref" href="sec-proofAb.html#int:Ab-loss">6.3.16</a>、<a class="ref" href="part-PM.html#int:PM-sizes">7.3.9</a>、<a class="ref" href="sec-C-goodtwists.html#int:C-primekinds">9.1.12</a>）。</p>
 <div class="figure-block">

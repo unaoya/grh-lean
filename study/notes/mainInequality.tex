@@ -850,14 +850,14 @@ $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）�
 \end{lemma}
 %% END 6EAG
 
-%% BLOCK id=YV01 kind=interp role=main topic=rem-identity
+%% BLOCK id=YV01 kind=interp role=summary topic=rem-identity
 %%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq,primeRemainder_le uses=6EAG basis=lean-statement collated=snap-20261205-1
 \begin{interpretation}[データに当てはめると]\label{int:MI-remeq-data}
 データ $D$ では、$T = \Phi_b$、$W = w$、$A = \Phi_a$ で、$a/x = b$、$a/x_1 = \lfloor a/x_1\rfloor$（$x_1 \mid a$）なので、仮定が成り立ち、$\mathrm{main} = s_{\mathrm{main}}$、左辺は $\mathrm{rem}$ になる（定義~\ref{def:quantities}）：
 \[
   \mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .
 \]
-データの側の補題は無く、主不等式から $R_{q_0}(x)$ の上界を出す \lean{Data.primeRemainder_le} の証明が、上の一般の補題を直に呼ぶ。
+データの側の補題は無く、主不等式から $R_{q_0}(x)$ の上界を出す \lean{Data.primeRemainder_le} の証明が、上の一般の補題を直に呼ぶ。この等式の証明（七つの段）と、$\mathrm{rem}$ に剰余だけが残る理由は、もう一つの文書に書いてある（\bref{7BLG}、\bref{F46J}）。この補題を使うのが、主不等式より後の側だからである。
 \end{interpretation}
 %% END YV01
 

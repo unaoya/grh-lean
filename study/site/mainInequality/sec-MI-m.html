@@ -10,7 +10,7 @@
 <div class="env ex" data-num="4.4.1" id="int:MI-m-want"><p class="env-head"><span class="env-name">解釈 4.4.1</span><span class="env-title">（主不等式の四つの数と、<span class="math inline">\(m\)</span>）</span></p>
 <p> 評価の強さを決めるのは、<span class="math inline">\(m\)</span> だけである（解釈 <a class="ref" href="sec-MI-statement.html#int:MI">1.1.2</a>。<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(f\)</span> が、主不等式より後で、どう効くかは、もう一つの文書（主不等式からリーマン予想まで））。欲しい <span class="math inline">\(R_{q_0}(x) \le x^{-1/2 + \varepsilon}\)</span> のために、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> の程度に取りたい（データの条件は <span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>。著者の言葉は <a class="ref" href="sec-design-origin.html#sec:design-origin">C.1</a>）。それより大きく取れない理由は、誤差の釣り合いである。そして、<span class="math inline">\(m\)</span> は、持ち上げの回数である前に、空間の形（階数と符号）を決めている数である。この節は、まず、<span class="math inline">\(m\)</span> が空間の形のどこに入っているかを確かめ（<a class="ref" href="#sec:MI-m-three">4.4.1</a>）、次に、得と損の釣り合いを述べ（<a class="ref" href="#sec:MI-m-deeper">4.4.2</a>）、損の三つの出どころを、丸める前の式で見る（<a class="ref" href="#sec:MI-origins">4.4.3</a>）。最後に、まとめる（解釈 <a class="ref" href="#int:MI-m-summary">4.4.11</a>）。</p>
 </div>
-<h3 id="zztok1357zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">4.4.1</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
+<h3 id="zztok1361zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">4.4.1</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
 <p><span class="anchor" id="sec:MI-m-three"></span></p>
 <p>図式で言うと、横が二本（上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>、下の列 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span>）、縦が一本（ポアンカレ写像 <span class="math inline">\(\mathcal{A}(X_0) \to \mathcal{A}(Y_0)\)</span>）である。</p>
 <div class="env ex" data-num="4.4.2" id="int:MI-m-vertical"><p class="env-head"><span class="env-name">解釈 4.4.2</span><span class="env-title">（縦：ポアンカレ写像）</span></p>
@@ -58,7 +58,7 @@
 <p class="caption">図 6：符号の進み方（例：<span class="math inline">\(m = 4\)</span>、<span class="math inline">\(\varrho = 1\)</span>）。段 <span class="math inline">\(j\)</span> は <span class="math inline">\(Y_j\)</span> の符号。左は、<span class="math inline">\(Y_0\)</span> のパラメータの並び（右ほど大きい）：中心 <span class="math inline">\(-w_1, \dots, -w_m\)</span> と、中心の間に一つずつ置いた尾の成分 <span class="math inline">\(a = 1, \dots, m - 1\)</span>。持ち上げを一本進むごとに、中心を一つ入れる。<span class="math inline">\(a\)</span> 番目の成分の符号は <span class="math inline">\((-1)^{a + \min(a, j)}\)</span> で、まだ入れていない中心のうち、その成分より上にあるものの個数の偶奇である（解釈 <a href="#int:MI-m-twosources" data-reference-type="ref" data-reference="int:MI-m-twosources">[int:MI-m-twosources]</a> の理由 1）。右の二つの列は、負の個数の二つの出どころ：中心の側 <span class="math inline">\(\lfloor(m - j)/2\rfloor\)</span> と、弦の側 <span class="math inline">\(\nu_j = \lceil(m - 1 - j)/2\rceil\)</span>（<span class="math inline">\(Y_j = X_j \oplus\)</span> 弦で、<span class="math inline">\(X_j\)</span> は定値。弦の形は図 <a href="#fig:strings" data-reference-type="ref" data-reference="fig:strings">[fig:strings]</a>。長さが奇数の弦の負の個数 <span class="math inline">\(\lfloor s/2\rfloor + 1\)</span> の <span class="math inline">\(+1\)</span> が、真ん中の <span class="math inline">\(-p_N\)</span>）。この二つが等しいことが、二つの出どころの接する、ただ一つの所である。<span class="math inline">\(j = m - 1\)</span> で弦の長さが <span class="math inline">\(0\)</span> になり、<span class="math inline">\(Y_{m-1}\)</span> から定値である。<span class="math inline">\(j = m\)</span> では、<span class="math inline">\(Y_m\)</span> を標準の空間として置く（弦の式は使わない）。右端は <span class="math inline">\(W_j\)</span> の符号：中心 <span class="math inline">\(-w_j\)</span> 一つだけを入れる前の符号で、<span class="math inline">\(-w_j\)</span> より下の <span class="math inline">\(m - j\)</span> 個が負。</p>
 <p><span class="anchor" id="fig:MI-signs"></span></p>
 </div>
-<h3 id="zztok1389zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">4.4.2</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
+<h3 id="zztok1393zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">4.4.2</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
 <p><span class="anchor" id="sec:MI-m-deeper"></span></p>
 <div class="env ex" data-num="4.4.6" id="int:MI-m-balance"><p class="env-head"><span class="env-name">解釈 4.4.6</span><span class="env-title">（<span class="math inline">\(m \approx \sqrt{x}\)</span> は、二種類の誤差の釣り合いである）</span></p>
 <p><span class="anchor" id="int:MI-sqrt"></span> 「<span class="math inline">\(m^2\)</span> は <span class="math inline">\(x\)</span> を超えられない」は、壁としてではなく、<strong>二種類の誤差の、釣り合い</strong>として見ると、分かりやすい。主不等式に至る不等式は、<span class="math inline">\(\log\)</span> の冪を除いて <span class="math display">\[\underbrace{m\cdot\mathrm{rem}}_{\text{残したい量。}m \text{ 回数える}} \;\lesssim\; \underbrace{f\,a}_{\text{(甲) } m \text{ によらない誤差}} \;+\; \underbrace{f\,m^2\,b}_{\text{(乙) } m^2 \text{ に比例する誤差}}\]</span> の形をしている。</p>
@@ -133,7 +133,7 @@
 <li><p>無限素点の側も、同じ形である：一本の大きさの評価の誤差は <span class="math inline">\(x^{50}\)</span>（<span class="math inline">\(a\)</span> に比例しない）で、<span class="math inline">\(m\)</span> 本ぶん足しても、小さい。</p></li>
 </ul>
 </div>
-<h3 id="zztok1418zz-fm2b-の誤差はどこから来るか"><span class="secno" data-lv="2">4.4.3</span> <span class="math inline">\(f\,m^2\,b\)</span> の誤差は、どこから来るか</h3>
+<h3 id="zztok1422zz-fm2b-の誤差はどこから来るか"><span class="secno" data-lv="2">4.4.3</span> <span class="math inline">\(f\,m^2\,b\)</span> の誤差は、どこから来るか</h3>
 <p><span class="anchor" id="sec:MI-origins"></span></p>
 <p>解釈 <a class="ref" href="sec-MI-scales.html#int:MI-kinds">4.5.6</a> の (i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で見る。</p>
 <div class="env ex" data-num="4.4.9" id="int:MI-origins"><p class="env-head"><span class="env-name">解釈 4.4.9</span><span class="env-title">（<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差は、どこから来るか：三つは、どれも丸めではない）</span></p>
@@ -154,7 +154,7 @@
 <li><p><span class="math inline">\(p_N\)</span> の損は、作り方による面がある（<span class="math inline">\(m\)</span> 本ぶんの超過を、一つの素数で払う）。素数を何個かに分けても、<span class="math inline">\(\sum\log p\)</span> は <span class="math inline">\(m\)</span> に比例するので、「組の数 <span class="math inline">\(\times\)</span> 要る <span class="math inline">\(\log\)</span>」の積は、残りそうである。</p></li>
 </ul>
 </div>
-<h3 id="zztok1438zz-まとめ"><span class="secno" data-lv="2">4.4.4</span> まとめ</h3>
+<h3 id="zztok1442zz-まとめ"><span class="secno" data-lv="2">4.4.4</span> まとめ</h3>
 <div class="env ex" data-num="4.4.11" id="int:MI-m-summary"><p class="env-head"><span class="env-name">解釈 4.4.11</span><span class="env-title">（まとめと、分かっていないこと）</span></p>
 
 <div class="center">
