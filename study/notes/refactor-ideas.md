@@ -1677,3 +1677,7 @@ P の欄：`dvd_q₀ : 1680 ∣ q₀`、`d_prime`、`q₀_dvd_and_not_dvd : q₀
 - 素数性を、`P.d_prime`（明示）と `Fact.out` の両方で取っていて、混ざっている。
 
 書き換えの候補（効き目の順。推）：(1) 一般の理論の `[PrimeSevenModEight d]` のうち、mod 8 を使わない 222 件を `[Fact d.Prime] [Fact (d % 4 = 3)]` 以下に（上流）。(2) 塔を、数 (q₀ d) の上に置き、449 宣言を条件から切り離す（D で行ったのと同じ種類。最大。上流）。(3) 補題を足す：`four_dvd_q₀`、`q₀_dvd_q₁`、`not_dvd_q₁_of_chiK_ne_one`、`coprime_q₀_d`、`d_ne_two`（20 宣言未満、ほぼ下流）。(4) 小さく弱める（5 → 3、7 → 6、d > 3、d ≥ 5）。(5) 5040 を縮める（HeckeData だけ μ₈₀・μ₆₃ を直に。未検証）。
+
+補い（同じ日）：
+- **5040 乗根の全部を使う補題**は `ClassField.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne`（GaloisRepresentations/Existence/Shimura/HeckeTower/HeckeData.lean）：K の分解する素点 u（d と素）と、E の二つの素点 a、b に対し、u の上の素点 v で、v も v̄ も a、b と違うものが在る。証明：避けられないなら、p の上の素点は高々 4 個。E の中の ℚ(ζ_m) で、p ∤ m なら素点の数は φ(m)/(p の位数) ≥ φ(m)/(指数)。m = 80（φ = 32、指数 4）と m = 63（φ = 36、指数 6）で、どちらも 4 を超えるので p ∣ 80 かつ p ∣ 63。互いに素なので矛盾。5040 = 80·63。使い手：志村多様体の整モデルのデータの存在（PELDataExistence.lean）、セルマー群の二次の降下（QuadraticStep、SplitCase）。書き換えの考え：仮定を「互いに素な m₁、m₂ で 4·(指数) < φ(m_i) となるものの原始根を含む」にすれば、5040 という数が主張から消える。ほかの使い手は 84 乗根で足りる。上流なので、配置の整理の時の検討の材料（人：適当な時期に）。
+- **配置の整理の時に直す、どのレーンの持ち場でもない上流の二つ**（その場での導き直し）：NumberTheory/CyclotomicTower/NumberTheory/Field/CyclotomicDifferent.lean:303（4 ∣ q₀）、PrimeDecomposition.lean:367（分解しない p は q₁ を割らない）。レーン E の持ち場の四つ（AutomorphicTheory/ThetaFunction の JetNormalForm.lean:164、ResolutionForms.lean:83、NormalForm.lean:115、CurveTheta/Exponent.lean の leastCongruentDegree_lt）も、ほかのレーンの上流なので、同じ時に（E は、案だけ出す）。
