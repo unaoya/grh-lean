@@ -457,6 +457,10 @@ Lean のコードの品質について決めたことを、主題ごとにまと
 - **上の層は、下の層を読む。** 同じ層の主題どうしは、読み合ってよい（依存のデータで、輪が無いことを確かめる）。
   **主題の下のフォルダ（二段め）は、互いに読み合わない**（利用者）。
 - **名前空間は、主題の名前**（`HeckeColength`）。層の名前は、モジュール名にだけ現れる。名前空間 `New.` は、無くす。
+  **`New.` の行き先**（2026-12-07、利用者）：束の構造体と名前空間 `New.Data` → **`AdmissibleData`**（`D : AdmissibleData P`）。`New.Rows` → `ThetaLift.Rows`。
+  下の層に在る `New` の直下の宣言と、小さい名前空間（`New.SiegelWeil`・`New.Fock`・`New.Columns`・`New.AdmissibleFieldBounds`）は、主題の名前空間の下へ。
+  `New.Exchange`・`New.Selmer` は、同じ名前の既存の名前空間へ畳む。`MainProof` に在る直下の宣言：出口の二つと、Data の周りは `AdmissibleData` の下へ。
+  主不等式の後の、解析的な数論の定理は、当面 `ClassField` へ（名前空間が中身に合うかは、後で見直す）。`grh`・`zeros_on_line`・`zeta_zeros_on_line` は、ルートに。
   主題の下の名前空間（構造体・述語の名前の付くもの）は、残す。
   Mathlib の名前空間と重なる主題の名前は、名前空間だけ別の名前にする（`PowerSeries` → `FormalSeries`、`LinearAlgebra` → `MatrixAlgebra`。フォルダ名は、そのまま）。
 - **ほかの主題の構造体・定義に付く補題は、その構造体の名前空間に置く**（ドットで引くため）。書く時は、ファイルの中で
