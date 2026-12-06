@@ -3314,6 +3314,18 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 待たずに進めている、とのこと。上の二つ（`evaluatedPairedChainDatum`・`gridRealPairVector`）を、もう作っていたら、使い手の数を見て、一か所だけなら畳む。
 - 主不等式の出口のファイルを分けた結果（本文 125 → 92 行、ファイル 698 → 356 行、出口の作り直し 6.5 秒）は、受け取った。
 
+### B へ：対角の段の残りと、次の一件（2026-12-07 朝。文書役。報告「07:40-B」の内訳から。コードは読んでいない）
+
+対角の定理 187 → 129 行、内訳は受け取った。残りの 129 行のうち、**道と有限の和を、シーソーの定理の形に合わせる所が 62 行**（二本の到着する形式・線の重み・道の辺・有限の和の組み立て 29、列のシーソーに渡す比較 15、行のシーソーに渡す比較 18）。ここが、補題になっていない議論。次の順で。
+
+1. **対角の角での書き込みの補題（二つ）**。「古い道の周期の和 = 有限の和 `∑ i ∈ W o, u o i * diagonalLinePeriod … (y o i) (…)`」と、新しい道についての同じ形。シーソーの定理が取る `W`・`u`・`matrix`・`y`・`z` を、道の辺の組と前後の道の写像から作って、等式を一つずつ述べる。行と列（先の `lastPathMatricesEquiv`・`firstPathMatricesEquiv`）と同じ役目の、対角の版。置き場所は、組み立ての側（格子の言葉でよい）。これで、定理の本文は、照合 → 書き込み（古い道）→ 列のシーソー → 線の反転 → 正方形の法則（`exists_numberedSquareLaw`）→ 行のシーソー → 書き込み（新しい道）、と、段の名前が順に並ぶ形になるはず。**署名の案は要らない**（主張の中身は、いまの本文の `have` を外に出すだけ）。済んだら、本文の行数を。
+2. **`exists_numberedSquareLaw`**：対角と非対角の両方が、四つの空間の正方形の法則をこれ経由で受ける、照合の定理。名前の「番号付き」は、数学の中身でない（`gridSquareEquivAt` を使う、の意味）。**いまは、そのまま**。名前の直しの候補に足す。主張に `let` や局所の記法が在れば、外す。
+3. **組み立ての本体**（`…_along_numberedTurns`、`…_of_diagonalSpaces`）：「実装・検査した」とのこと。前後の行数と、本体に残った計算が在るか（振り分けと合成だけになったか）を、報告に。
+4. **次の一件：最初の道の周期と、持ち上げた Petersson の積分**（**署名の案を先に**）。`integral_compUpTo_eq_firstPathPeriod_of_levelPlaces`（107 行）と `integral_compUpTo_eq_firstPathPeriod_of_peterssonFormula`（93 行）、`diagonalPeriodForm_transposedChain_eq`（110 行）。REVIEW_GRID の (M) の残り。中身は、(ア) 鎖の主張（二本の下りの鎖の対 = 一つの周期。Petersson の公式を使う所）、(イ) 格子の辺の組への書き込み、(ウ) 選んだ素点の扱い、が一つになっている。4b で出した `pairing_descending_weighted_matrix_sums` と `firstPathMatricesEquiv` を使って、(ア) を、鎖と終わりの対だけの定理に。(ウ) は、仮定で受ける（素点ごとの条件の形で）。
+5. その後：最後の道の和の上界（`IsGridPathDatum.lastColumnPeriodTermCount_spec` 139 行、`sum_lastColumnPairing_omega_invariant` 94 行、`norm_branchingClassPeriod_le_of_classCount_le` 112 行）。鎖の形（`lastPathMatricesEquiv` の上）で述べ直せるかを見る。これは、4 の後に、内訳（どの行が鎖の議論で、どの行が書き込みか）だけ先に出してほしい。
+
+`AuxiliaryForms/` の、鎖の主張だけのファイルと、書き込みだけのファイルの一覧は、4 の後でよい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
