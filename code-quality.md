@@ -409,7 +409,7 @@ Lean のコードの品質について決めたことを、主題ごとにまと
   第一階層は層、その下に主題。層の順（下から）：
   土台 `Foundations/{PowerSeries, LinearAlgebra, Analysis}` →
   数論 `NumberTheory/{NumberFields, ClassField, CyclotomicTower, ProductFormula}` →
-  群と表現 `Representations/{FiniteGL, SchurModule, DiscreteSeries, UnitaryGroups}` →
+  群と表現 `Representations/{FiniteGL, YoungDiagram, SchurModule, DiscreteSeries, UnitaryGroups}` →
   保型形式とテータの一般論 `AutomorphicTheory/{AutomorphicForm, Weil, ThetaFunction, ThetaLift}` →
   ガロア表現の理論 `GaloisRepresentations/{PadicHodge, Existence, Compatibility, Selmer}` →
   鍵になる定理 `KeyTheorems/{Exchange, PoincareMap, HeckeColength, GoodTwists, ChainVolume}`（この証明のために示した、D を使わない定理）→
@@ -444,6 +444,15 @@ Lean のコードの品質について決めたことを、主題ごとにまと
   - **D を取る宣言と一般の宣言が混ざったファイルは、一般の部分を先に外へ出してよい**（一般の宣言は D 版を使っていない）。持ち主のレーンの区切りに合わせる。
   - 宣言が無く import だけのファイルは、消す。二段めのフォルダの名前は、いまのまま動かす（付け直しは、最後にまとめて）。
   - ファイルの移動は、一度に一人が、層ごとにまとめて行う（10.1）。
+  **ヤング図形**（2026-12-07、利用者）：表現の層に、主題 `Representations/YoungDiagram` を立て、図形の組合せ論（箱、行、列、重さ、添字、符号）を集める。
+  いま `SchurModule/YoungDiagram`・`DiscreteSeries/YoungDiagram` と、保型の層（`Weil/YoungDiagram` ほか）に分かれているものを、**宣言ごとに**見て、
+  動かせるものは新しい主題へ。保型の層に残すのは、テータ関数・ヴェイユ表現の定数を使う宣言だけ（残したものの置き場所は、中身の名前のフォルダに）。
+  動かすのは、格子の直し（下）の後。
+  **格子は、まとめる所だけ**（2026-12-07、利用者）：下界の証明の「格子」（節点の添字、道、角、三角形）の言葉は、組み立てと、格子の式から段の条件を出す照合にだけ。
+  一つ一つの段（辺、鎖、正方形、角）の定理は、格子を持ち出さずに、二つ〜四つの空間と、その間の関係について述べる。フォルダや名前を、図の上の位置から付けない。
+  `KeyTheorems/ChainVolume` の中の組み直しは、この直しの後に、段の定理の単位で。調べは `study/private/par/for-main/REVIEW_GRID_20261207.md`。
+  **`MainProof/Data/` の中**（2026-12-07、利用者。先の「平らに」を改める）：話題ごとにまとめる。関連する中身は、ファイルも一つに（700 行前後まで。超えるなら、話題のフォルダに 2〜4 ファイル）。
+  話題は、D から対象を作っていく順に並べ、後ろの話題だけが前の話題を使う（輪が無いことを、宣言ごとの依存で確かめる）。
   **移動を詰まらせない順**（2026-12-06、利用者）：
   - **新しく作る一般のファイルは、初めから、最後の層の場所に置く**（`New/` の中に作らない）。行き先は、元のファイルの行き先の主題。
     それより上の層を読むなら、読んでいる層の主題。迷ったら、いまの隣に置いて、報告に書く（止まらない）。
