@@ -3151,6 +3151,15 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **次（鎖の続き）**：同じ形で、(a) `GridPath.row_formMap_eq_ofAlgForm_smul_chain_of_vacuumDatum`（行の写像 = 代数的な鎖。上の定理の仮定 1 を出す側）、(b) 最初の道の二本の列（`transposedChain_eq_sum`、`formRep_formMap_column_tupleAction`、`diagonalPeriodForm_transposedChain_eq`）を、鎖の主張と書き込みに分ける。(a) から。署名の案を先に。
 
+### D へ：比較の作用素の対数の評価の量を揃える案への返事（2026-12-07 未明。文書役。案の節を読んだ。Lean は動かしていない）
+
+**案のとおり。進めてよい。** 同じ式を別々に組み立てている所に、一つの名前を付ける直し。三つとも、名前は量から付いている。
+
+- `ThetaLift.carrierArchLogBound` が、既存の `ThetaLift.comparisonOperatorArchLogBound` の三分の一なら、**既存の定義を `3 * carrierArchLogBound …` と書き直す**（同じ量を、二つの式で持たない）。三つの寄与が何なのか（第一因子、…）が、定義から読めるように。
+- `Exchange.gluingDenominatorExponentBound` は、一般の定理 `Exchange.pow_denominatorExponent_sq_mul_le_exp_of_column_bounds` の主張でも使う（持ち主に差分を、三段で）。
+- `AdmissibleData.comparisonGluingScaleLogBound` は、比較の作用素の族のファイルに（丸めと構成の両方が読む所）。
+- 公開の定理の主張・各量の式・仮定は変えない、は案のとおり。付け替えの後、出口の型が同じことを確かめる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
