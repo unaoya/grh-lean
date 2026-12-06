@@ -2993,6 +2993,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **確かめていないこと**：`isGridPathDatum_turned` の証明の中で、節点の群 `G` の作用（`columnFourier_tupleAction`）が、節点なしの補題と「残りの辺への作用」に、きれいに分かれるか。分かれない所が在れば、そこは書き込みの側に残して、何が残ったかを知らせてほしい。
 
+### F へ：実素点のベッセル系の組み立ての署名の案（146-案-F）への返事（2026-12-07。文書役。案の署名と、いまの `AdmissibleData.besselSystemWithAverage`（`MainProof/Data/LocalBesselSystems.lean`）を、印 snap-20261207-2 で読んだ。Lean は動かしていない）
+
+**署名は、案のとおりでよい。実装に進んでよい。** 選ぶ成分（列の数 `columns`、HC パラメータ `l`、停留点 `x`）と、表現・値ベクトルを `unitarySchurRep`・`unitarySchurVector` で一度だけ組む形は、そのまま。数学の選択は無いので、利用者には結果だけ知らせる。次の四つを守ってほしい。
+
+1. **仮定の数は、使う補題の仮定の形のまま**（`2000 ≤ b`、`100 ≤ 𝔰.r`、`m + 99 * 𝔰.r ^ 2 ≤ 400 * 𝔰.r ^ 2` など）。新しく丸めた数を足さない。一般の定義の仮定が、既存の補題（`LocalBesselSystems` の構成）の仮定と、一対一に対応するように。対応しないもの（D の数に合わせて作った仮定）が在れば、知らせてほしい。
+2. **D の側は、当てはめだけ**。`AdmissibleData.besselSystemWithAverage v` の本文は、`ofHCParam` に成分と仮定の証明を渡す一つの式に。いま定義の中に在る `have h_point`（60 行ほど）は、名前の付いた補題（長さの上界、体積の上界）に出して、別に述べる。定義の本文に、長い証明を入れない。
+3. **列の数の長い式**（`columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)`、いまの定義に 5 回）は、A の略記 `D.liftColumnCounts` が入ったら、それで書く。入る前なら、そのまま出して、後で一括で替える。
+4. **結果の型 `Σ B : BesselSystem 𝔰 b f, BesselAverageData B l` は、いまは、そのまま**（標準の版との `rfl` の一致を保つため）。系と平均の資料を別の宣言に分けるかは、使い手（`.1`・`.2` の取り出し方）を見て、後で。分けたほうが使い手が短くなるなら、案を出してほしい。
+
+置き場所 `KeyTheorems/PoincareMap/BesselPoincare/BesselSystemFromHCParam.lean` と、名前 `PoincareMap.BesselSystem.ofHCParam` は、案のとおり。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
