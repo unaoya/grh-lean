@@ -2946,6 +2946,24 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 手順は三段：一般の二定理と定義を足す → 三つの出口（B・C・D）を付け替える（C・D には、差分と前提のコミットを。持ち主が当てる）→ `New.Data.exists_isTriangle` を消す。これで、途中の D 版が、B の分は 0 になる。
 - 持ち場：`ChainGramForms.lean` ほか、要るファイルが F に移っているなら、監視に戻してもらう。
 
+### 格子を、まとめる所だけに：最初の一件（正方形の定理を、四つの空間の定理に）（2026-12-07。文書役。利用者の決定。`exists_squareLaw_grid_hasAbsUpToNormPower` と `Exchange.one_square_identity_of_isEdgeFamily` の主張、`gridEdgeResidueCharacter`・`gridLiftTamePart`・`turnRatio` の定義を、印 snap-20261207-1 で読んだ。Lean は動かしていない。持ち主は、監視が決める）
+
+**方針（利用者、2026-12-07）**：格子（grid）の話は、まとめる所だけに。一つ一つの段の定理は、格子を持ち出さずに述べ、格子は、それらを並べてつなぐ所（組み立て）と、格子の式から段の条件を出す所（照合）にだけ現れる形にする。調べは `study/private/par/for-main/REVIEW_GRID_20261207.md`。
+
+**最初の一件**：`ThetaLift.exists_squareLaw_grid_hasAbsUpToNormPower`（`KeyTheorems/ChainVolume/AuxiliaryForms/TurnPeriodTransfer.lean`。いまは、全部の節点 `(i, j)` の族 `ι`・`s`・`V`・`k` と、全部の `(i, j)` についての階数・符号の式を取る）を、**四つの空間についての定理**として述べ直す。
+
+- **取るもの**：四つの空間 `V' : Space E n s`、`U₁ : Space E n₁ s₁`、`U₂ : Space E n₂ s₂`、`V : Space E n' s'`（格子で言うと `(a,b)`・`(a,b+1)`・`(a+1,b)`・`(a+1,b+1)`）と、その型 `k'`・`k₁`・`k₂`・`k`。手本の `one_square_identity_of_isEdgeFamily` と同じ並べ方・同じ文字で。
+- **四つの間の関係（仮定）**：`card n' = card n + 2 * t`／`negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s`／`2 * negCount (s₁ ⊕ᵥ s₂) + 2 ≤ card (n₁ ⊕ n₂)`／四つの階数 `≤ 2 * finalRank`、`finalRank ≤ halfGap`。これらは、手本の定理の仮定に、そのまま渡る形にする。
+- **二つの段の番号**：`p q : ℕ`（いまの `a + 1`・`b + 1`）。格子の位置としてでなく、**辺の指標 `liftChar χ₀ χ (2 * halfGap) … p`・`… q` の段**として取る。重さの上界は、この二つの段についてだけ（`liftWeightAt (weight v) halfGap p ≤ 2 * B`、`q` も）。指標の台の条件 `HasWeightZeroAndPowerTameSupport χ ω (Set.range chosen) {(p + q : ℤ)}`。
+- **向きの旗 `z` は、主張から外す**：いまは `bif z then … else …` で、どちらの辺にひねりを掛けるかを切り替えている。段の定理では、「ひねりを掛ける側の辺の指標」と「掛けない側の辺の指標」を、二つの指標の族 `A`・`A'` として、そのまま書く（`z = true`／`false` の二つの使い方は、組み立ての側が、引数の入れ替えで作る）。`if z then turnRatio … t b a else turnRatio … t a b` も、「ひねりを掛ける段」と「掛けない段」の番号で、一つの式に。
+- **結論の中の剰余の指標**：`gridEdgeResidueCharacter (M ϑ) (gridLiftTamePart ω ϑ.tamePart) (columnEdge z a b)` は、定義を開くと `(M ϑ).charOfTamePart (ω ^ p * ϑ.tamePart ^ p)`（ひねりを掛ける側）と `(M ϑ).charOfTamePart (ω ^ q)`（掛けない側）。格子の辺（`columnEdge`・`rowEdge`・`GridNode`）を経由せず、この式で直に書く（段の指標の馴の部分に、名前の付いた定義が在れば、それで）。
+- **結論**：いまと同じ（`∃ κ c`、`HasAbsUpToSomeNormPower … (turnRatio …)`、`SquareLaw …`）。「L 値の積 → 転回の比」の言い換えも、一つの段の話なので、この定理の側に置く。
+- **名前と置き場所**：格子の語（`grid`）と、図の上の語（`turn`）を、名前から外す。主張から付ける（四つの空間の交換の係数の絶対値、の意。案：`exists_squareLaw_hasAbsUpToNormPower_of_isEdgeFamily`。`turnRatio` の名前は、後の回で見る）。置き場所は、手本と同じ `KeyTheorems/Exchange/Squares/` の、新しい小さなファイル。
+- **格子の側に残すもの（照合）**：格子の式（`card (ι i j) = baseRank + z.toNat + i * (t + z.toNat) + j * (t - z.toNat)`、`negCount (s i j) = (m - j + z.toNat) / 2`）から、上の四つの関係を出す補題。いまの定理の証明の頭に在る計算を、そのまま切り出す。組み立ての側のファイルに。
+- **手順**：三段（段の定理を、新しいファイルに足す → いまの格子の定理を、段の定理と照合の補題を呼ぶだけの形にする → 使い手が、段の定理と照合を直に呼ぶ形に替わったら、格子の定理を消す）。**実装の前に、段の定理の署名を、Lean の形で見せてほしい**（10.2）。上の文字や条件が、手本の定理に渡らない所が在れば、そこを書いて。
+
+**続き**（同じやり方で、一つずつ、いまと直した後を、利用者に見せてから）：角での和の法則（節点の型を引数に）、角での周期の受け渡し、鎖（最初の道・最後の道）、対角の節に線を足す所。B の三角形の一般の定理（一段めを足した所）も、この方針と突き合わせる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
