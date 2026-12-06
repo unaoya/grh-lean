@@ -39,6 +39,7 @@
 - 「使う」は、型か値に直に現れる定数（import の行ではない）。同じファイルの中の依存は数えない（一緒に動く）。ただし、一般の宣言が
   同じファイルの D 版を使う所は、詰まりの元（種類 D）に数える。
 - New は、どの層よりも上に数える（--roots で変えられる）。
+  ただし、層の向きの検査では、MainProof（当てはめの層）が New を使う所は、違反に数えない（共有のファイルと出口は、主題を読む決まり）。
 - 一般の部分の相手 u の種類（直の詰まりの元）：
     misplaced  u が層のフォルダに在り、その層が、使う側の行き先の層より上（置き違いの定義の候補）。外す＝そのモジュールの使われている宣言を下ろす
     D          u が D 版（どこに在っても）。外す＝u の一般の版を作る
@@ -65,6 +66,7 @@ csv.field_size_limit(10 ** 9)
 LAYERS = ["Foundations", "NumberTheory", "Representations", "AutomorphicTheory",
           "GaloisRepresentations", "KeyTheorems", "MainProof"]
 LR = {n: i + 1 for i, n in enumerate(LAYERS)}
+TOP = len(LAYERS)   # MainProof。当てはめの層は、New の主題を読んでよい（New が残っている間）
 INTERNAL = re.compile(r'^(_|match_\d|proof_\d|eq_\d|eq_def|sizeOf_spec|mk\.inj|inj|injEq|noConfusion|rec|recOn|casesOn|'
                       r'below|brecOn|ibelow|binductionOn|congr_simp|_unfold|splitter)')
 KINDS_JA = {'misplaced': '置き違いの定義（層のフォルダ）', 'D': 'D を取る宣言', 'higher': '行き先が上の New の一般の宣言',
@@ -151,7 +153,7 @@ def direction(T, out):
             if mu is None or mu == m:
                 continue
             Lu = T.layer(mu)
-            if Lu > L:
+            if Lu > L and not (L == TOP and Lu > TOP):   # MainProof が New を読むのは、決まりのとおり
                 rows.add((m, lname(L), T.show(n), T.show(u), mu, lname(Lu)))
     rows = sorted(rows)
     with open(os.path.join(out, 'direction.tsv'), 'w', encoding='utf-8') as f:
@@ -165,7 +167,7 @@ def direction(T, out):
             continue
         for i in imps:
             Li = T.layer(i)
-            if Li > L:
+            if Li > L and not (L == TOP and Li > TOP):
                 irows.append((m, lname(L), i, lname(Li)))
     irows.sort()
     with open(os.path.join(out, 'direction-imports.tsv'), 'w', encoding='utf-8') as f:
