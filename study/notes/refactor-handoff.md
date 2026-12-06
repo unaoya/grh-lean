@@ -2964,6 +2964,35 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **続き**（同じやり方で、一つずつ、いまと直した後を、利用者に見せてから）：角での和の法則（節点の型を引数に）、角での周期の受け渡し、鎖（最初の道・最後の道）、対角の節に線を足す所。B の三角形の一般の定理（一段めを足した所）も、この方針と突き合わせる。
 
+### 格子を、まとめる所だけに：二件め・三件め（角での和の法則、角での周期の受け渡し）（2026-12-07。文書役。`GridCorner`・`IsTurn`・`columnFourier`・`turned`・`IsTurn.sum_eq_of_squareLaw`・`sum_tuplesOn_oldEdges`／`newEdges`・`IsGridPathDatum`・`sum_formMap_eq_of_squareLaw`（private）の定義と主張を、印 snap-20261207-2 で読んだ。Lean は動かしていない。持ち主は、監視が決める。**実装の前に、署名の案を見せてほしい**）
+
+**結論**：角の話は、「段」と「書き込み」に分かれる。段は、節点も辺の組も出ない、三つの行列の変数の和の等式になる。書き込み（全辺の組の和を、残り・角の行列・線の列に分ける）は、組み立ての側の仕事で、格子の言葉のまま残してよい。**`GridNode` を一般の節の型に取り替える書き換え（約 1,100 行）は、しない。**
+
+**いまの形**（`KeyTheorems/Exchange/Squares/GridTurnLaw.lean` の `IsTurn.sum_eq_of_squareLaw`）
+
+- 受け取るもの：角 `c : GridCorner ι B T`（六つの節点と三つの添字の対応）、`hc : c.IsTurn G χ w`（道の残りの辺 `w`、全節点の群 `G`、全ての辺の指標 `χ`）、全辺の組の上の関数 `Ψ Ψ' : GridEdgeTuple R ι → ℂ`、添字 `f : GridEdgeTuple R ι → Matrix T B R → J` と `DependsOn f w`。
+- 結論：`∑ S ∈ gridTuplesOn R ι (c.oldEdges w), Ψ' S * ∑ v', ψ (v' * c.oldColumn S).trace * L' (f S v') (c.oldMatrix S) = C * ∑ S ∈ gridTuplesOn R ι (c.newEdges w), Ψ S * L (f S (c.newRow S)) (c.newMatrix S)`。
+- 証明の筋（三行）：(一) `sum_tuplesOn_oldEdges`・`sum_tuplesOn_newEdges` で、和を「残りの組 `S`」「角の行列 `y`（または `x`）」「線の列 `v`（または行 `v'`）」に分ける。(二) `v` の和を `columnFourier` にまとめる。(三) `S` と `v'` ごとに、`SquareLaw.sum_eq_of_areMatched` を一回使う。
+- `IsTurn` の条件のうち、この定理が使うのは `fst_ne_snd` と `endpoints_notMem`（どちらも、(一) の分け方のため）だけ。角の中身（`edgeChar_fst`・`apply_highExt`・`updateLow_spec`・`vertical`）は、仮定 `h_match` を作る側（`isGridPathDatum_turned`）で使う。
+
+**直した後の形**
+
+1. **段（節点なし）**。置き場所は `KeyTheorems/Exchange/Squares/`、`SquareLaw` の隣（新しい小さなファイル）。名前空間 `Exchange`。型 `lo hi W B T`（`V'`・`V`・`W₁`・`W₂`・線の添字）、`ε : lo ⊕ hi ≃ W ⊕ B`、`χ : MulChar R ℂ`、`ψ : AddChar R ℂ`。
+   - 関数 `Ψ' : Matrix (W ⊕ B) lo R → Matrix B T R → ℂ`（古い二辺の行列 `y` と、線の列 `v`）、`Ψ : Matrix hi (W ⊕ B) R → Matrix T B R → ℂ`（新しい二辺の行列 `x` と、線の行 `v'`）。
+   - 線の列についてのフーリエ変換を、節点なしの定義に：`H v' y = ∑ v : Matrix B T R, ψ (v' * v).trace * Ψ' y v`。いまの `columnFourier` は、これに `oldTuple` を入れたもの。
+   - 仮定：`∀ v', AreMatched ⊤ ε χ (fun x ↦ Ψ x v') (H v')`、`∀ j, SquareLaw χ ε C (L j) (L' j)`、添字 `j : Matrix T B R → J`。
+   - 結論：`∑ y, ∑ v, Ψ' y v * ∑ v', ψ (v' * v).trace * L' (j v') y = C * ∑ v', ∑ x, Ψ x v' * L (j v') x`。
+   - `T = Empty` の時は `SquareLaw.sum_eq_of_areMatched` そのもの、`T = Unit` の時は、対角の「線を一本足す」場合。二つを一つの定理で述べる（いまも、そうなっている）。
+   - 同じ単位で、`turned` の中身も節点なしで述べる：`matchOf χ ε (H v')` が `H v'` と対になること（`areMatched_columnFourier` の中身。条件は、`H v'` の台が、`y` の二つの塊の一方の左逆を持つ所に在ること、`GL lo R` の作用で `χ ∘ det` 倍になること。`areMatched_matchOf` の仮定そのもの）。台と変換の性質は、`Ψ'` の性質から出す補題を、節点なしで一つずつ。
+2. **書き込み（組み立ての側。格子の言葉のまま）**。`GridCorner`、`oldTuple`・`newTuple`、`sum_tuplesOn_oldEdges`・`sum_tuplesOn_newEdges`、`IsTurn` のうち道の条件（`fst_ne_snd`・`ne_low_and_ne_lowExt`・`endpoints_notMem`）は、「一つの正方形を、全辺の組の中に置く」ための道具。組み立てのフォルダへ（いまの `AutomorphicTheory/ThetaLift/Grid/` の側）。`IsTurn.sum_eq_of_squareLaw` は、「分ける → 段の定理 → 戻す」の三行になる。
+3. **`IsTurn` を二つに分ける**。角の中身の条件（向かい合う辺の指標が等しい、`Ṽ` には `V` の群だけが働く、`V'` には任意の `k` が `k ⊕ 1` で働く、古い辺の一方が縦）と、道の条件（角の節点と残りの辺が重ならない）を、別の述語に。前者は、段の補題（1 の最後の項）の仮定に対応する。
+4. **角での周期の受け渡し**（`TurnPeriodTransfer.lean` の `sum_formMap_eq_of_squareLaw`・`transfersPeriods_off_diagonal`、`DiagonalTurnKernels.lean` の `TransfersGridPeriods.of_column_row_comparison`）は、**そのまま、組み立て**。中身は、「道 = 前 `q`・角・後 `r`。前と後の写像は、残りの辺にだけ依る（`gridPathFormMap_congr`）。だから、角の和の等式が、道の周期の等式になる」。正方形の中身に依らない。いまは非対角の版（private）と対角の版が別に在る。直した後は、`T` を引数にした一つの定理にして、二つをその当てはめに。仮定 `h_law`（`L x = l (down x.toCols₂ (right x.toCols₁ f))` と `L' y = l (right y.toRows₂ (down y.toRows₁ f))` の `SquareLaw`）は、最初の一件（正方形の定理）の結論を、そのまま受ける。
+5. `periodSum_eq_of_columnFourier_and_squareLaw` は、角の型に `GridNodeIndex I t false (j + 1) j` が書いてある（格子の式が、段の定理の型に漏れている）。中身は、1 の結論の左辺に定数 `c` を掛けただけ。1 の定理の系として、一般の `B` で述べ直す（か、使い手の側の二行に畳む）。
+
+**順**：1（段の定理と、節点なしのフーリエ変換の定義）を、新しいファイルに足す → `sum_eq_of_squareLaw` を、それを使う形に → 3 → 4。1 は、足すだけなので、ほかを待たない。3 と 4 は、最初の一件（正方形の定理）の署名が決まってから。
+
+**確かめていないこと**：`isGridPathDatum_turned` の証明の中で、節点の群 `G` の作用（`columnFourier_tupleAction`）が、節点なしの補題と「残りの辺への作用」に、きれいに分かれるか。分かれない所が在れば、そこは書き込みの側に残して、何が残ったかを知らせてほしい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
