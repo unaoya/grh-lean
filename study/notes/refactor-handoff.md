@@ -2826,6 +2826,24 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 名前が変わるもの（名前空間の付け替え）は、旧 → 新の対応表を報告に。文書（endgame-grh.tex）は、こちらで合わせる。
 - これらは、移動の係の仕事の合間でよい。
 
+### レーン F へ：動かさずに置いたファイルの扱い（F-配置-移動 への返事。2026-12-06。文書役。F の報告の文面だけを読んだ）
+
+**F の確かめ方（いまのソースで、D を取る宣言が無いこと・推移的な import の向きを見てから動かす）は、そのまま続ける。表の行き先は案で、いまの依存が優先。**
+
+- **基本の決め方**：表の行き先より上の層を読んでいるファイルは、二通りに分ける。
+  (ア) 読んでいる相手が、その内容に本当に要るもの → **実際の下限の層**の、合う主題に置く（表の行き先を替える。報告に、替えた理由を一行）。
+  (イ) 読んでいる相手が、下の層に在るべき定義（置き違い）→ 動かさず、「F-配置-置き違い」に、定義・いまの場所・下ろす先の案・使い手の数を書く。
+- 個別：
+  - `DescentCentres`：`AutomorphicTheory.Weil.YoungDiagram.Parameters.GridCentres` を読むなら、(ア)。行き先を `AutomorphicTheory/Weil/YoungDiagram/Grids` に替える（表でも、Grids の 4 つは Weil へ行く）。
+  - `Indices/TargetParameter`：F の見立てのとおり、`Representations/SchurModule/YoungDiagram` の側へ（主張が `SchurModule` の二つの定義の関係なので）。
+  - `RowSize`・`TruncatedDiagramCounts`・`MarkedDiagramCounts`：(ア)。読んでいる層（`ThetaLift.Kernels`、`ThetaFunction` の `ThetaJets`）の主題へ。`ExceptionalPrimeBounds` は、F が主張を読んで、行き先の案を報告に（決めてから動かす）。
+  - `BehrendPlaces`・`PrimeWindowNorms`・`DataScales`：`Setting/Data.lean` の D を取らない宣言を下ろすのを待つ（置き違いの一件。時機は監視が決める）。`LevelN.LevelRange` を読む分は、その行き先（`AutomorphicTheory`）より下には置けないので、どの宣言が要るかを「置き違い」に書く。
+  - `Weights`：D を取る `WeightParameters` を読むので、待つ（D 版が抜けた後）。
+  - `TrivialTwist`：`TameCharacters` を通って `GaloisRepresentations…ValuationSubringCoercion` に届く件は、(イ) の候補。何が要って届いているのかを「置き違い」に。
+  - `SourceMinorCoordinates`・`ExceptionalMinorCoordinates`：`AdaptedGaugeCoordinates`（保型の層）を読むなら、(ア)。数論でなく、保型の層の `Divisibility` の側へ。E がいま `LocalDivisibility` を分けていて、代表元の補題を `AdaptedGaugeCoordinates` へ移す所なので、E の分割が検査済みに入ってから。
+- 次の回の 3 ファイルと、import だけのファイル（import 元が 0 と 1 のもの 11）は、案のとおり。編集中のファイル（`PairLifts`、`UpperRow/HeckeTransfer`）が import 元に在る 2 つは、持ち主の区切りを監視に見てもらって、同じ回に。
+- 一回の指定ビルドが 10 分前後（565 秒、621 秒）かかっているので、**一回に動かす数を増やす**（層ごとにまとめる決まり）。2〜3 ファイルずつにしない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
