@@ -2844,6 +2844,27 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 次の回の 3 ファイルと、import だけのファイル（import 元が 0 と 1 のもの 11）は、案のとおり。編集中のファイル（`PairLifts`、`UpperRow/HeckeTransfer`）が import 元に在る 2 つは、持ち主の区切りを監視に見てもらって、同じ回に。
 - 一回の指定ビルドが 10 分前後（565 秒、621 秒）かかっているので、**一回に動かす数を増やす**（層ごとにまとめる決まり）。2〜3 ファイルずつにしない。
 
+### レーン F へ：置き違いの定義を下ろす案（F-配置-置き違い への返事。2026-12-06。文書役。F の案の文面と、同じ版（93f911dcd）で別に行った調べ `study/private/par/for-main/LAYOUT_BLOCKERS_20261206.md` の 3 章を突き合わせた。Lean は動かしていない）
+
+**一件を除いて、案のとおり、進めてよい。除くのは、付値の型クラス（定義は動かさず、優先度を下げる）。** 順は、効き目の大きい L 関数から。全部を、監視の広い作り直しの回に寄せる。一件ずつ別のコミットで、移動だけ（名前と主張は変えない）。
+
+| 件 | 返事 |
+|---|---|
+| `ClassField.AutChar.L`・`HasWeight.L_inv`・`L_ne_zero`・`charUnramifiedAt`・`atUniformizer_star` | 進めてよい。行き先は数論の層の `ClassField`。ファイルは、`eulerProd`・`heckeCoeff` の定義の隣（`HeckeL/` の下）と、F の案（`HeckeCharacter/NormOneEulerProducts.lean`）の、どちらでも、import が輪にならないほうを F が選ぶ。**一緒に下ろすものが二つ在る**（別の調べで分かった。F の案に無い）：`Set.conjClosure`・`Set.Finite.conjClosure`（いま表現の層の `UnitaryArithmetic/ComponentsAndBlockSums.lean`。→ 数論の層の有限素点の所）、`HasWeight.exists_baseChange_finPart_locIdele`（いま保型の層の `Weil/TameAndSplittingCharacters/SplitTameCharacters.lean`。→ `ClassField/HeckeCharacter`）。どちらも数論と土台だけを使う、との調べ。F が確かめる。`Weil.WeilData.charUnramifiedAt_upsilon` も数論だけ。`toAlgebraic` と `baseChange_mul_upsilon_zpow_inv_apply` は `[WeilData E]` を取るので、保型の層の `Weil` へ（F の案のとおり）。 |
+| `Exchange.lValueProd` | 進めてよい。L 関数の後。定義だけを、同じ数論のファイルへ。`lValueProd_pos`・`lValueProd_succ`（`SplitTameChar` を取る）は残す。名前空間 `Exchange` は使い道の名前なので、`ClassField.AutChar.lValueProd` に直すのがよいが、**名前の付け替えは、移動とは別のコミットで、後から**（使い手が New に 10、鍵の定理に 6。またぐので三段）。 |
+| 付値の型クラス `ValuativeArc`・`instValuativeArcComplex` | **定義は動かさない。** 中身が幾何（スキームの写像）なので、土台へ下ろすと、境界を切る仕事が増える。代わりに、親への射影の優先度を下げる：`attribute [instance 10] ValuativeArc.toIsDomain ValuativeArc.toValuationRing`（100 では、`ValuationRing ℂ` が、まだこの instance を選ぶ、との調べ）。これで、`IsDomain ℂ`・`ValuationRing ℂ` の探索が Mathlib の道に戻り、保型の層の 13 モジュールの、偶然の依存が消える見込み。どちらの class も Prop なので、主張は変わらない。**確かめること**：`ValuativeArc` を使う側（ガロア表現の層の幾何）の証明が、通るか、遅くならないか。全体のビルドで。通らない所が出たら、止めて、形を報告に。 |
+| `ValuationSubringCoercion.lean`（scoped の `CoeFun`） | 進めてよい。ファイルごと、土台の層へ（import が `Foundations.LinearAlgebra.Base` だけなので）。scope と優先度は、そのまま。 |
+| `exists_injective_mulChar`・`faithfulChar_injective` | 進めてよい。`faithfulChar` と `IsFaithfulMulChar` の隣（土台の `FiniteFieldCharacters.lean`）へ。 |
+| `Selmer.CMFieldWithRoot5040` | 進めてよい。数論の層の `NumberFields` へ。親 instance は、そのまま。名前空間 `Selmer` は、下ろした先では合わないが、付け替えは別のコミットで、後から。 |
+| `HeckeColength.FrobeniusCycle` | 進めてよい。ファイルごと（定義・`map`・偶奇の事実）。行き先は、F の案（数論の層の `NumberFields/General/Algebra`）でよい（別の調べは「土台でも置ける」。中身が Frobenius の合同なので、数論の側に）。名前（由来の名前）の付け直しは、後から、別に。 |
+| `classSum_stdRatPoints_eq_mass`・`mem_stdRatPoints_iff` | 進めてよい。表現の層の、`mass` の定義の側へ。 |
+| `New.Data.le_constantBound` | 進めてよい。`P.constantBound` の定義の隣（保型の層）へ。型に D が無いので、名前空間は `CyclotomicTower.Parameters` に（これは、同じコミットでなく、次のコミットで）。 |
+| `Parameters.logLevelMin_mem_Icc` | 進めてよい。`logLevelMin` の隣へ。`ValuationSubringCoercion` を下ろした後に、依存を確かめ直してから。 |
+| （F の案に無い）`Nontrivial (𝔸f E)` の instance | 表現の層の `StrongApproximation.lean` に在る、ただ一つの instance。数論の層の 7 モジュールが使っている（向きの違反）。数論の層の、有限アデールの基本のファイルへ下ろす。同じ回に。 |
+
+- 済んだら、報告に：下ろした宣言と行き先、全体のビルドの結果、`layer_blockers.py direction` の違反の数の前後（監視が回す）。
+- 名前の付け替えの候補（`lValueProd`、`CMFieldWithRoot5040`、`FrobeniusCycle`、`le_constantBound`）は、一覧にして、報告に。こちらで、主張を読んで、名前を決める。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
