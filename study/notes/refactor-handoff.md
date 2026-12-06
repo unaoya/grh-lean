@@ -3004,6 +3004,41 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 置き場所 `KeyTheorems/PoincareMap/BesselPoincare/BesselSystemFromHCParam.lean` と、名前 `PoincareMap.BesselSystem.ofHCParam` は、案のとおり。
 
+### 署名の案への返事：B の正方形の定理、A の二件、D の二件（2026-12-07 未明。文書役。REPORT_A・B・D の案の節を読んだ。元の定理の本文は、一部しか読んでいない。Lean は動かしていない。利用者は就寝中。数学の選択が要るものは無い、と判断した。朝、結果を利用者に見せる）
+
+**共通**：五件とも、方向は案のとおりでよい。実装に進んでよい。一般の定理は、新しい小さなファイルに**足す**所から（足すだけなら、ほかを止めない）。出口・標準の側の付け替えは、足したものが検査済みに入ってから、まとめて一度。付け替えの前後で、出口の型が同じことを確かめる。作り直しの秒数を報告に。
+
+**B：`Exchange.exists_squareLaw_hasAbsUpToNormPower_of_isEdgeFamily`（格子の最初の一件）**　直してから実装へ。
+
+1. **主張の `let M ϑ := …` を外す**（6.3：主張に `let` を置かない）。`(LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (apart ϑ)).levelModulus e` に、一般の層で名前を付ける（引数は `chosen`・`apart`・`e`・`ϑ`）。格子の側（いまの定理、`gridEdgeResidueCharacter`）も、同じ名前で書く。同じ対象を二通りに書かない。
+2. **空間の名前と添字の名前を、手本に合わせる**。案は `V' : Space E n s`、`V : Space E n' s'` で、ダッシュが食い違っている。`Exchange.one_square_identity_of_isEdgeFamily` の文字の割り当てを、そのまま使う。
+3. **比 `turnRatio … (q : ℕ).pred (p : ℕ).pred` の `pred` を無くす**。`turnRatio` を小さなモジュールに出す時に、**段 `p q` をそのまま取る定義**を立て、格子の側は「位置 `(a, b)` の比 = 段 `(a + 1, b + 1)` の比」の一行で結ぶ。名前（`turnRatio` は図の上の位置から）は、いまは変えなくてよい。格子の名前の直しと一緒に。
+4. **使わない仮定は、載せない**。`h_card` の四つのうち、証明が使うのは中の二つ（`card n₁`・`card n₂`）、と書いてある。両端は、私の依頼の書き方が広すぎた。証明が使うものだけに。`finalRank` を経ずに `2 * halfGap` と直に比べられるなら、`finalRank`・`h_finalRank` も外す。
+5. `HasWeightZeroAndPowerTameSupport`・`squarePair` を小さなモジュールに出すのは、案のとおり。旧いモジュールからの公開の import は、付け替えが済んだら外す（橋渡しを残さない）。
+6. ファイルの名前 `TwistNormLaw.lean`、段 `p q : Set.Icc 1 m`、重みの仮定（`≤ 2 * B` を二つ）、指標の積の仮定 `h_chars` の形、結論の剰余の指標 `(ω ^ (p + q) * ϑ.tamePart ^ p)⁻¹` は、案のとおり。
+
+**A：`AdmissibleData.seesaw_identity` の四段**　案のとおり。
+
+- 四つの段（切り口／分裂する格子での消滅／有限評価の同変性／周期の三つの義務）と置き場所（`AutomorphicTheory/ThetaLift/Seesaw/` の四つのファイル）、`DoubleLiftData` と適合点を別々に取る案（新しい組の構造を作らない）、**消滅は素点 `w` を一つ固定して述べ、素点の全体は周期の段でだけ扱う**、のどれも、決まり（局所と大域、D は当てはめだけ）に合っている。
+- 四つの署名は、まだ Lean で検査していない、と在る。**一段ずつ、署名を型検査してから証明へ**。一つめ（切り口）から。型検査で形が変わったら、変わった所だけ知らせてほしい（返事は待たなくてよい）。
+- private の 10 定義は、表のとおり、一般の項に成分を渡す形に。標準の側に残るのは、当てはめの略記だけ。`twistIdele` は、四段の後で。
+
+**A：`AdmissibleData.exists_uniformCarrierPeriodApproximation`**　案のとおり。一点だけ。
+
+- 重みの二つめの等式に `−∑ h, columns h + (m − (m − q))` と在る。「内側の `m − q` は整数の差」なら、`m − (m − q) = q` で、`q` と書ける。**自然数の切り捨ての差が混ざっているなら、主張に、切り捨ての差を出さない形**（`q ≤ m` を仮定して `q`、または場合を分ける）にしてほしい。どちらなのかを、報告に。
+- 列の数と符号から決まるものを仮定にせず、定理の中で計算する。`5b`・`√b`・`b^23` へ落とすのは標準の側。結論の誤差 `2 * ε * Γ * ‖F₀ 1‖ * maxOpNorm h ^ (6 * kernelSeparationExponent …)` を、丸めずに出す。主張に `let` を置かない。どれも、案のとおり。
+
+**D：`isComparisonOperatorFamily_comparisonOperatorAt` の三段（類和／第一因子／直交）**　案のとおり。
+
+- 三つとも、既存の一般の補題の引数を引き継いで、標準の値（`D.M`、類数の評価、`B = exp (D.f * D.m * D.b * D.logB ^ 2)`、`D.goodTupleFamilies` からの `h_labels`）は当てはめの側、でよい。
+- 第一因子：`degreeBound`・`denominatorBound`・`countBound` を引数にして、`h_degree`・`h_hook`・`h_count` で受ける形でよい。結論の三つ（`scale ≠ 0`、許された素数での `weylGauge ≤ 1`、自明なひねりでの `weylNormSq ≤ B`）は、**別々の定理に分けられるなら、分ける**（使い手が要るものだけを読めるように。証明が共通なら、共通の補題を private に）。
+- 直交：Lean の中で、線形写像を `classMap`、群を `G` と呼び分けるのは、案のとおり。
+
+**D：`AdmissibleData.HasRegularProjectionAndPairingBoundsAt`（8 行の式の名前）**　案のとおり。
+
+- 素点（`ι : PrimePadicIso`）と段 `j` とひねり `ϑ` を引数にした、素点ごとの述語。置き場所は `MainProof/Data/RegularTwistBounds`（二つ以上の出口が使うので、Data。存在の証明を import しない）。
+- 下界 C の `h_projection`、良いひねりの結論、射影の手前、積公式の四か所を、同じ略記で書く。積公式の側は、受け手に差分を渡す（三段：足す → 使い手を替える → 旧い式を消す）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
