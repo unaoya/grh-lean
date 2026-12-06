@@ -3101,6 +3101,43 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - ただし、`firstFactorSeries`・`firstFactor`（と、`exchangePair`・`thirdExchangeKernel`）は、監視から「一般の定義＋略記に」の署名の案を頼んである。その案の中で、一般の定義は `ThetaLift.Rows`（か `Exchange`）に、標準の略記は `AdmissibleData` に、と分ける。名前空間だけを先に替えて、二度手間にしない。
 - `Selmer.projectionDenominatorValuationBound`（`MainProof/Data/RegularTwistLogBounds`）は、持ち主（D か）が、同じ基準で見る：D を取るなら `AdmissibleData` へ、取らないなら下の層へ。
 
+### 署名の案への返事：A の「主張の中の let」と長い D 版、B の let・手前の定義・長い D 版（2026-12-07 未明。文書役。REPORT_A・REPORT_B の 04:35 の節を読んだ。Lean は動かしていない）
+
+**基準（A・B 共通）：主張の `let` を外す時、名前を付けるのは、数学の量として意味の在るものだけ。** それ以外は、式をその場に書く。名前を付けたものは、同じ量が出る全部の所（ほかの主張、ほかのファイル）で、その名前を使う。
+
+**A：主張の中の局所の定義**
+
+| 案の略記 | 返事 |
+|---|---|
+| `shortProjectedLiftLogNormSqBound D B` | **よい。** A(a) の結論の指数で、主不等式に入る量そのもの。文書もこの名前を引く。置き場所は、A(a) の出口と主不等式の両方が読む所（`MainProof/Data` の、話題の合うファイル）。各項（`D.mainAmount`、`D.m * D.totalRemainder`、利得の和、`B`、`D.compositeLiftLogError`、類の数の因子の対数）の順は、主不等式で打ち消し合う相手と並ぶ順に。 |
+| `placesDividingNat E n` | よい。一般の定義。先に、同じ集合（`{w | ↑n ∈ w.asIdeal}`）に既に名前が無いかを探す（`levelPlaces`・`placesAbove` の類）。在れば、それを使う。 |
+| `mainPairTestLevelFrame D`、`rowHolomorphicMinorTailIntegralBound D`、`emptyRowConjugateBound D m` | よい。出口のファイル（か、二つ以上の出口が使うなら `MainProof/Data`）に。 |
+| `ThetaLift.emptyRowClassCountFactor P s G rank` | よい。ただし、`exp (… * log (…) + … * log G)` の形は、積 `(…) ^ (…) * G ^ (…)` と書けるなら、そちらで（何の個数の何乗なのかが読める形）。書けない事情が在れば、そのまま。 |
+| `piMGeneratorDivStar D`（private） | よい。ただし、先に返事をした `LevelPlaces.generatorDivChosen`（ひねりのイデール）と同じ `generatorIdele D.piM …` を使っている。二つの略記の関係（一方が他方から書けるか）を見て、書けるなら、そう書く。 |
+
+`isScalingAtM_piM_one_and_last` の `β := algebraMap (𝓞 D.E) (Ô D.E) D.piM` を、その場に書くのは、案のとおり。
+
+**A：長い D 版の仕分け**　仕分け（事実／議論が残る）は、受け取った。**実数だけの三つの補題（`le_exp_of_restrictedChainLogBounds`、`le_exp_add_log_of_mul_exp_bound`、`le_add_dim_div_card_mul_costs`）は、作らない。**
+
+- 三つとも、中身は足し算と単調性で、名前は使い道から付いている（決まり 7：名前は主張の数学で）。一般の補題として残す値打ちが無い。読む人は、補題の名前を追うより、その場の計算を見たい。
+- 代わりに、**本文の中の `calc`** で書く。一行が一つの置き換えで、右に理由（どの上界を入れたか）。主不等式（`star_inequality`）の最後の「次元で割る」所は、とくに、`calc` で見えるように（主定理。文書も、この計算を追う）。
+- 本文が長くなるのは、`calc` の前に、入れる上界を集める所。そちらを、**主張に意味の在る D の段の補題**に出す（例：A(a) なら「制限した鎖のノルムの対数 ≤ `D.shortProjectedLiftLogNormSqBound B`」の手前の、行の予算・鎖の費用・分岐のノルムの三つの上界を、それぞれ一つの補題に）。段の補題の名前は、上界する量から。
+- `seesaw_identity`（288 行、事実）と `compositeLiftLogError_le_errorUnit`（78 行、事実）は、いまは、そのままでよい。後者は、丸める所（`errorUnit` へ）が一か所に集まっていることだけ、確かめてほしい。
+
+**B-2：最後の道と停留点の主張から `let` を外す**　案のとおり。進めてよい。`lastPathBranchingTermCount R m rank` に名前を付けるのも、よい（二つの定理が同じ個数を組み立てている）。対数の式を変える二つの定理は、前の式と等しいことを確かめる、は案のとおり。
+
+**B-3：`numberedLastPathDatumOfModuli`・`firstPathDatumOfReduction`**　案のとおりでよいが、**急がない**。
+
+- どちらも、組み立ての側（格子の言葉のままでよい所）の定義。同じ組み立てを二か所に書いているのを一つにする、という直しとして、正しい。
+- ただし、最初の道・最後の道は、格子の直しの次の項目（鎖。下）で、主張の形が変わる。**鎖の直しの後に、まだ要る形だけを作る。** いまは、`AdmissibleData.gridSubdiagonalMatching` の一行の略記と、`lastPathDetExp` の共用（上向きの import を避ける）だけ、先に。
+
+**B-4：`periodOnGrid_last_eq_mul_normalizedBranchingClassPeriod`**　**署名を、鎖の形で出し直してほしい。** これが、格子の直しの四件め（鎖）の最初の一件になる。
+
+- 案の結論は `periodOnGrid M V κ down right P (.last m) Ψ g x = …` で、主張に `TwoGridPath.last`・`gridTuplesOn … (TwoGridPath.last m).edges`・節点 `ι (false, 0, m)` が出る。中身は、説明のとおり、「二本の行（鎖）の到着する形式が、代数的な鎖に等しい時、その対の周期が、正規化した類の周期の定数倍になる」。**鎖の主張**で、道の組み合わせは使っていない。
+- 直した形：二本の鎖 `V₀ → V₁ → … → V_m`（各段の空間、写像、行列の族 `∀ i, Matrix (ι (i + 1)) (ι i) R`）と、終わりの対 `P` について述べる。添字は鎖の段 `i ≤ m` だけ。和は、鎖の辺の行列の族の上の和（有限の直積）。格子の側は、「最後の道の辺の組 = 二本の鎖の行列の族」の書き込みの補題を、組み立てのファイルに一つ。
+- 既存の `descendingChain` と `GridPath.row_formMap_eq_ofAlgForm_smul_chain_of_vacuumDatum`（行の写像 = 代数的な鎖）が、ちょうど、その橋。後者も、同じ形（鎖の主張と、書き込み）に分かれるはず。
+- 型が大きく変わるので、**署名の案を先に**。Lean で型検査まで。証明は、返事の後。難しい所（鎖の形にすると、かえって長くなる所）が在れば、そこを知らせてほしい。その場合は、朝、利用者と相談する。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
