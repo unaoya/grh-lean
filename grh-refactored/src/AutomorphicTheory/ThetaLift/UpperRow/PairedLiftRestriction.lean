@@ -8,6 +8,9 @@ open AutomorphicForm MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open scoped TensorProduct

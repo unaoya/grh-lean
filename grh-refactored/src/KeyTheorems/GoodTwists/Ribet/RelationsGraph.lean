@@ -23,6 +23,9 @@ end GoodTwists.Selmer
 @[expose] public section
 
 
+open Rows
+
+
 noncomputable section
 
 namespace GoodTwists.Selmer

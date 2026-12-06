@@ -14,9 +14,13 @@ open AutomorphicForm MatrixAlgebra NumberFields SchurModule ThetaLift UnitaryGro
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 namespace ThetaLift.DescentPair
 
-open AutomorphicForm.Rows LevelPlaces New.Rows UnitaryGroups.Rows
+open AutomorphicForm.Rows LevelPlaces ThetaLift.Rows UnitaryGroups.Rows
 
 variable {E r n N m a : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r]
   [Fintype n] [DecidableEq n] [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]

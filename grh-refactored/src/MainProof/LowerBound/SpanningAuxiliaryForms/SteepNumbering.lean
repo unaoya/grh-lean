@@ -15,15 +15,19 @@ The lowest K-type vanishes on the near block and is strictly decreasing on the f
 where the signs alternate and the weights lie in [-3B, -B].
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
+
+open Rows
 
 open PoincareMap
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 /-- Let `D` be admissible data for the fixed parameters `P`. The parameter of the object `Y₀`
 (`z = false`), of rank `D.r`, and minus that of `Ỹ^0_0 = Y₀ ⊕ E ẽ` (`z = true`, one more index),
@@ -34,8 +38,8 @@ other than the last. On the other `2 ϱ + 2` (and for `Ỹ^0_0` one more) indice
 number of hyperbolic planes of `Y₀`, the signs alternate and the weight decreases strictly within
 `[-3 B, -B]`, where `B = D.liftWeight 0 τ` is the weight `κ + Δ / 2` for the weight `κ` and gap
 `Δ` of the data. -/
-noncomputable def steepNumbering {P : Parameters} (D : Data P) (z : Bool) :
+noncomputable def steepNumbering {P : Parameters} (D : AdmissibleData P) (z : Bool) :
     D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃ D.GridIndex z 0 0 :=
   splitNumbering (gridBaseNumber D.basisNumber z) (by grind [D.n_apply_zero])
 
-end New.Data
+end AdmissibleData

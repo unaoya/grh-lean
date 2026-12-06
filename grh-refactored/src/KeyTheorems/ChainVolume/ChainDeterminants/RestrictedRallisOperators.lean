@@ -6,13 +6,16 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.EndomorphismSeries
 
 @[expose] public section
 
+
+
+
 namespace LinearMap
 
 open Module
 
 /-- If the matrix coefficients of an endomorphism are limits of coefficients
 from one algebra action, it restricts to every invariant subspace.
-Formerly `New.Data.rallisOnGood`. -/
+Formerly `AdmissibleData.rallisOnGood`. -/
 noncomputable def restrictOfHasSumInner
     {A U I : Type*} [Semiring A] [Algebra ℂ A]
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
@@ -26,7 +29,7 @@ noncomputable def restrictOfHasSumInner
 
 /-- The simultaneous limits of two actions have equal determinants on their
 invariant subspaces if every element of the algebra has equal determinants
-there. Formerly `New.Data.det_rallisOnGood_eq`. -/
+there. Formerly `AdmissibleData.det_rallisOnGood_eq`. -/
 theorem det_restrictOfHasSumInner_eq
     {A U V I : Type*} [Semiring A] [Algebra ℂ A]
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
@@ -53,7 +56,7 @@ theorem det_restrictOfHasSumInner_eq
 
 /-- A common series computes the Gram form of a restricted lift and identifies its
 Rallis determinant with that on the reference subspace. Formerly
-`New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero`
+`AdmissibleData.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero`
 proved these two properties separately for each stage. -/
 theorem restrictOfHasSumInner_gram_and_det
     {A U V W I : Type*} [Semiring A] [Algebra ℂ A]

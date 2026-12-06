@@ -48,6 +48,7 @@ open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
 namespace ThetaFunction.CMLattice
 
 variable {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime]

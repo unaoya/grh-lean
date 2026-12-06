@@ -52,6 +52,14 @@ open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductF
 
 @[expose] public section
 
+open ChainVolume
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
+
 namespace ThetaLift
 
 open AutChar Finset Real SchurModule
@@ -77,12 +85,12 @@ lemma emptyRowPair_hasEmptyRow_and_isRamified
     exact h_ramified w
 
 /-- At a critical point at least two, the Euler logarithmic bound is at most twice the field degree. -/
-private theorem _root_.New.pairLiftEulerLogBound_le_twice_finrank
+private theorem _root_.ChainVolume.pairLiftEulerLogBound_le_twice_finrank
     (E : Type) [Field E] [NumberField E] {k : ℕ} (hk : 2 ≤ k) :
-    New.pairLiftEulerLogBound E k ≤ 2 * (Module.finrank ℚ E : ℝ) := by
+    ClassField.pairLiftEulerLogBound E k ≤ 2 * (Module.finrank ℚ E : ℝ) := by
   have h_power : (2 : ℝ) ^ (2 - (k : ℝ)) ≤ 1 :=
     rpow_le_one_of_one_le_of_nonpos (by norm_num) (sub_nonpos.2 (by exact_mod_cast hk))
-  unfold New.pairLiftEulerLogBound
+  unfold ClassField.pairLiftEulerLogBound
   exact mul_le_of_le_one_right (by positivity) h_power
 
 /-- Increasing the derivative order increases its logarithmic cost when the level
@@ -101,7 +109,7 @@ private theorem testFormReciprocal_logBudget_le_of_jetDegree
     (h_period : 1 ≤ (M : ℝ) / P.bigOmega s) {base degree : P.Φ s → ℕ}
     (h_degree : ∀ τ, base τ ≤ degree τ) {denominator upper : ℝ}
     (h_denom : denominator ≤ upper) :
-    denominator + New.pairLiftEulerLogBound (P.E s) q + New.pairLiftEulerLogBound (P.E s) p -
+    denominator + ClassField.pairLiftEulerLogBound (P.E s) q + ClassField.pairLiftEulerLogBound (P.E s) p -
       (∑ τ : P.Φ s, P.jetLogSize s M (degree τ)) ≤
       upper + 8 * Core.numInfPlaces (P.E s) -
         (∑ τ : P.Φ s, P.jetLogSize s M (base τ)) := by
@@ -109,9 +117,9 @@ private theorem testFormReciprocal_logBudget_le_of_jetDegree
       ∑ τ : P.Φ s, P.jetLogSize s M (degree τ) :=
     Finset.sum_le_sum fun τ _ ↦ CyclotomicTower.Parameters.jetLogSize_mono P s M h_period (h_degree τ)
   have h_euler {k : ℕ} (hk : 2 ≤ k) :
-      New.pairLiftEulerLogBound (P.E s) k ≤ 4 * Core.numInfPlaces (P.E s) := by
+      ClassField.pairLiftEulerLogBound (P.E s) k ≤ 4 * Core.numInfPlaces (P.E s) := by
     calc
-      _ ≤ 2 * (Module.finrank ℚ (P.E s) : ℝ) := New.pairLiftEulerLogBound_le_twice_finrank (P.E s) hk
+      _ ≤ 2 * (Module.finrank ℚ (P.E s) : ℝ) := ChainVolume.pairLiftEulerLogBound_le_twice_finrank (P.E s) hk
       _ = _ := by norm_num [NumberFields.finrank_eq_two_mul_card_infinitePlace, ← mul_assoc]
   linarith [h_euler hq, h_euler hp]
 

@@ -23,6 +23,9 @@ open AutomorphicForm MatrixAlgebra NumberFields SchurModule ThetaLift UnitaryGro
 
 @[expose] public section
 
+
+open Exchange
+
 namespace AutomorphicForm.LevelPlaces.LevelForm
 
 open Matrix LinearMap Submodule

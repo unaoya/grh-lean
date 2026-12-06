@@ -45,6 +45,10 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open Weil
+
+open ThetaLift
+
 open PoincareMap
 
 /-- At `x ≠ 0` the monic Hecke polynomial at the place `w`, with coefficients built from `t`, is

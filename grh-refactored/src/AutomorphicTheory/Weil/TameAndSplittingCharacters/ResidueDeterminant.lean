@@ -16,12 +16,13 @@ open ClassField Ideal.Quotient Matrix UnitaryGroups
 
 @[expose] public section
 
+
 namespace NumberFields.Modulus
 
 /-- If two characters agree on the determinants of their reductions from the standard level,
 the character at the finer modulus is obtained by reducing the matrix to the coarser modulus.
 In the first grid column this supplies the character step of the former
-`New.Data.map_eq_one_and_edgeChar_eq_one_of_mem_nodeLevel`. -/
+`AdmissibleData.map_eq_one_and_edgeChar_eq_one_of_mem_nodeLevel`. -/
 lemma det_char_eq_of_reductionGL
     {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     {M N : Modulus E} (h : M.ideal ≤ N.ideal)

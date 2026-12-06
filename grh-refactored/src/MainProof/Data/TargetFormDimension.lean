@@ -65,15 +65,17 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries NumberFields Unit
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Module
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
-/-- The complex dimension of the space of target forms (`New.Data.TargetForm`), the good forms on
+/-- The complex dimension of the space of target forms (`AdmissibleData.TargetForm`), the good forms on
 Y₀. The abbreviation lets the dimension estimates apply directly to `Module.finrank`. -/
 abbrev targetDim : ℕ := Module.finrank ℂ D.TargetForm
 
@@ -92,6 +94,6 @@ theorem targetDim_eq_finrank_goodForm_spaceW (j : D.LiftIndex) :
     (D.nat_le_of_hasLogBound : gapThreshold D.RowIndex (10 * Fintype.card D.RowIndex ^ 5) ≤ D.gap)
     (D.spaceY 0) (D.spaceW j) (P.q₂ D.towerExp) (0 : Fin 2)
 
-end New.Data
+end AdmissibleData
 
 end

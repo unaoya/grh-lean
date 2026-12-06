@@ -19,6 +19,7 @@ open Analysis DiscreteSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries

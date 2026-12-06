@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
+public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 public import Representations.FiniteGL.BadTypeCoefficients
 
 /-!

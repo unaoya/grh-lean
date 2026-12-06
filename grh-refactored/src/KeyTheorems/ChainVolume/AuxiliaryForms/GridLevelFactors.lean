@@ -20,6 +20,11 @@ open AutomorphicForm NumberFields ThetaLift UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
+open Rows
+
 noncomputable section
 
 namespace AutomorphicForm.LevelPlaces

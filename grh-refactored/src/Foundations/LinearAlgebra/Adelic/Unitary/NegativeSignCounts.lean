@@ -1,14 +1,14 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
+public import Foundations.LinearAlgebra.Adelic.Unitary.SignCount
+public import Mathlib.Algebra.Ring.Int.Units
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 /-!
 # Counts of negative signs
 
 Negating a sign vector complements its negative entries, and the counts add under disjoint union.
 -/
-
-open Analysis MatrixAlgebra NumberFields
 
 namespace MatrixAlgebra.Exchange
 end MatrixAlgebra.Exchange

@@ -12,7 +12,10 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
-namespace New
+
+open Exchange
+
+namespace ThetaLift
 
 open NumberField Finset Parameters Seesaw Ideal Quotient Space Kernel QuadField Real Matrix IsSplitLevel
 
@@ -129,11 +132,11 @@ private theorem schrodingerOpAt_directDatum_mem_raises_at_basis
   grw [h_denominator, hc, ← hδ]
   simp only [denominator, Nat.cast_pow, one_div, inv_one, one_pow, mul_one, le_refl]
 
-end New
+end ThetaLift
 
 namespace ThetaLift
 
-open New NumberField Finset Parameters Seesaw Ideal Real IsSplitLevel
+open NumberField Finset Parameters Seesaw Ideal Real IsSplitLevel
 
 /-- The local denominator conditions give a modulus for the direct datum. The gauge exponent
 counts the matrix entries over the local fields of the chosen rational prime. -/

@@ -18,9 +18,27 @@ open AutomorphicForm ClassField NumberFields SchurModule ThetaLift UnitaryGroups
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 noncomputable section
 
-namespace ThetaLift.Rows
+namespace ThetaLift
+namespace Rows
+namespace DividedSplitting
+open ThetaLift.Rows.DividedSplitting
+end DividedSplitting
+end Rows
+end ThetaLift
+
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open LinearMap MeasureTheory
 
@@ -53,9 +71,16 @@ private theorem injective_of_inner_eq_sum_kernelClassPairing
     simp [h_zero, kernelClassPairing_zero]] at h_test
   simpa [hη, ha] using h_test.symm
 
-end ThetaLift.Rows
+end Rows
+end ThetaLift
 
-namespace New.Rows.DividedSplitting
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+section  -- declarations of `ThetaLift.Rows.DividedSplitting`
+open ThetaLift.Rows.DividedSplitting
+open ThetaLift.Rows Rows
+open ThetaLift.Rows.DividedSplitting
 
 open LinearMap MeasureTheory ThetaLift.Rows
 
@@ -63,7 +88,7 @@ open LinearMap MeasureTheory ThetaLift.Rows
 is injective when the trace integrals against the second-factor kernels detect
 forms in `U`. The adjoint period formula supplies the component integrals, and
 the coefficients of those integrals are nonzero when `d ≠ 0` and `A ≠ 0`. -/
-theorem injective_scaledAdjoint_classProductMap_comp_thetaLift
+theorem _root_.ThetaLift.Rows.DividedSplitting.injective_scaledAdjoint_classProductMap_comp_thetaLift
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -105,6 +130,8 @@ theorem injective_scaledAdjoint_classProductMap_comp_thetaLift
     V.mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq d M L hL hb
       h_first h_second h_support x φ ζ h_fit y.val h_cusp c A trace h_trace
 
-end New.Rows.DividedSplitting
+end
+end Rows
+end ThetaLift
 
 end

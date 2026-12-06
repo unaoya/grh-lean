@@ -64,7 +64,7 @@ end NumberFields.TameLocalChar
 open Analysis.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 namespace Exchange
-section  -- declarations of `New.TameLocalChar`
+section  -- declarations of `TameLocalChar`
 open NumberFields.TameLocalChar
 open NumberFields.TameLocalChar
 

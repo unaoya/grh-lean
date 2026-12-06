@@ -80,21 +80,23 @@ public import AutomorphicTheory.ThetaLift.Divisibility.OrdinaryPrimeChainGauge
 
 /-! # Gauge bound for the lift at the split level prime -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaFunction
 
 @[expose] public section
 
+open Selmer
+
 open Module Finset Submodule Real Matrix GeneralLinearGroup
 
-namespace New.Data
+namespace AdmissibleData
 
 /-- The embeddings using the first weight of a glued pair at a place above `N`. -/
-abbrev usesFirstGluedWeight {P : Parameters} (D : Data P) (ι : PadicPlace D.N) (τ : D.Φ) : Prop :=
+abbrev usesFirstGluedWeight {P : Parameters} (D : AdmissibleData P) (ι : PadicPlace D.N) (τ : D.Φ) : Prop :=
   let : PadicPlace D.N := ι
   star (inducedPlace τ) ∈ D.piNPlaces
 
 /-- The level prime lies above the cutoff for small nonsplit primes. -/
-lemma levelPrime_notMem_smallNonsplitPrimes {P : Parameters} (D : Data P) :
+lemma levelPrime_notMem_smallNonsplitPrimes {P : Parameters} (D : AdmissibleData P) :
     D.N ∉ D.smallNonsplitPrimes := by
   intro h
   exact (not_lt_of_ge (D.le_of_hasLogBound : D.x₁ ≤ D.N))
@@ -103,7 +105,7 @@ lemma levelPrime_notMem_smallNonsplitPrimes {P : Parameters} (D : Data P) :
 open IsSplitLevel SemilocalField in
 /-- A translated vacuum tensor at an allowed translation gives the direct chain
 on the Up transform of the ramified source form. -/
-private lemma pairedTensorLift_gluedScaledVacuumTensor_eq_directChain {P : Parameters} {D : Data P}
+private lemma pairedTensorLift_gluedScaledVacuumTensor_eq_directChain {P : Parameters} {D : AdmissibleData P}
     [PadicPlace D.N] [IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N]
     {ϑ : ClassField.TameChar D.E (D.M * D.N)} {x : D.Translations}
     (h_translation : x ∈ Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)))
@@ -169,7 +171,7 @@ private lemma pairedTensorLift_gluedScaledVacuumTensor_eq_directChain {P : Param
     simp only [glued, gluedLift, lift, diagPointN, Seesaw.gluedDoubleLiftFactor,
       gluedFactor, IsSplitLevel.gluedFactor, liftCharAtN,
       formRepAtN, conjEmbedGL, ↓h_space, ↓card_X, MonoidHom.comp_apply, chainChar,
-      ThetaLift.chainChar, liftChar, piNPlaces,
+      ThetaLift.chainChar, piNPlaces,
       homX, X, InitIndex] at h_pair ⊢
     with_reducible exact h_pair
   have h_transport := ThetaLift.pairedTensorLift_pure_eq_smul_directChain
@@ -188,7 +190,7 @@ private lemma pairedTensorLift_gluedScaledVacuumTensor_eq_directChain {P : Param
 
 /-- At the split level prime, the terminal paired lift is bounded by the level
 prime loss at the last diagonal point. -/
-theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : Data P}
+theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
     [Fact D.N.Prime] [PadicPlace D.N]
     {ϑ : ClassField.TameChar D.E (D.M * D.N)} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
     (h_coeff : Seesaw.IsAdmissibleCoeffs
@@ -208,12 +210,6 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : Data P}
       (LinearEquiv.cast (R := ℂ) (M := fun j ↦ ↥(D.FormX j)) D.m_eq_two_mul_varrho_add_two.symm
         (pairedTensorLift (D.liftKernel ϑ) (D.ϱ + 1) φ (Ψ.sum fun x a ↦ a • gluedTensor x))) := by
   classical
-  let weight (j : ℕ) := D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)
-  let h_a (j : ℕ) := ((weight j).hasWeight_rankTwist (n := D.X j)).of_weight_eq
-    (by grind [lastEntry, lastWeightEntryAt, card_X] :
-      (fun τ : D.Φ ↦ (Fintype.card (D.X j) / 2 : ℕ) - D.liftWeight (j + 1) τ : D.Φ → ℤ) =
-        D.lastEntry (j + 1))
-  let h_b (j : ℕ) := (weight j).hasWeight_rankTwist (n := D.X (j + 1))
   have h_split := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
   let : IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
     P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N h_split
@@ -271,7 +267,7 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : Data P}
         simpa only [rpow_natCast, card_X] using!
           schrodingerOpAt_directDatum_mem_raises_of_denominator_places
             (P := P) (s := D.towerExp) (p := D.N) (K := D.levelX j) (c := star (D.piMBar : ℂ))
-            (h_a j) (h_b j) (D.isLiftWeight_columnCount j)
+            (D.hasWeight_rankTwist_source ϑ j) (D.hasWeight_rankTwist_target ϑ j) (D.isLiftWeight_columnCount j)
             (P.conjugateInducedPlaces D.towerExp D.N) δ hδ
             (by simpa [δ, Parameters.conjugateInducedPlaces] using hδ_mem)
             (norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
@@ -285,8 +281,8 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : Data P}
   apply h_bound.rpow_mono
   simpa only [levelPrimeLossAt, levelPrimeLoss, gluedLiftExponent, gluedPairLiftWeightSum,
     usesFirstGluedWeight] using!
-    New.gluedAndDirectLiftLossAt_le D.m (D.ϱ + 1) D.n D.liftWeight D.usesFirstGluedWeight
+    ThetaFunction.gluedAndDirectLiftLossAt_le D.m (D.ϱ + 1) D.n D.liftWeight D.usesFirstGluedWeight
       (decFirst := fun ι τ ↦ let : PadicPlace D.N := ι
         Finset.decidableMem (star (inducedPlace τ)) D.piNPlaces) (inferInstance : PadicPlace D.N)
 
-end New.Data
+end AdmissibleData

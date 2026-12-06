@@ -19,6 +19,9 @@ open AutomorphicForm Finset MatrixAlgebra NumberField NumberFields Pointwise Sch
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

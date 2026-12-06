@@ -63,9 +63,18 @@ Source: undetermined. The argument combines the local Taylor coefficient with se
 factorization and averaging over tame characters.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil
 
 @[expose] public section
+
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 /-- The stabilizer `classAut stdRatPoints K g` is trivial when the reduction at the
 selected subfamily is trivial and its common residue cardinality exceeds the squared rank bound. -/
@@ -119,7 +128,7 @@ end ThetaLift
 
 open Matrix Fintype Real Finset IsUltrametricDist Rows ThetaLift.LValueData Submodule AutChar
 
-namespace New
+namespace ChainVolume
 
 /-- Let `u` be a norm-one adele, rational or with integral finite part congruent to `1` at the
 places of `S`, or a product of such. Let `Γ` contain the rational points of `U(1)`, and let `K`
@@ -209,7 +218,7 @@ private theorem exists_norm_le_norm_twisted_classSum {p : ℕ} [Fact p.Prime] {E
   refine ⟨z, χ, ?_⟩
   simpa only [term, hχ] using hψ
 
-end New
+end ChainVolume
 
 namespace ThetaLift
 
@@ -1060,7 +1069,7 @@ private theorem exists_testForm_norm_ge_of_characterAverage
       ‖ι (t * L₀ * L * ratio)‖ * cost ≤
         ‖ι (inner ℂ Ξ ((firstScale * lastScale * jetScale) • Y.pairLift))‖ := by
   classical
-  obtain ⟨z, ψ, h_avg⟩ := exists_norm_le_norm_twisted_classSum Y.chosenPlace S h_chosen ι s
+  obtain ⟨z, ψ, h_avg⟩ := ChainVolume.exists_norm_le_norm_twisted_classSum Y.chosenPlace S h_chosen ι s
     (Γ := stdRatPoints) (K := Y.chosenLevel) le_rfl le_rfl h_free
   obtain ⟨ψ₃, ψ₁, hψ, h_mean⟩ := exists_mul_eq_le_map_mul_of_pow_eq_prod
     (nnnormHom.toMonoidHom.comp ι.toMonoidHom) hL ψ
@@ -1257,7 +1266,7 @@ private lemma norm_map_flatIntegralAlgebraicPartAtLevel_le
     exact le_exp_of_log_le (q.log_groupOrder_mul_liftDenominator_sq hq M f P.d order).le
   rw [q.integralAlgebraicPartAtLevel_one_eq_flatLift hq places h_unram generator M
     (Core.numInfPlaces (P.E s)) order]
-  exact New.norm_map_integralAlgebraicPartOfFlatLift_le X
+  exact ThetaLift.norm_map_integralAlgebraicPartOfFlatLift_le X
     (fun τ ↦ by simpa [X] using Nat.sub_eq_zero_of_le (hq.1 τ).le)
     order (q.liftDenominator M (Core.numInfPlaces (P.E s)) P.d) σ le_rfl hK hJ hM
 

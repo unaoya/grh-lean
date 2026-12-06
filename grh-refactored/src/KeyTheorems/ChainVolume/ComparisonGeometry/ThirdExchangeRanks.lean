@@ -7,6 +7,16 @@ public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
 
 @[expose] public section
 
+open ChainVolume
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
 namespace Exchange
 
 open Fintype

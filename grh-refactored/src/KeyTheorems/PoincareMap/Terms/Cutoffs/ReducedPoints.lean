@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.Data.IntegralBesselGroup
+public import KeyTheorems.PoincareMap.BesselSeriesData.IntegralBesselGroup
 public import KeyTheorems.PoincareMap.Adelic.Reduction.LatticeCovolumes
 public import KeyTheorems.PoincareMap.Abstract.AdelicLatticeIndices
 public import KeyTheorems.PoincareMap.Terms.Cells.BorderedDeterminant

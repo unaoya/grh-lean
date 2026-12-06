@@ -17,6 +17,12 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open ThetaLift
+
+open Selmer
+
+open Exchange
+
 namespace AutomorphicForm
 
 open NumberField Matrix GeneralLinearGroup IsSplitLevel

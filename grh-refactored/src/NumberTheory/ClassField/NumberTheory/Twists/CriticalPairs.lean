@@ -21,6 +21,7 @@ open NumberFields NumberField
 
 @[expose] public section
 
+
 namespace ClassField
 
 open Set Finset Fintype AutChar

@@ -47,6 +47,7 @@ open Analysis FormalSeries MatrixAlgebra NumberFields ThetaFunction Weil
 
 @[expose] public section
 
+
 namespace Weil.Fock
 open Analysis.Fock
 

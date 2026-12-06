@@ -14,6 +14,7 @@ open CyclotomicTower NumberFields NumberField Set
 
 @[expose] public section
 
+
 noncomputable section
 
 open Real (exp log)
@@ -36,9 +37,9 @@ def CyclotomicTower.Parameters.logLevelMin (P : Parameters) (s m : ℕ) (κ : P.
     (m - 1) * log (M * rootDiscr (P.E s) / (2 * Real.pi)) - 15 / 2 * logB
 
 /-- Predecessor of the base-`b` exponent of an exact positive power. -/
-def New.rankPowerIndex (b r : ℕ) : ℕ := (Nat.log b r).pred
+def CyclotomicTower.rankPowerIndex (b r : ℕ) : ℕ := (Nat.log b r).pred
 
-namespace New
+namespace CyclotomicTower
 
 open Real Module
 
@@ -118,6 +119,6 @@ lemma _root_.CyclotomicTower.Parameters.logLevelMin_mem_Icc (P : Parameters) {s 
       _ ≤ m * L + (m - 1) * (23 * L) - 15 / 2 * L := by gcongr
       _ ≤ 24 * m * L := by linarith
 
-end New
+end CyclotomicTower
 
 end

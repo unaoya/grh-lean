@@ -86,11 +86,13 @@ open AutomorphicForm CyclotomicTower DiscreteSeries MatrixAlgebra NumberFields S
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 open LevelPlaces.LevelForm in
 /-- The class count for the last level times the fourth power of the chosen group order. -/
@@ -106,7 +108,7 @@ open Seesaw in
 /-- A unit `scale` normalizes the seesaw identity for the source coefficient `t` and point `g`
 when it gives the identity for every tame character with admissible coefficients
 and an invariant glued tensor. -/
-def IsSeesawScale {P : Parameters} {D : Data P}
+def IsSeesawScale {P : Parameters} {D : AdmissibleData P}
     (t : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ)
     (g : GInf D.E (D.signsY 0)) (scale : ℂˣ) : Prop :=
   SeesawScaleOfComposites (fun ϑ (φ : D.RamifiedSourceForm) ↦ lowerChain ϑ (D.poincareAt g t φ))
@@ -123,4 +125,4 @@ def IsSeesawScale {P : Parameters} {D : Data P}
           (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
           (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ)) scale
 
-end New.Data
+end AdmissibleData

@@ -10,6 +10,7 @@ open MatrixAlgebra NumberField NumberFields
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace FiniteGL

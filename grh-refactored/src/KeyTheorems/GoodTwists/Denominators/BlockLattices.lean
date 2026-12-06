@@ -21,6 +21,9 @@ open ClassField CyclotomicTower MatrixAlgebra NumberFields PadicHodge Selmer
 
 @[expose] public section
 
+
+open Rows
+
 namespace GoodTwists.Selmer
 
 open Matrix Fintype Finset CoeffRing

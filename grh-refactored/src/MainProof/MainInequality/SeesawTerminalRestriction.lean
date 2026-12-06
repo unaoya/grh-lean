@@ -19,20 +19,22 @@ The last grading and the branching matrix determine the restriction of the
 terminal lift to the lower space and its period coefficient.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 section TopStage
 
-open New Space Fintype Matrix Grading MeasureTheory
+open Space Fintype Matrix Grading MeasureTheory
 
 open AutomorphicForm.Seesaw ThetaLift.Seesaw Weil.Seesaw
 
-namespace New.Data
-variable {P : Parameters} {D : Data P} {M : ℕ}
+namespace AdmissibleData
+variable {P : Parameters} {D : AdmissibleData P} {M : ℕ}
 
 /-- The restriction from the algebraic forms on `X_m` to the forms of the lower chain on `Y_m`
 is `D.restrictToY` read in automorphic forms. Here `M` is any index equal to `m`. -/
@@ -58,14 +60,14 @@ noncomputable abbrev topRestrictionCoefficient (hM : D.m = M) :
 /-! ## Standard data -/
 
 /-- The empty-string grading numbers the final definite block by `lastIndexEquiv`. -/
-lemma lastGrading_basis_eq (D : Data P) :
+lemma lastGrading_basis_eq (D : AdmissibleData P) :
     (Equiv.sumEmpty (D.InitIndex D.m) (Fin 0)).symm.trans (D.lastGrading rfl).indexEquiv =
       D.lastIndexEquiv.symm := by
   simp [lastGrading, ← Equiv.trans_assoc]
 
 /-- The standard branching matrix spans the intertwiners for the definite block
 enumerated by the last grading. -/
-lemma lastGrading_branching_spans (D : Data P) :
+lemma lastGrading_branching_spans (D : AdmissibleData P) :
     SpansBranchingMaps (fun _ : D.Φ ↦
       (((Equiv.sumEmpty (D.InitIndex D.m) (Fin 0)).symm.trans
         (D.lastGrading rfl).indexEquiv).symm.sumCongr (.refl Unit)))
@@ -74,11 +76,11 @@ lemma lastGrading_branching_spans (D : Data P) :
     D.isBranchingMap_branching.spans
 
 /-- The CM generator used in the final restriction has nonzero image in the field. -/
-lemma piN_ne_zero (D : Data P) : (D.piN : D.E) ≠ 0 := by
+lemma piN_ne_zero (D : AdmissibleData P) : (D.piN : D.E) ≠ 0 := by
   have h : D.piN ≠ 0 := left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _))
   simpa using h
 
-end New.Data
+end AdmissibleData
 
 end TopStage
 

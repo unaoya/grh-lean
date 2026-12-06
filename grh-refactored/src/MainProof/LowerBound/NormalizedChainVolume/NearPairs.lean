@@ -19,12 +19,15 @@ open CyclotomicTower
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
+
+
+namespace AdmissibleData
 
 variable {P : Parameters}
 
 /-- The number `n♯ = ⌈6 b / k⌉` of factors given up at each place, for the numbers `b` and `k` of
 the data `D`. -/
-noncomputable def lossFactorCount (D : Data P) : ℕ := ThetaLift.lossFactorCount D.b D.k
+noncomputable def lossFactorCount (D : AdmissibleData P) : ℕ := ThetaLift.lossFactorCount D.b D.k
 
-end New.Data
+end AdmissibleData

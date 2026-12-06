@@ -7,7 +7,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Multiset
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
-# Data on the edges of a theta-lift path
+# AdmissibleData on the edges of a theta-lift path
 
 The level subgroups at the initial nodes and the diagonal embeddings specify a subgroup of
 node families. A path datum transforms under this subgroup by the determinant characters of the
@@ -20,6 +20,8 @@ Source: known.
 open Fintype Finset Function Matrix MatrixAlgebra
 
 @[expose] public section
+
+
 
 namespace ThetaLift
 

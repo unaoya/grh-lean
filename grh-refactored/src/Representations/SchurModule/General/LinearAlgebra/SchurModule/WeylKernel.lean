@@ -48,6 +48,7 @@ open Analysis FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 section Hook
 
 open MvPolynomial Finset Matrix Finsupp Nat RingHom

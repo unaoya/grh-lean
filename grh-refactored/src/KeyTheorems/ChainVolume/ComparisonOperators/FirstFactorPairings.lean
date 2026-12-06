@@ -15,9 +15,15 @@ open AutomorphicForm ClassField NumberFields SchurModule ThetaLift UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open ThetaLift.Rows Weil.Rows Finset
 
@@ -41,6 +47,6 @@ lemma mul_kernelClassSum_mem_rapidAutomorphicForm
   exact Submodule.smul_of_tower_mem _ _
     (mul_modKernel_mem_rapidAutomorphicForm hb h_tame hF _ _ (1, h.out))
 
-end New.Rows
+end ThetaLift.Rows
 
 end

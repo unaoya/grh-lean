@@ -20,6 +20,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 open Selmer Period Lift CoeffRing Module Nat NeZero NumberField Finset

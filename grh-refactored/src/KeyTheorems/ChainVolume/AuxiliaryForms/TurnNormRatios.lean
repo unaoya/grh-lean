@@ -25,6 +25,11 @@ open AutomorphicForm ClassField NumberFields Weil
 
 @[expose] public section
 
+
+open Exchange
+
+open Rows
+
 open Exchange
 
 noncomputable section

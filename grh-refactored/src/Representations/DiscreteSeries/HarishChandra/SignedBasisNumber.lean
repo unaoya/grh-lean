@@ -22,6 +22,7 @@ Source: undetermined.
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 /-- The basis number is `number i` at sign `1` and `r - 1 - number i` at sign `-1`. -/

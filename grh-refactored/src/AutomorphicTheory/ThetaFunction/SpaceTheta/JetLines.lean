@@ -14,6 +14,9 @@ end UnitaryGroups.Space
 
 @[expose] public section
 
+open Weil
+
+
 noncomputable section
 
 namespace ThetaFunction

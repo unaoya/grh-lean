@@ -23,6 +23,15 @@ open Analysis AutomorphicForm ClassField Matrix MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
+open ThetaLift
+
+open ThetaLift.Exchange
+
+open Exchange
+
+open Rows
+
 noncomputable section
 
 namespace ThetaLift
@@ -109,7 +118,7 @@ lemma gridLiftChar_mul_oppositeChar_eq_rankTwist
     (vertical : Bool) (i n : ℕ) (p q r : Type) [Fintype p] [Fintype q] [Fintype r]
     (h_card : Fintype.card p + Fintype.card q = Fintype.card r) (h_even : Even (Fintype.card r)) :
     gridLiftChar base levelChar gap twist vertical (n + i + 1) (Fintype.card p) *
-      New.oppositeChar
+      ThetaLift.oppositeChar
         (fun (K : Type) [Fintype K] ↦ gridLiftChar base levelChar gap twist vertical i (Fintype.card K)) q =
     rankTwist (((upsilonU1 ^ (-gap : ℤ) * levelChar) ^ (n + 1)) *
       (bif vertical then twist.toAutChar else 1) ^ (n + 1)) r :=

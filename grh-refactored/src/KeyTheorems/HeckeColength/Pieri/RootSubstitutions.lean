@@ -20,6 +20,7 @@ open FormalSeries MatrixAlgebra SchurModule
 @[expose] public section
 
 
+
 namespace HeckeColength
 
 open MvPolynomial Matrix Finsupp SetLike Nat Ideal.Quotient IsRealFiltration AddSubgroup

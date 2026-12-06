@@ -11,9 +11,15 @@ of its centre system. Each step inserts one block and satisfies
 `ThetaLift.ParamsCorrespond` for the weights at the two ends.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Rows
 
 open Exchange
 
@@ -21,13 +27,13 @@ noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Fintype Function Finset BlockIndex Exchange
 
 section Steps
 
-variable {j : ℕ} {P : Parameters} (D : Data P) {z : Bool} {o i : ℕ} (τ : D.Φ)
+variable {j : ℕ} {P : Parameters} (D : AdmissibleData P) {z : Bool} {o i : ℕ} (τ : D.Φ)
 
 /-- The doubled parameter `D.gridParam z o i j τ` at the node `(i, j)` with offset `o` has, at the
 infinite place `τ`, the gap `D.gap` for the signs of the node (`HasGap`): its entries are distinct,
@@ -52,6 +58,6 @@ lemma mul_card_gridIndex_add_pow_three_le {i' j' : ℕ} (hi : i ≤ D.m) (hj : j
 
 end Steps
 
-end New.Data
+end AdmissibleData
 
 end

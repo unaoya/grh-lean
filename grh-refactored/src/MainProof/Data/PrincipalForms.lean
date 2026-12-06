@@ -32,19 +32,21 @@ public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalForms
 The principal forms have trivial character at the chosen level. The good and target forms are images of the action of the idempotent `e₀`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Ideal Seesaw
 
-variable {P : Parameters} (D : Data P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) {s : D.RowIndex → ℤˣ}
+variable {P : Parameters} (D : AdmissibleData P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) {s : D.RowIndex → ℤˣ}
   (V : Space D.E D.RowIndex s) {w : FinPlace D.E}
 
 /-- The forms on `V` fixed by `D.chosenLevel` with trivial character, using
@@ -70,13 +72,13 @@ abbrev GoodForm : Submodule ℂ (D.PrincipalForm V) :=
 /-- The target forms are `D.GoodForm (D.spaceY 0)`, the `e₀`-image on the principal forms of Y₀. -/
 abbrev TargetForm : Submodule ℂ (D.PrincipalForm (D.spaceY 0)) := D.GoodForm (D.spaceY 0)
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 section RowKernel
 
-variable {P : Parameters} (D : Data P) (j : ℕ) (v : D.Φ)
+variable {P : Parameters} (D : AdmissibleData P) (j : ℕ) (v : D.Φ)
 
 variable {s : D.RowIndex → ℤˣ}
 
@@ -100,6 +102,6 @@ instance {V : Space D.E D.RowIndex s} : Module.Finite ℂ (D.PrincipalForm V) :=
 
 end RowKernel
 
-end New.Data
+end AdmissibleData
 
 end

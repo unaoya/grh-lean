@@ -23,6 +23,9 @@ open AutomorphicForm MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.DescentPair

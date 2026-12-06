@@ -9,6 +9,9 @@ open AutomorphicForm DiscreteSeries MatrixAlgebra NumberFields SchurModule Unita
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 open AutomorphicForm.Seesaw Fintype Matrix MeasureTheory

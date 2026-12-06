@@ -34,9 +34,11 @@ public import AutomorphicTheory.AutomorphicForm.General.GluedLevel
 The level of `X_j` imposes the last-row congruence on the chosen level. It contains the principal level of `D.piM * D.piN` and is free at stage zero.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
@@ -44,11 +46,11 @@ section ColumnDefs
 
 open Matrix Finset Subgroup Ideal Fintype
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
+variable {P : Parameters} (D : AdmissibleData P) (j : ℕ) {w : FinPlace D.E}
 
-/-- The level of stage j: elements of the chosen level `New.Data.chosenLevel` on X_j whose last row
+/-- The level of stage j: elements of the chosen level `AdmissibleData.chosenLevel` on X_j whose last row
 is congruent to (0, …, 0, 1) modulo π. -/
 def levelX : Subgroup (Gf D.E (D.X j)) :=
   lastRowCongruenceLevel D.chosenLevel D.piN
@@ -64,7 +66,7 @@ lemma classAut_levelX_zero_eq_bot :
     ∀ g : Gf D.E (D.X 0), classAut stdRatPoints (D.levelX 0) g = ⊥ :=
   D.classAut_eq_bot_of_le_chosenLevel inf_le_left (by grind [card_X, n_apply])
 
-end New.Data
+end AdmissibleData
 
 end ColumnDefs
 

@@ -17,6 +17,9 @@ open AutomorphicForm ClassField NumberFields SchurModule UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace UnitaryGroups.Grading

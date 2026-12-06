@@ -28,9 +28,19 @@ public import MainProof.Data.ComparisonData
 Successive exchanges identify the comparison integral with the carrier form.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open Exchange
 
@@ -39,6 +49,7 @@ open PoincareMap
 noncomputable section
 
 namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 /-- A form of cuspidal type that is fixed by the kernel of reduction at a family of
 places is rapid at any principal level whose generator lies in every ideal of
@@ -58,16 +69,16 @@ end ThetaLift.Rows
 /-!
 ## Pairs (ν, z) of the three exchanges and the products Γ_j of Hecke values
 
-A pair (`New.Data.CriticalPair`) consists of a character `ν` of `U(1)(𝔸)` of weight `-c` whose tame
+A pair (`AdmissibleData.CriticalPair`) consists of a character `ν` of `U(1)(𝔸)` of weight `-c` whose tame
 part `ψ` is trivial off the chosen places, and an integer `1 ≤ z ≤ t`, with `z ≤ c v ≤ 4 b` at every
 infinite place `v`.
 -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open WeilData
 
-variable {P : Parameters} {D : Data P} (j : D.LiftIndex)
+variable {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex)
 
 /-- For `pair := D.exchangePair j`, the points are `(pair none).z = mainPairPoint D.m D.k`
 and `(pair (some s)).z = signPoint D.m s`. The negated weights at `v` are
@@ -105,9 +116,9 @@ noncomputable abbrev heckeValueProd (ϑ : ClassField.Twist D.E (D.M * D.N)) : �
   Exchange.twistedThreePairHeckeProduct (allowed := {w : FinPlace D.E | w.Divides D.piM})
     (exchangePair j) ϑ.Q ϑ.toAutChar
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 /-!
 ## The third exchange
@@ -128,7 +139,7 @@ level `rowFixingLevel` is `J_Λ` and `columnDatum` is the datum `Ψ_Λ` on `W_j`
 section LineIdentity
 
 open Function Fintype Matrix Rows WeilData Sum Additive Exchange
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 open NumberField (InfinitePlace)
 
@@ -162,7 +173,7 @@ abbrev thirdExchangeLeftSide (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (
   Exchange.thirdExchangeLeftSide D.m j
     (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar)
     (D.twistModulus ϑ 2) (D.untwistedModulus 2)
-    (New.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ.toTameChar))
+    (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ.toTameChar))
     (liftResidueChar (D.twistModulus ϑ 2) D.chiMLocal ϑ.toTameChar j)
     i.matrix (thirdExchangeKernel (bases := bases) ϑ j i g)
 
@@ -176,10 +187,10 @@ section GoodFormRapidDecay
 
 open Matrix Rows Function Exchange
 open NumberField (InfinitePlace)
-variable {P : Parameters} {D : Data P} {j : D.LiftIndex}
+variable {P : Parameters} {D : AdmissibleData P} {j : D.LiftIndex}
 
 /-- A good form `F` on `W_j`, as a function on `U(W_j)`, lies in `ThetaLift.Rows.rapidOfLevel` for every
-level `a` divisible by `New.Data.piM`: it is automorphic of level `a` and rapidly decreasing. -/
+level `a` divisible by `AdmissibleData.piM`: it is automorphic of level `a` and rapidly decreasing. -/
 lemma goodForm_mem_rapidOfLevel (F : D.GoodForm (D.spaceW j))
     {a : NumberField.RingOfIntegers D.E} (ha : D.piM ∣ a) :
     (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) ∈ rapidOfLevel (D.spaceW j) a := by
@@ -195,6 +206,6 @@ lemma goodForm_mem_rapidOfLevel (F : D.GoodForm (D.spaceW j))
 
 end GoodFormRapidDecay
 
-end New.Data
+end AdmissibleData
 
 end

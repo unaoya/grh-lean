@@ -41,7 +41,7 @@ explicit tail bound. Related work: Muić, Fourier coefficients of automorphic fo
 discrete series, 2015; Miličić, Asymptotic behavior of matrix coefficients of the discrete series,
 1977; Wallach, Real Reductive Groups II, 1992.
 
-See `New.BesselPoincare.LocalBesselSystems` for related work.
+See `BesselPoincare.LocalBesselSystems` for related work.
 -/
 
 open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil

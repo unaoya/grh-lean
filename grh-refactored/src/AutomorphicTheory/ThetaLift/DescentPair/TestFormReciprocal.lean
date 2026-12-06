@@ -17,12 +17,14 @@ open IsUltrametricDist ProductFormula
 
 @[expose] public section
 
+
+
 namespace ThetaLift
 
 open Real Submodule
 
 /-- The ratio of an algebraic part to the squared norm of a lift.
-The former name `New.Data.untwistedNormMultiplier` referred to the integral
+The former name `AdmissibleData.untwistedNormMultiplier` referred to the integral
 algebraic part of the empty-row pair and the norm of the untwisted main lift. -/
 noncomputable def algebraicPartDivNormSq {V : Type} [Norm V]
     (algebraicPart : ℂ) (φ : V) : ℂ :=

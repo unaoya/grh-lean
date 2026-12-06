@@ -67,6 +67,9 @@ end ThetaLift.SiegelWeil
 
 @[expose] public section
 
+
+open Exchange
+
 open PoincareMap
 
 open NumberFields.FinPlace in

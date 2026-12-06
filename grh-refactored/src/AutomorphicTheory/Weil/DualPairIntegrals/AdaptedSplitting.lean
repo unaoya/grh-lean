@@ -57,6 +57,7 @@ end UnitaryGroups.Exchange.IsOrthoIntegral
 
 @[expose] public section
 
+
 open Matrix in
 /-- Restricting the Gram matrix `Mᴴ * J * M` to the rows and columns chosen by `e` gives the Gram
 matrix of the columns of `M` chosen by `e`. -/

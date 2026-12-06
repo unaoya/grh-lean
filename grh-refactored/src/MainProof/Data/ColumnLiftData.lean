@@ -55,17 +55,19 @@ public import AutomorphicTheory.ThetaLift.UpperRow.ColumnLiftData
 The column weights, spaces of finite lift parameters, and kernels specify the lifts in the upper chain.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 section LiftKernelDefs
 
-variable {P : Parameters} {D : Data P} (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ)
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ)
 
 /-- The column numbers `(columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))` and determinant exponents `D.lastEntry j` form a lift weight
 (`IsLiftWeight`) from `X_j = D.X j` to `X_{j+1}` along the exponent ⌊n_{j+1} / 2⌋ - κ_{j+1}. That
@@ -87,13 +89,30 @@ lemma isLiftWeight_columnCount (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) (c
         D.t_odd D.k_add_t_add_one_le_halfGap (firstRowExcessAt D.aPlaces D.a τ) (D.weight τ) j
     rw [h_entry, card_X, card_X, Int.natCast_ediv, Nat.cast_ofNat]
 
+/-- The chain character twisted by the source rank has the last entry of the next stage
+as its weight. -/
+lemma hasWeight_rankTwist_source :
+    (Weil.rankTwist (D.chainChar ϑ (j + 1)) (D.X j)).HasWeight
+      (D.lastEntry (j + 1)) (D.liftTamePart (ϑ.pow (j + 1)) (j + 1)) :=
+  ((D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist
+    (n := D.X j)).of_weight_eq (by grind [lastEntry, lastWeightEntryAt, card_X])
+
+/-- Twisting the chain character by the target rank shifts its weight by half that rank,
+rounded down. -/
+lemma hasWeight_rankTwist_target :
+    (Weil.rankTwist (D.chainChar ϑ (j + 1)) (D.X (j + 1))).HasWeight
+      (fun τ : D.Φ ↦ (Fintype.card (D.X (j + 1)) / 2 : ℕ) - D.liftWeight (j + 1) τ)
+      (D.liftTamePart (ϑ.pow (j + 1)) (j + 1)) := by
+  simpa only [sub_eq_add_neg] using
+    (D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist (n := D.X (j + 1))
+
 /-- The hermitian space Hom(X_j, X_{j+1}) of the standard definite spaces on the index sets X_j
 and X_{j+1}. -/
 abbrev homX : Space D.E (D.X (j + 1) × D.X j) (homSigns 1 1) :=
   (stdSpace D.E (D.X j)).hom (stdSpace D.E (D.X (j + 1)))
 
 /-- The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part
-(`New.Data.TameChar`). It goes from forms on X_j to forms on X_{j+1}, and its level on X_j is
+(`AdmissibleData.TameChar`). It goes from forms on X_j to forms on X_{j+1}, and its level on X_j is
 `D.levelX j`. Its two characters are the twists `Weil.rankTwist`, by the ranks of X_j and X_{j+1}, of
 `D.chainChar ϑ (j + 1)`, the product of `D.untwistedLiftChar (j + 1)` and ϑ^{j+1}. Derivatives are
 scaled by π_M times the period `P.jetScale D.towerExp`, where π_M is the conjugate of the integer
@@ -106,12 +125,10 @@ def liftKernel :
   -- Both characters are twists of `chainChar ϑ (j + 1)`, whose weight is
   -- `-D.liftWeight (j + 1)`; the twist by the rank `n_j` raises this weight to `lastEntry (j + 1)`.
   thetaKernel (D.isLiftWeight_columnCount j) (star ↑D.piMBar * P.jetScale D.towerExp)
-    (((D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist
-      (n := D.X j)).of_weight_eq (by grind [lastEntry, lastWeightEntryAt, card_X]))
-    (D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)).hasWeight_rankTwist (D.levelX j)
+    (D.hasWeight_rankTwist_source ϑ j) (D.hasWeight_rankTwist_target ϑ j) (D.levelX j)
 
 end LiftKernelDefs
 
-end New.Data
+end AdmissibleData
 
 end

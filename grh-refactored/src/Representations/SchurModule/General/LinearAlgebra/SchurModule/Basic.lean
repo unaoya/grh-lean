@@ -47,6 +47,7 @@ open FormalSeries MatrixAlgebra
 
 @[expose] public section
 
+
 namespace SchurModule
 
 variable {n : Type _} [Fintype n]

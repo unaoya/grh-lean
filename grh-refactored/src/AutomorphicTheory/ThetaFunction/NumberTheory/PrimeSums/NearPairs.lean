@@ -42,7 +42,7 @@ The character `chiK d` detects splitting. The quantities `piPrimeValuation d p` 
 * `ThetaFunction.gammaPrime_mul_weight_sub_weightPrimeSum`: the local identity relating the predicted
   valuation and the overlap of the weights.
 * `ThetaFunction.partnerMinAt_le_of_nearPair` bounds the overlap by the near pair and the tail.
-  `New.add_partnerErrors_le_padicValNat_ascFactorial` bounds the other terms by `v(B)` when `p ≤ k`.
+  `ThetaFunction.add_partnerErrors_le_padicValNat_ascFactorial` bounds the other terms by `v(B)` when `p ≤ k`.
 
 ## Relation to the literature
 
@@ -52,6 +52,7 @@ Source: undetermined. Legendre's formula for `v(n!)` is classical.
 open ClassField CyclotomicTower NumberFields ThetaFunction
 
 @[expose] public section
+
 
 open Finset Real Nat CyclotomicTower.Parameters
 
@@ -167,7 +168,7 @@ end CyclotomicTower.Parameters
 
 /-! ## The losses allowed in the sharpness bound -/
 
-namespace New
+namespace ThetaFunction
 
 open FormalSeries
 
@@ -249,7 +250,7 @@ lemma padicValNat_factorial_add_add_le_of_le_exp {L : ℝ} (hL : 0 ≤ L)
 /-- The number of loss factors from the scale and source rank. -/
 noncomputable abbrev _root_.ThetaLift.lossFactorCount (b : ℝ) (k : ℕ) : ℕ := ⌈6 * b / k⌉₊
 
-end New
+end ThetaFunction
 
 namespace ThetaFunction
 

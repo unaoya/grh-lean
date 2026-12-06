@@ -22,7 +22,7 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.GradedLiftLevels
 
 Two admissible arrow data can be joined and evaluated as a combination of glued translates.
 The evaluation uses the scale of the pair and the denominators of its row translations.
-The standard application to the whole chain is in `New.UpperBound.Seesaw.SeesawIdentity`.
+The standard application to the whole chain is in `UpperBound.Seesaw.SeesawIdentity`.
 
 `IsAdmissibleCombination v A q d p B z` expresses `z` as a finite combination of the `v x`
 for `x ∈ A`. The coefficients multiplied by `d` are integral away from `q`. Under `p`,
@@ -30,7 +30,7 @@ the sum of the absolute values of their images under any automorphism of ℂ is 
 
 ## Relation to the literature
 
-See `New.UpperBound.Seesaw.SeesawIdentity` for the unfolding and the references. Here the
+See `UpperBound.Seesaw.SeesawIdentity` for the unfolding and the references. Here the
 pairwise reconstruction gives a separate integrality estimate away from the conductor.
 In the standard application the finite denominator is a power of the residue matrix bound.
 -/
@@ -40,6 +40,9 @@ In the standard application the finite denominator is a power of the residue mat
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+
+open Exchange
 
 namespace ThetaLift.Seesaw
 

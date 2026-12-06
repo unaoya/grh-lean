@@ -38,6 +38,11 @@ end UnitaryGroups.Space.Splitting
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.Seesaw

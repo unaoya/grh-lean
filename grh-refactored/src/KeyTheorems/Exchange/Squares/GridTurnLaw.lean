@@ -14,6 +14,10 @@ open DiscreteSeries Exchange Finset Fintype Function Matrix MatrixAlgebra
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.GridCorner

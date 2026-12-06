@@ -13,6 +13,9 @@ open NumberField NumberFields UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 /-- Construct the Hermitian space of a grid node and offset from the spaces on the lower first

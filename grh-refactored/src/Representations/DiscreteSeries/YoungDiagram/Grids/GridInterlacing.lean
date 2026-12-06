@@ -16,6 +16,7 @@ open SchurModule
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries
@@ -41,7 +42,7 @@ lemma gridSignsAt_eq_one {I : Type} {r k t i j : ℕ}
   simp only [gridSignsAt, gridSignsOnBlocks]
   rcases gridBlockEquivAt number t z i j x with (⟨n, hn⟩ | y) | y
   · have h_le : n + 1 - k ≤ j := by grind [Bool]
-    simp [New.Data.entrySign_eq_neg_one_pow, h_le, ← two_mul]
+    simp [AdmissibleData.entrySign_eq_neg_one_pow, h_le, ← two_mul]
   all_goals rfl
 
 /-- The initial base entries alternate up to the next entry of the target parameter. -/
@@ -66,7 +67,7 @@ private lemma diagonalInterlacing_base {k weight halfGap t : ℕ}
     simp [liftWeightAt, shiftedWeightAt]
     omega
   rw [sum_range_succ, sum_range, sum_range, mem_Icc]
-  simp only [h_falling, h_rising, New.Data.sum_ite_lt_sub_two_mul, New.Data.sum_ite_lt_add_two_mul, h_next]
+  simp only [h_falling, h_rising, AdmissibleData.sum_ite_lt_sub_two_mul, AdmissibleData.sum_ite_lt_add_two_mul, h_next]
   omega
 
 /-- The doubled entries at the diagonal node alternate between the two grids. Counting
@@ -88,9 +89,9 @@ lemma gridParameterOnBlocks_diagonal_interlace
   let g (n y : ℤ) : ℤ := max 0 (min n ((y - x) / 2))
   -- the counts over the blocks `A, A - 2, …` and `A, A + 2, …` of length `n`
   have h_falling (A : ℤ) (n : ℕ) : ∑ b : Fin n, φ (A - 2 * b) = g n (A + 1) :=
-    New.Data.sum_ite_lt_sub_two_mul x A n
+    AdmissibleData.sum_ite_lt_sub_two_mul x A n
   have h_rising (A : ℤ) (n : ℕ) : ∑ b : Fin n, φ (A + 2 * b) = g n (A + 2 * n - 1) :=
-    New.Data.sum_ite_lt_add_two_mul x A n
+    AdmissibleData.sum_ite_lt_add_two_mul x A n
   -- the counts on `Y^m_m` and on `Ỹ^m_m`, for a base of `Y` with `r` entries
   let countY (r m : ℕ) : ℤ := ∑ n ∈ range r, φ (2 * targetParameterAt k weight halfGap n) +
     ∑ l ∈ range m, g t (2 * liftWeightAt weight halfGap (l + 1) + t) + ∑ l ∈ range m,
@@ -116,14 +117,14 @@ lemma gridParameterOnBlocks_diagonal_interlace
             Icc (φ (2 * targetParameterAt k weight halfGap (k - 1 + (m + 1))))
               (φ (2 * targetParameterAt k weight halfGap (k - 1 + m))) := by
         simp only [targetParameterAt_sub_one_add _ _ _ _ h_pos]
-        exact New.Data.max_min_succ_sub_max_min_mem_Icc x (by omega) (by omega) (by omega)
+        exact AdmissibleData.max_min_succ_sub_max_min_mem_Icc x (by omega) (by omega) (by omega)
       have h_up : g t (2 * liftWeightAt weight halfGap (m + 1) + t) - g (t - 1)
         (2 * liftWeightAt weight halfGap (m + 1) + t - 1) ∈
           Icc (φ (-(2 * targetParameterAt k weight halfGap (k - 1 + m)) - 1))
             (φ (-(2 * targetParameterAt k weight halfGap (k - 1 + (m + 1))) - 1)) := by
         simp only [targetParameterAt_sub_one_add _ _ _ _ h_pos]
         simpa only [sub_add_cancel, ← add_sub_assoc] using
-          New.Data.max_min_succ_sub_max_min_mem_Icc x (n := t - 1)
+          AdmissibleData.max_min_succ_sub_max_min_mem_Icc x (n := t - 1)
             (c := 2 * liftWeightAt weight halfGap (m + 1))
             (by omega) (by omega) (by omega)
       simp only [countY, countYTilde, ← add_assoc, sum_range_succ, mem_Icc] at ih h_down h_up ⊢

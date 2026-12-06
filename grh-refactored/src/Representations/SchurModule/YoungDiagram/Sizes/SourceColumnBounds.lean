@@ -6,6 +6,7 @@ public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 
 @[expose] public section
 
+
 namespace SchurModule
 
 /-- Three times the initial lift weight plus the number of height-one columns is bounded by

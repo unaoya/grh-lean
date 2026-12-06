@@ -15,13 +15,15 @@ open AutomorphicForm CyclotomicTower NumberFields
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 section
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
+variable {P : Parameters} {D : AdmissibleData P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
 /-- The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. -/
 abbrev IntegralSourceForm : Submodule embValRing D.SourceForm :=
@@ -29,6 +31,6 @@ abbrev IntegralSourceForm : Submodule embValRing D.SourceForm :=
 
 end
 
-end New.Data
+end AdmissibleData
 
 end

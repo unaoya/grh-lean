@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.Data.Box.UnfoldingBox
+public import KeyTheorems.PoincareMap.BesselSeriesData.Box.UnfoldingBox
 
 /-!
 # Measurability of boxed points

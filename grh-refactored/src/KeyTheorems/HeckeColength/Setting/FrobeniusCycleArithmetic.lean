@@ -18,6 +18,7 @@ open MatrixAlgebra
 @[expose] public section
 
 
+
 /-- The natural representative of a difference after subtracting one, shifted back by one.
 The former `HeckeColength.FrobeniusCycle.one_add_val_sub_one_sub` computed exponents for a cycle of ring maps. -/
 @[simp]

@@ -52,6 +52,9 @@ end UnitaryGroups.Space
 
 @[expose] public section
 
+open Weil
+
+
 open NumberField Complex ComplexConjugate Pointwise
 
 namespace ThetaFunction

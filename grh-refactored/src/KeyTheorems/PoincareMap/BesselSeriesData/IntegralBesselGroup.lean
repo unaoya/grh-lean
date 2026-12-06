@@ -1,7 +1,7 @@
 module
 
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
-public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
+public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 

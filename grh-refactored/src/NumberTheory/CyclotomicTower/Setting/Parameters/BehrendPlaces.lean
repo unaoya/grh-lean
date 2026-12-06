@@ -18,7 +18,9 @@ end CyclotomicTower.Parameters
 
 @[expose] public section
 
-namespace New
+open CyclotomicTower
+
+namespace CyclotomicTower
 
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
@@ -318,4 +320,4 @@ lemma _root_.CyclotomicTower.Parameters.sparsePlaces_spec (P : Parameters) {s n 
       exact h_card
     _ = #T * W ^ 6 := by ring
 
-end New
+end CyclotomicTower

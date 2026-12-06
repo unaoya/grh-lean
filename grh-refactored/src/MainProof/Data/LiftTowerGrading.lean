@@ -11,16 +11,18 @@ public import AutomorphicTheory.AutomorphicForm.Spaces.LiftTowerGrading
 The space `Y_k` has definite part `X_k` and a string indexed by the remaining basis vectors.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open WeilData NeZero
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The grading of `Y_k` as `X_k` plus a string of length `2 ϱ + 1 - k`, indexed by
 `D.indexEquivY k`. As `D.m = 2 ϱ + 2`, the hypothesis says `k < D.m` and the length is
@@ -33,17 +35,17 @@ def gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1 := by omega) :
       simp [ne, ne_zero_of_differentIdeal_eq_span P.differentIdeal_eq_span_deltaE,
         ← coe_star_ringOfIntegers, P.star_deltaE, j_ne_zero]⟩
 
-end New.Data
+end AdmissibleData
 
 @[expose] public section
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Seesaw WeilData NeZero
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 open Fintype
 
@@ -67,6 +69,6 @@ lemma card_Y_m : card (D.Y D.m) = D.n D.m - 1 :=
 abbrev lastGrading {M : ℕ} (e : D.m = M) : Grading (D.spaceY M) D.N (D.InitIndex M) 0 :=
   e ▸ Grading.ofIsStd D.isStd_spaceY_last D.lastIndexEquiv.symm (by simp [ne])
 
-end New.Data
+end AdmissibleData
 
 end

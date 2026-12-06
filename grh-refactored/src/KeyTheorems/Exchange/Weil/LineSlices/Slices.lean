@@ -61,8 +61,9 @@ namespace UnitaryGroups.Space.Splitting
 end UnitaryGroups.Space.Splitting
 namespace UnitaryGroups.Space.Splitting.IsAdapted
 end UnitaryGroups.Space.Splitting.IsAdapted
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+open Weil
+end Exchange
 namespace Weil.Exchange.ReadsAt
 end Weil.Exchange.ReadsAt
 
@@ -308,46 +309,46 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n n' r r' : Type} {p : Ty
   {t' : r' → ℤˣ} {W : Space E n s} {W' : Space E n' s'} {T : Space E r t} {T' : Space E r' t'}
   {F : Type} [V : SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F}
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 /-- A chosen continuous additive section of `π` that takes `π x` to `idem S * x`, where `idem S` is
 the idempotent of `𝔸f E` that is 1 at the places of `S` and 0 elsewhere
 (`ReadsAt.continuous_lift_and_apply_lift`). -/
 def _root_.Weil.Exchange.ReadsAt.lift (h : ReadsAt S π) : F →+ 𝔸f E := h.exists_section.2.choose
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
 lemma _root_.Weil.Exchange.ReadsAt.continuous_lift_and_apply_lift (h : ReadsAt S π) :
     Continuous h.lift ∧ (∀ y : F, π (h.lift y) = y) ∧ ∀ x : 𝔸f E, h.lift (π x) = idem S * x :=
   h.exists_section.2.choose_spec
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
 lemma _root_.Weil.Exchange.ReadsAt.continuous_lift (h : ReadsAt S π) : Continuous h.lift :=
   h.continuous_lift_and_apply_lift.1
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
 lemma _root_.Weil.Exchange.ReadsAt.apply_lift (h : ReadsAt S π) (y : F) : π (h.lift y) = y := by
   obtain ⟨-, h_section, -⟩ := h.continuous_lift_and_apply_lift
   exact h_section y
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
 lemma _root_.Weil.Exchange.ReadsAt.lift_apply (h : ReadsAt S π) (x : 𝔸f E) : h.lift (π x) = idem S * x := by
   obtain ⟨-, -, h_idem⟩ := h.continuous_lift_and_apply_lift
   exact h_idem x
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 /-- The additive character `y ↦ selfDualAddChar E (σ y)` of `F` (`selfDualAddChar E` is the
 character of `𝔸f E` for which `Ô E` is self-dual), where `σ = h.lift` is a chosen section of `π`
 with `σ (π x) = idem S * x`. -/
 def _root_.Weil.Exchange.ReadsAt.ψ (h : ReadsAt S π) : AddChar F ℂ := (selfDualAddChar E).compAddMonoidHom h.lift
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 lemma _root_.Weil.Exchange.ReadsAt.psi_apply (h : ReadsAt S π) (z : 𝔸f E) : h.ψ (π z) = selfDualAddChar E (idem S * z) :=
   congrArg (selfDualAddChar E) (h.lift_apply z)
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 /-- If `π` reads the components at `S`, the induced character `h.ψ` of `F` has conductor the ring
 of integers `O`: it is continuous, and `h.ψ (t * ·)` is trivial on `O` exactly for `t ∈ O`. -/
 lemma _root_.Weil.Exchange.ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) : HasIntegralConductor h.ψ := by
@@ -368,7 +369,7 @@ lemma _root_.Weil.Exchange.ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) :
           rw [← map_mul, h.psi_apply, mul_mul_mul_comm, idem_mul_self]
       _ = 1 := h_triv (idem S * u) ((h.mem_iff u).1 hs)
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] [DecidableEq p] in
 /-- If `π : 𝔸f E →+* F` reads the components at `S`, then applying it coordinatewise carries the
 Haar measure of finite adelic vectors (mass one on the integral vectors), restricted to the
@@ -397,7 +398,7 @@ lemma _root_.Weil.Exchange.ReadsAt.measurePreserving_comp (h : ReadsAt S π) :
       isOpen_integralBox.measurableSet h_lift (.univ_pi fun _ ↦ isCompact_O.measurableSet)
   simpa [volume_O, volume_pi, latticeMeasure_stdLattice] using h_proportional
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 open scoped Classical in
 /-- Suppose that at the points with coordinates `(π x, z, y)` in the frame `D.frameAt 1 u` a
 continuous function `Φ` is the product of the `f i (z i)`, cut off to `O`, times `Ψ y`. Then the
@@ -589,7 +590,7 @@ lemma IntegralFrame.stdDatum_blocks (A : IntegralFrame F m n b) (G : Matrix a (b
     mul_fromCols,
     A.blocks_mul_K k l w, hI, hL]
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 open scoped Classical in
 /-- Orthogonality of characters: the integral of `t ↦ h.ψ (c * t)` over `O` is `1` if `c` lies in
 `O` and `0` otherwise, since `h.ψ` has conductor `O` and `O` has volume one. -/
@@ -600,7 +601,7 @@ lemma _root_.Weil.Exchange.ReadsAt.setIntegral_psi_mul (h : ReadsAt S π) (c : F
     setIntegral_char (ν := volume) (M := O.toAddSubgroup) isOpen_O (χ := fun t ↦ h.ψ (c * t))
       fun s t ↦ by rw [mul_add, h.ψ.map_add_eq_mul]
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
 /-- A finite adele `c` is integral exactly when it is integral off `S` and its conjugate, on the
 conjugate of `S` (read by `π (star c)`), and on `S` (read by `π c`). -/
@@ -614,7 +615,7 @@ lemma _root_.Weil.Exchange.ReadsAt.mem_Ô_iff (h : ReadsAt S π) (c : 𝔸f E) :
   · exact hw.elim (h_on w) (h_conj w)
   · exact h_off w hw
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 open scoped Classical in
 /-- Let `Φ` be a Schwartz–Bruhat function, and write `y` for the finite part of `x`. Suppose that
 on the matrices `w` whose first block in the frame of `D` is `π y`, the function `Φ` is `G` of the

@@ -11,6 +11,7 @@ end AutomorphicForm.Rows
 
 @[expose] public section
 
+
 namespace AutomorphicForm.Rows
 open MatrixAlgebra.Rows
 

@@ -10,6 +10,9 @@ open AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields ThetaL
 
 @[expose] public section
 
+
+open Rows
+
 namespace DiscreteSeries
 
 /-- `2 * parameter v q = hcParameter d κ r v q` for a numbered parameter that

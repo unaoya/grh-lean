@@ -41,7 +41,7 @@ Notions from other files:
 Source: new. The Bessel function of the filling data as one integral over R(F_∞), shown for this
 proof.
 
-For the second moments of the Poincaré series, see `New.PoincareMap.SecondMoment.Moments`.
+For the second moments of the Poincaré series, see `PoincareMap.SecondMoment.Moments`.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil

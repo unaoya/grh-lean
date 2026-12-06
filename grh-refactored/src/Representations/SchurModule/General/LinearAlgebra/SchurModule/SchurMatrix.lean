@@ -68,6 +68,7 @@ end MatrixAlgebra.FitsRanks
 
 @[expose] public section
 
+
 namespace SchurModule
 
 open MvPolynomial Finset Matrix «GL» Submodule Equiv Fintype Function Sigma

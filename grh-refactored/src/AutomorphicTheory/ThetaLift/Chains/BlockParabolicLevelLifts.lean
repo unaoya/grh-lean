@@ -20,6 +20,9 @@ open AutomorphicForm DiscreteSeries MatrixAlgebra NumberFields SchurModule Unita
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift
@@ -38,7 +41,7 @@ local notation "Y" => BlockIndex R T m
 local notation "H" => blockParabolicResidueLevel S.placeAt (blockNumber (R := R) (T := T) m)
 
 /-- Lift the prescribed matrix on the first block at the chosen places, with identity reduction
-on the other blocks and at the twist places. The previous name `New.Data.firstBlockLift`
+on the other blocks and at the twist places. The previous name `AdmissibleData.firstBlockLift`
 referred to this lift on the terminal space of the lower theta chain. -/
 def liftFirstBlockResidue (s : S.ChosenGL R) :
     stdLevel E Y :=

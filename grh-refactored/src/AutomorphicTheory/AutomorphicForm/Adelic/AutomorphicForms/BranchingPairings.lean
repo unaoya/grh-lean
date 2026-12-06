@@ -17,6 +17,7 @@ open Analysis DiscreteSeries DiscreteSeries.Exchange FormalSeries MatrixAlgebra 
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm

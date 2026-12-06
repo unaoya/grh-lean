@@ -13,9 +13,13 @@ The reciprocal combines the modulus factor, the integral value of the empty-row
 pair, and the coefficient of the main-pair test form.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
@@ -27,11 +31,11 @@ open Matrix Fintype Real Finset IsUltrametricDist Rows ThetaLift.LValueData Subm
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open CriticalPair
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- Multiply the inverse squared main-pair norm by
 `ϑ.normQ ^ (card (RankOneIndex p.z) - 1)`, the untwisted empty-row value,
@@ -44,6 +48,6 @@ noncomputable def normalizedMainPairReciprocal {j : D.LiftIndex} {p q : D.Critic
       ϑ.toTameChar (D.levelPlaces ϑ.toTameChar)
       (p.mul_tamePart_eq_one_off_levelPlaces ϑ.toTameChar) (D.piMBar : ℂ))
 
-end New.Data
+end AdmissibleData
 
 end

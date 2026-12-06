@@ -7,7 +7,7 @@ public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
 /-!
 # The one-sided criterion for a zero-free half-plane
 
-`New.LFunction_ne_zero_of_primeRemainder_le`: an eventual upper bound `R_q(x) ≤ x ^ (β - 1)` for the
+`ClassField.LFunction_ne_zero_of_primeRemainder_le`: an eventual upper bound `R_q(x) ≤ x ^ (β - 1)` for the
 remainder of a sum over prime powers `≡ 1` mod `q` with weights depending on a prime `d`, for all
 `d` of a suitable class, excludes zeros `s ≠ 1` of the `L(s, ψ)`, `ψ` mod `q`, in `re s > β`.
 
@@ -32,6 +32,7 @@ open ClassField MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 open Complex Filter Nat Real Set MeasureTheory Topology
 
 /-- **One-sided criterion.** Let `q₀` be a positive even integer, let `d₀` be prime to `q₀`, and let `β > 1/2`. Suppose that for each prime `d ≡ d₀` mod `q₀` the remainder
@@ -39,7 +40,7 @@ open Complex Filter Nat Real Set MeasureTheory Topology
 for all large `x`; here `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q₀` and `0` otherwise, and
 `c = re (logDerivMean d q₀ 1)`. Then `L(s₀, ψ) ≠ 0` for every character `ψ` modulo `q₀` and every
 `s₀ ≠ 1` with `re s₀ > β`. -/
-theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 2 ∣ q₀) {d₀ : ℕ}
+theorem ClassField.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 2 ∣ q₀) {d₀ : ℕ}
     (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)
     (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →
       ∀ᶠ x : ℝ in atTop, primeRemainder d q₀ x ≤ x ^ (β - 1))

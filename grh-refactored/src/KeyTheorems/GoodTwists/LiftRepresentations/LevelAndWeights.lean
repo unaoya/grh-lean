@@ -18,6 +18,9 @@ end GoodTwists.Selmer
 @[expose] public section
 
 
+open Rows
+
+
 namespace GoodTwists.Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 

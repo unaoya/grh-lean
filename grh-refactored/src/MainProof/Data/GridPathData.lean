@@ -11,6 +11,7 @@ public import AutomorphicTheory.ThetaLift.Grid.PathData
 public import AutomorphicTheory.ThetaLift.Grid.EdgeCharacters
 public import AutomorphicTheory.ThetaLift.Grid.GridPeriodTransfer
 public import KeyTheorems.Exchange.Squares.SquareLaw
+public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleData
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.StackedDeterminant
 public import MainProof.Data.ComparisonData
 public import MainProof.Data.ExchangeModuli
@@ -76,7 +77,7 @@ public import KeyTheorems.ChainVolume.GridPaths.PathData
 
 This file sets up the two grids of hermitian spaces attached to admissible data `D` and an `m`-fold
 twist `ϑ`. A node is a triple `(z, a, b)`: the space `Y^a_b` for `z = false` and `Ỹ^b_a` for
-`z = true`. The element `ϖ = π_M = New.Data.piM`, of norm `M`, generates the product of the chosen
+`z = true`. The element `ϖ = π_M = AdmissibleData.piM`, of norm `M`, generates the product of the chosen
 places, and `Q` denotes the ideal product over the twist places `ϑ.Q`. This file defines the moduli of the grids, the
 spaces, characters, levels and moves at the nodes and edges, then functions on tuples of matrices
 and the periods formed with them.
@@ -96,21 +97,21 @@ and the periods formed with them.
 
 ## Main definitions and results
 
-* `New.Data.gridModulus`: the modulus `M ϑ = 𝔟 Q` with `𝔟 = ϖ ^ D.natB`. For the twist `1` it is `𝔟`
-  (`New.Data.gridModulus_one_ideal`).
-* `New.Data.liftMove`, `New.Data.transposedMove`: the theta lift `(a, b) → (a + 1, b)` and the
+* `AdmissibleData.gridModulus`: the modulus `M ϑ = 𝔟 Q` with `𝔟 = ϖ ^ D.natB`. For the twist `1` it is `𝔟`
+  (`AdmissibleData.gridModulus_one_ideal`).
+* `AdmissibleData.liftMove`, `AdmissibleData.transposedMove`: the theta lift `(a, b) → (a + 1, b)` and the
   transposed lift `(a, b + 1) → (a, b)` with a single matrix as finite datum.
 * `ThetaLift.IsGridPathDatum`: functions of a matrix per edge of a path that are equivariant at the inner
   nodes and under the level `𝔟` at `Ỹ^m_0`, vanish unless the vertical edges (those whose character
   carries the twist) carry split injective matrices, and take sums of few roots of unity as values.
-* `New.Data.gridPeriod`, `ThetaLift.GridPeriodProportionalTo`: the period of path data, and the relation
+* `AdmissibleData.gridPeriod`, `ThetaLift.GridPeriodProportionalTo`: the period of path data, and the relation
   `Ψ ∝ Ξ`.
 
 Notions from other files:
 * `NumberFields.Modulus`: a nonzero ideal of O_E prime to its complex conjugate.
-* `New.Data.MFoldTwist`: a twist ϑ whose tame part has ψ_wⁿ non-trivial for all w in Q and
+* `AdmissibleData.MFoldTwist`: a twist ϑ whose tame part has ψ_wⁿ non-trivial for all w in Q and
   1 ≤ n ≤ m.
-* `New.Data.GridIndex`, `New.Data.gridSigns`, `New.Data.gridParam`: the index set of a basis, the
+* `AdmissibleData.GridIndex`, `AdmissibleData.gridSigns`, `AdmissibleData.gridParam`: the index set of a basis, the
   signs of the hermitian form and twice the parameter of the type at a node with an offset o; the
   grids have o = 0.
 * `ThetaLift.Exchange.IsEdgeFamily`: a family of characters over two pairs of conjugate cuspidal types
@@ -121,20 +122,26 @@ Notions from other files:
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
 
 open Exchange
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 /-!
 ## The moduli and levels of the grids
 
-* `New.Data.triangleModulus`: the modulus of the transposed lifts between the nodes `(0, b)`, whose
+* `AdmissibleData.triangleModulus`: the modulus of the transposed lifts between the nodes `(0, b)`, whose
   datum is the indicator of an inclusion matrix: `𝔪₀ = ϖ Q` in grid `Y` and `𝔟 = ϖ ^ D.natB` in
   grid `Ỹ`. It divides the grid modulus by the two triangle ideal inclusions.
 -/
@@ -143,7 +150,7 @@ section GridModuli
 
 open Ideal Quotient
 
-variable {P : Parameters} {D : Data P} (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m))
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m))
 
 /-- `D.natB` is nonzero. -/
 instance instNeZeroNatB : NeZero D.natB := .of_pos D.nat_le_of_hasLogBound
@@ -172,12 +179,12 @@ lemma gridModulus_one_ideal : (D.gridModulus 1).ideal = span {D.gridLevelGen} :=
       (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star D.levelPrime_prime D.levelPrime_injective) hw)
     D.natB
 
-/-- The twist whose places divide `New.Data.triangleModulus`: `ϑ` in the grid `false`, the trivial
+/-- The twist whose places divide `AdmissibleData.triangleModulus`: `ϑ` in the grid `false`, the trivial
 twist in the grid `true`. -/
 abbrev triangleTwist (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) : Bool → (ClassField.MFoldTwist D.E (D.M * D.N) D.m) := fun z ↦ z.rec ϑ 1
 
 variable (D) in
-/-- The exponent of the chosen places in `New.Data.triangleModulus`: `1` in the grid `false`,
+/-- The exponent of the chosen places in `AdmissibleData.triangleModulus`: `1` in the grid `false`,
 `D.natB` in the grid `true`. -/
 abbrev triangleExponent : Bool → ℕ := fun z ↦ z.rec 1 D.natB
 
@@ -186,7 +193,7 @@ instance instNeZeroTriangleExponent (z : Bool) : NeZero (D.triangleExponent z) :
   cases z <;> infer_instance
 
 /-- The modulus at the nodes `(0, b)` of grid `z` (the triangle of that grid), used for the
-transposed lifts `New.Data.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of
+transposed lifts `AdmissibleData.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of
 the places of `ϑ`, if `z` is false, and `𝔟 = ϖ ^ D.natB` if `z` is true. Here `ϖ = D.piM`. -/
 abbrev triangleModulus (z : Bool) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) : Modulus D.E :=
   (D.levelPlaces (triangleTwist ϑ z).toTameChar).levelModulus (D.triangleExponent z)
@@ -197,8 +204,8 @@ lemma gridModulus_ideal_le_triangleModulus_ideal (z : Bool) :
   ThetaLift.gridModulusIdeal_le_triangleIdeal (D.levelPlaces ϑ.toTameChar)
     (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus z ϑ) rfl rfl z
 
-/-- Reduction from the residue ring of `New.Data.gridModulus` = ϖ^b Q to that of
-`New.Data.triangleModulus`, which is ϖQ for z false and ϖ^b for z true, with b = `D.natB`. -/
+/-- Reduction from the residue ring of `AdmissibleData.gridModulus` = ϖ^b Q to that of
+`AdmissibleData.triangleModulus`, which is ϖQ for z false and ϖ^b for z true, with b = `D.natB`. -/
 abbrev reduceToTriangle (z : Bool) :
     NumberField.RingOfIntegers D.E ⧸ (gridModulus ϑ).ideal →+*
       NumberField.RingOfIntegers D.E ⧸ (triangleModulus z ϑ).ideal :=
@@ -218,7 +225,7 @@ section GridDefs
 
 open Matrix Fintype Exchange Space
 
-variable {P : Parameters} {D : Data P} (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) {z : Bool} {i j a b : ℕ} (c : Bool)
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) {z : Bool} {i j a b : ℕ} (c : Bool)
   (l : ℕ) (n : Type) [Fintype n]
 
 /-! ### Spaces, types, characters and levels -/
@@ -249,12 +256,12 @@ abbrev gridChar : AutChar D.E :=
 
 /-- The order of the general linear group of the node `(0, n)` modulo `triangleModulus z ϑ`. -/
 abbrev triangleGLCard (z : Bool) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) (n : ℕ) : ℕ :=
-  card (GL (D.GridIndex z 0 n) (D.triangleModulus z ϑ).ResidueRing)
+  ThetaLift.Exchange.gridTriangleGLCard (A := D.RowIndex) (t := D.t) z (D.triangleModulus z ϑ) n
 
 /-- The index set at `(z, a, b)` is `D.GridIndex z a b`. -/
 abbrev NodeIndex (p : GridNode) : Type := D.GridIndex p.1 p.2.1 p.2.2
 
-/-- The forms of level `𝔟`, the principal level of `New.Data.gridLevelGen`, at the node
+/-- The forms of level `𝔟`, the principal level of `AdmissibleData.gridLevelGen`, at the node
 `(true, 0, i)`, the space `Ỹ^i_0`. For `i = m` these are the forms at the start of every path. -/
 abbrev GridLevelForm (i : ℕ) : Submodule ℂ (D.GridForm true 0 i) :=
   (D.gridSpace 0 true 0 i).levelFormSubmodule (kernelPair (D.gridParam true 0 0 i) (D.gridSigns true 0 0 i) true)
@@ -277,7 +284,7 @@ lemma isConjKernelPair_gridKernel (h_le : i ≤ D.m ∧ j ≤ D.m) :
   exact (Nat.mul_le_mul_left 500 (Nat.pow_le_pow_left h_rank 3)).trans
     (D.nat_le_of_hasLogBound : 500 * (2 * D.n D.m) ^ 3 ≤ D.gap)
 
-/-- The character `New.Data.gridChar` has weight `D.gridWeight c l n`, which is the exponent of `υ`
+/-- The character `AdmissibleData.gridChar` has weight `D.gridWeight c l n`, which is the exponent of `υ`
 in it (`⌊card n / 2⌋` or `⌈card n / 2⌉`) minus `D.liftWeight (l + 1)`. Its tame part
 `ThetaLift.gridLiftTamePart` is the family of residue characters `ω ^ (l + 1)`, `ω = D.chiMLocal`, times
 the tame part of `ϑ ^ (l + 1)` if `c` is true. -/
@@ -286,7 +293,7 @@ instance gridChar_hasWeight :
   have h_weight : (fun τ : D.Φ ↦ gridWeightAt c (card n)
       (D.liftWeight 0 τ + (l + 1) * D.gap)) = D.gridWeight c l n := by
     funext τ
-    rw [← D.liftWeight_add 0, Nat.zero_add, New.Data.gridWeight, gridWeightAt]
+    rw [← D.liftWeight_add 0, Nat.zero_add, AdmissibleData.gridWeight, gridWeightAt]
   rw [← h_weight]
   exact gridLiftChar_hasWeight D.chiZero_hasWeight D.chiM_hasWeight D.gap ϑ.toTameChar c l (card n)
 
@@ -333,15 +340,15 @@ abbrev liftMove
 
 end GridDefs
 
-end New.Data
+end AdmissibleData
 
 section
 
-open New.Exchange Space
+open ThetaLift.Exchange Space
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
-namespace New.Data
+namespace AdmissibleData
 
 /-- The period of a conjugate form on `Y^j_j` and a form on `Ỹ^j_j` along `U(Y^j_j) → U(Ỹ^j_j)`. The
 second form is translated by a real point `g` of `U(Ỹ^j_j)` and, on the added line, by the `j`-th
@@ -378,7 +385,7 @@ abbrev gridPeriod (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : (ClassField.MFoldTwist D
       (fun a i ↦ transposedMove (D := D) (ϑ := x.1) (z := true) (a := a) (b := i))
       (fun a i ↦ liftMove (D := D) (ϑ := x.1) (z := true) (a := a) (b := i)) x.2.2)
 
-end New.Data
+end AdmissibleData
 
 end
 

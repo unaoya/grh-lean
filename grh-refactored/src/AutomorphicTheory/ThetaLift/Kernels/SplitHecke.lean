@@ -15,6 +15,9 @@ open AutomorphicForm MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Kernel
 
 open Finset NumberField

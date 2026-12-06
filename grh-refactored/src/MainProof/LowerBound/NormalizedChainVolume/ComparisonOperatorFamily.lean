@@ -57,18 +57,32 @@ lattices at every twist.
 -/
 
 open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductFormula Weil
-open New.Rows
+open ThetaLift.Rows Rows ThetaLift.Rows ThetaLift.Rows
 
 @[expose] public section
 
-namespace New.Data
+open GoodTwists
+
+open ChainVolume
+
+open ThetaLift
+
+open GoodTwists.Selmer Selmer Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
+namespace AdmissibleData
 
 open AutChar Finset Module Real Submodule LevelPlaces.LevelForm
 open ThetaLift UnitaryGroups NumberField ComplexConjugate Matrix Function DescentPair Rows
   LinearMap Space _root_.Exchange GoodTwists.Selmer _root_.Selmer
 open scoped ComplexOrder NumberFields.HasFiniteType
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- A lift index gives a nonzero tame-character power with the chosen support. -/
 private lemma chiMLocal_zpow_liftIndex_ne_one_iff_isChosen (j : D.LiftIndex) (w : FinPlace D.E) :
@@ -192,11 +206,11 @@ private lemma eq_zero_of_orthogonal_carrierTrace
     h_carrierHol h_orth h_period_approx
 
 /-- The carrier splitting for the descent pair at a specified stage and twist. -/
-noncomputable abbrev comparisonCarrierSplitting (D : Data P) (j : D.LiftIndex)
+noncomputable abbrev comparisonCarrierSplitting (D : AdmissibleData P) (j : D.LiftIndex)
     (ϑ : ClassField.Twist D.E (D.M * D.N)) :=
   DividedSplitting.ofCarrierIndices (D.descentPair ϑ j) D.basisNumber (fun _ ↦ rfl) j.property.2
-    (New.Rows.rowRank_add_nine_mul_m_add_one_le_blockLength (D := D))
-    (New.Rows.hasColumnsBelow_carrierFactors j ϑ)
+    (ThetaLift.Rows.rowRank_add_nine_mul_m_add_one_le_blockLength (D := D))
+    (ThetaLift.Rows.hasColumnsBelow_carrierFactors j ϑ)
 
 open ThetaLift UnitaryGroups NumberField ComplexConjugate Matrix Function DescentPair Rows
   LinearMap Space _root_.Selmer in
@@ -484,7 +498,7 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
       (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar)
       (Exchange.firstFactorChar (ThetaLift.liftChar D.chiZero D.chiM D.gap ϑ.toTameChar j) D.t D.k j)
       (D.twistModulus ϑ 2) (D.untwistedModulus 2)
-      (New.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ.toTameChar))
+      (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ.toTameChar))
       (Exchange.liftResidueChar (D.twistModulus ϑ 2) D.chiMLocal ϑ.toTameChar j)
       w i.matrix hw i.rowChoice.classRep D.weight (Exchange.RowChoice.rows i.rowChoice)
       (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1) order σ
@@ -514,7 +528,7 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
         (stdSpace (P.E D.towerExp) (Fin j))
         (stdSpace (P.E D.towerExp) (FirstFactorIndex D.RowIndex D.m j))).1
       unfold leftSideSeriesScale Exchange.leftSideSeriesScaleAt
-      simp [New.Rows.modKernelScaleAt_ne_zero _ _ P hδ, NeZero.ne D.chosenGroupOrder,
+      simp [ThetaLift.Rows.modKernelScaleAt_ne_zero _ _ P hδ, NeZero.ne D.chosenGroupOrder,
         (stackedMinorDenominator_bounds j).1.ne', ← norm_pos_iff, h_phase]
     have h := (V 1).injective_scaledAdjoint_classProductMap_comp_thetaLift
       ((D.M : ℝ) ^ (V 1).denominatorExponent)
@@ -578,7 +592,7 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
       have h_result := Exchange.leftSideSeriesScale_spec_of_targetParameter
         (P := P) (s := D.towerExp) (δ := D.M ^ 2) (n := D.RowIndex)
         (k := D.k) (t := D.t) (halfGap := D.halfGap) (width := 12 * D.m + 1) (count := q)
-        D.chosenGroupOrder 𝔪 (D.untwistedModulus 2) (New.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ))
+        D.chosenGroupOrder 𝔪 (D.untwistedModulus 2) (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ))
         (Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j) (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar)
         D.weight (Exchange.RowChoice.rows i)
         (Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j)
@@ -602,7 +616,7 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
       refine (h_result (fun _ ↦ isKernelPolydiscRadius_M_sq hn_le_M)
         (fun hQ ↦ modKernelConjugateBound_le_exp_x₁ h_added h_first hn_le_M (h_trivial hQ))
         (by simpa only [← sub_eq_add_neg, firstFactorChar_weight_eq_neg_card_detIndex,
-          Data.reducedHalfGap] using! hν)
+          AdmissibleData.reducedHalfGap] using! hν)
         h_detCount (fun _ φ ↦ ?_)).2
       simpa only [Nat.cast_pow] using! firstFactorSize_sq_le_exp rfl hn hn_le_M H_pos H_le φ
   let frame := comparisonFrameArchLogBound (Fintype.card (InfinitePlace D.E)) D.t D.gap
@@ -687,7 +701,7 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
         ⟨descentPair_tamePart_chosenPlace_pow_q₂_eq_one j ϑ, by
           intro c hc i
           change c ∈ D.goodTupleFamilies at hc
-          rw [New.Data.goodTupleFamilies] at hc
+          rw [AdmissibleData.goodTupleFamilies] at hc
           have h_parts := (Fintype.mem_piFinset_map_piCurry_symm
             (A := fun i w ↦ Polynomial
               (ResField (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime ⟨i, w⟩)))
@@ -730,4 +744,4 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
       exact fun _ ↦ h_mem
   exact h_all.mono_logBound (comparisonOperator_rounding_le j)
 
-end New.Data
+end AdmissibleData

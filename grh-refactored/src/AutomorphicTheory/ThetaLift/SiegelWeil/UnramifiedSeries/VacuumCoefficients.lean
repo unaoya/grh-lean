@@ -56,6 +56,9 @@ end NumberFields.FinPlace
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.SiegelWeil

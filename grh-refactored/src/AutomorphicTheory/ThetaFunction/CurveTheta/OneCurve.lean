@@ -37,6 +37,7 @@ open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
 open Nat PowerSeries
 
 namespace ThetaFunction

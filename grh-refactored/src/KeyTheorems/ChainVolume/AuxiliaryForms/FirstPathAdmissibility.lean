@@ -19,6 +19,11 @@ open AutomorphicForm ClassField MatrixAlgebra NumberFields ThetaLift UnitaryGrou
 
 @[expose] public section
 
+
+open Exchange
+
+open Rows
+
 noncomputable section
 
 namespace ThetaLift

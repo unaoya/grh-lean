@@ -276,7 +276,7 @@ section RealFrame
 open Matrix
 
 namespace PoincareMap
-section  -- declarations of `New.Shape`
+section  -- declarations of `Shape`
 open MatrixAlgebra.Shape
 open MatrixAlgebra.Shape
 

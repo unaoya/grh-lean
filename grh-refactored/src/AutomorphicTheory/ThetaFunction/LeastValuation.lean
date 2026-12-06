@@ -13,6 +13,7 @@ open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries M
 
 @[expose] public section
 
+
 namespace ThetaFunction.CMLattice
 
 open MvPowerSeries Finset Nat

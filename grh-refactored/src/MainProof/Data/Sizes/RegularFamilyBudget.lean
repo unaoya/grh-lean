@@ -4,13 +4,15 @@ public import MainProof.Data.Defs
 
 /-! # The logarithmic denominator budget of the regular family -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
 
-variable {P : Parameters} (D : Data P)
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The bound `projectionDenominatorLogBudget = f a log³ b / (m k)` for the sum over all primes of the
 logarithmic denominator bounds. The numerator is `D.errorUnit`, with `f` the number of infinite
@@ -20,4 +22,4 @@ The former name `denominatorBudget` referred to the total allowance used for the
 denominator estimates. -/
 noncomputable abbrev projectionDenominatorLogBudget : ℝ := D.errorUnit / (D.m * D.k)
 
-end New.Data
+end AdmissibleData

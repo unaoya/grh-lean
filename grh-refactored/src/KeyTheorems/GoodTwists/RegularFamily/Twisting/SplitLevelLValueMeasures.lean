@@ -17,6 +17,10 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 @[expose] public section
 
 open GoodTwists
+
+open Rows
+
+open GoodTwists
 open Selmer Submodule GaloisRep Polynomial Multiset Finset Real
 
 namespace ClassField.CriticalPair

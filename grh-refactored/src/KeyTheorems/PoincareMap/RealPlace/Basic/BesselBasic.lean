@@ -42,7 +42,7 @@ Notions from other files:
 Source: new. Bessel systems at a real place and elementary bounds for the filling argument, shown
 for this proof.
 
-References on Bessel functions and kernels are in `New.BesselPoincare.LocalBesselSystems`; references on
+References on Bessel functions and kernels are in `BesselPoincare.LocalBesselSystems`; references on
 the decay of discrete series coefficients are in `KeyTheorems.PoincareMap.RealPlace.CutTailBound`.
 -/
 

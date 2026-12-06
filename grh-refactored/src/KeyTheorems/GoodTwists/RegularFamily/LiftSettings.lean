@@ -11,6 +11,9 @@ open AutomorphicForm ClassField CyclotomicTower MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
+open Rows
+
 open FiniteGL
 
 namespace GoodTwists.Selmer
@@ -25,7 +28,7 @@ variable {E r n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
 
 /-- Allowed labels that include a primitive one above each level prime give a
 lift setting when the tame character has the prescribed order.
-Formerly `New.Selmer.isLiftSetting_descentPair`. -/
+Formerly `Selmer.isLiftSetting_descentPair`. -/
 theorem isLiftSetting_of_allowedLabels {O : DescentPair E r n}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
     (h_level : O.toLevelPlaces = L) (h_places : Set.range O.chosenPlace = places)
@@ -62,8 +65,8 @@ theorem isLiftSetting_of_allowedLabels {O : DescentPair E r n}
 /-- Labels grouped by the two level primes give a lift setting if each group contains
 a primitive label and the original tame character is killed by the prescribed power.
 The twist is trivial on the chosen places because its support lies in the other family.
-Formerly `New.Selmer.exists_isMainSummand_descentPair` and
-`New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial` supplied these facts separately. -/
+Formerly `Selmer.exists_isMainSummand_descentPair` and
+`Selmer.range_goodLift_le_span_hasLiftHeckePolynomial` supplied these facts separately. -/
 theorem isLiftSetting_of_groupedAllowedLabels {O : DescentPair E r n} {a : ℕ}
     {I : Fin 2 → Type} {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
     (index : (Σ k, I k) ≃ O.ChosenIndex) (ϑ : ClassField.TameChar E a)
@@ -95,7 +98,7 @@ theorem isLiftSetting_of_groupedAllowedLabels {O : DescentPair E r n} {a : ℕ}
     rw [h_at, ← pow_mul, mul_comm j.val exponentOrder, pow_mul, h_order i, one_pow]
 
 /-- Labels `X - 1` give a lift setting in rank one if the tame character is
-nontrivial at each chosen place. Formerly `New.Selmer.isLiftSetting_mainPair`. -/
+nontrivial at each chosen place. Formerly `Selmer.isLiftSetting_mainPair`. -/
 theorem isLiftSetting_of_degreeOneLabels {O : DescentPair E Unit n}
     (h_level : O.toLevelPlaces = L) (h_places : Set.range O.chosenPlace = places)
     (h_twist : ∀ w ∈ places, ψ w = 1)
@@ -120,7 +123,7 @@ theorem isLiftSetting_of_degreeOneLabels {O : DescentPair E Unit n}
 
 /-- Rank-one labels give a lift setting when the original tame power is nontrivial at
 each chosen place and the twist is supported on the other family. Formerly
-`New.Selmer.mainPairSummandRep_spec` and `New.Selmer.denominatorLe_span_normalizedPairLift`
+`Selmer.mainPairSummandRep_spec` and `Selmer.denominatorLe_span_normalizedPairLift`
 verified the conditions separately. -/
 theorem isLiftSetting_of_ramified_degreeOneLabels {O : DescentPair E Unit n} {a : ℕ}
     (ϑ : ClassField.TameChar E a) (h_level : O.toLevelPlaces = L)
@@ -167,7 +170,7 @@ private lemma range_chosenPlace_of_levelGeneratorIndex
 /-- Allowed labels grouped above the divisors of a level generator give a lift setting with its
 residue character. Each prime index comes from the corresponding fibre of chosen places, and the
 residue character has the prescribed order there.
-Formerly `New.Selmer.isLiftSetting_of_goodTupleFamilies` checked these facts for the standard level. -/
+Formerly `Selmer.isLiftSetting_of_goodTupleFamilies` checked these facts for the standard level. -/
 theorem isLiftSetting_of_levelGeneratorAllowedLabels
     {E r n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     [Fintype r] [DecidableEq r] [Fintype n]

@@ -9,6 +9,7 @@ open FormalSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 section Rescale
 
 open MvPowerSeries

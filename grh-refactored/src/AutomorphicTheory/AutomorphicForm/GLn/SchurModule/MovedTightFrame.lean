@@ -15,6 +15,7 @@ open ComplexConjugate DiscreteSeries FormalSeries MatrixAlgebra NumberFields Sch
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]

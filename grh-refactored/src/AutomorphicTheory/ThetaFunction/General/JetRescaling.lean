@@ -9,6 +9,7 @@ open FormalSeries MatrixAlgebra
 
 @[expose] public section
 
+
 open MvPolynomial
 
 namespace ThetaFunction

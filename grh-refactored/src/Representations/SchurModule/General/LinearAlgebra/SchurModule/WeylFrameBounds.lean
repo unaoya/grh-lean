@@ -15,6 +15,7 @@ open Finset FormalSeries Real
 
 @[expose] public section
 
+
 namespace SchurModule
 
 /-- If the ranks are at most `t` and at every height there are at most `g` columns,

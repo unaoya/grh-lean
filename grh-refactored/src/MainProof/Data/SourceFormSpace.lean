@@ -11,9 +11,11 @@ public import MainProof.Data.SourceLevel
 The forms on `X_j` have the given column and last-entry weights. Source forms are the algebraic forms fixed by `D.levelX 0`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
@@ -21,15 +23,15 @@ section ColumnDefs
 
 open Matrix Finset Subgroup Ideal Fintype
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The source forms on `X₀`, fixed by the initial level `D.levelX 0`. -/
 abbrev SourceForm :=
   levelSpace (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0)) (D.levelX 0) 1
 
-end New.Data
+end AdmissibleData
 
 end ColumnDefs
 

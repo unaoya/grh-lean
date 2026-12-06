@@ -15,11 +15,14 @@ open ClassField NumberFields PadicHodge ProductFormula ThetaLift UnitaryGroups W
 
 @[expose] public section
 
+
+open Rows
+
 namespace ThetaLift.Selmer
 
 /-- The projection to `Z` is cleared by an operator with controlled determinant.
 On test forms the projection to each specified lift line has bounded pairing.
-This generalizes `New.Data.HasProjectionAndPairingBounds`. -/
+This generalizes `AdmissibleData.HasProjectionAndPairingBounds`. -/
 structure HasProjectionAndPairingBounds
     {E r n Pair : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -41,7 +44,7 @@ structure HasProjectionAndPairingBounds
 
 /-- At each prime and power, the twist satisfies the inverse-ratio bound and the two
 projection bounds for the supplied lift spaces and main-pair vectors.
-This generalizes `New.Data.HasPrimewiseTwistBounds`. -/
+This generalizes `AdmissibleData.HasPrimewiseTwistBounds`. -/
 structure HasPrimewiseTwistBounds
     {E r n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]

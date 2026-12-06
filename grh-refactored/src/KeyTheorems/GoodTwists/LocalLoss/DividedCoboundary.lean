@@ -23,6 +23,9 @@ end GoodTwists.Selmer
 @[expose] public section
 
 
+open Rows
+
+
 open Period Lift Module Submodule crysCocycles NeZero LinearMap DistribSMul
 
 open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in

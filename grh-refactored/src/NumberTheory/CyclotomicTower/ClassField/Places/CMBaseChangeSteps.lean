@@ -10,6 +10,7 @@ open Analysis MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 namespace CyclotomicTower
 
 open NumberField

@@ -20,6 +20,9 @@ open AutomorphicForm ClassField NumberFields SchurModule ThetaLift UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace UnitaryGroups.Grading

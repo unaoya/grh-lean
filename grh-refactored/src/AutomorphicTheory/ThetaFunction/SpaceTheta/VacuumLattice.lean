@@ -14,10 +14,10 @@ open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields Un
 
 @[expose] public section
 
+
 namespace ThetaFunction
 end ThetaFunction
 namespace CyclotomicTower.Parameters
-open ThetaFunction
 
 open NumberField Valued
 

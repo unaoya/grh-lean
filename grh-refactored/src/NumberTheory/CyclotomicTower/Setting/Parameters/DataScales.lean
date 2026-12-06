@@ -19,7 +19,9 @@ end CyclotomicTower.Parameters
 
 @[expose] public section
 
-namespace New
+open CyclotomicTower
+
+namespace CyclotomicTower
 
 open Finset Behrend Real Filter NumberField ClassGroup NeZero
 
@@ -245,4 +247,4 @@ lemma exp_five_mul_log {x : ℝ} (hx : 0 < x) : exp (5 * log x) = x ^ 5 := by
 lemma rpow_div_six_pow_six (x : ℕ) (ε : ℝ) : ((x : ℝ) ^ (ε / 6)) ^ 6 = (x : ℝ) ^ ε := by
   simp [← rpow_mul_natCast x.cast_nonneg]
 
-end New
+end CyclotomicTower

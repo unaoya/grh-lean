@@ -10,6 +10,9 @@ end CyclotomicTower.Parameters
 
 @[expose] public section
 
+open Weil
+
+
 /-!
 # Archimedean bounds for jets
 
@@ -19,7 +22,7 @@ end CyclotomicTower.Parameters
 ## Relation to the literature
 
 The Galois law for theta functions is used in the form recorded in
-`New.ThetaFunction.Vacuum.GaloisConjugation`. The estimates here use the rescaled jets of
+`ThetaFunction.Vacuum.GaloisConjugation`. The estimates here use the rescaled jets of
 the finite Weil translates and express their conjugates by Gaussian integrals.
 -/
 

@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.Weil.Construction.ProductsAndTransport
 
 /-!
-# Data named by Schwartz–Bruhat functions: Heisenberg laws, transport, Weil action
+# AdmissibleData named by Schwartz–Bruhat functions: Heisenberg laws, transport, Weil action
 
 Let S be a set of finite places disjoint from its conjugate S̄. A Schwartz–Bruhat function Ψ above S
 names an operator `V.schrodingerOp S Ψ` on 𝒮(V). The box function names the projection P^S =
@@ -50,6 +50,7 @@ namespace UnitaryGroups.Space
 end UnitaryGroups.Space
 
 @[expose] public section
+
 
 noncomputable section
 

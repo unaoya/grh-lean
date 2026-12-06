@@ -24,11 +24,35 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries MatrixAl
 
 @[expose] public section
 
+open ChainVolume
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 open _root_.Exchange (CarrierIndex FlatIndex FirstFactorIndex AddedIndex firstFactorChar)
 
 noncomputable section
 
-namespace New.Rows
+namespace AdmissibleData
+end AdmissibleData
+
+namespace ThetaLift
+namespace Rows
+namespace IsModKernelScale
+open ThetaLift.Rows.IsModKernelScale
+end IsModKernelScale
+end Rows
+end ThetaLift
+
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open Matrix
 
@@ -57,9 +81,13 @@ private lemma norm_mul_transpose_le_one_of_isIntMatrix
       ‖σ (((γ : Matrix n n E) * Yᵀ) k i)‖ ≤ 1 := h_prod k i
   simpa [Matrix.mul_apply, mul_comm] using h_entry
 
-end New.Rows
+end Rows
+end ThetaLift
 
-namespace ThetaLift.Rows
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open NumberField (InfinitePlace)
 open Matrix MvPolynomial AutomorphicForm.Rows ComplexConjugate
@@ -105,7 +133,7 @@ lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one_of_integral_basis
   have h_rows := Exchange.constantRows_mul_transpose_eq_mul_fromBlocks_at (j := j) (r := r)
     κ rows Y (γ₁ : Matrix (FlatIndex m) (FlatIndex m) E) (γ₂ : Matrix (CarrierIndex m) (CarrierIndex m) E)
   have hY' (τ : InfinitePlace E) (i k : FlatIndex m) : ‖ιₚ (conj (Φ τ (Y' i k)))‖ ≤ 1 :=
-    New.Rows.norm_mul_transpose_le_one_of_isIntMatrix Y x h_basis ((ιₚ.comp conj).comp (Φ τ))
+    ThetaLift.Rows.norm_mul_transpose_le_one_of_isIntMatrix Y x h_basis ((ιₚ.comp conj).comp (Φ τ))
       hγ₁ i k
   have h_equiv := modKernelBilin_stackedDetProdCoords_change_basis κ e
     (Exchange.constantRows m j r κ rows Y) (Exchange.constantRows m j r κ rows Y')
@@ -115,7 +143,8 @@ lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one_of_integral_basis
   rw [← h_equiv, ← weylGauge_embFin, Representation.self_inv_apply, weylGauge_le_one_iff _ hγ]
   exact h_int _ hΓ _ hγ Y' hY'
 
-end ThetaLift.Rows
+end Rows
+end ThetaLift
 
 open Matrix Finset ThetaLift.Rows in
 /-- Each summand of the added datum is a value of a finite additive character,
@@ -193,15 +222,19 @@ lemma _root_.AutomorphicForm.Rows.weylNormSq_smul_stdClassSum_stdClassSum_le
   rw [weylNormSq_comp_smul]
   exact (mul_le_mul_of_nonneg_left (sqrt_le_iff.1 h_sum).2 (sq_nonneg _)).trans h_size
 
-namespace New.Rows
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open NumberField (InfinitePlace)
 open Matrix MvPolynomial ThetaLift.Rows
 
+open ThetaLift.Rows.IsModKernelScale in
 /-- A normalized constant kernel is integral when its source point is integral
 and its source character has weight zero. Translate the target by a rational
 point before applying the estimate for integral points. -/
-lemma IsModKernelScale.norm_le_one_constant_of_integral_source
+lemma _root_.ThetaLift.Rows.IsModKernelScale.norm_le_one_constant_of_integral_source
     {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
     {P : Parameters} {s δ : ℕ} {c : ℂ} (hc : IsModKernelScale L N P s δ 0 c)
     {a b : AutChar (P.E s)} {eb : InfinitePlace (P.E s) → ℤ}
@@ -222,9 +255,10 @@ lemma IsModKernelScale.norm_le_one_constant_of_integral_source
   exact hc.norm_le_one ha hb h_modulus h_datum (isHomogeneous_one _ _) hp
     h_integral hγ (one_mem _)
 
+open ThetaLift.Rows.IsModKernelScale in
 /-- When both characters have weight zero, the source may also be translated
 to an integral point. -/
-lemma IsModKernelScale.norm_le_one_constant_of_weight_zero
+lemma _root_.ThetaLift.Rows.IsModKernelScale.norm_le_one_constant_of_weight_zero
     {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
     {P : Parameters} {s δ : ℕ} {c : ℂ} (hc : IsModKernelScale L N P s δ 0 c)
     {a b : AutChar (P.E s)}
@@ -244,9 +278,13 @@ lemma IsModKernelScale.norm_le_one_constant_of_weight_zero
   rw [← h_inv]
   exact hc.norm_le_one_constant_of_integral_source ha hb h_modulus h_datum hp hγ h
 
-end New.Rows
+end Rows
+end ThetaLift
 
-namespace New.Data
+namespace ChainVolume
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 open Real Matrix Finset Rows MvPolynomial Ideal ComplexConjugate Sum Fintype NeZero RingHom
 
@@ -257,7 +295,7 @@ squared norm for the positive definite Hermitian form of the Gram matrix. Let `�
 automorphism of ℂ. Suppose that the `σ`-conjugates of the values of `v` on a set `S` have norm at
 most `B`. Suppose also that a linear form `θ` has `‖σ (θ Q)‖ ≤ C` for every homogeneous `Q` of
 degree `n` with `‖σ (Q z)‖ ≤ B` on `S`. Then the `σ`-conjugate of `θ ∘ v` has norm at most `C`. -/
-private lemma sqrt_weylNormSq_comp_le_of_eval_le {T N ι : Type} [Fintype T] [DecidableEq T] [Fintype N]
+private lemma _root_.AdmissibleData.sqrt_weylNormSq_comp_le_of_eval_le {T N ι : Type} [Fintype T] [DecidableEq T] [Fintype N]
     [DecidableEq N] {κ : T → ℕ → ℕ} (σ : ℂ ≃+* ℂ) (θ : MvPolynomial ι ℂ →ₗ[ℂ] ℂ)
     {v : WeylIndex N κ → MvPolynomial ι ℂ} {n : ℕ} {S : Set (ι → ℂ)} {B C : ℝ}
     (hv_hom : ∀ l : WeylIndex N κ, (v l).IsHomogeneous n)
@@ -276,7 +314,7 @@ private lemma sqrt_weylNormSq_comp_le_of_eval_le {T N ι : Type} [Fintype T] [De
 /-- Bound the Weyl vector obtained by evaluating polynomial coordinates with a
 scaled theta kernel. Test the vector against unit dual vectors and use the
 kernel estimate on their homogeneous linear combinations. -/
-lemma _root_.New.Rows.IsModKernelScale.sqrt_weylNormSq_comp_modKernelBilin_le
+lemma _root_.ThetaLift.Rows.IsModKernelScale.sqrt_weylNormSq_comp_modKernelBilin_le
     {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
     {P : Parameters} {s δ d : ℕ} {c : ℂ} (hc : IsModKernelScale L N P s δ d c)
     {a b : AutChar (P.E s)} {ea eb : NumberField.InfinitePlace (P.E s) → ℤ}
@@ -301,6 +339,7 @@ lemma _root_.New.Rows.IsModKernelScale.sqrt_weylNormSq_comp_modKernelBilin_le
     hc.norm_map_le h_radius h_scale ha hb h_datum hQ σ hQ_le g h
   simpa [smul_eq_mul, mul_assoc] using norm_mul_le_of_le h_multiplier h_kernel
 
-end New.Data
+end
+end ChainVolume
 
 end

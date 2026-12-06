@@ -21,6 +21,9 @@ open AutomorphicForm ClassField NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open scoped NumberField

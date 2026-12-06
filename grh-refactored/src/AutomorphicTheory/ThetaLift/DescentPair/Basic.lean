@@ -18,6 +18,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 open Exchange
 
 open PoincareMap

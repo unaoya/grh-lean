@@ -11,11 +11,13 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries ProductFormula
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- `targetTwistedLattice D` is the twisted lattice of the target forms with lifts
 `D.Θ ϑ` at the terminal free levels. A twist `ϑ` is allowed at `p` when
@@ -31,6 +33,6 @@ def targetTwistedLattice : TwistedLattice D.TargetForm (MFoldTwist D.E (D.M * D.
     D.Θ (fun p ϑ ↦ p.Coprime ϑ.normQ)
     (fun ϑ g ↦ classAut_lastResidueLevel_eq_bot ϑ.toTameChar g)
 
-end New.Data
+end AdmissibleData
 
 end

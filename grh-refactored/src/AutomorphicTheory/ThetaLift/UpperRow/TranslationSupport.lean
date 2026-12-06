@@ -17,6 +17,9 @@ open AutomorphicForm CyclotomicTower NumberFields ThetaFunction UnitaryGroups We
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.Seesaw

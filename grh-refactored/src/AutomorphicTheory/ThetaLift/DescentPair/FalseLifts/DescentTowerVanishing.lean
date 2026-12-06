@@ -16,12 +16,16 @@ highest coefficient to every coefficient of the false lift.
 Source: undetermined. The induction uses the general hyperbolic-plane vanishing step.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
-namespace New.Rows
-end New.Rows
+namespace ThetaLift.Rows
+end ThetaLift.Rows
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open Exchange
 
@@ -29,7 +33,7 @@ open PoincareMap
 
 section MemberOrthogonality
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MeasureTheory ComplexConjugate Sum Fintype SiegelWeil Exchange Space DescentPair
@@ -164,6 +168,6 @@ lemma descentsVanish_hyperbolicSum {l₀ : NumberField.InfinitePlace E → r →
       (HasWeight.charUnramifiedAt rfl rfl) h_sph h_norm hy_hecke h_rank
   exact descentsVanish_hyperbolicSum_of_highestVector h_top ζ
 
-end New.Rows
+end ThetaLift.Rows
 
 end MemberOrthogonality

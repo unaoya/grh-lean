@@ -35,7 +35,7 @@ Notions from other files:
 
 ## Related modules
 
-See `New.UpperBound.Divisibility.LocalDivisibility` and
+See `UpperBound.Divisibility.LocalDivisibility` and
 `AutomorphicTheory.ThetaFunction.JetEstimates.Size` for the local lift bounds and the conjugate size bounds, respectively.
 -/
 
@@ -44,6 +44,9 @@ See `New.UpperBound.Divisibility.LocalDivisibility` and
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+
+open Exchange
 
 section OneLift
 

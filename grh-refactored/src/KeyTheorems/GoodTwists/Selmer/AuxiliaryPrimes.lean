@@ -42,10 +42,10 @@ Notions from other files:
 
 ## Relation to the literature
 
-Source: new. Data at auxiliary primes, anticyclotomic characters, slopes and ties, defined for this
+Source: new. AdmissibleData at auxiliary primes, anticyclotomic characters, slopes and ties, defined for this
 proof.
 
-See `New.GoodTwists.Twisting.TwistingTheorem` and `KeyTheorems.GoodTwists.Selmer.Descent` for related work.
+See `GoodTwists.Twisting.TwistingTheorem` and `KeyTheorems.GoodTwists.Selmer.Descent` for related work.
 -/
 
 open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
@@ -54,6 +54,9 @@ namespace GoodTwists.Selmer
 end GoodTwists.Selmer
 
 @[expose] public section
+
+
+open Rows
 
 open GoodTwists
 

@@ -70,12 +70,20 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries NumberFields Thet
 
 @[expose] public section
 
-namespace New.Data
+open ThetaLift
+
+open GoodTwists.Selmer
+
+open ThetaLift.Rows
+
+open Rows
+
+namespace AdmissibleData
 
 open Module Submodule
 open scoped ComplexOrder NumberFields.HasFiniteType
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 open ThetaLift UnitaryGroups
 
@@ -116,7 +124,7 @@ noncomputable section HeckeActionOnGoodForms
 
 open Submodule MonoidAlgebra Representation Gf Module ComplexOrder LinearMap DiscreteSeries
 
-variable {P : Parameters} (D : Data P) {s s' : D.RowIndex → ℤˣ}
+variable {P : Parameters} (D : AdmissibleData P) {s s' : D.RowIndex → ℤˣ}
 variable (V : Space D.E D.RowIndex s) (V' : Space D.E D.RowIndex s')
 
 /-- The Hecke algebra away from the level is the image of the spherical group-ring action. -/
@@ -233,4 +241,4 @@ theorem det_rallisOnGood_spaceW_eq (t : ClassField.TameChar D.E (D.M * D.N)) (j 
     (rallisOnGood t j (D.spaceW j)).det = (rallisOnGood t j (D.spaceY 0)).det :=
   (goodLiftStage_properties t j).2.2
 
-end New.Data
+end AdmissibleData

@@ -15,24 +15,26 @@ The chosen places above each of the two primes have the same cardinality as the
 infinite places. Their residue groups give the order bound used at the principal level.
 -/
 
-open New Analysis ClassField NumberField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField NumberField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Parameters Real Finset Subgroup Fintype Function Embedding
 
-variable {P : Parameters} {D : Data P} (i : Fin 2) {w : FinPlace D.E}
+variable {P : Parameters} {D : AdmissibleData P} (i : Fin 2) {w : FinPlace D.E}
 
 /-- The conjugated image of `piMBar` has norm the product of the two distinct
 level primes, which split completely in the tower field. -/
-lemma levelPrime_isSplitPrimeProductNorm (D : Data P) :
+lemma levelPrime_isSplitPrimeProductNorm (D : AdmissibleData P) :
     P.IsSplitPrimeProductNorm D.towerExp D.levelPrime D.piM :=
   ⟨D.levelPrime_prime, D.levelPrime_injective, D.levelPrime_modEq_one,
-    by simpa only [Fin.prod_univ_two, Data.M] using D.piM_mul_star⟩
+    by simpa only [Fin.prod_univ_two, AdmissibleData.M] using D.piM_mul_star⟩
 
 lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f :=
   card_abovePrimeDividing (D.levelPrime_modEq_one i)
@@ -48,7 +50,7 @@ lemma intValuation_piM (hπ_mem : D.piM ∈ w.asIdeal) :
 /-- The product, over the chosen places above `D.levelPrime 0` and `D.levelPrime 1`, of the orders
 of the groups `GL (r t)` over the residue fields, for the rank r = `D.r` and t = `D.t` = 5 r. It is
 a common multiple of the orders of the stabilisers in
-`New.Data.card_classAut_dvd_chosenGroupOrder`. -/
+`AdmissibleData.card_classAut_dvd_chosenGroupOrder`. -/
 def chosenGroupOrder : ℕ :=
   residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (D.r * D.t)
   deriving NeZero
@@ -93,10 +95,10 @@ instance : D.HasLogUpper (log D.chosenGroupOrder) (32 * D.logX) := by
   have h_size : (D.r * D.t : ℝ) ^ 2 * D.f * log D.M ≤ exp (32 * D.logX) :=
     D.le_of_hasLogBound
   have h_log : log D.chosenGroupOrder ≤ (D.r * D.t : ℝ) ^ 2 * D.f * log D.M := by
-    simpa only [Data.chosenGroupOrder, Data.M, Nat.cast_mul] using
+    simpa only [AdmissibleData.chosenGroupOrder, AdmissibleData.M, Nat.cast_mul] using
       log_residueLinearGroupOrder_le_of_levelProduct D.levelPrime_isSplitPrimeProductNorm (D.r * D.t)
   exact hasLogUpper_of_le_of_nonneg (h_log.trans h_size) (log_natCast_nonneg _)
 
-end New.Data
+end AdmissibleData
 
 end

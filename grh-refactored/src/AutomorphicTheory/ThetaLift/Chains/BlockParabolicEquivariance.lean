@@ -23,6 +23,9 @@ open AutomorphicForm DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace DiscreteSeries.BlockIndex

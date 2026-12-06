@@ -18,6 +18,8 @@ open Finset Matrix
 
 @[expose] public section
 
+
+
 namespace ThetaLift
 
 variable {R : Type*} [CommRing R] [Fintype R]
@@ -28,7 +30,7 @@ variable {R : Type*} [CommRing R] [Fintype R]
   [Module ℂ U₀] [Module ℂ U₁] [Module ℂ V₀] [Module ℂ V₁]
 
 /-- The weighted sum of the pairings along the first path is the pairing of the two weighted
-column sums. This is the finite sum in the former `New.Data.pairing_transposedChain_eq_sum`. -/
+column sums. This is the finite sum in the former `AdmissibleData.pairing_transposedChain_eq_sum`. -/
 lemma sum_firstPointDatum_pairing
     (ρ : ∀ z : Bool, R →+* A z) (m : ℕ)
     (reference : ∀ z i, Matrix (ι (z, 0, i + 1)) (ι (z, 0, i)) (A z))

@@ -60,22 +60,24 @@ The ramified source is spanned by integral forms whose projected lifts satisfy
 the archimedean bound for every translate.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters UnitaryGroups.Space Stirling
 
-variable {P : Parameters} (D : Data P) {scale : ℂˣ}
+variable {P : Parameters} (D : AdmissibleData P) {scale : ℂˣ}
 
 /-- The homomorphism g ↦ diag(g, 1) from the finite adelic unitary group on Y_m to that on X_m,
-relabelling along `New.Data.lastIndexEquiv`. -/
+relabelling along `AdmissibleData.lastIndexEquiv`. -/
 def borderU :
     U (1 : Matrix (RowStageIndex (D.n 0) D.t D.m D.m) (RowStageIndex (D.n 0) D.t D.m D.m) (𝔸f D.E)) →*
       U (1 : Matrix (D.InitIndex D.m ⊕ Unit) (D.InitIndex D.m ⊕ Unit) (𝔸f D.E)) :=
@@ -173,8 +175,8 @@ theorem span_setOf_normSqAt_projectedPoincare_le_eq_top (B : ℝ)
     have h_pi : ‖σ (star (D.piMBar : P.K).val)‖ ^ 2 = D.M :=
       norm_embedding_sq_of_mul_star_eq_natCast
         (σ.toRingHom.comp (ComplexEmbedding.conjugate P.K.val.toRingHom)) (a := (D.piMBar : P.K))
-        (by simpa [Data.M] using congrArg (algebraMap (𝓞 P.K) P.K) D.piMBar_mul_star)
-    simpa only [D.card_X, jetExponent, h_pi, columns, ThetaLift.jetRowSize, Data.jetSize] using!
+        (by simpa [AdmissibleData.M] using congrArg (algebraMap (𝓞 P.K) P.K) D.piMBar_mul_star)
+    simpa only [D.card_X, jetExponent, h_pi, columns, ThetaLift.jetRowSize, AdmissibleData.jetSize] using!
       sqrt_weylNormSq_schurJet_finHeisenbergOp_le_exp P D.towerExp
         (D.isLiftWeight_columnCount j) σ (star (D.piMBar : P.K).val) _ rfl D.a (t j) g g' ξ
   let exponent (τ : D.Φ) := branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ)
@@ -294,6 +296,6 @@ theorem span_setOf_normSqAt_projectedPoincare_le_eq_top (B : ℝ)
       congr 1
       ring
 
-end New.Data
+end AdmissibleData
 
 end

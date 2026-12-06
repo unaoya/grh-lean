@@ -12,6 +12,7 @@ so they act on the image of the good idempotent.
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm

@@ -13,9 +13,14 @@ Inserting an up block gives a correspondence of grid parameters and an edge fami
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+
+open Exchange
+
+open Rows
 
 noncomputable section
 

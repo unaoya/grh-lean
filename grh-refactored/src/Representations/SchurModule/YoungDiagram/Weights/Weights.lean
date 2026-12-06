@@ -9,6 +9,7 @@ open DiscreteSeries Finset
 
 @[expose] public section
 
+
 namespace SchurModule
 
 /-- The initial block contributes twice the long-row excess. Each added block contributes

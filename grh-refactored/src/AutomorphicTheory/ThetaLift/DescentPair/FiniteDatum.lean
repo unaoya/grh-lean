@@ -15,6 +15,11 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

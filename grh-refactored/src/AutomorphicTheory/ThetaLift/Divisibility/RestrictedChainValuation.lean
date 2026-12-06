@@ -11,6 +11,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 open Module Finset Submodule Real
 
 namespace CyclotomicTower.Parameters

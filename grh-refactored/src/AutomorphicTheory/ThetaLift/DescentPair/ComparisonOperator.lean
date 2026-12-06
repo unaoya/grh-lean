@@ -18,6 +18,9 @@ open AutomorphicForm DiscreteSeries MatrixAlgebra NumberFields ThetaLift Unitary
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.DescentPair
 
 open Space LevelPlaces LevelPlaces.LevelForm Submodule

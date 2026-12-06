@@ -10,6 +10,7 @@ open NumberFields
 
 @[expose] public section
 
+
 namespace NumberFields
 
 /-- The complex conjugate of an algebraic integer has p-adic norm at most one

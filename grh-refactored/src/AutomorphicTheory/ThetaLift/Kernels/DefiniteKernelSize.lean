@@ -13,11 +13,11 @@ This file studies the theta kernels `Weil.modKernelStdSpace` of a pair of standa
 `I_L`, `I_N`, whose real datum is determined by a polynomial `Q`. The kernels are evaluated at
 finite points. It bounds their finite-place valuations and the conjugates of homogeneous
 polynomial inputs on polydiscs, using the normalization in
-`New.ThetaLift.Kernels.DefiniteKernelScale`.
+`ThetaLift.Kernels.DefiniteKernelScale`.
 
 ## Main definitions and results
 
-* `New.Rows.IsModKernelScale`, `New.Rows.modKernelScale_spec`: after one
+* `ThetaLift.Rows.IsModKernelScale`, `ThetaLift.Rows.modKernelScale_spec`: after one
   normalising constant, kernels with `p`-integral input are `p`-integral and, under bounds on the
   sizes of the input, their conjugates are bounded.
 
@@ -37,9 +37,15 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open Weil
+
+open ThetaLift
+
+open Exchange
+
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MvPolynomial Real Fintype Finset Space Parameters RingHom NeZero
@@ -204,6 +210,6 @@ lemma modKernelScale_spec (L N : Type) [Fintype L] [DecidableEq L] [Fintype N]
     exact norm_map_modKernelScaleAt_mul_modKernelStdSpace_le ha hb hA hQ σ hρ hB g h
 
 
-end New.Rows
+end ThetaLift.Rows
 
 end

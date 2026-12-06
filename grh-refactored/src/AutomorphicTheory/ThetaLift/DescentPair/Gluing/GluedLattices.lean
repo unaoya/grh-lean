@@ -7,7 +7,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 # Divided lattices and block normalisation
 
 This file sets up the change of lattice at the chosen places for a divided splitting
-`V : New.Rows.DividedSplitting N m a O z` of `V = V″ ⊕ V°`. The congruence group consists of matrices that are `1` modulo `ϖ`. The block normalisation condition
+`V : ThetaLift.Rows.DividedSplitting N m a O z` of `V = V″ ⊕ V°`. The congruence group consists of matrices that are `1` modulo `ϖ`. The block normalisation condition
 expresses the datum at `γ⁻¹ x` as a sum over this group.
 
 Here `O` is a descent pair with the space `W = O.W` of rank `r`. `N` indexes `V″`, `m` indexes
@@ -23,13 +23,13 @@ handled through the integral matrix `ϖ γ⁻¹`.
 
 ## Main definitions and results
 
-* `New.Rows.DividedLattice`, `New.Rows.DividedLattice.reducedScaledInverse`: a point `γ` of G_f supported
+* `ThetaLift.Rows.DividedLattice`, `ThetaLift.Rows.DividedLattice.reducedScaledInverse`: a point `γ` of G_f supported
   at the chosen places such that `ϖ γ⁻¹` is integral, and the reduction of `ϖ γ⁻¹` modulo `ϖ²`.
-* `New.Rows.DividedSplitting.congruenceGroup`: the invertible `r × r` matrices modulo `ϖ²` that are
+* `ThetaLift.Rows.DividedSplitting.congruenceGroup`: the invertible `r × r` matrices modulo `ϖ²` that are
   `1` modulo `ϖ`.
-* `New.Rows.DividedSplitting.productForm`: the form supported on the class of `(h, h°) γ` with the
+* `ThetaLift.Rows.DividedSplitting.productForm`: the form supported on the class of `(h, h°) γ` with the
   product of two vectors as its value. The product of vectors is `AutomorphicForm.Rows.cartanProduct`.
-* `New.Rows.DividedSplitting.HasBlockNormalisation.indicator_eq_sum`: the datum at `γ⁻¹ x` is the
+* `ThetaLift.Rows.DividedSplitting.HasBlockNormalisation.indicator_eq_sum`: the datum at `γ⁻¹ x` is the
   sum of the translates of the product datum under the congruence group.
 
 Notions from other files:
@@ -53,9 +53,13 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 section DividedSplitting
@@ -481,6 +485,6 @@ end DividedSplitting
 
 end GluedForms
 
-end New.Rows
+end ThetaLift.Rows
 
 end

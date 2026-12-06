@@ -19,9 +19,13 @@ open AutomorphicForm ClassField CyclotomicTower MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
 open HeckeColength
 
 noncomputable section
+
+namespace AdmissibleData
+end AdmissibleData
 
 namespace Finset
 
@@ -200,7 +204,8 @@ private lemma notMem_levelFactors_of_prime_above
 
 end NumberFields
 
-namespace CyclotomicTower.Parameters
+namespace CyclotomicTower
+namespace Parameters
 
 open IsLocalization AtPrime NumberField
 
@@ -493,9 +498,11 @@ lemma isConjugateCoveringImage_firstConjugateImage_of_class_one
     (mem_image.2 ⟨_, h_mem, inducedPlace_neg_pow_mul_of_odd h_inert h_odd τ⟩)
     (star_ne_of_inert_of_even_order (p_mem_inducedPlace τ) h_inert h_even)
 
-end CyclotomicTower.Parameters
+end Parameters
+end CyclotomicTower
 
-namespace CyclotomicTower.Parameters
+namespace CyclotomicTower
+namespace Parameters
 
 open Finset ZMod Nat Parameters RingHom Module Real IsLocalization AtPrime NumberField
   ComplexConjugate
@@ -512,7 +519,7 @@ lemma coe_integralEmbeddingToward (σ : P.Φ s) (hσ : inducedPlace σ = l ∨ i
     (x : l.valuationSubringAtPrime (P.E s)) : (integralEmbeddingToward σ hσ x : ℂ) = embeddingToward l σ x :=
   rfl
 
-lemma _root_.New.Data.not_isUnit_natCast_embValRing : ¬IsUnit (p : embValRing) := by
+lemma _root_.AdmissibleData.not_isUnit_natCast_embValRing : ¬IsUnit (p : embValRing) := by
   rw [← mem_nonunits_iff, ← IsLocalRing.mem_maximalIdeal, Valuation.mem_maximalIdeal_iff]
   change ‖ιₚ (p : ℂ)‖ < 1
   simpa using norm_p_lt_one
@@ -528,7 +535,7 @@ private lemma dvd_integralEmbeddingToward_sub_pow (h_inert : chiK P.d p = -1) (h
   -- Reduce modulo `p`. It is enough to compare the two ring maps on the integers of `E`. There
   -- the automorphism `g` named by `-p ^ e` satisfies `g a ≡ (star a) ^ p ^ e`.
   have : CharP (embValRing ⧸ Ideal.span {(p : embValRing)}) p :=
-    CharP.quotient _ p New.Data.not_isUnit_natCast_embValRing
+    CharP.quotient _ p AdmissibleData.not_isUnit_natCast_embValRing
   let red : embValRing →+* embValRing ⧸ Ideal.span {(p : embValRing)} := Ideal.Quotient.mk _
   let j : 𝓞 (P.E s) →+* l.valuationSubringAtPrime (P.E s) := algebraMap _ _
   let ψ : 𝓞 (P.E s) →+* embValRing ⧸ Ideal.span {(p : embValRing)} :=
@@ -566,9 +573,13 @@ private lemma dvd_integralEmbeddingToward_sub_pow (h_inert : chiK P.d p = -1) (h
     rfl
   exact Ideal.mk_span_eq_iff_dvd_sub.1 (RingHom.congr_fun h_hom x)
 
-end CyclotomicTower.Parameters
+end Parameters
+end CyclotomicTower
 
-namespace New.Data
+namespace ThetaFunction
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 section Ring
 
@@ -576,11 +587,11 @@ open Finset ZMod Nat Parameters RingHom Module Real IsLocalization AtPrime Numbe
   ComplexConjugate
 
 /-- Square of the positive real root embedded in the complex numbers. -/
-private lemma complexSqrtPrime_sq (p : ℕ) : ((Real.sqrt p : ℂ) ^ 2) = p := by
+private lemma _root_.AdmissibleData.complexSqrtPrime_sq (p : ℕ) : ((Real.sqrt p : ℂ) ^ 2) = p := by
   exact_mod_cast Real.sq_sqrt (Nat.cast_nonneg p : 0 ≤ (p : ℝ))
 
 /-- The integral square root used in the Frobenius cycle. -/
-noncomputable def integralSqrtPrime (p : ℕ) [Fact p.Prime] [PadicPlace p] : embValRing :=
+noncomputable def _root_.AdmissibleData.integralSqrtPrime (p : ℕ) [Fact p.Prime] [PadicPlace p] : embValRing :=
   ⟨(Real.sqrt p : ℂ), by
     have h := natCast_mem embValRing p
     rw [← complexSqrtPrime_sq p] at h
@@ -588,9 +599,11 @@ noncomputable def integralSqrtPrime (p : ℕ) [Fact p.Prime] [PadicPlace p] : em
 
 end Ring
 
-end New.Data
+end
+end ThetaFunction
 
-namespace CyclotomicTower.Parameters
+namespace CyclotomicTower
+namespace Parameters
 
 open ComplexConjugate NumberField
 
@@ -610,11 +623,11 @@ noncomputable def frobeniusCycleOfPlaceOrbit {P : Parameters} {s p : ℕ} [Fact 
   frobExp := e
   embedding i := integralEmbeddingToward (t i) (ht_ind i)
   isEven i := decide (inducedPlace (t i) = l)
-  sqrtPrime := New.Data.integralSqrtPrime p
+  sqrtPrime := AdmissibleData.integralSqrtPrime p
   prime := Fact.out
   five_le_P := (P.five_le_of_chiK_ne_one Fact.out (by rw [h_inert]; decide)).trans
     (Nat.le_self_pow h_odd.pos.ne' p)
-  sqrtPrime_sq := by exact Subtype.ext (New.Data.complexSqrtPrime_sq p)
+  sqrtPrime_sq := by exact Subtype.ext (AdmissibleData.complexSqrtPrime_sq p)
   frobenius_congr i := by
     exact dvd_integralEmbeddingToward_sub_pow h_inert h_split h_odd (ht_succ i) _ _
   isEven_succ i := by
@@ -623,6 +636,7 @@ noncomputable def frobeniusCycleOfPlaceOrbit {P : Parameters} {s p : ℕ} [Fact 
   card_residueField := by
     rw [card_valuationResidueField_of_inert_of_even_order h_mem h_inert h_even, h_order, pow_mul]
 
-end CyclotomicTower.Parameters
+end Parameters
+end CyclotomicTower
 
 end

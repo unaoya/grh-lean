@@ -47,12 +47,13 @@ Notions from other files:
 Source: new. Part of the proof of `HeckeColength.FrobeniusCycle.elementary_divisors`, shown for
 this proof.
 
-See `New.UpperBound.Divisibility.LocalDivisibility` for related work.
+See `UpperBound.Divisibility.LocalDivisibility` for related work.
 -/
 
 open FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
+
 
 
 noncomputable section

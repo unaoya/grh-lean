@@ -71,15 +71,17 @@ The column diagrams at the standard lift stages contribute to the prime loss bud
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 public section
 
-namespace New.Data
+open Selmer
+
+namespace AdmissibleData
 
 open Finset Real
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 open Finset Real in
 /-- The bound for `diagramComparisonLoss` is the sum of the accumulated error, low-column
@@ -205,6 +207,6 @@ lemma liftDiagramComparisonLoss_le_at_smallNonsplit {p : ℕ} [q : Fact p.Prime]
     linarith [mul_le_mul_of_nonneg_left h_err (Nat.cast_nonneg (α := ℝ) D.f)]
   exact h_stage.trans_eq (by ring)
 
-end New.Data
+end AdmissibleData
 
 end

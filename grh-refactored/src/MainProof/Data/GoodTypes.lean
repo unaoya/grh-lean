@@ -13,9 +13,11 @@ The group is the product of the general linear groups at the chosen places of th
 two level primes. The good projector is the sum of the idempotents of the good types.
 -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 open FiniteGL
 
@@ -23,17 +25,17 @@ noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 section
 
 open Fintype
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
-/-- The finite group 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w (`New.Data.ChosenPlace`) above the
+/-- The finite group 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w (`AdmissibleData.ChosenPlace`) above the
 two level primes p₀ and p₁ (`D.levelPrime`), where 𝔽_w is the residue field at w and the r rows are
-indexed by `New.Data.RowIndex`. -/
+indexed by `AdmissibleData.RowIndex`. -/
 abbrev chosenGL : Type :=
   AutomorphicForm.residueLinearGroup D.RowIndex (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
 
@@ -50,7 +52,7 @@ def goodTupleFamilies :
 
 open scoped Classical in
 /-- The element e₀ of ℂ[𝖦]: the sum of the idempotents `FiniteGL.tupleIdem` over the families in
-`New.Data.goodTupleFamilies`. -/
+`AdmissibleData.goodTupleFamilies`. -/
 def e₀ :
     MonoidAlgebra ℂ ((i : (i : Fin 2) × D.ChosenPlace i) →
       GL D.RowIndex (ResField ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) ⟨i.fst, i.snd⟩))) :=
@@ -58,6 +60,6 @@ def e₀ :
 
 end
 
-end New.Data
+end AdmissibleData
 
 end

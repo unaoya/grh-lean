@@ -16,6 +16,7 @@ open MatrixAlgebra
 @[expose] public section
 
 
+
 namespace HeckeColength
 
 /-- For natural `r`, the labelling of the indices `b : Fin k` that is `0` if `b < r` and `1`

@@ -15,6 +15,9 @@ end ThetaLift.Selmer
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 

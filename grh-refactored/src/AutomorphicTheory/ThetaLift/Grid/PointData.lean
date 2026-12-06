@@ -16,6 +16,8 @@ open Finset Matrix MatrixAlgebra
 
 @[expose] public section
 
+
+
 namespace ThetaLift
 
 /-- The point datum at a reference matrix, pulled back along the ring homomorphism `ρ`. -/
@@ -29,7 +31,7 @@ variable {R R' : Type*} [CommRing R] [CommRing R'] [DecidableEq R']
 
 /-- The indicator that every matrix in the column from `(a, b)` to `(a, m)` reduces to its
 specified reference matrix. For the first column with standard inclusions, this specializes to
-the former `New.Data.columnPointDatum`. -/
+the former `AdmissibleData.columnPointDatum`. -/
 def columnPointDatum (ρ : R →+* R') (z : Bool) (a b m : ℕ)
     (reference : ∀ i, Matrix (ι (z, a, i + 1)) (ι (z, a, i)) R')
     (S : GridEdgeTuple R ι) : ℂ :=
@@ -74,7 +76,7 @@ lemma hasLeftInv_of_reducedPointDatum_ne_zero {R R' m n : Type*}
 
 /-- The point datum of the first path is the product of the point data of its two columns.
 Each column may reduce to its own residue ring. With the standard inclusions, this is the
-former `New.Data.firstPointDatum`. -/
+former `AdmissibleData.firstPointDatum`. -/
 def firstPointDatum {A : Bool → Type*} [∀ z, CommRing (A z)] [∀ z, DecidableEq (A z)]
     (ρ : ∀ z : Bool, R →+* A z) (m : ℕ)
     (reference : ∀ z i, Matrix (ι (z, 0, i + 1)) (ι (z, 0, i)) (A z))

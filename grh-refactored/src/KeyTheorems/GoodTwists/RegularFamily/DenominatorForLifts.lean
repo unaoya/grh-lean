@@ -14,6 +14,10 @@ open FiniteGL
 
 @[expose] public section
 
+open GoodTwists
+
+open Rows
+
 open ThetaLift.Selmer Real in
 /-- If the projection to `Z` has denominator at most `exp β` per dimension and
 source rank, the same operator clears it with any larger logarithmic allowance.
@@ -201,14 +205,14 @@ lemma span_isLiftGenerator_mem_invtSubmodule
 end LiftGenerators
 
 /-- Use the distinguished lift data at `x₀` and the ordinary lift data at other systems. -/
-def _root_.New.Selmer.liftGeneratorDataAtSystem {E : Type} [Field E] [CMType E] [WeilData E]
+def _root_.GoodTwists.Selmer.liftGeneratorDataAtSystem {E : Type} [Field E] [CMType E] [WeilData E]
     [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} (x x₀ : Isotypic (stdSpace E n) (O.columnCount, O.detExp))
     [Decidable (x = x₀)] (d₀ d : LiftGeneratorData p O) : LiftGeneratorData p O :=
   if x = x₀ then d₀ else d
 
-open New.Selmer (liftGeneratorDataAtSystem)
+open GoodTwists.Selmer (liftGeneratorDataAtSystem)
 
 section LiftGenerators
 
@@ -474,7 +478,7 @@ lemma exists_integral_projection_operator
 open NumberFields.Selmer in
 /-- A space spanned by lifts with labels and Hecke eigensystems is spanned by
 lift generators if each reference eigensystem has a main summand whose twist
-has short Selmer length. Formerly `New.Selmer.denominatorLe_range_goodLift`
+has short Selmer length. Formerly `Selmer.denominatorLe_range_goodLift`
 assembled this data for the standard space of good lifts. -/
 lemma le_span_liftGenerators_of_mainSummands
     {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]

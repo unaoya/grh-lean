@@ -64,9 +64,20 @@ The comparison of the two residue-ring levels in the columns uses the share of
 invertible matrices, which is preserved by the surjective local reduction map.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift GoodTwists
 
 @[expose] public section
+
+
+open Selmer
+
+open ThetaLift.Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 open GoodTwists
 
@@ -282,7 +293,7 @@ lemma diagonalPeterssonMap_eq_diagonalLinePeriod
   let : Module.Finite ℂ A := V.finite_levelSpace (hK false).left ⟨_, isOpen_levelOf⟩
   have h_smooth : IsSmoothRep ρ := isSmoothRep_formRep _ _
   let M := S.levelModulus depth false
-  have h_supported : M.places = Set.range S.chosenPlace := New.Rows.places_levelModulus_false
+  have h_supported : M.places = Set.range S.chosenPlace := ThetaLift.Rows.places_levelModulus_false
   have h_chosen (i : S.ChosenIndex) : a ∈ (S.chosenPlace i).asIdeal := by
     have hi : S.chosenPlace i ∈ M.places := h_supported ▸ ⟨i, rfl⟩
     have h_le : M.ideal ≤ (S.chosenPlace i).asIdeal := hi
@@ -312,7 +323,7 @@ lemma diagonalPeterssonMap_eq_diagonalLinePeriod
     have hv : v.val ∈ levelOf S.placeAt ⊥ := by
       refine S.levelOf_chosen_inf_trivialOn_twist_le ⟨hv_chosen, mem_trivialOn.2 ?_⟩
       rintro _ ⟨i, rfl⟩
-      exact New.Rows.atPlace_twistPlace_eq_one (S := S) (h_supported ▸ hv_supp) i
+      exact ThetaLift.Rows.atPlace_twistPlace_eq_one (S := S) (h_supported ▸ hv_supp) i
     have h_fix : W.formRep k' (U.block e ((u * v).val, 1)) φ.val = φ.val :=
       (φ.2 ⟨_, block_mem_principalLevel e huv (one_mem _)⟩).trans (one_smul ℂ φ.val)
     calc

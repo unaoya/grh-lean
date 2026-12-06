@@ -13,13 +13,17 @@ The normalized main-pair lift and level estimate are shared by the proof of
 existence and the normalized chain-volume bound.
 -/
 
-open New ClassField CyclotomicTower NumberFields ProductFormula ThetaLift
+open ClassField CyclotomicTower NumberFields ProductFormula ThetaLift GoodTwists
 
 @[expose] public section
 
-namespace New.Data
+open GoodTwists.Selmer Selmer Selmer
 
-variable {P : Parameters} (D : Data P)
+open ThetaLift.Rows
+
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The normalized lift vector for a main pair at the given stage and tame character. -/
 noncomputable abbrev regularMainPairLift (ϑ : ClassField.TameChar D.E (D.M * D.N))
@@ -35,4 +39,4 @@ lemma two_mul_rank_sq_lt_firstLevelPrime {k : ℕ} (hk : k ≤ 2 * D.n D.m) :
   exact Nat.two_mul_sq_lt_of_le (hk.trans (by omega : 2 * D.n D.m ≤ 4 * D.n D.m))
     D.nat_lt_of_hasLogBound
 
-end New.Data
+end AdmissibleData

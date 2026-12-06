@@ -17,6 +17,10 @@ open Analysis NumberFields ThetaFunction ThetaLift
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 noncomputable section
 
 /-- Every `p ∈ smallNonsplitPrimes d cutoff` is prime. -/
@@ -24,7 +28,7 @@ lemma ThetaFunction.prime_of_mem_smallNonsplitPrimes {d p : ℕ} [Fact d.Prime] 
     (hp : p ∈ smallNonsplitPrimes d cutoff) : p.Prime :=
   (Finset.mem_filter.1 hp).2.1
 
-namespace New
+namespace ThetaLift
 
 open Finset in
 /-- The loss at the marked places is the nonnegative part of the neighbor
@@ -318,6 +322,6 @@ lemma sum_primeLossByKind_mul_log_le
   rw [h_part]
   exact (add_le_add (add_le_add (add_le_add h_on h_off) h_exc) h_level_total).trans_eq (by ring)
 
-end New
+end ThetaLift
 
 end

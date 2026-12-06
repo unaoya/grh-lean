@@ -90,6 +90,7 @@ public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import MainProof.Data.ChainGramForms
+public import MainProof.Data.StandardGridTriangles
 
 /-!
 # Stationary restriction for auxiliary forms
@@ -102,9 +103,21 @@ reach all principal-level forms at the lower origin.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil ChainVolume GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open ProductFormula
 
@@ -267,12 +280,12 @@ private theorem UnitaryGroups.Space.surjective_diagonalPeterssonMap_at_stationar
     h_sizes h_shallow h_deep h_different
     (ω := stationaryRestrictionPoint hr h_steep h_steep' hB h_gap) h_place hK
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset Fintype Matrix LevelPlaces.LevelForm LinearMap Space Rows Function
 open Matrix.Norms.L2Operator
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The stationary restriction bounds rank, cusp size, and the generator at each infinite place. -/
 private lemma stationaryRestriction_deepLevelSizes
@@ -401,7 +414,7 @@ private lemma gridLevelForm_zero_eq_descendingChain_map :
     (isEdgeFamily_grid_down (D := D) true zero_le hi).isArrow_modDatum
       (i := ξ) (S := D.gridSpace 0 true 0 i) (T := D.gridSpace 0 true 0 (i + 1))
       (Ψ := Exchange.pointDatum (triangleModulus true ξ).ResidueRing)
-  obtain ⟨d, h_triangle, -⟩ := D.exists_isTriangle true
+  obtain ⟨d, h_triangle⟩ := D.exists_isTriangle_standard true
   refine ThetaLift.levelSpace_eq_map_descendingChain_of_reductionGL_eq_one_and_triangle
     (fun i ↦ D.gridSpace i true 0)
     (e := fun i b ↦ ThetaLift.Exchange.kernelPair (D.gridParam true i 0 b) (D.gridSigns true i 0 b) false)
@@ -508,4 +521,4 @@ noncomputable abbrev gridStationaryRestriction : D.GridLevelForm D.m →ₗ[ℂ]
 lemma gridStationaryRestriction_surjective : Function.Surjective (gridStationaryRestriction (D := D)) :=
   (gridOriginPeterssonMap_surjective (D := D)).comp (gridDescendingChain_surjective (D := D))
 
-end New.Data
+end AdmissibleData

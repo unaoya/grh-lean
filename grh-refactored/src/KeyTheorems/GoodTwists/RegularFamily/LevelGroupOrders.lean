@@ -11,6 +11,9 @@ open AutomorphicForm CyclotomicTower NumberField NumberFields PadicHodge Selmer 
 
 @[expose] public section
 
+
+open Rows
+
 namespace GoodTwists.Selmer
 
 open CyclotomicTower.Parameters CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
@@ -25,7 +28,7 @@ variable {P : Parameters} {s : ℕ} {a : 𝓞 (P.E s)} {q : Fin 2 → ℕ}
 
 include h_split h_norm in
 /-- At a level prime, `q i ^ d - 1` divides the product of the residue group
-orders whenever `1 ≤ d ≤ rank`. Formerly `New.Selmer.levelPrime_pow_sub_one_dvd_chosenGroupOrder`. -/
+orders whenever `1 ≤ d ≤ rank`. Formerly `Selmer.levelPrime_pow_sub_one_dvd_chosenGroupOrder`. -/
 lemma levelPrime_pow_sub_one_dvd_residueLinearGroupOrder {i : Fin 2} {d rank : ℕ}
     (hd : d ∈ Set.Icc 1 rank) :
     q i ^ d - 1 ∣ residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) rank := by
@@ -41,7 +44,7 @@ lemma levelPrime_pow_sub_one_dvd_residueLinearGroupOrder {i : Fin 2} {d rank : �
 
 include h_split h_norm in
 /-- The valuation of `q i ^ d - 1` is bounded by the valuation of the product of
-the residue group orders. Formerly `New.Selmer.ellVal_levelPrime_pow_sub_one_le`. -/
+the residue group orders. Formerly `Selmer.ellVal_levelPrime_pow_sub_one_le`. -/
 lemma ellVal_levelPrime_pow_sub_one_le (p : ℕ) [ThePrime p] (i : Fin 2) {d rank : ℕ}
     (hd : d ∈ Set.Icc 1 rank) :
     ellVal (q i ^ d - 1 : PadicAlgCl p) ≤
@@ -51,7 +54,7 @@ lemma ellVal_levelPrime_pow_sub_one_le (p : ℕ) [ThePrime p] (i : Fin 2) {d ran
 
 include h_split h_norm in
 /-- There are at most four times the number of infinite places in any finite set
-of places above the two split primes. Formerly `New.Selmer.card_le_of_subset_placesAboveM`. -/
+of places above the two split primes. Formerly `Selmer.card_le_of_subset_placesAboveM`. -/
 lemma card_le_of_subset_placesAbovePrimes {T : Finset (FinPlace (P.E s))}
     (hT : ↑T ⊆ placesAbovePrimes (P.E s) q) :
     #T ≤ 4 * Core.numInfPlaces (P.E s) := by
@@ -71,13 +74,13 @@ lemma card_le_of_subset_placesAbovePrimes {T : Finset (FinPlace (P.E s))}
   simpa [h_card, ← mul_assoc, ← two_mul] using h_le
 
 /-- The chosen place with label `1` above the level prime selected away from `p`.
-Formerly `New.Selmer.offPrimeChosenPlace`. -/
+Formerly `Selmer.offPrimeChosenPlace`. -/
 noncomputable def offPrimeChosenPlace (p : ℕ) : FinPlace (P.E s) :=
   let i := offPrimeLevelIndex q p
   (infinitePlaceEquivAbovePrimeDividing (h_split i) (h_norm i) 1).val
 
 /-- The selected place is away from `p` and has the norm of its level prime.
-Formerly `New.Selmer.offPrimeChosenPlace_spec`. -/
+Formerly `Selmer.offPrimeChosenPlace_spec`. -/
 lemma offPrimeChosenPlace_spec (p : ℕ) [ThePrime p] (h_distinct : q 0 ≠ q 1) :
     a ∈ (offPrimeChosenPlace h_split h_norm p).asIdeal ∧
       offPrimeChosenPlace h_split h_norm p ∈ placesAbovePrimes (P.E s) q \ placesDividing (P.E s) p ∧

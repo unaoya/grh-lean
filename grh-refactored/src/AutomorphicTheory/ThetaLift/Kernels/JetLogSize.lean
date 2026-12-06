@@ -23,6 +23,8 @@ open CyclotomicTower Real
 
 @[expose] public section
 
+
+
 /-- The logarithm `log (j !) + j * log (M / P.bigOmega s)` for the derivative of order `j`. -/
 noncomputable def CyclotomicTower.Parameters.jetLogSize (P : Parameters) (s M j : ℕ) : ℝ :=
   log j.factorial + j * log (M / P.bigOmega s)

@@ -12,9 +12,13 @@ Theta pairings with residue data, their equivariance, and the hyperplane sums on
 Source: undetermined. The identities relate descent pairings to finite averages of kernels.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open PoincareMap
 
@@ -22,13 +26,12 @@ open FiniteGL
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-end New
+end ThetaLift
 namespace ThetaLift.DescentPair
-open New
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E r n : Type} [Field E] [CMType E] [DecidableEq n] [Fintype n]
@@ -273,9 +276,9 @@ def HyperplaneSumsAnnihilate (O : DescentPair E r n) [DecidableEq O.ChosenIndex]
         0
 
 end ThetaLift.DescentPair
-namespace New
+namespace ThetaLift
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-end New
+end ThetaLift
 
 end

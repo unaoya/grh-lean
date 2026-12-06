@@ -46,6 +46,7 @@ open Analysis FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 noncomputable section
 
 open MvPolynomial Matrix «GL»

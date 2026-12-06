@@ -17,6 +17,7 @@ open MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm
@@ -24,7 +25,7 @@ namespace AutomorphicForm
 open Matrix Units
 
 /-- The group of residual matrices that are trivial at the selected places and block upper
-triangular at the twist places. The previous name `New.Data.lastResidueLevel` referred to the
+triangular at the twist places. The previous name `AdmissibleData.lastResidueLevel` referred to the
 reductions that cut out the terminal level of the lower theta chain. -/
 def blockParabolicResidueLevel {E n I J B : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [LinearOrder B]
@@ -117,7 +118,7 @@ variable {E n I J B L : Type} [Field E] [CMType E]
 
 /-- Restrict the product of the diagonal determinant characters to the residual level, where the
 chosen components are trivial and the twist components are block upper triangular.
-The previous name `New.Data.lastLevelChar` referred to the character at the terminal level
+The previous name `AdmissibleData.lastLevelChar` referred to the character at the terminal level
 of the lower theta chain. -/
 def blockParabolicResidueDetChar (w : I ⊕ J → FinPlace E)
     (block : n → B) (selected : L → B)

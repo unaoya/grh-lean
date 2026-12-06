@@ -8,6 +8,7 @@ open ThetaFunction
 
 @[expose] public section
 
+
 namespace SchurModule
 
 open Finset Real Nat

@@ -1,9 +1,7 @@
 module
 
-public import MainProof.Data.LevelMChosenPlaces
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.BoundAttained
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.VacuumScale
-public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
 public import AutomorphicTheory.ThetaFunction.TightFrames.LevelFrame
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 

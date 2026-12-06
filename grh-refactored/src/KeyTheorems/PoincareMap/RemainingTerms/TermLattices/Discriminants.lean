@@ -1,7 +1,7 @@
 module
 
-public import KeyTheorems.PoincareMap.RemainingTerms.Data.ColumnLatticeBases
-public import KeyTheorems.PoincareMap.RemainingTerms.Data.SiegelLemma
+public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.ColumnLatticeBases
+public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.SiegelLemma
 
 /-!
 # Discriminants of lattices and sums over sublattices

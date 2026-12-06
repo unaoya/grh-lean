@@ -32,6 +32,9 @@ public import MainProof.MainInequality.SeesawIdentity
 public import MainProof.MainInequality.TotalRemainderOfShortFamily
 public import MainProof.MainInequality.PoincareSpanningInputs
 public import MainProof.MainInequality.SecondMoment
+public import KeyTheorems.PoincareMap.Abstract.ShortTranslateFamilies
+public import KeyTheorems.PoincareMap.SpanningError
+public import KeyTheorems.PoincareMap.TranslatedSecondMoment
 public import Foundations.LinearAlgebra.TheoremB
 public import KeyTheorems.PoincareMap.BesselPoincare.NearIsometry
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalLevelTrace
@@ -167,7 +170,7 @@ where the lower bound is Theorem C. The main amount cancels.
 
 Notions from other files:
 
-* `Data P`: the data for the parameters `P` (a modulus `q₀` and a prime `d`). They bundle
+* `AdmissibleData P`: the data for the parameters `P` (a modulus `q₀` and a prime `d`). They bundle
   scales `x`, `x₁`, `b` in prescribed ranges (`D.logB = log b`), the number `D.m` of lifts, a set
   of places of the CM field `D.E`, the `b`-places, which carry the weight `b`, and primes for the
   levels. `D.a = x b`, and `D.f` is the number of infinite places of `D.E`.
@@ -195,13 +198,13 @@ Notions from other files:
   the signed index. The difference is paid by the prime loss and rounding bounds.
 * The constant `c₁ = (logDerivMean d 1 1).re`, between the period and the expected value
   `a (log (a / κ̄) + c₁)` of the prime sums:
-  `New.jetSize_sub_logMean_le`.
+  `ThetaFunction.jetSize_sub_logMean_le`.
 * The excesses `a log (κ̄ M rd_E / 2π)` of the `m` lifts, against `a log N`, up to `O(a log b)`.
   Here `κ̄` is the geometric mean of the weights `κ` over the `f` places and `rd_E` is the root
   discriminant of `E`:
-  `New.mul_jetSize_sub_logMean_sub_logLevel_le`.
+  `ThetaFunction.mul_jetSize_sub_logMean_sub_logLevel_le`.
 * The main terms `log x`, `log x₁` and `c₁` of the prime sums, against their expected value:
-  `New.sum_classOne_weightedPrimeSum_sub_logMean_eq`.
+  `ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq`.
 * A constant that depends on `q₀`, between the two cut-offs: `sum_aPlaces_primeSum`.
 
 ## The errors per dimension
@@ -214,7 +217,7 @@ Notions from other files:
 
 The index enters twice, and the table shows the doubled amount. The family has `n ≥ dim / 2`
 members, so `m rem` is at most twice the sum, and twice the sum is at most `f a log⁵ b`. The scales
-are listed in `New.NumberTheory.Sizes.ArithmeticScaleBounds`.
+are listed in `NumberTheory.Sizes.ArithmeticScaleBounds`.
 
 ## Relation to the literature
 
@@ -225,19 +228,27 @@ Sém. Bourbaki 430, 1973; van Frankenhuijsen, The Riemann hypothesis for functio
 finite field, 2008.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ThetaFunction ChainVolume GoodTwists
 
 @[expose] public section
+
+open GoodTwists.Selmer Selmer Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
 
 open PoincareMap
 
 open ProductFormula
 
-namespace New.Data
+namespace AdmissibleData
 
 open Real Finset Module Submodule
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The good target forms have nonzero dimension. The definite-space comparison transfers the
 positive dimension obtained from the two prime projectors. -/
@@ -295,7 +306,7 @@ private lemma gainExponent_eq_zero_of_notMem (p : ℕ) [Fact p.Prime]
     D.aPlaces (fun e ↦ D.placeOfInt (-p ^ e)) D.weight D.le_of_hasLogBound
     (fun τ ↦ (D.weight_mem_Icc τ).1) (fun _ ↦ D.le_of_hasLogBound) h_split_or_large
   have h_ne : p ≠ D.N := by simpa using h_level
-  simp [gainExponent, h_gain, allowedLoss, New.primeLossByKind, h_small, h_ne]
+  simp [gainExponent, h_gain, allowedLoss, ThetaLift.primeLossByKind, h_small, h_ne]
 
 /-- The forms of principal level on the definite space `D.spaceW D.m`, where the level is free, have
 dimension `#Ḡ · mass_r` times the product over the infinite places of the formal degrees of the
@@ -589,18 +600,18 @@ private lemma shortFamilyLogCost_le {n : ℕ} (h_ratio : (D.targetDim : ℝ) / n
       linarith only [h_short, h_target_cost, h_idx_le, h_b_le_loss, h_loss_nonneg]
     _ ≤ _ := D.le_of_hasLogBound
 
-end New.Data
+end AdmissibleData
 
-namespace New
+section
 
-open Real Finset Data Module Submodule
+open Real Finset AdmissibleData Module Submodule
 
 /-- **Main inequality.** For the data `D` we have `m rem ≤ f a log⁵ b`.
 
 The parameters `P` are a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 1 mod q₀`. The scales are
 integers with `(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and
 `log log b ≥ 10¹² P.constantBound`. -/
-theorem star_inequality {P : Parameters} (D : Data P) :
+theorem AdmissibleData.star_inequality {P : Parameters} (D : AdmissibleData P) :
     D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
   -- Choose many independent images of short integral forms and use their index bound
   -- in the product formula for the target lattice.
@@ -756,8 +767,8 @@ theorem star_inequality {P : Parameters} (D : Data P) :
         linarith only [h_remainder, h_volume, h_completion]
       _ = _ := by field_simp
   refine h_cost.trans ?_
-  simpa only [Data.shortLengthGainLogCost, ProductFormula.shortLengthGainLogCost,
+  simpa only [AdmissibleData.shortLengthGainLogCost, ProductFormula.shortLengthGainLogCost,
     shortLengthError, B, logClassFactor,
     gainSum, roundedGainSum, gainPrimes] using D.shortFamilyLogCost_le h_ratio
 
-end New
+end

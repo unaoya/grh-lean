@@ -9,6 +9,13 @@ open ClassField NumberFields ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open Rows
+
 namespace ThetaLift.DescentPair
 
 open Fintype Module NumberField SiegelWeil

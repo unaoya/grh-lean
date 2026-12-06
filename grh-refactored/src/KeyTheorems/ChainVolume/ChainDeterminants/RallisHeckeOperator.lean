@@ -31,26 +31,35 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Selmer
+
+open Exchange
+
+open Rows
+
 open PoincareMap
 
 namespace UnitaryGroups.Gf
 
 /-- The standard level inside the off-level group. Formerly
-`New.Data.pairingLevel`. -/
+`AdmissibleData.pairingLevel`. -/
 noncomputable def pairingLevel
     {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     (S : Set (FinPlace E)) : Subgroup (Gf.trivialOn n S) :=
   (stdLevel E n).subgroupOf (Gf.trivialOn n S)
 
 /-- The stabilizer in the standard off-level group of the right coset
-translated by `g`. Formerly `New.Data.pairingStabilizer`. -/
+translated by `g`. Formerly `AdmissibleData.pairingStabilizer`. -/
 noncomputable def pairingStabilizer
     {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     {S : Set (FinPlace E)} (g : Gf.trivialOn n S) : Subgroup (pairingLevel (n := n) S) :=
   ((pairingLevel (n := n) S).comap (MulAut.conj g⁻¹).toMonoidHom).subgroupOf (pairingLevel (n := n) S)
 
 /-- The standard level inside the subgroup of finite points trivial at `S` is compact. Formerly
-`New.Data.isCompact_stdLevel_subgroupOf_trivialOn`. -/
+`AdmissibleData.isCompact_stdLevel_subgroupOf_trivialOn`. -/
 private lemma isCompact_stdLevel_subgroupOf_trivialOn
     {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n] (S : Set (FinPlace E)) :
     IsCompact ((stdLevel E n).subgroupOf (trivialOn n S) : Set (trivialOn n S)) := by
@@ -63,7 +72,7 @@ private lemma isCompact_stdLevel_subgroupOf_trivialOn
   exact h_closed.isClosedEmbedding_subtypeVal.isCompact_preimage isCompact_stdLevel
 
 /-- The finite cosets in the average of translates. Formerly
-`New.Data.pairingCosetFintype`. -/
+`AdmissibleData.pairingCosetFintype`. -/
 @[instance_reducible] noncomputable def pairingCosetFintype
     {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     {S : Set (FinPlace E)} (g : Gf.trivialOn n S) :
@@ -85,7 +94,7 @@ open Module Submodule LinearMap Gf MonoidAlgebra Representation
 
 /-- The Hecke operator averaging the translates over the finite cosets
 of the stabilizer in the standard off-level group. Formerly
-`New.Data.translatePairingOperator`. -/
+`AdmissibleData.translatePairingOperator`. -/
 noncomputable def translatePairingOperator
     {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     {S : Set (FinPlace E)} (J : Subgroup (Gf E n)) (l : NumberField.InfinitePlace E → n → ℤ)
@@ -105,7 +114,7 @@ noncomputable def translatePairingOperator
             (isOpen_stdLevel.preimage continuous_subtype_val) g)⟩
 
 /-- The matrix coefficient of the average is the matrix coefficient of
-the translate. Formerly `New.Data.translatePairingOperator_spec`. -/
+the translate. Formerly `AdmissibleData.translatePairingOperator_spec`. -/
 private lemma translatePairingOperator_spec
     {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     {S : Set (FinPlace E)} (J : Subgroup (Gf E n)) (l : NumberField.InfinitePlace E → n → ℤ)
@@ -189,13 +198,13 @@ namespace ThetaLift.SiegelWeil
 open AutomorphicForm NumberField Module LinearMap Gf
 
 /-- The number of residue matrices between the two factors. Formerly
-`New.Data.rallisResidueMatrixCount`. -/
+`AdmissibleData.rallisResidueMatrixCount`. -/
 noncomputable def rallisResidueMatrixCount {E : Type} [Field E] [CMType E]
     (m n : Type) [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (modulus : Modulus E) : ℕ :=
   Fintype.card (m × n → modulus.ResidueRing)
 
 /-- The vacuum coefficient divided by the number of residue matrices.
-Formerly `New.Data.rallisTermCoefficient`. -/
+Formerly `AdmissibleData.rallisTermCoefficient`. -/
 noncomputable def rallisTermCoefficient
     {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
     (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
@@ -203,7 +212,7 @@ noncomputable def rallisTermCoefficient
   vacuumCoeff (Fintype.card m) χ (cosetRep i : Gf E n) / rallisResidueMatrixCount m n modulus
 
 /-- The chosen Rallis representative is trivial at any set of places
-contained in the support of its modulus. Formerly `New.Data.rallisCosetRep_mem`. -/
+contained in the support of its modulus. Formerly `AdmissibleData.rallisCosetRep_mem`. -/
 private lemma rallisCosetRep_mem
     {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     (modulus : Modulus E) {S : Set (FinPlace E)} (hS : S ⊆ modulus.places)
@@ -213,7 +222,7 @@ private lemma rallisCosetRep_mem
     simp [mem_supportedOn.1 (cosetRep i).prop, hS hw]
 
 /-- The translate weighted by the normalized vacuum coefficient. Formerly
-`New.Data.rallisTermOperator`. -/
+`AdmissibleData.rallisTermOperator`. -/
 noncomputable def rallisTermOperator
     {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
     (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
@@ -227,7 +236,7 @@ noncomputable def rallisTermOperator
       (γ := (SiegelWeil.cosetRep i : Gf E n)) (by exact rallisCosetRep_mem modulus hS i)
 
 /-- The matrix coefficient of each weighted translate is the normalized
-Rallis term. Formerly `New.Data.rallisTermOperator_spec`. -/
+Rallis term. Formerly `AdmissibleData.rallisTermOperator_spec`. -/
 private lemma rallisTermOperator_spec
     {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
     (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)
@@ -263,7 +272,7 @@ noncomputable def rallisSeriesHeckeTerm
     rallisTermOperator m modulus χ hS J l h_J h_fixedLevel i
 
 /-- Rescaling the weighted translates recovers the Rallis series with its
-original vacuum coefficients. Formerly `New.Data.hasSum_rescaled_rallisTerm`. -/
+original vacuum coefficients. Formerly `AdmissibleData.hasSum_rescaled_rallisTerm`. -/
 lemma hasSum_rescaled_rallisTerm
     {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
     (m : Type) [Fintype m] [DecidableEq m] (modulus : Modulus E) (χ : AutChar E)

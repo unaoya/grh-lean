@@ -18,6 +18,7 @@ open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule
 @[expose] public section
 
 
+
 /-! ## The volume of a slab and the dimension of the forms of bounded defect -/
 
 section BoundedDefect

@@ -11,9 +11,17 @@ change of the two definite points, the kernel of a coordinate transforms by the 
 action on the Weyl vector.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open ChainVolume
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
 
 open _root_.Exchange (positiveColumnEquiv constantRowUnitColumn)
 
@@ -29,7 +37,7 @@ noncomputable section
 
 section LineLeftSide
 
-open Matrix MvPolynomial New Rows Finset
+open Matrix MvPolynomial Rows Finset
 
 /-- If the first-column polynomial has the given Weyl coordinates, replacing each of
 the first columns by its unique positive letter gives a sum of products with the renamed coefficients. -/
@@ -123,6 +131,7 @@ lemma constantRows_mul_transpose_eq_mul_fromBlocks_at
 end Exchange
 
 namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open Matrix MvPolynomial Fintype Finset Rows ComplexConjugate Complex RingHom
 open NumberField (InfinitePlace)

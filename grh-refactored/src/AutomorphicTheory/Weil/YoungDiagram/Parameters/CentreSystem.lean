@@ -37,6 +37,7 @@ open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule
 
 @[expose] public section
 
+
 namespace Weil
 
 open Fintype Finset

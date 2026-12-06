@@ -14,6 +14,9 @@ open AutomorphicForm MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open NumberField Finset
@@ -40,7 +43,7 @@ theorem chain_eq_chain_endPow_of_step
     rfl
 
 omit [∀ j : ℕ, IsLevel (K j)] in
-/-- Data endomorphisms commuting with the level actions preserve joint invariance. -/
+/-- AdmissibleData endomorphisms commuting with the level actions preserve joint invariance. -/
 lemma IsJointlyInvariant.map_commuting {M : Type*} [AddCommGroup M] [Module ℂ M]
     {X : Type*} {m : ℕ} {s : Finset X}
     {L : X → (WeylIndex (n m) κ → ℂ) →ₗ[ℂ] M} {Φ : X → ∀ j, S j}

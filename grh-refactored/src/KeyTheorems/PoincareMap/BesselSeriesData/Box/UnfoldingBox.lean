@@ -3,7 +3,7 @@ module
 public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import NumberTheory.NumberFields.NumberTheory.General.IntegralVectorCounts
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.SemilocalProducts
-public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
+public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 
 /-!
 # The box

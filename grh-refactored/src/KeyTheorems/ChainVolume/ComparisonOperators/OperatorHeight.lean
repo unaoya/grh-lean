@@ -29,6 +29,12 @@ open AutomorphicForm ClassField DiscreteSeries FormalSeries MatrixAlgebra Number
 
 @[expose] public section
 
+open ChainVolume
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 namespace ThetaLift
 
 /-- `comparisonFrameArchLogBound infinitePlaces rank gap = boxes * (rank + 1) + 6 * boxes^2`,
@@ -99,7 +105,7 @@ lemma normSqAt_comparisonOperator_le_of_weyl_bounds
     (pow_le_pow_left₀ (by positivity) h_bound 2) (normSqAt_nonneg φ σ))
 
 open scoped NumberFields.HasFiniteType in
-open AutomorphicForm.Rows New.Rows in
+open AutomorphicForm.Rows ThetaLift.Rows Rows in
 /-- The comparison operator of the scaled product forms increases the squared norm by at most
 `exp (S + T + S / 2 + frame) ^ 2`, using the squared gluing scale bound `exp S`,
 the first-factor squared norm bound `exp T` and the Weyl frame bound `exp frame`. -/
@@ -108,9 +114,9 @@ lemma normSqAt_comparisonOperator_le_of_productForms
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype a] [Fintype I]
-    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    {O : DescentPair E r n} {z : r ↪ m} (V : ThetaLift.Rows.DividedSplitting N m a O z)
     (K : I → Subgroup (Gf E N)) [∀ i, IsLevel (K i)]
-    (L : I → DividedLattice O)
+    (L : I → ThetaLift.Rows.DividedLattice O)
     (x : I → Gf E m) (y : I → Gf E N → WeylValueSpace N O.colsPlus)
     {M A t g : ℕ} [NeZero M]
     (h_rank : Fintype.card m ≤ t) (h_columns : ∀ τ i, O.colsMinus τ i ≤ g)
@@ -179,7 +185,7 @@ lemma comparisonOperator_mem_integralForm_of_gluing
     O.smul_comp_adjoint_apply_mem_integralForm G f a h_frame h_stabilizer
       ι (h_int ι) (h_int ⟨ι.ιₚ.comp conj⟩) hφ
 
-open AutomorphicForm.Rows LevelPlaces New.Rows in
+open AutomorphicForm.Rows LevelPlaces ThetaLift.Rows Rows in
 /-- The comparison operator of the scaled sum of product forms preserves
 `IntegralForm ι` when the first factors have gauge at most one and the
 row-fixing levels have trivial class stabilizers by the residue-cardinality bound.
@@ -190,9 +196,9 @@ lemma comparisonOperator_mem_integralForm_of_productForms
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype a] [Fintype I] [Fintype J]
-    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    {O : DescentPair E r n} {z : r ↪ m} (V : ThetaLift.Rows.DividedSplitting N m a O z)
     (s : I → Matrix a N O.chosenModulusSq.ResidueRing)
-    (L : I → DividedLattice O) (hL : ∀ i, V.IsGlued (s i) (L i))
+    (L : I → ThetaLift.Rows.DividedLattice O) (hL : ∀ i, V.IsGlued (s i) (L i))
     (x : I → Gf E m) (y : I → Gf E N → WeylValueSpace N O.colsPlus)
     {f : J → O.ChosenIndex} {q : ℕ}
     (h_family : IsCommonResidueCardSubfamily O.chosenPlace f q)
@@ -203,7 +209,7 @@ lemma comparisonOperator_mem_integralForm_of_productForms
     {p : ℕ} [Fact p.Prime] (ι : PadicPlace p)
     (hy : ∀ (ι' : PadicPlace p) i h, weylGauge (ι := ι') O.colsPlus 0 h (y i h) ≤ 1)
     {φ : O.FormV} (hφ : φ ∈ IntegralForm ι) :
-    let K (i : I) := rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (s i)) V.fixedEmb
+    let K (i : I) := ThetaLift.Rows.rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (s i)) V.fixedEmb
     let F (i : I) (h : Gf E N) := V.productForm (L i) (h, x i) (y i h) ∘ₗ
       PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) i
     O.comparisonOperator (scaledSumOfClassMaps K (M ^ V.denominatorExponent : ℂ) F)
@@ -213,7 +219,7 @@ lemma comparisonOperator_mem_integralForm_of_productForms
     ι (fun ι' ζ hζ ↦ ?_) hφ
   refine scaledSumOfClassMaps_mem_of_trivial_stabilizers K _ F ζ (IntegralForm ι').toAddSubmonoid
     (fun i h ↦ classAut_eq_bot_of_sq_lt_residueCard_on_subfamily h_family h_size
-      (rowFixingLevel_le_levelOf V (s i)) h) ?_
+      (ThetaLift.Rows.rowFixingLevel_le_levelOf V (s i)) h) ?_
   intro i h
   obtain ⟨B, hB⟩ := (hL i).exists_cols_eq_zero
   exact smul_productForm_mem_integralForm ι' V (L i) hM B hB h (x i) (y i h) (ζ i)
@@ -263,7 +269,7 @@ theorem comparisonOperator_pairing_of_period
 section GluedProductFamily
 
 open scoped ComplexOrder NumberFields.HasFiniteType
-open AutomorphicForm.Rows LevelPlaces New.Rows
+open AutomorphicForm.Rows LevelPlaces ThetaLift.Rows Rows
 
 variable {E r n N m a I J P X U W : Type} [Field E] [CMType E] [WeilData E]
     [Nontrivial (InfinitePlace E)]
@@ -272,13 +278,13 @@ variable {E r n N m a I J P X U W : Type} [Field E] [CMType E] [WeilData E]
     [Fintype a] [Fintype I] [Fintype J] [Fintype W]
     [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
-    (O : P → DescentPair E r n) (z : r ↪ m) (V : ∀ t, DividedSplitting N m a (O t) z)
+    (O : P → DescentPair E r n) (z : r ↪ m) (V : ∀ t, ThetaLift.Rows.DividedSplitting N m a (O t) z)
     (s : ∀ t, I → Matrix a N (O t).chosenModulusSq.ResidueRing)
-    (L : ∀ t, I → DividedLattice (O t)) (x : J → Gf E m)
+    (L : ∀ t, I → ThetaLift.Rows.DividedLattice (O t)) (x : J → Gf E m)
     (y : ∀ t, I → Gf E N → WeylValueSpace N (O t).colsPlus)
     {M : ℕ} [NeZero M]
 
-local notation "glueMap" => (fun t ↦ DividedSplitting.classProductMap (V t)
+local notation "glueMap" => (fun t ↦ ThetaLift.Rows.DividedSplitting.classProductMap (V t)
   (M ^ DividedSplitting.denominatorExponent (V t) : ℂ) (s t) (L t) x (y t))
 
 /-- For the class-product gluing operators `G t`, the pairing of
@@ -307,7 +313,7 @@ theorem comparisonOperator_spec_of_gluedProductFamily
     (h_rank : Fintype.card m ≤ rank) (h_columns : ∀ τ i, (O t₀).colsMinus τ i ≤ gap)
     (h_outer : (Nat.card (StdClasses (O t₀).levelGroup) : ℝ) ≤ exp b)
     (h_inner : ∀ i,
-      (Nat.card (StdClasses (rowFixingLevel (O t₀).toLevelPlaces
+      (Nat.card (StdClasses (ThetaLift.Rows.rowFixingLevel (O t₀).toLevelPlaces
         ((V t₀).stackOverGenScalar (s t₀ i)) (V t₀).fixedEmb)) : ℝ) ≤ exp b)
     (h_stabilizer : ∀ t g, Nat.card (classAut stdRatPoints (O t).levelGroup g) ∣ A)
     (h_scale : (M ^ (V t₀).denominatorExponent : ℝ) ^ 2 *

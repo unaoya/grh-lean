@@ -8,6 +8,7 @@ open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries M
 
 @[expose] public section
 
+
 section ProductJetIntegrality
 
 open MvPowerSeries

@@ -15,10 +15,11 @@ open Matrix MatrixAlgebra NumberField NumberFields
 
 @[expose] public section
 
+
 namespace UnitaryGroups
 
 /-- The block sum of matrices at the same principal level lies at that level in the
-larger group. The former `New.Data.formRep_block_one_eq_self` uses a unit matrix in the
+larger group. The former `AdmissibleData.formRep_block_one_eq_self` uses a unit matrix in the
 second block. -/
 lemma block_mem_principalLevel
     {E n N m : Type} [Field E] [NumberField E] [IsCMField E]

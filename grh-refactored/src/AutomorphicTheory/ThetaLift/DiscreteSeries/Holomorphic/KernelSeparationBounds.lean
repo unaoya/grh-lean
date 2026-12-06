@@ -19,7 +19,7 @@ Source: undetermined.
 namespace ThetaLift
 
 /-- The exponent parameter for kernel separation, where `f` is the number of infinite places
-and `t` bounds the rank. Formerly `New.Data.nStar` for the standard data. -/
+and `t` bounds the rank. Formerly `AdmissibleData.nStar` for the standard data. -/
 def kernelSeparationExponent (f t : ℕ) : ℕ :=
   f * (2 * t ^ 3)
 
@@ -28,7 +28,7 @@ theorem kernelSeparationExponent_eq (f t : ℕ) :
   rfl
 
 /-- The separation between the two sign blocks of the holomorphic weights.
-Formerly `New.Data.holomorphicKernelGap`. -/
+Formerly `AdmissibleData.holomorphicKernelGap`. -/
 abbrev holomorphicKernelGap (f t : ℕ) : ℕ :=
   300 * kernelSeparationExponent f t
 
@@ -41,7 +41,7 @@ theorem one_le_holomorphicKernelGap {f t : ℕ} (hf : 0 < f) (ht : 0 < t) :
   Nat.mul_pos (by decide) (kernelSeparationExponent_pos hf ht)
 
 /-- A positive number of infinite places and a rank bounded by `t` suffice for the
-rank-cube bound on the separation exponent. Formerly `New.Data.two_mul_card_pow_three_le_nStar`. -/
+rank-cube bound on the separation exponent. Formerly `AdmissibleData.two_mul_card_pow_three_le_nStar`. -/
 theorem two_mul_cube_le_kernelSeparationExponent {f n t : ℕ} (hf : 0 < f) (hn : n ≤ t) :
     2 * n ^ 3 ≤ kernelSeparationExponent f t :=
   (by gcongr : 2 * n ^ 3 ≤ 2 * t ^ 3).trans (Nat.le_mul_of_pos_left _ hf)
@@ -57,7 +57,7 @@ theorem holomorphicKernelGap_exceeds_discreteSeriesThreshold {f n t : ℕ}
 
 /-- The product of the uniform tail constants over the infinite places, times the
 growth factor, is at most the size bound to the separation exponent.
-Formerly `New.Data.two_pow_mul_pow_f_le_b_pow_nStar`. -/
+Formerly `AdmissibleData.two_pow_mul_pow_f_le_b_pow_nStar`. -/
 theorem two_pow_mul_tailConstant_pow_le {b : ℝ} {f t : ℕ}
     (hb_large : 2 ^ 25 ≤ b) (ht : 14 ≤ t) :
     2 ^ (6 * kernelSeparationExponent f t) * (2 ^ (13 * t ^ 3) * b ^ (14 * t ^ 2)) ^ f ≤

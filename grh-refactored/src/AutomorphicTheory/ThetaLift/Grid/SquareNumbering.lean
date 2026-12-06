@@ -14,6 +14,8 @@ open DiscreteSeries
 
 @[expose] public section
 
+
+
 namespace ThetaLift
 
 /-- Match the two pairs of opposite vertices using the consecutive numbering of the grid. -/

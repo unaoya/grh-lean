@@ -64,6 +64,9 @@ end DiscreteSeries.HCParam.HasGap
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 /-! ## Holomorphy of the model function, circle mean and reproducing formula -/

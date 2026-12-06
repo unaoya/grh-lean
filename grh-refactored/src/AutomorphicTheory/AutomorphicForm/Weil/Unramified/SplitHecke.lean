@@ -62,6 +62,7 @@ end NumberFields.IsUnitary
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 section SplitHecke

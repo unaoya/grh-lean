@@ -21,6 +21,9 @@ open AutomorphicForm NumberFields UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Seesaw
 
 open Finset Ideal NumberField

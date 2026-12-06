@@ -14,9 +14,17 @@ Conjugate the first-factor kernel and distribute the common normalization over t
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open ChainVolume
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
 
 noncomputable section
 
@@ -42,7 +50,7 @@ lemma Exchange.leftSideSeries_star_smul_eq
           (modulus.normNegOne • x)
       let b' : AutChar E := ν⁻¹ * WeilData.upsilonU1 ^ Nat.card (FirstFactorIndex n m j)
       let k₀ (v : Gf E (Fin m)) (w : Gf E (CarrierIndex m)) : ℂ :=
-        c₀ * modKernelStdSpace (stdSpace E (Fin m)) χ 1 (New.Rows.unitModulus E) 1 1 (1, v) w
+        c₀ * modKernelStdSpace (stdSpace E (Fin m)) χ 1 (ThetaLift.Rows.unitModulus E) 1 1 (1, v) w
       let k₁ : ℂ := c₁ * modKernelStdSpace (stdSpace E (Fin j)) 1 b' modulus Ψ 1 (1, 1) h
       star ((g * g * c₂ * H * c₀ * conj c₁ * c : ℂ) •
           Exchange.leftSideSeries m j modulus chosen reduce ν χ u rowRep ζ h) =
@@ -75,7 +83,7 @@ lemma Exchange.leftSideSeries_star_smul_eq
       stdClassSum (stdLevel E (CarrierIndex m)) fun w : Gf E (CarrierIndex m) ↦
         stdClassSum (stdLevel E (Fin m)) fun v : Gf E (Fin m) ↦
           k₀ v w * conj k₁ * (c₂ * (H * θ w)) := by
-    simp only [series, Exchange.leftSideSeries, New.Rows.carrierCoeff, classSum_mul, mul_classSum,
+    simp only [series, Exchange.leftSideSeries, ThetaLift.Rows.carrierCoeff, classSum_mul, mul_classSum,
       h_first, k₀, θ]
     ac_rfl
   have h_coord {L : Type} [Fintype L] [DecidableEq L] (F : Gf E L → ι → ℂ) :

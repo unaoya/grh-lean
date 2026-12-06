@@ -10,6 +10,9 @@ open MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
+open Exchange
+
 open scoped NNReal ENNReal
 
 namespace ProductFormula

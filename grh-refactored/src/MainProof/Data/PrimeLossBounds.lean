@@ -21,19 +21,21 @@ The upper-bound estimates compare the jump and the gain at each prime and bound 
 allowed loss.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 section SizeEstimates
 
-namespace New.Data
+namespace AdmissibleData
 
 open Nat Finset Real
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 section
 
@@ -44,7 +46,7 @@ x₁ and inert or ramified in the quadratic field of the character χ_K = `Numbe
 abbrev IsSmallNonsplit : Prop := ThetaFunction.IsSmallNonsplit P.d D.x₁ p
 
 /-- The divisibility asked of the chain of m lifts at p: gain(p) = m(∑_τ s_p(a, τ) + k F(p)). The
-sum runs over the a-places τ (`New.Data.aPlaces`, the infinite places of class 1 modulo q₀), s_p is
+sum runs over the a-places τ (`AdmissibleData.aPlaces`, the infinite places of class 1 modulo q₀), s_p is
 `ThetaFunction.localPrimeSum` p and F(p) is `ThetaFunction.localPrimeSumTotal` p. -/
 abbrev gain : ℝ :=
   ThetaFunction.gainAtPrime P.d p D.m D.k D.a D.aPlaces
@@ -53,8 +55,8 @@ abbrev gain : ℝ :=
 /-- The least natural number 𝔯 with m ≤ p^𝔯 (for p > 1). -/
 def ceilLogLifts : ℕ := p.clog D.m
 
-/-- The natural number ν_p = 𝔯f(n_m + 𝔯), with 𝔯 = `New.Data.ceilLogLifts` p and f the number of
-infinite places of E. Here n_j = k + j(t + 1) (`New.Data.n`) is the rank of the space X_j of stage
+/-- The natural number ν_p = 𝔯f(n_m + 𝔯), with 𝔯 = `AdmissibleData.ceilLogLifts` p and f the number of
+infinite places of E. Here n_j = k + j(t + 1) (`AdmissibleData.n`) is the rank of the space X_j of stage
 j, and m is the number of lifts. -/
 def transferExponent : ℕ := ThetaFunction.transferExponent (D.ceilLogLifts p) D.f (D.n D.m)
 
@@ -62,13 +64,13 @@ def transferExponent : ℕ := ThetaFunction.transferExponent (D.ceilLogLifts p) 
 def collisionExponent : ℕ := ThetaFunction.collisionExponent p D.m D.f D.a
 
 /-- The order o₀ in (ℤ/q₀)^× of the class of the infinite place named by −p
-(`New.Data.placeOfInt`). The places form the group (ℤ/q₁)^×, where q₁ = q₀ · `CyclotomicTower.towerDeg` s and
+(`AdmissibleData.placeOfInt`). The places form the group (ℤ/q₁)^×, where q₁ = q₀ · `CyclotomicTower.towerDeg` s and
 s = `D.towerExp`, and `CyclotomicTower.Parameters.placeClass` reduces modulo the divisor q₀ of q₁. For p prime
 to q₀, o₀ is the order of −p in (ℤ/q₀)^×. -/
 def o₀ : ℕ := orderOf (P.placeClass ⟨towerDeg D.towerExp, rfl⟩ (D.placeOfInt (-p)))
 
 /-- p is exceptional if χ_K(p) = −1, p is not ±1 modulo the number m of lifts, and the order
-o₀ = `New.Data.o₀` p is odd and at most 𝔯 = `New.Data.ceilLogLifts` p. Then, for e = o₀, the
+o₀ = `AdmissibleData.o₀` p is odd and at most 𝔯 = `AdmissibleData.ceilLogLifts` p. Then, for e = o₀, the
 infinite place named by −p^e is an a-place. -/
 def IsExceptional : Prop :=
   ThetaFunction.IsExceptional P.d p D.m (D.o₀ p)
@@ -104,15 +106,15 @@ lemma mem_smallNonsplitPrimes_iff_isSmallNonsplit :
 
 end
 
-end New.Data
+end AdmissibleData
 
 end SizeEstimates
 
-namespace New.Data
+namespace AdmissibleData
 
 open Finset Real
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 section
 
@@ -133,6 +135,6 @@ lemma mul_collisionSum_le_collisionExponent :
 
 end
 
-end New.Data
+end AdmissibleData
 
 end

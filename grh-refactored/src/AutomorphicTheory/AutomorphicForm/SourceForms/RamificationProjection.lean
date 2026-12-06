@@ -20,9 +20,10 @@ controls the order of the scalar action. The product of complementary cyclic
 averages projects onto the common kernel of the cyclic sums.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
 
 noncomputable section
 
@@ -89,8 +90,8 @@ private lemma scalarFin_divStar_locIdele_pow_mem_lastRowCongruenceLevel_iff
   have h_star : star w.val ≠ w.val :=
     (ne_of_mem_of_not_mem w.property (h_split.star_notMem w w.property)).symm
   exact (scalarFin_pow_mem_lastRowCongruenceLevel_iff h_split h_val w hJ _ hz
-    (New.Data.divStar_locIdele_mem_Ô_and_eq_one w.val x).2 i).trans
-    (New.Data.valuation_divStar_locIdele_pow_sub_one_lt_one_iff w.val x h_star i)
+    (AdmissibleData.divStar_locIdele_mem_Ô_and_eq_one w.val x).2 i).trans
+    (AdmissibleData.valuation_divStar_locIdele_pow_sub_one_lt_one_iff w.val x h_star i)
 
 /-- `orderOf x̄ ≤ (lastRowCongruenceLevel J a).relIndex K` when `K` contains
 the scalar of the local norm-one idele associated to `x`, and the relative index is finite.
@@ -212,7 +213,7 @@ lemma scalarFin_divStar_locIdele_mem_maxCompactAt
     {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
     (w : FinPlace E) (x : (LocInt w).unitGroup) :
     scalarFin I (divStar (locIdele w x)) ∈ maxCompactAt I w := by
-  exact IsScalingAt.scalarFin_mem_maxCompactAt (New.Data.divStar_locIdele_mem_Ô_and_eq_one w x)
+  exact IsScalingAt.scalarFin_mem_maxCompactAt (AdmissibleData.divStar_locIdele_mem_Ô_and_eq_one w x)
 
 open scoped Classical in
 /-- The least natural representative whose image generates the units of the
@@ -222,7 +223,7 @@ noncomputable def leastFullOrderResidue {E : Type} [Field E] [NumberField E]
     (h_card : letI : Fintype (ResField w) := Fintype.ofFinite _; Fintype.card (ResField w) = N) :
     ℕ :=
   letI : Fintype (ResField w) := Fintype.ofFinite _
-  Nat.find (New.Data.exists_natCast_orderOf_eq_natCard_units hN h_card)
+  Nat.find (AdmissibleData.exists_natCast_orderOf_eq_natCard_units hN h_card)
 
 end AutomorphicForm
 

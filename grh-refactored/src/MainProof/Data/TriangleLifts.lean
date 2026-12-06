@@ -14,9 +14,19 @@ The joint harmonics for the left and reversed pairs give the maps between `(i, n
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 open Exchange
 
@@ -28,22 +38,22 @@ section TriangleArrows
 
 open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
 
-namespace New
+section
 
 open Rows Exchange WeilData Space Modulus SiegelWeil ComplexInnerProductSpace
 
 variable {E N N' : Type} [Field E] [CMType E] [WeilData E] [Fintype N] [DecidableEq N] [Fintype N']
   [DecidableEq N'] {s : N → ℤˣ} {s' : N' → ℤˣ} (S : Space E N s) (T : Space E N' s') {I : Type*}
 
-namespace Data
+namespace AdmissibleData
 
 -- The index type of the node `(i, n + 1)` unfolds to a sum type, and `kernelPair l s false` to
 -- `typeKernel l s`; rewriting below has to see through both.
-attribute [local implicit_reducible] Data.GridIndex BlockIndex kernelPair
+attribute [local implicit_reducible] AdmissibleData.GridIndex BlockIndex kernelPair
 
 /-! ### Left and reversed pairs, descents and ascents -/
 
-variable {P : Parameters} (D : Data P) (z : Bool) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) (i n : ℕ)
+variable {P : Parameters} (D : AdmissibleData P) (z : Bool) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) (i n : ℕ)
 
 /-- The kernels at infinity of the node `(i, n)` of the triangle: that of the parameter `gridParam`
 for `b = false`, and that of its negative for `b = true`.
@@ -92,9 +102,9 @@ noncomputable def reversedTrianglePair (i n : ℕ) : D.EdgePoly z (n + 1) n :=
     (-D.gridParam z i 0 (n + 1)) (-D.gridParam z (i + 1) 0 n)
     (D.gridSigns z i 0 (n + 1)) (D.gridSigns z (i + 1) 0 n)
 
-end Data
+end AdmissibleData
 
-end New
+end
 
 end TriangleArrows
 

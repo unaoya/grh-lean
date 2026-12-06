@@ -12,19 +12,21 @@ chosen prime ideals, and the product of the residue cardinalities at the twist
 places is `ϑ.normQ`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open NumberField TensorProduct Seesaw Space Ideal Matrix Finset TensorChain Grading Modulus Weil stdLattice
 
-variable {P : Parameters} {D : Data P} (ϑ : ClassField.TameChar D.E (D.M * D.N))
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : ClassField.TameChar D.E (D.M * D.N))
 
 /-- Elements of the levels at `Y_k` and `Y_{k+1}` fix the datum `pointDatumY ϑ k` of lift `k + 1` of
 the lower chain. -/
@@ -49,7 +51,7 @@ lemma finHeisenbergOp_generator_smul_pointDatumY (k : ℕ) {x : D.Y (k + 1) × D
   exact ThetaLift.finHeisenbergOp_generator_smul_inclusionPointDatum
     (D.spaceY k) (D.spaceY (k + 1)) Function.Embedding.inl ((D.levelPlaces ϑ).levelModulus 1 true) hx
 
-end New.Data
+end AdmissibleData
 
 end
 
@@ -57,11 +59,11 @@ end
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open NumberField TensorProduct Seesaw Space Ideal Matrix Finset TensorChain Grading Modulus Weil
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The generator `D.piM` lies in the product of the ideals of the chosen places. -/
 lemma piM_mem_prod_chosenPlace_asIdeal :
@@ -76,6 +78,6 @@ lemma prod_twistPlace_q_eq_normQ (ϑ : ClassField.TameChar D.E (D.M * D.N)) :
     (∏ i : (D.levelPlaces ϑ).TwistIndex, ((D.levelPlaces ϑ).twistPlace i).q) = ϑ.normQ :=
   prod_coe_sort _ _
 
-end New.Data
+end AdmissibleData
 
 end

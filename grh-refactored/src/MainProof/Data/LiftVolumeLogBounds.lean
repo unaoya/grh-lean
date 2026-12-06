@@ -61,31 +61,37 @@ open CyclotomicTower Real
 
 @[expose] public section
 
-namespace New.Data
+open GoodTwists
+
+open GoodTwists.Selmer Selmer Selmer
+
+open ThetaLift.Rows
+
+namespace AdmissibleData
 
 variable {P : Parameters}
 
 /-- The archimedean logarithmic bound for the comparison operator is
 `3 * (D.f * D.m * D.b * D.logB ^ 2)`. -/
-noncomputable abbrev comparisonOperatorArchLogBound (D : Data P) : ℝ :=
+noncomputable abbrev comparisonOperatorArchLogBound (D : AdmissibleData P) : ℝ :=
   ThetaLift.comparisonOperatorArchLogBound D.f D.m D.b D.logB
 
 /-- The logarithmic errors from the comparison determinant and the Hecke-value ratios
 for one lift, per dimension. -/
-noncomputable def liftDeterminantRatioLogError (D : Data P) : ℝ :=
+noncomputable def liftDeterminantRatioLogError (D : AdmissibleData P) : ℝ :=
   (D.comparisonOperatorArchLogBound + D.r * D.projectionDenominatorLogBudget) +
     (10 * D.m * D.x₁ + D.k * D.mainPairInverseRatioLogError)
 
 /-- The summed logarithmic bound for the scalar in the chain determinant ratio, before raising it to the
 target dimension. There are `m.choose 2` pairs and at most `t` factors per pair. -/
-noncomputable def chainDeterminantRatioScalarLogBound (D : Data P) : ℝ :=
+noncomputable def chainDeterminantRatioScalarLogBound (D : AdmissibleData P) : ℝ :=
   ThetaLift.chainRatioScalarLogBound D.m D.t D.x₁
 
 /-- The logarithmic bound for the chain reciprocal at a good twist at `p`. -/
-noncomputable abbrev chainReciprocalLocalLogBound (D : Data P) (p : ℕ) : ℝ :=
+noncomputable abbrev chainReciprocalLocalLogBound (D : AdmissibleData P) (p : ℕ) : ℝ :=
   ThetaLift.chainReciprocalLocalLogBound D.targetDim D.m D.t (D.regularRatioLogBound p)
     (ThetaLift.liftReciprocalLocalLogBound D.targetDim D.r D.k D.m
       (D.regularProjectionLogBound p) (D.mainPairProjectionPairingLogBound p) (D.regularRatioLogBound p)
       (ThetaFunction.localPrimeSumTotal P.d p (fun e ↦ D.placeOfInt (-p ^ e)) D.weight * log p))
 
-end New.Data
+end AdmissibleData

@@ -36,7 +36,7 @@ Notions from other files:
 
 Source: new. Stickelberger systems, defined for this proof.
 
-See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
+See `GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
@@ -46,17 +46,19 @@ end CyclotomicTower.IsFromU1
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 noncomputable section
 
-namespace New
-end New
+namespace GoodTwists
+end GoodTwists
 namespace CyclotomicTower.IsFromU1
-open New
 end CyclotomicTower.IsFromU1
-namespace New
-end New
+namespace GoodTwists
+end GoodTwists
 
 namespace GoodTwists
 

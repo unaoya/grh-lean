@@ -10,6 +10,7 @@ open NumberField
 
 @[expose] public section
 
+
 namespace NumberFields
 
 /-- If a CM element times its conjugate is a natural number, that number is

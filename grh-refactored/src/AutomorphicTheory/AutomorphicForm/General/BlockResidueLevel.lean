@@ -15,12 +15,13 @@ open NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm
 
 /-- The level with identity reduction at the chosen places and block upper triangular reduction at
-the twist places. The previous name `New.Data.lastLevel` referred to the terminal level of the
+the twist places. The previous name `AdmissibleData.lastLevel` referred to the terminal level of the
 lower theta chain. -/
 abbrev blockParabolicLevel {E n I J B : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [LinearOrder B]

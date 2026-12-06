@@ -27,9 +27,12 @@ end ThetaLift.DescentPair
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 section DividedSplitting
@@ -96,7 +99,7 @@ abbrev _root_.ThetaLift.DescentPair.genIntAdele : Ô E :=
   ⟨O.genIdele, (generator_spec (O.levelModulus 1 false)).1⟩
 
 /-- The class modulo `ϖ²` of the idele `ϖ = O.genIdele` that generates the product of the
-chosen places of `O`. Formerly `New.Rows.DividedSplitting.genResidue`. -/
+chosen places of `O`. Formerly `ThetaLift.Rows.DividedSplitting.genResidue`. -/
 def _root_.ThetaLift.DescentPair.genResidue : O.chosenModulusSq.ResidueRing :=
   O.chosenModulusSq.reduction O.genIntAdele
 
@@ -129,7 +132,7 @@ lemma reduction_levelModulus_eq_zero_iff {c : ℕ} {x : Ô E} :
 and let `inclMatrix _ u` be the matrix whose `j`-th column is the basis vector `u j`. Then `ϖ T` and
 `ϖ • inclMatrix _ u` agree modulo `ϖ²` if and only if `T` reduces to that inclusion matrix in the
 residue field of every chosen place, the place of index `inl i` among the chosen and the twist
-places. Formerly `New.Rows.DividedSplitting.genResidue_smul_eq_inclMatrix_iff`. -/
+places. Formerly `ThetaLift.Rows.DividedSplitting.genResidue_smul_eq_inclMatrix_iff`. -/
 lemma _root_.ThetaLift.DescentPair.genResidue_smul_eq_inclMatrix_iff (O : DescentPair E r n)
     {k c : Type} [DecidableEq k] (T : Matrix k c (O.levelModulus 2).ResidueRing) (u : c → k) :
     O.genResidue • T.map reduceToChosenModulusSq =
@@ -171,6 +174,6 @@ lemma _root_.ThetaLift.DescentPair.genResidue_smul_eq_inclMatrix_iff (O : Descen
 
 end DividedSplitting
 
-end New.Rows
+end ThetaLift.Rows
 
 end

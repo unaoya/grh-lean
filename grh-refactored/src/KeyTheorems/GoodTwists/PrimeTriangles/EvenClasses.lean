@@ -13,7 +13,7 @@ closure of `ℚ`, `E ⊆ Ω` is a CM field containing the `5040`-th roots of uni
 (`NumberFields.CoeffRing`). Further, `cyc` is the `p`-adic cyclotomic character (`NumberFields.cyclotomicChar`),
 `cyc mod N` is the one modulo `N` (`NumberFields.cyclotomicCharMod`), and `g^c = conjGal g` is the conjugate
 of `g` by the chosen complex conjugation. The reciprocity law for even classes is in
-`New.GoodTwists.FirstOrder.KummerMaps`.
+`GoodTwists.FirstOrder.KummerMaps`.
 
 ## Main definitions and results
 
@@ -52,6 +52,9 @@ this proof.
 open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
 
 @[expose] public section
+
+
+open Rows
 
 open GoodTwists
 

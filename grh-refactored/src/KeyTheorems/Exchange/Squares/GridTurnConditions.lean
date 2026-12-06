@@ -14,10 +14,14 @@ open Exchange Finset Matrix
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 namespace ThetaLift.GridCorner
 
 /-- The character in the matching across a turn is the inverse product of the characters
-on the two incoming edges. In the standard grid this is `New.Data.Corner.char`. -/
+on the two incoming edges. In the standard grid this is `AdmissibleData.Corner.char`. -/
 noncomputable def matchingCharacter {R : Type} [CommRing R] {ι : GridNode → Type} {B T : Type}
     (c : GridCorner ι B T) (χ : GridNode × GridNode → MulChar R ℂ) : MulChar R ℂ :=
   (χ (c.low, c.fst) * χ (c.lowExt, c.snd))⁻¹

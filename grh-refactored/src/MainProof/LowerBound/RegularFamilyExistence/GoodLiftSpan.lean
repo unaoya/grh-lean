@@ -20,9 +20,17 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries GoodTwists.Selmer
 
 @[expose] public section
 
-namespace New.Data
+open GoodTwists
 
-variable {P : Parameters} (D : Data P)
+open Selmer Selmer
+
+open ThetaLift.Rows
+
+open Rows
+
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P)
 
 noncomputable section GoodEigenspaces
 
@@ -98,11 +106,11 @@ theorem goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel
     (e₀ := D.e₀) O (chosenDecEq := Classical.decEq _)
     (D.fitsParams_descentPair ϑ j) lift (dite_eq_left j.property)
     (D.GoodForm (D.spaceW D.m)) (D.eigenPart (D.spaceW D.m)) D.goodTupleFamilies rfl
-    (fun _ hc ↦ New.Selmer.isLiftSetting_of_goodTupleFamilies ϑ j hc)
+    (fun _ hc ↦ Selmer.isLiftSetting_of_goodTupleFamilies ϑ j hc)
     (fun q hq h_bot ↦ hq
       (D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW D.m) h_bot))
   dsimp only at h_span
   rw [h_range] at h_span
   with_reducible exact h_span
 
-end New.Data
+end AdmissibleData

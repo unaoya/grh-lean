@@ -13,11 +13,15 @@ The normalized pair lift and its relation to the algebraic part of the critical 
 Source: undetermined.
 -/
 
-open New (pairLiftVolumeFactor)
+open ThetaLift (pairLiftVolumeFactor)
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open PoincareMap
 
@@ -245,7 +249,7 @@ end Normalization
 
 end ClassField.CriticalPair
 
-namespace New
+namespace ThetaLift
 
 open Fintype Finset Matrix Complex Space SiegelWeil Rows WeilData
 
@@ -270,4 +274,4 @@ lemma _root_.ThetaLift.LValueData.formAction_pairLift (s : X.descentPair.ChosenG
 
 end
 
-end New
+end ThetaLift

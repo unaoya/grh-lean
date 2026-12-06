@@ -10,6 +10,7 @@ The local weights collect the positive partner exponents for each prime.
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 open Real Nat

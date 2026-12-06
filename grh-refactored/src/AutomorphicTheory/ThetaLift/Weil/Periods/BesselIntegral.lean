@@ -62,10 +62,12 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 end ThetaLift
 namespace UnitaryGroups.Grading
-open ThetaLift
 
 open Space Matrix MeasureTheory Measure Subgroup Fintype
 
@@ -536,7 +538,6 @@ section SurvivingOrbit
 namespace ThetaLift
 end ThetaLift
 namespace UnitaryGroups.Grading
-open ThetaLift
 
 open Matrix WeilData Finset Space Finite
 

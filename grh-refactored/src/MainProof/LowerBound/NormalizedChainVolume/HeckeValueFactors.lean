@@ -22,9 +22,19 @@ remaining lower interval for the lift and the two signed characters. Their lengt
 sum of squares of the three endpoints determine the factorization.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open Exchange
 
@@ -32,11 +42,11 @@ open ProductFormula
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Fintype Finset Rows CriticalPair Exchange AutChar
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-! ## Standard data -/
 
@@ -46,7 +56,7 @@ of the `j`-th lift, of tame part `D.chiMLocal ^ j`, at the point
 `7 (m / 2) < z ≤ z_*` the pair `lowerPoint z = (ν_j, z)` is a main pair for `j`. -/
 lemma isMainPair_lowerPoint_exchangePair_none (j : D.LiftIndex) {z : ℕ}
     (hz : z ∈ Ioc (7 * (D.m / 2)) (mainPairPoint D.m D.k)) :
-      New.Data.CriticalPair.IsMainPair (D := D)
+      AdmissibleData.CriticalPair.IsMainPair (D := D)
         (ClassField.CriticalPair.lowerPoint (exchangePair j none) z) j := by
   refine ClassField.CriticalPair.lowerPoint_isMainPair_of_weightShift (exchangePair j none)
     (shift := j + (D.t - 11 * D.m - 1) / 2) j.2 ?_ ?_ (Finset.mem_Ioc.1 hz).2 rfl ?_ (fun _ ↦ rfl)
@@ -55,9 +65,9 @@ lemma isMainPair_lowerPoint_exchangePair_none (j : D.LiftIndex) {z : ℕ}
   · have hj := j.2.2
     have h_rank := D.r_add_one
     have h_k := D.k_pos
-    unfold Data.t
+    unfold AdmissibleData.t
     omega
 
-end New.Data
+end AdmissibleData
 
 end

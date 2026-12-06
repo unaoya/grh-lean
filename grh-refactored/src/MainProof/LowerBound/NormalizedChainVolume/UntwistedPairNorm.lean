@@ -27,9 +27,15 @@ public import AutomorphicTheory.ThetaLift.PairLifts.UntwistedPairNorm
 The standard empty-row pair has trivial twist data and the same rank as the main pair.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
+
+open ThetaLift.Rows
+
+open Rows
 
 open ProductFormula
 
@@ -57,9 +63,9 @@ end ClassField.CriticalPair
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 open Fintype Real WeilData CriticalPair AutChar
 
@@ -78,6 +84,6 @@ lemma mainPairEmptyRow_hasEmptyRow {j : ℕ} {p : D.CriticalPair} (hp : p.IsMain
   exact (ThetaLift.emptyRowPair_spec D.finite_isChosen D.le_of_hasLogBound _
     hr.1 hr.2 ⟨p.z, hp.hasLiftRank.1⟩ 1).2
 
-end New.Data
+end AdmissibleData
 
 end

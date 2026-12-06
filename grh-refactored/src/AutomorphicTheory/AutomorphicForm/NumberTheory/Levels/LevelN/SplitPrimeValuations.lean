@@ -14,6 +14,7 @@ open NumberFields NumberField
 
 @[expose] public section
 
+
 namespace CyclotomicTower.Parameters
 
 variable {P : Parameters} {s p : ℕ} [Fact p.Prime] {w : FinPlace (P.E s)}

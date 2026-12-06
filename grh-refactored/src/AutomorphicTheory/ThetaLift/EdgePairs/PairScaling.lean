@@ -17,6 +17,9 @@ open NumberFields
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Seesaw
 
 open Valued

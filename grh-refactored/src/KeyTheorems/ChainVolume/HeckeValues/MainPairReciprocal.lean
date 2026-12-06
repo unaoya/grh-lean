@@ -15,9 +15,19 @@ public import KeyTheorems.ChainVolume.HeckeValues.TestFormPairings
 
 /-! # Norms and denominators of main-pair Hecke reciprocals -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ClassField
 
 @[expose] public section
+
+open ChainVolume
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 open Exchange
 

@@ -49,6 +49,7 @@ open Analysis MatrixAlgebra NumberFields ThetaFunction Weil
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace ThetaFunction

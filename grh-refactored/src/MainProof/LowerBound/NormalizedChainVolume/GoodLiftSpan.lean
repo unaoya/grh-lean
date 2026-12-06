@@ -12,9 +12,15 @@ open ClassField CyclotomicTower NumberFields ThetaLift
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
 
-variable {P : Parameters} {D : Data P}
+open ThetaLift.Rows
+
+open Rows
+
+namespace AdmissibleData
+
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The good-lift range is spanned by forms in the image of the chosen
 idempotent that have a Hecke polynomial. -/
@@ -31,4 +37,4 @@ theorem goodLift_range_le_span_hasLiftHeckePolynomial
     ((D.descentPair ϑ j).thetaLiftAtPrincipalLevelOnStages D.m j
       (fun hj ↦ D.fitsParams_descentPair ϑ ⟨j, hj⟩)) (dite_eq_left j.property) D.e₀
 
-end New.Data
+end AdmissibleData

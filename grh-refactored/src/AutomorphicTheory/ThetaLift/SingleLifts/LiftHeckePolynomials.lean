@@ -17,6 +17,9 @@ open AutomorphicForm ClassField NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.DescentPair
 
 variable {E r n : Type} [Field E] [CMType E] [WeilData E]

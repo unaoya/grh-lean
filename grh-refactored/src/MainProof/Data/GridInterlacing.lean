@@ -14,9 +14,13 @@ added blocks above a given bound. The cardinality estimate for any node with
 `i, j ≤ m` also follows from the lengths of those blocks.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
@@ -24,13 +28,13 @@ noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Fintype Function Finset BlockIndex Exchange
 
 section Nodes
 
-variable {j : ℕ} {P : Parameters} (D : Data P) (z : Bool) (o i : ℕ) (τ : D.Φ)
+variable {j : ℕ} {P : Parameters} (D : AdmissibleData P) (z : Bool) (o i : ℕ) (τ : D.Φ)
 
 variable {z o i}
 
@@ -70,6 +74,6 @@ instance : Nonempty (D.GridIndex z i j) :=
 
 end Nodes
 
-end New.Data
+end AdmissibleData
 
 end

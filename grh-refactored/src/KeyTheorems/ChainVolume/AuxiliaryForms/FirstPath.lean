@@ -71,15 +71,15 @@ over the CM field `D.E`. These are the nodes `(z, 0, i)`, the first columns of t
 tame character whose powers up to the `m`-th are non-trivial at each place of its modulus `Q`.
 
 Notions from other files:
-* `New.Data.GridForm` and `New.Data.TriangleForm`: in the grid of the `Y` (the Boolean `false`) the
+* `AdmissibleData.GridForm` and `AdmissibleData.TriangleForm`: in the grid of the `Y` (the Boolean `false`) the
   conjugate forms and the forms at a node; in the grid of the `Ỹ` (the Boolean `true`) the forms and
   the conjugate forms.
-* `New.Data.triangleModulus`: the modulus of the point data along the first column of a grid. It is
+* `AdmissibleData.triangleModulus`: the modulus of the point data along the first column of a grid. It is
   `𝔪₀ = π_M Q` for the `Y` and `𝔟 = π_M ^ b` for the `Ỹ`, with `π_M = D.piM`.
 * The order of the general linear group over the residue ring gives the index `n_𝔪₀(Y_i)` or
   `n_𝔟(Ỹ^i_0)` of the level. Each lift and each transposed lift along the column is multiplied by
   the index of its smaller space.
-* `New.Data.PrincipalForm`: the forms of the level `J_M = D.chosenLevel`, here on `Y₀`.
+* `AdmissibleData.PrincipalForm`: the forms of the level `J_M = D.chosenLevel`, here on `Y₀`.
 * `compUpTo` applied to the level-normalised theta lifts is the chain from `Y₀` to `Y_j`.
   At `j = m` it is the analytic form of `Θ_ϑ`.
 
@@ -94,12 +94,23 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.LowerBound.AuxiliaryForms.DeepLevelVanishing` for related work.
+See `LowerBound.AuxiliaryForms.DeepLevelVanishing` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil GoodTwists
 
 @[expose] public section
+
+
+open Selmer
+
+open ThetaLift.Exchange Exchange Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 open GoodTwists
 

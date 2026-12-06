@@ -13,6 +13,7 @@ open FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 namespace SchurModule.Average
 
 open MvPolynomial Matrix IsLocalRing Finsupp Module LinearMap Submodule Finset Nat Fintype

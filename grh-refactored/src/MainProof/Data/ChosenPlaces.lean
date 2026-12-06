@@ -10,7 +10,7 @@ public import MainProof.Data.Sizes.Field
 /-!
 # Chosen places, characters of given weight and sizes of the different
 
-Fix admissible data `D` (`New.Data`) with primes p₀, p₁ (p_i is `D.levelPrime i`) and an integer
+Fix admissible data `D` (`AdmissibleData`) with primes p₀, p₁ (p_i is `D.levelPrime i`) and an integer
 `D.piMBar` of K of norm p₀p₁. The chosen places are the finite places of E that divide the complex
 conjugate of `D.piMBar`.
 
@@ -21,51 +21,53 @@ is `D.logX`.
 
 ## Main definitions and results
 
-* `New.Data.IsChosen`, `New.Data.ChosenPlace`: the chosen places, and those above p_i. Each lies
-  above p₀ or p₁ (`New.Data.isChosen_iff`). A place above p_i has norm p_i
-  (`New.Data.q_eq_levelPrime`).
-* `New.Data.chiMLocal`: residue characters of order q₂ at the chosen places, trivial elsewhere. At a
+* `AdmissibleData.IsChosen`, `AdmissibleData.ChosenPlace`: the chosen places, and those above p_i. Each lies
+  above p₀ or p₁ (`AdmissibleData.isChosen_iff`). A place above p_i has norm p_i
+  (`AdmissibleData.q_eq_levelPrime`).
+* `AdmissibleData.chiMLocal`: residue characters of order q₂ at the chosen places, trivial elsewhere. At a
   chosen place it is the q₂-th power of a character `NumberFields.FinPlace.residueCharOfOrder` of order q₂².
-* `New.Data.chiZero`, `New.Data.chiM`: characters of U(1)(𝔸) of weight -w₀ and trivial tame part,
-  and of weight 0 and tame part `New.Data.chiMLocal`. By
+* `AdmissibleData.chiZero`, `AdmissibleData.chiM`: characters of U(1)(𝔸) of weight -w₀ and trivial tame part,
+  and of weight 0 and tame part `AdmissibleData.chiMLocal`. By
   `ClassField.AutChar.exists_hasWeight_of_prod_eq_one` they exist because the formula of
   `ClassField.AutChar.HasWeight` gives 1 on the integral rational points of U(1), which are q₁-th roots of
   unity (`CyclotomicTower.Parameters.exists_hasWeight_of_congruent_weights_and_tame_powers`).
-* `New.Data.hasLogBound_deltaE`: at every infinite place the generator `CyclotomicTower.Parameters.deltaE` of
+* `AdmissibleData.hasLogBound_deltaE`: at every infinite place the generator `CyclotomicTower.Parameters.deltaE` of
   the different has absolute value in `[x ^ 10, x ^ 12]`.
-* `New.Data.rootDisc_mem_Icc`, `New.Data.hasLogBound_rootDisc`: so does the root discriminant
-  `New.Data.rootDisc`, their geometric mean. The class `D.HasLogBound u F l` says `|F| ≤ exp l` for
+* `AdmissibleData.rootDisc_mem_Icc`, `AdmissibleData.hasLogBound_rootDisc`: so does the root discriminant
+  `AdmissibleData.rootDisc`, their geometric mean. The class `D.HasLogBound u F l` says `|F| ≤ exp l` for
   `u = true` and `exp l ≤ F` for `u = false`; so `(if u then 12 else 10) * log x` gives both bounds
   at once.
 
 Notions from other files:
-* `New.Data.E`: The field E = K(ζ), ζ a primitive root of unity of order q₁, a multiple of q₀ that
-  depends on the exponent s = `D.towerExp` of the data; `New.Data.Φ` is the type of its infinite
+* `AdmissibleData.E`: The field E = K(ζ), ζ a primitive root of unity of order q₁, a multiple of q₀ that
+  depends on the exponent s = `D.towerExp` of the data; `AdmissibleData.Φ` is the type of its infinite
   places.
 * `ClassField.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
   the CM field E, trivial on elements coming from E.
 * `ClassField.AutChar.HasWeight`: μ has weight e and tame part ψ: almost all residue characters ψ_w are
   trivial, and μ(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) whenever u has integral finite part.
 * `CyclotomicTower.Parameters.q₂`: The natural number q₂ = (q₀d)^(s+6); q₂² divides p_i - 1.
-* `New.Data.liftWeight`: The number w_j(σ) = κ(σ) + (j + 1/2) Δ, with κ = `New.Data.weight`, the gap
-  Δ = `New.Data.gap` and Δ/2 = `New.Data.halfGap`.
+* `AdmissibleData.liftWeight`: The number w_j(σ) = κ(σ) + (j + 1/2) Δ, with κ = `AdmissibleData.weight`, the gap
+  Δ = `AdmissibleData.gap` and Δ/2 = `AdmissibleData.halfGap`.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 /-! ## Chosen places and characters of given weight -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Ideal NumberField Finset MulChar Parameters NeZero AutChar Nat
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {P : Parameters} (D : Data P) {i : Fin 2} {w : FinPlace D.E}
+variable {P : Parameters} (D : AdmissibleData P) {i : Fin 2} {w : FinPlace D.E}
 
 /-- The complex conjugate of the integer `D.piMBar` of K, of norm p₀p₁, as an integer of E; the
 chosen places are its prime divisors. -/
@@ -78,7 +80,7 @@ abbrev IsChosen (w : FinPlace D.E) : Prop := FinPlace.Divides w D.piM
 /-! ### The chosen places -/
 
 /-- The chosen places above the prime p_i = `D.levelPrime i`: the finite places w of E that are
-chosen, that is, divide the complex conjugate of `D.piMBar` (`New.Data.IsChosen`, written out), and
+chosen, that is, divide the complex conjugate of `D.piMBar` (`AdmissibleData.IsChosen`, written out), and
 divide p_i. -/
 protected abbrev ChosenPlace (i : Fin 2) : Type :=
   FinPlace.AbovePrimeDividing D.piM (D.levelPrime i)
@@ -147,7 +149,7 @@ private lemma chiMLocal_eq_pow_at_divisor :
 
 /-! ### The characters `chiZero` and `chiM`, and pairs -/
 
-/-- A fixed character of U(1)(𝔸), trivial on rational points, of weight −w₀ (`New.Data.liftWeight`
+/-- A fixed character of U(1)(𝔸), trivial on rational points, of weight −w₀ (`AdmissibleData.liftWeight`
 at j = 0) and trivial tame part. -/
 def chiZero : AutChar D.E :=
   charOfCongruentWeightsAndTamePowers (offset := D.halfGap) (rootPower := P.q₂ D.towerExp)
@@ -156,7 +158,7 @@ def chiZero : AutChar D.E :=
     ((dvd_mul_right _ P.d).trans q₁_mul_d_dvd_q₂) (by exact chiMLocal_eq_pow_at_divisor D) 1 0
 
 /-- A fixed character of U(1)(𝔸), trivial on rational points, of weight 0 and tame part ω
-(`New.Data.chiMLocal`). -/
+(`AdmissibleData.chiMLocal`). -/
 def chiM : AutChar D.E :=
   charOfCongruentWeightsAndTamePowers (offset := D.halfGap) (rootPower := P.q₂ D.towerExp)
     (D.liftWeight 0) D.chiMLocal D.finite_isChosen.toFinset
@@ -176,6 +178,6 @@ lemma chiM_hasWeight : D.chiM.HasWeight 0 D.chiMLocal := by
     D.chiMLocal_eq_one_off_divisors D.liftWeight_zero_modEq_halfGap
     ((dvd_mul_right _ P.d).trans q₁_mul_d_dvd_q₂) D.chiMLocal_eq_pow_at_divisor 0 1
 
-end New.Data
+end AdmissibleData
 
 end

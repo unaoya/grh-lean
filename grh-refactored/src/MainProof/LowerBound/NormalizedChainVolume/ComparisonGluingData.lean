@@ -119,21 +119,30 @@ Notions from other files:
 Source: new. These are the standard-data instances used for the comparison of chain volumes.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
 
 open _root_.Exchange (CarrierIndex FlatIndex PadIndex FirstFactorIndex carrierSplittingEquiv carrierSplittingSecondRowsFirst
   carrierIndexToFlatFirstFactor)
 
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
-open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory
+open Finset Real ComplexConjugate AdmissibleData WeilData Submodule Function.Embedding MeasureTheory
 open LinearMap Fintype LevelPlaces DescentPair
 
-variable {P : Parameters} {D : Data P} (j : D.LiftIndex)
+variable {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex)
 
 /-! ### Tuples of forms on `V°`, the splitting and the lattices -/
 
@@ -145,7 +154,7 @@ abbrev hookNumberMinus : ℤ :=
 /-- `𝒜^⊕`: one copy of the forms on `V°` for each choice. The level `J (ϖ²)` is sufficiently small
 (all stabilisers of classes are trivial), so a form is the table of its values at representatives
 of the classes, and an inner product is a plain sum over the classes. -/
-abbrev _root_.New.Data.FormTuple : Type := PiLp 2 fun _ : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) × (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM) ↦
+abbrev _root_.AdmissibleData.FormTuple : Type := PiLp 2 fun _ : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) × (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM) ↦
   WeylValueSpace (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (untwistedDescentPair j).colsMinus
 
 variable (ϑ : (ClassField.Twist D.E (D.M * D.N)))
@@ -213,7 +222,7 @@ abbrev firstFactorSeries (bases : Exchange.ShortRowBases D.m D.piM)
     (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1)
   Exchange.leftSideSeries (n := D.RowIndex) D.m j
       (D.twistModulus ϑ 2) (D.untwistedModulus 2)
-      (New.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ))
+      (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ))
       (Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j)
       (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar) i.matrix i.rowChoice.classRep
       (Exchange.stackedDetProdCoords cols order rows) h
@@ -238,7 +247,7 @@ lemma two_mul_card_add_firstFactor_lt_targetRank :
 
 /-- `(2 * card (SecondFactorIndex D.RowIndex D.m D.t D.r))^2 < D.levelPrime 0`
 bounds the rank used in the residue-class pairing. -/
-lemma sq_two_mul_card_secondFactorIndex_lt_levelPrime (D : Data P) :
+lemma sq_two_mul_card_secondFactorIndex_lt_levelPrime (D : AdmissibleData P) :
     (2 * card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)) ^ 2 < D.levelPrime 0 := by
   have h_second : card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) ≤ D.t :=
     Exchange.card_secondFactorIndex_le D.card_rowIndex.le (by
@@ -302,6 +311,6 @@ lemma descentPair_tamePart_chosenPlace_pow_q₂_eq_one (i : (D.descentPair ϑ j)
       exact Ideal.mul_mem_right _ _ h_mem))
   exact FinPlace.residueCharOnDivisors_zpow_mul_pow_eq_one j h_tame
 
-end New.Rows
+end ThetaLift.Rows
 
 end

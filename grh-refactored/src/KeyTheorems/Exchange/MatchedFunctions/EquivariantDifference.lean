@@ -36,8 +36,9 @@ See `KeyTheorems.Exchange.ExchangeIdentity` for related work.
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+open Weil
+end Exchange
 namespace Weil.Exchange.IsTargetBounded
 end Weil.Exchange.IsTargetBounded
 namespace Weil.Exchange.ReadsAt
@@ -57,7 +58,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E]
   {s : n → ℤˣ} {t : a → ℤˣ} {t' : b → ℤˣ} {μ : NumberField.InfinitePlace E → ℤ} (W : Space E n s)
   (V : Space E a t) (V' : Space E b t') (𝔠 : SplitTameChar E μ)
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.IsTargetBounded in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.IsTargetBounded in
 /-- Polynomial growth of the theta kernel on `U(W)`, uniform on `U(V)` (`IsTargetBounded`), is kept
 when the datum is moved by `k` in the second factor `U(V)`. The former name `pairWeil_one_left`
 referred to the identity in the first factor. -/
@@ -78,7 +79,7 @@ lemma thetaIntegral_smul (α β : AutChar E) (c : ℂ) (f : 𝒮 (W.hom V)) (x :
     thetaIntegral W V α β (c • f) x = c * thetaIntegral W V α β f x := by
   simp [thetaIntegral, pairTheta, MeasureTheory.integral_const_mul]
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.ReadsAt in
 /-- Let `π` be a ring map from the finite adeles of the CM field `E` to `F` that reads the
 components at a set `S` of places (`ReadsAt`): `S` is disjoint from its conjugate, `π` has a
 continuous additive section onto the `S`-part, and `π x` is integral exactly if `x` is so at `S`.

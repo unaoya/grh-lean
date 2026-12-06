@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.RemainingTerms.Data.Discriminants
+public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.Discriminants
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.OrthogonalLifts
 public import KeyTheorems.PoincareMap.Abstract.AdelicLatticeIndices
 

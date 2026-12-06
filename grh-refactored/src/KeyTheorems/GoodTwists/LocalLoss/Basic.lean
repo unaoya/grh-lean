@@ -51,6 +51,9 @@ end NumberFields.Selmer.IsCompletionGroup
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 noncomputable section

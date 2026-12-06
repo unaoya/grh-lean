@@ -10,6 +10,7 @@ open ClassField NumberFields Weil WeilData Finset Complex Real
 
 @[expose] public section
 
+
 noncomputable section
 
 variable {E : Type _} [Field E] [CMType E] {e : NumberField.InfinitePlace E → ℤ} {ν : AutChar E}

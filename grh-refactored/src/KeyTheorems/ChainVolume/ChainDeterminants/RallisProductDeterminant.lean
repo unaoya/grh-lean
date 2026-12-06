@@ -27,6 +27,21 @@ pairings are expressed using the same coset terms.
 
 @[expose] public section
 
+open GoodTwists
+
+
+open ThetaLift
+
+open Selmer
+
+open ThetaLift.Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open Rows
+
 noncomputable section
 
 namespace ThetaLift
@@ -136,7 +151,7 @@ end
 
 section
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 open Exchange
 
@@ -148,7 +163,7 @@ open Finset LinearMap Module Real
 
 /-- The product of the ratios over pairs of distinct stages is one at the trivial twist
 and is nonnegative at every twist when the critical pairs are ramified.
-Formerly `New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero`
+Formerly `AdmissibleData.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero`
 checked these facts using the standard quotient characters. -/
 private lemma quotientRatio_prod_one_and_nonneg
     {E : Type} [Field E] [CMType E] {levelModulus m t : ℕ}
@@ -245,7 +260,7 @@ private theorem exists_inner_chain_eq_of_rallis
       ((m.choose 2 : ℤ) * ((blockRank : ℤ) ^ 2 + (blockRank : ℤ) ^ 2)) := by
     simp only [Prod.fst_prod, Prod.snd_prod, Prod.fst_mul, Prod.snd_mul, toAdd_prod,
       toAdd_mul, toAdd_ofAdd, one_mul] at hκ
-    rw [sum_sigma', sum_const, New.Data.card_sigma_Ioc, nsmul_eq_mul] at hκ
+    rw [sum_sigma', sum_const, AdmissibleData.card_sigma_Ioc, nsmul_eq_mul] at hκ
     exact hκ
   let fixed : ℂ := weylCard * indexFixed * chosenFactor ^ m
   let indexFactor (ϑ : MFoldTwist E level m) : ℂ := chainGramIndexFactor fixed (modulus ϑ) levelExponent

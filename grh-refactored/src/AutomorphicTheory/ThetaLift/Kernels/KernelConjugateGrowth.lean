@@ -13,6 +13,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Kernel
 
 open NumberField Matrix Real
@@ -22,7 +25,7 @@ variable {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {e ea : InfinitePlace E → ℤ} {K : Subgroup (Gf E n)}
   {S : Type*} [AddCommGroup S] [Module ℂ S]
 
-/-- Data whose jet maps after all Weil translates multiply the conjugated Gram norm
+/-- AdmissibleData whose jet maps after all Weil translates multiply the conjugated Gram norm
 by at most `c`. -/
 def conjGrowth (k : Kernel n n' κ e ea K S) (σ : ℂ ≃+* ℂ) (c : ℝ) : Set S :=
   {Φ | ∀ (g : Gf E n) (h : Gf E n') (ξ : WeylIndex n κ → ℂ),

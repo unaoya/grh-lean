@@ -14,9 +14,13 @@ The remaining estimates involve the Euler products, the clearing denominator,
 and the jet sizes of the main pair.
 -/
 
-open New AutomorphicForm ClassField CyclotomicTower NumberFields ThetaLift Weil
+open AutomorphicForm ClassField CyclotomicTower NumberFields ThetaLift Weil ClassField
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 noncomputable section
 

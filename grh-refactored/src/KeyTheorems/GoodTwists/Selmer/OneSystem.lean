@@ -41,12 +41,15 @@ Notions from other files:
 Source: new. The universal twist and one system of equations for the Selmer modules of all twists,
 shown for this proof.
 
-See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
+See `GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
 open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
 
 @[expose] public section
+
+
+open Rows
 
 open GoodTwists
 

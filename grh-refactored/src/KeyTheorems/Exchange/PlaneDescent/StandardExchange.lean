@@ -8,8 +8,11 @@ public import KeyTheorems.Exchange.PlaneDescent.RemovingPlanes
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+open Weil
+open ThetaLift
+open Exchange
+end Exchange
 namespace Weil.Exchange.IsSchwartzVector
 end Weil.Exchange.IsSchwartzVector
 
@@ -71,7 +74,7 @@ private lemma nnnorm_adjointCoords_realEquiv (x : InfinitePlace E × b × n → 
   simp only [pi_nnnorm_le_iff, h_coord, Prod.forall, Prod.swap_prod_mk]
   exact forall_congr' fun _ ↦ forall_comm
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.IsSchwartzVector in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.IsSchwartzVector in
 /-- Let `V'`, `W` have signs `u`, `s` and let `y` be a vector of the real Fock space of `(V', W)` all
 of whose moments are finite. Then so are all moments of `adjointFockVector y`, the vector for `(W, V'⁻)`
 obtained by passing to adjoint maps; the opposite space `V'⁻` has signs `-u`. -/

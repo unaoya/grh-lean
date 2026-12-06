@@ -14,7 +14,7 @@ Euler factors give the norm relation, and its values at twists give the ratios o
 this file `ϑ` is the character of the system, `τ` a tame character and `ξ` a twist.
 
 * `ClassField.CriticalPair.stickelbergerChar`: the character `ϑ` of the system.
-* `New.Selmer.exists_stickelbergerSystem_β_le_and_norm_eq`: the system of a ramified pair and a
+* `Selmer.exists_stickelbergerSystem_β_le_and_norm_eq`: the system of a ramified pair and a
   sign.
 
 Notions from other files:
@@ -25,7 +25,7 @@ Notions from other files:
 * `badPlaces D.E (p * (D.M * D.N))`: for the data `D` (a number field `E` and primes `p₀`, `p₁`, `N`), the finite
   set of places of `E` dividing `p p₀ p₁ N`. A modulus is auxiliary if its places have prime norm
   and it is disjoint from this set, from the conjugate of this set and from its own conjugate.
-* `New.Data.CriticalPair.ratio`: the ratio |L(z, (ντ^δ)⁻¹)| / |L(z, ν⁻¹)| for a tame character τ and
+* `AdmissibleData.CriticalPair.ratio`: the ratio |L(z, (ντ^δ)⁻¹)| / |L(z, ν⁻¹)| for a tame character τ and
   a sign δ. Both L-functions omit the Euler factors at the chosen places and their conjugates; the
   numerator also omits those at the places of the modulus of τ and their conjugates.
 * `CyclotomicTower.IsFromU1`: a Galois character `ψ` is a character for `Q` if `ψ(Art x) = η(x / x̄)` for an
@@ -35,16 +35,20 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
+See `GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 open GoodTwists
 
-open New Finset WeilData HeckeChar AlgHeckeChar AutChar HasWeight Unitary
+open Rows
+
+open GoodTwists
+
+open Finset WeilData HeckeChar AlgHeckeChar AutChar HasWeight Unitary
 open scoped NumberField
 
 namespace ClassField.CriticalPair

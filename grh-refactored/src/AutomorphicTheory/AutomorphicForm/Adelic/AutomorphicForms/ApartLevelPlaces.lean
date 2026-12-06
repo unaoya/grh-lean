@@ -16,6 +16,7 @@ open Function NumberField NumberFields
 
 @[expose] public section
 
+
 namespace UnitaryGroups.IsConjApart
 
 /-- Adjoin a finite set of places that avoids the given family and its conjugates. -/

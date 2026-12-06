@@ -19,12 +19,13 @@ open DiscreteSeries MatrixAlgebra
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 open Finset Fintype
 
 /-- The number of hyperbolic planes of the initial row space with `m` lifts, denoted by
-`New.Data.ϱ` for the standard tower. -/
+`AdmissibleData.ϱ` for the standard tower. -/
 def rowHyperbolicRank (m : ℕ) : ℕ := m / 2 - 1
 
 /-- The shape of the initial row space, with `m / 2 - 1` hyperbolic planes and column basis

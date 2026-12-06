@@ -14,6 +14,7 @@ open NumberFields
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 /-- Below the cutoff the quadratic character is inert or ramified. -/

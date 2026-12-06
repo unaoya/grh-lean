@@ -10,7 +10,7 @@ This file treats forms on the definite space `V = V″ ⊕ V°` glued, in
 across a change of lattice at the chosen places.
 
 The data are a descent pair `O` (`ThetaLift.DescentPair`), with the space `W = O.W` of rank `r`, and a
-splitting `V : New.Rows.DividedSplitting N m a O z`. Here `N` indexes `V″`, `m` indexes `V°`,
+splitting `V : ThetaLift.Rows.DividedSplitting N m a O z`. Here `N` indexes `V″`, `m` indexes `V°`,
 `z : r ↪ m` marks `r` basis vectors of `V°`, and `a` indexes the rows of a matrix `s` modulo `ϖ²`,
 the linear forms on `V″` on which a finer congruence is imposed. The idele `ϖ = O.genIdele`
 generates the product of the chosen places `O.chosenPlace i`, and `Q` is the product of the places
@@ -27,12 +27,12 @@ of a lift are read off.
 
 ## Main definitions and results
 
-* Slices of lifts. `New.Rows.DividedSplitting.normalizedDescent_productForm`: if
+* Slices of lifts. `ThetaLift.Rows.DividedSplitting.normalizedDescent_productForm`: if
   `V.HasBlockNormalisation s L` and
   `b * b' = O.charV`, the descent to `W` of a product form is the complex conjugate of the product
   of `L.weilScalar` with a sum over the congruence group, whose terms are products of a kernel on
-  `V″` and one on `V°`. `New.Rows.DividedSplitting.normalizedDescent_stdClassSum_productForm`: the
-  same for the sum of product forms over the classes, with `New.Rows.kernelClassSum` on `V″`.
+  `V″` and one on `V°`. `ThetaLift.Rows.DividedSplitting.normalizedDescent_stdClassSum_productForm`: the
+  same for the sum of product forms over the classes, with `ThetaLift.Rows.kernelClassSum` on `V″`.
 
 Notions from other files:
 * `ThetaLift.DescentPair`: A descent pair: chosen places and twist places, a space W of rank r with
@@ -54,13 +54,17 @@ Notions from other files:
 
 Source: undetermined. The products of forms arise from the congruence classes of the glued lattices.
 
-See `New.LowerBound.ComparisonOperators.GluingMaps` and
-`New.LowerBound.ComparisonOperators.FirstFactorBounds` for related work.
+See `LowerBound.ComparisonOperators.GluingMaps` and
+`LowerBound.ComparisonOperators.FirstFactorBounds` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open Exchange
 
@@ -68,7 +72,7 @@ open FiniteGL
 
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 /-!
@@ -77,11 +81,11 @@ open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows W
 The descent `O.normalizedDescent` pairs a form on `V` with the theta kernel; it is adjoint to the
 lift from `W`. So the slices of a lift are read off from the descents of product forms.
 
-* `New.Rows.DividedLattice.normalizedDescent_classForm_mul`: the descent of the form supported on
+* `ThetaLift.Rows.DividedLattice.normalizedDescent_classForm_mul`: the descent of the form supported on
   the class of `h * L.point` is the complex conjugate of the product of `L.weilScalar` with a kernel
   at `h`. The datum of the kernel at `S` is nonzero only when `(ϖ γ⁻¹) S ≡ ϖ (1; 0)` modulo `ϖ²`.
   There it is a product of values of `O.tamePart` on determinants at the places of `Q`.
-* `New.Rows.fockPoly_cartanProduct`: the Fock polynomial of the product of a vector on `V″` and a
+* `ThetaLift.Rows.fockPoly_cartanProduct`: the Fock polynomial of the product of a vector on `V″` and a
   vector on `V°` is the product of their polynomials.
 -/
 
@@ -169,8 +173,8 @@ not integral at the places of `ϖ² Q`. Consider two functions of `T`, supported
 `(ϖ γ⁻¹) T ≡ ϖ ι` modulo `ϖ²`, where `γ = L.point` and `L.reducedScaledInverse` is `ϖ γ⁻¹` modulo `ϖ²`. On
 its support each is the product over the twist places of the residue characters `O.tamePart` at the
 determinant of the rows `O.incl` of `T`. Then the extension of the first at `γ⁻¹ x` equals that of
-the second at `x`. Formerly `New.Rows.DividedSplitting.liftFn_datum_point_inv_mul`. -/
-lemma _root_.New.Rows.DividedLattice.liftFn_datum_point_inv_mul
+the second at `x`. Formerly `ThetaLift.Rows.DividedSplitting.liftFn_datum_point_inv_mul`. -/
+lemma _root_.ThetaLift.Rows.DividedLattice.liftFn_datum_point_inv_mul
     (L : DividedLattice O) (x : n × r → 𝔸f E) :
     (O.levelModulus 2).liftFn
         ((fun T : Matrix n r (O.levelModulus 2).ResidueRing ↦
@@ -239,8 +243,8 @@ characters `O.charW`, `O.charV` of the two spaces, the Fock polynomial `O.fockPo
 conjugate vector, and the following function of `S` modulo `ϖ² Q`. It is `0` unless
 `(ϖ γ⁻¹) S ≡ ϖ • inclMatrix _ O.incl` modulo `ϖ²`, and it is then the product over the twist places,
 those of `Q`, of the residue characters `O.tamePart` at the determinant of the rows `O.incl` of
-`S`. Formerly `New.Rows.DividedSplitting.normalizedDescent_classForm_mul`. -/
-lemma _root_.New.Rows.DividedLattice.normalizedDescent_classForm_mul [WeilData E]
+`S`. Formerly `ThetaLift.Rows.DividedSplitting.normalizedDescent_classForm_mul`. -/
+lemma _root_.ThetaLift.Rows.DividedLattice.normalizedDescent_classForm_mul [WeilData E]
     (L : DividedLattice O) (v : WeylIndex n O.columnCount → ℂ) (g : G E O.signs) (h : Gf E n) :
     O.normalizedDescent (classForm O (h * L.point) v) g =
       conj (L.weilScalar * modKernelStdSpace O.W O.charW O.charV (O.levelModulus 2)
@@ -415,6 +419,6 @@ end DividedSplitting
 
 end GluedFormTheta
 
-end New.Rows
+end ThetaLift.Rows
 
 end

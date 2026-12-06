@@ -20,9 +20,12 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 open PoincareMap
 
-namespace New
+namespace ThetaLift
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
 
@@ -349,6 +352,6 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
   grw [h_weight, h_jet, ← rpow_add hp_pos]
   exact rpow_le_rpow_of_exponent_le (mod_cast hp.1.pos) h_exponent
 
-end New
+end ThetaLift
 
 end

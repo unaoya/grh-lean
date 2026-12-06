@@ -5,6 +5,7 @@ public import Representations.DiscreteSeries.Haar.CayleyChart
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 public import Foundations.LinearAlgebra.General.LinearAlgebra.WeightsAndPolynomials
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
+public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # Harish-Chandra parameters, c_λ, deg_λ, e_λ and holomorphic discrete series
@@ -59,6 +60,7 @@ namespace DiscreteSeries.Exchange
 end DiscreteSeries.Exchange
 
 @[expose] public section
+
 
 noncomputable section
 

@@ -11,9 +11,14 @@ open NumberFields
 
 @[expose] public section
 
+
 noncomputable section
 
-namespace CyclotomicTower.Parameters
+namespace AdmissibleData
+end AdmissibleData
+
+namespace CyclotomicTower
+namespace Parameters
 
 open Real
 
@@ -25,9 +30,13 @@ def constantBound (P : Parameters) : ℝ :=
   P.vacuumBoundConst + (2 * P.d + 6) + (P.q₀ + |chowlaSelbergConst P.d| +
     ∑ w ∈ primitiveRoots P.q₀ ℂ, |log ‖(Polynomial.cyclotomic P.q₀ ℂ).derivative.eval w‖|)
 
-end CyclotomicTower.Parameters
+end Parameters
+end CyclotomicTower
 
-namespace New.Data
+namespace ThetaFunction
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 open CyclotomicTower Nat Finset
 
@@ -36,7 +45,7 @@ variable {P : Parameters}
 /-- The constant `P.constantBound`, which bounds the constants that depend only on the parameters
 `P` (a modulus `q₀ = P.q₀` and a prime `d = P.d`), is at least each of the four numbers `64`, `q₀`,
 `d` and the totient `φ q₀`. -/
-lemma le_constantBound :
+lemma _root_.AdmissibleData.le_constantBound :
     64 ≤ P.constantBound ∧
     P.q₀ ≤ P.constantBound ∧
     P.d ≤ P.constantBound ∧
@@ -54,4 +63,5 @@ lemma le_constantBound :
     linarith [abs_nonneg (chowlaSelbergConst P.d)]
   exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-end New.Data
+end
+end ThetaFunction

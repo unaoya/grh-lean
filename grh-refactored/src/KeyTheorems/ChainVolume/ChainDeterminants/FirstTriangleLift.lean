@@ -17,6 +17,17 @@ open AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields ThetaL
 
 @[expose] public section
 
+
+open Weil
+
+open ThetaLift
+
+open ThetaLift.Exchange
+
+open Exchange
+
+open Rows
+
 open Exchange
 
 noncomputable section

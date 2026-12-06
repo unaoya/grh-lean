@@ -6,28 +6,28 @@ public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
 /-!
 # Logarithmic bounds for the sizes of the data
 
-The class `New.Data.HasLogBound D u F l` says `|F| ≤ exp l` for `u = true` (`New.Data.HasLogUpper`)
-and `exp l ≤ F` for `u = false` (`New.Data.HasLogLower`). Instance search computes the exponent `l`
+The class `AdmissibleData.HasLogBound D u F l` says `|F| ≤ exp l` for `u = true` (`AdmissibleData.HasLogUpper`)
+and `exp l ≤ F` for `u = false` (`AdmissibleData.HasLogLower`). Instance search computes the exponent `l`
 from the shape of `F`, and comparing exponents then proves inequalities between the numbers attached
 to the data `D`. A table of the sizes is in
-`New.NumberTheory.Sizes.ArithmeticScaleBounds`.
+`NumberTheory.Sizes.ArithmeticScaleBounds`.
 
 ## Main definitions and results
 
-* `New.Data.HasLogBound.of_mem_Icc`: a quantity between two others inherits their exponents,
-  weakened to a given one. `New.Data.HasLogBound.of_lower_of_upper` weakens the exponents of one
+* `AdmissibleData.HasLogBound.of_mem_Icc`: a quantity between two others inherits their exponents,
+  weakened to a given one. `AdmissibleData.HasLogBound.of_lower_of_upper` weakens the exponents of one
   quantity.
-* `New.Data.lt_of_hasLogBound`, `New.Data.le_of_hasLogBound`, `New.Data.nat_lt_of_hasLogBound`,
-  `New.Data.nat_le_of_hasLogBound`: an upper exponent of `F` below a lower exponent of `G` gives
+* `AdmissibleData.lt_of_hasLogBound`, `AdmissibleData.le_of_hasLogBound`, `AdmissibleData.nat_lt_of_hasLogBound`,
+  `AdmissibleData.nat_le_of_hasLogBound`: an upper exponent of `F` below a lower exponent of `G` gives
   `F < G`, and so also `F ≤ G`. The comparison of exponents is a default argument, a linear problem
   in `log x`, `log x₁`, `log b`, `log log b`, `log log x₁` and `CyclotomicTower.Parameters.constantBound` that
-  `grind` decides from `New.Data.scale_inequalities`. So `D.le_of_hasLogBound` or
+  `grind` decides from `AdmissibleData.scale_inequalities`. So `D.le_of_hasLogBound` or
   `D.nat_le_of_hasLogBound` alone proves such an inequality.
-* `New.Data.k_add_t_add_one_le_halfGap`: at the end, inequalities and parities of the ranks `m`,
+* `AdmissibleData.k_add_t_add_one_le_halfGap`: at the end, inequalities and parities of the ranks `m`,
   `k`, `r`, `t`, `n j` and of `halfGap`.
 
 Notions from other files:
-* `New.Data P`: the data for the parameters `P = (q₀, d)`, with `q₀` a modulus and `d` a prime,
+* `AdmissibleData P`: the data for the parameters `P = (q₀, d)`, with `q₀` a modulus and `d` a prime,
   among them the scales `x`, `x₁`, `b` (`D.natX`, `D.natX₁`, `D.natB` as natural numbers) with their
   logarithms `logX`, `logX₁`, `logB`, the ranks `m`, `r`, the exponent `s = D.towerExp` with
   `2 ^ s = m ^ 22` and the primes `p₀`, `p₁` (`D.levelPrime`).
@@ -37,24 +37,26 @@ Notions from other files:
   `offWeight = a / x₁` elsewhere, where `a = x b`.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil CyclotomicTower
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 open Real Set Finset Nat NeZero
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P) {F G l l' c : ℝ} {A B : ℕ} {u : Bool}
+variable {P : Parameters} (D : AdmissibleData P) {F G l l' c : ℝ} {A B : ℕ} {u : Bool}
 
 /-- A bound on the size of the real `F` on a logarithmic scale: the upper bound `|F| ≤ exp l` if `u`
 is `true` (see `hasLogUpper_iff`), the lower bound `exp l ≤ F` if `u` is `false` (see
 `hasLogLower_iff`). An instance for general `u` gives both bounds; the exponent `if u then a else b`
 is `a` in the upper bound and `b` in the lower bound. The inequality does not depend on `D`; the
 argument lets instances and default proofs use the data. -/
-class HasLogBound (D : Data P) (u : Bool) (F : ℝ) (l : outParam ℝ) where
+class HasLogBound (D : AdmissibleData P) (u : Bool) (F : ℝ) (l : outParam ℝ) where
   /-- The upper bound `|F| ≤ exp l` if `u` is `true`, the lower bound `exp l ≤ F` otherwise. -/
   out : if u then |F| ≤ exp l else exp l ≤ F
 
@@ -543,7 +545,7 @@ instance {S : Finset D.Φ} [D.HasLogUpper D.f l] : D.HasLogUpper #S l :=
 
 /-- The last rank `n m = k + m (t + 1)` lies between `x^{5.5}` and `e^{12} x^{5.5}`. -/
 instance : HasLogBound D u (D.n D.m) (5.5 * D.logX + (if u then 12 else 0)) := by
-  rw [Data.n_apply]
+  rw [AdmissibleData.n_apply]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
 /-- The primes `p₀`, `p₁` lie between `b¹⁰` and `b¹¹`. -/
@@ -664,6 +666,6 @@ lemma k_add_t_add_one_le_halfGap : D.k + D.t + 1 ≤ D.halfGap := by
 attribute [grind! .] k_add_t_add_one_le_halfGap k_pos hundred_mul_m_le_k k_even t_odd k_le_r
   r_add_six_le_t
 
-end New.Data
+end AdmissibleData
 
 end

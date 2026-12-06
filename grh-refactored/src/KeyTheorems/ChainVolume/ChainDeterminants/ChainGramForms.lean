@@ -64,8 +64,8 @@ computes the adjoints of descents. With these, the lifts satisfy the conditions
 shows that weighting the chain by principal-level indices gives the same result as weighting it by
 the orders of residue general linear groups. Here J_M is the principal level at the chosen places
 `FinPlace.ofAbovePrimeDividing`, and Q is the product of the places of the twist ϑ. The weighted
-chain `MatrixAlgebra.Exchange.weightedChain` is the composite of the lifts `New.Data.triangleLift`, the n-th
-multiplied by N_n = `New.Data.triangleGLCard` false ϑ n, an order of GL over a residue ring.
+chain `MatrixAlgebra.Exchange.weightedChain` is the composite of the lifts `AdmissibleData.triangleLift`, the n-th
+multiplied by N_n = `AdmissibleData.triangleGLCard` false ϑ n, an order of GL over a residue ring.
 
 The node `(i, n)` of a triangle is the space of the interval `[i + 1, i + n]`: it has the stem and
 the blocks `i + 1, …, i + n`. The nodes `(i, 0)` are the empty intervals; they carry the space at
@@ -83,19 +83,19 @@ the chain Y₀, …, Y_m, and `z = true` the second chain, which is untwisted, h
   coefficients.
 
 Notions from other files:
-* `New.Data.RowIndex`, `New.Data.Y`: The basis index set of Y₀: e₁, …, e_ϱ, the indices of X₀, a
+* `AdmissibleData.RowIndex`, `AdmissibleData.Y`: The basis index set of Y₀: e₁, …, e_ϱ, the indices of X₀, a
   middle vector, and e*₁, …, e*_ϱ. The basis index set of Y_j: the block `RowIndex`, then j blocks
   of t indices each.
-* `New.Data.MFoldTwist`: a twist ϑ whose tame part ψ has ψ_wⁿ non-trivial for all places w in its
+* `AdmissibleData.MFoldTwist`: a twist ϑ whose tame part ψ has ψ_wⁿ non-trivial for all places w in its
   set Q and 1 ≤ n ≤ m.
-* `New.Data.chosenLevel`, `AutomorphicForm.blockParabolicLevel`: The level J_M consists of the
+* `AdmissibleData.chosenLevel`, `AutomorphicForm.blockParabolicLevel`: The level J_M consists of the
   elements of K₀ = `UnitaryGroups.stdLevel` that are 1 modulo the chosen places
   `FinPlace.ofAbovePrimeDividing`. The level J_ϑ(Y_m) consists of the elements of J_M that are block upper
   triangular modulo Q.
-* `New.Data.triangleModulus`, `New.Data.triangleGLCard`: the modulus 𝔪 of the triangle, and the
+* `AdmissibleData.triangleModulus`, `AdmissibleData.triangleGLCard`: the modulus 𝔪 of the triangle, and the
   order of the general linear group of a node modulo 𝔪. A lift times this order is the lift for the
   measure that gives the principal level of 𝔪 the volume 1.
-* `New.Data.HasAbsUpToSomeNormPower c f`: `‖c ϑ‖²` is `(f ϑ)²` times a constant, possibly zero, and a
+* `AdmissibleData.HasAbsUpToSomeNormPower c f`: `‖c ϑ‖²` is `(f ϑ)²` times a constant, possibly zero, and a
   fixed integral power of the norm of Q.
 
 ## Relation to the literature
@@ -109,9 +109,20 @@ Related work: Gan–Qiu–Takeda, Regularized Siegel–Weil formula and Rallis i
 correspondences, 2005.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil GoodTwists DiscreteSeries
 
 @[expose] public section
+
+
+open Selmer
+
+open ThetaLift.Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open Rows
 
 open GoodTwists
 
@@ -534,6 +545,8 @@ section TriangleArrows
 open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
 
 namespace Exchange
+open ThetaLift.Exchange
+open ThetaLift.Exchange
 
 /-- `iteratedNextDatum Ψ 0 = Ψ` and `iteratedNextDatum Ψ (n + 1) = nextDatum (iteratedNextDatum Ψ n)`
 extend a datum by one block in each index at every step. -/
@@ -596,7 +609,7 @@ private theorem IsEdgeFamily.exists_adjoint_finiteDatum
       ∀ (t : I) (y : S.Form (typeKernel l s)) (x : T.Form (k' false)),
         inner ℂ x (modLift S T (a t) Φ (Ψ t) (typeKernel l s) (k' false) y) =
           inner ℂ (modTransposedLift S.neg T (oppositeChar (a t)) Φ' (Ψ' t)
-            (k' false) (typeKernel l (-s)) x) (New.formNegEquiv S l y) := by
+            (k' false) (typeKernel l (-s)) x) (ThetaLift.formNegEquiv S l y) := by
   obtain ⟨α, hα⟩ := h_neg.exists_lift_eq_realConv (Φ.map (starRingEnd ℂ))
   exact ⟨fun t ↦ adjointThetaDatum S T (k' true) α (Ψ t),
     fun t ↦ h_edge.inner_modLift_eq_inner_modTransposedLift S T h_neg hα t (Ψ t)⟩
@@ -630,7 +643,7 @@ theorem _root_.MatrixAlgebra.Exchange.exists_isTriangle_of_firstColumn
     (source : ∀ i, F i 0 →ₗᵢ[ℂ] (S₀ i).Form (typeKernel (l i) (s i)))
     (target : ∀ i, F i 1 →ₗᵢ[ℂ] (T₀ i).Form (k' i false))
     (opposite : ∀ i, F (i + 1) 0 →ₗᵢ[ℂ] (S₀ i).neg.Form (typeKernel (l i) (-s i)))
-    (h_row : ∀ i < m, ∀ y, opposite i (row (i + 1) y) = New.formNegEquiv (S₀ i) (l i) (source i (row i y)))
+    (h_row : ∀ i < m, ∀ y, opposite i (row (i + 1) y) = ThetaLift.formNegEquiv (S₀ i) (l i) (source i (row i y)))
     (h_lift : ∀ i < m, ∀ t y,
       target i (a t i 0 y) =
         modLift (S₀ i) (T₀ i) (χ i t) (Φ i) (Ψ t) (typeKernel (l i) (s i)) (k' i false) (source i y))
@@ -923,7 +936,7 @@ private lemma exists_inner_modReversedLift_eq_of_reversed_edges
   intro M
   let Q := flipPoly t s (Φ'.map conj)
   have hQ : flipPoly s t (MvPolynomial.map conj Q) = Φ' :=
-    New.Data.flipPoly_map_conj_involutive s t Φ'
+    AdmissibleData.flipPoly_map_conj_involutive s t Φ'
   let turn (v : MFoldTwist E level k) := kernelSwapFactor (M v) S T (a v n) (a v m)
   obtain ⟨h_turn_modulus, h_turn_ne, h_turn⟩ :=
     kernelSwapFactor_spec_of_twistPlaces w e apart S T (fun v ↦ a v n) (fun v ↦ a v m)

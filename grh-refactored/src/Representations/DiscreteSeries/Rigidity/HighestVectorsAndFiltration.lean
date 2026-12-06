@@ -61,6 +61,7 @@ open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra Num
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 /-!

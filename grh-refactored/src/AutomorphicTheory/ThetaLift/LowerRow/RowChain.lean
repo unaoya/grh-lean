@@ -19,6 +19,9 @@ open AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurM
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

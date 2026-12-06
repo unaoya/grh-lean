@@ -8,6 +8,7 @@ open NumberField NumberFields UnitaryGroups
 
 @[expose] public section
 
+
 namespace NumberFields
 
 open Ideal MatrixAlgebra.Rows

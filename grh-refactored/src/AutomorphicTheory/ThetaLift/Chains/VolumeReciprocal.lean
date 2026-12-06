@@ -23,6 +23,9 @@ open ClassField NumberFields
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open Finset LinearMap Module MatrixAlgebra

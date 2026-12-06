@@ -82,6 +82,7 @@ end NumberFields.QuadField
 
 @[expose] public section
 
+
 section QuadraticZeta
 
 open NumberField Ideal ClassGroup Nat Equiv Complex CharP DirichletCharacter

@@ -11,6 +11,7 @@ open MatrixAlgebra SchurModule Weil
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries
@@ -22,7 +23,7 @@ lemma abs_parameter_sub_two_mul_lowestKType_le_and_eq
     {I : Type} [Fintype I] {N k gap : ℕ} {signs : I → ℤˣ} {param : HCParam signs}
     (number : I ≃ Fin N) (target : ℕ → ℤ) (shift : ℤ)
     (h_gap : param.HasGap gap) (h_decreasing : StrictAnti target)
-    (h_entry : ∀ x : I, signs x = New.Data.entrySign 0 0 (number x + 1 - k) ∧
+    (h_entry : ∀ x : I, signs x = AdmissibleData.entrySign 0 0 (number x + 1 - k) ∧
       param x = 2 * target (number x) + shift) (y : I) :
     let L : ℤ := 2 * target (number y) + shift - 2 * param.lowestKType y
     |L| ≤ N ∧ (number y + 1 < k →
@@ -60,10 +61,10 @@ lemma abs_parameter_sub_two_mul_lowestKType_le_and_eq
           rw [min_eq_right h_M] at h_prev
           rw [min_eq_right (h_M.trans (Nat.le_succ M)), h_step]
           split_ifs <;> omega
-  -- `New.Data.entrySign 0 0 i` depends only on the parity of `i`
-  have h_sign (i i' : ℕ) : New.Data.entrySign 0 0 i = New.Data.entrySign 0 0 i' ↔ i % 2 = i' % 2 := by
+  -- `AdmissibleData.entrySign 0 0 i` depends only on the parity of `i`
+  have h_sign (i i' : ℕ) : AdmissibleData.entrySign 0 0 i = AdmissibleData.entrySign 0 0 i' ↔ i % 2 = i' % 2 := by
     have h_ne : (-1 : ℤˣ) ≠ 1 := by decide
-    rw [New.Data.entrySign_eq_ite, New.Data.entrySign_eq_ite]
+    rw [AdmissibleData.entrySign_eq_ite, AdmissibleData.entrySign_eq_ite]
     grind
   have h_L : L = ∑ i ∈ Finset.range N, count (number y) i := by
     simp only [L, two_mul_lowestKType h_gap, twoRho, Finset.card_filter,
@@ -99,7 +100,7 @@ lemma isSteep_splitNumbering {I : Type} [Fintype I] [DecidableEq I]
     (h_half_gap : k < halfGap)
     (h_far : liftWeightAt weight halfGap (2 * halfGap) ≤ 2 * liftWeightAt weight halfGap 0)
     (h_gap : param.HasGap (2 * halfGap))
-    (h_entry : ∀ x : I, signs x = New.Data.entrySign 0 0 (ν x + 1 - k) ∧
+    (h_entry : ∀ x : I, signs x = AdmissibleData.entrySign 0 0 (ν x + 1 - k) ∧
       param x = 2 * targetParameterAt k weight halfGap (ν x) + z.toNat) :
     IsSteep param (liftWeightAt weight halfGap 0) (splitNumbering ν h_size) := by
   let e : Fin a ⊕ Fin (2 * planes + 2 + z.toNat) ≃ I := splitNumbering ν h_size
@@ -124,11 +125,11 @@ lemma isSteep_splitNumbering {I : Type} [Fintype I] [DecidableEq I]
     (strictAnti_targetParameterAt k weight halfGap h_half_gap) h_entry
   refine ⟨fun x ↦ ?_, fun i ↦ ?_, fun x ↦ ?_, fun i i' h_lt ↦ ?_, fun i ↦ ?_⟩
   · have h_sign := (h_entry (e (.inl x))).1
-    rw [h_sign, he_inl, New.Data.entrySign_eq_ite]
+    rw [h_sign, he_inl, AdmissibleData.entrySign_eq_ite]
     have h_sub : (x : ℕ) + 1 - k = 0 := by have := x.isLt; omega
     simp [h_sub]
   · have h_sign := (h_entry (e (.inr i))).1
-    rw [h_sign, he_inr, New.Data.entrySign_eq_ite, neg_one_pow_eq_ite]
+    rw [h_sign, he_inr, AdmissibleData.entrySign_eq_ite, neg_one_pow_eq_ite]
     have h_sub : a + (i : ℕ) + 1 - k = i := by omega
     simp only [h_sub, Nat.zero_add, Nat.sub_zero, min_zero, Nat.add_zero, Nat.even_iff]
     split_ifs <;> first | rfl | omega
@@ -180,7 +181,7 @@ lemma isSteep_gridParamAt_origin {I : Type} [Fintype I] [DecidableEq I]
   intro param
   have h_entry (x : GridNodeIndex I t z 0 0) :
       let p := (gridBaseNumber number z x : ℕ)
-      gridSignsAt number k t 0 z 0 0 x = New.Data.entrySign 0 0 (p + 1 - k) ∧
+      gridSignsAt number k t 0 z 0 0 x = AdmissibleData.entrySign 0 0 (p + 1 - k) ∧
         param x = 2 * targetParameterAt k weight halfGap p + z.toNat := by
     cases z <;> aesop (add simp [param, toHCParam, gridSignsAt, gridSignsOnBlocks, gridParamAt,
       gridParameterOnBlocks, gridBaseNumber])

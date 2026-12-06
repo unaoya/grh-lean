@@ -55,6 +55,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower Existence MatrixAlgebra
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.SiegelWeil
 
 open NumberField Matrix WithZero Valued IsLocalRing

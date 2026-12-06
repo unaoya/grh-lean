@@ -37,6 +37,7 @@ open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule
 
 @[expose] public section
 
+
 /-- A sesquilinear form B on complex polynomials vanishes if B(1, 1) = 0 and multiplication by each
 variable X_j on either side moves to the derivative ∂_j on the other side:
 B(Q, P X_j) = B(∂_j Q, P) and B(Q X_j, P) = B(Q, ∂_j P). -/

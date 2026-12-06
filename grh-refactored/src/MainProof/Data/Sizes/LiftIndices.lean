@@ -9,13 +9,15 @@ public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 The basis of `X_j` contains `D.n j` indices, including a distinguished last index.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
 
-variable {P : Parameters} (D : Data P)
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P)
 
 open Set in
 /-- The natural numbers j with 1 ≤ j ≤ m, for the number m of the data; they index the lifts. -/
@@ -33,7 +35,7 @@ abbrev InitIndex : Type := Fin (D.n j - 1)
 vector. -/
 abbrev X : Type := DiscreteSeries.ColumnBasisIndex (D.n j)
 
-/-- The number of lifts satisfies m = 2ϱ + 2, where ϱ = `New.Data.ϱ` is ⌊m/2⌋ − 1 truncated at
+/-- The number of lifts satisfies m = 2ϱ + 2, where ϱ = `AdmissibleData.ϱ` is ⌊m/2⌋ − 1 truncated at
 zero; so m is even and at least 2. -/
 @[grind! .]
 lemma m_eq_two_mul_varrho_add_two : D.m = 2 * D.ϱ + 2 := by
@@ -42,4 +44,4 @@ lemma m_eq_two_mul_varrho_add_two : D.m = 2 * D.ϱ + 2 := by
   simp only [ϱ, DiscreteSeries.rowHyperbolicRank]
   omega
 
-end New.Data
+end AdmissibleData

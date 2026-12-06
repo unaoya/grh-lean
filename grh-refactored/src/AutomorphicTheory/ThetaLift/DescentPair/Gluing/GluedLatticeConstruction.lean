@@ -21,9 +21,13 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix Sum Set Finset Gf Units Modulus
@@ -410,6 +414,6 @@ lemma exists_isGlued (V : DividedSplitting N m a O z)
 
 end DividedSplitting
 
-end New.Rows
+end ThetaLift.Rows
 
 end

@@ -23,6 +23,10 @@ open ClassField Exchange NumberFields
 
 @[expose] public section
 
+
+open Exchange
+
+
 open ProductFormula
 
 noncomputable section

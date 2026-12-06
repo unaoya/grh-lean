@@ -36,6 +36,7 @@ open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
 namespace ClassField
 
 open Subgroup QZChar QuotientGroup Set Module Function IsScalarTower Algebra

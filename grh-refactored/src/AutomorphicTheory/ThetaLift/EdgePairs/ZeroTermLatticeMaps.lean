@@ -34,7 +34,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
+See `UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -45,6 +45,11 @@ namespace UnitaryGroups.Space.Splitting
 end UnitaryGroups.Space.Splitting
 
 @[expose] public section
+
+open Weil
+
+
+open Exchange
 
 open Matrix Pointwise Kronecker
 

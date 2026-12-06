@@ -71,24 +71,34 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
 
 /-!
-# Data for the comparison operator
+# AdmissibleData for the comparison operator
 
 Index choices, carrier forms, and character data used in the lower-bound comparison.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 open Exchange
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Ideal Matrix Rows WeilData Fintype Sum LevelPlaces NumberField
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 instance : NeZero D.m := .of_gt D.ten_thousand_le_m
 
@@ -100,7 +110,7 @@ variable {D} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : D.LiftIndex)
 
 /-! ### Characters, padding, the polynomial and the functions `𝖥_i` -/
 
-/-- The j-th descent pair `New.Data.descentPair` at the trivial character: the data of the lift from
+/-- The j-th descent pair `AdmissibleData.descentPair` at the trivial character: the data of the lift from
 W_j to I_{r+t}, with a `numbering` of the basis vectors of W_j and the numbers `colsPlus τ h`,
 `colsMinus τ h` of columns of height h of two partitions μ⁺, μ⁻ at each infinite place τ. -/
 abbrev untwistedDescentPair : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) :=
@@ -117,7 +127,7 @@ instance firstFactorChar_hasWeight :
 /-- The function `𝖥_i(g)` on `U(W_j)`, for a choice `i`: a matrix `Λ = i.1` modulo `ϖ²`, and a class
 and rows `i.2`. It is the integral, for the measure `UnitaryGroups.Space.quotMeasure` on the unitary group
 of the space `S` of signature `(2m, m)` modulo its rational points, of the carrier
-`New.Rows.carrierForm` times the theta kernel of `S` and `W′ = W_j ⊕ padding ⊕ W♭`, taken at
+`ThetaLift.Rows.carrierForm` times the theta kernel of `S` and `W′ = W_j ⊕ padding ⊕ W♭`, taken at
 `(g, 1, h♭)` with `h♭` the representative of the class. The characters are `υ^m` and
 `carrierChar D.chiZero D.m D.t D.k D.gap j = ν♭ υ^m`, so the kernel is that with standard characters divided by `ν♭` on `U(S)`.
 The finite datum is the additive character `traceChar Λ` of the matrices modulo `ϖ²`. The
@@ -131,7 +141,7 @@ abbrev traceDatumCarrierPeriod (bases : (Exchange.ShortRowBases D.m D.piM)) (i :
     (fun τ h ↦ (untwistedDescentPair j).colsPlus τ h)
     (carrierChar D.chiZero D.m D.t D.k D.gap j) (D.untwistedModulus 2) bases i g
 
-end New.Data
+end AdmissibleData
 
 /-! ## Determinant count and character exponent at each infinite place -/
 
@@ -141,33 +151,33 @@ has weight `-κ_j` at `τ`, with `κ_j = D.liftWeight j τ`. The set `DetIndex j
 each column of the partition `μ⁺` that belongs to the plus signs of `W_j` at `τ`, so its cardinality
 is the largest part `μ₁⁺`. Then `μ₁⁺ + firstFactorCharExp D.t D.k j = κ_j`, where
 `firstFactorCharExp D.t D.k j = j + ⌊(t + k - 1) / 2⌋` with `t = D.t = 5 r` and `k = D.k = r + 1 - m`. -/
-lemma New.Data.card_detIndex_add_firstFactorCharExp {P : Parameters} {D : Data P} (j : D.LiftIndex)
+lemma AdmissibleData.card_detIndex_add_firstFactorCharExp {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex)
     (τ : D.Φ) : Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + firstFactorCharExp D.t D.k j = D.liftWeight j τ := by
   exact Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt
     (weight := D.weight τ) D.k_pos j.property.1 D.k_even D.k_add_t_add_one_le_halfGap
 
 /-- At each infinite place, the first-factor character has weight minus the number of
 determinant factors contributed by the positive columns. -/
-lemma New.Data.firstFactorChar_weight_eq_neg_card_detIndex {P : Parameters} {D : Data P}
+lemma AdmissibleData.firstFactorChar_weight_eq_neg_card_detIndex {P : Parameters} {D : AdmissibleData P}
     (j : D.LiftIndex) (τ : D.Φ) :
     (firstFactorCharExp D.t D.k j : ℤ) - D.liftWeight j τ = -(Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) : ℤ) := by
   exact Exchange.firstFactorCharExp_sub_liftWeightAt_eq_neg_card_detIndex
     (weight := D.weight τ) D.k_pos j.property.1 D.k_even D.k_add_t_add_one_le_halfGap
 
-namespace New.Data
+namespace AdmissibleData
 
 /-!
 ## Order, kernel weight and gaps for the separation argument on W_j
 
 Weights and numerical facts for the separation argument on the space `W_j`, whose signs are
-`New.Data.signsW` and whose doubled parameter is `New.Data.paramW`; here `1 ≤ j ≤ m`.
+`AdmissibleData.signsW` and whose doubled parameter is `AdmissibleData.paramW`; here `1 ≤ j ≤ m`.
 -/
 
 section SeparationWeights
 
 open Fintype Int
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 variable {D} (j : D.LiftIndex) (τ : D.Φ)
 
@@ -178,7 +188,7 @@ abbrev orderW (c : D.RowIndex) : ℤ :=
 
 /-- The weight u of the conjugates of good forms: the highest weight of the lowest K-type
 (`DiscreteSeries.HCParam.lowestKType`) of the parameter with the signs of W_j and the negated doubled parameter
-−`New.Data.paramW` at τ. -/
+−`AdmissibleData.paramW` at τ. -/
 abbrev conjHolomorphicWeight : HCParam (D.signsW j) :=
   (toHCParam (D.signsW j) (-D.paramW τ)).lowestKType
 
@@ -203,7 +213,7 @@ of the lift from `W_j` to the definite space of rank `r + t`. The first has `n =
 of cardinality `r + 9 m + 1`, the column counts `colsPlus τ` in sign `+1`, none in sign `-1`, and
 `γ = D.liftWeight j τ - firstFactorCharExp D.t D.k j`. The second, `kernelWeight j τ`, has
 `n = D.SecondFactorIndex`, the column counts `colsMinus τ` in sign `-1` and `γ = j - ⌊m / 2⌋`. -/
-lemma conjHolomorphicWeight_eq_add_kernelWeight {P : Parameters} {D : Data P} (j : D.LiftIndex)
+lemma conjHolomorphicWeight_eq_add_kernelWeight {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex)
     (τ : D.Φ) :
     conjHolomorphicWeight j τ =
       staircaseWeight (FirstFactorIndex D.RowIndex D.m j) (D.signsW j) (untwistedDescentPair j).numbering
@@ -251,7 +261,7 @@ lemma isKDominant_kernelWeight : IsKDominant (D.signsW j) (orderW j) (kernelWeig
 the hermitian space `W_j`. The weight `conjHolomorphicWeight j τ` is `K`-dominant for the order
 `orderW j`, which lists the basis vectors by decreasing `D.basisNumber` within each sign: it
 decreases weakly along this order on vectors of one sign. -/
-lemma isKDominant_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.LiftIndex) (τ : D.Φ) :
+lemma isKDominant_conjHolomorphicWeight {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex) (τ : D.Φ) :
     IsKDominant (D.signsW j) (orderW j) (conjHolomorphicWeight j τ) := by
   rw [conjHolomorphicWeight_eq_add_kernelWeight]
   exact ThetaLift.isKDominant_add_staircaseWeight (n := FirstFactorIndex D.RowIndex D.m j)
@@ -300,7 +310,7 @@ lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) (holom
 /-- Every entry of the weight `conjHolomorphicWeight j τ` at a vector of sign `-1` exceeds every
 entry at a vector of sign `+1` by at least `300 n_*`. Here `n_* = kernelSeparationExponent D.f D.t = 2 f t ^ 3`, with
 `f = D.f` the number of infinite places of `D.E` and `t = D.t = 5 r` for the rank `r` of `W_j`. -/
-lemma hasHolGap_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.LiftIndex) (τ : D.Φ) :
+lemma hasHolGap_conjHolomorphicWeight {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex) (τ : D.Φ) :
     HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) (holomorphicKernelGap D.f D.t) := by
   have h_size : D.r + 9 * D.m + 1 ≤ D.t := by
     have h_k : 100 * D.m + 9 < D.k := D.nat_lt_of_hasLogBound
@@ -326,8 +336,8 @@ lemma isPosFirstOrder_orderW : IsPosFirstOrder (D.signsW j) (orderW j) := by
   exact DiscreteSeries.isPosFirstOrder_positiveFirstOrder _ _ fun _ _ h_sign h_number ↦
     signedBasisNumber_eq_inj_of_sign_eq D.basisNumber h_sign h_number
 
-/-- If two basis vectors of W_j have the same sign under `New.Data.signsW` and the first comes
-before the second in `New.Data.orderW`, then the doubled row parameter `New.Data.paramW` at τ is
+/-- If two basis vectors of W_j have the same sign under `AdmissibleData.signsW` and the first comes
+before the second in `AdmissibleData.orderW`, then the doubled row parameter `AdmissibleData.paramW` at τ is
 smaller at the first. -/
 lemma paramW_lt_of_orderW_lt (a b : D.RowIndex) (h_sign : D.signsW j a = D.signsW j b)
     (h_order : orderW j a < orderW j b) : D.paramW τ a < D.paramW τ b := by
@@ -336,6 +346,6 @@ lemma paramW_lt_of_orderW_lt (a b : D.RowIndex) (h_sign : D.signsW j a = D.signs
 
 end SeparationWeights
 
-end New.Data
+end AdmissibleData
 
 end

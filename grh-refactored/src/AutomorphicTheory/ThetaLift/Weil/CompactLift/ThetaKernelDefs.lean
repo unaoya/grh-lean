@@ -43,6 +43,11 @@ end UnitaryGroups.Space
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open PoincareMap
 
 noncomputable section

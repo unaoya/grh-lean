@@ -8,6 +8,7 @@ open SchurModule
 
 @[expose] public section
 
+
 open Finset
 
 /-- The term of the deduction, in units of `v(π)`, for a place `σ`, a partner `σ'` and an exponent

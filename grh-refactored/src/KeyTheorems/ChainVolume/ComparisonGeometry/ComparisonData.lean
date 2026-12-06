@@ -38,17 +38,25 @@ public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.GridCentres
 
 /-!
-# Data for comparison operators
+# AdmissibleData for comparison operators
 
 Carrier spaces, determinant counts, and character weights in the comparison constructions.
 -/
 
-namespace New
-end New
+namespace ChainVolume
+open Weil
+open ThetaLift
+end ChainVolume
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+
+open Exchange
+
+open Exchange
+
 
 open Exchange
 
@@ -56,7 +64,7 @@ noncomputable section
 
 /-! ## Stacked determinants, the trivial modulus, the carrier φ° and the coefficients 𝖺 -/
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MvPolynomial WeilData NumberField
@@ -94,14 +102,14 @@ def carrierCoeff (c : AutChar E) (h : Gf E n') : ℂ :=
   stdClassSum (stdLevel E (Fin m))
     (modKernelStdSpace (n' := n') (stdSpace E (Fin m)) c 1 (unitModulus E) 1 1 ⟨1, ·⟩ h)
 
-end New.Rows
+end ThetaLift.Rows
 
 /-!
 ## Moduli, index sets, polynomial and functions of the third exchange
 
-The objects of the third exchange for admissible data `D` (`New.Data`), a tame character `ϑ`
-(`New.Data.TameChar`) and an index `j`. The spaces `V″` and `V°` are the standard definite spaces
-(all signs `+1`) on the index sets `Exchange.FirstFactorIndex` and `New.Data.SecondFactorIndex`.
+The objects of the third exchange for admissible data `D` (`AdmissibleData`), a tame character `ϑ`
+(`AdmissibleData.TameChar`) and an index `j`. The spaces `V″` and `V°` are the standard definite spaces
+(all signs `+1`) on the index sets `Exchange.FirstFactorIndex` and `AdmissibleData.SecondFactorIndex`.
 -/
 
 namespace UnitaryGroups.Space
@@ -324,7 +332,7 @@ def carrierTracePeriod {E n : Type} [Field E] [CMType E] [WeilData E]
     (Ψ : Matrix n (CarrierIndex m) M.ResidueRing → ℂ)
     (P : MvPolynomial (NumberField.InfinitePlace E × n × CarrierIndex m) ℂ)
     (g : G E s) : ℂ :=
-  ∫ x : G E (1 ⊕ᵥ -1), New.Rows.carrierForm E m x *
+  ∫ x : G E (1 ⊕ᵥ -1), ThetaLift.Rows.carrierForm E m x *
     modKernel (signedSpace E (1 ⊕ᵥ -1)) V (WeilData.upsilonU1 ^ m) b M Ψ P x g
       ∂(signedSpace E (1 ⊕ᵥ -1)).quotMeasure
 
@@ -681,7 +689,7 @@ open Fintype Int
 size `i` and sign `η`, the number `o c` is the place of `c` among the columns of its sign, and `γ`
 is the shift. The weight is `γ` minus the number of minors of sign `+1` and size `i < card n` that
 contain `c`, those with `o c < i`. -/
-lemma _root_.New.staircaseWeight_of_eq_one {n r : Type} [Fintype n] {s : r → ℤˣ} {o : r → ℕ}
+lemma _root_.ChainVolume.staircaseWeight_of_eq_one {n r : Type} [Fintype n] {s : r → ℤˣ} {o : r → ℕ}
     {k : ℤˣ → ℕ → ℕ} {γ : ℤ} {c : r} (hc : s c = 1) :
     staircaseWeight n s o k γ c = γ - ∑ i ∈ .Ioo (o c) (card n), (k 1 i : ℤ) := by
   simp [hc, staircaseWeight, vacuumWeight]
@@ -690,7 +698,7 @@ lemma _root_.New.staircaseWeight_of_eq_one {n r : Type} [Fintype n] {s : r → �
 size `i` and sign `η`, the number `o c` is the place of `c` among the columns of its sign, and `γ`
 is the shift. The weight is `γ + card n` plus the number of minors of sign `-1` and size
 `i < card n` that contain `c`, those with `o c < i`. -/
-lemma _root_.New.staircaseWeight_of_eq_neg_one {n r : Type} [Fintype n] {s : r → ℤˣ} {o : r → ℕ}
+lemma _root_.ChainVolume.staircaseWeight_of_eq_neg_one {n r : Type} [Fintype n] {s : r → ℤˣ} {o : r → ℕ}
     {k : ℤˣ → ℕ → ℕ} {γ : ℤ} {c : r} (hc : s c = -1) :
     staircaseWeight n s o k γ c = γ + card n + ∑ i ∈ .Ioo (o c) (card n), (k (-1) i : ℤ) := by
   simp [hc, staircaseWeight, vacuumWeight]
@@ -703,11 +711,11 @@ lemma _root_.ThetaLift.isKDominant_staircaseWeight
   obtain h_pos | h_neg := units_eq_one_or (s b)
   · have h_numbers : o b < o a := by
       simpa [positiveFirstOrder, h_pos, h_sign.trans h_pos] using h_order
-    rw [staircaseWeight_of_eq_one h_pos, staircaseWeight_of_eq_one (h_sign.trans h_pos)]
+    rw [ChainVolume.staircaseWeight_of_eq_one h_pos, ChainVolume.staircaseWeight_of_eq_one (h_sign.trans h_pos)]
     gcongr
   · have h_numbers : o a < o b := by
       simpa [positiveFirstOrder, h_neg, h_sign.trans h_neg] using h_order
-    rw [staircaseWeight_of_eq_neg_one h_neg, staircaseWeight_of_eq_neg_one (h_sign.trans h_neg)]
+    rw [ChainVolume.staircaseWeight_of_eq_neg_one h_neg, ChainVolume.staircaseWeight_of_eq_neg_one (h_sign.trans h_neg)]
     gcongr
 
 /-- The sum of two staircase weights for the same numbering is dominant in positive-first order. -/
@@ -729,7 +737,7 @@ lemma _root_.ThetaLift.hasHolGap_staircaseWeight_of_neg_columns
   have h_lower : (gap : ℤ) ≤ ∑ i ∈ Finset.Ioo (o b) (card n), (k (-1) i : ℤ) := by
     exact_mod_cast h_gap b hb
   have h_nonneg : 0 ≤ ∑ i ∈ Finset.Ioo (o a) (card n), (k 1 i : ℤ) := by positivity
-  rw [staircaseWeight_of_eq_one ha, staircaseWeight_of_eq_neg_one hb]
+  rw [ChainVolume.staircaseWeight_of_eq_one ha, ChainVolume.staircaseWeight_of_eq_neg_one hb]
   omega
 
 /-- A lower bound for the last negative column count gives the holomorphic gap of its staircase weight. -/
@@ -767,12 +775,12 @@ lemma _root_.ThetaLift.staircaseWeight_eq_add_of_bounded_columns
     simp [h_zero i h_i]
   obtain h_pos | h_neg := units_eq_one_or (s c)
   · have hN : card nPlus ≤ card n := by omega
-    simp only [Pi.add_apply, staircaseWeight_of_eq_one h_pos, Pi.single_eq_same,
+    simp only [Pi.add_apply, ChainVolume.staircaseWeight_of_eq_one h_pos, Pi.single_eq_same,
       Pi.single_eq_of_ne (units_ne_neg_self 1), Pi.zero_apply, Nat.cast_zero, Finset.sum_const_zero,
       sub_zero, ite_true, ← h_sum _ _ hN h_plus]
     ring
   · have hN : card nMinus ≤ card n := by omega
-    simp only [Pi.add_apply, staircaseWeight_of_eq_neg_one h_neg, Pi.single_eq_same,
+    simp only [Pi.add_apply, ChainVolume.staircaseWeight_of_eq_neg_one h_neg, Pi.single_eq_same,
       Pi.single_eq_of_ne (units_ne_neg_self 1).symm, Pi.zero_apply, Nat.cast_zero, Finset.sum_const_zero,
       add_zero, ite_eq_right (units_ne_neg_self 1).symm, ← h_sum _ _ hN h_minus]
     rw [h_card, Nat.cast_add]

@@ -45,6 +45,7 @@ end ClassField.OddPart
 
 @[expose] public section
 
+
 namespace ClassField
 
 open NumberField QuotientGroup Subgroup Set QZChar Cohomology Function QZ DiscreteUnits NeZero

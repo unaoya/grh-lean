@@ -105,9 +105,17 @@ period. Its transfer supplies the dual pairing for the auxiliary lifts.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open ProductFormula
 
@@ -262,12 +270,12 @@ theorem isLiftPeriodPairing_of_firstPathPeriodTransfer
 
 end ThetaLift
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset Fintype Matrix LevelPlaces.LevelForm LinearMap Space Rows Function
 open Matrix.Norms.L2Operator
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- Reading back the terminal algebraic form gives the level-weighted lower chain. -/
 lemma ofAlgForm_lowerChain_eq_weightedChain
@@ -335,4 +343,4 @@ lemma firstPathIntegral_eq_gridPeriod
     (D.sumElim_gridSigns_comp_gridDiagEquiv_symm zero_le) h_space (D.levelPlaces ϑ.toTameChar)
     D.ideal_untwistedModulus_eq_span D.gridStationaryRestrictionPoint (gridDescendingChain (D := D) f) y hy
 
-end New.Data
+end AdmissibleData

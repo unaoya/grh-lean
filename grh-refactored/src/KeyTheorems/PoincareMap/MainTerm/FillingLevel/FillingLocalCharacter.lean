@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.SemilocalProducts
-public import KeyTheorems.PoincareMap.Data.BesselLevelStructure
+public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLevelStructure
 
 /-!
 # The additive character at selected places

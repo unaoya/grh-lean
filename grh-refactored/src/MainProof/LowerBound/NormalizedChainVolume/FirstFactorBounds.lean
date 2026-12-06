@@ -5,9 +5,19 @@ public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinateIntegrali
 
 /-! # Standard first-factor bounds for the comparison -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open _root_.Exchange (CarrierIndex FirstFactorIndex AddedIndex)
 
@@ -15,11 +25,11 @@ noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Real Matrix Finset Rows MvPolynomial Ideal ComplexConjugate Sum Fintype NeZero RingHom
 
-variable {P : Parameters} {D : Data P} {ϑ : (ClassField.TameChar D.E (D.M * D.N))}
+variable {P : Parameters} {D : AdmissibleData P} {ϑ : (ClassField.TameChar D.E (D.M * D.N))}
 
 /-- The left-side series is scaled by `g² c₂ H c₀ conj(c₁) c`: `g` is the common stabiliser
 multiple, `c₀`, `c₁`, `c₂` are the three theta kernel scales, `H` is the determinant denominator,
@@ -35,7 +45,7 @@ lemma posRank_lt_card_firstFactorIndex (j : D.LiftIndex) :
   have h_stage := j.property.2
   rw [Exchange.card_firstFactorIndex h_stage, D.card_rowIndex]
   have hk := D.k_le_r
-  unfold Data.posRank DiscreteSeries.positiveRankAt
+  unfold AdmissibleData.posRank DiscreteSeries.positiveRankAt
   omega
 
 /-- The first-factor kernel has `r + 11*m + 1` rows, so the row count times
@@ -69,6 +79,6 @@ lemma modKernelConjugateBound_le_exp_x₁ {L N : Type}
     modKernelConjugateBound L N P D.towerExp (D.M ^ 2) d 𝔪 ≤ rexp D.x₁ :=
   M_pow_mul_card_mul_exp_le hL hN hd h𝔪 D.le_of_hasLogBound
 
-end New.Data
+end AdmissibleData
 
 end

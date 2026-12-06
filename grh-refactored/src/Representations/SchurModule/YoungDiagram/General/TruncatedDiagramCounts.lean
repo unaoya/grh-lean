@@ -13,6 +13,7 @@ open Finset
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 /-- The initial rank is one of the heights below a positive stage's rank. -/

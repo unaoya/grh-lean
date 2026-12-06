@@ -8,6 +8,7 @@ open AutomorphicForm NumberFields UnitaryGroups
 
 @[expose] public section
 
+
 noncomputable section
 
 open Nat ArithmeticFunction Finset Real NumberField NeZero Subgroup
@@ -17,7 +18,7 @@ namespace UnitaryGroups.Space
 /-- For a CM field with `f` infinite places, a nonzero integer `d` in the different, and a rank
 at most `r`, the number of classes at a level containing the principal subgroup of level `G` is
 at most `c ^ (4 f r²) * G ^ (2 f r²)`, where `c = 1 + 2 (6 d (f r)²)³`.
-The name `Data.card_stdClasses_le_shortBasis_mul_pow` referred to the short-basis count at the
+The name `AdmissibleData.card_stdClasses_le_shortBasis_mul_pow` referred to the short-basis count at the
 actual rank and the power of the level from the congruence index. -/
 lemma card_stdClasses_le_shortBasis_mul_pow {E : Type} [Field E] [CMType E]
     {d : ℕ} [NeZero d] (hd : (d : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))

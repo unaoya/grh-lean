@@ -16,13 +16,18 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open PoincareMap
 
 open FiniteGL
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
@@ -213,6 +218,6 @@ lemma asAlgebraHom_hyperplaneSum [Finite k] {V : Type*} [AddCommGroup V] [Module
 
 end Hyperplane
 
-end New
+end ThetaLift
 
 end

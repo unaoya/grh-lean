@@ -11,6 +11,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 open FiniteGL
@@ -105,7 +108,7 @@ lemma LiftJumpWindows.start_ofLiftWeights_add_lt {E : Type} [Field E]
   exact max_lt_iff.mpr ⟨h_other, h_high⟩
 
 /-- The Kummer letters read membership in the specified sparse set and the signs
-of the embeddings above it. Formerly `New.Selmer.eventually_exists_lettersReadThick_of_admissibleData`. -/
+of the embeddings above it. Formerly `Selmer.eventually_exists_lettersReadThick_of_admissibleData`. -/
 lemma eventually_exists_lettersReadThick_of_cyclotomicPlaces {P : Parameters} {stage p : ℕ}
     [hp : ThePrime p] [PadicIso p] {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
     {e : P.E stage →+* PadicAlgCl p} (h_group : IsCompletionGroup e 𝒥.toGp)
@@ -143,7 +146,7 @@ lemma eventually_exists_lettersReadThick_of_cyclotomicPlaces {P : Parameters} {s
       (h_short.trans_lt (mul_lt_l₀ stage))
 
 /-- If `p ≡ 1` modulo the conductor, the completion group of any embedding of the
-tower field is all of `Gp p`. Formerly `New.Selmer.mem_range_of_modEq_one`. -/
+tower field is all of `Gp p`. Formerly `Selmer.mem_range_of_modEq_one`. -/
 lemma mem_range_of_modEq_one {P : Parameters} {stage p : ℕ} [ThePrime p]
     {Γ : Type} [Group Γ] [TopologicalSpace Γ] {e : P.E stage →+* PadicAlgCl p} {j : Γ →* Gp p}
     (hj : IsCompletionGroup e j) (hℓ : p ≡ 1 [MOD P.q₁ stage * P.d]) (g : Gp p) :
@@ -155,7 +158,7 @@ lemma mem_range_of_modEq_one {P : Parameters} {stage p : ℕ} [ThePrime p]
 
 /-- At a prime dividing the level, its tame loss pays for the doubled cup-product
 exponent after division by any positive `x ≤ length`.
-Formerly `New.Selmer.two_mul_tame_exponent_le_defectBound`. -/
+Formerly `Selmer.two_mul_tame_exponent_le_defectBound`. -/
 lemma two_mul_tame_exponent_le_tameCrystallineDefectBound
     {p level rank length steps sourceRank halfGap size x : ℕ} [Fact p.Prime]
     (h_level_ne : level ≠ 0) (h_level : p ∣ level) (hx_pos : 0 < x) (hx_le : x ≤ length) :
@@ -176,7 +179,7 @@ lemma two_mul_tame_exponent_le_tameCrystallineDefectBound
     _ ≤ _ := le_add_of_nonneg_right (by positivity)
 
 /-- The crystalline term pays for the two contributions involving the local loss
-from the Kummer and Sen terms. Formerly `New.Selmer.crystalline_bound_le_defectBound`. -/
+from the Kummer and Sen terms. Formerly `Selmer.crystalline_bound_le_defectBound`. -/
 lemma crystalline_bound_le_tameCrystallineDefectBound
     {p level tameCoefficient length steps sourceRank halfGap size : ℕ}
     (h_sourceRank : 0 < sourceRank) (ρ : ℕ) {x : ℕ} (hx_pos : 0 < x) (hx_le : x ≤ length) :
@@ -204,7 +207,7 @@ lemma crystalline_bound_le_tameCrystallineDefectBound
       exact le_add_of_nonneg_left (by positivity)
 
 /-- The maximum lift index controls the shift for every lift window.
-Formerly `New.Selmer.crystallineSizes_data`. -/
+Formerly `Selmer.crystallineSizes_data`. -/
 lemma crystallineSizes_of_shift_bound {Q m h G b gap t i : ℕ} (hi : i ≤ m)
     (h_pos : 0 < Q) (h_sq : 99 * (Q * Q + (4 * t + 1) * Q + Q + 4 * t + m) ≤ h)
     (h_cube : 99 * h ^ 3 ≤ G) (h_mul : 99 * (G * h ^ 3 + G) ≤ b)
@@ -218,7 +221,7 @@ lemma crystallineSizes_of_shift_bound {Q m h G b gap t i : ℕ} (hi : i ≤ m)
 
 /-- For the prescribed ranks and jump windows over a cyclotomic tower, bound the
 defect at `p` by the sum of the tame and crystalline losses.
-Formerly `New.Selmer.summand_defect_le_at_place`. -/
+Formerly `Selmer.summand_defect_le_at_place`. -/
 lemma summand_defect_le_at_place {P : Parameters} {stage p : ℕ} {Γ : Type}
     [ThePrime p] [PadicIso p] [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
     {e : P.E stage →+* PadicAlgCl p} {r t : ℕ} {J : (P.E stage →+* ℂ) → Multiset ℤ}

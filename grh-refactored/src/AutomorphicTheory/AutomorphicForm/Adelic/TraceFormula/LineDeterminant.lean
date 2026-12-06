@@ -21,6 +21,7 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
 open Module LinearMap Polynomial InnerProductSpace
 
 noncomputable section

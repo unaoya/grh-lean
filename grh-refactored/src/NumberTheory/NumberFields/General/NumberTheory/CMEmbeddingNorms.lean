@@ -21,7 +21,7 @@ namespace NumberFields
 
 /-- If the product of a CM element and its conjugate is the natural number `M`, every
 complex embedding has absolute value `√M` on that element. This is the norm computation in the
-former `New.Data.norm_gridLevelGen`. -/
+former `AdmissibleData.norm_gridLevelGen`. -/
 lemma norm_embedding_eq_sqrt_of_mul_star_eq_natCast
     {E : Type*} [Field E] [NumberField E] [IsCMField E]
     (φ : E →+* ℂ) {a : E} {M : ℕ} (h : a * star a = (M : E)) :

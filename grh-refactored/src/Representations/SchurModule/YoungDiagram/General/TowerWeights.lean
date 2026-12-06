@@ -18,6 +18,7 @@ open MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 namespace SchurModule
 
 /-- The weight at the half-step numbered `i` is `κ + (i + 1) * halfGap`. -/

@@ -29,9 +29,14 @@ stabilizer multiple, gives an integral twist measure at critical point one.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+
+open Exchange
+
+open ThetaLift.Rows
 
 open GoodTwists
 
@@ -39,24 +44,27 @@ open Exchange
 
 open PoincareMap
 
-open New Matrix Finset Complex Rows WeilData HeckeChar Data AlgHeckeChar AutChar HasWeight Unitary
+open Matrix Finset Complex Rows WeilData HeckeChar AdmissibleData AlgHeckeChar AutChar HasWeight Unitary
 
-namespace CyclotomicTower.Parameters
+namespace CyclotomicTower
+namespace Parameters
 
 /-- The rank-two kernel scale for the square of the primary level and the
 determinant powers given by the negative weights. Formerly
-`New.Data.CriticalPair.detPeriodScale`. -/
+`AdmissibleData.CriticalPair.detPeriodScale`. -/
 noncomputable def rankTwoDetPeriodKernelScale
     (P : Parameters) (s level : ℕ) (weight : NumberField.InfinitePlace (P.E s) → ℕ) : ℂ :=
   modKernelScaleAt P s (level ^ 2) ((∑ τ, (weight τ - 1)) * 2) (Fin 2) (Fin 2)
 
-end CyclotomicTower.Parameters
+end Parameters
+end CyclotomicTower
 
-namespace ClassField.CriticalPair
+namespace ClassField
+namespace CriticalPair
 
 /-- The squared norm of the rank-two determinant period scaled by the
 kernel scale and the supplied group order. Formerly
-`New.Data.CriticalPair.detPeriodMeasure`. -/
+`AdmissibleData.CriticalPair.detPeriodMeasure`. -/
 noncomputable def detPeriodMeasure
     {P : Parameters} {s level : ℕ} {allowed : Set (FinPlace (P.E s))}
     {pointUpper : ℕ} {weightUpper : ℝ}
@@ -133,13 +141,14 @@ private theorem isTwistMeasure_of_scaled_detPeriod
     simp only [norm_mul, mul_pow, ofReal_mul, pow_one, h_sq]
     ring
 
-end ClassField.CriticalPair
+end CriticalPair
+end ClassField
 
 /-- At an integral point the kernel scale bounds the determinant kernel by one,
 with degree given by the rank times the sum of the exponents at infinity.
 Formerly `ClassField.CriticalPair.detPeriodScale_spec` supplied homogeneity and integral
 coefficients for the rank-two determinant polynomial. -/
-private lemma New.Rows.IsModKernelScale.norm_scaled_detKernel_le_one
+private lemma ThetaLift.Rows.IsModKernelScale.norm_scaled_detKernel_le_one
     {P : Parameters} {s δ q p : ℕ} [Fact p.Prime] [PadicPlace p]
     {n : Type} [Fintype n] [DecidableEq n]
     {c : NumberField.InfinitePlace (P.E s) → ℕ} {scale : ℂ}
@@ -166,14 +175,15 @@ private lemma New.Rows.IsModKernelScale.norm_scaled_detKernel_le_one
 
 /-! ## Standard data -/
 
-namespace ClassField.CriticalPair
+namespace ClassField
+namespace CriticalPair
 
 /-- Multiplying the rank-two determinant period by the kernel scale and a
 common multiple of the stabilizer orders gives, after taking the squared norm,
 an integral measure. For twists with a fixed support, the periods use the same
 modulus, and their values are finite sums of character evaluations with
 coefficients integral away from the support. Formerly
-`New.Data.CriticalPair.detPeriodScale_spec`. -/
+`AdmissibleData.CriticalPair.detPeriodScale_spec`. -/
 private lemma detPeriodScale_spec
     {P : Parameters} {s level primary chosenGroupOrder : ℕ}
     {allowed : Set (FinPlace (P.E s))} {pointUpper : ℕ} {weightUpper : ℝ}
@@ -200,7 +210,7 @@ private lemma detPeriodScale_spec
     (univ.sum c * 2) (pow_ne_zero _ h_primary)
   refine ⟨hN, isIntegralMeasure_norm_sq_scaled_detPeriod pair modulus h_support h_same h_aut ?_⟩
   intro ϑ p _ _ hp g hg
-  exact New.Rows.IsModKernelScale.norm_scaled_detKernel_le_one
+  exact ThetaLift.Rows.IsModKernelScale.norm_scaled_detKernel_le_one
     (by simpa only [Fintype.card_fin, Parameters.rankTwoDetPeriodKernelScale, c] using ker_int)
     (weight .one) (h_modulus ϑ)
     (by simp [ite_mem, Pi.single_apply]) hp hg
@@ -210,7 +220,7 @@ open scoped Classical in
 determinant-period measure is nonzero at the trivial character and
 interpolates the squared ratios of the twisted and untwisted `L`-values.
 The insertion factors have exponents `0` and `1`. Formerly
-`New.Data.CriticalPair.isTwistMeasure_detPeriodMeasure`. -/
+`AdmissibleData.CriticalPair.isTwistMeasure_detPeriodMeasure`. -/
 theorem isTwistMeasure_detPeriodMeasure
     {P : Parameters} {s level primary groupOrder : ℕ} {allowed : Set (FinPlace (P.E s))}
     {pointUpper : ℕ} {weightUpper : ℝ}
@@ -233,4 +243,5 @@ theorem isTwistMeasure_detPeriodMeasure
   exact isTwistMeasure_of_scaled_detPeriod h_ram hz h_allowed modulus
     (mul_ne_zero (Nat.cast_ne_zero.2 h_group) hN) h_support h_nonempty h_disjoint h_measure
 
-end ClassField.CriticalPair
+end CriticalPair
+end ClassField

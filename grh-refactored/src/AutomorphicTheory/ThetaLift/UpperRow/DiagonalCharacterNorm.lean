@@ -11,6 +11,9 @@ open ClassField MatrixAlgebra NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace AutomorphicForm.IsSplitLevel
 
 open Finset Matrix NumberField

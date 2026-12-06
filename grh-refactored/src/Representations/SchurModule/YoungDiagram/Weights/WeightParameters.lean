@@ -10,6 +10,7 @@ open MatrixAlgebra DiscreteSeries Finset
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace SchurModule

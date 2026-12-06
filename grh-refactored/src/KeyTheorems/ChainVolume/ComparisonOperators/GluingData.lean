@@ -22,9 +22,27 @@ open ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open ChainVolume
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 open _root_.Exchange (CarrierIndex FirstFactorIndex carrierSplittingEquiv carrierIndexToFlatFirstFactor)
 
 noncomputable section
+
+namespace ThetaLift
+namespace Rows
+namespace DividedSplitting
+open ThetaLift.Rows.DividedSplitting
+end DividedSplitting
+end Rows
+end ThetaLift
 
 namespace AutomorphicForm
 
@@ -78,9 +96,12 @@ lemma card_rowIndex_sum_fin_le {R : Type} [Fintype R] {t n : ℕ}
 
 end Exchange
 
-namespace ThetaLift.Rows
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 
-open AutomorphicForm.Rows New.Rows SchurModule.Rows UnitaryGroups.Rows Weil.Rows
+open AutomorphicForm.Rows ThetaLift.Rows Rows SchurModule.Rows UnitaryGroups.Rows Weil.Rows
 open DescentPair Submodule LinearMap
 
 /-- Conjugating the theta kernel of the polynomial of the conjugated
@@ -100,19 +121,24 @@ lemma star_modKernelStdSpace_letterPoly_eq_inner_kernelVector
     Matrix.mulVec, dotProduct]
   rfl
 
-end ThetaLift.Rows
+end Rows
+end ThetaLift
 
-namespace New.Rows
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Finset Real ComplexConjugate WeilData Submodule Function.Embedding MeasureTheory
 
 open LinearMap Fintype LevelPlaces DescentPair
 
+open ThetaLift.Rows.DividedSplitting in
 /-- Build `N ⊕ M ≃ R ⊕ Fin t` for the carrier factors, keeping the original rows in the
 first factor and placing the carrier in its definite block. The column bounds specify the
 diagrams on the two factors. -/
-def DividedSplitting.ofCarrierIndices {E R : Type} [Field E] [CMType E]
+def _root_.ThetaLift.Rows.DividedSplitting.ofCarrierIndices {E R : Type} [Field E] [CMType E]
     [Fintype R] [DecidableEq R] {r m j t : ℕ} (O : DescentPair E R (R ⊕ Fin t))
     (rowNumber : R ≃ Fin r) (h_incl : ∀ i, O.incl i = Sum.inl i)
     (hj : j ≤ m) (h_size : r + 9 * m + 1 ≤ t)
@@ -164,6 +190,7 @@ lemma hasColumnsBelow_targetNegativeColumns
   have h_cut : target τ (r - h) ⊓ cut τ ≤ target τ (r - h) := inf_le_left
   omega
 
-end New.Rows
+end Rows
+end ThetaLift
 
 end

@@ -21,6 +21,9 @@ open AutomorphicForm NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 /-- If `m = 2 * ϱ + 2`, then `j ≤ 2 * ϱ + 1` implies `j < m`. -/

@@ -8,6 +8,7 @@ open FormalSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 open MvPowerSeries

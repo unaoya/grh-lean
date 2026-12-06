@@ -36,7 +36,7 @@ Notions from other files:
 Known result: Galois action on CM theta functions and on the finite Weil representation. Here it is
 stated for semilinear maps on the finite part of the data that scale the Heisenberg translations,
 with an explicit factor; such a map is built from Taylor series of theta functions in
-`New.JetEstimates.Kernels.GaloisJetBounds`. Source: G. Shimura, Theta functions with complex
+`JetEstimates.Kernels.GaloisJetBounds`. Source: G. Shimura, Theta functions with complex
 multiplication, Duke Math. J. 43 (1976) 673-696; for the rationality of the Weil representation, J.
 Trias, On the rationality of the Weil representation and the local theta correspondence, arXiv
 2601.16141.
@@ -48,6 +48,7 @@ namespace UnitaryGroups.Space
 end UnitaryGroups.Space
 
 @[expose] public section
+
 
 noncomputable section
 

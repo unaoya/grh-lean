@@ -59,6 +59,7 @@ open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 open PowerSeries CMLattice PeriodPair Submodule

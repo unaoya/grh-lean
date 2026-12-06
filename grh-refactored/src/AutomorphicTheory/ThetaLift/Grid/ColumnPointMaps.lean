@@ -18,6 +18,9 @@ open DiscreteSeries Finset Matrix NumberFields UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 section PointDatum

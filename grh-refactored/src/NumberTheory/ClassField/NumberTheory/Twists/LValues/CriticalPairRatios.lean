@@ -19,6 +19,7 @@ open NumberFields NumberField
 
 @[expose] public section
 
+
 namespace ClassField.CriticalPair
 
 /-- The ratio of the norms of the twisted and untwisted L-values. The numerator further omits the

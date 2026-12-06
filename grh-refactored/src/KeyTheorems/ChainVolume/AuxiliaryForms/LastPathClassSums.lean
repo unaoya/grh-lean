@@ -6,9 +6,16 @@ public import KeyTheorems.Exchange.Squares.InvertibleCompletions
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 public import AutomorphicTheory.ThetaLift.Chains.PairedClassSums
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+
+open Exchange
+
+open Exchange
+
+open Rows
 
 open Exchange
 

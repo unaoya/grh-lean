@@ -16,9 +16,17 @@ and the branching pairing identify the resulting period at the restriction point
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 open GoodTwists
 
@@ -30,28 +38,28 @@ open NumberField Space Matrix Fintype
 
 end ThetaLift
 
-namespace New.Data
+namespace AdmissibleData
 
 open Real Matrix Fintype Submodule LevelPlaces.LevelForm Space Rows Finset Function Modulus
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The nonzero powers of `D.chiMLocal` up to absolute value `8 * D.m` have support exactly
 the chosen places, and `D.chiM` has weight zero. -/
-lemma chiM_hasWeightZeroAndPowerTameSupport (D : Data P) :
+lemma chiM_hasWeightZeroAndPowerTameSupport (D : AdmissibleData P) :
     HasWeightZeroAndPowerTameSupport D.chiM D.chiMLocal {w | D.IsChosen w}
       {n : ℤ | n ≠ 0 ∧ n.natAbs ≤ 8 * D.m} :=
   ⟨D.chiM_hasWeight, fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw,
     fun n hn ↦ D.chiMLocal_zpow_ne_one_iff_isChosen n hn.1 hn.2⟩
 
 /-- The powers used by a pair of turns have the prescribed tame support. -/
-lemma chiM_hasTurnPowerTameSupport (D : Data P) :
+lemma chiM_hasTurnPowerTameSupport (D : AdmissibleData P) :
     HasWeightZeroAndPowerTameSupport D.chiM D.chiMLocal {w | D.IsChosen w}
       {n | ∃ i j : ℕ, i < D.m ∧ j < D.m ∧ n = (i + 1 + (j + 1) : ℤ)} :=
   D.chiM_hasWeightZeroAndPowerTameSupport.turnPowers_of_two_mul_le (m := D.m) (by omega)
 
 /-- The size of the repeated block is bounded by the half-gap. -/
-lemma t_le_halfGap (D : Data P) : D.t ≤ D.halfGap := by
+lemma t_le_halfGap (D : AdmissibleData P) : D.t ≤ D.halfGap := by
   have h := D.k_add_t_add_one_le_halfGap
   omega
 
@@ -65,7 +73,7 @@ private lemma gridUp_separation (z : Bool) {i j : ℕ} (hi : i < D.m) (hj : j �
 
 /-- The columns `D.lastPathColumns z` and the determinant exponents
 from the upper weights fit every edge and every node of the last row. -/
-lemma lastPathWeights (D : Data P) (z : Bool) :
+lemma lastPathWeights (D : AdmissibleData P) (z : Bool) :
     let n j := D.GridIndex z j D.m
     let upper j := D.gridWeight z j (n (j + 1))
     let e j := liftSourceDetExp (n j) (D.lastPathColumns z) (upper j)
@@ -111,7 +119,7 @@ lemma lastPathSourceChar_hasWeight
   exact gridChar_hasWeight ϑ z i (D.GridIndex z i D.m)
 
 /-- The theta kernel for an edge along either terminal row. -/
-noncomputable abbrev lastPathKernel (D : Data P)
+noncomputable abbrev lastPathKernel (D : AdmissibleData P)
     (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (z : Bool) (j : ℕ) :=
   ThetaLift.thetaKernel ((D.lastPathWeights z).1 j) (1 * P.jetScale D.towerExp)
     (lastPathSourceChar_hasWeight (D := D) ϑ z j)
@@ -120,7 +128,7 @@ noncomputable abbrev lastPathKernel (D : Data P)
 
 /-- `D.lastPathTerminalPeriod x` is the terminal branching class period
 divided by the residue general linear group order at the first lower node. -/
-noncomputable abbrev lastPathTerminalPeriod (D : Data P) (x : D.PeriodTriple) : ℂ :=
+noncomputable abbrev lastPathTerminalPeriod (D : AdmissibleData P) (x : D.PeriodTriple) : ℂ :=
   letI := D.isStd_gridSpace_last
   ThetaLift.lastPathBranchingClassPeriod (ι := D.NodeIndex) (m := D.m)
     (κ := D.lastPathColumns)
@@ -136,7 +144,7 @@ noncomputable abbrev lastPathTerminalPeriod (D : Data P) (x : D.PeriodTriple) : 
 
 /-- The same grid transfer gives the support of the last-path datum and the
 first-path period identity at the restriction point. -/
-lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : Data P) :
+lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : AdmissibleData P) :
   D.HasLastPathDatum ∧
   ∃ c : ClassField.MFoldTwist D.E (D.M * D.N) D.m → ℂˣ,
     ClassField.HasAbsUpToSomeNormPower (fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ ϑ.normQ) (fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ c ϑ)
@@ -245,7 +253,7 @@ lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : Data P) :
           (fun i _ ↦ by
             have h_weight : D.gridWeight z i (D.GridIndex z i D.m) = expAt z (i + 1) :=
               (pathWeights z).2.1 i
-            rw [New.Data.gridHarmonic, h_weight])
+            rw [AdmissibleData.gridHarmonic, h_weight])
           (fun i hi ↦
             ((ThetaLift.isEdgeFamily_grid_insert_up (i := i) (j := D.m)
               D.basisNumber z D.chiZero_hasWeight D.chiM_hasWeight
@@ -296,6 +304,6 @@ lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : Data P) :
       exact h_integral
   exact ⟨h_datum, c, hc, h_back _ (fun point ↦ ⟨_, h_last point⟩) g⟩
 
-end New.Data
+end AdmissibleData
 
 end

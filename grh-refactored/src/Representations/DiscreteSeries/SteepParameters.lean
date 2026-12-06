@@ -13,6 +13,7 @@ open Analysis DiscreteSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 section  -- was `namespace DiscreteSeries`
 open MatrixAlgebra.DiscreteSeries

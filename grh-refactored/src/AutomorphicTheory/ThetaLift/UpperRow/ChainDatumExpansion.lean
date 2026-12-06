@@ -14,6 +14,9 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries FormalSeries Matr
 
 @[expose] public section
 
+
+open Exchange
+
 open scoped TensorProduct
 
 namespace ThetaLift

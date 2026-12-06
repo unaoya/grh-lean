@@ -15,6 +15,7 @@ open NumberFields UnitaryGroups
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm.LevelPlaces
@@ -22,7 +23,7 @@ namespace AutomorphicForm.LevelPlaces
 /-- A conjugate-separated family of divisors of the level generator stays separated
 after adjoining the tame conductor. Coprimality of the conductor with the level
 excludes both a conductor place and its conjugate from the chosen family. This
-is the separation used in `New.Data.levelPlaces`. -/
+is the separation used in `AdmissibleData.levelPlaces`. -/
 lemma isConjApart_chosenAndTameSupport {E : Type} [Field E] [CMType E]
     {M N : ℕ} {I : Type*} (ϑ : ClassField.TameChar E (M * N))
     (a : NumberField.RingOfIntegers E) (h_norm : a * star a = (M : NumberField.RingOfIntegers E))

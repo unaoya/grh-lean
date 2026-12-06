@@ -62,6 +62,7 @@ end DiscreteSeries.IsHCParam
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm

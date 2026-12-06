@@ -14,6 +14,9 @@ open AutomorphicForm ClassField DiscreteSeries NumberFields SchurModule ThetaLif
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 open Fintype

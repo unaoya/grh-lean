@@ -10,6 +10,7 @@ open CyclotomicTower
 
 @[expose] public section
 
+
 namespace SchurModule
 
 open Finset Parameters

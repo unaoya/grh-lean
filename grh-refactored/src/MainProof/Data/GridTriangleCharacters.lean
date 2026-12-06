@@ -18,18 +18,22 @@ in the square law. The product of two edge characters is the corresponding rank 
 Source: undetermined.
 -/
 
-open AutomorphicForm ClassField CyclotomicTower DiscreteSeries Fintype MatrixAlgebra New NumberFields
-  New.Exchange ThetaLift UnitaryGroups Weil WeilData Weil.Exchange
+open AutomorphicForm ClassField CyclotomicTower DiscreteSeries Fintype MatrixAlgebra NumberFields
+  Exchange ThetaLift UnitaryGroups Weil WeilData Weil.Exchange
 
 @[expose] public section
 
+open ThetaLift
+
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 /-- The quotient character times the twist power is tame at the modulus of
 the triangle. The sign flag selects the twist and the depth of the modulus. -/
-lemma isTameFor_triangleModulus_quotient {P : Parameters} (D : Data P) (z : Bool)
+lemma isTameFor_triangleModulus_quotient {P : Parameters} (D : AdmissibleData P) (z : Bool)
     (dist : D.LiftIndex) (ϑ : MFoldTwist D.E (D.M * D.N) D.m) :
     IsTameFor (triangleModulus z ϑ)
       ((D.quotientPair dist).character * (triangleTwist ϑ z).toAutChar ^ dist.val)⁻¹
@@ -44,7 +48,7 @@ lemma isTameFor_triangleModulus_quotient {P : Parameters} (D : Data P) (z : Bool
 
 /-- The characters of the horizontal and left edges of a grid square multiply
 to the rank twist by the quotient character at distance `n + 1`. -/
-lemma gridSquare_character_product {P : Parameters} (D : Data P) (z : Bool)
+lemma gridSquare_character_product {P : Parameters} (D : AdmissibleData P) (z : Bool)
     (i n : ℕ) (hn : n + 1 ≤ D.m) (ϑ : MFoldTwist D.E (D.M * D.N) D.m)
     (p q J : Type) [Fintype p] [Fintype q] [Fintype J]
     (h_rank : card p + card q = card J) (h_even : Even (card J)) :
@@ -57,9 +61,9 @@ lemma gridSquare_character_product {P : Parameters} (D : Data P) (z : Bool)
       (triangleTwist ϑ z).toAutChar := by cases z <;> rfl
   rw [h_twist] at h_mul
   simpa only [leftPairChar, oppositeChar_eq, gridChar,
-    ThetaLift.gridLiftChar, Data.liftChar, Nat.zero_add] using! h_mul
+    ThetaLift.gridLiftChar, AdmissibleData.liftChar, Nat.zero_add] using! h_mul
 
 
-end New.Data
+end AdmissibleData
 
 end

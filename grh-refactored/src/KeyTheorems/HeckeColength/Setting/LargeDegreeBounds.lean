@@ -19,6 +19,7 @@ open FormalSeries MatrixAlgebra SchurModule
 @[expose] public section
 
 
+
 noncomputable section
 
 namespace HeckeColength

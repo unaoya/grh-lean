@@ -14,7 +14,7 @@ basis vectors of floor at least `l`: for `l ≤ ϱ`, the middle block and the pa
 is the form. The frame `f_0, …, f_ϱ` (`MatrixAlgebra.Shape.besselFrame`) is `e_0, …, e_(ϱ-1)` followed by
 the last vector `z` of the middle block.
 
-In `New.Floors.FloorGroups`, the groups `floorGroup`, `unipotentBelow`, `floorUnipotent` and
+In `Floors.FloorGroups`, the groups `floorGroup`, `unipotentBelow`, `floorUnipotent` and
 `partialUnitriangularGroup` are `G_l = U(V_l)`, `N_(<l)`, `N_l = G_l ∩ N_(<l+1)` and `Q_l`. The
 group `Q_l` consists of the elements unitriangular on the first `l` frame vectors, for `l ≤ ϱ + 1`.
 

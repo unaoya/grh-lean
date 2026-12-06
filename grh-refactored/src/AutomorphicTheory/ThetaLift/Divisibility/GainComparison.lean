@@ -11,6 +11,9 @@ open DiscreteSeries Finset MatrixAlgebra NumberFields SchurModule
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaFunction
 
 /-- The diagram bounds for a stage of the lift tower follow from the first weight

@@ -9,13 +9,15 @@ public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
 The cyclotomic residue label gives a linear order on `D.Φ`.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
 
-variable {P : Parameters} (D : Data P)
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The order compares the representatives `(P.placeMulEquiv D.towerExp τ).val.val`
 of the cyclotomic residue labels of the infinite places. -/
@@ -25,4 +27,4 @@ noncomputable def cyclotomicPlaceOrder : LinearOrder D.Φ :=
   LinearOrder.lift' (fun τ : D.Φ ↦ (e τ).val.val)
     ((ZMod.val_injective _).comp (Units.val_injective.comp e.injective))
 
-end New.Data
+end AdmissibleData

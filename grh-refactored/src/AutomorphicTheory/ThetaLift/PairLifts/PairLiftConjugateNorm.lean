@@ -27,9 +27,13 @@ accounts for the derivative scale.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ClassField
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open Exchange
 
@@ -37,7 +41,7 @@ noncomputable section
 
 section AlgebraicPartConjugates
 
-open Real Fintype New Parameters ThetaLift.LValueData NumberField Module
+open Real Fintype Parameters ThetaLift.LValueData NumberField Module
 
 /-- The logarithmic error in the squared norm of the pair lift. It is the logarithm of the Weyl
 dimension plus the logarithm of the absolute partial Hecke L-value at `k`. -/
@@ -47,7 +51,7 @@ noncomputable def pairLiftLogError {E n : Type} [Field E] [CMType E] [WeilData E
 
 /-- The partial (L)-value is nonzero for (k ge 2). Its logarithm bounds the error from below,
 and for a zero weight the Weyl dimension is one, giving the corresponding upper bound. -/
-lemma New.pairLiftLogError_spec {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma ThetaLift.pairLiftLogError_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] (Y : ThetaLift.LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
     Y.u1Char⁻¹.L Y.places k ≠ 0 ∧
       -pairLiftEulerLogBound E k ≤ pairLiftLogError Y k ∧
@@ -71,14 +75,14 @@ lemma New.pairLiftLogError_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     simpa [hd_le.antisymm hd_pos] using h_log_le
 
 /-- The constant term in the logarithm of the squared norm of the pair lift. -/
-noncomputable def New.pairLiftLogConstant {E : Type} [Field E] [CMType E]
+noncomputable def ThetaLift.pairLiftLogConstant {E : Type} [Field E] [CMType E]
     (n : Type) [Fintype n] [DecidableEq n] (S : LevelPlaces E) : ℝ :=
   log ‖pairLiftVolumeFactor E n‖ + log (∏ i : S.ChosenIndex, ((S.chosenPlace i).q - 1) : ℕ)
 
 /-- The squared norm of a pair lift of rank `2 * k` with `2 ≤ k` and no twist places is nonzero.
 Its logarithm is the constant for the rank and level places, plus the Weyl and (L)-value error
 and the sum of the logarithms of the row-length factorials. -/
-private lemma New.pairLiftLogConstant_spec {E : Type} [Field E] [CMType E] [WeilData E] (n : Type)
+private lemma ThetaLift.pairLiftLogConstant_spec {E : Type} [Field E] [CMType E] [WeilData E] (n : Type)
     [Fintype n] [DecidableEq n] (S : LevelPlaces E) (hS : IsEmpty S.TwistIndex) :
     ∀ (Y : LValueData E n) (k : ℕ), Y.toLevelPlaces = S → card n = 2 * k → 2 ≤ k →
       inner ℂ Y.pairLift Y.pairLift ≠ 0 ∧

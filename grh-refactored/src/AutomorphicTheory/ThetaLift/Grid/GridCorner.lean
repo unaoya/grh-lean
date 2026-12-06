@@ -13,6 +13,8 @@ open Finset
 
 @[expose] public section
 
+
+
 namespace ThetaLift
 
 /-- The nodes at a turn of a path. The old path has the edges `V' → W₁` and `Ṽ' → W₂`, the new one
@@ -20,7 +22,7 @@ has `W₁ → V` and `W₂ → Ṽ`. A node (`GridNode`) is a place `(z, a, b)` 
 `ι` is the index set of its basis. The type `T` indexes what `Ṽ'` has beyond `V'` and
 `Ṽ` beyond `V`: in the use off the diagonal it is empty, and on the diagonal it indexes one line.
 
-The standard specialization was called `New.Data.Corner`, since its nodes are the corners of the
+The standard specialization was called `AdmissibleData.Corner`, since its nodes are the corners of the
 square where the path turns. -/
 structure GridCorner (ι : GridNode → Type) (B T : Type) where
   /-- The node `V'` that the turn removes. -/
@@ -45,7 +47,7 @@ structure GridCorner (ι : GridNode → Type) (B T : Type) where
 namespace GridCorner
 
 /-- The corner for a turn at `(a, b)` in grid `z`, with no extra line. The standard
-specialization at the grid of the proof was called `New.Data.innerCorner`. -/
+specialization at the grid of the proof was called `AdmissibleData.innerCorner`. -/
 abbrev offDiagonal (ι : GridNode → Type) (z : Bool) (a b : ℕ) :
     GridCorner ι (ι (z, a + 1, b)) Empty where
   low := (z, a, b)

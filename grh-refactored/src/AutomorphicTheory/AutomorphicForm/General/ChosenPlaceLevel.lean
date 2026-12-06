@@ -22,6 +22,7 @@ open Matrix MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 /-- The integral adelic group normalizes the kernel of reduction at the given places. -/

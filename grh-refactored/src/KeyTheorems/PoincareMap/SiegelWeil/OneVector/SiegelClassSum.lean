@@ -68,6 +68,8 @@ end PoincareMap.SiegelWeil
 
 @[expose] public section
 
+open ThetaLift
+
 open PoincareMap
 
 section OneVector

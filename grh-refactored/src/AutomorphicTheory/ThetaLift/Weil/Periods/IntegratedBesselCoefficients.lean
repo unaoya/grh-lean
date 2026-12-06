@@ -19,6 +19,11 @@ open AutomorphicForm ClassField NumberFields SchurModule ThetaLift UnitaryGroups
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 /-! ## The functions produced by the unfolding -/
 
 namespace ThetaLift.Seesaw

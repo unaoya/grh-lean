@@ -17,9 +17,10 @@ open MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 noncomputable section
 
-namespace New
+namespace SchurModule
 
 variable {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n]
 
@@ -91,4 +92,4 @@ lemma HasWeightNormSqLeIf.prod {p : Prop} {ι : Type*} {s : Finset ι} {κ : ι 
     exact hasWeightNormSqLeIf_iff.2 ⟨u * v, hu.mul hv, fun hp ↦
       mul_le_mul (hbu hp) (hbv hp) hv.nonneg (hu.nonneg.trans (hbu hp))⟩
 
-end New
+end SchurModule

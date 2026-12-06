@@ -14,6 +14,8 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
+
 namespace DiscreteSeries
 
 /-- If the target parameter decreases along the numbering, the number of entries larger than the

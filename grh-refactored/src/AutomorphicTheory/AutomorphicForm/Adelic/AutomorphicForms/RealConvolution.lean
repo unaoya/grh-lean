@@ -62,6 +62,7 @@ end Analysis.IsIdempotentKernel
 
 @[expose] public section
 
+
 section RealConvolution
 
 open MeasureTheory Finset Matrix.Norms.L2Operator CompactlySupported Asymptotics

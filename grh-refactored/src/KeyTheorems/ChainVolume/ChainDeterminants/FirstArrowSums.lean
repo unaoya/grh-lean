@@ -10,6 +10,11 @@ open AutomorphicForm ClassField NumberFields ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+
+open ThetaLift.Exchange
+
+open Rows
+
 namespace ThetaLift
 
 open DiscreteSeries Fintype NumberField SchurModule

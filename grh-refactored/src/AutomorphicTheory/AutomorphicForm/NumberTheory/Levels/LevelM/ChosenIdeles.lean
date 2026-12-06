@@ -14,6 +14,7 @@ open ClassField NumberFields NumberField UnitaryGroups
 
 @[expose] public section
 
+
 namespace NumberFields
 
 open Ideal Valued

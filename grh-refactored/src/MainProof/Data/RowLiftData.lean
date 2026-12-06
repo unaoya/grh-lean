@@ -57,9 +57,9 @@ The inclusions `Y_j → Y_{j+1}` determine the finite data for the lower-chain k
 
 ## Main definitions and results
 
-* `New.Data.pointDatumY` specifies the finite datum `Υ_{j+1}` of the inclusion on
+* `AdmissibleData.pointDatumY` specifies the finite datum `Υ_{j+1}` of the inclusion on
   `Hom(Y_j, Y_{j+1})`.
-* `New.Data.chainTamePart` gives the tame part of the character `μ⁰_{j+1}ϑ^{j+1}`.
+* `AdmissibleData.chainTamePart` gives the tame part of the character `μ⁰_{j+1}ϑ^{j+1}`.
 
 Notions from other files:
 
@@ -71,21 +71,25 @@ Notions from other files:
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 section ChainData
 
 open stdLevel
 
-variable {P : Parameters} {D : Data P} (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ)
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ)
 
 /-- The datum `Υ_{j+1}` on `Hom(Y_j, Y_{j+1})`: at the level places (the chosen places and those of
 `ϑ.Q`) it is the indicator function of the inclusion matrix modulo their product, and at the other
@@ -103,6 +107,6 @@ end ChainData
 
 attribute [-grind] m_even
 
-end New.Data
+end AdmissibleData
 
 end

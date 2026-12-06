@@ -42,25 +42,37 @@ This file specializes the grid levels, characters and period data to the
 parameters of the lower bound.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open GoodTwists
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Real Matrix Fintype Submodule LevelPlaces.LevelForm Space Rows Finset Function Modulus
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-! ## Standard data -/
 
 /-- The origin parameters `D.gridParam z 0 0 0` are steep in the
 numbering `D.steepNumbering z` at weight `D.liftWeight 0`. -/
-lemma isSteep_gridParam_origin (D : Data P) (z : Bool) (τ : D.Φ) :
+lemma isSteep_gridParam_origin (D : AdmissibleData P) (z : Bool) (τ : D.Φ) :
     DiscreteSeries.IsSteep (D.gridParam z 0 0 0 τ) (D.liftWeight 0 τ) (D.steepNumbering z) :=
   DiscreteSeries.isSteep_gridParamAt_origin (t := D.t) (weight := D.weight τ)
     z D.basisNumber (by grind [D.n_apply_zero])
@@ -76,7 +88,7 @@ lemma isSteep_gridParam_origin (D : Data P) (z : Bool) (τ : D.Φ) :
 
 /-- `firstPathInitialDatum D ϑ` inserts the point data at the first column
 with the residue characters of the grid for `ϑ`. -/
-noncomputable abbrev firstPathInitialDatum (D : Data P)
+noncomputable abbrev firstPathInitialDatum (D : AdmissibleData P)
     (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :
     GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ :=
   ThetaLift.firstPathDatum D.m
@@ -88,7 +100,7 @@ noncomputable abbrev firstPathInitialDatum (D : Data P)
 
 /-- `lastPathTransformedDatum D ϑ` transfers `D.firstPathInitialDatum ϑ`
 through the numbered diagonal turns. -/
-noncomputable abbrev lastPathTransformedDatum (D : Data P)
+noncomputable abbrev lastPathTransformedDatum (D : AdmissibleData P)
     (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :
     GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ :=
   ThetaLift.numberedLastPathDatum (m := D.m) (R := fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ (gridModulus ϑ).ResidueRing)
@@ -105,7 +117,7 @@ noncomputable abbrev lastPathTransformedDatum (D : Data P)
 
 /-- `D.lastPathColumns z` counts the columns read at the initial node
 of the last row, with gap `D.gap - D.t - z.toNat`. -/
-abbrev lastPathColumns (D : Data P) (z : Bool) : D.Φ → ℕ → ℕ :=
+abbrev lastPathColumns (D : AdmissibleData P) (z : Bool) : D.Φ → ℕ → ℕ :=
   ThetaLift.lastPathColumnsFromHalves (fun j ↦ D.GridIndex z j D.m)
     (D.gap - D.t - z.toNat)
     (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z 1 D.m))
@@ -140,12 +152,12 @@ lemma lastPath_diagonal_interlace (τ : D.Φ) (x : ℤ) :
     D.k_pos D.k_even D.t_odd.pos D.k_add_t_add_one_le_halfGap (D.weight τ) x
 
 /-- The lower grid origin has rank of logarithmic size at most `5 * D.logX + 3`. -/
-lemma gridOriginRank_hasLogUpper (D : Data P) :
+lemma gridOriginRank_hasLogUpper (D : AdmissibleData P) :
     D.HasLogUpper (Fintype.card D.RowIndex) (5 * D.logX + 3) :=
   D.hasLogUpper_of_le_of_nonneg (F := D.r) (by exact_mod_cast D.card_rowIndex.le) (Nat.cast_nonneg _)
 
 /-- The gap of the lower origin exceeds the threshold for stationary restriction. -/
-private lemma gridOriginGapThreshold_le (D : Data P) :
+private lemma gridOriginGapThreshold_le (D : AdmissibleData P) :
     gapThreshold D.RowIndex (D.r ^ 7) ≤ D.gap := by
   have h_rank := D.gridOriginRank_hasLogUpper
   have h_real : (gapThreshold D.RowIndex (D.r ^ 7) : ℝ) ≤ D.gap := by
@@ -154,27 +166,27 @@ private lemma gridOriginGapThreshold_le (D : Data P) :
   exact Nat.cast_le.mp h_real
 
 /-- The weight `D.liftWeight 0 τ` is at least one. -/
-lemma one_le_liftWeight_zero (D : Data P) (τ : D.Φ) : 1 ≤ (D.liftWeight 0 τ : ℝ) :=
+lemma one_le_liftWeight_zero (D : AdmissibleData P) (τ : D.Φ) : 1 ≤ (D.liftWeight 0 τ : ℝ) :=
   D.le_of_hasLogBound
 
 /-- The upper origin parameter in the signs of the lower space plus a positive line. -/
-abbrev gridUpperOriginParam (D : Data P) (w : D.Φ) :
+abbrev gridUpperOriginParam (D : AdmissibleData P) (w : D.Φ) :
     HCParam (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) :=
   D.gridParam true 0 0 0 w
 
 /-- The upper origin parameter remains steep after identifying the signs of the sum. -/
-lemma isSteep_gridUpperOriginParam (D : Data P) (w : D.Φ) :
+lemma isSteep_gridUpperOriginParam (D : AdmissibleData P) (w : D.Φ) :
     DiscreteSeries.IsSteep (D.gridUpperOriginParam w) (D.liftWeight 0 w) (D.steepNumbering true) :=
   D.gridSigns_true_zero ▸ D.isSteep_gridParam_origin true w
 
 /-- The lower origin parameter has the gap needed for the stationary point. -/
-lemma gridOrigin_hasLargeGap (D : Data P) (w : D.Φ) :
+lemma gridOrigin_hasLargeGap (D : AdmissibleData P) (w : D.Φ) :
     (toHCParam (n := D.RowIndex) (D.signsY 0) (D.paramW w)).HasLargeGap (D.r ^ 7) :=
   (D.hasGap_signsY_paramW w).mono D.gridOriginGapThreshold_le
 
 /-- `D.gridStationaryRestrictionPoint` transports the restriction point to
 the signs of the upper grid origin. -/
-noncomputable abbrev gridStationaryRestrictionPoint (D : Data P) :
+noncomputable abbrev gridStationaryRestrictionPoint (D : AdmissibleData P) :
     GInf D.E (D.gridSigns true 0 0 0) :=
   reindexedStationaryRestrictionPoint (n := D.RowIndex) (s := D.signsY 0)
     (l' := fun w ↦ -(D.gridUpperOriginParam w)) (e := D.steepNumbering false) (e' := D.steepNumbering true)
@@ -186,7 +198,7 @@ noncomputable abbrev gridStationaryRestrictionPoint (D : Data P) :
 
 /-- The transferred last-path datum has the required invariance, character,
 and tuple count bound at every twist. -/
-abbrev HasLastPathDatum (D : Data P) : Prop :=
+abbrev HasLastPathDatum (D : AdmissibleData P) : Prop :=
   ∀ ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m,
       ThetaLift.IsGridPathDatum
         (ThetaLift.gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
@@ -207,6 +219,6 @@ lemma isStd_gridSpace_last (z : Bool) (i : ℕ) : (D.gridSpace 0 z i D.m).IsStd 
     (((D.spaceY 0).sum (signedSpace D.E 1)).reindex (Equiv.refl (D.Y 0 ⊕ Unit))
       D.gridSigns_true_zero.symm) (fun _ _ ↦ rfl) h_col (D.gridSigns_eq_one hm.le)
 
-end New.Data
+end AdmissibleData
 
 end

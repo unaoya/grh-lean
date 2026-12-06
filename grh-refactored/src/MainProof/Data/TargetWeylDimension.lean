@@ -16,13 +16,14 @@ open CyclotomicTower SchurModule
 
 @[expose] public section
 
-namespace New.Data
+
+namespace AdmissibleData
 
 /-- The cardinality of the Weyl index for the branching columns of the terminal row. -/
-noncomputable abbrev targetWeylDimension {P : Parameters} (D : Data P) : ℕ :=
+noncomputable abbrev targetWeylDimension {P : Parameters} (D : AdmissibleData P) : ℕ :=
   Fintype.card (WeylIndex (D.Y D.m)
     (branchingColumnCountsAt
       (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
       (keptColumnsAt D.k D.t D.halfGap)))
 
-end New.Data
+end AdmissibleData

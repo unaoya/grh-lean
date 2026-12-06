@@ -12,9 +12,13 @@ public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 The explicit genus bound gives a uniform exponential bound for the standard classes.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
+
+open Rows
 
 noncomputable section
 
@@ -25,11 +29,11 @@ open Nat ArithmeticFunction Finset Real NumberField NeZero Subgroup
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Space
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The admissible data `D` give a CM field `E = D.E`, the length `x = D.x` of the prime sum, the
 number `m = D.m` of lifts and the rank `n_m = D.n D.m` of the last lift. Let `G ≥ 1` be an integer,
@@ -53,7 +57,7 @@ lemma card_stdClasses_le_exp_mul_log {n : Type} [Fintype n] [DecidableEq n]
     h_log_c
     (by push_cast; exact h_exponent)
 
-end New.Data
+end AdmissibleData
 
 end SizeEstimates
 

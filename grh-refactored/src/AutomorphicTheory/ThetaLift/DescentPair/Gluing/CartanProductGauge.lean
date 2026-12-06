@@ -9,7 +9,7 @@ In this section `V` is a divided splitting of the descent pair `O` along `z`, `p
 a p-adic place (an embedding of ℂ in ℂ_p) and `M` is a nonzero natural number. The bounds assume
 that `M` is divisible by `ϖ`.
 
-* `New.Rows.DividedSplitting.denominatorExponent`: the exponent of `M` that the change of lattice
+* `ThetaLift.Rows.DividedSplitting.denominatorExponent`: the exponent of `M` that the change of lattice
   costs. On `V″`, where the columns of the diagram are long, it costs `card a` for each column,
   whatever the height.
 
@@ -27,9 +27,13 @@ open Analysis AutomorphicForm MatrixAlgebra NumberFields SchurModule ThetaLift U
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 noncomputable section
 
-namespace New.Rows.DividedSplitting
+namespace ThetaLift.Rows.DividedSplitting
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix ComplexConjugate Finset Fintype IsUltrametricDist Ideal Modulus
@@ -91,8 +95,8 @@ and `L.reducedScaledInverse` the matrix `ϖ γ⁻¹` modulo `ϖ²`. After applyi
 `E` to the finite adeles. Then their Schur matrix sends `ιₚ ∘ v` to a vector of norm at most
 `‖M‖⁻¹ ^ (Σ_τ #S · c_τ)` times `weylGauge κ 0 h v`, the sup norm of `h⁻¹` applied to `ιₚ ∘ v` in
 weight `κ` twisted by the power `0` of the determinant. Here c_τ is the number of columns of `κ τ`
-of height below `card l`. Formerly `New.Rows.DividedSplitting.norm_schur_inv_cols_le_weylGauge`. -/
-lemma _root_.New.Rows.DividedLattice.norm_schur_inv_cols_le_weylGauge [DecidableEq l]
+of height below `card l`. Formerly `ThetaLift.Rows.DividedSplitting.norm_schur_inv_cols_le_weylGauge`. -/
+lemma _root_.ThetaLift.Rows.DividedLattice.norm_schur_inv_cols_le_weylGauge [DecidableEq l]
     (hM : (M : NumberField.RingOfIntegers E) ∈ (O.levelModulus 1 false).ideal)
     (L : DividedLattice O) {κ : NumberField.InfinitePlace E → ℕ → ℕ} {h : Gf E l}
     {v : WeylIndex l κ → ℂ} {g : Gf E n} {S : Finset l} {f : l → n}
@@ -239,11 +243,11 @@ lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
   exact norm_mul_le_of_le ((pi_norm_comp_le (_ *ᵥ _) _).trans h_big)
     ((pi_norm_comp_le (_ *ᵥ _) _).trans (by simpa only [h_transpose] using h_small))
 
-end New.Rows.DividedSplitting
+end ThetaLift.Rows.DividedSplitting
 
 namespace ThetaLift.DescentPair
 
-open Finset New.Rows
+open Finset ThetaLift.Rows
 
 /-- The denominator exponent of a divided splitting is bounded by the sum of the two column
 counts weighted by the numbers of affected rows, summed over the infinite places. -/

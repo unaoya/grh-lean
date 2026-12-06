@@ -18,6 +18,9 @@ open AutomorphicForm ClassField Matrix NumberFields NumberField UnitaryGroups We
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open ThetaLift.Exchange

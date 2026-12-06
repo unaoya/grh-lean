@@ -15,6 +15,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift
@@ -37,7 +40,7 @@ open Matrix Finset Fintype Space Prod G Rows Parameters
 /-- Conjugates of the lift. The parameters `P` and the natural number `s` give the CM field `P.E s`
 over the imaginary quadratic field `K P`, the positive number `P.bigOmega s` and the scale
 `P.jetScale s` at which Taylor series of theta functions are taken. Fix places `S` of `P.E s` with
-no places of the twist (`S.TwistIndex` is empty), and `σ ∈ Gal(ℂ/K P)`. Data `X : LValueData` on
+no places of the twist (`S.TwistIndex` is empty), and `σ ∈ Gal(ℂ/K P)`. AdmissibleData `X : LValueData` on
 `S` add row lengths `X.rowLength τ` at the infinite places and a character `X.u1Char` of adelic
 `U(1)`. The lift `X.pairLift` is the class sum over `U(1)` of the theta kernel of `X`; its value
 at a finite point `h` of `U(n)` is a vector of the Weyl module of the one-row weight, with

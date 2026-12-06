@@ -8,6 +8,7 @@ open FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 namespace SchurModule
 
 open Finset MvPolynomial Matrix Fintype

@@ -15,6 +15,9 @@ open ClassField NumberFields Weil
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

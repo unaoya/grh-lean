@@ -25,9 +25,19 @@ Weyl norm is bounded by the size of the entries in the determinants.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open _root_.Exchange (positiveColumnEquiv constantRowUnitColumn)
 
@@ -37,7 +47,7 @@ noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 /-!
 ## The polynomial map ζ
@@ -52,7 +62,7 @@ section LineCoordinates
 open Matrix MvPolynomial Rows Fintype «GL» ComplexOrder Norms.L2Operator Complex Matrix.Module
 open Finset hiding map
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- Let μ⁺ be the diagram with `(untwistedDescentPair j).colsPlus τ h` columns of height `h` at the
 infinite place `τ`, from the data of the `j`-th theta lift of `D`. The set `DetIndex j τ`, which
@@ -81,14 +91,14 @@ lemma card_detIndex_le (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E) :
   calc
     liftWeightAt (D.natB + D.offWeight) D.halfGap D.m =
         D.natB + D.offWeight + D.halfGap + D.m * D.gap := by
-      simp only [liftWeightAt, shiftedWeightAt, Data.gap]
+      simp only [liftWeightAt, shiftedWeightAt, AdmissibleData.gap]
       ring
     _ ≤ _ := by
-      have h_half : D.halfGap ≤ D.gap := by unfold Data.gap; omega
+      have h_half : D.halfGap ≤ D.gap := by unfold AdmissibleData.gap; omega
       omega
 
 end LineCoordinates
 
-end New.Data
+end AdmissibleData
 
 end

@@ -8,13 +8,17 @@ public import AutomorphicTheory.ThetaLift.Divisibility.NeighborLiftValuation
 
 /-! # Neighbor costs and sums of marked source lattices -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 open Module Finset Submodule Real
 
-namespace New
+namespace ThetaLift
 
 /-- Transfer and low-column costs for the marked chain, less the gain restored
 at the erased a-places. The ranks are indexed by the steps of the chain. -/
@@ -45,7 +49,7 @@ lemma markedNeighborLoss_le_mul_of_step_le
       sum_le_sum fun j hj ↦ h_step j (mem_range.1 hj)
     _ = _ := by simp only [sum_const, card_range, nsmul_eq_mul, mul_add]
 
-end New
+end ThetaLift
 
 namespace AutomorphicForm.GaugeLe
 

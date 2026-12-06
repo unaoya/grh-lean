@@ -33,17 +33,19 @@ Source: undetermined.
 # The plain tensor and the glued tensor at the split level prime
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 open scoped TensorProduct
 
-namespace New.Data
+namespace AdmissibleData
 
 open TensorProduct Seesaw Space TensorChain
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
   (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
@@ -73,12 +75,7 @@ lemma vacuumProjFinPart_translateDatum
       (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star
   have hN : ↑D.N ∈ w.asIdeal := (h_split.natCast_mem_iff w).2 hw
   exact ⟨w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.coprime_mul_left.cast hN,
-    (FinPlace.not_mem_and_star_not_mem_of_q_eq (S := {u | D.IsChosen u})
-      (P.q_eq_of_modEq_one (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) hN)
-      (fun u hu ↦ by
-        obtain ⟨i, -, hi⟩ := D.isChosen_iff.1 hu
-        rw [D.q_eq_levelPrime hi]
-        exact D.nat_lt_of_hasLogBound)).2⟩
+    (D.not_isChosen_of_N_mem hN).2⟩
 
 /-- The plain sum of vacuum translates underlying a glued chain datum is jointly invariant. -/
 lemma isJointlyInvariant_unglued
@@ -97,21 +94,16 @@ lemma isJointlyInvariant_unglued
   have h_piN : D.piN ≠ 0 := left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _))
   have h_integral (j : ℕ) : D.levelX j ≤ stdLevel D.E (D.X j) :=
     (isLevel_lastRowCongruenceLevel (n := D.InitIndex j) D.chosenLevel h_piN).le
-  have h_π (w : FinPlace D.E) (hN : ↑D.N ∈ w.asIdeal) : ¬D.IsChosen (star w) :=
-    (FinPlace.not_mem_and_star_not_mem_of_q_eq (S := {u | D.IsChosen u})
-      (P.q_eq_of_modEq_one h_mod hN) (fun u hu ↦ by
-        obtain ⟨i, -, hi⟩ := D.isChosen_iff.1 hu
-        rw [D.q_eq_levelPrime hi]
-        exact D.nat_lt_of_hasLogBound)).2
   have h_invariant :=
     IsJointlyInvariant.of_gluedScaledVacuumTensorSum
       (P := P) (s := D.towerExp) (D.liftKernel ϑ) h_split D.piMBar
       (fun x hx ↦ by simpa only [piM] using h_support x hx)
       (fun w hw ↦ by
         have hN : ↑D.N ∈ w.asIdeal := (h_split.natCast_mem_iff w).2 hw
-        exact ⟨w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.coprime_mul_left.cast hN, h_π w hN⟩)
+        exact ⟨w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.coprime_mul_left.cast hN,
+          (D.not_isChosen_of_N_mem hN).2⟩)
       (fun j ↦ liftKernel_ω ..) h_integral h_glued
   rw [D.m_eq_two_mul_varrho_add_two, ← Nat.mul_succ 2 D.ϱ]
   exact h_invariant
 
-end New.Data
+end AdmissibleData

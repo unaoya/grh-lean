@@ -46,6 +46,8 @@ open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Padic
 
 @[expose] public section
 
+open Weil
+
 noncomputable section
 
 section HermitianAction

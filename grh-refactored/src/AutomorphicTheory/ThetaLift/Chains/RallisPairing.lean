@@ -18,6 +18,9 @@ open Finset LinearMap Module NumberFields SchurModule Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace MatrixAlgebra.Exchange.IsTriangle
 
 variable {I V U : Type}

@@ -27,7 +27,7 @@ open Module
 noncomputable section
 
 /-- The bound `2 * [E : ℚ] * 2 ^ (2 - k)` at the integer argument `k`. -/
-def New.pairLiftEulerLogBound (E : Type) [Field E] [NumberField E] (k : ℕ) : ℝ :=
+def ClassField.pairLiftEulerLogBound (E : Type) [Field E] [NumberField E] (k : ℕ) : ℝ :=
   2 * (finrank ℚ E : ℝ) * (2 : ℝ) ^ (2 - (k : ℝ))
 
 end

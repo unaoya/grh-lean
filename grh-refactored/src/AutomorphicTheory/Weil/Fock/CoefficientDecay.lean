@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 ## Decay of Heisenberg matrix coefficients of homogeneous Fock vectors
 
-One estimate, `New.Fock.norm_fockInner_realHeisenbergOp_le`: for a homogeneous polynomial P and v =
+One estimate, `Weil.Fock.norm_fockInner_realHeisenbergOp_le`: for a homogeneous polynomial P and v =
 v_P in the Fock space, the coefficient ⟨v, ϱ(y)ω(σ)v⟩ decays faster than any power of |y|, with
 explicit constants and polynomial growth in ‖σ‖. Here ϱ = `Weil.Fock.realHeisenbergOp` is the
 Heisenberg action, ω = `Weil.Fock.realWeil` the Weil representation of U(ε), and v_P =
@@ -19,10 +19,11 @@ Source: undetermined. The estimate uses the Gaussian decay of the Fock vectors.
 
 open Analysis MatrixAlgebra Weil
 
-namespace New.Fock
-end New.Fock
+namespace Weil.Fock
+end Weil.Fock
 
 @[expose] public section
+
 
 section FockCoeffDecay
 
@@ -32,7 +33,7 @@ open MeasureTheory Real Fintype MvPolynomial Matrix.Norms.L2Operator Weil.Heisen
 open Analysis.Fock Weil.Fock in
 /-- For `σ` in `U(ε)` and vectors `x`, `y`, the points `x` and `σ x + y` cannot both be
 small: `|y|² ≤ 2 ‖σ‖² (|x|² + |σ x + y|²)`, with Euclidean norms and the ℓ² operator norm. -/
-lemma New.Fock.norm_sq_le_norm_sq_add_norm_mulVec_add_sq {ι : Type} [Fintype ι] [DecidableEq ι]
+lemma Weil.Fock.norm_sq_le_norm_sq_add_norm_mulVec_add_sq {ι : Type} [Fintype ι] [DecidableEq ι]
     [Nonempty ι] {ε : ι → ℤˣ} (σ : USign (n := ι) ε) (x y : ι → ℂ) :
     ‖toLp 2 y‖ ^ 2 ≤ 2 * ‖(σ : Matrix ι ι ℂ)‖ ^ 2 *
       (‖toLp 2 x‖ ^ 2 + ‖toLp 2 ((σ : Matrix ι ι ℂ).mulVec x) + toLp 2 y‖ ^ 2) := by
@@ -50,7 +51,7 @@ vector (`polyVector`), σ in U(ε), and y ≠ 0 in ℂ^ι. For natural numbers A
 Here ϱ = `realHeisenbergOp` is the Heisenberg action on the Fock space and ω = `realWeil` the Weil
 representation of U(ε), |y| = `‖toLp 2 y‖` is the Euclidean norm, ‖σ‖ the ℓ² operator norm of the
 matrix of σ, and ⟨v, v⟩ is real. -/
-theorem New.Fock.norm_fockInner_realHeisenbergOp_le {ι : Type} [Fintype ι] [DecidableEq ι]
+theorem Weil.Fock.norm_fockInner_realHeisenbergOp_le {ι : Type} [Fintype ι] [DecidableEq ι]
     [Nonempty ι]
     {ε : ι → ℤˣ} {P : MvPolynomial ι ℂ} {v : fockSpace ε} {y : ι → ℂ} (σ : USign (n := ι) ε)
     (hv : v = polyVector ε P) {d A n : ℕ}

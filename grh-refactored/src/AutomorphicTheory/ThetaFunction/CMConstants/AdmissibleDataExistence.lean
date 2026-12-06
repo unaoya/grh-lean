@@ -14,7 +14,7 @@ the cyclotomic tower parameters.
 Source: undetermined.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil CyclotomicTower
 
 namespace CyclotomicTower.Parameters
 end CyclotomicTower.Parameters
@@ -25,7 +25,8 @@ end CyclotomicTower.Parameters.IsLargeScale
 
 @[expose] public section
 
-namespace New
+
+namespace ThetaFunction
 
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
@@ -143,9 +144,8 @@ lemma _root_.CyclotomicTower.Parameters.largeScaleRank_spec (P : Parameters) {ε
       pow_le := by rwa [mul_pow]
       mul_two_pow_le := by linarith only [h_count] }
 
-end New
+end ThetaFunction
 namespace CyclotomicTower.Parameters
-open New
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 namespace IsLargeScale
 
@@ -196,13 +196,13 @@ private lemma firstMultiple_log_log_bounds (h_scale : P.IsLargeScale n y W) (hs 
   have hq₁_le : P.q₁ s ≤ W ^ n := by
     grw [Nat.le_mul_of_pos_right (P.q₁ s) (Fact.out : P.d.Prime).pos, h_scale.q₁_mul_d_le hs]
   obtain ⟨⟨⟨hb_dvd, hb_lt⟩, hb_min⟩, h_log⟩ :=
-    New.firstMultiple_log_log_bounds (NeZero.pos (P.q₁ s)) h_scale.one_le h_scale.add_one_le
+    CyclotomicTower.firstMultiple_log_log_bounds (NeZero.pos (P.q₁ s)) h_scale.one_le h_scale.add_one_le
       hq₁_le hx₁ hx₁_le
   exact ⟨⟨⟨hb_dvd, hb_lt⟩, hb_min⟩, exp_log ((exp_pos (W ^ 6)).trans hb_lt), h_log⟩
 
 end IsLargeScale
 end CyclotomicTower.Parameters
-namespace New
+namespace ThetaFunction
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
 /-- Numerical bounds needed for the fields of the explicit datum in `IsAdmissibleData.toData`. -/
@@ -226,9 +226,9 @@ structure AdmissibleFieldBounds (P : Parameters) (x x₁ m r s b : ℕ) (W : ℝ
 
 open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
 /-- Let `W` be a large scale for `log x`, and let admissible data at `x` and `W` be given. A term
-`D : Data P` bundles such objects and scales `x`, `x₁` with the inequalities `(log b) ^ 100 ≤ x`,
+`D : AdmissibleData P` bundles such objects and scales `x`, `x₁` with the inequalities `(log b) ^ 100 ≤ x`,
 `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b`, `(log x₁) ^ 6 ≤ log b`, `10¹² P.constantBound ≤ log log b`,
-`m ∈ [√x, 2 √x]` and `r ∈ [x⁵, 3 x⁵]`. There is a `D` whose fields equal the given objects, including the scale `x₁` (`Data.HasFields`). Moreover `W ^ 6 ≤ log b ≤ W ^ 6 + 1`. -/
+`m ∈ [√x, 2 √x]` and `r ∈ [x⁵, 3 x⁵]`. There is a `D` whose fields equal the given objects, including the scale `x₁` (`AdmissibleData.HasFields`). Moreover `W ^ 6 ≤ log b ≤ W ^ 6 + 1`. -/
 lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x x₁ n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
     (h_adm : P.IsAdmissibleData x x₁ W m r s b T g α N β)
@@ -380,4 +380,4 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
       α_mul_star := h_norm
       N_prime := hN, N_modEq_one := hN_mod, log_N_mem := hN_log, β_mul_star := hβ }⟩
 
-end New
+end ThetaFunction

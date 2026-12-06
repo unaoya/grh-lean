@@ -39,6 +39,7 @@ open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields Uni
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries

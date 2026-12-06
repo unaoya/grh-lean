@@ -8,6 +8,9 @@ open DiscreteSeries MatrixAlgebra NumberFields PadicHodge SchurModule UnitaryGro
 
 @[expose] public section
 
+
+open Exchange
+
 open ProductFormula
 
 noncomputable section

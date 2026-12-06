@@ -16,8 +16,8 @@ reference is recorded here.
 
 open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer
 
-namespace New.Selmer
-end New.Selmer
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
 namespace Selmer.IsLatticeIn
 end Selmer.IsLatticeIn
 namespace GoodTwists.Selmer
@@ -26,16 +26,19 @@ end GoodTwists.Selmer
 @[expose] public section
 
 
-namespace New
+open Rows
+
+
+namespace GoodTwists
 namespace Selmer
 open MatrixAlgebra.Selmer NumberFields.Selmer Selmer
-end New.Selmer
+end GoodTwists.Selmer
 namespace Selmer.IsLatticeIn
-open New.Selmer
+open Selmer
 end Selmer.IsLatticeIn
-namespace New.Selmer
+namespace GoodTwists.Selmer
 end Selmer
-end New
+end GoodTwists
 
 namespace GoodTwists
 namespace Selmer
@@ -67,7 +70,7 @@ lemma latticeMatrixMap_spec (Q : ConjAct (GL n (PadicAlgCl p)))
   rw [det_units_conj, trace_units_conj]
   simp [trace, det_apply]
 
-open MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer Selmer.IsLatticeIn in
+open MatrixAlgebra.Selmer NumberFields.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- If u is a lattice in R over O (`Selmer.IsLatticeIn`: R is conjugate to the image of u over
 ℚ̄_p), some injective O-algebra map F from matrices over O to matrices over ℚ̄_p sends u(g) to R(g)
@@ -83,7 +86,7 @@ lemma _root_.Selmer.IsLatticeIn.exists_algHom (h : IsLatticeIn R u) :
   obtain ⟨h_inj, h_map, h_det_trace⟩ := latticeMatrixMap_spec Q hQ
   exact ⟨latticeMatrixMap Q, h_inj, h_map, h_det_trace⟩
 
-open MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer Selmer.IsLatticeIn in
+open MatrixAlgebra.Selmer NumberFields.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- A lattice in a continuous representation is continuous. -/
 lemma _root_.Selmer.IsLatticeIn.continuous [TopologicalSpace G] (h : IsLatticeIn R u)
@@ -92,14 +95,14 @@ lemma _root_.Selmer.IsLatticeIn.continuous [TopologicalSpace G] (h : IsLatticeIn
   obtain ⟨Q, hQ⟩ := h
   exact IsInducing.subtypeVal.matrix_map.continuous_iff.2 (.congr (by fun_prop) hQ)
 
-open MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer Selmer.IsLatticeIn in
+open MatrixAlgebra.Selmer NumberFields.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- A lattice in `R` is trivial wherever `R` is trivial. -/
 lemma _root_.Selmer.IsLatticeIn.eq_one (h : IsLatticeIn R u) {g : G} (hg : R g = 1) : u g = 1 := by
   obtain ⟨F, hF_inj, hF_u, -⟩ := h.exists_algHom
   exact hF_inj (by simp [hF_u, hg])
 
-open MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer Selmer.IsLatticeIn in
+open MatrixAlgebra.Selmer NumberFields.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- If `u` is a lattice in `R` (`IsLatticeIn R u`), then for every `g` in `G` the trace of
 `u g`, read in `ℚ̄_p`, equals the trace of `R g`. -/

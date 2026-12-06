@@ -18,6 +18,7 @@ open FormalSeries Matrix MatrixAlgebra NumberField NumberFields Real SchurModule
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm.IsDualPairing

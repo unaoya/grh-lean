@@ -12,6 +12,7 @@ Source: undetermined.
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 open scoped Classical in

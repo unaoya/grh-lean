@@ -25,6 +25,7 @@ open AutomorphicForm CyclotomicTower DiscreteSeries MatrixAlgebra NumberFields P
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm
@@ -328,7 +329,7 @@ lemma card_infinitePlace_le_mul_sq_of_towerDeg
     (h_const : P.constantBound ≤ Real.log L) :
     (Fintype.card (P.Φ s) : ℝ) ≤ c * L ^ 2 := by
   have h_totient : (P.q₀.totient : ℝ) ≤ L :=
-    (New.Data.le_constantBound (P := P)).2.2.2.trans
+    (AdmissibleData.le_constantBound (P := P)).2.2.2.trans
       (h_const.trans ((Real.log_le_sub_one_of_pos hL).trans (sub_le_self _ zero_le_one)))
   have h_card : Fintype.card (P.Φ s) = towerDeg s * P.q₀.totient := P.numInfPlaces_E s
   have h_card_real : (Fintype.card (P.Φ s) : ℝ) = (towerDeg s : ℝ) * P.q₀.totient := by

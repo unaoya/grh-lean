@@ -3,6 +3,7 @@ module
 public import MainProof.Data.CompositeLift
 public import MainProof.Data.TerminalBranching
 public import MainProof.Data.LevelPrimeCharacters
+import MainProof.Data.LevelPrimes
 public import MainProof.Data.UpperBoundProjectedPoincare
 public import MainProof.Data.ProjectedPoincareMaps
 public import MainProof.Data.RamificationProjection
@@ -27,17 +28,19 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries NumberFields Schu
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 section DualPoint
 
-local instance {P : Parameters} (D : Data P) [PadicPlace D.N] :
+local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
   P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
 
-variable {P : Parameters} (D : Data P) [PadicPlace D.N]
+variable {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
 
 /-- The point `δ_j^∨`, which takes the standard lattice to the dual lattice `L_j^∨` at `Σ_N`. -/
 abbrev dualPointN (j : ℕ) : Gf D.E (D.X j) :=
@@ -45,7 +48,7 @@ abbrev dualPointN (j : ℕ) : Gf D.E (D.X j) :=
 
 end DualPoint
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 variable (g₀ : GInf D.E (D.signsY 0))
   (t₀ : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
@@ -61,7 +64,7 @@ open ThetaLift
 open scoped TensorProduct
 open TensorProduct Seesaw Space
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 local notation "expandChain" =>
   ThetaLift.Seesaw.expandGluedChainDatum D.InitIndex D.piNPlaces D.N (D.ϱ + 1)
@@ -107,11 +110,7 @@ lemma expandedChainDatum_spec
       _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (by omega))
   have h_M (w : FinPlace D.E) (hw : ↑D.N ∈ w.asIdeal) : ↑D.M ∉ w.asIdeal := by
     simpa [← piM_mul_star, FinPlace.Divides, w.isPrime.mul_mem_iff_mem_or_mem] using
-      (FinPlace.not_mem_and_star_not_mem_of_q_eq (S := {u | D.IsChosen u})
-        (P.q_eq_of_modEq_one h_mod hw) (fun u hu ↦ by
-            obtain ⟨i, -, hi⟩ := D.isChosen_iff.1 hu
-            rw [D.q_eq_levelPrime hi]
-            exact D.nat_lt_of_hasLogBound))
+      D.not_isChosen_of_N_mem hw
   obtain ⟨h_expanded_coeff, h_inv, h_lift⟩ :=
     Seesaw.expandGluedChainDatum_spec_of_support_and_rank (D.liftKernel ϑ) h_split
       h_rank h_M ϑ.coprime.coprime_mul_left h_coeff h_glued
@@ -140,6 +139,6 @@ lemma expandedChainDatum_spec
 
 end ExpandedChain
 
-end New.Data
+end AdmissibleData
 
 end

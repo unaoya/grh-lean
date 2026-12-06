@@ -15,6 +15,7 @@ open DiscreteSeries SchurModule
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace SchurModule
@@ -118,11 +119,11 @@ down centre. The two target entries adjoining such a centre both have positive s
 lemma three_mul_halfGap_le_abs_targetParameterAt_add_liftWeightAt
     {k weight halfGap o j n l : ℕ} (hl : l < j) (h_size : k ≤ halfGap)
     (h_large : 2 * (2 * halfGap) ≤ liftWeightAt weight halfGap (o + l + 1))
-    (h_sign : New.Data.entrySign o j (n + 1 - k) ≠ 1) :
+    (h_sign : AdmissibleData.entrySign o j (n + 1 - k) ≠ 1) :
     (3 * halfGap : ℤ) ≤
       |targetParameterAt k weight halfGap n + liftWeightAt weight halfGap (o + l + 1)| := by
   have h_ne : n + 1 - k ≠ o + l ∧ n + 1 - k ≠ o + l + 1 := by
-    grind [New.Data.entrySign_eq_ite]
+    grind [AdmissibleData.entrySign_eq_ite]
   have h_above : n + 2 - k < o + l + 1 →
       liftWeightAt weight halfGap (n + 2 - k) + 2 * halfGap ≤ liftWeightAt weight halfGap (o + l + 1) :=
     liftWeightAt_add_two_mul_halfGap_le weight halfGap
@@ -151,7 +152,7 @@ end SchurModule
 namespace Weil
 
 open Finset Function
-open New.Data (gridBlocks)
+open AdmissibleData (gridBlocks)
 
 /-- The blocks of a grid node belong to its centre system. -/
 lemma gridBlocks_subset_gridCentresAt {r t m o i j : ℕ} (z : Bool)
@@ -164,7 +165,7 @@ lemma entrySign_eq_mul_gridCentresAt_sign {r t m o i j a : ℕ} {y : ℤ} (z : B
     (target : ℕ → ℤ) (weight : ℕ → ℕ) (ha : a ≤ m)
     (h_up : ∀ l : ℕ, i ≤ l → y ≤ 2 * weight (l + 1))
     (h_down : ∀ l : ℕ, l ∉ Ico o (o + j) → (y < 2 * -(weight (l + 1) : ℤ) ↔ l < a)) :
-    New.Data.entrySign o j a = (-1) ^ o *
+    AdmissibleData.entrySign o j a = (-1) ^ o *
       (gridCentresAt r t m z target weight).sign (gridBlocks o i j) y := by
   have h_set : {c ∈ (gridCentresAt r t m z target weight).centres \ gridBlocks o i j |
       (gridCentresAt r t m z target weight).IsBeyondOrientedCentre c y} =
@@ -181,7 +182,7 @@ lemma entrySign_eq_mul_gridCentresAt_sign {r t m o i j a : ℕ} {y : ℤ} (z : B
   have h_count : #(range a \ Ico o (o + j)) + min (a - o) j = a := by
     rw [card_sdiff, range_eq_Ico, Ico_inter_Ico, Nat.card_Ico, Nat.card_Ico]
     omega
-  rw [CentreSystem.sign, h_set, card_map, New.Data.entrySign_eq_neg_one_pow, ← pow_add]
+  rw [CentreSystem.sign, h_set, card_map, AdmissibleData.entrySign_eq_neg_one_pow, ← pow_add]
   exact neg_one_pow_congr (by grind)
 
 /-- Undoing the lowering gives the doubled entries of the stem and of both families of blocks. -/

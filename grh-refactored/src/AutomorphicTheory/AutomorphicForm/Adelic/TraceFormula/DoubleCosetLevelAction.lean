@@ -18,6 +18,7 @@ open NumberFields
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 /-- The sum of representatives of a double coset of a compact open subgroup keeps

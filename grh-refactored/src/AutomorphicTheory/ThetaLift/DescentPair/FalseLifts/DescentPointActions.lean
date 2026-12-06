@@ -12,21 +12,24 @@ The finite adelic matrix actions, local orbit calculations, and translated block
 Source: undetermined. The calculations concern the group action on descent points.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-end New
+end ThetaLift
 namespace ThetaLift.DescentPair
-open New
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E r n : Type} [Field E] [CMType E]
@@ -502,9 +505,9 @@ lemma isAutomorphic_star_algFormCoeff (u : (WeylIndex n O.columnCount → ℂ) �
   (isAutomorphic_algFormCoeff y.val).conj
 
 end ThetaLift.DescentPair
-namespace New
+namespace ThetaLift
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-end New
+end ThetaLift
 
 end

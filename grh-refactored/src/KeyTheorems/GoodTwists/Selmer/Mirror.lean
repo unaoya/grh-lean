@@ -44,6 +44,9 @@ open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra Nu
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 noncomputable section

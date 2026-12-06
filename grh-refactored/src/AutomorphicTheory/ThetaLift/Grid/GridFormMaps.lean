@@ -14,6 +14,9 @@ open NumberFields UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 variable {E : Type} [Field E] [CMType E] {ι : ℕ → ℕ → Type}

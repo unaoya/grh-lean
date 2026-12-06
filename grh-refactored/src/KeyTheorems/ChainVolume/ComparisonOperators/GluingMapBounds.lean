@@ -36,13 +36,23 @@ open Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFiel
 
 @[expose] public section
 
+open ChainVolume
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 open _root_.Exchange (CarrierIndex FlatIndex FirstFactorIndex)
 
 noncomputable section
 
 namespace ThetaLift.DescentPair
 
-open AutomorphicForm.Rows Fintype Finset LevelPlaces LinearMap New.Rows NumberField Real
+open AutomorphicForm.Rows Fintype Finset LevelPlaces LinearMap ThetaLift.Rows Rows NumberField Real
   SchurModule.Rows UnitaryGroups.Rows
 
 open scoped NumberFields.HasFiniteType in
@@ -66,10 +76,10 @@ lemma card_stdClasses_rowFixingLevel_le_of_mem_levelModulus
     {E r n N m a : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m]
-    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    {O : DescentPair E r n} {z : r ↪ m} (V : ThetaLift.Rows.DividedSplitting N m a O z)
     (s : Matrix a N O.chosenModulusSq.ResidueRing)
     {generator : RingOfIntegers E} [Fact (generator ≠ 0)] (hπ : generator ∈ (O.levelModulus 2).ideal) :
-    Nat.card (StdClasses (rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar s) V.fixedEmb)) ≤
+    Nat.card (StdClasses (ThetaLift.Rows.rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar s) V.fixedEmb)) ≤
       Nat.card (StdClasses (principalLevel N generator)) :=
   card_doubleCosets_le_of_le stdRatPoints (Modulus.principalLevel_le_levelOfSubgroup hπ)
 
@@ -80,9 +90,9 @@ lemma normSqAt_scaledSumOfProductForms_le
     {E r n N m a I : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype I]
-    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    {O : DescentPair E r n} {z : r ↪ m} (V : ThetaLift.Rows.DividedSplitting N m a O z)
     (J : I → Subgroup (Gf E N)) [∀ i, IsLevel (J i)]
-    (L : I → DividedLattice O) (q : I → Gf E m) (c : ℂ)
+    (L : I → ThetaLift.Rows.DividedLattice O) (q : I → Gf E m) (c : ℂ)
     (y : I → Gf E N → WeylValueSpace N O.colsPlus)
     (ζ : PiLp 2 fun _ : I ↦ WeylValueSpace m O.colsMinus) (σ : ℂ ≃+* ℂ)
     {b S T : ℝ} {A : ℕ}
@@ -152,7 +162,8 @@ lemma negativeColumnCount_targetParameterAt_le
 
 end SchurModule
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open AutomorphicForm.Rows Finset Fintype Real NumberField
 
@@ -245,6 +256,6 @@ lemma _root_.Exchange.pow_denominatorExponent_sq_mul_le_exp_of_column_bounds
     (k := 2 * Core.numInfPlaces E) hM hG h_exponent h_ring
     h_flat h_second
 
-end New.Rows
+end ThetaLift.Rows
 
 end

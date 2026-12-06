@@ -15,6 +15,7 @@ open ClassField NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm
@@ -22,7 +23,7 @@ namespace AutomorphicForm
 open NumberField ComplexConjugate
 
 /-- Every conjugate coordinate vector is integral at its finite adelic point for the conjugate
-embedding. This is the component form of `New.Rows.IsIntegralFormTuple`. -/
+embedding. This is the component form of `Rows.IsIntegralFormTuple`. -/
 def IsIntegralConjugateWeylTuple
     {E n I : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     {p : ℕ} [Fact p.Prime] {κ : InfinitePlace E → ℕ → ℕ}

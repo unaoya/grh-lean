@@ -23,7 +23,7 @@ namespace Finset
 
 /-- If the product of the pairs `a χ * b χ` is `v ^ |G|`, every `ψ` factors as `φ * χ`
 with `m v ≤ m (a φ * b χ)` for a multiplicative map `m` into an ordered monoid with zero.
-This generalises `New.Data.exists_mul_eq_norm_map_le_norm_map_mul`. -/
+This generalises `AdmissibleData.exists_mul_eq_norm_map_le_norm_map_mul`. -/
 lemma exists_mul_eq_le_map_mul_of_pow_eq_prod {G K M : Type*} [Group G] [Fintype G]
     [CommMonoid K] [LinearOrderedCommMonoidWithZero M] (m : K →* M) {a b : G → K} {v : K}
     (hv : v ^ Fintype.card G = ∏ χ : G, a χ * b χ) (ψ : G) :

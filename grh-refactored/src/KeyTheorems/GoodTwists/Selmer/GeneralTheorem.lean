@@ -44,6 +44,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 noncomputable section

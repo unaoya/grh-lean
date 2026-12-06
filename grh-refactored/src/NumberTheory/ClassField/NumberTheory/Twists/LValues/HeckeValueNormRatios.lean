@@ -13,6 +13,7 @@ open NumberFields
 
 @[expose] public section
 
+
 namespace ClassField.AutChar
 
 variable {E : Type*} [Field E] [CMType E]

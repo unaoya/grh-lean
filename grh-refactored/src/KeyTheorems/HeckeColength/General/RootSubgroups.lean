@@ -19,6 +19,7 @@ open MatrixAlgebra
 @[expose] public section
 
 
+
 namespace HeckeColength
 
 open Matrix

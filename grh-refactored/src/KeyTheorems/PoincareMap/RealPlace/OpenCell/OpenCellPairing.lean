@@ -40,7 +40,7 @@ Notions from other files:
 
 Source: new. The pairing bound on the open cell at all places together, shown for this proof.
 
-See `New.BesselPoincare.LocalBesselSystems` for related work.
+See `BesselPoincare.LocalBesselSystems` for related work.
 -/
 
 open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups

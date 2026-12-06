@@ -19,21 +19,25 @@ doubled parameters. At the diagonal nodes, `gridDiagEquiv` matches the signs
 with one extra point.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Fintype Function Finset BlockIndex Exchange
 
 section Nodes
 
-variable {j : ℕ} {P : Parameters} (D : Data P) (z : Bool) (o i : ℕ) (τ : D.Φ)
+variable {j : ℕ} {P : Parameters} (D : AdmissibleData P) (z : Bool) (o i : ℕ) (τ : D.Φ)
 
 /-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
 and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
@@ -128,6 +132,6 @@ lemma sumElim_gridSigns_comp_gridDiagEquiv_symm (hj : j ≤ D.m) :
 
 end Nodes
 
-end New.Data
+end AdmissibleData
 
 end

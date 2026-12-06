@@ -19,12 +19,13 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
-/-- At the base number `n`, the sign is `New.Data.entrySign o j (n + 1 - k)`. Every
+/-- At the base number `n`, the sign is `AdmissibleData.entrySign o j (n + 1 - k)`. Every
 index in the two families of added blocks has sign `+1`. -/
 def gridSignsOnBlocks (k o j : ℕ) {r : ℕ} {A B : Type*} (x : (Fin r ⊕ A) ⊕ B) : ℤˣ :=
-  x.elim (Sum.elim (fun n : Fin r ↦ New.Data.entrySign o j (n.val + 1 - k)) 1) 1
+  x.elim (Sum.elim (fun n : Fin r ↦ AdmissibleData.entrySign o j (n.val + 1 - k)) 1) 1
 
 /-- The doubled grid parameter has base entries `2 * targetParameter n` and
 blocks centred at `liftWeight (l + 1)` and `-liftWeight (l + 1 + o)`. The flag `z` and

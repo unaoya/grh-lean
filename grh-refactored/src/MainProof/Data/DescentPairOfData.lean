@@ -19,19 +19,23 @@ on the initial row basis extended by `Fin t`. The Harish-Chandra parameters of t
 satisfy the correspondence for this pair.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Ideal Seesaw
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 local notation "ιW" => RowBasisIndex (D.n 0) D.m
 local notation "rowNumber" => Equiv.trans (rowBasisNumber (D.n 0) D.m) (finCongr D.card_rowIndex)
@@ -40,7 +44,7 @@ variable (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ) {s : ιW → ℤˣ
   (V : Space D.E ιW s) {w : FinPlace D.E}
 
 /-- The j-th descent pair (`ThetaLift.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character
-μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. The basis vectors of sign + are
+μ_j⁰ϑ of weight −w_j, and the places `AdmissibleData.levelPlaces`. The basis vectors of sign + are
 numbered by `rowBasisNumber`, those of sign − in the reverse order. Let ς_τ denote the target
 parameter `SchurModule.targetParameterAt`. The column count `colsPlus` at height i is the positive
 part of ς_τ(i − 1) − max(ς_τ(i), (t − 1)/2 − w_j(τ)) − 1. The column count `colsMinus` at height i is
@@ -66,15 +70,15 @@ lemma descentPair_colsMinus (τ : D.Φ) :
         (-(D.liftWeight j τ : ℤ) - (D.t : ℤ) / 2) D.r :=
   rfl
 
-end New.Data
+end AdmissibleData
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Finset Nat Fintype Exchange
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 local notation "ιW" => RowBasisIndex (D.n 0) D.m
 
@@ -142,6 +146,6 @@ lemma fitsParams_descentPair
     rw [card_rowIndex]
     exact (D.isSeparated_gridCentres τ false).subset (singleton_subset_iff.2 h_centre)
 
-end New.Data
+end AdmissibleData
 
 end

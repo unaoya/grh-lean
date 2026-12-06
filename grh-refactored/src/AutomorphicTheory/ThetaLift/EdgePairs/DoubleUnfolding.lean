@@ -17,6 +17,9 @@ open ClassField MeasureTheory NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Seesaw
 
 open Space Grading Weil.Seesaw

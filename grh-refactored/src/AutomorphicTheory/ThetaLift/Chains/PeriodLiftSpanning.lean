@@ -20,6 +20,9 @@ open AutomorphicForm FormalSeries Matrix MatrixAlgebra NumberField NumberFields 
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

@@ -104,9 +104,17 @@ central projection are used to span the target by the auxiliary lifts.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open ProductFormula
 
@@ -147,12 +155,12 @@ lemma HasAuxiliaryLiftBounds.mono_normBound
 
 end ThetaLift
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset Fintype Matrix LevelPlaces.LevelForm LinearMap Space Rows Function
 open Matrix.Norms.L2Operator
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- Translation on the initial form multiplies the terminal argument by its first block. -/
 lemma lowerChain_principalRep_apply
@@ -216,4 +224,4 @@ lemma auxiliaryProjectionFactor_le_exp [Fintype D.chosenGL] (σ : ℂ ≃+* ℂ)
     ((mul_le_mul_of_nonneg_right h_class (by positivity)).trans
       (auxiliaryClassProjection_scale_le (D := D)))
 
-end New.Data
+end AdmissibleData

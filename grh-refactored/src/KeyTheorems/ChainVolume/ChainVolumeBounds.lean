@@ -27,6 +27,13 @@ open AutomorphicForm ClassField CyclotomicTower NumberFields ProductFormula Weil
 
 @[expose] public section
 
+
+open ThetaLift.Exchange
+
+open ThetaLift.Rows
+
+open Rows
+
 namespace ClassField
 
 /-- The unsigned ratio at a lower critical point depends on the original character,
@@ -303,7 +310,7 @@ private lemma norm_padic_inv_chainNormQRatioFactor_le
       exact (pairs n).norm_padic_inv_lValueNormRatio_le_of_lowerPoint ι ϑ n h_eval
         ((h_char n ij.1).trans (congrArg (fun j ↦ χ j / χ ij.1) h_index)) (h_point n k hk)
   simpa only [chainNormQRatioFactor, chainRatioScalarLogBound, s, prod_sigma',
-    sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul, New.Data.card_sigma_Ioc] using h
+    sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul, AdmissibleData.card_sigma_Ioc] using h
 
 open Module LinearMap LevelPlaces.LevelForm _root_.Exchange in
 /-- A projection denominator and bounds at the main and ramified critical pairs

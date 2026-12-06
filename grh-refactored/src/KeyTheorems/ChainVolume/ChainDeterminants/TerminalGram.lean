@@ -8,6 +8,10 @@ public import Foundations.LinearAlgebra.WeightedTriangleChains
 
 @[expose] public section
 
+
+open Exchange
+
+
 namespace AutomorphicForm.LevelPlaces
 
 open _root_.DiscreteSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups

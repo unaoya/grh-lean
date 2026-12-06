@@ -12,15 +12,19 @@ Finite covers by congruence cosets and expansions of compactly supported, locall
 Source: undetermined. The representatives describe finite adelic coverings and residue cosets.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
@@ -346,9 +350,8 @@ lemma antitone_factorialBox : Antitone (factorialBox m S) := by
 
 end SmallCosets
 
-end New
+end ThetaLift
 namespace Weil.IsSchwartzBruhat
-open New
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E m : Type} [Field E] [CMType E] [Fintype m] [DecidableEq m]
@@ -408,9 +411,9 @@ lemma mem_of_eventually_coset (P : Submodule ℂ ((m → 𝔸f E) → ℂ))
   exact ⟨p, hp, by simpa using add_mem h_idem hpy⟩
 
 end Weil.IsSchwartzBruhat
-namespace New
+namespace ThetaLift
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-end New
+end ThetaLift
 
 end

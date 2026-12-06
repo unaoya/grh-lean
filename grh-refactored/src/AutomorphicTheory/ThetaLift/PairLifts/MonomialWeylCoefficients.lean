@@ -8,7 +8,7 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Gram
 
 ## Main definitions and results
 
-For the lift of a character of `U(1)`, `New.Rows.integralWeylCoefficients X e α`
+For the lift of a character of `U(1)`, `ThetaLift.Rows.integralWeylCoefficients X e α`
 takes the integral coefficients of the monomial with exponent `α` placed in
 column zero and rows `e`. These coefficients give a scalar multiple of the
 monomial as a Fock polynomial and are fixed by the stabilizer of those rows.
@@ -28,6 +28,11 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 noncomputable section
 
 section MonomialCoefficientVector
@@ -41,7 +46,7 @@ are semi-invariant of this weight under the Borel subgroup acting on columns has
 `∑ i, (G ξ) i • nablaBasis i` with `G` the Gram matrix `weylGram`. If the monomial with exponent `δ`
 is semi-invariant, then `toPoly` sends the vector of its coefficients in the basis polynomials to
 the monomial times `hookNumber κ (rankAt n) / δ!`. -/
-private lemma New.toPoly_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ] {n : Φ → Type}
+private lemma ThetaLift.toPoly_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ] {n : Φ → Type}
     [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] {κ : Φ → ℕ → ℕ}
     {δ : (Σ τ : Φ, n τ) × ℕ →₀ ℕ} (hδ : monomial δ (1 : ℂ) ∈ nablaFamily ℂ n κ) :
     toPoly n κ (Int.cast ∘ (·.coeff δ) ∘ nablaBasis ℤ n κ) =
@@ -61,7 +66,7 @@ private lemma New.toPoly_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq 
 with exponent `δ`. Then the Schur matrix `schur κ g` for the weight `κ` fixes the vector whose
 entry at `i` is the coefficient of that monomial in the basis polynomial `nablaBasis R n κ i`, a
 product of minors. -/
-private lemma New.schur_mulVec_coeff_nablaBasis
+private lemma ThetaLift.schur_mulVec_coeff_nablaBasis
     {Φ : Type} [Fintype Φ] [DecidableEq Φ] {n : Φ → Type}
     [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] {κ : Φ → ℕ → ℕ}
     {δ : (Σ τ : Φ, n τ) × ℕ →₀ ℕ} {R : Type} [Field R] [CharZero R]
@@ -80,18 +85,18 @@ private lemma New.schur_mulVec_coeff_nablaBasis
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The exponent obtained from `α` by sending `(τ, i, ())` to the variable in row `e i`,
 column zero, at `τ`. -/
-noncomputable def New.Rows.embedExponentInFirstColumn {Φ n : Type} {r : ℕ} (e : Fin r ↪ n)
+noncomputable def ThetaLift.Rows.embedExponentInFirstColumn {Φ n : Type} {r : ℕ} (e : Fin r ↪ n)
     (α : Φ × Fin r × Unit →₀ ℕ) : (Σ _ : Φ, n) × ℕ →₀ ℕ :=
   (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain fun c ↦ (⟨c.1, c.2.1⟩, 0)
 
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Moving an exponent to the rows `e` and column zero preserves the product of its factors,
 with each factor read at its new index. -/
-private lemma New.Rows.prod_embedExponentInFirstColumn
+private lemma ThetaLift.Rows.prod_embedExponentInFirstColumn
     {Φ n : Type} {M : Type*} [CommMonoid M] {r : ℕ}
     (e : Fin r ↪ n) (α : Φ × Fin r × Unit →₀ ℕ)
     (f : (Σ _ : Φ, n) × ℕ → ℕ → M) :
-    (New.Rows.embedExponentInFirstColumn e α).prod f =
+    (ThetaLift.Rows.embedExponentInFirstColumn e α).prod f =
       α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k := by
   let ι (c : Φ × n × Unit) : (Σ _ : Φ, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
   have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
@@ -101,21 +106,21 @@ private lemma New.Rows.prod_embedExponentInFirstColumn
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- At index `i`, take the coefficient of `δ = embedExponentInFirstColumn e α` in the
 integral basis polynomial `nablaBasis ℤ … i`. -/
-noncomputable def New.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMType E]
+noncomputable def ThetaLift.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
     (α : InfinitePlace E × Fin r × Unit →₀ ℕ) :
     WeylIndex n (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus) → ℤ :=
-  (·.coeff (New.Rows.embedExponentInFirstColumn e α)) ∘
+  (·.coeff (ThetaLift.Rows.embedExponentInFirstColumn e α)) ∘
     nablaBasis ℤ (fun _ ↦ n) (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
 
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The Fock polynomial of the conjugated coefficient vector equals the monomial
 in rows `e` times `(∏ τ, (X.rowLength τ)!) / (∏_a (α a)!)`.
 The vector is fixed by matrices whose columns at `e` are those of the identity. -/
-lemma New.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
+lemma ThetaLift.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
     {α : InfinitePlace E × Fin r × Unit →₀ ℕ} (hα : ∀ τ : InfinitePlace E, ∑ i : Fin r, α (τ, i, ()) = X.rowLength τ) :
-    let v := New.Rows.integralWeylCoefficients X e α
+    let v := ThetaLift.Rows.integralWeylCoefficients X e α
     -- (a) the polynomial of `v` is a multiple of the monomial, moved to the rows `e`
     X.descentPair.fockPoly (star ((↑) ∘ v)) =
         ((∏ τ : InfinitePlace E, (X.rowLength τ)!) / α.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) •
@@ -127,13 +132,13 @@ lemma New.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
           X.descentPair.detExp g *ᵥ ((↑) ∘ v) = (↑) ∘ v := by
   -- Let `δ` be the exponent of the monomial moved to the rows `e` and column `0`; the vector
   -- lists the coefficients of `δ` in the basis polynomials `nablaBasis`.
-  dsimp only [New.Rows.integralWeylCoefficients]
+  dsimp only [ThetaLift.Rows.integralWeylCoefficients]
   let ι (c : InfinitePlace E × n × Unit) : (Σ _ : InfinitePlace E, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
   have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
-  set δ := New.Rows.embedExponentInFirstColumn e α
+  set δ := ThetaLift.Rows.embedExponentInFirstColumn e α
   have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : InfinitePlace E, n) × ℕ → ℕ → M) :
       δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=
-    New.Rows.prod_embedExponentInFirstColumn e α f
+    ThetaLift.Rows.prod_embedExponentInFirstColumn e α f
   set κ : InfinitePlace E → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
   refine ⟨?_, fun {R _ _ g} hg ↦ ?_⟩
   · -- the variables lie in column `0` and the degree at `τ` is `X.rowLength τ`, so the monomial is
@@ -154,7 +159,7 @@ lemma New.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
     apply rename_injective ι hι
     rw [← X.toPoly_eq_rename_fockPoly, star_eq, toPoly_coeff_nablaBasis mem, prod_δ, map_smul,
       rename_monomial, rename_monomial]
-    simp [κ, δ, New.Rows.embedExponentInFirstColumn, ι, X.hookNumber_eq_prod_factorial]
+    simp [κ, δ, ThetaLift.Rows.embedExponentInFirstColumn, ι, X.hookNumber_eq_prod_factorial]
   · -- the transpose of `g` fixes the monomial, and `X.descentPair.detExp` vanishes
     have fixed : rowSubst (fun τ ↦ (g τ).val.transpose) (monomial δ 1) = monomial δ (1 : R) := by
       simp [monomial_eq, prod_δ, rowSubst, hg]

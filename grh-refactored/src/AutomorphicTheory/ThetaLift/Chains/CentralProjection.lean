@@ -20,6 +20,9 @@ open AutomorphicForm Finset MatrixAlgebra NumberField NumberFields PadicHodge Sc
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

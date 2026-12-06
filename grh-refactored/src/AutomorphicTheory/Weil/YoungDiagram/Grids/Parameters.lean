@@ -13,6 +13,7 @@ open SchurModule Weil
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries
@@ -122,7 +123,7 @@ lemma two_mul_gap_le_abs_gridParameterOnBlocks_sub {r k t weight halfGap o i j :
     rcases x with (n | p) | p <;> simp_all [gridSignsOnBlocks]
   subst x
   let lowering := (gridCentresAt r t 0 z (targetParameterAt k weight halfGap)
-    (liftWeightAt weight halfGap)).lowering (New.Data.gridBlocks o i j)
+    (liftWeightAt weight halfGap)).lowering (AdmissibleData.gridBlocks o i j)
   rw [← add_sub_add_right_eq_sub _ _ lowering]
   simp only [lowering, gridParameterOnBlocks_add_lowering _ _ h_r h_decreasing.injective]
   rcases y with (n' | ⟨⟨l, hl⟩, b, hb⟩) | ⟨⟨l, hl⟩, b, hb⟩ <;>
@@ -162,10 +163,10 @@ lemma gridSignsOnBlocks_eq_gridCentresAt_sign {r k t m weight halfGap o i j : �
     (x : (Fin (r + z.toNat) ⊕ Fin i × Fin (t + z.toNat)) ⊕ Fin j × Fin (t - z.toNat)) :
     gridSignsOnBlocks k o j x = (-1) ^ o *
       (gridCentresAt r t m z (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap)).sign
-        (New.Data.gridBlocks o i j)
+        (AdmissibleData.gridBlocks o i j)
         (gridParameterOnBlocks t o z (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap) x +
           (gridCentresAt r t m z (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap)).lowering
-            (New.Data.gridBlocks o i j)) := by
+            (AdmissibleData.gridBlocks o i j)) := by
   have h_z : z.toNat ≤ 1 := z.toNat_le
   have h_decreasing := strictAnti_targetParameterAt k weight halfGap (by omega)
   have h_centre (l : ℕ) : 2 * halfGap ≤ liftWeightAt weight halfGap (l + 1) :=
@@ -189,7 +190,7 @@ lemma gridSignsOnBlocks_eq_gridCentresAt_sign {r k t m weight halfGap o i j : �
       omega
   · -- An up block lies above all down centres, with offset zero.
     obtain rfl : o = 0 := by omega
-    have h_sign : New.Data.entrySign 0 j 0 = 1 := by simp [New.Data.entrySign_eq_neg_one_pow]
+    have h_sign : AdmissibleData.entrySign 0 j 0 = 1 := by simp [AdmissibleData.entrySign_eq_neg_one_pow]
     refine h_sign.symm.trans (entrySign_eq_mul_gridCentresAt_sign (r := r) (t := t) z
       (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap)
       m.zero_le (fun l' hl' ↦ ?_) fun l' _ ↦ ?_)
@@ -200,7 +201,7 @@ lemma gridSignsOnBlocks_eq_gridCentresAt_sign {r k t m weight halfGap o i j : �
     · have h_w := h_centre l
       omega
   · -- The omitted down centres above a down block are those before the offset.
-    have h_sign : New.Data.entrySign o j o = 1 := by simp [New.Data.entrySign_eq_neg_one_pow, ← two_mul]
+    have h_sign : AdmissibleData.entrySign o j o = 1 := by simp [AdmissibleData.entrySign_eq_neg_one_pow, ← two_mul]
     refine h_sign.symm.trans (entrySign_eq_mul_gridCentresAt_sign (r := r) (t := t) z
       (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap)
       (by omega) (fun l' _ ↦ ?_) fun l' hl' ↦ ?_)
@@ -220,7 +221,7 @@ lemma hasBlockEntriesAndSigns_gridParamAt {I : Type} [Fintype I] {r k t m weight
     {z : Bool} (number : I ≃ Fin r) (h_k : 0 < k) (h_sizes : k + t + 1 ≤ halfGap)
     (h_rank : r + 1 = k + m) (h_r : Odd r) (hj : o + j ≤ m) (h_zero : o = 0 ∨ i = 0) :
     (gridCentresAt r t m z (targetParameterAt k weight halfGap)
-      (liftWeightAt weight halfGap)).HasBlockEntriesAndSigns (New.Data.gridBlocks o i j) ((-1) ^ o)
+      (liftWeightAt weight halfGap)).HasBlockEntriesAndSigns (AdmissibleData.gridBlocks o i j) ((-1) ^ o)
         (toHCParam (gridSignsAt number k t o z i j)
           (gridParamAt number t o z i j (targetParameterAt k weight halfGap)
             (liftWeightAt weight halfGap))) := by
@@ -230,7 +231,7 @@ lemma hasBlockEntriesAndSigns_gridParamAt {I : Type} [Fintype I] {r k t m weight
   · have h_card : Fintype.card I = r := by simpa using Fintype.card_congr number
     rw [card_gridNodeIndex, h_card, CentreSystem.rank,
       card_stem_gridCentresAt r t m z _ _ h_decreasing.injective]
-    simp [New.Data.gridBlocks, gridCentresAt, gridCentresOn, add_assoc]
+    simp [AdmissibleData.gridBlocks, gridCentresAt, gridCentresOn, add_assoc]
   · have h_shift (p : ℕ → Prop) :
         (∃ l : ℕ, (o ≤ l ∧ l < o + j) ∧ p l) ↔ ∃ l < j, p (o + l) :=
       ⟨fun ⟨l, hl, hp⟩ ↦ ⟨l - o, by grind⟩, fun ⟨l, h_lt, hp⟩ ↦ ⟨o + l, by omega, hp⟩⟩
@@ -238,7 +239,7 @@ lemma hasBlockEntriesAndSigns_gridParamAt {I : Type} [Fintype I] {r k t m weight
     simp only [toHCParam, gridParamAt, gridParameterOnBlocks_add_lowering _ _ h_r h_decreasing.injective,
       mem_image, mem_univ, true_and]
     rw [(gridBlockEquivAt number t z i j).exists_congr_left]
-    simp [CentreSystem.entries, CentreSystem.block, gridCentresAt, gridCentresOn, New.Data.gridBlocks,
+    simp [CentreSystem.entries, CentreSystem.block, gridCentresAt, gridCentresOn, AdmissibleData.gridBlocks,
       mem_centredBlock, Fin.exists_iff, h_shift, or_assoc, eq_comm (a := y)]
 
 /-- Complementing the grid flag gives the down centre plus the rank rounded down.
@@ -273,7 +274,7 @@ lemma isBlockRule_grid_insert_last {I : Type} [Fintype I]
           (liftWeightAt weight halfGap))) := by
   let X := gridCentresAt r t m z (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap)
   have h_param (b : ℕ) (hb : b ≤ j + 1) :
-      X.HasBlockEntriesAndSigns (New.Data.gridBlocks o i b) ((-1) ^ o)
+      X.HasBlockEntriesAndSigns (AdmissibleData.gridBlocks o i b) ((-1) ^ o)
         (toHCParam (gridSignsAt number k t o z i b)
           (gridParamAt number t o z i b (targetParameterAt k weight halfGap)
             (liftWeightAt weight halfGap))) :=
@@ -286,11 +287,11 @@ lemma isBlockRule_grid_insert_last {I : Type} [Fintype I]
     (h_card.symm ▸ h_r) h_t z (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap)
   rw [h_weight, h_weight]
   exact (h_param j j.le_succ).isBlockRule_insert_of_down (h_param (j + 1) le_rfl)
-    (New.Data.gridBlocks_succ_right o i j)
+    (AdmissibleData.gridBlocks_succ_right o i j)
     (isSeparated_gridCentresAt (r := r) (m := m) (weight := weight) z h_k h_sizes h_r h_t)
     (gridBlocks_subset_gridCentresAt (r := r) (t := t) z
       (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap) hi (by omega))
-    h_centre (by simp [New.Data.gridBlocks, add_comm]) h_sep rfl
+    h_centre (by simp [AdmissibleData.gridBlocks, add_comm]) h_sep rfl
 
 /-- Inserting the first down block of an interval gives the block rule for the negated parameters. -/
 lemma isBlockRule_neg_grid_insert_first {I : Type} [Fintype I]
@@ -316,23 +317,23 @@ lemma isBlockRule_neg_grid_insert_first {I : Type} [Fintype I]
   let l' := gridParamAt number t i z 0 (j + 1) (targetParameterAt k weight halfGap)
     (liftWeightAt weight halfGap)
   -- The offset changes the common sign by `-1` on the smaller node.
-  have h_small : X.HasBlockEntriesAndSigns (New.Data.gridBlocks (i + 1) 0 j) ((-1) ^ i)
+  have h_small : X.HasBlockEntriesAndSigns (AdmissibleData.gridBlocks (i + 1) 0 j) ((-1) ^ i)
       (toHCParam (-gridSignsAt number k t (i + 1) z 0 j) l) := by
     simpa only [pow_succ, mul_neg_one, neg_neg] using!
       (hasBlockEntriesAndSigns_gridParamAt (weight := weight) (o := i + 1) (j := j)
         number h_k h_sizes h_rank h_r (by omega) (.inr rfl)).neg_signs
-  have h_large : X.HasBlockEntriesAndSigns (New.Data.gridBlocks i 0 (j + 1)) ((-1) ^ i)
+  have h_large : X.HasBlockEntriesAndSigns (AdmissibleData.gridBlocks i 0 (j + 1)) ((-1) ^ i)
       (toHCParam (gridSignsAt number k t i z 0 (j + 1)) l') :=
     hasBlockEntriesAndSigns_gridParamAt (weight := weight) number h_k h_sizes h_rank h_r
       (by omega) (.inr rfl)
   have h_centre : .inr i ∈ X.centres :=
     inr_mem_disjSum.2 (mem_range.2 (by omega))
   have h_rule := h_small.isBlockRule_insert_of_down h_large
-    (New.Data.gridBlocks_succ_right_eq_insert_first i 0 j)
+    (AdmissibleData.gridBlocks_succ_right_eq_insert_first i 0 j)
     (isSeparated_gridCentresAt (r := r) (m := m) (weight := weight) z h_k h_sizes h_r h_t)
     (gridBlocks_subset_gridCentresAt (r := r) (t := t) z
       (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap) m.zero_le (by omega))
-    h_centre (by simp [New.Data.gridBlocks]) h_sep rfl
+    h_centre (by simp [AdmissibleData.gridBlocks]) h_sep rfl
   have h_signs : - -gridSignsAt number k t (i + 1) z 0 j = gridSignsAt number k t (i + 1) z 0 j := by
     funext x
     simp only [Pi.neg_apply, neg_neg]
@@ -371,7 +372,7 @@ lemma isBlockRule_neg_grid_insert_up {I : Type} [Fintype I]
     have h_parity := card_gridNodeIndex_mod_two (I := I) (h_card.symm ▸ h_r) h_t z a j
     grind
   have h_param (a : ℕ) :
-      X.HasBlockEntriesAndSigns (New.Data.gridBlocks 0 a j) ((-1) ^ 0)
+      X.HasBlockEntriesAndSigns (AdmissibleData.gridBlocks 0 a j) ((-1) ^ 0)
         (toHCParam (gridSignsAt number k t 0 z a j)
           (gridParamAt number t 0 z a j (targetParameterAt k weight halfGap)
             (liftWeightAt weight halfGap))) :=
@@ -379,11 +380,11 @@ lemma isBlockRule_neg_grid_insert_up {I : Type} [Fintype I]
       (by omega) (.inl rfl)
   rw [h_weight, h_weight]
   exact (h_param i).isBlockRule_neg_insert_of_up (h_param (i + 1))
-    (New.Data.gridBlocks_succ_left 0 i j)
+    (AdmissibleData.gridBlocks_succ_left 0 i j)
     (isSeparated_gridCentresAt (r := r) (m := m) (weight := weight) z h_k h_sizes h_r h_t)
     (gridBlocks_subset_gridCentresAt (r := r) (t := t) z
       (targetParameterAt k weight halfGap) (liftWeightAt weight halfGap) (by omega) (by omega))
-    (inl_mem_disjSum.2 (mem_range.2 hi)) (by simp [New.Data.gridBlocks]) h_sep rfl
+    (inl_mem_disjSum.2 (mem_range.2 hi)) (by simp [AdmissibleData.gridBlocks]) h_sep rfl
 
 /-- The separation bound for a pair of grid nodes follows from the rank
 bound at the last column stage. -/

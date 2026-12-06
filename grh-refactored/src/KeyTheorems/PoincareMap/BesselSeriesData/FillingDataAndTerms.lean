@@ -67,7 +67,7 @@ the sense of `M_dvd_iff`.
 
 The remaining fields are size conditions on ϱ, k = |κ|, the degree, the root discriminant and the
 primes, many of them in terms of the real parameter `b`. They also require 5 ≤ N.
-The former name `New.Filling` denoted the data for constructing the Bessel series. -/
+The former name `Filling` denoted the data for constructing the Bessel series. -/
 structure BesselSeriesData (E : Type) [Field E] [CMType E] (𝔰 : Shape) where
   /-- The rational prime N = π π̄. -/
   N : ℕ

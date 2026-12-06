@@ -10,6 +10,10 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 open Module Finset Submodule Real Matrix GeneralLinearGroup
 
 namespace ThetaLift
@@ -103,7 +107,7 @@ lemma gaugeLe_weightedChainSum_of_standardData_of_nonsplit
     {v : AlgForm (n 0) κ (e 0)} (h_level : v ∈ levelSpace (algFormRep κ (e 0)) (K 0))
     (hv : GaugeLe (p := p) 1 1 v) :
     let partner (i : ℕ) := P.placeOfInt s (-p ^ i)
-    let loss := New.ordinaryPrimeLoss P.d p m (fun j ↦ Fintype.card (n (j + 1))) κ
+    let loss := ThetaLift.ordinaryPrimeLoss P.d p m (fun j ↦ Fintype.card (n (j + 1))) κ
       (fun i ↦ Equiv.mulLeft (partner i)) x₁ ε (m * collisionSum P.d p a A ∅ partner)
     GaugeLe 1 ((p : ℝ) ^ (loss - gainAtPrime P.d p m k a A partner W))
       (weightedChainSum (kernels c) Ψ datum m v) := by

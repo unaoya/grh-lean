@@ -54,6 +54,7 @@ open FormalSeries MatrixAlgebra SchurModule
 @[expose] public section
 
 
+
 noncomputable section
 
 /-! ## Deep forms have a monomial of large weight -/

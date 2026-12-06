@@ -9,6 +9,7 @@ open ClassField NumberFields
 
 @[expose] public section
 
+
 noncomputable section
 
 variable {E : Type*} [Field E] [CMType E] (ν : AutChar E)

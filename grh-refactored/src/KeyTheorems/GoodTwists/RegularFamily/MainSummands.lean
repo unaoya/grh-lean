@@ -22,9 +22,14 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceL
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+
+open Exchange
+
+open Rows
 
 open GoodTwists
 
@@ -199,7 +204,7 @@ open ClassField.GaloisRep in
 /-- For a rank-one descent pair with rank difference `2 * z - 1`, the trivial
 representation gives a main summand with Hecke eigenvalues one when its character
 weight lies in the window of the reference weight. Formerly
-`New.Selmer.isMainSummandWeights_mainPair` supplied the shifted-jump bound. -/
+`Selmer.isMainSummandWeights_mainPair` supplied the shifted-jump bound. -/
 private lemma mainSummandRep_one_spec
     {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
     {p : ℕ} [ThePrime p] {n : Type} [Fintype n] [DecidableEq n]

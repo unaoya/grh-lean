@@ -6,6 +6,7 @@ public import Representations.SchurModule.YoungDiagram.General.TowerWeights
 
 @[expose] public section
 
+
 namespace SchurModule
 
 /-- The tail of the target parameter starts with the weight of the first lift, with the

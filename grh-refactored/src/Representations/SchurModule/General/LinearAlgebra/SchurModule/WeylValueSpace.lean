@@ -14,6 +14,7 @@ Source: undetermined.
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace SchurModule
@@ -21,7 +22,7 @@ namespace SchurModule
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] (n : Type) [Fintype n] [DecidableEq n] (κ : Φ → ℕ → ℕ)
 
 /-- The complex Weyl coordinates with the Hermitian metric given by the Weyl Gram matrix.
-This is the general form of `New.Rows.SecondFactorFormValues`. -/
+This is the general form of `Rows.SecondFactorFormValues`. -/
 @[implicit_reducible] def WeylValueSpace : Type := WeylIndex n κ → ℂ
 
 instance : NormedAddCommGroup (WeylValueSpace n κ) :=
@@ -34,7 +35,7 @@ instance : Module.Finite ℂ (WeylValueSpace n κ) := .pi
 variable {n κ}
 
 /-- Sum the squared Weyl norms after applying `σ` to each coordinate of a finite tuple.
-This is the general form of `New.Rows.formTupleNormSq`. -/
+This is the general form of `Rows.formTupleNormSq`. -/
 def WeylValueSpace.mappedNormSqSum {I : Type} [Fintype I]
     (σ : ℂ ≃+* ℂ) (ζ : PiLp 2 fun _ : I ↦ WeylValueSpace n κ) : ℝ :=
   ∑ i : I, weylNormSq (σ ∘ ζ i)

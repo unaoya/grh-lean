@@ -3,12 +3,16 @@ module
 
 public import MainProof.Endgame.Main
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil GoodTwists
 
 @[expose] public section
 
+open Selmer
+
+open ThetaLift.Rows
+
 /-- **The Riemann Hypothesis**, as stated in Mathlib. -/
-theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh
+theorem riemannHypothesis : RiemannHypothesis := zeta_zeros_on_line grh
 
 /-- Every zero of ζ other than the trivial zeros −2, −4, … (and the point 1) has real part 1/2. -/
 theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis
@@ -16,11 +20,11 @@ theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis
 /-- **The Generalized Riemann Hypothesis, half-plane form.** For every Dirichlet character χ,
 L(s, χ) ≠ 0 when re s > 1/2, except at s = 1 for the trivial character, where nothing
 is stated. -/
-theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := New.grh
+theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := grh
 
 /-- **The Generalized Riemann Hypothesis.** For every Dirichlet character χ, every zero of L(s, χ)
 with 0 < re s < 1 has real part 1/2. -/
-theorem LFunction_eq_zero_re : DirichletLZerosOnLine := New.zeros_on_line New.grh
+theorem LFunction_eq_zero_re : DirichletLZerosOnLine := zeros_on_line grh
 
 /-- The Generalized Riemann Hypothesis for primitive Dirichlet characters, a special case of
 `LFunction_eq_zero_re`. -/

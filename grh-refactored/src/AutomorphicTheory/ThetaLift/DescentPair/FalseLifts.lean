@@ -20,6 +20,9 @@ end AutomorphicForm.LevelPlaces.LevelForm
 
 @[expose] public section
 
+
+open Exchange
+
 open FiniteGL
 
 namespace ThetaLift

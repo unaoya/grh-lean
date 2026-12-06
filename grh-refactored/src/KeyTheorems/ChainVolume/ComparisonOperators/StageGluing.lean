@@ -19,13 +19,36 @@ open Exchange (CarrierIndex FlatIndex FirstFactorIndex)
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
 noncomputable section
 
-namespace New.Rows.DividedSplitting
+namespace ThetaLift
+namespace Rows
+namespace DividedSplitting
+open ThetaLift.Rows.DividedSplitting
+end DividedSplitting
+end Rows
+end ThetaLift
+
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+section  -- declarations of `ThetaLift.Rows.DividedSplitting`
+open ThetaLift.Rows.DividedSplitting
+open ThetaLift.Rows
+open ThetaLift.Rows.DividedSplitting
 
 /-- A family of divided splittings admits glued lattices simultaneously for all
 stages and all residue matrices. -/
-theorem exists_isGluedFamily
+theorem _root_.ThetaLift.Rows.DividedSplitting.exists_isGluedFamily
     {E r n Stage : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] {N m a : Stage → Type}
     [∀ j, Fintype (N j)] [∀ j, DecidableEq (N j)]
@@ -37,7 +60,9 @@ theorem exists_isGluedFamily
   choose L hL using (fun j ↦ (V j).exists_isGlued)
   exact ⟨L, hL⟩
 
-end New.Rows.DividedSplitting
+end
+end Rows
+end ThetaLift
 
 namespace Exchange
 

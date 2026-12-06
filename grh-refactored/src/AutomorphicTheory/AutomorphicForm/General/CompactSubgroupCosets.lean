@@ -16,6 +16,7 @@ Source: undetermined.
 
 @[expose] public section
 
+
 namespace QuotientGroup
 
 open Finset NumberFields

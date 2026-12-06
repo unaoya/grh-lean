@@ -16,19 +16,19 @@ Source: undetermined.
 namespace GoodTwists.Selmer
 
 /-- The arithmetic allowance for the length of a twisted Selmer group, plus the tolerance for
-ramification. This is the component form of `New.Selmer.twistedSelmerLengthBound`. -/
+ramification. This is the component form of `Selmer.twistedSelmerLengthBound`. -/
 noncomputable def twistedSelmerLengthBudget
     (p placeCount rank chosenGroupOrder : ℕ) (ramification : NNReal) : NNReal :=
   (4 * placeCount + 3) * rank * padicValNat p chosenGroupOrder + ramification
 
 /-- The valuation allowance for the inverse ratio at a level prime used in period comparison.
-This is the component form of `New.Selmer.inverseRatioValuationBound`. -/
+This is the component form of `Selmer.inverseRatioValuationBound`. -/
 noncomputable def inverseRatioValuationAtLevelPrime
     (p levelPrime : ℕ) (ramification : NNReal) : NNReal :=
   4 * padicValNat p (levelPrime - 1) + ramification
 
 /-- The first level prime whose value differs from `p`. Formerly
-`New.Selmer.offPrimeLevelIndex` for the two standard level primes. -/
+`Selmer.offPrimeLevelIndex` for the two standard level primes. -/
 def offPrimeLevelIndex (levelPrime : Fin 2 → ℕ) (p : ℕ) : Fin 2 :=
   if levelPrime 0 = p then 1 else 0
 

@@ -13,23 +13,25 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 # Points at the level prime and values of lift characters
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-local instance {P : Parameters} (D : Data P) [PadicPlace D.N] :
+local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
   P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
 
 section PlacesAtLevel
 
-open Matrix Finset Valued WithZero New IsSplitLevel Gf
+open Matrix Finset Valued WithZero IsSplitLevel Gf
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P) [PadicPlace D.N]
+variable {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
 
 /-- The point supported above `N` that is `diag (1, …, 1, N)` at the places of `Σ_N` in `S`, and `1`
 at the other places of `Σ_N`. -/
@@ -47,17 +49,17 @@ components `a` at `Σ_N`, and `δ_j = D.diagPointN j`. So `a` is read in a basis
 def conjEmbedGL (j : ℕ) : GL (D.X j) (LocProd (P.conjugateInducedPlaces D.towerExp D.N)) →* Gf D.E (D.X j) :=
   IsSplitLevel.conjugatedLevelEmbedding (P.conjugateInducedPlaces D.towerExp D.N) (D.diagPointN j)
 
-end New.Data
+end AdmissibleData
 
 end PlacesAtLevel
 
-namespace New.Data
+namespace AdmissibleData
 
 section ChainAtLevel
 
 open Finset Real IsSplitLevel SemilocalField
 
-variable {P : Parameters} (D : Data P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) [PadicPlace D.N]
+variable {P : Parameters} (D : AdmissibleData P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) [PadicPlace D.N]
 
 /-- The character `g ↦ χ (det g) |det g| ^ (-r / 2)` of `GL n` over the product of the completions
 at `Σ_N`, for the base change `χ` of the character `chainChar ϑ i` of lift `i`. -/
@@ -84,6 +86,6 @@ noncomputable def gluedFactor (i : ℕ) : ℂˣ :=
 
 end ChainAtLevel
 
-end New.Data
+end AdmissibleData
 
 end

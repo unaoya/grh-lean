@@ -45,6 +45,7 @@ end Analysis.HasGaussianIntegral
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries

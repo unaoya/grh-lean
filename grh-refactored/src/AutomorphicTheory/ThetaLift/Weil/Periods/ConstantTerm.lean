@@ -63,6 +63,9 @@ end ThetaLift.Seesaw
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 /-!

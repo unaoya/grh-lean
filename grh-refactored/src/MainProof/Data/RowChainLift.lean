@@ -67,13 +67,15 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 The iterated lift on the row-chain spaces.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Finset LinearMap Module
 
@@ -84,7 +86,7 @@ section
 variable {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℂ U]
   [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The level-restricted lower chain ι_ϑ on the target forms, that is, on the good
 forms on Y₀. It takes values in the algebraic forms on Y_m whose weight has `columnsY` columns of
@@ -111,6 +113,6 @@ abbrev Θ (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :
 
 end
 
-end New.Data
+end AdmissibleData
 
 end

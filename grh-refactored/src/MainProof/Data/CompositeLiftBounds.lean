@@ -46,9 +46,11 @@ The prime sums bound the archimedean size of the chain after restriction to `Y_m
 Expanding the glued tensor as a chain datum yields the bound for the composite lift.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 section SizeBound
 
@@ -63,13 +65,13 @@ private lemma seesawChainCoeffBound_residueMatrixCardBound
   push_cast
   ring
 
-namespace New.Data
+namespace AdmissibleData
 
 open Parameters Stirling
 
 /-- The four terms of the squared-norm exponent of the composite lift beyond its main term:
 row slack, chain expansion, restriction, and the excess of the long-row size. -/
-noncomputable def compositeLiftLogError {P : Parameters} (D : Data P) : ℝ :=
+noncomputable def compositeLiftLogError {P : Parameters} (D : AdmissibleData P) : ℝ :=
   ThetaLift.compositeLiftLogError D.levelX D.m
       (ThetaLift.expandedTranslationLogBound (stdSpace D.E (D.X D.m)) D.N D.m
           (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ))
@@ -85,7 +87,7 @@ noncomputable def compositeLiftLogError {P : Parameters} (D : Data P) : ℝ :=
 
 /-- The same short-basis and principal-level factors occur in the chain and
 in the terminal projection. Their logarithms together fit the class budget. -/
-lemma shortBasisClassLog_le {P : Parameters} (D : Data P) :
+lemma shortBasisClassLog_le {P : Parameters} (D : AdmissibleData P) :
     let f := Core.numInfPlaces D.E
     let r := 2 * D.n D.m
     let c : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * r) ^ 2) ^ 3
@@ -104,7 +106,7 @@ lemma shortBasisClassLog_le {P : Parameters} (D : Data P) :
 /-! ## Standard data -/
 
 /-- The standard long-row Stirling excess is at most `32 * (f * a * logB)`. -/
-private lemma stirlingLevelExcess_le_standardLogBudget {P : Parameters} (D : Data P) :
+private lemma stirlingLevelExcess_le_standardLogBudget {P : Parameters} (D : AdmissibleData P) :
     ThetaLift.stirlingLevelExcess D.aPlaces D.N D.m D.a (D.jetSize D.a) D.mainPrimeSum ≤
       32 * (D.f * D.a * D.logB) := by
   have h_stirlingSize : D.m * (1 + log D.a / 2) ≤ D.a * D.logB := D.le_of_hasLogBound
@@ -119,8 +121,8 @@ private lemma stirlingLevelExcess_le_standardLogBudget {P : Parameters} (D : Dat
   calc
     _ ≤ (#D.aPlaces : ℝ) * (D.m * (1 + log D.a / 2) +
         D.a * (log (D.M * D.rootDisc / (2 * Real.pi)) + 15 / 2 * D.logB)) := by
-      simpa only [ThetaLift.stirlingLevelExcess, jetSize, mainPrimeSum, Data.rootDisc] using
-        New.card_mul_jetSize_sub_logMean_sub_logLevel_le P D.towerExp D.a D.m D.N D.M
+      simpa only [ThetaLift.stirlingLevelExcess, jetSize, mainPrimeSum, AdmissibleData.rootDisc] using
+        ThetaFunction.card_mul_jetSize_sub_logMean_sub_logLevel_le P D.towerExp D.a D.m D.N D.M
           D.weight D.aPlaces D.logB D.nat_le_of_hasLogBound (NeZero.pos D.M) D.log_N_mem.1
     _ ≤ (#D.aPlaces : ℝ) * (32 * (D.a * D.logB)) := by
       apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
@@ -130,7 +132,7 @@ private lemma stirlingLevelExcess_le_standardLogBudget {P : Parameters} (D : Dat
     _ = _ := by ring
 
 /-- The slack from the standard row-size estimate is at most `errorUnit / 2`. -/
-private lemma rowSizeSlackAt_le_half_errorUnit {P : Parameters} (D : Data P) :
+private lemma rowSizeSlackAt_le_half_errorUnit {P : Parameters} (D : AdmissibleData P) :
     rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap
       (rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp)) ≤ D.errorUnit / 2 := by
   have h_length : ((2 * D.a : ℕ) + 1 : ℝ) ≤ D.b ^ 2 := D.le_of_hasLogBound
@@ -143,7 +145,7 @@ private lemma rowSizeSlackAt_le_half_errorUnit {P : Parameters} (D : Data P) :
   exact D.le_of_hasLogBound
 
 /-- The four errors of the squared-norm exponent together are at most `errorUnit`. -/
-lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : Data P) :
+lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P) :
     D.compositeLiftLogError ≤ D.errorUnit := by
   let columns := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
   let jetExponent (j : ℕ) := ThetaLift.jetMapConjugateExponentAt
@@ -228,6 +230,6 @@ lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : Data P) :
   dsimp only [restriction, ThetaLift.restrictionLogError]
   linarith only [h_rows, h_classCost, h_coeff, h_jetCost, h_branch, h_stirling, h_rest]
 
-end New.Data
+end AdmissibleData
 
 end SizeBound

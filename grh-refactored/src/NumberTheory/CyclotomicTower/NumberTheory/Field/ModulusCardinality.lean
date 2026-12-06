@@ -12,6 +12,7 @@ end NumberFields.Modulus
 
 @[expose] public section
 
+
 namespace CyclotomicTower.Parameters
 
 open NumberField Fintype Ideal

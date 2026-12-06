@@ -9,11 +9,14 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 open Finset WeilData HeckeChar AlgHeckeChar AutChar HasWeight Unitary
 open scoped NumberField
 
-namespace New.Selmer
+namespace GoodTwists.Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
@@ -31,7 +34,7 @@ noncomputable def _root_.ClassField.CriticalPair.stickelbergerChar
 
 /-- The algebraic character is unramified at a place whose two conjugate
 places lie outside the allowed support. Formerly the bad-place criterion
-`New.Selmer.charUnramifiedAt_zpow_neg_of_notMem_badPlaces`. -/
+`Selmer.charUnramifiedAt_zpow_neg_of_notMem_badPlaces`. -/
 lemma _root_.ClassField.CriticalPair.charUnramifiedAt_zpow_neg_of_notMem_allowed
     {E : Type} [Field E] [CMType E] [WeilData E] {allowed : Set (FinPlace E)}
     {pointUpper : ℕ} {weightUpper : ℝ}
@@ -127,14 +130,14 @@ lemma _root_.ClassField.CriticalPair.stickelbergerChar_mul_invAvatar_frob
   rw [h_ν, h_τ]
   simp [heckeCoeff, toAlgebraic, mul_zpow, ← _root_.zpow_mul]
 
-/-- Take the class of the finite part of the given norm-one adele. Formerly `New.Selmer.finiteUnitaryClass`. -/
+/-- Take the class of the finite part of the given norm-one adele. Formerly `Selmer.finiteUnitaryClass`. -/
 noncomputable def _root_.GoodTwists.Selmer.finiteUnitaryClass
     {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (I : Finset (FinPlace E)) : unitary (𝔸 E) →* U1ClassGroup I :=
   (QuotientGroup.mk' _).comp
     (Unitary.map ⟨MonoidHom.snd _ _, by simp⟩).toMonoidHom
 
 /-- A Hilbert–90 representative gives the same class as the finite part.
-Formerly `New.Selmer.finiteUnitaryClass_eq_divStarClass`. -/
+Formerly `Selmer.finiteUnitaryClass_eq_divStarClass`. -/
 lemma _root_.GoodTwists.Selmer.finiteUnitaryClass_eq_divStarClass
     {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] (I : Finset (FinPlace E)) {x : unitary (𝔸 E)}
     {y : (𝔸f E)ˣ}
@@ -147,7 +150,7 @@ lemma _root_.GoodTwists.Selmer.finiteUnitaryClass_eq_divStarClass
   exact congrArg (QuotientGroup.mk' _) h
 
 /-- Every tame character has the corresponding base-change value on a Hilbert–90 representative.
-Formerly `New.Selmer.finPart_baseChange_eq_of_snd_eq_one`. -/
+Formerly `Selmer.finPart_baseChange_eq_of_snd_eq_one`. -/
 lemma _root_.ClassField.TameChar.finPart_baseChange_eq_of_snd_eq_one
     {E : Type} [Field E] [CMType E] {level : ℕ} (x : unitary (𝔸 E)) {y : (𝔸f E)ˣ}
     (hy : ((x / divStar (finIdeleIncl y) : unitary (𝔸 E)) : 𝔸 E).snd = 1)
@@ -160,7 +163,7 @@ lemma _root_.ClassField.TameChar.finPart_baseChange_eq_of_snd_eq_one
   simpa [field] using h_one
 
 /-- Raise a tame character to a power with a prescribed allowed support.
-Formerly `New.Data.TameChar.zpowOfAuxiliary`. -/
+Formerly `AdmissibleData.TameChar.zpowOfAuxiliary`. -/
 noncomputable abbrev _root_.ClassField.TameChar.zpowAt
     {E : Type} [Field E] [CMType E] {level : ℕ}
     (τ : ClassField.TameChar E level) (δ : ℤˣ) {I : Finset (FinPlace E)}
@@ -169,7 +172,7 @@ noncomputable abbrev _root_.ClassField.TameChar.zpowAt
   ⟨I, (⟨(τ.toAutChar, τ.tamePart), τ.hasWeight, hτ⟩ : tameChars I) ^ δ.1, h_star, h_coprime⟩
 
 /-- Read the supplied integral measure as a sum of classes of finite norm-one ideles.
-Formerly `New.Selmer.measureAtAuxiliaryModulus`. -/
+Formerly `Selmer.measureAtAuxiliaryModulus`. -/
 noncomputable def _root_.GoodTwists.Selmer.measureOfUnitaryPoints
     {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] {p : ℕ} [ThePrime p] (I : Finset (FinPlace E)) (δ : ℤˣ)
     {J : Type} [Fintype J] (u : J → unitary (𝔸 E)) (α : J → intQpBar p) :
@@ -187,7 +190,7 @@ conjugate. Let the residue characters of `τ` be trivial outside `I`, and let `�
 Galois character of `τ⁻¹`, be a character for `I` (`IsFromU1`): `ψ(Art x) = η(x / x̄)` for an idele
 class character `η` of modulus `I` trivial at the places over `p`. Then `ψ(Θ_I) = ι F(τ ^ δ)`, where
 `τ ^ δ` is regarded as a tame character of modulus `I` (`ClassField.TameChar.zpowAt`).
-Formerly `New.Selmer.exists_groupRingEval_eq_of_isIntegralMeasure`. -/
+Formerly `Selmer.exists_groupRingEval_eq_of_isIntegralMeasure`. -/
 lemma _root_.GoodTwists.Selmer.exists_groupRingEval_eq_of_isIntegralMeasure
     {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] [WeilData E]
     {p level : ℕ} [ThePrime p] [PadicIso p] [NeZero (p * level)]
@@ -415,7 +418,7 @@ theorem _root_.GoodTwists.Selmer.exists_stickelbergerSystem_β_le_and_norm_eq_of
 
 /-- The critical-point measures give a Stickelberger system. The norm formula
 uses the square at point one and the first power at all higher critical points.
-Formerly `New.Selmer.exists_stickelbergerSystem_β_le_and_norm_eq` checked the Euler exponents
+Formerly `Selmer.exists_stickelbergerSystem_β_le_and_norm_eq` checked the Euler exponents
 of both measures for the standard family. -/
 theorem _root_.GoodTwists.Selmer.exists_stickelbergerSystem_of_criticalTwistMeasures
     {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] [WeilData E]
@@ -468,7 +471,7 @@ lemma ellVal_le_of_norm_eq_mul_pow {x x₀ r : PadicAlgCl p} {i : ℕ} {c : ENNR
       _ ≤ c := by simp [ellVal]
 
 /-- A norm identity for evaluations of a Stickelberger system bounds the valuation
-of its ratio factor. Formerly `New.Selmer.exists_stickelbergerSystem_ellVal_ratio_le`
+of its ratio factor. Formerly `Selmer.exists_stickelbergerSystem_ellVal_ratio_le`
 applied this estimate to the standard critical ratios. -/
 lemma _root_.GoodTwists.Selmer.exists_stickelbergerSystem_ellVal_le_of_norm_eq
     {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] [WeilData E]
@@ -514,4 +517,4 @@ lemma _root_.GoodTwists.Selmer.exists_stickelbergerSystem_ellVal_le_of_criticalT
     (GoodTwists.Selmer.exists_stickelbergerSystem_of_criticalTwistMeasures
       h_outside hw hw_star hℓ hw_ne δ atLargerPoint atOne h_larger h_one)
 
-end New.Selmer
+end GoodTwists.Selmer

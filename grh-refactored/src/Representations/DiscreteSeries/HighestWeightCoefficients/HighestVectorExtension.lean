@@ -62,6 +62,7 @@ end MatrixAlgebra.IsBorelMatrix
 
 @[expose] public section
 
+
 section ExpSurjective
 
 open Matrix Complex Norms.L2Operator spectrum

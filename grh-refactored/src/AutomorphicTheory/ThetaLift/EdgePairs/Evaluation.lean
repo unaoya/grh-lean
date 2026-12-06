@@ -44,6 +44,11 @@ end ThetaLift.Seesaw.GradeZeroPart
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open Exchange
 
 noncomputable section
@@ -725,7 +730,7 @@ structure HasConsecutiveStrings (Y : Grading V N X s) (Y' : Grading V' N X' s')
   /-- The gradings `Y` and `Y'` have the same constant for the generic character. -/
   c_eq : Y'.genericConst = Y.genericConst
 
-/-- Data for two consecutive lifts Y → Y' → Y'' with consecutive strings
+/-- AdmissibleData for two consecutive lifts Y → Y' → Y'' with consecutive strings
 (`ThetaLift.Seesaw.HasConsecutiveStrings`) and `card ι + card ι''` even. It identifies the grade-zero part
 of V⁻ ⊕ V'' with X⁻ ⊕ X'' plus q hyperbolic planes, compatibly with U(X) × U(X₀) and with
 `stackedStringMap`. -/

@@ -40,7 +40,7 @@ Notions from other files:
 Source: new. Matched functions and same-section pairs, shown for this proof. Related work is listed
 in KeyTheorems.Exchange.ExchangeIdentity and sources in Lib.Adelic.Hecke.ClassSums.
 
-See `New.Exchange.ExplicitMatching.DefiniteExchange` and
+See `Exchange.ExplicitMatching.DefiniteExchange` and
 `KeyTheorems.Exchange.ExchangeIdentity` for related work. See `NumberTheory.NumberFields.Adelic.Hecke.ClassSums` for sources.
 -/
 

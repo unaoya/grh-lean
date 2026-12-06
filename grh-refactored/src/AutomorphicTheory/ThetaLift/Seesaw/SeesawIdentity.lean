@@ -28,6 +28,11 @@ open Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFiel
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.Seesaw

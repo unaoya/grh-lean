@@ -17,18 +17,24 @@ public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
 
 open AutomorphicForm DiscreteSeries MatrixAlgebra NumberFields SchurModule ThetaLift UnitaryGroups Weil
 
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+end Exchange
 
 @[expose] public section
 
-open New.Exchange DiscreteSeries.Exchange
+
+open ThetaLift
+
+
+open Rows
+
+open DiscreteSeries.Exchange
 
 noncomputable section
 
 /-! ## Branching pairing of interlacing weights of GL(n+1) and GL(n) -/
 
-namespace New.Exchange
+namespace Exchange
 open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix Finset Fintype «GL» Space Seesaw Real
@@ -57,7 +63,7 @@ lemma le_div_two_add_of_paramsCorrespond {γ γ' : InfinitePlace E → ℤ} {l :
   rw [abs_lt] at h_large
   omega
 
-end New.Exchange
+end Exchange
 
 namespace DiscreteSeries
 
@@ -102,7 +108,7 @@ lemma pathWeights_of_columnsFromHalves
   dsimp only [lastPathColumnsFromHalves]
   obtain ⟨h_first, h_above⟩ := columnsFromHalves_spec
     (fun _ ↦ (Set.range fun j ↦ card (ι j)).indicator (fun _ ↦ d)) h_gap
-    (New.Exchange.le_div_two_add_of_paramsCorrespond (h_edge 0 hm) (h_rank one_pos))
+    (Exchange.le_div_two_add_of_paramsCorrespond (h_edge 0 hm) (h_rank one_pos))
   exact pathWeights_of_columnMultiplicities _ lowerWeight upperWeight l
     h_rank h_above h_weight h_first h_edge
 

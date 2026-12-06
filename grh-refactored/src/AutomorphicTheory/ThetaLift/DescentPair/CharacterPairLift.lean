@@ -14,6 +14,11 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open Exchange
 
 noncomputable section
@@ -48,7 +53,7 @@ def arbitraryIndexEmbedding [h : Nonempty n] : Unit ↪ n := (nonempty_unit_embe
 /-! ### The data and the theta kernel -/
 
 variable (E n) in
-/-- Data for a lift from `U(1)` to the definite unitary group of rank `card n > 1`: two finite
+/-- AdmissibleData for a lift from `U(1)` to the definite unitary group of rank `card n > 1`: two finite
 families of finite places (`AutomorphicForm.LevelPlaces`), the chosen places, which give the level, and the
 places of the twist; row lengths `rowLength τ`; and a character of weight
 `-(rowLength τ + ⌊card n / 2⌋)` whose tame part is trivial off these places. -/

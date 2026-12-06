@@ -1,7 +1,7 @@
 module
 
 public import Foundations.Analysis.General.Analysis.LogEstimates
-public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
+public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 public import KeyTheorems.PoincareMap.RealPlace.Basic.VolumeBounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic

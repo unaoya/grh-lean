@@ -43,6 +43,11 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open PoincareMap
 
 noncomputable section
@@ -146,7 +151,7 @@ the factors at `S` and its conjugates, and `SchurModule.hookNumber` is the squar
 vector of a weight.
 -/
 
-namespace New
+namespace ThetaLift
 
 open Matrix Fintype ComplexConjugate MeasureTheory Fock Complex SiegelWeil Rows Finset MulAction
   Space Subgroup
@@ -395,6 +400,6 @@ lemma _root_.ThetaLift.LValueData.inner_pairLift_self_eq_L [WeilData E]
     ← X.levelEulerCorrection_eq_twistNorm_pow, Set.top_eq_univ, Set.top_eq_univ]
   field_simp
 
-end New
+end ThetaLift
 
 end

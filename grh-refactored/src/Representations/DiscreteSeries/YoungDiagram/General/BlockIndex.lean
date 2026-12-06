@@ -8,6 +8,7 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 open Fintype

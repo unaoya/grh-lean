@@ -14,10 +14,10 @@ forms.
 * `ThetaLift.Rows.negativeColumnInclusionKernel`: the linear kernel with an inclusion datum and a
   polynomial in the columns of sign `-1`. For a descent pair, `ThetaLift.DescentPair.secondFactorKernel`
   uses the square of the chosen modulus.
-* `New.Rows.kernelVector`: the vector of conjugate kernels for a basis of polynomials in the columns
+* `ThetaLift.Rows.kernelVector`: the vector of conjugate kernels for a basis of polynomials in the columns
   of sign `-1`. It is used for `V°`.
-* `New.Rows.kernelClassSum`: the kernel with the polynomial of a vector `y h` in the columns of sign
-  `1`, summed over the classes `h` of level `New.Rows.rowFixingLevel`. It is used for `V″`.
+* `ThetaLift.Rows.kernelClassSum`: the kernel with the polynomial of a vector `y h` in the columns of sign
+  `1`, summed over the classes `h` of level `ThetaLift.Rows.rowFixingLevel`. It is used for `V″`.
 
 `AutomorphicForm.fockLetters` and `AutomorphicForm.letterPoly` substitute the sum of the variables at
 basis vectors of a given sign and number.
@@ -38,6 +38,10 @@ the prescribed residue rows and columns.
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open Exchange
 
@@ -93,7 +97,7 @@ lemma secondFactorKernel_apply (z : r ↪ m) (g : G E O.signs) (x : Gf E m)
 
 end ThetaLift.DescentPair
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 section MemberKernels
@@ -143,7 +147,7 @@ lemma mem_rowFixingLevel_iff {c : Type} (S : LevelPlaces E)
   · rintro ⟨k, h_cols, h_rows, rfl⟩
     exact ⟨k, ⟨h_cols, h_rows⟩, rfl⟩
 
-/-- The sum, over the classes h of level `New.Rows.rowFixingLevel` for `w` and `e`, of the theta
+/-- The sum, over the classes h of level `ThetaLift.Rows.rowFixingLevel` for `w` and `e`, of the theta
 kernel of (W, I_m) at (g, h), with the characters `O.charW` of W and `b` of I_m. The polynomial is
 that of y(h) in the columns of sign `1`. The datum `Exchange.columnDatum` at `σ` modulo `ϖ² Q` is
 `χ (det of the rows e of σ)` if `w σ ≡ w (1; 0)` modulo `ϖ²` and `0` otherwise, where `χ`, the
@@ -167,6 +171,6 @@ lemma kernelClassSum_smul {a : Type}
 
 end MemberKernels
 
-end New.Rows
+end ThetaLift.Rows
 
 end

@@ -76,11 +76,15 @@ open CyclotomicTower Real
 
 @[expose] public section
 
+open ThetaLift
+
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 open scoped Classical in
 /-- The allowed loss is `primeLossByKind` for the standard data, with diagram error
@@ -101,6 +105,6 @@ def gainExponent (p : ℕ) : ℤ :=
   ⌊ThetaFunction.gainAtPrime P.d p D.m D.k D.a D.aPlaces (fun e ↦ D.placeOfInt (-p ^ e)) D.weight
     - D.allowedLoss p⌋
 
-end New.Data
+end AdmissibleData
 
 end

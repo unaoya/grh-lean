@@ -12,6 +12,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 namespace GoodTwists.Selmer
@@ -28,7 +31,7 @@ lemma LiftLevel.IsCommonInertiaOrder.of_le {E : Type} [Field E] [NumberField E]
   pow_sub_one_dvd i d hd hd_le := h.pow_sub_one_dvd i d hd (hd_le.trans h_rank)
 
 /-- A short positive exponent times a power of the coefficient prime cannot be
-divisible by the tame order. Formerly `New.Selmer.not_q₂_dvd_mul_pow_mul`. -/
+divisible by the tame order. Formerly `Selmer.not_q₂_dvd_mul_pow_mul`. -/
 lemma not_q₂_dvd_mul_pow_mul {P : Parameters} {stage p maxRank liftCount j t : ℕ} [ThePrime p]
     (h_size : liftCount * (4 * maxRank + 2) < 2 ^ stage)
     (hj : j ∈ Set.Icc 1 liftCount) (ht : t ∈ Set.Icc 1 (4 * maxRank + 2)) (b : ℕ) :
@@ -52,14 +55,14 @@ lemma not_q₂_dvd_mul_pow_mul {P : Parameters} {stage p maxRank liftCount j t :
     ((Nat.coprime_pow_primes stage b hq_prime Fact.out hqp).dvd_mul_left.1 h_pow_dvd)
 
 /-- The size bound gives avoidance of all the short tame powers at once.
-Formerly `New.Data.avoidsShortTamePowers`. -/
+Formerly `AdmissibleData.avoidsShortTamePowers`. -/
 lemma avoidsShortTamePowers_of_mul_lt {P : Parameters} {stage p maxRank liftCount : ℕ} [ThePrime p]
     (h_size : liftCount * (4 * maxRank + 2) < 2 ^ stage) :
     AvoidsShortTamePowers (P.q₂ stage) p maxRank liftCount :=
   fun _ hj _ ht b ↦ not_q₂_dvd_mul_pow_mul h_size hj ht b
 
 /-- The tame character has the required order for the given level.
-Formerly `New.Data.hasLiftTameOrder`. -/
+Formerly `AdmissibleData.hasLiftTameOrder`. -/
 lemma hasLiftTameOrder_of_orderOf_eq {E : Type} [Field E] [NumberField E]
     {P : Parameters} {stage : ℕ} {level : LiftLevel E}
     {χ : (w : FinPlace E) → MulChar (ResField w) ℂ}
@@ -79,7 +82,7 @@ variable {P : Parameters} {stage : ℕ} {a : 𝓞 (P.E stage)} {q : Fin 2 → �
 
 include h_split h_norm in
 /-- The prime divisors of the generator define a split level.
-Formerly `New.Data.liftLevel_isSplit`. -/
+Formerly `AdmissibleData.liftLevel_isSplit`. -/
 lemma liftLevel_isSplit_of_generator (h_injective : Function.Injective q) :
     (⟨q, {w | a ∈ w.asIdeal}⟩ : LiftLevel (P.E stage)).IsSplit where
   levelPrime_prime i := Fact.out
@@ -101,7 +104,7 @@ lemma liftLevel_isSplit_of_generator (h_injective : Function.Injective q) :
 
 include h_split h_norm in
 /-- The product of residue group orders is a common inertia order up to the
-allowed rank. Formerly `New.Data.liftLevel_commonInertiaOrder`. -/
+allowed rank. Formerly `AdmissibleData.liftLevel_commonInertiaOrder`. -/
 lemma liftLevel_commonInertiaOrder_of_generator {maxRank rank : ℕ} (h_rank : maxRank ≤ rank) :
     (⟨q, {w | a ∈ w.asIdeal}⟩ : LiftLevel (P.E stage)).IsCommonInertiaOrder maxRank
       (residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) rank) where

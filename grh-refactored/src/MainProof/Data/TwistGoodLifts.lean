@@ -26,11 +26,13 @@ public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
 The theta lift on the good form space.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
+
+namespace AdmissibleData
 
 /-!
 ## Lifts, ramified pairs, main pairs and regular families
@@ -43,7 +45,7 @@ section FitTwists
 
 open Set Selmer
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The principal-level theta lift for the tame character `ϑ` and index `j`, restricted to
 the good forms. It takes forms on the hermitian space `W_j = D.spaceW j` of rank `D.r` to forms on the
@@ -58,4 +60,4 @@ noncomputable abbrev goodLift (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : �
 
 end FitTwists
 
-end New.Data
+end AdmissibleData

@@ -50,6 +50,7 @@ end AutomorphicForm.DiscreteSeries
 
 @[expose] public section
 
+
 section KernelVanishing
 
 open MeasureTheory Complex BoundedContinuousFunction

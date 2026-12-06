@@ -27,17 +27,19 @@ public import MainProof.Data.RamificationProjection
 The seesaw constant scales the Poincaré map before projecting its translates to the good part.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 variable (g₀ : GInf D.E (D.signsY 0))
   (t₀ : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
@@ -55,6 +57,6 @@ lemma range_projectedPoincareAt (s : D.chosenGL) :
   simp [projectedPoincareAt, AutomorphicForm.projectedPoincareMapAt,
     LinearMap.range_comp, LinearMap.range_smul]
 
-end New.Data
+end AdmissibleData
 
 end

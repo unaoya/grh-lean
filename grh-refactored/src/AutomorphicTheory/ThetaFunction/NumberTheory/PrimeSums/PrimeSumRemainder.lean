@@ -27,11 +27,13 @@ open ClassField CyclotomicTower ThetaFunction
 
 @[expose] public section
 
+open ThetaFunction
+
 noncomputable section
 
 open Real Finset
 
-namespace New
+namespace ThetaFunction
 
 variable {d : ℕ} [Fact d.Prime] {q : ℕ}
 
@@ -353,6 +355,6 @@ abbrev _root_.ThetaFunction.totalRemainder {Φ : Type} [Mul Φ] (d a : ℕ) [Fac
     (placeOfInt : ℤ → Φ) (weight : Φ → ℕ) (aPlaces : Finset Φ) (mainTerm : ℝ) : ℝ :=
   ∑ τ ∈ aPlaces, (weightedPrimeSum d a placeOfInt weight a τ - mainTerm)
 
-end New
+end ThetaFunction
 
 end

@@ -42,8 +42,8 @@ Known; see `KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm` for sou
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+end Exchange
 namespace Weil.Exchange.SplitTameChar
 end Weil.Exchange.SplitTameChar
 
@@ -76,11 +76,11 @@ its analytic continuation. -/
 def lSharp (z : ℝ) : ℝ := ‖𝔠.character.L 𝔠.ramifiedPlaces z‖ * ∏ w : 𝔠.ramifiedPlaces,
   (w.val.q : ℝ) ^ (z - 1 / 2)
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.SplitTameChar in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.SplitTameChar in
 theorem _root_.Weil.Exchange.SplitTameChar.weight_ne_zero (𝔠 : SplitTameChar E μ) : μ ≠ 0 := fun h ↦
   (𝔠.weight_pos (Classical.arbitrary _)).ne' (congrFun h _)
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.SplitTameChar in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.SplitTameChar in
 /-- The partial `L`-function of a split tame character has no zero on `[1, ∞)`, because the weight
 of the character is not zero. -/
 theorem _root_.Weil.Exchange.SplitTameChar.L_ne_zero {z : ℝ} (hz : 1 ≤ z) : 𝔠.character.L 𝔠.ramifiedPlaces z ≠ 0 :=

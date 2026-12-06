@@ -10,6 +10,7 @@ open MatrixAlgebra MatrixAlgebra.Exchange NumberFields.Exchange
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries
@@ -66,8 +67,8 @@ lemma gridSignsAt_true_zero {I : Type} {r k t : ℕ} (number : I ≃ Fin r)
       Sum.elim (gridSignsAt number k t 0 false 0 0) 1 := by
   ext1 (x | x)
   · rfl
-  · have h_sign : New.Data.entrySign 0 0 (r + (finOneEquiv.symm x : ℕ) + 1 - k) = 1 := by
-      simp [New.Data.entrySign_eq_ite, Nat.even_iff.1 h_even]
+  · have h_sign : AdmissibleData.entrySign 0 0 (r + (finOneEquiv.symm x : ℕ) + 1 - k) = 1 := by
+      simp [AdmissibleData.entrySign_eq_ite, Nat.even_iff.1 h_even]
     exact h_sign
 
 /-- Up to the last stage, diagonal matching preserves the signs of the small

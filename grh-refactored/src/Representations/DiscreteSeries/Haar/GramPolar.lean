@@ -40,6 +40,7 @@ end MatrixAlgebra.IsHermitianInvolution
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries

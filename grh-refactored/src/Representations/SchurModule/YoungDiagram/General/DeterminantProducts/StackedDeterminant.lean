@@ -12,6 +12,7 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace SchurModule.Rows

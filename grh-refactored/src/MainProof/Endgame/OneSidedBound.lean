@@ -20,23 +20,27 @@ Notions from other files:
 * `primeRemainder d q x`: the remainder `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - c_q`.
   Here `λ(n) = Λ(n) (1 - chiK d n)` for `n ≡ 1` modulo `q` and `0` otherwise, with `chiK d` the
   Legendre symbol modulo `d`, and `c_q = re (logDerivMean d q 1)`.
-* `Data P`: admissible data, among them the scales `x`, `x₁`, `b`, `a = x b`, the number of lifts
+* `AdmissibleData P`: admissible data, among them the scales `x`, `x₁`, `b`, `a = x b`, the number of lifts
   `m` and two finite sets of places of a number field, `Φ_a = D.aPlaces` and `Φ_b = D.bPlaces`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil CyclotomicTower GoodTwists
 
 @[expose] public section
+
+open GoodTwists.Selmer Selmer Selmer
+
+open ThetaLift.Rows
 
 open DirichletCharacter Filter Finset Metric Real ZMod
 open scoped Topology
 
-namespace New
+section
 
 /-! ### Auxiliary facts on floors and congruences -/
 
 /-- For `y ≥ 2` and `-1 ≤ t ≤ 0` we have `⌊y⌋ ^ t ≤ 2 y ^ t`, since `y / 2 ≤ ⌊y⌋`. -/
-private lemma natFloor_rpow_le_two_mul_rpow {y t : ℝ} (hy : 2 ≤ y) (ht_ge : -1 ≤ t) (ht_le : t ≤ 0) :
+private lemma ClassField.natFloor_rpow_le_two_mul_rpow {y t : ℝ} (hy : 2 ≤ y) (ht_ge : -1 ≤ t) (ht_le : t ≤ 0) :
     (⌊y⌋₊ : ℝ) ^ t ≤ 2 * y ^ t := by
   have hy_pos : 0 < y := two_pos.trans_le hy
   have h_half : y / 2 ≤ ⌊y⌋₊ := by linarith [Nat.lt_floor_add_one y]
@@ -51,7 +55,7 @@ private lemma natFloor_rpow_le_two_mul_rpow {y t : ℝ} (hy : 2 ≤ y) (ht_ge : 
 
 /-- If `q₀ > 0` is even and `d ≡ q₀ / 2 - 1` modulo `q₀`, then `q₀` divides `2 (d + 1)` but not
 `d + 1`. This is the form of the congruence in `Parameters`. -/
-private lemma dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ} (hq₀_pos : 0 < q₀) (hq₀_even : 2 ∣ q₀)
+private lemma ClassField.dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ} (hq₀_pos : 0 < q₀) (hq₀_even : 2 ∣ q₀)
     (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1 := by
   obtain ⟨q, rfl⟩ := hq₀_even
   have h_half : 2 * q / 2 - 1 + 1 = q := by omega
@@ -64,7 +68,7 @@ private lemma dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ} (hq₀_pos : 0 < 
     exact Nat.not_dvd_of_pos_of_lt (by omega) (by omega)
 
 /-- `d ≡ q₀ / 2 - 1 [MOD q₀]` iff `q₀ ∣ 2 * (d + 1) ∧ ¬ q₀ ∣ d + 1` for positive even `q₀`. -/
-private lemma modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ}
+private lemma ClassField.modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ}
     (hq₀ : 0 < q₀) (hq₀_even : 2 ∣ q₀) :
     (d ≡ q₀ / 2 - 1 [MOD q₀]) ↔ q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1 := by
   refine ⟨dvd_two_mul_succ_and_not_dvd_succ hq₀ hq₀_even, fun ⟨hdiv, hnot⟩ ↦ ?_⟩
@@ -94,19 +98,19 @@ private lemma modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ {q₀ d :
 `(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and `log log b ≥ 10¹² P.constantBound`, and an
 integer `m = D.m` in `[√x, 2 √x]`. For `c = #Φ_a / #Φ_b` we have
 `R_{q₀}(x) ≤ φ(q₀) c (log b)^5 / m + (R_{q₀}(x₁) - c R₁(x₁))`. -/
-private lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
+private lemma AdmissibleData.primeRemainder_le {P : Parameters} (D : AdmissibleData P) :
     primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * ((#D.aPlaces : ℝ) / #D.bPlaces) * D.logB ^ 5 / D.m +
       (primeRemainder P.d P.q₀ D.x₁ - #D.aPlaces / #D.bPlaces * primeRemainder P.d 1 D.x₁) := by
   -- Write `R_{q₀}(x)` through the total remainder, divide the main inequality by `m a #Φ_b`, and
   -- use `f = φ(q₀) #Φ_a`, where `Φ_a = D.aPlaces` and `Φ_b = D.bPlaces`.
-  have hm : (0 : ℝ) < D.m := Data.HasLogBound.pos D
-  have ha : (0 : ℝ) < D.a := Data.HasLogBound.pos D
-  have h_logB_pos : 0 < D.logB := Data.HasLogBound.pos D
+  have hm : (0 : ℝ) < D.m := AdmissibleData.HasLogBound.pos D
+  have ha : (0 : ℝ) < D.a := AdmissibleData.HasLogBound.pos D
+  have h_logB_pos : 0 < D.logB := AdmissibleData.HasLogBound.pos D
   have h_aPlaces_card : #D.aPlaces = towerDeg D.towerExp :=
     Parameters.card_placeClass_eq_one_eq_towerDeg (P := P) (P.q₀.dvd_mul_right (towerDeg D.towerExp))
   have h_aPlaces_pos : (0 : ℝ) < #D.aPlaces := by
     rw [h_aPlaces_card]
-    exact Data.HasLogBound.pos D
+    exact AdmissibleData.HasLogBound.pos D
   -- The lower bound on the number of b-places ensures the denominator #Φ_b is positive.
   have h_card : (#D.aPlaces : ℝ) ≤ #D.bPlaces * D.logB := by
     rw [h_aPlaces_card]
@@ -114,12 +118,12 @@ private lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
   have h_bPlaces_pos : (0 : ℝ) < #D.bPlaces :=
     (mul_pos_iff_of_pos_right h_logB_pos).1 (h_aPlaces_pos.trans_le h_card)
   have h_main : D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 / D.m :=
-    (le_div_iff₀' hm).2 (star_inequality D)
+    (le_div_iff₀' hm).2 (AdmissibleData.star_inequality D)
   have h_remainder : D.totalRemainder =
       D.a * (#D.bPlaces * (primeRemainder P.d P.q₀ D.x - primeRemainder P.d P.q₀ D.x₁) +
         #D.aPlaces * primeRemainder P.d 1 D.x₁) := by
-    simpa only [Data.totalRemainder, Data.mainPrimeSum, Data.aPlaces] using
-      New.sum_classOne_weightedPrimeSum_sub_logMean_eq P D.towerExp D.a D.bPlaces D.weight
+    simpa only [AdmissibleData.totalRemainder, AdmissibleData.mainPrimeSum, AdmissibleData.aPlaces] using
+      ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq P D.towerExp D.a D.bPlaces D.weight
         (x := D.x) (x₁ := D.x₁) ⟨exp_pos _, D.le_of_hasLogBound⟩
         ⟨exp_pos _, D.le_of_hasLogBound⟩ D.placeClass_of_mem_bPlaces D.cast_weight
   calc primeRemainder P.d P.q₀ D.x
@@ -137,7 +141,7 @@ private lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
 
 /-- `R_q(x₁) - c R₁(x₁) ≤ exp (-t) (3 + 12c)` for some integer `x₁` with
 `log x₁ ∈ [t - 1, t²]`, whenever `t` is large and `c ∈ [0, exp t]`. -/
-private lemma eventually_exists_window_primeRemainder_sub_mul_le
+private lemma ClassField.eventually_exists_window_primeRemainder_sub_mul_le
     {d q : ℕ} [Fact d.Prime] [NeZero q] (hd : d ≠ 2) (h_cop : q.Coprime d) :
     ∀ᶠ t : ℝ in atTop, ∀ c ∈ Set.Icc 0 (exp t), ∃ x₁ : ℕ, log x₁ ∈ Set.Icc (t - 1) (t ^ 2) ∧
       primeRemainder d q x₁ - c * primeRemainder d 1 x₁ ≤ exp (-t) * (3 + 12 * c) := by
@@ -217,7 +221,7 @@ private lemma eventually_exists_window_primeRemainder_sub_mul_le
 
 /-- For `0 < δ < 1/100` and all large integers `x`, the remainder satisfies
 `R_{q₀}(x) ≤ (32 φ(q₀) + 1) x^(-1/2 + 6δ)`. -/
-private lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (hδ : 0 < δ)
+private lemma ClassField.eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (hδ : 0 < δ)
     (hδ_lt : δ < 1 / 100) :
     ∀ᶠ x : ℕ in atTop,
       primeRemainder P.d P.q₀ x ≤ (32 * P.q₀.totient + 1) * (x : ℝ) ^ (-1 / 2 + 6 * δ) := by
@@ -246,8 +250,8 @@ private lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (
           gcongr
       _ = (x : ℝ) ^ (δ / 6) := by rw [← rpow_mul_natCast hx_pos.le]; congr 1; ring
   -- (i) Take the cutoff where both inputs and the scale estimates hold.
-  have h_data_ready := eventually_exists_data_with_common_place_ratio P hδ hδ_lt
-  have h_window_ready := hT.eventually (eventually_exists_window_primeRemainder_sub_mul_le hd_ne h_cop)
+  have h_data_ready := AdmissibleData.eventually_exists_data_with_common_place_ratio P hδ hδ_lt
+  have h_window_ready := hT.eventually (ClassField.eventually_exists_window_primeRemainder_sub_mul_le hd_ne h_cop)
   have h_sqrt : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (1 / 2 : ℝ)) atTop atTop :=
     (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp tendsto_natCast_atTop_atTop
   have h_sqrt_ready := h_sqrt.eventually_ge_atTop 15
@@ -274,8 +278,8 @@ private lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (
     linarith
   have hhi : log x₁ ≤ (x : ℝ) ^ (δ / 6) := hx₁.2.trans h_square
   obtain ⟨D, hDx, hDx₁, hB, hm, h_ratio⟩ := h_data x₁ hlo hhi
-  have hDx' : D.x = x := by rw [Data.x, D.exp_logX, hDx]
-  have hDx₁' : D.x₁ = x₁ := by rw [Data.x₁, D.exp_logX₁, hDx₁]
+  have hDx' : D.x = x := by rw [AdmissibleData.x, D.exp_logX, hDx]
+  have hDx₁' : D.x₁ = x₁ := by rw [AdmissibleData.x₁, D.exp_logX₁, hDx₁]
   -- (iv) At the integer point, R_q₀(x) ≤ (32 φ(q₀) + 1) x^(-1/2 + 6δ).
   have h_tail : exp (-t) * (3 + 12 * c) ≤ (x : ℝ) ^ τ := by
     have h_exp : exp (-t) ≤ (x : ℝ) ^ (-1 : ℝ) := by
@@ -296,7 +300,7 @@ private lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (
       _ ≤ (x : ℝ) ^ τ := rpow_le_rpow_of_exponent_le hx_one (by dsimp only [τ]; linarith)
   have h_bound := D.primeRemainder_le
   rw [h_ratio, hDx', hDx₁'] at h_bound
-  have hB_pos : 0 < D.logB := Data.HasLogBound.pos D
+  have hB_pos : 0 < D.logB := AdmissibleData.HasLogBound.pos D
   have h_power : (x : ℝ) ^ δ * (2 * (x : ℝ) ^ δ) ^ 5 / √(x : ℝ) =
       32 * (x : ℝ) ^ τ := by
     rw [sqrt_eq_rpow, mul_pow]
@@ -321,7 +325,7 @@ private lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (
 /-- **One-sided bound.** Let `q₀ > 0` be a multiple of `1680`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be
 a prime, and let `ε > 0`. Then `R = primeRemainder d q₀` satisfies `R(y) ≤ y ^ (-1/2 + ε)` for all
 large real `y`. -/
-private theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀) {d : ℕ}
+private theorem ClassField.eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀) {d : ℕ}
     [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε) := by
   let P : Parameters :=
@@ -330,7 +334,7 @@ private theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq
       dvd_q₀ := hq₀
       d_prime := hd_prime.out
       q₀_dvd_and_not_dvd :=
-        (modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ (NeZero.pos q₀) (by omega)).1 hd }
+        (ClassField.modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ (NeZero.pos q₀) (by omega)).1 hd }
   -- It suffices to prove the bound with `7 δ` in place of `ε`, for `0 < δ < 1/100`.
   obtain ⟨δ, hδ, hδ_lt, hδε⟩ : ∃ δ > (0 : ℝ), δ < 1 / 100 ∧ 7 * δ ≤ ε := by
     refine ⟨min (1 / 200) (ε / 7), by positivity, ?_, ?_⟩
@@ -343,7 +347,7 @@ private theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq
   have h_large : ∀ᶠ y : ℝ in atTop, 2 * C + 12 ≤ y ^ δ :=
     (tendsto_rpow_atTop hδ).eventually_ge_atTop (2 * C + 12)
   -- (i) Apply the integer estimate at x = ⌊y⌋.
-  filter_upwards [tendsto_nat_floor_atTop.eventually (eventually_primeRemainder_natCast_le P hδ hδ_lt),
+  filter_upwards [tendsto_nat_floor_atTop.eventually (ClassField.eventually_primeRemainder_natCast_le P hδ hδ_lt),
     h_large, eventually_ge_atTop 2] with y h_int hy_large hy
   let x := ⌊y⌋₊
   have hy_one : 1 ≤ y := one_le_two.trans hy
@@ -363,7 +367,7 @@ private theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq
       exact add_le_add h_integer le_rfl
     _ ≤ C * (2 * y ^ τ) + 12 * y ^ τ := by
       gcongr
-      exact natFloor_rpow_le_two_mul_rpow hy hτ_ge hτ_le
+      exact ClassField.natFloor_rpow_le_two_mul_rpow hy hτ_ge hτ_le
     _ = (2 * C + 12) * y ^ τ := by ring
     -- (vi) Absorb the constant into the spare exponent δ.
     _ ≤ y ^ δ * y ^ τ := by gcongr
@@ -372,7 +376,7 @@ private theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq
 
 /-- Dirichlet L-functions modulo a positive multiple of `1680` do not vanish in
 `re s > 1/2`, with `s ≠ 1` for a principal character. -/
-private theorem LFunction_ne_zero_of_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀)
+private theorem ClassField.LFunction_ne_zero_of_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀)
     (χ : DirichletCharacter ℂ q₀) {s₀ : ℂ} (hs₀ : 1 / 2 < s₀.re) (h_pole : χ ≠ 1 ∨ s₀ ≠ 1) :
     χ.LFunction s₀ ≠ 0 := by
   obtain ⟨m, rfl⟩ := hq₀
@@ -399,8 +403,8 @@ private theorem LFunction_ne_zero_of_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero
     have h_exp : β - 1 = -1 / 2 + (β - 1 / 2) := by ring
     rw [hd₀_eq] at hd
     rw [h_exp]
-    exact eventually_primeRemainder_le_rpow (dvd_mul_right 1680 m) hd (sub_pos.2 hβ)
-  exact LFunction_ne_zero_of_primeRemainder_le (by omega) hd₀_cop hβ h_bound χ hs₀_ne hβs₀
+    exact ClassField.eventually_primeRemainder_le_rpow (dvd_mul_right 1680 m) hd (sub_pos.2 hβ)
+  exact ClassField.LFunction_ne_zero_of_primeRemainder_le (by omega) hd₀_cop hβ h_bound χ hs₀_ne hβs₀
 
 /-- **Main theorem**, in half-plane form: no Dirichlet `L`-function vanishes in `re s > 1/2`
 (with `s ≠ 1` for a principal character). -/
@@ -410,9 +414,9 @@ theorem grh : DirichletLNonvanishingRightOfHalf := by
   have h_induced_pole : χ.changeLevel (dvd_mul_left q 1680) ≠ 1 ∨ s₀ ≠ 1 := by
     simpa only [ne_eq, changeLevel_eq_one_iff] using h_pole
   have h_induced : (χ.changeLevel (dvd_mul_left q 1680)).LFunction s₀ ≠ 0 :=
-    LFunction_ne_zero_of_half_lt_re_of_1680_dvd (dvd_mul_right 1680 q) _ hs₀ h_induced_pole
+    ClassField.LFunction_ne_zero_of_half_lt_re_of_1680_dvd (dvd_mul_right 1680 q) _ hs₀ h_induced_pole
   -- Inducing multiplies `L(s, χ)` by finitely many factors `1 - χ(p) p ^ (-s)`.
   rw [LFunction_changeLevel _ χ h_pole] at h_induced
   exact left_ne_zero_of_mul h_induced
 
-end New
+end

@@ -60,15 +60,17 @@ The Schrödinger operator supplies the direct lift at the level prime. The
 chain character and the norm bounds control its comparison with the Up operator.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaFunction
 
 @[expose] public section
 
-local instance {P : Parameters} (D : Data P) [PadicPlace D.N] :
+open Selmer
+
+local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
   P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
 
-namespace New.Data
+namespace AdmissibleData
 
 open scoped TensorProduct
 
@@ -78,7 +80,7 @@ section ChainAtLevel
 
 open Finset Real IsSplitLevel SemilocalField
 
-variable {P : Parameters} (D : Data P) (ϑ : ClassField.TameChar D.E (D.M * D.N)) [PadicPlace D.N]
+variable {P : Parameters} (D : AdmissibleData P) (ϑ : ClassField.TameChar D.E (D.M * D.N)) [PadicPlace D.N]
 
 local notation "Σ_N" => P.conjugateInducedPlaces D.towerExp D.N
 
@@ -153,6 +155,6 @@ end WeightBound
 
 end ChainAtLevel
 
-end New.Data
+end AdmissibleData
 
 end

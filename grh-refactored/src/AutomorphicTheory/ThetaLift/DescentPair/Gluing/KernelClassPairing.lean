@@ -17,6 +17,10 @@ Source: undetermined.
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 namespace ThetaLift.Rows
 
 section KernelPairing

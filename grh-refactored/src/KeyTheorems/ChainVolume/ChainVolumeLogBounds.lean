@@ -15,6 +15,13 @@ open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductF
 
 @[expose] public section
 
+
+open ThetaLift.Exchange
+
+open ThetaLift.Rows
+
+open Rows
+
 namespace ThetaLift
 
 open Finset

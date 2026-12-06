@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.Data.IntegralBesselGroup -- shake: keep
+public import KeyTheorems.PoincareMap.BesselSeriesData.IntegralBesselGroup -- shake: keep
 
 /-!
 # Strong approximation for the Bessel unipotent

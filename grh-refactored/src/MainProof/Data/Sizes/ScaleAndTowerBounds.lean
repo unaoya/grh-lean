@@ -9,15 +9,17 @@ For admissible data, this file compares the logarithmic scales and bounds the de
 field and the auxiliary integer `q₂` using the exponent of the tower.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
+
+namespace AdmissibleData
 
 open Real Set Parameters
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-! ### Scales and the exponent of the tower -/
 
@@ -95,4 +97,4 @@ lemma q₂_le : (P.q₂ D.towerExp : ℝ) ≤ D.x ^ (33 * (P.q₀ * P.d)) := by
         (mul_le_mul_of_nonneg_right (by exact_mod_cast h_exponent) hq.le)
     _ = D.x ^ (33 * (P.q₀ * P.d)) := by simp [q, ← exp_nat_mul, mul_right_comm]
 
-end New.Data
+end AdmissibleData

@@ -18,9 +18,10 @@ p-adic sigma function, 2017; Schneider–Teitelbaum, p-adic Fourier theory, 2001
 Integral structures on p-adic Fourier theory, 2016.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
 
 open Finset MvPowerSeries ComplexConjugate Real IsUltrametricDist Fintype Nat Finsupp
 

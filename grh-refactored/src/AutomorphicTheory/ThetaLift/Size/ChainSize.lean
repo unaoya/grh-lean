@@ -21,6 +21,9 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift
@@ -39,7 +42,7 @@ def jetMapConjugateExponentAt {Φ : Type} [Fintype Φ]
 
 end ThetaLift
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 open Finset Real in
 /-- For a single translate the coefficient bound is one. The Schur term of

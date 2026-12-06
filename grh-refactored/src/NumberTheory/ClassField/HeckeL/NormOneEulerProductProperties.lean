@@ -11,6 +11,7 @@ open ClassField NumberFields Finset Complex Real
 
 @[expose] public section
 
+
 variable {E : Type*} [Field E] [CMType E] {e : NumberField.InfinitePlace E → ℤ} {ν : AutChar E}
 
 open ClassField.AutChar

@@ -14,6 +14,9 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries FormalSeries Matr
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Kernel
 
 open Exchange IsSplitLevel SemilocalField Space
@@ -32,7 +35,7 @@ noncomputable abbrev translatedSchrodingerOpAt (g : Gf E n) (g' : Gf E n') :
   LinearMap.llcomp ℂ _ _ _ (k.ω (g, g')) ∘ₗ schrodingerOpAt (N := N)
 
 /-- The lift formed by attaching the matrix function at the split places `S` to the datum `v`
-and translating it by the finite points `g`, `g'`. The earlier name `New.Data.liftAtN` refers
+and translating it by the finite points `g`, `g'`. The earlier name `AdmissibleData.liftAtN` refers
 to its use at the level prime with the points that change the bases of the lattices. -/
 noncomputable def liftAtSplitPlaces (g : Gf E n) (g' : Gf E n')
     (v : ((stdSpace E n).hom (stdSpace E n')).finitePart) :

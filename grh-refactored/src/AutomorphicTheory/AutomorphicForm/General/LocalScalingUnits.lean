@@ -12,11 +12,18 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
 noncomputable section
+
+namespace AdmissibleData
+end AdmissibleData
 
 namespace AutomorphicForm
 end AutomorphicForm
-namespace New.Data
+namespace AutomorphicForm
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 open AutomorphicForm
 
 open NumberField Valued
@@ -25,7 +32,7 @@ variable {E : Type} [Field E] [CMType E]
 
 /-- In a field of prime cardinality `q`, some natural residue less than `q` has the full
 multiplicative order of the unit group. -/
-lemma exists_natCast_orderOf_eq_natCard_units {F : Type*} [Field F] [Fintype F]
+lemma _root_.AdmissibleData.exists_natCast_orderOf_eq_natCard_units {F : Type*} [Field F] [Fintype F]
     {q : ℕ} (hq : q.Prime) (h_card : Fintype.card F = q) :
     ∃ a : ℕ, a < q ∧ (a : F) ≠ 0 ∧ orderOf (a : F) = Nat.card Fˣ := by
   let _ : NeZero q := ⟨hq.ne_zero⟩
@@ -38,7 +45,7 @@ lemma exists_natCast_orderOf_eq_natCard_units {F : Type*} [Field F] [Fintype F]
   exact ⟨t.val, t.val_lt, ht ▸ u.ne_zero, by rw [ht, orderOf_units, hu]⟩
 
 /-- A natural number whose residue at `w` is nonzero defines a local unit with that value. -/
-noncomputable def localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (a : ResField w) ≠ 0) :
+noncomputable def _root_.AdmissibleData.localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (a : ResField w) ≠ 0) :
     (LocInt w).unitGroup :=
   let h_unit : IsUnit (a : LocInt w) := (IsLocalRing.residue_ne_zero_iff_isUnit _).mp
     (by rw [map_natCast]; exact ha)
@@ -46,7 +53,7 @@ noncomputable def localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (
 
 /-- The image of the natural-number local unit in the residue-field unit group has the order of
 the original residue. -/
-lemma orderOf_localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (a : ResField w) ≠ 0) :
+lemma _root_.AdmissibleData.orderOf_localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (a : ResField w) ≠ 0) :
     orderOf ((LocInt w).unitGroupToResidueFieldUnits (localUnitOfNatResidueNeZero w a ha)) =
       orderOf (a : ResField w) := by
   rw [← orderOf_units]
@@ -56,7 +63,7 @@ lemma orderOf_localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (a : 
 
 /-- Dividing the idele of a local unit by its conjugate gives an integral adele with value one
 away from the indicated place and its conjugate. -/
-lemma divStar_locIdele_mem_Ô_and_eq_one (w : FinPlace E) (x : (LocInt w).unitGroup) :
+lemma _root_.AdmissibleData.divStar_locIdele_mem_Ô_and_eq_one (w : FinPlace E) (x : (LocInt w).unitGroup) :
     (divStar (locIdele w x)).val ∈ Ô E ∧
       ∀ u : FinPlace E, u ≠ w → star u ≠ w → (divStar (locIdele w x)).val u = 1 := by
   have h_idele {y : (LocField w)ˣ} (hy : v y.val = 1) (u : FinPlace E) :
@@ -68,7 +75,7 @@ lemma divStar_locIdele_mem_Ô_and_eq_one (w : FinPlace E) (x : (LocInt w).unitGr
 
 /-- At a split place `w`, the local component of the norm-one idele from `x` has the same order
 modulo `w` as the residue of `x`. -/
-lemma valuation_divStar_locIdele_pow_sub_one_lt_one_iff (w : FinPlace E)
+lemma _root_.AdmissibleData.valuation_divStar_locIdele_pow_sub_one_lt_one_iff (w : FinPlace E)
     (x : (LocInt w).unitGroup) (h_split : star w ≠ w) (i : ℕ) :
     v ((divStar (locIdele w x)).val w ^ i - 1) < 1 ↔
       orderOf ((LocInt w).unitGroupToResidueFieldUnits x) ∣ i := by
@@ -79,7 +86,8 @@ lemma valuation_divStar_locIdele_pow_sub_one_lt_one_iff (w : FinPlace E)
       fun h ↦ residue_eq_iff_valuation_sub_lt_one.1 (Units.ext_iff.1 h)⟩
   simpa [coe_divStar, ← map_inv, h_split, ← WithZero.exp_add] using h_order
 
-end New.Data
+end
+end AutomorphicForm
 namespace AutomorphicForm
 end AutomorphicForm
 

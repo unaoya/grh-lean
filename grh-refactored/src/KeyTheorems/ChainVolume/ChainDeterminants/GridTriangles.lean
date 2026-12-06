@@ -20,12 +20,23 @@ For the lower grid, the square coefficients have the indicated critical-value ra
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm New ClassField DiscreteSeries Fintype MatrixAlgebra NumberFields
+open Analysis AutomorphicForm ClassField DiscreteSeries Fintype MatrixAlgebra NumberFields
   SchurModule ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
-open Exchange New.Exchange
+
+open Weil
+
+open ThetaLift
+
+open ThetaLift.Exchange
+
+open Exchange
+
+open Rows
+
+open Exchange ThetaLift.Exchange
 
 noncomputable section
 
@@ -332,6 +343,8 @@ end Representation
 open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
 
 namespace Exchange
+open ThetaLift.Exchange
+open ThetaLift.Exchange
 
 /-- `iteratedNextDatum Ψ 0 = Ψ` and `iteratedNextDatum Ψ (n + 1) = nextDatum (iteratedNextDatum Ψ n)`
 extend a datum by one block in each index at every step. -/
@@ -394,7 +407,7 @@ private theorem IsEdgeFamily.exists_adjoint_finiteDatum
       ∀ (t : I) (y : S.Form (typeKernel l s)) (x : T.Form (k' false)),
         inner ℂ x (modLift S T (a t) Φ (Ψ t) (typeKernel l s) (k' false) y) =
           inner ℂ (modTransposedLift S.neg T (oppositeChar (a t)) Φ' (Ψ' t)
-            (k' false) (typeKernel l (-s)) x) (New.formNegEquiv S l y) := by
+            (k' false) (typeKernel l (-s)) x) (ThetaLift.formNegEquiv S l y) := by
   obtain ⟨α, hα⟩ := h_neg.exists_lift_eq_realConv (Φ.map (starRingEnd ℂ))
   exact ⟨fun t ↦ adjointThetaDatum S T (k' true) α (Ψ t),
     fun t ↦ h_edge.inner_modLift_eq_inner_modTransposedLift S T h_neg hα t (Ψ t)⟩
@@ -652,7 +665,7 @@ private lemma exists_inner_modReversedLift_eq_of_reversed_edges
   intro M
   let Q := flipPoly t s (Φ'.map conj)
   have hQ : flipPoly s t (MvPolynomial.map conj Q) = Φ' :=
-    New.Data.flipPoly_map_conj_involutive s t Φ'
+    AdmissibleData.flipPoly_map_conj_involutive s t Φ'
   let turn (v : MFoldTwist E level k) := kernelSwapFactor (M v) S T (a v n) (a v m)
   obtain ⟨h_turn_modulus, h_turn_ne, h_turn⟩ :=
     kernelSwapFactor_spec_of_twistPlaces w e apart S T (fun v ↦ a v n) (fun v ↦ a v m)
@@ -840,18 +853,18 @@ private lemma formNegEquiv_transport_formRep
     {s : N → ℤˣ} {S : Space E N s} {T : Space E N (-s)} (h : S.neg = T)
     (l : InfinitePlace E → N → ℤ) (g : Gf E N) (x : S.Form (FormKernel.ofHC l s)) :
     let step := Eq.ndrec (motive := fun U : Space E N (-s) ↦
-      S.Form (FormKernel.ofHC l s) ≃ₗᵢ[ℂ] U.Form (FormKernel.ofHC l (-s))) (New.formNegEquiv S l) h
+      S.Form (FormKernel.ofHC l s) ≃ₗᵢ[ℂ] U.Form (FormKernel.ofHC l (-s))) (ThetaLift.formNegEquiv S l) h
     step (S.formRep (FormKernel.ofHC l s) g x) = T.formRep (FormKernel.ofHC l (-s)) g (step x) := by
   subst T
-  exact New.formNegEquiv_formRep S l g x
+  exact ThetaLift.formNegEquiv_formRep S l g x
 
 private lemma formIsometryOfEq_transport_formNegEquiv
     {E N : Type} [Field E] [CMType E] [WeilData E] [Fintype N] [DecidableEq N]
     {s : N → ℤˣ} {S : Space E N s} {T : Space E N (-s)} (h : S.neg = T)
     (l : InfinitePlace E → N → ℤ) (x : S.Form (FormKernel.ofHC l s)) :
     let step := Eq.ndrec (motive := fun U : Space E N (-s) ↦
-      S.Form (FormKernel.ofHC l s) ≃ₗᵢ[ℂ] U.Form (FormKernel.ofHC l (-s))) (New.formNegEquiv S l) h
-    formIsometryOfEq h.symm (typeKernel l (-s)) (step x) = New.formNegEquiv S l x := by
+      S.Form (FormKernel.ofHC l s) ≃ₗᵢ[ℂ] U.Form (FormKernel.ofHC l (-s))) (ThetaLift.formNegEquiv S l) h
+    formIsometryOfEq h.symm (typeKernel l (-s)) (step x) = ThetaLift.formNegEquiv S l x := by
   subst T
   rfl
 
@@ -921,7 +934,7 @@ private theorem gridTriangleRowIsometry_formRep (i : ℕ) (g : Gf E (Node 0)) (x
 omit [Nonempty A] in
 private theorem gridTriangleRowIsometry_opposite (i : ℕ) (x : FormAt 0 0) :
     formIsometryOfEq (h_opposite i) (typeKernel (param i 0) (-sgn i 0)) (row (i + 1) x) =
-      New.formNegEquiv (G i 0) (param i 0) (row i x) :=
+      ThetaLift.formNegEquiv (G i 0) (param i 0) (row i x) :=
   formIsometryOfEq_transport_formNegEquiv (h_opposite i).symm (param i 0) (row i x)
 
 private theorem exists_gridTriangle
@@ -1068,7 +1081,7 @@ private theorem exists_gridTriangle
             (kernel i 1 false) (typeKernel (param i 0) (-sgn i 0)) x :=
       formIsometryOfEq_modTransposedLift (h_opposite i) (G i 1) (leftChar ϑ i)
         (Φ i 0) (q ϑ) (typeKernel (param i 0) (-sgn i 0)) (kernel i 1 false) x
-    have h_row : toOpposite (row (i + 1) y) = New.formNegEquiv (G i 0) (param i 0) (row i y) :=
+    have h_row : toOpposite (row (i + 1) y) = ThetaLift.formNegEquiv (G i 0) (param i 0) (row i y) :=
       gridTriangleRowIsometry_opposite (k := k) (t := t) (halfGap := halfGap)
         number z weight G h_opposite i y
     have h_pair := inner_formIsometryOfEq (h_opposite i) (typeKernel (param i 0) (-sgn i 0))
@@ -1162,11 +1175,11 @@ private theorem exists_gridTriangle
         (fun ϑ : Twists ↦ lowLeftChar ϑ i) true
         (fun ϑ ↦ by
           simpa only [lowLeftChar, lowLeftWeight, sub_eq_add_neg, Pi.neg_apply, Bool.not_false] using
-            @New.oppositeChar_hasWeight E _ _ _ (lowRightChar ϑ i) (lowNode (j + 1)) _ _ _
+            @ThetaLift.oppositeChar_hasWeight E _ _ _ (lowRightChar ϑ i) (lowNode (j + 1)) _ _ _
               (right_hasWeight ϑ i (lowNode (j + 1))))
         (fun ϑ ↦ by
           simpa only [lowLeftChar, lowLeftWeight, sub_eq_add_neg, Pi.neg_apply, Bool.not_false] using
-            @New.oppositeChar_hasWeight E _ _ _ (lowRightChar ϑ i) (lowNode j) _ _ _
+            @ThetaLift.oppositeChar_hasWeight E _ _ _ (lowRightChar ϑ i) (lowNode j) _ _ _
               (right_hasWeight ϑ i (lowNode j)))
         (by simpa only [negIf] using! (h_leftParams i j hj).symm)
       simpa only [revPoly, sub_eq_add_neg, Pi.neg_apply, negIf] using h

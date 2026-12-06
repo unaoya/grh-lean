@@ -28,10 +28,10 @@ public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 /-!
 # Products span
 
-For admissible data D (`New.Data`) and 1 ≤ j ≤ m, let 𝖥_i = `New.Data.traceDatumCarrierPeriod j i` be the functions
-on the unitary group of W_j = `New.Data.spaceW j`, one for each choice i, and let θ° be the theta
-kernel of (W_j, V°). A good form (`New.Data.GoodForm`) is a form of principal level at the chosen
-places in the image of the idempotent `New.Data.e₀`. We show that a good form y on W_j with
+For admissible data D (`AdmissibleData`) and 1 ≤ j ≤ m, let 𝖥_i = `AdmissibleData.traceDatumCarrierPeriod j i` be the functions
+on the unitary group of W_j = `AdmissibleData.spaceW j`, one for each choice i, and let θ° be the theta
+kernel of (W_j, V°). A good form (`AdmissibleData.GoodForm`) is a form of principal level at the chosen
+places in the image of the idempotent `AdmissibleData.e₀`. We show that a good form y on W_j with
 ∫ y(g) 𝖥_i(g) θ°(g, ·) dg = 0 for all i is zero.
 
 We write λ₁(g) for the first minimum `UnitaryGroups.Space.firstMinimum` of the lattice at g, cut off at 1, |h|
@@ -62,12 +62,12 @@ Steps 1 and 3 use only the carrier and the point where the approximation is take
   with the kernel θ°.
 
 Notions from other files:
-* `New.Data.b`: The large scale b of the data, the weight at the b-places, as a real number.
+* `AdmissibleData.b`: The large scale b of the data, the weight at the b-places, as a real number.
 * `ThetaLift.kernelSeparationExponent`: The number n_* = 2ft³, where f is the number of infinite places of E and t = 5r.
-* `New.Data.SecondFactorIndex`: The index set of V°: the r indices of W_j and t − 9m − 1 − r further
+* `AdmissibleData.SecondFactorIndex`: The index set of V°: the r indices of W_j and t − 9m − 1 − r further
   ones.
 * `Exchange.CarrierIndex`: The index set of the space S of signature (2m, m).
-* `New.Data.conjHolomorphicWeight`, `New.Data.kernelWeight`: The weights u of the conjugate of y and
+* `AdmissibleData.conjHolomorphicWeight`, `AdmissibleData.kernelWeight`: The weights u of the conjugate of y and
   u° of θ° on W_j. The 𝖥_i have the weight u − u°.
 
 ## Relation to the literature
@@ -84,18 +84,28 @@ Related work: J.-S. Li, Non-vanishing theorems for the cohomology of certain ari
 interpretation of Eisenstein series, 2012.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil ChainVolume
 
 @[expose] public section
 
+open Selmer
+
 open Exchange
 
-namespace New.Data
+open Exchange
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
+
+open Exchange
+
+namespace AdmissibleData
 
 /-!
 ## Approximation by combinations of the 𝖥_i away from the cusps
 
-Here S is the space of signature (2m, m), W̃ = W_j ⊕ (E^j)⁻ ⊕ E^(3m−j) is `New.Data.paddedSpace`,
+Here S is the space of signature (2m, m), W̃ = W_j ⊕ (E^j)⁻ ⊕ E^(3m−j) is `AdmissibleData.paddedSpace`,
 W♭ = E^(6m+1), and P = `Exchange.paddedMinorProd` is the fixed polynomial on (S, W̃).
 -/
 
@@ -103,7 +113,7 @@ section NaturalFormNear
 
 open NumberField Matrix MvPolynomial Finset Norms.L2Operator Rows Fock WeilData Fintype Prod Sum
 
-variable {P : Parameters} {D : Data P} (j : D.LiftIndex)
+variable {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex)
 
 local notation "rowSpace" => signedSpace D.E (D.signsW j)
 
@@ -184,7 +194,7 @@ the vanishing pairings give a vanishing integral over the real group.
 
 /-- The carrier tail bound uses the rank of the carrier and the parameter bound
 `2 * ⌊5 * D.b⌋₊ + card (CarrierIndex D.m)` at every infinite place. -/
-private noncomputable def carrierHolomorphicMinorTailIntegralBound (D : Data P) : ℝ :=
+private noncomputable def carrierHolomorphicMinorTailIntegralBound (D : AdmissibleData P) : ℝ :=
   holomorphicMinorTailIntegralBound (card (CarrierIndex D.m))
     (kernelSeparationExponent D.f D.t)
     (fun _ : D.Φ ↦ 2 * ⌊5 * D.b⌋₊ + card (CarrierIndex D.m))
@@ -203,7 +213,7 @@ local notation "paddedMinorFactorCount(" w ")" =>
 
 /-- The standard row rank satisfies `9 * D.m + 3 ≤ card D.RowIndex`, the extra rank
 needed for the first factor in the carrier splitting. -/
-lemma nine_mul_m_add_three_le_card_rowIndex (D : Data P) :
+lemma nine_mul_m_add_three_le_card_rowIndex (D : AdmissibleData P) :
     9 * D.m + 3 ≤ card D.RowIndex := by
   rw [D.card_rowIndex]
   have h_rank := D.r_add_one
@@ -212,13 +222,13 @@ lemma nine_mul_m_add_three_le_card_rowIndex (D : Data P) :
   omega
 
 /-- The row rank and the padding satisfy `card D.RowIndex + 3 * D.m ≤ D.t`. -/
-private lemma card_rowIndex_add_three_mul_m_le_t (D : Data P) :
+private lemma card_rowIndex_add_three_mul_m_le_t (D : AdmissibleData P) :
     card D.RowIndex + 3 * D.m ≤ D.t := by
   rw [D.card_rowIndex]
   grind
 
 /-- The separation gap and the ambient rank satisfy `holomorphicKernelGap f t + t ≤ halfGap`. -/
-private lemma holomorphicKernelGap_add_t_le_halfGap (D : Data P) :
+private lemma holomorphicKernelGap_add_t_le_halfGap (D : AdmissibleData P) :
     holomorphicKernelGap D.f D.t + D.t ≤ D.halfGap := by
   rw [holomorphicKernelGap, kernelSeparationExponent_eq]
   exact D.nat_le_of_hasLogBound
@@ -248,29 +258,29 @@ private lemma paddedTotalDegree_le :
     (card (FirstFactorIndex D.RowIndex D.m j)) (two_mul_paddedMinorFactorCount_le j)).trans h_scale
 
 /-- The product of the carrier tail bounds is nonnegative. -/
-private lemma carrierHolomorphicMinorTailIntegralBound_nonneg (D : Data P) :
+private lemma carrierHolomorphicMinorTailIntegralBound_nonneg (D : AdmissibleData P) :
     0 ≤ carrierHolomorphicMinorTailIntegralBound D := by
   unfold carrierHolomorphicMinorTailIntegralBound holomorphicMinorTailIntegralBound
     formalDegreeTailIntegralBound
   positivity
 
 /-- The base `b` of the standard data is at least `2^25`. -/
-private lemma two_pow_twentyFive_le_b (D : Data P) : (2 : ℝ) ^ 25 ≤ D.b :=
+private lemma two_pow_twentyFive_le_b (D : AdmissibleData P) : (2 : ℝ) ^ 25 ≤ D.b :=
   D.le_of_hasLogBound
 
 /-- The standard rank bound `t` is at least `14`. -/
-private lemma fourteen_le_t (D : Data P) : 14 ≤ D.t :=
+private lemma fourteen_le_t (D : AdmissibleData P) : 14 ≤ D.t :=
   D.nat_le_of_hasLogBound
 
 /-- The standard upper bound for the formal-degree factor is
 `2000 * (t + (2 * (5 * b) + t) + 1)^6 ≤ b^7`. -/
-private lemma formalDegreeFactor_le_b_pow_seven (D : Data P) :
+private lemma formalDegreeFactor_le_b_pow_seven (D : AdmissibleData P) :
     (2000 * ((D.t : ℝ) + (2 * (5 * D.b) + D.t) + 1) ^ 6 : ℝ) ≤ D.b ^ 7 :=
   D.le_of_hasLogBound
 
 /-- The tail bound for rank `n ≤ t` and entry bound `2 * ⌊5b⌋₊ + n` is at most `b^d`
 at the standard parameters. -/
-private lemma holomorphicMinorTailIntegralBound_const_le_pow (D : Data P) {n : ℕ}
+private lemma holomorphicMinorTailIntegralBound_const_le_pow (D : AdmissibleData P) {n : ℕ}
     (hn : n ≤ D.t) :
     holomorphicMinorTailIntegralBound n (kernelSeparationExponent D.f D.t)
       (fun _ : D.Φ ↦ 2 * ⌊5 * D.b⌋₊ + n) ≤ D.b ^ kernelSeparationExponent D.f D.t := by
@@ -281,7 +291,7 @@ private lemma holomorphicMinorTailIntegralBound_const_le_pow (D : Data P) {n : �
   grw [Nat.floor_le (by positivity), hn]
 
 /-- At the standard parameters, the carrier tail bound is at most `b^d`. -/
-private lemma carrierHolomorphicMinorTailIntegralBound_le_pow (D : Data P) :
+private lemma carrierHolomorphicMinorTailIntegralBound_le_pow (D : AdmissibleData P) :
     carrierHolomorphicMinorTailIntegralBound D ≤ D.b ^ kernelSeparationExponent D.f D.t := by
   have h_rank : card (CarrierIndex D.m) ≤ D.t := by
     simp only [Fintype.card_sum, Fintype.card_fin]
@@ -290,7 +300,7 @@ private lemma carrierHolomorphicMinorTailIntegralBound_le_pow (D : Data P) :
   exact holomorphicMinorTailIntegralBound_const_le_pow D h_rank
 
 /-- At degree at most `b * √b`, the base of the kernel error is at most `(b^10)⁻¹`. -/
-private lemma kernelApproximationBase_le_inv_b_pow_ten (D : Data P) :
+private lemma kernelApproximationBase_le_inv_b_pow_ten (D : AdmissibleData P) :
     100 * (D.b * √D.b + 2 * (2 * kernelSeparationExponent D.f D.t : ℕ)) /
       (D.b ^ 6) ^ 2 ≤ (D.b ^ 10)⁻¹ := by
   rw [kernelSeparationExponent_eq]
@@ -427,7 +437,7 @@ theorem exists_uniformCarrierPeriodApproximation (bases : Exchange.ShortRowBases
     (fun _ ↦ D.m) (fun w ↦ D.m - detColumns w) Q
   let a : AutChar D.E := upsilonU1 ^ D.m
   let χ := carrierChar D.chiZero D.m D.t D.k D.gap j
-  let Ψ (g : X) := New.Rows.averagedKernelDatum (S := S) (paddedSpace j)
+  let Ψ (g : X) := ThetaLift.Rows.averagedKernelDatum (S := S) (paddedSpace j)
     a χ untwistedSquareModulus Q g₁ (ι g.val)
   let K (g : X) (x : GInf D.E (1 ⊕ᵥ -1 : CarrierIndex D.m → ℤˣ))
       (y : GInf D.E (padSigns D.m j (D.signsW j))) :=
@@ -558,9 +568,9 @@ end NaturalFormNear
 
 open NumberField Matrix MvPolynomial Finset Norms.L2Operator Rows Fock WeilData Fintype Prod Sum
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 local notation "untwistedSquareModulus" =>
   AutomorphicForm.LevelPlaces.levelModulus (D.levelPlaces ClassField.TameChar.one) 2 false
 
-end New.Data
+end AdmissibleData

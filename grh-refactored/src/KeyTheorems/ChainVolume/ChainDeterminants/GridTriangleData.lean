@@ -17,6 +17,10 @@ Source: undetermined.
 
 @[expose] public section
 
+
+open ThetaLift.Exchange
+
+
 noncomputable section
 
 namespace ThetaLift.Exchange
@@ -93,6 +97,11 @@ def gridTriangleLift {level : ℕ} (number : A ≃ Fin r) (z : Bool) (weight : I
 abbrev gridTriangleGLCard (M : Modulus E) (n : ℕ) : ℕ :=
   card (GL (Index n) M.ResidueRing)
 
+/-- The finite general linear group contains its identity. -/
+instance gridTriangleGLCard_neZero (M : Modulus E) (n : ℕ) :
+    NeZero (gridTriangleGLCard (A := A) (t := t) (z := z) M n) :=
+  ⟨Fintype.card_ne_zero⟩
+
 /-- The forms at the initial node invariant under the corner level. -/
 def gridTriangleBase (number : A ≃ Fin r) (z : Bool) (weight : InfinitePlace E → ℕ)
     (G : ∀ i n, Space E (GridNodeIndex A t z 0 n) (gridSignsAt number k t i z 0 n))
@@ -112,7 +121,7 @@ def gridTriangleRowStep (number : A ≃ Fin r) (z : Bool) (weight : InfinitePlac
         S.Form (FormKernel.ofHC
           (gridTriangleParameter (k := k) (t := t) (halfGap := halfGap) number z weight (i + 1) 0)
           (gridSignsAt number k t (i + 1) z 0 0)))
-    (New.formNegEquiv (G i 0) (gridTriangleParameter (k := k) (t := t) (halfGap := halfGap) number z weight i 0))
+    (ThetaLift.formNegEquiv (G i 0) (gridTriangleParameter (k := k) (t := t) (halfGap := halfGap) number z weight i 0))
     (h_opposite i).symm
 
 /-- Transport from the initial node to the first column of row `i`. -/

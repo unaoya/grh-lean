@@ -16,6 +16,11 @@ open AutomorphicForm ClassField CyclotomicTower Fintype NumberFields ProductForm
 
 @[expose] public section
 
+
+open Exchange
+
+open Rows
+
 open Real
 
 namespace ThetaLift

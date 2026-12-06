@@ -15,6 +15,7 @@ open ComplexConjugate Finset Fintype U Norms.L2Operator
 
 @[expose] public section
 
+
 namespace UnitaryGroups
 
 /-- Form the archimedean point from the stationary positions for the actual parameters on the

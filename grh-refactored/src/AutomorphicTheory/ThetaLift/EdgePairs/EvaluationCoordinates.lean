@@ -23,6 +23,9 @@ open AutomorphicForm ClassField DiscreteSeries NumberFields ThetaLift UnitaryGro
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.Seesaw

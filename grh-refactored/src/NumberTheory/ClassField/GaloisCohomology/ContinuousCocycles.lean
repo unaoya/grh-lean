@@ -47,6 +47,7 @@ end NumberFields.QZ
 
 @[expose] public section
 
+
 namespace ClassField
 
 variable {G O : Type _} [CommRing O] (B : Type*) [AddCommGroup B] [Module O B]

@@ -4,7 +4,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import Representations.SchurModule.YoungDiagram.Sizes.SourceColumnBounds
 public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
-public import KeyTheorems.PoincareMap.Data.BesselLocalBounds
+public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLocalBounds
 public import KeyTheorems.PoincareMap.RealPlace.LocalAverageData
 public import Representations.DiscreteSeries.Character.FormalDegree -- shake: keep
 public import MainProof.LowerBound.SpanningAuxiliaryForms.SteepNumbering
@@ -46,25 +46,25 @@ public import KeyTheorems.PoincareMap.BesselPoincare.LocalBesselSystems
 # Filling data from admissible data, with Bessel systems at the real places
 
 The filling theorem is stated for abstract data (`PoincareMap.BesselSeriesData`). This file builds such data from
-admissible data D (`New.Data`). At each real place it constructs a Bessel system of the type fixed
+admissible data D (`AdmissibleData`). At each real place it constructs a Bessel system of the type fixed
 by D. It then assembles these systems, the relevant primes and places, and the level `D.levelX 0`
 into the filling data. It identifies that level with the preimage of the level K(M) of
 `PoincareMap.BesselSeriesData.principalLevel`: here M = p₀ p₁, and K(M) includes a congruence modulo π.
 
 ## Main definitions and results
 
-* `New.Data.besselSystemWithAverage`: the Bessel function at a real place, with its normalisation,
+* `AdmissibleData.besselSystemWithAverage`: the Bessel function at a real place, with its normalisation,
   Schur's bound, decay, cut and local bounds. That its coordinates are orthonormal is
   `PoincareMap.BesselSystem.orthonormal`, in `KeyTheorems.PoincareMap.RealPlace.Orthonormality`.
-* `New.Data.filling`: the prime `New.Data.N`, the primes p₀, p₁ (field `levelPrime`) with their
+* `AdmissibleData.filling`: the prime `AdmissibleData.N`, the primes p₀, p₁ (field `levelPrime`) with their
   chosen places, the level `D.levelX 0` and a Bessel system at each infinite place.
-* `New.Data.levelX_zero_eq_comap`: the level `D.levelX 0` is the preimage of the principal
+* `AdmissibleData.levelX_zero_eq_comap`: the level `D.levelX 0` is the preimage of the principal
   congruence subgroup K(M), that is `PoincareMap.BesselSeriesData.principalLevel`.
 
 Notions from other files:
-* `Seesaw.principalIdeleOfNormEq D.piN_mul_star`: the principal finite idele of `π`, where `N = π π̄`; `New.Data.piNPlaces` is
+* `Seesaw.principalIdeleOfNormEq D.piN_mul_star`: the principal finite idele of `π`, where `N = π π̄`; `AdmissibleData.piNPlaces` is
   the set of places dividing `π`.
-* `New.Data.piM`: the conjugate of the integer `D.piMBar` of norm `p₀ p₁`; the chosen places are its
+* `AdmissibleData.piM`: the conjugate of the integer `D.piMBar` of norm `p₀ p₁`; the chosen places are its
   prime divisors.
 
 ## Congruence notation
@@ -91,15 +91,19 @@ Related work: Petersson, Über die Entwicklungskoeffizienten der automorphen For
 trace formula for GSp(4), 2025.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
 open PoincareMap
 
-namespace New.Data
+namespace AdmissibleData
 
 /-!
 ## Bessel systems at the real places
@@ -113,7 +117,7 @@ section BesselSystemExists
 open MeasureTheory Matrix Finset Fintype Filling BesselSeriesData RealPlace DiscreteSeries Norms.L2Operator CStarRing
   MatrixOrder ConjAct
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- An orthonormal frame with the signs of `Y₀`, using the order of its initial indices. -/
 noncomputable instance unitarySignFrameY : UnitarySignFrame D.shape (D.signsY 0 ·) :=
@@ -259,7 +263,7 @@ section FillingData
 
 open Real Parameters Nat
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 instance : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) where
   out := by
@@ -269,8 +273,8 @@ instance : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) where
 
 /-- The filling data `PoincareMap.BesselSeriesData` attached to the admissible data D. They record the prime N, the
 idele of π (in the field `piN`), the primes p₀, p₁ with chosen places, `deltaE`, and Bessel systems
-constructed by `New.Data.besselSystemWithAverage`. The type of these systems is stated in
-`New.Data.isDiscreteSeriesBessel_filling_besselSystem`. -/
+constructed by `AdmissibleData.besselSystemWithAverage`. The type of these systems is stated in
+`AdmissibleData.isDiscreteSeriesBessel_filling_besselSystem`. -/
 noncomputable def filling : BesselSeriesData D.E D.shape :=
   let h_mod := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
   letI := isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
@@ -299,7 +303,7 @@ noncomputable def filling : BesselSeriesData D.E D.shape :=
       -- The primes `D.levelPrime 0` and `D.levelPrime 1` are distinct, so their product divides `r`
       -- iff both do.
       have h_prod : ↑(D.levelPrime 0 * D.levelPrime 1) ∣ r ↔ ∀ i : Fin 2, ↑(D.levelPrime i) ∣ r := by
-        have h_cop : (D.levelPrime 0).Coprime (D.levelPrime 1) := by grind [coprime_primes, Data]
+        have h_cop : (D.levelPrime 0).Coprime (D.levelPrime 1) := by grind [coprime_primes, AdmissibleData]
         simpa using ⟨fun h ↦ ⟨dvd_of_mul_right_dvd h, dvd_of_mul_left_dvd h⟩,
           fun ⟨h₀, h₁⟩ ↦ h_cop.cast.mul_dvd h₀ h₁⟩
       rw [h_prod, Sigma.forall]
@@ -367,4 +371,4 @@ lemma levelX_zero_eq_comap :
 
 end FillingData
 
-end New.Data
+end AdmissibleData

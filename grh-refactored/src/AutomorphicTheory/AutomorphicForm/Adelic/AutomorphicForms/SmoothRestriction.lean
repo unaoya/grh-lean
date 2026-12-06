@@ -17,6 +17,7 @@ open NumberFields
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 variable {G Γ V : Type*} [Group G] [Group Γ] [AddCommGroup V] [Module ℂ V] [TopologicalSpace G]

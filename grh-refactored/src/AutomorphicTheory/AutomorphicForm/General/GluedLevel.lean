@@ -48,6 +48,7 @@ end UnitaryGroups.Grading
 
 @[expose] public section
 
+
 open PoincareMap
 
 namespace AutomorphicForm

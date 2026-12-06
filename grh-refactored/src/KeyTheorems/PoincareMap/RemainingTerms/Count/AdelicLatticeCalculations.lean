@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.RemainingTerms.Data.Data
+public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.TermAndPairLattices
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 
 /-!

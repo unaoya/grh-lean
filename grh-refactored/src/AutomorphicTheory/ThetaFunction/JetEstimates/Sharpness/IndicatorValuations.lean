@@ -14,9 +14,10 @@ indicator data at the given modulus. The maximum over residue classes bounds the
 and a class attaining that maximum supplies the coefficient in the sharpness argument.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil Weil
 
 @[expose] public section
+
 
 open Finset MvPowerSeries ComplexConjugate Real IsUltrametricDist Fintype Nat Finsupp
 
@@ -110,7 +111,7 @@ lemma exists_integral_isThetaFunction_twelveTaylor_eq {P : Parameters} {p : ℕ}
       ((taylorAtZero f).subst (linearSeries (copyForm (i, b, ())))).map ιₚ =
         rename (copyEmbedding b)
           ((taylorVia ιₚ f).subst (linearSeries (P.resolutionForms (p := p) s w i))) :=
-    Data.map_subst_linearSeries_copy f (fun τ ↦ P.periodFactor s * conj (NumberFields.Φ τ (w i))) b
+    AdmissibleData.map_subst_linearSeries_copy f (fun τ ↦ P.periodFactor s * conj (NumberFields.Φ τ (w i))) b
   have h_subst (x : J × Fin 12 × Unit) : PowerSeries.HasSubst (linearSeries (copyForm x)) :=
     .of_constantCoeff_zero (constantCoeff_linearSeries _)
   simp only [h_taylor, h_monomial, PowerSeries.subst_mul (h_subst _),

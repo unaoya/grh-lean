@@ -52,13 +52,13 @@ Notions from other files:
 Source: new. Tied traces, the ideal of tied relations and the dictionary at one auxiliary place,
 shown for this proof.
 
-See `New.GoodTwists.FirstOrder.AuxiliaryPrimeTie` for related work.
+See `GoodTwists.FirstOrder.AuxiliaryPrimeTie` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Patching
-end New.Patching
+namespace GoodTwists.Patching
+end GoodTwists.Patching
 namespace Selmer.Patching.TaylorWilesPlaces
 end Selmer.Patching.TaylorWilesPlaces
 namespace Selmer.Patching.TaylorWilesPlaces.LocalChoice
@@ -70,6 +70,9 @@ end Selmer.Patching.BaseLevel.IsGalRepTwist
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 open Pi Fintype Polynomial Nat Group Submodule ComplexOrder
@@ -79,54 +82,54 @@ attribute [local instance low] Fintype.ofFinite
 -- Ring homomorphisms are additive and multiplicative: the direct instances are tried first.
 attribute [local instance 1100] RingHomClass.toAddMonoidHomClass MonoidHomClass.toMulHomClass
 
-namespace New
+namespace GoodTwists
 namespace Patching
 open AutomorphicForm.Patching Selmer.Patching
-end New.Patching
+end GoodTwists.Patching
 namespace Selmer.Patching.BaseLevel
-open New.Patching
+open Patching
 end Selmer.Patching.BaseLevel
-namespace New.Patching
+namespace GoodTwists.Patching
 end Patching
-end New
-namespace New
+end GoodTwists
+namespace GoodTwists
 namespace Patching
 open AutomorphicForm.Patching Selmer.Patching
-end New.Patching
+end GoodTwists.Patching
 namespace Selmer.Patching.BaseLevel
-open New.Patching
+open Patching
 namespace IsGalRepTwist
 end IsGalRepTwist
 end Selmer.Patching.BaseLevel
-namespace New.Patching
+namespace GoodTwists.Patching
 end Patching
-end New
-namespace New
+end GoodTwists
+namespace GoodTwists
 namespace Patching
 open AutomorphicForm.Patching Selmer.Patching
-end New.Patching
+end GoodTwists.Patching
 namespace Selmer.Patching.TaylorWilesPlaces
-open New.Patching
+open Patching
 end Selmer.Patching.TaylorWilesPlaces
-namespace New.Patching
+namespace GoodTwists.Patching
 end Patching
-end New
-namespace New
+end GoodTwists
+namespace GoodTwists
 namespace Patching
 open AutomorphicForm.Patching Selmer.Patching
-end New.Patching
+end GoodTwists.Patching
 namespace Selmer.Patching.TaylorWilesPlaces
-open New.Patching
+open Patching
 namespace LocalChoice
 end LocalChoice
 end Selmer.Patching.TaylorWilesPlaces
-namespace New.Patching
+namespace GoodTwists.Patching
 end Patching
-end New
+end GoodTwists
 
 namespace GoodTwists
 namespace Patching
-section  -- declarations of `New.Patching.TaylorWilesPlaces`
+section  -- declarations of `Patching.TaylorWilesPlaces`
 open Selmer.Patching.TaylorWilesPlaces
 open AutomorphicForm.Patching Selmer.Patching
 open Selmer.Patching.TaylorWilesPlaces
@@ -135,7 +138,7 @@ open Valued
 
 variable {E J : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Algebra E Ω] {m : ℕ}
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces in
 /-- A local choice at one auxiliary place `w = Q.place j`: a uniformiser `ϖ`, a unit `tameUnit` and
 a logarithm `ind` on the units of the residue field, fitted to the Frobenius element `φ` and the
 tame generator `γ` of the Frobenius datum `Q.frobData j`. Here `Q` is a family of places, no two
@@ -161,7 +164,7 @@ structure _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice (Q : TaylorWilesP
   /-- The logarithm of the residue of `tameUnit` is `1`. -/
   ind_tameUnit : ind (residueUnit tameUnit) = .ofAdd 1
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces in
 /-- Let `Q` be a family of auxiliary places: Frobenius data at finite places of `E`, no two places
 equal or conjugate, with `m ∣ q - 1` for the order `q` of each residue field. Each place
 `Q.place j` admits a local choice: a uniformiser and a unit whose Artin symbols are the classes of
@@ -181,49 +184,49 @@ lemma _root_.Selmer.Patching.TaylorWilesPlaces.nonempty_localChoice (Q : TaylorW
     exact residueLogarithm_spec (Q.dvd_q_sub_one j) gen_z
   exact ⟨ϖ, z, ind, v_ϖ, v_z, art_ϖ, art_z, h_ind⟩
 
-section  -- declarations of `New.Patching.TaylorWilesPlaces.LocalChoice`
+section  -- declarations of `Patching.TaylorWilesPlaces.LocalChoice`
 open Selmer.Patching.TaylorWilesPlaces.LocalChoice
 open Selmer.Patching.TaylorWilesPlaces.LocalChoice
 
 variable {Q : TaylorWilesPlaces E J m} {j : J} (P : Q.LocalChoice j) {N : ℕ} [NeZero N]
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
 /-- The logarithm `ind₁ g = ind g₁₁` of the first entry, on the stabiliser in `GL_N(𝔽_w)` of the
 line of the first basis vector. -/
 noncomputable abbrev _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice.indLine :
     residueLineStabilizer (ResField (Q.place j)) N →* Multiplicative (ZMod m) :=
   P.ind.comp firstEntry
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
 /-- The logarithm `indDet = ind ∘ det` on `GL_N(𝔽_w)`. -/
 noncomputable abbrev _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice.indDet : GL (Fin N) (ResField (Q.place j)) →* Multiplicative (ZMod m) :=
   P.ind.comp Matrix.GeneralLinearGroup.det
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
 /-- On the line stabilizer, `indLine` applies the logarithm to the first entry. -/
 lemma _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice.indLine_apply
     (k : residueLineStabilizer (ResField (Q.place j)) N) :
     P.indLine k = P.ind (firstEntry k) := rfl
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
 omit [NeZero N] in
 /-- On the full residue group, `indDet` applies the logarithm to the determinant. -/
 lemma _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice.indDet_apply
     (k : GL (Fin N) (ResField (Q.place j))) :
     P.indDet k = P.ind (Matrix.GeneralLinearGroup.det k) := rfl
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
 /-- The element `⟨γ⟩ = diag (z, 1, …, 1)` of `GL_N(𝔽_w)`, where `z` is the residue of
 `P.tameUnit`. -/
 noncomputable def _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice.diamond : GL (Fin N) (ResField (Q.place j)) :=
   diagGL (Pi.mulSingle 0 (residueUnit P.tameUnit))
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
 /-- The transfer of `ind₁` from the stabiliser of the line to `GL_N(𝔽_w)` is `ind ∘ det`. -/
 lemma _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice.transfer_indLine : (P.indLine (N := N)).transfer = P.indDet :=
   transfer_comp_firstEntry P.ind
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.TaylorWilesPlaces Selmer.Patching.TaylorWilesPlaces.LocalChoice in
 /-- The logarithm of the determinant of the diamond element is `1` modulo `m`. -/
 lemma _root_.Selmer.Patching.TaylorWilesPlaces.LocalChoice.indDet_diamond : P.indDet (P.diamond (N := N)) = .ofAdd 1 := by
   have h_det : Matrix.GeneralLinearGroup.det (P.diamond (N := N)) = residueUnit P.tameUnit.1 :=
@@ -238,7 +241,7 @@ end GoodTwists
 
 namespace GoodTwists
 namespace Patching
-section  -- declarations of `New.Patching.BaseLevel`
+section  -- declarations of `Patching.BaseLevel`
 open Selmer.Patching.BaseLevel
 open AutomorphicForm.Patching Selmer.Patching
 open Selmer.Patching.BaseLevel
@@ -252,7 +255,7 @@ variable {p : ℕ} [ThePrime p] [PadicIso p] {E : Type} [Field E] [CMType E]
   [Nonempty n] {V : Space E n 1} {κ : Weight E} {J : Type} [Fintype J] [DecidableEq J] {ν c : ℕ}
   {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (p ^ ν))
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 variable (D) in
 /-- The action of the group `GL_n(𝔽_w)` at the auxiliary place `w = Q.place j` on the forms of
 principal level. -/
@@ -260,14 +263,14 @@ noncomputable def _root_.Selmer.Patching.BaseLevel.placeRep (j : J) :
     GL (Fin (card n)) (ResField (Q.place j)) →* D.integralEnd Q.place :=
   (D.residueRep Q).comp (.mulSingle (fun i : J ↦ GL (Fin (card n)) (ResField (Q.place i))) j)
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 variable (D) in
 /-- The action of the stabiliser of a line in `GL_n(𝔽_w)` at the auxiliary place `w = Q.place j`. -/
 noncomputable def _root_.Selmer.Patching.BaseLevel.lineRep (j : J) :
     residueLineStabilizer (ResField (Q.place j)) (card n) →* D.integralEnd Q.place :=
   (D.placeRep Q j).comp (residueLineStabilizer (ResField (Q.place j)) (card n)).subtype
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] in
 /-- If the auxiliary places `w j = Q.place j` are off the base level, the Hecke algebra commutes
 with `D.residueRep Q`, the action of `∏ GL_n(𝔽_{w j})` on the forms of principal level. -/
@@ -286,7 +289,7 @@ section Parahoric
 
 variable {Q}
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] in
 /-- An integral local matrix acts on forms of principal level through its reduction. -/
 lemma _root_.Selmer.Patching.BaseLevel.localFormRep_apply_eq_placeRep
@@ -295,7 +298,7 @@ lemma _root_.Selmer.Patching.BaseLevel.localFormRep_apply_eq_placeRep
     localFormRep V κ (Q.apart.star_ne j j) k y = (D.placeRep Q j (reduceGL k)).1 y :=
   (residueRep_mulSingle hQ k y).symm
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let the auxiliary places be off the base level. An element `k` of the parahoric subgroup
 of the line in `GL_n(E_w)`, `w = Q.place j` (blocks of sizes `1` and `n - 1`), acts on forms of
 principal level through its reduction, which stabilises the line. On the left, `localFormRep` is
@@ -307,7 +310,7 @@ lemma _root_.Selmer.Patching.BaseLevel.localFormRep_apply_eq_lineRep (hQ : ∀ j
       (D.lineRep Q j ⟨reduceGL ⟨k, hk.1⟩, reduceGL_mem_residueLineStabilizer_iff.2 hk⟩).1 y :=
   localFormRep_apply_eq_placeRep hQ ⟨k, hk.1⟩ y
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let `V` be the standard hermitian space (`IsStd`), let `E` carry Weil representation data
 (`WeilData`), and let the auxiliary places be off the base level. If the elements of the stabiliser
 of the line in `GL_n(𝔽_w)`, `w = Q.place j`, with first entry and determinant `1` fix a form `y` of
@@ -329,7 +332,7 @@ lemma _root_.Selmer.Patching.BaseLevel.mem_levelSpace_proIwahori (hQ : ∀ j : J
       (congrArg Subtype.val (hy _ (entry_one _) det_one))
   simpa using fixed
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let `V` be the standard hermitian space, let `E` carry Weil representation data, let the
 auxiliary places be off the base level, and let `P` be a local choice at `w = Q.place j`: it has a
 logarithm `P.ind` modulo `p ^ ν` on `𝔽_wˣ`, and `P.indLine g = P.ind g₁₁`. A form `y` of weight `κ`
@@ -351,7 +354,7 @@ lemma _root_.Selmer.Patching.BaseLevel.mem_parahoricEigenspace_line (hQ : ∀ j 
   rw [localFormRep_apply_eq_lineRep hQ hk, hy, P.indLine_apply, entry]
   simp
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let `V` be the standard hermitian space, let `E` carry Weil representation data, let the
 auxiliary places be off the base level, and let `P` be a local choice at `w = Q.place j`: it has a
 logarithm `P.ind` modulo `p ^ ν` on `𝔽_wˣ`, and `P.indDet = P.ind ∘ det`. A form `y` of weight `κ`
@@ -382,7 +385,7 @@ section Traces
 variable {N : Isotypic V κ → GalRep p E n} {L : J → FinPlace E} [V.IsStd] [WeilData E]
   {a : Gal(Ω/E) →* EllAdicIntegers}
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] [DecidableEq J] [V.IsStd] in
 /-- Let `w.place` be a place of prime norm that is off the level `L` of the base data `D`. The
 function that sends a system of level `L` to its `j`-th Hecke eigenvalue at `w.place`, a complex
@@ -407,21 +410,21 @@ lemma _root_.Selmer.Patching.BaseLevel.heckeEigenvalues_mem_heckeAlgebra (w : Fr
     localGroupAlgebra_le_endPreserving hℓ (heckeFun_mem_localGroupAlgebra _ (.id _)) _ hy
   rwa [h_op y.2] at h_int
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- For every isotypic space `x`, the representation `N x` is the twist of the Galois representation
 `x.galRep` by the character `a` with values in the p-adic integers. -/
 def _root_.Selmer.Patching.BaseLevel.IsGalRepTwist (N : Isotypic V κ → GalRep p E n) (a : Gal(Ω/E) →* EllAdicIntegers) : Prop :=
   ∀ (x : Isotypic V κ) (g : Gal(Ω/E)),
     (N x g).val = algebraMap EllAdicIntegers (PadicAlgCl p) (a g) • (x.galRep g).val
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel Selmer.Patching.BaseLevel.IsGalRepTwist in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel Selmer.Patching.BaseLevel.IsGalRepTwist in
 open Selmer.Patching.BaseLevel.IsGalRepTwist in
 omit [Nonempty n] [V.IsStd] [WeilData E] in
 lemma _root_.Selmer.Patching.BaseLevel.IsGalRepTwist.coe_apply (hN : IsGalRepTwist N a) (x : Isotypic V κ) (g : Gal(Ω/E)) :
     (N x g).val = algebraMap EllAdicIntegers (PadicAlgCl p) (a g) • (x.galRep g).val :=
   hN x g
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 omit [DecidableEq J] in
 /-- Let `N x` be the twist of `x.galRep` by a character `a` with values in the p-adic integers. Then
 for every `g` and `i` the function sending a system `x` of level `L` to the `i`-th coefficient of
@@ -451,14 +454,14 @@ lemma _root_.Selmer.Patching.BaseLevel.charpoly_coeff_mem_heckeAlgebra (hN : IsG
   simp only [h_coeff]
   exact mul_mem (intCast_mem _ m) (heckeEigenvalues_mem_heckeAlgebra w hw (card n - i))
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 variable (N) in
 /-- Two systems are congruent if the characteristic polynomials of their representations `N` agree
 modulo the maximal ideal at every element of the Galois group. -/
 def _root_.Selmer.Patching.BaseLevel.IsCongruent (x x' : Isotypic V κ) : Prop :=
   ∀ (g : Gal(Ω/E)) (i : ℕ), ‖(N x g).1.charpoly.coeff i - (N x' g).1.charpoly.coeff i‖ < 1
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 open scoped Classical in
 /-- The function taking value one exactly on the systems congruent to the reference system. -/
 noncomputable def _root_.Selmer.Patching.BaseLevel.congruenceIndicator (π : Isotypic V κ) (x : D.Eigensystem L) : PadicAlgCl p :=
@@ -493,7 +496,7 @@ lemma indicator_mem_subalgebra_of_norm_ge_one {I : Type*} [Fintype I]
       (by simp [norm_pos_iff.1 (one_pos.trans_le (h_norm x hx))]), sub_zero]
   · simp [Set.indicator_of_notMem hx, a_apply, h_zero x hx]
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 open Finset in
 omit [DecidableEq J] in
 /-- The function taking value `1` on systems congruent to `π` and `0` elsewhere lies in the
@@ -533,7 +536,7 @@ lemma _root_.Selmer.Patching.BaseLevel.congruenceIndicator_spec (hN : IsGalRepTw
   rw [h_indicator]
   exact indicator_mem_subalgebra_of_norm_ge_one (D.heckeAlgebra L) U sepProd h_zero h_unit
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- The trace `tr[P(h) g]`, the function `x ↦ tr (P(N x h) N x g)` on systems of level `L`, as a
 member of the Hecke algebra. Here `N x` is the twist of `x.galRep` by the character `a`. -/
 noncomputable def _root_.Selmer.Patching.BaseLevel.traceElement (hN : IsGalRepTwist N a) (P : EllAdicIntegers[X]) (h g : Gal(Ω/E)) :
@@ -548,14 +551,14 @@ noncomputable def _root_.Selmer.Patching.BaseLevel.traceElement (hN : IsGalRepTw
     simpa [aeval_eq_sum_range, Finset.sum_mul, Finset.sum_fn] using
       sum_mem fun k _ ↦ (heckeAlgebra L).smul_mem (trace_mem (h ^ k * g)) (P.coeff k)⟩
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 omit [DecidableEq J] in
 /-- The trace at the eigensystem `x` is the trace of `P(N x h) N x g`. -/
 lemma _root_.Selmer.Patching.BaseLevel.traceElement_apply (hN : IsGalRepTwist N a) (P : EllAdicIntegers[X])
     (h g : Gal(Ω/E)) (x : D.Eigensystem L) :
     (traceElement hN P h g).val x = (aeval (N x.1 h).1 P * (N x.1 g).1).trace := rfl
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- The map `P ↦ tr[P(h) g]` is linear over the coefficient ring. -/
 noncomputable def _root_.Selmer.Patching.BaseLevel.traceElementLinear (hN : IsGalRepTwist N a) (h g : Gal(Ω/E)) :
     EllAdicIntegers[X] →ₗ[EllAdicIntegers] D.heckeAlgebra L where
@@ -567,7 +570,7 @@ noncomputable def _root_.Selmer.Patching.BaseLevel.traceElementLinear (hN : IsGa
     ext x
     simp [traceElement_apply]
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- The trace `tr[(γ - 1) g P(φ)]` for the tame generator `γ` and the Frobenius element `φ` at
 `Q.place j`, as a member of the Hecke algebra.
 Formerly `tameTrace`, since the trace detects the difference under the action of the tame
@@ -577,7 +580,7 @@ noncomputable def _root_.Selmer.Patching.BaseLevel.traceDiffAtTameGenerator (hN 
   traceElement hN P (Q.frobData j).frob ((Q.frobData j).isPlaceOver.tameGenerator * g) -
     traceElement hN P (Q.frobData j).frob g
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 omit [DecidableEq J] in
 /-- `traceDiffAtTameGenerator Q hN j 1 g` equals `traceElement hN (X - 1) γ g`: both are the trace `tr[(γ - 1) g]`
 as a member of the Hecke algebra, where `γ` is the tame generator at `Q.place j`. -/
@@ -587,7 +590,7 @@ lemma _root_.Selmer.Patching.BaseLevel.traceDiffAtTameGenerator_one (hN : IsGalR
   ext
   simp [traceDiffAtTameGenerator, traceElement_apply, sub_mul]
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- The ideal `𝔞` of `𝕋[α]` generated by the `p ^ ν tr[g]` and the traces `tr[r j g]` of the tied
 relations `r j = γ j - 1 - α j P j (φ j)`, where `𝕋` is the Hecke algebra, `P j = (X - 1) H j` and
 `α j` are polynomial variables. Reading only the coefficients of the square-free monomials
@@ -601,7 +604,7 @@ noncomputable def _root_.Selmer.Patching.BaseLevel.tiedIdeal (hN : IsGalRepTwist
 
 /-! ### One place: the dictionary between Galois elements and operators on forms -/
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] [DecidableEq J] [V.IsStd] [WeilData E] in
 /-- Let a finite group `Γ` act through `ρ` by operators supported at the place `Q.place j`, let
 `W = ∑ γ, weight (χ γ) • ρ γ` and `BW = B ∘ W`, and let `r`, `s` lie in the Hecke algebra. Suppose
@@ -660,7 +663,7 @@ lemma _root_.Selmer.Patching.BaseLevel.weightedSum_mul_heckeAction_eq_of_eigen {
 
 end Traces
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 variable {Q} in
 /-- The tame generator `γ` at `w = Q.place j` acts as a diamond operator. Let the auxiliary places
 be off the base level, let `N x` be the twist of `x.galRep` by a character `a` trivial at the tame
@@ -705,7 +708,7 @@ lemma _root_.Selmer.Patching.BaseLevel.traceDiffAtTameGenerator_smul_eq_diamond_
     simp [traceDiffAtTameGenerator, traceElement_apply, scalar, sub_mul, θ, γ]
   simp [trace_eq, hy, P.indDet_diamond, smul_sub, sub_smul, smul_smul, mul_sub, mul_comm, θ]
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 variable (V κ) {Q} in
 /-- The polynomial `poly(Ũ)` in the normalised operator `Ũ = a(φ) U`, where `U` is the Hecke operator
 of `diag (ϖ, 1, …, 1)` for `proIwahori` at `Q.place j`, `ϖ = P.ϖ`, and `φ` is the Frobenius
@@ -716,7 +719,7 @@ noncomputable abbrev _root_.Selmer.Patching.BaseLevel.aevalHecke {j : J} (P : Q.
     (heckeCoset (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori (diagGL (mulSingle 0 P.ϖ)))
     (poly.comp (C (a (Q.frobData j).frob) * X))
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 variable (V κ) {Q} in
 omit [Fintype J] [DecidableEq J] in
 /-- Evaluate the same polynomial after mapping its coefficients to `ℂ`. -/
@@ -740,7 +743,7 @@ section OnePlace
 
 variable {Q} {j : J}
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Dictionary for the Frobenius element `φ`. Let the auxiliary places be off the base level (`hQ`),
 let `N x` be the twist of `x.galRep` by `a` (`hN`), let `a` be `1` at the tame generators (`ha`),
 and let `P` be a local choice at `w = Q.place j`, with uniformiser `ϖ` and logarithm `P.ind` modulo
@@ -779,7 +782,7 @@ lemma _root_.Selmer.Patching.BaseLevel.traceDiffAtTameGenerator_smul_eq_aevalHec
   simpa [θ, pTwist, traceDiffAtTameGenerator, traceElement_apply, hN_tame, hN.coe_apply x.1 θ.frob, mul_add, add_mul,
     mul_assoc, aeval_comp, ← Algebra.smul_def] using frob.symm
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- The dictionary for the tame generator `γ` at `w = Q.place j` on weighted norms. Let the
 auxiliary places be off the base level (`hQ`), let `N x` be the twist of `x.galRep` by `a` (`hN`),
 let `a` be `1` at the tame generators (`ha`), and let `P` be a local choice at `w`, whose
@@ -810,7 +813,7 @@ lemma _root_.Selmer.Patching.BaseLevel.weightedSum_indDet_mul_traceDiffAtTameGen
     (fun _ ↦ rfl) (f := fun s ↦ (f s : ℂ))
     (fun x ψ z hz hz_eigen _ ↦ dict x ψ z hz hz_eigen) (by simp)
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let the auxiliary places be off the base level (`hQ`), and let `N x` be the twist of `x.galRep`
 by `a`, which is `1` at the tame generators (`hN`, `ha`). The norm over `GL_n(𝔽_w)` at
 `w = Q.place i` kills `tr[(γ - 1) g]`, where `γ` is the tame generator at `w` and `traceElement` is
@@ -825,7 +828,7 @@ lemma _root_.Selmer.Patching.BaseLevel.norm_mul_traceElement_tameGenerator_eq_ze
   have dict := weightedSum_indDet_mul_traceDiffAtTameGenerator hQ hN ha P 1 g 1
   rwa [weightedSum_one, sub_one_mul, mul_sum_monoidHom, sub_self, zero_mul, traceDiffAtTameGenerator_one] at dict
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let the auxiliary places be off the base level and `w = Q.place j`. The norm over the stabiliser
 of a line in `GL_n(𝔽_w)` (acting by `lineRep`) with weight `f ∘ P.indLine` has values fixed by the
 pro-unipotent Iwahori subgroup of `GL_n(E_w)`. -/
@@ -838,7 +841,7 @@ lemma _root_.Selmer.Patching.BaseLevel.weightedSum_indLine_mem_levelSpace (hQ : 
     rw [mul_weightedSum]
     simp [hk]
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- If `B f = poly(Ũ) ∘ weightedSum f`, then `B (f + f') = B f + B f'`. -/
 lemma _root_.Selmer.Patching.BaseLevel.aevalHecke_weightedSum_add (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (P : Q.LocalChoice j) (poly : EllAdicIntegers[X]) :
@@ -851,7 +854,7 @@ lemma _root_.Selmer.Patching.BaseLevel.aevalHecke_weightedSum_add (hQ : ∀ j : 
   ext
   simp [B, localAevalHecke_apply]
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- From a weight, first form the weighted norm over the line stabilizer and then
 apply the indicated polynomial in the twisted Hecke operator. -/
 noncomputable def _root_.Selmer.Patching.BaseLevel.aevalHeckeWeightedSum (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
@@ -861,7 +864,7 @@ noncomputable def _root_.Selmer.Patching.BaseLevel.aevalHeckeWeightedSum (hQ : �
     (diagGL (mulSingle 0 P.ϖ)) (poly.comp (C (a (Q.frobData j).frob) * X))
     (weightedSum_indLine_mem_levelSpace hQ P f)) (aevalHecke_weightedSum_add (a := a) hQ P poly)
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- At a form `y`, the operator evaluates to `poly(Ũ) (weightedSum f y)`.
 The operator lies in the algebra of operators at the auxiliary place. -/
 lemma _root_.Selmer.Patching.BaseLevel.aevalHeckeWeightedSum_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
@@ -879,7 +882,7 @@ lemma _root_.Selmer.Patching.BaseLevel.aevalHeckeWeightedSum_spec (hQ : ∀ j : 
 variable {P : Q.LocalChoice j} {poly : EllAdicIntegers[X]}
   {B : (ZMod (p ^ ν) → ℤ) →+ D.integralEnd Q.place}
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let the auxiliary places be off the base level (`hQ`), and let `N x` be the twist of `x.galRep`
 by `a`, which is `1` at the tame generators (`hN`, `ha`). Fix an index `j` and a local choice `P`
 at `Q.place j`, with tame generator `γ` and Frobenius element `φ`. Let `B f` be `poly(Ũ)`
@@ -925,7 +928,7 @@ lemma _root_.Selmer.Patching.BaseLevel.map_aevalHecke_valMinAbs_mul_traceDiffAtT
   exact weightedSum_mul_heckeAction_eq_of_eigen Q (shift := ((card n)! : ZMod (p ^ ν))) (root := 1)
     (B := U) lineRep_mem (hB _) (f := fun s ↦ (f s : ℂ)) dict (by simp)
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let the auxiliary places be off the base level (`hQ`), let `P` be a local choice at
 `w = Q.place j` for an index `j`, `poly` a polynomial and `a` a character. Let `B f` be
 `poly(Ũ) = aevalHecke V κ P a poly` after the norm over the stabiliser of the line in `GL_n(𝔽_w)` with
@@ -954,7 +957,7 @@ lemma _root_.Selmer.Patching.BaseLevel.lineRep_mul_eq_self (hQ : ∀ j : J, D.Is
   -- On forms, an element of the stabiliser acts through any of its lifts to the parahoric subgroup.
   simpa [← localFormRep_apply_eq_lineRep hQ hg₀] using B_fixed g₀ hg₀
 
-open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
+open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- Let the auxiliary places `w i = Q.place i` be off the base level (`hQ`), and let `P` be a local
 choice at `w j` for an index `j`, with uniformiser `ϖ` and Frobenius element `φ`, and let `q` be the
 order of the residue field at `w j`. Let `U' = B 1` be `poly(Ũ)` after the norm over the stabiliser of

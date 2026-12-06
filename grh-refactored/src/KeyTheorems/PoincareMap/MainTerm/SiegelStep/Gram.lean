@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.Data.BesselLocalBounds
+public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLocalBounds
 public import KeyTheorems.PoincareMap.MainTerm.SiegelStep
 
 /-!

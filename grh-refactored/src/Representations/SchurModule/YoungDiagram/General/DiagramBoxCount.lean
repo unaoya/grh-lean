@@ -6,6 +6,7 @@ public import Foundations.LinearAlgebra.Base
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 /-- The number of boxes in the columns of height below `N`, where `κ τ h` is the number of columns

@@ -42,6 +42,9 @@ end AutomorphicForm.IsSplitLevel.LiftLaw
 
 @[expose] public section
 
+
+open Exchange
+
 open Exchange
 
 noncomputable section
@@ -393,7 +396,7 @@ open Matrix Finset Function MulAction GeneralLinearGroup Exchange SemilocalField
 /-- The scalar of the composite of `p` glued double lifts at the places `P` above the prime `N`.
 For the `i`-th double lift it multiplies the gluing factor `d i`, the number of primitive vectors
 of the middle rank `n (2 i + 1)`, and the product of the Up commutation factors `γ l` for
-`l < 2 i + 2`. The name `New.Data.gluedDoubleLiftChainFactor` denoted this scalar for the
+`l < 2 i + 2`. The name `AdmissibleData.gluedDoubleLiftChainFactor` denoted this scalar for the
 standard tower. -/
 def gluedDoubleLiftChainFactor {E : Type} [Field E] [NumberField E]
     (P : Finset (FinPlace E)) (N : ℕ) [Fact N.Prime] (n : ℕ → Type)

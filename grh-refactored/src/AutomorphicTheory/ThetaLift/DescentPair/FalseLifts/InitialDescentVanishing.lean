@@ -12,9 +12,13 @@ Local block calculations and the vanishing argument at the bottom of the theta t
 Source: undetermined. The formulas establish vanishing at the initial descent of the tower.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open PoincareMap
 
@@ -22,13 +26,12 @@ open FiniteGL
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-end New
+end ThetaLift
 namespace ThetaLift.DescentPair
-open New
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E r n : Type} [Field E] [CMType E] [DecidableEq n] [Fintype n]
@@ -264,9 +267,9 @@ theorem descentsVanish_of_hyperplaneSumsAnnihilate {y : O.FormV}
       _
 
 end ThetaLift.DescentPair
-namespace New
+namespace ThetaLift
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-end New
+end ThetaLift
 
 end

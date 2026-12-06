@@ -23,6 +23,9 @@ open Fintype Finset Matrix NumberFields SchurModule
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 /-- The comparison factor for the residue levels on the matrices indexed by `ι`. -/

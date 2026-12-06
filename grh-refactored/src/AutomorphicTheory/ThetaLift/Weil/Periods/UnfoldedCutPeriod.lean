@@ -18,6 +18,9 @@ open Analysis AutomorphicForm ClassField NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace UnitaryGroups.Grading
 
 open AutomorphicForm.Seesaw MeasureTheory

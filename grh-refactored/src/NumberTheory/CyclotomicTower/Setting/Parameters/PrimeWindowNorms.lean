@@ -21,7 +21,9 @@ end CyclotomicTower.Parameters.IsLevelPrimeInWindow
 
 @[expose] public section
 
-namespace New
+open CyclotomicTower
+
+namespace CyclotomicTower
 
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
@@ -344,4 +346,4 @@ lemma _root_.CyclotomicTower.Parameters.primeNormElement_spec (P : Parameters) (
   simp only [primeNormElement, star_add, star_mul, hi_star, star_natCast]
   linear_combination hab - (secondSquareCoordinate N : 𝓞 (P.E s)) ^ 2 * hi_sq
 
-end New
+end CyclotomicTower

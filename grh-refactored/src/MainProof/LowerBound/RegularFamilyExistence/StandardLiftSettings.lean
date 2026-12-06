@@ -20,15 +20,21 @@ public import Representations.SchurModule.YoungDiagram.Weights.Weights
 # Lift settings used in the regular-family theorem
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open ThetaLift.Rows
+
+open Rows
 
 open GoodTwists FiniteGL
 
 open GoodTwists.Selmer Fintype Polynomial in
 /-- A standard good tuple family gives an admissible lift setting for any twist. -/
-lemma New.Selmer.isLiftSetting_of_goodTupleFamilies {P : Parameters} {D : Data P}
+lemma Selmer.isLiftSetting_of_goodTupleFamilies {P : Parameters} {D : AdmissibleData P}
     (ϑ : ClassField.Twist D.E (D.M * D.N)) (j : D.LiftIndex)
     {c : ∀ i : (D.descentPair ϑ j).ChosenIndex, (ResField ((D.descentPair ϑ j).chosenPlace i))[X]}
     (hc : c ∈ D.goodTupleFamilies) :
@@ -45,7 +51,7 @@ lemma New.Selmer.isLiftSetting_of_goodTupleFamilies {P : Parameters} {D : Data P
     ϑ.toTameChar rfl Subtype.range_coe j rfl
     ⟨by simpa only [h_card] using D.r_odd, h_string.symm ▸ D.t_odd⟩ h_card h_string.le ?_
   intro k
-  rw [New.Data.goodTupleFamilies] at hc
+  rw [AdmissibleData.goodTupleFamilies] at hc
   have h_parts := (Fintype.mem_piFinset_map_piCurry_symm
     (A := fun i w ↦ Polynomial
       (ResField (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime ⟨i, w⟩)))
@@ -54,12 +60,12 @@ lemma New.Selmer.isLiftSetting_of_goodTupleFamilies {P : Parameters} {D : Data P
 
 open GoodTwists.Selmer Fintype Polynomial in
 /-- A standard main pair has the rank-one lift setting for any twist. -/
-lemma New.Selmer.isLiftSetting_of_mainPair {P : Parameters} {D : Data P}
+lemma Selmer.isLiftSetting_of_mainPair {P : Parameters} {D : AdmissibleData P}
     (ϑ : ClassField.Twist D.E (D.M * D.N)) {pair : D.CriticalPair} {j : ℕ}
     (hp : pair.IsMainPair j) :
     IsLiftSetting D.levelPrime {w | D.IsChosen w} D.chiMLocal D.m D.r D.t
       (pair.lValueData hp.hasLiftRank ϑ).descentPair (fun _ ↦ X - 1) (D.levelPlaces ϑ) ϑ.tamePart := by
-  have h_fit : pair.HasLiftRank (Data.RankOneIndex pair.z) := hp.hasLiftRank
+  have h_fit : pair.HasLiftRank (AdmissibleData.RankOneIndex pair.z) := hp.hasLiftRank
   have hz : pair.z ∈ Set.Ioc D.m D.r := hp.z_mem
   have h_size : 8 * D.m < P.q₁ D.towerExp * P.d := D.nat_lt_of_hasLogBound
   have h_order : j < P.q₂ D.towerExp := by

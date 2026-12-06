@@ -30,11 +30,30 @@ open AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurM
 
 @[expose] public section
 
+open ChainVolume
+
+open ThetaLift
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 open FiniteGL
 
 noncomputable section
 
-namespace ThetaLift.Rows
+namespace ThetaLift
+namespace Rows
+namespace DividedSplitting
+open ThetaLift.Rows.DividedSplitting
+end DividedSplitting
+end Rows
+end ThetaLift
+
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open Finset Fintype
 
@@ -70,9 +89,11 @@ lemma sum_inner_component_eq_zero_of_slices
       refine Finset.sum_eq_zero fun h _ ↦ ?_
       rw [← smul_sum, h_slices, smul_zero]
 
-end ThetaLift.Rows
+end Rows
+end ThetaLift
 
-namespace ThetaLift.DescentPair
+namespace ThetaLift
+namespace DescentPair
 
 /-- `O.HasAllowedPolynomialLabels M labels` means that the chosen tame characters
 have order dividing `M`, and every label polynomial satisfies the corresponding
@@ -126,9 +147,13 @@ theorem isProjectedFalseLiftAt_iff_mem_falseLiftsAt
   exact ⟨fun h ↦ ⟨h.mem_range, h.hecke_eq_zero, h.mem_orthogonal⟩,
     fun ⟨h_range, h_hecke, h_orthogonal⟩ ↦ ⟨h_range, h_hecke, h_orthogonal⟩⟩
 
-end ThetaLift.DescentPair
+end DescentPair
+end ThetaLift
 
-namespace New.Rows
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Finset ComplexConjugate Submodule
@@ -179,11 +204,12 @@ lemma _root_.ThetaLift.DescentPair.normalizedDescent_eq_zero_of_projected_lift
     _ = inner ℂ (O.groupAlgAction e u) Ξ := (O.innerAt_groupAlgAction he (.refl ℂ) u Ξ).symm
     _ = 0 := h_orth _ ⟨y, rfl⟩
 
+open ThetaLift.Rows.DividedSplitting in
 open scoped Classical in
 /-- The unweighted sum `∑ c, gramForm (cartanProduct V.ε 1 y (star (kernelVector …))) (Ξ …)`
 vanishes for a false lift whose hyperplane sums vanish, if the class stabilizers
 on the second factor are trivial. -/
-lemma DividedSplitting.sum_gramForm_kernelVector_eq_zero
+lemma _root_.ThetaLift.Rows.DividedSplitting.sum_gramForm_kernelVector_eq_zero
     {E r n N a l : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r]
@@ -212,10 +238,11 @@ lemma DividedSplitting.sum_gramForm_kernelVector_eq_zero
     using! V.stdClassSum_inner_productForm_eq_zero h_fit h_twist h_reflect h_descent h_false.hecke_eq_zero
       h_rank h_generator L x y b Ψ g
 
+open ThetaLift.Rows.DividedSplitting in
 open scoped Classical in
 /-- The component pairing `∑ c, inner ℂ (θ c) (adj Ξ (i, c))` vanishes at a false lift.
 The pairing splits into slices indexed by the first-factor classes. -/
-lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero
+lemma _root_.ThetaLift.Rows.DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype I]
@@ -257,12 +284,13 @@ lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero
     convert V.sum_gramForm_kernelVector_eq_zero h_fit h_twist h_reflect he h_false
       h_rank h_generator h_small (L i) h.out (φ i h.out) b Ψ g using 1
 
+open ThetaLift.Rows.DividedSplitting in
 open scoped Classical in
 /-- The sum of `O.secondFactorKernel b z g c.out (star (adj Ξ (i, c)))` over the
 second-factor classes vanishes for a false lift with allowed labels. Here `adj`
 is the adjoint of the class-product map, and the residue cardinality condition
 makes the second-factor stabilizers trivial. -/
-lemma DividedSplitting.sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomials
+lemma _root_.ThetaLift.Rows.DividedSplitting.sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomials
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype a] [Fintype I]
@@ -302,6 +330,7 @@ lemma DividedSplitting.sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomia
     (fun i ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (X i)) V.fixedEmb)
     d L φ i b (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1) g
 
-end New.Rows
+end Rows
+end ThetaLift
 
 end

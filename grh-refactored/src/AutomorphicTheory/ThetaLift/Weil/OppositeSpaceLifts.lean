@@ -19,12 +19,17 @@ Source: undetermined. The adjoint identity uses the negation law for the theta k
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+end Exchange
 namespace ThetaLift.Exchange.IsEdgeFamily
 end ThetaLift.Exchange.IsEdgeFamily
 
 @[expose] public section
+
+open Weil
+
+
+open ThetaLift.Exchange
 
 open Exchange
 
@@ -34,7 +39,7 @@ section TriangleArrows
 
 open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
 
-namespace New
+namespace ThetaLift
 
 open Exchange WeilData Space Modulus ComplexInnerProductSpace CompactlySupported
 
@@ -101,7 +106,7 @@ lemma Exchange.lift_modDatum_apply (α β : AutChar E) {𝔪 : Modulus E}
       ∫ g : G E s, modKernel S T α β 𝔪 Ψ Φ g h * y g ∂S.quotMeasure :=
   rfl
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange New.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange ThetaLift.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
 /-- Let `Φ` make an edge (`IsEdgeFamily`) with types `k` on `S`, `k'` on `T` and flag `d`. The
 transposed lift to `S` of a form `x` on `T` of the conjugate type `k' !d` is the integral of `x`
 over the quotient of `T` against the theta kernel `modKernel`. -/
@@ -113,7 +118,7 @@ lemma _root_.ThetaLift.Exchange.IsEdgeFamily.modTransposedLift_apply {α : I →
       ∫ h : G E s', modKernel S T (α j N) (α j N') 𝔪 Ψ Φ g h * x.val h ∂T.quotMeasure :=
   congrFun ((h_edge.isArrow_swap S T Ψ j).coe_formLift x) g
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange New.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange ThetaLift.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
 /-- Let the polynomial `Φ` make an edge (`IsEdgeFamily`) for the characters `α j`, `j : I`, and the
 pairs `k`, `k'` of conjugate cuspidal types: its Fock vector matches the types `k d` and `k' d` in
 the real Weil representation. Fix `j`, a function `Ψ` on matrices modulo `𝔪`, a finite adelic point
@@ -169,7 +174,7 @@ noncomputable def Exchange.adjointThetaDatum (k : GInf E s' → ℂ) (α : C_c(G
     {𝔪 : Modulus E} (Ψ : Matrix N' N 𝔪.ResidueRing → ℂ) : Matrix N' N 𝔪.ResidueRing → ℂ :=
   thetaNegSourcePhase S T • realConvPeterssonFactor k α • fun x ↦ conj (Ψ (𝔪.normNegOne⁻¹ • x))
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange New.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange ThetaLift.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
 /-- The transposed lift with `adjointThetaDatum` is adjoint to the original lift after
 identifying forms on the opposite space by `formNegEquiv`. The real convolution relation
 is supplied for the conjugate polynomial and the polynomial of the opposite edge. -/
@@ -225,7 +230,7 @@ theorem _root_.ThetaLift.Exchange.IsEdgeFamily.inner_modLift_eq_inner_modTranspo
         simp [κ, Complex.star_def]
       simp [adjointThetaDatum, b, c, y', Ψ₀, κ_conj, modTransposedLift, modDatum, Pi.smul_comp, smul_smul]
 
-end New
+end ThetaLift
 
 end TriangleArrows
 

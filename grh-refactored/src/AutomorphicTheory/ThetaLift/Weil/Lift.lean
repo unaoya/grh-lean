@@ -63,6 +63,11 @@ end AutomorphicForm.ThetaKernel
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open PoincareMap
 
 noncomputable section

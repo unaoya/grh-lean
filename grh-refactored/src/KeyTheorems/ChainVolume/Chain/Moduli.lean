@@ -73,15 +73,26 @@ Inverting a product of ramified ratios gives a bound at each p-adic embedding.
 * `ClassField.CriticalPair.isTameFor_mul`: the twisted character of a ramified pair is tame.
 
 Notions from other files:
-* `New.Data.MFoldTwist`: a twist ϑ whose tame part has ψ_wⁿ non-trivial for all w in Q and
+* `AdmissibleData.MFoldTwist`: a twist ϑ whose tame part has ψ_wⁿ non-trivial for all w in Q and
   1 ≤ n ≤ m.
-* `New.Data.CriticalPair`: an integer 1 ≤ z ≤ t and a character ν of weight −c, z ≤ c ≤ 4b, with
+* `AdmissibleData.CriticalPair`: an integer 1 ≤ z ≤ t and a character ν of weight −c, z ≤ c ≤ 4b, with
   tame part supported on the chosen places.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift GoodTwists
 
 @[expose] public section
+
+
+open Selmer
+
+open ThetaLift.Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open Rows
 
 open GoodTwists
 
@@ -91,12 +102,18 @@ open ProductFormula
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
+end AdmissibleData
+
+namespace ChainVolume
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 open Finset
 
 /-- The number of pairs `1 ≤ i < j ≤ m` is `m.choose 2`. -/
-lemma card_sigma_Ioc (m : ℕ) : #((Ioc 0 m).sigma fun i : ℕ ↦ Ioc i m) = m.choose 2 := by
+lemma _root_.AdmissibleData.card_sigma_Ioc (m : ℕ) : #((Ioc 0 m).sigma fun i : ℕ ↦ Ioc i m) = m.choose 2 := by
   simp only [Finset.card_sigma, Nat.card_Ioc, Nat.choose_two_right, ← Finset.sum_range_id]
   refine Finset.sum_bij (fun i _ ↦ m - i) ?_ ?_ ?_ ?_
   · intro i hi
@@ -111,6 +128,7 @@ lemma card_sigma_Ioc (m : ℕ) : #((Ioc 0 m).sigma fun i : ℕ ↦ Ioc i m) = m.
     exact ⟨m - j, mem_Ioc.2 (by omega), by omega⟩
   · simp
 
-end New.Data
+end
+end ChainVolume
 
 end

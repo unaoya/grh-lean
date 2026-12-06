@@ -58,6 +58,7 @@ end MatrixAlgebra.U
 
 @[expose] public section
 
+
 noncomputable section
 
 /-! ## Right translation on L²(U(diag ε)) as a unitary representation -/

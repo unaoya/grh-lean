@@ -26,6 +26,9 @@ open AutomorphicForm ClassField MatrixAlgebra NumberFields PadicHodge UnitaryGro
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.LValueData

@@ -22,9 +22,17 @@ those coordinates at the added definite space.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open ChainVolume
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
 
 open _root_.Exchange (positiveColumnEquiv constantRowUnitColumn)
 
@@ -141,7 +149,7 @@ def leftSideSeries
   modKernelStdSpace (stdSpace E (Fin j)).neg (WeilData.upsilonU1 ^ j) ν modulus
       (Pi.single (inclMatrix modulus.ResidueRing (Sum.inl ∘ inr ∘ Sum.inl)) 1) 1 1 h *
     stdClassSum (stdLevel E (CarrierIndex m)) fun c : Gf E (CarrierIndex m) ↦
-      New.Rows.carrierCoeff m χ c *
+      ThetaLift.Rows.carrierCoeff m χ c *
         modKernelStdSpace (stdSpace E (AddedIndex m j)) ν ν modulus
           (addedDatum (n := n) m j modulus chosen reduce u) (ζ l)
           (1, U.blockSumOne (1, U.blockSumOne (rowRep, c))) h

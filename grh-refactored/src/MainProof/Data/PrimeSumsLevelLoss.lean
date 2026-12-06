@@ -14,13 +14,17 @@ open CyclotomicTower NumberFields
 
 @[expose] public section
 
+open ThetaFunction
+
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Nat Finset Real
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 open scoped Classical in
 /-- In the prime sum, the level-prime term is bounded using the scales of the two exponent sums. -/
@@ -30,11 +34,11 @@ lemma levelPrimeLoss_mul_log_le :
     push_cast
     grw [D.n_mono hj, D.n_mono hj.le]
     exact D.le_of_hasLogBound
-  have h_direct := New.directLiftExponentSum_le D.m D.f D.n h_rank
+  have h_direct := ThetaFunction.directLiftExponentSum_le D.m D.f D.n h_rank
   calc
-    _ ≤ (D.m * D.f * D.b + New.directLiftExponentSum D.m D.f D.n) * Real.log D.N := by
+    _ ≤ (D.m * D.f * D.b + ThetaFunction.directLiftExponentSum D.m D.f D.n) * Real.log D.N := by
       simpa [levelPrimeLoss, gluedLiftExponent, gluedPairLiftWeightSum, D.cast_natB] using
-        New.gluedAndDirectLiftLoss_mul_log_le D.m (D.ϱ + 1) D.N D.natB D.n D.liftWeight
+        ThetaFunction.gluedAndDirectLiftLoss_mul_log_le D.m (D.ϱ + 1) D.N D.natB D.n D.liftWeight
           (fun (ι : PadicPlace D.N) (τ : D.Φ) ↦ let : PadicPlace D.N := ι; star (inducedPlace τ) ∈ D.piNPlaces)
           (by have := D.m_eq_two_mul_varrho_add_two; omega)
           (fun j hj τ ↦ by rw [D.cast_natB]; exact D.liftWeight_le_two_mul_b (by omega) τ)
@@ -43,6 +47,6 @@ lemma levelPrimeLoss_mul_log_le :
     _ = _ := by ring
 
 
-end New.Data
+end AdmissibleData
 
 end

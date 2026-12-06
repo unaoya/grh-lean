@@ -11,6 +11,9 @@ open AutomorphicForm FormalSeries MatrixAlgebra NumberFields SchurModule Unitary
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace SchurModule

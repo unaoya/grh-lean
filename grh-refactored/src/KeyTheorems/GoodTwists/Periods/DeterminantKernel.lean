@@ -38,7 +38,7 @@ Notions from other files:
 
 Source: new. The period of a determinant theta kernel, computed for the twist measure of this proof.
 
-The rank-two period enters the twist measure in `New.LowerBound.RegularFamily.Twisting.ClassSums`.
+The rank-two period enters the twist measure in `LowerBound.RegularFamily.Twisting.ClassSums`.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -47,6 +47,13 @@ namespace GoodTwists.Rows
 end GoodTwists.Rows
 
 @[expose] public section
+
+
+open Weil
+
+open ThetaLift
+
+open Rows
 
 
 open PoincareMap

@@ -17,6 +17,9 @@ open NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Seesaw
 
 /-- A grading and a conjugate test form on the same hermitian space. The

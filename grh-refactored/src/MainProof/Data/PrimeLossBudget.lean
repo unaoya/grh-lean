@@ -16,11 +16,13 @@ open AutomorphicForm CyclotomicTower NumberFields ThetaFunction
 
 public section
 
-namespace New.Data
+open Selmer
+
+namespace AdmissibleData
 
 open Finset Real
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The total prime loss fits the error unit used in rounding and in the product formula. -/
 lemma sum_allowedLoss_mul_log_le_errorUnit (U : Finset ℕ) :
@@ -40,7 +42,7 @@ lemma sum_allowedLoss_mul_log_le_errorUnit (U : Finset ℕ) :
   have h_budget_nonneg : 0 ≤ (2 * D.m * D.f * D.b * log D.N : ℝ) :=
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _))
       hf_nonneg) (HasLogBound.pos D).le) h_level_log
-  have h_sum := New.sum_primeLossByKind_mul_log_le U D.smallNonsplitPrimes P.d D.m D.N
+  have h_sum := ThetaLift.sum_primeLossByKind_mul_log_le U D.smallNonsplitPrimes P.d D.m D.N
     D.IsExceptional D.o₀ D.aPlaces (fun p e ↦ D.placeOfInt (-p ^ e))
     D.x₁ D.a (5 * D.f * D.a) (17 * D.f * D.a) (2 * D.m * D.f * D.b * log D.N)
     D.levelPrimeLoss D.liftDiagramComparisonLoss marked ((by decide : 2 < 10000).trans_le D.ten_thousand_le_m)
@@ -65,6 +67,6 @@ lemma sum_allowedLoss_mul_log_le_errorUnit (U : Finset ℕ) :
   rw [hf, h_coeff] at h_sum
   exact h_sum.trans (by rw [Real.log_exp]; exact D.le_of_hasLogBound)
 
-end New.Data
+end AdmissibleData
 
 end

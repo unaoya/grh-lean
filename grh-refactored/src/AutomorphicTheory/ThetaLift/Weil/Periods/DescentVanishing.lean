@@ -64,6 +64,11 @@ end ThetaLift.SiegelWeil
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open Exchange
 
 namespace ThetaLift.SiegelWeil

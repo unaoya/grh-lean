@@ -9,6 +9,9 @@ open AutomorphicForm MatrixAlgebra NumberFields PadicHodge SchurModule UnitaryGr
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 /-! ## Gauge bounds for the restriction of forms -/

@@ -17,6 +17,7 @@ open MatrixAlgebra NumberFields ProductFormula SchurModule UnitaryGroups
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 open Matrix NumberField

@@ -39,12 +39,14 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 open MeasureTheory Matrix
 noncomputable section
 namespace ThetaLift
 end ThetaLift
 namespace UnitaryGroups.Grading
-open ThetaLift
 variable {E ι X : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X]
   {s : ℕ} {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} (Y : Grading V N X s)
 

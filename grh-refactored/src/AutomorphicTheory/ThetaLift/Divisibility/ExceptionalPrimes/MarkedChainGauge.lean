@@ -9,9 +9,13 @@ public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.Excepti
 
 /-! # Gauge bounds for marked chains from neighboring data -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open Module Finset Submodule Real Matrix GeneralLinearGroup
 
@@ -146,7 +150,7 @@ lemma gaugeLe_weightedChainSum_markedHeckeProduct_pow_of_neighbors
 
 end ThetaLift
 
-namespace New
+namespace ThetaLift
 
 /-- At an inert prime the partner exponents are odd, so the induced places of
 partners are conjugate. A conjugate-separated family with uniformizer `p`
@@ -161,7 +165,7 @@ lemma IsConjugateNeighborSupport.of_inert
   have h_odd : Odd i := by rwa [partnerExponents_of_inert hp] at hi
   exact CyclotomicTower.Parameters.inducedPlace_neg_pow_mul_of_odd hp h_odd τ
 
-end New
+end ThetaLift
 
 namespace ThetaLift
 

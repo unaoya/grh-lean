@@ -9,25 +9,25 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.DescentVanishing
 `ThetaLift.SiegelWeil.DescentsVanish W V a S Y` says that all theta descents of a function `Y` on
 `U(V)(𝔸)` to `U(W)(𝔸)` vanish. The descents are twisted by the character `a` of `U(1)`, with data
 that are the vacuum at the places of `S` and their conjugates. This file proves the inductive step
-`New.SiegelWeil.descentsVanish_add_planes`: the vanishing passes from `W` to `W'`, the sum of `W`
+`ThetaLift.SiegelWeil.descentsVanish_add_planes`: the vanishing passes from `W` to `W'`, the sum of `W`
 and hyperbolic planes, each plane multiplying `a` by `Weil.WeilData.upsilonU1`. This holds when `V`
 is definite of large rank and `Y` is killed by a Hecke polynomial at a suitable point.
 
 ## Main definitions and results
 
-* `New.SiegelWeil.descentsVanish_add_planes`: The inductive step of the tower of descents.
-* `New.SiegelWeil.eq_zero_of_heckePolyOp_eq_zero`: Small roots: let `F` be a bounded function on
+* `ThetaLift.SiegelWeil.descentsVanish_add_planes`: The inductive step of the tower of descents.
+* `ThetaLift.SiegelWeil.eq_zero_of_heckePolyOp_eq_zero`: Small roots: let `F` be a bounded function on
   the adelic unitary group of signs `t`, of rank `card m`, that is spherical at the split place
   `w` of norm `q`. If the Hecke polynomial at `w`, taken at a point `X` with
   `q ^ (card m + 1) * |X| ≤ 1`, kills `F`, then `F` is zero.
 
 ## The steps of the argument
 
-* The inductive step `New.SiegelWeil.descentsVanish_add_planes`: the zero term contributes nothing
+* The inductive step `ThetaLift.SiegelWeil.descentsVanish_add_planes`: the zero term contributes nothing
   (`ThetaLift.SiegelWeil.DescentsVanish.integral_homSlice_eq_zero`), the rest is bounded
-  (`New.SiegelWeil.norm_theta_sub_zeroTerm_le_after_translation`), the descent inherits a Hecke equation
-  (`New.SiegelWeil.lift_eq_zero_of_heckePolyOp_eq_zero`), and its root is too small
-  (`New.SiegelWeil.eq_zero_of_heckePolyOp_eq_zero`).
+  (`ThetaLift.SiegelWeil.norm_theta_sub_zeroTerm_le_after_translation`), the descent inherits a Hecke equation
+  (`ThetaLift.SiegelWeil.lift_eq_zero_of_heckePolyOp_eq_zero`), and its root is too small
+  (`ThetaLift.SiegelWeil.eq_zero_of_heckePolyOp_eq_zero`).
 
 Notions from other files:
 * `Weil.pairWeil`: the Weil representation of U(W) × U(V) on the data space 𝒮(Hom(W, V)), twisted by
@@ -47,21 +47,26 @@ Notions from other files:
 
 Source: undetermined. The argument propagates the vanishing of descents across a hyperbolic summand.
 
-See `New.LowerBound.ComparisonOperator.PeriodsOfFalseLifts` for related work.
+See `LowerBound.ComparisonOperator.PeriodsOfFalseLifts` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace ThetaLift.SiegelWeil.DescentsVanish
 end ThetaLift.SiegelWeil.DescentsVanish
-namespace New.SiegelWeil
-end New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+end ThetaLift.SiegelWeil
 
 @[expose] public section
 
+open Weil
+
+
 open Exchange
 
-namespace New.SiegelWeil
+open Exchange
+
+namespace ThetaLift.SiegelWeil
 open FormalSeries.SiegelWeil ThetaLift.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open Matrix MeasureTheory WeilData Exchange Space Splitting Finset Fintype Real G Fock
@@ -549,4 +554,4 @@ lemma descentsVanish_add_planes {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
   exact lift_eq_zero_of_heckePolyOp_eq_zero hY hw hχ hY_sph hY_hecke hφ hk (h_size (by omega))
     (h_size (by omega)) h_bdd
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil

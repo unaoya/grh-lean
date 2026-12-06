@@ -18,6 +18,9 @@ open Analysis AutomorphicForm ClassField NumberFields ThetaLift UnitaryGroups We
 
 @[expose] public section
 
+
+open Exchange
+
 namespace UnitaryGroups.Grading
 
 open MeasureTheory UnitaryGroups.Space

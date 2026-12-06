@@ -8,6 +8,7 @@ open SchurModule
 
 @[expose] public section
 
+
 open Finset MvPolynomial Matrix Fintype
 
 namespace ThetaFunction

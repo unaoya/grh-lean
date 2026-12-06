@@ -16,40 +16,42 @@ A pair `(ν, z)` indexes a Hecke L-value at `z`. Its character has weight `-c` w
 
 ## Main definitions and results
 
-* `New.Data.CriticalPair`: the pairs with the chosen places and bounds of `D`.
-* `New.Data.CriticalPair.IsMainPair`: the conditions on a pair belonging to one step of the lift.
-* `New.Data.quotientPair`, `New.Data.CriticalPair.lowerPoint`: the pair for a quotient of two
+* `AdmissibleData.CriticalPair`: the pairs with the chosen places and bounds of `D`.
+* `AdmissibleData.CriticalPair.IsMainPair`: the conditions on a pair belonging to one step of the lift.
+* `AdmissibleData.quotientPair`, `AdmissibleData.CriticalPair.lowerPoint`: the pair for a quotient of two
   lift characters and the pair at a lower point of the same character.
 
 ## Relation to the literature
 
-See `New.ThetaLift.PairLifts.CriticalCharacterPairLift` for the theta lifts of the characters of pairs.
+See `ThetaLift.PairLifts.CriticalCharacterPairLift` for the theta lifts of the characters of pairs.
 -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
-namespace New.Data.CriticalPair
-end New.Data.CriticalPair
+namespace AdmissibleData.CriticalPair
+end AdmissibleData.CriticalPair
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
+
+namespace AdmissibleData
 
 open Set NumberField Finset Fintype AutChar
 
 variable {P : Parameters}
 
 /-- The critical pairs for the chosen places, point bound and weight bound of `D`. -/
-abbrev CriticalPair (D : Data P) :=
+abbrev CriticalPair (D : AdmissibleData P) :=
   ClassField.CriticalPair D.E {w | D.IsChosen w} D.t (4 * D.b)
 
 /-- The critical pairs of `D` are finite because the set of chosen places is finite. -/
-instance finite_criticalPair {D : Data P} : Finite D.CriticalPair :=
+instance finite_criticalPair {D : AdmissibleData P} : Finite D.CriticalPair :=
   ClassField.finite_criticalPair D.finite_isChosen
 
 namespace CriticalPair
 
-variable {D : Data P} (p : D.CriticalPair)
+variable {D : AdmissibleData P} (p : D.CriticalPair)
 
 /-- The pair satisfies the weight and residue character conditions for lift `j` of `D`. -/
 abbrev IsMainPair (j : ℕ) : Prop :=
@@ -60,7 +62,7 @@ noncomputable abbrev lowerPoint (z : ℕ) : D.CriticalPair := ClassField.Critica
 
 end CriticalPair
 
-variable {D : Data P}
+variable {D : AdmissibleData P}
 
 variable (D) in
 /-- The pair of the character `ν = (υ ^ (-Δ) χ) ^ n` and the integer `t`. Here
@@ -77,4 +79,4 @@ noncomputable def quotientPair (n : D.LiftIndex) : D.CriticalPair :=
       grw [(Set.mem_Icc.1 n.2).2]
       exact D.le_of_hasLogBound)
 
-end New.Data
+end AdmissibleData

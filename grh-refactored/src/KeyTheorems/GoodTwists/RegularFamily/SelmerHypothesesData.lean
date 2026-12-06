@@ -12,10 +12,13 @@ label lemmas use the factors of the principal level and the ranks of the descent
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Selmer
-end New.Selmer
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
 
 @[expose] public section
+
+
+open Rows
 
 open GoodTwists FiniteGL
 
@@ -30,7 +33,7 @@ noncomputable instance instCMFieldWithRoot5040 (P : Parameters) (s : ℕ) :
   {((cycloField (P.q₁ s * P.d)).val.comp P.toCycloField).toAlgebra with}
 
 /-- The chosen embedding of a tower stage has image in its cyclotomic field.
-This replaces `New.Data.algebraMap_mem_cycloField` at the standard tower stage. -/
+This replaces `AdmissibleData.algebraMap_mem_cycloField` at the standard tower stage. -/
 lemma algebraMap_mem_cycloField (P : Parameters) {s : ℕ} (x : P.E s) :
     algebraMap (P.E s) Ω x ∈ cycloField (P.q₁ s * P.d) :=
   Subtype.prop (P.toCycloField x)

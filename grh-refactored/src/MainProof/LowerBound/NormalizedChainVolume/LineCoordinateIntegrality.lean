@@ -14,7 +14,7 @@ used in the constant rows.
 
 * `Exchange.stackedDetProdCoords_zsmul_isHomogeneous` gives the degree of each scaled coordinate.
 * `Exchange.hookNumber_zsmul_stackedDetProdCoords_mem_range_of_targetParameter` gives its coefficient ring.
-* `New.Data.stackedMinorDegree_le` and `New.Data.stackedMinorDenominator_bounds` bound the degree and
+* `AdmissibleData.stackedMinorDegree_le` and `AdmissibleData.stackedMinorDenominator_bounds` bound the degree and
   the denominator.
 
 ## Relation to the literature
@@ -22,9 +22,19 @@ used in the constant rows.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open _root_.Exchange (positiveColumnEquiv)
 
@@ -32,12 +42,12 @@ open _root_.Exchange (FlatIndex FirstFactorIndex AddedIndex)
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Matrix MvPolynomial Rows Fintype «GL» ComplexOrder Norms.L2Operator Complex Matrix.Module
 open Finset hiding map
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The degree from the complementary column heights is `∑ τ, ∑ h ∈ range N, (N - h) * κ τ h` boxes, where
 `N = card (FirstFactorIndex D.RowIndex D.m j)` and `κ = (untwistedDescentPair j).colsPlus`. It counts the degree in
@@ -72,6 +82,6 @@ lemma stackedMinorDenominator_bounds (j : D.LiftIndex) :
     0 < stackedMinorDenominator j ∧ stackedMinorDenominator j ≤ (d ^ d) ^ 3 := by
   exact SchurModule.hookNumber_reflected_bounds _ _
 
-end New.Data
+end AdmissibleData
 
 end

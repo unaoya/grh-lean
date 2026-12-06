@@ -30,12 +30,12 @@ open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction Unit
 
 @[expose] public section
 
+
 open NumberField Matrix Fintype Norms.L2Operator
 
 namespace AutomorphicForm
 end AutomorphicForm
 namespace UnitaryGroups.Space
-open AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
   (V : Space E n s)

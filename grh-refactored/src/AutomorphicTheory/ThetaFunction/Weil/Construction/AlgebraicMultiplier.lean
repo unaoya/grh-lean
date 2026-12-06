@@ -14,6 +14,7 @@ open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra Nu
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace ThetaFunction
@@ -22,7 +23,6 @@ namespace ThetaFunction
 
 end ThetaFunction
 namespace Weil.WeilData
-open ThetaFunction
 
 open NumberField Finset Variety
 

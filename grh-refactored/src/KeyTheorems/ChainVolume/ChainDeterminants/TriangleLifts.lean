@@ -16,7 +16,15 @@ open ClassField Complex ComplexConjugate DiscreteSeries Fintype MatrixAlgebra
 
 @[expose] public section
 
+
+open Exchange
+
+open Rows
+
 noncomputable section
+
+namespace AdmissibleData
+end AdmissibleData
 
 namespace ThetaLift
 
@@ -67,13 +75,16 @@ end RightEdge
 
 end ThetaLift
 
-namespace New.Data
+namespace ChainVolume
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 variable {E N N' : Type} [Field E]
 
 /-- Every polynomial `P` is the signed transpose `flipPoly s t` of the polynomial obtained from some
 `Q` by conjugating the coefficients. -/
-lemma flipPoly_map_conj_involutive (s : N → ℤˣ) (t : N' → ℤˣ)
+lemma _root_.AdmissibleData.flipPoly_map_conj_involutive (s : N → ℤˣ) (t : N' → ℤˣ)
     (P : MvPolynomial (NumberField.InfinitePlace E × N × N') ℂ) :
     flipPoly s t (MvPolynomial.map conj (flipPoly t s (P.map conj))) = P := by
   -- The same map with the two sign vectors exchanged undoes it, because the signs square to `1`.
@@ -87,6 +98,7 @@ lemma flipPoly_map_conj_involutive (s : N → ℤˣ) (t : N' → ℤˣ)
         mul_comm (t _)]
     simp only [map_mul, hp, h_var]
 
-end New.Data
+end
+end ChainVolume
 
 end

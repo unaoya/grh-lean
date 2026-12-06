@@ -37,7 +37,7 @@ Notions from other files:
 Source: new. The structure of a term and the set of remaining terms in the Poincaré map estimate,
 shown for this proof.
 
-See `New.PoincareMap.Terms.Contributing.Climbing` for related work.
+See `PoincareMap.Terms.Contributing.Climbing` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil

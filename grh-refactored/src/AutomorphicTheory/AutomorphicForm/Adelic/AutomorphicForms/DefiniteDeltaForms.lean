@@ -18,6 +18,7 @@ open AutomorphicForm DiscreteSeries NumberField NumberFields SchurModule
 
 @[expose] public section
 
+
 namespace UnitaryGroups.Space
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]

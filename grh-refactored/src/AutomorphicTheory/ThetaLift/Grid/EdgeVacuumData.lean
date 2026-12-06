@@ -19,6 +19,9 @@ open ClassField NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 variable {E : Type} [Field E] [CMType E] [WeilData E]

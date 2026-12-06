@@ -24,6 +24,14 @@ open AutomorphicForm DiscreteSeries NumberFields PadicHodge SchurModule ThetaFun
 
 @[expose] public section
 
+open ChainVolume
+
+open ThetaLift
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 open Fintype NumberField in
 /-- A level inside a principal level has trivial class stabilizers if the principal
 generator is divisible by an integer in a family of distinct places of common

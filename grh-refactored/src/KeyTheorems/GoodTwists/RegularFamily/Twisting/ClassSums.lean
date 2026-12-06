@@ -15,6 +15,13 @@ open AutomorphicForm ClassField CyclotomicTower MatrixAlgebra NumberFields Theta
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open Rows
+
 open Exchange FormalSeries GoodTwists.Rows Matrix PoincareMap Weil.Rows
 open Complex Finset WeilData HeckeChar AlgHeckeChar AutChar HasWeight Unitary
 
@@ -26,7 +33,7 @@ variable {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] {p level : ℕ}
 
 /-- The product of the norms of auxiliary primes outside the places dividing
 `p * level` is coprime to both factors. Formerly
-`New.Selmer.coprime_prod_q_of_isAuxiliary`. -/
+`Selmer.coprime_prod_q_of_isAuxiliary`. -/
 lemma coprime_prod_q_of_isAuxiliary [NeZero (p * level)] {I : Finset (FinPlace E)}
     (hI : IsAuxiliary (badPlaces E (p * level)) I) :
     p.Coprime (∏ w ∈ I, w.q) ∧ level.Coprime (∏ w ∈ I, w.q) := by
@@ -42,7 +49,7 @@ variable [ThePrime p] [PadicIso p] [WeilData E]
 
 /-- At the Artin symbol of a finite idele, the inverse avatar is the p-adic
 image of the inverse value of the base-changed character. Formerly
-`New.Selmer.invAvatar_eq_of_artinMap_eq`. -/
+`Selmer.invAvatar_eq_of_artinMap_eq`. -/
 lemma invAvatar_eq_of_artinMap_eq {τ : ClassField.TameChar E level}
     {x : (𝔸f E)ˣ} {g : Gal(Ω/E)} (hx : artinMap Gal(Ω/E) x = g) :
     τ.invAvatar g = ιℓ (τ.toAutChar.baseChange.finPart x)⁻¹ := by
@@ -53,7 +60,7 @@ lemma invAvatar_eq_of_artinMap_eq {τ : ClassField.TameChar E level}
 /-- A character of the norm-one torus is the inverse avatar of a tame
 character of modulus `I` when its modulus satisfies the disjointness and
 coprimality conditions of that tame character. Formerly
-`New.Selmer.exists_tameChar_invAvatar_eq`. -/
+`Selmer.exists_tameChar_invAvatar_eq`. -/
 lemma exists_tameChar_invAvatar_eq {I : Finset (FinPlace E)}
     (h_star : ∀ w ∈ I, star w ∉ I) (h_coprime : level.Coprime (∏ w ∈ I, w.q))
     {ψ : Gal(Ω/E) →* PadicAlgCl p} (hψ : IsFromU1 (placesDividing E p) I ψ) :
@@ -106,7 +113,7 @@ open scoped Classical in
 ratios of twisted and untwisted `L`-values (`pair.ratio`). The set `I` holds the exponents of the
 inverse Euler factors that a new place in the modulus contributes. At a twist the ratio occurs to
 the power `m + 1`, times the `m`-th power of the norm of the modulus. Formerly
-`New.Data.CriticalPair.IsTwistMeasure`. -/
+`AdmissibleData.CriticalPair.IsTwistMeasure`. -/
 structure IsTwistMeasure
     {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -174,7 +181,7 @@ lemma L_inv_insert
 
 /-- The product of the tame parts is trivial outside the allowed places of the
 critical pair and the modulus of the twist. Formerly
-`New.Data.CriticalPair.tamePart_mul_tamePart_apply_eq_one_of_notMem`. -/
+`AdmissibleData.CriticalPair.tamePart_mul_tamePart_apply_eq_one_of_notMem`. -/
 lemma mul_tamePart_eq_one_off_union {E : Type} [Field E] [CMType E]
     {allowed : Set (FinPlace E)} {pointUpper level : ℕ} {weightUpper : ℝ}
     (pair : CriticalPair E allowed pointUpper weightUpper) (ϑ : TameChar E level) :
@@ -233,7 +240,7 @@ theorem isTwistMeasure_of_mul_L
 
 /-- Select the integral measure for the critical point: the algebraic part
 from the lift at points at least two, or the determinant-period measure at
-point one. Formerly `New.Data.CriticalPair.criticalTwistMeasure`. -/
+point one. Formerly `AdmissibleData.CriticalPair.criticalTwistMeasure`. -/
 noncomputable def criticalTwistMeasure
     {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -243,7 +250,7 @@ noncomputable def criticalTwistMeasure
   if hz : 2 ≤ pair.z then atLargerPoint hz else atOne
 
 /-- The interpolation exponents for the measure selected by the critical
-point. Formerly `New.Data.CriticalPair.criticalTwistMeasure_spec`. -/
+point. Formerly `AdmissibleData.CriticalPair.criticalTwistMeasure_spec`. -/
 theorem criticalTwistMeasure_spec
     {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -262,7 +269,7 @@ theorem criticalTwistMeasure_spec
 and `ϑ` a tame character, `ν ϑ υ` has weight `-(c - 1)` and the product of the tame parts of `ν`
 and `ϑ` as tame part. Here `υ = upsilonU1` is the restriction to the norm-one ideles of the fixed
 splitting Hecke character of `E`. Formerly
-`New.Data.CriticalPair.hasWeight_mul_upsilonU1`. -/
+`AdmissibleData.CriticalPair.hasWeight_mul_upsilonU1`. -/
 lemma hasWeight_mul_upsilonU1
     {E : Type} [Field E] [CMType E] [WeilData E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -276,7 +283,7 @@ open scoped Classical in
 /-- Inserting a place into the modulus multiplies the rank-two determinant
 period by its local q-Pochhammer factor. The modulus before insertion contains
 exactly the allowed places and the support of the tame character. Formerly
-`New.Data.CriticalPair.detPeriod_mul_upsilonU1_insert`. -/
+`AdmissibleData.CriticalPair.detPeriod_mul_upsilonU1_insert`. -/
 lemma detPeriod_mul_upsilonU1_insert
     {E : Type} [Field E] [CMType E] [WeilData E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -372,7 +379,7 @@ lemma isIntegralMeasure_norm_sq_scaled_detPeriod
 of each full tame twist has squared norm proportional to the product of the
 partial (L)-value and the norms of the omitted places. The positive
 proportionality constant is independent of the twist. Formerly
-`New.Data.CriticalPair.exists_pos_mul_norm_detPeriod_sq_eq_lValueProd`. -/
+`AdmissibleData.CriticalPair.exists_pos_mul_norm_detPeriod_sq_eq_lValueProd`. -/
 lemma exists_pos_mul_norm_detPeriod_sq_eq_lValueProd
     {E : Type} [Field E] [CMType E] [WeilData E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}

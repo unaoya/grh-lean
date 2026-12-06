@@ -9,9 +9,10 @@ open MatrixAlgebra NumberFields.Exchange
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
-open Finset Fintype New.Data
+open Finset Fintype AdmissibleData
 
 variable {I : Type} [Fintype I]
 

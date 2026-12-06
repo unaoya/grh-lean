@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
-public import KeyTheorems.PoincareMap.RemainingTerms.Data.Data
+public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.TermAndPairLattices
 public import KeyTheorems.PoincareMap.Terms.Contributing.TermStructure
 
 /-!

@@ -6,17 +6,19 @@ public import AutomorphicTheory.ThetaLift.Chains.LiftCharacters
 
 /-! # The automorphic characters of the lifts -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open NumberField Set Nat WeilData Parameters
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-! ### The characters of the lifts -/
 
@@ -43,6 +45,6 @@ lift j of a chain. -/
 abbrev chainChar (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) : AutChar D.E :=
   ThetaLift.chainChar D.chiZero D.chiM D.gap ϑ j
 
-end New.Data
+end AdmissibleData
 
 end

@@ -501,7 +501,7 @@ end UnitaryGroups
 Two consequences of `E` containing a primitive root of unity of order `7! = 5040`
 (`NumberFields.HasPrimitiveRoot5040`), for the ring `NumberFields.Ô` of integral finite adeles of a CM field `E`. This
 hypothesis is stronger than `E/E⁺` being unramified at the finite places. It is used through an
-element `z` of `Ô E` with `z - star z` a unit (`New.exists_isUnit_sub_star_Ô`), which gives
+element `z` of `Ô E` with `z - star z` a unit (`exists_isUnit_sub_star_Ô`), which gives
 orthonormal frames over the profinite ring `Ô E` (`NumberFields.exists_fixed_frame_correction`).
 
 * `UnitaryGroups.exists_orthonormal_Ô`: a hermitian matrix invertible over `Ô` is `Ô`-congruent to `1`.

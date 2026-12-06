@@ -99,19 +99,27 @@ public import MainProof.LowerBound.RegularFamilyExistence.ProjectionBounds
 | `windows` | Two base weights with a common shift at each lift index, giving the starts of the far jump windows. |
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift GoodTwists
 
 @[expose] public section
+
+open GoodTwists.Selmer Selmer Selmer
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows
 
 open GoodTwists
 
 open ProductFormula
 
-open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
+open Selmer Submodule AdmissibleData GaloisRep Polynomial Multiset Finset Real
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The block length allows the two row ranks of a main summand. -/
 private lemma regular_two_mul_rowRank_le_blockLength_add_one : 2 * D.r ≤ D.t + 1 := by
@@ -119,14 +127,14 @@ private lemma regular_two_mul_rowRank_le_blockLength_add_one : 2 * D.r ≤ D.t +
   omega
 
 
-end New.Data
+end AdmissibleData
 
 open ClassField.Selmer CyclotomicTower.Selmer GoodTwists.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
   PadicHodge.Selmer ThetaLift.Selmer Space in
 /-- At a prime and embedding, a twist gives the inverse-ratio, lift projection, and
 main-pair pairing bounds through short Selmer groups. -/
-lemma New.exists_twist_with_inverseRatio_projection_and_pairing_bounds
-    {P : Parameters} (D : Data P) (place : PrimePadicIso) :
+lemma AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds
+    {P : Parameters} (D : AdmissibleData P) (place : PrimePadicIso) :
     ∃ τ : ClassField.MFoldTwist D.E (D.M * D.N) D.m,
       τ.HasInverseRatioBoundAt (allowed := {w | D.IsChosen w}) (pointUpper := D.t)
         (weightUpper := 4 * D.b) place (D.regularRatioLogBound place.prime) ∧
@@ -203,6 +211,10 @@ lemma New.exists_twist_with_inverseRatio_projection_and_pairing_bounds
   let : PadicIso p := ι
   let H (pair : D.CriticalPair) (hz : 2 ≤ pair.z) : pair.HasLiftRank (Fin (2 * pair.z)) :=
     ⟨Fintype.card_fin _, hz⟩
+  have h_generator : (D.piMBar : ℂ) ≠ 0 := by
+    have h_field : (D.piMBar : P.K) ≠ 0 :=
+      NumberField.RingOfIntegers.coe_ne_zero_iff.mpr D.piMBar_ne_zero
+    exact fun h ↦ h_field (Subtype.coe_injective h)
   have h_measures (pair : D.CriticalPair) (hz : 2 ≤ pair.z) :=
     let h_rank := (H pair hz).card_le_twice_of_pointUpper_le
       (D.nat_le_of_hasLogBound : D.t ≤ D.n D.m)
@@ -210,7 +222,7 @@ lemma New.exists_twist_with_inverseRatio_projection_and_pairing_bounds
       (ambientRank := D.r * D.t) (H pair hz) D.levelPrime_isSplitPrimeProductNorm 0
       (D.two_mul_rank_sq_lt_firstLevelPrime h_rank)
       (h_rank.trans D.nat_le_of_hasLogBound) D.range_chosenPlace
-      (fun χ ↦ (D.levelPlaces χ).apart) (D.piMBar : ℂ) (by simp)
+      (fun χ ↦ (D.levelPlaces χ).apart) (D.piMBar : ℂ) h_generator
       (fun _ _ _ ↦ norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
   have hm : 1 ≤ D.m := D.nat_le_of_hasLogBound
   let ε := twistRamificationAllowance p
@@ -222,7 +234,7 @@ lemma New.exists_twist_with_inverseRatio_projection_and_pairing_bounds
     (allowed := {w | D.IsChosen w}) (pointUpper := D.t) (weightUpper := 4 * D.b)
     hm hε (fun a ↦ ⟨_, (hR a).left⟩) (fun b ↦ ⟨_, (hR₁ b).left⟩)
     D.levelPrime_isSplitPrimeProductNorm rfl D.t_odd.pos rfl rfl
-    (fun pair hz ↦ New.Data.CriticalPair.integralAlgebraicPart (H pair hz))
+    (fun pair hz ↦ AdmissibleData.CriticalPair.integralAlgebraicPart (H pair hz))
     h_measures
     (fun x ↦ D.card_classAut_dvd_chosenGroupOrder (by simpa using D.nat_le_of_hasLogBound) le_rfl x)
     (fun i ↦ dvd_mul_of_dvd_left (D.regular_levelPrime_dvd_M i) D.N)

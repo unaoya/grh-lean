@@ -20,15 +20,17 @@ a-places, for an exceptional prime below the cutoff. A full mark meets each
 conjugate pair of primes induced by an a-place.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil CyclotomicTower
 
 @[expose] public section
+
+open Selmer
 
 open HeckeColength
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 /-! ## Induced primes and marked sets -/
 
@@ -36,7 +38,7 @@ section MarkedDefs
 
 open Finset
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
+variable {P : Parameters} {D : AdmissibleData P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
   (Λ : Finset (FinPlace D.E))
 
 open scoped Classical in
@@ -58,7 +60,7 @@ section MarkedPrimes
 
 open Finset Parameters Real Nat
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [hq : Fact p.Prime]
+variable {P : Parameters} {D : AdmissibleData P} {p : ℕ} [hq : Fact p.Prime]
 
 /-- An exceptional prime is inert in `K`: its Legendre symbol `(p/d)` is `-1`. -/
 lemma IsExceptional.chiK_eq_neg_one {p : ℕ} (h : D.IsExceptional p) : chiK P.d p = -1 := h.1
@@ -100,15 +102,15 @@ def fullMark : Finset (FinPlace D.E) :=
 
 end MarkedPrimes
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 section MarkedPrimeBounds
 
 open Fact Finset Real Parameters
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
+variable {P : Parameters} {D : AdmissibleData P} {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
 
 /-- The colength exponent per dimension of the marked Hecke product across all `m` lifts. -/
 abbrev markedColengthLoss (Λ : Finset (FinPlace D.E)) : ℝ :=
@@ -116,6 +118,6 @@ abbrev markedColengthLoss (Λ : Finset (FinPlace D.E)) : ℝ :=
 
 end MarkedPrimeBounds
 
-end New.Data
+end AdmissibleData
 
 end

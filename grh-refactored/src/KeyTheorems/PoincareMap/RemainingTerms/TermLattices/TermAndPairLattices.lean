@@ -1,8 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cells.BorderedDeterminant
-public import KeyTheorems.PoincareMap.RemainingTerms.Data.Discriminants
-public import KeyTheorems.PoincareMap.RemainingTerms.Data.OrbitSize
+public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.Discriminants
+public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.OrbitSize
 
 /-!
 # The data of a term and of a pair of terms

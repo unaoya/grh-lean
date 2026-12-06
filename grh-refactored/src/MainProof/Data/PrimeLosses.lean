@@ -76,18 +76,20 @@ The local losses for the theta lift and its source colength give a single ration
 allowance for the product formula.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New
+section
 
 open Finset in
 /-- Marked lift losses agree when the marks have the same cardinality, their
 inducing sets coincide, and the summed scaled a-place counts agree. -/
-private lemma markedLiftLoss_eq_of_card_and_scalingSum_eq {E : Type} [Field E] [NumberField E]
+private lemma AdmissibleData.markedLiftLoss_eq_of_card_and_scalingSum_eq {E : Type} [Field E] [NumberField E]
     [DecidableEq (NumberField.InfinitePlace E)]
     {marks marks' : Finset (FinPlace E)}
     {inducing inducing' : Finset (NumberField.InfinitePlace E)}
@@ -115,7 +117,7 @@ private lemma markedLiftLoss_eq_of_card_and_scalingSum_eq {E : Type} [Field E] [
   exact congrArg₂ (fun neighbor colength ↦ max 0 neighbor + colength) h_neighbor h_colength
 
 /-- A loss independent of the embedding equals its value at any specified embedding. -/
-private lemma uniformMarkedLiftLoss_eq (p : ℕ) [Fact p.Prime] {I : Type*}
+private lemma AdmissibleData.uniformMarkedLiftLoss_eq (p : ℕ) [Fact p.Prime] {I : Type*}
     (marks : PadicPlace p → Finset I) (cost : PadicPlace p → Finset I → ℝ)
     (ι : PadicPlace p) (h_eq : ∀ i, cost i (marks i) = cost ι (marks ι)) :
     uniformMarkedLiftLoss p marks cost = cost ι (marks ι) := by
@@ -123,7 +125,7 @@ private lemma uniformMarkedLiftLoss_eq (p : ℕ) [Fact p.Prime] {I : Type*}
   rw [dite_eq_left (Nonempty.intro ι)]
   exact h_eq _
 
-end New
+end
 
 namespace Finset
 
@@ -169,15 +171,15 @@ private lemma firstConjugateImage_card_eq_and_mem_iff
 
 end Finset
 
-namespace New.Data
+namespace AdmissibleData
 
 /-- The column counts `κ(τ, h)` for the initial lifted diagram. -/
-abbrev liftColumnCounts {P : Parameters} (D : Data P) : D.Φ → ℕ → ℕ :=
+abbrev liftColumnCounts {P : Parameters} (D : AdmissibleData P) : D.Φ → ℕ → ℕ :=
   columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
 
 open Finset Real
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The total column diagram comparison loss over the standard lift stages. -/
 abbrev liftDiagramComparisonLoss (p : ℕ) : ℝ :=
@@ -221,7 +223,7 @@ private lemma fullMarkLoss_eq_of_inert {p : ℕ} [hp : Fact p.Prime] (h_inert : 
       using D.aPlaces.sum_scaledFiberCard (f i) D.a (M i)
   have h_count : ∑ w ∈ M ι, scaled ι w = ∑ w ∈ M ι', scaled ι' w := by
     rw [h_sum ι, h_sum ι', hS]
-  exact markedLiftLoss_eq_of_card_and_scalingSum_eq h_card hS h_count D.aPlaces
+  exact AdmissibleData.markedLiftLoss_eq_of_card_and_scalingSum_eq h_card hS h_count D.aPlaces
     D.liftColumnCounts (fun j ↦ D.n (j + 1)) D.m D.f p (D.transferExponent p)
     (D.a / D.x₁) (D.collisionExponent p)
 
@@ -245,7 +247,7 @@ abbrev exceptionalPrimeLoss (p : ℕ) [Fact p.Prime] : ℝ :=
 private lemma uniformFullMarkLoss_eq_of_inert {p : ℕ} [hp : Fact p.Prime]
     (h_inert : chiK P.d p = -1) (ι : PadicPlace p) :
     D.uniformFullMarkLoss p = @fullMarkLoss P D p hp ι :=
-  uniformMarkedLiftLoss_eq p _ _ ι fun i ↦ D.fullMarkLoss_eq_of_inert h_inert i ι
+  AdmissibleData.uniformMarkedLiftLoss_eq p _ _ ι fun i ↦ D.fullMarkLoss_eq_of_inert h_inert i ι
 
 /-- For inert `p`, the exceptional loss equals the diagram comparison loss plus the full mark
 loss computed at any embedding over `p`. -/
@@ -255,4 +257,4 @@ lemma exceptionalPrimeLoss_eq_of_inert {p : ℕ} [hp : Fact p.Prime]
   exact congrArg (fun loss ↦ D.liftDiagramComparisonLoss p + loss)
     (D.uniformFullMarkLoss_eq_of_inert h_inert ι)
 
-end New.Data
+end AdmissibleData

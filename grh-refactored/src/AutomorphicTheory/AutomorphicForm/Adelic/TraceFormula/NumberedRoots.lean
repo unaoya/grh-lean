@@ -11,6 +11,7 @@ end AutomorphicForm.Variety
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm.Variety

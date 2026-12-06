@@ -16,10 +16,11 @@ open ClassField NumberFields
 
 @[expose] public section
 
+
 namespace NumberFields.FinPlace
 
 /-- A place of norm `N` and its conjugate are outside any set whose places have smaller norm.
-The standard-data form `New.Data.not_isChosen_of_N_mem` uses the chosen places for that set. -/
+The standard-data form `AdmissibleData.not_isChosen_of_N_mem` uses the chosen places for that set. -/
 lemma not_mem_and_star_not_mem_of_q_eq {E : Type} [Field E] [CMType E]
     {S : Set (FinPlace E)} {N : ℕ} {w : FinPlace E} (hw : w.q = N)
     (hS : ∀ u ∈ S, u.q < N) :

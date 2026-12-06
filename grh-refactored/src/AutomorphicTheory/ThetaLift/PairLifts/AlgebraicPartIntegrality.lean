@@ -19,7 +19,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 
 Let `pair = (ν, z)` be a critical pair with `z ≥ 2`, let `ϑ` be a tame character with set of places
 (modulus) `Q`, and let `ClassField.CriticalPair.normalizedPairLiftAtLevel` be the lift of `ν ϑ`, a normalised theta
-lift from `U(1)` to `U(2 z)`. The number `New.Data.CriticalPair.integralAlgebraicPart` is an integer
+lift from `U(1)` to `U(2 z)`. The number `AdmissibleData.CriticalPair.integralAlgebraicPart` is an integer
 multiple of its normalised squared norm `ClassField.CriticalPair.algPartAtLevel`.
 
 The block kernel `(lValueData H ϑ).kernelForm g` evaluates `LValueData.kernelValue` with scale
@@ -47,24 +47,28 @@ gives the sum of the point kernels at `(g * twistResidueLift A, h)`, over the tw
   defines an integral measure when the normalized point kernels satisfy the local gauge bounds.
 
 Notions from other files:
-* `New.Data.TameChar`: a character of `U(1)(𝔸)` of weight 0 with tame part supported on a finite set
+* `AdmissibleData.TameChar`: a character of `U(1)(𝔸)` of weight 0 with tame part supported on a finite set
   `Q` of places of norm prime to `D.M * D.N`, `Q` disjoint from its conjugate.
-* `New.Data.CriticalPair`: a critical pair, that is, an integer `1 ≤ z ≤ t` and a character `ν` of
+* `AdmissibleData.CriticalPair`: a critical pair, that is, an integer `1 ≤ z ≤ t` and a character `ν` of
   `U(1)(𝔸)` of weight `-c`, with `z ≤ c(v) ≤ 4b` and tame part supported on the chosen places.
-* `New.Data.CriticalPair.HasLiftRank`: the index set `n` has `2 z` elements and `z ≥ 2`, for the
+* `AdmissibleData.CriticalPair.HasLiftRank`: the index set `n` has `2 z` elements and `z ≥ 2`, for the
   pair `pair = (ν, z)`.
 
 ## Relation to the literature
 
 This file proves, for this data, versions of known results: integral group-ring elements that
-interpolate twisted values of Hecke L-functions (see `New.GoodTwists.Selmer.ClassSums`), which are
+interpolate twisted values of Hecke L-functions (see `GoodTwists.Selmer.ClassSums`), which are
 squared norms of theta lifts from U(1) (see `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData`). Here only the
 side of the squared norms is treated.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open Exchange
 
@@ -200,7 +204,7 @@ lemma isIntegralMeasure_of_norm_sq_eq_kernelPairing_sum
 
 end ThetaLift.LValueData
 
-namespace New
+namespace ThetaLift
 
 open Matrix Fintype ThetaLift.LValueData LevelPlaces Parameters Complex Circle Finset Exchange Rows NumberField
 
@@ -278,7 +282,7 @@ private lemma _root_.ThetaLift.LValueData.integralAlgebraicPart_mem_integralAway
     simp [inner_self_eq_norm_sq_to_K, norm_smul, mul_pow, mul_assoc]
   rwa [h_value, map_div₀, map_pow, map_natCast, norm_div, norm_pow, hp.norm_natCast_eq_one, one_pow, div_one]
 
-end New
+end ThetaLift
 
 
 namespace ClassField.CriticalPair
@@ -340,7 +344,7 @@ lemma liftDenominator_smul_normalizedPairLiftAtLevel_mem_integralForm
   have h_den := pointKernelDenominator_eq_liftDenominator H X (fun _ ↦ rfl) M P.d
   have h_boxes : boxes X.descentPair.columnCount (card n) = pair.rowLengthSum := by
     rw [X.boxes_columnCount]
-  have h_int := New.denom_smul_pairLift_mem_integralForm X hM h_mod (dvd_of_eq h_den) h_source j hp h_π
+  have h_int := ThetaLift.denom_smul_pairLift_mem_integralForm X hM h_mod (dvd_of_eq h_den) h_source j hp h_π
   simpa only [ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul, h_boxes] using h_int
 
 end ClassField.CriticalPair

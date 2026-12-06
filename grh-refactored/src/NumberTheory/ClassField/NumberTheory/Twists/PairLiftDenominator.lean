@@ -31,6 +31,7 @@ open Fintype NumberFields Real
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace ClassField.CriticalPair

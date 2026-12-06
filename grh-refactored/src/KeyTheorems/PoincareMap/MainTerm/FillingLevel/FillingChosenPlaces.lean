@@ -2,7 +2,7 @@ module
 
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.SemilocalProducts
 public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.FinitePlaceDensity
-public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
+public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 
 /-!
 # Chosen places and their conjugates

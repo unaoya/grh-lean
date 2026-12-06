@@ -64,6 +64,7 @@ end DiscreteSeries.HCParam
 
 @[expose] public section
 
+
 section LaplaceMethod
 
 open Matrix Fintype Complex Real MeasureTheory ComplexConjugate DiscreteSeries.HCParam

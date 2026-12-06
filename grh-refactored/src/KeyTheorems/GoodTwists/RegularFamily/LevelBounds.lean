@@ -14,6 +14,9 @@ open AutomorphicForm ClassField CyclotomicTower NumberFields
 
 @[expose] public section
 
+
+open Rows
+
 namespace GoodTwists.Selmer
 
 

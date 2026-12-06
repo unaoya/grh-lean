@@ -20,7 +20,7 @@ four steps:
   by its origin and its basis change there, because the rational points act freely on the cosets
   of the level (`HeckeColength.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric`).
 * The variables: at an a-place that induces `l` or its conjugate, an edge acts by letter matrices
-  and powers of `p` (`New.Columns.kroneckerPi_symPowMatrix_eq_letterRep`).
+  and powers of `p` (`HeckeColength.Columns.kroneckerPi_symPowMatrix_eq_letterRep`).
 * The weight space splits into monomials at these a-places and a factor on which the edges act
   integrally (`SchurModule.schur_apply_eq_mul_kroneckerPi_of_oneRowPlaces` and
   `SchurModule.exists_integralSchur_of_localIntGL_on_support`).
@@ -29,7 +29,7 @@ four steps:
 
 ## Main definitions and results
 
-* `New.Columns.isOntoUpToColength_scaledSplitHeckeAtLevel_of_oneRowCycle`: a Frobenius cycle
+* `HeckeColength.Columns.isOntoUpToColength_scaledSplitHeckeAtLevel_of_oneRowCycle`: a Frobenius cycle
   on the one-row weight factors gives the elementary-divisor bound on the scaled operator.
 * `HeckeColength.Columns.HeckeEdges.heckeSplit_apply_rep`: The Hecke operator as a sum over edges.
 
@@ -39,9 +39,9 @@ Notions from other files:
   `y` is onto on `M` modulo `p ^ j₀` up to an index `p ^ i`.
 * `NumberFields.IsConjugateDisjointImage`: a marked set `Λ` is disjoint from its complex conjugate
   and lies in the image of the a-places `D.aPlaces`. The application to exceptional primes also
-  uses `New.Data.IsExceptional`, the bound `p < D.x₁`, and nonsplitting in the imaginary quadratic
+  uses `AdmissibleData.IsExceptional`, the bound `p < D.x₁`, and nonsplitting in the imaginary quadratic
   field.
-* `New.Data.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
+* `AdmissibleData.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
 * `HeckeColength.FrobeniusCycle`: ring maps `ι s : W → R` for `s` in `ℤ/N`, alternately even and odd, with
   `ι (s + 1) ≡ ι s ^ P` modulo `p`, where `P = p ^ frobExp` and the residue field of `W` has
   `P ^ N` elements.
@@ -55,10 +55,11 @@ The marked-cycle estimate applies this result to the local weight factors of the
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
-namespace New.Columns
-end New.Columns
+namespace HeckeColength.Columns
+end HeckeColength.Columns
 
 @[expose] public section
+
 
 open HeckeColength
 
@@ -205,7 +206,7 @@ private theorem range_eq_integralFormAt_one_of_values
 
 end AutomorphicForm
 
-namespace New.Columns
+namespace HeckeColength.Columns
 open HeckeColength.Columns
 
 open Matrix Finset FrobeniusCycle Gf ComplexConjugate WithZero NumberField
@@ -452,6 +453,6 @@ lemma isOntoUpToColength_scaledSplitHeckeAtLevel_of_oneRowCycle
       exact h_factor) F h_eval h_range h_size j₀
   simpa only [hTp] using h_result
 
-end New.Columns
+end HeckeColength.Columns
 
 end TwistedHeckeType

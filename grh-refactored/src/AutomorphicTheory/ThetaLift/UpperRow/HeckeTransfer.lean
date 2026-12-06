@@ -16,7 +16,14 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries FormalSeries Matr
 
 @[expose] public section
 
-namespace ThetaLift.SiegelWeil
+
+open Exchange
+
+namespace AdmissibleData
+end AdmissibleData
+
+namespace ThetaLift
+namespace SiegelWeil
 
 open Finset NumberField Gf
 
@@ -54,20 +61,22 @@ private lemma pow_mul_pow_choose_two_dvd {p f h i r t : ℕ}
 
 /-- The degree-`i` local scalar for the Hecke transfer at the place `l`, with square root
 `p ^ h` of its residue norm and a rank increase of `t + 1`. The earlier name
-`New.Data.heckeTransferDenominator` reflects its role as the denominator in the integral
+`AdmissibleData.heckeTransferDenominator` reflects its role as the denominator in the integral
 normalization of the transfer coefficients. -/
 noncomputable def heckeTransferDenominator (p h : ℕ) (l : FinPlace E) (t i : ℕ) : ℕ :=
   (p ^ h) ^ ((t + 1) * i) * l.q ^ i.choose 2
 
 /-- The quotient of the common scalar `p ^ (f * r * t)` by the degree-`i` local scalar at `l`.
-The earlier name `New.Data.heckeTransferQuotient` refers to the integer multiplier clearing
+The earlier name `AdmissibleData.heckeTransferQuotient` refers to the integer multiplier clearing
 the local scalar in the transfer through one lift. -/
 noncomputable def heckeTransferQuotient (p h : ℕ) (l : FinPlace E) (f r t i : ℕ) : ℕ :=
   p ^ (f * r * t) / heckeTransferDenominator p h l t i
 
-end ThetaLift.SiegelWeil
+end SiegelWeil
+end ThetaLift
 
-namespace ClassField.AutChar
+namespace ClassField
+namespace AutChar
 
 open Finset Gf NumberField Polynomial Real
 
@@ -121,9 +130,11 @@ lemma HasWeight.norm_baseChange_atUniformizer_of_balanced
   split_ifs <;> simp_all [norm_p_eq_inv, NeZero.ne]
   all_goals rw [← Int.cast_neg, Real.rpow_intCast, zpow_neg]
 
-end ClassField.AutChar
+end AutChar
+end ClassField
 
-namespace ThetaLift.Kernel
+namespace ThetaLift
+namespace Kernel
 
 open Finset Gf Polynomial Exchange
 
@@ -188,21 +199,27 @@ lemma omega_eq_self_of_vacuum_of_mem_maxCompactAt
   refine (pairWeil_eq_smul_of_projOn_eq {l} h_vacuum (one_mem _) hg).trans ?_
   simp [h_unram.det_maxCompactAt_eq_one hl hg, Prod.mk_one_one]
 
-end ThetaLift.Kernel
+end Kernel
+end ThetaLift
 
-namespace New.Data
+namespace ThetaLift
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 open Polynomial
 
 variable {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
 
 /-- Coefficient of the inverse Hecke series times a monomial. -/
-noncomputable def heckeInverseCoeff (R : embValRing[X]) (i j : ℕ) : embValRing :=
+noncomputable def _root_.AdmissibleData.heckeInverseCoeff (R : embValRing[X]) (i j : ℕ) : embValRing :=
   PowerSeries.coeff i ((R : PowerSeries embValRing).invOfUnit 1 * .X ^ j)
 
-end New.Data
+end
+end ThetaLift
 
-namespace ThetaLift.SiegelWeil
+namespace ThetaLift
+namespace SiegelWeil
 
 open Finset NumberField Polynomial Gf
 
@@ -210,7 +227,7 @@ open Finset NumberField Polynomial Gf
 operator after division by the extra Hecke factor `R`. -/
 noncomputable def signedHeckeTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (R : embValRing[X]) (q i j : ℕ) : embValRing :=
-  (-1) ^ i * (New.Data.heckeInverseCoeff R i j * ((-1) ^ j * q ^ j.choose 2))
+  (-1) ^ i * (AdmissibleData.heckeInverseCoeff R i j * ((-1) ^ j * q ^ j.choose 2))
 
 /-- Multiply the signed Hecke coefficient by the integer quotient clearing its denominator. -/
 noncomputable abbrev scaledHeckeTransferCoeff
@@ -245,7 +262,7 @@ private lemma heckeSplit_transfer_of_heckePolyOp
     rw [heckePolyOp_mul_apply] at h_at
     simpa only [map_sum, map_smul] using h_target.symm.trans h_at
   have h_coeff :
-      ∑ j ∈ range (Fintype.card m + 1), (New.Data.heckeInverseCoeff R i j : ℂ) •
+      ∑ j ∈ range (Fintype.card m + 1), (AdmissibleData.heckeInverseCoeff R i j : ℂ) •
           ((-1) ^ j * l.q ^ j.choose 2 : ℂ) • heckeSplit ρ' hl j (Θ φ) =
         ((-s) ^ i * l.q ^ i.choose 2 : ℂ) • Θ (heckeSplit ρ hl i φ) :=
     sum_coeff_invOfUnit_smul_eq hR (mem_range_succ_iff.2 hi) h_poly
@@ -253,7 +270,7 @@ private lemma heckeSplit_transfer_of_heckePolyOp
   have h_subset : Iic i ⊆ range (Fintype.card m + 1) := fun j hj ↦
     mem_range_succ_iff.2 ((mem_Iic.1 hj).trans (hi.trans h_rank))
   rw [← sum_subset h_subset fun j _ hj ↦ by
-    simp [New.Data.heckeInverseCoeff, PowerSeries.coeff_mul_X_pow', mem_Iic.not.1 hj]] at h_coeff
+    simp [AdmissibleData.heckeInverseCoeff, PowerSeries.coeff_mul_X_pow', mem_Iic.not.1 hj]] at h_coeff
   calc ∑ j ≤ i, (signedHeckeTransferCoeff R l.q i j : ℂ) • heckeSplit ρ' hl j (Θ φ)
       = ((-1) ^ i : ℂ) • ((-s) ^ i * l.q ^ i.choose 2 : ℂ) • Θ (heckeSplit ρ hl i φ) := by
         simp [← h_coeff, signedHeckeTransferCoeff, smul_sum, smul_smul]
@@ -458,4 +475,5 @@ lemma heckeSplit_transfer_compUpTo_normalized_of_vacuum
   exact (K i).heckePolyOp_lift_of_vacuum (ν i) (h_ω i) hl h_q (h_rank i)
     (h_even i) (h_even (i + 1)) (h_source i) (h_target i) (h_ν i) (v i) (h_vacuum i) hv₀
 
-end ThetaLift.SiegelWeil
+end SiegelWeil
+end ThetaLift

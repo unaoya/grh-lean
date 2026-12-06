@@ -39,12 +39,15 @@ Notions from other files:
 
 Source: new. The failure to be tied at the auxiliary primes, bounded for this proof.
 
-See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
+See `GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
 open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
 
 @[expose] public section
+
+
+open Rows
 
 open GoodTwists
 

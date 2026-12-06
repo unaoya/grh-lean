@@ -24,9 +24,13 @@ allowance, and the common class-stabiliser multiple clears the integral pairings
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open GoodTwists
+
+open Rows
 
 open GoodTwists
 
@@ -40,12 +44,12 @@ open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlac
   Submodule IsLiftSetting NeZero OddPart PadicInt Units
 
 
-open New.Selmer (liftGeneratorDataAtSystem)
+open GoodTwists.Selmer (liftGeneratorDataAtSystem)
 
 open NumberFields.Selmer in
 /-- The lift of the trivial rank-one eigensystem is a lift generator for its line
 when its untwisted main summand has short Selmer length after twisting.
-Formerly `New.Selmer.denominatorLe_span_normalizedPairLift` assembled these
+Formerly `Selmer.denominatorLe_span_normalizedPairLift` assembled these
 hypotheses for the standard main pair. -/
 private lemma span_pairLift_le_span_liftGenerators
     {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]

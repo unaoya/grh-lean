@@ -17,10 +17,10 @@ open ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 namespace ThetaFunction
 end ThetaFunction
 namespace CyclotomicTower.Parameters
-open ThetaFunction
 
 open NumberField InfinitePlace in
 /-- If the restriction of `σ` to the imaginary quadratic field is not the inclusion,

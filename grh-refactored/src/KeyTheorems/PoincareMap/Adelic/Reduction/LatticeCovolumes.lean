@@ -48,9 +48,9 @@ Notions from other files:
 ## Relation to the literature
 
 Source: known. The sources are listed in Lib.Adelic.Adeles.Basic and
-New.PoincareMap.RemainingTerms.Lattices.SiegelLemma.
+PoincareMap.RemainingTerms.Lattices.SiegelLemma.
 
-Known; see `Lib.Adelic.Adeles.Basic` and `New.PoincareMap.RemainingTerms.Lattices.SiegelLemma` for sources.
+Known; see `Lib.Adelic.Adeles.Basic` and `PoincareMap.RemainingTerms.Lattices.SiegelLemma` for sources.
 -/
 
 open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups

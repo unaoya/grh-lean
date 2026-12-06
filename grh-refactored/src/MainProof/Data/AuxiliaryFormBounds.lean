@@ -12,11 +12,12 @@ Source: new. The bound records the rounded exponents used for auxiliary forms in
 
 @[expose] public section
 
-namespace New.Data
+
+namespace AdmissibleData
 
 /-- `D.x ^ 99 + D.x ^ 202 * D.b ^ 2` is the logarithmic bound on the conjugate squared norms
 in the auxiliary spanning theorem. The two terms bound the projection and period norm factors. -/
-noncomputable def auxiliaryFormLogNormSqBound {P : CyclotomicTower.Parameters} (D : Data P) : ℝ :=
+noncomputable def auxiliaryFormLogNormSqBound {P : CyclotomicTower.Parameters} (D : AdmissibleData P) : ℝ :=
   D.x ^ 99 + D.x ^ 202 * D.b ^ 2
 
-end New.Data
+end AdmissibleData

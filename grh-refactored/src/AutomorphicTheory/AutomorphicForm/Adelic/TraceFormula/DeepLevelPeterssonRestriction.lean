@@ -14,6 +14,7 @@ open ComplexConjugate Finset Fintype U Norms.L2Operator
 
 @[expose] public section
 
+
 namespace UnitaryGroups.Space
 
 /-- Numerical hypotheses for a deep principal level with generator `a` over the CM field `E`.

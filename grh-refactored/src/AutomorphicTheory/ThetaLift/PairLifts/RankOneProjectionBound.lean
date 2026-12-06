@@ -32,11 +32,14 @@ end ThetaLift.Selmer.DenominatorLe
 
 @[expose] public section
 
+
+open Exchange
+
 open FiniteGL
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix Submodule Real Weil.Seesaw ThetaLift.LValueData
 
@@ -131,6 +134,6 @@ lemma _root_.ThetaLift.Selmer.DenominatorLe.norm_inner_starProjection_le {ℓ : 
     starProjection_eq_self_iff.2 (starProjection_apply_mem _ Ξ'), exp_add, exp_nat_mul,
     exp_log hℓ, mul_comm]
 
-end New
+end ThetaLift
 
 end

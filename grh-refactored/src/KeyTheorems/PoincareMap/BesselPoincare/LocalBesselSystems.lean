@@ -7,7 +7,7 @@ public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeDecomposition
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import Foundations.PowerSeries.General.Algebra.PolynomialOperators
 public import Representations.SchurModule.YoungDiagram.Sizes.SourceColumnBounds
-public import KeyTheorems.PoincareMap.Data.BesselLocalBounds
+public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLocalBounds
 public import KeyTheorems.PoincareMap.RealPlace.LocalAverageData
 public import Representations.DiscreteSeries.Character.FormalDegree -- shake: keep
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace

@@ -24,9 +24,13 @@ public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLiftSpaces
 The graded construction gives `spaceY j` and its finite change of basis. The signed spaces `spaceW j` use the target indices.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
@@ -35,16 +39,16 @@ noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Ideal Seesaw
 
-variable {P : Parameters} (D : Data P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) {s : D.RowIndex → ℤˣ}
+variable {P : Parameters} (D : AdmissibleData P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) {s : D.RowIndex → ℤˣ}
   (V : Space D.E D.RowIndex s) {w : FinPlace D.E}
 
 /-- For index j, the finite idele (a/ā) raised to ⌈(m−j)/2⌉, exponent zero for j ≥ m, where a is
 the idele `NumberFields.divideByStarGeneratorIdele`. -/
-def latticeScale : unitary (𝔸f D.E) := divStar (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) ^ ((D.m - j + 1) / 2)
+def latticeScale : unitary (𝔸f D.E) := divStar (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) ^ ((D.m - j + 1) / 2)
 
 /-- For j < m, a bijection from the indices of X_j plus 2ϱ + 1 − j string indices to those of Y_j:
 `MatrixAlgebra.Shape.besselIndexEquiv` for j = 0, an arbitrary one (the two sides have the same number of
@@ -63,7 +67,7 @@ abbrev spaceY : Space D.E (D.Y j) (D.signsY j) :=
       intro hj
       exact (D.negCount_gridSigns false 0 j).trans (by grind))
     (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero
-      (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α)
+      (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α)
     (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq
       (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
@@ -77,7 +81,7 @@ private lemma spaceY_gradedGram_and_latticeBasis (hj : j < D.m) :
           intGL.map (reduceAt (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime x)) k = 1) ∧
         (D.spaceY j).xFin.val = gradedLatticeBasis (D.indexEquivY j hj)
           (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero
-            (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α)
+            (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α)
           (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j) *
             (k : GL (D.Y j) (𝔸f D.E)).val := by
   exact spaceAtGradingCutoff_gram_and_lattice_basis (D.indexEquivY j) (finCongr (Fintype.card_fin (D.n j - 1)).symm)
@@ -86,7 +90,7 @@ private lemma spaceY_gradedGram_and_latticeBasis (hj : j < D.m) :
       intro hj
       exact (D.negCount_gridSigns false 0 j).trans (by grind))
     (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero
-      (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α)
+      (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α)
     (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq
       (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
@@ -107,7 +111,7 @@ lemma spaceY_gram_eq (hj : j < D.m) :
 
 /-- The explicit graded lattice basis is invertible. -/
 private lemma isUnit_gradedLatticeBasis (hj : j < D.m) :
-    IsUnit (gradedLatticeBasis (D.indexEquivY j hj) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)) := by
+    IsUnit (gradedLatticeBasis (D.indexEquivY j hj) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)) := by
   obtain ⟨k, -, hk⟩ := (D.spaceY_gradedGram_and_latticeBasis j hj).2
   apply isUnit_of_mul_isUnit_left (y := k.val.val)
   rw [← hk]
@@ -116,7 +120,7 @@ private lemma isUnit_gradedLatticeBasis (hj : j < D.m) :
 /-- The graded lattice basis at a stage `j < D.m`, as an invertible finite adelic matrix. -/
 noncomputable def gradedLatticeBasisGL (hj : j < D.m) : GL (D.Y j) (𝔸f D.E) :=
   Matrix.GeneralLinearGroup.mk''
-    (gradedLatticeBasis (D.indexEquivY j hj) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j))
+    (gradedLatticeBasis (D.indexEquivY j hj) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j))
     (by exact (Matrix.isUnit_iff_isUnit_det _).mp (isUnit_gradedLatticeBasis D j hj))
 
 /-- The change of finite basis is `L⁻¹ * (D.spaceY j).xFin`, where `L` is the graded lattice basis
@@ -127,7 +131,7 @@ noncomputable def spaceYFiniteChange (hj : j < D.m) : GL (D.Y j) (𝔸f D.E) :=
 /-- The finite basis `(D.spaceY j).xFin` is the graded lattice basis times the computed change. -/
 lemma spaceY_xFin_eq (hj : j < D.m) :
     (D.spaceY j).xFin.val =
-      gradedLatticeBasis (D.indexEquivY j hj) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j) *
+      gradedLatticeBasis (D.indexEquivY j hj) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j) *
         (D.spaceYFiniteChange j hj).val := by
   exact congrArg Units.val
     (mul_inv_cancel_left (D.gradedLatticeBasisGL j hj) (D.spaceY j).xFin).symm
@@ -159,6 +163,6 @@ instance isStd_spaceY_last : (D.spaceY D.m).IsStd := by
 signs `D.signsW j`. -/
 abbrev spaceW : Space D.E D.RowIndex (D.signsW j) := signedSpace D.E (D.signsW j)
 
-end New.Data
+end AdmissibleData
 
 end

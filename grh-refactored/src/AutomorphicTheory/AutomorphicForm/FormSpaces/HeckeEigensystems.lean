@@ -45,6 +45,7 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace AutomorphicForm
@@ -169,7 +170,7 @@ private lemma heckeSeparatingProduct_apply_of_mem_iInf_eigenspace
 
 end AutomorphicForm
 
-namespace New
+namespace AutomorphicForm
 
 open Submodule MonoidAlgebra Representation Gf Module ComplexOrder
 
@@ -220,7 +221,7 @@ private lemma exists_separatingCoordinateProduct {I K : Type*} [Field K]
       List.mem_map.mpr ⟨(d, x), hx, by simp⟩
     exact List.prod_eq_zero h_zero
 
-end New
+end AutomorphicForm
 
 namespace AutomorphicForm
 
@@ -240,7 +241,7 @@ lemma exists_heckeSeparatingProduct_coordinates_atChosenLevel
         ∀ y : V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1,
           y ∈ (⨅ x : FinPlace E × ℕ, ((heckeOperatorAtChosenLevel u l x).val V).eigenspace (d x)) →
           T.val V y = if d = q then y else 0 := by
-  obtain ⟨coordinates, h_coordinates⟩ := New.exists_separatingCoordinateProduct q F
+  obtain ⟨coordinates, h_coordinates⟩ := AutomorphicForm.exists_separatingCoordinateProduct q F
   refine ⟨coordinates, ?_⟩
   intro T d hd s V y hy
   rw [heckeSeparatingProduct_apply_of_mem_iInf_eigenspace u l V hy q coordinates, h_coordinates d hd]

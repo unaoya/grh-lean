@@ -14,7 +14,11 @@ open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries M
 
 @[expose] public section
 
+
 open Finset MvPowerSeries Fintype Nat Finsupp
+
+namespace AdmissibleData
+end AdmissibleData
 
 namespace ThetaFunction
 
@@ -76,7 +80,10 @@ lemma coeff_prod_rename_copyEmbedding {X R : Type*} [Fintype X] [CommRing R] {k 
 end copies
 
 end ThetaFunction
-namespace New.Data
+namespace ThetaFunction
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 open ThetaFunction
 
 open CMLattice Parameters QuadField Pointwise
@@ -84,7 +91,7 @@ open CMLattice Parameters QuadField Pointwise
 /-- Substitute the linear form `∑ x, μ x • X_(x, b)` (`linearSeries`) in the variables of copy
 `b` into the Taylor series of `f`, and apply `ιₚ : ℂ → ℂ_[p]` to the coefficients. The result is
 the series `taylorVia ιₚ f` along the form `ιₚ ∘ μ` of one copy, renamed into copy `b`. -/
-lemma map_subst_linearSeries_copy {p : ℕ} [Fact p.Prime] [PadicPlace p] {X : Type} [Fintype X]
+lemma _root_.AdmissibleData.map_subst_linearSeries_copy {p : ℕ} [Fact p.Prime] [PadicPlace p] {X : Type} [Fintype X]
     {k : ℕ} (f : ℂ → ℂ) (μ : X → ℂ) (b : Fin k) :
     ((taylorAtZero f).subst
       (linearSeries fun y : X × Fin k × Unit ↦ if y.2 = (b, ()) then μ y.1 else 0)).map ιₚ =
@@ -99,7 +106,8 @@ lemma map_subst_linearSeries_copy {p : ℕ} [Fact p.Prime] [PadicPlace p] {X : T
   rw [subst_comp_subst_apply (PowerSeries.HasSubst.of_constantCoeff_zero
     (constantCoeff_linearSeries _)).const (.X_comp _)]
 
-end New.Data
+end
+end ThetaFunction
 namespace ThetaFunction
 
 end ThetaFunction

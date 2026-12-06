@@ -17,10 +17,13 @@ open Ideal.Quotient Matrix NumberFields NumberFields.Modulus UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 /-- The cosets of a node's residue level are finite over a finite ring. This applies to the
-standard node quotient previously enumerated by `New.Data.fintypeQuotientNodeLevel`. -/
+standard node quotient previously enumerated by `AdmissibleData.fintypeQuotientNodeLevel`. -/
 noncomputable instance instFintypeQuotientGridNodeResidueLevel
     {R A : Type*} [CommRing R] [Fintype R] [CommRing A]
     {ι : GridNode → Type*} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]

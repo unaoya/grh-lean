@@ -15,6 +15,7 @@ open NumberFields ProductFormula SchurModule UnitaryGroups
 
 @[expose] public section
 
+
 namespace AutomorphicForm.LevelPlaces
 
 open NumberField LevelForm

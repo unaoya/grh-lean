@@ -81,20 +81,26 @@ Short Selmer groups for the reference eigensystems and main pairs give the
 two denominator bounds for the standard lift at a single twist.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil GoodTwists
 
 @[expose] public section
 
+open GoodTwists.Selmer Selmer Selmer
+
+open ThetaLift.Rows
+
+open Rows
+
 open GoodTwists ProductFormula
-open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
+open Selmer Submodule AdmissibleData GaloisRep Polynomial Multiset Finset Real
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- Each selected level prime divides the standard level norm. -/
 lemma regular_levelPrime_dvd_M (i : Fin 2) : D.levelPrime i ∣ D.M := by
-  fin_cases i <;> simp [Data.M]
+  fin_cases i <;> simp [AdmissibleData.M]
 
 /-- The half gap bounds the number of complex embeddings counted in the defect estimate. -/
 private lemma regular_card_embeddings_le_halfGap : Nat.card (D.E →+* ℂ) ≤ D.halfGap := by
@@ -235,7 +241,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
     (bound := projectionDenominatorValuationBound D p)
     ?_ ?_
     h_summand
-    ?_ (fun a ↦ New.Selmer.isLiftSetting_of_mainPair ϑ a.prop)
+    ?_ (fun a ↦ Selmer.isLiftSetting_of_mainPair ϑ a.prop)
     h_pair_rep h_pair_selmer
     (fun a ↦ a.val.span_liftNormalization_smul_pairLift_eq (generator := (D.piMBar : ℂ)) (by simp)
       (a.val.lValueData a.prop.hasLiftRank ϑ))
@@ -251,7 +257,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
   · exact le_rfl
   · intro a
     have h_level : (a.val.lValueData a.prop.hasLiftRank ϑ).chosenLevel = D.chosenLevel := rfl
-    rw [h_level, Data.mainPairProjectionPairingLogBound, GoodTwists.Selmer.projectionPairingLogAtPrime_eq_add]
+    rw [h_level, AdmissibleData.mainPairProjectionPairingLogBound, GoodTwists.Selmer.projectionPairingLogAtPrime_eq_add]
   · dsimp only
     intro i k _ _ _ _ Q e U v d hd
     exact hd.type_spec.2.1.projectionCosts D.r_add_one hm
@@ -259,4 +265,4 @@ theorem hasProjectionAndPairingBounds_of_selmer
       (fun h _ hK g ↦ D.card_classAut_dvd_chosenGroupOrder h hK g)
       (localDefectBound D p) error (padicValNat p D.chosenGroupOrder)
 
-end New.Data
+end AdmissibleData

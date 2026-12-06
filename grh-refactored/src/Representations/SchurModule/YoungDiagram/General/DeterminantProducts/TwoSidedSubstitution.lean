@@ -33,6 +33,7 @@ open Analysis FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 noncomputable section
 
 section StackedDeterminants

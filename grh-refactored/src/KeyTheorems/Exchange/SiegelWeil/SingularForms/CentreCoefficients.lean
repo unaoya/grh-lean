@@ -77,9 +77,9 @@ end UnitaryGroups.Space.Splitting.ShearInvariant
 open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
-section  -- declarations of `New.Space`
+section  -- declarations of `Space`
 open UnitaryGroups.Space
-section  -- declarations of `New.Space.Splitting`
+section  -- declarations of `Space.Splitting`
 open UnitaryGroups.Space.Splitting
 open UnitaryGroups.Space
 open UnitaryGroups.Space.Splitting
@@ -269,9 +269,9 @@ lemma gram_atRealPlace (v : InfinitePlace E) :
 end Exchange
 
 namespace Exchange
-section  -- declarations of `New.Space`
+section  -- declarations of `Space`
 open UnitaryGroups.Space
-section  -- declarations of `New.Space.Splitting`
+section  -- declarations of `Space.Splitting`
 open UnitaryGroups.Space.Splitting
 open UnitaryGroups.Space
 open UnitaryGroups.Space.Splitting

@@ -32,6 +32,9 @@ end MatrixAlgebra.TensorChain
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 /-!
@@ -71,7 +74,7 @@ abbrev weightedChainSum {X : Type*} (Ψ : X →₀ ℂ) (Φ : X → ∀ i : ℕ,
   Ψ.sum fun x c ↦ c • chain k (Φ x) j
 
 /-- The weighted chain restricted to a source subspace and followed by the linear restriction of
-the final forms. The name `New.Data.restrictedChain` denoted this map for the translates of the
+the final forms. The name `AdmissibleData.restrictedChain` denoted this map for the translates of the
 vacuum and the restriction from the final column space to the final row space. -/
 def restrictWeightedChainSum {X : Type*} {r : Type} [Fintype r] [DecidableEq r]
     {κ' : NumberField.InfinitePlace E → ℕ → ℕ} {e' : NumberField.InfinitePlace E → ℤ}

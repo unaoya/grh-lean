@@ -14,6 +14,8 @@ open Function Matrix
 
 @[expose] public section
 
+
+
 namespace ThetaLift.GridCorner
 
 variable {R : Type*} {ι : GridNode → Type} {B T : Type}

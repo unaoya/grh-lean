@@ -11,6 +11,8 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+open ThetaFunction
+
 open Finset MvPowerSeries ComplexConjugate Real IsUltrametricDist Fintype Nat Finsupp
 namespace CyclotomicTower.Parameters
 
@@ -154,7 +156,7 @@ private lemma fitsSmallPrimeCouplings_of_nearPairs {P : Parameters} {s L p k cut
     have hw : ((α + β + η) (τ, ()) : ℝ) ≤ 2 * exp logB := by
       rw [← h_decomp]
       exact hl.2.1 τ
-    have h := New.padicValNat_factorial_add_add_le_of_le_exp (L := logB)
+    have h := ThetaFunction.padicValNat_factorial_add_add_le_of_le_exp (L := logB)
       h_logB (p := p) (by lia) (n₁ := α (τ, ())) (n₂ := β (τ, ())) (n₃ := η (τ, ()))
       (by simpa only [Finsupp.add_apply, cast_add] using hw)
     simpa only [← Finsupp.add_apply, ← h_decomp] using h
@@ -279,7 +281,7 @@ lemma IsDegreeInWeightInterval.toSharpnessDegreeConditions_of_partnerBounds
   refine ⟨hl.weight_le, fun τ ↦ (hl.le_weight_add τ).trans (h_size τ),
     fun τ ↦ (hl.le_weight_add τ).trans (add_le_add_right h_radius _), ?_⟩
   intro p _ hp τ
-  have h_loss := New.add_partnerErrors_le_padicValNat_ascFactorial s k (l (τ, ()))
+  have h_loss := ThetaFunction.add_partnerErrors_le_padicValNat_ascFactorial s k (l (τ, ()))
     hs hk hp hb hw h_partner h_scale
   change _ ≤ (padicValNat p (lossProductAt ⌈6 * b / k⌉₊ (l (τ, ()))) : ℝ) at h_loss
   linarith [hl.le_weight_add τ]

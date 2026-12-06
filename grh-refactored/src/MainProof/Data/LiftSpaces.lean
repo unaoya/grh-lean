@@ -17,14 +17,16 @@ open AutomorphicForm CyclotomicTower DiscreteSeries UnitaryGroups
 
 @[expose] public section
 
-namespace New.Data
+open Selmer
 
-variable {P : Parameters} (D : Data P)
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P)
 
 instance instIsStdERowIndexSpaceWM : (D.spaceW D.m).IsStd :=
   -- `D.posRank D.m = D.r`, so that every index has the sign `+1`
   isStd_signedSpace (funext fun i ↦ by simp [signsW, signsWAt, positiveRankAt, ← r_add_one])
 
-end New.Data
+end AdmissibleData
 
 end

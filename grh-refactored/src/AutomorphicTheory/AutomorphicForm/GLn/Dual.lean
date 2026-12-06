@@ -69,6 +69,9 @@ end AutomorphicForm.Rows
 
 @[expose] public section
 
+open Weil
+
+
 namespace AutomorphicForm
 
 /-!

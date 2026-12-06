@@ -24,9 +24,17 @@ third exchange identifies a class sum with the comparison integral.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil
 
 @[expose] public section
+
+open ChainVolume
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
 
 open Exchange PoincareMap
 
@@ -46,7 +54,8 @@ noncomputable abbrev twistedThreePairHeckeProduct {E : Type} [Field E] [CMType E
 
 end Exchange
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 /-!
@@ -168,7 +177,7 @@ private lemma _root_.ThetaLift.Rows.exists_carrierClassSumFactor
             modKernelStdSpace (signedSpace E (1 ⊕ᵥ -1)) (upsilonU1 ^ m) (a θ) (M θ)
               (fun y : Matrix (Fin (2 * m) ⊕ Fin m) (Fin (2 * m) ⊕ Fin m) (M θ).ResidueRing ↦ (χ θ) y.det)
               1 x h) = carrierForm E m x := by
-  obtain ⟨C, h⟩ := New.Rows.exists_carrierSecondExchangeFactor E hm
+  obtain ⟨C, h⟩ := ThetaLift.Rows.exists_carrierSecondExchangeFactor E hm
   choose γ₂ h_norm h_carrier using fun θ ↦ h (h_tame θ)
   let γ₁ (θ : Θ) := stdDetClassSumReciprocal E (m := m) 0 (a θ)⁻¹ (χ θ)⁻¹
   refine ⟨C, fun θ ↦ carrierClassSumFactor m (χ θ) (γ₁ θ) (γ₂ θ), fun θ ↦ ?_⟩
@@ -285,7 +294,7 @@ lemma carrierForm_ne_zero {m : ℕ} [NeZero m] : carrierForm E m ≠ 0 := by
 
 end CarrierProperties
 
-end New.Rows
+end ThetaLift.Rows
 
 namespace Exchange
 
@@ -541,6 +550,7 @@ lemma padSigns_eq_blockSigns_signedBasisEquiv {R : Type} {r m j k : ℕ}
 end Exchange
 
 namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open Finset Matrix Function
 
@@ -848,7 +858,7 @@ def thirdExchangeLeftSide
     (Λ : Matrix (CarrierIndex m) (FirstFactorIndex n m j) 𝔪₀.ResidueRing)
     (K : (Matrix (FirstFactorIndex n m j) (CarrierIndex m ⊕ FirstFactorIndex n m j) 𝔪.ResidueRing → ℂ) →
       Gf E (CarrierIndex m) → Gf E (FirstFactorIndex n m j) → ℂ) : ℂ :=
-  stdClassSum (stdLevel E (CarrierIndex m)) fun h' ↦ New.Rows.carrierCoeff m χ h' *
+  stdClassSum (stdLevel E (CarrierIndex m)) fun h' ↦ ThetaLift.Rows.carrierCoeff m χ h' *
     stdClassSum (stdLevel E (FirstFactorIndex n m j))
       (K (fun x ↦ ψ x.toCols₂.det *
         averagedTraceChar reduce Λ (x.toCols₂⁻¹ * x.toCols₁)) h')
@@ -870,11 +880,11 @@ private lemma thirdExchangeLeftSide_eq_stdClassSum_of_productDatum
       (K (fun x ↦ ψ x.toCols₂.det * averagedTraceChar reduce Λ (x.toCols₂⁻¹ * x.toCols₁)) h') =
         stdClassSum J (K datum h'))
     (h_product : ∀ h, stdClassSum (stdLevel E (CarrierIndex m)) (fun h' ↦
-      New.Rows.carrierCoeff m χ h' * K datum h' h) = F h) :
+      ThetaLift.Rows.carrierCoeff m χ h' * K datum h' h) = F h) :
     thirdExchangeLeftSide m j χ 𝔪 𝔪₀ reduce ψ Λ K = stdClassSum J F := by
   unfold thirdExchangeLeftSide
   refine (congrArg (stdClassSum (stdLevel E (CarrierIndex m)))
-    (funext fun h' ↦ congrArg (New.Rows.carrierCoeff m χ h' * ·) (h_row h'))).trans ?_
+    (funext fun h' ↦ congrArg (ThetaLift.Rows.carrierCoeff m χ h' * ·) (h_row h'))).trans ?_
   simp_rw [mul_classSum, classSum_comm (G := Gf E (CarrierIndex m)), h_product]
 
 /-- A level modulus has precisely the places chosen for the level and the twist. -/
@@ -947,7 +957,7 @@ private lemma stdClassSum_thirdExchangeKernel_productDatum_of_renaming
         renameRowsCols id Sum.inl (letterPoly s number 1 κ (Pi.single l 1)) *
           renameRowsCols id (Sum.inr ∘ Sum.inr) (ζ l))
     (g : G E s) (h : Gf E (FirstFactorIndex n m j)) :
-    stdClassSum (stdLevel E (CarrierIndex m)) (fun h' ↦ New.Rows.carrierCoeff m χ h' *
+    stdClassSum (stdLevel E (CarrierIndex m)) (fun h' ↦ ThetaLift.Rows.carrierCoeff m χ h' *
       thirdExchangeKernel V m j (ν * upsilonU1 ^ m) ν 𝔪
         (rowStabilizerProductDatum ψ reduce w (.trans .inl .inl) (averagedTraceChar reduce Λ)) P g rowRep h' h) =
       modKernelStdSpace V (upsilonU1 ^ negCount s) ν 𝔪 (columnDatum ψ reduce w (.trans .inl .inl))

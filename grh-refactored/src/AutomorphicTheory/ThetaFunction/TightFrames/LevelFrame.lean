@@ -15,6 +15,7 @@ open ClassField CyclotomicTower NumberFields ThetaFunction
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 open ComplexConjugate Finset NumberField Parameters Real

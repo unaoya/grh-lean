@@ -42,6 +42,7 @@ open ClassField Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 namespace ClassField.DiscreteModule
 
 open MulAction Equiv QuotientGroup Finset Finite Submonoid Function commutatorElement Subgroup

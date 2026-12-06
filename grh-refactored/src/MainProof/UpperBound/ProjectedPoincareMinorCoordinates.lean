@@ -110,9 +110,11 @@ import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 
 /-! # Source colengths and target minor bounds for Theorem A(b) -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ThetaFunction HeckeColength
 
 @[expose] public section
+
+open Selmer
 
 open ProductFormula
 
@@ -122,7 +124,7 @@ open scoped NNReal ENNReal Pointwise
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Finset
 
@@ -131,7 +133,7 @@ section LevelPrimeSource
 open AutomorphicForm.IsSplitLevel
 open Matrix Equiv IsSplitLevel NumberField Gf
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The degree in the variable `a`, summed over all pairs of a class and a basis vector of the
 values of source forms. A basis vector is a family of tableaux (`WeylIndex`), one for each infinite
@@ -153,7 +155,7 @@ private lemma mul_sumDegreeOf_le (u : D.X 0) :
       ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)), D.lastEntry 0) 1 D.classAut_levelX_zero_eq_bot, -Fintype.card_pi,
       -MonoidHom.coe_range]
   have h_card : Fintype.card (D.X 0) = D.k := (D.card_X 0).trans D.n_apply_zero
-  simpa only [sumDegreeOf, sumBasisTableauWeight, h_card, h_rank, J, Data.f, Core.numInfPlaces] using!
+  simpa only [sumDegreeOf, sumBasisTableauWeight, h_card, h_rank, J, AdmissibleData.f, Core.numInfPlaces] using!
     SchurModule.card_mul_sum_tableauWeight_over_basis_le (C := StdClasses (D.levelX 0))
       (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) D.a u
       (fun τ ↦ sum_height_mul_columnCountsAt_le D.k D.t D.gap D.a D.aPlaces
@@ -163,7 +165,7 @@ variable [PadicPlace D.N] in
 /-- Exponent obtained by iterating the upward operator through the tower. -/
 def upIntegralExponent := D.sumDegreeOf (.inr ()) * (D.ϱ + 1 + 1)
 
-private local instance {P : Parameters} (D : Data P) [PadicPlace D.N] :
+private local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
   P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N
     (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
@@ -186,7 +188,7 @@ private lemma levelX_inf_supportedOn_eq_map_mirabolic (j : ℕ) :
 
 end LevelPrimeSource
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The numerical colength exponent of the level-prime Up pullback fits in
 the uniform level loss times the source dimension. -/
@@ -227,7 +229,7 @@ private lemma upIntegralExponent_le_levelPrimeLoss_mul_finrank [PadicPlace D.N] 
       have h_weight : (D.weight τ : ℝ) = D.b := by simp [D.weight_eq, hτ, D.cast_natB]
       rw [← h_weight]
       exact Nat.cast_le.2 (by
-        split <;> simp [Data.liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt]))
+        split <;> simp [AdmissibleData.liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt]))
     (by exact_mod_cast D.mul_sumDegreeOf_le (.inr ()))
     (by push_cast; exact h_scale) ?_
   calc
@@ -238,7 +240,7 @@ private lemma upIntegralExponent_le_levelPrimeLoss_mul_finrank [PadicPlace D.N] 
     _ ≤ D.levelPrimeLoss := by
       simpa only [levelPrimeLossAt, levelPrimeLoss, gluedLiftExponent, gluedPairLiftWeightSum,
         usesFirstGluedWeight] using!
-        New.gluedAndDirectLiftLossAt_le D.m (D.ϱ + 1) D.n D.liftWeight D.usesFirstGluedWeight
+        ThetaFunction.gluedAndDirectLiftLossAt_le D.m (D.ϱ + 1) D.n D.liftWeight D.usesFirstGluedWeight
           (decFirst := fun ι τ ↦ let : PadicPlace D.N := ι
             Finset.decidableMem (star (inducedPlace τ)) D.piNPlaces) (inferInstance : PadicPlace D.N)
 
@@ -249,13 +251,13 @@ private lemma allowedLoss_nonneg_of_ordinaryPrime {p : ℕ} [Fact p.Prime]
   classical
   by_cases h_small : p ∈ D.smallNonsplitPrimes
   · have h_exceptional : ¬D.IsExceptional p := fun he ↦ h_mark ⟨h_small, he⟩
-    simp only [allowedLoss, New.primeLossByKind, h_small, h_exceptional, dite_true, ite_false]
+    simp only [allowedLoss, ThetaLift.primeLossByKind, h_small, h_exceptional, dite_true, ite_false]
     exact ordinaryPrimeLoss_nonneg P.d p D.m (fun j ↦ D.n (j + 1)) D.liftColumnCounts
       (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e)))
       (pow_nonneg (HasLogBound.pos D : 0 < D.x).le _)
       (mul_nonneg (Nat.cast_nonneg _) (ThetaFunction.collisionSum_nonneg P.d p D.a D.aPlaces ∅
         (fun e ↦ D.placeOfInt (-p ^ e)) (Nat.cast_nonneg _)))
-  · simp [allowedLoss, New.primeLossByKind, h_small, h_level]
+  · simp [allowedLoss, ThetaLift.primeLossByKind, h_small, h_level]
 
 section CompositeLiftGauge
 
@@ -263,7 +265,7 @@ open Module Submodule Real Matrix GeneralLinearGroup
 
 /-- The scalar block exponent of the last branching map is the difference of
 the two diagram weights. -/
-private lemma branchingScalarExponent_last_eq {P : Parameters} (D : Data P) (τ : D.Φ) :
+private lemma branchingScalarExponent_last_eq {P : Parameters} (D : AdmissibleData P) (τ : D.Φ) :
     SchurModule.branchingScalarExponent (rankAt (fun _ : D.Φ ↦ D.X D.m))
       (D.liftColumnCounts - fun _ ↦ keptColumnsAt D.k D.t D.halfGap) (D.lastEntry D.m) τ =
       branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ) := by
@@ -280,7 +282,7 @@ private lemma branchingScalarExponent_last_eq {P : Parameters} (D : Data P) (τ 
 
 /-- For `p` prime to the twist modulus, bounding the composite lift uses
 admissible coefficients and invariance of the glued tensor. -/
-private theorem compositeLift_gauge_onLocalSourceModule {P : Parameters} {D : Data P} {p : ℕ}
+private theorem compositeLift_gauge_onLocalSourceModule {P : Parameters} {D : AdmissibleData P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p]
     (ϑ : ClassField.TameChar D.E (D.M * D.N)) (Ψ : D.Translations →₀ ℂ) {bound : ℝ}
     (h_coeff : Seesaw.IsAdmissibleCoeffs
@@ -347,7 +349,7 @@ private theorem compositeLift_gauge_onLocalSourceModule {P : Parameters} {D : Da
         ThetaLift.Seesaw.gluedScaledVacuumTensorSum]
     · exact P.map_adeleExtension_weightEmbedding_levelDiagonalPoint D.towerExp D.N h_split
         (D.InitIndex D.m) D.piNPlaces
-    · simp only [allowedLoss, New.primeLossByKind, h_mem, ↓reduceDIte, ite_true, terminal]
+    · simp only [allowedLoss, ThetaLift.primeLossByKind, h_mem, ↓reduceDIte, ite_true, terminal]
       rw [h_gain (.inl (Parameters.chiK_eq_one_of_modEq_one h_split)), sub_zero]
       exact gaugeLe_pairedLift_atLevel h_coeff h_glued h_free hφ h_ram
   · -- At the other primes use the expanded chain and base point one.
@@ -369,15 +371,15 @@ private theorem compositeLift_gauge_onLocalSourceModule {P : Parameters} {D : Da
         ⟨h_free, h_invariant, h_integral⟩
       by_cases h_mem : p ∈ D.smallNonsplitPrimes
       · by_cases h_exc : D.IsExceptional p
-        · simpa only [allowedLoss, New.primeLossByKind, h_mem, h_exc, dite_true, ite_true] using
+        · simpa only [allowedLoss, ThetaLift.primeLossByKind, h_mem, h_exc, dite_true, ite_true] using
             gaugeLe_expandedChain_of_exceptional hQ h_mem h_exc h_expanded_coeff.support_subset h_chain hφ
         · rw [h_local (fun h ↦ h_exc h.2)] at hφ
-          simpa only [allowedLoss, New.primeLossByKind, h_mem, h_exc, dite_true, ite_false,
+          simpa only [allowedLoss, ThetaLift.primeLossByKind, h_mem, h_exc, dite_true, ite_false,
             ordinaryPrimeLoss] using
             gaugeLe_expandedChain_of_smallNonsplit hQ
               (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem) h_expanded_coeff.support_subset h_chain hφ
       · rw [h_local (fun h ↦ h_mem h.1)] at hφ
-        simp only [allowedLoss, New.primeLossByKind, h_mem, hN, dite_false, ite_false]
+        simp only [allowedLoss, ThetaLift.primeLossByKind, h_mem, hN, dite_false, ite_false]
         have h_split_or_large : chiK P.d p = 1 ∨ D.x₁ ≤ p := by
           simpa only [not_ne_iff] using (Nat.notMem_filter_prime_range_ceil_iff hp.out).1 h_mem
         rw [h_gain h_split_or_large, sub_zero, rpow_zero]
@@ -455,7 +457,7 @@ theorem exists_targetMinorCoordinates_projectedPoincare
       have h_not := D.levelPrime_notMem_smallNonsplitPrimes
       have h_limit : (D.upIntegralExponent : ℝ) ≤
           D.allowedLoss D.N * Module.finrank ℂ D.SourceForm := by
-        simpa only [allowedLoss, New.primeLossByKind, h_not, ↓reduceDIte, ite_true] using
+        simpa only [allowedLoss, ThetaLift.primeLossByKind, h_not, ↓reduceDIte, ite_true] using
           D.upIntegralExponent_le_levelPrimeLoss_mul_finrank
       have h_up {φ : D.FormX 0} (hφ : φ ∈ D.SourceForm) :
           IsSplitLevel.upOperator (D.formRepAtN 0) φ ∈ D.SourceForm := by
@@ -599,7 +601,7 @@ theorem exists_targetMinorCoordinates_projectedPoincare
           obtain ⟨h_stable, i, hi, h_index⟩ :=
             Columns.markedOperatorColength_of_conjugateDisjointImage (m := D.m) (a := D.a) number h_rank
               D.liftColumnCounts D.aPlaces h_geometry
-              (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) (fun τ ↦ by simp [Data.aPlaces])
+              (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) (fun τ ↦ by simp [AdmissibleData.aPlaces])
               h_exc.chiK_eq_neg_one h_exc.odd_o₀ h_order_bound h_exc.m_dvd_orderOf
               D.m_even (HasLogBound.pos D) (HasLogBound.pos D)
               (D.le_of_hasLogBound : ((D.ceilLogLifts p : ℝ) ^ 2 * D.m) ≤ D.k)
@@ -616,7 +618,7 @@ theorem exists_targetMinorCoordinates_projectedPoincare
         apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
         have h_mem : p ∈ D.smallNonsplitPrimes := hm.1
         have h_exceptional : D.IsExceptional p := hm.2
-        simp only [allowedLoss, New.primeLossByKind, h_mem, h_exceptional, dite_true, ite_true]
+        simp only [allowedLoss, ThetaLift.primeLossByKind, h_mem, h_exceptional, dite_true, ite_true]
         rw [D.exceptionalPrimeLoss_eq_of_inert h_exceptional.chiK_eq_neg_one (inferInstance : PadicPlace p)]
         have h_diagram := diagramComparisonLossSum_nonneg P.d p D.m
           (fun j ↦ D.n (j + 1)) D.liftColumnCounts
@@ -692,6 +694,6 @@ theorem exists_targetMinorCoordinates_projectedPoincare
         (ρ := ρ) (rightTranslate := rightTranslate) h_translate s f))
   exact ⟨κ, coords, h_bound, fun ι ϑ hϑ ↦ ⟨h_coords ϑ ι, h_minor ι ϑ hϑ⟩⟩
 
-end New.Data
+end AdmissibleData
 
 end

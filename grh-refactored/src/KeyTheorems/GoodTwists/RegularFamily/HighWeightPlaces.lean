@@ -8,6 +8,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Rows
+
 noncomputable section
 
 namespace GoodTwists.Selmer
@@ -32,7 +35,7 @@ variable {P : Parameters} {stage p : ℕ} [hp : Fact p.Prime]
 
 /-- The field `P.E stage` lies in the cyclotomic field of conductor `P.q₁ stage * P.d`.
 A p-adic Galois element fixing those roots of unity fixes the image of every embedding
-of `P.E stage`. Formerly `New.Selmer.fixes_emb_of_fixes_rootsOfUnity`. -/
+of `P.E stage`. Formerly `Selmer.fixes_emb_of_fixes_rootsOfUnity`. -/
 lemma fixes_emb_of_fixes_rootsOfUnity {e : (P.E stage) →+* PadicAlgCl p} {g : Gp p}
     (h_roots : ∀ ζ : PadicAlgCl p, ζ ^ (P.q₁ stage * P.d) = 1 → g ζ = ζ) (x : (P.E stage)) :
     g (e x) = e x := by
@@ -50,7 +53,7 @@ lemma fixes_emb_of_fixes_rootsOfUnity {e : (P.E stage) →+* PadicAlgCl p} {g : 
   exact DFunLike.congr_fun h_fix _
 
 /-- A complex embedding `σ` sends `√-d` to `cmSign σ` times the chosen square root of `-d`.
-Formerly `New.Selmer.map_sqrtNegDInE_eq_cmSign_mul`. -/
+Formerly `Selmer.map_sqrtNegDInE_eq_cmSign_mul`. -/
 lemma map_sqrtNegDInE_eq_cmSign_mul (σ : (P.E stage) →+* ℂ) :
     σ (P.sqrtNegDInE stage) = cmSign σ * QuadField.sqrtNegD P.d := by
   -- `σ` or its conjugate is chosen by the CM type at its place, and conjugation negates `√-d`
@@ -59,7 +62,7 @@ lemma map_sqrtNegDInE_eq_cmSign_mul (σ : (P.E stage) →+* ℂ) :
 /-- Let `E = K(ζ)` with `K = ℚ(√-d)` and `ζ = P.ζ stage` a root of unity. For an infinite place
 `w` of `E`, `Φ w` is the embedding at `w` that belongs to the CM type, the one that sends `√-d` to
 the chosen complex root. For a complex embedding `σ` with place `w`, `Φ w` sends `ζ` to
-`σ ζ ^ cmSign σ`. Formerly `New.Selmer.map_zeta_eq_zpow_cmSign`. -/
+`σ ζ ^ cmSign σ`. Formerly `Selmer.map_zeta_eq_zpow_cmSign`. -/
 lemma map_zeta_eq_zpow_cmSign (σ : (P.E stage) →+* ℂ) :
     Φ (NumberField.InfinitePlace.mk σ) (P.ζ stage) = σ (P.ζ stage) ^ (cmSign σ).val := by
   obtain hσ | hσ := Φ_mk_eq_or_star_eq σ
@@ -78,7 +81,7 @@ in `E`, `e : E → ℚ̄_p`, and `g`, `g'` in `Gp p = Gal(ℚ̄_p/ℚ_p)`, with 
 Suppose `g' * g⁻¹` raises `e ζ ^ p ^ a` to the power `p ^ n`. Let `y` be the ratio of the places of
 `σ` and `σ'` in the group `P.Φ stage ≃ (ℤ/q₁)ˣ` of infinite places of `E`. For `m ∣ q₁` prime
 to `p ^ a`, the reduction `P.placeClass hm y` of `y` modulo `m` is
-`cmSign σ * cmSign σ' * p ^ n`. Formerly `New.Selmer.placeClass_eq_cmSign_mul_pow`. -/
+`cmSign σ * cmSign σ' * p ^ n`. Formerly `Selmer.placeClass_eq_cmSign_mul_pow`. -/
 lemma placeClass_eq_cmSign_mul_pow (e : (P.E stage) →+* PadicAlgCl p) (g g' : Gp p) (a n : ℕ)
     (h_act : (g' * g⁻¹) (e (P.ζ stage) ^ p ^ a) = (e (P.ζ stage) ^ p ^ a) ^ p ^ n)
     {y : P.Φ stage} (m : ℕ) (hm : m ∣ P.q₁ stage) (h_coprime : (p ^ a).Coprime m)
@@ -135,7 +138,7 @@ lemma placeClass_eq_cmSign_mul_pow (e : (P.E stage) →+* PadicAlgCl p) (g g' : 
 `ζ = P.ζ stage` generates `E` over `K = ℚ(√-d)`. Each `γ` in `Gp p = Gal(ℚ̄_p/ℚ_p)` gives the complex
 embedding `complexEmbeddingOf e γ = ι⁻¹ ∘ γ⁻¹ ∘ e`, for the fixed `ι : ℂ ≃ ℚ̄_p`. If the embeddings
 given by `g` and `g'` lie over the sparse set, then the one given by `g₁` does not.
-Formerly `New.Selmer.notMem_bPlaces_of_short_arc`. -/
+Formerly `Selmer.notMem_bPlaces_of_short_arc`. -/
 lemma notMem_bPlaces_of_short_arc {places : Finset (P.Φ stage)} {cutoff : ℕ}
     (h_sparse : P.IsSparse stage cutoff places)
     {e : (P.E stage) →+* PadicAlgCl p} {g g' g₁ : Gp p} {a i n : ℕ}
@@ -168,7 +171,7 @@ lemma notMem_bPlaces_of_short_arc {places : Finset (P.Φ stage)} {cutoff : ℕ}
 /-- Suppose `p` divides the conductor and the infinite places of
 `complexEmbeddingOf e g` and `complexEmbeddingOf e g'` lie in a set whose members all have
 class `-1` modulo `q₀`. Then the two embeddings have the same `cmSign`.
-Formerly `New.Selmer.cmSign_eq_of_mem_bPlaces`. -/
+Formerly `Selmer.cmSign_eq_of_mem_bPlaces`. -/
 lemma cmSign_eq_of_mem_bPlaces {places : Finset (P.Φ stage)}
     (h_class : ∀ τ ∈ places, P.placeClass (P.q₀.dvd_mul_right (towerDeg stage)) τ = -1)
     {e : (P.E stage) →+* PadicAlgCl p} {g g' : Gp p}

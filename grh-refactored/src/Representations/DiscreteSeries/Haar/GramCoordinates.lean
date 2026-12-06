@@ -29,6 +29,7 @@ open Analysis DiscreteSeries MatrixAlgebra
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace DiscreteSeries

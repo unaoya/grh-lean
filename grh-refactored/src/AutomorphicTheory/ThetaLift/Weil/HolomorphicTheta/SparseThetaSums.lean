@@ -27,7 +27,12 @@ open Analysis AutomorphicForm ClassField CyclotomicTower MatrixAlgebra NumberFie
 
 @[expose] public section
 
-namespace New.Rows
+open Weil
+
+
+open Exchange
+
+namespace ThetaLift.Rows
 open MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open NumberField Matrix ComplexConjugate Fock WeilData Norms.L2Operator Fintype Space G
@@ -463,4 +468,4 @@ lemma averagedKernelDatum_spec [Nonempty n] [Nonempty n']
       push_cast
       ring
 
-end New.Rows
+end ThetaLift.Rows

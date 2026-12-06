@@ -49,15 +49,17 @@ A place in a conjugate-disjoint image of the a-places determines the
 coefficients for transferring scaled Hecke operators through the lift chain.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
 
+open Selmer
+
 open PoincareMap
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} {D : Data P} {ϑ : ClassField.TameChar D.E (D.M * D.N)}
+variable {P : Parameters} {D : AdmissibleData P} {ϑ : ClassField.TameChar D.E (D.M * D.N)}
   {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)}
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
@@ -144,11 +146,11 @@ lemma projOn_translateDatum_eq_self_of_inducedPlace (hQ : p.Coprime ϑ.normQ)
       D.piMBar (q := ϑ.normQ * D.N) (by simpa only [piM] using hx) ?_)
   simp_all [star_eq_iff_star_eq, FinPlace.Divides, l.isPrime.mul_mem_iff_mem_or_mem]
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} {D : Data P} {ϑ : ClassField.TameChar D.E (D.M * D.N)}
+variable {P : Parameters} {D : AdmissibleData P} {ϑ : ClassField.TameChar D.E (D.M * D.N)}
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
 
@@ -258,6 +260,6 @@ lemma heckeTransferCoeffAt_spec {p : ℕ} [hp : Fact p.Prime]
         (h_geometry.subset_image hl) (h_support x hx) i)
       hφ (j + 1)
 
-end New.Data
+end AdmissibleData
 
 end

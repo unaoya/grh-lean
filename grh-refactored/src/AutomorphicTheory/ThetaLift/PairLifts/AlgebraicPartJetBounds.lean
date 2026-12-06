@@ -12,9 +12,13 @@ public import NumberTheory.ClassField.NumberTheory.Twists.PairLiftDenominator
 Jet size estimates control the norm and denominators of the normalized pair lift.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open ThetaLift
+
+open Exchange
 
 open Exchange
 
@@ -24,7 +28,7 @@ noncomputable section
 
 section AlgebraicPartSize
 
-open New Fintype Finset Matrix Real ThetaLift.LValueData Ideal LevelPlaces «GL» DescentPair Rows
+open Fintype Finset Matrix Real ThetaLift.LValueData Ideal LevelPlaces «GL» DescentPair Rows
 
 /-- The actual residue count and the vacuum bound for a theta kernel with zero row length. -/
 private noncomputable def flatKernelConjugateBound {P : Parameters} {s : ℕ}
@@ -82,14 +86,14 @@ private lemma sqrt_weylNormSq_flatKernel_le {P : Parameters} {s : ℕ}
   simp
 
 /-- The algebraic part of the zero-row lift, with the explicit integer multiplier. -/
-noncomputable def New.integralAlgebraicPartOfFlatLift
+noncomputable def ThetaLift.integralAlgebraicPartOfFlatLift
     {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
     (X : LValueData (P.E s) n) (A b : ℕ) : ℂ :=
   ((A * b ^ 2 : ℕ) : ℂ) *
     (‖(P.vacuumScale s ^ Fintype.card n) • X.pairLift‖ ^ 2 : ℝ)
 
 /-- The conjugates of the algebraic part are bounded using the two actual class counts. -/
-private theorem New.norm_map_integralAlgebraicPart_le_of_flatLift
+private theorem ThetaLift.norm_map_integralAlgebraicPart_le_of_flatLift
     {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
     (X : LValueData (P.E s) n) [IsEmpty X.TwistIndex]
     (hflat : ∀ τ, X.rowLength τ = 0) (A b : ℕ) (σ : ℂ ≃+* ℂ) :
@@ -166,7 +170,7 @@ private lemma classSumNormSqBound_le_of_classCounts {E U V : Type}
 
 /-- Upper bounds for the two class counts, the kernel norm and the integral multiplier
 give a bound on every conjugate of the algebraic part of a flat lift. -/
-theorem New.norm_map_integralAlgebraicPartOfFlatLift_le
+theorem ThetaLift.norm_map_integralAlgebraicPartOfFlatLift_le
     {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
     (X : LValueData (P.E s) n) [IsEmpty X.TwistIndex]
     (h_flat : ∀ τ, X.rowLength τ = 0) (A b : ℕ) (σ : ℂ ≃+* ℂ)

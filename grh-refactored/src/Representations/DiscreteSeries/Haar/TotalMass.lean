@@ -56,6 +56,7 @@ open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields Uni
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 open Matrix MeasureTheory Measure Fintype Real Complex Set ComplexOrder

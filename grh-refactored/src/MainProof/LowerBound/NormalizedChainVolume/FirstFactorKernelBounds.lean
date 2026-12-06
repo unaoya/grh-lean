@@ -7,9 +7,19 @@ public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 
 /-! # Standard kernel bounds for the comparison -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open _root_.Exchange (CarrierIndex FlatIndex FirstFactorIndex AddedIndex)
 
@@ -47,11 +57,11 @@ private lemma Exchange.firstFactorSize_sq_le_exp
   ring_nf
   exact le_rfl
 
-namespace New.Data
+namespace AdmissibleData
 
 open Real Matrix Finset Rows MvPolynomial Ideal ComplexConjugate Sum Fintype NeZero RingHom
 
-variable {P : Parameters} {D : Data P} {ϑ : (ClassField.TameChar D.E (D.M * D.N))}
+variable {P : Parameters} {D : AdmissibleData P} {ϑ : (ClassField.TameChar D.E (D.M * D.N))}
 
 /-- Let `q` be the bound on the number of determinants, `n ≤ (10 m + 1) q` a degree with `n ≤ D.M`
 and `0 < H ≤ (n ^ n) ^ 3` a denominator. Then the constant `chosenGroupOrder ^ 2`, the two class
@@ -120,6 +130,6 @@ lemma card_le_gap (j : D.LiftIndex) :
   refine ⟨?_, ?_, ?_, h_first, ?_⟩ <;>
     simp only [AddedIndex, CarrierIndex, FlatIndex, Fintype.card_fin, Fintype.card_sum] <;> omega
 
-end New.Data
+end AdmissibleData
 
 end

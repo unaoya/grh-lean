@@ -18,6 +18,9 @@ open NumberFields NumberField
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ClassField.TameChar
 
 open Complex Circle Finset Fintype
@@ -28,7 +31,7 @@ variable {E : Type} [Field E] [CMType E] {M : ℕ} (ϑ : TameChar E M)
 element that is integral away from `Q`: there are finitely many points `u a` of `U(1)(𝔸)` and
 complex numbers `c a` such that (a) `‖j (c a)‖ ≤ 1` for every prime `p` prime to the norms of the
 places in `Q` and every ring map `j : ℂ →+* ℂ_[p]`, and (b) `F ϑ' = ∑ a, c a * ϑ' (u a)` for all
-tame `ϑ'` of modulus `Q`. The name `New.Data.TameChar.IsIntegralMeasure` denoted this condition
+tame `ϑ'` of modulus `Q`. The name `AdmissibleData.TameChar.IsIntegralMeasure` denoted this condition
 for the characters whose modulus is prime to the product of the two levels. -/
 def IsIntegralMeasure (F : TameChar E M → ℂ) : Prop :=
   ∃ (α : Type) (_ : Fintype α) (u : α → unitary (𝔸 E)) (c : α → ℂ),

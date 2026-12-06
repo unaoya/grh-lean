@@ -4,9 +4,11 @@ public import MainProof.Data.Sizes.Field
 
 /-! # Bounds for the weights of the lift tower -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
@@ -16,9 +18,9 @@ section Weights
 
 open Real Set
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P) {j : ℕ} (σ : D.Φ)
+variable {P : Parameters} (D : AdmissibleData P) {j : ℕ} (σ : D.Φ)
 
 /-- The weight `κ = D.weight σ` of an infinite place `σ : D.Φ` of the field `E = D.E` satisfies
 `a / x₁ ≤ κ ≤ a / x`, where `x ≤ x₁ ≤ b` are the scales of the data and `a = x b`. -/
@@ -100,15 +102,15 @@ lemma log_liftWeight_le {j : ℕ} (hj : j ≤ 2 * D.m) (σ : D.Φ) :
     log (D.liftWeight j σ) ≤ log (D.weight σ) + D.x⁻¹ :=
   D.log_shiftedWeight_le (by omega) σ
 
-end New.Data
+end AdmissibleData
 
 end Weights
 
-namespace New.Data
+namespace AdmissibleData
 
 open NumberField Set Nat WeilData Parameters
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The size of `Ω = exp (γ - Re L'/L(1, χ_K)) * (2 π / rd_E)`: one has `x⁻¹³ ≤ Ω ≤ 1` (upper bound
 for `u` true, lower for `u` false). Here `γ` is Euler's constant, `χ_K` is the quadratic character
@@ -122,6 +124,6 @@ instance {u : Bool} : D.HasLogBound u (P.bigOmega D.towerExp) (if u then 0 else 
   unfold bigOmega
   exact .of_lower_of_upper (by grind)
 
-end New.Data
+end AdmissibleData
 
 end

@@ -13,7 +13,7 @@ public import NumberTheory.CyclotomicTower.Setting.Parameters.SparsePlacesAndLev
 /-!
 # Admissible data
 
-Fix parameters `P : CyclotomicTower.Parameters`. The data `D : New.Data P` are the objects that grow with the
+Fix parameters `P : CyclotomicTower.Parameters`. The data `D : AdmissibleData P` are the objects that grow with the
 length `x` of the prime sum: scales, ranks, the field `E`, the `a`-places and `b`-places, weights,
 three primes, and numbers read off from them.
 
@@ -29,10 +29,10 @@ Letters used in comments, and the names in the code:
 
 ## Main definitions and results
 
-* `New.Data`: the data; `CyclotomicTower.Parameters.IsSparse` is the condition on the `b`-places. The scales and
+* `AdmissibleData`: the data; `CyclotomicTower.Parameters.IsSparse` is the condition on the `b`-places. The scales and
   ranks are asked to lie in ranges only. The data with the exact values are
   `CyclotomicTower.Parameters.IsAdmissibleData`; they are admissible for large `x`
-  (`New.eventually_exists_data_of_isAdmissibleData`). Sizes are compared in the files `Magnitudes`
+  (`AdmissibleData.eventually_exists_data_of_isAdmissibleData`). Sizes are compared in the files `Magnitudes`
   and `ScaleAndTowerBounds`.
 
 Notions from other files:
@@ -49,6 +49,10 @@ open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra Nu
 
 @[expose] public section
 
+open CyclotomicTower
+
+open Selmer
+
 noncomputable section
 
 open NumberField Set
@@ -58,9 +62,9 @@ open Real (exp log)
 the exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it
 determines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their
 conjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and
-`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data
+`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `eventually_exists_data` constructs data
 with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
-structure New.Data (P : Parameters) where
+structure AdmissibleData (P : Parameters) where
   /-- The length `x` of the prime sum, an integer. -/
   natX : ℕ
   /-- The second cut-off `x₁`, an integer. -/
@@ -92,7 +96,7 @@ structure New.Data (P : Parameters) where
   log_logX₁_le_log_logB : 6 * log logX₁ ≤ log logB
   /-- The number `m` of lifts in the chain. -/
   m : ℕ
-  /-- The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. -/
+  /-- The rank `r` of the target, that is, of the hermitian spaces `AdmissibleData.spaceW` over `E`. -/
   r : ℕ
   /-- The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. -/
   towerExp : ℕ
@@ -150,9 +154,9 @@ structure New.Data (P : Parameters) where
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The length `x` of the prime sum, as a real number. -/
 abbrev x : ℝ := exp D.logX
@@ -182,7 +186,7 @@ protected abbrev cyclotomicConductor : ℕ := D.q₁ * P.d
 /-- The root discriminant `rd_E` of `E`. -/
 abbrev rootDisc : ℝ := rootDiscr D.E
 
-/-- The rank `k = r + 1 - m` of the source; the subtraction is exact by `New.Data.r_add_one`. -/
+/-- The rank `k = r + 1 - m` of the source; the subtraction is exact by `AdmissibleData.r_add_one`. -/
 def k : ℕ := D.r + 1 - D.m
 
 /-- The number `t = 5 r`; consecutive ranks `n j` differ by `t + 1`. -/
@@ -218,8 +222,8 @@ lemma n_apply_zero : D.n 0 = D.k := by simp [n, DiscreteSeries.columnStageRank]
 lemma n_apply (j : ℕ) : D.n j = D.k + j * (D.t + 1) := rfl
 
 /-- The number `k + j - 1`. In the `j`-th step, `1 ≤ j ≤ m`, of the chain of theta lifts it is the
-number of plus signs of the diagonal hermitian space `W_j = New.Data.spaceW` of rank `r` over `E`,
-whose signs are `New.Data.signsW`. -/
+number of plus signs of the diagonal hermitian space `W_j = AdmissibleData.spaceW` of rank `r` over `E`,
+whose signs are `AdmissibleData.signsW`. -/
 abbrev posRank (j : ℕ) : ℕ := DiscreteSeries.positiveRankAt D.k j
 
 instance (j : Fin 2) : Fact (D.levelPrime j).Prime := ⟨D.levelPrime_prime j⟩
@@ -248,6 +252,6 @@ abbrev errorUnit : ℝ := D.f * D.a * D.logB ^ 3
 `Ω = P.bigOmega D.towerExp = exp (γ - Re L'/L(1, χ_K)) 2π / rd_E`. -/
 def jetSize (j : ℕ) : ℝ := log j.factorial + j * log (D.M / P.bigOmega D.towerExp)
 
-end New.Data
+end AdmissibleData
 
 end

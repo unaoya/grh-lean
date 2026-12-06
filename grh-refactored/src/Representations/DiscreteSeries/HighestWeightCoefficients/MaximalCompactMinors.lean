@@ -43,6 +43,7 @@ end NumberFields.blockDiagAlg
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 section MaximalCompact

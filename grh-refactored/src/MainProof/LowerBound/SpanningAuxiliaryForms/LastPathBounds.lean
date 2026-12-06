@@ -105,9 +105,17 @@ and a conjugate Weyl norm bound.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open ProductFormula
 
@@ -264,12 +272,12 @@ private lemma hookNumber_mul_periodBound_sq_le_exp
 
 end ThetaLift
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset Fintype Matrix LevelPlaces.LevelForm LinearMap Space Rows Function
 open Matrix.Norms.L2Operator
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The class representatives are counted over the residue ring of the twisting level. -/
 private lemma lastPath_twistModulus_card (e : ℕ) (θ : ClassField.TameChar D.E (D.M * D.N)) :
@@ -374,7 +382,7 @@ private lemma lastPathDenominatorLogBound_le :
       D.x ^ 99 * D.b ^ 2 := by
   intro f rank logLift
   have h_log_q : log D.q₁ = log P.q₀ + log (towerDeg D.towerExp) := by
-    simp [Data.q₁, Parameters.q₁, log_mul, NeZero.ne]
+    simp [AdmissibleData.q₁, Parameters.q₁, log_mul, NeZero.ne]
   rw [h_log_q]
   simpa [f, rank, logLift] using D.le_of_hasLogBound
 
@@ -574,4 +582,4 @@ theorem lastPathBranchingPeriodOnGrid_boundedIntegral (h_lastPathDatum : D.HasLa
     lastPathBranchingPeriodOnGrid_integral h_lastPathDatum,
     lastPathBranchingPeriodOnGrid_norm_le h_lastPathDatum⟩
 
-end New.Data
+end AdmissibleData

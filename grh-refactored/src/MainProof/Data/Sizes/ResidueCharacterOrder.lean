@@ -8,17 +8,19 @@ public import MainProof.Data.Sizes.ScaleAndTowerBounds
 The auxiliary order `q₂` is bounded in terms of the logarithm of the largest scale.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Parameters Real Finset Subgroup Fintype Function Embedding
 
-variable {P : Parameters} {D : Data P} (i : Fin 2) {w : FinPlace D.E} {n : Type} [Fintype n]
+variable {P : Parameters} {D : AdmissibleData P} (i : Fin 2) {w : FinPlace D.E} {n : Type} [Fintype n]
   [DecidableEq n]
 
 /-- The number `q₂ = (q₀ d) ^ (s + 6)` with `s = D.towerExp`, which is the order of the residue
@@ -33,6 +35,6 @@ instance : D.HasLogUpper (P.q₂ D.towerExp) (D.logB / 9) := by
       _ ≤ D.logB / 9 := D.le_of_hasLogBound
   exact hasLogUpper_of_le_of_nonneg (D.q₂_le.trans h_pow) (Nat.cast_nonneg _)
 
-end New.Data
+end AdmissibleData
 
 end

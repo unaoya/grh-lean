@@ -9,6 +9,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 open Matrix Fintype
 
 variable {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]

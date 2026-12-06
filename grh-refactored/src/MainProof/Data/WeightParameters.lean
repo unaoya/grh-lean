@@ -18,35 +18,37 @@ bounds the rows of these diagrams, and it shows that `μ(X_m)` and `μ(Y_m)` int
 
 ## Main definitions and results
 
-* `SchurModule.columnCountsAt`, `New.Data.lastEntry`: the columns and the last entry of the weight on
+* `SchurModule.columnCountsAt`, `AdmissibleData.lastEntry`: the columns and the last entry of the weight on
   `X_j`.
 * `SchurModule.keptColumnsAt`, `SchurModule.branchingColumnCountsAt`: the columns of the weight on `Y_m`, obtained by
   branching.
-* `SchurModule.doubledColumnParameterAt`, `New.Data.weightX`, `SchurModule.liftDiagramAt`: the doubled parameters and the
+* `SchurModule.doubledColumnParameterAt`, `AdmissibleData.weightX`, `SchurModule.liftDiagramAt`: the doubled parameters and the
   weights of the `X_j`, and the diagrams of the lifts.
 * `SchurModule.highestWeightEntry_eq_lastWeightEntryAt_add_sum_columnCountAt` and
   `SchurModule.highestWeightEntry_doubledRowParameterAt_eq_lastWeightEntryAt_add_sum`:
   the weights in terms of their columns.
 
 Notions from other files:
-* `New.Data`: data `D` for parameters `P : CyclotomicTower.Parameters`. They give a CM field `E`, the number
+* `AdmissibleData`: data `D` for parameters `P : CyclotomicTower.Parameters`. They give a CM field `E`, the number
   `m = D.m` of lifts and a rank `r = D.r`. From these come `k = D.k = r + 1 - m`, `t = D.t = 5 r`,
   the ranks `n_j = D.n j = k + j (t + 1)` and the gap `Δ = D.gap = 2 * D.halfGap = 2 r ^ 8`.
 * `X_j`, `Y_m`: the standard definite hermitian spaces over `E` of ranks `n_j` and `n_m - 1`. Lift
   `j + 1` is the theta lift from forms on `U(X_j)` to forms on `U(X_{j+1})`. Branching is the
   restriction of representations from `U(X_m)` to `U(Y_m)`. This file has only their weights.
-* `New.Data.Φ`: the set of infinite places of `E`.
-* `New.Data.a`, `New.Data.aPlaces`: the integer `a = x b`, for the scales `x` and `b` of the data,
+* `AdmissibleData.Φ`: the set of infinite places of `E`.
+* `AdmissibleData.a`, `AdmissibleData.aPlaces`: the integer `a = x b`, for the scales `x` and `b` of the data,
   and the set of `a`-places, the places `≡ 1` modulo `P.q₀`.
-* `New.Data.liftWeight`: the weight `κ_j(σ) = κ(σ) + (j + 1/2) Δ` at `σ`, with `κ = D.weight`. It is
+* `AdmissibleData.liftWeight`: the weight `κ_j(σ) = κ(σ) + (j + 1/2) Δ` at `σ`, with `κ = D.weight`. It is
   not to be confused with the column count `SchurModule.columnCountsAt`.
 * `SchurModule.targetParameterAt`: the sequence `λ^Y = (k/2 - 1, …, 1 - k/2; -κ_{1/2}, -κ_{3/2}, …)` at a
   place, where `κ_{i - 1/2} = κ_i - Δ / 2`.
 -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
@@ -63,11 +65,11 @@ open Finset
 
 /-! ## Standard data -/
 
-namespace New
+section
 
-namespace Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-! ### The parameters and weights of the spaces `X_j` -/
 
@@ -102,7 +104,7 @@ lemma keptColumns_le_columnCount (τ : D.Φ) (u : ℕ) : (keptColumnsAt D.k D.t 
   exact keptColumnsAt_le_columnCountAt
     (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
     D.k_add_t_add_one_le_halfGap (firstWeight := D.liftWeight 1 τ)
-    (by rw [D.liftWeight_succ 0 τ, Data.gap]; omega) (firstRowExcessAt D.aPlaces D.a τ) u
+    (by rw [D.liftWeight_succ 0 τ, AdmissibleData.gap]; omega) (firstRowExcessAt D.aPlaces D.a τ) u
 
 /-- The weight `μ(Y_m)` at `τ` has at most `Δ = D.gap` columns of each height `u ≥ k`. -/
 lemma columnsY_le (τ : D.Φ) {u : ℕ} (hu : D.k ≤ u) : (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap)) τ u ≤ D.gap := by
@@ -110,9 +112,9 @@ lemma columnsY_le (τ : D.Φ) {u : ℕ} (hu : D.k ≤ u) : (branchingColumnCount
     (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k) hu
     D.t D.halfGap (D.liftWeight 1 τ) (firstRowExcessAt D.aPlaces D.a τ)
 
-end Data
+end AdmissibleData
 
-end New
+end
 
 end Diagrams
 

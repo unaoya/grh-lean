@@ -50,6 +50,9 @@ open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra Nu
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 noncomputable section
@@ -69,7 +72,7 @@ abbrev discreteModuleOfMatrixAction {G O n B : Type} [Group G] [TopologicalSpace
   .of (actionRep O (n → B) ρ)
     (continuous_prod_of_discrete_right.2 fun b ↦ (hρ b).continuous)
 
-section Data
+section AdmissibleData
 
 /-! ### Selmer data and tied Selmer groups -/
 
@@ -177,7 +180,7 @@ structure SelmerDatum (S₀ : Finset (FinPlace E)) (g₀ : Gal(Ω/E)) (O : Type)
   /-- `ζ_* ^ 2 - 1` is a unit. -/
   isUnit_sq_sub_one : IsUnit (ζ ^ 2 - 1)
 
-end Data
+end AdmissibleData
 
 namespace SelmerDatum
 

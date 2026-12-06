@@ -12,7 +12,7 @@ nonzero eigenform on V with Galois representation R. Its normalised representati
 case of interest is that det (1 − u(g)) = 0 for all g, the condition that defines weak lifts.
 
 Notions from other files:
-* `CyclotomicTower.Parameters`, `New.Data`: the fixed parameters P and admissible data D over them (numerical
+* `CyclotomicTower.Parameters`, `AdmissibleData`: the fixed parameters P and admissible data D over them (numerical
   scales, ranks, levels); D determines the CM field E = `D.E`.
 * `ThetaLift.DescentPair`: places, weights and a hermitian space W of rank r, beside the definite space
   V = `UnitaryGroups.stdSpace` of rank n > r; `ThetaLift.DescentPair.rankDiff` is t = n − r. The forms on V have
@@ -50,6 +50,9 @@ subspaces of forms.
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+
+open Rows
 
 open GoodTwists
 

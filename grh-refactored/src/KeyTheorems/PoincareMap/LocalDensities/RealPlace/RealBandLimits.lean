@@ -51,7 +51,7 @@ Source: new. The local bounds at a real place for cut Bessel functions in the Po
 shown for this proof.
 
 The estimates supply the local bounds of the Bessel systems built in
-`New.BesselPoincare.LocalBesselSystems`.
+`BesselPoincare.LocalBesselSystems`.
 -/
 
 open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups

@@ -44,7 +44,7 @@ Notions from other files:
 
 Source: undetermined.
 
-See `New.BesselPoincare.LocalBesselSystems` for related work.
+See `BesselPoincare.LocalBesselSystems` for related work.
 -/
 
 open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups

@@ -9,6 +9,7 @@ open Analysis FormalSeries MatrixAlgebra
 
 @[expose] public section
 
+
 namespace SchurModule.Rows
 
 open Matrix MvPolynomial

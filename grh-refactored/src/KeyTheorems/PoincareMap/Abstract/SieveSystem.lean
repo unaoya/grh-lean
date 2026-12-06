@@ -28,7 +28,7 @@ last the integral of the next one over a common entry, with bounds `B₀`, `Λ`,
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof; the references in
 this file concern related results.
 
-See `New.Spanning.MainTerm.GlobalSieve` for related work.
+See `Spanning.MainTerm.GlobalSieve` for related work.
 -/
 
 open Analysis MatrixAlgebra

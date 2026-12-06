@@ -167,15 +167,29 @@ the first-path period formula.
 -/
 
 open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductFormula Weil
-open New.Rows
+open ThetaLift.Rows Rows ThetaLift.Rows ThetaLift.Rows
 
 @[expose] public section
 
-namespace New.Data
+open GoodTwists
+
+open ChainVolume
+
+open ThetaLift
+
+open GoodTwists.Selmer Selmer Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
+namespace AdmissibleData
 
 open AutChar Finset Module Real Submodule LevelPlaces.LevelForm
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 variable (D) in
 /-- The character μ_j⁰ = μ♭(υ^{−Δ}χ)^j of U(1)(𝔸). Here μ♭ = `D.chiZero` has weight −κ₀ and trivial
@@ -341,13 +355,13 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
       mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a) i 1 ≠ 0 ∧
         ∀ σ : ℂ ≃+* ℂ, ‖σ (mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a) i 1)‖ ≤ exp α := by
     simpa only [α, mainPairBaseHeckeLogBound, mainPairReciprocalAtVacuumPoint,
-      mainPairHeckeJetLog, ThetaLift.mainPairHeckeJetLog, Data.jetSize, Parameters.jetLogSize,
+      mainPairHeckeJetLog, ThetaLift.mainPairHeckeJetLog, AdmissibleData.jetSize, Parameters.jetLogSize,
       normalizedMainPairReciprocal, ClassField.Twist.normQ_one, one_pow] using!
       ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds
         (levelModulus := D.M * D.N) (h_mainPair a i).hasLiftRank (h_emptyRow a i)
         (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (fun χ ↦ (D.levelPlaces χ).apart)
         D.range_chosenPlace D.piMBar (M := D.M) (order := D.chosenGroupOrder)
-        (by simpa [Data.M] using D.piMBar_mul_star) (h_coefficient a i).1 (h_coefficient_arch a i)
+        (by simpa [AdmissibleData.M] using D.piMBar_mul_star) (h_coefficient a i).1 (h_coefficient_arch a i)
         (mainPair_periodScale_le (D := D)) (weight_le_mainPair_jetDegree (h_mainPair a i))
         (mainPair_denominatorLog_le _)
   have h_exchangeRamified (j : D.LiftIndex) (sign : Option ℤˣ) :
@@ -361,7 +375,7 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
 
   simp only [ProductFormula.TwistedLattice.volume, targetTwistedLattice,
     AutomorphicForm.LevelPlaces.twistedLatticeOfFreeLevels,
-    New.Data.chainReciprocalLocalLogBound, ← D.card_rowIndex]
+    AdmissibleData.chainReciprocalLocalLogBound, ← D.card_rowIndex]
   refine ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis
     (E := D.E) (V := D.TargetForm)
     (X := fun j ↦ D.GoodForm (D.spaceW (jOf j)))
@@ -431,8 +445,8 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
       (s := fun j ↦ D.gridSigns false j 0 0) (modulus := triangleModulus false ϑ)
       (fun j ↦ D.gridSpace j false 0 0) i (D.gridSpace i false 0 1)
       (fun j ↦ D.gridParam false j 0 0) (D.gridParam false i 0 1)
-      (fun j ↦ New.formNegEquiv (D.gridSpace j false 0 0) (D.gridParam false j 0 0))
-      (fun j ↦ New.formNegEquiv_formRep (D.gridSpace j false 0 0) (D.gridParam false j 0 0))
+      (fun j ↦ ThetaLift.formNegEquiv (D.gridSpace j false 0 0) (D.gridParam false j 0 0))
+      (fun j ↦ ThetaLift.formNegEquiv_formRep (D.gridSpace j false 0 0) (D.gridParam false j 0 0))
       (a := D.gridChar ϑ true (0 + i) (D.GridIndex false 0 0))
       (b := D.gridChar ϑ true (0 + i) (D.GridIndex false 0 1))
       h_correspond h_rank
@@ -509,4 +523,4 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
 
 end
 
-end New.Data
+end AdmissibleData

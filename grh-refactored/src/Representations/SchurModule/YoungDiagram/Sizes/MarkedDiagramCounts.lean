@@ -15,6 +15,7 @@ open CyclotomicTower Finset MatrixAlgebra Nat NumberFields SchurModule
 
 @[expose] public section
 
+
 namespace SchurModule
 
 variable (P : Parameters) {s p : ℕ} [Fact p.Prime] [PadicPlace p]

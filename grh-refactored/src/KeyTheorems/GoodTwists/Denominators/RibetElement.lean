@@ -41,8 +41,8 @@ Notions from other files:
   and `g₀` detect the cocycles unramified off `p`, and `g₀` separates the characters up to `p ^ h`.
 * `GoodTwists.Selmer.IsTameGeneratorFamily`: `w j` is not above `p`, `τ j` is the chosen tame generator at
   a place over `w j`, and `φ j` fixes the `p ^ ν`-th roots of unity.
-* `New.Selmer.projectionDenominatorValuationBound` and `New.Selmer.denominatorError`, defined in
-  `New.GoodTwists.LocalExponents`, are the bound `β_p` per unit of rank of a main summand
+* `Selmer.projectionDenominatorValuationBound` and `Selmer.denominatorError`, defined in
+  `GoodTwists.LocalExponents`, are the bound `β_p` per unit of rank of a main summand
   and its error term `e_p`. Their estimates are in `KeyTheorems.GoodTwists.Denominators.TraceRelations`.
 
 ## Relation to the literature
@@ -62,27 +62,30 @@ Urban, Selmer groups and the Eisenstein–Klingen ideal, 2001.
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Selmer
-end New.Selmer
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
 namespace Selmer.IsLatticeIn
 end Selmer.IsLatticeIn
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 open FiniteGL
 
-namespace New
+namespace GoodTwists
 namespace Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
-end New.Selmer
+end GoodTwists.Selmer
 namespace Selmer.IsLatticeIn
-open New.Selmer
+open Selmer
 end Selmer.IsLatticeIn
-namespace New.Selmer
+namespace GoodTwists.Selmer
 end Selmer
-end New
+end GoodTwists
 
 namespace GoodTwists
 namespace Selmer
@@ -215,7 +218,7 @@ lemma eventually_exists_twistedLattice_and_block_lattices {E : Type} [Field E]
     h_trace (fun x ↦ (h_tw x).isLatticeIn) (fun x ↦ (h_tw x).twist_eq) h_span_twist ϵ
   exact ⟨R₀, ψ', ζ', u', fun x ↦ ⟨h_tw x, h_good x⟩, h_span_twist, hu', hu'_block⟩
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- The determinant `det (1 - R g)` can be computed on a lattice `R₀` in `R`, where `1 - R₀ g` is
 the combination of the `R₀ g' - 1` with the single coefficient `-1` at `g`. -/

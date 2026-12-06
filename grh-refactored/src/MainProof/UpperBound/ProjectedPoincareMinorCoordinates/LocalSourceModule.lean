@@ -42,25 +42,27 @@ source forms under a power of the Up operator. Away from the level prime, the
 module uses the integral source and the Hecke operators at marked places.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-local instance {P : Parameters} (D : Data P) [PadicPlace D.N] :
+local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
   P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
 
 section PlacesAtLevel
 
-open Matrix Finset Valued WithZero New IsSplitLevel Gf
+open Matrix Finset Valued WithZero IsSplitLevel Gf
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P) [PadicPlace D.N]
+variable {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
 
 /-- Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. -/
 abbrev formRepAtN (j : ℕ) : Rep ℂ (GL (D.X j) (LocProd (P.conjugateInducedPlaces D.towerExp D.N))) :=
@@ -95,20 +97,20 @@ abbrev UpIntegralForm : Submodule embValRing (D.FormX 0) :=
   integralFormPreimageOfPow (IntegralFormAt D.SourceForm (D.diagPointN 0))
     (upOperator (D.formRepAtN 0)) (D.ϱ + 1)
 
-end New.Data
+end AdmissibleData
 
 end PlacesAtLevel
 
 end
 
-namespace New.Data
+namespace AdmissibleData
 
 open scoped Classical Pointwise in
 /-- At an exceptional prime below `x₁`, the local source module is `Y ^ m M + p ^ j_p M`. Here `M`
 is the integral source and `Y` is the scaled Hecke product for the full mark. The exponent
 `j_p` is `collisionExponent p`. At the level prime the module is the pullback of
 `UpIntegralForm`, and at the remaining primes it is the integral source. -/
-noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp : Fact p.Prime]
+noncomputable def localSourceModule {P : Parameters} (D : AdmissibleData P) (p : ℕ) [hp : Fact p.Prime]
     [pl : PadicPlace p] : Submodule embValRing D.SourceForm :=
   localSourceModuleAt p D.N D.smallNonsplitPrimes (D.IsExceptional p) D.IntegralSourceForm
     (fun hm he ↦
@@ -139,4 +141,4 @@ noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp 
       match p, hn, hp, pl with
       | _, rfl, _, _ => D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing)
 
-end New.Data
+end AdmissibleData

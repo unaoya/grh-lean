@@ -38,14 +38,20 @@ open AutomorphicForm.LevelPlaces.LevelForm
 
 @[expose] public section
 
-namespace New.Data
+open GoodTwists
+
+open GoodTwists.Selmer Selmer Selmer
+
+open ThetaLift.Rows
+
+namespace AdmissibleData
 
 open ClassField Finset GoodTwists.Selmer Matrix Module NumberField Real UnitaryGroups
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The finite-place loss for the product formula, with the rounded gains subtracted. -/
-theorem sum_scaledAllowedLoss_sub_scaledGain_mul_log_le (D : Data P) {U S : Finset ℕ}
+theorem sum_scaledAllowedLoss_sub_scaledGain_mul_log_le (D : AdmissibleData P) {U S : Finset ℕ}
     (hSU : S ⊆ U) {sourceSize familySize : ℝ} (h_size : 0 ≤ sourceSize)
     (h_support : ∀ p ∈ U, p ∉ S → D.gainExponent p = 0) :
     ∑ p ∈ U, (sourceSize * D.allowedLoss p - familySize * (D.gainExponent p : ℝ)) * log p ≤
@@ -54,47 +60,47 @@ theorem sum_scaledAllowedLoss_sub_scaledGain_mul_log_le (D : Data P) {U S : Fins
     (D.sum_allowedLoss_mul_log_le_errorUnit U)
 
 /-- The archimedean log error is `chainReciprocalArchLogBound + targetDim * mainAmount`. -/
-private noncomputable abbrev chainVolumeArchLogError (D : Data P) : ℝ :=
+private noncomputable abbrev chainVolumeArchLogError (D : AdmissibleData P) : ℝ :=
   D.chainReciprocalArchLogBound + D.targetDim * D.mainAmount
 
 /-- The volume log error is `targetDim * (m * liftDeterminantRatioLogError + chainDeterminantRatioScalarLogBound)`. -/
-private noncomputable abbrev chainVolumeLogError (D : Data P) : ℝ :=
+private noncomputable abbrev chainVolumeLogError (D : AdmissibleData P) : ℝ :=
   D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound)
 
 /-- The finite-place log error is `chainVolumeLogError - chainVolumeArchLogError`. -/
-private noncomputable abbrev chainVolumeFiniteLogError (D : Data P) : ℝ :=
+private noncomputable abbrev chainVolumeFiniteLogError (D : AdmissibleData P) : ℝ :=
   D.chainVolumeLogError - D.chainVolumeArchLogError
 
 /-- The inverse-ratio coefficient satisfies `8 ≤ (4 * f + 3) * r`. -/
-private lemma eight_le_inverseRatioLogCoefficient (D : Data P) :
+private lemma eight_le_inverseRatioLogCoefficient (D : AdmissibleData P) :
     (8 : ℝ) ≤ (4 * D.f + 3) * D.r := by
   exact_mod_cast (D.nat_le_of_hasLogBound : 8 ≤ (4 * D.f + 3) * D.r)
 
 /-- The chosen group order satisfies `(4 * f + 3) * r * log chosenGroupOrder + 2 ≤ x₁`. -/
-private lemma inverseRatioLogBudget_le (D : Data P) :
+private lemma inverseRatioLogBudget_le (D : AdmissibleData P) :
     ((4 * D.f + 3 : ℝ) * D.r) * log D.chosenGroupOrder + 2 ≤ D.x₁ :=
   D.le_of_hasLogBound
 
 /-- The rank for the residue groups satisfies `1 ≤ r * t`. -/
-private lemma one_le_residueRank (D : Data P) : 1 ≤ D.r * D.t :=
+private lemma one_le_residueRank (D : AdmissibleData P) : 1 ≤ D.r * D.t :=
   D.nat_le_of_hasLogBound
 
 /-- The tame cup exponent satisfies `2 * tameCupExponent … ≤ 10 ^ 6 * (m / k) * natB / t`. -/
-private lemma twice_tameCupExponent_le (D : Data P) :
+private lemma twice_tameCupExponent_le (D : AdmissibleData P) :
     2 * (PadicHodge.Lift.tameCupExponent D.r ((D.r + D.t) * D.r)
       (D.halfGap ^ 2 + 1) (4 * D.t) : ℝ) ≤ 10 ^ 6 * ((D.m : ℝ) / D.k) * D.natB / D.t := by
   push_cast [PadicHodge.Lift.tameCupExponent]
   exact D.le_of_hasLogBound
 
 /-- The rank used in the projection class bounds is `2 * n m`. -/
-private abbrev projectionClassRank (D : Data P) : ℕ := 2 * D.n D.m
+private abbrev projectionClassRank (D : AdmissibleData P) : ℕ := 2 * D.n D.m
 
 /-- The rank in the projection class bounds satisfies `1 ≤ projectionClassRank`. -/
-private lemma one_le_projectionClassRank (D : Data P) : 1 ≤ D.projectionClassRank :=
+private lemma one_le_projectionClassRank (D : AdmissibleData P) : 1 ≤ D.projectionClassRank :=
   (D.nat_le_of_hasLogBound : 1 ≤ D.n D.m).trans (by dsimp [projectionClassRank]; omega)
 
 /-- The logarithmic short-basis count at rank `projectionClassRank` is at most `D.x ^ 29`. -/
-private lemma shortBasisLogBound_le (D : Data P) :
+private lemma shortBasisLogBound_le (D : AdmissibleData P) :
     ((4 * D.f * D.projectionClassRank ^ 2 : ℕ) : ℝ) *
       log ((1 + 2 * Space.shortBasisConst D.E (Fin D.projectionClassRank)
         (P.q₁ D.towerExp * P.d) ^ 3 : ℕ) : ℝ) ≤ D.x ^ 29 := by
@@ -102,24 +108,24 @@ private lemma shortBasisLogBound_le (D : Data P) :
   simpa only [projectionClassRank, Nat.cast_mul, Nat.cast_ofNat] using D.le_of_hasLogBound
 
 /-- The projection class index satisfies `2 * f * projectionClassRank ^ 2 ≤ x ^ 29`. -/
-private lemma projectionClassIndex_le (D : Data P) :
+private lemma projectionClassIndex_le (D : AdmissibleData P) :
     ((2 * D.f * D.projectionClassRank ^ 2 : ℕ) : ℝ) ≤ D.x ^ 29 := by
   push_cast
   simpa only [projectionClassRank, Nat.cast_mul, Nat.cast_ofNat] using D.le_of_hasLogBound
 
 /-- The logarithmic rescaling by the level satisfies `x ^ 29 * (1 + log (M * N)) ≤ x ^ 30`. -/
-private lemma levelLogScale_le (D : Data P) (h_level_pos : (0 : ℝ) < D.M) :
+private lemma levelLogScale_le (D : AdmissibleData P) (h_level_pos : (0 : ℝ) < D.M) :
     D.x ^ 29 * (1 + log (D.M * D.N : ℕ)) ≤ D.x ^ 30 := by
   rw [Nat.cast_mul, log_mul h_level_pos.ne' (Nat.cast_ne_zero.2 D.N_prime.ne_zero)]
   exact D.le_of_hasLogBound
 
 /-- The logarithmic class bound is at most `x ^ 30`. -/
-private lemma projectionClassLogBound_le (D : Data P) :
+private lemma projectionClassLogBound_le (D : AdmissibleData P) :
     log ((2 ^ (2 * D.f) * (D.rootDisc ^ D.f) ^ 2) ^ (2 * D.f + 1)) ≤ D.x ^ 30 :=
   D.le_of_hasLogBound
 
 /-- The explicit `projectionDenominatorLogUpperBound …` is at most `projectionDenominatorLogBudget`. -/
-private lemma projectionDenominatorLogUpperBound_le (D : Data P) :
+private lemma projectionDenominatorLogUpperBound_le (D : AdmissibleData P) :
     projectionDenominatorLogUpperBound D.f D.r D.t D.halfGap
       D.m D.k D.chosenGroupOrder D.cyclotomicConductor D.natB D.x ≤
         D.projectionDenominatorLogBudget := by
@@ -129,7 +135,7 @@ private lemma projectionDenominatorLogUpperBound_le (D : Data P) :
   exact D.le_of_hasLogBound
 
 /-- The residue level of `M N` lies in the level at the chosen places. -/
-private lemma principalLevel_le_chosenLevel_of_level_product (D : Data P) :
+private lemma principalLevel_le_chosenLevel_of_level_product (D : AdmissibleData P) :
     principalLevel Unit ((D.M * D.N : ℕ) : RingOfIntegers D.E) ≤ D.chosenLevel := by
   have h_dvd : D.piM * D.piN ∣ ((D.M * D.N : ℕ) : RingOfIntegers D.E) := by
     simp [← D.piM_mul_star, ← D.piN_mul_star, mul_dvd_mul]
@@ -138,33 +144,33 @@ private lemma principalLevel_le_chosenLevel_of_level_product (D : Data P) :
       (fun ⟨_, _, hw, _⟩ ↦ hw) (dvd_mul_right ..))
 
 /-- The projection weight bound satisfies `2 ≤ natB`. -/
-private lemma two_le_projectionWeightBound (D : Data P) : (2 : ℝ) ≤ D.natB := by
+private lemma two_le_projectionWeightBound (D : AdmissibleData P) : (2 : ℝ) ≤ D.natB := by
   rw [D.cast_natB]
   exact D.le_of_hasLogBound
 
 /-- The projection weight bound satisfies `30 * halfGap ^ 3 ≤ natB`. -/
-private lemma cube_halfGap_le_projectionWeightBound (D : Data P) :
+private lemma cube_halfGap_le_projectionWeightBound (D : AdmissibleData P) :
     (30 : ℝ) * D.halfGap ^ 3 ≤ D.natB := by
   rw [D.cast_natB]
   exact D.le_of_hasLogBound
 
 /-- The projection weight bound also satisfies `120 * halfGap ^ 6 ≤ natB`. -/
-private lemma sixth_pow_halfGap_le_projectionWeightBound (D : Data P) :
+private lemma sixth_pow_halfGap_le_projectionWeightBound (D : AdmissibleData P) :
     (120 : ℝ) * D.halfGap ^ 6 ≤ D.natB := by
   rw [D.cast_natB]
   exact D.le_of_hasLogBound
 
 /-- The principal level satisfies `M ≤ natB ^ 22`. -/
-private lemma level_le_projectionWeightBound (D : Data P) :
+private lemma level_le_projectionWeightBound (D : AdmissibleData P) :
     (D.M : ℝ) ≤ (D.natB : ℝ) ^ 22 := by
   simpa only [D.exp_logB] using D.M_mem_Icc.2
 
 /-- The scale of the weights satisfies `⌈x₁⌉₊ ≤ a`. -/
-private lemma ceil_logBudget_le_weightScale (D : Data P) : ⌈D.x₁⌉₊ ≤ D.a :=
+private lemma ceil_logBudget_le_weightScale (D : AdmissibleData P) : ⌈D.x₁⌉₊ ≤ D.a :=
   D.nat_le_of_hasLogBound
 
 /-- For each infinite place `τ`, the weight satisfies `weight τ ≤ a`. -/
-private lemma weight_le_weightScale (D : Data P) (τ : D.Φ) : (D.weight τ : ℝ) ≤ D.a :=
+private lemma weight_le_weightScale (D : AdmissibleData P) (τ : D.Φ) : (D.weight τ : ℝ) ≤ D.a :=
   D.le_of_hasLogBound
 
 /-- Apply the short-family lattice bound with the normalized chain reciprocal
@@ -249,7 +255,7 @@ theorem mul_totalRemainder_le_of_short_target_family
       (liftVector := D.regularMainPairLift)
       (ratioBound := D.regularRatioLogBound) (projectionBound := D.regularProjectionLogBound)
       (mainPairBound := D.mainPairProjectionPairingLogBound)).mpr
-      (New.exists_twist_with_inverseRatio_projection_and_pairing_bounds D)
+      (AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds D)
   obtain ⟨F, hF, hF_ne, hF_arch, hF_loc⟩ :=
     exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds h_target
       hθ.inverseRatioBoundAt hθ.hasDenominatorsLe
@@ -292,4 +298,4 @@ theorem mul_totalRemainder_le_of_short_target_family
   dsimp only [chainVolumeFiniteLogError, chainVolumeLogError] at h_bound
   linarith only [h_bound]
 
-end New.Data
+end AdmissibleData

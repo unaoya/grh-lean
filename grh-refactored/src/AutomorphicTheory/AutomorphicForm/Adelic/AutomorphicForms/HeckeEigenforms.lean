@@ -65,6 +65,7 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 open DoubleCoset Finset Function LinearMap HasFiniteType Module

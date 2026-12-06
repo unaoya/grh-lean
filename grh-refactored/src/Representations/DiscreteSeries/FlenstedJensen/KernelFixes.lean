@@ -51,6 +51,7 @@ open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra Num
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 open Matrix MeasureTheory ComplexConjugate Complex DiscreteSeries Norms.L2Operator ComplexOrder

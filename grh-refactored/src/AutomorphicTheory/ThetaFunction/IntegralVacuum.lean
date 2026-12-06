@@ -12,6 +12,7 @@ end CyclotomicTower.Parameters
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace ThetaFunction

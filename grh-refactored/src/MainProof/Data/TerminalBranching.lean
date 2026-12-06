@@ -18,17 +18,19 @@ chain to the lower space. Its norm bound enters both the spanning argument
 and the archimedean bound for the composite lift.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 open Matrix Finset Subgroup Ideal Fintype
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The bound `card D.Φ * (D.n D.m)^2 * D.gap` for the number of boxes in the tall columns of
 the final diagram. The sum in the definition assigns the same bound to each infinite place. -/
@@ -86,6 +88,6 @@ def restrictToY :
       (D.branching.map (↑)) (fun g x hx ↦ by
         simpa using D.isBranchingMap_branching.mul_weylRep ℂ g 1 x hx)
 
-end New.Data
+end AdmissibleData
 
 end

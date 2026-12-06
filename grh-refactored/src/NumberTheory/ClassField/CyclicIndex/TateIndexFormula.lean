@@ -38,6 +38,7 @@ open ClassField Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 namespace ClassField
 
 variable {l : ℕ}

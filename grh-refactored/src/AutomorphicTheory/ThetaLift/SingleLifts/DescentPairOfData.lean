@@ -16,6 +16,9 @@ open AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurM
 
 @[expose] public section
 
+
+open Exchange
+
 open Exchange
 
 noncomputable section

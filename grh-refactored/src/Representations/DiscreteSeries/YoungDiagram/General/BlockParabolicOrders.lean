@@ -23,7 +23,8 @@ open DiscreteSeries MatrixAlgebra
 
 @[expose] public section
 
-namespace New
+
+namespace DiscreteSeries
 
 open Matrix Fintype
 
@@ -127,4 +128,4 @@ lemma card_parabolic_blockNumber.{u} (j : ℕ) :
     rw [card_parabolic_blockNumber_succ, ih, h_matrix, parabolicEntryCount]
     ring
 
-end New
+end DiscreteSeries

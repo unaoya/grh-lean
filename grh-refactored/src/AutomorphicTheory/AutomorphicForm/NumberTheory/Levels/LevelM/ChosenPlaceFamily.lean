@@ -14,6 +14,7 @@ open NumberField NumberFields
 
 @[expose] public section
 
+
 namespace NumberFields.FinPlace
 
 /-- Only finitely many places can divide both an integer and a rational prime. -/

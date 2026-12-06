@@ -14,6 +14,9 @@ open AutomorphicForm ClassField NumberFields Weil
 
 @[expose] public section
 
+
+open Rows
+
 namespace GoodTwists.Selmer
 
 open NumberField UnitaryGroups Submodule

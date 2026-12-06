@@ -15,6 +15,7 @@ open Matrix MatrixAlgebra NumberField NumberFields SchurModule UnitaryGroups Wei
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 /-- The finite branching point obtained by adjoining the `m`-th power of the

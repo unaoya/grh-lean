@@ -27,7 +27,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
+See `GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -37,9 +37,12 @@ end Selmer.IsLatticeIn
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
-namespace New.Selmer
+namespace GoodTwists.Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
 open GoodTwists.Selmer
 
@@ -615,4 +618,4 @@ theorem _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.eventually_exis
   ring_nf
   exact le_rfl
 
-end New.Selmer
+end GoodTwists.Selmer

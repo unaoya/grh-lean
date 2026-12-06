@@ -13,6 +13,10 @@ open DiscreteSeries NumberField NumberFields
 
 @[expose] public section
 
+
+open Exchange
+
+
 namespace UnitaryGroups
 
 /-- `reindexedStationaryRestrictionPoint h_signs … = h_signs ▸ stationaryRestrictionPoint …`

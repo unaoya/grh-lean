@@ -1,13 +1,13 @@
 module
 
-public import KeyTheorems.PoincareMap.Data.Box.UnfoldingBox
+public import KeyTheorems.PoincareMap.BesselSeriesData.Box.UnfoldingBox
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicMatrices
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
-public import KeyTheorems.PoincareMap.Data.BesselLevelStructure
+public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLevelStructure
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
-public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
+public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 
 /-!

@@ -36,6 +36,7 @@ open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra Num
 
 @[expose] public section
 
+
 open Matrix Finset Norms.Frobenius Complex ComplexConjugate ComplexOrder
 
 namespace DiscreteSeries

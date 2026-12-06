@@ -75,68 +75,21 @@ public import KeyTheorems.PoincareMap.SecondMoment
 The principal-level dimension bound cancels the mass and degree in the second moment.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
 open PoincareMap
 
-namespace PoincareMap.BesselSeriesData
+namespace AdmissibleData
 
-open Finset Fintype
-
-/-- The target dimension bound cancels the formal degree and unitary mass
-in the second moment of the scaled Poincaré map. -/
-theorem rank_mul_secondMoment_le_of_card_mul_degree_mass
-    {E : Type} [Field E] [CMType E] {shape : Shape} (S : BesselSeriesData E shape)
-    {Γ T : Type} [Group Γ] [Fintype Γ]
-    [NormedAddCommGroup T] [InnerProductSpace ℂ T] [FiniteDimensional ℂ T]
-    (ρ : Representation ℂ Γ T)
-    (L : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] T) {rank : ℕ}
-    (h_rank : (rank : ℝ) ≤ card Γ * S.besselDegree * mass E shape.r)
-    (h_moment : ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
-      secondMomentFactor S.b * S.mainSecondMoment)
-    {ε : ℝ} (hε : secondMomentFactor S.b - 1 ≤ ε) :
-    rank * ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
-      card Γ * ((1 + ε) * Module.finrank ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)) ^ 2) := by
-  rw [finrank_source_eq_sourceDim]
-  have h_deg : 0 < S.besselDegree := S.besselDegree_pos
-  have h_mass : 0 < mass E shape.r := mass_pos E shape.r
-  calc _ ≤ (card Γ * S.besselDegree * mass E shape.r) *
-        (secondMomentFactor S.b * S.mainSecondMoment) :=
-      mul_le_mul h_rank h_moment (by positivity) (by positivity)
-    _ = card Γ * (secondMomentFactor S.b * S.sourceDim ^ 2) := by
-      rw [mainSecondMoment]
-      field
-    _ ≤ _ := mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right (by linarith only [hε]) (by positivity)) (Nat.cast_nonneg _)
-
-/-- Reindexing the chosen-place residue group along an isomorphism preserves the
-Hilbert–Schmidt second moment. The amplitude-block estimate applies to the
-pullback of the representation. -/
-theorem sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv
-    {E : Type} [Field E] [CMType E] [WeilData E] {shape : Shape}
-    (S : BesselSeriesData E shape) [S.HasLevelAndSizeBounds]
-    {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
-    {Γ : Type} [Group Γ] [fintypeResidue : Fintype Γ] (e : S.ResidueGL ≃* Γ)
-    (ρ : Representation ℂ Γ V)
-    (L : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V)
-    (h_blocks : S.HasAmplitudeBlocks (.comp ρ e.toMonoidHom) L)
-    (h_bounds : S.HasBesselLocalBounds)
-    (h_unitary : ∀ s (x y : V), inner ℂ (ρ s x) (ρ s y) = inner ℂ x y) :
-    ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
-      secondMomentFactor S.b * S.mainSecondMoment := by
-  refine le_of_eq_of_le (Eq.symm ?_)
-    (h_blocks.sum_hilbertSchmidtNorm_sq_le h_bounds (fun s x y ↦ h_unitary (e s) x y))
-  exact Finset.sum_equiv e.toEquiv (by simp) (fun _ _ ↦ rfl)
-
-end PoincareMap.BesselSeriesData
-
-namespace New.Data
-
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 section TargetDimension
 
@@ -150,4 +103,4 @@ theorem prod_formalDegree_paramW_eq_filling_besselDegree :
 
 end TargetDimension
 
-end New.Data
+end AdmissibleData

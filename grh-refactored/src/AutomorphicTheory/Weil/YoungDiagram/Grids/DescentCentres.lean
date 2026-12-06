@@ -10,6 +10,7 @@ open SchurModule
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 /-- The doubled entries have the reverse order of their basis numbers. -/

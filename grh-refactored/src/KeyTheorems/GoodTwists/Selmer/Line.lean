@@ -51,12 +51,15 @@ Notions from other files:
 Source: new. Restriction to a line: auxiliary primes and polynomials bounding twisted Selmer groups,
 shown for this proof.
 
-See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
+See `GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+
+open Rows
 
 open GoodTwists
 

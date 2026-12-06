@@ -26,6 +26,7 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.TwoSplitPrimeIdealNorm
 public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import MainProof.Data.Size
@@ -78,6 +79,7 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
+public import AutomorphicTheory.ThetaLift.Seesaw.VacuumTensorTranslationSupport
 public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds
 public import AutomorphicTheory.ThetaLift.Weil.Periods.GradedLiftLevels
 public import MainProof.MainInequality.SeesawLiftGrading
@@ -140,19 +142,22 @@ non-vanishing of Yoshida lifts modulo a prime, 2015; X. Zhang, Non-vanishing mod
 for (O(2n+1), Mp(4n)), 2022.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil
 
 @[expose] public section
+
+open Selmer
+
 
 noncomputable section
 
 /-! ## Finite evaluation at the standard adapted points -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Seesaw WeilData NeZero
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- For `i < ϱ`, apply `middleDoubleLift` to the gradings of
 `Y (2 i)`, `Y (2 i + 1)` and `Y (2 i + 2)`. -/
@@ -206,7 +211,7 @@ private lemma doubleLiftEvalY_of_eq (i : ℕ) (hi : D.ϱ = i) :
     D.doubleLiftEvalY i = (D.lastPairData i hi).finEval (D.lastPairPoint i hi) :=
   pairComponent_of_eq _ _ hi
 
-/-- The finite evaluation `New.Data.doubleLiftEvalY` of pair i on the data of lifts 2i+1 and 2i+2,
+/-- The finite evaluation `AdmissibleData.doubleLiftEvalY` of pair i on the data of lifts 2i+1 and 2i+2,
 moved by `(y_{2i}, y_{2i+1})` and `(y_{2i+1}, y_{2i+2})` under `Weil.Seesaw.liftWeilFin`. -/
 private def evaluatedDatum (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (y : ∀ j, Gf D.E (D.Y j)) (i : ℕ) :=
   evaluatedPairDatum (D.doubleLiftEvalY i)
@@ -214,13 +219,13 @@ private def evaluatedDatum (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (y : ∀
     (y (2 * i), y (2 * i + 1), y (2 * i + 2))
     (pointDatumY ϑ (2 * i)) (pointDatumY ϑ (2 * i + 1))
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 open TensorProduct Seesaw Space Grading Prod
 
-variable {P : Parameters} {D : Data P} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (y : ∀ k : ℕ, Gf D.E (D.Y k))
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (y : ∀ k : ℕ, Gf D.E (D.Y k))
 
 set_option synthInstance.maxSize 512 in
 /-- The action of `(1, u)` on the second tensor factor fixes `evaluatedDatum ϑ y i` if
@@ -273,17 +278,17 @@ private lemma evaluatedDatum_eq_of_mk_eq (y' : ∀ k : ℕ, Gf D.E (D.Y k))
     (fun u v ↦ liftWeilFin_pointDatumY ϑ (2 * i) u.2 v.2)
     (fun v w ↦ liftWeilFin_pointDatumY ϑ (2 * i + 1) v.2 w.2)
 
-end New.Data
+end AdmissibleData
 
 /-! ## Evaluation of the standard unfolding -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open scoped Pointwise
 
 open MeasureTheory Function UniqueFactorizationMonoid Multiset IsDedekindDomain.HeightOneSpectrum
   Seesaw Space Grading stdLattice Rows Prod Modulus ProbabilityTheory TensorChain
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 section Stages
 
@@ -311,7 +316,7 @@ private noncomputable def unfoldStage (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : T
     (fun j ↦ D.chainChar ϑ (j + 1)) (datumY ϑ) t φ.1 (fun j ↦ (ξ j, y j)) k hk Y'
 
 /-- The real Weil vector in the translated datum at step `j`. -/
-private abbrev realVectorY (D : Data P) (j : ℕ)
+private abbrev realVectorY (D : AdmissibleData P) (j : ℕ)
     (x : GInf D.E (D.signsY j)) (x' : GInf D.E (D.signsY (j + 1))) :=
   realPairWeil
     (fun τ ↦ DiscreteSeries.gridWeightAt true (Fintype.card (D.Y j)) (D.liftWeight (j + 1) τ))
@@ -330,7 +335,7 @@ private lemma twistedPairWeil_datumY_eq_integrated (ϑ : ClassField.TameChar D.E
     liftWeilFin, pairWeilFinite_apply_apply_coe]
 
 /-- The standard kernel at step `j` realizes the theta lift between the two weight spaces. -/
-private lemma isThetaLift_liftKernel (D : Data P) (j : ℕ) :
+private lemma isThetaLift_liftKernel (D : AdmissibleData P) (j : ℕ) :
     IsThetaLift (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
       (D.lastEntry j) (D.lastEntry (j + 1))
     (fun ϑ : (ClassField.TameChar D.E (D.M * D.N)) ↦ rankTwist (D.chainChar ϑ (j + 1)))
@@ -339,35 +344,16 @@ private lemma isThetaLift_liftKernel (D : Data P) (j : ℕ) :
 
 end Stages
 
-end New.Data
+end AdmissibleData
 
 /-! ## Admissibility at the standard levels -/
 
-open Ideal in
-/-- The principal ideal of a generator with norm a product of two distinct split primes
-has absolute norm equal to their product raised to the number of infinite places. -/
-private lemma absNorm_span_singleton_eq_primeProd_pow
-    {P : Parameters} {s : ℕ} {a : NumberField.RingOfIntegers (P.E s)} {p : Fin 2 → ℕ}
-    [∀ i, Fact (p i).Prime] (ha : a ≠ 0)
-    (h_split : ∀ i, p i ≡ 1 [MOD P.q₁ s * P.d])
-    (h_norm : ∀ i, a * star a = p i * p i.rev ∧ (p i).Coprime (p i.rev))
-    (h_injective : Function.Injective p) :
-    absNorm (span {a}) = (p 0 * p 1) ^ Core.numInfPlaces (P.E s) := by
-  have h_rev : (0 : Fin 2).rev = 1 := by decide
-  have h_prod : a * star a = (p 0 * p 1 : ℕ) := by
-    simpa only [Nat.cast_mul, h_rev] using (h_norm (0 : Fin 2)).1
-  rw [NumberFields.absNorm_span_singleton_eq_prod_q (FinPlace.ofAbovePrimeDividing a p) ha
-    (FinPlace.range_ofAbovePrimeDividing h_prod)
-    (Parameters.isConjApart_ofAbovePrimeDividing h_split h_norm h_injective).injective
-    (Parameters.intValuation_eq_exp_neg_one_of_mem h_split h_norm),
-    Parameters.prod_q_ofAbovePrimeDividing h_split h_norm]
-
-namespace New.Data
+namespace AdmissibleData
 
 open TensorProduct Seesaw Prod Space Ideal Weil Matrix Grading Finset Modulus TensorChain Valued
 open scoped NumberField
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 
 /-- A place dividing `π_M` has conjugate place outside its support. -/
@@ -425,13 +411,13 @@ private lemma flipScale_mul_latticeScale_pair {i : ℕ} (hi : i ≤ D.ϱ) :
 private lemma latticeScale_final_eq_one : D.latticeScale (2 * D.ϱ + 2) = 1 := by
   simp [latticeScale, D.m_eq_two_mul_varrho_add_two]
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 open NumberField TensorProduct Seesaw Space Ideal Matrix Finset TensorChain
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The standard square residue matrix count is `absNorm (π_M) ^ (n_m ^ 2)`. -/
 private lemma residueMatrixCardBound_eq_pow_absNorm :
@@ -439,7 +425,7 @@ private lemma residueMatrixCardBound_eq_pow_absNorm :
   rw [residueMatrixCardBound, absNorm_span_singleton_eq_primeProd_pow D.piM_ne_zero
     D.levelPrime_modEq_one
     (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star
-      D.levelPrime_prime D.levelPrime_injective) D.levelPrime_injective, ← pow_mul, Data.M]
+      D.levelPrime_prime D.levelPrime_injective) D.levelPrime_injective, ← pow_mul, AdmissibleData.M]
 
 /-- The three residue-matrix counts of a pair divide the fourth power of the
 square count at the final column rank. -/
@@ -453,7 +439,7 @@ private lemma matrixCounts_pair_dvd_standard {i : ℕ} (hi : i ≤ D.ϱ) :
     rw [D.m_eq_two_mul_varrho_add_two]
     omega
   have hY (j : ℕ) (hj : j ≤ 2 * i + 2) : Fintype.card (D.Y j) ≤ D.n D.m := by
-    simpa only [Data.Y, D.n_apply, Nat.zero_mul, Nat.add_zero] using
+    simpa only [AdmissibleData.Y, D.n_apply, Nat.zero_mul, Nat.add_zero] using
       (DiscreteSeries.card_rowStageIndex_le (t := D.t) D.k_pos D.two_le_m D.m_even
         (hj.trans h_last))
   have hX (j : ℕ) (hj : j ≤ 2 * i + 2) : Fintype.card (D.X j) ≤ D.n D.m :=
@@ -474,7 +460,7 @@ variable {D}
 /-! ### The tensor `φ_ξ` -/
 
 /-- At a twist with `Q = ∅`, the principal level of `π_M` lies in the chosen-place level. -/
-private lemma principalLevel_piM_le_twistLevel_of_empty_support (D : Data P)
+private lemma principalLevel_piM_le_twistLevel_of_empty_support (D : AdmissibleData P)
     (ϑ : ClassField.TameChar D.E (D.M * D.N)) (i : ℕ) (hQ : ϑ.Q = ∅) :
     principalLevel (D.Y i) D.piM ≤ levelOf (n := D.Y i) (D.levelPlaces ϑ).placeAt ⊥ := by
   intro g hg
@@ -486,7 +472,7 @@ private lemma principalLevel_piM_le_twistLevel_of_empty_support (D : Data P)
   simp [h_twistPlaces, hQ]
 
 /-- The product of the fourth-power residue denominators is `B ^ (2 * m)`. -/
-private lemma residueMatrixCardBound_fourth_pow_eq (D : Data P) :
+private lemma residueMatrixCardBound_fourth_pow_eq (D : AdmissibleData P) :
     ((residueMatrixCardBound D.M D.f (D.n D.m)) ^ 4) ^ (D.ϱ + 1) =
       (residueMatrixCardBound D.M D.f (D.n D.m)) ^ (2 * D.m) := by
   rw [← pow_mul, D.m_eq_two_mul_varrho_add_two]
@@ -494,19 +480,19 @@ private lemma residueMatrixCardBound_fourth_pow_eq (D : Data P) :
 
 end
 
-end New.Data
+end AdmissibleData
 
 section SeesawTheorem
 
 open MeasureTheory Function Finset MulAction
 open scoped ProbabilityTheory
 
-namespace New.Data
+namespace AdmissibleData
 open Seesaw Space TensorChain
 
 section Unfolding
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 section StandardStageSupport
 
@@ -593,7 +579,7 @@ private lemma valued_twistIdele (w : FinPlace D.E) :
     Valued.v ((twistIdele ϑ).val w) = if w ∈ ϑ.Q then WithZero.exp (-1) else 1 :=
   LevelPlaces.valued_generatorDivChosen (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) ϑ.Q
     (D.levelPlaces ϑ).apart D.piM_ne_zero D.range_chosenPlace D.intValuation_piM
-    (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) w
+    (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) w
 
 end TwistIdele
 
@@ -630,51 +616,18 @@ private lemma valued_twistIdele_eq_one_at_piNPlaces
 
 end Unfolding
 
-end New.Data
-
-namespace ThetaLift.Seesaw
-
-open Space TensorChain
-open scoped NumberField
-
-/-- Restricting every edge translation to the places dividing `M q` preserves the glued
-tensor when the product of the denominator and its conjugate is `M`. -/
-private lemma gluedScaledVacuumTensor_restrictChainTranslation (P : Parameters) (s : ℕ)
-    (I : ℕ → Type) [∀ j, Fintype (I j)] [∀ j, DecidableEq (I j)]
-    (π : 𝓞 P.K) {M q : ℕ}
-    (hM : star (algebraMap (𝓞 P.K) (𝓞 (P.E s)) π) * algebraMap (𝓞 P.K) (𝓞 (P.E s)) π = M)
-    (glue : ∀ i, Module.End ℂ (PairFinitePart (fun j ↦ stdSpace (P.E s) (I j)) i))
-    (m : ℕ) {x : ∀ j, I (j + 1) × I j → 𝔸f (P.E s)}
-    (hx : x ∈ weightedChainTranslations I q
-      (star ((star (algebraMap (𝓞 P.K) (𝓞 (P.E s)) π) : 𝓞 (P.E s)) : 𝔸f (P.E s)))) :
-    let S : Set (FinPlace (P.E s)) := {w | ↑(M * q) ∈ w.asIdeal}
-    let y := restrictChainTranslation (I := I) S x
-    let vac := gluedScaledVacuumTensor (fun j ↦ stdSpace (P.E s) (I j)) glue (P.vacuumScale s) m
-    y ∈ weightedChainTranslations I q
-        (star ((star (algebraMap (𝓞 P.K) (𝓞 (P.E s)) π) : 𝓞 (P.E s)) : 𝔸f (P.E s))) ∩
-      translationsSupportedOn I S ∧
-      vac x = vac y := by
-  intro S y vac
-  obtain ⟨hy, h_eq⟩ := restrictChainTranslation_spec (P := P) (s := s) (I := I) π hM hx
-  have h_edge (j : ℕ) :
-      translatedScaledVacuum (fun j ↦ stdSpace (P.E s) (I j)) (P.vacuumScale s) j (x j) =
-        translatedScaledVacuum (fun j ↦ stdSpace (P.E s) (I j)) (P.vacuumScale s) j (y j) :=
-    congrFun h_eq j
-  refine ⟨hy, ?_⟩
-  simp only [vac, gluedScaledVacuumTensor, h_edge]
-
-end ThetaLift.Seesaw
+end AdmissibleData
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Seesaw Space TensorChain
 
 /-- The two evaluated lifts at pair `i` give an admissible combination of translations.
 The allowed denominator is `ϑ.normQ` and the bound is the fourth power of the
 residue matrix count. -/
-private theorem isAdmissibleCombination_evaluatedDatum {P : Parameters} {D : Data P} (i : ℕ) (hi : i ≤ D.ϱ) :
+private theorem isAdmissibleCombination_evaluatedDatum {P : Parameters} {D : AdmissibleData P} (i : ℕ) (hi : i ≤ D.ϱ) :
     ∀ (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (y : ∀ k : ℕ, Gf D.E (D.Y k)),
       (∀ k : ℕ, y k ∈ localLevel (D.Y k) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}) →
         IsAdmissibleCombination
@@ -732,16 +685,16 @@ private theorem isAdmissibleCombination_evaluatedDatum {P : Parameters} {D : Dat
     (X₀ := D.InitIndex (2 * i)) (X₁ := D.X (2 * i + 1)) (X₂ := D.InitIndex (2 * i + 2))
     (β := algebraMap (NumberField.RingOfIntegers D.E) (Ô D.E) D.piM)
     (D.doubleLiftEvalY i) h_eval h_coprime
-    (by simpa only [hq, coe_algebraMap_Ô, pointDatumY, Data.chainChar, ThetaLift.chainChar]
+    (by simpa only [hq, coe_algebraMap_Ô, pointDatumY, AdmissibleData.chainChar, ThetaLift.chainChar]
       using h_admissible (2 * i))
-    (by simpa only [hq, coe_algebraMap_Ô, pointDatumY, Data.chainChar, ThetaLift.chainChar]
+    (by simpa only [hq, coe_algebraMap_Ô, pointDatumY, AdmissibleData.chainChar, ThetaLift.chainChar]
       using h_admissible (2 * i + 1))
     (D.matrixCounts_pair_dvd_standard hi)
   simpa only [evaluatedDatum, evaluatedPairDatum, h_norm] using! h_pair
 
 /-- Integrating the last coefficient function against `star x` gives the inner product with
 the restricted terminal form, multiplied by `topRestrictionCoefficient`. -/
-private theorem integral_mul_star_eq_topRestrictionCoefficient_mul_inner {P : Parameters} {D : Data P}
+private theorem integral_mul_star_eq_topRestrictionCoefficient_mul_inner {P : Parameters} {D : AdmissibleData P}
     (M : ℕ) (hM : D.m = M)
     (t : (WeylIndex (D.X M) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) :
     ∀ (x : (D.spaceY M).Form (FormKernel.ofHC (D.paramY M) (D.signsY M)))
@@ -778,7 +731,7 @@ as data, restricted to `Y_m`. The coefficients of `Ψ` have admissible support a
 integral away from the modulus of `ϑ`. When the tame support of `ϑ` is empty, the sums of their
 absolute values under complex automorphisms are bounded. The glued tensor is invariant under the
 levels of the `X_j`. -/
-theorem seesaw_identity {P : Parameters} {D : Data P}
+theorem seesaw_identity {P : Parameters} {D : AdmissibleData P}
     (t : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
     ∃ scale : ℂˣ, IsSeesawScale t g scale := by
   have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
@@ -1139,7 +1092,7 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
         (evaluatedDatum_eq_of_mk_eq ϑ)
         (fun i hi ↦ by
           have h_stage : i ≤ D.m := by omega
-          simpa only [Data.Y, D.n_apply, Nat.zero_mul, Nat.add_zero] using
+          simpa only [AdmissibleData.Y, D.n_apply, Nat.zero_mul, Nat.add_zero] using
             (DiscreteSeries.card_rowStageIndex_le (t := D.t) D.k_pos D.two_le_m D.m_even h_stage))
         (fun i _ ↦ D.principalLevel_piM_le_twistLevel_of_empty_support ϑ i) (hIntegral ϑ) (hDivides ϑ)
         (fun y j hj ↦ by
@@ -1164,7 +1117,7 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
     rintro _ rfl ψ
     exact (toAlgForm _ D.isHCParam_paramY).apply_symm_apply _
 
-end New.Data
+end AdmissibleData
 
 end SeesawTheorem
 

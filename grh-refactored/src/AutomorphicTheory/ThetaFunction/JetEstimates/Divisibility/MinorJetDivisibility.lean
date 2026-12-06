@@ -63,6 +63,7 @@ open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries M
 
 @[expose] public section
 
+
 open Finset MvPolynomial Matrix Fintype
 
 namespace ThetaFunction

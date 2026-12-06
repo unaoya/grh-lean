@@ -23,9 +23,12 @@ The comparison of row costs gives the contribution of restriction. The remaining
 jet terms and the short-basis count bound the logarithmic cost of a lift chain.
 -/
 
-open New Analysis AutomorphicForm ClassField DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+
+open Exchange
 
 noncomputable section
 
@@ -70,7 +73,7 @@ lemma _root_.ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le
       (two_mul_highestWeightEntry_doubledRowParameterAt (Nat.zero_lt_of_lt hk) h_even h_odd
         h_gap (weight τ) (long τ) m)
   have h_branch := sum_branchingWeightSumDiff_eq places a m halfGap (rank m) col row h_exponent
-  have h_cancel := New.directionAmount_sub_remainder_add_two_mul_sum_gain_eq (d := d)
+  have h_cancel := ThetaFunction.directionAmount_sub_remainder_add_two_mul_sum_gain_eq (d := d)
     a m k places placeOfInt weight (jetRowSize q) primeMain hx hxa h_weight
   rw [h_branch]
   calc

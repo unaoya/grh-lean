@@ -12,6 +12,7 @@ The initial rank and the constant rank increment determine those heights.
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 open Finset

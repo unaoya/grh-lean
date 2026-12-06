@@ -16,6 +16,9 @@ end CyclotomicTower.Parameters
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open Finset Space Seesaw

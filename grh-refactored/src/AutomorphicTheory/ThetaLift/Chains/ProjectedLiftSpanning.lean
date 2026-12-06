@@ -19,6 +19,9 @@ open AutomorphicForm NumberFields SchurModule ThetaFunction UnitaryGroups Unitar
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

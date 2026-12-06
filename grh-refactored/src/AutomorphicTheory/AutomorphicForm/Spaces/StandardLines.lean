@@ -49,7 +49,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
+See `UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
@@ -58,6 +58,7 @@ namespace UnitaryGroups.Grading
 end UnitaryGroups.Grading
 
 @[expose] public section
+
 
 open Matrix Pointwise Valued
 

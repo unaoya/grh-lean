@@ -9,6 +9,7 @@ open ClassField DiscreteSeries NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 /-- An order-`B` cusp kernel follows from gap `2 * B` when the rank contribution

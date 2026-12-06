@@ -33,6 +33,7 @@ open ClassField MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 section TotientBound
 
 open Finset Real Nat Prime

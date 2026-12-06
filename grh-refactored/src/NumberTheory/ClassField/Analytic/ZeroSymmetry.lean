@@ -20,6 +20,7 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
 open Complex DirichletCharacter CharZero Nat.Prime
 
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)

@@ -41,6 +41,13 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open Rows
+
 open GoodTwists
 
 open Exchange

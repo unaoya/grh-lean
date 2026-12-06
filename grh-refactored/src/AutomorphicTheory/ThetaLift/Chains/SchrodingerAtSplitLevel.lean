@@ -23,6 +23,9 @@ end UnitaryGroups.Space
 
 @[expose] public section
 
+
+open Exchange
+
 open Exchange
 
 noncomputable section

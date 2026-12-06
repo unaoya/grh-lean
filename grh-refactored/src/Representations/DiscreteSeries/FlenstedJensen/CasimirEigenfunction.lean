@@ -67,6 +67,7 @@ open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra Num
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 open Matrix MeasureTheory Finset ComplexConjugate ComplexOrder DiscreteSeries Norms.L2Operator

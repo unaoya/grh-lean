@@ -17,6 +17,9 @@ open DiscreteSeries NumberField
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 /-- The source determinant exponent given by the upper character weight and the columns at the

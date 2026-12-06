@@ -12,21 +12,27 @@ Primewise bounds for the inverse L-value ratio, the projection denominator,
 and the pairing of main-pair projection lines.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil GoodTwists
 
 @[expose] public section
 
+open GoodTwists.Selmer Selmer
+
+open ThetaLift.Rows
+
 open GoodTwists
 
-open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
+open Selmer Submodule AdmissibleData GaloisRep Polynomial Multiset Finset Real
 
-namespace New.Selmer
+namespace Selmer
+open GoodTwists.Selmer
+open GoodTwists.Selmer Selmer
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer ThetaLift.Selmer
 open GoodTwists.Selmer
 
 variable {P : Parameters}
 
-variable (D : Data P) (p : ℕ)
+variable (D : AdmissibleData P) (p : ℕ)
 
 /-- The sum of the tame loss at the level and the crystalline loss at `p`, before
 multiplying by the local-degree allowance. -/
@@ -53,11 +59,11 @@ noncomputable abbrev projectionDenominatorValuationBound : NNReal :=
     (twistRamificationAllowance p) (localDefectBound D p)
     (ribetErrorAtGroupVal D.t D.f (padicValNat p oddBound) groupVal D.halfGap) groupVal
 
-end New.Selmer
+end Selmer
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The logarithmic allowance for an inverse ratio at the prime `p`. -/
 noncomputable def regularRatioLogBound (p : ℕ) : ℝ :=
@@ -74,4 +80,4 @@ noncomputable def mainPairProjectionPairingLogBound (p : ℕ) : ℝ :=
   GoodTwists.Selmer.projectionPairingLogAtPrime p
     (Nat.card (StdClasses (n := Unit) D.chosenLevel)) (projectionDenominatorValuationBound D p)
 
-end New.Data
+end AdmissibleData

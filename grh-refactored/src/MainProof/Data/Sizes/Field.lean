@@ -5,18 +5,19 @@ public import MainProof.Data.Sizes.Magnitudes
 
 /-! # Bounds on the different and the root discriminant -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
 /-! ## Bounds for the different and the root discriminant at infinity -/
 
-namespace New
-end New
+section
+end
 namespace CyclotomicTower.Parameters
-open New
 
 open Real Polynomial NeZero Finset NumberField
 
@@ -63,14 +64,14 @@ lemma differentCyclotomicFactor_spec (v : P.Φ s) :
   exact le_add_of_nonneg_left (by positivity)
 
 end CyclotomicTower.Parameters
-namespace New
-end New
+section
+end
 
-namespace New.Data
+namespace AdmissibleData
 
 open Real Polynomial NeZero Parameters Finset
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- At every infinite place `v : D.Φ` of the field `E` of exponent `s = D.towerExp`, the generator
 `δ = P.deltaE s` of the different has `|δ|_v` in `[x ^ 10, x ^ 12]`, where `x = exp D.logX` is the
@@ -108,6 +109,6 @@ instance hasLogBound_rootDisc (u : Bool) :
     D.HasLogBound u D.rootDisc ((if u then 12 else 10) * D.logX) :=
   .of_mem_Icc (D.x ^ 10) (D.x ^ 12) D.rootDisc_mem_Icc (by cases u <;> simp)
 
-end New.Data
+end AdmissibleData
 
 end

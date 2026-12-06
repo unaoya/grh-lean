@@ -21,6 +21,9 @@ open scoped TensorProduct
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift.Seesaw
 
 open TensorChain

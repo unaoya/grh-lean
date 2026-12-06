@@ -50,7 +50,7 @@ lemma log_product_formula {M : ℕ} {q : ℚ} (h_num_lt : q.num.natAbs < M) (h_d
 /-- Summed over a finite set `T` of primes `p` with weights `log p`, the `p`-adic valuations of a
 natural number `a` are at most `log b` for every natural number `b ≥ a`.
 
-Formerly `New.Selmer.sum_padicValNat_mul_log_le`, it bounded the prime contributions to the
+Formerly `Selmer.sum_padicValNat_mul_log_le`, it bounded the prime contributions to the
 Selmer estimates. -/
 lemma sum_padicValNat_mul_log_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) {a b : ℕ}
     (hab : a ≤ b) : ∑ p ∈ T, (padicValNat p a : ℝ) * log p ≤ log b :=

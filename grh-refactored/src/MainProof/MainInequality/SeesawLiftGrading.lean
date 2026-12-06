@@ -13,18 +13,21 @@ The lattice spanned by each graded basis and the string map between
 consecutive stages give the lattice relations used to unfold the Bessel period.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
 
+open Selmer
+
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Rows Ideal WeilData Valued Parameters Gf stdLevel
 open scoped NumberField
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 open scoped Pointwise
 
@@ -41,7 +44,7 @@ Here `j` and `α` are the purely imaginary element and the finite idele of the W
 `a = NumberFields.divideByStarGeneratorIdele = α / star NumberFields.generatorIdele`. -/
 private lemma v_gradingY_genericConst_eq_ideleA_mul_star {k : ℕ} {hk : k ≤ 2 * D.ϱ + 1} (w : FinPlace D.E) :
     v (((D.gradingY k hk).genericConst.val : 𝔸f D.E) w) =
-      v (((NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val * star (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val) w) := by
+      v (((NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α).val * star (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α).val) w) := by
   have h_apart (u : FinPlace D.E) (hu : D.piM ∈ u.asIdeal) : D.piM ∉ (star u).asIdeal :=
     CyclotomicTower.Parameters.not_mem_star_of_mem (p := D.levelPrime) D.levelPrime_modEq_one
       (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star D.levelPrime_prime
@@ -60,7 +63,7 @@ replace `y` by `y / π̄ + u z / (π π̄)`, with `z` the middle vector of the s
 multiply the first half of the string by `u / a` and the second half by `u ā`. All other vectors are
 unchanged. -/
 lemma spansLattice_gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
-    (D.gradingY k hk).SpansLattice (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale k) := by
+    (D.gradingY k hk).SpansLattice (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale k) := by
   have hk_lt : k < D.m := by grind
   let g : intGL (D.Y k) (Ô D.E) :=
     ⟨D.spaceYFiniteChange k hk_lt, D.spaceYFiniteChange_mem k hk_lt⟩
@@ -74,9 +77,9 @@ lattice to the span of the string) onto `NumberFields.divideByStarGeneratorIdele
 lemma map_stringMapFin_latticePlus_gradingY (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ + 1) :
     ((D.gradingY k).latticePlus 1).map
         (((D.gradingY k).stringMapFin (D.gradingY (k + 1) hk)).restrictScalars (Ô D.E)) =
-      (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val • (D.gradingY (k + 1) hk).latticeMinus 1 := by
+      (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α).val • (D.gradingY (k + 1) hk).latticeMinus 1 := by
   let a := NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero
-    (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α
+    (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α
   have h_spans (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) :
       (D.gradingY j hj).SpansLattice a (Seesaw.principalIdeleOfNormEq D.piN_mul_star)
         (divStar a ^ ((2 * D.ϱ + 1 - j + 2) / 2)) := by
@@ -88,37 +91,37 @@ lemma map_stringMapFin_latticePlus_gradingY (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ +
   exact (h_spans k _).map_stringMapFin_latticePlus (h_spans (k + 1) hk)
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star) rfl D.v_gradingY_genericConst_eq_ideleA_mul_star
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 open Seesaw WeilData NeZero
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The image in `U(Y_j)` of a finite point of `U(X_j)` lies in the finite Bessel subgroup. -/
 lemma inclXFin_gradingY_mem_besselFin {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) (b : Gf D.E (D.X j)) :
     (D.gradingY j hj).inclXFin b ∈ (D.gradingY j hj).besselFin :=
   (D.gradingY j hj).snd_mem_besselFin ((D.gradingY j hj).inclX_mem_besselGroup (1, b))
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 open TensorProduct Seesaw Prod Space Ideal Weil Matrix Grading Finset Modulus TensorChain
 open scoped NumberField
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The norm-one adele `D.latticeScale j = (a / ā) ^ ⌈(m - j) / 2⌉`, where `a = NumberFields.divideByStarGeneratorIdele` and
 `m = 2 ϱ + 2` is the length of the chain, gains one factor `a / ā` from `j = 2 i + 2` to `j = 2 i`
 when `i ≤ ϱ`. -/
 lemma latticeScale_two_mul {i : ℕ} (hi : i ≤ D.ϱ) :
-    D.latticeScale (2 * i) = divStar (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) * D.latticeScale (2 * i + 2) := by
+    D.latticeScale (2 * i) = divStar (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) * D.latticeScale (2 * i + 2) := by
   have h_m : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
   have h_exp : (D.m - 2 * i + 1) / 2 = (D.m - (2 * i + 2) + 1) / 2 + 1 := by lia
   rw [latticeScale, latticeScale, h_exp, pow_succ']
 
-end New.Data
+end AdmissibleData
 
 end

@@ -17,6 +17,7 @@ end MatrixAlgebra.FitsRanks
 
 @[expose] public section
 
+
 open Exchange
 
 namespace DiscreteSeries

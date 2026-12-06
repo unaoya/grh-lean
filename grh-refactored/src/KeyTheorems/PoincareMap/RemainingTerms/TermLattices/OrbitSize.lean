@@ -6,7 +6,7 @@ public import KeyTheorems.PoincareMap.Terms.Cells.Terms
 # Near terms in the filling theorem: the bound for an orbit, the tail and the open-cell term
 
 This file defines the size allotted to a near orbit of terms `γ` and bounds the tail and the
-open-cell term by it. The data are `S : PoincareMap.Filling New.Filling BesselSeriesData E 𝔰` for a shape `𝔰`, with the size hypotheses
+open-cell term by it. The data are `S : PoincareMap.Filling Filling BesselSeriesData E 𝔰` for a shape `𝔰`, with the size hypotheses
 `PoincareMap.BesselSeriesData.HasLevelAndSizeBounds`, which compare all constants with powers of the large parameter `b`.
 For admissible data, if `S.termDiscNorm γ` is at least 1, then the orbit bound at the top cell
 rank, with that norm as gauge, bounds the open-cell term of `γ` and, if `γ` is near, also the tail.

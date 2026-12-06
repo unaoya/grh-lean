@@ -53,9 +53,14 @@ public import AutomorphicTheory.AutomorphicForm.Levels.ExchangeModuli
 Level moduli and tameness conditions for the twist characters.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
 
 open Exchange
 
@@ -63,11 +68,11 @@ noncomputable section
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Ideal Matrix Rows WeilData Fintype Sum LevelPlaces NumberField
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The modulus ϖ^c, the c-th power of the product of the chosen places above p₀, p₁. It is the
 modulus `D.twistModulus` of the trivial character; the argument `false` leaves out the factor Q, the
@@ -82,19 +87,19 @@ lemma ideal_untwistedModulus_eq_span {c : ℕ} :
       D.isConjApart_chosenPlace.injective D.intValuation_piM]
   exact mul_one ((∏ i : (k : Fin 2) × D.ChosenPlace k, ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) i).asIdeal) ^ c)
 
-end New.Data
+end AdmissibleData
 
-namespace New.Data
+namespace AdmissibleData
 
 section TwistTameness
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The powers of `ϖ = D.piM` are not zero. -/
 instance fact_piM_pow_ne_zero (c : ℕ) : Fact (D.piM ^ c ≠ 0) := ⟨pow_ne_zero c D.piM_ne_zero⟩
 
 /-- For c ≠ 0 and a tame character ϑ, the finite places of E dividing the modulus
-`D.twistModulus ϑ c` are exactly the chosen places (`New.Data.IsChosen`) together with the places in
+`D.twistModulus ϑ c` are exactly the chosen places (`AdmissibleData.IsChosen`) together with the places in
 the set Q of ϑ. -/
 lemma places_twistModulus {c : ℕ} [NeZero c] (ϑ : (ClassField.TameChar D.E (D.M * D.N))) :
     (D.twistModulus ϑ c).places = {w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q :=
@@ -103,6 +108,6 @@ lemma places_twistModulus {c : ℕ} [NeZero c] (ϑ : (ClassField.TameChar D.E (D
 
 end TwistTameness
 
-end New.Data
+end AdmissibleData
 
 end

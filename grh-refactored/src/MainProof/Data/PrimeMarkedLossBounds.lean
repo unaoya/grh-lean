@@ -70,15 +70,17 @@ The transfer, neighboring-place and colength terms bound the marked contribution
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 public section
 
-namespace New
+open Selmer
+
+section
 
 /-- A nonnegative upper bound for each marked loss bounds the loss at the
 chosen embedding. -/
-private lemma uniformMarkedLiftLoss_le (p : ℕ) [Fact p.Prime] {I : Type*}
+private lemma AdmissibleData.uniformMarkedLiftLoss_le (p : ℕ) [Fact p.Prime] {I : Type*}
     (marks : PadicPlace p → Finset I) (cost : PadicPlace p → Finset I → ℝ)
     {bound : ℝ} (h_nonneg : 0 ≤ bound) (h_cost : ∀ i, cost i (marks i) ≤ bound) :
     uniformMarkedLiftLoss p marks cost ≤ bound := by
@@ -87,13 +89,13 @@ private lemma uniformMarkedLiftLoss_le (p : ℕ) [Fact p.Prime] {I : Type*}
   · exact h_cost (Classical.choice h)
   · exact h_nonneg
 
-end New
+end
 
-namespace New.Data
+namespace AdmissibleData
 
 open Finset Real
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 open scoped Classical in
 /-- The standard transfer and low-column allowance at `p` is at most `2 * f * a / p`
@@ -157,13 +159,13 @@ private lemma fullMarkLoss_le {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (Nat.ceil_lt_add_one (by positivity)).le.trans_eq (by ring)
   have h_scale : D.heckeScalingExponent (p := p) = D.aPlaces.scaledFiberCard (inducedPlace (p := p)) D.a := by
     funext l
-    simp only [Data.heckeScalingExponent, Finset.scaledFiberCard_apply]
+    simp only [AdmissibleData.heckeScalingExponent, Finset.scaledFiberCard_apply]
   have h_col : D.markedColengthLoss Λ ≤ (14 * D.f * D.a + (p : ℝ) / D.m) / p := by
     calc
       D.markedColengthLoss Λ = (D.m : ℝ) *
           (12 * (D.a * #{τ ∈ D.aPlaces | inducedPlace (p := p) τ ∈ Λ} : ℕ) / (D.m * p) +
             #Λ * ((1 : ℝ) / (D.m ^ 2 * D.f) * ⌈(D.m * (2 * D.f * D.a / p) : ℝ)⌉₊)) := by
-        simpa only [Data.markedColengthLoss, h_scale, Data.collisionExponent, ThetaFunction.collisionExponent]
+        simpa only [AdmissibleData.markedColengthLoss, h_scale, AdmissibleData.collisionExponent, ThetaFunction.collisionExponent]
           using Finset.markedColengthLoss_scaledFiberCard_eq D.aPlaces (inducedPlace (p := p)) Λ
             D.a D.m D.f p (D.collisionExponent p)
       _ ≤ (D.m : ℝ) * (12 * (D.a * D.f : ℕ) / (D.m * p) +
@@ -195,14 +197,14 @@ private lemma fullMarkLoss_le {p : ℕ} [Fact p.Prime] [PadicPlace p]
     exact card_mul_transfer_add_sum_lowColumnCount_at_markedPlaces_le P (p := p)
       (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) D.k D.t D.gap (D.n (j + 1)) D.m D.a
       D.aPlaces D.bPlaces (placesInducing Λ) D.weight (D.liftWeight 1) D.x D.x₁
-      D.nat_le_of_hasLogBound (HasLogBound.pos D) (fun v ↦ by simp [Data.aPlaces]) D.placeClass_of_mem_bPlaces
+      D.nat_le_of_hasLogBound (HasLogBound.pos D) (fun v ↦ by simp [AdmissibleData.aPlaces]) D.placeClass_of_mem_bPlaces
       h_mark D.cast_weight h_inert h_odd h_order
       (fun v _ ↦ D.liftWeight_le_weight_add D.nat_le_of_hasLogBound v)
       D.le_of_hasLogBound h_small h_large #Λ (D.transferExponent p) allowance le_rfl
   have h_neighbor : max 0 (markedNeighborLoss (E := D.E) Λ
       (placesInducing Λ) D.aPlaces D.liftColumnCounts (fun j ↦ D.n (j + 1))
       D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁)) ≤ D.m * allowance :=
-    max_le (by dsimp [allowance]; positivity) (New.markedNeighborLoss_le_mul_of_step_le
+    max_le (by dsimp [allowance]; positivity) (ThetaLift.markedNeighborLoss_le_mul_of_step_le
       Λ (placesInducing Λ) D.aPlaces D.liftColumnCounts (fun j ↦ D.n (j + 1))
       D.m (D.ceilLogLifts p) (D.transferExponent p) (D.a / D.x₁) allowance h_term)
   exact add_le_add h_neighbor h_col
@@ -213,7 +215,7 @@ lemma uniformFullMarkLoss_le_at_exceptional {p : ℕ} [Fact p.Prime]
     (hp_small : D.IsSmallNonsplit p) (he : D.IsExceptional p) :
     D.uniformFullMarkLoss p ≤ 17 * D.f * D.a / p := by
   classical
-  refine uniformMarkedLiftLoss_le p _ _ (by positivity) fun ι ↦ ?_
+  refine AdmissibleData.uniformMarkedLiftLoss_le p _ _ (by positivity) fun ι ↦ ?_
   let _ : PadicPlace p := ι
   have h_p : D.HasLogUpper p D.logX₁ :=
     D.hasLogUpper_of_le_of_nonneg hp_small.1.le p.cast_nonneg
@@ -227,6 +229,6 @@ lemma uniformFullMarkLoss_le_at_exceptional {p : ℕ} [Fact p.Prime]
   exact (D.fullMarkLoss_le hp_small he).trans
     ((add_le_add (D.markedNeighborAllowance_le hp_small.1 h_card) h_col).trans_eq (by ring))
 
-end New.Data
+end AdmissibleData
 
 end

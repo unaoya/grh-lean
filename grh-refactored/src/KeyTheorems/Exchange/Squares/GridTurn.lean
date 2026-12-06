@@ -14,6 +14,10 @@ open Exchange Function Matrix MatrixAlgebra
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift.GridCorner
@@ -38,7 +42,7 @@ For the given matching character `χ`, average the values
 `c.newMatrix S`, ordered by `ε`, with `H = c.columnFourier ψ Ψ' S (c.newRow S)`.
 An empty fibre gives zero.
 
-The standard specialization `New.Data.Corner.turned` used the matching character determined by
+The standard specialization `AdmissibleData.Corner.turned` used the matching character determined by
 the two incoming edges. -/
 def turned (χ : MulChar R ℂ) (ε : ι c.low ⊕ ι c.high ≃ ι c.fst ⊕ B)
     (ψ : AddChar R ℂ) (Ψ' : GridEdgeTuple R ι → ℂ) (S : GridEdgeTuple R ι) : ℂ :=

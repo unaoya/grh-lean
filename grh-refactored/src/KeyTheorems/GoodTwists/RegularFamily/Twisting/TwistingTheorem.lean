@@ -22,7 +22,11 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 open GoodTwists
 
-namespace New.Selmer
+open ThetaLift.Rows
+
+open GoodTwists
+
+namespace GoodTwists.Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
 open GoodTwists.Selmer
 
@@ -111,7 +115,7 @@ lemma _root_.ClassField.TameChar.tamePart_ne_one_of_invAvatar_ne_one {p : ℕ} [
     rw [artinMap_locIdele, h_art]
   simp [invAvatar_eq_of_artinMap_eq h_global, h_unr x hx]
 
-end New.Selmer
+end GoodTwists.Selmer
 
 namespace GoodTwists.Selmer
 
@@ -231,7 +235,7 @@ end GoodTwists.Selmer
 
 section
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 open GoodTwists
 
@@ -413,7 +417,7 @@ private theorem exists_mFoldTwist_for_two_families_at_splitLevel
       (4 * padicValNat p (w.q - 1) : ℝ≥0∞) + ε := by
     simpa only [← h_cast, ellVal_natCast (Nat.sub_ne_zero_of_lt w.one_lt_q)] using
       h_ratio (⟨pair, hp⟩, u)
-  refine New.Selmer.norm_inv_le_exp_of_ellVal_le (p := p) (x := pair.ratio (τ.powTwist j).toTameChar u)
+  refine GoodTwists.Selmer.norm_inv_le_exp_of_ellVal_le (p := p) (x := pair.ratio (τ.powTwist j).toTameChar u)
     (c := 4 * padicValNat p (w.q - 1) + ε) ?_
   simpa only [ENNReal.coe_add, ENNReal.coe_mul, ENNReal.coe_ofNat, ENNReal.coe_natCast] using h_val
 

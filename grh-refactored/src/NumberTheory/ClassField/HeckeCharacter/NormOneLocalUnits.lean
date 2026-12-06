@@ -9,6 +9,7 @@ open ClassField NumberFields NumberField Finset Valued Complex OneMemClass
 
 @[expose] public section
 
+
 variable {E : Type*} [Field E] [CMType E]
   {w : FinPlace E} {μ : AutChar E} {e : InfinitePlace E → ℤ}
   {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}

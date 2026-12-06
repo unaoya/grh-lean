@@ -13,6 +13,7 @@ open NumberFields
 
 @[expose] public section
 
+
 namespace ClassField
 
 /-- The trivial twist satisfies `toAutChar 1 = 1`, `toTwist 1 = 1` on the trivial

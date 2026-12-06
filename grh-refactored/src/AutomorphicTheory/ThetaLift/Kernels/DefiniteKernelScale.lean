@@ -11,14 +11,19 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.BlockSumLev
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries
   MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Rows
-end New.Rows
+namespace ThetaLift.Rows
+end ThetaLift.Rows
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MvPolynomial Real Fintype Finset Space Parameters RingHom NeZero
@@ -122,6 +127,6 @@ structure IsModKernelScale (P : Parameters) (s δ d : ℕ) (c : ℂ) : Prop wher
       modKernelConjugateBound L N P s δ d 𝔪 * A * B
 
 
-end New.Rows
+end ThetaLift.Rows
 
 end

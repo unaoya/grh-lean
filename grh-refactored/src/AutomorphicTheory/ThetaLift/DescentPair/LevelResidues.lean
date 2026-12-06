@@ -23,6 +23,9 @@ end AutomorphicForm.LevelPlaces
 
 @[expose] public section
 
+
+open Exchange
+
 noncomputable section
 
 namespace ThetaLift

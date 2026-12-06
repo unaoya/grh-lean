@@ -26,11 +26,29 @@ open AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurM
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
 open _root_.Exchange (FirstFactorIndex firstFactorChar firstFactorChar_eq firstFactorCharExp_eq)
 
 noncomputable section
 
-namespace UnitaryGroups.Space
+namespace ThetaLift
+namespace Rows
+namespace DividedSplitting
+open ThetaLift.Rows.DividedSplitting
+end DividedSplitting
+end Rows
+end ThetaLift
+
+namespace UnitaryGroups
+namespace Space
 
 open Finset Fintype MeasureTheory
 
@@ -53,9 +71,13 @@ lemma integral_sum_const_mul_comp_mul_right
   simp only [integral_const_mul, h_translate]
   simp [sum_prod_type (α₂ := J), mul_assoc, mul_left_comm (Fintype.card J : ℂ)]
 
-end UnitaryGroups.Space
+end Space
+end UnitaryGroups
 
-namespace ThetaLift.Rows
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 open Finset
 
@@ -76,9 +98,16 @@ lemma mul_sum_modKernelStdSpace_mem_rapidAutomorphicForm
   exact S.RapidAutomorphicForm.toSubmodule.sum_mem fun i _ ↦
     mul_modKernel_mem_rapidAutomorphicForm hb hψ hF Ψ (Q i) (1, x i)
 
-end ThetaLift.Rows
+end Rows
+end ThetaLift
 
-namespace New.Rows.DividedSplitting
+namespace ThetaLift
+namespace Rows
+open ThetaLift.Rows
+section  -- declarations of `ThetaLift.Rows.DividedSplitting`
+open ThetaLift.Rows.DividedSplitting
+open ThetaLift.Rows Rows
+open ThetaLift.Rows.DividedSplitting
 
 open Finset Fintype Matrix Sum ComplexConjugate LinearMap
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
@@ -86,7 +115,7 @@ open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows Uni
 /-- The map `ζ ↦ d • ∑ (i, j), ∑ h, V.productForm (L i) (h, x j) (φ i h) (ζ (i, j))`
 glues the tuple on the second factor to the prescribed first factors.
 The inner class sum is at the level fixing the rows of `V.stackOverGenScalar (M i)`. -/
-def classProductMap
+def _root_.ThetaLift.Rows.DividedSplitting.classProductMap
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -102,7 +131,7 @@ def classProductMap
 
 /-- `V.classProductMap d M L x φ ζ` evaluates each product on its own tuple component before
 taking the class sums. -/
-lemma classProductMap_apply
+lemma _root_.ThetaLift.Rows.DividedSplitting.classProductMap_apply
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -119,7 +148,7 @@ lemma classProductMap_apply
   rfl
 
 /-- The upper-block projection satisfies `fromCols 1 0 * V.stackOverGenScalar X = X`. -/
-lemma fromCols_one_zero_mul_stackOverGenScalar
+lemma _root_.ThetaLift.Rows.DividedSplitting.fromCols_one_zero_mul_stackOverGenScalar
     {E r n N m a : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n]
     [Fintype N] [DecidableEq N] [Fintype m] [Fintype a] [DecidableEq a]
@@ -137,7 +166,7 @@ lemma fromCols_one_zero_mul_stackOverGenScalar
 open scoped Classical in
 /-- The conjugated descent of a scaled sum of class products is a sum of products
 of the first-factor class series and the second-factor kernels. -/
-lemma conj_normalizedDescent_smul_sum_productForm
+lemma _root_.ThetaLift.Rows.DividedSplitting.conj_normalizedDescent_smul_sum_productForm
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -172,7 +201,7 @@ lemma conj_normalizedDescent_smul_sum_productForm
 set_option backward.isDefEq.respectTransparency false in
 /-- The adjoint of a scaled family of class sums of product forms pairs by the
 Weyl inner products of those product values with the form at the glued points. -/
-lemma inner_adjoint_scaledSumOfClassMaps_productForm
+lemma _root_.ThetaLift.Rows.DividedSplitting.inner_adjoint_scaledSumOfClassMaps_productForm
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
@@ -199,7 +228,7 @@ lemma inner_adjoint_scaledSumOfClassMaps_productForm
 
 /-- A principal-level form satisfies `y (g * (liftMod u.val).val) = y g` for
 `u : V.congruenceGroup`, since the lift reduces to `1` at the chosen places. -/
-lemma apply_mul_liftMod_congruenceGroup
+lemma _root_.ThetaLift.Rows.DividedSplitting.apply_mul_liftMod_congruenceGroup
     {E r n N m a : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -216,7 +245,7 @@ open scoped Classical in
 /-- Pairing a theta lift with the adjoint of a scaled family of
 class-product maps sums the integrals of the two factor kernels. The order
 of the congruence group is the multiplicity of the right translates. -/
-lemma inner_adjoint_scaledSumOfClassMaps_thetaLift
+lemma _root_.ThetaLift.Rows.DividedSplitting.inner_adjoint_scaledSumOfClassMaps_thetaLift
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -272,7 +301,7 @@ open scoped Classical in
 /-- The pairing `⟪η, Gmap.adjoint (O.thetaLiftAtPrincipalLevel h_fit y)⟫_ℂ` is the sum
 of the two-factor kernel integrals. Principal level gives invariance under the
 congruence group, and cuspidality and the tame character conditions give rapid decay. -/
-lemma inner_adjoint_scaledSumOfClassMaps_thetaLift_of_hasWeight
+lemma _root_.ThetaLift.Rows.DividedSplitting.inner_adjoint_scaledSumOfClassMaps_thetaLift_of_hasWeight
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -317,11 +346,11 @@ variable {E r n N m a : Type} [Field E] [CMType E] [WeilData E]
 
 /-- The coefficient `d * c_γ * #J̄¹ * A` of a glued period, with lattice scalar
 `c_γ = L.weilScalar`, congruence group `J̄¹ = V.congruenceGroup`, and first-factor scale `A`. -/
-def gluingPeriodFactor (d : ℝ) (L : DividedLattice O) (A : ℂ) : ℂ :=
+def _root_.ThetaLift.Rows.DividedSplitting.gluingPeriodFactor (d : ℝ) (L : DividedLattice O) (A : ℂ) : ℂ :=
   (d : ℂ) * L.weilScalar * Nat.card V.congruenceGroup * A
 
 /-- The glued period coefficient is nonzero if `d ≠ 0` and `A ≠ 0`. -/
-lemma gluingPeriodFactor_ne_zero {d : ℝ} (hd : d ≠ 0) (L : DividedLattice O)
+lemma _root_.ThetaLift.Rows.DividedSplitting.gluingPeriodFactor_ne_zero {d : ℝ} (hd : d ≠ 0) (L : DividedLattice O)
     {A : ℂ} (hA : A ≠ 0) : V.gluingPeriodFactor d L A ≠ 0 := by
   have h_card : Nat.card V.congruenceGroup ≠ 0 := Nat.card_pos.ne'
   simp [gluingPeriodFactor, DividedLattice.weilScalar, hd, hA, h_card]
@@ -334,7 +363,7 @@ open scoped Classical in
 `c * ⟪η, Gmap.adjoint (O.thetaLiftAtPrincipalLevel h_fit y)⟫_ℂ` is the sum of integrals
 against the trace and the second-factor kernel. The first-factor vector used by `Gmap`
 is `star (A • φ i h)`, so the trace has coefficient `V.gluingPeriodFactor d (L i) A`. -/
-lemma mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
+lemma _root_.ThetaLift.Rows.DividedSplitting.mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
@@ -382,7 +411,9 @@ lemma mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
   refine congrArg _ (integral_congr_ae (.of_forall fun g ↦ ?_))
   linear_combination y.val g * K i g * h_scaled i g
 
-end New.Rows.DividedSplitting
+end
+end Rows
+end ThetaLift
 
 namespace Exchange
 

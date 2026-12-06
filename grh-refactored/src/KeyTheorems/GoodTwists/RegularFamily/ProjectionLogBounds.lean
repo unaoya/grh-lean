@@ -10,6 +10,10 @@ open AutomorphicForm ClassField CyclotomicTower Finset NumberFields PadicHodge R
 
 @[expose] public section
 
+open GoodTwists
+
+open Rows
+
 namespace GoodTwists.Selmer
 
 /-- The logarithm of the number of rank-one classes at a level containing a

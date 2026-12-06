@@ -14,11 +14,12 @@ open NumberFields NumberField
 
 @[expose] public section
 
+
 namespace ClassField
 
 /-- Square the product of the supplied main-pair reciprocals and of the reciprocals of the signed
 ramified ratios, then divide by the specified power of the twist modulus norm. This is the
-component-based form of `New.Data.normalizedHeckeValueReciprocal`. -/
+component-based form of `AdmissibleData.normalizedHeckeValueReciprocal`. -/
 noncomputable def normalizedHeckeValueReciprocal
     {E : Type} [Field E] [CMType E] {S : Set (FinPlace E)}
     {pointUpper levelModulus : ℕ} {weightUpper : ℝ} {I J : Type*}

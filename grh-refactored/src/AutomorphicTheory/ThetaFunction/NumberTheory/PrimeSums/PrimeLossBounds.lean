@@ -21,9 +21,10 @@ open ClassField CyclotomicTower NumberFields ThetaFunction
 
 @[expose] public section
 
+
 noncomputable section
 
-namespace New
+namespace ThetaFunction
 
 /-- The sum of the direct lift exponents `2 f n_{j+1} n_j` for `m` steps. -/
 noncomputable def directLiftExponentSum (m f : ℕ) (n : ℕ → ℕ) : ℝ :=
@@ -92,7 +93,7 @@ lemma gluedAndDirectLiftLoss_mul_log_le {Φ I : Type} [Fintype Φ]
     exact_mod_cast h_sup
   exact mul_le_mul_of_nonneg_right (add_le_add h_real le_rfl) (log_natCast_nonneg _)
 
-end New
+end ThetaFunction
 
 namespace ThetaFunction
 
@@ -250,7 +251,7 @@ abbrev IsExceptional (d : ℕ) [Fact d.Prime] (p m order : ℕ) : Prop :=
 
 end ThetaFunction
 
-namespace New
+namespace ThetaFunction
 
 open Finset
 
@@ -267,7 +268,7 @@ the common direct Fourier cost. -/
 abbrev gluedAndDirectLiftLoss {I : Type} (glued : I → ℕ) (direct : ℝ) : ℝ :=
   (↑(sSup (Set.range glued)) : ℝ) + direct
 
-end New
+end ThetaFunction
 
 open Finset Real in
 /-- Bounding each logarithm by the cutoff gives a bound by the number of terms times the cutoff,

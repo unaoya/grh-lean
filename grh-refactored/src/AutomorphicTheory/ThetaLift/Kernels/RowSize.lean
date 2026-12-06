@@ -11,6 +11,8 @@ open DiscreteSeries Finset MatrixAlgebra SchurModule ThetaLift
 
 @[expose] public section
 
+
+
 namespace SchurModule
 
 /-- The length of a row in a lift diagram exceeds its main length by at most

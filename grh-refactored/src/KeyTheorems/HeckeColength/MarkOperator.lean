@@ -29,6 +29,8 @@ open Analysis
 
 @[expose] public section
 
+open HeckeColength
+
 namespace HeckeColength.FrobeniusCycle
 
 open Finset Real
@@ -109,7 +111,7 @@ private theorem exists_frobeniusCycle_of_inducedPlace_mem_class_one
 
 end CyclotomicTower.Parameters
 
-namespace New.Columns
+namespace HeckeColength.Columns
 
 open HeckeColength HeckeColength.Columns Finset Parameters RingHom Module Real IsLocalization AtPrime NumberField
 
@@ -159,7 +161,7 @@ lemma markedOperatorColength_of_conjugateDisjointImage
   rw [l.valuationSubringAtPrime_eq_valuationSubring]
   intro T hT_p hT_o₀ hT_even hι
   have h_nonunit : ¬IsUnit (T.p : embValRing) := by
-    simpa only [hT_p] using New.Data.not_isUnit_natCast_embValRing
+    simpa only [hT_p] using AdmissibleData.not_isUnit_natCast_embValRing
   have h_exponent : scale = a * #{i : ZMod N | T.isEven i} := by
     dsimp only [scale]
     rw [Finset.scaledFiberCard_apply, T.card_filter_place_eq_card_isEven
@@ -196,6 +198,6 @@ lemma markedOperatorColength_of_conjugateDisjointImage
   exact ⟨h_stable, i, hi.trans
     (mul_le_mul_of_nonneg_right (add_le_add h_cost le_rfl) (Nat.cast_nonneg _)), h_index⟩
 
-end New.Columns
+end HeckeColength.Columns
 
 end

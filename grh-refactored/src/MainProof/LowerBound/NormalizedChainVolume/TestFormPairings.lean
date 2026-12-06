@@ -50,9 +50,21 @@ The standard level, block ranks and degree bounds specify the test coefficient
 and its conjugate bounds.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open Exchange
 
@@ -82,11 +94,11 @@ open Matrix Fintype Real Finset IsUltrametricDist Rows ThetaLift.LValueData Subm
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open CriticalPair
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The principal `N`-th root of the product of the two untwisted integral algebraic parts for
 each tame character, with `N` the number of those characters. -/
@@ -121,7 +133,7 @@ noncomputable def mainPairTestCoefficient {j : D.LiftIndex} {mainPair q₂ : D.C
         (by simp) ((Fintype.card_fin 4).trans_le D.nat_le_of_hasLogBound) (by simp) χ).2))
 
 /-- The sharpness vacuum contributes at most the exponential of the standard degree budget. -/
-private lemma sharpnessVacuumConjugateBound_le_standardExp (D : Data P) (degree : D.Φ → ℕ)
+private lemma sharpnessVacuumConjugateBound_le_standardExp (D : AdmissibleData P) (degree : D.Φ → ℕ)
     (h_degree : ∀ τ, (degree τ : ℝ) ≤ 2 * D.b) :
     sharpnessVacuumConjugateBound P D.towerExp D.M D.lossFactorCount degree ≤
       exp (D.f * D.m / D.k * D.b) := by
@@ -131,7 +143,7 @@ private lemma sharpnessVacuumConjugateBound_le_standardExp (D : Data P) (degree 
   exact D.le_of_hasLogBound
 
 /-- The common-level class-count bound is at most `exp (D.x ^ 30)`. -/
-private lemma emptyRowClassCountBound_le_exp (D : Data P) :
+private lemma emptyRowClassCountBound_le_exp (D : AdmissibleData P) :
     let f := Core.numInfPlaces D.E
     let rank := 2 * D.n D.m
     let shortBasis : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * rank) ^ 2) ^ 3
@@ -151,7 +163,7 @@ private lemma emptyRowClassCountBound_le_exp (D : Data P) :
 
 /-- The logarithmic normalization for an empty-row block of rank at most `D.t`
 is bounded by `D.x ^ 33`. -/
-private lemma emptyRowMultiplierLog_le (D : Data P) (m : ℕ) (hm : m ≤ D.t) :
+private lemma emptyRowMultiplierLog_le (D : AdmissibleData P) (m : ℕ) (hm : m ≤ D.t) :
     log D.chosenGroupOrder + 8 * D.f * (m / 2 : ℕ) * log D.M ≤ D.x ^ 33 := by
   let : D.HasLogUpper (m / 2 : ℕ) (5 * D.logX + 8) :=
     D.hasLogUpper_of_le ((Nat.div_le_self _ _).trans hm)
@@ -159,7 +171,7 @@ private lemma emptyRowMultiplierLog_le (D : Data P) (m : ℕ) (hm : m ≤ D.t) :
 
 /-- The class-count, normalization, residue and vacuum factors for one empty-row block
 give a conjugate bound of `exp (D.x ^ 34)` at every rank at most `D.t`. -/
-private lemma emptyRowConjugateBound_le_exp (D : Data P) (m : ℕ) (hm : m ≤ D.t) :
+private lemma emptyRowConjugateBound_le_exp (D : AdmissibleData P) (m : ℕ) (hm : m ≤ D.t) :
     let chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime
     let f := Core.numInfPlaces D.E
     let rank := 2 * D.n D.m
@@ -188,7 +200,7 @@ private lemma emptyRowConjugateBound_le_exp (D : Data P) (m : ℕ) (hm : m ≤ D
       simpa [C, h_residue, Parameters.vacuumConjugateExponent, log_mul, NeZero.ne] using D.le_of_hasLogBound
 
 /-- The paired period and degree budget give a frame of size `q₁ * period + R * (q₁ + period) ≤ M`. -/
-lemma mainPairTestLevelFrame_le (D : Data P) :
+lemma mainPairTestLevelFrame_le (D : AdmissibleData P) :
     let period := P.pairedOrbitLength D.towerExp
     let R := ⌈6 * D.f * D.b⌉₊
     D.q₁ * period + R * (D.q₁ + period) ≤ D.M := by
@@ -205,15 +217,15 @@ lemma mainPairTestLevelFrame_le (D : Data P) :
   exact D.nat_le_of_hasLogBound
 
 /-- The standard point bound satisfies `t ≤ 4 * b`. -/
-lemma t_le_four_mul_b (D : Data P) : (D.t : ℝ) ≤ 4 * D.b :=
+lemma t_le_four_mul_b (D : AdmissibleData P) : (D.t : ℝ) ≤ 4 * D.b :=
   D.le_of_hasLogBound
 
 /-- The standard block rank `2 * n_m` is at least `t`. -/
-lemma t_le_two_mul_finalRank (D : Data P) : D.t ≤ 2 * D.n D.m :=
+lemma t_le_two_mul_finalRank (D : AdmissibleData P) : D.t ≤ 2 * D.n D.m :=
   (D.nat_le_of_hasLogBound : D.t ≤ D.n D.m).trans (Nat.le_mul_of_pos_left _ two_pos)
 
 /-- The square of twice the standard block rank is smaller than the first residue cardinality. -/
-lemma sq_four_mul_finalRank_lt_levelPrime_zero (D : Data P) :
+lemma sq_four_mul_finalRank_lt_levelPrime_zero (D : AdmissibleData P) :
     (2 * (2 * D.n D.m)) ^ 2 < D.levelPrime 0 := by
   let rank := 2 * D.n D.m
   have h_rank : rank ≤ 4 * D.n D.m := by dsimp [rank]; omega
@@ -222,11 +234,11 @@ lemma sq_four_mul_finalRank_lt_levelPrime_zero (D : Data P) :
   exact h_size
 
 /-- The standard block rank `2 * n_m` is at most the ambient rank `r * t`. -/
-lemma two_mul_finalRank_le_rowCount_mul_t (D : Data P) : 2 * D.n D.m ≤ D.r * D.t :=
+lemma two_mul_finalRank_le_rowCount_mul_t (D : AdmissibleData P) : 2 * D.n D.m ≤ D.r * D.t :=
   D.nat_le_of_hasLogBound
 
 /-- The standard split level and its generator satisfy `IsSharpnessLevel`. -/
-lemma isSharpnessLevel_piMBar (D : Data P) : IsSharpnessLevel P D.towerExp D.M D.piMBar :=
+lemma isSharpnessLevel_piMBar (D : AdmissibleData P) : IsSharpnessLevel P D.towerExp D.M D.piMBar :=
   IsSharpnessLevel.of_split_levelPrimes D.levelPrime D.levelPrime_prime
     D.levelPrime_modEq_one D.piMBar_mul_star
 
@@ -333,6 +345,6 @@ lemma mainPairTestConjugateBounds_le_exp (hMainPair : mainPair.IsMainPair j) :
 
 end MainPairCoefficientFacts
 
-end New.Data
+end AdmissibleData
 
 end

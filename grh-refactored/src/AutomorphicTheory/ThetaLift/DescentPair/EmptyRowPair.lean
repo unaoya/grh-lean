@@ -15,6 +15,9 @@ open ClassField NumberFields NumberField Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open Fintype AutChar WeilData
@@ -24,7 +27,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E]
 
 /-- For `z = card n / 2`, the pair has `negWeight τ = z` at every infinite place and
 character `χ.val.1 * (upsilonU1 ^ z)⁻¹`. Its tame part is `χ.val.2`.
-The former name `New.Data.emptyRowPair` used the standard bound and set of allowed places. -/
+The former name `AdmissibleData.emptyRowPair` used the standard bound and set of allowed places. -/
 noncomputable def emptyRowPair (hAllowed : allowed.Finite)
     (h_bound : (pointUpper : ℝ) ≤ weightUpper) (n : Type) [Fintype n]
     (h_four_le : 4 ≤ card n) (h_le : card n ≤ pointUpper)
@@ -51,7 +54,7 @@ noncomputable def emptyRowPair (hAllowed : allowed.Finite)
 
 /-- If `card n = 2 * z`, then `rankTwist p.character n = χ.val.1`.
 The tame part is `χ.val.2` and the row is empty because `p.negWeight τ - p.z = 0`
-at every infinite place. The former name `New.Data.emptyRowPair_spec` stated
+at every infinite place. The former name `AdmissibleData.emptyRowPair_spec` stated
 these identities for the standard bounds and places. -/
 lemma emptyRowPair_spec (hAllowed : allowed.Finite)
     (h_bound : (pointUpper : ℝ) ≤ weightUpper) (n : Type) [Fintype n]

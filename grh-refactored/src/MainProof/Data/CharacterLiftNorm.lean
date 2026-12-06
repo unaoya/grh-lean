@@ -35,11 +35,11 @@ denominator at level `D.M`.
 
 ## Main definitions and results
 
-* `New.Data.CriticalPair.mul_tamePart_eq_one_off_levelPlaces` gives
+* `AdmissibleData.CriticalPair.mul_tamePart_eq_one_off_levelPlaces` gives
   `p.tamePart w * ϑ.tamePart w = 1` outside the chosen places and the twist conductor.
-* `New.Data.CriticalPair.lValueData` specifies the level, the row lengths `p.negWeight τ - p.z`,
+* `AdmissibleData.CriticalPair.lValueData` specifies the level, the row lengths `p.negWeight τ - p.z`,
   and the character `p.character * ϑ.toAutChar`.
-* `New.Data.CriticalPair.integralAlgebraicPart` is the displayed integral multiple of the
+* `AdmissibleData.CriticalPair.integralAlgebraicPart` is the displayed integral multiple of the
   normalized squared norm.
 
 Notions from other files:
@@ -48,7 +48,7 @@ Notions from other files:
   the definite line.
 * `ClassField.CriticalPair.normalizedPairLiftAtLevel` supplies `φ`, and
   `ClassField.CriticalPair.liftDenominator` supplies `n_ν`.
-* `New.Data.chosenGroupOrder` is a common multiple of the stabilizer orders in the class sums.
+* `AdmissibleData.chosenGroupOrder` is a common multiple of the stabilizer orders in the class sums.
 
 ## Relation to the literature
 
@@ -58,9 +58,11 @@ tame twist. The formula for the squared norm is in
 `AutomorphicTheory.ThetaLift.PairLifts.CharacterLiftNorm`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 open PoincareMap
 
@@ -72,17 +74,17 @@ section AlgebraicPartDefs
 
 open Fintype
 
-namespace New.Data.CriticalPair
+namespace AdmissibleData.CriticalPair
 
 /-- The product of the residue characters of a critical pair and a tame twist is
 trivial outside the chosen places and the twist conductor. -/
-lemma mul_tamePart_eq_one_off_levelPlaces {P : Parameters} {D : Data P}
+lemma mul_tamePart_eq_one_off_levelPlaces {P : Parameters} {D : AdmissibleData P}
     (p : D.CriticalPair) (ϑ : ClassField.TameChar D.E (D.M * D.N)) :
     ∀ w ∉ (D.levelPlaces ϑ).places, p.tamePart w * ϑ.tamePart w = 1 :=
   ClassField.CriticalPair.mul_tamePart_eq_one_of_subset ϑ (D.levelPlaces ϑ)
     D.range_chosenPlace.symm.subset
 
-variable {P : Parameters} {D : Data P} {p : D.CriticalPair}
+variable {P : Parameters} {D : AdmissibleData P} {p : D.CriticalPair}
   {n : Type} [Fintype n] [DecidableEq n] (H : p.HasLiftRank n)
   (ϑ : (ClassField.TameChar D.E (D.M * D.N)))
 
@@ -98,7 +100,7 @@ def integralAlgebraicPart : ℂ :=
   ClassField.CriticalPair.integralAlgebraicPartAtLevel H ϑ (D.levelPlaces ϑ)
     (p.mul_tamePart_eq_one_off_levelPlaces ϑ) (D.piMBar : ℂ) D.M D.f D.chosenGroupOrder
 
-end New.Data.CriticalPair
+end AdmissibleData.CriticalPair
 
 end AlgebraicPartDefs
 

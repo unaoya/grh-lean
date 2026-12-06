@@ -36,19 +36,21 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
+See `UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 open MeasureTheory ComplexConjugate
 noncomputable section
-namespace New
+section
 
-namespace Data
-variable {P : Parameters} (D : Data P) (g : GInf D.E (D.signsY 0))
+namespace AdmissibleData
+variable {P : Parameters} (D : AdmissibleData P) (g : GInf D.E (D.signsY 0))
   (t : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ)
 
 /-- The Poincaré map `𝒫 : 𝒜(X₀) → 𝒜(Y₀)` for an archimedean point `g` of `G₀` and a linear form
@@ -60,8 +62,8 @@ def poincareAt (g : GInf D.E (D.signsY 0)) (t : (WeylIndex (D.X 0) (columnCounts
   rieszMap ((D.gradingY 0).besselPeriodOn (odd_two_mul_add_one D.ϱ)
     D.SourceForm (D.PrincipalForm (D.spaceY 0)) g t)
 
-end Data
+end AdmissibleData
 
-end New
+end
 
 end

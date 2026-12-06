@@ -14,8 +14,11 @@ Source: new. Point data and kernels for the square of theta lifts, shown for thi
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+open Weil
+open ThetaLift
+open Exchange
+end Exchange
 namespace Weil.Exchange.IsTameFor
 end Weil.Exchange.IsTameFor
 
@@ -84,7 +87,7 @@ lemma hasLeftInv_of_areMatched {𝔪 : Modulus E} {σ : n ⊕ n' ≃ n₁ ⊕ n�
   obtain ⟨k, -, rfl⟩ := h_matched.supp_right y hy
   exact ⟨_, invFirstRows_mul_firstCols σ k⟩
 
-open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.IsTameFor in
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange Exchange Weil.Exchange.IsTameFor in
 /-- Let the character `ν` of `[U(1)]` be tame of weight `μ` for `(𝔪, χ)`: `𝔪 ≠ 1`, `ν` has weight
 `μ` at the infinite places, its tame part is nontrivial exactly at the places dividing `𝔪`, and `χ`
 is the character of the residue ring that the tame part defines. Then the inverse of

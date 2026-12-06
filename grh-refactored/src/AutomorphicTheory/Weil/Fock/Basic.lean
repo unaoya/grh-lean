@@ -54,6 +54,7 @@ end Weil.Fock
 
 @[expose] public section
 
+
 namespace Weil
 
 open Matrix Finset

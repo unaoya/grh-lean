@@ -57,6 +57,11 @@ end ThetaLift.Rows
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 noncomputable section
 
 /-!

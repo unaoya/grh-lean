@@ -16,18 +16,21 @@ public import MainProof.Data.ChosenPlaces
 
 @[expose] public section
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open ThetaLift
 
-namespace New.Data
+
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace AdmissibleData
 
 open Rows Ideal WeilData Valued Parameters Gf stdLevel
 open scoped NumberField
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- Neither a place `w` above the prime `D.N` nor its conjugate is a chosen place
-(`New.Data.IsChosen`), as the chosen places lie above the smaller primes `D.levelPrime i`. -/
-lemma not_isChosen_of_N_mem {P : Parameters} (D : Data P) {w : FinPlace D.E}
+(`AdmissibleData.IsChosen`), as the chosen places lie above the smaller primes `D.levelPrime i`. -/
+lemma not_isChosen_of_N_mem {P : Parameters} (D : AdmissibleData P) {w : FinPlace D.E}
     (hw : ↑D.N ∈ w.asIdeal) :
     ¬D.IsChosen w ∧ ¬D.IsChosen (star w) := by
   exact Parameters.not_mem_and_star_not_mem_of_mem_splitPrime (S := {u | D.IsChosen u})
@@ -36,4 +39,4 @@ lemma not_isChosen_of_N_mem {P : Parameters} (D : Data P) {w : FinPlace D.E}
       obtain ⟨i, -, hi⟩ := D.isChosen_iff.1 hu
       exact ⟨i, hi⟩) hw
 
-end New.Data
+end AdmissibleData

@@ -34,9 +34,22 @@ open Analysis AutomorphicForm ClassField DiscreteSeries FormalSeries MatrixAlgeb
 
 @[expose] public section
 
-namespace ThetaLift.Rows
+open ChainVolume
 
-open Matrix Norms.L2Operator New.Rows NumberField
+open Weil
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
+
+namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
+
+open Matrix Norms.L2Operator ThetaLift.Rows Rows NumberField
 
 /-- Adjoining an identity block does not increase the archimedean operator norm. -/
 lemma maxOpNorm_blockSumOne_le {E n p : Type} [Field E] [NumberField E] [IsCMField E]
@@ -278,8 +291,9 @@ end Exchange
 open Exchange
 
 namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 
-open NumberField Matrix MvPolynomial Finset Norms.L2Operator New.Rows Fock WeilData Fintype Prod Sum
+open NumberField Matrix MvPolynomial Finset Norms.L2Operator ThetaLift.Rows Rows Fock WeilData Fintype Prod Sum
 
 /-- `(q / π²) * α * z` is integral at the finite adeles for any integral adele `z`
 whose reduction modulo the ideal `(π²)` vanishes, provided `q * α` is integral. -/
@@ -624,7 +638,7 @@ end ThetaLift.Rows
 
 namespace DiscreteSeries
 
-open MeasureTheory Matrix Norms.L2Operator NumberField ThetaLift.Rows New.Rows
+open MeasureTheory Matrix Norms.L2Operator NumberField ThetaLift.Rows ThetaLift.Rows Rows
 
 /-- Reproduce the integral of a holomorphic form times the Weil coefficient of a
 padded minor product. The signed rows give the coefficient factorization, and

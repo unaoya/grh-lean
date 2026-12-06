@@ -14,6 +14,7 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 open DoubleCoset Filter Function LinearMap Module HasFiniteType

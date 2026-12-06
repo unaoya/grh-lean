@@ -60,22 +60,22 @@ public import KeyTheorems.PoincareMap.BesselPoincare.LevelAndVolume
 /-!
 # Filling data for admissible data: fit to Y₀, Bessel bounds, standing hypotheses
 
-For admissible data `D`, the file shows that the filling data `New.Data.filling` fit the space `Y₀`.
+For admissible data `D`, the file shows that the filling data `AdmissibleData.filling` fit the space `Y₀`.
 It also shows that they satisfy the standing hypotheses `PoincareMap.BesselSeriesData.HasLevelAndSizeBounds`, so that the
 general filling theorem applies.
 
 ## Main definitions and results
 
-* `New.Data.filling_fits`: the filling data `New.Data.filling` fit the space `Y₀`
+* `AdmissibleData.filling_fits`: the filling data `AdmissibleData.filling` fit the space `Y₀`
   (`PoincareMap.BesselSeriesData.MatchesGradedSpace`).
 * `PoincareMap.BesselSeriesData.MatchesGradedSpace.translatedSourceFormCoords`: source forms in
   coordinates after translation, indexed by pairs (class, Bessel coordinate).
-* `New.Data.goodProjTranslate`: the map from forms of level `M` on `Y₀` to the image of the good
-  idempotent `New.Data.e₀`. It is a translation followed by this idempotent, scaled by the order of
+* `AdmissibleData.goodProjTranslate`: the map from forms of level `M` on `Y₀` to the image of the good
+  idempotent `AdmissibleData.e₀`. It is a translation followed by this idempotent, scaled by the order of
   the finite group `𝖦`.
 * `PoincareMap.BesselSeriesData.card_besselCoord_le_pow_of_local_bound`: the Bessel system at one
   place has at most `b ^ (2 k)` coordinates, and their tensor product at most `b ^ (2 k f)`.
-* `New.Data.log_filling_besselDegree_mem_Icc`: two-sided bounds for the logarithm of the degree of
+* `AdmissibleData.log_filling_besselDegree_mem_Icc`: two-sided bounds for the logarithm of the degree of
   the Bessel systems.
 * `PoincareMap.BesselSeriesData.card_mul_card_classes_mul_prod_le`,
   `PoincareMap.BesselSeriesData.card_sq_mul_mass_mul_prod_le`: two
@@ -90,10 +90,10 @@ general filling theorem applies.
 | `u` | Norm-one scalar used to scale the graded basis |
 
 Notions from other files:
-* `New.Data.spaceY`: for an index `j`, the hermitian space `Y_j` with its adelic frame, hence its
-  lattice `𝖬_j`. The Gram matrix below the cutoff is given by `New.Data.spaceY_gram_eq` and
-  the finite basis by `New.Data.spaceY_xFin_eq`. Only `j = 0` occurs in this file.
-* `New.Data.chosenGL`: The finite group 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w above p₀ and p₁.
+* `AdmissibleData.spaceY`: for an index `j`, the hermitian space `Y_j` with its adelic frame, hence its
+  lattice `𝖬_j`. The Gram matrix below the cutoff is given by `AdmissibleData.spaceY_gram_eq` and
+  the finite basis by `AdmissibleData.spaceY_xFin_eq`. Only `j = 0` occurs in this file.
+* `AdmissibleData.chosenGL`: The finite group 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w above p₀ and p₁.
 * `SchurModule.targetParameterAt`: The entry i (from 0) of the target parameter at v: k/2 − 1 − i for
   i < k − 1, and Δ/2 − w_{i+2−k}(v) otherwise, where Δ/2 = `D.halfGap` and
   w_j(v) = `D.liftWeight j v`.
@@ -102,9 +102,11 @@ Notions from other files:
   `log (M rootDisc / 2π)` and from `log b`, with `λ ≤ log N ≤ λ + √(log b)`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 open PoincareMap
 
@@ -112,11 +114,11 @@ noncomputable section
 
 /-! ## Fit to Y₀, source forms in coordinates and the projection to target forms -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Matrix Shape Unitary Units
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The filling data of D fit the hermitian space Y₀ = `D.spaceY 0` in the sense of
 `PoincareMap.BesselSeriesData.MatchesGradedSpace`. -/
@@ -125,7 +127,7 @@ lemma filling_fits :
       (scalarFin D.shape.κ (D.latticeScale 0))⁻¹ (Unitary.toUnits (D.latticeScale 0))
       (D.spaceYFiniteChange 0 D.nat_le_of_hasLogBound) := by
   have h_point : (D.spaceY 0).xFin.val =
-      gradedLatticeBasis D.shape.besselIndexEquiv (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale 0) *
+      gradedLatticeBasis D.shape.besselIndexEquiv (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale 0) *
         (D.spaceYFiniteChange 0 D.nat_le_of_hasLogBound).val :=
     D.spaceY_xFin_eq 0 D.nat_le_of_hasLogBound
   rw [gradedLatticeBasis_eq_smul_toBesselH_mul_besselLatticeBasis
@@ -139,7 +141,7 @@ lemma filling_fits :
       point_eq := Units.ext h_point
       central a := (Seesaw.commute_scalarFin a).inv_left }
 
-end New.Data
+end AdmissibleData
 
 /-!
 ## Number of classes, mean values and the standing hypotheses
@@ -147,7 +149,7 @@ end New.Data
 The ratio of the main second moment to the second moment of the Bessel group is computed exactly
 (`PoincareMap.BesselSeriesData.mainSecondMoment_div_identitySecondMoment_eq_of_sourceLevel`). The sizes of the degree, of the ratio of
 the masses and of `N` then give the range of this ratio
-(`New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc`).
+(`AdmissibleData.mainSecondMoment_div_identitySecondMoment_mem_Icc`).
 -/
 
 namespace PoincareMap.BesselSeriesData
@@ -188,11 +190,11 @@ end PoincareMap.BesselSeriesData
 
 /-! ## Standard data -/
 
-namespace New.Data
+namespace AdmissibleData
 
 open Finset Real Filling BesselSeriesData Subgroup MulAction Fintype Shape NeZero NumberField
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The degree `D.filling.besselDegree` of the Bessel systems of `D` is the exponential of the sum,
 over the infinite places `v` and over `k - 1 ≤ l < r`, of `∑_{i<l} log (ς_i - ς_l) - log l!`. Here
@@ -251,7 +253,7 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
     D.weight D.levelX_zero_eq_comap
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq h_mod D.piN_mul_star)
     (card_placesDividingLevelGenerator h_mod D.piN_mul_star) D.x⁻¹ lower (√D.logB)
-    D.nat_le_of_hasLogBound h_mass (by simpa only [h_N, lower, Data.M] using D.log_N_mem)
+    D.nat_le_of_hasLogBound h_mass (by simpa only [h_N, lower, AdmissibleData.M] using D.log_N_mem)
     (by simpa only [h_m, h_r, h_rank] using D.log_filling_besselDegree_mem_Icc)
   dsimp only at h_bound
   have h_center :
@@ -363,6 +365,6 @@ instance : D.filling.HasLevelAndSizeBounds := by
         2 * D.b⁻¹ ^ 9 / (D.b⁻¹ ^ 9 + 2) := D.le_of_hasLogBound
     simpa only [Shape.r, h_rank, D.card_rowIndex, h_N, h_b] using h_budget
 
-end New.Data
+end AdmissibleData
 
 end

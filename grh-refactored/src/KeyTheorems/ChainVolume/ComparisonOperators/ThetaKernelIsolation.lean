@@ -27,13 +27,23 @@ open Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFiel
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows
+
 open PoincareMap
 
 section Isolation
 
 open MeasureTheory Matrix Norms.L2Operator Finset Fintype AddCircle NumberField
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open ThetaLift.Rows Rows
 open ThetaLift.Rows
 
 /-- A point of the archimedean unitary group has operator norm at least `1` at every place, so the
@@ -43,11 +53,11 @@ largest of these norms is at least `1`. -/
   obtain ⟨w⟩ : Nonempty (InfinitePlace E) := inferInstance
   exact (U.one_le_norm (h w)).trans (norm_le_pi_norm (fun w ↦ (h w : Matrix n n ℂ)) w)
 
-end New.Rows
+end ThetaLift.Rows
 
 namespace DiscreteSeries
 
-open New.Rows ThetaLift.Rows
+open ThetaLift.Rows Rows ThetaLift.Rows
 
 /-- `formalDegreeTailIntegralBound n L` is
 `8 * (2000 * (n + L + 1)^6)^(2*n^2) * 2^(10*n^3)`, the bound from `integral_tail_le`
@@ -320,7 +330,7 @@ theorem integrable_holMinorsPi (h_rank : card n ≤ t)
     Integrable (holMinorsPi s u) := by
   have hbound (h : GInf E s) :
       ‖holMinorsPi s u h‖ ≤ ‖holMinorsPi s u h‖ * maxOpNorm h ^ (6 * kernelSeparationExponent (Core.numInfPlaces E) t) :=
-    le_mul_of_one_le_right (norm_nonneg _) (one_le_pow₀ (one_le_maxOpNorm h))
+    le_mul_of_one_le_right (norm_nonneg _) (one_le_pow₀ (ThetaLift.Rows.one_le_maxOpNorm h))
   exact (integrable_norm_holMinorsPi_mul_pow h_rank hu).mono'
     (isHolOfWeight_holMinorsPi hu.isPosFirstOrder hu.isKDominant).continuous.aestronglyMeasurable (.of_forall hbound)
 
@@ -447,7 +457,7 @@ theorem norm_apply_one_le_of_forall_isPeak
   have hK_le (h : GInf E s) : ‖K_base h‖ ≤ (C + δ) * maxOpNorm h ^ (6 * kernelSeparationExponent (Core.numInfPlaces E) t) := by
     grw [norm_le_insert' _ (K₀ h), hK_base_close, hK₀_le, add_mul,
       ← le_mul_of_one_le_right ((norm_nonneg _).trans (hK₀_le h))
-        (one_le_pow₀ (one_le_maxOpNorm h))]
+        (one_le_pow₀ (ThetaLift.Rows.one_le_maxOpNorm h))]
   have hK_int : Integrable (K_base * holMinorsPi s u') :=
     (integrable_mul_holMinorsPi h_rank hu hu' hL
       hK_base_hol.continuous hK_le).1

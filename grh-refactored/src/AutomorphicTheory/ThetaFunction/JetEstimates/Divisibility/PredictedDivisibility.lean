@@ -7,6 +7,7 @@ public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeNotation
 
 @[expose] public section
 
+
 open Finset
 
 /-- The pair of heights `h` at the place `σ` and `h'` at the place `σ'` is exempt for the set `ev`

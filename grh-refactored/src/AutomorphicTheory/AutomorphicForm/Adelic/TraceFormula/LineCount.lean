@@ -25,6 +25,7 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 open Matrix Finset

@@ -49,6 +49,7 @@ end DiscreteSeries.GlModule
 
 @[expose] public section
 
+
 namespace Weil
 
 open Finset Fock

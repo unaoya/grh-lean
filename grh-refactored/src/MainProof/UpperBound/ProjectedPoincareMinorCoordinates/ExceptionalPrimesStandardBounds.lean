@@ -74,17 +74,19 @@ public import MainProof.Data.HeckeTransferAtPlace
 
 /-! # Gauge bounds for expanded lifts at marked exceptional primes -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
 
+open Selmer
+
 open Module Finset Submodule Real Matrix GeneralLinearGroup
 
-namespace New.Data
+namespace AdmissibleData
 
 open scoped Classical in
 /-- At a marked place and its conjugate, the sums of the last weight entries agree. -/
-private lemma sum_lastEntry_eq_sum_star_of_mem_mark {P : Parameters} {D : Data P} {p : ℕ}
+private lemma sum_lastEntry_eq_sum_star_of_mem_mark {P : Parameters} {D : AdmissibleData P} {p : ℕ}
     [Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)}
     (h_geometry : NumberFields.IsConjugateDisjointImage Λ D.aPlaces (inducedPlace (p := p)))
     (h_exc : D.IsExceptional p) (j : ℕ) {l : FinPlace D.E} (hl : l ∈ Λ) :
@@ -109,7 +111,7 @@ private lemma sum_lastEntry_eq_sum_star_of_mem_mark {P : Parameters} {D : Data P
 
 /-- At a small exceptional prime, a vector in the local source module has
 expanded-lift loss bounded by the full marked-prime loss minus the gain. -/
-theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : Data P} {p : ℕ}
+theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleData P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p]
     {ϑ : ClassField.TameChar D.E (D.M * D.N)} {Ψ : D.Translations →₀ ℂ}
     (hQ : p.Coprime ϑ.normQ)
@@ -127,12 +129,6 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : Data P} {p : 
   let translatedDatum := D.translateDatum
   let columnHom := D.homX
   have h_small : D.IsSmallNonsplit p := mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem
-  let weight (j : ℕ) := D.hasWeight_liftChar (ϑ := ϑ.pow j.succ) (j := j.succ)
-  let h_a (j : ℕ) := ((weight j).hasWeight_rankTwist (n := D.X j)).of_weight_eq
-    (by grind [lastEntry, lastWeightEntryAt, card_X] :
-      (fun τ : D.Φ ↦ (Fintype.card (D.X j) / 2 : ℕ) - D.liftWeight (j + 1) τ : D.Φ → ℤ) =
-        D.lastEntry (j + 1))
-  let h_b (j : ℕ) := (weight j).hasWeight_rankTwist (n := D.X (j + 1))
   obtain ⟨hp_M, hp_N, -⟩ := h_small.not_dvd_M_mul_N
   have h_standard (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
       (D.translateDatum x j).val ∈ Parameters.standardData (D.homX j) 1 :=
@@ -197,7 +193,8 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : Data P} {p : 
       GaugeLe 1 (p ^ ∑ j ∈ range D.m, transferCost j) (chainMap ((Y ^ D.m) v)) := by
     have h := ThetaLift.gaugeLe_weightedChainSum_markedHeckeProduct_pow_of_neighbors
       (P := P) (s := D.towerExp) (p := p) (m := D.m) (order := p.clog D.m) (K := D.levelX)
-      (c := star (D.piMBar : ℂ)) D.isLiftWeight_columnCount h_a h_b
+      (c := star (D.piMBar : ℂ)) D.isLiftWeight_columnCount
+      (D.hasWeight_rankTwist_source ϑ) (D.hasWeight_rankTwist_target ϑ)
       (norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap) h_exc.1 Λ hsupport
       h_split h_sph (fun l ↦ D.heckeScalingExponent l.val)
       (transfer := D.transferExponent p)
@@ -243,4 +240,4 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : Data P} {p : 
   unfold fullMarkLoss markedLiftLoss
   exact le_add_of_nonneg_right (by unfold Finset.markedColengthLoss; positivity)
 
-end New.Data
+end AdmissibleData

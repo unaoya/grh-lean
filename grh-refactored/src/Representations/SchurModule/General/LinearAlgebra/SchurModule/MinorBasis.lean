@@ -55,6 +55,7 @@ open FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
+
 noncomputable section
 
 /-! ## Leading terms of products of minors and bordering -/

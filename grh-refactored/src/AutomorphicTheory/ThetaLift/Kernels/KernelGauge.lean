@@ -16,6 +16,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 section OneLift
 
 open G Matrix Function Kernel Fintype NeZero Parameters IsUltrametricDist

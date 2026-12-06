@@ -12,11 +12,19 @@ Source: undetermined.
 
 @[expose] public section
 
-namespace New.Data
+
+namespace AdmissibleData
+end AdmissibleData
+
+namespace ClassField
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 /-- The four blocks of the rank-one lift index. -/
-abbrev RankOneIndex := ClassField.RankOneIndex
+abbrev _root_.AdmissibleData.RankOneIndex := ClassField.RankOneIndex
 
-end New.Data
+end
+end ClassField
 
 end

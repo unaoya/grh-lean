@@ -39,12 +39,17 @@ Notions from other files:
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
-namespace New.Exchange
-end New.Exchange
+namespace Exchange
+open Exchange
+end Exchange
 
 @[expose] public section
+
+
+
+open Rows
 
 open Exchange
 
@@ -730,14 +735,15 @@ lemma ThetaLift.diagonalLinePeriod_proportional_of_columnPeriod
         (a o I) 1 (a o J) (M o) (matrix o i) A C h (1, q o) h')
   exact h_period
 
-namespace New.Data
+namespace ChainVolume.Data
+open AdmissibleData
 
 open MeasureTheory Fintype Function Exchange Finset Space Matrix Submodule
 
 open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The theta kernel is linear in the function `Ψ` on matrices modulo `𝔪`: it is the sum of the
 kernels of the point masses, weighted by `Ψ`. -/
-private lemma _root_.New.Exchange.modKernel_eq_sum_single {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype n']
+private lemma _root_.Exchange.modKernel_eq_sum_single {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype n']
     [DecidableEq n'] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s')
     (a b : AutChar E) (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
     (p : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ) (g : UnitaryGroups.G E s) (h : UnitaryGroups.G E s') :
@@ -748,7 +754,7 @@ private lemma _root_.New.Exchange.modKernel_eq_sum_single {E n n' : Type} [Field
 open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The Fourier transform of a matrix point mass is the trace character evaluated against
 the indexing matrix. -/
-private lemma _root_.New.Exchange.matrixFourier_single_apply {R a b : Type} [CommRing R]
+private lemma _root_.Exchange.matrixFourier_single_apply {R a b : Type} [CommRing R]
     [Fintype R] [DecidableEq R] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
     (ψ : AddChar R ℂ) (X : Matrix b a R) (Y : Matrix a b R) :
     matrixFourier ψ (Pi.single X 1) Y = ψ (Y * X).trace := by
@@ -799,6 +805,6 @@ lemma _root_.Weil.modKernelWeightAtLeft_eq_sum_lineFlip
     ContinuousMap.comp_apply, ContinuousMap.coe_mk]
   exact (lineFlipFactor_single_spec S ε M b a' k).2 P v _
 
-end New.Data
+end ChainVolume.Data
 
 end

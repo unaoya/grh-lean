@@ -16,6 +16,9 @@ open AutomorphicForm ClassField NumberFields Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace ThetaLift
 
 open DiscreteSeries Matrix in

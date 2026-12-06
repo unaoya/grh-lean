@@ -37,13 +37,15 @@ open AutomorphicForm ClassField CyclotomicTower NumberFields SchurModule Unitary
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Ideal Seesaw
 
-variable {P : Parameters} (D : Data P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) {s : D.RowIndex → ℤˣ}
+variable {P : Parameters} (D : AdmissibleData P) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : ℕ) {s : D.RowIndex → ℤˣ}
   (V : Space D.E D.RowIndex s) {w : FinPlace D.E}
 
 /-- The system of places (`AutomorphicForm.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places
@@ -73,6 +75,6 @@ product of the chosen places above p₀, p₁, and `Q` is the product of the pla
 `ϑ` (`AutomorphicForm.LevelPlaces.levelModulus`). -/
 abbrev twistModulus (c : ℕ) (b : Bool := true) : Modulus D.E := (D.levelPlaces ϑ).levelModulus c b
 
-end New.Data
+end AdmissibleData
 
 end

@@ -4,6 +4,7 @@ public import KeyTheorems.PoincareMap.BesselPoincare.NearIsometry
 public import KeyTheorems.PoincareMap.BesselPoincare.Map
 public import MainProof.Data.BesselFillingBounds
 public import KeyTheorems.PoincareMap.SecondMoment
+public import KeyTheorems.PoincareMap.SpanningError
 public import Foundations.LinearAlgebra.TheoremB
 public import MainProof.Data.UpperBoundProjectedPoincare
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -36,139 +37,22 @@ The near-isometry and second-moment contributions give a common error. A range
 identity relates the two nonzero normalizations of the translated projection on ramified forms.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 open PoincareMap
 
 noncomputable section
 
-namespace MatrixAlgebra
-
-open Finset Module Submodule
-
-/-- From a spanning set of source forms, the images under few projected translates
-contain an independent family. The missing dimension is at most the near-isometry
-loss plus the source codimension for each translate. -/
-theorem exists_independent_short_translates
-    {S S' T Γ : Type}
-    [NormedAddCommGroup S] [InnerProductSpace ℂ S] [FiniteDimensional ℂ S] [Nontrivial S]
-    [AddCommGroup S'] [Module ℂ S']
-    [NormedAddCommGroup T] [InnerProductSpace ℂ T] [FiniteDimensional ℂ T]
-    [Group Γ] [Fintype Γ]
-    {ρ : Representation ℂ Γ T} {idempotent : MonoidAlgebra ℂ Γ} {L : S →ₗ[ℂ] T}
-    (e : S' ≃ₗ[ℂ] S) {U : Submodule ℂ S'}
-    {projected : Γ → U →ₗ[ℂ] (ρ.asAlgebraHom idempotent).range} {short : Set U}
-    (hspan : span ℂ short = ⊤)
-    (himage : ∀ s, (U.map e.toLinearMap).map ((ρ.asAlgebraHom idempotent).rangeRestrict ∘ₗ ρ s ∘ₗ L) =
-      (projected s).range)
-    (hρ : ∀ s x y, inner ℂ (ρ s x) (ρ s y) = inner ℂ x y)
-    (hcentral : IsCentralProj idempotent)
-    (htarget : 0 < finrank ℂ (ρ.asAlgebraHom idempotent).range)
-    {ε : ℝ} (hε : 0 < ε) (hε_lt : ε < 1 / 16)
-    (hisom : IsNearIsometry (ρ.asAlgebraHom idempotent ∘ₗ L) ε)
-    (hmoment : finrank ℂ (ρ.asAlgebraHom idempotent).range * ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
-      Fintype.card Γ * ((1 + ε) * finrank ℂ S ^ 2)) :
-    ∃ (t : Finset Γ) (n : ℕ) (y : Fin n → (ρ.asAlgebraHom idempotent).range),
-      #t * finrank ℂ S' ≤ 5 / 2 * (1 + Real.log (16 * ε)⁻¹) * finrank ℂ (ρ.asAlgebraHom idempotent).range ∧
-      LinearIndependent ℂ y ∧
-      (finrank ℂ (ρ.asAlgebraHom idempotent).range : ℝ) -
-          (16 * ε * finrank ℂ (ρ.asAlgebraHom idempotent).range + #t * (finrank ℂ S' - finrank ℂ U : ℝ)) ≤ n ∧
-      ∀ i, ∃ s ∈ t, y i ∈ projected s '' short := by
-  let pr := ρ.asAlgebraHom idempotent
-  have hcomm (s : Γ) : Commute pr (ρ s) := by
-    simpa using ((hcentral.2.commute (.single s 1)).map ρ.asAlgebraHom).symm
-  obtain ⟨t, ht, hrank⟩ :=
-    exists_few_translates_finrank_map_ge hρ (hcentral.isSymmetricProjection hρ)
-      hcomm htarget (U.map e.toLinearMap) hε hε_lt hisom hmoment
-  let images : Set pr.range := ⋃ s ∈ t, projected s '' short
-  have h_span : span ℂ images = ⨆ s ∈ t, (projected s).range := by
-    simp only [images, span_iUnion₂, span_image, hspan, Submodule.map_top]
-  have h_image :
-      (⨆ s ∈ t, (U.map e.toLinearMap).map (pr.rangeRestrict ∘ₗ ρ s ∘ₗ L)) = span ℂ images := by
-    rw [h_span]
-    exact iSup_congr fun s ↦ iSup_congr fun _ ↦ himage s
-  rw [h_image, e.finrank_map_eq, ← e.finrank_eq] at hrank
-  obtain ⟨y, hy_mem, -, h_indep⟩ := exists_fun_fin_finrank_span_eq ℂ images
-  refine ⟨t, _, y, ?_, h_indep, ?_, fun i ↦ ?_⟩
-  · simpa only [e.finrank_eq] using ht
-  · linarith only [hrank]
-  · simpa only [images, Set.mem_iUnion, exists_prop] using hy_mem i
-
-end MatrixAlgebra
-
-namespace PoincareMap.BesselSeriesData
-
-open Real
-
-/-- The common error for the near isometry and the second moment. -/
-def spanningError (b : ℝ) : ℝ :=
-  max (nearIsometryError b) (secondMomentFactor b - 1)
-
-/-- The common spanning error satisfies `spanningError b ≤ 6 / b ^ 4` for `1000 ≤ b`. -/
-lemma spanningError_le (b : ℝ) (hb : 1000 ≤ b) :
-    spanningError b ≤ 6 / b ^ 4 := by
-  have hb₁ : 1 ≤ b := by linarith
-  have hb_pos : 0 < b := by linarith
-  let u := (b ^ 4)⁻¹
-  have hu_nonneg : 0 ≤ u := by dsimp only [u]; positivity
-  have hu : u ≤ 1 / 10 := by
-    dsimp only [u]
-    grw [← hb]
-    norm_num
-  have h_inv : (b ^ 6)⁻¹ ≤ u := by
-    dsimp only [u]
-    gcongr
-    norm_num
-  have h_near : nearIsometryError b ≤ 6 * u := by
-    unfold nearIsometryError
-    linarith
-  have h_moment : secondMomentFactor b - 1 ≤ 6 * u := by
-    have h_nonneg : 0 ≤ u * (1 - 6 * u) := mul_nonneg hu_nonneg (by linarith)
-    have h_ratio : (1 + 4 * u) / (1 - u) ≤ 1 + 6 * u :=
-      (div_le_iff₀ (by linarith)).2 (by linarith)
-    simpa only [secondMomentFactor, u, div_eq_mul_inv, add_sub_cancel_left] using
-      (sub_le_sub_right h_ratio 1)
-  simpa only [spanningError, u, div_eq_mul_inv] using max_le h_near h_moment
-
-/-- The logarithmic translate factor is nonnegative for `0 < ε ≤ 1 / 16`. -/
-lemma spanningTranslateFactor_nonneg {ε : ℝ} (hε : 0 < ε) (h_small : ε ≤ 1 / 16) :
-    0 ≤ (5 / 2 : ℝ) * (1 + log (16 * ε)⁻¹) := by
-  have h_log : 0 ≤ log (16 * ε)⁻¹ := log_nonneg
-    ((one_le_inv₀ (by positivity)).2 (by linarith))
-  positivity
-
-/-- The translate factor for the spanning error is bounded by
-`(5 / 2) * (1 + 4 * log b)` when `0 < b`. -/
-lemma spanningTranslateFactor_le (b : ℝ) (hb : 0 < b) :
-    (5 / 2 : ℝ) * (1 + log (16 * spanningError b)⁻¹) ≤ 5 / 2 * (1 + 4 * log b) := by
-  let ε := spanningError b
-  let u := (b ^ 4)⁻¹
-  have h_error : u ≤ 16 * ε := by
-    have h : nearIsometryError b ≤ ε := le_max_left ..
-    unfold nearIsometryError at h
-    dsimp only [u]
-    have h_six : 0 ≤ (b ^ 6)⁻¹ := by positivity
-    have h_four : 0 ≤ (b ^ 4)⁻¹ := by positivity
-    linarith
-  have hu_pos : 0 < u := by dsimp only [u]; positivity
-  have hε_pos : 0 < ε := by linarith
-  have h_log_inv : log (16 * ε)⁻¹ ≤ 4 * log b := by
-    have h_inv : (16 * ε)⁻¹ ≤ b ^ 4 := calc
-      _ ≤ u⁻¹ := (inv_le_inv₀ (by positivity) hu_pos).2 h_error
-      _ = _ := inv_inv _
-    simpa only [log_pow, Nat.cast_ofNat] using log_le_log (by positivity) h_inv
-  linarith only [h_log_inv]
-
-end PoincareMap.BesselSeriesData
-
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
 open scoped InnerProductSpace
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The Poincaré map at the point and functional determined by the local averages: it sends a
 source form to the form on `Y₀` that represents its Bessel period, which for this choice is the
@@ -249,6 +133,6 @@ lemma map_scaledPoincare_eq_range_projectedPoincareAt (scale : ℂˣ) (s : D.cho
         Submodule.map_smul _ _ _ h_card,
         LinearMap.comp_assoc]
 
-end New.Data
+end AdmissibleData
 
 end

@@ -59,6 +59,7 @@ end Weil.Rows
 
 @[expose] public section
 
+
 open Exchange
 
 noncomputable section
@@ -419,7 +420,7 @@ noncomputable def pairThetaTargetDecayBound (S : Space E n s) (T : Space E n' s'
     (pairThetaKer S T a b).growthExponent (pairThetaKer S T a b).growthBound
     (Space.differentShortBasisConst E n) Unit n
 
-/-- Data on surjective maps decay rapidly on the target group. Let `Ψ` be Schwartz–Bruhat above a
+/-- AdmissibleData on surjective maps decay rapidly on the target group. Let `Ψ` be Schwartz–Bruhat above a
 set `P` of finite places disjoint from its conjugate. Suppose that every map `y` with `Ψ y ≠ 0` has
 a right inverse after the ring map `φ` to a nonzero ring (for evaluation at a place `w`: `y` is
 surjective at `w`). Then the theta kernel of `v ⊗ Ψ ⊗ vac` at `(g, k)`, times the `N`-th power of
@@ -473,7 +474,7 @@ lemma pairThetaTargetDecay_spec (S : Space E n s) (T : Space E n' s') (a b : Aut
   exact fun v g k hv ↦ h_decay v g k (θ (S.hom T)) (S.height g) (T.height k)
     hv (one_le_height g) (height_pos k) (h_growth g k) (h_pair g k)
 
-/-- Data on injective maps decay rapidly on the source group. Let `Ψ` be Schwartz–Bruhat above a
+/-- AdmissibleData on injective maps decay rapidly on the source group. Let `Ψ` be Schwartz–Bruhat above a
 set `P` of finite places disjoint from its conjugate. Suppose that every map `y` with `Ψ y ≠ 0` has
 a left inverse after the ring map `φ` to a nonzero ring (for evaluation at a place `w`: `y` is
 injective at `w`). Then the theta kernel of `v ⊗ Ψ ⊗ vac` at `(g, k)`, times the `N`-th power of

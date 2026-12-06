@@ -12,10 +12,11 @@ Source: undetermined.
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 /-- List positive vectors in reverse numerical order before the negative vectors in numerical
-order. Formerly `New.Data.orderW` for the signed basis of the standard lift. -/
+order. Formerly `AdmissibleData.orderW` for the signed basis of the standard lift. -/
 def positiveFirstOrder {I : Type} (s : I → ℤˣ) (number : I → ℕ) (i : I) : ℤ :=
   if s i = 1 then -1 - number i else number i
 

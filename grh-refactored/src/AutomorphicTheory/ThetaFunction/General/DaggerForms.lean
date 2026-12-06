@@ -8,6 +8,7 @@ open Analysis MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 namespace ThetaFunction
 
 open NumberField ComplexConjugate

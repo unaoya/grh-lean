@@ -14,6 +14,7 @@ open Matrix MatrixAlgebra NumberField NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
+
 namespace NumberFields.Modulus
 
 variable {E : Type} [Field E] [CMType E] [WeilData E]

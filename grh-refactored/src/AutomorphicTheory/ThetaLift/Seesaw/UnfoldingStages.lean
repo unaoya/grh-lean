@@ -28,6 +28,9 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
+
+open Exchange
+
 namespace AutomorphicForm.IsSplitLevel
 
 /-- At a level place, neither it nor its conjugate is among the smaller chosen places

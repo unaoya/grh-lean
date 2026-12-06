@@ -15,6 +15,11 @@ end ThetaLift.Rows
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 namespace ThetaLift.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 

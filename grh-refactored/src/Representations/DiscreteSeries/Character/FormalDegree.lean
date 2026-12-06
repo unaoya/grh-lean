@@ -48,6 +48,7 @@ open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra Num
 
 @[expose] public section
 
+
 namespace DiscreteSeries.Orbital
 
 open Finset AddMonoidAlgebra Equiv Fintype Matrix HCParam

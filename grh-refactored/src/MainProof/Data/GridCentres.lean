@@ -14,21 +14,25 @@ lift weights. `gridCentres` specifies their lengths and signs, and
 `isSeparated_gridCentres` proves the parity and separation conditions.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open Selmer
+
+open Exchange
 
 open Exchange
 
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 open Fintype Function Finset BlockIndex Exchange
 
 section Nodes
 
-variable {j : ℕ} {P : Parameters} (D : Data P) (z : Bool) (o i : ℕ) (τ : D.Φ)
+variable {j : ℕ} {P : Parameters} (D : AdmissibleData P) (z : Bool) (o i : ℕ) (τ : D.Φ)
 
 variable {z o i}
 
@@ -64,10 +68,10 @@ end Nodes
 are separated by `Δ - t - 2`. The block lengths have the parity of the size of the stem, the
 parameter on the base. For each centre `c`, the doubled entries of the stem and of the blocks of the
 other centres are at distance at least `Δ - t - 2` plus the block length of `c` from `2c`. -/
-lemma isSeparated_gridCentres {P : Parameters} (D : Data P) (τ : D.Φ) (z : Bool) :
+lemma isSeparated_gridCentres {P : Parameters} (D : AdmissibleData P) (τ : D.Φ) (z : Bool) :
     (D.gridCentres τ z).IsSeparated (D.gap - D.t - 2) :=
   isSeparated_gridCentresAt z D.k_pos D.k_add_t_add_one_le_halfGap D.r_odd D.t_odd
 
-end New.Data
+end AdmissibleData
 
 end

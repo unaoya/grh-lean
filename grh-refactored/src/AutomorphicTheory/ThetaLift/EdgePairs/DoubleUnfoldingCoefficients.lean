@@ -18,6 +18,11 @@ open AutomorphicForm ClassField MeasureTheory NumberFields SchurModule ThetaFunc
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 namespace ThetaLift.Seesaw
 
 open Fock Matrix Space Grading Weil.Seesaw LinearMap

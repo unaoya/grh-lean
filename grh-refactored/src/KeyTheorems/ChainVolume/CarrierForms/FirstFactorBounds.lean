@@ -12,9 +12,17 @@ kernels. Their respective scales and the determinant denominator give an integra
 Weyl vector.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
+
+open ChainVolume
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows Rows ThetaLift.Rows
 
 open _root_.Exchange (CarrierIndex FirstFactorIndex AddedIndex)
 
@@ -22,14 +30,14 @@ open _root_.Exchange (firstFactorChar firstFactorCharExp)
 
 noncomputable section
 
-open NumberField Matrix Sum MvPolynomial ComplexConjugate Fintype New.Rows in
+open NumberField Matrix Sum MvPolynomial ComplexConjugate Fintype ThetaLift.Rows Rows in
 /-- The two normalized constant kernels preserve the integral Weyl gauge of
 the third kernel. The group multiple then clears the stabilizers in both sums. -/
 private lemma Exchange.weylGauge_star_smul_leftSideSeries_le_one
     {P : Parameters} {s δ : ℕ} {n : Type} [Fintype n] [DecidableEq n]
     (m j g : ℕ) {c₀ c₁ : ℂ} (c₂ : ℂ) (H : ℤ)
-    (K₀ : IsModKernelScale (Fin m) (CarrierIndex m) P s δ 0 c₀)
-    (K₁ : IsModKernelScale (Fin j) (FirstFactorIndex n m j) P s δ 0 c₁)
+    (K₀ : ThetaLift.Rows.IsModKernelScale (Fin m) (CarrierIndex m) P s δ 0 c₀)
+    (K₁ : ThetaLift.Rows.IsModKernelScale (Fin j) (FirstFactorIndex n m j) P s δ 0 c₁)
     (modulus chosen : Modulus (P.E s)) (reduce : modulus.ResidueRing →+* chosen.ResidueRing)
     (ν χ : AutChar (P.E s)) {eb : InfinitePlace (P.E s) → ℤ}
     {ψχ ψb : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
@@ -61,7 +69,7 @@ private lemma Exchange.weylGauge_star_smul_leftSideSeries_le_one
   intro w v
   let ι : ℂ →+* ℂ_[p] := ιₚ.comp conj
   have h_first : ‖ι (c₀ * modKernelStdSpace (stdSpace (P.E s) (Fin m)) χ 1
-      (New.Rows.unitModulus (P.E s)) 1 1 (1, v) w)‖ ≤ 1 := by
+      (ThetaLift.Rows.unitModulus (P.E s)) 1 1 (1, v) w)‖ ≤ 1 := by
     let : PadicPlace p := ⟨ι⟩
     exact K₀.norm_le_one_constant_of_weight_zero hχ .one
       (q := 1) Submodule.mem_top (by simp) p.coprime_one_right v w
@@ -75,14 +83,14 @@ private lemma Exchange.weylGauge_star_smul_leftSideSeries_le_one
   refine (mul_le_of_le_one_left (norm_nonneg _) ?_).trans (h_third w)
   simpa [ι, Ψ] using (mul_le_of_le_one_left (norm_nonneg _) h_first).trans h_second
 
-open NumberField Matrix Sum MvPolynomial ComplexConjugate Fintype New.Rows in
+open NumberField Matrix Sum MvPolynomial ComplexConjugate Fintype ThetaLift.Rows Rows in
 /-- Bound the two constant kernels at the conjugation of a class-sum term,
 and apply the remaining kernel bound and the numerical cost of the two sums. -/
 private lemma Exchange.weylNormSq_star_smul_leftSideSeries_le
     {P : Parameters} {s δ : ℕ} {n : Type} [Fintype n] [DecidableEq n]
     (m j g : ℕ) {c₀ c₁ : ℂ} (c₂ : ℂ) (H : ℤ)
-    (K₀ : IsModKernelScale (Fin m) (CarrierIndex m) P s δ 0 c₀)
-    (K₁ : IsModKernelScale (Fin j) (FirstFactorIndex n m j) P s δ 0 c₁)
+    (K₀ : ThetaLift.Rows.IsModKernelScale (Fin m) (CarrierIndex m) P s δ 0 c₀)
+    (K₁ : ThetaLift.Rows.IsModKernelScale (Fin j) (FirstFactorIndex n m j) P s δ 0 c₁)
     (modulus chosen : Modulus (P.E s)) (reduce : modulus.ResidueRing →+* chosen.ResidueRing)
     (ν χ : AutChar (P.E s)) {eb : InfinitePlace (P.E s) → ℤ}
     {ψχ ψb : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
@@ -93,10 +101,10 @@ private lemma Exchange.weylNormSq_star_smul_leftSideSeries_le
     (ζ : WeylIndex (FirstFactorIndex n m j) κ →
       MvPolynomial (InfinitePlace (P.E s) × FirstFactorIndex n m j × AddedIndex m j) ℂ)
     (h : Gf (P.E s) (FirstFactorIndex n m j)) (φ : ℂ ≃+* ℂ)
-    {ρ X₀ X₁ B C : ℝ} (h_radius : IsKernelPolydiscRadius P s δ 0 ρ)
-    (h₀ : modKernelConjugateBound (Fin m) (CarrierIndex m) P s δ 0
-      (New.Rows.unitModulus (P.E s)) ≤ Real.exp X₀)
-    (h₁ : modKernelConjugateBound (Fin j) (FirstFactorIndex n m j) P s δ 0 modulus ≤ Real.exp X₁)
+    {ρ X₀ X₁ B C : ℝ} (h_radius : ThetaLift.Rows.IsKernelPolydiscRadius P s δ 0 ρ)
+    (h₀ : ThetaLift.Rows.modKernelConjugateBound (Fin m) (CarrierIndex m) P s δ 0
+      (ThetaLift.Rows.unitModulus (P.E s)) ≤ Real.exp X₀)
+    (h₁ : ThetaLift.Rows.modKernelConjugateBound (Fin j) (FirstFactorIndex n m j) P s δ 0 modulus ≤ Real.exp X₁)
     (h_size : ‖φ (g ^ 2 : ℂ)‖ ^ 2 * (Nat.card (StdClasses (stdLevel (P.E s) (CarrierIndex m))) *
       (Nat.card (StdClasses (stdLevel (P.E s) (Fin m))) * B)) ^ 2 ≤ C)
     (h_third : ∀ (w : Gf (P.E s) (CarrierIndex m)) (a : ℂ),
@@ -119,12 +127,12 @@ private lemma Exchange.weylNormSq_star_smul_leftSideSeries_le
       (modulus.normNegOne • x)
   let b' := ν⁻¹ * WeilData.upsilonU1 ^ Nat.card (FirstFactorIndex n m j)
   let k₀ : ℂ := c₀ * modKernelStdSpace (stdSpace (P.E s) (Fin m)) χ 1
-    (New.Rows.unitModulus (P.E s)) 1 1 (1, v) w
+    (ThetaLift.Rows.unitModulus (P.E s)) 1 1 (1, v) w
   let k₁ : ℂ := c₁ * modKernelStdSpace (stdSpace (P.E s) (Fin j)) 1 b' modulus Ψ 1 (1, 1) h
   have h_Ψ (σ' : ℂ ≃+* ℂ) (x) : ‖σ' (Ψ x)‖ ≤ 1 := by
     simp [Ψ, apply_ite, ite_apply, Pi.single_apply]
   have h_first : ‖σ k₀‖ ≤ Real.exp X₀ := by
-    simpa [k₀] using K₀.norm_map_le (𝔪 := New.Rows.unitModulus (P.E s))
+    simpa [k₀] using K₀.norm_map_le (𝔪 := ThetaLift.Rows.unitModulus (P.E s))
       h_radius h₀ hχ .one (Ψ := 1) (A := 1) (B := 1)
       (by simp) (isHomogeneous_one _ _) σ (by simp) v w
   have h_second : ‖σ (conj k₁)‖ ≤ Real.exp X₁ := by
@@ -133,40 +141,40 @@ private lemma Exchange.weylNormSq_star_smul_leftSideSeries_le
   exact h_third w (k₀ * conj k₁)
     (by simpa only [map_mul] using norm_mul_le_of_le h_first h_second)
 
-open New.Rows ComplexConjugate in
+open ThetaLift.Rows Rows ComplexConjugate in
 /-- The scale for three definite kernels, including the hook denominator and the sign phase. -/
 noncomputable def Exchange.leftSideSeriesScaleAt
     {n : Type} [Fintype n] [DecidableEq n]
     (P : Parameters) (s m j d δ g : ℕ) (H : ℤ) : ℂ :=
-  let c₀ := modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
-  let c₁ := modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
-  let c₂ := modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
+  let c₀ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
+  let c₁ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
+  let c₂ := ThetaLift.Rows.modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
   g * g * c₂ * H * c₀ * conj c₁ *
     thetaNegSourcePhase (stdSpace (P.E s) (Fin j)) (stdSpace (P.E s) (FirstFactorIndex n m j))
 
-open New.Rows ComplexConjugate in
+open ThetaLift.Rows Rows ComplexConjugate in
 /-- The three definite kernels share a cleared denominator, and the resulting first-factor scale is nonzero. -/
 private lemma Exchange.leftSideSeriesScale_modKernelScales
     {n : Type} [Fintype n] [DecidableEq n]
     (P : Parameters) (s m j d : ℕ) {δ g : ℕ} {H : ℤ}
     (hδ : δ ≠ 0) (h_g : g ≠ 0) (h_H : H ≠ 0) :
-    let c₀ := modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
-    let c₁ := modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
-    let c₂ := modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
+    let c₀ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
+    let c₁ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
+    let c₂ := ThetaLift.Rows.modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
     let phase := thetaNegSourcePhase (stdSpace (P.E s) (Fin j)) (stdSpace (P.E s) (FirstFactorIndex n m j))
     (g * g * c₂ * H * c₀ * conj c₁ * phase : ℂ) ≠ 0 ∧
-      IsModKernelScale (Fin m) (CarrierIndex m) P s δ 0 c₀ ∧
-      IsModKernelScale (Fin j) (FirstFactorIndex n m j) P s δ 0 c₁ ∧
-      IsModKernelScale (AddedIndex m j) (FirstFactorIndex n m j) P s δ d c₂ := by
-  obtain ⟨hc₀, K₀⟩ := modKernelScale_spec (Fin m) (CarrierIndex m) P s δ 0 hδ
-  obtain ⟨hc₁, K₁⟩ := modKernelScale_spec (Fin j) (FirstFactorIndex n m j) P s δ 0 hδ
+      ThetaLift.Rows.IsModKernelScale (Fin m) (CarrierIndex m) P s δ 0 c₀ ∧
+      ThetaLift.Rows.IsModKernelScale (Fin j) (FirstFactorIndex n m j) P s δ 0 c₁ ∧
+      ThetaLift.Rows.IsModKernelScale (AddedIndex m j) (FirstFactorIndex n m j) P s δ d c₂ := by
+  obtain ⟨hc₀, K₀⟩ := ThetaLift.Rows.modKernelScale_spec (Fin m) (CarrierIndex m) P s δ 0 hδ
+  obtain ⟨hc₁, K₁⟩ := ThetaLift.Rows.modKernelScale_spec (Fin j) (FirstFactorIndex n m j) P s δ 0 hδ
   obtain ⟨hc₂, K₂⟩ := modKernelScale_spec (AddedIndex m j) (FirstFactorIndex n m j) P s δ d hδ
   have h_phase := (conj_modKernel_eq_mul_modKernel_neg
     (stdSpace (P.E s) (Fin j)) (stdSpace (P.E s) (FirstFactorIndex n m j))).1
   refine ⟨?_, K₀, K₁, K₂⟩
   simp [hc₀, hc₁, hc₂, h_g, h_H, ← norm_pos_iff, h_phase]
 
-open NumberField Matrix MvPolynomial Finset ComplexConjugate Fintype New.Rows in
+open NumberField Matrix MvPolynomial Finset ComplexConjugate Fintype ThetaLift.Rows Rows in
 /-- The common scale makes the first-factor series integral at allowed primes
 and bounds its conjugates under the archimedean size conditions. -/
 private lemma Exchange.leftSideSeriesScale_spec_of_integral_coordinates
@@ -202,12 +210,12 @@ private lemma Exchange.leftSideSeriesScale_spec_of_integral_coordinates
     (h_width : j + card (AddedIndex m j) ≤ width)
     (h_short : atTrivial → ∀ (σ : ℂ ≃+* ℂ) (τ : InfinitePlace (P.E s)) a b,
       ‖σ (Φ τ (Y a b))‖ ≤ ρ)
-    (h_radius₀ : atTrivial → IsKernelPolydiscRadius P s δ 0 ρ)
-    (h_radius₂ : atTrivial → IsKernelPolydiscRadius P s δ d ρ)
-    (h₀ : atTrivial → modKernelConjugateBound (Fin m) (CarrierIndex m) P s δ 0
-      (New.Rows.unitModulus (P.E s)) ≤ Real.exp X₀)
-    (h₁ : atTrivial → modKernelConjugateBound (Fin j) (FirstFactorIndex n m j) P s δ 0 modulus ≤ Real.exp X₁)
-    (h₂ : atTrivial → modKernelConjugateBound (AddedIndex m j) (FirstFactorIndex n m j) P s δ d modulus ≤ Real.exp X₂) :
+    (h_radius₀ : atTrivial → ThetaLift.Rows.IsKernelPolydiscRadius P s δ 0 ρ)
+    (h_radius₂ : atTrivial → ThetaLift.Rows.IsKernelPolydiscRadius P s δ d ρ)
+    (h₀ : atTrivial → ThetaLift.Rows.modKernelConjugateBound (Fin m) (CarrierIndex m) P s δ 0
+      (ThetaLift.Rows.unitModulus (P.E s)) ≤ Real.exp X₀)
+    (h₁ : atTrivial → ThetaLift.Rows.modKernelConjugateBound (Fin j) (FirstFactorIndex n m j) P s δ 0 modulus ≤ Real.exp X₁)
+    (h₂ : atTrivial → ThetaLift.Rows.modKernelConjugateBound (AddedIndex m j) (FirstFactorIndex n m j) P s δ d modulus ≤ Real.exp X₂) :
     let r := positiveRankAt k j
     let extra := halfGap - (t + 1) / 2
     let cols (τ : InfinitePlace (P.E s)) (a : ℕ) :=
@@ -227,9 +235,9 @@ private lemma Exchange.leftSideSeriesScale_spec_of_integral_coordinates
     (h_size : atTrivial → ∀ φ : ℂ ≃+* ℂ,
       ‖φ (g ^ 2 : ℂ)‖ ^ 2 * (Nat.card (StdClasses (stdLevel (P.E s) (CarrierIndex m))) *
         (Nat.card (StdClasses (stdLevel (P.E s) (Fin m))) * C₁)) ^ 2 ≤ B) →
-    let c₀ := modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
-    let c₁ := modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
-    let c₂ := modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
+    let c₀ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
+    let c₁ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
+    let c₂ := ThetaLift.Rows.modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
     let phase := thetaNegSourcePhase (stdSpace (P.E s) (Fin j)) (stdSpace (P.E s) (FirstFactorIndex n m j))
     let scale := (g * g * c₂ * H * c₀ * conj c₁ * phase : ℂ)
     let y := star (scale • Exchange.leftSideSeries m j modulus chosen reduce ν χ u x (ζ Y) h)
@@ -278,7 +286,7 @@ private lemma Exchange.leftSideSeriesScale_spec_of_integral_coordinates
         ρ C hk hj ht h_step h_rank hρ hC h_entries h_width)
       ⟨h_short ht₀ σ, hz⟩
 
-open NumberField Matrix MvPolynomial Finset ComplexConjugate Fintype New.Rows in
+open NumberField Matrix MvPolynomial Finset ComplexConjugate Fintype ThetaLift.Rows Rows in
 /-- The first-factor scale uses the cut `t / 2 - liftWeightAt (weight τ) halfGap j`
 of the target parameter, with `d` and `H` the degree and hook number of the reflected columns. -/
 lemma Exchange.leftSideSeriesScale_spec_of_targetParameter
@@ -314,10 +322,10 @@ lemma Exchange.leftSideSeriesScale_spec_of_targetParameter
     (h_width : j + card (AddedIndex m j) ≤ width)
     (h_short : atTrivial → ∀ (σ : ℂ ≃+* ℂ) (τ : InfinitePlace (P.E s)) a b,
       ‖σ (Φ τ (Y a b))‖ ≤ ρ)
-    (h_radius₀ : atTrivial → IsKernelPolydiscRadius P s δ 0 ρ)
-    (h₀ : atTrivial → modKernelConjugateBound (Fin m) (CarrierIndex m) P s δ 0
-      (New.Rows.unitModulus (P.E s)) ≤ Real.exp X₀)
-    (h₁ : atTrivial → modKernelConjugateBound (Fin j) (FirstFactorIndex n m j) P s δ 0 modulus ≤ Real.exp X₁) :
+    (h_radius₀ : atTrivial → ThetaLift.Rows.IsKernelPolydiscRadius P s δ 0 ρ)
+    (h₀ : atTrivial → ThetaLift.Rows.modKernelConjugateBound (Fin m) (CarrierIndex m) P s δ 0
+      (ThetaLift.Rows.unitModulus (P.E s)) ≤ Real.exp X₀)
+    (h₁ : atTrivial → ThetaLift.Rows.modKernelConjugateBound (Fin j) (FirstFactorIndex n m j) P s δ 0 modulus ≤ Real.exp X₁) :
     let r := positiveRankAt k j
     let extra := halfGap - (t + 1) / 2
     let κ (τ : InfinitePlace (P.E s)) :=
@@ -326,8 +334,8 @@ lemma Exchange.leftSideSeriesScale_spec_of_targetParameter
     let rank := card (FirstFactorIndex n m j)
     let d := SchurModule.reflectedColumnDegree κ rank
     let H := SchurModule.reflectedColumnHookNumber κ rank
-    (atTrivial → IsKernelPolydiscRadius P s δ d ρ) →
-    (atTrivial → modKernelConjugateBound (AddedIndex m j) (FirstFactorIndex n m j) P s δ d modulus ≤ Real.exp X₂) →
+    (atTrivial → ThetaLift.Rows.IsKernelPolydiscRadius P s δ d ρ) →
+    (atTrivial → ThetaLift.Rows.modKernelConjugateBound (AddedIndex m j) (FirstFactorIndex n m j) P s δ d modulus ≤ Real.exp X₂) →
     let ζ (Y₀ : Matrix (Exchange.FlatIndex m) (Exchange.FlatIndex m) (P.E s)) :=
       Exchange.stackedDetProdCoords κ order (Exchange.constantRows m j r κ rows Y₀)
     let C₀ := √((H : ℝ) ^ 2 * C ^ (width * count))
@@ -337,9 +345,9 @@ lemma Exchange.leftSideSeriesScale_spec_of_targetParameter
     (h_size : atTrivial → ∀ φ : ℂ ≃+* ℂ,
       ‖φ (g ^ 2 : ℂ)‖ ^ 2 * (Nat.card (StdClasses (stdLevel (P.E s) (CarrierIndex m))) *
         (Nat.card (StdClasses (stdLevel (P.E s) (Fin m))) * C₁)) ^ 2 ≤ B) →
-    let c₀ := modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
-    let c₁ := modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
-    let c₂ := modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
+    let c₀ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin m) (CarrierIndex m)
+    let c₁ := ThetaLift.Rows.modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)
+    let c₂ := ThetaLift.Rows.modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)
     let phase := thetaNegSourcePhase (stdSpace (P.E s) (Fin j)) (stdSpace (P.E s) (FirstFactorIndex n m j))
     let scale := (g * g * c₂ * H * c₀ * conj c₁ * phase : ℂ)
     let y := star (scale • Exchange.leftSideSeries m j modulus chosen reduce ν χ u x (ζ Y) h)

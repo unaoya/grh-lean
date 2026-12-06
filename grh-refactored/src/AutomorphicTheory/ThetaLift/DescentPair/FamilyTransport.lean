@@ -16,6 +16,9 @@ open AutomorphicForm ClassField NumberFields Weil
 
 @[expose] public section
 
+
+open Exchange
+
 namespace LinearMap
 
 /-- `period.IsScaledAdjointPeriod u G c` means that `period` is injective and equals

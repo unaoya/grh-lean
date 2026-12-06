@@ -9,18 +9,22 @@ The last step: the usual forms of the hypothesis follow from `DirichletLNonvanis
 the non-vanishing of all Dirichlet L-functions in `re s > 1 / 2`, by the symmetry `s ↦ 1 - s` of the
 zeros.
 
-* `New.zeros_on_line`: the zeros of `L(s, χ)` in `0 < re s < 1` have `re s = 1 / 2`.
-* `New.zeta_zeros_on_line`: the nontrivial zeros of `ζ` have `re s = 1 / 2`.
+* `zeros_on_line`: the zeros of `L(s, χ)` in `0 < re s < 1` have `re s = 1 / 2`.
+* `zeta_zeros_on_line`: the nontrivial zeros of `ζ` have `re s = 1 / 2`.
 
 ## Relation to the literature
 
 Known result: the passage from the half-plane to the critical line by the functional equation. The
-non-vanishing itself is `New.grh`.
+non-vanishing itself is `grh`.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil GoodTwists
 
 @[expose] public section
+
+open GoodTwists.Selmer Selmer Selmer
+
+open ThetaLift.Rows
 
 open Complex DirichletCharacter
 
@@ -31,7 +35,7 @@ include h
 /-- Assume `DirichletLNonvanishingRightOfHalf` (hypothesis `h`): Dirichlet L-functions do not vanish
 for Re s > 1/2, the pole excepted. Then `DirichletLZerosOnLine` holds: every zero s of a Dirichlet
 L-function with 0 < Re s < 1 has Re s = 1/2. -/
-lemma New.zeros_on_line : DirichletLZerosOnLine := by
+lemma zeros_on_line : DirichletLZerosOnLine := by
   intro N _ χ s h_pos h_lt h_zero
   have hs0 : 1 - s ≠ 1 := by aesop
   have hs1 : s ≠ 1 := by aesop
@@ -50,7 +54,7 @@ lemma New.zeros_on_line : DirichletLZerosOnLine := by
 /-- Assume `DirichletLNonvanishingRightOfHalf` (hypothesis `h`): Dirichlet L-functions do not vanish
 for Re s > 1/2, the pole excepted. Then `RiemannZetaZerosOnLine` holds: every zero s of ζ outside
 {1, −2, −4, …} has Re s = 1/2. -/
-lemma New.zeta_zeros_on_line : RiemannZetaZerosOnLine := by
+lemma zeta_zeros_on_line : RiemannZetaZerosOnLine := by
   intro s h_zero h_nontriv hs1
   have hs0 : s ≠ 0 := by grind [riemannZeta_zero]
   -- The poles of `Gammaℝ` are `0, -2, -4, …`, all excluded.

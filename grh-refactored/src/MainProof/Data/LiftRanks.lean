@@ -8,9 +8,11 @@ public import MainProof.Data.RowIndices
 The stage index has cardinality `D.n j`.
 -/
 
-open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
+
+open Selmer
 
 noncomputable section
 
@@ -18,14 +20,14 @@ section ColumnDefs
 
 open Matrix Finset Subgroup Ideal Fintype
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
+variable {P : Parameters} (D : AdmissibleData P) (j : ℕ) {w : FinPlace D.E}
 
 lemma card_X : card (D.X j) = D.n j :=
   card_columnBasisIndex (by grind [n_apply])
 
-end New.Data
+end AdmissibleData
 
 end ColumnDefs
 

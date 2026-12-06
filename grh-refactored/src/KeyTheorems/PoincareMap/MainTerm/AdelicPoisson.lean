@@ -1,14 +1,14 @@
 module
 
-public import KeyTheorems.PoincareMap.Data.BesselLocalBounds
+public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLocalBounds
 public import NumberTheory.NumberFields.NumberTheory.General.FrequencySums
-public import KeyTheorems.PoincareMap.Data.Box.BoxMeasurability
+public import KeyTheorems.PoincareMap.BesselSeriesData.Box.BoxMeasurability
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
-public import KeyTheorems.PoincareMap.Data.BesselLevelStructure
+public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLevelStructure
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
-public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
+public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLocalCharacter
 

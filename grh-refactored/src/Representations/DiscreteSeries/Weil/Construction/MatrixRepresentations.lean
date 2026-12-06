@@ -9,6 +9,7 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 open Matrix Module Norms.L2Operator

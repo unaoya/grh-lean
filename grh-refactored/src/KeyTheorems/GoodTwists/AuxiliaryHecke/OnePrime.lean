@@ -53,6 +53,9 @@ open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields Un
 @[expose] public section
 
 
+open Rows
+
+
 section NormsAndFamily
 
 open Finset Subgroup IsComplement MulAction leftTransversals ZMod

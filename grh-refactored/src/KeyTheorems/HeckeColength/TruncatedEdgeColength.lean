@@ -16,6 +16,7 @@ open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
 @[expose] public section
 
 
+
 open scoped NNReal Pointwise
 
 namespace HeckeColength.FrobeniusCycle

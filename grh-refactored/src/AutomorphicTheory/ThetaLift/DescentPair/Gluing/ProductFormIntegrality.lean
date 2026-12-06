@@ -14,9 +14,13 @@ open AutomorphicForm ComplexConjugate MatrixAlgebra NumberFields SchurModule The
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 namespace ThetaLift.DescentPair
 
-open AutomorphicForm.Rows LevelPlaces New.Rows
+open AutomorphicForm.Rows LevelPlaces ThetaLift.Rows
 
 variable {E r n N m a : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r]
   [Fintype n] [DecidableEq n] [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]

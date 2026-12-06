@@ -16,6 +16,9 @@ open AutomorphicForm MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 
+
+open Exchange
+
 namespace MatrixAlgebra.IsCentralProj
 
 open Finset MonoidAlgebra

@@ -62,7 +62,7 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 /-!
 # The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance
 
-This file builds the chain ι_μ = `New.Data.lowerChain` of theta lifts from Y₀ to Y_m
+This file builds the chain ι_μ = `AdmissibleData.lowerChain` of theta lifts from Y₀ to Y_m
 for a tame character ϑ with modulus Q. Each stage uses `ThetaLift.formLiftWithLevelIndex`. The file
 determines the level and character of the image on Y_m and shows that the chain commutes with
 𝖦 = ∏ GL_r(𝔽_w). The basis of Y_j is indexed by `DiscreteSeries.BlockIndex`, a block 0 of size r followed by
@@ -70,27 +70,29 @@ j blocks of size t; `DiscreteSeries.blockNumber` is the number of the block.
 
 ## Main definitions and results
 
-* `New.Data.lowerChain`: the algebraic composite of the row lifts. Its level is
+* `AdmissibleData.lowerChain`: the algebraic composite of the row lifts. Its level is
   `AutomorphicForm.blockParabolicLevel`, with the character
   `AutomorphicForm.blockParabolicResidueDetChar`.
-* `New.Data.hasBlockParabolicLiftLaw_lowerChain`: how block triangular elements act on the image;
-  `ThetaLift.algForm_firstBlockLift`: the chain commutes with 𝖦 = ∏ GL_r(𝔽_w) (`New.Data.chosenGL`).
+* `AdmissibleData.hasBlockParabolicLiftLaw_lowerChain`: how block triangular elements act on the image;
+  `ThetaLift.algForm_firstBlockLift`: the chain commutes with 𝖦 = ∏ GL_r(𝔽_w) (`AdmissibleData.chosenGL`).
 
 Notions from other files:
-* `New.Data.TameChar`: a character of U(1)(𝔸) of weight 0 with tame part supported on a finite set Q
+* `AdmissibleData.TameChar`: a character of U(1)(𝔸) of weight 0 with tame part supported on a finite set Q
   of places of norm prime to MN, Q disjoint from its conjugate.
 * `AutomorphicForm.algFormRep`: right translation by the finite adelic unitary group on algebraic forms of a
   given weight; the weight λ° on Y_m has column numbers `SchurModule.branchingColumnCountsAt` and determinant exponent
-  `New.Data.lastEntry` m.
-* `New.Data.spaceY`: the hermitian space Y_j with its lattice 𝖬_j.
-* `New.Data.levelPlaces`: the chosen places above p₀, p₁ and the places of the modulus Q of ϑ.
-* `New.Data.pointDatumY`: the finite datum on Hom(Y_j, Y_{j+1}), the indicator of the inclusion
+  `AdmissibleData.lastEntry` m.
+* `AdmissibleData.spaceY`: the hermitian space Y_j with its lattice 𝖬_j.
+* `AdmissibleData.levelPlaces`: the chosen places above p₀, p₁ and the places of the modulus Q of ϑ.
+* `AdmissibleData.pointDatumY`: the finite datum on Hom(Y_j, Y_{j+1}), the indicator of the inclusion
   modulo the level places and the vacuum elsewhere.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
+
+open Selmer
 
 open FiniteGL
 
@@ -98,11 +100,11 @@ noncomputable section
 
 section RowChain
 
-open New Space LevelPlaces Matrix Fin Units
+open Space LevelPlaces Matrix Fin Units
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 variable (D) in
 /-- The joint harmonic of lift j + 1: the product over the infinite places of the chosen joint
@@ -115,7 +117,7 @@ abbrev harmonicY (j : ℕ) : MvPolynomial (NumberField.InfinitePlace D.E × D.Y 
     (D.paramY j) (D.paramY (j + 1)) (D.signsY j) (D.signsY (j + 1))
 
 /-- The datum φ ⊗ Υ on Hom(Y_j, Y_{j+1}) of lift j + 1: the joint harmonic at infinity and the
-finite datum `New.Data.pointDatumY`. -/
+finite datum `AdmissibleData.pointDatumY`. -/
 abbrev datumY (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ) :
     𝒮 ((D.spaceY j).hom (D.spaceY (j + 1))) :=
   (hom (D.spaceY j) (D.spaceY (j + 1))).integrated
@@ -140,13 +142,13 @@ lemma paramsCorrespond_rowStep {j : ℕ} (hj : j < D.m) :
 local notation "lowerLift(" D "," ϑ ")" =>
   fun (j : ℕ) ↦
     ThetaLift.formLiftWithLevelIndex
-      (pairThetaKer (New.Data.spaceY D j) (New.Data.spaceY D (j + 1))
-        (rankTwist (New.Data.chainChar D ϑ (j + 1)) (New.Data.Y D j))
-        (rankTwist (New.Data.chainChar D ϑ (j + 1)) (New.Data.Y D (j + 1))))
-      (typeKernel (New.Data.paramY D j) (New.Data.signsY D j))
-      (typeKernel (New.Data.paramY D (j + 1)) (New.Data.signsY D (j + 1)))
-      (levelOf (n := New.Data.Y D j) (AutomorphicForm.LevelPlaces.placeAt
-        (New.Data.levelPlaces D ϑ)) ⊥) (@New.Data.datumY _ D ϑ j)
+      (pairThetaKer (AdmissibleData.spaceY D j) (AdmissibleData.spaceY D (j + 1))
+        (rankTwist (AdmissibleData.chainChar D ϑ (j + 1)) (AdmissibleData.Y D j))
+        (rankTwist (AdmissibleData.chainChar D ϑ (j + 1)) (AdmissibleData.Y D (j + 1))))
+      (typeKernel (AdmissibleData.paramY D j) (AdmissibleData.signsY D j))
+      (typeKernel (AdmissibleData.paramY D (j + 1)) (AdmissibleData.signsY D (j + 1)))
+      (levelOf (n := AdmissibleData.Y D j) (AutomorphicForm.LevelPlaces.placeAt
+        (AdmissibleData.levelPlaces D ϑ)) ⊥) (@AdmissibleData.datumY _ D ϑ j)
 
 /-- The map ι_μ for the twist ϑ: the composite of the m lifts from forms of principal level at the
 chosen places on Y₀ to forms on Y_m, read as algebraic forms of weight λ°. The subscript μ stands
@@ -197,7 +199,7 @@ lemma hasBlockParabolicLiftLaw_lowerChain (ϑ : ClassField.TameChar D.E (D.M * D
       simp only [hk, hk'] at h_transfer
       exact h_transfer)
 
-end New.Data
+end AdmissibleData
 
 end RowChain
 

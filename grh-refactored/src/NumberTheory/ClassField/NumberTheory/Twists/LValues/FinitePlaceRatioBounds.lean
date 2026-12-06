@@ -18,6 +18,7 @@ open Finset NumberFields
 
 @[expose] public section
 
+
 namespace ClassField.AutChar
 
 /-- At a prime coprime to the modulus norm, inverse norm ratios contribute the sum of the

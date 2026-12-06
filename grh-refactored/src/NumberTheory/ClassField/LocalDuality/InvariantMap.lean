@@ -40,6 +40,7 @@ end ClassField.Cohomology
 
 @[expose] public section
 
+
 /-- If `R ^ (l - 1) * (l * c ^ l) = (l * c) ^ l` in `ℚ`, with `l` prime and `l * c ≠ 0`, then
 `R = l`. -/
 private lemma Nat.eq_of_pow_sub_one_mul_eq_mul_pow {R l c : ℕ} (hl : l.Prime)

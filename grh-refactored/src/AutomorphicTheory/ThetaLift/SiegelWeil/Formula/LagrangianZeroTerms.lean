@@ -63,6 +63,11 @@ end ThetaLift.SiegelWeil.Lagrangian
 
 @[expose] public section
 
+open Weil
+
+
+open Exchange
+
 open PoincareMap
 
 noncomputable section

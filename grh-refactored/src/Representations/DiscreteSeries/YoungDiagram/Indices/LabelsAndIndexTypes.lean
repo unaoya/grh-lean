@@ -6,6 +6,7 @@ public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 /-- Invert a numbering, capping the input at the last number of the nonempty range. -/

@@ -18,6 +18,10 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries MatrixAl
 
 @[expose] public section
 
+open ThetaLift
+
+open Exchange
+
 open Exchange
 
 noncomputable section

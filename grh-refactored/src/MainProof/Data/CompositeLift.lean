@@ -14,17 +14,19 @@ Translations of the vacuum specify the glued tensor for the paired lifts.
 Restricting the terminal forms gives the composite upper lift used in the seesaw.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 section Translations
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- Tuples (x_j) of finite adelic matrices with rows X_{j+1} and columns X_j, the translations
 that define the data of a chain. -/
@@ -43,7 +45,7 @@ open Seesaw Space
 
 open scoped TensorProduct
 
-variable {P : Parameters} {D : Data P} (ϑ : ClassField.TameChar D.E (D.M * D.N))
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : ClassField.TameChar D.E (D.M * D.N))
 
 local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
   (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
@@ -61,6 +63,6 @@ noncomputable def compositeLift
 
 end GoodDatumDefs
 
-end New.Data
+end AdmissibleData
 
 end

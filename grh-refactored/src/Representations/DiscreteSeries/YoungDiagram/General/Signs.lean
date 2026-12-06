@@ -8,18 +8,24 @@ open MatrixAlgebra
 
 @[expose] public section
 
+
+namespace AdmissibleData
+end AdmissibleData
+
 namespace DiscreteSeries
 end DiscreteSeries
-namespace New.Data
-open DiscreteSeries
+namespace DiscreteSeries
+section  -- declarations of `AdmissibleData`
+open AdmissibleData
+open AdmissibleData
 
 /-- The sign `(-1) ^ (o + a + min (a - o) j)`, with the subtraction truncated at zero
-(`New.Data.entrySign_eq_neg_one_pow`). In `New.Data.gridSigns` it is the sign, at the node `(i, j)`
+(`AdmissibleData.entrySign_eq_neg_one_pow`). In `AdmissibleData.gridSigns` it is the sign, at the node `(i, j)`
 with offset `o`, of the base index with number `n`, where `a = n + 1 - k` (truncated at zero) and
 `k` is the rank `D.k`. The first branch, for `j = 0` and positive `o`, agrees with the formula. It
 makes the signs for `o + 1` the negatives of those for `o` by definition, as the passage to the
-opposite space in `New.Data.gridSpace` requires. -/
-def entrySign : (o j a : ℕ) → ℤˣ
+opposite space in `AdmissibleData.gridSpace` requires. -/
+def _root_.AdmissibleData.entrySign : (o j a : ℕ) → ℤˣ
   | o + 1, 0, a => -entrySign o 0 a
   | o, j, a => (-1) ^ (o + a + min (a - o) j)
 
@@ -28,7 +34,7 @@ def entrySign : (o j a : ℕ) → ℤˣ
 coordinate, and `excess = n + 1 - k` for the basis vector with number `n` and the rank `k = D.k`.
 The sign is `(-1) ^ (offset + excess + min (excess - offset) j)`, with subtraction truncated at
 zero. -/
-lemma entrySign_eq_neg_one_pow (offset j excess : ℕ) :
+lemma _root_.AdmissibleData.entrySign_eq_neg_one_pow (offset j excess : ℕ) :
     entrySign offset j excess = (-1) ^ (offset + excess + min (excess - offset) j) := by
   cases j with
   | succ j => cases offset <;> rfl
@@ -44,10 +50,11 @@ variable (o : ℕ)
 
 /-- The sign `entrySign o j a` is `-1` if `o + a + min (a - o) j` is odd and `1` otherwise, the
 subtraction being truncated at `0`. -/
-lemma entrySign_eq_ite (j a : ℕ) :
+lemma _root_.AdmissibleData.entrySign_eq_ite (j a : ℕ) :
     entrySign o j a = (if (o + a + min (a - o) j) % 2 = 1 then -1 else 1) := by
   grind [entrySign_eq_neg_one_pow, neg_one_pow_eq_ite]
 
-end New.Data
+end
+end DiscreteSeries
 namespace DiscreteSeries
 end DiscreteSeries

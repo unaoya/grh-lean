@@ -103,9 +103,17 @@ forms and the branching period on the terminal grid.
 Source: undetermined.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume GoodTwists
 
 @[expose] public section
+
+open Selmer
+
+open ThetaLift.Rows
+
+open ThetaLift.Rows Rows
+
+open ThetaLift.Rows
 
 open ProductFormula
 
@@ -120,12 +128,12 @@ private lemma NumberFields.Modulus.levelOfSubgroup_bot_le_levelOf_bot
   have h_reduction : 𝔪.reductionGL k = 1 := hk
   simpa using! congrArg (fun u ↦ u.1.map (Weil.Rows.modulusResidue 𝔪 (h_mem i))) h_reduction
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset Fintype Matrix LevelPlaces.LevelForm LinearMap Space Rows Function
 open Matrix.Norms.L2Operator
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The grid-node level is contained in the principal grid level. -/
 private lemma lastPathGridLevel_le_principalLevel
@@ -280,4 +288,4 @@ lemma auxiliaryShortGridForms_span : span ℂ (auxiliaryShortGridForms (D := D))
     (lastPath_sq_twice_rank_lt_levelPrime (D := D) true 0 zero_le) P.conductor_mem_differentIdeal
     (auxiliaryShortBasisBoxes_le (D := D)) (auxiliaryShortBasisPow_le (D := D))
 
-end New.Data
+end AdmissibleData

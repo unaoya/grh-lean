@@ -16,6 +16,7 @@ open DiscreteSeries MatrixAlgebra SchurModule Weil
 
 public section
 
+
 namespace DiscreteSeries
 
 open Finset Fintype Nat

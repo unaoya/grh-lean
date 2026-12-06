@@ -14,6 +14,7 @@ Source: undetermined.
 
 @[expose] public section
 
+
 namespace DiscreteSeries
 
 /-- The column rank at stage `j), with initial rank `k` and block length `t`. -/

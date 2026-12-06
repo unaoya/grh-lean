@@ -19,6 +19,15 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries MatrixAl
 
 @[expose] public section
 
+
+open ThetaLift
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
 noncomputable section
 
 namespace ThetaLift
@@ -117,7 +126,7 @@ theorem exists_firstLastPathGridTransfer_of_diagonalSpaces
       rintro w ⟨i, rfl⟩
       exact ⟨.inl i, rfl⟩
     have h_T : Set.range chosen ⊆ (T ϑ true).places :=
-      (New.Rows.places_levelModulus_false (S := levels ϑ) (c := depth)).ge
+      (ThetaLift.Rows.places_levelModulus_false (S := levels ϑ) (c := depth)).ge
     exact isGridPathDatum_firstPathDatum_of_tame_columns (ι := ι) (m := m) (M ϑ) (T ϑ) (h_le ϑ)
       (LevelPlaces.isLocalHom_factor_levelModulus_one (levels ϑ) depth (h_le ϑ false))
       (fun i ↦ Exchange.blockInlGL (diagonal i)) ω ϑ.tamePart h_level.eq_one_off h_M h_T

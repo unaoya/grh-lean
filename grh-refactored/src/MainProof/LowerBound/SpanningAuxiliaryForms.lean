@@ -110,20 +110,30 @@ The inverse of its scalar is bounded at the supplied good twists.
 -/
 
 open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductFormula Weil
-open New.Rows
+open ThetaLift.Rows Rows ThetaLift.Rows ThetaLift.Rows
 
 @[expose] public section
 
+open GoodTwists
+
+open ChainVolume
+
+open ThetaLift
+
+open GoodTwists.Selmer Selmer Selmer
+
+open ThetaLift.Rows Rows
+
 section
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Data
+namespace AdmissibleData
 
 open Submodule Module Real Finset Fintype Matrix LevelPlaces.LevelForm LinearMap Space Rows Function
 open Matrix.Norms.L2Operator
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The normalized first-path scalar is nonzero, is one at the trivial twist, and has the
 prescribed modulus. Its auxiliary forms span the target space. -/
@@ -218,18 +228,18 @@ theorem exists_spanningAuxiliaryForms_and_scalarNorm :
   obtain ⟨hγ_ne, -, hγ_norm, h_span⟩ := span_auxiliaryForms_of_pathData h_datum h_modulus h_transfer
   exact ⟨ThetaLift.firstPathScalarRatio scalar, e, hγ_ne, h_span, hγ_norm⟩
 
-end New.Data
+end AdmissibleData
 
 end
 
-namespace New.Data
+namespace AdmissibleData
 
 open AutChar Finset Module Real Submodule LevelPlaces.LevelForm
 
-variable {P : Parameters} {D : Data P}
+variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The primewise bound for the inverse squared norm of the first path scalar. -/
-noncomputable def auxiliaryScalarInverseLocalLogBound (D : Data P) (p : ℕ) : ℝ :=
+noncomputable def auxiliaryScalarInverseLocalLogBound (D : AdmissibleData P) (p : ℕ) : ℝ :=
   ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t (D.regularRatioLogBound p)
 
 /-- The block length of the turns is at most the half gap. -/
@@ -266,4 +276,4 @@ theorem exists_spanningAuxiliaryForms_of_inverseRatioBounds
       exact ⟨by omega, by omega⟩))
     D.t_odd.pos turnLength_le_halfGap turn_liftWeight_sum_le hγ_norm ι (θ ι) (hθ ι)
 
-end New.Data
+end AdmissibleData

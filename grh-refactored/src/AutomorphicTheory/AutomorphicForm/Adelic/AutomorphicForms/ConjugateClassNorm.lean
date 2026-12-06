@@ -18,6 +18,7 @@ open NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 
+
 namespace AutomorphicForm
 
 open Finset NumberField Real

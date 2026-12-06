@@ -13,13 +13,17 @@ open ClassField NumberFields
 
 @[expose] public section
 
+
+open Exchange
+
+
 namespace ThetaLift
 
 open Finset
 
 /-- The chain factor at the trivial twist is one if the inter-stage
 quotient characters and evaluation points come from critical pairs.
-Formerly `New.Data.chainNormQRatioFactor_one` supplied the standard critical pairs. -/
+Formerly `AdmissibleData.chainNormQRatioFactor_one` supplied the standard critical pairs. -/
 lemma chainNormQRatioFactor_one_of_criticalPairs
     {E : Type} [Field E] [CMType E] {m t : ℕ} (e : ℤ)
     {M : Set (FinPlace E)} {weightUpper : ℝ} (χ : ℕ → AutChar E)

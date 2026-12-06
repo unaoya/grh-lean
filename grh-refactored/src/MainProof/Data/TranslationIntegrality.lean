@@ -22,13 +22,15 @@ Source: undetermined.
 # Integrality of vacuum translates away from the split level
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
 /-! ## Standard data -/
 
@@ -36,7 +38,7 @@ section StandardData
 
 open Finset Parameters Space
 
-variable {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime]
+variable {P : Parameters} (D : AdmissibleData P) {p : ℕ} [Fact p.Prime]
 
 variable {D} {ϑ : ClassField.TameChar D.E (D.M * D.N)}
 
@@ -59,6 +61,6 @@ lemma translateDatum_mem_standardData [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
 
 end StandardData
 
-end New.Data
+end AdmissibleData
 
 end

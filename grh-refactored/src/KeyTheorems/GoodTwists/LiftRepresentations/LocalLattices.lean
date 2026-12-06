@@ -25,9 +25,9 @@ and their level, where M = p₀p₁ is the product of the primes p₀, p₁ of t
   M, the polynomials that kill inertia.
 
 Notions from other files:
-* `New.Data.E`: The field E = K(ζ), ζ a primitive root of unity of order q₁ = 3^c 2^s q₀, for the
+* `AdmissibleData.E`: The field E = K(ζ), ζ a primitive root of unity of order q₁ = 3^c 2^s q₀, for the
   exponent s of the data.
-* `New.Selmer.AbsGal`: The absolute Galois group of the field E of the data D: automorphisms of an
+* `Selmer.AbsGal`: The absolute Galois group of the field E of the data D: automorphisms of an
   algebraic closure of E fixing E.
 * `NumberFields.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`.
 * `GoodTwists.Selmer.IsConjSelfDualOfLevel`: R is conjugate self-dual, and at every place outside the level
@@ -50,27 +50,30 @@ in `TraceRelations`, which in turn bounds the coefficient of the Ribet element.
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
-namespace New.Selmer
-end New.Selmer
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
 namespace Selmer.IsLatticeIn
 end Selmer.IsLatticeIn
 
 @[expose] public section
 
+
+open Rows
+
 open GoodTwists
 
 open FiniteGL
 
-namespace New
+namespace GoodTwists
 namespace Selmer
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
-end New.Selmer
+end GoodTwists.Selmer
 namespace Selmer.IsLatticeIn
-open New.Selmer
+open Selmer
 end Selmer.IsLatticeIn
-namespace New.Selmer
+namespace GoodTwists.Selmer
 end Selmer
-end New
+end GoodTwists
 
 namespace GoodTwists
 namespace Selmer
@@ -158,7 +161,7 @@ lemma latticeVectorMap_spec {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
         -- `-Subalgebra.coe_val` keeps `O.val.val` in the form in which `hB` states it
         simp [← hB, L, matrixRep, mul_assoc, -Subalgebra.coe_val]
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- Let u be a lattice in R, that is, conjugate to R over ℚ̄_p. Then there is an injective map F
 from Oⁿ to ℚ̄_pⁿ that is semilinear for the inclusion `O.val.val` of O, sends the standard basis to
@@ -176,7 +179,7 @@ lemma _root_.Selmer.IsLatticeIn.exists_equivariant_embedding {u : Gal(Ω/E) →*
   let b := (basisFun (PadicAlgCl p) n).map B.toLin.toLinearEquiv
   exact ⟨latticeVectorMap B, b, latticeVectorMap_spec B hB⟩
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- Let u be a lattice in R over O, w a place of E above p, and 𝓕 a filter on the decomposition
 group at w that is coarser than `nearOne`, the filter of neighbourhoods of 1 pulled back from
@@ -194,7 +197,7 @@ lemma _root_.Selmer.IsLatticeIn.isAdmissible_localLattice {u : Gal(Ω/E) →* Ma
   exact .of_jointly_injective h_le (fun _ : Unit ↦ h_adm) (fun _ ↦ F)
     (fun _ ↦ .of_forall fun s ↦ F_mulVec s) fun x hx ↦ F_inj x (hx ())
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer Selmer.IsLatticeIn in
 open Selmer.IsLatticeIn in
 /-- Let u be a lattice in R over O and w a place of E above p. Let (s, m) be a Weil pair: s, in the
 decomposition group at w, acts on the residue field of ℚ̄_p as x ↦ x^(1/p^m). A polynomial kills (s,

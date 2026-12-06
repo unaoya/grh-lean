@@ -6,6 +6,7 @@ public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 
 @[expose] public section
 
+
 namespace SchurModule
 
 open Finset

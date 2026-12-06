@@ -32,6 +32,7 @@ open FormalSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
+
 open MvPowerSeries WithPiTopology IsLocalRing
 
 namespace ThetaFunction

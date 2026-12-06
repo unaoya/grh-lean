@@ -55,15 +55,17 @@ Translate a principal-level form on Y₀ and apply the good idempotent, with the
 chosen finite group as the normalizing factor.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
+open Selmer
+
 noncomputable section
 
-namespace New.Data
+namespace AdmissibleData
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The map `|𝖦| · e₀ ∘ ρ(s)` sends a form of principal level on `Y₀` to the image of
 the idempotent `e₀`. Here `ρ` is the principal-level action of the chosen finite group `𝖦`. -/
@@ -72,4 +74,4 @@ abbrev goodProjTranslate (s : D.chosenGL) :
       LinearMap.range ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀) :=
   ThetaLift.scaledCentralProjectionTranslate (D.principalRep (D.spaceY 0)) D.e₀ s
 
-end New.Data
+end AdmissibleData

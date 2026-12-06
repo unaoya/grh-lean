@@ -7,16 +7,16 @@ public import AutomorphicTheory.ThetaFunction.CMConstants.AdmissibleDataExistenc
 /-!
 # Admissible data exist at every large x
 
-For every large integer `x`, this file constructs the data `New.Data`. It builds the ranks and the
+For every large integer `x`, this file constructs the data `AdmissibleData`. It builds the ranks and the
 field, the places, the scales and the primes in turn.
 
 ## Main definitions and results
 
 * `CyclotomicTower.Parameters.IsAdmissibleData`: admissible data, with explicit values of the ranks and scales
   and any `b`-places and primes that have the required properties.
-* `New.eventually_exists_data_of_isAdmissibleData`: at every large `x` such data are the fields
-  (`New.Data.HasFields`) of the data `New.Data`.
-* `New.eventually_exists_data_with_common_place_ratio`: for large `x`, admissible data exist at every `x₁` in
+* `AdmissibleData.eventually_exists_data_of_isAdmissibleData`: at every large `x` such data are the fields
+  (`AdmissibleData.HasFields`) of the data `AdmissibleData`.
+* `AdmissibleData.eventually_exists_data_with_common_place_ratio`: for large `x`, admissible data exist at every `x₁` in
   the logarithmic window, with a single place-count ratio independent of `x₁`.
 
 Notions from other files:
@@ -55,7 +55,7 @@ Siegel–Walfisz theorem. That lemma needs an upper bound for the start of a win
 bound for `log N₋` is used as well.
 -/
 
-open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil ThetaFunction CyclotomicTower
 
 namespace CyclotomicTower.Parameters
 end CyclotomicTower.Parameters
@@ -66,7 +66,9 @@ end CyclotomicTower.Parameters.IsLargeScale
 
 @[expose] public section
 
-namespace New
+open Selmer
+
+section
 
 open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
@@ -75,7 +77,7 @@ open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 /-- The fields of the admissible data `D` are the given values, including the scale `x₁`. The arguments
 are those of `Parameters.IsAdmissibleData`. The heterogeneous equality `≍` is used where the type of
 a field depends on `D.towerExp`. -/
-structure Data.HasFields {P : Parameters} (D : Data P) (x x₁ m r s b : ℕ)
+structure AdmissibleData.HasFields {P : Parameters} (D : AdmissibleData P) (x x₁ m r s b : ℕ)
     (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)) : Prop where
   /-- The length of the prime sum is `x`. -/
   natX_eq : D.natX = x
@@ -101,13 +103,13 @@ structure Data.HasFields {P : Parameters} (D : Data P) (x x₁ m r s b : ℕ)
   piN_heq : D.piN ≍ β
 
 open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
-/-- The reduction data `D : Data P` with the given ranks, scales, levels, and defining integers. -/
+/-- The reduction data `D : AdmissibleData P` with the given ranks, scales, levels, and defining integers. -/
 
 noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P : Parameters} {x x₁ n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
     (h_adm : P.IsAdmissibleData x x₁ W m r s b T g α N β)
     (h_scale : P.IsLargeScale n (log x) W)
-    (hx₁_lower : 1e6 * log x ≤ log x₁) (hx₁_upper : log x₁ ≤ W) : Data P :=
+    (hx₁_lower : 1e6 * log x ≤ log x₁) (hx₁_upper : log x₁ ≤ W) : AdmissibleData P :=
   let bounds : AdmissibleFieldBounds P x x₁ m r s b W := by
     exact h_adm.toData_bounds h_scale hx₁_lower hx₁_upper
   { h_adm with
@@ -143,13 +145,13 @@ noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P :
     piMBar_mul_star := h_adm.α_mul_star, piN_mul_star := h_adm.β_mul_star }
 
 /-- For large `x` and `10⁶ log x ≤ log x₁ ≤ x^(ε/6)`, admissible data with scales `x, x₁`
-are the fields of a `D : Data P` with `x^ε ≤ D.logB ≤ x^ε + 1`. -/
-private theorem eventually_exists_data_of_isAdmissibleData (P : Parameters) {ε : ℝ} (hε : 0 < ε)
+are the fields of a `D : AdmissibleData P` with `x^ε ≤ D.logB ≤ x^ε + 1`. -/
+private theorem AdmissibleData.eventually_exists_data_of_isAdmissibleData (P : Parameters) {ε : ℝ} (hε : 0 < ε)
     (hε_lt : ε < 1 / 100) :
     ∀ᶠ x : ℕ in atTop, ∀ (x₁ m r s b : ℕ) (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K)
       (N : ℕ) (β : 𝓞 (P.E s)), 1e6 * log x ≤ log x₁ → log x₁ ≤ (x : ℝ) ^ (ε / 6) →
       P.IsAdmissibleData x x₁ ((x : ℝ) ^ (ε / 6)) m r s b T g α N β →
-      ∃ D : Data P, D.HasFields x x₁ m r s b T g α N β ∧ #D.bPlaces = #T ∧
+      ∃ D : AdmissibleData P, D.HasFields x x₁ m r s b T g α N β ∧ #D.bPlaces = #T ∧
         D.logB ∈ Set.Icc ((x : ℝ) ^ ε) ((x : ℝ) ^ ε + 1) := by
   filter_upwards [P.largeScaleRank_spec hε hε_lt] with x hx x₁ m r s b T g α N β hlo hhi h_adm
   let D := h_adm.toData hx hlo hhi
@@ -162,11 +164,11 @@ private theorem eventually_exists_data_of_isAdmissibleData (P : Parameters) {ε 
 `10⁶ log x ≤ log x₁ ≤ x^(ε/6)` gives data with `log b ≤ 2 x^ε`, `√x ≤ m` and
 `#Φ_a / #Φ_b = c`. The ranks and sparse places determine `c` before `x₁` is chosen.
 The former name `eventually_exists_data_at_natX₁` referred to the specified integer second scale. -/
-theorem eventually_exists_data_with_common_place_ratio (P : Parameters) {ε : ℝ}
+theorem AdmissibleData.eventually_exists_data_with_common_place_ratio (P : Parameters) {ε : ℝ}
     (hε : 0 < ε) (hε_lt : ε < 1 / 100) :
     ∀ᶠ x : ℕ in atTop, ∃ c ∈ Set.Ioc (0 : ℝ) ((x : ℝ) ^ ε),
       ∀ x₁ : ℕ, 1e6 * log x ≤ log x₁ → log x₁ ≤ (x : ℝ) ^ (ε / 6) →
-        ∃ D : Data P, D.natX = x ∧ D.natX₁ = x₁ ∧ D.logB ≤ 2 * (x : ℝ) ^ ε ∧
+        ∃ D : AdmissibleData P, D.natX = x ∧ D.natX₁ = x₁ ∧ D.logB ≤ 2 * (x : ℝ) ^ ε ∧
           √(x : ℝ) ≤ D.m ∧ (#D.aPlaces : ℝ) / #D.bPlaces = c := by
   let n := P.largeScaleRank ε
   have h_four : 4 ∣ P.q₀ * P.d := Dvd.dvd.mul_right (.trans (by norm_num) P.dvd_q₀) P.d
@@ -174,7 +176,7 @@ theorem eventually_exists_data_with_common_place_ratio (P : Parameters) {ε : �
     (tendsto_rpow_atTop (by positivity)).comp tendsto_natCast_atTop_atTop
   filter_upwards [P.largeScaleRank_spec hε hε_lt,
     hW.eventually (exists_prime_modEq_one_log_mem _ (n + 7) h_four),
-    eventually_exists_data_of_isAdmissibleData P hε hε_lt, eventually_ge_atTop 1]
+    AdmissibleData.eventually_exists_data_of_isAdmissibleData P hε hε_lt, eventually_ge_atTop 1]
     with x hx h_window h_data hx_one
   obtain ⟨m, r, s, T, h_card, h_exists⟩ := hx.exists_isAdmissibleData h_window
   have h_deg_pos : (0 : ℝ) < towerDeg s := Nat.cast_pos.2 <| by
@@ -197,4 +199,4 @@ theorem eventually_exists_data_with_common_place_ratio (P : Parameters) {ε : �
         (P.q₀.dvd_mul_right (towerDeg D.towerExp))
     rw [h_aPlaces, h_bPlaces, h_fields.towerExp_eq]
 
-end New
+end

@@ -46,7 +46,7 @@ Notions from other files:
 Source: undetermined.
 
 Part of the bound on the open cell for the Bessel integrals at a real place; see
-`New.BesselPoincare.LocalBesselSystems`. For fibre measures of the Gram map compare Siegel, Über die
+`BesselPoincare.LocalBesselSystems`. For fibre measures of the Gram map compare Siegel, Über die
 analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935).
 -/
 

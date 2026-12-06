@@ -13,6 +13,7 @@ open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields Un
 
 @[expose] public section
 
+
 /-!
 ## Tight frames in the lattice 𝔞₀
 

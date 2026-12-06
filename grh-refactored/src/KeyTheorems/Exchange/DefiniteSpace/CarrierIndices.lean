@@ -20,27 +20,27 @@ namespace Exchange
 open Equiv Matrix
 
 /-- The two blocks of the carrier space of signature `(2m, m)`.
-Formerly `New.Data.CarrierIndex`. -/
+Formerly `AdmissibleData.CarrierIndex`. -/
 abbrev CarrierIndex (m : ℕ) := Fin (2 * m) ⊕ Fin m
 
 /-- The indices of the definite space added to the padded rows.
-Formerly `New.Data.FlatIndex`. -/
+Formerly `AdmissibleData.FlatIndex`. -/
 abbrev FlatIndex (m : ℕ) := Fin (6 * m + 1)
 
 /-- The negative and positive padding at stage `j` of a chain of length `m`.
-Formerly `New.Data.PadIndex`. -/
+Formerly `AdmissibleData.PadIndex`. -/
 abbrev PadIndex (m j : ℕ) := Fin j ⊕ Fin (2 * m + (m - j))
 
 /-- The original rows, their padding, and the indices of the added definite space.
-Formerly `New.Data.FirstFactorIndex`. -/
+Formerly `AdmissibleData.FirstFactorIndex`. -/
 abbrev FirstFactorIndex (R : Type*) (m j : ℕ) := (R ⊕ PadIndex m j) ⊕ FlatIndex m
 
 /-- The positive padding, the added definite space, and the carrier.
-Formerly `New.Data.AddedIndex`. -/
+Formerly `AdmissibleData.AddedIndex`. -/
 abbrev AddedIndex (m j : ℕ) := Fin (2 * m + (m - j)) ⊕ FlatIndex m ⊕ CarrierIndex m
 
 /-- The carrier occupies the initial segment of the definite summand of the first factor.
-Formerly `New.Rows.carrierIndexToFlatFirstFactor`. -/
+Formerly `Rows.carrierIndexToFlatFirstFactor`. -/
 def carrierIndexToFlatFirstFactor (R : Type*) (m j : ℕ) :
     CarrierIndex m ↪ FirstFactorIndex R m j :=
   (finSumFinEquiv.toEmbedding.trans
@@ -84,7 +84,7 @@ theorem carrierSplittingSecondRowsFirst_apply_row {R : Type*} {r : ℕ}
   rfl
 
 /-- Extend the original signs by `-1` on the first padding block and `1` on the second.
-Formerly `New.Data.padSigns`. -/
+Formerly `AdmissibleData.padSigns`. -/
 abbrev padSigns {R : Type*} (m j : ℕ) (s : R → ℤˣ) : R ⊕ PadIndex m j → ℤˣ :=
   s ⊕ᵥ (-1 ⊕ᵥ 1)
 
@@ -105,7 +105,7 @@ theorem padSigns_inr_inr {R : Type*} (m j : ℕ) (s : R → ℤˣ)
   rfl
 
 /-- Move the carrier to the front of the sum and group the other indices as the
-first factor. Formerly `New.Data.regroupEquiv`. -/
+first factor. Formerly `AdmissibleData.regroupEquiv`. -/
 def regroupEquiv (R : Type*) (m j : ℕ) :
     R ⊕ Fin j ⊕ AddedIndex m j ≃ CarrierIndex m ⊕ FirstFactorIndex R m j :=
   ((sumComm ..).trans ((sumAssoc ..).trans
@@ -113,7 +113,7 @@ def regroupEquiv (R : Type*) (m j : ℕ) :
 
 /-- Number the original rows together with the negative padding. Split these numbers
 between the positive columns and the negative carrier block. The other blocks move to
-their positions in the sum without changing their internal order. Formerly `New.Data.posEquiv`. -/
+their positions in the sum without changing their internal order. Formerly `AdmissibleData.posEquiv`. -/
 def positiveColumnEquiv {R : Type*} {r : ℕ} (rowNumber : R ≃ Fin r)
     (m j positive : ℕ) (h : r + j = positive + m) :
     Fin (2 * m) ⊕ FirstFactorIndex R m j ≃ Fin positive ⊕ AddedIndex m j :=
@@ -138,7 +138,7 @@ def positiveColumnEquiv {R : Type*} {r : ℕ} (rowNumber : R ≃ Fin r)
 
 /-- List the original positive rows and the added rows before the negative rows.
 The first `j` negative rows are padding; the rest are the original rows after the positive block.
-Formerly `New.Data.signOrder`. -/
+Formerly `AdmissibleData.signOrder`. -/
 def signedBasisEquiv {R : Type*} {r : ℕ} (rowNumber : R ≃ Fin r)
     (m j positive : ℕ) (hj : j ≤ m) (hr : r + j = positive + m) :
     (Fin positive ⊕ AddedIndex m j) ⊕ Fin m ≃
@@ -195,21 +195,21 @@ theorem signedBasisEquiv_apply_neg_of_le {R : Type*} {r m j positive : ℕ}
 
 /-- Select the negative row of number `i` after padding. The first `j` rows are in the negative
 padding block, and the others are numbered `k + i - 1` in the original basis. Formerly
-`New.Data.negIndex`. -/
+`AdmissibleData.negIndex`. -/
 def paddedNegativeRow {R : Type*} (m j k : ℕ) (rowAt : ℕ → R) (i : Fin m) :
     R ⊕ PadIndex m j :=
   if hi : (i : ℕ) < j then Sum.inr (Sum.inl ⟨i, hi⟩)
   else Sum.inl (rowAt (k + i - 1))
 
 /-- Select a row of the minor starting at height `h`. Use the original positive rows until their
-rank is reached, then use the positive padding block. Formerly `New.Data.posRowIndex`. -/
+rank is reached, then use the positive padding block. Formerly `AdmissibleData.posRowIndex`. -/
 def paddedPositiveRow {R : Type*} (m j positive : ℕ) (rowAt : ℕ → R)
     (h : ℕ) (i : Fin (2 * m)) : R ⊕ PadIndex m j :=
   if h + (i : ℕ) < positive then Sum.inl (rowAt (h + i))
   else Sum.inr (Sum.inr (i.castAdd (m - j)))
 
 /-- Put a unit row in column `h + a` when that column is below the positive rank.
-Otherwise put the row in the positive padding block. Formerly `New.Data.constantRowUnitColumn`. -/
+Otherwise put the row in the positive padding block. Formerly `AdmissibleData.constantRowUnitColumn`. -/
 def constantRowUnitColumn (m j positive : ℕ) (h : Fin positive) (a : Fin (2 * m)) :
     Fin positive ⊕ AddedIndex m j :=
   if ha : (h + a : ℕ) < positive then Sum.inl ⟨h + a, ha⟩
