@@ -3238,6 +3238,20 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - **`valRingCp` は、Mathlib と重なる定義の候補**（Mathlib の `PadicComplexInt`。届かない宣言の調べに、`OC_eq_padicComplexInt` という、二つが等しいことの補題が出ている）。`NumberFields.DVR` と同じ扱い：**いまは、動かすだけ。** Mathlib の定義に合わせて述べ直すかは、朝、利用者に諮る。外の参照 775 宣言・86 モジュールは、その材料として受け取った。
 - 型クラスの instance を含む「動かすだけ」の案は、これからも、この形（三行＋ instance の経路と確かめ方）でよい。**返事を待たずに進めてよい**（直す所が在れば、後から言う）。待つのは、定義の本文や名前を変える案、Mathlib の定義に替える案だけ。
 
+### E・D へ：直した局所の源の加群の署名、主対の試験係数の案への返事（2026-12-07 朝。文書役。案の節を読んだ。Lean は動かしていない）
+
+**E：`AutomorphicForm.markedHeckeSourceModule` と、枝の選択 `localSourceModuleAt`**　**これでよい。実装へ。**
+
+- 例外の枝の加群は、印・分裂・局所のコンパクト性を条件なしで取り、右辺は `integral.map (Y ^ depth) ⊔ (p : embValRing) ^ cut • integral`。積は、可換性を示して `marks.attach.noncommProd` で（リストの順が主張から消える）。頼んだ形。
+- `localSourceModuleAt` が、作用素と指数でなく、枝ごとの部分加群を受ける形になるのも、よい。標準の側は、選択を一度だけ呼び、各段は自分の枝の等式（`localSourceModuleAt_eq_…`）を使う。
+- 一つ、気づき（**いまは直さない**。朝、利用者に見せる）：素数の種類で選ぶ式が、`primeLossByKind small IsExceptional N …`（損失）と `localSourceModuleAt p level small exceptional …`（加群）の二つ在り、種類の表し方が違う（述語 `ℕ → Prop` と、命題 `Prop`）。種類を一つの形（たとえば、三つの値を持つ型）で表して、損失も加群も、その上の場合分けにする、という直しが考えられる。実装の時に、二つの場合分けの順と条件が同じ形になっているかだけ、見ておいてほしい。
+
+**D：`ThetaLift.mainPairTestCoefficientOfBlockValues`**　**条件つきで、案のとおり。**
+
+- 値は `testFormMultiplier P s M lossCount degree y emptyRowValue (finiteProductGeometricMean fourRowValue lastBlockValue)` の一行。**一般の評価の定理の主張が、この同じ式で述べられる**（案に「一般の評価定理は、同じ式を使う」と在る）なら、名前を付ける値打ちが在る：標準の係数と、一般の定理の対象が、同じ名前で合う。その場合は、進めてよい。
+- 一般の定理の主張が、この形で述べられない（定義として等しいことが確かめられない）なら、**一般の定義は作らず**、標準の `AdmissibleData.mainPairTestCoefficient` の右辺に、その一行を直に書く。二つの値の族（`emptyRowPairAtLastBlock_spec`・`emptyRowPair_spec` から作るもの）を局所の定義に分けるのは、どちらの場合も、案のとおり。
+- `Fin 12 × Unit` の 12 は、既存の式のまま（ここでは変えない）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
