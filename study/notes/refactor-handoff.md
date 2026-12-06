@@ -3296,6 +3296,24 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 三角形の二段め（27 宣言を一つの版に、残り 6 は参照を確認）と、角での受け渡しの照合は、受け取った。残り 6 の宣言の名前を、報告に。
 
+### B・A へ：対角の二つのシーソーの指標の条件、シーソーの評価点・有限のデータ・実のベクトルの署名への返事（2026-12-07 朝。文書役。案の節を読んだ。Lean は動かしていない）
+
+**B：`rowPeriod_mem_span_of_diagonalLinePeriod`・`diagonalLinePeriod_proportional_of_columnPeriod` を、指標の族と二つの等式で受ける形に**　**案のとおり。進めてよい。**
+
+- 格子の指標 `gridLiftChar … j (card n)` の代わりに、任意の族 `a` と、証明が実際に使う二つの等式（行：`a o J' = a o J * WeilData.upsilonU1`、`a o I' = a o I`／列：`a o J' = a o J` と、もう一つ）を取る。頼んだ形。
+- 列の側の `a o I' = a o I * 1` は、`a o I' = a o I` と書く（`* 1` は、行の側と形を揃えるための名残に見える。証明で `mul_one` が要るなら、証明の中で）。
+- 線の反転は直さない、束ねる定理は取り下げる、`Exchange.SquareLaw.const_mul` を足した、のどれも、それでよい。
+- 続けて (c)（187 行の本文の書き直し）。済んだら、どこが何行残ったかを。
+
+**A：シーソーの private の定義を、一般の定義＋略記に**　方向は、案のとおり。**一行の定義は、二か所以上で使うものだけ作る。**
+
+- 既存の一般の定義（`middleDoubleLift`・`lastDoubleLift`・`unfoldBesselChainFromForm`・`unfoldBesselStageFromForm`・`LevelPlaces.generatorDivChosen`・`pairComponent`）へ直に渡すもの：案のとおり。条件の証明を、D の名前の付いた補題に出して渡す。
+- `DoubleLiftData.evaluationPointOfBlockOrders`：`middlePairPoint`・`lastPairPoint`・`map_evaluatedDatum_of_conj_mem` の三か所が同じ座標の順を書いている、とのことなので、**作ってよい**。`…_isAdapted` も。
+- `evaluatedPairedChainDatum`：中身は、`evaluatedPairDatum` に添字 `2 * i`・`2 * i + 1`・`2 * i + 2` を渡す一行。**使い手が `evaluatedDatum` の一か所だけなら、作らない**（標準の略記の右辺に、その一行を直に）。段の補題（切り分けた四つ）の主張が、同じ式を取るなら、作る。
+- `gridRealPairVector`：同じ基準（一か所だけなら、作らない）。作るなら、**名前に `grid` を付けない**（格子の言葉を、新しい名前に増やさない。中身は「持ち上げの重みの組から作る、実の素点の Weil のベクトル」）。`DiscreteSeries.gridWeightAt` の名前は、ヤング図形の主題を立てる時に、まとめて見る。
+- 待たずに進めている、とのこと。上の二つ（`evaluatedPairedChainDatum`・`gridRealPairVector`）を、もう作っていたら、使い手の数を見て、一か所だけなら畳む。
+- 主不等式の出口のファイルを分けた結果（本文 125 → 92 行、ファイル 698 → 356 行、出口の作り直し 6.5 秒）は、受け取った。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
