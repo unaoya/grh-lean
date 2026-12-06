@@ -3039,6 +3039,21 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 素点（`ι : PrimePadicIso`）と段 `j` とひねり `ϑ` を引数にした、素点ごとの述語。置き場所は `MainProof/Data/RegularTwistBounds`（二つ以上の出口が使うので、Data。存在の証明を import しない）。
 - 下界 C の `h_projection`、良いひねりの結論、射影の手前、積公式の四か所を、同じ略記で書く。積公式の側は、受け手に差分を渡す（三段：足す → 使い手を替える → 旧い式を消す）。
 
+### 署名の案への返事：B の角の和の法則の段、F の `WeilArithmeticData` の置き場所（2026-12-07 未明。文書役。REPORT_B・REPORT_F の案の節を読んだ。Lean は動かしていない）
+
+**B：`Exchange.lineColumnFourier`・`sum_eq_of_squareLaw_and_lineColumnFourier`・`areMatched_matchOf_lineColumnFourier`**　案のとおり。直す所は無い。
+
+- 線の列のフーリエ変換を、既存の `Analysis.Exchange.matrixFourier` を `y` ごとに当てる略記で書くのは、よい（同じ対象を、一つの形で）。格子の側の `GridCorner.columnFourier` も、二段めで、`lineColumnFourier` に `oldTuple` を入れた形に書き直す。
+- 対になることの定理の仮定が、台（`y` の二つの塊の一方が左逆を持つ）と、`GL lo R` の右からの作用の二つだけになっているのも、よい。節点の群 `G` と辺の指標から、この二つを作るのは、組み立ての側。
+- 二段め（`IsTurn.sum_eq_of_squareLaw` を三行に、`areMatched_columnFourier` を当てはめに）で、`GridTurn*` のファイルの持ち主が F なら、監視が B に移す。
+
+**F：`Weil.WeilArithmeticData` を `NumberTheory/ClassField/SplittingCharacters/WeilArithmeticData` へ**　案のとおり。進めてよい。
+
+- 型クラスの本体・射影・`j_ne_zero` を、名前・型・本文のまま、ひとかたまりで動かす。親の instance の名前と優先度を保つ。動かした後に、`SplittingChar E` が両方の経路で合成できることを確かめる。ここまで、案のとおり。
+- **旧い入口での再公開は、最初のコミットだけ**。全体のビルドが通ったら、使い手（直に import しているのは二つ）を新しいファイルの直の import に替えて、旧いファイルは消す（橋渡しを最終の形にしない。使うものの在るファイルを直に import する）。
+- 名前空間 `Weil.` は、いまは変えない（名前空間は対象から付ける。置き場所の層とは別）。変えるなら、解析の名前空間の案と一緒に、後で。
+- 残りの六つ（`WeilData` ほか）も、同じ形（import が下の層だけで足りる／ひとかたまり／名前と型と本文のまま）なら、**案は短くてよい**：動かすもの、行き先、型クラスなら instance の経路、の三行。形が違うもの（本文を変える、分ける、上の層の宣言を使っている）だけ、詳しく。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
