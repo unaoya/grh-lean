@@ -25,9 +25,9 @@ def lane(m):
         return 'E'   # 12-06 09:00 に、C から（途中の 18 件。使い手が上界の側）
     if m.startswith('New.NumberTheory.Levels'):
         return 'A'   # 12-06 04:50 に、D から（D は出口に集中）
-    if m in ('New.LowerBound.ChainDeterminants.TriangleLifts', 'New.LowerBound.ChainDeterminants.ChainGramForms',
+    if m.startswith('New.LowerBound.GridPaths') or m in ('New.LowerBound.ChainDeterminants.TriangleLifts', 'New.LowerBound.ChainDeterminants.ChainGramForms',
              'New.LowerBound.ChainDeterminants.FirstTriangleLift'):
-        return 'B'   # 12-06 04:50 に、D から
+        return 'F'   # 12-06 16:55 に、B から（人が決めた。B は生成の本体に集中）。その前は   # 12-06 04:50 に、D から
     if m.startswith('New.NumberTheory'):
         return 'A'
     if m.startswith(('New.UpperBound.Seesaw', 'New.UpperBound.Size')) or m in (
