@@ -3231,6 +3231,13 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - `mainPairLastBlockRank_bounds` → `twelve_le_mainPair_z`・`mainPairLastBlockRank_le_t`：よい。
 - `not_isChosen_of_N_mem` を二つの非所属に分ける案は、B に渡す（三段で）。
 
+### F へ：`NumberFields.valRingCp` を基礎の層へ下ろす案への返事（2026-12-07 朝。文書役。案の節を読んだ。Lean は動かしていない）
+
+**案のとおり。進めてよい（動かすだけ）。** 名前・型・本文のまま、補題五つと instance 五つをひとかたまりで。instance の経路（`ValuationRing`・`IsFractionRing`・`IsIntegrallyClosed` → `IsLocalRing`・局所化の `Module.Flat`）を保ち、動かした後に五つの `inferInstance` と全体のビルドで確かめる。再公開は最初のコミットだけで、通ったら使い手を直の import に。
+
+- **`valRingCp` は、Mathlib と重なる定義の候補**（Mathlib の `PadicComplexInt`。届かない宣言の調べに、`OC_eq_padicComplexInt` という、二つが等しいことの補題が出ている）。`NumberFields.DVR` と同じ扱い：**いまは、動かすだけ。** Mathlib の定義に合わせて述べ直すかは、朝、利用者に諮る。外の参照 775 宣言・86 モジュールは、その材料として受け取った。
+- 型クラスの instance を含む「動かすだけ」の案は、これからも、この形（三行＋ instance の経路と確かめ方）でよい。**返事を待たずに進めてよい**（直す所が在れば、後から言う）。待つのは、定義の本文や名前を変える案、Mathlib の定義に替える案だけ。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
