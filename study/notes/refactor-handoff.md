@@ -3076,6 +3076,31 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **`SchurModule.sum_heightOneColumns_columnCountsAt_filterPreimage`**　案のとおり。進めてよい。有限集合と写像だけを取る等式で、例外の素数の側は `inducedPlace` と `D.fullMark` を渡すだけ。衝突の和は、既存の事実で。
 
+### 署名の案への返事：B の角の条件と周期の受け渡し、D の第一因子の二件、E の図形の比較、C の 11 宣言（2026-12-07 未明。文書役。REPORT_B・C・D・E の案の節を読んだ。Lean は動かしていない。数学の選択が要るものは無い、と判断した）
+
+**B：`GridCorner.HasDisjointTurnEdges`・`HasCompatibleTurnSides`・`HasDisjointTurnEdges.sum_eq_of_transported_forms`**　案のとおり。進めてよい。
+
+- `IsTurn` を、道の条件（辺が重ならない）と、角の中身の条件（縦の辺、向かい合う辺の指標、`Ṽ` と `V'` での群の働き方）に分け、和を分ける所は前者だけを読む。頼んだ形になっている。`IsTurn` を二つの継承で残すのも、よい（組み立ての側の述語）。
+- 周期の受け渡しの共通の一手を、`first`（前の道が運んだもの）・`last`（後の道と線の行が決める汎関数）・`oldMove`・`newMove` で述べ、非対角（`T = Empty`）と対角（`T = Unit`）を一つの定理にするのも、頼んだ形。前後の道が残りの辺にだけ依ること、二つのシーソーは、それぞれの組み立ての側。
+- 一つだけ：`updateLow_spec` の主張の `let g' := c.updateLow g k` は、ついでに外す（`c.updateLow g k` を直に書く。四か所）。
+- **三角形の二段め**：正方形の定理と角が入ったので、待ちを解く。ただし、`ChainGramForms.lean` の古い 33 宣言（`GridTriangles.lean` に同じ名前の private の写しが在り、出口はそちらを通る）を、二段めの中で片付ける：一方を消して、一つの版に。どちらを残すかは、置き場所の決まり（一般の定理は公開で、主題のファイルに）で。消す前に、ソースでの名指し（`simp [..]`・`rw [..]`）を確かめる。
+
+**D：第一因子の二つの核の評価の共有、有限・無限の評価を別々に述べる案**　どちらも、案のとおり。進めてよい。
+
+- 有限の素点の評価（`weylGauge … ≤ 1`。一つの素数 `p` について。円板の半径・類数・次数と鈎の長さの上界・共役のノルムを使わない）と、無限の素点の評価（`weylNormSq … ≤ B`。一つの共役 `φ` について。基底の整性・法・安定化群の位数・素数 `p` を使わない）を、**それぞれが使う仮定だけで**述べる。先の返事の「分けられるなら、分ける」の形。素点ごとの主張になっているのも、よい。
+- 二つの private の補題を新しいモジュールに出して、`import all` を外すのも、よい。持ち主（C か）に差分を渡す時は、三段（足す → 使い手を替える → 旧いものを消す）で。
+
+**E：`ThetaFunction.gammaPrime_mul_le_div_of_two_mul_le`、`ThetaFunction.columnBoxOverlapBound_zero_le_of_ne_placeClass`**　案のとおり。進めてよい。
+
+- 一つめは、`1 / (p - 1) ≤ 2 / p` で丸める一歩に名前を付けるもの。丸めが一か所（この補題）に集まるなら、よい。**標準の側で、同じ丸めを別の形でもう一度していないか**を、付け替えの時に見てほしい（在れば、この補題に寄せる）。
+- 二つめの仮定に三度出る `columnCountsAt k t gap firstWeight (firstRowExcessAt aPlaces a)` は、一般の定理なので、そのままでよい（`D.liftColumnCounts` は標準の側の略記）。
+- 公開の標準の評価の右辺 `5 * D.f * D.a / p` は、変えない。列・重なり・ジェット・誤差の四つの上界を、段ごとに別々に扱う、は案のとおり。
+
+**C：標準のデータを取る `ThetaLift.Rows` の 11 宣言**　**名前空間を `AdmissibleData` に替える**（最後の名前はそのまま。`D.hookNumberMinus`、`D.GluingLattices`、`D.firstFactorSeries` のように、点の記法で呼べるように）。主張と本文は変えない。使い手の付け替えは、三段で。
+
+- ただし、`firstFactorSeries`・`firstFactor`（と、`exchangePair`・`thirdExchangeKernel`）は、監視から「一般の定義＋略記に」の署名の案を頼んである。その案の中で、一般の定義は `ThetaLift.Rows`（か `Exchange`）に、標準の略記は `AdmissibleData` に、と分ける。名前空間だけを先に替えて、二度手間にしない。
+- `Selmer.projectionDenominatorValuationBound`（`MainProof/Data/RegularTwistLogBounds`）は、持ち主（D か）が、同じ基準で見る：D を取るなら `AdmissibleData` へ、取らないなら下の層へ。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
