@@ -3061,6 +3061,21 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 中に出る法 `(LevelPlaces.ofFamilyAndFinset chosen Q h_apart).levelModulus e` は、B が、正方形の定理（`Exchange.exists_squareLaw_hasAbsUpToNormPower_of_isEdgeFamily`）のために、一般の層で名前を付ける所。**同じ名前を使う**。先に入った側の名前に、後の側が合わせる。B と重ならないよう、監視に順を見てもらう。
 - 名前の `Chosen` は、D の言葉（選んだ素点）から来ている。いまは、既存の補題の名前に合わせておく。名前の直しの回で、まとめて見る。
 
+### E へ：A(b) の素数の種類ごとの段、例外の素数の高さ一の列の署名の案への返事（2026-12-07 未明。文書役。案の節と、`AdmissibleData.allowedLoss` の定義（`primeLossByKind` で、通常・例外・水準の三つの損失を分ける）を、印 snap-20261207-2 で読んだ。Lean は動かしていない）
+
+**A(b) の三つの段（`exists_ramifiedSourceCoordinates_at_levelPrime`／`…_at_exceptionalPrime`／`…_at_ordinaryPrime`）**　分け方、置き場所（出口の側のフォルダの三つのファイルと `SourceCoordinates.lean`）、共通の略記は、案のとおり。**結論の形を一つ直してから、実装へ。**
+
+1. **結論の上界を、種類ごとの量で述べる**。案は、三つとも共通の `ι.prime ^ (D.allowedLoss ι.prime * finrank)` で結んでいる。これだと、段の定理を読んでも、その種類で実際に何が出るのかが見えない（決まり 7.3.2：素数は種類で分けて評価する。一律の式にまとめるのは、最後に一度）。
+   - 水準の素数：`D.levelPrimeLoss` で。
+   - 例外の素数：`D.exceptionalPrimeLoss p` で。
+   - 通常の素数：説明に「余長 0」と在る。そのとおりなら、結論は `colengthNorm … ≤ 1`（または、等式）。`ordinaryPrimeLoss` を持ち出さない。
+   - 三つを `D.allowedLoss` の一つの式にまとめるのは、出口（A(b) の本文）で、`primeLossByKind` の場合分けを一度だけ開いて。
+2. 仮定の `hm : p ∈ D.smallNonsplitPrimes ∧ D.IsExceptional p` と、その否定は、`primeLossByKind` の場合分けと同じ形・同じ順にする（出口で、場合分けと段の仮定が、そのまま合うように）。
+3. 三つの段の中身（Up 作用の所属と整性、印の付いた Hecke 積の余長、恒等点の整座標）が、D を取らない一般の定理（下の層）の当てはめになっているかを、実装の時に見てほしい。段の補題の本文が 60 行を超えるなら、一般の定理に出せる部分が残っている印。
+4. 出口の型は同じ、を、付け替えの前後で確かめる。出口のファイルと三つの段のファイルの、作り直しの秒数を報告に。
+
+**`SchurModule.sum_heightOneColumns_columnCountsAt_filterPreimage`**　案のとおり。進めてよい。有限集合と写像だけを取る等式で、例外の素数の側は `inducedPlace` と `D.fullMark` を渡すだけ。衝突の和は、既存の事実で。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
