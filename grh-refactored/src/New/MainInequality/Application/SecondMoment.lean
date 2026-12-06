@@ -1,13 +1,72 @@
 module
 
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
-public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
-public import New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
+public import AutomorphicTheory.AutomorphicForm.General.TraceTupleIdempotent
+public import Foundations.LinearAlgebra.TraceEigenspaceProjection
+public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
+public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAction
+public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
+public import MainProof.Data.PrincipalForms
+public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalHeckeActions
+public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
+public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
+public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
+public import MainProof.Data.ChosenResidueGroupOrders
+public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
+public import MainProof.Data.Size
+public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
+public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.TargetParameter
+public import MainProof.Data.TwistLevelPlaces
+public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import AutomorphicTheory.ThetaLift.Weil.Seesaw
+public import MainProof.Data.RowIndices
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import MainProof.Data.LiftRanks
+public import MainProof.Data.SourceLevel
+public import MainProof.Data.SourceFormSpace
+public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
+public import Representations.SchurModule.GLn.Branching.IntegralMap
+public import AutomorphicTheory.Weil.DualPair.LevelModulus
+public import MainProof.Data.ChosenLevel
+public import New.Setting.Sizes.ResidueCharacterOrder
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import Representations.FiniteGL.Shintani.LabelCharacters
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
+public import Representations.SchurModule.YoungDiagram.Weights.Weights
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
+public import Representations.UnitaryGroups.Weil.Periods.Grading
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
+public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
+public import AutomorphicTheory.Weil.DualPair.WeilAction
+public import New.LowerBound.SpanningAuxiliaryForms.Parameters
+public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
+public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
+public import KeyTheorems.PoincareMap.SiegelWeil.Mass
+public import KeyTheorems.PoincareMap.SiegelWeil.PrincipalLevelDimension
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.CuspidalComparison
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.CuspidalType
-public import New.ThetaLift.SingleLifts.LiftHeckePolynomials
-public import New.BesselPoincare.NearIsometry
-public import New.ThetaLift.SingleLifts.ParamWOrdering
+public import AutomorphicTheory.ThetaLift.SingleLifts.LiftHeckePolynomials
+public import KeyTheorems.PoincareMap.BesselPoincare.NearIsometry
+public import KeyTheorems.PoincareMap.BesselPoincare.Map
+public import MainProof.Data.BesselFillingBounds
+public import MainProof.Data.PoincareMap
+public import AutomorphicTheory.ThetaLift.SingleLifts.ParamWOrdering
 public import KeyTheorems.PoincareMap.SecondMoment
 
 /-!
@@ -24,83 +83,71 @@ open Exchange
 
 open PoincareMap
 
+namespace PoincareMap.BesselSeriesData
+
+open Finset Fintype
+
+/-- The target dimension bound cancels the formal degree and unitary mass
+in the second moment of the scaled Poincaré map. -/
+theorem rank_mul_secondMoment_le_of_card_mul_degree_mass
+    {E : Type} [Field E] [CMType E] {shape : Shape} (S : BesselSeriesData E shape)
+    {Γ T : Type} [Group Γ] [Fintype Γ]
+    [NormedAddCommGroup T] [InnerProductSpace ℂ T] [FiniteDimensional ℂ T]
+    (ρ : Representation ℂ Γ T)
+    (L : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] T) {rank : ℕ}
+    (h_rank : (rank : ℝ) ≤ card Γ * S.besselDegree * mass E shape.r)
+    (h_moment : ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
+      secondMomentFactor S.b * S.mainSecondMoment)
+    {ε : ℝ} (hε : secondMomentFactor S.b - 1 ≤ ε) :
+    rank * ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
+      card Γ * ((1 + ε) * Module.finrank ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)) ^ 2) := by
+  rw [finrank_source_eq_sourceDim]
+  have h_deg : 0 < S.besselDegree := S.besselDegree_pos
+  have h_mass : 0 < mass E shape.r := mass_pos E shape.r
+  calc _ ≤ (card Γ * S.besselDegree * mass E shape.r) *
+        (secondMomentFactor S.b * S.mainSecondMoment) :=
+      mul_le_mul h_rank h_moment (by positivity) (by positivity)
+    _ = card Γ * (secondMomentFactor S.b * S.sourceDim ^ 2) := by
+      rw [mainSecondMoment]
+      field
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right (by linarith only [hε]) (by positivity)) (Nat.cast_nonneg _)
+
+/-- Reindexing the chosen-place residue group along an isomorphism preserves the
+Hilbert–Schmidt second moment. The amplitude-block estimate applies to the
+pullback of the representation. -/
+theorem sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv
+    {E : Type} [Field E] [CMType E] [WeilData E] {shape : Shape}
+    (S : BesselSeriesData E shape) [S.HasLevelAndSizeBounds]
+    {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+    {Γ : Type} [Group Γ] [fintypeResidue : Fintype Γ] (e : S.ResidueGL ≃* Γ)
+    (ρ : Representation ℂ Γ V)
+    (L : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V)
+    (h_blocks : S.HasAmplitudeBlocks (.comp ρ e.toMonoidHom) L)
+    (h_bounds : S.HasBesselLocalBounds)
+    (h_unitary : ∀ s (x y : V), inner ℂ (ρ s x) (ρ s y) = inner ℂ x y) :
+    ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
+      secondMomentFactor S.b * S.mainSecondMoment := by
+  refine le_of_eq_of_le (Eq.symm ?_)
+    (h_blocks.sum_hilbertSchmidtNorm_sq_le h_bounds (fun s x y ↦ h_unitary (e s) x y))
+  exact Finset.sum_equiv e.toEquiv (by simp) (fun _ _ ↦ rfl)
+
+end PoincareMap.BesselSeriesData
+
 namespace New.Data
 
 variable {P : Parameters} (D : Data P)
 
 section TargetDimension
 
-/-- The dimension of the good forms on `Y₀` is at most the order of `D.chosenGL` times
-the formal degree product `D.filling.besselDegree` and the mass `mass D.E D.r`. -/
-theorem targetDim_le_card_mul_besselDegree_mul_mass :
-    D.targetDim ≤ Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r := by
-  -- The target has the dimension of the good forms on `D.spaceW D.m`, which are among the forms
-  -- of principal level there.
+/-- The product of the formal degrees of the standard weight equals the
+degree of the discrete-series Bessel filling. -/
+theorem prod_formalDegree_paramW_eq_filling_besselDegree :
+    ∏ v, (toHCParam 1 (D.paramW v)).formalDegree = D.filling.besselDegree := by
   have h_wt := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
-  -- both degrees are given by Weyl's dimension formula
-  have h_deg : ∏ v, (toHCParam 1 (D.paramW v)).formalDegree = D.filling.besselDegree := by
-    simp [BesselSeriesData.besselDegree, (D.filling_fits.isDiscreteSeriesBessel _).deg_eq,
-      Orbital.harish_chandra_degree_and_orbital, h_wt.hasGap]
-  calc (D.targetDim : ℝ)
-      = Module.finrank ℂ (D.GoodForm (D.spaceW D.m)) :=
-        mod_cast D.targetDim_eq_finrank_goodForm_spaceW ⟨D.m, D.nat_le_of_hasLogBound, le_rfl⟩
-    _ ≤ Module.finrank ℂ (D.PrincipalForm (D.spaceW D.m)) := mod_cast Submodule.finrank_le _
-    _ = Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r := by
-      rw [D.finrank_principalForm_spaceW, h_deg, mul_right_comm]
+  simp [BesselSeriesData.besselDegree, (D.filling_fits.isDiscreteSeriesBessel _).deg_eq,
+    Orbital.harish_chandra_degree_and_orbital, h_wt.hasGap]
 
 end TargetDimension
-
-section Spreading
-
-open Module Submodule Filling BesselSeriesData Fintype
-
-/-- **Second moment.** For the scaled Poincaré map `P = D.filling_fits.scaledPoincare`, the sum over `s` in
-`Ḡ = D.chosenGL` of the squared Hilbert–Schmidt norm `hilbertSchmidtNorm` of `P* s P` is at most
-`secondMomentFactor b` times `D.filling.mainSecondMoment = D_X² / (deg · mass_r)`, where `D_X` is
-the dimension of the source. -/
-theorem sum_hilbertSchmidtNorm_scaledPoincare_sq_le [Fintype D.chosenGL] :
-    let L : _ →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) := D.filling_fits.scaledPoincare
-    ∑ s : D.chosenGL,
-      hilbertSchmidtNorm (L.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ L) ^ 2 ≤
-      secondMomentFactor D.b * D.filling.mainSecondMoment := by
-  intro L
-  -- The bound holds for the group with the chosen places sorted by primes; uncurry the index.
-  have h_blocks : D.filling.HasAmplitudeBlocks
-      (D.filling.levelRepresentation (D.principalRep (D.spaceY 0))) L :=
-    D.filling_fits.hasAmplitudeBlocks_scaledPoincare
-  refine le_of_eq_of_le (Eq.symm ?_)
-    (h_blocks.sum_hilbertSchmidtNorm_sq_le
-      D.filling_hasBesselLocalBounds (fun s x y ↦ Space.inner_formRep ..))
-  let e : D.filling.ResidueGL ≃* D.chosenGL := D.filling.residueGLMulEquivChosenGL
-  refine Finset.sum_equiv e.toEquiv (by simp) fun s _ ↦ ?_
-  exact congrArg
-    (fun T : D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) ↦
-      hilbertSchmidtNorm (L.adjoint ∘ₗ T ∘ₗ L) ^ 2)
-    (D.filling.levelRepresentation_apply (D.principalRep (D.spaceY 0)) s)
-
-/-- The second moment with the bound for the dimension of the target: `D.targetDim` times the sum
-over `s` in `D.chosenGL` of `‖L* s L‖²` is at most
-`#D.chosenGL secondMomentFactor D.b D.filling.sourceDim²`. Here `L = D.filling_fits.scaledPoincare` is the Poincaré
-map times `D.filling.poincareScale`, and `L*` is its adjoint. `‖·‖` is the Hilbert–Schmidt norm, `D.b` is
-the scale `b` of the data, and `D.filling.sourceDim` is the dimension of the source. -/
-lemma targetDim_mul_sum_hilbertSchmidtNorm_sq_le [Fintype D.chosenGL] :
-    let L : _ →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) := D.filling_fits.scaledPoincare
-    D.targetDim * ∑ s : D.chosenGL,
-      hilbertSchmidtNorm (L.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ L) ^ 2 ≤
-      card D.chosenGL * (secondMomentFactor D.b * D.filling.sourceDim ^ 2) := by
-  intro L
-  -- The factor `deg · mass_r` in the bound for the dimension cancels the denominator of
-  -- `mainSecondMoment = D_X² / (deg · mass_r)`.
-  have h_deg : 0 < D.filling.besselDegree := D.filling.besselDegree_pos
-  have h_mass : 0 < mass D.E D.r := mass_pos D.E D.r
-  calc _ ≤ (Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r) *
-        (secondMomentFactor D.b * D.filling.mainSecondMoment) :=
-      mul_le_mul D.targetDim_le_card_mul_besselDegree_mul_mass
-        D.sum_hilbertSchmidtNorm_scaledPoincare_sq_le (by positivity) (by positivity)
-    _ = _ := by
-      rw [mainSecondMoment, Shape.r, card_rowIndex, Nat.card_eq_fintype_card]
-      field
-
-end Spreading
 
 end New.Data

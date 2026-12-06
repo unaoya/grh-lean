@@ -39,7 +39,7 @@ Notions from other files:
 Source: new. The finite square law behind the commuting squares of theta lifts, shown for this
 proof.
 
-See `New.LowerBound.Exchange.OneSquare` and `New.LowerBound.ChainDeterminants.ChainGramForms` for related work.
+See `New.LowerBound.Exchange.OneSquare` and `KeyTheorems.ChainVolume.ChainDeterminants.ChainGramForms` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil

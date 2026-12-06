@@ -23,6 +23,13 @@ noncomputable section
 
 namespace ThetaLift.Seesaw
 
+/-- The two composites give a common seesaw scale when each twist has a
+suitable chain datum and the two values differ by that scale. -/
+def SeesawScaleOfComposites {Twist Translation Source Terminal : Type*} [SMul ℂ Terminal]
+    (lower : Twist → Source → Terminal) (upper : Twist → (Translation →₀ ℂ) → Source → Terminal)
+    (isChainDatum : Twist → (Translation →₀ ℂ) → Prop) (scale : ℂˣ) : Prop :=
+  ∀ θ, ∃ Ψ, isChainDatum θ Ψ ∧ ∀ φ, lower θ φ = (scale : ℂ) • upper θ Ψ φ
+
 /-- One complex unit works for every twist if each twist admits integral, invariant
 coefficients realizing the equality of the two compositions. -/
 def SeesawScale {Twist Translation Source LowerStart UpperEnd LowerEnd : Type*}
@@ -32,8 +39,8 @@ def SeesawScale {Twist Translation Source LowerStart UpperEnd LowerEnd : Type*}
     (upper : Twist → (Translation →₀ ℂ) → Source → UpperEnd)
     (restrict : UpperEnd →ₗ[ℂ] LowerEnd)
     (isChainDatum : Twist → (Translation →₀ ℂ) → Prop) (scale : ℂˣ) : Prop :=
-  ∀ ϑ, ∃ Ψ, isChainDatum ϑ Ψ ∧
-    ∀ φ, lower ϑ (poincare φ) = (scale : ℂ) • restrict (upper ϑ Ψ φ)
+  SeesawScaleOfComposites (fun ϑ φ ↦ lower ϑ (poincare φ))
+    (fun ϑ Ψ φ ↦ restrict (upper ϑ Ψ φ)) isChainDatum scale
 
 /-- Suppose the two compositions agree with a common scalar `a` when the upper chain uses
 `tensor θ`. If each `tensor θ` is an admissible combination of `C • vac x` with denominator

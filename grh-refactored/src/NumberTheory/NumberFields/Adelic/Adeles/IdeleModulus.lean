@@ -6,6 +6,8 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.IdeleMaps
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.LocalIdeleComponents
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Norm
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.AdditiveCharacter
+public import NumberTheory.NumberFields.General.NumberTheory.EmbeddingsAndDifferent
 
 /-!
 # The module of an idele, Haar measure scaling and the norm map on finite adeles

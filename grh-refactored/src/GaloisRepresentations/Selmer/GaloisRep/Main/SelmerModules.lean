@@ -1,5 +1,7 @@
 module
 
+public import NumberTheory.NumberFields.General.NumberTheory.CMFieldWithRoot5040
+
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 public import NumberTheory.ClassField.Global.CMConjugation
 public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
@@ -85,11 +87,6 @@ namespace Selmer
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
   (E : Type) [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] {C : Type*} [CommMonoid C]
-
-/-- `E` is a CM number field with an embedding into the algebraic closure `Ω` of `ℚ`, and it
-contains a primitive root of unity of order `7! = 5040` (`NumberFields.HasPrimitiveRoot5040`). -/
-class CMFieldWithRoot5040 (E : Type*) [Field E] extends EmbeddedNumberField E,
-  NumberField.IsCMField E, HasPrimitiveRoot5040 E
 
 variable {E} {G O O' n : Type _} [CommRing O] [CommRing O'] [Fintype n] [DecidableEq n] [Monoid G]
 

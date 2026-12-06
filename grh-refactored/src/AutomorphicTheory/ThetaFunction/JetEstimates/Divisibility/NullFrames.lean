@@ -34,7 +34,7 @@ Finitely many congruences on the rows of one matrix are met by elimination, at t
 product of the moduli.
 -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open FormalSeries MatrixAlgebra NumberFields ThetaFunction
 
 @[expose] public section
 

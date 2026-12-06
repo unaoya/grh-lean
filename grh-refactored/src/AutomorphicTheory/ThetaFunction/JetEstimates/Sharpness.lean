@@ -1,6 +1,11 @@
 module
 
-public import New.JetEstimates.Sharpness.AdmissibleData
+public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.BoundAttained
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.VacuumScale
+public import New.LowerBound.NormalizedChainVolume.NearPairs
+public import AutomorphicTheory.ThetaFunction.TightFrames.LevelFrame
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 
 /-!
 # Sharpness of the valuation bound for jets

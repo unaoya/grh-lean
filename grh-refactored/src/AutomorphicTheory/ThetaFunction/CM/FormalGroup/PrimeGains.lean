@@ -51,4 +51,12 @@ noncomputable def collisionSum {Φ : Type*} [Fintype Φ] [Mul Φ] [DecidableEq �
     (partner : ℕ → Φ) : ℝ :=
   ∑ τ : Φ, ∑' e : ℕ, if IsCollision d p aPlaces ev partner τ e then a / p ^ e else 0
 
+/-- Each local collision contributes a nonnegative term to the collision sum. -/
+lemma collisionSum_nonneg
+    {Φ : Type*} [Fintype Φ] [Mul Φ] [DecidableEq Φ]
+    (d p : ℕ) [Fact d.Prime] (a : ℝ) (aPlaces ev : Finset Φ) (partner : ℕ → Φ)
+    (ha : 0 ≤ a) : 0 ≤ collisionSum d p a aPlaces ev partner := by
+  unfold collisionSum
+  exact Finset.sum_nonneg fun _ _ ↦ tsum_nonneg fun _ ↦ by split <;> positivity
+
 end ThetaFunction

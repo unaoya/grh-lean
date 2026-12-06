@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.Exchange.General.LinearAlgebra.PartnerAlgebra
+public import Foundations.LinearAlgebra.General.LinearAlgebra.PartnerAlgebra
 public import Representations.UnitaryGroups.Adelic.Unitary.StrongApproximation
 
 /-!

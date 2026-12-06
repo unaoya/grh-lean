@@ -1,5 +1,7 @@
 module
 
+public import NumberTheory.ClassField.HeckeL.EulerProduct
+
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
 public import Foundations.Analysis.General.Analysis.FiniteFourier
 public import NumberTheory.ClassField.SplittingCharacters.Defs
@@ -47,6 +49,9 @@ Known; see `NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters
 -/
 
 open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace Weil.WeilData
+end Weil.WeilData
 
 namespace NumberFields.SemilocalField
 end NumberFields.SemilocalField
@@ -205,6 +210,16 @@ lemma upsilon_eq_atUniformizer_zpow (w : FinPlace E) {x : (𝔸 E)ˣ}
       simp [y, k, -map_inv, -map_zpow]
     · simp [y, h_unit u hu, hu, -map_inv, -map_zpow]
   simpa [k, y, xw] using! upsilon_eq_prod_mul_of_v_eq y h_val
+
+open Weil.WeilData Finset Complex in
+lemma _root_.Weil.WeilData.charUnramifiedAt_upsilon (v : FinPlace E) :
+    CharUnramifiedAt υ.finPart v := by
+  simp_all only [CharUnramifiedAt, HeckeChar.finPart, ContinuousMonoidHom.coe_toMonoidHom,
+    MonoidHom.mk'_apply, MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply,
+    Circle.toUnits_apply, ne_eq, Units.coe_map, MonoidHom.inr_apply, not_false_eq_true,
+    locIdele_apply_of_ne, map_one, implies_true, upsilon_eq_atUniformizer_zpow v, Pi.one_apply,
+    norm_one, ofReal_one, one_ne_zero, div_self, prod_const_one, locIdele_apply_self, WithZero.log_one,
+    neg_zero, zpow_ofNat, pow_zero, mul_one, Units.mk0_one]
 
 /-- The values of the splitting character at the uniformisers of a finite place `w` and of its
 complex conjugate are inverse to each other. -/

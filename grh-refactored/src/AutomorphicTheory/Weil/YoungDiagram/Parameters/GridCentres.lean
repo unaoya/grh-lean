@@ -37,6 +37,13 @@ def gridCentresAt (r t m : ℕ) (z : Bool) (targetParameter : ℕ → ℤ) (lift
     CentreSystem (ℕ ⊕ ℕ) :=
   gridCentresOn r t z ((range m).disjSum (range m)) targetParameter liftWeight
 
+/-- The centres of the full grid are indexed by the two copies of `range m`. -/
+@[simp]
+lemma gridCentresAt_centres (r t m : ℕ) (z : Bool) (targetParameter : ℕ → ℤ)
+    (liftWeight : ℕ → ℕ) :
+    (gridCentresAt r t m z targetParameter liftWeight).centres = (range m).disjSum (range m) :=
+  rfl
+
 /-- The descent at stage `j` has the single down centre indexed by `j - 1`
 and a block of length `t`. -/
 def descentCentresAt (r t j : ℕ) (targetParameter : ℕ → ℤ) (liftWeight : ℕ → ℕ) :

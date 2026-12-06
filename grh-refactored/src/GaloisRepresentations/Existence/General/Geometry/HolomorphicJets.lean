@@ -35,6 +35,8 @@ class ValuativeArc (O : Type) [CommRing.{0} O] extends
 -- The projection ranks low, so that other algebra structures on `ℂ` are found first.
 attribute [instance 100] ValuativeArc.toAlgebra
 
+attribute [instance 10] ValuativeArc.toIsDomain ValuativeArc.toValuationRing
+
 instance : ValuativeArc ℂ where
   genericPt := 𝟙 _
   genericPt_eq := by simp [specMap]

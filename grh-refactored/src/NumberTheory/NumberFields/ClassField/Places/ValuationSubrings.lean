@@ -399,6 +399,11 @@ open NumberField Valued NormedField Valuation ComplexConjugate IntermediateField
 
 namespace NumberFields
 
+/-- The valuation ring O_ι ⊂ ℂ of complex numbers whose image under ι : ℂ → ℂ_p has absolute
+value at most 1. -/
+noncomputable abbrev _root_.AutomorphicForm.embValRing {p : ℕ} [Fact p.Prime] [ι : PadicPlace p] :
+    ValuationSubring ℂ := (valuation.comap ιₚ).valuationSubring
+
 variable {E : Type*} [Field E] [NumberField E] {p : ℕ} [Fact p.Prime]
   {F : Type*} [NormedField F] [IsUltrametricDist F] [CharZero F] [PadicField F p] (σ : E →+* F)
 

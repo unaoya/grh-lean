@@ -32,6 +32,11 @@ def scaledCentralProjection (ρ : Representation ℂ H U) (ε : MonoidAlgebra �
     U →ₗ[ℂ] LinearMap.range (ρ.asAlgebraHom ε) :=
   (Nat.card H : ℂ) • (ρ.asAlgebraHom ε).rangeRestrict
 
+/-- Apply the scaled central projection after translation by a group element. -/
+abbrev scaledCentralProjectionTranslate (ρ : Representation ℂ H U) (ε : MonoidAlgebra ℂ H)
+    (s : H) : U →ₗ[ℂ] LinearMap.range (ρ.asAlgebraHom ε) :=
+  (Nat.card H : ℂ) • ((ρ.asAlgebraHom ε).rangeRestrict ∘ₗ ρ s)
+
 /-- Scaling by the order of the finite group preserves surjectivity onto the
 range of the projection. -/
 lemma scaledCentralProjection_surjective [Finite H] (ρ : Representation ℂ H U) (ε : MonoidAlgebra ℂ H) :

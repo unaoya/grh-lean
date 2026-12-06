@@ -1,6 +1,6 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.Unitary.StrongApproximation
+public import NumberTheory.NumberFields.Adelic.Adeles.AdditiveStrongApproximation
 public import NumberTheory.ClassField.GaloisCohomology.ProfiniteCharacters
 public import Foundations.Analysis.General.Measure.HaarModulus
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.LocalIdeleComponents

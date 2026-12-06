@@ -1,5 +1,7 @@
 module
 
+public import NumberTheory.ClassField.HeckeL.NormOneEulerProducts
+
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import KeyTheorems.Exchange.SiegelWeil.Tower.RealConeIntegral
@@ -62,12 +64,6 @@ section
 variable {E : Type} [Field E] [CMType E] {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ)
 
 /-! ### Products of `L`-values -/
-
-/-- For a set `S` of finite places of `E`, with residue cardinalities `q_w`, and a character `ν` of
-`[U(1)]`, the product `L_*(e) = ∏_{w ∈ S} q_w ^ (e ^ 2) ∏_{1 ≤ z ≤ e} |L^S(z, ν)| ^ 2`, where
-`L^S(z, ν) = ν.L S z` is the Euler product of the base change of `ν` outside `S ∪ S̄`. -/
-def lValueProd (S : Set (FinPlace E)) (ν : AutChar E) (e : ℕ) : ℝ :=
-  (∏ᶠ w ∈ S, FinPlace.q w : ℕ) ^ e ^ 2 * ∏ z ∈ Finset.Icc 1 e, ‖ν.L S z‖ ^ 2
 
 /-- `L_*(e)` for the character `𝔠.character` and its set `𝔠.ramifiedPlaces` of ramified places,
 extended to every integer `e` by `L_*(-e) = L_*(e)⁻¹`. -/

@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus -- shake: keep
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.Weil.DualPair.WeilAction
+public import AutomorphicTheory.Weil.DualPair.ScalarAction
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.EmbeddedMatrices
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueData
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueTranslations
@@ -19,8 +20,6 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 namespace UnitaryGroups.Space
 end UnitaryGroups.Space
-namespace ThetaLift.Seesaw
-end ThetaLift.Seesaw
 
 @[expose] public section
 
@@ -28,31 +27,6 @@ open Exchange
 
 noncomputable section
 
-namespace ThetaLift
-
-open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw
-  SemilocalField
-
-variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
-  [DecidableEq n] [Fintype n'] [DecidableEq n'] {P : Finset (FinPlace E)} {N : ℕ} [Fact N.Prime]
-
-open Weil.Seesaw in
-/-- Let `ν`, `ν'` be finite adeles of norm one. The Weil action with characters `a`, `b` of the pair
-of scalar matrices `(ν, ν')` on the finite part for the standard spaces on `n` and `n'` is the value
-of the character `pairChar a b`, `(g, h) ↦ a (det h) * (b (det g))⁻¹`, at this pair, times the
-action with trivial characters of the pair of scalar matrices `(1, ν' / ν)`. -/
-lemma Seesaw.pairWeilFinite_scalarFin (a b : AutChar E) (ν ν' : unitary (𝔸f E)) :
-    pairWeilFinite (stdSpace E n) (stdSpace E n') a b (scalarFin n ν, scalarFin n' ν') =
-      pairChar (s := 1) (s' := 1) a b ((1, scalarFin n ν), 1, scalarFin n' ν') •
-        pairWeilFinite (stdSpace E n) (stdSpace E n') 1 1 (1, scalarFin n' (ν' / ν)) := by
-  -- The characters factor out, and on `Hom` both pairs of scalars act by the scalar `ν' / ν`.
-  have h_onHom : G.onHom (s := 1) (s' := 1) ((1, scalarFin n ν), 1, scalarFin n' ν') =
-      G.onHom (s := 1) (s' := 1) ((1, (1 : Gf E n)), 1, scalarFin n' (ν' / ν)) := by
-    rw [← map_one (scalarFin n), G.onHom_scalarFin, G.onHom_scalarFin, div_one]
-  ext v x
-  simp [pairWeil, h_onHom]
-
-end ThetaLift
 namespace AutomorphicForm.IsSplitLevel
 open ThetaLift
 open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw

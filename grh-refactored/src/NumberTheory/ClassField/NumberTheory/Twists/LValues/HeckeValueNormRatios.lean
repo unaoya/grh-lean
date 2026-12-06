@@ -1,6 +1,6 @@
 module
 
-public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
+public import NumberTheory.ClassField.HeckeL.NormOneEulerProducts
 
 /-!
 # Norm ratios of partial Hecke L-values
@@ -9,7 +9,7 @@ The ratios compare a character with its twist, allowing the numerator to omit ad
 factors.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open NumberFields
 
 @[expose] public section
 

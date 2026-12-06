@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import NumberTheory.ProductFormula.CoordinateMinors
+import NumberTheory.ProductFormula.CoordinateColength
 
 /-!
 # Integral gauges at adapted class representatives
@@ -150,6 +151,87 @@ theorem exists_coordinateLattice_eq_integralFormAt_one
   have h_values := mem_integralFormAt_one_iff_norm_values_le_one ι φ.prop hr h_int
   refine (coordinateLattice_mem_iff _ _ _).trans ?_
   exact ⟨fun h ↦ h_values.2 fun c i ↦ h (c, i), fun h j ↦ h_values.1 h j.1 j.2⟩
+
+/-- At a free level, evaluation at integral class representatives gives
+coordinates whose integral vectors map back onto the lattice of integral forms. -/
+theorem exists_classCoordinates_integralFormAt_one
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {K : Subgroup (Gf E n)} [IsLevel K] (ι : PrimePadicIso)
+    (h_free : ∀ g : Gf E n, classAut stdRatPoints K g = ⊥) :
+    let S := levelSpace (algFormRep κ e) K 1
+    let I := StdClasses K × WeylIndex n κ
+    letI := ι.place
+    ∃ (ev : S ≃ₗ[ℂ] (I → ℂ)) (F : (I → ι.integers) →ₗ[ι.integers] S),
+      (∀ x, ev (F x) = fun i ↦ (x i : ℂ)) ∧
+      F.range = (IntegralFormAt S 1).comap (S.subtype.restrictScalars ι.integers) := by
+  intro S I
+  let : Fact (ι.prime : ℕ).Prime := ⟨ι.prime.prop⟩
+  let : PadicPlace ι.prime := ι.place
+  obtain ⟨r, hr, h_int⟩ := exists_reps_integralAbove (K := K) (ι.prime : ℕ)
+  let ev : S ≃ₗ[ℂ] (I → ℂ) :=
+    freeLevelEquiv stdEmbFin ((stdSpace E n).weightRep κ e) 1 h_free hr ≪≫ₗ
+      (LinearEquiv.curry ℂ ℂ _ _).symm
+  let F : (I → ι.integers) →ₗ[ι.integers] S :=
+    ev.symm.toLinearMap.restrictScalars _ ∘ₗ (Algebra.linearMap ι.integers ℂ).compLeft _
+  have hF (x : I → ι.integers) : ev (F x) = fun i ↦ (x i : ℂ) :=
+    ev.apply_symm_apply _
+  have h_values (φ : S) : φ.val ∈ IntegralFormAt S 1 ↔
+      ∀ i : I, ‖ι.iso (ev φ i)‖ ≤ 1 := by
+    have h_norm := mem_integralFormAt_one_iff_norm_values_le_one ι φ.prop hr h_int
+    exact ⟨fun h i ↦ h_norm.1 h i.1 i.2, fun h ↦ h_norm.2 fun c j ↦ h (c, j)⟩
+  refine ⟨ev, F, hF, le_antisymm ?_ ?_⟩
+  · rintro φ ⟨x, rfl⟩
+    apply (h_values _).2
+    rw [hF]
+    exact fun i ↦ (ι.norm_place _).symm.trans_le (x i).2
+  · intro φ hφ
+    let x : I → ι.integers := fun i ↦ ⟨ev φ i, (ι.norm_place _).trans_le ((h_values φ).1 hφ i)⟩
+    exact ⟨x, ev.injective (hF x)⟩
+
+/-- Evaluation at integral representatives gives the integral lattice at base
+point one after pullback to any space of forms. The lattice has colength norm one
+in these coordinates. -/
+theorem exists_pullback_coordinateLattice_integralFormAt_one
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
+    {K : Subgroup (Gf E n)} [IsLevel K]
+    {V : Type} [AddCommGroup V] [Module ℂ V] (ι : PrimePadicIso)
+    (f : V →ₗ[ℂ] levelSpace (algFormRep κ e) K 1) :
+    let S := levelSpace (algFormRep κ e) K 1
+    letI := ι.place
+    let M := ((IntegralFormAt S 1).comap (S.subtype.restrictScalars ι.integers)).comap
+      (f.restrictScalars ι.integers)
+    ∃ c : V →ₗ[ℂ] (StdClasses K × WeylIndex n κ) → ℂ,
+      coordinateLattice ι c = M ∧ colengthNorm ι c M = 1 := by
+  intro S
+  let : PadicPlace ι.prime := ι.place
+  obtain ⟨ev, h_ev⟩ := exists_coordinateLattice_eq_integralFormAt_one (κ := κ) (e := e) (K := K) ι
+  refine ⟨ev.comp f, ?_, ?_⟩
+  · rw [coordinateLattice_comp, h_ev]
+  · refine colengthNorm_eq_one_of_le_coordinateLattice ι _ _ ?_
+    rw [coordinateLattice_comp, h_ev]
+
+/-- If `dual * δ = d`, the standard classes have representatives `r` with
+`r c * dual` and `δ⁻¹ * (r c * d)` both integral above `p`. -/
+lemma exists_integralAbove_classRepresentatives
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (p : ℕ) [Fact p.Prime] (K : Subgroup (Gf E n)) {d dual δ : Gf E n}
+    (h_point : dual * δ = d) :
+    ∃ γ : StdClasses K → U (stdSpace E n).J,
+      (∀ c, stdEmbFin (γ c) * c.out * dual ∈ integralAbove n p) ∧
+      (∀ c, δ⁻¹ * (stdEmbFin (γ c) * c.out * d) ∈ integralAbove n p) := by
+  classical
+  subst d
+  have h_adapt (c : StdClasses K) : ∃ γ : U (stdSpace E n).J,
+      stdEmbFin γ * c.out * dual ∈ integralAbove n p ∧
+        δ⁻¹ * (stdEmbFin γ * c.out * (dual * δ)) ∈ integralAbove n p := by
+    obtain ⟨γ, h_dual, h_diagonal⟩ :=
+      exists_mul_mem_integralAbove p (c.out * dual) δ⁻¹
+    exact ⟨γ, by simpa only [mul_assoc] using h_dual,
+      by simpa only [inv_inv, mul_assoc] using h_diagonal⟩
+  choose γ h_dual h_diagonal using h_adapt
+  exact ⟨γ, h_dual, h_diagonal⟩
 
 end AutomorphicForm
 

@@ -58,34 +58,19 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### AutomorphicForm: Spaces and spaces of forms, levels, source forms and ramified source forms, short forms, good forms, integrals as coset sums
 
-- `New/AutomorphicForm/Forms` (4): Principal, good, target and source forms
-- `New/AutomorphicForm/Dimensions` (4): Dimensions of spaces of automorphic forms
-- `New/AutomorphicForm/PoincareMap` (28): The Poincaré map
-- `New/AutomorphicForm/Spaces` (2): Spaces of the theta lifts
 
 **`ClassCounts`**
 
 
 **`Levels`**
 
-- `New/AutomorphicForm/Levels/ChosenLevel` (96): The level at the chosen places and its stabilisers
-- `New/AutomorphicForm/Levels/SourceLevel` (42): Levels of the source spaces
-- `New/AutomorphicForm/Levels/SourceLevelMembership` (3): Local criteria for the level of the source spaces
-- `New/AutomorphicForm/Levels/TwistLevels` (150): Levels at the chosen and twisting places
-- `New/AutomorphicForm/Levels/SourceForms` (17): Algebraic source forms
-- `New/AutomorphicForm/Levels/ExchangeModuli` (102): Twist levels for the exchange
-- `New/AutomorphicForm/Levels/FirstFactorModulus` (83): Level modulus bound for the first factors
-- `New/AutomorphicForm/Levels/TwistLevelContainment` (2): The chosen level and trivial components at twisting places
-- `New/AutomorphicForm/Levels/ChosenLevelPlaces` (41): Chosen places of the level
 
 **`RamifiedSourceForms`**
 
 
 **`Spaces`**
 
-- `New/AutomorphicForm/Spaces/GradedLiftSpaces` (153): Hermitian spaces for the lift and its target
-- `New/AutomorphicForm/Spaces/LiftTowerGrading` (136): Grading of the spaces in the lift tower
-- `New/AutomorphicForm/Spaces/Forms` (143): Forms on the column and row spaces
+- `New/AutomorphicForm/Spaces/GradedLiftSpaces` (109): Hermitian spaces for the lift and its target
 
 ### ThetaFunction: The formal group and the exponential factor, the integral vacuum
 
@@ -118,16 +103,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`PairLifts`**
 
-- `New/ThetaLift/PairLifts/CharacterLiftNorm` (271): The lift of a character and its squared norm as a Hecke L-value
-- `New/ThetaLift/PairLifts/AlgebraicPart` (232): Algebraic part of the pair lift
-- `New/ThetaLift/PairLifts/NormalizedPairLiftExpansion` (152): Expansion of the normalized pair lift in kernel values
-- `New/ThetaLift/PairLifts/AlgebraicPartIntegrality` (292): The lift of a character: denominators, and one group ring element for all twists
-- `New/ThetaLift/PairLifts/PairLiftConjugateNorm` (304): Galois conjugates of the squared norm of a pair lift
-- `New/ThetaLift/PairLifts/AlgebraicPartJetBounds` (182): Jet estimates for the algebraic part
-- `New/ThetaLift/PairLifts/RankOneProjectionBound` (79): Projection denominators for lifts from U(1)
-- `New/ThetaLift/PairLifts/CentralAction` (51): (no heading)
-- `New/ThetaLift/PairLifts/CentralTranslations` (203): Central translations of lifts from U(1)
-- `New/ThetaLift/PairLifts/MonomialWeylCoefficients` (153): Integral Weyl coefficients of monomials
 
 **`SecondMoment`**
 
@@ -241,48 +216,25 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### UpperBound: Theorem A: the seesaw identity, the size of the composite lift, its divisibility
 
-- `New/UpperBound/ProjectedPoincare` (44): The projected Poincaré map
-- `New/UpperBound/ProjectedPoincareNorm` (43): Class count and coefficient bound for the projected Poincaré lift
-- `New/UpperBound/TheoremASpanning` (409): Integral ramified forms with bounded projected lifts
-- `New/UpperBound/GainExponentBounds` (66): Support and rounding of the integral gains
-- `New/UpperBound/ProjectedPoincareIndex` (21): Local integrality of projected Poincaré lifts
-- `New/UpperBound/ProjectedPoincareMinors` (4): Local integrality and minor norms of the projected Poincaré forms
-- `New/UpperBound/ProjectedPoincareLocalBounds` (551): Source colengths and target minor bounds for Theorem A(b)
-- `New/UpperBound/SpanningSignatures` (41): Seesaw, norm, and spanning signatures
+- `New/UpperBound/TheoremASpanning` (264): Integral ramified forms with bounded projected lifts
+- `New/UpperBound/ProjectedPoincareLocalInputs` (113): Inputs for the local bounds on the projected Poincaré map
+- `New/UpperBound/ProjectedPoincareLocalBounds` (646): Source colengths and target minor bounds for Theorem A(b)
 
 **`Divisibility`**
 
-- `New/UpperBound/Divisibility/PrimeLossTotals` (562): Allowed losses by kind of prime
-- `New/UpperBound/Divisibility/LocalDivisibility` (601): The divisibility of the composite lift at each prime
-- `New/UpperBound/Divisibility/StandardLiftValuation` (32): Divisibility of a lift with a standard datum
-- `New/UpperBound/Divisibility/RestrictedChainValuation` (61): Gauge bounds for the restricted chain of lifts
-- `New/UpperBound/Divisibility/GainComparison` (75): A lower bound for the divisibility bound by the gain
-- `New/UpperBound/Divisibility/NeighborLiftValuation` (281): Divisibility of one lift at a neighboring point
-- `New/UpperBound/Divisibility/SourceMinorCoordinates` (55): Coordinates under iteration and the norm of a local colength
 
 **`Divisibility/ExceptionalPrimes`**
 
-- `New/UpperBound/Divisibility/ExceptionalPrimes/MarkOperator` (39): The colength loss attached to a marked Frobenius cycle
-- `New/UpperBound/Divisibility/ExceptionalPrimes/ValuationAtNonSplitPrimes` (156): Transfer of split Hecke operators through a weighted theta chain
-- `New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation` (80): Composite-lift gauge at an exceptional prime
-- `New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalMinorCoordinates` (47): Coordinates for the augmented lattice of a product of local operators
 
 **`Divisibility/LevelPrime`**
 
-- `New/UpperBound/Divisibility/LevelPrime/LevelPrimeLiftValuation` (150): Gauge bounds for direct data at the level prime
-- `New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel` (52): Divisibility of the composite lift at the level prime
-- `New/UpperBound/Divisibility/LevelPrime/LevelPrimeMinorCoordinates` (67): Source coordinates for the level-prime Up operator
 
 **`Seesaw`**
 
-- `New/UpperBound/Seesaw/UnfoldingStages` (166): Local support bounds for the unfolding of the chain of lifts
-- `New/UpperBound/Seesaw/AdmissibleChainData` (125): Evaluated data as admissible combinations of glued translates of the vacuum
-- `New/UpperBound/Seesaw/SeesawIdentity` (1111): The seesaw identity
 
 **`Size`**
 
-- `New/UpperBound/Size/ChainSize` (24): Archimedean size of the chain on the upper column
-- `New/UpperBound/Size/CompositeLiftSize` (208): Archimedean bounds for restricted chains and composite lifts
+- `New/UpperBound/Size/ChainSize` (56): Archimedean size of the chain on the upper column
 
 ### Spanning: Theorem B: few translates of the image of the Poincaré map span almost all of the target
 
@@ -328,25 +280,9 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`AuxiliaryForms`**
 
-- `New/LowerBound/AuxiliaryForms/DeepLevelRestriction` (21): Vanishing from deep-level restriction
-- `New/LowerBound/AuxiliaryForms/DeepLevelVanishing` (65): Reindexed stationary restriction points
-- `New/LowerBound/AuxiliaryForms/FirstColumnDiagonalPeriods` (308): Diagonal periods of the first columns
-- `New/LowerBound/AuxiliaryForms/GridFirstColumns` (380): Path data for the first columns
-- `New/LowerBound/AuxiliaryForms/FirstPath` (806): The maps `Θ^♭` and `res^♭`, and the first path
-- `New/LowerBound/AuxiliaryForms/TurnPeriodTransfer` (483): Turning path data, and turns off the diagonal
-- `New/LowerBound/AuxiliaryForms/DiagonalTurnKernels` (673): The kernel identity for a diagonal turn
-- `New/LowerBound/AuxiliaryForms/DiagonalTurns` (483): Transfer of periods along successive path turns
-- `New/LowerBound/AuxiliaryForms/LastPathPeriods` (170): The branching pairing and the periods on the last path
-- `New/LowerBound/AuxiliaryForms/LowerChainPairings` (844): Lower-chain pairings from the last-path period
-- `New/LowerBound/AuxiliaryForms/SpanningForms` (14): Inputs for auxiliary-form spanning
-- `New/LowerBound/AuxiliaryForms/DeepLevelDecay` (48): Decay and majorants for deep-level restriction
-- `New/LowerBound/AuxiliaryForms/LastPathBounds` (463): Denominator and norm bounds for the last-path period
-- `New/LowerBound/AuxiliaryForms/LastPathData` (133): Interlacing weights and the last path datum
-- `New/LowerBound/AuxiliaryForms/LastPathClassSums` (354): (no heading)
 
 **`Chain`**
 
-- `New/LowerBound/Chain/Moduli` (348): Ratios of Hecke values and heights of functions of the twist
 
 **`ComparisonHeights`**
 
@@ -374,8 +310,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### The main inequality and the last files
 
-- `New/Criterion` (61): The one-sided criterion for a zero-free half-plane
-- `New/OneSidedBound` (341): The one-sided bound, and the theorem in half-plane form
 - `New/Main` (35): From non-vanishing in Re s > 1/2 to zeros on the critical line
 
 ## Lib
@@ -425,10 +359,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### Analytic: Analytic number theory
 
-- `Lib/Analytic/PolyaVinogradov` (149): Gauss sums of primitive characters and the Pólya–Vinogradov bound
-- `Lib/Analytic/DirichletTheta` (473): Theta series of Dirichlet characters, Poisson summation, and `L(s, χ)` as a Mellin transform
-- `Lib/Analytic/Landau` (182): Landau's lemma
-- `Lib/Analytic/QuadraticTwist` (673): A prime `d` in a class whose quadratic twists have no zero in a box
 
 **PrimeNumberTheorem**: The prime number theorem in progressions
 

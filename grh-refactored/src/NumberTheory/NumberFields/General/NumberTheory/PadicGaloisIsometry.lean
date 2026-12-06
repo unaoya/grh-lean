@@ -1,6 +1,6 @@
 module
 
-public import GaloisRepresentations.Existence.General.Algebra.ValuationSubringCoercion
+public import Foundations.LinearAlgebra.General.Algebra.ValuationSubringCoercion
 public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosure
 
 /-!

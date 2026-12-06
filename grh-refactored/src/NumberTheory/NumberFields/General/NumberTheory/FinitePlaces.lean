@@ -70,6 +70,17 @@ abbrev FinPlace.IsSplit (w : FinPlace E) : Prop := star w ≠ w
 @[simp]
 lemma mem_star_place {w : FinPlace E} {x : 𝓞 E} : x ∈ (star w).asIdeal ↔ star x ∈ w.asIdeal := .rfl
 
+section
+
+variable (S : Set (FinPlace E))
+
+/-- The set S ∪ S̄ of the finite places in S and their complex conjugates. -/
+abbrev _root_.Set.conjClosure : Set (FinPlace E) := S ∪ star ⁻¹' S
+
+lemma _root_.Set.Finite.conjClosure (hS : S.Finite) : S.conjClosure.Finite := hS.union hS.star
+
+end
+
 end NumberFields
 
 end

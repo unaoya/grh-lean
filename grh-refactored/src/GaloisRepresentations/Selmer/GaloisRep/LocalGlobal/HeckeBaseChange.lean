@@ -1,13 +1,14 @@
 module
 
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.AlgebraicBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import GaloisRepresentations.PadicHodge.Characters
 public import NumberTheory.ClassField.GaloisCohomology.PadicRepresentations
 public import GaloisRepresentations.Selmer.GaloisRep.Pseudocharacter.SemisimpleRepresentations
 
 /-!
-# Base change of U(1) and Hecke characters, their L-functions and parallel twists
+# Base change of algebraic Hecke characters and parallel twists
 
 Let `E` be a CM field with CM type `Φ`. A character `ν` of `U(1)(𝔸)` trivial on rational points
 gives by base change the Hecke character `x ↦ ν(x / x̄)` of `E`. For `e ≠ 0` and `S` finite, its
@@ -62,179 +63,6 @@ end Selmer.Variety
 noncomputable section
 
 namespace Selmer
-
-/-!
-## Base change of U(1) characters: L-function and algebraicity
-
-Conventions: `ν.HasWeight e ψ` says that `ν` has weight `e` at infinity and tame part `ψ` (one
-character `ψ w` of each residue field). `star` is complex conjugation, also on places. `χ.finPart`
-is the restriction to finite ideles, and `χ.atUniformizer w` is the value at the chosen uniformiser
-at `w`.
--/
-
-section AutCharLFunction
-
-open WeilData Finset Complex Real Variety
-
-variable {E : Type _} [Field E] [CMType E] {e : NumberField.InfinitePlace E → ℤ} (ν : AutChar E)
-
-open Weil.WeilData in
-lemma _root_.Weil.WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) :
-    CharUnramifiedAt υ.finPart v := by
-  simp_all only [CharUnramifiedAt, HeckeChar.finPart, ContinuousMonoidHom.coe_toMonoidHom,
-    MonoidHom.mk'_apply, MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply,
-    Circle.toUnits_apply, ne_eq, Units.coe_map, MonoidHom.inr_apply, not_false_eq_true,
-    locIdele_apply_of_ne, map_one, implies_true, upsilon_eq_atUniformizer_zpow v, Pi.one_apply,
-    norm_one, ofReal_one, one_ne_zero, div_self, prod_const_one, locIdele_apply_self, WithZero.log_one,
-    neg_zero, zpow_ofNat, pow_zero, mul_one, Units.mk0_one]
-
-open ClassField.AutChar in
-/-- The Euler product of the character `x ↦ ν (x / x̄)` of `E`, without the factors at `S ∪ S̄`.
-It is the partial Hecke `L`-function if `S ∪ S̄` contains the ramified places. -/
-def _root_.ClassField.AutChar.L (S : Set (FinPlace E)) : ℝ → ℂ :=
-  eulerProd (heckeCoeff ν.baseChange.finPart (Set.conjClosure S))
-
-section  -- declarations of `ClassField.AutChar`
-open ClassField.AutChar
-section  -- declarations of `ClassField.AutChar.HasWeight`
-open ClassField.AutChar.HasWeight
-
-variable {ν} {S : Set (FinPlace E)}
-  {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} [h : ν.HasWeight e ψ]
-  {w : FinPlace E} (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1)
-
-include h
-
-/-- Let `ν` have weight `e`. At an idele `y` with finite part `1`, the Hecke character
-`y ↦ ν(y / ȳ) υ(y) ^ (-k)` takes the value `∏ w, (y_w / |y_w|) ^ (2 e_w - k)`. -/
-lemma _root_.ClassField.AutChar.HasWeight.baseChange_mul_upsilon_zpow_inv_apply [WeilData E] (k : ℤ) (y : (𝔸 E)ˣ)
-    (hy_fin : (y : 𝔸 E).2 = 1) :
-    ((ν.baseChange * (υ ^ k)⁻¹).val y : ℂ) =
-      ∏ w : NumberField.InfinitePlace E, ((y : 𝔸 E).1 w / ‖(y : 𝔸 E).1 w‖) ^ (2 * e w - k) := by
-  let z : (NumberField.InfinitePlace E → ℂ)ˣ := y.map (MonoidHom.fst _ (𝔸f E))
-  have hy : y = z.map (MonoidHom.inl _ (𝔸f E)) := Units.ext (Prod.ext rfl hy_fin)
-  let u (w : NumberField.InfinitePlace E) : ℂ := z.val w / ‖z.val w‖
-  have hu_ne (w : NumberField.InfinitePlace E) : u w ≠ 0 := by
-    simpa [u] using (z.isUnit.apply w).ne_zero
-  -- At infinity the base change has type `2 e` and `υ` has type `1`.
-  have h_base : (ν.baseChange.val y : ℂ) = ∏ w, u w ^ (2 * e w) := by
-    simpa [hy] using h.baseChange_apply_inf z
-  have h_upsilon : (υ.val y : ℂ) = ∏ w, u w :=
-    υ_unit y (by simp [show y.map (MonoidHom.snd _ (𝔸f E)) = 1 from Units.ext hy_fin])
-  calc ((ν.baseChange * (υ ^ k)⁻¹).val y : ℂ)
-      = (ν.baseChange.val y : ℂ) / (υ.val y : ℂ) ^ k := by
-        cases k <;> simp [div_eq_mul_inv]
-    _ = ∏ w, u w ^ (2 * e w) / u w ^ k := by
-        rw [h_base, h_upsilon, ← prod_zpow, prod_div_distrib]
-    _ = ∏ w, u w ^ (2 * e w - k) := prod_congr rfl fun w _ ↦ (zpow_sub₀ (hu_ne w) ..).symm
-
-/-- Let `ν` have weight `e ≠ 0` and some tame part, and let `S` be finite. Then the `L`-function of
-`x ↦ ν(x / x̄)` without the factors at `S ∪ S̄` does not vanish at any real `s ≥ 1` (at `s = 1`
-its value is the limit from the right, see `ClassField.eulerProd`). -/
-lemma _root_.ClassField.AutChar.HasWeight.L_ne_zero (hS : S.Finite) (he : e ≠ 0) {s : ℝ} (hs : 1 ≤ s) : ν.L S s ≠ 0 := by
-  -- The square of the base change has a nonzero type at infinity, so it is not trivial.
-  exact h.isHeckeOfType.eulerProd_ne_zero hS.conjClosure
-    ((h.isHeckeOfType.pow 2).ne_one (by positivity)) hs
-
-/-- If the tame part `ψ` of `ν` is trivial at `w` and at `w̄`, the base change of `ν` is unramified
-at `w`. -/
-lemma _root_.ClassField.AutChar.HasWeight.charUnramifiedAt (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
-    CharUnramifiedAt ν.baseChange.finPart w := by
-  -- By `exists_baseChange_finPart_locIdele` the value at a local unit `x` is `ψ w` at the reduction
-  -- of `x / x̄`, a unit.
-  intro x hx
-  obtain ⟨h_int, h_eq⟩ := h.exists_baseChange_finPart_locIdele hψ_star x fun _ ↦ hx
-  ext
-  simp [h_eq, MulChar.one_apply, hψ_w]
-
-/-- Let `ν` have weight `e` and tame part `ψ`, with `ψ w` and `ψ w̄` trivial. Then the Hecke
-character `x ↦ ν (x / x̄)` takes mutually inverse values at the chosen uniformisers at `w̄` and at
-`w`. -/
-lemma _root_.ClassField.AutChar.HasWeight.atUniformizer_star (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
-    ν.baseChange.atUniformizer (star w) = (ν.baseChange.atUniformizer w)⁻¹ := by
-  have h_unr : CharUnramifiedAt ν.baseChange.finPart (star w) :=
-    h.charUnramifiedAt hψ_star (by rwa [star_star])
-  -- Conjugation inverts `x / x̄`, so it inverts the value of the base change.
-  have h_div (x : (𝔸f E)ˣ) :
-      divStar (.map (.inr (NumberField.InfinitePlace E → ℂ) (𝔸f E)) (star x) : (𝔸 E)ˣ) =
-        (divStar (.map (.inr (NumberField.InfinitePlace E → ℂ) (𝔸f E)) x))⁻¹ :=
-    Subtype.ext (Prod.ext (star_mul_star _ _) (star_mul' _ _)).symm
-  have h_star (x : (𝔸f E)ˣ) : ν.baseChange.finPart (star x) = (ν.baseChange.finPart x)⁻¹ := by
-    simp [HeckeChar.finPart, baseChange_apply_coe_toFun, h_div, Units.ext_iff]
-  -- The conjugate of the uniformiser at `w` is a uniformiser at `star w`, where `ν.baseChange` is
-  -- unramified.
-  simpa [star_locIdele, h_unr.apply_locIdele_eq_zpow (.map _ _),
-    Units.ext_iff]
-    using h_star (locIdele w (uniformizer w))
-
-/-- Let ν be a continuous circle-valued character of the norm-one adeles of the CM field E that is
-trivial on E. Suppose ν has weight `e` and tame part `ψ`: almost all residue characters ψ_w are
-trivial, and ν(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) whenever u has integral finite part. If
-ψ_v = 1 for all v ∉ S, then `ν⁻¹` and `ν` have the same `L`-function without the factors at
-`S ∪ S̄`. -/
-theorem _root_.ClassField.AutChar.HasWeight.L_inv (hS : ∀ v : FinPlace E, v ∉ S → ψ v = 1) : ν⁻¹.L S = ν.L S := by
-  -- The Euler factor of `ν⁻¹` at `v` is that of `ν` at `star v`: both coefficients are `0` on
-  -- `S ∪ S̄`, and outside it conjugation of the prime inverts the value of the base change.
-  let c : FinPlace E → ℂ := heckeCoeff ν.baseChange.finPart S.conjClosure
-  have h_coeff (v : FinPlace E) :
-      heckeCoeff ν⁻¹.baseChange.finPart S.conjClosure v = c (star v) := by
-    have hv_star : star v ∈ S.conjClosure ↔ v ∈ S.conjClosure := by simp [Set.conjClosure, or_comm]
-    unfold c heckeCoeff
-    by_cases hv : v ∈ S.conjClosure
-    · rw [Set.indicator_of_notMem (not_not.mpr hv),
-        Set.indicator_of_notMem (not_not.mpr (hv_star.mpr hv))]
-    · obtain ⟨hv_out, hv_star_out⟩ : v ∉ S ∧ star v ∉ S := by
-        simpa [Set.conjClosure, not_or] using hv
-      rw [Set.indicator_of_mem hv, Set.indicator_of_mem (mt hv_star.mp hv)]
-      simpa using
-        (h.atUniformizer_star (hS v hv_out) (hS (star v) hv_star_out)).symm
-  -- Reindex the sum over the primes by conjugation, which preserves the norm `q`.
-  have h_sum (s : ℝ) :
-      ∑' v : FinPlace E, Complex.log (1 + -(c (star v) * (v.q : ℂ) ^ (-s : ℂ))) =
-        ∑' v : FinPlace E, Complex.log (1 + -(c v * (v.q : ℂ) ^ (-s : ℂ))) := by
-    simpa [q_star] using (Function.Involutive.toPerm star star_involutive).tsum_eq
-      fun v : FinPlace E ↦ Complex.log (1 + -(c v * (v.q : ℂ) ^ (-s : ℂ)))
-  unfold AutChar.L eulerProd
-  simp only [h_coeff, h_sum]
-  rfl
-
-include hψ_w hψ_star
-
-variable [WeilData E] (k j : ℤ)
-
-open scoped Classical in
-/-- For a character ν of U(1)(𝔸) of weight e, the algebraic Hecke character ν(x/x̄) υ(x)^{−k}
-|x|^{j−k/2}, of infinity type j + e − k on the CM type, j − e on its conjugate. -/
-def _root_.ClassField.AutChar.HasWeight.toAlgebraic : AlgHeckeChar E :=
-  IsHeckeOfType.toAlgebraic (k := 2 * j - k)
-    (m :=
-      fun σ ↦
-        j +
-          if σ = Φ (NumberField.InfinitePlace.mk σ) then
-            e (NumberField.InfinitePlace.mk σ) - k
-          else
-            -e (NumberField.InfinitePlace.mk σ))
-    (by simp +arith)
-    ((ν.baseChange * (υ ^ k)⁻¹).isHeckeOfType_finPart fun z ↦ by
-      -- The type at infinity is `2 * e w - k = (j + (e w - k)) - (j - e w)`.
-      rw [h.baseChange_mul_upsilon_zpow_inv_apply k _ rfl]
-      refine prod_congr rfl fun w _ ↦ ?_
-      congr 1
-      simp +arith)
-
-/-- The algebraic character made from `ν` is unramified at `w` if the tame part of `ν` is trivial at
-`w` and at `w̄` (the section hypotheses `hψ_w`, `hψ_star`). -/
-lemma _root_.ClassField.AutChar.HasWeight.charUnramifiedAt_toAlgebraic : CharUnramifiedAt (h.toAlgebraic k j).val.fst w := by
-  -- The three factors `baseChange ν`, `υ` and the absolute value are each trivial on a local unit
-  -- `u`.
-  intro u hu
-  ext
-  simp [toAlgebraic, h.charUnramifiedAt hψ_w hψ_star u hu, charUnramifiedAt_upsilon w u hu, hu]
-
-end
-end
-
-end AutCharLFunction
 
 /-!
 ## Base change of algebraic Hecke characters and twists of parallel type

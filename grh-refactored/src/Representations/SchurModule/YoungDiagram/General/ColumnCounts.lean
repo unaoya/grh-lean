@@ -1,10 +1,10 @@
 module
 
-public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
+public import Representations.SchurModule.YoungDiagram.General.DiagramBoxCount
 
 /-! # Truncated column counts -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open ThetaFunction
 
 @[expose] public section
 

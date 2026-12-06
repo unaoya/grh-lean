@@ -5,8 +5,6 @@ public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeNotation
 
 /-! # Predicted divisibility for a truncated diagram -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
-
 @[expose] public section
 
 open Finset

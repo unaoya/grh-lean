@@ -1,7 +1,7 @@
 module
 
 public import New.Setting.Data
-public import AutomorphicTheory.ThetaFunction.CMConstants.VacuumCMConstants
+public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
 
 /-!
 # Logarithmic bounds for the sizes of the data
@@ -57,27 +57,6 @@ argument lets instances and default proofs use the data. -/
 class HasLogBound (D : Data P) (u : Bool) (F : ℝ) (l : outParam ℝ) where
   /-- The upper bound `|F| ≤ exp l` if `u` is `true`, the lower bound `exp l ≤ F` otherwise. -/
   out : if u then |F| ≤ exp l else exp l ≤ F
-
-/-- The constant `P.constantBound`, which bounds the constants that depend only on the parameters
-`P` (a modulus `q₀ = P.q₀` and a prime `d = P.d`), is at least each of the four numbers `64`, `q₀`,
-`d` and the totient `φ q₀`. -/
-lemma le_constantBound :
-    64 ≤ P.constantBound ∧
-    P.q₀ ≤ P.constantBound ∧
-    P.d ≤ P.constantBound ∧
-    φ P.q₀ ≤ P.constantBound := by
-  have hq₀ : (0 : ℝ) ≤ P.q₀ := P.q₀.cast_nonneg
-  have hd : (64 : ℝ) < P.d := mod_cast P.sixty_four_lt_d
-  have hφ : (φ P.q₀ : ℝ) ≤ P.q₀ := mod_cast totient_le P.q₀
-  -- `P.constantBound` is `q₀ + 2 d + 6` plus nonnegative terms
-  have h_le : P.q₀ + (2 * P.d + 6) ≤ P.constantBound := by
-    have h_const : (0 : ℝ) ≤ P.vacuumBoundConst := P.vacuumBoundConst.cast_nonneg
-    have h_sum : 0 ≤ ∑ w ∈ primitiveRoots P.q₀ ℂ,
-        |Real.log ‖(Polynomial.cyclotomic P.q₀ ℂ).derivative.eval w‖| :=
-      sum_nonneg fun w _ ↦ abs_nonneg _
-    rw [Parameters.constantBound]
-    linarith [abs_nonneg (chowlaSelbergConst P.d)]
-  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- The five inequalities between the scales of the data, as one statement. They say that
 `10¹² P.constantBound ≤ log log b`, `(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and

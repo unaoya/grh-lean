@@ -1,5 +1,7 @@
 module
 
+public import NumberTheory.ClassField.HeckeL.NormOneEulerProductProperties
+
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.HeckeValueNormRatios

@@ -1,0 +1,94 @@
+module
+
+public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
+public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
+public import MainProof.Data.ComparisonData
+public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinateData
+public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinates
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.WeylNormBounds
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SingleColumnWeylCoefficients
+
+/-!
+# Polynomial and norm of the line coordinates
+
+The coordinates of the determinant product in the Weyl basis are polynomials in the
+variables of the added columns. Specialising those variables gives a vector whose squared
+Weyl norm is bounded by the size of the entries in the determinants.
+
+## Main results
+
+* `Exchange.toPoly_stackedDetProdCoords_of_targetParameter` identifies the polynomial of the coordinate vector.
+* `Exchange.sqrt_weylNormSq_zsmul_comp_eval_stackedDetProdCoords_le` bounds the norm after specialisation.
+
+## Relation to the literature
+
+Source: undetermined.
+-/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+@[expose] public section
+
+open _root_.Exchange (positiveColumnEquiv constantRowUnitColumn)
+
+open _root_.Exchange (FlatIndex FirstFactorIndex AddedIndex)
+
+noncomputable section
+
+/-! ## Standard data -/
+
+namespace New.Data
+
+/-!
+## The polynomial map ζ
+
+The polynomial P_V, which is `SchurModule.Rows.stackedDetProd` for the constant rows at `j`, `i` and `Y`, is
+a product of determinants det(𝖼; X z). Each has `2 m` constant rows `𝖼` stacked over rows of
+variables, one row for each index in `(FirstFactorIndex D.RowIndex D.m j)`.
+-/
+
+section LineCoordinates
+
+open Matrix MvPolynomial Rows Fintype «GL» ComplexOrder Norms.L2Operator Complex Matrix.Module
+open Finset hiding map
+
+variable {P : Parameters} {D : Data P}
+
+/-- Let μ⁺ be the diagram with `(untwistedDescentPair j).colsPlus τ h` columns of height `h` at the
+infinite place `τ`, from the data of the `j`-th theta lift of `D`. The set `DetIndex j τ`, which
+indexes the determinants at `τ`, has one element for each column of μ⁺: its cardinality is the sum
+of the column counts over the heights below the rank `card (FirstFactorIndex D.RowIndex D.m j)` of V″. -/
+lemma card_detIndex_eq_sum (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E) :
+    Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) =
+      ∑ h ∈ range (Fintype.card (FirstFactorIndex D.RowIndex D.m j)), (untwistedDescentPair j).colsPlus τ h := by
+  refine Exchange.card_detIndex_eq_sum_of_targetParameter
+    (weight := D.weight τ) (gap := D.halfGap) D.k_pos j.property.1 D.t_odd ?_
+  rw [Exchange.card_firstFactorIndex (R := D.RowIndex) j.2.2, D.card_rowIndex]
+  have h_rank := D.r_add_one
+  have h_stage := j.2.2
+  change D.k + (j : ℕ) - 1 < D.r + 9 * D.m + 1
+  omega
+
+/-- The number of determinants at the infinite place `τ` is at most `natB + offWeight + Δ + m Δ`:
+`D.natB` is the weight b at the b-places as a natural number, `D.offWeight` the weight at the other
+places, and Δ = `D.gap` = 2 r⁸ the gap of the data. -/
+lemma card_detIndex_le (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E) :
+    Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) ≤ D.natB + D.offWeight + D.gap + D.m * D.gap := by
+  have h_count := Exchange.card_detIndex_le_of_weight_le (t := D.t)
+    D.k_pos j.property.1 D.k_even D.k_add_t_add_one_le_halfGap
+    j.property.2 (D.weight_le_natB_add_offWeight τ)
+  refine h_count.trans ?_
+  calc
+    liftWeightAt (D.natB + D.offWeight) D.halfGap D.m =
+        D.natB + D.offWeight + D.halfGap + D.m * D.gap := by
+      simp only [liftWeightAt, shiftedWeightAt, Data.gap]
+      ring
+    _ ≤ _ := by
+      have h_half : D.halfGap ≤ D.gap := by unfold Data.gap; omega
+      omega
+
+end LineCoordinates
+
+end New.Data
+
+end

@@ -1,0 +1,38 @@
+module
+
+public import KeyTheorems.GoodTwists.RegularFamily.LevelBounds
+public import KeyTheorems.GoodTwists.RegularFamily.Statement
+public import MainProof.Data.RegularTwistLogBounds
+public import MainProof.Data.CharacterLiftNorm
+public import MainProof.Data.TwistGoodLifts
+
+/-!
+# Standard data for the regular twist bounds
+
+The normalized main-pair lift and level estimate are shared by the proof of
+existence and the normalized chain-volume bound.
+-/
+
+open New ClassField CyclotomicTower NumberFields ProductFormula ThetaLift
+
+@[expose] public section
+
+namespace New.Data
+
+variable {P : Parameters} (D : Data P)
+
+/-- The normalized lift vector for a main pair at the given stage and tame character. -/
+noncomputable abbrev regularMainPairLift (ϑ : ClassField.TameChar D.E (D.M * D.N))
+    (j : D.LiftIndex) (a : {pair : D.CriticalPair // pair.IsMainPair j}) :
+    (a.val.lValueData a.prop.hasLiftRank ϑ).descentPair.FormV :=
+  ClassField.CriticalPair.normalizedPairLiftAtLevel (P := P) (s := D.towerExp)
+    (p := a.val) (n := ClassField.RankOneIndex a.val.z) a.prop.hasLiftRank
+    ϑ (D.levelPlaces ϑ) (a.val.mul_tamePart_eq_one_off_levelPlaces ϑ) (D.piMBar : ℂ)
+
+/-- The first level prime exceeds `(2 * k) ^ 2` when `k ≤ 2 * D.n D.m`. -/
+lemma two_mul_rank_sq_lt_firstLevelPrime {k : ℕ} (hk : k ≤ 2 * D.n D.m) :
+    (2 * k) ^ 2 < D.levelPrime 0 := by
+  exact Nat.two_mul_sq_lt_of_le (hk.trans (by omega : 2 * D.n D.m ≤ 4 * D.n D.m))
+    D.nat_lt_of_hasLogBound
+
+end New.Data

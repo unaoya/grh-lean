@@ -3,6 +3,7 @@ module
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.ThetaLift.DescentPair.BlockMass
 public import AutomorphicTheory.ThetaLift.DescentPair.LiftPairings -- shake: keep
+public import AutomorphicTheory.ThetaLift.DescentPair.ResidueFormAction
 
 /-!
 # The theta lift and descent of a descent pair
@@ -62,19 +63,6 @@ lemma DescentPair.omega_fockDatum_eq_inv_prod_smul (k : stdLevel E r) {s : O.Cho
       (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (s i).val.det)⁻¹ • O.fockDatum ξ :=
   O.omega_fockDatum_of_firstBlockReduction k (liftResidue (firstBlockHom O.toLevelPlaces O.incl s))
     hk (reduceFamily_liftResidue _) ξ
-
-omit [WeilData E] in
-/-- An element `s` of the finite group of the chosen places acts on a form on `V` as
-`∏_w ψ_w(det s_w)` times translation by the lift of the family `diag(s_w, 1)`, whose block `s_w`
-sits on the rows `O.incl`, the embedding of the indices of `W` into those of `V`. Translation is the
-representation `algFormRep` on algebraic forms of weight `O.columnCount`, twisted by the power
-`O.detExp` of the determinant. -/
-lemma DescentPair.coe_formAction (s : O.ChosenGL r) (Ξ : O.FormV) :
-    (O.formAction s Ξ).val =
-      (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (s i).val.det) • algFormRep O.columnCount
-        O.detExp
-        (liftResidue (firstBlockHom O.toLevelPlaces O.incl s) : stdLevel E n).val Ξ.val :=
-  rfl
 
 /-- Equivariance of the descent θ = `O.normalizedDescent`, which maps forms on V to functions on the
 adelic group of W. Let k lie in the stabiliser of the standard lattice in the finite adelic group of

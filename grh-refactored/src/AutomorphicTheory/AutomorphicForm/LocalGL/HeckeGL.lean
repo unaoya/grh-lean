@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.General.LastRowCongruence
 public import Representations.UnitaryGroups.Adelic.Unitary.ResidueData
+public import Representations.UnitaryGroups.Adelic.Unitary.FiniteRationalEmbedding
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.OpenCongruenceLevels

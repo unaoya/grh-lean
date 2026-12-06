@@ -3,6 +3,7 @@ module
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.SignedFrames
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
+public import Representations.UnitaryGroups.Adelic.Unitary.FiniteRationalEmbedding
 public import NumberTheory.NumberFields.Adelic.Hecke.Basic
 public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 

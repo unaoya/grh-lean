@@ -1,6 +1,7 @@
 module
 
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
+public import Representations.UnitaryGroups.Adelic.Unitary.Defs
 public import Foundations.LinearAlgebra.General.LinearAlgebra.PolarDecomposition
 public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 

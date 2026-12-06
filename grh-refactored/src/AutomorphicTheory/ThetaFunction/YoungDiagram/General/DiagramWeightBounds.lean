@@ -4,7 +4,7 @@ public import Representations.SchurModule.YoungDiagram.General.ColumnCounts
 
 /-! # Bounds on the weights of columns and boxes -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open SchurModule
 
 @[expose] public section
 

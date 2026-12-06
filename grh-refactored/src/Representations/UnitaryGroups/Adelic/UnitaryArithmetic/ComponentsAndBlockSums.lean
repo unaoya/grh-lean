@@ -86,11 +86,6 @@ lemma isCompact_localIntGL (w : FinPlace E) :
 
 variable [IsCMField E] (S : Set (FinPlace E)) {g k : Gf E n} {u : FinPlace E} (w : FinPlace E)
 
-/-- The set S ∪ S̄ of the finite places in S and their complex conjugates. -/
-abbrev _root_.Set.conjClosure : Set (FinPlace E) := S ∪ star ⁻¹' S
-
-lemma _root_.Set.Finite.conjClosure (hS : S.Finite) : S.conjClosure.Finite := hS.union hS.star
-
 /-- The set S of finite places is disjoint from its complex conjugate: its places are not
 self-conjugate, and it holds at most one place of each conjugate pair. -/
 abbrev _root_.Set.IsConjDisjoint : Prop := Disjoint S (star ⁻¹' S)

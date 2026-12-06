@@ -9,6 +9,7 @@ public import AutomorphicTheory.Weil.Construction.RealThetaFunctions
 public import Foundations.PowerSeries.General.Algebra.FockPolynomialOperations
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
 public import Representations.UnitaryGroups.Adelic.Unitary.StandardSpaces
+public import Representations.SchurModule.YoungDiagram.General.DiagramBoxCount
 
 /-!
 # Jet series of theta functions and translation by rational vectors
@@ -113,11 +114,6 @@ lemma _root_.UnitaryGroups.Space.jet_jetSeries_eq_theta (f : 𝒮 V) (P : MvPoly
     simp [jetSeries_apply, jet_monomial, bind₁_monomial, smul_pow, field, C_mul', prod_smul,
       prod_pow_eq_pow_sum, degree_apply, MvPowerSeries.coeff_apply]
   | add P Q hP hQ => simp [hP, hQ]
-
-/-- The number of boxes in the columns of height below `N`, where `κ τ h` is the number of columns
-of height `h` at the place `τ`. -/
-abbrev boxes {Φ : Type} [Fintype Φ] (κ : Φ → ℕ → ℕ) (N : ℕ) : ℕ :=
-  ∑ τ : Φ, ∑ h ∈ Finset.range N, h * κ τ h
 
 /-- The matrix of jets of a power series `F` in the entries of matrices `z τ` of size `n' × n`: the
 entry at `(i', i)` is `P(∂) F` at `0`, for `P` the polynomial at `(i', i)` in `schur κ z`. -/

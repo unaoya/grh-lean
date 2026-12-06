@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Tactic.Field
 import Mathlib.Tactic.GRewrite
@@ -9,11 +11,11 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Logarithmic bounds for quotients and finite sums
+# Logarithmic bounds and identities for quotients and finite sums
 
 ## Relation to the literature
 
-Source: known. The proofs use elementary upper and lower bounds for the natural logarithm.
+Source: known. The proofs use elementary properties of the natural logarithm and real powers.
 -/
 
 @[expose] public section
@@ -82,6 +84,20 @@ lemma natCast_pow_sq_mul_exp_mul_sq_le_exp
   grw [h_denominator, hN]
   refine le_exp_of_log_le ?_
   simp (disch := positivity) only [log_mul, log_pow, log_exp, Nat.cast_ofNat, le_refl]
+
+/-- For prime `p`, `(p : ℝ) ^ (x / log p) = exp x`. -/
+lemma prime_rpow_div_log_eq_exp (p : ℕ) (hp : p.Prime) (x : ℝ) :
+    (p : ℝ) ^ (x / log p) = exp x := by
+  have hp_pos : 0 < (p : ℝ) := by exact_mod_cast hp.pos
+  have hlog : 0 < log (p : ℝ) := log_pos (by exact_mod_cast hp.one_lt)
+  rw [rpow_def_of_pos hp_pos, mul_comm (log _), div_mul_cancel₀ _ hlog.ne']
+
+/-- For primes in `U`, `∑ p ∈ U, f p / log p * log p = ∑ p ∈ U, f p`. -/
+lemma sum_div_log_mul_log (f : ℕ → ℝ) (U : Finset ℕ) (hU : ∀ p ∈ U, p.Prime) :
+    ∑ p ∈ U, f p / log p * log p = ∑ p ∈ U, f p := by
+  refine sum_congr rfl fun p hp ↦ ?_
+  have hlog : 0 < log (p : ℝ) := log_pos (by exact_mod_cast (hU p hp).one_lt)
+  exact div_mul_cancel₀ _ hlog.ne'
 
 end Analysis
 

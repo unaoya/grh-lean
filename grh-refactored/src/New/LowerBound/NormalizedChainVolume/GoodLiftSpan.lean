@@ -1,0 +1,34 @@
+module
+
+public import MainProof.Data.DescentPairOfData
+
+public import KeyTheorems.GoodTwists.RegularFamily.SelmerHypothesesData
+public import KeyTheorems.GoodTwists.RegularFamily.ProjectedHeckeSpan
+public import MainProof.Data.TwistGoodLifts
+
+/-! # The span of the good lifts in the normalized chain -/
+
+open ClassField CyclotomicTower NumberFields ThetaLift
+
+@[expose] public section
+
+namespace New.Data
+
+variable {P : Parameters} {D : Data P}
+
+/-- The good-lift range is spanned by forms in the image of the chosen
+idempotent that have a Hecke polynomial. -/
+theorem goodLift_range_le_span_hasLiftHeckePolynomial
+    (j : D.LiftIndex) (ϑ : ClassField.Twist D.E (D.M * D.N)) :
+    (D.goodLift ϑ j).range ≤ Submodule.span ℂ
+      {y | y ∈ ((D.descentPair ϑ j).groupAlgAction D.e₀).range ∧
+        ∃ z : FinPlace D.E → ℕ → ℂ, (D.descentPair ϑ j).HasLiftHeckePolynomial y z} := by
+  let _ : Module.Finite ℂ ((D.descentPair ϑ j).PrincipalFormW D.paramW) :=
+    inferInstanceAs (Module.Finite ℂ (D.PrincipalForm (D.spaceW j)))
+  apply GoodTwists.Selmer.range_projectedPrincipalLift_le_span_hasLiftHeckePolynomial
+    (D.descentPair ϑ j) (_chosenDecEq := Classical.decEq _)
+    (D.fitsParams_descentPair ϑ j)
+    ((D.descentPair ϑ j).thetaLiftAtPrincipalLevelOnStages D.m j
+      (fun hj ↦ D.fitsParams_descentPair ϑ ⟨j, hj⟩)) (dite_eq_left j.property) D.e₀
+
+end New.Data

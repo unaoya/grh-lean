@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.HeckeColength.Setting.FrobeniusCycles
+public import NumberTheory.NumberFields.General.Algebra.FrobeniusCycles
 
 /-!
 # Arithmetic of a cycle of ring maps

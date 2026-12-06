@@ -122,6 +122,12 @@ def evalAt : 𝔸f E →+* LocField w := evalRingHom (fun v ↦ LocField v) w
 
 @[simp] lemma evalAt_apply (x : 𝔸f E) : evalAt w x = x w := rfl
 
+/-- The ring of finite adeles is nontrivial, since it maps to the completion at a finite place. -/
+instance _root_.UnitaryGroups.instNontrivial𝔸f_representations {E : Type*} [Field E] [NumberField E] : Nontrivial (𝔸f E) := by
+  obtain ⟨w⟩ : Nonempty (FinPlace E) := (IsDedekindDomain.HeightOneSpectrum.equivMaximalSpectrum
+    (RingOfIntegers.not_isField E)).nonempty
+  exact (evalAt w).domain_nontrivial
+
 set_option synthInstance.maxHeartbeats 200000 in
 /-- The map sending a in E_w to the finite adele with component a at w and 0 elsewhere, a ring
 homomorphism that does not preserve 1. -/

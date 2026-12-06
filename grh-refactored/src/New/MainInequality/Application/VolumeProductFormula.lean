@@ -1,7 +1,24 @@
 module
 
+public import MainProof.Data.DescentPairOfData
+
+public import KeyTheorems.ChainVolume.AuxiliaryScalarBounds
+public import KeyTheorems.ChainVolume.ChainVolumeLogBounds
+public import MainProof.Data.TargetWeylDimension
+public import MainProof.Data.TargetFormDimension
+public import MainProof.Data.TargetTwistedLattice
+public import MainProof.Data.LiftVolumeLogBounds
+public import MainProof.Data.MainPairHeckeBounds
+import MainProof.Data.MainPairInverseRatioLogError
+public import MainProof.Data.RegularTwistLogBounds
+public import MainProof.Data.PrimeSums
+public import MainProof.Data.PrimeLossBudget
+import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyEstimates
+public import New.LowerBound.RegularFamilyExistence.PointwiseTwistBounds
 public import New.LowerBound.TheoremC
 public import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyBound
+import Foundations.Analysis.General.Analysis.LogEstimates
+public import MainProof.Data.ChainGramForms
 
 /-!
 # Applying the product formula to a family of target forms
@@ -23,21 +40,132 @@ open AutomorphicForm.LevelPlaces.LevelForm
 
 namespace New.Data
 
-open Finset Matrix Module Real
+open ClassField Finset GoodTwists.Selmer Matrix Module NumberField Real UnitaryGroups
 
 variable {P : Parameters} {D : Data P}
 
-private lemma prime_rpow_div_log_eq_exp (p : ℕ) (hp : p.Prime) (x : ℝ) :
-    (p : ℝ) ^ (x / log p) = exp x := by
-  have hp_pos : 0 < (p : ℝ) := by exact_mod_cast hp.pos
-  have hlog : 0 < log (p : ℝ) := log_pos (by exact_mod_cast hp.one_lt)
-  rw [rpow_def_of_pos hp_pos, mul_comm (log _), div_mul_cancel₀ _ hlog.ne']
+/-- The finite-place loss for the product formula, with the rounded gains subtracted. -/
+theorem sum_scaledAllowedLoss_sub_scaledGain_mul_log_le (D : Data P) {U S : Finset ℕ}
+    (hSU : S ⊆ U) {sourceSize familySize : ℝ} (h_size : 0 ≤ sourceSize)
+    (h_support : ∀ p ∈ U, p ∉ S → D.gainExponent p = 0) :
+    ∑ p ∈ U, (sourceSize * D.allowedLoss p - familySize * (D.gainExponent p : ℝ)) * log p ≤
+      sourceSize * D.errorUnit - familySize * ∑ p ∈ S, (D.gainExponent p : ℝ) * log p :=
+  sum_scaledLoss_sub_scaledGain_mul_log_le hSU D.allowedLoss D.gainExponent h_size h_support
+    (D.sum_allowedLoss_mul_log_le_errorUnit U)
 
-private lemma sum_div_log_mul_log (f : ℕ → ℝ) (U : Finset ℕ) (hU : ∀ p ∈ U, p.Prime) :
-    ∑ p ∈ U, f p / log p * log p = ∑ p ∈ U, f p := by
-  refine sum_congr rfl fun p hp ↦ ?_
-  have hlog : 0 < log (p : ℝ) := log_pos (by exact_mod_cast (hU p hp).one_lt)
-  exact div_mul_cancel₀ _ hlog.ne'
+/-- The archimedean log error is `chainReciprocalArchLogBound + targetDim * mainAmount`. -/
+private noncomputable abbrev chainVolumeArchLogError (D : Data P) : ℝ :=
+  D.chainReciprocalArchLogBound + D.targetDim * D.mainAmount
+
+/-- The volume log error is `targetDim * (m * liftDeterminantRatioLogError + chainDeterminantRatioScalarLogBound)`. -/
+private noncomputable abbrev chainVolumeLogError (D : Data P) : ℝ :=
+  D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound)
+
+/-- The finite-place log error is `chainVolumeLogError - chainVolumeArchLogError`. -/
+private noncomputable abbrev chainVolumeFiniteLogError (D : Data P) : ℝ :=
+  D.chainVolumeLogError - D.chainVolumeArchLogError
+
+/-- The inverse-ratio coefficient satisfies `8 ≤ (4 * f + 3) * r`. -/
+private lemma eight_le_inverseRatioLogCoefficient (D : Data P) :
+    (8 : ℝ) ≤ (4 * D.f + 3) * D.r := by
+  exact_mod_cast (D.nat_le_of_hasLogBound : 8 ≤ (4 * D.f + 3) * D.r)
+
+/-- The chosen group order satisfies `(4 * f + 3) * r * log chosenGroupOrder + 2 ≤ x₁`. -/
+private lemma inverseRatioLogBudget_le (D : Data P) :
+    ((4 * D.f + 3 : ℝ) * D.r) * log D.chosenGroupOrder + 2 ≤ D.x₁ :=
+  D.le_of_hasLogBound
+
+/-- The rank for the residue groups satisfies `1 ≤ r * t`. -/
+private lemma one_le_residueRank (D : Data P) : 1 ≤ D.r * D.t :=
+  D.nat_le_of_hasLogBound
+
+/-- The tame cup exponent satisfies `2 * tameCupExponent … ≤ 10 ^ 6 * (m / k) * natB / t`. -/
+private lemma twice_tameCupExponent_le (D : Data P) :
+    2 * (PadicHodge.Lift.tameCupExponent D.r ((D.r + D.t) * D.r)
+      (D.halfGap ^ 2 + 1) (4 * D.t) : ℝ) ≤ 10 ^ 6 * ((D.m : ℝ) / D.k) * D.natB / D.t := by
+  push_cast [PadicHodge.Lift.tameCupExponent]
+  exact D.le_of_hasLogBound
+
+/-- The rank used in the projection class bounds is `2 * n m`. -/
+private abbrev projectionClassRank (D : Data P) : ℕ := 2 * D.n D.m
+
+/-- The rank in the projection class bounds satisfies `1 ≤ projectionClassRank`. -/
+private lemma one_le_projectionClassRank (D : Data P) : 1 ≤ D.projectionClassRank :=
+  (D.nat_le_of_hasLogBound : 1 ≤ D.n D.m).trans (by dsimp [projectionClassRank]; omega)
+
+/-- The logarithmic short-basis count at rank `projectionClassRank` is at most `D.x ^ 29`. -/
+private lemma shortBasisLogBound_le (D : Data P) :
+    ((4 * D.f * D.projectionClassRank ^ 2 : ℕ) : ℝ) *
+      log ((1 + 2 * Space.shortBasisConst D.E (Fin D.projectionClassRank)
+        (P.q₁ D.towerExp * P.d) ^ 3 : ℕ) : ℝ) ≤ D.x ^ 29 := by
+  simp only [Space.shortBasisConst, Fintype.card_fin, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
+  simpa only [projectionClassRank, Nat.cast_mul, Nat.cast_ofNat] using D.le_of_hasLogBound
+
+/-- The projection class index satisfies `2 * f * projectionClassRank ^ 2 ≤ x ^ 29`. -/
+private lemma projectionClassIndex_le (D : Data P) :
+    ((2 * D.f * D.projectionClassRank ^ 2 : ℕ) : ℝ) ≤ D.x ^ 29 := by
+  push_cast
+  simpa only [projectionClassRank, Nat.cast_mul, Nat.cast_ofNat] using D.le_of_hasLogBound
+
+/-- The logarithmic rescaling by the level satisfies `x ^ 29 * (1 + log (M * N)) ≤ x ^ 30`. -/
+private lemma levelLogScale_le (D : Data P) (h_level_pos : (0 : ℝ) < D.M) :
+    D.x ^ 29 * (1 + log (D.M * D.N : ℕ)) ≤ D.x ^ 30 := by
+  rw [Nat.cast_mul, log_mul h_level_pos.ne' (Nat.cast_ne_zero.2 D.N_prime.ne_zero)]
+  exact D.le_of_hasLogBound
+
+/-- The logarithmic class bound is at most `x ^ 30`. -/
+private lemma projectionClassLogBound_le (D : Data P) :
+    log ((2 ^ (2 * D.f) * (D.rootDisc ^ D.f) ^ 2) ^ (2 * D.f + 1)) ≤ D.x ^ 30 :=
+  D.le_of_hasLogBound
+
+/-- The explicit `projectionDenominatorLogUpperBound …` is at most `projectionDenominatorLogBudget`. -/
+private lemma projectionDenominatorLogUpperBound_le (D : Data P) :
+    projectionDenominatorLogUpperBound D.f D.r D.t D.halfGap
+      D.m D.k D.chosenGroupOrder D.cyclotomicConductor D.natB D.x ≤
+        D.projectionDenominatorLogBudget := by
+  have h_log : log D.b = D.logB := log_exp _
+  simp only [D.cast_natB, projectionDenominatorLogUpperBound,
+    projectionGroupOrderLogCoefficientWithLength, h_log]
+  exact D.le_of_hasLogBound
+
+/-- The residue level of `M N` lies in the level at the chosen places. -/
+private lemma principalLevel_le_chosenLevel_of_level_product (D : Data P) :
+    principalLevel Unit ((D.M * D.N : ℕ) : RingOfIntegers D.E) ≤ D.chosenLevel := by
+  have h_dvd : D.piM * D.piN ∣ ((D.M * D.N : ℕ) : RingOfIntegers D.E) := by
+    simp [← D.piM_mul_star, ← D.piN_mul_star, mul_dvd_mul]
+  exact (principalLevel_le_of_dvd h_dvd).trans
+    (principalLevel_le_levelOf_of_dvd (w := NumberFields.FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+      (fun ⟨_, _, hw, _⟩ ↦ hw) (dvd_mul_right ..))
+
+/-- The projection weight bound satisfies `2 ≤ natB`. -/
+private lemma two_le_projectionWeightBound (D : Data P) : (2 : ℝ) ≤ D.natB := by
+  rw [D.cast_natB]
+  exact D.le_of_hasLogBound
+
+/-- The projection weight bound satisfies `30 * halfGap ^ 3 ≤ natB`. -/
+private lemma cube_halfGap_le_projectionWeightBound (D : Data P) :
+    (30 : ℝ) * D.halfGap ^ 3 ≤ D.natB := by
+  rw [D.cast_natB]
+  exact D.le_of_hasLogBound
+
+/-- The projection weight bound also satisfies `120 * halfGap ^ 6 ≤ natB`. -/
+private lemma sixth_pow_halfGap_le_projectionWeightBound (D : Data P) :
+    (120 : ℝ) * D.halfGap ^ 6 ≤ D.natB := by
+  rw [D.cast_natB]
+  exact D.le_of_hasLogBound
+
+/-- The principal level satisfies `M ≤ natB ^ 22`. -/
+private lemma level_le_projectionWeightBound (D : Data P) :
+    (D.M : ℝ) ≤ (D.natB : ℝ) ^ 22 := by
+  simpa only [D.exp_logB] using D.M_mem_Icc.2
+
+/-- The scale of the weights satisfies `⌈x₁⌉₊ ≤ a`. -/
+private lemma ceil_logBudget_le_weightScale (D : Data P) : ⌈D.x₁⌉₊ ≤ D.a :=
+  D.nat_le_of_hasLogBound
+
+/-- For each infinite place `τ`, the weight satisfies `weight τ ≤ a`. -/
+private lemma weight_le_weightScale (D : Data P) (τ : D.Φ) : (D.weight τ : ℝ) ≤ D.a :=
+  D.le_of_hasLogBound
 
 /-- Apply the short-family lattice bound with the normalized chain reciprocal
 and the auxiliary forms of Theorem C. The loss from the volume is the sum of the
@@ -46,67 +174,122 @@ theorem mul_totalRemainder_le_of_short_target_family
     (h_target : finrank ℂ D.TargetForm ≠ 0)
     {n : ℕ} {y : Fin n → D.TargetForm} {G Ghat ε δ : ℝ}
     (hy : LinearIndependent ℂ y)
-    (hy_short : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), D.targetLattice.normSqAt (y i) σ ≤
+    (hy_short : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), D.targetTwistedLattice.normSqAt (y i) σ ≤
       exp (D.mainAmount - D.m * D.totalRemainder + 2 * G + ε))
     {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
     {J : (ClassField.MFoldTwist D.E (D.M * D.N) D.m) → Nat.Primes → Type} [∀ ϑ p, Fintype (J ϑ p)]
-    (coords : ∀ ϑ p, D.targetLattice.Space ϑ →ₗ[ℂ] J ϑ p → ℂ)
+    (coords : ∀ ϑ p, D.targetTwistedLattice.Space ϑ →ₗ[ℂ] J ϑ p → ℂ)
     (h_coords : ∀ (ι : PrimePadicIso) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)), Nat.Coprime ι.prime ϑ.normQ →
-      coordinateLattice ι (coords ϑ ι.prime) = D.targetLattice.lattice ϑ ι)
+      coordinateLattice ι (coords ϑ ι.prime) = D.targetTwistedLattice.lattice ϑ ι)
     (he : ∀ (ι : PrimePadicIso) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)), Nat.Coprime ι.prime ϑ.normQ →
-      (D.targetIndexNorm ι ϑ (coords ϑ ι.prime) y : ℝ) ≤
+      (coordinateMinorNorm ι ((coords ϑ ι.prime).comp (D.targetTwistedLattice.lift ϑ)) y : ℝ) ≤
         ((ι.prime : ℕ) : ℝ) ^ e ι.prime)
     (he_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
       ∑ p ∈ U, e p * log p ≤ -(n * Ghat) + δ) :
     n * (D.m * D.totalRemainder) ≤ n * ε + 2 * n * (G - Ghat) + 2 * δ +
       D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound) +
       ((D.targetDim : ℝ) - n) * (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b + ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁) := by
-  obtain ⟨θ, hθ⟩ := exists_isRegularFamily D
-  obtain ⟨F, hF, hF_ne, hF_arch, hF_loc⟩ := exists_normalizedChainVolume_at_goodTwists h_target hθ
-  obtain ⟨γ, hγ_ne, h_span, hγ_loc⟩ :=
-    exists_spanningAuxiliaryForms_at_goodTwists hθ.toHasCoprimeModuliAndInverseRatioBounds
-  let archBound :=
-    ThetaLift.chainReciprocalArchLogBound D.m D.targetDim
-      (3 * (D.f * D.m * D.b * D.logB ^ 2))
-      (D.k * (D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ) +
-        2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)))
-  let archError : ℝ := archBound + D.targetDim * D.mainAmount
-  let volumeError : ℝ := D.targetDim *
-    (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound)
-  let finiteError : ℝ := volumeError - archError
-  let localBound (p : ℕ) :=
-    ThetaLift.chainReciprocalLocalLogBound D.targetDim D.m D.t (D.regularRatioLogBound p)
-      (ThetaLift.liftReciprocalLocalLogBound D.targetDim D.r D.k D.m
-        (D.regularProjectionLogBound p) (D.mainPairProjectionPairingLogBound p) (D.regularRatioLogBound p)
-        ((ThetaFunction.localPrimeSumTotal P.d p (fun e ↦ D.placeOfInt (-p ^ e)) D.weight) * log p))
-  have h_arch_exponent : -(D.targetDim * D.mainAmount) + archError = archBound := by
-    dsimp only [archError]
+  have h_lift_injective : Function.Injective (D.targetTwistedLattice.lift 1) := by
+    obtain ⟨_, h_triangle, -⟩ := D.exists_isTriangle false
+    let ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
+    let c : ℂ := stdLevelIndex (blockParabolicLevel (D.levelPlaces ϑ).placeAt
+      (DiscreteSeries.blockNumber (R := D.RowIndex) (T := Fin D.t) D.m)) * D.targetWeylDimension
+    refine h_triangle.injective_of_inner_eq_mul_weightedChain_of_isometry
+      (t := ϑ) (i := 0) (n := D.m) (c := c) (by simp)
+      D.TargetForm.subtypeₗᵢ (D.targetTwistedLattice.lift 1) ?h_nonzero ?h_gram
+    case h_gram =>
+      intro y
+      let u : D.TriangleForm false 0 0 →ₗ[ℂ] D.TriangleForm false 0 D.m :=
+        MatrixAlgebra.Exchange.weightedChain (D.triangleGLCard false) (D.triangleLift false) ϑ 0 D.m
+      have h_weighted : _ = u :=
+        ThetaLift.compUpTo_eq_weightedChain_of_levelIndex
+          (D.levelPlaces ϑ) D.Y (D.triangleLift false ϑ) 0 D.m
+      refine inner_eq_mul_inner_of_toAlgForm_eq (D.spaceY D.m) D.isHCParam_paramY
+        (f := u y.val.val) (g := u y.val.val) ?_ ?_ <;> rw [← h_weighted] <;> rfl
+    case h_nonzero =>
+      simp [c, relIndex_ne_zero_of_isLevel, -Fintype.card_pi]
+  have h_volume (U : Finset ℕ) (hU : ∀ p ∈ U, p.Prime) :
+      D.chainReciprocalArchLogBound + ∑ p ∈ U, D.chainReciprocalLocalLogBound p ≤
+        D.chainVolumeLogError - D.targetDim * D.mainAmount := by
+    rw [D.chainReciprocalArchLogBound_eq_mainPairHecke]
+    refine (ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights
+      (P := P) (stage := D.towerExp)
+      (rank := D.r) (length := D.t) (halfGap := D.halfGap) (size := D.natB)
+      (steps := D.m) (sourceRank := D.k) (level := D.M) (conductor := D.cyclotomicConductor)
+      P.conductor_mem_differentIdeal (D.M * D.N) D.projectionClassRank
+      D.one_le_projectionClassRank D.principalLevel_le_chosenLevel_of_level_product
+      (by positivity : 0 ≤ D.x)
+      (by simpa only [Space.shortBasisConst, Fintype.card_fin] using D.shortBasisLogBound_le)
+      D.projectionClassIndex_le
+      (D.levelLogScale_le (Nat.cast_pos.2 (NeZero.pos _))) D.projectionClassLogBound_le
+      (P.algebraMap_mem_cycloField (s := D.towerExp)) D.t_odd.pos D.twice_tameCupExponent_le
+      D.two_le_projectionWeightBound D.cube_halfGap_le_projectionWeightBound
+      D.sixth_pow_halfGap_le_projectionWeightBound (NeZero.pos _) D.level_le_projectionWeightBound
+      (q := D.levelPrime) (a := D.piM) (residueRank := D.r * D.t)
+      D.levelPrime_isSplitPrimeProductNorm
+      D.one_le_residueRank D.eight_le_inverseRatioLogCoefficient D.inverseRatioLogBudget_le
+      D.projectionDenominatorLogUpperBound_le
+      (scale := D.a) (x₁ := D.x₁) P.d D.placeOfInt D.weight (exp_pos _)
+      D.ceil_logBudget_le_weightScale (fun τ ↦ (D.weight_mem_Icc τ).1) D.weight_le_weightScale
+      D.targetDim D.comparisonOperatorArchLogBound D.mainPairBaseHeckeLogBound
+      D.mainPairHeckeJetLog U hU).trans_eq ?_
+    simp only [chainVolumeLogError, mainPairBaseHeckeLogBound, mainPairHeckeJetLog,
+      chainDeterminantRatioScalarLogBound,
+      liftDeterminantRatioLogError, mainPairInverseRatioLogError, mainAmount, ClassField.directionAmount,
+      sum_sub_distrib]
     ring
-  have h_arch (σ : ℂ ≃+* ℂ) : ‖σ (F 1)‖ ≤ exp (-(D.targetDim * D.mainAmount) + archError) := by
+  obtain ⟨θ, hθ⟩ :=
+    (ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise
+      (Pair := fun j ↦ {pair : D.CriticalPair // pair.IsMainPair j})
+      (pairRank := fun _ a ↦ ClassField.RankOneIndex a.val.z)
+      (allowed := {w | D.IsChosen w}) (pointUpper := D.t) (weightUpper := 4 * D.b)
+      (descent := fun ϑ j ↦ D.descentPair ϑ j) (levelElement := fun _ _ ↦ D.e₀)
+      (liftRange := fun ϑ j ↦ (D.goodLift ϑ j).range)
+      (pairData := fun ϑ _ a ↦ a.val.lValueData a.prop.hasLiftRank ϑ)
+      (liftVector := D.regularMainPairLift)
+      (ratioBound := D.regularRatioLogBound) (projectionBound := D.regularProjectionLogBound)
+      (mainPairBound := D.mainPairProjectionPairingLogBound)).mpr
+      (New.exists_twist_with_inverseRatio_projection_and_pairing_bounds D)
+  obtain ⟨F, hF, hF_ne, hF_arch, hF_loc⟩ :=
+    exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds h_target
+      hθ.inverseRatioBoundAt hθ.hasDenominatorsLe
+  obtain ⟨γ, hγ_ne, h_span, hγ_loc⟩ :=
+    exists_spanningAuxiliaryForms_of_inverseRatioBounds (fun ι ↦ hθ.inverseRatioBoundAt ι)
+  have h_arch_exponent :
+      -(D.targetDim * D.mainAmount) + D.chainVolumeArchLogError = D.chainReciprocalArchLogBound := by
+    dsimp only [chainVolumeArchLogError]
+    ring
+  have h_arch (σ : ℂ ≃+* ℂ) :
+      ‖σ (F 1)‖ ≤ exp (-(D.targetDim * D.mainAmount) + D.chainVolumeArchLogError) := by
     rw [h_arch_exponent]
     exact hF_arch σ
-  have h_bound := D.targetLattice.mul_remainder_le_of_short_family (M := D.mainAmount)
-    (A := finiteError) (C := ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁)
-    (a := fun p ↦ localBound p / log p)
+  have h_bound := D.targetTwistedLattice.mul_remainder_le_of_short_family (M := D.mainAmount)
+    (A := D.chainVolumeFiniteLogError) (C := ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁)
+    (a := fun p ↦ D.chainReciprocalLocalLogBound p / log p)
     (c := fun p ↦ auxiliaryScalarInverseLocalLogBound D p / log p) (γ := γ)
-    (injective_lift_targetLattice 1) hy S hS hF hF_ne h_arch θ (fun ι ↦ by
+    h_lift_injective hy S hS hF hF_ne h_arch θ (fun ι ↦ by
       refine ⟨(hF_loc ι).1, ?_⟩
-      rw [prime_rpow_div_log_eq_exp _ ι.prime.prop]
+      rw [Analysis.prime_rpow_div_log_eq_exp _ ι.prime.prop]
       exact (hF_loc ι).2)
     (fun U hU _ ↦ by
-      rw [sum_div_log_mul_log _ U hU]
-      dsimp only [finiteError, volumeError, archError, archBound, localBound]
-      linarith only [chainReciprocalLogBound_add_sum_le (D := D) U hU])
+      rw [Analysis.sum_div_log_mul_log _ U hU]
+      dsimp only [chainVolumeFiniteLogError, chainVolumeLogError, chainVolumeArchLogError]
+      linarith only [h_volume U hU])
     hy_short coords h_coords he he_sum h_span
-    (fun z hz σ ↦ (normSqAt_targetLattice z σ).trans_le (hz.2 σ))
+    (fun z hz σ ↦
+      (normSqAt_eq_re_valueCoord (classAut_lastResidueLevel_eq_bot _) σ (D.Θ 1 z)).symm.trans_le
+        (hz.2 σ))
     (fun z hz ι ϑ hϑ ↦ hz.1 ι ϑ hϑ)
     (fun ι ↦ hγ_ne (θ ι)) (fun ι ↦ by
-      rw [prime_rpow_div_log_eq_exp _ ι.prime.prop]
+      rw [Analysis.prime_rpow_div_log_eq_exp _ ι.prime.prop]
       exact hγ_loc ι)
     (fun U hU _ ↦ by
-      rw [sum_div_log_mul_log _ U hU]
-      exact sum_auxiliaryScalarInverseLocalLogBound_le U hU) D.mainAmount_nonneg
-  dsimp only [finiteError] at h_bound
+      rw [Analysis.sum_div_log_mul_log _ U hU]
+      exact ThetaLift.sum_auxiliaryScalarInverseLocalLogBound_le_of_splitPrimeProductNorm
+        D.levelPrime_isSplitPrimeProductNorm
+        D.one_le_residueRank D.eight_le_inverseRatioLogCoefficient D.inverseRatioLogBudget_le
+        D.m D.t U hU) D.mainAmount_nonneg
+  dsimp only [chainVolumeFiniteLogError, chainVolumeLogError] at h_bound
   linarith only [h_bound]
 
 end New.Data

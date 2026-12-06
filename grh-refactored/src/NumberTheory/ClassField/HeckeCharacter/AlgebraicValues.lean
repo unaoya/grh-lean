@@ -1,9 +1,8 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
+public import Foundations.Analysis.General.Analysis.NonarchimedeanCharacters
 public import NumberTheory.ClassField.HeckeL.EulerProduct
 public import NumberTheory.ClassField.Local.ArtinMap
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 public import NumberTheory.ClassField.HeckeCharacter.Basic
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings
@@ -45,7 +44,7 @@ Known result: the values of characters of type A₀. Source: A. Weil, On a certa
 of the idèle-class group of an algebraic number-field (1956).
 -/
 
-open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+open Analysis NumberFields UnitaryGroups
 
 @[expose] public section
 

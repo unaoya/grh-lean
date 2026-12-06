@@ -1,6 +1,7 @@
 module
 
 public import NumberTheory.NumberFields.General.NumberTheory.ImaginaryQuadraticField
+public import Foundations.Analysis.General.Analysis.LaplaceAbscissa
 
 /-!
 # Quadratic twists, polar functions and logarithmic derivatives of Dirichlet L-functions
@@ -30,7 +31,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known; see `Lib.Analytic.Landau` for sources.
+Known; see `NumberTheory.ClassField.Analytic.Landau` for sources.
 -/
 
 open MatrixAlgebra NumberFields
@@ -96,16 +97,8 @@ variable {E : ℝ → ℝ} [NeZero N] {s : ℂ}
 `∫₀^∞ E(v) e^{(1-s)v} dv` converges for `re s > 2`. -/
 lemma integrableOn_laplace_of_abs_le {C : ℝ} (hE : Measurable E)
     (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hs : 2 < s.re) :
-    IntegrableOn (fun v : ℝ ↦ E v * Complex.exp ((1 - s) * v)) (Ioi 0) := by
-  -- The integrand is bounded by `C * exp ((2 - re s) * v)`, whose exponent is negative.
-  refine ((integrableOn_exp_mul_Ioi (sub_neg.2 hs) 0).const_mul C).mono' (by fun_prop)
-    (ae_restrict_of_forall_mem measurableSet_Ioi fun v hv ↦ ?_)
-  calc
-    ‖E v * cexp ((1 - s) * v)‖ = |E v| * ((1 - s.re) * v).exp := by simp [norm_exp]
-    _ ≤ C * v.exp * ((1 - s.re) * v).exp := by grw [hE_growth v hv.le]
-    _ = C * ((2 - s.re) * v).exp := by
-      rw [mul_assoc, ← Real.exp_add]
-      ring_nf
+    IntegrableOn (fun v : ℝ ↦ E v * Complex.exp ((1 - s) * v)) (Ioi 0) :=
+  Analysis.integrableOn_laplace_of_abs_le hE hE_growth hs
 
 /-- For `re s > 0`, the Laplace transform of `t ^ k` at `s` is `k! / s ^ (k + 1)`. -/
 lemma laplace_pow {s : ℂ} (hs : 0 < s.re) (k : ℕ) :

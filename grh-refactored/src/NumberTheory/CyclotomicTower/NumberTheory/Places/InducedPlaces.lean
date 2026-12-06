@@ -1,6 +1,6 @@
 module
 
-public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeDecomposition
 
 /-! # Finite places induced by infinite places and a p-adic embedding -/
@@ -61,6 +61,19 @@ lemma inducedPlace_eq_or_star_iff (h_inert : chiK P.d p = -1) (σ τ : P.Φ s) :
   grind [Nat.even_or_odd, div_eq_iff_eq_mul]
 
 end Multiplication
+
+namespace Parameters
+
+/-- Multiplication by the tower class of an odd power of `-p` conjugates the
+induced finite place at an inert prime. -/
+lemma inducedPlace_neg_pow_mul_of_odd {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
+    (h_inert : chiK P.d p = -1) {e : ℕ} (he : Odd e) (σ : P.Φ s) :
+    inducedPlace (P.placeOfInt s (-p ^ e) * σ) = star (inducedPlace σ) := by
+  rw [mul_comm, inducedPlace_mul]
+  exact (smul_eq_star_iff_of_inert (p_mem_inducedPlace σ) h_inert).2
+    ⟨e, by rw [placeOfInt_pow, he.neg_pow], he⟩
+
+end Parameters
 
 section Embedding
 
