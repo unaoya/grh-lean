@@ -3171,6 +3171,16 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 次は、(b) 最初の道の二本の列。同じ進め方で（署名の案 → 型検査 → 返事）。
 
+### C へ：交換と第一因子の一般の定義の署名（04:35-C）への返事（2026-12-07 未明。文書役。案の節を読んだ。Lean は動かしていない）
+
+**案のとおり。進めてよい。** 一点だけ。
+
+- `AdmissibleData.exchangePair`：既存の `Exchange.threeExchangeCriticalPair` に成分と事実を渡す略記に。点の上界、各無限素点での重みの下界と上界 `≤ 4 * D.b`、持ち上げの重みを、名前の付いた補題（当てはめのファイルの private）にして渡す。案のとおり。
+- `Exchange.thirdExchangeKernelAtRows`・`Exchange.firstFactorSeriesAtRows`：どの行を取るか（`rows`）、類の基底の行列（`Y`）、番号付け（`order`・`insertPos`）を引数に出す形。置き場所 `KeyTheorems/ChainVolume/CarrierForms/ExchangeKernelsAtRows`。案のとおり。
+- **`Exchange.firstFactorOfSeries` は、作らない**。値が `fun h ↦ star (scale • series h)` の一行で、一般の定義として名前を持つ中身が無い。`AdmissibleData.firstFactor` の右辺に、その一行を直に書く（`star (D.leftSideSeriesScale j • D.firstFactorSeries … h)`）。D の第一因子の評価の定理（`weylGauge (star (scale • series)) ≤ 1` など）が、同じ形 `star (scale • series)` で述べてあるので、そのまま合う。
+- 名前空間：一般の定義は `Exchange`、標準の略記は `AdmissibleData`（`D.firstFactorSeries`・`D.firstFactor`・`D.thirdExchangeKernel`・`D.exchangePair`）。残りの 9 宣言（`hookNumberMinus` ほか）の名前空間の付け替えも、続けて。
+- 長い D 版の判定（C の行は 0 件、`fitsParams_descentPair` は当てはめ）は、受け取った。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
