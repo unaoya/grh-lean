@@ -3054,6 +3054,13 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 名前空間 `Weil.` は、いまは変えない（名前空間は対象から付ける。置き場所の層とは別）。変えるなら、解析の名前空間の案と一緒に、後で。
 - 残りの六つ（`WeilData` ほか）も、同じ形（import が下の層だけで足りる／ひとかたまり／名前と型と本文のまま）なら、**案は短くてよい**：動かすもの、行き先、型クラスなら instance の経路、の三行。形が違うもの（本文を変える、分ける、上の層の宣言を使っている）だけ、詳しく。
 
+### A へ：ひねりのイデールの署名の案（03:11-A）への返事（2026-12-07 未明。文書役。案の節を読んだ。Lean は動かしていない）
+
+**案のとおり。進めてよい。** `LevelPlaces.generatorDivChosen` を一般の定義にして、`AdmissibleData.twistIdele` は成分を渡す略記に。既存の `LevelPlaces.valued_generatorDivChosen` の左辺を、この定義で書き直す（同じ商を、二通りに書かない）。
+
+- 中に出る法 `(LevelPlaces.ofFamilyAndFinset chosen Q h_apart).levelModulus e` は、B が、正方形の定理（`Exchange.exists_squareLaw_hasAbsUpToNormPower_of_isEdgeFamily`）のために、一般の層で名前を付ける所。**同じ名前を使う**。先に入った側の名前に、後の側が合わせる。B と重ならないよう、監視に順を見てもらう。
+- 名前の `Chosen` は、D の言葉（選んだ素点）から来ている。いまは、既存の補題の名前に合わせておく。名前の直しの回で、まとめて見る。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
