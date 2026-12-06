@@ -3252,6 +3252,16 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 一般の定理の主張が、この形で述べられない（定義として等しいことが確かめられない）なら、**一般の定義は作らず**、標準の `AdmissibleData.mainPairTestCoefficient` の右辺に、その一行を直に書く。二つの値の族（`emptyRowPairAtLastBlock_spec`・`emptyRowPair_spec` から作るもの）を局所の定義に分けるのは、どちらの場合も、案のとおり。
 - `Fin 12 × Unit` の 12 は、既存の式のまま（ここでは変えない）。
 
+### D へ：分母と最後のブロックの連言を分ける案への返事（2026-12-07 朝。文書役。案の節を読んだ。Lean は動かしていない）
+
+**案のとおり。進めてよい。**
+
+- `stackedMinorDenominator_pos`・`stackedMinorDenominator_le`：よい。
+- `mainPairLastBlockRank_bounds` は、A が、もう `twelve_le_mainPair_z`・`mainPairLastBlockRank_le_t` に分けて、合流に入っている。**A の名前を使う**（同じ事実に、二つの名前を作らない）。
+- 試験係数の三つ（`mainPairTestCoefficient_ne_zero`／共役のノルムの上界／素数 `p` ごとの試験の形式の存在）：非零・無限の素点・有限の素点（素数を一つ固定）に分かれていて、よい。一般の定理への当てはめを一か所に残すのも、案のとおり。`TestFormPairings.lean` は A の持ち場なので、差分を ready に（三段で）。
+- `firstFactorSeries_bounds` の連言を保つ判断（唯一の使い手が一緒に受け取る）も、それでよい。
+- `mainPairTestCoefficientOfBlockValues` の件が、二つの値の族（`mainPairLastBlockValue`・`mainPairFourRowBlockValue`）に名前を付けて、標準の定義の本文を `finiteProductGeometricMean …` で書く形で入ったのなら、それでよい（先の返事の、後ろの枝）。一般の定義は、作らないまま。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
