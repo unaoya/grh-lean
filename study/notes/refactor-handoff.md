@@ -2865,6 +2865,22 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 済んだら、報告に：下ろした宣言と行き先、全体のビルドの結果、`layer_blockers.py direction` の違反の数の前後（監視が回す）。
 - 名前の付け替えの候補（`lValueProd`、`CMFieldWithRoot5040`、`FrobeniusCycle`、`le_constantBound`）は、一覧にして、報告に。こちらで、主張を読んで、名前を決める。
 
+### レーン D へ：下界 C の出口を、段の補題に分ける案（146-案-下界 C を段の補題に分ける／146-案-標準の対象の書き方 への返事。2026-12-06。文書役。D の案の文面と署名を読んだ。Lean は動かしていない）
+
+**向きは、案のとおり（四つの段を、別の宣言・別のファイルに）。直す所が四つ在る。**
+
+1. **置き場所は、主題のフォルダでなく、出口の手前のフォルダに。** 四つとも D を取る補題なので、`ChainDeterminants/`・`ComparisonOperators/`・`RegularFamily/` の下（主題のフォルダ。後で `KeyTheorems` へ行く）には置かない。出口の名前のフォルダを一つ作り、そこに段ごとのファイルを並べる：
+   `New/LowerBound/NormalizedChainVolume/{ComparisonOperatorFamily, GoodLiftSpan, GoodLiftStages, FalseLiftMembership}.lean`（名前は目安。中身から）。出口のファイルは、これらを import して、並べるだけにする。最後は、出口と一緒に `MainProof/LowerBound/` へ動く。ファイルの名前に `OfData` は付けない（D から作った、という由来の名前）。
+2. **主張に `let` を書かない。** `let O := D.descentPair ϑ j` を主張の中で使うと、読む側にも、照合にも、展開が一つ増える。降下の対は、**主張の中でも、いつも `D.descentPair ϑ j` のまま**書く（長ければ、補題の前に `local notation` か、出口の側の略記を一つ。二通りの書き方を作らない、が要点）。良い形式への制限作用素（いまの `rallisOnGoodAt(V, t, j)` の式）は、案のとおり、名前の付いた定義に（出口の手前のファイルに、D を取る一行の略記として。右辺は、一般の `LinearMap.restrictOfHasSumInner` に成分を入れた形）。
+3. **段の補題（`stageGoodLift_spec`）は、三つの主張に分ける。** 単射性、Gram の公式、行列式の等式を、連言の一つの定理にせず、それぞれ定理に：`goodLift_injective`、`inner_goodLift_goodLift`（か `inner_goodLift_eq_…`）、`det_rallisOnGood_spaceW_eq`（名前は、主張の左辺から）。三つが同じ準備を共有するなら、準備を非公開の補題に出す（連言の非公開の補題から、三つを取り出す形でもよい）。名前に `_spec` を付けるのは、選んだ値の性質（`choose_spec`）に限る。
+   同じ理由で、`comparisonOperatorAt_spec` は、主張の述語から `isComparisonOperatorFamily_comparisonOperatorAt` に。`comparisonOperatorAt bases j L` を定義にするのは、よい（出口と補題が同じ式を引くため。`Gmap` と同じ写像なら、一つの名前に揃える、も案のとおり）。
+4. **偽の持ち上げの所属は、含意でなく、等式で。** 両辺を同じ降下の対で書けば、部分空間の等式 `projectedLiftOrthogonal_eq_goodLift_range_orthogonal` から、`falseLiftsAt … (goodLift の像)ᗮ = falseLiftsAt … (projectedLiftOrthogonal …)` が、書き換え一つで出るはず。補題を立てるなら、この等式の形で（使う側は `rw`）。それで足りて、補題が要らなくなるなら、立てなくてよい。22 秒が、どちらの形でどうなるかを、計測して報告に。
+
+- `goodLift_range_le_span_hasLiftHeckePolynomial` は、案のとおり。
+- **標準の対象の書き方の表は、案のとおりでよい。** 降下の対・分割と貼り合わせの格子・主レベルの持ち上げと制限・良い形式の上の Rallis の作用素・主の対の正規化した逆数、について、「使う略記」の列の形に揃える。表を、全レーンの決まりにする（付け替えを用意する側は、標準の対象を、この表の略記で書く。展開した形を、差分に書かない）。`descentPair` が `def` で、展開が重い所は、展開せずに済む書き換えの補題（`descentPair_…` の射影ごと）を使う。`abbrev` に替えるかは、計測してから（替えて速くなるなら、案を）。
+- 順：計測の大きい順（比較の作用素の性質 67 秒 → 張ること → 段 → 所属）。一つ分けるたびに、出口の本文の行数と、出口・補題それぞれの単体の秒を報告に。主張（署名）が上の形から変わる時は、止めて見せる。
+- 分けている間、D 宛ての付け替えの受け入れは、止めてよい。分けた後は、付け替えは、段のファイルに当たる（出口の本文でなく）ので、作り直しが、その段だけで済む。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
