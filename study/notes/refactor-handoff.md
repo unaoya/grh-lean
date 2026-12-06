@@ -3262,6 +3262,21 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - `firstFactorSeries_bounds` の連言を保つ判断（唯一の使い手が一緒に受け取る）も、それでよい。
 - `mainPairTestCoefficientOfBlockValues` の件が、二つの値の族（`mainPairLastBlockValue`・`mainPairFourRowBlockValue`）に名前を付けて、標準の定義の本文を `finiteProductGeometricMean …` で書く形で入ったのなら、それでよい（先の返事の、後ろの枝）。一般の定義は、作らないまま。
 
+### B へ：格子の続きの順（2026-12-07 朝。文書役。REVIEW_GRID_20261207.md の 3.5・5.1 と、これまでの返事から。新しくコードは読んでいない）
+
+次の順で。1 と 2 は、もう返事済みで、待ちは無い（04:36 に配った返事に、「三角形の二段めの待ちを解く」と書いた。届いていなければ、ここで改めて）。
+
+1. **三角形の二段め**（待ちは解いてある）。旧い `exists_isTriangle` を引退させた続きで、`ChainGramForms.lean` の古い 33 宣言と、`GridTriangles.lean` の同じ名前の private の写しを、一つの版にする。一般の定理は公開で、主題のファイルに。消す前に、ソースでの名指し（`simp [..]`・`rw [..]`）を確かめる。
+2. **角での周期の受け渡しの実装**（署名は返事済み：`HasDisjointTurnEdges.sum_eq_of_transported_forms`）。非対角の `sum_formMap_eq_of_squareLaw`（private）・`transfersPeriods_off_diagonal` と、対角の `periodPairing_sum_eq_of_columnFourier_and_squareLaw`・`TransfersGridPeriods.of_column_row_comparison` を、その当てはめに。`periodSum_eq_of_columnFourier_and_squareLaw`（角の型に `GridNodeIndex I t false (j + 1) j` が書いてあるもの）は、一般の `B` で述べ直すか、使い手の二行に畳む。
+3. **対角の段：線を一本足す**（新しい一件。**署名の案を先に**）。`exists_transfersGridPeriods_at_numberedDiagonal`（`DiagonalTurns.lean`、187 行）は、三つが一つの定理に入っている：(ア) 対角の段の中身（空間 `V` と `V ⊕ 線` の対での二つのシーソー `rowPeriod_mem_span_of_diagonalLinePeriod`・`diagonalLinePeriod_proportional_of_columnPeriod` と、線のフーリエの反転）、(イ) 道の全体への受け渡し（2 の定理の `T = Unit` の当てはめ）、(ウ) 格子の添字からの照合（`GridNodeIndex`・`gridSquareEquivAt`・全ての `(i, j)` についての `h_neg`）。
+   - (ア) を、**二つの空間 `V`・`V ⊕ 線`（と、相手の `W₁`・`W₂`）についての定理**として述べる。格子の添字を出さない。対角の空間の関係は、いまと同じく `IsReindexOf` の仮定で受ける。結論は、2 の定理に渡す `SquareLaw`（`T = Unit`）と、スカラー（線の反転の定数）。置き場所は、線の話題の在る所（`AutomorphicTheory/ThetaLift/Weil/` の線の切り口の隣か、`Seesaw/`）。
+   - (ウ) は、照合の補題（`gridNodeSpace_diagonal_eq_sum` の類）として、組み立ての側へ。
+   - 定理 187 行が、(ア) の当てはめ・2 の当てはめ・照合の三つを呼ぶだけになる見込み。
+4. **組み立ての本体を、残った定理だけで書き直す**（3 の後）。`exists_transfersGridPeriods_along_numberedTurns`（107 行）は、帰納の中で、正方形ごとの計算（`h_few_neg` を `h_card`・`h_neg` から出す、`σ := gridSquareEquivAt`、正方形の定理の当てはめ）をしている。照合を補題に出して（`gridSquare_outer_bounds` と同じ形）、本体を「正方形か対角かを振り分けて（`exists_transfersGridPeriods_of_turn`）、合成する（`exists_transfersGridPeriods_first_last_of_modulusNormPowers`）」だけに。`…_of_diagonalSpaces`（89 行）も同じ。
+5. 名前だけ格子の付いた、一つの辺の補題（REVIEW_GRID 3.1 の 21 件。`gridLiftChar…` を `liftChar` の側へ、など）は、**いまは触らない**。名前の直しの回で、`FirstPath…`・`LastPath…`・`turnRatio`・`lastPathLiftCoeff` と一緒に。候補の一覧だけ、続けて足しておいてほしい。
+
+3 の署名の案は、(ア) の定理一つで足りる。型検査まで。難しい所（線の反転の定数が、格子の位置に依る、など）が在れば、そこを知らせてほしい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
