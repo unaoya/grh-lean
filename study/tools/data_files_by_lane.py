@@ -17,6 +17,8 @@ def lane(m):
         return 'F'
     if m.startswith(('New.NumberTheory.Marked', 'New.YoungDiagram')):
         return 'F'   # 12-05 22:35 に、D（Marked）と E（YoungDiagram）から。F の手が空いたので
+    if m.startswith(('New.BesselPoincare', 'New.AutomorphicForm.Levels')):
+        return 'F'   # 12-06 14:20 に、E から（人が決めた。E の持ち場の量がいちばん多いため）
     if m.startswith('New.ThetaLift.UpperRow'):
         return 'E'   # 12-06 09:00 に、C から（途中の 18 件。使い手が上界の側）
     if m.startswith('New.NumberTheory.Levels'):
