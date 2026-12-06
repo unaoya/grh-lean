@@ -3216,6 +3216,21 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - `NumberFields.IsConjugateDisjointImage.isSplit_and_maxCompactAt_le`：例外のゲージ・余長・局所の源の加群の三か所で使う、とのこと。上の、例外の種類の定義に渡す `h_sph`・`h_split` も、これから出る。`open scoped Classical in` でなく、**`[DecidableEq (FinPlace E)]` を引数に**（主張に、古典的な決定可能性を入れない。Mathlib の書き方）。結論の `∧` は、三か所とも両方を使うなら、そのまま。片方だけの使い手が在るなら、二つに。
 - `ThetaLift.Kernel.omega_translatedSchrodingerOp_directDatum_of_levels`：既存の補題と同じ外側の変数で、二つの元を水準の元として取る形。案のとおり。
 
+### A へ：標準のシーソーの次の切り分け、連言の結論を分ける案への返事（2026-12-07 朝。文書役。案の節を読んだ。Lean は動かしていない）
+
+**標準のシーソーを四つの段の補題に**　案のとおり。進めてよい。
+
+- 出すのは四つ（偶数段と終わりの段の係数／指定の素点で格子が分裂しないこと／末の段への制限と Bessel の周期の比較／重みを付けたテンソルの不変性）。出口に残すのは、切り口を作って初めの段のレベルに合わせる所と、最後の `Seesaw.seesaw_identity` への組み立て。置き場所は `MainProof/MainInequality/SeesawIdentity/` の下の三つのファイル。出口の型 `∃ scale : ℂˣ, IsSeesawScale t g scale` は同じ。
+- 守ること（6.3）：段の補題の主張に `let` を置かない。段の補題どうしで、同じ対象（切り口の点と重み、有限の評価）を、同じ形で書く。`Classical.skolem` で族を取り出す所は、取り出した後の族を、段の補題の結論（`∃ L : ∀ …, …` の形）で直に出せるなら、そう述べる。
+- 「分裂しない」の段は、素点 `w` を一つ固定した主張に（先の四段と同じ）。
+- 付け替えの前後で、出口のファイルと三つの段のファイルの、作り直しの秒数を報告に（いま 71 秒）。
+
+**連言の結論を分ける四件**　案のとおり。進めてよい。分けない、とした二件（`exists_uniformCarrierPeriodApproximation`、`gluedScaledVacuumTensor_restrictChainTranslation`）も、その判断でよい。
+
+- `spaceY_gradedGram` と `exists_spaceY_latticeBasis_mul_integralChange`：存在の中の二つの性質は、同じ行列 `k` についてのものなので、一緒に保つ。案のとおり。
+- `mainPairLastBlockRank_bounds` → `twelve_le_mainPair_z`・`mainPairLastBlockRank_le_t`：よい。
+- `not_isChosen_of_N_mem` を二つの非所属に分ける案は、B に渡す（三段で）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
