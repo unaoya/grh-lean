@@ -2806,6 +2806,26 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 「定理の本文だけの変更を、射影の主題へ波及させない」ための import の分け方（尺度 `IsSeesawScale` の宣言と、定理の使い手を分ける）は、案を出してほしい。`IsSeesawScale` は、A(a) と A(b) が直に書くので、置き場所は `MainProof/Data/` の共有のファイル（`ProjectedPoincare`）になる見込み。尺度だけを先に共有のファイルへ移せば、`ProjectedPoincare.lean` と二つの出口は、`SeesawIdentity` を読まずに済むはず。そうなるかを、確かめてほしい。
 - 済んだら、分けた後の単体の時間を、報告に。
 
+### レーン A へ：シーソーの尺度と、標準の定理の置き場所（146-シーソー-尺度のimport案 への返事。2026-12-06。文書役。A の案の文面だけを読んだ）
+
+**案のとおり、進めてよい。**
+
+- `IsSeesawScale` は、`MainProof/Data/ProjectedPoincare.lean`（共有）へ。A(a) と A(b) が直に書くので、決まりのとおり。
+- 標準のシーソーの定理（`New.Data.seesaw_identity`）と、その非公開の準備は、主不等式の側へ。直に書く出口が、主不等式の一つだけなので、出口の側（すぐ手前のファイル）に置く、という決まりのとおり。ファイルは **`New/MainInequality/SeesawIdentity.lean`**（`Application/` の下には置かない。その名前の下のファイルは、出していく予定）。
+- これで、射影・A(a)・A(b) から、標準のシーソーの定理のファイル（単体 163 秒）に届かなくなる。主不等式だけが読む。
+- import の付け替え（`ProjectedPoincare.lean` から外す、E の `ProjectedPoincareLocalBounds.lean` に `MainProof.Data.ProjectedPoincare` を足す、`MainInequality.lean` が新しいファイルを読む）は、A の表のとおり。E の出口の一行は、監視が入れる。
+- `IsSeesawScale` の定義が、係数の条件 `IsChainDatum` を読んでいる。これは E が、一般の述語二つに置き換えて消す途中（「レーン E へ：鎖の二つの述語の受け方」）。移す時は、いまの形のまま移し、E の付け替えが来たら合わせる。E に、`IsSeesawScale` が使い手であることを知らせる。
+- 移動と直しは、別のコミットで。済んだら、主不等式までの指定ビルドの時間と、射影の主題だけを触った時の指定ビルドの時間を、報告に。
+
+### レーン F へ：`QuadraticTwist.lean` と `Landau.lean` の分け方（F-配置 の段 (4) への返事。2026-12-06。文書役。F の案の文面と、検査済みの版 e3d096072 で二つのファイルの宣言の並びを読んだ）
+
+**二つとも、案のとおり、進めてよい。**
+
+- `QuadraticTwist.lean`：`section ThreeLines` の 12 宣言（`mollifier`、`thetaTailIntegral`、三線定理、`eventually_rpow_lt_thetaTailIntegral`）を、同じフォルダの `ThetaTailIntegrals.lean` へ。残りは、ヤコビ記号の和と、素数の個数の評価、存在の結論。ファイルの冒頭の説明（docstring の段の番号）を、二つのファイルに分けて、互いを指すようにする。
+- `Landau.lean`：`ClassField.IsPolar.landau` より前の 5 補題（測度、モーメント母関数、解析接続の条件だけ）を、土台の層の `Foundations/Analysis/…/LaplaceAbscissa.lean` へ。フォルダは、いま在る二段めに合わせる。名前空間は、`ClassField` でなく、土台の主題のものに（中身が、数論を使わないので）。`Landau.lean` には、`IsPolar.landau` が残る。
+- 名前が変わるもの（名前空間の付け替え）は、旧 → 新の対応表を報告に。文書（endgame-grh.tex）は、こちらで合わせる。
+- これらは、移動の係の仕事の合間でよい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
