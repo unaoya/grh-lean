@@ -3181,6 +3181,13 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 名前空間：一般の定義は `Exchange`、標準の略記は `AdmissibleData`（`D.firstFactorSeries`・`D.firstFactor`・`D.thirdExchangeKernel`・`D.exchangePair`）。残りの 9 宣言（`hookNumberMinus` ほか）の名前空間の付け替えも、続けて。
 - 長い D 版の判定（C の行は 0 件、`fitsParams_descentPair` は当てはめ）は、受け取った。
 
+### F へ：Colength が使う相対長さと DVR を下ろす案への返事（2026-12-07 未明。文書役。案の節を読んだ。Lean は動かしていない）
+
+**案のとおり。進めてよい。** 名前・型・本文のまま、二つのファイルへ。instance の名前と優先度、`PadicIntegerRing` からの経路を保つ。再公開は最初のコミットだけで、通ったら使い手を直の import に替えて、旧い入口から外す。
+
+- **`NumberFields.DVR` は、Mathlib と重なる定義の候補**（`IsDomain` と `IsDiscreteValuationRing` を束ねた自前の型クラス）。**いまは、動かすだけ。** Mathlib の述語で述べ直すかは、利用者と一件ずつ相談する決まり（朝に諮る）。外部の参照が 487 宣言・55 モジュール、という数は、その相談の材料として受け取った。
+- 行き先の二つめのパス `Foundations/LinearAlgebra/NumberTheory/General/…` は、基礎の層の中に `NumberTheory` という名前のフォルダが在る形。既に在るフォルダなら、いまはそこでよい（フォルダの名前の直しは、主題の下のフォルダの整理の回で）。新しく作るのなら、作らずに、`Foundations/Algebra/`（か、いま離散付値環の補題が在るフォルダ）へ。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
