@@ -95,7 +95,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261206-1}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-1}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
 %% END 4PES
 
 %% BLOCK id=26ZZ kind=prose role=summary topic=doc-principles
@@ -589,7 +589,7 @@ $16$ が要ることの例：$q_0=840$、$d=419$ は、ほかの条件を満た�
 %%   lean=Parameters.q₁,Parameters.E,Data.f,Data.aPlaces
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[体 $E$ と無限素点]\label{def:E}
-\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{Data.f}、\lean{Data.aPlaces}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:167、New/Setting/Data.lean:177、New/Setting/Data.lean:231}
+\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{Data.f}、\lean{Data.aPlaces}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:79、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:165、MainProof/Data/Defs.lean:176、MainProof/Data/Defs.lean:230}
 自然数 $s \ge 1$（塔の指数）に対し
 \[
   l_0(s)=\min\{3^j : j\in\mathbb{N},\ 3^j>27s\},\qquad
@@ -608,7 +608,7 @@ $16$ が要ることの例：$q_0=840$、$d=419$ は、ほかの条件を満た�
 %%   lean=Data
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[許容されるデータ（この文書で使う部分）]\label{def:data}
-\leanhead{\lean{Data}}{New/Setting/Data.lean:63}
+\leanhead{\lean{Data}}{MainProof/Data/Defs.lean:57}
 パラメータ $P$ の\textbf{許容されるデータ} $D$ は、次の 1〜4 の欄と、ほかの欄（直後の注意）からなる。
 \begin{enumerate}[nosep]
   \item 整数のスケール $x$、$x_1$、$b$ で、$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$q_1 x_1 \mid b$ を満たすもの。$a = xb$ とおく。
@@ -723,7 +723,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 %%   lean=star_inequality
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[主不等式]\label{thm:star}
-\leanhead{\lean{star_inequality}}{New/MainInequality/MainInequality.lean:603}
+\leanhead{\lean{star_inequality}}{MainProof/MainInequality/MainInequality.lean:598}
 パラメータ $P$ の任意の許容されるデータ $D$ について
 \[
   m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
@@ -1625,7 +1625,7 @@ $q_0/2$ は偶数なので $d_0$ は奇数で、$\gcd(d_0,2)=1$、$\gcd(d_0,d_0+
 %%   lean=zeros_on_line uses=M66W
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{corollary}[ディリクレ $L$ 関数の零点は、臨界線の上にある]\label{cor:line}
-\leanhead{\lean{zeros_on_line}}{New/Main.lean:34}
+\leanhead{\lean{zeros_on_line}}{MainProof/Endgame/Main.lean:31}
 定理~\ref{thm:grh} の主張が成り立つと仮定する。このとき、どの法 $N$ のどの指標 $\chi$ についても、$0 < \operatorname{Re}s < 1$ で $L(s,\chi) = 0$ なら $\operatorname{Re}s = 1/2$。
 \end{corollary}
 %% END DR53
@@ -1662,7 +1662,7 @@ $q_0/2$ は偶数なので $d_0$ は奇数で、$\gcd(d_0,2)=1$、$\gcd(d_0,d_0+
 %%   lean=zeta_zeros_on_line uses=M66W
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{corollary}[ゼータの零点は、臨界線の上にある]\label{cor:zeta}
-\leanhead{\lean{zeta_zeros_on_line}}{New/Main.lean:53}
+\leanhead{\lean{zeta_zeros_on_line}}{MainProof/Endgame/Main.lean:50}
 定理~\ref{thm:grh} の主張が成り立つと仮定する。このとき、$s \notin \{1,-2,-4,\dots\}$ で $\zeta(s) = 0$ なら $\operatorname{Re}s = 1/2$。
 \end{corollary}
 %% END FL48
@@ -3300,7 +3300,7 @@ $\eta$、$U$ & 円板の半径の余裕、点 $4$ の近傍 & & \ref{lem:window}
 %%   basis=reading collated=snap-20261205-3
 この文書が解説する、主不等式より後の部分（主不等式からリーマン予想まで）は、もとのコード（grh 版。リポジトリの \texttt{grh/src}）から、書き換えてある。書き換えは、主張と証明の整理で、\textbf{最終の定理の主張、主不等式（定理~\ref{thm:star}）、許容されるデータの定義は、変えていない}（照合の版の検査で、五つの主定理の型が変わらないことを確かめてある）。ここに、何が変わったかを、短くまとめる。変更の目的は、最後の定理が、主不等式のほかに、数学として何に依るかを、はっきりさせることである（行数を減らすことではない）。
 
-\textbf{「もとのコード」と、短い版。}もとのリポジトリには、二つの版が在る：この文書が読んでいる版（grh 版）と、同じ証明を、さらに短く書いた版（短い版。\texttt{grh-compact/src}）である。下の表の「もとのコード」は、grh 版を指す。変更のうち、\textbf{素数定理を使わないこと（1）と、古典的な零点の無い領域を使わないこと（5）は、短い版では、もう、そうなっている}：短い版は、遠い点 $x_1$ を、窓の補題で選び（\texttt{IsPolar.exists\_window\_sub\_mul\_le}、\texttt{grh-compact/src/New/Endgame/OneSidedCriterion.lean}）、素数の窓の入力には、$s=1$ の近くの円板での評価を使う（\texttt{exists\_norm\_LFunction\_le}、\texttt{eventually\_mul\_norm\_deriv\_entireL\_lt}、\texttt{grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean}。上界の補題の半径は $1/9$ 未満）。この二つは、短い版のやり方を、grh 版に取り入れたものである。2（$x_1$ を自由にする）も、短い版に、対応する形が在る（短い版は、データの $\log x_1$ を実数の欄で持ち、窓の点に付け替える。grh 版は、$x_1$ を整数のまま、引数にした）。3、4 と、6〜10 は、短い版と照らしての変更ではなく、grh 版を読んで出てきたもので、\textbf{短い版では、まだ、もとのコードと同じ形}である（書き手が、短い版の該当のファイルを読んで確かめた）：三線定理の補題の仮定は $\operatorname{Re}s\le1$（\texttt{grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:28}）。パラメータの法は $18480$ の倍数（\texttt{grh-compact/src/New/Data/Different.lean:25}）で、最後の定理は法を $18480q$ に上げる（\texttt{grh-compact/src/New/Main.lean:178}）。$d\equiv7\pmod8$ は、零点密度と $d$ の選び方（\texttt{ZeroFreeTwist.lean:148}、:193）、片側の判定法（\texttt{grh-compact/src/New/Endgame/OneSidedCriterion.lean:29}）、極の型の補題（\texttt{grh-compact/src/New/Endgame/PrimeError.lean:69}）の仮定に在る。極の型は、全平面で有理型で、窓の補題のための条件「$(s-1)\widehat{\mathcal{E}}(s)$ が $\operatorname{Re}s\ge1$ で解析的」を含み、ランダウの補題は $\beta>0$、評価は $\mathcal{E}(v)\le e^{(\beta-1)v}$（\texttt{grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:34}、:88）。片側の判定法は、証明の頭で、$\operatorname{Re}s\ge1$ の点を、直線の上の非零性（短い版の \texttt{entireL\_ne\_zero}）で場合分けして片づける。
+\textbf{「もとのコード」と、短い版。}もとのリポジトリには、二つの版が在る：この文書が読んでいる版（grh 版）と、同じ証明を、さらに短く書いた版（短い版。\texttt{grh-compact/src}）である。下の表の「もとのコード」は、grh 版を指す。変更のうち、\textbf{素数定理を使わないこと（1）と、古典的な零点の無い領域を使わないこと（5）は、短い版では、もう、そうなっている}：短い版は、遠い点 $x_1$ を、窓の補題で選び（\texttt{IsPolar.exists\_window\_sub\_mul\_le}、\texttt{grh-compact/src/New/Endgame/OneSidedCriterion.lean}）、素数の窓の入力には、$s=1$ の近くの円板での評価を使う（\texttt{exists\_norm\_LFunction\_le}、\texttt{eventually\_mul\_norm\_deriv\_entireL\_lt}、\texttt{grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean}。上界の補題の半径は $1/9$ 未満）。この二つは、短い版のやり方を、grh 版に取り入れたものである。2（$x_1$ を自由にする）も、短い版に、対応する形が在る（短い版は、データの $\log x_1$ を実数の欄で持ち、窓の点に付け替える。grh 版は、$x_1$ を整数のまま、引数にした）。3、4 と、6〜10 は、短い版と照らしての変更ではなく、grh 版を読んで出てきたもので、\textbf{短い版では、まだ、もとのコードと同じ形}である（書き手が、短い版の該当のファイルを読んで確かめた）：三線定理の補題の仮定は $\operatorname{Re}s\le1$（\texttt{grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:28}）。パラメータの法は $18480$ の倍数（\texttt{grh-compact/src/New/Data/Different.lean:25}）で、最後の定理は法を $18480q$ に上げる（\texttt{grh-compact/src/MainProof/Endgame/Main.lean:53}）。$d\equiv7\pmod8$ は、零点密度と $d$ の選び方（\texttt{ZeroFreeTwist.lean:148}、:193）、片側の判定法（\texttt{grh-compact/src/New/Endgame/OneSidedCriterion.lean:29}）、極の型の補題（\texttt{grh-compact/src/New/Endgame/PrimeError.lean:69}）の仮定に在る。極の型は、全平面で有理型で、窓の補題のための条件「$(s-1)\widehat{\mathcal{E}}(s)$ が $\operatorname{Re}s\ge1$ で解析的」を含み、ランダウの補題は $\beta>0$、評価は $\mathcal{E}(v)\le e^{(\beta-1)v}$（\texttt{grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:34}、:88）。片側の判定法は、証明の頭で、$\operatorname{Re}s\ge1$ の点を、直線の上の非零性（短い版の \texttt{entireL\_ne\_zero}）で場合分けして片づける。
 %% END KF1Q
 
 %% BLOCK id=CX6D kind=box topic=certainty,code-changes

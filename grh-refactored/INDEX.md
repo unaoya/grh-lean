@@ -8,7 +8,7 @@ This sorting is a working classification. `REFERENCES.md` lists the citations an
 
 ## The last step
 
-Names omit `New.`; `D` is the data. The head of `New/MainInequality` gives the errors, and `GUIDE.md` the sizes.
+Names omit `New.`; `D` is the data. The head of `MainProof/MainInequality/MainInequality` gives the errors, and `GUIDE.md` the sizes.
 
 | theorem | file | content |
 |---|---|---|
@@ -16,7 +16,7 @@ Names omit `New.`; `D` is the data. The head of `New/MainInequality` gives the e
 | `D.exists_le_finrank_iSup_map_goodPoincare` | `New/Spanning/EnoughForms` | Theorem B: few translates span almost all of the target forms. |
 | `TwistedLattice.covolume_add_index_nonneg` | `New/Lattice/TwistedLattice` | A twist for each prime: the product formula for a Gram determinant, with sizes read untwisted and valuations twisted. |
 | `D.integral_forms_long` | `New/LowerBound/Twist/LongForms` | Theorem C, the lower bound: covolume and twice the index together are at least about the main amount. |
-| `star_inequality` | `New/MainInequality` | The main inequality: the main amount cancels and the remainder is bounded above. |
+| `star_inequality` | `MainProof/MainInequality/MainInequality` | The main inequality: the main amount cancels and the remainder is bounded above. |
 | `eventually_abs_primeRemainder_le` | `New/NumberTheory/Zeros/PrimeNumberTheorem` | The prime number theorem for the remainder of the prime sum, used at the second cut-off. |
 | `eventually_primeRemainder_le_rpow` | `MainProof/Endgame/OneSidedBound` | The one-sided bound x^(−1/2 + ε) for the remainder of the prime sum. |
 | `LFunction_ne_zero_of_primeRemainder_le` | `MainProof/Endgame/Criterion` | A one-sided bound gives a zero-free half-plane. |
@@ -77,7 +77,7 @@ The prime number theorem in this table is known (Montgomery and Vaughan, Multipl
 | The bound for denominators | `KeyTheorems/GoodTwists/Denominators/DenominatorBound` |  | Dasgupta–Kakde–Silliman–Wang, The residually indistinguishable case of Ribet's method for GL2, 2023; Dotto–Thorne, Modularity of residually reducible representations of rank 2, 2026; Martin–Wakatsuki, Mass formulas and Eisenstein congruences in higher rank, 2024 |
 | The descent | `KeyTheorems/GoodTwists/Selmer/Descent` | `KeyTheorems/GoodTwists/Selmer/SelmerData`, `KeyTheorems/GoodTwists/Selmer/TiedSelmerLengths` | Fakhruddin–Khare–Patrikis, Relative deformation theory, relative Selmer groups, and lifting irreducible Galois representations, 2021; Mazur–Rubin, Diophantine stability, 2018; Darmon–Diamond–Taylor, Fermat's Last Theorem, 1995 |
 | Roots of unity `ζ` with polynomials hardly more divisible at `ζ - 1` than at given points | `KeyTheorems/GoodTwists/Selmer/RootsOfUnity` |  | Kriz–Nordentoft, Horizontal p-adic L-functions, 2023; Serban, An infinitesimal p-adic multiplicative Manin–Mumford conjecture, 2018; Kurihara, The structure of Selmer groups of elliptic curves and modular symbols, 2014 |
-| The twisting theorem | `New/GoodTwists/Selmer/TwistingTheorem` | `KeyTheorems/GoodTwists/Selmer/OneSystem`, `KeyTheorems/GoodTwists/Selmer/Untied`, `KeyTheorems/GoodTwists/Selmer/StickelbergerSystems`, `KeyTheorems/GoodTwists/Selmer/Line`, `New/GoodTwists/Selmer/MainSummands`, `KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems` | Mazur–Rubin, Diophantine stability, 2018; Kriz–Nordentoft, Horizontal p-adic L-functions, 2023; Hida, Non-vanishing modulo p of Hecke L-values, 2004 |
+| The twisting theorem | `KeyTheorems/GoodTwists/RegularFamily/Twisting/TwistingTheorem` | `KeyTheorems/GoodTwists/Selmer/OneSystem`, `KeyTheorems/GoodTwists/Selmer/Untied`, `KeyTheorems/GoodTwists/Selmer/StickelbergerSystems`, `KeyTheorems/GoodTwists/Selmer/Line`, `New/GoodTwists/Selmer/MainSummands`, `KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems` | Mazur–Rubin, Diophantine stability, 2018; Kriz–Nordentoft, Horizontal p-adic L-functions, 2023; Hida, Non-vanishing modulo p of Hecke L-values, 2004 |
 | The defect of the dual of a summand at a place above ℓ | `KeyTheorems/GoodTwists/LiftRepresentations/CrystallineDefect` | `KeyTheorems/GoodTwists/LocalLoss/CrystallineCocycles` |  |
 | Safe moves and the walk for pairings of sides of a Kummer chart | `GaloisRepresentations/PadicHodge/Lifting/SafeMoves` | `GaloisRepresentations/PadicHodge/Lifting/ExponentLattices`, `GaloisRepresentations/PadicHodge/Lifting/SidePoints` | Čoupek–Gazaki–Marmora, Exactness property of Breuil–Kisin functors and Bloch–Kato Selmer groups, 2026; Gao–Liu, Integral Sen theory and integral Hodge filtration, 2024; Chang–Diamond, Extensions of rank one (φ,Γ)-modules and crystalline representations, 2011. The file `New.GoodTwists.Lifting.CutExponentBounds` applies the walk to two choices of cuts |
 | Exponent bounds by cuts for paired sides of a Kummer chart: sparse thick letters, two sizes | `GaloisRepresentations/PadicHodge/Lifting/CutExponentBounds` | `GaloisRepresentations/PadicHodge/Lifting/LongGap` | Gao–Liu, Integral filtered Sen theory and applications, 2024; Iovita–Marmora, Continuity of the finite Bloch–Kato cohomology, 2015; Y. Min, Congruences of first syntomic cohomology groups, 2026 |

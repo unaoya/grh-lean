@@ -6,7 +6,7 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import NumberTheory.CyclotomicTower.Setting.Parameters.SplitPrimeProductNorm
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 
 /-!
 # Chosen places and the product of residue group orders

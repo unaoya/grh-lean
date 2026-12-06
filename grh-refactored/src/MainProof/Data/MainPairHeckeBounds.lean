@@ -1,7 +1,7 @@
 module
 
 public import MainProof.Data.TargetFormDimension
-public import New.LowerBound.ChainVolumeBounds
+public import KeyTheorems.ChainVolume.ChainVolumeBounds
 public import MainProof.Data.LiftVolumeLogBounds
 
 /-!

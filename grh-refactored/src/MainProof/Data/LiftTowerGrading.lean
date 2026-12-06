@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.AutomorphicForm.Spaces.StandardLines
 public import AutomorphicTheory.AutomorphicForm.Spaces.LiftTowerGrading
 

@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.CyclotomicTower.Setting.Parameters.DataScales
-public import New.Setting.Data
+public import MainProof.Data.Defs
 public import AutomorphicTheory.ThetaFunction.CMConstants.AdmissibleDataExistence
 
 /-!

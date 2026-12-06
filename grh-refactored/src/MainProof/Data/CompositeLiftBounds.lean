@@ -5,7 +5,7 @@ public import MainProof.Data.TerminalBranching
 public import AutomorphicTheory.ThetaLift.Size.CompositeLiftSize
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.ThetaLift.Weil.BranchingRestrictionNorm
-public import New.NumberTheory.Sizes.LevelPrimes
+public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
@@ -14,7 +14,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import New.Setting.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -27,7 +27,8 @@ public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
 public import MainProof.Data.ColumnLiftData
 public import AutomorphicTheory.ThetaLift.Chains.GluingCoefficients
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainDatumExpansion
-public import New.UpperBound.Size.ChainSize
+public import AutomorphicTheory.ThetaLift.Size.ChainSize
+public import AutomorphicTheory.ThetaFunction.Galois.JetConjugationData
 public import AutomorphicTheory.ThetaLift.Chains.ConjugateNorm
 public import AutomorphicTheory.ThetaLift.Chains.CompositeLogErrors
 public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds

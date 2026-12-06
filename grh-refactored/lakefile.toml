@@ -1,6 +1,6 @@
 name = "GRH"
 srcDir = "src"
-defaultTargets = ["New", "Foundations", "NumberTheory", "Representations", "AutomorphicTheory", "GaloisRepresentations", "KeyTheorems", "MainProof", "Main"]
+defaultTargets = ["Foundations", "NumberTheory", "Representations", "AutomorphicTheory", "GaloisRepresentations", "KeyTheorems", "MainProof", "Main"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -18,10 +18,6 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[lean_lib]]
 name = "MainProof"
 globs = ["MainProof.+"]
-
-[[lean_lib]]
-name = "New"
-globs = ["New.+"]
 
 [[lean_lib]]
 name = "Foundations"

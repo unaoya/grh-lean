@@ -5,10 +5,9 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LineStabilis
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.DoubleCosetLevelAction
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import New.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -17,53 +16,6 @@ public import AutomorphicTheory.AutomorphicForm.General.TraceTupleIdempotent
 public import Foundations.LinearAlgebra.TraceEigenspaceProjection
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAction
-public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
-public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalHeckeActions
-public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
-public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
-public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
-public import MainProof.Data.ChosenResidueGroupOrders
-public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
-public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
-public import MainProof.Data.TargetParameter
-public import AutomorphicTheory.ThetaLift.Weil.Seesaw
-public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.SourceFormSpace
-public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
-public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
-public import Representations.SchurModule.GLn.Branching.IntegralMap
-public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.ChosenLevel
-public import New.Setting.Sizes.ResidueCharacterOrder
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
-public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
-public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
-public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
-public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import New.Setting.Sizes.ScaleAndTowerBounds
-public import Representations.FiniteGL.Shintani.LabelCharacters
-public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
-public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
-public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
-public import Representations.UnitaryGroups.Weil.Periods.Grading
-public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
-public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
-public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
-public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import New.LowerBound.SpanningAuxiliaryForms.Parameters
-public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
-public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import AutomorphicTheory.ThetaLift.SingleLifts.AdjointThetaLift
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
@@ -75,7 +27,7 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.EndomorphismSeries
 The determinant comparison identifies multiplicities on the source and the target of the lift.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

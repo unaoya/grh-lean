@@ -4,8 +4,8 @@ public import NumberTheory.ClassField.NumberTheory.Twists.RankOneIndex
 public import AutomorphicTheory.ThetaLift.Chains.LiftCharacterQuotientPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
-public import New.Setting.Sizes.LiftIndices
+public import MainProof.Data.LevelMChosenPlaces
+public import MainProof.Data.Sizes.LiftIndices
 
 /-!
 # Critical pairs and their lift ranks

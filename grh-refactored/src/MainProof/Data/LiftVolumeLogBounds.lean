@@ -6,10 +6,10 @@ public import MainProof.Data.MainPairInverseRatioLogError
 public import KeyTheorems.ChainVolume.MainPairFiniteBounds
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import New.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -20,8 +20,7 @@ public import Foundations.LinearAlgebra.General.Groups.FiniteProductCancellation
 public import AutomorphicTheory.ThetaFunction.IntegralVacuum
 public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
-public import New.LowerBound.CarrierForms.ClassSumExchanges
-public import New.LowerBound.NormalizedChainVolume.NearPairs
+public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRatios
@@ -45,11 +44,11 @@ public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.ThetaLift.PairLifts.CentralTranslationKernel
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 public import KeyTheorems.ChainVolume.HeckeValues.TestFormPairings
-public import New.LowerBound.NormalizedChainVolume.HeckeValueFactors
+public import MainProof.LowerBound.NormalizedChainVolume.HeckeValueFactors
 public import KeyTheorems.GoodTwists.RegularFamily.LocalExponents
 public import AutomorphicTheory.ThetaLift.DescentPair.TestFormReciprocal
 public import KeyTheorems.ChainVolume.HeckeValues.MainPairReciprocal
-public import New.LowerBound.ChainVolumeBounds
+public import KeyTheorems.ChainVolume.ChainVolumeBounds
 
 /-!
 # Logarithmic allowances for lift volumes

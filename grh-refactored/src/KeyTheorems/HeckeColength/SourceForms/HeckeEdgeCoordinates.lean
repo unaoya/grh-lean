@@ -37,9 +37,9 @@ Notions from other files:
 * `MatrixAlgebra.IsOntoUpToColength`: The endomorphism `y` keeps `M`, and for some natural number `i ≤ c` the
   sum `y (M) + p ^ j₀ • M` has index dividing `p ^ i` in `M` (in the sense of `MatrixAlgebra.ColengthDvd`):
   `y` is onto on `M` modulo `p ^ j₀` up to an index `p ^ i`.
-* `New.Data.IsMarked`: a marked set `Λ` of primes of `E` is disjoint from its complex conjugate,
-  each of its primes is induced by an a-place (an element of `D.aPlaces`), `p` is exceptional
-  (`New.Data.IsExceptional`), and `p` is below `D.x₁` and not split in the imaginary quadratic
+* `NumberFields.IsConjugateDisjointImage`: a marked set `Λ` is disjoint from its complex conjugate
+  and lies in the image of the a-places `D.aPlaces`. The application to exceptional primes also
+  uses `New.Data.IsExceptional`, the bound `p < D.x₁`, and nonsplitting in the imaginary quadratic
   field.
 * `New.Data.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
 * `HeckeColength.FrobeniusCycle`: ring maps `ι s : W → R` for `s` in `ℤ/N`, alternately even and odd, with

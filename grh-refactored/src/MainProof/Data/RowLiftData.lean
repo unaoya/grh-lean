@@ -5,7 +5,7 @@ public import AutomorphicTheory.ThetaLift.LowerRow.RowLiftData
 public import MainProof.Data.Forms
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
-public import New.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
@@ -19,7 +19,7 @@ public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
 public import MainProof.Data.ChosenResidueGroupOrders
-public import New.Setting.Sizes.ResidueCharacterOrder
+public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import MainProof.Data.Size
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
@@ -30,9 +30,9 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import New.Setting.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction

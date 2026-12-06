@@ -2,10 +2,10 @@ module
 
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import New.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
 public import MainProof.Data.PrincipalForms -- shake: keep
 public import MainProof.Data.TwistLevelPlaces
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData

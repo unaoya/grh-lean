@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.General.LevelTrace
 public import MainProof.Data.LiftTowerGrading
 public import MainProof.Data.TargetParameter -- shake: keep
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.RowIndices
 public import MainProof.Data.SourceFormSpace
@@ -11,7 +11,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Scala
 public import MainProof.Data.ChosenLevel
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import Representations.UnitaryGroups.Weil.Periods.Grading
-public import New.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 
 /-!
 # The Poincaré map

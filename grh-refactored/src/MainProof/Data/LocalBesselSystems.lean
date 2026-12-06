@@ -3,11 +3,11 @@ module
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import Representations.SchurModule.YoungDiagram.Sizes.SourceColumnBounds
-public import New.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
 public import KeyTheorems.PoincareMap.Data.BesselLocalBounds
 public import KeyTheorems.PoincareMap.RealPlace.LocalAverageData
 public import Representations.DiscreteSeries.Character.FormalDegree -- shake: keep
-public import New.LowerBound.SpanningAuxiliaryForms.SteepNumbering
+public import MainProof.LowerBound.SpanningAuxiliaryForms.SteepNumbering
 public import MainProof.Data.RowIndices
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
@@ -18,13 +18,13 @@ public import MainProof.Data.ChosenLevel
 public import MainProof.Data.ChosenResidueGroupOrders
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import Representations.UnitaryGroups.Weil.Periods.Grading
-public import New.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import KeyTheorems.PoincareMap.RealPlace.Basic.VolumeBounds
 public import KeyTheorems.PoincareMap.RealPlace.CutTailBound
 public import KeyTheorems.PoincareMap.RealPlace.SchurBound
@@ -39,7 +39,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.TargetParameter -- shake: keep
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 public import KeyTheorems.PoincareMap.BesselPoincare.LocalBesselSystems
 
 /-!

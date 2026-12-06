@@ -1,6 +1,6 @@
 module
 
-public import New.Setting.Sizes.Weights
+public import MainProof.Data.Sizes.Weights
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.SchurModule.YoungDiagram.Indices.TargetParameter
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns

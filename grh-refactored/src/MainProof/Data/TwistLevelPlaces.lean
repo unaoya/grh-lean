@@ -9,7 +9,7 @@ public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.ModulusQuotientValuation
 public import AutomorphicTheory.AutomorphicForm.General.LocalCongruenceConjugation
 public import MainProof.Data.ChosenResidueGroupOrders
-public import New.Setting.Sizes.ResidueCharacterOrder
+public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import MainProof.Data.Size
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
@@ -18,9 +18,9 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import New.Setting.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.RowIndices
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters

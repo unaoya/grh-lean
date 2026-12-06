@@ -1,6 +1,7 @@
 module
 
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import Foundations.LinearAlgebra.Adelic.Unitary.SignCount
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 
@@ -14,23 +15,6 @@ namespace NumberFields.GL
 end NumberFields.GL
 
 @[expose] public section
-
-noncomputable section
-
-namespace NumberFields.Exchange
-
-open Finset Fintype
-
-variable {α : Type*} [Fintype α] (a : α → ℤˣ)
-
-/-- The number of indices `i` with sign `a i = -1`. It is additive over `a ⊕ᵥ b`, the sign vector
-`Sum.elim a b` on `α ⊕ β` (`MatrixAlgebra.Exchange.negCount_sumElim`). -/
-@[local simp]
-def negCount : ℕ := Fintype.card {x // a x = -1}
-
-end NumberFields.Exchange
-
-end
 
 namespace NumberFields
 

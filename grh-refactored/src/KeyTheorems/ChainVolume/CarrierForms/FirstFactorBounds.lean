@@ -1,8 +1,8 @@
 module
 
-public import New.LowerBound.CarrierForms.FirstFactorKernelBounds
-public import New.LowerBound.NormalizedChainVolume.LineCoordinateIntegrality
+public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorKernelBounds
 public import KeyTheorems.ChainVolume.CarrierForms.CarrierSeriesConjugation
+public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinateIntegrality
 
 /-!
 # The common scale for the first-factor series

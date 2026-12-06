@@ -70,7 +70,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`Spaces`**
 
-- `New/AutomorphicForm/Spaces/GradedLiftSpaces` (109): Hermitian spaces for the lift and its target
 
 ### ThetaFunction: The formal group and the exponential factor, the integral vacuum
 
@@ -216,9 +215,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### UpperBound: Theorem A: the seesaw identity, the size of the composite lift, its divisibility
 
-- `New/UpperBound/TheoremASpanning` (264): Integral ramified forms with bounded projected lifts
-- `New/UpperBound/ProjectedPoincareLocalInputs` (113): Inputs for the local bounds on the projected Poincaré map
-- `New/UpperBound/ProjectedPoincareLocalBounds` (646): Source colengths and target minor bounds for Theorem A(b)
 
 **`Divisibility`**
 
@@ -234,7 +230,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`Size`**
 
-- `New/UpperBound/Size/ChainSize` (56): Archimedean size of the chain on the upper column
 
 ### Spanning: Theorem B: few translates of the image of the Poincaré map span almost all of the target
 
@@ -310,7 +305,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### The main inequality and the last files
 
-- `New/Main` (35): From non-vanishing in Re s > 1/2 to zeros on the critical line
 
 ## Lib
 

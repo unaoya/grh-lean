@@ -1,7 +1,7 @@
 -- The proof is Levent Alpöge's, with Claude.
 module
 
-public import New.Main
+public import MainProof.Endgame.Main
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 

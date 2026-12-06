@@ -72,8 +72,7 @@ namespace ClassField.AutChar
 open Finset Gf NumberField Polynomial Real
 
 /-- The integral polynomial for the extra Hecke factors of a lift of character `ν` at `l`.
-The residue norm is `z ^ 2` in its application. The earlier name
-`New.Data.IsMarked.liftHeckePolynomial` refers to this polynomial at a marked prime. -/
+The residue norm is `z ^ 2` in the application to marked primes. -/
 noncomputable def integralLiftHeckePolynomial {E : Type*} [Field E] [CMType E]
     {p : ℕ} [Fact p.Prime] [PadicPlace p] (ν : AutChar E)
     (l : FinPlace E) (z sourceRank rankIncrease : ℕ)

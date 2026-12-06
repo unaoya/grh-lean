@@ -6,7 +6,7 @@ public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds
 public import AutomorphicTheory.ThetaLift.Weil.SeesawNormalization
 public import MainProof.Data.PoincareMap
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import New.NumberTheory.Sizes.LevelPrimes
+public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
@@ -15,7 +15,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import New.Setting.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -30,12 +30,12 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Chose
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
 public import MainProof.Data.TwistLevelPlaces
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 public import MainProof.Data.PrincipalForms
 public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
@@ -50,7 +50,7 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
-public import New.Setting.Sizes.ResidueCharacterOrder
+public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
@@ -70,7 +70,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import New.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import MainProof.Data.ColumnLiftData
 public import MainProof.Data.CompositeLift
 public import AutomorphicTheory.AutomorphicForm.Spaces.ProjectedPoincareNorm

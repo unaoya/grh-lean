@@ -1,6 +1,6 @@
 module
 
-public import New.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
+public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
 public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathPairings
 public import KeyTheorems.ChainVolume.AuxiliaryForms.UpEdgeWeights
 public import KeyTheorems.ChainVolume.AuxiliaryForms.NumberedPathTransfer

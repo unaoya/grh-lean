@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.DescentPair.MainPairInverseRatioLogError
-public import New.Setting.Sizes.RegularFamilyBudget
+public import MainProof.Data.Sizes.RegularFamilyBudget
 
 /-! # The standard logarithmic allowance in a main-pair inverse ratio -/
 

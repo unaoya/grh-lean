@@ -1,7 +1,7 @@
 module
 
 public import Representations.SchurModule.YoungDiagram.Indices.TargetParameter
-public import New.Setting.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LiftIndices
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import Representations.DiscreteSeries.YoungDiagram.General.GridParameters

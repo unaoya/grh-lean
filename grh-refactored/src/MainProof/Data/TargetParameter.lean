@@ -1,6 +1,6 @@
 module
 
-public import New.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import MainProof.Data.LiftRanks
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.TargetParameter
 

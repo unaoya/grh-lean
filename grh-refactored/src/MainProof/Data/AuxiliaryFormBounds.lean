@@ -1,6 +1,6 @@
 module
 
-public import New.Setting.Data
+public import MainProof.Data.Defs
 
 /-!
 # Auxiliary form norm bound

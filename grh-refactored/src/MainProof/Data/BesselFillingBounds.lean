@@ -3,10 +3,10 @@ module
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import New.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -31,7 +31,7 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
 public import MainProof.Data.RowLiftData
 public import MainProof.Data.RowIndices
@@ -46,14 +46,14 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Matri
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import Representations.UnitaryGroups.Weil.Periods.Grading
-public import New.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import New.NumberTheory.Sizes.LevelPrimes
+public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
-public import New.Setting.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 public import KeyTheorems.PoincareMap.BesselPoincare.LevelAndVolume
 

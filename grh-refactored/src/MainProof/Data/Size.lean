@@ -2,8 +2,8 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Size
 public import NumberTheory.CyclotomicTower.Setting.Parameters.SparsePlacesAndLevelBounds
-public import New.Setting.Data
-public import New.Setting.Sizes.Weights
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.Weights
 
 /-! # Bounds and congruences for level N -/
 

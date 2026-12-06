@@ -1,6 +1,6 @@
 module
 
-public import New.Setting.Sizes.Weights
+public import MainProof.Data.Sizes.Weights
 public import MainProof.Data.GridNodes
 public import Representations.DiscreteSeries.YoungDiagram.General.Arithmetic
 public import Representations.DiscreteSeries.YoungDiagram.Grids.GridInterlacing

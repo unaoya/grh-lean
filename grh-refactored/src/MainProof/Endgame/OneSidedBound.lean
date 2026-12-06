@@ -2,7 +2,7 @@ module
 
 public import MainProof.Data.PrimeSums
 public import MainProof.Data.Existence
-public import New.MainInequality.MainInequality
+public import MainProof.MainInequality.MainInequality
 public import MainProof.Endgame.Criterion
 public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.Tauberian
 public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError

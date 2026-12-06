@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 public import Representations.FiniteGL.Labels
 public import MainProof.Data.RowIndices
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodTypes

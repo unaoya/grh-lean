@@ -2,7 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaLift.UpperRow.ColumnLiftData
 public import MainProof.Data.LiftTowerGrading
-public import New.Setting.Sizes.Magnitudes
+public import MainProof.Data.Sizes.Magnitudes
 public import MainProof.Data.WeightParameters
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 

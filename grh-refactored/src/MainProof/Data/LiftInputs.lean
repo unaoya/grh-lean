@@ -1,9 +1,9 @@
 module
 
 public import MainProof.Data.PrimeLossBounds
-public import New.NumberTheory.Twists.LevelPrimeCharacters
+public import MainProof.Data.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import New.NumberTheory.Sizes.LevelPrimes
+public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
@@ -12,7 +12,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import New.Setting.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -26,7 +26,7 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
-public import New.NumberTheory.Marked.MarkedPlaces
+public import MainProof.Data.MarkedPlaces
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
@@ -45,7 +45,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Level
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ResidueTranslations
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Size
 public import AutomorphicTheory.ThetaLift.Chains.LiftCharacters
-public import New.NumberTheory.Levels.LevelM.ChosenPlaces
+public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.LiftCharacters
 public import MainProof.Data.LiftRanks
 

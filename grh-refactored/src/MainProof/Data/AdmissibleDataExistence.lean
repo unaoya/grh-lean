@@ -1,5 +1,0 @@
-module
-
-public import NumberTheory.CyclotomicTower.Setting.Parameters.DataScales
-public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
-public import AutomorphicTheory.ThetaFunction.CMConstants.AdmissibleDataExistence

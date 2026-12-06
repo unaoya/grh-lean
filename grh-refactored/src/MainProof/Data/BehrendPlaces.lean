@@ -1,5 +1,0 @@
-module
-
-public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.Primes
-public import NumberTheory.CyclotomicTower.Setting.Parameters.SparsePlacesAndLevelBounds
-public import NumberTheory.CyclotomicTower.Setting.Parameters.BehrendPlaces

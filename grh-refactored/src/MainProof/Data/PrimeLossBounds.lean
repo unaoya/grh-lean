@@ -2,7 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeLossBounds
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.SmallNonsplitPrimes
-public import New.Setting.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LiftIndices
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.PlaceClasses
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
@@ -11,7 +11,7 @@ public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
 public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 public import Mathlib.NumberTheory.Harmonic.Bounds
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeSumBounds
-public import New.Setting.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.LevelPrimeLiftLoss
 
 /-!

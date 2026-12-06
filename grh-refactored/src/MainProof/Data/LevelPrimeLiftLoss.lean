@@ -2,7 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeLossBounds
 public import MainProof.Data.GeneratorPlaces
-public import New.Setting.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LiftIndices
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
 
 /-!

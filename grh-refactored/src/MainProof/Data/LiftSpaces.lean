@@ -1,6 +1,6 @@
 module
 
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.GradedLiftSpaces
 
 /-!
 # Standard spaces at the last lift stage
