@@ -420,6 +420,10 @@ Lean のコードの品質について決めたことを、主題ごとにまと
   - `MainProof/Data/`：`Data` の定義、存在、大きさの事実（いまの `Setting/`。`Sizes/` の 7 ファイルは、いまの分け方のまま）と、
     共有の略記と D についての事実（いまから、ここに直に置く）を、一つのフォルダに。中は平らに、主題ごとのファイルを並べる
     （共有のファイルどうしは読み合うので、二段めのフォルダを作らない）。
+  - **出口のファイルの名前**（2026-12-07、利用者）：定理 A(a) `UpperBound/ShortProjectedPoincareSpan`、定理 A(b) `UpperBound/ProjectedPoincareMinorCoordinates`、
+    下界 C `LowerBound/NormalizedChainVolume`、良いひねり `LowerBound/RegularFamilyExistence/`（出口は `PointwiseTwistBounds`）、
+    補助の形式 `LowerBound/SpanningAuxiliaryForms`、積公式 `MainInequality/TotalRemainderOfShortFamily`、主不等式 `MainInequality/MainInequality`。
+    出口の手前の段のフォルダは、出口のファイルと同じ名前。`Data` の定義は `Data/Defs`、大きさの事実は `Data/Sizes/`（分け方は、そのまま）。
   - **出口の定理は、一つの出口に、一つのファイル**（`TheoremC.lean` は、下界 C と補助の形式に分ける）。ファイルの名前は、主張の中身から付け直す
     （`TheoremA…`・`TheoremC` は由来の名前）。**出口のファイルの場所と名前を替えるのは、層を合わせる時の一度だけ。** それまでは、
     出口のファイルから、一般の宣言を主題の側へ出すことだけをする。
