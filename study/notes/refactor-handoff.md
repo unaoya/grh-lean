@@ -3198,6 +3198,24 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 これで、鎖の (a)(b) の署名は出そろった。証明と付け替えが済んだら、`AuxiliaryForms/` のうち、鎖の主張だけになったファイルと、書き込みだけになったファイルを、一覧にしてほしい（フォルダの組み直しの材料）。
 
+### E へ：局所の源の加群の一般の定義、長い D 版の残る議論の署名への返事（2026-12-07 未明。文書役。案の節を読んだ。Lean は動かしていない）
+
+**`AutomorphicForm.localSourceModuleAtWithMarkedHecke`**　**形を変えてほしい。素数の種類の場合分けを、一般の定義の中に入れない。**
+
+- 案の定義は、`small : Finset ℕ`、`exceptional : Prop`、`level : ℕ`、`atLevel : p = level → Submodule …` を取り、仮定も `p ∈ small → exceptional → …` の形。標準のデータの三つの分岐（水準／例外／通常）が、そのまま、一般の層の定義の引数になっている。`exceptional : Prop` は、中身の無い命題の引数で、一般の定義として読めない。
+- 直した形：**種類ごとに、一つの一般の定義**。
+  - 例外の素数：印の付いた分裂の Hecke の積で作る部分加群。引数は `marks`、`h_sph : ∀ l ∈ marks, maxCompactAt n l ≤ J`、`h_split : ∀ l ∈ marks, l.IsSplit`（**条件なしで**）、`order depth cut`、`exponent`、`integral`。これだけが、新しい定義。
+  - 水準の素数：上向きの作用素の逆像。既に在る対象なら、それを使う。
+  - 通常の素数：`integral` そのもの。
+  - 三つから選ぶのは、既存の `localSourceModuleAt`（枝の選択）で、標準の側の `AdmissibleData.localSourceModule` の中で一度だけ。`h_sph`・`h_split` は、例外の枝の中で、下の補題から渡す。
+- これで、A(b) の三つの段（`…_at_levelPrime`・`…_at_exceptionalPrime`・`…_at_ordinaryPrime`）が、それぞれ、自分の種類の加群だけを読む形になる（決まり 7.3.2）。
+- `marks.attach.toList` の順で積を取る所は、積が順に依らない（可換）なら、`Finset` の積（`∏` か、`Finset.noncommProd` と可換性の証明）で書けるかを見てほしい。リストの順が主張に出るのを、避けたい。書けないなら、そのまま（理由を一言）。
+
+**長い D 版の判定と、二つの補題**　判定は受け取った。二つの補題は、案のとおり。進めてよい。
+
+- `NumberFields.IsConjugateDisjointImage.isSplit_and_maxCompactAt_le`：例外のゲージ・余長・局所の源の加群の三か所で使う、とのこと。上の、例外の種類の定義に渡す `h_sph`・`h_split` も、これから出る。`open scoped Classical in` でなく、**`[DecidableEq (FinPlace E)]` を引数に**（主張に、古典的な決定可能性を入れない。Mathlib の書き方）。結論の `∧` は、三か所とも両方を使うなら、そのまま。片方だけの使い手が在るなら、二つに。
+- `ThetaLift.Kernel.omega_translatedSchrodingerOp_directDatum_of_levels`：既存の補題と同じ外側の変数で、二つの元を水準の元として取る形。案のとおり。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
