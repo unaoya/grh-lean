@@ -3138,6 +3138,19 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 既存の `descendingChain` と `GridPath.row_formMap_eq_ofAlgForm_smul_chain_of_vacuumDatum`（行の写像 = 代数的な鎖）が、ちょうど、その橋。後者も、同じ形（鎖の主張と、書き込み）に分かれるはず。
 - 型が大きく変わるので、**署名の案を先に**。Lean で型検査まで。証明は、返事の後。難しい所（鎖の形にすると、かえって長くなる所）が在れば、そこを知らせてほしい。その場合は、朝、利用者と相談する。
 
+### B へ：二本の鎖と終わりの対の署名（04:48-B-4）への返事（2026-12-07 未明。文書役。案の節を読んだ。Lean は動かしていない）
+
+**形は、これでよい。** 主張に出るのは、鎖の段 `i`、段ごとの行列の族、終わりの対だけで、道も節点も `gridTuplesOn` も無い。頼んだ形になっている。次の四つを直してから、証明へ。直した署名は、見せなくてよい（型検査が通れば、進める。形が大きく変わる時だけ、知らせる）。
+
+1. **仮定に名前を付けて、引数に**。コロンの後ろの三つの `→`（二本の鎖の到着する形式が代数的な鎖の定数倍であること、定数 `β` の等式）を、名前の付いた仮定（`h_arrive_false`・`h_arrive_true` の類）にして、コロンの前へ。
+2. **`β` と法 `T` を、主張から外す**。`β = (C g * scale false * scale true / stdLevelIndex K) * card (GL (n false 0) T.ResidueRing)` で、結論の右辺は `β * (… / card (GL …))`。`card (GL …)` は掛けて割っているだけ。段の定理の結論は、`C g * scale false * scale true / stdLevelIndex K * branchingClassPeriod …` と、**打ち消した形**で述べる。`T` での正規化（`normalized…` の形に合わせる所）は、当てはめの側の一行。定理の名前も、`normalized` を外して、結論の形に合わせる。
+3. **`exists_lastPathMatricesEquiv` は、存在でなく、定義に**。`def lastPathMatricesEquiv : ↥(gridTuplesOn R ι (TwoGridPath.last m).edges) ≃ (∀ z (i : Fin m), Matrix …)` と、`@[simp] lemma lastPathMatricesEquiv_apply : … = S.val (rowEdge z i.val m)`。作っているものが読める形に（存在の定理を、構成に）。置き場所は、組み立ての側（格子の言葉のファイル）。最初の道の列についても、同じ形の対応が要るはずなので、行と列で一つの定義にできるかを見る。
+4. **`h_kernel ▸` を、主張から外せるなら、外す**。`kernel false m = k d` を等式で受けて運ぶ代わりに、`k`・`d` を取らずに、`kernel false m` と、その共役の相手の核を直に受けて、`IsConjKernelPair` に当たる条件を、その二つについて述べる、などで。外すと、かえって読みにくくなるなら、そのまま（理由を一言、報告に）。
+
+`compUpToWithMatrices`（段 `i < m` の行列だけを読む合成）と、段の添字 `n : Bool → ℕ → Type`（二本の鎖を `Bool` で束ねる）は、案のとおり。係数の等式を引数で渡す（段ごとのレベルの比較は、別の項目）も、いまは、それでよい。
+
+**次（鎖の続き）**：同じ形で、(a) `GridPath.row_formMap_eq_ofAlgForm_smul_chain_of_vacuumDatum`（行の写像 = 代数的な鎖。上の定理の仮定 1 を出す側）、(b) 最初の道の二本の列（`transposedChain_eq_sum`、`formRep_formMap_column_tupleAction`、`diagonalPeriodForm_transposedChain_eq`）を、鎖の主張と書き込みに分ける。(a) から。署名の案を先に。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
