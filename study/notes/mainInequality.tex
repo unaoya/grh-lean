@@ -9351,18 +9351,18 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$\mathrm{dim}/D_X \ge M^{(m-1
 
 %% BLOCK id=D20B kind=box topic=certainty
 %%   basis=reading
-\noindent\textbf{確かさ（版）。}この章の主張は、印 \texttt{snap-20261204-1} までの形（一部は、それより前の、定理 C の形）。名前と場所だけ、印 \texttt{snap-20261205-1} に合わせた（\ref{part:A} の頭の断り書き）。
+\noindent\textbf{確かさ（版）。}定理・定義・補題の環境と、定理 C の節（\ref{sec:stateC}）は、いまの Lean（印 \texttt{snap-20261207-6}。一部の一般の補題は \texttt{snap-20261207-4}。各ブロックのタグの \texttt{collated=}）と照らした。段 (1)〜(6) の地の文（\ref{sec:C-flow}〜\ref{sec:C-step6}）と、質疑の整理（\ref{sec:C-qa}）は、以前の形で書いた説明で、消えた名前を、代わりの宣言と並べて引いている。
 %% END D20B
 
 %% BLOCK id=YJXE kind=link topic=guide
 %%   basis=reading
-\noindent 六つの項の表（解釈~\ref{int:MI-sixterms}）の、\textbf{$F$ の行}（無限素点と、有限素点）を受け持つ。はじめに、$F$ とは何かを述べる。その後の節の本文は、以前の定理 C の形で書いてある所が残っている（\ref{sec:C-qa} に、書き直すときの骨組みをまとめてある）。
+\noindent 六つの項の表（解釈~\ref{int:MI-sixterms}）の、\textbf{$F$ の行}（無限素点と、有限素点）を受け持つ。はじめに、$F$ とは何かを述べる。段 (1)〜(6) の地の文は、以前の形で書いた説明で、定理の環境と、定理 C の節（\ref{sec:stateC}）が、いまの Lean の形である（\ref{sec:C-qa} に、地の文を書き直すときの骨組みをまとめてある）。
 %% END YJXE
 
 
 %% BLOCK id=0YK2 kind=link topic=guide
 %%   basis=reading
-\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261205-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{KeyTheorems/Exchange}（交換の恒等式）、\texttt{AutomorphicTheory/ThetaLift}（降下の対、ラリスの内積公式、偽の持ち上げ）。当てはめ（反復持ち上げの行列式、比較作用素、ヘッケ値、逆体積）は \texttt{New/LowerBound}。
+\noindent\textbf{焦点のディレクトリ}（設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{KeyTheorems/Exchange}（交換の恒等式）、\texttt{AutomorphicTheory/ThetaLift}（降下の対、ラリスの内積公式、偽の持ち上げ）。当てはめ（反復持ち上げの行列式、比較作用素、ヘッケ値、逆体積）は \texttt{KeyTheorems/ChainVolume} と \texttt{MainProof/LowerBound}。
 %% END 0YK2
 
 %% BLOCK id=MFYP kind=link topic=guide
@@ -9434,7 +9434,7 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 %% BLOCK id=9LSA kind=interp role=main topic=cf-thmC-shape
 %%   basis=lean-statement
 \begin{interpretation}[積公式は、組み立ての側にある：定理 C の今の形]\label{int:MI-product-plan}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}Lean の形（印 \texttt{snap-20261204-1}）の主張による。この章の本文は、まだ、以前の形（定理 C が、族 $y$ を仮定に取る形。\ref{sec:stateC}）のままで書いてある所がある。以前の形からの変わり方は、\ref{sec:history}。印 \texttt{snap-20261205-1} で、この章の宣言の多くは、$D$ を取らない一般の形に替わった。名前と場所は合わせたが、主張は書き直していない（第 III 部の頭の断り書き）。}}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}Lean の形（印 \texttt{snap-20261207-6}）の主張による。定理 C（\ref{sec:stateC}）は、この形に書き直した。段 (1)〜(6) の地の文は、以前の形で書いた説明のままである。以前の形からの変わり方は、\ref{sec:history}。}}
 
 \textbf{今の形。}積公式は、ひねり付きの格子についての一般の定理（格子の定理）として、一度だけ述べる。体積の側は、族 $y$ を取らない主張になり、条件つきの主張でなく、テータ持ち上げの列についての主張として読める。上界と下界が出会う所は、格子の定理の証明の中に、見える。今の形の、定理ごとの一覧は、\ref{sec:MI-abstract-lean}。
 \end{interpretation}
@@ -9496,13 +9496,13 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 %% END 8VWA
 
 %% BLOCK id=RZGA kind=prose role=summary topic=upper-lower-match
-%%   lean=mainPairReciprocalAtVacuumPoint_untwisted_spec
+%%   lean=mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum
 %%   basis=reading
 \textbf{不等式の向きは、二つの側で、逆である。}
 \begin{itemize}[leftmargin=*,nosep]
 \item 上界の側が要るのは、jet が「大きすぎない」（$\exp(s_\infty)$ 以下）、「十分割り切れる」（$s_{\mathrm{fin}}$ 以上）。上からの評価。
-\item 下界の側が、積公式に乗せるのは、体積の\textbf{逆数} $F$ である。だから、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。無限素点では、主な組の逆数が $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$ 以下（\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec}）：ノルムが、$\exp(\sum s_\infty)$ の程度まで、実際に大きい。素点 $\iota$ では、逆数の $p$ 進の大きさが、素数の和の項 $\mathrm{fin}_p$ の分まで：$s_{\mathrm{fin}}$ より余計には、割り切れない。
-\item この逆向きの評価のうち、\textbf{$p$ 進の側}は、jet の評価の\textbf{鋭さ}（ある係数の付値が、ちょうどの値を持つこと）から来る。\textbf{無限素点の側}は、鋭さでなく、ラリスの内積公式による、ノルムの正確な値から来る（解釈~\ref{int:sfin-birth}）。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/} と、当てはめの \textsf{New/JetEstimates/}）。下界の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。
+\item 下界の側が、積公式に乗せるのは、体積の\textbf{逆数} $F$ である。だから、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。無限素点では、主な組の逆数が $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$ 以下（\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum}。定理~\ref{thm:C-G-arch}）：ノルムが、$\exp(\sum s_\infty)$ の程度まで、実際に大きい。素点 $\iota$ では、逆数の $p$ 進の大きさが、素数の和の項 $\mathrm{fin}_p$ の分まで：$s_{\mathrm{fin}}$ より余計には、割り切れない。
+\item この逆向きの評価のうち、\textbf{$p$ 進の側}は、jet の評価の\textbf{鋭さ}（ある係数の付値が、ちょうどの値を持つこと）から来る。\textbf{無限素点の側}は、鋭さでなく、ラリスの内積公式による、ノルムの正確な値から来る（解釈~\ref{int:sfin-birth}）。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/}。データへの当てはめのファイルも、同じフォルダの中に在る。例 \textsf{Sharpness/AdmissibleData.lean}）。下界の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。
 \item \textbf{$\mathrm{main}$ が消えるのは、上界の側の上界と、下界の側の下界が、同じ式 $s_\infty - s_{\mathrm{fin}}$ で与えられるからである。}同じ対象が出るから自動的に、ではない。等式で運べるのは、小さい持ち上げのノルムまでで、最後の一歩は、両側とも不等式。鋭さが、二つをつなぐ。ずれの分（下界の側では $\tfrac{fm}{k}b + 3x^{34}$、$x^{33} + 8f$ など）が、誤差 $E_{\mathrm{lift}}$ に入る。
 \end{itemize}
 %% END RZGA
@@ -9515,10 +9515,10 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 \subsection{補助の空間}\label{sec:C-auxspaces}
 
 %% BLOCK id=CRRW kind=def topic=cf-auxspaces
-%%   lean=posRank,signsW,x,descentPair
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=posRank,signsW,spaceW,descentPair
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[補助の空間 $W_j$、$V_j$]\label{def:C-auxspaces}
-\leanhead{\lean{AdmissibleData.posRank}、\lean{AdmissibleData.signsW}、\lean{x}、\lean{AdmissibleData.descentPair}}{MainProof/Data/Defs.lean:224、MainProof/Data/HermitianSpaces.lean:140、MainProof/Data/HermitianSpaces.lean:740、MainProof/Data/DescentPairOfData.lean:42}
+\leanhead{\lean{AdmissibleData.posRank}、\lean{AdmissibleData.signsW}、\lean{AdmissibleData.spaceW}、\lean{AdmissibleData.descentPair}}{MainProof/Data/Defs.lean:227、MainProof/Data/HermitianSpaces.lean:144、MainProof/Data/HermitianSpaces.lean:745、MainProof/Data/ThetaLifts.lean:700}
 $1 \le j \le m$ とする。記号は定義~\ref{def:MI-spaces} のもの。
 \begin{center}\small
 \begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.46\linewidth}@{}}
@@ -9538,7 +9538,7 @@ $V_j$ & $\dim V_j = r + t$ & $(r + t,\ 0)$。定値 \\
 %% END CRRW
 %% BLOCK id=FN4J kind=remark role=main topic=cf-auxspaces
 %%   basis=reading
-$W_j$ は、$Y$ の列の空間ではない。$Y_0$ と同じ階数 $r$ で、符号の違う空間である。負の個数 $m - j$ は、$j$ が進むごとに、一つずつ減る。下界で、$j$ 本目の持ち上げの体積を計算するのに使う（解釈~\ref{int:MI-m-lower}）。
+$W_j$ は、$Y$ の列の空間ではない。$Y_0$ と同じ階数 $r$ で、符号の違う空間である。負の個数 $m - j$ は、$j$ が進むごとに、一つずつ減る。下界で、$j$ 本目の持ち上げの体積を計算するのに使う（\ref{sec:C-flow}）。
 %% END FN4J
 
 \subsection{段 (1)〜(3)：体積を、一本ずつの持ち上げの体積に分ける}\label{sec:C-steps123}
@@ -9554,13 +9554,13 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 
 \noindent\textbf{(2)}\ \textbf{$Y_0$ から $W_j$ へ移す}（\lean{AutomorphicForm.finrank_goodTupleFamilies_inf_iInf_eigenspace_eq_and_eq_bot}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$。
 
-\noindent\textbf{(3)}\ \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式の、\textbf{一回目}。\lean{ThetaLift.DescentPair.injective_and_adjoint_comp_eq_of_eq_thetaLiftAtPrincipalLevel}、\texttt{normDet\_goodLift\_sq\_eq}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_eq_pow_mul_det_of_inner_eq_smul}））：$\mathsf{u}_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げとすると
+\noindent\textbf{(3)}\ \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式の、\textbf{一回目}。\lean{ThetaLift.DescentPair.injective_and_adjoint_comp_eq_of_eq_thetaLiftAtPrincipalLevel}、\texttt{normDet\_goodLift\_sq\_eq}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_eq_pow_mul_det_of_inner_eq_smul}））：$\mathsf{u}_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げ（ひねりは $\psi^{\,j}$。解釈~\ref{def:C-liftdet}）とすると
 \[
   \mathsf{u}_j^*\mathsf{u}_j = A_j\,c_Q\,R_j^{W_j},\qquad Z_j(\psi) := \det\bigl(\mathsf{u}_j^*\mathsf{u}_j|_{\text{良い形式}}\bigr) = (A_jc_Q)^{\mathrm{dim}}\det R_j^{Y_0}
 \]
 （$A_j \ne 0$ は $\psi$ によらない）。$W_j$ を使う理由は、ここにある：$Y_0$ の上では、$R_j$ を、定値の空間への持ち上げの $\mathsf{u}^*\mathsf{u}$ として書く手段が無い。(1)〜(3) を合わせたものが、Lean の一つの補題である（\texttt{exists\_chainDeterminant\_eq\_pow\_mul\_prod\_liftDeterminant}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}）。印 \texttt{snap-20261203-1} から、比の形でなく、$Z(\psi)$ そのものの等式で述べてある：解釈~\ref{lem:C-chaineq}）：
 \[
-  \det(\Theta_\psi^*\Theta_\psi) = \Bigl(c_{\det}\,(\mathrm{N}Q)^{e/2}\prod_{i<j}\mathrm{rat}_{ij}(\psi)\Bigr)^{\mathrm{dim}}\prod_{j=1}^{m}Z_j(\psi^j) .
+  \det(\Theta_\psi^*\Theta_\psi) = \Bigl(c_{\det}\,(\mathrm{N}Q)^{e/2}\prod_{i<j}\mathrm{rat}_{ij}(\psi)\Bigr)^{\mathrm{dim}}\prod_{j=1}^{m}Z_j(\psi) .
 \]
 %% END 4X2E
 
@@ -9575,7 +9575,7 @@ $\Theta_\psi^{*}\Theta_\psi$ を、持ち上げ一本ずつの寄与に分解す
 %%   lean=quotientRatio
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{definition}[スカラーの比（$L$ 値の比の積）]\label{def:C-liftdet-general}
-\leanhead{\lean{ThetaLift.quotientRatio}}{KeyTheorems/ChainVolume/ChainDeterminants/GridTriangleModuli.lean:49}
+\leanhead{\lean{ThetaLift.quotientRatio}}{KeyTheorems/ChainVolume/ChainDeterminants/GridTriangleModuli.lean:51}
 $(\chi_j)_j$ を指標の列、$\mathcal{M}$ を素点の集合、$t, i, j \in \mathbb{N}$、$\vartheta$ を $m$ 重のひねりとする。
 \[
   \mathrm{rat}_{ij}(\vartheta) \;=\; \Lambda_t\bigl(\chi_j/\chi_i;\ \vartheta^{\,j-i}\bigr)
@@ -9586,11 +9586,11 @@ $(\chi_j)_j$ を指標の列、$\mathcal{M}$ を素点の集合、$t, i, j \in \
 
 %% BLOCK id=RF0R kind=interp role=main topic=cf-scalar-ratio
 %%   lean=untwistedLiftChar
-%%   basis=lean-statement
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{interpretation}[持ち上げ一本の体積、スカラーの比]\label{def:C-liftdet}
 （定義~\ref{def:C-liftdet-general} を、$\chi_j$ を、ひねらない持ち上げの指標、$\mathcal{M}$ を選んだ素点、$t$ をデータの $t$ で使ったもの。持ち上げ一本の体積 $Z_j$ に当たる、名前の付いた定義は、いまの Lean に無い（\texttt{singleLiftDeterminant} は消えた。Lean は、$\det$ のノルムの二乗を、その場に式で書く）。）
 
-$\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(\mathsf{u}^{*}\mathsf{u})$。$\mathsf{u}$ は、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi^{j}$）を、良い形式に制限したもの（構成は、ここでは書かない）。$0 \le i < j \le m$ について
+$\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(\mathsf{u}^{*}\mathsf{u})$。$\mathsf{u}$ は、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi^{j}$）を、良い形式に制限したもの（構成は、ここでは書かない）。$1 \le i < j \le m$ について
 \[
   \mathrm{rat}_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_j/\chi_i;\ \psi^{\,j-i}\bigr),
 \]
@@ -9602,7 +9602,7 @@ $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\le
 %%   lean=normDet_sq_eq_baseFactor_mul_prod_of_rallis,normDet_sq_eq_mul_prod_of_rallis,chainDeterminantFactor,HasAbsUpToNormPower
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{lemma}[ラリスの積から、行列式の分解（一般の形）]\label{lem:C-chaineq-general}
-\leanhead{\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{ThetaLift.chainDeterminantFactor}、\lean{ClassField.HasAbsUpToNormPower}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean:51、AutomorphicTheory/ThetaLift/Chains/RallisDeterminant.lean:36、AutomorphicTheory/ThetaLift/Chains/RallisDeterminant.lean:27、NumberTheory/ClassField/NumberTheory/Twists/LValues/ModulusNormPowers.lean:18}
+\leanhead{\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{ThetaLift.chainDeterminantFactor}、\lean{ClassField.HasAbsUpToNormPower}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean:55、AutomorphicTheory/ThetaLift/Chains/RallisDeterminant.lean:40、AutomorphicTheory/ThetaLift/Chains/RallisDeterminant.lean:30、NumberTheory/ClassField/NumberTheory/Twists/LValues/ModulusNormPowers.lean:20}
 $I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$\mathsf{U}$ を、次元が正の、有限次元の内積空間、$\vartheta \in I$ ごとに、線形写像 $f_\vartheta : \mathsf{U} \to V_\vartheta$ と、段ごとの線形写像 $f_{\vartheta,i} : X_i \to Y_{\vartheta,i}$（$i < m$、$\dim X_i = \dim\mathsf{U}$）、$\mathsf{U}$ と $X_i$ の自己準同型 $S_{\vartheta,i}$、$R_{\vartheta,i}$、数 $c_\vartheta, q_\vartheta \in \mathbb{C}$、$a_i \in \mathbb{C}$、$\mathrm{N}_\vartheta \in \mathbb{N}$、$\mathrm{rat}_\vartheta \in \mathbb{R}$、$e \in \mathbb{Z}$ を取り、次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\langle f_\vartheta x, f_\vartheta y\rangle = c_\vartheta\,q_\vartheta^{\,m}\,\langle x, S_{\vartheta,m-1}\cdots S_{\vartheta,0}\,y\rangle$（ラリスの積の形）。
@@ -9622,9 +9622,9 @@ $I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$\mathsf{U}$ �
 %% END NQ2N
 
 %% BLOCK id=LPJN kind=interp role=main topic=cf-chain-det
-%%   basis=lean-statement
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{interpretation}[分解の等式]\label{lem:C-chaineq}
-（補題~\ref{lem:C-chaineq-general} を、$I$ を $m$ 重のひねりの集合、$\mathsf{b} = 1$、$\mathrm{N}_\vartheta = q_\vartheta$、$\mathrm{rat}_\vartheta = \prod_{i<j}\mathrm{rat}_{ij}(\vartheta)$、$f_\vartheta = \Theta_\vartheta$、$f_{\vartheta,i}$ を段の持ち上げ、で使った形。仮定 (3) の比例の定数は、$\vartheta = 1$ での値 $|c_1|^2$ である。Lean では、$c_{\det}$ は、存在でなく、式で与えた数で、$e$ は、仮定の引数である。当てはめは、体積の逆数の等式の証明の中（名前を外に出さない補題）で行い、下の形の宣言は、いまの Lean に無い。）
+（補題~\ref{lem:C-chaineq-general} を、$I$ を $m$ 重のひねりの集合、$\mathsf{b} = 1$、$\mathrm{N}_\vartheta$ を導手のノルム（下の式の $q_\psi$）、補題の数 $q_\vartheta \in \mathbb{C}$ をラリスの積の共通の因子 $c_Q$（\ref{sec:C-steps123} の段 (1)。導手のノルムとは別の数）、$\mathrm{rat}_\vartheta = \prod_{i<j}\mathrm{rat}_{ij}(\vartheta)$、$f_\vartheta = \Theta_\vartheta$、$f_{\vartheta,i}$ を段の持ち上げ、で使った形。仮定 (3) の比例の定数は、$\vartheta = 1$ での値 $|c_1|^2$ である。Lean では、$c_{\det}$ は、存在でなく、式で与えた数で、$e$ は、仮定の引数である。当てはめは、体積の逆数の等式の証明の中（名前を外に出さない補題）で行い、下の形の宣言は、いまの Lean に無い。）
 
 実数 $c_{\det} > 0$ と整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
 \[
@@ -9634,16 +9634,16 @@ $I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$\mathsf{U}$ �
 %% END LPJN
 
 %% BLOCK id=5MCZ kind=def topic=cf-F
-%%   lean=chainNormQRatioFactor,normalizedChainVolumeReciprocal
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=chainNormQRatioFactor,normalizedChainVolumeReciprocal,chainNormQRatioFactor_one_of_ratioProd_eq_one
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[反復持ち上げの、正規化した逆体積 $F$]\label{def:C-F}
-\leanhead{\lean{chainNormQRatioFactor}、\lean{normalizedChainVolumeReciprocal}}{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:83、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:103}
-整数 $e$ と、関数 $F_j : \mathrm{Tw} \to \mathbb{C}$（$1 \le j \le m$）について、$\psi \in \mathrm{Tw}^{(m)}$ の関数を
+\leanhead{\lean{chainNormQRatioFactor}、\lean{normalizedChainVolumeReciprocal}}{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:86、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:106}
+整数 $e$、$t \in \mathbb{N}$、指標の列 $(\chi_j)_j$、素点の集合 $\mathcal{M}$、源の空間 $\mathsf{U}$（$\mathrm{dim} = \dim\mathsf{U}$）と、段 $1 \le j \le m$ ごとの $u_j$、$T_j$、$L$ 値の因子 $H_j$ を取る。$F_j(\vartheta)$ を、段 $j$ の $u_j$、$T_j$、$H_j$ から、ひねり $\vartheta$ で、定義~\ref{def:C-Fj} の式で作った数とする。$\psi \in \mathrm{Tw}^{(m)}$ について
 \[
   r_e(\psi) = q_\psi^{\,e/2}\prod_{0 < i < j \le m}\mathrm{rat}_{ij}(\psi),\qquad
   F(\psi) \;=\; r_e(\psi)^{-\mathrm{dim}}\cdot\prod_{j = 1}^{m}F_j\bigl(\psi^{\,j}\bigr)
 \]
-と定める。$r_e(1) = 1$ なので $F(1) = \prod_jF_j(1)$。
+と定める（$\mathrm{rat}_{ij}$ は定義~\ref{def:C-liftdet-general}）。$Q_\psi = \emptyset$ で、ひねらない比の積 $\mathrm{rat}_{ij}(1)$ がすべて $1$ なら、$r_e(1) = 1$ で $F(1) = \prod_jF_j(1)$（\lean{ThetaLift.chainNormQRatioFactor_one_of_ratioProd_eq_one}）。
 \end{definition}
 %% END 5MCZ
 
@@ -9651,7 +9651,7 @@ $I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$\mathsf{U}$ �
 %%   lean=inv_pow_mul_prod_mul_eq_of_factorization
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{lemma}[分解から、ひねりによらない積（代数）]\label{lem:C-chainF-eq}
-\leanhead{\lean{Finset.inv_pow_mul_prod_mul_eq_of_factorization}}{Foundations/LinearAlgebra/General/Groups/FiniteProductCancellation.lean:103}
+\leanhead{\lean{Finset.inv_pow_mul_prod_mul_eq_of_factorization}}{Foundations/LinearAlgebra/General/Groups/FiniteProductCancellation.lean:105}
 $\mathbb{K}$ を体、$s$ を有限集合、$I$ を添字の集合、$c_{\det} \in \mathbb{K}$、$n \in \mathbb{N}$、$\vartheta \in I$ ごとに $q_\vartheta, V_\vartheta \in \mathbb{K}$ と、$i \in s$ ごとに $R_{\vartheta,i}, A_{\vartheta,i} \in \mathbb{K}$、$B_i \in \mathbb{K}$ を取る。$V_\vartheta = (c_{\det}\,q_\vartheta)^{n}\prod_{i \in s}A_{\vartheta,i}$、$V_\vartheta \ne 0$、$R_{\vartheta,i}A_{\vartheta,i} = B_i$（$\forall\,\vartheta \in I$、$i \in s$）なら、すべての $\vartheta, \vartheta_0 \in I$ で
 \[
   \Bigl(q_\vartheta^{-n}\prod_{i \in s}R_{\vartheta,i}\Bigr)V_\vartheta \;=\; \Bigl(q_{\vartheta_0}^{-n}\prod_{i \in s}R_{\vartheta_0,i}\Bigr)V_{\vartheta_0} .
@@ -9663,7 +9663,7 @@ $\mathbb{K}$ を体、$s$ を有限集合、$I$ を添字の集合、$c_{\det} \
 %%   lean=norm_map_normalizedChainVolumeReciprocal_le,normalizedChainVolumeReciprocal,chainNormQRatioFactor
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{lemma}[鎖の、正規化した逆体積の大きさ（段の上界から）]\label{lem:C-chainF-norm}
-\leanhead{\lean{ThetaLift.norm_map_normalizedChainVolumeReciprocal_le}、\lean{ThetaLift.normalizedChainVolumeReciprocal}、\lean{ThetaLift.chainNormQRatioFactor}}{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:131、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:103、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:83}
+\leanhead{\lean{ThetaLift.norm_map_normalizedChainVolumeReciprocal_le}、\lean{ThetaLift.normalizedChainVolumeReciprocal}、\lean{ThetaLift.chainNormQRatioFactor}}{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:133、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:106、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:86}
 $\sigma : \mathbb{C} \to \mathbb{K}$ を、ノルムの付いた体への環の準同型、$\vartheta$ をひねり、$F(\vartheta)$ を、鎖の、正規化した逆体積、$F_j(\vartheta^{\,j})$ を、段 $j$ の、正規化した逆体積、$r(\vartheta)$ を、鎖のスカラーの因子（導手のノルムの冪と、$\mathrm{rat}_{ij}$ の積）、$\mathsf{U}$ を、鎖の源の空間、$a_0, a_1, \dots, a_m \in \mathbb{R}$ とする。$\|\sigma(r(\vartheta)^{-1})\| \le e^{a_0}$、$\|\sigma(F_j(\vartheta^{\,j}))\| \le e^{a_j}$（$1 \le j \le m$）なら
 \[
   \|\sigma(F(\vartheta))\| \;\le\; \exp\Bigl(\dim\mathsf{U}\cdot a_0 + \sum_{j=1}^{m}a_j\Bigr) .
@@ -9673,9 +9673,9 @@ $\sigma : \mathbb{C} \to \mathbb{K}$ を、ノルムの付いた体への環の�
 
 %% BLOCK id=6W0H kind=interp role=main topic=cf-F
 %%   lean=norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection,exists_normalizedChainVolumeReciprocal_of_rallis,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds
-%%   basis=lean-statement
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{interpretation}[$F$ の三つの性質]\label{lem:C-chainF}
-（補題~\ref{lem:C-chainF-eq}、\ref{lem:C-chainF-norm} を、$F$ について、まとめて読んだ形。(1) は、補題~\ref{lem:C-chainF-eq} を、体積の逆数の等式の証明の中で使ったもの。(2) は、補題~\ref{lem:C-chainF-norm} の、$\vartheta = 1$、$a_0 = 0$、$a_j = \alpha$ の場合。(3) の、「段の上界を仮定に取る」形の公開の宣言は、いまの Lean に無い：公開の宣言 \lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection} は、段の上界を、射影の分母・整であること・直交・主な因子の上界から出す形である。三つを束ねた定理は、一般の形 \lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis} と、データでの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。）
+（補題~\ref{lem:C-chainF-eq}、\ref{lem:C-chainF-norm} を、$F$ について、まとめて読んだ形。(1) は、補題~\ref{lem:C-chainF-eq} を、体積の逆数の等式の証明の中で使ったもの。(2) は、補題~\ref{lem:C-chainF-norm} の、$\vartheta = 1$、$a_0 = 0$、$a_j = \alpha$ の場合。(3) の、「段の上界を仮定に取る」形の公開の宣言は、いまの Lean に無い：公開の宣言 \lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection} は、段の上界を、射影の分母・整であること・直交・主な因子の上界から出す形である。(3) は、補題~\ref{lem:C-chainF-norm}（$\sigma = \iota$）と、スカラーの因子の上界 \texttt{ThetaLift.norm\_padic\_inv\_chainNormQRatioFactor\_le}（$\|\iota(r(\vartheta)^{-1})\| \le \exp\bigl(\binom{m}{2}t\,R_\ast\bigr)$）を合わせたもので、後者は、いまの印では private、次の印で公開になる。三つを束ねた定理は、一般の形 \lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis} と、データでの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。）
 
 $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -9697,7 +9697,7 @@ $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 %%   lean=injective_targetTwistedLattice_lift_one,injective_of_inner_eq_mul_weightedChain_of_isometry
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{lemma}[単射性（ひねらない持ち上げ）]\label{lem:C-inj}
-\leanhead{\lean{AdmissibleData.injective_targetTwistedLattice_lift_one}、\lean{MatrixAlgebra.Exchange.IsTriangle.injective_of_inner_eq_mul_weightedChain_of_isometry}}{MainProof/MainInequality/TotalRemainderOfShortFamily/TargetLiftInjectivity.lean:29、KeyTheorems/ChainVolume/ChainDeterminants/ChainGramForms.lean:138}
+\leanhead{\lean{AdmissibleData.injective_targetTwistedLattice_lift_one}、\lean{MatrixAlgebra.Exchange.IsTriangle.injective_of_inner_eq_mul_weightedChain_of_isometry}}{MainProof/MainInequality/TotalRemainderOfShortFamily/TargetLiftInjectivity.lean:30、KeyTheorems/ChainVolume/ChainDeterminants/ChainGramForms.lean:140}
 $\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 \end{lemma}
 %% END M057
@@ -9724,7 +9724,7 @@ $\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{なぜ射影が出るか。}性質の式 $\langle \mathsf{u}_\psi y', U_\psi \mathsf{u}_\psi y\rangle = \cdots$ は、$U_\psi(\mathsf{u}_\psi y)$ を、$\mathcal{Z}$ の元と内積している。$\mathcal{Z}$ の元との内積は、$\mathcal{Z}$ への射影にしかよらない。だから、行列式を取ると、$U_\psi$ そのものではなく、$\mathrm{pr}\,U_\psi$ の行列式が出る。
 \item \textbf{なぜ分母が問題か。}$U_\psi$ は、整な形式を、整な形式に移す。しかし、直交射影 $\mathrm{pr}$ は、複素数の上の内積で定めたもので、整な形式を移すと、$p$ の分母が出うる。だから、$\det(\mathrm{pr}\,U_\psi)$ が、$p$ 進で大きくなりうる。
-\item \textbf{良いひねりの条件 (ウ) の使われ方}（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}）。注釈による）：$\mathcal{Z}$ の上の作用素 $\Lambda$ で、$|\iota(\det\Lambda)|_p \ge e^{-\mathrm{dim}\,r\beta}$、かつ、整で偽の持ち上げに直交する $y$ について $\Lambda(\mathrm{pr}\,y)$ が整、となるものがある。$U_\psi$ は、持ち上げを、偽の持ち上げに直交する整な形式に移すので、$\Lambda\,\mathrm{pr}\,U_\psi$ は、整な持ち上げを整な持ち上げに移し、$|\det(\Lambda\,\mathrm{pr}\,U_\psi)|_p \le 1$。したがって $|\det(\mathrm{pr}\,U_\psi)|_p \le e^{dr\beta}$。比較作用素の性質に、「偽の持ち上げに直交する形式に移す」が入っているのは、この仮定に合わせるためである。
+\item \textbf{良いひねりの条件 (ウ) の使われ方}（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}）。注釈による）：$\mathcal{Z}$ の上の作用素 $\Lambda$ で、$|\iota(\det\Lambda)|_p \ge e^{-\mathrm{dim}\,r\beta}$、かつ、整で偽の持ち上げに直交する $y$ について $\Lambda(\mathrm{pr}\,y)$ が整、となるものがある。$U_\psi$ は、持ち上げを、偽の持ち上げに直交する整な形式に移すので、$\Lambda\,\mathrm{pr}\,U_\psi$ は、整な持ち上げを整な持ち上げに移し、$|\det(\Lambda\,\mathrm{pr}\,U_\psi)|_p \le 1$。したがって $|\det(\mathrm{pr}\,U_\psi)|_p \le e^{\mathrm{dim}\,r\beta}$。比較作用素の性質に、「偽の持ち上げに直交する形式に移す」が入っているのは、この仮定に合わせるためである。
 \item ガロア表現の側への言い換え（射影の分母は、セルマー群の長さで抑える。$L$ 値の比は、群環の元の値に等しい）は、\ref{sec:C-bridge} に書く。
 \end{itemize}
 
@@ -9786,7 +9786,7 @@ $\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 %%   lean=normalizedMainPairReciprocal,testFormReciprocal,algebraicPartDivNormSq,testFormReciprocal_one,mainPairTestCoefficient,mainPairEmptyRow,normalizedPairLiftAtLevel,regularMainPairLift,integralAlgebraicPart,RankOneIndex
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{definition}[主な組の、正規化した逆数 $G$]\label{def:C-G}
-\leanhead{\lean{AdmissibleData.normalizedMainPairReciprocal}、\lean{ThetaLift.testFormReciprocal}、\lean{ThetaLift.algebraicPartDivNormSq}、\lean{ThetaLift.testFormReciprocal_one}、\lean{AdmissibleData.mainPairTestCoefficient}}{MainProof/LowerBound/NormalizedChainVolume/MainPairReciprocal.lean:36、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:35、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:26、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:40、MainProof/LowerBound/NormalizedChainVolume/TestFormPairings.lean:134}
+\leanhead{\lean{AdmissibleData.normalizedMainPairReciprocal}、\lean{ThetaLift.testFormReciprocal}、\lean{ThetaLift.algebraicPartDivNormSq}、\lean{ThetaLift.testFormReciprocal_one}、\lean{AdmissibleData.mainPairTestCoefficient}}{MainProof/LowerBound/NormalizedChainVolume/MainPairReciprocal.lean:39、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:37、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:29、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:42、MainProof/LowerBound/NormalizedChainVolume/TestFormPairings.lean:136}
 $(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（一般の定義は \lean{ClassField.CriticalPair.normalizedPairLiftAtLevel}。レベルの素点と、生成元を引数に取る。主な組への当てはめは \lean{AdmissibleData.regularMainPairLift}）として
 \[
   G(\vartheta) \;=\; q_\vartheta^{\,n_z - 1}\cdot\frac{A\cdot c_0\,\bar{c}_0}{\|\varphi_\vartheta\|^{2}},
@@ -9803,7 +9803,7 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
 %%   lean=testFormReciprocalAtLevel_mul_ratio,testFormReciprocal,normalizedPairLiftAtLevel,integralAlgebraicPartAtLevel
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{lemma}[試験形式つきの逆数と、$L$ 値の比（等式）]\label{lem:C-G-ratio}
-\leanhead{\lean{ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio}、\lean{ThetaLift.testFormReciprocal}、\lean{ClassField.CriticalPair.normalizedPairLiftAtLevel}、\lean{ClassField.CriticalPair.integralAlgebraicPartAtLevel}}{KeyTheorems/ChainVolume/HeckeValues/MainPairReciprocal.lean:132、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:35、AutomorphicTheory/ThetaLift/PairLifts/CharacterLiftNorm.lean:136、AutomorphicTheory/ThetaLift/PairLifts/CharacterLiftNorm.lean:162}
+\leanhead{\lean{ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio}、\lean{ThetaLift.testFormReciprocal}、\lean{ClassField.CriticalPair.normalizedPairLiftAtLevel}、\lean{ClassField.CriticalPair.integralAlgebraicPartAtLevel}}{KeyTheorems/ChainVolume/HeckeValues/MainPairReciprocal.lean:134、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:37、AutomorphicTheory/ThetaLift/PairLifts/CharacterLiftNorm.lean:137、AutomorphicTheory/ThetaLift/PairLifts/CharacterLiftNorm.lean:163}
 $(\nu, z)$、$(\nu', z)$ を、同じ階数の添字の集合 $n$ を持つ二つの組、選んだ素点の族を一つ（その全体が、組の許された素点の集合）、$\pi \in \mathbb{C}^\times$、$c \in \mathbb{C}$ とする。ひねり $\vartheta$ ごとに、レベルを、選んだ素点と $\vartheta$ の導手の素点から作り、$\varphi_\vartheta$ を、$(\nu, z)$ の、ひねり $\vartheta$ での、$\pi$ で正規化した持ち上げとする。$A$ を、$(\nu', z)$ の、ひねらない値の、整な代数的部分とし
 \[
   G(\vartheta) \;=\; q_\vartheta^{\,\#n - 1}\cdot\frac{A\cdot c\,\bar{c}}{\|\varphi_\vartheta\|^{2}}
@@ -9812,30 +9812,42 @@ $(\nu, z)$、$(\nu', z)$ を、同じ階数の添字の集合 $n$ を持つ二�
 \end{lemma}
 %% END 5SRM
 
+%% BLOCK id=3H6T kind=thm topic=cf-G
+%%   lean=untwistedTestFormReciprocalAtLevel_spec_of_logBounds,testFormReciprocal,integralAlgebraicPartAtLevel,normalizedPairLiftAtLevel
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{lemma}[試験形式つきの逆数：ひねらない値（一般の形）]\label{lem:C-G-arch-general}
+\leanhead{\lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}}{KeyTheorems/ChainVolume/HeckeValues/MainPairTestBounds.lean:135}
+$(\nu, z)$ を、階数の添字の集合 $n$ を持つ組、$(\nu', z')$ を、同じ $n$ で空の行を持つ組、選んだ素点の族を一つ（その全体が、組の許された素点の集合）、$M_0, \mathrm{ord} \in \mathbb{N}_{>0}$、$\pi$ を $\pi\bar\pi = M_0$ となる整数環の元、$c \in \mathbb{C}$、実数 $\eta_{\mathrm{den}}$、$\eta_{\mathrm{c}}$、関数 $\mathrm{bs} : \Phi \to \mathbb{N}$ とする。$\varphi_1$ を、$(\nu, z)$ の、ひねらない、$\pi$ で正規化した持ち上げ、$A$ を、$(\nu', z')$ の、ひねらない値の、整な代数的部分（$M_0$、$\mathrm{ord}$ で作る）、$G(1) = A\,c\,\bar{c}/\|\varphi_1\|^2$（定義~\ref{def:C-G} の形）とする。次を仮定する：$c \ne 0$、$|\sigma(c)| \le e^{\eta_{\mathrm{c}}}$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）、$1 \le M_0/\Omega$、$\mathrm{bs}(\tau) \le c_\nu(\tau) - z$（$\forall\,\tau$。右辺は $(\nu, z)$ の行の長さ）、$\log\mathrm{ord} + 8f\,z'\log M_0 \le \eta_{\mathrm{den}}$。このとき
+\[
+  G(1) \ne 0,\qquad |\sigma(G(1))| \;\le\; \exp\Bigl(\eta_{\mathrm{den}} + 8f + 2\eta_{\mathrm{c}} - \sum_{\tau \in \Phi}s_\infty^{M_0}(\mathrm{bs}(\tau))\Bigr)\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}),
+\]
+$s_\infty^{M_0}(j) = \log j! + j\log(M_0/\Omega)$（Lean の \texttt{jetLogSize}）。
+\end{lemma}
+%% END 3H6T
 %% BLOCK id=0X0R kind=thm topic=cf-G
-%%   lean=mainPairReciprocalAtVacuumPoint_untwisted_spec,mainPairReciprocalAtVacuumPoint,mainPairBaseHeckeLogBound,mainPairHeckeJetLog,untwistedTestFormReciprocalAtLevel_spec_of_logBounds
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum,mainPairReciprocalAtVacuumPoint,mainPairBaseHeckeLogBound,mainPairHeckeJetLog
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[主な組の逆数：ひねらない値（$0$ でないことと、無限素点での大きさ）]\label{thm:C-G-arch}
-\leanhead{\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec}、\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint}、\lean{AdmissibleData.mainPairBaseHeckeLogBound}、\lean{AdmissibleData.mainPairHeckeJetLog}、\lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}}{MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:75、MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:45、MainProof/Data/CriticalPairs.lean:475、MainProof/Data/CriticalPairs.lean:481、KeyTheorems/ChainVolume/HeckeValues/MainPairTestBounds.lean:132}
-$(\nu_2, z_2)$ を、階数 $4$ の、空の行を持つ組、$y_0 \in \mathbb{A}_{E,f}^{12}$ を、真空の点とする。$1 \le j \le m$ と、主な組の添字 $a$ について、$(\nu, z)$ を、交換の、$j$ についての主な組、$c_0$ を、その試験形式との対の係数（$(\nu_2, z_2)$ と $y_0$ から作る）、$G$ を、$(\nu, z)$ と $c_0$ から作った、正規化した逆数（定義~\ref{def:C-G}）とする。$c_0 \ne 0$ で、$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）なら
+\leanhead{\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum}、\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint}、\lean{AdmissibleData.mainPairBaseHeckeLogBound}、\lean{AdmissibleData.mainPairHeckeJetLog}}{MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:104、MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:47、MainProof/Data/CriticalPairs.lean:478、MainProof/Data/CriticalPairs.lean:482}
+$(\nu_2, z_2)$ を、階数 $4$ の、空の行を持つ組、$y_0 \in \mathbb{A}_{E,f}^{12}$ を、整な真空の値が $0$ でない点とする。$1 \le j \le m$ と、主な組の添字 $a$ について、$(\nu, z)$ を、交換の、$j$ についての主な組、$c_0$ を、その試験形式との対の係数（$(\nu_2, z_2)$ と $y_0$ から作る）、$G$ を、$(\nu, z)$ と $c_0$ から作った、正規化した逆数（定義~\ref{def:C-G}）とする。このとき
 \[
   G(1) \ne 0,\qquad |\sigma(G(1))| \;\le\; \exp\Bigl(x^{33} + 8f + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr) - \sum_{\tau \in \Phi}s_\infty(w(\tau))\Bigr)\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}) .
 \]
 \end{theorem}
 %% END 0X0R
 %% BLOCK id=6P37 kind=remark role=summary topic=cf-G
-%%   lean=mainPairBaseHeckeLogBound,mainPairHeckeJetLog,mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum,untwistedTestFormReciprocalAtLevel_spec_of_logBounds
-%%   basis=lean-statement
+%%   lean=mainPairBaseHeckeLogBound,mainPairHeckeJetLog,mainPairReciprocalAtVacuumPoint_untwisted_spec,mainPairTestCoefficient_ne_zero,norm_mainPairTestCoefficient_conjugate_le,untwistedTestFormReciprocalAtLevel_spec_of_logBounds
+%%   basis=lean-statement collated=snap-20261207-6
 \noindent 注意：指数は、Lean では、名前の付いた二つの量の差である（$x^{33} + 8f + 2(\tfrac{fm}{k}b + 3x^{34})$ が \lean{AdmissibleData.mainPairBaseHeckeLogBound}、$\sum_\tau s_\infty(w(\tau))$ が \lean{AdmissibleData.mainPairHeckeJetLog}）。$x^{33}$ と $3x^{34}$ は、まだ丸めた数である（$x^{33}$ は、ヘッケの値の、図形によらない部分の上界、$3x^{34}$ は、試験形式との対の係数の上界の、$\tfrac{fm}{k}b$ 以外の部分を、Lean が $x$ の冪にまとめたもの）。
 
-\noindent 係数 $c_0$ についての二つの仮定は、真空の点 $y_0$ での、整な真空の値が $0$ でなければ、成り立つ（\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum}）。データによらない一般の形は \lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}。
+\noindent 定理~\ref{thm:C-G-arch} は、補題~\ref{lem:C-G-arch-general} を、$c = c_0$、$\eta_{\mathrm{c}} = \tfrac{fm}{k}b + 3x^{34}$、$\eta_{\mathrm{den}} = x^{33}$、$\mathrm{bs} = w$、$M_0 = M$ で使ったものである。途中の段として、係数 $c_0$ について二つの仮定（$c_0 \ne 0$、$|\sigma(c_0)| \le \exp(\tfrac{fm}{k}b + 3x^{34})$）を取る形 \texttt{AdmissibleData.mainPairReciprocalAtVacuumPoint\_untwisted\_spec} が在るが、いまの Lean（印 \texttt{snap-20261207-6}）では private である。二つの仮定は、整な真空の値が $0$ でないことから出る（\lean{AdmissibleData.mainPairTestCoefficient_ne_zero}、\lean{AdmissibleData.norm_mainPairTestCoefficient_conjugate_le}）。
 %% END 6P37
 
 %% BLOCK id=N7LX kind=thm topic=cf-G
 %%   lean=norm_padic_testFormReciprocalAtLevel_le
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{theorem}[試験形式つきの逆数：一つの $\iota$ での大きさ]\label{thm:C-G-padic}
-\leanhead{\lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}}{KeyTheorems/ChainVolume/MainPairFiniteBounds.lean:86}
+\leanhead{\lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}}{KeyTheorems/ChainVolume/MainPairFiniteBounds.lean:89}
 $(\nu, z)$ を、階数の添字の集合 $n$ を持つ組、$(\nu_2, z_2)$ を組、$\vartheta$ をひねり、レベルを一つ（その外の素点で、$\nu$ と $\vartheta$ の馴分岐の部分の積が自明）、$\pi \in \mathbb{C}$、$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$A, c \in \mathbb{C}$、$a_1, a_2, u \in \mathbb{R}$ とする。$\varphi$ を、$(\nu, z)$ の、ひねり $\vartheta$ での、$\pi$ で正規化した持ち上げとする。許された素点の集合は有限、$c \ne 0$、$|\iota(A)|_p \le 1$ とし、次の三つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $p$ の上のすべての $\iota'$ について、試験形式 $\Xi$ があって、$\bigl|\iota'\bigl(c\cdot\mathrm{rat}(\nu_2, z_2; \vartheta)\bigr)\bigr|_p\cdot p^{-u} \le \bigl|\iota'\bigl(\langle\Xi, \varphi\rangle\bigr)\bigr|_p$。
@@ -9927,7 +9939,7 @@ $(\nu, z)$ を、階数の添字の集合 $n$ を持つ組、$(\nu_2, z_2)$ を�
 （\ref{part:tools} の解釈~\ref{int:sfin-birth} の「下界の側」を、ここへ移した。出どころは、Lean の証明を読む調査（2026-12-04）の報告。上界の側の正規形と、上と下の勘定は、\ref{sec:jet} の解釈~\ref{int:sfin-birth}、\ref{int:upper-lower-match}。）
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{鋭さの主張}（\lean{ThetaFunction.sharpnessVacuumScale_spec_of_levelFrame}）。有限素点だけの主張で、「ある特定の jet の係数の付値が、$\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$ 以下」という形である：次数 $l(\tau) \in [w(\tau),\ w(\tau) + x^{42}]$ と、数 $\eta \ne 0$（$|\sigma(\eta)| \le \exp(fmb/k)$）があって、どの $p$、$\iota$ でも、ある係数について、$p^{-\mathrm{fin}_p} \le |\cdots|_p$。
-\item \textbf{同じ正規形を、逆向きに使う。}使うのは、同じ正規形の定理（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。
+\item \textbf{同じ正規形を、逆向きに使う。}使うのは、同じ正規形の定理（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1$。惰性の素数 $p > 2$ で負。Lean の補題は $2 < p$ を仮定する）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。
 \item \textbf{六つの写し。}$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。主な補題は、写しの個数について一般で、$6$ であることを使うのは、型をそろえる所だけなので、$0$ は、六つの写しを返す補題たちの、個数をそろえるための詰め物、と読める。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。
 \item \textbf{試験の形式の区画}（階数 $12$、$4$、$4$、$2z - 20$）：$12$ は、微分（jet）を担う、写しの個数。一つめの $4$ は、ひねり $\vartheta$ を運ぶ区画（ひねりの素点の行が、ここに在る。費用は、粗い比の評価で払う）。二つめの $4$ と、$2z - 20$ は、$U(1)$ の類の指標 $\psi$ を、$\psi = \psi_3\psi_1$ と、二つの因子に分けるための区画である：$\psi$ は、直交性による鳩の巣で選び、その後の、乗法の鳩の巣が、積 $\prod_\chi a(\chi)b(\chi)$ の形を要る。この積が、$\psi$ によらないのは、因子が二つあるときである。階数 $4$ は、階数 $2z'$、$z' \ge 2$ を満たす、最小の値（$z' \ge 2$ は、$L$ 値が $0$ でないことと、オイラー積が収束する範囲のため）。最後の区画の $2z - 20$ は、偽の持ち上げの周期を消す補題の条件（和を取る区画が、ほかの区画より、十分大きいこと。$45 < 2z$）のためで、主な組の $z > m$ から出る。分岐した組は、この区画を使わず、良いひねりの比の評価で、粗く測る。
 \item \textbf{近い組。}素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$\mathrm{fin}_p$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $\mathrm{fin}_p$ の差は、合同式の費用の和 $v_p\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(\mathrm{pl}(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。$kt$ 以下のどの素数 $p$ についても、比が $\pm p^i$、$\pm p^j$ となる三つ組が無い。近い組の比は $-p^e$ なので、この $p$ は、上の $p$ と同じ役である）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。
@@ -9950,52 +9962,78 @@ $\mathrm{main}$ が出てくる所である。
 %%   lean=directionAmount
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{definition}[一方向ぶんの量]\label{def:C-dir}
-\leanhead{\lean{directionAmount}}{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:29}
+\leanhead{\lean{directionAmount}}{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:31}
 $\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。$\mathrm{main} = m\,k\cdot\mathrm{dir}$。
 \end{definition}
 %% END F9WL
 
 %% BLOCK id=G3E9 kind=def topic=cf-liftcost
 %%   lean=normalizedLiftVolumeReciprocal,normalizedHeckeValueReciprocal,compressToRange,heckeMainIndices,lowerExchangeRatioIndices
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[持ち上げ一本の、正規化した逆体積 $F_j$]\label{def:C-Fj}
-\leanhead{\lean{ThetaLift.normalizedLiftVolumeReciprocal}、\lean{ClassField.normalizedHeckeValueReciprocal}、\lean{MatrixAlgebra.compressToRange}}{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:68、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeReciprocals.lean:20、Foundations/LinearAlgebra/General/MatrixMinors/CompressionDeterminant.lean:23}
+\leanhead{\lean{ThetaLift.normalizedLiftVolumeReciprocal}、\lean{ClassField.normalizedHeckeValueReciprocal}、\lean{MatrixAlgebra.compressToRange}}{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:72、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeReciprocals.lean:23、Foundations/LinearAlgebra/General/MatrixMinors/CompressionDeterminant.lean:24}
 $1 \le j \le m$ とする。ひねり $\vartheta \in \mathrm{Tw}$ ごとの作用素 $U_\vartheta$（$V_j$ の上の形式の自己準同型）と、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw} \to \mathbb{C}$ について
 \begin{align*}
   H_j(\vartheta) &= q_\vartheta^{-e_j}\Bigl(\prod_aG_a(\vartheta)\cdot\prod_b\mathrm{rat}_b(\vartheta)^{-1}\Bigr)^{2}, \\
   F_j(\vartheta) &= \det\bigl(\mathrm{pr}\,U_\vartheta\bigr)\cdot H_j(\vartheta)^{\mathrm{dim}} .
 \end{align*}
-$\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ での持ち上げの像へ直交射影で圧縮したもの。$a$ は、主な組の添字（\lean{heckeMainIndices}）、$b$ は、分岐した組の添字（\lean{lowerExchangeRatioIndices}）、$\mathrm{rat}_b(\vartheta)$ は、$b$ 番目の分岐した組の、符号を付けた $L$ 値の比、$e_j$ は整数（前の版の \texttt{heckeRatioExponent}。印 \texttt{snap-20261205-1} で消えた）。
+$\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ での持ち上げの像へ直交射影で圧縮したもの。$a$ は、主な組の添字（\lean{heckeMainIndices}）、$b$ は、分岐した組の添字（\lean{lowerExchangeRatioIndices}）、$\mathrm{rat}_b(\vartheta)$ は、$b$ 番目の分岐した組の、$\vartheta^{s_b}$（$s_b \in \{\pm1\}$ は、その組の符号）での $L$ 値の比、$e_j \in \mathbb{N}$ は、導手のノルムの冪の指数（Lean の \texttt{LiftHeckeFactors} の欄 \texttt{exponent}。当てはめでの値は \lean{ClassField.twistModulusNormExponent}）。
 \end{definition}
 %% END G3E9
 
 %% BLOCK id=YMRZ kind=thm topic=cf-liftcost
-%%   lean=normalizedLiftVolumeReciprocal_mul_normDet_sq,norm_map_normalizedLiftVolumeReciprocal_one_le,normalizedLiftVolumeReciprocal,norm_map_det_compressToRange_le,norm_padic_det_compressToRange_le,isComparisonOperatorFamily_comparisonOperatorAt
-%%   basis=lean-statement collated=snap-20261207-4
-\begin{theorem}[$F_j$ の三つの性質]\label{thm:C-liftcost}\label{lem:C-liftF}
-\leanhead{\lean{ThetaLift.normalizedLiftVolumeReciprocal_mul_normDet_sq}、\lean{ThetaLift.norm_map_normalizedLiftVolumeReciprocal_one_le}、\lean{ThetaLift.normalizedLiftVolumeReciprocal}}{KeyTheorems/ChainVolume/SingleLiftVolumeDeterminant.lean:26、KeyTheorems/ChainVolume/ChainVolumeBounds.lean:94、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:68}
-$U$ を比較作用素（\texttt{IsComparisonOperator}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_map_det_compressToRange_le}、\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}）。定義は、これから書く）、$F_j$ を、$U$ と $(G_a)$ から定義~\ref{def:C-Fj} で作ったものとする。
+%%   lean=normalizedLiftVolumeReciprocal_mul_normDet_sq,norm_map_normalizedLiftVolumeReciprocal_one_le,normalizedLiftVolumeReciprocal,lValueProd
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{theorem}[$F_j$ の等式と、ひねらない値の大きさ]\label{thm:C-liftcost}\label{lem:C-liftF}
+\leanhead{\lean{ThetaLift.normalizedLiftVolumeReciprocal_mul_normDet_sq}、\lean{ThetaLift.norm_map_normalizedLiftVolumeReciprocal_one_le}、\lean{ThetaLift.normalizedLiftVolumeReciprocal}}{KeyTheorems/ChainVolume/SingleLiftVolumeDeterminant.lean:29、KeyTheorems/ChainVolume/ChainVolumeBounds.lean:97、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:72}
+$\mathsf{X}$、$\mathsf{V}$ を有限次元の複素内積空間、$u : \mathsf{X} \to \mathsf{V}$ を単射な線形写像、$T \in \mathrm{End}_{\mathbb{C}}\mathsf{V}$、$\mathcal{M}$ を有限素点の集合とする。$F_j(\vartheta)$ は、$u$、$T$ と、主な因子・分岐した組から、定義~\ref{def:C-Fj} の式で作った数とする。$|\det u|^2 = \det(u^*u)$。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{等式。}各 $a$ で、$G_a(\vartheta)\cdot\mathrm{rat}_a(\vartheta) = G_a(1)$（$\forall\,\vartheta$。$\mathrm{rat}_a$ は、$a$ 番目の主な組の $L$ 値の比）なら、すべての $\vartheta \in \mathrm{Tw}$ で
+\item \textbf{等式。}三つの臨界の組 $(\nu_s, z_s)$（$s \in \{\ast, +1, -1\}$。組 $\ast$ の下の点が主な組、組 $\pm1$ の下の点が分岐した組。点 $z_s$ は、Lean で決めた点）、ひねり $\vartheta$、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw} \to \mathbb{C}$、$A \in \mathrm{End}_{\mathbb{C}}\mathsf{X}$ を取る。$\mathcal{M}$ は有限で、$\vartheta$ の導手の素点の集合 $Q_\vartheta$ と交わらず、$G_a(\vartheta)\cdot\mathrm{rat}_a(\vartheta) = G_a(1)$（$\forall\,a$。$\mathrm{rat}_a$ は、$a$ 番目の主な組の $L$ 値の比）とする。
 \[
-  F_j(\vartheta)\cdot Z_j[\vartheta] \;=\; C_j\cdot\Bigl(\prod_aG_a(1)\Bigr)^{2\,\mathrm{dim}},
+  L_\ast^{\mathcal{M}}(\nu, z) = \prod_{w \in \mathcal{M}}q_w^{\,z^2}\prod_{z' = 1}^{z}\bigl|L^{\mathcal{M}}(z', \nu)\bigr|^2,\qquad
+  \mathrm{base} = \prod_sL_\ast^{\mathcal{M}}(\nu_s^{-1}, z_s),\qquad
+  \mathrm{tw} = \prod_sL_\ast^{\mathcal{M} \cup Q_\vartheta}\bigl((\nu_s\vartheta^{s})^{-1}, z_s\bigr)
 \]
-$C_j \ne 0$ は、$\vartheta$ によらない数（\texttt{comparisonDet}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}））。
-\item \textbf{無限素点。}$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\alpha \in \mathbb{R}$ について、$|\sigma(G_a(1))| \le e^{\alpha}$（$\forall\,a$）なら
+（$\vartheta^{\ast} = \vartheta$）と置く。$\mathrm{base} \ne 0$ で、すべての $x, y \in \mathsf{X}$ で $\langle u x, T u y\rangle = \tfrac{\mathrm{tw}}{\mathrm{base}}\,\langle x, A y\rangle$ なら、主な因子を $G_a(\vartheta)$ とした $F_j(\vartheta)$ について
 \[
-  |\sigma(F_j(1))| \;\le\; \exp\Bigl(\mathrm{dim}\bigl(3fmb(\log b)^2 + k\,\alpha\bigr)\Bigr) .
+  F_j(\vartheta)\cdot|\det u|^2 \;=\; \det A\cdot\Bigl(\prod_aG_a(1)\Bigr)^{2\dim\mathsf{X}} .
 \]
-\item \textbf{一つの $\iota$。}$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}$、$p \nmid q_\vartheta$、実数 $\beta$、$a'$、$R_\ast$ について、$\iota$、$\vartheta$、$j$ で射影の分母が $\beta$ 以下（定義~\ref{def:C-denominators} (1)）、$|\iota(G_a(\vartheta))|_p \le e^{a'}$（$\forall\,a$）、$\bigl|\iota\bigl(\mathrm{rat}_b(\vartheta)^{-1}\bigr)\bigr|_p \le e^{R_\ast}$（$\forall\,b$）なら
+\item \textbf{ひねらない値の、無限素点での大きさ。}$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\lambda \in \mathbb{R}$、主な因子 $h_a \in \mathbb{C}$ と $\alpha_a \in \mathbb{R}$ を取る。$\mathsf{V}$ は、降下の対 $O$ の行き先の形式の空間、$e_0$ は $O$ の群環の中心的なべき等元とし、次を仮定する：$u$ の像は、$e_0$ の像の中の、ヘッケ多項式を持つ形式で張られる。$u$ の像の元 $z$ について、$Tz$ は偽の持ち上げに直交し、$\|Tz\|_\sigma^2 \le e^{2\lambda}\|z\|_\sigma^2$。$|\sigma(h_a)| \le e^{\alpha_a}$（$\forall\,a$）。分岐した組 $(\nu_b, z_b)$ ごとに $L^{\mathcal{M}}(z_b, \nu_b^{-1}) \ne 0$。このとき、ひねらない値（$\vartheta = 1$、$Q = \emptyset$）について
 \[
-  |\iota(F_j(\vartheta))|_p \;\le\; \exp\Bigl(\mathrm{dim}\bigl(r\,\beta + k\,a' + 10\,m\,R_\ast\bigr)\Bigr) .
+  |\sigma(F_j(1))| \;\le\; \exp\Bigl(\dim\mathsf{X}\cdot\bigl(\lambda + 2\sum_a\alpha_a\bigr)\Bigr) .
 \]
 \end{enumerate}
 \end{theorem}
 %% END YMRZ
+%% BLOCK id=1GKB kind=interp role=summary topic=cf-liftcost
+%%   lean=norm_padic_normalizedLiftVolumeReciprocal_le_of_clearsProjection,norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection,ClearsProjectionAt
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[$F_j$ の、一つの $\iota$ での大きさ]\label{int:C-liftcost-padic}
+（\texttt{ThetaLift.norm\_padic\_normalizedLiftVolumeReciprocal\_le\_of\_clearsProjection}（\src{KeyTheorems/ChainVolume/ChainVolumeBounds.lean:318}）の主張を読んだ形。いまの Lean（印 \texttt{snap-20261207-6}）では private の補題で、公開の宣言 \lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection} の証明の中で使う。公開にする変更が進んでいて、次の印で公開になる。そのため、定理の環境には置かない。）
+
+定理~\ref{thm:C-liftcost} の $u$、$T$、降下の対 $O$（階数 $r$）、$e_0$ について、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、ひねり $\vartheta$、実数 $\beta$、$a'$、$R_\ast$ を取る。$m$、$k$ は偶数、$p \nmid q_\vartheta$、$u$ は単射とし、次を仮定する：$u$ の像で、$\iota$、$\beta$ について分母を払う作用素 $\Lambda$ がある（定義~\ref{def:C-denominators} (1)）。$u$ の像の、$\iota$ で整な元 $z$ について $Tz$ は $\iota$ で整で、偽の持ち上げに直交する。$|\iota(G_a)|_p \le e^{a'}$（$\forall\,a$）、$\bigl|\iota\bigl(\mathrm{rat}_b(\vartheta)^{-1}\bigr)\bigr|_p \le e^{R_\ast}$（$\forall\,b$。$\mathrm{rat}_b$ は、$b$ 番目の分岐した組の、$\vartheta^{s_b}$ での比）。このとき
+\[
+  |\iota(F_j(\vartheta))|_p \;\le\; \exp\Bigl(\dim\mathsf{X}\cdot\bigl(r\,\beta + k\,a' + 10\,m\,R_\ast\bigr)\Bigr) .
+\]
+\end{interpretation}
+%% END 1GKB
+%% BLOCK id=PRTG kind=interp role=summary topic=cf-liftcost
+%%   lean=exists_normalizedChainVolumeReciprocal_of_rallis,isComparisonOperatorFamily_comparisonOperatorAt,comparisonOperatorArchLogBound,mainPairReciprocalAtVacuumPoint
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[$F_j$ の性質の、データへの当てはめ]\label{int:C-liftcost-data}
+（定理~\ref{thm:C-liftcost} と解釈~\ref{int:C-liftcost-padic} を、$j$ 本目の持ち上げに当てはめた形。当てはめは、\lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis} と、データでの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds} の証明の中で行い、下の形の宣言は、いまの Lean に無い。）
+\begin{itemize}[leftmargin=*,nosep]
+\item 入れるもの：$u$ は $j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねり $\psi^{\,j}$）、$T$ は比較作用素 $U_{\psi^j}$、$G_a$ は主な組の、正規化した逆数（定義~\ref{def:C-G}。真空の点の係数で作る \lean{AdmissibleData.mainPairReciprocalAtVacuumPoint}）。(1) の比較の式の仮定と、$A$ は、比較作用素の族の性質（\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}）が与える。
+\item \textbf{等式。}$|\det u|^2 = Z_j[\vartheta]$ なので、(1) は $F_j(\vartheta)\,Z_j[\vartheta] = C_j\cdot(\prod_aG_a(1))^{2\,\mathrm{dim}}$、$C_j = \det A$（$\vartheta$ によらない）。$C_j \ne 0$ は、(1) の結論には無い。比較作用素の側の事柄である（解釈~\ref{int:C-cnonzero}。書き手は、Lean で $\det A \ne 0$ の出どころを追っていない）。
+\item \textbf{無限素点。}$\lambda = 3fmb(\log b)^2$（\lean{AdmissibleData.comparisonOperatorArchLogBound}）、$\alpha_a = \alpha$（定理~\ref{thm:C-G-arch} の指数）。主な組は $k/2$ 個なので、(2) は $|\sigma(F_j(1))| \le \exp\bigl(\mathrm{dim}(3fmb(\log b)^2 + k\,\alpha)\bigr)$。
+\item \textbf{一つの $\iota$。}$\vartheta = \xi_\iota^{\,j}$、$\beta = \pi_p$、$a' = d_p + 2R_p + 2\,\mathrm{fin}_p\log p$、$R_\ast = R_p$（定義~\ref{def:C-localexp}）。
+\end{itemize}
+\end{interpretation}
+%% END PRTG
 %% BLOCK id=2JZ5 kind=prose role=main topic=cf-liftcost
 %%   lean=norm_map_det_compressToRange_le,isComparisonOperatorFamily_comparisonOperatorAt,norm_padic_det_compressToRange_le,normDet_sq_mul_det_compression_of_inner_eq_smul,heckeValueProd
 %%   basis=lean-statement
-(2) の $3fmb(\log b)^2$ は、$\det(\mathrm{pr}\,U_1)$ の、無限素点での大きさ（\texttt{IsComparisonOperator.norm\_map\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_map_det_compressToRange_le}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}））。(3) の $r\,\beta$ は、$\det(\mathrm{pr}\,U_\vartheta)$ の、$\iota$ での大きさ（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}））、$10mR_\ast$ は、分岐した組の比（$5m$ 個を二乗）、$k\,a'$ と $k\,\alpha$ は、主な組（$k/2$ 個を二乗）の分である。(1) は、比較作用素の等式 $Z_j[\vartheta]\cdot\det(\mathrm{pr}\,U_\vartheta) = C_j\cdot(\Lambda_j(\vartheta)/\Lambda_j(1))^{\mathrm{dim}}$（\texttt{IsComparisonOperator.comparisonDet\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_mul_det_compression_of_inner_eq_smul}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}）。$\Lambda_j$ は $L$ 値の積 \lean{heckeValueProd}）から出る。
+(2) の $3fmb(\log b)^2$ は、$\det(\mathrm{pr}\,U_1)$ の、無限素点での大きさ（\texttt{IsComparisonOperator.norm\_map\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_map_det_compressToRange_le}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}））。解釈~\ref{int:C-liftcost-padic} の $r\,\beta$ は、$\det(\mathrm{pr}\,U_\vartheta)$ の、$\iota$ での大きさ（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}））、$10mR_\ast$ は、分岐した組の比（$5m$ 個を二乗）、$k\,a'$ と $k\,\alpha$ は、主な組（$k/2$ 個を二乗）の分である。(1) は、比較作用素の等式 $Z_j[\vartheta]\cdot\det(\mathrm{pr}\,U_\vartheta) = C_j\cdot(\Lambda_j(\vartheta)/\Lambda_j(1))^{\mathrm{dim}}$（\texttt{IsComparisonOperator.comparisonDet\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_mul_det_compression_of_inner_eq_smul}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}）。$\Lambda_j$ は $L$ 値の積 \lean{heckeValueProd}）から出る。
 
 $\beta = \pi_p$、$a' = d_p + 2R_p + 2\,\mathrm{fin}_p\log p$、$R_\ast = R_p$ を入れて、素数について足し、(2) と合わせて丸めたものが、$\mathrm{dim}\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)$ である：$E_{\mathrm{lift}} = (3fmb(\log b)^2 + r\,\mathcal{B}) + (10mx_1 + k\,E_{\mathrm{pair}})$ の四つの項は、比較作用素の行列式の大きさ、射影の分母、分岐した組の比、主な組の比、に当たる。$\mathrm{dir}$ は、主な組の $G_a$ の評価の中から出る（\ref{sec:C-hecke}）。
 %% END 2JZ5
@@ -10007,7 +10045,7 @@ $\beta = \pi_p$、$a' = d_p + 2R_p + 2\,\mathrm{fin}_p\log p$、$R_\ast = R_p$ �
 \textbf{公式は一般のひねりについてのものだが、評価には、良いひねりが要る。}比 $\det(\Theta_1^*\Theta_1)/\det(\Theta_\psi^*\Theta_\psi)$ そのものは、どの素点でも測らない。$F(\psi)\det(\Theta_\psi^*\Theta_\psi)$ が $\psi$ によらないような関数 $F$ を式で作り（\ref{sec:C-assembly}）、素点ごとに、別の値を測る。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{無限素点}：ひねらない値 $F(1)$ だけを測る。$U_1$ のノルムの上界と、$L$ 値の大きさ。
-\item \textbf{$p$ 進の素点 $\iota$}：$\psi = \xi_\iota$ を、$\iota$ ごとに選び、$F(\xi_\iota)$ を測る。要るのは、(a) 導手が $p$ と素（$U_\psi$ が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（$\det(\mathrm{pr}\,U_\psi)$ が、$p$ で小さすぎないため）、(c) $L$ 値の比 $\mathrm{rat}_{ij}$ などが、$p$ で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の $\psi$ では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。
+\item \textbf{$p$ 進の素点 $\iota$}：$\psi = \xi_\iota$ を、$\iota$ ごとに選び、$F(\xi_\iota)$ を測る。要るのは、(a) 導手が $p$ と素（$U_\psi$ が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（$\det(\mathrm{pr}\,U_\psi)$ の $p$ 進の大きさ $|\iota(\cdot)|_p$ が、大きすぎないため。分母が少ないこと）、(c) $L$ 値の比 $\mathrm{rat}_{ij}$ などが、$p$ で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の $\psi$ では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。
 \item 評価は、素点ごとの量の和として組み立てる。右辺の誤差 $E_{\mathrm{lift}}$ の四つの項が、それぞれ、$U_1$ のノルム（無限素点）、射影の分母（$p$ 進）、分岐した組の比（$p$ 進）、主な組の比（両方）に当たる。
 \end{itemize}
 %% END NN33
@@ -10015,7 +10053,7 @@ $\beta = \pi_p$、$a' = d_p + 2R_p + 2\,\mathrm{fin}_p\log p$、$R_\ast = R_p$ �
 %% BLOCK id=BYHQ kind=prose role=main topic=cf-twist-conditions
 %%   lean=exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,normalizedHeckeValueReciprocal,norm_padic_det_compressToRange_le,isComparisonOperatorFamily_comparisonOperatorAt,normalizedMainPairReciprocal
 %%   basis=lean-statement
-\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{$\iota$ での大きさを抑える}所だけである。正則な族の条件は四つ（解釈~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
+\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{$\iota$ での大きさを抑える}所だけである。正則な族の条件は四つ（解釈~\ref{def:C-regular}、定義~\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.22\linewidth}p{0.4\linewidth}p{0.3\linewidth}@{}}
@@ -10052,7 +10090,7 @@ $\beta = \pi_p$、$a' = d_p + 2R_p + 2\,\mathrm{fin}_p\log p$、$R_\ast = R_p$ �
 
 %% BLOCK id=9S62 kind=box topic=certainty
 %%   basis=report
-\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）と、同じ日の、書き手の側の調査を、合わせたもの。この章の、上の節の本文（以前の定理 C の形で書いてある）は、まだ、書き直していない。ここには、書き直すときの骨組みになる整理を、まとめて置く。詳しくは、\ref{sec:F-what} の解釈~\ref{int:MI-F-what} と、\ref{part:tools} の \ref{sec:lifts-data}、解釈~\ref{int:sfin-birth} にある。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）と、同じ日の、書き手の側の調査を、合わせたもの。この章の、上の段 (1)〜(6) の地の文は、以前の形で書いた説明のままである（定理の環境と、定理 C の節は、いまの Lean に合わせてある）。ここには、地の文を書き直すときの骨組みになる整理を、まとめて置く。詳しくは、\ref{sec:F-what} の解釈~\ref{int:MI-F-what} と、\ref{part:tools} の \ref{sec:lifts-data}、解釈~\ref{int:sfin-birth} にある。}}
 %% END 9S62
 
 %% BLOCK id=C8KV kind=prose role=summary topic=cf-F-what
@@ -10120,8 +10158,9 @@ $\beta = \pi_p$、$a' = d_p + 2R_p + 2\,\mathrm{fin}_p\log p$、$R_\ast = R_p$ �
 \subsection{今の Lean の形：定理 C}\label{sec:stateC}
 
 %% BLOCK id=ZMX7 kind=prose role=summary topic=cf-thmC-shape
-%%   basis=reading
-今の Lean では、仮定 (H1)、(H2)、(H3)、(H6) と、積公式での組み立てが、一つの定理（定理 C）に入っている。定理 C は、族 $y$ と、その共体積・指数（(H4$'$)、(H5$'$) の結論の写し）を仮定に取り、$\mathrm{main}$ の下界を結論にする。これを、族を取らない体積の下界と、主不等式の側の組み立てに分けるのが、候補 145 である（解釈~\ref{int:MI-product-plan}）。
+%%   lean=mul_totalRemainder_le_of_short_target_family,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,mul_remainder_le_of_short_family
+%%   basis=lean-statement collated=snap-20261207-6
+今の Lean では、体積の側と、積公式での組み立てが、分かれている。体積の側は、族 $y$ を取らない存在の定理 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}（(H1)〜(H3) を与える）で、積公式は、ひねり付きの格子の一般の定理（定理~\ref{thm:MI-short-family}）の中にある。定理 C（\lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family}）は、その二つと、補助の形式（(H6)）を組んだ当てはめで、族 $y$ の長さと指数（(H4$'$)、(H5$'$)）を仮定に取り、$m\cdot\mathrm{rem}$ の上界を結論にする（解釈~\ref{int:MI-product-plan}、\ref{int:C}）。
 %% END ZMX7
 
 \subsubsection{記号}\label{sec:C-notation}
@@ -10162,7 +10201,7 @@ $\mathrm{main}$ & 主項：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\inf
 %%   lean=conjCoord,CovolumeLe,targetTwistedLattice
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{definition}[共役のグラム行列、共体積]\label{def:C-covolume}
-\leanhead{\lean{TwistedLattice.conjCoord}、\lean{TwistedLattice.CovolumeLe}、\lean{AdmissibleData.targetTwistedLattice}}{NumberTheory/ProductFormula/TwistedLattice/Covolume.lean:35、NumberTheory/ProductFormula/TwistedLattice/Covolume.lean:48、MainProof/Data/CriticalPairs.lean:203}
+\leanhead{\lean{TwistedLattice.conjCoord}、\lean{TwistedLattice.CovolumeLe}、\lean{AdmissibleData.targetTwistedLattice}}{NumberTheory/ProductFormula/TwistedLattice/Covolume.lean:36、NumberTheory/ProductFormula/TwistedLattice/Covolume.lean:51、MainProof/Data/CriticalPairs.lean:206}
 $\mathcal{A}(Y_m)$ のうち $\Theta_1$ の像が入る空間は、類の代表での値という座標と、その座標で内積を与える、有理数成分の正定値の行列 $\mathsf{G}$ を持つ。$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\eta, \eta' \in \Theta_1(\mathcal{T})$ について
 \[
   \langle\eta, \eta'\rangle_\sigma \;=\; \overline{\sigma(\mathrm{coord}\,\eta)}^{\,t}\;\mathsf{G}\;\sigma(\mathrm{coord}\,\eta')
@@ -10178,7 +10217,7 @@ $\mathcal{A}(Y_m)$ のうち $\Theta_1$ の像が入る空間は、類の代表�
 %%   lean=coordinateLattice,coordinateLattice_mem_iff,coordinateMinorNorm,maximalMinorNorm
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{definition}[座標の格子、小行列式のノルム]\label{def:C-index-general}
-\leanhead{\lean{ProductFormula.coordinateLattice}、\lean{ProductFormula.coordinateLattice_mem_iff}、\lean{ProductFormula.coordinateMinorNorm}、\lean{Matrix.maximalMinorNorm}}{NumberTheory/ProductFormula/CoordinateMinors.lean:25、NumberTheory/ProductFormula/CoordinateMinors.lean:32、NumberTheory/ProductFormula/CoordinateMinors.lean:52、NumberTheory/ProductFormula/MinorNorm.lean:26}
+\leanhead{\lean{ProductFormula.coordinateLattice}、\lean{ProductFormula.coordinateLattice_mem_iff}、\lean{ProductFormula.coordinateMinorNorm}、\lean{Matrix.maximalMinorNorm}}{NumberTheory/ProductFormula/CoordinateMinors.lean:26、NumberTheory/ProductFormula/CoordinateMinors.lean:32、NumberTheory/ProductFormula/CoordinateMinors.lean:53、NumberTheory/ProductFormula/MinorNorm.lean:28}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\mathcal{V}$ を複素ベクトル空間、$J$ を有限集合、$\mathfrak{c} = (\mathfrak{c}_j)_{j \in J} : \mathcal{V} \to \mathbb{C}^J$ を線形写像、$x = (x_i)_{i \in I}$ を $\mathcal{V}$ の元の族とする。
 \[
   \Lambda_\iota(\mathfrak{c}) = \{\eta \in \mathcal{V} : |\iota(\mathfrak{c}_j(\eta))|_p \le 1\ (\forall\,j)\},\qquad
@@ -10209,9 +10248,9 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathr
 
 %% BLOCK id=0EJM kind=def topic=cf-errors
 %%   lean=projectionDenominatorLogBudget,mainPairInverseRatioLogError,liftDeterminantRatioLogError,chainDeterminantRatioScalarLogBound,auxiliaryFormLogNormSqBound,auxiliaryScalarInverseNormSqLogBound
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[誤差の量]\label{def:C-errors}
-\leanhead{\lean{projectionDenominatorLogBudget}、\lean{mainPairInverseRatioLogError}、\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}、\lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqLogBound}}{MainProof/Data/CriticalPairs.lean:277、New/LowerBound/HeckeValues/MainPairReciprocal.lean:452、MainProof/Data/CriticalPairs.lean:438、MainProof/Data/CriticalPairs.lean:444、New/LowerBound/AuxiliaryFormSpanning.lean:177、KeyTheorems/ChainVolume/LogBounds.lean:26}
+\leanhead{\lean{projectionDenominatorLogBudget}、\lean{mainPairInverseRatioLogError}、\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}、\lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqLogBound}}{MainProof/Data/CriticalPairs.lean:277、MainProof/Data/CriticalPairs.lean:298、MainProof/Data/CriticalPairs.lean:438、MainProof/Data/CriticalPairs.lean:444、KeyTheorems/ChainVolume/LogBounds.lean:21、KeyTheorems/ChainVolume/LogBounds.lean:26}
 \begin{align*}
   \mathcal{B} &= \frac{fa(\log b)^3}{mk}, \\
   E_{\mathrm{pair}} &= \bigl(x^{33} + 8f\bigr) + \mathcal{B} + 2x_1 + 2\Bigl(\frac{fm}{k}\,b + 3x^{34}\Bigr), \\
@@ -10228,35 +10267,38 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathr
 
 %% BLOCK id=YJQH kind=thm topic=cf-thmC
 %%   lean=mul_totalRemainder_le_of_short_target_family
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[定理 C]\label{thm:C}
-\leanhead{\lean{mul_totalRemainder_le_of_short_target_family}}{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:218}
-$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{R}$ とし、素数ごとの実数 $(e_p)_p$ と、素数の有限集合 $S$ を取る。次の四つを仮定する。
+\leanhead{\lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family}}{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:221}
+$\mathrm{dim} \ne 0$ とする。$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、実数 $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$、$\varepsilon$、$\delta$、素数ごとの実数 $(e_p)_p$、素数の有限集合 $\mathcal{S}$ を取る。「すべての $U$」は、$\mathcal{S}$ を含む、素数のすべての有限集合 $U$ のこと。次の四つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $y_1, \dots, y_n$ は、$\mathbb{C}$ の上で一次独立。
-\item $\psi \in \mathrm{Tw}^{(m)}$ と素数 $p$ ごとに、$\mathcal{A}(Y_m)_\psi$ の座標 $\mathfrak{c}_{\psi,p}$ が与えられていて、すべての $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ と、$p \nmid q_\psi$ のすべての $\psi$ について
+\item $\|\Theta_1y_i\|_\sigma^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\,\mathrm{Gain} + \varepsilon\bigr)$（$\forall\,i$、$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）。
+\item $\psi \in \mathrm{Tw}^{(m)}$ と素数 $p$ ごとに、有限集合 $J_{\psi,p}$ と線形写像（座標）$\mathfrak{c}_{\psi,p} : \mathcal{A}(Y_m)_\psi \to \mathbb{C}^{J_{\psi,p}}$ が与えられていて、$p \nmid q_\psi$ なら、$p$ の上のすべての $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ で
 \[
-  \Lambda_\iota(\mathfrak{c}_{\psi,p}) = \Lambda_{\psi,\iota},\qquad N_{\iota,\psi}(\mathfrak{c}_{\psi,p}; y) \le p^{e_p} .
+  \Lambda_\iota(\mathfrak{c}_{\psi,p}) = \Lambda_{\psi,\iota},\qquad N_\iota(\mathfrak{c}_{\psi,p}\circ\Theta_\psi;\ y) \le p^{e_p} .
 \]
-\item $S$ を含む、素数のすべての有限集合 $U$ について、$\displaystyle\sum_{p \in U}e_p\log p \le \delta$。
-\item $y$ の共体積は、$c$ 以下。
+\item すべての $U$ について、$\displaystyle\sum_{p \in U}e_p\log p \le -n\,\widehat{\mathrm{Gain}} + \delta$。
 \end{enumerate}
 このとき
 \[
-  \mathrm{dim}\cdot\Bigl(\mathrm{main} - \bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}\bigr)\Bigr) \;\le\; c + 2\delta + (\mathrm{dim} - n)\,\bigl(b_{\mathrm{aux}} + b_{\gamma}\bigr) .
+  n\cdot m\cdot\mathrm{rem} \;\le\; n\,\varepsilon + 2n\,\bigl(\mathrm{Gain} - \widehat{\mathrm{Gain}}\bigr) + 2\delta + \mathrm{dim}\,\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}\bigr) + (\mathrm{dim} - n)\,\bigl(b_{\mathrm{aux}} + b_{\gamma}\bigr) .
 \]
 \end{theorem}
 %% END YJQH
 
 %% BLOCK id=ECGH kind=interp role=main topic=cf-thmC
-%%   basis=lean-statement
-\begin{interpretation}[読み方]\label{int:C}
-族 $y$ について、「無限素点での大きさ」（共体積 $c$。$\sigma$ ごとの条件）と、「有限素点での、整からのずれ」（指数 $e_p$。$\iota$ ごとの条件。素数についての重みつきの和が $\delta$）の合計は、$\mathrm{dim}\cdot\mathrm{main}$ より、ほぼ小さくなれない。
+%%   lean=mul_remainder_le_of_short_family,neg_le_covolume_add_index_of_product_formula,exists_twist_with_inverseRatio_projection_and_pairing_bounds,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,exists_spanningAuxiliaryForms_of_inverseRatioBounds,injective_targetTwistedLattice_lift_one,mainAmount_nonneg
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[読み方：格子の定理の当てはめ]\label{int:C}
+族 $y$ が、長さ（(2)。$\sigma$ ごとの条件）と、整からのずれ（(3)。$\iota$ ごとの条件。素数についての重みつきの和が (4)）の両方で小さければ、$m\cdot\mathrm{rem}$ は、誤差の和で上から抑えられる。$\mathrm{main}$ は、(2) の長さの中に入っていて、結論には出ない（消えるのは、格子の定理の証明の中）。
 \begin{itemize}[leftmargin=*,nosep]
-\item (2) と (4) は、素点ごとの（局所の）条件、(3) は、素数についての和である。
+\item \textbf{格子の定理（定理~\ref{thm:MI-short-family}）を、目標の格子に当てはめたもの。}$V = \mathcal{T}$、$T_\psi = \Theta_\psi$、$\mathrm{Tw} = \mathrm{Tw}^{(m)}$、「$p$ で許される」$= p \nmid q_\psi$、$\mathrm{Rem} = m\cdot\mathrm{rem}$、$\mathrm{Main} = \mathrm{main}$ と置く。定理~\ref{thm:MI-short-family} の仮定 (4)、(5) が、上の (2)、(3)(4) で、残りの仮定は、Lean の証明の中で埋める：(1)〜(3) は、良いひねりの族 $\xi_\iota$（\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}）と、体積の側の $F$（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}）から、(6) は、補助の形式（\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}。$b_{\mathrm{aux}}$、$c_{\mathrm{aux}} = b_\gamma$）から、(7) は \lean{mainAmount_nonneg} から。$T_1 = \Theta_1$ の単射性は、補題~\ref{lem:C-inj}。$\mathrm{Err} + A$ が $\mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$ になる（分け方は、\ref{sec:MI-application} の注 \ref{sec:MI-H2}）。
+\item (2)、(3) は、素点ごとの（局所の）条件、(4) は、素数についての和である。$\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$ は、ここでは任意の実数で、主不等式は、利得の和と、丸めた利得の和を入れる。
 \item \textbf{族が小さいことの費用は、右辺の $(\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma)$ である。}$y$ を基底に延ばすのに足す形式の数が $\mathrm{dim} - n$ で、一つごとに $b_{\mathrm{aux}} + b_\gamma$ かかる。
-\item \textbf{誤差は、丸めていない。}左辺の $m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}$ は、丸める前の形である。丸めるのは、主不等式の証明の中である。
-\item 主不等式の証明は、$c$ を定理 A(a) から、$e_p$ を定理 A(b) から作り、$S = \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ として、この定理に渡す。
+\item \textbf{誤差は、丸めていない。}右辺の $m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}$ は、丸める前の形である。丸めるのは、主不等式の証明の中である。
+\item 主不等式の証明は、(2) を定理 A(a) と定理 B から、(3)、(4) を定理 A(b) から作り、$\mathcal{S} = \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$、$\delta = \mathrm{dim}\cdot I_0$ として、この定理に渡す（\ref{sec:MI-assembly} の段 (1)〜(3)）。
+\item \textbf{以前の形との関係。}以前の文書の定理 C は、族の共体積 $c$ と指数を仮定に取り、結論を $\mathrm{dim}\bigl(\mathrm{main} - (m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})\bigr) \le c + 2\delta + (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma)$ とする、目標の格子の体積の下界の形だった。この形の宣言は、いまの Lean に無い。格子の芯の補題 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula}（結論 $-B \le c + 2\delta + n'(h + G)$）に、$B = -\mathrm{dim}\cdot\mathrm{main} + \mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$ を入れた形に当たる（書き手の読み）。
 \end{itemize}
 \end{interpretation}
 %% END ECGH
@@ -10264,53 +10306,36 @@ $n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{
 \subsubsection{定理 C の組み立て}\label{sec:C-assembly}
 
 %% BLOCK id=PQWT kind=prose role=main topic=cf-thmC-assembly
-%%   lean=gain,sum_localPrimeSumTotal_mul_log_le
-%%   basis=lean-proof
-定理 C の証明は、\textbf{一つの数 $W$ を作り、その大きさを、すべての素点で上から抑えて、積公式に入れる}（Lean の証明の本文を読んだ。印 \texttt{snap-20261203-1} の形）。$y_1, \dots, y_n$、$c$、$\delta$、$(e_p)$、$S$ は、定理の仮定のもの。
+%%   lean=mul_totalRemainder_le_of_short_target_family,exists_twist_with_inverseRatio_projection_and_pairing_bounds,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,exists_spanningAuxiliaryForms_of_inverseRatioBounds,mul_remainder_le_of_short_family,chainReciprocalArchLogBound,chainReciprocalLocalLogBound,chainReciprocalLogBound_add_sum_le_of_level_and_weights,sum_auxiliaryScalarInverseLocalLogBound_le_of_splitPrimeProductNorm,injective_targetTwistedLattice_lift_one,mainAmount_nonneg
+%%   basis=lean-proof collated=snap-20261207-6
+定理 C の証明は、\textbf{体積の側の三つの出口から、格子の定理（定理~\ref{thm:MI-short-family}）の残りの仮定を作り、格子の定理を一度使う}（Lean の証明の本文を読んだ。印 \texttt{snap-20261207-6} の形）。$y$、$\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$、$\varepsilon$、$\delta$、$(e_p)$、$\mathcal{S}$、座標は、定理の仮定のもの。積公式と、補うベクトルの選び方は、格子の定理の証明の中にある（\ref{sec:MI-tool}）。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{良いひねりの族}（定理~\ref{thm:C-goodtwists}）。正則な族 $\xi = (\xi_\iota)_\iota$ を取る。
-\item \textbf{補助の保型形式}（解釈~\ref{thm:C-aux}）。整数 $e$ と、数 $\gamma(\psi) \ne 0$ を取る。補助の形式は $\mathcal{T}$ を張るので、$y_1, \dots, y_n$ を、補助の形式 $z_1, \dots, z_{n'}$ で、$\mathcal{T}$ の基底に延ばせる（$n' = \mathrm{dim} - n$）。
-\item \textbf{正規化した逆体積 $F$}（定義~\ref{def:C-G}、\ref{def:C-Fj}、\ref{def:C-F}）。$\psi \in \mathrm{Tw}^{(m)}$ の関数 $F(\psi) \in \mathbb{C}$ を、式で定める。主な組ごとの数 $G_{j,a}$ から、持ち上げ一本ごとの $F_j$ を作り、それを $m$ 本ぶん掛けたものである。$F$ は、体積のひねりへの依存を、ちょうど打ち消す（解釈~\ref{lem:C-chainF} (1)）：
+\item \textbf{良いひねりの族}（\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}。存在から、$\iota$ ごとに選ぶ）。$\iota$ ごとに、ひねり $\xi_\iota \in \mathrm{Tw}^{(m)}$ を取る：$\iota$ で比が小さく（定義~\ref{def:C-smallratios}。上界 $R_p$）、各 $j$ で射影の分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。数は定義~\ref{def:C-localexp}。
+\item \textbf{正規化した逆体積 $F$}（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。$\mathrm{dim} \ne 0$ と 1 を渡す）。$F : \mathrm{Tw}^{(m)} \to \mathbb{C}$ があって
 \[
-  F(\psi)\,Z(\psi) \;=\; F(1)\,Z(1)\qquad(\forall\,\psi \in \mathrm{Tw}^{(m)}),\qquad F(1) \ne 0 .
+  F(\psi)\,Z(\psi) = F(1)\,Z(1)\quad(\forall\,\psi),\qquad F(1) \ne 0,\qquad |\sigma(F(1))| \le e^{A_\infty}\quad(\forall\,\sigma),
 \]
-\item \textbf{$F$ の、無限素点での大きさ}（解釈~\ref{lem:C-chainF} (2)、定理~\ref{lem:C-liftF} (2)、解釈~\ref{lem:C-G} (2)）。ひねらない値 $F(1)$ について
+かつ、すべての $\iota$ で $p \nmid q_{\xi_\iota}$、$|\iota(F(\xi_\iota))|_p \le e^{L_p}$。指数は（\lean{AdmissibleData.chainReciprocalArchLogBound}、\lean{AdmissibleData.chainReciprocalLocalLogBound}）
+\begin{align*}
+  A_\infty &= m\,\mathrm{dim}\Bigl(3fmb(\log b)^2 + k\Bigl(x^{33} + 8f + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr) - \sum_{\tau \in \Phi}s_\infty(w(\tau))\Bigr)\Bigr), \\
+  L_p &= \mathrm{dim}\binom{m}{2}t\,R_p + m\,\mathrm{dim}\Bigl(r\,\pi_p + k\bigl(d_p + 2R_p + 2\,\mathrm{fin}_p\log p\bigr) + 10\,m\,R_p\Bigr),
+\end{align*}
+$\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$。$\mathrm{main}$ の無限素点の側（$s_\infty$ の和）は $A_\infty$ から、有限素点の側（$\mathrm{fin}_p$）は $L_p$ から入る。$F$ の作り方と、三つの性質は、解釈~\ref{lem:C-chainF}、定理~\ref{thm:C-liftcost}、解釈~\ref{lem:C-G}。
+\item \textbf{補助の形式}（\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}。1 の比の上界を渡す）。$\gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$（どこでも $0$ でない）と、$\mathcal{T}$ を張る形式の集合 $Z$（$\|\Theta_1z\|_\sigma^2 \le e^{b_{\mathrm{aux}}}$、$\gamma(\psi)\,\Theta_\psi z \in \Lambda_{\psi,\iota}$）があって、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le \exp(2\,m^2\,t\,R_p)$。
+\item \textbf{無限素点の指数を、格子の定理の形に。}$\mathrm{Err} = A_\infty + \mathrm{dim}\cdot\mathrm{main}$ と置くと $A_\infty = -\mathrm{dim}\cdot\mathrm{main} + \mathrm{Err}$（private の定義 \texttt{chainVolumeArchLogError}）。
+\item \textbf{格子の定理を使う}（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）。$\mathrm{Main} = \mathrm{main}$、$\mathrm{Rem} = m\cdot\mathrm{rem}$、$\mathrm{Err}_p = L_p/\log p$、$c_p = 2\,m^2\,t\,R_p/\log p$、$c_{\mathrm{aux}} = b_\gamma$、$A = \mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) - \mathrm{Err}$（private の定義 \texttt{chainVolumeFiniteLogError}）と置き、$\Theta_1$ の単射性（補題~\ref{lem:C-inj}）、定理の (1)〜(4)、2、3、$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）を渡す。和の仮定は、二つの補題から：
 \[
-  |\sigma(F(1))| \;\le\; e^{A}\quad(\forall\,\sigma),\qquad A = m\,\mathrm{dim}\Bigl(3fmb(\log b)^2 + k\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr)\Bigr) .
+  A_\infty + \sum_{p \in U}L_p \;\le\; \mathrm{dim}\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr),\qquad \sum_{p \in U}2\,m^2\,t\,R_p \;\le\; b_\gamma .
 \]
-$\mathrm{main}$ の、無限素点の側（$s_\infty$ の和）は、ここから入る。
-\item \textbf{$F$ の、$\iota$ での大きさ}（解釈~\ref{lem:C-chainF} (3)、\ref{lem:C-liftF} (3)、\ref{lem:C-G} (3)）。$\iota$ ごとに、その $\iota$ のひねり $\xi_\iota$ での値について
-\[
-  |\iota(F(\xi_\iota))|_p \;\le\; e^{L_p},\qquad L_p = \mathrm{dim}\binom{m}{2}t\,R_p + m\,\mathrm{dim}\Bigl(r\,\pi_p + k\bigl(d_p + 2R_p + 2\,\mathrm{fin}_p\log p\bigr) + 10\,m\,R_p\Bigr),
-\]
-$\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$（\lean{gain}）、$R_p$、$\pi_p$、$d_p$ は定義~\ref{def:C-localexp} の数。使うのは、$\xi$ が正則であること（$\iota$ ごとの条件）だけである。$\mathrm{main}$ の、有限素点の側（$\mathrm{fin}_p$）は、ここから入る。
-\item \textbf{補助の形式の分母の、$\iota$ での大きさ}（解釈~\ref{lem:C-auxheight}）。$|\iota(|\gamma(\xi_\iota)|^{-2})|_p \le \exp(2\,m^2\,t\,R_p)$。
-\item \textbf{一つの数 $W$。}$v = (y_1, \dots, y_n, z_1, \dots, z_{n'})$、$w = \det\bigl(\langle\Theta_1v_i, \Theta_1v_k\rangle\bigr)$ として
-\[
-  W \;=\; F(1)\cdot w .
-\]
-$\Theta_1$ は単射（補題~\ref{lem:C-inj}）なので $W \ne 0$。$W$ は、$\iota$ にも、ひねりの族にもよらない。
-  \begin{itemize}[nosep]
-  \item 無限素点：仮定の共体積と、補助の形式が短いことと、4 から、$|\sigma(W)| \le \exp\bigl(c + n'\,b_{\mathrm{aux}} + A\bigr)$。
-  \item $\iota$：仮定の指数（$\iota$ と $\bar\iota$）と、3、5、6 を、補題~\ref{lem:C-product} に渡して、$|\iota(W)|_p \le \exp\bigl(2e_p\log p + 2n'm^2t\,R_p + L_p\bigr)$。
-  \end{itemize}
-\item \textbf{素数についての和}（ここで一度だけ）。素数のすべての有限集合 $U$ について
-\[
-  A + \sum_{p \in U}L_p \;\le\; \mathrm{dim}\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr),\qquad \sum_{p \in U}2\,m^2\,t\,R_p \;\le\; b_\gamma .
-\]
-左の不等式は、解釈~\ref{lem:C-sums} の三つの和を $R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + \log h_1 \le \mathcal{B}$ と丸め、$\sum_{p \in U}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（\lean{sum_localPrimeSumTotal_mul_log_le}）を使って、$A$ と合わせたものである（定理 C のファイルの中の、名前の無い補題）。$S \subseteq U$ なら、仮定から $\sum_{p \in U}e_p\log p \le \delta$。
-\item \textbf{積公式}（補題~\ref{lem:C-rational}）。$0$ でない数 $W$ に、7 と 8 を渡して
-\[
-  0 \;\le\; c + 2\delta + n'\bigl(b_{\mathrm{aux}} + b_\gamma\bigr) + \mathrm{dim}\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr) .
-\]
-移項すると、定理の不等式になる。
+左は private の補題 \texttt{chainReciprocalArchLogBound\_add\_sum\_local\_le}（一般の補題 \lean{ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights} の当てはめ。$\sum_{p \in U}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ と、比・分母の和の上界 $R \le x_1$、$\Pi \le \mathcal{B}$ を使う）。右は \lean{ThetaLift.sum_auxiliaryScalarInverseLocalLogBound_le_of_splitPrimeProductNorm}。
+\item \textbf{まとめる。}格子の定理の結論の右辺の $\mathrm{Err} + A$ は、$\mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$ に等しい（式の整理だけ）。これが定理の不等式である。
 \end{enumerate}
-大域の議論は、9 の積公式の一か所である。素数についての和は、8 で一度だけ取る。定理 C の中の丸めは、8 の $R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + \log h_1 \le \mathcal{B}$ の三つで、$A$ と $L_p$ は、出口の数、そのままである。
+大域の議論（積公式）と、素数についての和は、格子の定理の中の一か所である。定理 C の中の丸めは、5 の $R \le x_1$、$\Pi \le \mathcal{B}$ などで、$A_\infty$ と $L_p$ は、出口の数、そのままである。
 %% END PQWT
 
 %% BLOCK id=GJA0 kind=prose role=summary topic=cf-thmC-assembly
-%%   basis=lean-proof
-\noindent 乗数は、式で定めた関数 $F$ の値 $F(1)$ として名指しされ（主張と、定理 C の証明を読んだ）、主張は、等式（3）、無限素点の評価（4）、一つの $\iota$ とひねりでの評価（5）の三つに分かれている。以前の述語との対応は、\ref{sec:history}。
+%%   basis=lean-proof collated=snap-20261207-6
+\noindent 乗数 $F$ は、定理 C の証明の中で、存在の定理（上の 2）から取り出す。$F$ に名前の付いた定義は、データの側には無い（一般の定義は \lean{ThetaLift.normalizedChainVolumeReciprocal}。定義~\ref{def:C-F}）。主張は、等式と $F(1) \ne 0$、無限素点の評価、一つの $\iota$ とそのひねりでの評価に分かれている（主張と、定理 C の証明を読んだ）。以前の述語との対応は、\ref{sec:history}。
 %% END GJA0
 
 %% BLOCK id=8R72 kind=link topic=guide
