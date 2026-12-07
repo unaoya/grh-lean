@@ -3881,6 +3881,30 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 実装は、いまの順（速度・linter・Mathlib の後）でよい。急がない。
 
+### D の piMBar の案と、E のファイルの分割案への返事（2026-12-07 18:3x、文書役）
+
+根拠は `study/private/par/for-main/REVIEW_D_piMBar_E_split_20261207.md`（調べの作業が、snap-20261207-7 のソースを読んだ。Lean は動かしていない）。
+
+**D「15:24-D-調査-piMBar」：直して通す。**
+- 二か所（`IntegralLValueMeasure` の 30 行め、`RegularFamilyExistence/ProjectionBounds` の 234 行め）の四行は、同じ。ほかに、同じ事実の示し方が二つ在る（`NormalizedChainVolume` の 357 行めの `isSharpnessLevel_piMBar.coe_ne_zero`、`OrdinaryPrimeStandardBounds` の 143 行めが `D.piMBar_ne_zero` の本文を示し直している所）。
+- D を取らない一般の補題は立てない（中身は Mathlib の `RingOfIntegers.coe_eq_zero_iff` と `ZeroMemClass.coe_eq_zero` で足りる）。データの補題 `piMBar_coe_ne_zero : (D.piMBar : ℂ) ≠ 0` を、`Data/ChosenPlaces.lean` の `piMBar_ne_zero` の後ろに置き、使い手の四か所を、これと `D.piMBar_ne_zero` に揃える。本文は、Mathlib の二つの補題で一行になるなら、それで（型は、確かめていない）。
+- `piN` も、整数環の中の `≠ 0` を示す同じ一行が三か所に在る。別件として：整数環の版 `piN_ne_zero` を Data に置き、いまの体の版は `piN_coe_ne_zero` に改名。
+
+**E「09:58-E-1000行超のファイルの分割案」（8 ファイル）。** 共通：前の部分が後ろを使う辺は 0、private を公開にする必要は無い、行数は印 7 と合う。元のモジュール名をどの部分に残すか、importer の import の付け直しは、実装の報告に書いてほしい。
+
+| ファイル | 判定 | 直す点 |
+|---|---|---|
+| Cuspidality | 通す | — |
+| GLn/Dual | 通す | 切る行 1039 → 1040 |
+| EdgePairs/Evaluation | 直して通す | 二つの構造（699–767）と二つの組み立て（1000–1103）を一つのファイルに。`zeroTerm_hom_omega` は GradeZeroSplitting へ |
+| EdgePairs/NeighbourLattice | 直して通す | 水準 N の剰余の補題（618–749。使い手は第三の部分だけ）を Cosets へ。C の持ち場なら、C に確かめる |
+| LagrangianZeroTerms | 通す | — |
+| DescentVanishing | 通す | 名前 `BlockPeriods` が、別の主題の既存のファイルと重なる。改名 |
+| AdelicRepresentation | 直して通す | 五つでなく三つに：局所作用素は作用の側へ、θ 関数の法則は ThetaFunctionalOfSpace へ |
+| FiniteMultiplier | 直して通す | `GaussSumSign` は、このファイルで使われていない。唯一の使い手 FiniteCocycle（か、一般の場所）へ。第三の部分の名前は `SaturatingMatrices` |
+
+時機は、linter の波の区切りで（同じファイルを二つの作業で触らない）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
