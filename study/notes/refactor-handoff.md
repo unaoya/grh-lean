@@ -3360,6 +3360,37 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 この三つを、利用者に見せて、フォルダの組み直し（段／書き込み／組み立て）と名前の直しを決める。
 
+### 素数の種類を、主張の外側に出す（2026-12-07。文書役。利用者の決定。`ThetaLift.primeLossByKind`、`AutomorphicForm.localSourceModuleAt`、`AdmissibleData.allowedLoss`・`IsExceptional`、A(b) の三つの段の主張を、印 snap-20261207-3 で読んだ。Lean は動かしていない。持ち主は E。**署名の案を先に**）
+
+**利用者の方針**：「素数の種類が、主張の外側に出てきてほしい。主張そのものを、種類ごとに場合分けした形にして、最後に、まとめたものを一つ」。
+
+**いまの形**：種類の場合分けが、二つの定義の中に入っている。
+
+- 損失：`primeLossByKind small exceptional level ordinaryLoss exceptionalLoss levelLoss p`＝`if p ∈ small then (if exceptional p then exceptionalLoss else ordinaryLoss) else if p = level then levelLoss else 0`。
+- 加群：`localSourceModuleAt p level small exceptional integral atExceptional atLevel`＝同じ形の場合分け。
+- 分け方がずれている：損失は四つ、加群は三つ（「小さい非分裂で例外でない」と「それ以外」が、加群では同じ `integral`）。A(b) の三つの段は、加群の三つに合わせてある。
+
+**直した後の形**（利用者が決めた三点）
+
+1. **種類は、四つの述語で表す**（型にしない）。主張の仮定に、条件がそのまま読めるように。
+   - 例外：`p ∈ D.smallNonsplitPrimes ∧ D.IsExceptional p`
+   - 小さい非分裂で、例外でない：`p ∈ D.smallNonsplitPrimes ∧ ¬ D.IsExceptional p`
+   - 水準：`p ∉ D.smallNonsplitPrimes ∧ p = D.N`
+   - それ以外：`p ∉ D.smallNonsplitPrimes ∧ p ≠ D.N`
+   - 「どの素数も、ちょうど一つに入る」ことを、定理で一つ（場合分けに使う形で）。一般の層にも、同じ四つを `small`・`exceptional`・`level` で述べたものを。
+2. **種類の数は、四つ**（損失の分け方）。加群の側は、二つの種類で同じ `integral` になる、と述べる。
+3. **場合分けを中に持つ定義（`allowedLoss`・`localSourceModule`）は、和を書くためにだけ残す**。段の主張には出さない。
+
+**段の主張**：種類を仮定に持つ形で、一つずつ。その種類の量で結ぶ。
+
+- A(b) の源の座標：いまの三つを四つに（`…_at_ordinaryPrime` の仮定 `¬ (p ∈ small ∧ exceptional)` かつ `p ≠ N` を、「小さい非分裂で例外でない」と「それ以外」に分ける。結論は、どちらも `colengthNorm … ≤ 1` のはず。証明が同じなら、共通の private の補題から二つ）。結論の加群は、`D.localSourceModule p` でなく、**その種類の加群を直に**（例外：`markedHeckeSourceModule …`、水準：上向きの作用素の逆像、ほか：整な加群）。
+- 損失の評価（`MainProof/Data/PrimeLossBounds`・`PrimeSumsDivisibility` と、`ThetaLift/Divisibility/` の種類ごとのファイル）：各種類で、何が出るかを、その種類の式で。和の所で出る、二つめの細分（`m` を法として `±1` に合同か）は、和の評価の中の場合分けとして、そこに。
+- ほかに、素数ごとの量を `allowedLoss`・`gainExponent`・`localSourceModule` 経由で述べている定理が在れば、一覧に（主不等式に入る `∑ p, D.gain p * log p` の側も）。
+
+**まとめの主張**：最後に一つ。全ての素数についての和の上界。証明は、種類の定理で場合分けして、段を呼ぶ。`allowedLoss` の四つの `_eq_of_…`（種類を仮定に、その種類の式に等しい）は、ここで使う書き換えの補題として。
+
+**署名の案に入れるもの**：(a) 四つの述語の書き方（名前を付けるか、条件を直に書くか。直に書いて読めるなら、名前は付けない）、(b) 段の定理の一覧（いまの名前 → 直した主張）、(c) まとめの定理、(d) `allowedLoss`・`localSourceModule`・`primeLossByKind`・`localSourceModuleAt` のうち、残すものと、使い手の数。文書（mainInequality.tex）に、種類の表を、この四つで書く（文書役が、署名が決まったら）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
