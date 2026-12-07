@@ -7316,26 +7316,7 @@ $m$ 段ぶんの和は $\mathrm{dg}_p = \sum_{j<m}\mathrm{dg}_{p,j}(\emptyset) \
 \end{interpretation}
 %% END E4LE
 
-\section{短いベクトルの長さ（無限素点）：定理 A(a)}\label{part:A}
-
-%% BLOCK id=KRM6 kind=box topic=certainty
-%%   basis=reading
-\noindent\textbf{確かさ（版）。}この章の定義・定理の環境は、多くを印 \texttt{snap-20261207-4} から \texttt{snap-20261207-6} の一般の形の宣言と照らして書き直してある（どのブロックを、どの印で照らしたかは、各ブロックのタグの \texttt{collated=}）。\texttt{collated=} の無いブロック（地の文、多くの解釈）は、それより前の版で書いたもので、名前と場所だけを直した所がある（\ref{sec:MI-ground} の箱の「版」）。
-%% END KRM6
-
-%% BLOCK id=JTF4 kind=link topic=guide
-%%   basis=reading
-\noindent この章は、六つの項の表（解釈~\ref{int:MI-sixterms}）の、\textbf{短いベクトル $y$ の、無限素点の欄}を受け持つ。はじめに、長さと指数の、二つの証明に共通の道具（上の列の反復持ち上げ、シーソー恒等式）を置く。jet の評価は、\ref{sec:jet}。
-
-\noindent\textbf{焦点のディレクトリ}：一般の定理は \texttt{AutomorphicTheory/ThetaLift}（反復持ち上げのノルム、シーソー）、\texttt{AutomorphicTheory/ThetaFunction}（jet の大きさ）、\texttt{AutomorphicTheory/AutomorphicForm}（短い形式が張ること）。当てはめは \texttt{MainProof/UpperBound}（と、データの側の \texttt{MainProof/Data}、\texttt{MainProof/MainInequality/SeesawIdentity}）。図形の勘定は \texttt{Representations/SchurModule/YoungDiagram}。\ref{part:tools} と、同じディレクトリを見ている。
-
-\noindent\textbf{受け持つ仮定。}(H4$'$) のうち、「送った先が、短い」（\ref{sec:MI-application} の表と注の \ref{sec:MI-H4}）。
-%% END JTF4
-
-%% BLOCK id=T28J kind=link topic=guide
-%%   basis=reading
-\noindent 定理 A の二つの主張 A(a)（大きさ。この章）と A(b)（割り切れ方。\ref{part:Ab}）は、同じ骨組みを、無限素点で測るか、有限素点で測るかだけ変えた形をしている。共通の部分はこの章で一度だけ書き、A(b) は、A(a) との対応が見えるように書く（対応は \ref{sec:compare}）。二つの証明が使う、まとまった二つの理論（jet の評価 \ref{sec:jet}、単因子の定理 \ref{sec:elemdiv}）は、外で使う主張と、それを述べるのに要る定義だけを書く。
-%% END T28J
+\section{反復持ち上げと、シーソー恒等式}\label{part:seesaw}
 
 \subsection{上の列の反復持ち上げ（二つの証明に共通）}\label{sec:chain}
 
@@ -8420,6 +8401,27 @@ Lean の注釈が挙げる、関連する文献：
 注釈の立場では、ここで足しているのは、$m$ 段を通した組み立てと、定数が $\varphi$ と $\psi$ によらないこと、データの台と分母を抑えることである。文献の内容と、この対応は、自分では確かめていない。
 \end{interpretation}
 %% END KMB3
+
+\section{短いベクトルの長さ（無限素点）：定理 A(a)}\label{part:A}
+
+%% BLOCK id=KRM6 kind=box topic=certainty
+%%   basis=reading
+\noindent\textbf{確かさ（版）。}この章の定義・定理の環境は、多くを印 \texttt{snap-20261207-4} から \texttt{snap-20261207-6} の一般の形の宣言と照らして書き直してある（どのブロックを、どの印で照らしたかは、各ブロックのタグの \texttt{collated=}）。\texttt{collated=} の無いブロック（地の文、多くの解釈）は、それより前の版で書いたもので、名前と場所だけを直した所がある（\ref{sec:MI-ground} の箱の「版」）。
+%% END KRM6
+
+%% BLOCK id=JTF4 kind=link topic=guide
+%%   basis=reading
+\noindent この章は、六つの項の表（解釈~\ref{int:MI-sixterms}）の、\textbf{短いベクトル $y$ の、無限素点の欄}を受け持つ。はじめに、長さと指数の、二つの証明に共通の道具（上の列の反復持ち上げ、シーソー恒等式）を置く。jet の評価は、\ref{sec:jet}。
+
+\noindent\textbf{焦点のディレクトリ}：一般の定理は \texttt{AutomorphicTheory/ThetaLift}（反復持ち上げのノルム、シーソー）、\texttt{AutomorphicTheory/ThetaFunction}（jet の大きさ）、\texttt{AutomorphicTheory/AutomorphicForm}（短い形式が張ること）。当てはめは \texttt{MainProof/UpperBound}（と、データの側の \texttt{MainProof/Data}、\texttt{MainProof/MainInequality/SeesawIdentity}）。図形の勘定は \texttt{Representations/SchurModule/YoungDiagram}。\ref{part:tools} と、同じディレクトリを見ている。
+
+\noindent\textbf{受け持つ仮定。}(H4$'$) のうち、「送った先が、短い」（\ref{sec:MI-application} の表と注の \ref{sec:MI-H4}）。
+%% END JTF4
+
+%% BLOCK id=T28J kind=link topic=guide
+%%   basis=reading
+\noindent 定理 A の二つの主張 A(a)（大きさ。この章）と A(b)（割り切れ方。\ref{part:Ab}）は、同じ骨組みを、無限素点で測るか、有限素点で測るかだけ変えた形をしている。共通の部分はこの章で一度だけ書き、A(b) は、A(a) との対応が見えるように書く（対応は \ref{sec:compare}）。二つの証明が使う、まとまった二つの理論（jet の評価 \ref{sec:jet}、単因子の定理 \ref{sec:elemdiv}）は、外で使う主張と、それを述べるのに要る定義だけを書く。
+%% END T28J
 
 \subsection{定理 A(a)：大きさ}\label{sec:stateAa}
 
