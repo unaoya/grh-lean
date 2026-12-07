@@ -395,42 +395,15 @@ Lean では、対数微分は Mathlib の \texttt{logDeriv}（$g'(s)/g(s)$）で
 %% BLOCK id=B2Y7 kind=def topic=remainder-def
 %%   lean=primeRemainder,lambdaKSum
 %%   basis=lean-statement collated=snap-20261205-3
-\begin{definition}[剰余]\label{def:R}
+\begin{definition}[剰余]\label{def:R}\label{def:MI-R}
 \leanhead{\lean{primeRemainder}、\lean{lambdaKSum}}{NumberTheory/DirichletL/LegendrePrimeSum.lean:79、NumberTheory/DirichletL/LegendrePrimeSum.lean:60}
 $d$ を素数、$q$ を正の整数、$\lambda_{d,q}$ を定義~\ref{def:lambda} の重み、$G_{d,q}$ を定義~\ref{def:G} の関数とする。実数 $x\in\mathbb{R}$ に対し、\textbf{剰余}を
 \[
   R_{d,q}(x) = \sum_{1\le n\le\lfloor x\rfloor}\frac{\lambda_{d,q}(n)}{n} - \frac1x\sum_{1\le n\le\lfloor x\rfloor}\lambda_{d,q}(n) - \frac{\log x}{\varphi(q)} - \operatorname{Re}G_{d,q}(1)
 \]
-と定める。$c_{d,q}=\operatorname{Re}G_{d,q}(1)$ と書く。
+と定める。$c_{d,q}=\operatorname{Re}G_{d,q}(1)$ と書く。素数 $d$ を固定する章（\ref{part:assembly} より後）では、$d$ を略して、$\lambda_q$、$G_q$、$c_q$、$R_q$ と書く。
 \end{definition}
 %% END B2Y7
-
-%% BLOCK id=7UBK kind=def topic=rem-identity
-%%   lean=primeRemainder,logDerivMean,lambdaKResidueClass basis=lean-statement collated=snap-20261207-5
-\begin{definition}[素数の和の、剰余]\label{def:MI-R}
-\leanhead{\lean{LegendrePrimeSum.primeRemainder}、\lean{LegendrePrimeSum.logDerivMean}、\lean{LegendrePrimeSum.lambdaKResidueClass}}{NumberTheory/DirichletL/LegendrePrimeSum.lean:79、NumberTheory/DirichletL/LegendrePrimeSum.lean:71、NumberTheory/DirichletL/LegendrePrimeSum.lean:52}
-$d$ を素数、$\chi_K(n) = \bigl(\tfrac{n}{d}\bigr)$（ルジャンドル記号）、$q \ge 1$ とする。$n \in \mathbb{N}$ について
-\[
-  \lambda_q(n) \;=\; \begin{cases} \Lambda(n)\bigl(1 - \chi_K(n)\bigr) & (n \equiv 1 \bmod q) \\ 0 & (n \not\equiv 1 \bmod q) \end{cases}
-\]
-（$\Lambda$ はフォン・マンゴルト関数）、$s \in \mathbb{C}$ について
-\[
-  G_q(s) \;=\; \frac{1}{\varphi(q)}\Bigl(\sum_{\psi \bmod q}\Bigl(\frac{L_\ast'}{L_\ast}(s, \psi\chi_K) - \frac{L_\ast'}{L_\ast}(s, \psi)\Bigr) - 1\Bigr)
-\]
-（$\psi$ は法 $q$ のディリクレ指標の全体を動く。$L_\ast(s, \chi)$ は、$\chi$ が単位指標なら $(s-1)L(s, \chi)$、そうでなければ $L(s, \chi)$。$L_\ast'/L_\ast$ は対数微分）、$c_q = \mathrm{Re}\,G_q(1)$ と置き、$y \in \mathbb{R}$ について
-\[
-  R_q(y) \;=\; \sum_{1 \le n \le y}\lambda_q(n)\Bigl(\frac1n - \frac1y\Bigr) \;-\; \frac{\log y}{\varphi(q)} \;-\; c_q .
-\]
-$R_q$、$G_q$、$c_q$ は $d$ にもよる（\ref{sec:main-to-rh} などの章では $R_{d,q}$ と書く。前書きの「記号について」）。
-\end{definition}
-%% END 7UBK
-
-%% BLOCK id=37L7 kind=interp role=summary topic=rem-identity
-%%   lean=primeRemainder,logDerivMean uses=7UBK basis=lean-statement collated=snap-20261207-5
-\begin{interpretation}[定数 $c_q$ の読み方]\label{int:MI-R-constant}
-$c_q$ は、$R_q(y) \to 0$（$y \to \infty$）となるように選んだ定数、と読める：$d$ が奇数で $q$ と互いに素なら、$\mathrm{Re}\,s > 1$ で $\sum_n\lambda_q(n)n^{-s} = s/(\varphi(q)(s-1)) + G_q(s)$（\lean{LegendrePrimeSum.LSeries_weight_eq_add_logDerivMean}）で、$c_q$ は、この級数の $s = 1$ での「極を除いた値」の実部である。ただし、$R_q(y) \to 0$ そのものは、Lean に宣言が無く、確かめていない（素数定理の型の主張で、ここでは使わない）。Lean の定義は、極限でなく、上の式である。
-\end{interpretation}
-%% END 37L7
 
 %% BLOCK id=MPKF kind=remark topic=remainder-def
 %%   lean=lambdaKSum uses=B2Y7
@@ -457,6 +430,8 @@ $G_{d,q}$ は、$d$ が奇数で $q$ と素なとき、$\operatorname{Re}s>1$ �
   G_{d,q}(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)}
 \]
 に等しい（\lean{logDerivMean} の docstring による。主張は補題~\ref{lem:lseries}）。つまり $G_{d,q}$ は、式~\eqref{eq:logderiv} の対数微分の和から、主項にあたる $s=1$ の極を引き、全平面に延ばしたものである。定数 $c_{d,q}$ は、その $s=1$ での値の実部で、Lean では、これが定義である。
+
+\textbf{定数 $c_{d,q}$ の読み方。}\label{int:MI-R-constant}$c_{d,q}$ は、$R_{d,q}(x) \to 0$（$x \to \infty$）となるように選んだ定数、と読める。ただし、$R_{d,q}(x) \to 0$ そのものは、Lean に宣言が無く、確かめていない（素数定理の型の主張で、ここでは使わない）。Lean の定義は、極限でなく、上の式である。
 \end{interpretation}
 %% END 6LZV
 
@@ -983,73 +958,41 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 \end{center}
 %% END KPNJ
 
-\subsection{主不等式を、剰余の言葉に}\label{sec:rem-words}
+\subsection{主不等式を、剰余の言葉に}\label{sec:rem-words}\label{sec:MI-to-primes}\label{sec:MI-rem}
 
 %% BLOCK id=RMVC kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
 主不等式の $\mathrm{rem}$ を剰余で書き直し（補題~\ref{lem:rem}）、$R_{d,q_0}(x)$ の上からの評価（系~\ref{cor:Rx}）にする。補題~\ref{lem:rem} は、データを取らない形で、Lean に在る（データへの当てはめは、式~\eqref{eq:rem-data}）。
 %% END RMVC
 
-%% BLOCK id=DGE1 kind=thm topic=rem-identity
-%%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq uses=G29N,9RF9
-%%   basis=lean-statement collated=snap-20261205-3
-\begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:rem}
-\leanhead{\lean{sum_classOne_weightedPrimeSum_sub_logMean_eq}}{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:233}
-パラメータ $P$ と、自然数 $a$ と、定義~\ref{def:E} の体 $E$（塔の指数は任意の自然数）を取る。$\Phi$ を、$E$ の無限素点の集合、$\Phi_a=\{\tau\in\Phi:\tau\equiv1 \pmod{q_0}\}$ とする。$\Phi'\subset\Phi$、$\tilde w:\Phi\to\mathbb{N}$、実数 $x,x_1\in(0,a]$ が、次を満たすとする。
-\begin{itemize}[nosep]
-  \item どの $\tau\in \Phi'$ も $\tau\equiv-1\pmod{q_0}$。
-  \item $\tau\in \Phi'$ なら $\tilde w(\tau)=a/x$、$\tau\notin \Phi'$ なら $\tilde w(\tau)=a/x_1$（実数としての等式）。
-\end{itemize}
-$\Lambda_K$ と $c_{d,1}$ を定義~\ref{def:rem} のものとし、$y\in\mathbb{R}$、$\tau'\in\Phi$ に対し
-\[
-  s^{\tilde w}_{\mathrm{fin}}(y,\tau')=\sum_{1\le n\le a}\Lambda_K(n)\,\bigl(y/n-\tilde w(-n\tau')\bigr)_+ ,\qquad
-  s^{\tilde w}_{\mathrm{main}}=a\Bigl(\log a-\frac{1}{\#\Phi}\sum_{\tau\in\Phi}\log \tilde w(\tau)+c_{d,1}\Bigr)
-\]
-とおく（定義~\ref{def:rem} の $s_{\mathrm{fin}}$、$s_{\mathrm{main}}$ の重さ $w$ を、$\tilde w$ にしたもの）。このとき
-\[
-  \sum_{\tau\in\Phi_a}\bigl(s^{\tilde w}_{\mathrm{fin}}(a,\tau)-s^{\tilde w}_{\mathrm{main}}\bigr)
-  = a\Bigl( \#\Phi'\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
-\]
-\end{lemma}
-%% END DGE1
-
 %% BLOCK id=6EAG kind=thm topic=rem-identity
-%%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq uses=7UBK basis=lean-proof collated=snap-20261207-5
-\begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:MI-remeq}
+%%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq uses=B2Y7 basis=lean-proof collated=snap-20261207-5
+\begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:rem}\label{lem:MI-remeq}
 \leanhead{\lean{sum_classOne_weightedPrimeSum_sub_logMean_eq}}{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:233}
 パラメータ $P$（素数 $d$、$q_0$）と、塔の指数 $s$ を取り、$\Phi$ を $E = P.E_s$ の無限素点の集合、$\mathrm{pl} : \mathbb{Z} \to \Phi$ を定義~\ref{def:data} の写像とする。$a \in \mathbb{N}$、$T \subset \Phi$、$W : \Phi \to \mathbb{N}$、実数 $x, x_1 \in (0, a]$ が
 \[
   \tau \equiv -1 \bmod q_0\quad(\forall\,\tau \in T),\qquad
   W(\tau) = \begin{cases} a/x & (\tau \in T) \\ a/x_1 & (\tau \notin T) \end{cases}\quad(\forall\,\tau \in \Phi)
 \]
-を満たすとする。$A = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}$、
+を満たすとする。$\Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}$（定義~\ref{def:places}）、
 \[
-  s_{\mathrm{main}} = a\Bigl(\log a - \frac{1}{\#\Phi}\sum_{\tau \in \Phi}\log W(\tau) + c_1\Bigr)
+  s_{\mathrm{main}} = a\Bigl(\log a - \frac{1}{\#\Phi}\sum_{\tau \in \Phi}\log W(\tau) + c_{d,1}\Bigr)
 \]
-と置き（定義~\ref{def:quantities} の $s_{\mathrm{main}}$ の式で、$w$ を $W$ にしたもの。Lean の文の中の局所名は \texttt{main}。$c_1$ は、定義~\ref{def:MI-R} の定数 $c_q$ の $q = 1$ の場合。Lean では、どちらも \lean{logDerivMean} の、点 $1$ での値の実部）、$s_{\mathrm{fin}}$ を、重さ $W$ で作った素数の和（定義~\ref{def:quantities} (2) の式で、$w$ を $W$ にしたもの）とすると
+と置き（定義~\ref{def:quantities} の $s_{\mathrm{main}}$ の式で、$w$ を $W$ にしたもの。Lean の文の中の局所名は \texttt{main}。$c_{d,1}$ は、定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合。Lean では、どちらも \lean{logDerivMean} の、点 $1$ での値の実部）、$s_{\mathrm{fin}}$ を、重さ $W$ で作った素数の和（定義~\ref{def:quantities} (2) の式で、$w$ を $W$ にしたもの）とすると
 \[
-  \sum_{\tau \in A}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr) \;=\; a\cdot\Bigl(\#T\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#A\cdot R_1(x_1)\Bigr) .
+  \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr) \;=\; a\cdot\Bigl(\#T\cdot\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_{d,1}(x_1)\Bigr) .
 \]
 \end{lemma}
 %% END 6EAG
 
-%% BLOCK id=342D kind=prose role=pointer topic=rem-identity
-%%   uses=DGE1
-%%   basis=reading collated=snap-20261205-3
-\textbf{データへの当てはめ。}許容されるデータ $D$ について、$\Phi'=\Phi_b$、$\tilde w=w$（重さ）、$x$、$x_1$ をデータのスケール、$a=xb$ とすると、補題の仮定は満たされ（$\Phi_b$ は類 $-1$、重さは定義~\ref{def:weight}、$x,x_1\le a$）、$\#\Phi=f$ なので、左辺は $\mathrm{rem}$ の定義（定義~\ref{def:rem}）そのものである（Lean では、系~\ref{cor:Rx} の証明の段 1）。だから
-\begin{equation}\label{eq:rem-data}
-  \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
-\end{equation}
-%% END 342D
-
 %% BLOCK id=YV01 kind=interp role=summary topic=rem-identity
 %%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq,primeRemainder_le uses=6EAG basis=lean-statement collated=snap-20261207-5
 \begin{interpretation}[データに当てはめると]\label{int:MI-remeq-data}
-データ $D$ では、$T = \Phi_b$、$W = w$、$A = \Phi_a$ で、重さが $w(\tau) = a/x = b$（$\tau \in \Phi_b$）、$w(\tau) = a/x_1$（$\tau \notin \Phi_b$。この値は自然数）と、ちょうど二つの値を取る（\lean{AdmissibleData.cast_weight}）ので、仮定が成り立ち、補題の $s_{\mathrm{main}}$ は定義~\ref{def:quantities} の $s_{\mathrm{main}}$ そのものになり、左辺は $\mathrm{rem}$ になる（定義~\ref{def:quantities}）：
-\[
-  \mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .
-\]
-データの側の補題は無く、主不等式から $R_{q_0}(x)$ の上界を出す private の補題 \texttt{AdmissibleData.primeRemainder\_le}（\src{MainProof/Endgame/OneSidedBound.lean}）の証明が、上の一般の補題を直に呼ぶ。この等式の証明（七つの段）と、$\mathrm{rem}$ に剰余だけが残る理由は、主不等式より後の側に書いてある（\ref{sec:rem-words-proof}、\bref{F46J}）。この補題を使うのが、主不等式より後の側だからである。
+データ $D$ では、$T = \Phi_b$、$W = w$ で、重さが $w(\tau) = a/x = b$（$\tau \in \Phi_b$）、$w(\tau) = a/x_1$（$\tau \notin \Phi_b$。この値は自然数）と、ちょうど二つの値を取る（\lean{AdmissibleData.cast_weight}）ので、仮定が成り立ち、補題の $s_{\mathrm{main}}$ は定義~\ref{def:quantities} の $s_{\mathrm{main}}$ そのものになり、左辺は $\mathrm{rem}$ になる（定義~\ref{def:quantities}）：
+\begin{equation}\label{eq:rem-data}
+  \mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_{d,1}(x_1)\Bigr) .
+\end{equation}
+データの側の補題は無く、主不等式から $R_{d,q_0}(x)$ の上界を出す private の補題 \texttt{AdmissibleData.primeRemainder\_le}（\src{MainProof/Endgame/OneSidedBound.lean}）の証明が、上の一般の補題を直に呼ぶ。補題の証明（七つの段）は \ref{sec:rem-words-proof}。
 \end{interpretation}
 %% END YV01
 
@@ -1058,7 +1001,7 @@ $\Lambda_K$ と $c_{d,1}$ を定義~\ref{def:rem} のものとし、$y\in\mathbb
 \begin{interpretation}[$\mathrm{rem}$ に剰余だけが残る理由]\label{int:rem-only}
 $s_{\mathrm{main}}$ は、$\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)$ の主項（$\log x$、$\log x_1$、$c_{d,1}$ の項）に、ちょうど等しくなるように、定義してある（段 6 と段 7）。だから、$\mathrm{rem}$ には、剰余だけが残る。二つの点 $x$、$x_1$ と、二つの法 $q_0$、$1$ が出てくるのは、重さが二つの値（$\Phi_b$ で $a/x$、ほかで $a/x_1$）を取り、$\Phi_b$ の補正を受けるのが、類 $1 \bmod q_0$ の $n$ だけだからである（段 1〜4）。
 
-\textbf{$b$ の素点の重さ $b$ が、「法 $q_0$ で $1$ の類の、$x$ までの、重み $\lambda_{d,q_0}$ の付いた素数べき」を選び出す仕掛け}になっている。それ以外の重さ $a/x_1$ は、$x_1$ までの全体の和を与える。主不等式の証明の側には、主不等式の主張を読むのに要る分（データによらない一般の形の主張と、データへの当てはめ）だけを置いてある（\bref{6EAG}、\bref{YV01}）。証明は、補題~\ref{lem:rem} の証明（\ref{sec:rem-words-proof}）が詳しい側である。
+\textbf{$b$ の素点の重さ $b$ が、「法 $q_0$ で $1$ の類の、$x$ までの、重み $\lambda_{d,q_0}$ の付いた素数べき」を選び出す仕掛け}になっている。それ以外の重さ $a/x_1$ は、$x_1$ までの全体の和を与える。文中の段は、補題~\ref{lem:rem} の証明（\ref{sec:rem-words-proof}）の段である。
 \end{interpretation}
 %% END F46J
 
@@ -1093,18 +1036,6 @@ $s_{\mathrm{main}}$ は、$\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)$ の主�
 %%   uses=WP87,GABB basis=reading collated=snap-20261205-3
 系~\ref{cor:Rx} の上界で、主不等式の四つの数 $a$、$b$、$f$、$m$ のうち、強さを決めるのは $m$ だけである：$a$ は割り算で消え、$f$ も、ほぼ消え（比 $Q$ が残る）、$b$ は $(\log b)^5$ の損として残る。詳しくは、整数の点での評価（命題~\ref{prop:int}）の後の解釈~\ref{rem:four-numbers}。
 %% END FG7X
-
-\subsubsection{$\mathrm{rem}$ は、素数の和の剰余で書ける}\label{sec:MI-to-primes}\label{sec:MI-rem}
-
-%% BLOCK id=KARZ kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-\noindent\textbf{Lean のファイル}：\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}、\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}。
-%% END KARZ
-
-%% BLOCK id=202R kind=prose role=pointer topic=after-main-inequality
-%%   lean=primeRemainder_le uses=YV01 basis=reading collated=snap-20261205-1
-主不等式（定理~\ref{thm:MI}）を、この等式に入れて、$R_{q_0}(x)$ について解くと、$R_{q_0}(x)$ の片側の上界になる。その上界は系~\ref{cor:Rx} に、そこから先で四つの数 $m$、$f$、$a$、$b$ がどう効くかは \bref{GABB} に在る。\ref{sec:main-to-rh} の多くの所では、剰余を、素数 $d$ を添えて $R_{d,q}$ と書く（ほかの章の $R_q$ と同じもの。前書きの「記号について」）。四つの数が、証明の中で対象として何かは、解釈~\ref{int:MI-four}（\ref{part:stage}）。
-%% END 202R
 
 \subsection{入力：データの存在と、窓の補題}\label{sec:inputs-data-window}
 
@@ -1264,7 +1195,7 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ を実数とする。このとき
 %% END 2MEW
 
 %% BLOCK id=GABB kind=interp role=main topic=four-numbers-effect
-%%   lean=CyclotomicTower.Parameters.sparsePlaces_ranks_spec uses=WP87,HSCU,1MRB,595T,DGE1,CC54,CBW6,2MEW
+%%   lean=CyclotomicTower.Parameters.sparsePlaces_ranks_spec uses=WP87,HSCU,1MRB,595T,6EAG,CC54,CBW6,2MEW
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[四つの数 $a$、$b$、$f$、$m$ は、主不等式より後で、どう効くか]\label{rem:four-numbers}
 系~\ref{cor:Rx} の証明の段 1〜3（等式と、主不等式）を合わせると
@@ -1323,7 +1254,7 @@ $q_0$ を $1680$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$
 %% END H7ML
 
 %% BLOCK id=J3SL kind=interp role=summary topic=onesided-bound,integer-points,rem-identity
-%%   uses=DGE1,WP87,1MRB
+%%   uses=6EAG,WP87,1MRB
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[書いていて分かったこと]\label{int:learned-onesided}
 分かったことは、それぞれの所に書いた：データへの当てはめ（式~\eqref{eq:rem-data}）が、独立の宣言でなく系~\ref{cor:Rx} の証明の一段であること（その証明の段 1）、定数 $32$、$12$、$3$ の出どころ（$32=2^5$ は $\log b\le2x^\delta$ の $2$ の $5$ 乗：命題~\ref{prop:int} の証明の段 4。$12=2\cdot6$：補題~\ref{lem:floor} の証明の段 2。$3$：系~\ref{lem:window-cor} の後の注意）、床の評価を、窓の系では両向き、定理~\ref{thm:onesided} では上からだけ使うこと（補題~\ref{lem:floor} の後の注意。下からの評価に要る非負性は、その証明の段 3）。
@@ -5138,7 +5069,7 @@ Lean のコードで確かめたことを、次に並べる。
 %% END XL1K
 
 %% BLOCK id=R8TL kind=proof topic=data-bound
-%%   lean=card_placeClass_eq_one_eq_towerDeg,f_eq_card_aPlaces_mul uses=WP87,DGE1,33CG
+%%   lean=card_placeClass_eq_one_eq_towerDeg,f_eq_card_aPlaces_mul uses=WP87,6EAG,33CG
 %%   basis=lean-proof collated=snap-20261205-3
 \begin{proof}
 （Lean の証明の \texttt{calc} の三つの段の順に書く。）主不等式は、$\mathrm{rem}$ についての不等式で、欲しいのは、$R_{d,q_0}(x)$ についての不等式である。そこで、式~\eqref{eq:rem-data} を、$R_{d,q_0}(x)$ について解き、主不等式を入れる。
@@ -5723,7 +5654,7 @@ $F_{d,q}(s)=G_{d,q}(s)/s-\operatorname{Re}G_{d,q}(1)$、$F_{d,1}(s)=G_{d,1}(s)/s
 %% END S0W5
 
 %% BLOCK id=0B15 kind=remark topic=data-existence
-%%   lean=q₁_dvd_weight,cast_offWeight uses=DGE1,2MEW
+%%   lean=q₁_dvd_weight,cast_offWeight uses=6EAG,2MEW
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{remark}
 \textbf{$x_1$ は整数のまま。}短い版は、データの $\log x_1$ を実数の欄で持ち、窓の補題で得た点 $v_0$ に、その欄だけを付け替えたデータに、主不等式を当てる。照合の版では、重さが整数で $q_1$ の倍数であること（\lean{q₁_dvd_weight}）と、$b$ の素点の外の重さ $\lfloor a/x_1\rfloor$ が実数として正確に $a/x_1$ に等しいこと（\lean{cast_offWeight}。$q_1x_1\mid b$ による。補題~\ref{lem:rem} の当てはめ（式~\eqref{eq:rem-data}）がこれを使う）が要るので、$x_1$ は整数のままにし、窓の点 $e^{v_0}$ から整数の $x_1=\lfloor e^{v_0}\rfloor$ へは、床の評価で移る（\ref{sec:app-window} の節「窓の系の証明」）。
@@ -6830,7 +6761,7 @@ $d_8=7$ では $\varepsilon_{d_8}=1$ である（経緯は、付録~\ref{sec:app
 %% END RNA6
 
 %% BLOCK id=KF7W kind=interp role=summary topic=criterion-views
-%%   uses=DGE1,M66W,FL48
+%%   uses=6EAG,M66W,FL48
 %%   basis=guess collated=snap-20261205-3
 \begin{interpretation}[なぜゼータを直接評価しないか]\label{int:why-not-zeta}
 （見立て。）ゼータだけなら $\Psi(x)-x \le x^\beta$ という片側の評価で（$\zeta$ の実の零点は、この向きの評価からは見えない側に当たるが、$\zeta$ は $(0,1)$ に実の零点を持たないので。解釈~\ref{rem:residue-sign} と同じ読み）原理的には足りる。それでも $K$ で非分裂の素数の、類 $1$ の数え上げを評価するのは、主不等式の割り切れ方の項（有限素点の項）が CM 体 $E$ の算術（テータ関数、CM 楕円曲線の周期、ガロア表現）から来て、割り切れ方が $0$ でないのが $K$ で非分裂の素数で（分解する素数では、割り切れ方はちょうど $0$。\bref{part:tools}）、法 $q_0$ の類への制限は $E$ の無限素点の選び方から来る（補題~\ref{lem:rem}）からだと思われる。この方法で直接評価できるのはこの数え上げだけだが、その代わり法 $q_0$ の全部の $L$ 関数を同時に含む。$\zeta$ は法 $1$ の自明な指標の $L$ 関数として、法 $1680$ に上げた族の中に入っている（定理~\ref{thm:grh}、系~\ref{cor:zeta}）。\textbf{$\zeta$ は特別扱いされず、全部のディリクレ $L$ 関数の GRH がまとめて示され、リーマン予想はその一例として出る。}
@@ -7231,7 +7162,6 @@ $m$ 段ぶんの和は $\mathrm{dg}_p = \sum_{j<m}\mathrm{dg}_{p,j}(\emptyset) \
 %% BLOCK id=JTF4 kind=link topic=guide
 %%   basis=reading
 \noindent この章は、六つの項の表（解釈~\ref{int:MI-sixterms}）の、\textbf{短いベクトル $y$ の、無限素点の欄}を受け持つ。はじめに、長さと指数の、二つの証明に共通の道具（上の列の反復持ち上げ、シーソー恒等式）を置く。jet の評価は、\ref{sec:jet}。
-
 
 \noindent\textbf{焦点のディレクトリ}：一般の定理は \texttt{AutomorphicTheory/ThetaLift}（反復持ち上げのノルム、シーソー）、\texttt{AutomorphicTheory/ThetaFunction}（jet の大きさ）、\texttt{AutomorphicTheory/AutomorphicForm}（短い形式が張ること）。当てはめは \texttt{MainProof/UpperBound}（と、データの側の \texttt{MainProof/Data}、\texttt{MainProof/MainInequality/SeesawIdentity}）。図形の勘定は \texttt{Representations/SchurModule/YoungDiagram}。\ref{part:tools} と、同じディレクトリを見ている。
 
@@ -9663,7 +9593,6 @@ $B_0 \le e^B$ なので、値が小さい形式の集合 $\mathcal{A}_X^{\mathrm
 %%   basis=reading
 \noindent 六つの項の表（解釈~\ref{int:MI-sixterms}）の、\textbf{短いベクトル $y$ の、有限素点の欄}を受け持つ。
 
-
 \noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261207-6} の時点）：一般の定理は \texttt{AutomorphicTheory/ThetaLift}（反復持ち上げのゲージ。割り切れ方は \texttt{AutomorphicTheory/ThetaLift/Divisibility}）、\texttt{AutomorphicTheory/ThetaFunction}（jet の割り切れ方、素数の和の損）、\texttt{KeyTheorems/HeckeColength}（単因子の定理）、\texttt{NumberTheory/ProductFormula}（余長と指数）。当てはめは \texttt{MainProof/UpperBound/ProjectedPoincareMinorCoordinates}。素数ごとの損は \texttt{MainProof/Data/PrimeLosses.lean}。
 
 \noindent\textbf{受け持つ仮定。}(H5$'$)（\ref{sec:MI-application} の表と注の \ref{sec:MI-H5}）。
@@ -10856,7 +10785,6 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 %% BLOCK id=4T4P kind=link topic=guide
 %%   basis=reading
 \noindent 短いベクトルの本数 $n$ が、目標の次元 $\dim\mathcal{T}$ に、ほぼ届くこと（$n \ge (1 - 4/b^2)\mathrm{dim}$）を受け持つ。六つの項の表では、$y$ の行の本数 $n$ と、補うベクトルの行の本数 $\mathrm{dim} - n$ を決める。
-
 
 \noindent\textbf{焦点のディレクトリ}：\texttt{KeyTheorems/PoincareMap}（ポアンカレ写像。ほぼ等長、二次モーメント。短い族から一次独立な族を取り出す一般の定理は \texttt{KeyTheorems/PoincareMap/Abstract}）。線形代数は \texttt{Foundations/LinearAlgebra}。実素点の入力は \texttt{Representations/DiscreteSeries}。充填データの上の当てはめは \texttt{KeyTheorems/PoincareMap/BesselPoincare}、データへの当てはめは \texttt{MainProof/MainInequality}（\texttt{PoincareSpanningInputs.lean}、\texttt{MainInequality/PoincareSpan.lean}）。
 
@@ -12814,7 +12742,6 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 %%   basis=lean-statement
 下界（定理 C）が知りたいのは、下の列全体の体積 $\det(\Theta_\psi^*\Theta_\psi)$ である。$\Theta_\psi$ は、$\psi$ でひねった下の列（目標の形式 $\mathcal{T}$ から、$Y_m$ の上の形式へ）。$\mathrm{dim} = \dim\mathcal{T}$。公式は、一つの $\psi$ について述べる（素数ごとに $\psi$ を変えるのは、公式を使う段になってから）。主張は Lean の本文を読んだ。証明は読んでいない。
 
-
 \smallskip\noindent\fbox{\parbox{0.96\linewidth}{\textbf{仕組みの芯：同じ内積公式を、二回、逆の向きに使う。}
 \[
   \underbrace{\text{下の列の体積}}_{\text{定値でない空間。直接は測れない}}
@@ -13624,7 +13551,6 @@ $\mathcal{A}(Y_m)$ のうち $\Theta_1$ の像が入る空間は、類の代表�
 %% BLOCK id=DSMF kind=link topic=guide
 %%   basis=reading
 \noindent 六つの項の表の、\textbf{$F$ の、有限素点の欄}で要る、ひねりの存在を受け持つ。
-
 
 \noindent\textbf{焦点のディレクトリ}：\texttt{KeyTheorems/GoodTwists}（良いひねりの定理）、\texttt{GaloisRepresentations}（存在、$p$ 進ホッジ、セルマー群）。当てはめは \texttt{MainProof/LowerBound/RegularFamilyExistence}。
 
@@ -14492,7 +14418,6 @@ $R$ を、$E$ のガロア群の $p$ 進表現、$T$ を、セルマーのデー
 %% BLOCK id=DQQC kind=link topic=guide
 %%   basis=reading
 \noindent 六つの項の表の、\textbf{補うベクトル $z$ の行}を受け持つ。
-
 
 \noindent\textbf{焦点のディレクトリ}：当てはめは \texttt{MainProof/LowerBound/SpanningAuxiliaryForms}（と、同じ名前のファイル）、一般の部分は \texttt{AutomorphicTheory/ThetaLift/Chains}、\texttt{KeyTheorems/ChainVolume}、\texttt{KeyTheorems/Exchange/Squares}。
 
