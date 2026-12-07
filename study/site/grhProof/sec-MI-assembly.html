@@ -9,227 +9,40 @@
 <p><span class="anchor"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">MainProof/MainInequality/MainInequality.lean</span>（主定理）、<span class="src">MainProof/MainInequality/MainInequality/PoincareSpan.lean</span>（段 (1) の族）、<span class="src">MainProof/MainInequality/MainInequality/LogCostBounds.lean</span>（段 (2)(4)(6) の大きさの比べ）、<span class="src">MainProof/MainInequality/TotalRemainderOfShortFamily.lean</span>（段 (3) の当てはめ）。</p>
 <p>この章で合わせたものを、組み立てる。抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">4.2.2</a>）に、当てはめ（<a class="ref" href="sec-MI-application.html#sec:MI-application">7.1</a>）の対象と数を入れる六つの段と、各段の数を入れた計算（<a class="ref" href="#sec:MI-check">8.3.1</a>）、段と Lean の補題の対応（どこで消えるか。解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-cancel">8.1.3</a>）、不等式の評価の全体図（<a class="ref" href="#sec:MI-estimates">8.3.2</a>）を置く。六つの項の上界の式と、根拠の定理の一覧は、章 <a class="ref" href="sec-MI-ground.html#sec:MI-ground">11</a>（六つの項と、根拠の定理）に置く。</p>
-<h3 id="zztok1974zz-六つの段と数を入れた確かめ"><span class="secno" data-lv="2">8.3.1</span> 六つの段と、数を入れた確かめ</h3>
+<h3 id="zztok2419zz-六つの段と数を入れた確かめ"><span class="secno" data-lv="2">8.3.1</span> 六つの段と、数を入れた確かめ</h3>
 <p><span class="anchor" id="sec:MI-check"></span></p>
-<p>入れる数の記号（<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>、<span class="math inline">\(u = fa(\log b)^3\)</span>、<span class="math inline">\(\mathcal{L} = u\log b\)</span>、<span class="math inline">\(\mathcal{B}\)</span>）と、入力の側で丸めてある不等式は、<a class="ref" href="sec-MI-product.html#sec:MI-inputs">7.2.1</a>。抽象的な形の量との対応は、当てはめの表（<a class="ref" href="sec-MI-application.html#sec:MI-application">7.1</a>）。証明は、六つの段でできている。<strong>段の番号は、この六つに固定する</strong>（<a class="ref" href="sec-MI-scales.html#sec:MI-comparisons">9.5.4</a> の表も、この番号を使う）。各段に、Lean の証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality.lean#L237"><code>AdmissibleData.star_inequality</code></a> の本文）の式と、数を入れた計算を付ける。順は、Lean の証明の行の順である。本文の注釈は五つで、段 (1) は最初の二つ（しきい値の設定と、族を取る所）、段 (2)、(3) は、次の二つ（指数の和と、積公式）、段 (4)〜(6) は最後の一つ（<span class="math inline">\(\mathrm{dim}/n \le 2\)</span> と、費用の補題）に当たる。段 (4) は、<code>calc</code> の前の二つの <code>have</code>（<code>h_volume</code>、<code>h_completion</code>）で、<code>calc</code> の三行目で使う。段 (5) は、<code>calc</code> の一、二、四行目（割り算）、段 (6) は、<code>calc</code> の前の <code>h_ratio</code> と、<code>calc</code> の最後の行である。</p>
-<ol class="ol-arabicparen">
-<li><p><strong>族を作る</strong>（(H4<span class="math inline">\(&#39;\)</span>) の「<span class="math inline">\(n\)</span> 本」と「短い」）。シーソー恒等式（<a class="ref" href="sec-seesaw.html#sec:seesaw">13.2</a>）から、<span class="math inline">\((g_{\mathrm{B}}, l_{\mathrm{B}})\)</span> についてのスケールを一つ取り、目標への写像 <span class="math inline">\(s\mathfrak{p}\)</span> を決める。短い形式の集合 <span class="math inline">\(\mathrm{short}\)</span> は、定理 A(a)（定理 <a class="ref" href="sec-six-claims.html#thm:Aa">7.3.4</a>）の <span class="math inline">\(\mathcal{A}_X^{\mathrm{short}}(B)\)</span> を、<span class="math inline">\((g, l, \lambda) = (g_{\mathrm{B}}, l_{\mathrm{B}}, c_{\mathrm{ss}})\)</span>、<span class="math inline">\(B = \log B_0\)</span> で取ったもの（<span class="math inline">\(\ell\)</span> と <span class="math inline">\(\varepsilon\)</span> は、当てはめの表の (H4<span class="math inline">\(&#39;\)</span>)。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L747"><code>shortSpanningThreshold</code></a>、<span class="lean"><code>compositeLiftLogError</code></span>、<span class="lean"><code>projectedPoincareClassFactor</code></span>）。<span class="math inline">\(\ell\)</span> は、Lean では一つの名前の量 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PoincareMap.lean#L224"><code>AdmissibleData.shortProjectedLiftLogNormSqBound</code></a>（引数は <span class="math inline">\(\log B_0\)</span>）で、定理 A(a) の結論と、ここで、同じ名前で現れる。定理 A(a)（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/UpperBound/ShortProjectedPoincareSpan.lean#L86"><code>span_setOf_normSqAt_projectedPoincare_le_eq_top</code></a>）は、<span class="math inline">\(\mathrm{short}\)</span> が源の空間を張ることを言う。そこから、定理 B（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/PoincareSpan.lean#L240"><code>exists_independent_short_projectedPoincare_translates</code></a>）で、平行移動の集合 <span class="math inline">\(\mathfrak{t}\)</span> と、<span class="math inline">\(\mathrm{short}\)</span> の像に入る一次独立な <span class="math inline">\(y_1, \dots, y_n\)</span> を取る。得られるのは <span class="math display">\[\mathrm{dim} - n \;\le\; \frac{4}{b^2}\,\mathrm{dim},\qquad \#\mathfrak{t}\cdot\dim\mathcal{A}_X \;\le\; \tfrac52\Bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\Bigr)\,\mathrm{dim},\qquad \|\Theta_1y_i\|_\sigma^2 \;\le\; e^{\ell}\]</span> （<span class="math inline">\(\varepsilon_{\mathrm{sp}}\)</span> は、定理 B の誤差 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/PoincareSpanningInputs.lean#L93"><code>poincareSpanningError</code></a>。一次独立なので <span class="math inline">\(n \le \mathrm{dim}\)</span>）。Lean では、長さのまま、当てはめに渡す（<code>hy_short</code>）。アダマール（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Covolume.lean#L87"><code>TwistedLattice.covolumeLe_of_normSqAt_le</code></a>）は、格子の定理の証明の中で、長さを、共体積 <span class="math inline">\(\le n\,\ell\)</span> に直す所で使う。</p></li>
-<li><p><strong>指数を、素数について足す</strong>（(H5<span class="math inline">\(&#39;\)</span>)）。定理 A(b)（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean#L267"><code>exists_targetMinorCoordinates_projectedPoincare</code></a>）から、すべての <span class="math inline">\(\iota\)</span> と、導手が <span class="math inline">\(p\)</span> と素なすべてのひねりで、指数 <span class="math inline">\(\le p^{e_p}\)</span>（<span class="math inline">\(e_p\)</span> は当てはめの表の (H5<span class="math inline">\(&#39;\)</span>)。<span class="math inline">\(\mathrm{err}_p\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PrimeLosses.lean#L531"><code>allowedLoss</code></a>、<span class="math inline">\(g_p\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PrimeLosses.lean#L1053"><code>gainExponent</code></a>。本文の <code>he</code>）。損の和 <span class="math inline">\(\sum_p\mathrm{err}_p\log p \le u\)</span> と、段 (1) の個数の上界から（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L359"><code>sum_projectedPoincareMinorExponent_mul_log_le</code></a>。本文の <code>he_sum</code>） <span class="math display">\[\sum_{p \in U}e_p\log p \;\le\; -n\,\widehat{\mathrm{Gain}} + \mathrm{dim}\,I_0,\qquad I_0 = \tfrac52\Bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\Bigr)\cdot u\]</span> （<span class="math inline">\(U\)</span> は、<span class="math inline">\(\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}\)</span> を含む、素数の有限集合。<span class="math inline">\(\delta = \mathrm{dim}\cdot I_0\)</span>。<span class="math inline">\(\widehat{\mathrm{Gain}}\)</span> は解釈 <a class="ref" href="sec-stage-quantities.html#int:gain-sums">6.5.4</a>）。</p></li>
-<li><p><strong>当てはめ（格子の定理）に入れる</strong>（(H1)、(H2)、(H3)、(H6)、(H7)）。定理 C（定理 <a class="ref" href="sec-six-claims.html#thm:C">7.3.28</a>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/TotalRemainderOfShortFamily.lean#L218"><code>AdmissibleData.mul_totalRemainder_le_of_short_target_family</code></a>）に、段 (1)(2) の族と数を入れ、<span class="math inline">\(\delta = \mathrm{dim}\cdot I_0\)</span> と置いたもの： <span class="anchor" id="eq:MI-h-remainder"></span><span class="math display">\[\tag{5}
-  n\cdot m\cdot\mathrm{rem} \;\le\; n\,\varepsilon + 2n\,(\mathrm{Gain} - \widehat{\mathrm{Gain}}) + 2\,\mathrm{dim}\,I_0 + \mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma)\]</span> （本文の <code>h_remainder</code>）。当てはめの中で取り出すもの（良いひねりの族、<span class="math inline">\(F\)</span>、補助の形式、<span class="math inline">\(T_1 = \Theta_1\)</span> の単射性（補題 <a class="ref" href="sec-C-chain.html#lem:C-inj">17.4.7</a>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/TotalRemainderOfShortFamily/TargetLiftInjectivity.lean#L29"><code>AdmissibleData.injective_targetTwistedLattice_lift_one</code></a>）、<span class="math inline">\(\mathrm{main} \ge 0\)</span>）と、何が何に入るかは、当てはめの表と注（<a class="ref" href="sec-MI-product.html#sec:MI-product">7.2</a>）。<span class="math inline">\(\mathrm{Err} + \sum_p\mathrm{Err}_p\log p\)</span> は、和 <span class="math inline">\(\mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/CriticalPairs.lean#L436"><code>liftDeterminantRatioLogError</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/CriticalPairs.lean#L442"><code>chainDeterminantRatioScalarLogBound</code></a>）として入る（解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-F-sum">8.1.4</a>）。<span class="math inline">\(b_{\mathrm{aux}}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/ChainVolume/LogBounds.lean#L20"><code>auxiliaryFormLogNormSqBound</code></a>）と <span class="math inline">\(b_\gamma\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/ChainVolume/LogBounds.lean#L24"><code>auxiliaryScalarInverseNormSqLogBound</code></a>）は、当てはめの表の (H6)。<span class="math inline">\(\mathrm{main}\)</span> は、ここで消える。</p></li>
-<li><p><strong>下界の側の二つの費用を、<span class="math inline">\(\mathrm{dim}\)</span> の倍数で抑える。</strong>体積の側（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L202"><code>AdmissibleData.normalizedVolumeLogCost_le</code></a>）と、補う側（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L240"><code>AdmissibleData.auxiliaryCompletionLogCost_le</code></a>）： <span class="math display">\[m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} \;\le\; \mathcal{L} + b,\qquad (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \;\le\; \mathrm{dim}\,b .\]</span> 一つめは、<span class="math inline">\(E_{\mathrm{lift}} \le k\log b\cdot\mathcal{B}\)</span>（<span class="math inline">\(\mathcal{B} = u/(mk)\)</span> なので <span class="math inline">\(m\,E_{\mathrm{lift}} \le \mathcal{L}\)</span>）と、<span class="math inline">\(E_{\mathrm{scal}} \le m^2\,t\,x_1 \le b\)</span> から。二つめは、<span class="math inline">\(b_{\mathrm{aux}} \le 2x_1^2b^2\)</span>、<span class="math inline">\(b_\gamma \le b\)</span>、段 (1) の <span class="math inline">\(\mathrm{dim} - n \le 4\,\mathrm{dim}/b^2\)</span> から <span class="math display">\[(\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \;\le\; \frac{4\,\mathrm{dim}}{b^2}\,(2x_1^2b^2 + b) \;=\; \mathrm{dim}\cdot4\,(2x_1^2 + b^{-1}) \;\le\; \mathrm{dim}\,b .\]</span></p></li>
-<li><p><strong><span class="math inline">\(n\)</span> で割る。</strong>式 <a class="ref" href="#eq:MI-h-remainder">(5)</a> の右辺に、段 (4) の二つを入れて、<span class="math inline">\(n\)</span> で割る。<span class="math inline">\(n &gt; 0\)</span> なので、ここまでは、割り算と、段 (4) の二つの不等式だけである： <span class="math display">\[\begin{aligned}
-  m\cdot\mathrm{rem} &amp;= \frac{n\cdot m\cdot\mathrm{rem}}{n} \\
-  &amp;\le \frac{n\,\varepsilon + 2n\,(\mathrm{Gain} - \widehat{\mathrm{Gain}}) + 2\,\mathrm{dim}\,I_0 + \mathrm{dim}\,(\mathcal{L} + b) + \mathrm{dim}\,b}{n} \\
-  &amp;= \varepsilon + 2\,(\mathrm{Gain} - \widehat{\mathrm{Gain}}) + \frac{\mathrm{dim}}{n}\,\bigl(2I_0 + (\mathcal{L} + b) + b\bigr) .\end{aligned}\]</span> 長さの誤差 <span class="math inline">\(\varepsilon + 2(\mathrm{Gain} - \widehat{\mathrm{Gain}})\)</span> は、族の一本ごとの量なので、<span class="math inline">\(n\)</span> で割ると、係数 <span class="math inline">\(1\)</span> で残る。指数・体積・補う費用は、<span class="math inline">\(\mathrm{dim}\)</span> に比例する量なので、<span class="math inline">\(\mathrm{dim}/n\)</span> 倍になる。</p></li>
-<li><p><strong><span class="math inline">\(\mathrm{dim}/n \le 2\)</span> と、大きさの比べ。</strong>段 (1) の <span class="math inline">\(\mathrm{dim} - n \le (4/b^2)\,\mathrm{dim}\)</span> と <span class="math inline">\(4/b^2 \le 1/2\)</span> から、<span class="math inline">\(n &gt; 0\)</span> と <span class="math inline">\(\mathrm{dim}/n \le 2\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyEstimates.lean#L27"><code>ProductFormula.card_pos_and_dim_div_card_le_two_of_sub_le_half</code></a>）。上界の側の誤差は、入力の側の丸め（<span class="math inline">\(\log B_0 \le u\)</span>、<span class="math inline">\(E_{\mathrm{comp}} \le u\)</span>、<span class="math inline">\(\log K_{\mathrm{cl}} \le x^{99}\)</span>、<span class="math inline">\(\mathrm{Gain} - \widehat{\mathrm{Gain}} \le u + b\)</span>）から <span class="math display">\[\varepsilon + 2(\mathrm{Gain} - \widehat{\mathrm{Gain}}) \;\le\; x^{99} + 4u + 2b \;\le\; \mathcal{L}\]</span> （この左辺が <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L263"><code>AdmissibleData.shortLengthGainLogCost</code></a>）。これと、<span class="math inline">\(b \le \mathcal{L}\)</span>、<span class="math inline">\(I_0 \le 10\log(1 + 2b^2)\cdot u\)</span> を、段 (5) の右辺に入れる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L378"><code>AdmissibleData.shortFamilyLogCost_le</code></a>）： <span class="math display">\[m\cdot\mathrm{rem} \;\le\; \mathcal{L} + 2\,(2I_0 + 3\mathcal{L}) \;=\; 7\mathcal{L} + 4I_0 \;\le\; 8\mathcal{L} + 40\log(1 + 2b^2)\cdot u \;\le\; fa(\log b)^5 .\]</span> Lean は、<span class="math inline">\(7\mathcal{L}\)</span> を <span class="math inline">\(8\mathcal{L}\)</span> に上げた形 <span class="math inline">\(2\,(4\mathcal{L} + 2\cdot10\log(1 + 2b^2)\,u)\)</span> を経て、最後の比べを、大きさの条件から出す。</p></li>
-</ol>
-<p>Lean の本文は、段 (1)〜(3) を、<code>h_span</code>・<code>hy_short</code>、<code>he</code>・<code>he_sum</code>、<code>h_remainder</code> の順に作り、<code>h_ratio</code>（段 (6) の前半）と、段 (4) の <code>h_volume</code>・<code>h_completion</code> を用意して、段 (5)(6) を、一つの <code>calc</code>（最初の等式と、四つの段）で書く。</p>
-<div class="env ex" data-num="8.3.1"><p class="env-head"><span class="env-name">解釈 8.3.1</span><span class="env-title">（十四の比べ）</span></p>
-<p>主不等式の証明（段 (1)〜(6) は <a class="ref" href="#sec:MI-assembly">8.3</a>）の中で、データの大きさの比べ（Lean では <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/LogBound.lean#L248"><code>le_of_hasLogBound</code></a>）を使う所は、十四ある（2026-12-04 に、前の版で数えた）。下の表は、そのうち、段 (4)〜(6) の十二である。いまの版では、段 (4)〜(6) の比べは、名前の付いた補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L202"><code>AdmissibleData.normalizedVolumeLogCost_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L240"><code>AdmissibleData.auxiliaryCompletionLogCost_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/LogCostBounds.lean#L378"><code>AdmissibleData.shortFamilyLogCost_le</code></a> と、その中の private の補題）の中に移り、表に無い比べも、その中に在る：<span class="math inline">\(\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}\log p \le \lceil x_1\rceil x_1 + \log p_N \le b\)</span>（private の <code>sum_log_smallNonsplitPrimes_union_le</code>。<span class="math inline">\(\mathrm{Gain} - \widehat{\mathrm{Gain}}\)</span> の丸めの <span class="math inline">\(b\)</span>）と、<span class="math inline">\(K_{\mathrm{cl}}\)</span> の評価の <span class="math inline">\(\exp(x^{30})\cdot(\text{位数})^4 \le \exp(x^{99})\)</span>。いまの版での数は、数え直していない。ほかの二つは、段 (1) で、ほぼ等長の誤差を <span class="math inline">\(1/(8b^2)\)</span> 以下に（<span class="math inline">\(9/b^4 \le (8b^2)^{-1}\)</span>）、源を分岐した形式に限る損を <span class="math inline">\(2\,\mathrm{dim}/b^2\)</span> 以下に（<span class="math inline">\(b^{-8}\cdot5\log(1 + 2b^2) \le 2/b^2\)</span>）抑える所である。式は、Lean の証明に書いてあるもの。</p>
-<div class="center">
-<div class="tablewrap"><table style="width:93%;">
-<colgroup>
-<col style="width: 6%" />
-<col style="width: 47%" />
-<col style="width: 40%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">段</th>
-<th style="text-align: left;">条件</th>
-<th style="text-align: left;">何のため</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(4)</td>
-<td style="text-align: left;"><span class="math inline">\(x^{33} + 8f \le \mathcal{B}\)</span>、<span class="math inline">\(\ \dfrac{fm}{k}\,b + 3x^{34} \le \mathcal{B}\)</span>、<span class="math inline">\(\ x_1 \le \mathcal{B}\)</span></td>
-<td style="text-align: left;">主な組の比の誤差 <span class="math inline">\(E_{\mathrm{pair}} \le 6\,\mathcal{B}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">(4)</td>
-<td style="text-align: left;"><span class="math inline">\(3fmb(\log b)^2 + r\,\mathcal{B} + 10mx_1 + 6k\,\mathcal{B} \le k\log b\cdot\mathcal{B}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(E_{\mathrm{lift}} \le k\log b\cdot\mathcal{B}\)</span>。<span class="math inline">\(m\)</span> 倍すると <span class="math inline">\(\mathcal{L}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(4)</td>
-<td style="text-align: left;"><span class="math inline">\(m^2\,t\,x_1 \le b\)</span>、<span class="math inline">\(\ 2\,m^2\,t\,x_1 \le b\)</span>（二か所）</td>
-<td style="text-align: left;"><span class="math inline">\(E_{\mathrm{scal}} \le b\)</span>（<span class="math inline">\(\binom m2 \le m^2\)</span> と合わせて）、<span class="math inline">\(b_\gamma = 2\,m^2t\,x_1 \le b\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/ChainVolume/LogBounds.lean#L24"><code>auxiliaryScalarInverseNormSqLogBound</code></a>）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">(4)</td>
-<td style="text-align: left;"><span class="math inline">\(x^{99} + x^{202}b^2 \le 2x_1^2b^2\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(b_{\mathrm{aux}}\)</span> の上界</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(4)</td>
-<td style="text-align: left;"><span class="math inline">\(4\bigl(2x_1^2 + b^{-1}\bigr) \le b\)</span></td>
-<td style="text-align: left;">補う費用 <span class="math inline">\((\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \le \mathrm{dim}\,b\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">(6)</td>
-<td style="text-align: left;"><span class="math inline">\(x^{99} + 4u + 2b \le \mathcal{L}\)</span></td>
-<td style="text-align: left;">上界の側の誤差の合計 <span class="math inline">\(\le \mathcal{L}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(6)</td>
-<td style="text-align: left;"><span class="math inline">\(b \le \mathcal{L}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\mathcal{L} + 2b \le 3\mathcal{L}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">(6)</td>
-<td style="text-align: left;"><span class="math inline">\(4/b^2 \le 1/2\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(n \ge \mathrm{dim}/2\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(6)</td>
-<td style="text-align: left;"><span class="math inline">\(2\bigl(4\mathcal{L} + 20\log(1 + 2b^2)\,u\bigr) \le fa(\log b)^5\)</span></td>
-<td style="text-align: left;">最後の比べ（<span class="math inline">\(I_0 \le 10\log(1 + 2b^2)\,u\)</span> と緩めて）</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-</div>
-<div class="env ex" data-num="8.3.2"><p class="env-head"><span class="env-name">解釈 8.3.2</span><span class="env-title">（確かめて分かったこと）</span></p>
-<p><span class="anchor" id="int:MI-check-findings"></span></p>
-<ul>
-<li><p><strong>主不等式の証明に、現実の形に入らない議論は、無かった。</strong>当てはめの側に残るのは、(a) 族 <span class="math inline">\(y\)</span> を選ぶ線形代数（張る空間の基底を取る）、(b) 定理 B の個数と不足を、数に直す計算、(c) 誤差を <span class="math inline">\(\mathcal{L}\)</span> と <span class="math inline">\(I_0\)</span> にまとめる、大きさの比べ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/LogBound.lean#L248"><code>le_of_hasLogBound</code></a>）、だけである。2026-12-07 の印からは、(c) が、名前の付いた三つの補題（体積の費用、補う費用、長さと指数の合計）に分かれ、主定理の本文には、割り算の <code>calc</code> だけが残る。</p></li>
-<li><p><strong>定数の出どころが見える。</strong>最後の <span class="math inline">\(7\mathcal{L} + 4I_0\)</span> の内訳：<span class="math inline">\(\mathcal{L}\)</span> は、長さの誤差 <span class="math inline">\(\varepsilon + 2(\mathrm{Gain} - \widehat{\mathrm{Gain}})\)</span>（一本ごとの量なので、<span class="math inline">\(n\)</span> で割っても <span class="math inline">\(1\)</span> 倍）。残りの <span class="math inline">\(6\mathcal{L} + 4I_0\)</span> は、<span class="math inline">\(\mathrm{dim}\)</span> に比例する三つ（指数 <span class="math inline">\(2I_0\)</span>、体積 <span class="math inline">\(\mathcal{L} + b\)</span>、補う費用 <span class="math inline">\(b\)</span>）を、<span class="math inline">\(\mathrm{dim}/n \le 2\)</span> 倍し、<span class="math inline">\(b \le \mathcal{L}\)</span> で上げた分である。</p></li>
-<li><p><strong><span class="math inline">\(\mathrm{dim}/n \le 2\)</span> が掛かるのは、<span class="math inline">\(\mathrm{dim}\)</span> に比例する項だけ。</strong>前の版の Lean の証明は、先に <span class="math inline">\(n \le \mathrm{dim}\)</span> で全部を <span class="math inline">\(\mathrm{dim}\)</span> の倍数に上げてから割っていたので、長さの誤差にも <span class="math inline">\(2\)</span> が掛かっていた（<span class="math inline">\(8\mathcal{L} + 4I_0\)</span>）。いまは、先に割るので、掛からない。最後の主張は同じである。</p></li>
-</ul>
-</div>
-<div class="env ex" data-num="8.3.3" id="int:MI-notes"><p class="env-head"><span class="env-name">解釈 8.3.3</span><span class="env-title">（書いていて分かったこと）</span></p>
+<div class="env ex" data-num="8.3.1" id="int:MI-notes"><p class="env-head"><span class="env-name">解釈 8.3.1</span><span class="env-title">（書いていて分かったこと）</span></p>
 <p><span class="anchor" id="int:MI-notes2"></span></p>
 <ul>
-<li><p><strong>余裕は、<span class="math inline">\(\log b\)</span> ひとつ分。</strong>誤差の合計は、<span class="math inline">\(7\mathcal{L} + 4I_0\)</span>（Lean は <span class="math inline">\(8\mathcal{L} + 4I_0\)</span> 以下に上げてから比べる。解釈 <a class="ref" href="#int:MI-check-findings">8.3.2</a>）で、<span class="math inline">\(u\log b\)</span> の定数倍（<span class="math inline">\(I_0\)</span> の中の <span class="math inline">\(\log(1 + 2b^2)\)</span> も、<span class="math inline">\(\log b\)</span> の定数倍）。目標は <span class="math inline">\(u(\log b)^2\)</span>。だから、最後の比べは、「<span class="math inline">\(\log b\)</span> が、ある定数より大きい」という条件にすぎない。</p></li>
+<li><p><strong><span class="math inline">\(\log b\)</span> の冪の余裕は、最後の定理に効かない。</strong>だから、Lean は、途中の評価を、<span class="math inline">\((\log b)^2\)</span>、<span class="math inline">\((\log b)^3\)</span> で、ゆるく一律に抑えている。丸めを外しても、結論は強くならない。外す意味は、どこが本当の釣り合いかが、式から読めることにある。</p></li>
+<li><p><strong>余裕は、<span class="math inline">\(\log b\)</span> ひとつ分。</strong>誤差の合計は、<span class="math inline">\(7\mathcal{L} + 4I_0\)</span>（Lean は <span class="math inline">\(8\mathcal{L} + 4I_0\)</span> 以下に上げてから比べる。解釈 <a class="ref" href="sec-MI-proof.html#int:MI-check-findings">12.3.2</a>）で、<span class="math inline">\(u\log b\)</span> の定数倍（<span class="math inline">\(I_0\)</span> の中の <span class="math inline">\(\log(1 + 2b^2)\)</span> も、<span class="math inline">\(\log b\)</span> の定数倍）。目標は <span class="math inline">\(u(\log b)^2\)</span>。だから、最後の比べは、「<span class="math inline">\(\log b\)</span> が、ある定数より大きい」という条件にすぎない。</p></li>
 <li><p><strong>どの誤差が大きいかは、Lean の証明（丸めた形）には書かれていない。</strong>どの誤差も、<span class="math inline">\(u\)</span> か <span class="math inline">\(\mathcal{L}\)</span> 以下、という形に丸めてある。丸めは三段になっている：入力の中（<span class="math inline">\(E_{\mathrm{comp}} \le u\)</span> など、<a class="ref" href="sec-MI-product.html#sec:MI-inputs">7.2.1</a> の五つ）、この証明の (4)、(5)（<span class="math inline">\(\mathcal{L}\)</span> 以下にまとめる）、最後の (6)。手の計算は、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-which">9.5.7</a>、<a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">9.5.5</a> と、<a class="ref" href="#sec:MI-estimates">8.3.2</a> の表。</p></li>
 <li><p><strong>いちばん込み入っているのは、(4) の二行目である。</strong><span class="math inline">\(E_{\mathrm{lift}}\)</span> の四つの項（比較作用素の行列式の大きさ <span class="math inline">\(3fmb(\log b)^2\)</span>、射影の分母 <span class="math inline">\(r\,\mathcal{B}\)</span>、分岐した組の比 <span class="math inline">\(10mx_1\)</span>、主な組の比 <span class="math inline">\(k\,E_{\mathrm{pair}}\)</span>）が、どれも <span class="math inline">\(k\log b\cdot\mathcal{B} = u\log b/m\)</span> 以下であることを言う。<span class="math inline">\(b\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(m\)</span>、<span class="math inline">\(k\)</span> の間の関係が、ここで使われる。</p></li>
-<li><p><strong>定数倍の損が二つある。</strong><span class="math inline">\(\mathrm{dim}/n \le 2\)</span> を掛ける所（<span class="math inline">\(\mathrm{dim}\)</span> に比例する項だけに掛かる。解釈 <a class="ref" href="#int:MI-check-findings">8.3.2</a>）と、最後の比べで、<span class="math inline">\(I_0 \le 5\log(1 + 2b^2)\,u\)</span> を <span class="math inline">\(10\log(1 + 2b^2)\,u\)</span> に緩める所（<code>h_idx_le</code>）。どちらも、余裕の中に収まっている。</p></li>
+<li><p><strong>定数倍の損が二つある。</strong><span class="math inline">\(\mathrm{dim}/n \le 2\)</span> を掛ける所（<span class="math inline">\(\mathrm{dim}\)</span> に比例する項だけに掛かる。解釈 <a class="ref" href="sec-MI-proof.html#int:MI-check-findings">12.3.2</a>）と、最後の比べで、<span class="math inline">\(I_0 \le 5\log(1 + 2b^2)\,u\)</span> を <span class="math inline">\(10\log(1 + 2b^2)\,u\)</span> に緩める所（<code>h_idx_le</code>）。どちらも、余裕の中に収まっている。</p></li>
 <li><p><strong>丸めた形で、いちばん大きい誤差は、指数の項 <span class="math inline">\(4I_0 \le 20\log(1 + 2b^2)\,u\)</span></strong>（<span class="math inline">\(\approx 40\mathcal{L}\)</span>。Lean の最後の比べでは、緩めて <span class="math inline">\(40\log(1 + 2b^2)\,u\)</span>）。下界と上界の側の <span class="math inline">\(7\mathcal{L}\)</span> より大きい。ただし、どちらも丸めた後の数なので、本当の大きさの順は、分からない。</p></li>
 <li><p><strong>本当に <span class="math inline">\(f\,m^2\,b\)</span> の型の誤差は、三つ</strong>（解釈 <a class="ref" href="sec-MI-m.html#int:MI-origins">9.4.11</a>。<span class="math inline">\(p_N\)</span> での損が、入力の側の丸めの中に入っていることも、そこに）。</p></li>
 <li><p><strong>丸めた数を見て、釣り合いを論じるのは危ない。</strong>丸めた上界 <span class="math inline">\(\tfrac{fm}{k}b\)</span> は、予算に合うように <span class="math inline">\(m\)</span> を掛けた形になっていて、そこから「<span class="math inline">\(m^2 \lesssim x\)</span> が要る」と読むと、間違う。丸める前の式まで戻って、初めて分かる。</p></li>
 </ul>
 </div>
-<h3 id="zztok2029zz-不等式の評価の全体図"><span class="secno" data-lv="2">8.3.2</span> 不等式の評価の全体図</h3>
+<h3 id="zztok2430zz-不等式の評価の全体図"><span class="secno" data-lv="2">8.3.2</span> 不等式の評価の全体図</h3>
 <p><span class="anchor" id="sec:MI-estimates"></span></p>
-<p>主な主張を、不等式の評価だけに注目して、一枚にまとめる。「何を評価すると、何が評価できるか」の流れである。数の出どころと丸めは、各章の解釈（解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">8.2.3</a>、<a class="ref" href="sec-Ab-primesum.html#int:Ab-loss">15.7.5</a>、<a class="ref" href="sec-PM-sizes.html#int:PM-sizes">16.4.1</a>、<a class="ref" href="sec-C-kinds.html#int:C-primekinds">18.8.3</a>）。</p>
+<p>主な主張を、不等式の評価だけに注目して、一枚にまとめる。「何を評価すると、何が評価できるか」の流れである。数の出どころと丸めは、各章の解釈（解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">8.2.3</a>、<a class="ref" href="sec-Ab-primesum.html#int:Ab-loss">15.7.5</a>、<a class="ref" href="sec-PM-sizes.html#int:PM-sizes">16.4.1</a>、<a class="ref" href="sec-C-kinds.html#int:C-primekinds">18.8.2</a>）。</p>
 <div class="figure-block">
 <p><div class="figure"><img src="fig-fad8d59c700b.svg" alt="図"></div></p>
 <p class="caption">図 4：不等式の評価の全体図。真ん中の六つの枠が、六つの項（図 <a href="#fig:MI-sixterms" data-reference-type="ref" data-reference="fig:MI-sixterms">[fig:MI-sixterms]</a>）で、格子の定理（<a href="#sec:MI-abstract" data-reference-type="ref" data-reference="sec:MI-abstract">[sec:MI-abstract]</a>）の仮定 (H1)〜(H6) の形で書いた。各枠の数（<span class="math inline">\(\ell\)</span>、<span class="math inline">\(e_p\)</span>、<span class="math inline">\(b_{\mathrm{aux}}\)</span>、<span class="math inline">\(b_\gamma\)</span>、<span class="math inline">\(\mathrm{Err}\)</span>、<span class="math inline">\(\mathrm{Err}_p\)</span>）の式は、当てはめの表（<a href="#sec:MI-product" data-reference-type="ref" data-reference="sec:MI-product">[sec:MI-product]</a>）。左右の枠は、それを与える章の定理。それらを格子の定理に入れると、主不等式になる（<a href="#sec:MI-assembly" data-reference-type="ref" data-reference="sec:MI-assembly">[sec:MI-assembly]</a>）。太い枠と <span class="math inline">\(\bigstar\)</span> は、本当の釣り合いが入る所：<span class="math inline">\(f\,m^2\,b\)</span> の型の誤差は、定理 A(b) と、体積の逆数 <span class="math inline">\(F\)</span> の <span class="math inline">\(\bigstar\)</span>。定理 A(a) の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(m\)</span> によらない <span class="math inline">\(f\,a\)</span> の型の誤差、定理 B（ポアンカレ写像）の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(k\)</span> と <span class="math inline">\(\varrho\)</span> の条件。矢印の横の記号は、渡る量。各枠の根拠の定理の一覧は、<a href="#sec:MI-ground" data-reference-type="ref" data-reference="sec:MI-ground">[sec:MI-ground]</a>。主不等式から先（素数の和の等式と、<span class="math inline">\(R_{q_0}(x)\)</span> の片側の上界）は、<a href="#sec:main-to-rh" data-reference-type="ref" data-reference="sec:main-to-rh">[sec:main-to-rh]</a>。</p>
 <p><span class="anchor" id="fig:MI-estimates"></span></p>
 </div>
-<div class="env ex" data-num="8.3.4" id="int:MI-estimates"><p class="env-head"><span class="env-name">解釈 8.3.4</span><span class="env-title">（図の読み方）</span></p>
+<div class="env ex" data-num="8.3.2" id="int:MI-estimates"><p class="env-head"><span class="env-name">解釈 8.3.2</span><span class="env-title">（図の読み方）</span></p>
 
 <ul>
 <li><p><strong>主不等式の先</strong>（意図だけ）。主不等式を、<span class="math inline">\(\mathrm{rem}\)</span> の等式（補題 <a class="ref" href="sec-rem-words.html#lem:MI-remeq">3.2.1</a>）に入れて割ると、<span class="math inline">\(R_{q_0}(x)\)</span> の片側の上界になり、右辺の <span class="math inline">\(1/m\)</span> が <span class="math inline">\(x^{-1/2}\)</span> になる（<span class="math inline">\(m \ge \sqrt{x}\)</span>）。<span class="math inline">\(\log b\)</span> の冪は、最後の定理に効かず、<strong>効くのは、<span class="math inline">\(m\)</span> をどこまで大きく取れるか（<span class="math inline">\(m^2 \lesssim x\)</span>）だけ</strong>である。その先は、<a class="ref" href="sec-rem-words.html#sec:rem-words">3.2</a>。</p></li>
 <li><p><strong>主不等式は、六つの項の組み立て。</strong>定理 A(a)（<a class="ref" href="part-A.html#part:A">14</a>）が <span class="math inline">\(y\)</span> の長さ（格子の定理の中で、アダマールで共体積 <span class="math inline">\(c\)</span> に直す）を、定理 A(b)（<a class="ref" href="part-Ab.html#part:Ab">15</a>）が指数の和 <span class="math inline">\(\delta\)</span> を、定理 B（<a class="ref" href="part-B.html#part:B">16</a>）が個数 <span class="math inline">\(n\)</span>、<span class="math inline">\(\#\mathfrak{t}\)</span> を、体積の逆数（<a class="ref" href="part-C.html#part:C">17</a>）と良いひねり（<a class="ref" href="part-twists.html#part:twists">18</a>）が <span class="math inline">\(F\)</span> の二つを、補う族（<a class="ref" href="part-aux.html#part:aux">19</a>）が <span class="math inline">\(z\)</span> の二つを与え、積公式の不等式（格子の定理）に入れる。<span class="math inline">\(\mathrm{main}\)</span> は両辺で消え、<span class="math inline">\(m\cdot\mathrm{rem}\)</span> が、誤差の和で抑えられる。</p></li>
 <li><p><strong><span class="math inline">\(\bigstar\)</span> は、本当の釣り合いが入る所である。</strong><span class="math inline">\(f\,m^2\,b\)</span> の型の誤差は、定理 A(b) と、体積の逆数 <span class="math inline">\(F\)</span> の <span class="math inline">\(\bigstar\)</span>（<span class="math inline">\(p_N\)</span> での損。比較作用素の分母と、射影の分母）。定理 A(a) の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(m\)</span> によらない <span class="math inline">\(f\,a\)</span> の型の誤差（超過の残り <span class="math inline">\(32fa\log b\)</span>）、定理 B（ポアンカレ写像）の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(k\)</span> と <span class="math inline">\(\varrho\)</span> の条件（<span class="math inline">\(p_N\)</span> の窓、<span class="math inline">\(512000\,n^9 \le k\)</span>。<span class="math inline">\(n = m/2\)</span> なので <span class="math inline">\(1000\,m^9 \le k\)</span>）。<span class="math inline">\(m^2 \lesssim x\)</span> なら、<span class="math inline">\(f\,m^2\,b\)</span> は、<span class="math inline">\(f\,a = f\,x\,b\)</span> の定数倍に収まる（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">9.4.7</a>）。本当の大きさの概算は、下の表。</p></li>
-<li><p><strong>素数ごとの評価は、三か所</strong>：定理 A(b) の <span class="math inline">\(\mathrm{err}_p\)</span>・<span class="math inline">\(\mathrm{gain}_p\)</span>（素数の種類は、解釈 <a class="ref" href="sec-stateAb.html#int:Ab-four-kinds">15.1.9</a> の四つ：(i) 例外の小さい非分裂／(ii) ふつうの小さい非分裂（<span class="math inline">\(\pm1 \bmod m\)</span> と <span class="math inline">\(p = d\)</span> は、この中の場合で、種類ではない）／(iii) <span class="math inline">\(p_N\)</span>／(iv) 残り（分解する素数を含む））、良いひねりの <span class="math inline">\(R_p\)</span>・<span class="math inline">\(\pi_p\)</span>・<span class="math inline">\(d_p\)</span>（<span class="math inline">\(p &gt; 2b\)</span>／<span class="math inline">\(p \le 2b\)</span>／<span class="math inline">\(p_0, p_1\)</span>／<span class="math inline">\(N_{\mathrm{GL}}\)</span> などを割る素数）、素数の和（大きさ <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span> と、<span class="math inline">\(q_0\)</span> を法とする類）。どれも、素数ごとの数を作って、和を一度だけ取る。</p></li>
+<li><p><strong>素数ごとの評価は、三か所</strong>：定理 A(b) の <span class="math inline">\(\mathrm{err}_p\)</span>・<span class="math inline">\(\mathrm{gain}_p\)</span>（素数の種類は、解釈 <a class="ref" href="sec-stateAb.html#int:Ab-four-kinds">15.1.5</a> の四つ：(i) 例外の小さい非分裂／(ii) ふつうの小さい非分裂（<span class="math inline">\(\pm1 \bmod m\)</span> と <span class="math inline">\(p = d\)</span> は、この中の場合で、種類ではない）／(iii) <span class="math inline">\(p_N\)</span>／(iv) 残り（分解する素数を含む））、良いひねりの <span class="math inline">\(R_p\)</span>・<span class="math inline">\(\pi_p\)</span>・<span class="math inline">\(d_p\)</span>（<span class="math inline">\(p &gt; 2b\)</span>／<span class="math inline">\(p \le 2b\)</span>／<span class="math inline">\(p_0, p_1\)</span>／<span class="math inline">\(N_{\mathrm{GL}}\)</span> などを割る素数）、素数の和（大きさ <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span> と、<span class="math inline">\(q_0\)</span> を法とする類）。どれも、素数ごとの数を作って、和を一度だけ取る。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="8.3.5"><p class="env-head"><span class="env-name">解釈 8.3.5</span><span class="env-title">（評価ごとの、定義の数と、本当の大きさ）</span></p>
-<p>図の評価ごとに、定義の数と、本当の大きさ（概算）を並べる。</p>
-<div class="center">
-<div class="tablewrap"><table style="width:90%;">
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 20%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">評価</th>
-<th style="text-align: left;">定義の数</th>
-<th style="text-align: left;">本当の大きさ（概算）</th>
-<th style="text-align: left;">丸めの中身</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">定理 A(a)：<span class="math inline">\(p_N\)</span> の超過の残り</td>
-<td style="text-align: left;"><span class="math inline">\(32\,f\,a\log b\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\approx 28\,f\,a\log b\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\log(M\mathrm{rd}_E/2\pi) \le 23\log b\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">定理 A(b)：非分裂の小さい素数</td>
-<td style="text-align: left;"><span class="math inline">\(\mathrm{err}_p\)</span> は、種類ごとの損の量そのもの。上界 <span class="math inline">\((2\epsilon_p + 5)f\tfrac{a}{p}\)</span>（例外は <span class="math inline">\((5 + 17)f\tfrac{a}{p}\)</span>）</td>
-<td style="text-align: left;">同じ</td>
-<td style="text-align: left;">定数 <span class="math inline">\(2\)</span>、<span class="math inline">\(5\)</span>、<span class="math inline">\(17\)</span> まで</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">定理 A(b)：<span class="math inline">\(p_N\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\mathrm{err}_{p_N}\)</span> は、重さの和とフーリエ変換の分母。上界 <span class="math inline">\(2mfb\)</span> は、和の所でだけ</td>
-<td style="text-align: left;"><span class="math inline">\(\tfrac{m}{2}\sum_\tau w(\tau) + 2f\sum_jn_{j+1}n_j\)</span>（<span class="math inline">\(\approx m\cdot\#\Phi_b\cdot b/2\)</span>）</td>
-<td style="text-align: left;"><span class="math inline">\(w_j \le 2b\)</span>、<span class="math inline">\(2n_{j+1}n_j \le b\)</span>（和の所で）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">定理 A(b)：和</td>
-<td style="text-align: left;"><span class="math inline">\(\sum_p\mathrm{err}_p\log p \le f\,a(\log b)^3\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(f\,a\log b\)</span> の定数倍（<span class="math inline">\(p_N\)</span> の分が主）</td>
-<td style="text-align: left;">調和級数、<span class="math inline">\(\log p \le \log x_1\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">定理 B：重複</td>
-<td style="text-align: left;"><span class="math inline">\(\tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}) \le 5\log(1 + 2b^2)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\approx 10\log b\)</span>（<span class="math inline">\(\le \tfrac52(1 + 4\log b)\)</span>。<code>BesselSeriesData.spanningTranslateFactor_le</code>）</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">体積の逆数 <span class="math inline">\(F\)</span>：比較作用素</td>
-<td style="text-align: left;"><span class="math inline">\(3\,f\,m\,b(\log b)^2\)</span>（一本）</td>
-<td style="text-align: left;"><span class="math inline">\(f\,m\,b\log M\)</span> の数百倍</td>
-<td style="text-align: left;"><span class="math inline">\(\log M\)</span> と定数を <span class="math inline">\((\log b)^2\)</span> で</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">体積の逆数 <span class="math inline">\(F\)</span>：射影の分母</td>
-<td style="text-align: left;"><span class="math inline">\(r\,\mathcal{B}\)</span>、<span class="math inline">\(\mathcal{B} = \tfrac{fa(\log b)^3}{mk}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(r\cdot12\cdot10^5f\tfrac{m}{k}\cdot2b\log b\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\Pi \le \mathcal{B}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">補う族：補助の形式</td>
-<td style="text-align: left;"><span class="math inline">\((\mathrm{dim} - n)(x^{99} + x^{202}b^2)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(b^2\)</span> は本物（レベル <span class="math inline">\(\pi_M^{\,b}\)</span>）</td>
-<td style="text-align: left;"><span class="math inline">\(x\)</span> の冪は包み</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">ポアンカレ写像：誤差</td>
-<td style="text-align: left;"><span class="math inline">\(b^{-6} + 4b^{-4}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(2^{-\varrho}\)</span> と、<span class="math inline">\((b^3/M)^{kf}\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(b\)</span> の冪への換算</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-</div>
-<div class="env ex" data-num="8.3.6"><p class="env-head"><span class="env-name">解釈 8.3.6</span><span class="env-title">（分かったこと）</span></p>
-<p><span class="anchor" id="int:MI-estimates-notes"></span></p>
+<div class="env ex" data-num="8.3.3"><p class="env-head"><span class="env-name">解釈 8.3.3</span><span class="env-title">（主不等式の組み立ての、決着していないこと）</span></p>
 <ul>
-<li><p><strong><span class="math inline">\(\log b\)</span> の冪の余裕は、最後の定理に効かない。</strong>だから、Lean は、途中の評価を、<span class="math inline">\((\log b)^2\)</span>、<span class="math inline">\((\log b)^3\)</span> で、ゆるく一律に抑えている。丸めを外しても、結論は強くならない。外す意味は、どこが本当の釣り合いかが、式から読めることにある。</p></li>
-<li><p><strong>本当の釣り合いは、<span class="math inline">\(m\)</span> の上限である</strong>（<span class="math inline">\(f\,m^2\,b\)</span> の型の三つは、解釈 <a class="ref" href="sec-MI-m.html#int:MI-origins">9.4.11</a>。図の <span class="math inline">\(\bigstar\)</span> では、A(b) と <span class="math inline">\(F\)</span> の所）。A(a) の超過の残り（<span class="math inline">\(32fa\log b\)</span>）は、<span class="math inline">\(m\)</span> によらない、<span class="math inline">\(f\,a\)</span> の型の誤差である（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">9.4.7</a> の (甲)）。</p></li>
-<li><p><strong><span class="math inline">\(p_N\)</span> の大きさは、三つの所で効く</strong>（打ち消す相手は超過一つ。解釈 <a class="ref" href="sec-three-primes-role.html#int:MI-primes">9.3.1</a>）：A(a) の超過を打ち消す（下から）、ポアンカレ写像の二次モーメントの比の評価（窓の両端。private の <code>AdmissibleData.abs_log_mainSecondMoment_div_identitySecondMoment_sub_le</code>）、A(b) の損（<span class="math inline">\(\log p_N \propto m\)</span>。<span class="math inline">\(f\,m^2\,b\)</span> の型）。一つめと二つめは、因子一つぶん、ずれていて、その分が、A(a) の誤差の主な項になる。</p></li>
-<li><p><strong>ポアンカレ写像の精度（<span class="math inline">\(b\)</span> の負の冪）は、補助の形式の大きさ（<span class="math inline">\(b^2\)</span>）のために要る。</strong><span class="math inline">\(m \gtrsim \log b\)</span> も、そこから来る。</p></li>
-</ul>
-</div>
-<div class="env ex" data-num="8.3.7" id="int:MI-ch5-uncertain"><p class="env-head"><span class="env-name">解釈 8.3.7</span><span class="env-title">（この章の、決着していないこと）</span></p>
-
-<ul>
-<li><p><strong>推測のもの。</strong>指標を、全体で一つの等比の形にそろえてある、ということ（<a class="ref" href="sec-match-params.html#sec:match-params">9.2</a> の解釈「持ち上げの組ごとに見ると」）。パラメータを、中心と交互に置く理由と、<span class="math inline">\(m\)</span> の二つの顔、制限のスカラーが弦の基底の取り替えに由来すること（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">9.4.3</a>）。<span class="math inline">\(m^2\)</span> の損が避けられないこと（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-unavoidable">9.4.12</a>。この見立ては、<span class="math inline">\(R_q\)</span> の正規化と、<span class="math inline">\(\Omega\)</span> 型の評価を、照らし合わせて確かめたものではない）。<span class="math inline">\(M\)</span> の側が一つでも、対称に使う所は同じ議論が通りそうなこと（解釈 <a class="ref" href="sec-three-primes-role.html#int:MI-twoprimes">9.3.3</a>）。<span class="math inline">\(\Delta\)</span> の指数が <span class="math inline">\(8\)</span> である由来と、<span class="math inline">\(x_1\)</span> の要る大きさ（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">9.5.5</a>）。</p></li>
-<li><p><strong>比較作用素と、空間 <span class="math inline">\(S\)</span>。</strong>一般の <span class="math inline">\(s_+\)</span> の Lean の版は無く、条件の表は手の計算まで。窓の <span class="math inline">\(s_+ \ge m\)</span> の細部は、確かめ直していない。偽の持ち上げの条件 <span class="math inline">\(t &gt; 3r + 18m + 5\)</span> の <span class="math inline">\(18m\)</span> が <span class="math inline">\(s_+\)</span> によるか。貼り合わせの格子の条件の中身。主な組：下の点 <span class="math inline">\(z \in (m, 7m/2]\)</span> で実際に作って確かめてはいない。<span class="math inline">\(k/2\)</span> より多く取ると何が壊れるか（<span class="math inline">\(\mathrm{main}\)</span> が両側で一致しなくなる、という読みは推測）。</p></li>
-<li><p><strong><span class="math inline">\(p_N\)</span>。</strong>無限素点での節約の指数 <span class="math inline">\(\sum_\tau n_\tau\)</span> と、<span class="math inline">\(p_N\)</span> での損の指数（重さの和）は、どちらも「重さ <span class="math inline">\(\times\log p_N\)</span>」の形である。二つが、同じ一つの勘定の、表と裏なのか。ずらした格子の点 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/UpperBound/ProjectedPoincareMinorCoordinates/LevelPrimeCharacters.lean#L46"><code>AdmissibleData.diagPointN</code></a> の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Divisibility/LevelPrime/ValuationAtLevel.lean#L60"><code>AutomorphicForm.GaugeLe.of_branchingMap_at_diagonal</code></a>）。</p></li>
-<li><p><strong>もう一つの格子 <span class="math inline">\(\tilde{Y}\)</span></strong>（塊の長さ <span class="math inline">\(t + 1\)</span> と <span class="math inline">\(t - 1\)</span>）は、下界の側でだけ使われる。上の列との対応は、確かめていない。</p></li>
-<li><p><strong>例外の素数。</strong>消した長い行の利得と、払い戻される <span class="math inline">\(A_{\mathfrak{l}}\)</span> の、差し引きの勘定は、読んでいない。</p></li>
-<li><p><strong>本当に要る指数</strong>が、いくつかは、丸めを外した後でないと、分からない：多くの誤差が、「<span class="math inline">\(x_1\)</span> 以下」「<span class="math inline">\(b\)</span> 以下」「<span class="math inline">\(u\)</span> 以下」と丸めてあり、元の大きさが見えない。途中の定理が、「この比べを仮定する」という形になれば（設定のデータを外す書き換え）、どの定理が、どの比べを要るかが、主張に出てくる。</p></li>
-<li><p><strong>五つの条件</strong>（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-which">9.5.7</a>）。(S5) を、入力の側の指数の和で使うかは、確かめていない。<span class="math inline">\(10^{12}\)</span> が、ほかの入力（定理 A、体積の側、良いひねりの中）で、どこまで要るかは、調べていない。</p></li>
-<li><p><strong>この先を調べる場所。</strong>精度の <span class="math inline">\(\varepsilon\)</span> と、<span class="math inline">\(\omega\)</span> の位数の調べ（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">9.5.1</a>）は、数の出どころまでである。その先は、証明の中身で、次の所を読むことになる（2026-12-04 の時点では、どちらも、設定のデータを外す書き換えの最中だった。いまの版（印 <code>snap-20261207-5</code>）でも、まだ読んでいない）。</p>
-<ul>
-<li><p><strong>補助の素点で切り分けた後</strong>（リベの方法の作用素から、射影の分母の評価まで）：<span class="src">KeyTheorems/GoodTwists/Denominators/</span>（<code>TaylorWilesPlaces.lean</code>、<code>RibetOperators.lean</code>、<code>HeckeStrings.lean</code>）。この文書では、<a class="ref" href="sec-C-goodtwists.html#sec:C-twistproof">18.1</a>。</p></li>
-<li><p><strong>偽の持ち上げと、比較作用素の圧縮の評価</strong>：<span class="src">AutomorphicTheory/ThetaLift/DescentPair/FalseLifts/</span>、<span class="src">New/LowerBound/ComparisonOperators/</span>。この文書では、<a class="ref" href="sec-C-comparison.html#sec:C-comparison">17.7</a>（比較作用素の作り）と、<a class="ref" href="sec-C-comparison.html#sec:C-false">17.7</a>（出口の主張は、未記入）。</p></li>
-</ul></li>
-<li><p><strong>補うベクトルの <span class="math inline">\(c_p\)</span></strong> が、どの素数で <span class="math inline">\(0\)</span> でないかは、確かめていない（<a class="ref" href="#sec:MI-check">8.3.1</a> の解釈「素数についての和の読み方」。そのため、和の仮定は、有限集合 <span class="math inline">\(U \supseteq S\)</span> についての、一様な上界の形にしてある）。</p></li>
 <li><p><strong>入口を素点の種類で分けた形</strong>（解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-F-sum">8.1.4</a> の終わりの推測）：<span class="math inline">\((\mathrm{dim} - n)\)</span> 倍の残りが小さいことは、推測で、Lean で確かめていない。</p></li>
 </ul>
 </div>

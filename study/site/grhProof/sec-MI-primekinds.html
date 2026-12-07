@@ -8,7 +8,7 @@
 <h2 id="sec:MI-primekinds"><span class="secno" data-lv="1">9.6</span> 素数の種類：三つの側を、並べる</h2>
 <p><span class="anchor"></span></p>
 <div class="env ex" data-num="9.6.1"><p class="env-head"><span class="env-name">解釈 9.6.1</span><span class="env-title">（素数の種類ごとの、三つの側）</span></p>
-<p>素数ごとの評価は、三か所にある：上界の側（定理 A(b) の利得と損。<a class="ref" href="sec-stateAb.html#sec:Ab-kinds">15.1.2</a>）、下界の側（良いひねりの費用。<a class="ref" href="sec-C-kinds.html#sec:C-kinds">18.8</a>）、素数の和。素数を、大きさと、性質で分けて、三つの側で何が起きるかを、並べる。<strong>上界の側の「種類」は、解釈 <a class="ref" href="sec-stateAb.html#int:Ab-four-kinds">15.1.9</a> の四つ</strong>：(i) 例外の、小さい非分裂の素数、(ii) ふつうの、小さい非分裂の素数、(iii) レベルの素数 <span class="math inline">\(p_N\)</span>、(iv) 残り。下の表の行は、三つの側を並べるために、大きさで細かく分けたもので、種類ではない（行の頭の括弧に、上界の側の種類を書く）。「<span class="math inline">\(\pm1 \bmod m\)</span>」と「<span class="math inline">\(p = d\)</span>」も、種類ではない：<span class="math inline">\(\pm1 \bmod m\)</span> は、例外の定義の中と、(ii) の損の大きさ（衝突が <span class="math inline">\(m\)</span> 倍）にだけ現れ、<span class="math inline">\(p = d\)</span> は、<span class="math inline">\(\chi_K(d) = 0\)</span> なので <span class="math inline">\(\mathcal{P}_{\mathrm{ns}}\)</span> に入り、例外でないので (ii) に入る。大きさの順は <span class="math inline">\(x &lt; kt &lt; x_1 &lt; 2b &lt; p_0, p_1 &lt; p_N\)</span> である（<span class="math inline">\(kt \approx x^{10}\)</span>、<span class="math inline">\(x_1 \ge x^{10^6}\)</span>、<span class="math inline">\(b \ge x_1^{10^6}\)</span>、<span class="math inline">\(p_i \approx b^{10}\)</span>、<span class="math inline">\(p_N \approx b^{22m}\)</span>）。</p>
+<p>素数ごとの評価は、三か所にある：上界の側（定理 A(b) の利得と損。<a class="ref" href="sec-stateAb.html#sec:Ab-kinds">15.1.2</a>）、下界の側（良いひねりの費用。<a class="ref" href="sec-C-kinds.html#sec:C-kinds">18.8</a>）、素数の和。素数を、大きさと、性質で分けて、三つの側で何が起きるかを、並べる。<strong>上界の側の「種類」は、解釈 <a class="ref" href="sec-stateAb.html#int:Ab-four-kinds">15.1.5</a> の四つ</strong>：(i) 例外の、小さい非分裂の素数、(ii) ふつうの、小さい非分裂の素数、(iii) レベルの素数 <span class="math inline">\(p_N\)</span>、(iv) 残り。下の表の行は、三つの側を並べるために、大きさで細かく分けたもので、種類ではない（行の頭の括弧に、上界の側の種類を書く）。「<span class="math inline">\(\pm1 \bmod m\)</span>」と「<span class="math inline">\(p = d\)</span>」も、種類ではない：<span class="math inline">\(\pm1 \bmod m\)</span> は、例外の定義の中と、(ii) の損の大きさ（衝突が <span class="math inline">\(m\)</span> 倍）にだけ現れ、<span class="math inline">\(p = d\)</span> は、<span class="math inline">\(\chi_K(d) = 0\)</span> なので <span class="math inline">\(\mathcal{P}_{\mathrm{ns}}\)</span> に入り、例外でないので (ii) に入る。大きさの順は <span class="math inline">\(x &lt; kt &lt; x_1 &lt; 2b &lt; p_0, p_1 &lt; p_N\)</span> である（<span class="math inline">\(kt \approx x^{10}\)</span>、<span class="math inline">\(x_1 \ge x^{10^6}\)</span>、<span class="math inline">\(b \ge x_1^{10^6}\)</span>、<span class="math inline">\(p_i \approx b^{10}\)</span>、<span class="math inline">\(p_N \approx b^{22m}\)</span>）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
 <colgroup>
@@ -91,7 +91,78 @@
 <li><p><strong>三つの特別な素数は、素数ごとの評価では、片側でだけ特別</strong>：<span class="math inline">\(p_N\)</span> は上界（定理 A(b) の損）、<span class="math inline">\(p_0\)</span>・<span class="math inline">\(p_1\)</span> は下界（良いひねり）。<span class="math inline">\(M = p_0p_1\)</span> は、量として（テータ核の尺度 <span class="math inline">\(\pi_M\)</span>、<span class="math inline">\(s_\infty\)</span> の <span class="math inline">\(\log M\)</span>）、上界の側にも入る（解釈 <a class="ref" href="sec-three-primes-role.html#int:MI-primes">9.3.1</a>）。</p></li>
 <li><p><strong>費用の主な出どころ</strong>：上界の側は <span class="math inline">\(p_N\)</span>：定理 A(b) の損 <span class="math inline">\(\mathrm{err}_{p_N}\log p_N \le 2mfb\log p_N\)</span>（<span class="math inline">\(f\,m^2\,b\)</span> の型。解釈 <a class="ref" href="sec-MI-m.html#int:MI-origins">9.4.11</a> の (b)）と、定理 A(a) の超過の端数 <span class="math inline">\(32\,f\,a\log b\)</span>（<span class="math inline">\(f\,a\)</span> の型。窓の幅から。解釈 <a class="ref" href="sec-accounts.html#int:MI-excess2">8.2.2</a>）。下界の側は <span class="math inline">\(p \le 2b\)</span> の全部（<span class="math inline">\(\log C_{\mathrm{crys}} \approx 2b\log b\)</span> に、<span class="math inline">\(f\,m/k\)</span> などが掛かる）。素数の和は、費用ではない：短い行の分 <span class="math inline">\(s_{\mathrm{fin}}(w(\tau), \tau)\)</span> は、主な量 <span class="math inline">\(\mathrm{main}\)</span> の一部で、上界と下界で、ちょうど消える。長い行の分 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> は、消えずに、<span class="math inline">\(\mathrm{rem}\)</span> として残る（欲しい量。解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-shortrows">8.1.3</a>）。</p></li>
 <li><p><strong><span class="math inline">\(x_1 \le p \le 2b\)</span> の素数は、数が多い</strong>（約 <span class="math inline">\(2b/\log b\)</span> 個）のに、上界でも、素数の和でも、何も起きない。費用は、下界の側の結晶的な損だけである。</p></li>
+<li><p><strong>上界の側と下界の側をつなぐのは</strong>、「<span class="math inline">\(p\)</span> で許される」という条件（ひねりの導手が、<span class="math inline">\(p\)</span> とも、<span class="math inline">\(Mp_N\)</span> とも素）と、非分裂の小さい素数での素数の和の項（上界の側の <span class="math inline">\(\mathrm{gain}_p\)</span> と、下界の側の <span class="math inline">\(2k\,\mathrm{fin}_p\log p\)</span> が対になる）の二つで、どちらも、ひねりへの要求ではない。</p></li>
 <li><p>表の「<span class="math inline">\(kt \approx x^{10}\)</span>」などの大きさは、<a class="ref" href="sec-MI-scales.html#sec:MI-sizes">9.5.2</a> による。<span class="math inline">\(p_N\)</span> が <span class="math inline">\(N_{\mathrm{GL}}\)</span> などを割ることは、大きさからは排除されない（<span class="math inline">\(N_{\mathrm{GL}}\)</span> は <span class="math inline">\(p_i^{\,a} - 1\)</span> の積）。その場合は、最後の行が加わる。</p></li>
+</ul>
+</div>
+<p><strong>局所の議論と、大域の議論。</strong>上界の側の定理 A(a)、A(b) と、下界の側の良いひねりの存在は、どれも素点ごとの（局所の）主張である。素点についてまとめるのは、二つを使う側である。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:94%;">
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 20%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">主張</th>
+<th style="text-align: left;">局所か、大域か</th>
+<th style="text-align: left;">どこにあるか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> ごとに、<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}\)</span> の上界</td>
+<td style="text-align: left;">局所（無限素点）</td>
+<td style="text-align: left;">定理 A(a)（定理 <a class="ref" href="sec-six-claims.html#thm:Aa">7.3.9</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span> と、許されるひねり <span class="math inline">\(\psi\)</span> ごとに、族の小行列式のノルムの上界（<span class="math inline">\(\iota\)</span> と <span class="math inline">\(\psi\)</span> での指数の上界）</td>
+<td style="text-align: left;">局所（有限素点）</td>
+<td style="text-align: left;">定理 A(b)（定理 <a class="ref" href="sec-six-claims.html#thm:Abp">7.3.22</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum_p\mathrm{err}_p\log p \le fa(\log b)^3\)</span>、<span class="math inline">\(\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b\)</span></td>
+<td style="text-align: left;">数の計算（素数の和）</td>
+<td style="text-align: left;">主不等式の証明の中</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span> ごとに、良いひねり <span class="math inline">\(\xi_\iota\)</span>（<span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\le e^{R_p}\)</span>、射影の分母 <span class="math inline">\(\pi_p\)</span>、主な組との内積 <span class="math inline">\(d_p\)</span>）</td>
+<td style="text-align: left;">局所（有限素点）</td>
+<td style="text-align: left;">良いひねりの存在（定理 <a class="ref" href="sec-six-claims.html#thm:C-goodtwists">7.3.39</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum_pR_p \le R\)</span>、<span class="math inline">\(\sum_p\pi_p \le \Pi\)</span>、<span class="math inline">\(\sum_pd_p \le \Pi + \log h_1\)</span></td>
+<td style="text-align: left;">数の計算（素数の和）</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-C-twistthm.html#lem:C-sums">18.9.2</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">補うベクトルの分母 <span class="math inline">\(c_p\)</span> の和 <span class="math inline">\(\le 2\,m^2\,z_{\max}R\)</span></td>
+<td style="text-align: left;">数の計算（素数の和）</td>
+<td style="text-align: left;">補題 <a class="ref" href="sec-C-aux-sum.html#lem:C-aux-sum">19.4.1</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">族のグラム行列式（<span class="math inline">\(0\)</span> でない代数的数）について、すべての素点での大きさを合わせる（積公式）</td>
+<td style="text-align: left;">大域</td>
+<td style="text-align: left;">格子の定理の証明の中（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract-lean">4.2.5</a>、補題 <a class="ref" href="sec-MI-tool.html#lem:C-product">4.2.12</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="env ex" data-num="9.6.3" id="int:MI-ch5-uncertain"><p class="env-head"><span class="env-name">解釈 9.6.3</span><span class="env-title">（パラメータの選び方の、決着していないこと）</span></p>
+
+<ul>
+<li><p><strong>推測のもの。</strong>指標を、全体で一つの等比の形にそろえてある、ということ（<a class="ref" href="sec-match-params.html#sec:match-params">9.2</a> の解釈「持ち上げの組ごとに見ると」）。パラメータを、中心と交互に置く理由と、<span class="math inline">\(m\)</span> の二つの顔、制限のスカラーが弦の基底の取り替えに由来すること（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">9.4.3</a>）。<span class="math inline">\(m^2\)</span> の損が避けられないこと（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-unavoidable">9.4.14</a>。この見立ては、<span class="math inline">\(R_q\)</span> の正規化と、<span class="math inline">\(\Omega\)</span> 型の評価を、照らし合わせて確かめたものではない）。<span class="math inline">\(M\)</span> の側が一つでも、対称に使う所は同じ議論が通りそうなこと（解釈 <a class="ref" href="sec-three-primes-role.html#int:MI-twoprimes">9.3.3</a>）。<span class="math inline">\(\Delta\)</span> の指数が <span class="math inline">\(8\)</span> である由来と、<span class="math inline">\(x_1\)</span> の要る大きさ（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">9.5.5</a>）。</p></li>
+<li><p><strong><span class="math inline">\(p_N\)</span>。</strong>無限素点での節約の指数 <span class="math inline">\(\sum_\tau n_\tau\)</span> と、<span class="math inline">\(p_N\)</span> での損の指数（重さの和）は、どちらも「重さ <span class="math inline">\(\times\log p_N\)</span>」の形である。二つが、同じ一つの勘定の、表と裏なのか。ずらした格子の点 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/UpperBound/ProjectedPoincareMinorCoordinates/LevelPrimeCharacters.lean#L46"><code>AdmissibleData.diagPointN</code></a> の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Divisibility/LevelPrime/ValuationAtLevel.lean#L60"><code>AutomorphicForm.GaugeLe.of_branchingMap_at_diagonal</code></a>）。</p></li>
+<li><p><strong>もう一つの格子 <span class="math inline">\(\tilde{Y}\)</span></strong>（塊の長さ <span class="math inline">\(t + 1\)</span> と <span class="math inline">\(t - 1\)</span>）は、下界の側でだけ使われる。上の列との対応は、確かめていない。</p></li>
+<li><p><strong>例外の素数。</strong>消した長い行の利得と、払い戻される <span class="math inline">\(A_{\mathfrak{l}}\)</span> の、差し引きの勘定は、読んでいない。</p></li>
+<li><p><strong>本当に要る指数</strong>が、いくつかは、丸めを外した後でないと、分からない：多くの誤差が、「<span class="math inline">\(x_1\)</span> 以下」「<span class="math inline">\(b\)</span> 以下」「<span class="math inline">\(u\)</span> 以下」と丸めてあり、元の大きさが見えない。途中の定理が、「この比べを仮定する」という形になれば（設定のデータを外す書き換え）、どの定理が、どの比べを要るかが、主張に出てくる。</p></li>
+<li><p><strong>五つの条件</strong>（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-which">9.5.7</a>）。(S5) を、入力の側の指数の和で使うかは、確かめていない。<span class="math inline">\(10^{12}\)</span> が、ほかの入力（定理 A、体積の側、良いひねりの中）で、どこまで要るかは、調べていない。</p></li>
+<li><p><strong>この先を調べる場所。</strong>精度の <span class="math inline">\(\varepsilon\)</span> と、<span class="math inline">\(\omega\)</span> の位数の調べ（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">9.5.1</a>）は、数の出どころまでである。その先は、証明の中身で、次の所を読むことになる（2026-12-04 の時点では、どちらも、設定のデータを外す書き換えの最中だった。いまの版（印 <code>snap-20261207-5</code>）でも、まだ読んでいない）。</p>
+<ul>
+<li><p><strong>補助の素点で切り分けた後</strong>（リベの方法の作用素から、射影の分母の評価まで）：<span class="src">KeyTheorems/GoodTwists/Denominators/</span>（<code>TaylorWilesPlaces.lean</code>、<code>RibetOperators.lean</code>、<code>HeckeStrings.lean</code>）。この文書では、<a class="ref" href="sec-C-goodtwists.html#sec:C-twistproof">18.1</a>。</p></li>
+<li><p><strong>偽の持ち上げと、比較作用素の圧縮の評価</strong>：<span class="src">AutomorphicTheory/ThetaLift/DescentPair/FalseLifts/</span>、<span class="src">KeyTheorems/ChainVolume/ComparisonOperators/</span>。この文書では、<a class="ref" href="sec-C-comparison.html#sec:C-comparison">17.7</a>（比較作用素の作り）と、<a class="ref" href="sec-C-comparison.html#sec:C-false">17.7</a>（出口の主張は、未記入）。</p></li>
+</ul></li>
 </ul>
 </div>
 
