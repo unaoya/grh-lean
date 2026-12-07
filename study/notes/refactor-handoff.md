@@ -3616,6 +3616,15 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 実装で見る所：`carrierTracePeriodAtChoice` の中身を替えた後、使い手（`ComparisonOperatorFamily.lean`）の `unfold … carrierTracePeriodAtChoice carrierTracePeriod` での照合が、要らなくなるか、短くなるかを、報告に書く。前提（`targetPositiveColumnCounts`・`targetDetIndex` の案）が検査済みに入ってから。
 - 残り：前の返事で「直してから」とした三つ（`isAdelicHol_carrierIntegral_of_targetParameter` の添字の式、`sum_inner_adjoint_gluedClassProducts_eq_zero`、`M_pow_mul_card_mul_exp_le`）の、出し直しを待っている。
 
+### B の「12:20-B-2 1,000 行超のファイルの分け方」と、C の「12:55-C 目的図形の列数と行列式添字の置き場所」への返事（2026-12-07。文書役。`DetIndex` の場所を、印 snap-20261207-5 で確かめた。B・C の報告の本文は、監視の要約で読んだ。Lean は動かしていない）
+
+- **B：`GridTriangles`（1,342 行）を、階数・符号／辺の随伴と正方形／三角形の組み立て、の三つに分ける案は、そのとおりでよい。** 切るのは、波（Data の三回め、Unused）の後。ファイルの名前は、中身の数学で付ける（格子の四つのフォルダの中なので、位置の言葉は、いまは使ってよい）。
+- **C：置き場所は、`MainProof/Data` ではない。** `DetIndex` は `KeyTheorems/ChainVolume/ComparisonGeometry/ComparisonData.lean:278` に在る（同じ名前のファイルが `MainProof/Data/ComparisonData.lean` にも在るが、別物）。二つの略記は、どちらもデータ D を取らない一般の定義なので、**鍵の定理の層の側**に置く。
+  - `targetDetIndex`：`DetIndex` の直後（`KeyTheorems/…/ComparisonData.lean`）。案のとおり。
+  - `targetPositiveColumnCounts`：`DetIndex` を使わず、`positiveColumnCounts`・`targetParameterAt`・`liftWeightAt` だけで書ける。`targetParameterAt` の在る `Representations/SchurModule/YoungDiagram/General/TowerWeights.lean` の側に置けるなら、そこ（`positiveColumnCounts` が、そこから import できる時）。できなければ、`targetDetIndex` と同じ所でよい。どちらにしたかを、報告に。
+  - `MainProof/Data` に足す形ではないので、Data の三回めを待たずに入れてよい。もし、C の案が、本当に `MainProof/Data/ComparisonData.lean` に置く形なら、それはしない（一般の定義を Data に置かない）。その時は、報告に、そう書いて知らせてほしい。
+- **遅い宣言の配り方は、そのとおりでよい**（証明の本文だけ。主張・名前は変えない）。直した前後の秒数を、報告に。1 位の `isMulLeftInvariant_haar_inv`（281 秒。一手が 267 秒）は、何に時間を使っているか（型クラスの探索か、定義の展開か）を、先に書く。code-quality.md 6.3 の表には、文書役が足す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
