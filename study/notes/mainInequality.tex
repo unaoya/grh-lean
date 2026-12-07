@@ -4309,6 +4309,23 @@ $i \le \varrho$ とする。$\mathrm{ev}_i$ を、二本の持ち上げ $Y_{2i} 
 \]
 \end{definition}
 
+\begin{lemma}[二段ほどくと、二本の持ち上げの係数（一般の段）]\label{lem:ss-double-general}
+\leanhead{\lean{ThetaLift.Seesaw.DoubleLiftData.exists_unfoldBesselStageFromForm_eq_algFormCoeff_of_integrated}、\lean{ThetaLift.Seesaw.DoubleLiftData}}{AutomorphicTheory/ThetaLift/Seesaw/SeesawIdentity.lean}
+$(V_j)_j$ をエルミート空間の列、$j \le m$ ごとに、$V_j$ の次数付け（定値の部分 $X_j$ と、長さ $m - j$ の弦）を取る。$2i + 1 \le m$ とし、$V_{2i+2}$ の次数付け $\mathsf{Y}'$（定値の部分 $U$）と、三つの段 $2i$、$2i + 1$、$2i + 2$ についての、二本の持ち上げのデータ $R$（\lean{ThetaLift.Seesaw.DoubleLiftData}）を取る。$O$ を添字の集合とし、$o \in O$ ごとに、指標の列 $(\alpha_{o,j})_j$、シュワルツ関数の列 $(\phi_{o,j})_j$、定値の側の写像の列 $(K_{o,j})_j$ を取る。$K_{o,2i}$ と $K_{o,2i+1}$ は、指標 $\alpha_{o,2i}$、$\alpha_{o,2i+1}$ についてのテータ持ち上げであるとする。$R$ に適合した点 $g_{\mathrm{a}}$、二つの辺の実の素点の真空の模型 $v$、$v'$、線形形式 $t \in V_{2i}^{\vee}$ を固定する。
+
+このとき、線形形式 $t' \in V_{2i+2}^{\vee}$ があって、すべての $o \in O$、$g = (g_j)_j$、$g_2$、$t_0$、$\varphi$、$X_{2i}$ の上の形式 $F$、有限素点の側のシュワルツ関数 $w$、$w'$ について、次の三つ
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $2i$ 段までほどいた関数は、$F$ のベッセル関数：$W_{2i} = \mathcal{W}_{t,F}$。
+\item $\omega(g_{2i}, g_{2i+1})\phi_{o,2i}$ は、$v$ と $w$ から作ったシュワルツ関数に等しい。
+\item $\omega(g_{2i+1}, g_2)\phi_{o,2i+1}$ は、$v'$ と $w'$ から作ったシュワルツ関数に等しい。
+\end{enumerate}
+が成り立てば、すべての $x \in U(U)(\mathbb{A})$ について
+\[
+  \mathcal{W}_{2i+2}\bigl(\iota'(x)\cdot g_2\bigr) \;=\; \Bigl(K_{o,2i+1}\circ K_{o,2i}\bigl(R(g_{\mathrm{a}})(w \otimes w')\bigr)\,F\Bigr)_{t'}\bigl(\epsilon_R(x)\bigr) .
+\]
+$\mathcal{W}_{2i+2}$ は、$2i + 1$ 段までほどいて、$\mathsf{Y}'$ で読んだ関数、$\iota'$ は $\mathsf{Y}'$ の定値の部分の埋め込み、$R(g_{\mathrm{a}})$ は、$R$ の有限素点の評価、$\epsilon_R$ は、$R$ の埋め込み。$t'$ は、$o$、$g$、$\varphi$、$F$、$w$、$w'$ によらない。
+\end{lemma}
+
 \begin{interpretation}[二段ほどくと、上の列の二本の持ち上げ]\label{lem:ss-double}
 （Lean の定理 \lean{ThetaLift.Seesaw.DoubleLiftData.exists_unfoldBesselStageFromForm_eq_algFormCoeff_of_integrated}（一般の段。データによらない）、\lean{AdmissibleData.exists_evenStageSourceCoefficient}（偶数の段の係数）、\lean{AdmissibleData.exists_terminalBesselCoefficient}（頂上）を合わせて読んだ形。Lean に、この形の、一つの宣言は無い。）
 $t$、$(\xi_k)_k$、$i \le \varrho$、$x \in H_{2i+2,\infty}$ を固定する。線形形式 $l \in V_{2i+2}^{\vee}$ があって、すべての $\psi \in \mathrm{Tm}$、$\varphi \in \mathcal{A}_X$、$y = (y_k)_k$、$h$ について
@@ -4365,6 +4382,43 @@ $j \le 2\varrho + 1$ について、有限集合 $\Omega_j \subset H_{j,f}/J_j$ 
 \]
 \end{enumerate}
 \end{definition}
+
+\begin{lemma}[切り口の積分と、重みつきの和の反復（抽象的な形）]\label{lem:ss-sum-abstract}
+\leanhead{\lean{ThetaLift.Seesaw.pairing_eq_iteratedCutIntegral_mul_weightedCutSum}、\lean{ThetaLift.Seesaw.iteratedCutIntegral}、\lean{ThetaLift.Seesaw.weightedCutSum}}{AutomorphicTheory/ThetaLift/Weil/IteratedCutIntegrals.lean、AutomorphicTheory/ThetaLift/Weil/WeightedCutSums.lean}
+$m \in \mathbb{N}$ とし、$i < m$ ごとに、集合 $A_i$、$Q_i$、$Z_i$ を取る。次のものを固定する：点 $\xi_0 \in \prod_iA_i$、$q_0 \in \prod_iQ_i$、数 $c_0 \in \mathbb{C}$、$i < m$ ごとの、汎関数 $\int_i : \mathbb{C}^{A_i} \to \mathbb{C}$、有限集合 $\Omega_i \subset Q_i$ と重複度 $\mu_i : Q_i \to \mathbb{N}$、関数 $P_i : Z_i \to \mathbb{C}$、述語 $\mathrm{Fac}_i(z, a, S)$（$z \in Z_i$、$a : \prod_jA_j \to \mathbb{C}$、$S : \prod_jQ_j \to \mathbb{C}$）、写像 $\tau_i : Z_{i+1} \to Z_i$。$a$ について
+\[
+  I_0(a) = c_0\cdot a(\xi_0),\qquad I_{k+1}(a) = I_k\Bigl(\xi \mapsto \textstyle\int_{k+1}\bigl(x \mapsto a(\xi[k{+}1 := x])\bigr)\Bigr)
+\]
+と置く（$\xi[k{+}1 := x]$ は、$\xi$ の $k + 1$ 番めの成分を $x$ に替えたもの）。$k < m$ とし、次の三つを仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\mathrm{Fac}_0(z, a, S)$ なら、$P_0(z) = c_0\cdot a(\xi_0)\cdot\sum_{q \in \Omega_0}\mu_0(q)\,S(q_0[0 := q])$。
+\item $i + 1 \le k$ なら、$P_{i+1}(z) = P_i(\tau_i z)$。
+\item $i + 1 \le k$ で、$\mathrm{Fac}_{i+1}(z, a, S)$ なら、$\mathrm{Fac}_i\bigl(\tau_i z,\ \xi \mapsto \int_{i+1}(x \mapsto a(\xi[i{+}1 := x])),\ c \mapsto \sum_{q \in \Omega_{i+1}}\mu_{i+1}(q)\,S(c[i{+}1 := q])\bigr)$。
+\end{enumerate}
+このとき、$\mathrm{Fac}_k(z, a, S)$ なら
+\[
+  P_k(z) \;=\; I_k(a)\cdot\textstyle\sum^{\Omega}_{k+1}S,\qquad \textstyle\sum^{\Omega}_{k+1}S = \displaystyle\sum_{q_0' \in \Omega_0}\cdots\sum_{q_k' \in \Omega_k}\mu_0(q_0')\cdots\mu_k(q_k')\,S\bigl(q_0[0 := q_0', \dots, k := q_k']\bigr) .
+\]
+\end{lemma}
+
+\begin{lemma}[テータ持ち上げの鎖の周期（切り口の積分と、重みつきの和）]\label{lem:ss-sum-chain}
+\leanhead{\lean{ThetaLift.Seesaw.pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_thetaLiftChain}、\lean{ThetaLift.Seesaw.PositiveStageCuts}}{AutomorphicTheory/ThetaLift/Seesaw/ChainPeriods.lean}
+$(V_j)_{j \le m+1}$ をエルミート空間の列、$j \le m$ ごとに、$V_j$ の次数付け $\mathsf{Y}_j$ を取り、$V_{m+1}$ の次数付け $\mathsf{Y}'$（弦の長さ $0$）を取る。$(\alpha_j)_j$ を指標の列、$(\phi_j)_j$ をシュワルツ関数の列、$(J_j)_j$ をレベルの列、$H$ を、$J_0 \le H \le J^\circ$ である部分群とする。次を仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 隣り合う次数付けの定数は等しい。
+\item $j \le m$ で、核 $\theta_j$ と $\phi_j$ は、型 $\kappa_j$ の形式を型 $\kappa_{j+1}$ の形式に送り、転置の核と $\phi_j$ は、共役の型で、逆向きに送る。
+\item $\phi_0$ は、実の素点のベクトル $v_0$ と、有限素点のシュワルツ関数 $f_0$ から作ったもので、$f_0$ は $J_0$ の作用で不変。
+\item 素点の有限集合 $Q$、イデール $q$、段ごとの切り落としの関数 $\beta_j$、正の段の切り口 $T$（$j + 1 \le m$ ごとに、類の有限集合）が与えられていて、$T$ の各段は、整で有界な軌道の被覆である。
+\item 最初の段で、$y_0 \in H$ なら、軌道は有界である。
+\item 段 $j \to j + 1$ で、軌道が有界で、弦に沿った定数項と、ほどいた段の関数が、どちらも $0$ でなければ、次の段の、次数付けられた格子は、格子の上界を満たす。
+\item $z$ を $V_{m+1}$ の上の（共役の型の）形式、$a$ を $\xi = (\xi_j)_j$ の関数、$S$ を、類の組の関数とし、すべての $\xi$ と、$y_0 \in H$、$y_{m+1} = 1$ である $y$ について、$m$ 段までほどいた関数と $z$ の積の、$\mathsf{Y}'$ のベッセルの群の上の積分が、$a(\xi)\cdot S\bigl((y_jJ_j)_j\bigr)$ に等しい。
+\end{enumerate}
+このとき
+\[
+  \int_{[G(V_{m+1})]}z\cdot\theta^{\mathrm{low}}_m\circ\cdots\circ\theta^{\mathrm{low}}_0(\mathcal{P}) \;=\; I_m(a)\cdot\textstyle\sum^{\Omega}_{m+1}S .
+\]
+$\theta^{\mathrm{low}}_j = [J^\circ : J_j]\cdot\theta_j(\phi_j)$、$\mathcal{P}$ は、ポアンカレ級数の形の源の形式、$I_m$ は、補題~\ref{lem:ss-sum-abstract} の反復で、$c_0 = [J^\circ : H]$、$\xi_0$ は、$0$ 番めが $g_0$、ほかが $1$ の点、$\int_j$ は、$\mathsf{Y}_j$ の切り口の積分（切り落とし $\beta_j$）。$\sum^{\Omega}_{m+1}$ は、切り口 $T$ の点（$0$ 番めは $H$ の類）と重複度についての和。
+\end{lemma}
 
 \begin{interpretation}[外の変数についての積分は、類についての有限和]\label{lem:ss-sum}
 （Lean の定理 \lean{ThetaLift.Seesaw.pairing_eq_iteratedCutIntegral_mul_weightedCutSum}（抽象的な帰納法）と \lean{ThetaLift.Seesaw.pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_thetaLiftChain}（テータ持ち上げの鎖への当てはめ。頂上の段）を、下の列のデータで読んだ形。関係する宣言：\lean{ThetaLift.Seesaw.iteratedCutIntegral}、\lean{UnitaryGroups.Grading.integral_mul_firstLift_besselRieszMap}。Lean に、この形の、一つの宣言は無い。）
