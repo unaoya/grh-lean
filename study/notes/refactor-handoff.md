@@ -4231,6 +4231,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 署名の案を、先に出してほしい（#79 は、データ側の定理の新しい署名と、主不等式の側で比べを呼ぶ一行も）。
 
+
+### D の、その 3 の案（#61・#66・#68）への返事（2026-12-08）
+
+| # | 判定 | 直す点 |
+|---|---|---|
+| 61（比較作用素の四項） | 直して通す | 方向はよい（四項 gl_j + car + gl_j/2 + frame を段ごとに残し、11/4 は主不等式の `normalizedVolumeLogCost_le` で一度だけ）。(1) 四項の値と、11/4 との比べは、一般の層（D なし）に置き、OperatorHeight.lean:327 の結論を、その値で書く。D の版は、当てはめの略記だけに。(2) 主張の変わる宣言の一覧を、先に出す（`chainReciprocalArchLogBound`、二つの積の補題、Rallis の出口、`chainReciprocalLogBound_add_sum_le_of_level_and_weights`、`liftDeterminantRatioLogError`、定理 C の結論など、十前後の見込み）。(3) 一様の値（一般の版と D の版）は、使い手が無くなったら外す。#30（定理 C を共体積の形に）と同時に入れると、手間が少ない |
+| 66（真空点の主な対の逆数） | 通す | なし。任意：名前の `spec` を外し、`…_one_ne_zero` と `norm_map_…_one_le` の二つに分ける |
+| 68（`normalizedHeckeValueReciprocal` の名前） | 直して通す | 別の形を勧める：**積だけを定義**にし（ヘッケ値の逆数の積）、`(normQ ^ e)⁻¹ * (…) ^ 2` は、主張の中に式で書く（もとの定義と rfl で一致することは確かめた）。名前が短くなり、補題の名前（案のままだと 55 字）も読める。案のままにする時は：(1) 定義の名前を含む補題二つ（`…_mul_exchangeProd`、`norm_padic_…_le`）の改名を足す。(2) `modulusNormPow` より、コードの欄 `ϑ.normQ` に合わせて `normQPow` |
+
+三つとも、見る版 grh-view で確かめた（study/private/par/for-main/sigD3/ の Check61・Check66・Check68。#61 は、一般の形と D の版の、値と比べの補題を証明まで。段ごとの値での比較作用素族の定理（226 行）と、主不等式で 3T を 11/4·T に替える所は、D の申告のまま）。根拠は REVIEW_D_doc3_20261208.md。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
