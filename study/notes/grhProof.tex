@@ -965,6 +965,8 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 主不等式の $\mathrm{rem}$ を剰余で書き直し（補題~\ref{lem:rem}）、$R_{d,q_0}(x)$ の上からの評価（系~\ref{cor:Rx}）にする。補題~\ref{lem:rem} は、データを取らない形で、Lean に在る（データへの当てはめは、式~\eqref{eq:rem-data}）。
 %% END RMVC
 
+\subsubsection{$\mathrm{rem}$ は、剰余で書ける}\label{sec:rem-identity}
+
 %% BLOCK id=6EAG kind=thm topic=rem-identity
 %%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq uses=B2Y7 basis=lean-proof collated=snap-20261207-5
 \begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:rem}\label{lem:MI-remeq}
@@ -996,21 +998,90 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 \end{interpretation}
 %% END YV01
 
-%% BLOCK id=F46J kind=interp role=main topic=rem-identity
-%%   basis=reading collated=snap-20261205-1
-\begin{interpretation}[$\mathrm{rem}$ に剰余だけが残る理由]\label{int:rem-only}
-$s_{\mathrm{main}}$ は、$\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)$ の主項（$\log x$、$\log x_1$、$c_{d,1}$ の項）に、ちょうど等しくなるように、定義してある（段 6 と段 7）。だから、$\mathrm{rem}$ には、剰余だけが残る。二つの点 $x$、$x_1$ と、二つの法 $q_0$、$1$ が出てくるのは、重さが二つの値（$\Phi_b$ で $a/x$、ほかで $a/x_1$）を取り、$\Phi_b$ の補正を受けるのが、類 $1 \bmod q_0$ の $n$ だけだからである（段 1〜4）。
+\subsubsection{$\mathrm{rem}$ と $s_{\mathrm{main}}$ の読み方}\label{sec:stage-rem-reading}
 
-\textbf{$b$ の素点の重さ $b$ が、「法 $q_0$ で $1$ の類の、$x$ までの、重み $\lambda_{d,q_0}$ の付いた素数べき」を選び出す仕掛け}になっている。それ以外の重さ $a/x_1$ は、$x_1$ までの全体の和を与える。文中の段は、補題~\ref{lem:rem} の証明（\ref{sec:rem-words-proof}）の段である。
+%% BLOCK id=N9KM kind=link topic=guide
+%%   basis=reading collated=snap-20261205-1
+\noindent 定義~\ref{def:quantities} の量のうち、$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$\mathrm{rem}$ を、この順に読む。三つは、もとの問題（算術級数の中の素数の分布。\ref{sec:error-term}）を、この構成の言葉に書いたものである。$\mathrm{main}$ の読み方は、解釈~\ref{int:MI-main-vs-smain}。
+%% END N9KM
+
+%% BLOCK id=2FJY kind=interp role=main topic=sfin-classes
+%%   lean=weightedPrimeSum
+%%   uses=9RF9,RSWB basis=hand-calc collated=snap-20261205-2
+\begin{interpretation}[$s_{\mathrm{fin}}$ は、何を数えるか：どの類を、どこまで]\label{int:MI-excess}\label{int:MI-excess-classes}
+\textbf{重みを付けた和。}リーマンのゼータ関数の場合に、$\pi(x)$ の代わりに $\psi(x) = \sum_{n \le x}\Lambda(n)$ を使うのと同じ理由で、素数を $\Lambda$ の重みで数え、さらに $1/\nu - 1/y$ の重みを付けた、長さ $y$ の和を使う。$s_{\mathrm{fin}}$ は、はじめから、この形である：$y = a/w$ と置くと
+\[
+  \sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w\Bigr)_+ \;=\; a\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr) .
+\]
+$1/\nu$ の重みが付くので、個数での $\sqrt{x}$ は、この和では $x^{-1/2}$ に当たる。$(a/\nu - w)_+$ は、長い行（高さ $1$ の列 $a$ 本）の割り切れ方から、相手の素点の列の本数 $w$ を引いたものを、$\nu$ ごとに数えたもので、構成から出てくる（列の言葉は、解釈~\ref{int:MI-young-count}）。和の変数 $\nu$ は自然数だが、$\Lambda_K(\nu)$ は素数の冪でだけ $0$ でないので、実質は、素数を動く。$a$ は、全体に掛かる因子で、和が届く\textbf{長さ}は $y = a/w$ である。個数 $\pi(x; q, c)$ は、証明のどこにも出てこない。
+
+\textbf{簡単な場合の絵：一つの類だけ短く、ほかは長く数える。}$\mathrm{pl}(\nu) \in (\mathbb{Z}/q_1)^\times \cong \Phi$ は、$\nu$ が、$q_1$ を法として、どの類にいるかを測る。話を簡単にするため、$q_1 = q_0 = q$、$\Phi_a = \{1\}$、$\Phi_b = \{-1\}$ の場合を考え、$\tau = 1$ とする。行き先 $\tau' = \mathrm{pl}(-\nu)$ は「$-\nu$ の類」で、重さは、$\nu \equiv 1 \bmod q$ なら $w = b$（長さ $a/b = x$）、それ以外なら $w = a/x_1$（長さ $x_1$）。だから
+\[
+  s_{\mathrm{fin}}(a, 1) \;=\; a\Bigl[\ \underbrace{\sum_{\substack{\nu \le x \\ \nu \equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1x\Bigr)}_{\text{類 } 1 \text{ の素数。長さ } x \text{ まで}} \;+\; \underbrace{\sum_{\substack{\nu \le x_1 \\ \nu \not\equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1{x_1}\Bigr)}_{\text{ほかの類の素数。長さ } x_1 \text{ まで}}\ \Bigr] .
+\]
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{重さ $w$ は、類ごとに、どこまで数えるかを決めている。}重さが大きい類（$b$）は短く、小さい類（$a/x_1$）は長く数える。$b$ の素点が「知りたい類」の印で、$x_1$ は「ズレを、選び方で小さくできる長さ」である。
+\item \textbf{$x_1$ は、$x$ より、ずっと大きい}（$x_1 \ge x^{10^6}$）。$x_1$ の役割は、解釈~\ref{int:x1-role}。
+\item \textbf{分からないのは、類 $1$ を、長さ $x$ まで数えた部分だけである。}ここに、均等からのズレが見える。
+\end{itemize}
+$-\nu$ のマイナスのため、「$\nu \equiv 1$」が「$\Phi_b \equiv -1$」に対応する。マイナスは、正規形の相手の素点が、フロベニウスと複素共役の合成で決まることから出る（解釈~\ref{int:sfin-birth} の (2)）。
 \end{interpretation}
-%% END F46J
+%% END 2FJY
+
+%% BLOCK id=K520 kind=interp role=main topic=smain-reading
+%%   lean=mainPrimeSum,re_logDerivMean_one,chowlaSelbergConst,sum_classOne_weightedPrimeSum_sub_logMean_eq
+%%   uses=9RF9,2FJY basis=hand-calc collated=snap-20261207-5
+\begin{interpretation}[$s_{\mathrm{main}}$ は、平均の主項]\label{int:MI-excess-shift}
+\textbf{$\tau$ は、ずらしである。}一般には、和を、行き先の素点 $\tau' = \mathrm{pl}(-\nu)\tau$ で分ける：
+\[
+  s_{\mathrm{fin}}(a, \tau) \;=\; \sum_{\tau' \in \Phi}\ \sum_{\substack{\nu \le a/w(\tau') \\ \mathrm{pl}(-\nu)\tau = \tau'}}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w(\tau')\Bigr) .
+\]
+$\tau$ は、重さの配置を、$\tau$ だけずらす：$\tau$ を変えると、「短く数える類」が、別の類に移る。
+
+\textbf{$s_{\mathrm{main}}$ は、$\tau$ についての平均の主項である。}$\tau$ を $\Phi$ の全体で動かすと、$\nu$ ごとに、行き先 $\tau'$ も $\Phi$ の全体を、ちょうど一回ずつ動くので、類の条件が消える。$Y = a/w(\tau')$ として、$\sum_{\nu \le Y}\Lambda_K(\nu)/\nu \approx \log Y - C$、$\sum_{\nu \le Y}\Lambda_K(\nu) \approx Y$（$\Lambda_K = \Lambda\cdot(1 - \chi_K)$ の平均は $1$。$\sum\Lambda(\nu)/\nu \approx \log Y - \gamma$、$\sum\chi_K(\nu)\Lambda(\nu)/\nu \to -L'/L(1, \chi_K)$ なので、定数は $-C$。$C$ はチョウラ・セルバーグの定数。解釈~\ref{int:MI-symbols}。書き手の計算）から
+\[
+  \frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;\approx\; \frac1f\sum_{\tau' \in \Phi}a\bigl(\log a - \log w(\tau') - 1 - C\bigr) \;=\; a\Bigl(\log a - \frac1f\sum_{\tau' \in \Phi}\log w(\tau') + c_{d,1}\Bigr) \;=\; s_{\mathrm{main}} .
+\]
+$\tfrac1f\sum_{\tau'}\log w(\tau') = \log\bar{w}$ は、重さの幾何平均の対数である。つまり、$s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、出発点 $\tau$ についての平均の主項で、「素数が、$q_1$ を法とする類に、均等に分布している」と仮定した時の値でもある。$\tau$ によらない。Lean の注釈は、「$\Phi_a$ での平均の主項」と言う：$\#\Phi_a\cdot s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)$ は等式で（補題~\ref{lem:MI-remeq} の \lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq} の証明の段。private の補題 \texttt{card\_mul\_weightedLogMean\_of\_two\_values}）、右辺が、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項である。$\Phi$ の全体での平均と、主項は同じになる（書き手の計算）。
+\end{interpretation}
+%% END K520
+
+%% BLOCK id=D8X5 kind=interp role=main topic=rem-reading
+%%   uses=9RF9,K520,6EAG basis=hand-calc collated=snap-20261205-1
+\begin{interpretation}[$\mathrm{rem}$ は、$\Phi_a$ で足したズレ。主な項は $R_{d,q_0}(x)$]\label{int:MI-rem-reading}
+\textbf{$\mathrm{rem}$ は、$\Phi_a$ から出発した時の、平均からのズレである。}$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。$\Phi$ の全体で足せば、ズレは打ち消す（解釈~\ref{int:MI-excess-shift}）。$\Phi_a$ だけで足すのは、長さ $a$ の行を持つのが $\tau \in \Phi_a$ だけで、構成が出す和が、はじめから $\Phi_a$ についての和だからである。
+
+\textbf{足すと、$q_0$ を法とする類だけの話になる。}$\tau \in \Phi_a$（$\equiv 1 \bmod q_0$）と、$\tau' \in \Phi_b$（$\equiv -1 \bmod q_0$）について、$\mathrm{pl}(-\nu)\tau = \tau'$ なら $\nu \equiv 1 \bmod q_0$。逆に、$\nu \equiv 1 \bmod q_0$ と $\tau' \in \Phi_b$ を決めると、$\tau = \mathrm{pl}(-\nu)^{-1}\tau' \in \Phi_a$ が一つ決まる。だから、$\tau \in \Phi_a$ と $\tau' \in \Phi_b$ についての二重の和は、$\nu \equiv 1 \bmod q_0$ についての一つの和の、$\#\Phi_b$ 倍になる。$q_1$ を法とする細かい類は、足すと消える。
+
+\textbf{主な項は $R_{d,q_0}(x)$。}補題~\ref{lem:MI-remeq}（データでの形は解釈~\ref{int:MI-remeq-data}）で、$\mathrm{rem}$ は、剰余 $R_{d,q_0}(x)$、$R_{d,q_0}(x_1)$、$R_{d,1}(x_1)$ で書ける。主な項は $R_{d,q_0}(x)$：解釈~\ref{int:MI-excess-classes} の絵の、「類 $1$ を、長さ $x$ まで数えた部分」のズレである。長さ $x_1$ の項は、$\#\Phi_b$ で割ると、括弧 $R_{d,q_0}(x_1) - Q\,R_{d,1}(x_1)$（$Q = \#\Phi_a/\#\Phi_b$）の形でまとまって残り、主不等式の後で、$x_1$ を選んで小さくする。
+
+\textbf{補題の証明との対応。}補題~\ref{lem:rem} の証明（\ref{sec:rem-words-proof}）の段 1〜4 が、類と長さの分け方（解釈~\ref{int:MI-excess-classes} と、上の「足すと、$q_0$ を法とする類だけの話になる」）に、段 6 と段 7 が、$s_{\mathrm{main}}$ が主項に等しいこと（解釈~\ref{int:MI-excess-shift}）に当たる。だから、$\mathrm{rem}$ には、剰余だけが残る。
+
+\textbf{記号の役目のまとめ。}
+\begin{center}\small
+\begin{tabular}{@{}p{0.25\linewidth}p{0.67\linewidth}@{}}
+\toprule
+記号 & 役目 \\
+\midrule
+$b$ の素点 $\Phi_b$ & 「短く数える類」の印。長さ $x = a/b$ \\
+それ以外の素点 & 「長く数える類」。長さ $x_1$（ここは、もう分かっている） \\
+$\tau$ & 印の配置の、ずらし。一つの類を選ぶのではない \\
+$s_{\mathrm{main}}$ & $\Phi_a$ についての平均の主項（基準線。足して引く） \\
+$\mathrm{rem}$ & $\tau \in \Phi_a$ で足したズレ。主な項は $R_{d,q_0}(x)$。見る類は、$q_1$ でなく、$q_0$ を法として $1$ の類 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{interpretation}
+%% END D8X5
 
 %% BLOCK id=NGGH kind=interp role=main topic=x1-role
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[$x_1$ の役割]\label{int:x1-role}
-評価したいのは、点 $x$ での剰余 $R_{d,q_0}(x)$ である。$x_1$ での剰余は、片づける相手で、$x_1$ は、主不等式の証明の側の都合で入る数である。$x_1$ は、$\Phi_b$ の外の重さ $a/x_1$ を決め、その重さは、小さすぎても大きすぎてもいけない（下の注意~\ref{rem:x1-conditions}）ので、$x_1$ は、$x$ と $b$ の間の尺度になる。結果として、$\Phi_b$ の $\#\Phi_b$ 個の素点では、類 $1 \bmod q_0$ の $n$ を長さ $x$ まで、残りの素点では、全部の $n$ を長さ $x_1$ まで数えることになる（証明の段 1〜4）。差し引きすると、全部の $n$ を $x_1$ まで数える分が $R_{d,1}(x_1)$、類 $1$ の $n$ についての「$x$ まで」と「$x_1$ まで」の差の補正が $R_{d,q_0}(x)-R_{d,q_0}(x_1)$ である。
+評価したいのは、点 $x$ での剰余 $R_{d,q_0}(x)$ である。$x_1$ での剰余は、片づける相手で、$x_1$ は、主不等式の証明の側の都合で入る数である。$x_1$ は、$\Phi_b$ の外の重さ $a/x_1$ を決め、その重さは、小さすぎても大きすぎてもいけない（下の注意~\ref{rem:x1-conditions}）ので、$x_1$ は、$x$ と $b$ の間の尺度になる。数え方（類 $1 \bmod q_0$ を長さ $x$ まで、ほかを長さ $x_1$ まで）は、解釈~\ref{int:MI-excess-classes}。長さ $x_1$ まで数えた和のズレは、知りたい量ではない。主不等式の後で、$x_1$ を選んで小さくする（比 $Q = \#\Phi_a/\#\Phi_b$ を先に決め、$x_1$ を窓の中から選ぶ。\bref{sec:inputs-data-window}）。差し引きすると、全部の $n$ を $x_1$ まで数える分が $R_{d,1}(x_1)$、類 $1$ の $n$ についての「$x$ まで」と「$x_1$ まで」の差の補正が $R_{d,q_0}(x)-R_{d,q_0}(x_1)$ である。
 \end{interpretation}
 %% END NGGH
+
+\subsubsection{データごとの片側の上界}\label{sec:data-bound}
 
 %% BLOCK id=WP87 kind=thm topic=data-bound
 %%   lean=Data.primeRemainder_le
@@ -1036,100 +1107,6 @@ $s_{\mathrm{main}}$ は、$\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)$ の主�
 %%   uses=WP87,GABB basis=reading collated=snap-20261205-3
 系~\ref{cor:Rx} の上界で、主不等式の四つの数 $a$、$b$、$f$、$m$ のうち、強さを決めるのは $m$ だけである：$a$ は割り算で消え、$f$ も、ほぼ消え（比 $Q$ が残る）、$b$ は $(\log b)^5$ の損として残る。詳しくは、整数の点での評価（命題~\ref{prop:int}）の後の解釈~\ref{rem:four-numbers}。
 %% END FG7X
-
-\subsubsection{$\mathrm{rem}$ と $s_{\mathrm{main}}$ の読み方}\label{sec:stage-rem-reading}
-
-%% BLOCK id=N9KM kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-\noindent 定義~\ref{def:quantities} の量を、(2) $s_{\mathrm{fin}}$、(4) $s_{\mathrm{main}}$、(5) $\mathrm{rem}$、(3) $\mathrm{main}$ の順に読む。$s_{\mathrm{fin}}$、$s_{\mathrm{main}}$、$\mathrm{rem}$ は、もとの問題（算術級数の中の素数の分布）を、この構成の言葉に書いたものである。示したいのは、$q$ と素な類の、$x$ 以下の素数の分布の、均等な場合からのズレが、$\sqrt{x}$ の程度であること（一般リーマン予想と同値。ディリクレの定理と、算術級数の素数定理は、知られた定理。一般リーマン予想を仮定しない上界は、$x\exp(-c\sqrt{\log x})$ の程度）で、その背景は、\bref{sec:error-term} に在る。
-%% END N9KM
-
-%% BLOCK id=2FJY kind=interp role=main topic=sfin-classes
-%%   lean=weightedPrimeSum
-%%   uses=9RF9,RSWB basis=hand-calc collated=snap-20261205-2
-\begin{interpretation}[$s_{\mathrm{fin}}$ は、何を数えるか：どの類を、どこまで]\label{int:MI-excess}\label{int:MI-excess-classes}
-\textbf{重みを付けた和。}リーマンのゼータ関数の場合に、$\pi(x)$ の代わりに $\psi(x) = \sum_{n \le x}\Lambda(n)$ を使うのと同じ理由で、素数を $\Lambda$ の重みで数え、さらに $1/\nu - 1/y$ の重みを付けた、長さ $y$ の和を使う。$s_{\mathrm{fin}}$ は、はじめから、この形である：$y = a/w$ と置くと
-\[
-  \sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w\Bigr)_+ \;=\; a\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr) .
-\]
-$1/\nu$ の重みが付くので、個数での $\sqrt{x}$ は、この和では $x^{-1/2}$ に当たる。$(a/\nu - w)_+$ は、長い行（高さ $1$ の列 $a$ 本）の割り切れ方から、相手の素点の列の本数 $w$ を引いたものを、$\nu$ ごとに数えたもので、構成から出てくる（列の言葉は、解釈~\ref{int:MI-young-count}）。和の変数 $\nu$ は自然数だが、$\Lambda_K(\nu)$ は素数の冪でだけ $0$ でないので、実質は、素数を動く。$a$ は、全体に掛かる因子で、和が届く\textbf{長さ}は $y = a/w$ である。個数 $\pi(x; q, c)$ は、証明のどこにも出てこない。
-
-\textbf{簡単な場合の絵：一つの類だけ短く、ほかは長く数える。}$\mathrm{pl}(\nu) \in (\mathbb{Z}/q_1)^\times \cong \Phi$ は、$\nu$ が、$q_1$ を法として、どの類にいるかを測る。話を簡単にするため、$q_1 = q_0 = q$、$\Phi_a = \{1\}$、$\Phi_b = \{-1\}$ の場合を考え、$\tau = 1$ とする。行き先 $\tau' = \mathrm{pl}(-\nu)$ は「$-\nu$ の類」で、重さは、$\nu \equiv 1 \bmod q$ なら $w = b$（長さ $a/b = x$）、それ以外なら $w = a/x_1$（長さ $x_1$）。だから
-\[
-  s_{\mathrm{fin}}(a, 1) \;=\; a\Bigl[\ \underbrace{\sum_{\substack{\nu \le x \\ \nu \equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1x\Bigr)}_{\text{類 } 1 \text{ の素数。長さ } x \text{ まで}} \;+\; \underbrace{\sum_{\substack{\nu \le x_1 \\ \nu \not\equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1{x_1}\Bigr)}_{\text{ほかの類の素数。長さ } x_1 \text{ まで}}\ \Bigr] .
-\]
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{重さ $w$ は、類ごとに、どこまで数えるかを決めている。}重さが大きい類（$b$）は短く、小さい類（$a/x_1$）は長く数える。$b$ の素点が「知りたい類」の印で、$x_1$ は「ズレを、選び方で小さくできる長さ」である。
-\item \textbf{$x_1$ は、$x$ より、ずっと大きい}（$x_1 \ge x^{10^6}$）。長さ $x_1$ まで数えた和のズレは、知りたい量ではない。主不等式の後で、$x_1$ を選んで小さくする（比 $Q = \#\Phi_a/\#\Phi_b$ を先に決め、$x_1$ を窓の中から選ぶ。\bref{sec:inputs-data-window}）。
-\item \textbf{分からないのは、類 $1$ を、長さ $x$ まで数えた部分だけである。}ここに、均等からのズレが見える。
-\end{itemize}
-$-\nu$ のマイナスのため、「$\nu \equiv 1$」が「$\Phi_b \equiv -1$」に対応する。マイナスは、正規形の相手の素点が、フロベニウスと複素共役の合成で決まることから出る（解釈~\ref{int:sfin-birth} の (2)）。
-\end{interpretation}
-%% END 2FJY
-
-%% BLOCK id=K520 kind=interp role=main topic=smain-reading
-%%   lean=mainPrimeSum,re_logDerivMean_one,chowlaSelbergConst,sum_classOne_weightedPrimeSum_sub_logMean_eq,jetSize_sub_logMean_le,mul_jetSize_sub_logMean_sub_logLevel_le,stirlingLevelExcess
-%%   uses=9RF9,2FJY basis=hand-calc collated=snap-20261207-5
-\begin{interpretation}[$s_{\mathrm{main}}$ は、平均の主項：足して引く、基準の値]\label{int:MI-excess-shift}\label{int:MI-smain-where}
-\textbf{$\tau$ は、ずらしである。}一般には、和を、行き先の素点 $\tau' = \mathrm{pl}(-\nu)\tau$ で分ける：
-\[
-  s_{\mathrm{fin}}(a, \tau) \;=\; \sum_{\tau' \in \Phi}\ \sum_{\substack{\nu \le a/w(\tau') \\ \mathrm{pl}(-\nu)\tau = \tau'}}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w(\tau')\Bigr) .
-\]
-$\tau$ は、重さの配置を、$\tau$ だけずらす：$\tau$ を変えると、「短く数える類」が、別の類に移る。
-
-\textbf{$s_{\mathrm{main}}$ は、$\tau$ についての平均の主項である。}$\tau$ を $\Phi$ の全体で動かすと、$\nu$ ごとに、行き先 $\tau'$ も $\Phi$ の全体を、ちょうど一回ずつ動くので、類の条件が消える。$Y = a/w(\tau')$ として、$\sum_{\nu \le Y}\Lambda_K(\nu)/\nu \approx \log Y - C$、$\sum_{\nu \le Y}\Lambda_K(\nu) \approx Y$（$\Lambda_K = \Lambda\cdot(1 - \chi_K)$ の平均は $1$。$\sum\Lambda(\nu)/\nu \approx \log Y - \gamma$、$\sum\chi_K(\nu)\Lambda(\nu)/\nu \to -L'/L(1, \chi_K)$ なので、定数は $-C$。$C$ はチョウラ・セルバーグの定数。解釈~\ref{int:MI-symbols}。書き手の計算）から
-\[
-  \frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;\approx\; \frac1f\sum_{\tau' \in \Phi}a\bigl(\log a - \log w(\tau') - 1 - C\bigr) \;=\; a\Bigl(\log a - \frac1f\sum_{\tau' \in \Phi}\log w(\tau') + c_1\Bigr) \;=\; s_{\mathrm{main}} .
-\]
-$\tfrac1f\sum_{\tau'}\log w(\tau') = \log\bar{w}$ は、重さの幾何平均の対数である。つまり、$s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、出発点 $\tau$ についての平均の主項で、「素数が、$q_1$ を法とする類に、均等に分布している」と仮定した時の値でもある。$\tau$ によらない。Lean の注釈は、「$\Phi_a$ での平均の主項」と言う：$\#\Phi_a\cdot s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)$ は等式で（補題~\ref{lem:MI-remeq} の \lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq} の証明の段。private の補題 \texttt{card\_mul\_weightedLogMean\_of\_two\_values}）、右辺が、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項である。$\Phi$ の全体での平均と、主項は同じになる（書き手の計算）。
-
-\textbf{構成からは出てこない。勘定の中で、足して引く、基準の値である。}$s_\infty$ と $s_{\mathrm{fin}}$ は、jet の評価（ヤング図形の行ごとの、大きさと割り切れ方）から出る。$s_{\mathrm{main}}$ は、そこには出ない。Lean で $s_{\mathrm{main}}$ を使うのは、次の三か所だけである。
-\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{$\mathrm{rem}$ の定義}（\lean{AdmissibleData.totalRemainder}）と、それを素数の和の剰余で書く補題（\lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq}）。数論の側。
-\item \textbf{超過の評価}（\lean{jetSize_sub_logMean_le}、\lean{mul_jetSize_sub_logMean_sub_logLevel_le}）。スターリングと、$p_N$ の窓。
-\item \textbf{定理 A(a) の、大きさの上界の書き直し}（\lean{stirlingLevelExcess}）。長い行の分を
-\[
-  m\sum_{\tau \in \Phi_a}\bigl(s_\infty(a) - s_{\mathrm{fin}}(a, \tau)\bigr) \;=\; \underbrace{\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)}_{\text{超過。}a\log p_N\text{ と打ち消す}} \;-\; m\cdot\mathrm{rem}
-\]
-と分ける。$s_{\mathrm{main}}$ は、右辺で、足して引いているだけである。
-\end{enumerate}
-だから、$s_{\mathrm{main}}$ は、「長い行の分のうち、どこまでを $p_N$ で消し、どこからをズレとして残すか」の、切り分けの線である。線の引き方を変えても、(3) の左辺は変わらない。$s_{\mathrm{main}}$ を、平均の主項に取ってあるのは、残りの $\mathrm{rem}$ の主な項が $R_{q_0}(x)$ になり、残りが剰余（$R_{q_0}(x_1)$、$R_1(x_1)$）だけになるようにするためである（補題~\ref{lem:MI-remeq}。$\log x$、$\log x_1$ の主項は、残らない）。
-\end{interpretation}
-%% END K520
-
-%% BLOCK id=D8X5 kind=interp role=main topic=rem-reading
-%%   uses=9RF9,K520,6EAG basis=hand-calc collated=snap-20261205-1
-\begin{interpretation}[$\mathrm{rem}$ は、$\Phi_a$ で足したズレ。主な項は $R_{q_0}(x)$]\label{int:MI-rem-reading}
-\textbf{$\mathrm{rem}$ は、$\Phi_a$ から出発した時の、平均からのズレである。}$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。$\Phi$ の全体で足せば、ズレは打ち消す（解釈~\ref{int:MI-excess-shift}）。$\Phi_a$ だけで足すのは、長さ $a$ の行を持つのが $\tau \in \Phi_a$ だけで、構成が出す和が、はじめから $\Phi_a$ についての和だからである。
-
-\textbf{足すと、$q_0$ を法とする類だけの話になる。}$\tau \in \Phi_a$（$\equiv 1 \bmod q_0$）と、$\tau' \in \Phi_b$（$\equiv -1 \bmod q_0$）について、$\mathrm{pl}(-\nu)\tau = \tau'$ なら $\nu \equiv 1 \bmod q_0$。逆に、$\nu \equiv 1 \bmod q_0$ と $\tau' \in \Phi_b$ を決めると、$\tau = \mathrm{pl}(-\nu)^{-1}\tau' \in \Phi_a$ が一つ決まる。だから、$\tau \in \Phi_a$ と $\tau' \in \Phi_b$ についての二重の和は、$\nu \equiv 1 \bmod q_0$ についての一つの和の、$\#\Phi_b$ 倍になる。$q_1$ を法とする細かい類は、足すと消える。
-
-\textbf{主な項は $R_{q_0}(x)$。}補題~\ref{lem:MI-remeq}（データでの形は解釈~\ref{int:MI-remeq-data}）で、$\mathrm{rem}$ は、剰余 $R_{q_0}(x)$、$R_{q_0}(x_1)$、$R_1(x_1)$ で書ける。主な項は $R_{q_0}(x)$：解釈~\ref{int:MI-excess-classes} の絵の、「類 $1$ を、長さ $x$ まで数えた部分」のズレである。長さ $x_1$ の項は、$\#\Phi_b$ で割ると、括弧 $R_{q_0}(x_1) - Q\,R_1(x_1)$（$Q = \#\Phi_a/\#\Phi_b$）の形でまとまって残り、主不等式の後で、$x_1$ を選んで小さくする。
-
-\textbf{記号の役目のまとめ。}
-\begin{center}\small
-\begin{tabular}{@{}p{0.25\linewidth}p{0.67\linewidth}@{}}
-\toprule
-記号 & 役目 \\
-\midrule
-$b$ の素点 $\Phi_b$ & 「短く数える類」の印。長さ $x = a/b$ \\
-それ以外の素点 & 「長く数える類」。長さ $x_1$（ここは、もう分かっている） \\
-$\tau$ & 印の配置の、ずらし。一つの類を選ぶのではない \\
-$s_{\mathrm{main}}$ & $\Phi_a$ についての平均の主項（基準線。足して引く） \\
-$\mathrm{rem}$ & $\tau \in \Phi_a$ で足したズレ。主な項は $R_{q_0}(x)$。見る類は、$q_1$ でなく、$q_0$ を法として $1$ の類 \\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{interpretation}
-%% END D8X5
-
-%% BLOCK id=7YXE kind=interp role=summary topic=quantities
-%%   lean=weightedPrimeSum uses=9RF9
-%%   basis=reading collated=snap-20261205-1
-\begin{interpretation}[$s_{\mathrm{fin}}$ と $\mathrm{rem}$ の読み方]\label{int:sfin}
-$s_{\mathrm{main}}$ は、$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau)$ の平均の主項（期待値）である。$s_{\mathrm{fin}}(y,\tau)$ は、主不等式の証明の中では、有限素点での割り切れ方の勘定から来る量で、無限素点での大きさと、積公式の中で比べられる（\bref{83T9}、\bref{LT88}、\bref{K4DN}）。$\mathrm{rem}$ は、$s_{\mathrm{fin}}(a,\tau)$ の、主項 $s_{\mathrm{main}}$ からのずれの合計で、主不等式は、それを上から抑える。記号の読み方（$s_\infty$、$s_{\mathrm{fin}}$、$\Omega$）は、\bref{48QN}。Lean の名前は、$s_{\mathrm{fin}}$ が \lean{weightedPrimeSum}（重み付きの素数の和）。
-\end{interpretation}
-%% END 7YXE
 
 \subsection{入力：データの存在と、窓の補題}\label{sec:inputs-data-window}
 
@@ -2222,7 +2199,7 @@ $W = F(1)\,w(1) = F(\xi_\iota)\,w(\xi_\iota)$ を、無限素点では左の書�
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{この章は、定義と、その読み（解釈）である。}Lean の定義は、定義の環境の中だけ。ヤング図形の行の長さ $\ell_{\tau,i}(n_j)$ の式は、Lean の定義の場合分けから、手で書き直したもの（定義~\ref{sub:def:forms} の中に注記がある）。符号の個数の表（定義~\ref{def:MI-spaces}）は、(3) の式から、手で数えたものである。
 \item \textbf{Lean の補題であるもの}：主項の等式（解釈~\ref{int:MI-excess-shift}）は、補題~\ref{lem:MI-remeq}（\lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq}）の証明の中の段（private の補題 \texttt{card\_mul\_weightedLogMean\_of\_two\_values}）。
-\item \textbf{Lean の全体を検索して確かめたもの}：$s_{\mathrm{main}}$ の出てくる場所（三つのファイル。解釈~\ref{int:MI-excess-shift}）。
+\item \textbf{Lean の全体を検索して確かめたもの}：$s_{\mathrm{main}}$ の出てくる場所（三つのファイル。解釈~\ref{int:MI-smain-where}）。
 \item \textbf{書き手の手の計算と読み}：量の意味（解釈~\ref{int:MI-excess}〜\ref{int:MI-main-vs-smain}）。
 \item \textbf{当てはめ}（\ref{sec:MI-application}）：設定の注の「$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整」が、$Y_m$ のレベルが十分小さいことから出ることは、その欄の証明を読んだ。(H2) の誤差の分け方は、当てはめ \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family} の証明と、\src{New/LowerBound/ChainVolumeBounds.lean} の定義と主張を読んだ。表の「実現する Lean の出口」の列と、仮定ごとの注は、それを受け持つ章の主張を、短く言ったもので、確かさは、その章の箱と、終わりの解釈による。出口の宣言の名前は、根拠の定理の一覧（\ref{sec:MI-ground}）と同じ。$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）は、証明の段（どの補題を、どの仮定で呼ぶか）を読んだ（注の (H7)）。
 \item 決着していないことは、章の終わりの解釈~\ref{int:MI-ch2-uncertain} に、まとめた。
@@ -2721,6 +2698,24 @@ Lean の定義は、任意の点 $g$、線形形式 $l$、数 $c \in \mathbb{C}^
 %% END 48QN
 
 \subsubsection{$\mathrm{main}$ と $s_{\mathrm{main}}$、なぜ、この量か}\label{sec:stage-main-why}
+
+%% BLOCK id=1EQX kind=interp role=summary topic=smain-reading
+%%   lean=totalRemainder,sum_classOne_weightedPrimeSum_sub_logMean_eq,jetSize_sub_logMean_le,mul_jetSize_sub_logMean_sub_logLevel_le,stirlingLevelExcess
+%%   uses=9RF9,K520 basis=hand-calc collated=snap-20261207-5
+\begin{interpretation}[$s_{\mathrm{main}}$ は、足して引く、基準の値]\label{int:MI-smain-where}
+\textbf{$s_{\mathrm{main}}$ は、構成からは出てこない。勘定の中で、足して引く、基準の値である}（平均の主項であることは、解釈~\ref{int:MI-excess-shift}）\textbf{。}$s_\infty$ と $s_{\mathrm{fin}}$ は、jet の評価（ヤング図形の行ごとの、大きさと割り切れ方）から出る。$s_{\mathrm{main}}$ は、そこには出ない。Lean で $s_{\mathrm{main}}$ を使うのは、次の三か所だけである。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{$\mathrm{rem}$ の定義}（\lean{AdmissibleData.totalRemainder}）と、それを素数の和の剰余で書く補題（\lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq}）。数論の側。
+\item \textbf{超過の評価}（\lean{jetSize_sub_logMean_le}、\lean{mul_jetSize_sub_logMean_sub_logLevel_le}）。スターリングと、$p_N$ の窓。
+\item \textbf{定理 A(a) の、大きさの上界の書き直し}（\lean{stirlingLevelExcess}）。長い行の分を
+\[
+  m\sum_{\tau \in \Phi_a}\bigl(s_\infty(a) - s_{\mathrm{fin}}(a, \tau)\bigr) \;=\; \underbrace{\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)}_{\text{超過。}a\log p_N\text{ と打ち消す}} \;-\; m\cdot\mathrm{rem}
+\]
+と分ける。$s_{\mathrm{main}}$ は、右辺で、足して引いているだけである。
+\end{enumerate}
+だから、$s_{\mathrm{main}}$ は、「長い行の分のうち、どこまでを $p_N$ で消し、どこからをズレとして残すか」の、切り分けの線である。線の引き方を変えても、(3) の左辺は変わらない。$s_{\mathrm{main}}$ を、平均の主項に取ってあるのは、残りの $\mathrm{rem}$ の主な項が $R_{q_0}(x)$ になり、残りが剰余（$R_{q_0}(x_1)$、$R_1(x_1)$）だけになるようにするためである（補題~\ref{lem:MI-remeq}。$\log x$、$\log x_1$ の主項は、残らない）。
+\end{interpretation}
+%% END 1EQX
 
 %% BLOCK id=PD6W kind=interp role=main topic=main-vs-smain
 %%   uses=9RF9,K520,RSWB basis=reading collated=snap-20261205-2
