@@ -83,11 +83,11 @@ def main():
         brefs = tex[:-4] + ".brefs.tex"
         if os.path.exists(brefs):
             shutil.copy(brefs, bd)
-        env = dict(os.environ)   # 文書の場所に在る様式のファイル（.sty など）を、見えるようにする
+        env = dict(os.environ)   # 作った文書（いまの場所）を先に、様式のファイルは文書の場所からも探す
         src = os.path.abspath(os.path.dirname(tex))
         for k in ("TEXINPUTS", "LUAINPUTS"):
-            env[k] = src + ":" + env.get(k, "")
-        r = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error", base],
+            env[k] = ".:" + src + ":" + env.get(k, "")
+        r = subprocess.run(["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error", "./" + base],
                            cwd=bd, capture_output=True, text=True, env=env)
         log = os.path.join(bd, base[:-4] + ".log")
         if not os.path.exists(log):   # latexmk の設定が、途中のファイルを .build/ に出す時
