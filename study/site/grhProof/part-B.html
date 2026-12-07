@@ -45,12 +45,12 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">定理 B の証明（<a class="ref" href="sec-MI-spanning.html#sec:MI-spanning">16.2</a>）</td>
-<td style="text-align: left;">一般の形、当てはめ、線形代数の三つの定理、不足の丸め（補題 <a class="ref" href="sec-MI-spanning.html#lem:B-deficit">16.2.9</a>）の証明を読んだ。丸めに使う大きさの補題は主張だけ</td>
+<td style="text-align: left;">一般の形、当てはめ、線形代数の三つの定理、不足の比べ（補題 <a class="ref" href="sec-MI-spanning.html#lem:B-deficit">16.2.10</a>。主不等式で使う）の証明を読んだ</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p><strong>この章で示すこと。</strong>定理 B：短い元の、少ない個数の平行移動の像の中に、一次独立な族が、目標の次元 <span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span> にほぼ届く本数（<span class="math inline">\(n \ge (1 - 4/b^2)\,\mathrm{dim}\)</span>）だけ在る。六つの項の表（章 <a class="ref" href="part-claims.html#part:claims">7</a>）では、<span class="math inline">\(y\)</span> の行の本数 <span class="math inline">\(n\)</span> と、補うベクトルの行の本数 <span class="math inline">\(\mathrm{dim} - n\)</span> を決める。</p>
+<p><strong>この章で示すこと。</strong>定理 B：短い元の、少ない個数の平行移動の像の中に、一次独立な族が、目標の次元 <span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span> にほぼ届く本数だけ在る（不足 <span class="math inline">\(\mathrm{dim} - n\)</span> は、誤差の分と、源を分岐した形式に制限する分の和で、<span class="math inline">\(\mathrm{dim}\)</span> に比例する。主不等式は、それを <span class="math inline">\((4/b^2)\,\mathrm{dim}\)</span> 以下に丸めて使う。補題 <a class="ref" href="sec-MI-spanning.html#lem:B-deficit">16.2.10</a>）。六つの項の表（章 <a class="ref" href="part-claims.html#part:claims">7</a>）では、<span class="math inline">\(y\)</span> の行の本数 <span class="math inline">\(n\)</span> と、補うベクトルの行の本数 <span class="math inline">\(\mathrm{dim} - n\)</span> を決める。</p>
 <p><strong>出口の定理。</strong>第一部の定理 <a class="ref" href="sec-six-claims.html#thm:B">7.3.15</a>（データの形。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality/PoincareSpan.lean#L184"><code>AdmissibleData.exists_independent_short_projectedPoincare_translates</code></a>。主不等式の証明が、最初の段で呼ぶ）と、定理 <a class="ref" href="sec-six-claims.html#thm:B-general">7.3.14</a>（一般の形。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Abstract/ShortTranslateFamilies.lean#L32"><code>MatrixAlgebra.exists_independent_short_translates</code></a>。データも保型形式も出てこない）。どちらも章 <a class="ref" href="part-claims.html#part:claims">7</a> に在り、下に再掲する。証明の二つの入力の出口は、ポアンカレ写像のほぼ等長（定理 <a class="ref" href="part-PM.html#thm:PM-isometry">16.1.22</a>）と、二次モーメント（定理 <a class="ref" href="part-PM.html#thm:PM-moment">16.1.29</a>）。</p>
 <p><strong>節の順。</strong>ポアンカレ写像（<a class="ref" href="part-PM.html#part:PM">16.1</a>：定義、二つの出口と証明の概略、その下の段）→ 定理 B の証明（<a class="ref" href="sec-MI-spanning.html#sec:MI-spanning">16.2</a>：一般の形を線形代数で示し、データへ当てはめる）→ なぜ平行移動した像か（<a class="ref" href="sec-MI-translates.html#sec:MI-translates">16.3</a>）→ 大きさの条件の役目（<a class="ref" href="sec-PM-sizes.html#sec:PM-sizes">16.4</a>）。定理 B の証明が、ポアンカレ写像のほぼ等長と二次モーメントを使うので、ポアンカレ写像を先に置く。</p>
 <p><strong>焦点のディレクトリ</strong>：<code>KeyTheorems/PoincareMap</code>（ポアンカレ写像。ほぼ等長、二次モーメント。短い族から一次独立な族を取り出す一般の定理は <code>KeyTheorems/PoincareMap/Abstract</code>）。線形代数は <code>Foundations/LinearAlgebra</code>（データを取らない形の主張は <code>TheoremB.lean</code>）。実素点の入力は <code>Representations/DiscreteSeries</code>。充填データの上の当てはめは <code>KeyTheorems/PoincareMap/BesselPoincare</code>、データへの当てはめは <code>MainProof/MainInequality</code>（<code>PoincareSpanningInputs.lean</code>、<code>MainInequality/PoincareSpan.lean</code>）。</p>
@@ -68,7 +68,7 @@
 <ol class="ol-romanparen">
 <li><p><span class="math inline">\(\displaystyle\#\mathfrak{t}\cdot\dim\mathcal{A}_X \;\le\; \frac52\Bigl(1 + \log\frac{1}{16\,\varepsilon_{\mathrm{sp}}}\Bigr)\,\mathrm{dim}\)</span>、</p></li>
 <li><p><span class="math inline">\(y_1, \dots, y_n\)</span> は一次独立、</p></li>
-<li><p><span class="math inline">\(\mathrm{dim} - n \;\le\; \dfrac{4}{b^2}\,\mathrm{dim}\)</span>、</p></li>
+<li><p><span class="math inline">\(\displaystyle\mathrm{dim} - n \;\le\; \Bigl(16\,\varepsilon_{\mathrm{sp}} + \frac{f}{p_N - 1}\cdot\frac52\Bigl(1 + \log\frac{1}{16\,\varepsilon_{\mathrm{sp}}}\Bigr)\Bigr)\,\mathrm{dim}\)</span>（<span class="math inline">\(f\)</span> は <span class="math inline">\(E\)</span> の無限素点の数）、</p></li>
 <li><p>各 <span class="math inline">\(i\)</span> について、ある <span class="math inline">\(s \in \mathfrak{t}\)</span> で <span class="math inline">\(y_i \in s\mathfrak{p}(\mathsf{K})\)</span>。</p></li>
 </ol></li>
 </ol>

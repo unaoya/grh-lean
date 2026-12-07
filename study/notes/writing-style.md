@@ -183,6 +183,7 @@
 | $\mathfrak{n}$ | 10 章の法の底（節の中だけ。Lean の \texttt{M}） | $M$ |
 | $\mu$、$\mu'$ | 定理 thm:jetsize の保型指標（重さ $e_\mu$、$e_{\mu'}$） | $a$、$b$ |
 | $n_{\mathrm{fr}}$ | $\varrho + 1$（枠のベクトルの本数。8・9・16 章） | $n$ |
+| $c_{\mathrm{ker}}$ | テータ核の尺度（正規化の定数。Lean の \texttt{normalizedThetaKernel} の引数 \texttt{c}。上の列では $\pi_M$。核の行列は $\mathcal{J}_{c_{\mathrm{ker}}\varpi_{\mathrm{jet}}}$）（2026-12-08） | $c$（共体積） |
 
 ## 8. 用語
 
