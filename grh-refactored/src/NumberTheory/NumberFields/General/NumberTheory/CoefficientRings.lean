@@ -45,7 +45,7 @@ variable {R : Type*} (ℓ : ℕ) [ThePrime ℓ] {X Y : Type} [CommRing R]
 /-- Let R be an ℓ-adic integer ring (`NumberFields.PadicIntegerRing R ℓ`: a discrete valuation ring of
 characteristic 0, finite and free over ℤ_ℓ, with finite quotients by nonzero ideals) with residue
 field k. An R-module X of finite length has #k ^ length X elements. -/
-lemma card_eq_pow_length [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
+lemma card_eq_pow_length [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
     (hX : length R X < ⊤) :
     Nat.card X = Nat.card (ResidueField R) ^ (length R X).lift hX := by
   -- induction on a composition series: each simple quotient is a copy of the residue field
@@ -64,12 +64,14 @@ lemma card_eq_pow_length [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
 
 /-- The residue field of an ℓ-adic integer ring R is finite: it is the quotient of R by a nonzero
 ideal. -/
-lemma PadicIntegerRing.finite_residueField [PadicIntegerRing R ℓ] : Finite (ResidueField R) :=
+lemma PadicIntegerRing.finite_residueField
+  [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] : Finite (ResidueField R) :=
   Ring.HasFiniteQuotients.finiteQuotient (not_a_field R)
 
 /-- Over an ℓ-adic integer ring R (`NumberFields.PadicIntegerRing R ℓ`), an infinite module Y has infinite
 length. -/
-lemma length_eq_top_of_infinite [PadicIntegerRing R ℓ] [AddCommGroup Y] [Module R Y]
+lemma length_eq_top_of_infinite
+  [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] [AddCommGroup Y] [Module R Y]
     [Infinite Y] : length R Y = ⊤ := by
   have : Finite (ResidueField R) := PadicIntegerRing.finite_residueField ℓ
   by_contra h_length
@@ -82,7 +84,7 @@ lemma length_eq_top_of_infinite [PadicIntegerRing R ℓ] [AddCommGroup Y] [Modul
 /-- Let R be an ℓ-adic integer ring, and let X and Y be R-modules. If X is finite and #X ≤ #Y, then
 length X ≤ length Y. The inequality forces Y to be finite too, since `Nat.card X` is positive and
 `Nat.card` is 0 for an infinite type. -/
-lemma length_le_of_card_le [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
+lemma length_le_of_card_le [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
     [AddCommGroup Y] [Module R Y] [Finite X] (h_card : Nat.card X ≤ Nat.card Y) :
     length R X ≤ length R Y := by
   have : Finite (ResidueField R) := PadicIntegerRing.finite_residueField ℓ
@@ -98,7 +100,7 @@ lemma length_le_of_card_le [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X
 /-- Let R be an ℓ-adic integer ring, and let X and Y be R-modules. If `Nat.card X` divides
 `Nat.card Y`, then length X ≤ length Y. Since `Nat.card` is 0 for an infinite type, the hypothesis
 says that either Y is infinite, or both modules are finite and #X divides #Y. -/
-lemma length_le_of_card_dvd [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
+lemma length_le_of_card_dvd [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
     [AddCommGroup Y] [Module R Y] (h_card : Nat.card X ∣ Nat.card Y) : length R X ≤ length R Y := by
   cases finite_or_infinite Y
   · have : Finite X := Nat.finite_of_card_ne_zero (ne_zero_of_dvd_ne_zero Nat.card_pos.ne' h_card)
@@ -108,7 +110,8 @@ lemma length_le_of_card_dvd [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R 
 /-- Let R be an ℓ-adic integer ring (`NumberFields.PadicIntegerRing R ℓ`), and let X and Y be R-modules. If
 #X divides #Y, or if #X ≤ #Y and X is finite, then length X ≤ length Y. Here `Nat.card` is 0 for an
 infinite type, so finiteness of X is needed in the second case only. -/
-lemma length_le_of_card_dvd_or_le [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
+lemma length_le_of_card_dvd_or_le
+  [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
     [AddCommGroup Y] [Module R Y]
     (h_card : Nat.card X ∣ Nat.card Y ∨ (Nat.card X ≤ Nat.card Y ∧ Finite X)) :
     length R X ≤ length R Y :=

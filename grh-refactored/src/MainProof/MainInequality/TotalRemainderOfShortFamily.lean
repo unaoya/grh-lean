@@ -1,17 +1,15 @@
 module
 
-public import MainProof.Data.DescentPairOfData
+public import MainProof.Data.ThetaLifts
 
 public import KeyTheorems.ChainVolume.AuxiliaryScalarBounds
 public import KeyTheorems.ChainVolume.ChainVolumeLogBounds
-public import MainProof.Data.TargetWeylDimension
-public import MainProof.Data.TargetFormDimension
-public import MainProof.Data.TargetTwistedLattice
-import MainProof.Data.TargetLiftInjectivity
-public import MainProof.Data.LiftVolumeLogBounds
-public import MainProof.Data.MainPairHeckeBounds
-import MainProof.Data.MainPairInverseRatioLogError
-public import MainProof.Data.RegularTwistLogBounds
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.CriticalPairs
+import MainProof.MainInequality.TotalRemainderOfShortFamily.TargetLiftInjectivity
+public import MainProof.MainInequality.TotalRemainderOfShortFamily.MainPairHeckeBounds
+import MainProof.Data.CriticalPairs
 public import MainProof.Data.PrimeLosses
 public import MainProof.MainInequality.TotalRemainderOfShortFamily.PrimeSums
 import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyEstimates
@@ -21,29 +19,14 @@ public import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyBound
 import Foundations.Analysis.General.Analysis.LogEstimates
 public import KeyTheorems.ChainVolume.ChainDeterminants.ChainGramForms
 public import MainProof.Data.StandardGridTriangles
-public import MainProof.Data.ChosenLevel
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.ChosenResidueGroupOrders
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.GridNodes
-public import MainProof.Data.PrincipalForms
-public import MainProof.Data.RegularTwistBounds
-public import MainProof.Data.RowChainLift
-public import MainProof.Data.RowIndices
-public import MainProof.Data.RowLiftData
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
-public import MainProof.Data.Sizes.RegularFamilyBudget
 public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.TargetParameter
-public import MainProof.Data.TerminalResidueLevel
-public import MainProof.Data.WeightParameters
 public import MainProof.LowerBound.SpanningAuxiliaryForms
 
 /-!

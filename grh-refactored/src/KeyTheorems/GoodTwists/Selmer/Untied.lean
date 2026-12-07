@@ -470,7 +470,7 @@ lemma IsTiedPrimes.relLength_tied_le_sum_ker [ThePrime p]
     (hp : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0)
     (i : ι) (h_unr : ∀ g ∈ inertiaAbove S₀ᶜ, reduceModPow p M ρ g = 1)
     (h_triv_of_V : ∀ g : Gal(Ω/E), V i g → reduceModPow p M ρ g = 1) {O' : Type} [CommRing O']
-    [DVR O'] (e : O →+* O') {y : O'}
+    [IsDomain O'] [IsDiscreteValuationRing O'] (e : O →+* O') {y : O'}
     (h_geom_sum : ∀ α : O', y ∣ α - 1 → (p ^ M : O') ∣ ∑ j ∈ range (p ^ N), α ^ j)
     (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
     {I : Finset (FinPlace E)} (hI : I ⊆ J) (hy_zero_of_first_mem : P₀ ∈ I → y = 0) :
@@ -530,7 +530,7 @@ lemma IsTiedPrimes.relLength_tied_le [ThePrime p]
     (hp : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0) (i : ι)
     (h_unr : ∀ g ∈ inertiaAbove S₀ᶜ, reduceModPow p M ρ g = 1)
     (h_triv_of_V : ∀ g : Gal(Ω/E), V i g → reduceModPow p M ρ g = 1) {O' : Type} [CommRing O']
-    [DVR O'] (e : O →+* O') {y : O'}
+    [IsDomain O'] [IsDiscreteValuationRing O'] (e : O →+* O') {y : O'}
     (h_geom_sum : ∀ α : O', y ∣ α - 1 → (p ^ M : O') ∣ ∑ j ∈ range (p ^ N), α ^ j)
     (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O)) :
     relLength (selmerOnLine p M ρ P₀ J d i e y S L)
@@ -562,7 +562,8 @@ Let `ρ` modulo `p ^ M` be trivial on inertia outside `S₀` and at the elements
 `(O / p ^ M) ^ n`, unramified outside `S` and obeying the linear relations `L` (`selmerModule`). The
 relations `tieRelations {P₀} d i` say `z(γ₀) = 0 = z(γ₀^{-c})` for the tame generator `γ₀` at `P₀`.
 Here `relLength` is the length of the quotient and `addVal` is the normalised valuation. -/
-lemma IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det [ThePrime p] [DVR O]
+lemma IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det [ThePrime p]
+  [IsDomain O] [IsDiscreteValuationRing O]
     (hp : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0)
     (i : ι) (h_unr : ∀ g ∈ inertiaAbove S₀ᶜ, reduceModPow p M ρ g = 1)
     (h_triv_of_V : ∀ g : Gal(Ω/E), V i g → reduceModPow p M ρ g = 1) (hMN : M ≤ N) {g₀ : Gal(Ω/E)}

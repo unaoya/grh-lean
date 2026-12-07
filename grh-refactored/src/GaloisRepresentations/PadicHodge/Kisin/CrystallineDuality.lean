@@ -423,7 +423,8 @@ namespace PadicHodge
 open Period Lift Module LE Submodule Function crysCocycles NeZero AddSubgroup Multiset Topology Nat
   Algebra LinearMap IsDiscreteValuationRing PadicInt MulAction Equiv DFunLike IsLocalGalois Selmer
 
-variable {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type} [CommRing R] [PadicIntegerRing R ℓ] [Group Γ]
+variable {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type} [CommRing R]
+  [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] [Group Γ]
   {L L' : GalLattice R Γ}
 
 open MatrixAlgebra.Selmer NumberFields.Selmer in

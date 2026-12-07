@@ -4,7 +4,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Definite
 public import KeyTheorems.ChainVolume.ComparisonOperators.InitialAlgebraicForms
 public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import KeyTheorems.ChainVolume.PeriodAssembly.LastPathBounds
-public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AlgebraicLevelFamilies
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BranchingPairingBounds
 public import AutomorphicTheory.ThetaLift.Grid.EdgeVacuumData
@@ -20,6 +19,7 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.SteepNumbering
 public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
 public import MainProof.Data.GridPathData
+public import MainProof.LowerBound.SpanningAuxiliaryForms.GridPathData
 public import KeyTheorems.ChainVolume.Chain.Moduli
 public import KeyTheorems.Exchange.Squares
 public import KeyTheorems.Exchange.Squares.GridTurnLaw
@@ -38,6 +38,12 @@ public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.Sizes.Weights
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.GridInterlacing
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.LowerBound.SpanningAuxiliaryForms.GridNodes
 
 /-!
 # Standard grid data for lower-chain pairings

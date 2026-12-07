@@ -1,10 +1,12 @@
 module
 
-public import MainProof.Data.DescentPairOfData
+public import MainProof.Data.ThetaLifts
 
 public import KeyTheorems.GoodTwists.RegularFamily.SelmerHypothesesData
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectedHeckeSpan
-public import MainProof.Data.TwistGoodLifts
+public import MainProof.Data.Defs
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 
 /-! # The span of the good lifts in the normalized chain -/
 

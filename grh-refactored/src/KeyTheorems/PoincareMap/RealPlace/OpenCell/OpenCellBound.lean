@@ -163,6 +163,8 @@ lemma PoincareMap.BesselSystem.gramKernelBound_spec {𝔰 : Shape} {B M : ℝ} {
   have h_disc_half : 0 < gramDiscReal Z / 2 := half_pos (h_disc.trans_lt' (by positivity))
   -- the scales `M ≤ M₀ ≤ M₀ ^ 5 ≤ P`
   have hM_one : 1 ≤ M := one_le_two.trans hM_two
+  dsimp only [PoincareMap.BesselSystem.gramKernelBoundMeasure,
+    Shape.tubeConditionedFixerHaar, Shape.gramKernelTube]
   set M₀ : ℝ := M ^ (9 * 𝔰.n) with hM₀_def
   set P : ℝ := (M₀ ^ 5) ^ 𝔰.n with hP_def
   have hM₀ : M ≤ M₀ := le_self_pow₀ hM_one (by lia)
@@ -189,7 +191,6 @@ lemma PoincareMap.BesselSystem.gramKernelBound_spec {𝔰 : Shape} {B M : ℝ} {
   have hμ_ne_zero : μ (.univ ×ˢ Ω) ≠ 0 := by simp [hμΩ, h_tube.measure_ne_zero, hc]
   have hμ_ne_top : μ (.univ ×ˢ Ω) ≠ ∞ := by simp [hμΩ, h_tube.measure_ne_top, mul_eq_top]
   let ν₀ : Measure 𝔰.G₁ := volume.withDensity fun y ↦ A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2
-  change X.IsKernelBound g t M _ A (((μ (.univ ×ˢ Ω))⁻¹ * K) • ν₀) (μ[|.univ ×ˢ Ω])
   refine ⟨h_tube.isCompact, ?_,
     cond_isProbabilityMeasure_of_finite hμ_ne_zero hμ_ne_top, ?_, ?_, ?_⟩
   · -- the contraction: the sizes stay bounded by `P` near `Z`, so Schur's bound applies
@@ -203,7 +204,8 @@ lemma PoincareMap.BesselSystem.gramKernelBound_spec {𝔰 : Shape} {B M : ℝ} {
       h_tube.isCompact hA_norm hΩA hs ht rfl rfl
   · have : IsFiniteMeasure ν₀ := isFiniteMeasure_withDensity
       (h_mass.trans_lt (by finiteness [h_tube.measure_ne_top])).ne
-    exact smul_finite ν₀ (by simp [K, mul_eq_top, hμ_ne_zero])
+    have h_coeff : (μ (.univ ×ˢ Ω))⁻¹ * K ≠ ∞ := by simp [K, mul_eq_top, hμ_ne_zero]
+    exact smul_finite ν₀ h_coeff
   · -- in the mass of `ν` the volume of `Ω` cancels
     have hν : (((μ (.univ ×ˢ Ω))⁻¹ * K) • ν₀).real .univ = ((μ (.univ ×ˢ Ω))⁻¹ * K *
         ∫⁻ y, A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2).toReal := by simp [ν₀, real_def]

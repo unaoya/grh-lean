@@ -72,7 +72,7 @@ section Levels
 
 open Module Submodule Ideal IsDiscreteValuationRing
 
-variable {O : Type} [CommRing O] [DVR O]
+variable {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {E n : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n]
 
 /-- A finite set of elements of `Frac(O) / O` has a common nonzero denominator. -/
@@ -135,7 +135,7 @@ namespace SelmerDatum
 /-- The Selmer module of the twisted representation with coefficients in `B`. The twist, the
 permitted places `T.places ∪ Q ∪ Q̄`, and the local relations are shared by all coefficient modules. -/
 def twistedSelmerWithCoefficients {O O' n : Type}
-    [CommRing O] [PadicIntegerRing O p] [CommRing O'] [Fintype n] [DecidableEq n]
+    [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [CommRing O'] [Fintype n] [DecidableEq n]
     (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E)) (e : O →+* O')
     (ψ : Gal(Ω/E) →* O') (B : Type) [AddCommGroup B] [Module O' B] :
     Submodule O' (Gal(Ω/E) → n → B) :=
@@ -146,7 +146,8 @@ in a ring `O'` over `O` (by the map `e`): the cocycles in `T ψ ⊗ O' / a` that
 `γ_* = T.γ`, are unramified outside `S ∪ Q ∪ Q̄`, where `S = T.places`, and satisfy the
 local conditions of `T`. If `ψ(γ_*) = 1`, each class has exactly one cocycle that vanishes at
 `γ_*`. -/
-def twistedSelmer {O O' n : Type} [CommRing O] [PadicIntegerRing O p] [CommRing O'] [Fintype n]
+def twistedSelmer {O O' n : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [CommRing O'] [Fintype n]
     [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E)) (e : O →+* O')
     (ψ : Gal(Ω/E) →* O') (a : O') : Submodule O' (Gal(Ω/E) → n → QuotSpan a) :=
   T.twistedSelmerWithCoefficients Q e ψ (QuotSpan a)
@@ -155,13 +156,17 @@ def twistedSelmer {O O' n : Type} [CommRing O] [PadicIntegerRing O p] [CommRing 
 `ψ` with values in a discrete valuation ring `O'` over `O` (by the map `e`): the cocycles in
 `T ψ ⊗ Frac(O') / O'` that vanish at `γ_* = T.γ`, are unramified outside `S ∪ Q ∪ Q̄`,
 where `S = T.places`, and satisfy the local conditions of `T`. -/
-def divisibleSelmer {O O' n : Type} [CommRing O] [PadicIntegerRing O p] [CommRing O'] [DVR O']
+def divisibleSelmer {O O' n : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [CommRing O']
+  [IsDomain O'] [IsDiscreteValuationRing O']
     [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E))
     (e : O →+* O') (ψ : Gal(Ω/E) →* O') : Submodule O' (Gal(Ω/E) → n → DivisibleQuot O') :=
   T.twistedSelmerWithCoefficients Q e ψ (DivisibleQuot O')
 
 /-- The length over `O'` of the Selmer group `Sel_Q(T ψ)` with coefficients in `Frac(O') / O'`. -/
-def divisibleLength {O O' n : Type} [CommRing O] [PadicIntegerRing O p] [CommRing O'] [DVR O']
+def divisibleLength {O O' n : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [CommRing O']
+  [IsDomain O'] [IsDiscreteValuationRing O']
     [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E))
     (e : O →+* O') (ψ : Gal(Ω/E) →* O') : ℕ∞ :=
   length O' (T.divisibleSelmer Q e ψ)
@@ -226,7 +231,7 @@ def BoundsSelmerLengthByValuation (p : ℕ) {E : Type} [Field E] [EmbeddedNumber
     {O n σ : Type} [CommRing O] [Fintype n] [DecidableEq n] [Fintype σ] {q : ℕ} (M : ℕ)
     (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)) (ρ : Gal(Ω/E) →* Matrix n n O)
     (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (P : MvPolynomial σ O) : Prop :=
-  ∀ (O' : Type) [CommRing O'] [DVR O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
+  ∀ (O' : Type) [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
     length O' (selmerAtPoint p M h ρ S L e x) ≤ addVal O' (P.eval₂ e x)
 
 /-- The restriction of a polynomial to the line `X_j = a_j Y`. -/
@@ -287,7 +292,8 @@ variable {ι n : Type} [Fintype n] [DecidableEq n] {V : ι → Gal(Ω/E) → Pro
 
 /-- The action on the lattice of a Selmer datum `T`, reduced modulo `p ^ M`, is trivial on the
 inertia groups above the places outside `S₀`. -/
-lemma reduceModPow_eq_one {O : Type} [CommRing O] [PadicIntegerRing O p]
+lemma reduceModPow_eq_one {O : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
     (T : SelmerDatum p S₀ g₀ O n) {g : Gal(Ω/E)} (hg : g ∈ inertiaAbove S₀ᶜ) :
     reduceModPow p M T.ρ g = 1 := by
   obtain ⟨v, hv, hg_v⟩ := hg
@@ -301,7 +307,8 @@ generators `γ_w` and slopes given by `d`. Let `M < N`. Suppose that the element
 inverse act modulo `p ^ M` as `g₀` and `g₀^{-c}` (`idOrConjInv`). If the Selmer group modulo `p ^ M`
 tied at all primes of `J` has length at most `globalTerm + placesTerm`, then the group tied only at
 the primes other than `P₀` has length at most `β_T = globalTerm + placesTerm + firstPrimeTerm`. -/
-lemma length_tiedSelmer_erase_le {O : Type} [CommRing O] [PadicIntegerRing O p]
+lemma length_tiedSelmer_erase_le {O : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
     (T : SelmerDatum p S₀ g₀ O n) {d : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)}
     (h_primes : IsTiedPrimes p S₀ V W N P₀ J d) (hMN : M < N) (i : ι)
     (hV : ∀ g : Gal(Ω/E), V i g → reduceModPow p M T.ρ g = 1)
@@ -346,14 +353,16 @@ module of the characters `(d v).1.character` at all points
 `P⁰(y) P¹(y)` in `ℤ̄_p`. Here `P¹ = tiePolynomial` is the product of the `det ((1 + Y) ρ(g) - 1)`
 over the Frobenius elements `g = φ_v` of the primes `v` of `J` other than `P₀` and their conjugate
 inverses. -/
-lemma exists_boundsSelmer_and_eval_dvd {O : Type} [CommRing O] [PadicIntegerRing O p]
+lemma exists_boundsSelmer_and_eval_dvd {O : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
     (T : SelmerDatum p S₀ g₀ O n) {d : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)}
     (h_primes : IsTiedPrimes p S₀ V W N P₀ J d) (hN₀ : N ≠ 0) (i : ι)
     (hV : ∀ g : Gal(Ω/E), V i g → reduceModPow p M T.ρ g = 1)
     (h_tied : length O (T.tiedSelmer J (J.erase P₀) d i (p ^ M)) ≤ T.β) (hr : r ≤ 1)
     (hN : M ≤ N * r) :
     ∃ lineBound : O[X], addVal O (lineBound.coeff 0) ≤ T.β ∧
-      ∀ (O' : Type) [CommRing O'] [DVR O'] [CharZero O'] (e : O →+* O') (f : O' →+* intQpBar p)
+      ∀ (O' : Type) [CommRing O']
+        [IsDomain O'] [IsDiscreteValuationRing O'] [CharZero O'] (e : O →+* O') (f : O' →+* intQpBar p)
         (y : O') (_hf_reflects : ∀ z z' : O', f z ∣ f z' → z ∣ z')
         (_hy_val : (r : ℝ≥0) ≤ ellVal (f y).val),
         ∃ P : MvPolynomial J O,
@@ -375,7 +384,7 @@ lemma exists_boundsSelmer_and_eval_dvd {O : Type} [CommRing O] [PadicIntegerRing
         length O (selmerAtPoint p M lam T.ρ S L₀ (.id O) fun _ ↦ 0) ∧
       BoundsSelmerLengthByValuation p M lam T.ρ S L₀ G :=
     exists_sharp_polynomial h_lam (T.isLocallyConstant M) (finite_toSet _) L₀ (.id O) fun _ ↦ 0
-  refine ⟨restrictToLine a G, ?_, fun O' _ _ _ e f y hf_reflects hy_val ↦ ?_⟩
+  refine ⟨restrictToLine a G, ?_, fun O' _ _ _ _ e f y hf_reflects hy_val ↦ ?_⟩
   · have h_zero : (restrictToLine a G).coeff 0 = G.eval₂ (.id O) fun _ ↦ 0 := by
       simpa using eval₂_restrictToLine a G (.id O) 0
     rwa [h_zero, hG_sharp, selmerAtPoint_zero]
@@ -410,8 +419,10 @@ discrete valuation ring `O'` of characteristic zero, with valuation `v = addVal 
 `Sel_J(T ψ)` modulo `p ^ M` for `ψ = ∏ ζ_v ^ λ_v` (`pointChar`). So if `v(P(x)) < v(p ^ M)`, where
 `P(x)` is `P` evaluated through `e`, then `v(P(x))` bounds the length of `Sel_J(T ψ)` with
 coefficients in `Frac(O') / O'` (`divisibleLength`). -/
-lemma divisibleLength_pointChar_le {O : Type} [CommRing O] [PadicIntegerRing O p]
-    (T : SelmerDatum p S₀ g₀ O n) {σ O' : Type} [Fintype σ] [CommRing O'] [DVR O'] [CharZero O']
+lemma divisibleLength_pointChar_le {O : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
+    (T : SelmerDatum p S₀ g₀ O n) {σ O' : Type} [Fintype σ] [CommRing O']
+      [IsDomain O'] [IsDiscreteValuationRing O'] [CharZero O']
     {q : ℕ} [NeZero q] {lam : σ → Gal(Ω/E) →* Multiplicative (ZMod q)} {P : MvPolynomial σ O}
     (hP : BoundsSelmerLengthByValuation p M lam T.ρ (unionWithConj T.places J) T.classRelations P)
     (e : O →+* O')
@@ -534,7 +545,7 @@ variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [Nu
 /-- For `g` near `g₀`, the element `g` (for `b = true`) or its conjugate inverse `g^{-c}` (for
 `b = false`) acts on the lattice of a Selmer datum `T` modulo `p ^ M` as `g₀` or `g₀^{-c}` does. -/
 lemma SelmerDatum.eventually_reduceModPow_idOrConjInv_eq {O n : Type} [CommRing O]
-    [PadicIntegerRing O p] [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (M : ℕ)
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (M : ℕ)
     (b : Bool) :
     ∀ᶠ g : Gal(Ω/E) in nhds g₀,
       reduceModPow p M T.ρ (idOrConjInv b g) = reduceModPow p M T.ρ (idOrConjInv b g₀) := by

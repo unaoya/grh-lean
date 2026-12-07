@@ -1,17 +1,18 @@
 module
 
-import MainProof.Data.TargetFormDimension
+import MainProof.Data.LevelsAndForms
 import MainProof.Data.PrimeLosses
-import MainProof.Data.LiftSpaces
+import MainProof.Data.HermitianSpaces
 import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodLevelDimension
 
 public import KeyTheorems.PoincareMap.BesselPoincare.NearIsometry
 public import KeyTheorems.PoincareMap.BesselPoincare.Map
-public import MainProof.Data.BesselFillingBounds
+public import MainProof.MainInequality.BesselFillingBounds
 public import KeyTheorems.PoincareMap.SecondMoment
 public import KeyTheorems.PoincareMap.SpanningError
 public import Foundations.LinearAlgebra.TheoremB
-public import MainProof.Data.UpperBoundProjectedPoincare
+public import MainProof.Data.PoincareMap
+public import MainProof.MainInequality.UpperBoundProjectedPoincare
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -25,31 +26,19 @@ public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.Scales
 public import MainProof.MainInequality.Sizes
-public import MainProof.Data.SourceFormSpace
+public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
-public import MainProof.Data.RamificationProjection
-public import MainProof.Data.RowIndices
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.ChosenLevel
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodProjection
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.GridNodes
-public import MainProof.Data.LiftTowerGrading
-public import MainProof.Data.LocalBesselSystems
-public import MainProof.Data.PoincareMap
-public import MainProof.Data.PrincipalForms
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.MainInequality.GradedLiftSpaces
+public import MainProof.MainInequality.LocalBesselSystems
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.TargetParameter
-public import MainProof.Data.WeightParameters
 public import MainProof.MainInequality.SeesawIdentity.Coefficients
 
 /-!

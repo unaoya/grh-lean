@@ -1,16 +1,15 @@
 module
 
-public import MainProof.Data.DescentPairOfData
+public import MainProof.Data.ThetaLifts
 
 public import KeyTheorems.ChainVolume.ChainDeterminants.PrincipalLift
-public import MainProof.Data.LiftRankBounds
-public import MainProof.Data.GoodProjection
+public import MainProof.LowerBound.NormalizedChainVolume.LiftRankBounds
 public import AutomorphicTheory.AutomorphicForm.General.TraceTupleIdempotent
 public import Foundations.LinearAlgebra.TraceEigenspaceProjection
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAction
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalHeckeActions
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
@@ -21,19 +20,13 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Chose
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.TargetParameter
-public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.SourceFormSpace
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.ChosenLevel
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
@@ -53,15 +46,10 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.Data.Parameters
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
-public import MainProof.Data.TwistGoodLifts
 public import KeyTheorems.ChainVolume.ChainDeterminants.RallisProductDeterminant
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GridNodes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 

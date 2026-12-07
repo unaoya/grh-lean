@@ -1,11 +1,14 @@
 module
 
-public import MainProof.Data.RowChainLift
-public import MainProof.Data.GoodProjection
+public import MainProof.Data.ThetaLifts
+public import MainProof.Data.PoincareMap
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
 import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.Defs
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 
 /-! # Finite right translates of the projected lower lift -/
 

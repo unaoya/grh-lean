@@ -721,7 +721,8 @@ lemma GoodTwists.Selmer.exists_isPrimeTriangle_on_testPoints_exact {p : ℕ} {E 
     [CMFieldWithRoot5040 E] (t : ℕ) {N y h : ℕ} {γ : Gal(Ω/E)} [NeZero N]
     (hN : N + t < y) (testPoints : Finset Gal(Ω/E)) [LinearOrder testPoints]
     (h_ker : ∀ g ∈ testPoints, cyclotomicChar Ω p g = 1)
-    (h_detect : ∀ {O : Type} [CommRing O] [PadicIntegerRing O p] {n e : ℕ},
+    (h_detect : ∀ {O : Type} [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] {n e : ℕ},
       ∀ z ∈ selmerModule (tateTwist p E O e) (placesDividing E p) ∅ (QuotSpan (p ^ n : O)),
         z γ⁻¹ = 0 → (∀ g ∈ testPoints, z g = 0) → z = 0)
     (hγ_dvd : ∀ a ∈ Set.Ioo 0 t, (cyclotomicChar Ω p γ ^ a).val - 1 ∣ p ^ h)
@@ -777,7 +778,8 @@ lemma GoodTwists.Selmer.exists_isPrimeTriangle_on_testPoints {p : ℕ} {E : Type
     (hN : N + t < y) (testPoints : Finset Gal(Ω/E)) [LinearOrder testPoints]
     (h_ker : ∀ g ∈ testPoints, cyclotomicChar Ω p g = 1)
     (h_card : ∀ y : ℕ, N ≤ y → p ≤ y ^ 2 → testPoints.card ≤ y ^ 20)
-    (h_detect : ∀ {O : Type} [CommRing O] [PadicIntegerRing O p] {n e : ℕ},
+    (h_detect : ∀ {O : Type} [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] {n e : ℕ},
       ∀ z ∈ selmerModule (tateTwist p E O e) (placesDividing E p) ∅ (QuotSpan (p ^ n : O)),
         z γ⁻¹ = 0 → (∀ g ∈ testPoints, z g = 0) → z = 0)
     (hγ_dvd : ∀ a ∈ Set.Ioo 0 t, (cyclotomicChar Ω p γ ^ a).val - 1 ∣ p ^ h)

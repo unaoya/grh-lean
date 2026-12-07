@@ -1,21 +1,18 @@
 module
 
-public import MainProof.Data.DescentPairOfData
+public import MainProof.Data.ThetaLifts
 
 public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorBounds
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.WeylValueIntegrality
 public import AutomorphicTheory.ThetaLift.SingleLifts.LiftHeckePolynomials -- shake: keep
-public import MainProof.Data.TwistGoodLifts
 public import AutomorphicTheory.ThetaLift.SingleLifts.ChainGoodLifts
 public import KeyTheorems.ChainVolume.ComparisonOperators.ProductsSpan
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.KernelClassPairing
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -25,20 +22,17 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.ThetaKernelIsolation
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.SparseThetaSums
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFunction
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
-public import MainProof.Data.ComparisonData
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonData
 public import MainProof.Data.Sizes.Ranks
 public import KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
-public import MainProof.Data.CharacterLiftNorm
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import MainProof.LowerBound.NormalizedChainVolume.ProductsSpan
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalLevelTrace
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
-public import MainProof.Data.ChosenLevel
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
-public import MainProof.Data.TargetParameter
 public import KeyTheorems.PoincareMap.SiegelWeil.PrincipalLevelDimension
 public import AutomorphicTheory.AutomorphicForm.General.TraceTupleIdempotent
 public import Foundations.LinearAlgebra.TraceEigenspaceProjection
@@ -56,10 +50,6 @@ public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.SourceFormSpace
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
@@ -82,7 +72,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.Data.Parameters
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import Representations.FiniteGL.BadTypeCoefficients
@@ -96,9 +85,6 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.GluedFalseLiftPeriods
 
 public import KeyTheorems.ChainVolume.CarrierForms.ExchangeKernelsAtRows
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.LiftCharacters
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 
 /-!

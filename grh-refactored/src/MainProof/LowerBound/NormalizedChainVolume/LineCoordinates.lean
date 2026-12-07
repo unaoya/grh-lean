@@ -2,15 +2,14 @@ module
 
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
-public import MainProof.Data.ComparisonData
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonData
 public import MainProof.Data.Sizes.Ranks
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinateData
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinates
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.WeylNormBounds
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SingleColumnWeylCoefficients
 public import MainProof.Data.Defs
-public import MainProof.Data.RowIndices
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.Sizes.Weights
 
 /-!

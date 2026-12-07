@@ -242,7 +242,7 @@ open ThetaLift.Rows.DividedSplitting in
 open scoped Classical in
 /-- The component pairing `∑ c, inner ℂ (θ c) (adj Ξ (i, c))` vanishes at a false lift.
 The pairing splits into slices indexed by the first-factor classes. -/
-lemma _root_.ThetaLift.Rows.DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero
+private lemma sum_inner_scaledClassSumOfProductForms_adjoint_eq_zero
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype I]
@@ -263,15 +263,19 @@ lemma _root_.ThetaLift.Rows.DividedSplitting.sum_inner_adjoint_gluedClassProduct
     (d : ℝ) (L : I → DividedLattice O) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
     (i : I) (b : AutChar E) (Ψ : Matrix l r O.chosenModulusSq.ResidueRing → ℂ)
     (g : G E O.signs) :
-    let C := StdClasses (principalLevel l piSq)
-    let adj := (scaledSumOfClassMaps (fun p : I × C ↦ K p.1) (d : ℂ)
-      (fun p h ↦ V.productForm (L p.1) (h, p.2.out) (φ p.1 h) ∘ₗ
-        PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace l O.colsMinus) p)).adjoint
-    let θ (c : C) : WeylValueSpace l O.colsMinus :=
-      (star (kernelVector O b O.chosenModulusSq Ψ O.colsMinus g c.out) :
-        WeylIndex l O.colsMinus → ℂ)
-    ∑ c : C, inner ℂ (θ c) (adj Ξ (i, c)) = 0 := by
-  intro C adj θ
+    ∑ c : StdClasses (principalLevel l piSq),
+      @inner ℂ (WeylValueSpace l O.colsMinus) _
+        ((star (kernelVector O b O.chosenModulusSq Ψ O.colsMinus g c.out) :
+          WeylIndex l O.colsMinus → ℂ) : WeylValueSpace l O.colsMinus)
+        ((V.scaledClassSumOfProductForms
+          (fun p : I × StdClasses (principalLevel l piSq) ↦ K p.1)
+          (fun p ↦ L p.1) (fun p ↦ p.2.out) (d : ℂ) (fun p ↦ φ p.1)).adjoint Ξ (i, c)) = 0 := by
+  let C := StdClasses (principalLevel l piSq)
+  let adj := (V.scaledClassSumOfProductForms (fun p : I × C ↦ K p.1)
+    (fun p ↦ L p.1) (fun p ↦ p.2.out) (d : ℂ) (fun p ↦ φ p.1)).adjoint
+  let θ (c : C) : WeylValueSpace l O.colsMinus :=
+    (star (kernelVector O b O.chosenModulusSq Ψ O.colsMinus g c.out) :
+      WeylIndex l O.colsMinus → ℂ)
   let H (i' : I) := StdClasses (K i')
   let w₀ (i' : I) (h : H i') : ℚ := (Nat.card (classAut stdRatPoints (K i') h.out) : ℚ)⁻¹
   let B (i' : I) (c : C) (h : H i') (u : WeylValueSpace l O.colsMinus) :=
@@ -290,7 +294,7 @@ open scoped Classical in
 second-factor classes vanishes for a false lift with allowed labels. Here `adj`
 is the adjoint of the class-product map, and the residue cardinality condition
 makes the second-factor stabilizers trivial. -/
-lemma _root_.ThetaLift.Rows.DividedSplitting.sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomials
+lemma _root_.ThetaLift.Rows.DividedSplitting.sum_secondFactorKernel_classProductMap_adjoint_eq_zero_of_allowedPolynomials
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype a] [Fintype I]
@@ -314,21 +318,24 @@ lemma _root_.ThetaLift.Rows.DividedSplitting.sum_modKernelStdSpace_adjoint_eq_ze
     (d : ℝ) (X : I → Matrix a N O.chosenModulusSq.ResidueRing)
     (L : I → DividedLattice O) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
     (i : I) (b : AutChar E) (g : G E O.signs) :
-    let C := StdClasses (principalLevel l piSq)
-    let adj := (V.classProductMap (d : ℂ) X L (fun c : C ↦ c.out) φ).adjoint
-    ∑ c : C, O.secondFactorKernel b z g c.out (star (adj Ξ (i, c))) = 0 := by
-  intro C adj
+    ∑ c : StdClasses (principalLevel l piSq),
+      O.secondFactorKernel b z g c.out
+        (star ((V.classProductMap (d : ℂ) X L
+          (fun c : StdClasses (principalLevel l piSq) ↦ c.out) φ).adjoint Ξ (i, c))) = 0 := by
   apply star_eq_zero.1
   simp only [DescentPair.secondFactorKernel_apply, star_sum,
     star_modKernelStdSpace_letterPoly_eq_inner_kernelVector O]
   have h_projected := (O.isProjectedFalseLiftAt_iff_mem_falseLiftsAt h_fit hw hw_off
     (∑ c ∈ labels, tupleIdem r c) Ξ).2 h_false
-  exact V.sum_inner_adjoint_gluedClassProducts_eq_zero h_fit h_twist
+  exact sum_inner_scaledClassSumOfProductForms_adjoint_eq_zero V h_fit h_twist
     (O.hyperplaneSumsAnnihilate_of_allowedPolynomials labels h_labels h_projected.mem_range)
     isCentralProj_sum_tupleIdem h_projected h_rank h_generator
     (classAut_eq_bot_of_sq_lt_residueCard_on_subfamily h_family h_size h_level)
     (fun i ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (X i)) V.fixedEmb)
     d L φ i b (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1) g
+
+alias _root_.ThetaLift.Rows.DividedSplitting.sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomials :=
+  ThetaLift.Rows.DividedSplitting.sum_secondFactorKernel_classProductMap_adjoint_eq_zero_of_allowedPolynomials
 
 end Rows
 end ThetaLift

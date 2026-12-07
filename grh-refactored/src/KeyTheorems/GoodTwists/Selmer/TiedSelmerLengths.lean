@@ -60,7 +60,8 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open Module Matrix.Module Finset commutatorElement
 
 variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
-  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n ι : Type} [CommRing O] [PadicIntegerRing O p]
+  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n ι : Type} [CommRing O]
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
   [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) {M N : ℕ} {a : O}
 
 /-- An element that acts trivially on `T / p ^ M` fixes `T / a` for `a ∣ p ^ M`. -/
@@ -113,6 +114,7 @@ lemma mem_reductionKer_of_mem_inertiaAbove {g : Gal(Ω/E)}
 variable {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {P₀ : FinPlace E} {J : Finset (FinPlace E)}
   {x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)} {i : ι}
 
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- A function `c` obeys the ties of index `i` on `J` if and only if `c(γ_v) = s_v • c(φ_v)` and
 `c(γ_v^{-c}) = s_v • c(φ_v^{-c})` for all `v ∈ J`. Here `γ_v` is `(x v).1.tameGenerator`, `φ_v` is
 `(x v).1.frob`, `s_v = (x v).2 i` is the slope, and `g^{-c}` means `(conjGal g)⁻¹`, the case

@@ -1,27 +1,21 @@
 module
 
-import MainProof.Data.GoodTupleLabels
-public import MainProof.Data.DescentPairOfData
+import MainProof.Data.LevelsAndForms
+public import MainProof.Data.ThetaLifts
 
 public import KeyTheorems.GoodTwists.RegularFamily.LiftSettings
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.CharacterLiftNorm
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.CriticalPairs
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
-public import MainProof.Data.CriticalPairs
 public import MainProof.Data.Defs
-public import MainProof.Data.RowIndices
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales

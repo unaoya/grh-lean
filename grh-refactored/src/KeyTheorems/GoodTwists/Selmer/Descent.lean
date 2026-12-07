@@ -96,7 +96,7 @@ and if `i ≠ 0` the latter has a member with a value with a unit coordinate, th
 order `ϖ ^ i`. The former name `selmerAnnihilatingExponent_spec` refers to the least exponent
 that kills the original module, which supplies such a level. -/
 lemma exists_le_length_selmerModule_pow_and_isUnit {E O n : Type} [Field E] [EmbeddedNumberField E]
-    [CommRing O] [DVR O] [Fintype n] [DecidableEq n] (ρ : Gal(Ω/E) → Matrix n n O) {ϖ : O}
+    [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Fintype n] [DecidableEq n] (ρ : Gal(Ω/E) → Matrix n n O) {ϖ : O}
     (hϖ : Irreducible ϖ) (S : Set (FinPlace E)) (K : Set (Gal(Ω/E) →₀ Matrix n n O)) (k : ℕ) :
     ∃ i ≤ k,
       length O (selmerModule ρ S K (QuotSpan (ϖ ^ k))) ≤
@@ -192,7 +192,7 @@ lemma exists_isTiedPrimes_singleton {O ι : Type} [CommRing O] {W : Set Gal(Ω/E
       notMem_placesDividing := by simpa using h_norm
       frob_of_slope_ne_zero := by simp }⟩
 
-variable {O ι : Type} [CommRing O] [PadicIntegerRing O p]
+variable {O ι : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
 
 namespace SelmerDatum
 

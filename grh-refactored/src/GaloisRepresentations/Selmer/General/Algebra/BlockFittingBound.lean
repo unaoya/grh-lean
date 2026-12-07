@@ -5,7 +5,7 @@ public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
 /-!
 # A matrix of relations with small block determinant valuation
 
-Linear algebra over a discrete valuation ring O (written `DVR O`) with normalized valuation
+Linear algebra over a discrete valuation ring `O` with normalized valuation
 v = `addVal O` and fraction field K. The valuation of a determinant of relations is bounded by the
 length of a module of solutions, taken modulo an element p or in K/O.
 
@@ -55,12 +55,13 @@ lemma Selmer.blockRowsOfLifts_spec {O ι A d : Type} [CommRing O] [Ring A] [Alge
   simp [blockRowsOfLifts, h_lift, mul_apply, Matrix.sum_apply, updateRow_apply]
 
 open NumberFields.Selmer in
-/-- Let O be a discrete valuation ring (`DVR O`) with normalized valuation v = `addVal O`, let
+/-- Let O be a discrete valuation ring with normalized valuation v = `addVal O`, let
 ψ : A → M_d(O) be onto, N an A-submodule of A^ι, p ≠ 0 and b < v(p). Write `QuotSpan p` for O/p,
 on whose vectors indexed by d the matrices act by multiplication. If all w in ((O/p)^d)^ι with
 ∑ j, ψ(t j) • w_j = 0 for every t ∈ N lie in a submodule Z of length at most b, then some square
 matrix B with rows in N has v(det ψ(B)) ≤ b, where ψ(B) is read as a block matrix. -/
-lemma Selmer.exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O] [Fintype ι]
+lemma Selmer.exists_rows_addVal_det_le {O ι A d : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype ι]
     [DecidableEq ι] [Ring A] [Algebra O A] [Fintype d] [DecidableEq d] (ψ : A →ₐ[O] Matrix d d O)
     (hψ : Function.Surjective ψ) (N : Submodule A (ι → A)) {p : O} (hp : p ≠ 0) {b : ℕ∞}
     (hb : b < addVal O p) {Z : Submodule O (ι → d → QuotSpan p)} (hZ : length O Z ≤ b)
@@ -116,7 +117,7 @@ namespace Selmer
 section  -- was `namespace Selmer`
 open NumberFields.Selmer
 
-variable {O : Type} [CommRing O] [DVR O]
+variable {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
 variable (O) in
 /-- The divisible module K/O, where K = Frac(O). -/
@@ -151,7 +152,7 @@ lemma exists_divQuot_eq {a : O} (ha : a ≠ 0) {y : DivisibleQuot O} (hy : a •
   obtain ⟨s, hs⟩ := hy
   exact ⟨Ideal.Quotient.mk _ s, by simp [divQuot_mk, Algebra.smul_def, hs, ha, mul_comm _ r]⟩
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- The supplied denominator of a fraction annihilates its class modulo the integral ring. -/
 lemma denominator_smul_fractionQuotient (s : O) (d : nonZeroDivisors O) :
     (d : O) • (Submodule.Quotient.mk (IsLocalization.mk' (FractionRing O) s d) : DivisibleQuot O) = 0 := by
@@ -187,11 +188,11 @@ lemma addVal_le_length_torsionBy {X : Type} [AddCommGroup X] [Module O X] {a : O
     ext t
     have h_smul : t • w = 0 ↔ a * c ∣ t * c := by simp [w, Subtype.ext_iff, smul_smul, hb]
     simp [mulW, h_smul, Ideal.mem_span_singleton, mul_dvd_mul_iff_right hc]
-  rw [← length_quot_span_eq_addVal]
+  rw [← Module.length_quotient_span_singleton_eq_addVal]
   exact length_le_of_injective ((Ideal.span {a}).liftQ mulW h_ker.le)
     (LinearMap.ker_eq_bot.1 ((Ideal.span {a}).ker_liftQ_eq_bot' mulW h_ker))
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- The uniformizer power used to bound a divisible quotient by its finite length. -/
 def divisibleLengthModulus (ϖ : O) (b : ℕ) : O := ϖ ^ (b + 1)
 

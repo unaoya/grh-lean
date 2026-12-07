@@ -48,9 +48,7 @@ open GoodTwists.Selmer (liftGeneratorDataAtSystem)
 
 open NumberFields.Selmer in
 /-- The lift of the trivial rank-one eigensystem is a lift generator for its line
-when its untwisted main summand has short Selmer length after twisting.
-Formerly `Selmer.denominatorLe_span_normalizedPairLift` assembled these
-hypotheses for the standard main pair. -/
+when its untwisted main summand has short Selmer length after twisting. -/
 private lemma span_pairLift_le_span_liftGenerators
     {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]
     {p levelModulus : ℕ} [ThePrime p] [PadicIso p]

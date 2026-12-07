@@ -1,14 +1,12 @@
 module
 
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonResidueCardinality
-public import MainProof.Data.RegularTwistBounds
-public import MainProof.LowerBound.NormalizedChainVolume.TestFormPairings
-public import MainProof.Data.CharacterLiftNorm
-public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.CriticalPairs
+public import MainProof.LowerBound.NormalizedChainVolume.TestFormPairings
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.Defs
-public import MainProof.Data.NearPairs
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
+public import MainProof.Data.HermitianSpaces
 
 /-!
 # Bounds for the main-pair test coefficient at the vacuum point

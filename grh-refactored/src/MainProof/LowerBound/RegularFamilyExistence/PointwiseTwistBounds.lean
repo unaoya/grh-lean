@@ -1,20 +1,16 @@
 module
 
-public import MainProof.Data.RegularLiftEigenspaces
-import MainProof.Data.RegularLiftParameters
-public import MainProof.Data.DescentPairOfData
+public import MainProof.LowerBound.RegularFamilyExistence.RegularLiftEigenspaces
+import MainProof.LowerBound.RegularFamilyExistence.RegularLiftParameters
+public import MainProof.Data.ThetaLifts
 
 public import KeyTheorems.GoodTwists.RegularFamily.CrystallineWindows
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectionCosts
-public import MainProof.Data.RegularTwistLogBounds
-public import MainProof.Data.RegularTwistBounds
-public import MainProof.Data.LiftSpaces
+public import MainProof.Data.CriticalPairs
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -26,7 +22,6 @@ public import KeyTheorems.GoodTwists.RegularFamily.Twisting.SplitLevelLValueMeas
 public import MainProof.LowerBound.RegularFamilyExistence.StandardLiftSettings
 public import KeyTheorems.GoodTwists.RegularFamily.Twisting.TwistingTheorem
 public import AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators
-public import MainProof.Data.CharacterLiftNorm
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Sizes.LevelPrimes
@@ -39,7 +34,6 @@ public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -60,16 +54,11 @@ public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.ChosenLevel
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
@@ -82,15 +71,11 @@ public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import AutomorphicTheory.ThetaLift.PairLifts.RankOneProjectionBound
 public import KeyTheorems.GoodTwists.RegularFamily.LocalExponents
 public import MainProof.LowerBound.RegularFamilyExistence.ProjectionBounds
-public import MainProof.Data.CriticalPairs
+public import MainProof.LowerBound.RegularFamilyExistence.IntegralLValueMeasure
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GridNodes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.TargetParameter
 
 /-!
 # Bounds for a good twist at a given prime and embedding
@@ -260,23 +245,11 @@ theorem AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bou
   let : PadicIso p := ι
   let H (pair : D.CriticalPair) (hz : 2 ≤ pair.z) : pair.HasLiftRank (Fin (2 * pair.z)) :=
     ⟨Fintype.card_fin _, hz⟩
-  have h_generator : (D.piMBar : ℂ) ≠ 0 := by
-    have h_field : (D.piMBar : P.K) ≠ 0 :=
-      NumberField.RingOfIntegers.coe_ne_zero_iff.mpr D.piMBar_ne_zero
-    exact fun h ↦ h_field (Subtype.coe_injective h)
-  have h_measures (pair : D.CriticalPair) (hz : 2 ≤ pair.z) :=
-    let h_rank := (H pair hz).card_le_twice_of_pointUpper_le
-      (D.nat_le_of_hasLogBound : D.t ≤ D.n D.m)
-    pair.integralAlgebraicPartAtLevel_measure_spec_of_splitGenerator
-      (ambientRank := D.r * D.t) (H pair hz) D.levelPrime_isSplitPrimeProductNorm 0
-      (D.two_mul_rank_sq_lt_firstLevelPrime h_rank)
-      (h_rank.trans D.nat_le_of_hasLogBound) D.range_chosenPlace
-      (fun χ ↦ (D.levelPlaces χ).apart) (D.piMBar : ℂ) h_generator
-      (fun _ _ _ ↦ norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
   have hm : 1 ≤ D.m := D.nat_le_of_hasLogBound
   let ε := twistRamificationAllowance p
   have hε : 0 < ε := by unfold ε twistRamificationAllowance; positivity
   letI : Finite D.CriticalPair := ClassField.finite_criticalPair D.finite_isChosen
+  -- Choose a single twist with Selmer length bounds for both families.
   obtain ⟨τ, h_coprime, hτ⟩ := GoodTwists.Selmer.exists_mFoldTwist_for_two_families_of_generator
     (s := D.towerExp) (modulus := D.M * D.N) (R₀ := R) (R₁ := R₁)
     (level := level)
@@ -284,9 +257,10 @@ theorem AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bou
     hm hε (fun a ↦ ⟨_, (hR a).left⟩) (fun b ↦ ⟨_, (hR₁ b).left⟩)
     D.levelPrime_isSplitPrimeProductNorm rfl D.t_odd.pos rfl rfl
     (fun pair hz ↦ AdmissibleData.CriticalPair.integralAlgebraicPart (H pair hz))
-    h_measures
+    (fun pair hz ↦ integralAlgebraicPart_isIntegralLValueMeasure (H pair hz))
     (fun x ↦ D.card_classAut_dvd_chosenGroupOrder (by simpa using D.nat_le_of_hasLogBound) le_rfl x)
     (fun i ↦ dvd_mul_of_dvd_left (D.regular_levelPrime_dvd_M i) D.N)
+  -- The Selmer bounds at each stage give the projection and pairing bounds.
   refine ⟨τ, ⟨h_coprime, fun j ↦ (hτ j).2.2.2⟩, fun j ↦ ?_⟩
   obtain ⟨h_aux, h_selmer, h_selmer₁, _⟩ := hτ j
   exact D.hasProjectionAndPairingBounds_of_selmer ι j (τ.powTwist j) h_projectionLevel h_aux

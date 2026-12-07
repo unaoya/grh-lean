@@ -154,7 +154,7 @@ open Matrix.Module in
 acts trivially, in the twist `tateTwist l E O e`, on the vectors over `O / lⁿ` killed by `M`. -/
 private lemma tateTwist_smul_eq_self_of_nsmul_eq_zero {E : Type} [Field E]
     [EmbeddedNumberField E] {l M : ℕ} [NeZero M] [ThePrime l] {O : Type} [CommRing O]
-    [PadicIntegerRing O l] {n e : ℕ} {h : Gal(Ω/E)} (x : cycloGalGroup M)
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] {n e : ℕ} {h : Gal(Ω/E)} (x : cycloGalGroup M)
     (h_char : cyclotomicChar Ω l h = cyclotomicChar Ω l (x : Gal(Ω/ℚ)))
     {a : Unit → QuotSpan (l ^ n : O)} (ha : M • a = 0) :
     tateTwist l E O e h • a = a := by
@@ -203,7 +203,7 @@ lemma Selmer.OddPart.exists_detecting_points_cocycles {N : ℕ} {E : Type} [NeZe
       -- (a)
       (∀ y : ℕ, N ≤ y → l ≤ y ^ 2 → s.card ≤ y ^ 20) ∧
       -- (b)
-      ∀ {O : Type} [CommRing O] [PadicIntegerRing O l] {n e : ℕ},
+      ∀ {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] {n e : ℕ},
         ∀ z ∈ selmerModule (tateTwist l E O e) (placesDividing E l) ∅ (QuotSpan (l ^ n : O)),
           (∀ g ∈ s, z g = 0) → z = 0 := by
   classical
@@ -234,7 +234,7 @@ lemma Selmer.OddPart.exists_detecting_points_cocycles {N : ℕ} {E : Type} [NeZe
       card_le_of_prod_dvd_classNumber_mul_index hm h_dvd
     calc (Finset.univ : Finset ((ZMod M)ˣ ⊕ ι)).card = φ M + Fintype.card ι := by simp
       _ ≤ y ^ 20 := totient_add_le_pow_twenty hNy hly hM_gt h_card
-  intro O _ _ n e z hz h_zero
+  intro O _ _ _ _ n e z hz h_zero
   obtain ⟨k, hk⟩ : ∃ k : ℕ, l ^ k • z = 0 :=
     ⟨n, funext₂ fun g i ↦ nsmul_quot_eq_zero dvd_rfl (z g i)⟩
   induction k generalizing z with
@@ -291,7 +291,7 @@ lemma Selmer.OddPart.exists_detecting_points_mem_ker {N : ℕ} {E : Type} [NeZer
     ∃ s : Finset Gal(Ω/E),
       (∀ g ∈ s, cyclotomicChar Ω l g = 1) ∧
       (∀ y : ℕ, N ≤ y → l ≤ y ^ 2 → s.card ≤ y ^ 20) ∧
-      ∀ {O : Type} [CommRing O] [PadicIntegerRing O l] {n e : ℕ},
+      ∀ {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] {n e : ℕ},
         ∀ z ∈ selmerModule (tateTwist l E O e) (placesDividing E l) ∅ (QuotSpan (l ^ n : O)),
           z g₀ = 0 → (∀ g ∈ s, z g = 0) → z = 0 := by
   classical
@@ -309,7 +309,7 @@ lemma Selmer.OddPart.exists_detecting_points_mem_ker {N : ℕ} {E : Type} [NeZer
   · intro g hg
     obtain ⟨p, _, rfl⟩ := Finset.mem_image.1 hg
     simp [map_div, hq_value]
-  intro O _ _ n e z hz hz₀ h_zero
+  intro O _ _ _ _ n e z hz hz₀ h_zero
   obtain ⟨h_coc, -, -, h_lc⟩ := mem_selmerModule_iff.1 hz
   -- The zeros of `z` form a closed subgroup that contains `g₀`, hence the `q p`, and the `h p`.
   let Z : Subgroup Gal(Ω/E) := cocycleKer (tateTwist l E O e) h_coc
@@ -348,7 +348,8 @@ at every place. Its length over `O` is at most `addVal O (classNumber E)`, the v
 the class number of `E`. -/
 lemma Selmer.length_shaOdd_zero_le_addVal_classNumber (E : Type) [Field E] [NumberField E]
     [IsCMField E]
-    [Algebra E Ω] (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l] (n : ℕ) :
+    [Algebra E Ω] (l : ℕ) [ThePrime l] (O : Type) [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] (n : ℕ) :
     length O (shaOdd l E O 0 n) ≤ addVal O (classNumber E) := by
   -- `exists_detecting_points_hom` with `S = ∅` gives points `p i` and integers `m i` whose product
   -- divides the class number, such that every unramified homomorphism `z` has `m i • z (p i) = 0`
@@ -448,7 +449,8 @@ in inertia off `l` or in `shaLocalSet l ℚ 1`. There are `σ : (ZMod N)ˣ → G
 (`cyclotomicPowDirichlet l e ψ cmConj = -1`) vanish. -/
 lemma Selmer.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] [NumberField E]
     [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N)
-    (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l]
+    (l : ℕ) [ThePrime l] (O : Type) [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l]
     [HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ)] {e : ℕ} (he : e ≠ 0) (n : ℕ) :
     ∃ (σ : (ZMod N)ˣ → Gal(Ω/ℚ)) (b : Gal(Ω/ℚ) → Gal(Ω/ℚ) → Gal(Ω/E)),
       ∀ x ∈ shaOdd l E O e n,
@@ -571,7 +573,7 @@ a cocycle whose odd components vanish. -/
 lemma Selmer.OddPart.nsmul_shaOdd_eq_zero_of_isStickelbergerBound {N : ℕ} [NeZero N] {E : Type}
     [Field E] [NumberField E] [IsCMField E] [Algebra E Ω]
     (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) (l : ℕ) [ThePrime l] (O : Type)
-    [CommRing O] [PadicIntegerRing O l] [HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ)]
+    [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] [HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ)]
     {e : ℕ} (he : e ≠ 0) (n : ℕ) {X : ℕ} (h_stick : IsStickelbergerBound N e X) :
     ∀ z ∈ shaOdd l E O e n, (4 * φ N * (4 * X * X)) • z = 0 := by
   obtain ⟨σ, b, h_split⟩ := exists_character_components h_sub l O he n
@@ -589,7 +591,8 @@ a natural number `m` kills `Selmer.shaOdd` with values in `O / lⁿ(-e)`, and on
 at all of the at most `k` points `p i`, then the length is at most the valuation of `m ^ k`:
 evaluation at the points embeds the module in copies of the `m`-torsion of `O / lⁿ`. -/
 lemma Selmer.OddPart.length_shaOdd_le_addVal_pow {E : Type} [Field E] [NumberField E] [IsCMField E]
-    [Algebra E Ω] {l : ℕ} [ThePrime l] {O : Type} [CommRing O] [PadicIntegerRing O l]
+    [Algebra E Ω] {l : ℕ} [ThePrime l] {O : Type} [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l]
     {e n m k : ℕ} (h_kill : ∀ z ∈ shaOdd l E O e n, m • z = 0) {ι : Type} [Fintype ι]
     (p : ι → Gal(Ω/E)) (h_card : Fintype.card ι ≤ k)
     (h_detect : ∀ z ∈ shaOdd l E O e n, (∀ i : ι, z (p i) = 0) → z = 0) :
@@ -608,7 +611,8 @@ most the valuation of `m ^ y ^ 20`, as `y ^ 20` or fewer points detect the cocyc
 unramified outside `l`. -/
 lemma Selmer.OddPart.length_shaOdd_le_of_le_sq {N : ℕ} [NeZero N] {E : Type} [Field E]
     [NumberField E] [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N)
-    (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l] (e n : ℕ) {y : ℕ}
+    (l : ℕ) [ThePrime l] (O : Type) [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] (e n : ℕ) {y : ℕ}
     (hN_le : N ≤ y) (hl_le : l ≤ y ^ 2) {m : ℕ}
     (h_kill : ∀ z ∈ shaOdd l E O e n, m • z = 0) :
     length O (shaOdd l E O e n) ≤ addVal O (m ^ y ^ 20 : ℕ) := by
@@ -631,7 +635,8 @@ An upper bound of this kind is usually drawn from the main conjecture of Mazur a
 comes from the points that Kolyvagin's derivative cocycles give for each odd character. -/
 lemma Selmer.OddPart.length_shaOdd_le_of_sq_lt {N : ℕ} [NeZero N] {E : Type} [Field E]
     [NumberField E] [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N)
-    (l : ℕ) [hl_prime : ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l]
+    (l : ℕ) [hl_prime : ThePrime l] (O : Type) [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l]
     [HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ)] {e : ℕ} (he : e ≠ 0) (n : ℕ) {y : ℕ}
     (h_le_y : N + e + 3 ≤ y) (hl_gt : y ^ 2 < l) {X : ℕ} (hX_ne : X ≠ 0) (hX_le : X ≤ 2 ^ y ^ 6)
     (h_stick : IsStickelbergerBound N e X) :
@@ -685,7 +690,8 @@ lemma Selmer.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E]
     [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :
     ∃ X : ℕ, X ≠ 0 ∧
       X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧
-      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l],
+      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O]
+        [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l],
         HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ) →
         ∀ e : ℕ, e < t → ∀ n : ℕ, length O (shaOdd l E O e n) ≤ addVal O X := by
   -- Put `y = N + t + 3`. For `e ≠ 0` a nonzero Stickelberger bound `X e ≤ 2 ^ (N + e + 3) ^ 6`
@@ -701,7 +707,7 @@ lemma Selmer.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E]
     simp [NeZero.ne N, hX_ne e (mem_Ioo.mp he).left.ne']
   refine ⟨(Ioo 0 t).prod Y ^ y ^ 20 * classNumber E, by simp [hY_ne, classNumber_ne_zero],
     Nat.mul_le_mul_right (classNumber E) (prod_Ioo_pow_le_two_pow_of_le_two_pow hy hX_le), ?_⟩
-  intro l _ O _ _ hO e het n
+  intro l _ O _ _ _ _ hO e het n
   obtain rfl | he := eq_or_ne e 0
   · exact (length_shaOdd_zero_le_addVal_classNumber E l O n).trans (addVal_le_iff_dvd.mpr (by simp))
   have h_mem : e ∈ Ioo 0 t := mem_Ioo.mpr ⟨Nat.pos_of_ne_zero he, het⟩

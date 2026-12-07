@@ -130,7 +130,7 @@ lemma length_torsionBy_selmerModule {a : O} {f : QuotSpan a →ₗ[O] B}
   rw [← range_selmerModuleMapOfInjective ρ S L hf h_onto,
     ← (LinearEquiv.ofInjective _ (selmerModuleMapOfInjective_injective ρ S L hf)).length_eq]
 
-variable [DVR O]
+variable [IsDomain O] [IsDiscreteValuationRing O]
 
 /-- For `a ≠ 0`, the Selmer module (cocycles for `ρ` unramified outside `S` that obey the relations
 `L`) with coefficients in `O / a` has the length of the `a`-torsion of the Selmer module with
@@ -153,7 +153,8 @@ end SelmerLevels
 
 section DivisibleLength
 
-variable {E O n : Type} [Field E] [CMFieldWithRoot5040 E] [CommRing O] [DVR O] [Fintype n]
+variable {E O n : Type} [Field E] [CMFieldWithRoot5040 E] [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype n]
   [DecidableEq n]
   {ρ : Gal(Ω/E) → Matrix n n O} {S : Set (FinPlace E)} {L : Set (Gal(Ω/E) →₀ Matrix n n O)}
 

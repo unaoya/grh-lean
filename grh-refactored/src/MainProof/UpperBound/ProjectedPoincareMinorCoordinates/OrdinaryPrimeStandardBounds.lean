@@ -1,9 +1,9 @@
 module
 
-public import MainProof.Data.CompositeLift
+public import MainProof.Data.ThetaLifts
 public import MainProof.Data.PrimeLosses
-public import MainProof.Data.TranslationIntegrality
-public import MainProof.Data.IntegralSourceForms
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.TranslationIntegrality
+public import MainProof.Data.LevelsAndForms
 import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
@@ -19,7 +19,6 @@ public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.MarkedPlace
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainValuation
-public import MainProof.Data.ColumnLiftData
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -30,7 +29,6 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -59,17 +57,12 @@ public import AutomorphicTheory.ThetaLift.UpperRow.ChainDatumExpansion
 public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
 public import AutomorphicTheory.ThetaLift.Divisibility.PrimeLossTotals
 public import Foundations.Analysis.General.Analysis.HarmonicSums
-public import MainProof.Data.TargetParameter
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.ThetaLift.Divisibility.OrdinaryPrimeChainGauge
 public import MainProof.Data.Defs
-public import MainProof.Data.LiftCharacters
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 
 /-! # Gauge bounds for expanded lifts at ordinary primes -/
 

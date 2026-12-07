@@ -242,15 +242,16 @@ private lemma denom_smul_pairLift_mem_integralForm
       (δ * P.d) ^ boxes X.descentPair.columnCount (card n) ∣ b)
     (hsource : ∀ g : Gf (P.E s) Unit, classAut stdRatPoints X.chosenLevel g = ⊥)
     {p : ℕ} [Fact p.Prime] (j : PadicPlace p) (hp : p.Coprime q) {t : ℂ} (ht : ‖j.ιₚ t‖ ≤ 1) :
-    let φ := (P.vacuumScale s ^ card n * (t * P.jetScale s) ^ boxes X.descentPair.columnCount (card n)) • X.pairLift
-    (b : ℂ) • φ ∈ LevelForm.IntegralForm j := by
+    (b : ℂ) • X.pairLiftWithVacuumAndJetScale t ∈ LevelForm.IntegralForm j := by
   let _ : PadicPlace p := j
-  intro φ h
+  let φ := X.pairLiftWithVacuumAndJetScale t
+  intro h
   have h_det : X.descentPair.detExp = 0 := funext fun τ ↦ by simp
   change weylGauge (ι := j) X.descentPair.columnCount X.descentPair.detExp h ((b : ℂ) • φ h) ≤ 1
   have h_sum : φ h = ∑ c : X.toLevelPlaces.PairLiftIndex,
-      X.scaledPointKernel (P.vacuumScale s) (t * P.jetScale s) (X.toLevelPlaces.pairLiftPoint c) h :=
-    X.smul_pairLift_apply (P.vacuumScale s) (t * P.jetScale s) hsource h
+      X.scaledPointKernel (P.vacuumScale s) (t * P.jetScale s) (X.toLevelPlaces.pairLiftPoint c) h := by
+    simpa only [φ, LValueData.pairLiftWithVacuumAndJetScale, ← X.boxes_columnCount] using
+      X.smul_pairLift_apply (P.vacuumScale s) (t * P.jetScale s) hsource h
   rw [h_sum, smul_sum, h_det]
   exact weylGauge_sum_le h zero_le_one fun c _ ↦
     X.weylGauge_smul_normalizedPointKernel_le_one hδ hmod hden hp ht _ h
@@ -267,11 +268,11 @@ private lemma _root_.ThetaLift.LValueData.integralAlgebraicPart_mem_integralAway
       Nat.card (classAut stdRatPoints X.descentPair.levelGroup g) ∣ A)
     (t : ℂ) (ht : ∀ (p : ℕ) [Fact p.Prime], p.Coprime q →
       ∀ j : PadicPlace p, ‖j.ιₚ t‖ ≤ 1) :
-    let φ := (P.vacuumScale s ^ Fintype.card n *
-      (t * P.jetScale s) ^ boxes X.descentPair.columnCount (Fintype.card n)) • X.pairLift
-    ((A * b ^ 2 : ℕ) : ℂ) * ((‖φ‖ ^ 2 : ℝ) : ℂ) / (q : ℂ) ^ (Fintype.card n - 1) ∈
+    ((A * b ^ 2 : ℕ) : ℂ) * ((‖X.pairLiftWithVacuumAndJetScale t‖ ^ 2 : ℝ) : ℂ) /
+        (q : ℂ) ^ (Fintype.card n - 1) ∈
       Seesaw.integralAway q := by
-  intro φ p _ hp j
+  let φ := X.pairLiftWithVacuumAndJetScale t
+  intro p _ hp j
   have h_int (place : PadicPlace p) : (b : ℂ) • φ ∈ LevelForm.IntegralForm place :=
     denom_smul_pairLift_mem_integralForm X hδ hmod hden hsource place hp (ht p hp place)
   have h_inner : ‖j (A • inner ℂ ((b : ℂ) • φ) ((b : ℂ) • φ))‖ ≤ 1 :=
@@ -310,8 +311,6 @@ lemma norm_map_integralAlgebraicPartAtLevel_le_one
     ‖ι (pair.integralAlgebraicPartAtLevel H ϑ places h_unram π M (Core.numInfPlaces (P.E s)) A)‖ ≤ 1 := by
   let X := ClassField.CriticalPair.lValueData H ϑ places h_unram
   have h_den := pointKernelDenominator_eq_liftDenominator H X (fun _ ↦ rfl) M P.d
-  have h_boxes : boxes X.descentPair.columnCount (card n) = pair.rowLengthSum := by
-    rw [X.boxes_columnCount]
   have h_integral := X.integralAlgebraicPart_mem_integralAway_of_pairLift M ϑ.normQ A
     (pair.liftDenominator M (Core.numInfPlaces (P.E s)) P.d) hM h_mod (dvd_of_eq h_den)
     h_source h_stab (star π) h_π
@@ -319,7 +318,7 @@ lemma norm_map_integralAlgebraicPartAtLevel_le_one
       Seesaw.integralAway ϑ.normQ := by
     simpa [ClassField.CriticalPair.integralAlgebraicPartAtLevel,
       ClassField.CriticalPair.algPartAtLevel_eq_norm_sq_div,
-      ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul, h_boxes, mul_div_assoc] using h_integral
+      ClassField.CriticalPair.normalizedPairLiftAtLevel, mul_div_assoc] using h_integral
   calc
     _ = ‖complexToCp ι (pair.integralAlgebraicPartAtLevel H ϑ places h_unram π
       M (Core.numInfPlaces (P.E s)) A)‖ := (PadicComplex.norm_extends p _).symm
@@ -342,10 +341,7 @@ lemma liftDenominator_smul_normalizedPairLiftAtLevel_mem_integralForm
       pair.normalizedPairLiftAtLevel H ϑ places h_unram π ∈ LevelForm.IntegralForm j := by
   let X := ClassField.CriticalPair.lValueData H ϑ places h_unram
   have h_den := pointKernelDenominator_eq_liftDenominator H X (fun _ ↦ rfl) M P.d
-  have h_boxes : boxes X.descentPair.columnCount (card n) = pair.rowLengthSum := by
-    rw [X.boxes_columnCount]
-  have h_int := ThetaLift.denom_smul_pairLift_mem_integralForm X hM h_mod (dvd_of_eq h_den) h_source j hp h_π
-  simpa only [ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul, h_boxes] using h_int
+  exact ThetaLift.denom_smul_pairLift_mem_integralForm X hM h_mod (dvd_of_eq h_den) h_source j hp h_π
 
 end ClassField.CriticalPair
 

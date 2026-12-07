@@ -3,6 +3,8 @@ module
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.SourceCoordinates
 public import AutomorphicTheory.ThetaLift.Divisibility.SourceMinorCoordinates
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 
 /-!
 # Source colength at an ordinary prime

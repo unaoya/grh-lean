@@ -50,8 +50,7 @@ namespace CyclotomicTower
 namespace Parameters
 
 /-- The rank-two kernel scale for the square of the primary level and the
-determinant powers given by the negative weights. Formerly
-`AdmissibleData.CriticalPair.detPeriodScale`. -/
+determinant powers given by the negative weights. -/
 noncomputable def rankTwoDetPeriodKernelScale
     (P : Parameters) (s level : ℕ) (weight : NumberField.InfinitePlace (P.E s) → ℕ) : ℂ :=
   modKernelScaleAt P s (level ^ 2) ((∑ τ, (weight τ - 1)) * 2) (Fin 2) (Fin 2)
@@ -63,8 +62,7 @@ namespace ClassField
 namespace CriticalPair
 
 /-- The squared norm of the rank-two determinant period scaled by the
-kernel scale and the supplied group order. Formerly
-`AdmissibleData.CriticalPair.detPeriodMeasure`. -/
+kernel scale and the supplied group order. -/
 noncomputable def detPeriodMeasure
     {P : Parameters} {s level : ℕ} {allowed : Set (FinPlace (P.E s))}
     {pointUpper : ℕ} {weightUpper : ℝ}
@@ -77,8 +75,7 @@ noncomputable def detPeriodMeasure
 open scoped Classical in
 /-- A nonzero scale that makes the squared rank-two determinant period integral gives
 the twist measure at critical point one. The insertion exponents are zero and one,
-and the measure interpolates squared ratios. Formerly `isTwistMeasure_detPeriodMeasure`
-used the kernel scale and group order of the arithmetic family. -/
+and the measure interpolates squared ratios. -/
 private theorem isTwistMeasure_of_scaled_detPeriod
     {E : Type} [Field E] [CMType E] [WeilData E] {level : ℕ} {allowed : Set (FinPlace E)}
     {pointUpper : ℕ} {weightUpper : ℝ}
@@ -145,9 +142,7 @@ end CriticalPair
 end ClassField
 
 /-- At an integral point the kernel scale bounds the determinant kernel by one,
-with degree given by the rank times the sum of the exponents at infinity.
-Formerly `ClassField.CriticalPair.detPeriodScale_spec` supplied homogeneity and integral
-coefficients for the rank-two determinant polynomial. -/
+with degree given by the rank times the sum of the exponents at infinity. -/
 private lemma ThetaLift.Rows.IsModKernelScale.norm_scaled_detKernel_le_one
     {P : Parameters} {s δ q p : ℕ} [Fact p.Prime] [PadicPlace p]
     {n : Type} [Fintype n] [DecidableEq n]
@@ -182,8 +177,7 @@ namespace CriticalPair
 common multiple of the stabilizer orders gives, after taking the squared norm,
 an integral measure. For twists with a fixed support, the periods use the same
 modulus, and their values are finite sums of character evaluations with
-coefficients integral away from the support. Formerly
-`AdmissibleData.CriticalPair.detPeriodScale_spec`. -/
+coefficients integral away from the support. -/
 private lemma detPeriodScale_spec
     {P : Parameters} {s level primary chosenGroupOrder : ℕ}
     {allowed : Set (FinPlace (P.E s))} {pointUpper : ℕ} {weightUpper : ℝ}
@@ -219,8 +213,7 @@ open scoped Classical in
 /-- At a ramified critical pair with point `1`, the scaled rank-two
 determinant-period measure is nonzero at the trivial character and
 interpolates the squared ratios of the twisted and untwisted `L`-values.
-The insertion factors have exponents `0` and `1`. Formerly
-`AdmissibleData.CriticalPair.isTwistMeasure_detPeriodMeasure`. -/
+The insertion factors have exponents `0` and `1`. -/
 theorem isTwistMeasure_detPeriodMeasure
     {P : Parameters} {s level primary groupOrder : ℕ} {allowed : Set (FinPlace (P.E s))}
     {pointUpper : ℕ} {weightUpper : ℝ}

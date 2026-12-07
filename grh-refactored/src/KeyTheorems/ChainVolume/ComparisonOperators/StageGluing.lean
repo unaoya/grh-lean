@@ -95,6 +95,4 @@ theorem Exchange.gluingScaleLogBound_le_of_rows_le
   gcongr
   exact Real.log_le_self (Nat.cast_nonneg _)
 
-alias Exchange.gluingScaleLogBound_le_of_extra_le := Exchange.gluingScaleLogBound_le_of_rows_le
-
 end

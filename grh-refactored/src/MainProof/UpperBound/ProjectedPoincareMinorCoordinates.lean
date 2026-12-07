@@ -1,26 +1,20 @@
 module
 
-import MainProof.Data.RowChainLift
+import MainProof.Data.ThetaLifts
 
 import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.RamifiedSourceCoordinates
 import MainProof.Data.PrimeLosses
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.PrimeLosses
-import MainProof.Data.GoodCentralProjection
-public import MainProof.Data.RowChain
+import MainProof.Data.LevelsAndForms
+public import MainProof.Data.ThetaLifts
 
-public import MainProof.Data.TargetTwistedLattice
-public import MainProof.Data.TerminalBranching
-public import MainProof.Data.ProjectedPoincare
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.CriticalPairs
 public import MainProof.Data.PoincareMap
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.Sizes.LevelPrimes
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
-public import MainProof.Data.RamificationProjection
-public import MainProof.Data.IntegralSourceForms
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ProjectedPoincareLocalInputs
-public import MainProof.Data.UpperBoundProjectedPoincare
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -35,7 +29,6 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Chose
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 public import NumberTheory.ProductFormula.ProductFormula
 public import AutomorphicTheory.AutomorphicForm.SourceForms.Integrality
-public import MainProof.Data.TerminalResidueLevel
 public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.ConjugateClassNorm
 public import Mathlib.Algebra.Order.Chebyshev
@@ -55,7 +48,7 @@ public import Representations.SchurModule.YoungDiagram.Weights.SourceDiagramBoxe
 public import Foundations.LinearAlgebra.Colength
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
-public import MainProof.Data.LevelPrimeCharacters
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import MainProof.Data.Sizes.LogBound
@@ -83,7 +76,6 @@ import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 import MainProof.Data.Sizes.LevelPrimes
 import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 import MainProof.Data.Sizes.Scales
-import MainProof.Data.SourceFormSpace
 import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -94,8 +86,7 @@ import MainProof.Data.ChosenPlaces
 import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
 import KeyTheorems.HeckeColength.General.HeckeEdges
 import KeyTheorems.HeckeColength.SourceForms.HeckeEdgeCoordinates
-import MainProof.Data.UpperBoundProjectedPoincare
-import MainProof.Data.TerminalResidueLevel
+import MainProof.Data.PoincareMap
 import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.ConjugateClassNorm
 import Mathlib.Algebra.Order.Chebyshev
@@ -105,7 +96,7 @@ import Representations.SchurModule.YoungDiagram.Weights.SourceDiagramBoxes
 import Foundations.LinearAlgebra.Colength
 import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
-import MainProof.Data.LevelPrimeCharacters
+import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeCharacters
 import AutomorphicTheory.AutomorphicForm.General.UpOperator
 import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeColength
@@ -117,22 +108,8 @@ import NumberTheory.ProductFormula.CoordinateColength
 import AutomorphicTheory.ThetaLift.Divisibility.LevelPrime.LevelPrimeMinorCoordinates
 import AutomorphicTheory.ThetaLift.Divisibility.SourceMinorCoordinates
 import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
-public import MainProof.Data.ChosenLevel
-public import MainProof.Data.ColumnLiftData
-public import MainProof.Data.CompositeLift
 public import MainProof.Data.Defs
-public import MainProof.Data.Forms
-public import MainProof.Data.GoodProjection
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.GridNodes
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.LiftTowerGrading
-public import MainProof.Data.RowIndices
-public import MainProof.Data.RowLiftData
-public import MainProof.Data.Sizes.LiftIndices
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
+public import MainProof.Data.HermitianSpaces
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.SourceCoordinates
 
 /-! # Source colengths and target minor bounds for Theorem A(b) -/

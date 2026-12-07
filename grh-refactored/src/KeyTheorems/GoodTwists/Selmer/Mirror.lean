@@ -146,7 +146,8 @@ def conjugateSwapCharacterPairing {G O X : Type*}
 namespace SelmerDatum
 
 variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
-  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n ι : Type} [CommRing O] [PadicIntegerRing O p]
+  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n ι : Type} [CommRing O]
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
   [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) {M N : ℕ} {a : O}
 
 /-! ### New auxiliary primes -/

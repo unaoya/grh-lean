@@ -12,6 +12,7 @@ public import KeyTheorems.ChainVolume.CarrierForms.DeterminantKernelEquivariance
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
+public import Representations.DiscreteSeries.HarishChandra.SignedBasisNumber
 
 /-!
 # Class sums for the three carrier exchanges
@@ -1189,7 +1190,6 @@ private lemma exists_carrierIntegral_eq_mul_stdClassSum_of_targetParameter
       unfold positiveRankAt
       omega
     let order := positiveColumnEquiv number m j (positiveRankAt k j) rank
-    let labels (a : R) := if signsWAt number k j a = 1 then (number a : ℕ) else r - 1 - number a
     let A := constantRows m j (positiveRankAt k j) cols rows Y
     let P₀ := carrierTracePolynomial
       (paddedMinorProd (paddedNegativeRow m j k (indexOfNumber number (hk.trans_le hkr)))
@@ -1208,9 +1208,10 @@ private lemma exists_carrierIntegral_eq_mul_stdClassSum_of_targetParameter
       c * stdClassSum (M.levelOfSubgroup (rowStabilizer reduce Λ (.trans .inl .inl)))
         (fun h ↦ modKernelStdSpace V (upsilonU1 ^ negCount (signsWAt number k j)) ν M
           (columnDatum ψ reduce Λ (.trans .inl .inl))
-          (letterPoly (signsWAt number k j) labels 1 cols
+          (letterPoly (signsWAt number k j) (signedBasisNumber (signsWAt number k j) number) 1 cols
             (leftSideSeries m j M M₀ reduce ν χ Λ rowRep (stackedDetProdCoords cols order A) h)) g h) := by
-  intro cols M reduce χ ν ψ rank order labels A P₀ W
+  intro cols M reduce χ ν ψ rank order A P₀ W
+  let labels := signedBasisNumber (signsWAt number k j) number
   have h_size : card R = r := (card_congr number).trans (card_fin r)
   have h_first := card_firstFactorIndex (R := R) hj
   have h_card : card (FirstFactorIndex R m j) = card (CarrierIndex m) + 2 * mainPairPoint m k := by
@@ -1233,7 +1234,7 @@ private lemma exists_carrierIntegral_eq_mul_stdClassSum_of_targetParameter
       signsWAt number k j a = 1 ∧ labels a = q ↔ a = pick q := by
     have h_row := signsWAt_eq_one_and_number_eq_iff_eq_indexOfNumber number hk hkr hj rank a q
     by_cases hs : signsWAt number k j a = 1
-    · simpa only [labels, ite_eq_left hs, pick, Function.comp_apply] using h_row
+    · simpa only [labels, signedBasisNumber, ite_eq_left hs, pick, Function.comp_apply] using h_row
     · simpa only [hs, false_and, pick, Function.comp_apply] using h_row
   have h_neg : negCount (signsWAt number k j) + j = m := by
     rw [negCount_signsWAt_of_rank_add_one number h_dim hj₀ hj, Nat.sub_add_cancel hj]
@@ -1319,6 +1320,12 @@ lemma mul_carrierIntegral_mem_rapidOfLevel_of_targetParameter
   exact ThetaLift.Rows.mul_scalar_stdClassSum_modKernelStdSpace_mem_rapidOfLevel (ω := ψ)
     V (upsilonU1 ^ negCount (signsWAt number k j)) ν M h_modulus h_tame h_F _ _ _ c
 
+/-- The positive-first order using `signedBasisNumber (signsWAt number k j) number`.
+This abbreviates the order used in the carrier weight conditions. -/
+abbrev signsWAtPositiveFirstOrder {R : Type} {r : ℕ}
+    (number : R ≃ Fin r) (k j : ℕ) : R → ℤ :=
+  positiveFirstOrder (signsWAt number k j) (signedBasisNumber (signsWAt number k j) number)
+
 open Fintype Rows WeilData Sum Function MeasureTheory Finset in
 /-- The carrier integral is holomorphic of the staircase weight of its
 positive columns at every infinite place. -/
@@ -1349,9 +1356,7 @@ lemma isAdelicHol_carrierIntegral_of_targetParameter
     let cols (τ : InfinitePlace E) :=
       SchurModule.positiveColumnCounts (targetParameterAt k (weight τ) halfGap)
         ((t : ℤ) / 2 - liftWeightAt (weight τ) halfGap j)
-    let labels (a : R) := if signsWAt number k j a = 1 then (number a : ℕ) else r - 1 - number a
     let signs := signsWAt number k j
-    let O := positiveFirstOrder signs labels
     let P₀ := carrierTracePolynomial
       (paddedMinorProd (paddedNegativeRow m j k (indexOfNumber number (hk.trans_le hkr)))
         (fun h : Fin (positiveRankAt k j) ↦
@@ -1361,18 +1366,21 @@ lemma isAdelicHol_carrierIntegral_of_targetParameter
         (fun τ h ↦ cols τ h))
       (carrierClassMinorProduct (m := m) rows Y)
     let W := (padCarrierSpace V m j).sum (stdSpace E (FlatIndex m))
-    IsPosFirstOrder signs O →
-    (∀ a b : R, signs a = signs b → O a < O b → l a < l b) →
+    IsPosFirstOrder signs (signsWAtPositiveFirstOrder number k j) →
+    (∀ a b : R, signs a = signs b →
+      signsWAtPositiveFirstOrder number k j a < signsWAtPositiveFirstOrder number k j b → l a < l b) →
     l.Injective →
-    (∀ a : R, labels a = #{b : R | signs b = signs a ∧ signs a * l a < signs a * l b}) →
+    (∀ a : R, signedBasisNumber signs number a =
+      #{b : R | signs b = signs a ∧ signs a * l a < signs a * l b}) →
     (∀ (τ : InfinitePlace E) (i : ℕ), card {a : R // signs a = 1} < i → cols τ i = 0) →
-    IsAdelicHol O (fun τ ↦ staircaseWeight (FirstFactorIndex R m j) signs labels
-      (Pi.single 1 (cols τ)) (-((firstFactorCharExp t k j : ℤ) + -((w₀ τ + j * gap : ℕ) : ℤ))))
+    IsAdelicHol (signsWAtPositiveFirstOrder number k j)
+      (fun τ ↦ staircaseWeight (FirstFactorIndex R m j) signs (signedBasisNumber signs number)
+        (Pi.single 1 (cols τ)) (-((firstFactorCharExp t k j : ℤ) + -((w₀ τ + j * gap : ℕ) : ℤ))))
       (fun g ↦ ∫ x : G E (1 ⊕ᵥ -1), carrierForm E m x *
         modKernel (signedSpace E (1 ⊕ᵥ -1)) W (upsilonU1 ^ m)
           (carrierChar base m t k gap j) M₀ (traceChar Λ) P₀ x
           (G.sum (G.sum (g, 1), (1, rowRep))) ∂(signedSpace E (1 ⊕ᵥ -1)).quotMeasure) := by
-  intro cols labels signs O P₀ W h_order hl h_inj h_number h_cols_zero
+  intro cols signs P₀ W h_order hl h_inj h_number h_cols_zero
   let ν := firstFactorChar (ThetaLift.liftChar base levelChar gap ϑ.toTameChar j) t k j
   let : ν.HasWeight _ _ := firstFactorChar_liftChar_hasWeight h_base hχ gap t k j ϑ.toTameChar
   obtain ⟨c, h_period⟩ := exists_carrierIntegral_eq_mul_stdClassSum_of_targetParameter

@@ -8,6 +8,7 @@ public import AutomorphicTheory.ThetaLift.Grid.SquareNumbering
 public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
 public import MainProof.Data.GridPathData
+public import MainProof.LowerBound.SpanningAuxiliaryForms.GridPathData
 public import KeyTheorems.ChainVolume.Chain.Moduli
 public import KeyTheorems.Exchange.Squares
 public import KeyTheorems.Exchange.Squares.GridTurnLaw
@@ -24,21 +25,17 @@ public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
-public import MainProof.Data.TerminalResidueLevel
 public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import Mathlib.Algebra.Order.Chebyshev
 public import KeyTheorems.ChainVolume.ComparisonOperators.InitialAlgebraicForms
-public import MainProof.Data.GoodProjection
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
-public import MainProof.Data.RowLiftData
-public import MainProof.Data.Forms
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -47,24 +44,16 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.TargetParameter
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.PrincipalForms
 public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.SourceFormSpace
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.ChosenLevel
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
@@ -86,12 +75,13 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
-public import MainProof.Data.AuxiliaryPathTransfer
+public import MainProof.LowerBound.SpanningAuxiliaryForms.AuxiliaryPathTransfer
 public import MainProof.Data.Defs
 public import MainProof.Data.GridInterlacing
+public import MainProof.LowerBound.SpanningAuxiliaryForms.GridInterlacing
 public import MainProof.Data.GridNodes
+public import MainProof.LowerBound.SpanningAuxiliaryForms.GridNodes
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 
@@ -268,11 +258,12 @@ noncomputable abbrev auxiliaryShortGridForms : Set (D.GridLevelForm D.m) :=
 lemma auxiliaryShortGridForms_span : span ℂ (auxiliaryShortGridForms (D := D)) = ⊤ := by
   let := D.isStd_gridSpace_last
   let : Fact (D.piM ≠ 0) := ⟨D.piM_ne_zero⟩
-  exact (D.gridSpace 0 true 0 D.m).span_isIntegralAndWeylNormSqLe_principalLevel_of_chosenPlaces
+  have h_span := (D.gridSpace 0 true 0 D.m).span_isIntegralAndWeylNormSqLe_principalLevel_of_chosenPlaces
     ((D.lastPathWeights true).2.2 0 zero_le) (gen := D.piM) D.natB
     (fun w : D.ChosenPlace 0 ↦ w.val) Subtype.val_injective (fun w ↦ w.property.left)
     (D.card_chosenPlace 0) (fun w ↦ D.q_eq_levelPrime w.property.right)
     (lastPath_sq_twice_rank_lt_levelPrime (D := D) true 0 zero_le) P.conductor_mem_differentIdeal
     (auxiliaryShortBasisBoxes_le (D := D)) (auxiliaryShortBasisPow_le (D := D))
+  exact h_span
 
 end AdmissibleData

@@ -444,8 +444,9 @@ theorem isMulLeftInvariant_haar_inv [P : IntegralPlace (LocProd T)] :
       (volume (stdLevel E 𝔰.BesselIndex : Set (Gf E 𝔰.BesselIndex)) •
         (haar (G := (S.latticeMiddle (LocProd T)).G)).inv).IsMulLeftInvariant := by
     rw [← h_int]
-    exact isMulLeftInvariant_measure_smul_inv volume haar (h_pr.comp hc).measurable
-      hX.measurableSet h_lift P.measurableSet_unitaryLevel
+    have hπ : Measurable π := (h_pr.comp hc).measurable
+    exact isMulLeftInvariant_measure_smul_inv volume haar (π := π)
+      hπ hX.measurableSet h_lift P.measurableSet_unitaryLevel
   simpa using h_inv
 
 section

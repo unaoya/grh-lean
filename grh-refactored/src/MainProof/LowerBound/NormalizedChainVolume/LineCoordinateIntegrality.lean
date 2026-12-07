@@ -3,6 +3,8 @@ module
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinateIntegrality
 public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.HermitianSpaces
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonData
 
 /-!
 # Degree and coefficient integrality of the line coordinates
@@ -79,14 +81,14 @@ lemma stackedMinorDegree_le (j : D.LiftIndex) :
 
 /-- The hook denominator for the added columns is positive. -/
 lemma stackedMinorDenominator_pos (j : D.LiftIndex) : 0 < stackedMinorDenominator j :=
-  (SchurModule.hookNumber_reflected_bounds (untwistedDescentPair j).colsPlus
-    (card (FirstFactorIndex D.RowIndex D.m j))).1
+  SchurModule.reflectedColumnHookNumber_pos (untwistedDescentPair j).colsPlus
+    (card (FirstFactorIndex D.RowIndex D.m j))
 
 /-- The hook denominator is at most `(d ^ d) ^ 3` for the degree `d` in the added columns. -/
 lemma stackedMinorDenominator_le (j : D.LiftIndex) :
     stackedMinorDenominator j ≤ (stackedMinorDegree j ^ stackedMinorDegree j) ^ 3 :=
-  (SchurModule.hookNumber_reflected_bounds (untwistedDescentPair j).colsPlus
-    (card (FirstFactorIndex D.RowIndex D.m j))).2
+  SchurModule.reflectedColumnHookNumber_le_degree_pow (untwistedDescentPair j).colsPlus
+    (card (FirstFactorIndex D.RowIndex D.m j))
 
 end AdmissibleData
 

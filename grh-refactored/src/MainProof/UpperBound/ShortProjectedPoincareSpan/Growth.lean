@@ -1,17 +1,13 @@
 module
 
-public import MainProof.Data.ShortProjectedLiftBound
+public import MainProof.Data.PoincareMap
 
-import MainProof.Data.GoodCentralProjection
-import MainProof.Data.RowChainLift
-public import MainProof.Data.RowChain
+import MainProof.Data.LevelsAndForms
+import MainProof.Data.ThetaLifts
+public import MainProof.Data.ThetaLifts
 
-public import MainProof.Data.CompositeLiftBounds
-public import MainProof.Data.TerminalBranching
 public import MainProof.Data.PrimeLosses
-public import MainProof.Data.ProjectedPoincare
-public import MainProof.Data.RamificationProjection
-public import MainProof.Data.SourceForms
+public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.ChosenPlaces
@@ -25,7 +21,6 @@ public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -35,7 +30,6 @@ public import Representations.SchurModule.YoungDiagram.Weights.SourceDiagramBoxe
 public import AutomorphicTheory.AutomorphicForm.General.CentralDifferenceSpanning
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamifiedShortSpanning
 public import AutomorphicTheory.AutomorphicForm.Spaces.ProjectedPoincareNorm
-public import MainProof.Data.UpperBoundProjectedPoincare
 public import AutomorphicTheory.ThetaLift.Size.CompositeLiftSize
 public import AutomorphicTheory.ThetaLift.Weil.BranchingRestrictionNorm
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
@@ -43,7 +37,6 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
-public import MainProof.Data.ColumnLiftData
 public import AutomorphicTheory.ThetaLift.Chains.GluingCoefficients
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainDatumExpansion
 public import AutomorphicTheory.ThetaLift.Size.ChainSize
@@ -56,23 +49,11 @@ public import Mathlib.Analysis.SpecialFunctions.Stirling
 public import NumberTheory.DirichletL.LegendrePrimeSum
 public import AutomorphicTheory.AutomorphicForm.General.ExponentialSupremum
 public import AutomorphicTheory.ThetaLift.Chains.ProjectedLiftSpanning
-public import MainProof.Data.ChosenLevel
-public import MainProof.Data.CompositeLift
 public import MainProof.Data.Defs
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.GridNodes
-public import MainProof.Data.LiftCharacters
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.LiftTowerGrading
-public import MainProof.Data.PoincareMap
-public import MainProof.Data.PrincipalForms
-public import MainProof.Data.RowIndices
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 
 /-! # Size of the restricted untwisted upper lift -/
 

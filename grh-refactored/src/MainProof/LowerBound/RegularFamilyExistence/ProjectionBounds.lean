@@ -1,21 +1,19 @@
 module
 
-public import MainProof.Data.RegularLiftEigenspaces
-public import MainProof.Data.RegularLiftParameters
-public import MainProof.Data.DescentPairOfData
+public import MainProof.LowerBound.RegularFamilyExistence.RegularLiftEigenspaces
+public import MainProof.LowerBound.RegularFamilyExistence.RegularLiftParameters
+public import MainProof.Data.ThetaLifts
 
 public import KeyTheorems.GoodTwists.RegularFamily.CrystallineWindows
 public import KeyTheorems.GoodTwists.RegularFamily.LiftSummandProjectionBounds
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectionCosts
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
-public import MainProof.Data.RegularTwistLogBounds
-public import MainProof.Data.RegularTwistBounds
+public import MainProof.Data.CriticalPairs
 public import MainProof.LowerBound.RegularFamilyExistence.GoodLiftSpan
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectionForLifts
 public import KeyTheorems.GoodTwists.RegularFamily.LevelBounds
 public import MainProof.LowerBound.RegularFamilyExistence.StandardLiftSettings
 public import AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators
-public import MainProof.Data.CharacterLiftNorm
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Sizes.LevelPrimes
@@ -31,7 +29,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEig
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.Scales
 public import MainProof.LowerBound.RegularFamilyExistence.Sizes
-public import MainProof.Data.SourceFormSpace
+public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -52,16 +50,12 @@ public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.ChosenLevel
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
@@ -74,18 +68,10 @@ public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import AutomorphicTheory.ThetaLift.PairLifts.RankOneProjectionBound
 public import KeyTheorems.GoodTwists.RegularFamily.LocalExponents
-public import MainProof.Data.CriticalPairs
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.LiftCharacters
-public import MainProof.Data.PrincipalForms
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.TwistGoodLifts
-public import MainProof.Data.TwistLevelPlaces
 
 /-!
 # Projection and pairing bounds for regular twists
@@ -245,6 +231,10 @@ theorem hasProjectionAndPairingBounds_of_selmer
   let error := ribetErrorAtGroupVal D.t D.f
     (padicValNat p (oddClassLengthBoundingInteger D.t (P.algebraMap_mem_cycloField (s := D.towerExp))))
     (padicValNat p D.chosenGroupOrder) D.halfGap
+  have h_generator : (D.piMBar : ℂ) ≠ 0 := by
+    have h_field : (D.piMBar : P.K) ≠ 0 :=
+      NumberField.RingOfIntegers.coe_ne_zero_iff.mpr D.piMBar_ne_zero
+    exact fun h ↦ h_field (Subtype.coe_injective h)
   obtain ⟨h_windows, h_large, h_sizes⟩ := D.regularLiftJumpWindows_bounds
   refine HasProjectionAndPairingBounds.of_lift_summands_at_cyclotomicTower
     (P := P) (stage := D.towerExp) (p := p) (ι := ι)
@@ -271,13 +261,13 @@ theorem hasProjectionAndPairingBounds_of_selmer
     h_summand
     ?_ (fun a ↦ Selmer.isLiftSetting_of_mainPair ϑ a.prop)
     h_pair_rep h_pair_selmer
-    (fun a ↦ a.val.span_liftNormalization_smul_pairLift_eq (generator := (D.piMBar : ℂ)) (by simp)
+    (fun a ↦ a.val.span_liftNormalization_smul_pairLift_eq (generator := (D.piMBar : ℂ)) h_generator
       (a.val.lValueData a.prop.hasLiftRank ϑ))
     (fun _ ↦ D.classAut_eq_bot_of_le_chosenLevel le_rfl
       (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)) ?_
     (D.regularMainPair_projectionPairing_budget p j ϑ) ?_
   -- The spanning lemma already uses the standard lift and stage parameters.
-  · apply D.goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel j ϑ
+  · with_reducible apply D.goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel j ϑ
   · intro a
     simp [ClassField.toAutChar_one_and_toTwist_one_and_Q_one
       (E := D.E) (levelModulus := D.M * D.N) (m := D.m)]

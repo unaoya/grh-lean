@@ -1,19 +1,21 @@
 module
 
-public import MainProof.Data.RegularLiftEigenspaces
-public import MainProof.Data.RegularLiftParameters
-public import MainProof.Data.DescentPairOfData
+public import MainProof.LowerBound.RegularFamilyExistence.RegularLiftEigenspaces
+public import MainProof.LowerBound.RegularFamilyExistence.RegularLiftParameters
+public import MainProof.Data.ThetaLifts
 
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectionForLifts
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import KeyTheorems.GoodTwists.RegularFamily.LevelBounds
 public import MainProof.LowerBound.RegularFamilyExistence.StandardLiftSettings
-public import MainProof.Data.TwistGoodLifts
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Defs
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 
 /-!
 # Spanning the space of good lifts at a regular twist
@@ -107,6 +109,6 @@ theorem goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel
       (D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW D.m) h_bot))
   dsimp only at h_span
   rw [h_range] at h_span
-  apply h_span
+  with_reducible apply h_span
 
 end AdmissibleData

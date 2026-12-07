@@ -10,11 +10,7 @@ public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRa
 public import MainProof.Data.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPartIntegrality
-public import MainProof.Data.SourceFormSpace
-public import MainProof.Data.TargetParameter
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
-public import MainProof.Data.CharacterLiftNorm
-public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPartJetBounds
 public import NumberTheory.ProductFormula.PrimePadicIso
@@ -24,6 +20,8 @@ public import AutomorphicTheory.ThetaLift.PairLifts.UntwistedPairNorm
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Defs
 
 /-!
 # Standard empty-row pair for a main pair

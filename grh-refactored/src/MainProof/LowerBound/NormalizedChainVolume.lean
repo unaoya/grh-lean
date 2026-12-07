@@ -3,23 +3,20 @@ module
 import MainProof.LowerBound.NormalizedChainVolume.TestCoefficientBounds
 import MainProof.LowerBound.NormalizedChainVolume.FirstGridArrow
 public import MainProof.LowerBound.NormalizedChainVolume.VacuumPointReciprocal
+public import MainProof.LowerBound.NormalizedChainVolume.VacuumPointReciprocalAtPrime
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonResidueCardinality
-public import MainProof.Data.GoodCentralProjection
-public import MainProof.Data.DescentPairOfData
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.ThetaLifts
 
 public import MainProof.LowerBound.NormalizedChainVolume.ClassSumExchanges
 
-public import MainProof.Data.TargetFormDimension
-public import MainProof.Data.TargetTwistedLattice
+public import MainProof.Data.CriticalPairs
 public import KeyTheorems.ChainVolume.ChainDeterminants.FirstArrowSums
 public import KeyTheorems.ChainVolume.ChainDeterminants.PrincipalLift
 public import KeyTheorems.ChainVolume.ChainDeterminants.TerminalGram
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ThirdExchangeRanks
 public import KeyTheorems.ChainVolume.MainPairFiniteBounds
-public import MainProof.Data.RegularTwistLogBounds
-public import MainProof.Data.MainPairHeckeBounds
-public import MainProof.Data.LiftVolumeLogBounds
-public import MainProof.Data.TargetWeylDimension
+public import MainProof.Data.HermitianSpaces
 public import MainProof.LowerBound.SpanningAuxiliaryForms
 public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PeterssonRestrictionSurjectivity
@@ -44,46 +41,32 @@ public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
-public import MainProof.Data.TerminalResidueLevel
 public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import Mathlib.Algebra.Order.Chebyshev
-public import MainProof.Data.GoodProjection
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
-public import MainProof.Data.RowLiftData
-public import MainProof.Data.Forms
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.TargetParameter
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.PrincipalForms
 public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.SourceFormSpace
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.ChosenLevel
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
@@ -104,7 +87,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import MainProof.LowerBound.SpanningAuxiliaryForms.StationaryRestriction
 public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
@@ -119,23 +101,19 @@ public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
 public import KeyTheorems.ChainVolume.CarrierForms.ExchangePairBounds
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectedHeckeSpan
 public import KeyTheorems.ChainVolume.HeckeValues.MainPairTestBounds
-public import MainProof.Data.MainPairReciprocal
 public import MainProof.LowerBound.NormalizedChainVolume.TestFormPairings
 public import KeyTheorems.GoodTwists.RegularFamily.Statement
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPart
 public import KeyTheorems.Exchange.NumberTheory.Twists.LValueRatios
 public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRatios
-public import MainProof.Data.CriticalPairs
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPartIntegrality
-public import MainProof.Data.CharacterLiftNorm
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPartJetBounds
 public import NumberTheory.ProductFormula.PrimePadicIso
 public import AutomorphicTheory.ThetaLift.DescentPair.TestFormReciprocal
 public import AutomorphicTheory.ThetaLift.DescentPair.EmptyRowPair
 public import AutomorphicTheory.ThetaLift.PairLifts.UntwistedPairNorm
 public import MainProof.LowerBound.NormalizedChainVolume.UntwistedPairNorm
-public import MainProof.Data.RegularTwistBounds
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonOperatorFamily
 public import MainProof.LowerBound.NormalizedChainVolume.GoodLiftSpan
 public import MainProof.LowerBound.NormalizedChainVolume.GoodLiftStages
@@ -144,7 +122,6 @@ public import KeyTheorems.ChainVolume.ChainDeterminants.ChainGramForms
 public import NumberTheory.ProductFormula.ProductFormula
 public import AutomorphicTheory.ThetaLift.Chains.RallisTerminalLevel
 public import KeyTheorems.ChainVolume.ChainDeterminants.RallisProductDeterminant
-public import MainProof.Data.RowChainLift
 public import NumberTheory.NumberFields.General.Algebra.ConjugateNormDivisibility
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.FinitePlaceRatioBounds
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeSumRemainder
@@ -154,17 +131,14 @@ public import Mathlib.Analysis.SpecialFunctions.Stirling
 public import NumberTheory.DirichletL.LegendrePrimeSum
 public import MainProof.Data.StandardGridTriangles
 public import MainProof.Data.Defs
-public import MainProof.Data.ExchangeModuli
+public import MainProof.LowerBound.NormalizedChainVolume.ExchangeModuli
 public import MainProof.Data.FirstTriangleLift
-public import MainProof.Data.GoodTypes
 public import MainProof.Data.GridNodes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
-public import MainProof.Data.TwistGoodLifts
-public import MainProof.Data.WeightParameters
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonLevelNorm
 public import MainProof.LowerBound.NormalizedChainVolume.HeckeValueFactors
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonOperatorMaps
 
 /-!
 # Theorem C: normalized volumes of the lift chain
@@ -222,6 +196,18 @@ private lemma tamePower_ne_one_iff_isChosen (a : ℕ) (ha : 0 < a) (hle : a ≤ 
 /-- The block length allows the four-row vacuum pair: `4 ≤ D.t`. -/
 private lemma four_le_blockLength : 4 ≤ D.t := D.nat_le_of_hasLogBound
 
+/-- At an untwisted stage, the good-lift range lies in the span of projected forms
+with a Hecke polynomial. -/
+private theorem untwistedGoodLift_range_le_span_hasLiftHeckePolynomial (j : D.LiftIndex) :
+    (D.goodLift ((1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m).powTwist j) j).range ≤
+      Submodule.span ℂ
+        {y | y ∈ ((D.descentPair
+            ((1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m).powTwist j) j).groupAlgAction D.e₀).range ∧
+          ∃ z : FinPlace D.E → ℕ → ℂ, (D.descentPair
+            ((1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m).powTwist j) j).HasLiftHeckePolynomial y z} :=
+  goodLift_range_le_span_hasLiftHeckePolynomial (D := D) j
+    ((1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m).powTwist j)
+
 section
 
 open ThetaLift UnitaryGroups NumberField ComplexConjugate Matrix Function DescentPair Rows
@@ -278,11 +264,6 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
     isMainPair_lowerPoint_exchangePair_none (jOf a) i.2
   have h_emptyRow (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :=
     mainPairEmptyRow_hasEmptyRow (h_mainPair a i)
-  let chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime
-  let firstPrimePlace (w : D.ChosenPlace 0) : (i : Fin 2) × D.ChosenPlace i := ⟨0, w⟩
-  have h_family := chosenPlaces_isCommonResidueCardSubfamily (D := D) 0
-  have h_coefficient_ne (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :=
-    mainPairTestCoefficient_ne_zero (h_mainPair a i) hq₂ y₀ hy₀
   let lift (w : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (a : ↥(Icc 1 D.m)) :=
     D.goodLift (w.powTwist (jOf a)) (jOf a)
   let T (w : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (a : ↥(Icc 1 D.m)) :=
@@ -304,6 +285,7 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
     rw [h_tame]
     exact signed_tamePower_ne_one_iff_isChosen j.2.1 (j.2.2.trans (by omega)) (sign.getD 1) w
 
+  -- Express the lower bound in terms of the normalized reciprocal and the chain log bounds.
   simp only [ProductFormula.TwistedLattice.volume, targetTwistedLattice,
     AutomorphicForm.LevelPlaces.twistedLatticeOfFreeLevels,
     AdmissibleData.chainReciprocalLocalLogBound, ← D.card_rowIndex]
@@ -380,43 +362,16 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
       (h_comparisonProperties (jOf a)).powTwist (jOf a)
   case rangeSpan =>
     intro a
-    let j := jOf a
-    let ϑ := (1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m).powTwist j
-    have h_liftRange : (lift 1 a).range = (D.goodLift ϑ j).range := rfl
-    calc
-      (lift 1 a).range = (D.goodLift ϑ j).range := h_liftRange
-      _ ≤ _ := goodLift_range_le_span_hasLiftHeckePolynomial j ϑ
+    dsimp only [lift]
+    apply untwistedGoodLift_range_le_span_hasLiftHeckePolynomial (D := D) (jOf a)
   case mainNonzero => exact fun a i ↦ (h_untwisted a i).1
   case mainArch => exact fun σ a i ↦ (h_untwisted a i).2 σ
   case mainSum =>
     exact fun _ ↦ (Exchange.two_mul_sum_heckeMainIndices_const D.m D.k D.k_even α).le
   case mainFinite =>
     intro ι a i
-    let j := jOf a
-    let ϑ := (θ ι).powTwist j
-    let p := (exchangePair j none).lowerPoint i
-    let hp := h_mainPair a i
-    let hq := h_emptyRow a i
-    have h_rank := hq.hasLiftRank.card_le_twice_of_pointUpper_le
-      (D.nat_le_of_hasLogBound : D.t ≤ D.n D.m)
-    have h_integral := ClassField.CriticalPair.norm_map_untwistedIntegralAlgebraicPartAtLevel_le_one
-      (levelModulus := D.M * D.N) (ambientRank := D.r * D.t) hq.hasLiftRank
-      chosen D.range_chosenPlace.symm.subset (D.levelPlaces TameChar.one).apart firstPrimePlace
-      h_family.injective h_family.card_eq h_family.residueCard_eq
-      (D.two_mul_rank_sq_lt_firstLevelPrime h_rank) (h_rank.trans D.nat_le_of_hasLogBound)
-      D.piMBar D.M (NeZero.ne D.M) (levelNorm_mem_chosenPlaces (D := D)) ι.iso
-    let X := p.lValueData hp.hasLiftRank ϑ.toTameChar
-    let φ := D.regularMainPairLift ϑ.toTameChar j ⟨p, hp⟩
-    exact ClassField.CriticalPair.norm_padic_testFormReciprocal_le_of_pairRatio
-      q₂ D.finite_isChosen ϑ.toTameChar ι (Fintype.card (ClassField.RankOneIndex p.z))
-      ((mainPairEmptyRow hp).integralAlgebraicPart hq.hasLiftRank .one)
-      (mainPairTestCoefficient hp hq₂ y₀) φ (X.descentPair.IsTestForm ι.prime)
-      (h_coefficient_ne a i) h_integral
-      (fun e ↦
-        let _ : PadicPlace ι.prime := e
-        exists_mainPairTestForm_at_prime hp hq₂ y₀ hy₀ ι.prime ϑ (h_ratio ι).coprime)
-      (fun {_ _} hΞ hΞ' ↦ (h_projection j ι).mainPair ⟨p, hp⟩ hΞ hΞ')
-      ((h_ratio ι).norm_inv_ratio_le j q₂ 1 hq₂_ram)
+    exact norm_mainPairReciprocalAtVacuumPoint_at_prime_le hq₂ hq₂_ram y₀ hy₀ ι (θ ι)
+      (jOf a) i (h_ratio ι) (h_projection (jOf a) ι)
 
 end
 

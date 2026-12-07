@@ -31,7 +31,7 @@ open Period Lift Module Submodule crysCocycles NeZero LinearMap DistribSMul
 open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Equivariance modulo `p ^ m` puts the coboundary in the image of multiplication by `p ^ m`. -/
 lemma GoodTwists.Selmer.latticeCoboundary_mem_powRange {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
+    [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L}
     (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m)
     (g : Γ) (y : Y) :
@@ -41,7 +41,7 @@ lemma GoodTwists.Selmer.latticeCoboundary_mem_powRange {p : ℕ} [ThePrime p] {R
 open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Divide the linear-map coboundary by multiplication by `p ^ m` on its image. -/
 noncomputable def GoodTwists.Selmer.dividedLatticeCoboundary {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
+    [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L}
     (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m)
     (g : Γ) : Y →ₗ[R] L :=
@@ -51,7 +51,7 @@ noncomputable def GoodTwists.Selmer.dividedLatticeCoboundary {p : ℕ} [ThePrime
 open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Evaluate the divided map against the second factor of `Y ⊗ L^∨(1)`. -/
 noncomputable def GoodTwists.Selmer.crystallineCoboundaryQuotient {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] [OverGp Γ p] {Y L : GalLattice R Γ} {m : ℕ}
+    [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] [OverGp Γ p] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L}
     (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m)
     (g : Γ) : (Y.tensor L.tateDual).tateDual :=
@@ -63,7 +63,7 @@ equivariant modulo `p ^ m L` (`pPowMultiples L m`). Let `ψ` be the form `y ⊗ 
 `Y ⊗ L^∨(1)`. Then the coboundary `g ↦ g ψ - ψ` is `p ^ m` times a crystalline cocycle of the Tate
 dual of `Y ⊗ L^∨(1)`. -/
 lemma GoodTwists.Selmer.crystallineCoboundaryQuotient_spec {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] [OverGp Γ p] {Y L : GalLattice R Γ} {m : ℕ}
+    [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] [OverGp Γ p] {Y L : GalLattice R Γ} {m : ℕ}
     {q : Y →ₗ[R] L} (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m) :
     let ψ : (Y.tensor L.tateDual).tateDual := TensorProduct.lift (Dual.eval R L ∘ₗ q)
     let c := crystallineCoboundaryQuotient hq

@@ -1,14 +1,12 @@
 module
 
-public import MainProof.Data.DescentPairOfData
+public import MainProof.Data.ThetaLifts
 
 public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -19,11 +17,8 @@ public import AutomorphicTheory.ThetaLift.Weil.OppositeSpaceLifts
 public import MainProof.Data.GridPathData
 public import KeyTheorems.ChainVolume.ChainDeterminants.FirstTriangleLift
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleData
-public import MainProof.Data.ChosenLevel
 public import MainProof.Data.Defs
 public import MainProof.Data.GridNodes
-public import MainProof.Data.Parameters
-public import MainProof.Data.RowIndices
 
 /-!
 # Forms at the base of a triangle and the first-edge Rallis formula

@@ -308,9 +308,7 @@ theorem bigCellFactors_integral_spec [IsHermitianUnit T.splitGram]
       bigCellPivotInverse_spec hT.isIntMatrix hσ (mul_mem w_int σ_int).isIntMatrix (hδ_inv j) h_one
     have hx : f.2.2.val (eStar j) (inl j) = (p j).val := by
       have h_mul := h_pivot
-      change f.2.2.val (eStar j) (inl j) *
-        (leadingMinor (T.frameGram (weylElem j p * f.2.2).val) j.castSucc.castSucc *
-          ((δ j.succ)⁻¹ : Aˣ).val) = 1 at h_mul
+      dsimp only [y, bigCellPivotInverse] at h_mul
       rw [h_prev, ← mul_assoc] at h_mul
       rw [Units.mul_inv_eq_one] at h_mul
       change _ = (bigCellPivot δ j).val

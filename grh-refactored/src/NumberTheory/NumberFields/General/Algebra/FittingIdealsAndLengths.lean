@@ -44,8 +44,8 @@ noncomputable section
 /-!
 ## Modules cut out by matrix relations, their lengths and determinants
 
-The classes `NumberFields.DVR` and `NumberFields.PadicIntegerRing` describe the coefficient rings: a discrete
-valuation ring, and the integer ring of a finite extension of `ℚ_ℓ`.
+The discrete valuation ring assumptions use `IsDomain` and `IsDiscreteValuationRing`.
+The class `NumberFields.PadicIntegerRing` describes the integer ring of a finite extension of `ℚ_ℓ`.
 -/
 
 namespace NumberFields
@@ -63,8 +63,8 @@ variable {O O' Γ n A : Type*} [CommRing O] [CommRing O'] [Fintype n] [Decidable
 /-- O is a discrete valuation ring of characteristic 0, finite and free over ℤ_ℓ, with finite
 quotients by nonzero ideals: the integer ring of a finite extension of ℚ_ℓ. -/
 class PadicIntegerRing (O : Type*) (ℓ : outParam ℕ) [Fact ℓ.Prime]
-    [CommRing O] extends Algebra ℤ_[ℓ] O, DVR O, CharZero O, Free ℤ_[ℓ] O, Module.Finite ℤ_[ℓ] O,
-  Ring.HasFiniteQuotients O
+    [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
+    extends Algebra ℤ_[ℓ] O, CharZero O, Free ℤ_[ℓ] O, Module.Finite ℤ_[ℓ] O, Ring.HasFiniteQuotients O
 
 instance [h : Ring.HasFiniteQuotients O] [NeZero a] : Finite (QuotSpan a) :=
   h.finiteQuotient (by simp [NeZero.ne])
@@ -188,7 +188,7 @@ lemma length_le_of_le_map (S : Submodule A M) (h_le : T' ≤ Submodule.map f S) 
     length A T' ≤ length A S :=
   (length_mono h_le).trans (length_le_of_surjective _ (f.submoduleMap_surjective S))
 
-variable [DVR O]
+variable [IsDomain O] [IsDiscreteValuationRing O]
 
 /-! ### Length bounds over a discrete valuation ring -/
 
@@ -305,7 +305,7 @@ lemma length_ker_le_addVal_det (M : Matrix n n O) (p : O) :
     let φ : QuotSpan (d i) →ₗ[O] T i :=
       liftQSpanSingleton _ (toSpanSingleton O _ t')
         (Subtype.ext ((mem_torsionBy_iff _ _).1 t'.property))
-    rw [← length_quot_span_eq_addVal]
+    rw [← Module.length_quotient_span_singleton_eq_addVal]
     apply length_le_of_surjective φ
     intro x
     obtain ⟨a, ha⟩ : ∃ a : O, a • t = (x : QuotSpan p) := by
@@ -404,7 +404,8 @@ lemma fittingRows_spec (L : Submodule O (n → O)) (ha : a ≠ 0)
   have h_add : addVal O (det Mᵀ) + addVal O N.det ≤
       length O (Submodule.map Nt ⊤) + addVal O N.det :=
     calc addVal O (det Mᵀ) + addVal O N.det = addVal O (det (N * M)) := by simp [add_comm]
-      _ = length O (⊤ : Submodule O (n → QuotSpan a)) := by simp [hNM]
+      _ = length O (⊤ : Submodule O (n → QuotSpan a)) := by
+        simp [hNM, Module.length_quotient_span_singleton_eq_addVal]
       _ = relLength ⊤ Nt.ker + length O ↥(⊤ ⊓ Nt.ker) := (relLength_add_length_inf ⊤ Nt.ker).symm
       _ ≤ length O (Submodule.map Nt ⊤) + addVal O N.det := by
         grw [relLength_ker, length_mono inf_le_right, length_ker_le_addVal_det, det_transpose]
@@ -664,7 +665,8 @@ section FittingDuality
 
 open Submodule Module IsDiscreteValuationRing
 
-variable {O R G n ι : Type} [CommRing O] [DVR O] [CommRing R] [Algebra O R]
+variable {O R G n ι : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [CommRing R] [Algebra O R]
   (Φ : (n → O) →ₗ[O] ι → R) (z : G → n → O) (N : Submodule R (ι → R)) (p : O)
 
 /-- The module of the functions `g ↦ Ψ (z g)` on `G`, where `Ψ : O^n → O / p` runs over the
@@ -674,7 +676,7 @@ noncomputable def formsMod : Submodule O (G → Unit → QuotSpan p) :=
   (((N.restrictScalars O).comap Φ).compatibleMaps ⊥).map
     (LinearMap.pi fun g ↦ LinearMap.applyₗ (z g))
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 variable {Φ z N p} in
 /-- A function lies in `formsMod Φ z N p` if and only if it is `Ψ ∘ z` for an `O`-linear map
 `Ψ : O^n → O / p` that vanishes on every `v` with `Φ v ∈ N`. -/
@@ -684,7 +686,7 @@ lemma mem_formsMod {f : G → Unit → QuotSpan p} :
         (∀ ⦃v : n → O⦄, Φ v ∈ N → Ψ v = 0) ∧ Ψ ∘ z = f :=
   Iff.rfl
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 variable {Φ p} in
 /-- Enlarging `N` imposes more conditions on the forms `Ψ`, so `formsMod Φ z N p` shrinks. -/
 lemma formsMod_anti {N N' : Submodule R (ι → R)} (h_le : N ≤ N') :
@@ -721,7 +723,7 @@ noncomputable def beforeFirstPowerIn (Φ : (n → O) →ₗ[O] ι → R)
   Nat.find (show ∃ k, Φ (ϖ ^ k • v) ∈ N from ⟨m, hm⟩) - 1
 
 open scoped Classical in
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- The preceding exponent is outside the submodule and its successor lies inside. -/
 lemma beforeFirstPowerIn_spec {ϖ : O} {m : ℕ} {v : n → O}
     (hm : Φ (ϖ ^ m • v) ∈ N) (hvN : Φ v ∉ N) :
@@ -736,7 +738,7 @@ lemma beforeFirstPowerIn_spec {ϖ : O} {m : ℕ} {v : n → O}
     (Φ (ϖ ^ (Nat.find h_exists - 1 + 1) • v) ∈ N)
   exact ⟨Nat.find_min h_exists (by omega), by simpa only [Nat.sub_add_cancel h_pos] using h_first⟩
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- An associated power of the uniformizer gives a power that lies in the submodule. -/
 lemma power_mem_of_associated {ϖ : O} {m : ℕ} {v : n → O}
     (hp_pow : Associated p (ϖ ^ m)) (hN : ∀ v : n → O, Φ (p • v) ∈ N) :
@@ -754,7 +756,8 @@ Assume `p ≠ 0` and `Φ (p • O^n) ⊆ N ≤ N'`. Let `V` be an `O`-module of 
 `v` a vector killed by every form `Ψ` with `Ψ ∘ z ∈ V`. If `Φ (a • v)` lies in `N'` but not in `N`
 for some `a : O`, then the image of `formsMod Φ z N' p` in the quotient by `V` is strictly smaller
 than the image of `formsMod Φ z N p`. -/
-lemma map_mkQ_formsMod_lt {O R G n ι : Type} [CommRing O] [DVR O] [CommRing R] [Algebra O R]
+lemma map_mkQ_formsMod_lt {O R G n ι : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [CommRing R] [Algebra O R]
     {Φ : (n → O) →ₗ[O] ι → R} (z : G → n → O) {N : Submodule R (ι → R)} {p : O} [Fintype n]
     (hp : p ≠ 0) (hN : ∀ u : n → O, Φ (p • u) ∈ N)
     {N' : Submodule R (ι → R)} (h_le : N ≤ N') {V : Submodule O (G → Unit → QuotSpan p)}
@@ -773,13 +776,13 @@ lemma map_mkQ_formsMod_lt {O R G n ι : Type} [CommRing O] [DVR O] [CommRing R] 
   calc Ψ (a • v) = Ψ' (a • v) := by rw [map_smul, map_smul, h_eq]
     _ = 0 := hΨ' h_mem
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- Adjoin the images of the vectors killed by every form with values in the prescribed module. -/
 def fittingIdeal.relativeClosure (V : Submodule O (G → Unit → QuotSpan p)) :
     Submodule R (ι → R) :=
   N ⊔ span R (Φ '' {v | ∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ V → Ψ v = 0})
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- The relative closure is the least submodule containing the original module and these images. -/
 lemma fittingIdeal.relativeClosure_spec (V : Submodule O (G → Unit → QuotSpan p))
     (K : Submodule R (ι → R)) :

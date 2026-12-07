@@ -17,8 +17,7 @@ open Rows
 namespace GoodTwists.Selmer
 
 /-- The logarithm of the number of rank-one classes at a level containing a
-principal congruence level is bounded by the short-basis and index estimates.
-Formerly `log_card_stdClasses_le` used the standard rank-one level. -/
+principal congruence level is bounded by the short-basis and index estimates. -/
 private lemma log_card_rankOneStdClasses_le_of_shortBasis
     {E : Type} [Field E] [CMType E] {d : ℕ} [NeZero d]
     (hd : (d : NumberField.RingOfIntegers E) ∈ differentIdeal ℤ (NumberField.RingOfIntegers E))

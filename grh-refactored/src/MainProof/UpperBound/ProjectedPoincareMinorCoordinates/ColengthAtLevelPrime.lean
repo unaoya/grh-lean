@@ -13,11 +13,8 @@ public import Representations.SchurModule.YoungDiagram.Weights.SourceDiagramBoxe
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeLossBounds
 public import MainProof.Data.Defs
 public import MainProof.Data.PrimeLosses
-public import MainProof.Data.RamificationProjection
-public import MainProof.Data.Sizes.LiftIndices
-public import MainProof.Data.SourceFormSpace
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.HermitianSpaces
 
 /-!
 # Source colength at the level prime

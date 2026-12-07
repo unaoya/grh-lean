@@ -14,6 +14,9 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import NumberTheory.ProductFormula.PrimePadicIso
 public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Defs
 
 /-!
 # Factorization of the twisted Hecke value product

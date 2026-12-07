@@ -5,6 +5,9 @@ public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.PrimeLosses
 public import MainProof.Data.Sizes.LevelPrimes
 public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeCharacters
 
 /-!
 # The ramified lattice of the level-prime Up pullback

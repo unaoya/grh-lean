@@ -337,7 +337,7 @@ lemma lastColumnPeriodTermCount_spec
       (V' := WeylIndex (ι (true, m, m)) (κ true) → ℂ)
       M vacuum (fun z j ↦ gridNodeResidueLevel (ι := ι) ρ (z, j, m))
       σ source target h_chars h_datum
-    refine sum_pairing_chain_mem_nsmul
+    refine sum_pairing_chain_mem_nsmul (w := W) (m := m) (A := #W • N • bounded)
       (k := k) (Φ := fun z S j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m))
       (φ := φ) (c := Ψ) (p := point) (pair := pair) ?_ ?_
       (fun z j hj ↦ h_free z j hj.le) h_initial reached (fun z S _ ↦ h_step S z) h_start ?_
@@ -346,15 +346,13 @@ lemma lastColumnPeriodTermCount_spec
           U.block (σ m) ((u m).val, 1) := by
         simp [hu, Prod.mk_one_one]
       have h_move := h_omega (Bool.rec u 1) h_ends pair β' β
-      simp [pair, Prod.mk_one_one, ← h_action false] at h_move
-      exact h_move
+      simpa [pair, Prod.mk_one_one, ← h_action false] using h_move
     · intro β u hu β'
       have h_ends : (u m).val =
           U.block (σ m) ((1 : gridNodeLevel (ι := ι) M ρ (false, m, m)).val, 1) := by
         simp [hu, Prod.mk_one_one]
       have h_move := h_omega (Bool.rec 1 u) h_ends pair β β'
-      simp [pair, Prod.mk_one_one, ← h_action true] at h_move
-      exact h_move
+      simpa [pair, Prod.mk_one_one, ← h_action true] using h_move
     · intro β hβ
       exact h_tuples (hβ false) (hβ true)
   have h_swap : branchingClassPeriod (n := fun z ↦ ι (z, m, m)) (κ := κ) (e := fun z ↦ e z m)

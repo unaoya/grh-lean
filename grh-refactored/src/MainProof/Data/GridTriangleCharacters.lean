@@ -7,7 +7,7 @@ public import MainProof.Data.CriticalPairs
 public import MainProof.Data.TriangleLifts
 public import MainProof.Data.Defs
 public import MainProof.Data.GridPathData
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.Sizes.Ranks
 
 /-!

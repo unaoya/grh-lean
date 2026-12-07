@@ -3,11 +3,10 @@ module
 import AutomorphicTheory.ThetaLift.UpperRow.DirectDatumLevelInvariance
 
 import MainProof.Data.ChosenPlaces
-public import MainProof.Data.CompositeLift
+public import MainProof.Data.ThetaLifts
 import MainProof.Data.PrimeLosses
-public import MainProof.Data.SourceScaling
-public import MainProof.Data.RamificationProjection
-public import MainProof.Data.GluedChain
+public import MainProof.Data.LevelsAndForms
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.GluedChain
 public import AutomorphicTheory.AutomorphicForm.General.LocalSourceModule
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -20,14 +19,13 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 public import NumberTheory.ProductFormula.ProductFormula
 public import AutomorphicTheory.AutomorphicForm.SourceForms.Integrality
 public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
-public import MainProof.Data.LevelPrimeCharacters
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
@@ -47,7 +45,6 @@ public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainValuation
-public import MainProof.Data.ColumnLiftData
 public import AutomorphicTheory.ThetaLift.Chains.GluingCoefficients
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainDatumExpansion
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
@@ -59,7 +56,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.LevelPrime.LevelPrimeLiftValuation
 public import AutomorphicTheory.ThetaLift.Chains.EndomorphismTransport
 public import AutomorphicTheory.ThetaLift.Divisibility.LevelPrime.ValuationAtLevel
-public import MainProof.Data.LiftInputs
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LiftInputs
 public import AutomorphicTheory.AutomorphicForm.General.GaugeLatticeSum
 public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.PadicGeneratorNorm
@@ -77,17 +74,11 @@ public import Representations.SchurModule.YoungDiagram.Sizes.MarkedDiagramCounts
 public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
 public import AutomorphicTheory.ThetaLift.Divisibility.PrimeLossTotals
 public import Foundations.Analysis.General.Analysis.HarmonicSums
-public import MainProof.Data.TargetParameter
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.ThetaLift.Divisibility.OrdinaryPrimeChainGauge
 public import MainProof.Data.Defs
-public import MainProof.Data.Forms
-public import MainProof.Data.LiftCharacters
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeLiftLoss
 
 /-! # Gauge bound for the lift at the split level prime -/

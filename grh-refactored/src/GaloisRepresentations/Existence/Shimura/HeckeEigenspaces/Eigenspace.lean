@@ -367,7 +367,12 @@ lemma IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero [Fintype ι]
     have h_pair : Λ (tensorAction ℂ_[ℓ] (toGp g) (ρ i g) (∑ k, e k ⊗ₜ[ℤ_[ℓ]] x k)) z =
         Λ ((cyclotomicGp (toGp g) ^ (-u)).val • ∑ k, e k ⊗ₜ[ℤ_[ℓ]] x k) z :=
       congrArg (fun y' ↦ Λ y' z) (hy g)
-    simpa [Λ, hg, Finset.smul_sum, tensorAction] using h_pair
+    simpa only [Set.mem_ofPred_eq, tensorAction, map_sum, map_tmul, DistribSMul.toLinearMap_apply,
+      LinearMap.coe_restrictScalars, liftBaseChange_tmul, LinearMap.coe_mk, coe_toAddHom,
+      LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply, Pi.smul_apply, flip_apply,
+      Basis.constr_apply_fintype, Basis.equivFun_apply, Basis.sum_repr, hg, MonoidHom.coe_comp,
+      Function.comp_apply, zpow_neg, smul_eq_mul, Algebra.mul_smul_comm, Finset.smul_sum,
+      map_smul_of_tower, smul_mul', Λ] using h_pair
   -- Every linear form on `ℂ_ℓ ⊗ V i` is the pairing with some form.
   refine (forall_dual_apply_eq_zero_iff ℂ_[ℓ] _).1 fun φ ↦ ?_
   -- The form on `V i` that `φ` restricts to, as a `ℚ_ℓ`-semilinear map.

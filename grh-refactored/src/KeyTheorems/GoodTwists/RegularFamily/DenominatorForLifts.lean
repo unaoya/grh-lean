@@ -100,7 +100,7 @@ lemma IsLiftGenerator.mono
 rank-`r` main summand whose twisted Selmer group has length at most `sel`. Then for every `c`,
 either `typeProjection O c` kills `v`, or `v` lies in its range and is a nonzero form of some system
 `x`, a space of forms with given Hecke eigenvalues. -/
-lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range
+private lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     {sel : ENNReal} {v : O.FormV} {d : LiftGeneratorData p O}
     (hv : IsLiftGenerator level ranks weights ω places groupOrder ϑ O E Z sel v d)
@@ -136,7 +136,7 @@ lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range
 /-- A nonzero form in the system `x` gives main-summand weights for `d.rep`.
 The normalised representation of `x` has the required lift trace, and the twisted main summand
 has the stated Selmer bound with the supplied inertia element and scalar. -/
-lemma IsLiftGenerator.exists_mainSummandWeights
+private lemma IsLiftGenerator.exists_mainSummandWeights
     [Nonempty n] {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)}
     {Z : Submodule ℂ O.FormV} {sel : ENNReal} {v : O.FormV} {d : LiftGeneratorData p O}
     (hv : IsLiftGenerator level ranks weights ω places groupOrder ϑ O E Z sel v d)
@@ -156,7 +156,7 @@ of the level of the pair `O`, and let `ξ` be any complex number. The Hecke poly
 `Z`, of a type compatible with the twist `ϑ` (a lift setting) whose forms all lie in the image of
 `E`, that lift Hecke eigenvalues of a rank-`r` main summand whose twist has a Selmer group of length
 at most `sel`. -/
-lemma span_isLiftGenerator_mem_invtSubmodule_heckePolyOnForms
+private lemma span_isLiftGenerator_mem_invtSubmodule_heckePolyOnForms
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)}
     {Z : Submodule ℂ O.FormV} {sel : ENNReal} (w : FinPlace F) (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) (ξ : ℂ) :
@@ -171,7 +171,7 @@ preserves the span of the lift generators (`IsLiftGenerator`): the forms in `Z`,
 compatible with the twist `ϑ` (a lift setting) whose forms all lie in the image of `E`, that lift
 Hecke eigenvalues of a rank-`r` main summand whose twist has a Selmer group of length at most
 `sel`. -/
-lemma span_isLiftGenerator_mem_invtSubmodule_typeProjection
+private lemma span_isLiftGenerator_mem_invtSubmodule_typeProjection
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)}
     {Z : Submodule ℂ O.FormV} {sel : ENNReal}
     (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) :
@@ -192,7 +192,7 @@ Hecke eigenvalues of a rank-`r` main summand whose twist has a Selmer group of l
 and every split place `w` (`star w ≠ w`) such that neither `w` nor its conjugate lies in
 `O.places`, the places of the level. It is also stable under `typeProjection O c`, the action on
 forms of the idempotent of the tuple of types `c`. -/
-lemma span_isLiftGenerator_mem_invtSubmodule
+private lemma span_isLiftGenerator_mem_invtSubmodule
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     {sel : ENNReal} (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) :
     (∀ (w : FinPlace F) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (ξ : ℂ),
@@ -227,7 +227,7 @@ variable {level : LiftLevel F} {ranks : LiftRankBounds}
 /-- Use the distinguished lift generator's data at `x₀` and the current generator's data at the
 other systems. The chosen data give main-summand weights, the lift trace and a twisted lattice,
 with the Selmer bound at `x₀`. -/
-lemma IsLiftGenerator.exists_weights_hasTwistedLattice
+private lemma IsLiftGenerator.exists_weights_hasTwistedLattice
     [Nonempty n] {O : DescentPair F r n}
     {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV} {sel : ENNReal} {v₀ v : O.FormV}
     {x₀ x : Isotypic (stdSpace F n) (O.columnCount, O.detExp)}
@@ -256,7 +256,7 @@ end LiftGenerators
 
 /-- When the lift setting uses a chosen family and a finite twist support, the descent pair's
 twist places have exactly that support. -/
-lemma IsLiftSetting.range_twistPlace_ofFamilyAndFinset
+private lemma IsLiftSetting.range_twistPlace_ofFamilyAndFinset
     {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {level : LiftLevel F} {ranks : LiftRankBounds} {O : DescentPair F r n}
@@ -271,7 +271,7 @@ lemma IsLiftSetting.range_twistPlace_ofFamilyAndFinset
 
 /-- If the level character is trivial off the chosen places, the tame character at each
 twist place of the descent pair is the twist character. -/
-lemma IsLiftSetting.tamePart_twistPlace_eq
+private lemma IsLiftSetting.tamePart_twistPlace_eq
     {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {level : LiftLevel F} {ranks : LiftRankBounds} {O : DescentPair F r n}
@@ -296,7 +296,7 @@ open scoped NumberField in
 forms orthogonal to false lifts back into the integral form, with a bound on the scalar valuation.
 The local defect and the cyclotomic and odd-class contributions determine the bound.
 The operator is used in `denominatorLe_of_lift_generators`. -/
-lemma exists_integral_projection_operator
+private lemma exists_integral_projection_operator
     {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]
     {p levelModulus : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -478,8 +478,7 @@ lemma exists_integral_projection_operator
 open NumberFields.Selmer in
 /-- A space spanned by lifts with labels and Hecke eigensystems is spanned by
 lift generators if each reference eigensystem has a main summand whose twist
-has short Selmer length. Formerly `Selmer.denominatorLe_range_goodLift`
-assembled this data for the standard space of good lifts. -/
+has short Selmer length. -/
 lemma le_span_liftGenerators_of_mainSummands
     {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]
     {p levelModulus : ℕ} [ThePrime p] [PadicIso p]

@@ -204,8 +204,20 @@ lemma exists_eq_one_add_mul_mul_and_map_trace_ne_zero (N : ℕ) {a : LocField w}
   have h_conj : K * transvectionGL h_ne (d i * t) * K⁻¹ ∈ localCongruence (Fin N) w 0 :=
     mem_localCongruence_zero.mpr ⟨_, reduceGL.normal_ker.conj_mem _ h_red ⟨K, k, hk⟩⟩
   let s : Matrix (Fin N) (Fin N) (LocField w) := Matrix.single i j t
-  have hs_mul_diag : s * diagonal d = 0 := by aesop (add simp single_apply)
-  have hs_single : Matrix.single i j (d i * t) = diagonal d * s := by aesop (add simp single_apply)
+  have hs_mul_diag : s * diagonal d = 0 := by
+    ext i' j'
+    rw [Matrix.mul_diagonal, Matrix.zero_apply]
+    by_cases h : i = i' ∧ j = j'
+    · obtain ⟨rfl, rfl⟩ := h
+      simp only [s, Matrix.single_apply_same, hj, mul_zero]
+    · simp only [s, Matrix.single_apply, ite_eq_right h, zero_mul]
+  have hs_single : Matrix.single i j (d i * t) = diagonal d * s := by
+    ext i' j'
+    rw [Matrix.diagonal_mul]
+    by_cases h : i = i' ∧ j = j'
+    · obtain ⟨rfl, rfl⟩ := h
+      simp only [s, Matrix.single_apply_same]
+    · simp only [s, Matrix.single_apply, ite_eq_right h, mul_zero]
   -- With `Y = q⁻¹ * s * K⁻¹` one has `ε * Y * (1 - ε) = K * (diagonal d * s) * K⁻¹`, as
   -- `s * diagonal d = 0`.
   let test := cuspidalTestMatrices w d K q i j h_ne t

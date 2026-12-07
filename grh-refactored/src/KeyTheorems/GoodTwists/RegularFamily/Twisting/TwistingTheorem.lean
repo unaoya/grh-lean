@@ -40,7 +40,7 @@ open Matrix Module Finsupp Finset CoeffRing Subalgebra RingHom
 
 /-- If the image of a complex number `x` under `ιℓ : ℂ ≃ ℚ̄_p` has `p`-adic valuation at most `c`,
 then the image of `x⁻¹` has norm at most `p ^ c`. -/
-lemma norm_inv_le_exp_of_ellVal_le {p : ℕ} [ThePrime p] {ι : PadicIso p} {x : ℂ} {c : ℝ≥0}
+private lemma norm_inv_le_exp_of_ellVal_le {p : ℕ} [ThePrime p] {ι : PadicIso p} {x : ℂ} {c : ℝ≥0}
     (h_val : ellVal (ιℓ x : PadicAlgCl p) ≤ c) :
     ‖(ιℓ x⁻¹ : PadicAlgCl p)‖ ≤ exp (c * log p) := by
   have hℓ : (0 : ℝ) < p := Nat.cast_pos.2 (NeZero.pos p)
@@ -51,7 +51,7 @@ lemma norm_inv_le_exp_of_ellVal_le {p : ℕ} [ThePrime p] {ι : PadicIso p} {x :
 
 /-- Choose one coefficient ring with a large enough residue field for all the
 lattices in a finite family, at torsion level two above their common error bound. -/
-lemma _root_.GoodTwists.Selmer.exists_torsionLevel_of_eventually_selmerData
+private lemma _root_.GoodTwists.Selmer.exists_torsionLevel_of_eventually_selmerData
     {p : ℕ} [ThePrime p] {E : Type} [Field E] [CMFieldWithRoot5040 E]
     {I : Type} [Finite I] {r : I → Type}
     [∀ i : I, Fintype (r i)] [∀ i : I, DecidableEq (r i)] {R : ∀ i : I, GalRep p E (r i)}
@@ -85,7 +85,7 @@ end Lemmas
 
 /-- For a tame character `τ` and `j : ℕ`, `(τ.pow j).invAvatar`, the `p`-adic Galois character
 attached to the inverse of `τ ^ j`, is the `j`-th power of `τ.invAvatar`. -/
-lemma _root_.ClassField.TameChar.invAvatar_pow {p : ℕ} [ThePrime p] [PadicIso p]
+private lemma _root_.ClassField.TameChar.invAvatar_pow {p : ℕ} [ThePrime p] [PadicIso p]
     {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] [WeilData E] {level : ℕ}
     (τ : ClassField.TameChar E level) (j : ℕ) :
     (τ.pow j).invAvatar = (τ.invAvatar : Gal(Ω/E) →* PadicAlgCl p) ^ j := by
@@ -99,7 +99,7 @@ character `τ.tamePart w` of the residue field at each finite place `w`, is supp
 `τ.invAvatar` be the `p`-adic Galois character that class field theory and the fixed isomorphism
 `ℂ ≃ ℚ̄_p` attach to the base change of `τ⁻¹` to `E`. If it is non-trivial at an element `g` of an
 inertia group above a place `w` of `τ.Q`, then the tame part of `τ` at `w` is non-trivial. -/
-lemma _root_.ClassField.TameChar.tamePart_ne_one_of_invAvatar_ne_one {p : ℕ} [ThePrime p] [PadicIso p]
+private lemma _root_.ClassField.TameChar.tamePart_ne_one_of_invAvatar_ne_one {p : ℕ} [ThePrime p] [PadicIso p]
     {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] [WeilData E] {level : ℕ}
     (τ : ClassField.TameChar E level) {w : FinPlace E}
     (hw : w ∈ τ.Q) {g : Gal(Ω/E)} (hg : g ∈ inertiaAbove ({w} : Set (FinPlace E)))
@@ -125,7 +125,7 @@ open scoped NNReal ENNReal
 /-- One tame character with `p.Coprime τ.normQ` gives simultaneous bounds on the
 divisible Selmer lengths and the evaluations of a finite family of Stickelberger systems.
 All its powers in the specified range ramify at every place of the same auxiliary modulus. -/
-theorem exists_mFoldTwist_of_selmerData
+private theorem exists_mFoldTwist_of_selmerData
     {E : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E] [WeilData E]
     {p level m : ℕ} [ThePrime p] [PadicIso p] [NeZero level]
     {I K : Type} [Finite I] [Finite K] {r : I → Type}
@@ -192,7 +192,7 @@ open Filter in
 open NumberField in
 /-- A finite family of main summands at a split level has crystalline Selmer
 data over a common coefficient ring and with one torsion-level bound. -/
-lemma exists_selmerData_isTorsionLevel_of_splitLevel
+private lemma exists_selmerData_isTorsionLevel_of_splitLevel
     {P : Parameters} {s p : ℕ} [ThePrime p] [PadicIso p]
     {I : Type} [Finite I] {r : I → Type}
     [∀ i : I, Fintype (r i)] [∀ i : I, DecidableEq (r i)] {R : ∀ i : I, GalRep p (P.E s) (r i)}

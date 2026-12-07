@@ -51,7 +51,8 @@ open Fintype Polynomial Submodule in
 submodule of their source. For `a` outside at most `card m` residue classes, the kernel of
 `a • evγ - evφ` on `C` is no longer than the part of the kernel of `evγ` on `C` that `evφ` maps into
 `evγ C`. -/
-private lemma exists_tilting_root_list {O m B : Type*} [CommRing O] [DVR O] [Fintype m] [AddCommGroup B]
+private lemma exists_tilting_root_list {O m B : Type*} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype m] [AddCommGroup B]
     [Module O B] {I : Ideal O} [IsArtinian O (O ⧸ I)] (evγ evφ : B →ₗ[O] m → O ⧸ I)
     (C : Submodule O B) :
     ∃ bad : List (ResidueField O),
@@ -112,7 +113,8 @@ private lemma exists_tilting_root_list {O m B : Type*} [CommRing O] [DVR O] [Fin
       add_le_add (length_mono h_map) (length_mono h_ker)
 
 /-- The bad residues occur among the roots of the characteristic polynomial of a lift. -/
-lemma tiltingBadResidues_finite_and_ncard_le {O m B : Type*} [CommRing O] [DVR O] [Fintype m]
+lemma tiltingBadResidues_finite_and_ncard_le {O m B : Type*} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype m]
     [AddCommGroup B] [Module O B] {I : Ideal O} [IsArtinian O (O ⧸ I)]
     (evγ evφ : B →ₗ[O] m → O ⧸ I) (C : Submodule O B) :
     (tiltingBadResidues evγ evφ C).Finite ∧

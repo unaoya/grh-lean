@@ -83,7 +83,7 @@ lemma _root_.GoodTwists.Selmer.exists_crystalline_selmerDatum_of_lattice
     (h_rank : ∑ v : placesDividing E p, Module.finrank O (crysCocyclesAt v u) ≤
       (card (placesDividing E p) + Core.numInfPlaces E) * card n)
     (h_global : O.normLength (congruenceTerm p u) ≤ globalBound)
-    (h_local : O.normLength (placeTerms p u places + firstPrimeTerms p u g₀) ≤ localBound)
+    (h_local : O.normLength (placeTerms p u places + firstPrimeTerms u g₀) ≤ localBound)
     -- The same scalar acts at both inertia elements.
     (h_inertia : γ ∈ inertiaAbove (places \ placesDividing E p))
     (h_scalar : ∀ b : Bool, u (idOrConjInv b γ) = ζ • 1)
@@ -281,7 +281,7 @@ lemma _root_.Selmer.IsLatticeIn.normLength_firstPrimeTerms_eq
     [Fintype n] [DecidableEq n]
     {R : GalRep p E n} {O : CoeffRing p} {u : Gal(Ω/E) →* Matrix n n O}
     (hu : IsLatticeIn R u) (γ : Gal(Ω/E)) :
-    O.normLength (firstPrimeTerms p u γ) =
+    O.normLength (firstPrimeTerms u γ) =
       ellVal ((R γ).1 - 1).det + ellVal ((R (conjGal γ)⁻¹).1 - 1).det := by
   rw [firstPrimeTerms, map_sum, Fintype.sum_bool]
   simp only [hu.normLength_detSubOne_eq_ellVal, idOrConjInv, Bool.cond_false, Bool.cond_true]
@@ -295,8 +295,8 @@ lemma _root_.GoodTwists.Selmer.normLength_placeTerms_add_firstPrimeTerms_le_of_b
     {γ : Gal(Ω/E)} {b : ENNReal}
     (h_card : #({v ∈ S | v ∉ placesDividing E p} : Finset (FinPlace E)) ≤ count)
     (h_places : ∀ v ∈ S, v ∉ placesDividing E p → O.normLength (localTerm u v) ≤ b)
-    (h_first : O.normLength (firstPrimeTerms p u γ) ≤ 2 * b) :
-    O.normLength (placeTerms p u S + firstPrimeTerms p u γ) ≤ ((count : ENNReal) + 2) * b := by
+    (h_first : O.normLength (firstPrimeTerms u γ) ≤ 2 * b) :
+    O.normLength (placeTerms p u S + firstPrimeTerms u γ) ≤ ((count : ENNReal) + 2) * b := by
   classical
   let S' : Finset (FinPlace E) := {v ∈ S | v ∉ placesDividing E p}
   have h_sum : O.normLength (placeTerms p u S) ≤ #S' • b :=
@@ -373,7 +373,7 @@ lemma _root_.GoodTwists.Selmer.exists_crystalline_selmerDatum_of_scalar_inertia
       (card (placesDividing E p) + Core.numInfPlaces E) * card n)
     (h_global : O.normLength (congruenceTerm p u) ≤ globalBound)
     (h_local : ∀ S : Finset (FinPlace E), ↑S = ↑(placesDividing E p) ∪ ramified →
-      O.normLength (placeTerms p u S + firstPrimeTerms p u g₀) ≤ localBound) :
+      O.normLength (placeTerms p u S + firstPrimeTerms u g₀) ≤ localBound) :
     ∃ T : SelmerDatum p bad g₀ O n, IsLatticeIn R T.ρ ∧
       ↑T.places = ↑(placesDividing E p) ∪ ramified ∧
       T.localRelations = crysRelations T.ρ ∧ O.normLength T.β ≤ (globalBound : ENNReal) + localBound := by
@@ -425,7 +425,7 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_firstP
     (hrow : IsConjSelfDualWithInertiaBounds ramified level groupOrder ranks weights t J R)
     (hu : IsLatticeIn R u) {w : FinPlace E} (hw_chosen : w ∈ level.chosenPlaces)
     (hw : w ∈ ramified \ placesDividing E p) :
-    O.normLength (firstPrimeTerms p u w.isPlaceOver_placeOver.tameGenerator) ≤
+    O.normLength (firstPrimeTerms u w.isPlaceOver_placeOver.tameGenerator) ≤
       2 * (card n * padicValNat p groupOrder) := by
   obtain ⟨hγ, -, -, h_det, h_det_conj⟩ := hrow.inertia_above_M_spec w hw w.isPlaceOver_placeOver
   rw [← hγ hw_chosen, hu.normLength_firstPrimeTerms_eq, two_mul]
@@ -468,7 +468,7 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_placeT
     (hS : ↑S = placesDividing (P.E s) p ∪ placesAbovePrimes (P.E s) level.levelPrime)
     {w : FinPlace (P.E s)} (hw_chosen : w ∈ level.chosenPlaces)
     (hw : w ∈ placesAbovePrimes (P.E s) level.levelPrime \ placesDividing (P.E s) p) :
-    O.normLength (placeTerms p u S + firstPrimeTerms p u w.isPlaceOver_placeOver.tameGenerator) ≤
+    O.normLength (placeTerms p u S + firstPrimeTerms u w.isPlaceOver_placeOver.tameGenerator) ≤
       (4 * Core.numInfPlaces (P.E s) + 2) * card n * padicValNat p groupOrder := by
   classical
   let : ∀ i, Fact (level.levelPrime i).Prime := fun i ↦ ⟨h_splitNorm.prime i⟩

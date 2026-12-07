@@ -32,8 +32,7 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer _root_.Selm
 variable {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] {p level : ℕ}
 
 /-- The product of the norms of auxiliary primes outside the places dividing
-`p * level` is coprime to both factors. Formerly
-`Selmer.coprime_prod_q_of_isAuxiliary`. -/
+`p * level` is coprime to both factors. -/
 lemma coprime_prod_q_of_isAuxiliary [NeZero (p * level)] {I : Finset (FinPlace E)}
     (hI : IsAuxiliary (badPlaces E (p * level)) I) :
     p.Coprime (∏ w ∈ I, w.q) ∧ level.Coprime (∏ w ∈ I, w.q) := by
@@ -48,8 +47,7 @@ lemma coprime_prod_q_of_isAuxiliary [NeZero (p * level)] {I : Finset (FinPlace E
 variable [ThePrime p] [PadicIso p] [WeilData E]
 
 /-- At the Artin symbol of a finite idele, the inverse avatar is the p-adic
-image of the inverse value of the base-changed character. Formerly
-`Selmer.invAvatar_eq_of_artinMap_eq`. -/
+image of the inverse value of the base-changed character. -/
 lemma invAvatar_eq_of_artinMap_eq {τ : ClassField.TameChar E level}
     {x : (𝔸f E)ˣ} {g : Gal(Ω/E)} (hx : artinMap Gal(Ω/E) x = g) :
     τ.invAvatar g = ιℓ (τ.toAutChar.baseChange.finPart x)⁻¹ := by
@@ -59,8 +57,7 @@ lemma invAvatar_eq_of_artinMap_eq {τ : ClassField.TameChar E level}
 
 /-- A character of the norm-one torus is the inverse avatar of a tame
 character of modulus `I` when its modulus satisfies the disjointness and
-coprimality conditions of that tame character. Formerly
-`Selmer.exists_tameChar_invAvatar_eq`. -/
+coprimality conditions of that tame character. -/
 lemma exists_tameChar_invAvatar_eq {I : Finset (FinPlace E)}
     (h_star : ∀ w ∈ I, star w ∉ I) (h_coprime : level.Coprime (∏ w ∈ I, w.q))
     {ψ : Gal(Ω/E) →* PadicAlgCl p} (hψ : IsFromU1 (placesDividing E p) I ψ) :
@@ -112,8 +109,7 @@ open scoped Classical in
 /-- The properties of a family `F` of values, one for each tame character, by which it interpolates
 ratios of twisted and untwisted `L`-values (`pair.ratio`). The set `I` holds the exponents of the
 inverse Euler factors that a new place in the modulus contributes. At a twist the ratio occurs to
-the power `m + 1`, times the `m`-th power of the norm of the modulus. Formerly
-`AdmissibleData.CriticalPair.IsTwistMeasure`. -/
+the power `m + 1`, times the `m`-th power of the norm of the modulus. -/
 structure IsTwistMeasure
     {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -180,8 +176,7 @@ lemma L_inv_insert
   simpa [φ, S] using h_erase pair.z (mod_cast hz)
 
 /-- The product of the tame parts is trivial outside the allowed places of the
-critical pair and the modulus of the twist. Formerly
-`AdmissibleData.CriticalPair.tamePart_mul_tamePart_apply_eq_one_of_notMem`. -/
+critical pair and the modulus of the twist. -/
 lemma mul_tamePart_eq_one_off_union {E : Type} [Field E] [CMType E]
     {allowed : Set (FinPlace E)} {pointUpper level : ℕ} {weightUpper : ℝ}
     (pair : CriticalPair E allowed pointUpper weightUpper) (ϑ : TameChar E level) :
@@ -240,7 +235,7 @@ theorem isTwistMeasure_of_mul_L
 
 /-- Select the integral measure for the critical point: the algebraic part
 from the lift at points at least two, or the determinant-period measure at
-point one. Formerly `AdmissibleData.CriticalPair.criticalTwistMeasure`. -/
+point one. -/
 noncomputable def criticalTwistMeasure
     {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -250,7 +245,7 @@ noncomputable def criticalTwistMeasure
   if hz : 2 ≤ pair.z then atLargerPoint hz else atOne
 
 /-- The interpolation exponents for the measure selected by the critical
-point. Formerly `AdmissibleData.CriticalPair.criticalTwistMeasure_spec`. -/
+point. -/
 theorem criticalTwistMeasure_spec
     {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -268,8 +263,7 @@ theorem criticalTwistMeasure_spec
 /-- For `pair = (ν, z)` a critical pair with `ν = pair.character` of weight `-c`, where `c = pair.negWeight`,
 and `ϑ` a tame character, `ν ϑ υ` has weight `-(c - 1)` and the product of the tame parts of `ν`
 and `ϑ` as tame part. Here `υ = upsilonU1` is the restriction to the norm-one ideles of the fixed
-splitting Hecke character of `E`. Formerly
-`AdmissibleData.CriticalPair.hasWeight_mul_upsilonU1`. -/
+splitting Hecke character of `E`. -/
 lemma hasWeight_mul_upsilonU1
     {E : Type} [Field E] [CMType E] [WeilData E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -282,8 +276,7 @@ lemma hasWeight_mul_upsilonU1
 open scoped Classical in
 /-- Inserting a place into the modulus multiplies the rank-two determinant
 period by its local q-Pochhammer factor. The modulus before insertion contains
-exactly the allowed places and the support of the tame character. Formerly
-`AdmissibleData.CriticalPair.detPeriod_mul_upsilonU1_insert`. -/
+exactly the allowed places and the support of the tame character. -/
 lemma detPeriod_mul_upsilonU1_insert
     {E : Type} [Field E] [CMType E] [WeilData E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}
@@ -304,8 +297,7 @@ lemma detPeriod_mul_upsilonU1_insert
     detPeriod_insert (n := Fin 2) (h := hasWeight_mul_upsilonU1 pair ϑ') h_off v hv h_places
 
 /-- A local integrality bound for the scaled determinant kernel on integral points
-makes the squared determinant period an integral measure after clearing the class stabilizers.
-Formerly `detPeriodScale_spec` supplied the local bound from the kernel scale of the tower. -/
+makes the squared determinant period an integral measure after clearing the class stabilizers. -/
 lemma isIntegralMeasure_norm_sq_scaled_detPeriod
     {E : Type} [Field E] [CMType E] [WeilData E] {level groupOrder : ℕ}
     {allowed : Set (FinPlace E)} {pointUpper : ℕ} {weightUpper : ℝ}
@@ -378,8 +370,7 @@ lemma isIntegralMeasure_norm_sq_scaled_detPeriod
 /-- For a ramified critical pair, the nonzero rank-two determinant period
 of each full tame twist has squared norm proportional to the product of the
 partial (L)-value and the norms of the omitted places. The positive
-proportionality constant is independent of the twist. Formerly
-`AdmissibleData.CriticalPair.exists_pos_mul_norm_detPeriod_sq_eq_lValueProd`. -/
+proportionality constant is independent of the twist. -/
 lemma exists_pos_mul_norm_detPeriod_sq_eq_lValueProd
     {E : Type} [Field E] [CMType E] [WeilData E] {allowed : Set (FinPlace E)}
     {pointUpper level : ℕ} {weightUpper : ℝ}

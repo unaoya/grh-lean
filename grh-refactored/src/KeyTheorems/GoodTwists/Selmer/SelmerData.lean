@@ -82,7 +82,8 @@ variable (p : ℕ) [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [Nu
 
 section Terms
 
-variable {O n : Type} [CommRing O] [PadicIntegerRing O p] [Fintype n] [DecidableEq n]
+variable {O n : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [Fintype n] [DecidableEq n]
   (ρ : Gal(Ω/E) →* Matrix n n O)
 
 /-- The module `Hom_G(W, W^{*c})` for `G = Gal(Ω/E)` acting on `W = (O / a) ^ n` by the matrices
@@ -132,7 +133,7 @@ cocycles for each `w ∣ p`, and an element `γ_*` that acts by a scalar. The se
 `g₀` enters only through the local terms `v(det(ρ g - 1))` for `g = g₀, g₀^{-c}`, which are
 finite. -/
 structure SelmerDatum (S₀ : Finset (FinPlace E)) (g₀ : Gal(Ω/E)) (O : Type) [CommRing O]
-    [PadicIntegerRing O p] (n : Type) [Fintype n] [DecidableEq n] where
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] (n : Type) [Fintype n] [DecidableEq n] where
   /-- The rank of `T` is at least `1`. -/
   nonempty : Nonempty n
   /-- The action on the lattice `T = O ^ n`. -/
@@ -168,7 +169,7 @@ structure SelmerDatum (S₀ : Finset (FinPlace E)) (g₀ : Gal(Ω/E)) (O : Type)
   /-- The global term is finite. -/
   congruenceTerm_ne_top : congruenceTerm p ρ ≠ ⊤
   /-- The sum of the local terms is finite. -/
-  localTerms_ne_top : placeTerms p ρ places + firstPrimeTerms p ρ g₀ ≠ ⊤
+  localTerms_ne_top : placeTerms p ρ places + firstPrimeTerms ρ g₀ ≠ ⊤
   /-- The element `γ_*`. -/
   γ : Gal(Ω/E)
   /-- The scalar `ζ_*`. -/
@@ -187,7 +188,8 @@ namespace SelmerDatum
 open IsDiscreteValuationRing Module Matrix.Module
 
 variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
-  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O] [PadicIntegerRing O p]
+  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O]
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
   [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n)
 
 /-- The global term of the datum `T`: the supremum over `a ≠ 0` of the lengths of
@@ -198,7 +200,7 @@ abbrev globalTerm : ℕ∞ := congruenceTerm p T.ρ
 abbrev placesTerm : ℕ∞ := placeTerms p T.ρ T.places
 
 /-- The sum of the valuations of `det(T.ρ g - 1)` over `g = g₀` and `g = g₀^{-c}`. -/
-abbrev firstPrimeTerm : ℕ∞ := firstPrimeTerms p T.ρ g₀
+abbrev firstPrimeTerm : ℕ∞ := firstPrimeTerms T.ρ g₀
 
 /-- The sum of all local terms of the datum `T`: those at places and those from `g₀`. -/
 abbrev localTerms : ℕ∞ := T.placesTerm + T.firstPrimeTerm
@@ -332,7 +334,8 @@ end Values
 namespace SelmerDatum
 
 variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
-  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n ι : Type} [CommRing O] [PadicIntegerRing O p]
+  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n ι : Type} [CommRing O]
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
   [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) {N : ℕ}
 
 open scoped Classical in
@@ -508,7 +511,8 @@ lemma eq_top_of_stable_of_isUnit {O n : Type} [CommRing O] [Fintype n] [Decidabl
 namespace SelmerDatum
 
 variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
-  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O] [PadicIntegerRing O p]
+  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O]
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p]
   [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n)
 
 /-- The element `γ_* = T.γ` acts on `T` by the scalar `ζ_* = T.ζ`. -/
@@ -679,7 +683,7 @@ variable {O n : Type} [CommRing O] [Fintype n] [DecidableEq n]
 
 /-- Over a discrete valuation ring `O`, the `ε`-torsion of `(O / a) ^ n` has length at most
 `#n · v(ε)`, for the valuation `v` of `O`. -/
-lemma length_torsionBy_pi_quot_le [DVR O] (a ε : O) :
+lemma length_torsionBy_pi_quot_le [IsDomain O] [IsDiscreteValuationRing O] (a ε : O) :
     length O (torsionBy O (n → QuotSpan a) ε) ≤ Fintype.card n * addVal O ε :=
   calc _ ≤ length O (LinearMap.ker ((ε • 1 : Matrix n n O) • 1 : Module.End O (n → QuotSpan a))) :=
         length_mono fun b hb ↦ by simpa using hb
@@ -724,7 +728,8 @@ noncomputable def characterModuleQuotientEquivTorsionBy (O X : Type*) [CommRing 
 /-- Let `O` be the integer ring of a finite extension of `ℚ_p`, and let `X` be a finite `O`-module.
 The `ε`-torsion of its character module `CharacterModule X` (the dual `Hom(X, ℚ/ℤ)`) has length at
 most that of the `ε`-torsion of `X`. -/
-lemma length_torsionBy_characterModule_le {p : ℕ} [ThePrime p] [PadicIntegerRing O p] {X : Type}
+lemma length_torsionBy_characterModule_le {p : ℕ} [ThePrime p]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] {X : Type}
     [AddCommGroup X] [Module O X] [Finite X] (ε : O) :
     length O (torsionBy O (CharacterModule X) ε) ≤ length O (torsionBy O X ε) := by
   let δ : X →ₗ[O] X := LinearMap.lsmul O X ε
@@ -734,7 +739,8 @@ lemma length_torsionBy_characterModule_le {p : ℕ} [ThePrime p] [PadicIntegerRi
   rw [← (characterModuleQuotientEquivTorsionBy O X ε).length_eq]
   exact length_le_of_card_dvd_or_le p (.inl h_card.dvd)
 
-variable {p : ℕ} [ThePrime p] [PadicIntegerRing O p] {E : Type} [Field E]
+variable {p : ℕ} [ThePrime p]
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] {E : Type} [Field E]
   [EmbeddedNumberField E] [NumberField.IsCMField E] {ρ : Gal(Ω/E) →* Matrix n n O}
 
 /-- Let `g` act on `T = O ^ n` through `ρ` by the scalar `α` and let `g^{-c} = (conjGal g)⁻¹` act by

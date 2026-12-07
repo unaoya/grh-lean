@@ -2,11 +2,8 @@ module
 
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.RapidAtPrincipalLevel
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -22,12 +19,11 @@ public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
 public import MainProof.Data.CriticalPairs
-public import MainProof.Data.ComparisonData
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonData
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Defs
-public import MainProof.Data.RowIndices
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.Weights
+public import MainProof.Data.Sizes.LogBound
 
 /-!
 # Three exchanges for the comparison operator

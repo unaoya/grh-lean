@@ -8,6 +8,11 @@ public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.PrimeLosses
 public import MainProof.Data.Sizes.LevelPrimes
 public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.ThetaLifts
+public import MainProof.MainInequality.LiftTowerGrading
+public import MainProof.Data.PoincareMap
 
 /-! # The standard terminal pairing and invariance of the finite tensor -/
 

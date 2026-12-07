@@ -2,36 +2,22 @@ module
 
 public import MainProof.Data.PrimeLosses
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.CompositeLift
-public import MainProof.Data.TerminalBranching
-public import MainProof.Data.LevelPrimeCharacters
+public import MainProof.Data.ThetaLifts
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeCharacters
 import MainProof.Data.ChosenPlaces
-public import MainProof.Data.UpperBoundProjectedPoincare
-public import MainProof.Data.PrincipalForms
 public import MainProof.Data.PoincareMap
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.SourceFormSpace
-public import MainProof.Data.RamificationProjection
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
-public import MainProof.Data.ColumnLiftData
 public import AutomorphicTheory.ThetaLift.Chains.GluingCoefficients
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainDatumExpansion
 public import MainProof.Data.Defs
-public import MainProof.Data.Forms
-public import MainProof.Data.GoodProjection
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.GridNodes
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.RowIndices
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.Sizes.Ranks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 
 /-!
 # Inputs for the local bounds on the projected Poincaré map

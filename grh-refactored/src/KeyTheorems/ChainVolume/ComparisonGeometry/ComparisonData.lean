@@ -273,10 +273,23 @@ lemma carrierChar_hasWeight
   simpa only [h_weight, Nat.cast_add, Nat.cast_mul, e, Pi.add_def, one_mul,
     ← sub_sub, neg_add_eq_sub, sub_right_comm] using h_mul
 
+/-- Column counts of `targetParameterAt k weight halfGap` above the stage cutoff
+`(t : ℤ) / 2 - liftWeightAt weight halfGap j`. This abbreviates the corresponding
+specialization of `positiveColumnCounts`. -/
+abbrev targetPositiveColumnCounts (k t halfGap j weight : ℕ) : ℕ → ℕ :=
+  positiveColumnCounts (targetParameterAt k weight halfGap)
+    ((t : ℤ) / 2 - liftWeightAt weight halfGap j)
+
 /-- One determinant for each column of every height below `rank`, followed
 by the determinants at the extra columns of height `rank`. -/
 abbrev DetIndex {rank : ℕ} (columnCount : Fin rank → ℕ) (extra : ℕ) : Type :=
   (Σ h : Fin rank, Fin (columnCount h)) ⊕ Fin extra
+
+/-- The determinant indices for the positive columns at the target parameter.
+This abbreviates `DetIndex` at the stage column counts and the extra columns. -/
+abbrev targetDetIndex (k t halfGap j weight : ℕ) : Type :=
+  DetIndex (fun h : Fin (positiveRankAt k j) ↦ targetPositiveColumnCounts k t halfGap j weight h)
+    (halfGap - (t + 1) / 2)
 
 /-- At disjoint level and twist supports, the tame part of the stage lift is
 nontrivial exactly in their union. -/

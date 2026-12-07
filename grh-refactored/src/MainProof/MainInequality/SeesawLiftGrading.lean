@@ -1,13 +1,10 @@
 module
 
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.LiftTowerGrading
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.Defs
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.GridNodes
-public import MainProof.Data.RowIndices
+public import MainProof.MainInequality.GradedLiftSpaces
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.Ranks
 
 /-!

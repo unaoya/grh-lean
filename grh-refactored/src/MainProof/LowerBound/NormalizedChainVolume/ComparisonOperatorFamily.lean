@@ -1,17 +1,18 @@
 module
 
 public import KeyTheorems.ChainVolume.ComparisonOperators.ArchimedeanLogBounds
-import MainProof.LowerBound.NormalizedChainVolume.FirstFactorSeriesBounds
+import MainProof.LowerBound.NormalizedChainVolume.FirstFactorSeriesPadic
+import MainProof.LowerBound.NormalizedChainVolume.FirstFactorSeriesArchimedean
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonLevelNorm
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonResidueCardinality
 import KeyTheorems.ChainVolume.CarrierForms.FirstFactorDegreeBounds
 import KeyTheorems.ChainVolume.CarrierForms.NumberedClassSum
 import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
 import KeyTheorems.ChainVolume.ComparisonOperators.ClassProductOrthogonality
-import MainProof.Data.GoodTupleLabels
-public import MainProof.Data.DescentPairOfData
+import MainProof.Data.LevelsAndForms
+public import MainProof.Data.ThetaLifts
 import MainProof.Data.ChosenPlaces
-import MainProof.Data.ExchangeModuli
+import MainProof.LowerBound.NormalizedChainVolume.ExchangeModuli
 
 public import MainProof.LowerBound.NormalizedChainVolume.ClassSumExchanges
 import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.RapidAtPrincipalLevel
@@ -21,14 +22,14 @@ public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorKernelBounds
 public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorBounds
 
 public import KeyTheorems.ChainVolume.ComparisonOperators.OperatorHeight
-import MainProof.Data.RowIndices
+import MainProof.Data.HermitianSpaces
 
 
 
 import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 
-public import MainProof.Data.LiftVolumeLogBounds
-public import MainProof.Data.LiftRankBounds
+public import MainProof.Data.CriticalPairs
+public import MainProof.LowerBound.NormalizedChainVolume.LiftRankBounds
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ThirdExchangeRanks
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
 public import KeyTheorems.ChainVolume.CarrierForms.ExchangePairBounds
@@ -37,11 +38,9 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.StageGluing
 public import KeyTheorems.ChainVolume.ComparisonOperators.ProductsSpan
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.KernelClassPairing
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -51,31 +50,24 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.ThetaKernelIsolation
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.SparseThetaSums
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFunction
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
-public import MainProof.Data.ComparisonData
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonData
 public import MainProof.Data.Sizes.Ranks
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
-public import MainProof.Data.CharacterLiftNorm
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import MainProof.LowerBound.NormalizedChainVolume.ProductsSpan
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonGluingData
-public import MainProof.Data.RegularTwistBounds
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonOrthogonality
 public import NumberTheory.NumberFields.General.Algebra.ConjugateNormDivisibility
-public import MainProof.Data.ChosenLevel
-public import MainProof.Data.ChosenResidueGroupOrders
-public import MainProof.Data.ClassNumberBounds
+public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.LiftCharacters
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.TargetParameter
-public import MainProof.Data.TwistGoodLifts
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinateIntegrality
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonOperatorMaps
 
 /-!
 # Comparison operators for the normalized chain volume
@@ -264,13 +256,6 @@ private lemma eq_zero_of_orthogonal_carrierTrace
 
 end CarrierTrace
 
-/-- The carrier splitting for the descent pair at a specified stage and twist. -/
-noncomputable abbrev comparisonCarrierSplitting (D : AdmissibleData P) (j : D.LiftIndex)
-    (ϑ : ClassField.Twist D.E (D.M * D.N)) :=
-  DividedSplitting.ofCarrierIndices (D.descentPair ϑ j) D.basisNumber (fun _ ↦ rfl) j.property.2
-    (AdmissibleData.rowRank_add_nine_mul_m_add_one_le_blockLength (D := D))
-    (AdmissibleData.hasColumnsBelow_carrierFactors j ϑ)
-
 open NumberField in
 /-- The logarithmic allowance for the squared gluing scale at a standard lift stage. -/
 noncomputable abbrev comparisonGluingScaleLogBound (D : AdmissibleData P) (j : D.LiftIndex) : ℝ :=
@@ -305,7 +290,7 @@ private lemma comparisonOperator_rounding_le (j : D.LiftIndex) :
         a, c, Nat.mul_add, D.t_eq_five_mul_r,
         Exchange.card_firstFactorIndex (R := D.RowIndex) j.2.2, D.card_rowIndex, add_assoc]
         using D.le_of_hasLogBound
-    exact (Exchange.gluingScaleLogBound_le_of_extra_le D.E D.RowIndex
+    exact (Exchange.gluingScaleLogBound_le_of_rows_le D.E D.RowIndex
       (Nat.sub_le D.halfGap ((D.t + 1) / 2))).trans h_round
   have h_carrier_nonneg : 0 ≤ T := by
     dsimp only [T, ThetaLift.carrierArchLogBound]
@@ -413,16 +398,6 @@ private lemma card_stdClasses_comparisonRowFixingLevel_le_exp (j : D.LiftIndex)
     (D.comparisonCarrierSplitting j 1) s (piM_sq_mem_untwistedDescentPair_levelModulus j))).trans
       (card_stdClasses_principalLevel_piMSq_le_exp (card_firstFactorIndex_le_two_mul_finalRank j))
 
-/-- The class product map formed from a stage's short bases and gluing lattices. -/
-noncomputable abbrev gluedClassProductMapAt
-    (bases : Exchange.ShortRowBases D.m D.piM) (j : D.LiftIndex) (L : AdmissibleData.GluingLattices j)
-    (ϑ : ClassField.Twist D.E (D.M * D.N)) : FormTuple j →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
-  (D.comparisonCarrierSplitting j ϑ).classProductMap
-    (D.M ^ (D.comparisonCarrierSplitting j ϑ).denominatorExponent : ℂ)
-    (fun i ↦ i.1) (AdmissibleData.glueLattice j ϑ L)
-    (fun c : Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM ↦ c.out)
-    (AdmissibleData.firstFactor (bases := bases) j ϑ)
-
 /-- The comparison operator at a stage and twist, with the shared bases and gluing lattices. -/
 noncomputable def comparisonOperatorAt
     (bases : Exchange.ShortRowBases D.m D.piM) (j : D.LiftIndex) (L : AdmissibleData.GluingLattices j)
@@ -467,6 +442,7 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
     (fun ϑ ↦ D.levelPlaces ϑ.toTameChar) (fun _ ↦ FinPlace.range_ofAbovePrimeDividing D.piM_mul_star)
     (fun _ ↦ Subtype.range_coe) (chiMLocal_zpow_liftIndex_ne_one_iff_isChosen j)
     (D.untwistedModulus 2) (fun _ ↦ levelModulus_ideal_le)
+  -- The exchange scalar converts the class sums into carrier periods.
   have hc (ϑ : ClassField.Twist D.E (D.M * D.N)) :
       ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧
       ∀ (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))
@@ -541,12 +517,9 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
     rw [Exchange.firstFactorLiftChar_mul_upsilonU1_pow D.chiZero D.chiM ϑ.toTameChar D.m D.t D.k D.gap j] at h_class
     exact (congrArg (c ϑ * ·) h_class.symm).trans (h_series ϑ i g)
   let period := c 1 • (Gmap 1).adjoint ∘ₗ D.goodLift (1 : ClassField.Twist D.E (D.M * D.N)) j
-  let kernel (i : I) (ζ : FormTuple j) (g : G D.E (D.signsW j)) :=
-    kernelClassPairing
-      (fun g q ↦ (O 1).secondFactorKernel secondChar .inl g (x q))
-      (fun q : J ↦ ζ (i, q)) g
   have h_cusp : IsCuspKernel D.halfGap (FormKernel.ofHC D.paramW (D.signsW j)) :=
     D.isCuspKernel_typeKernel_paramW
+  -- The untwisted scaled adjoint period is injective.
   have h_period : Function.Injective period := by
     have h_scale : leftSideSeriesScale j ≠ 0 := by
       exact Exchange.leftSideSeriesScaleAt_ne_zero (n := D.RowIndex)
@@ -567,18 +540,13 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
           (D.fitsParams_descentPair .one j) ∘ₗ (D.GoodForm (D.spaceW j)).subtype :=
       LinearMap.ext fun y ↦ congrArg (fun z ↦ c 1 • (Gmap 1).adjoint z) (h_lift 1 y)
     rw [h_eq]
-    simpa only [Gmap, gluedClassProductMapAt, AdmissibleData.firstFactor, Complex.ofReal_pow, Complex.ofReal_natCast] using! h
+    simp only [Gmap, gluedClassProductMapAt, Complex.ofReal_pow, Complex.ofReal_natCast] at h ⊢
+    apply h
   let frame := comparisonFrameArchLogBound (Fintype.card (InfinitePlace D.E)) D.t D.gap
-  let traceIntegral (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) : ℂ :=
-    ∑ i : I, (V 1).gluingPeriodFactor ((D.M : ℝ) ^ (V 1).denominatorExponent)
-        (glued 1 i) (leftSideSeriesScale j) *
-      ∫ g : G D.E (D.signsW j),
-        (y : G D.E (D.signsW j) → ℂ) g *
-          traceDatumCarrierPeriod (bases := bases) j i g * kernel i ζ g
-        ∂(D.spaceW j).quotMeasure
+  -- The scaled adjoint pairing equals the carrier trace integral at every twist.
   have h_integral_at (ϑ : ClassField.Twist D.E (D.M * D.N))
       (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) :
-      c ϑ * inner ℂ ζ ((Gmap ϑ).adjoint (D.goodLift ϑ j y)) = traceIntegral y ζ := by
+      c ϑ * inner ℂ ζ ((Gmap ϑ).adjoint (D.goodLift ϑ j y)) = carrierTraceIntegral bases j L y ζ := by
     have h_integral := (V ϑ).mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
       ((D.M : ℝ) ^ (V 1).denominatorExponent) (fun i : I ↦ i.1)
       (glued ϑ) (fun i ↦ (h_glued ϑ i).toHasBlockNormalisation)
@@ -587,16 +555,17 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
       h_cusp (c ϑ) (leftSideSeriesScale j)
       (traceDatumCarrierPeriod (bases := bases) j) (h_trace ϑ)
     rw [h_lift ϑ y]
-    simp only [traceIntegral, DividedSplitting.gluingPeriodFactor, Complex.ofReal_pow, Complex.ofReal_natCast,
+    simp only [carrierTraceIntegral, DividedSplitting.gluingPeriodFactor, Complex.ofReal_pow, Complex.ofReal_natCast,
       mul_assoc] at h_integral ⊢
     convert h_integral using 1 <;> rfl
   have h_reference (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) :
-      inner ℂ ζ (period y) = traceIntegral y ζ := by
+      inner ℂ ζ (period y) = carrierTraceIntegral bases j L y ζ := by
     simpa only [period, LinearMap.smul_apply, LinearMap.comp_apply, inner_smul_right]
       using h_integral_at 1 y ζ
+  -- Assemble the comparison family at the sum of the four logarithmic bounds.
   have h_all : comparisonProperties (S + T + S / 2 + frame) := by
     dsimp only [comparisonProperties, comparisonOperatorAt, gluedClassProductMapAt]
-    refine ThetaLift.DescentPair.comparisonOperator_spec_of_gluedProductFamily
+    refine ThetaLift.DescentPair.isComparisonOperatorFamily_of_gluedProductFamily
       (E := D.E) (r := D.RowIndex) (n := D.RowIndex ⊕ Fin D.t)
       (N := Exchange.FirstFactorIndex D.RowIndex D.m j)
       (m := Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (a := Exchange.CarrierIndex D.m)
@@ -616,10 +585,11 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
     case h_lattice => exact h_glued
     case h_carrier =>
       intro ϑ i h
-      have h_bounds := firstFactorSeries_bounds bases h_bases j ϑ i h
       exact ⟨fun p _ ι hp ↦
         let _ : PadicPlace p := ι
-        h_bounds.1 p hp, fun ht σ ↦ h_bounds.2 (by rw [ht]; rfl) σ⟩
+        weylGauge_firstFactor_le_one bases h_bases j ϑ i h p hp,
+        fun ht σ ↦ weylNormSq_firstFactor_le_exp_carrierArchLogBound
+          bases h_bases j ϑ i h (by rw [ht]; rfl) σ⟩
     case h_hook => exact fun _ ↦ rfl
     case h_period =>
       intro ϑ
@@ -629,37 +599,8 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
     case h_ratio => exact fun ϑ ↦ (hc ϑ).1
     case h_orth =>
       intro ϑ v
-      classical
-      let : Module.Finite ℂ ((O ϑ).PrincipalFormW D.paramW) :=
-        (inferInstance : Module.Finite ℂ (D.PrincipalForm (signedSpace D.E (D.signsW j))))
-      intro w hw hS
-      rw [← AdmissibleData.projectedLiftOrthogonal_eq_goodLift_range_orthogonal j ϑ]
-      let labels : Finset (∀ i : (O ϑ).ChosenIndex, Polynomial (ResField ((O ϑ).chosenPlace i))) :=
-        D.goodTupleFamilies
-      have h_orth := (V ϑ).classProductMap_apply_mem_orthogonal_of_allowedPolynomials
-        (O := O ϑ) (l₀ := D.paramW) (w := w) (hw := hw) (hw_off := hS)
-        (D.fitsParams_descentPair ϑ j)
-        (ThetaLift.liftTamePart_ne_one_of_mem_Q D.chiMLocal ϑ j D.piM D.piM_mul_star
-          (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw))
-        labels
-        ⟨AdmissibleData.descentPair_tamePart_chosenPlace_pow_q₂_eq_one j ϑ, by
-          intro c hc i
-          exact (FiniteGL.mem_goodTuples.1 (D.goodTupleFamily_mem_goodTuples hc i.1)).1 i.2⟩
-        (AdmissibleData.two_mul_card_add_firstFactor_lt_targetRank j)
-        D.ideal_untwistedModulus_eq_span
-        (f := fun w : D.ChosenPlace 0 ↦ ⟨0, w⟩)
-        ⟨Subtype.val_injective, D.card_chosenPlace 0, fun w ↦ D.q_eq_levelPrime w.property.right⟩
-        (D.sq_two_mul_card_secondFactorIndex_lt_levelPrime)
-        (principalLevel_le_levelOf_of_dvd (fun ⟨_, _, hw, _⟩ ↦ hw) ⟨_, sq _⟩)
-        ((D.M : ℝ) ^ (V ϑ).denominatorExponent)
-        (fun i : I ↦ i.1) (glued ϑ) (AdmissibleData.firstFactor (bases := bases) j ϑ) secondChar
-        (D.spaceW j).quotMeasure (v : G D.E (D.signsW j) → ℂ)
-        (traceDatumCarrierPeriod (bases := bases) j)
-        (fun i ↦ (V 1).gluingPeriodFactor ((D.M : ℝ) ^ (V 1).denominatorExponent) (glued 1 i)
-          (leftSideSeriesScale j))
+      exact gluedClassProductMapAt_isOrthogonalToFalseLifts bases j L ϑ v (period v)
         (h_reference v)
-      simp only [Complex.ofReal_pow, Complex.ofReal_natCast] at h_orth ⊢
-      apply h_orth
     case h_second => exact card_secondFactorIndex_le_t
     case h_columns => exact comparison_colsMinus_le j
     case h_outer => exact card_stdClasses_comparisonLevel_le_exp j

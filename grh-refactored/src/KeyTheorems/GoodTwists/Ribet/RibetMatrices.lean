@@ -74,7 +74,8 @@ length of the module of cocycles of `ρ` with values in `K/O` (`K` the fraction 
 linear relations among the families `(u x g - 1)_x` and vanish at the `τ k` and at `γ`. Then some
 square matrix of tied rows, for `ρ₀ = n + (1 - n) (a - 1)` with `n = c₁ (γ - 1)` (`tiedNormaliser`),
 has through `ρ` at `X j = 0` a determinant of valuation at most `b₀`. -/
-lemma exists_tiedRows_addVal_det_le [DVR O] [Fintype J] {r ι : Type} [Fintype r] [DecidableEq r]
+lemma exists_tiedRows_addVal_det_le
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype J] {r ι : Type} [Fintype r] [DecidableEq r]
     [Fintype ι] [DecidableEq ι] (ρ : G →* Matrix r r O) (hρ_span : span O (Set.range ρ) = ⊤)
     {γ : G} {y : O}
     (hργ : ρ γ = y • 1) {c₁ : O} (hc₁ : c₁ * (y - 1) = 1) (a : G) {gen : ι → G} {z : G → ι → O}
@@ -108,7 +109,7 @@ every linear form `Ψ` with values in `O / p` on coordinate vectors that kills t
 `K`, the function `Ψ ∘ z` is a cocycle for `ξ` in the sense of `IsCharacterCocycle`: it obeys the
 linear relations among the families `(u x g - 1)_x`, vanishes at the `δ w`, and if it vanishes at
 `γ` then every `ξ g - 1` kills its value at `a`. -/
-lemma isCharacterCocycle_of_tiedRows [DVR O] {ξ : G →* O}
+lemma isCharacterCocycle_of_tiedRows [IsDomain O] [IsDiscreteValuationRing O] {ξ : G →* O}
     [Fintype W] {δ : W → G} {ι' : Type} [Fintype ι'] {gen' : ι' → G} {z : G → W ⊕ ι' → O}
     (hz : AreCoordinates u (δ ⊕ᵥ gen') z)
     {γ a : G} (hξγ : ξ γ = 1) (c₁ : O) {r' : Type}
@@ -213,7 +214,8 @@ and `c ∈ Z₀`, `C` kills `c (τ (j, true)) - c (τ (j, false))` as soon as
 the `i < j` of type `e`; and the length of `Z / Z₀` plus the length of `Z₁` modulo its `C`-torsion
 is at most `b e`, for every submodule `Z₁ ≤ Z₀` whose members vanish at all `τ k` and have
 `c (φ (j, true)) = c (φ (j, false))` for `j` of type `e`. -/
-lemma exists_mem_fittingIdeal_character [DVR O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ}
+lemma exists_mem_fittingIdeal_character
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ}
     {ξ : Fin t → G →* O} [Fintype W] [DecidableEq W] {δ : W → G} {s₀ s : Finset G}
     {z : G → W ⊕ s₀ ⊕ s → O} (hz : AreCoordinates u (ribetGenerators δ s₀ s) z)
     {γ a : G} (hξγ : ∀ e : Fin t, ξ e γ = 1) (c₁ : O) (hp : p ≠ 0) {C : O} (ty : J →o Fin t)
@@ -295,7 +297,7 @@ times the product of the values at `1` of the polynomials `o`; and `d e + ζ e =
 (`ty j = e`), with `ζ e` (`correction`) in the colon ideal `(𝔫 : ∏ X j)` (`ty j < e`,
 `𝔫 = nonDivisorIdeal O J`) and `Γ e` (`multiplier`) of constant term of valuation at most
 `b e + (#{ty j = e} + #s) * addVal O C`. -/
-structure CharacterRows [DVR O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ}
+structure CharacterRows [IsDomain O] [IsDiscreteValuationRing O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ}
     (ξ : Fin t → G →* O) [Fintype W] [DecidableEq W] (δ : W → G) (o : W → O[X])
     (s₀ s : Finset G) (γ a : G) (c₁ C p : O) (τ φ : J × Bool → G) (ε : J → O[X]) (ty : J →o Fin t)
     (b : Fin t → ℕ∞) where
@@ -339,7 +341,8 @@ structure CharacterRows [DVR O] [Fintype J] [LinearOrder J] [DecidableEq G] {t :
 cocycles for a `ξ e` a member that vanishes on `s` is zero (`IsDetectedBy`). Then there are tied
 rows `ν i`, for `ρ₀ = n + (1 - n) (a - 1)` with `n = c₁ (γ - 1)` (`tiedNormaliser`), whose `s₀`-part
 is the unit vector `i` on every character. -/
-lemma exists_unit_rows_mem_tiedRows [DVR O] [DecidableEq G] {t : ℕ} {ξ : Fin t → G →* O}
+lemma exists_unit_rows_mem_tiedRows
+  [IsDomain O] [IsDiscreteValuationRing O] [DecidableEq G] {t : ℕ} {ξ : Fin t → G →* O}
     [Fintype W] [DecidableEq W] {δ : W → G} {s₀ s : Finset G} {z : G → W ⊕ s₀ ⊕ s → O}
     (hz : AreCoordinates u (ribetGenerators δ s₀ s) z) {γ a : G} (hξγ : ∀ e : Fin t, ξ e γ = 1)
     (c₁ : O) (hp : p ≠ 0)
@@ -417,7 +420,7 @@ polynomial `Γ e` whose constant term has valuation at most `b e + (#{ty j = e} 
 the `i < j` of type `e`; and the length of `Z / Z₀` plus the length of `Z₁` modulo its `C`-torsion
 is at most `b e`, for every submodule `Z₁ ≤ Z₀` whose members vanish at all `τ k` and have
 `c (φ (j, true)) = c (φ (j, false))` for `j` of type `e`. -/
-lemma nonempty_characterRows [DVR O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ}
+lemma nonempty_characterRows [IsDomain O] [IsDiscreteValuationRing O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ}
     {ξ : Fin t → G →* O} [Fintype W] [DecidableEq W] {δ : W → G} {o : W → O[X]}
     (hξδ : ∀ (v : W) (e : Fin t), ξ e (δ v) = 1)
     (hδ_poly : ∀ (v : W) (x : Y), aeval (u x (δ v)) (o v * (X - 1)) = 0) {s₀ s : Finset G}

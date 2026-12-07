@@ -8,6 +8,10 @@ public import MainProof.Data.Sizes.LevelPrimes
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.ThetaLifts
+public import MainProof.MainInequality.LiftTowerGrading
 
 /-! # Standard seesaw support at the split places -/
 

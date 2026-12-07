@@ -137,9 +137,8 @@ private lemma exists_common_log_norm_term_atLevel
     (h_generator : generator * star generator = (M : 𝓞 P.K)) (σ : Gal(ℂ/K P)) :
     ∃ c : ℝ, ∀ (p : Pair) (H : p.HasLiftRank n)
       (h_unramified : ∀ w ∉ places.places, p.tamePart w * ϑ.tamePart w = 1),
-      let X := ClassField.CriticalPair.lValueData H ϑ places h_unramified
       log ‖σ (‖CriticalPair.normalizedPairLiftAtLevel H ϑ places h_unramified generator‖ ^ 2)‖ =
-        c + pairLiftLogError (X.conj σ) p.z +
+        c + pairLiftLogError ((ClassField.CriticalPair.lValueData H ϑ places h_unramified).conj σ) p.z +
           ∑ τ : P.Φ s, P.jetLogSize s M (p.negWeight τ - p.z) := by
   obtain ⟨a, ha_pos : 0 < a, h_conj⟩ :=
     LValueData.exists_norm_map_inner_jetScaledPairLift_eq_mul n places h_no_twist σ
@@ -147,13 +146,14 @@ private lemma exists_common_log_norm_term_atLevel
   let vacuumFactor : ℝ := ‖σ (‖P.vacuumScale s ^ card n‖ ^ 2 : ℝ)‖
   have h_vacuumFactor_pos : 0 < vacuumFactor := by simp [vacuumFactor]
   refine ⟨log vacuumFactor + log a + c, fun p H h_unramified ↦ ?_⟩
-  intro X
+  let X := ClassField.CriticalPair.lValueData H ϑ places h_unramified
   let Y := X.conj σ
   have h_deg (τ : P.Φ s) : Y.rowLength (placePerm s σ τ) = p.negWeight τ - p.z := by
     simp [Y, X, LValueData.conj]
   let N : ℝ := ‖inner ℂ Y.pairLift Y.pairLift‖
   have h_inner : ‖σ (inner ℂ X.jetScaledPairLift X.jetScaledPairLift)‖ =
-      (√(P.bigOmega s))⁻¹ ^ (2 * p.rowLengthSum) * a * N := h_conj X p.z rfl H.1
+      (√(P.bigOmega s))⁻¹ ^ (2 * p.rowLengthSum) * a * N :=
+    h_conj X rfl ⟨p.z, by simpa only [two_mul] using H.1⟩
   let r := pairLiftLogError Y p.z
   obtain ⟨h_ne, h_log : log N = c + r + ∑ τ : P.Φ s, log (Y.rowLength τ).factorial⟩ :=
     inner_pairLift_self_ne_zero_and_log_norm_eq_of_isEmpty_twistIndex
@@ -192,11 +192,10 @@ protected lemma ClassField.CriticalPair.log_norm_map_norm_sq_normalizedPairLiftA
     (hp : p.HasLiftRank n) (hq : q.HasLiftRank n)
     (h_p : ∀ w ∉ places.places, p.tamePart w * ϑ.tamePart w = 1)
     (h_q : ∀ w ∉ places.places, q.tamePart w * ϑ.tamePart w = 1) :
-    let Xp := ClassField.CriticalPair.lValueData hp ϑ places h_p
-    let Xq := ClassField.CriticalPair.lValueData hq ϑ places h_q
     log ‖σ (‖CriticalPair.normalizedPairLiftAtLevel hp ϑ places h_p generator‖ ^ 2)‖ -
         log ‖σ (‖CriticalPair.normalizedPairLiftAtLevel hq ϑ places h_q generator‖ ^ 2)‖ =
-      (pairLiftLogError (Xp.conj σ) p.z - pairLiftLogError (Xq.conj σ) q.z) +
+      (pairLiftLogError ((ClassField.CriticalPair.lValueData hp ϑ places h_p).conj σ) p.z -
+        pairLiftLogError ((ClassField.CriticalPair.lValueData hq ϑ places h_q).conj σ) q.z) +
       ((∑ τ : P.Φ s, P.jetLogSize s M (p.negWeight τ - p.z)) -
         ∑ τ : P.Φ s, P.jetLogSize s M (q.negWeight τ - q.z)) := by
   obtain ⟨c, h⟩ :=

@@ -1,8 +1,8 @@
 module
 
 public import KeyTheorems.ChainVolume.HeckeValues.MainPairTestBounds
-public import MainProof.Data.MainPairHeckeBounds
-public import MainProof.Data.MainPairReciprocal
+public import MainProof.Data.CriticalPairs
+public import MainProof.LowerBound.NormalizedChainVolume.MainPairReciprocal
 public import MainProof.LowerBound.NormalizedChainVolume.HeckeValueFactors
 public import MainProof.LowerBound.NormalizedChainVolume.TestFormPairings
 public import MainProof.LowerBound.NormalizedChainVolume.UntwistedPairNorm
@@ -14,6 +14,10 @@ public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.Sizes.Weights
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.Defs
+public import MainProof.LowerBound.NormalizedChainVolume.ClassSumExchanges
 
 /-!
 # Main-pair reciprocal at the vacuum point
@@ -70,7 +74,7 @@ private lemma mainPair_denominatorLog_le (q : D.CriticalPair) :
 
 /-- At the trivial twist, the vacuum-point reciprocal is nonzero and obeys
 the main-pair Hecke bound with the jet cost subtracted. -/
-theorem mainPairReciprocalAtVacuumPoint_untwisted_spec
+private theorem mainPairReciprocalAtVacuumPoint_untwisted_spec
     {q₂ : D.CriticalPair} (hq₂ : q₂.HasEmptyRow (Fin 4))
     (y₀ : Fin 12 × Unit → 𝔸f D.E)
     (j : D.LiftIndex) (a : ↥(heckeMainIndices D.m D.k))
@@ -82,9 +86,12 @@ theorem mainPairReciprocalAtVacuumPoint_untwisted_spec
       ∀ σ : ℂ ≃+* ℂ, ‖σ (mainPairReciprocalAtVacuumPoint hq₂ y₀ j a 1)‖ ≤
         exp (D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog) := by
   have hp := isMainPair_lowerPoint_exchangePair_none j a.2
+  have h_norm : ((1 : ClassField.Twist D.E (D.M * D.N)).toTameChar).normQ = 1 :=
+    ClassField.Twist.normQ_one
   simpa only [mainPairBaseHeckeLogBound, mainPairReciprocalAtVacuumPoint,
     mainPairHeckeJetLog, ThetaLift.mainPairHeckeJetLog, AdmissibleData.jetSize, Parameters.jetLogSize,
-    normalizedMainPairReciprocal, ClassField.Twist.normQ_one, one_pow] using!
+    normalizedMainPairReciprocal, ClassField.CriticalPair.normalizedTestFormReciprocal,
+    h_norm, one_pow] using!
     ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds
       (levelModulus := D.M * D.N) hp.hasLiftRank (mainPairEmptyRow_hasEmptyRow hp)
       (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (fun χ ↦ (D.levelPlaces χ).apart)

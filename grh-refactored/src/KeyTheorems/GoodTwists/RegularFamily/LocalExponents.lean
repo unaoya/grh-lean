@@ -24,19 +24,18 @@ open ClassField.Selmer
 namespace GoodTwists.Selmer
 
 /-- The logarithms of the two integers in the local defect, with the same
-coefficients as in `tameCrystallineDefectBound`. Formerly `AdmissibleData.localDefectLogSum`. -/
+coefficients as in `tameCrystallineDefectBound`. -/
 noncomputable def localDefectLogSum (level tameCoefficient steps sourceRank halfGap size : ℕ) : ℝ :=
   tameCoefficient * log level +
     3 * 10 ^ 5 * ((steps : ℝ) / sourceRank) * log (crystallineLossInteger halfGap size)
 
-/-- The logarithmic allowance for the odd classes.
-Formerly `AdmissibleData.oddClassLogBound`. -/
+/-- The logarithmic allowance for the odd classes. -/
 noncomputable def oddClassLogBound (conductor lengthBound classNumber : ℕ) : ℝ :=
   4 * (conductor + lengthBound + 3) ^ 27 * log 2 + log classNumber
 
 /-- The product of the integers in a centered interval is bounded by the upper
-endpoint to the interval's maximum length. Formerly `Selmer.prod_Ioc_natB_le_pow`. -/
-lemma prod_Ioc_centered_le_pow (size width : ℕ) (h_pos : 0 < size + width) :
+endpoint to the interval's maximum length. -/
+private lemma prod_Ioc_centered_le_pow (size width : ℕ) (h_pos : 0 < size + width) :
     ∏ k ∈ Finset.Ioc (size - width) (size + width), k ≤ (size + width) ^ (2 * width) := by
   have h_card : #(Finset.Ioc (size - width) (size + width)) ≤ 2 * width := by
     rw [Nat.card_Ioc]
@@ -45,9 +44,8 @@ lemma prod_Ioc_centered_le_pow (size width : ℕ) (h_pos : 0 < size + width) :
       prod_le_pow_card _ _ _ fun k hk ↦ (Finset.mem_Ioc.1 hk).2
     _ ≤ (size + width) ^ (2 * width) := Nat.pow_le_pow_right h_pos h_card
 
-/-- Sum the local defect times `log p` over a finite set of primes.
-Formerly `Selmer.sum_defectBound_mul_log_le`. -/
-lemma sum_tameCrystallineDefectBound_mul_log_le (level tameCoefficient steps sourceRank halfGap size : ℕ)
+/-- Sum the local defect times `log p` over a finite set of primes. -/
+private lemma sum_tameCrystallineDefectBound_mul_log_le (level tameCoefficient steps sourceRank halfGap size : ℕ)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
     ∑ p ∈ T, (tameCrystallineDefectBound p level tameCoefficient steps sourceRank halfGap size : ℝ) * log p ≤
       localDefectLogSum level tameCoefficient steps sourceRank halfGap size := by
@@ -60,7 +58,7 @@ lemma sum_tameCrystallineDefectBound_mul_log_le (level tameCoefficient steps sou
       (by positivity) (by positivity)
 
 /-- The weighted defect allowance includes the local-degree factor `4 * placeCount`. -/
-lemma sum_localDefectPerRankBound_mul_log_le
+private lemma sum_localDefectPerRankBound_mul_log_le
     (placeCount level tameCoefficient steps sourceRank halfGap size : ℕ)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
     ∑ p ∈ T, (localDefectPerRankBound placeCount
@@ -76,7 +74,7 @@ lemma sum_localDefectPerRankBound_mul_log_le
 
 /-- The level term and the logarithm of the crystalline-loss integer are bounded
 by `27 * size * log size` under the size comparisons for the centered interval. -/
-lemma log_level_and_crystallineLossInteger_le {b h level : ℕ}
+private lemma log_level_and_crystallineLossInteger_le {b h level : ℕ}
     (h_two : (2 : ℝ) ≤ b) (h_width : (30 : ℝ) * h ^ 3 ≤ b)
     (h_count : (120 : ℝ) * h ^ 6 ≤ b) (h_level : log level ≤ 22 * log b) :
     (b : ℝ) * log level + log (crystallineLossInteger h b) ≤ 27 * b * log b := by
@@ -127,7 +125,7 @@ lemma log_level_and_crystallineLossInteger_le {b h level : ℕ}
 
 /-- Compare the logarithmic defect sum with a single multiple of the level and
 crystalline terms. -/
-lemma localDefectLogSum_le_mul {level tameCoefficient steps sourceRank halfGap size : ℕ}
+private lemma localDefectLogSum_le_mul {level tameCoefficient steps sourceRank halfGap size : ℕ}
     {factor : ℝ} (h_coeff : (tameCoefficient : ℝ) ≤ factor * size)
     (h_factor : 3 * 10 ^ 5 * ((steps : ℝ) / sourceRank) ≤ factor) :
     localDefectLogSum level tameCoefficient steps sourceRank halfGap size ≤
@@ -141,8 +139,7 @@ lemma localDefectLogSum_le_mul {level tameCoefficient steps sourceRank halfGap s
     _ = _ := by ring
 
 /-- The logarithmic tame and crystalline defect costs fit in a single bound
-when the input sizes and the tame cup exponent satisfy the numerical comparisons.
-Formerly `log_defectProduct_le` verified this on the standard level. -/
+when the input sizes and the tame cup exponent satisfy the numerical comparisons. -/
 lemma localDefectLogSum_le_of_size_bounds
     {level rank length halfGap size steps sourceRank : ℕ}
     (h_length : 0 < length)
@@ -169,7 +166,7 @@ lemma localDefectLogSum_le_of_size_bounds
       (by positivity))
 
 /-- Taking the logarithm of the odd-class size estimate gives its logarithmic allowance. -/
-lemma log_oddClassLengthBoundingInteger_le
+private lemma log_oddClassLengthBoundingInteger_le
     {bound conductor lengthBound classNumber : ℕ} (h_class : classNumber ≠ 0)
     (h_size : bound ≤ 2 ^ (4 * (conductor + lengthBound + 3) ^ 27) * classNumber) :
     log bound ≤ oddClassLogBound conductor lengthBound classNumber :=
@@ -184,16 +181,14 @@ lemma log_oddClassLengthBoundingInteger_le
       push_cast
       ring
 
-/-- The inverse-ratio valuation allowance uses the level prime different from `p`.
-Formerly `Selmer.inverseRatioValuationBound`. -/
+/-- The inverse-ratio valuation allowance uses the level prime different from `p`. -/
 noncomputable def inverseRatioValuationAwayFromPrime (p : ℕ) (prime : Fin 2 → ℕ)
     (ramification : NNReal) : NNReal :=
   inverseRatioValuationAtLevelPrime p (prime (offPrimeLevelIndex prime p)) ramification
 
 /-- The Ribet error using the common group-order valuation for separation and
 the test-point budget. The exponent `22` accounts for the prime triangle's
-multiplicity, bounded by `halfGap ^ 21`, and the allowance at each place.
-Formerly `Selmer.denominatorError`. -/
+multiplicity, bounded by `halfGap ^ 21`, and the allowance at each place. -/
 def ribetErrorAtGroupVal (length placeCount oddVal groupVal halfGap : ℕ) : ℕ :=
   ribetError length (4 * placeCount) oddVal groupVal (halfGap * groupVal)
     (halfGap ^ 22 * groupVal)
@@ -201,8 +196,7 @@ def ribetErrorAtGroupVal (length placeCount oddVal groupVal halfGap : ℕ) : ℕ
 open scoped Classical in
 /-- The least positive integer of the size given by the cyclotomic bound whose
 valuations control the lengths of the odd classes over a CM subfield. At
-exponent zero it bounds the length of the unramified homomorphisms.
-Formerly `Selmer.oddClassLengthBoundingInteger`. -/
+exponent zero it bounds the length of the unramified homomorphisms. -/
 noncomputable def oddClassLengthBoundingInteger
     {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Algebra E Ω]
     {conductor : ℕ} [NeZero conductor] (lengthBound : ℕ)
@@ -210,8 +204,7 @@ noncomputable def oddClassLengthBoundingInteger
   Nat.find (exists_length_shaOdd_le conductor lengthBound E h_cyclotomic)
 
 open scoped Classical in
-/-- The least odd-class length bound is nonzero.
-Formerly `Selmer.oddClassLengthBoundingInteger_ne_zero`. -/
+/-- The least odd-class length bound is nonzero. -/
 lemma oddClassLengthBoundingInteger_ne_zero
     {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Algebra E Ω]
     {conductor : ℕ} [NeZero conductor] (lengthBound : ℕ)
@@ -220,7 +213,7 @@ lemma oddClassLengthBoundingInteger_ne_zero
   (Nat.find_spec (exists_length_shaOdd_le conductor lengthBound E h_cyclotomic)).1
 
 /-- The inverse-ratio sum is bounded by the two level-prime contributions and
-the geometric contribution. Formerly `AdmissibleData.regularRatioLogSumBound`. -/
+the geometric contribution. -/
 noncomputable def inverseRatioLogSumBound (prime : Fin 2 → ℕ) : ℝ :=
   4 * (log (prime 0 - 1 : ℕ) + log (prime 1 - 1 : ℕ)) + 2
 
@@ -228,8 +221,7 @@ noncomputable def inverseRatioLogSumBound (prime : Fin 2 → ℕ) : ℝ :=
 noncomputable def inverseRatioLogAtPrime (p : ℕ) (prime : Fin 2 → ℕ) (ramification : NNReal) : ℝ :=
   inverseRatioValuationAwayFromPrime p prime ramification * log p
 
-/-- Sum the inverse-ratio bounds once the ramification contribution is at most two.
-Formerly `AdmissibleData.sum_regularRatioLogBound_le`. -/
+/-- Sum the inverse-ratio bounds once the ramification contribution is at most two. -/
 lemma sum_inverseRatioLogAtPrime_le (prime : Fin 2 → ℕ) (ramification : ℕ → NNReal)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime)
     (h_ram : ∑ p ∈ T, (ramification p : ℝ) * log p ≤ 2) :
@@ -261,8 +253,7 @@ lemma sum_inverseRatioLogAtPrime_le (prime : Fin 2 → ℕ) (ramification : ℕ 
         sum_mul_log_le_of_weighted_add T h_pair
           h_ram (c := 4) (d := 1) (by norm_num) zero_le_one
 
-/-- The two level-prime contributions are controlled by the group order.
-Formerly part of `AdmissibleData.regularRatioLogSumBound_le_x₁`. -/
+/-- The two level-prime contributions are controlled by the group order. -/
 lemma inverseRatioLogSumBound_le_of_dvd (prime : Fin 2 → ℕ) (groupOrder : ℕ)
     (h_group : 0 < groupOrder) (h_prime : ∀ i, 1 < prime i)
     (h_dvd : ∀ i, prime i - 1 ∣ groupOrder) {coefficient : ℝ} (h_coeff : 8 ≤ coefficient) :
@@ -281,15 +272,13 @@ lemma inverseRatioLogSumBound_le_of_dvd (prime : Fin 2 → ℕ) (groupOrder : �
 noncomputable def projectionPairingLogAtPrime (p classNumber : ℕ) (projection : NNReal) : ℝ :=
   ((projection : ℝ) + padicValNat p classNumber) * log p
 
-/-- The class-number term can be added after taking the logarithmic projection bound.
-Formerly `AdmissibleData.mainPairProjectionPairingLogBound_eq_add`. -/
+/-- The class-number term can be added after taking the logarithmic projection bound. -/
 lemma projectionPairingLogAtPrime_eq_add (p classNumber : ℕ) (projection : NNReal) :
     projectionPairingLogAtPrime p classNumber projection =
       (projection : ℝ) * log p + padicValNat p classNumber * log p :=
   add_mul _ _ _
 
-/-- The sum of the class-number valuations adds at most its logarithm.
-Formerly `AdmissibleData.sum_mainPairProjectionPairingLogBound_le`. -/
+/-- The sum of the class-number valuations adds at most its logarithm. -/
 lemma sum_projectionPairingLogAtPrime_le (classNumber : ℕ) (projection : ℕ → NNReal)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) {bound : ℝ}
     (h_proj : ∑ p ∈ T, (projection p : ℝ) * log p ≤ bound) :
@@ -297,8 +286,7 @@ lemma sum_projectionPairingLogAtPrime_le (classNumber : ℕ) (projection : ℕ �
   simp only [projectionPairingLogAtPrime_eq_add, sum_add_distrib]
   exact add_le_add h_proj (ProductFormula.sum_padicValNat_mul_log_le T hT (a := classNumber) le_rfl)
 
-/-- The coefficient of the log of the level group order in the projection allowance.
-Formerly `AdmissibleData.projectionGroupOrderLogCoefficient`. -/
+/-- The coefficient of the log of the level group order in the projection allowance. -/
 noncomputable def projectionGroupOrderLogCoefficient (placeCount rank length halfGap : ℕ) : ℝ :=
   (4 * placeCount + 3) * rank + 8 * placeCount * length + 3 +
     (4 * length + 1) * halfGap ^ 22 + halfGap
@@ -330,8 +318,8 @@ lemma projectionGroupOrderLogCoefficient_le_with_length (placeCount rank length 
   nlinarith only [mul_le_mul_of_nonneg_right h_factor h_rank]
 
 /-- The Ribet error when separation and the test-point budget are multiples of the
-group-order valuation. Formerly `Selmer.denominatorError_eq`. -/
-lemma ribetError_eq_of_groupVal (length placeCount oddVal groupVal halfGap : ℕ) :
+group-order valuation. -/
+private lemma ribetError_eq_of_groupVal (length placeCount oddVal groupVal halfGap : ℕ) :
     ribetError length (4 * placeCount) oddVal groupVal (halfGap * groupVal)
       (halfGap ^ 22 * groupVal) =
       length * oddVal + 8 * placeCount * length * groupVal + 2 * groupVal +
@@ -341,8 +329,8 @@ lemma ribetError_eq_of_groupVal (length placeCount oddVal groupVal halfGap : ℕ
 
 open scoped Classical in
 /-- The least bound for the odd classes has the size bound of the cyclotomic
-existence theorem. Formerly `Selmer.oddClassLengthBoundingInteger_le`. -/
-lemma oddClassLengthBoundingInteger_le_of_cyclotomic
+existence theorem. -/
+private lemma oddClassLengthBoundingInteger_le_of_cyclotomic
     {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Algebra E Ω]
     {conductor lengthBound : ℕ} [NeZero conductor]
     (h_cyclotomic : ∀ x : E, algebraMap E Ω x ∈ cycloField conductor) :

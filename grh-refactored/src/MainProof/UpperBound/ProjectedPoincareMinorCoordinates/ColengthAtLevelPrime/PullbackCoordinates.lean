@@ -15,16 +15,12 @@ import AutomorphicTheory.ThetaLift.Divisibility.SourceMinorCoordinates
 public import Representations.SchurModule.YoungDiagram.Weights.SourceDiagramBoxes
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeLossBounds
 public import MainProof.Data.Defs
-public import MainProof.Data.Forms
-public import MainProof.Data.LevelPrimeCharacters
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeCharacters
 public import MainProof.Data.PrimeLosses
-public import MainProof.Data.RamificationProjection
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.Ranks
-public import MainProof.Data.SourceFormSpace
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LocalSourceModule
 
 /-!

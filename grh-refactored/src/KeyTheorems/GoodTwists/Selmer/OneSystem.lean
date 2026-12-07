@@ -612,11 +612,11 @@ theorem selmerAtPointMinors_spec (h_char_const : ∀ j : σ, IsLocallyConstant (
     (hρ : IsLocallyConstant (reduceModPow p M ρ))
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (H : OpenNormalSubgroup Gal(Ω/E))
     (h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) S H) :
-    ∀ (O' : Type) [CommRing O'] [DVR O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
+    ∀ (O' : Type) [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
       IsLeast ((fun P : MvPolynomial σ O ↦ addVal O' (eval₂ e x P)) '' selmerAtPointMinors p M h ρ S L H)
         (length O' (selmerAtPoint p M h ρ S L e x)) := by
   classical
-  intro O' _ _ _ e x
+  intro O' _ _ _ _ e x
   obtain ⟨φ⟩ := selmerAtPointMatrix_spec h_char_const hρ L H h_zero O' e x
   rw [φ.length_eq, ← show eval₂Hom e x (p ^ M : MvPolynomial σ O) = p ^ M by simp]
   exact isLeast_length_matrixKernel (selmerAtPointMatrix h ρ S L H) (p ^ M) (eval₂Hom e x)
@@ -630,18 +630,20 @@ such that the valuation of `P(x₀)` is the length of `Sel(x₀)`, and the valua
 least the length of `Sel(x)` at every point `x` over a ring of the same kind. -/
 theorem exists_sharp_polynomial (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow p M ρ)) (hS : S.Finite)
-    (L : Set (Gal(Ω/E) →₀ Matrix n n O)) {O₀ : Type} [CommRing O₀] [DVR O₀] [CharZero O₀]
+    (L : Set (Gal(Ω/E) →₀ Matrix n n O)) {O₀ : Type} [CommRing O₀]
+      [IsDomain O₀] [IsDiscreteValuationRing O₀] [CharZero O₀]
     (e₀ : O →+* O₀) (x₀ : σ → O₀) :
     ∃ P : MvPolynomial σ O,
       addVal O₀ (eval₂ e₀ x₀ P) = length O₀ (selmerAtPoint p M h ρ S L e₀ x₀) ∧
-      ∀ (O' : Type) [CommRing O'] [DVR O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
+      ∀ (O' : Type) [CommRing O']
+        [IsDomain O'] [IsDiscreteValuationRing O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
         length O' (selmerAtPoint p M h ρ S L e x) ≤ addVal O' (eval₂ e x P) := by
   let H := openNormalCocycleStabilizer (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) hS
   have h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) S H :=
     openNormalCocycleStabilizer_spec _ _ hS
   have h_least := selmerAtPointMinors_spec h_char_const hρ L H h_zero
   obtain ⟨P, hP, h_sharp⟩ := (h_least O₀ e₀ x₀).1
-  exact ⟨P, h_sharp, fun O' _ _ _ e x ↦ (h_least O' e x).2 (Set.mem_image_of_mem _ hP)⟩
+  exact ⟨P, h_sharp, fun O' _ _ _ _ e x ↦ (h_least O' e x).2 (Set.mem_image_of_mem _ hP)⟩
 
 end GoodTwists.Selmer
 

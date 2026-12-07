@@ -32,9 +32,9 @@ open IsLocalRing LinearMap
 
 open Submodule Ideal
 
-variable {O : Type} [CommRing O] [DVR O]
+variable {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- Multiplication by `c` sends multiples of `a` to zero modulo `a * c`. -/
 lemma span_le_ker_quotSpanMul (a c : O) :
     Ideal.span {a} ≤ ker ((Ideal.span {a * c}).mkQ ∘ₗ (c • 1 : O →ₗ[O] O)) := by
@@ -51,6 +51,7 @@ def quotSpanMul (a c : O) : QuotSpan a →ₗ[O] QuotSpan (a * c) :=
 def quotSpanMulOfEq {a b c : O} (hb : b = a * c) : QuotSpan a →ₗ[O] QuotSpan b :=
   hb.symm ▸ quotSpanMul a c
 
+omit [IsDiscreteValuationRing O] in
 /-- For nonzero `a` and `c`, the map identifies `O / a` with the `a`-torsion of `O / (a * c)`. -/
 lemma quotSpanMul_spec {a b c : O} (ha : a ≠ 0) (hc : c ≠ 0) (hb : b = a * c) :
     Function.Injective (quotSpanMulOfEq hb) ∧

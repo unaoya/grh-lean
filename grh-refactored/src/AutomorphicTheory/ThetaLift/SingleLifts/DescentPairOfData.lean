@@ -132,30 +132,31 @@ private lemma columnCounts_vanish_outside_insertedBlock
 
 /-- The inserted parameter satisfies `L p = L (p + 1) + 2 * O.columnCount τ (p + 1) + 2`
 at adjacent entries, with `L = doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς`. -/
-lemma doubledHCParameterWithInsertedBlock_step
+private lemma doubledHCParameterWithInsertedBlock_step
     [WeilData E] [DecidableEq n] (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
-    (h_rank : card n = card m + t ∧ a ∈ Ioc 0 (card m) ∧ Odd t)
+    (h_card : card n = card m + t) (ha : a ∈ Ioc 0 (card m)) (h_odd : Odd t)
     (h_anti : StrictAnti ς)
     (h_far : ∀ q, if q < a then (t : ℤ) / 2 < ς q - O.weight τ
       else ς q - O.weight τ < -((t : ℤ) / 2))
-    (h_columns : O.colsPlus τ = positiveColumnCounts ς ((t : ℤ) / 2 + O.weight τ) ∧
-      O.colsMinus τ = negativeColumnCounts ς (O.weight τ - (t : ℤ) / 2) (card m))
+    (h_colsPlus : O.colsPlus τ = positiveColumnCounts ς ((t : ℤ) / 2 + O.weight τ))
+    (h_colsMinus : O.colsMinus τ = negativeColumnCounts ς (O.weight τ - (t : ℤ) / 2) (card m))
     {p : ℕ} (hp : p + 1 < card n) :
-    let L := doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς
-    L p = L (p + 1) + 2 * O.columnCount τ (p + 1) + 2 := by
-  intro L
-  obtain ⟨h_card, ha, h_odd⟩ := h_rank
+    doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς p =
+      doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς (p + 1) +
+        2 * O.columnCount τ (p + 1) + 2 := by
+  let L := doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς
+  suffices h_step : L p = L (p + 1) + 2 * O.columnCount τ (p + 1) + 2 from h_step
   rw [mem_Ioc] at ha
   have ht : 0 < t := h_odd.pos
   have h_twice : 2 * ((t : ℤ) / 2) = (t : ℤ) - 1 := by
     have h_parity : t % 2 = 1 := Nat.odd_iff.1 h_odd
     omega
   obtain ⟨h_plus, h_minus⟩ := O.columnCounts_vanish_outside_insertedBlock τ a t ς h_card ha.1
-    h_far h_columns
+    h_far ⟨h_colsPlus, h_colsMinus⟩
   simp only [DescentPair.columnCount, mixedWeight]
   by_cases h_above : p < a
   · -- Above the block, the positive columns measure the step to the next entry or to the block.
-    rw [h_minus (by omega), congrFun h_columns.1 (p + 1), positiveColumnCounts_apply, Nat.add_sub_cancel]
+    rw [h_minus (by omega), congrFun h_colsPlus (p + 1), positiveColumnCounts_apply, Nat.add_sub_cancel]
     have h_first := h_far p
     rw [ite_eq_left h_above] at h_first
     have h_next := h_far (p + 1)
@@ -178,7 +179,7 @@ lemma doubledHCParameterWithInsertedBlock_step
   · simp only [L, doubledHCParameterWithInsertedBlock, ite_eq_right h_above,
       ite_eq_right (by omega : ¬p + 1 < a), ite_eq_left (by omega : p < a + t), ite_eq_left h_next_inside, h_minus h_next_inside]
     omega
-  rw [congrFun h_columns.2 (card n - (p + 1)), negativeColumnCounts_apply,
+  rw [congrFun h_colsMinus (card n - (p + 1)), negativeColumnCounts_apply,
     (by omega : card m - (card n - (p + 1)) = p + 1 - t),
     (by omega : p + 1 - t - 1 = p - t)]
   have h_next := h_far (p + 1 - t)
@@ -213,9 +214,10 @@ lemma hcParameter_eq_doubledHCParameterWithInsertedBlock
     hcParameter O.columnCount O.detExp (card n) τ p =
       doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς p := by
   let L := doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς
-  have h_step (q : ℕ) (hq : q + 1 < card n) : L q = L (q + 1) + 2 * O.columnCount τ (q + 1) + 2 :=
-    O.doubledHCParameterWithInsertedBlock_step τ a t ς h_rank h_anti h_far h_columns hq
   obtain ⟨h_card, ha, h_odd⟩ := h_rank
+  have h_step (q : ℕ) (hq : q + 1 < card n) : L q = L (q + 1) + 2 * O.columnCount τ (q + 1) + 2 :=
+    O.doubledHCParameterWithInsertedBlock_step τ a t ς h_card ha h_odd h_anti h_far
+      h_columns.1 h_columns.2 hq
   rw [mem_Ioc] at ha
   have ht : 0 < t := h_odd.pos
   have h_twice : 2 * ((t : ℤ) / 2) = (t : ℤ) - 1 := by

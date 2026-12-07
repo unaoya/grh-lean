@@ -2,6 +2,7 @@ module
 
 public import MainProof.Data.GridPathData
 public import AutomorphicTheory.ThetaLift.Weil.OppositeSpaceLifts
+public import MainProof.Data.Defs
 
 /-!
 # The lifts and transposed lifts along the triangle

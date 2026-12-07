@@ -1,19 +1,17 @@
 module
 
-import MainProof.Data.ShortProjectedLiftBound
+import MainProof.Data.PoincareMap
 
-import MainProof.Data.GoodCentralProjection
-public import MainProof.Data.TargetTwistedLattice
-public import MainProof.Data.TargetFormDimension
-public import MainProof.Data.LiftSpaces
-public import MainProof.Data.LiftVolumeLogBounds
-import MainProof.Data.CompositeLiftBounds
-import MainProof.Data.MainPairInverseRatioLogError
+import MainProof.Data.LevelsAndForms
+public import MainProof.Data.CriticalPairs
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.HermitianSpaces
+import MainProof.Data.ThetaLifts
+import MainProof.Data.CriticalPairs
 public import MainProof.Data.PrimeLosses
 import MainProof.Data.PrimeLosses
-public import MainProof.Data.ProjectedPoincare
-public import MainProof.Data.RamificationProjection
-import MainProof.Data.SourceForms
+public import MainProof.Data.PoincareMap
+import MainProof.MainInequality.SourceForms
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -23,7 +21,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEig
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -39,10 +36,7 @@ public import Foundations.LinearAlgebra.TheoremB
 public import KeyTheorems.PoincareMap.BesselPoincare.NearIsometry
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalLevelTrace
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
-public import MainProof.Data.PrincipalForms
-public import MainProof.Data.ChosenLevel
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
-public import MainProof.Data.TargetParameter
 public import KeyTheorems.PoincareMap.SiegelWeil.PrincipalLevelDimension
 public import AutomorphicTheory.AutomorphicForm.General.TraceTupleIdempotent
 public import Foundations.LinearAlgebra.TraceEigenspaceProjection
@@ -53,11 +47,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import Representations.SchurModule.GLn.Branching.IntegralMap
@@ -79,7 +69,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.Data.Parameters
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import Representations.FiniteGL.BadTypeCoefficients
@@ -101,7 +90,7 @@ public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainValuation
-public import MainProof.Data.ColumnLiftData
+public import MainProof.Data.ThetaLifts
 public import NumberTheory.ProductFormula.ProductFormula
 public import AutomorphicTheory.AutomorphicForm.SourceForms.Integrality
 public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
@@ -110,7 +99,6 @@ public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import Representations.SchurModule.YoungDiagram.General.TruncatedDiagramCounts
-public import MainProof.Data.NearPairs
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.RestrictedChainValuation
@@ -126,15 +114,11 @@ public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.Excepti
 public import AutomorphicTheory.ThetaLift.Divisibility.PrimeLossTotals
 public import Foundations.Analysis.General.Analysis.HarmonicSums
 public import Foundations.Analysis.General.Analysis.WeightedFloor
-public import MainProof.Data.TerminalResidueLevel
 import Foundations.Analysis.General.Analysis.WeightedFloor
-public import MainProof.Data.RowChainLift
 public import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyEstimates
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
-public import MainProof.Data.RowLiftData
-public import MainProof.Data.Forms
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
 public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
@@ -148,12 +132,6 @@ public import NumberTheory.DirichletL.LegendrePrimeSum
 import MainProof.MainInequality.MainInequality.LogCostBounds
 import MainProof.MainInequality.MainInequality.PoincareSpan
 public import MainProof.Data.Defs
-public import MainProof.Data.GoodTypes
-public import MainProof.Data.GridNodes
-public import MainProof.Data.IntegralSourceForms
-public import MainProof.Data.Sizes.LiftIndices
-public import MainProof.Data.UpperBoundProjectedPoincare
-public import MainProof.Data.WeightParameters
 
 /-!
 # The main inequality

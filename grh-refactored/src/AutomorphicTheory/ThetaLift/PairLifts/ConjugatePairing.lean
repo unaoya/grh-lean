@@ -153,13 +153,11 @@ private lemma ThetaLift.LValueData.exists_map_inner_jetScaledPairLift_eq_mul
     ∃ (t l : ℂ) (u : unitary (𝔸 (P.E s))) (t' l' : ℂ) (u' : unitary (𝔸 (P.E s))),
       ‖t‖ = (√(P.bigOmega s))⁻¹ ∧ ‖t'‖ = (√(P.bigOmega s))⁻¹ ∧
       l ≠ 0 ∧ l' ≠ 0 ∧
-      ∀ (X : LValueData (P.E s) n) (k : ℕ), X.toLevelPlaces = places → card n = 2 * k →
-        let A := X.jetScaledPairLift
-        let Y := X.conj σ
-        let J := ∑ τ : P.Φ s, X.rowLength τ
-        σ (inner ℂ A A) =
-          star (t' ^ J * (l' * Y.descentPair.charV.val u')) *
-            (t ^ J * (l * Y.descentPair.charV.val u)) * inner ℂ Y.pairLift Y.pairLift := by
+      ∀ (X : LValueData (P.E s) n), X.toLevelPlaces = places → Even (card n) →
+        σ (inner ℂ X.jetScaledPairLift X.jetScaledPairLift) =
+          star (t' ^ (∑ τ : P.Φ s, X.rowLength τ) * (l' * (X.conj σ).descentPair.charV.val u')) *
+            (t ^ (∑ τ : P.Φ s, X.rowLength τ) * (l * (X.conj σ).descentPair.charV.val u)) *
+              inner ℂ (X.conj σ).pairLift (X.conj σ).pairLift := by
   -- Both `σ` and `σ' = star ∘ σ ∘ star` carry `A` to a constant times `multiplierRatio` times the
   -- lift for the conjugate character `ν` (`LValueData.map_pairLift`).
   set σ' := starConjugateEmbedding σ
@@ -169,8 +167,12 @@ private lemma ThetaLift.LValueData.exists_map_inner_jetScaledPairLift_eq_mul
     map_pairLift n places h_no_twist σ
   obtain ⟨t', c', u', ht' : ‖t'‖ = (√(P.bigOmega s))⁻¹, hc' : c' ≠ 0, h_law'⟩ :=
     map_pairLift n places h_no_twist σ'
-  refine ⟨t, c, u, t', c', u', ht, ht', hc, hc', fun X k h_level h_rank ↦ ?_⟩
-  intro A Y J
+  refine ⟨t, c, u, t', c', u', ht, ht', hc, hc', fun X h_level h_even ↦ ?_⟩
+  obtain ⟨k, hk⟩ := h_even
+  have h_rank : card n = 2 * k := by simpa only [two_mul] using hk
+  let A := X.jetScaledPairLift
+  let Y := X.conj σ
+  let J := ∑ τ : P.Φ s, X.rowLength τ
   have hY : X.conj σ' = Y := X.conj_starConjugateEmbedding σ
   let toPair (h : Gf (P.E s) n) : Gf (P.E s) (n × Unit) :=
     (G.onHom (s := X.descentPair.signs) (s' := 1) (1, 1, h)).2
@@ -217,14 +219,14 @@ lemma ThetaLift.LValueData.exists_norm_map_inner_jetScaledPairLift_eq_mul
     {P : Parameters} {s : ℕ} (n : Type) [Fintype n] [DecidableEq n]
     (places : LevelPlaces (P.E s)) (h_no_twist : IsEmpty places.TwistIndex) (σ : Gal(ℂ/K P)) :
     ∃ a : ℝ, 0 < a ∧
-      ∀ (X : LValueData (P.E s) n) (k : ℕ), X.toLevelPlaces = places → card n = 2 * k →
+      ∀ (X : LValueData (P.E s) n), X.toLevelPlaces = places → Even (card n) →
         ‖σ (inner ℂ X.jetScaledPairLift X.jetScaledPairLift)‖ =
           (√(P.bigOmega s))⁻¹ ^ (2 * ∑ τ : P.Φ s, X.rowLength τ) * a *
             ‖inner ℂ (X.conj σ).pairLift (X.conj σ).pairLift‖ := by
   obtain ⟨t, l, u, t', l', u', ht, ht', hl, hl', h_inner⟩ :=
     exists_map_inner_jetScaledPairLift_eq_mul n places h_no_twist σ
-  refine ⟨‖l'‖ * ‖l‖, by positivity, fun X k h_level h_rank ↦ ?_⟩
-  simp only [h_inner X k h_level h_rank, norm_mul, norm_star, norm_pow, ht, ht', Circle.norm_coe]
+  refine ⟨‖l'‖ * ‖l‖, by positivity, fun X h_level h_even ↦ ?_⟩
+  simp only [h_inner X h_level h_even, norm_mul, norm_star, norm_pow, ht, ht', Circle.norm_coe]
   ring
 
 end AlgebraicPartConjugates

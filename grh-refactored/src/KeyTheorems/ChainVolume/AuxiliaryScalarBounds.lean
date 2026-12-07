@@ -28,8 +28,8 @@ namespace ThetaLift
 
 open AutChar Finset Real SchurModule
 
-/-- The inverse squared norm of a scalar with the turn-ratio product formula
-is bounded by the sum of the pointwise inverse-ratio bounds. -/
+/-- At one embedding and one twist, the turn-ratio product formula bounds the inverse
+squared norm of the scalar by the exponential of twice the sum of the inverse-ratio log bounds. -/
 lemma norm_padic_inv_sq_le_of_turnRatio_product
     {E : Type} [Field E] [CMType E] [WeilData E] {levelModulus m t halfGap : ℕ}
     {allowed : Set (FinPlace E)} {weightUpper : ℝ}
@@ -42,13 +42,13 @@ lemma norm_padic_inv_sq_le_of_turnRatio_product
     (h_cap : ∀ i < m, ∀ j < m, ∀ v,
       ((liftWeightAt (κ v) halfGap (j + 1) + liftWeightAt (κ v) halfGap (i + 1) : ℕ) : ℝ) ≤
         weightUpper)
-    {γ : MFoldTwist E levelModulus m → ℂ} {k : ℤ}
-    (hγ_norm : ∀ ϑ, ‖γ ϑ‖ = (ϑ.normQ : ℝ) ^ (k / 2 : ℝ) *
-      ∏ i ∈ range m, ∏ j ∈ range m, turnRatio χ₀ χ (2 * halfGap) allowed t i j ϑ)
+    {γ : ℂ} {k : ℤ}
     (ι : PrimePadicIso) (ϑ : MFoldTwist E levelModulus m) {ratioLog : ℝ}
+    (hγ_norm : ‖γ‖ = (ϑ.normQ : ℝ) ^ (k / 2 : ℝ) *
+      ∏ i ∈ range m, ∏ j ∈ range m, turnRatio χ₀ χ (2 * halfGap) allowed t i j ϑ)
     (hϑ : ϑ.HasInverseRatioBoundAt (allowed := allowed) (pointUpper := t)
       (weightUpper := weightUpper) ι ratioLog) :
-    ‖ι.iso ((‖γ ϑ‖ : ℂ) ^ 2)⁻¹‖ ≤
+    ‖ι.iso ((‖γ‖ : ℂ) ^ 2)⁻¹‖ ≤
       exp (auxiliaryScalarInverseNormSqLogBound m t ratioLog) := by
   have h_point (ij : ℕ × ℕ) (hij : ij ∈ range m ×ˢ range m) (z : ℕ) (hz : z ∈ Icc 1 t) :
       ‖ι.iso (((untwistedLiftChar χ₀ χ (2 * halfGap) (ij.1 + 1) *
@@ -71,7 +71,7 @@ lemma norm_padic_inv_sq_le_of_turnRatio_product
       untwistedLiftChar χ₀ χ (2 * halfGap) (ij.2 + 1))
     allowed ϑ.Q (fun ij ↦ ij.2 + 1) (fun _ ↦ t) k
     (fun _ _ ↦ ratioLog) hϑ.coprime h_point
-  have hγ_inv : ‖ι.iso (‖γ ϑ‖ : ℂ)⁻¹‖ ≤ exp (m * m * (t * ratioLog)) := by
+  have hγ_inv : ‖ι.iso (‖γ‖ : ℂ)⁻¹‖ ≤ exp (m * m * (t * ratioLog)) := by
     simpa only [hγ_norm, turnRatio, ClassField.TameChar.pow_toAutChar, ClassField.TameChar.pow_Q,
       ClassField.MFoldTwist.toAutChar, ClassField.Twist.toAutChar,
       ClassField.TameChar.normQ, prod_product, Finset.sum_const,

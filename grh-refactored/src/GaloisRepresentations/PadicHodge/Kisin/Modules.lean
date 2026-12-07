@@ -164,12 +164,17 @@ structure Coeffs where
   (O : Type)
   /-- O is a commutative ring. -/
   [commRing : CommRing O]
-  /-- O is a ℤ_p-algebra. -/
+  /-- O is an integral domain. -/
+  [isDomain : IsDomain O]
+  /-- O is a discrete valuation ring. -/
+  [isDiscreteValuationRing : IsDiscreteValuationRing O]
+  /-- O is a finite free ℤ_p-algebra with finite quotients by nonzero ideals. -/
   [padicIntegerRing : PadicIntegerRing O p]
   /-- An element ζ of O with ζ^(p^f − 1) = 1. -/
   ζ : LetterRoot O
 
-attribute [instance] Coeffs.commRing Coeffs.padicIntegerRing
+attribute [instance] Coeffs.commRing Coeffs.isDomain Coeffs.isDiscreteValuationRing
+  Coeffs.padicIntegerRing
 
 -- A ring of coefficients is read as its underlying type.
 instance : CoeSort Coeffs Type := ⟨Coeffs.O⟩

@@ -44,7 +44,8 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Submodule Finset IsDiscreteValuationRing fittingIdeal MvPolynomial
 
-variable {O G J n : Type} [CommRing O] [DVR O] [LinearOrder J] [Fintype n]
+variable {O G J n : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] [LinearOrder J] [Fintype n]
   {s : Finset G} {Φ : (n → O) →ₗ[O] s → MvPolynomial J O}
 
 /-- For the cocycles vanishing on the supplied set `L`, the ordered evaluations satisfy

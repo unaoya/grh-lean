@@ -78,7 +78,7 @@ from the class of lattices `𝒬` if `s = t ∘ a` for a lattice `Y` in `𝒬`, 
 map `t : Y → (R / p ^ m) ^ d` and a crystalline cocycle `a` of `Y` (a map `Γ → Y` that becomes a
 coboundary after tensoring with `Bmax`). -/
 def GoodTwists.Selmer.ComesFromClass {p : ℕ} [ThePrime p] {R Γ d : Type} [CommRing R]
-    [PadicIntegerRing R p] [Group Γ] [Fintype d] [DecidableEq d] [OverGp Γ p]
+    [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] [Fintype d] [DecidableEq d] [OverGp Γ p]
     (𝒬 : GalLattice R Γ → Prop) (σ : Γ →* Matrix d d R) (m : ℕ)
     (s : Γ → d → QuotSpan (p ^ m : R)) : Prop :=
   ∃ Y : GalLattice R Γ, 𝒬 Y ∧ ∃ t : Y →ₗ[R] d → QuotSpan (p ^ m : R),
@@ -110,7 +110,7 @@ crystalline cocycles of `L` is at most the length of the crystalline cocycles of
 `L^∨(1)` modulo those whose cup products with the crystalline cocycles of all lattices of the class
 are coboundaries (`dualDefect`). Here `relLength S T` is the length of `S / (S ∩ T)`. -/
 lemma GoodTwists.Selmer.relLength_le_of_comesFromClass {p : ℕ} [ThePrime p] {R Γ d : Type} [CommRing R]
-    [PadicIntegerRing R p] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Fintype d]
+    [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Fintype d]
     [DecidableEq d] [𝒥 : OverGp Γ p] (h_emb : IsOpenEmbedding 𝒥.toGp) {σ : Γ →* Matrix d d R}
     {F : Filter Γ} {K : Γ → Polynomial R → Prop} {U : (R →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ}
     (hL : InClass F K U (matrixLattice σ)) {m : ℕ}
@@ -193,7 +193,8 @@ the class. Let `w` be a cocycle of `G` for the matrix representation `ρ`, with 
 (`ribetCocycles`). Then `w ∘ η` is the image of a crystalline cocycle of a lattice `Y` of the class
 under an `R`-linear map `Y → (R / p ^ m) ^ d` that is equivariant for `ρ ∘ η` (`ComesFromClass`). -/
 lemma GoodTwists.Selmer.comesFromClass_of_mem_ribetCocycles {p : ℕ} [ThePrime p] {X n R Γ G d : Type}
-    [Fintype X] [Fintype n] [DecidableEq n] [CommRing R] [PadicIntegerRing R p] [Group Γ] [Group G]
+    [Fintype X] [Fintype n] [DecidableEq n] [CommRing R]
+      [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] [Group G]
     [Fintype d] [DecidableEq d] [OverGp Γ p] {η : Γ →* G} {u : X → G →* Matrix n n R}
     {ρ : G →* Matrix d d R} {F : Filter Γ} {K : Γ → Polynomial R → Prop}
     {U : (R →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ}
@@ -245,7 +246,8 @@ cocycles of `L` (`relationsOn`). The length of this quotient is at most that of 
 cocycles of the Tate dual `L^∨(1)` modulo those whose cup products with the crystalline cocycles of
 all lattices of the class are coboundaries (`dualDefect`). -/
 lemma GoodTwists.Selmer.relLength_ribetCocycles_le {p : ℕ} [ThePrime p] {X n R Γ G d : Type} [Fintype X]
-    [Fintype n] [DecidableEq n] [CommRing R] [PadicIntegerRing R p] [Group Γ] [TopologicalSpace Γ]
+    [Fintype n] [DecidableEq n] [CommRing R]
+      [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R p] [Group Γ] [TopologicalSpace Γ]
     [IsTopologicalGroup Γ] [Group G] [Fintype d] [DecidableEq d] [𝒥 : OverGp Γ p]
     (h_emb : IsOpenEmbedding 𝒥.toGp) {η : Γ →* G} {u : X → G →* Matrix n n R}
     {ρ : G →* Matrix d d R}

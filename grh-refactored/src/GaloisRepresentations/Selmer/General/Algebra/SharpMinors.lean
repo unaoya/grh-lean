@@ -105,9 +105,10 @@ lemma length_matrixKernel_eq_length_linearMap (A : Matrix r k O) (a : O) :
       exact ⟨liftQ _ _ h_kill, funext fun j : k ↦ by simp [val]⟩
   rw [← h_range, (LinearEquiv.ofInjective val h_inj).length_eq]
 
-variable [DVR O]
+variable [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- In a discrete valuation ring let `d ∣ a ≠ 0`. The module of linear maps `O / d → O / a` has
+omit [IsDiscreteValuationRing O] in
+/-- In a domain let `d ∣ a ≠ 0`. The module of linear maps `O / d → O / a` has
 the length of `O / d` (`QuotSpan x` is `O / x`). -/
 lemma length_linearMap_quotSpan_of_dvd {a d : O} (ha : a ≠ 0) (hd : d ∣ a) :
     length O (QuotSpan d →ₗ[O] QuotSpan a) = length O (QuotSpan d) := by
@@ -160,7 +161,7 @@ lemma length_linearMap_quotSpan {Q : Type*} [AddCommGroup Q] [Module O Q] [Modul
     _ = length O Q := by
       simp [e'.length_eq, length_pi_of_fintype, length_linearMap_quotSpan_of_dvd ha (h_dvd _)]
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- A vector is a combination of the rows of `U * diagonal d * V`, with `U` and `V` invertible,
 exactly if `d i` divides the coordinate `i` of its product with `V⁻¹` for every `i`. -/
 lemma mem_span_row_mul_diagonal_mul_iff {U V : GL k O} {d v : k → O} :
@@ -211,7 +212,7 @@ lemma length_quotient_span_row (N : Matrix k k O) :
       mul_right_cancel₀ hi (by simpa only [he] using congrArg g h)
     have h_len : length O O = ⊤ := by
       have h_zero : length O (O ⧸ (⊥ : Ideal O)) = ⊤ := by
-        rw [← Ideal.span_singleton_zero, length_quot_span_eq_addVal, addVal_zero]
+        rw [← Ideal.span_singleton_zero, Module.length_quotient_span_singleton_eq_addVal, addVal_zero]
       exact (AlgEquiv.quotientBot O O).toLinearEquiv.length_eq.symm.trans h_zero
     rw [h_det, addVal_zero]
     refine le_antisymm le_top ?_
@@ -233,7 +234,7 @@ lemma length_quotient_span_row (N : Matrix k k O) :
     _ = length O (∀ i, QuotSpan (d i)) := by
         rw [← h_ker, (π.quotKerEquivOfSurjective h_surj).length_eq]
     _ = addVal O (∏ i, d i) := by
-        simp only [length_pi_of_fintype, length_quot_span_eq_addVal, addVal_prod]
+        simp only [length_pi_of_fintype, Module.length_quotient_span_singleton_eq_addVal, addVal_prod]
     _ = addVal O (Q.1 * diagonal d * P.1).det := by simp [h_unit]
 
 /-- Over a discrete valuation ring and for `a ≠ 0` the lattice `rowLattice A a` of the rows of
@@ -251,7 +252,7 @@ lemma exists_span_row_eq_rowLattice (A : Matrix r k O) {a : O} (ha : a ≠ 0) :
   change span O (Set.range ((rowLattice A a).subtype ∘ b)) = rowLattice A a
   rw [Set.range_comp, ← Submodule.map_span, b.span_eq, map_subtype_top]
 
-omit [DVR O] in
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- If every row of the square matrix `N` is a combination of the rows of `M`, then `det N` is a
 combination of the determinants of choices of rows of `M`, so each common divisor `x` of these
 divides it. -/
@@ -292,7 +293,7 @@ lemma isLeast_length_quotient_rowLattice (A : Matrix r k O) {a : O} (ha : a ≠ 
     Set.forall_mem_image.2 (Set.forall_mem_range.2 h_lower)⟩
 
 /-- Let `A` be a matrix over `Λ` with columns indexed by `k`, let `ev : Λ →+* O` be a ring
-homomorphism to a discrete valuation ring (`[DVR O]`), and let `ev a ≠ 0`. The length of
+homomorphism to a discrete valuation ring, and let `ev a ≠ 0`. The length of
 `matrixKernel (A.map ev) (QuotSpan (ev a))`, the kernel of `A.map ev` on `(O / ev a) ^ k`, is the
 least `addVal (ev P)`, where `P` runs over `maximalMinors A a`, the maximal minors of the matrix
 formed by the rows of `A` and of `a • 1`. -/

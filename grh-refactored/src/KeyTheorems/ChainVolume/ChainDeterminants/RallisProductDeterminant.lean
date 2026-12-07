@@ -52,7 +52,7 @@ open ClassField Finset LinearMap Module NumberFields Real
 cancels from their determinants. The scalar is fixed by the ratio of determinants at the
 reference twist. Each stage factor is nonzero by the positive dimension
 and injectivity at the reference twist. -/
-lemma normDet_sq_eq_baseFactor_mul_prod_of_rallis
+private lemma normDet_sq_eq_baseFactor_mul_prod_of_rallis
     {I U : Type} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
     {V : I → Type}
     [∀ t, NormedAddCommGroup (V t)] [∀ t, InnerProductSpace ℂ (V t)] [∀ t, Module.Finite ℂ (V t)]
@@ -162,9 +162,7 @@ namespace ThetaLift
 open Finset LinearMap Module Real
 
 /-- The product of the ratios over pairs of distinct stages is one at the trivial twist
-and is nonnegative at every twist when the critical pairs are ramified.
-Formerly `AdmissibleData.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero`
-checked these facts using the standard quotient characters. -/
+and is nonnegative at every twist when the critical pairs are ramified. -/
 private lemma quotientRatio_prod_one_and_nonneg
     {E : Type} [Field E] [CMType E] {levelModulus m t : ℕ}
     {allowed : Set (FinPlace E)} {weightUpper : ℝ}

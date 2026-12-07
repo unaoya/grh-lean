@@ -565,7 +565,7 @@ theorem integral_compUpTo_eq_firstPathPeriod_of_levelPlaces
     convert hK using 1
     funext b
     cases b <;> rfl
-  exact integral_compUpTo_eq_firstPathPeriod_of_peterssonFormula (ι := ι) (sign := sgn)
+  have h_period := integral_compUpTo_eq_firstPathPeriod_of_peterssonFormula (ι := ι) (sign := sgn)
     (M 1) (T 1 false) (M ϑ) (T ϑ) h (LevelPlaces.isLocalHom_factor_levelModulus_one
       (levels ϑ) depth (h false)) h_ratio hm V (fun z i j ↦ k z i j true)
     (fun z j ↦ k z 0 j false) σ χM reference (fun z _ j ↦ α ϑ (!z) j) pDown right hK' ε h_sign h_space a g
@@ -583,6 +583,7 @@ theorem integral_compUpTo_eq_firstPathPeriod_of_levelPlaces
       fun _ ↦ gridLiftChar_hasWeight h₀ hχ gap ϑ.toTameChar true 0 (card (ι (false, 0, 1)))⟩
     r toForm
     (fun z j hj L X ↦ (h_edge z j hj).isArrow_modDatum
-      (i := ϑ) (S := V z 0 j) (T := V z 0 (j + 1)) (𝔪 := L) (Ψ := Pi.single X 1)) hr y φ
+      (i := ϑ) (S := V z 0 j) (T := V z 0 (j + 1)) (𝔪 := L) (Ψ := Pi.single X 1)) hr
+  exact h_period y φ
 
 end ThetaLift

@@ -78,7 +78,7 @@ open Period Polynomial Module Finset KummerChart JumpLattice Function IsLocalRin
   Filter
 
 variable {p : ℕ} [l : ThePrime p] [Γ : GroupOverGp p] {O : Type} [CommRing O] {r N : ℕ}
-  [PadicIntegerRing O p] {L : GalLattice O Γ}
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] {L : GalLattice O Γ}
   {U U' : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} (k : KummerChart Γ) (ζ : k.LetterRoot O)
 
 variable (p r N) in

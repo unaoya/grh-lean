@@ -2,11 +2,9 @@ module
 
 import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairRankBounds
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -19,14 +17,13 @@ public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 public import KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
-public import MainProof.Data.NearPairs
+public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRatios
 public import MainProof.Data.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import KeyTheorems.GoodTwists.RegularFamily.Statement
-public import MainProof.Data.CharacterLiftNorm
 public import AutomorphicTheory.ThetaLift.DescentPair.PointForms
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import Representations.FiniteGL.Shintani.LabelCharacters
@@ -43,11 +40,9 @@ public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.ThetaLift.PairLifts.CentralTranslationKernel
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 public import KeyTheorems.ChainVolume.HeckeValues.TestFormPairings
-public import MainProof.Data.ChosenResidueGroupOrders
 public import MainProof.Data.Defs
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales

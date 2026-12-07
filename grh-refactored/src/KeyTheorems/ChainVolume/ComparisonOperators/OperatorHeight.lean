@@ -367,8 +367,6 @@ theorem isComparisonOperatorFamily_of_gluedProductFamily
     rw [h_hook t] at h_integral
     exact h_integral
 
-alias comparisonOperator_spec_of_gluedProductFamily := isComparisonOperatorFamily_of_gluedProductFamily
-
 end GluedProductFamily
 
 end ThetaLift.DescentPair

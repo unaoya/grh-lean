@@ -1,8 +1,9 @@
 module
 
-public import MainProof.Data.RowLiftData
+public import MainProof.Data.ThetaLifts
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.Defs
+public import MainProof.Data.HermitianSpaces
 
 /-!
 # Lower-chain point data for the seesaw identity

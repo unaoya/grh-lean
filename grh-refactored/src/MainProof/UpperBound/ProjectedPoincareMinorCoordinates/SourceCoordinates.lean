@@ -1,15 +1,12 @@
 module
 
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LocalSourceModule
-public import MainProof.Data.RamificationProjection
-public import MainProof.Data.IntegralSourceForms
+public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.PrimeLosses
 public import NumberTheory.ProductFormula.CoordinateColength
 public import MainProof.Data.Defs
-public import MainProof.Data.Sizes.LiftIndices
-public import MainProof.Data.SourceFormSpace
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.Sizes.LevelPrimes
 
 /-!
 # Source coordinates and lattices for the minor bounds

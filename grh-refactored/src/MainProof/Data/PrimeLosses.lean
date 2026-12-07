@@ -678,7 +678,7 @@ variable {P : Parameters} (D : AdmissibleData P)
 open Nat in
 /-- At a small nonsplit prime, the total diagram comparison loss without erasure
 is bounded by five times the degree and long-row weight divided by the prime. -/
-lemma liftDiagramComparisonLoss_le_at_smallNonsplit {p : ℕ} [q : Fact p.Prime]
+private lemma liftDiagramComparisonLoss_le_at_smallNonsplit {p : ℕ} [q : Fact p.Prime]
     (hp : D.IsSmallNonsplit p) : D.liftDiagramComparisonLoss p ≤ 5 * D.f * D.a / p := by
   classical
   simp only [liftDiagramComparisonLoss, diagramComparisonLossSum]
@@ -891,7 +891,7 @@ private lemma fullMarkLoss_le {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
 /-- The uniform loss for a full mark at a small exceptional prime is bounded
 by seventeen times the degree and long-row weight divided by the prime. -/
-lemma uniformFullMarkLoss_le_at_exceptional {p : ℕ} [Fact p.Prime]
+private lemma uniformFullMarkLoss_le_at_exceptional {p : ℕ} [Fact p.Prime]
     (hp_small : D.IsSmallNonsplit p) (he : D.IsExceptional p) :
     D.uniformFullMarkLoss p ≤ 17 * D.f * D.a / p := by
   classical

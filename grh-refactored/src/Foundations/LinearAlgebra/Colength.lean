@@ -301,7 +301,6 @@ into `N` by a square matrix whose determinant divides `z`, then `relLength M N`,
 lemma ColengthDvd.relLength_le [IsDomain O] [IsDiscreteValuationRing O]
     (hMN : ColengthDvd M N z) (hM : M.FG) :
     relLength M N ≤ length O (O ⧸ Ideal.span {z}) := by
-  have : DVR O := {}
   obtain ⟨n, Φ, rfl⟩ := fg_iff_exists_fin_generating_family.1 hM
   obtain ⟨m, hm_det, hm_mem⟩ := hMN n Φ fun i ↦ subset_span ⟨i, rfl⟩
   -- Each row of the matrix is a relation on the images of the generators in `V ⧸ N`.
@@ -321,7 +320,8 @@ lemma ColengthDvd.relLength_le [IsDomain O] [IsDiscreteValuationRing O]
       length_le_of_surjective g.rangeRestrict (LinearMap.range_eq_top.1 g.range_rangeRestrict)
     _ = IsDiscreteValuationRing.addVal O m.det := Selmer.length_quotient_span_row m
     _ ≤ IsDiscreteValuationRing.addVal O z := IsDiscreteValuationRing.addVal_le_iff_dvd.2 hm_det
-    _ = length O (O ⧸ Ideal.span {z}) := length_quot_span_eq_addVal.symm
+    _ = length O (O ⧸ Ideal.span {z}) :=
+      (Module.length_quotient_span_singleton_eq_addVal z).symm
 
 /-- Largest natural exponent allowed by a real colength bound. -/
 noncomputable def colengthExponent (c : ℝ) : ℕ := ⌊c⌋₊
@@ -335,11 +335,10 @@ length of `O / p`. -/
 lemma IsOntoUpToColength.colengthExponent_spec [IsDomain O] [IsDiscreteValuationRing O] {p : O}
     {n : ℕ} {y : End O V} {c : ℝ} (h_onto : IsOntoUpToColength p M n y c) (hM : M.FG) :
     (colengthExponent c : ℝ) ≤ c ∧ relLength M (M.map y ⊔ p ^ n • M) ≤ colengthExponent c * length O (O ⧸ Ideal.span {p}) := by
-  have : DVR O := {}
   obtain ⟨-, l, hl, h_colength⟩ := h_onto
   refine ⟨Nat.floor_le ((Nat.cast_nonneg l).trans hl), (h_colength.relLength_le hM).trans ?_⟩
   calc length O (O ⧸ Ideal.span {p ^ l}) = l * length O (O ⧸ Ideal.span {p}) := by
-         simp [length_quot_span_eq_addVal]
+         simp [Module.length_quotient_span_singleton_eq_addVal]
        _ ≤ _ := by gcongr; exact Nat.le_floor hl
 
 section MatrixProducts

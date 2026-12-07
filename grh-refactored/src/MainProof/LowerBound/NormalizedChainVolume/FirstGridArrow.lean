@@ -7,6 +7,12 @@ public import MainProof.Data.FirstTriangleLift
 public import MainProof.Data.GridTriangleCharacters
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.HermitianSpaces
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.GridInterlacing
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.GridPathData
 
 /-!
 # The first arrow of the lower-bound grid

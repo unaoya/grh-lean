@@ -112,6 +112,22 @@ open ThetaLift.Rows.DividedSplitting
 open Finset Fintype Matrix Sum ComplexConjugate LinearMap
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
+/-- The map `ζ ↦ c • ∑ i, ∑ h, V.productForm (L i) (h, q i) (y i h) (ζ i)`
+is the scaled class sum at the levels `J i`. This abbreviation allows the class sum
+to use the evaluation lemmas for `scaledSumOfClassMaps` directly. -/
+abbrev _root_.ThetaLift.Rows.DividedSplitting.scaledClassSumOfProductForms
+    {E r n N m a I : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype I]
+    {O : DescentPair E r n} {z : r ↪ m} (V : ThetaLift.Rows.DividedSplitting N m a O z)
+    (J : I → Subgroup (Gf E N)) [∀ i, IsLevel (J i)]
+    (L : I → ThetaLift.Rows.DividedLattice O) (q : I → Gf E m) (c : ℂ)
+    (y : I → Gf E N → WeylValueSpace N O.colsPlus) :
+    (PiLp 2 (fun _ : I ↦ WeylValueSpace m O.colsMinus)) →ₗ[ℂ] O.FormV :=
+  scaledSumOfClassMaps J c (fun i h ↦
+    V.productForm (L i) (h, q i) (y i h) ∘ₗ
+      PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) i)
+
 /-- The map `ζ ↦ d • ∑ (i, j), ∑ h, V.productForm (L i) (h, x j) (φ i h) (ζ (i, j))`
 glues the tuple on the second factor to the prescribed first factors.
 The inner class sum is at the level fixing the rows of `V.stackOverGenScalar (M i)`. -/
@@ -124,10 +140,9 @@ def _root_.ThetaLift.Rows.DividedSplitting.classProductMap
     (d : ℂ) (M : I → Matrix a N O.chosenModulusSq.ResidueRing) (L : I → DividedLattice O)
     (x : J → Gf E m) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ) :
     (PiLp 2 (fun _ : I × J ↦ WeylValueSpace m O.colsMinus)) →ₗ[ℂ] O.FormV :=
-  scaledSumOfClassMaps
+  V.scaledClassSumOfProductForms
     (fun p : I × J ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (M p.1)) V.fixedEmb)
-    d (fun p h ↦ V.productForm (L p.1) (h, x p.2) (φ p.1 h) ∘ₗ
-      PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) p)
+    (fun p ↦ L p.1) (fun p ↦ x p.2) d (fun p ↦ φ p.1)
 
 /-- `V.classProductMap d M L x φ ζ` evaluates each product on its own tuple component before
 taking the class sums. -/
@@ -144,7 +159,7 @@ lemma _root_.ThetaLift.Rows.DividedSplitting.classProductMap_apply
       d • ∑ p : I × J,
         stdClassSum (rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (M p.1)) V.fixedEmb)
           fun h ↦ V.productForm (L p.1) (h, x p.2) (φ p.1 h) (ζ p) := by
-  simp only [classProductMap, scaledSumOfClassMaps_apply]
+  simp only [classProductMap, scaledClassSumOfProductForms, scaledSumOfClassMaps_apply]
   rfl
 
 /-- The upper-block projection satisfies `fromCols 1 0 * V.stackOverGenScalar X = X`. -/

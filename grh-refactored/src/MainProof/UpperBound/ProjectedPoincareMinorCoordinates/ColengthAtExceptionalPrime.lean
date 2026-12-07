@@ -13,18 +13,13 @@ public import AutomorphicTheory.AutomorphicForm.General.PrimeLevelCoordinates
 public import NumberTheory.ProductFormula.MinorCoordinates.ExceptionalMinorCoordinates
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.Defs
-public import MainProof.Data.IntegralSourceForms
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.RamificationProjection
+public import MainProof.Data.LevelsAndForms
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LocalSourceModule
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.Sizes
 

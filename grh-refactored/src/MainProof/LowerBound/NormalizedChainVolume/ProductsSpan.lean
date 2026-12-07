@@ -4,11 +4,8 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.ProductsSpan
 import KeyTheorems.ChainVolume.ComparisonOperators.CarrierPeriodApproximation
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.KernelClassPairing
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
-public import MainProof.Data.GridCentres
-public import MainProof.Data.IndexCounts
-public import MainProof.Data.PrincipalForms
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.ChosenPlaces
-public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
@@ -18,20 +15,17 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.ThetaKernelIsolation
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.SparseThetaSums
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFunction
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
-public import MainProof.Data.ComparisonData
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonData
 public import MainProof.Data.Sizes.Ranks
 public import KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
-public import MainProof.Data.CharacterLiftNorm -- shake: keep
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import MainProof.Data.Defs
-public import MainProof.Data.ExchangeModuli
-public import MainProof.Data.RowIndices
+public import MainProof.LowerBound.NormalizedChainVolume.ExchangeModuli
 public import MainProof.Data.Sizes.Field
 public import MainProof.Data.Sizes.LevelPrimes
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.Sizes.Weights

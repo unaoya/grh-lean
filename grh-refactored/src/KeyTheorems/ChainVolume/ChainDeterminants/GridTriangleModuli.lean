@@ -104,10 +104,11 @@ private lemma gridLiftChar_mul_opposite_eq {E : Type} [Field E] [CMType E] [Weil
     (((upsilonU1 ^ (-gap : ℤ) * levelChar) ^ (n + 1)) *
       (bif vertical then ϑ.toAutChar else 1) ^ (n + 1)) * upsilonU1 ^ (r / 2) := by
   have h_one : (TameChar.one : TameChar E level).toAutChar = 1 := rfl
+  have h_even_rank := Nat.even_iff.mp h_even
   apply_fun Additive.ofMul
   cases vertical <;>
     simp [gridLiftChar, liftChar_eq, untwistedLiftChar_eq, h_one] <;>
-    match_scalars <;> grind
+    match_scalars <;> ring_nf <;> omega
 
 open WeilData in
 /-- The two edge characters with opposite orientation multiply to the rank twist

@@ -27,7 +27,7 @@ open Period Polynomial Module Finset KummerChart JumpLattice Function IsLocalRin
   Filter
 
 variable {p : ℕ} [l : ThePrime p] [Γ : GroupOverGp p] {O : Type} [CommRing O] {r : ℕ}
-  [PadicIntegerRing O p] {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} (k : KummerChart Γ)
+  [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} (k : KummerChart Γ)
 
 /-- Let `Γ → Gp p` be injective. Restricting a lattice `Y` to the subgroup `k.subgroup` of a chart
 does not change the operator `linearFrob` of `(s, m)` on the potentially crystalline periods. -/

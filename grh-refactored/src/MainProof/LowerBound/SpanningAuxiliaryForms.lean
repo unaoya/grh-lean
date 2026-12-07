@@ -1,11 +1,11 @@
 module
 
-import MainProof.Data.RowChainLift
+import MainProof.Data.ThetaLifts
 
-import MainProof.Data.GoodCentralProjection
-public import MainProof.Data.RowChain
+import MainProof.Data.LevelsAndForms
+public import MainProof.Data.ThetaLifts
 
-public import MainProof.Data.RegularTwistLogBounds
+public import MainProof.Data.CriticalPairs
 public import KeyTheorems.ChainVolume.AuxiliaryScalarBounds
 public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PeterssonRestrictionSurjectivity
@@ -14,6 +14,7 @@ public import AutomorphicTheory.ThetaLift.Grid.SquareNumbering
 public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
 public import MainProof.Data.GridPathData
+public import MainProof.LowerBound.SpanningAuxiliaryForms.GridPathData
 public import KeyTheorems.ChainVolume.Chain.Moduli
 public import KeyTheorems.Exchange.Squares
 public import KeyTheorems.Exchange.Squares.GridTurnLaw
@@ -30,20 +31,17 @@ public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
-public import MainProof.Data.TerminalResidueLevel
+public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import Mathlib.Algebra.Order.Chebyshev
-public import MainProof.Data.GoodProjection
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
-public import MainProof.Data.RowLiftData
-public import MainProof.Data.Forms
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -51,24 +49,16 @@ public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.TargetParameter
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
-public import MainProof.Data.GradedLiftSpaces
-public import MainProof.Data.PrincipalForms
 public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.SourceFormSpace
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.ChosenLevel
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
@@ -88,7 +78,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import MainProof.LowerBound.SpanningAuxiliaryForms.StationaryRestriction
 public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
@@ -97,16 +86,14 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.LastPathBounds
 public import MainProof.LowerBound.SpanningAuxiliaryForms.ProjectionBounds
 public import KeyTheorems.ChainVolume.LogBounds
 public import KeyTheorems.ChainVolume.ChainVolumeBounds
-public import MainProof.Data.AuxiliaryPathTransfer
+public import MainProof.LowerBound.SpanningAuxiliaryForms.AuxiliaryPathTransfer
 public import MainProof.Data.Defs
 public import MainProof.Data.FirstTriangleLift
-public import MainProof.Data.GoodTypes
 public import MainProof.Data.GridInterlacing
 public import MainProof.Data.GridNodes
 public import MainProof.Data.PrimeLosses
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.WeightParameters
 
 /-!
 # Spanning by auxiliary forms
@@ -209,9 +196,10 @@ private theorem span_auxiliaryForms_of_pathData
   rw [ThetaLift.auxiliaryFormLogNormSqBound, exp_add]
   exact mul_le_mul (auxiliaryProjectionFactor_le_exp σ) h_period_norm (sq_nonneg _) (exp_nonneg _)
 
-/-- A normalized scalar gives auxiliary forms spanning the target, with its modulus
-equal to the product of the turn factors times a power of the twisting norm. -/
-private theorem exists_spanningAuxiliaryForms_and_scalarNorm :
+/-- A normalized scalar gives auxiliary forms spanning the target. Its modulus is the product
+of the turn ratios times a power of the twisting norm. The exponent `e` is independent of
+the twist `ϑ`. -/
+theorem exists_spanningAuxiliaryForms_with_turnRatioNorm :
     ∃ (γ : ClassField.MFoldTwist D.E (D.M * D.N) D.m → ℂ) (e : ℤ),
       (∀ ϑ, γ ϑ ≠ 0) ∧
       span ℂ {y : D.TargetForm |
@@ -240,11 +228,6 @@ variable {P : Parameters} {D : AdmissibleData P}
 noncomputable def auxiliaryScalarInverseLocalLogBound (D : AdmissibleData P) (p : ℕ) : ℝ :=
   ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t (D.regularRatioLogBound p)
 
-/-- The block length of the turns is at most the half gap. -/
-private lemma turnLength_le_halfGap : D.t ≤ D.halfGap := by
-  have h := D.k_add_t_add_one_le_halfGap
-  omega
-
 /-- The weights of two turn indices sum to at most the critical-pair weight cap. -/
 private lemma turn_liftWeight_sum_le (i : ℕ) (hi : i < D.m) (j : ℕ) (hj : j < D.m) (v : D.Φ) :
     ((D.liftWeight (j + 1) v + D.liftWeight (i + 1) v : ℕ) : ℝ) ≤ 4 * D.b := by
@@ -265,13 +248,10 @@ theorem exists_spanningAuxiliaryForms_of_inverseRatioBounds
         (fun _ ↦ exp (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b)) z} = ⊤ ∧
       ∀ ι : PrimePadicIso, ‖ι.iso ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹‖ ≤
         exp (auxiliaryScalarInverseLocalLogBound D ι.prime) := by
-  obtain ⟨γ, e, hγ_ne, h_span, hγ_norm⟩ := exists_spanningAuxiliaryForms_and_scalarNorm (D := D)
-  refine ⟨γ, hγ_ne, h_span, fun ι ↦ ?_⟩
-  exact ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product (κ := D.weight) (k := e)
-    D.chiZero_hasWeight
-    (D.chiM_hasWeightZeroAndPowerTameSupport.mono_powers (by
-      rintro n ⟨i, j, hi, hj, rfl⟩
-      exact ⟨by omega, by omega⟩))
-    D.t_odd.pos turnLength_le_halfGap turn_liftWeight_sum_le hγ_norm ι (θ ι) (hθ ι)
+  obtain ⟨γ, e, hγ_ne, h_span, hγ_norm⟩ := exists_spanningAuxiliaryForms_with_turnRatioNorm (D := D)
+  exact ⟨γ, hγ_ne, h_span, fun ι ↦
+    ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product (κ := D.weight) (k := e)
+      D.chiZero_hasWeight D.chiM_hasTurnPowerTameSupport D.t_odd.pos D.t_le_halfGap
+      turn_liftWeight_sum_le ι (θ ι) (hγ_norm (θ ι)) (hθ ι)⟩
 
 end AdmissibleData

@@ -426,7 +426,8 @@ and `z γ = 0`. If the cocycles of `ρ` with values in `DivisibleQuot O = Frac(O
 linear relations and vanish at the `τ k` and at `γ` have length at most `b₀`, then for some square
 matrix `B₀` with rows in `N` the determinant of the block matrix `ψ₀(B₀)` has valuation at most
 `b₀`. -/
-lemma exists_block_rows (u : Y → G →* Matrix σ σ O) [DVR O] {r ι A K : Type} [Fintype r]
+lemma exists_block_rows (u : Y → G →* Matrix σ σ O)
+  [IsDomain O] [IsDiscreteValuationRing O] {r ι A K : Type} [Fintype r]
     [DecidableEq r] [Fintype ι] [DecidableEq ι] [Ring A] [Algebra O A]
     (ρ : G →* Matrix r r O) (hρ_span : span O (Set.range ρ) = ⊤) (ψ₀ : A →ₐ[O] Matrix r r O)
     (ofGroup : G →* A) (hψ₀ : ∀ g : G, ψ₀ (ofGroup g) = ρ g) (v : (ι → O) →ₗ[O] ι → A)
@@ -482,7 +483,8 @@ vectors over `O` to rows, and let `N` hold the images under `Φ` of the cocycle 
 `formsMod Φ z N p`, that is, `c = Ψ ∘ z` for a linear form `Ψ` modulo `p` that vanishes on `Φ⁻¹ N`,
 is a cocycle for `ξ` that obeys the linear relations and vanishes at the `δ w`; and if `c γ = 0`,
 then every `ξ g - 1` kills `c a`. -/
-lemma isCharacterCocycle_of_mem_formsMod [DVR O] {n ι R : Type} [CommRing R] [Algebra O R]
+lemma isCharacterCocycle_of_mem_formsMod
+  [IsDomain O] [IsDiscreteValuationRing O] {n ι R : Type} [CommRing R] [Algebra O R]
     (Φ : (n → O) →ₗ[O] ι → R) (z : G → n → O) (N : Submodule R (ι → R)) {p : O} (ξ : G →* O)
     (δ : W → G) (a γ : G) (c₁ : O) (h_cocycle : ∀ g h : G, Φ (z (g * h) - z g - ξ g • z h) ∈ N)
     (h_δ : ∀ w : W, Φ (z (δ w)) ∈ N)
@@ -513,7 +515,8 @@ rows under `η` on the `S₀`-coordinates only, and take the linear forms `Ψ` m
 every `m` with `E (v m)` in the image of `N` under `E`. Suppose that every function `Ψ ∘ z` that
 vanishes on `s` is zero. Then for each `i : S₀` some row in `N` is, under `η`, the unit vector `i`
 on the `S₀`-coordinates. -/
-lemma exists_unit_row {O G : Type} [CommRing O] [DVR O] {Λ A W S₀ : Type} [CommRing Λ]
+lemma exists_unit_row {O G : Type} [CommRing O]
+  [IsDomain O] [IsDiscreteValuationRing O] {Λ A W S₀ : Type} [CommRing Λ]
     [Algebra O Λ] [Ring A] [Algebra Λ A] [Algebra O A] [IsScalarTower O Λ A] [Fintype W]
     [DecidableEq W] [Fintype S₀] [DecidableEq S₀] [DecidableEq G] {s : Finset G} (η : A →ₐ[Λ] Λ)
     (N : Submodule A (W ⊕ S₀ ⊕ s → A)) (v : (W ⊕ S₀ ⊕ s → O) →ₗ[O] W ⊕ S₀ ⊕ s → A)

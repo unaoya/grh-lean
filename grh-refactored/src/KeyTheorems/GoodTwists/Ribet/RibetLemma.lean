@@ -359,7 +359,8 @@ lemma characterProjector_spec [Fintype J] {r : Type} [Fintype r] [DecidableEq r]
 over the discrete valuation ring `O`. There are a finite `s₀ ⊆ G` and vectors `z g` over `O` with
 `u x g - 1 = ∑ z g i (u x (gen i) - 1)` for all `g` and `x` (`AreCoordinates`), where `gen` lists
 the `δ w`, the members of `s₀` and those of `s` (`ribetGenerators`). -/
-lemma exists_areCoordinates_ribetGenerators (u : Y → G →* Matrix σ σ O) [DVR O] [Fintype Y]
+lemma exists_areCoordinates_ribetGenerators (u : Y → G →* Matrix σ σ O)
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y]
     [Fintype W] (δ : W → G) (s : Finset G) :
     ∃ (s₀ : Finset G) (z : G → W ⊕ s₀ ⊕ s → O),
       AreCoordinates u (ribetGenerators δ s₀ s) z := by
@@ -383,7 +384,7 @@ lemma exists_areCoordinates_ribetGenerators (u : Y → G →* Matrix σ σ O) [D
 section CharacterRows
 
 variable {u : Y → G →* Matrix σ σ O}
-variable [DVR O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ} {ξ : Fin t → G →* O}
+variable [IsDomain O] [IsDiscreteValuationRing O] [Fintype J] [LinearOrder J] [DecidableEq G] {t : ℕ} {ξ : Fin t → G →* O}
   [Fintype W] [DecidableEq W] {δ : W → G} {o : W → O[X]} {s₀ s : Finset G} {γ a : G} {c₁ C : O}
   {ty : J →o Fin t} {b : Fin t → ℕ∞}
 
@@ -471,7 +472,8 @@ fraction field `K`. The cocycles of `ρ` with values in `K/O` that obey the line
 the families `(u x g - 1)_x` are torsion: by the coordinates of
 `exists_areCoordinates_ribetGenerators` the values of a member are combinations of finitely many of
 them, and each element of `K/O` has a nonzero denominator. -/
-lemma exists_smul_eq_zero_of_mem_ribetCocyclesIn [DVR O] [Fintype Y] {r : Type} [Fintype r]
+lemma exists_smul_eq_zero_of_mem_ribetCocyclesIn
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y] {r : Type} [Fintype r]
     [DecidableEq r] {ρ : G →* Matrix r r O} {c : G → r → DivisibleQuot O}
     (hc : c ∈ ribetCocyclesIn u ρ (DivisibleQuot O)) : ∃ a : O, a ≠ 0 ∧ a • c = 0 := by
   classical
@@ -510,7 +512,8 @@ finite family of representations of `G` over `O`. Consider the cocycles `c` of `
 every `M` those modulo `p ^ M` have length at most `b`, where `p ≠ 0` is not a unit, so have those
 with values in `K/O`: division by `a = p ^ (b + 1)` maps the cocycles modulo `a` onto the
 `a`-torsion, and as `v(a) > b` this torsion is everything. -/
-lemma length_ribetCocyclesVanishingOn_divisibleQuot_le [DVR O] [Fintype Y] {r : Type}
+lemma length_ribetCocyclesVanishingOn_divisibleQuot_le
+  [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y] {r : Type}
     [Fintype r] [DecidableEq r] (ρ : G →* Matrix r r O) (T : Set G) (γ : G) {p : O} (hp : p ≠ 0)
     (hp_unit : ¬IsUnit p) {b : ℕ}
     (h_length_pow : ∀ M : ℕ, length O (ribetCocyclesVanishingOn u ρ (QuotSpan (p ^ M)) T γ) ≤ b) :
@@ -596,7 +599,7 @@ plus the length of `Z₁` modulo its `C`-torsion is at most `b e`, for every sub
 members vanish at all `τ k` and have `c (φ (j, true)) = c (φ (j, false))` for `j` of type `e`. -/
 lemma exists_isCommonRibetElement_addVal_le (u : Y → G →* Matrix σ σ O)
     {S : Subalgebra O (Y → MvPolynomial J L)} (𝒥 : Submodule S (Y → MvPolynomial J L))
-    [DVR O] [Fintype Y] [Fintype J] [LinearOrder J] {r : Type}
+    [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y] [Fintype J] [LinearOrder J] {r : Type}
     [Fintype r] [DecidableEq r] {t : ℕ} [NeZero t] (blockEquiv : r ⊕ Fin t ≃ σ)
     -- (1) on `𝓧`, `u x` is the block `ρ x` plus the characters `ξ e`
     {𝓧 : Set Y} (π : 𝓧) (ρ : 𝓧 → G →* Matrix r r O) {ξ : Fin t → G →* O} (hξ₀ : ξ 0 = 1)

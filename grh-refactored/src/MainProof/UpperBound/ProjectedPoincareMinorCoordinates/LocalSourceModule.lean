@@ -4,7 +4,7 @@ public import MainProof.Data.PrimeLosses
 import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeSourceModule
-public import MainProof.Data.IntegralSourceForms
+public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.AutomorphicForm.General.LocalSourceModule
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -17,28 +17,23 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 public import NumberTheory.ProductFormula.ProductFormula
 public import AutomorphicTheory.AutomorphicForm.SourceForms.Integrality
 public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
-public import MainProof.Data.LevelPrimeCharacters
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
 public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
-public import MainProof.Data.ChosenLevel
 public import MainProof.Data.Defs
-public import MainProof.Data.Forms
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 
 /-!
 ## Relation to the literature

@@ -29,7 +29,7 @@ open GoodTwists.Selmer
 open Polynomial Fintype Finset
 
 /-- The rank-one lift lies in the range of the projection for the trivial
-labels `X - 1`. Formerly `Selmer.pairLift_mem_range_typeProjection`. -/
+labels `X - 1`. -/
 theorem pairLift_mem_range_typeProjection
     {E n : Type} [Field E] [CMType E] [WeilData E]
     [EmbeddedNumberField E] [Fintype n] [DecidableEq n]

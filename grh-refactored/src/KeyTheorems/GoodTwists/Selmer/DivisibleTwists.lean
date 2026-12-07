@@ -125,9 +125,10 @@ outside `S` that obey the images under `e` of the relations `T.classRelations`. 
 relations `L` contains these images, then the module of cocycles for `ρ` unramified outside `S` that
 obey `L` is at most as long as `Sel_Q(T ψ)`, both with coefficients in `Frac(O) / O`. -/
 lemma divisibleSelmerLength_le_divisibleLength {p : ℕ} [ThePrime p] {E O n : Type} [Field E]
-    [CMFieldWithRoot5040 E] [CommRing O] [DVR O] [Fintype n] [DecidableEq n]
+    [CMFieldWithRoot5040 E] [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [Fintype n] [DecidableEq n]
     {ρ : Gal(Ω/E) → Matrix n n O} {S : Set (FinPlace E)} {L : Set (Gal(Ω/E) →₀ Matrix n n O)}
-    {O₀ : Type} [CommRing O₀] [PadicIntegerRing O₀ p]
+    {O₀ : Type} [CommRing O₀] [IsDomain O₀] [IsDiscreteValuationRing O₀] [PadicIntegerRing O₀ p]
     {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} (T : SelmerDatum p S₀ g₀ O₀ n)
     {Q : Finset (FinPlace E)} {e : O₀ →+* O} {ψ : Gal(Ω/E) →* O}
     (hρ : ρ = twistRep e ψ T.ρ) (hS : S = unionWithConj T.places Q)
@@ -142,7 +143,8 @@ conditions above `p` and an element `T.γ`, inertial at a place of `S₀`, that 
 `Q` be auxiliary for `S₀`, so that neither `Q` nor `Q̄` meets `S₀`. A character `ψ` that comes by
 `x ↦ x / x̄` from an idele class character of modulus `Q` trivial above `p` is trivial at `T.γ`. -/
 lemma SelmerDatum.apply_γ_eq_one {p : ℕ} [ThePrime p] {E O n : Type} [Field E]
-    [CMFieldWithRoot5040 E] [CommRing O] [PadicIntegerRing O p] [Fintype n] [DecidableEq n]
+    [CMFieldWithRoot5040 E] [CommRing O]
+      [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [Fintype n] [DecidableEq n]
     {S₀ Q : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} (T : SelmerDatum p S₀ g₀ O n)
     {ψ : Gal(Ω/E) →* PadicAlgCl p} (hQ : IsAuxiliary S₀ Q)
     (hψ : IsFromU1 (placesDividing E p) Q ψ) : ψ T.γ = 1 := by

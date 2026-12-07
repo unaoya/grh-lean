@@ -29,7 +29,7 @@ open NeZero OddPart PadicInt Units
 open scoped Classical in
 /-- The least integer satisfying the odd-class bounds for a field embedded in the
 cyclotomic field of the given conductor bounds the lengths in large coefficient
-rings. Formerly `Selmer.eventually_length_shaOdd_le`. -/
+rings. -/
 lemma eventually_length_shaOdd_le {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E]
     [Algebra E Ω] {conductor lengthBound : ℕ} [NeZero conductor] (p : ℕ) [ThePrime p]
     (h_cyclotomic : ∀ x : E, algebraMap E Ω x ∈ cycloField conductor) :
@@ -48,7 +48,7 @@ variable {E : Type} [Field E] [CMFieldWithRoot5040 E] {p : ℕ} [ThePrime p] [Pa
 omit [DecidableEq r] in
 open NumberField in
 /-- Sum the local degrees times the defect allowances for the main summand and
-the characters. Formerly `Selmer.sum_index_mul_defectBound_le`. -/
+the characters. -/
 lemma sum_index_mul_defectBound_le (defect : NNReal)
     (h_length : 0 < lengthBound) (hr : 1 ≤ card r) (ht : t ≤ lengthBound) :
     ∑ i : Option (Fin t), ∑ v : placesDividing E p,
@@ -92,8 +92,7 @@ lemma sum_index_mul_defectBound_le (defect : NNReal)
 
 end LocalDefectSum
 
-/-- A larger string length and a larger common valuation bound the Ribet error.
-Formerly `Selmer.ribetError_le_denominatorError`. -/
+/-- A larger string length and a larger common valuation bound the Ribet error. -/
 lemma ribetError_le_of_bounds {length stringLength levelPlaces oddVal groupVal halfGap h : ℕ}
     (ht : stringLength ≤ length) (hh : h ≤ groupVal) :
     ribetError stringLength levelPlaces oddVal groupVal (halfGap * h) (halfGap ^ 22 * h) ≤
@@ -145,8 +144,7 @@ lemma exists_cyclotomicGenerator_pow_sub_one_dvd_of_prime_powers
 
 /-! ## Standard data -/
 
-/-- The cyclotomic image has a generator whose powers satisfy the loss bound.
-Formerly `Selmer.exists_cyclotomicGenerator_pow_sub_one_dvd`. -/
+/-- The cyclotomic image has a generator whose powers satisfy the loss bound. -/
 lemma exists_cyclotomicGenerator_pow_sub_one_dvd {P : Parameters} {stage p : ℕ} [ThePrime p]
     [CMFieldWithRoot5040 (P.E stage)] {a : NumberField.RingOfIntegers (P.E stage)}
     {q : Fin 2 → ℕ} [∀ i, Fact (q i).Prime] {length rank halfGap : ℕ}

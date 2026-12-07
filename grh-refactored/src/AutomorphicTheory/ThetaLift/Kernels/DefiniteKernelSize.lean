@@ -108,12 +108,12 @@ private lemma hasConjugateGrowth_of_polydisc {d : ℕ} {ι : Type*}
 /-- At principal level `M`, the residue count is bounded by a power of `M ^ 2`.
 Together with the denominator and jet factors, this bounds all three factors by `exp X`
 when the corresponding logarithmic upper bound is `X`. -/
-lemma M_pow_mul_card_mul_exp_le {P : Parameters} {s M g d : ℕ} [NeZero M]
+lemma modKernelConjugateBound_le_exp {P : Parameters} {s M g d : ℕ} [NeZero M]
     {𝔪 : Modulus (P.E s)} {X : ℝ}
     (hL : card L ≤ g) (hN : card N ≤ g) (hd : d ≤ M) (h𝔪 : ↑(M ^ 2) ∈ 𝔪.ideal)
     (hlog :
-      let k := 2 * Core.numInfPlaces (P.E s) * (g * g)
-      (k : ℝ) * (2 * log M) + (k : ℝ) * (2 * log M) +
+      (↑(2 * Core.numInfPlaces (P.E s) * (g * g)) : ℝ) * (2 * log M) +
+        (↑(2 * Core.numInfPlaces (P.E s) * (g * g)) : ℝ) * (2 * log M) +
           (|P.constantBound| * ((P.q₁ s * (g * g) + 1) ^ 2 : ℕ) +
             ↑(card (P.Φ s) * (g * g)) * log ↑(2 * M + 2)) ≤ X) :
     modKernelConjugateBound L N P s (M ^ 2) d 𝔪 ≤ exp X := by
@@ -135,6 +135,8 @@ lemma M_pow_mul_card_mul_exp_le {P : Parameters} {s M g d : ℕ} [NeZero M]
         ((M : ℝ) ^ 2) ^ k * card (N × L → 𝔪.ResidueRing) * exp e := by
       simp [modKernelConjugateBound, k, e]
     _ ≤ _ := by grw [h_card, h_pow, ← exp_add, ← exp_add, h_log]
+
+alias M_pow_mul_card_mul_exp_le := modKernelConjugateBound_le_exp
 
 /-- The conjugate norm of the normalized theta kernel is bounded by the actual denominator,
 residue matrix count and vacuum and polynomial factors. -/

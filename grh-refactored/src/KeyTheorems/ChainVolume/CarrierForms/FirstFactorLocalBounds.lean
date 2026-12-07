@@ -50,9 +50,9 @@ private lemma firstFactor_modKernelScales (d : ℕ) (hδ : δ ≠ 0) :
         (modKernelScaleAt P s δ 0 (Fin j) (FirstFactorIndex n m j)) ∧
       IsModKernelScale (AddedIndex m j) (FirstFactorIndex n m j) P s δ d
         (modKernelScaleAt P s δ d (AddedIndex m j) (FirstFactorIndex n m j)) :=
-  ⟨(modKernelScale_spec _ _ _ _ _ _ hδ).2,
-    (modKernelScale_spec _ _ _ _ _ _ hδ).2,
-    (modKernelScale_spec _ _ _ _ _ _ hδ).2⟩
+  ⟨isModKernelScale_modKernelScaleAt _ _ _ _ _ _ hδ,
+    isModKernelScale_modKernelScaleAt _ _ _ _ _ _ hδ,
+    isModKernelScale_modKernelScaleAt _ _ _ _ _ _ hδ⟩
 
 private lemma reflectedCoordinates_isHomogeneous
     (hk : 0 < k) (hj : 0 < j) (ht : Odd t)
@@ -147,7 +147,7 @@ theorem leftSideSeriesScale_weylNormSq_le_of_degree_and_denominator
           ((Real.exp X₀ * Real.exp X₁) * (Real.exp X₂ * card (GL (CarrierIndex m) chosen.ResidueRing) * C₀)))) ^ 2 ≤ B := by
     refine le_trans ?_ h_size
     have h_hook' : (hook : ℝ) ≤ denominatorBound := by exact_mod_cast h_hook
-    have h_hook_nonneg : 0 ≤ (hook : ℝ) := by exact_mod_cast (hookNumber_reflected_bounds κ _).1.le
+    have h_hook_nonneg : 0 ≤ (hook : ℝ) := by exact_mod_cast (reflectedColumnHookNumber_pos κ _).le
     dsimp [C₀]
     gcongr
   refine weylNormSq_star_smul_leftSideSeries_le_of_kernel_bounds m j g _ hook K₀ K₁ modulus chosen reduce

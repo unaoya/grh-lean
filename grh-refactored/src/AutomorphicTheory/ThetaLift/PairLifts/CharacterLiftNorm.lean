@@ -102,6 +102,19 @@ protected abbrev lValueDataAtChosenPlaces (p : CriticalPair E allowed pointUpper
 
 end ClassField.CriticalPair
 
+namespace ThetaLift.LValueData
+
+open Fintype
+
+/-- The pair lift scaled by the integral vacuum factor and the derivative scale
+`t * P.jetScale s` raised to the sum of the row lengths. This abbreviation retains
+scalar multiplication for the pointwise integrality proofs. -/
+abbrev pairLiftWithVacuumAndJetScale {P : Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] (X : LValueData (P.E s) n) (t : ℂ) : X.descentPair.FormV :=
+  (P.vacuumScale s ^ card n * (t * P.jetScale s) ^ (∑ τ, X.rowLength τ)) • X.pairLift
+
+end ThetaLift.LValueData
+
 namespace ClassField.CriticalPair
 
 open Fintype
@@ -123,8 +136,7 @@ variable (H : p.HasLiftRank n) (ϑ : ClassField.TameChar (P.E s) levelModulus)
 /-- The lift scaled by the integral vacuum factor and the derivative scale. -/
 protected def normalizedPairLiftAtLevel :
     (ClassField.CriticalPair.lValueData H ϑ places h_unramified).descentPair.FormV :=
-  p.liftNormalization π (card n) •
-    (ClassField.CriticalPair.lValueData H ϑ places h_unramified).pairLift
+  (ClassField.CriticalPair.lValueData H ϑ places h_unramified).pairLiftWithVacuumAndJetScale (star π)
 
 /-- The normalized lift is scaled by the explicit powers of the vacuum and derivative scales. -/
 protected lemma normalizedPairLiftAtLevel_eq_scale_smul :

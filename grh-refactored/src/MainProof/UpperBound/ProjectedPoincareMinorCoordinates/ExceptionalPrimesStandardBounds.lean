@@ -2,9 +2,9 @@ module
 
 import MainProof.Data.PrimeLosses
 import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
-public import MainProof.Data.CompositeLift
+public import MainProof.Data.ThetaLifts
 import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.PrimeLosses
-public import MainProof.Data.TranslationIntegrality
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.TranslationIntegrality
 public import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
 public import AutomorphicTheory.AutomorphicForm.General.GaugeLatticeSum
@@ -20,7 +20,6 @@ public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.MarkedPlace
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainValuation
-public import MainProof.Data.ColumnLiftData
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -32,7 +31,7 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.Sizes.Scales
-public import MainProof.Data.SourceFormSpace
+public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -62,28 +61,21 @@ public import AutomorphicTheory.ThetaLift.UpperRow.ChainDatumExpansion
 public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
 public import AutomorphicTheory.ThetaLift.Divisibility.PrimeLossTotals
 public import Foundations.Analysis.General.Analysis.HarmonicSums
-public import MainProof.Data.TargetParameter
+public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.ThetaLift.Divisibility.OrdinaryPrimeChainGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.MarkedChainGauge
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.OrdinaryPrimeStandardBounds
 public import AutomorphicTheory.AutomorphicForm.General.LocalSourceModule
 public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
-public import MainProof.Data.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LocalSourceModule
-public import MainProof.Data.HeckeTransferAtPlace
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.HeckeTransferAtPlace
 public import MainProof.Data.Defs
-public import MainProof.Data.IntegralSourceForms
-public import MainProof.Data.LiftCharacters
-public import MainProof.Data.LiftRanks
-public import MainProof.Data.Sizes.LiftIndices
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Weights
-public import MainProof.Data.SourceLevel
-public import MainProof.Data.WeightParameters
 
 /-! # Gauge bounds for expanded lifts at marked exceptional primes -/
 

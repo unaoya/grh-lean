@@ -1,13 +1,11 @@
 module
 
-public import MainProof.Data.Parameters
+public import MainProof.Data.HermitianSpaces
 public import Representations.DiscreteSeries.SteepParameters
-public import MainProof.Data.RowIndices
-public import MainProof.Data.LiftRanks
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.SteepNumbering
 public import MainProof.Data.Sizes.Ranks
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Defs
 
 /-!
 # Steep numbering of the grid parameters

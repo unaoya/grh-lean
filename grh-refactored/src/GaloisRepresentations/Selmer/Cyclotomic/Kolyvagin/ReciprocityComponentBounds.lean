@@ -77,22 +77,26 @@ open DiscreteUnits Finset Subgroup QZ MonoidHom NeZero Fact Pointwise Submodule 
   IsPlaceOver
 
 variable {O M : Type} [CommRing O]
-  {N l m e q ν : ℕ} [NeZero N] [NeZero m] [Fact l.Prime] [Fact q.Prime] [PadicIntegerRing O l]
+  {N l m e q ν : ℕ} [NeZero N] [NeZero m] [Fact l.Prime] [Fact q.Prime]
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l]
   {ψ : DirichletCharacter O N} {g τ φ : Gal(Ω/ℚ)}
   {B : ClosurePlace} [AddCommGroup M] [Module O M]
   {χ : Gal(Ω/ℚ) →* Oˣ} {s : Set Gal(Ω/ℚ)} {z : Gal(Ω/ℚ) → M} (hz : z ∈ vanishingCocycles χ M s)
 
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- A map `z` in `vanishingCocycles χ M s` satisfies the cocycle rule
 `z (g h) = z g + χ(g) z h`. -/
 private lemma apply_mul_of_mem_vanishingCocycles (hz : z ∈ vanishingCocycles χ M s)
     (g h : Gal(Ω/ℚ)) : z (g * h) = z g + (χ g).val • z h :=
   hz.2.1 g h
 
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- A map `z` in `vanishingCocycles χ M s` is locally constant. -/
 private lemma isLocallyConstant_of_mem_vanishingCocycles (hz : z ∈ vanishingCocycles χ M s) :
     IsLocallyConstant z :=
   hz.1
 
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- A map `z` in `vanishingCocycles χ M s` vanishes on `s`. -/
 private lemma apply_eq_zero_of_mem_vanishingCocycles (hz : z ∈ vanishingCocycles χ M s)
     {g : Gal(Ω/ℚ)} (hg : g ∈ s) : z g = 0 :=
@@ -135,7 +139,7 @@ lemma not_cycloGalGroup_le_openCocycleKer (γ : Gal(Ω/ℚ)) (hγ : z γ = 0)
   have h_comm_mem : (γ * g)⁻¹ * (g * γ) ∈ cycloGalGroup f := by simp [mul_right_comm]
   simpa [hγ] using sah (apply_mul_of_mem_vanishingCocycles hz) γ g (h_le h_comm_mem)
 
-omit [PadicIntegerRing O l] in
+omit [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] in
 /-- Let `M` be finite, let ℚ(μ_{N l^n}) trivialise the action through `χ`, and let `s` contain
 the inertia over ℚ(μ_N) at all non-trivial places prime to `l`. Then there are finitely many
 locally constant cocycles for `χ` that vanish on `s`. -/
@@ -401,6 +405,7 @@ private lemma exists_apply_eq_galUnitsRep_sub {κ : Gal(Ω/ℚ) → M} {s : Set 
   · simp [hκ_tors, apply_mul_of_mem_vanishingCocycles hκ, cyclotomicPowDirichlet_smul_eq_self g.2]
   · simp [mul_smul, ← map_nsmul, hκ_tors]
 
+omit [PadicIntegerRing O l] in
 /-- Let `z` be an element of `M`, let `b` be a basis of `O ∙ z` over `ZMod l`, and let `j ∈ ZMod l`.
 Suppose that for every unit `u` modulo `N l` the vector with coordinates `m i u * j` in the basis
 `b`, scaled by `u ^ e ψ(u)`, is `z`. Suppose also that each weighted sum `∑_u m i u u ^ e ψ(u)`
@@ -535,7 +540,8 @@ section ComponentBound
 open NeZero ZMod Selmer Ideal.Quotient Function QZ Finset Nat HasEnoughRootsOfUnity
 
 variable {O : Type} [CommRing O]
-  {N l e X ν : ℕ} [NeZero N] [L : Fact l.Prime] [PadicIntegerRing O l] {ψ : DirichletCharacter O N}
+  {N l e X ν : ℕ} [NeZero N] [L : Fact l.Prime]
+    [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] {ψ : DirichletCharacter O N}
 
 /-- If neither of the open subgroups `U`, `V` contains the Galois group over `ℚ(ζ_m)`, then some
 Frobenius element at a place above a prime `q ≡ 1 mod m` lies outside both. -/
@@ -564,7 +570,7 @@ the prime `r`. -/
 def IsTrivialAbove {M : Type} [Zero M] (x : Gal(Ω/ℚ) → M) (r : Primes) : Prop :=
   ∀ A : ClosurePlace, A.valuation (r : Ω) < 1 → ∀ g ∈ decompGroup Gal(Ω/ℚ) A, x g = 0
 
-omit [PadicIntegerRing O l] in
+omit [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] in
 /-- The sum `∑ ⌊a x / (N lⁿ⁺¹)⌋ x ^ e ψ(x)` over `x < N lⁿ⁺¹` splits into its part over the units
 modulo `N lⁿ⁺¹` and `l ^ e ψ(l)` times the same sum at level `N lⁿ`. -/
 lemma sum_range_eq_sum_units_add (a n : ℕ) :
@@ -986,7 +992,7 @@ lemma exists_finset_forall_exists_isFrob (hc : cyclotomicPowDirichlet l e ψ cmC
       (Set.Finite.mem_toFinset _).2 ⟨(⟨y, hy⟩, ⟨z, hz⟩), rfl⟩
     exact ⟨q ⟨y, hy⟩ ⟨z, hz⟩, h_mem, hq_frob ⟨y, hy⟩ ⟨z, hz⟩⟩
 
-omit [Fact l.Prime] [PadicIntegerRing O l] in
+omit [Fact l.Prime] [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O l] in
 /-- A cocycle unramified off `l` over `ℚ(ζ_N)` vanishes on inertia above a prime `≡ 1 mod N l`. -/
 lemma apply_eq_zero_of_mem_inertiaGroup {M : Type} [AddCommGroup M] [Module O M]
     {χ : Gal(Ω/ℚ) →* Oˣ} {y : Gal(Ω/ℚ) → M} (hy : y ∈ vanishingCocycles χ M (inertiaOff N l ∅))
