@@ -3597,6 +3597,19 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 7. **`matched`／`partner`／`datum`**：文書役が、意味の表の案を作る。名前の直しは、その後。
 8. **80 字を超える宣言（365）**：3 と 4 の結果を見てから。
 
+### F の「F-12:21 DVR 探索の調査」への返事／D の次の仕事（2026-12-07。文書役。F の調査は、監視の要約（束縛子の切り替えだけなら成功、`PadicIntegerRing` の親の付け替えだけで同じ五か所が時間切れ、`IsBezout F[X]` から新しい `toIsDiscreteValuationRing` への経路）で読んだ。報告の本文は、for-main の写しに未だ無かった。Lean は動かしていない）
+
+**F：原因は、親の射影が、どこからでも届く instance になったこと、と読む（推測）。**
+- `class PadicIntegerRing (O) (ℓ : outParam ℕ) [Fact ℓ.Prime] [CommRing O] extends …, IsDiscreteValuationRing O, …` にすると、射影 `PadicIntegerRing.toIsDiscreteValuationRing` が instance になる。Mathlib の探索が、関係の無い環（`F[X]` など）で `IsDiscreteValuationRing` を探すたびに、`PadicIntegerRing ?O ?ℓ`（`ℓ` は決まらない、`Fact ?ℓ.Prime` も決まらない）を試す。以前は、親が自前の `DVR` だったので、Mathlib の探索は、ここへ来なかった。
+- **試す順**（どちらも、束ねた class を残す形ではない。橋ではない）：
+  1. 親の射影の優先度を下げる：`extends` はそのまま、`attribute [instance low] PadicIntegerRing.toIsDomain PadicIntegerRing.toIsDiscreteValuationRing`（数は、Mathlib の同じ形の例に合わせる）。五か所が通るかを、指定ビルドで見る。
+  2. 1 で通らなければ、**混ぜ込みの形**にする：`class PadicIntegerRing (O) (ℓ) [Fact ℓ.Prime] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] extends Algebra ℤ_[ℓ] O, CharZero O, …`。`IsDomain` と `IsDiscreteValuationRing` は、親でなく、引数に取る（命題の class は、引数に取る、が Mathlib の書き方）。使い手は、束縛子を二つ足す（二段めで、どうせ束縛子を替える所）。
+- どちらで通ったか、五か所の探索の時間（前後）を、報告に書く。`maxHeartbeats` は上げない。局所の `instance` を足して通す形は、1・2 のどちらも通らない時だけ（その時は、先に報告）。
+
+**D の次（監視の案のとおりでよい）：**
+- 持ち場の docstring の残り、1,000 行を超えるファイルの切り方の案、E の計測の表が出たら、D の分の上位を直す。
+- 長い三つ（比較の作用素 240 行、下界 C の出口 174 行、良いひねり 75 行）は、**先に計測する**（code-quality.md 6.3 の手順）。宣言ごとの時間を測り、遅い所（目安：一つの宣言で 10 秒以上）が在れば、その段を、主張で名前の付く補題に出す。遅くなければ、いまのまま（主不等式の本体と同じ基準：見える段を残し、これ以上、補題に出さない）。計測の数を、報告に書く。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
