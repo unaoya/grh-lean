@@ -8,7 +8,7 @@
 <h2 id="sec:connect"><span class="secno" data-lv="1">14.2</span> 定理 A(a) の証明</h2>
 <p><span class="anchor"></span></p>
 <p>証明は、道筋（<a class="ref" href="sec-stateAa.html#sec:stateAa">14.1</a>）の順に、部品を置く。Lean では、一般の定理が <span class="sans-serif">AutomorphicTheory/ThetaLift</span>（<span class="sans-serif">Kernels</span>、<span class="sans-serif">Size</span>、<span class="sans-serif">Chains</span>、<span class="sans-serif">Seesaw</span>）と <span class="sans-serif">AutomorphicTheory/AutomorphicForm</span>（<span class="sans-serif">General</span>、<span class="sans-serif">Spaces/ProjectedPoincareNorm</span>）に、データへの当てはめが <span class="sans-serif">MainProof/UpperBound/ShortProjectedPoincareSpan</span>（本体と <span class="sans-serif">Growth</span>、<span class="sans-serif">Spanning</span>、<span class="sans-serif">Projection</span>）にある。<span class="sans-serif">MainProof/UpperBound</span> のもう一つ、<span class="sans-serif">ProjectedPoincareMinorCoordinates</span> は、定理 A(b) の側である。</p>
-<h3 id="zztok5229zz-準備図形の大きさと行の勘定"><span class="secno" data-lv="2">14.2.1</span> 準備：図形の大きさと、行の勘定</h3>
+<h3 id="zztok5230zz-準備図形の大きさと行の勘定"><span class="secno" data-lv="2">14.2.1</span> 準備：図形の大きさと、行の勘定</h3>
 <p><span class="anchor" id="sec:rows"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Kernels/RowSize.lean</span>、<span class="src">AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span>。</p>
 <p>サブゴールの右辺に出てくる量 <span class="math inline">\(S_j\)</span>（図形の大きさ）を定義し、それを主な量 <span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span> と比べる。中身は、ヤング図形の箱の数え上げと、数の計算だけである。定理 A(b) では、割り切れ方の指数と <span class="math inline">\(\mathrm{gain}_p\)</span> の比較（解釈 <a class="ref" href="sec-stateAb.html#thm:divbound">15.1.16</a>）が、これに当たる。</p>
@@ -226,7 +226,7 @@
 </ol>
 <p>使うのは、窓の下の端だけ（証明の本文を読んだ）。</p></li>
 </ul>
-<h3 id="zztok5370zz-部品-1値が小さい形式が張る"><span class="secno" data-lv="2">14.2.2</span> 部品 1：値が小さい形式が張る</h3>
+<h3 id="zztok5371zz-部品-1値が小さい形式が張る"><span class="secno" data-lv="2">14.2.2</span> 部品 1：値が小さい形式が張る</h3>
 <p><span class="anchor" id="sec:step-span"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/AutomorphicForm/General/ShortForms.lean</span>、<span class="src">Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean</span>、<span class="src">AutomorphicTheory/AutomorphicForm/General/CentralDifferenceSpanning.lean</span>。</p>
 <div class="env def" data-num="14.2.14" id="def:valueshort"><p class="env-head"><span class="env-name">定義 14.2.14</span><span class="env-title">（値が小さい形式）</span></p>
@@ -281,7 +281,7 @@
 <li><p>源の空間だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（<span class="sans-serif">AutomorphicForm</span>）に置いてある。定理 A(b) の「余長が小さい加群」（解釈 <a class="ref" href="sec-Ab-localmodule.html#thm:localmodule">15.6.2</a>）に当たる段だが、こちらは、損なしに張る。</p></li>
 </ul>
 </div>
-<h3 id="zztok5414zz-部品-2-の見方ブロック行列の積"><span class="secno" data-lv="2">14.2.3</span> 部品 2 の見方：ブロック行列の積</h3>
+<h3 id="zztok5415zz-部品-2-の見方ブロック行列の積"><span class="secno" data-lv="2">14.2.3</span> 部品 2 の見方：ブロック行列の積</h3>
 <p><span class="anchor" id="sec:blockview"></span></p>
 <p>部品 2（<a class="ref" href="#sec:subgoal">14.2.4</a>）の主張は、「ベクトルに、行列を繰り返し掛けたものの大きさ」の評価である。その見方を、主張と証明の前に置く。右辺の項ごとの出どころの表は、主張の後（<a class="ref" href="#sec:subgoal">14.2.4</a>）に置く。仕組みの説明のうち、行列一つの評価の中身は、コードの調査の報告による。</p>
 <p>持ち上げを行列で見る見方は解釈 <a class="ref" href="sec-lift-jet.html#int:lift-to-theta">6.2.5</a>。形式 <span class="math inline">\(F \in \mathcal{A}(X_j)^{K_j}\)</span> は、類 <span class="math inline">\(\mathrm{Cl}_j = \Gamma_j\backslash G_j/K_j\)</span>（定義 <a class="ref" href="sec-lift-jet.html#sub:def:classes">6.2.4</a>）の代表 <span class="math inline">\(g_c\)</span> での値の組 <span class="math inline">\((F(g_c))_{c \in \mathrm{Cl}_j}\)</span>（<span class="math inline">\(F(g_c) \in V_j\)</span>）で決まる（解釈 <a class="ref" href="sec-lift-jet.html#int:definite-groups">6.2.1</a>）。<span class="math inline">\(N_j = \#\mathrm{Cl}_j\)</span> と書く。</p>
@@ -290,7 +290,7 @@
 <h4 id="評価">評価。</h4>
 <p>ブロックベクトルを、ブロックごとのノルムの最大（上限ノルム）で測る。小さい行列がどれも、ノルムを <span class="math inline">\(r_j\)</span> 倍以下にするなら、一行に <span class="math inline">\(N_j\)</span> 個のブロックが並ぶので、三角不等式で、<span class="math inline">\(A_j\)</span> は上限ノルムを <span class="math inline">\(N_j\,r_j\)</span> 倍以下にする。<span class="math inline">\(m\)</span> 個の積は <span class="math display">\[\prod_{j&lt;m}N_j\cdot\prod_{j&lt;m}r_j\]</span> 倍以下である。前の積は、道の数（項の数）である。持ち上げは、係数 <span class="math inline">\(\Psi\)</span>（定義 <a class="ref" href="sec-lifts-data.html#sub:def:chain">6.3.4</a>）についての、ブロック行列の積の一次結合 <span class="math inline">\(\Theta^X_\Psi = \sum_{\mathbf{x}}\Psi(\mathbf{x})\,A_{m-1}(\phi_{\mathbf{x},m-1})\cdots A_0(\phi_{\mathbf{x},0})\)</span> なので、三角不等式で、係数の絶対値の和 <span class="math inline">\(\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))|\)</span> が、もう一つ掛かる。</p>
 <p>割り切れ方の側の同じ評価（超距離なので、類の数も係数の和も出ない）との対応は解釈 <a class="ref" href="sec-stateAb.html#int:Ab-subgoal-vs-aa">15.1.12</a>。</p>
-<h3 id="zztok5424zz-部品-2上の列の反復持ち上げの大きさサブゴール"><span class="secno" data-lv="2">14.2.4</span> 部品 2：上の列の反復持ち上げの大きさ（サブゴール）</h3>
+<h3 id="zztok5425zz-部品-2上の列の反復持ち上げの大きさサブゴール"><span class="secno" data-lv="2">14.2.4</span> 部品 2：上の列の反復持ち上げの大きさ（サブゴール）</h3>
 <p><span class="anchor" id="sec:subgoal"></span><span class="anchor" id="sec:part2"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/ThetaLift/Size/ChainSize.lean</span>、<span class="src">AutomorphicTheory/ThetaFunction/Galois/JetConjugationData.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Kernels/KernelConjugateGrowth.lean</span>、<span class="src">MainProof/UpperBound/ShortProjectedPoincareSpan/Growth.lean</span>（行列一つの当てはめ）。</p>
 <p>定理 A(a) の証明の中で、まず目指す定理を一つ決める。<strong>上の列だけ</strong>で述べられ、上の列だけで証明される定理である。下の列も、ポアンカレ写像も、シーソー恒等式も、<span class="math inline">\(Y_m\)</span> への制限も出てこない。</p>
@@ -397,7 +397,7 @@
 <div class="proof">
 <p><em>解釈 <a class="ref" href="#sub:thm:goalA">14.2.24</a>（サブゴール）の証明（Lean の証明の本文を読んだ）.</em> 解釈 <a class="ref" href="#sub:thm:goalAnat">14.2.25</a> を、<span class="math inline">\(\psi = 1\)</span>、<span class="math inline">\(c_j = \exp(\gamma_j)\)</span>（定理 <a class="ref" href="#sub:thm:onekernel">14.2.26</a>）、<span class="math inline">\(R = e^{B/2}\)</span> で使う。<span class="math inline">\(\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(\varkappa)\)</span> なので、係数の和は <span class="math inline">\(e^\varkappa\)</span> 以下。 <span class="math display">\[\bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\| \;\le\; \prod_{j &lt; m}\#\mathrm{Cl}_j\cdot e^{\varkappa}\cdot\exp\Bigl(\sum_{j &lt; m}\gamma_j\Bigr)\cdot e^{B/2} .\]</span> 二乗して、<span class="math inline">\(\sum_j\gamma_j = \tfrac12\sum_jS_j + \sum_j(\gamma_j - \tfrac12S_j)\)</span> と分ける。 ◻</p>
 </div>
-<h3 id="zztok5499zz-部品-3合成持ち上げの大きさ制限レベル-p_n糊付け"><span class="secno" data-lv="2">14.2.5</span> 部品 3：合成持ち上げの大きさ（制限、レベル <span class="math inline">\(p_N\)</span>、糊付け）</h3>
+<h3 id="zztok5500zz-部品-3合成持ち上げの大きさ制限レベル-p_n糊付け"><span class="secno" data-lv="2">14.2.5</span> 部品 3：合成持ち上げの大きさ（制限、レベル <span class="math inline">\(p_N\)</span>、糊付け）</h3>
 <p><span class="anchor" id="sec:step-restrict"></span><span class="anchor" id="sub:sec:rowsB"></span><span class="anchor" id="sub:thm:goal"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/ThetaLift/UpperRow/ColumnLiftData.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean</span>、<span class="src">MainProof/Data/ThetaLifts.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean</span>、<span class="src">Representations/SchurModule/YoungDiagram/Weights/Weights.lean</span>、<span class="src">AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincareNorm.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Size/CompositeLiftSize.lean</span>、<span class="src">MainProof/UpperBound/ProjectedPoincareMinorCoordinates/ProjectedPoincareLocalInputs.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/UpperRow/ChainDatumExpansion.lean</span>、<span class="src">MainProof/UpperBound/ShortProjectedPoincareSpan/Growth.lean</span>。</p>
 <div class="env thm" data-num="14.2.27" id="lem:restrict-general"><p class="env-head"><span class="env-name">補題 14.2.27</span><span class="env-title">（スカラー倍した整数行列の像の、共役のノルム（一般の形））</span></p>
@@ -524,7 +524,7 @@
 <li><p>二行め・三行めの誤差は、主不等式の中で丸める：<span class="math inline">\(E_{\mathrm{br}} \le x^{70}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/CompositeLiftBounds.lean#L122"><code>AdmissibleData.compositeLiftLogError_le_errorUnit</code></a> の証明の中）、<span class="math inline">\(E_{\mathrm{comp}} \le fa(\log b)^3\)</span>（補題 <a class="ref" href="sec-MI-ground-list.html#thm:Aapre">11.1.1</a>）。</p></li>
 </ul>
 </div>
-<h3 id="zztok5599zz-部品-4tildee_0s-を掛ける"><span class="secno" data-lv="2">14.2.6</span> 部品 4：<span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける</h3>
+<h3 id="zztok5600zz-部品-4tildee_0s-を掛ける"><span class="secno" data-lv="2">14.2.6</span> 部品 4：<span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける</h3>
 <p><span class="anchor" id="sec:step-cB"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">MainProof/UpperBound/ShortProjectedPoincareSpan/Projection.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/LowerRow/GoodProjectionLifts.lean</span>、<span class="src">AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincareNorm.lean</span>。</p>
 <div class="env thm" data-num="14.2.36" id="lem:goodproj"><p class="env-head"><span class="env-name">補題 14.2.36</span><span class="env-title">（中心の冪等元の定数倍を掛けた持ち上げは、点をずらした値の一次結合）</span></p>
@@ -547,7 +547,7 @@
 <div class="env ex" data-num="14.2.38" id="int:MI-barG"><p class="env-head"><span class="env-name">解釈 14.2.38</span><span class="env-title">（<span class="math inline">\(\#\bar{\mathsf G}\)</span>：分母を払う数と、大きさの側の損）</span></p>
 <p> <span class="math inline">\(\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0\)</span> の中の <span class="math inline">\(\#\bar{\mathsf G}\)</span> は、<span class="math inline">\(e_0\)</span> の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（解釈 <a class="ref" href="#int:goodproj-data">14.2.37</a> の <span class="math inline">\((\#\bar{\mathsf G})^4\)</span> のうちの <span class="math inline">\((\#\bar{\mathsf G})^2\)</span>）。<span class="math inline">\(c_{\mathrm{ss}}\)</span> は、同じようには扱えない（理由は解釈 <a class="ref" href="sec-six-claims.html#int:cssuse">7.3.5</a>）。</p>
 </div>
-<h3 id="zztok5621zz-組み立て定理-aa-の証明"><span class="secno" data-lv="2">14.2.7</span> 組み立て：定理 A(a) の証明</h3>
+<h3 id="zztok5622zz-組み立て定理-aa-の証明"><span class="secno" data-lv="2">14.2.7</span> 組み立て：定理 A(a) の証明</h3>
 <p><span class="anchor" id="sec:assemble"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/ThetaLift/Chains/ProjectedChainNorm.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/ProjectedLiftSpanning.lean</span>。</p>
 <p>Lean では、一般の定理が二つ（射影した値の二乗和の評価 定理 <a class="ref" href="#thm:normimp-general">14.2.39</a>、張ることと合わせた形 定理 <a class="ref" href="#thm:Aa-general">14.2.40</a>）あり、データへの当てはめが、段の定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/UpperBound/ShortProjectedPoincareSpan/Spanning.lean#L87"><code>AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le</code></a> と、右辺を書き換えただけの <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/UpperBound/ShortProjectedPoincareSpan.lean#L86"><code>AdmissibleData.span_setOf_normSqAt_projectedPoincare_le_eq_top</code></a>（定理 <a class="ref" href="sec-six-claims.html#thm:Aa">7.3.8</a>）に分かれている。順に書く。</p>

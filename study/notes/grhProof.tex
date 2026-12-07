@@ -2084,6 +2084,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$V$ �
 %%   lean=coordinateMinorNorm,colengthNorm_eq_coordinateAllMinorNorm_basis,ColengthDvd uses=KWAJ basis=lean-statement collated=snap-20261207-7
 \begin{interpretation}[指数を、述語でなく量で持つ理由]\label{int:index-why}
 積公式の補題が使うのは、ひねり一つ分だけである（補題~\ref{lem:C-product}）。そこで、ひねり一つごとに、座標の行列の、最大の小行列式のノルム $N_\iota$ を取る：存在が無く、式で決まる数である（もとのコードの、存在を含む述語との比べは、付録~\ref{sec:app-changes}）。源の側の余長（$\mathrm{coN}_\iota$。定義~\ref{def:index-colength}。基底があれば基底で実現される：\lean{ProductFormula.colengthNorm_eq_coordinateAllMinorNorm_basis}）と、源の加群の余長が $p^{\mathrm{colen}_p}$ を割ること（定義~\ref{def:colength}）は、まだ、行列の存在の形である。
+\textbf{基底を取る定義との比べ}（書き手の見立て。Lean では確かめていない）\textbf{。}同じ数を定める、もう一つの自然な仕方は、基底を取るものである：$\Lambda_\iota(\mathfrak{c})$ と、$y$ の張る空間 $\langle y\rangle$ の共通部分の基底 $b$ を取り、$y = g\,b$ と書いて、$|\iota(\det g)|_p$ を取る（付値環の上で、$\mathcal{O}_\iota^{N}$ と部分空間の共通部分は、直和因子になる自由加群、という事実を使う）。Lean は、基底を取らず、座標の行列の、小行列式の最大を取った。$\Lambda_\iota(\mathfrak{c})$ が、座標の格子 $\mathcal{O}_\iota^{J}$ の直和因子なら、二つは同じ数になるはずである（最大の小行列式を実現する列を選ぶと、その逆行列が、整な側へ運ぶ行列になる）。この見方では、$N_\iota(\mathfrak{c}; y)$ は、$y$ が、整な基底から、どれだけずれているかを、行列式の大きさで測った数である。小行列式の形は、基底の存在を示さなくてよい分、定義が軽い。当てはめ（章~\ref{part:claims}）で、$T_\psi(y)$ が、行き先の空間の、数体の上の構造について有理的かは、確かめていない（有理的なら、この数は、$p$ 進体の整数環の上の、普通の長さから決まる）。
 \end{interpretation}
 %% END K2TW
 
