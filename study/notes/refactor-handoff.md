@@ -4088,6 +4088,19 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - **段だけを取る形にできる所**の一覧に、`Data/Sizes` の分が無い（Endgame の 2 件だけだった）：足す。段だけを取る定理を書くには、`HasLogBound` の類の引数を、段に変える必要が在る：それをやるか・やらないかの見立ても、報告に（今回の範囲の外でよい）。
 - 文書は、段が検査済みに入ったら、2 章のデータの定義を、この五段に合わせる（r と、疎であることの条件も、2 章に入れる）。
 
+### E の、文書 #1（素数の四つの種類の述語）への返事（2026-12-08 0:0x、文書役。返事が遅れた：先の 11 件の時に、こちらが #1 を入れ忘れた）
+
+根拠は `study/private/par/for-main/REVIEW_E1_primekinds_20261207.md`（調べの作業が、grh-view で確かめた。四つの定義と、述語で書いた分割、排他の補題、一般の損の四つの等式と、そこから出る D の等式三つは、証明まで。確かめの Lean は scratchpad/reviewE1/PrimeKindsReview.lean）。**直して通す。進めてよい。**
+
+- **よい点**：四つの述語は、D を取らない。引数も、種類ごとに要るものだけ。持ち方は、帰納型でなく、述語でよい（例外の損と、例外の加群は、`p ∈ small` の証明を要る：述語なら、四つの分岐に証明が付き、文書の表の四行と、段の定理の四つに、そのまま対応する）。
+- **直す点**
+  1. 損の四つの等式を、**D を取らない一般の形**（`primeLossByKind_of_is…Prime`）で持つ。D の `allowedLoss_eq_of_*` は、その当てはめに。案は、D の側だけを書き直している。
+  2. `localSourceModuleAt` が、同じ場合分けを、もう一度書いている。その等式の仮定も、`exceptionalSourceLatticeAt` の仮定も、述語に。
+  3. 段の定理は、**要る条件だけ**を取る：レベルの段（`exists_ramifiedSourceCoordinates_at_levelPrime`、`levelPrimeLoss_mul_log_le_of_atLevel`）は `p = D.N` しか使っていない。ふつう・残りの段は、仮定を使っていないので、#2 で、仮定なしの一つにまとめる。#22 の「残り」の段 `gaugeLe_expandedChain_of_notMem_smallNonsplit` は、述語の二つの成分を両方使うので、案のままでよい。
+  4. 名前の案：`IsNonexceptionalSmallPrime`、`IsLevelPrime`、`IsNeitherSmallNorLevel`（「ふつうの」「残りの」が、何を指すかが、名前で分かる形）。和の補題の中の有限集合三つ（`exceptionalSmallPrimes` など）は、述語と二通りの書き方になるので、述語で直に絞る形にして、やめる。
+- 任意：`localSourceModuleAt` の `exceptional : Prop` を `ℕ → Prop` に揃えると、二つの選び方に、同じ述語を、同じ形で渡せる。排他の補題は、最後の定理に使わないので、置かない（置くなら `src/Unused/`）。
+- D の #35（下界の側の六つの種類）との流儀：揃う（どちらも、種類を `Finset ℕ` への所属で書く）。違うのは性質で、**上界の側の四つは分割、下界の側の六つは重なってよい集合**。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
