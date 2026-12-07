@@ -4050,6 +4050,23 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 定理 C は、体積の側だけの主張のまま。y と F の打ち消しは、旧い出口の中で見える。#52 は、#49 とは別に進められる。
 - 確かめていない所（実装で見る）：旧い出口の証明で、y の欄を M・L の形に直す段（2·Gain = M_fin + L_fin を使う）。
 
+### データの構造体 `AdmissibleData` を、段に分ける（文書 #55。2026-12-07 夜、利用者の了承）（文書役）
+
+下調べ：`study/private/par/for-main/ADMDATA_SPLIT_SURVEY_20261207.md`（調べの作業が、grh-view（3d06da68d）で確かめた。試しの Lean のファイルは `/private/tmp/claude-501/-Users-sugakubunka-LEAN-Projects-grh-lean/cfbc0813-e9dd-4a25-90eb-a16cb1697976/scratchpad/admdata/` の A_Repro.lean・A_Diag3.lean・B_Staged.lean・C_Derived.lean。どれも通る）。受け持ちは A（`MainProof/Data`）。**四つの段に分けて、一つずつ**（一度に変えると、どこで壊れたかが分からなくなる）。1 は、すぐやってよい。2〜4 は、先に署名の案（構造体の定義の形）を報告に。
+
+**1. `simpNF` が止まる原因は、二つの等式の向き（構造体の大きさではない）。**
+欄 `binaryPowerIndex_spec : m = 2 ^ (rankPowerIndex 2 m + 1) ∧ …` と `ternaryPowerIndex_spec : r = 3 ^ (rankPowerIndex 3 r + 1)` が、左辺を、自分を含む式に書き換える形をしている。linter は仮定を `simp [*]` に入れるので、書き換えが終わらない（この二つを外すと 3 ms で通る。向きを `2 ^ (…) = m` に変えると、45 欄のままで `mk.injEq`・`mk.sizeOf_spec` が通る。`maxRecDepth` を上げても直らない）。**等式の向きを変える**（直すのは、rw・obtain の 11 か所と、`IsAdmissibleData.toData` の 2 か所ほど）。これで、`simpNF` の「除く指定」は要らない（監視：lakefile に足す時の、この 2 件の扱いは、これで決まり）。
+
+**2. 重さ `weight` を、欄から定義に。** 構成の時も、式そのもので、`weight_eq` は `rfl`。定義にしても、型は通る（`log_N_mem` が重さを取る所も）。`weight_eq` は、同じ名前の補題に。
+
+**3. 対数 `logX`・`logX₁`・`logB` を、欄から定義に**（`def logX := log natX` など。`abbrev x := exp D.logX` は残せるので、`HasLogBound` の instance が、そのまま指数として読める利点は保たれる）。`exp_logX` などの等式（使う所は 7 か所）は、同じ名前の補題に。条件の欄（`100 * log logB ≤ logX` など）は、`linarith` の原子が変わらないように、いまの形のまま読める補題を置く。**全体のビルドで、使い手が通ることは、まだ確かめていない**：実装で確かめる。欄は 45 → 37。
+
+**4. `extends` で、段に分ける。** 型は通る（試しで約 1.4 秒）。`D.m`・`D.E` のような引き方は、そのまま。いまの形との行き来は `{ D with }` だけで、両向き `rfl`。構成は `IsAdmissibleData.toData` の一か所、欄の順に頼った分解は 0 か所なので、使い手の直しは、ほぼ無い見込み。
+- **段の順は、選ぶ順（何が何に依るか）で**：存在の証明の順 x → m・r・s → Φ_b → x₁ → b → p₀・p₁・π_M → N・π_N に沿う。条件の欄は、その条件に出る数が、全部そろう段に置く（例：`q₁ x₁ ∣ b` は、b の段）。段の切り方（いくつにするか、名前）は、A の案で。名前は、段の中身の数学から（`Scales`、`Tower` のような語でよいが、何を持つ段かが分かるように）。
+- 塔の指数 `towerExp` は、欄のまま（m の式にすると、`P.Φ s` の上のものを運ぶ cast が要る）。
+- 段に分けた後、**出口の定理が、要る段だけを取る**形にできる所が在れば、挙げる（例：`MainProof/Endgame/OneSidedBound.lean` の定理は、素数の欄や r を使うか）。直すかどうかは、挙げてもらってから決める。
+- 文書は、段が決まったら、2 章のデータの定義を、その段に合わせる（文書役が直す）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
