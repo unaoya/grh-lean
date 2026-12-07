@@ -1475,7 +1475,7 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 \begin{definition}[目標への写像]\label{def:maps}
 \leanhead{\lean{projectedPoincareAt}}{MainProof/Data/UpperBoundProjectedPoincare.lean:48}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、シーソーのスケール（解釈~\ref{def:css}）の一つとする。Lean では、スケールは、写像と定理の引数（仮定）である：定理 A(a)、A(b) は、\textbf{すべての}シーソーのスケールについて成り立つ。存在は、シーソー恒等式（定理~\ref{thm:seesaw}）。
+\item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、シーソーのスケール（定義~\ref{def:css}）の一つとする。Lean では、スケールは、写像と定理の引数（仮定）である：定理 A(a)、A(b) は、\textbf{すべての}シーソーのスケールについて成り立つ。存在は、シーソー恒等式（定理~\ref{thm:seesaw}）。
 \item $s \in \bar{\mathsf G}$ について、\textbf{目標への写像}：
 \[
   s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
@@ -1502,7 +1502,7 @@ Lean の定義は、任意の点 $g$、線形形式 $t$、数 $c \in \mathbb{C}^
 \node[anchor=east] at (-4,-26) {目標 $\mathcal{T}$};
 \node[anchor=west] at (78,-26) {ノルムは、ここで測る};
 \end{tikzpicture}
-\caption{定理 A に出てくる空間と写像。定理が測るのは、$\varphi$ を、下へ送ってから右へ送ったもの $\Theta_1(s\mathfrak{p}\,\varphi)$ のノルムである。縦の矢印 $s\mathfrak{p}$ は、目標への写像（定義~\ref{def:maps}）で、ポアンカレ写像 $\mathcal{P}$（定義~\ref{def:poincare}。値は $\mathcal{A}^{\mathrm{pr}}(Y_0)$）を $c_{\mathrm{ss}}$ で割り、$\tilde{e}_0\,s$ を当てたもの：$s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。四角形が可換になるのは、$c_{\mathrm{ss}}^{-1}\mathcal{P}$ の段である（シーソー恒等式。解釈~\ref{def:css}）。$\tilde{e}_0\,s$ の分は、定理 A の証明の中で扱う。}\label{fig:square}
+\caption{定理 A に出てくる空間と写像。定理が測るのは、$\varphi$ を、下へ送ってから右へ送ったもの $\Theta_1(s\mathfrak{p}\,\varphi)$ のノルムである。縦の矢印 $s\mathfrak{p}$ は、目標への写像（定義~\ref{def:maps}）で、ポアンカレ写像 $\mathcal{P}$（定義~\ref{def:poincare}。値は $\mathcal{A}^{\mathrm{pr}}(Y_0)$）を $c_{\mathrm{ss}}$ で割り、$\tilde{e}_0\,s$ を当てたもの：$s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。四角形が可換になるのは、$c_{\mathrm{ss}}^{-1}\mathcal{P}$ の段である（シーソー恒等式。定義~\ref{def:css}）。$\tilde{e}_0\,s$ の分は、定理 A の証明の中で扱う。}\label{fig:square}
 \end{figure}
 %% END ALPS
 
@@ -4139,17 +4139,20 @@ $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^
 
 \noindent\textbf{Lean のファイル}：\src{MainProof/Data/ProjectedPoincare.lean}、\src{AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincare.lean}。
 
-\begin{interpretation}[シーソーのスケール]\label{def:css}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{AdmissibleData.IsSeesawScale}、\lean{AutomorphicForm.projectedPoincareMapAt}、\lean{AdmissibleData.projectedPoincareAt}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
-
-$g$、$t$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C}^\times$ が、\textbf{$(g, t)$ についてのシーソーのスケール}とは：すべての $\psi \in \mathrm{Tm}$ について、$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって
+\begin{definition}[シーソーのスケール]\label{def:css}
+\leanhead{\lean{AdmissibleData.IsSeesawScale}、\lean{ThetaLift.Seesaw.SeesawScaleOfComposites}、\lean{ThetaLift.seesawChainCoeffBound}}{MainProof/Data/ProjectedPoincare.lean:112、AutomorphicTheory/ThetaLift/Weil/SeesawNormalization.lean:31}
+$g$、$t$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C}^\times$ が、\textbf{$(g, t)$ についてのシーソーのスケール}とは：すべての $\psi \in \mathrm{Tm}$ について、$\mathbf{c}_\psi \in \mathbb{C}^{(\mathrm{Tr})}$ があって、$\mathbf{c}_\psi$ は、条件つきの係数（定義~\ref{def:admissible-coeffs} (1)。台と $n$、$d$、条件は、解釈~\ref{def:composite-ch} の (a)(b)(c) のもの、上界は $B^{2m}\cdot B^{2\varrho+2}$、$B = M^{fn_m^2}$）で、糊付けしたテンソルは、二本ずつの組で不変（同 (3)）で、
 \[
   \Theta_\psi\bigl(\mathcal{P}_{g,t}\,\varphi\bigr) \;=\; c\cdot\mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
 \]
+\end{definition}
+
+\begin{interpretation}[記号 $c_{\mathrm{ss}}$]\label{int:css-symbol}
 定理~\ref{thm:seesaw} は、どの $(g, t)$ にも、シーソーのスケールがある、という主張である。以下、$c_{\mathrm{ss}}$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのシーソーのスケールの一つ（どれでもよい）とする。このとき、$\psi \in \mathrm{Tm}$ ごとに、$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって
 \[
   \Theta_\psi\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) \;=\; \mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
 \]
+Lean に、$c_{\mathrm{ss}}$ という定数の宣言は無い。後の定理は、スケール $c$ と、「$c$ はシーソーのスケールである」という仮定を、引数に取る。$c^{-1}$ を掛けて射影する写像は \lean{AdmissibleData.projectedPoincareAt}（一般の形は \lean{AutomorphicForm.projectedPoincareMapAt}）。
 \end{interpretation}
 
 \begin{interpretation}[定理 A(a) で使う形]\label{int:seesaw}
@@ -4170,7 +4173,7 @@ $g$、$t$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C
 \begin{interpretation}[$c_{\mathrm{ss}}$ が使われる所]\label{int:cssuse}
 Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}\varphi)$（\lean{projectedPoincareAt}）と、定理 A(a)、A(b) の引数に取り、「$c$ はシーソーのスケール」を仮定にする。
 \begin{itemize}[leftmargin=*,nosep]
-\item 仮定を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。どちらも、解釈~\ref{def:css} の二つめの式（前の版では補題 \texttt{exists\_lowerChain\_poincare\_eq}。いまの版では、定義 \lean{AdmissibleData.IsSeesawScale} を直に使う）を通して。
+\item 仮定を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。どちらも、定義~\ref{def:css} の二つめの式（前の版では補題 \texttt{exists\_lowerChain\_poincare\_eq}。いまの版では、定義 \lean{AdmissibleData.IsSeesawScale} を直に使う）を通して。
 \item 主不等式は、証明の最初に、シーソー恒等式から、スケールを一つ取り出し、それを、A(a) と A(b) の両方に渡す。定理 B は、スケールの入らない写像 $\tilde{e}_0\,s\,\mathcal{P}$ の像について述べてあり、「$0$ でない数を掛けても像は同じ」（\lean{range_projectedPoincareAt}）でつなぐ。定理 C は、形式の族を受け取るだけで、スケールを知らない。
 \item だから、スケールについて使われる性質は、「$0$ でない」ことと、「同じ一つの数で、A(a) の式と、A(b) のすべての $\psi$ の式が成り立つ」ことだけである。後者が本質で、$c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ が、すべての $\sigma$ で大きさが抑えられ、同時に、すべての $\iota$ で整になる。スケールは、ただの複素数（代数的かどうかも分からない）なので、$\mathrm{gain}_p$ の分のように、素数についての和で打ち消すことはできない。
 \item 定理 A(a)、A(b) は、ベッセル系から決まる特定の $(g_{\mathrm{B}}, t_{\mathrm{B}})$ に限らず、任意の $(g, t)$ と、そのシーソーのスケールについての写像（\lean{projectedPoincareAt}）で述べてある。上界は、ポアンカレ写像の、点と線形形式の選び方によらない。主不等式が、定理 B の像とつなぐ所で、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ を入れる。
@@ -4267,8 +4270,17 @@ $F \in \mathcal{A}(X_k)$、$l \in V_k^{\vee}$ について、$R_k$ の上の関�
 で定める。
 \end{definition}
 
+\begin{theorem}[ベッセル周期のリースの写像との積分を、ほどく]\label{thm:ss-poincare-general}
+\leanhead{\lean{UnitaryGroups.Grading.integral_mul_besselRieszMap}、\lean{UnitaryGroups.Grading.besselPeriodOn}}{AutomorphicTheory/AutomorphicForm/General/BesselRieszMap.lean:33}
+$V$ をエルミート空間、$\mathsf{Y}$ を、$V$ の次数付け（定値の部分 $X$、弦の長さ $s$ は奇数）、$J \subset K$ を、$V$ の有限アデールの群の部分群（$K/J$ は有限）、$e'$ を $V$ の無限素点の型で、レベル $K$ の型 $e'$ の形式の空間は有限次元とする。$A$ を、$X$ の上の代数的な形式の部分空間、$g$ を無限素点の点、$t$ を線形形式、$\varphi \in A$ とし、$P$ を、ベッセル周期 $F \mapsto$（$F$ の、$(g, t)$ でのベッセル周期と $\varphi$ の対）の、リースの表現（レベル $K$ の形式）とする。レベル $J$ の、共役の型の形式 $z$ について
+\[
+  [K : J]\int_{[G(V)]}z\cdot P \;=\; \sum_{q \in K/J}\int_{[R]}\mathcal{W}_{t,\varphi}(r)\,z\bigl(r\cdot(g, q)\bigr)\,dr .
+\]
+$R$ は、$\mathsf{Y}$ のベッセル群、$\mathcal{W}_{t,\varphi}$ は、$\varphi$ のベッセル関数（定義~\ref{def:ss-bessel}）。
+\end{theorem}
+
 \begin{interpretation}[ポアンカレ級数を、ほどく]\label{lem:ss-poincare}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{UnitaryGroups.Grading.integral_mul_besselRieszMap}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:ss-poincare-general} を、$V = Y_0$、$\mathsf{Y}$ を $Y_0$ の次数付け、$A = \mathcal{A}_X$、$K = J_M$ で使った形。このとき $P = \mathcal{P}_{g,t}\varphi$ である（ポアンカレ写像の定義そのもの）。この当てはめの形の宣言は、いまの Lean に無い。）
 
 $\varphi \in \mathcal{A}_X$、$J \subset H_{0,f}$ を部分群で $[J_M : J \cap J_M] < \infty$ のもの、$z$ を、$H_0$ の上の、$J$ で右不変な、共役の型の形式とすると
 \[
@@ -4280,8 +4292,25 @@ $\varphi \in \mathcal{A}_X$、$J \subset H_{0,f}$ を部分群で $[J_M : J \cap
 
 \medskip\noindent\textbf{段 3：一段ごとに、ほどく。}途中の点（\textbf{外の変数}）$g_k = (\xi_k, y_k) \in H_k$（$0 \le k \le m$）を取る。
 
+\begin{definition}[弦に沿った定数項、一段ほどく、ほどいた段]\label{def:ss-stage-general}
+\leanhead{\lean{UnitaryGroups.Grading.constTermAtStringMap}、\lean{UnitaryGroups.Grading.unfoldStep}、\lean{ThetaLift.Seesaw.unfoldBesselChainFromForm}、\lean{ThetaLift.Seesaw.unfoldBesselStageFromForm}、\lean{AdmissibleData.unfoldStageOn}、\lean{AdmissibleData.unfoldStage}}{AutomorphicTheory/ThetaLift/Weil/Periods/ConstantTerm.lean:306、AutomorphicTheory/ThetaLift/Seesaw/BesselUnfoldingChain.lean:120、MainProof/MainInequality/SeesawIdentity/Coefficients.lean:296}
+$V$、$V'$ をエルミート空間、$\mathsf{Y}$、$\mathsf{Y}'$ を、その次数付け、$\alpha$ を指標、$\phi$ を、$V$ と $V'$ の間のシュワルツ関数とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $g \in G(V)$、$h \in G(V')$ について、$\mathrm{C}(g, h)$ を、$\omega_\alpha(g, h)\phi$ の、$\mathsf{Y}$ の弦を $\mathsf{Y}'$ に写す写像での、定数項とする。
+\item $\mathsf{Y}$ のベッセル群 $R$ の上の関数 $W$ について、
+\[
+  (\mathrm{U}W)(h) \;=\; \int_{R}W(r)\,\mathrm{C}(r, h)\,dr\qquad(h \in G(V')) .
+\]
+\item 空間の列 $(V_j)_{j \le m+1}$、次数付けの列 $(\mathsf{Y}_j)_{j \le m}$、指標の列 $(\alpha_j)$、シュワルツ関数の列 $(\phi_j)$、線形形式 $t$、形式 $\varphi$、点の列 $g = (g_j)_j$ について、$W_0 = \mathcal{W}_{t,\varphi}$（$\varphi$ のベッセル関数）とし、$j \le m$ と、$V_{j+1}$ の次数付け $\mathsf{Y}'$ について
+\[
+  \mathcal{W}_{j+1}^{\mathsf{Y}'} \;=\; \mathrm{U}_j W_j\quad(\text{$\phi$ を $\omega(g_j, 1)\phi_j$ に替えた (2)}),\qquad W_{j+1} = \mathcal{W}_{j+1}^{\mathsf{Y}_{j+1}}\big|_{R_{j+1}} .
+\]
+\end{enumerate}
+データでは、$\mathsf{Y}_j$ を $Y_j$ の次数付け、$\alpha_j$ を鎖の指標、$\phi_j = \phi^Y_j$、$g_j = (\xi_j, y_j)$ として、$W_k$ が \lean{AdmissibleData.unfoldStageOn}、$\mathcal{W}_{k+1}^{\mathsf{Y}'}$ が \lean{AdmissibleData.unfoldStage} である。
+\end{definition}
+
 \begin{interpretation}[ほどいた後に残る関数]\label{def:ss-stage}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{AdmissibleData.unfoldStageOn}、\lean{AdmissibleData.unfoldStage}、\lean{UnitaryGroups.Grading.unfoldStep}、\lean{UnitaryGroups.Grading.constTermAtStringMap}、\lean{ThetaLift.Seesaw.unfoldBesselChainFromForm}、\lean{ThetaLift.Seesaw.unfoldBesselStageFromForm}、\lean{ThetaLift.Seesaw.unfoldBesselStageFromForm_update}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定義~\ref{def:ss-stage-general} を、下の列のデータで読んだ形。(1)〜(3) は、いまの Lean の定義と合う。(4) の $\Xi_{k+1}$ に当たる定義は、いまの Lean に無い（\texttt{unfoldedPeriod} は消えた。Lean は、積分を、その場に式で書く）。末尾の主張（後ろの変数によらないこと）は、一般の定理 \lean{ThetaLift.Seesaw.unfoldBesselStageFromForm_update} である。）
 
 $k \le 2\varrho + 1$ について、$R_k$ の上の関数 $W_k$ と、$H_{k+1}$ の上の関数 $\mathcal{W}_{k+1}$ を、順に定める。
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -4293,8 +4322,17 @@ $k \le 2\varrho + 1$ について、$R_k$ の上の関数 $W_k$ と、$H_{k+1}$ 
 $\mathcal{W}_{k+1}$ と $\Xi_{k+1}$ は、$\psi$、$t$、$\varphi$ と、$g_0, \dots, g_k$ で決まる（$g_{k+1}$ 以降によらない。\texttt{unfoldStage\_update}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.unfoldBesselStageFromForm_update}））。
 \end{interpretation}
 
+\begin{theorem}[一段ほどく（一般の形）]\label{thm:ss-step-general}
+\leanhead{\lean{UnitaryGroups.Grading.integral_mul_transposedFormLift}、\lean{UnitaryGroups.Grading.integral_besselGroup_unfold}、\lean{ThetaLift.Seesaw.integral_unfoldBesselStageFromForm_mul_transposedFormLift}}{AutomorphicTheory/ThetaLift/Weil/Periods/TransposedLift.lean:37、AutomorphicTheory/ThetaLift/Weil/Periods/Unfolding.lean:532、AutomorphicTheory/ThetaLift/Seesaw/UnfoldingStages.lean:107}
+$V$、$V'$ をエルミート空間、$\mathsf{Y}$ を $V$ の次数付け（弦の長さ $s$）、$\mathsf{Y}'$ を $V'$ の次数付け（弦の長さ $s - 1$）、$\alpha$ を指標、$\phi$ をシュワルツ関数、$J$ を $V$ の側のレベル、$g \in G(V)$、$W$ を、$\mathsf{Y}$ のベッセル群 $R$ の上の、同変な関数とする。$e$、$e'$ を、$V$、$V'$ の無限素点の型とし、転置の核と $\phi$ は、型 $e'$ の形式を型 $e$ の形式に送るとする。$V'$ の上の、型 $e'$ の形式 $z$ について
+\[
+  \int_{R}W(r)\cdot\bigl([J^\circ : J]\cdot\theta^{\mathsf{t}}(\phi)\,z\bigr)(r\,g)\,dr \;=\; [J^\circ : J]\int_{[R']}(\mathrm{U}W)(h)\,z(h)\,dh .
+\]
+$\mathrm{U}$ は、定義~\ref{def:ss-stage-general} (2) で、$\phi$ を $\omega_\alpha(g, 1)\phi$ に替えたもの、$R'$ は、$\mathsf{Y}'$ のベッセル群、右辺の積分は、その有理点での商の上。右辺の被積分関数は、$z$ が保型的で急減少なら、可積分である。
+\end{theorem}
+
 \begin{interpretation}[一段ほどく]\label{lem:ss-step}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{UnitaryGroups.Grading.integral_mul_transposedFormLift}、\lean{UnitaryGroups.Grading.integral_besselGroup_unfold}、\lean{ThetaLift.Seesaw.integral_unfoldBesselStageFromForm_mul_transposedFormLift}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:ss-step-general} を、$V = Y_k$、$V' = Y_{k+1}$、$W = W_k$、$\phi = \phi^Y_k$、$g = (\xi_k, y_k)$、$J = J_k$ で使った形。右辺の $\mathrm{U}W$ が $\mathcal{W}_{k+1}$、$[J^\circ : J_k]\cdot\theta^{\mathsf{t}}$ が $\theta^{Y,\mathsf{t}}_k$ である。この当てはめの形の宣言は、いまの Lean に無い。段の鎖に合わせた一般の形は \lean{ThetaLift.Seesaw.integral_unfoldBesselStageFromForm_mul_transposedFormLift}。）
 
 $\varphi \in \mathcal{A}_X$、$k \le 2\varrho + 1$、$z \in \bar{\mathcal{A}}(Y_{k+1})$ とすると、$\mathcal{W}_{k+1}\cdot z$ は $R_{k+1}(\mathbb{Q})\backslash H_{k+1}$ の上で可積分で
 \[
@@ -4344,8 +4382,22 @@ $t$、$(\xi_k)_k$、$i \le \varrho$、$x \in H_{2i+2,\infty}$ を固定する。
 
 \medskip\noindent\textbf{段 5：頂上で、制限と比べる。}\par\smallskip
 
+\begin{theorem}[頂上：係数の積分は、制限との内積（一般の形）]\label{thm:ss-top-general}
+\leanhead{\lean{UnitaryGroups.Grading.integral_algFormCoeff_inclX_eq_mul_inner}、\lean{ThetaLift.scaledBlockPeriodCoefficient}、\lean{AdmissibleData.topRestrictionCoefficient}}{AutomorphicTheory/ThetaLift/UpperRow/FinalRestriction.lean:45、MainProof/MainInequality/SeesawTerminalRestriction.lean}
+$V$ をエルミート空間、$\mathsf{Y}$ を、$V$ の次数付けで、弦の長さが $0$ のもの（定値の部分 $U$）とする。$t$ を、$U \oplus 1$ の上のワイル加群の線形形式、$x$ を $V$ の上の形式、$\psi$ を $U \oplus 1$ の上の代数的な形式、$F$ を $G(V)$ の上の関数、$\mathsf{B}$ を、分岐の写像を張る行列、$\pi \in E^\times$、$(n_\tau)_\tau$ を整数の族とする。次の二つを仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item すべての $k \in U(U)(\mathbb{A})$ で、$F(\iota(k)) = \psi_t\bigl(\mathrm{diag}(k, 1)\bigr)$（$\psi_t$ は $\psi$ の係数）。
+\item $V$ の上の代数的な形式 $\mathrm{res}$ が、$\mathrm{res}(g) = \prod_\tau\tau(\bar\pi)^{-n_\tau}\cdot\mathsf{B}\,\psi\bigl(\mathrm{diag}(g, 1)\bigr)$ で与えられる。
+\end{enumerate}
+このとき
+\[
+  \int_{[R]}F\cdot\bar{x} \;=\; C\cdot\langle x, \mathrm{res}\rangle,
+\]
+$C$ は、$\mathsf{B}$、$t$、最高ウェイトのベクトル、$c = \prod_\tau\tau(\bar\pi)^{n_\tau}$ から、式で決まる数（\lean{ThetaLift.scaledBlockPeriodCoefficient}）。
+\end{theorem}
+
 \begin{interpretation}[頂上]\label{lem:ss-top}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{UnitaryGroups.Grading.integral_algFormCoeff_inclX_eq_mul_inner}、\lean{AdmissibleData.topRestrictionCoefficient}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:ss-top-general} を、$V = Y_m$、$\mathsf{B}$ を分岐の行列、$\pi = \pi_N$ で使った形。Lean では、$C(l)$ は、存在でなく、式で与えた数 \lean{AdmissibleData.topRestrictionCoefficient} である。データに当てはめた補題は、シーソーの周期のファイルの中の、名前を外に出さない補題である。）
 
 $l \in V_m^{\vee}$ とする。数 $C(l) \in \mathbb{C}$（$l$ だけで決まる）があって、$x \in \mathcal{A}(Y_m)$、$F \in \mathcal{A}(X_m)$ と、関数 $\mathcal{W} : H_m \to \mathbb{C}$ が
 \[
@@ -4376,8 +4428,28 @@ $\Lambda$ は $Y_j$ の標準の格子、$\Lambda^-$、$\Lambda'^-$ は、弦が
 
 \noindent 証明は $j$ についての帰納法。$\mathcal{W}_j(a, x) \ne 0$ なら、定義の積分の中のどこかで、前の段の関数と定数項 $\mathrm{C}_{j-1}$ がともに $0$ でない。定数項が $0$ でないことから、片方の包含が出る。もう片方が成り立たないのは、$\pi_N$ を割る素点で格子が弦に沿って分かれる場合だけで、そこでは、$\varphi$ が分岐していることから $\mathcal{W}_j = 0$ になる（\lean{AutomorphicForm.IsSplitLevel.notMem_conjClosure_chosen_twist}。解釈~\ref{lem:ss-double} で上の列の持ち上げの係数に直し、分岐した形式の持ち上げが消えることを使う）。
 
+\begin{definition}[軌道の被覆、切り口の点と重複度、重みつきの和]\label{def:ss-cut-general}
+\leanhead{\lean{UnitaryGroups.Grading.IsIntegralBoundedOrbitCover}、\lean{AutomorphicForm.Seesaw.coverMultiplicity}、\lean{ThetaLift.Seesaw.PositiveStageCuts}、\lean{ThetaLift.Seesaw.PositiveStageCuts.points}、\lean{ThetaLift.Seesaw.PositiveStageCuts.multiplicity}、\lean{ThetaLift.Seesaw.weightedCutSumAt}、\lean{ThetaLift.Seesaw.weightedCutSum}、\lean{ThetaLift.Seesaw.exists_positiveStageCuts_of_localCongruence}}{AutomorphicTheory/ThetaLift/Weil/Periods/BesselOrbitCuts.lean:33、AutomorphicTheory/AutomorphicForm/General/IntegralAsCosetSum.lean:56、AutomorphicTheory/ThetaLift/Seesaw/StageCuts.lean:42、AutomorphicTheory/ThetaLift/Weil/WeightedCutSums.lean:30}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\mathsf{Y}$ を、$V$ の次数付け、$J$ を $V$ の有限アデールの群の部分群、$T \subset G_f/J$ を有限集合とする。$t \in G_f/J$ の\textbf{重複度} $\mu_T(t)$ を、ベッセル群の有限アデールの部分 $R_f$ の、標準のレベルに入る元 $r$ で $r^{-1}t \in T$ となるものの、類の数とする。
+\item $Q$ を素点の有限集合、$a$ をイデール、$k \in \mathbb{N}$ とする。$T$ が、\textbf{整で有界な軌道の被覆}とは、次の四つが成り立つことである。
+\begin{itemize}[nosep]
+\item[(i)] 標準のレベルに入る $p \in R_f$ について、$c \in T \iff p\,c \in T$。
+\item[(ii)] $T$ の類の代表は、$\prod_{v \in Q}\mathrm{N}v$ を含まない素点で整。
+\item[(iii)] $T$ の類 $x$ の重複度 $n = \mu_T(x)$ は、$\bigl(\prod_{v \in Q}\mathrm{N}v\bigr)^{d(n)}$ を割る（$d(n)$ は、$n$ から式で決まる指数）。
+\item[(iv)] $x$ の軌道が（$a$、$k$ について）有界なら、$\mu_T(x) \ne 0$。
+\end{itemize}
+\item レベルの列 $(J_i)_i$ と $m$ について、\textbf{正の段の切り口} $T$ とは、$j + 1 \le m$ ごとの、有限集合 $T_j \subset G_{j+1,f}/J_{j+1}$ の族である。部分群 $H$（$J_0 \le H$）について、切り口の\textbf{点} $\Omega_i$（$i \le m$）を、$\Omega_0 = H/J_0$、$\Omega_{j+1} = T_j$ とし、\textbf{重複度} $\mu_i$ を、$\mu_0 = 1$、$\mu_{j+1} = \mu_{T_j}$ とする。
+\item 類の組の関数 $S$ について
+\[
+  \textstyle\sum^{\Omega}_{0}S = S(1, 1, \dots),\qquad \textstyle\sum^{\Omega}_{k+1}S = \sum^{\Omega}_{k}\Bigl(q \mapsto \sum_{x \in \Omega_k}\mu_k(x)^{-1}\,S(q[k := x])\Bigr) .
+\]
+\end{enumerate}
+\end{definition}
+\noindent 切り口が在ること：局所の合同の条件の下で、各段が、整で有界な軌道の被覆であるような、正の段の切り口が在る（\lean{ThetaLift.Seesaw.exists_positiveStageCuts_of_localCongruence}）。
+
 \begin{interpretation}[類の集合と、重みつきの和]\label{def:ss-cut}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.Seesaw.PositiveStageCuts.points}、\lean{ThetaLift.Seesaw.PositiveStageCuts.multiplicity}、\lean{UnitaryGroups.Grading.IsIntegralBoundedOrbitCover}、\lean{AutomorphicForm.Seesaw.coverMultiplicity}、\lean{ThetaLift.Seesaw.weightedCutSum}、\lean{ThetaLift.Seesaw.exists_positiveStageCuts_of_localCongruence}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定義~\ref{def:ss-cut-general} を、下の列のデータ（段 $Y_k$、レベル $J_k$、$H = J_M$）で読んだ形。切り口 $T$ は、\lean{AdmissibleData.seesaw_identity} の証明の中で、存在の定理から取り出す。データに当てはめた定義は、いまの Lean に無い（\texttt{cutPoints}・\texttt{cutMultiplicity}・\texttt{cutSum} は消えた）。条件の書き方は、定義~\ref{def:ss-cut-general} (2) の形が、Lean の形である。）
 
 $j \le 2\varrho + 1$ について、有限集合 $\Omega_j \subset H_{j,f}/J_j$ と、重み $\mu_j : H_{j,f}/J_j \to \mathbb{N}$ を定める。
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -5157,7 +5229,7 @@ $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \
 \begin{proof}[証明（Lean の本文を読んだ）]
 $z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置く。$s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,z$。整であることも、$B$ についての条件も、使わない。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{シーソーで、上の列に移す。}解釈~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
+\item \textbf{シーソーで、上の列に移す。}定義~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
 \item \textbf{合成持ち上げの大きさ。}解釈~\ref{sub:thm:glued} と、仮定から
 \[
   \log\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + B + E_{\mathrm{comp}} .
