@@ -105,6 +105,91 @@ lemma levelPrime_notMem_smallNonsplitPrimes {P : Parameters} (D : AdmissibleData
   exact (not_lt_of_ge (D.le_of_hasLogBound : D.x₁ ≤ D.N))
     (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h).1
 
+section DirectChain
+
+open IsSplitLevel SemilocalField
+
+variable {P : Parameters} {D : AdmissibleData P}
+  [PadicPlace D.N] [IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N]
+
+private noncomputable abbrev directLiftAtLevel
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (x : D.Translations) (j : ℕ) :=
+  (D.liftKernel ϑ j).liftAtSplitPlaces (S := P.conjugateInducedPlaces D.towerExp D.N) (N := D.N)
+    (D.diagPointN j) (D.diagPointN (j + 1)) (D.translateDatum x j)
+
+private noncomputable abbrev gluedVacuumPairAtLevel (x : D.Translations) (i : ℕ) :=
+  ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
+    (TensorProduct.tmul ℂ
+      ((D.homX (2 * i)).vacuumProjFinPart D.piNPlaces (D.translateDatum x (2 * i)))
+      ((D.homX (2 * i + 1)).vacuumProjFinPart D.piNPlaces (D.translateDatum x (2 * i + 1))))
+
+/-- The ramified source lies in the scalar difference space in the basis at the level point. -/
+private lemma ramifiedSource_mem_scalarDifferenceVectors (φ : D.RamifiedSourceForm) :
+    φ.val.val ∈ IsSplitLevel.scalarDifferenceVectors (D.formRepAtN 0) := by
+  have h_mod := D.N_modEq_one_conductor
+  have h_ram := D.ramifiedSourceForm_eq_iInf_ker.le φ.prop
+  have h_sum (w : D.piNPlaces) :
+      (∑ i ∈ range (D.N - 1), D.centralRep (D.scalingGenerator w) ^ i) φ.val = 0 :=
+    LinearMap.mem_ker.mp ((Submodule.mem_iInf _).1 h_ram w)
+  exact IsSplitLevel.mem_scalarDifferenceVectors_of_cyclicMeanZero
+    (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star) (D.diagPointN 0)
+    D.scalingGenerator D.cast_N_sub_one_ne_zero
+    (fun u ↦ (D.isScalingAt_scalingGenerator u).1)
+    (fun u ↦ (D.isScalingAt_scalingGenerator u).2)
+    φ.val D.centralRep_scalingGenerator_pow_eq_one h_sum
+
+omit [PadicPlace D.N] [IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N] in
+private lemma liftKernel_ω_rankTwist (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ) :
+    (D.liftKernel ϑ j).ω = pairWeilFinite (stdSpace D.E (D.X j)) (stdSpace D.E (D.X (j + 1)))
+      (Weil.rankTwist (D.chainChar ϑ (j + 1)) (D.X j))
+      (Weil.rankTwist (D.chainChar ϑ (j + 1)) (D.X (j + 1))) :=
+  liftKernel_ω (D := D) ϑ j
+
+/-- The direct lifts satisfy the split-level Up commutation law. -/
+private lemma directLiftAtLevel_law
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (x : D.Translations) (j : ℕ) :
+    IsSplitLevel.LiftLaw (D.formRepAtN j) (D.formRepAtN (j + 1)) (directLiftAtLevel ϑ x j)
+      (D.upCommutationFactor ϑ j : ℂ) := by
+  have h_split_law :=
+    (D.liftKernel ϑ j).liftLaw_liftAtSplitPlaces (liftKernel_ω_rankTwist ϑ j)
+      (D.diagPointN j) (D.diagPointN (j + 1)) (D.translateDatum x j)
+      (fun a ↦ by
+        rw [D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ]
+        exact D.detCharAt_chainChar_inclGL_eq_one ϑ j (D.n (j + 1)) a)
+      (fun b ↦ by
+        rw [D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ]
+        exact D.detCharAt_chainChar_inclGL_eq_one ϑ j (D.n j) b)
+  simpa only [directLiftAtLevel, D.formRepAtN_def, D.upCommutationFactor_def,
+    D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ] using h_split_law
+
+/-- Lifting the glued pair gives the two direct lifts with the gluing factor. -/
+private lemma liftInPairs_gluedVacuumPairAtLevel
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (x : D.Translations) (i : ℕ) :
+    TensorChain.liftInPairs (fun j ↦ (D.liftKernel ϑ j).lift) i (gluedVacuumPairAtLevel x i) =
+      IsSplitLevel.gluedLift (fun j ↦ D.formRepAtN j) (directLiftAtLevel ϑ x)
+        (fun i ↦ (D.gluedFactor ϑ i : ℂ)) i := by
+  classical
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one_conductor D.piN_mul_star
+  have h_factor :
+      Seesaw.gluedDoubleLiftFactor (N := D.N) (P.conjugateInducedPlaces D.towerExp D.N)
+        D.piNPlaces (D.InitIndex (2 * i)) (D.InitIndex (2 * i + 2))
+        (Fintype.card (D.X (2 * i + 1)))
+        (Weil.rankTwist (D.chainChar ϑ (2 * i + 1)) (D.X (2 * i + 1)))
+        (Weil.rankTwist (D.chainChar ϑ (2 * i + 2)) (D.X (2 * i + 1))) =
+        D.gluedFactor ϑ i := by
+    simp only [Seesaw.gluedDoubleLiftFactor, D.gluedFactor_def,
+      D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ]
+  have h_pair :=
+    Seesaw.liftInPairs_doubleLiftGluingAt (P := P.conjugateInducedPlaces D.towerExp D.N) (D.liftKernel ϑ) h_split i
+      (liftKernel_ω_rankTwist ϑ (2 * i)) (liftKernel_ω_rankTwist ϑ (2 * i + 1))
+      (D.translateDatum x (2 * i)) (D.translateDatum x (2 * i + 1))
+  simp only [h_factor] at h_pair
+  simp only [gluedVacuumPairAtLevel, gluedLift, directLiftAtLevel, D.formRepAtN_ρ_apply]
+  with_reducible exact h_pair
+
+end DirectChain
+
 open IsSplitLevel SemilocalField in
 /-- A translated vacuum tensor at an allowed translation gives the direct chain
 on the Up transform of the ramified source form. -/
@@ -123,78 +208,62 @@ private lemma pairedTensorLift_gluedScaledVacuumTensor_eq_directChain {P : Param
         chain (D.liftKernel ϑ) (fun j ↦ D.schrodingerOpAtN ϑ j (IsSplitLevel.directDatum (N := D.N)) (D.translateDatum x j))
         (2 * (D.ϱ + 1)) ((IsSplitLevel.upOperator (N := D.N) (D.formRepAtN 0) ^ (D.ϱ + 1)) φ.val) := by
   classical
-  let lift (j : ℕ) := (D.liftKernel ϑ j).liftAtSplitPlaces (S := P.conjugateInducedPlaces D.towerExp D.N) (N := D.N)
-    (D.diagPointN j) (D.diagPointN (j + 1)) (D.translateDatum x j)
-  let glued (i : ℕ) := ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
-    (TensorProduct.tmul ℂ
-      ((D.homX (2 * i)).vacuumProjFinPart D.piNPlaces (D.translateDatum x (2 * i)))
-      ((D.homX (2 * i + 1)).vacuumProjFinPart D.piNPlaces (D.translateDatum x (2 * i + 1))))
-  have h_mod := D.N_modEq_one_conductor
-  have h_ram := D.ramifiedSourceForm_eq_iInf_ker.le φ.prop
-  have h_sum (w : D.piNPlaces) :
-      (∑ i ∈ range (D.N - 1), D.centralRep (D.scalingGenerator w) ^ i) φ.val = 0 :=
-    LinearMap.mem_ker.mp ((Submodule.mem_iInf _).1 h_ram w)
-  have h_ramified : φ.val.val ∈ IsSplitLevel.scalarDifferenceVectors (D.formRepAtN 0) :=
-    IsSplitLevel.mem_scalarDifferenceVectors_of_cyclicMeanZero
-      (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star) (D.diagPointN 0)
-      D.scalingGenerator D.cast_N_sub_one_ne_zero
-      (fun u ↦ (D.isScalingAt_scalingGenerator u).1)
-      (fun u ↦ (D.isScalingAt_scalingGenerator u).2)
-      φ.val D.centralRep_scalingGenerator_pow_eq_one h_sum
-  have h_ω (j : ℕ) :
-      (D.liftKernel ϑ j).ω = pairWeilFinite (stdSpace D.E (D.X j)) (stdSpace D.E (D.X (j + 1)))
-        (Weil.rankTwist (D.chainChar ϑ (j + 1)) (D.X j))
-        (Weil.rankTwist (D.chainChar ϑ (j + 1)) (D.X (j + 1))) :=
-    liftKernel_ω (D := D) ϑ j
-  have h_split : IsSplitLevel D.piNPlaces D.N :=
-    isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
-  have h_law (j : ℕ) :
-      IsSplitLevel.LiftLaw (D.formRepAtN j) (D.formRepAtN (j + 1)) (lift j)
-        (D.upCommutationFactor ϑ j : ℂ) := by
-    have h_split_law :=
-      (D.liftKernel ϑ j).liftLaw_liftAtSplitPlaces (h_ω j)
-        (D.diagPointN j) (D.diagPointN (j + 1)) (D.translateDatum x j)
-        (fun a ↦ by
-          rw [D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ]
-          exact D.detCharAt_chainChar_inclGL_eq_one ϑ j (D.n (j + 1)) a)
-        (fun b ↦ by
-          rw [D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ]
-          exact D.detCharAt_chainChar_inclGL_eq_one ϑ j (D.n j) b)
-    simpa only [lift, D.formRepAtN_def, D.upCommutationFactor_def,
-      D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ] using h_split_law
-  have h_glued (i : ℕ) :
-      TensorChain.liftInPairs (fun j ↦ (D.liftKernel ϑ j).lift) i (glued i) =
-        IsSplitLevel.gluedLift (fun j ↦ D.formRepAtN j) lift
-          (fun i ↦ (D.gluedFactor ϑ i : ℂ)) i := by
-    have h_factor :
-        Seesaw.gluedDoubleLiftFactor (N := D.N) (P.conjugateInducedPlaces D.towerExp D.N)
-          D.piNPlaces (D.InitIndex (2 * i)) (D.InitIndex (2 * i + 2))
-          (Fintype.card (D.X (2 * i + 1)))
-          (Weil.rankTwist (D.chainChar ϑ (2 * i + 1)) (D.X (2 * i + 1)))
-          (Weil.rankTwist (D.chainChar ϑ (2 * i + 2)) (D.X (2 * i + 1))) =
-          D.gluedFactor ϑ i := by
-      simp only [Seesaw.gluedDoubleLiftFactor, D.gluedFactor_def,
-        D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ]
-    have h_pair :=
-      Seesaw.liftInPairs_doubleLiftGluingAt (P := P.conjugateInducedPlaces D.towerExp D.N) (D.liftKernel ϑ) h_split i
-        (h_ω (2 * i)) (h_ω (2 * i + 1))
-        (D.translateDatum x (2 * i)) (D.translateDatum x (2 * i + 1))
-    simp only [h_factor] at h_pair
-    simp only [glued, gluedLift, lift, D.formRepAtN_ρ_apply]
-    with_reducible exact h_pair
   have h_transport := ThetaLift.pairedTensorLift_pure_eq_smul_directChain
     (E := D.E) (I := D.InitIndex) (S := fun j ↦ (D.homX j).finitePart)
     (κ := D.liftColumnCounts) (e := D.lastEntry) (K := D.levelX)
     (N := D.N) (places := P.conjugateInducedPlaces D.towerExp D.N) (D.liftKernel ϑ)
-    (fun j ↦ (D.formRepAtN j).ρ) lift glued
+    (fun j ↦ (D.formRepAtN j).ρ) (directLiftAtLevel ϑ x) (gluedVacuumPairAtLevel x)
     (fun j ↦ D.schrodingerOpAtN ϑ j (IsSplitLevel.directDatum (N := D.N)) (D.translateDatum x j))
     (fun i ↦ (D.gluedFactor ϑ i : ℂ)) (fun j ↦ (D.upCommutationFactor ϑ j : ℂ))
-    (D.ϱ + 1) (φ := φ.val.val) h_law h_glued (fun _ ↦ rfl) h_ramified
+    (D.ϱ + 1) (φ := φ.val.val) (directLiftAtLevel_law ϑ x)
+    (liftInPairs_gluedVacuumPairAtLevel ϑ x) (fun _ ↦ rfl) (ramifiedSource_mem_scalarDifferenceVectors φ)
   have h_vacuum (j : ℕ) := D.vacuumProjFinPart_translateDatum ϑ
     h_translation j
   rw [← h_transport]
-  simp only [glued, h_vacuum]
+  simp only [gluedVacuumPairAtLevel, h_vacuum]
   rfl
+
+open IsSplitLevel in
+/-- The direct datum at the level points commutes with the action of the two levels. -/
+private lemma omega_directDatumAtLevel {P : Parameters} {D : AdmissibleData P}
+    [PadicPlace D.N] [IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N]
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (x : D.Translations) (j : ℕ)
+    (a : D.levelX j) (b : D.levelX (j + 1)) :
+    (D.liftKernel ϑ j).ω (a.val, b.val)
+      (D.schrodingerOpAtN ϑ j (directDatum (N := D.N)) (D.translateDatum x j)) =
+      D.schrodingerOpAtN ϑ j (directDatum (N := D.N))
+        ((D.liftKernel ϑ j).ω (a.val, b.val) (D.translateDatum x j)) := by
+  have h_ω := liftKernel_ω (D := D) ϑ j
+  have ha := D.atPlaces_conj_mem_mirabolic a
+  have hb := D.atPlaces_conj_mem_mirabolic b
+  simp only [schrodingerOpAtN, IsSplitLevel.levelDiagonalPoint]
+  with_reducible
+    exact (D.liftKernel ϑ j).omega_translatedSchrodingerOp_directDatum_of_levels
+      (n := D.InitIndex j) (m := D.InitIndex (j + 1))
+      (S := P.conjugateInducedPlaces D.towerExp D.N) (N := D.N) h_ω
+      (IsSplitLevel.diagN (P := P.conjugateInducedPlaces D.towerExp D.N) (D.InitIndex j) D.piNPlaces)
+      (IsSplitLevel.diagN (P := P.conjugateInducedPlaces D.towerExp D.N) (D.InitIndex (j + 1)) D.piNPlaces)
+      a b ha hb (D.translateDatum x j)
+
+open IsSplitLevel in
+/-- The residue denominator bounds the gauge cost of a direct lift at the level points. -/
+private lemma directDatumAtLevel_mem_raises {P : Parameters} {D : AdmissibleData P}
+    [PadicPlace D.N] [IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N]
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (x : D.Translations) (j : ℕ) :
+    D.schrodingerOpAtN ϑ j (directDatum (N := D.N)) (D.translateDatum x j) ∈
+      (D.liftKernel ϑ j).raises (D.diagPointN j) (D.diagPointN (j + 1))
+        ((D.N : ℝ) ^ ((2 * D.f * (D.n (j + 1) * D.n j) : ℕ) : ℝ)) := by
+  let δ := P.inducedBetaDifference D.towerExp D.N
+  obtain ⟨hδ, hδ_mem⟩ := P.inducedBetaDifference_spec D.towerExp D.N D.N_modEq_one_conductor
+  rw [schrodingerOpAtN, LinearMap.comp_apply, LinearMap.llcomp_apply]
+  simpa only [rpow_natCast, card_X] using!
+    schrodingerOpAt_directDatum_mem_raises_of_denominator_places
+      (P := P) (s := D.towerExp) (p := D.N) (K := D.levelX j) (c := star (D.piMBar : ℂ))
+      (D.hasWeight_rankTwist_source ϑ j) (D.hasWeight_rankTwist_target ϑ j) (D.isLiftWeight_columnCount j)
+      (P.conjugateInducedPlaces D.towerExp D.N) δ hδ
+      (by simpa [δ, Parameters.conjugateInducedPlaces] using hδ_mem)
+      (norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
+      (x j) (D.diagPointN j) (D.diagPointN (j + 1))
 
 /-- At the split level prime, the terminal paired lift is bounded by the level
 prime loss at the last diagonal point. -/
@@ -238,8 +307,6 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
   let c := IsSplitLevel.gluedDoubleLiftChainFactor
     (P.conjugateInducedPlaces D.towerExp D.N) D.N D.X
     (fun i ↦ (D.gluedFactor ϑ i : ℂ)) (fun j ↦ (D.upCommutationFactor ϑ j : ℂ)) (D.ϱ + 1)
-  let δ := P.inducedBetaDifference D.towerExp D.N
-  obtain ⟨hδ, hδ_mem⟩ := P.inducedBetaDifference_spec D.towerExp D.N h_split
   have h_bound : GaugeLe (diag D.m) (D.N ^ D.levelPrimeLossAt) terminal := by
     unfold levelPrimeLossAt directLiftExponentSum terminal
     refine ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting (D.liftKernel ϑ)
@@ -251,29 +318,9 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
       (fun x hx ↦ pairedTensorLift_gluedScaledVacuumTensor_eq_directChain (h_support x hx) ⟨φ, h_ram⟩)
       h_free
       (isJointlyInvariant_unglued h_support h_glued)
-      (fun j x _ a b ↦ by
-        have h_ω := liftKernel_ω (D := D) ϑ j
-        have ha := D.atPlaces_conj_mem_mirabolic a
-        have hb := D.atPlaces_conj_mem_mirabolic b
-        simp only [schrodingerOpAtN, IsSplitLevel.levelDiagonalPoint]
-        with_reducible
-          exact (D.liftKernel ϑ j).omega_translatedSchrodingerOp_directDatum_of_levels
-            (n := D.InitIndex j) (m := D.InitIndex (j + 1))
-            (S := P.conjugateInducedPlaces D.towerExp D.N) (N := D.N) h_ω
-            (IsSplitLevel.diagN (P := P.conjugateInducedPlaces D.towerExp D.N) (D.InitIndex j) D.piNPlaces)
-            (IsSplitLevel.diagN (P := P.conjugateInducedPlaces D.towerExp D.N) (D.InitIndex (j + 1)) D.piNPlaces)
-            a b ha hb (D.translateDatum x j))
+      (fun j x _ ↦ omega_directDatumAtLevel ϑ x j)
       (fun x _ ↦ by simpa using h_coeff.integral x D.N ϑ.coprime.coprime_mul_left ιₚ)
-      (fun x _ j _ ↦ by
-        rw [schrodingerOpAtN, LinearMap.comp_apply, LinearMap.llcomp_apply]
-        simpa only [rpow_natCast, card_X] using!
-          schrodingerOpAt_directDatum_mem_raises_of_denominator_places
-            (P := P) (s := D.towerExp) (p := D.N) (K := D.levelX j) (c := star (D.piMBar : ℂ))
-            (D.hasWeight_rankTwist_source ϑ j) (D.hasWeight_rankTwist_target ϑ j) (D.isLiftWeight_columnCount j)
-            (P.conjugateInducedPlaces D.towerExp D.N) δ hδ
-            (by simpa [δ, Parameters.conjugateInducedPlaces] using hδ_mem)
-            (norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
-            (x j) (diag j) (diag (j + 1))) h_source h_integral ?_
+      (fun x _ j _ ↦ directDatumAtLevel_mem_raises ϑ x j) h_source h_integral ?_
     simpa only [c, gluedLiftExponent, rpow_natCast] using
       IsSplitLevel.norm_gluedDoubleLiftChainFactor_le_pow_sum
         (P.conjugateInducedPlaces D.towerExp D.N) D.N D.X

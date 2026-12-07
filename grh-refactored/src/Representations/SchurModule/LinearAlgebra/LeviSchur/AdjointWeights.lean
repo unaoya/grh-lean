@@ -1,6 +1,7 @@
 module
 
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Adjoint weights for polynomial substitutions

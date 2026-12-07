@@ -7,7 +7,7 @@ public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 
 /-! # Gauge of standard data away from the quadratic prime -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

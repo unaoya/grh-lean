@@ -15,7 +15,7 @@ import MainProof.Data.PrimeLossBudget
 public import MainProof.Data.ProjectedPoincare
 public import MainProof.Data.RamificationProjection
 public import MainProof.Data.SourceForms
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LogBounds
+public import KeyTheorems.ChainVolume.LogBounds
 import MainProof.MainInequality.TotalRemainderOfShortFamily
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.LevelPrimes

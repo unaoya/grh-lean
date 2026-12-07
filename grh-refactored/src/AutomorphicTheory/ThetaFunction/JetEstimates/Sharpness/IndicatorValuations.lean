@@ -14,7 +14,7 @@ indicator data at the given modulus. The maximum over residue classes bounds the
 and a class attaining that maximum supplies the coefficient in the sharpness argument.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil Weil
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleData
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleModuli
-public import KeyTheorems.ChainVolume.AuxiliaryForms.GridLevelFactors
+public import KeyTheorems.ChainVolume.GridPaths.GridLevelFactors
 public import KeyTheorems.Exchange.Squares
 public import Foundations.LinearAlgebra.WeightedTriangleChains
 public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts

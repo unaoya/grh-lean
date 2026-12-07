@@ -3,6 +3,7 @@ module
 public import Representations.SchurModule.LinearAlgebra.LeviSchur.PolynomialConjugation
 public import Representations.SchurModule.LinearAlgebra.LeviSchur.LocalPolynomialDensity
 public import Representations.SchurModule.LinearAlgebra.LeviSchur.AdjointWeights
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # The Schur algebra of a Levi subgroup

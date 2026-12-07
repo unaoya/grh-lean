@@ -163,6 +163,44 @@ private lemma regular_four_le_numInfPlaces : 4 ≤ D.f :=
   calc 4 ≤ D.m ^ 22 := D.nat_le_of_hasLogBound
     _ ≤ D.f := D.f_mem_Icc.1
 
+/-- The jump windows determined by the standard lift weights. -/
+private noncomputable abbrev regularLiftJumpWindows : LiftJumpWindows D.E :=
+  LiftJumpWindows.ofLiftWeights D.bPlaces D.offWeight D.natB D.halfGap D.t
+
+/-- The standard windows have the required endpoints, level margins, and crystalline sizes. -/
+private lemma regularLiftJumpWindows_bounds :
+    D.regularLiftJumpWindows.HasWeightEndpoints D.regularLiftRanks D.regularLiftWeights ∧
+      (∀ n, ∀ i ≤ D.m, ∀ σ : D.E →+* ℂ,
+        D.regularLiftJumpWindows.start i σ + 6 * (4 * D.t + (D.halfGap ^ 2 + 1)) +
+          D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2 + 2 < D.levelPrime n) ∧
+      ∀ i ≤ D.m, CrystallineSizes (D.k * D.t) D.m D.halfGap
+        D.offWeight D.natB (D.regularLiftJumpWindows.shift i) (D.halfGap ^ 2 + 1) (4 * D.t) :=
+  LiftJumpWindows.ofLiftWeights_bounds D.bPlaces D.weight D.offWeight D.natB D.halfGap
+    D.regularLiftRanks D.levelPrime (fun v ↦ by by_cases hv : v ∈ D.bPlaces <;> simp [D.weight_eq_ite, hv])
+    D.t_odd.pos D.regular_three_mul_blockLength_le_halfGap
+    D.regular_otherBase_jump_margin_lt_levelPrime D.regular_highBase_jump_margin_lt_levelPrime
+    ⟨D.regular_rankProduct_pos, D.regular_crystalline_rank_le_halfGap,
+      D.regular_crystalline_cube_le_otherBase, D.regular_crystalline_otherBase_le_highBase,
+      D.regular_crystalline_log_highBase_lt_liftCount, D.regular_crystalline_shift_lt_halfGap_sq_add_one,
+      D.regular_crystalline_lowJump_le_halfGap_cube⟩
+
+/-- Twisting the standard descent pair multiplies its first character by the twist character. -/
+private lemma regularDescentPair_u1Char_eq (j : D.LiftIndex)
+    (ϑ : ClassField.Twist D.E (D.M * D.N)) :
+    (D.descentPair ϑ j).u1Char = (D.descentPair ClassField.TameChar.one j).u1Char * ϑ.toAutChar := by
+  have h_one : (ClassField.TameChar.one : ClassField.TameChar D.E (D.M * D.N)).toAutChar = 1 := rfl
+  simp [descentPair, ThetaLift.liftChar_eq, h_one]
+
+open scoped NumberFields.HasFiniteType in
+/-- The main-pair pairing allowance is the projection allowance plus the rank-one class term. -/
+private lemma regularMainPair_projectionPairing_budget (p : ℕ) (j : D.LiftIndex)
+    (ϑ : ClassField.Twist D.E (D.M * D.N)) (a : {pair : D.CriticalPair // pair.IsMainPair j}) :
+    (D.projectionDenominatorValuationBound p : ℝ) * log p +
+      padicValNat p (Nat.card (StdClasses (a.val.lValueData a.prop.hasLiftRank ϑ).chosenLevel)) * log p ≤
+      D.mainPairProjectionPairingLogBound p := by
+  have h_level : (a.val.lValueData a.prop.hasLiftRank ϑ).chosenLevel = D.chosenLevel := rfl
+  rw [h_level, AdmissibleData.mainPairProjectionPairingLogBound, GoodTwists.Selmer.projectionPairingLogAtPrime_eq_add]
+
 open ClassField.Selmer CyclotomicTower.Selmer GoodTwists.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
   PadicHodge.Selmer ThetaLift.Selmer Space in
 /-- At a fixed twist, the Selmer length bounds imply the projection and main-pair pairing estimates. -/
@@ -195,16 +233,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
   let error := ribetErrorAtGroupVal D.t D.f
     (padicValNat p (oddClassLengthBoundingInteger D.t (P.algebraMap_mem_cycloField (s := D.towerExp))))
     (padicValNat p D.chosenGroupOrder) D.halfGap
-  let windows := LiftJumpWindows.ofLiftWeights D.bPlaces D.offWeight D.natB D.halfGap D.t
-  obtain ⟨h_windows, h_large, h_sizes⟩ :=
-    LiftJumpWindows.ofLiftWeights_bounds D.bPlaces D.weight D.offWeight D.natB D.halfGap ranks
-      D.levelPrime (fun v ↦ by by_cases hv : v ∈ D.bPlaces <;> simp [D.weight_eq_ite, hv])
-      D.t_odd.pos D.regular_three_mul_blockLength_le_halfGap
-      D.regular_otherBase_jump_margin_lt_levelPrime D.regular_highBase_jump_margin_lt_levelPrime
-      ⟨D.regular_rankProduct_pos, D.regular_crystalline_rank_le_halfGap,
-        D.regular_crystalline_cube_le_otherBase, D.regular_crystalline_otherBase_le_highBase,
-        D.regular_crystalline_log_highBase_lt_liftCount, D.regular_crystalline_shift_lt_halfGap_sq_add_one,
-        D.regular_crystalline_lowJump_le_halfGap_cube⟩
+  obtain ⟨h_windows, h_large, h_sizes⟩ := D.regularLiftJumpWindows_bounds
   refine HasProjectionAndPairingBounds.of_lift_summands_at_cyclotomicTower
     (P := P) (stage := D.towerExp) (p := p) (ι := ι)
     (Pair := {pair : D.CriticalPair // pair.IsMainPair j})
@@ -216,7 +245,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
     (groupOrder := D.chosenGroupOrder) (ram := twistRamificationAllowance p)
     (chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (sel := sel) ϑ (D.levelPlaces ϑ).apart
     h_projectionLevel (placesDividing_union_subset_badPlaces p D.levelPrime D.N)
-    h_aux ENNReal.coe_ne_top windows h_windows D.sparse D.placeClass_of_mem_bPlaces
+    h_aux ENNReal.coe_ne_top D.regularLiftJumpWindows h_windows D.sparse D.placeClass_of_mem_bPlaces
     D.regular_card_embeddings_le_halfGap D.nat_le_of_hasLogBound D.nat_le_of_hasLogBound
     (primary := D.M) (NeZero.ne _) D.regular_levelPrime_dvd_M D.levelPrime_modEq_one h_large
     D.regular_three_mul_blockLength_le_halfGap D.nat_le_of_hasLogBound h_sizes
@@ -226,25 +255,21 @@ theorem hasProjectionAndPairingBounds_of_selmer
     (pairRef := fun a ↦ (a.val.lValueData a.prop.hasLiftRank (1 : ClassField.Twist D.E (D.M * D.N))).descentPair)
     (R := R)
     (bound := D.projectionDenominatorValuationBound p)
-    ?_ ?_
+    (D.regularDescentPair_u1Char_eq j ϑ) ?_
     h_summand
     ?_ (fun a ↦ Selmer.isLiftSetting_of_mainPair ϑ a.prop)
     h_pair_rep h_pair_selmer
     (fun a ↦ a.val.span_liftNormalization_smul_pairLift_eq (generator := (D.piMBar : ℂ)) (by simp)
       (a.val.lValueData a.prop.hasLiftRank ϑ))
     (fun _ ↦ D.classAut_eq_bot_of_le_chosenLevel le_rfl
-      (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)) ?_ ?_ ?_
-  · have h_one : (ClassField.TameChar.one : ClassField.TameChar D.E (D.M * D.N)).toAutChar = 1 := rfl
-    simp [descentPair, ThetaLift.liftChar_eq, h_one]
+      (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)) ?_
+    (D.regularMainPair_projectionPairing_budget p j ϑ) ?_
   -- The spanning lemma already uses the standard lift and stage parameters.
   · exact D.goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel j ϑ
   · intro a
     simp [ClassField.toAutChar_one_and_toTwist_one_and_Q_one
       (E := D.E) (levelModulus := D.M * D.N) (m := D.m)]
   · exact le_rfl
-  · intro a
-    have h_level : (a.val.lValueData a.prop.hasLiftRank ϑ).chosenLevel = D.chosenLevel := rfl
-    rw [h_level, AdmissibleData.mainPairProjectionPairingLogBound, GoodTwists.Selmer.projectionPairingLogAtPrime_eq_add]
   · dsimp only
     intro i k _ _ _ _ Q e U v d hd
     exact hd.type_spec.2.1.projectionCosts D.r_add_one hm

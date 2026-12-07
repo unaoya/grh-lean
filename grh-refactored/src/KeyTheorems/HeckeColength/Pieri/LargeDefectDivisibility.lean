@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.HeckeColength.Pairing.Edges
 public import KeyTheorems.HeckeColength.Pieri.RootLemma
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
 
 /-!
 # Divisibility of the coefficients at large defect

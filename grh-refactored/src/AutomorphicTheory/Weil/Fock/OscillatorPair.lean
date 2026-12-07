@@ -3,6 +3,7 @@ module
 public import Representations.DiscreteSeries.UnitaryLieActions.RightDerivatives
 public import AutomorphicTheory.Weil.Fock.PolynomialVectors
 public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Harmonic matrix coefficients of the Weil representation and oscillator pairs on matrices

@@ -1,0 +1,323 @@
+module
+
+public import AutomorphicTheory.ThetaLift.Chains.VacuumLiftNormBounds
+public import AutomorphicTheory.ThetaLift.PathPeriods.GridPeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.LastPathClassSums
+public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
+public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
+public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize -- shake: keep
+public import AutomorphicTheory.AutomorphicForm.FormSpaces.ClassNumberBounds
+public import AutomorphicTheory.AutomorphicForm.General.ClassCount
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BranchingPairingBounds
+public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
+
+/-!
+# Denominator and norm bounds for the last-path period
+
+The last-path period is a finite sum of branching pairings. Away from the primes
+of the twist modulus its denominators are cleared by one explicit product.
+For the trivial twist, the number of terms, the class numbers, the norms of the
+two chains of lifts and the branching pairing bound control its conjugates.
+-/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
+
+@[expose] public section
+
+
+open Exchange
+
+open Exchange
+
+open ThetaLift.Rows
+
+noncomputable section
+
+namespace CyclotomicTower.Parameters
+
+open Matrix NumberField Fintype Finset
+
+/-- The common lift denominator makes the normalized indicator datum of a residue matrix
+preserve the (p)-adic gauge. Its two factors clear the finite vacuum and the Schur jet. -/
+lemma smul_vacuumDatum_indicator_mem_raises_of_rank_le
+    {P : Parameters} {s : ℕ} {n n' : Type}
+    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
+    {κ : P.Φ s → ℕ → ℕ} {ea eb e : P.Φ s → ℤ} {a b : AutChar (P.E s)}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    {p A depth columnRank rowRank q : ℕ} [Fact p.Prime] [PadicPlace p] [NeZero A]
+    {𝔪 : Modulus (P.E s)} (hκ : IsLiftWeight n n' κ eb e)
+    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ')
+    (K : Subgroup (Gf (P.E s) n)) (x : Matrix n' n 𝔪.ResidueRing)
+    (h_modulus : ((q * A ^ depth : ℕ) : 𝓞 (P.E s)) ∈ 𝔪.ideal) (hp : p.Coprime q)
+    (h_source : card n ≤ 2 * columnRank) (h_target : card n' ≤ 2 * columnRank)
+    (h_boxes : boxes κ (card n') ≤ depth * rowRank ^ 4) :
+    (ThetaLift.liftDenominator A depth (Core.numInfPlaces (P.E s)) columnRank P.d rowRank : ℂ) •
+        (P.vacuumScale s ^ card (n' × n) •
+          vacuumDatum (stdSpace (P.E s) n) (stdSpace (P.E s) n') 𝔪 (Pi.single x 1)) ∈
+      (thetaKernel hκ (1 * P.jetScale s) ha hb K).raises 1 1 1 := by
+  have h_dvd : (A ^ depth) ^ (2 * Core.numInfPlaces (P.E s) * card (n' × n)) *
+      (A ^ depth * P.d) ^ boxes κ (card n') ∣
+      ThetaLift.liftDenominator A depth (Core.numInfPlaces (P.E s)) columnRank P.d rowRank := by
+    grw [card_prod, h_boxes, h_target, h_source, ThetaLift.liftDenominator]
+  exact P.smul_mem_raises_of_dvd _
+    (P.smul_vacuumDatum_mem_standardData h_modulus (by simp [ite_mem, Pi.single_apply]) hp)
+    embValRing.one_mem h_dvd
+
+
+end CyclotomicTower.Parameters
+
+namespace ThetaLift
+
+/-- The terminal branching class period obtained by lifting the two initial forms
+along the last rows with the vacuum data on each edge. -/
+noncomputable abbrev lastPathBranchingClassPeriod
+    {E A : Type} [Field E] [CMType E] [WeilData E] [CommRing A]
+    {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
+    {m : ℕ} [Nonempty (ι (false, m, m))]
+    {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
+    {e : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    {l : NumberField.InfinitePlace E → ι (false, m, m) → ℤ}
+    (M : Modulus E) (ρ : M.ResidueRing →+* A) (vacuum : ℂ)
+    (Ψ : GridEdgeTuple M.ResidueRing ι → ℂ)
+    (diag : ι (false, m, m) ⊕ Unit ≃ ι (true, m, m))
+    (hl : IsHCParam (κ false) (e false m) (-l))
+    (k : ∀ (z : Bool) (j : ℕ), Kernel (ι (z, j, m)) (ι (z, j + 1, m)) (κ z)
+      (e z j) (e z (j + 1)) (gridNodeLevel (ι := ι) M ρ (z, j, m))
+      ((stdSpace E (ι (z, j, m))).hom (stdSpace E (ι (z, j + 1, m)))).finitePart)
+    (φ : ∀ z : Bool, AlgForm (ι (z, 0, m)) (κ z) (e z 0)) : ℂ :=
+  branchingClassPeriod (n := fun z ↦ ι (z, m, m)) (κ := κ) (e := fun z ↦ e z m)
+    (gridTuplesOn M.ResidueRing ι (TwoGridPath.last m).edges) Ψ
+    (gridNodeLevel (ι := ι) M ρ (false, m, m)) diag hl (branchingFlipPoint M diag m)
+    (fun S z ↦ chain (k z) (fun j ↦ gridEdgeVacuumDatum M vacuum S (rowEdge z j m)) m (φ z))
+
+/-- The branching pairing denominator times the contribution of the same lift
+denominator on each edge of the two terminal rows. -/
+noncomputable def lastPathBranchingPeriodDenominator
+    {E n : Type} [Field E] [CMType E] [Fintype n]
+    (n' : Type) [Fintype n'] (κ : NumberField.InfinitePlace E → ℕ → ℕ)
+    (e : NumberField.InfinitePlace E → ℤ) (l : NumberField.InfinitePlace E → n → ℤ)
+    (modulusScale lineScale m edgeDenominator : ℕ) : ℕ :=
+  gridPathPeriodDenominator (TwoGridPath.last m)
+    (branchingPairingDenominator n' κ e l modulusScale lineScale m) (fun _ ↦ edgeDenominator)
+
+
+/-- Count tuples on the last path together with the matrices used for the two rows
+in the branching norm estimate. -/
+abbrev lastPathBranchingTermCount (R : Type*) [Fintype R] (m rank : ℕ) : ℕ :=
+  gridPathDatumRootCountBound (TwoGridPath.last m) (vectorCountBound R rank)
+      (edgeMatrixCountBound R rank ^ (2 * m)) *
+    edgeMatrixCountBound R rank ^ (2 * m)
+
+end ThetaLift
+
+namespace ThetaLift.IsGridPathDatum
+
+open Real Finset Matrix NumberField Subgroup Pointwise AutomorphicForm.Rows MatrixAlgebra.Exchange TensorChain
+
+section
+
+variable {E A : Type} [Field E] [CMType E] [WeilData E] [CommRing A]
+  {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
+  (M : Modulus E) (ρ : M.ResidueRing →+* A) (vacuum : ℂ) {m N rank : ℕ}
+
+/-- Clear the denominators of the two lift chains and of their branching pairing before summing
+the reached values over the last column. -/
+lemma mul_branchingClassPeriod_mem_embValRing
+    (σ : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
+    (source target : Bool → ℕ → AutChar E)
+    {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
+    {chosen Q : Set (FinPlace E)}
+    {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (h_chars : HasLastPathCharacterData M source target base twist chosen Q sourceWeight targetWeight)
+    {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
+    (h_datum : IsGridPathDatum
+      (gridLevelAndDiagonalGroup (ι := ι) m (fun z ↦ gridNodeResidueLevel ρ (z, 0, m))
+        (fun j ↦ Exchange.blockInlGL (σ j)))
+      (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) N (TwoGridPath.last m).edges Ψ)
+    {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
+    {e : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (k : ∀ (z : Bool) (j : ℕ), Kernel (ι (z, j, m)) (ι (z, j + 1, m)) (κ z)
+      (e z j) (e z (j + 1)) (gridNodeLevel (ι := ι) M ρ (z, j, m))
+      ((stdSpace E (ι (z, j, m))).hom (stdSpace E (ι (z, j + 1, m)))).finitePart)
+    (h_action : ∀ z j, (k z j).ω =
+      pairWeilFinite (stdSpace E (ι (z, j, m)))
+        (stdSpace E (ι (z, j + 1, m))) (source z j) (target z j))
+    (φ : ∀ z : Bool, AlgForm (ι (z, 0, m)) (κ z) (e z 0))
+    (h_initial : ∀ z : Bool, φ z ∈ levelSpace (algFormRep (κ z) (e z 0))
+      (gridNodeLevel (ι := ι) M ρ (z, 0, m)))
+    [Nonempty (ι (false, m, m))]
+    {l : NumberField.InfinitePlace E → ι (false, m, m) → ℤ}
+    {l' : NumberField.InfinitePlace E → ι (true, m, m) → ℤ}
+    (hl : IsHCParam (κ false) (e false m) (-l))
+    (hl' : IsHCParam (κ true) (e true m) l')
+    (h_interlace : ∀ (w : NumberField.InfinitePlace E) (x : ℤ),
+      (#{j : ι (true, m, m) | x < l' w j} - #{i : ι (false, m, m) | x < l w i} : ℤ) ∈ Icc 0 1)
+    (h_free : ∀ (z : Bool) (j : ℕ), j ≤ m → ∀ g : Gf E (ι (z, j, m)),
+      classAut stdRatPoints (gridNodeLevel (ι := ι) M ρ (z, j, m)) g = ⊥)
+    (h_rank : ∀ p : GridNode, p.2 ≤ (m, m) → Fintype.card (ι p) ≤ rank)
+    {p q d modulusScale lineScale : ℕ} [Fact p.Prime] [PadicPlace p]
+    (hp : p.Coprime q) (h_modulus : ((q * modulusScale : ℕ) : 𝓞 E) ∈ M.ideal)
+    (hα : (lineScale : 𝔸f E) * (WeilData.α (E := E)).val ∈ Ô E)
+    (hα_inv : (WeilData.α (E := E))⁻¹.val ∈ Ô E)
+    (h_local : ∀ (S : GridEdgeTuple M.ResidueRing ι) (z : Bool) (j : ℕ), j < m →
+      (d : ℂ) • gridEdgeVacuumDatum M vacuum S (rowEdge z j m) ∈ (k z j).raises 1 1 1)
+    (h_int : ∀ (z : Bool) (g : Gf E (ι (z, 0, m))),
+      weylGauge (κ z) (e z 0) g ((φ z).val g) ≤ 1) :
+    lastPathBranchingPeriodDenominator (ι (true, m, m))
+      (κ true) (e true m) l modulusScale lineScale m d *
+        lastPathBranchingClassPeriod M ρ vacuum Ψ (σ m) hl k φ ∈ embValRing := by
+  let pairingDenominator := branchingPairingDenominator (ι (true, m, m))
+    (κ true) (e true m) l modulusScale lineScale m
+  let denominator : ℕ := pairingDenominator * (d ^ m * d ^ m)
+  let cleared (z : Bool) (j : ℕ) (g : Gf E (ι (z, j, m)))
+      (v : WeylIndex (ι (z, j, m)) (κ z) → ℂ) :=
+    weylGauge (κ z) (e z j) g ((d : ℂ) ^ j • v) ≤ 1
+  have h_step (S : GridEdgeTuple M.ResidueRing ι) (z : Bool) (j : ℕ) (hj : j < m)
+      (g : Gf E (ι (z, j, m))) (h : Gf E (ι (z, j + 1, m)))
+      (v : WeylIndex (ι (z, j, m)) (κ z) → ℂ) (hv : cleared z j g v) :
+      cleared z (j + 1) h ((k z j).jetMap
+        ((k z j).ω (g, h) (gridEdgeVacuumDatum M vacuum S (rowEdge z j m))) v) := by
+    have h_raise := h_local S z j hj g h ((d : ℂ) ^ j • v)
+    exact le_trans (by simpa [pow_succ, mul_smul] using h_raise) hv
+  have h_signs : ((1 : ι (false, m, m) → ℤˣ) ⊕ᵥ (1 : Unit → ℤˣ)) ∘ (σ m).symm =
+      (1 : ι (true, m, m) → ℤˣ) := by simp
+  have h_branch := branchingPairingMatrix_spec h_signs rfl hl' hl h_interlace
+  have h_end {g : Gf E (ι (false, m, m))}
+      {x : WeylIndex (ι (false, m, m)) (κ false) → ℂ}
+      {y : WeylIndex (ι (true, m, m)) (κ true) → ℂ}
+      (hx : cleared false m g x) (hy : cleared true m (branchingFlipPoint M (σ m) m g) y) :
+      ‖ιₚ ((denominator : ℂ) * branchingPairingBilin (σ m) (κ true) (e true m) hl x y)‖ ≤ 1 := by
+    have h_pair : ‖ιₚ ((pairingDenominator : ℂ) *
+        branchingPairingBilin (σ m) (κ true) (e true m) hl
+          ((d : ℂ) ^ m • x) ((d : ℂ) ^ m • y))‖ ≤ 1 :=
+      h_branch.norm_mul_flipScalar_pairing_le_one M hp h_modulus hα hα_inv m hx hy
+    simpa [denominator, mul_assoc] using h_pair
+  obtain ⟨-, h_sum⟩ := lastColumnPeriodTermCount_spec
+    (ι := ι) (κ := κ) (e := e) M ρ vacuum σ source target h_chars
+    h_datum k h_action φ h_initial hl hl' h_interlace h_free h_rank cleared ιₚ h_step
+    (fun z g ↦ by simpa [cleared] using h_int z g) h_end
+  let integralMultiples : AddSubgroup ℂ := embValRing.toAddSubgroup.comap
+    (AddMonoidHom.mulLeft (denominator : ℂ))
+  dsimp only [lastPathBranchingPeriodDenominator]
+  rw [gridPathPeriodDenominator_last_const]
+  exact integralMultiples.nsmul_subset .rfl h_sum
+
+/-- Count the terms in the last-column period and bound each term by propagating the
+edge norm bound and evaluating the terminal branching pairing. -/
+lemma norm_branchingClassPeriod_le_of_classCount_le
+    (diag : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
+    (source target : Bool → ℕ → AutChar E)
+    {base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
+    {chosen Q : Set (FinPlace E)}
+    {sourceWeight targetWeight : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (h_chars : HasLastPathCharacterData M source target base twist chosen Q sourceWeight targetWeight)
+    {Ψ : GridEdgeTuple M.ResidueRing ι → ℂ}
+    (h_datum : IsGridPathDatum
+      (gridLevelAndDiagonalGroup (ι := ι) m (fun z ↦ gridNodeResidueLevel ρ (z, 0, m))
+        (fun j ↦ Exchange.blockInlGL (diag j)))
+      (gridEdgeResidueCharacter M (gridLiftTamePart base twist)) N (TwoGridPath.last m).edges Ψ)
+    {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
+    {e : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
+    (k : ∀ (z : Bool) (j : ℕ), Kernel (ι (z, j, m)) (ι (z, j + 1, m)) (κ z)
+      (e z j) (e z (j + 1)) (gridNodeLevel (ι := ι) M ρ (z, j, m))
+      ((stdSpace E (ι (z, j, m))).hom (stdSpace E (ι (z, j + 1, m)))).finitePart)
+    (h_action : ∀ z j, (k z j).ω =
+      pairWeilFinite (stdSpace E (ι (z, j, m)))
+        (stdSpace E (ι (z, j + 1, m))) (source z j) (target z j))
+    (φ : ∀ z : Bool, AlgForm (ι (z, 0, m)) (κ z) (e z 0))
+    (h_initial : ∀ z : Bool, φ z ∈ levelSpace (algFormRep (κ z) (e z 0))
+      (gridNodeLevel (ι := ι) M ρ (z, 0, m)))
+    [Nonempty (ι (false, m, m))]
+    {l : NumberField.InfinitePlace E → ι (false, m, m) → ℤ}
+    {l' : NumberField.InfinitePlace E → ι (true, m, m) → ℤ}
+    (hl : IsHCParam (κ false) (e false m) (-l))
+    (hl' : IsHCParam (κ true) (e true m) l')
+    (h_interlace : ∀ (w : NumberField.InfinitePlace E) (x : ℤ),
+      (#{j : ι (true, m, m) | x < l' w j} - #{i : ι (false, m, m) | x < l w i} : ℤ) ∈ Icc 0 1)
+    (h_free : ∀ (z : Bool) (j : ℕ), j ≤ m → ∀ g : Gf E (ι (z, j, m)),
+      classAut stdRatPoints (gridNodeLevel (ι := ι) M ρ (z, j, m)) g = ⊥)
+    (h_rank : ∀ p : GridNode, p.2 ≤ (m, m) → Fintype.card (ι p) ≤ rank)
+    (σ : ℂ ≃+* ℂ) {B : Bool → ℝ} {G H : ℝ} {boxBound : ℕ}
+    (hG : 0 ≤ G) (hH : 0 ≤ H)
+    (h_boxes : boxes (κ true) (Fintype.card (ι (true, m, m))) ≤ boxBound)
+    (h_class : ∀ z : Bool, ∀ j ≤ m,
+      (Nat.card (StdClasses (gridNodeLevel (ι := ι) M ρ (z, j, m))) : ℝ) ≤ H)
+    (h_local : ∀ (S : GridEdgeTuple M.ResidueRing ι) (z : Bool), ∀ j < m,
+      ∀ (g : Gf E (ι (z, j, m))) (h : Gf E (ι (z, j + 1, m)))
+        (x : WeylIndex (ι (z, j, m)) (κ z) → ℂ),
+        √(weylNormSq (σ ∘ (k z j).jetMap
+          ((k z j).ω (g, h) (gridEdgeVacuumDatum M vacuum S (rowEdge z j m))) x)) ≤
+          G * √(weylNormSq (σ ∘ x)))
+    (h_init : ∀ (z : Bool) (g : Gf E (ι (z, 0, m))),
+      weylNormSq (σ ∘ (φ z).val g) ≤ B z) :
+    ‖σ (lastPathBranchingClassPeriod M ρ vacuum Ψ (diag m) hl k φ)‖ ≤
+      lastPathBranchingNormFactor m (N * edgeMatrixCountBound M.ResidueRing rank ^ (2 * m))
+        boxBound G H * √(B false) * √(B true) := by
+  let reached (z : Bool) (j : ℕ) (v : WeylIndex (ι (z, j, m)) (κ z) → ℂ) :=
+    √(weylNormSq (σ ∘ v)) ≤ G ^ j * √(B z)
+  have h_step (S : GridEdgeTuple M.ResidueRing ι) (z : Bool) (j : ℕ) (hj : j < m)
+      (g : Gf E (ι (z, j, m))) (h : Gf E (ι (z, j + 1, m)))
+      (x : WeylIndex (ι (z, j, m)) (κ z) → ℂ) (hx : reached z j x) :
+      reached z (j + 1) ((k z j).jetMap
+        ((k z j).ω (g, h) (gridEdgeVacuumDatum M vacuum S (rowEdge z j m))) x) := by
+    calc
+      _ ≤ G * √(weylNormSq (σ ∘ x)) := h_local S z j hj g h x
+      _ ≤ G * (G ^ j * √(B z)) := mul_le_mul_of_nonneg_left hx hG
+      _ = G ^ (j + 1) * √(B z) := by ring
+  let C : ℕ := (boxBound ^ boxBound) ^ 3
+  let R : ℝ := C * (G ^ m * √(B false)) * (G ^ m * √(B true))
+  have h_signs : ((1 : ι (false, m, m) → ℤˣ) ⊕ᵥ (1 : Unit → ℤˣ)) ∘ (diag m).symm =
+      (1 : ι (true, m, m) → ℤˣ) := by simp
+  have h_branch := branchingPairingMatrix_spec h_signs rfl hl' hl h_interlace
+  let branch := branchingPairingMatrix (diag m) (κ true) (e true m) hl
+  have h_end {x : WeylIndex (ι (false, m, m)) (κ false) → ℂ}
+      {y : WeylIndex (ι (true, m, m)) (κ true) → ℂ}
+      (hx : reached false m x) (hy : reached true m y) :
+      ‖σ (1 * branchingPairingBilin (diag m) (κ true) (e true m) hl x y)‖ ≤ R := by
+    have hx' : √(weylNormSq (σ ∘ x)) ≤ G ^ m * √(B false) := hx
+    have hy' : √(weylNormSq (σ ∘ y)) ≤ G ^ m * √(B true) := hy
+    calc
+      _ = ‖(σ ∘ x) ⬝ᵥ branch.map (↑) *ᵥ (σ ∘ y)‖ := by
+        simp [branch, dotProduct, mulVec]
+      _ ≤ _ := h_branch.norm_le _ h_boxes _ _
+      _ ≤ R := by grw [hx', hy']
+  obtain ⟨hL, h_sum⟩ := lastColumnPeriodTermCount_spec
+    (ι := ι) (κ := κ) (e := e) M ρ vacuum diag source target h_chars
+    h_datum k h_action φ h_initial hl hl' h_interlace h_free h_rank (fun z j _ ↦ reached z j)
+    (a := 1) (B := R) σ.toRingHom h_step
+    (fun z g ↦ by simpa [reached] using Real.sqrt_le_sqrt (h_init z g)) h_end
+  let L := lastPathPeriodTermCount M.ResidueRing ι m N
+  let n : ℕ := L * ∏ z : Bool, ∏ j ∈ range (m + (!z).toNat),
+    Nat.card (StdClasses (gridNodeLevel (ι := ι) M ρ (z, j, m)))
+  have h_prod (z : Bool) (k : ℕ) (hk : k ≤ m + 1) :
+      ∏ j ∈ range k, (Nat.card (StdClasses (gridNodeLevel (ι := ι) M ρ (z, j, m))) : ℝ) ≤ H ^ k := by
+    calc
+      _ ≤ ∏ _j ∈ range k, H := Finset.prod_le_prod₀ (fun _ _ ↦ Nat.cast_nonneg _)
+        (fun j hj ↦ h_class z j (by have := Finset.mem_range.mp hj; omega))
+      _ = H ^ k := by rw [prod_const, card_range]
+  have hn_le : (n : ℝ) ≤ (↑(N * edgeMatrixCountBound M.ResidueRing rank ^ (2 * m)) : ℝ) *
+      (H ^ m * H ^ (m + 1)) := by
+    have h_tuple : (L : ℝ) ≤ (↑(N * edgeMatrixCountBound M.ResidueRing rank ^ (2 * m)) : ℝ) :=
+      Nat.cast_le.mpr hL
+    calc
+      _ ≤ L * (H ^ m * H ^ (m + 1)) := by
+        grw [← h_prod true m (by simp), ← h_prod false (m + 1) le_rfl]
+        simp [n, -Nat.card_eq_fintype_card]
+      _ ≤ _ := by gcongr
+  obtain ⟨a, ha, ha_sum⟩ := Set.mem_nsmul_iff_sum.1 h_sum
+  dsimp only [lastPathBranchingNormFactor]
+  calc
+    _ = ‖∑ i, σ (a i)‖ := by rw [lastPathBranchingClassPeriod, ← ha_sum, map_sum]
+    _ ≤ n * R := by
+      simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using
+        norm_sum_le_of_le (univ : Finset (Fin n)) (fun i _ ↦
+          (by simpa using ha i : ‖σ (a i)‖ ≤ R))
+    _ = n * (C * G ^ m * G ^ m) * √(B false) * √(B true) := by ring
+    _ ≤ _ := by grw [hn_le]
+
+end
+
+end ThetaLift.IsGridPathDatum
+
+end

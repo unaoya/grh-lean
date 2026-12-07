@@ -7,6 +7,7 @@ public import Foundations.LinearAlgebra.InterlacingGeometry.PieriCone
 public import KeyTheorems.HeckeColength.Pieri.RootLemma
 public import KeyTheorems.HeckeColength.General.FlagCount
 public import Foundations.LinearAlgebra.InterlacingGeometry.DegreeSlabEstimates
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
 
 /-!
 # The dimension of the forms of bounded defect

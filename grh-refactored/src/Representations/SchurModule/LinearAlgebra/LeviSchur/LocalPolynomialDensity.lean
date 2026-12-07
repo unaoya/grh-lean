@@ -2,6 +2,7 @@ module
 
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
 public import Foundations.LinearAlgebra.General.Groups.BesselGroups
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
 
 /-!
 # Polynomial evaluations over local rings

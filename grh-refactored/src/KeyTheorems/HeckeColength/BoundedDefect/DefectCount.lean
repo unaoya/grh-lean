@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.HeckeColength.BoundedDefect.DefectLatticePoints
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
 
 /-!
 # Dimension of the forms of bounded defect

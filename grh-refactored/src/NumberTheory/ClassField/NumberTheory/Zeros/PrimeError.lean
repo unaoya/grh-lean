@@ -1,5 +1,6 @@
 module
 
+public import Foundations.Analysis.General.Analysis.LaplaceAbscissa
 public import NumberTheory.ClassField.Analytic.EntireLFunction
 public import NumberTheory.ClassField.NumberTheory.PrimeSums.VonMangoldtSums
 
@@ -344,7 +345,7 @@ lemma integral_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs
       s / (φ q * (s - 1)) + logDerivMean d q s = (s + r - 1) * ∫ v in Set.Ioi 0, F r v :=
     (LSeries_lambdaKResidueClass_eq_add_logDerivMean hd h_cop hs_one).symm.trans
       (LSeries_lambdaKResidueClass hs r)
-  have hF_int (r : ℕ) : IntegrableOn (F r) (Set.Ioi 0) := integrableOn_laplace_of_abs_le
+  have hF_int (r : ℕ) : IntegrableOn (F r) (Set.Ioi 0) := Analysis.integrableOn_laplace_of_abs_le
     (by fun_prop [lambdaKSum]) (fun v _ ↦ abs_lambdaKSum_exp_le d q r v) hs
   have hs_sub_ne : s - 1 ≠ 0 := sub_ne_zero.2 (ne_of_apply_ne re hs_one.ne')
   have hs_ne : s ≠ 0 := ne_zero_of_re_pos (by linarith)

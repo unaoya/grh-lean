@@ -6,6 +6,7 @@ public import KeyTheorems.HeckeColength.Setting.TwistingData
 public import KeyTheorems.HeckeColength.Setting.MeanDepthBound
 public import Foundations.PowerSeries.NumberTheory.Polynomials.MonomialDeterminants
 public import Foundations.LinearAlgebra.CoordinateRestriction
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
 
 /-!
 # Few forms have only deep translates

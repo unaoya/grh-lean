@@ -1,6 +1,6 @@
 module
 
-public import AutomorphicTheory.ThetaLift.Grid.BoundedRootSums
+public import NumberTheory.NumberFields.General.NumberTheory.BoundedRootSums
 public import AutomorphicTheory.ThetaLift.Grid.SupportedGridTuples
 public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 public import Mathlib.Logic.Function.DependsOn

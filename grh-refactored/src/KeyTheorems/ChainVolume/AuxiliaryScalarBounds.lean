@@ -1,8 +1,8 @@
 module
 
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LogBounds
+public import KeyTheorems.ChainVolume.LogBounds
 public import KeyTheorems.ChainVolume.ChainVolumeBounds
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnPeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.OffDiagonalPeriodTransfer
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.FinitePlaceRatioBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.TwistRatioBounds
 

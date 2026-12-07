@@ -2,7 +2,8 @@ module
 
 public import Foundations.LinearAlgebra.InterlacingGeometry.PieriCone
 public import Foundations.Analysis.General.Measure.IntegralOperators
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
+import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 
 /-!
 # Volumes of degree slabs
@@ -10,7 +11,7 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basi
 The volume of a slab is bounded by slicing an orthant, and factorials bound monomial counts.
 -/
 
-open Analysis FormalSeries MatrixAlgebra SchurModule
+open Analysis MatrixAlgebra SchurModule
 
 @[expose] public section
 

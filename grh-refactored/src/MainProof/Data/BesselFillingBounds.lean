@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
@@ -123,7 +124,7 @@ variable {P : Parameters} (D : AdmissibleData P)
 /-- The filling data of D fit the hermitian space Y₀ = `D.spaceY 0` in the sense of
 `PoincareMap.BesselSeriesData.MatchesGradedSpace`. -/
 lemma filling_fits :
-    D.filling.MatchesGradedSpace (D.spaceY 0) D.paramW (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.gradingY 0)
+    D.filling.MatchesGradedSpace (D.spaceY 0) D.paramW D.liftColumnCounts (D.gradingY 0)
       (scalarFin D.shape.κ (D.latticeScale 0))⁻¹ (Unitary.toUnits (D.latticeScale 0))
       (D.spaceYFiniteChange 0 D.nat_le_of_hasLogBound) := by
   have h_point : (D.spaceY 0).xFin.val =

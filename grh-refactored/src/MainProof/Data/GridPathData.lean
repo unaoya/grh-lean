@@ -4,12 +4,12 @@ public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts
 public import AutomorphicTheory.Weil.DualPair.Flip
 public import AutomorphicTheory.ThetaLift.Grid.Paths
 public import AutomorphicTheory.ThetaLift.Grid.GridSpaces
-public import AutomorphicTheory.ThetaLift.Grid.GridFormMaps
+public import AutomorphicTheory.ThetaLift.PathPeriods.GridFormMaps
 public import AutomorphicTheory.ThetaLift.Grid.GridEdgeData
 public import AutomorphicTheory.ThetaLift.Grid.SupportedGridTuples
 public import AutomorphicTheory.ThetaLift.Grid.PathData
 public import AutomorphicTheory.ThetaLift.Grid.EdgeCharacters
-public import AutomorphicTheory.ThetaLift.Grid.GridPeriodTransfer
+public import AutomorphicTheory.ThetaLift.PathPeriods.GridPeriodTransfer
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleData
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.StackedDeterminant

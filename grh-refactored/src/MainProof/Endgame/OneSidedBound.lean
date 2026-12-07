@@ -1,12 +1,10 @@
 module
 
-public import Foundations.Analysis.General.Analysis.LogFloorExp
 public import MainProof.Data.PrimeSums
 public import MainProof.Data.Existence
 public import MainProof.MainInequality.MainInequality
 public import NumberTheory.ClassField.Analytic.PrimeRemainderCriterion
 public import NumberTheory.ClassField.Analytic.PrimeRemainderWindows
-public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.LaplaceWindows
 public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
 public import Statements
 

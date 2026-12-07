@@ -16,7 +16,7 @@ integral lifts.
 Source: undetermined.
 -/
 
-open AutomorphicForm Finset MatrixAlgebra NumberField NumberFields PadicHodge SchurModule UnitaryGroups
+open AutomorphicForm Finset MatrixAlgebra NumberField NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

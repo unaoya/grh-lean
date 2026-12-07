@@ -3,6 +3,7 @@ module
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.MinorBasis
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 public import Mathlib.Data.Fintype.Inv
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Schur matrices, the standard basis of ∇, its weights and the highest vector

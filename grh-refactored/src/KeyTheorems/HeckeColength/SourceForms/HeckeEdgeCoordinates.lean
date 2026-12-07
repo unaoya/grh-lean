@@ -7,6 +7,7 @@ public import KeyTheorems.HeckeColength.General.HeckeEdges
 public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 import AutomorphicTheory.AutomorphicForm.General.AdaptedGaugeCoordinates
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Elementary divisor bound for the scaled Hecke operator via edges

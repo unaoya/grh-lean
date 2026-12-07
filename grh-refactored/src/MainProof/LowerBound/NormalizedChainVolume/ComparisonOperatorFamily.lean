@@ -102,7 +102,99 @@ private lemma chiMLocal_zpow_liftIndex_ne_one_iff_isChosen (j : D.LiftIndex) (w 
   simpa only [Int.natAbs_natCast] using
     j.2.2.trans (Nat.le_mul_of_pos_left D.m (by decide : 0 < (8 : ℕ)))
 
-open DiscreteSeries SchurModule ThetaLift.Rows in
+section CarrierTrace
+
+open DiscreteSeries SchurModule ThetaLift.Rows
+
+/-- A good source form is rapidly decreasing at every multiple of the chosen level. -/
+private lemma goodForm_mem_rapidAtDivisor (j : D.LiftIndex) (F : D.GoodForm (D.spaceW j))
+    {a : NumberField.RingOfIntegers D.E} (ha : D.piM ∣ a) :
+    (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) ∈ rapidOfLevel (D.spaceW j) a := by
+  obtain ⟨⟨⟨f, hf_form⟩, hf_principal⟩, -⟩ := F
+  exact ThetaLift.Rows.mem_rapidOfLevel_of_isCuspKernel D.isCuspKernel_typeKernel_paramW hf_form
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+    (Space.mem_levelSpace_formRep_iff.1 hf_principal)
+    (fun ⟨_, _, hw, _⟩ ↦ hw) ha
+
+/-- The conjugate of a good source form is adelically holomorphic. -/
+private lemma star_goodForm_isAdelicHol (j : D.LiftIndex) (F : D.GoodForm (D.spaceW j)) :
+    ThetaLift.Rows.IsAdelicHol (orderW j) (conjHolomorphicWeight j)
+      (star (F : UnitaryGroups.G D.E (D.signsW j) → ℂ)) := by
+  have fit := D.fitsParams_descentPair .one j
+  let : Module.Finite ℂ ((untwistedDescentPair j).PrincipalFormW D.paramW) :=
+    (inferInstance : Module.Finite ℂ (D.PrincipalForm (D.spaceW j)))
+  exact fit.isAdelicHol_star_principalForm 1
+    (Fintype.two_mul_card_lt_card_sum_fin D.card_rowIndex_lt_blockLength)
+    (.inr ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 1 true))
+    F.val
+
+/-- The second carrier index has room for two copies of the source rows. -/
+private lemma twice_card_rowIndex_lt_secondFactorIndex : 2 * Fintype.card D.RowIndex <
+      Fintype.card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) := by
+  have h_rows : 9 * D.m + 3 ≤ D.r := by
+    simpa only [D.card_rowIndex] using D.nine_mul_m_add_three_le_card_rowIndex
+  rw [D.card_rowIndex, Fintype.card_sum, D.card_rowIndex, Fintype.card_fin, D.t_eq_five_mul_r]
+  omega
+
+/-- The standard block has room for the carrier rows. -/
+private lemma eleven_mul_length_add_one_le_blockLength : 11 * D.m + 1 ≤ D.t := by
+  have hmk := D.hundred_mul_m_le_k
+  have hkr := D.k_le_r
+  have hrt := D.r_add_six_le_t
+  omega
+
+/-- The determinant index and the first-factor character recover the standard lift weight. -/
+private lemma carrierDetIndex_add_characterWeight (j : D.LiftIndex) (τ : D.Φ) :
+      Fintype.card (Exchange.DetIndex
+        (fun h : Fin (D.posRank j) ↦ SchurModule.positiveColumnCounts
+          (SchurModule.targetParameterAt D.k (D.weight τ) D.halfGap)
+          ((D.t : ℤ) / 2 - SchurModule.liftWeightAt (D.weight τ) D.halfGap j) h)
+        D.reducedHalfGap) + Exchange.firstFactorCharExp D.t D.k j = D.liftWeight 0 τ + j * D.gap := by
+  rw [← D.liftWeight_add 0, Nat.zero_add]
+  exact Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt
+    (k := D.k) (t := D.t) (gap := D.halfGap) (j := j) (weight := D.weight τ)
+    D.k_pos j.2.1 D.k_even D.k_add_t_add_one_le_halfGap
+
+/-- Multiplying a good source form by a carrier trace is rapidly decreasing at the squared level. -/
+private lemma goodForm_mul_carrierTrace_mem_rapid (j : D.LiftIndex) (F : D.GoodForm (D.spaceW j))
+    (bases : Exchange.ShortRowBases D.m D.piM) (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) :
+      (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) * traceDatumCarrierPeriod (bases := bases) j i ∈
+        ThetaLift.Rows.rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
+  exact Exchange.mul_carrierIntegral_mem_rapidOfLevel_of_targetParameter
+    (gap := D.gap) D.basisNumber (D.spaceW j) D.k_pos D.k_le_r j.2.1 j.2.2 D.r_add_one
+    D.m_even D.k_even D.t_odd (eleven_mul_length_add_one_le_blockLength (D := D)) D.weight (D.liftWeight 0)
+    (carrierDetIndex_add_characterWeight j)
+    D.chiZero D.chiM D.chiZero_hasWeight D.chiM_hasWeight
+    (fun ϑ ↦ D.levelPlaces ϑ.toTameChar) (fun _ ↦ FinPlace.range_ofAbovePrimeDividing D.piM_mul_star)
+    (fun _ ↦ Subtype.range_coe) (chiMLocal_zpow_liftIndex_ne_one_iff_isChosen j)
+    (D.untwistedModulus 2) (fun _ ↦ levelModulus_ideal_le) 1 i.matrix i.rowChoice.rows
+    (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1) i.rowChoice.classRep
+    (D.ideal_untwistedModulus_eq_span (c := 2)) (F : UnitaryGroups.G D.E (D.signsW j) → ℂ)
+    (goodForm_mem_rapidAtDivisor j F (dvd_pow_self D.piM two_ne_zero))
+
+/-- A carrier trace has the difference weight needed for the staircase pairing. -/
+private lemma carrierTrace_isAdelicHol (j : D.LiftIndex)
+    (bases : Exchange.ShortRowBases D.m D.piM) (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) :
+      ThetaLift.Rows.IsAdelicHol (orderW j) (conjHolomorphicWeight j - kernelWeight j)
+        (traceDatumCarrierPeriod (bases := bases) j i) := by
+  have fit := D.fitsParams_descentPair .one j
+  have h_result := Exchange.isAdelicHol_carrierIntegral_of_targetParameter
+    (gap := D.gap) D.basisNumber (D.spaceW j) D.k_pos D.k_le_r j.2.1 j.2.2 D.r_add_one
+    D.m_even D.k_even D.t_odd (eleven_mul_length_add_one_le_blockLength (D := D)) D.weight (D.liftWeight 0)
+    (carrierDetIndex_add_characterWeight j)
+    D.chiZero D.chiM D.chiZero_hasWeight D.chiM_hasWeight
+    (fun ϑ ↦ D.levelPlaces ϑ.toTameChar) (fun _ ↦ FinPlace.range_ofAbovePrimeDividing D.piM_mul_star)
+    (fun _ ↦ Subtype.range_coe) (chiMLocal_zpow_liftIndex_ne_one_iff_isChosen j)
+    (D.untwistedModulus 2) (fun _ ↦ levelModulus_ideal_le) 1 i.matrix i.rowChoice.rows
+    (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1) i.rowChoice.classRep
+    (l := D.paramW 1) (isPosFirstOrder_orderW (j := j))
+    (fun _ _ ↦ fit.param_lt_of_positiveFirstOrder_lt 1)
+    (fit.paramsCorrespond 1).hasGap_left.injective (fit.numbering_eq 1)
+    fit.colsPlus_eq_zero
+  unfold traceDatumCarrierPeriod Exchange.carrierTracePeriodAtChoice Exchange.carrierTracePeriod
+  simpa only [Pi.sub_def, conjHolomorphicWeight_eq_add_kernelWeight, add_sub_cancel_right,
+    ← D.liftWeight_add 0, Nat.zero_add] using! h_result
+
 /-- Orthogonality to all carrier trace pairings implies that the source good form vanishes. -/
 private lemma eq_zero_of_orthogonal_carrierTrace
     (j : D.LiftIndex) (bases : Exchange.ShortRowBases D.m D.piM) (F : D.GoodForm (D.spaceW j))
@@ -116,13 +208,6 @@ private lemma eq_zero_of_orthogonal_carrierTrace
             (WeilData.upsilonU1 ^ (D.m / 2 - j : ℤ)) .inl g c.out) ζ g ∂(D.spaceW j).quotMeasure = 0) :
     F = 0 := by
   let rowForm (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ := F.1.1.1 g
-  have h_rapid {a : NumberField.RingOfIntegers D.E} (ha : D.piM ∣ a) :
-      rowForm ∈ rapidOfLevel (D.spaceW j) a := by
-    obtain ⟨⟨⟨f, hf_form⟩, hf_principal⟩, -⟩ := F
-    exact ThetaLift.Rows.mem_rapidOfLevel_of_isCuspKernel D.isCuspKernel_typeKernel_paramW hf_form
-      (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-      (Space.mem_levelSpace_formRep_iff.1 hf_principal)
-      (fun ⟨_, _, hw, _⟩ ↦ hw) ha
   -- Suppose `F ≠ 0`. The peaks of `conj F` lie away from the cusp, where a combination of the
   -- `F_i` is close to a fixed `F₀`. Then `norm_apply_one_le_of_forall_isPeak` makes `F₀ 1` too
   -- small.
@@ -135,75 +220,13 @@ private lemma eq_zero_of_orthogonal_carrierTrace
   have F_level : star rowForm ∈
       ThetaLift.Rows.rapidOfLevel (D.spaceW j) (D.M * P.sqrtNegDInE D.towerExp) :=
     ThetaLift.Rows.star_mem_rapidOfLevel
-      (h_rapid (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
+      (goodForm_mem_rapidAtDivisor j F (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
   have fit := D.fitsParams_descentPair .one j
-  have h_holomorphic : ThetaLift.Rows.IsAdelicHol (orderW j) (conjHolomorphicWeight j)
-      (star rowForm) := by
-    let : Module.Finite ℂ ((untwistedDescentPair j).PrincipalFormW D.paramW) :=
-      (inferInstance : Module.Finite ℂ (D.PrincipalForm (D.spaceW j)))
-    exact fit.isAdelicHol_star_principalForm 1
-      (Fintype.two_mul_card_lt_card_sum_fin D.card_rowIndex_lt_blockLength)
-      (.inr ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 1 true))
-      F.val
-  have h_rank_kernel : 2 * Fintype.card D.RowIndex <
-      Fintype.card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) := by
-    have h_rows : 9 * D.m + 3 ≤ D.r := by
-      simpa only [D.card_rowIndex] using D.nine_mul_m_add_three_le_card_rowIndex
-    rw [D.card_rowIndex, Fintype.card_sum, D.card_rowIndex, Fintype.card_fin, D.t_eq_five_mul_r]
-    omega
   let degreeBound : D.Φ → ℕ := fun _ ↦ 2 * ⌊5 * D.b⌋₊ + Fintype.card D.RowIndex
   have hL (τ : D.Φ) (i : D.RowIndex) :
       |2 * conjHolomorphicWeight j τ i + DiscreteSeries.twoRho (-orderW j) ⊤ i| ≤ degreeBound τ :=
     DiscreteSeries.abs_two_mul_add_twoRho_le_of_abs_le (orderW j) (conjHolomorphicWeight j τ) i
       (abs_conjHolomorphicWeight_le j τ i)
-  have h_t_rank : 11 * D.m + 1 ≤ D.t := by
-    have hmk := D.hundred_mul_m_le_k
-    have hkr := D.k_le_r
-    have hrt := D.r_add_six_le_t
-    omega
-  have h_carrierWeight (τ : D.Φ) :
-      Fintype.card (Exchange.DetIndex
-        (fun h : Fin (D.posRank j) ↦ SchurModule.positiveColumnCounts
-          (SchurModule.targetParameterAt D.k (D.weight τ) D.halfGap)
-          ((D.t : ℤ) / 2 - SchurModule.liftWeightAt (D.weight τ) D.halfGap j) h)
-        D.reducedHalfGap) + Exchange.firstFactorCharExp D.t D.k j = D.liftWeight 0 τ + j * D.gap := by
-    rw [← D.liftWeight_add 0, Nat.zero_add]
-    exact Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt
-      (k := D.k) (t := D.t) (gap := D.halfGap) (j := j) (weight := D.weight τ)
-      D.k_pos j.2.1 D.k_even D.k_add_t_add_one_le_halfGap
-  have h_carrierRapid (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) :
-      rowForm * traceDatumCarrierPeriod (bases := bases) j i ∈
-        ThetaLift.Rows.rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
-    exact Exchange.mul_carrierIntegral_mem_rapidOfLevel_of_targetParameter
-      (gap := D.gap) D.basisNumber (D.spaceW j) D.k_pos D.k_le_r j.2.1 j.2.2 D.r_add_one
-      D.m_even D.k_even D.t_odd h_t_rank D.weight (D.liftWeight 0)
-      h_carrierWeight
-      D.chiZero D.chiM D.chiZero_hasWeight D.chiM_hasWeight
-      (fun ϑ ↦ D.levelPlaces ϑ.toTameChar) (fun _ ↦ FinPlace.range_ofAbovePrimeDividing D.piM_mul_star)
-      (fun _ ↦ Subtype.range_coe) (chiMLocal_zpow_liftIndex_ne_one_iff_isChosen j)
-      (D.untwistedModulus 2) (fun _ ↦ levelModulus_ideal_le) 1 i.matrix i.rowChoice.rows
-      (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1) i.rowChoice.classRep
-      (D.ideal_untwistedModulus_eq_span (c := 2)) rowForm
-      (h_rapid (dvd_pow_self D.piM two_ne_zero))
-  have h_carrierHol (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) :
-      ThetaLift.Rows.IsAdelicHol (orderW j) (conjHolomorphicWeight j - kernelWeight j)
-        (traceDatumCarrierPeriod (bases := bases) j i) := by
-    have h_result := Exchange.isAdelicHol_carrierIntegral_of_targetParameter
-      (gap := D.gap) D.basisNumber (D.spaceW j) D.k_pos D.k_le_r j.2.1 j.2.2 D.r_add_one
-      D.m_even D.k_even D.t_odd h_t_rank D.weight (D.liftWeight 0)
-      h_carrierWeight
-      D.chiZero D.chiM D.chiZero_hasWeight D.chiM_hasWeight
-      (fun ϑ ↦ D.levelPlaces ϑ.toTameChar) (fun _ ↦ FinPlace.range_ofAbovePrimeDividing D.piM_mul_star)
-      (fun _ ↦ Subtype.range_coe) (chiMLocal_zpow_liftIndex_ne_one_iff_isChosen j)
-      (D.untwistedModulus 2) (fun _ ↦ levelModulus_ideal_le) 1 i.matrix i.rowChoice.rows
-      (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1) i.rowChoice.classRep
-      (l := D.paramW 1) (isPosFirstOrder_orderW (j := j))
-      (fun _ _ ↦ fit.param_lt_of_positiveFirstOrder_lt 1)
-      (fit.paramsCorrespond 1).hasGap_left.injective (fit.numbering_eq 1)
-      fit.colsPlus_eq_zero
-    unfold traceDatumCarrierPeriod Exchange.carrierTracePeriodAtChoice Exchange.carrierTracePeriod
-    simpa only [Pi.sub_def, conjHolomorphicWeight_eq_add_kernelWeight, add_sub_cancel_right,
-      ← D.liftWeight_add 0, Nat.zero_add] using! h_result
   exact DiscreteSeries.eq_zero_of_orthogonal_staircase_class_pairing
     (D.spaceW j) (A := 5 * D.b) (t := D.t) (A' := D.b ^ 23) h_rank
     ⟨isPosFirstOrder_orderW, isKDominant_conjHolomorphicWeight j, hasHolGap_conjHolomorphicWeight j⟩
@@ -215,12 +238,14 @@ private lemma eq_zero_of_orthogonal_carrierTrace
     (D.untwistedModulus 2) (D.ideal_untwistedModulus_eq_span (c := 2))
     ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 2 false)
     (WeilData.hasWeight_upsilonU1_pow (Exchange.negCount (D.signsW j)))
-    (WeilData.hasWeight_upsilonU1_zpow (D.m / 2 - j)) h_rank_kernel .inl
+    (WeilData.hasWeight_upsilonU1_zpow (D.m / 2 - j)) (twice_card_rowIndex_lt_secondFactorIndex (D := D)) .inl
     rowForm (traceDatumCarrierPeriod (bases := bases) j) F_level
-    h_holomorphic
-    h_carrierRapid h_coefficient_ne h_coefficient_bound h_error
+    (star_goodForm_isAdelicHol j F)
+    (goodForm_mul_carrierTrace_mem_rapid j F bases) h_coefficient_ne h_coefficient_bound h_error
     ⟨isPosFirstOrder_orderW, isKDominant_kernelWeight j, hasHolGap_kernelWeight j⟩
-    h_carrierHol h_orth h_period_approx
+    (carrierTrace_isAdelicHol j bases) h_orth h_period_approx
+
+end CarrierTrace
 
 /-- The carrier splitting for the descent pair at a specified stage and twist. -/
 noncomputable abbrev comparisonCarrierSplitting (D : AdmissibleData P) (j : D.LiftIndex)

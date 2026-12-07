@@ -4,7 +4,7 @@ public import AutomorphicTheory.AutomorphicForm.General.AdaptedGaugeCoordinates
 
 /-! # Source coordinates for the level-prime Up operator -/
 
-open DiscreteSeries MatrixAlgebra NumberFields PadicHodge SchurModule UnitaryGroups
+open DiscreteSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

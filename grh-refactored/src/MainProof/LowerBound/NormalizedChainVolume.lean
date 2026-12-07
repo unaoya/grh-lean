@@ -21,7 +21,7 @@ public import MainProof.Data.MainPairHeckeBounds
 public import MainProof.Data.LiftVolumeLogBounds
 public import MainProof.Data.TargetWeylDimension
 public import MainProof.LowerBound.SpanningAuxiliaryForms
-public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
+public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PeterssonRestrictionSurjectivity
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
 public import AutomorphicTheory.ThetaLift.Grid.SquareNumbering
@@ -35,11 +35,11 @@ public import KeyTheorems.Exchange.Squares.NumberedGridTurnData
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnPeriodTransfer
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurnKernels
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurns
-public import KeyTheorems.ChainVolume.AuxiliaryForms.FirstPath
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathPairings
+public import KeyTheorems.ChainVolume.PeriodAssembly.OffDiagonalPeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalLinePeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.FirstColumnPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
 public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
@@ -114,7 +114,7 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
 public import MainProof.LowerBound.SpanningAuxiliaryForms.FirstPathIntegral
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LastPathBounds
 public import MainProof.LowerBound.SpanningAuxiliaryForms.ProjectionBounds
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LogBounds
+public import KeyTheorems.ChainVolume.LogBounds
 public import KeyTheorems.ChainVolume.ChainVolumeBounds
 public import AutomorphicTheory.ThetaLift.DescentPair.FamilyTransport
 public import KeyTheorems.ChainVolume.ComparisonOperators.StageGluing
@@ -272,8 +272,8 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
   let chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime
   let firstPrimePlace (w : D.ChosenPlace 0) : (i : Fin 2) × D.ChosenPlace i := ⟨0, w⟩
   have h_family := chosenPlaces_isCommonResidueCardSubfamily (D := D) 0
-  have h_coefficient (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :=
-    mainPairTestCoefficient_bounds (h_mainPair a i) hq₂ y₀ hy₀
+  have h_coefficient_ne (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :=
+    mainPairTestCoefficient_ne_zero (h_mainPair a i) hq₂ y₀ hy₀
   let lift (w : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (a : ↥(Icc 1 D.m)) :=
     D.goodLift (w.powTwist (jOf a)) (jOf a)
   let T (w : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (a : ↥(Icc 1 D.m)) :=
@@ -284,11 +284,8 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
   let : IsEmpty O.TwistIndex := ⟨nofun⟩
   obtain ⟨d, h_triangle, h_moduli⟩ := D.exists_isTriangle_and_hasSquareModuli_standard
   let α := D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog
-  have h_untwisted (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :
-      mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a) i 1 ≠ 0 ∧
-        ∀ σ : ℂ ≃+* ℂ, ‖σ (mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a) i 1)‖ ≤ exp α := by
-    obtain ⟨h_nonzero, h_arch, _⟩ := h_coefficient a i
-    exact mainPairReciprocalAtVacuumPoint_untwisted_spec hq₂ y₀ (jOf a) i h_nonzero h_arch
+  have h_untwisted (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :=
+    mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum hq₂ y₀ hy₀ (jOf a) i
   have h_exchangeRamified (j : D.LiftIndex) (sign : Option ℤˣ) :
       (exchangePair j sign).IsRamified := by
     have h_tame : (exchangePair j sign).tamePart = D.chiMLocal ^ ((↑(sign.getD 1) : ℤ) * j.val) := by
@@ -391,7 +388,6 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
     let p := (exchangePair j none).lowerPoint i
     let hp := h_mainPair a i
     let hq := h_emptyRow a i
-    obtain ⟨h_nonzero, _, h_test⟩ := h_coefficient a i
     have h_rank := hq.hasLiftRank.card_le_twice_of_pointUpper_le
       (D.nat_le_of_hasLogBound : D.t ≤ D.n D.m)
     have h_integral := ClassField.CriticalPair.norm_map_untwistedIntegralAlgebraicPartAtLevel_le_one
@@ -406,8 +402,10 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
       q₂ D.finite_isChosen ϑ.toTameChar ι (Fintype.card (ClassField.RankOneIndex p.z))
       ((mainPairEmptyRow hp).integralAlgebraicPart hq.hasLiftRank .one)
       (mainPairTestCoefficient hp hq₂ y₀) φ (X.descentPair.IsTestForm ι.prime)
-      h_nonzero h_integral
-      (fun e ↦ @h_test ι.prime _ e ϑ (h_ratio ι).coprime)
+      (h_coefficient_ne a i) h_integral
+      (fun e ↦
+        let _ : PadicPlace ι.prime := e
+        exists_mainPairTestForm_at_prime hp hq₂ y₀ hy₀ ι.prime ϑ (h_ratio ι).coprime)
       (fun {_ _} hΞ hΞ' ↦ (h_projection j ι).mainPair ⟨p, hp⟩ hΞ hΞ')
       ((h_ratio ι).norm_inv_ratio_le j q₂ 1 hq₂_ram)
 

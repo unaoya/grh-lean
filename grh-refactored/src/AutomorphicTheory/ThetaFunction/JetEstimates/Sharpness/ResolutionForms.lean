@@ -14,7 +14,7 @@ of the identity. At an inert prime the theta product along the frame has a norma
 leading coefficients, giving a least valuation at most zero along six copies in every degree.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace CyclotomicTower.Parameters
 end CyclotomicTower.Parameters

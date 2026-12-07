@@ -6,6 +6,7 @@ public import MainProof.Data.MainPairReciprocal
 public import MainProof.LowerBound.NormalizedChainVolume.HeckeValueFactors
 public import MainProof.LowerBound.NormalizedChainVolume.TestFormPairings
 public import MainProof.LowerBound.NormalizedChainVolume.UntwistedPairNorm
+import MainProof.LowerBound.NormalizedChainVolume.TestCoefficientBounds
 
 /-!
 # Main-pair reciprocal at the vacuum point
@@ -84,5 +85,19 @@ theorem mainPairReciprocalAtVacuumPoint_untwisted_spec
       (by simpa [AdmissibleData.M] using D.piMBar_mul_star) h_ne h_arch
       (mainPair_periodScale_le (D := D)) (weight_le_mainPair_jetDegree hp)
       (mainPair_denominatorLog_le _)
+
+/-- A nonvanishing vacuum gives the nonzero untwisted reciprocal and its archimedean bound. -/
+theorem mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum
+    {q₂ : D.CriticalPair} (hq₂ : q₂.HasEmptyRow (Fin 4))
+    (y₀ : Fin 12 × Unit → 𝔸f D.E)
+    (hy₀ : P.intVacuum (ThetaFunction.V₁₂ P D.towerExp) (Weil.finVec y₀) ≠ 0)
+    (j : D.LiftIndex) (a : ↥(heckeMainIndices D.m D.k)) :
+    mainPairReciprocalAtVacuumPoint hq₂ y₀ j a 1 ≠ 0 ∧
+      ∀ σ : ℂ ≃+* ℂ, ‖σ (mainPairReciprocalAtVacuumPoint hq₂ y₀ j a 1)‖ ≤
+        exp (D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog) :=
+  let hp := isMainPair_lowerPoint_exchangePair_none j a.2
+  mainPairReciprocalAtVacuumPoint_untwisted_spec hq₂ y₀ j a
+    (mainPairTestCoefficient_ne_zero hp hq₂ y₀ hy₀)
+    (norm_mainPairTestCoefficient_conjugate_le hp hq₂ y₀ hy₀)
 
 end AdmissibleData

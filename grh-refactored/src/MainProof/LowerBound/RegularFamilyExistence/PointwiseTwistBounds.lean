@@ -128,6 +128,77 @@ private lemma regular_two_mul_rowRank_le_blockLength_add_one : 2 * D.r ≤ D.t +
   omega
 
 
+section RegularLiftSummand
+
+open ClassField.Selmer CyclotomicTower.Selmer GoodTwists.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
+  PadicHodge.Selmer ThetaLift.Selmer Space
+
+/-- An occurring regular Hecke eigensystem admits a main trace summand at the chosen prime. -/
+private theorem exists_regularLiftTraceSummand
+    {p : ℕ} [ThePrime p] (ι : PadicIso p)
+    (h_level : D.regularLiftLevel.HasMainSummandLevel D.regularLiftRanks D.chiMLocal
+      (P.q₂ D.towerExp) D.chosenGroupOrder)
+    (h_short : AvoidsShortTamePowers (P.q₂ D.towerExp) p D.r D.m)
+    (j : D.LiftIndex) (b : FinPlace D.E × ℕ → ℂ)
+    (h_occurs : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) b ≠ ⊥) :
+    ∃ T : GalRep p D.E D.RowIndex,
+      IsConjSelfDualLiftTraceSummand D.regularLiftLevel.placesAboveLevel D.regularLiftLevel
+        D.chosenGroupOrder D.regularLiftRanks D.regularLiftWeights
+        (D.descentPair ClassField.TameChar.one j) (fun w i ↦ b (w, i)) T := by
+  let level := D.regularLiftLevel
+  let ranks := D.regularLiftRanks
+  let weights := D.regularLiftWeights
+  have h_rank : ∃ a : ℕ, D.r = 3 ^ (a + 1) := ⟨rankPowerIndex 3 D.r, D.ternaryPowerIndex_spec⟩
+  classical
+  set W : Space D.E D.RowIndex (D.signsW D.m) := D.spaceW D.m
+  have hκ := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
+  set d := Exchange.regularParameterColumns D.paramW
+  set κ := Exchange.regularParameterDetExp D.paramW
+  let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair .one j
+  let chosenDecEq : DecidableEq O.ChosenIndex := Classical.decEq _
+  refine exists_isMainSummand_of_principal_eigenform
+    (O := O) (chosenDecEq := chosenDecEq) (level := level) (ranks := ranks) (weights := weights)
+    (ω := D.chiMLocal) (order := P.q₂ D.towerExp) (groupOrder := D.chosenGroupOrder)
+    (places := D.levelPlaces ClassField.TameChar.one) (κ := (d, κ))
+    (C := D.goodTupleFamilies) (b := fun w i ↦ b (w, i))
+    ι W hκ h_occurs
+    (fun _ hc ↦ isLiftSetting_of_goodTupleFamilies (1 : ClassField.Twist D.E (D.M * D.N)) j hc)
+    h_level h_rank h_short ?_
+  exact isMainSummandWeights_of_targetParameterAt (ranks := ranks) (j := j)
+    D.weight D.basisNumber hκ (by simp [DescentPair.rankDiff, ranks]) D.t_odd (fun _ ↦ rfl)
+    D.r_add_one D.k_add_t_add_one_le_halfGap
+    (D.k_le_r.trans (Nat.le_of_add_right_le D.r_add_six_le_t))
+    D.k_pos j.property
+    (D.nat_le_of_hasLogBound : 2 * D.m * D.gap ≤ 2 * D.halfGap ^ 2)
+    (fun v ↦ (D.nat_lt_of_hasLogBound : 2 * D.halfGap ^ 2 + D.t < D.liftWeight j v))
+
+/-- The selected regular main summand for a stage and an occurring eigensystem. -/
+private noncomputable def regularLiftTraceSummand
+    {p : ℕ} [ThePrime p] (ι : PadicIso p)
+    (h_level : D.regularLiftLevel.HasMainSummandLevel D.regularLiftRanks D.chiMLocal
+      (P.q₂ D.towerExp) D.chosenGroupOrder)
+    (h_short : AvoidsShortTamePowers (P.q₂ D.towerExp) p D.r D.m)
+    (j : D.LiftIndex) (b : FinPlace D.E × ℕ → ℂ)
+    (h_occurs : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) b ≠ ⊥) : GalRep p D.E D.RowIndex :=
+  Classical.choose (D.exists_regularLiftTraceSummand ι h_level h_short j b h_occurs)
+
+/-- The selected regular summand realizes the supplied Hecke trace. -/
+private theorem regularLiftTraceSummand_spec
+    {p : ℕ} [ThePrime p] (ι : PadicIso p)
+    (h_level : D.regularLiftLevel.HasMainSummandLevel D.regularLiftRanks D.chiMLocal
+      (P.q₂ D.towerExp) D.chosenGroupOrder)
+    (h_short : AvoidsShortTamePowers (P.q₂ D.towerExp) p D.r D.m)
+    (j : D.LiftIndex) (b : FinPlace D.E × ℕ → ℂ)
+    (h_occurs : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) b ≠ ⊥) :
+    IsConjSelfDualLiftTraceSummand D.regularLiftLevel.placesAboveLevel D.regularLiftLevel
+      D.chosenGroupOrder D.regularLiftRanks D.regularLiftWeights
+      (D.descentPair ClassField.TameChar.one j) (fun w i ↦ b (w, i))
+      (D.regularLiftTraceSummand ι h_level h_short j b h_occurs) :=
+  Classical.choose_spec (D.exists_regularLiftTraceSummand ι h_level h_short j b h_occurs)
+
+end RegularLiftSummand
+
+
 end AdmissibleData
 
 open ClassField.Selmer CyclotomicTower.Selmer GoodTwists.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
@@ -167,33 +238,10 @@ theorem AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bou
       (fun x ↦ (heckeOperatorAtChosenLevel
         (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val (D.spaceW D.m))
       (D.GoodForm (D.spaceW D.m))
-  have h_summands (a : D.LiftIndex × systems) : ∃ T : GalRep p D.E D.RowIndex,
-      IsConjSelfDualLiftTraceSummand level.placesAboveLevel level D.chosenGroupOrder ranks weights
-        (D.descentPair ClassField.TameChar.one a.1) (fun w i ↦ a.2.val (w, i)) T := by
-    classical
-    let j := a.1
-    set W : Space D.E D.RowIndex (D.signsW D.m) := D.spaceW D.m
-    have hκ := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
-    set d := Exchange.regularParameterColumns D.paramW
-    set κ := Exchange.regularParameterDetExp D.paramW
-    let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair .one j
-    let chosenDecEq : DecidableEq O.ChosenIndex := Classical.decEq _
-    refine exists_isMainSummand_of_principal_eigenform
-      (O := O) (chosenDecEq := chosenDecEq) (level := level) (ranks := ranks) (weights := weights)
-      (ω := D.chiMLocal) (order := P.q₂ D.towerExp) (groupOrder := D.chosenGroupOrder)
-      (places := D.levelPlaces ClassField.TameChar.one) (κ := (d, κ))
-      (C := D.goodTupleFamilies) (b := fun w i ↦ a.2.val (w, i))
-      ι W hκ a.2.prop
-      (fun _ hc ↦ isLiftSetting_of_goodTupleFamilies (1 : ClassField.Twist D.E (D.M * D.N)) j hc)
-      h_mainLevel h_rank h_short ?_
-    exact isMainSummandWeights_of_targetParameterAt (ranks := ranks) (j := j)
-      D.weight D.basisNumber hκ (by simp [DescentPair.rankDiff, ranks]) D.t_odd (fun _ ↦ rfl)
-      D.r_add_one D.k_add_t_add_one_le_halfGap
-      (D.k_le_r.trans (Nat.le_of_add_right_le D.r_add_six_le_t))
-      D.k_pos j.property
-      (D.nat_le_of_hasLogBound : 2 * D.m * D.gap ≤ 2 * D.halfGap ^ 2)
-      (fun v ↦ (D.nat_lt_of_hasLogBound : 2 * D.halfGap ^ 2 + D.t < D.liftWeight j v))
-  choose R hR using h_summands
+  let R (a : D.LiftIndex × systems) :=
+    D.regularLiftTraceSummand ι h_mainLevel h_short a.1 a.2.val a.2.prop
+  have hR (a : D.LiftIndex × systems) :=
+    D.regularLiftTraceSummand_spec ι h_mainLevel h_short a.1 a.2.val a.2.prop
   let R₁ (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) : GalRep p D.E Unit :=
     mainSummandRep ι
       (pair.val.1.lValueData pair.prop.hasLiftRank (1 : ClassField.Twist D.E (D.M * D.N))).descentPair 1

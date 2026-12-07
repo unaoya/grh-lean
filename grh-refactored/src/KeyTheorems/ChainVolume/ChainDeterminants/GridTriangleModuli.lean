@@ -4,7 +4,7 @@ public import AutomorphicTheory.ThetaLift.Chains.LiftCharacters
 public import AutomorphicTheory.ThetaLift.Weil.OppositeSpaceLifts
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnNormRatios
+public import KeyTheorems.Exchange.Squares.LiftCharacterNormRatios
 public import KeyTheorems.ChainVolume.GridPaths.PathData
 public import Foundations.Analysis.General.Analysis.FiniteFourier
 

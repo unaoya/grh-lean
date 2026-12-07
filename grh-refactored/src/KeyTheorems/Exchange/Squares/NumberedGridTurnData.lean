@@ -1,6 +1,6 @@
 module
 
-public import AutomorphicTheory.ThetaLift.Grid.GridPeriodTransfer
+public import AutomorphicTheory.ThetaLift.PathPeriods.GridPeriodTransfer
 public import AutomorphicTheory.ThetaLift.Grid.SquareNumbering
 public import KeyTheorems.Exchange.Squares.GridTurnConditions
 

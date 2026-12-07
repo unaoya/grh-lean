@@ -1,6 +1,6 @@
 module
 
-public import AutomorphicTheory.ThetaLift.Grid.ResidueTameCharacters
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.ResidueTameCharacters
 public import AutomorphicTheory.ThetaLift.Grid.PathData
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 

@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import MainProof.Data.Sizes.Weights
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.SchurModule.YoungDiagram.Indices.TargetParameter
@@ -100,14 +101,16 @@ def weightY (τ : D.Φ) (p : ℕ) : ℤ :=
 columns of height `u` at `τ`. With `μ = μ(X_m)`, `μ' = μ(Y_m)` and `u = p + 1 < n_m` this is
 `μ'_p - μ_{p+1} ≤ μ_p - μ_{p+1}`. Together with `μ_{p+1} ≤ μ'_p` it says
 that the weights interlace. -/
-lemma keptColumns_le_columnCount (τ : D.Φ) (u : ℕ) : (keptColumnsAt D.k D.t D.halfGap) u ≤ (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) τ u := by
+lemma keptColumns_le_columnCount (τ : D.Φ) (u : ℕ) :
+    (keptColumnsAt D.k D.t D.halfGap) u ≤ D.liftColumnCounts τ u := by
   exact keptColumnsAt_le_columnCountAt
     (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
     D.k_add_t_add_one_le_halfGap (firstWeight := D.liftWeight 1 τ)
     (by rw [D.liftWeight_succ 0 τ, AdmissibleData.gap]; omega) (firstRowExcessAt D.aPlaces D.a τ) u
 
 /-- The weight `μ(Y_m)` at `τ` has at most `Δ = D.gap` columns of each height `u ≥ k`. -/
-lemma columnsY_le (τ : D.Φ) {u : ℕ} (hu : D.k ≤ u) : (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap)) τ u ≤ D.gap := by
+lemma columnsY_le (τ : D.Φ) {u : ℕ} (hu : D.k ≤ u) :
+    branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap) τ u ≤ D.gap := by
   exact branchingColumnsAt_columnCountAt_le_two_mul_halfGap
     (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k) hu
     D.t D.halfGap (D.liftWeight 1 τ) (firstRowExcessAt D.aPlaces D.a τ)

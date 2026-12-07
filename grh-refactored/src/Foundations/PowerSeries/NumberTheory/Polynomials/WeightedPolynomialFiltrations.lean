@@ -1,6 +1,6 @@
 module
 
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Weighted polynomial filtrations
@@ -8,7 +8,7 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basi
 Adic and Gauss filtrations control the coefficients of polynomial substitutions and matrix products.
 -/
 
-open FormalSeries MatrixAlgebra SchurModule
+open SchurModule
 
 namespace FormalSeries.IsRealFiltration
 end FormalSeries.IsRealFiltration

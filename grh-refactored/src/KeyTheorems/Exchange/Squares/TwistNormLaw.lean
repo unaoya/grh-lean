@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.DualPair.TwistLevelModulus
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnNormRatios
+public import KeyTheorems.Exchange.Squares.LiftCharacterNormRatios
 public import KeyTheorems.Exchange.Squares
 public import KeyTheorems.Exchange.Squares.LiftCharacterRatios
 

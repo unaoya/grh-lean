@@ -1,6 +1,6 @@
 module
 
-public import AutomorphicTheory.ThetaLift.Grid.ReducedPointMatrices
+public import AutomorphicTheory.ThetaLift.Weil.ReducedPointMatrices
 public import AutomorphicTheory.ThetaLift.Grid.GridEdgeData
 public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 

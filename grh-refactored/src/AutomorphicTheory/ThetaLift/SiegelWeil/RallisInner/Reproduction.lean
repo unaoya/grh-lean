@@ -4,6 +4,7 @@ public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFuncti
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.HolomorphicData
 public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Holomorphic Fock vectors and a reproducing formula by theta lifts

@@ -53,8 +53,8 @@ public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import NumberTheory.NumberFields.NumberTheory.General.PadicPlaces
 public import NumberTheory.ProductFormula.PrimePadicIso
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.ModulusNormPowers
-public import KeyTheorems.ChainVolume.AuxiliaryForms.GridLevelFactors
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnNormRatios
+public import KeyTheorems.ChainVolume.GridPaths.GridLevelFactors
+public import KeyTheorems.Exchange.Squares.LiftCharacterNormRatios
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleModuli
 
 /-!

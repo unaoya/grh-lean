@@ -1,5 +1,6 @@
 module
 
+public import Foundations.Analysis.General.Analysis.LaplaceAbscissa
 public import NumberTheory.ClassField.Analytic.EntireLFunction
 
 /-!
@@ -39,7 +40,7 @@ lemma iteratedDeriv_transform {R : ℝ → ℝ} {C : ℝ} {Φ : ℂ → ℂ} (hR
     IntegrableOn (fun v : ℝ ↦ (-v) ^ k * R v * cexp ((1 - s) * v)) (Ioi 0) ∧
       iteratedDeriv k Φ s = ∫ v in Ioi (0 : ℝ), (-v) ^ k * R v * cexp ((1 - s) * v) := by
   induction k generalizing s with
-  | zero => simp [integrableOn_laplace_of_abs_le hR R_le hs, Φ_eq s hs]
+  | zero => simp [Analysis.integrableOn_laplace_of_abs_le hR R_le hs, Φ_eq s hs]
   | succ k ih =>
     obtain ⟨ε, hε, hεs⟩ : ∃ ε > 0, 2 * ε < s.re - 2 := exists_pos_mul_lt (sub_pos.2 hs) 2
     have h_nhds : {z : ℂ | 2 < z.re} ∈ 𝓝 s := (isOpen_re_gt _).mem_nhds hs

@@ -5,7 +5,7 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 
 /-! # Gauge bounds for diagonal block restrictions -/
 
-open AutomorphicForm MatrixAlgebra NumberFields PadicHodge SchurModule UnitaryGroups
+open AutomorphicForm MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

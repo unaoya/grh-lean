@@ -94,13 +94,6 @@ def IsPolar (E : ℝ → ℝ) (r : ℂ → ℂ) : Prop :=
 
 variable {E : ℝ → ℝ} [NeZero N] {s : ℂ}
 
-/-- If `E` is measurable and `|E v| ≤ C e^v` for `v ≥ 0`, the transform
-`∫₀^∞ E(v) e^{(1-s)v} dv` converges for `re s > 2`. -/
-lemma integrableOn_laplace_of_abs_le {C : ℝ} (hE : Measurable E)
-    (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hs : 2 < s.re) :
-    IntegrableOn (fun v : ℝ ↦ E v * Complex.exp ((1 - s) * v)) (Ioi 0) :=
-  Analysis.integrableOn_laplace_of_abs_le hE hE_growth hs
-
 /-- For `re s > 0`, the Laplace transform of `t ^ k` at `s` is `k! / s ^ (k + 1)`. -/
 lemma laplace_pow {s : ℂ} (hs : 0 < s.re) (k : ℕ) :
     ∫ t : ℝ in Ioi 0, t ^ k * Complex.exp (-s * t) = k ! / s ^ (k + 1) := by

@@ -4,6 +4,7 @@ public import KeyTheorems.HeckeColength.General.ParahoricCosets
 public import Representations.SchurModule.LinearAlgebra.LeviSchur.AdjointWeights
 public import KeyTheorems.HeckeColength.Setting.TwistingData
 public import Foundations.LinearAlgebra.ValuationMatrices
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Edges, halfway lattices and duality

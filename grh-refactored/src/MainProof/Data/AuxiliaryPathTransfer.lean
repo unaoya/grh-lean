@@ -1,9 +1,9 @@
 module
 
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathPairings
-public import KeyTheorems.ChainVolume.AuxiliaryForms.UpEdgeWeights
-public import KeyTheorems.ChainVolume.AuxiliaryForms.NumberedPathTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
+public import KeyTheorems.ChainVolume.GridPaths.BlockInsertionWeights
+public import KeyTheorems.ChainVolume.PeriodAssembly.FirstToLastPeriodTransfer
 
 /-!
 # Transfer to the normalized last-path period

@@ -1,19 +1,19 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.DefiniteDeltaForms
-public import KeyTheorems.ChainVolume.AuxiliaryForms.InitialAlgebraicForms
-public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathBounds
+public import KeyTheorems.ChainVolume.ComparisonOperators.InitialAlgebraicForms
+public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
+public import KeyTheorems.ChainVolume.PeriodAssembly.LastPathBounds
 public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AlgebraicLevelFamilies
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BranchingPairingBounds
 public import AutomorphicTheory.ThetaLift.Grid.EdgeVacuumData
 public import AutomorphicTheory.ThetaLift.Grid.NodeLevelIndex
-public import AutomorphicTheory.ThetaLift.Grid.PathWeights
-public import KeyTheorems.ChainVolume.AuxiliaryForms.GridFirstColumns
+public import AutomorphicTheory.ThetaLift.Chains.PathWeights
+public import KeyTheorems.ChainVolume.PeriodAssembly.GridFirstColumns
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathData
+public import KeyTheorems.ChainVolume.GridPaths.LastPathData
 public import AutomorphicTheory.ThetaLift.Grid.SquareNumbering
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.SteepNumbering
 public import MainProof.LowerBound.SpanningAuxiliaryForms.SteepNumbering
@@ -26,14 +26,14 @@ public import KeyTheorems.Exchange.Squares.GridTurnLaw
 public import KeyTheorems.Exchange.Squares.NumberedGridTurnData
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnPeriodTransfer
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurnKernels
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurns
-public import KeyTheorems.ChainVolume.AuxiliaryForms.FirstPath
+public import KeyTheorems.ChainVolume.PeriodAssembly.OffDiagonalPeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalLinePeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.FirstColumnPeriodAssembly
 public import AutomorphicTheory.AutomorphicForm.GLn.DualPairingBounds
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LowerChainPairings
+public import KeyTheorems.ChainVolume.PeriodAssembly.LowerChainPairings
 
 /-!
 # Standard grid data for lower-chain pairings

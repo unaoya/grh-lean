@@ -75,7 +75,7 @@ lemma vacuumProjFinPart_translateDatum
       (D.N_modEq_one_conductor) D.piN_mul_star
   have hN : ↑D.N ∈ w.asIdeal := (h_split.natCast_mem_iff w).2 hw
   exact ⟨w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.coprime_mul_left.cast hN,
-    (D.not_isChosen_of_N_mem hN).2⟩
+    D.not_isChosen_star_of_level_mem hN⟩
 
 /-- The plain sum of vacuum translates underlying a glued chain datum is jointly invariant. -/
 lemma isJointlyInvariant_unglued
@@ -101,7 +101,7 @@ lemma isJointlyInvariant_unglued
       (fun w hw ↦ by
         have hN : ↑D.N ∈ w.asIdeal := (h_split.natCast_mem_iff w).2 hw
         exact ⟨w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.coprime_mul_left.cast hN,
-          (D.not_isChosen_of_N_mem hN).2⟩)
+          D.not_isChosen_star_of_level_mem hN⟩)
       (fun j ↦ liftKernel_ω ..) h_integral h_glued
   rw [D.m_eq_two_mul_varrho_add_two, ← Nat.mul_succ 2 D.ϱ]
   exact h_invariant

@@ -1,7 +1,9 @@
 module
 
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
 public import Mathlib.Algebra.MvPolynomial.Expand
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # Packing polynomials by exponent residues
@@ -10,7 +12,7 @@ Index the monomials that have the same degree in each group of variables, and
 pack a family of polynomials into one polynomial by their exponent classes.
 -/
 
-open FormalSeries MatrixAlgebra SchurModule
+open SchurModule
 
 @[expose] public section
 

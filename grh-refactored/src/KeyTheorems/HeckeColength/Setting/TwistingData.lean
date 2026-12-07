@@ -6,6 +6,7 @@ public import Foundations.PowerSeries.NumberTheory.Polynomials.LinearSubstitutio
 public import KeyTheorems.HeckeColength.General.ParahoricCosets
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
 public import Foundations.LinearAlgebra.General.Groups.BesselGroups
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 
 /-!
 # Frobenius cycles, the twisted action of GL_k(W), depth and defect

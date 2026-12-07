@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TrivialReductionLevel
-public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
+public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PeterssonRestrictionSurjectivity
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
 public import AutomorphicTheory.ThetaLift.Grid.SquareNumbering
@@ -15,11 +15,11 @@ public import KeyTheorems.Exchange.Squares.NumberedGridTurnData
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnPeriodTransfer
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurnKernels
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurns
-public import KeyTheorems.ChainVolume.AuxiliaryForms.FirstPath
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathPairings
+public import KeyTheorems.ChainVolume.PeriodAssembly.OffDiagonalPeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalLinePeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.FirstColumnPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
 public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
@@ -31,7 +31,7 @@ public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
 public import MainProof.Data.TerminalResidueLevel
 public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import Mathlib.Algebra.Order.Chebyshev
-public import KeyTheorems.ChainVolume.AuxiliaryForms.InitialAlgebraicForms
+public import KeyTheorems.ChainVolume.ComparisonOperators.InitialAlgebraicForms
 public import MainProof.Data.GoodProjection
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex

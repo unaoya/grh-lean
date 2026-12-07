@@ -95,7 +95,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-3}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-4}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
 %% END 4PES
 
 %% BLOCK id=26ZZ kind=prose role=summary topic=doc-principles
@@ -225,7 +225,7 @@ $d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ル�
 %%   lean=lambdaKResidueClass
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[重みと数え上げ]\label{def:lambda}
-\leanhead{\lean{lambdaKResidueClass}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:51}
+\leanhead{\lean{lambdaKResidueClass}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:52}
 正の整数 $q$ と $n$ に対し
 \[
   \lambda_{d,q}(n) = \begin{cases} \Lambda(n)\bigl(1-\chi_K(n)\bigr) & (n \equiv 1 \pmod q),\\ 0 & (n \not\equiv 1 \pmod q)\end{cases}
@@ -328,7 +328,7 @@ $N$ を正の整数、$\chi$ を法 $N$ のディリクレ指標とする。
 %%   lean=logDerivMean
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[対数微分の平均 $G_{d,q}$]\label{def:G}
-\leanhead{\lean{logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:70}
+\leanhead{\lean{logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:71}
 $d$ を素数、$q$ を正の整数とする。$s\in\mathbb{C}$ に対し
 \[
   G_{d,q}(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\chi \bmod q} \Bigl(\frac{E_{\chi\chi_K}'(s)}{E_{\chi\chi_K}(s)} - \frac{E_\chi'(s)}{E_\chi(s)}\Bigr) - 1\Bigr)
@@ -349,7 +349,7 @@ Lean では、対数微分は Mathlib の \texttt{logDeriv}（$g'(s)/g(s)$）で
 %%   lean=primeRemainder,lambdaKSum
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[剰余]\label{def:R}
-\leanhead{\lean{primeRemainder}、\lean{lambdaKSum}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:78、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:59}
+\leanhead{\lean{primeRemainder}、\lean{lambdaKSum}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:79、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:60}
 $d$ を素数、$q$ を正の整数、$\lambda_{d,q}$ を定義~\ref{def:lambda} の重み、$G_{d,q}$ を定義~\ref{def:G} の関数とする。実数 $x\in\mathbb{R}$ に対し、\textbf{剰余}を
 \[
   R_{d,q}(x) = \sum_{1\le n\le\lfloor x\rfloor}\frac{\lambda_{d,q}(n)}{n} - \frac1x\sum_{1\le n\le\lfloor x\rfloor}\lambda_{d,q}(n) - \frac{\log x}{\varphi(q)} - \operatorname{Re}G_{d,q}(1)
@@ -589,7 +589,7 @@ $16$ が要ることの例：$q_0=840$、$d=419$ は、ほかの条件を満た�
 %%   lean=Parameters.q₁,Parameters.E,Data.f,Data.aPlaces
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[体 $E$ と無限素点]\label{def:E}
-\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{AdmissibleData.f}、\lean{gain}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166、MainProof/Data/Defs.lean:180、MainProof/Data/Defs.lean:234}
+\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{AdmissibleData.f}、\lean{gain}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166、MainProof/Data/Defs.lean:180、MainProof/Data/PrimeLossBounds.lean:49}
 自然数 $s \ge 1$（塔の指数）に対し
 \[
   l_0(s)=\min\{3^j : j\in\mathbb{N},\ 3^j>27s\},\qquad
@@ -921,7 +921,7 @@ Lean のコードで確かめたことを、次に並べる。
 %%   lean=Data.primeRemainder_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{corollary}[主不等式から、データごとの片側の上界]\label{cor:Rx}\label{rem:plan-data-bound}
-\leanhead{\lean{Data.primeRemainder_le}}{MainProof/Endgame/OneSidedBound.lean:93}
+\leanhead{\lean{Data.primeRemainder_le}}{MainProof/Endgame/OneSidedBound.lean:91}
 パラメータ $P$ の任意の許容されるデータ $D$ を取る。$x$、$x_1$、$b$ を $D$ のスケール、$m$ を $D$ の持ち上げの数、$\Phi_a$、$\Phi_b$ を $D$ の素点の集合（定義~\ref{def:E}、\ref{def:data}）とし、$Q=\#\Phi_a/\#\Phi_b$ とおくと
 \[
   R_{d,q_0}(x) \le \frac{\varphi(q_0)\,Q\,(\log b)^5}{m} + \Bigl( R_{d,q_0}(x_1) - Q\,R_{d,1}(x_1) \Bigr).
@@ -1025,7 +1025,7 @@ Lean のコードで確かめたことを、次に並べる。
 %%   lean=eventually_exists_window_laplace_sub_mul_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[窓の補題]\label{lem:window}\label{rem:plan-window-now}\label{rem:plan-window}
-\leanhead{\lean{eventually_exists_window_laplace_sub_mul_le}}{NumberTheory/ClassField/Analytic/PrimeNumberTheorem/LaplaceWindows.lean:315}
+\leanhead{\lean{eventually_exists_window_laplace_sub_mul_le}}{NumberTheory/ClassField/Analytic/PrimeNumberTheorem/LaplaceWindows.lean:316}
 $\mathcal{E}_1,\mathcal{E}_2:\mathbb{R}\to\mathbb{R}$ を可測とし、実数 $C$ について、$v\ge0$ のどの $v\in\mathbb{R}$ でも $|\mathcal{E}_i(v)|\le C e^{v}$（$i=1,2$）とする。$F_1,F_2:\mathbb{C}\to\mathbb{C}$ と実数 $\eta>0$ について、$F_i$ は $\{s\in\mathbb{C}:|s-4|\le3+\eta\}$ の各点で微分可能で、点 $4$ のある近傍 $U\subset\mathbb{C}$ のどの $s\in U$ でも
 \[
   \operatorname{dslope}F_i\,1\,(s)=\int_0^\infty \mathcal{E}_i(v)\,e^{(1-s)v}\,dv
@@ -1096,7 +1096,7 @@ New。宣言は \src{New/OneSidedBound.lean} の公開の補題。証明は、�
 %%   lean=primeRemainder_sub_primeRemainder_floor_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[床の評価：整数部分との差]\label{lem:floor}\label{rem:plan-floor}
-\leanhead{\lean{primeRemainder_sub_primeRemainder_floor_le}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:105}
+\leanhead{\lean{primeRemainder_sub_primeRemainder_floor_le}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:106}
 $d$ を素数、$q$ を正の整数、$y\ge1$ を実数とする。このとき
 \[
   -\frac{y-\lfloor y\rfloor}{\varphi(q)\,\lfloor y\rfloor} \le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor) \le \frac{12\,(y-\lfloor y\rfloor)}{y}.
@@ -1116,7 +1116,7 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ を実数とする。このとき
 %%   lean=eventually_primeRemainder_natCast_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{proposition}[整数の点での、剰余の上からの評価]\label{prop:int}
-\leanhead{\lean{eventually_primeRemainder_natCast_le}}{MainProof/Endgame/OneSidedBound.lean:144}
+\leanhead{\lean{eventually_primeRemainder_natCast_le}}{MainProof/Endgame/OneSidedBound.lean:142}
 パラメータ $P$ と、$0<\delta<1/100$ の実数 $\delta$ を固定する。十分大きいどの $x\in\mathbb{N}$ でも
 \[
   R_{d,q_0}(x) \le \bigl(32\varphi(q_0)+1\bigr)\,x^{-1/2+6\delta}.
@@ -1202,7 +1202,7 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ を実数とする。このとき
 %%   lean=eventually_primeRemainder_le_rpow
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[片側の評価]\label{thm:onesided}\label{rem:plan-onesided}
-\leanhead{\lean{eventually_primeRemainder_le_rpow}}{MainProof/Endgame/OneSidedBound.lean:247}
+\leanhead{\lean{eventually_primeRemainder_le_rpow}}{MainProof/Endgame/OneSidedBound.lean:245}
 $q_0$ を $1680$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $y$ でも
 \[
   R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.
@@ -1311,7 +1311,7 @@ $\mathcal{E}$ が留数 $\mathrm{res}$ の極の型である、とは、次の�
 %%   lean=isPolar_primeRemainder uses=SH9E,EJD0
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[剰余は、極の型である]\label{lem:polar}
-\leanhead{\lean{isPolar_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:508}
+\leanhead{\lean{isPolar_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:509}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。$E_\psi$、$E_{\psi\chi_K}$ は定義~\ref{def:entireL} の整関数とする。関数 $v \mapsto R_{d,q}(e^v)$ は、留数
 \[
   \mathrm{res}(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \bigr) \qquad (s\in\mathbb{C})
@@ -1541,7 +1541,7 @@ $\mathcal{N}(s)$ は、ひねっていない $L$ 関数の、零点の位数の�
 %%   lean=LFunction_ne_zero_of_half_lt_re_of_1680_dvd
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[法が $1680$ の倍数のときの、$\operatorname{Re}s>1/2$ での非消滅]\label{thm:goal}
-\leanhead{\lean{New.LFunction_ne_zero_of_half_lt_re_of_1680_dvd}}{MainProof/Endgame/OneSidedBound.lean:295}
+\leanhead{\lean{New.LFunction_ne_zero_of_half_lt_re_of_1680_dvd}}{MainProof/Endgame/OneSidedBound.lean:293}
 $q_0$ を $1680$ の正の倍数、$\chi$ を法 $q_0$ のディリクレ指標、$s\in\mathbb{C}$ を $\operatorname{Re}s>1/2$ の点とする。$\chi\ne1$ または $s\ne1$ ならば、$L(s,\chi)\ne0$。
 \end{theorem}
 %% END PE0M
@@ -1575,7 +1575,7 @@ $q_0/2$ は偶数なので $d_0$ は奇数で、$\gcd(d_0,2)=1$、$\gcd(d_0,d_0+
 %%   lean=grh
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[一般リーマン予想]\label{thm:grh}
-\leanhead{\lean{grh}}{MainProof/Endgame/OneSidedBound.lean:331}
+\leanhead{\lean{grh}}{MainProof/Endgame/OneSidedBound.lean:329}
 どの正の整数 $q$、法 $q$ のどの指標 $\chi$、$\operatorname{Re}s > 1/2$ のどの $s$ についても、$\chi \ne 1$ または $s \ne 1$ なら $L(s,\chi) \ne 0$。
 \end{theorem}
 %% END M66W
@@ -1866,7 +1866,7 @@ Mathlib では、①が、$\operatorname{Re}s\ge1$ での非零性 \texttt{Diric
 %%   lean=laplace_moment_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[モーメントの評価]\label{lem:moment}\label{rem:plan-moment}
-\leanhead{\lean{laplace_moment_le}}{NumberTheory/ClassField/Analytic/PrimeNumberTheorem/LaplaceWindows.lean:116}
+\leanhead{\lean{laplace_moment_le}}{NumberTheory/ClassField/Analytic/PrimeNumberTheorem/LaplaceWindows.lean:117}
 $\mathcal{E}:\mathbb{R}\to\mathbb{R}$ を可測とし、実数 $C$ について、$v\ge0$ のどの $v\in\mathbb{R}$ でも $|\mathcal{E}(v)|\le C e^{v}$ とする。実数 $\eta>0$、$M$ と $F:\mathbb{C}\to\mathbb{C}$ について、閉円板 $\{s\in\mathbb{C}:|s-4|\le3+\eta\}$ のどの点 $s$ でも、$F$ は $s$ で微分可能で $|F(s)|\le M$ とし、点 $4$ のある近傍 $U\subset\mathbb{C}$ のどの $s\in U$ でも
 \[
   \operatorname{dslope}F\,1\,(s)=\int_0^\infty \mathcal{E}(v)\,e^{(1-s)v}\,dv
@@ -2247,7 +2247,7 @@ $u\ge1$ では、自明な評価で $|u^{s-1}\Theta(u)|\le3e^{-u}u^{\operatornam
 %%   lean=LSeries_lambdaKResidueClass_eq_add_logDerivMean uses=B2Y7,5V5A,SH9E
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[重みのディリクレ級数]\label{lem:lseries}
-\leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:302}
+\leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:303}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする（定義~\ref{def:R} と同じ $d$、$q$）。$\lambda_{d,q}$ は定義~\ref{def:lambda} の重み、$E_\psi$、$E_{\psi\chi_K}$ は定義~\ref{def:entireL} の整関数とする。$\operatorname{Re}s > 1$ の $s\in\mathbb{C}$ で
 \[
   \sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
@@ -2274,7 +2274,7 @@ $\sum_n \psi(n)\Lambda(n)n^{-s} = -L'/L(s,\psi)$ なので
 %%   lean=integral_primeRemainder uses=B2Y7,72VQ
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[剰余のラプラス変換]\label{lem:laplace}
-\leanhead{\lean{integral_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:333}
+\leanhead{\lean{integral_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:334}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。$R_{d,q}$ は定義~\ref{def:R} の剰余、$G_{d,q}$ は補題~\ref{lem:lseries} の関数とする。$\operatorname{Re}s > 2$ の $s\in\mathbb{C}$ で
 \[
   \int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).
@@ -2293,7 +2293,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。$R_{d,q}$ は
 %%   lean=integral_primeRemainder_eq_dslope,primeRemainderLaplaceNumerator uses=6YWM,8FAR
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[剰余のラプラス変換は、傾きである]\label{lem:laplace-dslope}
-\leanhead{\lean{integral_primeRemainder_eq_dslope}、\lean{primeRemainderLaplaceNumerator}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:499、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:373}
+\leanhead{\lean{integral_primeRemainder_eq_dslope}、\lean{primeRemainderLaplaceNumerator}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:500、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:374}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とし、$G_{d,q}$ を定義~\ref{def:G} の関数として、$F_{d,q}:\mathbb{C}\to\mathbb{C}$ を
 \[
   F_{d,q}(s)=\frac{G_{d,q}(s)}{s}-\operatorname{Re}G_{d,q}(1)
@@ -2388,7 +2388,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とし、$G_{d,q}$ を定
 %%   lean=tendsto_logDerivMean_residue
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[変換の、$s_0\ne0,1$ での留数]\label{lem:Gres}
-\leanhead{\lean{tendsto_logDerivMean_residue}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:454}
+\leanhead{\lean{tendsto_logDerivMean_residue}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:455}
 $d$ を素数、$q$ を正の整数、$\kappa\in\mathbb{C}$ を任意の定数、$s_0\in\mathbb{C}$ を $s_0\ne0$、$s_0\ne1$ の点とする。$G_{d,q}$ は定義~\ref{def:G} の関数、$E_\psi$、$E_{\psi\chi_K}$ は定義~\ref{def:entireL} の整関数で、和は法 $q$ のディリクレ指標 $\psi$ の全体にわたる。このとき、$s \to s_0$（$s \ne s_0$）で
 \[
   (s-s_0)\,\frac{G_{d,q}(s)/s-\kappa}{s-1} \;\to\; \frac{1}{\varphi(q)\,s_0(1-s_0)}\sum_{\psi \bmod q}\bigl(\ord_{s_0} E_\psi - \ord_{s_0} E_{\psi\chi_K}\bigr).

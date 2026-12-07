@@ -7,7 +7,7 @@ public import MainProof.Data.RowChain
 
 public import MainProof.Data.RegularTwistLogBounds
 public import KeyTheorems.ChainVolume.AuxiliaryScalarBounds
-public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
+public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PeterssonRestrictionSurjectivity
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
 public import AutomorphicTheory.ThetaLift.Grid.SquareNumbering
@@ -21,11 +21,11 @@ public import KeyTheorems.Exchange.Squares.NumberedGridTurnData
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
-public import KeyTheorems.ChainVolume.AuxiliaryForms.TurnPeriodTransfer
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurnKernels
-public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurns
-public import KeyTheorems.ChainVolume.AuxiliaryForms.FirstPath
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathPairings
+public import KeyTheorems.ChainVolume.PeriodAssembly.OffDiagonalPeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalLinePeriodTransfer
+public import KeyTheorems.ChainVolume.PeriodAssembly.DiagonalPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.FirstColumnPeriodAssembly
+public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
 public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
@@ -100,7 +100,7 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
 public import MainProof.LowerBound.SpanningAuxiliaryForms.FirstPathIntegral
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LastPathBounds
 public import MainProof.LowerBound.SpanningAuxiliaryForms.ProjectionBounds
-public import KeyTheorems.ChainVolume.AuxiliaryForms.LogBounds
+public import KeyTheorems.ChainVolume.LogBounds
 public import KeyTheorems.ChainVolume.ChainVolumeBounds
 public import MainProof.Data.AuxiliaryPathTransfer
 

@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.ThetaLift.Grid.EdgeCharacters
 public import AutomorphicTheory.ThetaLift.Grid.GridEdgeData
-public import AutomorphicTheory.ThetaLift.Grid.GridFormMaps
+public import AutomorphicTheory.ThetaLift.PathPeriods.GridFormMaps
 public import AutomorphicTheory.ThetaLift.Grid.GridSpaces
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.Parameters
