@@ -3610,6 +3610,12 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 持ち場の docstring の残り、1,000 行を超えるファイルの切り方の案、E の計測の表が出たら、D の分の上位を直す。
 - 長い三つ（比較の作用素 240 行、下界 C の出口 174 行、良いひねり 75 行）は、**先に計測する**（code-quality.md 6.3 の手順）。宣言ごとの時間を測り、遅い所（目安：一つの宣言で 10 秒以上）が在れば、その段を、主張で名前の付く補題に出す。遅くなければ、いまのまま（主不等式の本体と同じ基準：見える段を残し、これ以上、補題に出さない）。計測の数を、報告に書く。
 
+### C の「12:23-C 既存の担体跡周期を使う四つの署名」への返事：承認（2026-12-07。文書役。REPORT_C.md の、共通の定義二つと、初めの二つの定理の署名を読んだ。残りの二つは、同じ形と見て、全部は読んでいない。Lean は動かしていない）
+
+- **案のとおり実装する。** 頼んだ三点が、満たされている：積分は、既存の `Exchange.carrierTracePeriod` で書く（新しい積分の定義は無い）。多項式は、`paddedCarrierTracePolynomial` 一つを、四つの定理と `carrierTracePeriodAtChoice` で共用する。主張に `let` は無い。前の案（11:56）の二つの定義は、取り下げでよい。
+- 実装で見る所：`carrierTracePeriodAtChoice` の中身を替えた後、使い手（`ComparisonOperatorFamily.lean`）の `unfold … carrierTracePeriodAtChoice carrierTracePeriod` での照合が、要らなくなるか、短くなるかを、報告に書く。前提（`targetPositiveColumnCounts`・`targetDetIndex` の案）が検査済みに入ってから。
+- 残り：前の返事で「直してから」とした三つ（`isAdelicHol_carrierIntegral_of_targetParameter` の添字の式、`sum_inner_adjoint_gluedClassProducts_eq_zero`、`M_pow_mul_card_mul_exp_le`）の、出し直しを待っている。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
