@@ -11,6 +11,7 @@
 <p class="note"><strong>仕組みの芯：同じ内積公式を、二回、逆の向きに使う。</strong> <span class="math display">\[\underbrace{\text{下の列の体積}}_{\text{定値でない空間。直接は測れない}}
   \;\xrightarrow{\ \text{内積公式}\ }\; \underbrace{L\text{ 値の積}}_{\text{仲立ち}}
   \;\xleftarrow{\ \text{同じ内積公式}\ }\; \underbrace{\text{小さい持ち上げのノルム}}_{U(1) \to \text{定値の } U(2z)\text{。jet で測れる}}\]</span> 内積公式は、ラリスの内積公式（定理 <a class="ref" href="sec-lifts-overview.html#thm:C-rallis">6.1.2</a>。既知）：テータ持ち上げ <span class="math inline">\(\Theta\)</span> について、<span class="math inline">\(\langle\Theta y&#39;, \Theta y\rangle\)</span> は、もとの内積に、<span class="math inline">\(L\)</span> 関数のオイラー積になる級数を作用させたものに等しい。一回目は、下の列の一段に当てて、体積を <span class="math inline">\(L\)</span> 値に落とす（下の表の段 (3)、(4)）。二回目は、いちばん小さい場合（<span class="math inline">\(U(1)\)</span> の上の定数関数 <span class="math inline">\(1\)</span> の持ち上げ）に当てて、同じ <span class="math inline">\(L\)</span> 値を、具体的な形式のノルムとして書く（段 (5)）。<span class="math inline">\(L\)</span> 値は、両方の公式に出るので、消すと、「大きい持ち上げの体積」が「小さい持ち上げのノルムたちの積」になる。小さい持ち上げは、定値の群の上にあり、重さの図形が一行だけなので、上の列と同じ道具（jet の大きさ <span class="math inline">\(s_\infty\)</span> と、素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span>）で測れる（段 (6)）。<strong>ここまでは等式。</strong>最後の、jet を数で抑える所だけが不等式で、上の列とは、向きが逆になる。</p>
+<p><span class="math inline">\(L\)</span> 値を「代数的な部分 <span class="math inline">\(\times\)</span> 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（Lean の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。中身は確かめていない）。二つの原則（測れるのは定値の群の上だけ、等式で結ぶ道具は内積公式だけ）は、<a class="ref" href="sec-lifts-overview.html#sec:lifts-overview">6.1</a> の解釈「二つの原則」。</p>
 <h4 id="段ごとの道具とこの章での置き場所">段ごとの、道具と、この章での置き場所。</h4>
 <p>段 (1)〜(6) は、書き換えの考え方の順である。この章の節は、出口の結論の順（<a class="ref" href="sec-C-chain.html#sec:C-chain">17.4</a>、<a class="ref" href="sec-C-arch.html#sec:C-arch">17.5</a>、<a class="ref" href="sec-C-fin.html#sec:C-fin">17.6</a>）に並べてあるので、各段の中身が、どの節に在るかを、右の欄に書く。</p>
 <div class="center">
@@ -70,58 +71,13 @@
 </table></div>
 </div>
 <p>良いひねりの条件が、どの段の、どの因子で効くかは、一か所（<a class="ref" href="sec-C-fin.html#sec:C-fin">17.6</a> の「良いひねりの条件が、どこで効くか」）にまとめた。</p>
-<p><strong>書き換えの鎖と、出てくるテータ持ち上げ。</strong>上の表の (1)〜(6) を、一列に並べると： <span class="math display">\[\Theta^*\Theta \;\to\; \prod_jR_j^{Y_0} \;\to\; \prod_j\det R_j^{W_j} \;\to\; \prod_j\underbrace{\det(\mathsf{u}_j^*\mathsf{u}_j)}_{\text{別の体積}} \;\to\; L\text{ 値の積} \;\to\; \prod\|\varphi_{\nu, z}\|^2 \;\to\; \text{jet}.\]</span> 書き換えのたびに、別のテータ持ち上げ（別の空間の組）に移る。下界だけで、四種類ある。</p>
-<div class="center">
-<div class="tablewrap"><table style="width:92%;">
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 36%" />
-<col style="width: 36%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">持ち上げ</th>
-<th style="text-align: left;">どこから、どこへ</th>
-<th style="text-align: left;">役目</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">下の列</td>
-<td style="text-align: left;"><span class="math inline">\(Y_{j-1} \to Y_j\)</span>（定値でない空間を通る）</td>
-<td style="text-align: left;">体積を知りたい相手</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">一本の持ち上げ <span class="math inline">\(\mathsf{u}_j\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(W_j \to V_j\)</span>（行き先が定値）</td>
-<td style="text-align: left;"><span class="math inline">\(R_j\)</span> を、体積として実現する（(3)）</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">運ぶ形式</td>
-<td style="text-align: left;">負の定値の空間 <span class="math inline">\(I_m^- \to S\)</span></td>
-<td style="text-align: left;">比較作用素の中で、ひねりを、数に押し込める（(4)）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の持ち上げ <span class="math inline">\(\varphi_{\nu, z}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(U(1) \to\)</span> 定値の <span class="math inline">\(U(2z)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(L\)</span> 値を、測れる形式のノルムにする（(5)）</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p>（上界の側には、上の列 <span class="math inline">\(X_j \to X_{j+1}\)</span> がある。定値の空間だけを通る。）</p>
-<ul>
-<li><p><strong>ノルムや <span class="math inline">\(L\)</span> 値を、等式で結ぶ道具は、内積公式しかない。</strong>二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、書き換えのたびに、持ち上げをし直すことになる。</p></li>
-<li><p><strong>測れるのは、定値の群の上だけである。</strong>定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。だから、毎回の移り先は、<strong>行き先が定値になる組</strong>である：<span class="math inline">\(W_j \to V_j\)</span> も、<span class="math inline">\(U(1) \to U(2z)\)</span> も、そうなっている。<span class="math inline">\(W_j\)</span> が、<span class="math inline">\(Y_0\)</span> と同じ階数で、符号だけ違う空間なのは、行き先 <span class="math inline">\(V_j\)</span> を定値にするためである。</p></li>
-<li><p>全体としては、<strong>知りたい量（定値でない空間を通る持ち上げの体積）を、定値の空間の上の、小さい持ち上げのノルムたちの積に、内積公式を何度も使って書き直す</strong>構成である。</p></li>
-</ul>
+<p><strong>書き換えの鎖。</strong>上の表の (1)〜(6) を、一列に並べると： <span class="math display">\[\Theta^*\Theta \;\to\; \prod_jR_j^{Y_0} \;\to\; \prod_j\det R_j^{W_j} \;\to\; \prod_j\underbrace{\det(\mathsf{u}_j^*\mathsf{u}_j)}_{\text{別の体積}} \;\to\; L\text{ 値の積} \;\to\; \prod\|\varphi_{\nu, z}\|^2 \;\to\; \text{jet}.\]</span> 矢印ごとに、別のテータ持ち上げ（下の列、一本の持ち上げ <span class="math inline">\(\mathsf{u}_j : W_j \to V_j\)</span>、運ぶ形式、階数 <span class="math inline">\(1\)</span> の持ち上げ）に移る。それぞれの持ち上げの空間と役目は、<a class="ref" href="sec-lifts-overview.html#sec:lifts-overview">6.1</a> の表、移る理由（二つの原則）は、同じ節の解釈「二つの原則」。</p>
 <p><strong>どこまでが等式で、どこからが不等式か。</strong>(1)〜(5) の書き換えは、どれも<strong>等式</strong>である（定数 <span class="math inline">\(C\)</span>、<span class="math inline">\(C_j\)</span>、<span class="math inline">\(A_j\)</span> などは、値の分からないものもあるが、ひねりによらないので、<span class="math inline">\(F(\psi)\,Z(\psi) = F(1)\,Z(1)\)</span> の形にすると消える）。体積と、小さい持ち上げのノルムの積の関係は、等式。<strong>不等式になるのは、その先</strong>：jet の大きさと割り切れを、数 <span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_{\mathrm{fin}}\)</span> で抑える所（(6)）、比較作用素の行列式の大きさ、ひねった量の <span class="math inline">\(p\)</span> 進の大きさ（良いひねり）。上界の側も、同じ作りである：シーソーの書き換えは等式で、jet の行列の成分を抑える所が不等式。</p>
-<p><strong>不等式の向きは、二つの側で、逆である</strong>（勘定は解釈 <a class="ref" href="sec-jet.html#int:upper-lower-match">6.4.13</a>）。下界の側が積公式に乗せるのは、体積の<strong>逆数</strong> <span class="math inline">\(F\)</span> なので、ノルムの<strong>下界</strong>が要る：無限素点では、ラリスの内積公式によるノルムの正確な値（定理 <a class="ref" href="sec-C-arch.html#thm:C-G-arch">17.5.4</a>）、素点 <span class="math inline">\(\iota\)</span> では、jet の評価の鋭さ（解釈 <a class="ref" href="sec-C-fin.html#int:C-sharpness">17.6.11</a>）。ずれの分（<span class="math inline">\(\tfrac{fm}{k}b + 3x^{34}\)</span>、<span class="math inline">\(x^{33} + 8f\)</span> など）が、<span class="math inline">\(A_\infty\)</span> と <span class="math inline">\(\mathrm{chain}_p\)</span> の、<span class="math inline">\(\mathrm{main}\)</span> 以外の項に入る。</p>
-<p><strong>なぜ、二段にするか。</strong>定値でない群の上の持ち上げ（下の列）は、直接は扱えない。内積公式で、階数 <span class="math inline">\(1\)</span> の対象（指標と、その <span class="math inline">\(L\)</span> 値）に落とす。<span class="math inline">\(L\)</span> 値のままでは、無限素点での大きさも、<span class="math inline">\(p\)</span> 進の大きさも、測れないので、もう一度、内積公式で、定値の群の上の形式のノルムに上げ直す。「定値でない世界 <span class="math inline">\(\to\)</span> <span class="math inline">\(L\)</span> 値 <span class="math inline">\(\to\)</span> 定値の世界」と回って、最後は、上の列と同じ道具で評価する。<span class="math inline">\(L\)</span> 値を「代数的な部分 <span class="math inline">\(\times\)</span> 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（Lean の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。中身は確かめていない）。</p>
+<p><strong>不等式の向きは、二つの側で、逆である</strong>（勘定は解釈 <a class="ref" href="sec-jet.html#int:upper-lower-match">6.4.13</a>）。下界の側が積公式に乗せるのは、体積の<strong>逆数</strong> <span class="math inline">\(F\)</span> なので、ノルムの<strong>下界</strong>が要る：無限素点では、ラリスの内積公式によるノルムの正確な値（定理 <a class="ref" href="sec-C-arch.html#thm:C-G-arch">17.5.4</a>）、素点 <span class="math inline">\(\iota\)</span> では、jet の評価の鋭さ（解釈 <a class="ref" href="sec-C-fin.html#int:C-sharpness">17.6.10</a>）。ずれの分（<span class="math inline">\(\tfrac{fm}{k}b + 3x^{34}\)</span>、<span class="math inline">\(x^{33} + 8f\)</span> など）が、<span class="math inline">\(A_\infty\)</span> と <span class="math inline">\(\mathrm{chain}_p\)</span> の、<span class="math inline">\(\mathrm{main}\)</span> 以外の項に入る。</p>
 <div class="env ex" data-num="17.1.1" id="int:MI-F-what"><p class="env-head"><span class="env-name">解釈 17.1.1</span><span class="env-title">（<span class="math inline">\(F\)</span> とは何か。なぜ、比にするか）</span></p>
 
 <p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04）を、書き手が読んで、まとめた。等式と定義は、この章の補題と定義の主張（解釈 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">17.4.3</a>、定理 <a class="ref" href="sec-C-chain.html#thm:C-liftcost">17.4.6</a>、解釈 <a class="ref" href="sec-C-fin.html#lem:C-G">17.6.9</a>、定義 <a class="ref" href="sec-C-construct.html#def:C-Fj">17.3.3</a>、<a class="ref" href="sec-C-construct.html#def:C-F">17.3.4</a>）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/StandardGridTriangles.lean#L63"><code>AdmissibleData.exists_isTriangle_standard</code></a> は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。</p>
-<p><strong>なぜ、ひねるか。</strong>ひねらない体積の、<span class="math inline">\(p\)</span> 進の大きさは、抑えられない：<span class="math inline">\(L\)</span> 値の比や、射影の分母が、<span class="math inline">\(p\)</span> で、割れうるからである。そこで、素点 <span class="math inline">\(\iota\)</span> ごとに、それらが、<span class="math inline">\(p\)</span> で、ほとんど割れないひねり <span class="math inline">\(\xi_\iota\)</span> を選び、ひねった体積で評価する。無限素点は、ひねらないまま、測る。ひねった体積と、もとの体積をつなぐ補正が、<span class="math inline">\(F\)</span> である。</p>
+<p><strong>なぜ、ひねるか：<span class="math inline">\(p\)</span> で割れうる因子。</strong>（意図の数行は解釈 <a class="ref" href="sec-six-claims.html#int:F-intent">7.3.40</a>、なぜ <span class="math inline">\(\iota\)</span> ごとかは解釈 <a class="ref" href="sec-six-claims.html#int:why-iota">7.3.43</a>。）<span class="math inline">\(F\)</span> の因子のうち、<span class="math inline">\(p\)</span> で割れうるのは、スカラーの <span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\mathrm{rat}_{ij}\)</span>、分岐した組と、主な組の中の空の行を持つ組の <span class="math inline">\(L\)</span> 値の比、比較作用素の行列式 <span class="math inline">\(\det(\mathrm{pr}\,U_\psi)\)</span>（射影の分母）、主な組への射影の内積である（下の表の行）。素点 <span class="math inline">\(\iota\)</span> では、これらが <span class="math inline">\(p\)</span> でほとんど割れない <span class="math inline">\(\xi_\iota\)</span> での値を測り、無限素点では、ひねらない値を測る。</p>
 <p><strong><span class="math inline">\(F\cdot\)</span> 体積が、ひねりによらないのは、そうなるように、式で作ってあるからである。</strong>体積を、等式で運ぶと（上の表の段 (1)〜(5)）、ひねりによる部分は、「値の分かる因子の積」になり、値の分からない定数は、ひねりによらない。<span class="math inline">\(F\)</span> は、その値の分かる因子の、逆数を並べたものである。</p>
 <p><strong>等式に出る数は、三種類。</strong></p>
 <ul>
@@ -130,7 +86,7 @@
 <li><p><strong>ひねりにより、式で分かる量</strong>：<span class="math inline">\(q_\psi\)</span> の冪、<span class="math inline">\(L\)</span> 値と、その比、比較作用素の行列式、階数 <span class="math inline">\(1\)</span> の持ち上げのノルム。</p></li>
 </ul>
 <p><strong>もとの事実は、どれも、ひねり一つごとの等式である。比の形は、値の分からない定数を消すために、後からまとめたもの。</strong>どの段も、「体積 <span class="math inline">\(=\)</span>（未知の定数）<span class="math inline">\(\times\)</span>（ひねりの式）」の形で、この情報は、比を知ることと同じである。ひねらない体積の、絶対的な大きさは、どこからも出ない（段 (4)(5) は、<span class="math inline">\(\psi = 1\)</span> では、恒等式になる）。</p>
-<p><strong>なぜ、未知の定数を、<span class="math inline">\(W\)</span> に入れられないか。</strong>積公式の補題は、すべての共役 <span class="math inline">\(\sigma\)</span> での大きさと、すべての <span class="math inline">\(\iota\)</span> での <span class="math inline">\(p\)</span> 進の大きさを要る（高さの評価）。未知の定数について分かるのは、せいぜい、ふつうの絶対値だけで、代数的かどうかも分からない。入れると、どの素点でも測れない。だから、比で消すしかない。一方、式で分かる、ひねりの関数は、<strong>測りやすい所でだけ、測ればよい</strong>：無限素点では <span class="math inline">\(\psi = 1\)</span> での値、素点 <span class="math inline">\(\iota\)</span> では、良いひねり <span class="math inline">\(\xi_\iota\)</span> での値。</p>
+<p><strong>なぜ、未知の定数を、<span class="math inline">\(W\)</span> に入れられないか。</strong>積公式の補題は、すべての共役 <span class="math inline">\(\sigma\)</span> での大きさと、すべての <span class="math inline">\(\iota\)</span> での <span class="math inline">\(p\)</span> 進の大きさを要る（高さの評価）。未知の定数について分かるのは、せいぜい、ふつうの絶対値だけで、代数的かどうかも分からない。入れると、どの素点でも測れない。だから、比で消すしかない。式で分かる、ひねりの関数を、素点ごとに測りやすい所で測ってよいことは、解釈 <a class="ref" href="sec-MI-tool.html#int:MI-product-why">4.2.11</a>。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -169,8 +125,8 @@
 </tbody>
 </table></div>
 </div>
-<p><span class="math inline">\(\mathrm{main}\)</span> が出るのは、主な組の行だけで、ほかの行は、費用（誤差）である。主な組は、主項を運ぶので、鋭く測る。分岐した組は、誤差なので、粗くてよい。<strong>良いひねりは、書き換え（等式）には使わない。</strong>等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 <span class="math inline">\(\iota\)</span> で、<span class="math inline">\(F(\xi_\iota)\)</span> の各因子の、<span class="math inline">\(p\)</span> 進の大きさを抑える所だけである。</p>
-<p><strong>説明の順序</strong>（利用者の提案）。<span class="math inline">\(F\)</span> より先に、ひねらない体積の書き換えを述べると、<span class="math inline">\(F\)</span> の意味が分かりやすい：(あ) ひねらない体積は、未知の定数 <span class="math inline">\(\times\)</span>（目標の形式の、<span class="math inline">\(L\)</span> 値に当たる数の積）、(い) ひねると変わる部分は、式で分かる、(う) <span class="math inline">\(F\)</span> は、その式で分かる部分の、逆数、(え) <span class="math inline">\(F(1)\)</span> を無限素点で、<span class="math inline">\(F(\xi_\iota)\)</span> を <span class="math inline">\(\iota\)</span> で測ると、合わせて、全素点での体積 <span class="math inline">\(\approx e^{\mathrm{dim}\cdot\mathrm{main}}\)</span> が出る（解釈 <a class="ref" href="sec-MI-tool.html#int:MI-lattice">4.2.8</a> の、格子の共体積）。</p>
+<p><span class="math inline">\(\mathrm{main}\)</span> が出るのは、主な組の行だけで、ほかの行は、費用（誤差）である。主な組は、主項を運ぶので、鋭く測る。分岐した組は、誤差なので、粗くてよい。良いひねりは、等式には使わない（<a class="ref" href="sec-C-fin.html#sec:C-fin">17.6</a> の「良いひねりの条件が、どこで効くか」）。</p>
+<p><strong>説明の順序</strong>（利用者の提案）。<span class="math inline">\(F\)</span> より先に、ひねらない体積の書き換えを述べると、<span class="math inline">\(F\)</span> の意味が分かりやすい：(あ) ひねらない体積は、未知の定数 <span class="math inline">\(\times\)</span>（目標の形式の、<span class="math inline">\(L\)</span> 値に当たる数の積）、(い) ひねると変わる部分は、式で分かる、(う) <span class="math inline">\(F\)</span> は、その式で分かる部分の、逆数、(え) <span class="math inline">\(F(1)\)</span> を無限素点で、<span class="math inline">\(F(\xi_\iota)\)</span> を <span class="math inline">\(\iota\)</span> で測ると、合わせて、全素点での体積 <span class="math inline">\(\approx e^{\mathrm{dim}\cdot\mathrm{main}}\)</span> が出る（解釈 <a class="ref" href="sec-MI-tool.html#int:MI-lattice">4.2.10</a> の、格子の共体積）。</p>
 </div>
 
 <div class="pager"><span><a href="part-C.html">← 17 体積の逆数 \(F\)</a></span><span><a href="sec-C-general.html">17.2 一般の出口と、比較作用素の族 →</a></span></div></main></div></body></html>

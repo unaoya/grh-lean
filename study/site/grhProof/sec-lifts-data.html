@@ -27,7 +27,7 @@
 <li><p><strong>鋭いデータである</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/SiegelWeil/RallisInner/Doubling.lean#L135"><code>IsSharp</code></a>：行列係数 <span class="math inline">\(\langle F, \omega(g)F\rangle\)</span> が、ある部分群の上で一定、外で <span class="math inline">\(0\)</span>）。だから、内積公式の積分が、剰余類の和に切れて、ラリスの級数が、不分岐の形になる。</p></li>
 <li><p>真空の平行移動の、一次結合として書ける。だから、シーソーに入れられる。</p></li>
 </ul></li>
-<li><p><strong>上の列だけは、データを、自分で選ばない。</strong>上の列のデータ（真空の平行移動の一次結合）は、シーソーが出してくるものである：下の列のデータを、二本ずつ評価すると、上の列の、貼り合わせた平行移動の結合になる。係数の四つの条件（解釈 <a class="ref" href="#sub:def:weak">6.3.6</a>）は、jet の評価の仮定、そのものである：平行移動が整 <span class="math inline">\(\to\)</span> 割り切れ方（核の尺度 <span class="math inline">\(\pi_M\varpi_{\mathrm{jet}}\)</span> と打ち消して、損が <span class="math inline">\(0\)</span>。仕組みは <a class="ref" href="sec-jet.html#sec:jet">6.4</a> の解釈 <a class="ref" href="sec-jet.html#int:jet">6.4.14</a>）、係数が整 <span class="math inline">\(\to\)</span> 割り切れ方、係数の絶対値の和 <span class="math inline">\(\to\)</span> 大きさ、不変性 <span class="math inline">\(\to\)</span> 和を、類ごとの行列の積として評価すること。</p></li>
+<li><p><strong>上の列だけは、データを、自分で選ばない。</strong>上の列のデータ（真空の平行移動の一次結合）は、シーソーが出してくるものである：下の列のデータを、二本ずつ評価すると、上の列の、貼り合わせた平行移動の結合になる。係数の四つの条件（解釈 <a class="ref" href="#sub:def:weak">6.3.6</a>）は、jet の評価の仮定そのもので、どの条件を、どこで使うかは、その直後の箇条に書いた。</p></li>
 </ol>
 </div>
 <div class="env def" data-num="6.3.3" id="sub:def:chain"><p class="env-head"><span class="env-name">定義 6.3.3</span><span class="env-title">（一本の持ち上げ、平行移動、反復持ち上げ）</span></p>
@@ -69,9 +69,9 @@
 </div>
 <ul>
 <li><p><span class="math inline">\(\Psi\)</span> は、反復持ち上げに使うシュワルツ関数の指定で、それを決めるのはシーソーである（解釈 <a class="ref" href="#int:lift-inputs">6.3.2</a> (3)）。</p></li>
-<li><p>大きさのサブゴール（解釈 <a class="ref" href="sec-connect.html#sub:thm:goalA">14.2.24</a>）で使うのは、<span class="math inline">\(\psi = 1\)</span> の (c) と (d) だけ。(d) は、値が類についての有限和に書けるため（部品 1。<a class="ref" href="sec-chain.html#sec:part1">13.1.2</a>）、(c) は、その和に三角不等式を当てるため。割り切れ方のサブゴール（解釈 <a class="ref" href="sec-stateAb.html#thm:gaugechain">15.1.10</a>）で使うのは (a)、(b)、(d)：(b) は、和に超距離の不等式を当てるため、(a) は、一段の割り切れ方の評価に使う。</p></li>
+<li><p>大きさのサブゴール（解釈 <a class="ref" href="sec-connect.html#sub:thm:goalA">14.2.24</a>）で使うのは、<span class="math inline">\(\psi = 1\)</span> の (c) と (d) だけ。(d) は、値が類についての有限和に書けるため（値の有限和の表示。<a class="ref" href="sec-chain.html#sec:part1">13.1.1</a>）、(c) は、その和に三角不等式を当てるため。割り切れ方のサブゴール（解釈 <a class="ref" href="sec-stateAb.html#thm:gaugechain">15.1.11</a>）で使うのは (a)、(b)、(d)：(b) は、和に超距離の不等式を当てるため、(a) は、一段の割り切れ方の評価に使う。</p></li>
 <li><p>「弱い」：<span class="math inline">\(\mathrm{Ch}_1\)</span>（解釈 <a class="ref" href="sec-six-claims.html#def:composite-ch">7.3.2</a>）の元を、糊付けを展開して書き直すと、<span class="math inline">\(\mathrm{Ch}^{\mathrm{w}}\)</span> の元になる（解釈 <a class="ref" href="sec-connect.html#sub:thm:glued">14.2.34</a> の証明）。</p></li>
 </ul>
-<p>持ち上げの間で、何を合わせるか（何と何を合わせるかの表、持ち上げの組ごとの表、正規化が共通であること、<span class="math inline">\(W_j\)</span>、空間 <span class="math inline">\(S\)</span>、指標の等比の形）は、次の章の <a class="ref" href="sec-match-params.html#sec:match-params">9.2</a>。</p>
+<p>持ち上げの間で、何を合わせるか（何と何を合わせるかの表、持ち上げの組ごとの表、正規化が共通であること、<span class="math inline">\(W_j\)</span>、空間 <span class="math inline">\(S\)</span>、指標の等比の形）は、<a class="ref" href="part-design.html#part:design">9</a> の <a class="ref" href="sec-match-params.html#sec:match-params">9.2</a>。</p>
 
 <div class="pager"><span><a href="sec-lift-jet.html">← 6.2 持ち上げから jet へ</a></span><span><a href="sec-jet.html">6.4 jet の評価：持ち上げ一本の、大きさと割り切れ方 →</a></span></div></main></div></body></html>
