@@ -111,67 +111,59 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \end{center}
 %% END 0WWT
 
-\section*{前書き（書き直す前の、二つの文書の案内）}\label{sec:preface-rewrite}\addcontentsline{toc}{section}{前書き（書き直す前の、二つの文書の案内）}
-
-\subsection*{この文書について}
+\section*{この文書について}\label{sec:preface-rewrite}\addcontentsline{toc}{section}{この文書について}
 
 %% BLOCK id=NPRJ kind=link topic=guide,after-main-inequality
-%%   basis=reading collated=snap-20261205-1
-Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{主不等式}の証明を書く文書である。主不等式からリーマン予想までは、別の文書（主不等式からリーマン予想まで）にある。この文書に置くのは、主不等式の主張を読むのに要る所まで（$\mathrm{rem}$ を素数の和の剰余で書く等式。\ref{sec:MI-to-primes}）で、そこから $R_{q_0}(x)$ の片側の上界を出す所から先は、\bref{sec:rem-words} から始まる。
+%%   basis=reading collated=snap-20261207-7
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）を、読んで整理した記録である。\textbf{grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない}（元のリポジトリの README による）。この文書は、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
 %% END NPRJ
 
 %% BLOCK id=5VHH kind=prose role=summary topic=route
-%%   uses=FXLH basis=reading collated=snap-20261205-1
-\textbf{話の軸。}主不等式の証明は、一つの数 $W \ne 0$ についての積公式（各素点での大きさの対数の和が $0$）を使う。\textbf{積公式の各項を、互いに、うまく打ち消し合うように、上から評価する}ことで、意味のある不等式を出す。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である。この文書の、ほかの部分は、すべて、この一文の、どこかを受け持つ：どの数 $W$ か（\ref{sec:MI-product}。抽象的な形は \ref{sec:MI-abstract}）、なぜ、打ち消し合うか（第 II 部：\ref{part:tools}、\ref{part:design}）、各項を、何で評価するか（第 III 部：\ref{part:A}〜\ref{part:aux}）、何が残るか（\ref{sec:MI-cancel-remain}）。
+%%   uses=FXLH basis=reading collated=snap-20261207-7
+\textbf{話の軸。}証明は、\textbf{主不等式}（定理~\ref{thm:star}）を経る。主不等式からリーマン予想までは、素数の和の剰余の、片側の評価と、片側の判定法による（\ref{sec:main-to-rh}）。主不等式そのものは、一つの数 $W \ne 0$ についての積公式（各素点での大きさの対数の和が $0$）から出る：\textbf{積公式の各項を、互いに打ち消し合うように、上から評価する}。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である（\ref{part:assembly}）。
 %% END 5VHH
 
-%% BLOCK id=2THU kind=prose role=main topic=doc-principles
-%%   basis=reading collated=snap-20261205-1
-\textbf{この文書の原則。}
+%% BLOCK id=Q59P kind=link topic=guide
+%%   basis=reading collated=snap-20261207-7
+\textbf{構成。}二つの部と、付録でできている。番号は、「章.節.小節」の三段である。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{定理と定義の環境の中身は、Lean のコードを翻訳したものである。}Lean の宣言（定理の主張、定義の本体）を LLM（Claude）が読み、それに対応する形で、自然言語と数式に直した。人が、数学として自然な形に述べ直したものではない。見出しの次の行に、もとの Lean の宣言の名前と、ファイルの場所（リファクタリング中の写しの、\texttt{src} からの相対パス）を小さい字で書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。翻訳が正しいことを、人が一つずつ確かめたわけではない。確かなのは、Lean のコードの方である。
-\item \textbf{どう読むとよいか、なぜそうなっているかは、「解釈」の環境に書く。}こちらは、Lean の主張そのものではなく、書き手（Claude）の読みと、人とのやり取りで整理した見通しである。Lean に書かれていないことも書いてよく、推測を含む所は、解釈の中で「見立て」「推測」と断る。どこまで確かめたかを、箱の中の「確かさ」に書く。
-\item \textbf{Lean の事実の補足は、「注意」の環境に書く}（宣言の場所、仮定の違い、版の違い、docstring の引用、使い手を \texttt{grep} した結果）。
+\item \textbf{第一部　証明の大まかな流れ}：主張、証明の概略、定義と、その意図。誤差項とは何か（\ref{sec:error-term}）、設定と主不等式、主不等式からリーマン予想へ（\ref{sec:main-to-rh}）、主不等式が出る仕組み（\ref{part:assembly}。積公式、六つの項、六つの主張）、舞台（\ref{part:stage}）、テータ持ち上げたち（\ref{part:tools}）、辻褄を合わせるパラメータと、組み立て（\ref{part:design}）。
+\item \textbf{第二部　定理の証明の細部}：主不等式からリーマン予想への、証明の細部（\ref{sec:main-to-rh-proofs}）、六つの項と、根拠の定理（\ref{sec:MI-ground}）、六つの項の評価（\ref{part:A}、\ref{part:Ab}、\ref{part:B}、\ref{part:C}、\ref{part:twists}、\ref{part:aux}）。
+\item \textbf{付録}：記号の表（\ref{sec:symbols}）、調べた経過の記録（\ref{part:notes}）、発想の経緯（\ref{part:origin}）。
+\end{itemize}
+%% END Q59P
+
+%% BLOCK id=2THU kind=prose role=main topic=doc-principles
+%%   basis=reading collated=snap-20261207-7
+\textbf{書き方。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{定理と定義の環境の中身は、Lean の宣言を、LLM（Claude）が読んで、自然言語と数式に翻訳したものである。}人が、数学として自然な形に述べ直したものではない。翻訳が正しいことを、人が一つずつ確かめたわけではない。確かなのは、Lean のコードの方である。見出しの次の行に、もとの Lean の宣言の名前と、ファイルの場所を、小さい字で書く。
+\item \textbf{どう読むとよいか、なぜそうなっているかは、「解釈」に書く。}書き手（Claude）の読みと、人とのやり取りで整理した見通しで、推測を含む所は、そう断る。Lean の事実の補足は、「注意」に書く。
 \item 証明は、Lean の証明を読んだ範囲で、筋を書く。読んでいない所、注釈や調査の報告だけによる所は、そう書く。
 \end{itemize}
 %% END 2THU
 
-%% BLOCK id=Q59P kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-文書は、三つの部と、付録でできている。番号は、「章.節.小節」の三段である。調べた経過と、訂正の記録は、付録 A（\ref{sec:history}）にまとめた。
+%% BLOCK id=4PES kind=prose role=main topic=certainty-endgame
+%%   basis=reading collated=snap-20261207-7
+\textbf{対象の版。}証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。
 
-\noindent\textbf{第 I 部　筋}
-\begin{enumerate}[leftmargin=*,nosep]
-\item \textbf{主張と、不等式が出る仕組み}（\ref{part:assembly}）：主不等式、積公式の使い方と、抽象的な形（ひねり付きの格子の定理と、その Lean の層と部品）、六つの項、何が消えて、何が残るか。
-\item \textbf{舞台}（\ref{part:stage}）：データ、特別な素数、空間、保型形式、写像、量。当てはめ（抽象的な形との対応と、仮定 (H1)〜(H7) の実現を、表一つに。入力の記号）。
-\end{enumerate}
-\noindent\textbf{第 II 部　なぜ、打ち消し合うか}
-\begin{enumerate}[leftmargin=*,nosep,start=3]
-\item \textbf{テータ持ち上げたち}（\ref{part:tools}）：出てくる持ち上げ、そのデータ、定値の群、持ち上げから jet へ、$s_{\mathrm{fin}}$ が生まれる場所、jet の評価。
-\item \textbf{辻褄を合わせるパラメータ}（\ref{part:design}）：パラメータの三つの役目、何と何を合わせるか、量の勘定（超過、$p_N$、利得）、三つの特別な素数の役目、$m$ の役目（$m \approx \sqrt{x}$ の釣り合い、得と損、符号）、大きさの条件、素数の種類。組み立て（六つの段、数を入れた確認、評価の全体図）。
-\end{enumerate}
-\noindent\textbf{第 III 部　六つの項を、評価する}（頭に、番号の無い前置き「六つの項と、根拠の定理」（\ref{sec:MI-ground}）を置く）
-\begin{enumerate}[leftmargin=*,nosep,start=5]
-\item \textbf{短いベクトルの長さ（無限素点）}（\ref{part:A}）：上の列、シーソー恒等式、定理 A(a)。
-\item \textbf{短いベクトルの指数（有限素点）}（\ref{part:Ab}）：定理 A(b)、単因子の定理。
-\item \textbf{短いベクトルが張ること}（\ref{part:B}）：定理 B、ポアンカレ写像、平行移動した像。
-\item \textbf{体積の逆数 $F$}（\ref{part:C}）：$F$ とは何か、体積の等式、段 (1)〜(6)。本文は、以前の定理 C の形（印 \texttt{snap-20261204-1} で消えた）で書いてある所が、残っている。
-\item \textbf{良いひねり}（\ref{part:twists}）。
-\item \textbf{補うベクトル}（\ref{part:aux}）：補助の形式。
-\end{enumerate}
-\noindent\textbf{付録}：記録（\ref{part:notes}。調べた経過と、定義の形についての議論）、記号の表（\ref{sec:symbols}）、発想の経緯（\ref{part:origin}。著者の言葉から）。
-%% END Q59P
+Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写しの、印 \texttt{snap-20261207-7}（コミット \texttt{82ab43af5}、2026-12-07。全体のビルドと、五つの主定理の公理の検査を通った版）の時点に合わせてある。この写しは、設定のデータを途中の定理から外す、存在定理から選んでいた値を式で与える、などの書き換えの途中のものである。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある（主不等式から後の部分の変更点は、\ref{sec:app-changes}）。
+%% END 4PES
 
 %% BLOCK id=QZ62 kind=prose role=main topic=certainty
-%%   basis=reading collated=snap-20261207-5
-\begin{itemize}[leftmargin=*]
-\item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前は、リファクタリング中の版（印 \texttt{snap-20261207-5}）に在ることを、道具で確かめてある。この版も、設定のデータ $D$ を途中の定理から外す書き換えの、途中である。第 I 部・第 II 部（\ref{part:assembly}〜\ref{part:design}）の定理・定義の環境は、2026-12-07 に、この印の Lean の主張と、一件ずつ照らし直した（照らした印は、ブロックのタグの \texttt{collated=} に在る。Lean が一般の形の所は、一般の形を環境に、データへの当てはめを直後の解釈に書いた）。\textbf{第 III 部（\ref{part:A}〜\ref{part:aux}）は、章ごとに照らし直している途中で、前の印（\texttt{snap-20261204-1}）までの形（設定のデータ $D$ を引数に取る形）のまま書いてある所が残る。}いまの版では、その多くが、$D$ を取らず、要る性質を仮定に書いた、一般の形に替わっている。Lean の宣言が消えたものには、「印 \texttt{snap-20261204-1} で消えた」「印 \texttt{snap-20261205-1} で消えた」と、代わりを書いてある所がある（代わりは、作業の担当の対応表による）。
-\item \textbf{記号の表。}記号と、その定義の場所、Lean の名前は、付録の記号の表（\ref{sec:symbols}）にまとめた。
-\item \textbf{書き方。}定理・定義の環境の中は、Lean の主張の形で書く。人がどう考えるとよいかは、「解釈」の環境に書く。読んでいない所は、その場に書く。
-\item \textbf{古い呼び方。}第 III 部の本文には、もとの別々の文書の呼び方が、残っている所がある。「定理 A の部」は \ref{part:A} と \ref{part:Ab}、「定理 C の部」「下の側の評価の部」は \ref{part:C}、「ポアンカレ写像の部」は \ref{part:PM}、「良いひねりの部」は \ref{part:twists} のことである。第 III 部の「定理 C」は、以前の形（族 $y$ を仮定に取る定理。印 \texttt{snap-20261204-1} で消えた。\ref{sec:stateC}）のことである。
+%%   basis=reading collated=snap-20261207-7
+\textbf{いまの状態}（2026-12-07）。
+\begin{itemize}[leftmargin=*,nosep]
+\item この文書は、二つの文書（「主不等式からリーマン予想まで」と「主不等式の証明」）を、一つにまとめたものである。まとめた直後で、\textbf{ブロックを並べ直しただけ}の段階にある。同じ事柄の説明が、隣り合って二度出る所、「もう一つの文書」「第 II 部」「第 III 部」「付録」など、まとめる前の呼び方が、本文に残っている。
+\item 定理・定義の環境は、2026-12-07 に、全部の章で、Lean の主張と照らし直した（照らした印は、ブロックのタグに在る）。Lean が一般の形の所は、一般の形を環境に、データへの当てはめを、直後の解釈に書いた。
+\item Lean の証明まで読んだのは、\ref{sec:main-to-rh} と \ref{sec:main-to-rh-proofs} の主な定理の証明と、「Lean の本文を読んだ」と断ってある証明である。ほかの解釈と、「証明の筋」は、Lean の証明の各行とは、照らし合わせていない。
 \end{itemize}
 %% END QZ62
+
+%% BLOCK id=H4R5 kind=prose role=summary topic=symbols
+%%   basis=reading collated=snap-20261207-7
+\textbf{記号について。}記号と、その定義の場所、Lean の名前は、付録の記号の表（\ref{sec:symbols}）にまとめた。一つだけ、章によって書き方が違う：主不等式からリーマン予想への章（\ref{sec:error-term}〜\ref{sec:main-to-rh}、\ref{sec:main-to-rh-proofs}）では、素数 $d$ を動かす（片側の判定法）ので、剰余に $d$ を添えて $R_{d,q}$、$\lambda_{d,q}$、$c_{d,q}$ と書く。ほかの章では、$d$ を固定して $R_q$、$\lambda_q$、$c_q$ と書く。
+%% END H4R5
 
 %% BLOCK id=AE98 kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
@@ -179,74 +171,6 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \tableofcontents
 \bigskip
 %% END AE98
-
-\subsection*{この文書について}
-
-%% BLOCK id=4PES kind=prose role=main topic=certainty-endgame
-%%   basis=reading collated=snap-20261205-3
-\noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
-
-
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-7}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
-%% END 4PES
-
-%% BLOCK id=26ZZ kind=prose role=summary topic=doc-principles
-%%   basis=reading collated=snap-20261205-3
-\textbf{この文書の原則}は、主不等式の証明の文書と同じである（\bref{2THU}）。要点だけ書く：定理・定義の環境の中身は、Lean の宣言を LLM（Claude）が読んで、自然言語と数式に翻訳したもので、翻訳が正しいことを、人が一つずつ確かめたわけではない。見出しの次の行に、対応する Lean の宣言の名前と場所（上に書いた印の時点のもの）を、小さい字で書く。人がどう考えるとよいかは「解釈」の環境に、Lean の事実の補足は「注意」の環境に書く。解釈は、書き手の理解と推測を含む。
-
-\textbf{この文書で、Lean の証明まで読んだ所。}解釈と、「計算の筋」「証明の筋」と書いた所は、Lean の証明の各行とは照らし合わせていない。ただし、章「主不等式から、リーマン予想へ」の、補題~\ref{lem:rem}、系~\ref{cor:Rx}、命題~\ref{prop:int}、定理~\ref{thm:onesided}、定理~\ref{thm:criterion}、定理~\ref{thm:goal}、定理~\ref{thm:grh} の証明と、付録の多くの証明は、Lean の証明（照合の版）を読み、その段の順に合わせて書いた（それぞれの証明の頭に「Lean の証明の段の順に書く」と断ってある）。
-%% END 26ZZ
-
-%% BLOCK id=H4R5 kind=prose role=summary topic=symbols
-%%   basis=reading collated=snap-20261205-1
-\textbf{「主不等式の証明」の文書との関係。}主不等式（定理~\ref{thm:star}）の証明は、別の文書「主不等式の証明」に書いてある。用語と記号は、\bref{sec:symbols}（記号の表と、用語の対応の表）に合わせた（重さ $w$、$b$ の素点の集合 $\Phi_b$、非分裂の素数、$\pi_M$、素数 $p_N$ など）。ただし、この文書では素数 $d$ を動かす（片側の判定法）ので、剰余に $d$ を添えて $R_{d,q}$、$\lambda_{d,q}$、$c_{d,q}$ と書く。その文書では、$d$ を固定して $R_q$、$\lambda_q$、$c_q$ と書き、$R_q$ を「素数の和の、剰余」と呼ぶ。
-%% END H4R5
-
-%% BLOCK id=UA8E kind=prose role=pointer topic=route
-%%   basis=reading collated=snap-20261205-3
-\textbf{「主不等式の証明」の文書の章立て。}その文書の話の軸（一つの数 $W \ne 0$ についての積公式の各項を、打ち消し合うように上から評価して、不等式を出すこと）は、\bref{part:story}。その文書は、三つの部と付録からなる。
-\begin{itemize}[nosep]
-  \item 第 I 部「筋」：\brefs{part:story}（積公式と、抽象的な形を含む）、\brefs{part:stage}（当てはめを含む）。
-  \item 第 II 部「なぜ、打ち消し合うか」：\brefs{part:tools}、\brefs{part:design}（組み立てを含む）。
-  \item 第 III 部「六つの項を、評価する」：\brefs{sec:MI-ground}、\brefs{part:A}、\brefs{part:Ab}、\brefs{part:B}、\brefs{part:C}、\brefs{part:twists}、\brefs{part:aux}。
-  \item 付録：\brefs{part:notes}、\brefs{sec:symbols}、\brefs{part:origin}。
-\end{itemize}
-以前の呼び名の定理 A(a)、A(b)、B は、第 III 部の初めの三つの章（上界の側）、定理 C は、\brefs{part:C}（下界の側）にあたる。
-%% END UA8E
-
-%% BLOCK id=96MH kind=link topic=guide
-%%   basis=reading collated=snap-20261205-3
-\textbf{章立て。}本文は、主不等式からリーマン予想への導出である（章「誤差項とは何か」、章「Alpöge の証明の設定と主不等式」、章「主不等式から、リーマン予想へ」の三つ）。すでに知られている型の結果（窓の補題、データの存在、剰余のラプラス変換と留数、ランダウの補題、素数 $d$ の選び方）は、本文には主張だけを置き、証明は付録~\ref{sec:app-window}〜\ref{sec:choose-d-proof} に回した。付録~\ref{sec:app-views} は、片側の判定法の見方（解釈）。付録~\ref{sec:symbols-endgame} は、本文の記号の表。付録~\ref{sec:app-changes} は、もとのコードからの変更点のまとめ。最後の定理が、主不等式のほかに、$L$ 関数の非零性として何を使うか（$\operatorname{Re}s>1$ のオイラー積と、$s=1$ の一点での $L(1,\chi)\ne0$）は、章「主不等式から、リーマン予想へ」の節「何に依るか」に、照合の版について、まとめた。
-
-\tableofcontents
-%% END 96MH
-
-\subsection*{章の頭の案内（古い構成を説明している行）}\label{sec:old-guides}
-
-%% BLOCK id=V9PK kind=link topic=guide
-%%   basis=reading collated=snap-20261207-5
-\noindent\textbf{第 I 部　筋}（この章と、次の章）。\textbf{この章だけで、証明の骨組みが読める}ようにする：主不等式の主張（\ref{sec:MI-statement}）、証明の道筋（\ref{sec:MI-route}）、積公式と、抽象的な形（\ref{sec:MI-tool}。積公式の補題、理想の形 \ref{sec:MI-picture}、現実の形 \ref{sec:MI-abstract-partial}、Lean の四つの層 \ref{sec:MI-abstract-lean}、Lean の部品 \ref{sec:C-lattice}）、測る数 $W$ と六つの項（\ref{sec:MI-product}）、何が消えて、何が残るか（\ref{sec:MI-cancel-remain}）、なぜ $m$ 本か（\ref{sec:MI-why-m}）、$\mathrm{rem}$ と素数の和の剰余（\ref{sec:MI-to-primes}）、この先の読み方（\ref{sec:MI-reading-guide}）。記号の定義は、次の章（\ref{part:stage}）で、各項の評価の根拠は、第 III 部（\ref{part:A}〜\ref{part:aux}）でする。この章では、記号が何を表す量かを、出てきた所で一言だけ言う。名前と役目だけを見ればよい。
-
-\noindent\textbf{焦点のディレクトリ}：\texttt{MainProof/MainInequality}（組み立て）、\texttt{NumberTheory/ProductFormula}（積公式と、ひねり付きの格子）。
-%% END V9PK
-
-%% BLOCK id=8WWB kind=link topic=guide
-%%  basis=reading collated=snap-20261207-5
-\noindent\textbf{第 II 部　なぜ、打ち消し合うか}（この章と、次の章）。積公式の各項が、互いに打ち消し合うのは、そうなるように、テータ持ち上げたちを用意してあるからである。この章は、\textbf{持ち上げ一本の中で、何が強いられるか}：出てくる持ち上げ（\ref{sec:lifts-overview}）、持ち上げから jet へ（\ref{sec:lift-jet}。定値の群）、持ち上げのデータ（\ref{sec:lifts-data}）、持ち上げ一本の jet の評価と、知りたい量 $s_{\mathrm{fin}}$ が生まれる場所、上と下の勘定（\ref{sec:jet}）。次の章は、\textbf{持ち上げの間で、何を合わせるか}。
-
-\noindent\textbf{焦点のディレクトリ}（設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{AutomorphicTheory/ThetaLift}（持ち上げ、反復持ち上げ、シーソー恒等式）、\texttt{AutomorphicTheory/ThetaFunction}（jet の評価）、\texttt{AutomorphicTheory/Weil}（ヴェイユ表現）。
-%% END 8WWB
-
-%% BLOCK id=ZDLD kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-\begin{interpretation}[第 II 部と第 III 部は、何を受け持つか]\label{int:MI-outline}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{第 II 部：なぜ、打ち消し合うように作れるか。}出てくる持ち上げと、そのデータ、jet（\ref{part:tools}）。何と何を合わせるか、$m \approx \sqrt{x}$ の釣り合い、素数の種類（\ref{part:design}）。
-\item \textbf{第 III 部：六つの項の評価。}\ref{sec:MI-product} の表の欄と、章の対応：$y$ の無限素点は \ref{part:A}（定理 A(a)）と \ref{part:B}（定理 B）、$y$ の有限素点は \ref{part:Ab}（定理 A(b)）、$F$ は \ref{part:C} と \ref{part:twists}（良いひねり）、$z$ は \ref{part:aux}。
-\end{itemize}
-証明の道筋は、\ref{sec:MI-route}（解釈~\ref{int:MI-route}）。
-\end{interpretation}
-%% END ZDLD
 
 \part{証明の大まかな流れ}
 

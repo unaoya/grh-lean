@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-main-to-rh.html">3 主不等式から、リーマン予想へ</a></div>
 <h2 id="s-3-4"><span class="secno" data-lv="1">3.4</span> 入力：極の型、ランダウの補題、<span class="math inline">\(d\)</span> の選び方</h2>
 <p>ここから後は、剰余の上からの評価から、<span class="math inline">\(L\)</span> 関数の零点が無いことを出す。片側の判定法（定理 <a class="ref" href="s-3-5.html#thm:criterion">3.5.1</a>）の材料を三つ、主張だけ述べる：剰余のラプラス変換は <span class="math inline">\(L\)</span> 関数の零点に極を持つこと（補題 <a class="ref" href="#lem:polar">3.4.3</a>）、ランダウの補題（補題 <a class="ref" href="#lem:landau">3.4.6</a>）、素数 <span class="math inline">\(d\)</span> の選び方（補題 <a class="ref" href="#lem:choose-d">3.4.8</a>）。留数の符号の読み（解釈 <a class="ref" href="#rem:residue-sign">3.4.5</a>）は、判定法の筋の要なので、ここに置く。</p>
-<h3 id="zztok608zz-極の型と剰余の留数"><span class="secno" data-lv="2">3.4.1</span> 極の型と、剰余の留数</h3>
+<h3 id="zztok532zz-極の型と剰余の留数"><span class="secno" data-lv="2">3.4.1</span> 極の型と、剰余の留数</h3>
 <div class="env def" data-num="3.4.1" id="def:polar"><p class="env-head"><span class="env-name">定義 3.4.1</span><span class="env-title">（極の型）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/Analysis/General/Analysis/LaplaceResidues.lean#L41"><code>HasLaplaceResidues</code></a><br>Lean の場所：<span class="src">Foundations/Analysis/General/Analysis/LaplaceResidues.lean:41</span></p>
@@ -58,7 +58,7 @@
 </ul>
 <p><strong>(4) 素数の多い・少ないで言うと（見立て）。</strong>（書き手の読み。明示公式は Lean に無く、確かめていない。また、囲みの式（解釈 <a class="ref" href="s-1-2.html#int:R-tail">1.2.11</a>。この重みの素数定理を認めた読み）に依る。）<span class="math inline">\(R_{d,q}\)</span> の上からの評価は、囲みの式 <span class="math inline">\(R_{d,q}(x)=-\int_x^\infty(A_{d,q}(y)-y/\varphi(q))\,y^{-2}\,dy\)</span> で読めば、「<span class="math inline">\(x\)</span> より先の、重み付きの素数の数え上げが、期待値より足りなすぎない」という評価である。ひねっていない <span class="math inline">\(L(s,\psi)\)</span> の実の零点 <span class="math inline">\(s_0\in(\beta,1)\)</span> は、<span class="math inline">\(A_{d,q}\)</span> に素数を減らす向きの項 <span class="math inline">\(-x^{s_0}/(\varphi(q)s_0)\)</span> を足し、<span class="math inline">\(R_{d,q}\)</span> には正の項 <span class="math inline">\(x^{s_0-1}/(\varphi(q)s_0(1-s_0))\)</span> を足すので、上からの評価に引っかかる（見える）。ひねった <span class="math inline">\(L(s,\psi\chi_K)\)</span> の実の零点は、重み <span class="math inline">\(-\chi_K\)</span> の側から来るので、素数を増やす向きに働き、<span class="math inline">\(R_{d,q}\)</span> には負の項を足すので、上からの評価に引っかからない（見えない）。</p>
 </div>
-<h3 id="zztok639zz-ランダウの補題"><span class="secno" data-lv="2">3.4.2</span> ランダウの補題</h3>
+<h3 id="zztok563zz-ランダウの補題"><span class="secno" data-lv="2">3.4.2</span> ランダウの補題</h3>
 <div class="env thm" data-num="3.4.6" id="lem:landau"><p class="env-head"><span class="env-name">補題 3.4.6</span><span class="env-title">（ランダウの補題）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/Analysis/General/Analysis/LaplaceResidues.lean#L63"><code>HasLaplaceResidues.eq_zero_of_eventually_le</code></a><br>Lean の場所：<span class="src">Foundations/Analysis/General/Analysis/LaplaceResidues.lean:63</span></p>
@@ -74,7 +74,7 @@
 <div class="env ex" data-num="3.4.7"><p class="env-head"><span class="env-name">注意 3.4.7</span><span class="env-title">（素性）</span></p>
 <p>補題の <span class="math inline">\(\mathcal{E}\)</span> は、極の型の一般の関数で、剰余に限らない。既知の結果で、置き場所は Lib（<span class="src">Lib/Analytic/Landau.lean</span>）。Lean の注釈による：“Known result: Landau’s lemma on Dirichlet integrals of one sign.” Montgomery–Vaughan, Multiplicative Number Theory I, 2007, Lemma 15.1（Widder, The Laplace Transform, 1941, II Thm 5b）。ここでの形は、非負の係数のディリクレ級数についての古典的な形ではなく、極の型の関数の、片側の評価についての形である（解釈 <a class="ref" href="sec-app-landau.html#int:landau">8.9.1</a>）。証明の筋は、付録 <a class="ref" href="sec-app-landau.html#sec:app-landau">8.9</a>「ランダウの補題」に在る。Lean の変数 <code>E</code>、<code>r</code> は、この文書の <span class="math inline">\(\mathcal{E}\)</span>、<span class="math inline">\(\mathrm{res}\)</span> である。</p>
 </div>
-<h3 id="zztok647zz-素数-d-の選び方"><span class="secno" data-lv="2">3.4.3</span> 素数 <span class="math inline">\(d\)</span> の選び方</h3>
+<h3 id="zztok571zz-素数-d-の選び方"><span class="secno" data-lv="2">3.4.3</span> 素数 <span class="math inline">\(d\)</span> の選び方</h3>
 <div class="env thm" data-num="3.4.8"><p class="env-head"><span class="env-name">補題 3.4.8</span><span class="env-title">（素数 <span class="math inline">\(d\)</span> の選び方）</span></p>
 <p><span class="anchor" id="lem:choose-d"></span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/QuadraticTwist.lean#L600"><code>exists_prime_entireL_quadTwist_ne_zero</code></a><br>Lean の場所：<span class="src">NumberTheory/DirichletL/QuadraticTwist.lean:600</span></p>
