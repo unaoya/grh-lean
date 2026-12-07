@@ -3433,6 +3433,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - **Mathlib で置き換えられそうな 4 件**（`exists_isPrimitive_changeLevel_eq`、`laplace_pow`、`integrableOn_and_integral_pow_mul_exp_neg_mul`、`LSeriesHasSum_mul_vonMangoldt`）は、Mathlib に合わせる案（`DVR`・`valRingCp` と同じ形）に加える。
 - 進め方：名前空間の付け替え（`rename_namespace.py`）とフォルダの移動（`move_modules.py`）を、一つの波で。対応表を先に、文書役に見せる（endgame の文書が、ここの定理を名前で引くので、文書の側の付け替えの元にする）。格子の波（波 5）と、Data の組み直しとは、別の波に。
 
+### 最後の定理から届かない宣言：決定（2026-12-07。文書役。利用者の決定。一覧は `study/private/par/for-main/UNREACHABLE_20261207.md`／`.tsv`。印 snap-20261207-2 の版）
+
+1. **残す値打ちの在るもの（判断した 47 件と、それだけが使う補助）は、独立のディレクトリ `src/Unused/` へ**。中は、元の主題に合わせて。`Unused` は七つの層を読んでよく、七つの層と `Main` は `Unused` を読まない。全体のビルドと検査に含める。**`Unused` の中は、直しの対象にしない。**
+   - 例外：`PadicHodge.OC_eq_padicComplexInt`・`NumberFields.valRingCp_eq_padicComplexInt` は移さない（Mathlib に合わせる作業の材料。合わせた後は要らなくなる）。
+2. **消す**：値が決まる版 18 件（`hermiteFin`・`QZ.finiteExtension`・`firstArchApproximation`・`fieldSkewElement`・`liftLocalFamily`・`wittTransport`・`colengthExponent` と `_spec`）、`NormalFormExamples` の 5 件、`TruncatedEdgeColength` の 4 件（作業の途中のものでないことを、監視の記録で確かめてから）、格子の一般の版 2 件と鎖 6 件（夜の直しで置き換わったことを確かめてから）、一覧で「消す」の 96 件（`ChainGramForms` の古い版は、B がもう片付けた分を除く）。
+3. **simp 属性の無い rfl の書き換え補題 17 件**：対象が一般の定義なら `@[simp]` を付けて残す。証明の途中の構成なら消す。
+4. **定義に付く基本の simp 補題 61 件、誤検出 183 件**：残す。
+5. これからも：使わないが残す値打ちの在るもの → `Unused`、使わず値打ちの無いもの → 消す。一覧を利用者に見せてから。
+
+**進め方**：一覧は、最新の印で、文書役が数え直す（夜のあいだに、宣言が動いた）。行き先の表（宣言 → `Unused/…` のファイル／消す）を作って、波として。順は、格子の波（波 5）→ 解析の名前空間の波 → Data の組み直し → この波。消す分は、主題ごとにまとめて、全体のビルドで確かめる。lakefile に `Unused` を足すのは、監視。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
