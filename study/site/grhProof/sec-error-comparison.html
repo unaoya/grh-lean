@@ -53,12 +53,12 @@
 <li><p><strong>同値ではなく、使う向きは一方だけ。</strong>はじめの二つは同値だが、三つ目では「零点の位置 <span class="math inline">\(\Rightarrow\)</span> 誤差の評価」の向きしか、そのままでは言えない（式 <a class="ref" href="sec-error-alpoge.html#eq:Aerr">(2)</a> の後）。Alpöge の証明で使うのは、逆の「誤差の評価 <span class="math inline">\(\Rightarrow\)</span> 零点が無い」の向きである（<a class="ref" href="#sec:error-diff3">1.3.3</a>）。その向きが言える理由も、解釈 <a class="ref" href="sec-criterion-inputs.html#rem:residue-sign">3.5.5</a>。</p></li>
 </ol>
 <p>以下の三つの小節で、一つずつ述べる。</p>
-<h3 id="zztok113zz-違い-1指数が-1-下がる"><span class="secno" data-lv="2">1.3.1</span> 違い 1：指数が <span class="math inline">\(1\)</span> 下がる</h3>
+<h3 id="zztok124zz-違い-1指数が-1-下がる"><span class="secno" data-lv="2">1.3.1</span> 違い 1：指数が <span class="math inline">\(1\)</span> 下がる</h3>
 <p><span class="anchor" id="sec:error-diff1"></span></p>
 <div class="env ex" data-num="1.3.1" id="int:exponent-drop"><p class="env-head"><span class="env-name">解釈 1.3.1</span><span class="env-title">（指数が <span class="math inline">\(1\)</span> 下がる）</span></p>
 <p> 剰余を、<span class="math inline">\(x\)</span> より先の誤差の積分として読む式（解釈 <a class="ref" href="sec-error-alpoge.html#int:R-tail">1.2.9</a> の囲みの式） <span class="math display">\[R_{d,q}(x) = -\int_x^\infty \frac{A_{d,q}(y) - y/\varphi(q)}{y^2}\,dy\]</span> で読むと、<span class="math inline">\(A_{d,q}(y) - y/\varphi(q) = O(y^\beta)\)</span>（<span class="math inline">\(\beta&lt;1\)</span>）なら <span class="math display">\[|R_{d,q}(x)| \le \int_x^\infty O(y^{\beta})\,y^{-2}\,dy = O(x^{\beta-1})\]</span> である（重み <span class="math inline">\(1/y^2\)</span> で、指数が一つ下がる）。この仮定のもとでは、積分 <span class="math inline">\(\int_1^\infty(A_{d,q}(y)-y/\varphi(q))\,y^{-s-1}\,dy\)</span> が <span class="math inline">\(\operatorname{Re}s&gt;\beta\)</span> で収束して連続なので、囲みの式は、素数定理を別に認めなくても成り立つ（書き手の計算。Lean では確かめていない）。だから、ふつうの数え上げで <span class="math inline">\(\sqrt x\)</span> 程度の誤差、つまり GRH にあたるのは <span class="math display">\[R_{d,q}(x) = O(x^{-1/2+\varepsilon})\]</span> である。</p>
 </div>
-<h3 id="zztok117zz-違い-2主不等式から出るのは片側の評価"><span class="secno" data-lv="2">1.3.2</span> 違い 2：主不等式から出るのは、片側の評価</h3>
+<h3 id="zztok128zz-違い-2主不等式から出るのは片側の評価"><span class="secno" data-lv="2">1.3.2</span> 違い 2：主不等式から出るのは、片側の評価</h3>
 <p><span class="anchor" id="sec:error-diff2"></span></p>
 <p>Alpöge の証明が示すのは、<a class="ref" href="#sec:error-diff1">1.3.1</a> の終わりの評価 <span class="math inline">\(R_{d,q}(x) = O(x^{-1/2+\varepsilon})\)</span> のうち、上からの半分だけである。これが、主不等式と零点とをつなぐ要の主張である。先に述べておく（定理 <a class="ref" href="sec-onesided.html#thm:onesided">3.4.5</a> の再掲。証明は <a class="ref" href="sec-proof-onesided.html#sec:proof-onesided">10.4</a>）。</p>
 <div class="onesidedthm">
@@ -73,7 +73,7 @@
 </ul>
 <p>二つは、同じ不等式の二つの見方である：この読みでは、<span class="math inline">\(c_{d,q_0}\)</span> は <span class="math inline">\(1\)</span> から <span class="math inline">\(\infty\)</span> までの誤差の平均なので、「<span class="math inline">\(x\)</span> までの和が、期待値を超えすぎない」ことと、「<span class="math inline">\(x\)</span> より先の誤差が、平均として、負になりすぎない」ことは、同じことになる。</p>
 </div>
-<h3 id="zztok129zz-違い-3片側の評価から零点が無いことへ"><span class="secno" data-lv="2">1.3.3</span> 違い 3：片側の評価から、零点が無いことへ</h3>
+<h3 id="zztok140zz-違い-3片側の評価から零点が無いことへ"><span class="secno" data-lv="2">1.3.3</span> 違い 3：片側の評価から、零点が無いことへ</h3>
 <p><span class="anchor" id="sec:error-diff3"></span></p>
 <p>片側の評価 <span class="math inline">\(R_{d,q}(x) \le x^{\beta-1}\)</span>（<span class="math inline">\(\beta\)</span> は誤差の指数にあたる。解釈 <a class="ref" href="#int:exponent-drop">1.3.1</a>）から、零点の無い領域を出すのが、片側の判定法（定理 <a class="ref" href="sec-criterion.html#thm:criterion">3.6.1</a>）である。材料は、ランダウの補題（補題 <a class="ref" href="sec-criterion-inputs.html#lem:landau">3.5.6</a>）と、素数 <span class="math inline">\(d\)</span> の選び方（補題 <a class="ref" href="sec-criterion-inputs.html#lem:choose-d">3.5.8</a>）。片側の評価で足りる理由と、片側の評価から見えない零点の扱いは、解釈 <a class="ref" href="sec-criterion-inputs.html#rem:residue-sign">3.5.5</a>。判定法の仮定が、類 <span class="math inline">\(d\equiv d_0\pmod{q_0}\)</span>（<span class="math inline">\(d_0\)</span> は、<span class="math inline">\(q_0\)</span> と素な自然数）のすべての素数 <span class="math inline">\(d\)</span> についての評価である理由は、解釈 <a class="ref" href="sec-criterion.html#int:criterion-shape">3.6.3</a>、片側の評価を入れて定理 <a class="ref" href="sec-nonvanishing-rh.html#thm:goal">3.7.1</a> を出す筋は、解釈 <a class="ref" href="sec-criterion.html#int:criterion-goal">3.6.5</a>（法を上げ下げして定理 <a class="ref" href="sec-nonvanishing-rh.html#thm:grh">3.7.2</a> にする所は、解釈 <a class="ref" href="sec-nonvanishing-rh.html#int:raise-level">3.7.3</a>）。</p>
 
