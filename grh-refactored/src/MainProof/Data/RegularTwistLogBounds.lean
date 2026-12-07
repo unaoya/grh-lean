@@ -4,6 +4,7 @@ public import KeyTheorems.GoodTwists.RegularFamily.LocalExponents
 public import KeyTheorems.GoodTwists.RegularFamily.SelmerHypothesesData
 public import MainProof.Data.ChosenLevel
 public import MainProof.Data.ChosenResidueGroupOrders
+public import MainProof.Data.Defs
 
 /-!
 # Logarithmic allowances for regular twists

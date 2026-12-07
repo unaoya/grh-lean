@@ -5,6 +5,8 @@ public import KeyTheorems.ChainVolume.ChainDeterminants.TriangleLifts
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import MainProof.Data.FirstTriangleLift
 public import MainProof.Data.GridTriangleCharacters
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # The first arrow of the lower-bound grid

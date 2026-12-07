@@ -49,30 +49,43 @@ noncomputable def pairLiftLogError {E n : Type} [Field E] [CMType E] [WeilData E
     [Fintype n] [DecidableEq n] (Y : LValueData E n) (k : ℕ) : ℝ :=
   log (Fintype.card (WeylIndex n Y.descentPair.columnCount)) + log ‖Y.u1Char⁻¹.L Y.places k‖
 
-/-- The partial (L)-value is nonzero for (k ge 2). Its logarithm bounds the error from below,
-and for a zero weight the Weyl dimension is one, giving the corresponding upper bound. -/
-lemma ThetaLift.pairLiftLogError_spec {E n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] (Y : ThetaLift.LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
+private lemma inverseHeckeLValue_ne_zero_and_abs_log_norm_le {E n : Type}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
     Y.u1Char⁻¹.L Y.places k ≠ 0 ∧
-      -pairLiftEulerLogBound E k ≤ pairLiftLogError Y k ∧
-        ((∀ τ : InfinitePlace E, Y.rowLength τ = 0) →
-          pairLiftLogError Y k ≤ pairLiftEulerLogBound E k) := by
-  let ℓ : ℂ := Y.u1Char⁻¹.L Y.places k
-  let d : ℕ := card (WeylIndex n Y.descentPair.columnCount)
-  have hd_pos : 0 < d := NeZero.pos _
-  obtain ⟨hℓ_ne : ℓ ≠ 0, h_log⟩ :=
-    eulerProd_ne_zero_and_abs_log_norm_le Y.hasWeight.inv.isHeckeOfType.norm_heckeCoeff_le
-      (σ := (k : ℝ)) (by exact_mod_cast hk) le_rfl
-  obtain ⟨h_log_ge, h_log_le⟩ :
-      -pairLiftEulerLogBound E k ≤ log ‖ℓ‖ ∧ log ‖ℓ‖ ≤ pairLiftEulerLogBound E k :=
-    abs_le.1 h_log
-  refine ⟨hℓ_ne, ?_, fun h_zero ↦ ?_⟩
-  · change -pairLiftEulerLogBound E k ≤ log d + log ‖ℓ‖
-    linarith [log_natCast_nonneg d]
-  · have hd_le : d ≤ 1 := card_le_one_iff.2 fun _ _ ↦
-      linearIndependent_nablaBasis (R := ℂ).injective (by simp [Exchange.nablaBasis_eq_one, h_zero])
-    change log d + log ‖ℓ‖ ≤ _
-    simpa [hd_le.antisymm hd_pos] using h_log_le
+      |log ‖Y.u1Char⁻¹.L Y.places k‖| ≤ pairLiftEulerLogBound E k :=
+  eulerProd_ne_zero_and_abs_log_norm_le Y.hasWeight.inv.isHeckeOfType.norm_heckeCoeff_le
+    (σ := (k : ℝ)) (by exact_mod_cast hk) le_rfl
+
+/-- The partial inverse-character Hecke value of the lift data is nonzero at `k ≥ 2`. -/
+lemma ThetaLift.inverseHeckeLValue_pairLift_ne_zero {E n : Type}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
+    Y.u1Char⁻¹.L Y.places k ≠ 0 :=
+  (inverseHeckeLValue_ne_zero_and_abs_log_norm_le Y hk).1
+
+/-- The log of the Weyl dimension is nonnegative, so the negative Euler log bound
+bounds the pair-lift log error from below. -/
+lemma ThetaLift.neg_pairLiftEulerLogBound_le_pairLiftLogError {E n : Type}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
+    -pairLiftEulerLogBound E k ≤ pairLiftLogError Y k :=
+  (abs_le.1 (inverseHeckeLValue_ne_zero_and_abs_log_norm_le Y hk).2).1.trans
+    (le_add_of_nonneg_left (log_natCast_nonneg _))
+
+/-- When the row lengths vanish, the Weyl dimension is one and the Euler log bound
+bounds the pair-lift log error from above. -/
+lemma ThetaLift.pairLiftLogError_le_pairLiftEulerLogBound_of_rowLength_eq_zero {E n : Type}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k)
+    (h_zero : ∀ τ : InfinitePlace E, Y.rowLength τ = 0) :
+    pairLiftLogError Y k ≤ pairLiftEulerLogBound E k := by
+  have h_card : card (WeylIndex n Y.descentPair.columnCount) = 1 := by
+    refine le_antisymm (card_le_one_iff.2 fun _ _ ↦ ?_) (Nat.succ_le_of_lt (NeZero.pos _))
+    exact linearIndependent_nablaBasis (R := ℂ).injective
+      (by simp [Exchange.nablaBasis_eq_one, h_zero])
+  simpa only [pairLiftLogError, h_card, Nat.cast_one, log_one, zero_add] using
+    (abs_le.1 (inverseHeckeLValue_ne_zero_and_abs_log_norm_le Y hk).2).2
 
 /-- The constant term in the logarithm of the squared norm of the pair lift. -/
 noncomputable def ThetaLift.pairLiftLogConstant {E : Type} [Field E] [CMType E]
@@ -82,21 +95,22 @@ noncomputable def ThetaLift.pairLiftLogConstant {E : Type} [Field E] [CMType E]
 /-- The squared norm of a pair lift of rank `2 * k` with `2 ≤ k` and no twist places is nonzero.
 Its logarithm is the constant for the rank and level places, plus the Weyl and (L)-value error
 and the sum of the logarithms of the row-length factorials. -/
-private lemma ThetaLift.pairLiftLogConstant_spec {E : Type} [Field E] [CMType E] [WeilData E] (n : Type)
-    [Fintype n] [DecidableEq n] (S : LevelPlaces E) (hS : IsEmpty S.TwistIndex) :
-    ∀ (Y : LValueData E n) (k : ℕ), Y.toLevelPlaces = S → card n = 2 * k → 2 ≤ k →
-      inner ℂ Y.pairLift Y.pairLift ≠ 0 ∧
-        log ‖inner ℂ Y.pairLift Y.pairLift‖ =
-          pairLiftLogConstant n S + pairLiftLogError Y k +
-            ∑ τ : InfinitePlace E, log (Y.rowLength τ).factorial := by
+private lemma ThetaLift.inner_pairLift_self_ne_zero_and_log_norm_eq_of_isEmpty_twistIndex {E : Type} [Field E] [CMType E] [WeilData E] (n : Type)
+    [Fintype n] [DecidableEq n] (S : LevelPlaces E) (hS : IsEmpty S.TwistIndex)
+    (Y : LValueData E n) (k : ℕ) (h_places : Y.toLevelPlaces = S)
+    (h_card : card n = 2 * k) (hk : 2 ≤ k) :
+    inner ℂ Y.pairLift Y.pairLift ≠ 0 ∧
+      log ‖inner ℂ Y.pairLift Y.pairLift‖ =
+        pairLiftLogConstant n S + pairLiftLogError Y k +
+          ∑ τ : InfinitePlace E, log (Y.rowLength τ).factorial := by
+  subst S
   let C := pairLiftVolumeFactor E n
-  let unitsCard : ℕ := ∏ i : S.ChosenIndex, ((S.chosenPlace i).q - 1)
-  rintro Y k rfl h_card hk
+  let unitsCard : ℕ := ∏ i : Y.ChosenIndex, ((Y.chosenPlace i).q - 1)
   let ℓ : ℂ := Y.u1Char⁻¹.L Y.places k
   let d : ℕ := card (WeylIndex n Y.descentPair.columnCount)
   have h_unitsCard_pos : 0 < unitsCard := by simp [unitsCard]
   have hd_pos : 0 < d := NeZero.pos _
-  have hℓ_ne : ℓ ≠ 0 := (pairLiftLogError_spec Y hk).1
+  have hℓ_ne : ℓ ≠ 0 := inverseHeckeLValue_pairLift_ne_zero Y hk
   obtain ⟨hC_ne, h_inner⟩ : C ≠ 0 ∧ inner ℂ Y.pairLift Y.pairLift =
       C * unitsCard * hookNumber Y.descentPair.columnCount (rankAt fun _ ↦ n) * d * ℓ *
         (∏ i : Y.TwistIndex, (Y.twistPlace i).q : ℕ) ^ (card n - 1) :=
@@ -130,7 +144,6 @@ private lemma exists_common_log_norm_term_atLevel
   obtain ⟨a, ha_pos : 0 < a, h_conj⟩ :=
     LValueData.exists_norm_map_inner_jetScaledPairLift_eq_mul n places h_no_twist σ
   let c := pairLiftLogConstant n places
-  have h_size := pairLiftLogConstant_spec n places h_no_twist
   let vacuumFactor : ℝ := ‖σ (‖P.vacuumScale s ^ card n‖ ^ 2 : ℝ)‖
   have h_vacuumFactor_pos : 0 < vacuumFactor := by simp [vacuumFactor]
   refine ⟨log vacuumFactor + log a + c, fun p H h_unramified ↦ ?_⟩
@@ -143,7 +156,8 @@ private lemma exists_common_log_norm_term_atLevel
       (√(P.bigOmega s))⁻¹ ^ (2 * p.rowLengthSum) * a * N := h_conj X p.z rfl H.1
   let r := pairLiftLogError Y p.z
   obtain ⟨h_ne, h_log : log N = c + r + ∑ τ : P.Φ s, log (Y.rowLength τ).factorial⟩ :=
-    h_size Y p.z rfl H.1 H.2
+    inner_pairLift_self_ne_zero_and_log_norm_eq_of_isEmpty_twistIndex
+      n places h_no_twist Y p.z rfl H.1 H.2
   have hN_pos : 0 < N := norm_pos_iff.2 h_ne
   have h_norm_pi : ‖star (generator : ℂ)‖ ^ 2 = (M : ℝ) :=
     norm_embedding_sq_of_mul_star_eq_natCast (ComplexEmbedding.conjugate P.K.val.toRingHom)

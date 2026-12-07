@@ -50,7 +50,7 @@ The ranks `m`, `r`, the exponent `s` and the field come from `x`. The places of 
 The primes
 `p₀`, `p₁` and `N` come from windows for primes in progressions, the element of norm `p₀ p₁` from
 a pigeonhole argument in the class group of `K`, and the element of norm `N` from a sum of two
-squares. The windows are those of `exists_prime_modEq_one_log_mem`, a consequence of the
+squares. The windows are those of `Nat.exists_prime_modEq_one_log_mem_Icc`, a consequence of the
 Siegel–Walfisz theorem. That lemma needs an upper bound for the start of a window, so the upper
 bound for `log N₋` is used as well.
 -/
@@ -175,7 +175,7 @@ theorem AdmissibleData.eventually_exists_data_with_common_place_ratio (P : Param
   have hW : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (ε / 6)) atTop atTop :=
     (tendsto_rpow_atTop (by positivity)).comp tendsto_natCast_atTop_atTop
   filter_upwards [P.largeScaleRank_spec hε hε_lt,
-    hW.eventually (exists_prime_modEq_one_log_mem _ (n + 7) h_four),
+    hW.eventually (Nat.exists_prime_modEq_one_log_mem_Icc _ (n + 7) h_four),
     AdmissibleData.eventually_exists_data_of_isAdmissibleData P hε hε_lt, eventually_ge_atTop 1]
     with x hx h_window h_data hx_one
   obtain ⟨m, r, s, T, h_card, h_exists⟩ := hx.exists_isAdmissibleData h_window

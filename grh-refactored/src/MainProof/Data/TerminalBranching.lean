@@ -1,11 +1,14 @@
 module
 
-public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.PrimeLosses
 public import AutomorphicTheory.ThetaLift.UpperRow.ColumnLiftData
 public import MainProof.Data.LiftTowerGrading
-public import MainProof.Data.Sizes.Magnitudes
+public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.WeightParameters
 public import Representations.SchurModule.GLn.Branching.IntegralMap
+public import MainProof.Data.Defs
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LiftIndices
 
 /-!
 ## Relation to the literature

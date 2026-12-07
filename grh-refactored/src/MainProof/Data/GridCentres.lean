@@ -5,6 +5,9 @@ public import AutomorphicTheory.Weil.YoungDiagram.Parameters.CentreSystem
 public import Representations.DiscreteSeries.YoungDiagram.Parameters.GridBlocks
 public import AutomorphicTheory.Weil.YoungDiagram.Parameters.GridCentres
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.GridCentres
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Centres and parameter correspondence along grid steps

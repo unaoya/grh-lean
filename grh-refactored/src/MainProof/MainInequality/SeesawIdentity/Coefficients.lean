@@ -7,9 +7,8 @@ import AutomorphicTheory.ThetaLift.Seesaw.StageCuts
 import AutomorphicTheory.ThetaLift.Seesaw.SplitLatticeVanishing
 import AutomorphicTheory.ThetaLift.Seesaw.AdaptedPairInvariance
 import AutomorphicTheory.ThetaLift.Seesaw.ChainPeriods
-public import MainProof.Data.LevelPrimes
-public import MainProof.Data.LiftColumnCounts
-public import MainProof.Data.GeneratorPlaces
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.PrimeLosses
 public import MainProof.Data.RowChain
 
 public import MainProof.Data.ProjectedPoincare
@@ -37,14 +36,10 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Chose
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.TwoSplitPrimeIdealNorm
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
-public import MainProof.Data.TwistLevelPlaces
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
 public import MainProof.Data.GradedLiftSpaces
@@ -63,14 +58,12 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Scala
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
@@ -103,6 +96,12 @@ public import MainProof.MainInequality.SeesawTerminalRestriction
 public import AutomorphicTheory.ThetaLift.Seesaw.UnfoldingStages
 public import AutomorphicTheory.ThetaLift.UpperRow.RamifiedLiftVanishing
 public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.LiftCharacters
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.WeightParameters
 
 /-! # The standard coefficients of the lower seesaw chain -/
 

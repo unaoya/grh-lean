@@ -11,6 +11,7 @@ public import Representations.DiscreteSeries.YoungDiagram.General.GridMatching
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import AutomorphicTheory.ThetaLift.Chains.LiftCharacters
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
+public import AutomorphicTheory.ThetaLift.Weil.DiagonalPeterssonPairings
 public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixChains
 public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts
 public import Representations.SchurModule.YoungDiagram.General.TowerWeights
@@ -391,42 +392,6 @@ open Space
 namespace ThetaLift
 
 open Space
-
-section LinePeriod
-
-variable {E n n' : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
-  [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-  {s : n → ℤˣ} {t : n' → ℤˣ} {S : Space E n s} {T : Space E n' t}
-  {k : Bool → GInf E s → ℂ} {d : Bool} {k' : GInf E t → ℂ}
-
-/-- `diagonalLinePeriod … q g y φ = ∫ x, y x * φ (G.reindex e h_sign (G.sum (x, 1, q)) * (g, 1))`
-over the quotient of the smaller group. The height estimate comes from the orthogonal sum
-and its reindexing. -/
-def diagonalLinePeriod (hK : IsConjKernelPair k) (line : Unit → ℤˣ)
-    (e : n ⊕ Unit ≃ n') (h_sign : Sum.elim s line ∘ e.symm = t)
-    (h_sum : T = (S.sum (signedSpace E line)).reindex e h_sign)
-    (q : Gf E Unit) (g : GInf E t) :
-    S.Form (k d) →ₗ[ℂ] T.Form k' →ₗ[ℂ] ℂ :=
-  periodPairing hK
-    { weightFn := 1
-      comparisonMap := ⟨fun x ↦ G.reindex e h_sign (G.sum (x, 1, q)), by fun_prop⟩
-      isModerate := ⟨1, 0, by simp⟩
-      height_le := ⟨_, fun _ ↦ h_sum ▸ (height_reindex ..).trans_le (height_sum_le ..)⟩ }
-    g
-
-open MeasureTheory in
-/-- The diagonal line period evaluates as the unweighted integral after
-moving along the included space and translating at the prescribed points. -/
-lemma diagonalLinePeriod_apply (hK : IsConjKernelPair k) (line : Unit → ℤˣ)
-    (e : n ⊕ Unit ≃ n') (h_sign : Sum.elim s line ∘ e.symm = t)
-    (h_sum : T = (S.sum (signedSpace E line)).reindex e h_sign)
-    (q : Gf E Unit) (g : GInf E t) (f : S.Form (k d)) (φ : T.Form k') :
-    diagonalLinePeriod hK line e h_sign h_sum q g f φ =
-      ∫ x : G E s, f.val x * φ.val (G.reindex e h_sign (G.sum (x, 1, q)) * (g, 1))
-        ∂S.quotMeasure := by
-  simp [diagonalLinePeriod, periodPairing]
-
-end LinePeriod
 
 /-- The grid period is the weighted sum of the pairings of the two transported forms. -/
 def TwoGridPath.periodSum {m : ℕ} (Γ : TwoGridPath m)

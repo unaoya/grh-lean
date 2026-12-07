@@ -1,8 +1,6 @@
 module
 
 public import Foundations.PowerSeries.General.Algebra.FockPolynomialOperations
-public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
-public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixWeightsAndSubstitutions
 public import Foundations.LinearAlgebra.Base
 public import Foundations.PowerSeries.General.Algebra.PolynomialOperators

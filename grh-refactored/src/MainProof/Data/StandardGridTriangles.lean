@@ -2,6 +2,8 @@ module
 
 public import MainProof.Data.GridTriangleCharacters
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangles
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Triangles of lifts on the standard grids

@@ -1,5 +1,0 @@
-module
-
-public import KeyTheorems.ChainVolume.ChainDeterminants.ChainGramForms
-public import MainProof.Data.GridTriangleCharacters
-public import MainProof.Data.StandardGridTriangles

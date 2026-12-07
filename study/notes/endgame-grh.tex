@@ -95,7 +95,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-4}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-5}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
 %% END 4PES
 
 %% BLOCK id=26ZZ kind=prose role=summary topic=doc-principles
@@ -225,7 +225,7 @@ $d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ル�
 %%   lean=lambdaKResidueClass
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[重みと数え上げ]\label{def:lambda}
-\leanhead{\lean{lambdaKResidueClass}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:52}
+\leanhead{\lean{lambdaKResidueClass}}{NumberTheory/DirichletL/LegendrePrimeSum.lean:52}
 正の整数 $q$ と $n$ に対し
 \[
   \lambda_{d,q}(n) = \begin{cases} \Lambda(n)\bigl(1-\chi_K(n)\bigr) & (n \equiv 1 \pmod q),\\ 0 & (n \not\equiv 1 \pmod q)\end{cases}
@@ -310,7 +310,7 @@ $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ で�
 %%   lean=entireL,quadTwist
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[整関数にした $L$ 関数、ひねった指標]\label{def:entireL}
-\leanhead{\lean{entireL}、\lean{quadTwist}}{NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean:75、NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean:70}
+\leanhead{\lean{entireL}、\lean{quadTwist}}{NumberTheory/DirichletL/CharacterLFunctions.lean:18、NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean:71}
 $N$ を正の整数、$\chi$ を法 $N$ のディリクレ指標とする。
 \begin{itemize}[nosep]
   \item 整関数 $E_\chi : \mathbb{C} \to \mathbb{C}$ を
@@ -328,7 +328,7 @@ $N$ を正の整数、$\chi$ を法 $N$ のディリクレ指標とする。
 %%   lean=logDerivMean
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[対数微分の平均 $G_{d,q}$]\label{def:G}
-\leanhead{\lean{logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:71}
+\leanhead{\lean{logDerivMean}}{NumberTheory/DirichletL/LegendrePrimeSum.lean:71}
 $d$ を素数、$q$ を正の整数とする。$s\in\mathbb{C}$ に対し
 \[
   G_{d,q}(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\chi \bmod q} \Bigl(\frac{E_{\chi\chi_K}'(s)}{E_{\chi\chi_K}(s)} - \frac{E_\chi'(s)}{E_\chi(s)}\Bigr) - 1\Bigr)
@@ -349,7 +349,7 @@ Lean では、対数微分は Mathlib の \texttt{logDeriv}（$g'(s)/g(s)$）で
 %%   lean=primeRemainder,lambdaKSum
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[剰余]\label{def:R}
-\leanhead{\lean{primeRemainder}、\lean{lambdaKSum}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:79、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:60}
+\leanhead{\lean{primeRemainder}、\lean{lambdaKSum}}{NumberTheory/DirichletL/LegendrePrimeSum.lean:79、NumberTheory/DirichletL/LegendrePrimeSum.lean:60}
 $d$ を素数、$q$ を正の整数、$\lambda_{d,q}$ を定義~\ref{def:lambda} の重み、$G_{d,q}$ を定義~\ref{def:G} の関数とする。実数 $x\in\mathbb{R}$ に対し、\textbf{剰余}を
 \[
   R_{d,q}(x) = \sum_{1\le n\le\lfloor x\rfloor}\frac{\lambda_{d,q}(n)}{n} - \frac1x\sum_{1\le n\le\lfloor x\rfloor}\lambda_{d,q}(n) - \frac{\log x}{\varphi(q)} - \operatorname{Re}G_{d,q}(1)
@@ -589,7 +589,7 @@ $16$ が要ることの例：$q_0=840$、$d=419$ は、ほかの条件を満た�
 %%   lean=Parameters.q₁,Parameters.E,Data.f,Data.aPlaces
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[体 $E$ と無限素点]\label{def:E}
-\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{AdmissibleData.f}、\lean{gain}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166、MainProof/Data/Defs.lean:180、MainProof/Data/PrimeLossBounds.lean:49}
+\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{AdmissibleData.f}、\lean{gain}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166、MainProof/Data/Defs.lean:180、MainProof/Data/PrimeLosses.lean:985}
 自然数 $s \ge 1$（塔の指数）に対し
 \[
   l_0(s)=\min\{3^j : j\in\mathbb{N},\ 3^j>27s\},\qquad
@@ -675,7 +675,7 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 %%   lean=weightedPrimeSum,mainPrimeSum,totalRemainder
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[素数の和と、ずれ]\label{def:rem}
-\leanhead{\lean{weightedPrimeSum}、\lean{totalRemainder}、\lean{totalRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:20、MainProof/Data/PrimeSums.lean:33、MainProof/Data/PrimeSums.lean:64}
+\leanhead{\lean{weightedPrimeSum}、\lean{totalRemainder}、\lean{totalRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:20、MainProof/Data/PrimeSums.lean:33、MainProof/Data/PrimeLosses.lean:1139}
 許容されるデータ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
 \begin{align*}
   s_{\mathrm{fin}}(y,\tau) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- w(-n\tau) \bigr)_+ \qquad (y \in \mathbb{R},\ \tau \in \Phi),\\
@@ -723,7 +723,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 %%   lean=star_inequality
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[主不等式]\label{thm:star}
-\leanhead{\lean{star_inequality}}{MainProof/MainInequality/MainInequality.lean:262}
+\leanhead{\lean{star_inequality}}{MainProof/MainInequality/MainInequality.lean:259}
 パラメータ $P$ の任意の許容されるデータ $D$ について
 \[
   m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
@@ -921,7 +921,7 @@ Lean のコードで確かめたことを、次に並べる。
 %%   lean=Data.primeRemainder_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{corollary}[主不等式から、データごとの片側の上界]\label{cor:Rx}\label{rem:plan-data-bound}
-\leanhead{\lean{Data.primeRemainder_le}}{MainProof/Endgame/OneSidedBound.lean:91}
+\leanhead{\lean{Data.primeRemainder_le}}{MainProof/Endgame/OneSidedBound.lean:98}
 パラメータ $P$ の任意の許容されるデータ $D$ を取る。$x$、$x_1$、$b$ を $D$ のスケール、$m$ を $D$ の持ち上げの数、$\Phi_a$、$\Phi_b$ を $D$ の素点の集合（定義~\ref{def:E}、\ref{def:data}）とし、$Q=\#\Phi_a/\#\Phi_b$ とおくと
 \[
   R_{d,q_0}(x) \le \frac{\varphi(q_0)\,Q\,(\log b)^5}{m} + \Bigl( R_{d,q_0}(x_1) - Q\,R_{d,1}(x_1) \Bigr).
@@ -1025,7 +1025,7 @@ Lean のコードで確かめたことを、次に並べる。
 %%   lean=eventually_exists_window_laplace_sub_mul_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[窓の補題]\label{lem:window}\label{rem:plan-window-now}\label{rem:plan-window}
-\leanhead{\lean{eventually_exists_window_laplace_sub_mul_le}}{NumberTheory/ClassField/Analytic/PrimeNumberTheorem/LaplaceWindows.lean:316}
+\leanhead{\lean{eventually_exists_window_laplace_sub_mul_le}}{Foundations/Analysis/General/Analysis/LaplaceWindows.lean:318}
 $\mathcal{E}_1,\mathcal{E}_2:\mathbb{R}\to\mathbb{R}$ を可測とし、実数 $C$ について、$v\ge0$ のどの $v\in\mathbb{R}$ でも $|\mathcal{E}_i(v)|\le C e^{v}$（$i=1,2$）とする。$F_1,F_2:\mathbb{C}\to\mathbb{C}$ と実数 $\eta>0$ について、$F_i$ は $\{s\in\mathbb{C}:|s-4|\le3+\eta\}$ の各点で微分可能で、点 $4$ のある近傍 $U\subset\mathbb{C}$ のどの $s\in U$ でも
 \[
   \operatorname{dslope}F_i\,1\,(s)=\int_0^\infty \mathcal{E}_i(v)\,e^{(1-s)v}\,dv
@@ -1350,7 +1350,7 @@ $s = 0, 1$ では、$\mathrm{res}(s)$ の分母が $0$ になる。Lean の割�
   \item (i) 実数 $s>\beta$ で $\operatorname{Re}\mathrm{res}(s)\ge0$（実軸の上で、留数が負にならない）。
   \item (ii) 実数 $B$ と、十分大きい実数 $v$ で $\mathcal{E}(v)\le B\,e^{(\beta-1)v}$（片側の評価。判定法では $B=1$）。
 \end{itemize}
-証明は、(ii) から、$e^{\beta v}$ の定数倍から $\mathcal{E}(v)e^{v}$ を引いたものが $v>0$ で $0$ 以上になるようにし、これを密度とする非負の測度を作る（\lean{exists_measure_laplace_eq}。付録~\ref{sec:app-landau}）。\textbf{正値性は、片側の評価そのものから来る。}重み $\lambda_{d,q}$ の符号は、仮定にも証明にも出ない（付録~\ref{sec:app-laplace} の注意~\ref{rem:residue-sign-lean}）。
+証明は、(ii) から、$e^{\beta v}$ の定数倍から $\mathcal{E}(v)e^{v}$ を引いたものが $v>0$ で $0$ 以上になるようにし、これを密度とする非負の測度を作る（\lean{exists_measure_complexMGF_eq}。付録~\ref{sec:app-landau}）。\textbf{正値性は、片側の評価そのものから来る。}重み $\lambda_{d,q}$ の符号は、仮定にも証明にも出ない（付録~\ref{sec:app-laplace} の注意~\ref{rem:residue-sign-lean}）。
 
 \textbf{(3) 見える零点と、見えない零点。}(i) が言うのは、実軸の上で留数が負にならないことである。
 \begin{itemize}[nosep]
@@ -1575,7 +1575,7 @@ $q_0/2$ は偶数なので $d_0$ は奇数で、$\gcd(d_0,2)=1$、$\gcd(d_0,d_0+
 %%   lean=grh
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[一般リーマン予想]\label{thm:grh}
-\leanhead{\lean{grh}}{MainProof/Endgame/OneSidedBound.lean:329}
+\leanhead{\lean{grh}}{MainProof/Endgame/OneSidedBound.lean:336}
 どの正の整数 $q$、法 $q$ のどの指標 $\chi$、$\operatorname{Re}s > 1/2$ のどの $s$ についても、$\chi \ne 1$ または $s \ne 1$ なら $L(s,\chi) \ne 0$。
 \end{theorem}
 %% END M66W
@@ -1866,7 +1866,7 @@ Mathlib では、①が、$\operatorname{Re}s\ge1$ での非零性 \texttt{Diric
 %%   lean=laplace_moment_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[モーメントの評価]\label{lem:moment}\label{rem:plan-moment}
-\leanhead{\lean{laplace_moment_le}}{NumberTheory/ClassField/Analytic/PrimeNumberTheorem/LaplaceWindows.lean:117}
+\leanhead{\lean{laplace_moment_le}}{Foundations/Analysis/General/Analysis/LaplaceWindows.lean:119}
 $\mathcal{E}:\mathbb{R}\to\mathbb{R}$ を可測とし、実数 $C$ について、$v\ge0$ のどの $v\in\mathbb{R}$ でも $|\mathcal{E}(v)|\le C e^{v}$ とする。実数 $\eta>0$、$M$ と $F:\mathbb{C}\to\mathbb{C}$ について、閉円板 $\{s\in\mathbb{C}:|s-4|\le3+\eta\}$ のどの点 $s$ でも、$F$ は $s$ で微分可能で $|F(s)|\le M$ とし、点 $4$ のある近傍 $U\subset\mathbb{C}$ のどの $s\in U$ でも
 \[
   \operatorname{dslope}F\,1\,(s)=\int_0^\infty \mathcal{E}(v)\,e^{(1-s)v}\,dv
@@ -2293,7 +2293,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。$R_{d,q}$ は
 %%   lean=integral_primeRemainder_eq_dslope,primeRemainderLaplaceNumerator uses=6YWM,8FAR
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[剰余のラプラス変換は、傾きである]\label{lem:laplace-dslope}
-\leanhead{\lean{integral_primeRemainder_eq_dslope}、\lean{primeRemainderLaplaceNumerator}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:500、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:374}
+\leanhead{\lean{integral_primeRemainder_eq_dslope}、\lean{primeRemainderLaplaceNumerator}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:500、NumberTheory/DirichletL/LegendrePrimeSum.lean:375}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とし、$G_{d,q}$ を定義~\ref{def:G} の関数として、$F_{d,q}:\mathbb{C}\to\mathbb{C}$ を
 \[
   F_{d,q}(s)=\frac{G_{d,q}(s)}{s}-\operatorname{Re}G_{d,q}(1)
@@ -2388,7 +2388,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とし、$G_{d,q}$ を定
 %%   lean=tendsto_logDerivMean_residue
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[変換の、$s_0\ne0,1$ での留数]\label{lem:Gres}
-\leanhead{\lean{tendsto_logDerivMean_residue}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:455}
+\leanhead{\lean{tendsto_logDerivMean_residue}}{NumberTheory/DirichletL/LegendrePrimeSum.lean:455}
 $d$ を素数、$q$ を正の整数、$\kappa\in\mathbb{C}$ を任意の定数、$s_0\in\mathbb{C}$ を $s_0\ne0$、$s_0\ne1$ の点とする。$G_{d,q}$ は定義~\ref{def:G} の関数、$E_\psi$、$E_{\psi\chi_K}$ は定義~\ref{def:entireL} の整関数で、和は法 $q$ のディリクレ指標 $\psi$ の全体にわたる。このとき、$s \to s_0$（$s \ne s_0$）で
 \[
   (s-s_0)\,\frac{G_{d,q}(s)/s-\kappa}{s-1} \;\to\; \frac{1}{\varphi(q)\,s_0(1-s_0)}\sum_{\psi \bmod q}\bigl(\ord_{s_0} E_\psi - \ord_{s_0} E_{\psi\chi_K}\bigr).
@@ -2513,7 +2513,7 @@ $s_0=1$ の段で、$F$ が $1$ で解析的であることに、法 $q$ のど�
 \begin{proof}[補題~\ref{lem:landau} の証明]
 （Lean の証明を読み、その段の順に書く。）極の型の成分 $C$、$\widehat{\mathcal{E}}$ を取る（$|\mathcal{E}(v)|\le Ce^v$、$\widehat{\mathcal{E}}$ は $\operatorname{Re}s>0$ で有理型、$\operatorname{Re}s>2$ で変換に等しく、$\operatorname{Re}s_0>0$ で留数 $\mathrm{res}(s_0)$）。
 
-\textbf{段 1：片側の評価を、全区間の評価に。}（\lean{exists_measure_laplace_eq} の証明の頭。）$v\ge Y$ で $\mathcal{E}(v)\le Be^{(\beta-1)v}$ とし、$B_1=\max(B,\ |C|e^{2Y})$ とおく。$v\ge Y$ なら $\mathcal{E}(v)e^v\le Be^{\beta v}\le B_1e^{\beta v}$。$0<v\le Y$ なら $\mathcal{E}(v)e^v\le|C|e^{2v}\le|C|e^{2Y}\le B_1\le B_1e^{\beta v}$（$\beta\ge0$、$B_1\ge0$）。どちらでも $\mathcal{E}(v)e^v\le B_1e^{\beta v}$（$v>0$）。
+\textbf{段 1：片側の評価を、全区間の評価に。}（\lean{exists_measure_complexMGF_eq} の証明の頭。）$v\ge Y$ で $\mathcal{E}(v)\le Be^{(\beta-1)v}$ とし、$B_1=\max(B,\ |C|e^{2Y})$ とおく。$v\ge Y$ なら $\mathcal{E}(v)e^v\le Be^{\beta v}\le B_1e^{\beta v}$。$0<v\le Y$ なら $\mathcal{E}(v)e^v\le|C|e^{2v}\le|C|e^{2Y}\le B_1\le B_1e^{\beta v}$（$\beta\ge0$、$B_1\ge0$）。どちらでも $\mathcal{E}(v)e^v\le B_1e^{\beta v}$（$v>0$）。
 
 \textbf{段 2：非負の測度。}（同じ補題の、続き。）$(0,\infty)$ の上の、密度 $B_1e^{\beta v}-\mathcal{E}(v)e^v\ge0$ の測度 $\mu$ を取る。$\operatorname{Re}s>\beta+2$ で、$\mu$ のラプラス変換 $\mathcal{F}(s)=\int e^{-s|v|}\,d\mu(v)$（Mathlib の \texttt{complexMGF}）は収束して
 \[
@@ -2521,7 +2521,7 @@ $s_0=1$ の段で、$F$ が $1$ で解析的であることに、法 $q$ のど�
 \]
 そこで $\mathcal{G}(s)=B_1/(s-\beta)-\widehat{\mathcal{E}}(s)$ とおく（Lean の注釈では $\Psi$）。$\mathcal{G}$ は $\operatorname{Re}s>0$ で有理型、$\operatorname{Re}s>\beta+2$ で $\mathcal{F}$ に等しく、$\operatorname{Re}s_0>\beta$ での留数は $-\mathrm{res}(s_0)$（$B_1/(s-\beta)$ は $s_0$ で連続）。
 
-\textbf{段 3：収束の横座標。}$S$ を、$\mathcal{F}$ が収束する実数の集合とし、$\mathfrak{a}$ を $\{\beta\}\cup(\mathbb{R}\setminus S)$ の上限とする（$\beta+2$ より右は $S$ に入るので、上限は在る）。$\mathfrak{a}\ge\beta$ で、$\operatorname{Re}s>\mathfrak{a}$ では $\mathcal{F}$ は解析的。$\mathcal{G}$ は $\operatorname{Re}s>0$ で有理型、$\mathcal{F}$ は $\operatorname{Re}s>\mathfrak{a}$ で解析的で、二つは $\operatorname{Re}s>\beta+2$ で一致する。連結な領域 $\{\operatorname{Re}s>\mathfrak{a}\}$ の上の一致の定理で、$\operatorname{Re}s_0>\mathfrak{a}$ の各点 $s_0$ のまわり（$s_0$ を除く）で一致する（\lean{eventuallyEq_of_eq_far_right}）。
+\textbf{段 3：収束の横座標。}$S$ を、$\mathcal{F}$ が収束する実数の集合とし、$\mathfrak{a}$ を $\{\beta\}\cup(\mathbb{R}\setminus S)$ の上限とする（$\beta+2$ より右は $S$ に入るので、上限は在る）。$\mathfrak{a}\ge\beta$ で、$\operatorname{Re}s>\mathfrak{a}$ では $\mathcal{F}$ は解析的。$\mathcal{G}$ は $\operatorname{Re}s>0$ で有理型、$\mathcal{F}$ は $\operatorname{Re}s>\mathfrak{a}$ で解析的で、二つは $\operatorname{Re}s>\beta+2$ で一致する。連結な領域 $\{\operatorname{Re}s>\mathfrak{a}\}$ の上の一致の定理で、$\operatorname{Re}s_0>\mathfrak{a}$ の各点 $s_0$ のまわり（$s_0$ を除く）で一致する（\lean{eventuallyEq_nhdsNE_of_eq_of_lt_re}）。
 
 \textbf{段 4：$\mathfrak{a}=\beta$ のとき。}$\operatorname{Re}s_0>\beta=\mathfrak{a}$ なら、$\mathcal{G}$ の $s_0$ での留数 $-\mathrm{res}(s_0)$ は、$s_0$ で解析的な $\mathcal{F}$ の留数 $0$ に等しい。よって $\mathrm{res}(s_0)=0$。これが結論である。
 
@@ -2569,7 +2569,7 @@ $s_0=1$ の段で、$F$ が $1$ で解析的であることに、法 $q$ のど�
 %%   lean=IsPrimeWithTwistZero,IsPrimeInClassWithTwistZero
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[箱、ひねりの零点を持つ素数、悪い素数]\label{def:cd-bad}
-\leanhead{\lean{exists_card_zero_quadTwist_le}、\lean{zero_density_quadTwist}}{NumberTheory/ClassField/Analytic/QuadraticTwist.lean:455、NumberTheory/ClassField/Analytic/QuadraticTwist.lean:532}
+\leanhead{\lean{exists_card_zero_quadTwist_le}、\lean{zero_density_quadTwist}}{NumberTheory/DirichletL/QuadraticTwist.lean:455、NumberTheory/DirichletL/QuadraticTwist.lean:532}
 $\beta,H\in\mathbb{R}$ に対し $\mathfrak{B}_{\beta,H}=\{s\in\mathbb{C}:\beta\le\operatorname{Re}s,\ |\operatorname{Im}s|\le H\}$ とする。
 \begin{itemize}[nosep]
   \item 法 $\mathfrak{f}$ の指標 $\psi$ について（$d$ は素数を動く）
@@ -2673,7 +2673,7 @@ A-1 は、論理の上では A-3 の証明の段（補題~\ref{lem:cd-density} �
 %%   lean=exists_card_zero_quadTwist_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[原始指標と、$d$ の $\bmod\,8$ の類ごとの、悪い $d$ の数]\label{lem:cd-count}
-\leanhead{\lean{exists_card_zero_quadTwist_le}}{NumberTheory/ClassField/Analytic/QuadraticTwist.lean:455}
+\leanhead{\lean{exists_card_zero_quadTwist_le}}{NumberTheory/DirichletL/QuadraticTwist.lean:455}
 実数 $\kappa>0$、$H\in\mathbb{R}$、正の整数 $\mathfrak{f}$、法 $\mathfrak{f}$ の原始指標 $\psi$、奇数の自然数 $d_8$ とする。実数 $T$ に対し
 \[
   S(T)=\bigl\{d\in\mathbb{Z}:0<d\le\lfloor T^2\rfloor,\ d\bmod8=d_8,\ \gcd(\mathfrak{f},d)=1,\ \mathfrak{f}d\le T^2,\ d\in\mathcal{Z}_{1/2+9\kappa,H}(\psi)\bigr\}
@@ -2690,7 +2690,7 @@ A-1 は、論理の上では A-3 の証明の段（補題~\ref{lem:cd-density} �
 %%   lean=gaussianMonomial,thetaSeries,gaussianMellin,thetaTailIntegral,mollifier
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[テータ級数、打ち消しの尺度、切り落としたメリン変換]\label{def:cd-theta}
-\leanhead{\lean{exists_abs_gaussianMonomial_le_rpow}、\lean{thetaSeries}、\lean{gaussianMellin}、\lean{thetaTailIntegral}、\lean{norm_mul_mollifier_sub_le}}{NumberTheory/ClassField/Analytic/QuadraticTwist.lean:146、NumberTheory/ClassField/Analytic/DirichletTheta.lean:41、NumberTheory/ClassField/Analytic/DirichletTheta.lean:44、NumberTheory/ClassField/Analytic/ThetaTailIntegrals.lean:45、NumberTheory/ClassField/Analytic/ThetaTailIntegrals.lean:121}
+\leanhead{\lean{exists_abs_gaussianMonomial_le_rpow}、\lean{thetaSeries}、\lean{gaussianMellin}、\lean{thetaTailIntegral}、\lean{norm_mul_mollifier_sub_le}}{NumberTheory/DirichletL/QuadraticTwist.lean:146、NumberTheory/DirichletL/DirichletTheta.lean:42、NumberTheory/DirichletL/DirichletTheta.lean:45、NumberTheory/DirichletL/ThetaTailIntegrals.lean:45、NumberTheory/DirichletL/ThetaTailIntegrals.lean:121}
 $j\in\{0,1\}$、列 $\alpha:\mathbb{N}\to\mathbb{C}$、$T,u\in\mathbb{R}$、$s\in\mathbb{C}$ とする。$\mu \alpha:\mathbb{N}\to\mathbb{C}$ を $(\mu \alpha)(n)=\alpha(n)\mu(n)$（$\mu$ はメビウス関数）とする。
 \begin{itemize}[nosep]
   \item 重み $g_j:\mathbb{R}\to\mathbb{R}$、$g_j(y)=y^{j}e^{-\pi y^2}$。テータ級数 $\theta_\alpha(u)=\sqrt{u}\sum_{n\ge1}\alpha(n)\,g_j(nu)$（$j$ は記号から省く）。
@@ -2808,7 +2808,7 @@ $\operatorname{Re}s=2$ では $|u^{s-1/2}/u|=\sqrt u$ で、自明な評価か�
 %%   lean=eventually_rpow_lt_thetaTailIntegral
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[箱の零点は、打ち消しの尺度を大きくする]\label{lem:cd-zero-J}
-\leanhead{\lean{eventually_rpow_lt_thetaTailIntegral}}{NumberTheory/ClassField/Analytic/ThetaTailIntegrals.lean:257}
+\leanhead{\lean{eventually_rpow_lt_thetaTailIntegral}}{NumberTheory/DirichletL/ThetaTailIntegrals.lean:257}
 $j\in\{0,1\}$、実数 $\kappa>0$、$H\in\mathbb{R}$ とする。十分大きいすべての実数 $T$ について：正の整数 $q$、法 $q$ の原始指標 $\chi\ne1$ で $\chi(-1)=(-1)^j$、$q\le T^2$ なるもの、と $s\in\mathbb{C}$ で $1/2+9\kappa\le\operatorname{Re}s$、$|\operatorname{Im}s|\le H$、$L(s,\chi)=0$ なるものについて、$T^{2\kappa}<J(\chi,T)$。
 \end{lemma}
 %% END 6LGE
@@ -2851,7 +2851,7 @@ $j\in\{0,1\}$、実数 $\kappa>0$、$H\in\mathbb{R}$ とする。十分大きい
 %%   lean=sum_sq_thetaSeries_jacobiSym_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[平均値の評価]\label{lem:cd-mean}
-\leanhead{\lean{sum_sq_thetaSeries_jacobiSym_le}}{NumberTheory/ClassField/Analytic/QuadraticTwist.lean:287}
+\leanhead{\lean{sum_sq_thetaSeries_jacobiSym_le}}{NumberTheory/DirichletL/QuadraticTwist.lean:287}
 $j\in\{0,1\}$、実数 $\kappa>0$ とする。実数 $C_\theta$ が在って、すべての実数 $T>0$、$u\ge1/T$、$|\alpha(n)|\le1$（$n\in\mathbb{N}$）を満たす $\alpha:\mathbb{N}\to\mathbb{C}$ について
 \[
   \sum_{0<k\le\lfloor T^2\rfloor}|\theta_{\alpha_k}(u)|^2\le C_\theta\,T^2\,u^{-2\kappa}.
@@ -2897,7 +2897,7 @@ $j\in\{0,1\}$、実数 $\kappa>0$ とする。実数 $C_\theta$ が在って、�
 %%   lean=sum_thetaTailIntegral_le,sum_integral_norm_thetaSeries_div_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[打ち消しの尺度の、$k$ についての和]\label{lem:cd-sumJ}
-\leanhead{\lean{sum_thetaTailIntegral_le}、\lean{sum_integral_norm_thetaSeries_div_le}}{NumberTheory/ClassField/Analytic/QuadraticTwist.lean:371、NumberTheory/ClassField/Analytic/QuadraticTwist.lean:332}
+\leanhead{\lean{sum_thetaTailIntegral_le}、\lean{sum_integral_norm_thetaSeries_div_le}}{NumberTheory/DirichletL/QuadraticTwist.lean:371、NumberTheory/DirichletL/QuadraticTwist.lean:332}
 $j\in\{0,1\}$、実数 $\kappa>0$ とする。実数 $C_J$ が在って、すべての $T>0$ と、$|\alpha|\le1$ の $\alpha:\mathbb{N}\to\mathbb{C}$ について
 \[
   \sum_{0<k\le\lfloor T^2\rfloor}J(\alpha_k,T)\le C_J\,T^{2+\kappa}.
@@ -3024,7 +3024,7 @@ A-2 の数え上げを、悪い素数の個数に移す。尺度は $T^2=NX$ と
 %%   lean=zero_density_quadTwist
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[悪い素数は少ない]\label{lem:cd-density}
-\leanhead{\lean{zero_density_quadTwist}}{NumberTheory/ClassField/Analytic/QuadraticTwist.lean:532}
+\leanhead{\lean{zero_density_quadTwist}}{NumberTheory/DirichletL/QuadraticTwist.lean:532}
 $N$ を正の偶数（$2\mid N$）、$\kappa>0$、$H$ を実数、$d_0\in(\mathbb{Z}/N)^\times$（単元）とする。このとき、自然数 $X\to\infty$ で
 \[
   \#\bigl\{d\in\mathbb{Z}:0<d\le X,\ d\in\mathcal{B}_{d_0,1/2+9\kappa,H}\bigr\}=O\bigl(X^{1-\kappa/2}\bigr).
@@ -3354,7 +3354,7 @@ $\eta$、$U$ & 円板の半径の余裕、点 $4$ の近傍 & & \ref{lem:window}
   \item \textbf{剰余の積分の形と、$R_{d,q}(x)\to0$。}$1$ から $x$ までの積分の形 $R_{d,q}(x)=\int_1^x(A_{d,q}(y)-y/\varphi(q))\,y^{-2}\,dy-\operatorname{Re}G_{d,q}(1)$ の補題と、$R_{d,q}(x)\to0$ の定理（素数定理から出していたもの）は、以前の版には在った。最後の定理（リーマン予想）の証明に使われなくなり、使い手が無かったので、書き直しで消した（本文の解釈~\ref{int:R-tail} の後の注意）。\lean{primeRemainder} の docstring も、$c_{d,q}$ を「$\operatorname{Re}G_{d,q}(1)$」と説明する形に直した（以前は「$R_q(x)\to0$ となる定数」）。
   \item \textbf{$\mathrm{rem}$ をデータについて剰余で書く宣言。}以前の版には、データについての宣言が在った。いまは、データを取らない形の補題~\ref{lem:rem} だけで、データへの当てはめ（式~\eqref{eq:rem-data}）は、系~\ref{cor:Rx} の証明の中の一段である。
   \item \textbf{直線の非零性を直に引いていた所。}前の印までは、主不等式の側の \src{GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean} の一か所（\lean{Selmer.OddPart.LFunction_neg_nat_eq_zero_iff} の証明）が、Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re} を引いていたが、当てる点は $s=1+n$（$n\ge1$）で $\operatorname{Re}s>1$ なので、$L$ 級数の非零性（Mathlib の \texttt{LSeries\_ne\_zero\_of\_one\_lt\_re}）に替わった（本文の節「何に依るか」）。
-  \item \textbf{ランダウの補題の証明の頭。}片側の評価を全区間の評価にする段（付録~\ref{sec:app-landau} の証明の段 1）は、前の印までは、別の補題 \texttt{exists\_mul\_exp\_le} だった。使い手が一か所なので、\lean{exists_measure_laplace_eq} の中に戻した。
+  \item \textbf{ランダウの補題の証明の頭。}片側の評価を全区間の評価にする段（付録~\ref{sec:app-landau} の証明の段 1）は、前の印までは、別の補題 \texttt{exists\_mul\_exp\_le} だった。使い手が一か所なので、\lean{exists_measure_complexMGF_eq} の中に戻した。
   \item \textbf{名前。}$s_{\mathrm{fin}}$ の \lean{weightedPrimeSum} の以前の名前は \texttt{primeSum}（素数べきで添字づけていた頃のもの）。命題~\ref{prop:exists} の \lean{eventually_exists_data_with_common_place_ratio} の以前の名前は、$x_1$ を欄 \texttt{natX₁} の整数として渡すことから付けた \texttt{eventually\_exists\_data\_at\_natX₁}。
 \end{itemize}
 %% END AHRD

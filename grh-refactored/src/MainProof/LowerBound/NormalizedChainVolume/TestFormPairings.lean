@@ -5,7 +5,7 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -43,6 +43,15 @@ public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.ThetaLift.PairLifts.CentralTranslationKernel
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 public import KeyTheorems.ChainVolume.HeckeValues.TestFormPairings
+public import MainProof.Data.ChosenResidueGroupOrders
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Standard test forms for main pairs

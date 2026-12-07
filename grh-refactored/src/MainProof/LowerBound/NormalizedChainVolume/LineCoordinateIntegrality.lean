@@ -2,6 +2,7 @@ module
 
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinateIntegrality
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Degree and coefficient integrality of the line coordinates
@@ -60,8 +61,8 @@ abbrev stackedMinorDegree (j : D.LiftIndex) : ℕ :=
 abbrev stackedMinorDenominator (j : D.LiftIndex) : ℤ :=
   SchurModule.reflectedColumnHookNumber (untwistedDescentPair j).colsPlus (card (FirstFactorIndex D.RowIndex D.m j))
 
-/-- The degree in the added columns is at most `(10 * D.m + 1)` times the number of
-determinants. This is the degree bound from `stackedMinorDegreeAndDenominator_spec`. -/
+/-- The degree `stackedMinorDegree j` is at most `(10 * D.m + 1)` times the sum of
+the determinant counts over the infinite places. -/
 lemma stackedMinorDegree_le (j : D.LiftIndex) :
     stackedMinorDegree j ≤ (10 * D.m + 1) * ∑ τ : D.Φ, Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) := by
   simp only [stackedMinorDegree, SchurModule.reflectedColumnDegree, ↓card_detIndex_eq_sum]

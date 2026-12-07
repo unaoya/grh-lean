@@ -1,6 +1,6 @@
 module
 
-public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.PrimeLosses
 public import MainProof.Data.Forms
 public import MainProof.Data.ColumnLiftData
 public import MainProof.Data.LiftTowerGrading
@@ -8,6 +8,13 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BlockPer
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import AutomorphicTheory.ThetaLift.UpperRow.FinalRestriction
 public import MainProof.Data.TerminalBranching
+public import MainProof.Data.Defs
+public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.GridNodes
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.WeightParameters
 
 /-!
 ## Relation to the literature

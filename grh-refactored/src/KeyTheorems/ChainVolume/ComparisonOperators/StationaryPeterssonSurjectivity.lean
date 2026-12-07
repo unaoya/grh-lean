@@ -3,9 +3,8 @@ module
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.DeepLevelPeterssonRestriction
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PeterssonRestrictionSurjectivity
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.StationaryRestrictionPoint
-public import KeyTheorems.ChainVolume.GridPaths.FirstColumnDiagonalPeriods
+public import AutomorphicTheory.ThetaLift.Weil.DiagonalPeterssonPairings
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.DeepLevelVanishing
-public import KeyTheorems.ChainVolume.GridPaths.PathData
 
 /-!
 # Surjectivity of the stationary Petersson restriction

@@ -4,6 +4,8 @@ public import MainProof.Data.RowChainLift
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.TwistedLevelLattice
 public import NumberTheory.ProductFormula.CoordinateMinors
 public import NumberTheory.ProductFormula.ProductFormula
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # The terminal residue level of the row chain

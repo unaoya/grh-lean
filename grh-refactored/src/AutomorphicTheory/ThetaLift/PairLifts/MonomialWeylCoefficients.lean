@@ -115,61 +115,87 @@ noncomputable def ThetaLift.Rows.integralWeylCoefficients {E n : Type} [Field E]
 
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The Fock polynomial of the conjugated coefficient vector equals the monomial
-in rows `e` times `(∏ τ, (X.rowLength τ)!) / (∏_a (α a)!)`.
-The vector is fixed by matrices whose columns at `e` are those of the identity. -/
-lemma ThetaLift.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
+in rows `e` times `(∏ τ, (X.rowLength τ)!) / (∏_a (α a)!)`. -/
+lemma ThetaLift.Rows.fockPoly_star_integralWeylCoefficients {E n : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
     {α : InfinitePlace E × Fin r × Unit →₀ ℕ} (hα : ∀ τ : InfinitePlace E, ∑ i : Fin r, α (τ, i, ()) = X.rowLength τ) :
-    let v := ThetaLift.Rows.integralWeylCoefficients X e α
-    -- (a) the polynomial of `v` is a multiple of the monomial, moved to the rows `e`
-    X.descentPair.fockPoly (star ((↑) ∘ v)) =
-        ((∏ τ : InfinitePlace E, (X.rowLength τ)!) / α.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) •
-          renameRowsCols e id (monomial α 1) ∧
-      -- (b) `v` is fixed by every `g` whose columns `e` are those of `1`
-      ∀ {R : Type} [Field R] [CharZero R] {g : InfinitePlace E → GL n R},
-        (∀ (τ : InfinitePlace E) (a : Fin r) (b : n), (g τ).val b (e a) = if b = e a then 1 else 0) →
-        weylRep (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
-          X.descentPair.detExp g *ᵥ ((↑) ∘ v) = (↑) ∘ v := by
-  -- Let `δ` be the exponent of the monomial moved to the rows `e` and column `0`; the vector
-  -- lists the coefficients of `δ` in the basis polynomials `nablaBasis`.
-  dsimp only [ThetaLift.Rows.integralWeylCoefficients]
+    X.descentPair.fockPoly (star ((↑) ∘ ThetaLift.Rows.integralWeylCoefficients X e α)) =
+      ((∏ τ : InfinitePlace E, (X.rowLength τ)!) / α.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) •
+        renameRowsCols e id (monomial α 1) := by
   let ι (c : InfinitePlace E × n × Unit) : (Σ _ : InfinitePlace E, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
   have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
-  set δ := ThetaLift.Rows.embedExponentInFirstColumn e α
+  dsimp only [ThetaLift.Rows.integralWeylCoefficients]
+  let δ := ThetaLift.Rows.embedExponentInFirstColumn e α
   have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : InfinitePlace E, n) × ℕ → ℕ → M) :
       δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=
     ThetaLift.Rows.prod_embedExponentInFirstColumn e α f
-  set κ : InfinitePlace E → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
-  refine ⟨?_, fun {R _ _ g} hg ↦ ?_⟩
-  · -- the variables lie in column `0` and the degree at `τ` is `X.rowLength τ`, so the monomial is
-    -- semi-invariant
-    have mem : monomial δ (1 : ℂ) ∈ nablaFamily ℂ (fun _ ↦ n) κ := by
-      refine mem_nabla.2 fun S _ _ b y ↦ ?_
-      have weight_eq : (diagramWeight (rankAt fun _ ↦ n) κ).prod
-          (fun p k ↦ b (p.1, p.2, p.2) ^ k) = α.prod fun c k ↦ b (c.1, 0, 0) ^ k := by
-        -- `pow_add` applies before the exponents are simplified
-        simp [κ, diagramWeight, X.one_lt_card, mixedWeight, ← hα,
-          ← Finsupp.prod_finsetSum_index, prod_prod_type, ← prod_pow_eq_pow_sum, Pi.single_apply,
-          ↓ pow_add]
-      rw [weight_eq, aeval_monomial, aeval_monomial, prod_δ, prod_δ]
-      simp [borelMul, mul_pow, mul_comm]
-    have star_eq (v : WeylIndex n κ → ℤ) : star (Int.cast ∘ v) = (Int.cast ∘ v : _ → ℂ) := by
-      ext; simp
-    -- `fockPoly` is determined by `toPoly` through the injective renaming `ι`
-    apply rename_injective ι hι
-    rw [← X.toPoly_eq_rename_fockPoly, star_eq, toPoly_coeff_nablaBasis mem, prod_δ, map_smul,
-      rename_monomial, rename_monomial]
-    simp [κ, δ, ThetaLift.Rows.embedExponentInFirstColumn, ι, X.hookNumber_eq_prod_factorial]
-  · -- the transpose of `g` fixes the monomial, and `X.descentPair.detExp` vanishes
-    have fixed : rowSubst (fun τ ↦ (g τ).val.transpose) (monomial δ 1) = monomial δ (1 : R) := by
-      simp [monomial_eq, prod_δ, rowSubst, hg]
-    have cast_eq : (Int.cast ∘ (·.coeff δ) ∘ nablaBasis ℤ (fun _ ↦ n) κ : WeylIndex n κ → R) =
-        (·.coeff δ) ∘ nablaBasis R (fun _ ↦ n) κ :=
-      funext fun i ↦ by simp only [comp_def, ← map_nablaBasis (Int.castRingHom R), coeff_map,
-        eq_intCast]
-    have h_fixed := schur_mulVec_coeff_nablaBasis (κ := κ) fixed
-    rw [← cast_eq] at h_fixed
-    simpa [weylRep, κ] using h_fixed
+  let κ : InfinitePlace E → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
+  -- the variables lie in column `0` and the degree at `τ` is `X.rowLength τ`, so the monomial is
+  -- semi-invariant
+  have mem : monomial δ (1 : ℂ) ∈ nablaFamily ℂ (fun _ ↦ n) κ := by
+    refine mem_nabla.2 fun S _ _ b y ↦ ?_
+    have weight_eq : (diagramWeight (rankAt fun _ ↦ n) κ).prod
+        (fun p k ↦ b (p.1, p.2, p.2) ^ k) = α.prod fun c k ↦ b (c.1, 0, 0) ^ k := by
+      -- `pow_add` applies before the exponents are simplified
+      simp [κ, diagramWeight, X.one_lt_card, mixedWeight, ← hα,
+        ← Finsupp.prod_finsetSum_index, prod_prod_type, ← prod_pow_eq_pow_sum, Pi.single_apply,
+        ↓ pow_add]
+    rw [weight_eq, aeval_monomial, aeval_monomial, prod_δ, prod_δ]
+    simp [borelMul, mul_pow, mul_comm]
+  have star_eq (v : WeylIndex n κ → ℤ) : star (Int.cast ∘ v) = (Int.cast ∘ v : _ → ℂ) := by
+    ext; simp
+  -- `fockPoly` is determined by `toPoly` through the injective renaming `ι`
+  apply rename_injective ι hι
+  rw [← X.toPoly_eq_rename_fockPoly, star_eq, toPoly_coeff_nablaBasis mem, prod_δ, map_smul,
+    rename_monomial, rename_monomial]
+  simp [κ, δ, ThetaLift.Rows.embedExponentInFirstColumn, ι, X.hookNumber_eq_prod_factorial]
+
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
+/-- A matrix that fixes the columns at `e` acts trivially on the corresponding
+integral Weyl coefficient vector. -/
+lemma ThetaLift.Rows.weylRep_mulVec_integralWeylCoefficients_eq_of_fixedColumns {E n : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
+    {α : InfinitePlace E × Fin r × Unit →₀ ℕ}
+    {R : Type} [Field R] [CharZero R] {g : InfinitePlace E → GL n R}
+    (hg : ∀ (τ : InfinitePlace E) (a : Fin r) (b : n),
+      (g τ).val b (e a) = if b = e a then 1 else 0) :
+    weylRep (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
+      X.descentPair.detExp g *ᵥ ((↑) ∘ ThetaLift.Rows.integralWeylCoefficients X e α) =
+        (↑) ∘ ThetaLift.Rows.integralWeylCoefficients X e α := by
+  dsimp only [ThetaLift.Rows.integralWeylCoefficients]
+  let δ := ThetaLift.Rows.embedExponentInFirstColumn e α
+  have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : InfinitePlace E, n) × ℕ → ℕ → M) :
+      δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=
+    ThetaLift.Rows.prod_embedExponentInFirstColumn e α f
+  let κ : InfinitePlace E → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
+  -- the transpose of `g` fixes the monomial, and `X.descentPair.detExp` vanishes
+  have fixed : rowSubst (fun τ ↦ (g τ).val.transpose) (monomial δ 1) = monomial δ (1 : R) := by
+    simp [monomial_eq, prod_δ, rowSubst, hg]
+  have cast_eq : (Int.cast ∘ (·.coeff δ) ∘ nablaBasis ℤ (fun _ ↦ n) κ : WeylIndex n κ → R) =
+      (·.coeff δ) ∘ nablaBasis R (fun _ ↦ n) κ :=
+    funext fun i ↦ by simp only [comp_def, ← map_nablaBasis (Int.castRingHom R), coeff_map,
+      eq_intCast]
+  have h_fixed := schur_mulVec_coeff_nablaBasis (κ := κ) fixed
+  rw [← cast_eq] at h_fixed
+  simpa [weylRep, κ] using h_fixed
+
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
+/-- The integral Weyl coefficients give the Fock monomial and are fixed by matrices
+whose columns at `e` agree with the identity. -/
+lemma ThetaLift.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
+    {α : InfinitePlace E × Fin r × Unit →₀ ℕ} (hα : ∀ τ : InfinitePlace E, ∑ i : Fin r, α (τ, i, ()) = X.rowLength τ) :
+    X.descentPair.fockPoly (star ((↑) ∘ ThetaLift.Rows.integralWeylCoefficients X e α)) =
+      ((∏ τ : InfinitePlace E, (X.rowLength τ)!) / α.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) •
+        renameRowsCols e id (monomial α 1) ∧
+      ∀ {R : Type} [Field R] [CharZero R] {g : InfinitePlace E → GL n R},
+        (∀ (τ : InfinitePlace E) (a : Fin r) (b : n),
+          (g τ).val b (e a) = if b = e a then 1 else 0) →
+        weylRep (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
+          X.descentPair.detExp g *ᵥ ((↑) ∘ ThetaLift.Rows.integralWeylCoefficients X e α) =
+            (↑) ∘ ThetaLift.Rows.integralWeylCoefficients X e α :=
+  ⟨ThetaLift.Rows.fockPoly_star_integralWeylCoefficients X e hα,
+    fun hg ↦ ThetaLift.Rows.weylRep_mulVec_integralWeylCoefficients_eq_of_fixedColumns X e hg⟩
 
 end MonomialCoefficientVector
 

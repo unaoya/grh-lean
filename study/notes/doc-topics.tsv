@@ -141,3 +141,210 @@ rewrite-plans	書き直しのまだのもの（予定の主張と、証明の筋
 line-nonvanishing	後半は、直線 Re s = 1 の上の非零性を、どこで使うか（使い手、段ごとの答え、短い版）	付録 H
 laplace-twice	ラプラス変換を、前半と後半で二度使う理由	付録 H
 alt-difficulty	代わりの議論は、どれくらい難しいか	付録 H
+# 「主不等式の証明」の後半（定理 A(a)、A(b)、定理 B、体積の逆数、良いひねり、補助の形式、付録）。2026-12-07 に足した。接頭辞は章：aa、ab、tb、cf、gt、ap
+aa-barG	#Ḡ：分母を払う数と、大きさの側の損	int:MI-barG（定理 A(a) の章の頭）
+aa-upper-chain	上の列の舞台と、反復持ち上げ（一本の持ち上げ、平行移動、係数）	fig:upper（sec:chain）
+aa-twists	指標 Tm（ひねりの組 (ψ, Q)）	def:twists（定義だけ）
+aa-coeffs	条件つきの係数、鎖の不変性（一般の述語）	def:admissible-coeffs（定義だけ）
+aa-weak-coeffs	弱い係数 Ch^w_ψ	sub:def:weak
+aa-coeff-reading	係数 Ψ の読み：シュワルツ関数の指定、どの条件をどこで使うか、「弱い」の意味	sub:def:weak の直後の箇条（sec:chaindef）
+aa-part1	部品 1：値は、核の行列の積の、類についての有限和	sub:thm:sum（sec:part1）
+aa-seesaw	シーソー恒等式：主張と、四角形の二つの道を比べること	sec:seesaw の頭の段落
+aa-composite	糊付け、制限、合成持ち上げ（シーソーの右辺）	sec:composite の頭の段落
+aa-allowed-coeffs	許される係数 Ch_ψ	def:composite-ch
+aa-seesaw-constant	存在なのは定数 c 一つで、𝐜 は c から決まる	int:cdet
+aa-css	シーソーのスケールと、記号 c_ss	int:css-symbol（sec:css）
+aa-seesaw-Aa	シーソー恒等式の、定理 A(a) で使う形（ψ = 1）	int:seesaw
+aa-seesaw-Ab	シーソー恒等式の、定理 A(b) で使う形（すべての ψ）	int:seesawAb
+aa-css-use	c_ss が使われる所（スケールについて使う性質）	int:cssuse
+aa-seesaw-stage	シーソーの証明の舞台：下の列 Y_j は X_j に弦を足したもの、ベッセル群	sec:seesawproof の「舞台」
+aa-seesaw-notation	シーソーの証明の記号（H_k、R_k、レベル、係数 F_l）	sec:seesawproof の「この節の記号」
+aa-seesaw-proof	シーソーの証明の筋（内積を取り、七つの段で計算する）	sec:seesawproof の「筋」
+aa-ss-transpose	段 1：転置の持ち上げ	int:ss-transpose-Y
+aa-ss-adjoint	段 1：持ち上げと転置（下の列への当てはめ）	int:ss-adj-Y
+aa-ss-unfold-poincare	段 2：ポアンカレ級数（ベッセル周期）をほどく	lem:ss-poincare
+aa-ss-stage-fn	段 3：弦に沿った定数項と、ほどいた後に残る関数	def:ss-stage
+aa-ss-step	段 3：一段ほどく	lem:ss-step
+aa-ss-double	段 4：二段ほどくと、上の列の二本の持ち上げ	lem:ss-double
+aa-ss-top	段 5：頂上で、制限との内積と比べる	lem:ss-top
+aa-ss-support	段 6：支えの補題（分岐を使う所）	lem:ss-supp の直後の注（証明の筋）
+aa-ss-cuts	段 6：軌道の被覆、切り口、類の集合と重みつきの和	def:ss-cut
+aa-ss-sum	段 6：外の変数についての積分は、類についての有限和	lem:ss-sum
+aa-ss-pre	段 7：糊付けする前のシーソー恒等式	lem:ss-pre
+aa-ss-adm	段 7：Φ_ψ は真空の平行移動の条件つきの一次結合	lem:ss-adm
+aa-ss-notes	シーソーの証明で、書いていて分かったこと	int:ss-notes
+aa-seesaw-global-local	シーソー恒等式の、大域の議論と局所の議論、文献	int:seesawproof
+aa-norms	二乗和のノルム（定義）	def:norms（定義だけ）
+aa-sup-norm	上限ノルム（Lean には無い記号）と、点ごとの形との同値	int:sup
+aa-sizes	この文書に出てくる「大きさ」の整理（ベクトル二つ、ノルム二つ、切り替え）	sec:stateAa の「大きさの整理」と表
+aa-Aa	定理 A(a)：持ち上げが短い保型形式が張る（主張と読み）	thm:Aa の直後の箇条（sec:stateAa）
+aa-error-list	定理 A(a) の誤差の項の一覧と、丸めの上界	sec:assemble の「誤差の出どころを、一列に並べると」
+aa-Aa-route	定理 A(a) の証明の道筋（部品の順と、ノルムの切り替え）	sec:connect の頭の列挙
+aa-diagram-size	ヤング図形の大きさ s_∞(λ)（定義と意味）	def:diagramsize の直後の箇条（sec:rows）
+aa-diagram-shape	重さ κ_X の図形の形（列の本数と行の長さ）	sec:rows の「図形の形」
+aa-row-main	行の主な長さと余り（二種類の行への言い直し）	sec:rows の「二種類の行」の段落
+aa-short-rows-k	短い行は、どの素点でも k 本（主項の二つの項の読み方）	sec:rows の「二つの項の読み方」
+aa-rows-sum	塔に沿った行の大きさの和（図形の大きさの勘定）	sub:thm:rows
+aa-slack	slack（余りの箱）の出どころ	sec:rows の「slack の出どころ」
+aa-numbers	主な量の間の関係（数の計算。p_N の大きさの条件の役目）	lem:numbers の直後の段落
+aa-subgoal	サブゴール：上の列の反復持ち上げの大きさ	sub:thm:goalA（sec:subgoal）
+aa-operator-norms	各段を、写像が上限ノルムを何倍にするかの上界として読む	sec:subgoal の解釈「サブゴールは、作用素のノルムの上界」
+aa-subgoal-nat	サブゴール、仮定の数のままの形	sub:thm:goalAnat
+aa-part2	部品 2：行列一つの大きさ（jet の評価）と、その中身	sec:blockview の「行列一つ」と表
+aa-block-view	保型形式はブロックベクトル、持ち上げはブロック行列（サブゴールの読み方）	sec:blockview の四つの段落
+aa-four-terms	サブゴールの右辺の四つの項と、その出どころ	sec:blockview の「四つの項のまとめ」と表
+aa-subgoal-rows	サブゴールに行の勘定を入れた形	sub:sec:rowsB
+aa-span	部品 4：値が小さい形式が張る	thm:span（sec:step-span）
+aa-span-threshold	値が小さい形式の集合、しきい値 B_0、大域の議論	sec:step-span の解釈「値が小さい形式の集合、しきい値、大域の議論」
+aa-comp-error	合成持ち上げの誤差 E_comp の四つの項	def:complifterr の直後の段落（sec:step-restrict）
+aa-restrict	制限の大きさ	sub:thm:restrict
+aa-long-rows-restrict	長い行は Y_m への制限で消える（制限のスカラーの指数 n_τ）	sec:step-restrict の段落「Y_m の重さには…」
+aa-long-row-balance	長い行の釣り合い（制限の p_N^{-#Φ_a a} と打ち消し、−m·rem の出どころ）	sec:step-restrict の「長い行の釣り合い」
+aa-goal2	制限した反復持ち上げの大きさ	sub:thm:goal2
+aa-expand-glued	糊付けの展開（Ch_ψ から Ch^w_ψ へ）	lem:expand-glued の直後の注
+aa-glued-size	合成持ち上げの大きさ（シーソーの係数を仮定に取る形）	sub:thm:glued
+aa-good-proj	部品 6：ẽ_0 s を掛けても、二乗和のノルムは高々 (#Ḡ)^4 倍	lem:goodproj
+aa-Kcl	定数 K_cl（ノルムの切り替えと ẽ_0 s の分）、e_0 s がノルムを増やさない理由	sec:step-cB の証明の後の箇条
+aa-normimp	ノルムの含意：値が小さければ、持ち上げは短い	lem:normimp（sec:assemble）
+aa-gain-exchange	gain_p の項が A(a) に残ってよい理由（大きさと割り切れ方の交換）	sec:assemble の段落「gain_p の項が残っていてよい理由」
+ab-integral	整な形式と、ひねりごとの整な目標の加群 Λ_{ψ,ι}	定義「整な形式、整な目標の形式」(def:integral)
+ab-mfold	指標を Tw^(m) に限る理由（定理 C の都合）	解釈 int:mfold
+ab-colength	余長が z を割る（行列の存在の形）	定義「余長」(def:colength)
+ab-minor-norm	座標の格子、小行列式のノルム、余長のノルム、記号 N_{ι,ψ}	解釈 int:index-psi
+ab-exponent	y の、ι と ψ での指数（log_p N_{ι,ψ}）	節「定理 A(b)：割り切れ方」(sec:stateAb) の、指数と呼ぶ段落
+ab-statement	定理 A(b) の主張（ひねりごとの指数の上界）と、その読み方	解釈 int:index
+ab-one-iota	定理 A(b) の、ι 一つの形	解釈 int:Abp-one
+ab-sum-over-primes	定理 A(b) を、主不等式の中で素数について足す	節 sec:stateAb の「素数についての和（主不等式の証明の中）」
+ab-compare-aa	定理 A(a) と A(b) の証明の段の対応	節「二つの証明の対応」(sec:compare) の表
+ab-local-global	定理 A の局所の議論と、大域の議論（積公式でまとめる所）	節 sec:compare の「局所の議論と、大域の議論」の表
+ab-proof-outline	定理 A(b) の証明の段の概略	節「定理 A(b) の証明」(sec:proofAb) の頭
+ab-gauge	基点つきのゲージの上界（p 進の上限ノルム）	節 sec:Ab-notation の解釈「ゲージの上界は、p 進の上限ノルム」
+ab-collision	衝突の和と、衝突の損	定義「損失、衝突の和」(def:collision)
+ab-subgoal	サブゴール：上の列の反復持ち上げの割り切れ方	解釈 thm:gaugechain
+ab-subgoal-vs-aa	サブゴールの、A(a) との対応（大きさと割り切れ方）	節 sec:Ab-subgoal の解釈「A(a) のサブゴールとの対応」
+ab-restrict	Y_m への制限は、ゲージを増やさない（p ≠ p_N）	補題 lem:gaugeres の直後の段落
+ab-prime-kinds	定理 A(b) の素数の種類（上界の側）と、種類ごとの議論と数	解釈 int:Ab-kinds
+ab-gain-zero	分解する素数と、x_1 以上の素数では、利得は 0	解釈 lem:Ab-gainzero
+ab-generic	残りの素数では、展開した鎖は整を保つ	解釈 int:generic-reading
+ab-divisibility-exponent	図形から決まる、一段の割り切れ方の指数 D_{p,j}	解釈 def:divbound
+ab-diagram-loss	図形の比べの損 dg_p と、その上界 5fa/p	補題 lem:diagram-loss-D の直後の注意
+ab-gain-lower	割り切れ方の指数の、gain_p による下界	解釈 thm:divbound
+ab-nonexc	例外でない、小さい非分裂の素数での割り切れ方	定理 thm:nonexc の直後の読み方
+ab-loss	損 err_p の中身（種類ごとの上界と、素数についての和）	解釈 int:Ab-loss
+ab-local-module	素数ごとの加群 S_p（余長のノルムと、割り切れ方）	解釈 thm:localmodule
+ab-local-module-cases	素数ごとの加群 S_p の、A(a) との対応と、種類ごとの定義	節 sec:Ab-localmodule の解釈「A(a) との対応、場合分け」
+ab-exceptional	例外の素数（作用素と尺度）	解釈 int:Ab-exceptional-detail
+ab-level-prime	p = p_N の枝（格子の取り替え、作用素 U）	節 sec:Ab-levelN の骨組み
+ab-central-proj	中心の冪等元の定数倍を掛けても、持ち上げは整のまま	解釈 lem:goodprojint
+ab-local-int	一つの素数で、目標への写像の像は p^{g_p} で割り切れる	解釈 lem:localint
+ab-elemdiv	単因子の定理（主張と、使い方）	解釈 int:elemdiv
+ab-elemdiv-tools	単因子の定理の証明に出てくる道具	解釈 int:elemdivtools
+tb-notation	定理 B の章の記号（源・目標の空間、有限群、冪等元）	sec:B-notation
+tb-translated-maps	平行移動して目標に射影したポアンカレ写像 𝒫_s と、定理 A の写像との違い	sec:B-notation
+tb-b-applied	定理 B をデータに当てはめた形（誤差 ε_sp と二つの不等式）	int:B
+tb-b-structure	定理 B の組み立て（線形代数の一般の定理と、ポアンカレ写像の二つの入力）	sec:B-assembly
+tb-b-general	定理 B の一般の線形代数（広がっている族、一つの平行移動、少ない個数で張る、源を制限する損）	int:B-general
+tb-b-apply	一般の定理 B のデータへの当てはめ（確かめる仮定と、丸めの場所）	sec:B-apply
+tb-b-nodata	データを取らない一般の定理 B（Lean の出口）と、その置き場所	int:B-nodata-use
+tb-b-inputs	定理 B の二つの入力（定数倍したポアンカレ写像のほぼ等長と二次モーメント）	sec:B-inputs
+tb-b-lessons	定理 B について書いていて分かったこと	int:B-notes
+tb-pm-filling	充填データと、源・群・数（D_X、ν、𝒟_main、𝒟_id）	sec:PM-filling
+tb-pm-blocks	ポアンカレ写像と振幅の区画、展開の出口	sec:PM-map
+tb-pm-exits	ポアンカレ写像の二つの出口（ほぼ等長、二次モーメント）の主張と使い方	int:PM-exits
+tb-pm-sizes	充填データの大きさの条件の役目（三つの物差し、利得と損、n^9 の出どころ、条件の種類）	int:PM-sizes
+tb-pm-lessons	ポアンカレ写像の出口について書いていて分かったこと（m と p_N の条件）	int:PM-notes
+tb-pm-flow	ポアンカレ写像の議論の流れ（七つの段）	sec:PM-flow
+tb-pm-character	ポアンカレ写像の議論の性格（相対跡公式の幾何の側、レベル M、量）	int:PM-flow
+tb-pm-build	ポアンカレ写像の二つの形（周期の随伴と級数）と、その関係	int:PM-build
+tb-pm-period	ベッセル周期と、周期の随伴としてのポアンカレ写像	def:PM-period
+tb-pm-series	空間が充填データに合うこと、ポアンカレ級数、写像の値は級数	sec:PM-map-build
+tb-pm-unfold	展開：ペテルソン内積は振幅の和、倍率合わせ	int:PM-unfold
+tb-pm-amplitude	振幅の和の定義（群と還元、項、類の切り取り、振幅、二次モーメント 𝖤）	int:PM-unfold
+tb-pm-split	和を二つに分ける：ベッセル部分群の項と残りの項	int:PM-split
+tb-pm-bessel-translate	ベッセルの平行移動 r_ψ（ユニタリ表現、同変性、跡の評価）	int:PM-split
+tb-pm-remaining	残りの項が小さいこと（出口の二つの定理と、その証明）	sec:PM-remaining
+tb-pm-remaining-steps	残りの項の評価の段（項の分類、二乗の展開、リンクへの帰着、切り取りの誤差）	int:PM-remaining
+tb-pm-ingredients	残りの項の三つの材料（大きさ、利得、個数）	sec:PM-remaining
+tb-pm-main	主項：開いた元の上の二次モーメント	sec:PM-main
+tb-pm-main-steps	主項の五つの段（開いた胞、局所化、ジーゲル、ポアソン和と篩、定数合わせ）	sec:PM-main
+tb-pm-hs-lemmas	組み立ての線形代数の補題（ヒルベルト・シュミットのノルムとほぼ等長）	sec:PM-assemble
+tb-pm-isometry	ほぼ等長の組み立て（一つ・二つの素数で削る分）	sec:PM-isometry
+tb-pm-iso-unrounded	ほぼ等長の誤差の丸めない形	int:PM-isometry
+tb-pm-moment	二次モーメントの組み立て（区画のノルム、正型の関数の和）	sec:PM-moment
+tb-pm-real	実素点の入力の位置づけ（ベッセル系の欄として仮定する）	sec:PM-real
+tb-pm-bessel-system	ベッセル関数、ベッセル系、局所の評価、離散系列型（定義）	sec:PM-real
+tb-pm-ds-exits	離散系列の側の二つの出口（停留点での周期の下界、ラプラスの方法）	sec:PM-real
+tb-pm-field-uses	ベッセル系の欄を、ほかのどの段が使うか（表）	sec:PM-real
+tb-translates	なぜ平行移動した像を使うのか	int:MI-translates
+tb-dims	源と目標の次元（補題と Lean の一般の形）	sec:MI-translates
+tb-dim-ratio	目標と源の次元の比と、平行移動の個数の大きさ	int:MI-translates-open
+cf-F-what	F とは何か。なぜ比にするか（ひねりと値の分からない定数）	sec:F-what（解釈 int:MI-F-what）
+cf-thmC-shape	定理 C の今の形（積公式は組み立ての側）	sec:F-what（解釈 int:MI-product-plan）
+cf-flow	下界の全体の流れ：同じ内積公式を二回、逆の向きに	sec:C-flow
+cf-lift-chain	書き換えの鎖と、出てくるテータ持ち上げ（四種類）	sec:C-flow
+cf-eq-ineq	下界の側の、どこまでが等式で、どこからが不等式か	sec:C-flow
+cf-why-two-passes	なぜ二段にするか（定値でない世界から L 値を経て定値の世界へ）	sec:C-flow
+cf-auxspaces	補助の空間 W_j、V_j	sec:C-auxspaces
+cf-steps123	段 (1)〜(3)：体積を一本ずつの持ち上げの体積に分ける	sec:C-steps123
+cf-scalar-ratio	スカラーの比（L 値の比の積）と、持ち上げ一本の体積	sec:C-chain（解釈 def:C-liftdet）
+cf-chain-det	ラリスの積からの、反復持ち上げの行列式の分解	sec:C-chain（解釈 lem:C-chaineq）
+cf-F	反復持ち上げの正規化した逆体積 F と、その三つの性質	sec:C-chain（解釈 lem:C-chainF）
+cf-injectivity	持ち上げの単射性（ひねらない場合と、すべてのひねり）	sec:C-chain（解釈 int:C-inj-all）
+cf-comparison	段 (4)：比較作用素（Z_j の比を L 値の比に。射影と分母、作り）	sec:C-comparison
+cf-cnonzero	交換の係数が 0 でないこと（単射性から間接に）	sec:C-comparison（解釈 int:C-cnonzero）
+cf-false-lifts	偽の持ち上げ（比較作用素の行き先の直交条件）	sec:C-false
+cf-step5	段 (5)：L 値を小さい持ち上げのノルムに戻す	sec:C-step5
+cf-G	主な組の正規化した逆数 G と、その三つの性質	sec:C-hecke（解釈 lem:C-G）
+cf-step6	段 (6)：小さい持ち上げを jet で測る（main の出どころ）	sec:C-step6
+cf-sharpness-lower	下界の側の鋭さ（同じ正規形を逆向きに）	sec:C-step6（解釈 int:C-sharpness）
+cf-liftcost	持ち上げ一本の費用：F_j と dir、E_lift の四つの項	sec:C-liftcost
+cf-where-twists	良いひねりはどこで効くか（無限素点は F(1)、ι では F(ξ_ι)）	sec:C-wheretwists
+cf-twist-conditions	良いひねりの条件 (ア)〜(エ) の使われ方	sec:C-wheretwists
+cf-steps-tools	段ごとの、書き換えの道具と、良いひねりが効く所（表）	sec:C-qa
+cf-rank-one-lift	階数 1 の持ち上げ U(1)→U(2z) の三つの言い換え	sec:C-qa
+cf-covolume-index	共体積と、座標の格子・小行列式のノルム	sec:C-defs（解釈 def:C-index）
+cf-errors	定理 C の誤差の量（E_lift、E_pair、E_scal、b_aux、b_γ、𝓑）	sec:C-thm
+cf-thmC	定理 C の主張と読み方	sec:C-thm（解釈 int:C）
+cf-thmC-assembly	定理 C の組み立て（一つの数 W と積公式）	sec:C-assembly
+gt-twists	指標、ひねり、m 重のひねり、冪（反復持ち上げを一つの ψ でひねる）	良いひねり「ひねり」（def:C-twists の後）
+gt-small-ratio	L 値の比と、ι で比が小さいこと	良いひねり「条件」（def:C-smallratios の後）
+gt-proj-denominator	射影の分母（分母を払う作用素 Λ）	良いひねり「条件」（def:C-denominators の後）
+gt-local-numbers	素数ごとの数（ram_p、sel_p、r_p、λ_p、η_p、c_p と ρ_p、π_p、d_p）	良いひねり「条件」（def:C-localexp の後）
+gt-prime-kinds	下界の側の素数の種類（費用の出る素数の集合と、議論の分かれ方）	int:C-primekinds
+gt-regular-family	正則な族（ι ごとの二つの条件）	良いひねり「結論」（def:C-regular の後）
+gt-good-twists	良いひねりの存在（ι ごと）と、その読み	int:C-goodtwists
+gt-prime-sums	素数についての和（R、Π、Π + log h_1。丸める前の形）	lem:C-sums
+gt-twist-flow	良いひねりの存在の証明の流れ（四つの段、(a)〜(d)、規模）	sec:C-twistflow
+gt-selmer-data	土台、セルマーのデータ、スティッケルベルガーの系	sec:C-twistgeneral（def:C-stickelberger の後）
+gt-twist-general	ひねりの定理、一般の形	int:C-twistgeneral
+gt-ribet	リベの方法：射影の分母の上界（持ち上げの生成元、出口の形）	int:C-ribet
+gt-ribet-notes	リベの方法の節で、書いていて分かったこと	int:C-ribet-notes
+gt-aux-free	補助の素点と「ほぼ自由」の使い道	int:C-auxfree
+gt-bridge	二つの世界をつなぐ主張（L 値の比と群環の元、射影の分母とセルマー群）	int:C-bridge
+gt-omega-order	ω の位数と、r が 3 の冪であること	int:C-omega-order
+gt-aux-span	補助の形式が T を張ること（曲がり角の比、補助の形式）	thm:C-aux
+gt-aux-sketch	補助の形式が張ることの証明の概略と、要る精度（b_aux、b_γ）	int:C-aux-sketch
+gt-aux-height	L 値の比の積の逆数の、一つの ι での大きさ	lem:C-auxheight
+ap-hist-layout	経過の記録：文書の構成の変遷（まとめ、組み直し、付け替え）	付録「調べた経過と、訂正」の「文書の構成。」
+ap-hist-product-C	経過の記録：積公式の読みと、定理 C の形の訂正	付録「調べた経過と、訂正」の「積公式と、定理 C の形。」
+ap-hist-sfin	経過の記録：割り切れ方と s_fin の出方の訂正	付録「調べた経過と、訂正」の「割り切れ方と、s_fin の出方。」
+ap-hist-loss-error	経過の記録：損と誤差の、数と形の訂正	付録「調べた経過と、訂正」の「損と誤差の、数と形。」
+ap-hist-params	経過の記録：パラメータの出どころの訂正（m の冪、t = 5r、Δ、k の下限、S の符号）	付録「調べた経過と、訂正」の「パラメータの出どころ。」
+ap-hist-lean	経過の記録：Lean の側のそのほかの変遷（シーソー、定理 A の写像、定理 B）	付録「調べた経過と、訂正」の「Lean の側の、そのほかの変遷。」
+ap-index-flow	指数と F は、誰が作り、誰が使うか	付録「論点の記録：指数と高さを、量にしたこと」（sec:C-defissue）の「誰が作り、誰が使うか。」
+ap-twist-per-place	存在を含む形のいちばんの原因：素点ごとにひねりを選ぶこと	sec:C-defissue の「一番大きな原因：素点ごとに、ひねりを選ぶこと。」
+ap-index-decision	指数を量にしたこと（以前の述語、いまの小行列式のノルム、変わった所）	sec:C-defissue の「指数について、決まったこと」
+ap-height-decision	高さの述語 HeightLe を無くしたこと（三つの乗数 H、調べて分かったこと）	sec:C-defissue の「高さの述語について、調べて分かったことと、決まったこと。」
+ap-algebraicity	代数性は、どこにあるか（数、加群、数体の上の模型の見立て）	sec:C-defissue の「代数性は、どこにあるか。」
+ap-original-proposal	もとの案（基底で測る指数）と、Lean の小行列式の形との違い	sec:C-defissue の「もとの案との違い」
+ap-sym-data	記号の表：データとパラメータ	付録「記号の表」（sec:symbols）の「データとパラメータ」
+ap-sym-primes	記号の表：素数の種類	sec:symbols の「素数の種類」
+ap-sym-spaces	記号の表：空間と群	sec:symbols の「空間と群」
+ap-sym-forms	記号の表：保型形式と写像	sec:symbols の「保型形式と写像」
+ap-sym-quantities	記号の表：量（大きさ、割り切れ方、利得、超過）	sec:symbols の「量：大きさ、割り切れ方、利得、超過」
+ap-sym-errors	記号の表：誤差と定数	sec:symbols の「誤差と定数」
+ap-sym-clashes	同じ文字で、別のものを指す所	sec:symbols の「同じ文字で、別のものを指す所」
+ap-old-names	用語の対応：古い呼び名と、いまの呼び名	sec:symbols の「用語の対応：古い呼び名と、いまの呼び名」
+ap-author-words	著者の言葉（X の投稿の要約）	付録「発想の経緯」（sec:design-origin）の「著者の言葉」
+ap-origin-match	著者の言葉と、この文書との対応（書き手の読み）	sec:design-origin の「この文書との対応」
+ap-origin-open	著者の言葉で、読み切れなかった所	sec:design-origin の「読み切れなかった所。」

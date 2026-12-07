@@ -9,23 +9,20 @@ public import MainProof.Data.LiftSpaces
 public import MainProof.Data.LiftVolumeLogBounds
 import MainProof.Data.CompositeLiftBounds
 import MainProof.Data.MainPairInverseRatioLogError
-public import MainProof.Data.PrimeSums
-public import MainProof.Data.PrimeSumsDivisibility
-import MainProof.Data.PrimeLossBudget
+public import MainProof.Data.PrimeLosses
+import MainProof.Data.PrimeLosses
 public import MainProof.Data.ProjectedPoincare
 public import MainProof.Data.RamificationProjection
 import MainProof.Data.SourceForms
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import MainProof.Data.LevelPrimes
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -55,10 +52,7 @@ public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalHeckeActions
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
-public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import MainProof.Data.RowIndices
@@ -68,7 +62,6 @@ public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
@@ -105,7 +98,6 @@ public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
-public import MainProof.Data.MarkedPlaces
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainValuation
@@ -114,13 +106,11 @@ public import NumberTheory.ProductFormula.ProductFormula
 public import AutomorphicTheory.AutomorphicForm.SourceForms.Integrality
 public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.PadicGeneratorNorm
-public import MainProof.Data.CyclotomicPlaceOrder
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import Representations.SchurModule.YoungDiagram.General.TruncatedDiagramCounts
 public import MainProof.Data.NearPairs
-public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.RestrictedChainValuation
@@ -153,10 +143,17 @@ public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeSumRemainder
 public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
 public import Mathlib.Analysis.SpecialFunctions.Stirling
-public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
+public import NumberTheory.DirichletL.LegendrePrimeSum
 
 import MainProof.MainInequality.MainInequality.LogCostBounds
 import MainProof.MainInequality.MainInequality.PoincareSpan
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.GridNodes
+public import MainProof.Data.IntegralSourceForms
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.UpperBoundProjectedPoincare
+public import MainProof.Data.WeightParameters
 
 /-!
 # The main inequality
@@ -203,7 +200,7 @@ Notions from other files:
   `TwistedLattice.mul_remainder_le_of_short_family`.
 * The gains `∑ gain_p log p` in the size of the chain, against the integral gains subtracted from
   the signed index. The difference is paid by the prime loss and rounding bounds.
-* The constant `c₁ = (logDerivMean d 1 1).re`, between the period and the expected value
+* The constant `c₁ = (LegendrePrimeSum.logDerivMean d 1 1).re`, between the period and the expected value
   `a (log (a / κ̄) + c₁)` of the prime sums:
   `ThetaFunction.jetSize_sub_logMean_le`.
 * The excesses `a log (κ̄ M rd_E / 2π)` of the `m` lifts, against `a log N`, up to `O(a log b)`.

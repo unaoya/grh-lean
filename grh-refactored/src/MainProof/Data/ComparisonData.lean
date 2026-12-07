@@ -11,7 +11,7 @@ public import KeyTheorems.Exchange.DefiniteSpace.CarrierCharacters
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -19,17 +19,13 @@ public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.HolomorphicData
 public import Representations.DiscreteSeries.YoungDiagram.Indices.LabelsAndIndexTypes
-public import MainProof.Data.ExchangeModuli
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
 public import MainProof.Data.RowLiftData
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
@@ -46,14 +42,14 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.Scales
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
@@ -68,9 +64,14 @@ public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import MainProof.Data.Parameters
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Weights
 
 /-!
-# AdmissibleData for the comparison operator
+# Standard data for the comparison operator
 
 Index choices, carrier forms, and character data used in the lower-bound comparison.
 -/
@@ -99,7 +100,6 @@ open Ideal Matrix Rows WeilData Fintype Sum LevelPlaces NumberField
 
 variable {P : Parameters} (D : AdmissibleData P)
 
-instance : NeZero D.m := .of_gt D.ten_thousand_le_m
 
 /-! ### Index sets and the numbering of the basis -/
 
@@ -109,23 +109,15 @@ variable {D} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : D.LiftIndex)
 
 /-! ### Characters, padding, the polynomial and the functions `𝖥_i` -/
 
-/-- The j-th descent pair `AdmissibleData.descentPair` at the trivial character: the data of the lift from
-W_j to I_{r+t}, with a `numbering` of the basis vectors of W_j and the numbers `colsPlus τ h`,
-`colsMinus τ h` of columns of height h of two partitions μ⁺, μ⁻ at each infinite place τ. -/
+/-- The descent pair `D.descentPair ClassField.TameChar.one j`, with finite and infinite
+data for the lift from `W_j` to the definite space of rank `D.r + D.t`. -/
 abbrev untwistedDescentPair : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) :=
   D.descentPair ClassField.TameChar.one j
 
-/-- The function `𝖥_i(g)` on `U(W_j)`, for a choice `i`: a matrix `Λ = i.1` modulo `ϖ²`, and a class
-and rows `i.2`. It is the integral, for the measure `UnitaryGroups.Space.quotMeasure` on the unitary group
-of the space `S` of signature `(2m, m)` modulo its rational points, of the carrier
-`ThetaLift.Rows.carrierForm` times the theta kernel of `S` and `W′ = W_j ⊕ padding ⊕ W♭`, taken at
-`(g, 1, h♭)` with `h♭` the representative of the class. The characters are `υ^m` and
-`carrierChar D.chiZero D.m D.t D.k D.gap j = ν♭ υ^m`, so the kernel is that with standard characters divided by `ν♭` on `U(S)`.
-The finite datum is the additive character `traceChar Λ` of the matrices modulo `ϖ²`. The
-polynomial is `P = Exchange.paddedMinorProd` on the padded `W_j` times the product of determinants
-`P♭ = SchurModule.pairedDetProd` on `W♭`, which pairs the chosen rows of `UnitaryGroups.Space.classBasisRows` with the
-variables in the positive columns.
--/
+/-- The carrier trace period `Exchange.carrierTracePeriodAtChoice` at the row point `g`.
+The choice supplies the residue matrix `i.matrix` at `D.untwistedModulus 2`, the class
+representative, and the rows for the determinant polynomial. The polynomial uses the
+positive columns `(untwistedDescentPair j).colsPlus`. -/
 abbrev traceDatumCarrierPeriod (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
   Exchange.carrierTracePeriodAtChoice (D.spaceW j) D.m j D.k (D.posRank j) D.reducedHalfGap
     (indexOfNumber D.basisNumber (D.k_pos.trans_le D.k_le_r))

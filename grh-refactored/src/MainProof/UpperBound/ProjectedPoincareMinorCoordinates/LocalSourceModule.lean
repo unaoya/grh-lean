@@ -1,8 +1,7 @@
 module
 
-public import MainProof.Data.FullMarkCovering
-public import MainProof.Data.LiftColumnCounts
-import MainProof.Data.LevelPrimes
+public import MainProof.Data.PrimeLosses
+import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeSourceModule
 public import MainProof.Data.IntegralSourceForms
@@ -15,9 +14,9 @@ public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -29,11 +28,17 @@ public import MainProof.Data.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
-public import MainProof.Data.MarkedPlaces
-public import MainProof.Data.CyclotomicPlaceOrder
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
-public import MainProof.Data.PrimeLossBounds
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
+public import MainProof.Data.ChosenLevel
+public import MainProof.Data.Defs
+public import MainProof.Data.Forms
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.SourceLevel
+public import MainProof.Data.WeightParameters
 
 /-!
 ## Relation to the literature
@@ -149,10 +154,10 @@ noncomputable def exceptionalSourceModule {P : Parameters} (D : AdmissibleData P
     (fun l hl ↦ (h_local l hl).2) (fun l hl ↦ (h_local l hl).1)
     (p.clog D.m) D.m (D.collisionExponent p) (D.heckeScalingExponent (p := p))
 
-/-- At an exceptional prime below `x₁`, the local source module is `Y ^ m M + p ^ j_p M`. Here `M`
-is the integral source and `Y` is the scaled Hecke product for the full mark. The exponent
-`j_p` is `collisionExponent p`. At the level prime the module is the pullback of
-`UpIntegralForm`, and at the remaining primes it is the integral source. -/
+/-- The local source module assembled from the four prime cases. At a small nonsplit
+exceptional prime use `D.exceptionalSourceModule p`. At `p = D.N` outside
+`D.smallNonsplitPrimes`, use the pullback of `D.UpIntegralForm` along the source inclusion.
+Both other cases use `D.IntegralSourceForm`. -/
 noncomputable def localSourceModule {P : Parameters} (D : AdmissibleData P) (p : ℕ) [hp : Fact p.Prime]
     [pl : PadicPlace p] : Submodule embValRing D.SourceForm :=
   localSourceModuleAt p D.N D.smallNonsplitPrimes (D.IsExceptional p) D.IntegralSourceForm

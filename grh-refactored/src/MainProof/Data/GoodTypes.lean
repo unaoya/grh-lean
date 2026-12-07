@@ -1,10 +1,11 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
+public import MainProof.Data.ChosenPlaces
 public import Representations.FiniteGL.Labels
 public import MainProof.Data.RowIndices
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodTypes
+public import MainProof.Data.Defs
 
 /-!
 # The good projection for the chosen residue groups

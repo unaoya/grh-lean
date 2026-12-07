@@ -33,26 +33,27 @@ variable {E n n' : Type} [Field E] [CMType E] [WeilData E]
   {s : n → ℤˣ} {t : n' → ℤˣ} (S : Space E n s) (T : Space E n' t)
   (L : LevelPlaces E) (incl : n ↪ n')
 
+local notation "inclusionKernel" χ => pairThetaKer S T (rankTwist χ n) (rankTwist χ n')
+local notation "integratedInclusion" v =>
+  Space.integrated (S.hom T) v (inclusionPointDatum S T (L.levelModulus 1) incl : 𝒮 (S.hom T))
+
 /-- If the level residues of two integral finite points intertwine the inclusion, right
 translation on the lift defined by the inclusion datum transfers to right translation on the
 source, multiplied by the ratio of the tame determinant characters. -/
-theorem formRep_formLift_inclusionPointDatum
+theorem formRep_formLift_inclusionPointDatum_eq_residueDetCharRatio_smul
     {χ : AutChar E} {e : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     (hχ : χ.HasWeight e ψ) (h_tame : ∀ w ∉ Set.range L.placeAt, ψ w = 1)
     (v : PairFock E s t) {ε : GInf E s → ℂ} {ε' : GInf E t → ℂ} :
-    let Φ := (S.hom T).integrated v (inclusionPointDatum S T (L.levelModulus 1) incl).val
-    let K := pairThetaKer S T (rankTwist χ n) (rankTwist χ n')
-    IsArrow K ε ε' Φ →
+    IsArrow (inclusionKernel χ) ε ε' (integratedInclusion v) →
     ∀ {k : stdLevel E n} {k' : stdLevel E n'},
       (∀ i : L.ChosenIndex ⊕ L.TwistIndex,
         (stdLevel.reduceAt (L.placeAt i) k').val * inclMatrix (ResField (L.placeAt i)) incl =
           inclMatrix (ResField (L.placeAt i)) incl * (stdLevel.reduceAt (L.placeAt i) k).val) →
       ∀ z : S.Form ε,
-        T.formRep ε' k'.val (formLift K ε ε' Φ z) =
+        T.formRep ε' k'.val (formLift (inclusionKernel χ) ε ε' (integratedInclusion v) z) =
           L.residueDetCharRatio (fun i ↦ ψ (L.placeAt i))
             (stdLevel.reduceFamily L.placeAt k) (stdLevel.reduceFamily L.placeAt k') •
-            formLift K ε ε' Φ (S.formRep ε k.val z) := by
-  dsimp only
+            formLift (inclusionKernel χ) ε ε' (integratedInclusion v) (S.formRep ε k.val z) := by
   intro h_arr k k' h_incl z
   let c := L.residueDetCharRatio (fun i ↦ ψ (L.placeAt i))
     (stdLevel.reduceFamily L.placeAt k) (stdLevel.reduceFamily L.placeAt k')
@@ -68,28 +69,28 @@ theorem formRep_formLift_inclusionPointDatum
 
 /-- The inclusion datum's translation law also holds for a scalar multiple of its lift.
 The product with the inclusion matrix is the submatrix of columns in the inclusion. -/
-theorem formRep_smul_formLift_inclusionPointDatum
+theorem formRep_smul_formLift_inclusionPointDatum_eq_residueDetCharRatio_smul
     {χ : AutChar E} {e : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     (hχ : χ.HasWeight e ψ) (h_tame : ∀ w ∉ Set.range L.placeAt, ψ w = 1)
     (v : PairFock E s t) (a : ℂ) {ε : GInf E s → ℂ} {ε' : GInf E t → ℂ} :
-    let Φ := (S.hom T).integrated v (inclusionPointDatum S T (L.levelModulus 1) incl).val
-    let K := pairThetaKer S T (rankTwist χ n) (rankTwist χ n')
-    IsArrow K ε ε' Φ →
+    IsArrow (inclusionKernel χ) ε ε' (integratedInclusion v) →
     ∀ {k : stdLevel E n} {k' : stdLevel E n'},
       (∀ i : L.ChosenIndex ⊕ L.TwistIndex,
         (stdLevel.reduceAt (L.placeAt i) k').val.submatrix id incl =
           inclMatrix (ResField (L.placeAt i)) incl * (stdLevel.reduceAt (L.placeAt i) k).val) →
       ∀ z : S.Form ε,
-        T.formRep ε' k'.val ((a • formLift K ε ε' Φ) z) =
+        T.formRep ε' k'.val ((a • formLift (inclusionKernel χ) ε ε' (integratedInclusion v)) z) =
           L.residueDetCharRatio (fun i ↦ ψ (L.placeAt i))
             (stdLevel.reduceFamily L.placeAt k) (stdLevel.reduceFamily L.placeAt k') •
-            (a • formLift K ε ε' Φ) (S.formRep ε k.val z) := by
-  dsimp only
+            (a • formLift (inclusionKernel χ) ε ε' (integratedInclusion v)) (S.formRep ε k.val z) := by
   intro h_arrow k k' h_incl z
-  have h_transfer := formRep_formLift_inclusionPointDatum S T L incl hχ h_tame v h_arrow
+  have h_transfer := formRep_formLift_inclusionPointDatum_eq_residueDetCharRatio_smul S T L incl hχ h_tame v h_arrow
     (k := k) (k' := k') (fun i ↦ by simpa only [mul_inclMatrix] using h_incl i) z
   simpa only [LinearMap.smul_apply, map_smul, smul_comm a] using
     congrArg (fun f ↦ a • f) h_transfer
+
+alias formRep_smul_formLift_inclusionPointDatum :=
+  formRep_smul_formLift_inclusionPointDatum_eq_residueDetCharRatio_smul
 
 /-- If the finite datum is fixed by a level on the first space, the scaled transposed lift
 with any archimedean vector is of that level. -/
@@ -97,10 +98,12 @@ theorem hasLevel_smul_formLift_swap_of_fin_invariant
     (a b : AutChar E) (J : Subgroup (Gf E n)) (v : PairFock E s t) (f : 𝒮 (S.hom T))
     (h_fin : ∀ u ∈ J, pairWeil S T a b ((1, u), 1, 1) f = f)
     {ε : GInf E s → ℂ} {ε' : GInf E t → ℂ} (c : ℂ) :
-    let Φ := (S.hom T).integrated v f
-    let K := (pairThetaKer S T a b).swap
-    IsArrow K ε' ε Φ → ∀ z : T.Form ε', HasLevel ((c • formLift K ε' ε Φ) z) J := by
-  intro Φ K h_arr z u hu g
+    IsArrow (pairThetaKer S T a b).swap ε' ε ((S.hom T).integrated v f) →
+      ∀ z : T.Form ε', HasLevel
+        ((c • formLift (pairThetaKer S T a b).swap ε' ε ((S.hom T).integrated v f)) z) J := by
+  let Φ := (S.hom T).integrated v f
+  let K := (pairThetaKer S T a b).swap
+  intro h_arr z u hu g
   have h_datum : pairWeil S T a b ((1, u), 1, 1) Φ = Φ := by
     simpa only [Φ, ← pairWeil_integrated_fin] using
       congrArg ((S.hom T).integrated v) (h_fin u hu)

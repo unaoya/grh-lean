@@ -12,8 +12,8 @@ public import MainProof.Data.LiftVolumeLogBounds
 public import MainProof.Data.MainPairHeckeBounds
 import MainProof.Data.MainPairInverseRatioLogError
 public import MainProof.Data.RegularTwistLogBounds
-public import MainProof.Data.PrimeSums
-public import MainProof.Data.PrimeLossBudget
+public import MainProof.Data.PrimeLosses
+public import MainProof.MainInequality.TotalRemainderOfShortFamily.PrimeSums
 import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyEstimates
 public import MainProof.LowerBound.RegularFamilyExistence.PointwiseTwistBounds
 public import MainProof.LowerBound.NormalizedChainVolume
@@ -21,6 +21,30 @@ public import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyBound
 import Foundations.Analysis.General.Analysis.LogEstimates
 public import KeyTheorems.ChainVolume.ChainDeterminants.ChainGramForms
 public import MainProof.Data.StandardGridTriangles
+public import MainProof.Data.ChosenLevel
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.ChosenResidueGroupOrders
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.GridNodes
+public import MainProof.Data.PrincipalForms
+public import MainProof.Data.RegularTwistBounds
+public import MainProof.Data.RowChainLift
+public import MainProof.Data.RowIndices
+public import MainProof.Data.RowLiftData
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.RegularFamilyBudget
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
+public import MainProof.Data.TargetParameter
+public import MainProof.Data.TerminalResidueLevel
+public import MainProof.Data.WeightParameters
+public import MainProof.LowerBound.SpanningAuxiliaryForms
 
 /-!
 # Applying the product formula to a family of target forms
@@ -231,24 +255,14 @@ theorem mul_totalRemainder_le_of_short_target_family
       D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound) +
       ((D.targetDim : ℝ) - n) * (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b + ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁) := by
   -- Choose the twists used in the primewise bound for ‖ι(F (θ ι))‖.
-  obtain ⟨θ, hθ⟩ :=
-    (ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise
-      (Pair := fun j ↦ {pair : D.CriticalPair // pair.IsMainPair j})
-      (pairRank := fun _ a ↦ ClassField.RankOneIndex a.val.z)
-      (allowed := {w | D.IsChosen w}) (pointUpper := D.t) (weightUpper := 4 * D.b)
-      (descent := fun ϑ j ↦ D.descentPair ϑ j) (levelElement := fun _ _ ↦ D.e₀)
-      (liftRange := fun ϑ j ↦ (D.goodLift ϑ j).range)
-      (pairData := fun ϑ _ a ↦ a.val.lValueData a.prop.hasLiftRank ϑ)
-      (liftVector := D.regularMainPairLift)
-      (ratioBound := D.regularRatioLogBound) (projectionBound := D.regularProjectionLogBound)
-      (mainPairBound := D.mainPairProjectionPairingLogBound)).mpr
-      (AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds D)
+  choose θ h_ratio h_projection using
+    AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds D
   -- Use F(ϑ) * volume(ϑ) = F(1) * volume(1) and auxiliary forms spanning the target.
   obtain ⟨F, hF, hF_ne, hF_arch, hF_loc⟩ :=
     exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds h_target
-      hθ.inverseRatioBoundAt hθ.hasDenominatorsLe
+      h_ratio (fun j ι ↦ h_projection ι j)
   obtain ⟨γ, hγ_ne, h_span, hγ_loc⟩ :=
-    exists_spanningAuxiliaryForms_of_inverseRatioBounds (fun ι ↦ hθ.inverseRatioBoundAt ι)
+    exists_spanningAuxiliaryForms_of_inverseRatioBounds h_ratio
   -- Bound ‖σ(F 1)‖ by exp(−dim * mainAmount + chainVolumeArchLogError).
   have h_arch_exponent :
       -(D.targetDim * D.mainAmount) + D.chainVolumeArchLogError = D.chainReciprocalArchLogBound := by

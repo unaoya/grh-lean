@@ -189,6 +189,13 @@ instance : DVR O :=
   -- the maximal ideal of `O` lies over that of `ℤ_[ℓ]`, which is not zero
   { not_a_field' := Ideal.ne_bot_of_liesOver_of_ne_bot (not_a_field ℤ_[ℓ]) _ }
 
+/-- A coefficient ring is a discrete valuation ring in the sense of Mathlib. -/
+instance CoeffRing.instIsDiscreteValuationRing : IsDiscreteValuationRing O :=
+  have : IsNoetherianRing O := .of_finite ℤ_[ℓ] O
+  have h_total (x y : ↑O) : x ∣ y ∨ y ∣ x := by simp [CoeffRing.dvd_iff_norm_le, le_total]
+  have : ValuationRing O := ValuationRing.iff_dvd_total.2 ⟨h_total⟩
+  { not_a_field' := Ideal.ne_bot_of_liesOver_of_ne_bot (not_a_field ℤ_[ℓ]) _ }
+
 /-- For a finite set s in ℚ̄_ℓ, some coefficient ring (the ring of integers of a finite Galois
 extension of ℚ_ℓ inside ℚ̄_ℓ) contains all elements of ℚ_ℓ(s) of norm at most 1. -/
 lemma CoeffRing.exists_mem_of_mem_adjoin (s : Finset (PadicAlgCl ℓ)) :

@@ -9,6 +9,11 @@ public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicitie
 public import KeyTheorems.GoodTwists.RegularFamily.LevelBounds
 public import MainProof.LowerBound.RegularFamilyExistence.StandardLiftSettings
 public import MainProof.Data.TwistGoodLifts
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Spanning the space of good lifts at a regular twist
@@ -102,6 +107,6 @@ theorem goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel
       (D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW D.m) h_bot))
   dsimp only at h_span
   rw [h_range] at h_span
-  exact h_span
+  apply h_span
 
 end AdmissibleData

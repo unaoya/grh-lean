@@ -34,6 +34,10 @@ public import AutomorphicTheory.AutomorphicForm.GLn.DualPairingBounds
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import KeyTheorems.ChainVolume.PeriodAssembly.LowerChainPairings
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Standard grid data for lower-chain pairings

@@ -1,22 +1,24 @@
 module
 
-public import MainProof.Data.GeneratorPlaces
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 public import MainProof.Data.RamificationProjection
+public import MainProof.Data.Defs
+public import MainProof.Data.PrimeLosses
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.WeightParameters
 
 /-!
 ## Relation to the literature

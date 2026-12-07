@@ -1,12 +1,14 @@
 module
 
-public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.PrimeLosses
 public import MainProof.Data.Sizes.Weights
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.SchurModule.YoungDiagram.Indices.TargetParameter
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 public import Representations.SchurModule.YoungDiagram.General.Blocks
 public import Representations.SchurModule.YoungDiagram.Weights.WeightParameters
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Harish-Chandra parameters, weights and lift diagrams of the definite spaces

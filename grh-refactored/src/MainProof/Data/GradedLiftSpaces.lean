@@ -1,22 +1,26 @@
 module
 
-public import MainProof.Data.LevelPrimes
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import MainProof.Data.Parameters
 public import MainProof.Data.LiftRanks
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedSpaces
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLiftSpaces
+public import MainProof.Data.Defs
+public import MainProof.Data.GridInterlacing
+public import MainProof.Data.GridNodes
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Hermitian spaces for the lift and its target

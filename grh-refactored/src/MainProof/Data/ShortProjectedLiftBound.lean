@@ -2,6 +2,7 @@ module
 
 public import MainProof.Data.CompositeLiftBounds
 public import MainProof.Data.ProjectedPoincare
+public import MainProof.Data.PrimeLosses
 
 /-! # Logarithmic squared-norm bound for short projected lifts -/
 

@@ -12,6 +12,8 @@ public import MainProof.Data.ChosenLevel
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import MainProof.Data.Parameters
+public import MainProof.Data.PrimeLosses
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # The Poincaré map

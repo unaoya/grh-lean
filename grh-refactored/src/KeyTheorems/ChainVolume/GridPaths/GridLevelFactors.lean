@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.DescentPair.ChosenLevelCardinalities
 public import AutomorphicTheory.ThetaLift.Grid.NodeLevelIndex
 public import KeyTheorems.ChainVolume.GridPaths.PathData
-public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
+public import AutomorphicTheory.ThetaLift.Chains.LiftNormalizationFactors
 public import AutomorphicTheory.ThetaLift.DescentPair.LevelResidues
 public import Representations.FiniteGL.FiniteRingCounts
 

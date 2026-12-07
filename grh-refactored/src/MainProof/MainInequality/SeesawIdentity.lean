@@ -6,9 +6,9 @@ import AutomorphicTheory.ThetaLift.Seesaw.StageCuts
 import AutomorphicTheory.ThetaLift.Seesaw.SplitLatticeVanishing
 import AutomorphicTheory.ThetaLift.Seesaw.AdaptedPairInvariance
 import AutomorphicTheory.ThetaLift.Seesaw.ChainPeriods
-public import MainProof.Data.LevelPrimes
-public import MainProof.Data.LiftColumnCounts
-public import MainProof.Data.GeneratorPlaces
+public import MainProof.Data.ChosenPlaces
+public import MainProof.MainInequality.LevelPrimes
+public import MainProof.Data.PrimeLosses
 public import MainProof.Data.RowChain
 
 public import MainProof.Data.ProjectedPoincare
@@ -36,14 +36,11 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Chose
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.TwoSplitPrimeIdealNorm
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
-public import MainProof.Data.TwistLevelPlaces
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
 public import MainProof.Data.GradedLiftSpaces
@@ -62,14 +59,12 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Scala
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
@@ -105,6 +100,12 @@ public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
 
 public import MainProof.MainInequality.SeesawIdentity.LatticeSupport
 import MainProof.MainInequality.SeesawIdentity.Periods
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.WeightParameters
+public import MainProof.MainInequality.SeesawIdentity.Coefficients
 
 /-!
 # The seesaw identity
@@ -268,6 +269,9 @@ theorem seesaw_identity {P : Parameters} {D : AdmissibleData P}
     (fun _ _ hAdm hInv ↦ ⟨hAdm, hInv⟩)
     (fun ϑ ↦ by
       have h_norm := D.residueMatrixCardBound_eq_pow_absNorm.symm
+      have h_bound : residueMatrixCardBound (Ideal.absNorm (Ideal.span {D.piM})) 1 (D.n D.m) =
+          residueMatrixCardBound D.M D.f (D.n D.m) := by
+        simpa only [residueMatrixCardBound, one_mul] using h_norm
       have h_admissible := isAdmissibleCombination_seesawDatum_of_pairCombinations
         (fun j ↦ stdSpace D.E (D.X j)) (seesawLevelY ϑ)
         (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
@@ -280,9 +284,9 @@ theorem seesaw_identity {P : Parameters} {D : AdmissibleData P}
             (DiscreteSeries.card_rowStageIndex_le (t := D.t) D.k_pos D.two_le_m D.m_even h_stage))
         (fun i _ ↦ D.principalLevel_piM_le_twistLevel_of_empty_support ϑ i) (hIntegral ϑ) (hDivides ϑ)
         (fun y j hj ↦ by
-          simpa only [gluedVacuumPair, ThetaLift.Seesaw.doubleLiftGluingAt, gluedTranslate, h_norm]
+          simpa only [gluedVacuumPair, ThetaLift.Seesaw.doubleLiftGluingAt, gluedTranslate, h_norm, h_bound]
             using isAdmissibleCombination_evaluatedDatum j (Nat.le_of_lt_succ hj) ϑ (fun i ↦ (y i).val) (fun i ↦ (y i).2))
-      simpa only [h_norm, D.residueMatrixCardBound_fourth_pow_eq, ClassField.TameChar.normQ,
+      simpa only [h_bound, D.residueMatrixCardBound_fourth_pow_eq, ClassField.TameChar.normQ,
         Nat.mul_add, Nat.mul_one, d, B, seesawLevelY, supported, admissible, vac, vacuumScale] using! h_admissible)
     (fun _ _ hx ↦ by
       obtain ⟨hy, h_vac⟩ := gluedScaledVacuumTensor_restrictChainTranslation

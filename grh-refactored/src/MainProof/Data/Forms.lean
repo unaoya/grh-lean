@@ -1,11 +1,19 @@
 module
 
-public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.PrimeLosses
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import MainProof.Data.LiftTowerGrading
 public import AutomorphicTheory.AutomorphicForm.Spaces.Forms
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import MainProof.Data.WeightParameters
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Forms on the column and row spaces

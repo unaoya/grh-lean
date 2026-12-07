@@ -7,7 +7,7 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -19,6 +19,11 @@ public import AutomorphicTheory.ThetaLift.Weil.OppositeSpaceLifts
 public import MainProof.Data.GridPathData
 public import KeyTheorems.ChainVolume.ChainDeterminants.FirstTriangleLift
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleData
+public import MainProof.Data.ChosenLevel
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.Parameters
+public import MainProof.Data.RowIndices
 
 /-!
 # Forms at the base of a triangle and the first-edge Rallis formula
@@ -82,11 +87,6 @@ discrete series kernels, for `D.gridParam z i 0 n`, which is twice the discrete 
 abbrev TriangleForm : Type :=
   (D.gridSpace i z 0 n).Form (FormKernel.ofHC (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
 
-/-- The action of the finite adelic unitary group by right translation on the forms at position
-`(i, n)` of the triangle. -/
-abbrev triangleRep : Representation ℂ (Gf D.E (D.GridIndex z 0 n)) (D.TriangleForm z i n) :=
-  formRep (D.gridSpace i z 0 n) (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
-
 /-- The theta lift from the forms at position `(i, n)` of the triangle to those at `(i, n + 1)`,
 for the twist `ϑ`. It adds the block `n + i + 1`. Its character `gridChar ϑ (!z) (n + i)` is the
 character `liftChar` of index `n + i + 1`, twisted by `ϑ ^ (n + i + 1)` if `z` is false, times a
@@ -112,17 +112,6 @@ abbrev triangleRowIsometry {P : Parameters} (D : AdmissibleData P) (z : Bool) (i
     D.TriangleForm z 0 0 ≃ₗᵢ[ℂ] D.TriangleForm z i 0 :=
   ThetaLift.Exchange.gridTriangleRowIsometry (k := D.k) (t := D.t) (halfGap := D.halfGap)
     D.basisNumber z D.weight (fun row col ↦ D.gridSpace row z 0 col) (fun _ ↦ rfl) i
-
-/-- The first-column transport intertwines the finite adelic actions. -/
-lemma triangleRowIsometry_formRep {P : Parameters} (D : AdmissibleData P) (z : Bool) (i : ℕ)
-    (g : Gf D.E (D.GridIndex z 0 0)) (x : D.TriangleForm z 0 0) :
-    D.triangleRowIsometry z i (D.triangleRep z 0 0 g x) =
-      D.triangleRep z i 0 g (D.triangleRowIsometry z i x) :=
-  LinearIsometryEquiv.alongNat_intertwines (X := fun j ↦ D.TriangleForm z j 0)
-    (fun j ↦ ThetaLift.formNegEquiv (D.gridSpace j z 0 0) (D.gridParam z j 0 0))
-    (fun j ↦ D.triangleRep z j 0)
-    (fun j ↦ ThetaLift.formNegEquiv_formRep (D.gridSpace j z 0 0) (D.gridParam z j 0 0))
-    (i := i) (g := g) (x := x)
 
 /-! ## Standard data -/
 

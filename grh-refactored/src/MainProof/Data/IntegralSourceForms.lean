@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import MainProof.Data.SourceFormSpace
+public import MainProof.Data.PrimeLosses
 
 /-!
 ## Relation to the literature

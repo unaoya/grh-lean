@@ -294,7 +294,7 @@ the images of the source lifts. At `t₀` their squared norm grows by at most
 `exp (S + T + S / 2 + frame) ^ 2`. At allowed primes they preserve integral forms.
 The isometries `e t` identify the second-factor tuple spaces with a common period space.
 The carrier estimates concern the first factors of the glued products in all four conclusions. -/
-theorem comparisonOperator_spec_of_gluedProductFamily
+theorem isComparisonOperatorFamily_of_gluedProductFamily
     (t₀ : P) {A rank gap q : ℕ} (hA : 0 < A) {b S T : ℝ} (allowed : P → ℕ → Prop)
     (u : ∀ t, X →ₗ[ℂ] (O t).FormV) (h_source : Module.finrank ℂ X ≠ 0)
     (e₀ : ∀ t, MonoidAlgebra ℂ ((O t).ChosenGL r))
@@ -322,15 +322,16 @@ theorem comparisonOperator_spec_of_gluedProductFamily
     (h_family : ∀ t, IsCommonResidueCardSubfamily (O t).chosenPlace (f t) q)
     (h_size : (2 * Fintype.card N) ^ 2 < q)
     (hM : ∀ t, (M : RingOfIntegers E) ∈ ((O t).levelModulus 1 false).ideal) :
-    let comp (t : P) := (O t).comparisonOperator (glueMap t) A H
-    let frame := comparisonFrameArchLogBound (Fintype.card (InfinitePlace E)) rank gap
-    IsComparisonOperatorFamily O u comp t₀ value e₀ (S + T + S / 2 + frame) allowed := by
-  intro comp frame
+    IsComparisonOperatorFamily O u (fun t ↦ (O t).comparisonOperator (glueMap t) A H)
+      t₀ value e₀
+      (S + T + S / 2 + comparisonFrameArchLogBound (Fintype.card (InfinitePlace E)) rank gap)
+      allowed := by
   let G (t : P) := glueMap t ∘ₗ (e t).toLinearMap
-  have h_comp (t : P) : (O t).comparisonOperator (G t) A H = comp t := by
+  have h_comp (t : P) :
+      (O t).comparisonOperator (G t) A H = (O t).comparisonOperator (glueMap t) A H := by
     apply LinearMap.ext
     intro v
-    simp only [comp, G, comparisonOperator, LinearMap.smul_apply, LinearMap.comp_apply,
+    simp only [G, comparisonOperator, LinearMap.smul_apply, LinearMap.comp_apply,
       LinearMap.adjoint_comp, LinearIsometryEquiv.adjoint_toLinearMap_eq_symm,
       LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv,
       LinearIsometryEquiv.apply_symm_apply]
@@ -365,6 +366,8 @@ theorem comparisonOperator_spec_of_gluedProductFamily
       (fun ι' i h ↦ (h_carrier t i.1 h).1 p ι' hp) hφ
     rw [h_hook t] at h_integral
     exact h_integral
+
+alias comparisonOperator_spec_of_gluedProductFamily := isComparisonOperatorFamily_of_gluedProductFamily
 
 end GluedProductFamily
 

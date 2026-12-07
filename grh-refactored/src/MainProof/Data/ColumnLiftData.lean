@@ -1,6 +1,6 @@
 module
 
-public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.PrimeLosses
 public import MainProof.Data.LiftCharacters
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
 public import AutomorphicTheory.ThetaLift.EdgePairs.GluedVacuumTensors
@@ -11,10 +11,7 @@ public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
 public import MainProof.Data.LiftTowerGrading
-public import MainProof.Data.ChosenResidueGroupOrders
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
-public import MainProof.Data.Size
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
@@ -23,9 +20,7 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.RowIndices
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
@@ -48,6 +43,12 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.UpperRow.PairedLiftRestriction
 public import AutomorphicTheory.ThetaLift.UpperRow.ColumnLiftData
+public import MainProof.Data.Defs
+public import MainProof.Data.LiftRanks
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.SourceLevel
+public import MainProof.Data.WeightParameters
 
 /-!
 # Column data for chains of theta lifts

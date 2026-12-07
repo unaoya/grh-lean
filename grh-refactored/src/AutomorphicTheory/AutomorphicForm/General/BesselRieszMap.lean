@@ -41,13 +41,12 @@ theorem integral_mul_besselRieszMap
     (A : Submodule ℂ (AlgForm (E := E) X κ e))
     (g : GInf E ε) (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (φ : A)
     (z : V.Form (star e')) (hz : HasLevel z J) :
-    let P := rieszMap (Y.besselPeriodOn hs A (V.levelFormSubmodule e' K 1) g t) φ
-    J.relIndex K * ∫ x : G E ε, z x * P.val x ∂V.quotMeasure =
+    J.relIndex K * ∫ x : G E ε,
+      z x * (Y.besselRieszMap hs A (V.levelFormSubmodule e' K 1) g t φ).val x ∂V.quotMeasure =
       ∑ q : K ⧸ J.subgroupOf K,
         ∫ r : Y.besselGroup, Y.sourceFn t φ.val r * z (r.val * (g, q.out.val)) ∂Y.besselMeasure := by
-  dsimp only
   let B := Y.besselPeriodOn hs A (V.levelFormSubmodule e' K 1) g t
-  let P := rieszMap B φ
+  let P := Y.besselRieszMap hs A (V.levelFormSubmodule e' K 1) g t φ
   have hTrace : HasLevel (z.levelTrace J K) K := Space.Form.hasLevel_levelTrace K hz
   let y : V.levelFormSubmodule e' K 1 :=
     ⟨conjForm (star_star _).symm (z.levelTrace J K),

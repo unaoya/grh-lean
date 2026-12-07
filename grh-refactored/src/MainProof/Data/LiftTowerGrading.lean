@@ -4,6 +4,8 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.AutomorphicForm.Spaces.StandardLines
 public import AutomorphicTheory.AutomorphicForm.Spaces.LiftTowerGrading
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Grading of the spaces in the lift tower

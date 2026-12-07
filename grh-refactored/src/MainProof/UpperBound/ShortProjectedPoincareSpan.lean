@@ -8,22 +8,20 @@ public import MainProof.Data.RowChain
 
 public import MainProof.Data.CompositeLiftBounds
 public import MainProof.Data.TerminalBranching
-public import MainProof.Data.PrimeSums
+public import MainProof.Data.PrimeLosses
 public import MainProof.Data.ProjectedPoincare
 public import MainProof.Data.RamificationProjection
 public import MainProof.Data.SourceForms
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import MainProof.Data.LevelPrimes
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -43,22 +41,30 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
 public import MainProof.Data.ColumnLiftData
-public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.ThetaLift.Chains.GluingCoefficients
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainDatumExpansion
 public import AutomorphicTheory.ThetaLift.Size.ChainSize
 public import AutomorphicTheory.ThetaLift.Chains.ConjugateNorm
 public import AutomorphicTheory.ThetaLift.Chains.CompositeLogErrors
 public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds
-public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeSumRemainder
 public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
 public import Mathlib.Analysis.SpecialFunctions.Stirling
-public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
+public import NumberTheory.DirichletL.LegendrePrimeSum
 public import AutomorphicTheory.AutomorphicForm.General.ExponentialSupremum
 public import AutomorphicTheory.ThetaLift.Chains.ProjectedLiftSpanning
 
 public import MainProof.UpperBound.ShortProjectedPoincareSpan.Spanning
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.GridNodes
+public import MainProof.Data.PrincipalForms
+public import MainProof.Data.RowIndices
+public import MainProof.Data.RowLiftData
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.WeightParameters
+public import MainProof.UpperBound.ShortProjectedPoincareSpan.Growth
 
 /-!
 # Integral ramified forms with bounded projected lifts

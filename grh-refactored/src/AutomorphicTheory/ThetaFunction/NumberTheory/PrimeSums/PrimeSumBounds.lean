@@ -82,7 +82,7 @@ lemma primeSum_eq_sum_localPrimeSum {a : ℕ} {x₁ : ℝ} (hx : 0 < x₁) (ha :
     ring
   calc
     weightedPrimeSum d a placeOfInt weight y σ = ∑ ν ∈ .Icc 1 a, G ν := by
-      simp [weightedPrimeSum, lambdaKResidueClass, G, Unique.eq_default]
+      simp [weightedPrimeSum, LegendrePrimeSum.lambdaKResidueClass, G, Unique.eq_default]
     _ = ∑' ν, G ν := (tsum_eq_sum h_outside).symm
     _ = ∑' (p : Primes) (e : ℕ), G (p ^ (e + 1)) :=
       tsum_eq_tsum_primes_of_support_subset_prime_powers h_summable h_support

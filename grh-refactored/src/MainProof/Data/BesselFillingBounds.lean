@@ -1,12 +1,12 @@
 module
 
-public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.PrimeLosses
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -27,13 +27,11 @@ public import MainProof.Data.LiftTowerGrading
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
 public import MainProof.Data.RowLiftData
 public import MainProof.Data.RowIndices
@@ -49,14 +47,21 @@ public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import MainProof.Data.Parameters
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.Scales
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 public import KeyTheorems.PoincareMap.BesselPoincare.LevelAndVolume
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Weights
+public import MainProof.MainInequality.Sizes
 
 /-!
 # Filling data for admissible data: fit to Y₀, Bessel bounds, standing hypotheses

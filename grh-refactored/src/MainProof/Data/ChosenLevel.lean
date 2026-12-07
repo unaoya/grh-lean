@@ -2,8 +2,14 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.AutomorphicForm.Levels.ChosenLevel
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # The level at the chosen places and its stabilisers

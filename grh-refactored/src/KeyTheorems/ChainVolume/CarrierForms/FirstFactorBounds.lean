@@ -56,9 +56,13 @@ private lemma Exchange.leftSideSeriesScale_modKernelScales
       ThetaLift.Rows.IsModKernelScale (Fin m) (CarrierIndex m) P s δ 0 c₀ ∧
       ThetaLift.Rows.IsModKernelScale (Fin j) (FirstFactorIndex n m j) P s δ 0 c₁ ∧
       ThetaLift.Rows.IsModKernelScale (AddedIndex m j) (FirstFactorIndex n m j) P s δ d c₂ := by
-  obtain ⟨hc₀, K₀⟩ := ThetaLift.Rows.modKernelScale_spec (Fin m) (CarrierIndex m) P s δ 0 hδ
-  obtain ⟨hc₁, K₁⟩ := ThetaLift.Rows.modKernelScale_spec (Fin j) (FirstFactorIndex n m j) P s δ 0 hδ
-  obtain ⟨hc₂, K₂⟩ := modKernelScale_spec (AddedIndex m j) (FirstFactorIndex n m j) P s δ d hδ
+  have hc₀ := modKernelScaleAt_ne_zero (Fin m) (CarrierIndex m) P (s := s) (d := 0) hδ
+  have hc₁ := modKernelScaleAt_ne_zero (Fin j) (FirstFactorIndex n m j) P (s := s) (d := 0) hδ
+  have hc₂ := modKernelScaleAt_ne_zero (AddedIndex m j) (FirstFactorIndex n m j)
+    P (s := s) (d := d) hδ
+  have K₀ := isModKernelScale_modKernelScaleAt (Fin m) (CarrierIndex m) P s δ 0 hδ
+  have K₁ := isModKernelScale_modKernelScaleAt (Fin j) (FirstFactorIndex n m j) P s δ 0 hδ
+  have K₂ := isModKernelScale_modKernelScaleAt (AddedIndex m j) (FirstFactorIndex n m j) P s δ d hδ
   have h_phase := (conj_modKernel_eq_mul_modKernel_neg
     (stdSpace (P.E s) (Fin j)) (stdSpace (P.E s) (FirstFactorIndex n m j))).1
   refine ⟨?_, K₀, K₁, K₂⟩

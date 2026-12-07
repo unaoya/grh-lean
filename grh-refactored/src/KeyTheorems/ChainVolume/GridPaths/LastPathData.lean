@@ -7,7 +7,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Branchin
 public import AutomorphicTheory.ThetaLift.Grid.EdgeVacuumData
 public import AutomorphicTheory.ThetaLift.Grid.NodeLevelIndex
 public import AutomorphicTheory.ThetaLift.Chains.PathWeights
-public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import AutomorphicTheory.ThetaLift.Grid.GridSpaces
 public import Representations.DiscreteSeries.YoungDiagram.General.GridParameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters

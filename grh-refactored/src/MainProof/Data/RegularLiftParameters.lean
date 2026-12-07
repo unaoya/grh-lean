@@ -5,6 +5,7 @@ public import KeyTheorems.GoodTwists.LiftRepresentations.LevelAndWeights
 public import KeyTheorems.GoodTwists.RegularFamily.LocalExponents
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.ChosenResidueGroupOrders
+public import MainProof.Data.Defs
 
 /-!
 # Standard parameters for the regular lifts

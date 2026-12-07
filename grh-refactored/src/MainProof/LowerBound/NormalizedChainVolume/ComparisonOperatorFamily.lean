@@ -2,14 +2,15 @@ module
 
 public import KeyTheorems.ChainVolume.ComparisonOperators.ArchimedeanLogBounds
 import MainProof.LowerBound.NormalizedChainVolume.FirstFactorSeriesBounds
-public import MainProof.Data.ComparisonLevelNorm
-public import MainProof.Data.ComparisonResidueCardinality
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonLevelNorm
+public import MainProof.LowerBound.NormalizedChainVolume.ComparisonResidueCardinality
 import KeyTheorems.ChainVolume.CarrierForms.FirstFactorDegreeBounds
 import KeyTheorems.ChainVolume.CarrierForms.NumberedClassSum
 import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
 import KeyTheorems.ChainVolume.ComparisonOperators.ClassProductOrthogonality
 import MainProof.Data.GoodTupleLabels
 public import MainProof.Data.DescentPairOfData
+import MainProof.Data.ChosenPlaces
 import MainProof.Data.ExchangeModuli
 
 public import MainProof.LowerBound.NormalizedChainVolume.ClassSumExchanges
@@ -20,7 +21,7 @@ public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorKernelBounds
 public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorBounds
 
 public import KeyTheorems.ChainVolume.ComparisonOperators.OperatorHeight
-import MainProof.Data.RowBasisNumber
+import MainProof.Data.RowIndices
 
 
 
@@ -39,7 +40,7 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -51,6 +52,7 @@ public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.SparseThetaSums
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFunction
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
 public import MainProof.Data.ComparisonData
+public import MainProof.Data.Sizes.Ranks
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
 public import MainProof.Data.CharacterLiftNorm
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
@@ -59,6 +61,21 @@ public import MainProof.LowerBound.NormalizedChainVolume.ProductsSpan
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonGluingData
 public import MainProof.Data.RegularTwistBounds
 public import NumberTheory.NumberFields.General.Algebra.ConjugateNormDivisibility
+public import MainProof.Data.ChosenLevel
+public import MainProof.Data.ChosenResidueGroupOrders
+public import MainProof.Data.ClassNumberBounds
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.LiftCharacters
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
+public import MainProof.Data.TargetParameter
+public import MainProof.Data.TwistGoodLifts
+public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinateIntegrality
 
 /-!
 # Comparison operators for the normalized chain volume
@@ -641,7 +658,8 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
         (fun i ↦ (V 1).gluingPeriodFactor ((D.M : ℝ) ^ (V 1).denominatorExponent) (glued 1 i)
           (leftSideSeriesScale j))
         (h_reference v)
-      simpa only [Complex.ofReal_pow, Complex.ofReal_natCast] using! h_orth
+      simp only [Complex.ofReal_pow, Complex.ofReal_natCast] at h_orth ⊢
+      apply h_orth
     case h_second => exact card_secondFactorIndex_le_t
     case h_columns => exact comparison_colsMinus_le j
     case h_outer => exact card_stdClasses_comparisonLevel_le_exp j

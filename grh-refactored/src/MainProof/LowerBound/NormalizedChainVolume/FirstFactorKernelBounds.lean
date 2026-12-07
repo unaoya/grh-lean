@@ -6,6 +6,12 @@ public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorKernelBounds
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import MainProof.Data.ClassNumberBounds
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-! # Standard kernel bounds for the comparison -/
 

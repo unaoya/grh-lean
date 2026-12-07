@@ -21,6 +21,9 @@ public import NumberTheory.ProductFormula.PrimePadicIso
 public import AutomorphicTheory.ThetaLift.DescentPair.TestFormReciprocal
 public import AutomorphicTheory.ThetaLift.DescentPair.EmptyRowPair
 public import AutomorphicTheory.ThetaLift.PairLifts.UntwistedPairNorm
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Standard empty-row pair for a main pair

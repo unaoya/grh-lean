@@ -116,84 +116,75 @@ variable {P : Parameters} {s levelModulus pointUpper : ℕ} {weightUpper : ℝ}
   (ϑ : ClassField.TameChar (P.E s) levelModulus)
   {ϑ' : ClassField.TameChar (P.E s) levelModulus} (hQ : ϑ'.Q = ϑ.Q)
 
+local notation "atChosen" => p.lValueDataAtChosenPlaces H chosen h_apart h_unram
+
 include h_aut hQ in
 /-- For twists with the same modulus at common chosen places, the normalized lift is the sum
 of the point kernels for the zero power of `ϑ` with the character values of `ϑ'⁻¹` as coefficients.
 The points are representatives of the chosen-level classes times the lifts of the twist residues. -/
 lemma normalizedPairLiftAtLevel_apply_eq_sum_smul (h : Gf (P.E s) n) :
-    let X (χ : ClassField.TameChar (P.E s) levelModulus) :=
-      ClassField.CriticalPair.lValueData H χ
-        (LevelPlaces.ofFamilyAndFinset chosen χ.Q (h_apart χ))
-        (fun w hw ↦ h_unram χ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    let lift (χ : ClassField.TameChar (P.E s) levelModulus) :=
-      ClassField.CriticalPair.normalizedPairLiftAtLevel H χ (X χ).toLevelPlaces
-        (X χ).unramified πM
-    lift ϑ' h = ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex,
-      (ϑ'.toAutChar.1 (G.det (s := 1) (1, (X ϑ).toLevelPlaces.pairLiftPoint a)) : ℂ)⁻¹ •
-        (X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
-          ((X ϑ).toLevelPlaces.pairLiftPoint a) h := by
-  intro X lift
+    (p.normalizedPairLiftAtLevel H ϑ' (atChosen ϑ').toLevelPlaces (atChosen ϑ').unramified πM) h =
+      ∑ a : (atChosen ϑ).toLevelPlaces.PairLiftIndex,
+      (ϑ'.toAutChar.1 (G.det (s := 1) (1, (atChosen ϑ).toLevelPlaces.pairLiftPoint a)) : ℂ)⁻¹ •
+        (atChosen (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
+          ((atChosen ϑ).toLevelPlaces.pairLiftPoint a) h := by
+  let lift (χ : ClassField.TameChar (P.E s) levelModulus) :=
+    p.normalizedPairLiftAtLevel H χ (atChosen χ).toLevelPlaces (atChosen χ).unramified πM
   have h_apply (χ : ClassField.TameChar (P.E s) levelModulus) :
-      lift χ h = ∑ u : (X χ).toLevelPlaces.PairLiftIndex,
-        (X χ).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
-          ((X χ).toLevelPlaces.pairLiftPoint u) h := by
-    have h_boxes : boxes (X χ).descentPair.columnCount (card n) = p.rowLengthSum := by
-      simp [X, boxes, DescentPair.columnCount, mixedWeight, (X χ).one_lt_card, Pi.single_apply]
+      lift χ h = ∑ u : (atChosen χ).toLevelPlaces.PairLiftIndex,
+        (atChosen χ).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
+          ((atChosen χ).toLevelPlaces.pairLiftPoint u) h := by
+    have h_boxes : boxes (atChosen χ).descentPair.columnCount (card n) = p.rowLengthSum := by
+      simp [boxes, DescentPair.columnCount, mixedWeight, (atChosen χ).one_lt_card, Pi.single_apply]
     dsimp only [lift]
     rw [ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul]
     simpa only [h_boxes] using
-      (X χ).smul_pairLift_apply (P.vacuumScale s) (star πM * P.jetScale s) h_aut h
-  have h_char (χ : ClassField.TameChar (P.E s) levelModulus) :
-      (X χ).u1Char = p.character * χ.toAutChar := rfl
-  rw [h_apply]
+      (atChosen χ).smul_pairLift_apply (P.vacuumScale s) (star πM * P.jetScale s) h_aut h
+  refine (h_apply ϑ').trans ?_
   obtain ⟨Q, χ, star_notMem, coprime⟩ := ϑ'
   obtain rfl : Q = ϑ.Q := hQ
   -- The datum and the source points depend on the modulus.
-  simp [h_char, LevelPlaces.pairLiftPoint, ClassField.TameChar.pow,
+  simp [LevelPlaces.pairLiftPoint, ClassField.TameChar.pow,
     ClassField.TameChar.toAutChar, kernelValue, pairWeil_apply, rankTwist, smul_smul, smul_mulVec]
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   -- Move the scalar from the twist to the front of the Weil factor.
-  rw [mul_left_comm]
-  exact congrArg₂ (· • ·) rfl rfl
+  rewrite [mul_left_comm]
+  rfl
 
 include h_aut hQ in
 /-- The squared norm of the normalized lift for `ϑ'` is the sum of kernel pairings for the
 zero power of a twist `ϑ` with the same modulus, weighted by the value of `ϑ'` at the
 determinant of the quotient of the source points. -/
 lemma norm_sq_normalizedPairLiftAtLevel_eq_sum :
-    let X (χ : ClassField.TameChar (P.E s) levelModulus) :=
-      ClassField.CriticalPair.lValueData H χ
-        (LevelPlaces.ofFamilyAndFinset chosen χ.Q (h_apart χ))
-        (fun w hw ↦ h_unram χ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    let lift := ClassField.CriticalPair.normalizedPairLiftAtLevel H ϑ' (X ϑ').toLevelPlaces
-      (X ϑ').unramified πM
-    (‖lift‖ : ℂ) ^ 2 =
-      ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex, ∑ b : (X ϑ).toLevelPlaces.PairLiftIndex,
+    (‖p.normalizedPairLiftAtLevel H ϑ' (atChosen ϑ').toLevelPlaces
+      (atChosen ϑ').unramified πM‖ : ℂ) ^ 2 =
+      ∑ a : (atChosen ϑ).toLevelPlaces.PairLiftIndex, ∑ b : (atChosen ϑ).toLevelPlaces.PairLiftIndex,
         ϑ'.toAutChar.1 (G.det (s := 1)
-          ((1, (X ϑ).toLevelPlaces.pairLiftPoint b) / (1, (X ϑ).toLevelPlaces.pairLiftPoint a))) *
-          (X ϑ).kernelPairing
-            ((X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)) a b := by
-  intro X lift
-  have h_level : (X ϑ').descentPair.levelGroup = (X ϑ).descentPair.levelGroup := by
+          ((1, (atChosen ϑ).toLevelPlaces.pairLiftPoint b) / (1, (atChosen ϑ).toLevelPlaces.pairLiftPoint a))) *
+          (atChosen ϑ).kernelPairing
+            ((atChosen (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)) a b := by
+  let lift := p.normalizedPairLiftAtLevel H ϑ' (atChosen ϑ').toLevelPlaces
+    (atChosen ϑ').unramified πM
+  have h_level : (atChosen ϑ').descentPair.levelGroup = (atChosen ϑ).descentPair.levelGroup := by
     obtain ⟨⟩ := ϑ'
     cases hQ
     rfl
-  let c (a : (X ϑ).toLevelPlaces.PairLiftIndex) : Circle :=
-    ϑ'.toAutChar.1 (G.det (s := 1) (1, (X ϑ).toLevelPlaces.pairLiftPoint a))
-  let pairing := (X ϑ).kernelPairing
-    ((X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s))
+  let c (a : (atChosen ϑ).toLevelPlaces.PairLiftIndex) : Circle :=
+    ϑ'.toAutChar.1 (G.det (s := 1) (1, (atChosen ϑ).toLevelPlaces.pairLiftPoint a))
+  let pairing := (atChosen ϑ).kernelPairing
+    ((atChosen (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s))
   have h_eval (h : Gf (P.E s) n) :
-      lift h = ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex, (c a : ℂ)⁻¹ •
-        (X (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
-          ((X ϑ).toLevelPlaces.pairLiftPoint a) h :=
+      lift h = ∑ a : (atChosen ϑ).toLevelPlaces.PairLiftIndex, (c a : ℂ)⁻¹ •
+        (atChosen (ϑ.pow 0)).scaledPointKernel (P.vacuumScale s) (star πM * P.jetScale s)
+          ((atChosen ϑ).toLevelPlaces.pairLiftPoint a) h :=
     normalizedPairLiftAtLevel_apply_eq_sum_smul H chosen h_apart h_unram πM h_aut ϑ hQ h
   calc (‖lift‖ : ℂ) ^ 2
-      = classSum stdRatPoints (X ϑ).descentPair.levelGroup fun k : Gf (P.E s) n ↦
+      = classSum stdRatPoints (atChosen ϑ).descentPair.levelGroup fun k : Gf (P.E s) n ↦
           gramForm (lift k) (lift k) := by
         simp [← coe_algebraMap, ← inner_self_eq_norm_sq_to_K, inner, h_level,
           LevelForm.innerAt_eq_stdClassSum]
     -- Expand the sesquilinear form using that the coefficients lie on the circle.
-    _ = ∑ a : (X ϑ).toLevelPlaces.PairLiftIndex, ∑ b : (X ϑ).toLevelPlaces.PairLiftIndex,
+    _ = ∑ a : (atChosen ϑ).toLevelPlaces.PairLiftIndex, ∑ b : (atChosen ϑ).toLevelPlaces.PairLiftIndex,
           (c a : ℂ)⁻¹ * (c b * pairing a b) := by
         simp [c, h_eval, mul_sum, classSum_sum, ← coe_inv_eq_conj,
           ← mul_classSum, pairing, LValueData.kernelPairing]

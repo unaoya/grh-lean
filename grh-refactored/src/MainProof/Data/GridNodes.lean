@@ -7,6 +7,7 @@ public import MainProof.Data.RowIndices
 public import Representations.DiscreteSeries.YoungDiagram.General.GridMatching
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.YoungDiagram.Grids.GridNodes
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Index sets, signs and parameters of the two grids

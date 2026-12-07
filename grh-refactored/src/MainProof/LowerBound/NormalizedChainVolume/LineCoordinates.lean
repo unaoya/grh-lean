@@ -3,10 +3,15 @@ module
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
 public import MainProof.Data.ComparisonData
+public import MainProof.Data.Sizes.Ranks
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinateData
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinates
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.WeylNormBounds
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SingleColumnWeylCoefficients
+public import MainProof.Data.Defs
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Polynomial and norm of the line coordinates
@@ -74,10 +79,9 @@ lemma posRank_lt_card_firstFactorIndex (j : D.LiftIndex) :
   unfold AdmissibleData.posRank DiscreteSeries.positiveRankAt
   omega
 
-/-- Let μ⁺ be the diagram with `(untwistedDescentPair j).colsPlus τ h` columns of height `h` at the
-infinite place `τ`, from the data of the `j`-th theta lift of `D`. The set `DetIndex j τ`, which
-indexes the determinants at `τ`, has one element for each column of μ⁺: its cardinality is the sum
-of the column counts over the heights below the rank `card (FirstFactorIndex D.RowIndex D.m j)` of V″. -/
+/-- The cardinality of `Exchange.DetIndex` with columns `(untwistedDescentPair j).colsPlus τ`
+and depth `D.reducedHalfGap` is the sum of the column counts below
+`Fintype.card (FirstFactorIndex D.RowIndex D.m j)`. -/
 lemma card_detIndex_eq_sum (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E) :
     Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) =
       ∑ h ∈ range (Fintype.card (FirstFactorIndex D.RowIndex D.m j)), (untwistedDescentPair j).colsPlus τ h := by

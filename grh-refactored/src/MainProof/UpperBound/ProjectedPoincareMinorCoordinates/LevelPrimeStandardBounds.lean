@@ -2,7 +2,7 @@ module
 
 import AutomorphicTheory.ThetaLift.UpperRow.DirectDatumLevelInvariance
 
-import MainProof.Data.LevelPrimes
+import MainProof.Data.ChosenPlaces
 public import MainProof.Data.CompositeLift
 import MainProof.Data.PrimeLosses
 public import MainProof.Data.SourceScaling
@@ -17,9 +17,9 @@ public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -31,10 +31,9 @@ public import MainProof.Data.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
-public import MainProof.Data.MarkedPlaces
-public import MainProof.Data.CyclotomicPlaceOrder
+public import MainProof.Data.PrimeLosses
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
-public import MainProof.Data.PrimeLossBounds
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LocalSourceModule
 public import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
@@ -80,6 +79,16 @@ public import AutomorphicTheory.ThetaLift.Divisibility.PrimeLossTotals
 public import Foundations.Analysis.General.Analysis.HarmonicSums
 public import MainProof.Data.TargetParameter
 public import AutomorphicTheory.ThetaLift.Divisibility.OrdinaryPrimeChainGauge
+public import MainProof.Data.Defs
+public import MainProof.Data.Forms
+public import MainProof.Data.LiftCharacters
+public import MainProof.Data.LiftRanks
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.SourceLevel
+public import MainProof.Data.WeightParameters
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeLiftLoss
 
 /-! # Gauge bound for the lift at the split level prime -/
 
@@ -114,8 +123,16 @@ variable {P : Parameters} {D : AdmissibleData P}
 
 private noncomputable abbrev directLiftAtLevel
     (ϑ : ClassField.TameChar D.E (D.M * D.N)) (x : D.Translations) (j : ℕ) :=
-  (D.liftKernel ϑ j).liftAtSplitPlaces (S := P.conjugateInducedPlaces D.towerExp D.N) (N := D.N)
-    (D.diagPointN j) (D.diagPointN (j + 1)) (D.translateDatum x j)
+  (D.liftKernel ϑ j).lift ∘ₗ LinearMap.applyₗ (D.translateDatum x j) ∘ₗ D.schrodingerOpAtN ϑ j
+
+/-- The direct lift uses the translated Schrödinger operator in the basis at the level points. -/
+private lemma directLiftAtLevel_eq_liftAtSplitPlaces
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (x : D.Translations) (j : ℕ) :
+    directLiftAtLevel ϑ x j =
+      (D.liftKernel ϑ j).liftAtSplitPlaces (S := P.conjugateInducedPlaces D.towerExp D.N) (N := D.N)
+        (D.diagPointN j) (D.diagPointN (j + 1)) (D.translateDatum x j) := by
+  simp only [directLiftAtLevel, ThetaLift.Kernel.liftAtSplitPlaces, AdmissibleData.schrodingerOpAtN,
+    AdmissibleData.diagPointN, AdmissibleData.diagPoint]
 
 private noncomputable abbrev gluedVacuumPairAtLevel (x : D.Translations) (i : ℕ) :=
   ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
@@ -159,7 +176,7 @@ private lemma directLiftAtLevel_law
       (fun b ↦ by
         rw [D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ]
         exact D.detCharAt_chainChar_inclGL_eq_one ϑ j (D.n j) b)
-  simpa only [directLiftAtLevel, D.formRepAtN_def, D.upCommutationFactor_def,
+  simpa only [directLiftAtLevel_eq_liftAtSplitPlaces, D.formRepAtN_def, D.upCommutationFactor_def,
     D.detCharAt_spaceChar_rankTwist_eq_liftCharAtN ϑ] using h_split_law
 
 /-- Lifting the glued pair gives the two direct lifts with the gluing factor. -/
@@ -185,7 +202,7 @@ private lemma liftInPairs_gluedVacuumPairAtLevel
       (liftKernel_ω_rankTwist ϑ (2 * i)) (liftKernel_ω_rankTwist ϑ (2 * i + 1))
       (D.translateDatum x (2 * i)) (D.translateDatum x (2 * i + 1))
   simp only [h_factor] at h_pair
-  simp only [gluedVacuumPairAtLevel, gluedLift, directLiftAtLevel, D.formRepAtN_ρ_apply]
+  simp only [gluedVacuumPairAtLevel, gluedLift, directLiftAtLevel_eq_liftAtSplitPlaces, D.formRepAtN_ρ_apply]
   with_reducible exact h_pair
 
 end DirectChain
@@ -255,15 +272,32 @@ private lemma directDatumAtLevel_mem_raises {P : Parameters} {D : AdmissibleData
         ((D.N : ℝ) ^ ((2 * D.f * (D.n (j + 1) * D.n j) : ℕ) : ℝ)) := by
   let δ := P.inducedBetaDifference D.towerExp D.N
   obtain ⟨hδ, hδ_mem⟩ := P.inducedBetaDifference_spec D.towerExp D.N D.N_modEq_one_conductor
-  rw [schrodingerOpAtN, LinearMap.comp_apply, LinearMap.llcomp_apply]
-  simpa only [rpow_natCast, card_X] using!
+  have h_translate : D.translateDatum x j =
+      (D.homX j).heisenbergFinPart (x j) (ThetaLift.integralVacuumFinPart P (D.homX j)) := by
+    simp only [translateDatum, ThetaLift.Seesaw.translatedScaledVacuum,
+      ThetaLift.Seesaw.edgeVacuumPower, ThetaLift.integralVacuumFinPart, Parameters.intVacuum]
+    rfl
+  have h_raise :=
     schrodingerOpAt_directDatum_mem_raises_of_denominator_places
       (P := P) (s := D.towerExp) (p := D.N) (K := D.levelX j) (c := star (D.piMBar : ℂ))
+      (L := D.InitIndex j) (N := D.InitIndex (j + 1))
       (D.hasWeight_rankTwist_source ϑ j) (D.hasWeight_rankTwist_target ϑ j) (D.isLiftWeight_columnCount j)
       (P.conjugateInducedPlaces D.towerExp D.N) δ hδ
       (by simpa [δ, Parameters.conjugateInducedPlaces] using hδ_mem)
       (norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
       (x j) (D.diagPointN j) (D.diagPointN (j + 1))
+  rw [schrodingerOpAtN, LinearMap.comp_apply, LinearMap.llcomp_apply, h_translate]
+  simp only [AdmissibleData.liftKernel, rpow_natCast]
+  simpa only [rpow_natCast, card_X] using h_raise
+
+/-- The Up transform of a form in the pullback lattice is integral at the level point. -/
+private lemma up_pow_mem_integralFormAt {P : Parameters} {D : AdmissibleData P}
+    [PadicPlace D.N] [IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N]
+    {φ : D.FormX 0} (hφ : φ ∈ D.UpIntegralForm) :
+    (IsSplitLevel.upOperator (N := D.N) (D.formRepAtN 0) ^ (D.ϱ + 1)) φ ∈
+      IntegralFormAt D.SourceForm (D.diagPointN 0) := by
+  simpa only [UpIntegralForm, integralFormPreimageOfPow, Submodule.mem_comap,
+    LinearMap.restrictScalars_apply] using hφ
 
 /-- At the split level prime, the terminal paired lift is bounded by the level
 prime loss at the last diagonal point. -/
@@ -279,7 +313,7 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
         (Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
         (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ))
     (h_free : ∀ j < D.m, ∀ g : Gf D.E (D.X j), classAut stdRatPoints (D.levelX j) g = ⊥)
-    {φ : D.SourceForm} (hφ : φ ∈ D.localSourceModule D.N) (h_ram : φ ∈ D.RamifiedSourceForm) :
+    {φ : D.SourceForm} (hφ : φ.val ∈ D.UpIntegralForm) (h_ram : φ ∈ D.RamifiedSourceForm) :
     let gluedTensor := ThetaLift.Seesaw.gluedScaledVacuumTensor (fun j ↦ stdSpace D.E (D.X j))
       (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
       (P.vacuumScale D.towerExp) (D.ϱ + 1)
@@ -294,16 +328,14 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
   have h_support (x : D.Translations) (hx : x ∈ Ψ.support) :
       x ∈ Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)) :=
     (h_coeff.support_subset x hx).1
-  have h_mem := D.levelPrime_notMem_smallNonsplitPrimes
-  rw [D.localSourceModule_eq_atLevel h_mem] at hφ
   let gluedTensor := ThetaLift.Seesaw.gluedScaledVacuumTensor (fun j ↦ stdSpace D.E (D.X j))
     (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
     (P.vacuumScale D.towerExp) (D.ϱ + 1)
   let terminal : D.FormX D.m :=
     LinearEquiv.cast (R := ℂ) (M := fun j ↦ ↥(D.FormX j)) D.m_eq_two_mul_varrho_add_two.symm
       (pairedTensorLift (D.liftKernel ϑ) (D.ϱ + 1) φ (Ψ.sum fun x a ↦ a • gluedTensor x))
-  let ψ₀ : D.FormX 0 := (IsSplitLevel.upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)) φ
-  obtain ⟨h_source, h_integral⟩ : ψ₀ ∈ D.SourceForm ∧ GaugeLe (diag 0) 1 ψ₀ := hφ
+  let ψ₀ : D.FormX 0 := (IsSplitLevel.upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)) φ.val
+  have h_up := up_pow_mem_integralFormAt (D := D) (φ := φ.val) hφ
   let c := IsSplitLevel.gluedDoubleLiftChainFactor
     (P.conjugateInducedPlaces D.towerExp D.N) D.N D.X
     (fun i ↦ (D.gluedFactor ϑ i : ℂ)) (fun j ↦ (D.upCommutationFactor ϑ j : ℂ)) (D.ϱ + 1)
@@ -320,7 +352,7 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
       (isJointlyInvariant_unglued h_support h_glued)
       (fun j x _ ↦ omega_directDatumAtLevel ϑ x j)
       (fun x _ ↦ by simpa using h_coeff.integral x D.N ϑ.coprime.coprime_mul_left ιₚ)
-      (fun x _ j _ ↦ directDatumAtLevel_mem_raises ϑ x j) h_source h_integral ?_
+      (fun x _ j _ ↦ directDatumAtLevel_mem_raises ϑ x j) h_up.1 h_up.2 ?_
     simpa only [c, gluedLiftExponent, rpow_natCast] using
       IsSplitLevel.norm_gluedDoubleLiftChainFactor_le_pow_sum
         (P.conjugateInducedPlaces D.towerExp D.N) D.N D.X

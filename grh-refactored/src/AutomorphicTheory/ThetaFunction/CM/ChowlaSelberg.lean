@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.Analytic.EntireLFunction
+public import NumberTheory.DirichletL.EntireLFunction
 public import AutomorphicTheory.ThetaFunction.CM.ConjugateCurve
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.IsogenyIntegrality
 public import AutomorphicTheory.ThetaFunction.CM.KroneckerLimit
@@ -581,7 +581,7 @@ lemma CMLattice.latticeModule_galConjugate_eq_mul (σ : Gal(ℂ/QuadField d)) {C
 each class once, and let `F c` be the sum of `(s - 1) (|l|² / (k · area))^(-s)` over the lattice of
 `E c`, `k = 2/√d`, for a real `s` with `1 < s`; the term at `l = 0` is `0`. Then
 `∑ c, F c = (s - 1) ζ(s) #𝓞ˣ L(s, χ)`, where `riemannZeta₁` is `(s - 1) ζ(s)`,
-`entireL (quadTwist (N := 1) 1 d)` is `L(s, χ)` and `χ` is the Legendre symbol modulo `d`. -/
+`DirichletCharacter.entireL (DirichletCharacter.quadTwist (N := 1) 1 d)` is `L(s, χ)` and `χ` is the Legendre symbol modulo `d`. -/
 lemma CMLattice.riemannZeta₁_mul_entireL_eq_sum {E : ClassGroup (𝓞 (QuadField d)) → CMLattice d}
     {v : ClassGroup (𝓞 (QuadField d)) →
       ℂˣ × (FractionalIdeal (nonZeroDivisors (𝓞 (QuadField d))) (QuadField d))ˣ}
@@ -591,7 +591,7 @@ lemma CMLattice.riemannZeta₁_mul_entireL_eq_sum {E : ClassGroup (𝓞 (QuadFie
     {s : ℝ} (hs : 1 < s) {F : ClassGroup (𝓞 (QuadField d)) → ℝ}
     (hF : ∀ c : ClassGroup (𝓞 (QuadField d)), HasSum (fun l : (E c).periodPair.lattice ↦
       (s - 1) * (‖l.val‖ ^ 2 / (2 / √d) / (E c).periodPair.area) ^ (-s)) (F c)) :
-    riemannZeta₁ s * (Nat.card (𝓞 (QuadField d))ˣ * entireL (quadTwist (N := 1) 1 d) s) =
+    riemannZeta₁ s * (Nat.card (𝓞 (QuadField d))ˣ * DirichletCharacter.entireL (DirichletCharacter.quadTwist (N := 1) 1 d) s) =
       ↑(∑ c : ClassGroup (𝓞 (QuadField d)), F c) := by
   have hd_pos : 0 < d := NeZero.pos d
   -- the lattice `u 𝔞` has area `|u|² N𝔞 √d / 2`, so `|u y|² / (k · area) = |N y| / N𝔞`
@@ -637,7 +637,7 @@ lemma CMLattice.sum_kronecker_terms {E : ClassGroup (𝓞 (QuadField d)) → CML
   -- its value is `π k` (`hF₁`), its right derivative `π k` times the summand of the claim (`hF`)
   choose F hF₁ hF hS using
     fun c ↦ kronecker_limit (E c).periodPair (2 / √d) (by positivity)
-  set L : ℂ → ℂ := entireL (quadTwist (N := 1) 1 d) with hL
+  set L : ℂ → ℂ := DirichletCharacter.entireL (DirichletCharacter.quadTwist (N := 1) 1 d) with hL
   set U : ℂ := (Nat.card (𝓞 (QuadField d))ˣ : ℂ)
   let Z (s : ℝ) : ℂ := riemannZeta₁ s * (U * L s)
   -- on `(1, 2)` both `Z s` and `∑ c, F c s` are `(s - 1) ζ_K(s)` times the number of units
@@ -653,7 +653,7 @@ lemma CMLattice.sum_kronecker_terms {E : ClassGroup (𝓞 (QuadField d)) → CML
       (HasDerivWithinAt.fun_sum (u := univ) fun c _ ↦ hF c).ofReal_comp
   have hZ : HasDerivAt Z (deriv riemannZeta₁ 1 * (U * L 1) + riemannZeta₁ 1 * (U * deriv L 1)) 1 :=
     ((differentiable_riemannZeta₁ _).hasDerivAt.mul
-      ((analyticAt_entireL _ 1).differentiableAt.hasDerivAt.const_mul _)).comp_ofReal
+      ((DirichletCharacter.analyticAt_entireL _ 1).differentiableAt.hasDerivAt.const_mul _)).comp_ofReal
   have h_one : Z 1 = ↑(∑ c, F c 1) :=
     tendsto_nhds_unique (hZ.continuousAt.continuousWithinAt.congr' h_eq) h_sum.continuousWithinAt
   -- the values give the class number formula; the number `U` of units cancels at the end

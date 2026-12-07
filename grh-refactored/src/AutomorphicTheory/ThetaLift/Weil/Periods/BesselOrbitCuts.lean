@@ -44,8 +44,8 @@ structure IsIntegralBoundedOrbitCover (Y : Grading V N X s) (J : Subgroup (Gf E 
     x ∈ localLevel ι {w : FinPlace E | ↑(∏ v ∈ Q, v.q) ∉ w.asIdeal}
   /-- On the cut the multiplicity divides a specified power of the modulus norm. -/
   multiplicity_dvd_explicit_pow : ∀ x : Gf E ι, ↑x ∈ T →
-    let n := coverMultiplicity Y.besselFin (stdLevel E ι) T x
-    n ∣ (∏ v ∈ Q, v.q) ^ divisorPowerExponent n
+    coverMultiplicity Y.besselFin (stdLevel E ι) T x ∣
+      (∏ v ∈ Q, v.q) ^ divisorPowerExponent (coverMultiplicity Y.besselFin (stdLevel E ι) T x)
   /-- Every bounded Bessel orbit has positive cover multiplicity. -/
   ne_zero_of_hasBoundedOrbit : ∀ x : Gf E ι, Y.HasBoundedOrbit a.val k x →
     coverMultiplicity Y.besselFin (stdLevel E ι) T x ≠ 0

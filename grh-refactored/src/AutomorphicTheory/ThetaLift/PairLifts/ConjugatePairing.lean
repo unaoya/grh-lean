@@ -45,18 +45,23 @@ noncomputable def CyclotomicTower.Parameters.starConjugateEmbedding {P : Paramet
   { starRingAut * σ.toRingEquiv * starRingAut with
     commutes' := fun x ↦ by simpa using congrArg star (σ.commutes (star x)) }
 
+/-- The conjugate embedding applies complex conjugation before and after `σ`. -/
+private lemma CyclotomicTower.Parameters.starConjugateEmbedding_apply
+    {P : Parameters} (σ : Gal(ℂ/K P)) (x : ℂ) :
+    starConjugateEmbedding σ x = star (σ (star x)) :=
+  rfl
+
 /-- Conjugating an embedding by complex conjugation preserves its permutation of infinite places. -/
-private lemma CyclotomicTower.Parameters.starConjugateEmbedding_spec {P : Parameters} (s : ℕ)
-    (σ : Gal(ℂ/K P)) :
-    let σ' := CyclotomicTower.Parameters.starConjugateEmbedding σ
-    (∀ x : ℂ, σ' x = star (σ (star x))) ∧ placePerm s σ' = placePerm s σ := by
-  have h_comm (x : K P) : star (σ (star (x : ℂ))) = x := by
-    simpa using congrArg star (σ.commutes (star x))
-  let σ' : Gal(ℂ/K P) := { starRingAut * σ.toRingEquiv * starRingAut with commutes' := h_comm }
-  have h_emb : (σ' : ℂ →+* ℂ).comp (Φ (1 : P.Φ s)) = (σ : ℂ →+* ℂ).comp (Φ (1 : P.Φ s)) :=
-    RingHom.ext fun x ↦ by simp [σ', ← map_star_complex, apply_Phi_eq_Phi_placePerm]
-  change (∀ x : ℂ, σ' x = star (σ (star x))) ∧ placePerm s σ' = placePerm s σ
-  exact ⟨fun _ ↦ rfl, by rw [placePerm, placePerm, h_emb]⟩
+private lemma CyclotomicTower.Parameters.placePerm_starConjugateEmbedding
+    {P : Parameters} (s : ℕ) (σ : Gal(ℂ/K P)) :
+    placePerm s (starConjugateEmbedding σ) = placePerm s σ := by
+  have h_apply (x : P.E s) :
+      starConjugateEmbedding σ (Φ (1 : P.Φ s) x) = σ (Φ (1 : P.Φ s) x) := by
+    rw [starConjugateEmbedding_apply]
+    simp [← map_star_complex, apply_Phi_eq_Phi_placePerm]
+  have h_emb : (starConjugateEmbedding σ : ℂ →+* ℂ).comp (Φ (1 : P.Φ s)) =
+      (σ : ℂ →+* ℂ).comp (Φ (1 : P.Φ s)) := RingHom.ext h_apply
+  rw [placePerm, placePerm, h_emb]
 
 /-- Conjugation by `σ` and by `star ∘ σ ∘ star` give the same lift data. The two
 embeddings have the same place permutation and agree on the circle-valued character
@@ -66,7 +71,8 @@ private lemma _root_.ThetaLift.LValueData.conj_starConjugateEmbedding
     [Fintype n] (X : LValueData (P.E s) n) (σ : Gal(ℂ/K P)) :
     X.conj (starConjugateEmbedding σ) = X.conj σ := by
   let σ' := starConjugateEmbedding σ
-  obtain ⟨h_star, h_perm : placePerm s σ' = placePerm s σ⟩ := starConjugateEmbedding_spec s σ
+  have h_star (x : ℂ) : σ' x = star (σ (star x)) := starConjugateEmbedding_apply σ x
+  have h_perm : placePerm s σ' = placePerm s σ := placePerm_starConjugateEmbedding s σ
   have h_unit (z : ℂ) (hz : ‖z‖ = 1) (hσz : ‖σ z‖ = 1) : σ' z = σ z := by
     have h_inv : star z = z⁻¹ := (Complex.inv_eq_conj hz).symm
     have h_invσ : star (σ z) = (σ z)⁻¹ := (Complex.inv_eq_conj hσz).symm
@@ -156,9 +162,9 @@ private lemma ThetaLift.LValueData.exists_map_inner_jetScaledPairLift_eq_mul
             (t ^ J * (l * Y.descentPair.charV.val u)) * inner ℂ Y.pairLift Y.pairLift := by
   -- Both `σ` and `σ' = star ∘ σ ∘ star` carry `A` to a constant times `multiplierRatio` times the
   -- lift for the conjugate character `ν` (`LValueData.map_pairLift`).
-  have spec := starConjugateEmbedding_spec s σ
   set σ' := starConjugateEmbedding σ
-  obtain ⟨hσ', h_perm⟩ := spec
+  have hσ' (x : ℂ) : σ' x = star (σ (star x)) := starConjugateEmbedding_apply σ x
+  have h_perm : placePerm s σ' = placePerm s σ := placePerm_starConjugateEmbedding s σ
   obtain ⟨t, c, u, ht : ‖t‖ = (√(P.bigOmega s))⁻¹, hc : c ≠ 0, h_law⟩ :=
     map_pairLift n places h_no_twist σ
   obtain ⟨t', c', u', ht' : ‖t'‖ = (√(P.bigOmega s))⁻¹, hc' : c' ≠ 0, h_law'⟩ :=

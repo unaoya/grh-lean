@@ -2,6 +2,7 @@ module
 
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.SourceCoordinates
 public import AutomorphicTheory.ThetaLift.Divisibility.SourceMinorCoordinates
+public import MainProof.Data.PrimeLosses
 
 /-!
 # Source colength at an ordinary prime
@@ -23,23 +24,37 @@ namespace AdmissibleData
 
 open Finset Real
 
-/-- The integral source coordinates have colength at most one at an ordinary prime. -/
-theorem exists_ramifiedSourceCoordinates_at_ordinaryPrime
-    {P : Parameters} (D : AdmissibleData P) (ι : PrimePadicIso)
-    (hN : (ι.prime : ℕ) ≠ D.N)
-    (hm : ¬ ((ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime)) :
+/-- Pulling back the integral coordinates to the ramified source gives colength norm at most one. -/
+private theorem exists_ramifiedSourceCoordinates_integral
+    {P : Parameters} (D : AdmissibleData P) (ι : PrimePadicIso) :
     ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (D.ramifiedSourceCoordinateIndex → ℂ),
-      coordinateLattice ι cs ≤ D.ramifiedLocalSourceModuleAt ι ∧
+      coordinateLattice ι cs ≤ D.ramifiedIntegralLatticeAt ι ∧
       colengthNorm ι cs (D.ramifiedIntegralLatticeAt ι) ≤ 1 := by
-  classical
   let : PadicPlace ι.prime := ι.place
   obtain ⟨cs, h_coords, h_norm⟩ := AutomorphicForm.exists_pullback_coordinateLattice_integralFormAt_one
     (κ := D.liftColumnCounts)
     (e := D.lastEntry 0) (K := D.levelX 0) ι D.RamifiedSourceForm.subtype
-  have h_local : D.localSourceModule ι.prime = D.IntegralSourceForm :=
-    D.localSourceModule_eq_integral hN hm
-  refine ⟨cs, fun φ hφ ↦ ?_, h_norm.le⟩
-  · simpa only [ramifiedLocalSourceModuleAt, h_local] using h_coords.le hφ
+  exact ⟨cs, h_coords.le, h_norm.le⟩
+
+/-- At a small nonsplit prime with `¬ D.IsExceptional ι.prime`, the coordinate lattice lies
+in `D.ramifiedIntegralLatticeAt ι` and its colength norm there is at most one. -/
+theorem exists_ramifiedSourceCoordinates_at_ordinarySmallNonsplitPrime
+    {P : Parameters} (D : AdmissibleData P) (ι : PrimePadicIso)
+    (_h : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ ¬ D.IsExceptional ι.prime) :
+    ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (D.ramifiedSourceCoordinateIndex → ℂ),
+      coordinateLattice ι cs ≤ D.ramifiedIntegralLatticeAt ι ∧
+      colengthNorm ι cs (D.ramifiedIntegralLatticeAt ι) ≤ 1 :=
+  exists_ramifiedSourceCoordinates_integral D ι
+
+/-- When `ι.prime` lies outside `D.smallNonsplitPrimes` and differs from `D.N`,
+the coordinate lattice lies in `D.ramifiedIntegralLatticeAt ι` with colength norm at most one. -/
+theorem exists_ramifiedSourceCoordinates_at_remainingPrime
+    {P : Parameters} (D : AdmissibleData P) (ι : PrimePadicIso)
+    (_h : (ι.prime : ℕ) ∉ D.smallNonsplitPrimes ∧ (ι.prime : ℕ) ≠ D.N) :
+    ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (D.ramifiedSourceCoordinateIndex → ℂ),
+      coordinateLattice ι cs ≤ D.ramifiedIntegralLatticeAt ι ∧
+      colengthNorm ι cs (D.ramifiedIntegralLatticeAt ι) ≤ 1 :=
+  exists_ramifiedSourceCoordinates_integral D ι
 
 end AdmissibleData
 

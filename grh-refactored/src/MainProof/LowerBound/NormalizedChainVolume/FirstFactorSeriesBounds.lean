@@ -9,6 +9,12 @@ import KeyTheorems.ChainVolume.CarrierForms.FirstFactorLocalBounds
 public import MainProof.Data.ChosenLevel
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonGluingData
 public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorKernelBounds
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Bounds for the standard first-factor series

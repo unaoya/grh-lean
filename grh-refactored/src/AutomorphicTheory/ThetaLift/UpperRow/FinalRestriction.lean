@@ -50,20 +50,24 @@ theorem integral_algFormCoeff_inclX_eq_mul_inner
     (x : V.Form (FormKernel.ofWeight V κ₀ e₀ hw))
     {ψ : AlgForm (U ⊕ Unit) κ e} {res : AlgForm ι κ₀ e₀}
     {F : UnitaryGroups.G E s → ℂ} {A : Matrix (WeylIndex ι κ₀) (WeylIndex (U ⊕ Unit) κ) ℂ}
-    {π : E} (hπ : π ≠ 0) (exponent : InfinitePlace E → ℤ) :
-    let basis := (Equiv.sumEmpty U (Fin 0)).symm.trans Y.indexEquiv
-    let σ := basis.symm.sumCongr (.refl Unit)
-    let c : ℂ := ∏ τ, NumberFields.Φ τ (star π) ^ exponent τ
-    ∀ (hσ : (1 : (U ⊕ Unit) → ℤˣ) ∘ σ = Sum.elim s 1),
-    SpansBranchingMaps (fun _ : InfinitePlace E ↦ σ) e₀ e A →
-    (∀ k : UnitaryGroups.G E (1 : U → ℤˣ), F (Y.inclX k) =
-      algFormCoeff 1 t ψ (.blockEmb (e := .refl (U ⊕ Unit)) Sum.elim_one_one.symm (k, 1))) →
-    (∀ g : Gf E ι, res.val g = (∏ τ, NumberFields.Φ τ (star π) ^ (-exponent τ)) •
-      (A *ᵥ ψ.val (UnitaryGroups.G.blockEmb hσ ((1, g), 1)).2)) →
+    {π : E} (hπ : π ≠ 0) (exponent : InfinitePlace E → ℤ)
+    (hσ : (1 : (U ⊕ Unit) → ℤˣ) ∘
+      ((Equiv.sumEmpty U (Fin 0)).symm.trans Y.indexEquiv).symm.sumCongr (.refl Unit) = Sum.elim s 1)
+    (hA : SpansBranchingMaps (fun _ : InfinitePlace E ↦
+      ((Equiv.sumEmpty U (Fin 0)).symm.trans Y.indexEquiv).symm.sumCongr (.refl Unit)) e₀ e A)
+    (hF : ∀ k : UnitaryGroups.G E (1 : U → ℤˣ), F (Y.inclX k) =
+      algFormCoeff 1 t ψ (.blockEmb (e := .refl (U ⊕ Unit)) Sum.elim_one_one.symm (k, 1)))
+    (h_res : ∀ g : Gf E ι, res.val g =
+      (∏ τ, NumberFields.Φ τ (star π) ^ (-exponent τ)) •
+        (A *ᵥ ψ.val (UnitaryGroups.G.blockEmb hσ ((1, g), 1)).2)) :
     ∫ g : UnitaryGroups.G E s, (F * star x.val) g ∂Y.ratBessel.quotMeasure =
-      scaledBlockPeriodCoefficient (σ := σ) e₀ e (by simp) A t (highestVector κ₀ l) c *
+      scaledBlockPeriodCoefficient
+        (σ := ((Equiv.sumEmpty U (Fin 0)).symm.trans Y.indexEquiv).symm.sumCongr (.refl Unit))
+        e₀ e (by simp)
+        A t (highestVector κ₀ l) (∏ τ, NumberFields.Φ τ (star π) ^ exponent τ) *
         inner ℂ x ((toAlgForm V hw).symm res) := by
-  intro basis σ c hσ hA hF h_res
+  let basis := (Equiv.sumEmpty U (Fin 0)).symm.trans Y.indexEquiv
+  let c : ℂ := ∏ τ, NumberFields.Φ τ (star π) ^ exponent τ
   have hs : s = 1 := IsStd.signs_eq_one V
   have hF' (g : UnitaryGroups.G E s) : F g =
       algFormCoeff 1 t ψ (UnitaryGroups.G.blockEmb hσ (g, 1)) := by
@@ -76,7 +80,8 @@ theorem integral_algFormCoeff_inclX_eq_mul_inner
         · simp [basis, gradedBlocks, ↓ratCoordMatrix_inclX, ratCoordMatrix_eq, IsStd.point_eq_one]
         · exact Fin.elim0 j
       · exact Fin.elim0 i
-    · exact UnitaryGroups.G.ext_adeleMatrix (by simp [← ext_iff, UnitaryGroups.G.blockEmb, σ])
+    · exact UnitaryGroups.G.ext_adeleMatrix
+        (by simp [← ext_iff, UnitaryGroups.G.blockEmb, basis])
   have h_noString (i : ι) : (Y.indexEquiv.symm i).isRight = false := by
     cases Y.indexEquiv.symm i with
     | inl i => rfl

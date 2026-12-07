@@ -9,7 +9,7 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaFunction.CM.FiniteLattices
 public import AutomorphicTheory.Weil.ThetaFunctionals.CanonicalTheta
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts
-public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
+public import NumberTheory.DirichletL.LegendrePrimeSum
 
 /-! # Split places away from the descent level -/
 

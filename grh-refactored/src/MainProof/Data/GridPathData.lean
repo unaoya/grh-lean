@@ -13,22 +13,19 @@ public import AutomorphicTheory.ThetaLift.PathPeriods.GridPeriodTransfer
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleData
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.StackedDeterminant
-public import MainProof.Data.ComparisonData
-public import MainProof.Data.ExchangeModuli
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.ChosenPlaces
 public import Representations.DiscreteSeries.YoungDiagram.Indices.LabelsAndIndexTypes
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.HolomorphicData
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
-public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.RowLiftData
@@ -47,14 +44,13 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Scales
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
@@ -70,6 +66,10 @@ public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import MainProof.Data.Parameters
 public import KeyTheorems.ChainVolume.GridPaths.PathData
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Moduli, spaces, moves, path data and periods on the two grids

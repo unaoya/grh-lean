@@ -2,6 +2,9 @@ module
 
 public import MainProof.Data.GridCentres
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.Parameters
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Correspondence of the parameters across grid steps

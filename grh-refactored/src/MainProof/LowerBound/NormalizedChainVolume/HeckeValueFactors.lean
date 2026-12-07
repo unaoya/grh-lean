@@ -13,6 +13,7 @@ public import MainProof.Data.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import NumberTheory.ProductFormula.PrimePadicIso
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Factorization of the twisted Hecke value product

@@ -4,8 +4,13 @@ public import NumberTheory.ClassField.NumberTheory.Twists.RankOneIndex
 public import AutomorphicTheory.ThetaLift.Chains.LiftCharacterQuotientPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.LevelMChosenPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Critical pairs and their lift ranks
@@ -44,10 +49,6 @@ variable {P : Parameters}
 /-- The critical pairs for the chosen places, point bound and weight bound of `D`. -/
 abbrev CriticalPair (D : AdmissibleData P) :=
   ClassField.CriticalPair D.E {w | D.IsChosen w} D.t (4 * D.b)
-
-/-- The critical pairs of `D` are finite because the set of chosen places is finite. -/
-instance finite_criticalPair {D : AdmissibleData P} : Finite D.CriticalPair :=
-  ClassField.finite_criticalPair D.finite_isChosen
 
 namespace CriticalPair
 

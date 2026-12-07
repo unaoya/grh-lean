@@ -82,15 +82,19 @@ end Exchange
 open Fintype NumberField Real in
 /-- The gluing scale log is bounded by replacing the row-selection exponent by a larger
 one and the log of the number of flat rows by the number of flat rows. -/
-theorem Exchange.gluingScaleLogBound_le_of_extra_le
+theorem Exchange.gluingScaleLogBound_le_of_rows_le
     (E R : Type) [Field E] [CMType E] [Fintype R]
     {m j extra upper M G e k : ℕ} {b : ℝ} (h_extra : extra ≤ upper) :
-    let a : ℝ := card (CarrierIndex m) * (card (FirstFactorIndex R m j) * (k * (2 * log M)))
-    let c : ℝ := card (InfinitePlace E) * (upper * ((2 * m : ℕ) * (card (FlatIndex m) : ℝ)))
     gluingScaleLogBound E R m j extra M G e k b ≤
-      2 * (e * log M) + (b + 2 * (a + (b + c) + b + (b + log G))) := by
+      2 * (e * log M) +
+        (b + 2 * (card (CarrierIndex m) *
+          (card (FirstFactorIndex R m j) * (k * (2 * log M))) +
+          (b + card (InfinitePlace E) * (upper * ((2 * m : ℕ) * (card (FlatIndex m) : ℝ)))) +
+          b + (b + log G))) := by
   dsimp only [gluingScaleLogBound]
   gcongr
   exact Real.log_le_self (Nat.cast_nonneg _)
+
+alias Exchange.gluingScaleLogBound_le_of_extra_le := Exchange.gluingScaleLogBound_le_of_rows_le
 
 end

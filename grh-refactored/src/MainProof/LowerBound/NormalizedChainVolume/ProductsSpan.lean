@@ -7,7 +7,7 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -19,12 +19,22 @@ public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.SparseThetaSums
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFunction
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
 public import MainProof.Data.ComparisonData
+public import MainProof.Data.Sizes.Ranks
 public import KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
 public import MainProof.Data.CharacterLiftNorm -- shake: keep
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
+public import MainProof.Data.Defs
+public import MainProof.Data.ExchangeModuli
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Products span
@@ -360,6 +370,37 @@ private lemma carrierPeriodApproximationError_mul_rowTail_lt_one (j : D.LiftInde
         _ < (D.b ^ kernelSeparationExponent D.f D.t) ^ 2 := by nlinarith
         _ ≤ _ := pow_le_pow_right₀ (by linarith) (by norm_num)
 
+/-- At the untwisted squared level, the carrier character is tame. -/
+private lemma untwistedCarrier_isTameFor (j : D.LiftIndex) :
+    IsTameFor (D.twistModulus ClassField.TameChar.one 2)
+      (D.chiM.twistedPower j (ClassField.TameChar.one : ClassField.TameChar D.E (D.M * D.N))) 0
+      ((D.twistModulus ClassField.TameChar.one 2).charOfTamePart
+        (ThetaLift.liftTamePart D.chiMLocal
+          (ClassField.TameChar.one : ClassField.TameChar D.E (D.M * D.N)) j)) := by
+  let trivialTwist : ClassField.Twist D.E (D.M * D.N) := 1
+  have hj_pos : 0 < (j : ℕ) := j.property.1
+  have hj_le : (j : ℕ) ≤ D.m := j.property.2
+  exact Exchange.isTameFor_twistedPower j trivialTwist (D.twistModulus trivialTwist.toTameChar 2)
+      D.chiM_hasWeight (places_twistModulus (D := D) trivialTwist.toTameChar)
+      ((D.levelPlaces trivialTwist.toTameChar).nonempty_levelModulus_places 2 true)
+      (D.chiMLocal_zpow_ne_one_iff_isChosen j (by exact_mod_cast hj_pos.ne') (by
+        exact_mod_cast hj_le.trans (show D.m ≤ 8 * D.m by omega)))
+      (Set.disjoint_right.2 fun _ hw ↦
+        (ClassField.TameChar.normQ_mem_and_notMem_level_factors
+          trivialTwist.toTameChar D.piM D.piM_mul_star (Or.inl hw)).2.1)
+
+/-- The carrier weights satisfy the holomorphic gap condition. -/
+private lemma carrierApproximation_hasHolGap (D : AdmissibleData P) :
+    HasHolGap (1 ⊕ᵥ -1) (0 ⊕ᵥ 3 * D.m : CarrierIndex D.m → ℤ) 1 := by
+  simp [HasHolGap]
+  have hm := D.two_le_m
+  omega
+
+/-- The size of the carrier weights fits the standard peak bound. -/
+private lemma carrierApproximation_weight_le (D : AdmissibleData P) :
+    ∀ i : CarrierIndex D.m, |((0 ⊕ᵥ 3 * D.m : CarrierIndex D.m → ℤ) i : ℝ)| ≤ 5 * D.b := by
+  simpa [Real.exp_nonneg] using D.le_of_hasLogBound
+
 /-- A fixed coefficient `F₀` approximates combinations of carrier periods at every row point
 whose first minimum is at least `(√(5 * b * b^23))⁻¹`. Its value at `1` is nonzero; the
 relative error is small enough for the peak estimate with the row tail bound `Γ`. -/
@@ -372,32 +413,14 @@ theorem exists_uniformCarrierPeriodApproximation (bases : Exchange.ShortRowBases
           ∀ h : GInf D.E (D.signsW j),
             ‖(∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1))) - F₀ h‖ ≤
               (error * ‖F₀ 1‖) * maxOpNorm h ^ (6 * kernelSeparationExponent D.f D.t) := by
-  let trivialTwist : ClassField.Twist D.E (D.M * D.N) := 1
   have hb : 0 < D.b := HasLogBound.pos D
-  have hj_pos : 0 < (j : ℕ) := j.property.1
-  have hj_le : (j : ℕ) ≤ D.m := j.property.2
-  have h_tame := Exchange.isTameFor_twistedPower j trivialTwist (D.twistModulus trivialTwist.toTameChar 2)
-      D.chiM_hasWeight (places_twistModulus (D := D) trivialTwist.toTameChar)
-      ((D.levelPlaces trivialTwist.toTameChar).nonempty_levelModulus_places 2 true)
-      (D.chiMLocal_zpow_ne_one_iff_isChosen j (by exact_mod_cast hj_pos.ne') (by
-        exact_mod_cast hj_le.trans (show D.m ≤ 8 * D.m by omega)))
-      (Set.disjoint_right.2 fun _ hw ↦
-        (ClassField.TameChar.normQ_mem_and_notMem_level_factors
-          trivialTwist.toTameChar D.piM D.piM_mul_star (Or.inl hw)).2.1)
   obtain ⟨φ_level, o, ho, φ_hol⟩ :=
-    carrierForm_mem_rapidOfLevel_and_isAdelicHol D.m_even h_tame
-  have h_carrierGap (w : D.Φ) :
-      HasHolGap (1 ⊕ᵥ -1) (0 ⊕ᵥ 3 * D.m : CarrierIndex D.m → ℤ) 1 := by
-    simp [HasHolGap]
-    have hm := D.two_le_m
-    omega
-  have h_carrierWeight (w : D.Φ) :
-      ∀ i : CarrierIndex D.m, |((0 ⊕ᵥ 3 * D.m : CarrierIndex D.m → ℤ) i : ℝ)| ≤ 5 * D.b := by
-    simpa [Real.exp_nonneg] using D.le_of_hasLogBound
+    carrierForm_mem_rapidOfLevel_and_isAdelicHol D.m_even (untwistedCarrier_isTameFor j)
   have h_carrierLevel := φ_level (P.sqrtNegDInE D.towerExp)
   obtain ⟨g₁, g₁_peak⟩ := exists_isPeak_of_mem_rapidOfLevel h_carrierLevel carrierForm_ne_zero
   have g₁_min := g₁_peak.le_firstMinimum_of_mem_rapidOfLevel (A := 5 * D.b) (A' := √D.b)
-    h_carrierLevel ho h_carrierGap h_carrierWeight D.le_of_hasLogBound D.le_of_hasLogBound
+    h_carrierLevel ho (fun _ ↦ carrierApproximation_hasHolGap D)
+    (fun _ ↦ carrierApproximation_weight_le D) D.le_of_hasLogBound D.le_of_hasLogBound
     P.star_sqrtNegDInE (by
       simpa [Nat.zero_lt_of_lt P.sixty_four_lt_d] using D.le_of_hasLogBound) φ_hol
   let ι : UnitaryGroups.G D.E (D.signsW j) →*

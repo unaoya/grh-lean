@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.DirichletL.CharacterLFunctions
 public import NumberTheory.NumberFields.General.NumberTheory.EmbeddingsAndDifferent
 public import NumberTheory.NumberFields.General.NumberTheory.FinitePlaces
 public import Mathlib.RingTheory.Ideal.Colon
@@ -18,7 +19,7 @@ consequences of lifting the exponent at `2` for integers, which do not involve `
 
 ## Main definitions and results
 
-* `NumberFields.chiK`, `NumberFields.quadTwist`: the Legendre symbol `(·/d)` as an integer-valued character, and its
+* `NumberFields.chiK`, `DirichletCharacter.quadTwist`: the Legendre symbol `(·/d)` as an integer-valued character, and its
   product with a complex character `χ` modulo `N`, a character modulo `N * d`.
 * `NumberFields.QuadField`: the field. For `d ≡ 3` modulo `4` it is a quadratic CM field
   (the degree is `NumberFields.QuadField.finrank_eq_two`). For a prime `d ≡ 3` modulo `4` it embeds in any
@@ -57,7 +58,7 @@ instance (d : Nat.Primes) : Fact d.val.Prime := ⟨d.prop⟩
 
 section Characters
 
-variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact d.Prime]
+variable (d : ℕ) [Fact d.Prime]
 
 /-! ### Characters and `L`-functions -/
 
@@ -67,20 +68,11 @@ def chiK : DirichletCharacter ℤ d := quadraticChar (ZMod d)
 
 lemma chiK_eq_legendreSym (n : ℕ) : chiK d n = legendreSym d n := by simp [chiK, legendreSym]
 
-/-- The product of `χ`, a character modulo `N`, and the Legendre symbol `(·/d)`, as a character
-modulo `N * d`. -/
-def quadTwist : DirichletCharacter ℂ (N * d) :=
-  χ.changeLevel ⟨d, rfl⟩ * .changeLevel (by simp) ((chiK d).ringHomComp (algebraMap ℤ ℂ))
-
-/-- The entire function equal to L(s, χ) if χ is not principal, and to the continuation of
-(s − 1)L(s, χ) if χ is principal. -/
-def entireL : ℂ → ℂ := if χ = 1 then DirichletCharacter.LFunctionTrivChar₁ N else χ.LFunction
-
 /-- The real number `γ - Re L'/L(1, χ_K)`, with `γ` Euler's constant. The character is written as
 the twist by `(·/d)` of the character modulo `1`, which for `d ≡ 3 mod 4` is `χ_K` at level
-`1 * d`. For odd `d` it is not principal, so `NumberFields.entireL` of it is its `L`-function. -/
+`1 * d`. For odd `d` it is not principal, so `DirichletCharacter.entireL` of it is its `L`-function. -/
 def chowlaSelbergConst : ℝ :=
-  Real.eulerMascheroniConstant - (logDeriv (entireL (quadTwist (N := 1) 1 d)) 1).re
+  Real.eulerMascheroniConstant - (logDeriv (DirichletCharacter.entireL (DirichletCharacter.quadTwist (N := 1) 1 d)) 1).re
 end Characters
 
 /-- If a number field `M` contains primitive roots of unity of coprime orders `n` and `d`, then its

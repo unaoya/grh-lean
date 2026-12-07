@@ -3,6 +3,8 @@ module
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.PrincipalForms
+public import MainProof.Data.Defs
+public import MainProof.Data.RowIndices
 
 /-!
 # Eigenspaces of the principal forms for the regular lifts

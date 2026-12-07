@@ -14,7 +14,7 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -26,6 +26,7 @@ public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.SparseThetaSums
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFunction
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
 public import MainProof.Data.ComparisonData
+public import MainProof.Data.Sizes.Ranks
 public import KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
 public import MainProof.Data.CharacterLiftNorm
@@ -50,12 +51,10 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import MainProof.Data.RowIndices
 public import MainProof.Data.LiftRanks
@@ -66,13 +65,12 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Scales
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
@@ -97,16 +95,21 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.GluingMaps
 public import KeyTheorems.ChainVolume.ComparisonOperators.GluedFalseLiftPeriods
 
 public import KeyTheorems.ChainVolume.CarrierForms.ExchangeKernelsAtRows
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.LiftCharacters
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
 
 /-!
 # Gluing data for the normalized chain volume
 
 ## Main definitions and results
 
-* `firstFactor j ϑ bases i h` is the conjugate of the scaled first-factor series at `h`.
-* `FormTuple j` is the Hilbert sum of copies of the Weyl value space on `V°`,
+* `AdmissibleData.firstFactor j ϑ bases i h` is the conjugate of the scaled first-factor series at `h`.
+* `AdmissibleData.FormTuple j` is the Hilbert sum of copies of the Weyl value space on `V°`,
   indexed by the choices and level classes on the second factor.
-* `glueLattice j ϑ L i` is the divided lattice at choice `i` for the twist `ϑ`.
+* `AdmissibleData.glueLattice` gives the divided lattice at choice `i` for the twist `ϑ`.
 * The standard descent pair satisfies the rank and character conditions for gluing, and
   the submodule `projectedLiftOrthogonal` is the orthogonal complement of the good-lift range.
 
@@ -157,7 +160,8 @@ variable (ϑ : (ClassField.Twist D.E (D.M * D.N)))
 
 /-! ### The first factors -/
 
-/-- The unscaled first-factor series `Υ_{ϑ,i}` at the finite point `h`. -/
+/-- The Weyl coordinates of the unscaled first-factor series at `h` for the choice `i`.
+The series is `Exchange.firstFactorSeriesAtRows` on the standard residue and row data. -/
 abbrev _root_.AdmissibleData.firstFactorSeries (bases : Exchange.ShortRowBases D.m D.piM)
     (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))
     (h : Gf D.E (FirstFactorIndex D.RowIndex D.m j)) :
@@ -172,8 +176,7 @@ abbrev _root_.AdmissibleData.firstFactorSeries (bases : Exchange.ShortRowBases D
       (Exchange.rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos))
     i.rowChoice.rows (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1) i.rowChoice.classRep h
 
-/-- The first factor `φ″_{ϑ,i}` is the complex conjugate of `c″ Υ_{ϑ,i}`,
-where `c″ = leftSideSeriesScale j` and `Υ_{ϑ,i}` is the first-factor series. -/
+/-- The first factor is `star (leftSideSeriesScale j • AdmissibleData.firstFactorSeries j ϑ bases i h)`. -/
 def _root_.AdmissibleData.firstFactor (bases : Exchange.ShortRowBases D.m D.piM)
     (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))
     (h : Gf D.E (FirstFactorIndex D.RowIndex D.m j)) :
@@ -261,8 +264,8 @@ lemma _root_.AdmissibleData.sq_two_mul_card_secondFactorIndex_lt_levelPrime (D :
     omega
   exact (by gcongr : _ ≤ (2 * (4 * D.n D.m)) ^ 2).trans_lt D.nat_lt_of_hasLogBound
 
-/-- The orthogonal of the projected principal-level lift is the orthogonal of the
-range of the lift restricted to the good forms. -/
+/-- The equality `projectedLiftOrthogonal = (D.goodLift ϑ j).rangeᗮ` for the descent pair
+fitted by `D.fitsParams_descentPair ϑ j` and the projection `D.e₀`. -/
 lemma _root_.AdmissibleData.projectedLiftOrthogonal_eq_goodLift_range_orthogonal :
     (D.descentPair ϑ j).projectedLiftOrthogonal (D.fitsParams_descentPair ϑ j) D.e₀ =
       (D.goodLift ϑ j).rangeᗮ := by
@@ -300,7 +303,8 @@ lemma _root_.AdmissibleData.projectedLiftOrthogonal_eq_goodLift_range_orthogonal
       congrArg (fun S : Submodule ℂ O.FormV ↦ Sᗮ) h_range
     _ = _ := congrArg (fun f : D.GoodForm (D.spaceW j) →ₗ[ℂ] O.FormV ↦ f.rangeᗮ) h_restricted
 
-/-- The tame part of the descent character at a chosen place has order dividing `q₂`. -/
+/-- At a chosen place, the tame part of the descent character has order dividing
+`P.q₂ D.towerExp`. -/
 lemma _root_.AdmissibleData.descentPair_tamePart_chosenPlace_pow_q₂_eq_one (i : (D.descentPair ϑ j).ChosenIndex) :
     (D.descentPair ϑ j).tamePart ((D.descentPair ϑ j).chosenPlace i) ^ P.q₂ D.towerExp = 1 := by
   have h_mem : D.piM ∈ ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) i).asIdeal := by

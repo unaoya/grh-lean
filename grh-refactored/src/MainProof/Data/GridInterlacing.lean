@@ -4,6 +4,9 @@ public import MainProof.Data.Sizes.Weights
 public import MainProof.Data.GridNodes
 public import Representations.DiscreteSeries.YoungDiagram.General.Arithmetic
 public import Representations.DiscreteSeries.YoungDiagram.Grids.GridInterlacing
+public import MainProof.Data.Defs
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Interlacing at the diagonal grid nodes

@@ -2,7 +2,7 @@ module
 
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.SourceCoordinates
 public import MainProof.Data.PrimeLosses
-public import MainProof.Data.FullMarkCovering
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.PrimeLosses
 import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 import AutomorphicTheory.AutomorphicForm.General.AdaptedGaugeCoordinates
 import Foundations.Analysis.General.Analysis.PrimePowerBounds
@@ -11,6 +11,22 @@ public import KeyTheorems.HeckeColength.Setting.LargeDegreeBounds
 public import KeyTheorems.HeckeColength.SourceForms.HeckeEdgeCoordinates
 public import AutomorphicTheory.AutomorphicForm.General.PrimeLevelCoordinates
 public import NumberTheory.ProductFormula.MinorCoordinates.ExceptionalMinorCoordinates
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Defs
+public import MainProof.Data.IntegralSourceForms
+public import MainProof.Data.LiftRanks
+public import MainProof.Data.RamificationProjection
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.SourceFormSpace
+public import MainProof.Data.SourceLevel
+public import MainProof.Data.WeightParameters
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LocalSourceModule
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.Sizes
 
 /-!
 # Source colength at an exceptional prime
@@ -32,12 +48,15 @@ namespace AdmissibleData
 
 open Finset Real
 
-/-- The marked product bounds the source colength by the exceptional-prime loss. -/
+/-- At a small nonsplit exceptional prime, the coordinates lie in
+`D.exceptionalSourceLatticeAt ι hm`. The colength norm relative to
+`D.ramifiedIntegralLatticeAt ι` is at most the prime raised to
+`D.exceptionalPrimeLoss ι.prime * Module.finrank ℂ D.SourceForm`. -/
 theorem exists_ramifiedSourceCoordinates_at_exceptionalPrime
     {P : Parameters} (D : AdmissibleData P) (ι : PrimePadicIso)
     (hm : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime) :
     ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (D.ramifiedSourceCoordinateIndex → ℂ),
-      coordinateLattice ι cs ≤ D.ramifiedLocalSourceModuleAt ι ∧
+      coordinateLattice ι cs ≤ D.exceptionalSourceLatticeAt ι hm ∧
       colengthNorm ι cs (D.ramifiedIntegralLatticeAt ι) ≤
         ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^
         (D.exceptionalPrimeLoss ι.prime * Module.finrank ℂ D.SourceForm)) := by
@@ -147,8 +166,7 @@ theorem exists_ramifiedSourceCoordinates_at_exceptionalPrime
     operators (fun l ↦ cost l * Module.finrank ℂ D.SourceForm) D.m (D.collisionExponent p)
     h_marked_colength h_estimate
   refine ⟨cs, ?_, h_colength⟩
-  simpa only [ramifiedLocalSourceModuleAt, D.localSourceModule_eq_atExceptional hm.1 hm.2,
-    exceptionalSourceModule, markedHeckeSourceModule_eq_listProduct] using! h_coords
+  simpa only [exceptionalSourceLatticeAt, exceptionalSourceModule, markedHeckeSourceModule_eq_listProduct] using! h_coords
 
 end AdmissibleData
 

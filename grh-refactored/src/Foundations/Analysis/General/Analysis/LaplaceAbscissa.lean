@@ -8,7 +8,7 @@ public import Foundations.LinearAlgebra.Base
 The moment generating function of a measure is singular at its abscissa of convergence.
 This file gives the analytic extension argument and a version for meromorphic functions
 with a sign condition on the residue. For the application to polar transforms see
-`NumberTheory.ClassField.Analytic.Landau`.
+`Foundations.Analysis.General.Analysis.LaplaceResidues`.
 -/
 
 @[expose] public section
@@ -22,7 +22,7 @@ variable {E : ℝ → ℝ}
 
 /-- If `E` is measurable and `|E v| ≤ C e^v` for `v ≥ 0`, the transform
 `∫₀^∞ E(v) e^{(1-s)v} dv` converges for `re s > 2`. -/
-lemma integrableOn_laplace_of_abs_le {s : ℂ} {C : ℝ} (hE : Measurable E)
+lemma _root_.integrableOn_laplace_of_abs_le {s : ℂ} {C : ℝ} (hE : Measurable E)
     (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hs : 2 < s.re) :
     IntegrableOn (fun v : ℝ ↦ E v * Complex.exp ((1 - s) * v)) (Ioi 0) := by
   -- The integrand is bounded by `C * exp ((2 - re s) * v)`, whose exponent is negative.
@@ -40,7 +40,7 @@ lemma integrableOn_laplace_of_abs_le {s : ℂ} {C : ℝ} (hE : Measurable E)
 /-- Let `X ≤ 0` be measurable and let `g` be equal near a real `z` to the moment generating function
 `s ↦ ∫ exp (s X) ∂μ`, which converges near `z`. If the Taylor series of `g` at `z` converges at a
 real `σ ≤ z`, then the moment generating function converges at `σ`. -/
-lemma mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → ℝ} (hX : Measurable X)
+lemma _root_.ProbabilityTheory.mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → ℝ} (hX : Measurable X)
     (hX_nonpos : ∀ y : ℝ, X y ≤ 0) {z σ : ℝ} (hz : z ∈ interior (integrableExpSet X μ)) {g : ℂ → ℂ}
     (hg_eq : g =ᶠ[𝓝 (z : ℂ)] complexMGF X μ) (hσ_le : σ ≤ z)
     (hg : Summable fun k : ℕ ↦ (k ! : ℂ)⁻¹ • (σ - z : ℂ) ^ k • iteratedDeriv k g z) :
@@ -78,7 +78,7 @@ lemma mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → �
 /-- Let `E` be measurable with `|E v| ≤ C e^v` for `v ≥ 0`, and let `β ≥ 0`. If `E v ≤ B e^{(β-1)v}`
 for large `v`, then there are a measure `μ` and a real `K` such that, for `re s > β + 2`, the
 integral `∫ e^{-s|v|} ∂μ` converges to `K / (s - β) - ∫₀^∞ E(v) e^{(1-s)v} dv`. -/
-lemma exists_measure_laplace_eq {C β B : ℝ} (hE : Measurable E)
+lemma _root_.ProbabilityTheory.exists_measure_complexMGF_eq {C β B : ℝ} (hE : Measurable E)
     (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hβ : 0 ≤ β)
     (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ B * Real.exp ((β - 1) * v)) :
     ∃ (μ : Measure ℝ) (K : ℝ), ∀ s : ℂ, β + 2 < s.re →
@@ -134,7 +134,7 @@ lemma exists_measure_laplace_eq {C β B : ℝ} (hE : Measurable E)
 
 /-- Identity theorem: two functions meromorphic on `re z > a` that agree far to the right agree
 on a punctured neighbourhood of every point of the half-plane. -/
-lemma eventuallyEq_of_eq_far_right {f g : ℂ → ℂ} {a b : ℝ} (hf : MeromorphicOn f {z : ℂ | a < z.re})
+lemma _root_.MeromorphicOn.eventuallyEq_nhdsNE_of_eq_of_lt_re {f g : ℂ → ℂ} {a b : ℝ} (hf : MeromorphicOn f {z : ℂ | a < z.re})
     (hg : MeromorphicOn g {z : ℂ | a < z.re}) (hfg : ∀ z : ℂ, b < z.re → f z = g z) {ρ : ℂ}
     (hρ : a < ρ.re) :
     f =ᶠ[𝓝[≠] ρ] g := by
@@ -151,7 +151,7 @@ lemma eventuallyEq_of_eq_far_right {f g : ℂ → ℂ} {a b : ℝ} (hf : Meromor
 `s ↦ ∫ exp (s X) ∂μ` converge to the right of `a`. If it agrees near the real points `x > a` close
 to `a` with a function `g` that is analytic at `a`, then it converges on a larger half-line. So it
 is not analytic at its abscissa of convergence. -/
-lemma exists_Ioi_subset_integrableExpSet_of_analyticAt {μ : Measure ℝ} {X : ℝ → ℝ}
+lemma _root_.ProbabilityTheory.exists_Ioi_subset_integrableExpSet_of_analyticAt {μ : Measure ℝ} {X : ℝ → ℝ}
     (hX : Measurable X) (hX_nonpos : ∀ y : ℝ, X y ≤ 0) {a : ℝ}
     (ha : Ioi a ⊆ interior (integrableExpSet X μ)) {g : ℂ → ℂ} (hg : AnalyticAt ℂ g a)
     (hg_eq : ∀ᶠ x : ℝ in 𝓝[>] a, g =ᶠ[𝓝 (x : ℂ)] complexMGF X μ) :
@@ -164,7 +164,7 @@ lemma exists_Ioi_subset_integrableExpSet_of_analyticAt {μ : Measure ℝ} {X : �
   obtain hσa | haσ := le_or_gt σ a
   · have hza : dist (z : ℂ) a < ε / 2 := by grind [isometry_ofReal.dist_eq, Real.dist_eq]
     have hσz : dist (σ : ℂ) z < ε / 2 := by grind [isometry_ofReal.dist_eq, Real.dist_eq]
-    exact mem_integrableExpSet_of_summable_taylor hX hX_nonpos (ha haz) hgz (hσa.trans haz.le)
+    exact ProbabilityTheory.mem_integrableExpSet_of_summable_taylor hX hX_nonpos (ha haz) hgz (hσa.trans haz.le)
       (hasSum_taylorSeries_on_ball (hg_ball.mono (ball_half_subset _ hza)).differentiableOn
         (mem_ball.2 hσz)).summable
   · exact interior_subset (ha haσ)
@@ -173,7 +173,7 @@ lemma exists_Ioi_subset_integrableExpSet_of_analyticAt {μ : Measure ℝ} {X : �
 to the right of `a`. Let `Ψ` be meromorphic at `a`, equal to it on a punctured neighbourhood of
 every real `x > a`, and with at most a simple pole at `a`: `(z - a) Ψ z → c` with `re c ≤ 0`. Then
 the moment generating function converges on a larger half-line. -/
-lemma exists_Ioi_subset_integrableExpSet {μ : Measure ℝ} {X : ℝ → ℝ} (hX : Measurable X)
+lemma _root_.ProbabilityTheory.exists_Ioi_subset_integrableExpSet {μ : Measure ℝ} {X : ℝ → ℝ} (hX : Measurable X)
     (hX_nonpos : ∀ y : ℝ, X y ≤ 0) {a : ℝ} (ha : Ioi a ⊆ interior (integrableExpSet X μ))
     {Ψ : ℂ → ℂ} (hΨ : MeromorphicAt Ψ a)
     (hΨ_eq : ∀ x : ℝ, a < x → Ψ =ᶠ[𝓝[≠] (x : ℂ)] complexMGF X μ) {c : ℂ} (hc : c.re ≤ 0)
@@ -197,7 +197,7 @@ lemma exists_Ioi_subset_integrableExpSet {μ : Measure ℝ} {X : ℝ → ℝ} (h
   let G (z : ℂ) : ℂ := (z - a) * Ψ z
   obtain ⟨p, hp⟩ : AnalyticAt ℂ G a :=
     MeromorphicAt.analyticAt (by fun_prop) (by simpa [continuousAt_iff_punctured_nhds, G])
-  refine exists_Ioi_subset_integrableExpSet_of_analyticAt hX hX_nonpos ha
+  refine ProbabilityTheory.exists_Ioi_subset_integrableExpSet_of_analyticAt hX hX_nonpos ha
     hp.has_fpower_series_dslope_fslope.analyticAt ?_
   filter_upwards [eq_near, self_mem_nhdsWithin] with x hΨx (hx : a < x) using
     ((eqOn_dslope_sub_smul Ψ a).eventuallyEq_of_mem

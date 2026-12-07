@@ -5,6 +5,11 @@ public import KeyTheorems.GoodTwists.RegularFamily.Statement
 public import MainProof.Data.RegularTwistLogBounds
 public import MainProof.Data.CharacterLiftNorm
 public import MainProof.Data.TwistGoodLifts
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Standard data for the regular twist bounds

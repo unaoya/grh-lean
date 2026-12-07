@@ -173,6 +173,14 @@ def besselPeriodOn (Y : Grading V N X s) (hs : Odd s)
     (fun φ y y' ↦ by simp [Space.Form.add_apply, mul_add, integral_add (h_int φ y) (h_int φ y')])
     (fun c φ y ↦ by simp [Space.Form.smul_apply, mul_left_comm _ (conj c), integral_const_mul])
 
+/-- The form representing the Bessel period in the finite-dimensional target space. -/
+def besselRieszMap (Y : Grading V N X s) (hs : Odd s)
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}
+    {e' : GInf E ε → ℂ} (A : Submodule ℂ (AlgForm (E := E) X κ e))
+    (B : Submodule ℂ (V.Form e')) [FiniteDimensional ℂ B] (g : GInf E ε)
+    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) : A →ₗ[ℂ] B :=
+  rieszMap (Y.besselPeriodOn hs A B g t)
+
 end UnitaryGroups.Grading
 namespace AutomorphicForm
 

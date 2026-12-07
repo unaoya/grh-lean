@@ -1,6 +1,7 @@
 module
 
 public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Rank bounds for the principal-level lifts

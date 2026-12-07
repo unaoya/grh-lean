@@ -8,10 +8,9 @@ public import Foundations.LinearAlgebra.NumberTheory.General.PadicFactorials
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Defs
 
 /-! # The number of factors given up at each place for the standard data -/
 
@@ -19,7 +18,6 @@ open CyclotomicTower
 
 @[expose] public section
 
-open Selmer
 
 
 namespace AdmissibleData

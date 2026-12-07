@@ -22,7 +22,8 @@ namespace ThetaLift.Selmer
 
 /-- The projection to `Z` is cleared by an operator with controlled determinant.
 On test forms the projection to each specified lift line has bounded pairing.
-This generalizes `AdmissibleData.HasProjectionAndPairingBounds`. -/
+Its specialization to the standard lift is
+`AdmissibleData.HasRegularProjectionAndPairingBoundsAt`. -/
 structure HasProjectionAndPairingBounds
     {E r n Pair : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -41,66 +42,5 @@ structure HasProjectionAndPairingBounds
     (hΞ' : (pairData a).descentPair.IsTestForm p Ξ') :
     ‖embedding (inner ℂ ((ℂ ∙ liftVector a).starProjection Ξ)
       ((ℂ ∙ liftVector a).starProjection Ξ'))‖ ≤ Real.exp mainPairBound
-
-/-- At each prime and power, the twist satisfies the inverse-ratio bound and the two
-projection bounds for the supplied lift spaces and main-pair vectors.
-This generalizes `AdmissibleData.HasPrimewiseTwistBounds`. -/
-structure HasPrimewiseTwistBounds
-    {E r n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    {levelModulus m : ℕ}
-    {Pair : ↥(Set.Icc 1 m) → Type} {pairRank : ∀ j, Pair j → Type}
-    [∀ j a, Fintype (pairRank j a)] [∀ j a, DecidableEq (pairRank j a)]
-    (allowed : Set (FinPlace E)) (pointUpper : ℕ) (weightUpper : ℝ)
-    (θ : PrimePadicIso → ClassField.MFoldTwist E levelModulus m)
-    (descent : ClassField.TameChar E levelModulus → ↥(Set.Icc 1 m) → DescentPair E r n)
-    (levelElement : ∀ ϑ j, MonoidAlgebra ℂ ((descent ϑ j).ChosenGL r))
-    (liftRange : ∀ ϑ j, Submodule ℂ (descent ϑ j).FormV)
-    (pairData : ∀ (_ : ClassField.TameChar E levelModulus) j (a : Pair j),
-      LValueData E (pairRank j a))
-    (liftVector : ∀ ϑ j a, (pairData ϑ j a).descentPair.FormV)
-    (ratioBound projectionBound mainPairBound : ℕ → ℝ) : Prop where
-  /-- At each embedding, the modulus is coprime to the prime and the inverse ratios are bounded. -/
-  inverseRatioBoundAt (ι : PrimePadicIso) :
-    (θ ι).HasInverseRatioBoundAt (allowed := allowed) (pointUpper := pointUpper)
-      (weightUpper := weightUpper) ι (ratioBound ι.prime)
-  /-- The two projection estimates at the specified embedding and power. -/
-  hasDenominatorsLe (j : ↥(Set.Icc 1 m)) (ι : PrimePadicIso) :
-    let ϑ := ((θ ι).powTwist j).toTameChar
-    HasProjectionAndPairingBounds ι.2 (descent ϑ j) (levelElement ϑ j) (liftRange ϑ j)
-      (pairData ϑ j) (liftVector ϑ j) (projectionBound ι.prime) (mainPairBound ι.prime)
-
-/-- `∃ θ, HasPrimewiseTwistBounds … θ …` holds exactly when each prime and embedding
-admits a twist satisfying the coprimality, inverse-ratio and projection bounds. -/
-lemma HasPrimewiseTwistBounds.exists_iff_pointwise
-    {E r n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    {levelModulus m : ℕ}
-    {Pair : ↥(Set.Icc 1 m) → Type} {pairRank : ∀ j, Pair j → Type}
-    [∀ j a, Fintype (pairRank j a)] [∀ j a, DecidableEq (pairRank j a)]
-    {allowed : Set (FinPlace E)} {pointUpper : ℕ} {weightUpper : ℝ}
-    {descent : ClassField.TameChar E levelModulus → ↥(Set.Icc 1 m) → DescentPair E r n}
-    {levelElement : ∀ ϑ j, MonoidAlgebra ℂ ((descent ϑ j).ChosenGL r)}
-    {liftRange : ∀ ϑ j, Submodule ℂ (descent ϑ j).FormV}
-    {pairData : ∀ (_ : ClassField.TameChar E levelModulus) j (a : Pair j),
-      LValueData E (pairRank j a)}
-    {liftVector : ∀ ϑ j a, (pairData ϑ j a).descentPair.FormV}
-    {ratioBound projectionBound mainPairBound : ℕ → ℝ} :
-    (∃ θ, HasPrimewiseTwistBounds allowed pointUpper weightUpper θ descent levelElement liftRange
-      pairData liftVector ratioBound projectionBound mainPairBound) ↔
-    ∀ ι : PrimePadicIso, ∃ τ : ClassField.MFoldTwist E levelModulus m,
-      τ.HasInverseRatioBoundAt (allowed := allowed) (pointUpper := pointUpper)
-        (weightUpper := weightUpper) ι (ratioBound ι.prime) ∧
-      ∀ j : Set.Icc 1 m,
-        let ϑ := (τ.powTwist j).toTameChar
-        HasProjectionAndPairingBounds ι.iso (descent ϑ j) (levelElement ϑ j) (liftRange ϑ j)
-          (pairData ϑ j) (liftVector ϑ j) (projectionBound ι.prime) (mainPairBound ι.prime) := by
-  constructor
-  · rintro ⟨θ, hθ⟩ ι
-    exact ⟨θ ι, hθ.inverseRatioBoundAt ι, fun j ↦ hθ.hasDenominatorsLe j ι⟩
-  · intro h_twist
-    choose θ h_at h_denominators using h_twist
-    exact ⟨θ, { inverseRatioBoundAt := h_at
-                hasDenominatorsLe j ι := h_denominators ι j }⟩
 
 end ThetaLift.Selmer

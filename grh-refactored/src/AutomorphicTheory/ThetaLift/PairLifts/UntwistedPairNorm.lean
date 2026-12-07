@@ -67,8 +67,8 @@ private lemma log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_le_of_hasEmptyR
     have h_length : Yq.rowLength (Parameters.placePerm s σ τ) = q.negWeight τ - q.z := by
       simp [Yq, LValueData.conj]
     rw [h_length, hq.1, Nat.sub_self]
-  have hq_error := (pairLiftLogError_spec Yq hq.hasLiftRank.2).2.2 h_empty
-  have hp_error := (pairLiftLogError_spec Yp hp.2).2.1
+  have hq_error := pairLiftLogError_le_pairLiftEulerLogBound_of_rowLength_eq_zero Yq hq.hasLiftRank.2 h_empty
+  have hp_error := neg_pairLiftEulerLogBound_le_pairLiftLogError Yp hp.2
   have h_empty_jet : ∑ τ : P.Φ s, P.jetLogSize s M (q.negWeight τ - q.z) = 0 := by
     simp [hq, Parameters.jetLogSize]
   rw [q.log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_eq places h_no_twist ϑ generator

@@ -4,6 +4,7 @@ public import MainProof.Data.Forms
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import MainProof.Data.SourceLevel
+public import MainProof.Data.PrimeLosses
 
 /-!
 # Algebraic source forms

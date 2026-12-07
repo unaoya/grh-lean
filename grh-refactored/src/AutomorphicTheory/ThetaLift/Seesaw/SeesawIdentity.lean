@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.General.LocalCongruenceConjugation
+public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds
 public import AutomorphicTheory.ThetaLift.EdgePairs.EvaluatedTensors
 public import AutomorphicTheory.ThetaLift.EdgePairs.GluedVacuumTensors
 public import AutomorphicTheory.ThetaLift.EdgePairs.NeighbourVacuum
@@ -235,23 +236,27 @@ theorem isAdmissibleCombination_seesawDatum_of_pairCombinations
     (hDatum : ∀ y y' : ∀ i, Gf E (I i),
       (∀ i, (y i : Gf E (I i) ⧸ J i) = (y' i : Gf E (I i) ⧸ J i)) → datum y' = datum y)
     (hRank : ∀ i < 2 * r, Fintype.card (I i) ≤ rank)
-    (hLevel : ∀ i < 2 * r, Q = ∅ → principalLevel (I i) β ≤ J i) :
-    let q := ∏ w ∈ Q, w.q
-    let B := absNorm (span {β}) ^ rank ^ 2
-    let places := {w : FinPlace E | ↑q ∉ w.asIdeal}
-    let admissible (j : ℕ) := translations (X (j + 1) × X j) q (star (β : 𝔸f E))
-    ∀ (_hIntegral : ∀ i hi (x : Gf E (I i)), ↑x ∈ points i hi → x ∈ localLevel (I i) places)
-      (_hDivides : ∀ i hi (x : Gf E (I i)), ↑x ∈ points i hi →
-        μ i hi x ∣ q ^ divisorPowerExponent (μ i hi x))
-      (_hPair : ∀ (y : ∀ i, localLevel (I i) places) j, j < r →
-        IsAdmissibleCombination (fun t ↦ edgeScale j • gluedVacuumPair V glue j t)
-          (admissible (2 * j) ×ˢ admissible (2 * j + 1)) q (B ^ 4) (Q = ∅) 1
-          (datum (fun i ↦ (y i).val) j)),
-      IsAdmissibleCombination
-        (fun x ↦ gluedScaledVacuumScale V z edgeScale r • gluedScaledVacuumTensor V glue z r x)
-        (weightedChainTranslations X q (star (β : 𝔸f E))) q ((B ^ 4) ^ r) (Q = ∅)
-        (B ^ (2 * r)) (seesawDatum V J datum r points μ) := by
-  intro q B places admissible hIntegral hDivides hPair
+    (hLevel : ∀ i < 2 * r, Q = ∅ → principalLevel (I i) β ≤ J i)
+    (hIntegral : ∀ i hi (x : Gf E (I i)), ↑x ∈ points i hi →
+      x ∈ localLevel (I i) {w : FinPlace E | ↑(∏ v ∈ Q, v.q) ∉ w.asIdeal})
+    (hDivides : ∀ i hi (x : Gf E (I i)), ↑x ∈ points i hi →
+      μ i hi x ∣ (∏ v ∈ Q, v.q) ^ divisorPowerExponent (μ i hi x))
+    (hPair : ∀ (y : ∀ i, localLevel (I i) {w : FinPlace E | ↑(∏ v ∈ Q, v.q) ∉ w.asIdeal}) j,
+      j < r → IsAdmissibleCombination (fun t ↦ edgeScale j • gluedVacuumPair V glue j t)
+        (translations (X (2 * j + 1) × X (2 * j)) (∏ v ∈ Q, v.q) (star (β : 𝔸f E)) ×ˢ
+          translations (X (2 * j + 1 + 1) × X (2 * j + 1)) (∏ v ∈ Q, v.q) (star (β : 𝔸f E)))
+        (∏ v ∈ Q, v.q) (residueMatrixCardBound (absNorm (span {β})) 1 rank ^ 4) (Q = ∅) 1
+        (datum (fun i ↦ (y i).val) j)) :
+    IsAdmissibleCombination
+      (fun x ↦ gluedScaledVacuumScale V z edgeScale r • gluedScaledVacuumTensor V glue z r x)
+      (weightedChainTranslations X (∏ v ∈ Q, v.q) (star (β : 𝔸f E))) (∏ v ∈ Q, v.q)
+      ((residueMatrixCardBound (absNorm (span {β})) 1 rank ^ 4) ^ r) (Q = ∅)
+      (residueMatrixCardBound (absNorm (span {β})) 1 rank ^ (2 * r))
+      (seesawDatum V J datum r points μ) := by
+  let q := ∏ w ∈ Q, w.q
+  let B := residueMatrixCardBound (absNorm (span {β})) 1 rank
+  let places := {w : FinPlace E | ↑q ∉ w.asIdeal}
+  let admissible (j : ℕ) := translations (X (j + 1) × X j) q (star (β : 𝔸f E))
   let evaluate := evaluatedTensorAtLevelClasses V J datum r
   have h_value (y : ∀ i, localLevel (I i) places) :
       IsAdmissibleCombination
@@ -264,6 +269,8 @@ theorem isAdmissibleCombination_seesawDatum_of_pairCombinations
       weightedChainTranslations, admissible] using h
   have h_cuts := isAdmissibleCombination_weightedLevelCuts J Q β hβ rank
     hRank hLevel points μ hIntegral hDivides _ le_rfl evaluate
+  have hB : B = absNorm (span {β}) ^ rank ^ 2 := by simp [B, residueMatrixCardBound]
+  rw [← hB] at h_cuts
   exact h_cuts.bind _ 1 (fun y _ ↦ h_value y) (one_mul _).dvd (by
     intro _
     simpa only [abs_one, mul_one] using (le_rfl : (B : ℝ) ^ (2 * r) ≤ (B : ℝ) ^ (2 * r)))
@@ -274,6 +281,24 @@ open scoped ProbabilityTheory
 namespace ThetaLift.Seesaw
 
 open AutomorphicForm.Seesaw Grading Space
+
+/-- The period of the unfolded Bessel stage against a graded conjugate test form. -/
+def gradedBesselStagePeriod
+    {E : Type} [Field E] [CMType E] [WeilData E]
+    {I X : ℕ → Type} [∀ i, Fintype (I i)] [∀ i, DecidableEq (I i)]
+    [∀ i, Fintype (X i)] [∀ i, DecidableEq (X i)]
+    {ε : ∀ i, I i → ℤˣ} {V : ∀ i, Space E (I i) (ε i)} {N : E} {m : ℕ}
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}
+    (Y : ∀ i, i ≤ m → Grading (V i) N (X i) (m - i))
+    (α : ℕ → AutChar E) (datum : ∀ i, 𝒮 ((V i).hom (V (i + 1))))
+    (t : (WeylIndex (X 0) κ → ℂ) →ₗ[ℂ] ℂ) (φ : AlgForm (E := E) (X 0) κ e)
+    (i : ℕ) (hi : i ≤ m) {kernel : GInf E (ε (i + 1)) → ℂ}
+    (z : GradedConjugateForm (V (i + 1)) N (m - (i + 1)) kernel)
+    (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)) : ℂ :=
+  let := z.indexFintype
+  let := z.indexDecidableEq
+  z.grading.ratBessel.quotMeasure[
+    unfoldBesselStageFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) i hi z.grading * z.form.val]
 
 /-- If the terminal Bessel period factors as `a ξ * S [y]`, then pairing with the
 lifted form gives the iterated archimedean cut integral of `a` times the weighted
@@ -303,52 +328,55 @@ theorem pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_besselPeriods
       (K (i + 1)) Q q (i + 1) (points (i + 1) hi))
     (hCoverWeight : ∀ i (hi : i + 1 < m + 1), μ (i + 1) hi =
       coverMultiplicity (Y (i + 1) (Nat.le_of_lt_succ hi)).besselFin (stdLevel E (I (i + 1)))
-        (points (i + 1) hi)) :
-    let Test (i : ℕ) := GradedConjugateForm (V (i + 1)) N (m - (i + 1)) (kernel (i + 1))
-    let stage (i : ℕ) (hi : i ≤ m) {U : Type} [Fintype U] [DecidableEq U]
-        (Y' : Grading (V (i + 1)) N U (m - (i + 1)))
-        (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)) :=
-      unfoldBesselStageFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) i hi Y'
-    let period (i : ℕ) (hi : i ≤ m) (z : Test i)
-        (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)) : ℂ :=
-      let := z.indexFintype
-      let := z.indexDecidableEq
-      z.grading.ratBessel.quotMeasure[stage i hi z.grading ξ y * z.form.val]
-    ∀ (pairing : ∀ i, Test i → ℂ)
-      (transposed : ∀ i, (V (i + 1 + 1)).Form (star (kernel (i + 1 + 1))) →
-        (V (i + 1)).Form (star (kernel (i + 1)))),
-    let transpose (i : ℕ) (hi : i + 1 ≤ m) (z : Test (i + 1)) : Test i :=
-      { index := X (i + 1), grading := Y (i + 1) hi, form := transposed i z.form }
-    ∀ (_hFirst : ∀ z, pairing 0 z = stdLevelIndex H *
-        ∑ c ∈ QuotientGroup.compactSubgroupCosets (IsLevel.isOpen (K := K 0)) (IsLevel.isCompact (K := H)),
-          period 0 (Nat.zero_le m) z (update 1 0 g₀) (update 1 0 c.out))
-      (_hPair : ∀ i (hi : i + 1 ≤ m) z, pairing (i + 1) z = pairing i (transpose i hi z))
-      (_hNext : ∀ i (hi : i + 1 ≤ m) (z : Test (i + 1)) ξ y (x : UnitaryGroups.G E (ε (i + 1))),
-        ∫ r : (Y (i + 1) hi).besselGroup,
-          stage i (Nat.le_of_succ_le hi) (Y (i + 1) hi) ξ y (r.val * x) *
-            transposed i z.form (r.val * x) ∂(Y (i + 1) hi).besselMeasure =
-          stdLevelIndex (K (i + 1)) * period (i + 1) hi z (update ξ (i + 1) x.1) (update y (i + 1) x.2))
-      (_hRapid : ∀ i (_ : i + 1 ≤ m) (z : Test (i + 1)), (V (i + 1)).IsRapid (transposed i z.form))
-      (_hEquiv : ∀ i (hi : i ≤ m) (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)),
-        (Y i hi).IsEquivariant (unfoldBesselChainFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) i hi))
-      (_hSupport : ∀ i (hi : i + 1 ≤ m) (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j))
-          (x : UnitaryGroups.G E (ε (i + 1))), y 0 ∈ H →
-        stage i (Nat.le_of_succ_le hi) (Y (i + 1) hi) ξ y x ≠ 0 →
-          (Y (i + 1) hi).HasBoundedOrbit q.val (i + 1) (Prod.snd x))
-      (k : ℕ) (hk : k ≤ m) {U : Type} [Fintype U] [DecidableEq U] {s : ℕ}
-      (Y' : Grading (V (k + 1)) N U s) (hs : s = m - (k + 1))
-      (z : (V (k + 1)).Form (star (kernel (k + 1))))
-      (a : (∀ j, GInf E (ε j)) → ℂ) (S : (∀ j, Gf E (I j) ⧸ K j) → ℂ)
-      (_hFactor : ∀ (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)), y 0 ∈ H → y (m + 1) = 1 →
-        Y'.ratBessel.quotMeasure[
-          unfoldBesselStageFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) k hk Y' * z.val] =
-          a ξ * S (fun i ↦ y i)),
-      pairing k { index := U, grading := hs ▸ Y', form := z } =
-        iteratedCutIntegral (m := m + 1) (update 1 0 g₀) (stdLevelIndex H)
-          (fun i hi ↦ (Y i (Nat.le_of_lt_succ hi)).cutIntegral (stdLevel E (I i)) (β i (Nat.le_of_lt_succ hi)))
-          k (Nat.lt_succ_of_le hk) a *
-        weightedCutSum (fun i ↦ ↑(1 : Gf E (I i))) points μ (k + 1) (Nat.succ_le_succ hk) S := by
-  intro Test stage period pairing transposed transpose hFirst hPair hNext hRapid hEquiv hSupport k hk U _ _ s Y' hs z a S hFactor
+        (points (i + 1) hi))
+    (pairing : ∀ i, GradedConjugateForm (V (i + 1)) N (m - (i + 1)) (kernel (i + 1)) → ℂ)
+    (transposed : ∀ i, (V (i + 1 + 1)).Form (star (kernel (i + 1 + 1))) →
+      (V (i + 1)).Form (star (kernel (i + 1))))
+    (hFirst : ∀ z, pairing 0 z = stdLevelIndex H *
+      ∑ c ∈ QuotientGroup.compactSubgroupCosets (IsLevel.isOpen (K := K 0)) (IsLevel.isCompact (K := H)),
+        gradedBesselStagePeriod Y α datum t φ 0 (Nat.zero_le m) z (update 1 0 g₀) (update 1 0 c.out))
+    (hPair : ∀ i (hi : i + 1 ≤ m) z, pairing (i + 1) z =
+      pairing i { index := X (i + 1), grading := Y (i + 1) hi, form := transposed i z.form })
+    (hNext : ∀ i (hi : i + 1 ≤ m)
+        (z : GradedConjugateForm (V (i + 1 + 1)) N (m - (i + 1 + 1)) (kernel (i + 1 + 1)))
+        ξ y (x : UnitaryGroups.G E (ε (i + 1))),
+      ∫ r : (Y (i + 1) hi).besselGroup,
+        unfoldBesselStageFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) i (Nat.le_of_succ_le hi)
+            (Y (i + 1) hi) (r.val * x) * transposed i z.form (r.val * x) ∂(Y (i + 1) hi).besselMeasure =
+        stdLevelIndex (K (i + 1)) *
+          gradedBesselStagePeriod Y α datum t φ (i + 1) hi z (update ξ (i + 1) x.1) (update y (i + 1) x.2))
+    (hRapid : ∀ i (_ : i + 1 ≤ m)
+        (z : GradedConjugateForm (V (i + 1 + 1)) N (m - (i + 1 + 1)) (kernel (i + 1 + 1))),
+      (V (i + 1)).IsRapid (transposed i z.form))
+    (hEquiv : ∀ i (hi : i ≤ m) (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)),
+      (Y i hi).IsEquivariant (unfoldBesselChainFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) i hi))
+    (hSupport : ∀ i (hi : i + 1 ≤ m) (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j))
+        (x : UnitaryGroups.G E (ε (i + 1))), y 0 ∈ H →
+      unfoldBesselStageFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) i (Nat.le_of_succ_le hi)
+          (Y (i + 1) hi) x ≠ 0 →
+        (Y (i + 1) hi).HasBoundedOrbit q.val (i + 1) (Prod.snd x))
+    (k : ℕ) (hk : k ≤ m) {U : Type} [Fintype U] [DecidableEq U] {s : ℕ}
+    (Y' : Grading (V (k + 1)) N U s) (hs : s = m - (k + 1))
+    (z : (V (k + 1)).Form (star (kernel (k + 1))))
+    (a : (∀ j, GInf E (ε j)) → ℂ) (S : (∀ j, Gf E (I j) ⧸ K j) → ℂ)
+    (hFactor : ∀ (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)), y 0 ∈ H → y (m + 1) = 1 →
+      Y'.ratBessel.quotMeasure[
+        unfoldBesselStageFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) k hk Y' * z.val] =
+        a ξ * S (fun i ↦ y i)) :
+    pairing k { index := U, grading := hs ▸ Y', form := z } =
+      iteratedCutIntegral (m := m + 1) (update 1 0 g₀) (stdLevelIndex H)
+        (fun i hi ↦ (Y i (Nat.le_of_lt_succ hi)).cutIntegral (stdLevel E (I i)) (β i (Nat.le_of_lt_succ hi)))
+        k (Nat.lt_succ_of_le hk) a *
+      weightedCutSum (fun i ↦ ↑(1 : Gf E (I i))) points μ (k + 1) (Nat.succ_le_succ hk) S := by
+  let Test (i : ℕ) := GradedConjugateForm (V (i + 1)) N (m - (i + 1)) (kernel (i + 1))
+  let stage (i : ℕ) (hi : i ≤ m) {U : Type} [Fintype U] [DecidableEq U]
+      (Y' : Grading (V (i + 1)) N U (m - (i + 1)))
+      (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)) :=
+    unfoldBesselStageFromForm Y α datum t φ (fun j ↦ (ξ j, y j)) i hi Y'
+  let period (i : ℕ) (hi : i ≤ m) (z : Test i) :=
+    gradedBesselStagePeriod Y α datum t φ i hi z
+  let transpose (i : ℕ) (hi : i + 1 ≤ m) (z : Test (i + 1)) : Test i :=
+    { index := X (i + 1), grading := Y (i + 1) hi, form := transposed i z.form }
   subst s
   let test : Test k := { index := U, grading := Y', form := z }
   let Factors (i : ℕ) (hi : i < m + 1) (z : Test i)

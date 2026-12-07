@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.Analytic.EntireLFunction
+public import NumberTheory.DirichletL.EntireLFunction
 public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.WeilRange
 public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass

@@ -1,9 +1,9 @@
 module
 
-import MainProof.Data.FullMarkCovering
+import MainProof.Data.PrimeLosses
 import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 public import MainProof.Data.CompositeLift
-import MainProof.Data.PrimeLosses
+import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.PrimeLosses
 public import MainProof.Data.TranslationIntegrality
 public import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
@@ -15,7 +15,8 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
-public import MainProof.Data.MarkedPlaces
+public import MainProof.Data.PrimeLosses
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.MarkedPlaces
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainValuation
@@ -28,9 +29,9 @@ public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -40,14 +41,13 @@ public import AutomorphicTheory.AutomorphicForm.SourceForms.Integrality
 public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
-public import MainProof.Data.CyclotomicPlaceOrder
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import Representations.SchurModule.YoungDiagram.General.TruncatedDiagramCounts
 import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.MarkedDiagramScaling
-public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.RestrictedChainValuation
@@ -74,6 +74,16 @@ public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForm
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LocalSourceModule
 public import MainProof.Data.HeckeTransferAtPlace
+public import MainProof.Data.Defs
+public import MainProof.Data.IntegralSourceForms
+public import MainProof.Data.LiftCharacters
+public import MainProof.Data.LiftRanks
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Weights
+public import MainProof.Data.SourceLevel
+public import MainProof.Data.WeightParameters
 
 /-! # Gauge bounds for expanded lifts at marked exceptional primes -/
 
@@ -124,7 +134,7 @@ private lemma mul_collisionSum_le_collisionExponent {P : Parameters} {D : Admiss
       (fun h ↦ (mem_positivePartnerExponents.1 h.1).1)
   exact (mul_le_mul_of_nonneg_left h_sum (Nat.cast_nonneg D.m)).trans (Nat.le_ceil _)
 
-/-- At a small exceptional prime, a vector in the local source module has
+/-- At a small exceptional prime, a vector in the marked Hecke source module has
 expanded-lift loss bounded by the full marked-prime loss minus the gain. -/
 theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleData P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p]
@@ -134,7 +144,7 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
     (h_support : ∀ x ∈ Ψ.support, x ∈ Seesaw.weightedChainTranslations D.X (ϑ.normQ * D.N)
       (star (D.piM : 𝔸f D.E)))
     (h_chain : IsIntegralWeightedChain (p := p) (D.liftKernel ϑ) D.m Ψ D.translateDatum)
-    {φ : D.SourceForm} (hφ : φ ∈ D.localSourceModule p) :
+    {φ : D.SourceForm} (hφ : φ ∈ D.exceptionalSourceModule p h_mem h_exc) :
     GaugeLe 1 (p ^ (D.exceptionalPrimeLoss p - D.gain p))
       (ThetaLift.weightedChainSum (D.liftKernel ϑ) Ψ D.translateDatum D.m φ.val) := by
   classical
@@ -153,8 +163,7 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
   have h_cover : NumberFields.IsConjugateCoveringImage Λ D.aPlaces (inducedPlace (p := p)) :=
     IsExceptional.isConjugateCoveringImage_fullMark (D := D) (p := p) h_exc
   let h_geometry := h_cover.toIsConjugateDisjointImage
-  simp only [D.localSourceModule_eq_atExceptional h_mem h_exc, exceptionalSourceModule,
-    markedHeckeSourceModule_eq_listProduct] at hφ
+  simp only [exceptionalSourceModule, markedHeckeSourceModule_eq_listProduct] at hφ
   have hp_level := (NumberFields.prime_not_dvd_level_product_of_lt_cutoff
     D.levelPrime_prime D.N_prime h_small.1 (fun _ ↦ D.le_of_hasLogBound) D.le_of_hasLogBound).2.2
   have h_local (l : Λ) : l.val.IsSplit ∧ maxCompactAt (D.X 0) l.val ≤ D.levelX 0 :=

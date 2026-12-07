@@ -1,6 +1,8 @@
 module
 
 public import MainProof.Data.TerminalResidueLevel
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.PrimeLosses
 
 /-! # The twisted lattice of target forms
 

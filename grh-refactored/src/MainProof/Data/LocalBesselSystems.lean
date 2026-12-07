@@ -14,12 +14,10 @@ public import MainProof.Data.SourceLevel
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import MainProof.Data.ColumnLiftData
 public import MainProof.Data.ChosenLevel
-public import MainProof.Data.LevelPrimes
-public import MainProof.Data.LiftColumnCounts
-public import MainProof.Data.ChosenResidueGroupOrders
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.PrimeLosses
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
@@ -37,12 +35,20 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Chose
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.TargetParameter -- shake: keep
 public import MainProof.Data.GradedLiftSpaces
 public import KeyTheorems.PoincareMap.BesselPoincare.LocalBesselSystems
 public import KeyTheorems.PoincareMap.BesselPoincare.BesselSystemFromHCParam
+public import MainProof.Data.Defs
+public import MainProof.Data.GridNodes
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Filling data from admissible data, with Bessel systems at the real places

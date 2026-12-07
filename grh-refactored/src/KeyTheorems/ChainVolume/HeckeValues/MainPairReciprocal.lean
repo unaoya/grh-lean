@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.PairLifts.UntwistedPairNorm
 public import AutomorphicTheory.ThetaLift.PairLifts.CharacterLiftNorm
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPart
-public import AutomorphicTheory.ThetaLift.DescentPair.TestFormReciprocal
+public import AutomorphicTheory.ThetaLift.PairLifts.NormalizedTestFormReciprocal
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.Levels.ChosenLevel
@@ -140,17 +140,18 @@ lemma testFormReciprocalAtLevel_mul_ratio
       IsConjApart (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace (P.E s))))
     (h_chosen : Set.range chosen = allowed) (generator : ℂ) (h_generator : generator ≠ 0)
     (M f order : ℕ) (c : ℂ) (ϑ : TameChar (P.E s) levelModulus) :
-    let level (ψ : TameChar (P.E s) levelModulus) := LevelPlaces.ofFamilyAndFinset chosen ψ.Q (h_apart ψ)
-    let unram (pair : ClassField.CriticalPair (P.E s) allowed pointUpper weightUpper)
-        (ψ : TameChar (P.E s) levelModulus) :=
-      pair.mul_tamePart_eq_one_of_subset ψ (level ψ) h_chosen.symm.subset
-    let A := q.integralAlgebraicPartAtLevel hq .one (level .one) (unram q .one) generator M f order
-    let lift (ψ : TameChar (P.E s) levelModulus) :=
-      p.normalizedPairLiftAtLevel hp ψ (level ψ) (unram p ψ) generator
-    let G (ψ : TameChar (P.E s) levelModulus) :=
-      ThetaLift.testFormReciprocal (ψ.normQ ^ (card n - 1)) A c (lift ψ)
-    G ϑ * p.ratio ϑ = G .one := by
-  intro level unram A form G
+    p.normalizedTestFormReciprocal hp hq chosen h_apart h_chosen generator M f order c ϑ *
+        p.ratio ϑ =
+      p.normalizedTestFormReciprocal hp hq chosen h_apart h_chosen generator M f order c .one := by
+  let level (ψ : TameChar (P.E s) levelModulus) :=
+    LevelPlaces.ofFamilyAndFinset chosen ψ.Q (h_apart ψ)
+  let unram (pair : CriticalPair (P.E s) allowed pointUpper weightUpper)
+      (ψ : TameChar (P.E s) levelModulus) :=
+    pair.mul_tamePart_eq_one_of_subset ψ (level ψ) h_chosen.symm.subset
+      (fun v hv ↦ ⟨⟨v, hv⟩, rfl⟩)
+  let A := q.integralAlgebraicPartAtLevel hq .one (level .one) (unram q .one) generator M f order
+  let form (ψ : TameChar (P.E s) levelModulus) :=
+    p.normalizedPairLiftAtLevel hp ψ (level ψ) (unram p ψ) generator
   have h_unram (ψ : TameChar (P.E s) levelModulus) (w : FinPlace (P.E s))
       (hw : w ∉ Set.range chosen ∪ ↑ψ.Q) : p.tamePart w * ψ.tamePart w = 1 :=
     unram p ψ w (by simpa [level, LevelPlaces.ofFamilyAndFinset] using hw)
@@ -166,8 +167,11 @@ lemma testFormReciprocalAtLevel_mul_ratio
   have h_Q : ϑ.normQ ≠ 0 := by simp [Finset.prod_eq_zero_iff]
   rw [ClassField.CriticalPair.algPartAtLevel_eq_norm_sq_div,
     ClassField.CriticalPair.algPartAtLevel_eq_norm_sq_div] at h_ratio
-  rw [h_ratio]
-  simp only [G, h_one, one_pow, Nat.cast_one, div_one, ThetaLift.testFormReciprocal_one]
+  have h_reciprocal (ψ : TameChar (P.E s) levelModulus) :
+      p.normalizedTestFormReciprocal hp hq chosen h_apart h_chosen generator M f order c ψ =
+        ThetaLift.testFormReciprocal (ψ.normQ ^ (card n - 1)) A c (form ψ) := rfl
+  rw [h_reciprocal ϑ, h_reciprocal .one, h_ratio]
+  simp only [h_one, one_pow, Nat.cast_one, div_one, ThetaLift.testFormReciprocal_one]
   simpa only [form, Nat.cast_pow] using
     ThetaLift.testFormReciprocal_mul_normSqRatio (pow_ne_zero _ h_Q) A c h_form
 

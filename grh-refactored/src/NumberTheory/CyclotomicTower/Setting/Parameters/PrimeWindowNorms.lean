@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.PrimesInLogWindow
+public import NumberTheory.DirichletL.PrimesInLogWindow
 public import NumberTheory.CyclotomicTower.Setting.Parameters.SparsePlacesAndLevelBounds
 
 /-!

@@ -1,11 +1,14 @@
 module
 
 public import MainProof.Data.FirstTriangleLift
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import KeyTheorems.ChainVolume.ChainDeterminants.GridTriangleModuli
 public import MainProof.Data.CriticalPairs
-public import MainProof.Data.ChosenResidueGroupOrders
 public import MainProof.Data.TriangleLifts
+public import MainProof.Data.Defs
+public import MainProof.Data.GridPathData
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Arithmetic data for the standard grid triangles

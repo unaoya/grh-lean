@@ -86,31 +86,28 @@ variable {E n I : Type} [Field E] [CMType E] [WeilData E]
   (h_unram : ∀ (ϑ : ClassField.TameChar E levelModulus) (w : FinPlace E),
     w ∉ Set.range chosen ∪ ↑ϑ.Q → p.tamePart w * ϑ.tamePart w = 1)
 
+local notation "atChosen" => p.lValueDataAtChosenPlaces H chosen h_apart h_unram
+
 /-- Twists of a critical pair with common chosen places have the same nonzero norm factor.
 Their unscaled squared norms are this factor times the partial L-value of the inverse
 character and a power of the norm of the twist modulus. -/
-lemma pairLiftNormFactorAt_spec :
-    let X (ϑ : ClassField.TameChar E levelModulus) :=
-      ClassField.CriticalPair.lValueData H ϑ
-        (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (h_apart ϑ))
-        (fun w hw ↦ h_unram ϑ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    let C := (X .one).pairLiftNormFactor
-    C ≠ 0 ∧ ∀ ϑ, (‖(X ϑ).pairLift‖ : ℂ) ^ 2 =
-      C * (p.character * ϑ.toAutChar)⁻¹.L (Set.range chosen ∪ ↑ϑ.Q) p.z *
+lemma norm_sq_pairLift_eq_mul_inverseL_of_chosenPlaces :
+    (atChosen .one).pairLiftNormFactor ≠ 0 ∧
+      ∀ ϑ, (‖(atChosen ϑ).pairLift‖ : ℂ) ^ 2 =
+        (atChosen .one).pairLiftNormFactor * (p.character * ϑ.toAutChar)⁻¹.L (Set.range chosen ∪ ↑ϑ.Q) p.z *
         ϑ.normQ ^ (card n - 1) := by
-  intro X C
   have h_volume : pairLiftVolumeFactor E n ≠ 0 :=
-    ((X .one).inner_pairLift_self_eq_L H.1.symm H.2).1
-  have hC : (X .one).pairLiftNormFactor ≠ 0 := by
+    ((atChosen .one).inner_pairLift_self_eq_L H.1.symm H.2).1
+  have hC : (atChosen .one).pairLiftNormFactor ≠ 0 := by
     simp [LValueData.pairLiftNormFactor, h_volume, ne_of_gt, -card_pi,
       Finset.prod_eq_zero_iff, sub_eq_zero]
   refine ⟨hC, fun ϑ ↦ ?_⟩
-  have h_inner : inner ℂ (X ϑ).pairLift (X ϑ).pairLift =
-      (X .one).pairLiftNormFactor * (p.character * ϑ.toAutChar)⁻¹.L (X ϑ).places p.z *
+  have h_inner : inner ℂ (atChosen ϑ).pairLift (atChosen ϑ).pairLift =
+      (atChosen .one).pairLiftNormFactor * (p.character * ϑ.toAutChar)⁻¹.L (atChosen ϑ).places p.z *
         (∏ w : ϑ.Q, FinPlace.q w.val : ℕ) ^ (card n - 1) :=
-    ((X ϑ).inner_pairLift_self_eq_L H.1.symm H.2).2
-  have h_places : (X ϑ).places = Set.range chosen ∪ ↑ϑ.Q := by
-    simp [X, LevelPlaces.ofFamilyAndFinset]
+    ((atChosen ϑ).inner_pairLift_self_eq_L H.1.symm H.2).2
+  have h_places : (atChosen ϑ).places = Set.range chosen ∪ ↑ϑ.Q := by
+    simp [LevelPlaces.ofFamilyAndFinset]
   rw [← h_places]
   simp only [ClassField.TameChar.normQ_eq_prod_places]
   exact (inner_self_eq_norm_sq_to_K _).symm.trans h_inner
@@ -128,31 +125,28 @@ variable {P : Parameters} {s levelModulus pointUpper : ℕ} {weightUpper : ℝ}
   (h_unram : ∀ (ϑ : ClassField.TameChar (P.E s) levelModulus) (w : FinPlace (P.E s)),
     w ∉ Set.range chosen ∪ ↑ϑ.Q → p.tamePart w * ϑ.tamePart w = 1)
 
+local notation "atChosen" => p.lValueDataAtChosenPlaces H chosen h_apart h_unram
+
 /-- For twists of a critical pair with common chosen places, the algebraic part is the
 partial L-value times a single nonzero factor when the lift normalization is nonzero. -/
-theorem normalizedLiftNormFactorAt_spec (πM : ℂ)
+theorem algPartAtLevel_eq_mul_L_of_chosenPlaces (πM : ℂ)
     (h_scale : p.liftNormalization (s := s) πM (card n) ≠ 0) :
-    let X (ϑ : ClassField.TameChar (P.E s) levelModulus) :=
-      ClassField.CriticalPair.lValueData H ϑ
-        (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (h_apart ϑ))
-        (fun w hw ↦ h_unram ϑ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    let A := (X .one).normalizedLiftNormFactor (p.liftNormalization (s := s) πM (card n))
-    A ≠ 0 ∧ ∀ ϑ,
-      p.algPartAtLevel H ϑ (X ϑ).toLevelPlaces (X ϑ).unramified πM =
-        A * (p.character * ϑ.toAutChar).L (Set.range chosen ∪ ↑ϑ.Q) p.z := by
-  intro X A
+    (atChosen .one).normalizedLiftNormFactor (p.liftNormalization (s := s) πM (card n)) ≠ 0 ∧
+      ∀ ϑ, p.algPartAtLevel H ϑ (atChosen ϑ).toLevelPlaces (atChosen ϑ).unramified πM =
+        (atChosen .one).normalizedLiftNormFactor (p.liftNormalization (s := s) πM (card n)) *
+          (p.character * ϑ.toAutChar).L (Set.range chosen ∪ ↑ϑ.Q) p.z := by
   let scale := p.liftNormalization (s := s) πM (card n)
-  obtain ⟨hC, h_norm_sq⟩ := pairLiftNormFactorAt_spec H chosen h_apart h_unram
+  obtain ⟨hC, h_norm_sq⟩ := norm_sq_pairLift_eq_mul_inverseL_of_chosenPlaces H chosen h_apart h_unram
   have h_norm : (‖scale‖ : ℂ) ≠ 0 := by
     exact_mod_cast norm_ne_zero_iff.mpr h_scale
   refine ⟨mul_ne_zero (pow_ne_zero _ h_norm) hC, fun ϑ ↦ ?_⟩
   have h_level : (ϑ.normQ : ℂ) ≠ 0 := by simp [Finset.prod_eq_zero_iff]
-  calc p.algPartAtLevel H ϑ (X ϑ).toLevelPlaces (X ϑ).unramified πM
-      = ‖scale‖ ^ 2 * (‖(X ϑ).pairLift‖ ^ 2 / ϑ.normQ ^ (card n - 1)) := by
+  calc p.algPartAtLevel H ϑ (atChosen ϑ).toLevelPlaces (atChosen ϑ).unramified πM
+      = ‖scale‖ ^ 2 * (‖(atChosen ϑ).pairLift‖ ^ 2 / ϑ.normQ ^ (card n - 1)) := by
         rw [ClassField.CriticalPair.algPartAtLevel_eq_norm_sq_div,
           ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul, norm_smul,
           Complex.ofReal_mul, mul_pow, mul_div_assoc]
-    _ = ‖scale‖ ^ 2 * (X .one).pairLiftNormFactor *
+    _ = ‖scale‖ ^ 2 * (atChosen .one).pairLiftNormFactor *
         (p.character * ϑ.toAutChar).L (Set.range chosen ∪ ↑ϑ.Q) p.z := by
         rw [h_norm_sq, (p.hasWeight.mul ϑ.hasWeight).L_inv (h_unram ϑ),
           mul_div_cancel_right₀ _ (pow_ne_zero _ h_level), ← mul_assoc]
@@ -162,12 +156,9 @@ the twisted critical character is nonzero if its scale is nonzero. -/
 theorem normalizedPairLiftAtLevel_ne_zero (πM : ℂ)
     (h_scale : p.liftNormalization (s := s) πM (card n) ≠ 0) (h_chosen : Set.range chosen = allowed)
     (ϑ : ClassField.TameChar (P.E s) levelModulus) :
-    let X := ClassField.CriticalPair.lValueData H ϑ
-      (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (h_apart ϑ))
-      (fun w hw ↦ h_unram ϑ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    p.normalizedPairLiftAtLevel H ϑ X.toLevelPlaces X.unramified πM ≠ 0 := by
-  intro X h_zero
-  obtain ⟨hA_ne, hA⟩ := normalizedLiftNormFactorAt_spec H chosen h_apart h_unram πM h_scale
+    p.normalizedPairLiftAtLevel H ϑ (atChosen ϑ).toLevelPlaces (atChosen ϑ).unramified πM ≠ 0 := by
+  intro h_zero
+  obtain ⟨hA_ne, hA⟩ := algPartAtLevel_eq_mul_L_of_chosenPlaces H chosen h_apart h_unram πM h_scale
   have h_value := hA ϑ
   rw [ClassField.CriticalPair.algPartAtLevel, h_zero, norm_zero, Complex.ofReal_zero, zero_pow (by decide : 2 ≠ 0),
     zero_div, h_chosen] at h_value
@@ -181,11 +172,7 @@ lemma integralAlgebraicPartAtLevel_ne_zero
     (πM : ℂ) (h_scale : p.liftNormalization (s := s) πM (card n) ≠ 0)
     (h_chosen : Set.range chosen = allowed) (ϑ : ClassField.TameChar (P.E s) levelModulus)
     (M f A : ℕ) [NeZero M] [NeZero P.d] [NeZero A] :
-    let X := ClassField.CriticalPair.lValueData H ϑ
-      (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (h_apart ϑ))
-      (fun w hw ↦ h_unram ϑ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    p.integralAlgebraicPartAtLevel H ϑ X.toLevelPlaces X.unramified πM M f A ≠ 0 := by
-  intro X
+    p.integralAlgebraicPartAtLevel H ϑ (atChosen ϑ).toLevelPlaces (atChosen ϑ).unramified πM M f A ≠ 0 := by
   rw [ClassField.CriticalPair.integralAlgebraicPartAtLevel,
     ClassField.CriticalPair.algPartAtLevel_eq_norm_sq_div]
   exact mul_ne_zero (p.cast_groupOrder_mul_liftDenominator_sq_ne_zero M f P.d A)
@@ -199,15 +186,12 @@ when the chosen places are exactly the allowed places of the pair. -/
 theorem ratio_eq_algPartAtLevel_div (πM : ℂ)
     (h_scale : p.liftNormalization (s := s) πM (card n) ≠ 0) (h_chosen : Set.range chosen = allowed)
     (ϑ : ClassField.TameChar (P.E s) levelModulus) :
-    let X (χ : ClassField.TameChar (P.E s) levelModulus) :=
-      ClassField.CriticalPair.lValueData H χ
-        (LevelPlaces.ofFamilyAndFinset chosen χ.Q (h_apart χ))
-        (fun w hw ↦ h_unram χ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    let F (χ : ClassField.TameChar (P.E s) levelModulus) :=
-      p.algPartAtLevel H χ (X χ).toLevelPlaces (X χ).unramified πM
-    p.ratio ϑ = F ϑ / F .one := by
-  intro X F
-  obtain ⟨hA_ne, hA⟩ := normalizedLiftNormFactorAt_spec H chosen h_apart h_unram πM h_scale
+    p.ratio ϑ =
+      p.algPartAtLevel H ϑ (atChosen ϑ).toLevelPlaces (atChosen ϑ).unramified πM /
+        p.algPartAtLevel H .one (atChosen .one).toLevelPlaces (atChosen .one).unramified πM := by
+  let F (χ : ClassField.TameChar (P.E s) levelModulus) :=
+    p.algPartAtLevel H χ (atChosen χ).toLevelPlaces (atChosen χ).unramified πM
+  obtain ⟨hA_ne, hA⟩ := algPartAtLevel_eq_mul_L_of_chosenPlaces H chosen h_apart h_unram πM h_scale
   have h_pos (χ : ClassField.TameChar (P.E s) levelModulus) : 0 < F χ := by
     have h_lift := normalizedPairLiftAtLevel_ne_zero H chosen h_apart h_unram πM h_scale h_chosen χ
     exact χ.norm_sq_div_normQ_pow_pos h_lift (card n - 1)
@@ -226,24 +210,23 @@ theorem ratio_eq_algPartAtLevel_div (πM : ℂ)
 
 /-- The integral multiple of the algebraic part at a common chosen level is the partial
 L-value of the inverse character times one nonzero factor, independent of the twist. -/
-theorem integralLiftNormFactorAt_spec (πM : ℂ) (M f A : ℕ)
+theorem integralAlgebraicPartAtLevel_eq_mul_inverseL_of_chosenPlaces (πM : ℂ) (M f A : ℕ)
     (h_scale : p.liftNormalization (s := s) πM (card n) ≠ 0)
     (h_clear : ((A * p.liftDenominator M f P.d ^ 2 : ℕ) : ℂ) ≠ 0) :
-    let X (ϑ : ClassField.TameChar (P.E s) levelModulus) :=
-      ClassField.CriticalPair.lValueData H ϑ
-        (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (h_apart ϑ))
-        (fun w hw ↦ h_unram ϑ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
-    let C := (X .one).integralLiftNormFactor (p.liftNormalization (s := s) πM (card n))
-      A (p.liftDenominator M f P.d)
-    C ≠ 0 ∧ ∀ ϑ,
-      p.integralAlgebraicPartAtLevel H ϑ (X ϑ).toLevelPlaces (X ϑ).unramified πM M f A =
-        C * (p.character * ϑ.toAutChar)⁻¹.L (Set.range chosen ∪ ↑ϑ.Q) p.z := by
-  intro X C
-  obtain ⟨h_norm_ne, h_norm⟩ := normalizedLiftNormFactorAt_spec H chosen h_apart h_unram πM h_scale
+    (atChosen .one).integralLiftNormFactor (p.liftNormalization (s := s) πM (card n))
+        A (p.liftDenominator M f P.d) ≠ 0 ∧
+      ∀ ϑ, p.integralAlgebraicPartAtLevel H ϑ (atChosen ϑ).toLevelPlaces
+          (atChosen ϑ).unramified πM M f A =
+        (atChosen .one).integralLiftNormFactor (p.liftNormalization (s := s) πM (card n))
+          A (p.liftDenominator M f P.d) * (p.character * ϑ.toAutChar)⁻¹.L
+            (Set.range chosen ∪ ↑ϑ.Q) p.z := by
+  obtain ⟨h_norm_ne, h_norm⟩ := algPartAtLevel_eq_mul_L_of_chosenPlaces H chosen h_apart h_unram πM h_scale
   refine ⟨mul_ne_zero h_clear h_norm_ne, fun ϑ ↦ ?_⟩
-  dsimp only [C, LValueData.integralLiftNormFactor]
+  dsimp only [LValueData.integralLiftNormFactor]
   rw [ClassField.CriticalPair.integralAlgebraicPartAtLevel, h_norm ϑ,
     (p.hasWeight.mul ϑ.hasWeight).L_inv (h_unram ϑ), mul_assoc]
+
+alias integralLiftNormFactorAt_spec := integralAlgebraicPartAtLevel_eq_mul_inverseL_of_chosenPlaces
 
 end Normalization
 

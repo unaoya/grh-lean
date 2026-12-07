@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.Analytic.ZeroSymmetry
+public import NumberTheory.DirichletL.ZeroSymmetry
 public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
 
 /-!

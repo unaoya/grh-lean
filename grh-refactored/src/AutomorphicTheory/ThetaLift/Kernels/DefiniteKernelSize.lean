@@ -17,7 +17,7 @@ polynomial inputs on polydiscs, using the normalization in
 
 ## Main definitions and results
 
-* `ThetaLift.Rows.IsModKernelScale`, `ThetaLift.Rows.modKernelScale_spec`: after one
+* `ThetaLift.Rows.IsModKernelScale`, `ThetaLift.Rows.isModKernelScale_modKernelScaleAt`: after one
   normalising constant, kernels with `p`-integral input are `p`-integral and, under bounds on the
   sizes of the input, their conjugates are bounded.
 
@@ -197,17 +197,25 @@ lemma IsModKernelScale.norm_map_le {P : Parameters} {s δ d : ℕ} {c : ℂ}
       hc.norm_map_le_of_polydisc ha hb hA hQ σ hρ hB g h
     _ ≤ _ := by gcongr
 
-/-- The normalization is nonzero, clears denominators and satisfies the bound with the actual
-residue and jet factors. -/
-lemma modKernelScale_spec (L N : Type) [Fintype L] [DecidableEq L] [Fintype N]
-    [DecidableEq N] (P : Parameters) (s δ d : ℕ) (hδ : δ ≠ 0) :
-    let c := modKernelScaleAt P s δ d L N
-    c ≠ 0 ∧ IsModKernelScale L N P s δ d c := by
-  refine ⟨modKernelScaleAt_ne_zero L N P hδ, ?_, ?_⟩
+/-- The normalization clears denominators and satisfies the bound with the actual residue
+and jet factors. -/
+lemma isModKernelScale_modKernelScaleAt (L N : Type)
+    [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
+    (P : Parameters) (s δ d : ℕ) (hδ : δ ≠ 0) :
+    IsModKernelScale L N P s δ d (modKernelScaleAt P s δ d L N) := by
+  constructor
   · intro a b ea eb ψ ψ' 𝔪 Ψ Q
     exact norm_modKernelScaleAt_mul_modKernelStdSpace_le_one hδ
   · intro a b ea eb ψ ψ' 𝔪 Ψ Q ha hb A hA hQ σ ρ B hρ hB g h
     exact norm_map_modKernelScaleAt_mul_modKernelStdSpace_le ha hb hA hQ σ hρ hB g h
+
+
+/-- The normalization is nonzero and satisfies the denominator and size bounds. -/
+lemma modKernelScale_spec (L N : Type) [Fintype L] [DecidableEq L] [Fintype N]
+    [DecidableEq N] (P : Parameters) (s δ d : ℕ) (hδ : δ ≠ 0) :
+    modKernelScaleAt P s δ d L N ≠ 0 ∧
+      IsModKernelScale L N P s δ d (modKernelScaleAt P s δ d L N) :=
+  ⟨modKernelScaleAt_ne_zero L N P hδ, isModKernelScale_modKernelScaleAt L N P s δ d hδ⟩
 
 
 end ThetaLift.Rows

@@ -3,6 +3,9 @@ module
 public import MainProof.Data.Parameters
 public import MainProof.Data.LiftRanks
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.TargetParameter
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Gap bounds for the target parameter

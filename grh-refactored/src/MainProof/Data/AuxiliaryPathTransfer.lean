@@ -4,6 +4,11 @@ public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
 public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
 public import KeyTheorems.ChainVolume.GridPaths.BlockInsertionWeights
 public import KeyTheorems.ChainVolume.PeriodAssembly.FirstToLastPeriodTransfer
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Transfer to the normalized last-path period

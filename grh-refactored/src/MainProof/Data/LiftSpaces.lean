@@ -1,6 +1,7 @@
 module
 
 public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Standard spaces at the last lift stage

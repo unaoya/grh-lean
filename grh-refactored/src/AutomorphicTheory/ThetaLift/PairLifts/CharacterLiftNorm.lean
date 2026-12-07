@@ -88,6 +88,18 @@ protected abbrev lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameChar E le
   one_lt_card := by lia
   unramified := h_unramified
 
+/-- The lift data for a twist at the level formed by the chosen places and the twist support. -/
+protected abbrev lValueDataAtChosenPlaces (p : CriticalPair E allowed pointUpper weightUpper)
+    {I : Type} [Fintype I] (H : p.HasLiftRank n) (chosen : I → FinPlace E)
+    (h_apart : ∀ ϑ : ClassField.TameChar E levelModulus,
+      IsConjApart (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace E)))
+    (h_unram : ∀ (ϑ : ClassField.TameChar E levelModulus) (w : FinPlace E),
+      w ∉ Set.range chosen ∪ ↑ϑ.Q → p.tamePart w * ϑ.tamePart w = 1)
+    (ϑ : ClassField.TameChar E levelModulus) : LValueData E n :=
+  ClassField.CriticalPair.lValueData H ϑ
+    (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (h_apart ϑ))
+    (fun w hw ↦ h_unram ϑ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw))
+
 end ClassField.CriticalPair
 
 namespace ClassField.CriticalPair

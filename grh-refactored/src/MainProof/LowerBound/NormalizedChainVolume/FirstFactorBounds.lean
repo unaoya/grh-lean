@@ -2,6 +2,11 @@ module
 
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinateIntegrality
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-! # Standard first-factor bounds for the comparison -/
 

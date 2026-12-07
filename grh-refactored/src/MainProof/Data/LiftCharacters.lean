@@ -1,8 +1,10 @@
 module
 
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.LevelMChosenPlaces
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftCharacters
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.Weights
 
 /-! # The automorphic characters of the lifts -/
 

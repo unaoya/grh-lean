@@ -1,26 +1,32 @@
 module
 
-public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.PrimeLosses
 public import AutomorphicTheory.AutomorphicForm.Spaces.ProjectedPoincare
 public import MainProof.Data.RowChainLift
 public import MainProof.Data.PoincareMap
 public import MainProof.Data.GoodProjection
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import MainProof.Data.LevelPrimes
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 public import MainProof.Data.RamificationProjection
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.GridNodes
+public import MainProof.Data.PrincipalForms
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.WeightParameters
 
 /-!
 # The projected Poincaré map

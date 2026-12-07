@@ -11,21 +11,17 @@ public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAction
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.ExchangeModuli
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalHeckeActions
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
-public import MainProof.Data.ChosenResidueGroupOrders
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
-public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import MainProof.Data.RowIndices
@@ -38,13 +34,13 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Scala
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.Scales
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
@@ -62,6 +58,12 @@ public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import MainProof.Data.TwistGoodLifts
 public import KeyTheorems.ChainVolume.ChainDeterminants.RallisProductDeterminant
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.GridNodes
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
 
 /-! # The stage pairings and determinants of the good lifts -/
 
@@ -150,7 +152,7 @@ private theorem det_heckeOnGood_eq [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)
     [hs' : ∀ v : D.Φ, (toHCParam s' (D.paramW v)).HasGap D.gap] (T : D.heckeAlgebra) :
     (D.heckeOnGood V T).det = (D.heckeOnGood V' T).det := by
   classical
-  exact AutomorphicForm.det_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
+  apply AutomorphicForm.det_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
     (C := D.ChosenPlace) (B := D.halfGap) (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
     D.f_even D.nat_le_of_hasLogBound V V' D.paramW
     (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 500 * D.r ^ 3 ≤ D.halfGap))

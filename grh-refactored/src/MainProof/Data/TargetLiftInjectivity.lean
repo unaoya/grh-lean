@@ -4,6 +4,8 @@ public import MainProof.Data.TargetTwistedLattice
 import MainProof.Data.StandardGridTriangles
 import MainProof.Data.TargetWeylDimension
 import KeyTheorems.ChainVolume.ChainDeterminants.ChainGramForms
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.PrimeLosses
 
 /-! # Injectivity of the target lift -/
 

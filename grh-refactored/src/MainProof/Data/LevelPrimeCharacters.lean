@@ -1,15 +1,18 @@
 module
 
-public import MainProof.Data.GeneratorPlaces
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelPrimeCharacters
 public import MainProof.Data.LiftCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.InducedLevelPrimePlaces
 public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.DiagonalPoints
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 import MainProof.Data.LiftRanks
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.LevelPrimes
 
 /-!
 # Points at the level prime and values of lift characters

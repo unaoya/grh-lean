@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.ThetaLift.Weil.InclusionPointDatum
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
-public import AutomorphicTheory.Weil.DualPair.LevelModulus
+public import AutomorphicTheory.Weil.DualPair.TwistLevelNorm
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.ThetaLift.Chains.LiftCharacters
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
@@ -64,12 +64,11 @@ lemma pairWeil_inclusionPointDatum_eq_residueDetCharRatio_smul
 vacuum. If `π` lies in the product of the chosen primes, the support and the coefficient
 denominator are measured using `π`, away from the product of the norms of the twist places.
 The sum of the absolute values of the conjugates of the coefficients is at most one. -/
-lemma isAdmissibleCombination_inclusionPointDatum
+lemma isAdmissibleCombination_inclusionPointDatum_at_twistNorm
     {π : 𝓞 E} (hπ : π ∈ ∏ i : L.ChosenIndex, (L.chosenPlace i).asIdeal) (p : Prop) :
-    let q := ∏ i : L.TwistIndex, (L.twistPlace i).q
     IsAdmissibleCombination
       (fun x : n' × n → 𝔸f E ↦ (S.hom T).finHeisenbergOp x (S.hom T).vacElem)
-      (translations (n' × n) q (star (algebraMap (𝓞 E) (Ô E) π : 𝔸f E))) q
+      (translations (n' × n) L.twistNorm (star (algebraMap (𝓞 E) (Ô E) π : 𝔸f E))) L.twistNorm
       (Ideal.absNorm (Ideal.span {π}) ^ Fintype.card (n' × n)) p 1
       (inclusionPointDatum S T (L.levelModulus 1) incl : 𝒮 (S.hom T)) := by
   let 𝔪 := L.levelModulus 1
@@ -82,8 +81,7 @@ lemma isAdmissibleCombination_inclusionPointDatum
     simp [Ψ]
   have h_datum : (inclusionPointDatum S T (L.levelModulus 1) incl : 𝒮 (S.hom T)) =
       (S.hom T).schrodingerOp 𝔪.places (𝔪.liftFn Ψ) (S.hom T).vacElem := rfl
-  dsimp only
-  rw [h_datum]
+  rw [h_datum, L.twistNorm_eq_prod]
   exact isAdmissibleCombination_schrodingerOp _ _ (L.mul_twistNorm_mem_levelModulus hπ)
     (fun x ↦ by simp [Ψ, Pi.single_apply, ite_mem]) (fun _ ↦ hΨ_size)
     (UnitaryGroups.Space.projOn_vacElem (S.hom T))
@@ -91,6 +89,51 @@ lemma isAdmissibleCombination_inclusionPointDatum
 /-- Moving an inclusion datum by finite points that are integral away from the twist places
 preserves its admissible expansion in translates of the vacuum. The coefficient bound is required
 only under `p`, which implies that the product of the twist norms is one. -/
+lemma isAdmissibleCombination_liftWeilFin_inclusionPointDatum_at_twistNorm
+    {χ : AutChar E} {e : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (hχ : χ.HasWeight e ψ) {π : 𝓞 E} (hπ : π ∈ ∏ i : L.ChosenIndex, (L.chosenPlace i).asIdeal)
+    {p : Prop} {x : Gf E n} {y : Gf E n'} :
+    (p → L.twistNorm = 1) →
+    x ∈ localLevel n {w : FinPlace E | ↑L.twistNorm ∉ w.asIdeal} →
+    y ∈ localLevel n' {w : FinPlace E | ↑L.twistNorm ∉ w.asIdeal} →
+    IsAdmissibleCombination
+      (fun z : n' × n → 𝔸f E ↦ (S.hom T).finHeisenbergOp z (S.hom T).vacElem)
+      (translations (n' × n) L.twistNorm (star (algebraMap (𝓞 E) (Ô E) π : 𝔸f E))) L.twistNorm
+      (Ideal.absNorm (Ideal.span {π}) ^ Fintype.card (n' × n)) p 1
+      (liftWeilFin χ (x, y) (inclusionPointDatum S T (L.levelModulus 1) incl) : 𝒮 (S.hom T)) := by
+  intro hq hx hy
+  let V := S.hom T
+  let pair : UnitaryGroups.G E s × UnitaryGroups.G E t := ((1, x), (1, y))
+  let g : Gf E (n' × n) := (G.onHom pair).2
+  let c : ℂ := pairChar (rankTwist χ n) (rankTwist χ n') pair
+  let datum := inclusionPointDatum S T (L.levelModulus 1) incl
+  -- The action is the determinant character times the Weil action on the space of maps.
+  have h_act : (liftWeilFin χ (x, y) datum : 𝒮 V) = c • V.ω (1, g) datum := by
+    rw [← G.onHom_fin]
+    rfl
+  have hg : g ∈ localLevel _ {w : FinPlace E | ↑L.twistNorm ∉ w.asIdeal} :=
+    fun w hw ↦ G.onHom_atPlace_mem (hx w hw) (hy w hw)
+  have hc_int : c ∈ integralAway L.twistNorm := fun l _ hl ι ↦ by
+    simp [c, pair, hχ.hasWeight_rankTwist.norm_apply_detFin_eq_one,
+      localLevel_le_integralAbove_of_coprime hl hx, localLevel_le_integralAbove_of_coprime hl hy]
+  have hc_size (σ : ℂ ≃+* ℂ) : ‖σ c‖ ≤ 1 := by
+    simp [c, pair, hχ.hasWeight_rankTwist.norm_map_eq_one, funext_iff]
+  let A := translations (n' × n) L.twistNorm (star (algebraMap (𝓞 E) (Ô E) π : 𝔸f E))
+  have h_term (z : n' × n → 𝔸f E) (hz : z ∈ A) :
+      IsAdmissibleCombination (fun u ↦ V.finHeisenbergOp u V.vacElem) A L.twistNorm 1 p 1
+        (V.ω (1, g) (V.finHeisenbergOp z V.vacElem)) :=
+    isAdmissibleCombination_weil_of_mem_localLevel V hg (star_mem_Ô (coe_mem_Ô _)) hz
+      fun hp ↦ by simp [hq hp]
+  have h_expansion := isAdmissibleCombination_inclusionPointDatum_at_twistNorm S T L incl hπ p
+  have h_moved : IsAdmissibleCombination (fun u ↦ V.finHeisenbergOp u V.vacElem) A L.twistNorm
+      (Ideal.absNorm (Ideal.span {π}) ^ Fintype.card (n' × n)) p 1 (V.ω (1, g) datum) :=
+    (h_expansion.map (V.ω (1, g)).toLinearMap).bind 1 1 h_term
+      (mul_one _).dvd fun _ ↦ by simp
+  rw [h_act]
+  exact h_moved.smul hc_int fun _ ↦ hc_size
+
+/-- The translated inclusion datum admits the vacuum expansion with the twist-place product
+written as a product of residue field sizes. -/
 lemma isAdmissibleCombination_liftWeilFin_inclusionPointDatum
     {χ : AutChar E} {e : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     (hχ : χ.HasWeight e ψ) {π : 𝓞 E} (hπ : π ∈ ∏ i : L.ChosenIndex, (L.chosenPlace i).asIdeal)
@@ -104,38 +147,9 @@ lemma isAdmissibleCombination_liftWeilFin_inclusionPointDatum
       (translations (n' × n) q (star (algebraMap (𝓞 E) (Ô E) π : 𝔸f E))) q
       (Ideal.absNorm (Ideal.span {π}) ^ Fintype.card (n' × n)) p 1
       (liftWeilFin χ (x, y) (inclusionPointDatum S T (L.levelModulus 1) incl) : 𝒮 (S.hom T)) := by
-  dsimp only
-  set q := ∏ i : L.TwistIndex, (L.twistPlace i).q
-  intro hq hx hy
-  let V := S.hom T
-  let pair : UnitaryGroups.G E s × UnitaryGroups.G E t := ((1, x), (1, y))
-  let g : Gf E (n' × n) := (G.onHom pair).2
-  let c : ℂ := pairChar (rankTwist χ n) (rankTwist χ n') pair
-  let datum := inclusionPointDatum S T (L.levelModulus 1) incl
-  -- The action is the determinant character times the Weil action on the space of maps.
-  have h_act : (liftWeilFin χ (x, y) datum : 𝒮 V) = c • V.ω (1, g) datum := by
-    rw [← G.onHom_fin]
-    rfl
-  have hg : g ∈ localLevel _ {w : FinPlace E | ↑q ∉ w.asIdeal} :=
-    fun w hw ↦ G.onHom_atPlace_mem (hx w hw) (hy w hw)
-  have hc_int : c ∈ integralAway q := fun l _ hl ι ↦ by
-    simp [c, pair, hχ.hasWeight_rankTwist.norm_apply_detFin_eq_one,
-      localLevel_le_integralAbove_of_coprime hl hx, localLevel_le_integralAbove_of_coprime hl hy]
-  have hc_size (σ : ℂ ≃+* ℂ) : ‖σ c‖ ≤ 1 := by
-    simp [c, pair, hχ.hasWeight_rankTwist.norm_map_eq_one, funext_iff]
-  let A := translations (n' × n) q (star (algebraMap (𝓞 E) (Ô E) π : 𝔸f E))
-  have h_term (z : n' × n → 𝔸f E) (hz : z ∈ A) :
-      IsAdmissibleCombination (fun u ↦ V.finHeisenbergOp u V.vacElem) A q 1 p 1
-        (V.ω (1, g) (V.finHeisenbergOp z V.vacElem)) :=
-    isAdmissibleCombination_weil_of_mem_localLevel V hg (star_mem_Ô (coe_mem_Ô _)) hz
-      fun hp ↦ by simp [hq hp]
-  have h_expansion := isAdmissibleCombination_inclusionPointDatum S T L incl hπ p
-  have h_moved : IsAdmissibleCombination (fun u ↦ V.finHeisenbergOp u V.vacElem) A q
-      (Ideal.absNorm (Ideal.span {π}) ^ Fintype.card (n' × n)) p 1 (V.ω (1, g) datum) :=
-    (h_expansion.map (V.ω (1, g)).toLinearMap).bind 1 1 h_term
-      (mul_one _).dvd fun _ ↦ by simp
-  rw [h_act]
-  exact h_moved.smul hc_int fun _ ↦ hc_size
+  simpa only [L.twistNorm_eq_prod] using
+    (isAdmissibleCombination_liftWeilFin_inclusionPointDatum_at_twistNorm
+      S T L incl hχ hπ (p := p) (x := x) (y := y))
 
 /-- The principal level at the places of the inclusion datum fixes that datum in the
 finite Weil representation for a character with the prescribed unramified tame part. -/

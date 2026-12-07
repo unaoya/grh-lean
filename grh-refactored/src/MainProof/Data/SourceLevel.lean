@@ -1,13 +1,11 @@
 module
 
-public import MainProof.Data.LevelPrimes
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import MainProof.Data.ChosenLevel
 public import AutomorphicTheory.AutomorphicForm.General.LastRowCongruence
-public import MainProof.Data.ChosenResidueGroupOrders
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
@@ -15,9 +13,7 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.RowIndices
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
@@ -26,6 +22,9 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.LiftTowerGrading
 public import AutomorphicTheory.AutomorphicForm.General.GluedLevel
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
 
 /-!
 # Levels of the source spaces

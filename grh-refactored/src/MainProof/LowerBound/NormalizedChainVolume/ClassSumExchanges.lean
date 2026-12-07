@@ -5,7 +5,7 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -23,11 +23,18 @@ public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
 public import MainProof.Data.CriticalPairs
 public import MainProof.Data.ComparisonData
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Defs
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Weights
 
 /-!
 # Three exchanges for the comparison operator
 
-Successive exchanges identify the comparison integral with the carrier form.
+The standard data specify the three critical pairs, their twisted Hecke product, and the
+kernel and class sum used in the third exchange. The general exchange identities are in
+`KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges`.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
@@ -102,12 +109,10 @@ noncomputable abbrev exchangePair : Option ℤˣ → D.CriticalPair :=
     D.two_le_m (private_decl% mainPairPoint_le_t D)
     (private_decl% add_mainPairPoint_le_liftWeight j) (private_decl% liftWeight_le_four_mul_b j)
 
-/-- The product of the Hecke values for the three pairs `(ν, z)` of `exchangePair j`,
-twisted by `ϑ`. A twist consists of a character `ϑ.toAutChar` of U(1)(𝔸) with a tame part that is
-non-trivial at every place of its finite set of places `ϑ.Q`. The factor of a pair is the real
-number `Exchange.lValueProd` for the set of the chosen places and the places of `ϑ.Q`, the
-character `(ν χ')⁻¹` and the integer `z`. Here `χ'` is `ϑ.toAutChar` for the pair `none` and
-`ϑ.toAutChar ^ s` for the pair of sign `s`. -/
+/-- The product of the Hecke values for `D.exchangePair j` twisted by `ϑ`, valued in `ℂ`.
+Each factor uses `Exchange.lValueProd` with the places dividing `D.piM` and the places of `ϑ.Q`.
+The character in the factor for a pair `(ν, z)` is `(ν * χ')⁻¹`, where `χ'` is
+`ϑ.toAutChar` at `none` and `ϑ.toAutChar ^ s` at `some s`. -/
 noncomputable abbrev heckeValueProd (ϑ : ClassField.Twist D.E (D.M * D.N)) : ℂ :=
   Exchange.twistedThreePairHeckeProduct (allowed := {w : FinPlace D.E | w.Divides D.piM})
     (exchangePair j) ϑ.Q ϑ.toAutChar
@@ -119,16 +124,9 @@ namespace AdmissibleData
 /-!
 ## The third exchange
 
-The exchange identity for the spaces `W = E^{3m} ⊕ W'`, `V″` and `S`, summed over the classes of
-`E^{3m}`, equates a double class sum of kernels with the function `𝖥_i = traceDatumCarrierPeriod j i`, up to a
-number whose modulus depends on the twist only through Hecke values and norms. Here `V″` is the
-standard definite space on `(FirstFactorIndex D.RowIndex D.m j)`. The characters are `χ' = twistedChiMPow ϑ j`,
-`ν″ = firstFactorChar (D.liftChar ϑ j) D.t D.k j` and `ν♭ υ ^ m = carrierChar D.chiZero D.m D.t D.k D.gap j`, where `ν♭ = ν″ / χ'` does not depend on
-the twist.
-
-The datum of the left side becomes a product at a smaller level. This is stated for rows `w` modulo
-`ϖ²` of which the rows of `Λ` are combinations. For the rows of `Λ` stacked above `ϖ • 1`, the
-level `rowFixingLevel` is `J_Λ` and `columnDatum` is the datum `Ψ_Λ` on `W_j`.
+The standard third-exchange kernel uses the definite space on
+`FirstFactorIndex D.RowIndex D.m j`. Its class sum uses both `D.twistModulus ϑ 2` and
+`D.untwistedModulus 2`, with `ThetaLift.Rows.reduceToChosenModulusSq` reducing to the latter.
 -/
 
 
@@ -141,13 +139,11 @@ open NumberField (InfinitePlace)
 
 variable (ϑ : (ClassField.Twist D.E (D.M * D.N))) (j : D.LiftIndex)
 
-/-- The theta kernel of `(W, V″)` in the third exchange: `W = E^{3m} ⊕ W'`, and `V″` is the standard
-definite space on `(FirstFactorIndex D.RowIndex D.m j)`. The characters are `twistedChiMPow ϑ j * carrierChar D.chiZero D.m D.t D.k D.gap j` and
-`ν″ = firstFactorChar (D.liftChar ϑ j) D.t D.k j`, the character of the `j`-th lift times a power of υ; here
-`carrierChar D.chiZero D.m D.t D.k D.gap j` is `ν″ υ ^ m / twistedChiMPow ϑ j`, which is free of the twist. The datum is `Ψ`,
-and the polynomial is `stackedDetProd` of the constant rows `constantRows` of `i`, read through the
-bijection `(Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j) (rowRank_add_stage_eq_posRank_add_chainLength j))` between its column indices and the positive part of the basis. It is taken at
-the point `(h', g, 1, 1, h♭)` of `U(W)` and the point `h` of `U(V″)`. -/
+/-- The standard third-exchange theta kernel at `g`, `h'` and `h` with residue datum `Ψ`.
+Its characters are `ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar` times the carrier
+character, and `firstFactorChar` of the stage lift character. The determinant polynomial is
+formed from `i.rowChoice.rows` and the class basis matrix of `i.rowChoice.1`, with its positive
+columns relabelled by the signed basis equivalence. -/
 abbrev thirdExchangeKernel (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) (g : UnitaryGroups.G D.E (D.signsW j))
     (Ψ : Matrix (FirstFactorIndex D.RowIndex D.m j) ((CarrierIndex D.m) ⊕ (FirstFactorIndex D.RowIndex D.m j))
       (D.twistModulus ϑ 2).ResidueRing → ℂ)
@@ -164,9 +160,10 @@ abbrev thirdExchangeKernel (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Ex
     i.rowChoice.rows (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1)
     g i.rowChoice.classRep h' h
 
-/-- The left side of the third exchange: the class sum over `U(V″)` of the kernel with the datum
-`(x' x″) ↦ χ' (det x″) ψ^inv_Λ (x″⁻¹ x')`, summed over the classes `h'` of `E^{3m}` against the
-coefficients `carrierCoeff` at `h'`. -/
+/-- The left side of the third exchange at `g`, using the residue matrix `i.matrix`.
+The class sum for `thirdExchangeKernel` uses the twist character and its lifted residue
+character, reduced to the chosen modulus squared. The terms over the carrier classes are
+weighted by `carrierCoeff`. -/
 abbrev thirdExchangeLeftSide (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
   Exchange.thirdExchangeLeftSide D.m j
     (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar)

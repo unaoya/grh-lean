@@ -4,6 +4,8 @@ public import MainProof.Data.RowChainLift
 public import MainProof.Data.GoodProjection
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
 import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.PrimeLosses
 
 /-! # Finite right translates of the projected lower lift -/
 

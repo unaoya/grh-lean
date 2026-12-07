@@ -1,8 +1,89 @@
 module
 
-public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Defs
+public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
-/-! # Bounds for the weights of the lift tower -/
+/-! # Weights -/
+
+/-! ## 重みの式 -/
+
+section Magnitudes
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil CyclotomicTower
+
+@[expose] public section
+
+open Selmer
+
+noncomputable section
+
+open Real Set Finset Nat NeZero
+
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P) {F G l l' c : ℝ} {A B : ℕ} {u : Bool}
+
+/-- At an infinite place `σ` of the number field `E` of the data (`D.Φ` is the type of these
+places), the weight is `b` if `σ` lies in the set `D.bPlaces` of `b`-places and
+`offWeight = a / x₁` otherwise. -/
+lemma weight_eq_ite (σ : D.Φ) : D.weight σ = if σ ∈ D.bPlaces then D.natB else D.offWeight :=
+  D.weight_eq σ
+
+/-- Let `σ` be an infinite place of the number field `E` of the data, let `x`, `x₁`, `b` be the
+three scales of the data and `a = x b`. As a real number, the weight of `σ` is `a / x` if `σ` lies
+in the chosen set `D.bPlaces` of places, the `b`-places, and `a / x₁` otherwise. -/
+lemma cast_weight (σ : D.Φ) : (D.weight σ : ℝ) = D.a / if σ ∈ D.bPlaces then D.x else D.x₁ := by
+  rw [weight_eq_ite]
+  split
+  · rw [cast_natB, cast_a, mul_div_cancel_left₀ _ (exp_ne_zero _)]
+  · exact D.cast_offWeight
+
+/-- Every weight `D.weight σ` is at most `D.natB + D.offWeight`, the sum of its two possible values:
+`D.natB` (the scale `b` as a natural number) and `D.offWeight`. -/
+lemma weight_le_natB_add_offWeight (σ : D.Φ) : D.weight σ ≤ D.natB + D.offWeight := by
+  rw [weight_eq_ite]
+  split <;> omega
+
+/-- The weight `D.weight σ` of an infinite place `σ` of the number field `E` of the data is a
+multiple of `q₁ = D.q₁`, the order of the root of unity that generates `E` over the imaginary
+quadratic field `K = ℚ(√-d)`. -/
+lemma q₁_dvd_weight (σ : D.Φ) : D.q₁ ∣ D.weight σ := by
+  rw [weight_eq_ite]
+  split
+  · exact (dvd_mul_right D.q₁ D.natX₁).trans D.dvd_natB
+  · exact Nat.dvd_div_of_mul_dvd ((mul_comm D.natX₁ D.q₁).dvd.trans D.q₁_mul_natX₁_dvd_a)
+
+/-- Let `σ` be an infinite place of the number field `E` of the data and `κ(σ) = D.weight σ` the
+natural number that the data assign to it. The number `D.liftWeight j σ`, the weight at `σ` of the
+character used in step `j` of the chain of theta lifts, is `κ(σ) + j Δ + Δ / 2`, where
+`Δ = D.gap = 2 r ^ 8` and `Δ / 2 = D.halfGap`. -/
+lemma liftWeight_eq (j : ℕ) (σ : D.Φ) : D.liftWeight j σ = D.weight σ + j * D.gap + D.halfGap := by
+  rw [liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt, gap]
+  ring
+attribute [grind =] liftWeight_eq
+/-- Increasing the index by `i` adds exactly `i * D.gap` to the weight. -/
+lemma liftWeight_add (j : ℕ) (τ : D.Φ) (i : ℕ) :
+    D.liftWeight (j + i) τ = D.liftWeight j τ + i * D.gap := by
+  simp only [liftWeight_eq]
+  ring
+
+/-- One more step adds `D.gap` to the weight. -/
+lemma liftWeight_succ (j : ℕ) (τ : D.Φ) : D.liftWeight (j + 1) τ = D.liftWeight j τ + D.gap := by
+  rw [liftWeight_add, one_mul]
+
+end AdmissibleData
+
+end
+end
+
+end Magnitudes
+
+/-! ## 重みの大きさ -/
+
+section Weights
 
 open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
@@ -11,8 +92,6 @@ open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra Nu
 open Selmer
 
 noncomputable section
-
-/-! ## Bounds for the weights κ and κ_j -/
 
 section Weights
 
@@ -63,17 +142,6 @@ lemma shiftedWeight_mem_Icc {i : ℕ} (hi : i ≤ 4 * D.m) (σ : D.Φ) :
   push_cast
   exact ⟨le_add_of_nonneg_right (by positivity), by grw [hi_real, h_gap]⟩
 
-/-- For `i ≤ 4 m` one has `log (D.shiftedWeight i σ) ≤ log κ + 1 / x`. -/
-lemma log_shiftedWeight_le {i : ℕ} (hi : i ≤ 4 * D.m) (σ : D.Φ) :
-    log (D.shiftedWeight i σ) ≤ log (D.weight σ) + D.x⁻¹ := by
-  have h_pos : (0 : ℝ) < D.weight σ := HasLogBound.pos D
-  have h_pow : D.x ^ 42 ≤ D.weight σ * D.x⁻¹ := D.le_of_hasLogBound
-  obtain ⟨h_lower, h_upper⟩ := D.shiftedWeight_mem_Icc hi σ
-  rw [log_le_iff_le_exp (h_pos.trans_le h_lower), exp_add, exp_log h_pos]
-  calc (D.shiftedWeight i σ : ℝ) ≤ D.weight σ + D.x ^ 42 := h_upper
-    _ ≤ D.weight σ * (D.x⁻¹ + 1) := by linarith
-    _ ≤ D.weight σ * exp D.x⁻¹ := by grw [add_one_le_exp]
-
 /-- For `j ≤ 2 m` the shifted weight `κ_j = D.liftWeight j σ` is at most `κ + x⁴²`, with
 `κ = D.weight σ`. -/
 lemma liftWeight_le_weight_add {j : ℕ} (hj : j ≤ 2 * D.m) (σ : D.Φ) :
@@ -96,34 +164,11 @@ instance {l : ℝ} [D.HasLogLower (D.weight σ) l] : D.HasLogLower (D.liftWeight
   D.hasLogLower_of_le <| (D.weight_le_liftWeight_sub j σ).trans
     (sub_le_self _ D.halfGap.cast_nonneg)
 
-/-- For `j ≤ 2 m` the shifted weight `κ_j = D.liftWeight j σ` has `log κ_j ≤ log κ + 1 / x`, with
-`κ = D.weight σ`. -/
-lemma log_liftWeight_le {j : ℕ} (hj : j ≤ 2 * D.m) (σ : D.Φ) :
-    log (D.liftWeight j σ) ≤ log (D.weight σ) + D.x⁻¹ :=
-  D.log_shiftedWeight_le (by omega) σ
-
 end AdmissibleData
 
 end Weights
 
-namespace AdmissibleData
-
-open NumberField Set Nat WeilData Parameters
-
-variable {P : Parameters} (D : AdmissibleData P)
-
-/-- The size of `Ω = exp (γ - Re L'/L(1, χ_K)) * (2 π / rd_E)`: one has `x⁻¹³ ≤ Ω ≤ 1` (upper bound
-for `u` true, lower for `u` false). Here `γ` is Euler's constant, `χ_K` is the quadratic character
-of `K = ℚ(√-d)` for the prime `d = P.d`, and `rd_E` is the root discriminant of the field
-`E = P.E s` of the data, where `s = D.towerExp` is the exponent with `2 ^ s = m ^ 22`. -/
-instance {u : Bool} : D.HasLogBound u (P.bigOmega D.towerExp) (if u then 0 else -13 * D.logX) := by
-  -- instance search finds `1 ≤ 2 π ≤ exp 6` and `x ^ 10 ≤ rd_E ≤ x ^ 12`; it remains to
-  -- compare exponents, and the constants are small against `log x`
-  have h_small : |chowlaSelbergConst P.d| + 6 ≤ D.logX := by
-    grind [constantBound, Finset.sum_nonneg, D.scale_inequalities]
-  unfold bigOmega
-  exact .of_lower_of_upper (by grind)
-
-end AdmissibleData
-
 end
+end
+
+end Weights

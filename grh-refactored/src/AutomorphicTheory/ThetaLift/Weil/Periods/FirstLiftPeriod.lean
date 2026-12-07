@@ -55,7 +55,7 @@ theorem integral_mul_firstLift_besselRieszMap
     (hLevel : HasLevel
       (((stdLevelIndex J : ℂ) • formLift (pairThetaKer V V' (α ι) (α ι')).swap
         (star e₁) (star e₀) datum) z) J) :
-    let f := rieszMap (Y.besselPeriodOn hs A (V.levelFormSubmodule e₀ K 1) g t) φ
+    let f := Y.besselRieszMap hs A (V.levelFormSubmodule e₀ K 1) g t φ
     ∫ h : G E ε', z h *
         formLiftWithLevelIndex (pairThetaKer V V' (α ι) (α ι')) e₀ e₁ J datum f.val h
         ∂V'.quotMeasure =
@@ -64,7 +64,7 @@ theorem integral_mul_firstLift_besselRieszMap
           ∫ h : G E ε', Y.unfoldStep Y' α (twistedPairWeil α ((g, c.out), 1) datum)
             (Y.sourceFn t φ.val) h * z h ∂Y'.ratBessel.quotMeasure := by
   dsimp only
-  let f := rieszMap (Y.besselPeriodOn hs A (V.levelFormSubmodule e₀ K 1) g t) φ
+  let f := Y.besselRieszMap hs A (V.levelFormSubmodule e₀ K 1) g t φ
   let z' := ((stdLevelIndex J : ℂ) • formLift (pairThetaKer V V' (α ι) (α ι')).swap
     (star e₁) (star e₀) datum) z
   have hz' : HasLevel z' J := hLevel

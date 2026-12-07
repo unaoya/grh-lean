@@ -3,7 +3,7 @@ module
 public meta import Mathlib.Tactic.Eqns
 public import AutomorphicTheory.ThetaLift.DescentPair.ThetaLift
 public import AutomorphicTheory.ThetaLift.PairLifts.CharacterLiftNorm
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.ChosenResidueGroupOrders
 public import MainProof.Data.CriticalPairs
 public import AutomorphicTheory.ThetaLift.DescentPair.CriticalCharacterPairLift
@@ -24,6 +24,7 @@ public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.Weil.DualPair.WeilAction
+public import MainProof.Data.Defs
 
 /-!
 # Lift data and the integral algebraic part for a critical pair

@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaLift.Chains.VacuumLiftNormBounds
 public import AutomorphicTheory.ThetaLift.PathPeriods.GridPeriodTransfer
+public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
 public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
 public import KeyTheorems.ChainVolume.PeriodAssembly.LastPathClassSums
 public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus

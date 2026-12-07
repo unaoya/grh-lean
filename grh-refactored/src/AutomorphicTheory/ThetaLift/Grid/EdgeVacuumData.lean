@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.Grid.GridEdgeData
-public import AutomorphicTheory.ThetaLift.PathPeriods.PeriodFactors
+public import AutomorphicTheory.ThetaLift.Chains.LiftNormalizationFactors
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 import AutomorphicTheory.Weil.DualPair.LevelModulus
 

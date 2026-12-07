@@ -1,9 +1,111 @@
 module
 
+public import MainProof.Data.Defs
+public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
-public import MainProof.Data.Sizes.Magnitudes
 
-/-! # Bounds on the different and the root discriminant -/
+/-! # Field -/
+
+/-! ## 体の次数・判別式・差積 -/
+
+section Magnitudes
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil CyclotomicTower
+
+@[expose] public section
+
+open Selmer
+
+noncomputable section
+
+open Real Set Finset Nat NeZero
+
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P) {F G l l' c : ℝ} {A B : ℕ} {u : Bool}
+
+section
+
+variable {D}
+
+variable [HasLogBound D u F l]
+
+variable [HasLogBound D u G l']
+
+end
+
+public meta section
+
+end
+
+section
+
+variable [D.HasLogUpper F l] [D.HasLogLower G l'] [D.HasLogUpper A l] [D.HasLogLower B l']
+
+include D
+
+end
+
+/-- `x¹¹ ≤ towerDeg s ≤ x¹¹ (log b)^{1/5}`, where `s = D.towerExp` and
+`towerDeg s = 3 ^ (Nat.log 3 s + 5) * 2 ^ s` is the ratio `q₁ / q₀` of the orders of the roots of
+unity. -/
+instance :
+    HasLogBound D u (towerDeg D.towerExp)
+      (11 * D.logX + (if u then Real.log D.logB / 5 else 0)) := by
+  -- the power of `3` in `towerDeg D.towerExp` is controlled by
+  -- `3 ^ Nat.log 3 D.towerExp ≤ D.towerExp + 1`
+  have h_succ : D.HasLogUpper (D.towerExp + 1 : ℕ) (max (Real.log D.logX₁) 1 + 1) :=
+    .of_lower_of_upper (by grind [D.scale_inequalities])
+  have h_pow : D.HasLogUpper (3 ^ Nat.log 3 D.towerExp : ℕ) (max (Real.log D.logX₁) 1 + 1) :=
+    D.hasLogUpper_of_le (pow_log_le_add_one 3 D.towerExp)
+  -- so instance search has an exponent for each factor of `3 ^ (Nat.log 3 s + 5) * 2 ^ s`
+  rw [towerDeg, pow_add]
+  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+
+/-- `x¹¹ ≤ f ≤ exp P.constantBound * x¹¹ (log b)^{1/5}` for the number `f` of infinite places of
+the number field `E = P.E D.towerExp` of the data. -/
+instance hasLogBound_f :
+    HasLogBound D u D.f (11 * D.logX + if u then Real.log D.logB / 5 + P.constantBound else 0) := by
+  rw [f, P.numInfPlaces_E]
+  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+
+end AdmissibleData
+
+end
+end
+
+end Magnitudes
+
+section ScaleAndTowerBounds
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+@[expose] public section
+
+open Selmer
+
+namespace AdmissibleData
+
+open Real Set Parameters
+
+variable {P : Parameters} (D : AdmissibleData P)
+
+/-- The number `f` of infinite places of the field `E` of the data is even. -/
+lemma f_even : Even D.f := by
+  rw [f, P.numInfPlaces_E, towerDeg]
+  simp [Nat.even_pow, D.towerExp_ne_zero]
+
+end AdmissibleData
+end
+
+end ScaleAndTowerBounds
+
+/-! ## （組み直しの間は Sizes.Field の 体の次数・判別式・差積） -/
+
+section Field
 
 open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
@@ -12,8 +114,6 @@ open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra Nu
 open Selmer
 
 noncomputable section
-
-/-! ## Bounds for the different and the root discriminant at infinity -/
 
 section
 end
@@ -64,6 +164,33 @@ lemma differentCyclotomicFactor_spec (v : P.Φ s) :
   exact le_add_of_nonneg_left (by positivity)
 
 end CyclotomicTower.Parameters
+
+end
+end
+
+end Field
+
+/-! ## 体の次数・判別式・差積 -/
+
+section Field
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+@[expose] public section
+
+open Selmer
+
+noncomputable section
+
+section
+end
+namespace CyclotomicTower.Parameters
+
+open Real Polynomial NeZero Finset NumberField
+
+variable {P : Parameters} {s : ℕ}
+
+end CyclotomicTower.Parameters
 section
 end
 
@@ -112,3 +239,53 @@ instance hasLogBound_rootDisc (u : Bool) :
 end AdmissibleData
 
 end
+end
+
+end Field
+
+section Weights
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+@[expose] public section
+
+open Selmer
+
+noncomputable section
+
+section Weights
+
+open Real Set
+
+namespace AdmissibleData
+
+variable {P : Parameters} (D : AdmissibleData P) {j : ℕ} (σ : D.Φ)
+
+end AdmissibleData
+
+end Weights
+
+namespace AdmissibleData
+
+open NumberField Set Nat WeilData Parameters
+
+variable {P : Parameters} (D : AdmissibleData P)
+
+/-- The size of `Ω = exp (γ - Re L'/L(1, χ_K)) * (2 π / rd_E)`: one has `x⁻¹³ ≤ Ω ≤ 1` (upper bound
+for `u` true, lower for `u` false). Here `γ` is Euler's constant, `χ_K` is the quadratic character
+of `K = ℚ(√-d)` for the prime `d = P.d`, and `rd_E` is the root discriminant of the field
+`E = P.E s` of the data, where `s = D.towerExp` is the exponent with `2 ^ s = m ^ 22`. -/
+instance {u : Bool} : D.HasLogBound u (P.bigOmega D.towerExp) (if u then 0 else -13 * D.logX) := by
+  -- instance search finds `1 ≤ 2 π ≤ exp 6` and `x ^ 10 ≤ rd_E ≤ x ^ 12`; it remains to
+  -- compare exponents, and the constants are small against `log x`
+  have h_small : |chowlaSelbergConst P.d| + 6 ≤ D.logX := by
+    grind [constantBound, Finset.sum_nonneg, D.scale_inequalities]
+  unfold bigOmega
+  exact .of_lower_of_upper (by grind)
+
+end AdmissibleData
+
+end
+end
+
+end Weights

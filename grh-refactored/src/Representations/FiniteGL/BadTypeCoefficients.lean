@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.PrimesInLogWindow
+public import NumberTheory.DirichletL.PrimesInLogWindow
 public import Representations.FiniteGL.Labels
 
 /-!
@@ -189,7 +189,7 @@ lemma FiniteGL.card_not_primitive_mul_le (k : Type*) [Field k] [Finite k] {q r :
     (q : ℝ) ^ r ≤ (q ^ r - 1 : ℕ) * 2 := mod_cast (by lia : q ^ r ≤ (q ^ r - 1) * 2)
     _ ≤ φ (q ^ r - 1) * (2 * Real.log (q ^ r - 1 : ℕ) + 1) * 2 := by
       gcongr
-      exact le_totient_mul_log (by lia)
+      exact Nat.le_totient_mul_log (by lia)
     _ ≤ r * nPrim * (2 * (r * Real.log q) + 1) * 2 := by gcongr
     _ = A * nPrim := by ring
   have card_split :

@@ -1,6 +1,8 @@
 module
 
 public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.LiftIndices
 
 /-!
 # Ranks and the number of lifts

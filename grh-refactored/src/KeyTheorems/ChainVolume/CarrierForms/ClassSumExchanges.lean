@@ -108,8 +108,18 @@ private lemma exists_carrierSecondExchangeFactor {m : ℕ} [NeZero m] (hm_even :
   obtain ⟨K₂, -, κ₂, h_match⟩ :=
     exists_classSum_eq_thetaIntegral_up_to_scale (J.sum H) (.emptySum Empty _) J.neg 1
       (.trans (.emptySum ..) (.sumComm ..))
-      (.sumAssoc ..) (by aesop) (gap := m) (by simp +arith)
-      (by grind [Fintype.card_sum, Fintype.card_fin, NeZero]) fun _ : InfinitePlace E ↦ Empty
+      (.sumAssoc ..)
+      (by
+        funext i
+        rcases i with i | i | i <;> rfl)
+      (gap := m)
+      (by
+        simp only [Fintype.card_fin, Fintype.card_sum]
+        omega)
+      (by
+        simp only [Fintype.card_sum, Fintype.card_fin]
+        have hm : 0 < m := NeZero.pos m
+        omega) fun _ : InfinitePlace E ↦ Empty
   let n := stdClassSumNegPhase E m
   obtain ⟨-, h_conj⟩ := stdClassSumNegPhase_spec E (m := m)
   let C₂ := ‖κ₂‖ ^ 2 / K₂

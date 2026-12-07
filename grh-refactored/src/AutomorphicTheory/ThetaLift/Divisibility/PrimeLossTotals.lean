@@ -268,9 +268,10 @@ private lemma sum_levelPrimeLoss_mul_log_le (U : Finset ℕ) (level : ℕ)
 
 open Finset in
 open scoped Classical in
-/-- Sum the collision, diagram, marked and level losses over a finite set of primes.
-The two ordinary congruence classes use the quotient slots; outside them, a
-nonexceptional collision starts after the logarithmic cutoff for the lift count. -/
+/-- Bound the sum of `loss p * Real.log p` over `p ∈ U` for the four cases in
+`primeLossByKind`. In the ordinary small case, quotient slots control the primes congruent
+to `1` or `-1` modulo `m`; at the other ordinary small primes the first nonexceptional
+collision starts after the logarithmic cutoff. -/
 lemma sum_primeLossByKind_mul_log_le
     {Φ : Type} [Fintype Φ] [Mul Φ] [DecidableEq Φ]
     (U small : Finset ℕ) (d m level : ℕ) [Fact d.Prime]

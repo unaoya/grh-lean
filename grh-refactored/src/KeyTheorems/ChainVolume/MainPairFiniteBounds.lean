@@ -68,10 +68,9 @@ theorem norm_padic_testFormReciprocal_le_of_pairRatio
   ThetaLift.norm_padic_testFormReciprocal_le_of_local_tests ι _ A c (q.ratio ϑ) φ isTest hc
     (q.ratio_ne_zero ϑ h_finite 1) (q.star_ratio ϑ 1) hA (fun e ↦ h_test ⟨e⟩) h_pairing h_ratio
 
-/-- At the level of the twisted critical pair, the normalized lift and its test forms
-give the finite-place reciprocal bound. The auxiliary pair supplies the common ratio
-at the two conjugate embeddings. -/
-theorem norm_padic_testFormReciprocalAtLevel_le
+section AtLevel
+
+variable
     {P : Parameters} {s levelModulus pointUpper : ℕ} {weightUpper : ℝ}
     {n : Type} [Fintype n] [DecidableEq n] {allowed : Set (FinPlace (P.E s))}
     {p : CriticalPair (P.E s) allowed pointUpper weightUpper}
@@ -79,19 +78,28 @@ theorem norm_padic_testFormReciprocalAtLevel_le
     (h_finite : allowed.Finite) (ϑ : TameChar (P.E s) levelModulus) (places : LevelPlaces (P.E s))
     (h_unramified : ∀ w ∉ places.places, p.tamePart w * ϑ.tamePart w = 1)
     (generator : ℂ) (ι : PrimePadicIso) (A c : ℂ) {β ρ x : ℝ}
-    (hc : c ≠ 0) (hA : ‖ι.iso A‖ ≤ 1) :
-    let X := ClassField.CriticalPair.lValueData hp ϑ places h_unramified
-    let φ := p.normalizedPairLiftAtLevel hp ϑ places h_unramified generator
-    (∀ e : PadicPlace ι.prime, ∃ Ξ : X.descentPair.FormV, X.descentPair.IsTestForm ι.prime Ξ ∧
-      ‖e.ιₚ (c * q.ratio ϑ)‖ * (ι.prime : ℝ) ^ (-x) ≤ ‖e.ιₚ (inner ℂ Ξ φ)‖) →
-    (∀ {Ξ Ξ' : X.descentPair.FormV},
-      X.descentPair.IsTestForm ι.prime Ξ → X.descentPair.IsTestForm ι.prime Ξ' →
-      ‖ι.iso (inner ℂ ((ℂ ∙ φ).starProjection Ξ) ((ℂ ∙ φ).starProjection Ξ'))‖ ≤ exp β) →
-    ‖ι.iso (q.ratio ϑ)⁻¹‖ ≤ exp ρ →
-    ‖ι.iso (ThetaLift.testFormReciprocal (ϑ.normQ ^ (card n - 1)) A c φ)‖ ≤
-      exp (β + 2 * ρ + 2 * (x * log ι.prime)) := by
-  intro X φ h_test h_pairing h_ratio
-  exact q.norm_padic_testFormReciprocal_le_of_pairRatio h_finite ϑ ι (card n) A c φ
-    (X.descentPair.IsTestForm ι.prime) hc hA h_test h_pairing h_ratio
+
+local notation "pairData" => ClassField.CriticalPair.lValueData hp ϑ places h_unramified
+local notation "form" => p.normalizedPairLiftAtLevel hp ϑ places h_unramified generator
+
+include h_finite in
+/-- At the level of the twisted critical pair, the normalized lift and its test forms
+give the finite-place reciprocal bound. The auxiliary pair supplies the common ratio
+at the two conjugate embeddings. -/
+theorem norm_padic_testFormReciprocalAtLevel_le
+    (hc : c ≠ 0) (hA : ‖ι.iso A‖ ≤ 1)
+    (h_test : ∀ e : PadicPlace ι.prime,
+      ∃ Ξ : (pairData).descentPair.FormV, (pairData).descentPair.IsTestForm ι.prime Ξ ∧
+        ‖e.ιₚ (c * q.ratio ϑ)‖ * (ι.prime : ℝ) ^ (-x) ≤ ‖e.ιₚ (inner ℂ Ξ form)‖)
+    (h_pairing : ∀ {Ξ Ξ' : (pairData).descentPair.FormV},
+      (pairData).descentPair.IsTestForm ι.prime Ξ → (pairData).descentPair.IsTestForm ι.prime Ξ' →
+      ‖ι.iso (inner ℂ ((ℂ ∙ form).starProjection Ξ) ((ℂ ∙ form).starProjection Ξ'))‖ ≤ exp β)
+    (h_ratio : ‖ι.iso (q.ratio ϑ)⁻¹‖ ≤ exp ρ) :
+    ‖ι.iso (ThetaLift.testFormReciprocal (ϑ.normQ ^ (card n - 1)) A c form)‖ ≤
+      exp (β + 2 * ρ + 2 * (x * log ι.prime)) :=
+  q.norm_padic_testFormReciprocal_le_of_pairRatio h_finite ϑ ι (card n) A c form
+    ((pairData).descentPair.IsTestForm ι.prime) hc hA h_test h_pairing h_ratio
+
+end AtLevel
 
 end ClassField.CriticalPair

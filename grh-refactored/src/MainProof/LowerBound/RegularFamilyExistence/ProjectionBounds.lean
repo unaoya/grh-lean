@@ -18,17 +18,19 @@ public import AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators
 public import MainProof.Data.CharacterLiftNorm
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
+public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
 public import AutomorphicTheory.AutomorphicForm.General.ShortForms
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
-public import MainProof.Data.LevelPrimes
+public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.Scales
+public import MainProof.LowerBound.RegularFamilyExistence.Sizes
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -60,20 +62,30 @@ public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import MainProof.Data.ChosenLevel
 public import MainProof.Data.ChosenResidueGroupOrders
-public import MainProof.Data.Sizes.ResidueCharacterOrder
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import MainProof.Data.LevelMChosenPlaces
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import AutomorphicTheory.ThetaLift.PairLifts.RankOneProjectionBound
 public import KeyTheorems.GoodTwists.RegularFamily.LocalExponents
+public import MainProof.Data.CriticalPairs
+public import MainProof.Data.Defs
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.LiftCharacters
+public import MainProof.Data.PrincipalForms
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Weights
+public import MainProof.Data.TwistGoodLifts
+public import MainProof.Data.TwistLevelPlaces
 
 /-!
 # Projection and pairing bounds for regular twists
@@ -265,7 +277,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
       (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)) ?_
     (D.regularMainPair_projectionPairing_budget p j ϑ) ?_
   -- The spanning lemma already uses the standard lift and stage parameters.
-  · exact D.goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel j ϑ
+  · apply D.goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel j ϑ
   · intro a
     simp [ClassField.toAutChar_one_and_toTwist_one_and_Q_one
       (E := D.E) (levelModulus := D.M * D.N) (m := D.m)]

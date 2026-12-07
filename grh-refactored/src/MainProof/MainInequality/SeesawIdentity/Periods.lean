@@ -4,6 +4,10 @@ public import MainProof.MainInequality.SeesawIdentity.LatticeSupport
 public import AutomorphicTheory.ThetaLift.Seesaw.StageCuts
 import AutomorphicTheory.ThetaLift.Seesaw.AdaptedPairInvariance
 import AutomorphicTheory.ThetaLift.Seesaw.ChainPeriods
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.PrimeLosses
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.Ranks
 
 /-! # The standard terminal pairing and invariance of the finite tensor -/
 

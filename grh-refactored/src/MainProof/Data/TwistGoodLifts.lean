@@ -6,7 +6,6 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
 public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
-public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -19,6 +18,9 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Scala
 public import Representations.SchurModule.GLn.Branching.IntegralMap
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
+public import MainProof.Data.Defs
+public import MainProof.Data.RowIndices
+public import MainProof.Data.Sizes.LiftIndices
 
 /-!
 # Good theta lifts

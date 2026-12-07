@@ -2,21 +2,22 @@ module
 
 import MainProof.Data.RowChainLift
 
-import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ColengthAtLevelPrime
-import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ColengthAtExceptionalPrime
-import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ColengthAtOrdinaryPrime
-import MainProof.Data.FullMarkCovering
-public import MainProof.Data.LevelPrimes
-public import MainProof.Data.LiftColumnCounts
+import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.RamifiedSourceCoordinates
+import MainProof.Data.PrimeLosses
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.PrimeLosses
 import MainProof.Data.GoodCentralProjection
 public import MainProof.Data.RowChain
 
 public import MainProof.Data.TargetTwistedLattice
 public import MainProof.Data.TerminalBranching
 public import MainProof.Data.ProjectedPoincare
-public import MainProof.Data.ProjectedPoincareMaps
+public import MainProof.Data.PrincipalForms
+public import MainProof.Data.PoincareMap
+public import MainProof.Data.Sizes.LevelPrimes
+public import MainProof.Data.Sizes.Scales
+public import MainProof.Data.SourceFormSpace
 public import MainProof.Data.RamificationProjection
-public import MainProof.Data.PrimeSumsDivisibility
 public import MainProof.Data.IntegralSourceForms
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ProjectedPoincareLocalInputs
 public import MainProof.Data.UpperBoundProjectedPoincare
@@ -28,10 +29,7 @@ public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-public import MainProof.Data.Size
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import MainProof.Data.Sizes.ScaleAndTowerBounds
-public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
@@ -60,7 +58,9 @@ public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
 public import MainProof.Data.LevelPrimeCharacters
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
-public import MainProof.Data.Sizes.Magnitudes
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Weights
 public import NumberTheory.ProductFormula.CoordinateMinors
 public import AutomorphicTheory.AutomorphicForm.General.AdaptedGaugeCoordinates
 public import NumberTheory.ProductFormula.CoordinateColength
@@ -80,9 +80,9 @@ import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
 import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
-import MainProof.Data.Size
+import MainProof.Data.Sizes.LevelPrimes
 import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-import MainProof.Data.Sizes.ScaleAndTowerBounds
+import MainProof.Data.Sizes.Scales
 import MainProof.Data.SourceFormSpace
 import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
@@ -90,8 +90,7 @@ import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
 import NumberTheory.ProductFormula.ProductFormula
 import AutomorphicTheory.AutomorphicForm.SourceForms.Integrality
 import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
-import MainProof.Data.MarkedPlaces
-import MainProof.Data.CyclotomicPlaceOrder
+import MainProof.Data.ChosenPlaces
 import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
 import KeyTheorems.HeckeColength.General.HeckeEdges
 import KeyTheorems.HeckeColength.SourceForms.HeckeEdgeCoordinates
@@ -110,12 +109,31 @@ import MainProof.Data.LevelPrimeCharacters
 import AutomorphicTheory.AutomorphicForm.General.UpOperator
 import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeColength
-import MainProof.Data.Sizes.Magnitudes
+import MainProof.Data.Sizes.LogBound
+import MainProof.Data.Sizes.Ranks
+import MainProof.Data.Sizes.Weights
 import NumberTheory.ProductFormula.CoordinateMinors
 import NumberTheory.ProductFormula.CoordinateColength
 import AutomorphicTheory.ThetaLift.Divisibility.LevelPrime.LevelPrimeMinorCoordinates
 import AutomorphicTheory.ThetaLift.Divisibility.SourceMinorCoordinates
 import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
+public import MainProof.Data.ChosenLevel
+public import MainProof.Data.ColumnLiftData
+public import MainProof.Data.CompositeLift
+public import MainProof.Data.Defs
+public import MainProof.Data.Forms
+public import MainProof.Data.GoodProjection
+public import MainProof.Data.GoodTypes
+public import MainProof.Data.GradedLiftSpaces
+public import MainProof.Data.GridNodes
+public import MainProof.Data.LiftRanks
+public import MainProof.Data.LiftTowerGrading
+public import MainProof.Data.RowIndices
+public import MainProof.Data.RowLiftData
+public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.SourceLevel
+public import MainProof.Data.WeightParameters
+public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.SourceCoordinates
 
 /-! # Source colengths and target minor bounds for Theorem A(b) -/
 
@@ -138,21 +156,6 @@ namespace AdmissibleData
 open Finset
 
 variable {P : Parameters} (D : AdmissibleData P)
-
-/-- The allowed loss is nonnegative away from the level prime and exceptional small primes. -/
-private lemma allowedLoss_nonneg_of_ordinaryPrime {p : ℕ} [Fact p.Prime]
-    (h_level : p ≠ D.N) (h_mark : ¬(p ∈ D.smallNonsplitPrimes ∧ D.IsExceptional p)) :
-    0 ≤ D.allowedLoss p := by
-  classical
-  by_cases h_small : p ∈ D.smallNonsplitPrimes
-  · have h_exceptional : ¬D.IsExceptional p := fun he ↦ h_mark ⟨h_small, he⟩
-    simp only [allowedLoss, ThetaLift.primeLossByKind, h_small, h_exceptional, dite_true, ite_false]
-    exact ordinaryPrimeLoss_nonneg P.d p D.m (fun j ↦ D.n (j + 1)) D.liftColumnCounts
-      (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e)))
-      (pow_nonneg (HasLogBound.pos D : 0 < D.x).le _)
-      (mul_nonneg (Nat.cast_nonneg _) (ThetaFunction.collisionSum_nonneg P.d p D.a D.aPlaces ∅
-        (fun e ↦ D.placeOfInt (-p ^ e)) (Nat.cast_nonneg _)))
-  · simp [allowedLoss, ThetaLift.primeLossByKind, h_small, h_level]
 
 section CompositeLiftGauge
 
@@ -244,8 +247,9 @@ private theorem compositeLift_gauge_onLocalSourceModule {P : Parameters} {D : Ad
         ThetaLift.Seesaw.gluedScaledVacuumTensorSum]
     · exact P.map_adeleExtension_weightEmbedding_levelDiagonalPoint D.towerExp D.N h_split
         (D.InitIndex D.m) D.piNPlaces
-    · simp only [allowedLoss, ThetaLift.primeLossByKind, h_mem, ↓reduceDIte, ite_true, terminal]
+    · simp only [D.allowedLoss_eq_of_atLevel ⟨h_mem, rfl⟩, terminal]
       rw [h_gain (.inl (Parameters.chiK_eq_one_of_modEq_one h_split)), sub_zero]
+      rw [D.localSourceModule_eq_atLevel h_mem] at hφ
       exact gaugeLe_pairedLift_atLevel h_coeff h_glued h_free hφ h_ram
   · -- At the other primes use the expanded chain and base point one.
     obtain ⟨h_expanded_coeff, h_invariant, h_expanded⟩ := expandedChainDatum_spec h_coeff h_glued
@@ -266,15 +270,15 @@ private theorem compositeLift_gauge_onLocalSourceModule {P : Parameters} {D : Ad
         ⟨h_free, h_invariant, h_integral⟩
       by_cases h_mem : p ∈ D.smallNonsplitPrimes
       · by_cases h_exc : D.IsExceptional p
-        · simpa only [allowedLoss, ThetaLift.primeLossByKind, h_mem, h_exc, dite_true, ite_true] using
+        · rw [D.localSourceModule_eq_atExceptional h_mem h_exc] at hφ
+          simpa only [D.allowedLoss_eq_of_exceptionalSmall ⟨h_mem, h_exc⟩] using
             gaugeLe_expandedChain_of_exceptional hQ h_mem h_exc h_expanded_coeff.support_subset h_chain hφ
         · rw [h_local (fun h ↦ h_exc h.2)] at hφ
-          simpa only [allowedLoss, ThetaLift.primeLossByKind, h_mem, h_exc, dite_true, ite_false,
-            ordinaryPrimeLoss] using
+          simpa only [D.allowedLoss_eq_of_ordinarySmall ⟨h_mem, h_exc⟩] using
             gaugeLe_expandedChain_of_smallNonsplit hQ
               (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem) h_expanded_coeff.support_subset h_chain hφ
       · rw [h_local (fun h ↦ h_mem h.1)] at hφ
-        simp only [allowedLoss, ThetaLift.primeLossByKind, h_mem, hN, dite_false, ite_false]
+        rw [D.allowedLoss_eq_of_remaining ⟨h_mem, hN⟩]
         have h_split_or_large : chiK P.d p = 1 ∨ D.x₁ ≤ p := by
           simpa only [not_ne_iff] using (Nat.notMem_filter_prime_range_ceil_iff hp.out).1 h_mem
         rw [h_gain h_split_or_large, sub_zero, rpow_zero]
@@ -283,10 +287,14 @@ private theorem compositeLift_gauge_onLocalSourceModule {P : Parameters} {D : Ad
 end CompositeLiftGauge
 
 open LevelPlaces.LevelForm in
-/-- If `p` is prime to the twist modulus norm `ϑ.normQ`, Theorem A(b) bounds the target
-minor norm by `p ^ (#t * ProductFormula.primeSourceColength κ p - n * gainExponent p)`. The coordinates
-evaluate the lifted form at class representatives integral above `p`. At each twist the same
-representatives work for all embeddings over `p`, including conjugate embeddings. -/
+/-- Suppose each `y i` is in one of the images indexed by `t` of the integral ramified
+source lattice at every embedding `ι`. Theorem A(b) gives `κ` with
+`ProductFormula.primeSourceColength κ p ≤ D.allowedLoss p * Module.finrank ℂ D.SourceForm`.
+For `Nat.Coprime ι.prime ϑ.normQ`, the coordinates `coords ϑ ι.prime` recover the target
+lattice and bound the target minor norm by
+`((ι.prime : ℕ) : ℝ) ^ (t.card * ProductFormula.primeSourceColength κ ι.prime -
+  n * (D.gainExponent ι.prime : ℝ))`.
+The class representatives for these coordinates depend on the twist and rational prime. -/
 theorem exists_targetMinorCoordinates_projectedPoincare
     {scale : ℂˣ} {g₀ : GInf D.E (D.signsY 0)}
     {t₀ : (WeylIndex (D.X 0) D.liftColumnCounts → ℂ) →ₗ[ℂ] ℂ}
@@ -315,36 +323,9 @@ theorem exists_targetMinorCoordinates_projectedPoincare
         (fun x l ↦ chainTamePart ϑ.toTameChar l ((D.levelPlaces ϑ.toTameChar).placeAt x)))
       (κ := (branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap))) (e := D.lastEntry D.m)
   choose coords h_coords using h_exists
-  have h_source (ι : PrimePadicIso) :
-      ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (D.ramifiedSourceCoordinateIndex → ℂ),
-        coordinateLattice ι cs ≤ D.ramifiedLocalSourceModuleAt ι ∧
-        colengthNorm ι cs (D.ramifiedIntegralLatticeAt ι) ≤
-          ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^ (D.allowedLoss ι.prime * Module.finrank ℂ D.SourceForm)) := by
-    classical
-    by_cases hs : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes
-    · by_cases he : D.IsExceptional ι.prime
-      · simpa only [allowedLoss, ThetaLift.primeLossByKind, hs, he, dite_true, ite_true] using
-          D.exists_ramifiedSourceCoordinates_at_exceptionalPrime ι ⟨hs, he⟩
-      have hN : (ι.prime : ℕ) ≠ D.N := fun hN ↦
-        D.levelPrime_notMem_smallNonsplitPrimes (hN ▸ hs)
-      obtain ⟨cs, h_coords, h_colength⟩ :=
-        D.exists_ramifiedSourceCoordinates_at_ordinaryPrime ι hN (fun hm ↦ he hm.2)
-      refine ⟨cs, h_coords, h_colength.trans ?_⟩
-      rw [← ENNReal.ofReal_one]
-      apply ENNReal.ofReal_le_ofReal
-      apply Real.one_le_rpow (by exact_mod_cast ι.prime.prop.one_le)
-      exact mul_nonneg (D.allowedLoss_nonneg_of_ordinaryPrime hN (fun hm ↦ he hm.2))
-        (Nat.cast_nonneg _)
-    · by_cases hN : (ι.prime : ℕ) = D.N
-      · simpa only [allowedLoss, ThetaLift.primeLossByKind, hN,
-          D.levelPrime_notMem_smallNonsplitPrimes, dite_false, ite_true] using
-          D.exists_ramifiedSourceCoordinates_at_levelPrime ι hN
-      simpa only [allowedLoss, ThetaLift.primeLossByKind, hs, hN, dite_false, ite_false,
-        zero_mul, Real.rpow_zero, ENNReal.ofReal_one] using
-        D.exists_ramifiedSourceCoordinates_at_ordinaryPrime ι hN (fun hm ↦ hs hm.1)
   obtain ⟨κ, h_bound, h_minor⟩ := D.targetTwistedLattice.exists_primeSourceColength_and_coordinateMinor_le
     D.ramifiedIntegralLatticeAt D.ramifiedLocalSourceModuleAt (fun p ↦ D.allowedLoss p * Module.finrank ℂ D.SourceForm)
-    (fun p ↦ D.gainExponent p) t (D.projectedPoincareAt g₀ t₀ scale) (y := y) hy h_source coords
+    (fun p ↦ D.gainExponent p) t (D.projectedPoincareAt g₀ t₀ scale) (y := y) hy D.exists_ramifiedSourceCoordinates coords
     (fun ι ϑ ↦ h_coords ϑ ι)
     (by
       intro ι ϑ hϑ s _ φ hφ

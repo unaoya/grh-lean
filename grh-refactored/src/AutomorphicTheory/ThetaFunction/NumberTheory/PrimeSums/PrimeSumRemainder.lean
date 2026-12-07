@@ -4,7 +4,7 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeLossBo
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.CyclotomicTower.Setting.Parameters.SparsePlacesAndLevelBounds
 public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
-public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
+public import NumberTheory.DirichletL.LegendrePrimeSum
 public import Mathlib.Analysis.SpecialFunctions.Stirling
 
 /-! # Remainders in weighted prime sums
@@ -15,8 +15,8 @@ The sum `∑ Λ_K(n) (a / n - a / z)₊` in the residue class `1` modulo `q` equ
 `a * (R_q(z) + log z / φ(q) + c_q)`. The comparison with the jet size separates
 the Stirling error and the excess from the level window.
 
-Notions from other files are the quadratic von Mangoldt weight `lambdaKResidueClass`,
-the remainder `primeRemainder`, and the logarithmic derivative mean `logDerivMean`.
+Notions from other files are the quadratic von Mangoldt weight `LegendrePrimeSum.lambdaKResidueClass`,
+the remainder `LegendrePrimeSum.primeRemainder`, and the logarithmic derivative mean `LegendrePrimeSum.logDerivMean`.
 
 ## Relation to the literature
 
@@ -37,20 +37,20 @@ namespace ThetaFunction
 
 variable {d : ℕ} [Fact d.Prime] {q : ℕ}
 
-/-- The function `lambdaKResidueClass d q` is the restriction of `Λ_K = lambdaKResidueClass d 1` to
+/-- The function `LegendrePrimeSum.lambdaKResidueClass d q` is the restriction of `Λ_K = LegendrePrimeSum.lambdaKResidueClass d 1` to
 the integers `n ≡ 1` modulo `q`. -/
 lemma lambdaKResidueClass_eq_ite (n : ℕ) :
-    lambdaKResidueClass d q n = if (n : ZMod q) = 1 then lambdaKResidueClass d 1 n else 0 := by
-  simp [lambdaKResidueClass, ArithmeticFunction.vonMangoldt.residueClass, Set.indicator,
+    LegendrePrimeSum.lambdaKResidueClass d q n = if (n : ZMod q) = 1 then LegendrePrimeSum.lambdaKResidueClass d 1 n else 0 := by
+  simp [LegendrePrimeSum.lambdaKResidueClass, ArithmeticFunction.vonMangoldt.residueClass, Set.indicator,
     Subsingleton.elim (n : ZMod 1) 1]
 
 /-- For `0 < z ≤ A` with `A` an integer, the sum of `Λ_K(n) (A / n - A / z)₊` over the `n ≤ A` with
 `n ≡ 1` modulo `q` equals `A (R_q(z) + log z / φ(q) + c_q)`. -/
 lemma sum_lambdaKResidueClass_mul_posPart [NeZero q] (A : ℕ) {z : ℝ} (hz : 0 < z) (hzA : z ≤ A) :
-    ∑ n ∈ Icc 1 A, lambdaKResidueClass d q n * (A / n - A / z : ℝ)⁺ =
-      A * (primeRemainder d q z + log z / q.totient + (logDerivMean d q 1).re) := by
+    ∑ n ∈ Icc 1 A, LegendrePrimeSum.lambdaKResidueClass d q n * (A / n - A / z : ℝ)⁺ =
+      A * (LegendrePrimeSum.primeRemainder d q z + log z / q.totient + (LegendrePrimeSum.logDerivMean d q 1).re) := by
   have hA : (A : ℝ) ≠ 0 := (hz.trans_le hzA).ne'
-  rw [primeRemainder_eq_sum A hz hzA, ← sum_div]
+  rw [LegendrePrimeSum.remainder_eq_sum A hz hzA, ← sum_div]
   field_simp
   ring
 
@@ -91,9 +91,9 @@ private lemma sum_lambdaKResidueClass_mul_posPart_of_two_values {G : Type*} [Mul
     (S T : Finset G) (W : G → ℕ) (g : G) (n : ℕ) {y k₀ k₁ : ℝ}
     (hW : ∀ τ, (W τ : ℝ) = if τ ∈ T then k₁ else k₀)
     (h_card : #{τ ∈ S | g * τ ∈ T} = if (n : ZMod q) = 1 then #T else 0) :
-    ∑ τ ∈ S, lambdaKResidueClass d 1 n * (y - W (g * τ) : ℝ)⁺ =
-      #S * (lambdaKResidueClass d 1 n * (y - k₀)⁺) +
-        #T * (lambdaKResidueClass d q n * (y - k₁)⁺ - lambdaKResidueClass d q n * (y - k₀)⁺) := by
+    ∑ τ ∈ S, LegendrePrimeSum.lambdaKResidueClass d 1 n * (y - W (g * τ) : ℝ)⁺ =
+      #S * (LegendrePrimeSum.lambdaKResidueClass d 1 n * (y - k₀)⁺) +
+        #T * (LegendrePrimeSum.lambdaKResidueClass d q n * (y - k₁)⁺ - LegendrePrimeSum.lambdaKResidueClass d q n * (y - k₀)⁺) := by
   have h_term (τ : G) : (y - W τ : ℝ)⁺ = (y - k₀)⁺ +
       if τ ∈ T then (y - k₁)⁺ - (y - k₀)⁺ else 0 := by
     rw [hW]
@@ -109,13 +109,13 @@ and vanishes above it. -/
 private lemma lambdaKResidueClass_mul_posPart_le_cutoff {a : ℕ} {x₁ y : ℝ}
     (hx : 0 < x₁) (hy : 0 ≤ y) (hya : y ≤ a) {w n : ℕ}
     (hw : a / x₁ ≤ (w : ℝ)) (hn : 0 < n) :
-    lambdaKResidueClass d 1 n * (y / n - w : ℝ)⁺ ≤
+    LegendrePrimeSum.lambdaKResidueClass d 1 n * (y / n - w : ℝ)⁺ ≤
       if n ∈ Ioc 0 ⌊x₁⌋₊ then 2 * y * (ArithmeticFunction.vonMangoldt n / n) else 0 := by
   split_ifs with h_mem
   · have h_part : (y / n - w : ℝ)⁺ ≤ y / n :=
       sup_le (sub_le_self _ (Nat.cast_nonneg _)) (by positivity)
     calc _ ≤ 2 * ArithmeticFunction.vonMangoldt n * (y / n) :=
-          mul_le_mul (lambdaKResidueClass_le_two_mul_vonMangoldt n) h_part (posPart_nonneg _)
+          mul_le_mul (LegendrePrimeSum.weight_le_two_mul_vonMangoldt n) h_part (posPart_nonneg _)
             (by positivity)
       _ = 2 * y * (ArithmeticFunction.vonMangoldt n / n) := by ring
   · have hxn : x₁ ≤ n := (Nat.lt_of_floor_lt (by simpa [hn] using h_mem)).le
@@ -195,9 +195,9 @@ lemma sum_aPlaces_primeSum (P : Parameters) (s a : ℕ) (T : Finset (P.Φ s))
     (hW : ∀ τ, (W τ : ℝ) = a / if τ ∈ T then x else x₁) :
     let A := univ.filter fun τ : P.Φ s ↦ P.placeClass (P.q₀.dvd_mul_right (towerDeg s)) τ = 1
     ∑ τ ∈ A, weightedPrimeSum P.d a (P.placeOfInt s) W a τ =
-      a * (#T * (primeRemainder P.d P.q₀ x - primeRemainder P.d P.q₀ x₁) +
-        #A * primeRemainder P.d 1 x₁) +
-      a * (#A * (log x₁ + (logDerivMean P.d 1 1).re) + #T * ((log x - log x₁) / P.q₀.totient)) := by
+      a * (#T * (LegendrePrimeSum.primeRemainder P.d P.q₀ x - LegendrePrimeSum.primeRemainder P.d P.q₀ x₁) +
+        #A * LegendrePrimeSum.primeRemainder P.d 1 x₁) +
+      a * (#A * (log x₁ + (LegendrePrimeSum.logDerivMean P.d 1 1).re) + #T * ((log x - log x₁) / P.q₀.totient)) := by
   intro A
   simp only [weightedPrimeSum]
   rw [sum_comm]
@@ -239,10 +239,10 @@ lemma sum_classOne_weightedPrimeSum_sub_logMean_eq (P : Parameters) (s a : ℕ)
     (hW : ∀ τ, (W τ : ℝ) = a / if τ ∈ T then x else x₁) :
     let A := univ.filter fun τ : P.Φ s ↦ P.placeClass (P.q₀.dvd_mul_right (towerDeg s)) τ = 1
     let main := a * (log a - (∑ τ : P.Φ s, log (W τ)) / Fintype.card (P.Φ s) +
-      (logDerivMean P.d 1 1).re)
+      (LegendrePrimeSum.logDerivMean P.d 1 1).re)
     ∑ τ ∈ A, (weightedPrimeSum P.d a (P.placeOfInt s) W a τ - main) =
-      a * (#T * (primeRemainder P.d P.q₀ x - primeRemainder P.d P.q₀ x₁) +
-        #A * primeRemainder P.d 1 x₁) := by
+      a * (#T * (LegendrePrimeSum.primeRemainder P.d P.q₀ x - LegendrePrimeSum.primeRemainder P.d P.q₀ x₁) +
+        #A * LegendrePrimeSum.primeRemainder P.d 1 x₁) := by
   intro A main
   have h_card : #A = towerDeg s :=
     Parameters.card_placeClass_eq_one_eq_towerDeg (P := P) (P.q₀.dvd_mul_right (towerDeg s))
@@ -251,7 +251,7 @@ lemma sum_classOne_weightedPrimeSum_sub_logMean_eq (P : Parameters) (s a : ℕ)
     exact Parameters.numInfPlaces_E (P := P) s
   have h_sum := sum_aPlaces_primeSum P s a T W hx hx₁ hT hW
   have h_main := card_mul_weightedLogMean_of_two_values A T W
-    (hx.1.trans_le hx.2) hx.1 hx₁.1 hW h_count Fintype.card_pos (logDerivMean P.d 1 1).re
+    (hx.1.trans_le hx.2) hx.1 hx₁.1 hW h_count Fintype.card_pos (LegendrePrimeSum.logDerivMean P.d 1 1).re
   dsimp only [main]
   rw [sum_sub_distrib, sum_const, nsmul_eq_mul, h_sum, h_main, add_sub_cancel_right]
 
@@ -261,7 +261,7 @@ Chowla–Selberg constant. The remaining additive term is the Stirling error. -/
 lemma jetSize_sub_logMean_le (P : Parameters) (s a : ℕ) (M mean : ℝ)
     (ha : 0 < a) (hM : 0 < M) :
     (log a.factorial + a * log (M / P.bigOmega s)) -
-      a * (log a - mean + (logDerivMean P.d 1 1).re) ≤
+      a * (log a - mean + (LegendrePrimeSum.logDerivMean P.d 1 1).re) ≤
       a * (mean + log (M * NumberField.rootDiscr (P.E s) / (2 * Real.pi))) + (1 + log a / 2) := by
   have ha' : 1 ≤ a := ha
   have ha_ne : (a : ℝ) ≠ 0 := by exact_mod_cast ha.ne'
@@ -272,8 +272,8 @@ lemma jetSize_sub_logMean_le (P : Parameters) (s a : ℕ) (M mean : ℝ)
         using log_stirlingSeq'_antitone a.pred.zero_le
     linarith
   have period : log (M / P.bigOmega s) =
-      1 + (logDerivMean P.d 1 1).re + log (M * NumberField.rootDiscr (P.E s) / (2 * Real.pi)) := by
-    rw [re_logDerivMean_one, Parameters.bigOmega]
+      1 + (LegendrePrimeSum.logDerivMean P.d 1 1).re + log (M * NumberField.rootDiscr (P.E s) / (2 * Real.pi)) := by
+    rw [LegendrePrimeSum.re_logDerivMean_one, Parameters.bigOmega]
     simp [log_div, log_mul, hM.ne', (NumberFields.rootDiscr_pos (P.E s)).ne']
     ring
   rw [period]
@@ -288,7 +288,7 @@ lemma mul_jetSize_sub_logMean_sub_logLevel_le (P : Parameters) (s a m N M : ℕ)
     let w : ℝ := (∑ τ : P.Φ s, log (W τ)) / Fintype.card (P.Φ s)
     let G : ℝ := log (M * NumberField.rootDiscr (P.E s) / (2 * Real.pi))
     let jet := log a.factorial + a * log (M / P.bigOmega s)
-    let main := a * (log a - w + (logDerivMean P.d 1 1).re)
+    let main := a * (log a - w + (LegendrePrimeSum.logDerivMean P.d 1 1).re)
     m * (jet - main) - a * log N ≤
       m * (1 + log a / 2) + a * (G + 15 / 2 * logB) := by
   intro w G jet main
@@ -314,7 +314,7 @@ lemma card_mul_jetSize_sub_logMean_sub_logLevel_le (P : Parameters) (s a m N M :
     (h_level : P.logLevelMin s m W M logB ≤ log N) :
     let mean : ℝ := (∑ τ : P.Φ s, log (W τ)) / Fintype.card (P.Φ s)
     let jet := log a.factorial + a * log (M / P.bigOmega s)
-    let main := a * (log a - mean + (logDerivMean P.d 1 1).re)
+    let main := a * (log a - mean + (LegendrePrimeSum.logDerivMean P.d 1 1).re)
     (places.card : ℝ) * (m * (jet - main) - a * log N) ≤
       places.card * (m * (1 + log a / 2) +
         a * (log (M * NumberField.rootDiscr (P.E s) / (2 * Real.pi)) + 15 / 2 * logB)) :=
@@ -333,7 +333,7 @@ lemma jetRowSize_sub_weightedPrimeSum_mem_Icc {Φ : Type*} [Mul Φ]
   have h_prime := weightedPrimeSum_le_of_weight_lower (d := d) placeOfInt weight hx h_weight
     (Nat.cast_nonneg (weight τ)) (Nat.cast_le.2 hya) τ
   have h_nonneg : 0 ≤ weightedPrimeSum d a placeOfInt weight (weight τ) τ :=
-    sum_nonneg fun n _ ↦ mul_nonneg (lambdaKResidueClass_nonneg d 1 n) (posPart_nonneg _)
+    sum_nonneg fun n _ ↦ mul_nonneg (LegendrePrimeSum.weight_nonneg d 1 n) (posPart_nonneg _)
   constructor
   · calc
       _ = weight τ * log q - 4 * weight τ * log x₁ := by ring
@@ -348,7 +348,7 @@ abbrev _root_.ClassField.mainAmount (m k : ℕ) (direction : ℝ) : ℝ := m * k
 the infinite places, and its constant term comes from the logarithmic derivative. -/
 abbrev _root_.ThetaFunction.mainPrimeSum {Φ : Type} [Fintype Φ]
     (d a f : ℕ) [Fact d.Prime] (weight : Φ → ℕ) : ℝ :=
-  a * (log a - (∑ τ, log (weight τ)) / f + (logDerivMean d 1 1).re)
+  a * (log a - (∑ τ, log (weight τ)) / f + (LegendrePrimeSum.logDerivMean d 1 1).re)
 
 /-- The sum of the deviations of the weighted prime sums from their main term. -/
 abbrev _root_.ThetaFunction.totalRemainder {Φ : Type} [Mul Φ] (d a : ℕ) [Fact d.Prime]

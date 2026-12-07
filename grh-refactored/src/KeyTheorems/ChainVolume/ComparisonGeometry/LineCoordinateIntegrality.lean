@@ -153,15 +153,20 @@ def SchurModule.reflectedColumnHookNumber {Φ : Type} [Fintype Φ]
     (κ : Φ → ℕ → ℕ) (N : ℕ) : ℤ :=
   hookNumber (fun τ h ↦ κ τ (N - h)) (fun _ ↦ N)
 
+/-- The hook number of the reflected diagram is positive. -/
+lemma SchurModule.reflectedColumnHookNumber_pos
+    {Φ : Type} [Fintype Φ] (κ : Φ → ℕ → ℕ) (N : ℕ) :
+    0 < reflectedColumnHookNumber κ N :=
+  hookNumber_pos
+
 open Finset in
 /-- The number of boxes in the reflected diagram controls its hook number. -/
-lemma SchurModule.hookNumber_reflected_bounds
+lemma SchurModule.reflectedColumnHookNumber_le_degree_pow
     {Φ : Type} [Fintype Φ] (κ : Φ → ℕ → ℕ) (N : ℕ) :
-    let d := reflectedColumnDegree κ N
-    0 < reflectedColumnHookNumber κ N ∧ reflectedColumnHookNumber κ N ≤ ((d : ℤ) ^ d) ^ 3 := by
-  intro d
+    reflectedColumnHookNumber κ N ≤
+      ((reflectedColumnDegree κ N : ℤ) ^ reflectedColumnDegree κ N) ^ 3 := by
   rw [reflectedColumnHookNumber]
-  refine ⟨hookNumber_pos, hookNumber_le (sum_le_sum fun τ _ ↦ ?_)⟩
+  refine hookNumber_le (sum_le_sum fun τ _ ↦ ?_)
   calc
     _ ≤ ∑ h ∈ range (N + 1), h * κ τ (N - h) := by
       grw [range_mono le_self_add]
@@ -169,6 +174,14 @@ lemma SchurModule.hookNumber_reflected_bounds
       rw [← sum_flip]
     _ ≤ ∑ h ∈ range N, (N - h) * κ τ h := by
       grind only [sum_range_succ]
+
+/-- The reflected hook number is positive and bounded by a power of the degree. -/
+lemma SchurModule.hookNumber_reflected_bounds
+    {Φ : Type} [Fintype Φ] (κ : Φ → ℕ → ℕ) (N : ℕ) :
+    0 < reflectedColumnHookNumber κ N ∧
+      reflectedColumnHookNumber κ N ≤
+        ((reflectedColumnDegree κ N : ℤ) ^ reflectedColumnDegree κ N) ^ 3 :=
+  ⟨reflectedColumnHookNumber_pos κ N, reflectedColumnHookNumber_le_degree_pow κ N⟩
 
 open Finset in
 /-- Bound the degree of the reflected columns by their count times a bound on

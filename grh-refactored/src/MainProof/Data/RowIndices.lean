@@ -1,10 +1,12 @@
 module
 
 public import Representations.SchurModule.YoungDiagram.Indices.TargetParameter
-public import MainProof.Data.Sizes.LiftIndices
+public import MainProof.Data.Sizes.Ranks
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import Representations.DiscreteSeries.YoungDiagram.General.GridParameters
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.LogBound
 
 /-!
 # Index types of the hermitian spaces in the lift tower

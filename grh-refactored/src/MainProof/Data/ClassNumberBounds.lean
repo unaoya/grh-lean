@@ -1,10 +1,13 @@
 module
 
-public import MainProof.Data.Size
-public import MainProof.Data.LevelMChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.Field
+public import MainProof.Data.Sizes.LogBound
+public import MainProof.Data.Sizes.Ranks
+public import MainProof.Data.Sizes.Scales
 
 /-!
 # Class counts for admissible data

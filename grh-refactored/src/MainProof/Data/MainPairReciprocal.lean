@@ -4,7 +4,9 @@ public import AutomorphicTheory.ThetaLift.DescentPair.TestFormReciprocal
 public import AutomorphicTheory.ThetaLift.PairLifts.CharacterLiftNorm
 public import MainProof.Data.CharacterLiftNorm
 public import MainProof.Data.CriticalPairs
-public import MainProof.Data.TwistLevelPlaces
+public import MainProof.Data.ChosenPlaces
+public import MainProof.Data.Defs
+public import MainProof.Data.Sizes.LiftIndices
 
 /-!
 # The standard normalized main-pair reciprocal
