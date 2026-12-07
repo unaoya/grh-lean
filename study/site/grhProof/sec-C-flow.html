@@ -1,18 +1,76 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>16.2 全体の流れ：同じ内積公式を、二回、逆の向きに使う — リーマン予想の証明：流れと、細部</title><link rel="stylesheet" href="style.css">
+<title>17.1 方針と、\(F\) の意味 — リーマン予想の証明：流れと、細部</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}',ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">リーマン予想の証明：流れと、細部</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="sec-setting.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="part-assembly.html" class=""><span class="no">4</span>不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">5</span>舞台：空間と形式</a></li><li><a href="part-tools.html" class=""><span class="no">6</span>テータ持ち上げと jet</a></li><li><a href="part-claims.html" class=""><span class="no">7</span>六つの主張</a></li><li><a href="part-build.html" class=""><span class="no">8</span>主不等式の組み立て</a></li><li><a href="part-design.html" class=""><span class="no">9</span>パラメータの選び方</a></li><li><a href="sec-main-to-rh-proofs.html" class=""><span class="no">10</span>主不等式から、リーマン予想へ：証明の細部</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">11</span>六つの項と、根拠の定理</a></li><li><a href="sec-lift-assembly-details.html" class=""><span class="no">12</span>持ち上げと、組み立ての細部</a></li><li><a href="part-A.html" class=""><span class="no">13</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">14</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">15</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">16</span>体積の逆数 <span class="math inline">\(F\)</span></a><ol><li><a href="sec-F-what.html" class=""><span class="no">16.1</span><span class="math inline">\(F\)</span> とは何か</a></li><li><a href="sec-C-flow.html" class="cur"><span class="no">16.2</span>全体の流れ：同じ内積公式を、二回、逆の向きに使う</a></li><li><a href="sec-C-auxspaces.html" class=""><span class="no">16.3</span>補助の空間</a></li><li><a href="sec-C-steps123.html" class=""><span class="no">16.4</span>段 (1)〜(3)：体積を、一本ずつの持ち上げの体積に分ける</a></li><li><a href="sec-C-chain.html" class=""><span class="no">16.5</span>反復持ち上げの行列式</a></li><li><a href="sec-C-comparison.html" class=""><span class="no">16.6</span>段 (4)：比較作用素。<span class="math inline">\(Z_j\)</span> の比を、<span class="math inline">\(L\)</span> 値の比に直す</a></li><li><a href="sec-C-step5.html" class=""><span class="no">16.7</span>段 (5)：<span class="math inline">\(L\)</span> 値を、小さい持ち上げのノルムに戻す</a></li><li><a href="sec-C-hecke.html" class=""><span class="no">16.8</span>ヘッケ値の比</a></li><li><a href="sec-C-step6.html" class=""><span class="no">16.9</span>段 (6)：小さい持ち上げを、jet で測る</a></li><li><a href="sec-C-liftcost.html" class=""><span class="no">16.10</span>持ち上げ一本の費用</a></li><li><a href="sec-C-wheretwists.html" class=""><span class="no">16.11</span>良いひねりは、どこで効くか</a></li><li><a href="sec-C-squares.html" class=""><span class="no">16.12</span>交換の正方形</a></li><li><a href="sec-C-open.html" class=""><span class="no">16.13</span>分かっていないこと</a></li><li><a href="sec-stateC.html" class=""><span class="no">16.14</span>今の Lean の形：定理 C</a></li></ol></li><li><a href="part-twists.html" class=""><span class="no">17</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">18</span>補うベクトル：補助の形式</a></li><li><a href="part-appendix.html" class=""><span class="no">A</span>付録</a></li></ol></nav>
-<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-C.html">16 体積の逆数 \(F\)</a></div>
-<h2 id="sec:C-flow"><span class="secno" data-lv="1">16.2</span> 全体の流れ：同じ内積公式を、二回、逆の向きに使う</h2>
-<p><span class="anchor"></span><span class="anchor" id="int:MI-m-lower"></span></p>
-<p>この節と、段 (1)〜(6) の節は、人（数学者）とのやり取りで整理した、下界の側の全体の捉え方を、そのまま、この章の骨組みにしたものである。定理環境は使わず、Lean の宣言は、文の中に引く。Lean の形の主張は、それぞれの段の後の節にある。</p>
-<p>下界（定理 C）が知りたいのは、下の列全体の体積 <span class="math inline">\(\det(\Theta_\psi^*\Theta_\psi)\)</span> である。<span class="math inline">\(\Theta_\psi\)</span> は、<span class="math inline">\(\psi\)</span> でひねった下の列（目標の形式 <span class="math inline">\(\mathcal{T}\)</span> から、<span class="math inline">\(Y_m\)</span> の上の形式へ）。<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>。公式は、一つの <span class="math inline">\(\psi\)</span> について述べる（素数ごとに <span class="math inline">\(\psi\)</span> を変えるのは、公式を使う段になってから）。主張は Lean の本文を読んだ。証明は読んでいない。</p>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">リーマン予想の証明：流れと、細部</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="sec-setting.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="part-assembly.html" class=""><span class="no">4</span>不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">5</span>舞台：空間と形式</a></li><li><a href="part-tools.html" class=""><span class="no">6</span>テータ持ち上げと jet</a></li><li><a href="part-claims.html" class=""><span class="no">7</span>六つの主張</a></li><li><a href="part-build.html" class=""><span class="no">8</span>主不等式の組み立て</a></li><li><a href="part-design.html" class=""><span class="no">9</span>パラメータの選び方</a></li><li><a href="sec-main-to-rh-proofs.html" class=""><span class="no">10</span>主不等式から、リーマン予想へ：証明の細部</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">11</span>六つの項と、根拠の定理</a></li><li><a href="sec-lift-assembly-details.html" class=""><span class="no">12</span>主不等式の組み立て：格子の定理、定理 C、主不等式の証明</a></li><li><a href="part-seesaw.html" class=""><span class="no">13</span>反復持ち上げと、シーソー恒等式</a></li><li><a href="part-A.html" class=""><span class="no">14</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">15</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">16</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">17</span>体積の逆数 <span class="math inline">\(F\)</span></a><ol><li><a href="sec-C-flow.html" class="cur"><span class="no">17.1</span>方針と、<span class="math inline">\(F\)</span> の意味</a></li><li><a href="sec-C-general.html" class=""><span class="no">17.2</span>一般の出口と、比較作用素の族</a></li><li><a href="sec-C-construct.html" class=""><span class="no">17.3</span><span class="math inline">\(F\)</span> の作りと、一般の出口の証明</a></li><li><a href="sec-C-chain.html" class=""><span class="no">17.4</span>(i) 等式 <span class="math inline">\(F(\psi)\,Z(\psi) = F(1)\,Z(1)\)</span></a></li><li><a href="sec-C-arch.html" class=""><span class="no">17.5</span>(ii)(iii) <span class="math inline">\(F(1) \ne 0\)</span> と、無限素点の上界</a></li><li><a href="sec-C-fin.html" class=""><span class="no">17.6</span>(iv) 有限素点の上界</a></li><li><a href="sec-C-comparison.html" class=""><span class="no">17.7</span>比較作用素の族の存在（データ）</a></li><li><a href="sec-C-open.html" class=""><span class="no">17.8</span>分かっていないことと、書いていて分かったこと</a></li><li><a href="sec-stateC.html" class=""><span class="no">17.9</span>第一部へ移すもの（定理 C の材料）</a></li></ol></li><li><a href="part-twists.html" class=""><span class="no">18</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">19</span>補うベクトル：補助の形式</a></li><li><a href="part-appendix.html" class=""><span class="no">A</span>付録</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-C.html">17 体積の逆数 \(F\)</a></div>
+<h2 id="sec:C-flow"><span class="secno" data-lv="1">17.1</span> 方針と、<span class="math inline">\(F\)</span> の意味</h2>
+<p><span class="anchor"></span><span class="anchor" id="sec:F-what"></span><span class="anchor" id="int:MI-m-lower"></span></p>
+<p>知りたいのは、下の列全体の体積 <span class="math inline">\(Z(\psi) = \det(\Theta_\psi^*\Theta_\psi)\)</span> である。<span class="math inline">\(\Theta_\psi\)</span> は、<span class="math inline">\(\psi\)</span> でひねった下の列（目標の形式 <span class="math inline">\(\mathcal{T}\)</span> から、<span class="math inline">\(Y_m\)</span> の上の形式へ）。<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>。公式は、一つの <span class="math inline">\(\psi\)</span> について述べる（素数ごとに <span class="math inline">\(\psi\)</span> を変えるのは、公式を使う段になってから）。</p>
 <p class="note"><strong>仕組みの芯：同じ内積公式を、二回、逆の向きに使う。</strong> <span class="math display">\[\underbrace{\text{下の列の体積}}_{\text{定値でない空間。直接は測れない}}
   \;\xrightarrow{\ \text{内積公式}\ }\; \underbrace{L\text{ 値の積}}_{\text{仲立ち}}
-  \;\xleftarrow{\ \text{同じ内積公式}\ }\; \underbrace{\text{小さい持ち上げのノルム}}_{U(1) \to \text{定値の } U(2z)\text{。jet で測れる}}\]</span> 内積公式は、ラリスの内積公式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/SiegelWeil/RallisInner/SharpData.lean#L268"><code>SiegelWeil.IsSharp.petersson_lift_eq_integral</code></a>。<code>Lib</code>、既知）：テータ持ち上げ <span class="math inline">\(\Theta\)</span> について、<span class="math inline">\(\langle\Theta y&#39;, \Theta y\rangle\)</span> は、もとの内積に、<span class="math inline">\(L\)</span> 関数のオイラー積になる級数を作用させたものに等しい。一回目は、下の列の一段に当てて、体積を <span class="math inline">\(L\)</span> 値に落とす（下の (3)、(4)）。二回目は、いちばん小さい場合（<span class="math inline">\(U(1)\)</span> の上の定数関数 <span class="math inline">\(1\)</span> の持ち上げ）に当てて、同じ <span class="math inline">\(L\)</span> 値を、具体的な形式のノルムとして書く（下の (5)）。<span class="math inline">\(L\)</span> 値は、両方の公式に出るので、消すと、「大きい持ち上げの体積」が「小さい持ち上げのノルムたちの積」になる。小さい持ち上げは、定値の群の上にあり、重さの図形が一行だけなので、上の列と同じ道具（jet の大きさ <span class="math inline">\(s_\infty\)</span> と、素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span>）で測れる（下の (6)）。<strong>ここまでは等式。</strong>最後の、jet を数で抑える所だけが不等式で、上の列とは、向きが逆になる（下の「どこまでが等式で…」）。</p>
-<p><strong>書き換えの鎖と、出てくるテータ持ち上げ。</strong>上の (1)〜(6) を、一列に並べると： <span class="math display">\[\Theta^*\Theta \;\to\; \prod_jR_j^{Y_0} \;\to\; \prod_j\det R_j^{W_j} \;\to\; \prod_j\underbrace{\det(\mathsf{u}_j^*\mathsf{u}_j)}_{\text{別の体積}} \;\to\; L\text{ 値の積} \;\to\; \prod\|\varphi_{\nu, z}\|^2 \;\to\; \text{jet}.\]</span> 書き換えのたびに、別のテータ持ち上げ（別の空間の組）に移る。下界だけで、四種類ある。</p>
+  \;\xleftarrow{\ \text{同じ内積公式}\ }\; \underbrace{\text{小さい持ち上げのノルム}}_{U(1) \to \text{定値の } U(2z)\text{。jet で測れる}}\]</span> 内積公式は、ラリスの内積公式（定理 <a class="ref" href="sec-C-chain.html#thm:C-rallis">17.4.2</a>。既知）：テータ持ち上げ <span class="math inline">\(\Theta\)</span> について、<span class="math inline">\(\langle\Theta y&#39;, \Theta y\rangle\)</span> は、もとの内積に、<span class="math inline">\(L\)</span> 関数のオイラー積になる級数を作用させたものに等しい。一回目は、下の列の一段に当てて、体積を <span class="math inline">\(L\)</span> 値に落とす（下の表の段 (3)、(4)）。二回目は、いちばん小さい場合（<span class="math inline">\(U(1)\)</span> の上の定数関数 <span class="math inline">\(1\)</span> の持ち上げ）に当てて、同じ <span class="math inline">\(L\)</span> 値を、具体的な形式のノルムとして書く（段 (5)）。<span class="math inline">\(L\)</span> 値は、両方の公式に出るので、消すと、「大きい持ち上げの体積」が「小さい持ち上げのノルムたちの積」になる。小さい持ち上げは、定値の群の上にあり、重さの図形が一行だけなので、上の列と同じ道具（jet の大きさ <span class="math inline">\(s_\infty\)</span> と、素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span>）で測れる（段 (6)）。<strong>ここまでは等式。</strong>最後の、jet を数で抑える所だけが不等式で、上の列とは、向きが逆になる。</p>
+<h4 id="段ごとの道具とこの章での置き場所">段ごとの、道具と、この章での置き場所。</h4>
+<p>段 (1)〜(6) は、書き換えの考え方の順である。この章の節は、出口の結論の順（<a class="ref" href="sec-C-chain.html#sec:C-chain">17.4</a>、<a class="ref" href="sec-C-arch.html#sec:C-arch">17.5</a>、<a class="ref" href="sec-C-fin.html#sec:C-fin">17.6</a>）に並べてあるので、各段の中身が、どの節に在るかを、右の欄に書く。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 30%" />
+<col style="width: 20%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">書き換えの道具</th>
+<th style="text-align: left;">値の分からない定数</th>
+<th style="text-align: left;">この章での置き場所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(1) 一本ずつに分ける</td>
+<td style="text-align: left;">持ち上げの合成。ラリスの級数の作用素</td>
+<td style="text-align: left;"><span class="math inline">\(c(\psi)\)</span>（大きさだけ、未知の定数 <span class="math inline">\(\times\)</span> 式）</td>
+<td style="text-align: left;">(i) の段 1〜3（<a class="ref" href="sec-C-chain.html#sec:C-chain">17.4</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(2) <span class="math inline">\(Y_0\)</span> から <span class="math inline">\(W_j\)</span> へ</td>
+<td style="text-align: left;">ヘッケ固有系への分解。重複度が、符号によらないこと</td>
+<td style="text-align: left;">無し</td>
+<td style="text-align: left;">(i)（<a class="ref" href="sec-C-chain.html#sec:C-chain">17.4</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(3) 一本の体積</td>
+<td style="text-align: left;">ラリスの内積公式（一回目）</td>
+<td style="text-align: left;"><span class="math inline">\(A_j\)</span></td>
+<td style="text-align: left;">(i)（<a class="ref" href="sec-C-chain.html#sec:C-chain">17.4</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(4) 比較作用素</td>
+<td style="text-align: left;">運ぶ形式、貼り合わせ、交換の恒等式（三回）、像への圧縮</td>
+<td style="text-align: left;"><span class="math inline">\(c&#39;_\psi\)</span>、<span class="math inline">\(C_j\)</span></td>
+<td style="text-align: left;">(i) の段 4、比較作用素の族（定義 <a class="ref" href="sec-C-general.html#def:C-comparison-family">17.2.1</a>、<a class="ref" href="sec-C-comparison.html#sec:C-comparison">17.7</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(5) <span class="math inline">\(L\)</span> 値を、ノルムに</td>
+<td style="text-align: left;">内積公式（二回目）を、<span class="math inline">\(U(1) \to U(2z)\)</span> の、定数関数 <span class="math inline">\(1\)</span> に</td>
+<td style="text-align: left;">（明示的な定数。Lean では未確認）</td>
+<td style="text-align: left;"><span class="math inline">\(G\)</span> の材料（<a class="ref" href="sec-C-construct.html#sec:C-construct">17.3</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(6) jet で測る</td>
+<td style="text-align: left;">jet の大きさ、正規形と鋭さ、試験の形式</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">(iii)（<a class="ref" href="sec-C-arch.html#sec:C-arch">17.5</a>）と (iv) の終わり（<a class="ref" href="sec-C-fin.html#sec:C-fin">17.6</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>良いひねりの条件が、どの段の、どの因子で効くかは、一か所（<a class="ref" href="sec-C-fin.html#sec:C-fin">17.6</a> の「良いひねりの条件が、どこで効くか」）にまとめた。</p>
+<p><strong>書き換えの鎖と、出てくるテータ持ち上げ。</strong>上の表の (1)〜(6) を、一列に並べると： <span class="math display">\[\Theta^*\Theta \;\to\; \prod_jR_j^{Y_0} \;\to\; \prod_j\det R_j^{W_j} \;\to\; \prod_j\underbrace{\det(\mathsf{u}_j^*\mathsf{u}_j)}_{\text{別の体積}} \;\to\; L\text{ 値の積} \;\to\; \prod\|\varphi_{\nu, z}\|^2 \;\to\; \text{jet}.\]</span> 書き換えのたびに、別のテータ持ち上げ（別の空間の組）に移る。下界だけで、四種類ある。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -58,71 +116,69 @@
 <li><p>全体としては、<strong>知りたい量（定値でない空間を通る持ち上げの体積）を、定値の空間の上の、小さい持ち上げのノルムたちの積に、内積公式を何度も使って書き直す</strong>構成である。</p></li>
 </ul>
 <p><strong>どこまでが等式で、どこからが不等式か。</strong>(1)〜(5) の書き換えは、どれも<strong>等式</strong>である（定数 <span class="math inline">\(C\)</span>、<span class="math inline">\(C_j\)</span>、<span class="math inline">\(A_j\)</span> などは、値の分からないものもあるが、ひねりによらないので、<span class="math inline">\(F(\psi)\,Z(\psi) = F(1)\,Z(1)\)</span> の形にすると消える）。体積と、小さい持ち上げのノルムの積の関係は、等式。<strong>不等式になるのは、その先</strong>：jet の大きさと割り切れを、数 <span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_{\mathrm{fin}}\)</span> で抑える所（(6)）、比較作用素の行列式の大きさ、ひねった量の <span class="math inline">\(p\)</span> 進の大きさ（良いひねり）。上界の側も、同じ作りである：シーソーの書き換えは等式で、jet の行列の成分を抑える所が不等式。</p>
-<p><strong>不等式の向きは、二つの側で、逆である。</strong></p>
-<ul>
-<li><p>上界の側が要るのは、jet が「大きすぎない」（<span class="math inline">\(\exp(s_\infty)\)</span> 以下）、「十分割り切れる」（<span class="math inline">\(s_{\mathrm{fin}}\)</span> 以上）。上からの評価。</p></li>
-<li><p>下界の側が、積公式に乗せるのは、体積の<strong>逆数</strong> <span class="math inline">\(F\)</span> である。だから、<span class="math inline">\(F\)</span> の上界、つまり、ノルムの<strong>下界</strong>が要る。無限素点では、主な組の逆数が <span class="math inline">\(\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)\)</span> 以下（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean#L103"><code>AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum</code></a>。定理 <a class="ref" href="sec-C-hecke.html#thm:C-G-arch">16.8.4</a>）：ノルムが、<span class="math inline">\(\exp(\sum s_\infty)\)</span> の程度まで、実際に大きい。素点 <span class="math inline">\(\iota\)</span> では、逆数の <span class="math inline">\(p\)</span> 進の大きさが、素数の和の項 <span class="math inline">\(\mathrm{fin}_p\)</span> の分まで：<span class="math inline">\(s_{\mathrm{fin}}\)</span> より余計には、割り切れない。</p></li>
-<li><p>この逆向きの評価のうち、<strong><span class="math inline">\(p\)</span> 進の側</strong>は、jet の評価の<strong>鋭さ</strong>（ある係数の付値が、ちょうどの値を持つこと）から来る。<strong>無限素点の側</strong>は、鋭さでなく、ラリスの内積公式による、ノルムの正確な値から来る（解釈 <a class="ref" href="sec-jet.html#int:sfin-birth">6.4.8</a>）。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（<span class="sans-serif">AutomorphicTheory/ThetaFunction/JetEstimates/</span>。データへの当てはめのファイルも、同じフォルダの中に在る。例 <span class="sans-serif">Sharpness/AdmissibleData.lean</span>）。下界の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。</p></li>
-<li><p><strong><span class="math inline">\(\mathrm{main}\)</span> が消えるのは、上界の側の上界と、下界の側の下界が、同じ式 <span class="math inline">\(s_\infty - s_{\mathrm{fin}}\)</span> で与えられるからである。</strong>同じ対象が出るから自動的に、ではない。等式で運べるのは、小さい持ち上げのノルムまでで、最後の一歩は、両側とも不等式。鋭さが、二つをつなぐ。ずれの分（下界の側では <span class="math inline">\(\tfrac{fm}{k}b + 3x^{34}\)</span>、<span class="math inline">\(x^{33} + 8f\)</span> など）が、誤差 <span class="math inline">\(E_{\mathrm{lift}}\)</span> に入る。</p></li>
-</ul>
+<p><strong>不等式の向きは、二つの側で、逆である</strong>（勘定は解釈 <a class="ref" href="sec-jet.html#int:upper-lower-match">6.4.9</a>）。下界の側が積公式に乗せるのは、体積の<strong>逆数</strong> <span class="math inline">\(F\)</span> なので、ノルムの<strong>下界</strong>が要る：無限素点では、ラリスの内積公式によるノルムの正確な値（定理 <a class="ref" href="sec-C-arch.html#thm:C-G-arch">17.5.4</a>）、素点 <span class="math inline">\(\iota\)</span> では、jet の評価の鋭さ（解釈 <a class="ref" href="sec-C-fin.html#int:C-sharpness">17.6.11</a>）。ずれの分（<span class="math inline">\(\tfrac{fm}{k}b + 3x^{34}\)</span>、<span class="math inline">\(x^{33} + 8f\)</span> など）が、<span class="math inline">\(A_\infty\)</span> と <span class="math inline">\(\mathrm{chain}_p\)</span> の、<span class="math inline">\(\mathrm{main}\)</span> 以外の項に入る。</p>
 <p><strong>なぜ、二段にするか。</strong>定値でない群の上の持ち上げ（下の列）は、直接は扱えない。内積公式で、階数 <span class="math inline">\(1\)</span> の対象（指標と、その <span class="math inline">\(L\)</span> 値）に落とす。<span class="math inline">\(L\)</span> 値のままでは、無限素点での大きさも、<span class="math inline">\(p\)</span> 進の大きさも、測れないので、もう一度、内積公式で、定値の群の上の形式のノルムに上げ直す。「定値でない世界 <span class="math inline">\(\to\)</span> <span class="math inline">\(L\)</span> 値 <span class="math inline">\(\to\)</span> 定値の世界」と回って、最後は、上の列と同じ道具で評価する。<span class="math inline">\(L\)</span> 値を「代数的な部分 <span class="math inline">\(\times\)</span> 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（Lean の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。中身は確かめていない）。</p>
-<h4 id="段ごとの道具と良いひねりが効く所">段ごとの、道具と、良いひねりが効く所。</h4>
+<div class="env ex" data-num="17.1.1" id="int:MI-F-what"><p class="env-head"><span class="env-name">解釈 17.1.1</span><span class="env-title">（<span class="math inline">\(F\)</span> とは何か。なぜ、比にするか）</span></p>
+
+<p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04）を、書き手が読んで、まとめた。等式と定義は、この章の補題と定義の主張（解釈 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">17.4.6</a>、定理 <a class="ref" href="sec-C-chain.html#thm:C-liftcost">17.4.9</a>、解釈 <a class="ref" href="sec-C-fin.html#lem:C-G">17.6.9</a>、定義 <a class="ref" href="sec-C-construct.html#def:C-Fj">17.3.3</a>、<a class="ref" href="sec-C-construct.html#def:C-F">17.3.4</a>）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/StandardGridTriangles.lean#L63"><code>AdmissibleData.exists_isTriangle_standard</code></a> は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。</p>
+<p><strong>なぜ、ひねるか。</strong>ひねらない体積の、<span class="math inline">\(p\)</span> 進の大きさは、抑えられない：<span class="math inline">\(L\)</span> 値の比や、射影の分母が、<span class="math inline">\(p\)</span> で、割れうるからである。そこで、素点 <span class="math inline">\(\iota\)</span> ごとに、それらが、<span class="math inline">\(p\)</span> で、ほとんど割れないひねり <span class="math inline">\(\xi_\iota\)</span> を選び、ひねった体積で評価する。無限素点は、ひねらないまま、測る。ひねった体積と、もとの体積をつなぐ補正が、<span class="math inline">\(F\)</span> である。</p>
+<p><strong><span class="math inline">\(F\cdot\)</span> 体積が、ひねりによらないのは、そうなるように、式で作ってあるからである。</strong>体積を、等式で運ぶと（上の表の段 (1)〜(5)）、ひねりによる部分は、「値の分かる因子の積」になり、値の分からない定数は、ひねりによらない。<span class="math inline">\(F\)</span> は、その値の分かる因子の、逆数を並べたものである。</p>
+<p><strong>等式に出る数は、三種類。</strong></p>
+<ul>
+<li><p><strong>ひねりによらず、値は分からない定数</strong>（<span class="math inline">\(C\)</span>、<span class="math inline">\(A_j\)</span>、<span class="math inline">\(C_j\)</span>）。主張が「定数があって、すべてのひねりで」の順なので、ひねりによらないこと自体は、示されている。</p></li>
+<li><p><strong>ひねりにより、存在だけ分かる数</strong>（段 (1) の <span class="math inline">\(c(\psi)\)</span>、段 (4) の <span class="math inline">\(c&#39;_\psi\)</span>）。大きさが、「共通の未知の定数 <span class="math inline">\(\times\)</span> 式で分かる量」と分かる。</p></li>
+<li><p><strong>ひねりにより、式で分かる量</strong>：<span class="math inline">\(q_\psi\)</span> の冪、<span class="math inline">\(L\)</span> 値と、その比、比較作用素の行列式、階数 <span class="math inline">\(1\)</span> の持ち上げのノルム。</p></li>
+</ul>
+<p><strong>もとの事実は、どれも、ひねり一つごとの等式である。比の形は、値の分からない定数を消すために、後からまとめたもの。</strong>どの段も、「体積 <span class="math inline">\(=\)</span>（未知の定数）<span class="math inline">\(\times\)</span>（ひねりの式）」の形で、この情報は、比を知ることと同じである。ひねらない体積の、絶対的な大きさは、どこからも出ない（段 (4)(5) は、<span class="math inline">\(\psi = 1\)</span> では、恒等式になる）。</p>
+<p><strong>なぜ、未知の定数を、<span class="math inline">\(W\)</span> に入れられないか。</strong>積公式の補題は、すべての共役 <span class="math inline">\(\sigma\)</span> での大きさと、すべての <span class="math inline">\(\iota\)</span> での <span class="math inline">\(p\)</span> 進の大きさを要る（高さの評価）。未知の定数について分かるのは、せいぜい、ふつうの絶対値だけで、代数的かどうかも分からない。入れると、どの素点でも測れない。だから、比で消すしかない。一方、式で分かる、ひねりの関数は、<strong>測りやすい所でだけ、測ればよい</strong>：無限素点では <span class="math inline">\(\psi = 1\)</span> での値、素点 <span class="math inline">\(\iota\)</span> では、良いひねり <span class="math inline">\(\xi_\iota\)</span> での値。</p>
 <div class="center">
-<div class="tablewrap"><table style="width:90%;">
+<div class="tablewrap"><table style="width:92%;">
 <colgroup>
-<col style="width: 18%" />
-<col style="width: 27%" />
-<col style="width: 18%" />
-<col style="width: 27%" />
+<col style="width: 26%" />
+<col style="width: 32%" />
+<col style="width: 34%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">段</th>
-<th style="text-align: left;">書き換えの道具</th>
-<th style="text-align: left;">値の分からない定数</th>
-<th style="text-align: left;">素点 <span class="math inline">\(\iota\)</span> で測る因子と、良いひねりの条件</th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span> の因子</th>
+<th style="text-align: left;">無限素点（<span class="math inline">\(\psi = 1\)</span>。<a class="ref" href="sec-C-arch.html#sec:C-arch">17.5</a>）</th>
+<th style="text-align: left;">素点 <span class="math inline">\(\iota\)</span>（<span class="math inline">\(\psi = \xi_\iota\)</span>。<a class="ref" href="sec-C-fin.html#sec:C-fin">17.6</a>）</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">(1) 一本ずつに分ける</td>
-<td style="text-align: left;">持ち上げの合成。ラリスの級数の作用素</td>
-<td style="text-align: left;"><span class="math inline">\(c(\psi)\)</span>（大きさだけ、未知の定数 <span class="math inline">\(\times\)</span> 式）</td>
-<td style="text-align: left;">スカラー（<span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\mathrm{rat}_{ij}\)</span>）。比の逆数が、<span class="math inline">\(p\)</span> で、ほとんど割れない</td>
+<td style="text-align: left;">スカラー（<span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\mathrm{rat}_{ij}\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span>（何もしない）</td>
+<td style="text-align: left;">良いひねり。<span class="math inline">\(\mathrm{dim}\binom{m}{2}t\,R_p\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">(2) <span class="math inline">\(Y_0\)</span> から <span class="math inline">\(W_j\)</span> へ</td>
-<td style="text-align: left;">ヘッケ固有系への分解。重複度が、符号によらないこと</td>
-<td style="text-align: left;">無し</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">比較作用素の行列式</td>
+<td style="text-align: left;">分母 <span class="math inline">\(M\)</span> の冪。<span class="math inline">\(3fmb(\log b)^2\)</span></td>
+<td style="text-align: left;">射影の分母（セルマー群の長さ）。<span class="math inline">\(r\,\pi_p\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">(3) 一本の体積</td>
-<td style="text-align: left;">ラリスの内積公式（一回目）</td>
-<td style="text-align: left;"><span class="math inline">\(A_j\)</span></td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">主な組（<span class="math inline">\(k/2\)</span> 個）</td>
+<td style="text-align: left;">内積公式で、等式。<span class="math inline">\(-\sum_\tau s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;">jet の鋭さ。<span class="math inline">\(+2\mathrm{fin}_p\log p\)</span>（と <span class="math inline">\(d_p + 2R_p\)</span>）</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">(4) 比較作用素</td>
-<td style="text-align: left;">運ぶ形式、貼り合わせ、交換の恒等式（三回）、像への圧縮</td>
-<td style="text-align: left;"><span class="math inline">\(c&#39;_\psi\)</span>、<span class="math inline">\(C_j\)</span></td>
-<td style="text-align: left;">比較作用素の行列式。導手が <span class="math inline">\(p\)</span> と素（整を整に移す）。射影の分母が小さい</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(5) <span class="math inline">\(L\)</span> 値を、ノルムに</td>
-<td style="text-align: left;">内積公式（二回目）を、<span class="math inline">\(U(1) \to U(2z)\)</span> の、定数関数 <span class="math inline">\(1\)</span> に</td>
-<td style="text-align: left;">（明示的な定数。Lean では未確認）</td>
-<td style="text-align: left;">分岐した組の比の逆数。主な組には、分母の条件と、階数 <span class="math inline">\(4\)</span> の組の比</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">(6) jet で測る</td>
-<td style="text-align: left;">jet の大きさ、正規形と鋭さ、試験の形式</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">主な組の主項 <span class="math inline">\(2\mathrm{fin}_p\log p\)</span>。ひねりによらない</td>
+<td style="text-align: left;">分岐した組（<span class="math inline">\(5m\)</span> 個）</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">良いひねりで、粗く。<span class="math inline">\(10\,m\,R_p\)</span></td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p>良いひねりは、書き換え（等式）には使わない。等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 <span class="math inline">\(\iota\)</span> で、各因子の、<span class="math inline">\(p\)</span> 進の大きさを抑える所だけである。ひねりは、<span class="math inline">\(\iota\)</span> ごとに選ぶ。</p>
+<p><span class="math inline">\(\mathrm{main}\)</span> が出るのは、主な組の行だけで、ほかの行は、費用（誤差）である。主な組は、主項を運ぶので、鋭く測る。分岐した組は、誤差なので、粗くてよい。<strong>良いひねりは、書き換え（等式）には使わない。</strong>等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 <span class="math inline">\(\iota\)</span> で、<span class="math inline">\(F(\xi_\iota)\)</span> の各因子の、<span class="math inline">\(p\)</span> 進の大きさを抑える所だけである。</p>
+<p><strong>説明の順序</strong>（利用者の提案）。<span class="math inline">\(F\)</span> より先に、ひねらない体積の書き換えを述べると、<span class="math inline">\(F\)</span> の意味が分かりやすい：(あ) ひねらない体積は、未知の定数 <span class="math inline">\(\times\)</span>（目標の形式の、<span class="math inline">\(L\)</span> 値に当たる数の積）、(い) ひねると変わる部分は、式で分かる、(う) <span class="math inline">\(F\)</span> は、その式で分かる部分の、逆数、(え) <span class="math inline">\(F(1)\)</span> を無限素点で、<span class="math inline">\(F(\xi_\iota)\)</span> を <span class="math inline">\(\iota\)</span> で測ると、合わせて、全素点での体積 <span class="math inline">\(\approx e^{\mathrm{dim}\cdot\mathrm{main}}\)</span> が出る（解釈 <a class="ref" href="sec-MI-tool.html#int:MI-lattice">4.2.5</a> の、格子の共体積）。</p>
+</div>
+<h4 id="費用が上界の側とひねりの側に分かれること">費用が、上界の側と、ひねりの側に、分かれること</h4>
+<p>（<a class="ref" href="part-assembly.html#part:assembly">4</a> の解釈 <a class="ref" href="sec-MI-product.html#int:MI-product-why">7.2.1</a> から移した。下界の側の素数の種類は、解釈 <a class="ref" href="sec-C-kinds.html#int:C-primekinds">18.8.3</a>）。</p>
+<ul>
+<li><p><strong>定理 A(a) には、ひねりは出てこない。定理 A(b) は、<span class="math inline">\(p\)</span> で許される、すべての指標について、同じ評価を与える。</strong>だから、下界の側が、<span class="math inline">\(\iota\)</span> ごとに、どのひねりを選んでも、上界の側は困らない。上界の側は、ひねりに、注文を付けない。</p></li>
+<li><p><strong><span class="math inline">\(\iota\)</span> での指数は、足し算で分かれる。</strong>上界の側のずれ（<span class="math inline">\(e_p\)</span>。素数の種類で違う。<a class="ref" href="sec-stateAb.html#sec:Ab-kinds">15.1.2</a>）と、ひねりの費用（<span class="math inline">\(\mathrm{chain}_p\)</span>。良いひねりの種類で違う。解釈 <a class="ref" href="sec-C-kinds.html#int:C-primekinds">18.8.3</a>）は、互いに相手を知らない。<strong>上界の側のずれが、素数ごとに違っても、良いひねりに要求される条件は、どの素数でも、同じ三つである</strong>（導手が <span class="math inline">\(p\)</span> と素、比、分母）。二つが出会うのは、和を取る所だけである。</p></li>
+<li><p><strong>特別な素数は、二つの側で、ほとんど重ならない。</strong><span class="math inline">\(p_N\)</span> は、上界の側で損が大きく、ひねりの側では、ほぼ何もない。<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> は、上界の側では何もなく（分解していて、<span class="math inline">\(x_1\)</span> より大きい）、ひねりの側で、馴分岐の型の損を払う。</p></li>
+<li><p><strong>二つの側をつなぐのは</strong>、「<span class="math inline">\(p\)</span> で許される」という条件（ひねりの導手が、<span class="math inline">\(p\)</span> とも、<span class="math inline">\(Mp_N\)</span> とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の <span class="math inline">\(\mathrm{gain}_p\)</span> と、下界の側の <span class="math inline">\(2k\,\mathrm{fin}_p\log p\)</span> が、対になる）の二つである。どちらも、ひねりへの要求ではない。</p></li>
+</ul>
 
-<div class="pager"><span><a href="sec-F-what.html">← 16.1 \(F\) とは何か</a></span><span><a href="sec-C-auxspaces.html">16.3 補助の空間 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="part-C.html">← 17 体積の逆数 \(F\)</a></span><span><a href="sec-C-general.html">17.2 一般の出口と、比較作用素の族 →</a></span></div></main></div></body></html>

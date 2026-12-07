@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18.3 段 1・2：固有系が有限であることと、主成分 — リーマン予想の証明：流れと、細部</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}',ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">リーマン予想の証明：流れと、細部</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="sec-setting.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="part-assembly.html" class=""><span class="no">4</span>不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">5</span>舞台：空間と形式</a></li><li><a href="part-tools.html" class=""><span class="no">6</span>テータ持ち上げと jet</a></li><li><a href="part-claims.html" class=""><span class="no">7</span>六つの主張</a></li><li><a href="part-build.html" class=""><span class="no">8</span>主不等式の組み立て</a></li><li><a href="part-design.html" class=""><span class="no">9</span>パラメータの選び方</a></li><li><a href="sec-main-to-rh-proofs.html" class=""><span class="no">10</span>主不等式から、リーマン予想へ：証明の細部</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">11</span>六つの項と、根拠の定理</a></li><li><a href="sec-lift-assembly-details.html" class=""><span class="no">12</span>主不等式の組み立て：格子の定理、定理 C、主不等式の証明</a></li><li><a href="part-seesaw.html" class=""><span class="no">13</span>反復持ち上げと、シーソー恒等式</a></li><li><a href="part-A.html" class=""><span class="no">14</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">15</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">16</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">17</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">18</span>良いひねり</a><ol><li><a href="sec-C-goodtwists.html" class=""><span class="no">18.1</span>示すことと、証明の五つの段</a></li><li><a href="sec-C-twistdefs.html" class=""><span class="no">18.2</span>定義：ひねり、条件、素数ごとの数</a></li><li><a href="sec-C-twiststep12.html" class="cur"><span class="no">18.3</span>段 1・2：固有系が有限であることと、主成分</a></li><li><a href="sec-C-twiststep3.html" class=""><span class="no">18.4</span>段 3：主な組ごとの、階数 <span class="math inline">\(1\)</span> の主成分</a></li><li><a href="sec-C-twiststep4.html" class=""><span class="no">18.5</span>段 4：二つの族に同時に効くひねり</a></li><li><a href="sec-C-twiststep5.html" class=""><span class="no">18.6</span>段 5：セルマー群の長さから、分母</a></li><li><a href="sec-C-twistuse.html" class=""><span class="no">18.7</span>良いひねりの条件は、どこで効くか</a></li><li><a href="sec-C-kinds.html" class=""><span class="no">18.8</span>素数の種類（下界の側）</a></li><li><a href="sec-C-twistthm.html" class=""><span class="no">18.9</span>素数についての和（主不等式の側で使う）</a></li><li><a href="sec-C-twistnotes.html" class=""><span class="no">18.10</span>書いていて分かったこと</a></li></ol></li><li><a href="part-aux.html" class=""><span class="no">19</span>補うベクトル：補助の形式</a></li><li><a href="part-appendix.html" class=""><span class="no">A</span>付録</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-twists.html">18 良いひねり</a></div>
+<h2 id="sec:C-twiststep12"><span class="secno" data-lv="1">18.3</span> 段 1・2：固有系が有限であることと、主成分</h2>
+<p><span class="anchor"></span></p>
+<p>出口の証明の段 1・2 である。良いひねりを作る前に、ひねる相手（ガロア表現）を、有限個に揃える。段 1 で、現れる固有系が有限個であることを言い、段 2 で、固有系ごとに、持ち上げの表現の「主成分」を取る。主成分の存在は、ガロア表現の存在（節 <a class="ref" href="#sec:C-galoisrep">18.3.1</a>）から来る。</p>
+<div class="env thm" data-num="18.3.1" id="lem:C-finite-eigensystems"><p class="env-head"><span class="env-name">補題 18.3.1</span><span class="env-title">（同時固有空間の有限性）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/FormSpaces/HeckeEigensystems.lean#L141"><code>AutomorphicForm.finite_setOf_inf_iInf_eigenspace_ne_bot</code></a><br>Lean の場所：<span class="src">AutomorphicTheory/AutomorphicForm/FormSpaces/HeckeEigensystems.lean:143</span></p>
+<p><span class="math inline">\(K\)</span> を体、<span class="math inline">\(\mathsf{M}\)</span> を有限次元の <span class="math inline">\(K\)</span> 線形空間、<span class="math inline">\(I\)</span> を集合、<span class="math inline">\(T : I \to \mathrm{End}_K(\mathsf{M})\)</span>、<span class="math inline">\(\mathsf{N} \subset \mathsf{M}\)</span> を部分空間とする。このとき <span class="math display">\[\Bigl\{\, d : I \to K \;:\; \mathsf{N} \cap \bigcap_{i \in I}\ker\bigl(T(i) - d(i)\bigr) \ne 0 \,\Bigr\}\]</span> は有限集合である。</p>
+</div>
+<div class="env def" data-num="18.3.2" id="def:C-mainsummand"><p class="env-head"><span class="env-name">定義 18.3.2</span><span class="env-title">（主成分）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean#L649"><code>IsConjSelfDualLiftTraceSummand</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean#L423"><code>IsConjSelfDualWithInertiaBounds</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean#L556"><code>HasLiftTrace</code></a><br>Lean の場所：<span class="src">KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:654</span>、<span class="src">KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:430</span>、<span class="src">KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:558</span></p>
+<p><span class="math inline">\(p\)</span> を素数、<span class="math inline">\(O\)</span> を降下の対（階数 <span class="math inline">\(r&#39;\)</span> の空間から、階数 <span class="math inline">\(n&#39;\)</span> の定値の空間へ。<span class="math inline">\(t&#39; = n&#39; - r&#39;\)</span>）、<span class="math inline">\(z\)</span> を、有限素点と自然数の組から <span class="math inline">\(\mathbb{C}\)</span> への写像（固有系）、<span class="math inline">\(T\)</span> を、<span class="math inline">\(E\)</span> のガロア群の、階数 <span class="math inline">\(r&#39;\)</span> の <span class="math inline">\(p\)</span> 進表現とする（レベル、階数の上界、重さの予定、群の位数 <span class="math inline">\(\bar{N}\)</span> は、定理 <a class="ref" href="sec-C-twiststep5.html#thm:C-ribetexit">18.6.3</a> のもの）。<span class="math inline">\(T\)</span> が、<strong><span class="math inline">\(O\)</span> と <span class="math inline">\(z\)</span> についての主成分</strong>とは、次の二つが成り立つことである。</p>
+<ol class="ol-arabicparen">
+<li><p>ある跳びの族 <span class="math inline">\(J\)</span> について、<span class="math inline">\(T\)</span> は、共役自己双対で、レベルの上の素点で惰性の上界を持ち、跳び <span class="math inline">\(J\)</span> が主成分の重さの条件を満たす（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean#L423"><code>IsConjSelfDualWithInertiaBounds</code></a>）。</p></li>
+<li><p><span class="math inline">\(\vartheta\)</span> を、重さ <span class="math inline">\(0\)</span>、馴分岐の部分 <span class="math inline">\(\psi\)</span> の、<span class="math inline">\(U(1)(\mathbb{A})\)</span> の指標とし、<span class="math inline">\(\psi&#39;\)</span> を <span class="math inline">\(\vartheta^{-1}\)</span> の <span class="math inline">\(p\)</span> 進の指標とする。降下の対 <span class="math inline">\(V\)</span> が <span class="math inline">\(V\)</span> の指標 <span class="math inline">\(= O\)</span> の指標 <span class="math inline">\(\cdot\,\vartheta\)</span> を満たし、<span class="math inline">\(y \in \mathcal{A}(V)\)</span> が、<span class="math inline">\(z\)</span> の持ち上げのヘッケ多項式を持つ固有形式（ヘッケ多項式 <span class="math inline">\(H\)</span>）で、<span class="math inline">\(S\)</span> が <span class="math inline">\(H\)</span> に付随する表現なら、<span class="math inline">\(S\)</span> を正規化したもの（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean#L533"><code>normalisedRep</code></a>）は <span class="math display">\[\mathrm{tr}\,S \;=\; \psi&#39;\cdot\mathrm{tr}\,T \;+\; \sum_{e &lt; t&#39;}\mathrm{cyc}^{-e}\]</span> を満たす（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean#L556"><code>HasLiftTrace</code></a>）。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="18.3.3" id="thm:C-mainsummand"><p class="env-head"><span class="env-name">定理 18.3.3</span><span class="env-title">（固有系ごとの主成分）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/RegularFamily/MainSummands.lean#L142"><code>GoodTwists.Selmer.exists_isMainSummand_of_principal_eigenform</code></a><br>Lean の場所：<span class="src">KeyTheorems/GoodTwists/RegularFamily/MainSummands.lean:145</span></p>
+<p><span class="math inline">\(p\)</span> を素数、<span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span>、<span class="math inline">\(O\)</span> を降下の対（階数 <span class="math inline">\(r&#39;\)</span> から <span class="math inline">\(n&#39;\)</span> へ）、<span class="math inline">\(W\)</span> を、階数 <span class="math inline">\(r&#39;\)</span> の標準の定値の空間（重さ <span class="math inline">\(\kappa\)</span> の形式）、<span class="math inline">\(C\)</span> を、選んだ素点のラベルの組の有限集合、<span class="math inline">\(b\)</span> を、有限素点と自然数の組から <span class="math inline">\(\mathbb{C}\)</span> への写像とする。次を仮定する。</p>
+<ol class="ol-alphparen">
+<li><p><span class="math inline">\(W\)</span> の上の形式で、ラベルの冪等元の和 <span class="math inline">\(\sum_{c \in C}e_c\)</span> の像に入り、選んだレベルのヘッケ作用素の、固有値 <span class="math inline">\(b\)</span> の同時固有空間に入る、<span class="math inline">\(0\)</span> でないものがある。</p></li>
+<li><p>すべての <span class="math inline">\(c \in C\)</span> について、<span class="math inline">\((O, c)\)</span> は自明なひねりについての持ち上げの設定。レベルは、主成分のレベル（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/RegularFamily/LevelBounds.lean#L35"><code>GoodTwists.Selmer.LiftLevel.HasMainSummandLevel</code></a>。<span class="math inline">\(\omega\)</span> と、その位数、群の位数 <span class="math inline">\(\bar{N}\)</span> について）。階数の上界 <span class="math inline">\(\bar{r}\)</span> は <span class="math inline">\(3\)</span> の冪（<span class="math inline">\(\bar{r} = 3^{a+1}\)</span>）。<span class="math inline">\(\omega\)</span> の位数は、<span class="math inline">\(p\)</span> について、短い冪を避ける（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/LevelAndWeights.lean#L92"><code>AvoidsShortTamePowers</code></a>。解釈 <a class="ref" href="sec-C-twiststep5.html#int:C-omega-order">18.6.10</a>）。</p></li>
+<li><p><span class="math inline">\(\kappa\)</span> の跳びを、<span class="math inline">\(O\)</span> の重さでずらしたものが、主成分の重さの条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/MainSummandWeights.lean#L38"><code>IsMainSummandWeights</code></a>）を満たす。</p></li>
+</ol>
+<p>このとき、<span class="math inline">\(O\)</span> と <span class="math inline">\(b\)</span> についての主成分 <span class="math inline">\(T\)</span>（定義 <a class="ref" href="#def:C-mainsummand">18.3.2</a>）がある。</p>
+</div>
+<p><strong>定理 <a class="ref" href="#thm:C-mainsummand">18.3.3</a> の証明の概略</strong>（Lean の証明を読んだ）。(a) の <span class="math inline">\(0\)</span> でない形式 <span class="math inline">\(y\)</span> を取る。<span class="math inline">\(y\)</span> は <span class="math inline">\(\sum_ce_c\)</span> で固定されるので、ある <span class="math inline">\(c \in C\)</span> のラベルを持つ。<span class="math inline">\(y\)</span> を代数的な形式に移すと、選んだ素点（と共役）の外で球的で、ヘッケ多項式 <span class="math inline">\(\mathrm{heckePoly}(\mathrm{N}v, r&#39;, b(v))\)</span> を持つ固有形式になる。そこで、補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/RowsFromEigensystems.lean#L306"><code>exists_isMainSummand_of_eigenform</code></a>（<span class="src">KeyTheorems/GoodTwists/LiftRepresentations/RowsFromEigensystems.lean</span>:307）を使う。その証明は：</p>
+<ol class="ol-arabic">
+<li><p>ガロア表現の存在（定理 <a class="ref" href="#thm:C-galoisrep">18.3.4</a>）から、ヘッケ多項式に付随する階数 <span class="math inline">\(r&#39;\)</span> の表現 <span class="math inline">\(R\)</span> を取る。</p></li>
+<li><p><span class="math inline">\(T =\)</span> <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/RowsFromEigensystems.lean#L236"><code>mainSummandRep</code></a> <span class="math inline">\(\iota\ O\ R\)</span>：<span class="math inline">\(R\)</span> を、降下の指標の逆の <span class="math inline">\(p\)</span> 進の指標の、ノルムの冪 <span class="math inline">\((r&#39; - t&#39;)/2\)</span> でひねったもの。</p></li>
+<li><p><span class="math inline">\(T\)</span> が主成分であること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/RowsFromEigensystems.lean#L242"><code>mainSummandRep_spec</code></a>、同じファイルの 251 行）：<span class="math inline">\(\mathrm{tr}\,R(g)\)</span> は、ほとんどすべてのフロベニウスでの固有値 <span class="math inline">\(b(v, 1)\)</span> の極限なので、持ち上げの表現の跡は、(2) の形に分かれる。</p></li>
+</ol>
+<p>その下の層（主張だけ）：ラベルの存在 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/RegularFamily/MainSummands.lean#L59"><code>exists_productLabel_of_sum_tupleIdem</code></a>、ラベルから表現の型へ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/AttachedRepresentations.lean#L462"><code>isRepOfType_of_hasProductLabel</code></a>。</p>
+<h3 id="zztok7220zz-ガロア表現の存在主張だけ"><span class="secno" data-lv="2">18.3.1</span> ガロア表現の存在（主張だけ）</h3>
+<p><span class="anchor" id="sec:C-galoisrep"></span></p>
+<p class="note"><strong>この節の確かさ。</strong>主張だけである（利用者の決定。2026-12-07）。定理の主張は、Lean の docstring と、宣言の形を読んだ。文献は、Lean のファイルの注釈による。組み立ての地図は、ファイルの冒頭の注釈（<code>Plan</code>）と、フォルダの行数（<code>wc -l</code>）による。証明は読んでいない。読むなら：<span class="src">GaloisRepresentations/Selmer/GaloisRep/Main/AllRanks.lean</span> の冒頭と 482 行の証明、<span class="src">GaloisRepresentations/Selmer/GaloisRep/BaseChange/OddRank.lean</span>。</p>
+<div class="env thm" data-num="18.3.4" id="thm:C-galoisrep"><p class="env-head"><span class="env-name">定理 18.3.4</span><span class="env-title">（定値のユニタリ群の固有形式に付くガロア表現）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/GaloisRepresentations/Selmer/GaloisRep/Main/AllRanks.lean#L471"><code>Selmer.GaloisRep.sphericalCompat_std</code></a><br>Lean の場所：<span class="src">GaloisRepresentations/Selmer/GaloisRep/Main/AllRanks.lean:482</span></p>
+<p><span class="math inline">\(\ell\)</span> を素数、<span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell\)</span>、<span class="math inline">\(E\)</span> をヴェイユのデータつきの CM 体（<span class="math inline">\(1\)</span> の <span class="math inline">\(5040\)</span> 乗根を含む）、<span class="math inline">\(n \ge 1\)</span>、<span class="math inline">\(w\)</span> を <span class="math inline">\(E\)</span> の有限素点とする。<span class="math inline">\(f\)</span> を、階数 <span class="math inline">\(n\)</span> の標準の定値のユニタリの空間の上の、重さ <span class="math inline">\(\kappa\)</span> の固有形式で、有限素点 <span class="math inline">\(v\)</span> でのヘッケ多項式が <span class="math inline">\(P_v\)</span> のものとする。このとき</p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(P\)</span> に付随する表現がある：連続な <span class="math inline">\(r : \mathrm{Gal}(\bar{\mathbb{Q}}/E) \to GL_n(\bar{\mathbb{Q}}_\ell)\)</span> で、跡の形式が非退化で、どの <span class="math inline">\(\varepsilon &gt; 0\)</span> についても、ほとんどすべてのフロベニウス <span class="math inline">\(s\)</span>（素点 <span class="math inline">\(v\)</span>）で <span class="math inline">\(\det(X - r(s))\)</span> の係数が <span class="math inline">\(\iota(P_v)\)</span> の係数から <span class="math inline">\(\varepsilon\)</span> 以内のもの（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/GaloisRepresentations/PadicHodge/GaloisRep/Main/AttachedRepresentations.lean#L65"><code>PadicHodge.GaloisRep.Attached</code></a>）。</p></li>
+<li><p><span class="math inline">\(f\)</span> が <span class="math inline">\(w\)</span> で球的（<span class="math inline">\(K_w\)</span> で固定）なら、<span class="math inline">\(P\)</span> に付随するどの <span class="math inline">\(r\)</span> も、<span class="math inline">\(w\)</span> の上の各素点で、不分岐か結晶的で、ホッジ・テイトの跳びは <span class="math inline">\(\kappa\)</span> のもの。<span class="math inline">\(w\)</span> が分裂する（<span class="math inline">\(\bar{w} \ne w\)</span>）なら、<span class="math inline">\(\iota(P_w)\)</span> は、幾何的なフロベニウスを消す。</p></li>
+</ol>
+</div>
+<div class="env ex" data-num="18.3.5" id="int:C-galoisrep"><p class="env-head"><span class="env-name">解釈 18.3.5</span><span class="env-title">（文献と、置き場所）</span></p>
+
+<ul>
+<li><p><strong>文献</strong>（Lean の注釈による。中身は確かめていない）。docstring は、この定理を、<span class="math inline">\(GL_n\)</span> の共役自己双対でコホモロジー的なカスプ表現に付くガロア表現（Shin 2011、Chenevier–Harris 2013、Barnet-Lamb–Gee–Geraghty–Taylor 2014）の「弱い類似」と呼ぶ。奇の階数の場合のファイル（<span class="src">GaloisRepresentations/Selmer/GaloisRep/BaseChange/OddRank.lean</span>）の注釈が挙げる出典は：Chenevier–Harris, Construction of automorphic Galois representations II, Camb. J. Math. 1 (2013), Thm 3.2.3、Labesse, Changement de base CM et séries discrètes (2011), Cor. 5.3、Barnet-Lamb–Gee–Geraghty–Taylor, Potential automorphy and change of weight (2014), Thm 2.1.1。偶の階数を奇の階数に移すテータ持ち上げ（<span class="src">GaloisRepresentations/Selmer/GaloisRep/Main/ThetaLift.lean</span>）の注釈は、Blasius–Rogawski 1993、Shin 2011（考え方）、Harris–Soudry–Taylor 1993 を挙げる。</p></li>
+<li><p><strong>文献の形との違い</strong>（注釈による）。基底変換（Labesse）、局所と大域の両立つきのガロア表現、局所ラングランズ対応を、これで置き換える。「付随する」は、ほとんどすべてのフロベニウスで、特性多項式がヘッケ多項式に <span class="math inline">\(\ell\)</span> 進で近い、という弱い意味で、局所の両立は、球的な素点でだけ言う。局所の多項式は「消す」だけで、特性多項式とは限らない。ヴェイユ・ドリーニュ表現は作らない。</p></li>
+<li><p><strong>置き場所。</strong>既知の結果（Lean の注釈は <code>Known</code>）の、弱い形の形式化で、置き場所は主題 <code>GaloisRepresentations</code>（フォルダを合わせる前の <code>Lib</code>）である。</p></li>
+<li><p><strong>この章での使い道。</strong>定理 <a class="ref" href="#thm:C-mainsummand">18.3.3</a> の証明の 1 だけで、(1) の付随する表現を取るのに使う。主成分の局所の性質（定義 <a class="ref" href="#def:C-mainsummand">18.3.2</a> (1)）は、(2) から来る。</p></li>
+</ul>
+</div>
+<p><strong>Lean での組み立ての地図</strong>（<span class="src">GaloisRepresentations/Selmer/GaloisRep/Main/AllRanks.lean</span> の冒頭の <code>Plan</code> による。行数は <code>wc -l</code>。証明は読んでいない）。<span class="math inline">\(n\)</span> 次の形式を、二つの違う指標で、奇の階数 <span class="math inline">\(2n + 1\)</span> へ持ち上げ、それぞれのガロア表現から、余分な <span class="math inline">\(n + 1\)</span> 個の指標を消して、階数 <span class="math inline">\(n\)</span> の表現を得る（定理の証明の頭）。奇の階数の表現は、志村多様体のコホモロジーから切り出す。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:82%;">
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 40%" />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">フォルダ（<code>GaloisRepresentations/…</code>）</th>
+<th style="text-align: left;">役目</th>
+<th style="text-align: right;">行</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>Existence/Shimura</code>（42 ファイル）</td>
+<td style="text-align: left;">符号 <span class="math inline">\((1, n - 1)\)</span> の志村多様体の模型、合同関係、奇の <span class="math inline">\(n\)</span> でのコホモロジーの固有値</td>
+<td style="text-align: right;">27,266</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Existence/Cohomology</code>（35）</td>
+<td style="text-align: left;">エタール・コホモロジー、固有基底変換、不動点公式</td>
+<td style="text-align: right;">21,786</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Existence/PadicComparison</code>（20）</td>
+<td style="text-align: left;"><span class="math inline">\(\ell\)</span> の上でコホモロジーが結晶的であること、ホッジの類が跳びを与えること</td>
+<td style="text-align: right;">12,403</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Existence/General</code>（21）</td>
+<td style="text-align: left;">幾何と代数の一般の道具</td>
+<td style="text-align: right;">6,850</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Selmer/GaloisRep/Main</code>（10）</td>
+<td style="text-align: left;">種の表現を、消す多項式で階数 <span class="math inline">\(n\)</span> に切る。テータ持ち上げで全部の階数へ（<code>AllRanks</code>）</td>
+<td style="text-align: right;">6,208</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Selmer/GaloisRep/BaseChange</code>（9）</td>
+<td style="text-align: left;">奇の階数の、<span class="math inline">\(\ell\)</span> 進の極限と、二次の基底変換</td>
+<td style="text-align: right;">6,251</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Selmer/GaloisRep/LocalGlobal</code>（6）</td>
+<td style="text-align: left;">馴分岐の基底変換で、球的な場合に戻す</td>
+<td style="text-align: right;">3,082</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Selmer/GaloisRep/Pseudocharacter</code>、<code>QuadraticDescent</code></td>
+<td style="text-align: left;">擬指標、二次の降下</td>
+<td style="text-align: right;">2,301</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><code>Existence</code> の全体は 118 ファイル、68,305 行。<code>GaloisRepresentations</code> の全体（<code>PadicHodge</code>、<code>Selmer</code> を含む）は 214 ファイル、124,261 行。</p>
+
+<div class="pager"><span><a href="sec-C-twistdefs.html">← 18.2 定義：ひねり、条件、素数ごとの数</a></span><span><a href="sec-C-twiststep3.html">18.4 段 3：主な組ごとの、階数 \(1\) の主成分 →</a></span></div></main></div></body></html>

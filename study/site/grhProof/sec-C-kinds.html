@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18.8 素数の種類（下界の側） — リーマン予想の証明：流れと、細部</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}',ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">リーマン予想の証明：流れと、細部</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="sec-setting.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="part-assembly.html" class=""><span class="no">4</span>不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">5</span>舞台：空間と形式</a></li><li><a href="part-tools.html" class=""><span class="no">6</span>テータ持ち上げと jet</a></li><li><a href="part-claims.html" class=""><span class="no">7</span>六つの主張</a></li><li><a href="part-build.html" class=""><span class="no">8</span>主不等式の組み立て</a></li><li><a href="part-design.html" class=""><span class="no">9</span>パラメータの選び方</a></li><li><a href="sec-main-to-rh-proofs.html" class=""><span class="no">10</span>主不等式から、リーマン予想へ：証明の細部</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">11</span>六つの項と、根拠の定理</a></li><li><a href="sec-lift-assembly-details.html" class=""><span class="no">12</span>主不等式の組み立て：格子の定理、定理 C、主不等式の証明</a></li><li><a href="part-seesaw.html" class=""><span class="no">13</span>反復持ち上げと、シーソー恒等式</a></li><li><a href="part-A.html" class=""><span class="no">14</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">15</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">16</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">17</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">18</span>良いひねり</a><ol><li><a href="sec-C-goodtwists.html" class=""><span class="no">18.1</span>示すことと、証明の五つの段</a></li><li><a href="sec-C-twistdefs.html" class=""><span class="no">18.2</span>定義：ひねり、条件、素数ごとの数</a></li><li><a href="sec-C-twiststep12.html" class=""><span class="no">18.3</span>段 1・2：固有系が有限であることと、主成分</a></li><li><a href="sec-C-twiststep3.html" class=""><span class="no">18.4</span>段 3：主な組ごとの、階数 <span class="math inline">\(1\)</span> の主成分</a></li><li><a href="sec-C-twiststep4.html" class=""><span class="no">18.5</span>段 4：二つの族に同時に効くひねり</a></li><li><a href="sec-C-twiststep5.html" class=""><span class="no">18.6</span>段 5：セルマー群の長さから、分母</a></li><li><a href="sec-C-twistuse.html" class=""><span class="no">18.7</span>良いひねりの条件は、どこで効くか</a></li><li><a href="sec-C-kinds.html" class="cur"><span class="no">18.8</span>素数の種類（下界の側）</a></li><li><a href="sec-C-twistthm.html" class=""><span class="no">18.9</span>素数についての和（主不等式の側で使う）</a></li><li><a href="sec-C-twistnotes.html" class=""><span class="no">18.10</span>書いていて分かったこと</a></li></ol></li><li><a href="part-aux.html" class=""><span class="no">19</span>補うベクトル：補助の形式</a></li><li><a href="part-appendix.html" class=""><span class="no">A</span>付録</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-twists.html">18 良いひねり</a></div>
+<h2 id="sec:C-kinds"><span class="secno" data-lv="1">18.8</span> 素数の種類（下界の側）</h2>
+<p><span class="anchor"></span></p>
+<p><strong>Lean のファイル</strong>：<span class="src">MainProof/Data/LevelsAndForms.lean</span>、<span class="src">KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean</span>、<span class="src">KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean</span>、<span class="src">KeyTheorems/GoodTwists/LocalLoss/Basic.lean</span>、<span class="src">KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean</span>、<span class="src">KeyTheorems/GoodTwists/Denominators/ProjectionValuationBounds.lean</span>。</p>
+<p>定義 <a class="ref" href="sec-six-claims.html#def:C-localexp">7.3.20</a> の数は、どれも、決まった整数の <span class="math inline">\(p\)</span> 進付値と、<span class="math inline">\(2^{-p}\)</span> の和である。だから、下界の側の素数の種類は、<strong>どの整数を割るか</strong>で決まる。Lean に、種類の述語は無い（数の定義の中の付値が、その役目をしている）。</p>
+<div class="env ex" data-num="18.8.1" id="def:C-kinds"><p class="env-head"><span class="env-name">解釈 18.8.1</span><span class="env-title">（費用の出る素数の集合）</span></p>
+<p> （この六つの集合の定義は、いまの Lean に無い。数の定義（定義 <a class="ref" href="sec-C-twistdefs.html#def:C-localexp-general">18.2.6</a>、<a class="ref" href="sec-six-claims.html#def:C-localexp">7.3.20</a>）の中の付値が、その役目をしている。この文書の言い方である。数の式は、Lean の定義を読んだ。「議論」の列と、<span class="math inline">\(S_{\mathrm{crys}} = \{p \le 2b\}\)</span> の読みは、調査の報告と、節 <a class="ref" href="sec-C-twiststep5.html#sec:C-localloss">18.6.2</a> の計算による。）</p>
+<p>素数の、六つの有限集合を置く。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 26%" />
+<col style="width: 27%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">集合</th>
+<th style="text-align: left;">定義</th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span> でなくなる数</th>
+<th style="text-align: left;">議論</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S_M\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{p : p \mid M\} = \{p_0, p_1\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda_p\)</span> の <span class="math inline">\(4f\,c_{\mathrm{tame}}\,v_p(M)\)</span>（<span class="math inline">\(b\)</span> によらない）</td>
+<td style="text-align: left;">局所の損の、馴分岐の型の道。ひねりは、もう一方の、<span class="math inline">\(M\)</span> の側の素数から作る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(S_{\mathrm{crys}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{p : \mathrm{crys}_p \ne 0\} = \{p \le 2b\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda_p\)</span> の <span class="math inline">\(\mathrm{crys}_p\)</span>（<span class="math inline">\(\ge \lfloor 2b/p\rfloor\)</span>）</td>
+<td style="text-align: left;">局所の損の、三つの道：<span class="math inline">\(p \le kt\)</span>（分岐した図）、<span class="math inline">\(p &gt; kt\)</span> で <span class="math inline">\(\mathrm{crys}_p \ge h^3\)</span>、<span class="math inline">\(p &gt; kt\)</span> で <span class="math inline">\(\mathrm{crys}_p &lt; h^3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S_{\mathrm{GL}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{p : p \mid N_{\mathrm{GL}}\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{sel}_p\)</span>、<span class="math inline">\(\eta_p\)</span>、<span class="math inline">\(c_p\)</span> の <span class="math inline">\(v_p(N_{\mathrm{GL}})\)</span></td>
+<td style="text-align: left;">ほかの素数と同じ。数だけが大きくなる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(S_{R}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{p : p \mid p_{i(p)} - 1\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(r_p\)</span> の <span class="math inline">\(4v_p(p_{i(p)} - 1)\)</span></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S_{\mathrm{odd}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{p : p \mid h_{\mathrm{odd}}\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\eta_p\)</span> の <span class="math inline">\(t\,v_p(h_{\mathrm{odd}})\)</span></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(S_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{p : p \mid h_1\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(d_p\)</span> の <span class="math inline">\(v_p(h_1)\log p\)</span></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">どれにも入らない</td>
+<td style="text-align: left;"><span class="math inline">\(p &gt; 2b\)</span> の、ほとんど</td>
+<td style="text-align: left;"><span class="math inline">\(2^{-p}\)</span> だけ</td>
+<td style="text-align: left;">ひねりは要る。局所の損は <span class="math inline">\(0\)</span>（不分岐の道。フォンテーヌ・ラファイユの範囲に当たる）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><span class="math inline">\(p\)</span> が、六つのどれにも入らなければ、<span class="math inline">\(r_p = \mathrm{sel}_p = 2^{-p}\)</span>、<span class="math inline">\(\lambda_p = \eta_p = 0\)</span>、<span class="math inline">\(c_p = (1 + 2t)\,2^{-p}\)</span>。</p>
+</div>
+<div class="env ex" data-num="18.8.2" id="int:C-kinds"><p class="env-head"><span class="env-name">解釈 18.8.2</span><span class="env-title">（種類ごとの、議論と数）</span></p>
+<p> （大きさの見積もりと、議論の分かれ方は、調査の報告による。解釈 <a class="ref" href="#int:C-primekinds">18.8.3</a>。）</p>
+<ul>
+<li><p><strong>和への寄与</strong>（解釈 <a class="ref" href="sec-C-twistthm.html#lem:C-sums">18.9.2</a>）：<span class="math inline">\(S_{\mathrm{crys}}\)</span> の分 <span class="math inline">\(\log C_{\mathrm{crys}} \approx 2b\log b\)</span> が主。<span class="math inline">\(S_M\)</span> の分は <span class="math inline">\(4f\,c_{\mathrm{tame}}\log M\)</span>（<span class="math inline">\(c_{\mathrm{tame}}\)</span> は <span class="math inline">\(b\)</span> によらない）。<span class="math inline">\(S_{\mathrm{GL}}\)</span> の分 <span class="math inline">\(A\log N_{\mathrm{GL}}\)</span>、類数の分は、<span class="math inline">\(x\)</span> の冪で、無視できる。<span class="math inline">\(2^{-p}\)</span> の分は、収束する級数。素数ごとに <span class="math inline">\(b\)</span> の程度を払う粗い評価では、和が <span class="math inline">\(b^2\)</span> になって、予算に入らない。</p></li>
+<li><p><strong>議論が変わるのは、<span class="math inline">\(S_{\mathrm{crys}}\)</span> と <span class="math inline">\(S_M\)</span> だけ</strong>で、それも、局所の損の所だけである（節 <a class="ref" href="sec-C-twiststep5.html#sec:C-localloss">18.6.2</a>）。残りの四つは、付値として、数に入るだけ。</p></li>
+<li><p>上界の側の種類（定義 <a class="ref" href="sec-stateAb.html#def:Ab-kinds">15.1.5</a>）は、<span class="math inline">\(K\)</span> での分解と、<span class="math inline">\(x_1\)</span> で決まる。こちらは、重さ <span class="math inline">\(b\)</span> と、レベル <span class="math inline">\(M\)</span> で決まる。二つを並べた表は、<a class="ref" href="sec-MI-primekinds.html#sec:MI-primekinds">9.6</a>。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="18.8.3" id="int:C-primekinds"><p class="env-head"><span class="env-name">解釈 18.8.3</span><span class="env-title">（素数の種類は、どこに効くか）</span></p>
+
+<p class="note"><strong>確かさ。</strong>「三つの特別な素数との関係」は、書き手が Lean を読んだ（ひねりの型。素数ごとの数の定義。段 4 の基準の素点）。「議論が分かれる所」は、調査の報告 <code>study/notes/findings-hardprimes-A.md</code>、<code>findings-hardprimes-B.md</code> による（依存のデータの集計と、証明の骨組みの読み。Lean では試していない）。</p>
+<p>使う側（定理 C の証明）には、素数による場合分けが無い（解釈 <a class="ref" href="sec-C-twistuse.html#int:C-goodtwists">18.7.1</a>）。種類が効くのは、数と、存在の証明の中の局所の損である。</p>
+<p><strong>三つの特別な素数との関係は、三つの層に入っている。</strong></p>
+<ol class="ol-alphparen">
+<li><p><strong>ひねりの型。</strong><span class="math inline">\(\gcd(Mp_N, q_\psi) = 1\)</span>（定義 <a class="ref" href="sec-chain.html#def:C-twists">13.1.1</a>）。どのひねりも、<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span> で不分岐である。<span class="math inline">\(p\)</span> がこの三つのどれかなら、<span class="math inline">\(p \nmid q_\psi\)</span> は、型から成り立つ。</p></li>
+<li><p><strong>条件に出る対象。</strong>比の条件の「分岐した組」の分岐は、<span class="math inline">\(\chi_M\)</span>（選んだ素点で自明でない指標）についてのもの。射影の像、冪等元 <span class="math inline">\(e_0\)</span>、偽の持ち上げ、整な形式の定義（類の固定群が自明）は、どれも、レベル <span class="math inline">\(M\)</span> の構造を使う。</p></li>
+<li><p><strong>数。</strong><span class="math inline">\(r_p\)</span> には <span class="math inline">\(v_p(p_{i(p)} - 1)\)</span>、<span class="math inline">\(\lambda_p\)</span> には <span class="math inline">\(v_p(M)\)</span>、<span class="math inline">\(\mathrm{sel}_p\)</span>・<span class="math inline">\(\eta_p\)</span> には <span class="math inline">\(v_p(N_{\mathrm{GL}})\)</span> が入る（定義 <a class="ref" href="sec-six-claims.html#def:C-localexp">7.3.20</a>）。<span class="math inline">\(p\)</span> でのひねりの <span class="math inline">\(L\)</span> 値の比は、<span class="math inline">\(p\)</span> と違う方の、<span class="math inline">\(M\)</span> の側の素数 <span class="math inline">\(p_{i(p)}\)</span> の上の、選んだ素点 <span class="math inline">\(w\)</span> を基準にして測る（<span class="math inline">\(\mathrm{N}w = p_{i(p)}\)</span>。定理 <a class="ref" href="sec-C-twiststep4.html#thm:C-twofamilies">18.5.1</a> の証明の 1）。</p></li>
+</ol>
+<p>つまり、<strong><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> は、ひねりを作る材料</strong>で、費用は、<span class="math inline">\(p\)</span> が <span class="math inline">\(p_{i(p)} - 1\)</span> や <span class="math inline">\(N_{\mathrm{GL}}\)</span> を割る度合いで決まる。<span class="math inline">\(p_N\)</span> は、ひねりの側では、(a) のほかに、何もしない（解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">8.2.3</a>）。</p>
+<p><strong>存在の証明の中で、議論が素数によって分かれるのは、局所の損 <span class="math inline">\(\lambda_p\)</span> だけである</strong>（報告による）。</p>
+<ul>
+<li><p>出口の定理（定理 <a class="ref" href="sec-six-claims.html#thm:C-goodtwists">7.3.27</a>）と、その下の定理の仮定は、「<span class="math inline">\(p\)</span> は素数」だけである。<span class="math inline">\(p \ne 2\)</span> や、<span class="math inline">\(p\)</span> が奇である、という仮定は、良いひねりのまとまりにも、<span class="math inline">\(p\)</span> 進ホッジ理論（主題 <code>GaloisRepresentations/PadicHodge</code>、約 700 定理）にも、無い。</p></li>
+<li><p><span class="math inline">\(r_p\)</span>、<span class="math inline">\(\mathrm{sel}_p\)</span>、<span class="math inline">\(\eta_p\)</span>、<span class="math inline">\(v_p(h_1)\)</span> は、決まった整数の付値である。議論は、すべての <span class="math inline">\(p\)</span> で同じで、難しい素数では、付値が <span class="math inline">\(0\)</span> でなくなるだけである。ひねりの定理、降下、リベの方法、補助の素点のヘッケ環は、<span class="math inline">\(p\)</span> によらない。</p></li>
+<li><p><strong>ひねりは、すべての <span class="math inline">\(p\)</span> で要る。</strong>ひねらないセルマー群が長くなる素数は、どこに在るか、分からない。</p></li>
+<li><p>局所の損は、四つの道に分かれる（表と、<span class="math inline">\(\mathrm{crys}_p = 0 \iff p &gt; 2b\)</span> は、節 <a class="ref" href="sec-C-twiststep5.html#sec:C-localloss">18.6.2</a>）。</p></li>
+<li><p><strong><span class="math inline">\(\lambda_p\)</span> の、<span class="math inline">\(M\)</span> を割る素数での項は、丸めていない。</strong><span class="math inline">\(p = p_i\)</span> で証明が出す損は、<span class="math inline">\(b\)</span> によらない定数（<span class="math inline">\(r\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(\Delta/2\)</span> の式）で、定義 <a class="ref" href="sec-six-claims.html#def:C-localexp">7.3.20</a> の <span class="math inline">\(c_{\mathrm{tame}}\,v_p(M)\)</span> が、それである（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean#L22"><code>tameDefectValuationCoefficient</code></a>）。上界は、表現の成分ごとに、<span class="math inline">\(x\)</span> で割って使う（主成分は <span class="math inline">\(x = 1\)</span>、階数 <span class="math inline">\(1\)</span> の指標の成分は <span class="math inline">\(x = t\)</span>）ので、係数は、定数 <span class="math inline">\(T\)</span> そのものでなく、<span class="math inline">\(t\cdot T\)</span> の形である（<span class="math inline">\(c_{\mathrm{tame}}\)</span> の頭の <span class="math inline">\(t\)</span>）。</p></li>
+<li><p><strong><span class="math inline">\(2, 3, 5, 7\)</span> が導手に入っている理由の一つ。</strong>不分岐な図の補題が <span class="math inline">\(7 \le p\)</span>（一部は <span class="math inline">\(5 \le p\)</span>）を使う。導手を割る素数は、全部、「分岐した図、符号が一定」の道へ行く。<span class="math inline">\(p = 2\)</span> を分ける所は、一か所（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/PrimeTriangles/EvenClasses.lean#L150"><code>four_dvd_cyclotomicChar_sub_one</code></a>）。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="sec-C-twistuse.html">← 18.7 良いひねりの条件は、どこで効くか</a></span><span><a href="sec-C-twistthm.html">18.9 素数についての和（主不等式の側で使う） →</a></span></div></main></div></body></html>
