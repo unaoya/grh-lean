@@ -3925,7 +3925,7 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \noindent\textbf{受け持つ仮定。}(H4$'$) のうち、「送った先が、短い」（\ref{sec:MI-application} の表と注の \ref{sec:MI-H4}）。
 
 \begin{interpretation}[$\#\bar{\mathsf G}$：分母を払う数と、大きさの側の損]\label{int:MI-barG}
-\textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
+\textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（解釈~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
 \end{interpretation}
 
 
@@ -4030,7 +4030,7 @@ $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi
 \begin{itemize}[leftmargin=*]
 \item \textbf{$\Psi$ は、反復持ち上げに使うシュワルツ関数の指定である。}$m$ 本の列では、選ぶものは $\mathcal{S}_0 \otimes \cdots \otimes \mathcal{S}_{m-1}$ の元で、それを $\sum_{\mathbf{x}}\Psi(\mathbf{x})\bigotimes_j\phi_{\mathbf{x},j}$ の形で与える。一次結合になるのは、シーソー恒等式（定理~\ref{thm:seesaw}）で、下の列と等しくなるシュワルツ関数が決まるからである。
 \item 大きさのサブゴール（定理~\ref{sub:thm:goalA}）で使うのは、$\psi = 1$ の (c) と (d) だけ。(d) は、値が類についての有限和に書けるため（部品 1）、(c) は、その和に三角不等式を当てるため。割り切れ方のサブゴール（定理~\ref{thm:gaugechain}）で使うのは (a)、(b)、(d)：(b) は、和に超距離の不等式を当てるため、(a) は、一段の割り切れ方の評価に使う。
-\item 「弱い」：$\mathrm{Ch}_1$（解釈~\ref{def:composite-ch}）の元を、糊付けを展開して書き直すと、$\mathrm{Ch}^{\mathrm{w}}$ の元になる（定理~\ref{sub:thm:glued} の証明）。
+\item 「弱い」：$\mathrm{Ch}_1$（解釈~\ref{def:composite-ch}）の元を、糊付けを展開して書き直すと、$\mathrm{Ch}^{\mathrm{w}}$ の元になる（解釈~\ref{sub:thm:glued} の証明）。
 \end{itemize}
 
 \subsubsection{部品 1：値は、行列の積の有限和}\label{sec:part1}
@@ -4211,7 +4211,7 @@ Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi 
 \[
   H_k = U(Y_k)(\mathbb{A}) = H_{k,\infty} \times H_{k,f},\qquad [H_k] = U(Y_k)(\mathbb{Q})\backslash H_k
 \]
-（元は $(a, x)$、$a \in H_{k,\infty}$、$x \in H_{k,f}$ と書く）。$k \le 2\varrho + 1$ では、$R_k \subset H_k$ をベッセル群（のアデールの点）、$[R_k] = R_k(\mathbb{Q})\backslash R_k$、$\iota_k : U(X_k)(\mathbb{A}) \to R_k$ を包含、$\psi_U$ を、$R_k$ の冪単な部分の上の指標とする。$Y_m$ では弦が無いので、$R_m = H_m$、$\iota_m$ は恒等写像と読む。$H_{k,f}$ の部分群として、$J^\circ$（標準の格子の固定群）、$J_k = J_{\psi,k} \subset J^\circ$（$\psi$ で決まるレベル。Lean の \lean{AdmissibleData.seesawLevelY}）、$k = 0$ では $J_M \subset J^\circ$（$M$ を割る素点で $1$ に還元される元。\lean{AdmissibleData.chosenLevel}）を使う。$\theta^Y_{k} = \theta^Y_{\psi,k}$ を、下の列の $k$ 本目の持ち上げ（$Y_k$ の上の形式から、$Y_{k+1}$ の上の形式へ。シュワルツ関数は、決まった $\phi^Y_k$）とする：$\Theta_\psi = \theta^Y_{m-1}\circ\cdots\circ\theta^Y_0$。$\bar{\mathcal{A}}(Y_k)$ は、無限素点での型が共役な形式の空間（\lean{ConjFormY}）。形式 $F \in \mathcal{A}(X_j)$ と、線形形式 $l \in V_j^{\vee}$ について、$U(X_j)(\mathbb{A})$ の上の関数
+（元は $(a, x)$、$a \in H_{k,\infty}$、$x \in H_{k,f}$ と書く）。$k \le 2\varrho + 1$ では、$R_k \subset H_k$ をベッセル群（のアデールの点）、$[R_k] = R_k(\mathbb{Q})\backslash R_k$、$\iota_k : U(X_k)(\mathbb{A}) \to R_k$ を包含、$\psi_U$ を、$R_k$ の冪単な部分の上の指標とする。$Y_m$ では弦が無いので、$R_m = H_m$、$\iota_m$ は恒等写像と読む。$H_{k,f}$ の部分群として、$J^\circ$（標準の格子の固定群）、$J_k = J_{\psi,k} \subset J^\circ$（$\psi$ で決まるレベル。Lean の \lean{AdmissibleData.seesawLevelY}）、$k = 0$ では $J_M \subset J^\circ$（$M$ を割る素点で $1$ に還元される元。\lean{AdmissibleData.chosenLevel}）を使う。$\theta^Y_{k} = \theta^Y_{\psi,k}$ を、下の列の $k$ 本目の持ち上げ（$Y_k$ の上の形式から、$Y_{k+1}$ の上の形式へ。シュワルツ関数は、決まった $\phi^Y_k$）とする：$\Theta_\psi = \theta^Y_{m-1}\circ\cdots\circ\theta^Y_0$。$\bar{\mathcal{A}}(Y_k)$ は、無限素点での型が共役な形式の空間（Lean では、名前を付けずに、型をその場に書く。略記 \texttt{ConjFormY} は、印 \texttt{snap-20261206-1} で無くなった）。形式 $F \in \mathcal{A}(X_j)$ と、線形形式 $l \in V_j^{\vee}$ について、$U(X_j)(\mathbb{A})$ の上の関数
 \[
   F_l(h) = l\bigl(\rho_j(h_\infty)^{-1}F(h_f)\bigr)
 \]
@@ -4584,7 +4584,7 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \begin{itemize}[leftmargin=*]
 \item $\sigma$ は体の自己同型で、連続ではないので、$\|\sigma(\xi)\|$ と $\|\xi\|$ は別の数である。$\mathsf{G}_j$ が整数成分なので、「$\sigma$ を当ててからノルムを取る」ことに意味がある。
 \item \textbf{上限ノルム}は、点ごとの値の大きさの上限。\textbf{二乗和のノルム}は、それを類について二乗和にしたもので、$\sigma = \mathrm{id}$ のとき、ペーターソン内積のノルム。
-\item \textbf{証明は、上限ノルムで進み、最後に二乗和のノルムに切り替わる。}値が小さい形式の仮定、サブゴール、合成持ち上げの大きさ（定理~\ref{sub:thm:glued}）までは $\|\cdot\|_{\infty,\sigma}$。補題~\ref{lem:goodproj}（$\tilde{e}_0\,s$ を掛ける）で $\|\cdot\|_{2,\sigma}$ に切り替わる。定理 A(a) は $\|\cdot\|_{2,\sigma}$ で述べてある。
+\item \textbf{証明は、上限ノルムで進み、最後に二乗和のノルムに切り替わる。}値が小さい形式の仮定、サブゴール、合成持ち上げの大きさ（解釈~\ref{sub:thm:glued}）までは $\|\cdot\|_{\infty,\sigma}$。解釈~\ref{lem:goodproj}（$\tilde{e}_0\,s$ を掛ける）で $\|\cdot\|_{2,\sigma}$ に切り替わる。定理 A(a) は $\|\cdot\|_{2,\sigma}$ で述べてある。
 \item \textbf{すべての $\sigma$ について評価する理由。}主不等式で使うのは、ひねり付きの格子の共体積で、それは、すべての共役についてのグラム行列式で測る。だから、一つの埋め込みでの大きさでなく、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について同じ評価が要る。
 \item $\|\xi\|_{\iota,g}$ は別の系統（有限素点）で、この文書では「整」（$\le 1$）という条件にだけ出る。
 \end{itemize}
@@ -4636,7 +4636,7 @@ $B \in \mathbb{R}$ を、$B_0 \le e^B$ を満たす実数とする。
 
 \subsection{定理 A(a) の証明}\label{sec:connect}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題~\ref{lem:goodproj}（$e_0\,s$ の評価）の証明も、本文を読んだ。印 snap-20261202-5 と 7 で主張の形が変わった所（しきい値 $B$、$K_{\mathrm{cl}}$、余りの箱の式、誤差の量 $E_{\mathrm{chain}}$・$E_{\mathrm{res}}$・$E_{\mathrm{St}}$・$E_{\mathrm{comp}}$）は、主張と、組み立ての本文を読み直した。値が小さい形式が張ること（部品 4）は、短い基底の補題を除いて、本文を読んだ。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。解釈~\ref{lem:goodproj}（$e_0\,s$ の評価）の証明も、本文を読んだ。印 snap-20261202-5 と 7 で主張の形が変わった所（しきい値 $B$、$K_{\mathrm{cl}}$、余りの箱の式、誤差の量 $E_{\mathrm{chain}}$・$E_{\mathrm{res}}$・$E_{\mathrm{St}}$・$E_{\mathrm{comp}}$）は、主張と、組み立ての本文を読み直した。値が小さい形式が張ること（部品 4）は、短い基底の補題を除いて、本文を読んだ。}}
 
 まず、上の列だけの定理（サブゴール。\ref{sec:subgoal}）を示す：$\Theta^X_\Psi$ が上限ノルムをどれだけ増やすかの上界である。これと、シーソー恒等式（\ref{sec:seesaw} 章）を合わせて、定理 A(a) を証明する。Lean の \textsf{UpperBound} の中で、定理 A(a) が使うのは、\textsf{Size} の 2 ファイル、\textsf{Seesaw}、目標への写像とノルムの含意（\textsf{ProjectedPoincare}、\textsf{ProjectedPoincareNorm}）、\textsf{TheoremASpanning} で、割り切れ方のフォルダ（\textsf{Divisibility}）は使わない。
 
@@ -4910,7 +4910,7 @@ $x^{60}$ & 係数の絶対値の和（条件として仮定する。解釈~\ref{
 \bottomrule
 \end{tabular}
 \end{center}
-持ち上げの中身を見ているのは、$S_j$ だけである。ほかの三つは、数え上げの数で、$x^{30}$、$x^{50}$、$x^{60}$ という指数そのものに意味は無い（それぞれの定数を、$x$ の冪で丸めたもの）。類の数は、一行のブロックを、ただ三角不等式で足した結果で、ブロックどうしの打ち消しは使っていない。係数の条件 (c) を満たす $\Psi$ が実際にあることは、シーソー恒等式の側で示される（定義~\ref{def:composite} (5) の (c) と、定理~\ref{sub:thm:glued} の証明）。
+持ち上げの中身を見ているのは、$S_j$ だけである。ほかの三つは、数え上げの数で、$x^{30}$、$x^{50}$、$x^{60}$ という指数そのものに意味は無い（それぞれの定数を、$x$ の冪で丸めたもの）。類の数は、一行のブロックを、ただ三角不等式で足した結果で、ブロックどうしの打ち消しは使っていない。係数の条件 (c) を満たす $\Psi$ が実際にあることは、シーソー恒等式の側で示される（定義~\ref{def:composite} (5) の (c) と、解釈~\ref{sub:thm:glued} の証明）。
 
 割り切れ方のサブゴール（定理~\ref{thm:gaugechain}）も、同じブロック行列の積の評価である。$p$ 進のゲージは超距離なので、一行のブロックを足しても、係数を掛けて足しても、最大より大きくならない：類の数も、係数の絶対値の和も出てこず、行列一つの倍率の積だけが残る。
 
@@ -5041,19 +5041,49 @@ $C \in \mathbb{R}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$、$\sigma \in \mat
 定理~\ref{sub:thm:restrict}、サブゴール（定理~\ref{sub:thm:goalA}）、補題~\ref{sub:thm:rows}（$\sum_jS_j \le$ 主な行 $+ \mathrm{slack}$）、上の等式を、順に合わせる。$E_{\mathrm{res}}$ の二つめの項は、$\sum_\tau n_\tau$ の中の $-fm\Delta/2$ から来る。
 \end{proof}
 
-\begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}
-\leanhead{\texttt{weylNormSq\_compositeLift\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp}、\lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}）、\lean{IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq}}{AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:118、AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean:42、New/ThetaLift/UpperRow/ChainDatumExpansion.lean:387}
-$\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
+\begin{lemma}[糊付けの展開]\label{lem:expand-glued}
+\leanhead{\lean{AdmissibleData.expandedChainDatum_spec}、\lean{ThetaLift.Seesaw.expandGluedChainDatum_spec_of_support_and_rank}}{MainProof/UpperBound/ProjectedPoincareMinorCoordinates/ProjectedPoincareLocalInputs.lean、AutomorphicTheory/ThetaLift/UpperRow/ChainDatumExpansion.lean}
+$\psi \in \mathrm{Tm}$、$\Psi \in \mathbb{C}^{(\mathrm{Tr})}$、$\beta \in \mathbb{R}$ とし、次の二つを仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Psi$ は、条件つきの係数（定義~\ref{def:admissible-coeffs} (1)）：台は、すべての段で $\bar\pi_M x_j$ が $q_\psi$ と素な素点で整で、$x_j$ が $Mq_\psi$ と素な素点で $0$ の移動の列、$n = q_\psi$、$d = 1$、条件は「$Q = \emptyset$」、上界は $\beta$。
+\item $\sum_{\mathbf{x}}\Psi(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1})$ は、二本ずつの組で不変（定義~\ref{def:admissible-coeffs} (3)）。
+\end{enumerate}
+$\Psi' \in \mathbb{C}^{(\mathrm{Tr})}$ を、$\Psi$ の糊付けを展開した係数とする。このとき
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\Psi'$ は、条件つきの係数：台は、すべての段で $\bar\pi_M x_j$ が $q_\psi p_N$ と素な素点で整な移動の列、$n = q_\psi$、$d = 1$、条件は「$Q = \emptyset$」、上界は $\beta\cdot p_N^{\,f\,m\,n_m}$。
+\item $(\mathrm{supp}\,\Psi',\ \Psi'(\mathbf{x})\cdot\mathrm{id},\ \phi_{\mathbf{x},j})$ は、$m$ 段まで、合わせて不変（定義~\ref{def:admissible-coeffs} (2)）。
+\item すべての $\varphi \in \mathcal{A}_X$ で、$\mathrm{L}_{\psi,\Psi}(\varphi) = \mathrm{res}\bigl(\Theta^X_{\psi,\Psi'}\varphi\bigr)$。
+\end{enumerate}
+\end{lemma}
+\noindent 解釈~\ref{def:composite-ch}、\ref{sub:def:weak} の言葉では：$\Psi \in \mathrm{Ch}_\psi$ なら、$\Psi' \in \mathrm{Ch}^{\mathrm{w}}_\psi$（上界は $p_N^{\,f\,m\,n_m}$ 倍）で、合成持ち上げは、$\Psi'$ の反復持ち上げの制限に等しい。一般の形（データによらない）は \lean{ThetaLift.Seesaw.expandGluedChainDatum_spec_of_support_and_rank}。
+
+\begin{theorem}[シーソーの係数と、合成持ち上げの大きさ]\label{thm:glued-size}
+\leanhead{\lean{AdmissibleData.exists_untwistedCompositeLift_with_shortNormSqBound}、\lean{AdmissibleData.shortRestrictedCompositeLiftLogNormSqBound}}{MainProof/UpperBound/ShortProjectedPoincareSpan/Growth.lean}
+$(g_0, t_0)$ についてのシーソーのスケール $c$ を取る（定理~\ref{thm:seesaw}）。$B \in \mathbb{R}$ とする。$\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ で、$\Theta_1(\mathcal{P}_{g_0,t_0}\varphi) = c\cdot\mathrm{L}_{1,\Psi}(\varphi)$。
+\item すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
+\[
+  \bigl\|\sigma\bigl(\mathrm{L}_{1,\Psi}(\varphi)(h)\bigr)\bigr\|^2
+  \;\le\; \exp\Bigl(B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_{\mathrm{comp}}\Bigr)\quad(\forall\,h \in G(Y_m)) .
+\]
+\end{enumerate}
+右辺の指数は、Lean では、一つの名前の量（\lean{AdmissibleData.shortRestrictedCompositeLiftLogNormSqBound}。引数は $B$）である。
+\end{theorem}
+
+\begin{interpretation}[合成持ち上げの大きさ（係数を仮定に取る形）]\label{sub:thm:glued}
+定理~\ref{thm:glued-size} の (2) は、シーソーが出す係数に限らず、許される係数すべてについて成り立つ形で、証明される：$\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ について、$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
   \bigl\|\sigma\bigl(\mathrm{L}_{1,\mathbf{c}}(\varphi)(h)\bigr)\bigr\|^2
   \;\le\; \exp\Bigl(B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_{\mathrm{comp}}\Bigr)\quad(\forall\,h \in G(Y_m)) .
 \]
-\end{theorem}
-\begin{proof}[証明（Lean の本文を読んだ）]
-糊付けを展開すると、$\Psi' \in \mathrm{Ch}^{\mathrm{w}}_1(C_{\mathrm{exp}})$ があって $\mathrm{L}_{1,\mathbf{c}} = \mathrm{res}\circ\Theta^X_{\Psi'}\big|_{\mathcal{A}_X}$（展開の補題。主張を読んだ）。定理~\ref{sub:thm:goal2} を、$C = C_{\mathrm{exp}}$ で当てる。
+この形の宣言は、いまの Lean には無い（\texttt{weylNormSq\_compositeLift\_le} は、印 \texttt{snap-20261204-1} で消えた。部品は \lean{ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp}、\lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}）。定理~\ref{thm:glued-size} の証明の中で、シーソーの係数について、この議論をする。
+\end{interpretation}
+\begin{proof}[証明の筋（定理~\ref{thm:glued-size} の (2)。Lean の本文を読んだ）]
+糊付けを展開すると、$\Psi' \in \mathrm{Ch}^{\mathrm{w}}_1(C_{\mathrm{exp}})$ があって $\mathrm{L}_{1,\mathbf{c}} = \mathrm{res}\circ\Theta^X_{\Psi'}\big|_{\mathcal{A}_X}$（補題~\ref{lem:expand-glued}）。定理~\ref{sub:thm:goal2} を、$C = C_{\mathrm{exp}}$ で当てる。
 \end{proof}
 \begin{interpretation}[合成持ち上げのノルム]
-定理~\ref{sub:thm:glued} は、合成持ち上げ $\mathrm{L}_{1,\mathbf{c}} : \mathcal{A}_X \to \mathcal{A}(Y_m)$ が、上限ノルムをどれだけ増やすかの上界である：
+解釈~\ref{sub:thm:glued} は、合成持ち上げ $\mathrm{L}_{1,\mathbf{c}} : \mathcal{A}_X \to \mathcal{A}(Y_m)$ が、上限ノルムをどれだけ増やすかの上界である：
 \[
   \bigl\|\mathrm{L}_{1,\mathbf{c}}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_{\mathrm{comp}}\Bigr)\cdot\|\varphi\|_{\infty,\sigma}^2 .
 \]
@@ -5064,14 +5094,15 @@ $E_{\mathrm{comp}} \le fa(\log b)^3$（補題~\ref{thm:Aapre}）。
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/LowerRow/GoodProjectionLifts.lean}。
 
-\begin{lemma}[$\tilde{e}_0\,s$ を掛けても、二乗和のノルムは高々 $(\#\bar{\mathsf G})^4$ 倍]\label{lem:goodproj}
-\leanhead{\texttt{normSqAt\_lowerChainAtLevel\_goodProjTranslate\_le}（印 \texttt{snap-20261205-1} で消えた。対応する宣言は無い）、\lean{AutomorphicForm.LevelPlaces.LevelForm.classSum_weylNormSq_translate_eq_normSqAt}}{New/ThetaLift/LowerRow/GoodProjectionLifts.lean:27}
+\begin{interpretation}[$\tilde{e}_0\,s$ を掛けても、二乗和のノルムは高々 $(\#\bar{\mathsf G})^4$ 倍]\label{lem:goodproj}
+（いまの Lean に、この形の宣言は無い。(2) に当たる評価は、定理 A(a) の段の定理 \lean{AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le} の証明の中の一段で、係数の絶対値の和の二乗を、類の数の因子 $K_{\mathrm{cl}}$（\lean{AdmissibleData.projectedPoincareClassFactor}）で抑える。(1) に当たる宣言 \texttt{classSum\_weylNormSq\_translate\_eq\_normSqAt} は、最後の定理が使わなくなり、印 \texttt{snap-20261206-1} で消えた。\texttt{normSqAt\_lowerChainAtLevel\_goodProjTranslate\_le} は、印 \texttt{snap-20261205-1} で消えた。）
+
 $z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\|\Theta_1(s\,z)\|_{2,\sigma}^2 = \|\Theta_1(z)\|_{2,\sigma}^2$（$s\,z$ は、$s$ の作用で $z$ を移したもの）。
 \item $\bigl\|\Theta_1(\tilde{e}_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; (\#\bar{\mathsf G})^4\cdot\bigl\|\Theta_1(z)\bigr\|_{2,\sigma}^2$。
 \end{enumerate}
-\end{lemma}
+\end{interpretation}
 
 \begin{proof}[証明（Lean の本文を読んだ。段 1 は、主張だけ）]
 \begin{enumerate}[leftmargin=*]
@@ -5113,12 +5144,12 @@ $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \
 $z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置く。$s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,z$。整であることも、$B$ についての条件も、使わない。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{シーソーで、上の列に移す。}定義~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
-\item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} と、仮定から
+\item \textbf{合成持ち上げの大きさ。}解釈~\ref{sub:thm:glued} と、仮定から
 \[
   \log\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + B + E_{\mathrm{comp}} .
 \]
 \item \textbf{上限ノルムから、二乗和のノルムへ。}$\|\Theta_1(z)\|_{2,\sigma}^2 \le \#\mathrm{Cl}(Y_m)\cdot\|\Theta_1(z)\|_{\infty,\sigma}^2$。
-\item \textbf{$\tilde{e}_0\,s$ を掛ける}（補題~\ref{lem:goodproj} (2)）：$\|\Theta_1(\tilde{e}_0\,s\,z)\|_{2,\sigma}^2 \le (\#\bar{\mathsf G})^4\cdot\|\Theta_1(z)\|_{2,\sigma}^2$。3 と合わせて、$K_{\mathrm{cl}}$ 倍。\qedhere
+\item \textbf{$\tilde{e}_0\,s$ を掛ける}（解釈~\ref{lem:goodproj} (2)）：$\|\Theta_1(\tilde{e}_0\,s\,z)\|_{2,\sigma}^2 \le (\#\bar{\mathsf G})^4\cdot\|\Theta_1(z)\|_{2,\sigma}^2$。3 と合わせて、$K_{\mathrm{cl}}$ 倍。\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -5261,7 +5292,7 @@ $Y_m$ への制限 & ノルムの上界と、レベル $p_N$ の計算（定理~
 合成持ち上げ、糊付けの展開 & \multicolumn{2}{c}{共通（定義~\ref{def:composite}）} \\
 シーソー恒等式 & $\psi = 1$ だけ使う & $p \nmid q_\psi$ のすべての $\psi \in \mathrm{Tw}^{(m)}$ で使う（共通。定理~\ref{thm:seesaw}） \\
 源の形式の取り方 & 値が小さい形式が張る（定理~\ref{thm:span}） & 余長が小さい加群（定理~\ref{thm:localmodule}） \\
-$\tilde{e}_0\,s$ を掛ける & ノルムが $(\#\bar{\mathsf G})^4$ 倍以下（補題~\ref{lem:goodproj}） & 整を保つ（補題~\ref{lem:goodprojint}） \\
+$\tilde{e}_0\,s$ を掛ける & ノルムが $(\#\bar{\mathsf G})^4$ 倍以下（解釈~\ref{lem:goodproj}） & 整を保つ（解釈~\ref{lem:goodprojint}） \\
 $\mathrm{gain}_p$ の行き先 & 上界の中の $+2\sum_p\mathrm{gain}_p\log p$ & 指数の上界の中の $-n\,g_p$（打ち消すのは主不等式。解釈~\ref{int:cB}） \\
 \bottomrule
 \end{tabular}
@@ -5294,7 +5325,7 @@ $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\l
 \item $Y_m$ への制限（補題~\ref{lem:gaugeres}）：$Y_m$ の上で、ゲージの評価。合成持ち上げ $\mathrm{L}_{\psi,\mathbf{c}}(\varphi)$ が $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れる。
 \item シーソー恒等式（\ref{sec:seesaw}）：下の列の側の量 $\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ の、ゲージの評価になる。
 \item $p^{g_p}$ で割る：$g_p \le \mathrm{gain}_p - \mathrm{err}_p$ なので、$p^{-g_p}\cdot\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は整。
-\item $\tilde{e}_0\,s$ を掛ける（補題~\ref{lem:goodprojint}）：整のまま。$p \nmid q_\psi$ のすべての $\psi$ で、$p^{-g_p}\cdot\Theta_\psi(s\mathfrak{p}\,\varphi) \in \Lambda_{\psi,\iota}$（補題~\ref{lem:localint}）。
+\item $\tilde{e}_0\,s$ を掛ける（解釈~\ref{lem:goodprojint}）：整のまま。$p \nmid q_\psi$ のすべての $\psi$ で、$p^{-g_p}\cdot\Theta_\psi(s\mathfrak{p}\,\varphi) \in \Lambda_{\psi,\iota}$（補題~\ref{lem:localint}）。
 \item 余長のノルムを、族の小行列式のノルムに直し、$s \in t$ について掛けて、$p^{-g_p}$ を外へ出す（定理~\ref{thm:Abp}）。素数についての和は、取らない（主不等式の側）。
 \end{enumerate}
 
@@ -5528,7 +5559,7 @@ $p_N$ & $\mathrm{err}_{p_N} \le 2\,m\,f\,b$（\lean{levelPrimeLoss_mul_log_le} �
 
 \noindent\textbf{Lean のファイル}：\src{MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/LocalMinorBounds.lean}、\src{Foundations/LinearAlgebra/Colength.lean}、\src{MainProof/UpperBound/ProjectedPoincareMinorCoordinates/LocalSourceModule.lean}、\src{MainProof/Data/PrimeSumsDivisibility.lean}。
 
-定理 A(a) の「値が小さい形式が張る」（定理~\ref{thm:span}）と「合成持ち上げの大きさ」（定理~\ref{sub:thm:glued}）を合わせたものに当たる。
+定理 A(a) の「値が小さい形式が張る」（定理~\ref{thm:span}）と「合成持ち上げの大きさ」（解釈~\ref{sub:thm:glued}）を合わせたものに当たる。
 
 \begin{theorem}[素数ごとの加群]\label{thm:localmodule}
 \leanhead{\texttt{localSourceModule\_gauge}（印 \texttt{snap-20261207-3} には無い。代わり：\lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}）、\texttt{exists\_localSourceModule\_colengthNorm}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le}）、\texttt{localSourceModule\_colengthDvd\_at\_levelPrime}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.ColengthDvd.comap_pow}）、\lean{localSourceModule}、\lean{allowedLoss}}{MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean:286、NumberTheory/ProductFormula/TwistedLattice/LocalMinorBounds.lean:20、Foundations/LinearAlgebra/Colength.lean:78、MainProof/UpperBound/ProjectedPoincareMinorCoordinates/LocalSourceModule.lean:152、MainProof/Data/PrimeSumsDivisibility.lean:90}
@@ -5547,7 +5578,7 @@ $p_N$ & $\mathrm{err}_{p_N} \le 2\,m\,f\,b$（\lean{levelPrimeLoss_mul_log_le} �
 \end{enumerate}
 \end{theorem}
 \begin{interpretation}[A(a) との対応、場合分け]
-定理 A(a) では、源の形式を「値が小さい形式」に限り、その上で、合成持ち上げのノルムを抑えた（定理~\ref{sub:thm:glued}）。値が小さい形式は、全体を張る。定理 A(b) では、源の形式を加群 $S_p$ に限り、その上で、合成持ち上げが $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れることを示す。$S_p$ は、整な形式の全体に近い（余長が小さい）。(3) の右辺の $\mathrm{gain}_p$ が、定理 A(b) の指数の上界の $-g_p$ になり、(1) の余長のノルムの上界が、$+\ell_p$（定理~\ref{thm:Abp}）になる。
+定理 A(a) では、源の形式を「値が小さい形式」に限り、その上で、合成持ち上げのノルムを抑えた（解釈~\ref{sub:thm:glued}）。値が小さい形式は、全体を張る。定理 A(b) では、源の形式を加群 $S_p$ に限り、その上で、合成持ち上げが $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れることを示す。$S_p$ は、整な形式の全体に近い（余長が小さい）。(3) の右辺の $\mathrm{gain}_p$ が、定理 A(b) の指数の上界の $-g_p$ になり、(1) の余長のノルムの上界が、$+\ell_p$（定理~\ref{thm:Abp}）になる。
 
 $S_p$ は、素数の種類で、次のように定義されている（調査の報告による）。表の三列めは、(1) の余長のノルムの上界の、$p$ の指数である（例外の素数と $p = p_N$ では、行列の存在の形の余長から出す）。
 \begin{center}\small
@@ -5562,7 +5593,7 @@ $p = p_N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le \mathrm{err}_{p_N
 \bottomrule
 \end{tabular}
 \end{center}
-どの場合も、$\mathbf{c} \in \mathrm{Ch}_\psi$ を、糊付けを展開して $\mathrm{Ch}^{\mathrm{w}}_\psi$ の元に直してから使う（定理~\ref{sub:thm:glued} の証明と同じ展開。$p \ne p_N$ の三つの場合）。分岐の条件 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ を使うのは、$p = p_N$ の場合だけである。ひねりの条件は、どの場合にも使わず、主張は、$\mathrm{Tm}$ の指標について述べてある。
+どの場合も、$\mathbf{c} \in \mathrm{Ch}_\psi$ を、糊付けを展開して $\mathrm{Ch}^{\mathrm{w}}_\psi$ の元に直してから使う（解釈~\ref{sub:thm:glued} の証明と同じ展開。$p \ne p_N$ の三つの場合）。分岐の条件 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ を使うのは、$p = p_N$ の場合だけである。ひねりの条件は、どの場合にも使わず、主張は、$\mathrm{Tm}$ の指標について述べてある。
 \end{interpretation}
 
 \subsubsection{例外の素数（骨組みだけ）}\label{sec:Ab-exceptional}
@@ -5593,11 +5624,19 @@ $p = p_N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le \mathrm{err}_{p_N
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/LowerRow/GoodProjectionLifts.lean}。
 
-\begin{lemma}[$\tilde{e}_0\,s$ を掛けても、整のまま]\label{lem:goodprojint}
-\leanhead{\lean{AutomorphicForm.LevelPlaces.LevelForm.weylGauge_sum_centralProj_rightTranslate_le_one}}{New/ThetaLift/LowerRow/GoodProjectionLifts.lean:58}
-$\psi \in \mathrm{Tm}$、$c \in \mathbb{C}$、$z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$ とする。$c\cdot\Theta_\psi(z)$ が $\iota$ で整なら、$c\cdot\Theta_\psi(\tilde{e}_0\,s\,z)$ も $\iota$ で整である。
+\begin{lemma}[中心の冪等元の定数倍を掛けても、持ち上げは整のまま]\label{lem:goodprojint-general}
+\leanhead{\lean{ThetaLift.lift_scaledCentralProjection_mem_integralForm}、\lean{ThetaLift.scaledCentralProjection}}{AutomorphicTheory/ThetaLift/Chains/CentralProjection.lean:73}
+$H$ を有限群、$\rho$ を $H$ の、複素ベクトル空間 $U$ での表現、$\varepsilon \in \mathbb{C}[H]$ を中心の冪等元（指標で書ける射影）、$L$ を、$U$ から、レベルつきの形式の空間への線形写像、$\lambda : H \to J^\circ$ を写像とし、すべての $t \in H$、$y \in U$、$g$ で
+\[
+  L(\rho(t)y)(g) \;=\; L(y)\bigl(g\,\lambda(t)\bigr)
+\]
+とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y \in U$、$\gamma \in \mathbb{C}$ について、$\gamma\cdot L(y)$ が $\iota$ で整なら、$\gamma\cdot L\bigl(\#H\cdot\rho(\varepsilon)\,y\bigr)$ も $\iota$ で整である。
 \end{lemma}
-補題~\ref{lem:goodproj}（大きさが $\exp(x^{99})$ 倍以下）に当たる。証明の入口は同じで、$\Theta_\psi(\tilde{e}_0\,s\,z)(h) = \sum_{t \in \bar{\mathsf G}}\tilde{e}_0(t)\cdot\Theta_\psi(z)(h\,\lambda(ts))$（補題~\ref{lem:goodproj} の証明の段 1）。あちらでは、係数の絶対値が $1$ 以下であることと、三角不等式を使った。こちらでは、係数 $\tilde{e}_0(t)$ が代数的整数であることと、ずらす点 $\lambda(ts)$ が整であること、超距離の不等式を使う（Lean の証明の注釈による）。Lean の主張は、ひねりの条件の無い指標について述べてある。
+
+\begin{interpretation}[$\tilde{e}_0\,s$ を掛けても、整のまま]\label{lem:goodprojint}
+補題~\ref{lem:goodprojint-general} を、$H = \bar{\mathsf G}$、$U = \mathcal{A}^{\mathrm{pr}}(Y_0)$、$L = \Theta_\psi$、$\#H\cdot\varepsilon = \tilde{e}_0$ で使った形：$\psi \in \mathrm{Tm}$、$c \in \mathbb{C}$、$z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$ について、$c\cdot\Theta_\psi(z)$ が $\iota$ で整なら、$c\cdot\Theta_\psi(\tilde{e}_0\,s\,z)$ も $\iota$ で整である（$s\,z$ にも、同じ仮定の形で当てる）。Lean に、この当てはめの形の宣言は無い（\texttt{weylGauge\_sum\_centralProj\_rightTranslate\_le\_one} は、印 \texttt{snap-20261206-1} で消えた）。
+\end{interpretation}
+解釈~\ref{lem:goodproj}（大きさが $\exp(x^{99})$ 倍以下）に当たる。証明の入口は同じで、$\Theta_\psi(\tilde{e}_0\,s\,z)(h) = \sum_{t \in \bar{\mathsf G}}\tilde{e}_0(t)\cdot\Theta_\psi(z)(h\,\lambda(ts))$（解釈~\ref{lem:goodproj} の証明の段 1）。あちらでは、係数の絶対値が $1$ 以下であることと、三角不等式を使った。こちらでは、係数 $\tilde{e}_0(t)$ が代数的整数であることと、ずらす点 $\lambda(ts)$ が整であること、超距離の不等式を使う（Lean の証明の注釈による）。Lean の主張は、ひねりの条件の無い指標について述べてある。
 
 \subsubsection{組み立て：定理 A(b) の証明}\label{sec:Ab-assemble}
 
@@ -5620,7 +5659,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 \begin{enumerate}[leftmargin=*,nosep]
 \item \textbf{シーソー恒等式}（解釈~\ref{int:seesawAb}）：$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって $\Theta_\psi(z) = \mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)$。
 \item \textbf{割る。}$g_p \le \mathrm{gain}_p - \mathrm{err}_p$ なので、仮定により $p^{-g_p}\cdot\Theta_\psi(z)$ は $\iota$ で整。
-\item \textbf{$\tilde{e}_0\,s$ を掛ける}（補題~\ref{lem:goodprojint}。$c = p^{-g_p}$）：$p^{-g_p}\cdot\Theta_\psi(\tilde{e}_0\,s\,z)$ も $\iota$ で整。これが (1)。
+\item \textbf{$\tilde{e}_0\,s$ を掛ける}（解釈~\ref{lem:goodprojint}。$c = p^{-g_p}$）：$p^{-g_p}\cdot\Theta_\psi(\tilde{e}_0\,s\,z)$ も $\iota$ で整。これが (1)。
 \item (2) は、(1) を $\psi \in \mathrm{Tw}^{(m)} \subset \mathrm{Tm}$ に限り、仮定を、定理~\ref{thm:localmodule} (3) から出したものである。\qedhere
 \end{enumerate}
 \end{proof}
@@ -5720,7 +5759,7 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 \subsection{確かめていない所}\label{sec:unverified}
 
 \begin{itemize}[leftmargin=*,nosep]
-\item シーソー恒等式（\ref{sec:seesaw}）の証明のうち、途中の補題の証明（\ref{sec:seesawproof} は、主な補題の主張と、組み立ての本文による）。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）。主不等式の側の数の計算（$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$）と、定理 C の証明のうち、小行列式のノルムを使う部分。
+\item シーソー恒等式（\ref{sec:seesaw}）の証明のうち、途中の補題の証明（\ref{sec:seesawproof} は、主な補題の主張と、組み立ての本文による）。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。解釈~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）。主不等式の側の数の計算（$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$）と、定理 C の証明のうち、小行列式のノルムを使う部分。
 \item 部品 2 の、jet の評価 ① そのものの証明。
 \item 式を書いていない定義：$\mathcal{A}^{\mathrm{pr}}(Y_0)$、$\Theta_\psi$、$\theta_j(\phi)$、$\mathcal{P}_{g,t}$、$J_j(\phi)$、分岐の行列 $\mathsf{B}$、$e_0$。
 \item 定理 A(b) の側：\ref{sec:proofAb} の各定理は、主張を Lean と照らした。証明は、組み立て（\ref{sec:Ab-assemble}）と、サブゴール（定理~\ref{thm:gaugechain}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けと、例外の素数、$p = p_N$ の節は、調査の報告によるもので、自分では本文を読んでいない。
@@ -6982,7 +7021,7 @@ $\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$。
 \item \textbf{平行移動した像は、互いに独立な、でたらめな部分空間のように広がる。}$\|P^*sP\|_{\mathrm{HS}}^2$ は、像 $\mathrm{im}\,P$ と、動かした像 $s\cdot\mathrm{im}\,P$ の重なりを測る。(3) を $\#\bar{\mathsf G}$ で割ると、重なりの平均は、ほぼ $D_X^2/\mathrm{dim}$ 以下。これは、$\dim\mathcal{T}$ 次元の空間の中の、$D_X$ 次元のでたらめな二つの部分空間の重なりと、同じ大きさである。
 \item \textbf{だから、足すたびに、残りが一定の割合で減る。}まだ埋まっていない部分の割合が大きい間は、うまく選んだ平行移動を一つ足すと、その割合が $(1 - \tfrac{2D_X}{5\,\mathrm{dim}})$ 倍以下になる（定理~\ref{thm:B-few} の貪欲な選び方）。割合を $16\varepsilon_{\mathrm{sp}}$ まで減らすのに要る個数は、$\tfrac{5\,\mathrm{dim}}{2D_X}\bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\bigr)$ 以下。対数は、ここから出る。
 \item \textbf{効いているのは、個数 $\#t$ でなく、使った次元の合計 $\#t\cdot D_X$ である。}定理 B の一つめの不等式は $\#t\cdot D_X \le \tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\,\mathrm{dim}$。目標の次元 $\dim\mathcal{T}$ に対して、重複をこめて、対数倍の次元しか使わない、という主張である。
-\item \textbf{平行移動の費用は、余長だけである。}大きさは、動かしても高々 $\exp(x^{99})$ 倍（補題~\ref{lem:goodproj}。群の作用は、点をずらすだけ）。整であることも保たれる（補題~\ref{lem:goodprojint}）。指数の上界（定理~\ref{thm:Abp}）は $\#t\cdot\ell_p - n\,g_p$ で、平行移動一つごとに、余長 $\ell_p \le \mathrm{err}_p\cdot D_X$ を一回払う。素数について足すと、費用は $\#t\cdot D_X\cdot\sum_p\mathrm{err}_p\log p$ で、上の不等式から、$\dim\mathcal{T}$ あたり $\tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\cdot\sum_p\mathrm{err}_p\log p$ 以下になる。主不等式の誤差の表の、指数の項である。
+\item \textbf{平行移動の費用は、余長だけである。}大きさは、動かしても高々 $\exp(x^{99})$ 倍（解釈~\ref{lem:goodproj}。群の作用は、点をずらすだけ）。整であることも保たれる（解釈~\ref{lem:goodprojint}）。指数の上界（定理~\ref{thm:Abp}）は $\#t\cdot\ell_p - n\,g_p$ で、平行移動一つごとに、余長 $\ell_p \le \mathrm{err}_p\cdot D_X$ を一回払う。素数について足すと、費用は $\#t\cdot D_X\cdot\sum_p\mathrm{err}_p\log p$ で、上の不等式から、$\dim\mathcal{T}$ あたり $\tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\cdot\sum_p\mathrm{err}_p\log p$ 以下になる。主不等式の誤差の表の、指数の項である。
 \item \textbf{群の元を全部使わない理由。}$t = \bar{\mathsf G}$ とすれば、像の和は（$e_0$ の像の中で）確実に張るが、費用は $\#\bar{\mathsf G}\cdot D_X$ に比例する。これが $\dim\mathcal{T}$ の何倍になるかは、$D_X$ と $\deg\cdot\mathrm{mass}_r$ の比で決まる（次の項）。
 \end{itemize}
 \end{interpretation}
@@ -7209,10 +7248,13 @@ $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 \end{lemma}
 (3) の仮定は、$\iota$ とひねり一つについての条件で、族の条件（定義~\ref{def:C-smallratios}）を、$\iota$ ごとに開いた形である。$\mathrm{dim}\binom{m}{2}t\,\rho$ は、スカラー $r_e(\psi)^{-\mathrm{dim}}$ の分（$\binom{m}{2}$ 個の $\rho_{ij}$。それぞれ、$L$ 値の比 $t$ 個の積）で、$\rho = \rho_p$ を素数について足して $R \le x_1$ と丸めたものが、$\mathrm{dim}\,E_{\mathrm{scal}} = \mathrm{dim}\binom{m}{2}t\,x_1$ である。
 
-\begin{lemma}[単射性]\label{lem:C-inj}
-\leanhead{\lean{injective_lift_targetLattice}}{New/LowerBound/ChainDeterminants/TargetLatticeVolume.lean:27}
-すべての $\psi \in \mathrm{Tw}^{(m)}$ について、$\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
+\begin{lemma}[単射性（ひねらない持ち上げ）]\label{lem:C-inj}
+\leanhead{\lean{AdmissibleData.injective_targetTwistedLattice_lift_one}、\lean{MatrixAlgebra.Exchange.IsTriangle.injective_of_inner_eq_mul_weightedChain_of_isometry}}{MainProof/Data/TargetLiftInjectivity.lean:20、KeyTheorems/ChainVolume/ChainDeterminants/ChainGramForms.lean}
+$\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 \end{lemma}
+\begin{interpretation}[すべてのひねりでの単射性]\label{int:C-inj-all}
+すべての $\psi \in \mathrm{Tw}^{(m)}$ について、$\Theta_\psi$ は単射である。名前の付いた宣言は、$\psi = 1$ の場合だけである（積公式の定理が使うのは、$\Theta_1$ の単射性）。すべての $\psi$ での単射性は、体積の逆数の等式の証明の中で、その場で示す。どちらも、同じ一般の補題による：持ち上げのグラム形式が、重みつきの鎖のグラム形式の、$0$ でない定数倍なら、持ち上げは単射（\lean{MatrixAlgebra.Exchange.IsTriangle.injective_of_inner_eq_mul_weightedChain_of_isometry}）。
+\end{interpretation}
 
 \subsection{段 (4)：比較作用素。$Z_j$ の比を、$L$ 値の比に直す}\label{sec:C-comparison}
 
