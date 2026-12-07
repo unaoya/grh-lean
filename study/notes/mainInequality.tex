@@ -3997,7 +3997,7 @@ $\Theta^X_\Psi = \Theta^X_{1,\Psi}$ と書く。
 \end{definition}
 
 \begin{definition}[弱い係数]\label{sub:def:weak}
-\leanhead{\lean{IsWeakChainDatum}}{New/ThetaLift/UpperRow/ColumnLiftData.lean:348}
+\leanhead{\lean{ThetaLift.Seesaw.IsAdmissibleCoeffs}、\lean{ThetaLift.Seesaw.weightedChainTranslations}、\lean{ThetaLift.IsJointlyInvariant}}{AutomorphicTheory/ThetaLift/Chains/AdmissibleCombinations.lean、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean}
 $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi = \{\Psi \in \mathbb{C}^{(\mathrm{Tr})} : \text{(a)〜(d)}\}$。$\mathrm{Ch}^{\mathrm{w}} = \mathrm{Ch}^{\mathrm{w}}_1$ と書く。
 \begin{itemize}[nosep]
 \item[(a)] $\Psi(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は、$p_N q_\psi$ と素な素点で整。
@@ -4009,6 +4009,7 @@ $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi
 \]
 \end{itemize}
 \end{definition}
+\noindent Lean には、$\mathrm{Ch}^{\mathrm{w}}_\psi$ を一つにまとめた述語は無い（印 \texttt{snap-20261206-1} までは \texttt{IsWeakChainDatum} が在った）。(a)(b)(c) は、一般の述語 \lean{ThetaLift.Seesaw.IsAdmissibleCoeffs}（台が入る集合、整であるべき素数の範囲 $q_\psi$、条件 $Q = \emptyset$、上界 $e^{C}$ を引数に取る）に、台の集合として (a) の移動の集合（\lean{ThetaLift.Seesaw.weightedChainTranslations}）を入れたもの、(d) は \lean{ThetaLift.IsJointlyInvariant} で、定理は、この二つを、別々の仮定として取る。
 \begin{itemize}[leftmargin=*]
 \item \textbf{$\Psi$ は、反復持ち上げに使うシュワルツ関数の指定である。}$m$ 本の列では、選ぶものは $\mathcal{S}_0 \otimes \cdots \otimes \mathcal{S}_{m-1}$ の元で、それを $\sum_{\mathbf{x}}\Psi(\mathbf{x})\bigotimes_j\phi_{\mathbf{x},j}$ の形で与える。一次結合になるのは、シーソー恒等式（定理~\ref{thm:seesaw}）で、下の列と等しくなるシュワルツ関数が決まるからである。
 \item 大きさのサブゴール（定理~\ref{sub:thm:goalA}）で使うのは、$\psi = 1$ の (c) と (d) だけ。(d) は、値が類についての有限和に書けるため（部品 1）、(c) は、その和に三角不等式を当てるため。割り切れ方のサブゴール（定理~\ref{thm:gaugechain}）で使うのは (a)、(b)、(d)：(b) は、和に超距離の不等式を当てるため、(a) は、一段の割り切れ方の評価に使う。
@@ -4057,7 +4058,7 @@ Lean では、\textsf{New/UpperBound/Seesaw} の 5 ファイル（\textsf{Seesaw
 上の列の反復持ち上げ（\ref{sec:chain}）そのものには、糊付けも、$Y_m$ への制限も要らない。この二つは、シーソー恒等式の右辺を述べるために要る：恒等式が出す係数は、糊付けした形（$\mathrm{Ch}_\psi$）で、値は $Y_m$ の上の形式である。上の列だけの評価（二つのサブゴール）へは、糊付けを展開して弱い係数（$\mathrm{Ch}^{\mathrm{w}}_\psi$）に直し、制限の大きさを別に評価して、つなぐ（大きさは \ref{sec:step-restrict}）。
 
 \begin{definition}[糊付け、制限、合成持ち上げ]\label{def:composite}
-\leanhead{\lean{Seesaw.doubleLiftGluing}、\lean{ThetaLift.Seesaw.gluedScaledVacuumTensorSum}、\lean{restrictToFormY}、\lean{compositeLift}、\lean{IsChainDatum}}{AutomorphicTheory/ThetaLift/Chains/GluingTranslations.lean:76、AutomorphicTheory/ThetaLift/EdgePairs/GluedVacuumTensors.lean:73、MainProof/MainInequality/SeesawTerminalRestriction.lean:42、New/ThetaLift/UpperRow/ColumnLiftData.lean:332、New/ThetaLift/UpperRow/ColumnLiftData.lean:307}
+\leanhead{\lean{Seesaw.doubleLiftGluing}、\lean{ThetaLift.Seesaw.gluedScaledVacuumTensorSum}、\lean{restrictToFormY}、\lean{compositeLift}、\lean{ThetaLift.Seesaw.IsAdmissibleCoeffs}、\lean{ThetaLift.Seesaw.translationsSupportedOn}、\lean{ThetaLift.IsPairedTensorInvariant}}{AutomorphicTheory/ThetaLift/Chains/GluingTranslations.lean:76、AutomorphicTheory/ThetaLift/EdgePairs/GluedVacuumTensors.lean:73、MainProof/MainInequality/SeesawTerminalRestriction.lean:42、MainProof/Data/CompositeLift.lean、AutomorphicTheory/ThetaLift/Chains/AdmissibleCombinations.lean、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean}
 $m = 2\varrho + 2$ と書く。$P$ を、$\pi_N$ を割る $E$ の素点の集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{糊付け。}$i \le \varrho$ について、二本の持ち上げ $X_{2i} \to X_{2i+1} \to X_{2i+2}$ のシュワルツ関数の組に働く作用素
@@ -4089,6 +4090,7 @@ $Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は
 \end{itemize}
 \end{enumerate}
 \end{definition}
+\noindent (5) も、Lean では、一つの述語ではない（印 \texttt{snap-20261206-1} までは \texttt{IsChainDatum} が在った）。(a)(b)(c) は \lean{ThetaLift.Seesaw.IsAdmissibleCoeffs} に、台の集合として、(a) の二つの条件の共通部分（\lean{ThetaLift.Seesaw.weightedChainTranslations} と \lean{ThetaLift.Seesaw.translationsSupportedOn}）と、上界 $M^{3fmn_m^2}$ を入れたもの、(d) は \lean{ThetaLift.IsPairedTensorInvariant}（二本ずつ組にしたテンソルの不変性）である。シーソー恒等式と、糊付けの展開の定理は、この二つを、別々の仮定・結論として述べる。
 
 \subsubsection{シーソー恒等式}\label{sec:step-seesaw}
 
@@ -4201,21 +4203,27 @@ Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi 
 \medskip\noindent\textbf{段 1：持ち上げを、$z$ の側へ移す。}\par\smallskip
 
 \begin{definition}[転置の持ち上げ]\label{def:ss-transpose}
-\leanhead{\lean{transposedLiftY}}{New/ThetaLift/LowerRow/RowChain.lean:411}
+\leanhead{\lean{ThetaLift.transposedFormLiftWithLevelIndex}}{AutomorphicTheory/ThetaLift/LowerRow/RowChain.lean:115}
 $k < m$、$z \in \bar{\mathcal{A}}(Y_{k+1})$ について、$\theta^{Y,\mathsf{t}}_k z \in \bar{\mathcal{A}}(Y_k)$ を
 \[
   (\theta^{Y,\mathsf{t}}_k z)(h) \;=\; [J^\circ : J_k]\int_{[H_{k+1}]}\theta\bigl(\omega(h, h')\phi^Y_k\bigr)\,z(h')\,dh'\qquad(h \in H_k)
 \]
 で定める（$\theta(\cdot)$ はテータ関数、$\omega$ は、$\psi$ で正規化したヴェイユ表現）。
 \end{definition}
+\noindent Lean の定義は、成分を取る一般の形である：テータ核 $K$（二つの空間の間）、無限素点の型 $e$、$e'$、レベル $J$、シュワルツ関数 $\phi$ について、$[J^\circ : J]\cdot(\text{$K$ の転置による持ち上げ})$。上の式は、$K$ を $Y_k$ と $Y_{k+1}$ の間の核、$J = J_k$、$\phi = \phi^Y_k$ とした場合である（$Y$ の列に当てはめた定義 \texttt{transposedLiftY} は、印 \texttt{snap-20261206-1} で無くなった）。
 
 \begin{lemma}[持ち上げと、転置]\label{lem:ss-adj}
-\leanhead{\lean{integral_mul_liftY}}{New/ThetaLift/LowerRow/RowChain.lean:425}
+\leanhead{\lean{ThetaLift.IsArrow.integral_mul_smul_formLift_swap}}{AutomorphicTheory/ThetaLift/Chains/ScaledLiftPairing.lean}
 $k < m$、$f$ を $Y_k$ の上の（下の列の）形式、$z \in \bar{\mathcal{A}}(Y_{k+1})$ とすると
 \[
   \int_{[H_{k+1}]}z\cdot\theta^Y_k f \;=\; \int_{[H_k]}\theta^{Y,\mathsf{t}}_k z\cdot f .
 \]
 \end{lemma}
+\noindent Lean の補題は、一般の形である：テータ核 $K$ と、その転置 $K^{\mathsf{t}}$、共通のスカラー $a \in \mathbb{C}$、シュワルツ関数 $v$ について（$K$ と $K^{\mathsf{t}}$ が、$v$ で、形式を形式に送る、という仮定の下で）
+\[
+  \int_{[G_T]}z\cdot\bigl(a\cdot\theta_K(v)\bigr)f \;=\; \int_{[G_S]}\bigl(a\cdot\theta_{K^{\mathsf{t}}}(v)\bigr)z\cdot f .
+\]
+上は、$a = [J^\circ : J_k]$ の場合で、シーソーの周期の定理の証明の中で、この形で使う。
 
 \medskip\noindent\textbf{段 2：ポアンカレ級数を、ほどく。}\par\smallskip
 
@@ -4273,7 +4281,7 @@ $i \le \varrho$ とする。$\mathrm{ev}_i$ を、二本の持ち上げ $Y_{2i} 
 \end{definition}
 
 \begin{lemma}[二段ほどくと、上の列の二本の持ち上げ]\label{lem:ss-double}
-\leanhead{\lean{exists_unfoldStage_eq_algFormCoeff}、\lean{AdmissibleData.exists_evenStageSourceCoefficient}}{New/UpperBound/Seesaw/SeesawIdentity.lean:357、New/UpperBound/Seesaw/SeesawIdentity.lean:315}
+\leanhead{\lean{ThetaLift.Seesaw.DoubleLiftData.exists_unfoldBesselStageFromForm_eq_algFormCoeff_of_integrated}、\lean{AdmissibleData.exists_terminalBesselCoefficient}、\lean{AdmissibleData.exists_evenStageSourceCoefficient}}{AutomorphicTheory/ThetaLift/Seesaw/SeesawIdentity.lean、MainProof/MainInequality/SeesawIdentity/Coefficients.lean}
 $t$、$(\xi_k)_k$、$i \le \varrho$、$x \in H_{2i+2,\infty}$ を固定する。線形形式 $l \in V_{2i+2}^{\vee}$ があって、すべての $\psi \in \mathrm{Tm}$、$\varphi \in \mathcal{A}_X$、$y = (y_k)_k$、$h$ について
 \[
   \mathcal{W}_{2i+2}\bigl(\iota_{2i+2}(h)\cdot(x, y_{2i+2})\bigr) \;=\; \bigl(\theta_\psi(D_0(y) \otimes \cdots \otimes D_i(y))\,\varphi\bigr)_l\bigl(\epsilon(h)\bigr) .
@@ -4281,7 +4289,7 @@ $t$、$(\xi_k)_k$、$i \le \varrho$、$x \in H_{2i+2,\infty}$ を固定する。
 右辺は、上の列の $2i + 2$ 本の持ち上げ $X_0 \to \cdots \to X_{2i+2}$（シュワルツ関数の有限素点の部分が $D_0(y), \dots, D_i(y)$）を $\varphi$ に当てた形式の、係数である。$i < \varrho$ では、$h \in U(X_{2i+2})(\mathbb{A})$、$\epsilon$ は恒等写像。$i = \varrho$ では、$h \in H_m = U(Y_m)(\mathbb{A})$、$\epsilon(h) = \mathrm{diag}(h, 1) \in U(X_m)(\mathbb{A})$。
 \end{lemma}
 
-\noindent $l$ は、$\psi$、$\varphi$、$y$ によらない。同じことを $R_{2i}$ の上の関数として言うと、$W_{2i} = \mathcal{W}_{l', F}$（$F$ は、上の列の $2i$ 本の持ち上げを $\varphi$ に当てた形式）で、$i$ についての帰納法で示す。持ち上げを二本ずつ組にするのは、このためで、$m$ が偶数であることを使う。Lean では、二本の持ち上げのデータについての仮定の形で書いてあり、使うのは、上の二つの場合である。
+\noindent $l$ は、$\psi$、$\varphi$、$y$ によらない。同じことを $R_{2i}$ の上の関数として言うと、$W_{2i} = \mathcal{W}_{l', F}$（$F$ は、上の列の $2i$ 本の持ち上げを $\varphi$ に当てた形式）で、$i$ についての帰納法で示す。持ち上げを二本ずつ組にするのは、このためで、$m$ が偶数であることを使う。Lean では、一般の段の主張は、二本の持ち上げのデータ（\lean{ThetaLift.Seesaw.DoubleLiftData}）についての、データによらない定理（偶数の段が、ベッセル関数 $\mathcal{W}_{l',F}$ の形であることを仮定に取る）である。データに当てはめた定理は二つ：偶数の段の係数（\lean{AdmissibleData.exists_evenStageSourceCoefficient}）と、頂上 $i = \varrho$、$x = 1$ の場合（\lean{AdmissibleData.exists_terminalBesselCoefficient}。線形形式 $l$ は、$\xi$ の関数として取る）。$i < \varrho$ の場合は、偶数の段の係数の定理の、帰納法の中に入っている。
 
 \medskip\noindent\textbf{段 5：頂上で、制限と比べる。}\par\smallskip
 
@@ -4330,7 +4338,7 @@ $j \le 2\varrho + 1$ について、有限集合 $\Omega_j \subset H_{j,f}/J_j$ 
 \end{definition}
 
 \begin{lemma}[外の変数についての積分は、類についての有限和]\label{lem:ss-sum}
-\leanhead{\lean{lowerChainCutScale_spec}、\texttt{lowerChainCutScale}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.iteratedCutIntegral}）、\texttt{integral\_mul\_liftY\_poincareAt}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{UnitaryGroups.Grading.integral_mul_firstLift_besselRieszMap}）}{New/UpperBound/Seesaw/SeesawIdentity.lean:870、AutomorphicTheory/ThetaLift/Weil/IteratedCutIntegrals.lean:30、AutomorphicTheory/ThetaLift/Weil/Periods/FirstLiftPeriod.lean:42}
+\leanhead{\lean{ThetaLift.Seesaw.pairing_eq_iteratedCutIntegral_mul_weightedCutSum}、\lean{ThetaLift.Seesaw.pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_thetaLiftChain}、\lean{ThetaLift.Seesaw.iteratedCutIntegral}、\texttt{integral\_mul\_liftY\_poincareAt}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{UnitaryGroups.Grading.integral_mul_firstLift_besselRieszMap}）}{New/UpperBound/Seesaw/SeesawIdentity.lean:870、AutomorphicTheory/ThetaLift/Weil/IteratedCutIntegrals.lean:30、AutomorphicTheory/ThetaLift/Weil/Periods/FirstLiftPeriod.lean:42}
 $t$、$g$、$k \le 2\varrho + 1$ と、$\xi = (\xi_i)_i$ の関数 $\alpha$ を固定する。数 $c(\alpha) \in \mathbb{C}$ があって（$\psi$、$\varphi$、$z$、$S$ によらない）、すべての $\psi \in \mathrm{Tm}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$z \in \bar{\mathcal{A}}(Y_{k+1})$、類の組の関数 $S$ について：
 \[
   \Xi_{k+1}(z) = \alpha(\xi)\cdot S\bigl((y_iJ_i)_i\bigr)\qquad(\forall\,\xi,\ \forall\,y \text{ で } y_0 \in J_M,\ y_m = 1)
@@ -4341,7 +4349,7 @@ $t$、$g$、$k \le 2\varrho + 1$ と、$\xi = (\xi_i)_i$ の関数 $\alpha$ を�
 \]
 \end{lemma}
 
-\noindent $c(\alpha)$ は、$\alpha$ を、$\xi_k, \dots, \xi_1$ について順に積分し（\lean{cutIntegral}）、$\xi_0 = g$ を入れて、$[J^\circ : J_M]$ を掛けたものである。証明は $k$ についての帰納法。$k = 0$ は、補題~\ref{lem:ss-adj}、\ref{lem:ss-poincare}（$J = J_0$）、\ref{lem:ss-step} を続けて使う：
+\noindent $c(\alpha)$ は、$\alpha$ を、$\xi_k, \dots, \xi_1$ について順に積分し（\lean{cutIntegral}）、$\xi_0 = g$ を入れて、$[J^\circ : J_M]$ を掛けたものである。Lean では、$c(\alpha)$ は、存在でなく、この式そのもの（\lean{ThetaLift.Seesaw.iteratedCutIntegral}）として、結論に書いてある。定理は二つに分かれている：抽象的な帰納法（積分する操作、点の集合と重み、一段ごとの分解の述語を仮定に取る。保型形式は出ない）と、それを、テータ持ち上げの鎖に当てはめたもの（頂上の段についての主張）。証明は $k$ についての帰納法。$k = 0$ は、補題~\ref{lem:ss-adj}、\ref{lem:ss-poincare}（$J = J_0$）、\ref{lem:ss-step} を続けて使う：
 \[
   \int_{[H_1]}z\cdot\theta^Y_0(\mathcal{P}\varphi) \;=\; [J^\circ : J_M]\sum_{c \in \Omega_0}\Xi_1(z)\big|_{g_0 = (g, c)} .
 \]
@@ -4358,13 +4366,13 @@ $k \to k + 1$ では、補題~\ref{lem:ss-adj} で $z$ を $\theta^{Y,\mathsf{t}
 \end{definition}
 
 \begin{lemma}[糊付けする前のシーソー恒等式]\label{lem:ss-pre}
-\leanhead{\lean{lowerChainCutScale_spec}}{New/UpperBound/Seesaw/SeesawIdentity.lean:870}
+\leanhead{\lean{AdmissibleData.standardSeesawPairing_eq_weightedCutSum}}{MainProof/MainInequality/SeesawIdentity/Periods.lean}
 $g$、$t$ について、数 $c_0 \in \mathbb{C}$ があって、すべての $\psi \in \mathrm{Tm}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
 \[
   \Theta_\psi(\mathcal{P}_{g,t}\,\varphi) \;=\; c_0\cdot\mathrm{res}\bigl(\theta_\psi(\Phi_\psi)\,\varphi\bigr) .
 \]
 \end{lemma}
-（この主張は、独立した補題ではなく、\lean{seesaw_identity} の証明の中の一段である。見出しに引いたのは、その手前の、外側の積分を一つずつ処理する補題である。）
+（Lean の補題 \lean{AdmissibleData.standardSeesawPairing_eq_weightedCutSum} は、この等式を、$x \in \mathcal{A}(Y_m)$ との対の形で述べる：左辺の対が、定数（$g$ と線形形式 $l$ で決まる \texttt{seesawRealFactor}）と、類についての重みつきの和の積に等しい。上の形は、それを、すべての $x$ について言い直したもので、\lean{seesaw_identity} の証明の中で、そう使う。）
 
 \begin{proof}
 $x \in \mathcal{A}(Y_m)$ と内積を取る。補題~\ref{lem:ss-sum} を、$k = 2\varrho + 1$、$z = \bar{x}$、$\alpha(\xi) = C(l(\xi))$、$S(c) = \langle x, \mathrm{res}\,\theta_\psi(D(c))\varphi\rangle$ で使う。仮定は、段 5 の最後の式である。$c_0 = c(\alpha)$ と置くと
@@ -4375,7 +4383,7 @@ $x \in \mathcal{A}(Y_m)$ と内積を取る。補題~\ref{lem:ss-sum} を、$k =
 \end{proof}
 
 \begin{lemma}[$\Phi_\psi$ は、真空の平行移動の、条件つきの一次結合]\label{lem:ss-adm}
-\leanhead{\lean{gluedVacuumScale_seesawDatum_spec}、\texttt{gluedVacuumScale\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.isAdmissibleCombination_gluedScaledVacuumTensor}）、\texttt{isInvariant\_seesawDatum}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.map_weightedCutSum_eq_of_equivariant}）、\texttt{card\_le\_residueMatrixCardBound}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{QuotientGroup.card_finset_le_relIndex_of_out_mem}、\lean{UnitaryGroups.relIndex_principalLevel_le}）}{New/UpperBound/Seesaw/SeesawIdentity.lean:628、AutomorphicTheory/ThetaLift/EdgePairs/GluedVacuumTensors.lean:110、AutomorphicTheory/ThetaLift/Weil/WeightedCutSums.lean:100、AutomorphicTheory/AutomorphicForm/General/CompactSubgroupCosets.lean:28、Representations/UnitaryGroups/Adelic/UnitaryArithmetic/CongruenceLevels.lean:531}
+\leanhead{\lean{isAdmissibleCombination_seesawDatum_of_pairCombinations}、\texttt{gluedVacuumScale\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.isAdmissibleCombination_gluedScaledVacuumTensor}）、\texttt{isInvariant\_seesawDatum}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.map_weightedCutSum_eq_of_equivariant}）、\texttt{card\_le\_residueMatrixCardBound}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{QuotientGroup.card_finset_le_relIndex_of_out_mem}、\lean{UnitaryGroups.relIndex_principalLevel_le}）}{New/UpperBound/Seesaw/SeesawIdentity.lean:628、AutomorphicTheory/ThetaLift/EdgePairs/GluedVacuumTensors.lean:110、AutomorphicTheory/ThetaLift/Weil/WeightedCutSums.lean:100、AutomorphicTheory/AutomorphicForm/General/CompactSubgroupCosets.lean:28、Representations/UnitaryGroups/Adelic/UnitaryArithmetic/CongruenceLevels.lean:531}
 $B = M^{fn_m^2}$ と置く。数 $C_{\mathrm{vac}} \in \mathbb{C}$ があって、すべての $\psi \in \mathrm{Tm}$ について、有限個の $\mathbf{x} \in \mathrm{Tr}$ を除いて $0$ の $r : \mathrm{Tr} \to \mathbb{C}$ があって
 \[
   \Phi_\psi \;=\; C_{\mathrm{vac}}\sum_{\mathbf{x} \in \mathrm{Tr}}r(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
@@ -4388,6 +4396,7 @@ $B = M^{fn_m^2}$ と置く。数 $C_{\mathrm{vac}} \in \mathbb{C}$ があって�
 \end{enumerate}
 また、$\Phi_\psi$ は、$X_0, \dots, X_{m-1}$ のレベルの作用で不変である。
 \end{lemma}
+\noindent Lean の定理（\lean{isAdmissibleCombination_seesawDatum_of_pairCombinations}）は、データによらない形である：空間の列、レベルの列、糊付け、$0$ でない二つの数と、素点の集合について、「二本ずつの組のそれぞれが、上界 $B^4$ の、条件つきの一次結合である」ことを仮定に取り、全体が、分母 $(B^4)^{\varrho+1}$、上界 $B^{2(\varrho+1)}$ の、条件つきの一次結合であることを結論する。$B$ は、仮定の数の一つが生成するイデアルのノルムの、階数の二乗乗で、データに当てはめると $M^{fn_m^2}$ になる。当てはめは、\lean{seesaw_identity} の証明の中で行う。不変性は、別の定理（\lean{ThetaLift.Seesaw.isPairedTensorInvariant_seesawDatum_of_adaptedPairPoints}）である。
 
 \noindent 出どころ：一つの $D(y)$（$y_k$ が $q_\psi$ の外で整）が、係数の絶対値の和 $\le 1$、分母 $B^{2m}$ で、そういう一次結合である（\texttt{gluedVacuumScale\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.isAdmissibleCombination_gluedScaledVacuumTensor}）。有限素点ごとの計算）。類についての和の重み $\mu_j^{-1}$ の分母は、$q_\psi$ の冪を割る（定義~\ref{def:ss-cut} (2)(iii)）。$Q = \emptyset$ のとき、$\#\Omega_j \le B$（\texttt{card\_le\_residueMatrixCardBound}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{QuotientGroup.card_finset_le_relIndex_of_out_mem}、\lean{UnitaryGroups.relIndex_principalLevel_le}））で、$\mu_j \ge 1$ なので、和の大きさは $B^{m}$ 倍以下。不変性は、$\Omega_j$ と $\mu_j$ が、$X_j$ のレベルの作用で変わらないことによる。
 
