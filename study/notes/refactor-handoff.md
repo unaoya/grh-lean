@@ -4264,6 +4264,20 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 出口と #81 は、見る版 grh-view で証明まで通した。#79 の比べは、数の仮定 Nc₀ ≤ c_div のもとで、証明まで（study/private/par/for-main/sigC5/ の C79Exit・C81Edge・C79Const）。主不等式の側のつなぎは、読んだだけ。
 
+
+### B の案「周期評価の丸めを一度にする署名」（13:55 の札）への返事（2026-12-08）
+
+返事が遅れた。文書役の見落とし。
+
+**判定：直して通す。** 案（分岐の係数 F と √B を丸めずに C = F·√B と置き、(hN·F√B)² ≤ (H·B·F)²·B = exp(2(3bB log bB + x⁹⁹b² + log F) + x⁹⁹b²) ≤ e^{x²⁰²b²} と、比べを三度から一度に）は、よい。見る版 grh-view（ec6b68504）で、案の形に書き換えた写しが、証明まで通った（study/private/par/for-main/sigB1/LastPathBoundsB1.lean。B が「返事の後に作る」としていた対数の比べも、`D.le_of_hasLogBound` の一行で通る）。直す点：
+
+1. private の abbrev `lastPathBranchingNormFactorAtOne` を、public の `lastPathPeriodNormBound` の中で使う形は、module の体系では通らなかった。public にする。
+2. 一般の補題 `hookNumber_mul_periodFactor_sq_le` の仮定 `h_factor` は要らない（外して通った）。名前の `periodFactor` は、使い道から付いた名前。主張の数学から付け直す。
+3. 置き換えた後、古い三つ（`hookNumber_mul_periodBound_sq_le_exp` と、private の二つ）は、消す所まで。
+4. 非負性の証明は `dsimp; positivity` では通らない。確かめ用のファイルの形で。
+
+**残る点（別の札で、案を出してほしい。急がない）：** 残る一度の丸め（≤ e^{x²⁰²b²}）は、出口 `auxiliaryPeriodNormFactor_le_exp`（下界の側）に在り、主不等式の側ではない。b_aux = x⁹⁹ + x²⁰²b² は、主不等式の側（LogCostBounds）で、もう一度 ≤ 2x₁²b² と丸められる。決まり（丸めるのは主不等式の側で一度だけ）に合わせるには、丸めない量のまま b_aux まで運び、比べを一つにする。b_aux は、定理 C の主張と、文書の多くの所に出るので、主張の変わる宣言の一覧から。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
