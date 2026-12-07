@@ -5550,8 +5550,23 @@ $j < m$、$\psi \in \mathrm{Tm}$、$d \in G_j$、$d' \in G_{j+1}$、$c \in \math
 $\mathcal{S}_j$ の、和で閉じた部分集合である（ゲージが超距離なので）。
 \end{definition}
 
+\begin{theorem}[反復持ち上げの割り切れ方（一般の形）]\label{thm:gaugechain-general}
+\leanhead{\lean{ThetaLift.gaugeLe_weightedChainSum}、\lean{ThetaLift.IsJointlyInvariant.map_commuting}、\lean{ThetaLift.Kernel.raises}}{AutomorphicTheory/ThetaLift/Chains/ChainGauge.lean:39、AutomorphicTheory/ThetaLift/Chains/EndomorphismTransport.lean:46}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(k_j)_j$ を核の列（レベル $K_j$）、$m \in \mathbb{N}$、$\Psi$ を係数、$\Phi_{x,j}$ をシュワルツ関数とし、次を仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $j < m$ で、$K_j$ の類の代表の固定群は自明。
+\item $(\mathrm{supp}\,\Psi,\ \Psi(x)\cdot\mathrm{id},\ \Phi)$ は、$m$ 段まで、合わせて不変。
+\item $\Psi(x) \ne 0$ なら $|\iota(\Psi(x))|_p \le 1$。
+\item 点の列 $(d_j)_j$ と実数の列 $(r_j)_j$ について、$\Psi(x) \ne 0$、$j < m$ で、$\Phi_{x,j}$ の核の行列は、$d_j$ でのゲージが $1$ 以下の形式を、$d_{j+1}$ でのゲージが $p^{r_j}$ 以下の形式に送る。
+\item $\varphi$ は、レベル $K_0$ の形式で、$d_0$ でのゲージが $1$ 以下。
+\end{enumerate}
+このとき、$\sum_x\Psi(x)\,\theta_{m-1}(\Phi_{x,m-1})\circ\cdots\circ\theta_0(\Phi_{x,0})\,\varphi$ の、$d_m$ でのゲージは、$p^{\sum_{j<m}r_j}$ 以下である。
+
+不変性の移し方：(2) が成り立ち、段ごとの線形写像 $t_j : \mathcal{S}_j \to \mathcal{S}_j$ が、$\Psi(x) \ne 0$ のすべての $x$ で、レベルの作用と可換（$\omega(a, b)\,t_j\Phi_{x,j} = t_j\,\omega(a, b)\Phi_{x,j}$）なら、$(\mathrm{supp}\,\Psi,\ \Psi(x)\cdot\mathrm{id},\ t_j\Phi_{x,j})$ も、合わせて不変である。
+\end{theorem}
+
 \begin{interpretation}[サブゴール：反復持ち上げの割り切れ方]\label{thm:gaugechain}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.gaugeLe_weightedChainSum}、\lean{ThetaLift.IsJointlyInvariant.map_commuting}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:gaugechain-general} の二つを合わせて、上の列のデータで使った形。$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$ と $p \nmid q_\psi$ から、仮定 (2)(3) が出る。仮定 (1)(5) のレベルの条件は、データから出る。二つを合わせた形の宣言は、いまの Lean に無い（\texttt{IsWeakChainDatum.gaugeLe\_chain} は、印 \texttt{snap-20261204-1} で消えた）。）
 
 $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\psi$ とする。$j \in \mathbb{N}$ ごとに、線形写像 $t_j : \mathcal{S}_j \to \mathcal{S}_j$、点 $d_j \in G_j$、実数 $r_j$ を取り、次を仮定する。
 \begin{itemize}[nosep]
@@ -5625,8 +5640,13 @@ $s_p(y, \sigma) = v_p\sum_{e \in I_p}\bigl(y/p^e - \kappa(-p^e\sigma)\bigr)_+$ �
 $\sup_\iota$ を取るのは、積公式が、$p$ の上のすべての $\iota$ に共通の数を要るからである。
 \end{definition}
 
+\begin{lemma}[分解する素数と、切り口より大きい素数では、利得は $0$（一般の形）]\label{lem:gainzero-general}
+\leanhead{\lean{ThetaFunction.gainAtPrime_eq_zero_of_split_or_cutoff}、\lean{ThetaFunction.gainAtPrime}}{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeLossBounds.lean:119}
+$\Phi$ を、積を持つ有限集合、$d$ を素数、$p, m, k, a \in \mathbb{N}$、$c \in \mathbb{R}$、$\Phi_a \subset \Phi$、相手の素点を与える写像と、重さ $W : \Phi \to \mathbb{N}$ を取る。$1 \le c$、$a/c \le W(\tau) \le a$（$\forall\,\tau$）とする。$\chi_K(p) = 1$ または $c \le p$ なら、$p$ での利得は $0$ である。
+\end{lemma}
+
 \begin{interpretation}[利得が $0$ の素数]\label{lem:Ab-gainzero}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaFunction.gainAtPrime_eq_zero_of_split_or_cutoff}、\lean{ThetaLift.primeLossByKind}、\lean{AdmissibleData.allowedLoss}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（補題~\ref{lem:gainzero-general} を、$m$、$k$、$\Phi_a$、重さ $w$、$c = x_1$ で使った形。重さについての三つの仮定は、データの大きさの比べから出る。後半（$\mathrm{err}_p = 0$）は、損失の定義の場合分けを開くだけで、名前の付いた宣言は、素数の種類ごとの等式（「それ以外」の種類）である。当てはめは、主不等式の大きさの比べのファイルの中の、名前を外に出さない補題で行う。）
 
 $\chi_K(p) = 1$（$K$ で分解）または $p \ge x_1$ なら、$\mathrm{gain}_p = 0$。さらに $p \ne p_N$ なら $\mathrm{err}_p = 0$。
 \end{interpretation}
@@ -5661,14 +5681,34 @@ $p_N$ & $0$ & 重さの和 $\tfrac{m}{2}\sum_\tau\kappa(\tau)$ の程度＋フ�
 
 定理 A(a) の部品 2（jet の大きさ ①）と、図形の大きさの勘定（解釈~\ref{sub:thm:rows}）に当たる。素数の種類で分かれる。ここでは、例外でない素数を書く。
 
+\begin{theorem}[$p \ne d$ では、標準のデータの鎖は、整を保つ（一般の形）]\label{thm:generic-general}
+\leanhead{\lean{ThetaLift.gaugeLe_weightedChainSum_of_standardData_of_prime_ne}、\lean{ThetaLift.IsIntegralWeightedChain}、\lean{CyclotomicTower.Parameters.standardData}}{AutomorphicTheory/ThetaLift/Divisibility/OrdinaryPrimeChainGauge.lean:56}
+$p$ を素数、$\delta \in \mathcal{O}_K$、$\delta \ne 0$、$p \ne d$ とする。核の列を、jet の尺度に $\bar\delta$ を掛けたテータ核とし、$\Psi$ を係数、$\Phi_{x,j}$ をシュワルツ関数として、次を仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $(\Psi, \Phi)$ は、$p$ で整な、重みつきの鎖（\lean{ThetaLift.IsIntegralWeightedChain}）。
+\item $\Psi(x) \ne 0$、$j < m$ で、$\Phi_{x,j}$ は、$\delta$ についての標準のデータ。
+\item $v$ は、レベル $K_0$ の形式で、ゲージが $1$ 以下。
+\end{enumerate}
+このとき、$\sum_x\Psi(x)\,\theta_{m-1}(\Phi_{x,m-1})\circ\cdots\circ\theta_0(\Phi_{x,0})\,v$ のゲージは、$1$ 以下である。
+\end{theorem}
+
 \begin{interpretation}[$p \nmid Nd\,q_\psi$ では、整を保つ]\label{thm:generic}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.gaugeLe_weightedChainSum_of_standardData_of_prime_ne}、\lean{CyclotomicTower.Parameters.mem_raises_one_of_standardData_of_prime_ne}、\lean{AdmissibleData.gaugeLe_expandedChain_of_notMem_smallNonsplit}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:generic-general} を、$\delta = \bar\pi_M$、上の列の核、$\Phi_{\mathbf{x},j} = \phi_{\mathbf{x},j}$ で使い、制限を取った形。一般の定理は、$p \ne p_N$ を要らない。データに当てはめた定理 \lean{AdmissibleData.gaugeLe_expandedChain_of_notMem_smallNonsplit} は、仮定が「$p \nmid q_\psi$、$p \ne p_N$、$p \notin \mathcal{P}_{\mathrm{ns}}$」で、下の主張の仮定（$p \ne d$）とは違う：$p \ne d$ で、小さい非分裂の素数の場合を、含まない。下の形（$p \nmid q_\psi$、$p \ne p_N$、$p \ne d$）の宣言は、いまの Lean に無い。）
 
 $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\psi$、$p \ne p_N$、$p \ne d$、$v \in \mathcal{A}_{X,\iota}$ とする。このとき $\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\|_{\iota,h} \le 1$（$\forall\,h \in G(Y_m)$）。
 \end{interpretation}
 
+\begin{definition}[図形から決まる、割り切れ方の指数]\label{def:divbound-general}
+\leanhead{\lean{ThetaFunction.diagramDivisibilityAt}、\lean{ThetaFunction.predictedDivisibility}、\lean{ThetaFunction.gammaPrime}、\lean{ThetaFunction.directionJetFactorialLoss}}{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/DiagramComparison.lean:30}
+$\Phi$ を有限集合、$d$、$p$ を素数、$\mathrm{pr}_e : \Phi \to \Phi$（$e \in \mathbb{N}$）を写像の列、$\kappa$ を、素点ごとの列の数、$N \in \mathbb{N}$、$S \subset \Phi$ とする。$\kappa^S$ を、$\kappa$ から、$S$ の素点の高さ $1$ の列を除いたもの、$\mathrm{B}(\kappa)$ を箱の数とする。
+\[
+  D_p(\kappa, N; S) \;=\; \mathrm{D}_p(\kappa^S, N) \;+\; \gamma_p\,\bigl(\mathrm{B}(\kappa) - \mathrm{B}(\kappa^S)\bigr) \;-\; \Bigl(\sum_{h < N}h\Bigr)\,\#\Phi\,N\,\bigl(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1\bigr) .
+\]
+$\mathrm{D}_p$ は、予想される割り切れ方（定義~\ref{def:predicted}。\lean{ThetaFunction.predictedDivisibility}）、$\gamma_p = \tfrac{1}{p - 1} - v(\varpi)$（$v(\varpi)$ は、$\varpi$ の、$p$ での付値。\lean{ThetaFunction.gammaPrime}）。
+\end{definition}
+
 \begin{interpretation}[一段の割り切れ方の指数]\label{def:divbound}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaFunction.diagramDivisibilityAt}、\lean{ThetaFunction.directionJetFactorialLoss}、\lean{ThetaFunction.gammaPrime}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定義~\ref{def:divbound-general} を、$\kappa = \kappa_X$、$N = n_{j+1}$、$\mathrm{pr}_e\tau = \tau_{-p^e}\tau$ で使ったもの。Lean の定義に、段の添字 $j$ は無い。下の $\gamma_p$ が、Lean の $\gamma_p = \tfrac{1}{p-1} - v(\varpi)$ と同じ数であることは、確かめていない。）
 
 素数 $p$、$j < m$、$S \subset \Phi$ について、$\kappa^S$ を、$\kappa_X$ から、$S$ の素点の高さ $1$ の列を除いた重さとする。定義~\ref{def:predicted} の $\mathrm{D}_p$、定義~\ref{def:jetmatrix} の箱の数 $\mathrm{B}$（どちらも $n' = n_{j+1}$）を使って
 \[
@@ -5677,8 +5717,13 @@ $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\
 $\gamma_p = v_p\sum_{e \in I_p}p^{-e}$。最後の項は、方向の変数についての、階乗の損（\lean{directionJetFactorialLoss}。変数は $(\sum_{h<n}h)\cdot fn$ 個で、ルジャンドルの評価が、変数ごとに $\lfloor\log_p\mathrm{B}\rfloor + 1$ を出す）。丸めた $f\,n^3(1 + \log_p\mathrm{B})$ でなく、この量のまま定義してある。
 \end{interpretation}
 
+\begin{lemma}[図形の比べの損の、データでの上界]\label{lem:diagram-loss-D}
+\leanhead{\lean{AdmissibleData.liftDiagramComparisonLoss_le_at_smallNonsplit}、\lean{AdmissibleData.liftDiagramComparisonLoss}、\lean{ThetaFunction.sum_neg_diagramDivisibilityAt_le_comparison}}{MainProof/Data/PrimeDiagramLossBounds.lean:90、MainProof/Data/PrimeLosses.lean:96}
+$p$ を、小さい非分裂の素数とする。図形の比べの損 $\mathrm{dg}_p = \sum_{j<m}\mathrm{dg}_{p,j}(\emptyset)$（\lean{AdmissibleData.liftDiagramComparisonLoss}）は、$\mathrm{dg}_p \le 5\,f\,a/p$ を満たす。
+\end{lemma}
+
 \begin{interpretation}[指数は、$\mathrm{gain}_p$ から衝突の和と、図形の比べの損を引いたもの以上]\label{thm:divbound}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{AdmissibleData.liftDiagramComparisonLoss_le_at_smallNonsplit}、\lean{AdmissibleData.liftDiagramComparisonLoss}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（前半の不等式は、一般の補題（図形の重さの上界 \lean{ThetaFunction.DiagramWeightBounds} と $\varepsilon \ge 0$ を仮定に取る。割り切れ方の指数のファイルの中の、名前を外に出さない補題）を、$N = n_{j+1}$、$\kappa = \kappa_X$、$\varepsilon = x^{60}$ で使った形で、公開の宣言は、$m$ 段の和の形 \lean{ThetaFunction.sum_neg_diagramDivisibilityAt_le_comparison} である。下の、一段ごとの形の公開の宣言は、いまの Lean に無い。後半の上界は、補題~\ref{lem:diagram-loss-D}。）
 
 $j < m$、$p \in \mathcal{P}_{\mathrm{ns}}$、$S \subset \Phi$ とする。
 \[
