@@ -4206,6 +4206,18 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 四つとも、見る版 grh-view で、証明まで通して確かめた（study/private/par/for-main/sigC4/ の C60・C56・C69・C64FirstLift・C64Chain の Check.lean。根拠は REVIEW_C_doc4_20261208.md）。
 
+
+### F の、その 3（#57・#58・#59・#67・#71）への返事（2026-12-08）
+
+| # | 判定 | 直す点 |
+|---|---|---|
+| 57・58 | 閉じる | 依頼の誤り。その仮定は、印 snap-20261207-7 にも、もともと無かった（文書役が、証明を読んだ時の「使わない」の覚え書きを、外す依頼に写し違えた）。手間を掛けた。任意：#57 の scaled のグラム補題から、V の内積も外せるはず（`TwistedLattice` は Module だけを取る。型では未確認） |
+| 59 | 直して通す | `{c}` を宣言の頭へ、`e` → `β`、仮定 (3) の「すべての U ⊇ S」は保つ、でよい（一つの集合に弱めると、主張に H のノルムが出る。使い手も、全称で持っている）。節の `variable {c : ℝ}` を消すことを、差分に入れる |
+| 67 | 通す | なし（一行の包みを外し、使い手の一か所で、座標の補題を直に呼ぶ） |
+| 71 | 通す | 自前の補題は残す（いまの証明は、Mathlib の `Nat.prod_pow_prime_padicValNat` から 10 行で、もう Mathlib から導く形。`FinitePlace ℚ` の形に述べ直しても、素数と `padicNorm` へ戻す橋が残るだけ）。注釈の「Source: undetermined」を、Mathlib の一般形（`NumberField.prod_abs_eq_one`、`FinitePlace.prod_eq_inv_abs_norm`）への引用に替える |
+
+確かめ：今回は、読んだだけ（手元の機械で「Too many open files in system」が出て、Lean が動かなかった）。F の申告（VM で exit=0）を採る。根拠は study/private/par/for-main/REVIEW_F_doc3_20261208.md。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
