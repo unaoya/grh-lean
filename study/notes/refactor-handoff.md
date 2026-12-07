@@ -3511,6 +3511,18 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
   - 二つめの定理の三つの仮定は、名前を付けて（`h_test`・`h_pairing`・`h_ratio`）、コロンの前の引数に。
 - 主張の意味は変えない。直した後の主張を、報告に貼ってほしい（文書の補題・定理の `\leanhead` と照らす）。急がない。
 
+### 主張に `let` が残っている一般の定理（文書の照合で見つけた分。2026-12-07。文書役。印 snap-20261207-4 の署名を読んだ。持ち主は、監視が決める。急がない）
+
+文書の定理環境を、Lean の主張の形に書き直していて見つけた。どれも、6.3（主張に `let` を置かない。仮定は名前を付けて、コロンの前の引数に）の直しの対象。主張の意味は変えない。
+
+| 宣言 | 場所 | いまの形 |
+|---|---|---|
+| `UnitaryGroups.Grading.integral_mul_besselRieszMap` | `AutomorphicTheory/AutomorphicForm/General/BesselRieszMap.lean:33` | 結論の頭に `let P := rieszMap (Y.besselPeriodOn …) φ`。`P` は、ポアンカレ写像の値そのものなので、名前の付いた定義（`besselRieszMap` の類。標準の側の `D.poincareAt` は、その当てはめ）に |
+| `UnitaryGroups.Grading.integral_algFormCoeff_inclX_eq_mul_inner` | `AutomorphicTheory/ThetaLift/UpperRow/FinalRestriction.lean:45` | `let` が三つ（`basis`、`σ`、`c`）、仮定が四つ、コロンの後ろに `∀ (hσ …), … → … → …` で並ぶ |
+| `UnitaryGroups.Grading.IsIntegralBoundedOrbitCover` の欄 `multiplicity_dvd_explicit_pow` | `AutomorphicTheory/ThetaLift/Weil/Periods/BesselOrbitCuts.lean:33` | 欄の主張に `let n := coverMultiplicity …` |
+
+（先に頼んだ分：`isAdmissibleCombination_seesawDatum_of_pairCombinations`＝A、`testFormReciprocalAtLevel_mul_ratio`・`norm_padic_testFormReciprocalAtLevel_le`＝C。）
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
