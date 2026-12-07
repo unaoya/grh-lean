@@ -107,16 +107,9 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 %% BLOCK id=0WWT kind=box topic=certainty
 %%   basis=reading collated=snap-20261205-1
 \begin{center}
-\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\fbox{\parbox{0.9\linewidth}{\small この文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
 \end{center}
 %% END 0WWT
-
-%% BLOCK id=Z5UR kind=box topic=certainty
-%%   basis=reading collated=snap-20261205-1
-\begin{center}
-\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
-\end{center}
-%% END Z5UR
 
 \section*{前書き（書き直す前の、二つの文書の案内）}\label{sec:preface-rewrite}\addcontentsline{toc}{section}{前書き（書き直す前の、二つの文書の案内）}
 
@@ -5544,7 +5537,7 @@ Mathlib では、①が、$\operatorname{Re}s\ge1$ での非零性 \texttt{Diric
 {\small \textbf{読んでいない所。}データの存在の中の、素数の窓（定理~\ref{thm:prime-window}。\lean{exists_prime_modEq_one_log_mem_Icc}）の証明の、ニューマンの周回積分の部分は、主張と、入力（補題~\ref{lem:near-one}）の使い方だけを読んだ。主不等式の側で、非零性を使う所は、上の Lean のプログラムで、Mathlib の直線の補題に届く経路だけを見た（網羅的に読んだのではない）。}
 %% END D51H
 
-\section{窓の補題}\label{sec:app-window}
+\subsection{窓の補題}\label{sec:app-window}
 
 %% BLOCK id=1TNP kind=link topic=guide
 %%   lean=iteratedDeriv_laplace_eq_integral,integrableOn_and_integral_pow_mul_exp_neg_mul,norm_iteratedDeriv_dslope_le
@@ -5557,7 +5550,7 @@ Mathlib では、①が、$\operatorname{Re}s\ge1$ での非零性 \texttt{Diric
 \textbf{この付録の文字の約束。}本文と同じ意味で使う字：窓の補題の $\mathcal{E}_1$、$\mathcal{E}_2$、$F_1$、$F_2$、$C$、$\eta$、$Q$、$v_0$、$t$、近傍 $U$、ラプラス変換の変数 $v$、添字 $i\in\{1,2\}$。この付録だけの字：$k\in\mathbb{N}$ はモーメントの次数。$M$、$M_i$ は閉円板の上の $|F|$、$|F_i|$ の上界、$\eta'=\min(\eta,1/2)$、$\rho=3+\eta'$ は円板の半径、$M'=2M/\eta'$。$\mu>0$ は指数関数 $e^{-\mu v}$ の指数（$\mu=\rho,1,3$）。$h(v)$ は窓の補題の証明の補助の関数。$\eta_0$、$\eta_1$ は法 $q$、$1$ の円板の余裕。$F_{d,q}$、$F_{d,1}$ は付録~\ref{sec:app-laplace} の関数（補題~\ref{lem:laplace-dslope}）。
 %% END SKAW
 
-\subsection{モーメントの評価}
+\subsubsection{モーメントの評価}
 
 %% BLOCK id=LMVT kind=thm topic=window-lemma
 %%   lean=laplace_moment_le
@@ -5600,7 +5593,7 @@ $\mathcal{E}:\mathbb{R}\to\mathbb{R}$ を可測とし、実数 $C$ について�
 除ける特異点の議論は要らない：$\operatorname{dslope}F\,1$ は、はじめから $s=1$ で値を持ち、$F$ が円板で微分可能なら円板で微分可能である。円板の中心が $4$ なのは、重み $e^{-3v}=e^{(1-4)v}$ に合わせたためである。半径を $3$ より少し大きく取れること、つまり $s=1$ を少し越えて解析的であることが、評価の分母 $(3+\eta)^k$ を与える。
 %% END 5MH0
 
-\subsection{窓の補題の証明}
+\subsubsection{窓の補題の証明}
 
 %% BLOCK id=C127 kind=proof topic=window-lemma
 %%   lean=exists_window_of_laplace_moments,laplace_window_weight_nonneg,laplace_window_tail_moments_lt,integrableOn_and_integral_pow_mul_exp_neg_mul uses=JX4J,LMVT
@@ -5660,7 +5653,7 @@ $v<t$ なら第一項がこれを上回る：$\rho<4$ から $7t-\rho v-(2t-2v)=
 \end{interpretation}
 %% END BLGH
 
-\subsection{窓の系の証明}
+\subsubsection{窓の系の証明}
 
 %% BLOCK id=NVPR kind=proof topic=window-corollary
 %%   lean=eventually_exists_log_mem_Icc_remainder_sub_mul_le,exists_analyticOnNhd_laplaceNumerator_closedBall_four,primeRemainderLaplaceNumerator,analyticAt_laplaceNumerator,entireL_one_ne_zero,entireL_ne_zero_of_one_lt_re,abs_remainder_exp_le,integral_remainder_eq_dslope,log_floor_exp_mem_Icc uses=CBW6,8FAR,YKNT,JX4J,7AAG
@@ -5746,7 +5739,7 @@ $F_{d,q}(s)=G_{d,q}(s)/s-\operatorname{Re}G_{d,q}(1)$、$F_{d,1}(s)=G_{d,1}(s)/s
 \end{remark}
 %% END FEAM
 
-\section{データの存在}\label{sec:app-exists}
+\subsection{データの存在}\label{sec:app-exists}
 
 %% BLOCK id=VBY6 kind=link topic=guide,data-existence
 %%   lean=IsLargeScale.exists_isAdmissibleData,exists_prime_modEq_one_log_mem_Icc
@@ -5818,7 +5811,7 @@ $F_{d,q}(s)=G_{d,q}(s)/s-\operatorname{Re}G_{d,q}(1)$、$F_{d,1}(s)=G_{d,1}(s)/s
 \end{remark}
 %% END 0B15
 
-\subsection{素数の窓の、$L$ 関数についての入力}
+\subsubsection{素数の窓の、$L$ 関数についての入力}
 
 %% BLOCK id=VMF7 kind=link topic=guide,data-existence
 %%   lean=exists_prime_modEq_one_log_mem_Icc,eventually_norm_logDeriv_entireL_le_near_one,exists_norm_LFunction_le_of_dist_one
@@ -5927,7 +5920,7 @@ $u\ge1$ では、自明な評価で $|u^{s-1}\Theta(u)|\le3e^{-u}u^{\operatornam
 \end{remark}
 %% END L914
 
-\section{剰余のラプラス変換と、留数}\label{sec:app-laplace}
+\subsection{剰余のラプラス変換と、留数}\label{sec:app-laplace}
 
 %% BLOCK id=MK1D kind=link topic=guide
 %%   lean=integral_remainder_eq_dslope
@@ -5940,7 +5933,7 @@ $u\ge1$ では、自明な評価で $|u^{s-1}\Theta(u)|\le3e^{-u}u^{\operatornam
 \textbf{この付録の文字の約束。}本文と同じ意味で使う字：一般の整関数 $g$（定義~\ref{def:entireL} の $\ord$ の所）。この付録だけの字：$\kappa\in\mathbb{C}$（補題~\ref{lem:Gres} の任意の定数。Lean の変数も $\kappa$）、$k$（零点の位数）、$h$（$k$ 位の零点の因子を割った残りの整関数）、$j\in\{0,1\}$ と $S_j(y)$（部分和の公式の、二つの和）、$I$（$[1,\infty)$ を含む開区間）。$\operatorname{Res}_{s_0}$ は点 $s_0$ での留数。
 %% END 8CE3
 
-\subsection{重みのディリクレ級数と、剰余のラプラス変換}
+\subsubsection{重みのディリクレ級数と、剰余のラプラス変換}
 
 %% BLOCK id=72VQ kind=thm topic=laplace-residue
 %%   lean=LSeries_weight_eq_add_logDerivMean uses=B2Y7,5V5A,SH9E
@@ -6072,7 +6065,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とし、$G_{d,q}$ を定
 \end{interpretation}
 %% END S8Z4
 
-\subsection{変換の留数と、補題~\ref{lem:polar} の証明}
+\subsubsection{変換の留数と、補題~\ref{lem:polar} の証明}
 
 %% BLOCK id=34HP kind=link topic=guide
 %%   lean=logDerivMean
@@ -6166,7 +6159,7 @@ $s_0=1$ の段で、$F$ が $1$ で解析的であることに、法 $q$ のど�
 \end{remark}
 %% END Q92V
 
-\subsection{床の評価の証明}
+\subsubsection{床の評価の証明}
 
 %% BLOCK id=ZXCB kind=proof topic=integer-points
 %%   lean=remainder_sub_remainder_floor_le,weight_le_two_mul_vonMangoldt,sum_Icc_vonMangoldt_le_six_mul uses=7AAG,B2Y7
@@ -6195,7 +6188,7 @@ $s_0=1$ の段で、$F$ が $1$ で解析的であることに、法 $q$ のど�
 \end{proof}
 %% END ZXCB
 
-\section{ランダウの補題}\label{sec:app-landau}
+\subsection{ランダウの補題}\label{sec:app-landau}
 
 %% BLOCK id=A493 kind=link topic=guide
 %%   lean=eq_zero_of_eventually_le
@@ -6237,7 +6230,7 @@ $s_0=1$ の段で、$F$ が $1$ で解析的であることに、法 $q$ のど�
 \end{interpretation}
 %% END SEJ5
 
-\section{素数 $d$ の選び方の証明}\label{sec:choose-d-proof}
+\subsection{素数 $d$ の選び方の証明}\label{sec:choose-d-proof}
 
 %% BLOCK id=J2JN kind=link topic=guide
 %%   lean=quadTwist,chiK
@@ -6260,7 +6253,7 @@ $s_0=1$ の段で、$F$ が $1$ で解析的であることに、法 $q$ のど�
 素数 $d$ について $K=\mathbb{Q}(\sqrt{-d})$ で、$K$ は $d$ とともに動く。$\chi_K$ は、この文書のどこでも、ルジャンドル記号 $\chi_K(n)=(n/d)$ の意味である（Lean の \lean{chiK}。$d\equiv1\pmod4$ のときは、$K$ の二次指標とは違うが、この付録では、$d$ の $\bmod\,8$ の類を限らないので、記号として、この意味で使う）。Lean の \lean{quadTwist}~$\xi\,d$（$=\xi\cdot(\cdot/d)$、法 $Nd$）は $\xi\chi_K$ である。相互法則の所では、記号そのものが主役なので、$(n/d)$ と書く。
 %% END 2P32
 
-\subsection{悪い素数と、証明の地図}
+\subsubsection{悪い素数と、証明の地図}
 
 %% BLOCK id=W0EE kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
@@ -6340,7 +6333,7 @@ $\beta,H\in\mathbb{R}$ に対し $\mathfrak{B}_{\beta,H}=\{s\in\mathbb{C}:\beta\
 A-1 は、論理の上では A-3 の証明の段（補題~\ref{lem:cd-density} の証明の段 1・段 3）である。説明の順では、何を数えるのかを先に決めるために、最初に置く。
 %% END YX72
 
-\subsection{A-1：分ける・原始指標に取り替える}
+\subsubsection{A-1：分ける・原始指標に取り替える}
 
 %% BLOCK id=X0PP kind=link topic=guide
 %%   lean=zero_density_quadTwist
@@ -6367,7 +6360,7 @@ A-1 は、論理の上では A-3 の証明の段（補題~\ref{lem:cd-density} �
 原始指標に替えるのは、A-2 の関数の性質（補題~\ref{lem:cd-three-lines} の段 3 の折り返し）が、原始指標についてだけ使えるからである。
 %% END 2HSA
 
-\subsection{A-2：原始指標と、$d$ の $\bmod\,8$ の類ごとに数える}
+\subsubsection{A-2：原始指標と、$d$ の $\bmod\,8$ の類ごとに数える}
 
 %% BLOCK id=C0L5 kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
@@ -6727,7 +6720,7 @@ A-2 の評価は、二段になっている。$k$ を $0<k\le\lfloor T^2\rfloor$
 \end{proof}
 %% END RYDN
 
-\subsection{A-3：尺度を変えて足す}
+\subsubsection{A-3：尺度を変えて足す}
 
 %% BLOCK id=GA6Z kind=link topic=guide,cd-density
 %%   basis=reading collated=snap-20261205-3
@@ -6768,7 +6761,7 @@ $N$ を正の偶数（$2\mid N$）、$\kappa>0$、$H$ を実数、$d_0\in(\mathb
 \end{proof}
 %% END WMZM
 
-\subsection{B：最後のステップ（補題~\ref{lem:choose-d} の証明）}
+\subsubsection{B：最後のステップ（補題~\ref{lem:choose-d} の証明）}
 
 %% BLOCK id=YT1N kind=prose role=summary topic=cd-final
 %%   basis=reading collated=snap-20261205-3
@@ -6796,7 +6789,7 @@ $N$ を正の偶数（$2\mid N$）、$\kappa>0$、$H$ を実数、$d_0\in(\mathb
 \end{proof}
 %% END XR59
 
-\subsection{この付録の見方}
+\subsubsection{この付録の見方}
 
 %% BLOCK id=F8LH kind=interp role=main topic=cd-final
 %%   uses=YGDH,7BQJ,2BF3,RTCC,5XXQ,JJXE,XR59
@@ -6859,7 +6852,7 @@ $d_8=7$ では $\varepsilon_{d_8}=1$ である（経緯は、付録~\ref{sec:app
 \endgroup
 %% END ZEUL
 
-\section{片側の判定法の見方}\label{sec:app-views}
+\subsection{片側の判定法の見方}\label{sec:app-views}
 
 %% BLOCK id=CJM3 kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
@@ -6926,10 +6919,10 @@ $d_8=7$ では $\varepsilon_{d_8}=1$ である（経緯は、付録~\ref{sec:app
 %% BLOCK id=EZMF kind=link topic=guide
 %%  basis=reading collated=snap-20261205-1
 % 次の番号の無い節の \ref の文字を「第 III 部の前置き」にし、リンクの行き先（\phantomsection）を置く。\label は、見出しの行に付ける（サイトへの変換が、見出しの直後の \label を拾う）
-\setcurrentlabel{第 III 部の前置き}
+% （番号の付く章にしたので、\setcurrentlabel は外した。2026-12-07）
 %% END EZMF
 
-\section*{第 III 部の前置き：六つの項と、根拠の定理}\label{sec:MI-ground}\label{int:MI-sixterms-detail}
+\section{六つの項と、根拠の定理}\label{sec:MI-ground}\label{int:MI-sixterms-detail}
 
 %% BLOCK id=FVAS kind=link topic=guide
 %%  basis=reading collated=snap-20261205-1
@@ -14919,7 +14912,7 @@ $c_1$ & $\mathrm{Re}\,G_1(1) = -1 - C$（虚二次体だけで決まる定数）
 \endgroup
 %% END E0A6
 
-\section{記号の表}\label{sec:symbols-endgame}
+\subsection{リーマン予想への導出（第一部 1〜3 章、第二部の 8 章）の記号}\label{sec:symbols-endgame}
 
 %% BLOCK id=94DE kind=link topic=guide,symbols
 %%   basis=reading collated=snap-20261205-3

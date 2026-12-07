@@ -385,12 +385,16 @@ def main():
     ap.add_argument("--home", help="サイトの入口のページへの相対パス（目次の上にリンクを出す）")
     ap.add_argument("--thm-level", type=int, default=0,
                     help="定理の番号を付ける階層。0：\\section ごと（既定）。1：\\subsection ごと（部・章・節の三階層の文書）")
+    ap.add_argument("--brefs-self", action="store_true",
+                    help="\\bref を、この文書の中だけで引く（ほかの文書と、ブロックの id が重なる時）")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     src = open(a.tex, encoding="utf-8").read()
     src = src.replace("\\qedhere", "")  # 証明の終わりの印の位置の指定。HTML では要らない（数式の中に残ると、そのまま表示される）
     preamble, body = src.split("\\begin{document}", 1)
     body = body.split("\\end{document}")[0]
+    # \\part（部）の見出しは落とす（章 \\section をページの単位にする。部の見出しは、入口のページに手で書く）
+    body = re.sub(r"^\\part\*?\{[^}]*\}.*$", "", body, flags=re.M)
     # 付録の節の題が「付録 A：…」で始まる時（節に番号を付けない文書の書き方）、頭の「付録 A：」は落とす（番号 A を、こちらで付けるので）
     if "\\appendix" in body:
         head, tail = body.split("\\appendix", 1)
@@ -411,6 +415,8 @@ def main():
         nd = os.path.dirname(os.path.abspath(a.tex))
         docs = sorted(os.path.join(nd, f) for f in os.listdir(nd) if f.endswith(".tex") and not f.endswith(".brefs.tex")
                       and "\n%% BLOCK " in open(os.path.join(nd, f), encoding="utf-8").read())
+        if a.brefs_self:   # ほかの文書と、ブロックの id が重なる文書（二つの文書をまとめた文書）：自分の中だけで引く
+            docs = [os.path.abspath(a.tex)]
         tab = block_tags.bref_table(docs)
         me = os.path.basename(a.tex)
         anchors, noanchor = {}, set()

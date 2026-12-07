@@ -15,8 +15,11 @@ mkdir -p "$OUT"
 # mainproof は、2026-12-02 で更新を止めた（古い版）。作り直すと、今の版の宣言でリンクを引き直してしまうので、回さない。
 # どうしても作り直すときは：sh study/tools/build_site.sh <版> <URL> mainproof
 # mainInequality は、部・章・節の三階層の文書（定理の番号は「部.章.番号」）。ほかは二階層
-for d in ${3:-endgame-grh mainInequality}; do
-  LV=0; [ "$d" = mainInequality ] && LV=1
-  PYTHONHASHSEED=0 python3 -P -s $T/tex_to_html.py study/notes/$d.tex $OUT/$d --edition "$ED" ${URL:+--source-url "$URL"} --pdf ../notes/$d.pdf --home ../ --thm-level $LV || exit 1
+# 2026-12-07：endgame-grh と mainInequality は、一つの文書 grhProof にまとめた。古い二つは、更新を止めた（アーカイブ。作り直さない）。
+# grhProof は、古い二つとブロックの id が重なるので、\\bref は自分の中だけで引く（--brefs-self）。
+for d in ${3:-grhProof}; do
+  LV=0; [ "$d" = mainInequality ] && LV=1; [ "$d" = grhProof ] && LV=1
+  SELF=; [ "$d" = grhProof ] && SELF=--brefs-self
+  PYTHONHASHSEED=0 python3 -P -s $T/tex_to_html.py study/notes/$d.tex $OUT/$d --edition "$ED" ${URL:+--source-url "$URL"} --pdf ../notes/$d.pdf --home ../ --thm-level $LV $SELF || exit 1
 done
-echo "作った：$OUT/ の下の、指定した文書（既定は endgame-grh と mainInequality。入口のページ $OUT/index.html は手で書いたもの。この道具は触らない）"
+echo "作った：$OUT/ の下の、指定した文書（既定は grhProof。入口のページ $OUT/index.html は手で書いたもの。この道具は触らない）"

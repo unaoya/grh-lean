@@ -1,5 +1,5 @@
 # study/ の HTML と PDF を GitHub Pages に公開する。
-# サイトの中身：入口のページ（study/site/index.html）、mainInequality/ と endgame-grh/（数学の解説の HTML。study/site/ の下。
+# サイトの中身：入口のページ（study/site/index.html）、grhProof/（数学の解説の HTML。2026-12-07 から。古い mainInequality/ と endgame-grh/ は、アーカイブとして残す。study/site/ の下。
 # study/tools/build_site.sh が TeX から作る）、report/（コードの分析の HTML）、notes/（PDF）。
 name: Deploy study site to GitHub Pages
 
@@ -35,7 +35,7 @@ jobs:
           rm -rf _site/mainproof
           cp study/report/*.html _site/report/
           # 公開する PDF は、名前で指定する（古い文書、理解の記録は、公開しない。2026-12-04）
-          cp study/notes/mainInequality.pdf study/notes/endgame-grh.pdf study/notes/known-math-links.pdf _site/notes/
+          cp study/notes/grhProof.pdf study/notes/mainInequality.pdf study/notes/endgame-grh.pdf study/notes/known-math-links.pdf _site/notes/
           touch _site/.nojekyll
           find _site -type f | sort
       - uses: actions/configure-pages@v5
