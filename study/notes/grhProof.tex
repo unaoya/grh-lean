@@ -118,17 +118,28 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）を、読んで整理した記録である。\textbf{grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない}（元のリポジトリの README による）。この文書は、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
 %% END NPRJ
 
-%% BLOCK id=5VHH kind=prose role=summary topic=route
-%%   uses=FXLH basis=reading collated=snap-20261207-7
-\textbf{話の軸。}証明は、\textbf{主不等式}（定理~\ref{thm:star}）を経る。主不等式からリーマン予想までは、素数の和の剰余の、片側の評価と、片側の判定法による（\ref{sec:main-to-rh}）。主不等式そのものは、一つの数 $W \ne 0$ についての積公式（各素点での大きさの対数の和が $0$）から出る：\textbf{積公式の各項を、互いに打ち消し合うように、上から評価する}。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である（\ref{part:assembly}）。
-%% END 5VHH
-
 %% BLOCK id=Q59P kind=link topic=guide
 %%   basis=reading collated=snap-20261207-7
 \textbf{構成。}二つの部と、付録でできている。番号は、「章.節.小節」の三段である。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{第一部　証明の大まかな流れ}：主張、証明の概略、定義と、その意図。誤差項とは何か（\ref{sec:error-term}）、設定と主不等式、主不等式からリーマン予想へ（\ref{sec:main-to-rh}）、主不等式が出る仕組み（\ref{part:assembly}。積公式と、抽象的な形）、舞台（\ref{part:stage}）、当てはめと、六つの主張（\ref{part:claims}）、テータ持ち上げたち（\ref{part:tools}）、辻褄を合わせるパラメータと、組み立て（\ref{part:design}）。
-\item \textbf{第二部　定理の証明の細部}：主不等式からリーマン予想への、証明の細部（\ref{sec:main-to-rh-proofs}）、六つの項と、根拠の定理（\ref{sec:MI-ground}）、六つの項の評価（\ref{part:A}、\ref{part:Ab}、\ref{part:B}、\ref{part:C}、\ref{part:twists}、\ref{part:aux}）。
+\item \textbf{第一部　証明の大まかな流れ}：主張、証明の概略、定義と、その意図。
+\begin{itemize}[nosep]
+\item \ref{sec:error-term} 章　誤差項とは何か
+\item \ref{sec:setting} 章　設定と主不等式
+\item \ref{sec:main-to-rh} 章　主不等式から、リーマン予想へ
+\item \ref{part:assembly} 章　不等式が出る仕組み
+\item \ref{part:stage} 章　舞台
+\item \ref{part:claims} 章　当てはめと、六つの主張
+\item \ref{part:tools} 章　テータ持ち上げたち
+\item \ref{part:design} 章　辻褄を合わせるパラメータ
+\end{itemize}
+\item \textbf{第二部　定理の証明の細部}。
+\begin{itemize}[nosep]
+\item \ref{sec:main-to-rh-proofs} 章　主不等式から、リーマン予想へ：証明の細部
+\item \ref{sec:MI-ground} 章　六つの項と、根拠の定理
+\item \ref{sec:lift-assembly-details} 章　持ち上げと、組み立ての細部
+\item \ref{part:A} 章〜\ref{part:aux} 章　六つの項の評価
+\end{itemize}
 \item \textbf{付録}：記号の表（\ref{sec:symbols}）、調べた経過の記録（\ref{part:notes}）、発想の経緯（\ref{part:origin}）。
 \end{itemize}
 %% END Q59P
@@ -145,24 +156,25 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 %% BLOCK id=4PES kind=prose role=main topic=certainty-endgame
 %%   basis=reading collated=snap-20261207-7
-\textbf{対象の版。}証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。
+\textbf{対象の版。}証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。Alpöge の Lean の証明には、それを短く書き直した版（grh 版）が在る。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。grh 版（\src{grh-lean} の \src{grh/}、コミット \lean{72fead1}）は、手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。
 
-Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写しの、印 \texttt{snap-20261207-7}（コミット \texttt{82ab43af5}、2026-12-07。全体のビルドと、五つの主定理の公理の検査を通った版）の時点に合わせてある。この写しは、設定のデータを途中の定理から外す、存在定理から選んでいた値を式で与える、などの書き換えの途中のものである。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある（主不等式から後の部分の変更点は、\ref{sec:app-changes}）。
+\textbf{この文書が読むのは、grh 版そのものではない。grh 版を元にして、コードを整理し直した版である。}整理は、読みやすくするために、この文書を書くのと並行して進めている（コードの書き換えは AI による）。設定のデータを途中の定理から外す、存在定理から選んでいた値を式で与える、定義を Mathlib のものに合わせる、ファイルと名前を主題で並べ直す、などである。証明の方法は grh 版のままである。文書は、整理したコードに合わせて書いている。
+
+宣言の名前と場所は、整理した版の、印 \texttt{snap-20261207-7}（コミット \texttt{82ab43af5}、2026-12-07。全体のビルドと、五つの主定理の公理の検査を通った版）の時点のものである。だから、この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いものが在る（主不等式から後の部分の変更点は、\ref{sec:app-changes}）。議論の細部が、Alpöge のもとの証明と同じとは限らない。
 %% END 4PES
 
 %% BLOCK id=QZ62 kind=prose role=main topic=certainty
 %%   basis=reading collated=snap-20261207-7
 \textbf{いまの状態}（2026-12-07）。
 \begin{itemize}[leftmargin=*,nosep]
-\item この文書は、二つの文書（「主不等式からリーマン予想まで」と「主不等式の証明」）を、一つにまとめたものである。ブロックを並べ直し、まとめる前の呼び方（「もう一つの文書」、三部の「第 I〜III 部」、\ref{sec:main-to-rh-proofs} の節を指す「付録」）を、一つの文書の言い方に直した段階にある。同じ事柄の説明が、隣り合って二度出る所は、まだ残っている。
 \item 定理・定義の環境は、2026-12-07 に、全部の章で、Lean の主張と照らし直した（照らした印は、ブロックのタグに在る）。Lean が一般の形の所は、一般の形を環境に、データへの当てはめを、直後の解釈に書いた。
-\item Lean の証明まで読んだのは、\ref{sec:main-to-rh} と \ref{sec:main-to-rh-proofs} の主な定理の証明と、「Lean の本文を読んだ」と断ってある証明である。ほかの解釈と、「証明の筋」は、Lean の証明の各行とは、照らし合わせていない。
+\item Lean の証明まで読んだのは、\ref{sec:main-to-rh} 章と \ref{sec:main-to-rh-proofs} 章の主な定理の証明と、「Lean の本文を読んだ」と断ってある証明である。ほかの解釈と、「証明の筋」は、Lean の証明の各行とは、照らし合わせていない。
 \end{itemize}
 %% END QZ62
 
 %% BLOCK id=H4R5 kind=prose role=summary topic=symbols
 %%   basis=reading collated=snap-20261207-7
-\textbf{記号について。}記号と、その定義の場所、Lean の名前は、付録の記号の表（\ref{sec:symbols}）にまとめた。一つだけ、章によって書き方が違う：主不等式からリーマン予想への章（\ref{sec:error-term}〜\ref{sec:main-to-rh}、\ref{sec:main-to-rh-proofs}）では、素数 $d$ を動かす（片側の判定法）ので、剰余に $d$ を添えて $R_{d,q}$、$\lambda_{d,q}$、$c_{d,q}$ と書く。ほかの章では、$d$ を固定して $R_q$、$\lambda_q$、$c_q$ と書く。
+\textbf{記号について。}記号と、その定義の場所、Lean の名前は、付録の記号の表（\ref{sec:symbols}）にまとめた。
 %% END H4R5
 
 %% BLOCK id=AE98 kind=link topic=guide
@@ -188,20 +200,19 @@ Lean の宣言の名前と場所は、grh 版をリファクタリングして�
 %% BLOCK id=HQ1D kind=def topic=error-background
 %%   basis=lean-statement collated=snap-20261205-1
 \begin{definition}[フォン・マンゴルト関数]\label{def:vonmangoldt}
-\leanhead{\texttt{ArithmeticFunction.vonMangoldt}（Mathlib）}{}
+\leanhead{\texttt{ArithmeticFunction.vonMangoldt}（Mathlib）}{Mathlib/NumberTheory/ArithmeticFunction/VonMangoldt.lean:66}
 正の整数 $n$ に対し
 \[
   \Lambda(n) = \begin{cases} \log p & (n = p^\nu),\\ 0 & (\forall p,\nu:\ n \ne p^\nu)\end{cases}
 \]
-とおく（$p$ は素数、$\nu$ は正の整数を動く）。
+とおく（$p$ は素数、$\nu$ は正の整数を動く）。Lean の記法は \lean{Λ}（\texttt{open ArithmeticFunction} の下で）。
 \end{definition}
-\par\smallskip\noindent{\small Lean の場所：Mathlib。記法は \lean{Λ}（\texttt{open ArithmeticFunction} の下で）。}
 %% END HQ1D
 
 %% BLOCK id=4B40 kind=def topic=error-background
 %%   basis=lean-statement collated=snap-20261205-1
 \begin{definition}[チェビシェフ関数と、算術級数のチェビシェフ関数]\label{def:chebyshev}\label{def:chebyshev-ap}
-\leanhead{\texttt{Chebyshev.psi}（Mathlib）}{}
+\leanhead{\texttt{Chebyshev.psi}（Mathlib）}{Mathlib/NumberTheory/Chebyshev.lean:70}
 実数 $x \ge 1$ に対し
 \[
   \Psi(x) = \sum_{n\le x}\Lambda(n)
@@ -213,8 +224,8 @@ Lean の宣言の名前と場所は、grh 版をリファクタリングして�
   \Psi(x,\chi) = \sum_{n\le x}\chi(n)\Lambda(n)
 \]
 とおく。
+Mathlib に在るのは $\Psi(x)$ である。チェビシェフ関数は、ふつうは $\psi$ と書くが、この文書では $\psi$ をディリクレ指標に使うので、$\Psi$ と書く。
 \end{definition}
-\par\smallskip\noindent{\small Lean の場所：$\Psi(x)$ は Mathlib（\texttt{Mathlib/NumberTheory/Chebyshev.lean}）。チェビシェフ関数は、ふつうは $\psi$ と書くが、この文書では $\psi$ をディリクレ指標に使うので、$\Psi$ と書く。}
 %% END 4B40
 
 %% BLOCK id=9LAN kind=prose role=main topic=error-background
@@ -580,7 +591,7 @@ $q_0$ と $d$ の条件は、次の章のパラメータの条件（定義~\ref{
 片側の評価 $R_{d,q}(x) \le x^{\beta-1}$（$\beta$ は誤差の指数にあたる。解釈~\ref{int:exponent-drop}）から、零点の無い領域を出すのが、片側の判定法（定理~\ref{thm:criterion}）である。材料は、ランダウの補題（補題~\ref{lem:landau}）と、素数 $d$ の選び方（補題~\ref{lem:choose-d}）。片側の評価で足りる理由と、片側の評価から見えない零点の扱いは、解釈~\ref{rem:residue-sign}。判定法の仮定が、類 $d\equiv d_0\pmod{q_0}$（$d_0$ は、$q_0$ と素な自然数）のすべての素数 $d$ についての評価である理由は、解釈~\ref{int:criterion-shape}、片側の評価を入れて定理~\ref{thm:goal} を出す筋は、解釈~\ref{int:criterion-goal}（法を上げ下げして定理~\ref{thm:grh} にする所は、解釈~\ref{int:raise-level}）。
 %% END LNK4
 
-\section{Alpöge の証明の設定と主不等式}
+\section{Alpöge の証明の設定と主不等式}\label{sec:setting}
 
 \subsection{パラメータと許容されるデータ}
 
@@ -761,7 +772,7 @@ $E$ を定義~\ref{def:E} の体とする。
 %%   lean=AdmissibleData,offWeight,cast_offWeight
 %%   uses=NFFJ,7GM7 basis=lean-statement collated=snap-20261207-7
 \begin{definition}[重さ]\label{def:weight}
-\leanhead{\lean{AdmissibleData}（欄 \texttt{weight}、\texttt{weight\_eq}）、\lean{AdmissibleData.offWeight}、\lean{AdmissibleData.cast_offWeight}}{MainProof/Data/Defs.lean:67、MainProof/Data/Defs.lean:208}
+\leanhead{\lean{AdmissibleData}（欄 \texttt{weight}、\texttt{weight\_eq}）、\lean{AdmissibleData.offWeight}、\lean{AdmissibleData.cast_offWeight}}{MainProof/Data/Defs.lean:67、MainProof/Data/Defs.lean:208、MainProof/Data/Sizes/Scales.lean:49}
 重さ $w : \Phi \to \mathbb{N}$ を
 \[
   w(\tau) = \begin{cases} b & (\tau \in \Phi_b) \\ \lfloor a/x_1\rfloor & (\tau \notin \Phi_b) \end{cases}
@@ -1713,10 +1724,9 @@ $L(1,\chi)\ne0$（$\chi\ne1$。ディリクレ） & 下の小節 & Mathlib の \
 \noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{この章の確かさ（出どころと、読んだ範囲）。}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{この章は、ほとんどが、読み方（解釈）である。}Lean の主張は、定理~\ref{thm:MI}、補題~\ref{lem:C-rational}、定理~\ref{thm:MI-short-family}、定義~\ref{def:C-volume}、補題~\ref{lem:C-product}、定義~\ref{def:MI-R}、補題~\ref{lem:MI-remeq} の環境の中だけ。抽象的な形のうち、現実の形は、Lean の定理 \lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} そのもので、定理~\ref{thm:MI-short-family} に、Lean の形で述べた。理想の形（\ref{sec:MI-picture}）と、仮定の表は、その読み（理想の形は $n = \dim V$ の場合）で、Lean に、その形の宣言は無い。
-\item \textbf{Lean の証明を読んで確かめたもの}：積公式の二つの定理 \lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le} と \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} の、主張と証明。積公式の使い方（解釈~\ref{int:MI-productidea}）の、上界の和の式は、\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} の証明（芯に渡す上界と、最後の段）を読んで確かめた（2026-12-05）。補題~\ref{lem:MI-remeq} は、Lean の本文を読んだ。一つの $\iota$ での評価（補題~\ref{lem:C-product}）は、Lean の本文を読んだ。行列を掛けてグラム行列式を抑える補題（\lean{TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul}）は、主張だけ。
+\item \textbf{Lean の証明を読んで確かめたもの}：積公式の二つの定理 \lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le} と \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} の、主張と証明。補題~\ref{lem:MI-remeq} は、Lean の本文を読んだ。一つの $\iota$ での評価（補題~\ref{lem:C-product}）は、Lean の本文を読んだ。行列を掛けてグラム行列式を抑える補題（\lean{TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul}）は、主張だけ。
 \item \textbf{Lean の四つの層}（\ref{sec:MI-abstract-lean}）：書き手は、二つの定理の主張と、現実の形の証明のうち、芯を呼ぶ所を読み（2026-12-04）、抽象的な形の仮定と結論に、項ごとに当てた。「外れている所」は、証明を読んだ調査の報告（2026-12-04）による。書き手は、挙げた宣言の主張を \texttt{grh-snapshot} で見た。
-\item \textbf{何が消えて、何が残るか}（\ref{sec:MI-cancel-remain}）の表の欄の式は、\ref{sec:MI-assembly} の解釈~\ref{int:MI-shortrows} による。根拠の補題は、等式 \lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}、\texttt{ThetaFunction.two\_mul\_sum\_gainAtPrime\_mul\_log}（private。\src{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean}）（$y$ の二つの欄）と、上界 \lean{AdmissibleData.chainReciprocalArchLogBound}、\lean{AdmissibleData.chainReciprocalLocalLogBound}（一般の定義 \lean{ThetaLift.chainReciprocalArchLogBound}、\lean{ThetaLift.chainReciprocalLocalLogBound} を、データに当てはめたもの）、\lean{sum_localPrimeSumTotal_mul_log_le}（$F$ の二つの欄）で、書き手は、これらの主張と定義を \texttt{grh-snapshot} で見た。図~\ref{fig:MI-sixterms} は、その表を絵にしたもの。
-\item \textbf{六つの項の注意}（\ref{sec:MI-product}）は、質問役のチャットが、芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} の証明を読んだもの。
+\item 当てはめと六つの項、何が消えて何が残るか（\ref{part:claims}）の確かさは、その章の頭の箱。
 \item \textbf{出どころ}：証明の道筋（\ref{sec:MI-route}）は、人（数学者）と書き手のやり取りで整理した、大まかな筋（式は、誤差と定数を省いてある。正確な主張は、それぞれの節にある）。質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）：積公式の使い方、六つの項、行ごとの見方。すべての素点を合わせる理由（解釈~\ref{int:MI-allplaces}）は、人の問いへの、書き手の説明で、数学として新しいことは言っていない（積公式と、格子の点の議論）。
 \item 決着していないことは、章の終わりの解釈~\ref{int:MI-ch1-uncertain} に、まとめた。
 \end{itemize}}}
@@ -1743,7 +1753,7 @@ $L(1,\chi)\ne0$（$\chi\ne1$。ディリクレ） & 下の小節 & Mathlib の \
 
 %% BLOCK id=0W0J kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
-\noindent 証明の道具は、積公式一つである。この節では、まず、積公式の補題と、その使い方（上界の和は、負になれない）を見る。次に、主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張（抽象的な形）として述べる：設定（\ref{sec:MI-abstract}）、理想の形（\ref{sec:MI-picture}。格子の絵と、正確な形）、現実の形（\ref{sec:MI-abstract-partial}）。最後に、Lean での形（\ref{sec:MI-abstract-lean}。四つの層）と、証明の部品（\ref{sec:C-lattice}）を置く。抽象的な形に、具体的な対象を入れる所は、\ref{part:stage} の終わりの \ref{sec:MI-application}、組み立ての段と、数を入れた確かめは、\ref{part:design} の終わりの \ref{sec:MI-assembly} に置く。
+\noindent 証明の道具は、積公式一つである。この節では、まず、積公式の補題（上界の和は、負になれない）と、階乗の絵を見る。次に、主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張（抽象的な形）として述べる：設定（\ref{sec:MI-abstract}。体積の定義を含む）、理想の形（\ref{sec:MI-picture}。格子の絵と、正確な形）、現実の形（\ref{sec:MI-abstract-partial}。定理、証明の変わる所、一つの $\iota$ での評価の補題、積公式の使い方）。最後に、Lean での形（\ref{sec:MI-abstract-lean}。四つの層）を置く。抽象的な形に、具体的な対象を入れる所は、\ref{part:stage} の終わりの \ref{sec:MI-application}、組み立ての段と、数を入れた確かめは、\ref{part:design} の終わりの \ref{sec:MI-assembly} に置く。
 %% END 0W0J
 
 \subsubsection{積公式：上界の和は、負になれない}\label{sec:MI-product-formula}
@@ -1765,47 +1775,9 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 %% BLOCK id=9X23 kind=remark topic=product-formula
 %%   lean=nonneg_of_norm_le_of_sum_mul_log_le,log_product_formula uses=58Q1 basis=lean-proof collated=snap-20261207-5
 \begin{remark}[積公式の補題の、Lean での形]
-有理数の積公式の言い換えである（主題は積公式（\texttt{NumberTheory/ProductFormula}）。この証明のために書いたもので、Lean の注釈は、文献を挙げていない。証明は、同じファイルの中の、有理数の積公式 \lean{log_product_formula}（$q = \mathrm{N}_{\mathbb{Q}(H)/\mathbb{Q}}(H)$ について $\log|q| + \sum_p\log|q|_p = 0$）に帰着する）。仮定に「$H$ は代数的」は無い：(2) を $p = 2$ で使うと、$H$ が代数的であることが出る（\ref{sec:C-defissue} の「代数性は、どこにあるか」）。あとは、$\mathbb{Q}(H)$ から $\mathbb{Q}$ へのノルムを取る。$U$ は、$S$ と、ノルムの分子・分母に出る素数を含むように取る。
+有理数の積公式の言い換えである（主題は積公式（\texttt{NumberTheory/ProductFormula}）。この証明のために書いたもので、Lean の注釈は、文献を挙げていない。証明は、同じファイルの中の、有理数の積公式 \lean{log_product_formula}（$q = \mathrm{N}_{\mathbb{Q}(H)/\mathbb{Q}}(H)$ について $\log|q| + \sum_p\log|q|_p = 0$）に帰着する。代数的数の積公式（$\mathbb{Q}(H)$ のすべての素点について、局所次数を付けて足す形）は、使わない）。仮定に「$H$ は代数的」は無い：(2) を $p = 2$ で使うと、$H$ が代数的であることが出る（\ref{sec:C-defissue} の「代数性は、どこにあるか」）。あとは、$\mathbb{Q}(H)$ から $\mathbb{Q}$ へのノルムを取る。$U$ は、$S$ と、ノルムの分子・分母に出る素数を含むように取る。
 \end{remark}
 %% END 9X23
-
-%% BLOCK id=83T9 kind=interp role=main topic=product-formula
-%%   lean=nonneg_of_norm_le_of_sum_mul_log_le,mul_remainder_le_of_short_family
-%%   uses=58Q1,Z3NR basis=lean-proof collated=snap-20261205-1
-\begin{interpretation}[積公式の使い方：上界の和は、負になれない]\label{int:MI-productidea}
-\textbf{問い。}「積公式に出てくる量を、各素点で丸めると、等式は成り立たなくなる。そのズレを評価するのが、主なアイディアか」。\textbf{答えは、少し違う。}ズレ（上界と、本当の値の差）は、証明のどこでも、評価しない。
-
-\textbf{やっていること。}$0$ でない複素数 $W$ を一つ作り（主不等式では $W = F(1)\cdot\det\bigl(\text{補った族の、グラム行列}\bigr)$。\ref{sec:MI-product}）、各素点で、$W$ の大きさを、\textbf{上から}抑える：$|\sigma(W)| \le e^{\alpha}$（$\forall\,\sigma$）、$|\iota(W)|_p \le p^{\beta_p}$（$\forall\,p$、$\forall\,\iota$。$W$ の指数 $\beta_p$ は、族 $y$ の指数 $e_p$（仮定 (H5)）とは別の数で、理想の形では $\beta_p = 2e_p + \mathrm{Err}_p$。\ref{sec:MI-picture}）。積公式の補題~\ref{lem:C-rational}（$H = W$、$e_p = \beta_p$ として使う）は、本当の値の対数の和が、ちょうど $0$ であること（等式）から
-\[
-  0 \;\le\; \alpha + \sum_p\beta_p\log p
-\]
-を出す：\textbf{上界の和は、負になれない}。使ったのは、「本当の値の和は、ちょうど $0$」と、「各素点の上界」だけである。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{違う}：「丸めた量では等式が成り立たないので、そのズレを評価する」。
-\item \textbf{正しい}：「等式が成り立つ数について、各素点で上界を出す。等式があるので、上界の和は、負になれない」。
-\end{itemize}
-
-\textbf{主不等式が、ここから出る理由。}上界の和を、現実の形の仮定で計算すると（\ref{sec:MI-abstract-partial} の証明の (3)、(4)。当てはめると $\mathrm{Main} = \mathrm{main}$、$\mathrm{Rem} = m\cdot\mathrm{rem}$）
-\[
-  \alpha + \sum_p\beta_p\log p \;\le\; (n - \mathrm{dim})\,\mathrm{main} \;-\; n\,m\cdot\mathrm{rem} \;+\; (\text{誤差の項})
-\]
-（$n$ は短いベクトルの本数。「$\le$」になるのは、指数と、$F$ の有限素点の分を、素数についての和の上界で入れるから）。左辺は $0$ 以上で、$\mathrm{main} \ge 0$ なので $(n - \mathrm{dim})\,\mathrm{main} \le 0$ を捨てると、$n\,m\cdot\mathrm{rem} \le$ 誤差の項になる（Lean では、\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} の証明の最後の段。何が消えて、何が残るかは \ref{sec:MI-cancel-remain}）。\textbf{背理法で読むと}：$\mathrm{rem}$ が大きいと、上界が良すぎて、$W$ の、全素点での大きさの積が $1$ より小さくなり、矛盾する（格子の言葉では、短いベクトルが短すぎて、グラム行列式が、共体積の下界より小さくなる。\ref{sec:MI-picture}）。
-
-\textbf{精度を、別に証明する段は、無い。}
-\begin{itemize}[leftmargin=*,nosep]
-\item 本当の値の和は、ちょうど $0$ なので、上界の取りこぼしの合計は、上界の和そのものに等しい。結論は、「取りこぼしの合計は、負になれない」と言っているだけで、どんな上界からでも出る。上界が粗ければ、出てくる不等式が弱くなるだけで、間違いにはならない。
-\item \textbf{精度に当たるのは、設計である}：大きな項（短い行の大きさと割り切れ方。$\mathrm{main}$ の二つの半分）が、同じ種類の素点の中で、$y$ と $F$ の間で、ちょうど打ち消し、長い行のずれ $\mathrm{rem}$ だけが残るように、作ってある（その条件は、解釈~\ref{int:MI-cancel-condition}）。
-\end{itemize}
-
-\textbf{何がアイディアで、何が設計か。}（パラメータを役目で分けた一覧は、解釈~\ref{int:MI-param-roles}。）
-\begin{itemize}[leftmargin=*,nosep]
-\item アイディア：積公式で、上界の和が負になれないことを使う（超越数論、ディオファントス近似で、古くからある型の議論）。
-\item 設計 1：上界を、鋭く取れる対象を作る（テータ持ち上げと jet。\ref{sec:lift-jet}）。
-\item 設計 2：上界の和の中に、素数の分布のずれ $\mathrm{rem}$ が残り、ほかが消えるように、重さとレベルを選ぶ（解釈~\ref{int:MI-fourparts}）。
-\item 設計 3：残る項が $m$ 倍になり、誤差は $m$ 倍にならないように、持ち上げを $m$ 本つなぐ（$1/m \approx x^{-1/2}$ の節約。\ref{sec:MI-m-deeper}）。
-\end{itemize}
-\end{interpretation}
-%% END 83T9
 
 %% BLOCK id=LT88 kind=interp role=main topic=factorial-picture
 %%   uses=83T9 basis=reading collated=snap-20261205-1
@@ -1816,7 +1788,7 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 \[
   \log|H|_\infty + \sum_p\log|H|_p \;=\; 0 .
 \]
-（$0$ でない代数的数 $H$ では、$\mathbb{Q}(H)$ のすべての素点について、局所次数を付けて足す形になる。Lean の補題~\ref{lem:C-rational} は、$\mathbb{Q}(H)$ から $\mathbb{Q}$ へのノルムを取って、上の有理数の式に帰着させる（補題~\ref{lem:C-rational} の後の注意）。）
+（代数的数への広げ方は、補題~\ref{lem:C-rational} の後の注意。）
 証明での使い方は、解釈~\ref{int:MI-productidea}。どの素点で何を測るかは、\ref{sec:MI-product}。\textbf{どれか一つの素点を測り残すと、そこで、いくらでも小さくできてしまうので、何も言えない。}だから、全部を合わせる。
 
 \textbf{階乗の絵：大きさと割り切れ方は、同じ階乗を、二つの側から見たもの。}大づかみの絵である（テイラー級数そのものは整でなく、階乗が、そのまま割り切れ方になるのではない。割り切れ方の正確な出方は、解釈~\ref{int:sfin-birth}：変数を取り替えて整にし、その費用を引く）。テータ関数の $j$ 階の微分（jet）で考える。
@@ -1824,7 +1796,7 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 \item 無限素点での大きさ：$j!$ の程度（$s_\infty(j) = \log j! + j\log(M/\Omega)$。主な項は階乗）。
 \item 素数 $p$ での割り切れ方：$j!$ の中の、$p$ の指数は $\sum_e\lfloor j/p^e\rfloor$（ルジャンドル）。$p$ について足すと、$s_{\mathrm{fin}}$（素数についての和）。
 \end{itemize}
-ふつうの階乗なら、$\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p$ で、二つは、ちょうど釣り合う（積公式そのもの）。ここでは、割り切れ方の側に、類の条件と重さ（$(y/\nu - w(\mathrm{pl}(-\nu)\tau))_+$）が付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である（解釈~\ref{int:MI-why}、\ref{int:MI-excess}。勘定は \ref{sec:MI-cancel-remain}）。
+ふつうの階乗なら、$\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p$ で、二つは、ちょうど釣り合う（積公式そのもの）。ここでは、割り切れ方の側に、類の条件と重さ（$(y/\nu - w(\mathrm{pl}(-\nu)\tau))_+$）が付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である（解釈~\ref{int:MI-why}、\ref{int:MI-excess}。勘定は \ref{sec:MI-cancel-remain}）。ずれるのは、割り切れ方の\textbf{上界}と大きさの上界の釣り合いで、本当の値のずれではない（本当の値の対数の和は、積公式で、ちょうど $0$）。上界の和に残るずれのうち、$\mathrm{rem}$ だけが消えずに残る。言い直すと：長い行の割り切れ方（有限素点）が、その大きさ（無限素点）が許すより大きすぎると、積公式に反する。
 \begin{itemize}[leftmargin=*,nosep]
 \item 無限素点だけ見ると、$j!$ という、素数と関係のない数しか出ない。
 \item $p$ 進だけ見ると、$p$ ごとの割り切れ方しか出ず、足し合わせる理由が無い。
@@ -1836,7 +1808,7 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 \subsubsection{抽象的な形：設定}\label{sec:MI-abstract}
 
 %% BLOCK id=7GC9 kind=prose role=main topic=abstract-form
-%%   lean=mul_remainder_le_of_short_family,TwistedLattice,normSqAt,map_inner_lift_one,volume basis=lean-statement collated=snap-20261207-5
+%%   lean=mul_remainder_le_of_short_family,TwistedLattice basis=lean-statement collated=snap-20261207-5
 \noindent 主不等式の証明の骨組みを、保型形式もテータも出てこない、ひねり付きの格子と、計量の付いたベクトル空間だけの主張として、取り出したものである。この枠組みの対象を、仮定を満たすように、結論が主不等式になるように、実際に作ることが、証明の中身である。\textbf{Lean に在る}（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}。\ref{sec:MI-abstract-lean}）。
 
 \begin{itemize}[leftmargin=*,nosep]
@@ -1845,17 +1817,33 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 \item \textbf{整な構造。}素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ ごとに、$\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}$ の上の部分加群 $\Lambda_{\psi,\iota} \subset W_\psi$。$\bar\iota = \iota\circ(\text{複素共役})$ として、\textbf{$\psi$ が $p$ で許される時}、$\langle\Lambda_{\psi,\bar\iota}, \Lambda_{\psi,\iota}\rangle \subset \mathcal{O}_\iota$。
 \item \textbf{有理数のグラム行列を持つ座標。}有限集合 $O$、線形写像 $\mathfrak{c}_1 : W_1 \to \mathbb{C}^O$（座標）、有理数の行列 $\mathsf{G} \in M_{O}(\mathbb{Q})$ で、$\mathsf{G}$ は（$\mathbb{C}$ の行列として）正定値、$\langle w, w'\rangle = \mathfrak{c}_1(w)^{*}\,\mathsf{G}\,\mathfrak{c}_1(w')$（$w, w' \in W_1$）。
 \end{itemize}
-ここから決まる量：
+%% END 7GC9
+
+%% BLOCK id=HCYW kind=def topic=exponent-iota
+%%   lean=volume basis=lean-statement collated=snap-20261207-5
+\begin{definition}[ひねった写像の体積]\label{def:C-volume}
+\leanhead{\lean{ProductFormula.TwistedLattice.volume}}{NumberTheory/ProductFormula/ProductFormula.lean:62}
+$V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合とし、$V$ の上のひねり付きの格子（\ref{sec:MI-abstract} の設定。写像 $T_\psi : V \to W_\psi$）を取る。$\psi \in \mathrm{Tw}$ について
+\[
+  Z(\psi) \;=\; \det\bigl(T_\psi^{*}\,T_\psi\bigr) \;=\; \det\bigl(\langle T_\psi u_i, T_\psi u_k\rangle\bigr)_{i,k}
+\]
+（$T_\psi^{*}$ は、内積についての随伴で、$T_\psi^{*}T_\psi$ は $V$ の自己準同型。$u_1, \dots, u_{\mathrm{dim}}$ は $V$ の正規直交基底。Lean では、$T_\psi$ の行列式のノルム \texttt{normDet} の二乗）。
+\end{definition}
+%% END HCYW
+
+%% BLOCK id=1B8J kind=prose role=summary topic=abstract-form
+%%   lean=TwistedLattice,normSqAt,map_inner_lift_one,volume uses=7GC9,HCYW basis=lean-statement collated=snap-20261207-5
+\noindent 設定から決まる量：
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{無限素点での長さ}：$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$v \in V$ について、$T_1v$ の座標の各成分に $\sigma$ を当てたもの $\sigma(\mathfrak{c}_1(T_1v)) \in \mathbb{C}^O$ を、有理数のグラム行列 $\mathsf{G}$ で測る：
 \[
   \|T_1v\|_\sigma^2 \;=\; \mathrm{Re}\Bigl(\sigma\bigl(\mathfrak{c}_1(T_1v)\bigr)^{*}\,\mathsf{G}\,\sigma\bigl(\mathfrak{c}_1(T_1v)\bigr)\Bigr) .
 \]
 内積の値 $\langle T_1v, T_1v\rangle$ に $\sigma$ を当てたものではない：$\sigma\langle T_1v, T_1w\rangle = \sigma'(\mathfrak{c}_1(T_1v))^{*}\,\mathsf{G}\,\sigma(\mathfrak{c}_1(T_1w))$（$\sigma'(z) = \overline{\sigma(\bar z)}$）で、$\sigma' \ne \sigma$ なら、実数とも限らない。$\mathsf{G}$ が有理数なので、$\sigma$ を当てても $\mathsf{G}$ は変わらず、$\|\cdot\|_\sigma$ は正定値の形式で測った長さになる。
-\item \textbf{体積}：$Z(\psi) = \det(T_\psi^{*}T_\psi)$（$V$ の正規直交基底の像のグラム行列式）。$T_\psi^{*}$ は、$V$ の内積についての随伴。下の仮定 (H1) は、比 $Z(\psi)/Z(1)$ だけの主張で、結論も、内積の取り方によらない。$v_1, \dots, v_d \in V$ について、送った先のグラム行列式は、$\det\bigl(\langle T_\psi v_i, T_\psi v_k\rangle\bigr) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)$：送ったベクトルが張る平行体の体積（の二乗）は、写像の倍率と、もとの平行体の体積の積である。
-\item \textbf{指数}：$V$ の元の族 $y = (y_1, \dots, y_n)$ について、$N_{\iota,\psi}(y)$。$T_\psi y_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義~\ref{def:index} の形）。
+\item \textbf{体積}：$Z(\psi) = \det(T_\psi^{*}T_\psi)$（定義~\ref{def:C-volume}）。下の仮定 (H1) は、比 $Z(\psi)/Z(1)$ だけの主張で、結論も、内積の取り方によらない。$v_1, \dots, v_d \in V$ について、送った先のグラム行列式は、$\det\bigl(\langle T_\psi v_i, T_\psi v_k\rangle\bigr) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)$：送ったベクトルが張る平行体の体積（の二乗）は、写像の倍率と、もとの平行体の体積の積である。
+\item \textbf{指数}：$V$ の元の族 $y = (y_1, \dots, y_n)$ について、$N_{\iota,\psi}(y)$。$T_\psi y_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいか（負の指数なら、どれだけ割り切れるか）を測る数（座標の行列の、小行列式のノルムの最大。定義~\ref{def:index} の形。ひねり一つごとに、式で定めた数で、定義の形についての議論は \ref{sec:C-defissue}）。
 \end{itemize}
-%% END 7GC9
+%% END 1B8J
 
 \subsubsection{理想の形：短いベクトルと、共体積の大きい格子}\label{sec:MI-picture}\label{sec:MI-abstract-ideal}
 
@@ -1877,9 +1865,9 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 
 \textbf{絵からずれる所。}
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{大域的な格子 $\Lambda$ は、一つに決まっていない。}「整」は、素点 $\iota$ ごとに決まり、良い評価が出るのは、$\iota$ ごとに選んだひねり $\xi_\iota$ で送った先である。代わりに、一つの数 $W = F(1)\cdot\det(\text{グラム行列})$ を、無限素点では、ひねらない形で、$\iota$ では、ひねった形で測り、積公式で合わせる（\ref{sec:MI-product}）。積公式が、「指数 $\times$ 共体積 $=$ 部分格子の共体積」の等式の代わりである。
-\item \textbf{ベクトルが、$\dim\mathcal{T}$ 本に足りない。}$n \ge (1 - 4/b^2)\,\mathrm{dim}$ 本しか取れないので、残りを、補助の形式で補う（現実の形。\ref{sec:MI-abstract-partial}）。
-\item \textbf{共体積の下界は、直接は測れない。}$\Theta_1$ は、定値でない群を通るので、体積を $L$ 値に書き直し、もう一度 jet に戻して測る。\ref{part:C} の中身は、ほぼ、これである。
+\item \textbf{大域的な格子 $\Lambda$ は、一つに決まっていない。}代わりに、一つの数 $W$ を素点ごとに測り、積公式で合わせる。積公式が、「指数 $\times$ 共体積 $=$ 部分格子の共体積」の等式の代わりである（なぜ一つの数か：解釈~\ref{int:MI-product-why}）。
+\item \textbf{ベクトルが、$\dim\mathcal{T}$ 本に足りない}（解釈~\ref{int:MI-route} の (3)。現実の形は \ref{sec:MI-abstract-partial}）。
+\item \textbf{共体積の下界は、直接は測れない。}$\Theta_1$ は定値でない群を通るので、体積を $L$ 値に書き直してから、jet で測る（\ref{part:C}）。
 \end{enumerate}
 上の式の定数（グラム行列式の正規化、$\lesssim$ の中身）は、絵のために合わせたもので、正確な形は、下の理想の形と現実の形、数を入れた計算は、組み立ての節（\ref{sec:MI-assembly}）にある。
 \end{interpretation}
@@ -1896,7 +1884,7 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 \item $\varepsilon$、$\mathrm{Err}$、$\delta$、$\mathrm{Err}_p$：誤差。
 \item \textbf{文字の書き分け。}頭が大文字の $\mathrm{Main}$、$\mathrm{Rem}$、$\mathrm{Err}$ は、抽象的な形の量である。当てはめると（\ref{sec:MI-application}）、$\mathrm{Main} = \mathrm{main}$、$\mathrm{Rem} = m\cdot\mathrm{rem}$ になる（小文字は、この証明での具体的な量）。$\mathrm{Err}_p$（体積の側の、素点ごとの誤差）は、定理 A(b) の損 $\mathrm{err}_p$（定義~\ref{def:primenumbers}）とは別の数である。
 \item $e_p$：素数ごとの指数の上界（負になりうる）。
-\item \textbf{素数についての和の読み方。}$\mathrm{Err}_p$ などは、すべての素数で $0$ でないことがある。下の $\sum_p$ を含む不等式は、「決まった有限集合 $S$ を含む、素数のすべての有限集合 $U$ について、$\sum_{p \in U}$ が、右辺以下」の意味である（積公式の補題~\ref{lem:C-rational} の形）。
+\item \textbf{素数についての和の読み方。}$\mathrm{Err}_p$ などは、すべての素数で $0$ でないことがある。下の $\sum_p$ を含む不等式は、「決まった有限集合 $S$ を含む、素数のすべての有限集合 $U$ について、$\sum_{p \in U}$ が、右辺以下」の意味である（積公式の補題~\ref{lem:C-rational} の仮定 (3) の形。Lean も、和の仮定を、この形で述べる）。当てはめでは、$e_p$ は有限個の素数（$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$。定義~\ref{def:primenumbers}）でだけ $0$ でないが、体積の側の $\mathrm{Err}_p$ は、すべての素数で $0$ でない（良いひねりの数に、$2^{-p}$ の項がある。定義~\ref{def:C-localexp}）。補うベクトルの $c_p$ が、どの素数で $0$ でないかは、確かめていない。だから、「有限個の $p$ を除いて $0$」とは仮定できない。
 \end{itemize}
 
 \textbf{仮定。}
@@ -1937,7 +1925,7 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 \[
   W \;=\; F(\xi_\iota)\cdot\det\bigl(\langle T_{\xi_\iota}y_i, T_{\xi_\iota}y_k\rangle\bigr)
 \]
-と書き直せる。$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整なので、(H5)（$\iota$ と $\bar\iota$ で）から、行列式は $p^{2e_p}$ 以下。(H3) と合わせて
+と書き直せる。$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整なので、(H5)（$\iota$ と $\bar\iota = \iota\circ(\text{複素共役})$ の二つの埋め込みで）から、行列式は $p^{2e_p}$ 以下（結論の $2\delta$ の $2$ は、ここから来る）。(H3) と合わせて
 \[
   |\iota(W)|_p \;\le\; p^{2e_p + \mathrm{Err}_p} .
 \]
@@ -1964,30 +1952,14 @@ $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$ & 長さの上界 (H4) の $\ell$ �
 \end{center}
 %% END FNEX
 
-\subsubsection{現実の形：短いベクトルが、基底に足りない}\label{sec:MI-abstract-partial}
+\subsubsection{現実の形：短いベクトルが、基底に足りない}\label{sec:MI-abstract-partial}\label{sec:C-lattice}
 
 %% BLOCK id=TY3Z kind=prose role=summary topic=abstract-real
 %%   uses=85Q7 basis=lean-statement collated=snap-20261205-1
 \textbf{理想の形は、そのままでは実現できない。}(H4) を満たす、$V$ の基底は、取れない。取れるのは、$n < \mathrm{dim}$ 本の、一次独立な、短いベクトルだけである。そこで、残りの $\mathrm{dim} - n$ 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。少し複雑になるが、同じ仕組みで、不等式が出る。
 
-\textbf{仮定の変え方。}(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、$n$ 本についての仮定に替え、二つ足す。新しい誤差の数：$b_{\mathrm{aux}}$（補うベクトルの大きさ）、$c_p$（和の読み方は、理想の形と同じ）。
+\textbf{仮定の変え方。}(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、$n$ 本についての仮定に替え、二つ足す。定理の (1)〜(7) と、理想の形の表の対応は、定理の後の解釈~\ref{int:MI-short-family}。
 %% END TY3Z
-
-%% BLOCK id=Z3NR kind=table role=main topic=abstract-real
-%%   lean=mul_remainder_le_of_short_family basis=lean-statement collated=snap-20261207-5
-\begin{center}\small
-\begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
-\toprule
- & 仮定 & 素点 \\
-\midrule
-(H4$'$) & 一次独立な $y_1, \dots, y_n \in V$ があって、$\|T_1y_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$）。ここで $\ell = \mathrm{Main} - \mathrm{Rem} + 2\mathrm{Gain} + \varepsilon$ & 無限素点。短いベクトル \\[3pt]
-(H5$'$) & その $y$ について、$N_{\iota,\psi}(y) \le p^{e_p}$（$\forall\,\iota$、$p$ で許される $\forall\,\psi$）。ここで $\sum_pe_p\log p \le -n\,\widehat{\mathrm{Gain}} + \delta$ & 有限素点。指数 \\[3pt]
-(H6) & $V$ を張る集合 $Z \subset V$ があって、大きさ：$\|T_1z\|_\sigma^2 \le e^{b_{\mathrm{aux}}}$（$\forall\,z \in Z$、$\forall\,\sigma$）。分母：関数 $\gamma : \mathrm{Tw} \to \mathbb{C}$ があって、$\gamma(\psi)\,T_\psi z \in \Lambda_{\psi,\iota}$（$\forall\,z \in Z$、$\forall\,\iota$、$p$ で許される $\forall\,\psi$）、$\gamma(\xi_\iota) \ne 0$、かつ $\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le p^{c_p}$（$\forall\,\iota$）。基底に補う $z_1, \dots, z_{\mathrm{dim}-n}$ は、証明の中で $Z$ から選ぶ & 補うベクトル \\[3pt]
-(H7) & $\mathrm{Main} \ge 0$ & \\
-\bottomrule
-\end{tabular}
-\end{center}
-%% END Z3NR
 
 %% BLOCK id=WZ11 kind=thm topic=abstract-real
 %%   lean=mul_remainder_le_of_short_family,TwistedLattice,normSqAt,volume,coordinateLattice,coordinateMinorNorm
@@ -2013,11 +1985,28 @@ $V$ を有限次元の複素内積空間、$\mathrm{dim} = \dim V$、$\mathrm{Tw
 
 %% BLOCK id=F13Y kind=interp role=summary topic=abstract-real
 %%   lean=mul_remainder_le_of_short_family,mul_totalRemainder_le_of_short_target_family
-%%   uses=WZ11,Z3NR,85Q7 basis=lean-statement collated=snap-20261207-5
-\begin{interpretation}[定理~\ref{thm:MI-short-family} と、仮定の表の対応]\label{int:MI-short-family}
+%%   uses=WZ11,85Q7 basis=lean-statement collated=snap-20261207-5
+\begin{interpretation}[定理~\ref{thm:MI-short-family} の仮定の読み方]\label{int:MI-short-family}
+仮定 (1)〜(7) を、理想の形の表（\ref{sec:MI-picture}）の続きとして読む：(1)〜(3) は (H1)〜(H3) そのもの、(4)、(5) は (H4)、(H5) を $n$ 本の族についての仮定に替えたもの (H4$'$)、(H5$'$)、(6)、(7) は新しい仮定 (H6)、(H7)。新しい誤差の数は、$b_{\mathrm{aux}}$（補うベクトルの大きさ）と $c_p$（分母。和の読み方は、理想の形と同じ）。
+\begin{center}\small
+\begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+ & 仮定（定理の番号） & 素点 \\
+\midrule
+(H4$'$) & (4)：一次独立な $y_1, \dots, y_n \in V$ について、$\|T_1y_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$）。ここで $\ell = \mathrm{Main} - \mathrm{Rem} + 2\mathrm{Gain} + \varepsilon$ & 無限素点。短いベクトル \\[3pt]
+(H5$'$) & (5)：その $y$ について、$N_{\iota,\psi}(y) \le p^{e_p}$（$\forall\,\iota$、$p$ で許される $\forall\,\psi$）。ここで $\sum_pe_p\log p \le -n\,\widehat{\mathrm{Gain}} + \delta$ & 有限素点。指数 \\[3pt]
+(H6) & (6)：$V$ を張る集合 $Z \subset V$ があって、大きさ $\|T_1z\|_\sigma^2 \le e^{b_{\mathrm{aux}}}$、分母 $\gamma(\psi)\,T_\psi z \in \Lambda_{\psi,\iota}$、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le p^{c_p}$。基底に補う $z_1, \dots, z_{\mathrm{dim}-n}$ は、証明の中で $Z$ から選ぶ & 補うベクトル。両方 \\[3pt]
+(H7) & (7)：$\mathrm{Main} \ge 0$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
 \begin{itemize}[leftmargin=*,nosep]
-\item 仮定 (1)〜(7) は、表の (H1)、(H2)、(H3)、(H4$'$)、(H5$'$)、(H6)、(H7) である。Lean の変数名は、$\mathrm{Rem}$、$\mathrm{Main}$、$\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$、$\mathrm{Err}$、$b_{\mathrm{aux}}$、$c_{\mathrm{aux}}$、$\mathrm{Err}_p$、$\xi_\iota$ が、それぞれ \texttt{R}、\texttt{M}、\texttt{G}、\texttt{Ghat}、\texttt{E}、\texttt{β}、\texttt{C}、\texttt{a p}、\texttt{θ ι}。
-\item 結論の $A$、$c_{\mathrm{aux}}$ を、それぞれ $\sum_p\mathrm{Err}_p\log p$、$\sum_pc_p\log p$ と読むと、下の式~\eqref{eq:MI-partial-conclusion} になる。$n = \mathrm{dim}$ では、(6) の $Z$ も (7) も効かず、理想の形の結論（\ref{sec:MI-picture}）になる。
+\item Lean の変数名は、$\mathrm{Rem}$、$\mathrm{Main}$、$\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$、$\mathrm{Err}$、$b_{\mathrm{aux}}$、$c_{\mathrm{aux}}$、$\mathrm{Err}_p$、$\xi_\iota$ が、それぞれ \texttt{R}、\texttt{M}、\texttt{G}、\texttt{Ghat}、\texttt{E}、\texttt{β}、\texttt{C}、\texttt{a p}、\texttt{θ ι}。
+\item 結論の和の上界 $A$、$c_{\mathrm{aux}}$ を、それぞれ $\sum_p\mathrm{Err}_p\log p$、$\sum_pc_p\log p$ と読むと（素数についての和の読み方は、\ref{sec:MI-picture} の「出てくる数」）
+\begin{equation}\label{eq:MI-partial-conclusion}
+  n\cdot \mathrm{Rem} \;\le\; n\cdot\varepsilon \;+\; 2n\,(\mathrm{Gain} - \widehat{\mathrm{Gain}}) \;+\; 2\delta \;+\; \mathrm{Err} \;+\; \sum_p\mathrm{Err}_p\log p \;+\; (\mathrm{dim} - n)\Bigl(b_{\mathrm{aux}} + \sum_pc_p\log p\Bigr) .
+\end{equation}
+$n = \mathrm{dim}$ では、(6) の $Z$ も (7) も効かず、理想の形の結論（\ref{sec:MI-picture}）になる。
 \item データへの当てはめ（$V = \mathcal{T}$、$T_\psi = \Theta_\psi$、$\mathrm{Tw} = \mathrm{Tw}^{(m)}$、「$p$ で許される」$= p \nmid q_\psi$）は、Lean の \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family}（四つの層の層 4。\ref{sec:MI-abstract-lean}）で、何を入れるかは、\ref{sec:MI-application} の表。
 \end{itemize}
 \end{interpretation}
@@ -2025,14 +2014,8 @@ $V$ を有限次元の複素内積空間、$\mathrm{dim} = \dim V$、$\mathrm{Tw
 
 %% BLOCK id=2VXT kind=prose role=summary topic=abstract-proof
 %%   lean=mul_remainder_le_of_short_family,norm_padic_mul_det_gram_one_le_of_volume_mul_eq
-%%   uses=Z3NR,GY2M,91A1,WZ11 basis=lean-proof collated=snap-20261207-5
-\textbf{結論}（定理~\ref{thm:MI-short-family} の結論の、和の上界 $A$、$c_{\mathrm{aux}}$ を、素数についての和に戻して書いたもの）。
-\begin{equation}\label{eq:MI-partial-conclusion}
-  n\cdot \mathrm{Rem} \;\le\; n\cdot\varepsilon \;+\; 2n\,(\mathrm{Gain} - \widehat{\mathrm{Gain}}) \;+\; 2\delta \;+\; \mathrm{Err} \;+\; \sum_p\mathrm{Err}_p\log p \;+\; (\mathrm{dim} - n)\Bigl(b_{\mathrm{aux}} + \sum_pc_p\log p\Bigr) .
-\end{equation}
-$n = \mathrm{dim}$ なら、理想の形である。
-
-\textbf{証明の、変わる所。}$Z$ から $z_1, \dots, z_{\mathrm{dim}-n}$ を選んで $(y, z)$ を $V$ の基底にし、$v = (y, z)$ として、同じ数 $W = F(1)\cdot\det\bigl(\langle T_1v_i, T_1v_k\rangle\bigr)$ を測る。
+%%   uses=F13Y,GY2M,91A1,WZ11 basis=lean-proof collated=snap-20261207-5
+\textbf{証明の、変わる所}（式~\eqref{eq:MI-partial-conclusion} の形で）。$Z$ から $z_1, \dots, z_{\mathrm{dim}-n}$ を選んで $(y, z)$ を $V$ の基底にし、$v = (y, z)$ として、同じ数 $W = F(1)\cdot\det\bigl(\langle T_1v_i, T_1v_k\rangle\bigr)$ を測る。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{無限素点。}アダマールで、$z$ の分が加わる：行列式は $e^{n\ell + (\mathrm{dim}-n)b_{\mathrm{aux}}}$ 以下。
 \item \textbf{素点 $\iota$。}$z$ の行は、そのままでは整でないので、$\gamma(\xi_\iota)$ を掛けて整にし、掛けた分を、外に出す：
@@ -2047,89 +2030,6 @@ $n = \mathrm{dim}$ なら、理想の形である。
 \item \textbf{打ち消し。}左辺は $\mathrm{dim}\cdot \mathrm{Main}$、右辺の $\ell$ の中は $n\cdot \mathrm{Main}$ なので、$(\mathrm{dim} - n)\mathrm{Main}$ が、左辺に残る。(H7) で捨てる。
 \end{enumerate}
 %% END 2VXT
-
-%% BLOCK id=RHVS kind=interp role=main topic=abstract-notes
-%%   lean=neg_le_covolume_add_index_of_product_formula uses=Z3NR,2VXT basis=reading collated=snap-20261205-1
-\begin{interpretation}[理想の形との違いと、仮定の形についての注]\label{int:MI-abstract-notes}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{補う費用。}理想の形との違いは、$(\mathrm{dim} - n)\bigl(b_{\mathrm{aux}} + \sum_pc_p\log p\bigr)$ が足されることと、$(\mathrm{dim} - n)\mathrm{Main}$ が消え残ることである。結論を $n$ で割るので、不足の割合 $(\mathrm{dim} - n)/\mathrm{dim}$ が小さければ、$b_{\mathrm{aux}}$ が大きくても、収まる。消え残りは、符号が有利なので、$\mathrm{Main} \ge 0$ を仮定して捨てる。$\mathrm{Gain}$ と $\widehat{\mathrm{Gain}}$ は、どちらも $2n$ 倍で出るので、打ち消しは、同じように起きる。
-\item \textbf{(H5) は、すべての許されるひねりについての仮定。}証明が使うのは、$\iota$ ごとに、(H3) の $\xi_\iota$ 一つでの値だけである。それでも、「すべての」で仮定するのは、(H3) と (H5) を、互いに参照しない、独立な仮定にするためである。実際に、定理 A(b) は、すべての許されるひねりについて、示されている。指数の仮定は、格子の定理の仮定 (H5$'$) として入ってきて（定理 A(b) が作る）、補題~\ref{lem:C-product} の証明の段 1 でだけ使われる。
-\item \textbf{補うベクトルの取り方。}(H6) は、「大きさと分母の分かったベクトルの集合 $Z$ が、$V$ を張る」という形で、$y$ によらない。どの一次独立な $y$ にも、$Z$ から $z_1, \dots, z_{\mathrm{dim}-n}$ を選んで、$V$ の基底に補える（Lean では、定理~\ref{thm:MI-short-family} の証明の最初の段。\lean{MatrixAlgebra.exists_extend_basis_of_span_eq_top}）。この形の $Z$ を作るのは、Lean の定理 \lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}（文書では、解釈~\ref{thm:C-aux}）である。
-\item \textbf{(H5) の関係式}$\ \sum_pe_p\log p \le -n\widehat{\mathrm{Gain}} + \delta$ は、組み立ての段 (2) の式 $\sum_{p \in U}e_p\log p \le \mathrm{dim}\,I_0 - n\,\widehat{\mathrm{Gain}}$ に合わせた（$\delta = \mathrm{dim}\cdot I_0$）。Lean の主不等式の証明との照合は、\ref{sec:MI-check}。
-\item \textbf{なぜ、部分空間で済ませないか}（書き手の考え）。$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$T_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
-\end{itemize}
-\end{interpretation}
-%% END RHVS
-
-\subsubsection{Lean に在るもの：四つの層}\label{sec:MI-abstract-lean}
-
-%% BLOCK id=AVXH kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-この節の形の定理が、Lean に在る（\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean}）。Lean での重ねを「層」と呼ぶ（組み立ての「六つの段」（\ref{sec:MI-assembly}）とは別）。定理 C（以前の形）との関係は、解釈~\ref{int:MI-product-plan}。
-%% END AVXH
-
-%% BLOCK id=K6A8 kind=interp role=main topic=lean-layers
-%%   lean=nonneg_of_norm_le_of_sum_mul_log_le,neg_le_covolume_add_index_of_product_formula,mul_remainder_le_of_short_family,mul_totalRemainder_le_of_short_target_family,covolumeLe_of_normSqAt_le,AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds,chainReciprocalArchLogBound,chainReciprocalLocalLogBound,liftReciprocalLocalLogBound,localPrimeSumTotal,ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights,star_inequality
-%%   uses=7GC9,Z3NR,58Q1,91A1,WZ11 basis=lean-statement collated=snap-20261207-5
-\begin{interpretation}[Lean の四つの層と、抽象的な形の対応]\label{int:MI-lean-layers}
-話の軸（積公式の各項を、打ち消し合うように、上から評価する）は、Lean では、四つの層の重ねとして現れる。
-\begin{center}\small
-\begin{tabular}{@{}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
-\toprule
-層 & Lean の宣言 & 言っていること \\
-\midrule
-1 & \lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le} & 積公式の補題（補題~\ref{lem:C-rational}）：上界の和は、負になれない \\
-2 & \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} & 芯：$H = F(1)\cdot\det\mathrm{Gram}(y, z)$ に、層 1 を当てる \\
-3 & \lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} & 現実の形（定理~\ref{thm:MI-short-family}）：六つの項が、別々の仮定。$\mathrm{Main}$ が消え、利得は差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ だけが残る \\
-4 & \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family} & データへの当てはめ \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{設定}：ひねり付きの格子の構造 \lean{TwistedLattice}。保型形式も、データも、出てこない。
-\item \textbf{層 2（芯）}：現実の形の証明の、積公式までの段（(1)〜(3)）。族 $y$ は、長さでなく、共体積 $c$ で受け取る。補うベクトル $z$（$n'$ 本。長さの二乗の対数の上界 $h$、分母の和の上界 $G'$）と、ひねりの族 $\xi$ を引数に取り、指数は $\xi_\iota$ でだけ仮定する。$F(1)$ の無限素点での指数と、素点ごとの指数の和の上界を $B$ とすると、結論は $-B \le c + 2\delta + n'(h + G')$（Lean では $G'$ も $G$ と書くが、利得の和 $\mathrm{Gain}$ とは別の数である）。部品は、一つの $\iota$ での評価（補題~\ref{lem:C-product}）と、積公式の補題（補題~\ref{lem:C-rational}）。
-\item \textbf{層 3（現実の形）}：仮定は、(H1)、(H2)（右辺が $\exp(-\mathrm{dim}\,\mathrm{Main} + \mathrm{Err})$）、(H3)（良いひねりの族 $\xi$ と、その上界。和は $A$ 以下）、(H4$'$)（$\ell = \mathrm{Main} - \mathrm{Rem} + 2\mathrm{Gain} + \varepsilon$）、(H5$'$)（許されるすべてのひねりで。和は $-n\widehat{\mathrm{Gain}} + \delta$ 以下）、(H6)（大きさ $b_{\mathrm{aux}}$ と、分母 $c_p$ の分かったベクトルの集合 $Z$ が、$V$ を張る。和は $c_{\mathrm{aux}}$ 以下。Lean の変数名は \texttt{C}）、(H7)。結論は、式~\eqref{eq:MI-partial-conclusion} の $\sum_p\mathrm{Err}_p\log p$、$\sum_pc_p\log p$ を、その和の上界 $A$、$c_{\mathrm{aux}}$ に置き換えたもので、項ごとに同じである。素数についての和は、有限集合 $U \supseteq S$ についての、一様な上界の形。証明は、$Z$ から基底に補い、族の長さを、アダマール（\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le}）で共体積に直して、芯に渡す（$B = -\mathrm{dim}\,\mathrm{Main} + \mathrm{Err} + A$）。最後の段で、$\mathrm{dim}\,\mathrm{Main} = n\,\mathrm{Main} + n'\,\mathrm{Main}$ と分け、$n'\,\mathrm{Main} \ge 0$ を捨てる。
-\item \textbf{体積の側}：族 $y$ は、出てこない。$F$ と、良いひねりの族について、(i) $F(\psi)\,Z(\psi) = F(1)\,Z(1)$、$F(1) \ne 0$、(ii) 無限素点での上界、(iii) 素点ごとの上界、(iv) それらの和の上界。抽象的な形の仮定 (H1)〜(H3) に当たる（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。当てはめの表と注、\ref{sec:MI-application}）。補うベクトルの主張 (H6) は、\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}。
-\item \textbf{層 4（当てはめ）}：目標の格子に、体積の側、良いひねり、補助の形式を入れて、現実の形の定理を当てたもの。主不等式 \lean{star_inequality} は、これに、定理 A(a)、A(b)、B から作った族を渡し、誤差を比べる（\ref{sec:MI-check}）。
-\end{itemize}
-上界と下界が出会う所は、格子の定理（層 3）の証明の中に、見える。「$p$ で許される、すべてのひねりについて」という条件は、指数の側（定理 A(b) の結論、仮定 (H5$'$)）にだけ残る。
-
-\textbf{話の軸の形になっている所。}層 1 は、差を評価する形でなく、上界を足す形である。層 3 では、$y$、$z$、$F$ の、無限素点と有限素点の上界が、六つの仮定に分かれていて、何が消えるかが、仮定の形から読める（\ref{sec:MI-abstract-ideal} の表）。主不等式のファイルの冒頭の注釈にも、何が、どの補題で消えるかが、挙げてある。
-
-\textbf{外れている所。}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$F$ の二つの上界は、別々に在るが、格子の定理の入口の形に合わせて、和にしてある。}無限素点の上界と、有限素点の上界は、Lean で別々に定義され、別々に証明されている。無限素点の上界は、一般の定義 \lean{ThetaLift.chainReciprocalArchLogBound}（$m\cdot\mathrm{dim}\cdot(\text{比べの対数} + \text{ヘッケの対数})$）を、データに当てはめた \lean{AdmissibleData.chainReciprocalArchLogBound}（ヘッケの対数に $k\bigl(\cdots - \sum_\tau s_\infty(w(\tau))\bigr)$ を入れたもの。だから $-m\,k\,\mathrm{dim}\sum_\tau s_\infty(w(\tau))$ を含む）。有限素点の上界は、一般の定義 \lean{ThetaLift.chainReciprocalLocalLogBound}、\lean{ThetaLift.liftReciprocalLocalLogBound} を、データに当てはめた \lean{AdmissibleData.chainReciprocalLocalLogBound}（持ち上げ一本・一次元あたり $2k\,\mathrm{fin}_p\log p$ を含む。全体では $m\cdot\mathrm{dim}$ 倍。$\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$ は \lean{ThetaFunction.localPrimeSumTotal}。$p$ について足すと $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ 以下）。和にするのは、最後の補題 \lean{ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights}（主不等式の道では、private の補題 \texttt{AdmissibleData.chainReciprocalArchLogBound\_add\_sum\_local\_le}（\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean}）が、これを呼ぶ）だけで、格子の定理の入口の形（(H2) の $-\mathrm{dim}\,\mathrm{Main} + \mathrm{Err}$ と、(H3) の和の上界 $A$）に合わせるためである。$\mathrm{Err}$ は「無限素点の上界 $+\, \mathrm{dim}\cdot\mathrm{main}$」、$A$ は「全体 $- \mathrm{Err}$」と置く。だから、$\mathrm{Err}$ も $A$ も、単独では大きく（$\mathrm{Err}$ は $-m\,k\,\mathrm{dim}\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ を含み、$A$ はそれを打ち消す正の項を含む）、小さいのは和 $\mathrm{Err} + A$ だけである（式は、当てはめの注の \ref{sec:MI-H2}。素点の種類ごとの打ち消しは、解釈~\ref{int:MI-shortrows}）。
-\item \textbf{細かい打ち消しは、積公式の層でなく、入力の定理の中で起きる。}定数 $c_1$、超過と $a\log p_N$、素数の和の主項（$\log x$、$\log x_1$）である（解釈~\ref{int:MI-fine}）。積公式の層で見えるのは、$\mathrm{main}$ と利得の二つだけである（解釈~\ref{int:MI-cancel}）。
-\item \textbf{最後の定理は、長い一本の証明である。}量を、証明の中で置きながら進むので、六つの項のどれを作っているかは、名前からは読めない。有限素点の側の言葉は、「素点 $p$ での上界」でなく、格子の指数と、小行列式のノルムである。
-\end{itemize}
-\end{interpretation}
-%% END K6A8
-
-\subsubsection{Lean の部品：指数と、一つの $\iota$ での評価}\label{sec:C-lattice}
-
-%% BLOCK id=HBX7 kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-指数（解釈~\ref{def:C-index}）は、ひねり一つごとの、式で定めた数である（定義の形についての議論は、\ref{sec:C-defissue}）。積公式の補題は、上の補題~\ref{lem:C-rational}。
-%% END HBX7
-
-%% BLOCK id=HCYW kind=def topic=exponent-iota
-%%   lean=volume basis=lean-statement collated=snap-20261207-5
-\begin{definition}[ひねった写像の体積]\label{def:C-volume}
-\leanhead{\lean{ProductFormula.TwistedLattice.volume}}{NumberTheory/ProductFormula/ProductFormula.lean:62}
-$V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合とし、$V$ の上のひねり付きの格子（\ref{sec:MI-abstract} の設定。写像 $T_\psi : V \to W_\psi$）を取る。$\psi \in \mathrm{Tw}$ について
-\[
-  Z(\psi) \;=\; \det\bigl(T_\psi^{*}\,T_\psi\bigr) \;=\; \det\bigl(\langle T_\psi u_i, T_\psi u_k\rangle\bigr)_{i,k}
-\]
-（$T_\psi^{*}$ は、内積についての随伴で、$T_\psi^{*}T_\psi$ は $V$ の自己準同型。$u_1, \dots, u_{\mathrm{dim}}$ は $V$ の正規直交基底。Lean では、$T_\psi$ の行列式のノルム \texttt{normDet} の二乗）。
-\end{definition}
-%% END HCYW
-
-%% BLOCK id=T8G1 kind=interp role=summary topic=exponent-iota
-%%   lean=volume,targetTwistedLattice uses=HCYW basis=lean-statement collated=snap-20261207-5
-\begin{interpretation}[データに当てはめた体積]\label{int:C-volume-data}
-目標の格子（\lean{AdmissibleData.targetTwistedLattice}）では、$V = \mathcal{T}$、$\mathrm{Tw} = \mathrm{Tw}^{(m)}$、$T_\psi = \Theta_\psi$（ひねった下の反復持ち上げ）で、$Z(\psi) = \det(\Theta_\psi^{*}\Theta_\psi)$ は、$\Theta_\psi$ が $\mathcal{T}$ の正規直交基底を送った先のグラム行列式である。$\psi$ が $p$ で許されるのは、$p \nmid q_\psi$ の時である。
-\end{interpretation}
-%% END T8G1
 
 %% BLOCK id=91A1 kind=thm topic=exponent-iota
 %%   lean=norm_padic_mul_det_gram_one_le_of_volume_mul_eq uses=HCYW basis=lean-proof collated=snap-20261207-5
@@ -2154,20 +2054,102 @@ $V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合
 %% END 91A1
 
 %% BLOCK id=BHY4 kind=interp role=summary topic=exponent-iota
-%%   lean=norm_padic_mul_det_gram_one_le_of_volume_mul_eq,targetTwistedLattice uses=91A1,T8G1 basis=lean-statement collated=snap-20261207-5
-\begin{interpretation}[データに当てはめると]\label{int:C-product-data}
-目標の格子では（解釈~\ref{int:C-volume-data}）、$V = \mathcal{T}$、$T_\psi = \Theta_\psi$、$\mathrm{Tw} = \mathrm{Tw}^{(m)}$ で、「$\xi$ が $p$ で許される」は $p \nmid q_\xi$。$\xi$ には、$\iota$ のための良いひねり $\xi_\iota$ を入れる。補題は、定理~\ref{thm:MI-short-family} の証明の中で（芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} を通して）、$\iota$ ごとに一度使われ、データの形の宣言は、Lean に無い。
+%%   lean=norm_padic_mul_det_gram_one_le_of_volume_mul_eq,targetTwistedLattice,volume uses=91A1,HCYW,1C19 basis=lean-statement collated=snap-20261207-5
+\begin{interpretation}[データに当てはめると]\label{int:C-product-data}\label{int:C-volume-data}
+目標の格子（\lean{AdmissibleData.targetTwistedLattice}）では、何を入れるかは \ref{sec:MI-application} の表（$Z(\psi) = \det(\Theta_\psi^{*}\Theta_\psi)$ は、$\Theta_\psi$ が $\mathcal{T}$ の正規直交基底を送った先のグラム行列式）。$\xi$ には、$\iota$ のための良いひねり $\xi_\iota$ を入れる。補題は、定理~\ref{thm:MI-short-family} の証明の中で（芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} を通して）、$\iota$ ごとに一度使われ、データの形の宣言は、Lean に無い。
 \end{interpretation}
 %% END BHY4
 
-%% BLOCK id=DJKD kind=interp role=main topic=exponent-iota
-%%   uses=91A1,M7ZS basis=reading collated=snap-20261205-1
-\begin{interpretation}[指数と $F$：ひねった側と、ひねらない側をつなぐもの]\label{int:C-whydefs}
-$W = F(1)\,w(1) = F(\xi_\iota)\,w(\xi_\iota)$ を、無限素点では左の書き方（$F(1)$ と $w(1)$）で、$\iota$ では右の書き方（$F(\xi_\iota)$ は良いひねりの条件で、$w(\xi_\iota)$ は指数で）で測る（なぜ一つの数にするかは、解釈~\ref{int:MI-product-why}）。
-
-指数が測っているのは、ひねった像 $\Theta_{\xi}(y)$ が、整な格子 $\Lambda_{\xi,\iota}$ に対して、どれだけ大きいか（負なら、どれだけ割り切れるか）である。指数の仮定が、どこから入り、どこで使われるか（すべての許されるひねりについて仮定し、証明は $\xi_\iota$ 一つでの値だけを使う）は、解釈~\ref{int:MI-abstract-notes} の二つめ。$F$ は、体積の側の定理が作り、当てはめが取り出して、格子の定理に渡す。
+%% BLOCK id=RHVS kind=interp role=main topic=abstract-notes
+%%   lean=neg_le_covolume_add_index_of_product_formula uses=F13Y,2VXT basis=reading collated=snap-20261205-1
+\begin{interpretation}[理想の形との違いと、仮定の形についての注]\label{int:MI-abstract-notes}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{補う費用。}理想の形との違いは、$(\mathrm{dim} - n)\bigl(b_{\mathrm{aux}} + \sum_pc_p\log p\bigr)$ が足されることと、$(\mathrm{dim} - n)\mathrm{Main}$ が消え残ることである。結論を $n$ で割るので、不足の割合 $(\mathrm{dim} - n)/\mathrm{dim}$ が小さければ、$b_{\mathrm{aux}}$ が大きくても、収まる。消え残りは、符号が有利なので、$\mathrm{Main} \ge 0$ を仮定して捨てる。$\mathrm{Gain}$ と $\widehat{\mathrm{Gain}}$ は、どちらも $2n$ 倍で出るので、打ち消しは、同じように起きる。
+\item \textbf{(H5) は、すべての許されるひねりについての仮定。}証明が使うのは、$\iota$ ごとに、(H3) の $\xi_\iota$ 一つでの値だけである。それでも、「すべての」で仮定するのは、(H3) と (H5) を、互いに参照しない、独立な仮定にするためである。実際に、定理 A(b) は、すべての許されるひねりについて、示されている。指数の仮定は、格子の定理の仮定 (H5$'$) として入ってきて（定理 A(b) が作る）、補題~\ref{lem:C-product} の証明の段 1 でだけ使われる。
+\item \textbf{補うベクトルの取り方。}(H6) は、「大きさと分母の分かったベクトルの集合 $Z$ が、$V$ を張る」という形で、$y$ によらない。どの一次独立な $y$ にも、$Z$ から $z_1, \dots, z_{\mathrm{dim}-n}$ を選んで、$V$ の基底に補える（Lean では、定理~\ref{thm:MI-short-family} の証明の最初の段。\lean{MatrixAlgebra.exists_extend_basis_of_span_eq_top}）。この形の $Z$ を作るのは、Lean の定理 \lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}（文書では、解釈~\ref{thm:C-aux}）である。
+\item \textbf{(H5) の関係式}$\ \sum_pe_p\log p \le -n\widehat{\mathrm{Gain}} + \delta$ は、組み立ての段 (2) の式 $\sum_{p \in U}e_p\log p \le \mathrm{dim}\,I_0 - n\,\widehat{\mathrm{Gain}}$ に合わせた（$\delta = \mathrm{dim}\cdot I_0$）。Lean の主不等式の証明との照合は、\ref{sec:MI-check}。
+\item \textbf{なぜ、部分空間で済ませないか}（書き手の考え）。$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$T_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
+\end{itemize}
 \end{interpretation}
-%% END DJKD
+%% END RHVS
+
+%% BLOCK id=83T9 kind=interp role=main topic=product-formula
+%%   lean=nonneg_of_norm_le_of_sum_mul_log_le,mul_remainder_le_of_short_family
+%%   uses=58Q1,F13Y,2VXT basis=lean-proof collated=snap-20261205-1
+\begin{interpretation}[積公式の使い方：上界の和は、負になれない]\label{int:MI-productidea}
+\textbf{問い。}「積公式に出てくる量を、各素点で丸めると、等式は成り立たなくなる。そのズレを評価するのが、主なアイディアか」。\textbf{答えは、少し違う。}ズレ（上界と、本当の値の差）は、証明のどこでも、評価しない。
+
+\textbf{やっていること。}$0$ でない複素数 $W$ を一つ作り（現実の形の証明の $W = F(1)\cdot\det\bigl(\langle T_1v_i, T_1v_k\rangle\bigr)$。なぜ一つの数にするかは、解釈~\ref{int:MI-product-why}）、各素点で、$W$ の大きさを、\textbf{上から}抑える：$|\sigma(W)| \le e^{\alpha}$（$\forall\,\sigma$）、$|\iota(W)|_p \le p^{\beta_p}$（$\forall\,p$、$\forall\,\iota$。$W$ の指数 $\beta_p$ は、族 $y$ の指数 $e_p$（仮定 (H5$'$)）とは別の数で、理想の形では $\beta_p = 2e_p + \mathrm{Err}_p$。現実の形の $\beta_p$ は、\ref{sec:MI-ground} の頭）。積公式の補題~\ref{lem:C-rational}（$H = W$、$e_p = \beta_p$ として使う）は、本当の値の対数の和が、ちょうど $0$ であること（等式）から
+\[
+  0 \;\le\; \alpha + \sum_p\beta_p\log p
+\]
+を出す：\textbf{上界の和は、負になれない}。使ったのは、「本当の値の和は、ちょうど $0$」と、「各素点の上界」だけである。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{違う}：「丸めた量では等式が成り立たないので、そのズレを評価する」。
+\item \textbf{正しい}：「等式が成り立つ数について、各素点で上界を出す。等式があるので、上界の和は、負になれない」。
+\end{itemize}
+
+\textbf{主不等式が、ここから出る理由。}上界の和を、現実の形の仮定で計算すると（現実の形の証明の (3)、(4)）、主な項が打ち消し、$n\,m\cdot\mathrm{rem}$ が誤差の項で抑えられる（等式でなく「$\le$」になるのは、指数と、$F$ の有限素点の分を、素数についての和の上界で入れるから）。その勘定（当てはめた数での式）は、解釈~\ref{int:MI-fourparts}（Lean では、\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} の証明の最後の段）。\textbf{背理法で読むと}：$\mathrm{rem}$ が大きいと、上界が良すぎて、$W$ の、全素点での大きさの積が $1$ より小さくなり、矛盾する（格子の言葉では、短いベクトルが短すぎて、グラム行列式が、共体積の下界より小さくなる。\ref{sec:MI-picture}）。
+
+\textbf{精度を、別に証明する段は、無い。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 本当の値の和は、ちょうど $0$ なので、上界の取りこぼしの合計は、上界の和そのものに等しい。結論は、「取りこぼしの合計は、負になれない」と言っているだけで、どんな上界からでも出る。上界が粗ければ、出てくる不等式が弱くなるだけで、間違いにはならない。
+\item \textbf{精度に当たるのは、設計である}：大きな項（短い行の大きさと割り切れ方。$\mathrm{main}$ の二つの半分）が、同じ種類の素点の中で、$y$ と $F$ の間で、ちょうど打ち消し、長い行のずれ $\mathrm{rem}$ だけが残るように、作ってある（その条件は、解釈~\ref{int:MI-cancel-condition}）。
+\end{itemize}
+
+\textbf{何がアイディアで、何が設計か。}（パラメータを役目で分けた一覧は、解釈~\ref{int:MI-param-roles}。）
+\begin{itemize}[leftmargin=*,nosep]
+\item アイディア：積公式で、上界の和が負になれないことを使う（超越数論、ディオファントス近似で、古くからある型の議論）。
+\item 設計 1：上界を、鋭く取れる対象を作る（テータ持ち上げと jet。\ref{sec:lift-jet}）。
+\item 設計 2：上界の和の中に、素数の分布のずれ $\mathrm{rem}$ が残り、ほかが消えるように、重さとレベルを選ぶ（解釈~\ref{int:MI-fourparts}）。
+\item 設計 3：残る項が $m$ 倍になり、誤差は $m$ 倍にならないように、持ち上げを $m$ 本つなぐ（$1/m \approx x^{-1/2}$ の節約。\ref{sec:MI-m-deeper}）。
+\end{itemize}
+\end{interpretation}
+%% END 83T9
+
+\subsubsection{Lean に在るもの：四つの層}\label{sec:MI-abstract-lean}
+
+%% BLOCK id=AVXH kind=link topic=guide
+%%   basis=reading collated=snap-20261205-1
+この節の形の定理が、Lean に在る（\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean}）。Lean での重ねを「層」と呼ぶ（組み立ての「六つの段」（\ref{sec:MI-assembly}）とは別）。定理 C（以前の形）との関係は、解釈~\ref{int:MI-product-plan}。
+%% END AVXH
+
+%% BLOCK id=K6A8 kind=interp role=main topic=lean-layers
+%%   lean=nonneg_of_norm_le_of_sum_mul_log_le,neg_le_covolume_add_index_of_product_formula,mul_remainder_le_of_short_family,mul_totalRemainder_le_of_short_target_family,covolumeLe_of_normSqAt_le,AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds,star_inequality
+%%   uses=7GC9,F13Y,58Q1,91A1,WZ11 basis=lean-statement collated=snap-20261207-5
+\begin{interpretation}[Lean の四つの層と、抽象的な形の対応]\label{int:MI-lean-layers}
+話の軸（積公式の各項を、打ち消し合うように、上から評価する）は、Lean では、四つの層の重ねとして現れる。
+\begin{center}\small
+\begin{tabular}{@{}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
+\toprule
+層 & Lean の宣言 & 言っていること \\
+\midrule
+1 & \lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le} & 積公式の補題（補題~\ref{lem:C-rational}）：上界の和は、負になれない \\
+2 & \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} & 芯：$H = F(1)\cdot\det\mathrm{Gram}(y, z)$ に、層 1 を当てる \\
+3 & \lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} & 現実の形（定理~\ref{thm:MI-short-family}）：六つの項が、別々の仮定。$\mathrm{Main}$ が消え、利得は差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ だけが残る \\
+4 & \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family} & データへの当てはめ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{設定}：ひねり付きの格子の構造 \lean{TwistedLattice}。保型形式も、データも、出てこない。
+\item \textbf{層 2（芯）}：現実の形の証明の、積公式までの段（(1)〜(3)）。族 $y$ は、長さでなく、共体積 $c$ で受け取る。補うベクトル $z$（$n'$ 本。長さの二乗の対数の上界 $h$、分母の和の上界 $G'$）と、ひねりの族 $\xi$ を引数に取り、指数は $\xi_\iota$ でだけ仮定する。$F(1)$ の無限素点での指数と、素点ごとの指数の和の上界を $B$ とすると、結論は $-B \le c + 2\delta + n'(h + G')$（Lean では $G'$ も $G$ と書くが、利得の和 $\mathrm{Gain}$ とは別の数である）。部品は、一つの $\iota$ での評価（補題~\ref{lem:C-product}）と、積公式の補題（補題~\ref{lem:C-rational}）。
+\item \textbf{層 3（現実の形）}：主張は定理~\ref{thm:MI-short-family}（仮定の読み方は解釈~\ref{int:MI-short-family}）。Lean に固有の形：素数についての和は、有限集合 $U \supseteq S$ についての、一様な上界の形（和の上界 $A$、$c_{\mathrm{aux}}$ を仮定に取る）。証明は、$Z$ から基底に補い、族の長さを、アダマール（\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le}）で共体積に直して、芯に渡す（$B = -\mathrm{dim}\,\mathrm{Main} + \mathrm{Err} + A$）。最後の段で、$\mathrm{dim}\,\mathrm{Main} = n\,\mathrm{Main} + n'\,\mathrm{Main}$ と分け、$n'\,\mathrm{Main} \ge 0$ を捨てる。
+\item \textbf{体積の側}：族 $y$ は、出てこない。$F$ と、良いひねりの族について、(i) $F(\psi)\,Z(\psi) = F(1)\,Z(1)$、$F(1) \ne 0$、(ii) 無限素点での上界、(iii) 素点ごとの上界、(iv) それらの和の上界。抽象的な形の仮定 (H1)〜(H3) に当たる（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。当てはめの表と注、\ref{sec:MI-application}）。$F$ は、体積の側の定理が作り、当てはめが取り出して、格子の定理に渡す。補うベクトルの主張 (H6) は、\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}。
+\item \textbf{層 4（当てはめ）}：目標の格子に、体積の側、良いひねり、補助の形式を入れて、現実の形の定理を当てたもの。主不等式 \lean{star_inequality} は、これに、定理 A(a)、A(b)、B から作った族を渡し、誤差を比べる（\ref{sec:MI-check}）。
+\end{itemize}
+上界と下界が出会う所は、格子の定理（層 3）の証明の中に、見える。「$p$ で許される、すべてのひねりについて」という条件は、指数の側（定理 A(b) の結論、仮定 (H5$'$)）にだけ残る。
+
+\textbf{話の軸の形になっている所。}層 1 は、差を評価する形でなく、上界を足す形である。層 3 では、$y$、$z$、$F$ の、無限素点と有限素点の上界が、六つの仮定に分かれていて、何が消えるかが、仮定の形から読める（\ref{sec:MI-abstract-ideal} の表）。主不等式のファイルの冒頭の注釈にも、何が、どの補題で消えるかが、挙げてある。
+
+\textbf{外れている所。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$F$ の二つの上界は、別々に在るが、格子の定理の入口の形（(H2) と (H3) の和の上界 $A$）に合わせて、和にしてある}（どの宣言で、どう和にするかは、解釈~\ref{int:MI-F-sum}）。
+\item \textbf{細かい打ち消しは、積公式の層でなく、入力の定理の中で起きる。}定数 $c_1$、超過と $a\log p_N$、素数の和の主項（$\log x$、$\log x_1$）である（解釈~\ref{int:MI-fine}）。積公式の層で見えるのは、$\mathrm{main}$ と利得の二つだけである（解釈~\ref{int:MI-cancel}）。
+\item \textbf{最後の定理は、長い一本の証明である。}量を、証明の中で置きながら進むので、六つの項のどれを作っているかは、名前からは読めない。有限素点の側の言葉は、「素点 $p$ での上界」でなく、格子の指数と、小行列式のノルムである。
+\end{itemize}
+\end{interpretation}
+%% END K6A8
 
 \subsection{決着していないこと}\label{sec:MI-reading-guide}
 
@@ -2175,8 +2157,7 @@ $W = F(1)\,w(1) = F(\xi_\iota)\,w(\xi_\iota)$ を、無限素点では左の書�
 %%   basis=reading collated=snap-20261207-5
 \begin{interpretation}[この章の、決着していないこと]\label{int:MI-ch1-uncertain}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{何が消えて、何が残るかの表}（\ref{sec:MI-cancel-remain}）は、表の全体を、Lean の一つの補題として確かめたものではない（Lean で和にするのは、\lean{ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights} と、格子の定理~\ref{thm:MI-short-family}）。表は、誤差と $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ を省いた形で、$F$ の有限素点の欄は上界（以下）。行ごとの見方（①〜④）は、解釈~\ref{int:MI-fourparts}、\ref{int:MI-ell}、\ref{int:sfin-birth} を合わせた読みで、組み立ての式を言葉でまとめたもの。
-\item \textbf{「鋭さが要る」「何が設計されているか」}（\ref{sec:MI-tool}、\ref{sec:MI-cancel-remain}）は、書き手の読み（出どころ：質疑の整理、2026-12-04）。
+\item \textbf{「何が設計されているか」}（解釈~\ref{int:MI-productidea}）は、書き手の読み（出どころ：質疑の整理、2026-12-04）。
 \item \textbf{階乗の絵}（解釈~\ref{int:MI-allplaces}）は、大づかみの絵である。テイラー級数そのものは整でなく、階乗が、そのまま割り切れ方になるのではない。
 \item \textbf{格子の絵}（解釈~\ref{int:MI-lattice}）は、書き手の絵である。格子 $\Lambda$ は、Lean には無い。式の定数（グラム行列式の正規化、$\lesssim$ の中身）は、絵のために合わせたもの。
 \item \textbf{なぜ、部分空間で済ませないか}（解釈~\ref{int:MI-abstract-notes} の終わり）は、書き手の考えで、Lean で確かめたものではない。
@@ -2798,6 +2779,16 @@ jet の行列の積から、直接出るのは、大きさの合計 $\mathrm{Siz
 
 \section{当てはめと、六つの主張}\label{part:claims}
 
+%% BLOCK id=50M1 kind=box topic=certainty
+%%   basis=reading collated=snap-20261207-5
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{この章の確かさ（出どころと、読んだ範囲）。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{何が消えて、何が残るか}（\ref{sec:MI-cancel-remain}）の表の欄の式は、\ref{sec:MI-assembly} の解釈~\ref{int:MI-shortrows} による。根拠の補題は、等式 \lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}、\texttt{ThetaFunction.two\_mul\_sum\_gainAtPrime\_mul\_log}（private。\src{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean}）（$y$ の二つの欄）と、上界 \lean{AdmissibleData.chainReciprocalArchLogBound}、\lean{AdmissibleData.chainReciprocalLocalLogBound}（一般の定義 \lean{ThetaLift.chainReciprocalArchLogBound}、\lean{ThetaLift.chainReciprocalLocalLogBound} を、データに当てはめたもの）、\lean{sum_localPrimeSumTotal_mul_log_le}（$F$ の二つの欄）で、書き手は、これらの主張と定義を \texttt{grh-snapshot} で見た。図~\ref{fig:MI-sixterms} は、その表を絵にしたもの。表の、上界の和の式（$0 \le (n - \mathrm{dim})\,\mathrm{main} - n\,m\cdot\mathrm{rem} + \text{誤差}$）は、\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} の証明（芯に渡す上界と、最後の段）を読んで確かめた（2026-12-05）。
+\item \textbf{六つの項の注意}（\ref{sec:MI-product}）は、質問役のチャットが、芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} の証明を読んだもの。
+\item 決着していないことは、章の終わりの解釈~\ref{int:claims-uncertain} に、まとめた。
+\end{itemize}}}
+%% END 50M1
+
 \subsection{当てはめ：抽象的な形との対応}\label{sec:MI-application}
 
 %% BLOCK id=41BC kind=link topic=guide
@@ -2816,7 +2807,7 @@ $V$、$\mathrm{dim}$ & 目標の保型形式の空間 $\mathcal{T} = e_0\,\mathc
 $\mathrm{Tw}$ & $m$ 重のひねり $\mathrm{Tw}^{(m)}$（馴分岐の指標で、導手の素点で $\psi^n \ne 1$、$1 \le n \le m$） & 定義~\ref{def:C-twists} \\
 $T_\psi$、$W_\psi$ & ひねった、下の反復持ち上げ $\Theta_\psi$。行き先は、定値の空間 $Y_m$ の上の、$\psi$ のレベルと指標の形式 & 定義~\ref{def:lower}、\ref{def:twists} \\
 $\Lambda_{\psi,\iota}$ & $\iota$ で整な形式（値のゲージが $1$ 以下） & 定義~\ref{def:integral} \\
-$p$ で許される & $p \nmid \mathrm{N}Q$（$Q$ はひねりの導手の素点の集合） & \lean{AdmissibleData.targetTwistedLattice} \\
+$p$ で許される & $p \nmid q_\psi$（$q_\psi = \prod_{w \in Q}\mathrm{N}w$。$Q$ はひねりの導手の素点の集合。Lean では \texttt{p.Coprime ϑ.normQ}） & \lean{AdmissibleData.targetTwistedLattice} \\
 $\|\cdot\|_\sigma$ & 共役のノルム（二乗和のノルム） & 定義~\ref{def:norms} \\
 体積、指数 & $Z(\psi) = \det(\Theta_\psi^{*}\Theta_\psi)$、小行列式のノルム $N_{\iota,\psi}$ & 定義~\ref{def:C-volume}、\ref{def:index} \\
 \bottomrule
@@ -2826,7 +2817,7 @@ $\|\cdot\|_\sigma$ & 共役のノルム（二乗和のノルム） & 定義~\ref
 
 %% BLOCK id=EYAJ kind=table role=main topic=application
 %%   lean=totalRemainder,mainAmount,gainExponent,AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds,AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,span_setOf_normSqAt_projectedPoincare_le_eq_top,exists_few_translates_finrank_map_ge,exists_targetMinorCoordinates_projectedPoincare,AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds,mainAmount_nonneg
-%%   uses=Z3NR,M7ZS basis=lean-statement collated=snap-20261207-5
+%%   uses=F13Y,M7ZS basis=lean-statement collated=snap-20261207-5
 \begin{center}\footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
 \toprule
@@ -2870,12 +2861,12 @@ $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$ は、上の表の式（$\mathrm{gai
 
 %% BLOCK id=JRNL kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
-\noindent\textbf{Lean のファイル}：\src{NumberTheory/ProductFormula/RationalProductFormula.lean}、\src{NumberTheory/ProductFormula/ProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean}、\src{New/MainInequality/Application/VolumeProductFormula.lean}。上界の二つの定理（A(a)、A(b)）と、体積の下界、良いひねりが出会うのは、ここである（抽象的な形は \ref{sec:MI-abstract}、Lean の部品は \ref{sec:C-lattice}）。
+\noindent\textbf{Lean のファイル}：\src{NumberTheory/ProductFormula/RationalProductFormula.lean}、\src{NumberTheory/ProductFormula/ProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean}、\src{New/MainInequality/Application/VolumeProductFormula.lean}。上界の二つの定理（A(a)、A(b)）と、体積の下界、良いひねりが出会うのは、ここである（抽象的な形は \ref{sec:MI-abstract}、一つの $\iota$ での評価は補題~\ref{lem:C-product}）。
 %% END JRNL
 
 %% BLOCK id=M7ZS kind=interp role=main topic=one-number-W
 %%   uses=2VXT basis=reading collated=snap-20261205-1
-\begin{interpretation}[$W$ と、六つの項。なぜ、一つの数にするか]\label{int:MI-sixterms}\label{int:MI-product}\label{int:MI-product-why}
+\begin{interpretation}[$W$ と、六つの項。なぜ、一つの数にするか]\label{int:MI-sixterms}\label{int:MI-product}\label{int:MI-product-why}\label{int:C-whydefs}
 \textbf{測る数。}$y_1, \dots, y_n$ を、上界の側から来る族（短いベクトル）、$z_1, \dots, z_{n'}$ を、足りない分を補う補助の形式（$n' = \mathrm{dim} - n$）、$v = (y, z)$ とする。
 \[
   W \;=\; F(1)\cdot\det\bigl(\langle\Theta_1v_i, \Theta_1v_k\rangle\bigr) .
@@ -2901,11 +2892,7 @@ $F$、有限素点 & $F(\xi_\iota)$ の大きさ（$\iota$ のための良いひ
 \end{center}
 各欄の上界の式は、\ref{sec:MI-ground}（六つの項と、根拠の定理）の、項ごとの頭にある。六つを足すと、積公式で $0$ 以上。何が消えて、何が残るかは、\ref{sec:MI-cancel-remain}（図~\ref{fig:MI-sixterms}）。
 
-\textbf{二つの注意。}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$y$ と $z$ への分かれ方は、等式でなく、上界だけ。}グラム行列式には、$\langle y, z\rangle$ の交差の項があり、二つの積にはならない。無限素点では、$\det\mathrm{Gram}(y, z) \le (y \text{ の共体積})\cdot\prod\|z_i\|^2$。素点 $\iota$ では、$z$ の行が整（$\gamma$ 倍して）なので、$y$ の小行列式のノルムだけで抑える。上界の和だけが要るので、これで足りる。
-\item \textbf{$y$ の、有限素点の分は、二つの埋め込みで測る。}$\iota$ と、$\iota \circ$（複素共役）の両方の指数を掛けるので、$p^{2e_p}$。結論の $2\delta$ の $2$ は、ここから来る。
-\end{itemize}
+\textbf{注意：$y$ と $z$ への分かれ方は、等式でなく、上界だけ。}グラム行列式には、$\langle y, z\rangle$ の交差の項があり、二つの積にはならない。無限素点では、$\det\mathrm{Gram}(y, z) \le (y \text{ の共体積})\cdot\prod\|z_i\|^2$。素点 $\iota$ では、$z$ の行が整（$\gamma$ 倍して）なので、$y$ の小行列式のノルムだけで抑える（$y$ の指数は、二つの埋め込みで測るので $p^{2e_p}$。\ref{sec:MI-picture} の証明の (2)）。上界の和だけが要るので、これで足りる。
 \end{interpretation}
 %% END M7ZS
 
@@ -3225,7 +3212,7 @@ $\mathrm{main} \ge 0$ なので $(n - \mathrm{dim})\,\mathrm{main} \le 0$ は捨
 \item \textbf{③ 長い行のずれ $\to$ $-m\cdot\mathrm{rem}$（$y$ 一本あたり）。残る。欲しいもの。}無限素点に大きさ、有限素点に割り切れ方が残り、その差が $-m\cdot\mathrm{rem}$ になる：$s_{\mathrm{fin}}(a, \tau)$ は、有限素点（指数の定理。解釈~\ref{int:sfin-birth}）から、$s_{\mathrm{main}}$ は、無限素点（長さの定理の $s_\infty(a)$ を、$p_N$ で直したもの）から来る。$s_{\mathrm{main}}$ は、長い行を ② と ③ に分ける線である（解釈~\ref{int:MI-smain-where}）。どちらも、上界の側（$y$）の中の話で、体積の側（$F$）の図形には、長い行が無い。
 \item \textbf{④ 誤差。}丸め、持ち上げの費用、指数の損、$z$ の二つの欄、$\mathrm{Gain} - \widehat{\mathrm{Gain}}$ など。上から抑えるだけ。
 \item \textbf{どの部分も、無限素点と有限素点の両方を含む。}大きさ $s_\infty$ が無限素点の側、割り切れ方 $s_{\mathrm{fin}}$ が有限素点の側で、積公式に乗せるために、合わせてある。
-\item \textbf{$\mathrm{rem}$ は、二つの側の、釣り合いのずれである。}$\mathrm{rem}$ は、無限素点と有限素点の、どちらか一方から来るのではない。ふつうの階乗なら、大きさと割り切れ方が、ちょうど釣り合う（解釈~\ref{int:MI-allplaces} の階乗の絵）。ここでは、割り切れ方の上界に、類の条件と重さが付くので、\textbf{上界どうし}の釣り合いが、ずれる。そのずれが $\mathrm{rem}$ で、上界の和に残る。本当の値のずれではない。言い直すと：長い行の割り切れ方（有限素点）が、その大きさ（無限素点）が許すより、大きすぎると、積公式に反する。
+\item \textbf{$\mathrm{rem}$ は、二つの側の、釣り合いのずれである}（どちらか一方の素点から来るのではない）。階乗の絵（解釈~\ref{int:MI-allplaces}）の、上界どうしの釣り合いのずれが、上界の和に残る。
 \item 細かい打ち消し（$c_1$、超過、素数の和の主項）は、解釈~\ref{int:MI-fine}（\ref{sec:MI-assembly}）。格子の定理の入口では、同じ打ち消しを、$\mathrm{main}$ と利得 $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$ にまとめた形で見る（解釈~\ref{int:MI-cancel}）。
 \end{itemize}
 
@@ -3283,6 +3270,20 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 \end{interpretation}
 %% END AXNX
 
+%% BLOCK id=RSDC kind=interp role=summary topic=lean-cancel
+%%   lean=chainReciprocalArchLogBound,chainReciprocalLocalLogBound,liftReciprocalLocalLogBound,localPrimeSumTotal,ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights
+%%   uses=AXNX,WZ11 basis=lean-statement collated=snap-20261207-5
+\begin{interpretation}[$F$ の二つの上界と、格子の定理の入口：和にしてある]\label{int:MI-F-sum}
+無限素点の上界と、有限素点の上界は、Lean で別々に定義され、別々に証明されている。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{無限素点。}一般の定義 \lean{ThetaLift.chainReciprocalArchLogBound}（$m\cdot\mathrm{dim}\cdot(\text{比べの対数} + \text{ヘッケの対数})$）を、データに当てはめた \lean{AdmissibleData.chainReciprocalArchLogBound}（ヘッケの対数に $k\bigl(\cdots - \sum_\tau s_\infty(w(\tau))\bigr)$ を入れたもの。だから $-m\,k\,\mathrm{dim}\sum_\tau s_\infty(w(\tau))$ を含む）。
+\item \textbf{有限素点。}一般の定義 \lean{ThetaLift.chainReciprocalLocalLogBound}、\lean{ThetaLift.liftReciprocalLocalLogBound} を、データに当てはめた \lean{AdmissibleData.chainReciprocalLocalLogBound}（持ち上げ一本・一次元あたり $2k\,\mathrm{fin}_p\log p$ を含む。全体では $m\cdot\mathrm{dim}$ 倍。$\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$ は \lean{ThetaFunction.localPrimeSumTotal}。$p$ について足すと $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ 以下）。
+\item \textbf{和にする所。}最後の補題 \lean{ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights}（主不等式の道では、private の補題 \texttt{AdmissibleData.chainReciprocalArchLogBound\_add\_sum\_local\_le}（\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean}）が、これを呼ぶ）だけである。格子の定理~\ref{thm:MI-short-family} の入口の形（(H2) の $-\mathrm{dim}\,\mathrm{Main} + \mathrm{Err}$ と、(H3) の和の上界 $A$）に合わせるためで、$\mathrm{Err}$ は「無限素点の上界 $+\, \mathrm{dim}\cdot\mathrm{main}$」、$A$ は「全体 $- \mathrm{Err}$」と置く。
+\end{itemize}
+だから、$\mathrm{Err}$ も $A$ も、単独では大きく（$\mathrm{Err}$ は $-m\,k\,\mathrm{dim}\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ を含み、$A$ はそれを打ち消す正の項を含む）、小さいのは和 $\mathrm{Err} + A$ だけである（式は、当てはめの注の \ref{sec:MI-H2}。素点の種類ごとの打ち消しは、解釈~\ref{int:MI-shortrows}）。
+\end{interpretation}
+%% END RSDC
+
 %% BLOCK id=8D0U kind=interp role=summary topic=accounts
 %%   lean=directionAmount_sub_remainder_add_two_mul_sum_gain_eq uses=CPT5 basis=reading collated=snap-20261205-1
 \begin{interpretation}[長さの上界 $\ell$ は、この勘定を、書き直したもの]\label{int:MI-ell}
@@ -3292,6 +3293,18 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 \end{itemize}
 \end{interpretation}
 %% END 8D0U
+
+\subsection{決着していないこと}\label{sec:claims-open}
+
+%% BLOCK id=4E78 kind=box topic=open-points
+%%   basis=reading collated=snap-20261207-5
+\begin{interpretation}[この章の、決着していないこと]\label{int:claims-uncertain}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{何が消えて、何が残るかの表}（\ref{sec:MI-cancel-remain}）は、表の全体を、Lean の一つの補題として確かめたものではない（Lean で和にするのは、\lean{ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights} と、格子の定理~\ref{thm:MI-short-family}）。表は、誤差と $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ を省いた形で、$F$ の有限素点の欄は上界（以下）。行ごとの見方（①〜④）は、解釈~\ref{int:MI-fourparts}、\ref{int:MI-ell}、\ref{int:sfin-birth} を合わせた読みで、組み立ての式を言葉でまとめたもの。
+\item \textbf{「鋭さが要る」}（\ref{sec:MI-cancel-remain} の打ち消しの条件）は、書き手の読み（出どころ：質疑の整理、2026-12-04）。
+\end{itemize}
+\end{interpretation}
+%% END 4E78
 
 \section{テータ持ち上げたち}\label{part:tools}
 
@@ -4825,13 +4838,6 @@ Lean の本文は、段 (1)〜(3) を、\texttt{h\_span}・\texttt{hy\_short}、
 \end{interpretation}
 %% END T9B6
 
-%% BLOCK id=J4PR kind=interp role=summary topic=abstract-letters
-%%   uses=6ZT6,3YPE basis=lean-statement collated=snap-20261205-1
-\begin{interpretation}[素数についての和の読み方]
-$e_p$ は、有限個の素数（$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$）でだけ $0$ でないが、\textbf{体積の側の $\mathrm{Err}_p$ は、すべての素数で $0$ でない}（良いひねりの数に、$2^{-p}$ の項がある。定義~\ref{def:C-localexp}）。補うベクトルの $c_p$ が、どの素数で $0$ でないかは、確かめていない。だから、「有限個の $p$ を除いて $0$」とは仮定できない。Lean は、和の仮定を、「決まった有限集合 $S$ を含む、すべての有限集合 $U$ について、$\sum_{p \in U} \le$ 上界」の形で述べる（補題~\ref{lem:C-rational} の仮定 (3)）。抽象的な形も、この形で書いてある。
-\end{interpretation}
-%% END J4PR
-
 \subsubsection{不等式の評価の全体図}\label{sec:MI-estimates}
 
 %% BLOCK id=Q6UD kind=link topic=guide
@@ -6268,7 +6274,7 @@ $|\alpha(n)|\le1$、$u>0$ なら $|\theta_\alpha(u)|\le3e^{-u}/\sqrt u$（\lean{
 %% BLOCK id=Y72L kind=def topic=cd-mean-value
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[ヤコビ記号の係数の族]\label{def:cd-family}
-\leanhead{（名前の付いた定義は無い。主張の中の式 \lean{fun n ↦ α n * J(-v | ordCompl[2] n)}）}{NumberTheory/ClassField/Analytic/QuadraticTwist.lean:295 ほか}
+\leanhead{（名前の付いた定義は無い。主張の中の式 \lean{fun n ↦ α n * J(-v | ordCompl[2] n)}）}{NumberTheory/DirichletL/QuadraticTwist.lean:297}
 正の整数 $n$ の奇数部分を $n^\circ=n/2^{v_2(n)}$ とする。列 $\alpha:\mathbb{N}\to\mathbb{C}$ と自然数 $k$ に対し、列 $\alpha_k$ を
 \[
   \alpha_k(n)=\alpha(n)\Bigl(\frac{-k}{n^\circ}\Bigr)\quad(n\ge1),\qquad
@@ -6793,7 +6799,7 @@ $d_8=7$ では $\varepsilon_{d_8}=1$ である（経緯は、付録~\ref{sec:app
 %% BLOCK id=ESS2 kind=prose role=main topic=six-terms-grounds
 %%   lean=chainReciprocalLocalLogBound,localPrimeSumTotal,gain
 %%   uses=M7ZS,91A1,EYAJ basis=lean-statement collated=snap-20261207-5
-\noindent\textbf{一つの数 $W$ の、素点ごとの書き方。}無限素点 $\sigma$ では、ひねらない形 $F(1)\cdot\det\langle\Theta_1v, \Theta_1v\rangle$、有限素点 $\iota$（$p$ の上）では、$\iota$ のための良いひねり $\xi_\iota$ での形 $F(\xi_\iota)\cdot\det\langle\Theta_{\xi_\iota}v, \Theta_{\xi_\iota}v\rangle$ で測る（解釈~\ref{int:MI-product-why}）。素点 $\iota$ での $W$ の指数を $\beta_p$ と書くと（$|\iota(W)|_p \le p^{\beta_p}$）、足し算である（補題~\ref{lem:C-product}）：
+\noindent\textbf{一つの数 $W$ の、素点 $\iota$ での指数。}$W$ の素点ごとの書き方は、解釈~\ref{int:MI-product-why}。素点 $\iota$ での $W$ の指数を $\beta_p$ と書くと（$|\iota(W)|_p \le p^{\beta_p}$）、足し算である（補題~\ref{lem:C-product}）：
 \[
   \beta_p\log p \;=\; 2\,e_p\log p \;+\; n'\cdot\mathrm{aux}_p \;+\; \mathrm{chain}_p .
 \]
@@ -9009,7 +9015,7 @@ $\psi \in \mathrm{Tm}$、$\Psi$ を、条件 (d)（不変性）を満たす係�
 %%   lean=conjGrowth,sqrt_weylNormSq_schurJet_finHeisenbergOp_le_exp
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{theorem}[部品 2：行列一つの大きさ（jet の評価 ①）]\label{sub:thm:onekernel}\label{sub:thm:onekernelnat}
-\leanhead{\texttt{AdmissibleData.translateDatum\_mem\_conjGrowth}（ファイルの外に名前を出さない補題。\src{MainProof/UpperBound/ShortProjectedPoincareSpan/Growth.lean}）、\lean{ThetaLift.Kernel.conjGrowth}、\lean{sqrt_weylNormSq_schurJet_finHeisenbergOp_le_exp}}{AutomorphicTheory/ThetaLift/Kernels/KernelConjugateGrowth.lean:28、AutomorphicTheory/ThetaLift/Size/ChainSize.lean:63}
+\leanhead{\texttt{AdmissibleData.translateDatum\_mem\_conjGrowth}（ファイルの外に名前を出さない補題）、\lean{ThetaLift.Kernel.conjGrowth}、\lean{sqrt_weylNormSq_schurJet_finHeisenbergOp_le_exp}}{MainProof/UpperBound/ShortProjectedPoincareSpan/Growth.lean:108、AutomorphicTheory/ThetaLift/Kernels/KernelConjugateGrowth.lean:28、AutomorphicTheory/ThetaLift/Size/ChainSize.lean:63}
 $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$、$g \in G_j$、$g' \in G_{j+1}$、$\xi \in V_j$ について
 \[
   \bigl\|\sigma\bigl(\mathcal{J}_j(\omega(g, g')\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \;\le\; \exp(\gamma_j)\cdot\|\sigma(\xi)\| .
