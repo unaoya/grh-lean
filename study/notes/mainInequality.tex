@@ -7064,7 +7064,7 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$\mathrm{dim}/D_X \ge M^{(m-1
 \subsection{$F$ とは何か}\label{sec:F-what}
 
 \begin{interpretation}[$F$ とは何か。なぜ、比にするか]\label{int:MI-F-what}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、この章の補題と定義の主張（補題~\ref{lem:C-chaineq}、定理~\ref{thm:C-liftcost}、補題~\ref{lem:C-G}、定義~\ref{def:C-Fj}、\ref{def:C-F}）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 \lean{AdmissibleData.exists_isTriangle_standard} は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。}}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、この章の補題と定義の主張（補題~\ref{lem:C-chaineq}、定理~\ref{thm:C-liftcost}、解釈~\ref{lem:C-G}、定義~\ref{def:C-Fj}、\ref{def:C-F}）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 \lean{AdmissibleData.exists_isTriangle_standard} は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。}}
 
 \textbf{なぜ、ひねるか。}ひねらない体積の、$p$ 進の大きさは、抑えられない：$L$ 値の比や、射影の分母が、$p$ で、割れうるからである。そこで、素点 $\iota$ ごとに、それらが、$p$ で、ほとんど割れないひねり $\xi_\iota$ を選び、ひねった体積で評価する。無限素点は、ひねらないまま、測る。ひねった体積と、もとの体積をつなぐ補正が、$F$ である。
 
@@ -7313,7 +7313,7 @@ $\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 
 \begin{definition}[主な組の、正規化した逆数 $G$]\label{def:C-G}
 \leanhead{\texttt{untwistedNormMultiplier}（印 \texttt{snap-20261205-1} で消えた。比 $\mu$ の大きさは \lean{ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le} の主張に、式で入る）、\lean{AdmissibleData.mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{AutomorphicTheory/ThetaLift/PairLifts/UntwistedPairNorm.lean:78、MainProof/LowerBound/NormalizedChainVolume/TestFormPairings.lean:130、MainProof/Data/MainPairReciprocal.lean:40}
-$(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（\lean{CriticalPair.normalizedPairLift}）として
+$(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（一般の定義は \lean{ClassField.CriticalPair.normalizedPairLiftAtLevel}。レベルの素点と、生成元を引数に取る。主な組への当てはめは \lean{AdmissibleData.regularMainPairLift}）として
 \[
   G(\vartheta) \;=\; q_\vartheta^{\,n_z - 1}\cdot\frac{A\cdot c_0\,\bar{c}_0}{\|\varphi_\vartheta\|^{2}},
 \]
@@ -7324,8 +7324,9 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
 （前の版では、$\mu$ が \texttt{untwistedNormMultiplier}）。定理 C は、$c_0$ として、試験形式との対の係数（\lean{mainPairTestCoefficient}。存在定理から選んだ数）を取る。
 \end{definition}
 
-\begin{lemma}[$G$ の三つの性質]\label{lem:C-G}
-\leanhead{\lean{normalizedMainPairReciprocal_mul_ratio}、\lean{norm_map_normalizedMainPairReciprocal_one_le}、\lean{norm_padic_normalizedMainPairReciprocal_le}}{New/LowerBound/HeckeValues/MainPairReciprocal.lean:515、New/LowerBound/HeckeValues/MainPairReciprocal.lean:475、New/LowerBound/HeckeValues/MainPairReciprocal.lean:528}
+\begin{interpretation}[$G$ の三つの性質]\label{lem:C-G}
+（いまの Lean に、この三つを、$G$ について、この形で述べた宣言は無い。(1) は、一般の補題 \lean{ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio}（組、選んだ素点、生成元、係数 $c$ を引数に取る等式）。(2) は、データに当てはめた定理 \lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec}（交換の主な組と、真空の点の係数についてだけ。$0$ でないことと一緒に述べ、上界は、名前の付いた二つの量の差）と、その一般の形 \lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}。(3) は、一般の定理 \lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}（試験形式との対の不等式を、仮定に取る）で、データへの当てはめは、体積の側の出口の証明の中に在る。三つの Lean の主張そのものは、この節には、まだ書いていない。）
+
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{等式。}すべての $\vartheta \in \mathrm{Tw}$ で $G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
 \item \textbf{無限素点。}$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma$）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
@@ -7337,7 +7338,7 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
   |\iota(G(\vartheta))|_p \;\le\; \exp\bigl(\beta' + 2\rho + 2\,\mathrm{fin}_p\log p\bigr),\qquad \mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau) .
 \]
 \end{enumerate}
-\end{lemma}
+\end{interpretation}
 (2) のうち、$x^{33} + 8f - \sum_\tau s_\infty(w(\tau))$ は、$\mu$ の大きさ（\lean{ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le}）で、$s_\infty$ は jet の大きさ（\lean{jetSize}）。$\mu\cdot\|\varphi_1\|^2 = A$ は、すべての $\iota$ で整である（\lean{ClassField.CriticalPair.norm_map_integralAlgebraicPartAtLevel_le_one}。前の版の \texttt{norm\_padic\_untwistedNormMultiplier\_mul\_norm\_sq\_le\_one}）。(3) の $2\,\mathrm{fin}_p\log p$ は、試験形式との対が、$p$ で、$p^{\mathrm{fin}_p}$ までしか割れないこと（\lean{AdmissibleData.mainPairTestCoefficient_bounds}）を、$\iota$ と $\bar\iota$ で使った分である。$\mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ の二つの項は、(2) と (3) から、別々に出てくる。証明は、まだ読んでいない。
 
 \subsection{段 (6)：小さい持ち上げを、jet で測る}\label{sec:C-step6}
@@ -7407,7 +7408,7 @@ $\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\m
 \end{definition}
 
 \begin{definition}[持ち上げ一本の、正規化した逆体積 $F_j$]\label{def:C-Fj}
-\leanhead{\texttt{liftCompression}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{New.Data.comparisonOp_pairing_and_isOrthogonalToFalseLifts}）、\lean{normalizedHeckeValueReciprocal}、\lean{normalizedLiftVolumeReciprocal}}{New/LowerBound/ComparisonOperators/OperatorHeight.lean:516、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeReciprocals.lean:19、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:68}
+\leanhead{\texttt{liftCompression}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}）、\lean{normalizedHeckeValueReciprocal}、\lean{normalizedLiftVolumeReciprocal}}{New/LowerBound/ComparisonOperators/OperatorHeight.lean:516、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeReciprocals.lean:19、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:68}
 $1 \le j \le m$ とする。ひねり $\vartheta \in \mathrm{Tw}$ ごとの作用素 $U_\vartheta$（$V_j$ の上の形式の自己準同型）と、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw} \to \mathbb{C}$ について
 \begin{align*}
   H_j(\vartheta) &= q_\vartheta^{-e_j}\Bigl(\prod_aG_a(\vartheta)\cdot\prod_b\varrho_b(\vartheta)^{-1}\Bigr)^{2}, \\
@@ -7424,7 +7425,7 @@ $U$ を比較作用素（\texttt{IsComparisonOperator}（印 \texttt{snap-202612
 \[
   F_j(\vartheta)\cdot Z_j[\vartheta] \;=\; C_j\cdot\Bigl(\prod_aG_a(1)\Bigr)^{2\,\mathrm{dim}},
 \]
-$C_j \ne 0$ は、$\vartheta$ によらない数（\texttt{comparisonDet}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{New.Data.comparisonOp_pairing_and_isOrthogonalToFalseLifts}））。
+$C_j \ne 0$ は、$\vartheta$ によらない数（\texttt{comparisonDet}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}））。
 \item \textbf{無限素点。}$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\alpha \in \mathbb{R}$ について、$|\sigma(G_a(1))| \le e^{\alpha}$（$\forall\,a$）なら
 \[
   |\sigma(F_j(1))| \;\le\; \exp\Bigl(\mathrm{dim}\bigl(3fmb(\log b)^2 + k\,\alpha\bigr)\Bigr) .
