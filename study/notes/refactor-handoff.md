@@ -3500,6 +3500,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 主張の意味は変えない。使い手は `seesaw_identity` の一か所。署名の案は要らない（直した後の主張を、報告に貼ってほしい。文書の補題の `\leanhead` と照らす）。
 - 同じファイル・同じフォルダ（`ThetaLift/Seesaw/`）のほかの定理の主張にも、結論の頭の `let` と、`_` で始まる仮定が在れば、同じ直しを。
 
+### 主な組の逆数の二つの一般の定理の主張から `let` を外す（2026-12-07。文書役。利用者の了承（直せる所は依頼する）。`KeyTheorems/ChainVolume/HeckeValues/MainPairReciprocal.lean`・`KeyTheorems/ChainVolume/MainPairFiniteBounds.lean` の主張を、印 snap-20261207-4 で読んだ。Lean は動かしていない。持ち主は、監視が決める）
+
+- `ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio`：結論の頭に `let` が五つ（`level ψ`、`unram pair ψ`、`A`、`lift ψ`、`G ψ`）。結論は `G ϑ * p.ratio ϑ = G .one`。
+- `ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le`：結論の頭に `let` が二つ（`X`、`φ`）、三つの仮定が、その後ろに `→` で並ぶ（名前が無い）。
+- 直した後（6.3）：
+  - `level ψ`（選んだ素点の族と、ひねりの導手の素点から作るレベル）は、B が正方形の定理のために立てた共通の名前（`ThetaLift.twistLevelModulus` の元になる `LevelPlaces.ofFamilyAndFinset chosen ψ.Q (h_apart ψ)`）と同じ対象。**同じ名前の定義で書く**（無ければ、レベルそのものに名前を付ける）。
+  - `G ψ` は、数学の量として意味が在る（文書の「正規化した逆数 $G$」）。**名前の付いた一般の定義に**（引数は、二つの組、選んだ素点、生成元、係数、ひねり）。標準の側の `AdmissibleData.normalizedMainPairReciprocal` は、その当てはめの略記に。二つめの定理の結論の `testFormReciprocal (ϑ.normQ ^ (card n - 1)) A c φ` も、同じ形になるなら、同じ名前で。
+  - `A`・`lift ψ`・`X`・`φ` は、その場に書くか、上の定義の中に入れる。
+  - 二つめの定理の三つの仮定は、名前を付けて（`h_test`・`h_pairing`・`h_ratio`）、コロンの前の引数に。
+- 主張の意味は変えない。直した後の主張を、報告に貼ってほしい（文書の補題・定理の `\leanhead` と照らす）。急がない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
