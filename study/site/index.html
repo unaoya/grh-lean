@@ -15,6 +15,8 @@ h2 { font-size:1.1rem; margin:2.2rem 0 .6rem; padding-bottom:.3rem; border-botto
 p { margin:.6rem 0; }
 a { color:var(--link); }
 .lead { color:var(--muted); }
+.draft { border:2px solid #c0392b; border-radius:6px; padding:.8rem 1rem; margin:1.2rem 0; font-weight:700; }
+.draft span { display:block; font-weight:400; font-size:.95rem; }
 .note { background:var(--note); border:1px solid var(--line); border-radius:6px; padding:.8rem 1rem; margin:1.2rem 0; }
 ul { padding-left:1.2rem; margin:.4rem 0; }
 li { margin:.5rem 0; }
@@ -28,6 +30,8 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.92em; }
 <h1>grh-lean の読解ノート</h1>
 <p class="lead">Lean 4 で書かれた、ディリクレ L 関数の一般リーマン予想の形式化 <code>grh-lean</code>（上流コミット <code>72fead1</code> の二つの版）の構造を調べた読解資料。Claude（AI）と Naoya Umezaki（ZEN University, ZMC）による。</p>
 
+<div class="draft">書きかけです。<span>ここに在る文書は、まだ書いている途中のもので、毎日、書き換わる。同じ事柄の説明が二度出る所、証明の細部がまだ書かれていない所、内容を確かめていない所が残っている。</span></div>
+
 <div class="note">
 <p><strong>注意。</strong>grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない。ここにある資料は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。</p>
 <p>文章はすべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。</p>
@@ -36,7 +40,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.92em; }
 <h2>数学の解説（HTML と PDF）</h2>
 <p class="lead">HTML と PDF は、同じ TeX のソースから作っている。定理の番号は、両方で同じである。HTML は、セクションごとに 1 ページで、参照と Lean の宣言がリンクになっている。</p>
 <ul>
-<li>リーマン予想の証明：流れと、細部（<strong>いま書いている文書</strong>）：<a href="grhProof/">HTML</a>　／　<a href="notes/grhProof.pdf">PDF</a><span class="sub">2026-12-07 に、下の二つの文書を、一つにまとめた。第一部は、証明の大まかな流れ（主張、証明の概略、定義と、その意図）。第二部は、定理の証明の細部。話の軸：積公式の各項を、互いに打ち消し合うように上から評価する。打ち消されずに残るものが、主不等式である。まとめた直後で、ブロックを並べ直しただけの段階。同じ事柄の説明が、隣り合って二度出る所、「もう一つの文書」「第 III 部」など、まとめる前の言い方が、残っている。</span>
+<li>リーマン予想の証明：流れと、細部（<strong>いま書いている文書。書きかけ</strong>）：<a href="grhProof/">HTML</a>　／　<a href="notes/grhProof.pdf">PDF</a><span class="sub">2026-12-07 に、下の二つの文書を、一つにまとめた。第一部は、証明の大まかな流れ（主張、証明の概略、定義と、その意図）。第二部は、定理の証明の細部。話の軸：積公式の各項を、互いに打ち消し合うように上から評価する。打ち消されずに残るものが、主不等式である。まとめた直後で、ブロックを並べ直しただけの段階。同じ事柄の説明が、隣り合って二度出る所、「もう一つの文書」「第 III 部」など、まとめる前の言い方が、残っている。</span>
 <ul>
 <li><strong>第一部　証明の大まかな流れ</strong><span class="sub"><a href="grhProof/sec-error-term.html">1 誤差項とは何か</a>／<a href="grhProof/s-2.html">2 設定と主不等式</a>／<a href="grhProof/sec-main-to-rh.html">3 主不等式から、リーマン予想へ</a>／<a href="grhProof/part-assembly.html">4 不等式が出る仕組み</a>（積公式と抽象的な形、六つの項、六つの主張）／<a href="grhProof/part-stage.html">5 舞台：データ、空間、量</a>／<a href="grhProof/part-claims.html">6 当てはめと、六つの主張</a>／<a href="grhProof/part-tools.html">7 テータ持ち上げたち</a>／<a href="grhProof/part-design.html">8 辻褄を合わせるパラメータ</a>（終わりに、組み立て）</span></li>
 <li><strong>第二部　定理の証明の細部</strong><span class="sub"><a href="grhProof/sec-main-to-rh-proofs.html">9 主不等式から、リーマン予想へ：証明の細部</a>（窓の補題、データの存在、ラプラス変換と留数、ランダウの補題、素数 d の選び方を含む）／<a href="grhProof/sec-MI-ground.html">10 六つの項と、根拠の定理</a>／<a href="grhProof/sec-lift-assembly-details.html">11 持ち上げと、組み立ての細部</a>／<a href="grhProof/part-A.html">12 短いベクトルの長さ：定理 A(a)</a>／<a href="grhProof/part-Ab.html">13 短いベクトルの指数：定理 A(b)</a>／<a href="grhProof/part-B.html">14 短いベクトルが張ること：定理 B と、ポアンカレ写像</a>／<a href="grhProof/part-C.html">15 体積の逆数 F</a>／<a href="grhProof/part-twists.html">16 良いひねり</a>／<a href="grhProof/part-aux.html">17 補うベクトル：補助の形式</a></span></li>
