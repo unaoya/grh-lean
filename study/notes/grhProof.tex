@@ -3260,7 +3260,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \item 相手の素点 $\tau'$ の側に課す：$\pi_{E,p}$ を法とする。費用は、一つあたり $v_p$。
 \end{itemize}
 \textbf{安い方を選ぶ}ので、定義~\ref{def:predicted} の $\min\bigl(\tfrac{a_\tau}{p^e},\ a_{\tau'} + a'_{\tau'}\bigr)$、$\min\bigl(\tfrac{l_\tau}{p^e},\ l_{\tau'}\bigr)$ になる。$a'_\tau/p^e$ は、対を取るのに、いつも払う分。
-\item \textbf{$(x - w)_+$ の形。}$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$（和は $I_p = I_p^{\circ} \cap \{e \ge 1\}$ の上で、$e = 0$ を含まない。\lean{positivePartnerExponents}。$\gamma_p = \tfrac{1}{p-1} - v(\varpi)$ と、惰性・$p = d$・分解の三つの場合で一致することを、書き手が計算した。Lean の三つの場合の値は、\lean{ThetaFunction.gammaPrime_of_split} が $0$、\lean{ThetaFunction.gammaPrime_of_inert} が $p/(p^2-1)$、\lean{ThetaFunction.gammaPrime_self} が $1/(2d-2)$。級数の形の宣言は、Lean に無い）なので、利得 $\gamma_p\cdot B$ は、$e$ ごとに分けられる。一つの $e$ について、利得「$\tau$ の列の数 $/p^e$」から、控除の $\min$ を引くと、$x - \min(x, w) = (x - w)_+$ で
+\item \textbf{$(x - w)_+$ の形。}$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$（和は $I_p = I_p^{\circ} \cap \{e \ge 1\}$ の上で、$e = 0$ を含まない。\lean{positivePartnerExponents}。$\gamma_p = \tfrac{1}{p-1} - v(\varpi)$ と一致する。級数の形は、Lean の補題 \lean{ThetaFunction.hasSum_gammaPrime}（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。三つの場合の値は、\lean{ThetaFunction.gammaPrime_of_split} が $0$、\lean{ThetaFunction.gammaPrime_of_inert} が $p/(p^2-1)$、\lean{ThetaFunction.gammaPrime_self} が $1/(2d-2)$）なので、利得 $\gamma_p\cdot B$ は、$e$ ごとに分けられる。一つの $e$ について、利得「$\tau$ の列の数 $/p^e$」から、控除の $\min$ を引くと、$x - \min(x, w) = (x - w)_+$ で
 \[
   \mathrm{D}_p \;=\; v_p\sum_{e \in I_p}\sum_\tau\Bigl[\Bigl(\frac{a_\tau}{p^e} - a_{\tau'} - a'_{\tau'}\Bigr)_+ + \Bigl(\frac{l_\tau}{p^e} - l_{\tau'}\Bigr)_+ - \frac{a'_\tau}{p^e}\Bigr] \;-\; [p = d]\cdot(e = 0 \text{ の項})
 \]
