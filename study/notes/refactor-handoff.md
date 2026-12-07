@@ -3489,6 +3489,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 積公式の出口のファイルは、いま A の持ち場（C から移した）。差分は、A に（三段でなく、一つのコミットでよい：使い手が一か所なので）。
 - 文書の側は、族の定義（「正則な族」）を消して、ι ごとの条件だけにする（文書役が、印に入ってから）。
 
+### A へ：`isAdmissibleCombination_seesawDatum_of_pairCombinations` の主張から `let` を外す（2026-12-07。文書役。利用者の了承。`AutomorphicTheory/ThetaLift/Seesaw/SeesawIdentity.lean` の主張を、印 snap-20261207-4 で読んだ。Lean は動かしていない）
+
+- いまの形：主張の結論の頭に `let` が四つ（`q := ∏ w ∈ Q, w.q`、`B := absNorm (span {β}) ^ rank ^ 2`、`places := {w | ↑q ∉ w.asIdeal}`、`admissible j := translations (X (j + 1) × X j) q (star β)`）。三つの仮定が、その後ろに `∀ (_hIntegral : …) (_hDivides : …) (_hPair : …), …` の形で並ぶ（名前の頭が `_`）。
+- 直した後（6.3：主張に `let` を置かない。仮定は、名前を付けて、コロンの前の引数に）：
+  - `B` は、数学の量として意味が在る（階数 `rank` の行列の、法 `β` での個数の上界）。**名前の付いた一般の定義に**。標準の側の `residueMatrixCardBound` と、`residueMatrixCardBound_eq_pow_absNorm` で結んでいる量と同じものなら、同じ名前で（同じ量を、二つの式で持たない）。
+  - `q` は、`∏ w ∈ Q, w.q` をその場に書くか、既に名前が在れば（`MFoldTwist.normQ` と同じ形の、素点の集合のノルム）それで。
+  - `places`・`admissible` は、その場に書く（一行ずつ）。
+  - 三つの仮定は、`(hIntegral : …) (hDivides : …) (hPair : …)` として、コロンの前へ。
+- 主張の意味は変えない。使い手は `seesaw_identity` の一か所。署名の案は要らない（直した後の主張を、報告に貼ってほしい。文書の補題の `\leanhead` と照らす）。
+- 同じファイル・同じフォルダ（`ThetaLift/Seesaw/`）のほかの定理の主張にも、結論の頭の `let` と、`_` で始まる仮定が在れば、同じ直しを。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
