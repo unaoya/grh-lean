@@ -6451,8 +6451,20 @@ $Y_0$ は、$X_0$ に $z$ と $\varrho$ 個の双曲平面を足した空間で�
 \end{itemize}
 二つを結ぶのが \lean{Data.poincare_eq_poincareMap_comp} である（$D$ を取る。主張だけ読んだ）。
 
+\begin{definition}[ベッセル周期と、ポアンカレ写像]\label{def:PM-period-general}
+\leanhead{\lean{UnitaryGroups.Grading.besselPeriodOn}、\lean{AdmissibleData.poincareAt}}{AutomorphicTheory/ThetaLift/Weil/Periods、MainProof/Data/PoincareMap.lean:56}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $V$ をエルミート空間、$\mathsf{Y}$ を、$V$ の次数付け（定値の部分 $X$、弦の長さは奇数）、$A$ を、$X$ の上の代数的な形式の部分空間、$B$ を、$V$ の上の形式の部分空間、$g$ を無限素点の点、$t$ を線形形式とする。\textbf{ベッセル周期}は、$\varphi \in A$ について線形、$y \in B$ について共役線形な形式
+\[
+  \mathrm{Bes}_{g,t}(\varphi, y) \;=\; \int_{R}\mathcal{W}_{t,\varphi}(r)\;\overline{y\bigl(r\cdot(g, 1)\bigr)}\,dr
+\]
+（$R$ は $\mathsf{Y}$ のベッセル群、$\mathcal{W}_{t,\varphi}$ は $\varphi$ のベッセル関数）。
+\item \textbf{ポアンカレ写像} $\mathcal{P}_{g,t} : \mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)$ は、(1) を、$V = Y_0$、$A = \mathcal{A}_X$、$B = \mathcal{A}^{\mathrm{pr}}(Y_0)$ で取ったベッセル周期の、リースの表現：$\langle y, \mathcal{P}_{g,t}\varphi\rangle = \mathrm{Bes}_{g,t}(\varphi, y)$ の形で決まる写像である。
+\end{enumerate}
+\end{definition}
+
 \begin{interpretation}[ベッセル周期と、ポアンカレ写像（データの形）]\label{def:PM-period}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{UnitaryGroups.Grading.besselPeriodOn}、\lean{AdmissibleData.poincareAt}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定義~\ref{def:PM-period-general} の (1) を、源と行き先を $\mathcal{A}(X_0)$、$\mathcal{A}(Y_0)$ に固定して読んだ形。Lean の定義は、任意の部分空間 $A$、$B$ について述べてあり、データに固定したベッセル周期の定義は、いまの Lean に無い（ポアンカレ写像の定義の本体にだけ現れる）。(2) は、定義~\ref{def:PM-period-general} (2) と同じ。）
 
 $D$ をデータ、$\mathcal{A}(X_0)$ を源の形式の空間（\texttt{D.SourceForm}）、$\mathcal{A}(Y_0)$ を $Y_0$ の上の形式の空間（\texttt{D.PrincipalForm (D.spaceY 0)}。型は重さ \texttt{D.paramW} の離散系列、レベルは $J_M$）とする。$R_0(\mathbb{A})$ を $Y_0$ のベッセル群、$[R_0] = R_0(E)\backslash R_0(\mathbb{A})$ とし、その上の測度を $dr$（\texttt{besselMeasure}）とする。$g \in G_0(E_\infty)$ と、値の空間の上の線形形式 $t$ を取る。$\varphi \in \mathcal{A}(X_0)$ について、$R_0(\mathbb{A})$ の上の関数 $\mathcal{W}_\varphi = $ \texttt{sourceFn t φ} を
 \[
@@ -6479,7 +6491,7 @@ $\varphi \in \mathcal{A}(X_0)$、$y \in \mathcal{A}(Y_0)$ について
 \end{theorem}
 
 \begin{interpretation}[任意のレベルの形式との積分]\label{thm:PM-period-level}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{UnitaryGroups.Grading.integral_mul_besselRieszMap}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（一般の定理は、定理~\ref{thm:ss-poincare-general}（\lean{UnitaryGroups.Grading.integral_mul_besselRieszMap}）。それを、$V = Y_0$、$K = J_M$、$A = \mathcal{A}_X$ で使った形で、このとき $P = \mathcal{P}_{g,t}\varphi$ である。データに当てはめた宣言は、いまの Lean に無い。）
 
 $J \subset G_0(\mathbb{A}_f)$ を部分群で、$J_M/(J \cap J_M)$ が有限のものとする。$z$ を $G_0$ の上の形式で、型が $\mathcal{P}_{g,t}$ の値の型と共役であり、右から $J$ で不変なものとする。このとき
 \[
@@ -7437,8 +7449,17 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 
 $\Theta_\psi^{*}\Theta_\psi$ を、持ち上げ一本ずつの寄与に分解する。
 
+\begin{definition}[スカラーの比（$L$ 値の比の積）]\label{def:C-liftdet-general}
+\leanhead{\lean{ThetaLift.quotientRatio}}{KeyTheorems/ChainVolume}
+$(\chi_j)_j$ を指標の列、$\mathcal{M}$ を素点の集合、$t, i, j \in \mathbb{N}$、$\vartheta$ を $m$ 重のひねりとする。
+\[
+  \rho_{ij}(\vartheta) \;=\; \Lambda_t\bigl(\chi_j/\chi_i;\ \vartheta^{\,j-i}\bigr)
+\]
+（$\Lambda_t$ は、定義~\ref{def:C-lratio} の、$L$ 値の比の、$z = 1, \dots, t$ についての積。$\mathcal{M}$ と、$\vartheta^{\,j-i}$ の導手の素点で、オイラー因子を除く）。
+\end{definition}
+
 \begin{interpretation}[持ち上げ一本の体積、スカラーの比]\label{def:C-liftdet}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.quotientRatio}、\lean{AdmissibleData.goodLift}、\lean{AdmissibleData.untwistedLiftChar}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定義~\ref{def:C-liftdet-general} を、$\chi_j$ を、ひねらない持ち上げの指標、$\mathcal{M}$ を選んだ素点、$t$ をデータの $t$ で使ったもの。持ち上げ一本の体積 $Z_j$ に当たる、名前の付いた定義は、いまの Lean に無い（\texttt{singleLiftDeterminant} は消えた。Lean は、$\det$ のノルムの二乗を、その場に式で書く）。）
 
 $\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(u^{*}u)$。$u$ は、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi^{j}$）を、良い形式に制限したもの（構成は、ここでは書かない）。$0 \le i < j \le m$ について
 \[
@@ -7447,8 +7468,23 @@ $\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(
 $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\lean{AdmissibleData.untwistedLiftChar}）。
 \end{interpretation}
 
+\begin{lemma}[ラリスの積から、行列式の分解（一般の形）]\label{lem:C-chaineq-general}
+\leanhead{\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{ThetaLift.chainDeterminantFactor}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean}
+$I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$U$ を、次元が正の内積空間、$t \in I$ ごとに、線形写像 $f_t : U \to V_t$ と、段ごとの線形写像 $f_{t,i} : X_i \to Y_{t,i}$（$i < m$、$\dim X_i = \dim U$）、$U$ と $X_i$ の自己準同型 $S_{t,i}$、$R_{t,i}$、数 $c_t, q_t \in \mathbb{C}$、$a_i \in \mathbb{C}$ を取り、次を仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\langle f_tx, f_ty\rangle = c_t\,q_t^{\,m}\,\langle x, S_{t,m-1}\cdots S_{t,0}\,y\rangle$（ラリスの積の形）。
+\item $\langle f_{t,i}x, f_{t,i}y\rangle = a_i\,q_t\,\langle x, R_{t,i}\,y\rangle$、$\det R_{t,i} = \det S_{t,i}$。
+\item $|c_t| = \mathrm{N}_t^{\,e/2}\cdot\rho_t$（$\mathrm{N}_t \in \mathbb{N}$、$\rho_t \ge 0$、$e \in \mathbb{Z}$）で、$\mathrm{N}_{\mathsf{b}} = 1$、$\rho_{\mathsf{b}} = 1$。
+\item $f_{\mathsf{b}}$ と、すべての $f_{\mathsf{b},i}$ は単射。
+\end{enumerate}
+このとき、$C > 0$（$f_{\mathsf{b}}$ と $f_{\mathsf{b},i}$ から式で決まる数）について、すべての $t \in I$ で
+\[
+  \bigl|\det f_t\bigr|^2 \;=\; \bigl(C\cdot\mathrm{N}_t^{\,e/2}\cdot\rho_t\bigr)^{\dim U}\cdot\prod_{i<m}\bigl|\det f_{t,i}\bigr|^2 .
+\]
+\end{lemma}
+
 \begin{interpretation}[分解の等式]\label{lem:C-chaineq}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（補題~\ref{lem:C-chaineq-general} を、$I$ を $m$ 重のひねりの集合、$\mathsf{b} = 1$、$\mathrm{N}_\vartheta = q_\vartheta$、$\rho_\vartheta = \prod_{i<j}\rho_{ij}(\vartheta)$、$f_\vartheta = \Theta_\vartheta$、$f_{\vartheta,i}$ を段の持ち上げ、で使った形。Lean では、$C$ は、存在でなく、式で与えた数で、$e$ は、仮定の引数である。当てはめは、体積の逆数の等式の証明の中（名前を外に出さない補題）で行い、下の形の宣言は、いまの Lean に無い。）
 
 実数 $C > 0$ と整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
 \[
@@ -7466,8 +7502,24 @@ $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\le
 と定める。$r_e(1) = 1$ なので $F(1) = \prod_jF_j(1)$。
 \end{definition}
 
+\begin{lemma}[分解から、ひねりによらない積（代数）]\label{lem:C-chainF-eq}
+\leanhead{\lean{Finset.inv_pow_mul_prod_mul_eq_of_factorization}}{KeyTheorems/ChainVolume}
+$\mathbb{K}$ を体、$s$ を有限集合、$C \in \mathbb{K}$、$d \in \mathbb{N}$、$t$ ごとに $q_t, V_t \in \mathbb{K}$ と、$i \in s$ ごとに $R_{t,i}, A_{t,i} \in \mathbb{K}$、$B_i \in \mathbb{K}$ を取る。$V_t = (C\,q_t)^{d}\prod_{i \in s}A_{t,i}$、$V_t \ne 0$、$R_{t,i}A_{t,i} = B_i$（$\forall\,t$、$i \in s$）なら、すべての $t$、$t_0$ で
+\[
+  \Bigl(q_t^{-d}\prod_{i \in s}R_{t,i}\Bigr)V_t \;=\; \Bigl(q_{t_0}^{-d}\prod_{i \in s}R_{t_0,i}\Bigr)V_{t_0} .
+\]
+\end{lemma}
+
+\begin{lemma}[鎖の、正規化した逆体積の大きさ（段の上界から）]\label{lem:C-chainF-norm}
+\leanhead{\lean{ThetaLift.norm_map_normalizedChainVolumeReciprocal_le}、\lean{ThetaLift.normalizedChainVolumeReciprocal}、\lean{ThetaLift.chainNormQRatioFactor}}{KeyTheorems/ChainVolume/ChainVolumeBounds.lean}
+$\sigma : \mathbb{C} \to \mathbb{K}$ を、ノルムの付いた体への環の準同型、$\vartheta$ をひねり、$F(\vartheta)$ を、鎖の、正規化した逆体積、$F_j(\vartheta^{\,j})$ を、段 $j$ の、正規化した逆体積、$r(\vartheta)$ を、鎖のスカラーの因子（導手のノルムの冪と、$\rho_{ij}$ の積）とする。$\|\sigma(r(\vartheta)^{-1})\| \le e^{\beta}$、$\|\sigma(F_j(\vartheta^{\,j}))\| \le e^{a_j}$（$1 \le j \le m$）なら
+\[
+  \|\sigma(F(\vartheta))\| \;\le\; \exp\Bigl(\dim U\cdot\beta + \sum_{j=1}^{m}a_j\Bigr) .
+\]
+\end{lemma}
+
 \begin{interpretation}[$F$ の三つの性質]\label{lem:C-chainF}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{Finset.inv_pow_mul_prod_mul_eq_of_factorization}、\lean{ThetaLift.norm_map_normalizedChainVolumeReciprocal_le}、\lean{ThetaLift.normalizedChainVolumeReciprocal_eq_prod_of_factor_eq_one}、\lean{ThetaLift.chainNormQRatioFactor_one_of_ratioProd_eq_one}、\lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection}、\lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（補題~\ref{lem:C-chainF-eq}、\ref{lem:C-chainF-norm} を、$F$ について、まとめて読んだ形。(1) は、補題~\ref{lem:C-chainF-eq} を、体積の逆数の等式の証明の中で使ったもの。(2) は、補題~\ref{lem:C-chainF-norm} の、$\vartheta = 1$、$\beta = 0$、$a_j = \alpha$ の場合。(3) の、「段の上界を仮定に取る」形の公開の宣言は、いまの Lean に無い：公開の宣言 \lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection} は、段の上界を、射影の分母・整であること・直交・主な因子の上界から出す形である。三つを束ねた定理は、一般の形 \lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis} と、データでの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。）
 
 $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -7830,8 +7882,17 @@ $\mathcal{A}(Y_m)$ のうち $\Theta_1$ の像が入る空間は、類の代表�
 \]
 \end{definition}
 
+\begin{definition}[座標の格子、小行列式のノルム]\label{def:C-index-general}
+\leanhead{\lean{ProductFormula.coordinateLattice}、\lean{ProductFormula.coordinateLattice_mem_iff}、\lean{ProductFormula.coordinateMinorNorm}、\lean{Matrix.maximalMinorNorm}}{NumberTheory/ProductFormula/CoordinateMinors.lean:25}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\mathcal{V}$ を複素ベクトル空間、$J$ を有限集合、$c = (c_j)_{j \in J} : \mathcal{V} \to \mathbb{C}^J$ を線形写像、$x = (x_i)_{i \in I}$ を $\mathcal{V}$ の元の族とする。
+\[
+  \Lambda_\iota(c) = \{\eta \in \mathcal{V} : |\iota(c_j(\eta))|_p \le 1\ (\forall\,j)\},\qquad
+  N_\iota(c; x) \;=\; \max_{e : I \to J}\Bigl|\iota\Bigl(\det\bigl(c_{e(k)}(x_i)\bigr)_{i,k \in I}\Bigr)\Bigr|_p .
+\]
+\end{definition}
+
 \begin{interpretation}[$\iota$ と $\psi$ での、小行列式のノルム（解釈~\ref{def:index} の再掲）]\label{def:C-index}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ProductFormula.coordinateLattice}、\lean{ProductFormula.coordinateMinorNorm}、\lean{Matrix.maximalMinorNorm}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定義~\ref{def:C-index-general} を、$\mathcal{V} = \mathcal{A}(Y_m)_\psi$、$x_i = \Theta_\psi y_i$ で使ったもの。ひねり $\psi$ を添字にした記号 $N_{\iota,\psi}$ に当たる定義は、いまの Lean に無い（\texttt{targetIndexNorm} は消えた）。）
 
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$ とする。$\mathcal{A}(Y_m)_\psi$ を $\Theta_\psi$ の行き先の空間、$\Lambda_{\psi,\iota}$ を、その中の、$\iota$ で整な形式の加群とする。$J$ を有限集合、$c = (c_j)_{j \in J} : \mathcal{A}(Y_m)_\psi \to \mathbb{C}^J$ を線形写像、$y = (y_i)_{i \le n}$ を $\mathcal{T}$ の元の族とする。
 \[
@@ -8104,8 +8165,25 @@ $(\rho_p)$、$(\pi_p)$、$(d_p)$ を、定義~\ref{def:C-localexp} の数とす�
 \end{theorem}
 \noindent 定理は、$\iota$ を一つ決めた形で述べてある。正則な族（定義~\ref{def:C-regular}）が存在することは、これと同値である：$\iota$ ごとに $\tau$ を一つ選べば族になり、族からは、$\xi_\iota$ が取れる（\lean{ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise}）。(2) の条件は、Lean では、$\iota$・ひねり・$j$ を引数にした一つの名前 \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt} で、体積の側の出口（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。\ref{sec:stateC}）の仮定にも、同じ名前で現れる。
 
+\begin{lemma}[素数についての和（三つの補題）]\label{lem:C-sums-general}
+\leanhead{\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le}、\lean{GoodTwists.Selmer.inverseRatioLogSumBound}、\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le}、\lean{GoodTwists.Selmer.sum_projectionPairingLogAtPrime_le}}{KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean}
+$T$ を、素数の有限集合とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 二つの数 $p_0$、$p_1$ と、素数ごとの数 $\mathrm{ram}_p \ge 0$ について、$\sum_{p \in T}\mathrm{ram}_p\log p \le 2$ なら
+\[
+  \sum_{p \in T}\bigl(4\,v_p(p_{i(p)} - 1) + \mathrm{ram}_p\bigr)\log p \;\le\; 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2 .
+\]
+\item 射影の分母の上界 $c_p$ について
+\[
+  \sum_{p \in T}c_p\log p \;\le\; 4f\cdot\Bigl(c_{\mathrm{tame}}\log M + 3\cdot10^5\,\frac{m}{k}\log C_{\mathrm{crys}}\Bigr) + A\log N_{\mathrm{GL}} + t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) + 2(1 + 2t),
+\]
+$c_{\mathrm{tame}}$ は、馴分岐の型の損の係数（\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le} の引数）。
+\item 素数ごとの数 $\pi_p \ge 0$ と $h \in \mathbb{N}$ について、$\sum_{p \in T}\pi_p\log p \le \beta$ なら、$\sum_{p \in T}\bigl(\pi_p + v_p(h)\bigr)\log p \le \beta + \log h$。
+\end{enumerate}
+\end{lemma}
+
 \begin{interpretation}[素数についての和]\label{lem:C-sums}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le}、\lean{GoodTwists.Selmer.inverseRatioLogSumBound}、\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le}、\lean{GoodTwists.Selmer.sum_projectionPairingLogAtPrime_le}、\lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（補題~\ref{lem:C-sums-general} を、データの数で読んだ形。違いが二つ在る。(ア) $\rho_p$ の和には、補題~\ref{lem:C-sums-general} (1) の仮定（$\sum_p\mathrm{ram}_p\log p \le 2$）が要る。下の主張には、書いていない。(イ) 下の $\Pi$ の第一項 $4\cdot10^6f\tfrac{m}{k}(b\log M + \log C_{\mathrm{crys}})$ は、補題~\ref{lem:C-sums-general} (2) の第一項を、上から丸めた形で、いまの Lean の、どの宣言の右辺とも一致しない。Lean で、和をデータの大きさと比べる所は \lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}。）
 
 素数のすべての有限集合 $U$ について
 \begin{align*}
@@ -8498,8 +8576,18 @@ $0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
 \end{enumerate}
 \end{definition}
 
+\begin{theorem}[補助の形式が張ることと、スカラーの、$\iota$ での大きさ]\label{thm:C-aux-lean}
+\leanhead{\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}、\lean{ThetaLift.HasAuxiliaryLiftBounds}、\lean{ThetaLift.auxiliaryFormLogNormSqBound}}{MainProof/LowerBound/SpanningAuxiliaryForms.lean:253}
+$\xi = (\xi_\iota)_\iota$ を、$m$ 重のひねりの族とし、すべての $\iota$ で、$\xi_\iota$ は、$\iota$ で、比が $\rho_p$ 以下（定義~\ref{def:C-smallratios}）とする。このとき、$\gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$ があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item すべての $\vartheta$ で $\gamma(\vartheta) \ne 0$。
+\item 補助の形式（$\Theta_\vartheta$、定数 $1$、$\gamma$ について、$p \nmid q_\vartheta$ のすべての $\iota$ と $\vartheta$ で、$\gamma(\vartheta)$ 倍した持ち上げが整で、すべての $\sigma$ で、ひねらない持ち上げのノルムの二乗が $e^{b_{\mathrm{aux}}}$ 以下の形式。\lean{ThetaLift.HasAuxiliaryLiftBounds}）は、$\mathcal{T}$ を張る。
+\item すべての $\iota$ で、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le e^{c_p\log p}$（$c_p$ は、定義~\ref{def:C-errors} の $b_\gamma$ の、素数ごとの項）。
+\end{enumerate}
+\end{theorem}
+
 \begin{interpretation}[補助の形式が張る]\label{thm:C-aux}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}、\lean{ThetaLift.HasAuxiliaryLiftBounds}、\lean{ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:C-aux-lean} と、形が違う。いまの公開の定理は、良いひねりの族についての仮定を取り、$|\gamma|^{-2}$ の、$\iota$ での評価を結論に含む。下の主張に在る、$\gamma(1) = 1$ と、$|\gamma(\vartheta)|$ の式は、補助の形式の出口のファイルの中の、名前を外に出さない段にだけ在る。）
 
 整数 $e$ と、数 $\gamma(\psi) \ne 0$（$\psi \in \mathrm{Tw}^{(m)}$）があって
 \[
@@ -8528,8 +8616,16 @@ $b_{\mathrm{aux}}$ の $x^{99}$ は (5)、$x^{202}b^2$ は (1)(4) から。分�
 \textbf{体積の側との、道具の対応。}どちらも、「定値でない空間を通る持ち上げを、恒等式で、定値の空間につなぐ」型で、ひねりによる定数が、$L$ 値の比として出て、良いひねりで抑える。違うのは、要る精度である：体積の側は、主項が上界と一致する、鋭い値が要るので、内積公式と jet。補うベクトルは、張ればよいので、周期と、短い基底。U$(n + 1)$ から $U(n)$ への制限が、深いレベルで張ること（(2)）に、先行する結果が在るかは、確かめていない。
 \end{interpretation}
 
+\begin{lemma}[$L$ 値の比の積の逆数の、一つの $\iota$ での大きさ（一般の形）]\label{lem:C-auxheight-general}
+\leanhead{\lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le}}{NumberTheory/ClassField/NumberTheory/Twists/LValues}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s$ を有限集合、$\vartheta$ を指標、$i \in s$ ごとに、指標 $\nu_i$ と $n_i, z_i \in \mathbb{N}$、$\mathcal{M}$ を素点の集合、$Q$ を素点の有限集合、$e \in \mathbb{Z}$ とする。$p \nmid \prod_{w \in Q}\mathrm{N}w$ で、$i \in s$、$1 \le k \le z_i$ について、$\bigl|\iota\bigl(\varrho(\nu_i, k; \vartheta^{n_i})^{-1}\bigr)\bigr|_p \le e^{a_{i,k}}$ なら
+\[
+  \Bigl|\iota\Bigl(\Bigl(\bigl(\textstyle\prod_{w \in Q}\mathrm{N}w\bigr)^{e/2}\prod_{i \in s}\Lambda_{z_i}\bigl(\nu_i; \vartheta^{n_i}\bigr)\Bigr)^{-1}\Bigr)\Bigr|_p \;\le\; \exp\Bigl(\sum_{i \in s}\sum_{k=1}^{z_i}a_{i,k}\Bigr) .
+\]
+\end{lemma}
+
 \begin{interpretation}[分岐した比の積の逆数の、一つの $\iota$ での大きさ]\label{lem:C-auxheight}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le}、\lean{ClassField.IsRamifiedRatio}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（補題~\ref{lem:C-auxheight-general} を、$a_{i,k} = \rho$、$z_i = t$ で使った形。分岐した組の比についての仮定から、補題の仮定へは、\lean{ClassField.CriticalPair.norm_padic_inv_lValueNormRatio_le_of_lowerPoint} で移す。当てはめは、\lean{ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product} の証明の中の一段で、下の形の宣言は、いまの Lean に無い。）
 
 $(R_a)_{a \in s}$ を、分岐した比（$\rho_{ij}$、$\tau_{ij}$ のように、分岐した組の $L$ 値の比 $t$ 個の積で書ける $\mathrm{Tw}^{(m)}$ の関数。\lean{IsRamifiedRatio}）の有限族、$e \in \mathbb{Z}$ とする。$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$、$\rho \ge 0$ について、すべての $j$、$s' \in \{\pm1\}$、分岐した組 $(\nu, z)$ で $\bigl|\iota\bigl(\varrho(\nu, z; \psi^{\,j}, s')^{-1}\bigr)\bigr|_p \le e^{\rho}$ なら
 \[
