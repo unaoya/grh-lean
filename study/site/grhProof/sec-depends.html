@@ -143,8 +143,8 @@
 <p><span class="anchor" id="sec:nonvanishing-points"></span></p>
 <p><span class="math inline">\(L\)</span> 関数の非零性の事実を、弱い方から三つに分ける（書き手の知識による標準の整理。この文書では、Lean でも文献でも確かめていない）。</p>
 <ul>
-<li><p>① 一点での非零性 <span class="math inline">\(L(1,\chi)\ne0\)</span>（主指標でない <span class="math inline">\(\chi\)</span>）。ディリクレの算術級数定理（<span class="math inline">\(\sum_{p\equiv\mathfrak{c}}\log p/p=\infty\)</span>）の要。実の指標は係数の非負性から、ほかの指標は<span class="math inline">\(1\)</span> の少し右の実軸の点での 3-4-1 の不等式から出る。</p></li>
-<li><p>② 直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性：<span class="math inline">\(\operatorname{Re}s=1\)</span> のどの点 <span class="math inline">\(s\)</span> でも <span class="math inline">\(L(s,\chi)\ne0\)</span>（<span class="math inline">\(s\ne1\)</span> の点を含む）。誤差項なしの算術級数の素数定理 <span class="math inline">\(\Psi(x;q,\mathfrak{c})\sim x/\varphi(q)\)</span> と同値。</p></li>
+<li><p>① 一点での非零性 <span class="math inline">\(L(1,\chi)\ne0\)</span>（主指標でない <span class="math inline">\(\chi\)</span>）。ディリクレの算術級数定理（<span class="math inline">\(\sum_{p\equiv\mathfrak{a}}\log p/p=\infty\)</span>）の要。実の指標は係数の非負性から、ほかの指標は<span class="math inline">\(1\)</span> の少し右の実軸の点での 3-4-1 の不等式から出る。</p></li>
+<li><p>② 直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性：<span class="math inline">\(\operatorname{Re}s=1\)</span> のどの点 <span class="math inline">\(s\)</span> でも <span class="math inline">\(L(s,\chi)\ne0\)</span>（<span class="math inline">\(s\ne1\)</span> の点を含む）。誤差項なしの算術級数の素数定理 <span class="math inline">\(\Psi(x;q,\mathfrak{a})\sim x/\varphi(q)\)</span> と同値。</p></li>
 <li><p>③ 直線の少し左までの非零性（古典的な零点の無い領域）。誤差項つきの素数定理（ジーゲル–ウォルフィッツの形）に当たる。</p></li>
 </ul>
 <p><span class="math inline">\(\operatorname{Re}s&gt;1\)</span> での非零性（オイラー積）は、これらとは別で、どの段でも使う。<strong>結論</strong>：照合の版で、最後の定理が、主不等式のほかに、数学として使う非零性は、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> のオイラー積と、①（<span class="math inline">\(s=1\)</span> の一点）だけである。②、③ は、議論として、どこでも使わない（下の表。証明を読んで、当てている点を判定した）。最後の定理の結論（<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非零性）は ② も ③ も含むので、入力は ①、出力は ③ より強い、という形になる。</p>
