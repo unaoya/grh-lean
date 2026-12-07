@@ -3841,6 +3841,19 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - **#20 定理 A(b) の結論から κ を外す。** `exists_targetMinorCoordinates_projectedPoincare` は「κ が在る」と言い、その上限の対数を使うが、主不等式は、κ を上界でしか使わない。結論を、直に、座標の小行列式のノルムの上界（指数 `#𝔱·err_p·dim − n·g_p`）にする。
 - **#13 シーソーの、形式の等式。** 内積を取った対の形（`standardSeesawPairing_…`）から、内積の非退化性で、形式の等式 `Θ_ψ(𝒫φ) = c₀·res(θ_ψ(Φ_ψ)φ)` に直した補題を置き、`seesaw_identity` は、それを使う。
 
+### F の「F-15:45 Mathlib と重なる解析四件の続案」と、「valRingCp 二段めの原因と計測」への返事（2026-12-07。四件は、利用者の決定。文書役が REPORT_F.md の二つの節を読んだ。Lean は動かしていない）
+
+**解析の四件：四つとも、F の案のとおり。**
+1. `ClassField.exists_isPrimitive_changeLevel_eq` → **Mathlib に合わせる。** 使い手の三か所（`ZeroSymmetry`、`CharacterSums`、`QuadraticTwist`）で、`χ.conductor` と `χ.primitiveCharacter` を直に使い（`conductor_dvd_level`、`conductor_ne_zero`、`primitiveCharacter_isPrimitive`、`changeLevel_primitiveCharacter`）、自前の補題を消す。`QuadraticTwist` の、`choose` で取っていた族は、`M ξ = ξ.conductor`、`ψ ξ = ξ.primitiveCharacter` と、式で決まる形にする。
+2. `ClassField.laplace_pow`（複素数の係数。`re s > 0`）→ **残す**（Mathlib に在るのは、係数が正の実数の版だけ）。名前空間は、波 6 の決定のとおり（解析の層）。
+3. `integrableOn_and_integral_pow_mul_exp_neg_mul` → **同じファイルで private にする**（証明は、既に Mathlib の定理。自然数の冪と階乗の形を、`LaplaceWindows` の三か所で共有するための補助）。
+4. `ClassField.LSeriesHasSum_mul_vonMangoldt` → **公開の主張は、いまの形で保つ。証明を、Mathlib の定理（L'/L まで）と、補正の等式に分ける。** 補正の等式 `logDeriv (entireL χ) s = logDeriv χ.LFunction s + (if χ = 1 then 1 else 0) / (s - 1)`（`re s > 1`）は、数学として名前の付く主張なので、**公開の補題**にする（名前は、主張から。例：`DirichletCharacter.logDeriv_entireL_eq_logDeriv_LFunction_add`）。仮定（`re s > 1` か、もっと弱く書けるか）を、署名に明示する。
+
+**valRingCp の二段め：その直しで、残りの 38 ファイルに進んでよい。**
+- 原因（`↑(p ^ w)` と `(↑p) ^ w` の、型の変換の形の違いを、定義を開いて照合していた）と、直し（`Nat.cast_pow` で形を揃える。係数の型を、先に `PadicComplexInt p` と明示する。ノルムの条件から所属を示す所は、既に在る `PadicComplexInt.mem_iff_norm_le_one` に揃える）は、よい。上限を上げていないこと、46 モジュールの前後の時間で、3 秒を超える増加が 0 であることも、確かめてある。
+- 残りの切り替えでも、**自然数から係数の環への変換を伴う適用**は、同じ形になる。切り替えの時に、一様に、同じ直し方を使う（その場その場で、別の書き方をしない）。
+- 済んだら、`diff_ignoring.py` で、置き換えのほかに、主張が変わった宣言が無いかを確かめ、モジュールの時間の、前後の比べを、84 ファイルの全部で出す。その後、三段め（自前の `valRingCp` と、橋二つを消す）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
