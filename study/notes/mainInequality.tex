@@ -3763,7 +3763,7 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \lean{MatrixAlgebra.exists_few_translates_finrank_map_ge}（\src{Foundations/LinearAlgebra/TheoremB.lean:33}） & ほぼ等長（誤差 $\epsilon$）と二次モーメントから、$t$ があって $\#t\cdot\dim S \le \tfrac52\bigl(1 + \log(16\epsilon)^{-1}\bigr)\dim$、$(1 - 16\epsilon)\dim - \#t(\dim S - \dim U)$ は、$s \in t$ の像の和の次元以下 & \lean{MatrixAlgebra.hasSmallPreimageFinrank_of_second_moment}、\lean{MatrixAlgebra.HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range}、\lean{MatrixAlgebra.finrank_biSup_range_le} & \\[2pt]
 \lean{MatrixAlgebra.HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range}（\src{Foundations/LinearAlgebra/FewTranslates.lean:271}） & 貪欲に選ぶ：$\#t\cdot\dim V \le \tfrac52(1 + \log(16\epsilon)^{-1})\dim W$、$(1 - 16\epsilon)\dim W$ は、像の和の次元以下 & \lean{MatrixAlgebra.HasSmallPreimageFinrank.exists_codim_le_max} & 注釈：Welch 1974（二次モーメントからの階数の評価）、Wolsey 1982（貪欲な被覆） \\[2pt]
 \lean{MatrixAlgebra.hasSmallPreimageFinrank_of_second_moment}（\src{Foundations/LinearAlgebra/FewTranslates.lean:93}。証明は冒頭だけ） & 二次モーメントから、逆像の次元が小さい（$\tfrac32\epsilon$） & \lean{MatrixAlgebra.sq_sum_hilbertSchmidtNorm_orthoProj_comp_le} & 同上 \\[2pt]
-\lean{AdmissibleData.isNearIsometry_projectedScaledPoincare}（\src{New/BesselPoincare/NearIsometry.lean:66}） & $e_0 \circ \mathcal{P}$ は、誤差 $b^{-6} + 4b^{-4}$ で、ほぼ等長 & \lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}、\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare} & \\[2pt]
+\lean{AdmissibleData.isNearIsometry_projectedScaledPoincare}（\src{New/BesselPoincare/NearIsometry.lean:66}） & $e_0 \circ \mathcal{P}$ は、誤差 $\varepsilon_{\mathrm{sp}}$（定義~\ref{def:B-error}。一般の定理が出すのは $b^{-6} + 4b^{-4}$）で、ほぼ等長 & \lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}、\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare} & \\[2pt]
 \lean{PoincareMap.BesselSeriesData.rank_mul_secondMoment_le_of_card_mul_degree_mass}（\src{New/MainInequality/Application/SecondMoment.lean:86}） & 二次モーメント：$\mathrm{dim}\cdot\sum_s\|L^*\rho(s)L\|_{\mathrm{HS}}^2 \le \#\bar{\mathsf G}\cdot\frac{1 + 4b^{-4}}{1 - b^{-4}}\cdot(\dim)^2$ & \lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} & \\[2pt]
 \lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare}（\src{KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean:50}） & ベッセル周期で作ったポアンカレ写像は、振幅の区画を持つ & \lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare}（主張も見ていない） & \\[2pt]
 \lean{AdmissibleData.le_finrank_ramifiedSourceForm}（\src{MainProof/Data/SourceForms.lean:127}） & 分岐した源の空間 $\mathcal{A}_X^{\mathrm{ram}}$ の余次元は小さい（不足 $4\,\mathrm{dim}/b^2$ の半分の出どころ） & & \\
@@ -5792,22 +5792,32 @@ $U \subset V$ を部分空間、$t \subset \Theta$ を有限集合とすると
 
 
 \begin{definition}[定数倍したポアンカレ写像]\label{def:B-scaled}
-\leanhead{\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.scaledPoincare}、\lean{targetDim_mul_sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/Map.lean:73、New/MainInequality/Application/SecondMoment.lean:86}
+\leanhead{\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.scaledPoincare}}{KeyTheorems/PoincareMap/Map.lean:73}
 $P = c\cdot\mathcal{P}\circ(\text{座標})^{-1}$。$c = (\mathrm{vol}(J)\,\nu)^{-1/2} > 0$ は、$P$ がほぼ等長になるように選んだ定数（$J$ はレベル、$\nu$ は充填データの数。定義は、これから書く）。
 \end{definition}
 
 \begin{theorem}[ほぼ等長]\label{thm:B-isometry}
-\leanhead{\lean{Data.isNearIsometry_e₀_comp_scaledPoincare}}{New/BesselPoincare/NearIsometry.lean:66}
-$\rho(e_0)\circ P$ は、誤差 $b^{-6} + 4\,b^{-4}$ でほぼ等長である。
+\leanhead{\lean{AdmissibleData.isNearIsometry_projectedScaledPoincare}、\lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_goodIdempotents_comp}、\lean{PoincareMap.BesselSeriesData.spanningError}、\lean{PoincareMap.BesselSeriesData.nearIsometryError}}{MainProof/MainInequality/PoincareSpanningInputs.lean、KeyTheorems/PoincareMap/BesselPoincare/NearIsometry.lean}
+$\rho(e_0)\circ P$ は、誤差 $\varepsilon_{\mathrm{sp}}$（定義~\ref{def:B-error}。$\varepsilon_{\mathrm{sp}} = \max\bigl(b^{-6} + 4\,b^{-4},\ \mathrm{sm}(b) - 1\bigr)$、$\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$）でほぼ等長である。
 \end{theorem}
+\noindent 充填データの上の一般の定理（\lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_goodIdempotents_comp}）が出す誤差は、$b^{-6} + 4b^{-4}$ である。当てはめの定理は、それを、二次モーメントの側の誤差 $\mathrm{sm}(b) - 1$ との大きい方 $\varepsilon_{\mathrm{sp}}$ に上げた形で述べる。定理 B の線形代数（定理~\ref{int:B-nodata}）が、二つの入力に、同じ一つの $\varepsilon$ を取るからである。
 
 \begin{theorem}[二次モーメント]\label{thm:B-moment}
-\leanhead{\lean{Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le}}{New/MainInequality/Application/SecondMoment.lean:86}
+\leanhead{\lean{PoincareMap.BesselSeriesData.rank_mul_secondMoment_le_of_card_mul_degree_mass}}{KeyTheorems/PoincareMap/TranslatedSecondMoment.lean:28}
+$\Gamma$ を有限群、$\rho$ を $\Gamma$ の有限次元の内積空間 $T$ での表現、$L$ を、源の座標の空間（次元 $D_X$）から $T$ への線形写像、$n_0 \in \mathbb{N}$、$\varepsilon \in \mathbb{R}$ とする。次の三つを仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $n_0 \le \#\Gamma\cdot\deg\cdot\mathrm{mass}_r$。
+\item $\displaystyle\sum_{s \in \Gamma}\|L^*\rho(s)L\|_{\mathrm{HS}}^2 \le \mathrm{sm}(b)\cdot\frac{D_X^{2}}{\deg\cdot\mathrm{mass}_r}$（右辺は、Lean では $\mathrm{sm}(b)$ と主な二次モーメント \lean{BesselSeriesData.mainSecondMoment} の積）。
+\item $\mathrm{sm}(b) - 1 \le \varepsilon$。
+\end{enumerate}
+このとき
 \[
-  \mathrm{dim}\cdot\sum_{s \in \bar{\mathsf G}}\|P^*\rho(s)P\|_{\mathrm{HS}}^2 \;\le\; \#\bar{\mathsf G}\cdot\frac{1 + 4\,b^{-4}}{1 - b^{-4}}\,(\dim\mathcal{A}_X)^2 .
+  n_0\cdot\sum_{s \in \Gamma}\|L^*\rho(s)L\|_{\mathrm{HS}}^2 \;\le\; \#\Gamma\cdot(1 + \varepsilon)\,D_X^{2} .
 \]
 \end{theorem}
-どちらも、ポアンカレ級数の内積を、項の和に展開して評価する（主項と、残りの項）。証明は、ポアンカレ写像のまとまりの中の、充填データの上の一般の定理（データによらない。全体の 97\%）と、その当てはめでできている。誤差は、丸める前の形である。一般の形（充填データの上の定理）は、\ref{part:PM} に書く。
+\noindent 当てはめでは、$\Gamma = \bar{\mathsf G}$、$L = P$、$n_0 = \mathrm{dim}$、$\varepsilon = \varepsilon_{\mathrm{sp}}$ を入れる。仮定 (1)(2) は、補題~\ref{lem:MI-dims} の (2)(3) である。当てはめた形は、名前の付いた定理ではなく、定理 B の当てはめ（\lean{AdmissibleData.exists_independent_short_projectedPoincare_translates}）の証明の中の一段である。
+
+ほぼ等長と、仮定 (2) の二次モーメントの上界は、どちらも、ポアンカレ級数の内積を、項の和に展開して評価する（主項と、残りの項）。証明は、ポアンカレ写像のまとまりの中の、充填データの上の一般の定理（データによらない。全体の 97\%）と、その当てはめでできている。誤差は、丸める前の形である。一般の形（充填データの上の定理）は、\ref{part:PM} に書く。
 
 \begin{interpretation}[書いていて分かったこと]\label{int:B-notes}
 \begin{itemize}[leftmargin=*,nosep]
@@ -6831,7 +6841,7 @@ $J$ と局所の評価 & 主項（篩、ジーゲルの段）、二次モーメ�
 \paragraph{大きさと割り切れ方が分かっている形式は、$\mathcal{P}_s$ の像だけである。}定理 A は、整で短い源の形式 $\varphi$ の像 $\mathcal{P}_s\varphi$ について、大きさ（A(a)）と指数（A(b)）を与える。一つの $s$ の像の次元は、$\dim\mathcal{A}_X$ 以下である。
 
 \begin{lemma}[源と目標の次元]\label{lem:MI-dims}
-\leanhead{\lean{BesselSeriesData.sourceDim}、\lean{BesselSeriesData.finrank_source_eq_sourceDim}、\lean{targetDim_le_card_mul_besselDegree_mul_mass}、\lean{finrank_principalForm_spaceW}、\lean{BesselSeriesData.mainSecondMoment}、\lean{sum_hilbertSchmidtNorm_scaledPoincare_sq_le}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:529、KeyTheorems/PoincareMap/NearIsometry.lean:112、New/MainInequality/Application/SecondMoment.lean:35、MainProof/MainInequality/MainInequality/PoincareSpan.lean:186、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:539、New/MainInequality/Application/SecondMoment.lean:61}
+\leanhead{\lean{BesselSeriesData.sourceDim}、\lean{BesselSeriesData.finrank_source_eq_sourceDim}、\lean{targetDim_le_card_mul_besselDegree_mul_mass}、\lean{finrank_principalForm_spaceW}、\lean{BesselSeriesData.mainSecondMoment}、\lean{PoincareMap.BesselSeriesData.sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:529、KeyTheorems/PoincareMap/NearIsometry.lean:112、New/MainInequality/Application/SecondMoment.lean:35、MainProof/MainInequality/MainInequality/PoincareSpan.lean:186、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:539、New/MainInequality/Application/SecondMoment.lean:61}
 $\mathrm{Cl}_X$ を、源の群 $U(X_0)$ の、源のレベルについての類の集合、$I_X$ を、無限素点ごとのベッセル系の座標の添字の組の集合とする。$\deg$ を、無限素点ごとのベッセル系の次数の積、$\mathrm{mass}_r$ を、階数 $r$ の定値の種の質量とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $D_X := \dim\mathcal{A}_X = \#\mathrm{Cl}_X\cdot\#I_X$。
@@ -6843,6 +6853,7 @@ $\mathrm{Cl}_X$ を、源の群 $U(X_0)$ の、源のレベルについての類
 $\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$。
 \end{enumerate}
 \end{lemma}
+\noindent (3) の Lean の定理（\lean{PoincareMap.BesselSeriesData.sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv}）は、一般の形である：充填データ $S$、有限群 $\Gamma$ と、$S$ の剰余の群からの同型、$\Gamma$ のユニタリな表現 $\rho$、振幅のブロックを持つ写像 $L$ について、同じ不等式を言う。データへの当てはめ（$\Gamma = \bar{\mathsf G}$、$L = P$）は、定理 B の当てはめのファイルの中の、名前を外に出さない補題である。
 (2) と (3) を掛けると、定理~\ref{thm:B-moment} の形 $\mathrm{dim}\sum_s\|P^*sP\|^2 \le \#\bar{\mathsf G}\cdot\mathrm{sm}(b)\cdot D_X^2$ になる（$\deg\cdot\mathrm{mass}_r$ が消える。Lean の \lean{PoincareMap.BesselSeriesData.rank_mul_secondMoment_le_of_card_mul_degree_mass}）。
 
 \begin{interpretation}[一つの像では埋まらず、平行移動すると埋まる理由]\label{int:MI-translates}
