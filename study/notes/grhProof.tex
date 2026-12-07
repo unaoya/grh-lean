@@ -2798,7 +2798,7 @@ $g \in G_\infty(Y_0)$、$l \in V_0^{\vee}$、$\lambda \in \mathbb{C}^\times$、$
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{定義と定理の環境（ラリスの内積公式、類と核の行列、反復持ち上げと係数、jet の評価、素数ごとの数）のほかは、読み（解釈）と、表である。}環境の主張は、Lean と照らした。ラリスの内積公式は既知の結果で、Lean の証明は読んでいない。jet の評価の証明（定理~\ref{thm:jetsize}、\ref{thm:jetdiv}）は、読んでいない（コードの調査の報告で、筋だけ知っている）。損の部品と損（定義~\ref{def:err-parts}、\ref{def:err-p}）、ゲージを $c$ 倍以下にする集合（定義~\ref{def:raises}）は、書き手が Lean の定義を読んで書いた（2026-12-07）。
 \item \textbf{集めて並べたもの}（この章のために、新しく Lean を読んではいない）：持ち上げの全体像の表（\ref{sec:lifts-overview}。空間は定義~\ref{def:MI-spaces}、\ref{def:C-auxspaces}。持ち上げの役目は \ref{sec:C-flow}。データの欄は、質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」。Lean の定義と説明文を読んで作ったもの）を、形を変えて写したもの。次数と符号は、定義の式から、手で数えたもの）。
-\item \textbf{持ち上げから jet へ}（\ref{sec:lift-jet}）：出どころは、質疑の整理（2026-12-04。同じ文書）を、書き手が読んで、まとめたもの。代数的保型形式の数学は、標準の事実（Gross 1999「Algebraic modular forms」、Borel–Harish-Chandra）。Lean との対応は、主張と注釈による：Lean の定義と説明文（\textsf{ThetaLift/Weil}、\textsf{CompactLift/DefiniteThetaLift}、\textsf{ThetaFunction/Weil}、\textsf{JetNormalForm}、\textsf{TightFrames}、\textsf{VacuumData}）。「重さの成分を取り出すこと $=$ 多項式の微分を当てること」の理由と、CM 点が出る理由（解釈~\ref{int:lift-to-theta} の (4)(5)）も、定義と説明文までで、証明は読んでいない。
+\item \textbf{持ち上げから jet へ}（\ref{sec:lift-jet}）：出どころは、質疑の整理（2026-12-04。同じ文書）を、書き手が読んで、まとめたもの。代数的保型形式の数学は、標準の事実（Gross 1999「Algebraic modular forms」、Borel–Harish-Chandra）。Lean との対応は、主張と注釈による：Lean の定義と説明文（\textsf{AutomorphicTheory/ThetaLift/Weil}、\textsf{AutomorphicTheory/ThetaLift/Weil/CompactLift/DefiniteThetaLift.lean}、\textsf{AutomorphicTheory/ThetaFunction/Weil}、\textsf{JetNormalForm}、\textsf{TightFrames}、\textsf{VacuumData}）。「重さの成分を取り出すこと $=$ 多項式の微分を当てること」の理由と、CM 点が出る理由（解釈~\ref{int:lift-to-theta} の (4)(5)）も、定義と説明文までで、証明は読んでいない。
 \item \textbf{なぜ、その入力に決めるか}（\ref{sec:lifts-data}）：2026-12-04 の調査。Lean の主張と注釈を読み、一部は証明も読んだ。段ごとに足す列の本数は、調査の手の計算。
 \item \textbf{jet の評価}（\ref{sec:jet}）：出口の主張と、それを述べるのに要る定義だけを書く。「箱の利得 $-$ 控除」の形は、定義の本文と注釈を読んだ。定理 A(a) での当てはめの数と、仕組みは、調査の報告による。上の列で $\pi_M$ と $\bar\pi_M$ が噛み合うこと（解釈~\ref{int:jet}）：割り切れ方の当てはめは、主張と証明を読んだ調査（2026-12-04）。「なぜ、共役か」は、定理の注釈と平行移動の定義からの読みで、指数の計算を一行ずつ追ってはいない。核の定義は、書き手も読んだ。
 \item \textbf{$s_{\mathrm{fin}}$ が生まれる場所}（解釈~\ref{int:sfin-birth}）：Lean の証明を読む調査二つ（2026-12-04）の報告による。「証明を読んだ」は、調査の報告の区別による：上界の側の段 (2)〜(5)、$2$ の出どころ、分解する素数、シューア行列の成分から小行列式の積へは、証明を読んだ調査による。$-\nu$ のマイナスが複素共役から来ること（(2)）も、証明を読んだ調査による。書き手自身が Lean と照らしたのは、正規形の定義（\lean{HasNormalForm}）と、割り切れ方の式の言い換え（\lean{predictedDivisibility_eq_posPart}）である。$\log(M/\Omega)$ の出どころとチョウラ・セルバーグ（解釈~\ref{int:jet-measures}）：主張を読んだ調査による（\lean{CMLattice.chowla_selberg} の証明は冒頭まで）。書き手は、挙げた宣言の主張を \texttt{grh-snapshot} で見た。
@@ -3249,7 +3249,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \[
   F(\varpi z) \;=\; W\cdot\exp\Bigl(c_\varpi\sum_{e \in I_p^{\circ}}\sum_{j \ge 0}\lambda_{ej}\,\Gamma_e^{\,p^j}\Bigr),\qquad c_\varpi = \frac{\varpi^{p+1}}{p},\qquad \Gamma_e = \sum_{(\tau, i)}z_{\tau,i}^{\,p^e}\,z_{\tau',i},\qquad \tau' = \mathrm{pl}(-p^e)\,\tau .
 \]
-$\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならすべての $e \ge 0$、$\chi_K(p) = -1$ なら奇数の $e$。$\varpi$ は、$p$ の上の素元 $\pi_{E,p}$ の、決まった冪根で、付値は $v(\varpi) = v_p/(q_p - 1)$（$q_p$ は $\pi_{E,p}$ の剰余体の位数で、惰性なら $p^2$、ほかは $p$。値は、惰性なら $\tfrac{1}{p^2 - 1}$、$p = d$ なら $\tfrac{1}{2p - 2}$。$v_p = v(\pi_{E,p})$ は $\pi_{E,p}$ の付値で、$p = d$ で $\tfrac12$、ほかは $1$。\lean{piPrimeValuation}。定義~\ref{def:primenumbers} (1) の $v_p$ と同じもの）。この $\varpi$（$p$ 進の冪根）は、テータ関数のテイラー級数の変数の尺度 $\varpi_{\mathrm{jet}}$（定義~\ref{def:jetmatrix}。周期から決まる複素数）とは、別のものである。$\Gamma_e$ は、素点 $\tau$ の変数の $p^e$ 乗と、\textbf{相手の素点} $\tau'$ の変数を、掛けたもの。テイラー級数 $F$ そのものは、整ではない。正規形は、CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、割り切れ方の定理（定理~\ref{thm:jetdiv}）は、これに頼り、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では、形式群は \textsf{AutomorphicTheory/ThetaFunction/CM/FormalGroup}（4 ファイル）、正規形の定義 \lean{HasNormalForm} は \textsf{AutomorphicTheory/ThetaFunction/General/CouplingNormalForm.lean}、テータ積の正規形 \lean{hasNormalForm_atRoot} は \textsf{ThetaProducts/NormalForm.lean} にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{AutomorphicTheory/ThetaFunction/JetNormalForm.lean}）、\lean{norm_jet_minorProd_le_of_charges_factorialLoss}（\textsf{JetEstimates/Divisibility/MinorJetDivisibility.lean}）、\lean{norm_schurJet_jetSeries_le_of_charges_factorialLoss}（\textsf{JetEstimates/Divisibility/VacuumJetBounds.lean}）を通って入る（階乗の損を丸めない形。損を丸めた版は、使い手が無く、印 \texttt{snap-20261207-7} で消えた）。この文書では、正規形の主張も証明も書いていない。
+$\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならすべての $e \ge 0$、$\chi_K(p) = -1$ なら奇数の $e$。$\varpi$ は、$p$ の上の素元 $\pi_{E,p}$ の、決まった冪根で、付値は $v(\varpi) = v_p/(q_p - 1)$（$q_p$ は $\pi_{E,p}$ の剰余体の位数で、惰性なら $p^2$、ほかは $p$。値は、惰性なら $\tfrac{1}{p^2 - 1}$、$p = d$ なら $\tfrac{1}{2p - 2}$。$v_p = v(\pi_{E,p})$ は $\pi_{E,p}$ の付値で、$p = d$ で $\tfrac12$、ほかは $1$。\lean{piPrimeValuation}。定義~\ref{def:primenumbers} (1) の $v_p$ と同じもの）。この $\varpi$（$p$ 進の冪根）は、テータ関数のテイラー級数の変数の尺度 $\varpi_{\mathrm{jet}}$（定義~\ref{def:jetmatrix}。周期から決まる複素数）とは、別のものである。$\Gamma_e$ は、素点 $\tau$ の変数の $p^e$ 乗と、\textbf{相手の素点} $\tau'$ の変数を、掛けたもの。テイラー級数 $F$ そのものは、整ではない。正規形は、CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、割り切れ方の定理（定理~\ref{thm:jetdiv}）は、これに頼り、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では、形式群は \textsf{AutomorphicTheory/ThetaFunction/CM/FormalGroup}（4 ファイル）、正規形の定義 \lean{HasNormalForm} は \textsf{AutomorphicTheory/ThetaFunction/General/CouplingNormalForm.lean}、テータ積の正規形 \lean{hasNormalForm_atRoot} は \textsf{AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean} にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{AutomorphicTheory/ThetaFunction/JetNormalForm.lean}）、\lean{norm_jet_minorProd_le_of_charges_factorialLoss}（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/MinorJetDivisibility.lean}）、\lean{norm_schurJet_jetSeries_le_of_charges_factorialLoss}（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/VacuumJetBounds.lean}）を通って入る（階乗の損を丸めない形。損を丸めた版は、使い手が無く、印 \texttt{snap-20261207-7} で消えた）。この文書では、正規形の主張も証明も書いていない。
 \item \textbf{相手の素点が $\mathrm{pl}(-p^e)\tau$ である理由。}合同 $\tau(\alpha)^{p^e} \equiv \overline{\tau'(\alpha)} \pmod{\pi_{E,p}}$（$\alpha \in \mathcal{O}_E$。\lean{norm_pow_sub_conj_partner_le}）。フロベニウスの $p^e$ 乗と、複素共役を合わせたものが、類 $-p^e$ の作用になる。成り立つのは、$\chi_K(p)^e = -1$ のとき（と、$p = d$ のとき）で、これが $I_p^{\circ}$ の条件である。
 \textbf{マイナスは、複素共役から来る。}タイトな枠の一次式 $\mathbf{v}^\dagger z = \sum_c\overline{\tau(\mathbf{v}_c)}\,z_{\tau,c}$ の係数は $\overline{\tau(\mathbf{v})}$ である。積 $(\mathbf{v}^\dagger z)^{p^e}\cdot(\mathbf{v}^\dagger z)$ を、分解の恒等式で $\Gamma_e$ にまとめるには、$\overline{\tau(y)}^{\,p^e} \equiv \tau'(y) \pmod{\pi_{E,p}}$ が要る（\lean{norm_conj_pow_sub_partner_le}）。$\tau'$ に当たる $E$ の自己同型は、フロベニウス$^e$（$\zeta \mapsto \zeta^{p^e}$。$p$ が惰性で $e$ が奇数なら $\sqrt{-d} \mapsto -\sqrt{-d}$）と、複素共役（$\zeta \mapsto \zeta^{-1}$、$\sqrt{-d} \mapsto -\sqrt{-d}$）の合成で、$\zeta \mapsto \zeta^{-p^e}$。$\sqrt{-d}$ の符号が二度反転して戻るので、$K$ を固定し、$\mathrm{Gal}(E/K) = (\mathbb{Z}/q_1)^\times$ の元 $-p^e$ になる（\lean{reducePiPrime_galOfPartner_star_eq_pow}。証明は \lean{forall_map_galOfPlaceInt_eq_pow_iff} を、複素共役について使う）。$e$ が偶数のときや、分解する $p$ では、合成が $K$ を固定しないので、$I_p$ は奇数の $e$ に限られる。$p = d$ では $\sqrt{-d} \equiv 0 \pmod{\pi_{E,p}}$ で、符号の条件は自動的に満たされる。CM 型の向きは、素点を $(\mathbb{Z}/q_1)^\times$ と同一視する所に入るだけで、符号の原因ではない。Lean の定義は \lean{CyclotomicTower.Parameters.partner}（$\tau' = \mathrm{pl}(-p^e)\,\tau$）。
 \item \textbf{変数を取り替えて、$\exp$ を整にする。}$\exp$ は、障害である。変数の一次の置き換え $z = z(s)$（新しい方向は、行に合同式を課す、行の基本変形で作る）で、要るすべての $e$ について、$\Gamma_e(z(s)) \equiv 0 \pmod{\pi_{E,p}}$ となるようにする。$v(c_\varpi\,\pi_{E,p}) = \tfrac{1}{p-1}$ なので、$\exp$ の因子が整になり、$G(s) = F(\varpi\,z(s))$ が、要る次数 $B$（箱の数）まで、整になる。
@@ -4353,7 +4353,7 @@ $\xi = (\xi_\iota)_\iota$ を、$\mathrm{Tw}^{(m)}$ の元の族（素数 $p$ �
 %%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[射影の分母、主な組との内積]\label{def:C-denominators}
 \leanhead{\lean{ThetaLift.Selmer.ClearsProjectionAt}、\lean{ThetaLift.Selmer.HasProjectionAndPairingBounds}、\lean{ThetaLift.DescentPair.IsTestForm}}{AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean:32、KeyTheorems/GoodTwists/RegularFamily/Statement.lean:27、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:150}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$O$ を降下の対（階数 $r'$ の空間から、定値の空間 $V$ へ）、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$\mathrm{pr}_{\mathcal{Z}}$ を $\mathcal{Z}$ への直交射影、$\beta, \beta' \in \mathbb{R}$ とする。
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$O$ を降下の対（階数 $r'$ の空間から、定値の空間 $V$ へ）、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(\mathbb{F}_w)$ の群環の元、$\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$\mathrm{pr}_{\mathcal{Z}}$ を $\mathcal{Z}$ への直交射影、$\beta, \beta' \in \mathbb{R}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ が、\textbf{$\iota$ で、$\mathcal{Z}$ への射影の分母を $\beta$ で払う}とは：
 \[
@@ -4377,7 +4377,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$O$ �
 %%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[偽の持ち上げ]\label{def:C-falselifts}
 \leanhead{\lean{DescentPair.IsOrthogonalToFalseLifts}、\lean{DescentPair.falseLiftsAt}}{AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:138、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:121}
-$V$ を定値のエルミート空間、$\mathcal{Z}' \subset \mathcal{A}(V)$ を部分空間、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元とする。
+$V$ を定値のエルミート空間、$\mathcal{Z}' \subset \mathcal{A}(V)$ を部分空間、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(\mathbb{F}_w)$ の群環の元とする。
 $w$ を、$E$ の分裂する有限素点（$w^c \ne w$）で、レベルの外のものとする。$w$ での\textbf{偽の持ち上げ}の空間は
 \[
   \mathrm{F}_w(e_0, \mathcal{Z}') \;=\; \mathrm{im}(e_0)\ \cap\ \ker H_w(\xi_w)\ \cap\ \mathcal{Z}' ,
@@ -5186,7 +5186,7 @@ $p_N$ & $\approx b^{22m}$（注意~\ref{rem:pN-size}） & $m$ 本の持ち上げ
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$p_N$ が打ち消す相手は、一つである。}$m$ 本の持ち上げの、長い行の超過を、$a\log p_N$ で打ち消す（仕組みは、解釈~\ref{int:MI-pNflow}）。定義~\ref{def:MI-primes} (2) の窓の下の端 $p_N^-$ は、そのための大きさである。\textbf{窓の大きさが効く所は、三つある}：超過の打ち消し（下の端。\lean{mul_jetSize_sub_logMean_sub_logLevel_le}）、ポアンカレ写像の二次モーメントの比の評価（両端。private の補題 \texttt{AdmissibleData.abs\_log\_mainSecondMoment\_div\_identitySecondMoment\_sub\_le}（\src{MainProof/Data/BesselFillingBounds.lean}）が、窓の条件 \texttt{log\_N\_mem}（構造体 \lean{AdmissibleData} の欄） を、そのまま使う）、$p = p_N$ での割り切れ方の損 $\mathrm{err}_{p_N}$（上の端 $\log p_N \le 30\,m\log b$ を通って、$f\,m^2\,b$ の型）。ほかに、源を分岐した形式に限る損 $f/(p_N - 1)$ を払う。
+\item \textbf{$p_N$ が打ち消す相手は、一つである。}$m$ 本の持ち上げの、長い行の超過を、$a\log p_N$ で打ち消す（仕組みは、解釈~\ref{int:MI-pNflow}）。定義~\ref{def:MI-primes} (2) の窓の下の端 $p_N^-$ は、そのための大きさである。\textbf{窓の大きさが効く所は、三つある}：超過の打ち消し（下の端。\lean{mul_jetSize_sub_logMean_sub_logLevel_le}）、ポアンカレ写像の二次モーメントの比の評価（両端。private の補題 \texttt{AdmissibleData.abs\_log\_mainSecondMoment\_div\_identitySecondMoment\_sub\_le}（\src{MainProof/MainInequality/BesselFillingBounds.lean}）が、窓の条件 \texttt{log\_N\_mem}（構造体 \lean{AdmissibleData} の欄） を、そのまま使う）、$p = p_N$ での割り切れ方の損 $\mathrm{err}_{p_N}$（上の端 $\log p_N \le 30\,m\log b$ を通って、$f\,m^2\,b$ の型）。ほかに、源を分岐した形式に限る損 $f/(p_N - 1)$ を払う。
 \item \textbf{$p_0$、$p_1$ は、構成の全体に関わる。}持ち上げの核、形式のレベル、平行移動に使う群、良い形式の定義、良いひねりの上界に、出てくる。ただし、\textbf{素数ごとの評価で特別に扱われるのは、下界の側（良いひねり）だけ}である：定理 A(b) の素数ごとの評価では、$p_0$、$p_1$ は、ふつうの分解する素数と同じ枝（利得 $0$、損 $0$）を通る（private の補題 \texttt{AdmissibleData.compositeLift\_gauge\_onLocalSourceModule}（\src{MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean}。公開の出口は \lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}）の証明の、「小さい非分裂でも $p_N$ でもない」枝。特別扱いする補題は無い）。上界の側に $M = p_0p_1$ が入るのは、量としてだけ（テータ核の尺度 $\pi_M$、$s_\infty$ の中の $\log M$、形式のレベルが類の固定群を自明にすること）。
 \item \textbf{三つの特別な素数は、素数ごとの評価では、片側でだけ特別に扱われる}：$p_N$ は上界の側（定理 A(b) の損 $\mathrm{err}_{p_N}$。下界の側では、ひねりの導手が避ける素点に入るだけ。解釈~\ref{int:MI-pNflow}）、$p_0$、$p_1$ は下界の側（良いひねりの材料と、局所の損。上の項目）。$M = p_0p_1$ は、量として（テータ核の尺度 $\pi_M$、$s_\infty$ の $\log M$）、上界の側にも入る。素数の種類の表は \ref{sec:MI-primekinds}。
 \item \textbf{ほかに、手前で決まっている素数}：虚二次体 $K = \mathbb{Q}(\sqrt{-d})$ の $d$、円分体の導手に入る $2, 3, 5, 7$。$D$ でなく、体の塔の側で決まる。\textbf{後から、その都度選ぶもの}：証明の中で動く素数 $p$、良いひねりの導手の素点 $\mathfrak{Q}$（$p$ と埋め込みごと）、例外の素数での印の素点。
@@ -10586,19 +10586,19 @@ $B_0 \le e^B$ なので、値が小さい形式の集合 $\mathcal{A}_X^{\mathrm
 \toprule
 主張 & 一行で & Lean の場所 \\
 \midrule
-補題~\ref{lem:rows-general} & 塔に沿った行の大きさの和 $\le$ 主な行 $+$ slack（$\mathrm{slack}$ の出どころは言葉の概略） & ThetaLift/Kernels/RowSize.lean:87 \\
-補題~\ref{lem:numbers} & 主な量の間の等式と、スターリングの不等式 & PrimeSums/PrimeSumRemainder.lean:176、285 \\
-補題~\ref{lem:shortbasis} & 整で、共役が小さい基底がある（格子の簡約理論） & Reduction/FirstMinimumShortBases.lean:926 \\
-定理~\ref{thm:span-general} & 中心の差分の積の像は、整で短い形式で張られる & General/CentralDifferenceSpanning.lean:100 \\
-定理~\ref{thm:goalAnat-general} & 反復持ち上げの値の、仮定の数のままの上界（読みは \ref{sec:blockview}） & ThetaLift/Chains/ConjugateNorm.lean:58 \\
-定理~\ref{thm:goalA-general} & その上界を指数の形に & ThetaLift/Chains/ConjugateNorm.lean:95 \\
-補題~\ref{lem:restrict-general} & スカラー倍した整数行列の像の、共役のノルム & ThetaLift/Weil/BranchingRestrictionNorm.lean:33 \\
-定理~\ref{thm:goal2-general} & 糊付けした鎖の、制限した値の大きさ & Spaces/ProjectedPoincareNorm.lean:92 \\
-定理~\ref{thm:rows-branch-general} & 行の大きさの和から分岐の指数の分を引いた量の上界 & ThetaLift/Size/CompositeLiftSize.lean:38 \\
-補題~\ref{lem:expand-glued} & 糊付けの展開 & UpperRow/ChainDatumExpansion.lean:238 \\
-定理~\ref{thm:normimp-general} & 射影した値の、類についての二乗和 & ThetaLift/Chains/ProjectedChainNorm.lean:33 \\
-定理~\ref{thm:Aa-general} & 値が小さい形式が張り、射影した持ち上げは短い & ThetaLift/Chains/ProjectedLiftSpanning.lean:35 \\
-補題~\ref{lem:goodproj} & 中心の冪等元の定数倍と、点のずらし & LowerRow/GoodProjectionLifts.lean:49、Spaces/ProjectedPoincareNorm.lean:146 \\
+補題~\ref{lem:rows-general} & 塔に沿った行の大きさの和 $\le$ 主な行 $+$ slack（$\mathrm{slack}$ の出どころは言葉の概略） & AutomorphicTheory/ThetaLift/Kernels/RowSize.lean:87 \\
+補題~\ref{lem:numbers} & 主な量の間の等式と、スターリングの不等式 & AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:176、285 \\
+補題~\ref{lem:shortbasis} & 整で、共役が小さい基底がある（格子の簡約理論） & Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean:926 \\
+定理~\ref{thm:span-general} & 中心の差分の積の像は、整で短い形式で張られる & AutomorphicTheory/AutomorphicForm/General/CentralDifferenceSpanning.lean:100 \\
+定理~\ref{thm:goalAnat-general} & 反復持ち上げの値の、仮定の数のままの上界（読みは \ref{sec:blockview}） & AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:58 \\
+定理~\ref{thm:goalA-general} & その上界を指数の形に & AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:95 \\
+補題~\ref{lem:restrict-general} & スカラー倍した整数行列の像の、共役のノルム & AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean:33 \\
+定理~\ref{thm:goal2-general} & 糊付けした鎖の、制限した値の大きさ & AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincareNorm.lean:92 \\
+定理~\ref{thm:rows-branch-general} & 行の大きさの和から分岐の指数の分を引いた量の上界 & AutomorphicTheory/ThetaLift/Size/CompositeLiftSize.lean:38 \\
+補題~\ref{lem:expand-glued} & 糊付けの展開 & AutomorphicTheory/ThetaLift/UpperRow/ChainDatumExpansion.lean:238 \\
+定理~\ref{thm:normimp-general} & 射影した値の、類についての二乗和 & AutomorphicTheory/ThetaLift/Chains/ProjectedChainNorm.lean:33 \\
+定理~\ref{thm:Aa-general} & 値が小さい形式が張り、射影した持ち上げは短い & AutomorphicTheory/ThetaLift/Chains/ProjectedLiftSpanning.lean:35 \\
+補題~\ref{lem:goodproj} & 中心の冪等元の定数倍と、点のずらし & AutomorphicTheory/ThetaLift/LowerRow/GoodProjectionLifts.lean:49、AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincareNorm.lean:146 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -11937,7 +11937,7 @@ $\mathrm{gain}_p$ の行き先 & 上界の中の $+2\sum_p\mathrm{gain}_p\log p$
 
 %% BLOCK id=QEJP kind=prose role=main topic=tb-pm-flow
 %%   basis=reading
-示したいのは、二つ：ポアンカレ写像（を定数倍したもの）が、長さをほぼ保つこと（ほぼ等長）と、有限群 $\bar{\mathsf G}$ で平行移動した像が、偏らずに広がっていること（二次モーメント）。議論は、次の段でできている。
+示したいのは、二つ：ポアンカレ写像（を定数倍したもの）が、長さをほぼ保つこと（ほぼ等長）と、有限群 $\bar{\mathsf G}_{\mathfrak F}$ で平行移動した像が、偏らずに広がっていること（二次モーメント）。議論は、次の段でできている。
 \begin{enumerate}[leftmargin=*,nosep]
 \item \textbf{写像を作る}（\ref{sec:PM-map-build}）：ベッセル周期と、ポアンカレ級数。
 \item \textbf{展開}（\ref{sec:PM-unfold}）：二つのポアンカレ級数の内積を、有理点についての、積分の和に直す。ここから先は、保型形式は出てこない。
@@ -11991,9 +11991,9 @@ $E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\ma
 \item 数の大きさ：$10^5 \le \varrho$、$2^{-\varrho} \le b^{-6}$、$(\varrho + 1)[E : \mathbb{Q}] \le 2^{2\varrho}$、$1000(2\varrho + 2)^9 \le k$、$1000(2\varrho + 2) \le k$、$k \le f$、$(200\,f\,k\,\mathrm{rd}_E)^{1000} \le b$、$f \le b/1000$、$k \le b$、$\mathrm{rd}_E \le b$、$\varrho + 1 \le b$、$1000 \le b$、$1 \le b$、$10^{10}n_{\mathrm{fr}}^4 \le n_{\mathrm{fr}}^6$、$3n_{\mathrm{fr}}^6 + 12 \le n_{\mathrm{fr}}^7$、$n_{\mathrm{fr}}^7 \le k$。
 \end{enumerate}
 \item 無限素点 $v$ での\textbf{尺度}を $\mathrm{sc}_v = \mathrm{Re}\bigl(M\,v(\varpi)/(2\pi i)\bigr) \in \mathbb{R}$ と定める（$\pi$ は円周率。\lean{PoincareMap.BesselSeriesData.realM}。欄ではなく、$M$ と $\varpi$ から作る数）。
-\item \textbf{レベルと大きさの条件}（\lean{BesselSeriesData.HasLevelAndSizeBounds}）は、次の条件の組である。$\mathsf{K}_{\mathrm{int}}$、$\mathsf{K}_{\mathrm{int}}(M)$、$\mathrm{red}$、$\bar{\mathsf{G}}$ は定義~\ref{def:PM-groups}、$I$、$\mathrm{Cl}$、$\bar{R}_0$、$\nu$、$\mathcal{D}_{\mathrm{main}}$、$\mathcal{D}_{\mathrm{id}}$ は定義~\ref{def:PM-quantities} のもの。$\mathrm{incl} : U(X_0)(\mathbb{A}_f) \to G_f$ は、格子の基底で書いた埋め込み（\lean{BesselSeriesData.inclHFin}）。
+\item \textbf{レベルと大きさの条件}（\lean{BesselSeriesData.HasLevelAndSizeBounds}）は、次の条件の組である。$\mathsf{K}_{\mathrm{int}}$、$\mathsf{K}_{\mathrm{int}}(M)$、$\mathrm{red}$、$\bar{\mathsf G}_{\mathfrak F}$ は定義~\ref{def:PM-groups}、$I$、$\mathrm{Cl}$、$\bar{R}_0$、$\nu$、$\mathcal{D}_{\mathrm{main}}$、$\mathcal{D}_{\mathrm{id}}$ は定義~\ref{def:PM-quantities} のもの。$\mathrm{incl} : U(X_0)(\mathbb{A}_f) \to G_f$ は、格子の基底で書いた埋め込み（\lean{BesselSeriesData.inclHFin}）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $K_X = \mathrm{incl}^{-1}(\mathsf{K}_{\mathrm{int}}(M))$。$\mathrm{red} : \mathsf{K}_{\mathrm{int}} \to \bar{\mathsf{G}}$ は全射。
+\item $K_X = \mathrm{incl}^{-1}(\mathsf{K}_{\mathrm{int}}(M))$。$\mathrm{red} : \mathsf{K}_{\mathrm{int}} \to \bar{\mathsf G}_{\mathfrak F}$ は全射。
 \item すべての無限素点 $v$ で、$|v(\varpi)| \le b$、$1 \le |\mathrm{sc}_v| \le b^{23}$。$p_N \le b^{60n_{\mathrm{fr}}}$。
 \item $b^{11kf}\,\mathcal{D}_{\mathrm{id}} \le \mathcal{D}_{\mathrm{main}} \le (M/b^6)^{kf}\,\mathcal{D}_{\mathrm{id}}$。
 \item $\#I \le b^{2kf}$。
@@ -12018,10 +12018,10 @@ $\deg = \prod_v\deg(\mathcal{W}_v)$（\lean{BesselSeriesData.besselDegree}）、
 \item $G_f \subset GL_{\mathcal{B}}(\mathbb{A}_f)$ を、同じ形式の、格子の基底でのユニタリ群とする。
 \item $G_1$ を、中央が $\mathrm{diag}(1, \dots, 1, -1)$ の形式の、$\mathbb{C}$ 上のユニタリ群とし、$G_\infty = \prod_{v \in \mathrm{Inf}(E)}G_1$ とする。
 \item $\iota_\infty : G(E) \to G_\infty$ は、各無限素点の成分を、尺度の対角行列で共役したもの（\lean{BesselSeriesData.ratToInf}）。$\iota_f : G(E) \to G_f$ は、有限成分を格子の基底で書いたもの（\lean{BesselSeriesData.ratToFin}）。
-\item $\mathsf{K}_{\mathrm{int}} = G_f \cap GL_{\mathcal{B}}(\hat{\mathcal{O}}_E)$。$\mathrm{red} : \mathsf{K}_{\mathrm{int}} \to \bar{\mathsf{G}}$ は、成分ごとに $w \in \mathrm{Pl}_i$ を法として還元する写像。$\mathsf{K}_{\mathrm{int}}(M) = \ker(\mathrm{red})$。
-\item $A \subset G_f$ について $\overline{A} = \mathrm{red}(A \cap \mathsf{K}_{\mathrm{int}}) \subset \bar{\mathsf{G}}$（\lean{BesselSeriesData.reducedImage}）。
+\item $\mathsf{K}_{\mathrm{int}} = G_f \cap GL_{\mathcal{B}}(\hat{\mathcal{O}}_E)$。$\mathrm{red} : \mathsf{K}_{\mathrm{int}} \to \bar{\mathsf G}_{\mathfrak F}$ は、成分ごとに $w \in \mathrm{Pl}_i$ を法として還元する写像。$\mathsf{K}_{\mathrm{int}}(M) = \ker(\mathrm{red})$。
+\item $A \subset G_f$ について $\overline{A} = \mathrm{red}(A \cap \mathsf{K}_{\mathrm{int}}) \subset \bar{\mathsf G}_{\mathfrak F}$（\lean{BesselSeriesData.reducedImage}）。
 \end{itemize}
-ここで $\bar{\mathsf{G}} = \prod_{i = 0, 1}\bar{\mathsf{G}}_i$、$\bar{\mathsf{G}}_i = \prod_{w \in \mathrm{Pl}_i}GL_{\mathcal{B}}(\mathbb{F}_w)$ である（$\mathbb{F}_w$ は $w$ の剰余体。\lean{BesselSeriesData.ResidueGL}）。$s \in \bar{\mathsf{G}}$ の成分を $s_{i, w}$ と書く。
+ここで $\bar{\mathsf G}_{\mathfrak F} = \prod_{i = 0, 1}\bar{\mathsf G}_{\mathfrak F,i}$、$\bar{\mathsf G}_{\mathfrak F,i} = \prod_{w \in \mathrm{Pl}_i}GL_{\mathcal{B}}(\mathbb{F}_w)$ である（$\mathbb{F}_w$ は $w$ の剰余体。\lean{BesselSeriesData.ResidueGL}）。$s \in \bar{\mathsf G}_{\mathfrak F}$ の成分を $s_{i, w}$ と書く。データから作る充填データでは、$\bar{\mathsf G}_{\mathfrak F}$ は、データの群 $\bar{\mathsf G}$（定義~\ref{def:target}）と、添字の付け替え $(i, w) \mapsto w$ で同型である（\lean{BesselSeriesData.residueGLMulEquivChosenGL}。Lean では別の型）。
 \end{definition}
 %% END LLFS
 
@@ -12033,7 +12033,7 @@ $\deg = \prod_v\deg(\mathcal{W}_v)$（\lean{BesselSeriesData.besselDegree}）、
 \begin{itemize}[nosep]
 \item $\mathrm{Cl}$：$U(X_0)$ の類の集合（レベルについての、両側剰余類）。$I$：各無限素点でベッセル系の座標を一つ選ぶ、選び方の集合。\textbf{源}は、座標 $(c, i) \in \mathrm{Cl} \times I$ のユークリッド空間 $\mathbb{C}^{\mathrm{Cl} \times I}$。$D_X = \#\mathrm{Cl}\cdot\#I$ を、その次元とする。
 \item $\nu > 0$：有理的な冪単の点の群の、共体積（式で与えた数）。
-\item $\mathcal{D}_{\mathrm{main}} = \dfrac{D_X^2}{\deg\cdot\mathrm{mass}}$（$\deg$ は、ベッセル系の次数の定数の積、$\mathrm{mass}$ は、標準格子の種についての $1/\#\mathrm{Aut}$ の和）。$\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X$（$\bar{R}_0$ は、ベッセル部分群の、格子の基底についての\textbf{有限アデールの点}の群の、$\bar{\mathsf G}$（定義~\ref{def:PM-groups}）での像。有理点の像ではない）。
+\item $\mathcal{D}_{\mathrm{main}} = \dfrac{D_X^2}{\deg\cdot\mathrm{mass}}$（$\deg$ は、ベッセル系の次数の定数の積、$\mathrm{mass}$ は、標準格子の種についての $1/\#\mathrm{Aut}$ の和）。$\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X$（$\bar{R}_0$ は、ベッセル部分群の、格子の基底についての\textbf{有限アデールの点}の群の、$\bar{\mathsf G}_{\mathfrak F}$（定義~\ref{def:PM-groups}）での像。有理点の像ではない）。
 \end{itemize}
 \end{definition}
 %% END 9UHR
@@ -12058,7 +12058,7 @@ $\mathrm{fl}$ & $a$ & $n_{\mathrm{fr}}$ & $\varrho$ & $a$ \\
 \[
   \mathsf{S}_{\mathrm{B}}(R) = \bigl\{\gamma \in G(R) : \gamma_{ij} = \delta_{ij}\ \ \forall i, j \in \mathcal{B},\ \mathrm{lev}(j) \le \mathrm{lev}(i),\ \mathrm{fl}(j) < n_{\mathrm{fr}},\ \mathrm{lev}(j) < n_{\mathrm{fr}}\bigr\}
 \]
-とする（$n_{\mathrm{fr}} = \varrho + 1$）。$\bar{R}_0 = \overline{\mathsf{S}_{\mathrm{B}}(\mathbb{A}_f)}$ は、格子の基底での有限アデールの $\mathsf{S}_{\mathrm{B}}$ の、$\bar{\mathsf{G}}$ への像である（定義~\ref{def:PM-groups}）。
+とする（$n_{\mathrm{fr}} = \varrho + 1$）。$\bar{R}_0 = \overline{\mathsf{S}_{\mathrm{B}}(\mathbb{A}_f)}$ は、格子の基底での有限アデールの $\mathsf{S}_{\mathrm{B}}$ の、$\bar{\mathsf G}_{\mathfrak F}$ への像である（定義~\ref{def:PM-groups}）。
 \end{definition}
 %% END 6QRY
 
@@ -12067,7 +12067,7 @@ $\mathrm{fl}$ & $a$ & $n_{\mathrm{fr}}$ & $\varrho$ & $a$ \\
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{definition}[項]\label{def:PM-terms}
 \leanhead{\lean{BesselSeriesData.classRep}、\lean{BesselSeriesData.translateByClassReps}、\lean{BesselSeriesData.termsOver}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:416、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:420、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:425}
-$c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とする（\lean{BesselSeriesData.classRep}）。$c, c' \in \mathrm{Cl}$、$s \in \bar{\mathsf{G}}$ について、\textbf{$(c, s, c')$ の上の項}の集合を
+$c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とする（\lean{BesselSeriesData.classRep}）。$c, c' \in \mathrm{Cl}$、$s \in \bar{\mathsf G}_{\mathfrak F}$ について、\textbf{$(c, s, c')$ の上の項}の集合を
 \[
   \mathrm{Term}(c, s, c') = \bigl\{\gamma \in G(E) : \exists \mathsf{k} \in \mathsf{K}_{\mathrm{int}},\ \mathrm{red}(\mathsf{k}) = s,\ \mathsf{k} = h_c^{-1}\,\iota_f(\gamma)\,h_{c'}\bigr\}
 \]
@@ -12112,7 +12112,7 @@ $\beta\beta'$ は \texttt{toReal} で実数にする。値が $\infty$ の点で
 \[
   A^\bullet_T(c, s, c') = \sum_{\gamma \in T \cap \mathrm{Term}(c, s, c')}a^\bullet(c, c', \gamma)
 \]
-\item 族 $A : \mathrm{Cl}\times\bar{\mathsf{G}}\times\mathrm{Cl} \to \mathcal{N}$（$\mathcal{N}$ はノルム群）と $\Omega \subset \bar{\mathsf{G}}$ について、\textbf{二次モーメント}を
+\item 族 $A : \mathrm{Cl}\times\bar{\mathsf G}_{\mathfrak F}\times\mathrm{Cl} \to \mathcal{N}$（$\mathcal{N}$ はノルム群）と $\Omega \subset \bar{\mathsf G}_{\mathfrak F}$ について、\textbf{二次モーメント}を
 \[
   \mathsf{E}(A, \Omega) = \sum_{c, c' \in \mathrm{Cl}}\ \sum_{s \in \Omega}\frac{\|A(c, s, c')\|^2}{\nu^2}
 \]
@@ -12127,13 +12127,13 @@ $\beta\beta'$ は \texttt{toReal} で実数にする。値が $\infty$ の点で
 \begin{definition}[ベッセルの平行移動と、冪単の指標]\label{def:PM-translate}
 \leanhead{\lean{BesselSeriesData.besselTranslate}、\lean{BesselSeriesData.unipotentChar}、\lean{BesselSeriesData.reducedChar}、\lean{BesselSeriesData.reducedCharMean}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:101、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:803、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:75、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:110}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $s \in \bar{\mathsf{G}}$ について、$\mathrm{bt}(s)$ を、$\mathbb{C}^{\mathrm{Cl}\times I}$ の上の線形写像で
+\item $s \in \bar{\mathsf G}_{\mathfrak F}$ について、$\mathrm{bt}(s)$ を、$\mathbb{C}^{\mathrm{Cl}\times I}$ の上の線形写像で
 \[
   \mathrm{bt}(s)\,e_{(c', j)} = \sum_{(c, i)}\frac{\overline{A^{\mathrm{full}}_{\mathsf{S}_{\mathrm{B}}(E)}(c, s, c')_{(i, j)}}}{\nu}\,e_{(c, i)}
 \]
 となるものとする。
 \item $u \in G_f$ について、$\mathbf{e}_U(u) = \mathbf{e}_f\bigl(-\mathrm{sd}(u)/(M\varpi)\bigr)$ とする。$\mathbf{e}_f$ は有限アデールの加法指標、$\mathrm{sd}(u)$ は、枠のブロックの対角のすぐ上の成分の和である（\lean{BesselSeriesData.unipotentChar}）。
-\item $s \in \bar{\mathsf{G}}$ について、$\bar{\mathbf{e}}_U(s)$ を、集合 $\{\mathbf{e}_U(\mathsf{k}) : \mathsf{k} \in \mathsf{K}_{\mathrm{int}},\ \mathsf{k} \in \mathsf{N}(\mathbb{A}_f),\ \mathrm{red}(\mathsf{k}) = s\}$ の元の和とする（有限和 \texttt{finsum}）。$\bar{\mathbf{e}}_U^\natural(s) = \frac{1}{\#\bar{\mathsf{G}}}\sum_{g \in \bar{\mathsf{G}}}\bar{\mathbf{e}}_U(gsg^{-1})$。
+\item $s \in \bar{\mathsf G}_{\mathfrak F}$ について、$\bar{\mathbf{e}}_U(s)$ を、集合 $\{\mathbf{e}_U(\mathsf{k}) : \mathsf{k} \in \mathsf{K}_{\mathrm{int}},\ \mathsf{k} \in \mathsf{N}(\mathbb{A}_f),\ \mathrm{red}(\mathsf{k}) = s\}$ の元の和とする（有限和 \texttt{finsum}）。$\bar{\mathbf{e}}_U^\natural(s) = \frac{1}{\#\bar{\mathsf G}_{\mathfrak F}}\sum_{g \in \bar{\mathsf G}_{\mathfrak F}}\bar{\mathbf{e}}_U(gsg^{-1})$。
 \end{enumerate}
 \end{definition}
 %% END QNHF
@@ -12144,7 +12144,7 @@ $\beta\beta'$ は \texttt{toReal} で実数にする。値が $\infty$ の点で
 \begin{definition}[開いた元、枠のベクトルの固定群]\label{def:PM-open}
 \leanhead{\lean{BesselSeriesData.HasNonzeroLeadingFrameMinorsAtSomePlace}、\lean{BesselSeriesData.residueFrameVectorStabilizer}、\lean{BesselSeriesData.frameVectorStabilizerAtPlaces}、\lean{BesselSeriesData.InScalarCoset}}{KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:161、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:50、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:134、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:168}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $s \in \bar{\mathsf{G}}$ が\textbf{開いている}とは、ある $w \in \mathrm{Pl}_0$ があって、次が成り立つことである。
+\item $s \in \bar{\mathsf G}_{\mathfrak F}$ が\textbf{開いている}とは、ある $w \in \mathrm{Pl}_0$ があって、次が成り立つことである。
 \[
   D_l\bigl(\bar{Z}_w(s_{0, w})\bigr) \ne 0\qquad(0 \le l < n_{\mathrm{fr}})
 \]
@@ -12393,7 +12393,7 @@ $V$ が充填データ $\mathfrak{F}$ に合うとき（定義~\ref{def:PM-match
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{definition}[振幅の区画]\label{def:PM-map}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:61}
-$\rho$ を、$\bar{\mathsf G}$ の、内積のある空間 $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl} \times I} \to \mathcal{V}$ を線形写像とする。$(\rho, P)$ が\textbf{振幅の区画を持つ}とは：すべての $s \in \bar{\mathsf G}$、$x = (c, i)$、$y = (c', j) \in \mathrm{Cl}\times I$ について
+$\rho$ を、$\bar{\mathsf G}_{\mathfrak F}$ の、内積のある空間 $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl} \times I} \to \mathcal{V}$ を線形写像とする。$(\rho, P)$ が\textbf{振幅の区画を持つ}とは：すべての $s \in \bar{\mathsf G}_{\mathfrak F}$、$x = (c, i)$、$y = (c', j) \in \mathrm{Cl}\times I$ について
 \[
   \bigl\langle\rho(s)\,P\,e_y,\ P\,e_x\bigr\rangle \;=\; \frac{A^{\mathrm{full}}_{G(E)}(c, s, c')_{(i, j)}}{\nu} .
 \]
@@ -12418,11 +12418,11 @@ $\rho$ を、$\bar{\mathsf G}$ の、内積のある空間 $\mathcal{V}$ の上�
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{theorem}[ほぼ等長]\label{thm:PM-isometry}\label{thm:PM-isometry-goal}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{KeyTheorems/PoincareMap/NearIsometry.lean:181}
-$E$ を、ヴェイユのデータを持つ CM 体、$\mathfrak{F}$ を、条件（\lean{BesselSeriesData.HasLevelAndSizeBounds}）を満たす充填データ、$\mathcal{V}$ を有限次元の複素内積空間、$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{V}$ の上の表現で $\langle\rho(s)x, \rho(s)x'\rangle = \langle x, x'\rangle$（$\forall\,s, x, x'$）のもの、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i$ を、$\bar{\mathsf G}$ の、$p_i$ の上の因子の群環の、中心的な冪等元（\lean{MatrixAlgebra.IsCentralProj}）で
+$E$ を、ヴェイユのデータを持つ CM 体、$\mathfrak{F}$ を、条件（\lean{BesselSeriesData.HasLevelAndSizeBounds}）を満たす充填データ、$\mathcal{V}$ を有限次元の複素内積空間、$\rho$ を、$\bar{\mathsf G}_{\mathfrak F}$ の、$\mathcal{V}$ の上の表現で $\langle\rho(s)x, \rho(s)x'\rangle = \langle x, x'\rangle$（$\forall\,s, x, x'$）のもの、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i$ を、$\bar{\mathsf G}_{\mathfrak F}$ の、$p_i$ の上の因子の群環の、中心的な冪等元（\lean{MatrixAlgebra.IsCentralProj}）で
 \[
   \mathrm{Re}\bigl((1 - g_i)\text{ の、単位元での係数}\bigr) \;\le\; \tfrac12\,b^{-8}
 \]
-となるものとし、$e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf G}]$（係数は $e_0(s) = g_0(s_0)\,g_1(s_1)$。\texttt{piTensorElem}）とする。このとき、$\rho(e_0)\circ P$ は、誤差 $\mathrm{err}_{\mathrm{iso}}(b) = b^{-6} + 4\,b^{-4}$（定義~\ref{def:PM-error}）でほぼ等長である（定義~\ref{def:B-spread} (2)）。
+となるものとし、$e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf G}_{\mathfrak F}]$（係数は $e_0(s) = g_0(s_0)\,g_1(s_1)$。\texttt{piTensorElem}）とする。このとき、$\rho(e_0)\circ P$ は、誤差 $\mathrm{err}_{\mathrm{iso}}(b) = b^{-6} + 4\,b^{-4}$（定義~\ref{def:PM-error}）でほぼ等長である（定義~\ref{def:B-spread} (2)）。
 \end{theorem}
 %% END K6WL
 
@@ -12449,9 +12449,9 @@ $E$ を、ヴェイユのデータを持つ CM 体、$\mathfrak{F}$ を、条件
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{theorem}[一つの素数で削る分]\label{thm:PM-one-prime}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le}}{KeyTheorems/PoincareMap/NearIsometry.lean:53}
-$E$ がヴェイユのデータを持ち、$\mathfrak{F}$ が条件を満たすとする。$\rho$ を $\bar{\mathsf{G}}$ の、有限次元の $\mathcal{V}$ の上のユニタリ表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像とし、$(\rho, P)$ が振幅の区画を持つとする。$i \in \{0, 1\}$、$x \in \mathbb{C}[\bar{\mathsf{G}}_i]$ を中心的な冪等元で、$\mathrm{Re}\,x(1) \le \tfrac12b^{-8}$ を満たすものとする。このとき
+$E$ がヴェイユのデータを持ち、$\mathfrak{F}$ が条件を満たすとする。$\rho$ を $\bar{\mathsf G}_{\mathfrak F}$ の、有限次元の $\mathcal{V}$ の上のユニタリ表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像とし、$(\rho, P)$ が振幅の区画を持つとする。$i \in \{0, 1\}$、$x \in \mathbb{C}[\bar{\mathsf G}_{\mathfrak F,i}]$ を中心的な冪等元で、$\mathrm{Re}\,x(1) \le \tfrac12b^{-8}$ を満たすものとする。このとき
 \[
-  \Bigl\|\sum_{s' \in \bar{\mathsf{G}}_i}x(s')\,\rho(\iota_i(s'))\circ P\Bigr\|_{\mathrm{HS}}^2 \le 2\,b^{-4}\,D_X .
+  \Bigl\|\sum_{s' \in \bar{\mathsf G}_{\mathfrak F,i}}x(s')\,\rho(\iota_i(s'))\circ P\Bigr\|_{\mathrm{HS}}^2 \le 2\,b^{-4}\,D_X .
 \]
 \end{theorem}
 %% END 46TL
@@ -12540,9 +12540,9 @@ $p$ が直交射影で、$q$ が任意の自己準同型ならば、次が成り
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{theorem}[二次モーメント]\label{thm:PM-moment}\label{thm:PM-moment-goal}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:227}
-$E$ を、ヴェイユのデータを持つ CM 体、$\mathfrak{F}$ を、条件（\lean{BesselSeriesData.HasLevelAndSizeBounds}）を満たす充填データ、$\mathcal{V}$ を有限次元の複素内積空間、$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{V}$ の上の表現で $\langle\rho(s)x, \rho(s)x'\rangle = \langle x, x'\rangle$（$\forall\,s, x, x'$）のもの、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像とし、$(\rho, P)$ が振幅の区画を持つとする（$g_i$ は要らない）。さらに、各無限素点のベッセル系が、局所の評価を満たすとする（\lean{BesselSeriesData.HasBesselLocalBounds}、定義~\ref{def:PM-local-bounds}。ほぼ等長には無い仮定）。このとき
+$E$ を、ヴェイユのデータを持つ CM 体、$\mathfrak{F}$ を、条件（\lean{BesselSeriesData.HasLevelAndSizeBounds}）を満たす充填データ、$\mathcal{V}$ を有限次元の複素内積空間、$\rho$ を、$\bar{\mathsf G}_{\mathfrak F}$ の、$\mathcal{V}$ の上の表現で $\langle\rho(s)x, \rho(s)x'\rangle = \langle x, x'\rangle$（$\forall\,s, x, x'$）のもの、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像とし、$(\rho, P)$ が振幅の区画を持つとする（$g_i$ は要らない）。さらに、各無限素点のベッセル系が、局所の評価を満たすとする（\lean{BesselSeriesData.HasBesselLocalBounds}、定義~\ref{def:PM-local-bounds}。ほぼ等長には無い仮定）。このとき
 \[
-  \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}},\qquad \mathrm{fac}_{\mathrm{mom}}(b) = \frac{1 + 4\,b^{-4}}{1 - b^{-4}}\quad(\text{定義~\ref{def:PM-factor}}) .
+  \sum_{s \in \bar{\mathsf G}_{\mathfrak F}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}},\qquad \mathrm{fac}_{\mathrm{mom}}(b) = \frac{1 + 4\,b^{-4}}{1 - b^{-4}}\quad(\text{定義~\ref{def:PM-factor}}) .
 \]
 \end{theorem}
 %% END 32ZR
@@ -12551,7 +12551,7 @@ $E$ を、ヴェイユのデータを持つ CM 体、$\mathfrak{F}$ を、条件
 %%   lean=sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv
 %%   uses=32ZR basis=lean-statement collated=snap-20261207-7
 \begin{remark}[群を付け替えた形]\label{rem:PM-moment-regroup}
-\lean{PoincareMap.BesselSeriesData.sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv}（KeyTheorems/PoincareMap/TranslatedSecondMoment.lean:52）は、定理~\ref{thm:PM-moment}（仮定も同じ）の $\bar{\mathsf G}$ を、群の同型 $\epsilon : \bar{\mathsf G} \xrightarrow{\sim} \Gamma$ で有限群 $\Gamma$ に付け替えた形：$\Gamma$ のユニタリな表現 $\rho$ と $B : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ で、$(\rho\circ\epsilon, B)$ が振幅の区画を持ち、ベッセル系が局所の評価を持てば、$\sum_{s \in \Gamma}\|B^*\rho(s)B\|_{\mathrm{HS}}^2 \le \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}}$（$\mathcal{D}_{\mathrm{main}} = D_X^2/(\deg\cdot\mathrm{mass}_r)$。$\deg$ はベッセル系の次数の積、$\mathrm{mass}_r$ は階数 $r$ の定値の種の質量。定義~\ref{def:PM-quantities}）。証明は、和を $\epsilon$ で並べ替えるだけである。
+\lean{PoincareMap.BesselSeriesData.sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv}（KeyTheorems/PoincareMap/TranslatedSecondMoment.lean:52）は、定理~\ref{thm:PM-moment}（仮定も同じ）の $\bar{\mathsf G}_{\mathfrak F}$ を、群の同型 $\epsilon : \bar{\mathsf G}_{\mathfrak F} \xrightarrow{\sim} \Gamma$ で有限群 $\Gamma$ に付け替えた形：$\Gamma$ のユニタリな表現 $\rho$ と $B : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ で、$(\rho\circ\epsilon, B)$ が振幅の区画を持ち、ベッセル系が局所の評価を持てば、$\sum_{s \in \Gamma}\|B^*\rho(s)B\|_{\mathrm{HS}}^2 \le \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}}$（$\mathcal{D}_{\mathrm{main}} = D_X^2/(\deg\cdot\mathrm{mass}_r)$。$\deg$ はベッセル系の次数の積、$\mathrm{mass}_r$ は階数 $r$ の定値の種の質量。定義~\ref{def:PM-quantities}）。証明は、和を $\epsilon$ で並べ替えるだけである。
 \end{remark}
 %% END LMLY
 
@@ -12592,12 +12592,12 @@ $(\rho, P)$ が振幅の区画を持つとする。
 \leanhead{\lean{BesselSeriesData.sum_secondMoment_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:45}
 $\mathfrak{F}$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセル系が局所の評価を持つとする。$\beta(s) = \mathsf{E}(A^{\mathrm{full}}_{G(E)}, \{s\})$ とする。次の二つを仮定する。
 \begin{itemize}[nosep]
-\item 内積のある空間 $\mathcal{H}$ と、$u : \bar{\mathsf{G}} \to \mathcal{H}$ があって、すべての $a, b$ で $\langle u(a), u(b)\rangle = \beta(a^{-1}b)$。
+\item 内積のある空間 $\mathcal{H}$ と、$u : \bar{\mathsf G}_{\mathfrak F} \to \mathcal{H}$ があって、すべての $a, b$ で $\langle u(a), u(b)\rangle = \beta(a^{-1}b)$。
 \item $M^f\cdot\#\bar{R}_0\cdot\beta(1) \le \tfrac12\,(b^{6k})^{-\#\mathrm{Pl}_0}\,\mathcal{D}_{\mathrm{main}}$。
 \end{itemize}
 このとき
 \[
-  \sum_{s \in \bar{\mathsf{G}}}\beta(s) \le \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}} .
+  \sum_{s \in \bar{\mathsf G}_{\mathfrak F}}\beta(s) \le \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}} .
 \]
 \end{theorem}
 %% END TGP2
@@ -12647,7 +12647,7 @@ $\mathfrak{F}$ が条件を満たし、$E$ がヴェイユのデータを持ち�
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{theorem}[展開：ペテルソン内積は振幅の和]\label{thm:PM-petersson}
 \leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}}{KeyTheorems/PoincareMap/Map.lean:119}
-$E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満たし、$V$ が $\mathfrak{F}$ に合うとする。$c, c' \in \mathrm{Cl}$、$i, i' \in I$ を取る。$\mathsf{k}$ を標準のレベル（\texttt{stdLevel}）の元で、選んだ素点での還元の族が $s \in \bar{\mathsf{G}}$ になるものとする。このとき（左辺はペテルソン内積）
+$E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満たし、$V$ が $\mathfrak{F}$ に合うとする。$c, c' \in \mathrm{Cl}$、$i, i' \in I$ を取る。$\mathsf{k}$ を標準のレベル（\texttt{stdLevel}）の元で、選んだ素点での還元の族が $s \in \bar{\mathsf G}_{\mathfrak F}$ になるものとする。このとき（左辺はペテルソン内積）
 \[
   \bigl\langle \mathsf{k}\cdot\mathcal{P}^{\mathrm{ser}}e_{(c', i')},\ \mathcal{P}^{\mathrm{ser}}e_{(c, i)}\bigr\rangle
   = \mathrm{vol}\bigl(K^{\mathrm{std}}(M)\bigr)\cdot A^{\mathrm{full}}_{G(E)}(c, s, c')_{(i, i')} .
@@ -12660,7 +12660,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満た�
 %%   uses=5ASL basis=lean-statement collated=snap-20261207-7
 \begin{theorem}[展開：ポアンカレ写像は、振幅の区画を持つ]\label{thm:PM-unfold}
 \leanhead{\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare}、\lean{PoincareMap.BesselSeriesData.principalLevelRepresentation}}{KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean:50、KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean:31}
-$E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満たし、$V$ が $\mathfrak{F}$ に合う（定義~\ref{def:PM-matches}）とする。$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{A}(V)^{K^{\mathrm{std}}(M)}$ への作用（選んだ素点での整な持ち上げで働かせるもの。\lean{PoincareMap.BesselSeriesData.principalLevelRepresentation}）とすると、定数倍したポアンカレ写像 $P$（定義~\ref{def:B-scaled}）について、$(\rho, P)$ は振幅の区画を持つ（定義~\ref{def:PM-map}）。
+$E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満たし、$V$ が $\mathfrak{F}$ に合う（定義~\ref{def:PM-matches}）とする。$\rho$ を、$\bar{\mathsf G}_{\mathfrak F}$ の、$\mathcal{A}(V)^{K^{\mathrm{std}}(M)}$ への作用（選んだ素点での整な持ち上げで働かせるもの。\lean{PoincareMap.BesselSeriesData.principalLevelRepresentation}）とすると、定数倍したポアンカレ写像 $P$（定義~\ref{def:B-scaled}）について、$(\rho, P)$ は振幅の区画を持つ（定義~\ref{def:PM-map}）。
 \end{theorem}
 %% END 1YTC
 
@@ -12675,7 +12675,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満た�
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{lemma}[倍率を合わせる]\label{lem:PM-blocks-scale}
 \leanhead{\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:81}
-$\rho$ を $\bar{\mathsf{G}}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像、$\alpha > 0$ とする。すべての $s$ と $x = (c, i)$、$y = (c', j)$ について
+$\rho$ を $\bar{\mathsf G}_{\mathfrak F}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像、$\alpha > 0$ とする。すべての $s$ と $x = (c, i)$、$y = (c', j)$ について
 \[
   \langle\rho(s)Pe_y, Pe_x\rangle = \alpha\,A^{\mathrm{full}}_{G(E)}(c, s, c')_{(i, j)}
 \]
@@ -12702,7 +12702,7 @@ $\rho$ を $\bar{\mathsf{G}}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C
 
 %% BLOCK id=PSC8 kind=box topic=open-points,tb-pm-amplitude
 %%   basis=reading
-\todo{\texttt{gramSchmidtMatrix} と、$G_\infty$ の上の測度 \texttt{volume} を、Lean の定義で書く。標準のレベルの元 $\mathsf{k}$ を $\bar{\mathsf{G}}$ の表現 $\rho$ に直す所（データの側。\texttt{BesselPoincare}）を書く。}
+\todo{\texttt{gramSchmidtMatrix} と、$G_\infty$ の上の測度 \texttt{volume} を、Lean の定義で書く。標準のレベルの元 $\mathsf{k}$ を $\bar{\mathsf G}_{\mathfrak F}$ の表現 $\rho$ に直す所（データの側。\texttt{BesselPoincare}）を書く。}
 %% END PSC8
 
 \subsubsection{和を二つに分ける：ベッセル部分群の項と、残りの項}\label{sec:PM-split}
@@ -12740,8 +12740,8 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満た�
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_right}、\lean{BesselSeriesData.HasAmplitudeBlocks.rep_comp_eq_comp_besselTranslate}、\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_left}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:246、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:298、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:333}
 $E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満たし、$(\rho, P)$ が振幅の区画を持つとする（$\mathcal{V}$ は有限次元）。$s' \in \bar{R}_0$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item すべての $s \in \bar{\mathsf{G}}$ について $P_{ss'} = P_s\,\mathrm{bt}(s')$。
-\item $\rho$ がユニタリならば、さらに $\rho(s')P = P\,\mathrm{bt}(s')$、かつ、すべての $s \in \bar{\mathsf{G}}$ について $P_{s's} = \mathrm{bt}(s')\,P_s$。
+\item すべての $s \in \bar{\mathsf G}_{\mathfrak F}$ について $P_{ss'} = P_s\,\mathrm{bt}(s')$。
+\item $\rho$ がユニタリならば、さらに $\rho(s')P = P\,\mathrm{bt}(s')$、かつ、すべての $s \in \bar{\mathsf G}_{\mathfrak F}$ について $P_{s's} = \mathrm{bt}(s')\,P_s$。
 \end{enumerate}
 \end{theorem}
 %% END L1J9
@@ -12753,13 +12753,13 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満た�
 \leanhead{\lean{BesselSeriesData.trace_besselTranslate_eq_mul_reducedChar}、\lean{BesselSeriesData.sum_norm_reducedCharMean_sq_le}、\lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:118、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:412、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:438}
 $E$ がヴェイユのデータ（\texttt{WeilData}）を持ち、$\mathfrak{F}$ が条件を満たすとする。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $s \in \bar{\mathsf{G}}$、$j \in \{0, 1\}$ で、$s$ の $\bar{\mathsf{G}}_j$ 成分が $1$ ならば $\mathrm{Tr}\,\mathrm{bt}(s) = D_X\,\bar{\mathbf{e}}_U(s)$。
-\item $\displaystyle\sum_{s \in \bar{\mathsf{G}}}|\bar{\mathbf{e}}_U^\natural(s)|^2 \le 2$。
-\item $i \in \{0, 1\}$ とし、$x \in \mathbb{C}[\bar{\mathsf{G}}_i]$ を中心的な冪等元（冪等で、係数が類関数）で、$\mathrm{Re}\,x(1) \le \tfrac12b^{-8}$ を満たすものとする。このとき
+\item $s \in \bar{\mathsf G}_{\mathfrak F}$、$j \in \{0, 1\}$ で、$s$ の $\bar{\mathsf G}_{\mathfrak F,j}$ 成分が $1$ ならば $\mathrm{Tr}\,\mathrm{bt}(s) = D_X\,\bar{\mathbf{e}}_U(s)$。
+\item $\displaystyle\sum_{s \in \bar{\mathsf G}_{\mathfrak F}}|\bar{\mathbf{e}}_U^\natural(s)|^2 \le 2$。
+\item $i \in \{0, 1\}$ とし、$x \in \mathbb{C}[\bar{\mathsf G}_{\mathfrak F,i}]$ を中心的な冪等元（冪等で、係数が類関数）で、$\mathrm{Re}\,x(1) \le \tfrac12b^{-8}$ を満たすものとする。このとき
 \[
-  \mathrm{Re}\sum_{s' \in \bar{\mathsf{G}}_i}x(s')\,\mathrm{Tr}\,\mathrm{bt}\bigl(\iota_i(s')\bigr) \le b^{-4}D_X .
+  \mathrm{Re}\sum_{s' \in \bar{\mathsf G}_{\mathfrak F,i}}x(s')\,\mathrm{Tr}\,\mathrm{bt}\bigl(\iota_i(s')\bigr) \le b^{-4}D_X .
 \]
-ここで $\iota_i : \bar{\mathsf{G}}_i \to \bar{\mathsf{G}}$ は、ほかの因子を $1$ とする埋め込み（\texttt{Pi.mulSingle i}）である。
+ここで $\iota_i : \bar{\mathsf G}_{\mathfrak F,i} \to \bar{\mathsf G}_{\mathfrak F}$ は、ほかの因子を $1$ とする埋め込み（\texttt{Pi.mulSingle i}）である。
 \end{enumerate}
 \end{theorem}
 %% END N21S
@@ -12819,7 +12819,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満た�
 %%   basis=lean-statement collated=snap-20261207-7
 \begin{theorem}[ベッセル部分群の近くの、残りの項の二次モーメント]\label{thm:PM-remaining}
 \leanhead{\lean{BesselSeriesData.secondMoment_compl_besselS_le}}{KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:695}
-$E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満たすとする。$i \in \{0, 1\}$ について $\Omega_i = \{s \in \bar{\mathsf{G}} : \exists s' \in \bar{R}_0,\ s_i = s'_i\}$ とする（$s_i$ は $\bar{\mathsf{G}}_i$ 成分）。このとき
+$E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満たすとする。$i \in \{0, 1\}$ について $\Omega_i = \{s \in \bar{\mathsf G}_{\mathfrak F} : \exists s' \in \bar{R}_0,\ s_i = s'_i\}$ とする（$s_i$ は $\bar{\mathsf G}_{\mathfrak F,i}$ 成分）。このとき
 \[
   \mathsf{E}\bigl(A^{\mathrm{full}}_{\mathsf{S}_{\mathrm{B}}(E)^{\mathrm{c}}},\ \Omega_i\bigr) \le b^{-12}\,\mathcal{D}_{\mathrm{id}} .
 \]
@@ -12838,9 +12838,9 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$\mathfrak{F}$ が条件を満た�
   \sum_{s \in \Omega_{i+1}}\bigl\|P_s - \mathrm{bt}(s)\bigr\|_{\mathrm{HS}}^2 \le b^{-12}\,\mathcal{D}_{\mathrm{id}} .
 \]
 \item $\bigl\|P^*P - 1\bigr\|_{\mathrm{HS}}^2 \le D_X/b^{12}$。
-\item $\rho$ がユニタリで、$x \in \mathbb{C}[\bar{\mathsf{G}}_i]$ が中心的な冪等元ならば
+\item $\rho$ がユニタリで、$x \in \mathbb{C}[\bar{\mathsf G}_{\mathfrak F,i}]$ が中心的な冪等元ならば
 \[
-  \Bigl\|\sum_{s' \in \bar{\mathsf{G}}_i}x(s')\bigl(P_{\iota_i(s')} - \mathrm{bt}(\iota_i(s'))\bigr)\Bigr\|_{\mathrm{HS}}^2 \le \frac{D_X}{b^{12}} .
+  \Bigl\|\sum_{s' \in \bar{\mathsf G}_{\mathfrak F,i}}x(s')\bigl(P_{\iota_i(s')} - \mathrm{bt}(\iota_i(s'))\bigr)\Bigr\|_{\mathrm{HS}}^2 \le \frac{D_X}{b^{12}} .
 \]
 \end{enumerate}
 \end{theorem}
@@ -12877,7 +12877,7 @@ $\gamma \in G(E)$ について、$Z(\gamma) = \bigl(h(f_a, \gamma f_b)\bigr)_{0 
 $[\cdot]$ は中央の座標を表す。$\mathrm{Term}_\Lambda = \{\gamma : \mathsf{g}(\gamma) \ne 0,\ \mathrm{lk}(\gamma) = \Lambda\}$ とする。
 \item $\mathrm{Box} = \mathrm{Red} \cap \{y : \ell(y_v) \le b^{6n_{\mathrm{fr}}+2}\ (\forall v)\}$ とする（$\ell$ は定義~\ref{def:PM-bessel-system} の長さ）。$\gamma$ が\textbf{近い}とは、$\exists y \in \mathrm{Box}$ で $\iota_\infty(\gamma)^{-1}y \in \mathrm{Box}$ となることである。
 \item $s$ が素点 $p$（$\mathrm{Pl}_i$ の素点か、その共役）で\textbf{出会う}とは、$p$ を法として、枠の張る空間と、その $s$ による像が、$0$ でないベクトルを共有することである。$\mathrm{mn}(s)$ は、出会う素点のノルムの積である。
-\item $T \subset G(E)$、$\Omega \subset \bar{\mathsf{G}}$ について、次の量を $[0, \infty]$ の値で定める。
+\item $T \subset G(E)$、$\Omega \subset \bar{\mathsf G}_{\mathfrak F}$ について、次の量を $[0, \infty]$ の値で定める。
 \[
   \mathsf{E}_{\mathrm{lk}}(T, \Omega) = \sum_{c, c'}\sum_{s \in \Omega}\sum_{\Lambda}\bigl\|A^\flat_{T\cap\mathrm{lk}^{-1}(\Lambda)}(c, s, c')\bigr\|^2 .
 \]
@@ -12893,7 +12893,7 @@ $[\cdot]$ は中央の座標を表す。$\mathrm{Term}_\Lambda = \{\gamma : \mat
 \begin{itemize}[leftmargin=*,nosep]
 \item (1) は、定理~\ref{thm:PM-split} (2) と定理~\ref{thm:PM-remaining} から出る。
 \item (2) は、$s \in \bar{R}_0$ で $P_s - \mathrm{bt}(s) = (P^*P - 1)\,\mathrm{bt}(s)$ となり、ノルムが $\|P^*P - 1\|$ に等しいこと（定理~\ref{thm:PM-equivariant}、\ref{thm:PM-translate-rep}）から出る。$\#\bar{R}_0$ 倍が (1)（$i = 1$）以下になり、$\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\,D_X$ で割る。
-\item (3) は、$f(s) = [s \in \Omega_{i+1}]\,(P_s - \mathrm{bt}(s))$ に、中心的な冪等元による畳み込みが縮小であること（\lean{IsCentralProj.sum_norm_sq_conv_le}）を当て、(1) を使う（$\Omega_{i+1}$ は、$\bar{R}_0\cdot\bar{\mathsf G}_i$。Lean の注釈の「$\Omega = \bar{R}_0G_i$」）。
+\item (3) は、$f(s) = [s \in \Omega_{i+1}]\,(P_s - \mathrm{bt}(s))$ に、中心的な冪等元による畳み込みが縮小であること（\lean{IsCentralProj.sum_norm_sq_conv_le}）を当て、(1) を使う（$\Omega_{i+1}$ は、$\bar{R}_0\cdot\bar{\mathsf G}_{\mathfrak F,i}$。Lean の注釈の「$\Omega = \bar{R}_0G_i$」）。
 \item 定理~\ref{thm:PM-remaining} の証明は次のとおり。$s \in \Omega_i$ は、$p_i$ の上の $2f$ 個の素点で「出会う」ので、$p_i^{2f} \le \mathrm{mn}(s)$ である。定理~\ref{thm:PM-square-expansion-raw} に、三つの量を入れる。
  \begin{itemize}[nosep]
  \item リンクごとの評価（定理~\ref{thm:PM-one-link}）。条件 $\mathcal{D}_{\mathrm{main}} \le (M/b^6)^{kf}\mathcal{D}_{\mathrm{id}}$ で $b^{-3kf}\mathcal{D}_{\mathrm{id}}$ 以下になる。
@@ -13458,7 +13458,7 @@ $\eta$ は同型なので、$\dim\mathsf{S} = \dim\mathsf{S}'$、$\dim\eta(\math
 %%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[良い組の冪等元で射影しても、ほぼ等長（充填データの上の一般の形）]\label{thm:B-isometry-general}
 \leanhead{\lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_goodIdempotents_comp}、\lean{PoincareMap.BesselSeriesData.goodIdempotentAbove}、\lean{PoincareMap.BesselSeriesData.nearIsometryError}}{KeyTheorems/PoincareMap/BesselPoincare/NearIsometry.lean:28、KeyTheorems/PoincareMap/AmplitudeBlocks/GoodTypes.lean:27、KeyTheorems/PoincareMap/NearIsometry.lean:160}
-$E$ を、ヴェイユのデータを持つ CM 体（無限素点の数 $f$）、$\mathfrak{F}$ を、条件（\lean{BesselSeriesData.HasLevelAndSizeBounds}）を満たす充填データ（定義~\ref{def:PM-filling}。$\bar{\mathsf G}$ は定義~\ref{def:PM-groups}、$\mathrm{Cl}$、$I$ は定義~\ref{def:PM-quantities}）、$r_{\mathrm{B}}$ をベッセルの添字の個数、$\mathcal{V}$ を有限次元の複素内積空間、$\rho$ を $\bar{\mathsf G}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像、$q_2 \in \mathbb{N}$、$q_2 \ne 0$、$\lambda \in \mathbb{R}$ とする。次を仮定する（$i = 0, 1$ について）。
+$E$ を、ヴェイユのデータを持つ CM 体（無限素点の数 $f$）、$\mathfrak{F}$ を、条件（\lean{BesselSeriesData.HasLevelAndSizeBounds}）を満たす充填データ（定義~\ref{def:PM-filling}。$\bar{\mathsf G}_{\mathfrak F}$ は定義~\ref{def:PM-groups}、$\mathrm{Cl}$、$I$ は定義~\ref{def:PM-quantities}）、$r_{\mathrm{B}}$ をベッセルの添字の個数、$\mathcal{V}$ を有限次元の複素内積空間、$\rho$ を $\bar{\mathsf G}_{\mathfrak F}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像、$q_2 \in \mathbb{N}$、$q_2 \ne 0$、$\lambda \in \mathbb{R}$ とする。次を仮定する（$i = 0, 1$ について）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $(\rho, P)$ は振幅の区画を持つ（定義~\ref{def:PM-map}）。$\langle\rho(s)x, \rho(s)x'\rangle = \langle x, x'\rangle$（$\forall\,s, x, x'$）。
 \item $1 < r_{\mathrm{B}}$、$r_{\mathrm{B}} < p_i$、$\dfrac{1 + q_2 + 2r_{\mathrm{B}}}{p_i} \le 1$。
@@ -13481,7 +13481,7 @@ $D$ をデータとする。$\rho(e_0)\circ P$ は、誤差 $\varepsilon_{\mathr
 %% BLOCK id=6E68 kind=remark role=summary topic=tb-b-inputs
 %%   lean=isNearIsometry_goodIdempotents_comp,levelRepresentation,hasAmplitudeBlocks_scaledPoincare
 %%   uses=MTH7,JK6U basis=lean-proof collated=snap-20261207-6
-\noindent 定理~\ref{thm:B-isometry} は、定理~\ref{thm:B-isometry-general} を、$\mathcal{V} = \mathcal{A}^{\mathrm{pr}}(Y_0)$、$\rho$ = データの表現を充填データの群 $\bar{\mathsf G}$ に移したもの（\lean{PoincareMap.BesselSeriesData.levelRepresentation}）、$P$ = 定義~\ref{def:B-scaled}、$q_2$ = パラメータの $q_2$、$\lambda = 9\log b$ で使い（$\rho(g_0\otimes g_1) = \rho(e_0)$ は \texttt{levelRepresentation\_goodIdempotentAbove\_eq}、振幅の区画は \lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare}、仮定 (2)〜(4) はデータの大きさの条件）、一般の定理が出す誤差 $b^{-6} + 4b^{-4}$ を、$\varepsilon_{\mathrm{sp}}$ に上げたものである（証明を読んだ。最大を取る理由は、定義~\ref{def:B-error} の直後）。
+\noindent 定理~\ref{thm:B-isometry} は、定理~\ref{thm:B-isometry-general} を、$\mathcal{V} = \mathcal{A}^{\mathrm{pr}}(Y_0)$、$\rho$ = データの表現を充填データの群 $\bar{\mathsf G}_{\mathfrak F}$ に移したもの（\lean{PoincareMap.BesselSeriesData.levelRepresentation}）、$P$ = 定義~\ref{def:B-scaled}、$q_2$ = パラメータの $q_2$、$\lambda = 9\log b$ で使い（$\rho(g_0\otimes g_1) = \rho(e_0)$ は \texttt{levelRepresentation\_goodIdempotentAbove\_eq}、振幅の区画は \lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare}、仮定 (2)〜(4) はデータの大きさの条件）、一般の定理が出す誤差 $b^{-6} + 4b^{-4}$ を、$\varepsilon_{\mathrm{sp}}$ に上げたものである（証明を読んだ。最大を取る理由は、定義~\ref{def:B-error} の直後）。
 %% END 6E68
 
 %% BLOCK id=6E04 kind=thm topic=tb-b-inputs
@@ -13591,12 +13591,12 @@ $\mathrm{Cl}_X$ を、源の群 $U(X_0)$ の、源のレベルについての類
 \begin{interpretation}[分かったことと、分かっていないこと]\label{int:MI-translates-open}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{$D_X$ と $\dim\mathcal{T}$ の比について、Lean の主張から言えること}（書き手の計算。Lean に、この形の主張は無い）。上から：ほぼ等長（定理~\ref{thm:B-isometry}）により、$e_0P$ の階数は $(1 - \varepsilon)D_X$ 以上なので、$(1 - \varepsilon)D_X \le \mathrm{dim}$。下から：解釈~\ref{int:MI-dims-data} (b) の左辺の $s = 1$ の項は $\|P^*P\|_{\mathrm{HS}}^2 \ge (\mathrm{tr}\,P^*P)^2/D_X \ge (1 - \varepsilon)^2D_X$ なので、$(1 - \varepsilon)^2\deg\cdot\mathrm{mass}_r \le \mathrm{fac}_{\mathrm{mom}}(b)\,D_X$。合わせると、$\mathrm{dim}/D_X$ は、おおよそ $1$ と $\#\bar{\mathsf G}$ の間にある。これは、充填データの上の一般の主張から言えることである。データ $D$ では、次の項のとおり、比が計算できる。
-\item \textbf{比は、計算できる}（書き手の計算。Lean に、この形の一つの主張は無いが、材料は、全部ある）。$\dim\mathcal{T}$ は、$(1 - b^{-8})$ 倍まで $\#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$（解釈~\ref{int:MI-translates}）。$D_X = \#I_X\cdot\#\mathrm{Cl}_X$ で、類の個数は、源のレベルが主レベルの逆像のとき $\#\mathrm{Cl}_X = \#\bar{H}\cdot[K_{\mathrm{st}} : \mathrm{Stab}_H]\cdot\mathrm{mass}_k$（\lean{PoincareMap.BesselSeriesData.card_classes_eq_reducedImage_mul_relIndex_mul_mass}。$\bar{H}$ は、$U(X_0)$ の整な点の、$\bar{\mathsf G}$ での像、$[K_{\mathrm{st}} : \mathrm{Stab}_H]$ は、格子の安定化群の $U(X_0)$ への逆像の、標準のレベルについての相対指数 \texttt{relIndex}）。この指数は、$\pi$ が $f$ 個の分裂する素点で素元、ほかで単数のとき $(p_N^{\,k} - 1)^f$ に等しい（\lean{PoincareMap.BesselSeriesData.relIndex_latticeStabilizer_of_splitSquarefree}。充填データの条件そのものは、下界 $(p_N^{\,k}/b)^f$ だけを言う）。だから
+\item \textbf{比は、計算できる}（書き手の計算。Lean に、この形の一つの主張は無いが、材料は、全部ある）。$\dim\mathcal{T}$ は、$(1 - b^{-8})$ 倍まで $\#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$（解釈~\ref{int:MI-translates}）。$D_X = \#I_X\cdot\#\mathrm{Cl}_X$ で、類の個数は、源のレベルが主レベルの逆像のとき $\#\mathrm{Cl}_X = \#\bar{H}\cdot[K_{\mathrm{st}} : \mathrm{Stab}_H]\cdot\mathrm{mass}_k$（\lean{PoincareMap.BesselSeriesData.card_classes_eq_reducedImage_mul_relIndex_mul_mass}。$\bar{H}$ は、$U(X_0)$ の整な点の、$\bar{\mathsf G}_{\mathfrak F}$ での像、$[K_{\mathrm{st}} : \mathrm{Stab}_H]$ は、格子の安定化群の $U(X_0)$ への逆像の、標準のレベルについての相対指数 \texttt{relIndex}）。この指数は、$\pi$ が $f$ 個の分裂する素点で素元、ほかで単数のとき $(p_N^{\,k} - 1)^f$ に等しい（\lean{PoincareMap.BesselSeriesData.relIndex_latticeStabilizer_of_splitSquarefree}。充填データの条件そのものは、下界 $(p_N^{\,k}/b)^f$ だけを言う）。だから
 \[
-  \frac{\mathrm{dim}}{D_X} \;\approx\; \frac{\#\bar{\mathsf G}}{\#\bar{H}}\cdot\frac{\deg\cdot\mathrm{mass}_r}{\#I_X\cdot(p_N^{\,k} - 1)^f\cdot\mathrm{mass}_k} \;=\; \frac{\#\bar{\mathsf G}}{\#\bar{R}_0}\cdot\Bigl(\frac{\mathcal{D}_{\mathrm{main}}}{\mathcal{D}_{\mathrm{id}}}\Bigr)^{-1}
+  \frac{\mathrm{dim}}{D_X} \;\approx\; \frac{\#\bar{\mathsf G}_{\mathfrak F}}{\#\bar{H}}\cdot\frac{\deg\cdot\mathrm{mass}_r}{\#I_X\cdot(p_N^{\,k} - 1)^f\cdot\mathrm{mass}_k} \;=\; \frac{\#\bar{\mathsf G}_{\mathfrak F}}{\#\bar{R}_0}\cdot\Bigl(\frac{\mathcal{D}_{\mathrm{main}}}{\mathcal{D}_{\mathrm{id}}}\Bigr)^{-1}
 \]
 （二つめの等号は、$\mathcal{D}_{\mathrm{main}}$、$\mathcal{D}_{\mathrm{id}}$ の定義（定義~\ref{def:PM-quantities}）から出る $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} = D_X/(\#\bar{R}_0\cdot\deg\cdot\mathrm{mass}_r)$ に、$D_X = \#I_X\cdot\#\mathrm{Cl}_X$ と、上の類の個数の式を入れるだけで出る。$\#\bar{R}_0 = \#\bar{H}\cdot M^{f\varrho(2k + 2\varrho + 1)}$ は、次の項で使う）。
-\item \textbf{大きさ。}$\bar{\mathsf G}$ は、$2f$ 個の選んだ素点での $GL_r$ の積なので、$\#\bar{\mathsf G} \approx M^{fr^2}$。$\bar{H}$ が $GL_k$ の積なら（定義からの読み。位数の補題は見ていない）$\#\bar{H} \approx M^{fk^2}$ で、$\#\bar{\mathsf G}/\#\bar{R}_0 \approx M^{f(\varrho + 1)(2k + 2\varrho + 1)}$。比の漸近の式 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M\,b^{-15/2})^{kf}\cdot\#I_X\cdot((k-1)!)^f$ を入れると、$m - 1 = 2\varrho + 1$ として
+\item \textbf{大きさ。}$\bar{\mathsf G}_{\mathfrak F}$ は、$2f$ 個の選んだ素点での $GL_r$ の積なので、$\#\bar{\mathsf G}_{\mathfrak F} \approx M^{fr^2}$。$\bar{H}$ が $GL_k$ の積なら（定義からの読み。位数の補題は見ていない）$\#\bar{H} \approx M^{fk^2}$ で、$\#\bar{\mathsf G}_{\mathfrak F}/\#\bar{R}_0 \approx M^{f(\varrho + 1)(2k + 2\varrho + 1)}$。比の漸近の式 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M\,b^{-15/2})^{kf}\cdot\#I_X\cdot((k-1)!)^f$ を入れると、$m - 1 = 2\varrho + 1$ として
 \[
   \frac{\mathrm{dim}}{D_X} \;\approx\; \frac{\bigl(M^{\,m-1}\,b^{15/2}\bigr)^{kf}}{\#I_X\cdot((k-1)!)^f}\qquad\bigl(b^{\pm kf/4}\text{ と、}M^{O(fm^2)}\text{ の因子を除いて}\bigr).
 \]
@@ -13669,7 +13669,7 @@ $b$ の冪への換算 & $M \le b^{23}$、$p_i \le b^{11}$、$p_N \le b^{60n_{\m
 \item 主項の、ポアソンの和公式の、$0$ でない周波数の誤差は、無限素点での減衰の因子 $\prod_v(|\mathrm{sc}_v|^{2\varrho + 1}/(Mp_N))^{k - n_{\mathrm{fr}}^7}$（\lean{BesselSeriesData.archimedeanDecayFactor}）を持つ。これは、「底が小さい」という形では使われない：減衰の因子とジーゲルの定数の積が、$\mathcal{D}_{\mathrm{id}}$ の型の量に、$k$ によらない因子（$b^{n_{\mathrm{fr}}^9f}$ 以下）を掛けたものに、ちょうど等しい（\lean{BesselSeriesData.scaledSiegelConst_mul_archimedeanDecayFactor_le} の証明）。だから、この誤差は、$\mathcal{D}_{\mathrm{id}}$ と $\mathcal{D}_{\mathrm{main}}$ の比（$b^{11kf}$ 以上）で、小さくなる。
 \end{itemize}
 
-\textbf{分かったこと。}調整は、「$b$ を仲立ちにして、全部を $b$ の冪に直す」ことから来る分が多い。本当の釣り合いは、二つである：(1) 利得 $M^{-kf}$ が、比 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M b^{-15/2})^{kf}$ に勝つこと。(2) $k$ が、損の指数（$n_{\mathrm{fr}}$ の多項式、いまは $n_{\mathrm{fr}}^9$）より大きいこと。$b$ の冪への換算をやめて、損を $(Mp_N)$ の冪、誤差を $2^{-\varrho}$ と $M$ の比のまま書けば、換算のための条件の多くは、要らなくなる見込みである（推測。損の側の評価を、全部は読んでいない）。ただし、出口の誤差が $b^{-1}$ より小さいことは、定理 C の補助の形式の費用のために、要る（上の項）。目標の次元と源の次元の比は、この式から計算できる（解釈~\ref{int:MI-translates-open}）：$\mathrm{dim}/D_X \approx (\#\bar{\mathsf G}/\#\bar{R}_0)\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})^{-1}$。
+\textbf{分かったこと。}調整は、「$b$ を仲立ちにして、全部を $b$ の冪に直す」ことから来る分が多い。本当の釣り合いは、二つである：(1) 利得 $M^{-kf}$ が、比 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M b^{-15/2})^{kf}$ に勝つこと。(2) $k$ が、損の指数（$n_{\mathrm{fr}}$ の多項式、いまは $n_{\mathrm{fr}}^9$）より大きいこと。$b$ の冪への換算をやめて、損を $(Mp_N)$ の冪、誤差を $2^{-\varrho}$ と $M$ の比のまま書けば、換算のための条件の多くは、要らなくなる見込みである（推測。損の側の評価を、全部は読んでいない）。ただし、出口の誤差が $b^{-1}$ より小さいことは、定理 C の補助の形式の費用のために、要る（上の項）。目標の次元と源の次元の比は、この式から計算できる（解釈~\ref{int:MI-translates-open}）：$\mathrm{dim}/D_X \approx (\#\bar{\mathsf G}_{\mathfrak F}/\#\bar{R}_0)\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})^{-1}$。
 \end{interpretation}
 %% END N168
 
@@ -15228,7 +15228,7 @@ $E$ を、$1$ の $5040$ 乗根を含む CM 体（ヴェイユのデータつき
 \item （局所の損）自然数 $\bar{M} \ne 0$ を $P_0$、$P_1$ が割る。$p = P_i$ なら、局所のガロア群の埋め込みが全射。窓の始まりについて、$P_j$ が十分大きい（\texttt{h\_large}）。$3\bar{t} \le \bar{h}$、$4\bar{m}\bar{h} \le \bar{h}^2$。結晶的な大きさの条件（\texttt{h\_sizes}）。
 \item （円分）$E \subset \mathbb{Q}(\zeta_{N_c})$、$N_c + \bar{t} < \bar{h}$、$f_E \ge 4$。
 \item （奇の類）自然数 $o \ne 0$ で、十分大きい係数の環で、奇の類の長さが $v(o)$ 以下。
-\item （生成元）$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の、$\mathrm{sel}$ についての持ち上げの生成元$\}$（定義~\ref{def:C-liftgen}。\lean{GoodTwists.Selmer.liftGenerators}）。持ち上げの生成元が在れば、$\#\prod_wGL_{r'}(k_w)$ と、どの類の固定群の位数も、$\bar{N}$ を割る。
+\item （生成元）$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の、$\mathrm{sel}$ についての持ち上げの生成元$\}$（定義~\ref{def:C-liftgen}。\lean{GoodTwists.Selmer.liftGenerators}）。持ち上げの生成元が在れば、$\#\prod_wGL_{r'}(\mathbb{F}_w)$ と、どの類の固定群の位数も、$\bar{N}$ を割る。
 \item （予算）持ち上げの生成元が在れば
 \[
   \mathrm{sel} + 2\,t'\cdot\mathrm{ram} + r'\cdot\lambda + \eta + v_p(\bar{N}) \;\le\; r'\cdot\beta,
@@ -15259,7 +15259,7 @@ $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で、$\mathcal{Z}$ が
 %%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[分母の上界]\label{thm:C-ribet}
 \leanhead{\lean{GoodTwists.Selmer.exists_operator_ellVal_le_liftValuationBound}、\lean{GoodTwists.Selmer.liftValuationBound}}{KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean:386、KeyTheorems/GoodTwists/Denominators/RibetOperators.lean:34}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$O$ を降下の対（階数 $r'$ の空間から、定値の空間 $V$ へ。$t' = n' - r'$）、$e_0$ を、選んだ素点の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$\mathrm{ram}, \mathrm{sel}, \mathrm{loc}, \mathrm{err} \in [0, \infty]$ とし、
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$O$ を降下の対（階数 $r'$ の空間から、定値の空間 $V$ へ。$t' = n' - r'$）、$e_0$ を、選んだ素点の上の群 $\prod_wGL_{r'}(\mathbb{F}_w)$ の群環の元、$\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$\mathrm{ram}, \mathrm{sel}, \mathrm{loc}, \mathrm{err} \in [0, \infty]$ とし、
 \[
   \mathrm{lvb} \;=\; \mathrm{sel} \;+\; 2\,t'\cdot\mathrm{ram} \;+\; r'\cdot\mathrm{loc} \;+\; \mathrm{err}
 \]
@@ -15948,6 +15948,7 @@ $V_j$、$\mathsf{G}_j$ & 重さ $(\kappa_X, e_j)$ のワイル加群 $\mathbb{C}
 $W_j$、$V^{\mathrm{aux}}_j$（補助の空間） & 下界の証明の補助の空間（$\dim W_j = r$、$\dim V^{\mathrm{aux}}_j = r + t$） & \ref{def:C-auxspaces} & \\
 $K_j$ & レベル：整、$\pi_M$ の上で $\equiv 1$、最後の行 $\equiv (0, \dots, 0, 1) \bmod \pi_N$ & \ref{def:forms} & \lean{levelX} \\
 $\bar{\mathsf G}$、$e_0$、$\tilde{e}_0$ & $\prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)$、良い型の中心の冪等元、$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ & \ref{def:target} & \lean{AdmissibleData.e₀} \\
+$\bar{\mathsf G}_{\mathfrak F}$、$\bar{\mathsf G}_{\mathfrak F,i}$ & 充填データの群 $\prod_{i = 0, 1}\bar{\mathsf G}_{\mathfrak F,i}$、$\bar{\mathsf G}_{\mathfrak F,i} = \prod_{w \in \mathrm{Pl}_i}GL_{\mathcal{B}}(\mathbb{F}_w)$（\ref{part:B}。$\bar{\mathsf G}$ と同型） & \ref{def:PM-groups} & \lean{BesselSeriesData.ResidueGL} \\
 $\mathrm{lf}$ & $\bar{\mathsf G}$ の元を $G(Y_m)$ の元に持ち上げる写像 & \ref{int:goodproj-data} & \lean{ThetaLift.liftFirstBlockResidue} \\
 $\mathrm{ls}_j$ & 格子の尺度 $(\mathfrak{d}_M/\bar{\mathfrak{d}}_M)^{\lfloor(\max(m-j,0)+1)/2\rfloor}$ & \ref{def:lattice-scale} & \\
 \end{symtable}
@@ -16068,7 +16069,7 @@ $c_1$ & $\mathrm{Re}\,G_1(1) = -1 - C$（$= c_{d,1}$） & \ref{def:quantities} &
 \item $d$：素数（$K = \mathbb{Q}(\sqrt{-d})$）。目標の次元は $\dim\mathcal{T}$（式の中では $\mathrm{dim}$。\ref{def:target} の断り）で、$d$ では書かない。\ref{part:C} 以降では、射影の分母 $d_p$、$d = (d_p)_p$ もある。
 \item $w$：重さ $w(\tau)$ と、$E$ の有限素点 $w$（$w \in P_N$、$w \mid \pi_M$）。重さの幾何平均は $\bar{w}$、素点の共役は $w^c$。
 \item $W$：積公式の数 $W$、補助の空間 $W_j$、重さの和 $W_{i,\iota}$（添字の形で別）。\ref{part:B} のベッセル関数 $W$、$W^\flat$、$\rho_W$ は、その章の中だけ。補題~\ref{lem:rem} の重さは $\tilde w$。
-\item $t$：$t = 5r$。窓の補題の尺度は $h$（\ref{sec:main-to-rh}、\ref{sec:app-window}）。$h$ は、ほかに、列の高さ、点 $h \in G(Y_m)$、$h_2 = \Delta/2$ にも使う。線形形式は $l$（\ref{def:poincare}）、平行移動の集合は $\mathfrak{t} \subset \bar{\mathsf G}$（\ref{sec:MI-inputs}）、$\bar{\mathsf G}$ の元は $s$、$s'$。\ref{part:B} では、充填データの群も $\bar{\mathsf G}$ と書く（Lean では別の型で、同型）。
+\item $t$：$t = 5r$。窓の補題の尺度は $h$（\ref{sec:main-to-rh}、\ref{sec:app-window}）。$h$ は、ほかに、列の高さ、点 $h \in G(Y_m)$、$h_2 = \Delta/2$ にも使う。線形形式は $l$（\ref{def:poincare}）、平行移動の集合は $\mathfrak{t} \subset \bar{\mathsf G}$（\ref{sec:MI-inputs}）、$\bar{\mathsf G}$ の元は $s$、$s'$。\ref{part:B} の充填データの群は $\bar{\mathsf G}_{\mathfrak F}$ と書いて、$\bar{\mathsf G}$ と分ける（Lean では別の型で、同型。定義~\ref{def:PM-groups}）。
 \item $\ell$：長さの上界と、行の長さ $\ell_{\tau,i}$、素数ごとの余長 $\ell_p$。
 \item $\lambda$：目標への写像のスケール（定義~\ref{def:maps}）。添字の付いた $\lambda_{d,q}$ は重み（定義~\ref{def:lambda}）、$\lambda_p$ は良いひねりの局所の損（定義~\ref{def:C-localexp}）、$\lambda_X$ は \ref{part:B} の数。\ref{part:A} の補題の中では、$\lambda_1$、$\lambda_2$ を行の長さ、$\lambda$ を図形にも使う（その補題の中だけ）。持ち上げの写像は $\mathrm{lf}$、点の移動は $r_i$、$r_{s,t}$。
 \item $c_p$：補うベクトルの分母の指数（仮定 (H6)。当てはめでは $c_p\log p = 2m^2t\,R_p$）だけ。良いひねりの予算は $\mathrm{bud}_p$。$C$：チョウラ・セルバーグの定数だけ（極の型の増え方は $C_{\mathcal{E}}$、係数の和の対数は $\varkappa$）。
