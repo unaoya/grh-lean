@@ -61,29 +61,4 @@ lemma card_columnFilling_mul_hookNumber_sq_le_exp
       congr 1
       ring
 
-/-- Bound the size of a frame of tuples from separate bounds on the number of components and on
-the column fillings weighted by the squared hook number. -/
-lemma card_mul_card_prod_mul_hookNumber_sq_le_exp
-    {Φ I : Type} [Fintype Φ] [DecidableEq Φ] [Fintype I] {n : Φ → Type} [∀ τ : Φ, Fintype (n τ)]
-    {κ : Φ → ℕ → ℕ} {a : ℕ} {x y : ℝ} (ha : 1 ≤ a)
-    (h_classes : ((Fintype.card I : ℝ) * a) ^ 2 ≤ exp x)
-    (h_fillings : (Nat.card (ColumnFilling n κ) : ℝ) * (hookNumber κ (rankAt n) : ℝ) ^ 2 ≤ exp y) :
-    (Fintype.card I : ℝ) *
-      ((Fintype.card (I × ColumnFilling n κ) : ℝ) * (a * (hookNumber κ (rankAt n) : ℝ) ^ 2)) ^ 2 ≤
-        exp (x / 2 + x + 2 * y) := by
-  let N : ℝ := Fintype.card I
-  have h_root : N * a ≤ exp (x / 2) := by
-    refine le_of_sq_le_sq ?_ (exp_pos _).le
-    rwa [← exp_nat_mul, Nat.cast_two, mul_div_cancel₀ _ two_ne_zero]
-  have h_card : N ≤ exp (x / 2) :=
-    (le_mul_of_one_le_right (Nat.cast_nonneg _) (Nat.one_le_cast.2 ha)).trans h_root
-  calc
-    _ = N * (N * a) ^ 2 *
-        ((Nat.card (ColumnFilling n κ) : ℝ) * (hookNumber κ (rankAt n) : ℝ) ^ 2) ^ 2 := by
-      rw [Fintype.card_prod, Nat.card_eq_fintype_card, Nat.cast_mul]
-      dsimp [N]
-      ring
-    _ ≤ exp (x / 2) * exp x * exp y ^ 2 := by grw [h_classes, h_card, h_fillings]
-    _ = _ := by simp [← exp_nat_mul, ← exp_add]
-
 end SchurModule

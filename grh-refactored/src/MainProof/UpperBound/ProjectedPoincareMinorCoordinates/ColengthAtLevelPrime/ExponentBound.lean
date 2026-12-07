@@ -75,11 +75,6 @@ variable [PadicPlace D.N] in
 /-- Exponent obtained by iterating the upward operator through the tower. -/
 def upIntegralExponent := D.sumDegreeOf (.inr ()) * (D.ϱ + 1 + 1)
 
-private local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
-    IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
-  P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N
-    D.N_modEq_one_conductor
-
 /-- The numerical colength exponent of the level-prime Up pullback fits in
 the uniform level loss times the source dimension. -/
 lemma upIntegralExponent_le_levelPrimeLoss_mul_finrank [PadicPlace D.N] :

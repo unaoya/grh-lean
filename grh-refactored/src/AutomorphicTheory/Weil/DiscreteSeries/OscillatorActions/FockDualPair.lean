@@ -516,6 +516,8 @@ scoped instance : NormedAddCommGroup (MvPolynomial ι ℂ) :=
         -- definite
         by grind [fockPairing_star_self_pos, inner]⟩)
 
+/-- The Fischer inner product space on `MvPolynomial ι ℂ`, with
+`⟪P, Q⟫ = fockPairing ℂ (MvPolynomial.map (starRingEnd ℂ) P) Q`. -/
 scoped instance : InnerProductSpace ℂ (MvPolynomial ι ℂ) := .ofCore _
 
 /-- For the Fischer inner product on complex polynomials, multiplication by `X b` is adjoint to the
@@ -668,7 +670,17 @@ theorem isLaplaceHarmonic_of_isKHighest {ν : R → ℤ} {l : HCParam ε} {P : M
     simp only [map_smul, Pi.add_apply, Pi.sub_apply, single_apply, eq_comm (a := b)]
     split_ifs <;> simp_all [add_smul, sub_smul]
   · rw [h_comm x z a b hxz, h_raise x z hxz h_lt]
-    grind
+    have h_left : (if z = a then T.fockLaplacian x b P else 0) = 0 := by
+      split_ifs with hza
+      · exact ih x b (by simpa only [hza] using sub_lt_sub_left h_lt (l b))
+          (by rwa [hxz, hza])
+      · rfl
+    have h_right : (if b = x then T.fockLaplacian a z P else 0) = 0 := by
+      split_ifs with hbx
+      · exact ih a z (by simpa only [← hbx] using sub_lt_sub_right h_lt (l a))
+          (by rwa [← hxz, ← hbx])
+      · rfl
+    simp only [map_zero, h_left, h_right, add_zero, sub_zero]
 
 /-- Let `ε a = ε b`. If the compact matrix unit `E b a` of the row action maps `N` into `G`, then
 `E a b` maps `perpInDegree j G` (the orthogonal complement of `G` in degree at most `j`) into

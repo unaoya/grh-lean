@@ -185,21 +185,6 @@ lemma neg_mem_Gamma_iff [HasPrimitiveRoot5040 E] (W : Space E n s) (g : G E s) :
   rw [mem_Gamma_iff_range, mem_Gamma_iff_range]
   simp [Space.neg]
 
-/-- Use the form of the space in the ordered Witt transport. -/
-protected noncomputable def wittTransport {X Y : Matrix n m E} (z : E)
-    (hz : IsUnit (z - star z)) (L M : Matrix m n E) (order : List m)
-    (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) : U V.J :=
-  wittTransportOrdered V.conjTranspose_J (by simp) z hz L M order h_gram
-
-omit [Fintype m] in
-/-- The supplied order and left inverses give transport of the whole frame. -/
-lemma wittTransport_spec {X Y : Matrix n m E} (z : E) (hz : IsUnit (z - star z))
-    {L M : Matrix m n E} (hL : L * X = 1) (hM : M * Y = 1) (order : List m)
-    (h_order : order.Nodup) (h_all : ∀ i, i ∈ order)
-    (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) :
-    (V.wittTransport z hz L M order h_gram : Matrix n n E) * X = Y :=
-  wittTransportOrdered_mul V.conjTranspose_J (by simp) z hz hL hM order h_order h_all h_gram
-
 /-- Witt's theorem. Let `J` be the matrix of `V`, and let `X` and `Y` be left invertible `n × m`
 matrices over `E` with `Xᴴ J X = Yᴴ J Y`. Then `g X = Y` for some `g` in the unitary group of `J`
 over `E`.

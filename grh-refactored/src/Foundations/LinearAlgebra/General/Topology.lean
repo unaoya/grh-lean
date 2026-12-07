@@ -59,7 +59,7 @@ instance : ContinuousAdd ℂ := inferInstance
 end MatrixAlgebra
 
 /-- The subgroup U of G is an open subset of G. -/
-@[to_additive]
+@[to_additive /-- The additive subgroup `U` of `G` is open if `IsOpen (U : Set G)`. -/]
 protected abbrev Subgroup.IsOpen {G : Type*} [Group G] [TopologicalSpace G] (U : Subgroup G) :
     Prop := IsOpen (X := G) U
 

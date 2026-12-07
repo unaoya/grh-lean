@@ -33,12 +33,5 @@ abbrev ofAbovePrimeDividing {ι : Type*} (π : 𝓞 E) (p : ι → ℕ)
     (i : Σ j, AbovePrimeDividing π (p j)) : FinPlace E :=
   i.2.val
 
-/-- Only finitely many places divide a nonzero integer and lie above `p`. -/
-theorem finite_abovePrimeDividing (π : 𝓞 E) (hπ : π ≠ 0) (p : ℕ) :
-    Finite (AbovePrimeDividing π p) := by
-  have h_places : {w : FinPlace E | w.Divides π}.Finite := by
-    simpa only [Divides, dvd_span_singleton] using
-      Ideal.finite_factors (Ideal.span_singleton_eq_bot.ne.mpr hπ)
-  exact (h_places.sep _).to_subtype
 
 end NumberFields.FinPlace

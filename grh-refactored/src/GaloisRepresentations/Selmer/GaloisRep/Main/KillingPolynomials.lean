@@ -205,8 +205,13 @@ lemma _root_.MatrixAlgebra.HasNoSmallRelations.inv_scalar_on_blocks {c : N → F
     simp [ite_apply, apply_ite]
   set Φ : (MvPolynomial (Fin n) k)[X] ≃ₐ[k] MvPolynomial (Option (Fin n)) k :=
     (optionEquivLeft k (Fin n)).symm with hΦ
-  have hp_ne : Φ p ≠ 0 := by aesop
-  have hq_ne : Φ q ≠ 0 := by aesop
+  have ne_zero_of_const_ne_zero (r : (MvPolynomial (Fin n) k)[X]) (hr : r.coeff 0 ≠ 0) :
+      Φ r ≠ 0 := by
+    intro h
+    have hr_zero : r = 0 := Φ.injective (h.trans Φ.map_zero.symm)
+    exact hr (by rw [hr_zero, Polynomial.coeff_zero])
+  have hp_ne := ne_zero_of_const_ne_zero p hp_const
+  have hq_ne := ne_zero_of_const_ne_zero q hq_const
   -- Total degrees add, that of `α` is at most that of `p`, and that of `q` is at least
   -- `q.natDegree`; so `α` has degree at most `p.natDegree`.
   have hα_p : ∑ i, α i ≤ (Φ p).totalDegree := calc

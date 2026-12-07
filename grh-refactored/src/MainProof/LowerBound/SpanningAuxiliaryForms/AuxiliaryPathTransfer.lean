@@ -3,6 +3,8 @@ module
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
 public import KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
 public import KeyTheorems.ChainVolume.GridPaths.BlockInsertionWeights
+import KeyTheorems.ChainVolume.GridPaths.MatrixTuples
+import all KeyTheorems.ChainVolume.PeriodAssembly.TerminalRowPeriodAssembly
 public import KeyTheorems.ChainVolume.PeriodAssembly.FirstToLastPeriodTransfer
 public import MainProof.Data.ChosenPlaces
 public import MainProof.Data.Sizes.LogBound
@@ -283,30 +285,103 @@ lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : AdmissibleData P) :
       let index (z : Bool) (i : ℕ) := gridNodeResidueLevelIndex (ι := D.NodeIndex)
         (reduceToTriangle ϑ true) (z, i, D.m)
       let scale (z : Bool) : ℂ := rowCoeff z * index z D.m / index z 0
-      have h_left (S) : (terminalForm S false y).val =
-          ofAlgForm (param false D.m) (D.gridSigns false 0 D.m D.m) (scale false • terminalAlg S false) :=
-        hc false S y
-      have h_right (S) : (terminalForm S true φ).val =
-          ofAlgForm (param true D.m) (D.gridSigns true 0 D.m D.m) (scale true • terminalAlg S true) :=
-        hc true S φ
-      have h_integral := sum_diagonalLinePeriod_eq_mul_normalizedBranchingClassPeriod_of_gridNodeLevel
-        (ι := D.NodeIndex) (m := D.m) (κ := columnsOfLastPath) (e := fun z ↦ expAt z D.m)
-        (s := fun z ↦ D.gridSigns z 0 D.m D.m) (σ := D.gridDiagEquiv D.m) (d := true)
-        (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+      let M := gridModulus ϑ
+      let e := lastPathMatricesEquiv (R := M.ResidueRing) (ι := D.NodeIndex) D.m
+      let kernel (z : Bool) (i : ℕ) :=
+        ThetaLift.Exchange.kernelPair (D.gridParam z 0 i D.m) (D.gridSigns z 0 i D.m) true
+      let opposite :=
+        ThetaLift.Exchange.kernelPair (D.gridParam false 0 D.m D.m) (D.gridSigns false 0 D.m D.m) false
+      let advance (z : Bool) (i : ℕ) :=
+        liftMove (D := D) (ϑ := ϑ) (z := z) (a := i) (b := D.m)
+      let lift (z : Bool) (i : ℕ)
+          (Y : Matrix (D.GridIndex z (i + 1) D.m) (D.GridIndex z i D.m) M.ResidueRing) :=
+        (D.lastPathKernel ϑ z i).lift
+          (edgeVacuumScale (P.vacuumScale D.towerExp) (D.GridIndex z i D.m) (D.GridIndex z (i + 1) D.m) •
+            vacuumDatum (stdSpace D.E (D.GridIndex z i D.m)) (stdSpace D.E (D.GridIndex z (i + 1) D.m))
+              M (Pi.single Y 1))
+      let startAlg (z : Bool) :=
+        (D.gridSpace 0 z 0 D.m).toAlgForm ((pathWeights z).2.2 0 zero_le) (initial z)
+      have h_form (S : ↥W) (z : Bool) :
+          LinearMap.compUpToWithMatrices (n := fun i ↦ D.GridIndex z i D.m)
+            (F := fun i ↦ D.GridForm z i D.m) (m := D.m) (advance z) (e S z) (initial z) =
+              terminalForm S z (initial z) := by
+        have h_map := GridPath.row_formMap_eq_compUpToWithMatrices (ι := D.NodeIndex)
+          (sign := fun z i j ↦ D.gridSigns z 0 i j) D.m D.m S.val z (D.gridSpace 0 z)
+          (fun i j ↦ ThetaLift.Exchange.kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j) true)
+          (fun i j ↦ transposedMove (D := D) (ϑ := ϑ) (z := z) (a := i) (b := j))
+          (fun i j ↦ liftMove (D := D) (ϑ := ϑ) (z := z) (a := i) (b := j))
+        exact congrArg (fun L : D.GridForm z 0 D.m →ₗ[ℂ] D.GridForm z D.m D.m ↦ L (initial z)) h_map.symm
+      have h_alg (S : ↥W) (z : Bool) :
+          LinearMap.compUpToWithMatrices (n := fun i ↦ D.GridIndex z i D.m)
+            (F := fun i ↦ AlgForm (D.GridIndex z i D.m) (columnsOfLastPath z) (expAt z i))
+            (m := D.m) (lift z) (e S z) (startAlg z) = terminalAlg S z := by
+        have h_matrices : e S z = fun i : ↥(Ico 0 D.m) ↦ S.val (rowEdge z i.val D.m) :=
+          funext fun i ↦ lastPathMatricesEquiv_apply D.m S z i
+        rw [h_matrices]
+        have h_chain := LinearMap.compUpToWithMatrices_eq_compUpTo
+          (n := fun i ↦ D.GridIndex z i D.m)
+          (F := fun i ↦ AlgForm (D.GridIndex z i D.m) (columnsOfLastPath z) (expAt z i))
+          (m := D.m) (lift z) (fun i ↦ S.val (rowEdge z i D.m))
+        exact LinearMap.congr_fun h_chain (startAlg z)
+      have h_arrive (z : Bool)
+          (X : (i : ↥(Ico 0 D.m)) → Matrix (D.GridIndex z (i.val + 1) D.m) (D.GridIndex z i.val D.m)
+            M.ResidueRing) :
+          (LinearMap.compUpToWithMatrices (n := fun i ↦ D.GridIndex z i D.m)
+            (F := fun i ↦ D.GridForm z i D.m) (m := D.m) (advance z) X (initial z)).val =
+              ofAlgForm (param z D.m) (D.gridSigns z 0 D.m D.m)
+                (scale z • LinearMap.compUpToWithMatrices (n := fun i ↦ D.GridIndex z i D.m)
+                  (F := fun i ↦ AlgForm (D.GridIndex z i D.m) (columnsOfLastPath z) (expAt z i))
+                  (m := D.m) (lift z) X (startAlg z)) := by
+        let X' := fun w : Bool ↦ if h : w = z then h.symm ▸ X else 0
+        let S := e.symm X'
+        have hX : e S z = X := by simp [S, X']
+        have h : (terminalForm S z (initial z)).val =
+            ofAlgForm (param z D.m) (D.gridSigns z 0 D.m D.m) (scale z • terminalAlg S z) :=
+          hc z S.val (initial z)
+        rw [← h_form S z, ← h_alg S z, hX] at h
+        exact h
+      have hK : ThetaLift.Exchange.IsConjKernelPair (fun d ↦ bif d then opposite else kernel false D.m) := by
+        intro d
+        cases d
+        · exact isConjKernelPair_gridKernel (D := D) (z := false) ⟨le_rfl, le_rfl⟩ true
+        · exact isConjKernelPair_gridKernel (D := D) (z := false) ⟨le_rfl, le_rfl⟩ false
+      have h_sign := D.sumElim_gridSigns_comp_gridDiagEquiv_symm (j := D.m) le_rfl
+      have h_sum := ThetaLift.gridNodeSpace_diagonal_eq_sum (ι := D.GridIndex) D.gridSigns D.spaceY
+        (fun _ _ ↦ rfl) D.m le_rfl D.gridDiagEquiv
+        (fun _ h ↦ D.sumElim_gridSigns_comp_gridDiagEquiv_symm h)
+      have h_false := (pathWeights false).2.2 D.m le_rfl
+      have h_true := (pathWeights true).2.2 D.m le_rfl
+      have h_branch := branchingPairingMatrix_spec h_sign (D.gridSigns_eq_one le_rfl)
+        h_true h_false (lastPath_diagonal_interlace (D := D))
+      let u : Gf D.E Unit := M.flipScalar ^ D.m
+      have h_integral := sum_chainPairings_eq_mul_branchingClassPeriod
+        (n := fun z i ↦ D.GridIndex z i D.m) (s := fun z i ↦ D.gridSigns z 0 i D.m)
+        (κ := columnsOfLastPath) (e := expAt) (V := fun z i ↦ D.gridSpace 0 z i D.m)
+        h_sum kernel opposite hK h_false h_branch advance lift initial startAlg
+        (level false D.m) g u (fun X ↦ Ψ ϑ (e.symm X)) scale (h_arrive false) (h_arrive true)
+      rw [← e.sum_comp] at h_integral
+      have h_scale := lastPathScale_eq_proportionalFactor_div_card_of_twistPlaces
+        (ι := D.NodeIndex) (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
         (D.levelPlaces ClassField.TameChar.one).apart (D.levelPlaces ϑ.toTameChar).apart D.natB
         (gridModulus_ideal_le_triangleModulus_ideal ϑ true)
         (gridModulus_ideal_le_triangleModulus_ideal (D := D) 1 true)
         (gridModulus_ideal_le_triangleModulus_ideal ϑ false)
-        rfl rfl rfl rfl
-        ((pathWeights false).2.2 D.m le_rfl) ((pathWeights true).2.2 D.m le_rfl)
-        (D.gridSigns_eq_one le_rfl) (lastPath_diagonal_interlace (D := D)) (D.gridSpace 0 false D.m D.m)
-        (ThetaLift.gridNodeSpace_diagonal_eq_sum (ι := D.GridIndex) D.gridSigns D.spaceY
-          (fun _ _ ↦ rfl) D.m le_rfl D.gridDiagEquiv
-          (fun _ h ↦ D.sumElim_gridSigns_comp_gridDiagEquiv_symm h))
-        (isConjKernelPair_gridKernel ⟨le_rfl, le_rfl⟩) (level false D.m) rfl g
-        ((gridModulus ϑ).flipScalar Unit ^ D.m) W (Ψ ϑ) terminalAlg
-        (fun S ↦ terminalForm S false y) (fun S ↦ terminalForm S true φ) rowCoeff
-        (fun S _ ↦ h_left S) (fun S _ ↦ h_right S)
+        rfl rfl rfl rfl D.m (branch g) rowCoeff
+      -- Read the sums back on supported grid tuples and apply the level comparison.
+      rw [branchingClassPeriod, ← e.sum_comp] at h_integral
+      simp only [Equiv.symm_apply_apply, h_form, h_alg] at h_integral
+      let rowPair (S : GridEdgeTuple M.ResidueRing D.NodeIndex) :=
+        Ψ ϑ S * diagonalLinePeriod (d := false) hK (fun _ ↦ (-1) ^ D.m)
+          (D.gridDiagEquiv D.m) h_sign h_sum u g (terminalForm S false y) (terminalForm S true φ)
+      let branchPair (S : GridEdgeTuple M.ResidueRing D.NodeIndex) :=
+        Ψ ϑ S * classIntegral stdRatPoints (level false D.m) fun t ↦
+          branchingPairingBilin (D.gridDiagEquiv D.m) (columnsOfLastPath true) (expAt true D.m) h_false
+            ((terminalAlg S false).val t) ((terminalAlg S true).val (U.block (D.gridDiagEquiv D.m) (t, u)))
+      change (∑ S : ↥W, rowPair S.val) =
+        (branch g * scale false * scale true / stdLevelIndex (level false D.m)) *
+          ∑ S : ↥W, branchPair S.val at h_integral
+      rw [Finset.sum_coe_sort W rowPair, Finset.sum_coe_sort W branchPair,
+        h_scale, div_mul_eq_mul_div, mul_div_assoc] at h_integral
       exact h_integral
   exact ⟨h_datum, c, hc, h_back _ (fun point ↦ ⟨_, h_last point⟩) g⟩
 

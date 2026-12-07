@@ -48,7 +48,7 @@ public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
 public import AutomorphicTheory.ThetaLift.Weil.Periods.ConstantTerm
 public import AutomorphicTheory.AutomorphicForm.General.PrincipalLevelBlocks
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
-public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.ApartLevelPlaces
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import KeyTheorems.ChainVolume.GridPaths.GridLevelFactors
 public import KeyTheorems.ChainVolume.GridPaths.PathData

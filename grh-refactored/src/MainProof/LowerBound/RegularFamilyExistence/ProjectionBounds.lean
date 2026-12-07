@@ -18,7 +18,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
+public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.AutomorphicForm.General.ShortForms
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.ChosenPlaces
@@ -84,7 +84,7 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 @[expose] public section
 
-open GoodTwists.Selmer Selmer Selmer
+open GoodTwists.Selmer Selmer
 
 open ThetaLift.Rows
 

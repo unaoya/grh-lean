@@ -40,11 +40,6 @@ def sphericalHeckeActionAtLevel :
     sphericalAlgebraAtLevel H J →ₐ[ℂ] (∀ i, Module.End ℂ (levelSpace (ρ i) J)) :=
   AlgHom.pi fun i ↦ sphericalHeckeActionOn H J (ρ i)
 
-/-- The simultaneous image of the spherical group algebra on this family of fixed spaces. -/
-def sphericalHeckeAlgebra :
-    Subalgebra ℂ (∀ i, Module.End ℂ (levelSpace (ρ i) J)) :=
-  (sphericalHeckeActionAtLevel H J ρ).range
-
 /-- The spherical group algebra acts simultaneously on forms of the given parameter fixed by
 the level, for every Hermitian space with the given basis indices. -/
 def sphericalHeckeActionOnForms {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]

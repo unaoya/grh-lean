@@ -817,21 +817,6 @@ def IsArchApproximation (d : 𝓞 E) (u : EuclideanSpace ℂ (InfinitePlace E ×
   a ∈ V.baseLattice ∧ ‖u - V.archCoords ((2 / d.val) • a)‖ ≤
     (2 * (Core.numInfPlaces E * Fintype.card n)) ^ 2 / V.firstMinimum
 
-open scoped Classical in
-/-- Take the first adequate vector from a supplied enumeration of rational candidates. -/
-noncomputable def firstArchApproximation {m : ℕ} (d : 𝓞 E)
-    (u : EuclideanSpace ℂ (InfinitePlace E × n)) (candidates : Fin m → n → E)
-    (h : ∃ i, V.IsArchApproximation d u (candidates i)) : n → E :=
-  candidates (Fin.find (fun i ↦ V.IsArchApproximation d u (candidates i)) h)
-
-open scoped Classical in
-/-- The selected rational candidate belongs to the lattice and meets the distance bound. -/
-lemma firstArchApproximation_spec {m : ℕ} (d : 𝓞 E)
-    (u : EuclideanSpace ℂ (InfinitePlace E × n)) (candidates : Fin m → n → E)
-    (h : ∃ i, V.IsArchApproximation d u (candidates i)) :
-    V.IsArchApproximation d u (V.firstArchApproximation d u candidates h) :=
-  Fin.find_spec h
-
 /-- Approximation by lattice vectors. Let `d` be a nonzero element of the different of `E`. Every
 point `u` of the archimedean coordinate space lies within `(2 f n)² / λ` of the archimedean
 coordinates of `(2 / d) a` for some `a` in the lattice `V.baseLattice`. Here `n` in the bound means
@@ -853,16 +838,6 @@ lemma exists_archApproximation {d : 𝓞 E} (hd : d ≠ 0) (h_diff : d ∈ diffe
       ⟨k, by simpa using hk.symm⟩
   simpa [IsArchApproximation, Λ, ← mem_toAddSubgroup, finrank_real_of_complex] using
     weak_transference_covering_radius Λ V.firstMinimum_pos h_dual u
-
-/-- A list covering all adequate rational vectors contains a valid candidate. -/
-lemma exists_archApproximationCandidate {m : ℕ} {d : 𝓞 E} (hd : d ≠ 0)
-    (h_diff : d ∈ differentIdeal ℤ (𝓞 E)) (u : EuclideanSpace ℂ (InfinitePlace E × n))
-    (candidates : Fin m → n → E)
-    (h_cover : ∀ a, V.IsArchApproximation d u a → a ∈ Set.range candidates) :
-    ∃ i, V.IsArchApproximation d u (candidates i) := by
-  obtain ⟨a, h_app⟩ := V.exists_archApproximation hd h_diff u
-  obtain ⟨i, rfl⟩ := h_cover a h_app
-  exact ⟨i, h_app⟩
 
 /-- A set `S` of rational vectors spans `E ^ n` over `E` if the archimedean coordinates
 `V.archCoords ξ` (the components of `x⁻¹ ξ` at the infinite places, `x` the point of `V`) of its

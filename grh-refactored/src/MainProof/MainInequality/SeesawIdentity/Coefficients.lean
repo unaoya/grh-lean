@@ -280,13 +280,6 @@ noncomputable abbrev unfoldStageOn :
   unfoldBesselChainFromForm (m := 2 * D.ϱ + 1) (fun j hj ↦ D.gradingY j hj)
     (fun j ↦ D.chainChar ϑ (j + 1)) (datumY ϑ) t φ.1 (fun j ↦ (ξ j, y j))
 
-/-- The Bessel function after `k` steps transforms by the unipotent character of its grading. -/
-private lemma isEquivariant_unfoldStageOn (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
-    (D.gradingY k hk).IsEquivariant (unfoldStageOn ϑ t φ ξ y k hk) :=
-  isEquivariant_unfoldBesselChainFromForm (I := D.Y) (X := D.X) (V := D.spaceY) (m := 2 * D.ϱ + 1)
-    (fun j hj ↦ D.gradingY j hj) (fun j ↦ D.chainChar ϑ (j + 1))
-    (datumY ϑ) t φ.1 (fun j ↦ (ξ j, y j)) (by simp) (fun _ _ ↦ rfl) k hk
-
 /-- The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. -/
 noncomputable abbrev unfoldStage (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} {s : ℕ} [Fintype X]
     [DecidableEq X] (Y' : Grading (D.spaceY (k + 1)) D.N X s) : UnitaryGroups.G D.E (D.signsY (k + 1)) → ℂ :=

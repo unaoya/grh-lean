@@ -31,7 +31,7 @@ open AutomorphicForm ClassField CyclotomicTower DiscreteSeries GoodTwists.Selmer
 
 open GoodTwists
 
-open Selmer Selmer
+open Selmer
 
 open ThetaLift.Rows
 
@@ -69,6 +69,49 @@ private lemma descentPair_principalFormW_eq (ϑ : ClassField.TameChar D.E (D.M *
     (j : D.LiftIndex) :
     (D.descentPair ϑ j).PrincipalFormW D.paramW = D.PrincipalForm (D.spaceW j) := rfl
 
+/-- Apply the principal-level spanning theorem with the eigensystems compared at the last stage. -/
+private theorem goodLift_range_le_span_of_principalStageLift
+    (j : D.LiftIndex) (ϑ : ClassField.Twist D.E (D.M * D.N))
+    [Module.Finite ℂ ((D.descentPair ϑ j).PrincipalFormW D.paramW)]
+    (h_absent : ∀ q : FinPlace D.E × ℕ → ℂ,
+      D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q = ⊥ →
+        D.GoodForm (D.spaceW j) ⊓ D.eigenPart (D.spaceW j) q = ⊥) :
+    (D.goodLift ϑ j).range ≤ span ℂ
+      {y ∈ (D.goodLift ϑ j).range |
+        (∃ c, y ∈ (typeProjection (D.descentPair ϑ j) c).range ∧
+          D.regularLiftLevel.IsLiftSetting D.regularLiftRanks D.chiMLocal (D.descentPair ϑ j) c
+            (LevelPlaces.ofFamilyAndFinset (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+              ϑ.Q (D.levelPlaces ϑ).apart) ϑ.tamePart ∧
+          (typeProjection (D.descentPair ϑ j) c).range ≤ ((D.descentPair ϑ j).groupAlgAction D.e₀).range) ∧
+        ∃ q, D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ ∧
+          (D.descentPair ϑ j).HasLiftHeckePolynomial y (fun w i ↦ q (w, i))} := by
+  let O := D.descentPair ϑ j
+  let stagedLift := O.thetaLiftAtPrincipalLevelOnStages D.m j
+    (fun hj ↦ D.fitsParams_descentPair ϑ ⟨j, hj⟩)
+  have h_lift : stagedLift = O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) :=
+    dite_eq_left j.property
+  have h_rep : O.principalSourceRep D.paramW = D.principalRep (D.spaceW j) := rfl
+  have h_range : (stagedLift.domRestrict ((O.principalSourceRep D.paramW).asAlgebraHom D.e₀).range).range =
+      (D.goodLift ϑ j).range := by
+    rw [h_rep]
+    rfl
+  have h_span := range_thetaLiftAtPrincipalLevel_le_span_hasLiftHeckePolynomial
+    (r := D.RowIndex) (level := D.regularLiftLevel) (ranks := D.regularLiftRanks)
+    (ω := D.chiMLocal) (θ := ϑ.tamePart)
+    (places := LevelPlaces.ofFamilyAndFinset (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+      ϑ.Q (D.levelPlaces ϑ).apart)
+    (e₀ := D.e₀) (O := O) (chosenDecEq := Classical.decEq _)
+    (h_fit := D.fitsParams_descentPair ϑ j)
+    (D.GoodForm (D.spaceW D.m)) (D.eigenPart (D.spaceW D.m)) D.goodTupleFamilies rfl
+    (fun _ hc ↦ Selmer.isLiftSetting_of_goodTupleFamilies ϑ j hc)
+    (fun q hq h_bot ↦ by
+      have h_stage := h_absent q h_bot
+      apply hq
+      apply h_stage)
+  dsimp only at h_span
+  rw [← h_lift, h_range] at h_span
+  with_reducible apply h_span
+
 /-- The range of the standard good lift is spanned by the lifts with one allowed local label
 and an eigensystem occurring in the final source space. -/
 theorem goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel
@@ -83,32 +126,14 @@ theorem goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel
         ∃ q, D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ ∧
           (D.descentPair ϑ j).HasLiftHeckePolynomial y (fun w i ↦ q (w, i))} := by
   let O := D.descentPair ϑ j
+  have h_finite : Module.Finite ℂ (D.PrincipalForm (D.spaceW j)) :=
+    UnitaryGroups.Space.finite_levelSpace (V := D.spaceW j)
+      (D.isCuspKernel_typeKernel_paramW (s := D.signsW j) (hs := D.hasGap_paramW j))
+      ⟨D.chosenLevel, isOpen_levelOf⟩
   let _ : Module.Finite ℂ (O.PrincipalFormW D.paramW) := by
     rw [D.descentPair_principalFormW_eq]
-    exact inferInstanceAs (Module.Finite ℂ (D.PrincipalForm (D.spaceW j)))
-  let lift := O.thetaLiftAtPrincipalLevelOnStages D.m j
-    (fun hj ↦ D.fitsParams_descentPair ϑ ⟨j, hj⟩)
-  let ρ := levelRep (w := O.chosenPlace) (H := ⊥)
-    (O.W.formRep (typeKernel D.paramW O.signs)) 1
-    (MonoidHom.id (O.ChosenGL D.RowIndex)) (by simp)
-  have h_rep : ρ = D.principalRep (D.spaceW j) := rfl
-  have h_range : (lift.domRestrict (ρ.asAlgebraHom D.e₀).range).range =
-      (D.goodLift ϑ j).range := by
-    rw [h_rep]
-    rfl
-  have h_span := range_thetaLiftAtPrincipalLevel_le_span_hasLiftHeckePolynomial
-    (r := D.RowIndex) (level := D.regularLiftLevel) (ranks := D.regularLiftRanks)
-    (ω := D.chiMLocal) (θ := ϑ.tamePart)
-    (places := LevelPlaces.ofFamilyAndFinset (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-      ϑ.Q (D.levelPlaces ϑ).apart)
-    (e₀ := D.e₀) O (chosenDecEq := Classical.decEq _)
-    (D.fitsParams_descentPair ϑ j) lift (dite_eq_left j.property)
-    (D.GoodForm (D.spaceW D.m)) (D.eigenPart (D.spaceW D.m)) D.goodTupleFamilies rfl
-    (fun _ hc ↦ Selmer.isLiftSetting_of_goodTupleFamilies ϑ j hc)
-    (fun q hq h_bot ↦ hq
-      (D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW D.m) h_bot))
-  dsimp only at h_span
-  rw [h_range] at h_span
-  with_reducible apply h_span
+    exact h_finite
+  apply D.goodLift_range_le_span_of_principalStageLift j ϑ
+  exact fun q ↦ D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW D.m) (q := q)
 
 end AdmissibleData

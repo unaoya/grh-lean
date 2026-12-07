@@ -167,31 +167,30 @@ lemma exists_eq_one_add_mul_mul_and_map_trace_ne_zero (N : ℕ) {a : LocField w}
   have h_not_all : ∃ i : Fin N, d i ≠ 0 := by
     by_contra! h_eq
     simp_all [funext h_eq]
+  let B : Matrix (Fin N) (Fin N) (LocInt w) := k⁻¹ * b * k
   have h_cross : ∃ j i : Fin N, d j = 0 ∧ d i ≠ 0 ∧
-      residue (LocInt w) ((k⁻¹ * b * k) j i) ≠ 0 := by
-    simpa only [Matrix.map_apply, Matrix.coe_units_inv] using
+      residue (LocInt w) (B j i) ≠ 0 := by
+    simpa only [B, Matrix.map_apply, Matrix.coe_units_inv] using
       exists_ne_zero_of_irreducible_charpoly hb h_some h_not_all
-  let selected := cuspidalCrossEntry w d (k⁻¹ * b * k)
+  let selected := cuspidalCrossEntry w d B
   have h_selected : selected.isSome := by
     classical
     obtain ⟨j, i, hj, hi, h_unit⟩ := h_cross
     simp only [selected, cuspidalCrossEntry, List.isSome_find?, List.any_eq_true]
     exact ⟨(j, i), by simp, decide_eq_true ⟨hj, hi, h_unit⟩⟩
-  have h_found : let ji := selected.get h_selected
-      d ji.1 = 0 ∧ d ji.2 ≠ 0 ∧ residue (LocInt w) ((k⁻¹ * b * k) ji.1 ji.2) ≠ 0 :=
-    cuspidalCrossEntry_spec w d (k⁻¹ * b * k) h_selected
+  have h_found := cuspidalCrossEntry_spec w d B h_selected
   dsimp only at h_found
   generalize h_ji : selected.get h_selected = ji at h_found
   rcases ji with ⟨j, i⟩
   obtain ⟨hj, hi, h_entry_ne⟩ := h_found
-  have h_unit_val : v ((k⁻¹ * b * k) j i : LocField w) = 1 := by
+  have h_unit_val : v (B j i : LocField w) = 1 := by
     simpa [adicCompletionIntegers.isUnit_iff_valued_eq_one] using h_entry_ne
   -- Write `a = (k⁻¹ b k) j i * d i * t` in the field `LocField w`; then `d i * t` has the
   -- valuation of `a`. The test element is `K (1 + single i j (d i * t)) K⁻¹`, where the
   -- trace is `a`.
-  have h_entry_val_ne : ((k⁻¹ * b * k) j i : LocField w) ≠ 0 :=
+  have h_entry_val_ne : (B j i : LocField w) ≠ 0 :=
     v.ne_zero_iff.mp (ne_of_eq_of_ne h_unit_val one_ne_zero)
-  obtain ⟨t, rfl⟩ : ∃ t : LocField w, a = (k⁻¹ * b * k) j i * d i * t :=
+  obtain ⟨t, rfl⟩ : ∃ t : LocField w, a = B j i * d i * t :=
     ⟨_, (mul_inv_cancel_left₀ (mul_ne_zero h_entry_val_ne hi) a).symm⟩
   have h_ne : i ≠ j := ne_of_apply_ne d fun h ↦ hi (h.trans hj)
   have h_dt_val : v (d i * t) = .exp (-1) := by
@@ -199,7 +198,12 @@ lemma exists_eq_one_add_mul_mul_and_map_trace_ne_zero (N : ℕ) {a : LocField w}
   have h_dt_int : d i * t ∈ v.integer := by simp +decide [v.mem_integer_iff, h_dt_val]
   have h_transv_mem : transvectionGL h_ne (d i * t) ∈ localCongruence (Fin N) w 0 := by
     refine ⟨transvectionGL_mem_intGL h_ne h_dt_int, fun i' j' ↦ ?_⟩
-    aesop (add simp [transvection, single_apply])
+    change v ((transvection i j (d i * t) - 1) i' j') ≤ _
+    rw [transvection, add_sub_cancel_left, Matrix.single_apply]
+    split
+    · exact h_dt_val.le
+    · rw [map_zero]
+      exact zero_le
   obtain ⟨h_int', h_red⟩ := mem_localCongruence_zero.mp h_transv_mem
   have h_conj : K * transvectionGL h_ne (d i * t) * K⁻¹ ∈ localCongruence (Fin N) w 0 :=
     mem_localCongruence_zero.mpr ⟨_, reduceGL.normal_ker.conj_mem _ h_red ⟨K, k, hk⟩⟩
@@ -232,8 +236,8 @@ lemma exists_eq_one_add_mul_mul_and_map_trace_ne_zero (N : ℕ) {a : LocField w}
       simpa [mul_add, add_mul, mul_assoc, -coe_units_inv, hs_mul_diag, hs_single, transvection]
         using h_ne_zero
     have h_trace : (b.map Subtype.val * (K.val * (diagonal d * (s * K⁻¹.val)))).trace =
-        (k⁻¹ * b * k) j i * d i * t := by
-      simp [s, ← hk, ← mul_assoc, trace_mul_cycle _ s, trace_mul_single, mul_apply, ← map_inv,
+        B j i * d i * t := by
+      simp [s, B, ← hk, ← mul_assoc, trace_mul_cycle _ s, trace_mul_single, mul_apply, ← map_inv,
         diagonal]
     rwa [h_trace]
 

@@ -116,23 +116,27 @@ variable {H X G : Type*} [MeasurableSpace H] [MeasurableSpace X] [SMul H X] (ν 
 namespace Analysis
 
 /-- The property that β: X → [0, ∞] is measurable and ∫_H β(hx) dν(h) = 1 for every x in X. -/
-@[to_additive IsAddCutoff]
+@[to_additive IsAddCutoff /-- A weight `β : X → ENNReal` is an additive cutoff if it is
+measurable and `∫⁻ h : H, β (h +ᵥ x) ∂ν = 1` for every `x : X`. -/]
 def IsCutoff (β : X → ENNReal) : Prop := Measurable β ∧ ∀ x : X, ∫⁻ h : H, β (h • x) ∂ν = 1
 
 /-- A chosen weight for the action of `H`, with measure `ν`, on `X`. It is a cutoff when the action
 has one (`Analysis.isCutoff_chosenCutoff`); otherwise it is an unspecified function. -/
-@[to_additive chosenAddCutoff]
+@[to_additive chosenAddCutoff /-- The chosen additive weight is
+`Classical.epsilon (IsAddCutoff ν)`. -/]
 noncomputable abbrev chosenCutoff : X → ENNReal := Classical.epsilon (IsCutoff ν)
 
 /-- The measure βμ on X for the weight β = `Analysis.chosenCutoff ν`. When a cutoff exists
 (`Analysis.HasCutoff`), ν is inversion invariant and μ is H-invariant, both s-finite, integrating an
 H-invariant function against it gives the integral over H\X, for every choice of cutoff. -/
-@[to_additive addOrbitMeasure]
+@[to_additive addOrbitMeasure /-- The additive orbit measure on `X` is
+`μ.withDensity (chosenAddCutoff ν)`. -/]
 noncomputable abbrev orbitMeasure : Measure X := μ.withDensity (chosenCutoff ν)
 
 /-- The hypothesis that the action of H, with measure ν, on X admits a cutoff: a measurable
 weight with integral one over each orbit. -/
-@[to_additive HasAddCutoff]
+@[to_additive HasAddCutoff /-- The additive action on `X` admits a cutoff if there exists a
+weight `β : X → ENNReal` satisfying `IsAddCutoff ν β`. -/]
 abbrev HasCutoff (X : Type*) [MeasurableSpace X] [SMul H X] : Prop :=
   Fact (∃ β : X → ENNReal, IsCutoff (X := X) ν β)
 
@@ -153,7 +157,8 @@ instance (priority := high) smulSubgroupSelf : SMul N G := inferInstance
 /-- The measure on G that computes integrals over N\G, when N with counting measure has a cutoff
 (for example when N is discrete) and μ is invariant under N. It is μ weighted by a cutoff chosen for
 the action of N, with counting measure, on G. By default μ is `volume`. -/
-@[to_additive]
+@[to_additive /-- The quotient measure `N.quotMeasure μ` on `G` is
+`Analysis.addOrbitMeasure count μ` with counting measure on `N`. -/]
 noncomputable abbrev _root_.Subgroup.quotMeasure [MeasurableSpace G]
     (μ : Measure G := by volume_tac) : Measure G :=
   orbitMeasure (@count N _) μ

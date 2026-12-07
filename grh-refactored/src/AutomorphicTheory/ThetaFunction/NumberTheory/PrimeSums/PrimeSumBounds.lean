@@ -1,6 +1,6 @@
 module
 
-public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
+public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
 
 /-!

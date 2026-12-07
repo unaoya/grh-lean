@@ -87,17 +87,6 @@ open CriticalPair
 
 variable {P : Parameters} {D : AdmissibleData P}
 
-/-- The principal `N`-th root of the product of the two untwisted integral algebraic parts for
-each tame character, with `N` the number of those characters. -/
-noncomputable def integralAlgebraicPartGeometricMean {n : Type} [Fintype n] [DecidableEq n]
-    [Fintype (tameChars D.finite_isChosen.toFinset)]
-    {q₁ q₃ : tameChars D.finite_isChosen.toFinset → D.CriticalPair}
-    (hq₁ : ∀ χ : tameChars D.finite_isChosen.toFinset, (q₁ χ).HasEmptyRow n)
-    (hq₃ : ∀ χ : tameChars D.finite_isChosen.toFinset, (q₃ χ).HasEmptyRow (Fin 4)) : ℂ :=
-  ThetaLift.finiteProductGeometricMean
-    (fun χ ↦ (q₃ χ).integralAlgebraicPart (hq₃ χ).hasLiftRank .one)
-    (fun χ ↦ (q₁ χ).integralAlgebraicPart (hq₁ χ).hasLiftRank .one)
-
 /-- The point of the standard main pair satisfies the lower bound for the last block. -/
 lemma twelve_le_mainPair_z {j : D.LiftIndex} {mainPair : D.CriticalPair}
     (hMainPair : mainPair.IsMainPair j) : 12 ≤ mainPair.z :=

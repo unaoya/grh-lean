@@ -77,7 +77,7 @@ lattices at every twist.
 -/
 
 open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductFormula Weil
-open ThetaLift.Rows Rows ThetaLift.Rows ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 @[expose] public section
 
@@ -87,18 +87,16 @@ open ChainVolume
 
 open ThetaLift
 
-open GoodTwists.Selmer Selmer Selmer
+open GoodTwists.Selmer Selmer
 
 open Exchange
 
-open Exchange
-
-open ThetaLift.Rows Rows ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 namespace AdmissibleData
 
 open AutChar Finset Module Real Submodule LevelPlaces.LevelForm
-open ThetaLift UnitaryGroups NumberField ComplexConjugate Matrix Function DescentPair Rows
+open UnitaryGroups NumberField ComplexConjugate Matrix Function DescentPair Rows
   LinearMap Space _root_.Exchange GoodTwists.Selmer _root_.Selmer
 open scoped ComplexOrder NumberFields.HasFiniteType
 
@@ -447,7 +445,12 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
       ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧
       ∀ (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))
         (g : UnitaryGroups.G D.E (D.signsW j)),
-        c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g =
+        c ϑ * Exchange.thirdExchangeLeftSide D.m j
+          (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar)
+          (D.twistModulus ϑ 2) (D.untwistedModulus 2)
+          (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ.toTameChar))
+          (liftResidueChar (D.twistModulus ϑ 2) D.chiMLocal ϑ.toTameChar j)
+          i.matrix (thirdExchangeKernel (bases := bases) ϑ j i g) =
           traceDatumCarrierPeriod (bases := bases) j i g := by
     refine ⟨?_, fun i g ↦ ?_⟩
     · have h_norm := (h_exchange ϑ).1
@@ -470,8 +473,10 @@ theorem isComparisonOperatorFamily_comparisonOperatorAt
   have h_glued (ϑ : ClassField.Twist D.E (D.M * D.N)) (i : I) :
       (V ϑ).IsGlued i.1 (glued ϑ i) := { hL i.1 with }
   have h_lift (ϑ : ClassField.Twist D.E (D.M * D.N)) (y : D.GoodForm (D.spaceW j)) :
-      D.goodLift ϑ j y = (O ϑ).thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) y.val :=
-    LinearMap.congr_fun (dite_eq_left j.property) y.val
+      D.goodLift ϑ j y = (O ϑ).thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) y.val := by
+    change (O ϑ).thetaLiftAtPrincipalLevelOnStages D.m j
+      (fun hj ↦ D.fitsParams_descentPair ϑ ⟨j, hj⟩) y.val = _
+    rw [ThetaLift.DescentPair.thetaLiftAtPrincipalLevelOnStages, dite_eq_left j.property]
   have h_char (ϑ : ClassField.Twist D.E (D.M * D.N)) :
       Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j * secondChar = (O ϑ).charV :=
     Exchange.firstFactorChar_mul_upsilonU1_zpow_eq_rankTwist (n := D.RowIndex ⊕ Fin D.t)

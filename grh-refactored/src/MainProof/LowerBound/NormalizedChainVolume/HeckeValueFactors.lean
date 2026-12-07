@@ -26,7 +26,7 @@ remaining lower interval for the lift and the two signed characters. Their lengt
 sum of squares of the three endpoints determine the factorization.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ChainVolume
 
 @[expose] public section
 
@@ -34,13 +34,7 @@ open Selmer
 
 open Exchange
 
-open Exchange
-
 open ThetaLift.Rows Rows
-
-open ThetaLift.Rows
-
-open Exchange
 
 open ProductFormula
 

@@ -65,7 +65,7 @@ open Analysis MatrixAlgebra NumberFields
 
 namespace FiniteGL.Hall
 
-open Module Finset StableSubspace Submodule LinearMap ComplexConjugate End Polynomial
+open Module Finset Submodule LinearMap ComplexConjugate End Polynomial
 
 open scoped Classical in
 /-- A form of Crapo's complementation theorem. Let `μ` be a function on a finite modular lattice
@@ -111,7 +111,9 @@ lemma moebius_mul_constOne : moebius * constOne = (1 : Hall k) := by grind [isUn
 /-- At the class of `g`, the sum of `μ (g|W)` over the `g`-stable subspaces `W` is the value of the
 unit `1` of `FiniteGL.Hall k` at the class of `g`. -/
 lemma sum_moebius_simClassOf_endOnSub :
-    ∑ W : StableSubspace g, moebius (simClassOf W.endOnSub) = (1 : Hall k) (simClassOf g) := by
+    ∑ W : g.invtSubmodule,
+      moebius (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) =
+        (1 : Hall k) (simClassOf g) := by
   rw [← moebius_mul_constOne]
   simp [mul_simClassOf, finsum_eq_sum_of_fintype]
 
@@ -119,28 +121,26 @@ lemma sum_moebius_simClassOf_endOnSub :
 lemma isSemisimple_of_moebius_ne_zero (h_mu_ne : moebius (simClassOf g) ≠ 0) : g.IsSemisimple := by
   classical
   -- Apply `crapo_complementation` to the (modular, finite) lattice of `g`-stable subspaces, with
-  -- the function `U ↦ μ (simClassOf (endOnSub U))`: every stable subspace has a stable complement.
+  -- the Möbius function of the class of the restriction to each invariant subspace.
+  -- This gives a stable complement for every stable subspace.
   have h_modular : IsModularLattice g.invtSubmodule :=
     ⟨fun y ↦ sup_inf_le_assoc_of_le (y : Submodule k V)⟩
-  let fintype_invt : Fintype g.invtSubmodule := fintypeStableSubspace
-  refine isSemisimple_iff'.mpr
-    (crapo_complementation (μ := fun U ↦ moebius (simClassOf (endOnSub U))) (fun X hX ↦ ?_) ?_)
-  · -- The sum over `U ≤ X` is that of `sum_moebius_simClassOf_endOnSub` for `endOnSub X`, which is
-    -- `0` for `X ≠ ⊥`; `sum_comap` matches the stable subspaces of `X` with the stable `U ≤ X`.
-    have h_subtype : ∀ v : (X : Submodule k V),
-        (X : Submodule k V).subtype (endOnSub X v) = g ((X : Submodule k V).subtype v) := by aesop
-    have h_reindex (F : StableSubspace (endOnSub X) → ℂ) :
-        ∑ W, F W = ∑ U : StableSubspace g, if (U : Submodule k V) ≤ X then
-          F (comap (X : Submodule k V).subtype h_subtype U) else 0 := by
-      simpa [sum_filter] using sum_comap (g := endOnSub X) (X : Submodule k V).subtype h_subtype F
-    -- The sum of the statement, over `g.invtSubmodule`, is the same sum over `StableSubspace g`.
-    show ∑ U ∈ univ.filter fun U : StableSubspace g ↦ U.val ≤ X.val,
-      moebius (simClassOf U.endOnSub) = 0
-    simpa +contextual [hX, h_reindex, sum_filter] using sum_moebius_simClassOf_endOnSub
-      (g := endOnSub X)
+  let μ (U : g.invtSubmodule) :=
+    moebius (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property)))
+  refine isSemisimple_iff'.mpr (crapo_complementation (μ := μ) (fun X hX ↦ ?_) ?_)
+  · -- For `X ≠ ⊥`, the Möbius sum on the stable subspaces of `X` vanishes.
+    let a : End k X.val := g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp X.property)
+    have h_subtype (v : X.val) : X.val.subtype (a v) = g (X.val.subtype v) := rfl
+    have h_reindex (F : a.invtSubmodule → ℂ) :
+        ∑ W, F W = ∑ U : g.invtSubmodule, if U.val ≤ X.val then
+          F (invtSubmoduleComap X.val.subtype h_subtype U) else 0 := by
+      simpa [sum_filter] using invtSubmodule_sum_comap (g := a) X.val.subtype h_subtype F
+    show ∑ U ∈ univ.filter fun U : g.invtSubmodule ↦ U.val ≤ X.val, μ U = 0
+    simpa +contextual [μ, a, hX, h_reindex, sum_filter] using sum_moebius_simClassOf_endOnSub
+      (g := a)
   · -- The restriction of `g` to `⊤` is similar to `g`.
-    have h_top : simClassOf (endOnSub (⊤ : g.invtSubmodule)) = simClassOf g :=
-      simClassOf_eq_of_equiv topEquiv fun _ ↦ rfl
+    have h_top : μ ⊤ = moebius (simClassOf g) := congrArg moebius
+      (simClassOf_eq_of_equiv topEquiv fun _ ↦ rfl)
     rwa [h_top]
 
 @[simp]
@@ -167,10 +167,7 @@ lemma blockAverage_mulMoebius (a b : SimClass k) :
     suffices key : F * constOne = F' * constOne from
       congrFun (isUnit_constOne.mul_right_cancel key) a
     ext _ x
-    have h_mackey : (moebius * constOne).blockAverage (simClassOf x) (simClassOf y) =
-        ∑ A : StableSubspace x, (moebius.blockAverage (simClassOf A.endOnSub) *
-          constOne.blockAverage (simClassOf A.endOnQuot)) (simClassOf y) :=
-      blockAverage_mul moebius constOne x y
+    have h_mackey := blockAverage_mul moebius constOne x y
     simp_all [F, F', blockAverage_simClassOf, ite_and, ← mul_sum, mul_simClassOf,
       finsum_eq_sum_of_fintype, sum_moebius_simClassOf_endOnSub]
   -- So it suffices that `B` agrees at a block triangular map and at `b ⊕ a` whenever `moebius` does
@@ -229,12 +226,16 @@ lemma greenCuspidal_mul_constOne : greenCuspidal k η * constOne = -brauerLift k
   -- `β g = 0`).
   calc
     _ = brauerLift k η (simClassOf g) *
-        ∑ W : StableSubspace g, moebius (simClassOf W.endOnSub) := by
+        ∑ W : g.invtSubmodule,
+          moebius (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) := by
       -- termwise: `β (g|W) μ (g|W) + μ (g|W) β (g|V/W) = β g μ (g|W)`
-      suffices h_terms : ∀ W : StableSubspace g,
-          (brauerLift k η).mulMoebius (simClassOf W.endOnSub) +
-              moebius (simClassOf W.endOnSub) * ((W.endOnQuot.charpoly.aroots K).map η).sum =
-            (((charpoly g).aroots K).map η).sum * moebius (simClassOf W.endOnSub) by
+      suffices h_terms : ∀ W : g.invtSubmodule,
+          (brauerLift k η).mulMoebius (simClassOf
+            (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) +
+              moebius (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) *
+                (((W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property)).charpoly.aroots K).map η).sum =
+            (((charpoly g).aroots K).map η).sum *
+              moebius (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) by
         simpa [← sum_add_distrib, mul_sum, greenCuspidal, mul_simClassOf,
           finsum_eq_sum_of_fintype] using sum_congr rfl fun W _ ↦ h_terms W
       intro W
@@ -275,7 +276,7 @@ block triangular maps with the two given diagonal blocks similar.
 
 section CuspidalSupport
 
-open Polynomial Hall LinearMap Module Multiset Submodule StableSubspace
+open Polynomial Hall LinearMap Module Multiset Submodule
 
 variable {k K V : Type*} [Field k] [Finite k] [Field K] [Algebra k K]
   (η η' : K → ℂ) [AddCommGroup V] [Module k V] [Module.Finite k V] {g : End k V}
@@ -330,26 +331,29 @@ lemma Hall.IsCuspidal.exists_charpoly_eq_pow {F : Hall k} (h_cusp : IsCuspidal F
       (aeval_mem_adjoin_singleton k g) (LinearMap.ext hY : Commute Y g)).pow_right N).eq x
   have ker_stable : ∀ x ∈ ker (aeval g P ^ N), g x ∈ ker (aeval g P ^ N) := by
     simp +contextual [← comm g]
-  let C : StableSubspace g := ⟨ker (aeval g P ^ N), ker_stable⟩
+  let C : g.invtSubmodule :=
+    ⟨ker (aeval g P ^ N), g.mem_invtSubmodule_iff_forall_mem_of_mem.mpr ker_stable⟩
   -- The Sylvester map `y ↦ a y - y b` (`a = g|C`, `b = g|V/C`) is injective: an intertwiner `y`
   -- commutes with `P(g) ^ N` and takes values in its kernel `C`, so it kills the range of
   -- `P(g) ^ N`, a complement of `C`.
+  let a := g.restrict ker_stable
+  let b := C.val.mapQ C.val g (g.mem_invtSubmodule.mp C.property)
   let sylvester : End k ((_ ⧸ C.val) →ₗ[k] C.val) :=
-    C.endOnSub.compRight k - lcomp k _ C.endOnQuot
+    a.compRight k - lcomp k _ b
   have sylvester_inj : Function.Injective sylvester := by
     refine (injective_iff_map_eq_zero _).mpr fun y hy ↦
       linearMap_qext _
         (ext_on_codisjoint hN.codisjoint ((ker_mkQ _).ge.trans (ker_le_ker_comp _ y)) ?_)
     rintro _ ⟨v, rfl⟩
     have intertwines (x : V) : ((y ⟦g x⟧ : C.val) : V) = g (y ⟦x⟧) := by
-      have h_at_x : (C.endOnSub.compRight k) y ⟦x⟧ = (lcomp k C.val C.endOnQuot) y ⟦x⟧ :=
+      have h_at_x : (a.compRight k) y ⟦x⟧ = (lcomp k C.val b) y ⟦x⟧ :=
         LinearMap.congr_fun (sub_eq_zero.mp hy) ⟦x⟧
       exact (congrArg Subtype.val h_at_x).symm
     exact Subtype.ext ((comm (C.val.subtype ∘ₗ y ∘ₗ mkQ _) intertwines v).trans (y _).prop)
   -- So it is surjective, and a solution `y` of `a y - y b = x` conjugates
   -- `blockTriangularEnd a b x` into `g`.
   have cls_blk (x : (V ⧸ C.val) →ₗ[k] C.val) :
-      simClassOf (blockTriangularEnd C.endOnSub C.endOnQuot x) = simClassOf g := by
+      simClassOf (blockTriangularEnd a b x) = simClassOf g := by
     obtain ⟨y, rfl⟩ : ∃ y : (V ⧸ C.val) →ₗ[k] C.val, sylvester y = x :=
       surjective_of_injective sylvester_inj x
     refine simClassOf_eq_of_equiv
@@ -358,7 +362,7 @@ lemma Hall.IsCuspidal.exists_charpoly_eq_pow {F : Hall k} (h_cusp : IsCuspidal F
         (aeval g P ^ N) (g v) + (g (y (Submodule.Quotient.mk v) : V) -
             (y (Submodule.Quotient.mk (g v)) : V) + g c + (y (Submodule.Quotient.mk (g v)) : V)) =
           g ((aeval g P ^ N) v) + (g c + g (y (Submodule.Quotient.mk v) : V)) by
-      simpa [Submodule.Quotient.forall, sylvester, endOnSub, endOnQuot, C] using h_eq
+      simpa [Submodule.Quotient.forall, sylvester, a, b, LinearMap.restrict, Submodule.mapQ, C] using h_eq
     intro v c _
     -- `P(g) ^ N` commutes with `g`
     rw [comm g (fun _ ↦ rfl) v]
@@ -367,9 +371,9 @@ lemma Hall.IsCuspidal.exists_charpoly_eq_pow {F : Hall k} (h_cusp : IsCuspidal F
   -- as `N ≠ 0`) or `C = ⊤`.
   have nilp : aeval g P ^ N = 0 := by
     -- `↓`: `finrank_eq_zero` has to act before the dimension facts are simplified further
-    simpa [C, cls_blk, hF_ne, not_unit, hN₀, blockAverage_simClassOf, ← isUnit_iff_ker_eq_bot,
+    simpa [C, a, b, cls_blk, hF_ne, not_unit, hN₀, blockAverage_simClassOf, ← isUnit_iff_ker_eq_bot,
       finrank_zero_iff, ↓finrank_eq_zero] using
-      h_cusp (simClassOf C.endOnSub) (simClassOf C.endOnQuot)
+      h_cusp (simClassOf a) (simClassOf b)
   exact ⟨P, _, hP_irred, charpoly_eq_pow_of_isNilpotent hP_irred hP_monic ⟨N, nilp⟩⟩
 
 /-- Let k be a finite field, `q = |k|`, `d = finrank k V`, and let `greenCuspidal k η` be the class
@@ -396,19 +400,22 @@ lemma greenCuspidal_simClassOf_eq_mul {a : ℂ}
   have h_root (z : K) (hz : aeval z g.charpoly = 0) : a * η z = η' z := by
     grind [aroots_pow_eq_frobenius_orbit, pow_ne_zero, charpoly_natDegree]
   -- `greenCuspidal k η` reads `η` only at eigenvalues of restrictions to stable subspaces `W`.
-  have h_terms (W : StableSubspace g) (z : K) (hz : z ∈ (charpoly W.endOnSub).aroots K) :
+  have h_terms (W : g.invtSubmodule) (z : K)
+      (hz : z ∈ (charpoly
+        (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))).aroots K) :
       η' z = a * η z := by
     -- `z` is a root of `charpoly (g|W)`, a factor of `charpoly g`
-    obtain ⟨-, hz_root⟩ : charpoly W.endOnSub ≠ 0 ∧ aeval z (charpoly W.endOnSub) = 0 :=
-      mem_aroots.mp hz
+    obtain ⟨-, hz_root⟩ := mem_aroots.mp hz
     refine (h_root z ?_).symm
     rw [← charpoly_endOnSub_mul_endOnQuot _ W, map_mul, hz_root, zero_mul]
-  suffices h_sum_eq : ∑ W : StableSubspace g,
-      (Multiset.map (fun x ↦ η' x) ((charpoly W.endOnSub).aroots K)).sum *
-        moebius (simClassOf W.endOnSub) =
-      ∑ W : StableSubspace g,
-        (Multiset.map (fun x ↦ a * η x) ((charpoly W.endOnSub).aroots K)).sum *
-          moebius (simClassOf W.endOnSub) by
+  suffices h_sum_eq : ∑ W : g.invtSubmodule,
+      (Multiset.map (fun x ↦ η' x) ((charpoly
+        (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))).aroots K)).sum *
+        moebius (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) =
+      ∑ W : g.invtSubmodule,
+        (Multiset.map (fun x ↦ a * η x) ((charpoly
+        (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))).aroots K)).sum *
+          moebius (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) by
     simpa [greenCuspidal, mul_simClassOf, mulMoebius, Finset.mul_sum, ← mul_assoc,
       ← sum_map_mul_left, finsum_eq_sum_of_fintype] using h_sum_eq
   refine Finset.sum_congr rfl fun W _ ↦ ?_
@@ -425,7 +432,7 @@ z.
 
 section CuspidalAtScalars
 
-open Module Matrix Finset Hall Polynomial Fintype Algebra minpoly Lagrange Submodule StableSubspace
+open Module Matrix Finset Hall Polynomial Fintype Algebra minpoly Lagrange Submodule
   GeneralLinearGroup
 
 attribute [local instance low] Fintype.ofFinite
@@ -460,17 +467,17 @@ open Classical in
 /-- Let `g` be an endomorphism of a finite space `V` and `U ≠ V` a `g`-stable subspace. The sum of
 μ at the classes of `g` on `V/W`, over the `g`-stable subspaces `W ⊇ U`, is `0`. -/
 private lemma sum_moebius_endOnQuot_eq_zero_of_ne_top [Finite V] {g : Module.End k V}
-    (U : StableSubspace g) (hU : (U : Submodule k V) ≠ ⊤) :
-    ∑ W : StableSubspace g with (U : Submodule k V) ≤ W.1,
-      moebius (simClassOf W.endOnQuot) = 0 := by
+    (U : g.invtSubmodule) (hU : (U : Submodule k V) ≠ ⊤) :
+    ∑ W : g.invtSubmodule with (U : Submodule k V) ≤ W.1,
+      moebius (simClassOf (W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property))) = 0 := by
   -- The stable subspaces above `U` are those of `V/U`, so this sum is
   -- `(constOne * moebius)(V/U) = 0`.
-  have h_mkQ_comm (x : V) :
-      (U : Submodule k V).mkQ (g x) = U.endOnQuot ((U : Submodule k V).mkQ x) := rfl
-  have h_quo : ∑ W : StableSubspace g with (U : Submodule k V).mkQ.ker ≤ W.1,
-      moebius (simClassOf W.endOnQuot) =
-        (constOne * moebius : Hall k) (simClassOf U.endOnQuot) := by
-    refine (sum_comap (U : Submodule k V).mkQ (g' := U.endOnQuot) h_mkQ_comm _).trans ?_
+  let q := U.val.mapQ U.val g (g.mem_invtSubmodule.mp U.property)
+  have h_mkQ_comm (x : V) : U.val.mkQ (g x) = q (U.val.mkQ x) := rfl
+  have h_quo : ∑ W : g.invtSubmodule with (U : Submodule k V).mkQ.ker ≤ W.1,
+      moebius (simClassOf (W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property))) =
+        (constOne * moebius : Hall k) (simClassOf q) := by
+    refine (invtSubmodule_sum_comap U.val.mkQ (g' := q) h_mkQ_comm _).trans ?_
     simp [mul_simClassOf, finsum_eq_sum_of_fintype]
   rw [mul_comm constOne, moebius_mul_constOne] at h_quo
   simpa [hU, finrank_zero_iff] using h_quo
@@ -494,16 +501,20 @@ lemma moebius_and_greenCuspidal_lsmul (η : K → ℂ) :
   intro N g
   have h_finite_V : Finite V := finite_of_finite k
   -- As `z.gen` generates `F`, a `g`-stable `k`-subspace is an `F`-subspace.
-  let S (W : StableSubspace g) : Submodule F V :=
+  let S (W : g.invtSubmodule) : Submodule F V :=
     { toAddSubmonoid := (W : Submodule k V).toAddSubmonoid
       smul_mem' := fun c x hx ↦ by
         obtain ⟨p, rfl⟩ : ∃ p : k[X], c = aeval z.gen p := z.exists_eq_aeval' c
         exact aeval_apply_smul_mem_of_le_comap' hx _ _ W.property }
-  let M : ℂ[X] := ∑ W, monomial (finrank F (S W)) (moebius (simClassOf W.endOnQuot))
+  let M : ℂ[X] := ∑ W,
+    monomial (finrank F (S W))
+      (moebius (simClassOf (W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property))))
   -- `M` and `N` agree in degrees `≥ m`: there only `W = ⊤` contributes to `M`, giving `X ^ m`.
   have h_coeff (n : ℕ) (hn : finrank F V ≤ n) : (N - M).coeff n = 0 := by
-    let W_top : StableSubspace g := ⟨⊤, fun _ _ ↦ Submodule.mem_top⟩
-    have hS_top : S W_top = ⊤ := Submodule.ext fun _ ↦ by simp [S, W_top]
+    let W_top : g.invtSubmodule := ⊤
+    have hS_top : S W_top = ⊤ := Submodule.ext fun x ↦ by
+      change x ∈ (⊤ : Submodule k V) ↔ x ∈ (⊤ : Submodule F V)
+      simp
     have hN_monic : N.IsMonicOfDegree (finrank F V) := ⟨by simp [N], nodal_monic⟩
     rw [coeff_sub, ← (isMonicOfDegree_monomial_one _).coeff_eq hN_monic hn, finsetSum_coeff,
       Fintype.sum_eq_single W_top, hS_top, finrank_top]
@@ -514,7 +525,7 @@ lemma moebius_and_greenCuspidal_lsmul (η : K → ℂ) :
       rw [coeff_monomial, ite_eq_right (h_lt.trans_le hn).ne]
   -- `|W| ^ j` counts the `j`-tuples `v` in `W`; for `j < m` no `v` spans `V`.
   have h_root (j : ℕ) (hj : j < finrank F V) : M.eval ((Nat.card F ^ j : ℕ) : ℂ) = 0 := by
-    have h_count (W : StableSubspace g) : ((Nat.card F ^ j : ℕ) : ℂ) ^ finrank F (S W) =
+    have h_count (W : g.invtSubmodule) : ((Nat.card F ^ j : ℕ) : ℂ) ^ finrank F (S W) =
         ∑ v : Fin j → V, if span F (.range v) ≤ S W then 1 else 0 := by
       rw [← Nat.cast_pow, pow_right_comm, ← natCard_eq_pow_finrank]
       simp_rw [Nat.card_eq_fintype_card, Nat.cast_pow, Fintype.card_subtype, ← sum_boole,
@@ -524,9 +535,11 @@ lemma moebius_and_greenCuspidal_lsmul (η : K → ℂ) :
     rw [sum_comm]
     refine Finset.sum_eq_zero fun v _ ↦ ?_
     -- The span `U` of `v` is a stable subspace other than `V`, as `j < m`.
-    let U : StableSubspace g := ⟨(span F (.range v)).restrictScalars k, by aesop⟩
+    let U : g.invtSubmodule := ⟨(span F (.range v)).restrictScalars k, by
+      apply g.mem_invtSubmodule_iff_forall_mem_of_mem.mpr
+      aesop⟩
     have hU_ne : (U : Submodule k V) ≠ ⊤ := by simp [U, mt finrank_le_of_span_eq_top, hj]
-    have h_le_iff (W : StableSubspace g) :
+    have h_le_iff (W : g.invtSubmodule) :
         span F (.range v) ≤ S W ↔ (U : Submodule k V) ≤ W := Iff.rfl
     simpa [sum_filter, h_le_iff] using sum_moebius_endOnQuot_eq_zero_of_ne_top U hU_ne
   -- `N - M` has degree `< m` and vanishes at the `m` distinct points `Q ^ j`.
@@ -539,13 +552,15 @@ lemma moebius_and_greenCuspidal_lsmul (η : K → ℂ) :
   rw [hN]
   constructor
   · -- In `moebius = 1 * moebius` and in `M(0)` only `W = ⊥` contributes.
-    have hS_subsingleton (W : StableSubspace g) :
+    have hS_subsingleton (W : g.invtSubmodule) :
         Subsingleton (S W) ↔ Subsingleton (W : Submodule k V) := Iff.rfl
     rw [← one_mul moebius]
     simp [M, zero_pow_eq, finrank_zero_iff, mul_simClassOf, finsum_eq_sum_of_fintype,
       eval_finsetSum, hS_subsingleton]
   · -- On `W` the characteristic polynomial is the `dim W`-th power of the minimal polynomial.
-    have h_brauer (W : StableSubspace g) : brauerLift k η (simClassOf W.endOnSub) =
+    have h_brauer (W : g.invtSubmodule) :
+        brauerLift k η
+          (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) =
         finrank F (S W) * (((minpoly k z.gen).aroots K).map η).sum := by
       change brauerLift k η (simClassOf (lsmul k k (S W) z.gen)) = _
       simp [z.finrank, ← finrank_mul_finrank k F, z.dim_pos.ne', monic z.isIntegral_gen,

@@ -570,8 +570,11 @@ theorem Weil.IsJointHarmonic.howe_argument [DecidableEq C] [DecidableEq R] {Φ :
   · have h_empty : {d : ι →₀ ℕ | (d.degree : ℤ) ≤ j} = ∅ := by ext; simp; lia
     simp [polyDegreeLE, restrictSupport_eq_span, h_empty]
   by_contra hj
+  have h_stable (a b : C) (hab : ε' a = ε' b) :
+      perpInDegree j G ∈ (T.swap.oscRows.E a b).invtSubmodule :=
+    mapsTo_perpInDegree (T := T.swap) (N := G) (G := G) (j := j) hab (hG_cols _)
   obtain ⟨-, Q, hQ, hQ_ne, -, h_col⟩ := l'.exists_highest_vector (ρ := T.swap.oscRows)
-    (perpInDegree j G) (perpInDegree_ne_bot hj) fun _ _ hcd ↦ mapsTo_perpInDegree hcd (hG_cols _)
+    (perpInDegree j G) (perpInDegree_ne_bot hj) h_stable
   -- `Q` is highest of weight `Λ` for the rows: take adjoints in `h_diag` and `h_lower`. If
   -- `E b a` maps `N` into `G`, then `E a b` maps the complement of `G` into that of `N`
   -- (`mapsTo_perpInDegree`).

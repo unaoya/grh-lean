@@ -348,54 +348,6 @@ lemma reduceFamily_ofSplitPlace [Finite ι] [IsConjApart w] [DecidableEq ι] (i 
   exact reduceAt_eq_one_of_atPlace
     (atPlace_ofSplitPlace_of_ne _ _ (IsConjApart.injective.ne hj) (IsConjApart.star_ne j i))
 
-/-- Multiply supplied local lifts at a list of distinct split places. -/
-noncomputable def liftLocalFamily [IsConjApart w] (order : List ι)
-    (k : ∀ i, localIntGL n (w i)) : stdLevel E n :=
-  (order.map fun i ↦ (⟨ofSplitPlace (IsConjApart.star_ne (w := w) i i) (k i), by simp⟩ :
-    stdLevel E n)).prod
-
-/-- The product is supported at the chosen places and reduces to the supplied family. -/
-lemma liftLocalFamily_spec [Finite ι] [IsConjApart w] (order : List ι) (h_order : order.Nodup)
-    (h_all : ∀ i, i ∈ order) (k : ∀ i, localIntGL n (w i))
-    (r : ∀ i, GL n (ResField (w i))) (hr : ∀ i, reduceGL (k i) = r i) :
-    (liftLocalFamily order k).val ∈ supportedOn n (Set.range w) ∧
-      reduceFamily w (liftLocalFamily order k) = r := by
-  classical
-  let g (i : ι) : stdLevel E n := ⟨ofSplitPlace (IsConjApart.star_ne (w := w) i i) (k i), by simp⟩
-  change (order.map g).prod.val ∈ supportedOn n (Set.range w) ∧
-    reduceFamily w (order.map g).prod = r
-  constructor
-  · change (order.map g).prod ∈ (supportedOn n (Set.range w)).subgroupOf (stdLevel E n)
-    refine Subgroup.list_prod_mem _ (List.forall_mem_map.2 fun i _ ↦ ?_)
-    have h_subset : ({w i} : Set (FinPlace E)) ⊆ Set.range w :=
-      Set.singleton_subset_iff.2 ⟨i, rfl⟩
-    have h_mem := ofSplitPlace_mem_supportedOn (IsConjApart.star_ne (w := w) i i) (k i).val
-    exact supportedOn_mono h_subset h_mem
-  · have h_reduce (i : ι) : reduceFamily w (g i) = Pi.mulSingle i (r i) :=
-      (reduceFamily_ofSplitPlace i (k i)).trans (congrArg (Pi.mulSingle i) (hr i))
-    rw [map_list_prod, List.map_map]
-    have h_list : order.map (fun i ↦ reduceFamily w (g i)) = order.map (fun i ↦ Pi.mulSingle i (r i)) :=
-      List.map_congr_left fun i _ ↦ h_reduce i
-    change (order.map (fun i ↦ reduceFamily w (g i))).prod = r
-    rw [h_list]
-    funext j
-    suffices h_prod : ∀ l : List ι, l.Nodup →
-        (l.map fun i ↦ Pi.mulSingle i (r i)).prod j =
-          if j ∈ l then r j else 1 by
-      simpa [h_all] using h_prod order h_order
-    intro l h_nd
-    induction l with
-    | nil => simp
-    | cons i l ih =>
-      obtain ⟨hi, hl⟩ := List.nodup_cons.1 h_nd
-      rw [List.map_cons, List.prod_cons, Pi.mul_apply, ih hl]
-      by_cases h : i = j
-      · obtain rfl := h
-        simp only [Pi.mulSingle_eq_same, hi, ite_false, mul_one, List.mem_cons_self, ite_true]
-      · have hji : j ≠ i := Ne.symm h
-        rw [Pi.mulSingle_eq_of_ne hji, one_mul]
-        simp only [List.mem_cons, hji, false_or]
-
 /-- For finitely many distinct places w_i, none conjugate to a w_j, every family s of matrices in
 GL_n(k_{w_i}) is the reduction of some k in K₀ with component 1 away from the w_i and their
 conjugates.

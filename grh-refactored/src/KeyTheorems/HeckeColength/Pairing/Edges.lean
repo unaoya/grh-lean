@@ -262,9 +262,9 @@ noncomputable def edgePairingWeights (k n : ℕ) :
   (fun β ↦ ∏ s, u * Average.adjointWeight O T.p (T.frobExp * N) (β s).val,
    fun β ↦ ∏ s, ((β s).val.multinomial : O))
 
-/-- For a Frobenius cycle `T` over a valuation domain `O` of characteristic zero, a pairing of an
-edge with the edge of dual lattices exists if `p = T.p` is not a unit in `O` and the degree `n` in
-each letter is less than `q = T.q`, the number of elements of the residue field of `W`. -/
+/-- The weights `T.edgePairingWeights k n` pair an edge with the edge of dual lattices
+(`T.IsEdgePairing`) if `T.p` is not a unit in the valuation domain `O` of characteristic zero
+and the degree `n` in each letter is less than `T.q`, the residue field size of `W`. -/
 lemma edgePairingWeights_spec [IsDomain O] [ValuationRing O] [CharZero O] (hp : ¬IsUnit (T.p : O))
     (hn : n < T.q) : T.IsEdgePairing (T.edgePairingWeights k n).1 (T.edgePairingWeights k n).2 := by
   -- In one letter, `b₀ γ` is `p ^ (k log_p q)` divided by a multinomial coefficient, and with these

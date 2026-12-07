@@ -197,9 +197,14 @@ private lemma charpoly_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamil
       map_mul' _ _ := rfl }
   have h_charpoly : (act V T).charpoly = (act V' T).charpoly := by
     refine charpoly_eq_of_trace_pow_eq fun i ↦ ?_
-    rw [← map_pow (act V), ← map_pow (act V')]
-    exact trace_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
-      w h_even h_rank V V' l h_size h_large h_gap h_gap' q₂ b (T ^ i)
+    calc
+      trace ℂ _ (act V T ^ i) = trace ℂ _ (act V (T ^ i)) :=
+        congrArg (trace ℂ _) (map_pow (act V) T i).symm
+      _ = trace ℂ _ (act V' (T ^ i)) :=
+        trace_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
+          w h_even h_rank V V' l h_size h_large h_gap h_gap' q₂ b (T ^ i)
+      _ = trace ℂ _ (act V' T ^ i) :=
+        congrArg (trace ℂ _) (map_pow (act V') T i)
   exact h_charpoly
 
 open scoped Classical in
@@ -240,18 +245,12 @@ lemma finrank_goodTupleFamilies_grid_eq_rowStage
   let : Module.Finite ℂ (V'.levelFormSubmodule (typeKernel l _) (levelOf w ⊥) 1) :=
     finite_levelFormSubmodule_of_hasGap_two_mul V' l ⟨levelOf w ⊥, isOpen_levelOf⟩ h_size h_gap'
   let T : (sphericalHeckeActionOnForms (trivialOn n (Set.range w)) (levelOf w ⊥) l).range := 1
-  have h_one {s : n → ℤˣ} (W : Space E n s) :
-      (T.val W).restrict (sphericalHeckeActionOnForms_mapsTo_range_levelRep_bot w W l T f) =
-        (1 : End ℂ ((rep W).asAlgebraHom f).range) := rfl
-  have h_trace :
-      trace ℂ ((rep V).asAlgebraHom f).range
-        ((T.val V).restrict (sphericalHeckeActionOnForms_mapsTo_range_levelRep_bot w V l T f)) =
-      trace ℂ ((rep V').asAlgebraHom f).range
-        ((T.val V').restrict (sphericalHeckeActionOnForms_mapsTo_range_levelRep_bot w V' l T f)) :=
+  have h_trace : trace ℂ ((rep V).asAlgebraHom f).range 1 =
+      trace ℂ ((rep V').asAlgebraHom f).range 1 :=
     trace_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
       w h_even h_rank V V' l h_size h_large h_gap h_gap' q₂ b T
-  rw [h_one V, h_one V', trace_one, trace_one] at h_trace
-  exact_mod_cast h_trace
+  exact Nat.cast_injective (R := ℂ)
+    ((trace_one ℂ _).symm.trans (h_trace.trans (trace_one ℂ _)))
 
 open scoped Classical in
 /-- The determinant on good forms agrees at the two signatures, as it is
@@ -281,9 +280,13 @@ lemma det_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
     finite_levelFormSubmodule_of_hasGap_two_mul V l ⟨levelOf w ⊥, isOpen_levelOf⟩ h_size h_gap
   let : Module.Finite ℂ (V'.levelFormSubmodule (typeKernel l s') (levelOf w ⊥) 1) :=
     finite_levelFormSubmodule_of_hasGap_two_mul V' l ⟨levelOf w ⊥, isOpen_levelOf⟩ h_size h_gap'
-  rw [det_eq_sign_charpoly_coeff, det_eq_sign_charpoly_coeff, ← charpoly_natDegree,
-    ← charpoly_natDegree, charpoly_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
-      w h_even h_rank V V' l h_size h_large h_gap h_gap' q₂ b T]
+  let detOfCharpoly (p : Polynomial ℂ) : ℂ := (-1) ^ p.natDegree * p.coeff 0
+  have h_det {W : Type} [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
+      (u : Module.End ℂ W) : u.det = detOfCharpoly u.charpoly := by
+    simpa only [detOfCharpoly, charpoly_natDegree] using det_eq_sign_charpoly_coeff u
+  have h_charpoly := charpoly_restrict_sphericalHeckeActionOnForms_eq_of_goodTupleFamilies
+    w h_even h_rank V V' l h_size h_large h_gap h_gap' q₂ b T
+  exact (h_det _).trans ((congrArg detOfCharpoly h_charpoly).trans (h_det _).symm)
 
 end AutomorphicForm
 

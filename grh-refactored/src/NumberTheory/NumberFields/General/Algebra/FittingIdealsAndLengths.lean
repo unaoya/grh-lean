@@ -420,22 +420,6 @@ lemma fittingRows_spec (L : Submodule O (n → O)) (ha : a ≠ 0)
   · rw [hML]
     exact h_orth v
 
-/-- Let O be a discrete valuation ring and aO^n ⊆ L ⊆ O^n, a ≠ 0. There are a square matrix M with
-rows in L and a submodule S of (O/a)^n whose annihilator in O^n is exactly L, with the valuation of
-det M at most the length of S.
-
-It is a consequence of the theorem on elementary divisors. -/
-lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠ 0)
-    (h_smul : ∀ v : n → O, a • v ∈ L) :
-    ∃ M : Matrix n n O, ∃ S : Submodule O (n → QuotSpan a),
-      -- (a) the rows of `M` lie in `L`
-      (∀ i : n, M i ∈ L) ∧
-      -- (b) `L` is the orthogonal of `S`
-      (∀ v : n → O, v ∈ L ↔ ∀ w ∈ S, ∑ j : n, v j • w j = 0) ∧
-      -- (c) the determinant bound
-      addVal O (det M) ≤ length O S := by
-  obtain ⟨b⟩ := nonempty_fittingCoordinates L ha h_smul
-  exact ⟨fittingRows L b, fittingDual L a h_smul b, fittingRows_spec L ha h_smul b⟩
 
 end NumberFields
 

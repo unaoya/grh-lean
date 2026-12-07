@@ -144,9 +144,9 @@ lemma normalizedPairLiftAtLevel_apply_eq_sum_smul (h : Gf (P.E s) n) :
   obtain ⟨Q, χ, star_notMem, coprime⟩ := ϑ'
   obtain rfl : Q = ϑ.Q := hQ
   -- The datum and the source points depend on the modulus.
+  refine Finset.sum_congr rfl fun a _ ↦ ?_
   simp [LevelPlaces.pairLiftPoint, ClassField.TameChar.pow,
     ClassField.TameChar.toAutChar, kernelValue, pairWeil_apply, rankTwist, smul_smul, smul_mulVec]
-  refine Finset.sum_congr rfl fun a _ ↦ ?_
   -- Move the scalar from the twist to the front of the Weil factor.
   rewrite [mul_left_comm]
   rfl

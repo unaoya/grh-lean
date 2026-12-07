@@ -299,15 +299,6 @@ lemma colLattice_finiteIndexBasis {n : Type} [Fintype n] [DecidableEq n]
     colLattice (Ô E) (finiteIndexBasis h_le h_index).val = M :=
   (finiteIndexBasisMatrix_spec h_le h_index).1
 
-/-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
-the integral ones. If an `Ô E`-submodule `M` of the module `intVectors (Ô E) n` of vectors in
-`(𝔸f E) ^ n` with entries in `Ô E` has finite index, then it has a basis: it is the `Ô E`-span
-`colLattice` of the columns of a matrix that is invertible over `𝔸f E`. -/
-lemma exists_colLattice_eq_of_submoduleIndex_ne_zero {n : Type} [Fintype n] [DecidableEq n]
-    {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
-    (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) :
-    ∃ A : GL n (𝔸f E), colLattice (Ô E) A.val = M := by
-  exact ⟨finiteIndexBasis h_le h_index, colLattice_finiteIndexBasis h_le h_index⟩
 
 end Filling
 end PoincareMap

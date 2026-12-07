@@ -381,42 +381,6 @@ private lemma sum_norm_reducedCharMean_sq_le_of_isFillingData {T : Finset (FinPl
     (by simpa [mul_comm (2 : ℝ)] using le_of_mul_le_mul_right h_real hμ_pos)
     (pow_pos hν_pos 2)
 
-/-- Let `S` be admissible filling data for a unitary group `G` over the CM field `E`, which carries
-Weil data, and let `Ḡ = S.ResidueGL` be the product of the general linear groups over the residue
-fields at the chosen places above the two level primes `p₀`, `p₁`. Let `M = p₀ p₁`, and let `T` be a
-finite conjugation-stable set of finite places off which `M⁻¹` is integral, so that `T` contains the
-places above `M`. Over the product `LocProd T` of the completions at `T`, let `K` be the group of
-integral points of `G` and `K(M)` its principal congruence subgroup of level `M`. Let `F` be a
-filling datum (`IsFillingData`): a large lattice datum with `3ϱ + 6` hyperbolic pairs and
-`k - (6ϱ + 13)` orthonormal vectors, for the ranks `ϱ = 𝔰.ϱ` and `k = 𝔰.k` of the shape, with
-modulus `F.levelUnit = M` and local character `ψ(x) = ψ_f(-x / ϖ)`, where `ϖ` generates the
-different. The function `χ_M = extendedBesselChar F.levelUnit` is `ψ(τ(u) / M)` on `u K(M)` for `u`
-in the block unitriangular group `𝖴 = besselU`, with `τ(u)` the sum of the entries at the simple
-roots, and `0` off `𝖴 K(M)`. Suppose that `T` consists of chosen places and their conjugates, and
-put `a z = ∫_K χ_M(y z y⁻¹) dy` for the measure `dy = F.groupMeasure`. For a finite family `σ` in
-the stabilizer of the lattice whose members have different reductions in `Ḡ` we have
-`∑ |a (σ s)|² ≤ 2 vol(K)²`, where `a` is evaluated at the component of `σ s` at `T`. -/
-lemma sum_sq_norm_integral_extendedBesselChar_conjugate_le {T : Finset (FinPlace E)} [T.StarStable]
-    [Fact (S.ideleM⁻¹.val ∈ integralOff T)] (hT : T ⊆ S.chosenPlacesAndConj)
-    [hInt : IntegralPlace (LocProd T)]
-    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
-      (finitePlaceHyperbolicPairs 𝔰)}
-    (hF : S.IsFillingData T F) {ι : Type*} [Fintype ι] {σ : ι → S.latticeStabilizer}
-    (hσ : Function.Injective fun s : ι ↦ S.reduction (σ s)) :
-    ∑ s : ι,
-        ‖∫ y : (S.latticeMiddle (LocProd T)).G
-            in unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram,
-          extendedBesselChar F.levelUnit (y * S.toPlaces T (σ s) * y⁻¹) ∂F.groupMeasure‖ ^ 2 ≤
-      2 * F.groupMeasure.real
-        (unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram) ^ 2 := by
-  simp only [S.integral_extendedBesselChar_conj_eq hF, norm_smul_of_nonneg measureReal_nonneg,
-    mul_pow, ← mul_sum]
-  rw [mul_comm (2 : ℝ)]
-  refine mul_le_mul_of_nonneg_left (le_trans ?_ (S.sum_norm_reducedCharMean_sq_le_of_isFillingData hT hF))
-    (sq_nonneg _)
-  exact sum_le_sum_of_injOn (fun s ↦ S.reduction (σ s)) hσ.injOn (subset_univ _)
-    (fun _ _ ↦ le_rfl) (fun _ _ _ ↦ sq_nonneg _)
-
 omit ok [WeilData E] in
 /-- Let `S` be filling data over the CM field `E`, with level primes `p₀`, `p₁` and, for each `p_i`,
 a chosen set `S.chosenPlaces i` of places of norm `p_i`, such that the chosen places and their

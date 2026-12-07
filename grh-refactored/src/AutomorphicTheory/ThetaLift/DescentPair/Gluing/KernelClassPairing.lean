@@ -38,12 +38,6 @@ def kernelClassPairing (ζ : C → V) (g : G) : ℂ := ∑ c, kernel g c (star (
 lemma kernelClassPairing_apply (ζ : C → V) (g : G) :
     kernelClassPairing kernel ζ g = ∑ c, kernel g c (star (ζ c)) := rfl
 
-/-- `kernelClassPairing kernel (ζ + η) g = kernelClassPairing kernel ζ g +
-kernelClassPairing kernel η g` by additivity in the coordinates. -/
-lemma kernelClassPairing_add (ζ η : C → V) (g : G) :
-    kernelClassPairing kernel (ζ + η) g =
-      kernelClassPairing kernel ζ g + kernelClassPairing kernel η g := by
-  simp only [kernelClassPairing, Pi.add_apply, star_add, map_add, sum_add_distrib]
 
 /-- `kernelClassPairing kernel 0 g = 0` for zero coordinates. -/
 lemma kernelClassPairing_zero (g : G) : kernelClassPairing kernel 0 g = 0 := by

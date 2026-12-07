@@ -229,15 +229,6 @@ lemma card_carrier_and_padded_le {R : Type} [Fintype R] {m j t : ℕ}
   simp only [Fintype.card_sum, Fintype.card_fin]
   omega
 
-open Fintype in
-/-- If there is room for the fixed padding and the row basis, the first-factor
-padding and the second-factor indices have the prescribed total rank. -/
-lemma card_padIndex_sum_flatIndex_sum_secondFactorIndex_eq {R : Type} [Fintype R]
-    {m j t : ℕ} (hj : j ≤ m) (h_rank : card R + 9 * m + 1 ≤ t) :
-    card (PadIndex m j ⊕ FlatIndex m ⊕ SecondFactorIndex R m t (card R)) = t := by
-  simp only [Fintype.card_sum, Fintype.card_fin]
-  omega
-
 open NumberField Matrix MvPolynomial Sum Fock Rows Finset Fintype in
 /-- If the rows of each family of minors have the designated sign, the product
 uses only variables whose row and column have the same sign. -/

@@ -934,16 +934,50 @@ theorem exceptionalPrimeLoss_le_of_exceptionalSmall {p : ℕ} [Fact p.Prime]
   exact add_le_add (D.liftDiagramComparisonLoss_le_at_smallNonsplit hs)
     (D.uniformFullMarkLoss_le_at_exceptional hs h.2)
 
-/-- At a small nonsplit nonexceptional prime, keep the collision loss and bound
+/-- At a small nonsplit prime, keep the collision loss and bound
 `D.liftDiagramComparisonLoss p` by `5 * D.f * D.a / p`. -/
-theorem ordinaryPrimeLoss_le_of_ordinarySmall {p : ℕ} [Fact p.Prime]
-    (h : p ∈ D.smallNonsplitPrimes ∧ ¬ D.IsExceptional p) :
+private theorem ordinaryPrimeLoss_le_of_ordinarySmall {p : ℕ} [Fact p.Prime]
+    (hp : p ∈ D.smallNonsplitPrimes) :
     D.m * ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) +
         D.liftDiagramComparisonLoss p ≤
       D.m * ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) +
         5 * D.f * D.a / p :=
   add_le_add le_rfl (D.liftDiagramComparisonLoss_le_at_smallNonsplit
-    (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h.1))
+    (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hp))
+
+/-- At a small nonsplit prime, bound the ordinary loss by the sum of the collision
+and diagram comparison bounds. -/
+theorem ordinaryPrimeLoss_le_of_smallNonsplit {p : ℕ} [Fact p.Prime]
+    (hp : p ∈ D.smallNonsplitPrimes) :
+    D.m * collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) +
+        D.liftDiagramComparisonLoss p ≤
+      ((D.m : ℝ) * (2 * D.f * D.a) + 5 * D.f * D.a) / p := by
+  have hf : Fintype.card D.Φ = D.f := rfl
+  have ha : (0 : ℝ) ≤ D.a := Nat.cast_nonneg _
+  have hc : collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) ≤
+      (2 * D.f * D.a : ℝ) / p := by
+    simpa only [hf, pow_one] using
+      collisionSum_le_of_exponent_ge P.d p ha D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e))
+        (o := 1) (fun h ↦ (mem_positivePartnerExponents.1 h.1).1)
+  refine (D.ordinaryPrimeLoss_le_of_ordinarySmall hp).trans ?_
+  exact (add_le_add (mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _)) le_rfl).trans_eq (by ring)
+
+/-- The ordinary loss outside the two congruence classes, using the collision exponent cutoff. -/
+theorem ordinaryPrimeLoss_le_of_ordinarySmall_offModLifts {p : ℕ} [Fact p.Prime]
+    (hp : p ∈ D.smallNonsplitPrimes ∧ ¬ D.IsExceptional p ∧ ¬ IsPlusMinusOneModLifts D.m p) :
+    D.m * collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) +
+        D.liftDiagramComparisonLoss p ≤
+      (2 * D.f * D.a + 5 * D.f * D.a : ℝ) / p := by
+  have hf : Fintype.card D.Φ = D.f := rfl
+  have hc : (D.m : ℝ) * collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) ≤
+      (2 * D.f * D.a : ℝ) / p := by
+    simpa only [hf] using ThetaLift.mul_collisionSum_le_div_of_nonexceptional_offModLifts
+      P.d p D.m D.a D.aPlaces (fun e ↦ D.placeOfInt (-p ^ e)) (D.o₀ p) (Nat.cast_nonneg _)
+      hp.2 (fun h ↦
+        let h_order := ThetaFunction.IsCollision.ne_and_odd_and_dvd_of_classOne P D.towerExp h
+        ⟨h_order.1, h_order.2.2⟩)
+  refine (D.ordinaryPrimeLoss_le_of_ordinarySmall hp.1).trans ?_
+  exact (add_le_add hc le_rfl).trans_eq (by ring)
 
 /-- For `p = D.N` outside `D.smallNonsplitPrimes`, the weighted loss
 `D.levelPrimeLoss * Real.log p` is at most `2 * D.m * D.f * D.b * Real.log p`. -/
@@ -1047,44 +1081,63 @@ is at most `D.errorUnit`. -/
 lemma sum_allowedLoss_mul_log_le_errorUnit (U : Finset ℕ) :
     ∑ p ∈ U, D.allowedLoss p * log p ≤ D.errorUnit := by
   classical
-  let marked (p : ℕ) (hp : p ∈ D.smallNonsplitPrimes) : ℝ :=
-    letI : Fact p.Prime := ⟨ThetaFunction.prime_of_mem_smallNonsplitPrimes hp⟩
-    D.uniformFullMarkLoss p
-  have h_diagram (p : ℕ) (hp : p ∈ D.smallNonsplitPrimes) : D.liftDiagramComparisonLoss p ≤ 5 * D.f * D.a / p := by
-    let : Fact p.Prime := ⟨ThetaFunction.prime_of_mem_smallNonsplitPrimes hp⟩
-    exact D.liftDiagramComparisonLoss_le_at_smallNonsplit (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hp)
+  have hm : 2 < D.m := (by decide : 2 < 10000).trans_le D.ten_thousand_le_m
+  have hx : 1 ≤ D.x₁ := D.le_of_hasLogBound
   have h_level : D.N ∉ D.smallNonsplitPrimes := by
     simp [Parameters.chiK_eq_one_of_modEq_one (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)]
-  have ha : (0 : ℝ) ≤ D.a := Nat.cast_nonneg _
-  have hf_nonneg : (0 : ℝ) ≤ D.f := Nat.cast_nonneg _
   have h_level_log : 0 ≤ log D.N := log_nonneg (Nat.one_le_cast.2 D.N_prime.one_le)
-  have h_budget_nonneg : 0 ≤ (2 * D.m * D.f * D.b * log D.N : ℝ) :=
-    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _))
-      hf_nonneg) (HasLogBound.pos D).le) h_level_log
-  have h_sum := ThetaLift.sum_primeLossByKind_mul_log_le U D.smallNonsplitPrimes P.d D.m D.N
-    D.IsExceptional D.o₀ D.aPlaces (fun p e ↦ D.placeOfInt (-p ^ e))
-    D.x₁ D.a (5 * D.f * D.a) (17 * D.f * D.a) (2 * D.m * D.f * D.b * log D.N)
-    D.levelPrimeLoss D.liftDiagramComparisonLoss marked ((by decide : 2 < 10000).trans_le D.ten_thousand_le_m)
-    D.le_of_hasLogBound ha
-    (mul_nonneg (mul_nonneg (by norm_num) hf_nonneg) ha)
-    (mul_nonneg (mul_nonneg (by norm_num) hf_nonneg) ha) h_budget_nonneg h_level
+  have hb : (0 : ℝ) ≤ D.b := (HasLogBound.pos D).le
+  have h_budget_nonneg : 0 ≤ (2 * D.m * D.f * D.b * log D.N : ℝ) := by positivity
+  have h_sum := ThetaLift.sum_primeLoss_mul_log_le_of_pointwise U D.smallNonsplitPrimes
+    D.m D.N D.IsExceptional D.allowedLoss
+    (modBound := (D.m : ℝ) * (2 * D.f * D.a) + 5 * D.f * D.a)
+    (offBound := 2 * D.f * D.a + 5 * D.f * D.a)
+    (exceptionalBound := 5 * D.f * D.a + 17 * D.f * D.a)
+    (levelBound := 2 * D.m * D.f * D.b * log D.N)
+    hm hx (by positivity) (by positivity) (by positivity) h_budget_nonneg h_level
     (fun p hp ↦
       let : Fact p.Prime := ⟨ThetaFunction.prime_of_mem_smallNonsplitPrimes hp⟩
       ⟨Fact.out, (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hp).1.le⟩)
-    (fun hc ↦
-      let h := ThetaFunction.IsCollision.ne_and_odd_and_dvd_of_classOne P D.towerExp hc
-      ⟨h.1, h.2.2⟩)
-    (fun _ h ↦ h) h_diagram
-    (fun p hp he ↦
+    (by
+      rintro p ⟨hp, he, _⟩
       let : Fact p.Prime := ⟨ThetaFunction.prime_of_mem_smallNonsplitPrimes hp⟩
-      D.uniformFullMarkLoss_le_at_exceptional (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hp) he)
-    (D.levelPrimeLoss_mul_log_le_of_atLevel ⟨h_level, rfl⟩)
-  have hf : Fintype.card D.Φ = D.f := rfl
-  have h_coeff : (4 * (2 * D.f * D.a + 5 * D.f * D.a) + (2 * D.f * D.a + 5 * D.f * D.a) +
-      (5 * D.f * D.a + 17 * D.f * D.a) : ℝ) = 57 * D.f * D.a := by ring
-  dsimp only at h_sum
-  rw [hf, h_coeff] at h_sum
-  exact h_sum.trans (by rw [Real.log_exp]; exact D.le_of_hasLogBound)
+      rw [D.allowedLoss_eq_of_ordinarySmall ⟨hp, he⟩]
+      exact D.ordinaryPrimeLoss_le_of_smallNonsplit hp)
+    (by
+      rintro p ⟨hp, he, hc⟩
+      let : Fact p.Prime := ⟨ThetaFunction.prime_of_mem_smallNonsplitPrimes hp⟩
+      rw [D.allowedLoss_eq_of_ordinarySmall ⟨hp, he⟩]
+      exact D.ordinaryPrimeLoss_le_of_ordinarySmall_offModLifts ⟨hp, he, hc⟩)
+    (by
+      rintro p ⟨hp, he⟩
+      let : Fact p.Prime := ⟨ThetaFunction.prime_of_mem_smallNonsplitPrimes hp⟩
+      rw [D.allowedLoss_eq_of_exceptionalSmall ⟨hp, he⟩]
+      exact (D.exceptionalPrimeLoss_le_of_exceptionalSmall ⟨hp, he⟩).trans_eq (by ring))
+    (by
+      rw [D.allowedLoss_eq_of_atLevel ⟨h_level, rfl⟩]
+      exact D.levelPrimeLoss_mul_log_le_of_atLevel ⟨h_level, rfl⟩)
+    (fun _ h ↦ D.allowedLoss_eq_of_remaining h)
+  have hm_one : (1 : ℝ) ≤ D.m := by exact_mod_cast (by omega : 1 ≤ D.m)
+  have hm_ne : (D.m : ℝ) ≠ 0 := by positivity
+  have h_coeff : ((D.m : ℝ) * (2 * D.f * D.a) + 5 * D.f * D.a) / D.m ≤
+      (2 * D.f * D.a + 5 * D.f * D.a : ℝ) := calc
+    _ = (2 * D.f * D.a : ℝ) + (5 * D.f * D.a : ℝ) / D.m := by
+      field_simp [hm_ne]
+    _ ≤ _ := add_le_add le_rfl (div_le_self (show 0 ≤ (5 * D.f * D.a : ℝ) by positivity) hm_one)
+  have h_budget :
+      (4 * (((D.m : ℝ) * (2 * D.f * D.a) + 5 * D.f * D.a) / D.m) +
+        (2 * D.f * D.a + 5 * D.f * D.a) + (5 * D.f * D.a + 17 * D.f * D.a)) ≤
+        (57 * D.f * D.a : ℝ) := calc
+    _ ≤ (4 * (2 * D.f * D.a + 5 * D.f * D.a) +
+        (2 * D.f * D.a + 5 * D.f * D.a) + (5 * D.f * D.a + 17 * D.f * D.a) : ℝ) := by
+      gcongr
+    _ = _ := by ring
+  have h_log : 0 ≤ log D.x₁ := log_nonneg hx
+  refine h_sum.trans ?_
+  calc
+    _ ≤ (57 * D.f * D.a : ℝ) * log D.x₁ * (1 + log D.x₁) +
+        (2 * D.m * D.f * D.b * log D.N : ℝ) := by gcongr
+    _ ≤ D.errorUnit := by rw [Real.log_exp]; exact D.le_of_hasLogBound
 
 end AdmissibleData
 

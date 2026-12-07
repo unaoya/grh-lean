@@ -144,25 +144,4 @@ lemma exists_cyclotomicGenerator_pow_sub_one_dvd_of_prime_powers
 
 /-! ## Standard data -/
 
-/-- The cyclotomic image has a generator whose powers satisfy the loss bound. -/
-lemma exists_cyclotomicGenerator_pow_sub_one_dvd {P : Parameters} {stage p : ℕ} [ThePrime p]
-    [CMFieldWithRoot5040 (P.E stage)] {a : NumberField.RingOfIntegers (P.E stage)}
-    {q : Fin 2 → ℕ} [∀ i, Fact (q i).Prime] {length rank halfGap : ℕ}
-    (h_cyclotomic : ∀ x : P.E stage, algebraMap (P.E stage) Ω x ∈ cycloField (P.q₁ stage * P.d))
-    (h_split : ∀ i, q i ≡ 1 [MOD P.q₁ stage * P.d])
-    (h_norm : ∀ i, a * star a = q i * q i.rev ∧ (q i).Coprime (q i.rev))
-    (h_distinct : q 0 ≠ q 1) (h_rank : length ≤ rank)
-    (h_cond : P.q₁ stage * P.d ≤ halfGap ^ 2) (h_length : length ≤ halfGap ^ 2) :
-    ∃ γ : Gal(Ω/P.E stage), (cyclotomicChar Ω p).IsGeneratorModKer γ ∧
-      ∀ d ∈ Set.Ioo 0 length,
-        (cyclotomicChar Ω p γ ^ d).val - 1 ∣
-          p ^ cyclotomicLossExponent p (halfGap ^ 2)
-            (residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) rank) := by
-  exact exists_cyclotomicGenerator_pow_sub_one_dvd_of_prime_powers h_cyclotomic
-    (fun i ↦ Fact.out) h_distinct (fun _ i hv ↦
-      CyclotomicTower.Parameters.q_eq_of_modEq_one (h_split i) hv)
-    (Nat.pos_of_ne_zero (NeZero.ne _))
-    (fun _ _ hd ↦ levelPrime_pow_sub_one_dvd_residueLinearGroupOrder h_split h_norm
-      ⟨hd.1, hd.2.le.trans h_rank⟩) h_cond h_length
-
 end GoodTwists.Selmer

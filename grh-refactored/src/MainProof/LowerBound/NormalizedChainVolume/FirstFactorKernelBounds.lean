@@ -17,7 +17,7 @@ public import MainProof.Data.Defs
 
 /-! # Standard kernel bounds for the comparison -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ChainVolume
 
 @[expose] public section
 
@@ -25,11 +25,7 @@ open Selmer
 
 open Exchange
 
-open Exchange
-
 open ThetaLift.Rows Rows
-
-open ThetaLift.Rows
 
 open _root_.Exchange (CarrierIndex FlatIndex FirstFactorIndex AddedIndex)
 

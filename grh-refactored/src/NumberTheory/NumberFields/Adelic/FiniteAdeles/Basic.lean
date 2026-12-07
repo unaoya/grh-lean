@@ -128,14 +128,15 @@ instance _root_.UnitaryGroups.instNontrivial𝔸f_representations {E : Type*} [F
     (RingOfIntegers.not_isField E)).nonempty
   exact (evalAt w).domain_nontrivial
 
-set_option synthInstance.maxHeartbeats 200000 in
 /-- The map sending a in E_w to the finite adele with component a at w and 0 elsewhere, a ring
 homomorphism that does not preserve 1. -/
-def singleAdele : LocField w →ₙ+* 𝔸f E where
-  toFun := RestrictedProduct.single LocInt w
-  map_mul' x y := Subtype.ext (Pi.single_mul w x y)
-  map_zero' := single_zero LocInt w
-  map_add' := single_add LocInt w
+def singleAdele : LocField w →ₙ+* 𝔸f E :=
+  letI : ∀ v : FinPlace E, AddSubmonoidClass (ValuationSubring (LocField v)) (LocField v) :=
+    fun _ ↦ { zero_mem := fun A ↦ A.zero_mem, add_mem := fun {A x y} ↦ A.add_mem x y }
+  { toFun := RestrictedProduct.single LocInt w
+    map_mul' x y := Subtype.ext (Pi.single_mul w x y)
+    map_zero' := single_zero LocInt w
+    map_add' := single_add LocInt w }
 
 @[simp] lemma singleAdele_same (x : LocField w) : singleAdele w x w = x := dite_eq_left rfl
 

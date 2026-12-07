@@ -611,12 +611,12 @@ def selmerAtPointMinors (p M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative (Z
 theorem selmerAtPointMinors_spec (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow p M ρ))
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (H : OpenNormalSubgroup Gal(Ω/E))
-    (h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) S H) :
-    ∀ (O' : Type) [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
-      IsLeast ((fun P : MvPolynomial σ O ↦ addVal O' (eval₂ e x P)) '' selmerAtPointMinors p M h ρ S L H)
-        (length O' (selmerAtPoint p M h ρ S L e x)) := by
+    (h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) S H)
+    (O' : Type) [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O'] [CharZero O']
+    (e : O →+* O') (x : σ → O') :
+    IsLeast ((fun P : MvPolynomial σ O ↦ addVal O' (eval₂ e x P)) '' selmerAtPointMinors p M h ρ S L H)
+      (length O' (selmerAtPoint p M h ρ S L e x)) := by
   classical
-  intro O' _ _ _ _ e x
   obtain ⟨φ⟩ := selmerAtPointMatrix_spec h_char_const hρ L H h_zero O' e x
   rw [φ.length_eq, ← show eval₂Hom e x (p ^ M : MvPolynomial σ O) = p ^ M by simp]
   exact isLeast_length_matrixKernel (selmerAtPointMatrix h ρ S L H) (p ^ M) (eval₂Hom e x)

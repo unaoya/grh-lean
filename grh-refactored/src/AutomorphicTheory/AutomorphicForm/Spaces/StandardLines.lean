@@ -546,17 +546,6 @@ lemma stringPoles_nonempty {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
         hπ.v_algebraMap, ite_eq_right hw, one_mul] using mem_Ô.1 (hy_line m) w)
   exact ⟨(m, w), mem_stringPoles.2 ⟨hm, hw, h_pole⟩⟩
 
-omit [Fintype X] in
-/-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
-projection to the span of the string of the lattice with basis `AutomorphicForm.gradedLatticeBasis`, and let
-`N = π π̄` be split and squarefree. If some vector of `Λ⁺` lies outside `Λ⁻`, then the length `s`
-of the string is odd. -/
-lemma odd_of_notMem_latticeMinus {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
-    (hπ : IsSplitSquarefree P N π) (hy : y ∈ Y.latticePlus 1) (hy_notMem : y ∉ Y.latticeMinus 1) :
-    Odd s := by
-  obtain ⟨⟨m, w⟩, h⟩ := hL.stringPoles_nonempty hπ hy hy_notMem
-  exact odd_of_eq_rev (mem_stringPoles.1 h).1
-
 /-- At a pole of `y`, divide the middle coordinate of `z` by the corresponding
 coordinate of `y` and set the remaining components to zero. -/
 noncomputable def localPoleQuotient (Y : Grading V N (X ⊕ Unit) s) (a : (𝔸f E)ˣ)

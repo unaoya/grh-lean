@@ -38,15 +38,7 @@ lemma HasAbsUpToSomeNormPower.mul (hq : ∀ i, q i ≠ 0)
 lemma HasAbsUpToSomeNormPower.one (q : I → ℕ) : HasAbsUpToSomeNormPower q 1 1 :=
   ⟨0, 1, by simp⟩
 
-lemma HasAbsUpToSomeNormPower.const (q : I → ℕ) (a : ℂ) :
-    HasAbsUpToSomeNormPower q (fun _ ↦ a) 1 :=
-  ⟨0, ‖a‖ ^ 2, by simp⟩
 
-/-- Taking reciprocals negates the exponent and inverts the real factor. -/
-lemma HasAbsUpToSomeNormPower.inv (h : HasAbsUpToSomeNormPower q c f) :
-    HasAbsUpToSomeNormPower q c⁻¹ f⁻¹ := by
-  obtain ⟨k, C, hc⟩ := h
-  exact ⟨-k, C⁻¹, fun i ↦ by simp [hc, zpow_neg, mul_comm]⟩
 
 /-- Finite products preserve proportionality up to an integer power of a nonzero modulus. -/
 lemma HasAbsUpToSomeNormPower.prod {A : Type*} {s : Finset A} {γ : A → I → ℂ} {F : A → I → ℝ}

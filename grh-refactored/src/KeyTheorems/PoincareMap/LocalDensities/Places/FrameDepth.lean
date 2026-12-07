@@ -77,13 +77,14 @@ lemma hasShortDual_of_mem_stableProducts {c : Aˣ} (hc : ↑c ∈ F.stableProduc
   · simpa only [mulVec_smul, ← smul_sub, smul_comm F.levelUnit⁻¹.val] using
       mem_vecsOfSize_mono (smul_mem_vecsOfSize hc_size h_agree)
 
-/-- Let u x and v y lie in the box `F.boxSet`, with u, v in the Bessel unipotent group `T.besselU`,
-and let (v y - u x) / `F.levelUnit` have size 2 for Γ (`Γ.HasMatrixSize`). Then the lengths read at
-x and y differ by at most size 9 modulo the level `F.levelUnit` (`Γ.HasCongruentLiftsWithSizeBound`): if ω is
-orthogonal to all e_b, b < ϱ, and x⁻¹ ω has size i, then (x⁻¹ ω - y⁻¹ ω') / `F.levelUnit` has size
-i + 9 for some ω' congruent to ω modulo the e_b. -/
-lemma hasCongruentLiftsWithSizeBound_last_quotient_of_close {u v : T.G} (hu : u ∈ T.besselU) (hv : v ∈ T.besselU)
-    (_hx : u * x ∈ F.boxSet) (hy : v * y ∈ F.boxSet)
+/-- If `v * y ∈ F.boxSet` and `(v y - u x) / F.levelUnit` has size 2, the lengths read at
+`x` and `y` differ by at most size 9 modulo the level
+(`Γ.HasCongruentLiftsWithSizeBound`). Here `u, v` belong to the Bessel unipotent group.
+For `ω` orthogonal to all `e_b` with `b < ϱ`, if `x⁻¹ ω` has size `i`, then
+`(x⁻¹ ω - y⁻¹ ω') / F.levelUnit` has size `i + 9` for some `ω'` congruent to `ω` modulo the
+`e_b`. -/
+lemma hasCongruentLiftsWithSizeBound_last_quotient_of_close {u v : T.G}
+    (hu : u ∈ T.besselU) (hv : v ∈ T.besselU) (hy : v * y ∈ F.boxSet)
     (h_close : Γ.HasMatrixSize 2 (F.levelUnit⁻¹.val • ((v * y).val.val - (u * x).val.val))) :
     Γ.HasCongruentLiftsWithSizeBound F.levelUnit x y 𝔰.ϱ 9 := by
   -- The lift is `v⁻¹ u ω`, and `x⁻¹ ω - y⁻¹ v⁻¹ u ω = (v y)⁻¹ (v y - u x) x⁻¹ ω`.
@@ -116,7 +117,7 @@ lemma hasMatrixSize_sub_one_of_forall_stableProducts
     obtain ⟨c, hc, hc_size⟩ : ∃ c : Aˣ, ↑c ∈ F.stableProducts a x y ∧ ↑c⁻¹ ∈ Γ.ofSize 1 := h_unit a
     exact hasShortDual_of_mem_stableProducts hc hc_size
   have h_top : Γ.HasCongruentLiftsWithSizeBound F.levelUnit x (x * y) 𝔰.ϱ 9 :=
-    hasCongruentLiftsWithSizeBound_last_quotient_of_close hu hv hx hy h_close
+    hasCongruentLiftsWithSizeBound_last_quotient_of_close hu hv hy h_close
   -- Each floor costs `4 * 5 + 12`, and `9 + 32 ϱ` leaves room below `99 n`.
   have h_differ : Γ.HasCongruentLiftsWithSizeBound F.levelUnit x (x * y) 0 (9 + (4 * 5 + 12) * 𝔰.ϱ) :=
     h_top.on_whole_space_of_hasShortDual F.star_levelUnit Γ.levelUnit_mem_ofSize le_rfl

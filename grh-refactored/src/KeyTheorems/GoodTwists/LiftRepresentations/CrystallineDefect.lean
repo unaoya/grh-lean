@@ -233,9 +233,13 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.
 /-- Two far windows, with centres separated by the base weights of two sets of infinite
 places and a common shift for each lift. -/
 structure GoodTwists.Selmer.LiftJumpWindows (E : Type) [Field E] where
+  /-- The infinite places whose windows use `highBase`. -/
   highPlaces : Finset (InfinitePlace E)
+  /-- The unshifted lower endpoint of the positive window outside `highPlaces`. -/
   otherBase : ℕ
+  /-- The unshifted lower endpoint of the positive window at a place in `highPlaces`. -/
   highBase : ℕ
+  /-- The additive displacement of the positive window at each lift index. -/
   shift : ℕ → ℕ
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in

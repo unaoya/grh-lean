@@ -211,7 +211,13 @@ lemma not_dvd_det_of_frobenius {Q ρ : Matrix d d Ainf} {B : Matrix d d c.S}
       K * R (det C) ∣ K ^ p ^ n ∧ Q.map π *ᵥ C.map R *ᵥ a ^ p ^ n = 0 := by
     clear hs
     induction n with
-    | zero => exact ⟨1, by simpa⟩
+    | zero =>
+      refine ⟨1, ?_, ?_⟩
+      · rw [det_one, map_one, mul_one, pow_zero, pow_one]
+      · have h_one : (1 : Matrix d d c.S).map R = 1 :=
+          Matrix.map_one R (map_zero R) (map_one R)
+        rw [h_one, one_mulVec, pow_zero, pow_one]
+        exact ha
     | succ n ih =>
       obtain ⟨C, hCK, hCa⟩ := ih
       -- the Frobenius `(ofAdd 1, 1)` acts on `OFlat` as `frobEnd` and commutes with `R`
@@ -244,7 +250,9 @@ lemma not_dvd_det_of_frobenius {Q ρ : Matrix d d Ainf} {B : Matrix d d c.S}
   -- As `ψ (s ν) = 1`, it kills `det (N C)`, hence `K ^ p ^ n`, whose image is component `M` of `K`.
   have hψ_s : ψ (s ν) = 1 := by simpa [ψ, hR_apply, haν] using (hs ν).symm
   have hdet : ψ (N * C).det = 0 := ψ.map_det_eq_zero_of_map_mulVec_eq_zero hNCs hψ_s
-  have h_NC : coeff (M + n) (R N.det) * coeff (M + n) (R C.det) = 0 := by simpa [ψ] using hdet
+  have h_NC : coeff (M + n) (R N.det) * coeff (M + n) (R C.det) = 0 := by
+    change ψ N.det * ψ C.det = 0
+    rwa [det_mul, map_mul] at hdet
   have h_zero : coeff (M + n) (K * R C.det) = 0 := by simp [K, mul_assoc, h_NC]
   have h_pow : coeff (M + n) (K ^ p ^ n) = coeff M K := by simp [OFlat, ← iterate_frobenius]
   have h_map : coeff (M + n) (K * R C.det) ∣ coeff (M + n) (K ^ p ^ n) := map_dvd _ hCK

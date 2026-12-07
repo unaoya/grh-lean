@@ -399,15 +399,6 @@ lemma IsEquivariant.apply_eq_unipotentChar_mul_inclX {W : Y.besselGroup → ℂ}
     W r = W (u' * a') := congrArg W h_product.symm
     _ = _ := hW.unipotent_mul u' (Y.hasDegreeGe_two_of_odd hs hu) a'
 
-variable {Y} in
-/-- An equivariant Bessel function on an odd string vanishes if its
-restriction to the embedded definite block vanishes. -/
-lemma IsEquivariant.eq_zero_of_inclX {W : Y.besselGroup → ℂ}
-    (hW : Y.IsEquivariant W) (hs : Odd s)
-    (h₀ : ∀ a : G E (1 : X → ℤˣ), W ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩ = 0) :
-    W = 0 := by
-  funext r
-  simp only [hW.apply_eq_unipotentChar_mul_inclX hs r, h₀, mul_zero, Pi.zero_apply]
 
 variable {Y t φ} in
 /-- Let the grading `Y` of `V` have a string of odd length `s`, so that `U = U^{≥2}`. A

@@ -45,7 +45,8 @@ variable {G : Type*} [Group G] (N : Subgroup G)
 
 /-- The subgroup N of G is cocompact: there is a compact C ⊂ G such that every g has a translate
 γg in C with γ ∈ N. -/
-@[to_additive]
+@[to_additive /-- The additive subgroup `N` of `G` is cocompact if a compact set
+`C : Set G` contains a translate `γ + g` with `γ ∈ N` of every `g : G`. -/]
 abbrev Subgroup.IsCocompact [TopologicalSpace G] : Prop :=
   ∃ C : Set G, IsCompact C ∧ ∀ g : G, ∃ γ ∈ N, γ * g ∈ C
 

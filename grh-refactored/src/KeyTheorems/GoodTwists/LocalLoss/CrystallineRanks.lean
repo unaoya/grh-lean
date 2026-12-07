@@ -152,7 +152,7 @@ lemma normLength_dualDefect_le_of_hasCupExponent {k : ℕ} (hL : IsPotentiallyCr
     _ = finrank O (crysCocycles L.ρ) * k := by
       rw [← (quotTensorEquivQuotSMul (crysCocycles L.ρ) I).length_eq,
         (equivFinsuppOfBasisRight (M := O ⧸ I) (finBasis O (crysCocycles L.ρ))).length_eq]
-      simp [I]
+      simp [I, Module.length_quotient_span_singleton_eq_addVal]
     _ ≤ m * (finrank O L * (2 * k)) := mod_cast by linarith [Nat.mul_le_mul_right k h_rank]
     _ ≤ m * y := mul_le_mul_right (mod_cast hy) _
 

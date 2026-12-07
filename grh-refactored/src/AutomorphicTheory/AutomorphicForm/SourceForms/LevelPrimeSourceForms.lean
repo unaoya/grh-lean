@@ -256,8 +256,17 @@ lemma mem_scalarDifferenceVectors_of_cyclicMeanZero
     simpa [and_or_left, exists_or] using
       (h_chosen.natCast_mem_iff _).1 (natCast_level_mem _ w.prop)
   have h_supp_w : ∀ w' ≠ w.val, star w' ≠ w → (z u).val w' = 1 := by
-    have h_supp := h_support u
-    aesop
+    intro w' h_ne h_star_ne
+    rcases hu with hu | hu
+    · exact h_support u w' (by rwa [← hu]) (by rwa [← hu])
+    · have h_ne' : w' ≠ ↑u := by
+        intro h
+        apply h_star_ne
+        rw [h, ← hu, star_star]
+      have h_star_ne' : star w' ≠ ↑u := by
+        intro h
+        exact h_ne (by simpa only [← hu, star_star] using congrArg star h)
+      exact h_support u w' h_ne' h_star_ne'
   let x := splitScalarUnit places (h_int u)
   obtain ⟨hx_one, hx⟩ := splitScalarUnit_spec (n := I ⊕ Unit) w (h_int u) h_supp_w
   have hx_scalar : embedGL (inclGL (GeneralLinearGroup.scalar (I ⊕ Unit) x)) =
@@ -269,7 +278,8 @@ lemma mem_scalarDifferenceVectors_of_cyclicMeanZero
   let ψ := orbitPrimitive (algFormCentralRep (z u)) r φ
   have hψ : φ.val = ψ.val - algFormRep κ e (scalarFin (I ⊕ Unit) (z u)) ψ :=
     coe_orbitPrimitive_algFormCentralRep (z u) r φ hr (h_period u) (h_sum u)
-  exact ⟨x, hx_one, ψ, by simp [π, h_conj, hψ]⟩
+  have hψ_conj := congrArg (fun g : Gf E (I ⊕ Unit) ↦ ψ.val - algFormRep κ e g ψ) h_conj
+  exact ⟨x, hx_one, ψ, hψ_conj.trans hψ.symm⟩
 
 end AutomorphicForm.IsSplitLevel
 

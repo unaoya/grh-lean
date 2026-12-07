@@ -47,10 +47,6 @@ lemma mem_gridTuplesOn : S ∈ gridTuplesOn R ι w ↔ ∀ e : GridNode × GridN
   · change updateFinset (0 : GridEdgeTuple R ι) w (fun e ↦ S e) e = S e
     by_cases he : e ∈ w <;> simp [updateFinset, he, hS e]
 
-lemma gridTuplesOn_empty : gridTuplesOn R ι ∅ = {0} := by
-  ext S
-  simp [mem_gridTuplesOn, funext_iff]
-
 /-- Summing over zero-extended edge tuples on `w` is summing over the matrix at each edge of `w`. -/
 lemma sum_gridTuplesOn_eq_sum_updateFinset {M : Type*} [AddCommMonoid M]
     (w : Finset (GridNode × GridNode)) (F : GridEdgeTuple R ι → M) :

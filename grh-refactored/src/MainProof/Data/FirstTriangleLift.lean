@@ -68,7 +68,9 @@ namespace AdmissibleData
 /-- The level at the initial node of either standard triangle. -/
 abbrev triangleCornerLevel {P : Parameters} (D : AdmissibleData P) (z : Bool) :
     Subgroup (Gf D.E (D.GridIndex z 0 0)) :=
-  UnitaryGroups.cornerLevel (n := fun b ↦ D.GridIndex b 0 0) D.chosenLevel D.gridLevelGen z
+  match z with
+  | false => D.chosenLevel
+  | true => principalLevel (D.GridIndex true 0 0) D.gridLevelGen
 
 section Nodes
 
@@ -93,7 +95,7 @@ def triangleLift : D.TriangleForm z i n →ₗ[ℂ] D.TriangleForm z i (n + 1) :
     D.basisNumber z D.weight (fun row col ↦ D.gridSpace row z 0 col)
     D.chiZero D.chiM ϑ.toTameChar (D.triangleModulus z ϑ) i n
 
-/-- `D.triangleBase z` consists of the forms at the base fixed by `cornerLevel`. -/
+/-- `D.triangleBase z` consists of the forms at the base fixed by `D.triangleCornerLevel z`. -/
 def triangleBase : Submodule ℂ (D.TriangleForm z 0 0) :=
   ThetaLift.Exchange.gridTriangleBase (k := D.k) (t := D.t) (halfGap := D.halfGap)
     D.basisNumber z D.weight (fun row col ↦ D.gridSpace row z 0 col) (D.triangleCornerLevel z)

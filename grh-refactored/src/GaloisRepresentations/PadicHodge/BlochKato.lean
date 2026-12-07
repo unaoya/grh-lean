@@ -725,8 +725,11 @@ lemma crysCocycles.finrank_eq (h : IsPotentiallyCrystalline ρ) {J : Multiset �
   -- `D` commutes with `φ`, so `φ y - y` is invariant iff `φ` fixes the entries of `D y`.
   have hφ (y : ι → Bmax) : frobEnd ∘ y - y ∈ D.ker ↔ (fun g ↦ frobEnd ∘ D y g) = D y := by
     -- In coordinates; `φ` fixes the entries of `repMatrix`, which lie in `ℤ_[p]`.
-    simp [D, sub_eq_zero, frobEnd_algebraMap_padicInt, coordAction, funext_iff, mulVec.eq_unfold,
-      dotProduct]
+    simp only [coordAction, MonoidHom.coe_comp, Function.comp_apply, DistribMulAction.toModuleEnd_apply,
+      mem_ker, map_sub, sub_eq_zero, funext_iff, pi_apply, MonoidHom.coe_mk, OneHom.coe_mk,
+      LinearMap.sub_apply, coe_comp, LinearMap.coe_restrictScalars, DistribSMul.toLinearMap_apply,
+      mulVecBilin_apply, mulVec.eq_unfold, dotProduct, map_apply, Pi.smul_apply, smul_frobEnd, id_coe,
+      id_eq, Pi.sub_apply, map_comp_sub, map_sum, map_mul, frobEnd_algebraMap_padicInt, D]
   have hAB : A ≤ B := by
     -- Entries in `ℤ_[p]` are fixed by `φ` and lie in `BdRPlus`, so `h_fil` applies to `y`.
     rintro y ⟨c, hc⟩
@@ -741,7 +744,8 @@ lemma crysCocycles.finrank_eq (h : IsPotentiallyCrystalline ρ) {J : Multiset �
     obtain ⟨hy_inv, a, ha⟩ := hy
     obtain ⟨x, hx⟩ := eq_iff_sub_mem.1 ha.symm
     have h_eq (g : Γ) : u (D y g) = N ((↑) ∘ coboundaryMap (coordAction ρ ε) x g) := by
-      simpa [D, u, w, hN_coord, ← smul_algebraMap_eq_algebraMap_smul, LinearMap.compLeft,
+      rw [hu]
+      simpa [w, hN_coord, ← smul_algebraMap_eq_algebraMap_smul, LinearMap.compLeft,
         mem_localFieldOf.1, comp_def, coordAction, mulVec.eq_unfold, dotProduct,
         ← IsScalarTower.algebraMap_apply, ← Pi.sub_def, funext_iff, smul_sub] using
         (congrArg (fun b : ι → BdR ↦ toGp g • b - b) hx).symm
@@ -770,8 +774,9 @@ lemma crysCocycles.finrank_eq (h : IsPotentiallyCrystalline ρ) {J : Multiset �
   refine Cardinal.eq_of_add_eq_add_right ?_ h_fin
   rw [← h_rank_A, rank_eq_of_le_of_torsion hAB h_tors, h_rank_B]
   -- `localFieldOf Γ` has degree `n = toGp.range.index` over `ℚ_[p]`, and `d⁻` jumps are negative.
-  simp [-Fin.univ_val_map, hJ_eq, ι, countP_map, ← rank_right_eq _ ℚ_[p], finrank_fixedFieldOf,
-    ← finrank_eq_rank, Fintype.card_subtype, Module.finrank_pi_fintype]
+  simp only [← rank_right_eq _ ℚ_[p], ← finrank_eq_rank, finrank_pi_fintype, finrank_fixedFieldOf,
+    Finset.sum_const, Finset.card_univ, Fintype.card_subtype, smul_eq_mul, Nat.cast_mul,
+    Module.finrank_self, Fintype.card_fin, hJ_eq, countP_map, Nat.cast_add, ι]
   ring!
 
 /-- If j: Γ → G_p is a homomorphism with open image and the R[Γ]-module T is finite free over

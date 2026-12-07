@@ -301,19 +301,6 @@ The name `nonpositiveFrameCoordinates` referred to reconstruction in the nonposi
 def standardFrameCoords (t : 𝔰.BesselIndex → E) : Fin (𝔰.ϱ + 1) → E :=
   t ∘ 𝔰.besselFrame
 
-/-- A vector `t` with zero dual-frame coordinates is recovered from its standard-frame
-coordinates if `N` times its squared `X₀`-length is at most zero at some infinite place. -/
-lemma frameImage_standardFrameCoords_of_nonpos {t : 𝔰.BesselIndex → E}
-    (h_dual : ∀ a : Fin 𝔰.ϱ, t (eStar a) = 0) {v : InfinitePlace E}
-    (h_nonpos : S.N * ∑ i : 𝔰.κ, ‖Φ v (t (𝔰.indexX₀ i))‖ ^ 2 ≤ 0) :
-    frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ standardFrameCoords t = t := by
-  -- A sum of squares that is at most zero vanishes term by term, so `t` has only frame coordinates.
-  have h_mid : ∀ i : 𝔰.κ, t (𝔰.indexX₀ i) = 0 := by
-    simpa [Nat.Prime.ne_zero, sum_eq_zero_iff_of_nonneg] using h_nonpos.antisymm (by positivity)
-  unfold standardFrameCoords
-  rw [frameImage_one_mulVec]
-  simp [init, h_dual, h_mid, funext_iff]
-
 /-- Let γ be any rational element of the unitary group, and let D_l be the leading minors of the
 matrix `S.frameProducts γ` of products of the frame (e₁, …, e_ϱ, z) with its image under γ. At every
 infinite place v the image of `S.termDisc γ` = |D_{ϱ+1}|² − N²|D_ϱ|², where |x|² means x x̄, equals

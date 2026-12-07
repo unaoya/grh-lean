@@ -42,13 +42,6 @@ noncomputable def firstPathLevelFactor {E : Type} [Field E] [CMType E]
     [∀ i, Fintype (ι i)] : ℂ :=
   ∏ i ∈ range m, triangleLevelFactor triangle grid (ι i)
 
-/-- Multiply the chain's residue-level factor `firstPathLevelFactor triangle grid m ι`
-by the period coefficient `β`. -/
-noncomputable def firstPathIntegralFactor {E : Type} [Field E] [CMType E]
-    (triangle grid : Modulus E) (m : ℕ) (ι : ℕ → Type)
-    [∀ i, Fintype (ι i)] (β : ℂ) : ℂ :=
-  firstPathLevelFactor triangle grid m ι * β
-
 /-- Multiply `integralFactor` by the Weyl dimension `card (WeylIndex n κ)`
 and divide by `baseScalar`. -/
 noncomputable def lowerChainPairingFactor {Φ : Type} [Fintype Φ] [DecidableEq Φ]

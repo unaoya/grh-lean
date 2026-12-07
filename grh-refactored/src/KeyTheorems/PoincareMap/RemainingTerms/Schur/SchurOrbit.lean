@@ -600,7 +600,6 @@ lemma tsum_boxCutoffMulInvVolumeRatioPow_ratToInf_mul {i : ℕ} {u : S.G E}
   simp [boxCutoffMulInvVolumeRatioPow, volumeRatio, negativeProjectionFrameVolume_mul_left,
     ratToInf_mem_besselU0 hu.2]
 
-set_option synthInstance.maxHeartbeats 200000 in
 /-- **From the lattice to an integral.** Let `γ` have cell rank `j ≥ 1` (`HasCellRank`) and lie in
 `termsOver c s c'`.
 

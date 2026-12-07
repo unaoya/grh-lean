@@ -136,21 +136,6 @@ lemma hermiteOfOrder_spec (split : ValuationPairOps R) (rows : List n) (cols : L
         (Fintype.sum_of_injective ι ι.injective _ _ (by simp +contextual [hrows]) fun _ ↦ rfl).symm
   · rw [inv_inv, submatrix_mul _ _ ι id id Function.bijective_id, submatrix_id_id]
 
-/-- Hermite factors for `Fin` indices, with increasing indices breaking weight ties. -/
-def hermiteFin {m p : ℕ} (split : ValuationPairOps R) (ι : Fin p ↪ Fin m)
-    (y : Matrix (Fin m) (Fin p) A) (wt : Fin p → ℕ := 0) :=
-  split.hermiteOfOrder (List.finRange m) (List.finRange p) ι y wt
-
-/-- The computed finite Hermite factors give the original existence statement. -/
-lemma exists_hermiteFin {m p : ℕ} (split : ValuationPairOps R) (ι : Fin p ↪ Fin m)
-    (y : Matrix (Fin m) (Fin p) A) (wt : Fin p → ℕ := 0) :
-    ∃ᵉ (U ∈ intGL (Fin m) R) (D : Matrix (Fin p) (Fin p) A),
-      D.BlockTriangular wt ∧ y = U.val.submatrix id ι * D ∧ U⁻¹.val.submatrix ι id * y = D := by
-  let h := split.hermiteFin ι y wt
-  have hs := split.hermiteOfOrder_spec (List.finRange m) (List.finRange p)
-    (by simp) (by simp) (List.nodup_finRange p) ι y wt
-  exact ⟨h.1, hs.1, h.2, hs.2⟩
-
 /-- Append a zero block to use Hermite reduction for primitive columns. -/
 def primitiveFactors (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (X : Matrix n k A) (wt : k → ℕ) : GL (n ⊕ k) A × Matrix k k A :=

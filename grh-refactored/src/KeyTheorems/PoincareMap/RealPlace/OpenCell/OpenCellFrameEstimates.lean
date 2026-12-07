@@ -194,8 +194,14 @@ lemma PoincareMap.inv_apply_eStar_eq_sum_frameVector {𝔰 : Shape} {Z : 𝔰.Fr
       (V * 𝔰.frameCols * dualFrameCoefficientsInFrame Zᴴ Z) x a.castSucc := by
     conv_lhs => rw [h_sec, h_frame]
     simp [diagLast, eq_comm, mul_apply, diagonal, one_apply, sum_univ_castSucc]
-  simp [h_col, mul_inclMatrix, mul_apply, sum_univ_castSucc, dualFrameCoefficientsInFrame_castSucc_castSucc,
-    dualFrameCoefficientsInFrame_last_castSucc, mul_comm]
+  rw [h_col]
+  simp only [mul_inclMatrix, mul_apply, submatrix_apply, id_eq, sum_univ_castSucc,
+    besselFrame_castSucc, besselFrame_top, dualFrameCoefficientsInFrame_castSucc_castSucc,
+    mul_neg, sum_neg_distrib, dualFrameCoefficientsInFrame_last_castSucc, mul_zero, add_zero,
+    sub_neg_eq_add]
+  apply congrArg₂ (· + ·)
+  · exact congrArg₂ (· + ·) (Finset.sum_congr rfl (fun _ _ ↦ mul_comm _ _)) (mul_comm _ _)
+  · exact Finset.sum_congr rfl (fun _ _ ↦ mul_comm _ _)
 
 /-- A bound for `‖z‖` from the length of `γ_Z z`. Let `n = 𝔰.n = ϱ + 1`, `8 n ≤ M` and
 `M ^ (9 n) ≤ R`. Let `M⁻¹ ≤ gramDiscReal Z`, the number |det Z|² − |D_ϱ|² with D_ϱ the leading

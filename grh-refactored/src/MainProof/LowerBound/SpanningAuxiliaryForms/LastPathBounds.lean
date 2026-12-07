@@ -266,11 +266,19 @@ noncomputable abbrev lastPathPeriodDenominator : ℕ :=
     (D.gridParam false 0 D.m D.m) (D.M ^ D.natB) D.q₁ D.m
     (lastPathEdgeDenominator (D := D))
 
-/-- The standard last-path denominator is nonzero and lies below the
-exponential bound used for the auxiliary forms. -/
-lemma lastPathPeriodDenominator_ne_zero_and_le_exp :
-    lastPathPeriodDenominator (D := D) ≠ 0 ∧
-      lastPathPeriodDenominator (D := D) ≤ exp (D.x ^ 99 * D.b ^ 2) := by
+/-- The pairing denominator and each lift denominator on the last path are nonzero. -/
+private lemma lastPathPeriodDenominator_ne_zero : lastPathPeriodDenominator (D := D) ≠ 0 := by
+  have h_modulus : D.M ^ D.natB ≠ 0 := pow_ne_zero _ (NeZero.ne D.M)
+  have h_edge : lastPathEdgeDenominator (D := D) ≠ 0 :=
+    mul_ne_zero (pow_ne_zero _ h_modulus) (pow_ne_zero _ (mul_ne_zero h_modulus (NeZero.ne P.d)))
+  simp only [lastPathPeriodDenominator, ThetaLift.lastPathBranchingPeriodDenominator,
+    gridPathPeriodDenominator_last_const, branchingPairingDenominator]
+  refine mul_ne_zero ?_ (mul_ne_zero (pow_ne_zero _ h_edge) (pow_ne_zero _ h_edge))
+  exact Finset.prod_ne_zero_iff.mpr fun _ _ ↦ pow_ne_zero _ (mul_ne_zero h_modulus (NeZero.ne D.q₁))
+
+/-- The standard last-path denominator lies below the exponential bound used for the auxiliary forms. -/
+lemma lastPathPeriodDenominator_le_exp :
+    lastPathPeriodDenominator (D := D) ≤ exp (D.x ^ 99 * D.b ^ 2) := by
   have h_bound := ThetaLift.lastPathPeriodDenominator_branching_ne_zero_and_log_le_of_liftDenominator
     (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
     (D.gridSigns_eq_one le_rfl) ((D.lastPathWeights true).2.2 D.m le_rfl)
@@ -279,7 +287,7 @@ lemma lastPathPeriodDenominator_ne_zero_and_le_exp :
     (fun τ ↦ by simpa using! D.abs_gridParam_le (z := true) (i := D.m) (j := D.m) τ le_rfl le_rfl)
     D.M D.q₁ D.m D.natB (columnStageRank D.k D.t D.m) P.d D.r
     (NeZero.ne _) (NeZero.ne _) (NeZero.ne _)
-  exact ⟨h_bound.1, le_exp_of_log_le (h_bound.2.trans (lastPathDenominatorLogBound_le (D := D)))⟩
+  exact le_exp_of_log_le (h_bound.2.trans (lastPathDenominatorLogBound_le (D := D)))
 
 /-- The common rank bound for the last-path grid nodes. -/
 private noncomputable abbrev lastPathClassRank : ℕ := 2 * D.n D.m
@@ -397,7 +405,7 @@ theorem lastPathBranchingPeriodOnGrid_boundedIntegral (h_lastPathDatum : D.HasLa
       (auxiliaryShortGridForms (D := D)) (lastPathPeriodDenominator (D := D))
       (fun _ ↦ lastPathPeriodNormBound (D := D)) (fun p ϑ ↦ p.Coprime ϑ.normQ)
       (lastPathBranchingPeriodOnGrid (D := D)) :=
-  ⟨(lastPathPeriodDenominator_ne_zero_and_le_exp (D := D)).1,
+  ⟨lastPathPeriodDenominator_ne_zero (D := D),
     fun _ ↦ by dsimp only [lastPathPeriodNormBound]; positivity,
     lastPathBranchingPeriodOnGrid_integral h_lastPathDatum,
     lastPathBranchingPeriodOnGrid_norm_le h_lastPathDatum⟩

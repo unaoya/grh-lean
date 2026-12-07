@@ -9,7 +9,7 @@ public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
 public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
+public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import MainProof.Data.Defs
 
 /-! # NearPairs -/

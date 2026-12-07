@@ -44,7 +44,9 @@ structure LiftWeightSchedule (E : Type*) [Field E] where
 
 /-- The two principal level primes and the finite places chosen above them. -/
 structure LiftLevel (E : Type*) [Field E] [NumberField E] where
+  /-- The two rational primes defining the principal level. -/
   levelPrime : Fin 2 → ℕ
+  /-- The selected finite places of `E` above the level primes. -/
   chosenPlaces : Set (FinPlace E)
 
 /-- The finite places above either of two specified rational primes. -/

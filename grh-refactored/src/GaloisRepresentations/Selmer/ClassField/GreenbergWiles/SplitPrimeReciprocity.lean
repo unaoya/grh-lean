@@ -472,6 +472,21 @@ private noncomputable abbrev liftToFixedField :
   s.liftToSubgroup U.1 ⟨⊤, normal_top⟩ le_rfl le_top (fun g _ ↦ s.cyclotomicCharMod_eq_one _ g.2) _
     out_eq'
 
+/-- A tame generator at a split place belongs to the subgroup fixing the split level. -/
+private lemma tameGenerator_mem_splitSubgroup {i : ι} {γ : G}
+    (hγ : IsTameGeneratorFor m (s.valuationSubring i) γ) :
+    γ ∈ U.toOpenSubgroup.toSubgroup := by
+  obtain ⟨⟨h_dec, -⟩, -⟩ := hγ
+  exact s.decompGroup_le (s.isPlaceOver i) h_dec
+
+/-- The tame generator transported to the conjugate place indexed by a coset representative. -/
+private noncomputable def conjugateTameGenerator {γ : ι → G}
+    (hγ : ∀ i : ι, IsTameGeneratorFor m (s.valuationSubring i) (γ i))
+    (θ : ι × G ⧸ U.toOpenSubgroup.toSubgroup) :
+    U.toOpenSubgroup.toSubgroup :=
+  ⟨θ.snd.out⁻¹ * γ θ.fst * θ.snd.out⁻¹⁻¹,
+    U.isNormal'.conj_mem _ (tameGenerator_mem_splitSubgroup s (hγ θ.fst)) _⟩
+
 /-- For `θ = (i, g)`, the Kummer character of an element `x` of the field of `U` takes at
 `g⁻¹ (γ i) g` the value `cyclotomicCharMod Ω m g⁻¹` times the order of `x` at the prime
 `(liftToFixedField s).v θ`. -/
@@ -480,9 +495,8 @@ private lemma kummer_conj_liftToFixedField {γ : ι → G}
     {κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
       Z1 (Representation.trivial ℤ U.toOpenSubgroup.toSubgroup (ZMod m))}
     (hκ : IsKummerMap κ) (θ : ι × G ⧸ U.toOpenSubgroup.toSubgroup)
-    (h_mem : θ.snd.out⁻¹ * γ θ.fst * θ.snd.out⁻¹⁻¹ ∈ U.toOpenSubgroup.toSubgroup)
     (x : (fixedFieldOf U.toOpenSubgroup.toSubgroup)ˣ) :
-    (κ (ofBase U.toOpenSubgroup.toSubgroup Ω (.ofMul x))).val ⟨_, h_mem⟩ =
+    (κ (ofBase U.toOpenSubgroup.toSubgroup Ω (.ofMul x))).val (conjugateTameGenerator s hγ θ) =
       cyclotomicCharMod Ω m θ.snd.out⁻¹ *
         ↑(-(((liftToFixedField s).v θ).valuation (fixedFieldOf U.toOpenSubgroup.toSubgroup)
           x.val).log) := by
@@ -648,11 +662,8 @@ private lemma IsLargeLevel.SplitPlaces.sum_symbol_smul_snd_generators_eq_zero {�
   let F : IntermediateField K Ω := fixedFieldOf Q
   let S := liftToFixedField s
   have h_inj : Function.Injective (rootPowHom Ω m).val := (rootPowHom Ω m).prop.left
-  have hγ_mem (i : ι) : γ i ∈ Q := by
-    obtain ⟨⟨hγ_dec, -⟩, -⟩ := hγ i
-    exact s.decompGroup_le (s.isPlaceOver i) hγ_dec
-  let γ' (θ : ι × G ⧸ Q) : Q :=
-    ⟨θ.snd.out⁻¹ * γ θ.fst * θ.snd.out⁻¹⁻¹, U.isNormal'.conj_mem _ (hγ_mem θ.fst) _⟩
+  have hγ_mem (i : ι) : γ i ∈ Q := tameGenerator_mem_splitSubgroup s (hγ i)
+  let γ' : ι × G ⧸ Q → Q := conjugateTameGenerator s hγ
   have κ_φ (x : ↥(unitsModule Q).H0) (hx : x.val ∈ sUnits N) (θ : ι × G ⧸ Q) :
       (κ x).val (S.φ θ) =
         cyclotomicCharMod Ω m θ.snd.out⁻¹ * b (fixedSUnitsRep N U θ.snd.out ⟨_, hx, x.prop⟩)
@@ -677,7 +688,7 @@ private lemma IsLargeLevel.SplitPlaces.sum_symbol_smul_snd_generators_eq_zero {�
     calc _ = l (P.snd (γ' θ)) :=
         congrArg l (cocycle_conj_eq_smul (a := V.ρ) z_mul (h_triv _ (hγ_mem _) _)).symm
       _ = (κ (ofBase Q Ω x)).val (γ' θ) := h_inj (by rw [hr, hκ _ r hx])
-      _ = _ := kummer_conj_liftToFixedField s hγ hκ θ _ x.toMul
+      _ = _ := kummer_conj_liftToFixedField s hγ hκ θ x.toMul
   -- The character `χ = κ y / m`, with values in `ℚ/ℤ`, and Artin's law for `(χ, x)`: `r` is fixed
   -- wherever `z` vanishes, in particular at the complex conjugations and on the decomposition
   -- groups above `N`.
@@ -725,18 +736,15 @@ private lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_valuati
   let S := liftToFixedField s
   have h_inj : Function.Injective (rootPowHom Ω m).val := (rootPowHom Ω m).prop.left
   have h_place (u : FinPlace F) : IsPlaceOver (placeOver u) u := u.isPlaceOver_placeOver
-  have hγ_mem (i : ι) : γ i ∈ Q := by
-    obtain ⟨⟨hγ_dec, -⟩, -⟩ := hγ i
-    exact s.decompGroup_le (s.isPlaceOver i) hγ_dec
+  have hγ_mem (i : ι) : γ i ∈ Q := tameGenerator_mem_splitSubgroup s (hγ i)
   choose root h_root using fun x : DiscreteUnits Ω ↦ exists_nsmul x (NeZero.ne m)
   have κ_fix (x : ↥(unitsModule Q).H0) (q : Q) (h : unitsRep q (root x.val) = root x.val) :
       (κ x).val q = 0 :=
     h_inj (by simp [hκ x _ (h_root _), h])
-  let γ' (θ : ι × G ⧸ Q) : Q :=
-    ⟨θ.snd.out⁻¹ * γ θ.fst * θ.snd.out⁻¹⁻¹, U.isNormal'.conj_mem _ (hγ_mem θ.fst) _⟩
+  let γ' : ι × G ⧸ Q → Q := conjugateTameGenerator s hγ
   have κ_γ (θ : ι × G ⧸ Q) : (κ (ofBase Q Ω (.ofMul x))).val (γ' θ) =
       cyclotomicCharMod Ω m θ.snd.out⁻¹ * ↑(-((S.v θ).valuation F x.val).log) :=
-    kummer_conj_liftToFixedField s hγ hκ θ _ x
+    kummer_conj_liftToFixedField s hγ hκ θ x
 
   -- The cocycle `z = κ x • a` of `U` vanishes on `I` and on the stabilisers of the places above
   -- `N` and infinity, so it is trivialised by `0` at representatives of the orbits.
@@ -777,7 +785,7 @@ private lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_valuati
   have h_coset : (γ i)⁻¹ • δ = δ := by
     induction δ using QuotientGroup.induction_on with
     | H g => simp [(eq_one_iff (N := Q) _).mpr, hγ_mem]
-  simp [← h_value, γ', h_coset]
+  simp [← h_value, γ', conjugateTameGenerator, h_coset]
 
 /-- Part (d) of `Selmer.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: let the field of `U` be
 totally complex. A family `f` that satisfies the relations of the symbols `b` gives, for each

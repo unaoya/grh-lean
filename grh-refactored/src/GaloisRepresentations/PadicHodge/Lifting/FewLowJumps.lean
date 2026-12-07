@@ -130,7 +130,6 @@ orders `raisedOrdersAtZero t` and depth `raisedOrdersAtZero (2a + η)`. -/
 lemma pow_smul_constantAt_mem_deepConstants {k : KummerChart Γ} {O : k.Coeffs}
     {S : k.PairingSide O} {i : k.Letter} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ} (hb_le : ∀ j : k.Letter, b j + W + η ≤ (p - 3) * a)
-    (_hb_gt : ∀ j : k.Letter, 6 * (a + η + W) < b j)
     (hb_gap : ∀ j : k.Letter, NoMultipleNear p (6 * (a + η + W)) (b j))
     (h_window : ∀ j : k.Letter, FitsWindows η (ε j) (b j) W (S.jumpSet j)) (s : ℕ)
     (d : S.paramLattice) {t : ℤ}
@@ -218,7 +217,7 @@ lemma relLength_constantAt_range_deepConstants_le {k : KummerChart Γ} {O : k.Co
     rw [relLength_eq_zero]
     rintro _ ⟨d, rfl⟩
     rw [← one_smul ℕ (S.constantAt i d), ← pow_zero p]
-    refine pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gt hb_gap h_window 0 d
+    refine pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gap h_window 0 d
       fun l u hu ↦ ?_
     -- No jump lies in `[-a, -η)`.
     have h_far : 6 * (a + η + W) < b (i.stepBack l) := hb_gt _
@@ -226,7 +225,7 @@ lemma relLength_constantAt_range_deepConstants_le {k : KummerChart Γ} {O : k.Co
     obtain h_low | h_pos | h_neg := low_or_far_of_fitsWindows (h_window _) hu <;> omega
   have h_kill (t : ℤ) (ht : t ≤ 0) (d : S.paramLattice) :
       p ^ a • S.constantAt i d ∈ S.deepConstants i t (raisedOrdersAtZero (2 * a + η)) :=
-    pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gt hb_gap h_window a d fun l u _ ↦ by
+    pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gap h_window a d fun l u _ ↦ by
       simp only [raisedOrdersAtZero, improvedOrders]
       omega
   have h_pole : ∀ t : ℤ, -η ≤ t → t ≤ 0 →
@@ -253,7 +252,8 @@ lemma sum_cost_zero_eq_padicValNat_factorial {k : KummerChart Γ} (hk : k.IsUnra
 
 /-- In the unramified chart the steps `0, …, N` at the level `0` together cost at most `m` if
 `N ≤ (p - 1) m`, by Legendre's formula. -/
-lemma sum_cost_zero_le {k : KummerChart Γ} (hk : k.IsUnramified) {N m : ℕ} (hN : N ≤ (p - 1) * m) :
+private lemma sum_cost_zero_le {k : KummerChart Γ} (hk : k.IsUnramified) {N m : ℕ}
+    (hN : N ≤ (p - 1) * m) :
     ∑ y ∈ Ico (0 : ℤ) (N + 1), k.cost 0 y ≤ m := by
   rw [sum_cost_zero_eq_padicValNat_factorial hk]
   refine le_of_mul_le_mul_left ?_ (tsub_pos_of_lt (Fact.out : p.Prime).one_lt)
@@ -598,31 +598,23 @@ noncomputable def scaledCupLattice {k : KummerChart Γ} {O : k.Coeffs} (S : k.Pa
     (a η W : ℕ) (b : k.Letter → ℕ) (ε : k.Letter → ℤˣ) : Submodule ℤ_[p] S.paramLattice :=
   ⨅ i : k.Letter, (S.deepConstants i 0 (fewLowJumpsDepth a η W (b i) (ε i))).comap (S.constantAt i)
 
-/-- The lattice `V = S.scaledCupLattice a η W b ε` satisfies
-`relLength ⊤ V ≤ 11 * ∑ i, (n i * (a + 1) + r i * (W + 1))`.
-For the opposite windows and every `d ∈ V`, the cup condition is
-`P.IsScaledCupCoboundary 0 c d`. -/
-lemma scaledCupLattice_spec {k : KummerChart Γ} {O : k.Coeffs}
+/-- For the opposite windows, the cup product of `c` with each member `d` of the
+scaled cup lattice is a coboundary. -/
+lemma isScaledCupCoboundary_of_mem_scaledCupLattice {k : KummerChart Γ} {O : k.Coeffs}
     {S : k.PairingSide O} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
-    {b n r : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
+    {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (hb_le : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a)
     (hb_gt : ∀ i : k.Letter, 6 * (a + η + W) < b i)
     (hb_gap : ∀ i : k.Letter, NoMultipleNear p (6 * (a + η + W)) (b i))
-    (h_window : ∀ i : k.Letter, FitsWindows η (ε i) (b i) W (S.jumpSet i))
-    (hn_low : ∀ i : k.Letter, ∑ u ∈ Icc (-η : ℤ) η, k.f * S.jumpMultiplicity i u ≤ n i)
-    (hr_all : ∀ i : k.Letter, ∑ u ∈ S.jumpSet i, k.f * S.jumpMultiplicity i u ≤ r i) (hη : 1 ≤ η) :
-    let V := S.scaledCupLattice a η W b ε
-    relLength (⊤ : Submodule ℤ_[p] S.paramLattice) V ≤
-        (11 * ∑ i : k.Letter, (n i * (a + 1) + r i * (W + 1)) : ℕ) ∧
-      ∀ (T : k.PairingSide O) (P : T.SidePairing S) (c : T.paramLattice),
-        (∀ i : k.Letter, FitsWindows η (-ε i) (b i) W (T.jumpSet i)) →
-        ∀ d ∈ V, P.IsScaledCupCoboundary 0 c d := by
+    (h_window : ∀ i : k.Letter, FitsWindows η (ε i) (b i) W (S.jumpSet i)) (hη : 1 ≤ η)
+    (T : k.PairingSide O) (P : T.SidePairing S) (c : T.paramLattice)
+    (hT_window : ∀ i : k.Letter, FitsWindows η (-ε i) (b i) W (T.jumpSet i))
+    (d : S.paramLattice) (hd : d ∈ S.scaledCupLattice a η W b ε) :
+    P.IsScaledCupCoboundary 0 c d := by
   -- `V` is the set of `d` whose part at each letter `i` lies in the module of
   -- `relLength_constantAt_deepConstants_le`. For `d ∈ V` both sides have standard points at every
   -- letter, and the walk applies: the stop is the point of `T` where `ε i = 1`, else that of `S`.
   let δ (i : Letter) : ℕ → ℤ → ℤ := fewLowJumpsDepth a η W (b i) (ε i)
-  refine ⟨relLength_iInf_comap_deepConstants_le hk hp hb_le hb_gt hb_gap h_window hn_low hr_all,
-    fun T P c hT_window d hd ↦ ?_⟩
   let o : ℕ → ℤ → ℤ := improvedOrders (raisedOrdersAtZero (-a)) (raisedOrdersAtZero (2 * a + η))
   have h_right (i : Letter) :
       ∃ x' : S.extensionLattice.Ambient, x' ∈ S.pointsOver d i 0 (raisedOrdersAtZero 0) (δ i) := by

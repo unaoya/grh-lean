@@ -158,46 +158,6 @@ lemma liftDiagramAt_eq_sum_columnCountAt
         sum_columnCountAt_Ioo_columnStageRank_succ hk t _ _ _ (j + 1) hp,
         Nat.cast_add, cast_columnCountAt_stage_succ hk _ _ _ _ _ h_gap]
 
-/-- The original rows have at most the next lift weight, plus the extra length
-in the first row. Rows introduced later gain at most one gap at each step. -/
-lemma liftDiagramAt_columnStageRank_le
-    {k t m j : ℕ} (hk : 0 < k) (h_t : Odd t) (hj : j < m) (long base halfGap p : ℕ) :
-    let rank := columnStageRank k t
-    let κ := liftWeightAt base halfGap
-    let weight j p := highestWeightEntry (rank j) p (doubledColumnParameterAt k t long κ p)
-    liftDiagramAt (rank j) (rank (j + 1)) (κ (j + 1)) (weight j) p ≤
-      if p = 0 then (long + κ (j + 1) : ℤ)
-      else if p < k then (κ (j + 1) : ℤ) else m * (2 * halfGap) := by
-  dsimp only
-  let rank := columnStageRank k t
-  let κ := liftWeightAt base halfGap
-  let weight j p := highestWeightEntry (rank j) p (doubledColumnParameterAt k t long κ p)
-  have h_count (i : ℕ) : liftDiagramAt (rank i) (rank (i + 1)) (κ (i + 1)) (weight i) p ≤
-      (if p = 0 then (long : ℤ) else 0) + (if p < k then (κ 1 : ℤ) else 0) + i * (2 * halfGap) := by
-    induction i with
-    | zero =>
-      rcases lt_or_ge p k with hp | hp
-      · rw [liftDiagramAt_columnStageRank_zero long κ hp, ite_eq_left hp]
-        omega
-      · have h_rank : rank 0 ≤ p := by simpa [rank, columnStageRank] using hp
-        rw [liftDiagramAt, ite_eq_right h_rank.not_gt]
-        positivity
-    | succ i ih =>
-      rcases lt_or_ge p (rank (i + 1)) with hp | hp
-      · have h_step := liftDiagramAt_columnStageRank_succ h_t long base halfGap i hp
-        dsimp only at h_step
-        dsimp only [rank, κ, weight] at ih ⊢
-        rw [h_step]
-        push_cast
-        nlinarith [Nat.cast_nonneg (α := ℤ) t]
-      · rw [liftDiagramAt, ite_eq_right hp.not_gt]
-        positivity
-  have h_weight : κ (j + 1) = κ 1 + j * (2 * halfGap) := by
-    simp only [κ, liftWeightAt, shiftedWeightAt]
-    ring
-  have h_gap : (j * (2 * halfGap) : ℤ) ≤ m * (2 * halfGap) := by gcongr
-  grind [h_count j]
-
 /-- The highest weight at a given stage is its last entry plus the number of
 columns above the given row. -/
 lemma highestWeightEntry_eq_lastWeightEntryAt_add_sum_columnCountAt
@@ -230,38 +190,6 @@ lemma two_mul_targetParameterAt_of_lt
   obtain ⟨v, hv⟩ := hk
   rw [targetParameterAt, ite_eq_left hp, twiceBlockEntry]
   omega
-
-/-- At the position preceding each column rank, the row parameter inserts the
-corresponding target entry. -/
-lemma doubledRowParameterAt_columnStageRank_sub_one
-    {k : ℕ} (hk : 0 < k) (t : ℕ) (target : ℕ → ℤ) (κ : ℕ → ℕ) (j : ℕ) :
-    doubledRowParameterAt k t target κ (columnStageRank k t j - 1) =
-      2 * target (k - 1 + j) := by
-  have h_rank : k ≤ columnStageRank k t j := le_columnStageRank k t j
-  have h_index : columnStageRank k t j - 1 + 1 - k = (t + 1) * j := by
-    rw [columnStageRank, mul_comm]
-    omega
-  have h_not_lt : ¬columnStageRank k t j - 1 + 1 < k := by omega
-  rw [doubledRowParameterAt, ite_eq_right h_not_lt, h_index, ite_eq_left (dvd_mul_right _ _),
-    Nat.mul_div_cancel_left _ t.succ_pos]
-
-/-- Between the inserted entries, the ordered row parameter is a block of
-length `t` with centre given by the lift weight. -/
-lemma doubledRowParameterAt_columnStageRank_add
-    (k t : ℕ) (target : ℕ → ℤ) (κ : ℕ → ℕ) (j : ℕ) {b : ℕ} (hb : b < t) :
-    doubledRowParameterAt k t target κ (columnStageRank k t j + b) =
-      twiceBlockEntry t b - 2 * κ (j + 1) := by
-  have h_rank := le_columnStageRank k t j
-  have h_index : columnStageRank k t j + b + 1 - k = b + 1 + (t + 1) * j := by
-    rw [columnStageRank, mul_comm]
-    omega
-  have h_not_lt : ¬columnStageRank k t j + b + 1 < k := by omega
-  have h_lt : b + 1 < t + 1 := Nat.succ_lt_succ hb
-  have h_mod : (b + 1 + (t + 1) * j) % (t + 1) = b + 1 := by
-    rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt h_lt]
-  have h_div : (b + 1 + (t + 1) * j) / (t + 1) = j := by
-    rw [Nat.add_mul_div_left _ _ t.succ_pos, Nat.div_eq_of_lt h_lt, zero_add]
-  simp [doubledRowParameterAt, h_not_lt, h_index, Nat.dvd_iff_mod_eq_zero, h_mod, h_div]
 
 /-- The doubled row and column parameters differ by one plus twice the number
 of columns retained at height `p + 1`. -/

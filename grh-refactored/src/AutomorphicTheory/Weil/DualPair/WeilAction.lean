@@ -546,20 +546,6 @@ lemma realPairWeil_polyVector {x : GInf E s} {y : GInf E s'}
     rw [← map_inv]
     simp [pairHom, pairHomInf, pairSign, blockDiagonal_apply, sum_prod_type, mul_eq_one_iff_eq_inv]
 
-/-- Block diagonal points `x` of the source (signs `s`) and `y` of the target (signs `s'`) act on
-the real vacuum by a character. At the place `w`, the determinant of the block of sign `σ` of `y`
-has the exponent `γ w` minus the number of signs `-σ` in `s`; that of `x` has the number of signs
-`-σ` in `s'` minus `γ' w`. This is the case `P = 1` of `Weil.realPairWeil_polyVector`. -/
-lemma realPairWeil_vacVector {x : GInf E s} {y : GInf E s'}
-    (hx : ∀ w : NumberField.InfinitePlace E, (x w : Matrix n n ℂ) ∈ blockDiagAlg s)
-    (hy : ∀ w : NumberField.InfinitePlace E, (y w : Matrix n' n' ℂ) ∈ blockDiagAlg s') :
-    realPairWeil γ γ' (x, y) vacVector =
-      (∏ w : NumberField.InfinitePlace E, ∏ σ ∈ ({1, -1} : Finset ℤˣ),
-        principalMinor (y w) (s' · = σ) ^ (γ w - Nat.card {i : n // s i = -σ}) *
-          principalMinor (x w) (s · = σ) ^ (Nat.card {i : n' // s' i = -σ} - γ' w)) •
-        (vacVector : PairFock E s s') := by
-  rw [← polyVector_one, realPairWeil_polyVector γ γ' hx hy, map_one]
-
 end
 
 open Matrix Kronecker

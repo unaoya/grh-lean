@@ -145,113 +145,33 @@ private lemma sum_primeLoss_mul_log_eq (U small : Finset ℕ) (exceptional congr
     · by_cases he : exceptional p <;> by_cases hc : congruent p <;> simp [h, hp, he, hc]
     · simp [h, hp, h_zero p hp h]
 
-open Finset in
-/-- The sum `∑ p ∈ on, loss p * log p` is at most
-`4 * (C + diagramBound) * log cutoff * (1 + log cutoff)` for the ordinary primes in the
-two congruence classes. Here `C = 2 * Fintype.card Φ * a`. -/
-private lemma sum_loss_modLifts_mul_log_le {Φ : Type} [Fintype Φ] [Mul Φ] [DecidableEq Φ]
-    (U small : Finset ℕ) {d m : ℕ} [Fact d.Prime] (exceptional : ℕ → Prop)
-    (places : Finset Φ) (partner : ℕ → ℕ → Φ) (loss diagram : ℕ → ℝ)
-    {cutoff a diagramBound : ℝ} (h_m : 2 < m) (h_cutoff : 1 ≤ cutoff) (ha : 0 ≤ a)
-    (h_diagram_nonneg : 0 ≤ diagramBound)
-    (h_small : ∀ p ∈ small, p.Prime ∧ (p : ℝ) ≤ cutoff)
-    (h_diagram : ∀ p ∈ small, diagram p ≤ diagramBound / p)
-    (h_loss : ∀ p ∈ small, ¬exceptional p →
-      loss p = m * ThetaFunction.collisionSum d p a places ∅ (partner p) + diagram p) :
-    let C : ℝ := 2 * Fintype.card Φ * a
-    let on := U.filter (· ∈ ordinaryPrimesModLifts small exceptional (ThetaFunction.IsPlusMinusOneModLifts m))
-    ∑ p ∈ on, loss p * Real.log p ≤ 4 * (C + diagramBound) * Real.log cutoff * (1 + Real.log cutoff) := by
-  classical
-  intro C on
-  refine Analysis.sum_mul_log_le_of_two_congruence_classes on loss m cutoff h_cutoff
-    (A := C + diagramBound) (by dsimp [C]; positivity) ?_ ?_
-  · intro p hp
-    obtain ⟨hs, he, -⟩ := mem_ordinaryPrimesModLifts.1 (mem_filter.1 hp).2
-    obtain ⟨hp_prime, hp_cut⟩ := h_small p hs
-    let : Fact p.Prime := ⟨hp_prime⟩
-    refine ⟨hp_prime.pos, hp_cut, ?_⟩
-    rw [h_loss p hs he]
-    have hc : ThetaFunction.collisionSum d p a places ∅ (partner p) ≤ C / p := by
-      simpa only [C, pow_one] using
-        ThetaFunction.collisionSum_le_of_exponent_ge d p ha places ∅ (partner p) (o := 1)
-          (fun h ↦ (mem_positivePartnerExponents.1 h.1).1)
-    have hm_one : (1 : ℝ) ≤ m := by exact_mod_cast (by omega : 1 ≤ m)
-    have hdp : diagramBound / p ≤ m * (diagramBound / p) :=
-      le_mul_of_one_le_left (by positivity) hm_one
-    exact (add_le_add (mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _))
-      ((h_diagram p hs).trans hdp)).trans_eq (by ring)
-  · intro p hp
-    obtain ⟨hs, -, hmod⟩ := mem_ordinaryPrimesModLifts.1 (mem_filter.1 hp).2
-    exact ⟨(p + 1) / m, Nat.add_one_div_spec_of_dvd_sub_or_add_one h_m (h_small p hs).1.two_le hmod⟩
-
-open Finset in
-/-- The sum `∑ p ∈ off, loss p * log p` is at most `(C + diagramBound) * log cutoff * (1 + log cutoff)`
-for ordinary primes outside the two congruence classes. Their collision exponents exceed
-the cutoff for the lift count. Here `C = 2 * Fintype.card Φ * a`. -/
-private lemma sum_loss_offModLifts_mul_log_le {Φ : Type} [Fintype Φ] [Mul Φ] [DecidableEq Φ]
-    (U small : Finset ℕ) {d m : ℕ} [Fact d.Prime] (exceptional : ℕ → Prop) (order : ℕ → ℕ)
-    (places : Finset Φ) (partner : ℕ → ℕ → Φ) (loss diagram : ℕ → ℝ)
-    {cutoff a diagramBound : ℝ} (h_cutoff : 1 ≤ cutoff) (ha : 0 ≤ a) (h_diagram_nonneg : 0 ≤ diagramBound)
-    (h_small : ∀ p ∈ small, p.Prime ∧ (p : ℝ) ≤ cutoff)
-    (h_order : ∀ {p τ e}, ThetaFunction.IsCollision d p places ∅ (partner p) τ e →
-      p ≠ d ∧ order p ∣ e)
-    (h_exceptional : ∀ p, ThetaFunction.IsExceptional d p m (order p) → exceptional p)
-    (h_diagram : ∀ p ∈ small, diagram p ≤ diagramBound / p)
-    (h_loss : ∀ p ∈ small, ¬exceptional p →
-      loss p = m * ThetaFunction.collisionSum d p a places ∅ (partner p) + diagram p) :
-    let C : ℝ := 2 * Fintype.card Φ * a
-    let off := U.filter (· ∈ ordinaryPrimesOffModLifts small exceptional (ThetaFunction.IsPlusMinusOneModLifts m))
-    ∑ p ∈ off, loss p * Real.log p ≤ (C + diagramBound) * Real.log cutoff * (1 + Real.log cutoff) := by
-  classical
-  intro C off
-  refine Analysis.sum_mul_log_le_of_le_div off loss cutoff h_cutoff (by dsimp [C]; positivity) ?_
-  intro p hp
-  obtain ⟨hs, he, hmod⟩ := mem_ordinaryPrimesOffModLifts.1 (mem_filter.1 hp).2
-  obtain ⟨hp_prime, hp_cut⟩ := h_small p hs
-  let : Fact p.Prime := ⟨hp_prime⟩
-  refine ⟨hp_prime.pos, hp_cut, ?_⟩
-  rw [h_loss p hs he]
-  have h_start {τ : Φ} {e : ℕ} (hc : ThetaFunction.IsCollision d p places ∅ (partner p) τ e) :
+/-- For a nonexceptional prime outside the two congruence classes, every collision
+exponent lies above the logarithmic cutoff for the number of lifts. -/
+lemma mul_collisionSum_le_div_of_nonexceptional_offModLifts {Φ : Type}
+    [Fintype Φ] [Mul Φ] [DecidableEq Φ] (d p m : ℕ) [Fact d.Prime] [Fact p.Prime]
+    (a : ℝ) (places : Finset Φ) (partner : ℕ → Φ) (order : ℕ) (ha : 0 ≤ a)
+    (h : ¬ IsExceptional d p m order ∧ ¬ IsPlusMinusOneModLifts m p)
+    (h_order : ∀ {τ e}, IsCollision d p places ∅ partner τ e → p ≠ d ∧ order ∣ e) :
+    (m : ℝ) * collisionSum d p a places ∅ partner ≤ (2 * Fintype.card Φ * a : ℝ) / p := by
+  let C : ℝ := 2 * Fintype.card Φ * a
+  have h_start {τ : Φ} {e : ℕ} (hc : IsCollision d p places ∅ partner τ e) :
       p.clog m + 1 ≤ e := by
     obtain ⟨h_ne, h_dvd⟩ := h_order hc
     obtain ⟨h_inert, h_odd⟩ :=
       (mem_partnerExponents.1 (mem_positivePartnerExponents.1 hc.1).2).resolve_left h_ne
     by_contra! h_short
-    exact he (h_exceptional p ⟨h_inert, hmod, Odd.of_dvd_nat h_odd h_dvd,
-      (Nat.le_of_dvd h_odd.pos h_dvd).trans (Nat.lt_succ_iff.1 h_short)⟩)
-  have h_collision : m * ThetaFunction.collisionSum d p a places ∅ (partner p) ≤ C / p := by
-    have h_bound : ThetaFunction.collisionSum d p a places ∅ (partner p) ≤ C / p ^ (p.clog m + 1) :=
-      ThetaFunction.collisionSum_le_of_exponent_ge d p ha places ∅ (partner p) h_start
-    have hp_ne : (p : ℝ) ≠ 0 := by exact_mod_cast hp_prime.ne_zero
-    calc
-      _ ≤ m * (C / p ^ (p.clog m + 1)) :=
-        mul_le_mul_of_nonneg_left h_bound (Nat.cast_nonneg _)
-      _ ≤ (p : ℝ) ^ p.clog m * (C / p ^ (p.clog m + 1)) :=
-        mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.le_pow_clog hp_prime.one_lt m)
-          (by dsimp [C]; positivity)
-      _ = C / p := by rw [pow_succ]; field_simp
-  exact (add_le_add h_collision (h_diagram p hs)).trans_eq (by ring)
-
-open Finset in
-/-- The sum `∑ p ∈ exc, loss p * log p` over exceptional small primes is at most
-`(diagramBound + markBound) * log cutoff * (1 + log cutoff)`. -/
-private lemma sum_exceptionalLoss_mul_log_le (U small : Finset ℕ) (exceptional : ℕ → Prop)
-    (loss diagram : ℕ → ℝ) (marked : ∀ p, p ∈ small → ℝ) {cutoff diagramBound markBound : ℝ}
-    (h_cutoff : 1 ≤ cutoff) (h_diagram_nonneg : 0 ≤ diagramBound) (h_mark_nonneg : 0 ≤ markBound)
-    (h_small : ∀ p ∈ small, p.Prime ∧ (p : ℝ) ≤ cutoff)
-    (h_diagram : ∀ p ∈ small, diagram p ≤ diagramBound / p)
-    (h_marked : ∀ p (hp : p ∈ small), exceptional p → marked p hp ≤ markBound / p)
-    (h_loss : ∀ p (hp : p ∈ small), exceptional p → loss p = diagram p + marked p hp) :
-    let exc := U.filter (· ∈ exceptionalSmallPrimes small exceptional)
-    ∑ p ∈ exc, loss p * Real.log p ≤ (diagramBound + markBound) * Real.log cutoff * (1 + Real.log cutoff) := by
-  classical
-  intro exc
-  refine Analysis.sum_mul_log_le_of_le_div exc loss cutoff h_cutoff (by positivity) ?_
-  intro p hp
-  obtain ⟨hs, he⟩ := mem_exceptionalSmallPrimes.1 (mem_filter.1 hp).2
-  refine ⟨(h_small p hs).1.pos, (h_small p hs).2, ?_⟩
-  rw [h_loss p hs he]
-  exact (add_le_add (h_diagram p hs) (h_marked p hs he)).trans_eq (by ring)
+    exact h.1 ⟨h_inert, h.2, Odd.of_dvd_nat h_odd h_dvd,
+      (Nat.le_of_dvd h_odd.pos h_dvd).trans (Nat.lt_succ_iff.1 h_short)⟩
+  have h_bound : collisionSum d p a places ∅ partner ≤ C / p ^ (p.clog m + 1) :=
+    collisionSum_le_of_exponent_ge d p ha places ∅ partner h_start
+  have hp : p.Prime := Fact.out
+  have hp_ne : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hp.ne_zero
+  calc
+    _ ≤ m * (C / p ^ (p.clog m + 1)) := mul_le_mul_of_nonneg_left h_bound (Nat.cast_nonneg _)
+    _ ≤ (p : ℝ) ^ p.clog m * (C / p ^ (p.clog m + 1)) :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.le_pow_clog hp.one_lt m)
+        (by dsimp [C]; positivity)
+    _ = C / p := by rw [pow_succ]; field_simp
 
 open Finset in
 /-- The level-prime sum `∑ p ∈ U.filter (· = level), loss p * log p` is at most
@@ -267,61 +187,59 @@ private lemma sum_levelPrimeLoss_mul_log_le (U : Finset ℕ) (level : ℕ)
     simpa only [h_empty, sum_empty] using h_nonneg
 
 open Finset in
-open scoped Classical in
-/-- Bound the sum of `loss p * Real.log p` over `p ∈ U` for the four cases in
-`primeLossByKind`. In the ordinary small case, quotient slots control the primes congruent
-to `1` or `-1` modulo `m`; at the other ordinary small primes the first nonexceptional
-collision starts after the logarithmic cutoff. -/
-lemma sum_primeLossByKind_mul_log_le
-    {Φ : Type} [Fintype Φ] [Mul Φ] [DecidableEq Φ]
-    (U small : Finset ℕ) (d m level : ℕ) [Fact d.Prime]
-    (exceptional : ℕ → Prop) (order : ℕ → ℕ)
-    (places : Finset Φ) (partner : ℕ → ℕ → Φ)
-    (cutoff a diagramBound markBound levelBound levelLoss : ℝ)
-    (diagram : ℕ → ℝ) (marked : ∀ p, p ∈ small → ℝ)
-    (h_m : 2 < m) (h_cutoff : 1 ≤ cutoff) (ha : 0 ≤ a)
-    (h_diagram_nonneg : 0 ≤ diagramBound) (h_mark_nonneg : 0 ≤ markBound)
-    (h_level_nonneg : 0 ≤ levelBound) (h_level_out : level ∉ small)
-    (h_small : ∀ p ∈ small, p.Prime ∧ (p : ℝ) ≤ cutoff)
-    (h_order : ∀ {p τ e}, ThetaFunction.IsCollision d p places ∅ (partner p) τ e →
-      p ≠ d ∧ order p ∣ e)
-    (h_exceptional : ∀ p, ThetaFunction.IsExceptional d p m (order p) → exceptional p)
-    (h_diagram : ∀ p ∈ small, diagram p ≤ diagramBound / p)
-    (h_marked : ∀ p (hp : p ∈ small), exceptional p → marked p hp ≤ markBound / p)
-    (h_level : levelLoss * Real.log level ≤ levelBound) :
-    let C : ℝ := 2 * Fintype.card Φ * a
-    let loss := primeLossByKind small exceptional level
-      (fun p ↦ m * ThetaFunction.collisionSum d p a places ∅ (partner p) + diagram p)
-      (fun p hp ↦ diagram p + marked p hp) levelLoss
+/-- Sum the pointwise bounds for the two ordinary classes, the exceptional primes, and the level. -/
+lemma sum_primeLoss_mul_log_le_of_pointwise
+    (U small : Finset ℕ) (m level : ℕ) (exceptional : ℕ → Prop) (loss : ℕ → ℝ)
+    {cutoff modBound offBound exceptionalBound levelBound : ℝ}
+    (hm : 2 < m) (hx : 1 ≤ cutoff)
+    (hmod_nonneg : 0 ≤ modBound) (hoff_nonneg : 0 ≤ offBound)
+    (hexceptional_nonneg : 0 ≤ exceptionalBound) (hlevel_nonneg : 0 ≤ levelBound)
+    (hlevel_out : level ∉ small)
+    (hsmall : ∀ p ∈ small, p.Prime ∧ (p : ℝ) ≤ cutoff)
+    (hmod : ∀ p, p ∈ small ∧ ¬ exceptional p ∧ IsPlusMinusOneModLifts m p →
+      loss p ≤ modBound / p)
+    (hoff : ∀ p, p ∈ small ∧ ¬ exceptional p ∧ ¬ IsPlusMinusOneModLifts m p →
+      loss p ≤ offBound / p)
+    (hexceptional : ∀ p, p ∈ small ∧ exceptional p → loss p ≤ exceptionalBound / p)
+    (hlevel : loss level * Real.log level ≤ levelBound)
+    (hzero : ∀ p, p ∉ small ∧ p ≠ level → loss p = 0) :
     ∑ p ∈ U, loss p * Real.log p ≤
-      (4 * (C + diagramBound) + (C + diagramBound) + (diagramBound + markBound)) *
-        Real.log cutoff * (1 + Real.log cutoff) + levelBound := by
+      (4 * (modBound / m) + offBound + exceptionalBound) * Real.log cutoff * (1 + Real.log cutoff) + levelBound := by
   classical
-  intro C loss
-  let congruent (p : ℕ) := m ∣ p - 1 ∨ m ∣ p + 1
-  let on := U.filter (· ∈ ordinaryPrimesModLifts small exceptional congruent)
-  let off := U.filter (· ∈ ordinaryPrimesOffModLifts small exceptional congruent)
+  let on := U.filter (· ∈ ordinaryPrimesModLifts small exceptional (IsPlusMinusOneModLifts m))
+  let off := U.filter (· ∈ ordinaryPrimesOffModLifts small exceptional (IsPlusMinusOneModLifts m))
   let exc := U.filter (· ∈ exceptionalSmallPrimes small exceptional)
   let L := U.filter (· = level)
-  have h_part : (∑ p ∈ U, loss p * Real.log p) =
+  have hparts : (∑ p ∈ U, loss p * Real.log p) =
       (∑ p ∈ on, loss p * Real.log p) + (∑ p ∈ off, loss p * Real.log p) +
         (∑ p ∈ exc, loss p * Real.log p) + ∑ p ∈ L, loss p * Real.log p :=
-    sum_primeLoss_mul_log_eq U small exceptional congruent level h_level_out loss
-      (fun p hp hN ↦ by simp [loss, primeLossByKind, hp, hN])
-  have h_ordinary (p : ℕ) (hp : p ∈ small) (he : ¬exceptional p) :
-      loss p = m * ThetaFunction.collisionSum d p a places ∅ (partner p) + diagram p := by
-    simp only [loss, primeLossByKind, hp, he, dite_true, ite_false]
-  have h_on := sum_loss_modLifts_mul_log_le (d := d) (m := m) U small exceptional places partner
-    loss diagram h_m h_cutoff ha h_diagram_nonneg h_small h_diagram h_ordinary
-  have h_off := sum_loss_offModLifts_mul_log_le (d := d) (m := m) U small exceptional order
-    places partner loss diagram h_cutoff ha h_diagram_nonneg h_small h_order h_exceptional h_diagram h_ordinary
-  have h_exc := sum_exceptionalLoss_mul_log_le U small exceptional loss diagram marked
-    h_cutoff h_diagram_nonneg h_mark_nonneg h_small h_diagram h_marked
-    (fun p hp he ↦ by simp only [loss, primeLossByKind, hp, he, dite_true, ite_true])
-  have h_level_total := sum_levelPrimeLoss_mul_log_le U level loss h_level_nonneg
-    (by simpa only [loss, primeLossByKind, h_level_out, dite_false, ite_true] using h_level)
-  rw [h_part]
-  exact (add_le_add (add_le_add (add_le_add h_on h_off) h_exc) h_level_total).trans_eq (by ring)
+    sum_primeLoss_mul_log_eq U small exceptional (IsPlusMinusOneModLifts m) level hlevel_out loss
+      (fun p hs hne ↦ hzero p ⟨hs, hne⟩)
+  have hm_pos : (0 : ℝ) < m := Nat.cast_pos.2 (by omega)
+  have hon : ∑ p ∈ on, loss p * Real.log p ≤ 4 * (modBound / m) * Real.log cutoff * (1 + Real.log cutoff) := by
+    refine Analysis.sum_mul_log_le_of_two_congruence_classes on loss m cutoff hx
+      (div_nonneg hmod_nonneg hm_pos.le) ?_ ?_
+    · intro p hp
+      obtain ⟨_, hs, he, hc⟩ := by
+        simpa only [on, ordinaryPrimesModLifts, mem_filter] using hp
+      have hcoef : modBound / (m : ℝ) * m = modBound := div_mul_cancel₀ _ hm_pos.ne'
+      exact ⟨(hsmall p hs).1.pos, (hsmall p hs).2, by simpa only [hcoef] using hmod p ⟨hs, he, hc⟩⟩
+    · intro p hp
+      obtain ⟨_, hs, _, hc⟩ := by
+        simpa only [on, ordinaryPrimesModLifts, mem_filter] using hp
+      exact ⟨(p + 1) / m, Nat.add_one_div_spec_of_dvd_sub_or_add_one hm (hsmall p hs).1.two_le hc⟩
+  have hoff_total : ∑ p ∈ off, loss p * Real.log p ≤ offBound * Real.log cutoff * (1 + Real.log cutoff) := by
+    refine Analysis.sum_mul_log_le_of_le_div off loss cutoff hx hoff_nonneg fun p hp ↦ ?_
+    obtain ⟨_, hs, he, hc⟩ := by
+      simpa only [off, ordinaryPrimesOffModLifts, mem_filter] using hp
+    exact ⟨(hsmall p hs).1.pos, (hsmall p hs).2, hoff p ⟨hs, he, hc⟩⟩
+  have hexc : ∑ p ∈ exc, loss p * Real.log p ≤ exceptionalBound * Real.log cutoff * (1 + Real.log cutoff) := by
+    refine Analysis.sum_mul_log_le_of_le_div exc loss cutoff hx hexceptional_nonneg fun p hp ↦ ?_
+    obtain ⟨_, hs, he⟩ := by simpa only [exc, exceptionalSmallPrimes, mem_filter] using hp
+    exact ⟨(hsmall p hs).1.pos, (hsmall p hs).2, hexceptional p ⟨hs, he⟩⟩
+  have hL := sum_levelPrimeLoss_mul_log_le U level loss hlevel_nonneg hlevel
+  rw [hparts]
+  exact (add_le_add (add_le_add (add_le_add hon hoff_total) hexc) hL).trans_eq (by ring)
 
 end ThetaLift
 

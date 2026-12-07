@@ -604,38 +604,6 @@ open Module
 
 variable [NumberField.IsCMField E] {m : ℕ}
 
-/-- Find the first basis vector moved by conjugation. -/
-noncomputable def skewBasisIndex [DecidableEq E] (b : Basis (Fin m) ℚ E) : Option (Fin m) :=
-  (List.finRange m).find? (fun i ↦ decide (b i ≠ star (b i)))
-
-/-- Conjugation is detected on the basis because it is not the identity. -/
-lemma skewBasisIndex_isSome [DecidableEq E] (b : Basis (Fin m) ℚ E) :
-    (skewBasisIndex b).isSome := by
-  let σ := NumberField.IsCMField.complexConj E
-  by_contra hnone
-  have h_none : skewBasisIndex b = none := by
-    cases h : skewBasisIndex b with
-    | none => rfl
-    | some i => simp [h] at hnone
-  have hb (i : Fin m) : σ (b i) = b i := by
-    by_contra hi
-    have h_nonfixed : b i ≠ star (b i) := fun he ↦ hi he.symm
-    exact List.find?_eq_none.1 h_none i (by simp) (decide_eq_true h_nonfixed)
-  have hlin : σ.toLinearMap.restrictScalars ℚ = LinearMap.id := b.ext hb
-  apply NumberField.IsCMField.complexConj_ne_one E
-  ext x
-  exact LinearMap.congr_fun hlin x
-
-/-- The first vector in the ordered rational basis whose difference from its conjugate is a unit. -/
-noncomputable def fieldSkewElement [DecidableEq E] (b : Basis (Fin m) ℚ E) : E :=
-  b ((skewBasisIndex b).get (skewBasisIndex_isSome b))
-
-/-- The difference between the selected basis vector and its conjugate is invertible. -/
-lemma fieldSkewElement_spec [DecidableEq E] (b : Basis (Fin m) ℚ E) :
-    IsUnit (fieldSkewElement b - star (fieldSkewElement b)) := by
-  have h := List.find?_some (Option.eq_some_of_isSome (skewBasisIndex_isSome b))
-  exact (sub_ne_zero.mpr (of_decide_eq_true h)).isUnit
-
 end OrderedSkewElement
 
 /-- A CM field `E` has an element `z` with `z - star z` invertible, as complex conjugation is not

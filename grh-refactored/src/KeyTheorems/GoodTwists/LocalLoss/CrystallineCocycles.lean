@@ -429,7 +429,7 @@ lemma GoodTwists.Selmer.normLength_dualDefect_le_of_noMultipleNear {p : ℕ} [Th
       omega
     -- The normalised length of `O / p` is `1`.
     grw [h_defect_le μ h_low.sum_jump_le, O.normLength_natCast_mul, ← hy, ← h_index, h_bound]
-    simp
+    simp [Module.length_quotient_span_singleton_eq_addVal]
   · -- Otherwise `U` and `U'` avoid `[-2 (v + 1), 0)`, since `h / 2 > 2 (v + 1)`, or `U'` lies in
     -- `[-η, 0]`; in both cases the defect vanishes.
     have h_vanish : dualDefect (InClass ⊤ ⊥ U) L = 0 := by

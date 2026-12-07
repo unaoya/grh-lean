@@ -246,7 +246,10 @@ lemma mean_coefficient_eq_sum_norm_sq [Nonempty n] [hg : l.HasLargeGap A]
     simpa [← h_coef] using isUnitaryRep_rightRegularL2.form_apply_eq_form_inv_apply x⁻¹
       (hg.toL2 (b i)) (hg.toL2 l.dsGenerator)
   have v_sum : hg.toL2 v = ∑ i : I, ⟪(b i).val, v⟫_ℂ • hg.toL2 (b i) := by
-    simpa using (congrArg (fun w : V ↦ hg.toL2 w) (b.sum_repr' ⟨v, (hV v).2 ⟨v_high, v_mem⟩⟩)).symm
+    let v₀ : V := ⟨v, (hV v).2 ⟨v_high, v_mem⟩⟩
+    have h_sum := congrArg (hg.toL2.comp V.subtype) (b.sum_repr' v₀).symm
+    simpa only [map_sum, map_smul, LinearMap.comp_apply, Submodule.subtype_apply,
+      V.coe_inner, v₀, Submodule.coe_mk] using h_sum
   simpa [φ_u, v_sum, v_b, b_u, ← mul_sum, sub_eq_zero, ← inv_mul_eq_iff_eq_mul₀, mul_assoc,
     ne_of_gt] using h_rep
 
@@ -286,8 +289,14 @@ lemma exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν : IsKDo
   intro R
   -- `ν.kTypeChar` is the mean of `weightMinors ν / ν.kTypeNormSq` under conjugation by `y ∈ K`;
   -- this mean is absorbed by the invariance of the measure under `g ↦ g⁻¹ * y`.
-  have hR : R = fun g ↦ ∫ y : maxCompactU ε, S (g⁻¹ * y) ∂haarK ε :=
-    funext fun g ↦ .trans integral_mul_conj_kTypeChar (by simp [← key, div_eq_inv_mul, mul_assoc])
+  have hR : R = fun g ↦ ∫ y : maxCompactU ε, S (g⁻¹ * y) ∂haarK ε := by
+    funext g
+    have h_cont : Continuous (fun k : maxCompactU ε ↦ l.dsCoeff (g⁻¹ * k * g : USign ε)) :=
+      continuous_dsCoeff l ((continuous_const.mul continuous_subtype_val).mul continuous_const)
+    refine (integral_mul_conj_kTypeChar (ν := ν) h_cont).trans (integral_congr_ae ?_)
+    filter_upwards [] with y
+    simpa only [div_eq_inv_mul, Subgroup.coe_mul, Subgroup.coe_inv, _root_.mul_inv_rev,
+      inv_inv, mul_assoc] using key (g⁻¹ * (y : USign ε))
   have S_int : Integrable S := integrable_finsetSum univ fun i _ ↦ h_int (b i)
   obtain ⟨R_int, R_eq⟩ := integral_skew_product
     (fun y : maxCompactU ε ↦ ((Measure.measurePreserving_inv _).mul_right _ y.val).map_eq)

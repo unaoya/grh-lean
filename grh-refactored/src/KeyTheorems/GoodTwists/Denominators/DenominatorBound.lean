@@ -124,11 +124,17 @@ lemma typeProjection_sub_starProjection_mem {E : Type} [Field E] [CMType E] [Wei
 structure LiftGeneratorData {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] (p : ℕ) [ThePrime p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     (O : DescentPair E r n) where
+  /-- The polynomial label at each chosen place of `O`. -/
   labels : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]
+  /-- The Hecke eigensystem indexed by finite places and coefficient degrees. -/
   eigenvalues : FinPlace E → ℕ → ℂ
+  /-- The Galois representation of the main summand. -/
   rep : GalRep p E r
+  /-- The descent pair attached to the main summand. -/
   pair : DescentPair E r n
+  /-- The Galois element whose action on the twisted lattice is scalar. -/
   inertiaElement : Gal(Ω/E)
+  /-- The integral scalar by which the specified Galois element acts on the twisted lattice. -/
   scalar : intQpBar p
 
 /-- A lift (`O.HasLiftHeckePolynomial`: a form whose Hecke polynomials are those of the lift of some

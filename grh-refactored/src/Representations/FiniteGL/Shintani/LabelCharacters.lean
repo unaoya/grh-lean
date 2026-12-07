@@ -178,9 +178,13 @@ lemma rankPart_labelChar (hc : IsLabel r c) : (labelChar T c).rankPart r = label
   -- to that of `g`; so one differs from `P.natDegree` or the other from `r`, and a factor vanishes.
   refine (finsum_eq_zero_of_forall_eq_zero fun U ↦ ?_).symm
   have h_dim_add :
-      (simClassOf U.endOnQuot).dim + (simClassOf U.endOnSub).dim = (simClassOf g).dim := by
+      (simClassOf (U.val.mapQ U.val g (g.mem_invtSubmodule.mp U.property))).dim +
+        (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property))).dim =
+          (simClassOf g).dim := by
     simpa only [dim_simClassOf] using U.val.finrank_quotient_add_finrank
-  by_cases h_sub : (simClassOf U.endOnSub).dim = P.natDegree
+  by_cases h_sub :
+      (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property))).dim =
+        P.natDegree
   · rw [← ih, rankPart, ite_eq_right (by omega), mul_zero]
   · rw [greenTau_eq_zero_of_dim_ne _ h_sub, zero_mul]
 
@@ -631,8 +635,10 @@ lemma evalGL_labelChar_mul_det [Algebra k K]
   have h_det_eq : χ g.val.det = w (simClassOf g.val.toLin') := by
     rw [← thetaChar_charName T, RingHom.map_det, det_eq_prod_roots_charpoly,
       RingHom.mapMatrix_apply, charpoly_map, ← charpoly_toLin', ← charpoly_simClassOf]
-  have h_w_mul {m : ℕ} {f : Module.End k (Fin m → k)} (W : StableSubspace f) :
-      w (simClassOf f) = w (simClassOf W.endOnSub) * w (simClassOf W.endOnQuot) := by
+  have h_w_mul {m : ℕ} {f : Module.End k (Fin m → k)} (W : f.invtSubmodule) :
+      w (simClassOf f) =
+        w (simClassOf (f.restrict (f.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) *
+          w (simClassOf (W.val.mapQ W.val f (f.mem_invtSubmodule.mp W.property))) := by
     simp [w, ← charpoly_endOnSub_mul_endOnQuot _ W, aroots_mul,
       (LinearMap.charpoly_monic _).ne_zero]
   have h_scale_irred {P : k[X]} {y : K} (hP_monic : P.Monic) (hP_irred : Irreducible P)

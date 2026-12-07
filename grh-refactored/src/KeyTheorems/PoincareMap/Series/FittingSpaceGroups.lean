@@ -118,7 +118,7 @@ def levelRepresentation (S : BesselSeriesData E 𝔰) {W : Type*} [AddCommMonoid
 
 omit [HasPrimitiveRoot5040 E] in
 /-- The pulled-back representation acts via the uncurried residue element. -/
-lemma levelRepresentation_apply (S : BesselSeriesData E 𝔰) {W : Type*} [AddCommMonoid W] [Module ℂ W]
+@[simp] lemma levelRepresentation_apply (S : BesselSeriesData E 𝔰) {W : Type*} [AddCommMonoid W] [Module ℂ W]
     (ρ : Representation ℂ (∀ w : Σ i : Fin 2, S.chosenPlaces i,
       GL 𝔰.BesselIndex (ResField (w.2 : FinPlace E))) W)
     (s : S.ResidueGL) : S.levelRepresentation ρ s = ρ (Sigma.uncurry s) := rfl

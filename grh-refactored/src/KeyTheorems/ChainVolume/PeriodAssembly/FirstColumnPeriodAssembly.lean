@@ -51,7 +51,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Split
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.SplitPrimePlaces
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
-public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.DeepLevelRestriction
+public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PoincareRestrictionEstimate
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.StationaryRestrictionPoint
 public import NumberTheory.NumberFields.General.NumberTheory.CMEmbeddingNorms
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis

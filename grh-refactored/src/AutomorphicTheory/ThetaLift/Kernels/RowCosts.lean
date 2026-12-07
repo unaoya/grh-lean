@@ -45,24 +45,4 @@ def rowSizeBoxCostAt (maxLength : ℕ) (levelRatio : ℝ) : ℝ :=
 def rowSizeSlackAt (m f shortBound finalRank halfGap : ℕ) (boxCost : ℝ) : ℝ :=
   m * (f * (boxCost * (shortBound + finalRank * (halfGap : ℝ) ^ 2)))
 
-/-- For `0 < k ≤ n`, the first row costs `jetCost (long + short)`, the following
-`k - 1` rows cost `jetCost short` each, and `allowance` boxes are counted for each row. -/
-lemma sum_rowMainLengthCost (n k long short : ℕ) (jetCost : ℕ → ℝ) (boxCost allowance : ℝ)
-    (h_zero : jetCost 0 = 0) (hk : 0 < k) (hkn : k ≤ n) :
-    ∑ i ∈ range n, (jetCost (rowMainLengthAt k long short i) + boxCost * allowance) =
-      jetCost (long + short) + (k - 1) * jetCost short + boxCost * (n * allowance) := by
-  have h_length (i : ℕ) : rowMainLengthAt k long short i =
-      if i = 0 then long + short else if i < k then short else 0 := by
-    obtain rfl | hi := i.eq_zero_or_pos
-    · simp [rowMainLengthAt, hk]
-    · simp [rowMainLengthAt, hi.ne']
-  have hn : 0 < n := hk.trans_le hkn
-  have h_main : ∑ i ∈ range n, jetCost (rowMainLengthAt k long short i) =
-      jetCost (long + short) + (k - 1) * jetCost short := by
-    simp [h_length, apply_ite jetCost, h_zero, sum_ite, filter_eq', filter_ne',
-      ← Nat.Ico_zero_eq_range, hn, hk, hkn]
-  rw [sum_add_distrib, h_main]
-  simp
-  ring
-
 end ThetaLift

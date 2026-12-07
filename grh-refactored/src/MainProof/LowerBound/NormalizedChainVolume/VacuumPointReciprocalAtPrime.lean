@@ -2,7 +2,7 @@ module
 
 public import MainProof.LowerBound.NormalizedChainVolume.VacuumPointReciprocal
 public import MainProof.Data.CriticalPairs
-public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
+public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 import KeyTheorems.ChainVolume.MainPairFiniteBounds
 import KeyTheorems.GoodTwists.RegularFamily.LevelBounds
 import MainProof.LowerBound.NormalizedChainVolume.ComparisonLevelNorm

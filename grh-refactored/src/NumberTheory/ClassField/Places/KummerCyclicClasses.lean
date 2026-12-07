@@ -598,7 +598,11 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
   obtain ⟨w, hw⟩ := (ofBase_bijective (K := K) Γ).surjective ⟨M.sum U ε, sum_invariant⟩
   -- `z` differs from the cocycle of the symbol of `M.sum U ε` by the coboundary of
   -- `g ↦ a g γ - g (s g)`.
-  let s (g : Γ) : M := M.sum U (c g • ε)
+  have h_sum (F : Γ ⧸ U.toSubgroup → M) : M.sum U F = ∑ q, F q := by
+    simp [sum]
+  have h_action (g : Γ) (F : Γ ⧸ U.toSubgroup → M) (q : Γ ⧸ U.toSubgroup) :
+      N.ρ g F q = M.ρ g (F (g⁻¹ • q)) := rfl
+  let s (g : Γ) : M := M.sum U (fun q ↦ c g q • ε q)
   refine ⟨Additive.toMul w, ?_⟩
   rw [ofMul_toMul, hw]
   refine (Submodule.Quotient.eq _).mpr ⟨fun g ↦ a g γ - M.ρ g (s g), by fun_prop, fun g l ↦ ?_⟩
@@ -606,19 +610,21 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
   have h_parts : ∑ q, c g q • D (a l) q = a l (g⁻¹ • γ) - a l γ := by
     linear_combination (norm :=
       simp [U, D, smul_eq, carry_cocycle, carry_max, smul_sub, mul_eq_one_iff_inv_eq, sub_smul])
-      sum_shift (c g • a l)
+      sum_shift (fun q ↦ c g q • a l q)
   -- On the right, translate by `q ↦ l * q`.
   have h_translate : ∑ q, c g q • N.ρ l ε q = M.ρ l (c g l • M.sum U ε - s l + s (g * l)) := by
     rw [← (mulLeft_bijective (l : Γ ⧸ U.toSubgroup)).sum_comp]
-    simp [N, s, carry_cocycle, smul_eq, Finset.smul_sum, sub_add, sub_smul, sum]
+    simp only [h_action, smul_eq, mk'_apply, mk_inv, inv_mul_cancel_left, carry_cocycle, s, h_sum,
+      sub_smul, Finset.sum_sub_distrib, Finset.smul_sum, mk_mul, sub_add, map_sub, map_sum, map_smul]
   -- `D (a l) = N.ρ l ε - ε` (`hε l`), and `s g` is the sum of `c g q • ε q`.
   have h_diff_eq : a l (g⁻¹ • γ) - a l γ = M.ρ l (c g l • M.sum U ε - s l + s (g * l)) - s g := by
     rw [← h_parts, ← h_translate, hε l]
-    simp [N, s, smul_sub, sum]
+    have h_sub (F G : N.V) (q : Γ ⧸ U.toSubgroup) : (F - G) q = F q - G q := rfl
+    simp only [s, h_sum, h_sub, smul_sub, Finset.sum_sub_distrib]
   -- Evaluate `ha g l` at `γ` and replace `a l (g⁻¹ • γ)` by `h_diff_eq`.
   have ha_γ : z.val (g, l) = N.ρ g (a l) γ - a (g * l) γ + a g γ := congrFun (ha g l) γ
   linear_combination (norm :=
-    (simp [N, c, χ_eq, sum, Finset.smul_sum, sub_eq_zero]
+    (simp [h_action, c, χ_eq, h_sum, Finset.smul_sum, sub_eq_zero]
      abel)) ha_γ + c g l • sum_invariant (g * l) + congrArg (M.ρ g) h_diff_eq
 
 include K in

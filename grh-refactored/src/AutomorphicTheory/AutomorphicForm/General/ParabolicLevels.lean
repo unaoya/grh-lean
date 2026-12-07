@@ -45,20 +45,6 @@ lemma mem_blockParabolicResidueLevel {E n I J B : Type} [Field E] [CMType E]
   simp only [blockParabolicResidueLevel, Subgroup.mem_pi, Set.mem_univ,
     forall_const, Sum.forall, Subgroup.mem_bot]
 
-/-- With no twist places, the residual level is trivial at every place. -/
-lemma blockParabolicResidueLevel_eq_bot_of_isEmpty {E n I J B : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] [LinearOrder B] [IsEmpty J]
-    (w : I ⊕ J → FinPlace E) (block : n → B) :
-    blockParabolicResidueLevel w block = ⊥ := by
-  ext g
-  rw [mem_blockParabolicResidueLevel, Subgroup.mem_bot]
-  refine ⟨fun h ↦ funext fun i ↦ ?_, ?_⟩
-  · cases i with
-    | inl i => exact h.1 i
-    | inr j => exact isEmptyElim j
-  · rintro rfl
-    exact ⟨fun _ ↦ rfl, fun _ ↦ one_mem _⟩
-
 /-- Every component of the residual level lies in the parabolic for the indicated blocks. -/
 lemma mem_parabolic_of_mem_blockParabolicResidueLevel {E n I J B : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [LinearOrder B]

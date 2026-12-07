@@ -277,9 +277,13 @@ private lemma directDatumAtLevel_mem_raises {P : Parameters} {D : AdmissibleData
       (by simpa [δ, Parameters.conjugateInducedPlaces] using hδ_mem)
       (norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
       (x j) (D.diagPointN j) (D.diagPointN (j + 1))
-  rw [schrodingerOpAtN, LinearMap.comp_apply, LinearMap.llcomp_apply, h_translate]
-  simp only [AdmissibleData.liftKernel, rpow_natCast]
-  simpa only [rpow_natCast, card_X] using h_raise
+  have h_cost : (D.N : ℝ) ^ ((2 * D.f * (D.n (j + 1) * D.n j) : ℕ) : ℝ) =
+      (D.N : ℝ) ^ (2 * Fintype.card D.Φ * (Fintype.card (D.X (j + 1)) * Fintype.card (D.X j))) := by
+    rw [rpow_natCast, D.card_X j, D.card_X (j + 1)]
+  rw [schrodingerOpAtN, LinearMap.comp_apply, LinearMap.llcomp_apply, h_translate, h_cost]
+  dsimp only [AdmissibleData.liftKernel]
+  dsimp only at h_raise
+  with_reducible exact h_raise
 
 /-- The Up transform of a form in the pullback lattice is integral at the level point. -/
 private lemma up_pow_mem_integralFormAt {P : Parameters} {D : AdmissibleData P}
@@ -315,7 +319,6 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
   have h_split := D.N_modEq_one_conductor
   let : IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
     P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N h_split
-  let diag := D.diagPointN
   have h_support (x : D.Translations) (hx : x ∈ Ψ.support) :
       x ∈ Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)) :=
     (h_coeff.support_subset x hx).1
@@ -330,26 +333,34 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
   let c := IsSplitLevel.gluedDoubleLiftChainFactor
     (P.conjugateInducedPlaces D.towerExp D.N) D.N D.X
     (fun i ↦ (D.gluedFactor ϑ i : ℂ)) (fun j ↦ (D.upCommutationFactor ϑ j : ℂ)) (D.ϱ + 1)
-  have h_bound : GaugeLe (diag D.m) (D.N ^ D.levelPrimeLossAt) terminal := by
+  have h_term (x : D.Translations) (hx : x ∈ Ψ.support) :=
+    pairedTensorLift_gluedScaledVacuumTensor_eq_directChain (D := D) (ϑ := ϑ)
+      (h_support x hx) ⟨φ, h_ram⟩
+  have h_raise (x : D.Translations) (_ : x ∈ Ψ.support) (j : ℕ) (_ : j < D.m) :=
+    directDatumAtLevel_mem_raises ϑ x j
+  have h_bound : GaugeLe (D.diagPointN D.m) (D.N ^ D.levelPrimeLossAt) terminal := by
     unfold levelPrimeLossAt directLiftExponentSum terminal
-    refine ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting (D.liftKernel ϑ)
-      D.m_eq_two_mul_varrho_add_two Ψ
-      gluedTensor
-      D.translateDatum (fun j ↦ D.schrodingerOpAtN ϑ j IsSplitLevel.directDatum) diag
+    refine ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting
+      (n := D.X) (S := fun j ↦ (D.homX j).finitePart) (κ := D.liftColumnCounts)
+      (e := D.lastEntry) (K := D.levelX) (p := D.N)
+      (X := D.Translations) (m := D.m) (pairs := D.ϱ + 1) (D.liftKernel ϑ)
+      D.m_eq_two_mul_varrho_add_two Ψ gluedTensor D.translateDatum
+      (fun j ↦ D.schrodingerOpAtN ϑ j (IsSplitLevel.directDatum (N := D.N))) D.diagPointN
       (φ := φ.val) (ψ := ψ₀) (c := c) (cLoss := D.gluedLiftExponent)
       (r := fun j ↦ ((2 * D.f * (D.n (j + 1) * D.n j) : ℕ) : ℝ))
-      (fun x hx ↦ pairedTensorLift_gluedScaledVacuumTensor_eq_directChain (h_support x hx) ⟨φ, h_ram⟩)
-      h_free
-      (isJointlyInvariant_unglued h_support h_glued)
+      ?_ h_free (isJointlyInvariant_unglued h_support h_glued)
       (fun j x _ ↦ omega_directDatumAtLevel ϑ x j)
       (fun x _ ↦ by simpa using h_coeff.integral x D.N ϑ.coprime.coprime_mul_left ιₚ)
-      (fun x _ j _ ↦ directDatumAtLevel_mem_raises ϑ x j) h_up.1 h_up.2 ?_
-    simpa only [c, gluedLiftExponent, rpow_natCast] using
-      IsSplitLevel.norm_gluedDoubleLiftChainFactor_le_pow_sum
-        (P.conjugateInducedPlaces D.towerExp D.N) D.N D.X
-        (fun i ↦ (D.gluedFactor ϑ i : ℂ)) (fun j ↦ (D.upCommutationFactor ϑ j : ℂ))
-        (D.ϱ + 1) D.gluedPairLiftWeightSum (D.norm_upCommutationFactor_le_one ϑ)
-        (fun i _ ↦ D.norm_gluedFactor_le_liftWeights ϑ i)
+      ?_ h_up.1 h_up.2 ?_
+    · dsimp only [gluedTensor, c, ψ₀]
+      with_reducible exact h_term
+    · with_reducible exact h_raise
+    · simpa only [c, gluedLiftExponent, rpow_natCast] using
+        IsSplitLevel.norm_gluedDoubleLiftChainFactor_le_pow_sum
+          (P.conjugateInducedPlaces D.towerExp D.N) D.N D.X
+          (fun i ↦ (D.gluedFactor ϑ i : ℂ)) (fun j ↦ (D.upCommutationFactor ϑ j : ℂ))
+          (D.ϱ + 1) D.gluedPairLiftWeightSum (D.norm_upCommutationFactor_le_one ϑ)
+          (fun i _ ↦ D.norm_gluedFactor_le_liftWeights ϑ i)
   apply h_bound.rpow_mono
   simpa only [levelPrimeLossAt, levelPrimeLoss, gluedLiftExponent, gluedPairLiftWeightSum,
     usesFirstGluedWeight] using!

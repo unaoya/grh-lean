@@ -67,25 +67,11 @@ end MatrixAlgebra.Exchange.IsTriangle
 
 namespace ThetaLift
 
-/-- The fixed part of the change in Gram coefficient at the last level. The
-last Weyl basis contributes its cardinality, and each lift contributes the
-factor of the chosen places of the descent pair. -/
-noncomputable def chainGramIndexConstant {E r v Φ : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype v] [DecidableEq v] [Fintype Φ] [DecidableEq Φ]
-    (n : Type) [Fintype n] [DecidableEq n] (columns : Φ → ℕ → ℕ)
-    (index : ℂ) (O : DescentPair E r v) (m : ℕ) : ℂ :=
-  Fintype.card (WeylIndex n columns) * index * O.chosenFactor ^ m
-
 /-- Change the weighted-chain Gram coefficient to the last level by multiplying
 the fixed part by the prescribed power of the cardinality of the residue ring. -/
 noncomputable def chainGramIndexFactor {E : Type} [Field E] [CMType E]
     (fixed : ℂ) (𝔪 : Modulus E) (k : ℤ) : ℂ :=
   fixed * Nat.card 𝔪.ResidueRing ^ k
-
-/-- The Gram coefficient after taking the weighted chain to the last level. -/
-noncomputable def chainGramCoefficient {E : Type} [Field E] [CMType E]
-    (κ fixed : ℂ) (𝔪 : Modulus E) (k : ℤ) : ℂ :=
-  κ * chainGramIndexFactor fixed 𝔪 k
 
 /-- Each pair of stages contributes a critical-value exponent and an adjoint
 exponent, both the square of the block rank. The final level index contributes

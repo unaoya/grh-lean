@@ -582,14 +582,66 @@ lemma commute_weylOn {p : ℕ → A} (hP : ∀ a : ℕ, P a → a < l) (hs : s �
     if P (floorOf i) ∧ floorOf i < 𝔰.ϱ ∧ IsUnit (p (floorOf i)) then oppositeIndex i else i
   let k' : 𝔰.BesselIndex :=
     if P (floorOf k) ∧ floorOf k < 𝔰.ϱ ∧ IsUnit (p (floorOf k)) then oppositeIndex k else k
-  have h_left : (weylOn P p * s).val i k = (weylOn P p : T.G).val i i' * s.val i' k :=
-    sum_eq_single i' fun j ↦ by grind (splits := 20) only
-                                  [oppositeIndex_involutive_and_floorOf_level j]
+  have h_left : (weylOn P p * s).val i k = (weylOn P p : T.G).val i i' * s.val i' k := by
+    refine sum_eq_single i' fun j hj ↦ ?_
+    change (weylOn P p : T.G).val i j * s.val j k = 0
+    rw [h_weyl i j]
+    by_cases h_swap : P (floorOf j) ∧ floorOf j < 𝔰.ϱ ∧ IsUnit (p (floorOf j))
+    · have h_ne : i ≠ oppositeIndex j := by
+        intro hij
+        apply hj
+        have h_floor : floorOf i = floorOf j := by rw [hij, floorOf_oppositeIndex]
+        have h_i : P (floorOf i) ∧ floorOf i < 𝔰.ϱ ∧ IsUnit (p (floorOf i)) := by
+          simpa only [h_floor] using h_swap
+        simp only [i', ite_eq_left h_i, hij, oppositeIndex_oppositeIndex]
+      rw [ite_eq_left h_swap, ite_eq_right h_ne, zero_mul]
+    · have h_ne : i ≠ j := by
+        intro hij
+        exact hj (by simp [i', hij, h_swap])
+      rw [ite_eq_right h_swap, ite_eq_right h_ne, zero_mul]
   have h_right : (s * weylOn P p).val i k = s.val i k' * (weylOn P p : T.G).val k' k :=
     sum_eq_single k' (by grind only)
   rw [h_left, h_right]
   -- On an exchanged floor, which is below `l`, the rows and columns of `s` are those of `1`.
-  grind (splits := 20) only [oppositeIndex_involutive_and_floorOf_level]
+  by_cases hi : P (floorOf i) ∧ floorOf i < 𝔰.ϱ ∧ IsUnit (p (floorOf i))
+  · have hi' : i' = oppositeIndex i := ite_eq_left hi
+    have h_floor : floorOf i' = floorOf i := by rw [hi', floorOf_oppositeIndex]
+    have hli : floorOf i < l ∧ floorOf i < 𝔰.ϱ := ⟨hP _ hi.1, hi.2.1⟩
+    rw [h_entry i' k (.inl (by rwa [h_floor]))]
+    by_cases hk : P (floorOf k) ∧ floorOf k < 𝔰.ϱ ∧ IsUnit (p (floorOf k))
+    · have hk' : k' = oppositeIndex k := ite_eq_left hk
+      have hlk : floorOf k' < l := by rw [hk', floorOf_oppositeIndex]; exact hP _ hk.1
+      rw [h_entry i k' (.inr hlk)]
+      by_cases hik : i' = k
+      · have hki : k' = i := by rw [hk', ← hik, hi', oppositeIndex_oppositeIndex]
+        rw [ite_eq_left hik, ite_eq_left hki.symm, hik, hki, mul_one, one_mul]
+      · have h_ne : i ≠ k' := by
+          intro h
+          apply hik
+          rw [hi', h, hk', oppositeIndex_oppositeIndex]
+        rw [ite_eq_right hik, ite_eq_right h_ne, mul_zero, zero_mul]
+    · have hk' : k' = k := ite_eq_right hk
+      have hik : i ≠ k := fun h ↦ hk (h ▸ hi)
+      have hik' : i' ≠ k := by
+        intro h
+        apply hk
+        simpa only [← h, h_floor] using hi
+      rw [hk', h_entry i k (.inl hli), ite_eq_right hik', ite_eq_right hik, mul_zero, zero_mul]
+  · have hi' : i' = i := ite_eq_right hi
+    by_cases hk : P (floorOf k) ∧ floorOf k < 𝔰.ϱ ∧ IsUnit (p (floorOf k))
+    · have hk' : k' = oppositeIndex k := ite_eq_left hk
+      have h_floor : floorOf k' = floorOf k := by rw [hk', floorOf_oppositeIndex]
+      have hlk : floorOf k < l := hP _ hk.1
+      have hik : i ≠ k := fun h ↦ hi (h.symm ▸ hk)
+      have hik' : i ≠ k' := by
+        intro h
+        apply hi
+        simpa only [h, h_floor] using hk
+      rw [hi', h_entry i k (.inr hlk), h_entry i k' (.inr (by rwa [h_floor])),
+        ite_eq_right hik, ite_eq_right hik', mul_zero, zero_mul]
+    · have hk' : k' = k := ite_eq_right hk
+      rw [hi', hk', weylOn_apply_of_not_swapped i hi, weylOn_apply_of_not_swapped k hk,
+        Matrix.one_apply, Matrix.one_apply, ite_eq_left rfl, ite_eq_left rfl, one_mul, mul_one]
 
 @[simp]
 lemma weylElem_zero : (weylElem 0 p : T.G) = 1 := by

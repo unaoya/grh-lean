@@ -58,6 +58,20 @@ at the reduction of `g` modulo `w`, and is `0` outside `GL n 𝒪_w`. -/
 noncomputable def inflateConj (χ : GL n (ResField w) → ℂ) (g : GL n (LocField w)) : ℂ :=
   if h : g ∈ intGL n Valued.v.integer then conj (χ (reduceGL ⟨g, h⟩)) else 0
 
+/-- An inflated function is supported on integral matrices and invariant under the reduction kernel. -/
+private lemma isHeckeFunction_inflateConj (χ : GL n (ResField w) → ℂ) :
+    IsHeckeFunction (localCongruence n w 0) (inflateConj χ) := by
+  classical
+  refine ⟨(finite_quotient_image_of_isCompact isOpen_localCongruence
+    (isCompact_localIntGL w)).subset ?_, ?_⟩
+  · intro q hq
+    have h_int : q.out ∈ intGL n Valued.v.integer := by
+      by_contra h_not
+      exact hq (dite_eq_right h_not)
+    exact ⟨q.out, h_int, q.out_eq⟩
+  · simp +contextual [mem_localCongruence_zero, inflateConj,
+      mul_mem_cancel_right, ← MulMemClass.mk_mul_mk, mul_mem_cancel_left]
+
 /-- Let `K` be the forms of weight `κ` in `stdSpace E n` that are fixed by the kernel of reduction
 at the split place `w`. On `K ⊓ W`, for each subrepresentation `W`, the finite group
 `GL n (ResField w)` acts by some `ρ` such that the following holds for every `χ` and `v`, with `x`
@@ -282,16 +296,10 @@ lemma isLocalMatching_shintani {S : GalSemidirect (ResField w) (ResField u) n �
   obtain ⟨-, -, h_coh, -, h_pair⟩ := hm.isMatchingLevel {u.below E}
   rw [← hK] at h_coh h_pair
   refine ⟨φ, σ, hσ_ne, Gf.atPlace _, Gf.atPlace u,
-    ⟨fun _ ↦ ?_, h_retr, h_retr', Set.finite_singleton _, ?_⟩, ?_,
+    ⟨fun _ ↦ ⟨isHeckeFunction_inflateConj _, isHeckeFunction_inflateConj _⟩,
+      h_retr, h_retr', Set.finite_singleton _, ?_⟩, ?_,
     isOpen_localCongruence.preimage_of_continuous, K, ⟨fun _ hk ↦ hk.1, h_level.ge⟩, h_coh,
     fun _ _ ↦ ⟨fun (k : Gf E' n) hk (δ : Gf E' n) ↦ ?_, fun P hP hPσ ↦ ?_⟩⟩
-  · -- Inflated functions are bi-invariant under the principal level, with compact support.
-    constructor <;>
-      exact ⟨(finite_quotient_image_of_isCompact isOpen_localCongruence
-        (isCompact_localIntGL _)).subset
-        fun q _ ↦ ⟨_, by aesop (add simp inflateConj), q.out_eq⟩,
-        by simp +contextual [mem_localCongruence_zero, inflateConj,
-          mul_mem_cancel_right, ← MulMemClass.mk_mul_mk, mul_mem_cancel_left]⟩
   · -- The principal level at `u` is stable under `σ`,
     simp +contextual [hσ_u, reduceGL_map_locMap hσ_u φ hσ, EmbeddingLike.map_eq_one_iff, eq_ite_iff,
       Matrix.GeneralLinearGroup.ext_iff, Matrix.one_apply, atPlace_galoisGf,

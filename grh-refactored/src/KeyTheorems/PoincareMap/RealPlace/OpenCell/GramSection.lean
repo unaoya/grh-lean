@@ -204,18 +204,11 @@ lemma gramSection_eventuallyEq {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
         gramSectionMatrixOfPair Y Yᴴ :=
   .mono (isOpen_openCell.mem_nhds hZ) fun _ ↦ coe_gramSection
 
-/-- For `γ ∈ G₁`, the matrix `Z(γ) = realFrameGram γ` equals `Fᴴ J₁ γ F`, with `F = 𝔰.frameCols` the
-frame (e₁, …, e_ϱ, z) and `J₁ = 𝔰.J₁`. -/
-lemma realFrameGram_eq_conjTranspose_mul (γ : 𝔰.G₁) :
-    realFrameGram γ = 𝔰.frameColsᴴ * 𝔰.J₁ *
-      (((γ : GL 𝔰.BesselIndex ℂ) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) * 𝔰.frameCols) :=
-  realFrameGram_eq γ
-
 /-- On Ω the map `Z ↦ γ_Z` is a section of `γ ↦ Z(γ) = Fᴴ J₁ γ F` (`realFrameGram`, with `F` the
 frame): `Z(γ_Z) = Z`. -/
 theorem realFrameGram_gramSection {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell) :
     realFrameGram (gramSection Z) = Z := by
-  rw [realFrameGram_eq_conjTranspose_mul, coe_gramSection hZ, frameCols_gram_gramSectionMatrixOfPair]
+  rw [realFrameGram_eq, coe_gramSection hZ, frameCols_gram_gramSectionMatrixOfPair]
 
 /-- For `γ ∈ G₁` the family `framePair γ = (F | γ F)` of the frame `F` and its image has, for the
 form `𝔰.J₁`, the Gram matrix with diagonal blocks `diagLast 0 - 1 = diag(0, …, 0, -1)` and

@@ -82,12 +82,6 @@ variable {R n k : Type*} [DecidableEq k] [CommRing R] [Fintype n] [DecidableEq n
 /-- The submodule of R^n spanned by the columns of the matrix X. -/
 abbrev colSpan [Fintype k] : Submodule R (n → R) := X.mulVecLin.range
 
-/-- The involution of a local ring induces an involution of its residue field. -/
-noncomputable instance [IsLocalRing R] : StarRing (ResidueField R) where
-  star := ResidueField.mapEquiv starRingAut
-  star_involutive := by simp [Function.Involutive, residue_surjective.forall]
-  star_mul := by simp [mul_comm]
-  star_add := by simp
 
 /-- The quasi-reflection x ↦ x − v σ⁻¹ h(v, x) in U(J), where h(v, x) = vᴴJx, J is hermitian and
 invertible, and σ is a unit with σ + σ̄ = h(v, v). -/

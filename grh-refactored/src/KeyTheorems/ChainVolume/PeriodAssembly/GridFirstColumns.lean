@@ -1,6 +1,9 @@
 module
 
-public import AutomorphicTheory.ThetaLift.PathPeriods.ColumnPointMaps
+public import AutomorphicTheory.ThetaLift.PathPeriods.GridFormMaps
+public import AutomorphicTheory.ThetaLift.Grid.PointData
+public import AutomorphicTheory.ThetaLift.Grid.SupportedGridTuples
+public import Representations.DiscreteSeries.YoungDiagram.General.GridIndices
 public import AutomorphicTheory.ThetaLift.Grid.FirstPathData
 public import AutomorphicTheory.ThetaLift.PathPeriods.FirstPathPairing
 public import AutomorphicTheory.ThetaLift.Weil.ReducedPointLift

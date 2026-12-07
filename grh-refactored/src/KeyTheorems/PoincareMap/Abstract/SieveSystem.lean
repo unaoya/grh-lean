@@ -102,13 +102,13 @@ variable {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (�
 
 /-- Bounds on the norms of finitely many complex factors `f v` and of one more factor `a` multiply
 to a bound on the norm of their product. -/
-lemma norm_prod_mul_le_prod_mul {f : τ → ℂ} {g : τ → ℝ} {a : ℂ} {b : ℝ}
+private lemma norm_prod_mul_le_prod_mul {f : τ → ℂ} {g : τ → ℝ} {a : ℂ} {b : ℝ}
     (hf : ∀ v : τ, ‖f v‖ ≤ g v) (ha : ‖a‖ ≤ b) : ‖(∏ v : τ, f v) * a‖ ≤ (∏ v : τ, g v) * b :=
   norm_mul_le_of_le ((norm_prod_le univ f).trans (by gcongr with v; exact hf v)) ha
 
 /-- Schur's product theorem for finitely many kernels: the entrywise product of positive
 semidefinite kernels `A v` over `v ∈ s` and `B` is positive semidefinite. -/
-lemma posSemidef_prod_mul {σ κ : Type} [Fintype κ] {A : σ → κ → κ → ℂ} {B : κ → κ → ℂ}
+private lemma posSemidef_prod_mul {σ κ : Type} [Fintype κ] {A : σ → κ → κ → ℂ} {B : κ → κ → ℂ}
     (hA : ∀ v : σ, (Matrix.of (A v)).PosSemidef) (hB : (Matrix.of B).PosSemidef) (s : Finset σ) :
     (Matrix.of fun i j : κ ↦ (∏ v ∈ s, A v i j) * B i j).PosSemidef := by
   classical

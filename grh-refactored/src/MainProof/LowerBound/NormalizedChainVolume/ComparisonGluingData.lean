@@ -109,7 +109,7 @@ Notions from other files:
 Source: new. These are the standard-data instances used for the comparison of chain volumes.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ChainVolume
 
 @[expose] public section
 
@@ -117,11 +117,9 @@ open Selmer
 
 open Exchange
 
-open Exchange
-
 open ThetaLift.Rows Rows
 
-open _root_.Exchange (CarrierIndex FlatIndex PadIndex FirstFactorIndex carrierSplittingEquiv carrierSplittingSecondRowsFirst
+open _root_.Exchange (CarrierIndex FlatIndex PadIndex FirstFactorIndex carrierSplittingEquiv
   carrierIndexToFlatFirstFactor)
 
 noncomputable section

@@ -215,9 +215,6 @@ abbrev toAutChar (ϑ : MFoldTwist E levelModulus m) : AutChar E := ϑ.toTwist.to
 /-- The residue characters of the m-fold twist. -/
 abbrev tamePart (ϑ : MFoldTwist E levelModulus m) := ϑ.toTwist.tamePart
 
-/-- The m-fold twist has weight zero. -/
-lemma hasWeight (ϑ : MFoldTwist E levelModulus m) : ϑ.toAutChar.HasWeight 0 ϑ.tamePart :=
-  ϑ.toTwist.hasWeight
 
 /-- The m-fold twist is trivial off its modulus. -/
 lemma tamePart_eq_one (ϑ : MFoldTwist E levelModulus m) : ∀ w ∉ ϑ.Q, ϑ.tamePart w = 1 :=

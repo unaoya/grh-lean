@@ -70,7 +70,7 @@ variable {Y Z : Type} [TopologicalSpace Y] [TopologicalSpace Z]
 def TestFunction.eval (x : Y) : TestFunction Y →ₗ[ℂ] ℂ :=
   (LinearMap.proj x).comp (TestFunction Y).subtype
 
-lemma TestFunction.eval_apply (x : Y) (f : TestFunction Y) : eval x f = f.1 x := rfl
+@[simp] lemma TestFunction.eval_apply (x : Y) (f : TestFunction Y) : eval x f = f.1 x := rfl
 lemma TestFunction.isLocallyConstant (f : TestFunction Y) : IsLocallyConstant f.1 :=
   f.2.1
 

@@ -30,26 +30,6 @@ variable {P : Parameters} {s : ℕ} {I : ℕ → Type}
 
 local notation "Eₛ" => P.E s
 
-/-- Permitting denominators at the places dividing a further factor preserves every
-weighted translation already integral away from `q`. -/
-private lemma weightedChainTranslations_subset_mul {E : Type} [Field E] [NumberField E]
-    {q N : ℕ} {d : 𝔸f E} :
-    weightedChainTranslations I q d ⊆ weightedChainTranslations I (q * N) d := by
-  intro x hx j i w hw
-  exact hx j i w fun h_mem ↦ hw (by simpa using w.asIdeal.mul_mem_right _ h_mem)
-
-/-- Allowing translations with denominators at the places of a further factor
-preserves admissibility with the original coefficient modulus, denominator and bound. -/
-private lemma IsAdmissibleCoeffs.of_weightedChainTranslations_mul
-    {E : Type} [Field E] [NumberField E] {q N d : ℕ} {δ : 𝔸f E}
-    {A : Set (∀ j, I (j + 1) × I j → 𝔸f E)} {condition : Prop} {bound : ℝ}
-    {Ψ : (∀ j, I (j + 1) × I j → 𝔸f E) →₀ ℂ}
-    (h : IsAdmissibleCoeffs A q d condition bound Ψ)
-    (hA : A ⊆ weightedChainTranslations I q δ) :
-    IsAdmissibleCoeffs (weightedChainTranslations I (q * N) δ) q d condition bound Ψ :=
-  ⟨fun x hx ↦ weightedChainTranslations_subset_mul (hA (h.support_subset x hx)),
-    h.integral, h.sum_norm_le⟩
-
 variable (π : 𝓞 P.K)
 
 local notation "β" => algebraMap (𝓞 P.K) (𝓞 Eₛ) π

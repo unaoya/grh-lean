@@ -156,30 +156,6 @@ lemma bijective_ofZMod_comp (h_exp : ∀ a : A, n • a = 0) :
   have h_add (a b : A) : g (a + b) = g a + g b := ofZMod_injective (by simp [hg])
   exact ⟨.mk' g h_add, ext hg⟩
 
-open scoped Classical in
-/-- The first extension in an ordered enumeration of characters with values in `ZMod n`. -/
-noncomputable def finiteExtension {m : ℕ} (candidates : Fin m → B →+ ZMod n)
-    (f : A →+ B) (u : A →+ QZ)
-    (h : ∃ i, ∀ a, ofZMod n (candidates i (f a)) = u a) : B →+ QZ :=
-  (ofZMod n).comp (candidates (Fin.find (fun i ↦ ∀ a, ofZMod n (candidates i (f a)) = u a) h))
-
-open scoped Classical in
-/-- The finite extension agrees on the prescribed subgroup. -/
-lemma finiteExtension_spec {m : ℕ} (candidates : Fin m → B →+ ZMod n)
-    (f : A →+ B) (u : A →+ QZ) (h : ∃ i, ∀ a, ofZMod n (candidates i (f a)) = u a)
-    (a : A) : finiteExtension candidates f u h (f a) = u a :=
-  Fin.find_spec h a
-
-/-- At bounded exponent, a complete enumeration contains an extension. -/
-lemma exists_finiteExtensionCandidate {m : ℕ} (candidates : Fin m → B →+ ZMod n)
-    (h_cover : Surjective candidates) (h_exp : ∀ b : B, n • b = 0)
-    (f : A →+ B) (u : A →+ QZ) (h_ker : f.ker ≤ u.ker) :
-    ∃ i, ∀ a, ofZMod n (candidates i (f a)) = u a := by
-  obtain ⟨v, hv⟩ := exists_extend f u h_ker
-  obtain ⟨w, rfl⟩ := (bijective_ofZMod_comp (n := n) h_exp).surjective v
-  obtain ⟨i, rfl⟩ := h_cover w
-  exact ⟨i, hv⟩
-
 end NumberFields.QZ
 namespace ClassField
 

@@ -162,8 +162,14 @@ lemma exists_sub_mem_deepElements_of_smul_sub_mem (hk : k.IsUnramified) {a : ℕ
     obtain ⟨-, h_deep_inv⟩ := h_reach.apply_mem_of_kerWithOrders_le
       locKisinPart_kerWithOrders_le_deepElements h_deep h_deep
     have h_le (l : ℕ) (v : ℤ) : raiseOrder c a u l v ≤ c l v + if a = l then 1 else 0 := by
-      unfold raiseOrder
-      lia
+      by_cases h : l = a
+      · subst l
+        simp only [raiseOrder, eq_self, true_and, ite_true]
+        split
+        · exact le_rfl
+        · rw [add_zero]
+          exact le_add_of_nonneg_right (show (0 : ℤ) ≤ 1 from zero_le_one)
+      · simp [raiseOrder, h, Ne.symm h]
     rw [h_smul_eq, Submodule.coe_add, hAw_sub]
     exact add_mem h_deep_inv (smul_sub_mem_withOrders
       (frobEUnit_zpow_smul_mem_withOrders a 1 hw'_exp fun l v _ ↦ h_le l v))

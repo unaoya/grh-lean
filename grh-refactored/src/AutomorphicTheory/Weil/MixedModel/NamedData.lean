@@ -286,8 +286,18 @@ lemma schrodingerOp_schrodingerCombination (c : (n → 𝔸f E) →₀ ℂ) (f :
   -- By `dataInner_heisenbergCombination` the norm of the difference depends only on the values of
   -- `schrodingerCombination S`, and these agree on `c` and on the coefficients that `schrodingerOp`
   -- chooses.
+  let d :=
+    (exists_generalized_inverse (schrodingerCombination S)).choose (schrodingerCombination S c)
+  have h_same : schrodingerCombination S d = schrodingerCombination S c :=
+    (exists_generalized_inverse (schrodingerCombination S)).choose_spec c
+  have h_zero : schrodingerCombination S (d - c) = 0 := by
+    rw [map_sub, h_same, sub_self]
+  have h_diff : V.heisenbergCombination S (d - c) f =
+      V.schrodingerOp S (schrodingerCombination S c) f - V.heisenbergCombination S c f := by
+    simp only [map_sub, _root_.sub_apply, schrodingerOp, LinearMap.comp_apply, d]
   refine sub_eq_zero.mp (V.eq_zero_of_dataInner_self ?_)
-  grind [schrodingerOp, dataInner_heisenbergCombination, LinearMap.comp_apply]
+  rw [← h_diff, V.dataInner_heisenbergCombination hS, h_zero]
+  simp [localInner]
 
 /-- Let `S` be disjoint from its conjugate. Then `schrodingerOp S` of the Schrödinger translate
 `schrodingerAct S y` of the indicator `boxIndicator n S` sends `f` to `V.ϱ (finVec y₊)` applied to

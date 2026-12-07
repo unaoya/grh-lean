@@ -295,7 +295,7 @@ lemma taylorVia_translatedX_mem_integralSeriesRing :
   -- `Y³ + (1 - a₁ X) Y - X²` has a root `r` in `X 𝔬[[X]]`, and `r(y)` is the same root: over a
   -- local ring two roots that are congruent and simple modulo the maximal ideal agree.
   let a₁ : valRingCp p := ⟨ιₚ C.a₁, C.norm_a₁_le_one⟩
-  let F : Cubic (valRingCp p)⟦X⟧ := ⟨1, 0, 1 - .C a₁ * X, -X * X⟩
+  let F : Cubic (valRingCp p)⟦X⟧ := ⟨1, 0, 1 - PowerSeries.C a₁ * X, -X * X⟩
   obtain ⟨r, hr_root : F.toPoly.IsRoot r, hr₀⟩ := exists_isRoot_cubic_constantCoeff_eq_zero a₁
   set y : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedY with hy
   set x : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedX with hx
@@ -305,16 +305,21 @@ lemma taylorVia_translatedX_mem_integralSeriesRing :
   have hΦ (g : (valRingCp p)⟦X⟧) : Φ g = subst y (seriesToCp g) := by simp [Φ, coe_substAlgHom]
   have hΦr₀ : constantCoeff (Φ r) = 0 := by simp [hΦ, hy₀, constantCoeff_seriesToCp, hr₀]
   have h_map : F.toPoly.map Φ =
-      Polynomial.X ^ 3 + .C (1 - .C (ιₚ C.a₁) * y) * Polynomial.X - .C (y * y) := by
+      Polynomial.X ^ 3 + Polynomial.C (1 - PowerSeries.C (ιₚ C.a₁) * y) * Polynomial.X -
+        Polynomial.C (y * y) := by
     have hΦ_C : Φ (.C a₁) = .C (ιₚ C.a₁) := by
       rw [hΦ, seriesToCp_eq_map, map_C, subst_C]
       rfl
     have hΦ_X : Φ X = y := by rw [hΦ, seriesToCp_eq_map, map_X, subst_X hy_subst]
-    simp [F, Cubic.toPoly, hΦ_X, hΦ_C, sub_eq_add_neg]
+    simp only [F, Cubic.toPoly, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
+      Polynomial.map_C, Polynomial.map_X, Polynomial.map_neg, Polynomial.map_one, map_one,
+      map_zero, map_add, map_neg, map_mul, hΦ_X, hΦ_C, one_mul, zero_mul, add_zero, neg_mul,
+      sub_eq_add_neg]
   have hx_root : (F.toPoly.map Φ).eval x = 0 := by
     have h_curve : x ^ 3 + (1 - .C (ιₚ C.a₁) * y) * x - y * y = 0 := by
       linear_combination -C.taylorVia_curve_eq ιₚ
-    simpa [h_map] using h_curve
+    simpa only [h_map, Polynomial.eval_sub, Polynomial.eval_add, Polynomial.eval_X_pow,
+      Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X] using h_curve
   have h_congr : ¬IsUnit (Φ r - x) := by simp [isUnit_iff_constantCoeff, hΦr₀, hx, translatedX]
   have h_simple : IsUnit ((F.toPoly.map Φ).derivative.eval (Φ r)) := by
     simp [h_map, isUnit_iff_constantCoeff, hΦr₀, hy₀]

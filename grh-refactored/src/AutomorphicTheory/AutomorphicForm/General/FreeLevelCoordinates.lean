@@ -29,7 +29,7 @@ variable {G Γ W : Type*} [Group G] [Group Γ] [TopologicalSpace G] [IsTopologic
   {χ : K →* ℂ} [Fact (χ =ᶠ[nhds 1] 1)]
 
 /-- The class coordinate of a form is its value at the chosen representative. -/
-theorem freeLevelEquiv_apply (h_free : ∀ x : G, classAut e.range K x = ⊥)
+@[simp] theorem freeLevelEquiv_apply (h_free : ∀ x : G, classAut e.range K x = ⊥)
     {r : DoubleCosets e.range K → G}
     (hr : ∀ c : DoubleCosets e.range K, DoubleCoset.mk e.range K (r c) = c)
     (φ : levelSpace (smoothFormRep e ρ) K χ) (c : DoubleCosets e.range K) :

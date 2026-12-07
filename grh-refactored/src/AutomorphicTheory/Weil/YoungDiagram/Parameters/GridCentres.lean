@@ -65,10 +65,4 @@ lemma descentCentresAt_centre (r t j : ℕ) (targetParameter : ℕ → ℤ) (lif
       -(liftWeight j : ℤ) := by
   simp [descentCentresAt, gridCentresOn, Nat.sub_add_cancel hj]
 
-/-- With the down centre present, every entry of the descent parameter has sign `+1`. -/
-lemma sign_descentCentresAt (r t j : ℕ) (targetParameter : ℕ → ℤ) (liftWeight : ℕ → ℕ)
-    (y : ℤ) :
-    (descentCentresAt r t j targetParameter liftWeight).sign (insert (.inr (j - 1)) ∅) y = 1 := by
-  simp [CentreSystem.sign, descentCentresAt, gridCentresOn]
-
 end Weil

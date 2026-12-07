@@ -95,7 +95,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-6}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-7}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
 %% END 4PES
 
 %% BLOCK id=26ZZ kind=prose role=summary topic=doc-principles
@@ -589,7 +589,7 @@ $16$ が要ることの例：$q_0=840$、$d=419$ は、ほかの条件を満た�
 %%   lean=Parameters.q₁,Parameters.E,Data.f,Data.aPlaces
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[体 $E$ と無限素点]\label{def:E}
-\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{AdmissibleData.f}、\lean{gain}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166、MainProof/Data/Defs.lean:180、MainProof/Data/PrimeLosses.lean:985}
+\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{AdmissibleData.f}、\lean{gain}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166、MainProof/Data/Defs.lean:180、MainProof/Data/PrimeLosses.lean:1019}
 自然数 $s \ge 1$（塔の指数）に対し
 \[
   l_0(s)=\min\{3^j : j\in\mathbb{N},\ 3^j>27s\},\qquad
@@ -675,7 +675,7 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 %%   lean=weightedPrimeSum,mainPrimeSum,totalRemainder
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{definition}[素数の和と、ずれ]\label{def:rem}
-\leanhead{\lean{weightedPrimeSum}、\lean{totalRemainder}、\lean{totalRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:20、MainProof/Data/PrimeSums.lean:33、MainProof/Data/PrimeLosses.lean:1139}
+\leanhead{\lean{weightedPrimeSum}、\lean{totalRemainder}、\lean{totalRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:20、MainProof/Data/PrimeSums.lean:33、MainProof/Data/PrimeLosses.lean:1192}
 許容されるデータ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
 \begin{align*}
   s_{\mathrm{fin}}(y,\tau) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- w(-n\tau) \bigr)_+ \qquad (y \in \mathbb{R},\ \tau \in \Phi),\\

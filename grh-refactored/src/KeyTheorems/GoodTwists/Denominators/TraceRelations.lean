@@ -579,7 +579,7 @@ lemma eventually_exists_inClass_sum_dualDefect_le
     (h_norm : ∀ (v : FinPlace E) i, ↑(level.levelPrime i) ∈ v.asIdeal → v.q = level.levelPrime i)
     (h_choice : ∀ (v : FinPlace E) i, ↑(level.levelPrime i) ∈ v.asIdeal →
       v ∈ level.chosenPlaces ∨ star v ∈ level.chosenPlaces)
-    (h_prime : ∀ i, (level.levelPrime i).Prime) (h_distinct : Function.Injective level.levelPrime)
+    (h_prime : ∀ i, (level.levelPrime i).Prime)
     (h_t : t ≤ ranks.t)
     {J J' : (E →+* ℂ) → Multiset ℤ} {S : Set (FinPlace E)} {R : GalRep p E r}
     {ρ : Y → GalRep p E n} (h_summand : IsConjSelfDualOfLevel level.placesAboveLevel t J ∅ R)

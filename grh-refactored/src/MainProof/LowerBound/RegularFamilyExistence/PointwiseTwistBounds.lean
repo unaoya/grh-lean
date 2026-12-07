@@ -26,7 +26,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.Sizes.LevelPrimes
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
-public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
+public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.AutomorphicForm.General.ShortForms
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -91,15 +91,13 @@ public import MainProof.Data.Sizes.Weights
 | `windows` | Two base weights with a common shift at each lift index, giving the starts of the far jump windows. |
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift GoodTwists
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil GoodTwists
 
 @[expose] public section
 
-open GoodTwists.Selmer Selmer Selmer
+open GoodTwists.Selmer Selmer
 
 open Exchange
-
-open ThetaLift.Rows
 
 open ThetaLift.Rows
 
@@ -248,7 +246,7 @@ theorem AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bou
   have hm : 1 ≤ D.m := D.nat_le_of_hasLogBound
   let ε := twistRamificationAllowance p
   have hε : 0 < ε := by unfold ε twistRamificationAllowance; positivity
-  letI : Finite D.CriticalPair := ClassField.finite_criticalPair D.finite_isChosen
+  let : Finite D.CriticalPair := ClassField.finite_criticalPair D.finite_isChosen
   -- Choose a single twist with Selmer length bounds for both families.
   obtain ⟨τ, h_coprime, hτ⟩ := GoodTwists.Selmer.exists_mFoldTwist_for_two_families_of_generator
     (s := D.towerExp) (modulus := D.M * D.N) (R₀ := R) (R₁ := R₁)

@@ -86,12 +86,6 @@ lemma two_mul_card_gridNodeIndex_zero_lt (t : ℕ) (h_rank : card I + 6 ≤ t) (
   rw [card_gridNodeIndex, card_gridNodeIndex]
   grind [Bool.toNat_le]
 
-/-- The two pairs of opposite corners of a square have the same sum of ranks. -/
-lemma card_gridNodeIndex_square (t : ℕ) (z : Bool) (a b : ℕ) :
-    card (GridNodeIndex I t z a b ⊕ GridNodeIndex I t z (a + 1) (b + 1)) =
-      card (GridNodeIndex I t z a (b + 1) ⊕ GridNodeIndex I t z (a + 1) b) := by
-  cases z <;> simp <;> grind
-
 /-- The matching subdiagonal nodes in the two grids have the same rank. -/
 lemma card_gridNodeIndex_subdiagonal {t : ℕ} (ht : Odd t) (j : ℕ) :
     card (GridNodeIndex I t true j (j + 1)) = card (GridNodeIndex I t false (j + 1) j) := by

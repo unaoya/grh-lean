@@ -315,9 +315,6 @@ variable {p : ℕ} [ThePrime p] {T T' T'' A A' : Type} [AddCommGroup T] [Module 
 
 -- A shortcut instance: without it, the instance searches for `FaithfulSMul Ainf _` in later files
 -- do not finish.
-open scoped Classical in
-/-- The ideals of `OFlat` (the tilt `O^♭`) are linearly ordered. -/
-noncomputable instance : LinearOrder (Ideal OFlat) := by infer_instance
 
 /-- Let `ψ : A → A'` be `ℤ_p`-linear and multiplicative (`hψ_mul`), and let the endomorphisms `f`,
 `f'`, `f''` of `T`, `T'`, `T''` be compatible with `b`: `b (f t) (f' t') = f'' (b t t')`. Then the

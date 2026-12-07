@@ -80,7 +80,7 @@ def _root_.UnitaryGroups.Space.rallisOperatorAtLevel (V : Space E r s) (e : GInf
 
 open UnitaryGroups.Space in
 /-- The function underlying the Rallis operator is the Rallis series of the underlying form. -/
-lemma _root_.UnitaryGroups.Space.coe_rallisOperatorAtLevel_apply (V : Space E r s) (e : GInf E s → ℂ)
+@[simp] lemma _root_.UnitaryGroups.Space.coe_rallisOperatorAtLevel_apply (V : Space E r s) (e : GInf E s → ℂ)
     (J : Subgroup (Gf E r)) (b : AutChar E) (A : Set (FinPlace E))
     (h_rank : 2 * card r < card n) (hb : IsUnramifiedOn b r A)
     (h_ge : stdLevel E r ⊓ supportedOn r A ≤ J) (h_le : J ≤ localLevel r A)

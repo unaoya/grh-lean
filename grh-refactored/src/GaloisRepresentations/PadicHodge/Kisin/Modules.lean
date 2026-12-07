@@ -699,8 +699,12 @@ lemma exists_span_formsOfType_mod_pred (i : Letter) (u : ℤ) :
     rw [show a μ t = y from (smul_left_inj (Units.ne_zero _)).1 ((ha μ t).trans h), hz]
   let f (μ : L.formsOfType i u) : L.Carrier →ₛₗ[(ofId ℤ_[p] ℂ_[p] : ℤ_[p] →+* ℂ_[p])] ℂ_[p] :=
     { toFun := thetaBdR ∘ a μ
-      map_add' _ _ := theta_a (by simp [add_smul, ← ha]) (map_add ..)
-      map_smul' c t := theta_a (y := c • a μ t) (by simp [← ha]) }
+      map_add' _ _ := theta_a (by
+        simp only [map_add, ← ha, zpow_neg, Units.val_inv_eq_inv_val, Units.val_zpow_eq_zpow_val,
+          add_smul]) (map_add ..)
+      map_smul' c t := theta_a (y := c • a μ t) (by
+        simp only [map_smul, LinearMap.map_smul_of_tower, ← ha, zpow_neg,
+          Units.val_inv_eq_inv_val, Units.val_zpow_eq_zpow_val, smul_assoc]) }
   -- `g` multiplies `tUnit ^ (-u)` by the cyclotomic character to the power `-u`, and `ζ` acts on
   -- the letter `i` by `letterTeich i`.
   have f_gal (μ : L.formsOfType i u) (t : Rep.of (overZp L.ρ)) (g : k.subgroup) :
@@ -732,16 +736,26 @@ lemma exists_span_formsOfType_mod_pred (i : Letter) (u : ℤ) :
   have c_fixed (g : k.subgroup) (m : Fin _) : toGp g • c m = c m := by
     refine (b_indep.eq_coords_of_eq (g := toGp g • c) (LinearMap.ext ?_) m).symm
     refine (L.ρ.apply_bijective g).2.forall.2 ?_
-    simpa [← hc, ← hν, f_gal, smul_sum, -toRingHom_ofId] using (f_gal μ · g)
+    simpa only [← hν, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply, Pi.smul_apply, f_gal,
+      MonoidHom.coe_comp, toGp_def, Subgroup.coe_subtype, Function.comp_apply, zpow_neg, smul_eq_mul,
+      Algebra.mul_smul_comm, ← hc, smul_sum, smul_mul'] using (f_gal μ · g)
   choose c' hc' c_eq using fun m ↦ (forall_smul_eq_iff_mem_localFieldOf k.subgroup).1 fun g ↦
     c_fixed g m
   refine ⟨c', fun t g ↦ ?_, fun t ↦ ?_⟩
   · -- The difference is invariant, since `Γ'` fixes the coefficients.
-    simp_all [μ.property.1 t, (ν _).property.1 t, smul_sub, smul_sum, smul_def', -toRingHom_ofId]
+    have h_fixedBdR (m : Fin _) :
+        toGp g.val • algebraMap (PadicAlgCl p) BdR (c' m) =
+          algebraMap (PadicAlgCl p) BdR (c' m) := by
+      rw [BdR.smul_algebraMap_padicAlgCl]
+      exact congrArg (algebraMap (PadicAlgCl p) BdR) (mem_localFieldOf.mp (hc' m) g)
+    simp only [LinearMap.sub_apply, μ.property.1 t, LinearMap.coe_sum, LinearMap.coe_smul,
+      Finset.sum_apply, smul_def', Pi.mul_apply, Pi.algebraMap_apply, (ν _).property.1 t, smul_sub,
+      smul_sum, smul_mul', h_fixedBdR]
   · -- The leading coefficient of the difference vanishes, so its pole has order at most `u - 1`.
     have lead : thetaBdR (a μ t - ∑ m, c' m • a (ν m) t) = 0 := by
-      simpa [← hν, c_eq, smul_def', sub_eq_zero, -toRingHom_ofId] using!
-        LinearMap.congr_fun hc.symm t
+      simpa only [smul_def', map_sub, map_sum, map_mul, thetaBdR_algebraMap_padicAlgCl, sub_eq_zero,
+        c_eq, ← hν, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply, Pi.mul_apply,
+        Pi.algebraMap_apply, algebraMap_self, id_apply] using! LinearMap.congr_fun hc.symm t
     simpa [← ha, ↓← smul_def', sub_smul, sum_smul] using!
       mul_mem_hodgeFil (n := -u) (algebraMap_mem_hodgeFil_one_iff.2 lead) (subset_span rfl)
 

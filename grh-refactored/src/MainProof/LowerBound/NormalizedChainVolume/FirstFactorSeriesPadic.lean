@@ -15,6 +15,7 @@ public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.Scales
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonGluingData
 public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorKernelBounds
+import MainProof.LowerBound.NormalizedChainVolume.FirstFactorSeriesData
 public import MainProof.LowerBound.NormalizedChainVolume.FirstFactorSeriesWeights
 public import MainProof.LowerBound.NormalizedChainVolume.ComparisonData
 
@@ -48,9 +49,7 @@ theorem weylGauge_firstFactor_le_one
   let Y : Matrix (Exchange.FlatIndex D.m) (Exchange.FlatIndex D.m) D.E :=
     UnitaryGroups.Space.classBasisRows bases i.1
   have h𝔪 : ↑(ϑ.normQ * D.M ^ 2) ∈ 𝔪.ideal :=
-    LevelPlaces.mul_twistNorm_mem_levelModulus_of_splitPrimeProductNorm
-      D.levelPrime D.levelPrime_isSplitPrimeProductNorm
-      ϑ.toTameChar.Q (D.levelPlaces ϑ.toTameChar).apart 2
+    twistNorm_mul_M_sq_mem_twistModulus (D := D) ϑ
   have h_basis : MatrixAlgebra.IsIntMatrix (Ô D.E)
       (((i.classRep⁻¹ : Gf D.E (Exchange.FlatIndex D.m)) :
         Matrix (Exchange.FlatIndex D.m) (Exchange.FlatIndex D.m) (𝔸f D.E)) *
@@ -59,8 +58,7 @@ theorem weylGauge_firstFactor_le_one
   let reduce := ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ)
   let χ := ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar
   let ν := Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j
-  let order := Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j)
-    (Exchange.rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos)
+  let order := firstFactorPositiveColumnEquiv (D := D) j
   have hχ := ClassField.AutChar.twistedPower_hasWeight D.chiM_hasWeight j ϑ.toTameChar
   have h_bound := Exchange.leftSideSeriesScale_weylGauge_le_one
     (P := P) (s := D.towerExp) (δ := D.M ^ 2) (n := D.RowIndex)

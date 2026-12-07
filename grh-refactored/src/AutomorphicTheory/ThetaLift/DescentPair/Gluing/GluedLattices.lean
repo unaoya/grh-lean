@@ -379,19 +379,6 @@ def congruenceTranslation (V : DividedSplitting N m a O z)
   ⟨u, (V.mem_congruenceGroup_iff _).2 (by simp [u, smul_add, hY])⟩
 
 omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
-/-- The value of the congruence translation is the identity plus its parameter. -/
-lemma congruenceTranslation_val (V : DividedSplitting N m a O z)
-    (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : O.genResidue • Y = 0) :
-    (V.congruenceTranslation Y hY).val.val = 1 + Y := rfl
-
-omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
-/-- Subtracting the identity from a congruence translation recovers its parameter. -/
-lemma congruenceTranslation_sub_one (V : DividedSplitting N m a O z)
-    (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : O.genResidue • Y = 0) :
-    (V.congruenceTranslation Y hY).val.val - 1 = Y := by
-  simp [congruenceTranslation_val]
-
-omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
 /-- The congruence translation has matrix `1 + Y` and inverse matrix `1 - Y`, since `Y ^ 2 = 0`. -/
 lemma congruenceTranslation_spec (V : DividedSplitting N m a O z)
     (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : O.genResidue • Y = 0) :

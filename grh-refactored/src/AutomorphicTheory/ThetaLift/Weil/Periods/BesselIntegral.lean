@@ -715,6 +715,14 @@ lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStr
     grind [gradeOf_stringReversal]
   obtain ⟨i, hi, unit, col⟩ :=
     Y.exists_gradeOf_succ_isUnit_stringMap Y' (Y'.stringReversal b) h_rev_pos
+  rw [Y'.gradeOf_stringReversal] at hi
+  have ha_nonpos : Y.gradeOf a ≤ 0 := le_of_not_gt fun ha ↦ h_eq (hw b a ha (by omega))
+  have h_degree := Y.hasDegreeGe_neg_one_stringMap (Y' := Y')
+  have h_rev : Y.stringReversal (Y.stringReversal a) = a := by
+    obtain ⟨l, rfl⟩ := Y.indexEquiv.surjective a
+    rcases l with l | l <;> simp [stringReversal]
+  have h_lower (l : ι') (hl : Y'.gradeOf l < Y'.gradeOf b) : w l a = Y.stringMap Y' l a :=
+    sub_eq_zero.mp (ih l hl a (by omega))
   -- On the basis vector `i`, the coordinate dual to `a` of `w† w` is this entry of `w†` times a
   -- unit (`col`, using `ih`); likewise for `stringMap`.
   have adj_eq :
@@ -726,13 +734,40 @@ lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStr
           ((V.formAdjoint V' w * w) *ᵥ Pi.single i 1) (Y.stringReversal a) := by
       refine Y.formAdjoint_mul_self_mulVec_apply_eq_of_survives Y' survives (Pi.single i 1)
         (Y.stringReversal a) ?_ ?_ ?_
-      · grind [gradeOf_stringReversal]
-      · simp only [mulVec_single_one, Matrix.col_apply]
-        grind [HasDegreeGe, gradeOf_stringReversal, hasDegreeGe_neg_one_stringMap]
-      · grind [HasDegreeGe, gradeOf_stringReversal, Matrix.sub_apply, hasDegreeGe_neg_one_stringMap]
-    simpa (disch := grind [Y.formAdjoint_apply Y', HasDegreeGe, gradeOf_stringReversal, star_zero,
-      Matrix.sub_apply, hasDegreeGe_neg_one_stringMap]) [Matrix.mul_apply', col,
-      unit.mul_left_inj] using h_entry
+      · intro p hp
+        rw [Y.gradeOf_stringReversal] at hp
+        have h_ne : p ≠ i := by
+          intro h
+          subst p
+          omega
+        exact Pi.single_eq_of_ne h_ne _
+      · intro p hp
+        rw [Y.gradeOf_stringReversal] at hp
+        rw [mulVec_single_one, Matrix.col_apply, hw p i (by omega) (by omega)]
+        exact h_degree p i (by omega)
+      · intro p q hpq
+        by_cases hqi : q = i
+        · subst q
+          left
+          rw [h_rev, h_lower p (by omega)]
+          exact h_degree p a (by omega)
+        · exact .inr (Pi.single_eq_of_ne hqi _)
+    have h_row {u : Matrix ι' ι (𝔸 E)}
+        (hu : ∀ l, Y'.gradeOf l < Y'.gradeOf b → u l a = Y.stringMap Y' l a) (l : ι') :
+        Y'.gradeOf l ≤ Y'.gradeOf (Y'.stringReversal b) ∨
+          V.formAdjoint V' u (Y.stringReversal a) l = 0 := by
+      by_cases hl : Y'.gradeOf l ≤ Y'.gradeOf (Y'.stringReversal b)
+      · exact .inl hl
+      right
+      have h_grade : Y'.gradeOf (Y'.stringReversal l) < Y'.gradeOf b := by
+        rw [Y'.gradeOf_stringReversal] at hl ⊢
+        omega
+      have h_zero := h_degree (Y'.stringReversal l) a (by omega)
+      rw [Y.formAdjoint_apply Y', h_rev, hu _ h_grade, h_zero, star_zero, mul_zero, zero_mul]
+    have h_agrees : Y.AgreesWithStringMap Y' (Y.stringMap Y') := fun _ _ _ _ ↦ rfl
+    simp only [mulVec_single_one, Matrix.col_apply, Matrix.mul_apply'] at h_entry
+    rw [col h_agrees _ (h_row fun _ _ ↦ rfl), col hw _ (h_row h_lower)] at h_entry
+    exact unit.mul_left_inj.mp h_entry
   -- By `formAdjoint_apply` this entry of the adjoint determines the entry `(b, a)`.
   rw [← V.formAdjoint_formAdjoint _ w, Y'.formAdjoint_apply Y, ← adj_eq, ← formAdjoint_apply,
     formAdjoint_formAdjoint]

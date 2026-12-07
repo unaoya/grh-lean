@@ -267,16 +267,4 @@ theorem pointDatum_rallis_formula_on_levelSpace
 
 end ThetaLift.SiegelWeil
 
-namespace UnitaryGroups
-
-/-- Use the given level at the lower corner and the principal level at the upper corner. -/
-def cornerLevel {E : Type} [Field E] [CMType E] {n : Bool → Type}
-    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)]
-    (L : Subgroup (Gf E (n false))) (π : NumberField.RingOfIntegers E) :
-    ∀ z, Subgroup (Gf E (n z))
-  | false => L
-  | true => principalLevel (n true) π
-
-end UnitaryGroups
-
 end

@@ -311,25 +311,6 @@ theorem norm_jet_minorProd_le_of_charges_factorialLoss [DecidableEq n'] (hp : ch
   refine h_raw.trans (Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out) ?_)
   linarith [mul_sum_columnBoxOverlapBound_le P.d p (P.partner s p) κ N marked (p.log B)]
 
-/-- The bound for a product of minors with the numerical upper bound on the factorial loss. -/
-theorem norm_jet_minorProd_le_of_charges [DecidableEq n'] (hp : chiK P.d p ≠ 1)
-    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p))
-    (hF : HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l F)
-    (marked : Finset (P.Φ s)) (w : P.Φ s → ℕ → n' → ℕ)
-    (hw : ∀ e ∈ partnerExponents P.d p, IsChargeExponent (P.partner s p e) marked w)
-    (i' : WeylIndex n' κ) (y : P.Φ s → n → ℕ → valRingCp p) :
-    let N : ℕ := card n'
-    let B : ℕ := boxes κ N
-    ‖jet ℂ_[p] (minorProd i' fun (τ : P.Φ s) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ ≤
-      p ^ (fillingCharge w i' -
-        (predictedDivisibility P.d p (P.partner s p) (eraseHeightOne κ marked) N +
-          gammaPrime P.d p * (B - boxes (eraseHeightOne κ marked) N) -
-          card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ))) : ℝ) := by
-  intro N B
-  refine (P.norm_jet_minorProd_le_of_charges_factorialLoss s hp hϖ hF marked w hw i' y).trans
-    (Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out) ?_)
-  linarith [directionJetFactorialLoss_le p (card (P.Φ s)) N B]
-
 end CyclotomicTower.Parameters
 namespace ThetaFunction
 

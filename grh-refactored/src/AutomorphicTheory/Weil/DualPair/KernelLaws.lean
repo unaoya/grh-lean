@@ -395,37 +395,6 @@ lemma conj_modKernel_eq_mul_modKernel_neg :
   simp only [modKernel, pairTheta]
   rw [← hθ, map_smul, ← pairWeil_negSource, map_negSource_modDatum, smul_eq_mul]
 
-/-- Negating S conjugates kernels with standard characters (`Weil.stdKernel`): for some c of modulus
-one depending only on S and T, the complex conjugate of θ^{S,T}[Ψ,P](g,h) is c υ(det g)^{−(n₊ − n₋)}
-θ^{S⁻,T}[Ψ′,P̄](g,h) for all 𝔪, Ψ, P, g, h. Here υ is `Weil.WeilData.upsilonU1`, the splitting
-character of the Weil data restricted to the norm-one ideles (a character of U(1)(𝔸) trivial on
-U(1)(E)). n₊ = `negCount (-s')` and n₋ = `negCount s'` count the signs 1 and −1 of T, so that
-n₊ − n₋ is its signature. S⁻ is `UnitaryGroups.Space.neg` S, and Ψ′(x) is the conjugate of Ψ(u⁻¹x), where
-u = `NumberFields.Modulus.normNegOne` is the reduction mod 𝔪 of the chosen ε in Ô with ε̄ε = −1. P̄ has the
-conjugate coefficients. On the right, `UnitaryGroups.G.neg` moves g to the group of S⁻. This is a corollary of
-`Weil.conj_modKernel_eq_mul_modKernel_neg`. -/
-lemma stdKernel_neg_left :
-    ‖thetaNegSourcePhase S T‖ = 1 ∧
-      ∀ (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
-          (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s'),
-        conj (stdKernel S T 𝔪 Ψ P g h) =
-          thetaNegSourcePhase S T * (upsilonU1.val g.det : ℂ) ^
-              (-((Exchange.negCount (-s') : ℤ) - Exchange.negCount s')) *
-            stdKernel S.neg T 𝔪 (fun x : Matrix n' n 𝔪.ResidueRing ↦ conj (Ψ (𝔪.normNegOne⁻¹ • x)))
-              (MvPolynomial.map conj P) (G.neg g) h := by
-  -- The rule for general characters gives S⁻ its standard character and T that of T⁻, which is the
-  -- standard character of T times μ = υ^{n₊ − n₋}; the twist rule takes out μ(det g)⁻¹.
-  obtain ⟨hc_norm, h_conj⟩ := conj_modKernel_eq_mul_modKernel_neg S T
-  refine ⟨hc_norm, fun 𝔪 Ψ P g h ↦ ?_⟩
-  let μ : AutChar E := stdChar (-s') / stdChar s'
-  have h_char_S : (stdChar s)⁻¹ * upsilonU1 ^ card n = (stdChar (-s) * 1 : AutChar E) := by
-    simp [stdChar_neg]
-  have h_char_T : (stdChar s')⁻¹ * upsilonU1 ^ card n' = stdChar s' * μ := by simp [μ, stdChar_neg]
-  have h_factor : ((1 : AutChar E).val h.det : ℂ) / μ.val (G.neg g).det =
-      (upsilonU1.val g.det : ℂ) ^ (-((Exchange.negCount (-s') : ℤ) - Exchange.negCount s')) := by
-    simp [μ, stdChar, zpow_sub₀, div_eq_mul_inv]
-  rw [h_conj, h_char_S, h_char_T, modKernel_twist, h_factor, mul_assoc]
-
 /-! ### Passing to a smaller ideal -/
 
 variable {S T a b 𝔪}

@@ -200,7 +200,7 @@ lemma Existence.Variety.UniversalFamily.GraphClosure.isTangentPoly_localTerm_of_
   -- it remains to check its dimension and its base point, that `dc` is injective, and `dv = dc K`
   refine ⟨.of ℂ _, ⟨homMk σ ((hσ.comp_base_eq fun _ ↦ w _).trans (map_comp ..).symm)⟩, K, ?_, ?_,
     fun x y hxy ↦ ?_, fun x ↦ up_inj.mpr (OverMorphism.ext ?_), hdet⟩
-  · simp [(f.torus 0).isPeriodMap.finrank_eq_abelianDim, Module.finrank_pi_fintype]
+  · simp [Existence.Variety.finrank_eq_abelianDim (f.torus 0).realEquiv, Module.finrank_pi_fintype]
   · -- the jet `σ` lies over the point of `f.ballPoint a.markedPoint 0 = a`
     refine congrArg ULift.up (OverMorphism.ext (hσ.fst_comp.trans ?_))
     rw [hf.ballPoint_zero]
@@ -249,21 +249,19 @@ lemma Existence.Variety.UniversalFamily.GraphClosure.exists_point_act_eq {E : Ty
 open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- A map `f` from the closure `C` to the base that translates the complex points by `g` is
 determined by the coset of `g` modulo `levelGU D.Index D.level`: there is one map `u` on all cosets
-with `f = u ⟦g⟧` for every such `f`. The map `c` serves only (the hypothesis `_hc` is unused) to
-show that maps to the base exist. -/
+with `f = u ⟦g⟧` for every such `f`. Assume there is at least one map from `C` to the base. -/
 lemma Existence.Variety.UniversalFamily.GraphClosure.exists_forall_eq_apply_mk_of_translate {E : Type}
     [Field E] [CMBase E] {R : Subalgebra (𝓞 E) E} {D : PEL E} {U : UniversalFamily D R} {ν : ℕ}
     [NeZero ν] {J : Type} [Finite J] {γ : J → nonZeroDivisors (𝓞 E) × GUPlus E D.Index}
     (C : U.GraphClosure γ ν)
-    {c : C.scheme ⟶ (Over.map U.base.hom).obj
-      (ThetaFamily.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν))}
-    (_hc : ∀ a : ModuliPoint E D.Index ν, C.point a ≫ c = U.datumPoint 1 a) :
+    (h_nonempty : Nonempty (C.scheme ⟶ (Over.map U.base.hom).obj
+      (U.family.fibrePower (NonzeroTorsion (E := E) 1 D.Index ⊕ Fin ν)))) :
     ∃ u : (GL D.Index (𝔸f E) ⧸ levelGU D.Index D.level) →
         (C.scheme ⟶ (Over.map U.base.hom).obj
-          (ThetaFamily.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν))),
+          (U.family.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν))),
       ∀ {g : GL D.Index (𝔸f E)}
         {f : C.scheme ⟶ (Over.map U.base.hom).obj
-          (ThetaFamily.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν))}
+          (U.family.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν))}
         (hg : g ∈ GUPlus E D.Index),
       (∀ a : ModuliPoint E D.Index ν, C.point a ≫ f = U.datumPoint 1 (a.act ⟨g, hg⟩)) →
       f = u ⟦g⟧ := by
@@ -281,8 +279,6 @@ lemma Existence.Variety.UniversalFamily.GraphClosure.exists_forall_eq_apply_mk_o
     -- the isomorphism is `1`; its level condition is the equality of cosets `hpq`
     simpa [hf, hf', act, datumPoint_eq_iff, isLevelIso_iff, ratConj] using ⟨1, by
       simpa [QuotientGroup.eq] using hpq.symm⟩
-  have h_nonempty : Nonempty (C.scheme ⟶ (Over.map U.base.hom).obj
-      (ThetaFamily.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν))) := ⟨c⟩
   obtain ⟨u, hu⟩ := (factorsThrough_iff _).mp factors
   exact ⟨u, fun hg h ↦ congrFun hu ⟨⟨_, hg⟩, _, h⟩⟩
 
@@ -423,7 +419,8 @@ lemma Existence.Variety.exists_model {E : Type} [Field E] [CMBase E]
   have pt_base (i) (a : ModuliPoint E D.Index ν) :
       (C i).point a ≫ (C i).proj ⟨⟦1⟧, 1, by simp⟩ = U.datumPoint 1 a := by
     simp [↓(C i).point_comp_proj_towerPairs (hM i), act]
-  choose u eq_u using fun i ↦ (C i).exists_forall_eq_apply_mk_of_translate (pt_base i)
+  choose u eq_u using fun i ↦
+    (C i).exists_forall_eq_apply_mk_of_translate ⟨(C i).proj ⟨⟦1⟧, 1, by simp⟩⟩
   let s i := {g | ∃ hg, ∀ a, (C i).point a ≫ u i ⟦g⟧ = U.datumPoint 1 (a.act ⟨g, hg⟩)}
   have mem_s {i g f} (hg : g ∈ GUPlus E D.Index)
       (h : ∀ a, (C i).point a ≫ f = U.datumPoint 1 (a.act ⟨g, hg⟩)) : g ∈ s i :=

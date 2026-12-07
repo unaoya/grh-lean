@@ -128,6 +128,7 @@ lemma cyclotomicPowDirichlet_smul_eq_self (hg : g ∈ cycloGalGroup (N * m)) {y 
 noncomputable def openCocycleKer : OpenSubgroup Gal(Ω/ℚ) :=
   OpenSubgroup.mk (cocycleKer χ hz.2.1) (hz.1 {0})
 
+omit [IsDomain O] [IsDiscreteValuationRing O] in
 /-- Let `z` be in `vanishingCocycles χ M s`, with `z γ = 0` and `(χ γ - 1) • z ≠ 0`. Then `z` does
 not vanish on the Galois group over ℚ(μ_f), for any `f ≠ 0`. -/
 lemma not_cycloGalGroup_le_openCocycleKer (γ : Gal(Ω/ℚ)) (hγ : z γ = 0)

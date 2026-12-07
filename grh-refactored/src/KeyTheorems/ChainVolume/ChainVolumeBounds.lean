@@ -286,7 +286,7 @@ open Finset
 /-- At a place prime to the twist modulus, pointwise bounds for the quotient critical pairs
 bound the inverse chain factor. The pair for distance `j - i` is evaluated at the corresponding
 power of the twist. -/
-private lemma norm_padic_inv_chainNormQRatioFactor_le
+lemma norm_padic_inv_chainNormQRatioFactor_le
     {E : Type} [Field E] [CMType E] (ι : PrimePadicIso) {m t levelModulus : ℕ}
     (e : ℤ) (ϑ : MFoldTwist E levelModulus m) {M : Set (FinPlace E)} (χ : ℕ → AutChar E)
     {weightUpper : ℝ} (pairs : Set.Icc 1 m → ClassField.CriticalPair E M t weightUpper)
@@ -315,7 +315,7 @@ private lemma norm_padic_inv_chainNormQRatioFactor_le
 open Module LinearMap LevelPlaces.LevelForm _root_.Exchange in
 /-- A projection denominator and bounds at the main and ramified critical pairs
 bound the normalized reciprocal of a lift at a prime outside the twist modulus. -/
-private lemma norm_padic_normalizedLiftVolumeReciprocal_le_of_clearsProjection
+lemma norm_padic_normalizedLiftVolumeReciprocal_le_of_clearsProjection
     {E r n X : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]

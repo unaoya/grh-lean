@@ -14,7 +14,7 @@ Conjugate the first-factor kernel and distribute the common normalization over t
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
+open Analysis AutomorphicForm ClassField DiscreteSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil ThetaLift
 
 @[expose] public section
 
@@ -22,9 +22,7 @@ open ChainVolume
 
 open Exchange
 
-open Exchange
-
-open ThetaLift.Rows Rows ThetaLift.Rows
+open Rows ThetaLift.Rows
 
 noncomputable section
 

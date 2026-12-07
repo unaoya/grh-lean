@@ -26,15 +26,6 @@ namespace ThetaLift
 
 open Finset Matrix Real NumberField
 
-/-- The restriction bound after substituting the branch matrix and the level norm. -/
-def BranchingRestrictionBound {E : Type} [Field E] [CMType E] {n n' : Type}
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {κ κ' : InfinitePlace E → ℕ → ℕ} (σ : ℂ →+* ℂ)
-    (N : ℕ) (β : InfinitePlace E → ℤ) (L : ℝ)
-    (source : WeylIndex n κ → ℂ) (target : WeylIndex n' κ' → ℂ) : Prop :=
-  weylNormSq (σ ∘ target) ≤
-    exp (L - (∑ τ : InfinitePlace E, β τ : ℝ) * log N) * weylNormSq (σ ∘ source)
-
 /-- Suppose the integral branching matrix has squared-norm bound `exp L` and
 `z * star z = N`. Multiplying its output by `∏ τ, Φ τ (star z) ^ (-β τ)` changes the
 conjugated squared-norm bound to `exp (L - (∑ τ, β τ) * log N)` times the squared norm of

@@ -11,7 +11,7 @@ change of the two definite points, the kernel of a coordinate transforms by the 
 action on the Weyl vector.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil ThetaLift
 
 @[expose] public section
 
@@ -19,9 +19,7 @@ open ChainVolume
 
 open Exchange
 
-open Exchange
-
-open ThetaLift.Rows Rows ThetaLift.Rows
+open Rows ThetaLift.Rows
 
 open _root_.Exchange (positiveColumnEquiv constantRowUnitColumn)
 

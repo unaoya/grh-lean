@@ -78,18 +78,27 @@ theorem exists_levelPrimeUpPullbackCoordinates (ι : PrimePadicIso) (hN : (ι.pr
     simp [δ, dualPointN, diagPointN, diagPoint, places, IsSplitLevel.dualLevelDiagonalPoint, mul_assoc]
   have h_base := AutomorphicForm.integralFormAt_one_le_dualLevelDiagonalPoint
     P D.towerExp D.N h_split D.piNPlaces D.SourceForm
+  rw [D.sourceForm_eq_levelSpace_zero] at h_base
   obtain ⟨cs, h_coords, h_colength⟩ :=
     AutomorphicForm.exists_coordinateLattice_endPow_of_last_diagonal
       (E := D.E) (I := D.InitIndex 0) (W := D.RamifiedSourceForm)
       (κ := D.liftColumnCounts) (K := D.levelX 0) (limit := D.levelPrimeLoss * Module.finrank ℂ D.SourceForm)
       ι (D.diagPointN 0) (D.dualPointN 0) δ h_points
-      D.RamifiedSourceForm.subtype (IsSplitLevel.upOperator (D.formRepAtN 0)) (D.ϱ + 1) h_level hδ
+      D.RamifiedSourceForm.subtype (IsSplitLevel.upOperator (D.formRepAtN 0)) (D.ϱ + 1)
+      (by
+        dsimp only [ι]
+        with_reducible exact h_level)
+      (by
+        dsimp only [ι] at hδ ⊢
+        with_reducible exact hδ)
       (by
         rw [← D.sourceForm_eq_levelSpace_zero]
         intro v hv
         apply D.upOperator_mem_sourceForm
         exact hv)
-      (by simpa only [← D.sourceForm_eq_levelSpace_zero, dualPointN] using h_base)
+      (by
+        dsimp only [dualPointN]
+        with_reducible exact h_base)
       (by
         rw [← D.sourceForm_eq_levelSpace_zero]
         intro v hv

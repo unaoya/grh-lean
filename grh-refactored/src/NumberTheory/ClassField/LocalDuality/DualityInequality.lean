@@ -278,20 +278,22 @@ lemma card_mul_card_le_of_le_pairingAnnihilator [Finite M] {d : ℕ} (Q : Subgro
       exact ext _ _ fun m ↦ by simp [ι', π', h_exact.apply_apply_eq_zero]
   -- The part of `X` from `M''` is orthogonal to the image of `W`, and symmetrically: a map and its
   -- dual are adjoint for the cup products, already on the level of cocycles.
-  have orth'' : comap π'.mapZ1 X ≤ pairingAnnihilator M''.evalCup.flip (map π.mapZ1 W) := by
+  have orth'' :
+      AddSubgroup.comap π'.mapZ1 X ≤ pairingAnnihilator M''.evalCup.flip (AddSubgroup.map π.mapZ1 W) := by
     rintro x hx _ ⟨w, hw, rfl⟩
     have h_cup : M''.evalCup x (π.mapZ1 w) = M.evalCup (π'.mapZ1 x) w :=
       congrArg (Quotient.mk _) (by simp [π', π.isIntertwining])
     exact h_cup.trans (h hx w hw)
-  have orth' : map ι'.mapZ1 X ≤ pairingAnnihilator M'.evalCup.flip (comap ι.mapZ1 W) := by
+  have orth' :
+      AddSubgroup.map ι'.mapZ1 X ≤ pairingAnnihilator M'.evalCup.flip (AddSubgroup.comap ι.mapZ1 W) := by
     rintro _ ⟨x, hx, rfl⟩ w hw
     have h_cup : M'.evalCup (ι'.mapZ1 x) w = M.evalCup x (ι.mapZ1 w) :=
       congrArg (Quotient.mk _) (by simp [ι', ι.isIntertwining])
     exact h_cup.trans (h hx (ι.mapZ1 w) hw)
   -- Count `X` and `W` by their two parts, pair the parts crosswise, and multiply the bounds.
   calc Nat.card X * Nat.card W
-      = (Nat.card (comap π'.mapZ1 X) * Nat.card (map π.mapZ1 W)) *
-          (Nat.card (map ι'.mapZ1 X) * Nat.card (comap ι.mapZ1 W)) := by
+      = (Nat.card (AddSubgroup.comap π'.mapZ1 X) * Nat.card (AddSubgroup.map π.mapZ1 W)) *
+          (Nat.card (AddSubgroup.map ι'.mapZ1 X) * Nat.card (AddSubgroup.comap ι.mapZ1 W)) := by
         rw [π'.card_eq_card_comap_mul_card_map π'_inj dual_exact X,
           ι.card_eq_card_comap_mul_card_map ι_inj h_exact W]
         ring
@@ -354,7 +356,8 @@ lemma DiscreteModule.local_duality_card_dvd [Finite M] {U : OpenSubgroup Γ}
   have X'_eq : X' = pairingAnnihilator (M.restrictTo U).evalCup.flip W' :=
     eq_of_le_of_card_ge h_orth' (le_of_mul_le_mul_right (h_max _ _ le_rfl) card_pos)
   have W'_eq : W' = pairingAnnihilator (M.restrictTo U).evalCup X' :=
-    eq_of_le_of_card_ge h_orth (le_of_mul_le_mul_left (h_max _ _ h_double) (card_pos (α := X')))
+    eq_of_le_of_card_ge h_orth (le_of_mul_le_mul_left
+      (h_max X' (pairingAnnihilator (M.restrictTo U).evalCup X') h_double) (Nat.card_pos (α := X')))
   -- Annihilators descend to `Γ`, on both sides; the second uses anticommutativity of the cup.
   -- On `Hom(M, Ωˣ)` too, `i · [Γ : U]` acts as the identity.
   have index_inv_dual (f : M.cartierDual) : i • U.index • f = f :=
@@ -366,8 +369,10 @@ lemma DiscreteModule.local_duality_card_dvd [Finite M] {U : OpenSubgroup Γ}
   have ann_X : pairingAnnihilator M.evalCup X ≤ W := fun w hw ↦
     hW.pairingAnnihilator_le hX index_inv (by simp)
       (fun w' hw' ↦ W'_eq.ge fun x hx ↦
-        neg_eq_zero.mp ((cupProduct_flip ..).symm.trans (hw' x hx)))
-      (fun x hx ↦ (cupProduct_flip ..).trans (by simpa using hw x hx))
+        neg_eq_zero.mp ((cupProduct_flip (M := (M.restrictTo U).cartierDual)
+          (N := M.restrictTo U) _ _ x w').symm.trans (hw' x hx)))
+      (fun x hx ↦ (cupProduct_flip (M := M.cartierDual) (N := M) _ _ x w).trans
+        (neg_eq_zero.mpr (hw x hx)))
   have ker_le : M.evalCup.ker ≤ X := fun x hx ↦ ann_W fun w _ ↦ ext_iff.mp hx w
   calc
     Nat.card (pairingAnnihilator M.evalCup L) * Nat.card L

@@ -143,36 +143,6 @@ theorem integral_unfoldBesselStageFromForm_mul_transposedFormLift
   refine integral_congr_ae (Filter.Eventually.of_forall fun r ↦ ?_)
   simp only [g', unfoldBesselChainFromForm_update_succ, update_self, Prod.eta]
 
-/-- At the next stage with an odd string, vanishing on the definite block gives
-vanishing on the translated Bessel orbit. Earlier stages only use the points through
-stage `j`. -/
-lemma unfoldBesselStageFromForm_eq_zero_of_inclX
-    {E : Type} [Field E] [CMType E] [WeilData E]
-    {I X : ℕ → Type} [∀ j, Fintype (I j)] [∀ j, DecidableEq (I j)]
-    [∀ j, Fintype (X j)] [∀ j, DecidableEq (X j)]
-    {ε : ∀ j, I j → ℤˣ} {V : ∀ j, Space E (I j) (ε j)} {N : E} {m : ℕ}
-    {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
-    (Y : ∀ j, j ≤ m → Grading (V j) N (X j) (m - j))
-    (α : ℕ → AutChar E) (datum : ∀ j, 𝒮 ((V j).hom (V (j + 1))))
-    (t : (WeylIndex (X 0) κ → ℂ) →ₗ[ℂ] ℂ) (φ : AlgForm (E := E) (X 0) κ e)
-    (g g' : ∀ j, G E (ε j)) (j : ℕ) (hj : j + 1 ≤ m)
-    (h_agree : ∀ i ≤ j, g i = g' i) (hOdd : Odd m) (h_odd' : Odd (m - (j + 1)))
-    (hConst : ∀ i (hi : i + 1 ≤ m),
-      (Y (i + 1) hi).genericConst = (Y i (Nat.le_of_succ_le hi)).genericConst)
-    (h_zero : ∀ a : G E (1 : X (j + 1) → ℤˣ),
-      unfoldBesselStageFromForm Y α datum t φ g' j (Nat.le_of_succ_le hj) (Y (j + 1) hj)
-        ((Y (j + 1) hj).inclX a * g' (j + 1)) = 0)
-    (r : (Y (j + 1) hj).besselGroup) :
-    unfoldBesselStageFromForm Y α datum t φ g j (Nat.le_of_succ_le hj) (Y (j + 1) hj)
-      (r.val * g' (j + 1)) = 0 := by
-  rw [unfoldBesselStageFromForm_eq_of_eqOn Y α datum t φ j (Nat.le_of_succ_le hj)
-    (Y (j + 1) hj) h_agree, ← unfoldBesselChainFromForm_succ Y α datum t φ g' j hj r]
-  have h_equiv := isEquivariant_unfoldBesselChainFromForm Y α datum t φ g' hOdd hConst (j + 1) hj
-  have h_all := h_equiv.eq_zero_of_inclX h_odd' fun a ↦ by
-    rw [unfoldBesselChainFromForm_succ]
-    exact h_zero a
-  exact congrFun h_all r
-
 end ThetaLift.Seesaw
 
 namespace UnitaryGroups.Grading

@@ -427,7 +427,7 @@ private lemma exists_integral_projection_operator
         R ϵ x localDefect :=
     eventually_exists_inClass_sum_dualDefect_le (level := level) (ranks := ranks) hc
       h_level.isSplit.norm_eq_levelPrime h_level.isSplit.above_level_chosen_or_conj
-      h_level.isSplit.levelPrime_prime h_level.isSplit.levelPrime_injective hR.t_le hR.toIsConjSelfDualOfLevel
+      h_level.isSplit.levelPrime_prime hR.t_le hR.toIsConjSelfDualOfLevel
       (fun y : B.Eigensystem u ↦ (h_rep K u hu y.val y.prop).1) ϵ x (defect := defect)
       (fun v ↦ normLength_dualDefect_le_of_isSummandClass (localChart p F v).inducesPlace.2
         hR.toIsMainSummandWeights windows h_windows.weight_eq_start_add h_windows.halfGap_add_lt_weight

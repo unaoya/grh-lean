@@ -44,29 +44,6 @@ def chainCombinationLogError (m : ℕ) (C : ℝ) (jet row : ℕ → ℝ) : ℝ :
 
 end LevelErrors
 
-/-- The logarithmic squared-norm cost of the class sum and the coefficient sum,
-plus the jet exponents after removing half of the row cost at each stage. -/
-def chainSquaredNormExcess (m classes : ℕ) (C : ℝ) (jet row : ℕ → ℝ) : ℝ :=
-  2 * (log (classes : ℝ) + C + ∑ j ∈ range m, (jet j - row j / 2))
-
-/-- Bounds on each class count and each jet excess give a bound on the total
-squared-norm excess after summation. -/
-theorem chainSquaredNormExcess_le_of_stage_bounds {m : ℕ} (classes : Fin m → ℕ)
-    (jet row : ℕ → ℝ) {C L B J : ℝ}
-    (hclasses : ∀ j, 0 < classes j) (hClassBound : ∀ j, (classes j : ℝ) ≤ exp L)
-    (hCoeff : C ≤ B) (hJet : ∀ j < m, jet j - row j / 2 ≤ J) :
-    chainSquaredNormExcess m (∏ j, classes j) C jet row ≤ 2 * (m * L + B + m * J) := by
-  have hPos : (0 : ℝ) < (∏ j, classes j : ℕ) := Nat.cast_pos.mpr <| Finset.prod_pos fun j _ ↦ hclasses j
-  have hClasses : log (↑(∏ j, classes j) : ℝ) ≤ m * L := by
-    apply (log_le_iff_le_exp hPos).2
-    rw [exp_nat_mul]
-    grw [Nat.cast_prod, hClassBound, prod_const, card_univ, Fintype.card_fin]
-  have hJets : (∑ j ∈ range m, (jet j - row j / 2)) ≤ m * J := by
-    simpa only [sum_const, card_range, nsmul_eq_mul] using
-      (sum_le_sum fun _ hj ↦ hJet _ (mem_range.1 hj))
-  unfold chainSquaredNormExcess
-  linarith
-
 /-- For a fixed point of the terminal stage the bound is the class count, times the
 coefficient norm sum, times the product of the kernel bounds, times the source bound. -/
 def ChainConjugateNormBound {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] [DecidableEq n]

@@ -516,18 +516,36 @@ lemma radius_lemma (ht_fixes : c.FixesThetaZ t)
       Subalgebra.algebraMap_def, -isUnit_map_iff] using h_dvd
   choose F hF using fun i j ↦ exists_ev_eq_frobEnd_pow ht_fixes ht_z hX hz hBZ hG_one hW_mem hW i j
   obtain ⟨V', hV'⟩ : IsUnit (1 + (X : c.S⟦X⟧) • of F) := by
-    simp [isUnit_iff_isUnit_det, det_one_add_smul X, isUnit_iff_constantCoeff, -smul_of]
-  obtain ⟨ε, hε⟩ : IsUnit (1 + X * C (p * (c.φ ^ l) r)) := by simp [isUnit_iff_constantCoeff]
+    apply (isUnit_iff_isUnit_det _).mpr
+    rw [det_one_add_smul X]
+    apply isUnit_iff_constantCoeff.mpr
+    simp only [map_add, map_one, map_mul, map_pow, constantCoeff_X, zero_pow (by decide : 2 ≠ 0),
+      mul_zero, add_zero, isUnit_one]
+  obtain ⟨ε, hε⟩ : IsUnit (1 + X * C (p * (c.φ ^ l) r)) := by
+    apply isUnit_iff_constantCoeff.mpr
+    simp only [map_add, map_one, map_mul, constantCoeff_X, zero_mul, add_zero, isUnit_one]
   -- Apply `φ ^ l` to `hW`: `φ ^ l (z) • φ ^ l (W) = ev X • ev F` by `hX` and `hF`.
   have hBZ_frob : B.map (frobEnd ^ l) * Z.map (frobEnd ^ l) = ev.mapMatrix V' := by
-    rw [← Matrix.map_mul]
+    rw [← Matrix.map_mul, hW]
     ext i j
-    simp [hW, hV', hX, hF, Matrix.one_apply, mul_assoc, mul_left_comm, -algebraMap_smul,
-      -RingHom.coe_pow]
+    change (frobEnd ^ l) ((1 + ainfToBPlus c.z • W) i j) = ev ((V' : Matrix d d c.S⟦X⟧) i j)
+    rw [hV']
+    have h_identity : (frobEnd ^ l) ((1 : Matrix d d BPlus) i j) =
+        ev ((1 : Matrix d d c.S⟦X⟧) i j) := by
+      by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul, map_add, map_mul,
+      h_identity, frobEnd_pow_ainfToBPlus_z, hX, hF, mul_assoc, mul_left_comm]
   -- Apply `φ ^ l` to `E = p + z * r`.
   have h_pa : ainfToBPlus (c.frobE l) = p * ev ε := by
-    simp [frobE, hε, hX, eq_add_of_sub_eq' hr, ← frobEnd_pow_ainfToBPlus, C_eq_algebraMap,
-      Subalgebra.algebraMap_def, mul_add, pow_two, mul_assoc, mul_left_comm, -RingHom.coe_pow]
+    change ainfToBPlus ((c.φ ^ l) c.E).val = p * ev (ε : c.S⟦X⟧)
+    rw [← frobEnd_pow_ainfToBPlus l c.E, hε, eq_add_of_sub_eq' hr]
+    change (frobEnd ^ l) (ainfToBPlus ((p : Ainf) + c.z.val * r.val)) =
+      p * ev (1 + X * C (p * (c.φ ^ l) r))
+    have h_z : ainfToBPlus ((c.φ ^ l) c.z).val = (p : BPlus) ^ 2 * ev X := by
+      rw [← frobEnd_pow_ainfToBPlus, frobEnd_pow_ainfToBPlus_z, hX]
+    simp only [map_add, map_mul, map_natCast, map_one, C_eq_algebraMap, AlgHom.commutes,
+      Subalgebra.algebraMap_def, frobEnd_pow_ainfToBPlus, h_z, mul_add, mul_one, pow_two,
+      mul_assoc, mul_left_comm]
   have h_unit : IsUnit (B.map (frobEnd ^ l) * Z.map (frobEnd ^ l)) := by
     rw [hBZ_frob]
     exact V'.isUnit.map _
@@ -546,6 +564,10 @@ lemma radius_lemma (ht_fixes : c.FixesThetaZ t)
     rw [← mul_smul_comm, D.eq_inv_mul_iff_mul_eq, hD_eq, smul_mul_assoc, ← RingHom.coe_pow,
       hBZ_frob]
     ext
-    simp [h_pa, ev, mul_pow, mul_assoc, smul_def (A := BPlus), Units.smul_def]
+    simp only [Units.val_smul, Units.smul_def, Units.val_pow_eq_pow_val, AlgHom.mapMatrix_apply,
+      AlgHom.coe_comp, IsScalarTower.coe_toAlgHom', Matrix.smul_apply, map_apply, smul_eq_mul,
+      Function.comp_apply, map_mul, map_pow, IsUnit.unit_spec, AlgHom.toRingHom_eq_coe,
+      toMonoidHom_eq_coe, AlgHom.toRingHom_toMonoidHom, Units.coe_map, MonoidHom.coe_ofClass,
+      Matrix.map_map, smul_def (A := BPlus), h_pa, mul_pow, mul_assoc, ev]
 
 end PadicHodge.Lift.Chart

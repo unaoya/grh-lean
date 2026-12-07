@@ -322,7 +322,8 @@ lemma IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero [Fintype ι]
       let := γ.toModule
       have h_eig (i : ι) (s : σ) (x : V i) : (f i).val (T i s x) = γ (θ s) * (f i).val x := by
         have h_f_apply : ((Φ u [s] f) i).val x = (((a ∘ θ) s • f) i).val x := by rw [hf s]
-        simpa [Φ, hodgeTateMaps.pull, ha, Algebra.smul_def] using! h_f_apply
+        change (f i).val (T i s x) = a (θ s) • (f i).val x at h_f_apply
+        simpa only [ha, Algebra.smul_def] using! h_f_apply
       -- the instances are passed by hand, since `ℂ_ℓ` carries another action of `ℚ̄_ℓ`
       obtain ⟨φ, hφ⟩ := @h_univ ℂ_[ℓ] _ _ _ (.of_algHom (γ.extendScalarsOfIsLocalization _ _⁰))
         (fun i ↦ ⟨(f i).val.toAddHom, by simp [Algebra.smul_def]⟩) h_eig
@@ -335,7 +336,17 @@ lemma IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero [Fintype ι]
     -- Both sides apply the same form to `x` moved by `T j s` and `T j t`, which commute.
     ext i f j x
     exact congrArg _ (LinearMap.congr_fun (hTT j s t).eq.symm x)
-  obtain ⟨c, h_one, h_kill⟩ := exists_words_comb_eq_zero (Φ u) (by aesop) h_comm h_no_eigen
+  have h_append (s : σ) (L : List σ) : Φ u [s] * Φ u L = Φ u (L ++ [s]) := by
+    apply LinearMap.ext
+    intro f
+    funext j
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro x
+    change (f j).val ((L.map (T j)).prod (T j s x)) =
+      (f j).val (((L ++ [s]).map (T j)).prod x)
+    simp only [List.map_append, List.prod_append, List.map_singleton, List.prod_singleton, End.mul_apply]
+  obtain ⟨c, h_one, h_kill⟩ := exists_words_comb_eq_zero (Φ u) h_append h_comm h_no_eigen
   refine ⟨c, h_one, fun i y hy ↦ ?_⟩
   -- A basis `b` of the forms on `V i`, with `b l` of weight `w l` (`hb`).
   obtain ⟨-, w, -, -, b, hb, -⟩ :=

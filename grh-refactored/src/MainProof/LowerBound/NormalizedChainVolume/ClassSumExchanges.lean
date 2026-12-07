@@ -33,7 +33,7 @@ kernel and class sum used in the third exchange. The general exchange identities
 `KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges`.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ChainVolume
 
 @[expose] public section
 
@@ -41,13 +41,7 @@ open Selmer
 
 open Exchange
 
-open Exchange
-
 open ThetaLift.Rows Rows
-
-open ThetaLift.Rows
-
-open Exchange
 
 open PoincareMap
 
@@ -155,18 +149,6 @@ abbrev thirdExchangeKernel (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Ex
       (rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos))
     i.rowChoice.rows (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1)
     g i.rowChoice.classRep h' h
-
-/-- The left side of the third exchange at `g`, using the residue matrix `i.matrix`.
-The class sum for `thirdExchangeKernel` uses the twist character and its lifted residue
-character, reduced to the chosen modulus squared. The terms over the carrier classes are
-weighted by `carrierCoeff`. -/
-abbrev thirdExchangeLeftSide (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
-  Exchange.thirdExchangeLeftSide D.m j
-    (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar)
-    (D.twistModulus ϑ 2) (D.untwistedModulus 2)
-    (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ.toTameChar))
-    (liftResidueChar (D.twistModulus ϑ 2) D.chiMLocal ϑ.toTameChar j)
-    i.matrix (thirdExchangeKernel (bases := bases) ϑ j i g)
 
 end LineIdentity
 

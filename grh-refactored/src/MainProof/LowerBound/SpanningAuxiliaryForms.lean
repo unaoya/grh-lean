@@ -189,7 +189,7 @@ private theorem span_auxiliaryForms_of_pathData
     (dualPairingMatrix_spec D.isHCParam_paramY ((D.lastPathWeights false).2.2 0 zero_le))
     h_period h_bounds h_e₀_central (lowerChain_principalRep_apply (D := D))
   have h_period_norm := auxiliaryPeriodNormFactor_le_exp (D := D) (lastPathPeriodDenominator (D := D))
-    (lastPathPeriodDenominator_ne_zero_and_le_exp (D := D)).2
+    (lastPathPeriodDenominator_le_exp (D := D))
   refine eq_top_mono (span_mono ?_) h_aux
   intro y hy
   refine HasAuxiliaryLiftBounds.mono_normBound hy fun σ ↦ ?_

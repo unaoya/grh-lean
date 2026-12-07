@@ -67,7 +67,7 @@ def weightedChainTranslations (I : ℕ → Type*) (q : ℕ) (d : 𝔸f E) :
     Set (∀ j, I (j + 1) × I j → 𝔸f E) :=
   {t | ∀ j, t j ∈ translations (I (j + 1) × I j) q d}
 
-lemma mem_weightedChainTranslations {I : ℕ → Type*} {q : ℕ} {d : 𝔸f E}
+@[simp] lemma mem_weightedChainTranslations {I : ℕ → Type*} {q : ℕ} {d : 𝔸f E}
     {x : ∀ j, I (j + 1) × I j → 𝔸f E} :
     x ∈ weightedChainTranslations I q d ↔ ∀ j, x j ∈ translations (I (j + 1) × I j) q d :=
   Iff.rfl

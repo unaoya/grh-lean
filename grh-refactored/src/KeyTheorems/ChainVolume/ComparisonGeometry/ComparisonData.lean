@@ -357,6 +357,21 @@ abbrev padCarrierSpace {E n : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E
     Space E (n ⊕ PadIndex m j) (padSigns m j s) :=
   V.sum ((stdSpace E (Fin j)).neg.sum (stdSpace E (Fin (2 * m + (m - j)))))
 
+/-- The trace polynomial of the padded minors and the paired determinants
+for the selected class rows. This abbreviation retains their product for the determinant identities. -/
+abbrev paddedCarrierTracePolynomial {E R : Type} [Field E] [CMType E]
+    [Fintype R] [DecidableEq R] (m j k positive extra : ℕ) (rowAt : ℕ → R)
+    (columns : InfinitePlace E → Fin positive → ℕ)
+    (rows : InfinitePlace E → Fin extra → Fin (2 * m) → FlatIndex m)
+    (Y : Matrix (FlatIndex m) (FlatIndex m) E) :
+    MvPolynomial (InfinitePlace E × ((R ⊕ PadIndex m j) ⊕ FlatIndex m) × CarrierIndex m) ℂ :=
+  carrierTracePolynomial
+    (paddedMinorProd (paddedNegativeRow m j k rowAt)
+      (fun h : Fin positive ↦ paddedPositiveRow m j positive rowAt h)
+      (fun τ ↦ Fintype.card (DetIndex (columns τ) extra) + Fintype.card (FirstFactorIndex R m j) + m)
+      columns)
+    (carrierClassMinorProduct (m := m) rows Y)
+
 /-- The trace period at `(g, 1, i.2.1.out)` uses the padded space, the trace of the
 residue matrix, and the product of padded minors and paired class determinants. -/
 abbrev carrierTracePeriodAtChoice {E R : Type} [Field E] [CMType E] [WeilData E]
@@ -366,12 +381,8 @@ abbrev carrierTracePeriodAtChoice {E R : Type} [Field E] [CMType E] [WeilData E]
     (i : ChoiceIndex R m j extra π M) (g : G E s) : ℂ :=
   carrierTracePeriod ((padCarrierSpace V m j).sum (stdSpace E (FlatIndex m))) m b M
     (traceChar i.1)
-    (carrierTracePolynomial
-      (paddedMinorProd (paddedNegativeRow m j k rowAt)
-        (fun h : Fin positive ↦ paddedPositiveRow m j positive rowAt h)
-        (fun τ ↦ Fintype.card (DetIndex (columns τ) extra) + Fintype.card (FirstFactorIndex R m j) + m)
-        columns)
-      (carrierClassMinorProduct (m := m) i.2.2 (UnitaryGroups.Space.classBasisRows bases i.2.1)))
+    (paddedCarrierTracePolynomial m j k positive extra rowAt columns
+      i.2.2 (UnitaryGroups.Space.classBasisRows bases i.2.1))
     (G.sum (G.sum (g, 1), i.2.1.out))
 
 end Exchange

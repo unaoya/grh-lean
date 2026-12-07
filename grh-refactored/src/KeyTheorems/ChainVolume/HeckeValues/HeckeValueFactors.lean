@@ -161,32 +161,6 @@ lemma lowerPoint_isMainPair_of_weightShift
     have h := h_weight τ
     exact (by omega : W τ + r ≤ p.negWeight τ + pointUpper)
 
-/-- The ratio at a trivial tame character equals one because the denominator is nonzero. -/
-private lemma ratio_one (hAllowed : allowed.Finite)
-    (p : CriticalPair E allowed pointUpper weightUpper) (u : ℤˣ) :
-    p.ratio (TameChar.one (levelModulus := levelModulus)) u = 1 := by
-  have h_ne : p.character⁻¹.L allowed p.z ≠ 0 :=
-    p.hasWeight.inv.L_ne_zero hAllowed (neg_ne_zero.2 p.neg_negWeight_ne_zero) p.one_le_cast_z
-  simp [ratio, AutChar.lValueNormRatio, h_ne]
-
-/-- Lowering the critical point preserves its residue characters. If those characters
-are a nonzero power below the chosen order bound, their nontrivial places are exactly
-the allowed places. -/
-lemma isRamified_lowerPoint_of_tamePart_eq_zpow
-    (p : CriticalPair E allowed pointUpper weightUpper)
-    (χ : ∀ w : FinPlace E, MulChar (ResField w) ℂ)
-    {threshold bound order : ℕ} (n : ℤ) (z : ℕ)
-    (h_order : ∀ {w}, w ∈ allowed → orderOf (χ w) = order)
-    (h_trivial : ∀ w, w ∉ allowed → χ w = 1) (h_dvd : bound ∣ order)
-    (h_bound : threshold < bound) (hn_ne : n ≠ 0) (hn_le : n.natAbs ≤ threshold)
-    (h_tame : p.tamePart = χ ^ n) : (p.lowerPoint z).IsRamified := by
-  intro w
-  have h_nontrivial :=
-    NumberFields.residueChar_zpow_ne_one_iff χ allowed h_order h_trivial h_dvd
-      h_bound n hn_ne hn_le w
-  rw [← h_tame] at h_nontrivial
-  exact h_nontrivial
-
 end ClassField.CriticalPair
 
 end

@@ -6,7 +6,7 @@ public import NumberTheory.CyclotomicTower.Setting.Parameters.SparsePlacesAndLev
 public import Foundations.PowerSeries.General.Algebra.IntegralPowerSeries
 public import Foundations.LinearAlgebra.NumberTheory.General.PadicFactorials
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
-public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.LocalPrimeSums
+public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 
 /-!
 # Near pairs of `b`-places and the losses in the sharpness bound

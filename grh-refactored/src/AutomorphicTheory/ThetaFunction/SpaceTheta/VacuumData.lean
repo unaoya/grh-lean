@@ -193,27 +193,6 @@ structure IsVacuumScale (P : Parameters) (s : ℕ) (c : ℂ) : Prop where
     ‖σ (c * (stdSpace (P.E s) Unit).vacElem (finVec x))‖ ≤
       Real.exp (P.vacuumBoundConst * P.q₁ s ^ 2)
 
-open scoped Pointwise in
-/-- Any nonzero Fourier coefficient at the supplied representative of the rank-one period
-quotient is a scale with integral vacuum values and the fixed bound on their conjugates. -/
-lemma isVacuumScale_weilFourierCoefficient (P : Parameters) (s : ℕ)
-    {F : 𝒮 (stdSpace (P.E s) Unit)}
-    (hF : IsThetaProduct (stdSpace (P.E s) Unit) P.cmCurve P.cmPeriod 1 F)
-    {Y Γ : Type} [Fintype Y] [Fintype Γ] {y : Y → Unit → P.E s} {γ : Γ → Unit → P.E s}
-    (hy : IsRepresentativeSystem y ((P.q₁ s : P.E s)⁻¹ • idealLattice (P.E s) Unit)
-      (idealLattice (P.E s) Unit))
-    (hγ : IsRepresentativeSystem γ (idealLattice (P.E s) Unit)
-      (star (P.q₁ s : P.E s) • idealLattice (P.E s) Unit))
-    {i : Y} (hi : (stdSpace (P.E s) Unit).weilFourierCoefficient γ F (y i) ≠ 0) :
-    P.IsVacuumScale s ((stdSpace (P.E s) Unit).weilFourierCoefficient γ F (y i)) := by
-  have h_theta : IsThetaFunction (star (P.q₁ s : P.E s) • idealLattice (P.E s) Unit)
-      (Space.entireTheta F) := by simpa using hF.isThetaFunction
-  obtain ⟨-, h_card, h_average⟩ := weilFourierCoefficient_vacuumExpansion
-    (δ := (P.q₁ s : P.E s)) (N := P.q₁ s ^ 2) (by simp [mul_mem]) (NeZero.ne _) (by simp [sq])
-    h_theta hF.theta_eq_one hy hγ
-  obtain ⟨h_int, h_gal⟩ := P.vacuumBounds_of_fourierExpansion s hF h_card (h_average i)
-  exact ⟨hi, h_int, h_gal⟩
-
 /-- The nonzero scale of the rank-one vacuum with integral finite values and conjugate bound
 `exp (P.vacuumBoundConst * P.q₁ s ^ 2)`, chosen from `vacuumBoundConst_spec`.
 For a supplied nonzero Fourier coefficient use `isVacuumScale_weilFourierCoefficient`. -/

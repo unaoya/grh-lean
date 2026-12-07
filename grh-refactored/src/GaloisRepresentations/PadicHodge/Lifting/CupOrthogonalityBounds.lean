@@ -326,20 +326,18 @@ lemma KummerChart.dualDefect_le_of_few_low_weights [TopologicalSpace Γ] (k : Ku
       (i : k.Letter) : ∑ u ∈ J, k.f * S.jumpMultiplicity i u ≤ k.f * (d i * n) := by
     grw [← mul_sum, k.sum_jumpMultiplicity_le ζ le_top hL hn i]
   let V := S.scaledCupLattice a η W b ε
-  obtain ⟨V_length, V_cup⟩ :
-      relLength ⊤ V ≤ (11 * ∑ i : k.Letter,
-        (k.f * (d i * m) * (a + 1) + k.f * (d i * finrank O L) * (W + 1)) : ℕ) ∧
-      ∀ (S' : k.PairingSide ⟨O, ζ⟩) (P : S'.SidePairing S) (c : S'.paramLattice),
-        (∀ i : k.Letter, FitsWindows η (-ε i) (b i) W (S'.jumpSet i)) →
-        ∀ x ∈ V, P.IsScaledCupCoboundary 0 c x :=
-    S.scaledCupLattice_spec hk hp h_height h_far h_gap hU' (sum_le hm)
-      (fun i ↦ sum_le (hL.sum_jump_le_finrank _) i) hη
+  have V_length : relLength ⊤ V ≤ (11 * ∑ i : k.Letter,
+      (k.f * (d i * m) * (a + 1) + k.f * (d i * finrank O L) * (W + 1)) : ℕ) :=
+    KummerChart.PairingSide.relLength_iInf_comap_deepConstants_le (S := S)
+      hk hp h_height h_far h_gap hU' (sum_le hm)
+      (fun i ↦ sum_le (hL.sum_jump_le_finrank _) i)
   let T : Submodule ℤ_[p] (crysCocycles L.ρ) :=
     ((cupOrthogonal (InClass ⊤ ⊥ U) L).submoduleOf (crysCocycles L.ρ)).restrictScalars ℤ_[p]
   have V_le : V ≤ T := fun (x : crysCocycles L.ρ) hx ↦
     show (x : Γ → L) ∈ cupOrthogonal (InClass ⊤ ⊥ U) L by
       simpa using k.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary ζ ho le_top le_rfl hL 0 x
-        fun Y hY P c ↦ V_cup _ P c hU x hx
+        fun Y hY P c ↦ KummerChart.PairingSide.isScaledCupCoboundary_of_mem_scaledCupLattice
+          hk hp h_height h_far h_gap hU' hη _ P c hU x hx
   calc length ℤ_[p] (crysCocycles L.ρ ⧸ T) = relLength ⊤ T := by
         rw [relLength_eq_length_map_mkQ, Submodule.map_top, Submodule.range_mkQ, length_top]
     _ ≤ relLength ⊤ V := relLength_mono le_rfl V_le

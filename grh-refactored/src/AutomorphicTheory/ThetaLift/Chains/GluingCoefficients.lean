@@ -50,12 +50,6 @@ noncomputable def expandGluedChainDatum
   IsAdmissibleCombination.bindCoeffs Ψ (gluingClassCoeffs I P N m)
 
 open scoped Classical in
-lemma expandGluedChainDatum_eq_bindCoeffs
-    (Ψ : (∀ j : ℕ, (I (j + 1) ⊕ Unit) × (I j ⊕ Unit) → 𝔸f E) →₀ ℂ) :
-    expandGluedChainDatum I P N m Ψ =
-      IsAdmissibleCombination.bindCoeffs Ψ (gluingClassCoeffs I P N m) := rfl
-
-open scoped Classical in
 /-- The translated gluing classes give admissible coefficients of denominator one, with their
 number as the bound for the sum of the conjugate norms. Evaluation gives the sum over the original
 classes. -/

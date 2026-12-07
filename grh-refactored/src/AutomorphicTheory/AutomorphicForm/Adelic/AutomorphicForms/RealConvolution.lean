@@ -107,20 +107,6 @@ structure IsCuspKernel (B : ℕ) (e : GInf E s → ℂ) extends IsIdempotentKern
   decay : ∃ C : ℝ, ∀ x : GInf E s,
     ‖e x‖ * (∏ w : NumberField.InfinitePlace E, ‖(x w).val.val‖) ^ B ≤ C
 
-/-- The complex conjugate of a cusp kernel of order `B` is a cusp kernel of order `B`. -/
-theorem IsCuspKernel.star {B : ℕ} {e : GInf E s → ℂ} (he : IsCuspKernel B e) :
-    IsCuspKernel B (star e) where
-  continuous := he.continuous.star
-  integrable := (starL' ℝ).integrable_comp_iff.2 he.integrable
-  apply_inv g := by simp [he.apply_inv]
-  apply_one_ne_zero := by simpa using he.apply_one_ne_zero
-  convolution_eq x y := by
-    simpa [← integral_conj] using congrArg (starRingEnd ℂ) (he.convolution_eq x y)
-  integrable_moment := by simpa using he.integrable_moment
-  exists_bump := he.exists_bump.elim fun α hα ↦
-    -- Conjugate the equation `α ∗ e = e`.
-    ⟨Star.star α, fun y ↦ by simpa [← integral_conj] using congrArg (starRingEnd ℂ) (hα y)⟩
-  decay := by simpa using he.decay
 
 /-- For n nonempty, suppose that at every infinite place w the integer vector l_w = 2λ_w, read by
 `toHCParam` as a doubled parameter for the signs s, is a parameter with gap 500|n|³ + B

@@ -49,8 +49,6 @@ open MatrixAlgebra
 
 namespace FiniteGL.Hall
 end FiniteGL.Hall
-namespace FiniteGL.StableSubspace
-end FiniteGL.StableSubspace
 
 @[expose] public section
 
@@ -98,17 +96,7 @@ def simClassOf : SimClass k := Quot.mk _ ⟨finrank k V, (finBasis k V).equivFun
 @[simp]
 lemma simClassOf_out : simClassOf c.out.2 = c := (sound ⟨_, rfl⟩).symm.trans c.out_eq
 
-/-- The subspaces W of V that are stable under the endomorphism g. -/
-abbrev StableSubspace : Type _ := {W : Submodule k V // ∀ x ∈ W, g x ∈ W}
-
-variable {g} (W : StableSubspace g) (n : ℕ) (F : Hall k)
-
-/-- The endomorphism of a g-stable subspace W obtained by restricting g. -/
-def StableSubspace.endOnSub : End k W := g.restrict W.prop
-
-/-- The endomorphism of the quotient of V by a g-stable subspace W induced by g. -/
-def StableSubspace.endOnQuot : V ⧸ (W : Submodule k V) →ₗ[k] V ⧸ (W : Submodule k V) :=
-  W.val.mapQ _ g W.prop
+variable {g} (n : ℕ) (F : Hall k)
 
 /-- The dimension `n` of the space `k ^ n` on which the chosen representative of the class `c` acts.
 -/
@@ -131,7 +119,9 @@ def SimClass.charpoly : SimClass k → Polynomial k :=
 /-- The induction product: `(f * h) c` is the sum, over the subspaces `W` stable under the chosen
 representative of `c`, of `f` at its class on `W` times `h` at its class on the quotient by `W`. -/
 instance : Mul (Hall k) where
-  mul f h := (∑ᶠ W : StableSubspace ·.out.2, f (simClassOf W.endOnSub) * h (simClassOf W.endOnQuot))
+  mul f h c := ∑ᶠ W : c.out.2.invtSubmodule,
+    f (simClassOf (c.out.2.restrict (c.out.2.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) *
+      h (simClassOf (W.val.mapQ W.val c.out.2 (c.out.2.mem_invtSubmodule.mp W.property)))
 
 /-! ### Particular class functions -/
 
@@ -170,7 +160,7 @@ end HallDefs
 
 section HallAlgebra
 
-open Module StableSubspace Submodule Function Finset LinearMap LinearEquiv Polynomial BilinForm
+open Module Submodule Function Finset LinearMap LinearEquiv Polynomial BilinForm
   AEval' Quot
 
 section
@@ -240,7 +230,10 @@ the class of the restriction of g to W times `h` at the class of the map g induc
 by W. -/
 lemma Hall.mul_apply (c : SimClass k) :
     (f * h) c =
-      ∑ᶠ W : StableSubspace c.out.2, f (simClassOf W.endOnSub) * h (simClassOf W.endOnQuot) :=
+      ∑ᶠ W : c.out.2.invtSubmodule,
+        f (simClassOf (c.out.2.restrict
+          (c.out.2.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) *
+          h (simClassOf (W.val.mapQ W.val c.out.2 (c.out.2.mem_invtSubmodule.mp W.property))) :=
   rfl
 
 /-- If `f` vanishes in dimensions below `m` and `h` in dimensions below `n`, then the induction
@@ -279,7 +272,7 @@ abbrev blockTriangularEnd (a : End k V) (b : End k V') (x : V' →ₗ[k] V) : V'
 
 /-- For finite `k`, an endomorphism of a finite-dimensional space has finitely many stable
 subspaces. -/
-instance fintypeStableSubspace [Finite k] : Fintype (StableSubspace g) :=
+instance [Finite k] : Fintype g.invtSubmodule :=
   have := @finite_of_finite k V
   .ofFinite _
 
@@ -289,37 +282,46 @@ instance fintypeLinearHom [Finite k] : Fintype (V →ₗ[k] V') := @.ofFinite _ 
 /-- If `p` is surjective with kernel `W` and intertwines `g` and `g'`, then `g` on `V / W` has the
 class of `g'`. -/
 lemma simClassOf_endOnQuot (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
-    (W : StableSubspace g) (h_surj : Surjective p) (h_ker : (W : Submodule k V) = p.ker) :
-    simClassOf W.endOnQuot = simClassOf g' := by
+    (W : g.invtSubmodule) (h_surj : Surjective p) (h_ker : (W : Submodule k V) = p.ker) :
+    simClassOf (W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property)) = simClassOf g' := by
   -- `p` induces an isomorphism `e : V ⧸ W ≃ V'`, which sends the class of `v` to `p v`.
   let e : (V ⧸ W.val) ≃ₗ[k] V' :=
     quotEquivOfEq W.val p.ker h_ker ≪≫ₗ p.quotKerEquivOfSurjective h_surj
   refine simClassOf_eq_of_equiv e fun x ↦ ?_
   induction x using Submodule.Quotient.induction_on with
-  | H v => simpa [e, StableSubspace.endOnQuot] using hp v
+  | H v =>
+    change e (Submodule.Quotient.mk (g v)) = g' (e (Submodule.Quotient.mk v))
+    simpa [e] using hp v
 
 /-- If `p` is injective with image `U` and intertwines `g` and `g'`, then `g'` on `U` has the class
 of `g`. -/
 lemma simClassOf_endOnSub (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
-    {U : StableSubspace g'} (h_inj : Injective p) (h_range : p.range = (U : Submodule k V')) :
-    simClassOf U.endOnSub = simClassOf g := by
+    {U : g'.invtSubmodule} (h_inj : Injective p) (h_range : p.range = (U : Submodule k V')) :
+    simClassOf (g'.restrict (g'.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property)) = simClassOf g := by
   -- `p` induces an isomorphism `e : V ≃ U`; on vectors, the intertwining is `hp`.
   let e : V ≃ₗ[k] U.val := ofInjective p h_inj ≪≫ₗ ofEq p.range U.val h_range
-  have he (x : V) : e (g x) = U.endOnSub (e x) := Subtype.ext (hp x)
+  have he (x : V) :
+      e (g x) = (g'.restrict (g'.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property)) (e x) :=
+    Subtype.ext (hp x)
   exact (simClassOf_eq_of_equiv e he).symm
 
 /-- For a `k`-linear map `p` intertwining `g` and `g'`, the preimage `p⁻¹(U)` of a `g'`-stable
 subspace `U`, as a `g`-stable subspace. -/
-def StableSubspace.comap (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
-    (U : StableSubspace g') : StableSubspace g :=
-  ⟨Submodule.comap p U, fun x hx ↦ by simpa [hp] using U.prop (p x) hx⟩
+def invtSubmoduleComap (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
+    (U : g'.invtSubmodule) : g.invtSubmodule :=
+  ⟨U.val.comap p, g.mem_invtSubmodule_iff_forall_mem_of_mem.mpr fun x hx ↦ by
+    change p (g x) ∈ U.val
+    rw [hp]
+    exact U.property hx⟩
 
 /-- For injective `p` intertwining `g` and `g'` and `U` in the image of `p`, `g` on `p⁻¹(U)` has
 the class of `g'` on `U`. -/
 @[simp]
 lemma simClassOf_endOnSub_comap (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
-    (h_ker : p.ker = ⊥) (U : StableSubspace g') (h_le : (U : Submodule k V') ≤ p.range) :
-    simClassOf (StableSubspace.comap p hp U).endOnSub = simClassOf U.endOnSub :=
+    (h_ker : p.ker = ⊥) (U : g'.invtSubmodule) (h_le : (U : Submodule k V') ≤ p.range) :
+    simClassOf (g.restrict
+      (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp (invtSubmoduleComap p hp U).property)) =
+        simClassOf (g'.restrict (g'.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property)) :=
   -- `p` restricts to an isomorphism `p⁻¹(U) ≃ U`; on vectors, the intertwining is `hp`.
   simClassOf_eq_of_equiv (comap_equiv_self_of_inj_of_le (ker_eq_bot.mp h_ker) h_le)
     fun x ↦ Subtype.ext (hp x)
@@ -328,38 +330,44 @@ open scoped Classical in
 /-- For `p` intertwining `g` and `g'`, the sum of `F` over the `g`-stable subspaces containing
 `ker p` equals the sum of `F (p⁻¹ W)` over the `g'`-stable subspaces `W` contained in the image of
 `p`. -/
-lemma StableSubspace.sum_comap [Finite k] (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
-    (F : StableSubspace g → ℂ) :
-    ∑ W : StableSubspace g with p.ker ≤ W.val, F W =
-      ∑ W : StableSubspace g' with W.val ≤ p.range, F (comap p hp W) := by
+lemma invtSubmodule_sum_comap [Finite k] (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
+    (F : g.invtSubmodule → ℂ) :
+    ∑ W : g.invtSubmodule with p.ker ≤ W.val, F W =
+      ∑ W : g'.invtSubmodule with W.val ≤ p.range, F (invtSubmoduleComap p hp W) := by
   -- Image and preimage under `p` are inverse bijections between the two index sets.
-  have h_map_stable (W : StableSubspace g) : ∀ y ∈ W.val.map p, g' y ∈ W.val.map p := by
+  have h_map_stable (W : g.invtSubmodule) : ∀ y ∈ W.val.map p, g' y ∈ W.val.map p := by
     rintro _ ⟨x, hx, rfl⟩
-    exact ⟨g x, W.prop x hx, hp x⟩
-  refine sum_nbij' (fun W ↦ ⟨W.val.map p, h_map_stable W⟩) (comap p hp) ?_ ?_ ?_ ?_ ?_
+    exact ⟨g x, W.property hx, hp x⟩
+  refine sum_nbij'
+    (fun W ↦ ⟨W.val.map p, g'.mem_invtSubmodule_iff_forall_mem_of_mem.mpr (h_map_stable W)⟩)
+    (invtSubmoduleComap p hp) ?_ ?_ ?_ ?_ ?_
   · -- The image of `W` lies in the range of `p`.
     simp [map_le_range]
   · -- The preimage of `U` contains `ker p`.
-    simp [comap, ker_le_comap]
+    simp [invtSubmoduleComap, ker_le_comap]
   · -- For `W` containing `ker p`, the preimage of the image of `W` is `W`.
-    simp +contextual [comap, comap_map_eq]
+    simp +contextual [invtSubmoduleComap, comap_map_eq]
   · -- For `U` in the range of `p`, the image of the preimage of `U` is `U`.
-    simp +contextual [comap, map_comap_eq]
+    simp +contextual [invtSubmoduleComap, map_comap_eq]
   · -- The summands match.
-    simp +contextual [comap, comap_map_eq]
+    simp +contextual [invtSubmoduleComap, comap_map_eq]
 
 /-- For surjective `p` intertwining `g` and `g'`, `g` on `V / p⁻¹(U)` has the class of `g'` on
 `V' / U`. -/
 @[simp]
 lemma simClassOf_endOnQuot_comap (p : V →ₗ[k] V') (hp : ∀ x : V, p (g x) = g' (p x))
-    (h_range : p.range = ⊤) (U : StableSubspace g') :
-    simClassOf (StableSubspace.comap p hp U).endOnQuot = simClassOf U.endOnQuot := by
+    (h_range : p.range = ⊤) (U : g'.invtSubmodule) :
+    simClassOf ((invtSubmoduleComap p hp U).val.mapQ (invtSubmoduleComap p hp U).val g
+      (g.mem_invtSubmodule.mp (invtSubmoduleComap p hp U).property)) =
+        simClassOf (U.val.mapQ U.val g' (g'.mem_invtSubmodule.mp U.property)) := by
   -- `p` followed by the quotient map is surjective with kernel `p⁻¹(U)`, and intertwines `g` with
   -- the map induced by `g'` on `V' ⧸ U`.
-  have h_comm (x : V) : (U.val.mkQ ∘ₗ p) (g x) = U.endOnQuot ((U.val.mkQ ∘ₗ p) x) := by
-    simp [hp, StableSubspace.endOnQuot]
-  have h_ker : (StableSubspace.comap p hp U).val = (U.val.mkQ ∘ₗ p).ker := by
-    simp [StableSubspace.comap, LinearMap.ker_comp]
+  have h_comm (x : V) : (U.val.mkQ ∘ₗ p) (g x) =
+      (U.val.mapQ U.val g' (g'.mem_invtSubmodule.mp U.property)) ((U.val.mkQ ∘ₗ p) x) := by
+    change Submodule.Quotient.mk (p (g x)) = Submodule.Quotient.mk (g' (p x))
+    rw [hp]
+  have h_ker : (invtSubmoduleComap p hp U).val = (U.val.mkQ ∘ₗ p).ker := by
+    simp [invtSubmoduleComap, LinearMap.ker_comp]
   exact simClassOf_endOnQuot (U.val.mkQ ∘ₗ p) h_comm _
     (U.val.mkQ_surjective.comp (LinearMap.range_eq_top.mp h_range)) h_ker
 
@@ -370,13 +378,18 @@ W, of f at g on W times h at g on V/W. -/
 @[local simp]
 lemma Hall.mul_simClassOf :
     (f * h) (simClassOf g) =
-      ∑ᶠ W : StableSubspace g, f (simClassOf W.endOnSub) * h (simClassOf W.endOnQuot) := by
+      ∑ᶠ W : g.invtSubmodule,
+        f (simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) *
+          h (simClassOf (W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property))) := by
   -- The product is defined through the chosen representative of `simClassOf g`; an isomorphism
   -- `e` intertwining it with `g` matches the stable subspaces and their classes.
   obtain ⟨e, he⟩ := exists_equiv_simClassOf_out g
   rw [Hall.mul_apply, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
-  simpa using
-    sum_comap e.toLinearMap he fun W ↦ f (simClassOf W.endOnSub) * h (simClassOf W.endOnQuot)
+  let a := (simClassOf g).out.2
+  simpa [a] using
+    invtSubmodule_sum_comap (g := a) (g' := g) e.toLinearMap he fun W ↦
+      f (simClassOf (a.restrict (a.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))) *
+        h (simClassOf (W.val.mapQ W.val a (a.mem_invtSubmodule.mp W.property)))
 
 /-- For a finite field `k`, a finite-dimensional quotient `A` of `k[X]` carries a linear form `L`
 for which the pairing `(x, y) ↦ L (x * y)` is nondegenerate. -/
@@ -427,18 +440,24 @@ instance : CommRing (Hall k) := by
   -- The laws of `0` and distributivity hold term by term; in `1 * a` only `W = ⊥` contributes,
   -- in `a * 1` only `W = ⊤`.
   any_goals solve
-    | simp [simClassOf_endOnQuot (g' := g) 1 _ ⟨⊥, _⟩ surjective_id rfl,
-        simClassOf_endOnSub (g := g) .id, finsum_eq_sum_of_fintype, injective_id, finrank_zero_iff,
+    | simp [simClassOf_endOnQuot (g' := g) 1 _ ⊥ surjective_id rfl,
+        finsum_eq_sum_of_fintype, finrank_zero_iff,
         subsingleton_iff_eq_bot, Subtype.coe_eq_iff, mul_add, sum_add_distrib, add_mul]
   · -- Associativity. Both sides are sums over chains `U ≤ W` of stable subspaces: those of `W`
     -- are those of the whole space below `W`, those of a quotient are those above its kernel.
-    have h_sums_sub (W : StableSubspace g) :=
-      sum_comap (g := W.endOnSub) W.val.subtype (congrFun rfl)
-    have h_sums_quot (W : StableSubspace g) :=
-      sum_comap (g := g) (g' := W.endOnQuot) W.val.mkQ (by aesop)
+    have h_sums_sub (W : g.invtSubmodule) :=
+      invtSubmodule_sum_comap
+        (g := g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property))
+        W.val.subtype (congrFun rfl)
+    have h_sums_quot (W : g.invtSubmodule) :=
+      invtSubmodule_sum_comap (g := g)
+        (g' := W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property)) W.val.mkQ (fun _ ↦ rfl)
     simp_all [mul_assoc, sum_comm, sum_filter, finsum_eq_sum_of_fintype, sum_mul, mul_sum]
     -- For `U ≤ W`, the quotient of `W` by `U` is the image of `W` in the quotient by `U`.
     congr!
+    all_goals try solve
+      | apply simClassOf_endOnQuot_comap
+        exact range_eq_top.mpr (mkQ_surjective _)
     apply simClassOf_endOnQuot ((mkQ _).submoduleComap _) ?h_comm _ ?h_surj
     case h_comm => tauto
     case h_surj =>
@@ -446,27 +465,48 @@ instance : CommRing (Hall k) := by
       tauto
     simp [submoduleComap, ker_restrict]
     rfl
+  · -- For the right unit, the quotient has dimension zero exactly at the top subspace.
+    have h_dim (W : g.invtSubmodule) : finrank k (_ ⧸ W.val) = 0 ↔ W = ⊤ := by
+      rw [Submodule.finrank_quotient, Nat.sub_eq_zero_iff_le]
+      refine ⟨fun h ↦ Subtype.ext (eq_top_of_finrank_eq ((finrank_le _).antisymm h)), ?_⟩
+      rintro rfl
+      exact (finrank_top k _).ge
+    have h_top : simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp
+        (⊤ : g.invtSubmodule).property)) = simClassOf g :=
+      simClassOf_eq_of_equiv topEquiv fun _ ↦ rfl
+    simp only [Hall.mul_simClassOf, finsum_eq_sum_of_fintype, Hall.one_apply, dim_simClassOf,
+      h_dim, mul_ite, mul_one, mul_zero, sum_ite_eq', mem_univ, ite_true, h_top]
   · -- Commutativity. Replace `g` by its transpose on the right. Taking annihilators matches the
     -- stable subspaces of `g` and of its transpose, and exchanges restriction and quotient up to
     -- transposition.
     nth_rw 2 [simClassOf_eq_dualMap]
     rw [Hall.mul_simClassOf, Hall.mul_simClassOf, finsum_eq_sum_of_fintype,
       finsum_eq_sum_of_fintype]
-    refine sum_nbij' (⟨dualAnnihilator ·, by aesop⟩)
-      (⟨dualCoannihilator ·, by grind [mem_dualCoannihilator, g.dualMap_apply]⟩) ?_ ?_ ?_ ?_ ?_
-    all_goals simp_intro W [Subspace.dualCoannihilator_dualAnnihilator_eq]
-    rw [simClassOf_eq_dualMap, mul_comm, simClassOf_eq_dualMap,
-      simClassOf_endOnSub W.val.mkQ.dualMap, simClassOf_endOnQuot W.val.subtype.dualMap]
-    · -- The transpose of the inclusion of `W` intertwines the transposes.
-      aesop
-    · exact dualMap_surjective_of_injective (Submodule.injective_subtype _)
-    · -- The kernel of the transposed inclusion is the annihilator of `W`.
-      aesop
-    · -- The transpose of the quotient map intertwines the transposes.
-      aesop
-    · exact dualMap_injective_of_surjective (mkQ_surjective _)
-    · -- The image of the transposed quotient map is the annihilator of `W`.
-      aesop (add simp [range_dualMap_mkQ_eq])
+    let annihilator (U : g.invtSubmodule) : Module.End.invtSubmodule g.dualMap :=
+      ⟨U.val.dualAnnihilator, (Module.End.mem_invtSubmodule_iff_forall_mem_of_mem g.dualMap).mpr
+        fun φ hφ ↦ (U.val.mem_dualAnnihilator _).mpr fun v hv ↦
+          (U.val.mem_dualAnnihilator φ).mp hφ _ (U.property hv)⟩
+    let coannihilator (U : Module.End.invtSubmodule g.dualMap) : g.invtSubmodule :=
+      ⟨U.val.dualCoannihilator, g.mem_invtSubmodule_iff_forall_mem_of_mem.mpr
+        fun v hv ↦ (mem_dualCoannihilator _).mpr fun φ hφ ↦
+          (mem_dualCoannihilator v).mp hv _ (U.property hφ)⟩
+    refine sum_nbij' annihilator coannihilator ?_ ?_ ?_ ?_ ?_
+    all_goals simp_intro W [annihilator, coannihilator, Subspace.dualCoannihilator_dualAnnihilator_eq]
+    let U := annihilator W
+    have h_sub :
+        simClassOf (g.dualMap.restrict
+          ((Module.End.mem_invtSubmodule_iff_forall_mem_of_mem g.dualMap).mp U.property)) =
+          simClassOf (W.val.mapQ W.val g (g.mem_invtSubmodule.mp W.property)).dualMap :=
+      simClassOf_endOnSub (g' := g.dualMap) (U := U) W.val.mkQ.dualMap (fun _ ↦ rfl)
+        (dualMap_injective_of_surjective (mkQ_surjective _)) (range_dualMap_mkQ_eq _)
+    have h_quot :
+        simClassOf (U.val.mapQ U.val g.dualMap
+          ((Module.End.mem_invtSubmodule g.dualMap).mp U.property)) =
+          simClassOf (g.restrict (g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property)).dualMap :=
+      simClassOf_endOnQuot (g := g.dualMap) W.val.subtype.dualMap (fun _ ↦ rfl) U
+        (dualMap_surjective_of_injective (Submodule.injective_subtype _)) rfl
+    dsimp only [U, annihilator] at h_sub h_quot
+    rw [simClassOf_eq_dualMap, mul_comm, simClassOf_eq_dualMap, h_sub, h_quot]
 
 /-! ### The constant function 1 is a unit -/
 
@@ -578,7 +618,7 @@ end CoproductDefs
 
 section MackeyFormula
 
-open Module Submodule.Quotient StableSubspace Free LinearMap Fintype QuotientAddGroup
+open Module Submodule.Quotient Free LinearMap Fintype QuotientAddGroup
 
 variable {k V W : Type*} [Field k] [Finite k] [AddCommGroup V] [Module k V] [Module.Finite k V]
   [AddCommGroup W] [Module k W] [Module.Finite k W]
@@ -614,16 +654,22 @@ lemma exists_restrict_eq_and_mapQ_eq {A : Submodule k V} {B : Submodule k W} (α
 
 /-- The right side of Mackey's formula written out: a sum over the pairs `P = (A, B)` of stable
 subspaces of `a` and `b` of the mean, over the maps `B → A` and `W ⧸ B → V ⧸ A`, of `F` at the block
-map `blockTriangularEnd` on `B × A` of the restrictions `endOnSub` of `a`, `b`, times `H` at the
-block map on the quotients of the induced maps `endOnQuot`. -/
+map `blockTriangularEnd` on `B × A` of the restrictions of `a`, `b`, times `H` at the
+block map on the quotients of the induced maps. -/
 private lemma sum_blockAverage_mul_blockAverage_eq :
-    ∑ A : StableSubspace a,
-        (F.blockAverage (simClassOf A.endOnSub) * H.blockAverage (simClassOf A.endOnQuot))
-          (simClassOf b) =
-      ∑ P : StableSubspace a × StableSubspace b,
+    ∑ A : a.invtSubmodule,
+        (F.blockAverage (simClassOf
+          (a.restrict (a.mem_invtSubmodule_iff_forall_mem_of_mem.mp A.property))) *
+          H.blockAverage (simClassOf (A.val.mapQ A.val a (a.mem_invtSubmodule.mp A.property))))
+            (simClassOf b) =
+      ∑ P : a.invtSubmodule × b.invtSubmodule,
         (∑ z : (P.2.1 →ₗ[k] P.1.1) × (W ⧸ P.2.1 →ₗ[k] V ⧸ P.1.1),
-          F (simClassOf (blockTriangularEnd P.1.endOnSub P.2.endOnSub z.1)) *
-            H (simClassOf (blockTriangularEnd P.1.endOnQuot P.2.endOnQuot z.2))) /
+          F (simClassOf (blockTriangularEnd
+            (a.restrict (a.mem_invtSubmodule_iff_forall_mem_of_mem.mp P.1.property))
+            (b.restrict (b.mem_invtSubmodule_iff_forall_mem_of_mem.mp P.2.property)) z.1)) *
+            H (simClassOf (blockTriangularEnd
+              (P.1.val.mapQ P.1.val a (a.mem_invtSubmodule.mp P.1.property))
+              (P.2.val.mapQ P.2.val b (b.mem_invtSubmodule.mp P.2.property)) z.2))) /
           ((Fintype.card (P.2.1 →ₗ[k] P.1.1) * Fintype.card (W ⧸ P.2.1 →ₗ[k] V ⧸ P.1.1) : ℕ) :
             ℂ) := by
   -- Expand the Hall product and the two block averages, and multiply the two means.
@@ -633,30 +679,38 @@ private lemma sum_blockAverage_mul_blockAverage_eq :
 /-- Mackey formula for the block averaging map δ = `FiniteGL.Hall.blockAverage`, where δF(x, y) averages
 `F` over block upper triangular endomorphisms with diagonal blocks x, y and arbitrary off-diagonal
 block. The claim is that δ(F * H) at the classes of `a` and `b` equals a sum over the `a`-stable
-subspaces `A`, with `A.endOnSub` and `A.endOnQuot` the maps `a` induces on `A` and on `V ⧸ A`. Each
-term is the Hall product of the functions δF(class of `A.endOnSub`, ·) and δH(class of
-`A.endOnQuot`, ·), taken in the second variable and evaluated at the class of `b`. -/
+subspaces `A`. Each term is the Hall product of the block averages of `F` at the restriction
+of `a` to `A` and of `H` at the induced endomorphism of `V ⧸ A`. The product is taken in the
+second variable and evaluated at the class of `b`. -/
 lemma blockAverage_mul :
     (F * H).blockAverage (simClassOf a) (simClassOf b) =
-      ∑ A : StableSubspace a,
-        (F.blockAverage (simClassOf A.endOnSub) * H.blockAverage (simClassOf A.endOnQuot))
-          (simClassOf b) := by
+      ∑ A : a.invtSubmodule,
+        (F.blockAverage (simClassOf
+          (a.restrict (a.mem_invtSubmodule_iff_forall_mem_of_mem.mp A.property))) *
+          H.blockAverage (simClassOf (A.val.mapQ A.val a (a.mem_invtSubmodule.mp A.property))))
+            (simClassOf b) := by
   classical
   -- The left side sums over pairs `(x, U)` with `U` stable under `blockTriangularEnd a b x`. Such a
   -- `U` is the preimage of a product `B × A` of stable subspaces under a shear
   -- `(w, v) ↦ (w, v + s w)`. Here `s` is unique modulo the space `S (A, B)` of maps taking `B` into
   -- `A`, which contains `y = x - (a s - s b)`. So `φ` parametrises the pairs by `(A, B)`, `y` and
   -- the class of `s`.
-  let S (P : StableSubspace a × StableSubspace b) : Submodule k (W →ₗ[k] V) :=
+  let S (P : a.invtSubmodule × b.invtSubmodule) : Submodule k (W →ₗ[k] V) :=
     P.snd.val.compatibleMaps P.fst.val
-  let φ : (Σ P : StableSubspace a × StableSubspace b, S P × ((W →ₗ[k] V) ⧸ S P)) →
-      Σ x : W →ₗ[k] V, StableSubspace (blockTriangularEnd a b x)
+  let φ : (Σ P : a.invtSubmodule × b.invtSubmodule, S P × ((W →ₗ[k] V) ⧸ S P)) →
+      Σ x : W →ₗ[k] V, Module.End.invtSubmodule (blockTriangularEnd a b x)
     | ⟨⟨A, B⟩, y, s⟩ => ⟨a ∘ₗ s.out - s.out ∘ₗ b + y,
-      comap (LinearEquiv.skewProd 1 1 s.out).1 (g' := blockTriangularEnd a b y) (by simp; grind)
-        ⟨.prod B A, by aesop⟩⟩
-  have mem_φ (P : StableSubspace a × StableSubspace b) (y : S P) (s : (W →ₗ[k] V) ⧸ S P) (w : W)
+      invtSubmoduleComap (LinearEquiv.skewProd 1 1 s.out).1 (g' := blockTriangularEnd a b y) (by simp; grind)
+        ⟨B.val.prod A.val, by
+          intro z hz
+          obtain ⟨hw, hv⟩ := Submodule.mem_prod.mp hz
+          have hw' := b.mem_invtSubmodule_iff_forall_mem_of_mem.mp B.property z.1 hw
+          have hv' := a.mem_invtSubmodule_iff_forall_mem_of_mem.mp A.property z.2 hv
+          exact Submodule.mem_prod.mpr ⟨by simpa using hw', by
+            simpa using A.val.add_mem (y.property hw) hv'⟩⟩⟩
+  have mem_φ (P : a.invtSubmodule × b.invtSubmodule) (y : S P) (s : (W →ₗ[k] V) ⧸ S P) (w : W)
       (v : V) : (w, v) ∈ (φ ⟨P, y, s⟩).snd.val ↔ w ∈ P.snd.val ∧ v + s.out w ∈ P.fst.val := by
-    simp [φ, comap]
+    simp [φ, invtSubmoduleComap]
   have φ_inj : φ.Injective := by
     rintro ⟨⟨A, B⟩, y, s⟩ ⟨⟨A', B'⟩, y', s'⟩ h
     obtain ⟨hx, hU⟩ := Sigma.subtype_ext_iff.1 h
@@ -681,9 +735,9 @@ lemma blockAverage_mul :
     rintro ⟨x, U⟩
     -- `A` is the preimage of `U` under `inr` and `B` the first projection of `U`; the map `t`
     -- into `U` extends a section of `U → B`, and `s` is the class of minus its second component.
-    let A : StableSubspace a := U.comap (inr ..) (by simp)
-    let B : StableSubspace b := ⟨U.1.map (fst ..), fun _ ⟨z, hz, h_fst⟩ ↦
-      ⟨blockTriangularEnd a b x z, U.2 z hz, by simp [← h_fst]⟩⟩
+    let A : a.invtSubmodule := invtSubmoduleComap (inr ..) (by simp) U
+    let B : b.invtSubmodule := ⟨U.1.map (fst ..), fun _ ⟨z, hz, h_fst⟩ ↦
+      ⟨blockTriangularEnd a b x z, U.property hz, by simp [← h_fst]⟩⟩
     obtain ⟨r, hr⟩ := projective_lifting_property _ .id ((fst ..).submoduleMap_surjective U.1)
     obtain ⟨t, rfl⟩ := r.exists_extend
     have t_fst (w : W) (hw : w ∈ B.1) : (t w).val.fst = w := congr($hr ⟨w, hw⟩)
@@ -698,7 +752,7 @@ lemma blockAverage_mul :
       rw [h_A_mem]
       simpa using U.1.sub_mem_iff_left (x := (w, v)) (graph_mem w hw)
     have hy : x - (a ∘ₗ s.out - s.out ∘ₗ b) ∈ S (A, B) := fun w hw ↦ by
-      simpa [sub_add, ← sub_eq_add_neg] using ((mem_U _ _).mpr (U.2 _ (graph_mem w hw))).right
+      simpa [sub_add, ← sub_eq_add_neg] using ((mem_U _ _).mpr (U.property (graph_mem w hw))).right
     -- `(A, B)`, `y` and `s` give back the map `x`, and by `mem_U` the subspace `U`.
     let y : S (A, B) := ⟨x - (a ∘ₗ s.out - s.out ∘ₗ b), hy⟩
     refine ⟨⟨(A, B), y, s⟩, Sigma.subtype_ext ?_ ?_⟩
@@ -707,7 +761,10 @@ lemma blockAverage_mul :
   have φ_bij : φ.Bijective := ⟨φ_inj, φ_surj⟩
   -- The left side is the sum over the pairs `(x, U)`, reindexed by `φ`, divided by `#(W → V)`.
   have h_lhs : (F * H).blockAverage (simClassOf a) (simClassOf b) =
-      (∑ i, F (simClassOf (φ i).2.endOnSub) * H (simClassOf (φ i).2.endOnQuot)) /
+      (∑ i, let d : End k (W × V) := blockTriangularEnd a b (φ i).1
+            let U := (φ i).2
+            F (simClassOf (d.restrict (d.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property))) *
+              H (simClassOf (U.val.mapQ U.val d (d.mem_invtSubmodule.mp U.property)))) /
         (Fintype.card (W →ₗ[k] V) : ℂ) := by
     simp [mul_simClassOf, blockAverage_simClassOf, finMean_eq, finsum_eq_sum_of_fintype,
       ← sum_sigma', ← φ_bij.sum_comp]
@@ -735,7 +792,7 @@ lemma blockAverage_mul :
   rw [simClassOf_endOnSub_comap, simClassOf_endOnQuot_comap,
       simClassOf_endOnSub (B.subtype.prodMap A.subtype),
       simClassOf_endOnQuot (B.mkQ.prodMap A.mkQ)] <;>
-    simp [induced, endOnSub, endOnQuot, ← ker_eq_bot, ← range_eq_top]
+    simp [induced, Submodule.mapQ, ← ker_eq_bot, ← range_eq_top]
 
 /-- If the class `o` has dimension `0`, the block average of `F` at `(o, a)` and at `(a, o)` is
 `F a`. -/
@@ -754,20 +811,26 @@ lemma blockAverage_of_dim_eq_zero {o : SimClass k} (h_dim : o.dim = 0) (a : SimC
 omit [Finite k] in
 /-- For an `a`-stable subspace `U`, the characteristic polynomial of `a` is the product of those of
 its restriction to `U` and of the induced map on `V ⧸ U`. -/
-lemma charpoly_endOnSub_mul_endOnQuot (U : StableSubspace a) :
-    U.endOnSub.charpoly * U.endOnQuot.charpoly = a.charpoly := by
+lemma charpoly_endOnSub_mul_endOnQuot (U : a.invtSubmodule) :
+    (a.restrict (a.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property)).charpoly *
+      (U.val.mapQ U.val a (a.mem_invtSubmodule.mp U.property)).charpoly = a.charpoly := by
   -- In a basis of `V` made of a basis of `U` and lifts of a basis of `V ⧸ U`, the matrix of `a`
-  -- is block upper triangular, with the matrices of `U.endOnSub` and `U.endOnQuot` on the diagonal.
+  -- is block upper triangular, with the restriction and quotient matrices on the diagonal.
   let bU := chooseBasis k U.1
   let bQ := chooseBasis k (V ⧸ U.1)
   let M := toMatrix (bU.sumQuot bQ) (bU.sumQuot bQ) a
   have h_block :
-      M = .fromBlocks (toMatrix bU bU U.endOnSub) M.toBlocks₁₂ 0 (toMatrix bQ bQ U.endOnQuot) := by
+      M = .fromBlocks
+        (toMatrix bU bU (a.restrict (a.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property)))
+        M.toBlocks₁₂ 0 (toMatrix bQ bQ (U.val.mapQ U.val a (a.mem_invtSubmodule.mp U.property))) := by
     -- For the lower right block, `bQ j` is the class of the lifted basis vector. (Without
     -- `-Basis.sumQuot_inr` the reversed rewrite loops.)
+    have h_stable : ∀ x ∈ U.val, a x ∈ U.val :=
+      a.mem_invtSubmodule_iff_forall_mem_of_mem.mp U.property
     ext (i | i) (j | j) <;>
-      simp [M, U.2, endOnSub, restrict_apply, (mk_eq_zero _).2, Matrix.toBlocks₁₂, endOnQuot,
+      simp [M, h_stable, LinearMap.restrict, (mk_eq_zero _).2, Matrix.toBlocks₁₂, Submodule.mapQ,
         ← Basis.sumQuot_inr bU bQ, -Basis.sumQuot_inr, toMatrix_apply]
+    rfl
   have h_charpoly : a.charpoly = M.charpoly := (charpoly_toMatrix a _).symm
   rw [h_charpoly, h_block, Matrix.charpoly_fromBlocks_zero₂₁, charpoly_toMatrix, charpoly_toMatrix]
 
@@ -782,7 +845,7 @@ end MackeyFormula
 
 section InductionMean
 
-open Module Pointwise LinearMap GeneralLinearGroup StableSubspace Submodule Finset MulAction
+open Module Pointwise LinearMap GeneralLinearGroup Submodule Finset MulAction
 
 attribute [local instance low] Fintype.ofFinite
 
@@ -840,16 +903,22 @@ lemma rankInner_mul_eq_sum_skew :
     exact sum_congr image_d (by simp [field])
   rw [Nat.sum_antidiagonal_eq_sum_range_succ_mk, rankInner, finMean_eq, sum_dim]
   -- Expanding the product, the left side is a sum over the pairs `(g, U)`.
-  suffices h_pairs : (∑ x : Σ g : (End k (Fin n → k))ˣ, StableSubspace g.1,
-        starRingEnd ℂ (A (simClassOf x.2.endOnSub)) * starRingEnd ℂ (B (simClassOf x.2.endOnQuot)) *
+  suffices h_pairs : (∑ x : Σ g : (End k (Fin n → k))ˣ, g.1.invtSubmodule,
+        starRingEnd ℂ (A (simClassOf (x.1.val.restrict
+          (x.1.val.mem_invtSubmodule_iff_forall_mem_of_mem.mp x.2.property)))) *
+          starRingEnd ℂ (B (simClassOf (x.2.val.mapQ x.2.val x.1.val
+            (x.1.val.mem_invtSubmodule.mp x.2.property)))) *
           X (simClassOf x.1.1)) / (Fintype.card (End k (Fin n → k))ˣ : ℂ) =
       ∑ U, rankInner (d U) A (skew (n - d U) B X) / (#{Y | d Y = d U} : ℂ) by
     simpa [mul_simClassOf, sum_mul, sum_sigma', finsum_eq_sum_of_fintype] using h_pairs
   -- Reindex the pairs `(g, U)` by `U` first, then `g` in its stabiliser.
   let pairs : (Σ U : Submodule k (Fin n → k), stabilizer (End k (Fin n → k))ˣ U) ≃
-      Σ g : (End k (Fin n → k))ˣ, StableSubspace g.1 :=
+      Σ g : (End k (Fin n → k))ˣ, g.1.invtSubmodule :=
     { toFun x := ⟨x.snd, x.fst, map_le_iff_le_comap.1 x.snd.property.le⟩
-      invFun y := ⟨y.snd.val, y.fst, smul_eq y.fst y.snd.property rfl⟩ }
+      invFun y := ⟨y.snd.val, y.fst,
+        smul_eq y.fst (y.fst.val.mem_invtSubmodule_iff_forall_mem_of_mem.mp y.snd.property) rfl⟩
+      left_inv := fun ⟨_, _⟩ ↦ rfl
+      right_inv := fun ⟨_, _⟩ ↦ rfl }
   rw [← pairs.sum_comp, Fintype.sum_sigma, sum_div]
   congr with U
   -- The orbit of `U` consists of the subspaces of the same dimension.
@@ -892,11 +961,18 @@ lemma rankInner_mul_eq_sum_skew :
   -- For the element with blocks `a`, `b`, `x`, the restriction to `U` is `a`, the map on the
   -- quotient is similar to `b`, and the whole map to `blockTriangularEnd a b x`.
   have h_sub (a : (End k U)ˣ) (b : (End k Z)ˣ) (x : Z →ₗ[k] U) :
-      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).2.endOnSub = simClassOf a.1 := by
+      let pair := pairs ⟨U, blocks (a, b, x)⟩
+      let f := pair.1.val
+      simClassOf (f.restrict (f.mem_invtSubmodule_iff_forall_mem_of_mem.mp pair.2.property)) =
+        simClassOf a.1 := by
+    dsimp only
     refine congrArg simClassOf (LinearMap.ext fun u ↦ Subtype.ext ?_)
-    simp [pairs, blocks, ↓Equiv.coe_fn_mk, e, endOnSub]
+    simp [pairs, blocks, ↓Equiv.coe_fn_mk, e, LinearMap.restrict_apply]
   have h_quot (a : (End k U)ˣ) (b : (End k Z)ˣ) (x : Z →ₗ[k] U) :
-      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).2.endOnQuot = simClassOf b.1 :=
+      let pair := pairs ⟨U, blocks (a, b, x)⟩
+      let f := pair.1.val
+      simClassOf (pair.2.val.mapQ pair.2.val f (f.mem_invtSubmodule.mp pair.2.property)) =
+        simClassOf b.1 :=
     simClassOf_endOnQuot _ (by simp [pairs, blocks, ↓Equiv.coe_fn_mk, e]) _
       (projectionOnto_surjective hZ.symm) (by simp [pairs, ↓Equiv.coe_fn_mk])
   have h_whole (a : (End k U)ˣ) (b : (End k Z)ˣ) (x : Z →ₗ[k] U) :
@@ -1011,8 +1087,8 @@ lemma skew_mul : skew d c (F * H) = skew d c F * H + F * skew d c H := by
     ← sum_add_distrib]
   simp only [blockAverage_mul, mul_sum, finMean_sum]
   -- The terms at `W` agree by `rankInner_mul_of_isCuspidal` for
-  -- `F.blockAverage (simClassOf W.endOnSub)` and `H.blockAverage (simClassOf W.endOnQuot)`, whose
-  -- values at the zero space are `F (simClassOf W.endOnSub)` and `H (simClassOf W.endOnQuot)`.
+  -- the block averages of `F` and `H` at the classes of the restriction and quotient.
+  -- Their values at the zero space are the corresponding values of `F` and `H`.
   refine sum_congr rfl fun W _ ↦ (rankInner_mul_of_isCuspidal hc hd).trans ?_
   simp [rankInner, blockAverage_of_dim_eq_zero]
 

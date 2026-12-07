@@ -295,7 +295,7 @@ namespace relFreeAb
 def map : relFreeAb U' ⟶ relFreeAb U :=
   abCoker.desc (freeAb.map u ≫ π U) (freeAb.hom_ext fun A x ↦ mk_eq_zero (U := U) (h' A x.2))
 
-lemma π_map : π U' ≫ map u h' = freeAb.map u ≫ π U := rfl
+@[simp] lemma π_map : π U' ≫ map u h' = freeAb.map u ≫ π U := rfl
 
 @[simp]
 lemma map_comp_map : map v h ≫ map u h' = map (v ≫ u) (by tauto) := hom_ext

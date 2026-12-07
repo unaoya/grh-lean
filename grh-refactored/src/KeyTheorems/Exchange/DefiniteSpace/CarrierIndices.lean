@@ -64,25 +64,6 @@ def carrierSplittingEquiv {R : Type*} {r : ℕ} (rowNumber : R ≃ Fin r)
     _ ≃ R ⊕ PadIndex m j ⊕ FlatIndex m ⊕ (R ⊕ Fin tail) := sumAssoc ..
     _ ≃ R ⊕ Fin total := sumCongr (Equiv.refl _) numberTail
 
-/-- Number the second factor's original rows first, by exchanging the two blocks indexed by
-the original rows before applying `carrierSplittingEquiv`. -/
-def carrierSplittingSecondRowsFirst {R : Type*} {r : ℕ} (rowNumber : R ≃ Fin r)
-    (m j tail total : ℕ)
-    (h : (j + (2 * m + (m - j))) + ((6 * m + 1) + (r + tail)) = total) :
-    FirstFactorIndex R m j ⊕ (R ⊕ Fin tail) ≃ R ⊕ Fin total :=
-  let moveRows : FirstFactorIndex R m j ⊕ (R ⊕ Fin tail) ≃
-      (R ⊕ R) ⊕ (PadIndex m j ⊕ FlatIndex m) ⊕ Fin tail :=
-    (sumCongr (sumAssoc ..) (Equiv.refl _)).trans (sumSumSumComm ..)
-  moveRows.trans <| (sumCongr (sumComm R R) (Equiv.refl _)).trans <|
-    moveRows.symm.trans (carrierSplittingEquiv rowNumber m j tail total h)
-
-/-- The original rows of the second factor land in the first block. -/
-theorem carrierSplittingSecondRowsFirst_apply_row {R : Type*} {r : ℕ}
-    (rowNumber : R ≃ Fin r) (m j tail total : ℕ)
-    (h : (j + (2 * m + (m - j))) + ((6 * m + 1) + (r + tail)) = total) (i : R) :
-    carrierSplittingSecondRowsFirst rowNumber m j tail total h (.inr (.inl i)) = .inl i :=
-  rfl
-
 /-- Extend the original signs by `-1` on the first padding block and `1` on the second.
 Formerly `AdmissibleData.padSigns`. -/
 abbrev padSigns {R : Type*} (m j : ℕ) (s : R → ℤˣ) : R ⊕ PadIndex m j → ℤˣ :=
@@ -92,15 +73,15 @@ theorem padSigns_eq_sum {R : Type*} (m j : ℕ) (s : R → ℤˣ) :
     padSigns m j s = s ⊕ᵥ (-1 ⊕ᵥ 1) :=
   rfl
 
-theorem padSigns_inl {R : Type*} (m j : ℕ) (s : R → ℤˣ) (a : R) :
+@[simp] theorem padSigns_inl {R : Type*} (m j : ℕ) (s : R → ℤˣ) (a : R) :
     padSigns m j s (.inl a) = s a :=
   rfl
 
-theorem padSigns_inr_inl {R : Type*} (m j : ℕ) (s : R → ℤˣ) (a : Fin j) :
+@[simp] theorem padSigns_inr_inl {R : Type*} (m j : ℕ) (s : R → ℤˣ) (a : Fin j) :
     padSigns m j s (.inr (.inl a)) = -1 :=
   rfl
 
-theorem padSigns_inr_inr {R : Type*} (m j : ℕ) (s : R → ℤˣ)
+@[simp] theorem padSigns_inr_inr {R : Type*} (m j : ℕ) (s : R → ℤˣ)
     (a : Fin (2 * m + (m - j))) : padSigns m j s (.inr (.inr a)) = 1 :=
   rfl
 
@@ -166,7 +147,7 @@ theorem signedBasisEquiv_apply_pos {R : Type*} {r m j positive : ℕ}
       regroupEquiv R m j (.inl (number.symm ⟨i, by omega⟩)) := by
   rfl
 
-theorem signedBasisEquiv_apply_added {R : Type*} {r m j positive : ℕ}
+@[simp] theorem signedBasisEquiv_apply_added {R : Type*} {r m j positive : ℕ}
     (number : R ≃ Fin r) (hj : j ≤ m) (hr : r + j = positive + m) (i : AddedIndex m j) :
     signedBasisEquiv number m j positive hj hr (.inl (.inr i)) =
       regroupEquiv R m j (.inr (.inr i)) := by

@@ -127,17 +127,6 @@ lemma orthogonalCoordinates_spec [Fintype τ] [StarRing A] {J : GL π A} {F : Ma
   simpa [← mulVec_mulVec, B, B', P, Q, h_herm, hv, Matrix.mul_assoc, fromCols_mul_fromRows,
     Matrix.mul_add, add_mulVec, neg_mulVec, sub_eq_add_neg] using h_apply
 
-/-- Let `J` be hermitian and invertible, and let `F` and `n` be left invertible, with the columns of
-`F` orthogonal to those of `n` for `J` and as many columns in all as `J` has rows. Then a vector
-orthogonal to the columns of `n` is a combination of the columns of `F`. -/
-lemma exists_mulVec_eq_of_orthogonal [Fintype τ] [StarRing A] {J : GL π A} {F : Matrix π σ A}
-    {n : Matrix π τ A} (h_herm : J.valᴴ = J.val) (hF : HasLeftInv F) (hn : HasLeftInv n)
-    (hFn : Fᴴ * J.val * n = 0) (hπ : card π = card σ + card τ) {v : π → A}
-    (hv : nᴴ *ᵥ J.val *ᵥ v = 0) :
-    ∃ w : σ → A, F *ᵥ w = v := by
-  obtain ⟨r, hrF⟩ := hF
-  obtain ⟨l, hln⟩ := hn
-  exact ⟨orthogonalCoordinates J r v, orthogonalCoordinates_spec h_herm hrF hln hFn hπ hv⟩
 
 variable [Fintype τ]
 

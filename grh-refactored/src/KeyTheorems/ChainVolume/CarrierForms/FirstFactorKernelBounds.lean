@@ -30,9 +30,7 @@ open ThetaLift
 
 open Exchange
 
-open Exchange
-
-open ThetaLift.Rows Rows ThetaLift.Rows
+open Rows ThetaLift.Rows
 
 open _root_.Exchange (CarrierIndex FlatIndex FirstFactorIndex AddedIndex firstFactorChar)
 
@@ -51,7 +49,6 @@ end ThetaLift
 
 namespace ThetaLift
 namespace Rows
-open ThetaLift.Rows
 open ThetaLift.Rows Rows
 
 open Matrix
@@ -86,7 +83,6 @@ end ThetaLift
 
 namespace ThetaLift
 namespace Rows
-open ThetaLift.Rows
 open ThetaLift.Rows Rows
 
 open NumberField (InfinitePlace)
@@ -224,7 +220,6 @@ lemma _root_.AutomorphicForm.Rows.weylNormSq_smul_stdClassSum_stdClassSum_le
 
 namespace ThetaLift
 namespace Rows
-open ThetaLift.Rows
 open ThetaLift.Rows Rows
 
 open NumberField (InfinitePlace)
@@ -283,7 +278,6 @@ end ThetaLift
 
 namespace ChainVolume
 section  -- declarations of `AdmissibleData`
-open AdmissibleData
 open AdmissibleData
 
 open Real Matrix Finset Rows MvPolynomial Ideal ComplexConjugate Sum Fintype NeZero RingHom

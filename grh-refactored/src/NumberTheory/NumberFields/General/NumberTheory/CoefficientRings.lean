@@ -22,7 +22,7 @@ integer ring, a comparison of length with cardinality.
 Three imported notions occur in the statements:
 
 * `NumberFields.ThePrime ℓ`: the class saying that ℓ is prime, which fixes the prime ℓ in scope;
-* `NumberFields.DVR O`: O is an integral domain and a discrete valuation ring;
+* `IsDomain O` and `IsDiscreteValuationRing O`: O is an integral domain and a discrete valuation ring;
 * `NumberFields.PadicIntegerRing R ℓ`: R is a discrete valuation ring of characteristic 0, finite and free
   over ℤ_ℓ, with finite quotients by nonzero ideals.
 -/
@@ -182,15 +182,6 @@ lemma CoeffRing.dvd_iff_norm_le (x y : ↑O) : x ∣ y ↔ ‖y.val‖ ≤ ‖x.
     have h_quot : y.val / x.val ∈ O.val := (hK _).mpr ⟨h_norm, div_mem (h_mem y) (h_mem x)⟩
     have h_zero (hx : x.val = 0) : y.val = 0 := by simpa [hx] using h_le
     exact ⟨⟨y.val / x.val, h_quot⟩, Subtype.ext (mul_div_cancel_of_imp' h_zero).symm⟩
-
-/-- A coefficient ring O is a discrete valuation ring (`NumberFields.DVR O`: a domain and a DVR): it is a
-Noetherian valuation ring, and it is not a field. -/
-instance : DVR O :=
-  have : IsNoetherianRing O := .of_finite ℤ_[ℓ] O
-  have h_total (x y : ↑O) : x ∣ y ∨ y ∣ x := by simp [CoeffRing.dvd_iff_norm_le, le_total]
-  have : ValuationRing O := ValuationRing.iff_dvd_total.2 ⟨h_total⟩
-  -- the maximal ideal of `O` lies over that of `ℤ_[ℓ]`, which is not zero
-  { not_a_field' := Ideal.ne_bot_of_liesOver_of_ne_bot (not_a_field ℤ_[ℓ]) _ }
 
 /-- A coefficient ring is a discrete valuation ring in the sense of Mathlib. -/
 instance CoeffRing.instIsDiscreteValuationRing : IsDiscreteValuationRing O :=

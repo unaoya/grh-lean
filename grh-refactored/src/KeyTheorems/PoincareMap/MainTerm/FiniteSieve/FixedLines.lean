@@ -633,10 +633,16 @@ lemma IsFillingData.massIntegral_pi_eq (h : S.IsFillingData T F)
     exact ((h_emb.measurable.measurePreserving _).of_semiconj h_right
       (fun y ↦ map_mul (S.toFibers T blk) y x) (by fun_prop)).map_eq
   let μ := Measure.pi fun i : ι ↦ (F' i).groupMeasure
-  let t := productHaarPushforwardScale blk F F'
-  have ht : F.groupMeasure.map (S.toFibers T blk) = t • μ := rightHaarScale_spec μ h_inv
+  set ν := F.groupMeasure.map (S.toFibers T blk) with hν_def
+  let t := rightHaarScale μ ν
+  have ht : ν = t • μ := by
+    dsimp only [t]
+    exact rightHaarScale_spec μ (ν := ν) h_inv
+  have ht_def : t = productHaarPushforwardScale blk F F' := by
+    dsimp only [t, μ, ν, productHaarPushforwardScale]
   dsimp only
   intro Y
+  rw [← ht_def]
   refine ⟨?_, ?_⟩
   · -- The inner integral gives the factor `t`: transport along `S.toFibers T blk`, then Fubini.
     have h_phase (y : (S.latticeMiddle (LocProd T)).G) :
@@ -661,12 +667,13 @@ lemma IsFillingData.massIntegral_pi_eq (h : S.IsFillingData T F)
           ‖t.toReal‖ₑ ^ 2 * ∏ i : ι, f i (S.toFibers T blk x i) ∂F.groupMeasure := by
         simp only [PlaceData.massIntegral, h_inner, f, mul_pow, prod_pow, enorm, nnnorm_smul,
           nnnorm_prod, ENNReal.coe_mul, ofNNReal_finsetProd]
-      _ = ‖t.toReal‖ₑ ^ 2 * ∫⁻ z, ∏ i : ι, f i (z i) ∂F.groupMeasure.map (S.toFibers T blk) := by
-        rw [lintegral_const_mul' _ _ (by simp), h_emb.lintegral_map]
+      _ = ‖t.toReal‖ₑ ^ 2 * ∫⁻ z, ∏ i : ι, f i (z i) ∂ν := by
+        rw [hν_def, lintegral_const_mul' _ _ (by simp), h_emb.lintegral_map]
       _ = ‖t.toReal‖ₑ ^ 2 * t * ∏ i : ι, (F' i).massIntegral (Y i) := by
         rw [ht, lintegral_smul_measure, lintegral_pi_prod _ (by fun_prop), smul_eq_mul, mul_assoc]
         simp only [PlaceData.massIntegral, f]
-  · rw [coe_comap, coe_pi, ← h_emb.map_apply, ht, Measure.smul_apply, Measure.pi_pi, smul_eq_mul]
+  · rw [coe_comap, coe_pi, ← h_emb.map_apply, ← hν_def, ht, Measure.smul_apply,
+      Measure.pi_pi, smul_eq_mul]
 
 /-- Let `F` be a filling datum at `T` and `F' i` a filling datum at each fibre of a map `blk` from
 the places to a finite type, and let `ϰ` be the mass integral and `vol` the Haar volume. If on each
@@ -827,8 +834,8 @@ theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : BesselSeriesDat
         (S.latticeMiddle (LocProd T)).splitGram) := by
     rw [hK, h_cong]
     exact ⟨fun x hx i hi ↦ (Z i).prop.left (hx i hi), fun x hx i hi ↦ (Z i).prop.right (hx i hi)⟩
-  change (Q fun i ↦ Z i) ∈ Set.Icc F.congruenceSubgroup
-      (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) ∧ _
+  have hZ : vectorFixerOnPlaces T Sg d = Q (fun i ↦ (Z i).val) := rfl
+  rw [hZ]
   refine ⟨h_between, fun k hk i _ ↦ ?_, ?_⟩
   · rw [toFibers_toPlaces]
     exact (h_groups i).2.1 k hk
@@ -836,6 +843,8 @@ theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : BesselSeriesDat
   have h_gain : ENNReal.ofReal (S.b ^ (6 * 𝔰.k)) ^ #Sg =
       ∏ i : Option Sg, i.elim 1 fun _ ↦ B := by simp [B]
   simp only [hK, h_gain]
-  exact h.massIntegral_pi_mul_le blk h' (fun i ↦ (h_groups i).2.2)
+  exact h.massIntegral_pi_mul_le blk h'
+    (Y := fun i ↦ (Z i).val) (W := K') (c := fun i ↦ i.elim 1 fun _ ↦ B)
+    (fun i ↦ (h_groups i).2.2)
 
 end PoincareMap.BesselSeriesData

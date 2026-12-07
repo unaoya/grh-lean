@@ -728,12 +728,13 @@ lemma symbolClass_succ :
   let G : Subfunctor (sqZeroExt ⋙ affineSpace k 1) := unimodular.whisker sqZeroExt
   -- The maps `split` are compatible with `fromRel` and with reindexing. So
   -- `(-1) ^ d • (symbolClass ⊗ relFreeAb G)` pulls back to the class of a cocycle `y`.
-  obtain ⟨y, hy, h_coc⟩ := map_cocycleClass exists_jouanolouRel_of_unimodular exists_snocRel
+  have h_cocycle := map_cocycleClass exists_jouanolouRel_of_unimodular exists_snocRel
     (abTensor.flip.obj (relFreeAb G)) ((-1) ^ d • 𝟙 _)
     (α := sqZeroExt.whiskerLeft (relFreeAb.prod unimodular unimodular)) (snocRel.split k d)
     (fun c x ↦ relFreeAb.tmul_mk_congr fun hx ↦
       .symm (congrArg _ ((dite_eq_right hx).trans congr(.of ⟨⟨_, $(funext nofun)⟩, _⟩))))
     (snocRel.reindexWitness_comp_split k d) (detCocycle _ volumeForm)
+  obtain ⟨y, hy, h_coc⟩ := h_cocycle
   -- The cochain `detTensor` lifts `y` to the sequence of `G` tensored with `hodgeCoeff`. So `y`
   -- followed by the connecting class and `β` is the class of a cocycle `z`.
   have hS := (relFreeAb.shortExact G).2.map_of_exact (abTensor.obj hodgeCoeff)
@@ -761,7 +762,9 @@ lemma symbolClass_succ :
           (H.map F α d x).comp ε rfl = H.map F' α (d + 1) (x.comp ε rfl) := by
             simp [H.map, Ext.comp_assoc (h₂₃ := rfl)]
       rw [← h_coc, map_comp]
-      refine congrArg _ (.symm ?_)
+      refine congrArg
+        (HodgeH.map (q := d + 1) (relFreeAb.prod (unimodular (d := d)) (unimodular (d := 1))))
+        (.symm ?_)
       apply DirectSum.of_injective (β := H _ hodgeCoeff)
       rw [← comp_of, ← of_comp_homClass]
       refine .trans ?_ (cup_of exteriorAlg.mulPairing symbolClass _ (add_comm 1 d))

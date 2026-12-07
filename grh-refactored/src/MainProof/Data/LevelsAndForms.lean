@@ -793,7 +793,9 @@ lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : AdmissibleDat
     D.centralRep (D.scalingGenerator w) ^ (D.N - 1) = 1 := by
   have h_mod := Parameters.modEq_one_of_q₂_sq
     (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
-  exact AutomorphicForm.algFormCentralRep_divStar_locIdele_pow_eq_one
+  dsimp only [centralRep, scalingGenerator]
+  apply AutomorphicForm.algFormCentralRep_divStar_locIdele_pow_eq_one
+    (κ := D.liftColumnCounts) (e := D.lastEntry 0) (N := D.N)
     (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star)
     (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
     w levelOf_le_stdLevel

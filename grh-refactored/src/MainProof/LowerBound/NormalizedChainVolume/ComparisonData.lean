@@ -60,7 +60,7 @@ public import MainProof.Data.Sizes.Weights
 
 section ComparisonData
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift ChainVolume
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ChainVolume
 
 @[expose] public section
 
@@ -68,13 +68,7 @@ open Selmer
 
 open Exchange
 
-open Exchange
-
 open ThetaLift.Rows
-
-open ThetaLift.Rows
-
-open Exchange
 
 noncomputable section
 
@@ -82,9 +76,7 @@ namespace AdmissibleData
 
 open Ideal Matrix Rows WeilData Fintype Sum LevelPlaces NumberField
 
-variable {P : Parameters} (D : AdmissibleData P)
-
-variable {D} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : D.LiftIndex)
+variable {P : Parameters} {D : AdmissibleData P} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (j : D.LiftIndex)
 
 /-- The descent pair `D.descentPair ClassField.TameChar.one j`, with finite and infinite
 data for the lift from `W_j` to the definite space of rank `D.r + D.t`. -/
@@ -117,9 +109,7 @@ section SeparationWeights
 
 open Fintype Int
 
-variable {P : Parameters} (D : AdmissibleData P)
-
-variable {D} (j : D.LiftIndex) (τ : D.Φ)
+variable {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex) (τ : D.Φ)
 
 /-- The order `orderW j` puts positive vectors first and reverses
 `D.basisNumber` within each sign of `W_j`. -/

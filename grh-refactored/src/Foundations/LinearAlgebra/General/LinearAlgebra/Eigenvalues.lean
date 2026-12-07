@@ -686,7 +686,8 @@ lemma amitsur_charpoly_mem_of_span
       | zero => simp
       | add γ γ' _ _ ih_γ ih_γ' =>
         intro hβ
-        simpa [smul_add, ← add_assoc] using ih_γ' _ (ih_γ β hβ)
+        rw [smul_add, ← add_assoc]
+        exact ih_γ' _ (ih_γ β hβ)
       | smul_mem c x hx =>
         obtain ⟨s, hs, rfl⟩ := hx
         intro hβ
@@ -695,16 +696,25 @@ lemma amitsur_charpoly_mem_of_span
         let δ : TensorProduct B R Λ := c • β * 1 ⊗ₜ s
         let β' : TensorProduct B R Λ := β + t ^ j • c • (1 : R) ⊗ₜ[B] s - t ^ (j + 1) • δ
         have factor : 1 - t • f β' = (1 - t • f β) * (1 - (t ^ (j + 1) * c) • f (1 ⊗ₜ s)) := by
-          simp only [β', δ, map_sub, map_add, map_smul, map_mul, sub_mul, mul_sub, mul_one, one_mul,
+          have h_add (a b : TensorProduct B R Λ) : f (a + b) = f a + f b := f.toRingHom.map_add a b
+          have h_sub (a b : TensorProduct B R Λ) : f (a - b) = f a - f b := f.toRingHom.map_sub a b
+          have h_mul (a b : TensorProduct B R Λ) : f (a * b) = f a * f b := f.toRingHom.map_mul a b
+          simp only [β', δ, h_add, h_sub, h_mul, map_smul, sub_mul, mul_sub, mul_one, one_mul,
             smul_mul_assoc, mul_smul_comm]
           module
         have h_mem : det (1 - t • f β') ∈ R := by
           rw [factor, det_mul]
           exact mul_mem hβ (det_mem s hs _)
-        simpa [β'] using ih δ β' h_mem
+        have h_cancel :
+            β' + t ^ (j + 1) • δ = β + t ^ j • c • TensorProduct.mk B R Λ 1 s :=
+          sub_add_cancel _ _
+        rw [← h_cancel]
+        exact ih δ β' h_mem
   -- The case `j = 0`, `β = 0`: `det (1 - t • ρ w)` is the value at `t` of some `q : B[X]`.
   obtain ⟨q, hq⟩ : det (1 - t • f (0 + t ^ 0 • (1 : R) ⊗ₜ[B] w)) ∈ R :=
-    stable 0 e.zero_le (1 ⊗ₜ w) 0 (by simp)
+    stable 0 e.zero_le (1 ⊗ₜ w) 0 (by
+      have hf_zero : f 0 = 0 := f.toRingHom.map_zero
+      simp only [hf_zero, smul_zero, sub_zero, det_one, one_mem])
   -- `q` agrees with the reversed characteristic polynomial in all degrees below `e`.
   have h_agree : ∀ d < e,
       algebraMap B A (q.coeff d) = (ρ w).charpoly.coeff (revAt (ρ w).charpoly.natDegree d) := by

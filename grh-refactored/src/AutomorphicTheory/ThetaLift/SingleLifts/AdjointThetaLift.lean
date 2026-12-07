@@ -60,14 +60,6 @@ theorem normalizedDescent_eq_zero_iff_mem_orthogonal_range_thetaLiftAtPrincipalL
     ← O.coe_adjoint_thetaLiftAtPrincipalLevel h_fit Ξ]
   exact ⟨fun h ↦ Subtype.ext (Subtype.ext h), fun h ↦ by rw [h]; rfl⟩
 
-/-- In the stable range, the real and chosen-place factor in the Gram formula is nonzero. -/
-lemma rallisGramFactorAtChosenPlaces_ne_zero [Nonempty r]
-    (h_fit : O.FitsParams l) (h_stable : 2 * card r < card n) :
-    O.rallisGramFactorAtChosenPlaces l ≠ 0 := by
-  have hC : O.rallisPeterssonFactor l ≠ 0 :=
-    (rallis_inner_product_cosetTerm_spec (S := O.W) (T := stdSpace E n) h_fit.isEdge h_stable).1
-  exact mul_ne_zero (mul_ne_zero hC NeZero.out) O.chosenFactor_ne_zero
-
 /-- In the stable range a sharp block datum gives an injective lift on principal forms. -/
 theorem thetaLiftAtPrincipalLevel_injective_of_isSharp [Nonempty r]
     (h_fit : O.FitsParams l) (h_stable : 2 * card r < card n)

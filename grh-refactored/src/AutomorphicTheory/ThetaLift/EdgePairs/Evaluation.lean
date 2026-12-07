@@ -872,7 +872,7 @@ lemma _root_.ThetaLift.Seesaw.GradeZeroPart.zeroTerm_hom_omega (Z : GradeZeroPar
     · simp [C, ↓reindex_equiv Y'.indexEquiv, ↓@Sum.forall X', ← map_inv, sum_prod_type, HasDegreeGe,
         blockDiagonal_apply, Matrix.ite_apply, ratCoordMatrix_inclX, Matrix.mul_apply,
         Matrix.one_apply, sub_eq_zero]
-      grind
+      grind only [= Nat.even_iff, = Int.even_iff]
   · -- The weight of `Y'` is negative at `j = s' / 2` indices.
     obtain ⟨j, rfl⟩ := hs'
     simp (disch := omega) [C, det_blockDiagonal _, ↓reindex_equiv Y'.indexEquiv, ↓prod_sum_type,

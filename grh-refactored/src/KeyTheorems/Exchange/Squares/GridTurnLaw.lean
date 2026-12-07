@@ -275,50 +275,6 @@ end HasDisjointTurnEdges
 
 namespace IsTurn
 
-/-- Apply the square law with the matching character of a turn. -/
-lemma sum_eq_of_squareLaw (hc : c.IsTurn G χ w) {Ψ : GridEdgeTuple R ι → ℂ}
-    {ψ : AddChar R ℂ}
-    {ε : ι c.low ⊕ ι c.high ≃ ι c.fst ⊕ B}
-    (h_match : ∀ (S : GridEdgeTuple R ι) (v' : Matrix T B R),
-      AreMatched ⊤ ε (c.matchingCharacter χ)
-        (fun x : Matrix (ι c.high) (ι c.fst ⊕ B) R ↦
-          Ψ (c.newTuple S x v'))
-        (c.columnFourier ψ Ψ' S v'))
-    {J : Type} {C : ℂ}
-    {L : J → Matrix (ι c.high) (ι c.fst ⊕ B) R → ℂ}
-    {L' : J → Matrix (ι c.fst ⊕ B) (ι c.low) R → ℂ}
-    (h_law : ∀ i : J, SquareLaw (c.matchingCharacter χ) ε C (L i) (L' i))
-    {f : GridEdgeTuple R ι → Matrix T B R → J} (hf : DependsOn f w) :
-    ∑ S ∈ gridTuplesOn R ι (c.oldEdges w), Ψ' S *
-        ∑ v' : Matrix T B R,
-          ψ (v' * c.oldColumn S).trace * L' (f S v') (c.oldMatrix S) =
-      C * ∑ S ∈ gridTuplesOn R ι (c.newEdges w), Ψ S * L (f S (c.newRow S)) (c.newMatrix S) :=
-  hc.toHasDisjointTurnEdges.sum_eq_of_squareLaw h_match h_law hf
-
-/-- If the column pairing is the Fourier sum of the row pairings, the square law transfers the
-column period sum to the row period sum, with the two factors from these identities. -/
-lemma periodSum_eq_of_columnFourier_and_squareLaw
-    {corner : GridCorner ι B T} (hc : corner.IsTurn G χ w)
-    {Ψ Ψ' : GridEdgeTuple R ι → ℂ} {ψ : AddChar R ℂ}
-    {σ : ι corner.low ⊕ ι corner.high ≃ ι corner.fst ⊕ B}
-    {J : Type} {c C : ℂ}
-    {L : J → Matrix (ι corner.high) (ι corner.fst ⊕ B) R → ℂ}
-    {L' : J → Matrix (ι corner.fst ⊕ B) (ι corner.low) R → ℂ}
-    {f : GridEdgeTuple R ι → Matrix T B R → J}
-    {columnValue : GridEdgeTuple R ι → ℂ}
-    (h_column : ∀ S, columnValue S = c * ∑ v',
-      ψ (v' * corner.oldColumn S).trace * L' (f S v') (corner.oldMatrix S))
-    (h_law : ∀ i, SquareLaw (corner.matchingCharacter χ) σ C (L i) (L' i))
-    (h_match : ∀ S v', AreMatched ⊤ σ (corner.matchingCharacter χ)
-      (fun X ↦ Ψ (corner.newTuple S X v')) (corner.columnFourier ψ Ψ' S v'))
-    (hf : DependsOn f w) :
-    ∑ S ∈ gridTuplesOn R ι (corner.oldEdges w), Ψ' S * columnValue S =
-      c * (C * ∑ S ∈ gridTuplesOn R ι (corner.newEdges w),
-        Ψ S * L (f S (corner.newRow S)) (corner.newMatrix S)) := by
-  rw [← hc.sum_eq_of_squareLaw h_match h_law hf, mul_sum]
-  refine sum_congr rfl fun S _ ↦ ?_
-  rw [h_column, mul_left_comm]
-
 end IsTurn
 
 end ThetaLift.GridCorner

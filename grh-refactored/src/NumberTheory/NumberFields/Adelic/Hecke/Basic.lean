@@ -92,11 +92,6 @@ abbrev projectedLevelSpace (χ : K →* A) (P : Module.End A (levelSpace π K χ
     (_hP : IsIdempotentElem P) : Submodule A (levelSpace π K χ) :=
   P.range
 
-/-- A level vector `y` belongs to the image of the idempotent `P` exactly when `P y = y`. -/
-lemma mem_projectedLevelSpace_iff {χ : K →* A} {P : Module.End A (levelSpace π K χ)}
-    (hP : IsIdempotentElem P) {y : ↥(levelSpace π K χ)} :
-    y ∈ projectedLevelSpace π K χ P hP ↔ P y = y :=
-  LinearMap.IsIdempotentElem.mem_range_iff hP
 
 /-- For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K
 (zero if infinitely many terms are nonzero). Let f be right K-invariant and supported on finitely

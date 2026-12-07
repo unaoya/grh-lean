@@ -328,11 +328,20 @@ lemma card_kummer_cocycles [hLocal : IsLocalGalois Γ k A] (n : ℕ) [NeZero n] 
   erw [h_units, cokerKerIndex, cokerKerIndex, range_eq_top.mpr h_div, range_eq_top.mpr h_div',
     natCard_rootsOfUnity] at h_mul
   -- What is left is an equation in `ℚ` for `c`, the number of cocycles killed by `n`.
-  replace h_mul : (1 : ℚ) / n = n * Nat.card (valRingBelow k A ⧸ span {(n : valRingBelow k A)}) *
-      (1 / Nat.card (n : Module.End ℤ (Z1 (unitsModule Γ).ρ)).ker) := by
-    simpa [Nat.card_unique] using h_mul
-  qify
-  grind
+  let c := Nat.card (n : Module.End ℤ (Z1 (unitsModule Γ).ρ)).ker
+  let d := Nat.card (valRingBelow k A ⧸ span {(n : valRingBelow k A)})
+  replace h_mul : (1 : ℚ) / n = n * (d : ℚ) * (1 / (c : ℚ)) := by
+    simpa [c, d, Nat.card_unique] using h_mul
+  have hn : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne n)
+  have hc : (c : ℚ) ≠ 0 := by
+    intro hc_zero
+    exact div_ne_zero one_ne_zero hn (by simpa only [hc_zero, div_zero, mul_zero] using h_mul)
+  have h_div_eq : (1 : ℚ) / n = (n * (d : ℚ)) / c :=
+    h_mul.trans (div_eq_mul_one_div _ _).symm
+  have h_eq : (c : ℚ) = n ^ 2 * (d : ℚ) := calc
+    (c : ℚ) = (n * (d : ℚ)) * n := by simpa only [one_mul] using (div_eq_div_iff hn hc).mp h_div_eq
+    _ = n ^ 2 * (d : ℚ) := by ring
+  exact ⟨Nat.pos_of_ne_zero (Nat.cast_ne_zero.mp hc), by exact_mod_cast h_eq⟩
 
 /-- Let `k` be a local field with absolute Galois group `Γ` (`NumberFields.IsLocalGalois Γ k A`) and let
 `n ≠ 0`. The continuous 1-cocycles `Γ → Ωˣ` killed by `n` form a finite group. -/

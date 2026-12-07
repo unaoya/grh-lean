@@ -175,14 +175,6 @@ lemma SchurModule.reflectedColumnHookNumber_le_degree_pow
     _ ≤ ∑ h ∈ range N, (N - h) * κ τ h := by
       grind only [sum_range_succ]
 
-/-- The reflected hook number is positive and bounded by a power of the degree. -/
-lemma SchurModule.hookNumber_reflected_bounds
-    {Φ : Type} [Fintype Φ] (κ : Φ → ℕ → ℕ) (N : ℕ) :
-    0 < reflectedColumnHookNumber κ N ∧
-      reflectedColumnHookNumber κ N ≤
-        ((reflectedColumnDegree κ N : ℤ) ^ reflectedColumnDegree κ N) ^ 3 :=
-  ⟨reflectedColumnHookNumber_pos κ N, reflectedColumnHookNumber_le_degree_pow κ N⟩
-
 open Finset in
 /-- Bound the degree of the reflected columns by their count times a bound on
 the width at every height where the column count is nonzero. -/

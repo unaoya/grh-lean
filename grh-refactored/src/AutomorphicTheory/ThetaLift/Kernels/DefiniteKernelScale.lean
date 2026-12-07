@@ -32,15 +32,6 @@ open NumberField (InfinitePlace)
 variable {E L N : Type} [Field E] [CMType E] [WeilData E] [Fintype L] [DecidableEq L] [Fintype N]
   [DecidableEq N]
 
-omit [WeilData E] in
-/-- If the products `stdEmbFin γ * g` and `stdEmbFin γ' * g'` are integral at the places above
-`p`, the product of their block sums is in `integralAbove (L ⊕ N) p`. -/
-lemma blockSumOne_mul_mem_integralAbove {p : ℕ} {γ : U (stdSpace E L).J} {γ' : U (stdSpace E N).J}
-    {g : Gf E L} {g' : Gf E N} (hg : stdEmbFin γ * g ∈ integralAbove L p)
-    (hg' : stdEmbFin γ' * g' ∈ integralAbove N p) :
-    stdEmbFin (U.blockSumOne (γ, γ')) * U.blockSumOne (g, g') ∈ integralAbove (L ⊕ N) p :=
-  UnitaryGroups.blockSumOne_mul_mem_localLevel (S := {w | ↑p ∈ w.asIdeal}) hg hg'
-
 /-- The denominator and vacuum normalization for a kernel from coordinate type `L` to `N`
 with a degree-`ell` polynomial at step `s` of the tower. The positive integer `δ` clears the
 denominator of the residue datum. -/

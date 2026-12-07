@@ -369,6 +369,9 @@ lemma tendsto_fockMomentPolynomial (hv : Exchange.IsSchwartzVector v) (N : ℕ) 
     (1 + ‖p.2‖) ^ N • (v p.1 * realVac p.2 * realVac p.1 * ∑ k ∈ range n, s p ^ k / k.factorial)
   let g (p : (ι → ℂ) × (ι → ℂ)) : ℂ :=
     (1 + ‖p.2‖) ^ N • (v p.1 * realVac p.2 * realVac p.1 * NormedSpace.exp (s p))
+  have h_s : Continuous s := by fun_prop
+  have h_G (n : ℕ) : Continuous (G n) := by fun_prop
+  have h_g : Continuous g := by fun_prop
   have h_le (n : ℕ) : fockMoment N (v - polyVector ε (P n)) ≤
       ∫⁻ p, .ofReal ‖G n p - g p‖ ∂(normalizedVolume ι).prod (normalizedVolume ι) :=
     calc
@@ -384,7 +387,10 @@ lemma tendsto_fockMomentPolynomial (hv : Exchange.IsSchwartzVector v) (N : ℕ) 
             ∂normalizedVolume ι ∂normalizedVolume ι := by
         simp only [fockMoment_eq, smul_one_sub_partialKernelOp_apply, s]
       _ = _ := by
-        rw [lintegral_prod _ (by fun_prop)]
+        have h_meas : AEMeasurable (fun p ↦ ENNReal.ofReal ‖G n p - g p‖)
+            ((normalizedVolume ι).prod (normalizedVolume ι)) :=
+          ENNReal.measurable_ofReal.comp_aemeasurable ((h_G n).sub h_g).norm.aemeasurable
+        rw [lintegral_prod _ h_meas]
         simp (disch := positivity) only [G, g, ← smul_sub, ← mul_sub, norm_smul, norm_mul,
           norm_sub_rev (NormedSpace.exp _), norm_of_nonneg]
   -- Dominated convergence for `G n → g`. With `m = (normalizedVolume ι).integrablePower` the weight
@@ -404,7 +410,8 @@ lemma tendsto_fockMomentPolynomial (hv : Exchange.IsSchwartzVector v) (N : ℕ) 
   have h_tendsto : Tendsto
       (fun n : ℕ ↦ ∫⁻ p, .ofReal ‖G n p - g p‖ ∂(normalizedVolume ι).prod (normalizedVolume ι))
       atTop (nhds 0) :=
-    tendsto_lintegral_norm_of_dominated_convergence (fun n ↦ by fun_prop) h_int.hasFiniteIntegral
+    tendsto_lintegral_norm_of_dominated_convergence (fun n ↦ (h_G n).aestronglyMeasurable)
+      h_int.hasFiniteIntegral
       (fun n ↦ .of_forall (h_dom n)) (.of_forall h_lim)
   exact tendsto_nhds_bot_mono' h_tendsto h_le
 
