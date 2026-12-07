@@ -3393,7 +3393,7 @@ $N_{\mathrm{GL}}$、$p_i - 1$、$h_{\mathrm{odd}}$、$h_1$ を割る素数 & 上
 
 %% BLOCK id=DHMT kind=link topic=guide
 %%  basis=reading collated=snap-20261205-1
-\noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}。
+\noindent\textbf{Lean のファイル}：\src{MainProof/MainInequality/MainInequality.lean}（主定理）、\src{MainProof/MainInequality/MainInequality/PoincareSpan.lean}（段 (1) の族）、\src{MainProof/MainInequality/MainInequality/LogCostBounds.lean}（段 (2)(4)(6) の大きさの比べ）、\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean}（段 (3) の当てはめ）。
 
 \noindent この章で合わせたものを、組み立てる。抽象的な形（\ref{sec:MI-abstract}）に、当てはめ（\ref{sec:MI-application}）の対象と数を入れる六つの段と、各段の数を入れた計算（\ref{sec:MI-check}）、段と Lean の補題の対応（どこで消えるか。\ref{sec:MI-lean-steps}）、不等式の評価の全体図（\ref{sec:MI-estimates}）を置く。六つの項の上界の式と、根拠の定理の一覧は、第 III 部の前置き（\ref{sec:MI-ground}）に置く。
 %% END DHMT
@@ -3401,55 +3401,69 @@ $N_{\mathrm{GL}}$、$p_i - 1$、$h_{\mathrm{odd}}$、$h_1$ を割る素数 & 上
 \subsubsection{六つの段と、数を入れた確かめ}\label{sec:MI-check}
 
 %% BLOCK id=3YPE kind=prose role=main topic=assembly
-%%   lean=shortSpanningThreshold,compositeLiftLogError,projectedPoincareClassFactor,covolumeLe_of_normSqAt_le,gainExponent,mul_totalRemainder_le_of_short_target_family,exists_isRegularFamily,exists_normalizedChainVolume_at_goodTwists,exists_spanningAuxiliaryForms_at_goodTwists,mul_remainder_le_of_short_family,mainAmount_nonneg,totalRemainder,mainAmount,liftDeterminantRatioLogError,chainDeterminantRatioScalarLogBound,auxiliaryFormLogNormSqBound,auxiliaryScalarInverseNormSqLogBound
-%%   uses=EYAJ,AJB7,7THM,K6A8 basis=lean-proof collated=snap-20261205-1
-入れる数の記号（$\mathrm{dim} = \dim\mathcal{T}$、$u = fa(\log b)^3$、$L = u\log b$、$\mathcal{B}$）と、入力の側で丸めてある不等式は、\ref{sec:MI-inputs}。抽象的な形の量との対応は、当てはめの表（\ref{sec:MI-application}）。証明は、六つの段でできている。\textbf{段の番号は、この六つに固定する}（\ref{sec:MI-comparisons} の表も、この番号を使う）。各段に、Lean の証明の式と、数を入れた計算を付ける（順は、Lean の証明の行の順）。
+%%   lean=AdmissibleData.star_inequality,shortSpanningThreshold,compositeLiftLogError,projectedPoincareClassFactor,shortProjectedLiftLogNormSqBound,covolumeLe_of_normSqAt_le,gainExponent,allowedLoss,exists_independent_short_projectedPoincare_translates,exists_targetMinorCoordinates_projectedPoincare,sum_projectedPoincareMinorExponent_mul_log_le,mul_totalRemainder_le_of_short_target_family,exists_twist_with_inverseRatio_projection_and_pairing_bounds,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,exists_spanningAuxiliaryForms_of_inverseRatioBounds,mul_remainder_le_of_short_family,injective_targetTwistedLattice_lift_one,mainAmount_nonneg,totalRemainder,mainAmount,liftDeterminantRatioLogError,chainDeterminantRatioScalarLogBound,auxiliaryFormLogNormSqBound,auxiliaryScalarInverseNormSqLogBound,normalizedVolumeLogCost_le,auxiliaryCompletionLogCost_le,shortFamilyLogCost_le,shortLengthGainLogCost,card_pos_and_dim_div_card_le_two_of_sub_le_half
+%%   uses=EYAJ,AJB7,7THM,K6A8 basis=lean-proof collated=snap-20261207-3
+入れる数の記号（$\mathrm{dim} = \dim\mathcal{T}$、$u = fa(\log b)^3$、$L = u\log b$、$\mathcal{B}$）と、入力の側で丸めてある不等式は、\ref{sec:MI-inputs}。抽象的な形の量との対応は、当てはめの表（\ref{sec:MI-application}）。証明は、六つの段でできている。\textbf{段の番号は、この六つに固定する}（\ref{sec:MI-comparisons} の表も、この番号を使う）。各段に、Lean の証明（\lean{AdmissibleData.star_inequality} の本文）の式と、数を入れた計算を付ける。順は、Lean の証明の行の順で、段 (1)〜(3) は、本文の三つの注釈の段、段 (4)〜(6) は、最後の一つの \texttt{calc} に当たる。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{族を作る}（(H4$'$) の「$n$ 本」と「短い」）。シーソー恒等式（\ref{sec:seesaw}）から、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのスケールを一つ取り、目標への写像 $s\mathfrak{p}$ を決める。定理 B で、平行移動の集合 $t$ を取り、定理 A(a) の短い形式の像 $s\mathfrak{p}\varphi$ の全体が張る空間から、基底 $y_1, \dots, y_n$ を選ぶ。$n$ は、像の和 $\sum_{s \in t}\mathrm{im}(s\mathfrak{p})$ の次元で
+\item \textbf{族を作る}（(H4$'$) の「$n$ 本」と「短い」）。シーソー恒等式（\ref{sec:seesaw}）から、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのスケールを一つ取り、目標への写像 $s\mathfrak{p}$ を決める。短い形式の集合を
 \[
-  (1 - 4/b^2)\,\mathrm{dim} \;\le\; n \;\le\; \mathrm{dim}
+  \mathrm{short} = \bigl\{\varphi \text{ 整で分岐した源の形式} \bigm| \forall g,\ \forall\sigma,\ \|\Theta_1(g\,s\mathfrak{p}\,\varphi)\|_\sigma^2 \le e^{\ell}\bigr\},\qquad \ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon
 \]
-（不足は、ほぼ等長の誤差を $9/b^4 \le (8b^2)^{-1}$ で、源を分岐した形式に限る損を $b^{-8}\cdot5\log(1 + 2b^2) \le 2/b^2$ で抑えた、二つの分）。$y_i$ は、短い形式の像なので、$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$、$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$、$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$（\lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor}）。Lean では、長さのまま、当てはめに渡す（\texttt{hy\_short}）。アダマール（\lean{TwistedLattice.covolumeLe_of_normSqAt_le}）は、格子の定理の証明の中で、長さを、共体積 $\le n\,\ell$ に直す所で使う。
-\item \textbf{指数を、素数について足す}（(H5$'$)）。定理 A(b) から、すべての $\iota$ と、導手が $p$ と素なすべてのひねりで、指数 $\le p^{e_p}$、$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$。損の和 $\sum_p\mathrm{err}_p\log p \le u$ と、個数 $\#t\cdot\dim\mathcal{A}_X \le \tfrac{I_0}{u}\,\mathrm{dim}$ から
+と置く。$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$（\lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor}）。$\ell$ は、Lean では一つの名前の量 \lean{AdmissibleData.shortProjectedLiftLogNormSqBound}（引数は $\log B_0$）で、定理 A(a) の結論と、ここで、同じ名前で現れる。定理 A(a)（\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top}）は、$\mathrm{short}$ が源の空間を張ることを言う。そこから、定理 B（\lean{exists_independent_short_projectedPoincare_translates}）で、平行移動の集合 $t$ と、$\mathrm{short}$ の像に入る一次独立な $y_1, \dots, y_n$ を取る。得られるのは
 \[
-  \sum_{p \in U}e_p\log p \;\le\; \mathrm{dim}\,I_0 - n\,\hat{G},\qquad I_0 = \tfrac52\Bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\Bigr)\cdot u \;\le\; 5\log(1 + 2b^2)\cdot u
+  \mathrm{dim} - n \;\le\; \frac{4}{b^2}\,\mathrm{dim},\qquad \#t\cdot\dim\mathcal{A}_X \;\le\; \tfrac52\Bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\Bigr)\,\mathrm{dim},\qquad \|\Theta_1y_i\|_\sigma^2 \;\le\; e^{\ell}
 \]
-（$\delta = \mathrm{dim}\cdot I_0$。$\epsilon_{\mathrm{B}}$ は、定理 B の誤差。$\hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p$ は \lean{gainExponent}）。
-\item \textbf{当てはめ（格子の定理）に入れる}（(H1)、(H2)、(H3)、(H6)、(H7)）。当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）の中で、良いひねりの族（\lean{New.exists_isRegularFamily}）、体積の側の $F$（\lean{New.Data.exists_normalizedChainVolume_at_goodTwists}）、補助の形式（\lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists}）を取り出し、族の長さ・指数と一緒に、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）に渡す。$T_1 = \Theta_1$ が単射であること（補題~\ref{lem:C-inj}）と、$\mathrm{Main} \ge 0$（\lean{mainAmount_nonneg}。(H7)）も、当てはめが、格子の定理に渡す。$\mathrm{main}$ は、ここで消える。当てはめの結論は、現実の形の結論（式~\eqref{eq:MI-partial-conclusion}）に、$\mathrm{Rem} = m\cdot\mathrm{rem}$（\lean{totalRemainder}）、$\mathrm{Main} = \mathrm{main}$（\lean{mainAmount}）と、上の数を入れたもの、そのものである：
+（$\epsilon_{\mathrm{B}}$ は、定理 B の誤差 \lean{poincareSpanningError}。一次独立なので $n \le \mathrm{dim}$）。Lean では、長さのまま、当てはめに渡す（\texttt{hy\_short}）。アダマール（\lean{TwistedLattice.covolumeLe_of_normSqAt_le}）は、格子の定理の証明の中で、長さを、共体積 $\le n\,\ell$ に直す所で使う。
+\item \textbf{指数を、素数について足す}（(H5$'$)）。定理 A(b)（\lean{exists_targetMinorCoordinates_projectedPoincare}）から、すべての $\iota$ と、導手が $p$ と素なすべてのひねりで、指数 $\le p^{e_p}$、
+\[
+  e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p
+\]
+（$\mathrm{err}_p$ は \lean{allowedLoss}、$g_p$ は \lean{gainExponent}。本文の \texttt{he}）。損の和 $\sum_p\mathrm{err}_p\log p \le u$ と、段 (1) の個数の上界から（\lean{sum_projectedPoincareMinorExponent_mul_log_le}。本文の \texttt{he\_sum}）
+\[
+  \sum_{p \in U}e_p\log p \;\le\; -n\,\hat{G} + \mathrm{dim}\,I_0,\qquad I_0 = \tfrac52\Bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\Bigr)\cdot u
+\]
+（$U$ は、$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ を含む、素数の有限集合。$\delta = \mathrm{dim}\cdot I_0$。$\hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p$）。
+\item \textbf{当てはめ（格子の定理）に入れる}（(H1)、(H2)、(H3)、(H6)、(H7)）。当てはめ（\lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family}）の中で、良いひねりの族（\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}）、体積の側の $F$（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}）、補助の形式（\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}）を取り出し、族の長さ・指数と一緒に、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）に渡す。$T_1 = \Theta_1$ が単射であること（補題~\ref{lem:C-inj}。\lean{AdmissibleData.injective_targetTwistedLattice_lift_one}）と、$\mathrm{Main} \ge 0$（\lean{mainAmount_nonneg}。(H7)）も、当てはめが、格子の定理に渡す。$\mathrm{main}$ は、ここで消える。当てはめの結論は、現実の形の結論（式~\eqref{eq:MI-partial-conclusion}）に、$\mathrm{Rem} = m\cdot\mathrm{rem}$（\lean{totalRemainder}）、$\mathrm{Main} = \mathrm{main}$（\lean{mainAmount}）と、上の数を入れたもの、そのものである：
 \begin{equation}\label{eq:MI-h-remainder}
   n\cdot m\cdot\mathrm{rem} \;\le\; n\,\varepsilon + 2n\,(G - \hat{G}) + 2\,\mathrm{dim}\,I_0 + \mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma)
 \end{equation}
-（主不等式の証明の \texttt{h\_remainder}）。$\mathrm{Err} + \sum_p\mathrm{Err}_p\log p$ は、和 $\mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$（\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}）として入る（分け方は、当てはめの注の \ref{sec:MI-H2}）。$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$（\lean{auxiliaryFormLogNormSqBound}）、$b_\gamma = \sum_pc_p\log p$（\lean{auxiliaryScalarInverseNormSqLogBound}）。
-\item \textbf{下界の側の誤差をまとめる。}$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$b_{\mathrm{aux}} \le 2x_1^2b^2$、$b_\gamma \le b$。だから、補う費用は
+（本文の \texttt{h\_remainder}）。$\mathrm{Err} + \sum_p\mathrm{Err}_p\log p$ は、和 $\mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$（\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}）として入る（分け方は、当てはめの注の \ref{sec:MI-H2}）。$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$（\lean{auxiliaryFormLogNormSqBound}）、$b_\gamma = \sum_pc_p\log p$（\lean{auxiliaryScalarInverseNormSqLogBound}）。
+\item \textbf{下界の側の二つの費用を、$\mathrm{dim}$ の倍数で抑える。}体積の側（\lean{AdmissibleData.normalizedVolumeLogCost_le}）と、補う側（\lean{AdmissibleData.auxiliaryCompletionLogCost_le}）：
 \[
-  (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \;\le\; \frac{4\,\mathrm{dim}}{b^2}\,(2x_1^2b^2 + b) \;\le\; \mathrm{dim}\,b .
+  m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} \;\le\; L + b,\qquad (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \;\le\; \mathrm{dim}\,b .
 \]
-\item \textbf{上界の側の誤差をまとめる。}入力の側の丸め（$\log B_0 \le u$、$E_{\mathrm{comp}} \le u$、$\log K_{\mathrm{cl}} \le x^{99}$、$G - \hat{G} \le u + b$）から
+一つめは、$E_{\mathrm{lift}} \le k\log b\cdot\mathcal{B}$（$\mathcal{B} = u/(mk)$ なので $m\,E_{\mathrm{lift}} \le L$）と、$E_{\mathrm{scal}} \le m^2\,t\,x_1 \le b$ から。二つめは、$b_{\mathrm{aux}} \le 2x_1^2b^2$、$b_\gamma \le b$、段 (1) の $\mathrm{dim} - n \le 4\,\mathrm{dim}/b^2$ から
 \[
-  \varepsilon + 2(G - \hat{G}) \;\le\; x^{99} + 4u + 2b \;\le\; L,\qquad b \;\le\; L .
+  (\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \;\le\; \frac{4\,\mathrm{dim}}{b^2}\,(2x_1^2b^2 + b) \;=\; \mathrm{dim}\cdot4\,(2x_1^2 + b^{-1}) \;\le\; \mathrm{dim}\,b .
 \]
-式~\eqref{eq:MI-h-remainder} の右辺に、(4)(5) の上界を入れ、$n \le \mathrm{dim}$ を使うと
+\item \textbf{$n$ で割る。}式~\eqref{eq:MI-h-remainder} の右辺に、段 (4) の二つを入れて、$n$ で割る。$n > 0$ なので、ここまでは、割り算と、段 (4) の二つの不等式だけである：
 \begin{align*}
-  n\cdot m\cdot\mathrm{rem} &\le n\,L + 2\,\mathrm{dim}\,I_0 + \mathrm{dim}\,(L + b) + \mathrm{dim}\,b \\
-  &\le \mathrm{dim}\,(4L + 2I_0)
+  m\cdot\mathrm{rem} &= \frac{n\cdot m\cdot\mathrm{rem}}{n} \\
+  &\le \frac{n\,\varepsilon + 2n\,(G - \hat{G}) + 2\,\mathrm{dim}\,I_0 + \mathrm{dim}\,(L + b) + \mathrm{dim}\,b}{n} \\
+  &= \varepsilon + 2\,(G - \hat{G}) + \frac{\mathrm{dim}}{n}\,\bigl(2I_0 + (L + b) + b\bigr) .
 \end{align*}
-（二行目は、$n\,L \le \mathrm{dim}\,L$ と $b \le L$）。
-\item \textbf{$n$ で割る。}$n \ge \mathrm{dim}/2$（$4/b^2 \le 1/2$）で割ると
+長さの誤差 $\varepsilon + 2(G - \hat{G})$ は、族の一本ごとの量なので、$n$ で割ると、係数 $1$ で残る。指数・体積・補う費用は、$\mathrm{dim}$ に比例する量なので、$\mathrm{dim}/n$ 倍になる。
+\item \textbf{$\mathrm{dim}/n \le 2$ と、大きさの比べ。}段 (1) の $\mathrm{dim} - n \le (4/b^2)\,\mathrm{dim}$ と $4/b^2 \le 1/2$ から、$n > 0$ と $\mathrm{dim}/n \le 2$（\lean{ProductFormula.card_pos_and_dim_div_card_le_two_of_sub_le_half}）。上界の側の誤差は、入力の側の丸め（$\log B_0 \le u$、$E_{\mathrm{comp}} \le u$、$\log K_{\mathrm{cl}} \le x^{99}$、$G - \hat{G} \le u + b$）から
 \[
-  m\cdot\mathrm{rem} \;\le\; 2\,(4L + 2I_0) \;\le\; 8L + 40\log(1 + 2b^2)\cdot u \;\le\; fa(\log b)^5 .
+  \varepsilon + 2(G - \hat{G}) \;\le\; x^{99} + 4u + 2b \;\le\; L
 \]
-二つめの不等号で、Lean は、$I_0 \le 5\log(1 + 2b^2)\cdot u$ を緩めた $I_0 \le 10\log(1 + 2b^2)\cdot u$ を使う（\texttt{h\_idx\_le}）。
+（この左辺が \lean{AdmissibleData.shortLengthGainLogCost}）。これと、$b \le L$、$I_0 \le 10\log(1 + 2b^2)\cdot u$ を、段 (5) の右辺に入れる（\lean{AdmissibleData.shortFamilyLogCost_le}）：
+\[
+  m\cdot\mathrm{rem} \;\le\; L + 2\,(2I_0 + 3L) \;=\; 7L + 4I_0 \;\le\; 8L + 40\log(1 + 2b^2)\cdot u \;\le\; fa(\log b)^5 .
+\]
+Lean は、$7L$ を $8L$ に上げた形 $2\,(4L + 2\cdot10\log(1 + 2b^2)\,u)$ を経て、最後の比べを、大きさの条件から出す。
 \end{enumerate}
-Lean の証明の式（\texttt{h\_remainder}、\texttt{h\_volume\_completion}、\texttt{h\_round}、\texttt{h\_both}、\texttt{h\_half}、\texttt{h\_idx\_le}、\texttt{h\_err}）は、この順の計算である。
+Lean の本文は、段 (1)〜(3) を、\texttt{h\_span}・\texttt{hy\_short}、\texttt{he}・\texttt{he\_sum}、\texttt{h\_remainder} の順に作り、段 (4) の \texttt{h\_volume}・\texttt{h\_completion} を用意して、段 (5)(6) を、一つの \texttt{calc}（四行）で書く。
 %% END 3YPE
 
 %% BLOCK id=JZEZ kind=interp role=summary topic=assembly
-%%   lean=le_of_hasLogBound
-%%   uses=3YPE basis=lean-proof collated=snap-20261205-1
+%%   lean=le_of_hasLogBound,shortFamilyLogCost_le
+%%   uses=3YPE basis=lean-proof collated=snap-20261207-3
 \begin{interpretation}[確かめて分かったこと]
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{主不等式の証明に、現実の形に入らない議論は、無かった。}当てはめの側に残るのは、(a) 族 $y$ を選ぶ線形代数（張る空間の基底を取る）、(b) 定理 B の個数と不足を、数に直す計算、(c) 誤差を $L$ と $I_0$ にまとめる、大きさの比べ（\lean{le_of_hasLogBound} が十四か所）、だけである。
-\item \textbf{定数の出どころが見える。}最後の $8L + 4I_0$ の係数は、$4L = L$（長さの誤差）$+\,L$（持ち上げの費用）$+\,2L$（$E_{\mathrm{scal}} \le b$ と、補う費用 $\le b$ を、それぞれ $L$ に上げた分）、$2I_0$ は指数が二回入る分、全体の $2$ 倍は $n \ge \mathrm{dim}/2$。
+\item \textbf{主不等式の証明に、現実の形に入らない議論は、無かった。}当てはめの側に残るのは、(a) 族 $y$ を選ぶ線形代数（張る空間の基底を取る）、(b) 定理 B の個数と不足を、数に直す計算、(c) 誤差を $L$ と $I_0$ にまとめる、大きさの比べ（\lean{le_of_hasLogBound}）、だけである。2026-12-07 の印からは、(c) が、名前の付いた三つの補題（体積の費用、補う費用、長さと指数の合計）に分かれ、主定理の本文には、割り算の \texttt{calc} だけが残る。
+\item \textbf{定数の出どころが見える。}最後の $7L + 4I_0$ の内訳：$L$ は、長さの誤差 $\varepsilon + 2(G - \hat{G})$（一本ごとの量なので、$n$ で割っても $1$ 倍）。残りの $6L + 4I_0$ は、$\mathrm{dim}$ に比例する三つ（指数 $2I_0$、体積 $L + b$、補う費用 $b$）を、$\mathrm{dim}/n \le 2$ 倍し、$b \le L$ で上げた分である。
+\item \textbf{$\mathrm{dim}/n \le 2$ が掛かるのは、$\mathrm{dim}$ に比例する項だけ。}前の版の Lean の証明は、先に $n \le \mathrm{dim}$ で全部を $\mathrm{dim}$ の倍数に上げてから割っていたので、長さの誤差にも $2$ が掛かっていた（$8L + 4I_0$）。いまは、先に割るので、掛からない。最後の主張は同じである。
 \end{itemize}
 \end{interpretation}
 %% END JZEZ
