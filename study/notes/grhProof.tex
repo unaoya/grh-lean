@@ -107,6 +107,10 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 %% BLOCK id=0WWT kind=box topic=certainty
 %%   basis=reading collated=snap-20261205-1
 \begin{center}
+\fbox{\parbox{0.9\linewidth}{\textbf{書きかけです。}この文書は、まだ書いている途中のもので、毎日、書き換わる。同じ事柄の説明が二度出る所、証明の細部がまだ書かれていない所、内容を確かめていない所が残っている。}}
+\end{center}
+
+\begin{center}
 \fbox{\parbox{0.9\linewidth}{\small この文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
 \end{center}
 %% END 0WWT
@@ -1016,8 +1020,8 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 %% END N9KM
 
 %% BLOCK id=2FJY kind=interp role=main topic=sfin-classes
-%%   lean=weightedPrimeSum
-%%   uses=9RF9,RSWB basis=hand-calc collated=snap-20261205-2
+%%   lean=weightedPrimeSum,sum_lambdaKResidueClass_mul_posPart_of_two_values,card_filter_mul_mem_of_constant_image,remainder_eq_sum
+%%   uses=9RF9,RSWB,7BLG basis=lean-proof collated=snap-20261207-7
 \begin{interpretation}[$s_{\mathrm{fin}}$ は、何を数えるか：どの類を、どこまで]\label{int:MI-excess}\label{int:MI-excess-classes}
 \textbf{重みを付けた和。}リーマンのゼータ関数の場合に、$\pi(x)$ の代わりに $\psi(x) = \sum_{n \le x}\Lambda(n)$ を使うのと同じ理由で、素数を $\Lambda$ の重みで数え、さらに $1/\nu - 1/y$ の重みを付けた、長さ $y$ の和を使う。$s_{\mathrm{fin}}$ は、はじめから、この形である：$y = a/w$ と置くと
 \[
@@ -1029,6 +1033,7 @@ $1/\nu$ の重みが付くので、個数での $\sqrt{x}$ は、この和では
 \[
   s_{\mathrm{fin}}(a, 1) \;=\; a\Bigl[\ \underbrace{\sum_{\substack{\nu \le x \\ \nu \equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1x\Bigr)}_{\text{類 } 1 \text{ の素数。長さ } x \text{ まで}} \;+\; \underbrace{\sum_{\substack{\nu \le x_1 \\ \nu \not\equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1{x_1}\Bigr)}_{\text{ほかの類の素数。長さ } x_1 \text{ まで}}\ \Bigr] .
 \]
+（この式は、補題~\ref{lem:rem} の証明（\ref{sec:rem-words-proof}）の段 1〜5 を、$\#\Phi_a = \#\Phi' = 1$ で使ったものである：Lean の非公開の補題 \texttt{sum\_lambdaKResidueClass\_mul\_posPart\_of\_two\_values}（段 1〜4。重さが $\Phi'$ の上で $a/x$、ほかで $a/x_1$）と \texttt{card\_filter\_mul\_mem\_of\_constant\_image}（段 3。$-\nu\tau \in \Phi'$ となるのは $\nu \equiv 1 \bmod q_0$ のときだけ）、段 5 の一つめの等号 \lean{remainder_eq_sum}。$q_1 = q_0$ では $\Phi_a = \{1\}$、$\Phi' = \Phi_b = \{-1\}$ である。）
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{重さ $w$ は、類ごとに、どこまで数えるかを決めている。}重さが大きい類（$b$）は短く、小さい類（$a/x_1$）は長く数える。$b$ の素点が「知りたい類」の印で、$x_1$ は「ズレを、選び方で小さくできる長さ」である。
 \item \textbf{$x_1$ は、$x$ より、ずっと大きい}（$x_1 \ge x^{10^6}$）。$x_1$ の役割は、解釈~\ref{int:x1-role}。
@@ -1039,8 +1044,8 @@ $-\nu$ のマイナスのため、「$\nu \equiv 1$」が「$\Phi_b \equiv -1$�
 %% END 2FJY
 
 %% BLOCK id=K520 kind=interp role=main topic=smain-reading
-%%   lean=mainPrimeSum,re_logDerivMean_one,chowlaSelbergConst,sum_classOne_weightedPrimeSum_sub_logMean_eq
-%%   uses=9RF9,2FJY basis=hand-calc collated=snap-20261207-5
+%%   lean=mainPrimeSum,re_logDerivMean_one,chowlaSelbergConst,sum_classOne_weightedPrimeSum_sub_logMean_eq,sum_lambdaKResidueClass_mul_posPart,card_mul_weightedLogMean_of_two_values
+%%   uses=9RF9,2FJY,7BLG basis=hand-calc collated=snap-20261207-7
 \begin{interpretation}[$s_{\mathrm{main}}$ は、平均の主項]\label{int:MI-excess-shift}
 \textbf{$\tau$ は、ずらしである。}一般には、和を、行き先の素点 $\tau' = \mathrm{pl}(-\nu)\tau$ で分ける：
 \[
@@ -1052,16 +1057,21 @@ $\tau$ は、重さの配置を、$\tau$ だけずらす：$\tau$ を変える�
 \[
   \frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;\approx\; \frac1f\sum_{\tau' \in \Phi}a\bigl(\log a - \log w(\tau') - 1 - C\bigr) \;=\; a\Bigl(\log a - \frac1f\sum_{\tau' \in \Phi}\log w(\tau') + c_{d,1}\Bigr) \;=\; s_{\mathrm{main}} .
 \]
-$\tfrac1f\sum_{\tau'}\log w(\tau') = \log\bar{w}$ は、重さの幾何平均の対数である。つまり、$s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、出発点 $\tau$ についての平均の主項で、「素数が、$q_1$ を法とする類に、均等に分布している」と仮定した時の値でもある。$\tau$ によらない。Lean の注釈は、「$\Phi_a$ での平均の主項」と言う：$\#\Phi_a\cdot s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)$ は等式で（補題~\ref{lem:MI-remeq} の \lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq} の証明の段。private の補題 \texttt{card\_mul\_weightedLogMean\_of\_two\_values}）、右辺が、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項である。$\Phi$ の全体での平均と、主項は同じになる（書き手の計算）。
+$\tfrac1f\sum_{\tau'}\log w(\tau') = \log\bar{w}$ は、重さの幾何平均の対数である。つまり、$s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、出発点 $\tau$ についての平均の主項で、「素数が、$q_1$ を法とする類に、均等に分布している」と仮定した時の値でもある。$\tau$ によらない。Lean の注釈は、「$\Phi_a$ での平均の主項」と言う：$\#\Phi_a\cdot s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)$ は等式で（補題~\ref{lem:MI-remeq} の \lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq} の証明の段。private の補題 \texttt{card\_mul\_weightedLogMean\_of\_two\_values}）、右辺が、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項である。\textbf{$\Phi$ の全体での平均は、等式で書ける}（書き手の計算。Lean に、この形の補題は無い）。$\nu$ ごとに $\tau \mapsto \mathrm{pl}(-\nu)\tau$ は $\Phi$ の全単射なので、$\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) = \sum_{\tau' \in \Phi}\sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(a/\nu - w(\tau')\bigr)_+$。内側の和は、\lean{sum_lambdaKResidueClass_mul_posPart}（$q = 1$、$y = a/w(\tau') \le a$。証明の段 5）で $a\bigl(R_{d,1}(a/w(\tau')) + \log(a/w(\tau')) + c_{d,1}\bigr)$ だから
+\[
+  \frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;=\; s_{\mathrm{main}} \;+\; \frac{a}{f}\sum_{\tau' \in \Phi}R_{d,1}\bigl(a/w(\tau')\bigr) .
+\]
+上の「$\approx$」は、右辺の剰余を落としたもので、$\Phi$ の全体での平均の主項と、$\Phi_a$ での主項（上の等式。証明の段 6）は、同じ $s_{\mathrm{main}}$ である。
 \end{interpretation}
 %% END K520
 
 %% BLOCK id=D8X5 kind=interp role=main topic=rem-reading
-%%   uses=9RF9,K520,6EAG basis=hand-calc collated=snap-20261205-1
+%%   lean=card_filter_mul_mem_of_constant_image,placeClass_placeOfInt_eq_neg_one_iff
+%%   uses=9RF9,K520,6EAG,7BLG basis=lean-proof collated=snap-20261207-7
 \begin{interpretation}[$\mathrm{rem}$ は、$\Phi_a$ で足したズレ。主な項は $R_{d,q_0}(x)$]\label{int:MI-rem-reading}
 \textbf{$\mathrm{rem}$ は、$\Phi_a$ から出発した時の、平均からのズレである。}$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。$\Phi$ の全体で足せば、ズレは打ち消す（解釈~\ref{int:MI-excess-shift}）。$\Phi_a$ だけで足すのは、長さ $a$ の行を持つのが $\tau \in \Phi_a$ だけで、構成が出す和が、はじめから $\Phi_a$ についての和だからである。
 
-\textbf{足すと、$q_0$ を法とする類だけの話になる。}$\tau \in \Phi_a$（$\equiv 1 \bmod q_0$）と、$\tau' \in \Phi_b$（$\equiv -1 \bmod q_0$）について、$\mathrm{pl}(-\nu)\tau = \tau'$ なら $\nu \equiv 1 \bmod q_0$。逆に、$\nu \equiv 1 \bmod q_0$ と $\tau' \in \Phi_b$ を決めると、$\tau = \mathrm{pl}(-\nu)^{-1}\tau' \in \Phi_a$ が一つ決まる。だから、$\tau \in \Phi_a$ と $\tau' \in \Phi_b$ についての二重の和は、$\nu \equiv 1 \bmod q_0$ についての一つの和の、$\#\Phi_b$ 倍になる。$q_1$ を法とする細かい類は、足すと消える。
+\textbf{足すと、$q_0$ を法とする類だけの話になる。}$\tau \in \Phi_a$（$\equiv 1 \bmod q_0$）と、$\tau' \in \Phi_b$（$\equiv -1 \bmod q_0$）について、$\mathrm{pl}(-\nu)\tau = \tau'$ なら $\nu \equiv 1 \bmod q_0$。逆に、$\nu \equiv 1 \bmod q_0$ と $\tau' \in \Phi_b$ を決めると、$\tau = \mathrm{pl}(-\nu)^{-1}\tau' \in \Phi_a$ が一つ決まる。だから、$\tau \in \Phi_a$ と $\tau' \in \Phi_b$ についての二重の和は、$\nu \equiv 1 \bmod q_0$ についての一つの和の、$\#\Phi_b$ 倍になる。$q_1$ を法とする細かい類は、足すと消える。これは、補題~\ref{lem:rem} の証明の段 3（Lean の非公開の補題 \texttt{card\_filter\_mul\_mem\_of\_constant\_image}。類が $-1$ になる条件は \lean{Parameters.placeClass_placeOfInt_eq_neg_one_iff}）で、$\Lambda_K$ を掛けて類 $1 \bmod q_0$ の項だけを残すのが段 4 である。
 
 \textbf{主な項は $R_{d,q_0}(x)$。}補題~\ref{lem:MI-remeq}（データでの形は解釈~\ref{int:MI-remeq-data}）で、$\mathrm{rem}$ は、剰余 $R_{d,q_0}(x)$、$R_{d,q_0}(x_1)$、$R_{d,1}(x_1)$ で書ける。主な項は $R_{d,q_0}(x)$：解釈~\ref{int:MI-excess-classes} の絵の、「類 $1$ を、長さ $x$ まで数えた部分」のズレである。長さ $x_1$ の項は、$\#\Phi_b$ で割ると、括弧 $R_{d,q_0}(x_1) - Q\,R_{d,1}(x_1)$（$Q = \#\Phi_a/\#\Phi_b$）の形でまとまって残り、主不等式の後で、$x_1$ を選んで小さくする。
 
@@ -1727,7 +1737,6 @@ $L(1,\chi)\ne0$（$\chi\ne1$。ディリクレ） & 下の小節 & Mathlib の \
 \item \textbf{Lean の四つの層}（\ref{sec:MI-abstract-lean}）：書き手は、二つの定理の主張と、現実の形の証明のうち、芯を呼ぶ所を読み（2026-12-04）、抽象的な形の仮定と結論に、項ごとに当てた。「外れている所」は、証明を読んだ調査の報告（2026-12-04）による。書き手は、挙げた宣言の主張を \texttt{grh-snapshot} で見た。
 \item 当てはめと六つの項、何が消えて何が残るか（\ref{part:claims}）の確かさは、その章の頭の箱。
 \item \textbf{出どころ}：証明の道筋（\ref{sec:MI-route}）は、人（数学者）と書き手のやり取りで整理した、大まかな筋（式は、誤差と定数を省いてある。正確な主張は、それぞれの節にある）。質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）：積公式の使い方、六つの項、行ごとの見方。すべての素点を合わせる理由（解釈~\ref{int:MI-allplaces}）は、人の問いへの、書き手の説明で、数学として新しいことは言っていない（積公式と、格子の点の議論）。
-\item 決着していないことは、章の終わりの解釈~\ref{int:MI-ch1-uncertain} に、まとめた。
 \end{itemize}}}
 %% END 37Y3
 
@@ -1849,7 +1858,7 @@ $V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合
 %% BLOCK id=RYXJ kind=interp role=summary topic=abstract-ideal
 %%   uses=7GC9,GY2M basis=reading collated=snap-20261205-1
 \begin{interpretation}[格子の言葉で言うと（絵）]\label{int:MI-lattice}
-主不等式の証明は、数の幾何の形をしている：\textbf{共体積の大きい格子の中に、短いベクトルは、独立には、そう多く取れない。}舞台は、目標の空間 $\mathcal{T}$（$\dim\mathcal{T}$ 次元）を、下の反復持ち上げ $\Theta_1$ で送った先である。
+（書き手の絵である。）主不等式の証明は、数の幾何の形をしている：\textbf{共体積の大きい格子の中に、短いベクトルは、独立には、そう多く取れない。}舞台は、目標の空間 $\mathcal{T}$（$\dim\mathcal{T}$ 次元）を、下の反復持ち上げ $\Theta_1$ で送った先である。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{格子 $\Lambda$}：送った先の、整な形式の全体（説明のためのもので、Lean には、この形の対象は無い。下の「絵からずれる所」の (1)）。
 \item \textbf{$\Lambda$ の共体積は、大きい}（下界。体積の側。\ref{part:C}）：グラム行列式で測って、$e^{\mathrm{dim}\cdot\mathrm{main}}$ の程度以上。
@@ -2067,7 +2076,6 @@ $V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合
 \item \textbf{(H5) は、すべての許されるひねりについての仮定。}証明が使うのは、$\iota$ ごとに、(H3) の $\xi_\iota$ 一つでの値だけである。それでも、「すべての」で仮定するのは、(H3) と (H5) を、互いに参照しない、独立な仮定にするためである。実際に、定理 A(b) は、すべての許されるひねりについて、示されている。指数の仮定は、格子の定理の仮定 (H5$'$) として入ってきて（定理 A(b) が作る）、補題~\ref{lem:C-product} の証明の段 1 でだけ使われる。
 \item \textbf{補うベクトルの取り方。}(H6) は、「大きさと分母の分かったベクトルの集合 $Z$ が、$V$ を張る」という形で、$y$ によらない。どの一次独立な $y$ にも、$Z$ から $z_1, \dots, z_{\mathrm{dim}-n}$ を選んで、$V$ の基底に補える（Lean では、定理~\ref{thm:MI-short-family} の証明の最初の段。\lean{MatrixAlgebra.exists_extend_basis_of_span_eq_top}）。この形の $Z$ を作るのは、Lean の定理 \lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}（文書では、解釈~\ref{thm:C-aux}）である。
 \item \textbf{(H5) の関係式}$\ \sum_pe_p\log p \le -n\widehat{\mathrm{Gain}} + \delta$ は、組み立ての段 (2) の式 $\sum_{p \in U}e_p\log p \le \mathrm{dim}\,I_0 - n\,\widehat{\mathrm{Gain}}$ に合わせた（$\delta = \mathrm{dim}\cdot I_0$）。Lean の主不等式の証明との照合は、\ref{sec:MI-check}。
-\item \textbf{なぜ、部分空間で済ませないか}（書き手の考え）。$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$T_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
 \end{itemize}
 \end{interpretation}
 %% END RHVS
@@ -2096,7 +2104,7 @@ $V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合
 \item \textbf{精度に当たるのは、設計である}：大きな項（短い行の大きさと割り切れ方。$\mathrm{main}$ の二つの半分）が、同じ種類の素点の中で、$y$ と $F$ の間で、ちょうど打ち消し、長い行のずれ $\mathrm{rem}$ だけが残るように、作ってある（その条件は、解釈~\ref{int:MI-cancel-condition}）。
 \end{itemize}
 
-\textbf{何がアイディアで、何が設計か。}（パラメータを役目で分けた一覧は、解釈~\ref{int:MI-param-roles}。）
+\textbf{何がアイディアで、何が設計か}（書き手の読み。出どころは質疑の整理、2026-12-04）。（パラメータを役目で分けた一覧は、解釈~\ref{int:MI-param-roles}。）
 \begin{itemize}[leftmargin=*,nosep]
 \item アイディア：積公式で、上界の和が負になれないことを使う（超越数論、ディオファントス近似で、古くからある型の議論）。
 \item 設計 1：上界を、鋭く取れる対象を作る（テータ持ち上げと jet。\ref{sec:lift-jet}）。
@@ -2150,20 +2158,6 @@ $V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合
 \end{interpretation}
 %% END K6A8
 
-\subsection{決着していないこと}\label{sec:MI-reading-guide}
-
-%% BLOCK id=VZMR kind=box topic=open-points
-%%   basis=reading collated=snap-20261207-5
-\begin{interpretation}[この章の、決着していないこと]\label{int:MI-ch1-uncertain}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{「何が設計されているか」}（解釈~\ref{int:MI-productidea}）は、書き手の読み（出どころ：質疑の整理、2026-12-04）。
-\item \textbf{階乗の絵}（解釈~\ref{int:MI-allplaces}）は、大づかみの絵である。テイラー級数そのものは整でなく、階乗が、そのまま割り切れ方になるのではない。
-\item \textbf{格子の絵}（解釈~\ref{int:MI-lattice}）は、書き手の絵である。格子 $\Lambda$ は、Lean には無い。式の定数（グラム行列式の正規化、$\lesssim$ の中身）は、絵のために合わせたもの。
-\item \textbf{なぜ、部分空間で済ませないか}（解釈~\ref{int:MI-abstract-notes} の終わり）は、書き手の考えで、Lean で確かめたものではない。
-\end{itemize}
-\end{interpretation}
-%% END VZMR
-
 \section{舞台：データ、空間、量}\label{part:stage}
 
 %% BLOCK id=S0QV kind=link topic=guide
@@ -2180,7 +2174,6 @@ $V$ を有限次元の複素内積空間、$\mathrm{Tw}$ を $1$ を持つ集合
 \item \textbf{この章は、定義と、その読み（解釈）である。}Lean の定義は、定義の環境の中だけ。ヤング図形の行の長さ $\ell_{\tau,i}(n_j)$ の式は、Lean の定義の場合分けから、手で書き直したもの（定義~\ref{sub:def:forms} の中に注記がある）。符号の個数の表（定義~\ref{def:MI-spaces}）は、(3) の式から、手で数えたものである。
 \item \textbf{Lean の補題であるもの}：主項の等式（解釈~\ref{int:MI-excess-shift}）は、補題~\ref{lem:MI-remeq}（\lean{ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq}）の証明の中の段（private の補題 \texttt{card\_mul\_weightedLogMean\_of\_two\_values}）。
 \item \textbf{書き手の手の計算と読み}：量の意味（解釈~\ref{int:MI-excess}〜\ref{int:MI-main-vs-smain}）。
-\item 決着していないことは、章の終わりの解釈~\ref{int:MI-ch2-uncertain} に、まとめた。
 \end{itemize}}}
 %% END M66M
 
@@ -2417,12 +2410,16 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 %% END 70F7
 
 %% BLOCK id=BCM0 kind=def topic=forms
-%%   lean=spaceY,PrincipalForm,chosenGL,goodProjTranslate,TargetForm basis=lean-statement collated=snap-20261205-1
+%%   lean=spaceY,PrincipalForm,paramW,targetParameterAt,ofHC,typeKernel,dsKernel,IsForm,chosenGL,goodProjTranslate,TargetForm basis=lean-statement collated=snap-20261207-7
 \begin{definition}[下の列と、目標の保型形式]\label{def:target}
-\leanhead{\lean{AdmissibleData.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{AdmissibleData.e₀}、\lean{goodProjTranslate}、\lean{targetDim}}{MainProof/Data/HermitianSpaces.lean:700、MainProof/Data/LevelsAndForms.lean:384、MainProof/Data/LevelsAndForms.lean:146、MainProof/Data/LevelsAndForms.lean:164、MainProof/Data/PoincareMap.lean:82、MainProof/Data/LevelsAndForms.lean:489}
+\leanhead{\lean{AdmissibleData.spaceY}、\lean{PrincipalForm}、\lean{AdmissibleData.paramW}、\lean{SchurModule.targetParameterAt}、\lean{AutomorphicForm.FormKernel.ofHC}、\lean{DiscreteSeries.HCParam.dsKernel}、\lean{UnitaryGroups.Space.IsForm}、\lean{chosenGL}、\lean{AdmissibleData.e₀}、\lean{goodProjTranslate}、\lean{targetDim}}{MainProof/Data/HermitianSpaces.lean:700、MainProof/Data/LevelsAndForms.lean:384、MainProof/Data/HermitianSpaces.lean:140、Representations/SchurModule/YoungDiagram/General/TowerWeights.lean:32、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/Basic.lean:87、Representations/DiscreteSeries/HarishChandra/Parameters.lean:169、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/Basic.lean:173、MainProof/Data/LevelsAndForms.lean:146、MainProof/Data/LevelsAndForms.lean:164、MainProof/Data/PoincareMap.lean:82、MainProof/Data/LevelsAndForms.lean:489}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $Y_0$ を、$E$ の上の階数 $r$ のエルミート空間（定値でない。符号は、データで決まる）、$Y_m$ を、$X_m$ の最後の基底を除いた、階数 $n_m - 1$ の定値のエルミート空間とする。$G(Y_m) = U(Y_m)(\mathbb{A}_f)$。
-\item $\mathcal{A}^{\mathrm{pr}}(Y_0)$ を、$U(Y_0)(\mathbb{A})$ の上の保型形式で、無限素点での型がデータで決まるパラメータ $\varsigma$、レベルが $K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}$ のものの空間とする（式は、ここでは書いていない）。
+\item \textbf{型 $\varsigma$。}無限素点 $\tau \in \Phi$ と、$Y_0$ の基底の番号 $n = 0, \dots, r - 1$（定義~\ref{def:MI-spaces} (2)）について
+\[
+  \varsigma_\tau(n) \;=\; \begin{cases} \lfloor k/2\rfloor - 1 - n & (n + 1 < k), \\ -\bigl(w(\tau) + 2(n + 2 - k)\,h_2\bigr) & (n + 1 \ge k) \end{cases}
+\]
+（$h_2 = \Delta/2$。ハリシュ＝チャンドラのパラメータ。符号は $\varepsilon_0$）。$e_\varsigma(x) = \prod_{\tau \in \Phi}\mathrm{deg}_{\varsigma_\tau}\,\overline{c_{\varsigma_\tau}(x_\tau)}$（$x \in U(Y_0)(\mathbb{R})$。$c_{\varsigma_\tau}$ は離散系列の係数、$\mathrm{deg}_{\varsigma_\tau}$ はその形式次数）と置く。$\mathcal{A}^{\mathrm{pr}}(Y_0)$ を、$U(Y_0)(\mathbb{A})$ の上の、有界な保型関数 $F$ で、次を満たすものの空間とする：$e_\varsigma$ が可積分なら、右の畳み込みで $\int_{U(Y_0)(\mathbb{R})}e_\varsigma(x)\,F(gx)\,dx = F(g)$。$F$ は、レベル $K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}$ で固定される（指標は自明）。
 \item $\bar{\mathsf G} = \prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)$（有限群。$\mathbb{F}_w$ は $w$ の剰余体）。$\bar{\mathsf G}$ は $\mathcal{A}^{\mathrm{pr}}(Y_0)$ に働く。$e_0 \in \mathbb{C}[\bar{\mathsf G}]$ を、決まった中心の冪等元（良い型の冪等元の和）とする。$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0 \in \mathbb{C}[\bar{\mathsf G}]$ と置く：$e_0$ の係数の分母を払ったもので、係数 $\tilde{e}_0(s')$（$s' \in \bar{\mathsf G}$）は代数的整数である（$\tilde{e}_0$ は、$\bar{\mathsf G}$ の表現の指標から決まる元）。$s \in \bar{\mathsf G}$ について、$\tilde{e}_0\,s$ は、$s$ の作用の後に $\tilde{e}_0$ を当てる写像 $\mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{T}$。
 \item \textbf{目標の保型形式}の空間：$\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)$。目標の次元 $\dim_{\mathbb{C}}\mathcal{T}$ を、式の中では $\mathrm{dim}$ と略す（$d$ は、虚二次体の素数だけに使う）。
 \end{enumerate}
@@ -2456,11 +2453,16 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 %% END 9KYM
 
 %% BLOCK id=AEUM kind=def topic=maps
-%%   lean=lowerChain,Θ,normSqAt,classSum,weylNormSq basis=lean-statement collated=snap-20261207-5
+%%   lean=lowerChain,Θ,paramY,chainChar,pairThetaKer,datumY,formLiftWithLevelIndex,formLift,lift,algebraicChainLift,normSqAt,classSum,weylNormSq basis=lean-statement collated=snap-20261207-7
 \begin{definition}[下の反復持ち上げ、共役のノルム]\label{def:lower}\label{def:norms}
 \leanhead{\lean{AdmissibleData.lowerChain}、\lean{AdmissibleData.Θ}、\lean{AutomorphicForm.LevelPlaces.LevelForm.normSqAt}、\lean{NumberFields.classSum}、\lean{SchurModule.weylNormSq}}{MainProof/Data/ThetaLifts.lean:545、MainProof/Data/ThetaLifts.lean:642、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:402、NumberTheory/NumberFields/Adelic/Hecke/Basic.lean:192、Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean:290}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\Theta_1 : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列 $Y_0 \to Y_1 \to \cdots \to Y_m$ に沿って、（ひねらない）テータ持ち上げを $m$ 回合成した線形写像とする（構成は、この文書では書かない。出てくる持ち上げの一覧は \ref{sec:lifts-overview}）。$\mathcal{A}(Y_m)$ は定義~\ref{sub:def:forms} (5)（値は、$Y_m$ の重さのワイル加群 $V_Y$。その整数成分のグラム行列を $\mathsf{G}_Y$ とする）。
+\item \textbf{一本の持ち上げ。}$\psi \in \mathrm{Tm}$（定義~\ref{def:twists}）と $j < m$ について、$\mathcal{A}_{\varsigma_j}(Y_j)$ を、$Y_j$ の上の、型 $\varsigma_j$ の形式の空間（(2) の $\mathcal{A}^{\mathrm{pr}}$ と同じ形で、レベルの条件を外したもの。$\varsigma_j$ は Lean の \lean{AdmissibleData.paramY} $j$ の半分で、$\varsigma_0 = \varsigma$）とする。指標 $\mu_{\psi,j} = \chi'_{j+1}\,\psi^{\,j+1}$（$\chi'_{j+1}$ は定義~\ref{def:C-aux} (1) を、データの二つの指標と $g = \Delta$ で取ったもの。Lean の \lean{ThetaLift.chainChar}）でひねった、組 $(Y_j, Y_{j+1})$ のヴェイユ表現 $\omega$（指標は、$\mu_{\psi,j}\,\upsilon^{\lfloor\dim Y_j/2\rfloor}$ と $\mu_{\psi,j}\,\upsilon^{\lfloor\dim Y_{j+1}/2\rfloor}$。\lean{Weil.pairThetaKer}）と、シュワルツ関数 $\phi^Y_{\psi,j} = h_j \otimes \Upsilon_{\psi,j}$（$h_j$ は、無限素点で、$Y_j$、$Y_{j+1}$ の型と符号から決まる結合調和多項式。$\Upsilon_{\psi,j}$ は、有限素点で、レベルの素点（選んだ素点と、$\psi$ の $Q$ の素点）では包含の行列の指示関数、ほかでは真空。\lean{AdmissibleData.datumY}）について
+\[
+  \theta^Y_{\psi,j}(F)(h) \;=\; [K^{\mathrm{std}} : K_{\psi,j}]\int_{U(Y_j)(E)\backslash U(Y_j)(\mathbb{A})}\theta\bigl(\omega(g, h)\,\phi^Y_{\psi,j}\bigr)\,F(g)\,dg
+\]
+と置く（$K_{\psi,j}$ はレベル、$[K^{\mathrm{std}} : K_{\psi,j}]$ は標準のレベルでの指数。Lean の \lean{ThetaLift.formLiftWithLevelIndex}。積分の形は \lean{UnitaryGroups.Space.lift} で、Lean の \lean{ThetaLift.formLift} は、速く減衰する形式で、像が型 $\varsigma_{j+1}$ の形式になる所では、これと一致するように選んだ線形写像）。
+\item \textbf{下の反復持ち上げ}：$\Theta_\psi = \mathrm{alg}\circ\theta^Y_{\psi,m-1}\circ\cdots\circ\theta^Y_{\psi,0} : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$（$\mathrm{alg}$ は、標準の空間 $Y_m$ の上の形式を、代数的保型形式として読む写像。Lean の \lean{ThetaLift.algebraicChainLift}。$\Theta_\psi$ は \lean{AdmissibleData.lowerChain} $\psi$）。$\Theta_1$ は $\psi = 1$ の場合。Lean の \lean{AdmissibleData.Θ} は、$\Theta_\psi$ を $\mathcal{T}$ に制限し、レベルつきの形式として読んだもの。出てくる持ち上げの一覧は \ref{sec:lifts-overview}。$\mathcal{A}(Y_m)$ は定義~\ref{sub:def:forms} (5)（値は、$Y_m$ の重さのワイル加群 $V_Y$。その整数成分のグラム行列を $\mathsf{G}_Y$ とする）。
 \item \textbf{共役のノルム}（二乗和のノルム）。$\sigma \in \mathrm{Aut}\,\mathbb{C}$ と、レベル $K_Y$ の $\eta \in \mathcal{A}(Y_m)$ について
 \[
   \|\eta\|_{2,\sigma}^2 \;=\; \sum_{c \in \mathrm{Cl}(Y_m)}\mu_c\,\mathrm{Re}\Bigl(\overline{\sigma(\eta(h_c))}^{\,t}\,\mathsf{G}_Y\,\sigma(\eta(h_c))\Bigr)
@@ -2595,18 +2597,6 @@ Lean に、この二つの定義は無い：主不等式 \lean{star_inequality} 
 目標への写像（定義~\ref{def:maps}）は、これらの数を使わない。使うのは、定理 A(a) の大きさ（$\mathrm{gain}_p$）と、定理 A(b) の指数（$\mathrm{err}_p$、$g_p$）である。利得の意味（解釈~\ref{int:MI-gain}）と、足し引きの勘定は、\ref{sec:accounts}。
 %% END QGEL
 
-\subsection{決着していないこと}\label{sec:stage-open}
-
-%% BLOCK id=3FCY kind=box topic=open-points
-%%   basis=reading collated=snap-20261205-1
-\begin{interpretation}[この章の、決着していないこと]\label{int:MI-ch2-uncertain}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{量の意味}（解釈~\ref{int:MI-excess}〜\ref{int:MI-rem-reading}）。次のものは、書き手の計算で、Lean の補題と照らしていない：簡単な場合の式（解釈~\ref{int:MI-excess-classes}）、「$\Phi$ の全体での平均と、主項は同じ」（解釈~\ref{int:MI-excess-shift}）、$\Phi_a$ で足した時の数え方（解釈~\ref{int:MI-rem-reading}）。
-\item \textbf{書いていないもの}：目標の空間の、無限素点での型（定義~\ref{def:target} (2) のパラメータ $\varsigma$）の式と、下の反復持ち上げ $\Theta_1$ の構成（定義~\ref{def:lower}）。
-\end{itemize}
-\end{interpretation}
-%% END 3FCY
-
 \section{当てはめと、六つの主張}\label{part:claims}
 
 %% BLOCK id=50M1 kind=box topic=certainty
@@ -2617,7 +2607,6 @@ Lean に、この二つの定義は無い：主不等式 \lean{star_inequality} 
 \item \textbf{六つの項の注意}（\ref{sec:MI-product}）は、質問役のチャットが、芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} の証明を読んだもの。
 \item \textbf{当てはめ}（\ref{sec:MI-application}）：設定の注の「$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整」が、$Y_m$ のレベルが十分小さいことから出ることは、その欄の証明を読んだ。(H2) の誤差の分け方は、当てはめ \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family} の証明と、\src{New/LowerBound/ChainVolumeBounds.lean} の定義と主張を読んだ。表の「実現する Lean の出口」の列と、仮定ごとの注は、それを受け持つ章の主張を、短く言ったもので、確かさは、その章の箱と、終わりの解釈による。出口の宣言の名前は、根拠の定理の一覧（\ref{sec:MI-ground}）と同じ。$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）は、証明の段（どの補題を、どの仮定で呼ぶか）を読んだ（注の (H7)）。
 \item \textbf{六つの主張}（\ref{sec:six-claims}）：小見出しの頭の定義は、第二部から動かしたもの（確かさは、元の章の箱による）。$F$ の側の定理~\ref{thm:F-exit} と定義~\ref{def:F-bounds} は、書き手が \texttt{grh-snapshot} の主張と定義を読んで書いた（2026-12-07）。
-\item 決着していないことは、章の終わりの解釈~\ref{int:claims-uncertain} に、まとめた。
 \end{itemize}}}
 %% END 50M1
 
@@ -2760,7 +2749,7 @@ $g$、$l$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C
 \[
   \Theta_\psi\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) \;=\; \mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
 \]
-Lean に、$c_{\mathrm{ss}}$ という定数の宣言は無い。後の定理は、スケール $c$ と、「$c$ はシーソーのスケールである」という仮定を、引数に取る。$c^{-1}$ を掛けて射影する写像は \lean{AdmissibleData.projectedPoincareAt}（一般の形は \lean{AutomorphicForm.projectedPoincareMapAt}）。
+Lean に、$c_{\mathrm{ss}}$ という定数の宣言は無い。後の定理は、スケール $\lambda$ と、「$\lambda$ はシーソーのスケールである」という仮定を、引数に取る。$\lambda^{-1}$ を掛けて射影する写像は \lean{AdmissibleData.projectedPoincareAt}（一般の形は \lean{AutomorphicForm.projectedPoincareMapAt}）。
 \end{interpretation}
 %% END 3D2X
 
@@ -2888,7 +2877,7 @@ $\mathrm{Tm} = \{(\psi, Q) : \text{(a)〜(c)}\}$。
 \item[(b)] $Q$ は $E$ の有限素点の有限集合で、$Q \cap \bar{Q} = \emptyset$、$\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1$。
 \item[(c)] $\psi$ の馴分岐の部分 $\psi_w$（素点 $w$ の剰余体の乗法群の指標）は、$w \notin Q$ で $\psi_w = 1$。
 \end{itemize}
-$\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$ と置く。$1 = (1, \emptyset) \in \mathrm{Tm}$。$\psi \in \mathrm{Tm}$ ごとに、ひねった持ち上げ $\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$（$j < m$）と、下の反復持ち上げ $\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ が決まる（構成は、この文書では書かない。$\psi = 1$ のとき、定義~\ref{sub:def:chain} の $\theta_j$ と、定義~\ref{def:lower} の $\Theta_1$）。
+$\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$ と置く。$1 = (1, \emptyset) \in \mathrm{Tm}$。$\psi \in \mathrm{Tm}$ ごとに、ひねった持ち上げ $\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$（$j < m$）と、下の反復持ち上げ $\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ が決まる（$\Theta_\psi$ の構成は、定義~\ref{def:lower} (1)(2)。$\theta_{\psi,j}$ の式は、この文書では書かない。$\psi = 1$ のとき、定義~\ref{sub:def:chain} の $\theta_j$ と、定義~\ref{def:lower} の $\Theta_1$）。
 \end{definition}
 %% END W3P0
 
@@ -2899,7 +2888,7 @@ $\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w
 \leanhead{\lean{IntegralForm}、\lean{AdmissibleData.Θ}、\lean{MFoldTwist}、\lean{AdmissibleData.targetTwistedLattice}}{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:474、MainProof/Data/ThetaLifts.lean:642、NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:192、MainProof/Data/CriticalPairs.lean:203}
 素数 $p$ と、同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ を取る。$\mathcal{O}_\iota = \{z \in \mathbb{C} : |\iota(z)|_p \le 1\}$（付値環）。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\psi \in \mathrm{Tm}$（定義~\ref{def:twists}）について、$\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列に沿って、$\psi$ でひねったテータ持ち上げを $m$ 回合成した線形写像とする（$\psi = 1$ のとき、定義~\ref{def:lower} の $\Theta_1$。構成は、この文書では書かない）。
+\item $\psi \in \mathrm{Tm}$（定義~\ref{def:twists}）について、$\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列に沿って、$\psi$ でひねったテータ持ち上げを $m$ 回合成した線形写像とする（構成は、定義~\ref{def:lower} (1)(2)。$\psi = 1$ のとき $\Theta_1$）。
 \item $\eta \in \mathcal{A}(Y_m)$ が \textbf{$\iota$ で整}：$\|\eta(h)\|_{\iota,h} \le 1\ \ (\forall\,h \in G(Y_m))$（ゲージは、定義~\ref{def:forms} (4) と同じ形。$Y_m$ の重さで読む）。
 \item $\mathrm{Tw}^{(m)} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w^{\,n} \ne 1\ \ (\forall\,w \in Q,\ 1 \le n \le m)\}$（定義~\ref{def:twists} の指標のうち、$Q$ の素点で、$m$ 乗までが自明でないもの）。
 \item $\psi \in \mathrm{Tw}^{(m)}$ について、$\mathcal{A}(Y_m)_\psi$ を、$\Theta_\psi$ の行き先の空間（$Y_m$ の上の形式で、レベルと指標が $\psi$ のもの）とし
@@ -3295,13 +3284,15 @@ $F$ & $-\,\mathrm{dim}\,m\,k\sum_\tau s_\infty(w(\tau))$ & $+\,\mathrm{dim}\,m\,
 \bottomrule
 \end{tabular}
 \end{center}
+\textbf{欄ごとの根拠}（番号は、根拠の一覧 \ref{sec:MI-ground-list} の項目）。$y$・無限素点：等式 \lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}（1）。$y$・有限素点：等式 \texttt{ThetaFunction.two\_mul\_sum\_gainAtPrime\_mul\_log}（private）と、定理~\ref{thm:Abp}（2）。$z$：定理~\ref{thm:C-aux-lean}（6）。$F$・無限素点：定理~\ref{thm:F-exit} の (iii) と定義~\ref{def:F-bounds} (1)（4）。$F$・有限素点：定理~\ref{thm:F-exit} の (iv) と \lean{sum_localPrimeSumTotal_mul_log_le}（5）。表の全体を一つにした宣言は無い：$F$ の二つの欄を和にするのは \lean{ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights}（解釈~\ref{int:MI-F-sum}）、それと $y$、$z$ を合わせて積公式に乗せるのは格子の定理~\ref{thm:MI-short-family}（7）で、二つの宣言に分かれている。
+
 足すと
 \[
   0 \;\le\; (n - \mathrm{dim})\,\mathrm{main} \;-\; n\,m\cdot\mathrm{rem} \;+\; (\text{誤差}) .
 \]
 $\mathrm{main} \ge 0$ なので $(n - \mathrm{dim})\,\mathrm{main} \le 0$ は捨て（捨ててよい理由は、解釈~\ref{int:MI-abstract-notes} の一つめ）、$n$ で割り、$\mathrm{dim}$ に比例する誤差に $\mathrm{dim}/n \le 2$ を使ってまとめると、主不等式になる（\ref{sec:MI-assembly}）。表の式と根拠の補題は、\ref{sec:MI-assembly} の解釈~\ref{int:MI-shortrows}。$y$ の有限素点の欄は、丸めた利得 $\widehat{\mathrm{Gain}}$ を、$\mathrm{Gain}$ の等式で開いた形で、差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ は誤差に入る。
 
-\textbf{行ごとに読む。}（①〜④ の番号は、解釈~\ref{int:MI-ell-detail} でも使う。）
+\textbf{行ごとに読む。}（①〜④ の番号は、解釈~\ref{int:MI-ell-detail} でも使う。行ごとの見方は、解釈~\ref{int:MI-ell-detail}、\ref{int:sfin-birth} と組み立ての式を合わせた、書き手の読みである。）
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{① 短い行 $\to$ $\mathrm{main}$。消える。}無限素点の中（大きさ $s_\infty$ どうし）と、有限素点の中（割り切れ方 $s_{\mathrm{fin}}$ どうし）で、$y$ と $F$ が打ち消す。$F$ の側は $\dim\mathcal{T}$ 次元ぶん、$y$ の側は $n$ 本なので、$(\mathrm{dim} - n)$ 倍の分が $(n - \mathrm{dim})\,\mathrm{main}$ として残り、捨てる（上）。$F$ の無限素点の分は $F(1)$ の大きさ（内積公式）から、有限素点の分は、非分裂の小さい素数での $\mathrm{chain}_p$ の中の $2k\,\mathrm{fin}_p\log p$（$\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$。素数の和の、$p$ での項）から出る。つまり、持ち上げの像は、全部の素点を合わせると、$\mathrm{main}$ ぶん、大きい。
 \item \textbf{② 長い行の超過 $\to$ $p_N$ で払う。端数だけ残る。}長い行の「大きさ $-$ 割り切れ方の平均」には、$F$ の側に相手がいないので、素数 $p_N$ を相手として用意し、制限のスカラーで打ち消す（解釈~\ref{int:MI-excess2}、\ref{int:MI-pNflow}）。
@@ -3312,7 +3303,7 @@ $\mathrm{main} \ge 0$ なので $(n - \mathrm{dim})\,\mathrm{main} \le 0$ は捨
 \item 細かい打ち消し（$c_1$、超過、素数の和の主項）は、解釈~\ref{int:MI-fine}（\ref{sec:MI-assembly}）。格子の定理の入口では、同じ打ち消しを、$\mathrm{main}$ と利得 $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$ にまとめた形で見る（解釈~\ref{int:MI-cancel}）。
 \end{itemize}
 
-\textbf{打ち消しの条件。}短い行が消えるには、$y$ の上界と $F$ の上界に、同じ量が、誤差なしで出なければならない（無限素点では内積公式、有限素点では jet の評価の鋭さ）。仕組みは解釈~\ref{int:upper-lower-match}、意図は解釈~\ref{int:MI-main-intent}、何で合わせてあるかは \ref{sec:match-params}。
+\textbf{打ち消しの条件}（書き手の読み。出どころは質疑の整理、2026-12-04）。短い行が消えるには、$y$ の上界と $F$ の上界に、同じ量が、誤差なしで出なければならない（無限素点では内積公式、有限素点では jet の評価の鋭さ）。仕組みは解釈~\ref{int:upper-lower-match}、意図は解釈~\ref{int:MI-main-intent}、何で合わせてあるかは \ref{sec:match-params}。
 \end{interpretation}
 %% END CPT5
 
@@ -3381,18 +3372,6 @@ $F$ の無限素点の上界 $A_\infty$ と、有限素点の上界 $\mathrm{cha
 （推測）入口を分けて、無限素点で $-\mathrm{dim}\,m\,k\sum_\tau s_\infty(w(\tau))$、有限素点で $+\mathrm{dim}\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ を別々に受け取る形にすると、$(\mathrm{dim} - n)$ 倍の残りの扱いが変わる：いまは $(\mathrm{dim} - n)\mathrm{Main} \ge 0$ でまとめて捨てるが、分けると、有限素点に $(\mathrm{dim} - n)\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ が残る（$\mathrm{dim} - n \le 4\,\mathrm{dim}/b^2$ なので小さいはず）。二つの評価の証明は、互いに独立である（無限素点は自明なひねり、有限素点は良いひねり $\xi_\iota$ で評価する）。
 \end{interpretation}
 %% END RSDC
-
-\subsection{決着していないこと}\label{sec:claims-open}
-
-%% BLOCK id=4E78 kind=box topic=open-points
-%%   basis=reading collated=snap-20261207-5
-\begin{interpretation}[この章の、決着していないこと]\label{int:claims-uncertain}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{何が消えて、何が残るかの表}（\ref{sec:MI-cancel-remain}）は、表の全体を、Lean の一つの補題として確かめたものではない（Lean で和にするのは、\lean{ThetaLift.chainReciprocalLogBound_add_sum_le_of_level_and_weights} と、格子の定理~\ref{thm:MI-short-family}）。表は、誤差と $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ を省いた形で、$F$ の有限素点の欄は上界（以下）。行ごとの見方（①〜④）は、解釈~\ref{int:MI-fourparts}、\ref{int:MI-ell}、\ref{int:sfin-birth} を合わせた読みで、組み立ての式を言葉でまとめたもの。
-\item \textbf{「鋭さが要る」}（\ref{sec:MI-cancel-remain} の打ち消しの条件）は、書き手の読み（出どころ：質疑の整理、2026-12-04）。
-\end{itemize}
-\end{interpretation}
-%% END 4E78
 
 \section{テータ持ち上げたち}\label{part:tools}
 
@@ -8442,7 +8421,7 @@ Lean の注釈が挙げる、関連する文献：
 %% BLOCK id=YRH9 kind=prose role=pointer topic=aa-norms
 %%   lean=normSqAt uses=AEUM
 %%   basis=lean-statement collated=snap-20261207-6
-\noindent\textbf{二乗和のノルム}（再掲。定義は、定義~\ref{def:lower} (2)。Lean の \lean{LevelPlaces.LevelForm.normSqAt}）：$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\eta \in \Theta_1(\mathcal{A}^{\mathrm{pr}}(Y_0)) \subset \mathcal{A}(Y_m)$ について
+\noindent\textbf{二乗和のノルム}（再掲。定義は、定義~\ref{def:lower} (3)。Lean の \lean{LevelPlaces.LevelForm.normSqAt}）：$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\eta \in \Theta_1(\mathcal{A}^{\mathrm{pr}}(Y_0)) \subset \mathcal{A}(Y_m)$ について
 \[
   \|\eta\|_{2,\sigma}^2 \;=\; \sum_{c \in \mathrm{Cl}(Y_m)}\mu_c\,\bigl\|\sigma\bigl(\eta(h_c)\bigr)\bigr\|^2 .
 \]

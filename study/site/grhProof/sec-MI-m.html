@@ -10,7 +10,7 @@
 <div class="env ex" data-num="8.5.1" id="int:MI-m-want"><p class="env-head"><span class="env-name">解釈 8.5.1</span><span class="env-title">（主不等式の四つの数と、<span class="math inline">\(m\)</span>）</span></p>
 <p> 評価の強さを決めるのは、<span class="math inline">\(m\)</span> だけである（解釈 <a class="ref" href="s-2-2.html#int:MI">2.2.3</a>。<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(f\)</span> が、主不等式より後で、どう効くかは、解釈 <a class="ref" href="s-3-3.html#rem:four-numbers">3.3.4</a>（<a class="ref" href="sec-main-to-rh.html#sec:main-to-rh">3</a>））。欲しい <span class="math inline">\(R_{q_0}(x) \le x^{-1/2 + \varepsilon}\)</span> のために、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> の程度に取りたい（データの条件は <span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>。著者の言葉は <a class="ref" href="sec-design-origin.html#sec:design-origin">C.1</a>）。それより大きく取れない理由は、誤差の釣り合いである。そして、<span class="math inline">\(m\)</span> は、持ち上げの回数である前に、空間の形（階数と符号）を決めている数である。この節は、まず、<span class="math inline">\(m\)</span> が空間の形のどこに入っているかを確かめ（<a class="ref" href="#sec:MI-m-three">8.5.1</a>）、次に、得と損の釣り合いを述べ（<a class="ref" href="#sec:MI-m-deeper">8.5.2</a>）、損の三つの出どころを、丸める前の式で見る（<a class="ref" href="#sec:MI-origins">8.5.3</a>）。最後に、まとめる（解釈 <a class="ref" href="#int:MI-m-summary">8.5.4</a>）。</p>
 </div>
-<h3 id="zztok2117zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">8.5.1</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
+<h3 id="zztok2130zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">8.5.1</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
 <p><span class="anchor" id="sec:MI-m-three"></span></p>
 <p>図式で言うと、横が二本（上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>、下の列 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span>）、縦が一本（ポアンカレ写像 <span class="math inline">\(\mathcal{A}(X_0) \to \mathcal{A}(Y_0)\)</span>）である。</p>
 <div class="env ex" data-num="8.5.2" id="int:MI-m-vertical"><p class="env-head"><span class="env-name">解釈 8.5.2</span><span class="env-title">（縦：ポアンカレ写像）</span></p>
@@ -101,7 +101,7 @@
 <div class="env ex" data-num="8.5.6" id="int:MI-m-lower-short"><p class="env-head"><span class="env-name">解釈 8.5.6</span><span class="env-title">（横（下）：下の列と、補助の空間）</span></p>
 <p> 下の列の体積を、どう測るか（同じ内積公式を、二回、逆の向きに使う。六つの段）は、<a class="ref" href="sec-C-flow.html#sec:C-flow">15.2</a> から先に書いてある。<span class="math inline">\(m\)</span> に関わる点は、二つ：一本あたりの費用が <span class="math inline">\(m\)</span> に比例すること（解釈 <a class="ref" href="#int:MI-m-lossside">8.5.11</a>）と、主な量 <span class="math inline">\(\mathrm{main}\)</span> が、<span class="math inline">\(m\)</span> 本ぶんの和であること（<a class="ref" href="sec-C-step6.html#sec:C-step6">15.9</a>）。</p>
 </div>
-<h3 id="zztok2158zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">8.5.2</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
+<h3 id="zztok2171zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">8.5.2</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
 <p><span class="anchor" id="sec:MI-m-deeper"></span></p>
 <div class="env ex" data-num="8.5.7" id="int:MI-m-balance"><p class="env-head"><span class="env-name">解釈 8.5.7</span><span class="env-title">（<span class="math inline">\(m \approx \sqrt{x}\)</span> は、二種類の誤差の釣り合いである）</span></p>
 <p><span class="anchor" id="int:MI-sqrt"></span> 「<span class="math inline">\(m^2\)</span> は <span class="math inline">\(x\)</span> を超えられない」は、壁としてではなく、<strong>二種類の誤差の、釣り合い</strong>として見ると、分かりやすい。主不等式に至る不等式は、<span class="math inline">\(\log\)</span> の冪を除いて <span class="math display">\[\underbrace{m\cdot\mathrm{rem}}_{\text{残したい量。}m \text{ 回数える}} \;\lesssim\; \underbrace{f\,a}_{\text{(甲) } m \text{ によらない誤差}} \;+\; \underbrace{f\,m^2\,b}_{\text{(乙) } m^2 \text{ に比例する誤差}}\]</span> の形をしている。</p>
@@ -185,7 +185,7 @@
 <li><p>無限素点の側も、同じ形である：一本の大きさの評価の誤差は <span class="math inline">\(x^{50}\)</span>（<span class="math inline">\(a\)</span> に比例しない）で、<span class="math inline">\(m\)</span> 本ぶん足しても、小さい。</p></li>
 </ul>
 </div>
-<h3 id="zztok2196zz-fm2b-の誤差はどこから来るか"><span class="secno" data-lv="2">8.5.3</span> <span class="math inline">\(f\,m^2\,b\)</span> の誤差は、どこから来るか</h3>
+<h3 id="zztok2209zz-fm2b-の誤差はどこから来るか"><span class="secno" data-lv="2">8.5.3</span> <span class="math inline">\(f\,m^2\,b\)</span> の誤差は、どこから来るか</h3>
 <p><span class="anchor" id="sec:MI-origins"></span></p>
 <p>解釈 <a class="ref" href="sec-MI-scales.html#int:MI-kinds">8.6.6</a> の (i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で見る。</p>
 <div class="env ex" data-num="8.5.11" id="int:MI-origins"><p class="env-head"><span class="env-name">解釈 8.5.11</span><span class="env-title">（<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差は、どこから来るか：三つは、どれも丸めではない）</span></p>
