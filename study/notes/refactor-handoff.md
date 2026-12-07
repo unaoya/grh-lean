@@ -3725,6 +3725,14 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **D の「迷う」5 件**（`hookNumber_reflected_bounds` と、その鎖）：消してよい（印 6 以降の版で。使い手は、古い一括の評価だけ）。A の Unused の波に足す。
 
+### Mathlib との重なり三件：利用者の決定（2026-12-07）
+
+- **B の #3 `FiniteGL.StableSubspace` は、Mathlib の `Module.End.invtSubmodule` に合わせる（やる）。** 自前の定義をやめて、Mathlib の定義で述べ直す。橋渡し（自前の名前を、Mathlib の定義の別名として残す形）を、最終形にしない（途中の段で置くのは、よい）。
+  - 進め方（B。DVR の時と同じ、段に分ける）：(1) 使い手の一覧（4 ファイル：HallAlgebra、CuspidalFunctions、Shintani/LabelCharacters、GoodTwists/Denominators/HeckeStrings。宣言の数と、`StableSubspace` を型に持つ宣言）と、型の作りの差（自前は、部分加群の部分型の abbrev。Mathlib は、sublattice の元）で、書き換えが要る所を、先に報告に（署名の前後を、代表の三つで）。(2) 文書役が見てから、切り替える。(3) 自前の定義と、それに付く補題を消す。Mathlib に在る補題と重なるものは、Mathlib の名前で。
+  - 一人で作用する自己準同型でなく、群の作用で保たれる部分空間（すべての元で保たれる）として使っている所は、Mathlib の側の形（`⨅ g, invtSubmodule (ρ g)`、または表現の不変部分加群）のどれに当たるかを、報告に書く。合う形が Mathlib に無い時は、その旨を先に知らせる（その時は、もう一度、利用者に諮る）。
+- **B の #9 `prod_zpow_eq_zpow_sum` は、残す**（Mathlib に、整数の冪の版が無い）。置き場所が、一般の補題のファイル（基礎の層）で、名前空間が `Finset` なら、そのまま。
+- **D の #6 `ceilDiv` は、見送り**（証明の中の一か所。効き目が小さい）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
