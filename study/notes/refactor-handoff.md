@@ -4112,6 +4112,50 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **追加の依頼（文書 #56。C。急がない）。** 同じファイルの `sqrt_secondMoment_compl_besselS_le` も、2b⁻²⁰ を b⁻¹⁵ に丸めている。#28 と同じ趣旨で、丸めない形に（署名の案から）。
 
+### 文書から見つけた Lean の直し・その 3（2026-12-08。第二部に、Lean の証明を読んで、証明の概略を書いた時に分かったもの）（文書役）
+
+利用者の指示で、依頼にする。進め方は、その 1・その 2 と同じ：**先に署名の案（型検査まで）を報告に、文書役が見てから実装**。急がない（linter の波と印、#55、その 1・その 2 の実装の後）。番号は、候補の表の続き（#57〜）。レーンの割り当ては案（監視が、持ち場で配り直してよい）。場所は、印 snap-20261207-7 のもの。根拠（証明を読んだ記録）：`study/private/par/for-main/PART2_PROOFS_20261208_q1.md`〜`q4.md`、`PART1_PREREAD_20261208_p3.md`、`PART2_CLAIMS_ONLY_20261208.md`。
+
+**ア．使われていない仮定を外す・弱める**（証明を読むと、本当には要らない。linter は、名前が一度でも出れば、使ったと見なす）
+
+| # | 宣言 | 外す・弱めるもの | 案のレーン |
+|---|---|---|---|
+| 57 | `ProductFormula.TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | γ ≠ 0、dim V = n + n′、V の有限次元性は、使っていない（一段上の `norm_padic_mul_det_gram_one_le_of_volume_mul_eq` でだけ使う） | F |
+| 58 | 共体積の三つの補題（アダマール、和、σ を当てたグラム行列式。`NumberTheory/ProductFormula/…/Covolume` の辺り） | V の内積は、使っていない | F |
+| 59 | `ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le` | 仮定 (3)（すべての U ⊇ S について）は、N H の分子・分母から決まる一つの集合でだけ使う：弱められるか（使い手の側が、すべての U で出せるなら、そのままでもよい。見立てを）。変数名：上界の指数が `e`（同じフォルダで、`e` は族の指数）。`c` が節の `variable` から来ていて、宣言の頭から見えない（#51 と一緒に） | F |
+
+**イ．丸め・回り道を外す**（決まり：丸めるのは、主不等式で一度だけ）
+
+| # | 宣言 | 直すもの | 案のレーン |
+|---|---|---|---|
+| 60 | private の `AdmissibleData.projectedTranslateDeficit_le`（`MainProof/MainInequality/…/PoincareSpan`。定理 B のデータの形の、dim − n ≤ (4/b²)·dim の出どころ） | (1) **D を取らない形に**述べる（仮定：ε ≤ (8b²)⁻¹、余次元の割合 ≤ b⁻⁸、係数 ≤ 5 log(1 + 2b²)。結論は同じ）。公開に（文書の 16 章の補題 lem:B-deficit）。(2) 証明が、6/b⁴ を 9/b⁴ に上げてから (8b²)⁻¹ と比べている（回り道）。(3) 丸めが大きい（16ε ≤ 96 b⁻⁴ は、2/b² より、ずっと小さい）：丸めない形 (16 ε_sp + …)·dim で述べ、4/b² に丸めるのは、主不等式の側で。C の #26・#28・#56 と、同じ所 | A か C |
+| 61 | `comparisonOperatorArchLogBound = 3 * carrierArchLogBound`（17 章。比較作用素の族の、無限素点の尺度 λ） | 実際に使うのは 11/4 まで。gl + car + gl/2 + frame の形のままで運ぶ | D |
+
+**ウ．形を直す**
+
+| # | 宣言 | 直すもの | 案のレーン |
+|---|---|---|---|
+| 62 | `isComparisonOperatorFamily_comparisonOperatorAt`（226 行） | 中の have（h_trace、h_period、h_integral_at、h_reference）を、段の補題に切る（遅い定理は、段の補題に分ける）。文書の 17 章は、七つの段で書いた | D |
+| 63 | `comparisonOperator_pairing_of_period` と、比較作用素の族の欄 (1)（value t₀ ≠ 0） | hv(1) ≠ 0 を、L 値からでなく、単射性と、Lean の約束 x / 0 = 0 から出している。仮定 `‖c t‖² = C / value t` を `‖c t‖² * value t = C` の形に（約束に依らない形） | D |
+| 64 | `ThetaLift.IsArrow.integral_mul_smul_formLift_swap` | 一段下の `integral_mul_formLift_swap` に、スカラーを掛けただけ。使う所は二つ（`Seesaw/ChainPeriods.lean`、`Weil/Periods/FirstLiftPeriod.lean`）：そこでスカラーを外に出して、この補題を外す | C |
+| 65 | `UnitaryGroups.Grading.integral_algFormCoeff_inclX_eq_mul_inner`（シーソーの頂上の段。57 行） | 証明の大半が、並べ替えの行列の成分の確かめ。仮定を「すべての g で F g = η_t(diag(g, 1))」の形に取れるか（使う側の private の補題の形を見てから。見立てを） | C |
+| 66 | private の `mainPairReciprocalAtVacuumPoint_untwisted_spec` と、公開の `…_of_ne_zero_vacuum` | 一つにまとめる | D |
+| 67 | `nnnorm_padic_det_gram_le_minorNorm_mul`（`ProductFormula.lean:88` の近く） | 一行の包みの補題。要るか | F |
+| 68 | `normalizedHeckeValueReciprocal` | 使い道で付いた名前。主張の数学から（名前の直しの時に） | D |
+
+**エ．存在から選んでいて、式が無いもの**（決まり：存在定理から選ぶより、式で与える。**見立てから**：式で与えられるか、選ぶしかないか、を報告に。式にできないなら、その理由を、定義の注釈に）
+
+| # | 定義 | いまの形 | 案のレーン |
+|---|---|---|---|
+| 69 | 結合調和多項式 `jointHarmonic`／`jointHarmonicAt`（`Weil/Lift.lean:282` の近く） | 条件 `IsJointHarmonic` を満たす元を、`Classical.epsilon` で選ぶ | C |
+| 70 | 真空の尺度 `vacuumScale`（`VacuumData.lean` の辺り） | 性質 `IsVacuumScale` を満たす数を、`choose` で選ぶ | C か F |
+
+**オ．Mathlib との対応（調べるだけ。直すかは、一件ずつ相談）**
+
+| # | 宣言 | 調べること | 案のレーン |
+|---|---|---|---|
+| 71 | `log_product_formula`（有理数の積公式） | Mathlib に、近い形が在るか | F |
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
