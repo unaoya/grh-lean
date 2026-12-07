@@ -3415,6 +3415,24 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **進め方**：波として（対応表を作って、監視が合流の写しで）。下から順に三つにまとめて、全体のビルドは 3 回＋直し。最初の回（Sizes）で、`HasLogBound` の instance の宣言の順が変わっても、選ばれる `l` が変わらないことを確かめる（案の 7 節の手当て）。作り直した表は、文書役が出す。
 
+### 解析的な数論の定理の名前空間：決定（2026-12-07。文書役。利用者の決定。案は `study/private/par/for-main/NAMESPACE_ANALYTIC_20261207.md`／`.tsv`。印 snap-20261207-1 の名前で書いてある。持ち主は F。**対応表を作って、見せてから**）
+
+**案のとおり、進める。**
+
+1. 新しい名前空間：`DirichletTheta`（47 宣言）、`LegendrePrimeSum`（30 宣言。中の定義は `weight`・`partialSum`・`logDerivMean`・`remainder`・`laplaceNumerator`）、ルートの述語 `HasLaplaceResidues`（いまの `ClassField.IsPolar`）。
+2. `entireL`・`quadTwist` を、`NumberFields` から `DirichletCharacter` へ下ろす。補題も `DirichletCharacter` へ。
+3. 基礎の層の `Analysis` 名前空間は、今回の 6 宣言（`LaplaceAbscissa`）だけ、Mathlib の名前空間へ出す。`Analysis` の全体（370 宣言）は、別の件。
+4. フォルダ：主題 `NumberTheory/DirichletL/`、中は平らに、作る順（`CharacterSums` → `ZeroSymmetry` → `EntireLFunction` → `DirichletTheta` → `ThetaTailIntegrals` → `QuadraticTwist` → `PrimesInLogWindow` → `LegendrePrimeSum` → `OneSidedCriterion`）。主題と同じ名前の名前空間は、置かない。数論を使わない解析の 15 宣言は、`Foundations/Analysis` へ。
+5. `zeros_on_line`・`zeta_zeros_on_line` のファイルは、`MainProof/Endgame` に残す。
+6. 名前の付け直し（62 件）は、名前空間の付け替えと同じ回で。**確かさ「低」の 19 件は、今回は名前を変えない**（名前空間だけ替える）。一件ずつ、後で相談。
+
+**F への頼み**
+
+- 案の TSV（168 行）を、いまの版（snap-20261207-3 以降。夜に、判定法と窓の補題が動いている）に合わせて作り直し、旧 → 新の対応表にする。確かさ「高」「中」は案の名前で、「低」は名前空間だけ。
+- 重複（`ClassField.integrableOn_laplace_of_abs_le` と `Analysis.integrableOn_laplace_of_abs_le`）は、一方を消す。
+- **Mathlib で置き換えられそうな 4 件**（`exists_isPrimitive_changeLevel_eq`、`laplace_pow`、`integrableOn_and_integral_pow_mul_exp_neg_mul`、`LSeriesHasSum_mul_vonMangoldt`）は、Mathlib に合わせる案（`DVR`・`valRingCp` と同じ形）に加える。
+- 進め方：名前空間の付け替え（`rename_namespace.py`）とフォルダの移動（`move_modules.py`）を、一つの波で。対応表を先に、文書役に見せる（endgame の文書が、ここの定理を名前で引くので、文書の側の付け替えの元にする）。格子の波（波 5）と、Data の組み直しとは、別の波に。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

@@ -480,7 +480,11 @@ Lean のコードの品質について決めたことを、主題ごとにまと
   **`New.` の行き先**（2026-12-07、利用者）：束の構造体と名前空間 `New.Data` → **`AdmissibleData`**（`D : AdmissibleData P`）。`New.Rows` → `ThetaLift.Rows`。
   下の層に在る `New` の直下の宣言と、小さい名前空間（`New.SiegelWeil`・`New.Fock`・`New.Columns`・`New.AdmissibleFieldBounds`）は、主題の名前空間の下へ。
   `New.Exchange`・`New.Selmer` は、同じ名前の既存の名前空間へ畳む。`MainProof` に在る直下の宣言：出口の二つと、Data の周りは `AdmissibleData` の下へ。
-  主不等式の後の、解析的な数論の定理は、当面 `ClassField` へ（名前空間が中身に合うかは、後で見直す）。`grh`・`zeros_on_line`・`zeta_zeros_on_line` は、ルートに。
+  主不等式の後の、解析的な数論の定理は、`ClassField` から出す（2026-12-07、利用者。案は `study/private/par/for-main/NAMESPACE_ANALYTIC_20261207.md`／`.tsv`）：
+  主題のフォルダ **`NumberTheory/DirichletL/`**（中は平らに、作る順）。**この主題には、主題と同じ名前の名前空間を置かない**（上の「名前空間は、主題の名前」の例外。宣言ごとに、対象の名前空間へ）。
+  新しい名前空間は `DirichletTheta`（一般の係数のテータ級数とメリン変換）と `LegendrePrimeSum`（重み `Λ(n)(1 − (n/d))` の素数の和と剰余）。指標の対象は `DirichletCharacter` へ（`entireL`・`quadTwist` も、`NumberFields` から下ろす）。
+  数論を使わない解析の補題は、基礎の層へ、Mathlib の名前空間で。`grh`・`zeros_on_line`・`zeta_zeros_on_line` は、ルートに、ファイルは `MainProof/Endgame` に残す。
+  名前の付け直し（使い道・証明の方法から付いた名前）は、付け替えと同じ回で。案の確かさが「低」のものは、一件ずつ相談。
   主題の下の名前空間（構造体・述語の名前の付くもの）は、残す。
   Mathlib の名前空間と重なる主題の名前は、名前空間だけ別の名前にする（`PowerSeries` → `FormalSeries`、`LinearAlgebra` → `MatrixAlgebra`。フォルダ名は、そのまま）。
 - **ほかの主題の構造体・定義に付く補題は、その構造体の名前空間に置く**（ドットで引くため）。書く時は、ファイルの中で
