@@ -3949,6 +3949,42 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 確かめの時の注意（全レーンに）：`lake env lean <ファイル>` だけでは、lakefile の `maxSynthPendingDepth = 3` が効かず、いまの元のファイルも型エラーになる。`-DmaxSynthPendingDepth=3 -DautoImplicit=false -DmaxHeartbeats=4000000 --tstack=400000` を付ける。
 
+### 文書から見つけた Lean の直し・その 2（2026-12-07 夜。文書の重複の直しと、第二部を証明の章にする直しで見つかったもの）（文書役）
+
+利用者の指示で、依頼にする。進め方は、その 1（#1〜#36）と同じ：**先に署名の案（型検査まで）を報告に出し、文書役が見てから実装**。急がない（linter の波と、ファイルを切る作業の区切りで）。番号は、候補の表 `study/private/par/for-main/LEAN_CANDIDATES_FROM_DOC.md` の続き。レーンの割り当ては案（監視が、持ち場で配り直してよい）。場所は、印 snap-20261207-7 のもの。
+
+**ア．文書が定理・補題として引いているのに、private のもの（公開にする。主張は変えない）**
+
+| # | 宣言（場所） | 文書での扱い | 案のレーン |
+|---|---|---|---|
+| 40 | `MainProof/Endgame/OneSidedBound.lean` の四つ：`AdmissibleData.primeRemainder_le`（データごとの片側の上界）と、整数の点での評価、片側の評価、法が 1680 の倍数の時の非消滅 | 3 章の系・命題・定理（cor:Rx、prop:int、thm:onesided、thm:goal）。外から引けるのは、最後の定理だけ | A |
+| 41 | `compositeLift_gauge_onLocalSourceModule`（`ProjectedPoincareMinorCoordinates.lean:160` の近く） | 15 章、局所の加群の解釈の (3) の根拠 | E |
+| 42 | `exists_inner_chain_eq_of_rallis`（ラリスの内積公式の鎖の形）。`normalizedChainVolumeReciprocal_mul_normDet_sq_eq` は、#7 の返事のとおり | 17 章の定理（thm:C-rallis）と、等式 (i) の補題 | D |
+| 43 | 定理 C の入口の二つの誤差の定義 `chainVolumeArchLogError`、`chainVolumeFiniteLogError` | 12 章の定理 C の証明が、この二つの名前で段を書いている（文書の Err、A） | D |
+| 44 | 補助の形式が張る定理の本体 `span_auxiliaryForms_of_pathData`（公開の定理は四行で、γ(1) = 1 が private の段にだけ在る）。公開の補題にして、γ(1) = 1 も結論に | 19 章 | D か B |
+
+**イ．文書に在って、Lean に宣言が無いもの（足す）**
+
+| # | 足すもの | 文書の所 | 案のレーン |
+|---|---|---|---|
+| 45 | 利得の和 Gain、Ĝain を、名前の付いた定義に（いまは `star_inequality` の証明の中の `let`）。D を取らない一般の形と、出口の略記 | 6 章の記号の約束、8・12 章の組み立て | A |
+| 46 | 等式 `(1/f) Σ_{τ ∈ Φ} s_fin(a, τ) = s_main + (a/f) Σ_{τ′ ∈ Φ} R_{d,1}(a / w(τ′))`（s_main が、Φ 全体での平均の主項であること。いまは、Φ_a での和の等式 `card_mul_weightedLogMean_of_two_values`（private）だけ）。一般の形（D を取らない）で | 3 章の解釈「s_main は、平均の主項」、10 章の注意。「書き手の計算」と断っている | F |
+| 47 | 和の補題（補助の形式）の、データでの当てはめ（b_γ = 2m²t·x_1）の公開の宣言 | 19 章 | D か B |
+| 48 | 六つの種類の述語（#35）に続けて：「六つのどれにも入らない素数では、c_p = (1 + 2t)·2^{-p}」の補題 | 7 章の (H3) の注、18 章の素数の種類 | D |
+| 49 | 六つの欄（y・z・F × 無限・有限）を一つにした主張：F の二つの上界を、素点の種類で分けて受け取る、格子の定理の入口の形（いまは、F の和の補題 `chainReciprocalLogBound_add_sum_le_of_level_and_weights` と、格子の定理の二つに分かれている） | 8 章「何が消えて、何が残るか」の表 | A（#30 の後。D と相談） |
+
+**ウ．形を直すもの**
+
+| # | 直すもの | 理由 | 案のレーン |
+|---|---|---|---|
+| 50 | 素数についての和の補題 `AdmissibleData.sum_allowedLoss_mul_log_le_errorUnit`（`MainProof/Data/PrimeLosses.lean:1079` の近く）を、丸めない結論に（#36 と同じ趣旨。証明を読んで確かめた：5fa/m ≤ 5fa と丸めて 57fa にしてから u と比べている。調和級数で抑えるので log x_1 一つ分大きい）。u に丸めるのは、主不等式の側で一度 | 決まり「丸めるのは主不等式で一度だけ」。文書は、丸めない形を主に書いた | E |
+| 51 | 格子の定理 `mul_remainder_le_of_short_family` と、芯の補題 `neg_le_covolume_add_index_of_product_formula` で、変数 `A` と `δ` が、同じ字で別の意味（`NormalizedGramProductFormula.lean`、`ShortFamilyBound…`）。片方の字を替える（文書は、補題の側を α、δ′ にした） | 読み違える | F |
+| 52 | 一般の出口 `exists_normalizedChainVolumeReciprocal_of_rallis` の仮定が約 40 個。鎖のグラムの材料（`IsTriangle`、`HasSquareModuli`、`HasRallisFirstArrowSums`、`HasRallisTerminalLevel`、h_inner）は、等式 (i) にしか効かない：一つの構造に束ねる。比較作用素の族の欄 `base_ne_zero` は、出口で使われていない：外せるか | 主張が読める | D（#7 と一緒に） |
+| 53 | ベッセル群の定義が二つ（`Grading.besselGroup` と `Shape.Form.besselS`）。同じものなら、一つに。別のものなら、つなぐ補題か、名前で区別 | 文書が、名前と記号を一つに揃えられない | C |
+| 54 | 例外の素数の損 `exceptionalPrimeLoss` を、利得の側と払い戻しの側の二つに分ける | 15 章の、例外の素数の勘定の解釈 | E |
+
+見送り（記録だけ）：データの構造体を段ごとに束ねる（#37。効き目が小さい）。「ι ごとの良いひねり」と族の形の同値の補題（文書は ι ごとの形だけで書くことにした）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
