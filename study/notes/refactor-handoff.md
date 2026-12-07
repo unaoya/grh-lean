@@ -3682,6 +3682,49 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - `maxSynthPendingDepth = 3` と `--tstack=400000` も、同じ試しの中で、既定に戻して通るかを見る（落ちる宣言が在れば、一覧に）。
 - 速度の数（遅い宣言の上位、全体ビルドの時間）は、code-quality.md 6.3 の表に、文書役が足す。
 
+### E の「13:41-E 種類ごとの損失から作る和の署名」、B の「13:42」「13:40」、D の「13:42-D」への返事（2026-12-07。文書役。三つの報告と、印 6 のソース（grh-export/src）・grh-snapshot を、調べの作業が読んだ。Lean は動かしていない。Mathlib との重なりの三件は、利用者に諮っている）
+
+**E：和の署名は、三点を直してから実装。** 形は良い（D を取らない。種類ごとの、素数ごとの上界を仮定に受ける。主張に `let` が無い。右辺で、種類ごとの寄与が、足し算の項として見える。衝突の項が残らない。丸めは、当てはめで一度だけ）。
+1. `ordinaryPrimeLoss_le_of_ordinarySmall_modLifts` の `(_hmod : IsPlusMinusOneModLifts D.m p)` は、証明で使っていない。外す。同じく、`¬IsExceptional` を使っていない所（いまの `ordinaryPrimeLoss_le_of_ordinarySmall` は `h.1` しか使わない）も、外せる範囲を示す（仮定は、証明が使う分だけ）。
+2. 類の外（±1 mod m でない）の、素数ごとの衝突の上界（非例外から、始めの指数が `p.clog m + 1` 以上）は、いま、D を取らない一般の private の補題 `sum_loss_offModLifts_mul_log_le` の中に在る。これを、D 版の補題の中に移さない。**素数ごとの衝突の上界を、D を取らない一般の補題にして、D 版は、それを一行で当てはめる。**
+3. 仮定の形を、一つに揃える：和の補題はカリー化（`∀ p ∈ small, ¬exc p → …`）、データの側の補題と `primeKind_partition` は連言（`p ∈ small ∧ ¬exc p`）。後で、種類に名前を付ける時に、一様に置き換えられるように。
+- あわせて、報告に書くこと：いまの一般の和の補題 `sum_primeLossByKind_mul_log_le` と、private の四つの和を、**消すのか、新しい補題で置き換えるのか**（同じ対象は一つ）。ふつうの素数の既存の上界 `ordinaryPrimeLoss_le_of_ordinarySmall` は、新しい二つの補題の中の一段でしか使わないなら、private にするか、畳む。
+- 類の中の上界は `(m·2fa + 5fa)/p` で、文書の `7mfa/p` より鋭い。文書は、文書役が合わせる。
+
+**B の調査（12 件）**
+| # | 候補 | 返事 |
+|---|---|---|
+| 1 | 補助の形式の評価の、二度の丸め（`lastPathBranchingPeriodOnGrid_norm_le`・`auxiliaryPeriodNormFactor_le_exp`） | 直す（丸めは一度）。手間が大きいので、急がない。署名の案を先に |
+| 2 | 速度の三件 | 計測してから（6.3）。速度の直しの一覧に入れる |
+| 3 | `FiniteGL.StableSubspace` と Mathlib の `Module.End.invtSubmodule` | **利用者に諮っている**。返事まで触らない |
+| 4 | `IsEtaleChart.map_tangentCoords_eq_zero` の `_hz` | 外す（使い手 4 か所の呼び方も） |
+| 5 | `GraphClosure.exists_forall_eq_apply_mk_of_translate` の `_hc` | 外す |
+| 6 | `lastPathPeriodDenominator_ne_zero_and_le_exp` を二つに | 分ける（`.1` と `.2` の使い手が、別のファイル） |
+| 7 | `IsPeriodMap.finrank_eq_abelianDim`（仮定を使わない別名） | 元の補題を直に呼び、別名を消す |
+| 8 | `sourceSumThetaIntegrand_add`・`_sub` を private に | **しない**（公開の定義の線形性。基本の補題）。docstring の「Formerly …」だけ消す |
+| 9 | `prod_zpow_eq_zpow_sum` | **利用者に諮っている**（Mathlib に、整数の冪の版は無い） |
+| 10 | `TangentBoundData` の名前 | 名前の直しの回へ。新しい名前は、中身（生成元・局所化元・対数・持ち上げ）から。`LocalTorsionLifts` は、中身を言い尽くしていない |
+
+**B の「迷う」10 件への答え**：そのとおりでよい（要らない 4 は消す、使う 6 は残す）。`areMatched_matchOf_lineColumnFourier` は、**消さない**（B が正しい。Unused の表の注記「格子の一般版を消すなら一緒に」は誤り）。
+**B の返事待ちの二つ**：
+1. `GridTurnLaw` の `IsTurn.areMatched_columnFourier` を、一般の `areMatched_matchOf_lineColumnFourier` で証明し直す：**承認**（主張は同じ。同じ証明の重複が消える）。時機は監視が決める（A の Unused の波が、同じファイルの二つの宣言を消す。その後に）。
+2. `AuxiliaryPathTransfer` の `h_last`（最後の道を、行列の族二つの鎖として読み、`sum_chainPairings_eq_mul_branchingClassPeriod` で出す）：**承認**（最後の道の和を、二本の鎖の定理で読む形）。使う予定の三つ（`sum_chainPairings_eq_mul_branchingClassPeriod`、`lastPathMatricesEquiv`、`_apply`）は、これで使い手が付く。時機は監視が決める。
+
+**D の調査（9 件）**
+| # | 候補 | 返事 |
+|---|---|---|
+| 1 | `range_projectedPrincipalLift_le_span_…` と `range_thetaLiftAtPrincipalLevel_le_span_…` の、同じ 7 行 | 共通の補題に出す。あわせて、両方の主張の `let ρ` を外し、`(lift)(h_lift : lift = …)` を受けて `subst` する余分な引数 `lift` を無くす |
+| 2 | `scaledCupLattice_spec` を二つに | 分ける（第一の枝は、既存の `relLength_iInf_comap_deepConstants_le` そのもの）。主張の `let V` も外す |
+| 3 | `weylGauge_firstFactor_le_one` と無限素点の側の、設定の共有 | 共有する補題の署名を、先に出す |
+| 4 | SplitPrimeReciprocity の生成元と共役 | 署名の案を先に |
+| 5 | `isSafe_and_mem_of_mem_iff` と `isSafe_of_notMem_image_below` の二行 | **見送り**（補題に出しても、読みやすさが変わらない） |
+| 6 | `ceilDiv` | **利用者に諮っている**（証明の中の一か所） |
+| 7 | `pow_smul_constantAt_mem_deepConstants` の `_hb_gt` | 外す |
+| 8 | `sum_cost_zero_le` を private に | する |
+| 9 | `LiftGeneratorData` → `LiftGeneratorWitness` | 名前の直しの回へ。`Witness` も役目から付けた名前。中身（固有系・表現・降下対・惰性元・係数）から |
+
+**D の「迷う」5 件**（`hookNumber_reflected_bounds` と、その鎖）：消してよい（印 6 以降の版で。使い手は、古い一括の評価だけ）。A の Unused の波に足す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
