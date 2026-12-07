@@ -3481,6 +3481,14 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - **夜のうちに、また Data に宣言が足されると、表が古くなる**。波を始める時に、全レーンに「Data に新しい宣言を足さない。足すなら、出口のフォルダに」と配る。始める直前に、表と、その時の版の差（足された・消えた宣言）を機械で出して、差の分だけ、文書役に知らせる。
 - 順：波 6（解析の名前空間）の後。
 
+### D へ：族の述語 `ThetaLift.Selmer.HasPrimewiseTwistBounds` を消す（2026-12-07。文書役。利用者の了承。`KeyTheorems/GoodTwists/RegularFamily/Statement.lean` と、積公式の出口の使い方を、印 snap-20261207-4 で読んだ。Lean は動かしていない。主張を変えない直しなので、署名の案は要らない）
+
+- いまの形：一般の層に、族の述語 `HasPrimewiseTwistBounds`（`θ : PrimePadicIso → MFoldTwist …` と、ι ごとの二つの条件を束ねた構造体）が残っている。使い手は、積公式の出口（`TotalRemainderOfShortFamily.lean`）が、ι ごとの存在（`AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds`）を、`HasPrimewiseTwistBounds.exists_iff_pointwise` で族の存在に言い換える一か所。欄 `hasDenominatorsLe` の主張に `let` が在る。docstring の「This generalizes `AdmissibleData.HasPrimewiseTwistBounds`」は、もう無い名前を指している。
+- 直した後：積公式の出口は、ι ごとの存在から、`choose` で `θ : PrimePadicIso → MFoldTwist …` と、ι ごとの二つの性質（`HasInverseRatioBoundAt`、`∀ j, HasRegularProjectionAndPairingBoundsAt …`）を、直に取り出す。`HasPrimewiseTwistBounds` と `exists_iff_pointwise`（と、その下の補題）は消す。体積の側・補助の形式の側は、もう ι ごとの仮定（`h_ratio`・`h_projection`）を取るので、変わらない。
+- 同じファイルの `HasProjectionAndPairingBounds` の docstring「This generalizes `AdmissibleData.HasProjectionAndPairingBounds`」も、いまの名前（`AdmissibleData.HasRegularProjectionAndPairingBoundsAt` が、その標準の当てはめ）に合わせて直す。
+- 積公式の出口のファイルは、いま A の持ち場（C から移した）。差分は、A に（三段でなく、一つのコミットでよい：使い手が一か所なので）。
+- 文書の側は、族の定義（「正則な族」）を消して、ι ごとの条件だけにする（文書役が、印に入ってから）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
