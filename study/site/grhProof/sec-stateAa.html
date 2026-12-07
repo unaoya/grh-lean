@@ -62,19 +62,15 @@
 <li><p><strong>すべての <span class="math inline">\(\sigma\)</span> について評価する理由。</strong>主不等式で使うのは、ひねり付きの格子の共体積で、それは、すべての共役についてのグラム行列式で測る。だから、一つの埋め込みでの大きさでなく、すべての <span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> について同じ評価が要る。</p></li>
 <li><p><span class="math inline">\(\|\xi\|_{\iota,g}\)</span> は別の系統（有限素点）で、この文書では「整」（<span class="math inline">\(\le 1\)</span>）という条件にだけ出る。</p></li>
 </ul>
-<div class="env def" data-num="12.3.3" id="def:Aaconst"><p class="env-head"><span class="env-name">定義 12.3.3</span><span class="env-title">（しきい値、類の定数、合成持ち上げの誤差）</span></p>
-
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L747"><code>AdmissibleData.shortSpanningThreshold</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PoincareMap.lean#L180"><code>AdmissibleData.projectedPoincareClassFactor</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/ThetaLifts.lean#L872"><code>AdmissibleData.compositeLiftLogError</code></a><br>Lean の場所：<span class="src">MainProof/Data/LevelsAndForms.lean:747</span>、<span class="src">MainProof/Data/PoincareMap.lean:180</span>、<span class="src">MainProof/Data/ThetaLifts.lean:872</span></p>
-<p><span class="math display">\[B_0 \;=\; 4^f\cdot\bigl(6\,q_1d\,(fk)^2\bigr)^{6(kf + fa)},\qquad K_{\mathrm{cl}} \;=\; \#\mathrm{Cl}(Y_m)\cdot(\#\bar{\mathsf G})^4 .\]</span> <span class="math inline">\(\mathrm{Cl}(Y_m)\)</span> は、<span class="math inline">\(\Theta_1\)</span> の像のレベルについての類の集合（定義 <a class="ref" href="sec-stage-maps.html#def:norms">5.3.3</a>）。<span class="math inline">\(E_{\mathrm{comp}}\)</span> を、合成持ち上げの誤差（定義 <a class="ref" href="sec-connect.html#def:complifterr">12.4.28</a>。四つの項の和で、式で書いてある）とする。</p>
-</div>
-<div class="env thm" data-num="12.3.4" id="thm:Aapre"><p class="env-head"><span class="env-name">補題 12.3.4</span><span class="env-title">（誤差の量の上界（丸めるときに使う））</span></p>
+<p>しきい値、類の定数、合成持ち上げの誤差（定義 <a class="ref" href="sec-six-claims.html#def:Aaconst">6.3.3</a>）は、六つの主張を読むのに要るので、<a class="ref" href="sec-six-claims.html#sec:claims-y-arch">6.3.1</a> の頭に置く。</p>
+<div class="env thm" data-num="12.3.3" id="thm:Aapre"><p class="env-head"><span class="env-name">補題 12.3.3</span><span class="env-title">（誤差の量の上界（丸めるときに使う））</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/SourceForms.lean#L139"><code>AdmissibleData.shortSpanningThreshold_le_exp_errorUnit</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/CompositeLiftBounds.lean#L122"><code>AdmissibleData.compositeLiftLogError_le_errorUnit</code></a><br>Lean の場所：<span class="src">MainProof/MainInequality/SourceForms.lean:139</span>、<span class="src">MainProof/MainInequality/CompositeLiftBounds.lean:122</span></p>
 <p><span class="math display">\[B_0 \le \exp\bigl(fa(\log b)^3\bigr),\qquad E_{\mathrm{comp}} \le fa(\log b)^3 .\]</span></p>
 </div>
-<div class="env ex" data-num="12.3.5" id="int:Kcl-bound"><p class="env-head"><span class="env-name">解釈 12.3.5</span><span class="env-title">（類の定数の上界）</span></p>
+<div class="env ex" data-num="12.3.4" id="int:Kcl-bound"><p class="env-head"><span class="env-name">解釈 12.3.4</span><span class="env-title">（類の定数の上界）</span></p>
 <p> （名前をファイルの外に出さない補題 <code>AdmissibleData.projectedPoincareClassFactor_le_exp</code>（MainProof/MainInequality/MainInequality/LogCostBounds.lean:271）の主張。この形の公開の宣言は、いまの Lean に無い。）<span class="math inline">\(K_{\mathrm{cl}} \le \exp\bigl(x^{99}\bigr)\)</span>。</p>
 </div>
-<p>主不等式は、定理 <a class="ref" href="sec-six-claims.html#thm:Aa">6.3.1</a> を <span class="math inline">\(B = \log B_0\)</span> で使い、補題 <a class="ref" href="#thm:Aapre">12.3.4</a> の二つと解釈 <a class="ref" href="#int:Kcl-bound">12.3.5</a> の、三つの上界で、誤差を <span class="math inline">\(fa(\log b)^4\)</span> の中に収める。</p>
+<p>主不等式は、定理 <a class="ref" href="sec-six-claims.html#thm:Aa">6.3.4</a> を <span class="math inline">\(B = \log B_0\)</span> で使い、補題 <a class="ref" href="#thm:Aapre">12.3.3</a> の二つと解釈 <a class="ref" href="#int:Kcl-bound">12.3.4</a> の、三つの上界で、誤差を <span class="math inline">\(fa(\log b)^4\)</span> の中に収める。</p>
 
 <div class="pager"><span><a href="sec-seesaw.html">← 12.2 シーソー恒等式</a></span><span><a href="sec-connect.html">12.4 定理 A(a) の証明 →</a></span></div></main></div></body></html>

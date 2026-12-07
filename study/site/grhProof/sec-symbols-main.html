@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-symbols.html">A 記号の表</a></div>
 <h2 id="sec:symbols-main"><span class="secno" data-lv="1">A.1</span> 主不等式の証明の記号</h2>
 <p><span class="anchor"></span></p>
-<p class="note"><strong>この表の確かさ。</strong>記号と意味は、この文書の定義の環境（と、<a class="ref" href="sec-MI-application.html#sec:MI-notation">6.1.1</a> などの、本文で記号を置いた所）から写した。式は、その定義の式のまま（丸めていない）。Lean の名前は、定義の環境の見出し（<code>\leanhead</code>）にある名前から取り、版 <code>grh-snapshot</code>（印 <code>snap-20261205-1</code>）に在ることを、道具 <code>study/tools/check_doc_refs.py</code> で確かめた（構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a> の欄は、道具が数えないので、<code>\texttt</code> で書き、「欄」と添えた。欄の名前は <code>New/Setting/Data.lean</code> で見た）。名前が一つの宣言に決まらないもの、確かでないものは、空欄にした。記号と Lean の宣言が、ちょうど同じものかどうか（引数の取り方、丸め）は、一つずつは確かめていない。六つの項の評価の章（<a class="ref" href="part-A.html#part:A">12</a>〜<a class="ref" href="part-aux.html#part:aux">17</a>）の記号は、主なものだけを載せた。</p>
+<p class="note"><strong>この表の確かさ。</strong>記号と意味は、この文書の定義の環境（と、<a class="ref" href="sec-MI-product.html#sec:MI-notation">6.2.1</a> などの、本文で記号を置いた所）から写した。式は、その定義の式のまま（丸めていない）。Lean の名前は、定義の環境の見出し（<code>\leanhead</code>）にある名前から取り、版 <code>grh-snapshot</code>（印 <code>snap-20261205-1</code>）に在ることを、道具 <code>study/tools/check_doc_refs.py</code> で確かめた（構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a> の欄は、道具が数えないので、<code>\texttt</code> で書き、「欄」と添えた。欄の名前は <code>New/Setting/Data.lean</code> で見た）。名前が一つの宣言に決まらないもの、確かでないものは、空欄にした。記号と Lean の宣言が、ちょうど同じものかどうか（引数の取り方、丸め）は、一つずつは確かめていない。六つの項の評価の章（<a class="ref" href="part-A.html#part:A">12</a>〜<a class="ref" href="part-aux.html#part:aux">17</a>）の記号は、主なものだけを載せた。</p>
 <h4 id="データとパラメータ">データとパラメータ</h4>
 <div class="tablewrap"><table style="width:91%;">
 <colgroup>
@@ -191,7 +191,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(S_M\)</span>、<span class="math inline">\(S_{\mathrm{crys}}\)</span> など</td>
 <td style="text-align: left;">良いひねりの費用の出る、素数の六つの有限集合</td>
-<td style="text-align: left;"><a class="ref" href="sec-C-goodtwists.html#def:C-kinds">16.1.10</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-C-goodtwists.html#def:C-kinds">16.1.7</a></td>
 <td style="text-align: left;"></td>
 </tr>
 </tbody>
@@ -270,7 +270,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Tw}\)</span>、<span class="math inline">\(\mathrm{Tw}^{(m)}\)</span>、<span class="math inline">\(q_\psi\)</span></td>
 <td style="text-align: left;">ひねりの集合、<span class="math inline">\(m\)</span> 重のひねりの集合、導手のノルム</td>
-<td style="text-align: left;"><a class="ref" href="sec-chain.html#def:C-twists">12.1.2</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-chain.html#def:C-twists">12.1.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean#L141"><code>ClassField.Twist</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean#L192"><code>MFoldTwist</code></a></td>
 </tr>
 </tbody>
@@ -343,7 +343,7 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(c_{\mathrm{ss}}\)</span></td>
 <td style="text-align: left;">シーソーのスケール（<span class="math inline">\(\in \mathbb{C}^\times\)</span>）</td>
-<td style="text-align: left;"><a class="ref" href="sec-seesaw.html#def:css">12.2.4</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-six-claims.html#def:css">6.3.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PoincareMap.lean#L190"><code>IsSeesawScale</code></a></td>
 </tr>
 <tr class="even">
@@ -379,13 +379,13 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\psi\)</span>、<span class="math inline">\(\xi_\iota\)</span></td>
 <td style="text-align: left;">ひねり（<span class="math inline">\(\psi \in \mathrm{Tw}^{(m)}\)</span>）、素点 <span class="math inline">\(\iota\)</span> のための良いひねり</td>
-<td style="text-align: left;"><a class="ref" href="sec-chain.html#def:C-twists">12.1.2</a>、<a class="ref" href="sec-MI-ground-list.html#sec:MI-H3">(H3)</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-chain.html#def:C-twists">12.1.1</a>、<a class="ref" href="sec-MI-product.html#sec:MI-H3">(H3)</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(y_i\)</span>、<span class="math inline">\(z_i\)</span>、<span class="math inline">\(n\)</span>、<span class="math inline">\(n&#39;\)</span></td>
 <td style="text-align: left;">短いベクトル <span class="math inline">\(y_1, \dots, y_n\)</span>、補助の形式 <span class="math inline">\(z_1, \dots, z_{n&#39;}\)</span>、<span class="math inline">\(n&#39; = \mathrm{dim} - n\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-application.html#sec:MI-notation">6.1.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-MI-product.html#sec:MI-notation">6.2.1</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -500,13 +500,13 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Gain}\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Gain} = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-application.html#sec:MI-notation">6.1.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-MI-product.html#sec:MI-notation">6.2.1</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\ell\)</span></td>
 <td style="text-align: left;">長さの上界 <span class="math inline">\(\mathrm{main} - m\,\mathrm{rem} + 2\mathrm{Gain} + \varepsilon\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-application.html#sec:MI-notation">6.1.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-MI-product.html#sec:MI-notation">6.2.1</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -524,13 +524,13 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(N_{\iota,\psi}(\mathfrak{c}; y)\)</span></td>
 <td style="text-align: left;">小行列式のノルムの最大（ひねりごとの指数）</td>
-<td style="text-align: left;"><a class="ref" href="sec-stateAb.html#def:C-index">13.1.7</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stateAb.html#def:C-index">13.1.5</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/CoordinateMinors.lean#L52"><code>coordinateMinorNorm</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">余長</td>
 <td style="text-align: left;"><span class="math inline">\(M\)</span> の中での <span class="math inline">\(M&#39;\)</span> の余長が <span class="math inline">\(z\)</span> を割る（関係）</td>
-<td style="text-align: left;"><a class="ref" href="sec-stateAb.html#def:colength">13.1.3</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stateAb.html#def:colength">13.1.2</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/Colength.lean#L39"><code>ColengthDvd</code></a></td>
 </tr>
 <tr class="odd">
@@ -542,7 +542,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(r_p\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(4v_p(p_{i(p)} - 1) + 2^{-p}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-C-goodtwists.html#def:C-localexp">16.1.7</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-six-claims.html#def:C-localexp">6.3.19</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean#L184"><code>GoodTwists.Selmer.inverseRatioValuationAwayFromPrime</code></a></td>
 </tr>
 </tbody>
@@ -567,13 +567,13 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(u\)</span>（誤差の単位）</td>
 <td style="text-align: left;"><span class="math inline">\(u = f\,a\,(\log b)^3\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-application.html#sec:MI-notation">6.1.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-MI-product.html#sec:MI-notation">6.2.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L248"><code>AdmissibleData.errorUnit</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{L}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathcal{L} = u\log b\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-application.html#sec:MI-notation">6.1.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-MI-product.html#sec:MI-notation">6.2.1</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -597,7 +597,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\varepsilon_{\mathrm{sp}}\)</span></td>
 <td style="text-align: left;">張ることの誤差 <span class="math inline">\(\max(b^{-6} + 4b^{-4},\ (1 + 4b^{-4})/(1 - b^{-4}) - 1)\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-spanning.html#def:B-error">14.1.2</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-six-claims.html#def:B-error">6.3.6</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/PoincareSpanningInputs.lean#L93"><code>AdmissibleData.poincareSpanningError</code></a></td>
 </tr>
 <tr class="odd">
@@ -644,7 +644,7 @@
 <li><p><span class="math inline">\(d\)</span>：素数（<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>）。目標の次元は <span class="math inline">\(\dim\mathcal{T}\)</span>（式の中では <span class="math inline">\(\mathrm{dim}\)</span>。<a class="ref" href="sec-stage-spaces.html#def:target">5.2.6</a> の断り）で、<span class="math inline">\(d\)</span> では書かない。<a class="ref" href="part-C.html#part:C">15</a> 以降では、射影の分母 <span class="math inline">\(d_p\)</span>、<span class="math inline">\(d = (d_p)_p\)</span> もある。</p></li>
 <li><p><span class="math inline">\(w\)</span>：重さ <span class="math inline">\(w(\tau)\)</span> と、<span class="math inline">\(E\)</span> の有限素点 <span class="math inline">\(w\)</span>（<span class="math inline">\(w \in P_N\)</span>、<span class="math inline">\(w \mid \pi_M\)</span>）。<span class="math inline">\(\bar{w}\)</span> も、重さの幾何平均と、素点の共役の二つ（<a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.2</a>）。</p></li>
 <li><p><span class="math inline">\(V_j\)</span>：ワイル加群（<a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.3</a>）と、補助の空間（<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">15.3.1</a>）。</p></li>
-<li><p><span class="math inline">\(t\)</span>：<span class="math inline">\(t = 5r\)</span> だけ。線形形式は <span class="math inline">\(l\)</span>（<a class="ref" href="sec-stage-maps.html#def:poincare">5.3.1</a>）、平行移動の集合は <span class="math inline">\(\mathfrak{t} \subset \bar{\mathsf G}\)</span>（<a class="ref" href="sec-MI-application.html#sec:MI-inputs">6.1.1</a>）、<span class="math inline">\(\bar{\mathsf G}\)</span> の元は <span class="math inline">\(s\)</span>、<span class="math inline">\(s&#39;\)</span>。</p></li>
+<li><p><span class="math inline">\(t\)</span>：<span class="math inline">\(t = 5r\)</span> だけ。線形形式は <span class="math inline">\(l\)</span>（<a class="ref" href="sec-stage-maps.html#def:poincare">5.3.1</a>）、平行移動の集合は <span class="math inline">\(\mathfrak{t} \subset \bar{\mathsf G}\)</span>（<a class="ref" href="sec-MI-product.html#sec:MI-inputs">6.2.1</a>）、<span class="math inline">\(\bar{\mathsf G}\)</span> の元は <span class="math inline">\(s\)</span>、<span class="math inline">\(s&#39;\)</span>。</p></li>
 <li><p><span class="math inline">\(\ell\)</span>：長さの上界と、行の長さ <span class="math inline">\(\ell_{\tau,i}\)</span>。</p></li>
 <li><p><span class="math inline">\(\varepsilon\)</span>：長さの上界の誤差、精度の指数（<span class="math inline">\(x^{-1/2+\varepsilon}\)</span>）、符号 <span class="math inline">\(\varepsilon_j(n)\)</span>。<span class="math inline">\(\delta\)</span>：指数の誤差 <span class="math inline">\(\mathrm{dim}\,I_0\)</span>（相対的なずれは、文字を置かず <span class="math inline">\(\mathrm{rem}/(f\,a)\)</span> と書く。<a class="ref" href="sec-MI-m.html#sec:MI-m-deeper">8.5.2</a>）。</p></li>
 <li><p><span class="math inline">\(M\)</span> は <span class="math inline">\(p_0p_1\)</span>、<span class="math inline">\(E\)</span> は CM 体、<span class="math inline">\(R_q\)</span> は素数の和の剰余だけに使う。抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">4.2.2</a>）の量は、頭が大文字の <span class="math inline">\(\mathrm{Main}\)</span>、<span class="math inline">\(\mathrm{Rem}\)</span>（当てはめると <span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(m\cdot\mathrm{rem}\)</span>）と、誤差 <span class="math inline">\(\mathrm{Err}\)</span>、<span class="math inline">\(\mathrm{Err}_p\)</span>、補うベクトルの大きさ <span class="math inline">\(b_{\mathrm{aux}}\)</span> で書く（<a class="ref" href="sec-MI-assembly.html#sec:MI-check">8.8.1</a> の表）。</p></li>
