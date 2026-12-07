@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3.7 何に依るか — リーマン予想の証明：流れと、細部</title><link rel="stylesheet" href="style.css">
+<title>3.8 何に依るか — リーマン予想の証明：流れと、細部</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}',ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">リーマン予想の証明：流れと、細部</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="sec-setting.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a><ol><li><a href="sec-rem-words.html" class=""><span class="no">3.1</span>主不等式を、剰余の言葉に</a></li><li><a href="sec-inputs-data-window.html" class=""><span class="no">3.2</span>入力：データの存在と、窓の補題</a></li><li><a href="s-3-3.html" class=""><span class="no">3.3</span>片側の評価</a></li><li><a href="s-3-4.html" class=""><span class="no">3.4</span>入力：極の型、ランダウの補題、<span class="math inline">\(d\)</span> の選び方</a></li><li><a href="s-3-5.html" class=""><span class="no">3.5</span>片側の判定法</a></li><li><a href="s-3-6.html" class=""><span class="no">3.6</span><span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非消滅、臨界線、リーマン予想</a></li><li><a href="sec-depends.html" class="cur"><span class="no">3.7</span>何に依るか</a></li></ol></li><li><a href="part-assembly.html" class=""><span class="no">4</span>不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">5</span>舞台：データ、空間、量</a></li><li><a href="part-claims.html" class=""><span class="no">6</span>当てはめと、六つの主張</a></li><li><a href="part-tools.html" class=""><span class="no">7</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">8</span>辻褄を合わせるパラメータ</a></li><li><a href="sec-main-to-rh-proofs.html" class=""><span class="no">9</span>主不等式から、リーマン予想へ：証明の細部</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">10</span>六つの項と、根拠の定理</a></li><li><a href="sec-lift-assembly-details.html" class=""><span class="no">11</span>持ち上げと、組み立ての細部</a></li><li><a href="part-A.html" class=""><span class="no">12</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">13</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">14</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">15</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">16</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">17</span>補うベクトル：補助の形式</a></li><li><a href="part-appendix.html" class=""><span class="no">A</span>付録</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">リーマン予想の証明：流れと、細部</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="sec-setting.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a><ol><li><a href="sec-flow.html" class=""><span class="no">3.1</span>主不等式から、リーマン予想への流れ</a></li><li><a href="sec-rem-words.html" class=""><span class="no">3.2</span>主不等式を、剰余の言葉に</a></li><li><a href="sec-inputs-data-window.html" class=""><span class="no">3.3</span>入力：データの存在と、窓の補題</a></li><li><a href="s-3-4.html" class=""><span class="no">3.4</span>片側の評価</a></li><li><a href="s-3-5.html" class=""><span class="no">3.5</span>入力：極の型、ランダウの補題、<span class="math inline">\(d\)</span> の選び方</a></li><li><a href="s-3-6.html" class=""><span class="no">3.6</span>片側の判定法</a></li><li><a href="s-3-7.html" class=""><span class="no">3.7</span><span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非消滅、臨界線、リーマン予想</a></li><li><a href="sec-depends.html" class="cur"><span class="no">3.8</span>何に依るか</a></li></ol></li><li><a href="part-assembly.html" class=""><span class="no">4</span>不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">5</span>舞台：空間と形式</a></li><li><a href="part-tools.html" class=""><span class="no">6</span>テータ持ち上げと jet</a></li><li><a href="part-claims.html" class=""><span class="no">7</span>六つの主張</a></li><li><a href="part-build.html" class=""><span class="no">8</span>主不等式の組み立て</a></li><li><a href="part-design.html" class=""><span class="no">9</span>パラメータの選び方</a></li><li><a href="sec-main-to-rh-proofs.html" class=""><span class="no">10</span>主不等式から、リーマン予想へ：証明の細部</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">11</span>六つの項と、根拠の定理</a></li><li><a href="sec-lift-assembly-details.html" class=""><span class="no">12</span>持ち上げと、組み立ての細部</a></li><li><a href="part-A.html" class=""><span class="no">13</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">14</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">15</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">16</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">17</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">18</span>補うベクトル：補助の形式</a></li><li><a href="part-appendix.html" class=""><span class="no">A</span>付録</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-main-to-rh.html">3 主不等式から、リーマン予想へ</a></div>
-<h2 id="sec:depends"><span class="secno" data-lv="1">3.7</span> 何に依るか</h2>
+<h2 id="sec:depends"><span class="secno" data-lv="1">3.8</span> 何に依るか</h2>
 <p><span class="anchor"></span></p>
-<p>この節では、最後の定理（定理 <a class="ref" href="s-3-6.html#thm:grh">3.6.2</a> と、その系のリーマン予想）が、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.2.2</a>）の外で何に依るかを、照合の版について、まとめる。入力ごとの、既知かどうかと文献は、それぞれの所の「素性」に書いた。ここでは、一覧にし、<span class="math inline">\(L\)</span> 関数の非零性について、どの点での事実を使うかを、Lean の証明を読み、依存をたどって確かめた結果を書く。</p>
-<h3 id="zztok682zz-使った事実の一覧"><span class="secno" data-lv="2">3.7.1</span> 使った事実の一覧</h3>
+<p>この節では、最後の定理（定理 <a class="ref" href="s-3-7.html#thm:grh">3.7.2</a> と、その系のリーマン予想）が、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.2.2</a>）の外で何に依るかを、照合の版について、まとめる。入力ごとの、既知かどうかと文献は、それぞれの所の「素性」に書いた。ここでは、一覧にし、<span class="math inline">\(L\)</span> 関数の非零性について、どの点での事実を使うかを、Lean の証明を読み、依存をたどって確かめた結果を書く。</p>
+<h3 id="zztok683zz-使った事実の一覧"><span class="secno" data-lv="2">3.8.1</span> 使った事実の一覧</h3>
 <p>「注釈」の欄は、Lean のファイルの注釈「Relation to the literature」の言い方と、それが挙げる文献で（Lean の注釈による）、既知の結果かどうかを、この文書で判定したものではない。MV は Montgomery–Vaughan, <em>Multiplicative Number Theory I</em>, 2007。「主題別」は、Lib・New のどちらでもない、主題のフォルダ（<span class="src">NumberTheory/ClassField/</span> など）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:89%;">
@@ -29,13 +29,13 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">主不等式</td>
-<td style="text-align: left;">系 <a class="ref" href="sec-rem-words.html#cor:Rx">3.1.7</a></td>
-<td style="text-align: left;">主不等式の証明（<a class="ref" href="part-assembly.html#part:assembly">4</a>〜<a class="ref" href="part-design.html#part:design">8</a>、<a class="ref" href="sec-MI-ground.html#sec:MI-ground">10</a>〜<a class="ref" href="part-aux.html#part:aux">17</a>）</td>
+<td style="text-align: left;">系 <a class="ref" href="sec-rem-words.html#cor:Rx">3.2.7</a></td>
+<td style="text-align: left;">主不等式の証明（<a class="ref" href="part-assembly.html#part:assembly">4</a>〜<a class="ref" href="part-design.html#part:design">9</a>、<a class="ref" href="sec-MI-ground.html#sec:MI-ground">11</a>〜<a class="ref" href="part-aux.html#part:aux">18</a>）</td>
 <td style="text-align: left;">New</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Behrend 型の構成</td>
-<td style="text-align: left;">データの存在（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a>）</td>
+<td style="text-align: left;">データの存在（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.3.1</a>）</td>
 <td style="text-align: left;">“Known result: Behrend’s construction for several equations at once.” Shapira, Acta Arith. 2006（after Behrend, PNAS 32, 1946）; Alon–Shapira (2006), Lemma 4.1</td>
 <td style="text-align: left;">New</td>
 </tr>
@@ -46,38 +46,38 @@
 <td style="text-align: left;">New</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">素数の窓（定理 <a class="ref" href="sec-app-exists.html#thm:prime-window">9.7.4</a>）</td>
+<td style="text-align: left;">素数の窓（定理 <a class="ref" href="sec-app-exists.html#thm:prime-window">10.7.4</a>）</td>
 <td style="text-align: left;">データの存在</td>
 <td style="text-align: left;">“Known result: … It is a consequence of the Siegel–Walfisz theorem. Only one prime is found, in a long window, …” MV Cor. 11.19</td>
 <td style="text-align: left;">主題別</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">固定した円板での <span class="math inline">\(L\)</span> 関数の上界（補題 <a class="ref" href="sec-app-exists.html#lem:disc-bound">9.7.6</a>）</td>
-<td style="text-align: left;">素数の窓の入力（補題 <a class="ref" href="sec-app-exists.html#lem:near-one">9.7.5</a>）</td>
+<td style="text-align: left;">固定した円板での <span class="math inline">\(L\)</span> 関数の上界（補題 <a class="ref" href="sec-app-exists.html#lem:disc-bound">10.7.6</a>）</td>
+<td style="text-align: left;">素数の窓の入力（補題 <a class="ref" href="sec-app-exists.html#lem:near-one">10.7.5</a>）</td>
 <td style="text-align: left;">ファイルの注釈 “Known result: the transformation formula and the Mellin transform of the theta series of a Dirichlet character.” Davenport; MV ch. 10</td>
 <td style="text-align: left;">Lib</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">3-4-1 の不等式（実軸の一点で）</td>
-<td style="text-align: left;">素数の窓の入力（補題 <a class="ref" href="sec-app-exists.html#lem:near-one">9.7.5</a>）</td>
+<td style="text-align: left;">素数の窓の入力（補題 <a class="ref" href="sec-app-exists.html#lem:near-one">10.7.5</a>）</td>
 <td style="text-align: left;">Mathlib（<code>norm_LFunction_product_ge_one</code>）</td>
 <td style="text-align: left;">Mathlib</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">窓の補題</td>
-<td style="text-align: left;">窓の系（系 <a class="ref" href="sec-inputs-data-window.html#lem:window-cor">3.2.7</a>）</td>
+<td style="text-align: left;">窓の系（系 <a class="ref" href="sec-inputs-data-window.html#lem:window-cor">3.3.7</a>）</td>
 <td style="text-align: left;">この議論のために証明した、と注釈に在る（文献は挙げていない）</td>
 <td style="text-align: left;">主題別</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ラプラス変換の計算（直交性と部分和）</td>
-<td style="text-align: left;">窓の系、極の型（補題 <a class="ref" href="s-3-4.html#lem:polar">3.4.3</a>）</td>
+<td style="text-align: left;">窓の系、極の型（補題 <a class="ref" href="s-3-5.html#lem:polar">3.5.3</a>）</td>
 <td style="text-align: left;">“computed by orthogonality of characters and partial summation. Source: Davenport, Multiplicative Number Theory.”</td>
 <td style="text-align: left;">主題別</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">チェビシェフの評価 <span class="math inline">\(\sum_{n\le y}\Lambda(n)\le6y\)</span></td>
-<td style="text-align: left;">床の評価（補題 <a class="ref" href="s-3-3.html#lem:floor">3.3.1</a>）、剰余の増え方</td>
+<td style="text-align: left;">床の評価（補題 <a class="ref" href="s-3-4.html#lem:floor">3.4.1</a>）、剰余の増え方</td>
 <td style="text-align: left;">docstring “Chebyshev’s bound with a round constant”。文献の名前は無い</td>
 <td style="text-align: left;">主題別</td>
 </tr>
@@ -89,7 +89,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">二次のひねりの零点密度</td>
-<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方（補題 <a class="ref" href="s-3-4.html#lem:choose-d">3.4.8</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方（補題 <a class="ref" href="s-3-5.html#lem:choose-d">3.5.8</a>）</td>
 <td style="text-align: left;">“Known result: zero density for quadratic twists by mean values over real characters.” Jutila (1975); Heath-Brown (1995)</td>
 <td style="text-align: left;">Lib</td>
 </tr>
@@ -101,7 +101,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">テータ級数の変換公式とメリン変換</td>
-<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方、補題 <a class="ref" href="sec-app-exists.html#lem:disc-bound">9.7.6</a></td>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方、補題 <a class="ref" href="sec-app-exists.html#lem:disc-bound">10.7.6</a></td>
 <td style="text-align: left;">“Known result: the transformation formula and the Mellin transform of the theta series of a Dirichlet character.” Davenport; MV ch. 10</td>
 <td style="text-align: left;">Lib</td>
 </tr>
@@ -113,13 +113,13 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">片側の評価から、零点の無い半平面</td>
-<td style="text-align: left;">片側の判定法（定理 <a class="ref" href="s-3-5.html#thm:criterion">3.5.1</a>）</td>
+<td style="text-align: left;">片側の判定法（定理 <a class="ref" href="s-3-6.html#thm:criterion">3.6.1</a>）</td>
 <td style="text-align: left;">“In the literature: a one-sided bound … gives a zero-free half-plane if there are no real zeros.” Suzuki, arXiv 2411.07436; MV §15.1–15.2; Landau 1905</td>
 <td style="text-align: left;">New</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">関数等式（零点の対称性）</td>
-<td style="text-align: left;">臨界線への系（系 <a class="ref" href="s-3-6.html#cor:line">3.6.5</a>）</td>
+<td style="text-align: left;">臨界線への系（系 <a class="ref" href="s-3-7.html#cor:line">3.7.5</a>）</td>
 <td style="text-align: left;">“Known result: the symmetry of the zeros, a consequence of the functional equation for Dirichlet L-functions.” MV Cor. 10.3, 10.8</td>
 <td style="text-align: left;">主題別</td>
 </tr>
@@ -138,6 +138,6 @@
 </tbody>
 </table></div>
 </div>
-<p><strong>使わないもの。</strong>最後の定理は、算術級数の素数定理（ジーゲル–ウォルフィッツの形。平滑化した剰余 <span class="math inline">\(|R_{d,q}(y)|\)</span> が <span class="math inline">\(\log y\)</span> のどの負の冪でも抑えられる、という形）も、それを示すタウバー型の定理（零点の無い領域から誤差項へ）も、古典的な零点の無い領域も、<span class="math inline">\(L\)</span> 関数の増え方の評価も、使わない。Lean にも、これらの宣言は無く、剰余が <span class="math inline">\(0\)</span> に近づくこと（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）の定理も無い（解釈 <a class="ref" href="s-1-2.html#int:R-tail">1.2.9</a> の後の注意）。遠い点の剰余は、素数定理の代わりに、窓の補題（補題 <a class="ref" href="sec-inputs-data-window.html#lem:window">3.2.4</a>）で片づける。<span class="math inline">\(\operatorname{Re}s\ge1\)</span> での非零性は、<span class="math inline">\(s=1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L104"><code>entireL_one_ne_zero</code></a> と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L111"><code>entireL_ne_zero_of_one_lt_re</code></a> の二つに分けて持つ。右半平面での初等的な評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L123"><code>norm_LSeries_le</code></a> は、<span class="src">NumberTheory/ClassField/Analytic/EntireLFunction.lean</span> に在る。消した宣言の数と名前は、付録 <a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>。</p>
+<p><strong>使わないもの。</strong>最後の定理は、算術級数の素数定理（ジーゲル–ウォルフィッツの形。平滑化した剰余 <span class="math inline">\(|R_{d,q}(y)|\)</span> が <span class="math inline">\(\log y\)</span> のどの負の冪でも抑えられる、という形）も、それを示すタウバー型の定理（零点の無い領域から誤差項へ）も、古典的な零点の無い領域も、<span class="math inline">\(L\)</span> 関数の増え方の評価も、使わない。Lean にも、これらの宣言は無く、剰余が <span class="math inline">\(0\)</span> に近づくこと（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）の定理も無い（解釈 <a class="ref" href="s-1-2.html#int:R-tail">1.2.9</a> の後の注意）。遠い点の剰余は、素数定理の代わりに、窓の補題（補題 <a class="ref" href="sec-inputs-data-window.html#lem:window">3.3.4</a>）で片づける。<span class="math inline">\(\operatorname{Re}s\ge1\)</span> での非零性は、<span class="math inline">\(s=1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L104"><code>entireL_one_ne_zero</code></a> と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L111"><code>entireL_ne_zero_of_one_lt_re</code></a> の二つに分けて持つ。右半平面での初等的な評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L123"><code>norm_LSeries_le</code></a> は、<span class="src">NumberTheory/ClassField/Analytic/EntireLFunction.lean</span> に在る。消した宣言の数と名前は、付録 <a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>。</p>
 
-<div class="pager"><span><a href="s-3-6.html">← 3.6 \(\operatorname{Re}s&gt;1/2\) での非消滅、臨界線、リーマン予想</a></span><span><a href="part-assembly.html">4 不等式が出る仕組み →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="s-3-7.html">← 3.7 \(\operatorname{Re}s&gt;1/2\) での非消滅、臨界線、リーマン予想</a></span><span><a href="part-assembly.html">4 不等式が出る仕組み →</a></span></div></main></div></body></html>
