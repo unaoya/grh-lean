@@ -9,7 +9,7 @@
 <p><span class="anchor"></span></p>
 <p><strong>この節について。</strong>定理 B の証明の、中身の重い部分：定数倍したポアンカレ写像 <span class="math inline">\(P\)</span> は、ほぼ等長で（定理 <a class="ref" href="#thm:PM-isometry">16.1.22</a>）、有限群で平行移動した像の二次モーメントが小さい（定理 <a class="ref" href="#thm:PM-moment">16.1.29</a>）。この二つが、定理 B の線形代数の二つの仮定になる（<a class="ref" href="sec-MI-spanning.html#sec:MI-spanning">16.2</a>）。二つの出口は、データを取らない、充填データの上の一般の定理である。</p>
 <p><strong>順。</strong>議論の流れ（<a class="ref" href="#sec:PM-flow">16.1.1</a>）→ 定義（<a class="ref" href="#sec:PM-map-build">16.1.2</a>）→ 二つの出口と、その証明の概略（<a class="ref" href="#sec:PM-exits">16.1.3</a>）→ 証明が使う段（<a class="ref" href="#sec:PM-unfold">16.1.4</a> から <a class="ref" href="#sec:PM-real">16.1.8</a>。出口とその一段下より下は、主張だけ）。</p>
-<h3 id="zztok6446zz-議論の流れ"><span class="secno" data-lv="2">16.1.1</span> 議論の流れ</h3>
+<h3 id="zztok6581zz-議論の流れ"><span class="secno" data-lv="2">16.1.1</span> 議論の流れ</h3>
 <p><span class="anchor" id="sec:PM-flow"></span></p>
 <p>示したいのは、二つ：ポアンカレ写像（を定数倍したもの）が、長さをほぼ保つこと（ほぼ等長）と、有限群 <span class="math inline">\(\bar{\mathsf G}_{\mathfrak F}\)</span> で平行移動した像が、偏らずに広がっていること（二次モーメント）。議論は、次の段でできている。</p>
 <ol class="ol-plain">
@@ -30,7 +30,7 @@
 <li><p><strong>量。</strong>二つの出口の証明に入る宣言は、ポアンカレ写像と、張ることのまとまりの中で、約 2,700（約 42,000 行）。そのうち約 2,200（約 31,000 行）が、二つに共通（残りの項）。ほぼ等長に固有の部分は、約 900 行。二次モーメントに固有の部分（主項）は、約 9,900 行（機械の集計）。</p></li>
 </ul>
 </div>
-<h3 id="zztok6457zz-定義充填データベッセル系ポアンカレ級数振幅の区画"><span class="secno" data-lv="2">16.1.2</span> 定義：充填データ、ベッセル系、ポアンカレ級数、振幅の区画</h3>
+<h3 id="zztok6592zz-定義充填データベッセル系ポアンカレ級数振幅の区画"><span class="secno" data-lv="2">16.1.2</span> 定義：充填データ、ベッセル系、ポアンカレ級数、振幅の区画</h3>
 <p><span class="anchor" id="sec:PM-map-build"></span></p>
 <h4 id="充填データ">充填データ</h4>
 <p><span class="anchor" id="sec:PM-filling"></span></p>
@@ -236,7 +236,7 @@
 <p><span class="anchor" id="sec:PM-map"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean</span>、<span class="src">KeyTheorems/PoincareMap/Series/PoincareSeries.lean</span>、<span class="src">KeyTheorems/PoincareMap/Map.lean</span>、<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean</span>。</p>
 <p>（主張と定義を読んだ。証明は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/General/BesselRieszMap.lean#L33"><code>UnitaryGroups.Grading.integral_mul_besselRieszMap</code></a> と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a> だけ読んだ。）</p>
-<p>6616ZZ<span class="math inline">\(Y_0\)</span> は、<span class="math inline">\(X_0\)</span> に <span class="math inline">\(z\)</span> と <span class="math inline">\(\varrho\)</span> 個の双曲平面を足した空間である（<a class="ref" href="sec-MI-m.html#sec:MI-m">9.4</a>）。その中にベッセル部分群（<span class="math inline">\(\varrho\)</span> 段の冪単の部分と <span class="math inline">\(U(X_0)\)</span> の積）がある。ポアンカレ写像は、二つの形で定義してある。</p>
+<p>6751ZZ<span class="math inline">\(Y_0\)</span> は、<span class="math inline">\(X_0\)</span> に <span class="math inline">\(z\)</span> と <span class="math inline">\(\varrho\)</span> 個の双曲平面を足した空間である（<a class="ref" href="sec-MI-m.html#sec:MI-m">9.4</a>）。その中にベッセル部分群（<span class="math inline">\(\varrho\)</span> 段の冪単の部分と <span class="math inline">\(U(X_0)\)</span> の積）がある。ポアンカレ写像は、二つの形で定義してある。</p>
 <ul>
 <li><p><strong>データの形</strong>：定義 <a class="ref" href="sec-stage-maps.html#def:poincare">5.3.3</a>（ベッセル周期の随伴。リースの表現の式も、そこに在る）。級数は出てこない。</p></li>
 <li><p><strong>充填データの形</strong>（定義 <a class="ref" href="#def:PM-series">16.1.18</a> の <span class="math inline">\(\mathcal{P}^{\mathrm{ser}}\)</span>）：ポアンカレ級数そのもの。<span class="math inline">\(\mathfrak{F}\)</span> に「合う」エルミート空間 <span class="math inline">\(V\)</span> の上で、基底のベクトルを級数に送る。Lean の名前 <code>MatchesGradedSpace</code>（「合う」）は、次数付きのエルミート空間が、充填データの格子と型に合うことを言う。</p></li>
@@ -306,7 +306,7 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean#L51"><code>BesselSeriesData.HasAmplitudeBlocks</code></a><br>Lean の場所：<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:61</span></p>
 <p><span class="math inline">\(\rho\)</span> を、<span class="math inline">\(\bar{\mathsf G}_{\mathfrak F}\)</span> の、内積のある空間 <span class="math inline">\(\mathcal{V}\)</span> の上の表現、<span class="math inline">\(P : \mathbb{C}^{\mathrm{Cl} \times I} \to \mathcal{V}\)</span> を線形写像とする。<span class="math inline">\((\rho, P)\)</span> が<strong>振幅の区画を持つ</strong>とは：すべての <span class="math inline">\(s \in \bar{\mathsf G}_{\mathfrak F}\)</span>、<span class="math inline">\(x = (c, i)\)</span>、<span class="math inline">\(y = (c&#39;, j) \in \mathrm{Cl}\times I\)</span> について <span class="math display">\[\bigl\langle\rho(s)\,P\,e_y,\ P\,e_x\bigr\rangle \;=\; \frac{A^{\mathrm{full}}_{G(E)}(c, s, c&#39;)_{(i, j)}}{\nu} .\]</span> ここで <span class="math inline">\(A^{\mathrm{full}}_{G(E)}\)</span> は振幅の和（定義 <a class="ref" href="#def:PM-amplitude">16.1.8</a> (3)）、<span class="math inline">\(\nu\)</span> は冪単の共体積（定義 <a class="ref" href="#def:PM-quantities">16.1.4</a>）である。</p>
 </div>
-<h3 id="zztok6672zz-二つの出口ほぼ等長と二次モーメント"><span class="secno" data-lv="2">16.1.3</span> 二つの出口：ほぼ等長と、二次モーメント</h3>
+<h3 id="zztok6807zz-二つの出口ほぼ等長と二次モーメント"><span class="secno" data-lv="2">16.1.3</span> 二つの出口：ほぼ等長と、二次モーメント</h3>
 <p><span class="anchor" id="sec:PM-exits"></span><span class="anchor" id="sec:PM-two"></span><span class="anchor" id="sec:PM-assemble"></span></p>
 <p>内積のある有限次元の空間の間の線形写像 <span class="math inline">\(A\)</span> について、<span class="math inline">\(\|A\|_{\mathrm{HS}}\)</span> を、ヒルベルト・シュミットのノルムとする。二つの出口は、どちらも「振幅の区画を持つ <span class="math inline">\((\rho, P)\)</span>」（定義 <a class="ref" href="#def:PM-map">16.1.21</a>）についての主張で、ポアンカレ写像そのものは、展開の定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> を通してだけ入る。<strong>Lean のファイル</strong>：<span class="src">KeyTheorems/PoincareMap/NearIsometry.lean</span>、<span class="src">KeyTheorems/PoincareMap/SecondMoment.lean</span>、<span class="src">Foundations/LinearAlgebra/HilbertSchmidt.lean</span>。</p>
 <h4 id="ほぼ等長">ほぼ等長</h4>
@@ -429,9 +429,9 @@
 <li><p><strong>既知の理論との関係</strong>（Lean の注釈に挙がっているもの。中身は確かめていない）：ポアンカレ級数のペテルソン内積の展開は Petersson 1932。相対跡公式の型の、クルースターマン和と軌道積分への分解は Jacquet–Ye 1999、Y. Liu 2014。ジーゲルの公式 1935。合同と個数で残りの項を捨てる手法の関連として Michel–Ramakrishnan–Yang 2023、Blomer 2023（<span class="src">KeyTheorems/PoincareMap/RemainingTerms/Sum.lean</span> の注釈）。この設定での、二次モーメントの評価は New。</p></li>
 </ul>
 </div>
-<h3 id="zztok6770zz-展開内積を振幅の和に"><span class="secno" data-lv="2">16.1.4</span> 展開：内積を、振幅の和に</h3>
+<h3 id="zztok6905zz-展開内積を振幅の和に"><span class="secno" data-lv="2">16.1.4</span> 展開：内積を、振幅の和に</h3>
 <p><span class="anchor" id="sec:PM-unfold"></span></p>
-<p>（定義の本文を読んだ。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a> の証明は筋だけ読んだ。）</p>
+<p>（定義の本文を読んだ。出口の定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> と補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a> は、証明を読んだ。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a> の証明は筋だけ読んだ。）</p>
 <p>出口の主張は定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> である。二つのポアンカレ級数の内積を、片方の級数をほどいて、有理点 <span class="math inline">\(\gamma\)</span> についての積分の和（振幅の和）に直す。ここでは、その主張に出てくる量を、Lean の形で定義する。</p>
 <div class="env thm" data-num="16.1.35" id="thm:PM-petersson"><p class="env-head"><span class="env-name">定理 16.1.35</span><span class="env-title">（展開：ペテルソン内積は振幅の和）</span></p>
 
@@ -444,13 +444,25 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean#L48"><code>PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean#L29"><code>PoincareMap.BesselSeriesData.principalLevelRepresentation</code></a><br>Lean の場所：<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean:50</span>、<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean:31</span></p>
 <p><span class="math inline">\(E\)</span> が 1 の原始 <span class="math inline">\(5040\)</span> 乗根を含み、<span class="math inline">\(\mathfrak{F}\)</span> が条件を満たし、<span class="math inline">\(V\)</span> が <span class="math inline">\(\mathfrak{F}\)</span> に合う（定義 <a class="ref" href="#def:PM-matches">16.1.16</a>）とする。<span class="math inline">\(\rho\)</span> を、<span class="math inline">\(\bar{\mathsf G}_{\mathfrak F}\)</span> の、<span class="math inline">\(\mathcal{A}(V)^{K^{\mathrm{std}}(M)}\)</span> への作用（選んだ素点での整な持ち上げで働かせるもの。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean#L29"><code>PoincareMap.BesselSeriesData.principalLevelRepresentation</code></a>）とすると、定数倍したポアンカレ写像 <span class="math inline">\(P\)</span>（定義 <a class="ref" href="#def:B-scaled">16.1.20</a>）について、<span class="math inline">\((\rho, P)\)</span> は振幅の区画を持つ（定義 <a class="ref" href="#def:PM-map">16.1.21</a>）。</p>
 </div>
-<p>定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> は、定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> を、一般の補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean#L72"><code>BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq</code></a>（任意の表現 <span class="math inline">\(\rho\)</span> と線形写像 <span class="math inline">\(P&#39;\)</span> について：<span class="math inline">\(\langle\rho(s)P&#39;e_y, P&#39;e_x\rangle = \alpha\cdot A^{\mathrm{full}}_{G(E)}(\cdot)\)</span>（<span class="math inline">\(\alpha &gt; 0\)</span>）なら、<span class="math inline">\((\alpha\nu)^{-1/2}P&#39;\)</span> は振幅の区画を持つ）（補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a>）に、<span class="math inline">\(\alpha = \mathrm{vol}(K^{\mathrm{std}}(M))\)</span> で入れて出す（証明の最初の行を読んだ）。</p>
+<p>定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> は、定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> を、一般の補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean#L72"><code>BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq</code></a>（任意の表現 <span class="math inline">\(\rho\)</span> と線形写像 <span class="math inline">\(P&#39;\)</span> について：<span class="math inline">\(\langle\rho(s)P&#39;e_y, P&#39;e_x\rangle = \alpha\cdot A^{\mathrm{full}}_{G(E)}(\cdot)\)</span>（<span class="math inline">\(\alpha &gt; 0\)</span>）なら、<span class="math inline">\((\alpha\nu)^{-1/2}P&#39;\)</span> は振幅の区画を持つ）（補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a>）に、<span class="math inline">\(\alpha = \mathrm{vol}(K^{\mathrm{std}}(M))\)</span> で入れて出す（証明の概略は、補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a> の後）。</p>
 <div class="env thm" data-num="16.1.37" id="lem:PM-blocks-scale"><p class="env-head"><span class="env-name">補題 16.1.37</span><span class="env-title">（倍率を合わせる）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean#L72"><code>BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq</code></a><br>Lean の場所：<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:81</span></p>
 <p><span class="math inline">\(\rho\)</span> を <span class="math inline">\(\bar{\mathsf G}_{\mathfrak F}\)</span> の <span class="math inline">\(\mathcal{V}\)</span> の上の表現、<span class="math inline">\(P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}\)</span> を線形写像、<span class="math inline">\(\alpha &gt; 0\)</span> とする。すべての <span class="math inline">\(s\)</span> と <span class="math inline">\(x = (c, i)\)</span>、<span class="math inline">\(y = (c&#39;, j)\)</span> について <span class="math display">\[\langle\rho(s)Pe_y, Pe_x\rangle = \alpha\,A^{\mathrm{full}}_{G(E)}(c, s, c&#39;)_{(i, j)}\]</span> ならば、<span class="math inline">\((\alpha\nu)^{-1/2}P\)</span> は振幅の区画を持つ（定義 <a class="ref" href="#def:PM-map">16.1.21</a>）。</p>
 </div>
-<p><strong>どこから出るか。</strong>定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> は、定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> と、<span class="math inline">\(\alpha = \mathrm{vol}(K^{\mathrm{std}}(M))\)</span> とした補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a> から出る（主張を読んだ）。定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> の証明は次のとおり。<span class="math inline">\(\mathsf{k}\cdot\mathcal{P}^{\mathrm{ser}}e_{(c&#39;, i&#39;)}\)</span> の、点 <span class="math inline">\((x, x_c)\)</span> での値は、級数の項 <span class="math inline">\(\gamma^{-1}\)</span> のうち <span class="math inline">\(\gamma \in \mathrm{Term}(c, s, c&#39;)\)</span> のものだけが残る。それを、級数をほどく積分の式（<code>integral_mul_poincareSeries_eq_sum_classes</code>）に入れる。</p>
+<div class="proof">
+<p><em>補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a> と定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> の証明の概略（Lean の本文を読んだ。定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> は、主張だけ）.</em></p>
+<ol class="ol-plain">
+<li><p><strong>補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a>。</strong><span class="math inline">\(\lambda = (\alpha\nu)^{-1/2}\)</span> と置く。<span class="math inline">\(\nu &gt; 0\)</span>（<code>unipotentCovolume_pos</code>）、<span class="math inline">\(\alpha &gt; 0\)</span> なので <span class="math inline">\(\lambda\)</span> は正の実数。内積は第一変数について共役線形で、<span class="math inline">\(\bar\lambda = \lambda\)</span> だから <span class="math display">\[\bigl\langle\rho(s)\,\lambda Pe_y,\ \lambda Pe_x\bigr\rangle \;=\; \lambda^2\,\bigl\langle\rho(s)Pe_y, Pe_x\bigr\rangle \;=\; \frac{1}{\alpha\nu}\cdot\alpha\,A^{\mathrm{full}}_{G(E)}(c, s, c&#39;)_{(i, j)} \;=\; \frac{A^{\mathrm{full}}_{G(E)}(c, s, c&#39;)_{(i, j)}}{\nu} .\]</span> 二つめの等号が仮定。これが定義 <a class="ref" href="#def:PM-map">16.1.21</a> の等式である。</p></li>
+<li><p><strong>定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a>。</strong>定義 <a class="ref" href="#def:B-scaled">16.1.20</a> を開くと <span class="math inline">\(P = (\mathrm{vol}(K^{\mathrm{std}}(M))\cdot\nu)^{-1/2}\,\mathcal{P}^{\mathrm{ser}}\)</span>。補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a> を、<span class="math inline">\(P\)</span> を <span class="math inline">\(\mathcal{P}^{\mathrm{ser}}\)</span>、<span class="math inline">\(\alpha = \mathrm{vol}(K^{\mathrm{std}}(M))\)</span> として使う。確かめる仮定は二つ。</p>
+<ul>
+<li><p><span class="math inline">\(\alpha &gt; 0\)</span>：レベルの部分群の測度は正（<code>measureReal_pos_of_isLevel</code>）。</p></li>
+<li><p><span class="math inline">\(\langle\rho(s)\mathcal{P}^{\mathrm{ser}}e_{(c&#39;, i&#39;)}, \mathcal{P}^{\mathrm{ser}}e_{(c, i)}\rangle = \alpha\,A^{\mathrm{full}}_{G(E)}(c, s, c&#39;)_{(i, i&#39;)}\)</span>：<span class="math inline">\(\rho(s)\)</span> は、<span class="math inline">\(s\)</span> の、選んだ素点での整な持ち上げ <span class="math inline">\(\mathsf{k}\)</span> で働く（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean#L29"><code>PoincareMap.BesselSeriesData.principalLevelRepresentation</code></a>）。<span class="math inline">\(\mathsf{k}\)</span> の還元の族は <span class="math inline">\(s\)</span> に戻る（<code>reduceFamily_liftResidue</code>）ので、定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> を、この <span class="math inline">\(\mathsf{k}\)</span> で使えばよい。</p></li>
+</ul></li>
+</ol>
+<p> ◻</p>
+</div>
+<p><strong>どこから出るか。</strong>定理 <a class="ref" href="#thm:PM-unfold">16.1.36</a> は、定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> と、<span class="math inline">\(\alpha = \mathrm{vol}(K^{\mathrm{std}}(M))\)</span> とした補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a> から出る（証明の概略は、補題 <a class="ref" href="#lem:PM-blocks-scale">16.1.37</a> の後）。定理 <a class="ref" href="#thm:PM-petersson">16.1.35</a> の証明の筋は次のとおり。<span class="math inline">\(\mathsf{k}\cdot\mathcal{P}^{\mathrm{ser}}e_{(c&#39;, i&#39;)}\)</span> の、点 <span class="math inline">\((x, x_c)\)</span> での値は、級数の項 <span class="math inline">\(\gamma^{-1}\)</span> のうち <span class="math inline">\(\gamma \in \mathrm{Term}(c, s, c&#39;)\)</span> のものだけが残る。それを、級数をほどく積分の式（<code>integral_mul_poincareSeries_eq_sum_classes</code>）に入れる。</p>
 <div class="env ex" data-num="16.1.38" id="int:PM-unfold"><p class="env-head"><span class="env-name">解釈 16.1.38</span><span class="env-title">（読み方）</span></p>
 
 <ul>
@@ -460,7 +472,7 @@
 <li><p>Lean の名前：<code>amplitude</code>（振幅）、<code>termsOver</code>（ブロックの上の項）、<code>classCutoff</code>（類の切り取り）。</p></li>
 </ul>
 </div>
-<h3 id="zztok6799zz-和を二つに分けるベッセル部分群の項と残りの項"><span class="secno" data-lv="2">16.1.5</span> 和を二つに分ける：ベッセル部分群の項と、残りの項</h3>
+<h3 id="zztok6948zz-和を二つに分けるベッセル部分群の項と残りの項"><span class="secno" data-lv="2">16.1.5</span> 和を二つに分ける：ベッセル部分群の項と、残りの項</h3>
 <p><span class="anchor" id="sec:PM-split"></span></p>
 <p>（主張と定義を読んだ。<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean</span> と、跡の評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L430"><code>BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le</code></a> の証明を読んだ。）</p>
 <p>振幅の和を、<span class="math inline">\(\gamma\)</span> がベッセル部分群に入る項と、残りの項に分ける。作用素で言うと、<span class="math inline">\(P_s = P^*\rho(s)P\)</span> を、ベッセル部分群の項だけで作った <span class="math inline">\(\mathrm{bt}(s)\)</span> と、差 <span class="math inline">\(P_s - \mathrm{bt}(s)\)</span> に分ける。</p>
@@ -517,7 +529,7 @@
 <li><p>Lean の名前：<code>besselTranslate</code>（ベッセルの平行移動。記号 <span class="math inline">\(\mathrm{bt}\)</span> は、ここから）。</p></li>
 </ul>
 </div>
-<h3 id="zztok6838zz-残りの項が小さいこと"><span class="secno" data-lv="2">16.1.6</span> 残りの項が小さいこと</h3>
+<h3 id="zztok6987zz-残りの項が小さいこと"><span class="secno" data-lv="2">16.1.6</span> 残りの項が小さいこと</h3>
 <p><span class="anchor" id="sec:PM-remaining"></span></p>
 <p>（出口の三つの定理は、主張と証明を読んだ。三つの材料と、まとめの定理は、主張だけ読んだ。）</p>
 <p><strong>この小節のゴール。</strong></p>
@@ -604,7 +616,7 @@
 <li><p>Lean の名前：<code>link</code>（リンク。二つの格子の「つながり」）、<code>frameIntersectionPlaceNormProd</code>（出会う素点のノルムの積）、<code>orbitBoundAtMaxGauge</code>（項の大きさ）。</p></li>
 </ul>
 </div>
-<h3 id="zztok6912zz-主項"><span class="secno" data-lv="2">16.1.7</span> 主項</h3>
+<h3 id="zztok7061zz-主項"><span class="secno" data-lv="2">16.1.7</span> 主項</h3>
 <p><span class="anchor" id="sec:PM-main"></span></p>
 <p>（出口の二つの定理は、主張を読んだ。そのうち <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L217"><code>BesselSeriesData.secondMoment_frameStabilizer_openCell_le</code></a> は、証明も読んだ。五つの段は主張だけで、中の定義は、ほとんど読んでいない。）</p>
 <p>二次モーメントだけが使う。ベッセル部分群から遠い <span class="math inline">\(s\)</span>（開いた元）では、主な寄与そのものを評価する。</p>
@@ -662,7 +674,7 @@
 <li><p>既知の理論との関係（Lean の注釈による。<span class="src">KeyTheorems/PoincareMap/MainTerm/OpenCellMoment.lean</span>）。クルースターマン和を局所の軌道積分とみること、ベッセルの両側剰余類の標準形、ジーゲルの公式は、既知である（Jacquet–Ye 1999、Y. Liu 2014、Siegel 1935）。この設定での主項の評価は New。</p></li>
 </ul>
 </div>
-<h3 id="zztok6949zz-実素点の入力離散系列の係数の周期"><span class="secno" data-lv="2">16.1.8</span> 実素点の入力：離散系列の係数の周期</h3>
+<h3 id="zztok7098zz-実素点の入力離散系列の係数の周期"><span class="secno" data-lv="2">16.1.8</span> 実素点の入力：離散系列の係数の周期</h3>
 <p><span class="anchor" id="sec:PM-real"></span></p>
 <p>（定義の本文を読んだ。離散系列の二つの定理は、主張だけ読んだ。）</p>
 <p><strong>離散系列の側の二つの出口</strong>（主張だけ読んだ）。</p>
