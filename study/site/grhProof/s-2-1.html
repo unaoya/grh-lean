@@ -6,7 +6,7 @@
 </head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">リーマン予想の証明：流れと、細部</a><ol><li><a href="sec-error-term.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a><ol><li><a href="s-2-1.html" class="cur"><span class="no">2.1</span>パラメータと許容されるデータ</a></li><li><a href="s-2-2.html" class=""><span class="no">2.2</span>主不等式</a></li><li><a href="sec-flow.html" class=""><span class="no">2.3</span>主不等式から、リーマン予想への流れ</a></li></ol></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a></li><li><a href="part-assembly.html" class=""><span class="no">4</span>主張と、不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">5</span>舞台：データ、空間、量</a></li><li><a href="part-tools.html" class=""><span class="no">6</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">7</span>辻褄を合わせるパラメータ</a></li><li><a href="sec-main-to-rh-proofs.html" class=""><span class="no">8</span>主不等式から、リーマン予想へ：証明の細部</a></li><li><a href="sec-MI-ground.html" class=""><span class="no">9</span>六つの項と、根拠の定理</a></li><li><a href="sec-lift-assembly-details.html" class=""><span class="no">10</span>持ち上げと、組み立ての細部</a></li><li><a href="part-A.html" class=""><span class="no">11</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">12</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">13</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">14</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">15</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">16</span>補うベクトル：補助の形式</a></li><li><a href="sec-symbols.html" class=""><span class="no">A</span>記号の表</a></li><li><a href="part-notes.html" class=""><span class="no">B</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="s-2.html">2 Alpöge の証明の設定と主不等式</a></div>
 <h2 id="s-2-1"><span class="secno" data-lv="1">2.1</span> パラメータと許容されるデータ</h2>
-<p>ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ <span class="math inline">\(P\)</span> と許容されるデータ <span class="math inline">\(D\)</span> について述べられる。</p>
+<p>ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ <span class="math inline">\(P\)</span> と許容されるデータ <span class="math inline">\(D\)</span> について述べられる。データは、欄が多いので、五つの段に分けて定義する：パラメータ、大きさの数、持ち上げの数と体、無限素点、重さ。残りの欄は、名前だけ挙げる。終わりに、一覧の表を置く。</p>
 <div class="env def" data-num="2.1.1" id="def:param"><p class="env-head"><span class="env-name">定義 2.1.1</span><span class="env-title">（パラメータ）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L29"><code>Parameters</code></a><br>Lean の場所：<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:29</span></p>
@@ -60,7 +60,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(q_0\nmid d+1\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(d\)</span> のべきの類は、<span class="math inline">\(q_0\)</span> を法として <span class="math inline">\(-1\)</span> にならない（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldsAndPlaces.lean#L243"><code>d_pow_ne_neg_one</code></a>）。類が <span class="math inline">\(-1\)</span> の、<span class="math inline">\(b\)</span> の素点（定義 <a class="ref" href="#def:data-used">2.1.7</a>）と、区別するため。この部分を使うのは、この一つの補題だけである</td>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> のべきの類は、<span class="math inline">\(q_0\)</span> を法として <span class="math inline">\(-1\)</span> にならない（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldsAndPlaces.lean#L243"><code>d_pow_ne_neg_one</code></a>）。類が <span class="math inline">\(-1\)</span> の、<span class="math inline">\(b\)</span> の素点（定義 <a class="ref" href="#def:data-used">2.1.13</a>）と、区別するため。この部分を使うのは、この一つの補題だけである</td>
 </tr>
 </tbody>
 </table></div>
@@ -68,84 +68,136 @@
 <p><strong>主不等式より後の部分</strong>（<a class="ref" href="sec-main-to-rh.html#sec:main-to-rh">3</a> と <a class="ref" href="sec-main-to-rh-proofs.html#sec:main-to-rh-proofs">8</a>）のうち、片側の評価より後（極の型、片側の判定法、最後の定理）が、これらの条件から使うのは、<span class="math inline">\(d\ne2\)</span> と、<span class="math inline">\(q_0\)</span> と <span class="math inline">\(d\)</span> が素であること（補題 <a class="ref" href="s-3-4.html#lem:polar">3.4.3</a>）、<span class="math inline">\(q_0\)</span> が偶数であること（定理 <a class="ref" href="s-3-5.html#thm:criterion">3.5.1</a>）だけである。その手前の、補題 <a class="ref" href="sec-rem-words.html#lem:rem">3.1.1</a> は、個数の等式 <span class="math inline">\(\#\Phi=\varphi(q_0)\,\#\Phi_a\)</span>（<span class="math inline">\(q_0\)</span> と <span class="math inline">\(q_1\)</span> の素因数が同じこと）と <span class="math inline">\(1\not\equiv-1\pmod{q_0}\)</span> を、命題 <a class="ref" href="s-3-3.html#prop:int">3.3.3</a> は <span class="math inline">\(d\ne2\)</span> を（<span class="math inline">\(d&gt;64\)</span> から）使う。<span class="math inline">\(1680\)</span> という数の取り方は、最後の定理の強さに効かない：最後の定理は、指標を、法 <span class="math inline">\(1680q\)</span> に持ち上げて使う（定理 <a class="ref" href="s-3-6.html#thm:grh">3.6.2</a>）。</p>
 <p><span class="math inline">\(16\)</span> が要ることの例：<span class="math inline">\(q_0=840\)</span>、<span class="math inline">\(d=419\)</span> は、ほかの条件を満たすが、<span class="math inline">\(d\equiv3\pmod8\)</span> である。<span class="math inline">\(q_0\nmid d+1\)</span> は、<span class="math inline">\(d\equiv7\pmod8\)</span> には要らない（この二つは、調べの担当が Lean で試した）。<span class="math inline">\(5040\)</span> 乗根の全部（<span class="math inline">\(16\cdot9\cdot5\cdot7\)</span>）を要するのは、ガロア表現の側の一つの補題だけで、ほかは位数 <span class="math inline">\(4\)</span>、<span class="math inline">\(3\)</span>、<span class="math inline">\(7\)</span> の根で足りる、という見立てと、<span class="math inline">\(d&gt;64\)</span> は <span class="math inline">\(d\ge5\)</span> の程度で足りる、という見立ては、Lean では確かめていない。表の下の段落の、補題 <a class="ref" href="sec-rem-words.html#lem:rem">3.1.1</a> と命題 <a class="ref" href="s-3-3.html#prop:int">3.3.3</a> が使う条件も、調べの担当の報告による。</p>
 </div>
-<h3 id="zztok173zz-数と体"><span class="secno" data-lv="2">2.1.1</span> 数と体</h3>
+<h3 id="zztok173zz-大きさの数-xx_1b"><span class="secno" data-lv="2">2.1.1</span> 大きさの数 <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span></h3>
 <p><span class="anchor" id="sec:goal"></span></p>
-<p><strong>Lean のファイル</strong>：<span class="src">New/Setting/Data.lean</span>、<span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span>、<span class="src">AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean</span>、<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean</span>、<span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean</span>、<span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean</span>。</p>
-<div class="env def" data-num="2.1.4" id="def:data"><p class="env-head"><span class="env-name">定義 2.1.4</span><span class="env-title">（数と体）</span></p>
+<div class="env def" data-num="2.1.4" id="def:scales"><p class="env-head"><span class="env-name">定義 2.1.4</span><span class="env-title">（大きさの数）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L29"><code>CyclotomicTower.Parameters</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L170"><code>AdmissibleData.E</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L234"><code>AdmissibleData.aPlaces</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L207"><code>AdmissibleData.offWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L214"><code>AdmissibleData.n</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L243"><code>AdmissibleData.liftWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L210"><code>AdmissibleData.placeOfInt</code></a><br>Lean の場所：<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:29</span>、<span class="src">MainProof/Data/Defs.lean:61</span>、<span class="src">MainProof/Data/Defs.lean:170</span>、<span class="src">MainProof/Data/Defs.lean:234</span>、<span class="src">MainProof/Data/Defs.lean:207</span>、<span class="src">MainProof/Data/Defs.lean:214</span>、<span class="src">MainProof/Data/Defs.lean:243</span>、<span class="src">MainProof/Data/Defs.lean:210</span></p>
-<p><strong>パラメータ <span class="math inline">\(P\)</span></strong>（先に固定する）：自然数 <span class="math inline">\(q_0\)</span> と素数 <span class="math inline">\(d\)</span> で、 <span class="math display">\[1680 \mid q_0,\qquad q_0 \mid 2(d + 1),\qquad q_0 \nmid d + 1\]</span> （後の二つは、<span class="math inline">\(d \equiv q_0/2 - 1 \bmod q_0\)</span> のこと。ここから <span class="math inline">\(q_0 \ne 0\)</span>、<span class="math inline">\(d \equiv 7 \bmod 8\)</span>）。虚二次体 <span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>、その二次指標 <span class="math inline">\(\chi_K\)</span>。</p>
-<p><strong>データ <span class="math inline">\(D\)</span></strong>（<span class="math inline">\(P\)</span> の上で選ぶ。存在は、別の定理。ここでは、与えられたものとする）は、次の表のものを持つ。</p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a>（欄 <code>natX</code>、<code>natX₁</code>、<code>natB</code>、<code>logX</code>、<code>logX₁</code>、<code>logB</code> と、その条件）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L204"><code>AdmissibleData.a</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean#L25"><code>CyclotomicTower.Parameters.constantBound</code></a><br>Lean の場所：<span class="src">MainProof/Data/Defs.lean:67</span>、<span class="src">MainProof/Data/Defs.lean:205</span>、<span class="src">AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean:29</span></p>
+<p>パラメータ <span class="math inline">\(P\)</span> に対し、自然数 <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span> で <span class="math display">\[(\log b)^{100} \le x,\qquad x^{10^6} \le x_1,\qquad x_1^{10^6} \le b,\qquad (\log x_1)^6 \le \log b,\qquad 10^{12}\,c_P \le \log\log b\]</span> を満たすものを取る。<span class="math inline">\(c_P\)</span> は、パラメータ <span class="math inline">\(P\)</span> だけで決まる定数である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean#L25"><code>CyclotomicTower.Parameters.constantBound</code></a>）。 <span class="math display">\[a = x\,b\]</span> とおく。Lean の構造体は、<span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span> のほかに、その対数を欄に持ち（<span class="math inline">\(\exp(\texttt{logX}) = x\)</span> など）、条件は、対数の形で述べてある（補題 <a class="ref" href="#def:MI-sizes">2.1.5</a> の五つの式）。</p>
+</div>
+<div class="env thm" data-num="2.1.5" id="def:MI-sizes"><p class="env-head"><span class="env-name">補題 2.1.5</span><span class="env-title">（データの大きさの五つの条件）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/Scales.lean#L27"><code>AdmissibleData.scale_inequalities</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean#L25"><code>CyclotomicTower.Parameters.constantBound</code></a><br>Lean の場所：<span class="src">MainProof/Data/Sizes/Scales.lean:27</span>、<span class="src">AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean:25</span></p>
+<p>データ <span class="math inline">\(D\)</span> について、<span class="math inline">\(c_P\)</span> を、パラメータ <span class="math inline">\((q_0, d)\)</span> だけで決まる定数（定義 <a class="ref" href="#def:scales">2.1.4</a> の <span class="math inline">\(c_P\)</span>）とすると <span class="math display">\[10^{12}\,c_P \le \log\log b,\qquad 100\log\log b \le \log x,\qquad 10^6\log x \le \log x_1,\qquad 10^6\log x_1 \le \log b,\qquad 6\log\log x_1 \le \log\log b .\]</span> 順に (S1)〜(S5) と呼ぶ。</p>
+</div>
+<div class="env ex" data-num="2.1.6" id="int:scales-reading"><p class="env-head"><span class="env-name">解釈 2.1.6</span><span class="env-title">（大きさの数の読み方）</span></p>
+
+<ul>
+<li><p>大きさの順は <span class="math inline">\(x \ll x_1 \ll b\)</span>。</p></li>
+<li><p><span class="math inline">\(x\)</span> は、素数の和を評価したい点である。<span class="math inline">\(b\)</span> と <span class="math inline">\(a = xb\)</span> は、あとで、重さになる（定義 <a class="ref" href="#def:weight">2.1.11</a>）。<span class="math inline">\(x = a/b\)</span> は、二つの重さの比である。</p></li>
+<li><p><span class="math inline">\(x_1\)</span> は、もう一つの切れ目である。これも、重さの比 <span class="math inline">\(a/(a/x_1)\)</span> として入る。</p></li>
+</ul>
+</div>
+<h3 id="zztok192zz-持ち上げの数-m-と体-e"><span class="secno" data-lv="2">2.1.2</span> 持ち上げの数 <span class="math inline">\(m\)</span> と、体 <span class="math inline">\(E\)</span></h3>
+<div class="env def" data-num="2.1.7" id="def:E"><p class="env-head"><span class="env-name">定義 2.1.7</span><span class="env-title">（持ち上げの数 <span class="math inline">\(m\)</span>、塔の指数 <span class="math inline">\(s\)</span>、体 <span class="math inline">\(E\)</span>）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a>（欄 <code>m</code>、<code>towerExp</code> と、その条件）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L80"><code>Parameters.q₁</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L146"><code>Parameters.q₂</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L166"><code>Parameters.E</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L170"><code>AdmissibleData.E</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L176"><code>AdmissibleData.q₁</code></a><br>Lean の場所：<span class="src">MainProof/Data/Defs.lean:67</span>、<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80</span>、<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:148</span>、<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:168</span>、<span class="src">MainProof/Data/Defs.lean:171</span>、<span class="src">MainProof/Data/Defs.lean:178</span></p>
+<p>定義 <a class="ref" href="#def:scales">2.1.4</a> の <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span> に対し、自然数 <span class="math inline">\(m\)</span>（持ち上げの数）と <span class="math inline">\(s\)</span>（塔の指数）で <span class="math display">\[m = 2^{e}\ (e \ge 1),\qquad \sqrt{x} \le m \le 2\sqrt{x},\qquad s = 22\,e\ \ (\text{すなわち } 2^s = m^{22}),\qquad s \le 32\log x\]</span> を満たすものを取る。<span class="math inline">\(s\)</span> から <span class="math display">\[l_0(s)=\min\{3^j : j\in\mathbb{N},\ 3^j&gt;27s\},\qquad
+  \mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s,\qquad
+  q_1 = q_0\cdot\mathrm{towerDeg}(s) = 3\,l_0(s)\,m^{22}\,q_0,\qquad
+  q_2 = (q_0d)^{s + 6}\]</span> とし、<span class="math inline">\(E = K(\zeta_{q_1})\)</span>（<span class="math inline">\(\zeta_{q_1}\)</span> は <span class="math inline">\(1\)</span> の原始 <span class="math inline">\(q_1\)</span> 乗根）とおく。大きさの数 <span class="math inline">\(b\)</span> には、もう一つ、条件 <span class="math display">\[q_1\,x_1 \mid b\]</span> を課す。</p>
+</div>
+<div class="env ex" data-num="2.1.8" id="int:m-s-reading"><p class="env-head"><span class="env-name">解釈 2.1.8</span><span class="env-title">（<span class="math inline">\(m\)</span> と <span class="math inline">\(s\)</span> の読み方）</span></p>
+
+<ul>
+<li><p><span class="math inline">\(m\)</span> は、テータ持ち上げの本数である（解釈 <a class="ref" href="#int:MI-four">2.1.14</a>）。<span class="math inline">\(m \ge \sqrt{x}\)</span> が、主不等式の強さを決める（解釈 <a class="ref" href="s-2-2.html#int:MI">2.2.3</a>）。</p></li>
+<li><p>塔の指数 <span class="math inline">\(s\)</span> は、この章だけの意味で、複素変数ではない。</p></li>
+<li><p><span class="math inline">\(E\)</span> は CM 体である。</p></li>
+</ul>
+</div>
+<h3 id="zztok210zz-無限素点-phi-とphi_aphi_b"><span class="secno" data-lv="2">2.1.3</span> 無限素点 <span class="math inline">\(\Phi\)</span> と、<span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span></h3>
+<div class="env def" data-num="2.1.9" id="def:places"><p class="env-head"><span class="env-name">定義 2.1.9</span><span class="env-title">（無限素点）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L173"><code>AdmissibleData.Φ</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L180"><code>AdmissibleData.f</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L210"><code>AdmissibleData.placeOfInt</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L234"><code>AdmissibleData.aPlaces</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a>（欄 <code>bPlaces</code> と、その条件）<br>Lean の場所：<span class="src">MainProof/Data/Defs.lean:174</span>、<span class="src">MainProof/Data/Defs.lean:181</span>、<span class="src">MainProof/Data/Defs.lean:212</span>、<span class="src">MainProof/Data/Defs.lean:235</span>、<span class="src">MainProof/Data/Defs.lean:67</span></p>
+<p><span class="math inline">\(E\)</span> を定義 <a class="ref" href="#def:E">2.1.7</a> の体とする。</p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(\Phi\)</span> を、<span class="math inline">\(E\)</span> の無限素点の集合とし、<span class="math inline">\(f = \#\Phi\)</span> とおく。<span class="math inline">\(\Phi\)</span> を、<span class="math inline">\(\mathrm{Gal}(E/K)\)</span> を通して <span class="math inline">\((\mathbb{Z}/q_1)^\times\)</span> と同一視して、群とみる。</p></li>
+<li><p>整数 <span class="math inline">\(\nu\)</span> の素点を <span class="math display">\[\mathrm{pl} : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi,\qquad \mathrm{pl}(\nu) = \begin{cases} \nu \bmod q_1 &amp; (\gcd(\nu, q_1) = 1) \\ 1 &amp; (\text{それ以外}) \end{cases}\]</span> とする（<span class="math inline">\(q_1\)</span> と素でない <span class="math inline">\(\nu\)</span> での値 <span class="math inline">\(1\)</span> は、仮の値）。<span class="math inline">\(\nu\tau\)</span> は、群 <span class="math inline">\(\Phi\)</span> での積 <span class="math inline">\(\mathrm{pl}(\nu)\tau\)</span> とする。<span class="math inline">\(-\nu\)</span> のように符号の付いたものも、一つの整数として、この約束に従う。</p></li>
+<li><p><span class="math inline">\(a\)</span> の素点の集合（決まる）： <span class="math display">\[\Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\} .\]</span></p></li>
+<li><p><span class="math inline">\(b\)</span> の素点の集合（選ぶ）：部分集合 <span class="math inline">\(\Phi_b \subset \Phi\)</span> で <span class="math display">\[\tau \equiv -1 \bmod q_0\ \ (\forall\,\tau \in \Phi_b),\qquad \mathrm{towerDeg}(s) \le \#\Phi_b\cdot\log b\]</span> を満たすもの。<span class="math inline">\(\mathrm{towerDeg}(s) = \#\Phi_a\)</span> である（解釈 <a class="ref" href="#int:data-symbols">2.1.10</a>）。</p></li>
+</ol>
+</div>
+<div class="env ex" data-num="2.1.10" id="int:data-symbols"><p class="env-head"><span class="env-name">解釈 2.1.10</span><span class="env-title">（無限素点の読み方）</span></p>
+
+<ul>
+<li><p><span class="math inline">\(\Phi\)</span> と <span class="math inline">\((\mathbb{Z}/q_1)^\times\)</span> の同一視は、<span class="math inline">\(K\)</span> 上のガロア群 <span class="math inline">\(\mathrm{Gal}(E/K)\)</span> を通したものである：<span class="math inline">\(K\)</span> は虚二次体なので、複素共役は <span class="math inline">\(\mathrm{Gal}(E/K)\)</span> に入らず、<span class="math inline">\(\mathrm{Gal}(E/K)\)</span> は <span class="math inline">\(E\)</span> の無限素点の集合に、単純推移的に働く。その位数が <span class="math inline">\([E:K]=\varphi(q_1)\)</span> である。これは、<span class="math inline">\(q_1\)</span> と <span class="math inline">\(d\)</span> が素であることから出る（解釈 <a class="ref" href="#int:param-uses">2.1.3</a> の表の「<span class="math inline">\(d\)</span> は素数」の行。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L161"><code>coprime_q₁_d</code></a>）。</p></li>
+<li><p><span class="math inline">\(\#\Phi_a = q_1/q_0 = \mathrm{towerDeg}(s)\)</span>：<span class="math inline">\(\Phi_a\)</span> は、<span class="math inline">\((\mathbb{Z}/q_1)^\times\to(\mathbb{Z}/q_0)^\times\)</span> の核なので、<span class="math inline">\(\#\Phi_a=\varphi(q_1)/\varphi(q_0)\)</span>。<span class="math inline">\(q_0\)</span> と <span class="math inline">\(q_1\)</span> の素因数は同じ（解釈 <a class="ref" href="#int:param-uses">2.1.3</a> の表の「<span class="math inline">\(2\mid q_0\)</span>、<span class="math inline">\(3\mid q_0\)</span>」の行）なので、これは <span class="math inline">\(q_1/q_0\)</span> に等しい（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldsAndPlaces.lean#L169"><code>card_placeClass_eq_one_eq_towerDeg</code></a>）。<span class="math inline">\(f = \#\Phi=\varphi(q_1) = \varphi(q_0)\,\#\Phi_a\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldsAndPlaces.lean#L161"><code>numInfPlaces_E</code></a>）。</p></li>
+<li><p>名前 <span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span>（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L234"><code>aPlaces</code></a>、<code>bPlaces</code>）は、重さから来る：<span class="math inline">\(\Phi_b\)</span> の素点で、重さ <span class="math inline">\(w\)</span> が <span class="math inline">\(b\)</span>（定義 <a class="ref" href="#def:weight">2.1.11</a>）。<span class="math inline">\(\Phi_a\)</span> の素点で、主不等式の証明の重さの図形の、長い行の長さが <span class="math inline">\(a\)</span>（<a class="ref" href="part-stage.html#part:stage">5</a>）。集合 <span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> そのものは、数 <span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> によらずに決まる。</p></li>
+<li><p><span class="math inline">\(\Phi_b\)</span> には、もう一つ、疎であるという条件が付く（<a class="ref" href="#sec:data-rest">2.1.5</a>）。</p></li>
+</ul>
+</div>
+<h3 id="zztok234zz-重さ-w"><span class="secno" data-lv="2">2.1.4</span> 重さ <span class="math inline">\(w\)</span></h3>
+<div class="env def" data-num="2.1.11" id="def:weight"><p class="env-head"><span class="env-name">定義 2.1.11</span><span class="env-title">（重さ）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a>（欄 <code>weight</code>、<code>weight_eq</code>）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L207"><code>AdmissibleData.offWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/Scales.lean#L47"><code>AdmissibleData.cast_offWeight</code></a><br>Lean の場所：<span class="src">MainProof/Data/Defs.lean:67</span>、<span class="src">MainProof/Data/Defs.lean:208</span></p>
+<p>重さ <span class="math inline">\(w : \Phi \to \mathbb{N}\)</span> を <span class="math display">\[w(\tau) = \begin{cases} b &amp; (\tau \in \Phi_b) \\ \lfloor a/x_1\rfloor &amp; (\tau \notin \Phi_b) \end{cases}\]</span> とする。<span class="math inline">\(q_1x_1 \mid b\)</span>（定義 <a class="ref" href="#def:E">2.1.7</a>）なので <span class="math inline">\(x_1 \mid a\)</span> で、<span class="math inline">\(\lfloor a/x_1\rfloor = a/x_1\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/Scales.lean#L47"><code>AdmissibleData.cast_offWeight</code></a>。Lean の名前は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L207"><code>AdmissibleData.offWeight</code></a>）。以下、<span class="math inline">\(\Phi_b\)</span> の外の重さを <span class="math inline">\(a/x_1\)</span> と書く。</p>
+</div>
+<h3 id="zztok244zz-残りの欄と一覧"><span class="secno" data-lv="2">2.1.5</span> 残りの欄と、一覧</h3>
+<p><span class="anchor" id="sec:data-rest"></span></p>
+<div class="env ex" data-num="2.1.12"><p class="env-head"><span class="env-name">注意 2.1.12</span><span class="env-title">（残りの欄）</span></p>
+<p>Lean の構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a> には、ほかに、次の欄が在る。主不等式の証明だけが使うので、定義は、章 <a class="ref" href="part-stage.html#part:stage">5</a> に置く。主不等式より後の章では、データの存在の話（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a> と、<a class="ref" href="sec-app-exists.html#sec:app-exists">8.7</a>）で、名前だけ出てくる。</p>
+<ul>
+<li><p>階数 <span class="math inline">\(r\)</span> と、それから決まる間隔 <span class="math inline">\(\Delta\)</span>、持ち上げの重さ <span class="math inline">\(w_j\)</span>（定義 <a class="ref" href="sec-stage-spaces.html#def:gap-weights">5.2.1</a>）。</p></li>
+<li><p><span class="math inline">\(\Phi_b\)</span> が疎であるという条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/SparsePlacesAndLevelBounds.lean#L22"><code>Parameters.IsSparse</code></a>。定義 <a class="ref" href="sec-stage-spaces.html#def:gap-weights">5.2.1</a>）。</p></li>
+<li><p>三つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span> と、整数 <span class="math inline">\(\pi_M \in \mathcal{O}_K\)</span>、<span class="math inline">\(\pi_N \in \mathcal{O}_E\)</span>（定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.1</a>）。</p></li>
+</ul>
+<p>何が自由で、何が決まるかは、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">7.6.1</a>（<a class="ref" href="sec-MI-scales.html#sec:MI-scales">7.6</a>）。</p>
+</div>
+<div class="env def" data-num="2.1.13"><p class="env-head"><span class="env-name">定義 2.1.13</span><span class="env-title">（許容されるデータ）</span></p>
+<p><span class="anchor" id="def:data"></span><span class="anchor" id="def:data-used"></span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a><br>Lean の場所：<span class="src">MainProof/Data/Defs.lean:67</span></p>
+<p>パラメータ <span class="math inline">\(P\)</span> の<strong>許容されるデータ</strong> <span class="math inline">\(D\)</span> とは、次の表の「選ぶもの」の組で、表の定義に在る条件を満たすものである。「決まるもの」は、それから決まる。データの存在は、別の定理である（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a>）。ここでは、与えられたものとする。</p>
 <div class="center">
-<div class="tablewrap"><table style="width:94%;">
+<div class="tablewrap"><table style="width:92%;">
 <colgroup>
-<col style="width: 27%" />
-<col style="width: 67%" />
+<col style="width: 30%" />
+<col style="width: 32%" />
+<col style="width: 30%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">選ぶもの</th>
-<th style="text-align: left;">条件</th>
+<th style="text-align: left;">決まるもの</th>
+<th style="text-align: left;">定義</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">自然数 <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span></td>
-<td style="text-align: left;"><span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span>、<span class="math inline">\((\log x_1)^6 \le \log b\)</span>、<span class="math inline">\(\log\log b \ge 10^{12}c_P\)</span>（<span class="math inline">\(c_P\)</span> は <span class="math inline">\(P\)</span> だけで決まる定数）、<span class="math inline">\(q_1x_1 \mid b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a = xb\)</span></td>
+<td style="text-align: left;">定義 <a class="ref" href="#def:scales">2.1.4</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">自然数 <span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span>、<span class="math inline">\(s\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>、<span class="math inline">\(m\)</span> は <span class="math inline">\(2\)</span> の冪。<span class="math inline">\(x^5 \le r \le 3x^5\)</span>、<span class="math inline">\(r\)</span> は <span class="math inline">\(3\)</span> の冪。<span class="math inline">\(2^s = m^{22}\)</span>、<span class="math inline">\(s \le 32\log x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span>、<span class="math inline">\(s\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(q_1\)</span>、<span class="math inline">\(q_2\)</span>、<span class="math inline">\(E\)</span></td>
+<td style="text-align: left;">定義 <a class="ref" href="#def:E">2.1.7</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\Phi_b \subset \Phi\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\tau \equiv -1 \bmod q_0\)</span>（<span class="math inline">\(\forall\,\tau \in \Phi_b\)</span>）。<span class="math inline">\(\#\Phi_b\cdot\log b \ge \#\Phi_a\)</span>。疎であること（<span class="math inline">\(kt\)</span> 以下の素数についての条件。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/SparsePlacesAndLevelBounds.lean#L22"><code>Parameters.IsSparse</code></a>。式は、ここには書かない）</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Phi\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(\mathrm{pl}\)</span>、<span class="math inline">\(\Phi_a\)</span></td>
+<td style="text-align: left;">定義 <a class="ref" href="#def:places">2.1.9</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">三つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span> と、整数 <span class="math inline">\(\pi_M \in \mathcal{O}_K\)</span>、<span class="math inline">\(\pi_N \in \mathcal{O}_E\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(w\)</span></td>
+<td style="text-align: left;">定義 <a class="ref" href="#def:weight">2.1.11</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span>、<span class="math inline">\(\varrho\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(n_j\)</span>、<span class="math inline">\(\Delta\)</span>、<span class="math inline">\(w_j\)</span></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stage-spaces.html#def:gap-weights">5.2.1</a>、<a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.2</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span>、<span class="math inline">\(\pi_M\)</span>、<span class="math inline">\(\pi_N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(M = p_0p_1\)</span></td>
 <td style="text-align: left;">定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.1</a></td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p>ほかは、これから決まる。</p>
-<ol class="ol-arabicparen">
-<li><p><strong>体。</strong><span class="math inline">\(q_1 = 3\,l_0\,m^{22}\,q_0\)</span>（<span class="math inline">\(l_0\)</span> は <span class="math inline">\(s\)</span> から決まる自然数）、<span class="math inline">\(q_2 = (q_0d)^{s + 6}\)</span>。CM 体 <span class="math inline">\(E = K(\zeta_{q_1})\)</span>。</p></li>
-<li><p><strong>無限素点。</strong><span class="math inline">\(\Phi\)</span> を <span class="math inline">\(E\)</span> の無限素点の集合（CM 型で、<span class="math inline">\(E\)</span> から <span class="math inline">\(\mathbb{C}\)</span> への埋め込みと同一視する）、<span class="math inline">\(f = \#\Phi\)</span>。<span class="math inline">\(E/K\)</span> は円分拡大で、<span class="math inline">\(\Phi\)</span> は群 <span class="math inline">\(\mathrm{Gal}(E/K) = (\mathbb{Z}/q_1)^\times\)</span> と同一視される。 <span class="math display">\[\mathrm{pl} : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi,\qquad \mathrm{pl}(\nu) = \begin{cases} \nu \bmod q_1 &amp; (\gcd(\nu, q_1) = 1) \\ 1 &amp; (\text{それ以外}) \end{cases}\]</span> （<span class="math inline">\(q_1\)</span> と素でない <span class="math inline">\(\nu\)</span> での値 <span class="math inline">\(1\)</span> は、仮の値）。 <span class="math display">\[\Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}\quad(\text{a-place の集合。決まる}),\qquad \Phi_b \subset \Phi\quad(\text{b-place の集合。選ぶ}) .\]</span></p></li>
-<li><p><strong>数。</strong><span class="math inline">\(k\)</span>、<span class="math inline">\(\varrho\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(n_j\)</span> は定義 <a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.1</a> のもの。ほかに <span class="math display">\[\Delta = 2r^8,\qquad a = xb .\]</span></p></li>
-<li><p><strong>重さ。</strong> <span class="math display">\[w : \Phi \to \mathbb{N},\quad w(\tau) = \begin{cases} b &amp; (\tau \in \Phi_b) \\ \lfloor a/x_1\rfloor &amp; (\tau \notin \Phi_b) \end{cases},\qquad
-  w_j : \Phi \to \mathbb{N},\quad w_j(\tau) = w(\tau) + (2j + 1)\,\frac{\Delta}{2}\quad(j \ge 0) .\]</span> <span class="math inline">\(q_1x_1 \mid b\)</span> なので <span class="math inline">\(x_1 \mid a\)</span> で、<span class="math inline">\(\lfloor a/x_1\rfloor = a/x_1\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/Scales.lean#L47"><code>AdmissibleData.cast_offWeight</code></a>。Lean の名前は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L207"><code>AdmissibleData.offWeight</code></a>）。以下、<span class="math inline">\(\Phi_b\)</span> の外の重さを <span class="math inline">\(a/x_1\)</span> と書く。</p></li>
-</ol>
 </div>
-<div class="env thm" data-num="2.1.5" id="def:MI-sizes"><p class="env-head"><span class="env-name">補題 2.1.5</span><span class="env-title">（データの大きさの五つの条件）</span></p>
-
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/Scales.lean#L27"><code>AdmissibleData.scale_inequalities</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean#L25"><code>CyclotomicTower.Parameters.constantBound</code></a><br>Lean の場所：<span class="src">MainProof/Data/Sizes/Scales.lean:27</span>、<span class="src">AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean:25</span></p>
-<p>データ <span class="math inline">\(D\)</span> について、<span class="math inline">\(c_P\)</span> を、パラメータ <span class="math inline">\((q_0, d)\)</span> だけで決まる定数（定義 <a class="ref" href="#def:data">2.1.4</a> の <span class="math inline">\(c_P\)</span>）とすると <span class="math display">\[10^{12}\,c_P \le \log\log b,\qquad 100\log\log b \le \log x,\qquad 10^6\log x \le \log x_1,\qquad 10^6\log x_1 \le \log b,\qquad 6\log\log x_1 \le \log\log b .\]</span> 順に (S1)〜(S5) と呼ぶ。</p>
-</div>
-<p>以下、<span class="math inline">\(h_2 = \Delta/2 = r^8\)</span> と書く（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L195"><code>AdmissibleData.halfGap</code></a>）。 何が自由で、何が決まるかは、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">7.6.1</a>（<a class="ref" href="sec-MI-scales.html#sec:MI-scales">7.6</a>）。</p>
-<div class="env def" data-num="2.1.6" id="def:E"><p class="env-head"><span class="env-name">定義 2.1.6</span><span class="env-title">（体 <span class="math inline">\(E\)</span> と無限素点）</span></p>
-
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L80"><code>Parameters.q₁</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L166"><code>Parameters.E</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L180"><code>AdmissibleData.f</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PrimeLosses.lean#L1019"><code>gain</code></a><br>Lean の場所：<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80</span>、<span class="src">NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166</span>、<span class="src">MainProof/Data/Defs.lean:180</span>、<span class="src">MainProof/Data/PrimeLosses.lean:1019</span></p>
-<p>自然数 <span class="math inline">\(s \ge 1\)</span>（塔の指数）に対し <span class="math display">\[l_0(s)=\min\{3^j : j\in\mathbb{N},\ 3^j&gt;27s\},\qquad
-  \mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s,\qquad
-  q_1 = q_0\cdot\mathrm{towerDeg}(s)\]</span> とし、<span class="math inline">\(E = K(\zeta_{q_1})\)</span>（<span class="math inline">\(\zeta_{q_1}\)</span> は <span class="math inline">\(1\)</span> の原始 <span class="math inline">\(q_1\)</span> 乗根）とおく。<span class="math inline">\(E\)</span> の無限素点の集合 <span class="math inline">\(\Phi\)</span> を、（<span class="math inline">\(\mathrm{Gal}(E/K)\)</span> を通して）<span class="math inline">\((\mathbb{Z}/q_1)^\times\)</span> と同一視して、群とみる。 <span class="math display">\[f = \#\Phi,\qquad \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \pmod{q_0}\}\]</span> とおく。整数 <span class="math inline">\(n\)</span> の類の素点を <span class="math inline">\(n\)</span> と書き、<span class="math inline">\(n\tau\)</span> は、群 <span class="math inline">\(\Phi\)</span> での積とする（整数 <span class="math inline">\(n\)</span> が <span class="math inline">\(q_1\)</span> と素でなければ、<span class="math inline">\(n\)</span> の素点は単位元 <span class="math inline">\(1\)</span> とする。<span class="math inline">\(-n\)</span> のように符号の付いたものも、一つの整数として、この約束に従う：Lean の <span class="lean"><code>placeOfInt</code></span>）。</p>
-</div>
-<div class="env def" data-num="2.1.7" id="def:data-used"><p class="env-head"><span class="env-name">定義 2.1.7</span><span class="env-title">（許容されるデータ（主不等式より後で使う部分））</span></p>
-
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a><br>Lean の場所：<span class="src">MainProof/Data/Defs.lean:61</span></p>
-<p>パラメータ <span class="math inline">\(P\)</span> の<strong>許容されるデータ</strong> <span class="math inline">\(D\)</span> は、次の 1〜4 の欄と、ほかの欄（直後の注意）からなる。</p>
-<ol class="ol-plain">
-<li><p>整数のスケール <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span> で、<span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span>、<span class="math inline">\((\log x_1)^6 \le \log b\)</span>、<span class="math inline">\(q_1 x_1 \mid b\)</span> を満たすもの。<span class="math inline">\(a = xb\)</span> とおく。</p></li>
-<li><p>持ち上げの数 <span class="math inline">\(m\)</span>：<span class="math inline">\(2\)</span> のべきで、<span class="math inline">\(m \in [\sqrt x, 2\sqrt x]\)</span>。塔の指数 <span class="math inline">\(s\)</span>：<span class="math inline">\(2^s = m^{22}\)</span>、<span class="math inline">\(s \le 32\log x\)</span>。体 <span class="math inline">\(E\)</span> と <span class="math inline">\(\Phi\)</span>、<span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(q_1\)</span> は、この <span class="math inline">\(s\)</span> から、定義 <a class="ref" href="#def:E">2.1.6</a> で決まる。</p></li>
-<li><p><span class="math inline">\(b\)</span> の素点の集合 <span class="math inline">\(\Phi_b \subset \Phi\)</span>：どの元も <span class="math inline">\(\equiv -1 \pmod{q_0}\)</span> で、<span class="math inline">\(\#\Phi_a \le \#\Phi_b\cdot\log b\)</span>。</p></li>
-<li><p>重さ <span class="math inline">\(w : \Phi \to \mathbb{N}\)</span>：<span class="math inline">\(w(\tau) = b\)</span>（<span class="math inline">\(\tau \in \Phi_b\)</span>）、<span class="math inline">\(w(\tau) = \lfloor a/x_1\rfloor\)</span>（<span class="math inline">\(\tau \notin \Phi_b\)</span>）。</p></li>
-</ol>
-</div>
-<div class="env ex" data-num="2.1.8"><p class="env-head"><span class="env-name">注意 2.1.8</span><span class="env-title">（この定義で述べない欄）</span></p>
-<p>Lean の構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a> には、ほかに、階数 <span class="math inline">\(r\)</span>、<span class="math inline">\(\Phi_b\)</span> が疎であるという条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/SparsePlacesAndLevelBounds.lean#L22"><code>IsSparse</code></a>）、<span class="math inline">\(\log\log b\)</span> の下限、素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span> と、ノルムがそれらになる整数 <span class="math inline">\(\pi_M \in \mathcal{O}_K\)</span>、<span class="math inline">\(\pi_N \in \mathcal{O}_E\)</span> の欄が在る。これらは、主不等式の証明だけが使うので、ここでは述べない（定義 <a class="ref" href="#def:data">2.1.4</a>）。主不等式より後の章では、データの存在の話（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a> と、<a class="ref" href="sec-app-exists.html#sec:app-exists">8.7</a>）で、名前だけ出てくる。</p>
-</div>
-<div class="env ex" data-num="2.1.9"><p class="env-head"><span class="env-name">解釈 2.1.9</span><span class="env-title">（四つの数は、対象として何か）</span></p>
-<p><span class="anchor" id="int:MI-four"></span> <strong>主不等式の四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は、どれも、証明に出てくる対象の、決まった性質である</strong>（丸めのための補助の数ではない）。</p>
+<div class="env ex" data-num="2.1.14" id="int:MI-four"><p class="env-head"><span class="env-name">解釈 2.1.14</span><span class="env-title">（四つの数は、対象として何か）</span></p>
+<p> <strong>主不等式の四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は、どれも、証明に出てくる対象の、決まった性質である</strong>（丸めのための補助の数ではない）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
 <colgroup>
@@ -163,7 +215,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(m\)</span></td>
-<td style="text-align: left;">テータ持ち上げの本数。同時に、<span class="math inline">\(Y_0\)</span> の形を決める数（<span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1\)</span>、<span class="math inline">\(Y_0\)</span> の負の方向は <span class="math inline">\(m/2\)</span> 個。定義 <a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.1</a>、解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-m-signs">5.2.2</a>）</td>
+<td style="text-align: left;">テータ持ち上げの本数。同時に、<span class="math inline">\(Y_0\)</span> の形を決める数（<span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1\)</span>、<span class="math inline">\(Y_0\)</span> の負の方向は <span class="math inline">\(m/2\)</span> 個。定義 <a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.2</a>、解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-m-signs">5.2.3</a>）</td>
 <td style="text-align: left;">源 <span class="math inline">\(X_0\)</span> と目標 <span class="math inline">\(Y_0\)</span> の次元の差。主不等式の左辺の係数。ポアンカレ写像の形の数 <span class="math inline">\(\varrho\)</span>。<span class="math inline">\(p_N\)</span> の大きさ（<span class="math inline">\(\log p_N \propto m\)</span>）</td>
 </tr>
 <tr class="even">
@@ -185,61 +237,6 @@
 </table></div>
 </div>
 <p>評価したい点 <span class="math inline">\(x\)</span> は、対象の数としては、二つの重さの比 <span class="math inline">\(a/b\)</span> である。もう一つの切れ目 <span class="math inline">\(x_1\)</span> も、重さの比 <span class="math inline">\(a/(a/x_1)\)</span> として入る。</p>
-</div>
-<div class="env ex" data-num="2.1.10" id="int:data-symbols"><p class="env-head"><span class="env-name">解釈 2.1.10</span><span class="env-title">（記号の読み方）</span></p>
-
-<ul>
-<li><p>前の章の素数 <span class="math inline">\(d\)</span> を、パラメータの <span class="math inline">\(d\)</span> に取る。剰余 <span class="math inline">\(R_{d,q}\)</span> は、法 <span class="math inline">\(q = q_0\)</span> と <span class="math inline">\(q = 1\)</span> で使う。</p></li>
-<li><p>塔の指数 <span class="math inline">\(s\)</span>（定義 <a class="ref" href="#def:E">2.1.6</a>）は、この小節だけの意味で、複素変数ではない。</p></li>
-<li><p>名前 <span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span>（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PrimeLosses.lean#L1019"><code>gain</code></a>、<code>bPlaces</code>）は、重さから来る：<span class="math inline">\(\Phi_b\)</span> の素点で、重さ <span class="math inline">\(w\)</span> が <span class="math inline">\(b\)</span>。<span class="math inline">\(\Phi_a\)</span> の素点で、主不等式の証明の重さの図形の、長い行の長さが <span class="math inline">\(a\)</span>（<a class="ref" href="part-stage.html#part:stage">5</a>）。集合 <span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> そのものは、数 <span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> によらずに決まる。</p></li>
-<li><p><span class="math inline">\(E\)</span> は CM 体である。<span class="math inline">\(\Phi\)</span> と <span class="math inline">\((\mathbb{Z}/q_1)^\times\)</span> の同一視（定義 <a class="ref" href="#def:E">2.1.6</a>）は、<span class="math inline">\(K\)</span> 上のガロア群 <span class="math inline">\(\mathrm{Gal}(E/K)\)</span> を通したものである：<span class="math inline">\(K\)</span> は虚二次体なので、複素共役は <span class="math inline">\(\mathrm{Gal}(E/K)\)</span> に入らず、<span class="math inline">\(\mathrm{Gal}(E/K)\)</span> は <span class="math inline">\(E\)</span> の無限素点の集合に、単純推移的に働く。その位数が <span class="math inline">\([E:K]=\varphi(q_1)\)</span> である。これは、<span class="math inline">\(q_1\)</span> と <span class="math inline">\(d\)</span> が素であることから出る（解釈 <a class="ref" href="#int:param-uses">2.1.3</a> の表の「<span class="math inline">\(d\)</span> は素数」の行。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L161"><code>coprime_q₁_d</code></a>）。</p></li>
-<li><p><span class="math inline">\(\#\Phi_a = q_1/q_0\)</span>：<span class="math inline">\(\Phi_a\)</span> は、<span class="math inline">\((\mathbb{Z}/q_1)^\times\to(\mathbb{Z}/q_0)^\times\)</span> の核なので、<span class="math inline">\(\#\Phi_a=\varphi(q_1)/\varphi(q_0)\)</span>。<span class="math inline">\(q_0\)</span> と <span class="math inline">\(q_1\)</span> の素因数は同じ（解釈 <a class="ref" href="#int:param-uses">2.1.3</a> の表の「<span class="math inline">\(2\mid q_0\)</span>、<span class="math inline">\(3\mid q_0\)</span>」の行）なので、これは <span class="math inline">\(q_1/q_0\)</span> に等しい（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldsAndPlaces.lean#L169"><code>card_placeClass_eq_one_eq_towerDeg</code></a>）。<span class="math inline">\(f = \#\Phi=\varphi(q_1) = \varphi(q_0)\,\#\Phi_a\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldsAndPlaces.lean#L161"><code>numInfPlaces_E</code></a>）。</p></li>
-<li><p><span class="math inline">\(q_1x_1 \mid b\)</span> なので、<span class="math inline">\(\lfloor a/x_1\rfloor = a/x_1\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/Scales.lean#L47"><code>cast_offWeight</code></a>）。スケールの大きさの順は <span class="math inline">\(x \ll x_1 \ll b\)</span>。</p></li>
-</ul>
-</div>
-<p>データについて、この先で使うのは、次の表のものだけである（四つの事柄。三行めと四行めは、出どころで分けた）。</p>
-<div class="center">
-<div class="tablewrap"><table style="width:92%;">
-<colgroup>
-<col style="width: 36%" />
-<col style="width: 20%" />
-<col style="width: 36%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">データの性質</th>
-<th style="text-align: left;">出どころ</th>
-<th style="text-align: left;">使う所</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">重さ：<span class="math inline">\(\Phi_b\)</span> で <span class="math inline">\(b = a/x\)</span>、ほかで <span class="math inline">\(a/x_1\)</span>。<span class="math inline">\(\Phi_b\)</span> は類 <span class="math inline">\(-1\)</span>、<span class="math inline">\(\Phi_a\)</span> は類 <span class="math inline">\(1 \bmod q_0\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="#def:E">2.1.6</a>、<a class="ref" href="#def:data-used">2.1.7</a></td>
-<td style="text-align: left;">補題 <a class="ref" href="sec-rem-words.html#lem:rem">3.1.1</a>（<span class="math inline">\(\mathrm{rem}\)</span> を、剰余で書く）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span>、<span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span>（<span class="math inline">\(\#\Phi_b&gt;0\)</span> のため）</td>
-<td style="text-align: left;">定義 <a class="ref" href="#def:E">2.1.6</a>、<a class="ref" href="#def:data-used">2.1.7</a></td>
-<td style="text-align: left;">系 <a class="ref" href="sec-rem-words.html#cor:Rx">3.1.6</a>（<span class="math inline">\(R_{d,q_0}(x)\)</span> について解く）</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(m \ge \sqrt x\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="#def:data-used">2.1.7</a> の 2</td>
-<td style="text-align: left;">命題 <a class="ref" href="s-3-3.html#prop:int">3.3.3</a>（指数 <span class="math inline">\(-1/2\)</span>）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\log b\le2x^{\varepsilon}\)</span>、比 <span class="math inline">\(\#\Phi_a/\#\Phi_b\le x^{\varepsilon}\)</span></td>
-<td style="text-align: left;">命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a>（データの存在）</td>
-<td style="text-align: left;">命題 <a class="ref" href="s-3-3.html#prop:int">3.3.3</a>（<span class="math inline">\(\varepsilon=\delta\)</span> で使い、指数 <span class="math inline">\(-1/2+6\delta\)</span>）</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">スケールの条件（<span class="math inline">\(x \ll x_1 \ll b\)</span>）</td>
-<td style="text-align: left;">定義 <a class="ref" href="#def:data-used">2.1.7</a> の 1</td>
-<td style="text-align: left;">命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a>（データの存在）、解釈 <a class="ref" href="sec-rem-words.html#int:x1-role">3.1.5</a></td>
-</tr>
-</tbody>
-</table></div>
 </div>
 
 <div class="pager"><span><a href="s-2.html">← 2 Alpöge の証明の設定と主不等式</a></span><span><a href="s-2-2.html">2.2 主不等式 →</a></span></div></main></div></body></html>

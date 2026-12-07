@@ -611,7 +611,7 @@ $q_0$ と $d$ の条件は、次の章のパラメータの条件（定義~\ref{
 
 %% BLOCK id=XWCK kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
-ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ $P$ と許容されるデータ $D$ について述べられる。
+ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ $P$ と許容されるデータ $D$ について述べられる。データは、欄が多いので、五つの段に分けて定義する：パラメータ、大きさの数、持ち上げの数と体、無限素点、重さ。残りの欄は、名前だけ挙げる。終わりに、一覧の表を置く。
 %% END XWCK
 
 %% BLOCK id=8CV1 kind=def topic=parameters
@@ -660,67 +660,30 @@ $16$ が要ることの例：$q_0=840$、$d=419$ は、ほかの条件を満た�
 \end{interpretation}
 %% END MEHV
 
-\subsubsection{数と体}\label{sec:goal}
+\subsubsection{大きさの数 $x$、$x_1$、$b$}\label{sec:goal}
 
-%% BLOCK id=5T4F kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}、\src{AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean}、\src{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean}、\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}、\src{New/UpperBound/Divisibility/PrimeLossTotals.lean}。
-%% END 5T4F
-
-%% BLOCK id=HSCU kind=def topic=data
-%%   lean=AdmissibleData,Parameters,E,aPlaces,n,liftWeight,placeOfInt,offWeight,cast_offWeight basis=lean-statement collated=snap-20261207-5
-\begin{definition}[数と体]\label{def:data}
-\leanhead{\lean{CyclotomicTower.Parameters}、\lean{AdmissibleData}、\lean{AdmissibleData.E}、\lean{AdmissibleData.aPlaces}、\lean{AdmissibleData.offWeight}、\lean{AdmissibleData.n}、\lean{AdmissibleData.liftWeight}、\lean{AdmissibleData.placeOfInt}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:29、MainProof/Data/Defs.lean:61、MainProof/Data/Defs.lean:170、MainProof/Data/Defs.lean:234、MainProof/Data/Defs.lean:207、MainProof/Data/Defs.lean:214、MainProof/Data/Defs.lean:243、MainProof/Data/Defs.lean:210}
-\textbf{パラメータ $P$}（先に固定する）：自然数 $q_0$ と素数 $d$ で、
+%% BLOCK id=NFFJ kind=def topic=data
+%%   lean=AdmissibleData,AdmissibleData.a,constantBound basis=lean-statement collated=snap-20261207-7
+\begin{definition}[大きさの数]\label{def:scales}
+\leanhead{\lean{AdmissibleData}（欄 \texttt{natX}、\texttt{natX₁}、\texttt{natB}、\texttt{logX}、\texttt{logX₁}、\texttt{logB} と、その条件）、\lean{AdmissibleData.a}、\lean{CyclotomicTower.Parameters.constantBound}}{MainProof/Data/Defs.lean:67、MainProof/Data/Defs.lean:205、AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean:29}
+パラメータ $P$ に対し、自然数 $x$、$x_1$、$b$ で
 \[
-  1680 \mid q_0,\qquad q_0 \mid 2(d + 1),\qquad q_0 \nmid d + 1
+  (\log b)^{100} \le x,\qquad x^{10^6} \le x_1,\qquad x_1^{10^6} \le b,\qquad (\log x_1)^6 \le \log b,\qquad 10^{12}\,c_P \le \log\log b
 \]
-（後の二つは、$d \equiv q_0/2 - 1 \bmod q_0$ のこと。ここから $q_0 \ne 0$、$d \equiv 7 \bmod 8$）。虚二次体 $K = \mathbb{Q}(\sqrt{-d})$、その二次指標 $\chi_K$。
-
-\textbf{データ $D$}（$P$ の上で選ぶ。存在は、別の定理。ここでは、与えられたものとする）は、次の表のものを持つ。
-\begin{center}\small
-\begin{tabular}{@{}p{0.27\linewidth}p{0.67\linewidth}@{}}
-\toprule
-選ぶもの & 条件 \\
-\midrule
-自然数 $x$、$x_1$、$b$ & $(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$\log\log b \ge 10^{12}c_P$（$c_P$ は $P$ だけで決まる定数）、$q_1x_1 \mid b$ \\
-自然数 $m$、$r$、$s$ & $\sqrt{x} \le m \le 2\sqrt{x}$、$m$ は $2$ の冪。$x^5 \le r \le 3x^5$、$r$ は $3$ の冪。$2^s = m^{22}$、$s \le 32\log x$ \\
-$\Phi_b \subset \Phi$ & $\tau \equiv -1 \bmod q_0$（$\forall\,\tau \in \Phi_b$）。$\#\Phi_b\cdot\log b \ge \#\Phi_a$。疎であること（$kt$ 以下の素数についての条件。\lean{Parameters.IsSparse}。式は、ここには書かない） \\
-三つの素数 $p_0$、$p_1$、$p_N$ と、整数 $\pi_M \in \mathcal{O}_K$、$\pi_N \in \mathcal{O}_E$ & 定義~\ref{def:MI-primes} \\
-\bottomrule
-\end{tabular}
-\end{center}
-ほかは、これから決まる。
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{体。}$q_1 = 3\,l_0\,m^{22}\,q_0$（$l_0$ は $s$ から決まる自然数）、$q_2 = (q_0d)^{s + 6}$。CM 体 $E = K(\zeta_{q_1})$。
-\item \textbf{無限素点。}$\Phi$ を $E$ の無限素点の集合（CM 型で、$E$ から $\mathbb{C}$ への埋め込みと同一視する）、$f = \#\Phi$。$E/K$ は円分拡大で、$\Phi$ は群 $\mathrm{Gal}(E/K) = (\mathbb{Z}/q_1)^\times$ と同一視される。
+を満たすものを取る。$c_P$ は、パラメータ $P$ だけで決まる定数である（\lean{CyclotomicTower.Parameters.constantBound}）。
 \[
-  \mathrm{pl} : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi,\qquad \mathrm{pl}(\nu) = \begin{cases} \nu \bmod q_1 & (\gcd(\nu, q_1) = 1) \\ 1 & (\text{それ以外}) \end{cases}
+  a = x\,b
 \]
-（$q_1$ と素でない $\nu$ での値 $1$ は、仮の値）。
-\[
-  \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}\quad(\text{a-place の集合。決まる}),\qquad \Phi_b \subset \Phi\quad(\text{b-place の集合。選ぶ}) .
-\]
-\item \textbf{数。}$k$、$\varrho$、$t$、$n_j$ は定義~\ref{def:MI-spaces} のもの。ほかに
-\[
-  \Delta = 2r^8,\qquad a = xb .
-\]
-\item \textbf{重さ。}
-\[
-  w : \Phi \to \mathbb{N},\quad w(\tau) = \begin{cases} b & (\tau \in \Phi_b) \\ \lfloor a/x_1\rfloor & (\tau \notin \Phi_b) \end{cases},\qquad
-  w_j : \Phi \to \mathbb{N},\quad w_j(\tau) = w(\tau) + (2j + 1)\,\frac{\Delta}{2}\quad(j \ge 0) .
-\]
-$q_1x_1 \mid b$ なので $x_1 \mid a$ で、$\lfloor a/x_1\rfloor = a/x_1$（\lean{AdmissibleData.cast_offWeight}。Lean の名前は \lean{AdmissibleData.offWeight}）。以下、$\Phi_b$ の外の重さを $a/x_1$ と書く。
-\end{enumerate}
+とおく。Lean の構造体は、$x$、$x_1$、$b$ のほかに、その対数を欄に持ち（$\exp(\texttt{logX}) = x$ など）、条件は、対数の形で述べてある（補題~\ref{def:MI-sizes} の五つの式）。
 \end{definition}
-%% END HSCU
+%% END NFFJ
 
 %% BLOCK id=YZUC kind=thm topic=scales
 %%   lean=scale_inequalities,constantBound
-%%   uses=HSCU basis=lean-statement collated=snap-20261207-5
+%%   uses=NFFJ basis=lean-statement collated=snap-20261207-5
 \begin{lemma}[データの大きさの五つの条件]\label{def:MI-sizes}
 \leanhead{\lean{AdmissibleData.scale_inequalities}、\lean{CyclotomicTower.Parameters.constantBound}}{MainProof/Data/Sizes/Scales.lean:27、AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean:25}
-データ $D$ について、$c_P$ を、パラメータ $(q_0, d)$ だけで決まる定数（定義~\ref{def:data} の $c_P$）とすると
+データ $D$ について、$c_P$ を、パラメータ $(q_0, d)$ だけで決まる定数（定義~\ref{def:scales} の $c_P$）とすると
 \[
   10^{12}\,c_P \le \log\log b,\qquad 100\log\log b \le \log x,\qquad 10^6\log x \le \log x_1,\qquad 10^6\log x_1 \le \log b,\qquad 6\log\log x_1 \le \log\log b .
 \]
@@ -728,53 +691,147 @@ $q_1x_1 \mid b$ なので $x_1 \mid a$ で、$\lfloor a/x_1\rfloor = a/x_1$（\l
 \end{lemma}
 %% END YZUC
 
-%% BLOCK id=UM4K kind=remark topic=data
-%%   lean=halfGap uses=HSCU basis=lean-statement collated=snap-20261205-1
-以下、$h_2 = \Delta/2 = r^8$ と書く（\lean{AdmissibleData.halfGap}）。
-何が自由で、何が決まるかは、解釈~\ref{int:MI-parameters}（\ref{sec:MI-scales}）。
-%% END UM4K
+%% BLOCK id=AVQK kind=interp role=summary topic=data
+%%   uses=NFFJ basis=reading collated=snap-20261207-7
+\begin{interpretation}[大きさの数の読み方]\label{int:scales-reading}
+\begin{itemize}[nosep]
+  \item 大きさの順は $x \ll x_1 \ll b$。
+  \item $x$ は、素数の和を評価したい点である。$b$ と $a = xb$ は、あとで、重さになる（定義~\ref{def:weight}）。$x = a/b$ は、二つの重さの比である。
+  \item $x_1$ は、もう一つの切れ目である。これも、重さの比 $a/(a/x_1)$ として入る。
+\end{itemize}
+\end{interpretation}
+%% END AVQK
+
+\subsubsection{持ち上げの数 $m$ と、体 $E$}
 
 %% BLOCK id=G29N kind=def topic=data
-%%   lean=Parameters.q₁,Parameters.E,Data.f,Data.aPlaces
-%%   basis=lean-statement collated=snap-20261205-3
-\begin{definition}[体 $E$ と無限素点]\label{def:E}
-\leanhead{\lean{Parameters.q₁}、\lean{Parameters.E}、\lean{AdmissibleData.f}、\lean{gain}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:166、MainProof/Data/Defs.lean:180、MainProof/Data/PrimeLosses.lean:1019}
-自然数 $s \ge 1$（塔の指数）に対し
+%%   lean=AdmissibleData,Parameters.q₁,Parameters.q₂,Parameters.E,AdmissibleData.E,AdmissibleData.q₁
+%%   uses=NFFJ basis=lean-statement collated=snap-20261207-7
+\begin{definition}[持ち上げの数 $m$、塔の指数 $s$、体 $E$]\label{def:E}
+\leanhead{\lean{AdmissibleData}（欄 \texttt{m}、\texttt{towerExp} と、その条件）、\lean{Parameters.q₁}、\lean{Parameters.q₂}、\lean{Parameters.E}、\lean{AdmissibleData.E}、\lean{AdmissibleData.q₁}}{MainProof/Data/Defs.lean:67、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:80、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:148、NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:168、MainProof/Data/Defs.lean:171、MainProof/Data/Defs.lean:178}
+定義~\ref{def:scales} の $x$、$x_1$、$b$ に対し、自然数 $m$（持ち上げの数）と $s$（塔の指数）で
+\[
+  m = 2^{e}\ (e \ge 1),\qquad \sqrt{x} \le m \le 2\sqrt{x},\qquad s = 22\,e\ \ (\text{すなわち } 2^s = m^{22}),\qquad s \le 32\log x
+\]
+を満たすものを取る。$s$ から
 \[
   l_0(s)=\min\{3^j : j\in\mathbb{N},\ 3^j>27s\},\qquad
   \mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s,\qquad
-  q_1 = q_0\cdot\mathrm{towerDeg}(s)
+  q_1 = q_0\cdot\mathrm{towerDeg}(s) = 3\,l_0(s)\,m^{22}\,q_0,\qquad
+  q_2 = (q_0d)^{s + 6}
 \]
-とし、$E = K(\zeta_{q_1})$（$\zeta_{q_1}$ は $1$ の原始 $q_1$ 乗根）とおく。$E$ の無限素点の集合 $\Phi$ を、（$\mathrm{Gal}(E/K)$ を通して）$(\mathbb{Z}/q_1)^\times$ と同一視して、群とみる。
+とし、$E = K(\zeta_{q_1})$（$\zeta_{q_1}$ は $1$ の原始 $q_1$ 乗根）とおく。大きさの数 $b$ には、もう一つ、条件
 \[
-  f = \#\Phi,\qquad \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \pmod{q_0}\}
+  q_1\,x_1 \mid b
 \]
-とおく。整数 $n$ の類の素点を $n$ と書き、$n\tau$ は、群 $\Phi$ での積とする（整数 $n$ が $q_1$ と素でなければ、$n$ の素点は単位元 $1$ とする。$-n$ のように符号の付いたものも、一つの整数として、この約束に従う：Lean の \lean{placeOfInt}）。
+を課す。
 \end{definition}
 %% END G29N
 
-%% BLOCK id=E9Q7 kind=def topic=data
-%%   lean=AdmissibleData
-%%   basis=lean-statement collated=snap-20261205-3
-\begin{definition}[許容されるデータ（主不等式より後で使う部分）]\label{def:data-used}
-\leanhead{\lean{AdmissibleData}}{MainProof/Data/Defs.lean:61}
-パラメータ $P$ の\textbf{許容されるデータ} $D$ は、次の 1〜4 の欄と、ほかの欄（直後の注意）からなる。
-\begin{enumerate}[nosep]
-  \item 整数のスケール $x$、$x_1$、$b$ で、$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$q_1 x_1 \mid b$ を満たすもの。$a = xb$ とおく。
-  \item 持ち上げの数 $m$：$2$ のべきで、$m \in [\sqrt x, 2\sqrt x]$。塔の指数 $s$：$2^s = m^{22}$、$s \le 32\log x$。体 $E$ と $\Phi$、$\Phi_a$、$f$、$q_1$ は、この $s$ から、定義~\ref{def:E} で決まる。
-  \item $b$ の素点の集合 $\Phi_b \subset \Phi$：どの元も $\equiv -1 \pmod{q_0}$ で、$\#\Phi_a \le \#\Phi_b\cdot\log b$。
-  \item 重さ $w : \Phi \to \mathbb{N}$：$w(\tau) = b$（$\tau \in \Phi_b$）、$w(\tau) = \lfloor a/x_1\rfloor$（$\tau \notin \Phi_b$）。
+%% BLOCK id=2PT3 kind=interp role=summary topic=data
+%%   uses=G29N basis=reading collated=snap-20261207-7
+\begin{interpretation}[$m$ と $s$ の読み方]\label{int:m-s-reading}
+\begin{itemize}[nosep]
+  \item $m$ は、テータ持ち上げの本数である（解釈~\ref{int:MI-four}）。$m \ge \sqrt{x}$ が、主不等式の強さを決める（解釈~\ref{int:MI}）。
+  \item 塔の指数 $s$ は、この章だけの意味で、複素変数ではない。
+  \item $E$ は CM 体である。
+\end{itemize}
+\end{interpretation}
+%% END 2PT3
+
+\subsubsection{無限素点 $\Phi$ と、$\Phi_a$、$\Phi_b$}
+
+%% BLOCK id=7GM7 kind=def topic=data
+%%   lean=AdmissibleData,AdmissibleData.f,placeOfInt,aPlaces
+%%   uses=G29N basis=lean-statement collated=snap-20261207-7
+\begin{definition}[無限素点]\label{def:places}
+\leanhead{\lean{AdmissibleData.Φ}、\lean{AdmissibleData.f}、\lean{AdmissibleData.placeOfInt}、\lean{AdmissibleData.aPlaces}、\lean{AdmissibleData}（欄 \texttt{bPlaces} と、その条件）}{MainProof/Data/Defs.lean:174、MainProof/Data/Defs.lean:181、MainProof/Data/Defs.lean:212、MainProof/Data/Defs.lean:235、MainProof/Data/Defs.lean:67}
+$E$ を定義~\ref{def:E} の体とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Phi$ を、$E$ の無限素点の集合とし、$f = \#\Phi$ とおく。$\Phi$ を、$\mathrm{Gal}(E/K)$ を通して $(\mathbb{Z}/q_1)^\times$ と同一視して、群とみる。
+\item 整数 $\nu$ の素点を
+\[
+  \mathrm{pl} : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi,\qquad \mathrm{pl}(\nu) = \begin{cases} \nu \bmod q_1 & (\gcd(\nu, q_1) = 1) \\ 1 & (\text{それ以外}) \end{cases}
+\]
+とする（$q_1$ と素でない $\nu$ での値 $1$ は、仮の値）。$\nu\tau$ は、群 $\Phi$ での積 $\mathrm{pl}(\nu)\tau$ とする。$-\nu$ のように符号の付いたものも、一つの整数として、この約束に従う。
+\item $a$ の素点の集合（決まる）：
+\[
+  \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\} .
+\]
+\item $b$ の素点の集合（選ぶ）：部分集合 $\Phi_b \subset \Phi$ で
+\[
+  \tau \equiv -1 \bmod q_0\ \ (\forall\,\tau \in \Phi_b),\qquad \mathrm{towerDeg}(s) \le \#\Phi_b\cdot\log b
+\]
+を満たすもの。$\mathrm{towerDeg}(s) = \#\Phi_a$ である（解釈~\ref{int:data-symbols}）。
 \end{enumerate}
 \end{definition}
-%% END E9Q7
+%% END 7GM7
+
+%% BLOCK id=MP8X kind=interp role=main topic=data
+%%   lean=aPlaces,card_placeClass_eq_one_eq_towerDeg,numInfPlaces_E,coprime_q₁_d uses=G29N,7GM7,MEHV
+%%   basis=reading collated=snap-20261205-1
+\begin{interpretation}[無限素点の読み方]\label{int:data-symbols}
+\begin{itemize}[nosep]
+  \item $\Phi$ と $(\mathbb{Z}/q_1)^\times$ の同一視は、$K$ 上のガロア群 $\mathrm{Gal}(E/K)$ を通したものである：$K$ は虚二次体なので、複素共役は $\mathrm{Gal}(E/K)$ に入らず、$\mathrm{Gal}(E/K)$ は $E$ の無限素点の集合に、単純推移的に働く。その位数が $[E:K]=\varphi(q_1)$ である。これは、$q_1$ と $d$ が素であることから出る（解釈~\ref{int:param-uses} の表の「$d$ は素数」の行。\lean{coprime_q₁_d}）。
+  \item $\#\Phi_a = q_1/q_0 = \mathrm{towerDeg}(s)$：$\Phi_a$ は、$(\mathbb{Z}/q_1)^\times\to(\mathbb{Z}/q_0)^\times$ の核なので、$\#\Phi_a=\varphi(q_1)/\varphi(q_0)$。$q_0$ と $q_1$ の素因数は同じ（解釈~\ref{int:param-uses} の表の「$2\mid q_0$、$3\mid q_0$」の行）なので、これは $q_1/q_0$ に等しい（\lean{card_placeClass_eq_one_eq_towerDeg}）。$f = \#\Phi=\varphi(q_1) = \varphi(q_0)\,\#\Phi_a$（\lean{numInfPlaces_E}）。
+  \item 名前 $\Phi_a$、$\Phi_b$（Lean の \lean{aPlaces}、\texttt{bPlaces}）は、重さから来る：$\Phi_b$ の素点で、重さ $w$ が $b$（定義~\ref{def:weight}）。$\Phi_a$ の素点で、主不等式の証明の重さの図形の、長い行の長さが $a$（\bref{part:stage}）。集合 $\Phi_a$、$\Phi_b$ そのものは、数 $a$、$b$ によらずに決まる。
+  \item $\Phi_b$ には、もう一つ、疎であるという条件が付く（\ref{sec:data-rest}）。
+\end{itemize}
+\end{interpretation}
+%% END MP8X
+
+\subsubsection{重さ $w$}
+
+%% BLOCK id=UED3 kind=def topic=data
+%%   lean=AdmissibleData,offWeight,cast_offWeight
+%%   uses=NFFJ,7GM7 basis=lean-statement collated=snap-20261207-7
+\begin{definition}[重さ]\label{def:weight}
+\leanhead{\lean{AdmissibleData}（欄 \texttt{weight}、\texttt{weight\_eq}）、\lean{AdmissibleData.offWeight}、\lean{AdmissibleData.cast_offWeight}}{MainProof/Data/Defs.lean:67、MainProof/Data/Defs.lean:208}
+重さ $w : \Phi \to \mathbb{N}$ を
+\[
+  w(\tau) = \begin{cases} b & (\tau \in \Phi_b) \\ \lfloor a/x_1\rfloor & (\tau \notin \Phi_b) \end{cases}
+\]
+とする。$q_1x_1 \mid b$（定義~\ref{def:E}）なので $x_1 \mid a$ で、$\lfloor a/x_1\rfloor = a/x_1$ である（\lean{AdmissibleData.cast_offWeight}。Lean の名前は \lean{AdmissibleData.offWeight}）。以下、$\Phi_b$ の外の重さを $a/x_1$ と書く。
+\end{definition}
+%% END UED3
+
+\subsubsection{残りの欄と、一覧}\label{sec:data-rest}
 
 %% BLOCK id=X9FU kind=remark topic=data
-%%   lean=AdmissibleData,IsSparse uses=E9Q7
-%%   basis=lean-statement collated=snap-20261205-3
-\begin{remark}[この定義で述べない欄]
-Lean の構造体 \lean{AdmissibleData} には、ほかに、階数 $r$、$\Phi_b$ が疎であるという条件（\lean{IsSparse}）、$\log\log b$ の下限、素数 $p_0$、$p_1$、$p_N$ と、ノルムがそれらになる整数 $\pi_M \in \mathcal{O}_K$、$\pi_N \in \mathcal{O}_E$ の欄が在る。これらは、主不等式の証明だけが使うので、ここでは述べない（\bref{HSCU}）。主不等式より後の章では、データの存在の話（命題~\ref{prop:exists} と、\ref{sec:app-exists}）で、名前だけ出てくる。
+%%   lean=AdmissibleData,IsSparse uses=HSCU
+%%   basis=lean-statement collated=snap-20261207-7
+\begin{remark}[残りの欄]
+Lean の構造体 \lean{AdmissibleData} には、ほかに、次の欄が在る。主不等式の証明だけが使うので、定義は、章~\ref{part:stage} に置く。主不等式より後の章では、データの存在の話（命題~\ref{prop:exists} と、\ref{sec:app-exists}）で、名前だけ出てくる。
+\begin{itemize}[nosep]
+  \item 階数 $r$ と、それから決まる間隔 $\Delta$、持ち上げの重さ $w_j$（定義~\ref{def:gap-weights}）。
+  \item $\Phi_b$ が疎であるという条件（\lean{Parameters.IsSparse}。定義~\ref{def:gap-weights}）。
+  \item 三つの素数 $p_0$、$p_1$、$p_N$ と、整数 $\pi_M \in \mathcal{O}_K$、$\pi_N \in \mathcal{O}_E$（定義~\ref{def:MI-primes}）。
+\end{itemize}
+何が自由で、何が決まるかは、解釈~\ref{int:MI-parameters}（\ref{sec:MI-scales}）。
 \end{remark}
 %% END X9FU
+
+%% BLOCK id=HSCU kind=def topic=data
+%%   lean=AdmissibleData uses=8CV1,NFFJ,G29N,7GM7,UED3 basis=lean-statement collated=snap-20261207-7
+\begin{definition}[許容されるデータ]\label{def:data}\label{def:data-used}
+\leanhead{\lean{AdmissibleData}}{MainProof/Data/Defs.lean:67}
+パラメータ $P$ の\textbf{許容されるデータ} $D$ とは、次の表の「選ぶもの」の組で、表の定義に在る条件を満たすものである。「決まるもの」は、それから決まる。データの存在は、別の定理である（命題~\ref{prop:exists}）。ここでは、与えられたものとする。
+\begin{center}\small
+\begin{tabular}{@{}p{0.3\linewidth}p{0.32\linewidth}p{0.3\linewidth}@{}}
+\toprule
+選ぶもの & 決まるもの & 定義 \\
+\midrule
+$x$、$x_1$、$b$ & $a = xb$ & 定義~\ref{def:scales} \\
+$m$、$s$ & $q_1$、$q_2$、$E$ & 定義~\ref{def:E} \\
+$\Phi_b$ & $\Phi$、$f$、$\mathrm{pl}$、$\Phi_a$ & 定義~\ref{def:places} \\
+— & $w$ & 定義~\ref{def:weight} \\
+$r$ & $k$、$\varrho$、$t$、$n_j$、$\Delta$、$w_j$ & 定義~\ref{def:gap-weights}、\ref{def:MI-spaces} \\
+$p_0$、$p_1$、$p_N$、$\pi_M$、$\pi_N$ & $M = p_0p_1$ & 定義~\ref{def:MI-primes} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definition}
+%% END HSCU
 
 %% BLOCK id=BZDL kind=interp role=main topic=four-numbers-objects
 %%   uses=HSCU basis=reading collated=snap-20261205-1
@@ -796,44 +853,6 @@ $b$ & $b$ の素点での、\textbf{重さ}。ほかの素点の重さは $a/x_1
 \end{interpretation}
 %% END BZDL
 
-%% BLOCK id=MP8X kind=interp role=main topic=data
-%%   lean=aPlaces,cast_offWeight,card_placeClass_eq_one_eq_towerDeg,numInfPlaces_E,coprime_q₁_d uses=G29N,E9Q7,MEHV
-%%   basis=reading collated=snap-20261205-1
-\begin{interpretation}[記号の読み方]\label{int:data-symbols}
-\begin{itemize}[nosep]
-  \item 前の章の素数 $d$ を、パラメータの $d$ に取る。剰余 $R_{d,q}$ は、法 $q = q_0$ と $q = 1$ で使う。
-  \item 塔の指数 $s$（定義~\ref{def:E}）は、この小節だけの意味で、複素変数ではない。
-  \item 名前 $\Phi_a$、$\Phi_b$（Lean の \lean{gain}、\texttt{bPlaces}）は、重さから来る：$\Phi_b$ の素点で、重さ $w$ が $b$。$\Phi_a$ の素点で、主不等式の証明の重さの図形の、長い行の長さが $a$（\bref{part:stage}）。集合 $\Phi_a$、$\Phi_b$ そのものは、数 $a$、$b$ によらずに決まる。
-  \item $E$ は CM 体である。$\Phi$ と $(\mathbb{Z}/q_1)^\times$ の同一視（定義~\ref{def:E}）は、$K$ 上のガロア群 $\mathrm{Gal}(E/K)$ を通したものである：$K$ は虚二次体なので、複素共役は $\mathrm{Gal}(E/K)$ に入らず、$\mathrm{Gal}(E/K)$ は $E$ の無限素点の集合に、単純推移的に働く。その位数が $[E:K]=\varphi(q_1)$ である。これは、$q_1$ と $d$ が素であることから出る（解釈~\ref{int:param-uses} の表の「$d$ は素数」の行。\lean{coprime_q₁_d}）。
-  \item $\#\Phi_a = q_1/q_0$：$\Phi_a$ は、$(\mathbb{Z}/q_1)^\times\to(\mathbb{Z}/q_0)^\times$ の核なので、$\#\Phi_a=\varphi(q_1)/\varphi(q_0)$。$q_0$ と $q_1$ の素因数は同じ（解釈~\ref{int:param-uses} の表の「$2\mid q_0$、$3\mid q_0$」の行）なので、これは $q_1/q_0$ に等しい（\lean{card_placeClass_eq_one_eq_towerDeg}）。$f = \#\Phi=\varphi(q_1) = \varphi(q_0)\,\#\Phi_a$（\lean{numInfPlaces_E}）。
-  \item $q_1x_1 \mid b$ なので、$\lfloor a/x_1\rfloor = a/x_1$ である（\lean{cast_offWeight}）。スケールの大きさの順は $x \ll x_1 \ll b$。
-\end{itemize}
-\end{interpretation}
-%% END MP8X
-
-%% BLOCK id=7DKJ kind=link topic=guide,data
-%%   basis=reading collated=snap-20261205-1
-データについて、この先で使うのは、次の表のものだけである（四つの事柄。三行めと四行めは、出どころで分けた）。
-%% END 7DKJ
-
-%% BLOCK id=KPNJ kind=table role=pointer topic=data
-%%   basis=reading collated=snap-20261205-1
-\begin{center}
-\small
-\begin{tabular}{p{0.36\linewidth}p{0.2\linewidth}p{0.36\linewidth}}
-\toprule
-データの性質 & 出どころ & 使う所 \\
-\midrule
-重さ：$\Phi_b$ で $b = a/x$、ほかで $a/x_1$。$\Phi_b$ は類 $-1$、$\Phi_a$ は類 $1 \bmod q_0$ & 定義~\ref{def:E}、\ref{def:data-used} & 補題~\ref{lem:rem}（$\mathrm{rem}$ を、剰余で書く） \\[2pt]
-$f = \varphi(q_0)\,\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$（$\#\Phi_b>0$ のため） & 定義~\ref{def:E}、\ref{def:data-used} & 系~\ref{cor:Rx}（$R_{d,q_0}(x)$ について解く） \\[2pt]
-$m \ge \sqrt x$ & 定義~\ref{def:data-used} の 2 & 命題~\ref{prop:int}（指数 $-1/2$） \\[2pt]
-$\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命題~\ref{prop:exists}（データの存在） & 命題~\ref{prop:int}（$\varepsilon=\delta$ で使い、指数 $-1/2+6\delta$） \\[2pt]
-スケールの条件（$x \ll x_1 \ll b$） & 定義~\ref{def:data-used} の 1 & 命題~\ref{prop:exists}（データの存在）、解釈~\ref{int:x1-role} \\
-\bottomrule
-\end{tabular}
-\end{center}
-%% END KPNJ
-
 \subsection{主不等式}
 
 %% BLOCK id=L4VS kind=link topic=guide
@@ -841,32 +860,16 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 主不等式の左辺に出てくる量 $\mathrm{rem}$ を、先に定義する。
 %% END L4VS
 
-%% BLOCK id=5E1S kind=def topic=quantities
-%%   lean=weightedPrimeSum,mainPrimeSum,totalRemainder
-%%   basis=lean-statement collated=snap-20261205-3
-\begin{definition}[素数の和と、ずれ]\label{def:rem}
-\leanhead{\lean{weightedPrimeSum}、\lean{totalRemainder}、\lean{totalRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:20、MainProof/Data/PrimeSums.lean:33、MainProof/Data/PrimeLosses.lean:1192}
-許容されるデータ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data-used}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
-\begin{align*}
-  s_{\mathrm{fin}}(y,\tau) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- w(-n\tau) \bigr)_+ \qquad (y \in \mathbb{R},\ \tau \in \Phi),\\
-  s_{\mathrm{main}} &= a\Bigl( \log a - \frac1f\sum_{\tau\in\Phi} \log w(\tau) + c_{d,1} \Bigr),\\
-  \mathrm{rem} &= \sum_{\tau\in\Phi_a} \bigl( s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}} \bigr)
-\end{align*}
-（実数 $t$ について $(t)_+=\max(t,0)$。）
-とおく。
-\end{definition}
-%% END 5E1S
-
 %% BLOCK id=9RF9 kind=def topic=quantities
 %%   lean=jetSize,weightedPrimeSum,directionAmount,mainAmount,mainPrimeSum,totalRemainder basis=lean-statement collated=snap-20261207-5
-\begin{definition}[主な量]\label{def:quantities}
+\begin{definition}[主な量]\label{def:quantities}\label{def:rem}
 \leanhead{\lean{AdmissibleData.jetSize}、\lean{ClassField.weightedPrimeSum}、\lean{ClassField.directionAmount}、\lean{AdmissibleData.mainAmount}、\lean{AdmissibleData.mainPrimeSum}、\lean{AdmissibleData.totalRemainder}}{MainProof/Data/Defs.lean:251、NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:21、NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean:29、MainProof/Data/PrimeLosses.lean:1189、MainProof/Data/PrimeLosses.lean:1168、MainProof/Data/PrimeLosses.lean:1195}
 $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{jet の大きさ}：自然数 $j$ について $s_\infty(j) = \log j! + j\log(M/\Omega)$。$M$、$\Omega$ は、データで決まる正の数（$M = p_0p_1$ は二つの素数の積、$\Omega = e^{\gamma - \mathrm{Re}\,L'/L(1,\chi_K)}\cdot 2\pi/\mathrm{rd}_E$ は、$K$ と $E$ で決まる数）。
 \item \textbf{素数の和}：実数 $y$ と $\tau \in \Phi$ について $s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+$。$(u)_+ = \max(u, 0)$。$-\nu\tau = \mathrm{pl}(-\nu)\tau \in \Phi$（定義~\ref{def:data} の $\mathrm{pl}$）。Lean の定義 \lean{ClassField.weightedPrimeSum} は、素数 $d$、長さ $a$、写像 $\mathrm{pl}$、重さ $w$ を引数に取る一般の形で、データの値を入れたものが $s_{\mathrm{fin}}$ である。
 \item \textbf{主項}：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。和 $\sum_{\tau \in \Phi}(\cdots)$ は、$d$、$a$、$\mathrm{pl}$、$w$、$s_\infty$ を引数に取る一般の定義 \lean{ClassField.directionAmount} に、データの値を入れたもの。
-\item \textbf{期待値}：$s_{\mathrm{main}} = a\bigl(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1\bigr)$。$c_1 = \mathrm{Re}\,G_1(1)$ は、虚二次体だけで決まる定数（$G_1$ は、\lean{logDerivMean} の法 $q = 1$ の関数：$G_1 = L'/L(s, \chi_K) - Z'/Z - 1$、$Z(s) = (s - 1)\zeta(s)$）。
+\item \textbf{期待値}：$s_{\mathrm{main}} = a\bigl(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1\bigr)$。$c_1 = \mathrm{Re}\,G_1(1)$ は、虚二次体だけで決まる定数（$G_1$ は、\lean{logDerivMean} の法 $q = 1$ の関数：$G_1 = L'/L(s, \chi_K) - Z'/Z - 1$、$Z(s) = (s - 1)\zeta(s)$）。素数 $d$ を動かす章（\ref{sec:main-to-rh}、\ref{sec:main-to-rh-proofs}）では、$c_1$ を $c_{d,1}$（定義~\ref{def:R} の $c_{d,q}$ の $q = 1$ の場合）、$\Lambda_K$ を $\lambda_{d,1}$（定義~\ref{def:lambda}）と書く。
 \item \textbf{ずれ}：$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。
 \end{enumerate}
 \end{definition}
@@ -876,18 +879,13 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 
 %% BLOCK id=SAW8 kind=link topic=guide,statement
 %%   basis=reading collated=snap-20261205-1
-以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。主不等式に出てくる量は、次の五つである（主不等式が何を言っているかの読み方と、証明の側の量の表は、\bref{1TU9}）。
+以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。
 %% END SAW8
-
-%% BLOCK id=FMM6 kind=link topic=guide
-%%   basis=reading collated=snap-20261205-1
-\noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}、\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}、\src{New/Setting/Data.lean}。
-%% END FMM6
 
 %% BLOCK id=33CG kind=thm topic=statement
 %%   lean=star_inequality,totalRemainder,mainAmount,errorUnit
 %%   basis=lean-statement collated=snap-20261205-1
-\begin{theorem}[主不等式]\label{thm:MI}
+\begin{theorem}[主不等式]\label{thm:MI}\label{thm:star}
 \leanhead{\lean{star_inequality}、\lean{AdmissibleData.totalRemainder}、\lean{AdmissibleData.mainAmount}、\lean{AdmissibleData.errorUnit}}{MainProof/MainInequality/MainInequality.lean:237、MainProof/Data/PrimeLosses.lean:1195、MainProof/Data/PrimeLosses.lean:1189、MainProof/Data/Defs.lean:248}
 すべてのデータ $D$ について
 \[
@@ -896,18 +894,6 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 \end{theorem}
 %% END 33CG
 
-%% BLOCK id=7XZA kind=thm topic=statement
-%%   lean=star_inequality
-%%   basis=lean-statement collated=snap-20261205-3
-\begin{theorem}[主不等式]\label{thm:star}
-\leanhead{\lean{star_inequality}}{MainProof/MainInequality/MainInequality.lean:237}
-パラメータ $P$ の任意の許容されるデータ $D$ について
-\[
-  m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
-\]
-\end{theorem}
-%% END 7XZA
-
 %% BLOCK id=1TU9 kind=interp role=main topic=statement
 %%   lean=star_inequality uses=33CG basis=reading collated=snap-20261205-1
 \begin{interpretation}[何を言っているか]\label{int:MI}
@@ -915,51 +901,28 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 \item \textbf{$\mathrm{rem}$ は、素数の和の、均等な場合からのずれである。}$q_0$ を法として $1$ の類の素数を $x$ まで数えた和（素数についての和 $s_{\mathrm{fin}}(a, \tau)$）が、その期待値（平均の主項 $s_{\mathrm{main}}$）から、どれだけずれているかの合計（解釈~\ref{int:MI-rem-reading}。式は \ref{sec:MI-to-primes}）。主不等式は、そのずれが、上から抑えられる、と言う。これが、主不等式からリーマン予想まで（\ref{sec:main-to-rh}）の、入り口である。
 \item \textbf{$m \approx \sqrt{x}$ に取れるので、ずれは、相対的に $x^{-1/2}$ の程度以下になる}（なぜ $m$ 本かは \ref{sec:MI-m-deeper}）。
 \item \textbf{右辺} $fa(\log b)^5 = u\,(\log b)^2$ は、誤差の単位 $u$ の、$(\log b)^2$ 倍。\ref{sec:MI-check} で見るように、証明の中の誤差の合計は、一次元あたり $u\log b$ の定数倍なので、最後に、$\log b$ ひとつ分の余裕がある。
+\item \textbf{四つの数 $m$、$f$、$a$、$b$。}証明の中で、対象として何かは、解釈~\ref{int:MI-four}。主不等式より後で、どう効くか（$f$、$a$、$b$ は両辺で打ち消し合い、評価の強さを決めるのは $m$ だけであること）は、解釈~\ref{rem:four-numbers}。
 \end{itemize}
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.82\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
 \toprule
-記号 & 何を表す量か（定義は、定義~\ref{def:data}、\ref{def:quantities}、\ref{def:target}、\ref{def:lower}） \\
+記号 & 何を表す量か（定義は、定義~\ref{def:data}、\ref{def:quantities}、\ref{def:target}、\ref{def:lower}） & Lean \\
 \midrule
-$\mathrm{rem}$ & 素数の和のずれ（上の一つめ） \\
-$\mathrm{main}$ & 短い行の「大きさ $-$ 割り切れ方」 \\
-$m$ & テータ持ち上げの本数 \\
-$f$ & 体 $E$ の無限素点の個数 \\
-$a$、$b$ & 重さ（長い行の長さ $a$ と、短い行の重さ $b$。$x = a/b$） \\
-$\mathcal{T}$、$\dim\mathcal{T}$ & 目標の空間（$Y_0$ の上の保型形式）と、その次元。以下、式の中では $\mathrm{dim} = \dim\mathcal{T}$ と略す（$d$ は、虚二次体の素数だけに使う） \\
-$\Theta_1$ & 下の反復持ち上げ \\
+$\mathrm{rem}$ & 素数の和のずれ（上の一つめ） & \lean{AdmissibleData.totalRemainder} \\
+$\mathrm{main}$ & 短い行の「大きさ $-$ 割り切れ方」 & \lean{AdmissibleData.mainAmount} \\
+$m$ & テータ持ち上げの本数 & \texttt{m}（欄） \\
+$f$ & 体 $E$ の無限素点の個数 & \lean{AdmissibleData.f} \\
+$a$、$b$ & 重さ（長い行の長さ $a$ と、短い行の重さ $b$。$x = a/b$） & \lean{AdmissibleData.a}、\texttt{natB}（欄） \\
+$\mathcal{T}$、$\dim\mathcal{T}$ & 目標の空間（$Y_0$ の上の保型形式）と、その次元。以下、式の中では $\mathrm{dim} = \dim\mathcal{T}$ と略す（$d$ は、虚二次体の素数だけに使う） & — \\
+$\Theta_1$ & 下の反復持ち上げ & — \\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{interpretation}
 %% END 1TU9
 
-%% BLOCK id=08YB kind=table role=pointer topic=statement
-%%   lean=Data.a,Data.f,totalRemainder
-%%   basis=reading collated=snap-20261205-3
-\begin{center}
-\small
-\begin{tabular}{llll}
-\toprule
-記号 & 何か & 定義 & Lean \\
-\midrule
-$b$ & 一番大きいスケール（整数） & 定義~\ref{def:data-used} の 1 & \texttt{natB}（欄） \\
-$a$ & $a = xb$（$x$ は小さい方のスケール） & 定義~\ref{def:data-used} の 1 & \lean{AdmissibleData.a} \\
-$m$ & 持ち上げの数。$2$ のべきで $\sqrt x \le m \le 2\sqrt x$ & 定義~\ref{def:data-used} の 2 & \texttt{m}（欄） \\
-$f$ & 体 $E$ の無限素点の数。$f = \#\Phi = \varphi(q_0)\,\#\Phi_a$ & 定義~\ref{def:E} & \lean{AdmissibleData.f} \\
-$\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}$ の和 & 定義~\ref{def:rem} & \lean{totalRemainder} \\
-\bottomrule
-\end{tabular}
-\end{center}
-%% END 08YB
-
-%% BLOCK id=LS8R kind=prose role=summary topic=statement
-%%   uses=7XZA basis=reading collated=snap-20261205-3
-定理~\ref{thm:star} は、\bref{33CG} と同じものである（主不等式の証明の章立ては、冒頭の「この文書について」に置いた）。主不等式の中の数 $m$、$f$、$a$、$b$ が、主不等式の証明の中で、対象として何か（$m$ はテータ持ち上げの本数、$f$ は $E$ の無限素点の数、など）は、\bref{BZDL} に在る。主不等式より後で、四つの数がどう効くか（$f$、$a$、$b$ は両辺で打ち消し合い、評価の強さを決めるのは $m$ だけであること）は、解釈~\ref{rem:four-numbers}（\ref{sec:main-to-rh}）に在る。$m$ を $\sqrt{x}$ の程度に取る理由は、\ref{sec:MI-m-deeper} と \bref{sec:MI-m} にある。データの大きさの条件が証明のどこで要るか（\bref{sec:MI-scales}）、$b$ の素点の集合 $\Phi_b$ が疎であることの役目（\brefs{K4DN}）、$p_N$ の窓の大きさ（\bref{part:stage} と \bref{part:design}）も、主不等式の証明の章（\ref{part:assembly}〜\ref{part:design}、\ref{sec:MI-ground}〜\ref{part:aux}）が扱う。どこまで確かめたかは、それらの各章の「確かさ」に書いてある。以下、\ref{sec:flow} と \ref{sec:main-to-rh} では、主不等式の証明に立ち入らず、定理~\ref{thm:star} からリーマン予想までの流れを解説する。
-%% END LS8R
-
 %% BLOCK id=B1GF kind=interp role=summary topic=statement
-%%   uses=7XZA
+%%   uses=33CG
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[主不等式の大きさ]\label{int:star-size}
 一つの $\tau$ あたり $s_{\mathrm{fin}}(a,\tau)$ は $a\log(\cdot)$ 程度。$f = \varphi(q_0)\#\Phi_a$ なので、定理~\ref{thm:star} は「$\tau$ あたりの平均のずれは $\varphi(q_0)\,a(\log b)^5/m$ 以下」と言い換えられる。素朴な大きさに比べて $1/m \approx x^{-1/2}$ だけ小さい。
@@ -997,6 +960,29 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 \textbf{読み方。}題に「入力」と付けた節は、既知の型の結果を、主張だけ述べる。主張の後に、既知かどうか、文献（Lean のファイルの注釈「Relation to the literature」から取った。Lean の注釈による）、Lean での置き場所（Lib、New、主題別のフォルダ）、\ref{sec:main-to-rh-proofs} のどこに証明の説明が在るかを、添える。ほかの節（剰余の言葉への書き直し、片側の評価、片側の判定法、最後の節）は、証明つきで述べる。この章の主な宣言は、\src{New/OneSidedBound.lean}（主不等式から片側の評価までと、定理~\ref{thm:goal}、\ref{thm:grh}）、\src{New/Criterion.lean}（片側の判定法）、\src{New/Main.lean}（臨界線への系）に在る。
 %% END MKDK
 
+%% BLOCK id=7DKJ kind=link topic=guide,data
+%%   basis=reading collated=snap-20261205-1
+データについて、この先で使うのは、次の表のものだけである（四つの事柄。三行めと四行めは、出どころで分けた）。
+%% END 7DKJ
+
+%% BLOCK id=KPNJ kind=table role=pointer topic=data
+%%   basis=reading collated=snap-20261205-1
+\begin{center}
+\small
+\begin{tabular}{p{0.36\linewidth}p{0.2\linewidth}p{0.36\linewidth}}
+\toprule
+データの性質 & 出どころ & 使う所 \\
+\midrule
+重さ：$\Phi_b$ で $b = a/x$、ほかで $a/x_1$。$\Phi_b$ は類 $-1$、$\Phi_a$ は類 $1 \bmod q_0$ & 定義~\ref{def:places}、\ref{def:weight} & 補題~\ref{lem:rem}（$\mathrm{rem}$ を、剰余で書く） \\[2pt]
+$f = \varphi(q_0)\,\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$（$\#\Phi_b>0$ のため） & 定義~\ref{def:places} & 系~\ref{cor:Rx}（$R_{d,q_0}(x)$ について解く） \\[2pt]
+$m \ge \sqrt x$ & 定義~\ref{def:E} & 命題~\ref{prop:int}（指数 $-1/2$） \\[2pt]
+$\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命題~\ref{prop:exists}（データの存在） & 命題~\ref{prop:int}（$\varepsilon=\delta$ で使い、指数 $-1/2+6\delta$） \\[2pt]
+スケールの条件（$x \ll x_1 \ll b$） & 定義~\ref{def:scales} & 命題~\ref{prop:exists}（データの存在）、解釈~\ref{int:x1-role} \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END KPNJ
+
 \subsection{主不等式を、剰余の言葉に}\label{sec:rem-words}
 
 %% BLOCK id=RMVC kind=link topic=guide
@@ -1005,7 +991,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 %% END RMVC
 
 %% BLOCK id=DGE1 kind=thm topic=rem-identity
-%%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq uses=G29N,5E1S
+%%   lean=sum_classOne_weightedPrimeSum_sub_logMean_eq uses=G29N,9RF9
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:rem}
 \leanhead{\lean{sum_classOne_weightedPrimeSum_sub_logMean_eq}}{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:233}
@@ -1050,7 +1036,7 @@ $\Lambda_K$ と $c_{d,1}$ を定義~\ref{def:rem} のものとし、$y\in\mathbb
 %% BLOCK id=342D kind=prose role=pointer topic=rem-identity
 %%   uses=DGE1
 %%   basis=reading collated=snap-20261205-3
-\textbf{データへの当てはめ。}許容されるデータ $D$ について、$\Phi'=\Phi_b$、$\tilde w=w$（重さ）、$x$、$x_1$ をデータのスケール、$a=xb$ とすると、補題の仮定は満たされ（$\Phi_b$ は類 $-1$、重さは定義~\ref{def:data-used} の 4、$x,x_1\le a$）、$\#\Phi=f$ なので、左辺は $\mathrm{rem}$ の定義（定義~\ref{def:rem}）そのものである（Lean では、系~\ref{cor:Rx} の証明の段 1）。だから
+\textbf{データへの当てはめ。}許容されるデータ $D$ について、$\Phi'=\Phi_b$、$\tilde w=w$（重さ）、$x$、$x_1$ をデータのスケール、$a=xb$ とすると、補題の仮定は満たされ（$\Phi_b$ は類 $-1$、重さは定義~\ref{def:weight}、$x,x_1\le a$）、$\#\Phi=f$ なので、左辺は $\mathrm{rem}$ の定義（定義~\ref{def:rem}）そのものである（Lean では、系~\ref{cor:Rx} の証明の段 1）。だから
 \begin{equation}\label{eq:rem-data}
   \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
 \end{equation}
@@ -1199,7 +1185,7 @@ Lean のファイルの注釈は、この議論のために証明した補題で
 %% END 14TG
 
 %% BLOCK id=VGR1 kind=interp role=main topic=window-lemma
-%%   uses=WP87,E9Q7,CC54
+%%   uses=WP87,HSCU,CC54
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[窓の補題の考え]\label{int:plan-window-idea}
 系~\ref{cor:Rx} は
@@ -1242,7 +1228,7 @@ New。宣言は \src{New/OneSidedBound.lean} の公開の補題。証明は、\r
 
 %% BLOCK id=VUJ9 kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
-二つの入力から、片側の評価を出す。まず、整数の点での評価（命題~\ref{prop:int}）を出し、それを、実数での評価（定理~\ref{thm:onesided}）に移す。整数の段は、無くせない：許容されるデータのスケール $x$ は整数で（定義~\ref{def:data-used} の 1。Lean の欄 \texttt{natX}）、主不等式はデータごとの主張なので、そこから評価が出るのは、整数の点 $x$ での $R_{d,q_0}(x)$ だけである。実数 $y$ には、$x=\lfloor y\rfloor$ と取って、次の床の評価で移る。
+二つの入力から、片側の評価を出す。まず、整数の点での評価（命題~\ref{prop:int}）を出し、それを、実数での評価（定理~\ref{thm:onesided}）に移す。整数の段は、無くせない：許容されるデータのスケール $x$ は整数で（定義~\ref{def:scales}。Lean の欄 \texttt{natX}）、主不等式はデータごとの主張なので、そこから評価が出るのは、整数の点 $x$ での $R_{d,q_0}(x)$ だけである。実数 $y$ には、$x=\lfloor y\rfloor$ と取って、次の床の評価で移る。
 %% END VUJ9
 
 %% BLOCK id=7AAG kind=thm topic=integer-points
@@ -1278,7 +1264,7 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ を実数とする。このとき
 %% END 2MEW
 
 %% BLOCK id=GABB kind=interp role=main topic=four-numbers-effect
-%%   lean=CyclotomicTower.Parameters.sparsePlaces_ranks_spec uses=WP87,E9Q7,1MRB,595T,DGE1,CC54,CBW6,2MEW
+%%   lean=CyclotomicTower.Parameters.sparsePlaces_ranks_spec uses=WP87,HSCU,1MRB,595T,DGE1,CC54,CBW6,2MEW
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[四つの数 $a$、$b$、$f$、$m$ は、主不等式より後で、どう効くか]\label{rem:four-numbers}
 系~\ref{cor:Rx} の証明の段 1〜3（等式と、主不等式）を合わせると
@@ -2702,6 +2688,23 @@ $p_N$ の上の素点 $w$ と、その共役 $\bar{w}$ のうち、ちょうど�
 出てくる空間は、どれも、CM 体 $E$ の上のエルミート空間である。符号は、基底の番号 $n = 0, 1, \dots$ ごとに付けた $\pm1$ の並び（無限素点によらない。ユニタリ群の型 $U(p, q)$ と、ハリシュ＝チャンドラのパラメータの符号を決めるもの）で与えられる。これは、下の (2) の基底のベクトルの自己内積（グラム行列の対角成分）ではない：$Y_0$ のグラム行列は、$X_0$ の上で単位行列、残りの $2\varrho + 1$ 本（$e_i$、$z$、$e^*_i$）の上で反対角（成分は $1$、ただし中央の $z$ では $-p_N$）で、対角ではない（\lean{AdmissibleData.spaceY_gram_eq}。解釈~\ref{int:MI-m-signs}）。番号 $0, \dots, k - 1$ には $+1$ が、番号 $k, \dots, r - 1$ には $-1, +1, -1, \dots$ が付く（$j = 0$）。正・負の個数は、この並びから数える。
 %% END WY9W
 
+%% BLOCK id=GM7Z kind=def topic=data
+%%   lean=AdmissibleData,halfGap,gap,liftWeight,IsSparse uses=HSCU basis=lean-statement collated=snap-20261207-7
+\begin{definition}[階数 $r$、間隔 $\Delta$、持ち上げの重さ $w_j$]\label{def:gap-weights}
+\leanhead{\lean{AdmissibleData}（欄 \texttt{r}、\texttt{sparse} と、その条件）、\lean{AdmissibleData.halfGap}、\lean{AdmissibleData.gap}、\lean{AdmissibleData.liftWeight}}{MainProof/Data/Defs.lean:67、MainProof/Data/Defs.lean:196、MainProof/Data/Defs.lean:199、MainProof/Data/Defs.lean:245}
+データ $D$（定義~\ref{def:data}）は、自然数 $r$（階数）で
+\[
+  r = 3^{e'}\ (e' \ge 1),\qquad x^5 \le r \le 3x^5
+\]
+を満たすものを持つ。
+\[
+  \Delta = 2r^8,\qquad h_2 = \Delta/2 = r^8,\qquad
+  w_j : \Phi \to \mathbb{N},\quad w_j(\tau) = w(\tau) + (2j + 1)\,\frac{\Delta}{2}\quad(j \ge 0)
+\]
+とおく。$b$ の素点の集合 $\Phi_b$ は、$kt$ 以下の素数について、疎である（\lean{Parameters.IsSparse}。式は、ここには書かない。$k$、$t$ は定義~\ref{def:MI-spaces}）。
+\end{definition}
+%% END GM7Z
+
 %% BLOCK id=6BXA kind=def topic=spaces-signs
 %%   lean=n,X,RowIndex,basisNumber,rowBasisNumber,Y,signsY,gridSigns,entrySign_eq_ite,m_eq_two_mul_varrho_add_two,r_add_one basis=lean-statement collated=snap-20261207-5
 \begin{definition}[空間の添字と符号]\label{def:MI-spaces}
@@ -3206,7 +3209,7 @@ $\mathrm{rem}$ & $\tau \in \Phi_a$ で足したズレ。主な項は $R_{q_0}(x)
 %% END D8X5
 
 %% BLOCK id=7YXE kind=interp role=summary topic=quantities
-%%   lean=weightedPrimeSum uses=5E1S
+%%   lean=weightedPrimeSum uses=9RF9
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[$s_{\mathrm{fin}}$ と $\mathrm{rem}$ の読み方]\label{int:sfin}
 $s_{\mathrm{main}}$ は、$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau)$ の平均の主項（期待値）である。$s_{\mathrm{fin}}(y,\tau)$ は、主不等式の証明の中では、有限素点での割り切れ方の勘定から来る量で、無限素点での大きさと、積公式の中で比べられる（\bref{83T9}、\bref{LT88}、\bref{K4DN}）。$\mathrm{rem}$ は、$s_{\mathrm{fin}}(a,\tau)$ の、主項 $s_{\mathrm{main}}$ からのずれの合計で、主不等式は、それを上から抑える。記号の読み方（$s_\infty$、$s_{\mathrm{fin}}$、$\Omega$）は、\bref{48QN}。Lean の名前は、$s_{\mathrm{fin}}$ が \lean{weightedPrimeSum}（重み付きの素数の和）。
@@ -5121,7 +5124,7 @@ $e_p$ は、有限個の素数（$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$）で�
 %% END 7BLG
 
 %% BLOCK id=XL1K kind=remark topic=x1-role
-%%   lean=cast_offWeight,weight_mem_Icc,IsSparse uses=E9Q7,2MEW
+%%   lean=cast_offWeight,weight_mem_Icc,IsSparse uses=HSCU,2MEW
 %%   basis=lean-statement collated=snap-20261205-1
 \begin{remark}[$x_1$ と重さに課される条件]\label{rem:x1-conditions}
 Lean のコードで確かめたことを、次に並べる。
@@ -5135,7 +5138,7 @@ Lean のコードで確かめたことを、次に並べる。
 %% END XL1K
 
 %% BLOCK id=R8TL kind=proof topic=data-bound
-%%   lean=card_placeClass_eq_one_eq_towerDeg,f_eq_card_aPlaces_mul uses=WP87,DGE1,7XZA
+%%   lean=card_placeClass_eq_one_eq_towerDeg,f_eq_card_aPlaces_mul uses=WP87,DGE1,33CG
 %%   basis=lean-proof collated=snap-20261205-3
 \begin{proof}
 （Lean の証明の \texttt{calc} の三つの段の順に書く。）主不等式は、$\mathrm{rem}$ についての不等式で、欲しいのは、$R_{d,q_0}(x)$ についての不等式である。そこで、式~\eqref{eq:rem-data} を、$R_{d,q_0}(x)$ について解き、主不等式を入れる。
@@ -5679,7 +5682,7 @@ $F_{d,q}(s)=G_{d,q}(s)/s-\operatorname{Re}G_{d,q}(1)$、$F_{d,1}(s)=G_{d,1}(s)/s
 %% END NP2R
 
 %% BLOCK id=6ACN kind=proof topic=data-existence
-%%   lean=IsLargeScale,IsAdmissibleData,AdmissibleData,eventually_exists_data_of_isAdmissibleData,largeScaleRank,exists_prime_modEq_one_log_mem_Icc,sparsePlaces_ranks_spec,card_placeClass_eq_one_eq_towerDeg,firstMultiple_log_log_bounds,logLevelMin_mem_Icc uses=CC54,E9Q7
+%%   lean=IsLargeScale,IsAdmissibleData,AdmissibleData,eventually_exists_data_of_isAdmissibleData,largeScaleRank,exists_prime_modEq_one_log_mem_Icc,sparsePlaces_ranks_spec,card_placeClass_eq_one_eq_towerDeg,firstMultiple_log_log_bounds,logLevelMin_mem_Icc uses=CC54,HSCU
 %%   basis=lean-proof collated=snap-20261205-3
 \begin{proof}[命題~\ref{prop:exists} の証明]
 （証明の筋。命題と存在の補題の証明を読み、選ぶ順に書く。この証明の $s$ は、塔の指数である。）要は、係数 $Q$ を $x_1$ より先に決めることである（解釈~\ref{int:exists-common-c}）。存在の補題の選ぶ順のうち、$\#\Phi_a=\mathrm{towerDeg}(s)$ と $\Phi_b=\mathrm{sparsePlaces}(s,n_0,\mathcal{W})$ は、$x$（と $\varepsilon$、$P$）だけで決まる。$m,r,s,\Phi_b$ は、選ぶものではなく一通りに決まる（最小のべきと、明示の集合）。存在の補題の主張は、この順を量化子の順にした形である：$\mathcal{W}$ が $\log x$ の大きいスケール（\lean{IsLargeScale}）で、素数の窓の仮定が成り立つなら、
@@ -5701,7 +5704,7 @@ $F_{d,q}(s)=G_{d,q}(s)/s-\operatorname{Re}G_{d,q}(1)$、$F_{d,1}(s)=G_{d,1}(s)/s
 %% END 6ACN
 
 %% BLOCK id=S0W5 kind=interp role=main topic=precision-epsilon
-%%   lean=IsLargeScale,largeScaleRank,IsAdmissibleData uses=E9Q7,X9FU,WP87,GABB
+%%   lean=IsLargeScale,largeScaleRank,IsAdmissibleData uses=HSCU,X9FU,WP87,GABB
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[精度の $\varepsilon$ は、どこから来るか：$x \to q_2 \to \log b \to$ 精度、という一本の鎖]\label{int:epsilon-chain}
 （Lean の \lean{IsLargeScale}、\lean{largeScaleRank}、\lean{IsAdmissibleData} を読んでの、書き手のまとめ。$r$、$p_0$、$p_1$、$p_N$ は、定義~\ref{def:data-used} の後の注意に挙げた、その定義で述べないデータの欄、$q_2$ も、その一つで、中身は下の (2) に書く。）

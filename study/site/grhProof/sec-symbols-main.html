@@ -28,67 +28,67 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(P = (d, K, \chi_K, q_0)\)</span></td>
 <td style="text-align: left;">パラメータ。素数 <span class="math inline">\(d\)</span>、<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>、二次指標 <span class="math inline">\(\chi_K\)</span>、自然数 <span class="math inline">\(q_0\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(D\)</span></td>
 <td style="text-align: left;">データ（<span class="math inline">\(P\)</span> の上で選ぶ）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span></td>
 <td style="text-align: left;">自然数。<span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span> など</td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L161"><code>AdmissibleData.x</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L164"><code>AdmissibleData.x₁</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L167"><code>AdmissibleData.b</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(a\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(a = xb\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L204"><code>AdmissibleData.a</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span></td>
 <td style="text-align: left;">持ち上げの本数（<span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>、<span class="math inline">\(2\)</span> の冪）、<span class="math inline">\(r = \dim Y_0\)</span>（<span class="math inline">\(x^5 \le r \le 3x^5\)</span>、<span class="math inline">\(3\)</span> の冪）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><code>Data.m</code>、<code>Data.r</code>（構造体の欄）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(s\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(2^s = m^{22}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><code>Data.towerExp</code>（構造体の欄）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(k\)</span>、<span class="math inline">\(\varrho\)</span>、<span class="math inline">\(t\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(k = r + 1 - m = \dim X_0\)</span>、<span class="math inline">\(\varrho = \lfloor m/2\rfloor - 1\)</span>、<span class="math inline">\(t = 5r\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.2</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L189"><code>AdmissibleData.k</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Sizes/Ranks.lean#L263"><code>AdmissibleData.ϱ</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L192"><code>AdmissibleData.t</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(n_j\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(n_j = k + j(t + 1) = \dim X_j\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.2</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L214"><code>AdmissibleData.n</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Delta\)</span>、<span class="math inline">\(h_2\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\Delta = 2r^8\)</span>、<span class="math inline">\(h_2 = \Delta/2 = r^8\)</span>（<span class="math inline">\(h_2\)</span> は <a class="ref" href="part-design.html#part:design">7</a> の本文だけで使う）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L198"><code>AdmissibleData.gap</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L195"><code>AdmissibleData.halfGap</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(q_1\)</span>、<span class="math inline">\(q_2\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(q_1 = 3\,l_0\,m^{22}\,q_0\)</span>、<span class="math inline">\(q_2 = (q_0d)^{s + 6}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L176"><code>AdmissibleData.q₁</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(E\)</span></td>
 <td style="text-align: left;">CM 体 <span class="math inline">\(E = K(\zeta_{q_1})\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L170"><code>AdmissibleData.E</code></a></td>
 </tr>
 <tr class="even">
@@ -100,25 +100,25 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Phi\)</span>、<span class="math inline">\(f\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(E\)</span> の無限素点の集合（CM 型）、<span class="math inline">\(f = \#\Phi\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L180"><code>AdmissibleData.f</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}\)</span>、<span class="math inline">\(\Phi_b \subset \Phi\)</span>（選ぶ。<span class="math inline">\(\tau \equiv -1 \bmod q_0\)</span>）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PrimeLosses.lean#L1019"><code>gain</code></a>、<code>Data.bPlaces</code>（欄）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{pl}\)</span>（写像）</td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{pl} : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L210"><code>AdmissibleData.placeOfInt</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(w\)</span>、<span class="math inline">\(w_j\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(w(\tau) = b\)</span>（<span class="math inline">\(\tau \in \Phi_b\)</span>）、<span class="math inline">\(\lfloor a/x_1\rfloor\)</span>（<span class="math inline">\(\tau \notin \Phi_b\)</span>）。<span class="math inline">\(w_j(\tau) = w(\tau) + (2j + 1)\,\Delta/2\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a></td>
 <td style="text-align: left;"><code>Data.weight</code>（欄）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L243"><code>AdmissibleData.liftWeight</code></a></td>
 </tr>
 <tr class="odd">
@@ -216,31 +216,31 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(X_j\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(E^{n_j}\)</span>。標準のエルミート形式（定値）。上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.4</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.5</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/HermitianSpaces.lean#L74"><code>AdmissibleData.X</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(Y_j\)</span></td>
 <td style="text-align: left;">階数 <span class="math inline">\(r + jt\)</span>、符号 <span class="math inline">\((r + jt - \nu_j, \nu_j)\)</span>。下の列 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.2</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/HermitianSpaces.lean#L111"><code>AdmissibleData.Y</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/HermitianSpaces.lean#L700"><code>AdmissibleData.spaceY</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Gamma_j\)</span>、<span class="math inline">\(G_j\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\Gamma_j = U(X_j)(\mathbb{Q})\)</span>、<span class="math inline">\(G_j = U(X_j)(\mathbb{A}_f)\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.4</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.5</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\kappa_X\)</span>、<span class="math inline">\(\ell_{\tau,i}(n)\)</span></td>
-<td style="text-align: left;">ヤング図形（列の高さと本数）。行の長さ <span class="math inline">\(\ell_{\tau,i}(n) = \sum_{i &lt; h &lt; n}\kappa_{X,\tau}(h)\)</span>。高さ <span class="math inline">\(1\)</span> の列 <span class="math inline">\(\kappa_{X,\tau}(1)\)</span> が長い行、高さ <span class="math inline">\(k\)</span> の列 <span class="math inline">\(\kappa_{X,\tau}(k)\)</span> が短い行（行と列の辞書は解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">5.2.5</a>）</td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.4</a></td>
+<td style="text-align: left;">ヤング図形（列の高さと本数）。行の長さ <span class="math inline">\(\ell_{\tau,i}(n) = \sum_{i &lt; h &lt; n}\kappa_{X,\tau}(h)\)</span>。高さ <span class="math inline">\(1\)</span> の列 <span class="math inline">\(\kappa_{X,\tau}(1)\)</span> が長い行、高さ <span class="math inline">\(k\)</span> の列 <span class="math inline">\(\kappa_{X,\tau}(k)\)</span> が短い行（行と列の辞書は解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">5.2.6</a>）</td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.5</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/YoungDiagram/General/TowerWeights.lean#L36"><code>SchurModule.columnCountAt</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(V_j\)</span>（ワイル加群）</td>
 <td style="text-align: left;">重さ <span class="math inline">\((\kappa_X, e_j)\)</span> のワイル加群 <span class="math inline">\(\mathbb{C}^{I_j}\)</span>、グラム行列 <span class="math inline">\(\mathsf{G}_j\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.4</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.5</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
@@ -252,19 +252,19 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(K_j\)</span></td>
 <td style="text-align: left;">レベル：整、<span class="math inline">\(\pi_M\)</span> の上で <span class="math inline">\(\equiv 1\)</span>、最後の行 <span class="math inline">\(\equiv (0, \dots, 0, 1) \bmod \pi_N\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.7</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L300"><code>levelX</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\bar{\mathsf G}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.8</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.9</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(e_0\)</span>、<span class="math inline">\(\tilde{e}_0\)</span></td>
 <td style="text-align: left;">良い型の中心の冪等元。<span class="math inline">\(\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.8</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.9</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L164"><code>AdmissibleData.e₀</code></a></td>
 </tr>
 <tr class="even">
@@ -295,43 +295,43 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}(X_j)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{F : G_j \to V_j : F(\gamma g) = \rho_j(\gamma)F(g),\ F \text{ は開部分群で右不変}\}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.4</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.5</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L138"><code>AlgForm</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}_X\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}(X_0)^{K_0}\)</span>（源の保型形式）</td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.7</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L535"><code>SourceForm</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{\varphi \in \mathcal{A}_X : \sum_{i=0}^{p_N-2}R(z_w)^i\varphi = 0\ (\forall\,w \in P_N)\}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.7</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L686"><code>RamifiedSourceForm</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\|\xi\|_{\iota,g}\)</span></td>
 <td style="text-align: left;">ゲージ <span class="math inline">\(\max_I|(\rho_j(g_\iota^{-1})\iota(\xi))_I|_p\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.7</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L150"><code>weylGauge</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,p, \iota, g)\}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.7</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:forms">5.2.8</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L756"><code>integralRamified</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(U(Y_0)(\mathbb{A})\)</span> の上の、型 <span class="math inline">\(\varsigma\)</span>、レベル <span class="math inline">\(K^{\mathrm{pr}}\)</span> の保型形式</td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.8</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.9</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L384"><code>PrincipalForm</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{T}\)</span>、<span class="math inline">\(\mathrm{dim}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span>、<span class="math inline">\(\mathrm{dim} = \dim_{\mathbb{C}}\mathcal{T}\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.8</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-stage-spaces.html#def:target">5.2.9</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/LevelsAndForms.lean#L489"><code>targetDim</code></a></td>
 </tr>
 <tr class="even">
@@ -416,43 +416,43 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Lambda_K\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\Lambda_K(\nu) = \Lambda(\nu)(1 - \chi_K(\nu))\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(s_\infty(j)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\log j! + j\log(M/\Omega)\)</span>（jet の大きさ）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L251"><code>jetSize</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Omega\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(e^{C}\cdot 2\pi/\mathrm{rd}_E\)</span></td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean#L175"><code>bigOmega</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(s_{\mathrm{fin}}(y, \tau)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\sum_{1 \le \nu \le a}\Lambda_K(\nu)(y/\nu - w(-\nu\tau))_+\)</span>（素数の和）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/WeightedPrimeSums.lean#L21"><code>ClassField.weightedPrimeSum</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(m\,k\sum_{\tau \in \Phi}(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau))\)</span>（主項）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"><span class="lean"><code>mainAmount</code></span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(s_{\mathrm{main}}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(a(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1)\)</span>（期待値）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"><span class="lean"><code>totalRemainder</code></span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{rem}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\sum_{\tau \in \Phi_a}(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}})\)</span>（ずれ。釣り合いのずれ）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"><span class="lean"><code>totalRemainder</code></span></td>
 </tr>
 <tr class="even">
@@ -621,7 +621,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(c_P\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(P\)</span> だけで決まる定数の上界</td>
-<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.4</a>、<a class="ref" href="s-2-1.html#def:MI-sizes">2.1.5</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-1.html#def:data">2.1.13</a>、<a class="ref" href="s-2-1.html#def:MI-sizes">2.1.5</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CMConstants/ConstantBound.lean#L25"><code>constantBound</code></a></td>
 </tr>
 <tr class="odd">
@@ -633,7 +633,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(c_1\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Re}\,G_1(1) = -1 - C\)</span>（虚二次体だけで決まる定数）</td>
-<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.2</a></td>
+<td style="text-align: left;"><a class="ref" href="s-2-2.html#def:quantities">2.2.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/LegendrePrimeSum.lean#L71"><code>logDerivMean</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/LegendrePrimeSum.lean#L202"><code>re_logDerivMean_one</code></a></td>
 </tr>
 </tbody>
@@ -641,16 +641,16 @@
 <h4 id="同じ文字で別のものを指す所">同じ文字で、別のものを指す所</h4>
 <p>本文では、文脈で区別している。主なもの：</p>
 <ul>
-<li><p><span class="math inline">\(d\)</span>：素数（<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>）。目標の次元は <span class="math inline">\(\dim\mathcal{T}\)</span>（式の中では <span class="math inline">\(\mathrm{dim}\)</span>。<a class="ref" href="sec-stage-spaces.html#def:target">5.2.8</a> の断り）で、<span class="math inline">\(d\)</span> では書かない。<a class="ref" href="part-C.html#part:C">14</a> 以降では、射影の分母 <span class="math inline">\(d_p\)</span>、<span class="math inline">\(d = (d_p)_p\)</span> もある。</p></li>
+<li><p><span class="math inline">\(d\)</span>：素数（<span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>）。目標の次元は <span class="math inline">\(\dim\mathcal{T}\)</span>（式の中では <span class="math inline">\(\mathrm{dim}\)</span>。<a class="ref" href="sec-stage-spaces.html#def:target">5.2.9</a> の断り）で、<span class="math inline">\(d\)</span> では書かない。<a class="ref" href="part-C.html#part:C">14</a> 以降では、射影の分母 <span class="math inline">\(d_p\)</span>、<span class="math inline">\(d = (d_p)_p\)</span> もある。</p></li>
 <li><p><span class="math inline">\(w\)</span>：重さ <span class="math inline">\(w(\tau)\)</span> と、<span class="math inline">\(E\)</span> の有限素点 <span class="math inline">\(w\)</span>（<span class="math inline">\(w \in P_N\)</span>、<span class="math inline">\(w \mid \pi_M\)</span>）。<span class="math inline">\(\bar{w}\)</span> も、重さの幾何平均と、素点の共役の二つ（<a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.1</a>）。</p></li>
-<li><p><span class="math inline">\(V_j\)</span>：ワイル加群（<a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.4</a>）と、補助の空間（<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">14.3.1</a>）。</p></li>
+<li><p><span class="math inline">\(V_j\)</span>：ワイル加群（<a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.5</a>）と、補助の空間（<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">14.3.1</a>）。</p></li>
 <li><p><span class="math inline">\(t\)</span>：<span class="math inline">\(t = 5r\)</span> だけ。線形形式は <span class="math inline">\(l\)</span>（<a class="ref" href="sec-stage-maps.html#def:poincare">5.3.1</a>）、平行移動の集合は <span class="math inline">\(\mathfrak{t} \subset \bar{\mathsf G}\)</span>（<a class="ref" href="sec-MI-application.html#sec:MI-inputs">5.5.1</a>）、<span class="math inline">\(\bar{\mathsf G}\)</span> の元は <span class="math inline">\(s\)</span>、<span class="math inline">\(s&#39;\)</span>。</p></li>
 <li><p><span class="math inline">\(\ell\)</span>：長さの上界と、行の長さ <span class="math inline">\(\ell_{\tau,i}\)</span>。</p></li>
 <li><p><span class="math inline">\(\varepsilon\)</span>：長さの上界の誤差、精度の指数（<span class="math inline">\(x^{-1/2+\varepsilon}\)</span>）、符号 <span class="math inline">\(\varepsilon_j(n)\)</span>。<span class="math inline">\(\delta\)</span>：指数の誤差 <span class="math inline">\(\mathrm{dim}\,I_0\)</span>（相対的なずれは、文字を置かず <span class="math inline">\(\mathrm{rem}/(f\,a)\)</span> と書く。<a class="ref" href="sec-MI-m.html#sec:MI-m-deeper">7.5.2</a>）。</p></li>
 <li><p><span class="math inline">\(M\)</span> は <span class="math inline">\(p_0p_1\)</span>、<span class="math inline">\(E\)</span> は CM 体、<span class="math inline">\(R_q\)</span> は素数の和の剰余だけに使う。抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">4.2.2</a>）の量は、頭が大文字の <span class="math inline">\(\mathrm{Main}\)</span>、<span class="math inline">\(\mathrm{Rem}\)</span>（当てはめると <span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(m\cdot\mathrm{rem}\)</span>）と、誤差 <span class="math inline">\(\mathrm{Err}\)</span>、<span class="math inline">\(\mathrm{Err}_p\)</span>、補うベクトルの大きさ <span class="math inline">\(b_{\mathrm{aux}}\)</span> で書く（<a class="ref" href="sec-MI-assembly.html#sec:MI-check">7.8.1</a> の表）。</p></li>
-<li><p><span class="math inline">\(G\)</span>：群 <span class="math inline">\(G_j\)</span> と、<a class="ref" href="part-C.html#part:C">14</a> の <span class="math inline">\(G(\vartheta)\)</span>（<a class="ref" href="sec-C-hecke.html#def:C-G">14.8.1</a>）。利得の和は <span class="math inline">\(\mathrm{Gain}\)</span>。<span class="math inline">\(F\)</span>：体積の逆数と、保型形式 <span class="math inline">\(F\)</span>（<a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.4</a>）。<a class="ref" href="part-tools.html#part:tools">6</a> の、局所的な <span class="math inline">\(F(\varpi z)\)</span>（正規形）と <span class="math inline">\(F_{c,\phi}\)</span>（テータ関数のテイラー級数）。</p></li>
+<li><p><span class="math inline">\(G\)</span>：群 <span class="math inline">\(G_j\)</span> と、<a class="ref" href="part-C.html#part:C">14</a> の <span class="math inline">\(G(\vartheta)\)</span>（<a class="ref" href="sec-C-hecke.html#def:C-G">14.8.1</a>）。利得の和は <span class="math inline">\(\mathrm{Gain}\)</span>。<span class="math inline">\(F\)</span>：体積の逆数と、保型形式 <span class="math inline">\(F\)</span>（<a class="ref" href="sec-stage-spaces.html#sub:def:forms">5.2.5</a>）。<a class="ref" href="part-tools.html#part:tools">6</a> の、局所的な <span class="math inline">\(F(\varpi z)\)</span>（正規形）と <span class="math inline">\(F_{c,\phi}\)</span>（テータ関数のテイラー級数）。</p></li>
 <li><p><span class="math inline">\(\varpi\)</span>：<span class="math inline">\(p\)</span> の上の素元 <span class="math inline">\(\pi_p\)</span> の、決まった冪根（正規形。解釈 <a class="ref" href="sec-jet.html#int:sfin-birth">6.4.8</a>。定義 <a class="ref" href="sec-jet.html#def:predicted">6.4.5</a> の <span class="math inline">\(\varpi_p\)</span>）と、似た記号の別物 <span class="math inline">\(\varpi_{\mathrm{jet}}\)</span>（テータ関数のテイラー級数の変数の尺度。周期から決まる複素数。定義 <a class="ref" href="sec-jet.html#def:jetmatrix">6.4.1</a>）。<span class="math inline">\(v_p\)</span> と <span class="math inline">\(v(\pi_p)\)</span> は同じもの（<span class="math inline">\(\pi_p\)</span> の付値。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeNotation.lean#L94"><code>piPrimeValuation</code></a>）で、文書では <span class="math inline">\(v_p\)</span> と書く。<span class="math inline">\(I_p \subset I_p^{\circ}\)</span>（正の元だけ。違うのは <span class="math inline">\(p = d\)</span> の <span class="math inline">\(e = 0\)</span>）。</p></li>
-<li><p><span class="math inline">\(c\)</span>：共体積、臨界の組の重さ <span class="math inline">\(c(\tau)\)</span>（階数 <span class="math inline">\(1\)</span> の持ち上げの行の長さは <span class="math inline">\(c(\tau) - z\)</span>）、類 <span class="math inline">\(c \bmod q\)</span>、座標 <span class="math inline">\(\mathfrak{c}\)</span>。上の列の、高さ <span class="math inline">\(k\)</span> の列の本数は <span class="math inline">\(\kappa_{X,\tau}(k)\)</span> と書き、<span class="math inline">\(c(\tau)\)</span> とは書かない（解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">5.2.5</a>）。<span class="math inline">\(L\)</span>：<span class="math inline">\(L\)</span> 値だけ（誤差の量 <span class="math inline">\(u\log b\)</span> は <span class="math inline">\(\mathcal{L}\)</span>）。<span class="math inline">\(\Lambda\)</span>：フォン・マンゴルトの関数と、格子 <span class="math inline">\(\Lambda\)</span>（<a class="ref" href="sec-MI-tool.html#sec:MI-picture">4.2.3</a>）。</p></li>
+<li><p><span class="math inline">\(c\)</span>：共体積、臨界の組の重さ <span class="math inline">\(c(\tau)\)</span>（階数 <span class="math inline">\(1\)</span> の持ち上げの行の長さは <span class="math inline">\(c(\tau) - z\)</span>）、類 <span class="math inline">\(c \bmod q\)</span>、座標 <span class="math inline">\(\mathfrak{c}\)</span>。上の列の、高さ <span class="math inline">\(k\)</span> の列の本数は <span class="math inline">\(\kappa_{X,\tau}(k)\)</span> と書き、<span class="math inline">\(c(\tau)\)</span> とは書かない（解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-young-dict">5.2.6</a>）。<span class="math inline">\(L\)</span>：<span class="math inline">\(L\)</span> 値だけ（誤差の量 <span class="math inline">\(u\log b\)</span> は <span class="math inline">\(\mathcal{L}\)</span>）。<span class="math inline">\(\Lambda\)</span>：フォン・マンゴルトの関数と、格子 <span class="math inline">\(\Lambda\)</span>（<a class="ref" href="sec-MI-tool.html#sec:MI-picture">4.2.3</a>）。</p></li>
 </ul>
 <h4 id="用語の対応古い呼び名といまの呼び名">用語の対応：古い呼び名と、いまの呼び名</h4>
 
