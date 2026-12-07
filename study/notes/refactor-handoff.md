@@ -3391,6 +3391,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **署名の案に入れるもの**：(a) 四つの述語の書き方（名前を付けるか、条件を直に書くか。直に書いて読めるなら、名前は付けない）、(b) 段の定理の一覧（いまの名前 → 直した主張）、(c) まとめの定理、(d) `allowedLoss`・`localSourceModule`・`primeLossByKind`・`localSourceModuleAt` のうち、残すものと、使い手の数。文書（mainInequality.tex）に、種類の表を、この四つで書く（文書役が、署名が決まったら）。
 
+### B へ：格子のファイルの配置（2026-12-07。文書役。利用者の決定。B の案「09:28-B-2」のとおり）
+
+**配置は、案のとおり。動かしてよい。**
+
+- 段の 23 ファイルは、案の表の行き先（既存の主題のフォルダ）へ。書き込み・照合の 18 は、`AutomorphicTheory/ThetaLift/Grid/` と `KeyTheorems/ChainVolume/GridPaths/` へ。組み立ての 17 は、新しい二つのフォルダ `AutomorphicTheory/ThetaLift/PathPeriods/` と `KeyTheorems/ChainVolume/PeriodAssembly/` へ。`AuxiliaryForms/` は無くなる。
+- **書き込みと組み立ての側では、いまは、図の上の位置の言葉を名前に使ってよい**（利用者）。ファイルの名前の候補（`FirstColumnPeriodAssembly`・`TerminalRowPeriodAssembly`・`DiagonalLinePeriodTransfer`・`DiagonalPeriodAssembly`・`OffDiagonalPeriodTransfer`・`FirstToLastPeriodTransfer`・`BlockInsertionWeights`・`LiftCharacterNormRatios`）は、移動と同じ回で付けてよい（ファイルの名前は、動かす時に決まるので）。
+- **宣言の名前の直し（`turnRatio`・`lastPathLiftCoeff`・`gridLiftChar`・`GridCorner.low` など）は、別の回**。今回は、宣言の名前・主張・本文は変えない。
+- 案に書いてある、移す順に関わる依存（`diagonalLinePeriod` の二宣言を格子に依らない側へ、`triangleLevelFactor`・`edgeVacuumScale` の直の読み先、`LastPathData` の旧い import）は、移動の中で、案のとおりに。
+- 手順：道具 `move_modules.py` で、まとめて。全体のビルドは、できるだけ少ない回数で（段 → 書き込み → 組み立ての三回か、一回）。ほかのレーンの持ち場のファイルが import を替える必要が在る時は、import の行だけなので、監視が合流の写しで当てる。
+- 済んだら：段のファイル（23）の import の閉包に、格子の四つのフォルダが無いことを、機械で確かめて、報告に。層の向きを逆にする辺が増えていないことも。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
