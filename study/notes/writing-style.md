@@ -152,6 +152,38 @@
    - まだ揃っていない所の一覧は `notation-survey.md`。
 7. `endgame-grh.tex` で決めた付け替え（2026-12-05）：比 $\#\Phi_a/\#\Phi_b$ は $Q$。極の型の関数は $\mathcal{E}$、その変換は $\widehat{\mathcal{E}}$。留数の関数は $\mathrm{res}(s)$。箱は $\mathfrak{B}_{\beta,H}$。判定法と $d$ の選び方の、類は $d_0$。実軸の点は、実数の $s$。完備化は $\hat L(s,\chi)$、$\hat\zeta(s)$。塔の指数（主不等式の文書では $s$）は、字を出さずに書ける所は出さず、残る所は、節の頭で断る。
 
+9. **`grhProof.tex` で決めた付け替え（2026-12-07 夜。一つの字が二つの意味を持っていた 41 組を、章をまたいで調べて、利用者の了承の上で）。** 下の字は、全体で固定する。右の欄の字は、その意味に取ってあるので、左の意味には使わない。「$j$ 本目」の数え方（0 始まり・1 始まり）は、Lean の宣言に従う（数え方が変わる所で、一言断る）。当てなかった組（核の行列の尺度の添字、16 章の二つの群 $\bar{\mathsf G}$、16 章の $W$・$W^\flat$・$\rho_W$）は、次に触る時に。記録：`study/private/par/for-main/CROSS_FIX_STAGE4_20261207.md`。
+
+| 字 | 意味 | 避けた字 |
+|---|---|---|
+| $\mathfrak{Q}$ | ひねりの導手の素点の集合（$(\psi, \mathfrak{Q}) \in \mathrm{Tm}$、$q_\psi = \prod_{w \in \mathfrak{Q}}\mathrm{N}w$。Lean の欄は \texttt{Q}） | $Q$（比 $\#\Phi_a/\#\Phi_b$） |
+| $\tilde w$ | 補題 lem:rem の重さの関数（Lean の変数は \texttt{W}） | $W$（積公式の数） |
+| $\mathrm{bud}_p$ | 良いひねりの予算（$\pi_p = \mathrm{bud}_p\log p$） | $c_p$（補うベクトルの分母の指数） |
+| $\mathrm{lf}$ | $\bar{\mathsf G} \to G(Y_m)$ の持ち上げの写像（Lean の liftFirstBlockResidue） | $\lambda$（スケール）、$r$（階数） |
+| $\mathfrak{r}_p$ | $\lceil\log_pm\rceil$ | $r_p$（比の上界） |
+| $V^{\mathrm{aux}}_j$ | 補助の定値の空間（$\mathsf{u}_j : W_j \to V^{\mathrm{aux}}_j$） | $V_j$（ワイル加群） |
+| $\mathrm{hv}_j$ | 比較作用素の族の値（$L$ 値の積。Lean の heckeValueProd） | $\Gamma_j$（有理点の群） |
+| $\Phi'$ | 損の部品・衝突の和の引数の、$\Phi$ の部分集合 | $S$（符号 $(2m, m)$ の空間） |
+| $\mathcal{Y}_{\mathfrak l}$ | 例外の素数での、スケールしたヘッケ作用素 | $Y_j$（下の列の空間） |
+| $Z^{\mathrm{aux}}$ | 補うベクトルの、張る集合 | $Z(\psi)$（体積） |
+| $w^c$ | 有限素点 $w$ の共役 | $\bar w$（重さの幾何平均） |
+| $h$（窓） | 窓の補題の尺度（窓 $[h, h^2]$。Lean の変数は \texttt{t}） | $t$（$t = 5r$） |
+| $C_{\mathcal E}$ | 極の型の増え方の定数（Lean の \texttt{C}） | $C$（チョウラ・セルバーグ） |
+| $\mathfrak{a}$ | 算術級数の類（$\Psi(x;q,\mathfrak{a})$） | $\mathfrak{c}$（格子の座標） |
+| $\mathbf{c}$、$\Psi$、$\Psi'$ | $\mathrm{Ch}_\psi$ の元、$\mathrm{Ch}^{\mathrm w}_\psi$ の元、展開した係数（Lean はどれも \texttt{Ψ}） | — |
+| $\varkappa$ | 弱い係数の、係数の絶対値の和の対数（$\mathrm{Ch}^{\mathrm w}_\psi(\varkappa)$、$E_{\mathrm{chain}}(\varkappa)$） | $C$ |
+| $\mathrm{rib}$ | リベの誤差の関数（Lean の ribetError） | $\mathrm{err}$（損 $\mathrm{err}_p$） |
+| $\pi_{E,p}$ | $E$ の、$p$ の上の素元 | $\pi_p$（射影の分母の上界） |
+| $\mathrm{dv}_{p,j}(\Phi')$ | 一段の割り切れ方の指数（一般の $\mathrm{dv}_p$ と同じ字） | $D$（データ） |
+| $\mathrm{hp}_j$、$g_c$ | 下の列の核の結合調和多項式、類の代表 | $h$ |
+| $\mathsf{n}$ | $Y_0$ の基底の番号（$\varepsilon_j(\mathsf{n})$、$\varsigma_\tau(\mathsf{n})$） | $n$（族の本数、階数） |
+| $\ell_p$ | 素数ごとの余長 | $\mathrm{co}_\iota$ |
+| $\alpha$、$\delta'$、$c_p$、$c_{\mathrm{aux}}$ | 芯の補題（lem:MI-core）の無限素点の指数、指数の和の上界、分母（Lean は A・δ・g・G） | 格子の定理の $A$、$\delta$ |
+| $\mathsf{M}$ | 源の加群（一般の形） | $M = p_0p_1$ |
+| $\mathfrak{n}$ | 10 章の法の底（節の中だけ。Lean の \texttt{M}） | $M$ |
+| $\mu$、$\mu'$ | 定理 thm:jetsize の保型指標（重さ $e_\mu$、$e_{\mu'}$） | $a$、$b$ |
+| $n_{\mathrm{fr}}$ | $\varrho + 1$（枠のベクトルの本数。8・9・16 章） | $n$ |
+
 ## 8. 用語
 
 一つの用語には、一つの型を当てる。決めた名前（2026-12-01）：
