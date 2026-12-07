@@ -925,7 +925,7 @@ $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）�
 %% END 5T4F
 
 %% BLOCK id=HSCU kind=def topic=data
-%%   lean=Data,E,aPlaces,n,liftWeight,placeOfInt,offWeight,cast_offWeight basis=lean-statement collated=snap-20261205-1
+%%   lean=AdmissibleData,E,aPlaces,n,liftWeight,placeOfInt,offWeight,cast_offWeight basis=lean-statement collated=snap-20261205-1
 \begin{definition}[数と体]\label{def:data}
 \leanhead{\lean{AdmissibleData}、\lean{AdmissibleData.E}、\lean{gain}、\lean{AdmissibleData.n}、\lean{AdmissibleData.liftWeight}、\lean{AdmissibleData.placeOfInt}}{MainProof/Data/Defs.lean:61、MainProof/Data/Defs.lean:170、MainProof/Data/PrimeLosses.lean:985、MainProof/Data/Defs.lean:214、MainProof/Data/Defs.lean:243、MainProof/Data/Defs.lean:210}
 \textbf{パラメータ $P$}（先に固定する）：素数 $d$、虚二次体 $K = \mathbb{Q}(\sqrt{-d})$、その二次指標 $\chi_K$、自然数 $q_0$。
@@ -1004,7 +1004,7 @@ $b$ & $b$ の素点での、\textbf{重さ}。ほかの素点の重さは $a/x_1
 %% END ZBCK
 
 %% BLOCK id=B31V kind=def topic=special-primes-def
-%%   lean=Data,logLevelMin,piNPlaces,offPrimeLevelIndex,exists_prime_pair_norm basis=lean-statement collated=snap-20261205-1
+%%   lean=AdmissibleData,logLevelMin,piNPlaces,offPrimeLevelIndex,exists_prime_pair_norm basis=lean-statement collated=snap-20261205-1
 \begin{definition}[三つの素数と、その条件]\label{def:MI-primes}
 \leanhead{\lean{AdmissibleData}、\lean{Parameters.logLevelMin}、\lean{gluedPairLiftWeightSum}、\lean{Selmer.offPrimeLevelIndex}、\lean{exists_prime_pair_norm}}{MainProof/Data/Defs.lean:57、NumberTheory/CyclotomicTower/Setting/Parameters/SparsePlacesAndLevelBounds.lean:32、MainProof/Data/GeneratorPlaces.lean:20、KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean:30、NumberTheory/CyclotomicTower/Setting/Parameters/PrimeWindowNorms.lean:259}
 データ $D$ は、次のものを持つ（選ぶもの。定義~\ref{def:data} の表の最後の行）。$q_2 = (q_0d)^{s + 6}$。
@@ -6641,10 +6641,10 @@ $p_N$ & $\mathrm{err}_{p_N} \le 2\,m\,f\,b$（\lean{levelPrimeLoss_mul_log_le} �
 %% END NN19
 
 %% BLOCK id=D5T3 kind=interp role=main topic=ab-local-module
-%%   lean=localSourceModule,exists_ramifiedSourceCoordinates_at_ordinaryPrime,exists_ramifiedSourceCoordinates_at_exceptionalPrime,exists_ramifiedSourceCoordinates_at_levelPrime,upIntegralExponent
+%%   lean=localSourceModule,exists_ramifiedSourceCoordinates_at_ordinarySmallNonsplitPrime,exists_ramifiedSourceCoordinates_at_remainingPrime,exists_ramifiedSourceCoordinates_at_exceptionalPrime,exists_ramifiedSourceCoordinates_at_levelPrime,upIntegralExponent
 %%   basis=reading
 \begin{interpretation}[素数ごとの加群]\label{thm:localmodule}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{AdmissibleData.localSourceModule}、\lean{AdmissibleData.exists_ramifiedSourceCoordinates_at_ordinaryPrime}、\lean{AdmissibleData.exists_ramifiedSourceCoordinates_at_exceptionalPrime}、\lean{AdmissibleData.exists_ramifiedSourceCoordinates_at_levelPrime}、\lean{AdmissibleData.upIntegralExponent}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{AdmissibleData.localSourceModule}、\lean{AdmissibleData.exists_ramifiedSourceCoordinates_at_ordinarySmallNonsplitPrime}、\lean{AdmissibleData.exists_ramifiedSourceCoordinates_at_remainingPrime}、\lean{AdmissibleData.exists_ramifiedSourceCoordinates_at_exceptionalPrime}、\lean{AdmissibleData.exists_ramifiedSourceCoordinates_at_levelPrime}、\lean{AdmissibleData.upIntegralExponent}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
 
 素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\mathcal{O}_\iota$ 部分加群 $S_p \subset \mathcal{A}_X$ が（定義として）決まっていて、次が成り立つ（Lean では、三つの宣言）。
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -9447,7 +9447,7 @@ $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_
 %% BLOCK id=BYHQ kind=prose role=main topic=cf-twist-conditions
 %%   lean=exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,normalizedHeckeValueReciprocal,norm_padic_det_compressToRange_le,isComparisonOperatorFamily_comparisonOperatorAt,normalizedMainPairReciprocal
 %%   basis=lean-statement
-\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{$\iota$ での大きさを抑える}所だけである。正則な族の条件は四つ（定義~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
+\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{$\iota$ での大きさを抑える}所だけである。正則な族の条件は四つ（解釈~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.22\linewidth}p{0.4\linewidth}p{0.3\linewidth}@{}}
@@ -9771,9 +9771,9 @@ $\Theta_1$ は単射（補題~\ref{lem:C-inj}）なので $W \ne 0$。$W$ は、
 \subsection{良いひねりの族（良いひねりのまとまりの出口）}\label{sec:C-goodtwists}
 
 %% BLOCK id=X1T3 kind=remark role=pointer topic=gt-good-twists
-%%   lean=HasInverseRatioBoundAt,HasProjectionAndPairingBounds,HasPrimewiseTwistBounds,projectionDenominatorValuationBudget,projectionDenominatorLogBudget,IsIntegralAndWeylNormSqLe,exists_twist_with_inverseRatio_projection_and_pairing_bounds
+%%   lean=HasInverseRatioBoundAt,HasProjectionAndPairingBounds,projectionDenominatorValuationBudget,projectionDenominatorLogBudget,IsIntegralAndWeylNormSqLe,exists_twist_with_inverseRatio_projection_and_pairing_bounds
 %%   basis=lean-statement
-\noindent\textbf{名前について。}この章の述語と数の、Lean の名前と、この文書の言葉との対応は：「比が小さい」$=$ \lean{ClassField.MFoldTwist.HasInverseRatioBoundAt}（導手が $p$ と素で、比の逆数が上界以下）、「分母が小さい」$=$ \lean{HasProjectionAndPairingBounds}（射影と、主な組との内積の上界）、「正則な族」$=$ \lean{HasPrimewiseTwistBounds}（素数ごとのひねりの上界）、射影の分母の上界 $c_p$ $=$ \lean{projectionDenominatorValuationBudget}、予算 $\mathcal{B}$ $=$ \lean{projectionDenominatorLogBudget}、短い形式 $=$ \lean{IsIntegralAndWeylNormSqLe}。存在定理の名前 \lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds} は、そのままである。
+\noindent\textbf{名前について。}この章の述語と数の、Lean の名前と、この文書の言葉との対応は：「比が小さい」$=$ \lean{ClassField.MFoldTwist.HasInverseRatioBoundAt}（導手が $p$ と素で、比の逆数が上界以下）、「分母が小さい」$=$ \lean{HasProjectionAndPairingBounds}（射影と、主な組との内積の上界）、「正則な族」は、いまの Lean に述語が無い（解釈~\ref{def:C-regular}）、射影の分母の上界 $c_p$ $=$ \lean{projectionDenominatorValuationBudget}、予算 $\mathcal{B}$ $=$ \lean{projectionDenominatorLogBudget}、短い形式 $=$ \lean{IsIntegralAndWeylNormSqLe}。存在定理の名前 \lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds} は、そのままである。
 %% END X1T3
 
 %% BLOCK id=K3XQ kind=link topic=guide
@@ -9970,28 +9970,29 @@ $S_{\mathrm{GL}}$、$S_\rho$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付�
 \noindent\textbf{Lean のファイル}：\src{KeyTheorems/GoodTwists/RegularFamily/Statement.lean}、\src{MainProof/LowerBound/RegularFamilyExistence/PointwiseTwistBounds.lean}、\src{MainProof/Data/RegularTwistBounds.lean}、\src{KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean}。
 %% END 0P6F
 
-%% BLOCK id=YN92 kind=def topic=gt-regular-family
-%%   lean=HasPrimewiseTwistBounds,HasProjectionAndPairingBounds
-%%   basis=lean-statement collated=snap-20261207-4
-\begin{definition}[正則な族]\label{def:C-regular}
-\leanhead{\lean{HasPrimewiseTwistBounds}、\lean{HasProjectionAndPairingBounds}}{KeyTheorems/GoodTwists/RegularFamily/Statement.lean:45、KeyTheorems/GoodTwists/RegularFamily/Statement.lean:23}
+%% BLOCK id=YN92 kind=interp role=main topic=gt-regular-family
+%%   lean=HasProjectionAndPairingBounds
+%%   basis=lean-statement collated=snap-20261207-5
+\begin{interpretation}[正則な族（この文書の言い方）]\label{def:C-regular}
+（いまの Lean に、この述語の定義は無い。以前の \texttt{HasPrimewiseTwistBounds} は、印 \texttt{snap-20261207-5} で消えた。Lean の定理は、ひねりの族 $\iota \mapsto \xi_\iota$ と、下の (1)・(2) に当たる $\iota$ ごとの条件を、直に仮定に取る。(2) の条件は \lean{HasProjectionAndPairingBounds}。この文書では、二つの条件をまとめて言う時に、この言葉を使う。）
+
 素数ごとの実数 $\rho = (\rho_p)_p$、$\pi = (\pi_p)_p$、$d = (d_p)_p$ を取る。$\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$（素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとに一つ）が、\textbf{$(\rho, \pi, d)$ について正則}とは、次の二つが成り立つことである。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item すべての $\iota$ で、$\xi_\iota$ は、$\iota$ で、比が $\rho_p$ 以下（定義~\ref{def:C-smallratios}）。
 \item すべての $\iota$ と $1 \le j \le m$ について、$\iota$、$\xi_\iota^{\,j}$、$j$ で、分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。
 \end{enumerate}
-\end{definition}
+\end{interpretation}
 %% END YN92
-%% BLOCK id=4FBW kind=remark role=main topic=gt-regular-family
+%% BLOCK id=4FBW kind=remark role=summary topic=gt-regular-family
 %%   basis=lean-statement
 条件は、どちらも、$\iota$ ごと（局所）である。素数についての和は、族の条件には入っていない。
 %% END 4FBW
 
 %% BLOCK id=Q1FS kind=thm topic=gt-good-twists
-%%   lean=exists_twist_with_inverseRatio_projection_and_pairing_bounds,HasRegularProjectionAndPairingBoundsAt,exists_iff_pointwise
+%%   lean=exists_twist_with_inverseRatio_projection_and_pairing_bounds,HasRegularProjectionAndPairingBoundsAt
 %%   basis=lean-statement collated=snap-20261207-4
 \begin{theorem}[良いひねりの存在（$\iota$ ごと）]\label{thm:C-goodtwists}
-\leanhead{\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}、\lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt}、\lean{ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise}}{MainProof/LowerBound/RegularFamilyExistence/PointwiseTwistBounds.lean、MainProof/Data/RegularTwistBounds.lean:43、KeyTheorems/GoodTwists/RegularFamily/Statement.lean}
+\leanhead{\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}、\lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt}}{MainProof/LowerBound/RegularFamilyExistence/PointwiseTwistBounds.lean、MainProof/Data/RegularTwistBounds.lean:43}
 $(\rho_p)$、$(\pi_p)$、$(d_p)$ を、定義~\ref{def:C-localexp} の数とする。素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\xi \in \mathrm{Tw}^{(m)}$ で、次の二つを満たすものがある。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\xi$ は、$\iota$ で、比が $\rho_p$ 以下（定義~\ref{def:C-smallratios}。$p \nmid q_\xi$ を含む）。
@@ -10000,9 +10001,9 @@ $(\rho_p)$、$(\pi_p)$、$(d_p)$ を、定義~\ref{def:C-localexp} の数とす�
 \end{theorem}
 %% END Q1FS
 %% BLOCK id=NBV0 kind=remark role=summary topic=gt-good-twists,gt-regular-family
-%%   lean=exists_iff_pointwise,HasRegularProjectionAndPairingBoundsAt,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds
+%%   lean=HasRegularProjectionAndPairingBoundsAt,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds
 %%   basis=lean-statement
-\noindent 定理は、$\iota$ を一つ決めた形で述べてある。正則な族（定義~\ref{def:C-regular}）が存在することは、これと同値である：$\iota$ ごとに $\tau$ を一つ選べば族になり、族からは、$\xi_\iota$ が取れる（\lean{ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise}）。(2) の条件は、Lean では、$\iota$・ひねり・$j$ を引数にした一つの名前 \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt} で、体積の側の出口（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。\ref{sec:stateC}）の仮定にも、同じ名前で現れる。
+\noindent 定理は、$\iota$ を一つ決めた形で述べてある。正則な族（解釈~\ref{def:C-regular}）が在ることは、これと同じことである：$\iota$ ごとに $\xi$ を一つ選べば族になり、族からは、$\xi_\iota$ が取れる（以前の Lean には、この同値の補題が在った。述語と一緒に、印 \texttt{snap-20261207-5} で消えた）。(2) の条件は、Lean では、$\iota$・ひねり・$j$ を引数にした一つの名前 \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt} で、体積の側の出口（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。\ref{sec:stateC}）の仮定にも、同じ名前で現れる。
 %% END NBV0
 
 %% BLOCK id=3CK5 kind=thm topic=gt-prime-sums
