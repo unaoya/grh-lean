@@ -7,14 +7,14 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-seesaw.html">13 反復持ち上げと、シーソー恒等式</a></div>
 <h2 id="sec:chain"><span class="secno" data-lv="1">13.1</span> 上の列の反復持ち上げ（二つの証明に共通）</h2>
 <p><span class="anchor"></span></p>
-<p>指標とひねりの集合 <span class="math inline">\(\mathrm{Tm}\)</span>、<span class="math inline">\(\mathrm{Tw}^{(1)}\)</span>、<span class="math inline">\(\mathrm{Tw}^{(m)}\)</span> と冪は定義 <a class="ref" href="sec-six-claims.html#def:twists">7.3.17</a>（<a class="ref" href="part-claims.html#part:claims">7</a>）、上の列の反復持ち上げ <span class="math inline">\(\Theta^X_\Psi\)</span> と係数（条件つきの係数、弱い係数 <span class="math inline">\(\mathrm{Ch}^{\mathrm{w}}_\psi\)</span>）は <a class="ref" href="sec-lifts-data.html#sec:lifts-data">6.3</a>（<a class="ref" href="part-tools.html#part:tools">6</a>）に在る。</p>
+<p>指標とひねりの集合 <span class="math inline">\(\mathrm{Tm}\)</span>、<span class="math inline">\(\mathrm{Tw}^{(1)}\)</span>、<span class="math inline">\(\mathrm{Tw}^{(m)}\)</span> と冪は定義 <a class="ref" href="sec-six-claims.html#def:twists">7.3.1</a>（<a class="ref" href="part-claims.html#part:claims">7</a>）、上の列の反復持ち上げ <span class="math inline">\(\Theta^X_\Psi\)</span> と係数（条件つきの係数、弱い係数 <span class="math inline">\(\mathrm{Ch}^{\mathrm{w}}_\psi\)</span>）は <a class="ref" href="sec-lifts-data.html#sec:lifts-data">6.3</a>（<a class="ref" href="part-tools.html#part:tools">6</a>）に在る。</p>
 <p>上の列 <span class="math inline">\(X_0 \to X_1 \to \cdots \to X_m\)</span> に沿った反復持ち上げの、値の表示と、その証明を置く。二つの定理の証明は、どちらも、ここから始まる。この節の中身は、<strong>上の列だけ</strong>で述べられる：下の列も、ポアンカレ写像も、シーソー恒等式も出てこない。</p>
 <div class="figure-block">
 <p><div class="figure"><img src="fig-f92505e09358.svg" alt="図"></div></p>
 <p class="caption">図 7：サブゴールの舞台。どの空間も定値である。</p>
 <p><span class="anchor" id="fig:upper"></span></p>
 </div>
-<h3 id="zztok4352zz-値の有限和の表示"><span class="secno" data-lv="2">13.1.1</span> 値の有限和の表示</h3>
+<h3 id="zztok4637zz-値の有限和の表示"><span class="secno" data-lv="2">13.1.1</span> 値の有限和の表示</h3>
 <p><span class="anchor" id="sec:part1"></span><span class="anchor" id="sec:chaindef"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/LevelForms.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/LiftChains.lean</span>。</p>
 <div class="env thm" data-num="13.1.1" id="thm:sum-general"><p class="env-head"><span class="env-name">定理 13.1.1</span><span class="env-title">（値は、核の行列の積の、類についての有限和（一般の形））</span></p>
@@ -36,7 +36,7 @@
 <p> （定理 <a class="ref" href="#thm:sum-general">13.1.1</a> を、<span class="math inline">\(k_j\)</span> を上の列の核、<span class="math inline">\(K_j\)</span> を上の列のレベル、<span class="math inline">\(s = \mathrm{supp}\,\Psi\)</span>、<span class="math inline">\(L_{\mathbf{x}} = \Psi(\mathbf{x})\cdot\mathrm{id}\)</span>、<span class="math inline">\(\Phi_{\mathbf{x},j} = \phi_{\mathbf{x},j}\)</span> で使った形。レベルについての仮定は、データから出る。この当てはめの形の宣言は、Lean に無い。）</p>
 <p><span class="math inline">\(\Psi \in \mathbb{C}^{(\mathrm{Tr})}\)</span> が解釈 <a class="ref" href="sec-lifts-data.html#sub:def:weak">6.3.6</a> の (d) を満たすとする。<span class="math inline">\(\varphi \in \mathcal{A}_X\)</span>、<span class="math inline">\(g_m \in G_m\)</span> について <span class="math display">\[\begin{aligned}
   (\Theta^X_\Psi\varphi)(g_m) &amp;\;=\; \sum_{(c_0, \dots, c_{m-1}) \in \prod_{j&lt;m}\mathrm{Cl}_j}\ \sum_{\mathbf{x} \in \mathrm{Tr}}\Psi(\mathbf{x}) \\
-  &amp;\qquad\cdot \mathcal{J}_{m-1}\bigl(\omega(g_{c_{m-1}}, g_{c_m})\,\phi_{\mathbf{x},m-1}\bigr)\cdots \mathcal{J}_0\bigl(\omega(g_{c_0}, g_{c_1})\,\phi_{\mathbf{x},0}\bigr)\,\varphi(g_{c_0}),\end{aligned}\]</span> <span class="math inline">\(\mathcal{J}_j(\cdot)\)</span> は定義 <a class="ref" href="sec-lift-jet.html#sub:def:classes">6.2.2</a> (2) の行列（<span class="math inline">\(g_{c_m} = g_m\)</span> と読む）。</p>
+  &amp;\qquad\cdot \mathcal{J}_{m-1}\bigl(\omega(g_{c_{m-1}}, g_{c_m})\,\phi_{\mathbf{x},m-1}\bigr)\cdots \mathcal{J}_0\bigl(\omega(g_{c_0}, g_{c_1})\,\phi_{\mathbf{x},0}\bigr)\,\varphi(g_{c_0}),\end{aligned}\]</span> <span class="math inline">\(\mathcal{J}_j(\cdot)\)</span> は定義 <a class="ref" href="sec-lift-jet.html#sub:def:classes">6.2.4</a> (2) の行列（<span class="math inline">\(g_{c_m} = g_m\)</span> と読む）。</p>
 </div>
 <div class="env ex" data-num="13.1.3"><p class="env-head"><span class="env-name">解釈 13.1.3</span><span class="env-title">（書いていて分かったこと（上の列））</span></p>
 <ul>

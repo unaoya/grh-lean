@@ -7,8 +7,8 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-main-to-rh.html">3 主不等式から、リーマン予想へ</a></div>
 <h2 id="sec:depends"><span class="secno" data-lv="1">3.8</span> 何に依るか</h2>
 <p><span class="anchor"></span></p>
-<p>この節では、最後の定理（定理 <a class="ref" href="sec-nonvanishing-rh.html#thm:grh">3.7.2</a> と、その系のリーマン予想）が、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.2.2</a>）の外で何に依るかを、照合の版について、まとめる。入力ごとの、既知かどうかと文献は、それぞれの所の「素性」に書いた。ここでは、一覧にし、<span class="math inline">\(L\)</span> 関数の非零性について、どの点での事実を使うかを、Lean の証明を読み、依存をたどって確かめた結果を書く。</p>
-<h3 id="zztok732zz-使った事実の一覧"><span class="secno" data-lv="2">3.8.1</span> 使った事実の一覧</h3>
+<p>この節では、最後の定理（定理 <a class="ref" href="sec-nonvanishing-rh.html#thm:grh">3.7.2</a> と、その系のリーマン予想）が、主不等式（定理 <a class="ref" href="sec-setting-MI.html#thm:star">2.2.2</a>）の外で何に依るかを、照合の版について、まとめる。入力ごとの、既知かどうかと文献は、それぞれの所の「素性」に書いた。ここでは、一覧にし、<span class="math inline">\(L\)</span> 関数の非零性について、どの点での事実を使うかを、Lean の証明を読み、依存をたどって確かめた結果を書く。</p>
+<h3 id="zztok781zz-使った事実の一覧"><span class="secno" data-lv="2">3.8.1</span> 使った事実の一覧</h3>
 <p>「注釈」の欄は、Lean のファイルの注釈「Relation to the literature」の言い方と、それが挙げる文献で（Lean の注釈による）、既知の結果かどうかを、この文書で判定したものではない。MV は Montgomery–Vaughan, <em>Multiplicative Number Theory I</em>, 2007。「主題別」は、Lib・New のどちらでもない、主題のフォルダ（<span class="src">NumberTheory/ClassField/</span> など）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:89%;">
@@ -29,7 +29,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">主不等式</td>
-<td style="text-align: left;">系 <a class="ref" href="sec-rem-words.html#cor:Rx">3.2.8</a></td>
+<td style="text-align: left;">系 <a class="ref" href="sec-rem-words.html#cor:Rx">3.2.9</a></td>
 <td style="text-align: left;">主不等式の証明（<a class="ref" href="part-assembly.html#part:assembly">4</a>〜<a class="ref" href="part-design.html#part:design">9</a>、<a class="ref" href="sec-MI-ground.html#sec:MI-ground">11</a>〜<a class="ref" href="part-aux.html#part:aux">19</a>）</td>
 <td style="text-align: left;">New</td>
 </tr>
@@ -138,8 +138,8 @@
 </tbody>
 </table></div>
 </div>
-<p><strong>使わないもの。</strong>最後の定理は、算術級数の素数定理（ジーゲル–ウォルフィッツの形。平滑化した剰余 <span class="math inline">\(|R_{d,q}(y)|\)</span> が <span class="math inline">\(\log y\)</span> のどの負の冪でも抑えられる、という形）も、それを示すタウバー型の定理（零点の無い領域から誤差項へ）も、古典的な零点の無い領域も、<span class="math inline">\(L\)</span> 関数の増え方の評価も、使わない。Lean にも、これらの宣言は無く、剰余が <span class="math inline">\(0\)</span> に近づくこと（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）の定理も無い（解釈 <a class="ref" href="s-1-2.html#int:R-tail">1.2.9</a> の後の注意）。遠い点の剰余は、素数定理の代わりに、窓の補題（補題 <a class="ref" href="sec-inputs-data-window.html#lem:window">3.3.5</a>）で片づける。<span class="math inline">\(\operatorname{Re}s\ge1\)</span> での非零性を、どの点で使うかは、<a class="ref" href="#sec:nonvanishing-points">3.8.2</a>（宣言は <span class="src">NumberTheory/DirichletL/EntireLFunction.lean</span>）。消した宣言の数と名前は、付録 <a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>。</p>
-<h3 id="zztok758zz-l-関数の非零性どの点で使うか"><span class="secno" data-lv="2">3.8.2</span> <span class="math inline">\(L\)</span> 関数の非零性：どの点で使うか</h3>
+<p><strong>使わないもの。</strong>最後の定理は、算術級数の素数定理（ジーゲル–ウォルフィッツの形。平滑化した剰余 <span class="math inline">\(|R_{d,q}(y)|\)</span> が <span class="math inline">\(\log y\)</span> のどの負の冪でも抑えられる、という形）も、それを示すタウバー型の定理（零点の無い領域から誤差項へ）も、古典的な零点の無い領域も、<span class="math inline">\(L\)</span> 関数の増え方の評価も、使わない。Lean にも、これらの宣言は無く、剰余が <span class="math inline">\(0\)</span> に近づくこと（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）の定理も無い（解釈 <a class="ref" href="sec-error-alpoge.html#int:R-tail">1.2.9</a> の後の注意）。遠い点の剰余は、素数定理の代わりに、窓の補題（補題 <a class="ref" href="sec-inputs-data-window.html#lem:window">3.3.5</a>）で片づける。<span class="math inline">\(\operatorname{Re}s\ge1\)</span> での非零性を、どの点で使うかは、<a class="ref" href="#sec:nonvanishing-points">3.8.2</a>（宣言は <span class="src">NumberTheory/DirichletL/EntireLFunction.lean</span>）。</p>
+<h3 id="zztok806zz-l-関数の非零性どの点で使うか"><span class="secno" data-lv="2">3.8.2</span> <span class="math inline">\(L\)</span> 関数の非零性：どの点で使うか</h3>
 <p><span class="anchor" id="sec:nonvanishing-points"></span></p>
 <p><span class="math inline">\(L\)</span> 関数の非零性の事実を、弱い方から三つに分ける（書き手の知識による標準の整理。この文書では、Lean でも文献でも確かめていない）。</p>
 <ul>
@@ -223,7 +223,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>DirichletCharacter.LFunction_apply_one_ne_zero</code>（Mathlib）</td>
-<td style="text-align: left;"><span class="math inline">\(s=1\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L104"><code>entireL_one_ne_zero</code></a> と、定理 <a class="ref" href="sec-nonvanishing-rh.html#thm:goal">3.7.1</a> の (0) が引く</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/EntireLFunction.lean#L104"><code>entireL_one_ne_zero</code></a> と、定理 <a class="ref" href="sec-nonvanishing-rh.html#thm:goal">3.7.1</a> の証明の段 1 が引く</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux’</code>（Mathlib）</td>
@@ -240,7 +240,7 @@
 </tbody>
 </table></div>
 </div>
-<p>上の表の、二行めから四行めの三つの Mathlib の補題は、Mathlib のディリクレの定理（<code>not_summable_residueClass_prime_div</code>。<span class="math inline">\(d\)</span> の選び方が引く。主不等式の側からも届く）の証明の中に在る。ゼータの <code>riemannZeta_ne_zero_of_one_le_re</code> は、どちらの定理からも届かない。<strong>プロジェクトの中のソースで、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の全体の非零性の定理（Mathlib の <code>LFunction_ne_zero_of_one_le_re</code>）を直に引く所は、無い</strong>（ソースを <code>grep</code> した。主不等式の側の <span class="src">GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean#L156"><code>Selmer.OddPart.LFunction_neg_nat_eq_zero_iff</code></a> の証明は、点 <span class="math inline">\(s=1+n\)</span>（<span class="math inline">\(n\ge1\)</span>。<span class="math inline">\(\operatorname{Re}s&gt;1\)</span>）で、<span class="math inline">\(L\)</span> 級数の非零性（Mathlib の <code>LSeries_ne_zero_of_one_lt_re</code>）を引く。経緯は付録 <a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>）。残るのは、上の Mathlib の補題を通した、間接の依存だけである。名前を依存から消すには、<span class="math inline">\(L(1,\chi)\ne0\)</span> と、類の上の <span class="math inline">\(\sum\log p/p\)</span> の発散を、自前で示し直すことになる。Mathlib を先に使う方針（自前の定義・証明を増やさない）に反するので、勧めない。</p>
+<p>上の表の、二行めから四行めの三つの Mathlib の補題は、Mathlib のディリクレの定理（<code>not_summable_residueClass_prime_div</code>。<span class="math inline">\(d\)</span> の選び方が引く。主不等式の側からも届く）の証明の中に在る。ゼータの <code>riemannZeta_ne_zero_of_one_le_re</code> は、どちらの定理からも届かない。<strong>プロジェクトの中のソースで、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の全体の非零性の定理（Mathlib の <code>LFunction_ne_zero_of_one_le_re</code>）を直に引く所は、無い</strong>（ソースを <code>grep</code> した。主不等式の側の <span class="src">GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean#L156"><code>Selmer.OddPart.LFunction_neg_nat_eq_zero_iff</code></a> の証明は、点 <span class="math inline">\(s=1+n\)</span>（<span class="math inline">\(n\ge1\)</span>。<span class="math inline">\(\operatorname{Re}s&gt;1\)</span>）で、<span class="math inline">\(L\)</span> 級数の非零性（Mathlib の <code>LSeries_ne_zero_of_one_lt_re</code>）を引く）。残るのは、上の Mathlib の補題を通した、間接の依存だけである。名前を依存から消すには、<span class="math inline">\(L(1,\chi)\ne0\)</span> と、類の上の <span class="math inline">\(\sum\log p/p\)</span> の発散を、自前で示し直すことになる。Mathlib を先に使う方針（自前の定義・証明を増やさない）に反するので、勧めない。</p>
 </div>
 <div class="env ex" data-num="3.8.2" id="int:no-line-needed"><p class="env-head"><span class="env-name">解釈 3.8.2</span><span class="env-title">（判定法に、直線の上の非零性が要らない理由）</span></p>
 <p> （見立て。Lean で確かめた事実は、上の表のとおりで、ここは、その読み。）</p>
