@@ -134,17 +134,11 @@
 </div>
 <h3 id="zztok233zz-残りの欄と一覧"><span class="secno" data-lv="2">2.1.5</span> 残りの欄と、一覧</h3>
 <p><span class="anchor" id="sec:data-rest"></span></p>
-<div class="env ex" data-num="2.1.12"><p class="env-head"><span class="env-name">注意 2.1.12</span><span class="env-title">（残りの欄）</span></p>
-<p>Lean の構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a> には、ほかに、次の欄が在る。主不等式の証明だけが使うので、定義は、章 <a class="ref" href="part-stage.html#part:stage">5</a> に置く。主不等式より後の章では、データの存在の話（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a> と、<a class="ref" href="sec-app-exists.html#sec:app-exists">9.7</a>）で、名前だけ出てくる。</p>
-<ul>
-<li><p>階数 <span class="math inline">\(r\)</span> と、それから決まる間隔 <span class="math inline">\(\Delta\)</span>、持ち上げの重さ <span class="math inline">\(w_j\)</span>（定義 <a class="ref" href="sec-stage-spaces.html#def:gap-weights">5.2.1</a>）。</p></li>
-<li><p><span class="math inline">\(\Phi_b\)</span> が疎であるという条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/SparsePlacesAndLevelBounds.lean#L22"><code>Parameters.IsSparse</code></a>。定義 <a class="ref" href="sec-stage-spaces.html#def:gap-weights">5.2.1</a>）。</p></li>
-<li><p>三つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span> と、整数 <span class="math inline">\(\pi_M \in \mathcal{O}_K\)</span>、<span class="math inline">\(\pi_N \in \mathcal{O}_E\)</span>（定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.1</a>）。</p></li>
-</ul>
-<p>何が自由で、何が決まるかは、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">8.6.1</a>（<a class="ref" href="sec-MI-scales.html#sec:MI-scales">8.6</a>）。</p>
+<div class="env ex" data-num="2.1.12" id="rem:data-rest"><p class="env-head"><span class="env-name">注意 2.1.12</span><span class="env-title">（残りの欄）</span></p>
+<p> Lean の構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a> には、ほかに、階数 <span class="math inline">\(r\)</span>（間隔 <span class="math inline">\(\Delta\)</span>、持ち上げの重さ <span class="math inline">\(w_j\)</span>、<span class="math inline">\(\Phi_b\)</span> が疎である条件 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/CyclotomicTower/Setting/Parameters/SparsePlacesAndLevelBounds.lean#L22"><code>Parameters.IsSparse</code></a>）と、三つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span>、整数 <span class="math inline">\(\pi_M \in \mathcal{O}_K\)</span>、<span class="math inline">\(\pi_N \in \mathcal{O}_E\)</span> の欄が在る。主不等式の証明だけが使うので、定義は <a class="ref" href="sec-stage-data.html#sec:stage-data">5.1</a>（定義 <a class="ref" href="sec-stage-data.html#def:gap-weights">5.1.1</a>、<a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.2</a>）。主不等式より後の章では、データの存在の話（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a> と、<a class="ref" href="sec-app-exists.html#sec:app-exists">9.7</a>）で、名前だけ出てくる。何が自由で、何が決まるかは、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">8.6.1</a>（<a class="ref" href="sec-MI-scales.html#sec:MI-scales">8.6</a>）。</p>
 </div>
-<div class="env def" data-num="2.1.13"><p class="env-head"><span class="env-name">定義 2.1.13</span><span class="env-title">（許容されるデータ）</span></p>
-<p><span class="anchor" id="def:data"></span><span class="anchor" id="def:data-used"></span></p>
+<div class="env def" data-num="2.1.13" id="def:data"><p class="env-head"><span class="env-name">定義 2.1.13</span><span class="env-title">（許容されるデータ）</span></p>
+<p><span class="anchor" id="def:data-used"></span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/Defs.lean#L61"><code>AdmissibleData</code></a><br>Lean の場所：<span class="src">MainProof/Data/Defs.lean:67</span></p>
 <p>パラメータ <span class="math inline">\(P\)</span> の<strong>許容されるデータ</strong> <span class="math inline">\(D\)</span> とは、次の表の「選ぶもの」の組で、表の定義に在る条件を満たすものである。「決まるもの」は、それから決まる。データの存在は、別の定理である（命題 <a class="ref" href="sec-inputs-data-window.html#prop:exists">3.2.1</a>）。ここでは、与えられたものとする。</p>
 <div class="center">
@@ -185,12 +179,12 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(r\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(k\)</span>、<span class="math inline">\(\varrho\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(n_j\)</span>、<span class="math inline">\(\Delta\)</span>、<span class="math inline">\(w_j\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stage-spaces.html#def:gap-weights">5.2.1</a>、<a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.2</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stage-data.html#def:gap-weights">5.1.1</a>、<a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.1</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span>、<span class="math inline">\(\pi_M\)</span>、<span class="math inline">\(\pi_N\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(M = p_0p_1\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stage-data.html#def:MI-primes">5.1.2</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -215,7 +209,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(m\)</span></td>
-<td style="text-align: left;">テータ持ち上げの本数。同時に、<span class="math inline">\(Y_0\)</span> の形を決める数（<span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1\)</span>、<span class="math inline">\(Y_0\)</span> の負の方向は <span class="math inline">\(m/2\)</span> 個。定義 <a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.2</a>、解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-m-signs">5.2.3</a>）</td>
+<td style="text-align: left;">テータ持ち上げの本数。同時に、<span class="math inline">\(Y_0\)</span> の形を決める数（<span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1\)</span>、<span class="math inline">\(Y_0\)</span> の負の方向は <span class="math inline">\(m/2\)</span> 個。定義 <a class="ref" href="sec-stage-spaces.html#def:MI-spaces">5.2.1</a>、解釈 <a class="ref" href="sec-stage-spaces.html#int:MI-m-signs">5.2.2</a>）</td>
 <td style="text-align: left;">源 <span class="math inline">\(X_0\)</span> と目標 <span class="math inline">\(Y_0\)</span> の次元の差。主不等式の左辺の係数。ポアンカレ写像の形の数 <span class="math inline">\(\varrho\)</span>。<span class="math inline">\(p_N\)</span> の大きさ（<span class="math inline">\(\log p_N \propto m\)</span>）</td>
 </tr>
 <tr class="even">

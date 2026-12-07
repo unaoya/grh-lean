@@ -26,7 +26,7 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(V\)</span>、<span class="math inline">\(\mathrm{dim}\)</span></td>
 <td style="text-align: left;">目標の保型形式の空間 <span class="math inline">\(\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span>、<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stage-spaces.html#def:target">5.2.9</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stage-spaces.html#def:target">5.2.6</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Tw}\)</span></td>
@@ -50,8 +50,8 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\|\cdot\|_\sigma\)</span></td>
-<td style="text-align: left;">共役のノルム（二乗和のノルム）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stateAa.html#def:norms">12.3.1</a></td>
+<td style="text-align: left;">共役のノルム <span class="math inline">\(\|\cdot\|_{2,\sigma}\)</span>（二乗和のノルム）</td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stage-maps.html#def:norms">5.3.3</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">体積、指数</td>
@@ -90,14 +90,14 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Main}\)</span></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span>（短い行の、大きさ <span class="math inline">\(-\)</span> 割り切れ方。解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-main-vs-smain">5.4.3</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span>（短い行の、大きさ <span class="math inline">\(-\)</span> 割り切れ方。解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-main-vs-smain">5.4.2</a>）</td>
 <td style="text-align: left;"><span class="lean"><code>mainAmount</code></span></td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Gain}\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}}\)</span></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><span class="math inline">\(\mathrm{Gain} = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p\)</span>（<span class="math inline">\(g_p\)</span> は整数に丸めた、割り切れる指数）</td>
+<td style="text-align: left;">利得の和と、整数に丸めた和（解釈 <a class="ref" href="sec-stage-quantities.html#int:gain-sums">5.4.4</a>）</td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PrimeLosses.lean#L1053"><code>gainExponent</code></a></td>
 <td style="text-align: left;"><a class="ref" href="sec-accounts.html#sec:accounts">8.3</a></td>
 </tr>
@@ -153,10 +153,10 @@
 </tbody>
 </table></div>
 </div>
-<h3 id="zztok1277zz-入力記号と入力の側で丸めてある不等式"><span class="secno" data-lv="2">6.1.1</span> 入力：記号と、入力の側で丸めてある不等式</h3>
+<h3 id="zztok1233zz-入力記号と入力の側で丸めてある不等式"><span class="secno" data-lv="2">6.1.1</span> 入力：記号と、入力の側で丸めてある不等式</h3>
 <p><span class="anchor" id="sec:MI-inputs"></span></p>
 <h4 id="記号">記号。</h4>
-<p><span class="anchor" id="sec:MI-notation"></span>組み立てで使う記号：<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>（目標の次元）、<span class="math inline">\(n\)</span>（作る族の個数）、 <span class="math display">\[u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad \mathcal{L} = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .\]</span> <span class="math inline">\(\mathrm{Gain}\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}}\)</span> は、上の表の式（<span class="math inline">\(\mathrm{gain}_p\)</span> は利得、<span class="math inline">\(g_p \in \mathbb{Z}\)</span> は、それを整数に丸めた、割り切れる指数）。</p>
+<p><span class="anchor" id="sec:MI-notation"></span>組み立てで使う記号：<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>（目標の次元）、<span class="math inline">\(n\)</span>（作る族の個数）、 <span class="math display">\[u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad \mathcal{L} = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .\]</span> <span class="math inline">\(\mathrm{Gain}\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}}\)</span> は、利得の和と、整数に丸めた和（解釈 <a class="ref" href="sec-stage-quantities.html#int:gain-sums">5.4.4</a>）。</p>
 <p><strong>定理 B から来る数。</strong>渡すものは、平行移動の集合 <span class="math inline">\(\mathfrak{t} \subset \bar{\mathsf G}\)</span>。個数：<span class="math inline">\(\#\mathfrak{t}\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\bigr)\,\mathrm{dim} \le 5\,\mathrm{dim}\log(1 + 2b^2)\)</span>。不足：<span class="math inline">\(\mathrm{dim} - n \le 4\,\mathrm{dim}/b^2\)</span>（ほぼ等長の誤差の分 <span class="math inline">\(2\,\mathrm{dim}/b^2\)</span> と、源を分岐した形式に限る分 <span class="math inline">\(2\,\mathrm{dim}/b^2\)</span>）。アダマール（格子の定理の中）は、族の長さから、共体積 <span class="math inline">\(\le n\,\ell\)</span> を出す（足す量は無い）。ほかに、目標の次元 <span class="math inline">\(\mathrm{dim} &gt; 0\)</span>（private の補題 <code>targetDim_pos</code>。<span class="math inline">\(\mathrm{dim} \ne 0\)</span> の公開の形は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/PoincareSpanningInputs.lean#L115"><code>AdmissibleData.finrank_targetForm_ne_zero</code></a>）と、<span class="math inline">\(\mathrm{main} \ge 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/TotalRemainderOfShortFamily/PrimeSums.lean#L36"><code>AdmissibleData.mainAmount_nonneg</code></a>）を使う。</p>
 <p><strong>入力の側で、すでに丸めてある不等式</strong>（この文書の証明は、これらを、そのまま使う）： <span class="math display">\[\begin{aligned}
   \log B_0 &amp;\le u, &amp; E_{\mathrm{comp}} &amp;\le u, &amp; \log K_{\mathrm{cl}} &amp;\le x^{99}, \\
