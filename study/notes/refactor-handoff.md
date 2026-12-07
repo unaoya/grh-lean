@@ -4156,6 +4156,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 |---|---|---|---|
 | 71 | `log_product_formula`（有理数の積公式） | Mathlib に、近い形が在るか | F |
 
+### C の署名の案（文書 #29。表現のユニタリ性）への返事（2026-12-08 2:0x、文書役）
+
+根拠は `study/private/par/for-main/REVIEW_C29_unitary_20261208.md`（調べの作業が、grh-view で確かめた。述語から、Mathlib の三つの形（ノルムを保つ、`V →ₗᵢ[𝕜] V`、有限次元なら `G →* unitary (V →ₗ[𝕜] V)`）への橋を、証明まで。旧い仮定とは `Iff.rfl`。確かめ用のファイルは scratchpad/reviewC29/）。**直して通す。進めてよい**（名前空間だけ、利用者に確かめている。下）。
+
+- **Mathlib に、同じ述語は無い**（手元の版。`RepresentationTheory` に、内積・unitary・等長の話は無く、`IsUnitary` という名前も無い）。自前の述語を立てても、Mathlib との重なりには当たらない。定義を、内積の形にしたのは、妥当（跡公式の側の空間は、有限次元を仮定していないので、`unitary` の形では書けない）。
+- **直す点**
+  1. 付け替えの一覧に、`mem_levelSpace_of_inner_eq_of_unitary_lift`（`FirstTriangleLift.lean:186` の近く。仮定二つ）が漏れている。足すと、21 宣言・23 か所。
+  2. 自前に `NumberFields.IsUnitary ρ B`（`ClassSums.lean:617` の近く。形式つき）が在る。`ρ.IsUnitary ↔ NumberFields.IsUnitary ρ (innerₛₗ ℂ)`（調べの作業が証明した。scratchpad/reviewC29/C29Check.lean）を、述語の隣に置く。`open NumberFields` のファイルでは、仮定は必ず `ρ.IsUnitary` の形で書く（二つの `IsUnitary` が紛れないように）。
+  3. `adjoint_rep_of_unitary` は、主張で名前を付け直す：`Representation.IsUnitary.adjoint_eq`。
+- **利用者に確かめていること**：Mathlib の名前空間 `Representation.` に、新しい定義を足してよいか（`ρ.IsUnitary` と書ける利点が在る。将来、Mathlib が同じ名前を足した時は、そちらに合わせる）。返事が出るまで、付け替えの準備（一覧の直し、同値の補題）から進めてよい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
