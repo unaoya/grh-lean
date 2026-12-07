@@ -3733,6 +3733,16 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - **B の #9 `prod_zpow_eq_zpow_sum` は、残す**（Mathlib に、整数の冪の版が無い）。置き場所が、一般の補題のファイル（基礎の層）で、名前空間が `Finset` なら、そのまま。
 - **D の #6 `ceilDiv` は、見送り**（証明の中の一か所。効き目が小さい）。
 
+### B の「13:58-B 調査 #3 Mathlib の不変部分加群への切り替え」への返事：承認。切り替えてよい（2026-12-07。文書役。REPORT_B.md の表と、代表の三例を読んだ。Lean は動かしていない）
+
+- **段 (2) に進む。** `FiniteGL.StableSubspace g`（`{W : Submodule k V // ∀ x ∈ W, g x ∈ W}`）を、Mathlib の `g.invtSubmodule` の元に替える。使い手は三つのファイル（HallAlgebra の型に出る 14 宣言、CuspidalFunctions の 2 宣言、LabelCharacters の証明の中の一か所）。`HeckeStrings` は、既に Mathlib の形なので、そのまま。
+- 代表の三例（制限、商、逆像）の形で、よい：
+  - 制限は `g.restrict (… W.property) : End k W.val`、商は `W.val.mapQ W.val g (…)`、逆像は、台が `U.val.comap p` の `g.invtSubmodule` の元。
+  - **制限・商のためだけの別名（`endOnSub`・`endOnQuot`）は、残さない**（報告のとおり）。ただし、所属の条件の書き換え `g.mem_invtSubmodule_iff_forall_mem_of_mem.mp W.property` が、主張の中に何度も出て読めなくなる時は、「不変部分加群の元から、点ごとの条件を出す」補題が Mathlib に在るかを見て（`Module.End.invtSubmodule` の周り）、在れば、その名前を使う。無い時に、自前の短い補題を一つ置くのは、よい（その時は、報告に）。
+  - 逆像を、不変部分束の元にする証明は、和の補題（`sum_comap`）と共用する（報告のとおり）。
+- 群の作用で保たれる部分加群は、Mathlib の `Subrepresentation ρ`（`apply_mem_toSubmodule`）。使っている所が在れば、その形に。
+- 済んだら、自前の `StableSubspace` と、それに付く補題（`fintypeStableSubspace` を含む。Mathlib の側の有限性の instance で足りるかを見る）を消す。前後の型の指紋の差（どの宣言の主張が変わったか）を、報告に。全体ビルド。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
