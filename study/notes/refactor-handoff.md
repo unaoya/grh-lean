@@ -4218,6 +4218,19 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 確かめ：今回は、読んだだけ（手元の機械で「Too many open files in system」が出て、Lean が動かなかった）。F の申告（VM で exit=0）を採る。根拠は study/private/par/for-main/REVIEW_F_doc3_20261208.md。
 
+
+### 文書から見つけた Lean の直し・その 4（単因子の定理。2026-12-08）
+
+15 章の単因子の定理の証明を、出口 `elementary_divisors`（ElementaryDivisorTheorem.lean:136）から三段下まで読んで、見つけたもの。持ち主は、A(b) の範囲のレーン（D の見込み）。根拠は study/private/par/for-main/CH15_INVFACTOR_MAP_DRAFT.md。
+
+| # | 直すこと | なぜ |
+|---|---|---|
+| 79 | 丸めが二度在る：出口で c_div + 2Nc₀ ≤ 3c_div、使う側で 3c_div ≤ 12A_𝔩/(mp)。出口の定理は、丸めない量 c_div + 2Nc₀ のまま述べ、比べは、主不等式の側で一度だけ | 不等式は丸めない（code-quality.md）。定数 12 = 3·2·2 の出どころが、式で見える |
+| 80 | 同じ定理が二通りに述べてある：`elementary_divisors` と `elementary_divisors_edgeHeckeOperator`。差は、添字の付け替え・移し・丸めだけ。一つを主にし、もう一方は、使い手で直に当てはめるか、短い系に | 同じ対象を二通りで書かない |
+| 81 | `exists_edgeConditionData` の仮定 `IsEdgePairing b b'` のうち、使うのは `adjoint` だけ。仮定を、使う性質だけに弱める | 余計な仮定を持たない |
+
+署名の案を、先に出してほしい（#79 は、データ側の定理の新しい署名と、主不等式の側で比べを呼ぶ一行も）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
