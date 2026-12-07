@@ -4045,8 +4045,17 @@ $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi
 \end{enumerate}
 \end{definition}
 
+\begin{theorem}[値は、核の行列の積の、類についての有限和（一般の形）]\label{thm:sum-general}
+\leanhead{\lean{ThetaLift.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct}、\lean{ThetaLift.kernelProduct}、\lean{ThetaLift.classPoints}}{AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:290}
+$(k_j)_j$ を、段ごとの核（レベル $K_j$、シュワルツ関数の空間 $\mathcal{S}_j$）の列、$m \in \mathbb{N}$、$s$ を有限集合、$x \in s$ ごとに、線形写像 $L_x$ と、シュワルツ関数の列 $(\Phi_{x,j})_j$ を取り、$(s, L, \Phi)$ は、$m$ 段まで、合わせて不変（定義~\ref{def:admissible-coeffs} (2)）とする。$j < m$ で、$K_j$ は、類の代表の固定群が自明（有理点との共通部分が自明）とし、$\varphi$ を、レベル $K_0$ の代数的な形式、$g = (g_j)_j$ を点の列とする。このとき
+\[
+  \sum_{x \in s}L_x\Bigl(\bigl(\theta_{m-1}(\Phi_{x,m-1})\circ\cdots\circ\theta_0(\Phi_{x,0})\,\varphi\bigr)(g_m)\Bigr) \;=\; \sum_{(c_j)_{j<m} \in \prod_j\mathrm{Cl}_j}\ \sum_{x \in s}L_x\Bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\Bigr),
+\]
+$J_j$ は、$\omega(g_{c_j}, g_{c_{j+1}})\Phi_{x,j}$ の、核 $k_j$ での行列（$g_{c_m} = g_m$ と読む）。
+\end{theorem}
+
 \begin{interpretation}[部品 1：値は、行列の積の有限和]\label{sub:thm:sum}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:sum-general} を、$k_j$ を上の列の核、$K_j$ を上の列のレベル、$s = \mathrm{supp}\,\Psi$、$L_{\mathbf{x}} = \Psi(\mathbf{x})\cdot\mathrm{id}$、$\Phi_{\mathbf{x},j} = \phi_{\mathbf{x},j}$ で使った形。レベルについての仮定は、データから出る。この当てはめの形の宣言は、いまの Lean に無い（\texttt{chainCombination\_eq\_sum} は、印 \texttt{snap-20261204-1} で消えた）。）
 
 $\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ が解釈~\ref{sub:def:weak} の (d) を満たすとする。$\varphi \in \mathcal{A}_X$、$g_m \in G_m$ について
 \[
@@ -4820,8 +4829,20 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 
 補題の証明の本文（印 \texttt{snap-20261205-2} で読んだ）は、高さの段ごとの帰納で、どの行でも $\ell_{\tau,i}(n_{j+1}) \le \ell^{\mathrm{main}}_{\tau,i} + (j + 1)\Delta + \Delta/2 = \ell^{\mathrm{main}}_{\tau,i} + \bigl(w_{j+1}(\tau) - w(\tau)\bigr)$（$w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$）を示し、データの条件 $m\Delta + \Delta/2 \le (\Delta/2)^2$ で、右辺を $\ell^{\mathrm{main}}_{\tau,i} + (\Delta/2)^2$ にする。つまり、第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$ 以下、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$ 以下、第 $k$ 行より下は $(j + 1)\Delta + \Delta/2$ 以下。正確な長さ（短い行で $\kappa_{X,\tau}(k) + j(\Delta - (t + 1))$）は、解釈~\ref{int:MI-young-count}。（同じ形の上界を述べる \lean{SchurModule.liftDiagramAt_columnStageRank_le}（第 $k$ 行より下は $m\Delta$ 以下）もあるが、直接の使い手が無く、評価の道は、上の補題である。）
 
+\begin{lemma}[塔に沿った、行の大きさの和（一般の形）]\label{lem:rows-general}
+\leanhead{\lean{ThetaLift.sum_tower_rowSizeSumAt_le}、\lean{ThetaLift.rowSizeSumAt}、\lean{ThetaLift.rowSizeSlackAt}、\lean{ThetaLift.rowSizeBoxCostAt}}{AutomorphicTheory/ThetaLift/Size/CompositeLiftSize.lean}
+$\Phi$ を有限集合、$\Phi_a \subset \Phi$、$a, k, t, m, h, \beta \in \mathbb{N}$、$w : \Phi \to \mathbb{N}$、$q \in \mathbb{R}$ とし、
+\[
+  1 \le q,\qquad 1 < k,\qquad k + t + 1 \le h,\qquad m\cdot2h + h \le h^2,\qquad w(\tau) \le \beta\ (\forall\,\tau),\qquad \beta + h^2 \le a
+\]
+を仮定する。$n_j$ を、$j$ 段めの階数（$k$ と $t$ から決まる）、$\kappa$ を、$k$、$t$、隙間 $2h$、重み $w$、$\Phi_a$ と $a$ から決まる列の数、$S_j$ を、$j$ 段めの行の大きさの和（階数 $n_j$、$n_{j+1}$ と $\kappa$、一行の大きさ $s_q$ から決まる）とする。このとき
+\[
+  \sum_{j<m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_q(a) + k\sum_{\tau \in \Phi}s_q(w(\tau))\Bigr) \;+\; m\cdot\#\Phi\cdot\bigl(\log(2a + 1) + \log q\bigr)\bigl(\beta + n_m\,h^2\bigr) .
+\]
+\end{lemma}
+
 \begin{interpretation}[図形の大きさの勘定]\label{sub:thm:rows}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.sum_tower_rowSizeSumAt_le}、\lean{ThetaLift.rowSizeBoxCostAt}、\lean{ThetaLift.rowSizeSlackAt}、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（補題~\ref{lem:rows-general} を、$w$ を重さ、$q = M/\Omega$、$h = \Delta/2$、$\beta = b + \lfloor a/x_1\rfloor$ で使った形。右辺の第二項（slack）が $\tfrac12 fa(\log b)^3$ 以下であることは、データの大きさの比べで、合成持ち上げの誤差のファイルの中の、名前を外に出さない補題である。当てはめは、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le} の使い手の証明の中で行う。）
 
 $c_{\mathrm{box}} = \log(2a + 1) + \log(M/\Omega)$、$\mathrm{slack} = m\cdot f\cdot c_{\mathrm{box}}\cdot\bigl(b + \lfloor a/x_1\rfloor + n_m(\Delta/2)^2\bigr)$ と置く。
 \[
@@ -4881,8 +4902,33 @@ $j < m$ と、$C \in \mathbb{R}$ について
 $c_{\mathrm{vac}}(n)$ は、真空のテータ関数の共役の大きさの定数（変数の数 $n$ の式）。
 \end{definition}
 
+\begin{definition}[鎖の、共役のノルムの上界]\label{def:chain-conj-bound}
+\leanhead{\lean{ThetaLift.ChainConjugateNormBound}、\lean{ThetaLift.Kernel.conjGrowth}}{AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean、AutomorphicTheory/ThetaLift/Kernels/KernelConjugateGrowth.lean:28}
+$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$N, m \in \mathbb{N}$、$\Psi$ を、有限個を除いて $0$ の係数、$(c_j)_j$ を実数の列、$B \in \mathbb{R}$、$v$ をワイル加群のベクトルとする。\textbf{$v$ が、$(\sigma, N, m, \Psi, c, B)$ の上界を持つ}とは
+\[
+  \|\sigma(v)\| \;\le\; N\cdot\Bigl(\sum_{t}|\sigma(\Psi(t))|\Bigr)\cdot\Bigl(\prod_{j<m}c_j\Bigr)\cdot B .
+\]
+\end{definition}
+
+\begin{theorem}[反復持ち上げの大きさ：仮定の数のままの形（一般）]\label{thm:goalAnat-general}
+\leanhead{\lean{ThetaLift.chainConjugateNormBound_of_jointInvariance}}{AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean}
+$(k_j)_j$ を核の列（レベル $K_j$）、$m \in \mathbb{N}$、$\Psi$ を、移動の集合の上の、有限個を除いて $0$ の係数、$\Phi_{t,j}$ をシュワルツ関数とし、$(\mathrm{supp}\,\Psi,\ \Psi(t)\cdot\mathrm{id},\ \Phi)$ は、$m$ 段まで、合わせて不変、$j < m$ で $K_j$ の類の代表の固定群は自明とする。$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$c_j \ge 0$ とし、$\Psi(t) \ne 0$、$j < m$ で、$\Phi_{t,j}$ の核の行列は、$\sigma$ について、ノルムを高々 $c_j$ 倍にするとする。$\varphi$ を、レベル $K_0$ の形式で、$\|\sigma(\varphi(g))\| \le B$（$\forall\,g$）とする。このとき、点の列 $g$ について、値
+\[
+  v = \sum_{t}\Psi(t)\cdot\bigl(\theta_{m-1}(\Phi_{t,m-1})\circ\cdots\circ\theta_0(\Phi_{t,0})\,\varphi\bigr)(g_m)
+\]
+は、$\bigl(\sigma,\ \prod_{j<m}\#\mathrm{Cl}_j,\ m,\ \Psi,\ c,\ B\bigr)$ の上界を持つ（定義~\ref{def:chain-conj-bound}）。
+\end{theorem}
+
+\begin{theorem}[上界を、指数の形に]\label{thm:goalA-general}
+\leanhead{\lean{ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp}、\lean{ThetaLift.chainCombinationLogError}}{AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:118}
+$v$ が、$\bigl(\sigma, N, m, \Psi, (e^{J_j})_j, \sqrt{e^{B}}\bigr)$ の上界を持ち、$N > 0$、$\sum_t|\sigma(\Psi(t))| \le e^{C}$ なら
+\[
+  \|\sigma(v)\|^2 \;\le\; \exp\Bigl(B + 2\bigl(\log N + C + \sum_{j<m}J_j\bigr)\Bigr) .
+\]
+\end{theorem}
+
 \begin{interpretation}[サブゴール：反復持ち上げの大きさ]\label{sub:thm:goalA}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp}、\lean{ThetaLift.chainConjugateNormBound_of_jointInvariance}、\lean{ThetaLift.ChainConjugateNormBound}、\lean{ThetaLift.chainCombinationLogError}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:goalAnat-general}、\ref{thm:goalA-general} を、上の列の核とレベル、$\Phi_{\mathbf{x},j} = \phi_{\mathbf{x},j}$ で使い、指数を $\sum_jS_j + E_{\mathrm{chain}}(C)$ の形に書き換えたもの。$E_{\mathrm{chain}}$ は \lean{ThetaLift.chainCombinationLogError}。書き換えと当てはめは、\lean{AdmissibleData.exists_untwistedCompositeLift_with_shortNormSqBound} に至る証明の中で行う。この形の宣言は、いまの Lean に無い。）
 
 $C \in \mathbb{R}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
@@ -4902,7 +4948,7 @@ $C \in \mathbb{R}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$、$\sigma \in \mat
 \end{interpretation}
 
 \begin{interpretation}[サブゴール、仮定の数のままの形]\label{sub:thm:goalAnat}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.chainConjugateNormBound_of_jointInvariance}、\lean{ThetaLift.ChainConjugateNormBound}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:goalAnat-general} を、上の列の核とレベル、$\Phi_{\mathbf{x},j} = \phi_{\mathbf{x},j}$ で使った形。この当てはめの形の宣言は、いまの Lean に無い。）
 
 $\psi \in \mathrm{Tm}$、$\Psi$ を、条件 (d)（不変性）を満たす係数、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とし、実数 $c_j \ge 0$（$j < m$）が
 \[
@@ -5047,8 +5093,13 @@ $E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ �
 \end{enumerate}
 \end{proof}
 
+\begin{theorem}[中心の差分の積の像は、整で短い形式で張られる（一般の形）]\label{thm:span-general}
+\leanhead{\lean{AutomorphicForm.span_isShort_centralDifferenceProduct_range_eq_top}、\lean{AutomorphicForm.IsIntegralAndWeylNormSqLe}、\lean{AutomorphicForm.centralDifferenceProduct}、\lean{AutomorphicForm.shortBasisConst}}{AutomorphicTheory/AutomorphicForm}
+$n$ を空でない有限集合、$K$ をレベルで、類の代表の固定群が自明なもの、$S$ を有限集合、$s \in S$ ごとに、ノルム $1$ のイデール $z_s$ で、そのスカラーが標準のレベルに入るものを取る。$N, M \in \mathbb{N}$、$N \ne 0$、$N$ は $E$ の共役差積に入り、$\#n\cdot f + \mathrm{boxes}(\kappa, \#n) \le M$ とする。$B \in \mathbb{R}$ が $4^{\#S}\cdot c_E(n, N)^{6M} \le B$ を満たすなら、差分の作用素の積 $\prod_{s \in S}(1 - z_s)$ の像は、整で、すべての共役でノルムの二乗が $B$ 以下の形式で、張られる。$c_E(n, N)$ は、短い基底の定数（\lean{AutomorphicForm.shortBasisConst}）。
+\end{theorem}
+
 \begin{interpretation}[値が小さい形式が張る]\label{thm:span}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{AutomorphicForm.span_isShort_centralDifferenceProduct_range_eq_top}、\lean{AutomorphicForm.span_isShort_eq_top}、\lean{AdmissibleData.shortSpanningThreshold}、\lean{AutomorphicForm.IsIntegralAndWeylNormSqLe.sub_translate}、\lean{AutomorphicForm.isIntegralAndWeylNormSqLe_centralDifferenceProduct}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences}、\lean{AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:span-general} を、$K$ を $X_0$ のレベル、$S$ を $\pi_N$ を割る素点、$N = q_1d$、$M = kf + fa$ で使った形。像が $\mathcal{A}_X^{\mathrm{ram}}$ で、$B_0$ が \lean{AdmissibleData.shortSpanningThreshold} である。当てはめは、定理 A(a) の段の定理 \lean{AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le} の証明の中で行い、データに入れた形の宣言は、いまの Lean に無い。「値が小さい」は、Lean では、「整で、共役のノルムの二乗が上界以下」（\lean{AutomorphicForm.IsIntegralAndWeylNormSqLe}）である。）
 
 実数 $B' \ge B_0$（定義~\ref{def:Aaconst}）について
 \[
@@ -5091,8 +5142,17 @@ $e^B \ge B_0$ のとき、解釈~\ref{thm:span}（$B' = e^B$）の左辺の集�
 \end{definition}
 $E_{\mathrm{comp}}$ の四つの項：$\mathrm{slack}$ は、余りの箱（解釈~\ref{sub:thm:rows}）。$E_{\mathrm{chain}}$ は、上の列の数え上げ（定義~\ref{def:chainerr}）。$E_{\mathrm{res}}$ は、制限（分岐の行列の大きさ $E_{\mathrm{br}}$ と、重さの差の分）。$E_{\mathrm{St}}$ は、長い行の大きさから、期待値とレベルの分を引いた残り。$C_{\mathrm{exp}}$ は、糊付けを展開した後の、係数の和の上界の対数（もとの係数の $M^{3fmn_m^2}$ と、糊付けの $p_N^{fmn_m}$）。
 
+\begin{lemma}[スカラー倍した整数行列の像の、共役のノルム（一般の形）]\label{lem:restrict-general}
+\leanhead{\lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}、\lean{SchurModule.sum_branchingWeightSumDiff_eq}}{AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean:42}
+$\sigma$ を $\mathbb{C}$ の自己準同型、$z \in E$、$N \in \mathbb{N}$、$N \ne 0$、$z\bar{z} = N$、$(\beta_\tau)_\tau$ を整数の族、$\mathsf{B}$ を、二つのワイル加群の間の整数成分の行列、$L \in \mathbb{R}$ とし、すべての $\xi$ で $\|\mathsf{B}\xi\|^2 \le e^{L}\|\xi\|^2$ とする。このとき、すべての $\xi$ で
+\[
+  \Bigl\|\sigma\Bigl(\prod_\tau\tau(\bar{z})^{-\beta_\tau}\cdot\mathsf{B}\,\xi\Bigr)\Bigr\|^2 \;\le\; \exp\Bigl(L - \Bigl(\sum_\tau\beta_\tau\Bigr)\log N\Bigr)\cdot\|\sigma(\xi)\|^2 .
+\]
+指数の和について：$\Phi_a \subset \Phi$、$a, m, h, n \in \mathbb{N}$ と、列と行の重みについて、各 $\tau$ で、分岐の重みの和の差が $\mathbf{1}_{\tau \in \Phi_a}\,a - m\,h$ に等しければ、その $\tau$ についての和は $\#\Phi_a\cdot a - \#\Phi\cdot m\,h$。
+\end{lemma}
+
 \begin{interpretation}[制限の大きさ]\label{sub:thm:restrict}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}、\lean{SchurModule.sum_branchingWeightSumDiff_eq}、\lean{AdmissibleData.restrictToY}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（補題~\ref{lem:restrict-general} を、$z = \pi_N$、$N = p_N$、$\beta_\tau = n_\tau$、$\mathsf{B}$ を分岐の行列、$\xi = F(\mathrm{diag}(h, 1))$ で使った形。$\mathrm{res}\,F$（\lean{AdmissibleData.restrictToY}）についての、この形の宣言は、いまの Lean に無い。）
 
 $F \in \mathcal{A}(X_m)$、$h \in G(Y_m)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
@@ -5112,8 +5172,24 @@ $Y_m$ の重さには、$X_m$ の高さ $1$ の列が残らない：長い行は
 \]
 （等式）。主不等式の左辺の $-m\cdot\mathrm{rem}$ は、ここから出る。
 
+\begin{theorem}[糊付けした鎖の、制限した値の大きさ（一般の形）]\label{thm:goal2-general}
+\leanhead{\lean{ThetaLift.Seesaw.weylNormSq_restrictedGluedChain_le}、\lean{ThetaLift.chainCombinationLogError}、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}}{AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincareNorm.lean:89、AutomorphicTheory/ThetaLift/Size/CompositeLiftSize.lean:37}
+$(k_j)_j$ を核の列（レベル $K_j$、類の代表の固定群は自明）、$N$ を素数、$S$ を、$N$ の上の、分解するレベルの素点の集合、組の数 $r'$ と長さ $\ell = 2r'$、$\Psi$ を係数とする。次を仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Psi$ は、条件つきの係数（定義~\ref{def:admissible-coeffs} (1)。上界 $\beta_0 > 0$、条件 $P$ は成り立つ）で、糊付けしたテンソルは、二本ずつの組で不変。
+\item $\sigma \in \mathrm{Aut}\,\mathbb{C}$ と、実数の列 $(\mathrm{jet}_j)$、$(\mathrm{row}_j)$ について、$j < \ell$ で、移動した真空の核の行列は、$\sigma$ について、ノルムを高々 $e^{\mathrm{jet}_j}$ 倍にする。
+\item $\varphi$ はレベル $K_0$ の形式で、$\|\sigma(\varphi(g))\|^2 \le e^{B}$（$\forall\,g$）。
+\item $z \in E$、$z\bar{z} = N$、整数の族 $(\beta_\tau)$、整数行列 $\mathsf{B}$ と $L$ は、補題~\ref{lem:restrict-general} のとおり。
+\end{enumerate}
+$v$ を、糊付けしたテンソルによる、$\varphi$ の持ち上げとし、$C = \beta_0\cdot N^{\#S\cdot\rho\cdot r'}$（$\rho$ は階数の上界）と置く。このとき、点の列 $g$ について
+\[
+  \Bigl\|\sigma\Bigl(\prod_\tau\tau(\bar{z})^{-\beta_\tau}\cdot\mathsf{B}\,v(g_\ell)\Bigr)\Bigr\|^2 \;\le\; \exp\Bigl(B + \sum_{j<\ell}\mathrm{row}_j + E_{\mathrm{chain}}(\log C) + L - \Bigl(\sum_\tau\beta_\tau\Bigr)\log N\Bigr),
+\]
+$E_{\mathrm{chain}}(\log C) = 2\bigl(\sum_{j<\ell}\log\#\mathrm{Cl}_j + \log C + \sum_{j<\ell}(\mathrm{jet}_j - \mathrm{row}_j/2)\bigr)$。
+\end{theorem}
+
 \begin{interpretation}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.Seesaw.weylNormSq_restrictedGluedChain_le}、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}、\lean{AdmissibleData.exists_untwistedCompositeLift_with_shortNormSqBound}、\lean{AdmissibleData.shortRestrictedCompositeLiftLogNormSqBound}、\lean{ThetaLift.restrictWeightedChainSum}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:goal2-general} を、上の列のデータで使い、指数を、別の一般の補題 \lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}（$\sum_j\mathrm{row}_j - \sum_\tau\beta_\tau\log N$ を、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ と誤差で抑える）でまとめた形。合成は、定理~\ref{thm:glued-size}（\lean{AdmissibleData.exists_untwistedCompositeLift_with_shortNormSqBound}）の証明の中で行う。下の形（$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$ を与えて、$C$ を自由に取る形）の宣言は、いまの Lean に無い。）
 
 $C \in \mathbb{R}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \begin{align*}
@@ -5218,8 +5294,20 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 
 Lean の証明は、二つの宣言に分かれている（ノルムの含意、定理）。順に書く。
 
+\begin{theorem}[シーソーの等式から、射影した値の、類についての二乗和（一般の形）]\label{thm:normimp-general}
+\leanhead{\lean{ThetaLift.classSum_weylNormSq_projected_le_of_seesaw}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences}}{AutomorphicTheory/AutomorphicForm/Spaces}
+$K$ をレベル、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathrm{low}$ を、ベクトル空間 $F$ から代数的な形式への線形写像、$T$ を有限集合、$t \in T$ ごとに、係数 $a_t \in \mathbb{C}$ と、点の移動 $\lambda_t$ を取り、
+\[
+  \mathrm{proj}(z)(g) \;=\; \sum_{t \in T}a_t\cdot\mathrm{low}(z)\bigl(\lambda_t(g)\bigr)
+\]
+とする。$z \in F$、$c \in \mathbb{C}^\times$、形式 $\psi$ について、$\mathrm{low}(z) = c\cdot\psi$ で、$\|\sigma(\psi(g))\|^2 \le B$（$\forall\,g$。$B \ge 0$）なら
+\[
+  \sum_{g \in \mathrm{Cl}(K)}\bigl\|\sigma\bigl(\mathrm{proj}(c^{-1}z)(g)\bigr)\bigr\|^2 \;\le\; \#\mathrm{Cl}(K)\cdot\Bigl(\sum_{t \in T}|\sigma(a_t)|\Bigr)^2\cdot B .
+\]
+\end{theorem}
+
 \begin{interpretation}[ノルムの含意：値が小さければ、持ち上げは短い]\label{lem:normimp}
-（データ（か特定の引数）に当てはめた形で、この形の宣言は、いまの Lean に無い。いまの Lean の宣言：\lean{ThetaLift.classSum_weylNormSq_projected_le_of_seesaw}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences}、\lean{AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le}、\lean{AdmissibleData.shortProjectedLiftLogNormSqBound}、\lean{AdmissibleData.shortRestrictedCompositeLiftLogNormSqBound_add_log_classFactor}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
+（定理~\ref{thm:normimp-general} を、$\mathrm{low} = \Theta_1$、$\mathrm{proj}$ を $\tilde{e}_0 s$ を掛ける写像、$z = \mathcal{P}\varphi$、$\psi = \mathrm{L}_{1,\Psi}(\varphi)$ で使った形。右辺の、類の数と係数の和の二乗の積が、$K_{\mathrm{cl}}$（\lean{AdmissibleData.projectedPoincareClassFactor}）以下で、全体の指数が \lean{AdmissibleData.shortProjectedLiftLogNormSqBound} になる。$\varphi$ ごとの含意の形の宣言は、いまの Lean に無い。定理 A(a) の段の定理 \lean{AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le} の結論の中に、張る元についての条件として現れる。）
 
 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
