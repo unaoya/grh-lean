@@ -3743,6 +3743,23 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 群の作用で保たれる部分加群は、Mathlib の `Subrepresentation ρ`（`apply_mem_toSubmodule`）。使っている所が在れば、その形に。
 - 済んだら、自前の `StableSubspace` と、それに付く補題（`fintypeStableSubspace` を含む。Mathlib の側の有限性の instance で足りるかを見る）を消す。前後の型の指紋の差（どの宣言の主張が変わったか）を、報告に。全体ビルド。
 
+### C の「13:42-C 既存コードの改善候補」（9 件）と、「迷う」3 件への返事（2026-12-07。文書役。印 6 のソースで、九つの宣言と使い手を、調べの作業が読んだ。Lean は動かしていない。文書は、九つのどれも引いていない）
+
+| # | 候補 | 返事 |
+|---|---|---|
+| 1 | `realFrameGram_eq_conjTranspose_mul`（`RealPlace.realFrameGram_eq` と同じ主張の別名） | 消して、使い手の一か所で、元の補題を直に呼ぶ |
+| 2 | `conjTranspose_inclMatrix_mul_mul_inclMatrix` の証明を、Mathlib の補題の組み合わせに | **見送り**（主張は同じで、証明の三行を替えるだけ。効き目が小さい一か所。`ceilDiv` の時の利用者の決定と同じ扱い） |
+| 3 | `hasCongruentLiftsWithSizeBound_last_quotient_of_close` の `_hx` | 外す |
+| 4a | `norm_padic_normalizedLiftVolumeReciprocal_le_of_clearsProjection`（private）を公開に | **公開にする。** 文書が、一本の持ち上げの F_j の、ι での上界として引く主張（for-main/DOC_PREREAD_BACK_C_20261207.tsv）。D を取らない一般の主張 |
+| 4b | `norm_padic_inv_chainNormQRatioFactor_le`（private）を公開に | **公開にする。** 鎖の F の、ι での上界を、公開の `norm_map_normalizedChainVolumeReciprocal_le` と合わせて、二つの補題で述べられる |
+| 4c | `norm_prod_mul_le_prod_mul`・`posSemidef_prod_mul` を private に | する（使い手は同じファイルだけ）。`posSemidef_prod_mul`（シューアの積定理の、有限個の積の版）は、二つめの使い手が出たら、基礎の層へ公開で出す |
+| 5 | `normalizedPairLiftAtLevel_apply_eq_sum_smul`（27 秒） | 先に計測（挙がっている三つの一手は、合わせて約 7 秒。残りの約 20 秒の内訳を `trace.profiler` で出してから、手を決める） |
+| 6 | `edgePairingWeights_spec` の名前 | 名前は、いまは変えない（`_spec` は、この回の対象の外）。docstring（「対が存在する」→「与えた重みが満たす」）は、いま直す |
+| 7 | `hasMatrixSize_sub_one_of_forall_stableProducts` の丸め（`9 + (4·5+12)ϱ + 4` を `99n` に） | **署名の案を先に。** 案のままだと、丸めが、一つ上の途中の定理に移るだけ。二つの定理とも、丸めない指数（か、名前の付いた量）を返す形にし、`99n` が下流のどこまで伝わっているか（`10n·99n` など）を書いてから、最初に丸める場所を決める。定数 `5`・`12` が何の量かを、docstring に |
+
+- 公開・非公開を変えるもの（4a・4b・4c）と、公開の宣言を消すもの（1）は、下流の作り直しを起こすので、区切りで一度にまとめて入れる。
+- **「迷う」3 件**：`Exchange.targetDetIndex`・`Exchange.targetPositiveColumnCounts` は、残す（通った署名が使う。次の印で、使い手を確かめる）。`ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le` は、残す（文書が引いている。D の `VacuumPointReciprocalAtPrime.lean` から直に呼ぶ差分は、持ち主の D に回す）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
