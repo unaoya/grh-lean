@@ -10348,7 +10348,7 @@ $\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$。$\mathrm{main}$ の�
 
 %% BLOCK id=G9WC kind=box topic=certainty
 %%   basis=reading
-\noindent\textbf{確かさ（版）。}この章の主張は、印 \texttt{snap-20261204-1} までの形。名前と場所だけ、印 \texttt{snap-20261205-1} に合わせた（\ref{part:A} の頭の断り書き）。
+\noindent\textbf{確かさ（版）。}この章の定義・定理の主張は、Lean の主張と照らした（照らした印は、各ブロックのタグの \texttt{collated}）。証明の流れ（\ref{sec:C-twistflow}）と、解釈の一部は、調査の報告による（それぞれの箱に書く）。
 %% END G9WC
 
 %% BLOCK id=DSMF kind=link topic=guide
@@ -10356,7 +10356,7 @@ $\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$。$\mathrm{main}$ の�
 \noindent 六つの項の表の、\textbf{$F$ の、有限素点の欄}で要る、ひねりの存在を受け持つ。
 
 
-\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261205-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{KeyTheorems/GoodTwists}（良いひねりの定理）、\texttt{GaloisRepresentations}（存在、$p$ 進ホッジ、セルマー群）。当てはめは \texttt{New/LowerBound/RegularFamily}。
+\noindent\textbf{焦点のディレクトリ}：\texttt{KeyTheorems/GoodTwists}（良いひねりの定理）、\texttt{GaloisRepresentations}（存在、$p$ 進ホッジ、セルマー群）。当てはめは \texttt{MainProof/LowerBound/RegularFamilyExistence}。
 
 \noindent\textbf{受け持つ仮定。}(H3)（\ref{sec:MI-application} の表と注の \ref{sec:MI-H3}）。
 %% END DSMF
@@ -10371,7 +10371,7 @@ $\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$。$\mathrm{main}$ の�
 
 %% BLOCK id=K3XQ kind=link topic=guide
 %%   basis=reading
-素数 $p$（と $\iota$）ごとに、$p$ に対して都合のよいひねりを一つ選べる、という存在定理が、このまとまりの結論である。ひねりの定義、条件、結論の順に書く。証明は、まだ書いていない。
+素数 $p$（と $\iota$）ごとに、$p$ に対して都合のよいひねりを一つ選べる、という存在定理が、このまとまりの結論である。ひねりの定義、条件、結論の順に書く。証明の概略は、節~\ref{sec:C-twistproof}（調査の報告による）。
 %% END K3XQ
 
 \subsubsection{ひねり}\label{sec:C-twists}
@@ -10383,21 +10383,21 @@ $\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$。$\mathrm{main}$ の�
 
 %% BLOCK id=4DY3 kind=def topic=gt-twists
 %%   lean=TameChar,Twist,MFoldTwist,powTwist
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[指標、ひねり、$m$ 重のひねり、冪]\label{def:C-twists}
 \leanhead{\lean{ClassField.TameChar}、\lean{ClassField.Twist}、\lean{ClassField.MFoldTwist}、\lean{ClassField.MFoldTwist.powTwist}}{NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:27、NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:141、NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:192、NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:226}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathrm{Tm} = \{(\psi, Q)\}$：$\psi$ は $U(1)(\mathbb{A})$ の保型指標で、重さ $0$。$Q$ は $E$ の有限素点の有限集合で、$Q \cap \bar{Q} = \emptyset$、$\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1$。$\psi$ の馴分岐の部分 $\psi_w$（素点 $w$ の剰余体の乗法群の指標）は、$w \notin Q$ で $\psi_w = 1$。（定理 A の部の定義と同じ。）
-\item \textbf{ひねり}：$\mathrm{Tw} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w \ne 1\ (\forall\,w \in Q)\}$。$Q$ は、ちょうど、$\psi$ が分岐する素点の集合になる。
+\item \textbf{ひねり}：$\mathrm{Tw}^{(1)} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w \ne 1\ (\forall\,w \in Q)\}$。$Q$ は、ちょうど、$\psi$ が分岐する素点の集合になる。
 \item \textbf{$m$ 重のひねり}：$\mathrm{Tw}^{(m)} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w^{\,n} \ne 1\ (\forall\,w \in Q,\ 1 \le n \le m)\}$。
-\item \textbf{冪}：$\psi \in \mathrm{Tw}^{(m)}$、$1 \le n \le m$ について、$\psi^{n} = (\psi^n, Q) \in \mathrm{Tw}$（同じ $Q$）。
+\item \textbf{冪}：$\psi \in \mathrm{Tw}^{(m)}$、$1 \le n \le m$ について、$\psi^{n} = (\psi^n, Q) \in \mathrm{Tw}^{(1)}$（同じ $Q$）。
 \end{enumerate}
 $\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$（導手のノルム）。$1 = (1, \emptyset)$。
 \end{definition}
 %% END 4DY3
 %% BLOCK id=YE87 kind=prose role=main topic=gt-twists
 %%   basis=reading
-$j$ 本目の持ち上げは、$\psi^{j}$ でひねる。だから、反復持ち上げの全体を一つの $\psi$ でひねるには、最初の $m$ 個の冪 $\psi, \psi^2, \dots, \psi^m$ が、どれも $Q$ のすべての素点で分岐している必要がある。それが $m$ 重のひねりである。
+$j$ 本目の持ち上げは、$\psi^{j}$ でひねる。だから、反復持ち上げの全体を一つの $\psi$ でひねるには、最初の $m$ 個の冪 $\psi, \psi^2, \dots, \psi^m$ が、どれも $Q$ のすべての素点で分岐している必要がある。それが $m$ 重のひねりである。$m$ 重でないひねり（Lean の \lean{ClassField.Twist}）の集合は $\mathrm{Tw}^{(1)}$ と書き、第 I 部の抽象的な形の $\mathrm{Tw}$（当てはめでは $\mathrm{Tw}^{(m)}$）と区別する。
 %% END YE87
 
 \subsubsection{条件}\label{sec:C-twistcond}
@@ -10408,10 +10408,10 @@ $j$ 本目の持ち上げは、$\psi^{j}$ でひねる。だから、反復持�
 %% END 0F79
 
 %% BLOCK id=CTWA kind=def topic=gt-small-ratio
-%%   lean=IsTwistMeasure,lValueNormRatio,lValueNormRatioProd
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=lValueNormRatio,lValueNormRatioProd
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[$L$ 値の比]\label{def:C-lratio}
-\leanhead{\lean{IsTwistMeasure}、\lean{lValueNormRatio}、\lean{lValueNormRatioProd}}{KeyTheorems/GoodTwists/RegularFamily/Twisting/ClassSums.lean:109、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeValueNormRatios.lean:21、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeValueNormRatios.lean:26}
+\leanhead{\lean{lValueNormRatio}、\lean{lValueNormRatioProd}}{NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeValueNormRatios.lean:21、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeValueNormRatios.lean:26}
 $\nu$ を $U(1)(\mathbb{A})$ の指標、$z \ge 1$ を整数、$\psi \in \mathrm{Tm}$、$s \in \{\pm1\}$ とする。
 \[
   \mathrm{rat}(\nu, z; \psi, s) \;=\; \frac{\bigl|L^{MQ}\bigl(z, (\nu\psi^{s})^{-1}\bigr)\bigr|}{\bigl|L^{M}\bigl(z, \nu^{-1}\bigr)\bigr|},\qquad
@@ -10422,14 +10422,19 @@ $L^M$ は、選んだ素点（$M$ を割る素点）とその共役でのオイ�
 %% END CTWA
 
 %% BLOCK id=YP4J kind=def topic=gt-small-ratio
-%%   lean=HasInverseRatioBoundAt,IsRamified
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=HasInverseRatioBoundAt,IsRamified,CriticalPair
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[$\iota$ で、比が小さい]\label{def:C-smallratios}
-\leanhead{\lean{ClassField.MFoldTwist.HasInverseRatioBoundAt}、\lean{ClassField.CriticalPair.IsRamified}}{NumberTheory/ClassField/NumberTheory/Twists/LValues/TwistRatioBounds.lean:17、NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean:108}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\xi \in \mathrm{Tw}^{(m)}$、$R_\ast \in \mathbb{R}$ とする。\textbf{$\xi$ が、$\iota$ で、比が $R_\ast$ 以下}とは：
+\leanhead{\lean{ClassField.MFoldTwist.HasInverseRatioBoundAt}、\lean{ClassField.CriticalPair}、\lean{ClassField.CriticalPair.IsRamified}}{NumberTheory/ClassField/NumberTheory/Twists/LValues/TwistRatioBounds.lean:17、NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean:29、NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean:108}
+$\mathcal{M}$ を $E$ の有限素点の集合、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$ とする。
+\begin{itemize}[nosep]
+\item \textbf{組}（$\mathcal{M}$、$z_{\max}$、$w_{\max}$ について）$(\nu, z)$ とは：$\nu$ は $U(1)(\mathbb{A})$ の指標で、無限素点 $\tau$ での重さが $-n_\tau$（$n_\tau \in \mathbb{N}$）、有限素点 $w \notin \mathcal{M}$ での馴分岐の部分 $\nu_w$ は $1$。$z \in \mathbb{N}$ で、$1 \le z \le z_{\max}$、すべての $\tau$ で $z \le n_\tau \le w_{\max}$。
+\item 組が\textbf{分岐した}とは：すべての有限素点 $w$ で、$\nu_w \ne 1 \iff w \in \mathcal{M}$。
+\end{itemize}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\xi \in \mathrm{Tw}^{(m)}$、$R_\ast \in \mathbb{R}$ とする。\textbf{$\xi$ が、$\iota$ で、比が $R_\ast$ 以下}（$\mathcal{M}$、$z_{\max}$、$w_{\max}$ について）とは：
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $p \nmid q_\xi$。
-\item すべての $1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$（指標 $\nu$ の馴分岐の部分が、ちょうど選んだ素点で自明でないもの。$1 \le z \le t$）について
+\item すべての $1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$ について
 \[
   \bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi^{\,j}, s)^{-1}\bigr)\bigr|_p \;\le\; e^{R_\ast} .
 \]
@@ -10438,41 +10443,83 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\xi \in \mathrm
 %% END YP4J
 %% BLOCK id=LCV7 kind=remark role=main topic=gt-small-ratio
 %%   basis=lean-statement
-名前は「小さい」だが、(2) は、「ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で、あまり余計に割れない」という条件である。述語は、一つの $\iota$ と、一つのひねり $\tau$ についてのもの（局所）である。素数についての和は、別の補題にある（解釈~\ref{lem:C-sums}）。Lean の述語は、組 $(\nu, z)$ の動く範囲（選んだ素点の集合、点の上界 $t$、重さの上界 $4b$）を、引数に持つ。
+名前は「小さい」だが、(2) は、「ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で、あまり余計に割れない」という条件である。述語は、一つの $\iota$ と、一つのひねり $\xi$ についてのもの（局所）である。素数についての和は、別の補題にある（補題~\ref{lem:C-sums-general}。読み方は解釈~\ref{lem:C-sums}）。この文書の当てはめでは、組の動く範囲は、$\mathcal{M}$ が選んだ素点の集合、$z_{\max} = t$、$w_{\max} = 4b$ である（定理~\ref{thm:C-goodtwists}）。
 %% END LCV7
 
 %% BLOCK id=6A1B kind=def topic=gt-proj-denominator
-%%   lean=ClearsProjectionAt,HasProjectionAndPairingBounds
-%%   basis=lean-statement collated=snap-20261207-4
-\begin{definition}[射影の分母]\label{def:C-denominators}
-\leanhead{\lean{ThetaLift.Selmer.ClearsProjectionAt}、\lean{HasProjectionAndPairingBounds}}{AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean:29、KeyTheorems/GoodTwists/RegularFamily/Statement.lean:23}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}$、$1 \le j \le m$、$\beta, \beta' \in \mathbb{R}$ とする。$\mathcal{Z}$ を、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi$）の、良い形式への制限の像、$\mathrm{pr}_{\mathcal{Z}}$ を $\mathcal{Z}$ への直交射影とする。\textbf{$\iota$、$\psi$、$j$ で、分母が $(\beta, \beta')$ 以下}とは、次の二つが成り立つことである。
+%%   lean=ClearsProjectionAt,HasProjectionAndPairingBounds,IsTestForm
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{definition}[射影の分母、主な組との内積]\label{def:C-denominators}
+\leanhead{\lean{ThetaLift.Selmer.ClearsProjectionAt}、\lean{ThetaLift.Selmer.HasProjectionAndPairingBounds}、\lean{ThetaLift.DescentPair.IsTestForm}}{AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean:29、KeyTheorems/GoodTwists/RegularFamily/Statement.lean:23、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:144}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$O$ を降下の対（階数 $r'$ の空間から、定値の空間 $V$ へ）、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$\mathrm{pr}_{\mathcal{Z}}$ を $\mathcal{Z}$ への直交射影、$\beta, \beta' \in \mathbb{R}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
+\item $\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ が、\textbf{$\iota$ で、$\mathcal{Z}$ への射影の分母を $\beta$ で払う}とは：
 \[
-  |\iota(\det\Lambda)|_p \ge \exp\bigl(-\dim\mathcal{Z}\cdot r\,\beta\bigr),
+  |\iota(\det\Lambda)|_p \ge \exp\bigl(-\dim\mathcal{Z}\cdot r'\,\beta\bigr),
 \]
-かつ、$\iota$ で整で、偽の持ち上げと直交する、すべての形式 $y$ について、$\Lambda\bigl(\mathrm{pr}_{\mathcal{Z}}\,y\bigr)$ は $\iota$ で整。
-\item $j$ についての主な組 $(\nu, z)$ と、二つの試験形式 $\Xi$、$\Xi'$ について
+かつ、$\iota$ で整で、偽の持ち上げと直交する（$e_0$、$\mathcal{Z}^\perp$ について。定義~\ref{def:C-denominatorLe}）すべての $y \in \mathcal{A}(V)$ について、$\Lambda\bigl(\mathrm{pr}_{\mathcal{Z}}\,y\bigr)$ は $\iota$ で整。
+\item 添字の集合 $I$ と、$a \in I$ ごとに、$L$ 値のデータ（その降下の対 $O_a$、定値の空間 $V_a$）と $\varphi_a \in \mathcal{A}(V_a)$ を取る。\textbf{$\iota$ で、射影の分母が $\beta$、$(\varphi_a)_a$ との内積が $\beta'$ 以下}とは：
+\begin{enumerate}[label=(\roman*),nosep]
+\item (1) の意味で、$\iota$ で $\mathcal{Z}$ への射影の分母を $\beta$ で払う $\Lambda$ がある。
+\item すべての $a \in I$ と、$O_a$ の二つの試験形式 $\Xi$、$\Xi' \in \mathcal{A}(V_a)$（$p$ の上のすべての素点で整で、偽の持ち上げと直交する形式）について
 \[
-  \bigl|\iota\bigl(\langle\mathrm{pr}_{\mathbb{C}\varphi}\,\Xi,\ \mathrm{pr}_{\mathbb{C}\varphi}\,\Xi'\rangle\bigr)\bigr|_p \le e^{\beta'},
+  \bigl|\iota\bigl(\langle\mathrm{pr}_{\mathbb{C}\varphi_a}\,\Xi,\ \mathrm{pr}_{\mathbb{C}\varphi_a}\,\Xi'\rangle\bigr)\bigr|_p \le e^{\beta'} .
 \]
-$\varphi$ は、指標 $\nu\psi$ の、$U(1)$ からの持ち上げ。
 \end{enumerate}
-（良い形式、偽の持ち上げ、主な組、試験形式の定義は、これから書く。）
+\end{enumerate}
 \end{definition}
 %% END 6A1B
+%% BLOCK id=F87N kind=def topic=gt-proj-denominator
+%%   lean=HasRegularProjectionAndPairingBoundsAt,descentPair,goodLift,IsMainPair,regularMainPairLift
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{definition}[データでの、射影の分母の条件]\label{def:C-denominators-data}
+\leanhead{\lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt}}{MainProof/Data/CriticalPairs.lean:398}
+$\vartheta \in \mathrm{Tm}$、$1 \le j \le m$、$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。\textbf{$\iota$、$\vartheta$、$j$ で、データの分母の条件が成り立つ}とは、定義~\ref{def:C-denominators} (2) が、次の入力で成り立つことである。
+\begin{itemize}[nosep]
+\item $O$ は、$j$ 本目の持ち上げの降下の対（ひねりは $\vartheta$。\lean{AdmissibleData.descentPair}）、$e_0$ は、良い型の冪等元（\lean{AdmissibleData.e₀}）、$\mathcal{Z}$ は、$W_j$ の上の良い形式の、持ち上げの像（\lean{AdmissibleData.goodLift}）。
+\item $I$ は、$j$ についての主な組 $(\nu, z)$（\lean{AdmissibleData.CriticalPair.IsMainPair}）の全体。$a = (\nu, z)$ の $L$ 値のデータは、組とひねり $\vartheta$ から作るもの、$\varphi_a$ は、指標 $\nu\vartheta$ の、$U(1)$ からの、正規化した持ち上げ（\lean{AdmissibleData.regularMainPairLift}）。
+\item $\beta = \pi_p$、$\beta' = d_p$（定義~\ref{def:C-localexp}）。
+\end{itemize}
+\end{definition}
+%% END F87N
 %% BLOCK id=JG7T kind=prose role=main topic=gt-proj-denominator
 %%   basis=reading
 直交射影は、整な形式を、整でない形式に送ることがある（分母が出る）。(1) は、その分母を払う作用素 $\Lambda$ があって、$\det\Lambda$ が、$p$ で、あまり小さくない、という条件である。
 %% END JG7T
 
+%% BLOCK id=5FDH kind=def topic=gt-local-numbers
+%%   lean=twistRamificationAllowance,twistedSelmerLengthBudget,inverseRatioValuationAtLevelPrime,inverseRatioValuationAwayFromPrime,offPrimeLevelIndex,tameDefectValuationCoefficient,tameCupExponent,crystallineLossInteger,crystallineLoss,tameCrystallineDefectBound,localDefectPerRankBound,ribetError,ribetErrorAtGroupVal,projectionDenominatorValuationBudget,inverseRatioLogAtPrime,projectionPairingLogAtPrime
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{definition}[素数ごとの数の、成分の形]\label{def:C-localexp-general}
+\leanhead{\lean{GoodTwists.Selmer.twistRamificationAllowance}、\lean{GoodTwists.Selmer.twistedSelmerLengthBudget}、\lean{GoodTwists.Selmer.inverseRatioValuationAwayFromPrime}、\lean{GoodTwists.Selmer.inverseRatioValuationAtLevelPrime}、\lean{GoodTwists.Selmer.offPrimeLevelIndex}、\lean{GoodTwists.Selmer.tameDefectValuationCoefficient}、\lean{PadicHodge.Lift.tameCupExponent}、\lean{GoodTwists.Selmer.crystallineLossInteger}、\lean{GoodTwists.Selmer.crystallineLoss}、\lean{GoodTwists.Selmer.tameCrystallineDefectBound}、\lean{GoodTwists.Selmer.localDefectPerRankBound}、\lean{GoodTwists.Selmer.ribetError}、\lean{GoodTwists.Selmer.ribetErrorAtGroupVal}、\lean{GoodTwists.Selmer.projectionDenominatorValuationBudget}、\lean{GoodTwists.Selmer.inverseRatioLogAtPrime}、\lean{GoodTwists.Selmer.projectionPairingLogAtPrime}}{KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:391、KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean:18、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:184、KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean:24、KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean:30、KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean:22、GaloisRepresentations/PadicHodge/Lifting/CupOrthogonalityBounds.lean:455、KeyTheorems/GoodTwists/LocalLoss/Basic.lean:78、KeyTheorems/GoodTwists/LocalLoss/Basic.lean:83、KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean:28、KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean:34、KeyTheorems/GoodTwists/Denominators/RibetValuationCost.lean:21、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:189、KeyTheorems/GoodTwists/Denominators/ProjectionValuationBounds.lean:21、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:220、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:271}
+$p$ を素数とする。自然数 $\bar{f}, \bar{r}, \bar{t}, \bar{h}, \bar{m}, \bar{k}, \bar{b}, \bar{M}, \bar{N}, o, h' \in \mathbb{N}$、素数の対 $(P_0, P_1)$、実数 $a, s, l \ge 0$、自然数 $c, e, g$ について、次の数を置く。
+\begin{align*}
+  \mathrm{ram}(p) &= 2^{-p}, \\
+  \mathrm{sel}(p;\ \bar{f}, \bar{r}, \bar{N}, a) &= (4\bar{f} + 3)\,\bar{r}\,v_p(\bar{N}) + a, \\
+  \mathrm{rr}(p;\ P_0, P_1, a) &= 4\,v_p\bigl(P_{i(p)} - 1\bigr) + a,\qquad i(p) = \begin{cases}1 & (P_0 = p) \\ 0 & (P_0 \ne p)\end{cases} \\
+  c_{\mathrm{tame}}(\bar{r}, \bar{t}, \bar{h}) &= 2\bar{t}\Bigl(3\bar{r}^2\bigl((\bar{r} + \bar{t})\bar{r} + 1\bigr)^2 + 150\bigl(\bar{h}^2 + 4\bar{t} + 2\bigr)\Bigr), \\
+  C_{\mathrm{crys}}(\bar{h}, \bar{b}) &= (2\bar{b})!\cdot\Bigl(\prod_{\bar{b} - 30\bar{h}^3 < n \le \bar{b} + 30\bar{h}^3}n\Bigr)^{\bar{h}^3},\qquad \mathrm{crys}(\bar{h}, \bar{b}, p) = v_p\bigl(C_{\mathrm{crys}}(\bar{h}, \bar{b})\bigr), \\
+  \mathrm{dfct}(p;\ \bar{M}, c, \bar{m}, \bar{k}, \bar{h}, \bar{b}) &= c\,v_p(\bar{M}) + 3\cdot10^5\,\frac{\bar{m}}{\bar{k}}\,\mathrm{crys}(\bar{h}, \bar{b}, p), \\
+  \mathrm{loc}(\bar{f}, l) &= 4\bar{f}\,l, \\
+  \mathrm{err}(\bar{t}, \bar{f}, o, g, \bar{h}) &= \bar{t}\,o + \bigl(8\bar{f}\bar{t} + 2 + (4\bar{t} + 1)\bar{h}^{22} + \bar{h}\bigr)g, \\
+  \mathrm{bud}(\bar{t};\ s, a, l, e, g) &= l + s + 2\bar{t}\,a + e + g, \\
+  \mathrm{rrlog}(p;\ P_0, P_1, a) &= \mathrm{rr}(p;\ P_0, P_1, a)\log p,\qquad \mathrm{pairlog}(p;\ h', s) = \bigl(s + v_p(h')\bigr)\log p .
+\end{align*}
+\end{definition}
+%% END 5FDH
+
 %% BLOCK id=WZUJ kind=def topic=gt-local-numbers
-%%   lean=twistedSelmerLengthBudget,tameCrystallineDefectBound,localDefectPerRankBound,ribetErrorAtGroupVal,projectionDenominatorValuationBudget,regularRatioLogBound,regularProjectionLogBound,mainPairProjectionPairingLogBound,chosenGroupOrder,oddClassLengthBoundingInteger,offPrimeLevelIndex,crystallineLoss,tameDefectValuationCoefficient,tameCupExponent,twistRamificationAllowance,inverseRatioValuationAwayFromPrime
-%%   basis=lean-statement collated=snap-20261207-4
-\begin{definition}[素数ごとの数]\label{def:C-localexp}
-\leanhead{\lean{GoodTwists.Selmer.twistedSelmerLengthBudget}、\lean{tameCrystallineDefectBound}、\lean{localDefectPerRankBound}、\lean{GoodTwists.Selmer.ribetErrorAtGroupVal}、\lean{projectionDenominatorValuationBudget}、\lean{regularRatioLogBound}、\lean{regularProjectionLogBound}、\lean{mainPairProjectionPairingLogBound}、\lean{chosenGroupOrder}}{KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean:18、KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean:28、KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean:34、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:189、KeyTheorems/GoodTwists/Denominators/ProjectionValuationBounds.lean:21、MainProof/Data/CriticalPairs.lean:364、MainProof/Data/CriticalPairs.lean:368、MainProof/Data/CriticalPairs.lean:371、MainProof/Data/LevelsAndForms.lean:101}
-$N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位数の積、$h_1$ を、$U(1)$ の（選んだレベルについての）類数、$h_{\mathrm{odd}}$ を、奇の類の長さを抑える自然数（\lean{oddClassLengthBoundingInteger}）とする。素数 $p$ について、$p_{i(p)}$ を、レベルの二つの素数 $p_0$、$p_1$ のうち、$p$ から離して選んだ方とする（\lean{offPrimeLevelIndex}）。
+%%   lean=defectBound,localDefectBound,projectionDenominatorValuationBound,twistedSelmerLengthBudget,tameCrystallineDefectBound,localDefectPerRankBound,ribetErrorAtGroupVal,projectionDenominatorValuationBudget,regularRatioLogBound,regularProjectionLogBound,mainPairProjectionPairingLogBound,chosenGroupOrder,oddClassLengthBoundingInteger,offPrimeLevelIndex,crystallineLoss,tameDefectValuationCoefficient,tameCupExponent,twistRamificationAllowance,inverseRatioValuationAwayFromPrime
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{definition}[素数ごとの数（データでの値）]\label{def:C-localexp}
+\leanhead{\lean{Selmer.defectBound}、\lean{Selmer.localDefectBound}、\lean{AdmissibleData.projectionDenominatorValuationBound}、\lean{AdmissibleData.regularRatioLogBound}、\lean{AdmissibleData.regularProjectionLogBound}、\lean{AdmissibleData.mainPairProjectionPairingLogBound}、\lean{AdmissibleData.chosenGroupOrder}、\lean{GoodTwists.Selmer.oddClassLengthBoundingInteger}}{MainProof/Data/CriticalPairs.lean:333、MainProof/Data/CriticalPairs.lean:339、MainProof/Data/CriticalPairs.lean:345、MainProof/Data/CriticalPairs.lean:364、MainProof/Data/CriticalPairs.lean:368、MainProof/Data/CriticalPairs.lean:371、MainProof/Data/LevelsAndForms.lean:101、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:197}
+$N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位数の積、$h_1$ を、$U(1)$ の（選んだレベルについての）類数、$h_{\mathrm{odd}}$ を、奇の類の長さを抑える自然数とする。素数 $p$ について、$p_{i(p)}$ を、レベルの二つの素数 $p_0$、$p_1$ のうち、$p$ から離して選んだ方とする。定義~\ref{def:C-localexp-general} の成分に、$\bar{f} = f$、$\bar{r} = r$、$\bar{t} = t$、$\bar{h} = \Delta/2$、$\bar{m} = m$、$\bar{k} = k$、$\bar{b} = b$、$\bar{M} = M$、$\bar{N} = N_{\mathrm{GL}}$、$(P_0, P_1) = (p_0, p_1)$、$o = v_p(h_{\mathrm{odd}})$、$g = v_p(N_{\mathrm{GL}})$、$h' = h_1$ を入れて、次の数を置く。
+\begin{align*}
+  \mathrm{ram}_p &= \mathrm{ram}(p),\quad \mathrm{sel}_p = \mathrm{sel}(p;\ f, r, N_{\mathrm{GL}}, \mathrm{ram}_p),\quad r_p = \mathrm{rr}(p;\ p_0, p_1, \mathrm{ram}_p),\quad c_{\mathrm{tame}} = c_{\mathrm{tame}}(r, t, \Delta/2), \\
+  \lambda_p &= \mathrm{loc}\bigl(f,\ \mathrm{dfct}(p;\ M, c_{\mathrm{tame}}, m, k, \Delta/2, b)\bigr),\quad \eta_p = \mathrm{err}\bigl(t, f, v_p(h_{\mathrm{odd}}), v_p(N_{\mathrm{GL}}), \Delta/2\bigr), \\
+  c_p &= \mathrm{bud}\bigl(t;\ \mathrm{sel}_p, \mathrm{ram}_p, \lambda_p, \eta_p, v_p(N_{\mathrm{GL}})\bigr) .
+\end{align*}
+式を展開すると、
 \begin{align*}
   \mathrm{ram}_p &= 2^{-p}, \\
   \mathrm{sel}_p &= (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}, \\
@@ -10481,9 +10528,9 @@ $N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位
   \eta_p &= t\,v_p(h_{\mathrm{odd}}) + \Bigl(8ft + 2 + (4t + 1)\bigl(\tfrac{\Delta}{2}\bigr)^{22} + \tfrac{\Delta}{2}\Bigr)v_p(N_{\mathrm{GL}}), \\
   c_p &= \lambda_p + \mathrm{sel}_p + 2t\cdot\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})
 \end{align*}
-（$\mathrm{crys}_p$ は、$p$ の上の、結晶的な損失 \lean{crystallineLoss}。$c_{\mathrm{tame}}$ は、馴分岐の型の損の係数 \lean{tameDefectValuationCoefficient}（中の式は \lean{tameCupExponent}）で、$b$ によらない。$\Delta/2$ は、半分の隙間。Lean の名前は、順に \lean{twistRamificationAllowance}、\lean{GoodTwists.Selmer.twistedSelmerLengthBudget}、\lean{GoodTwists.Selmer.inverseRatioValuationAwayFromPrime}、\lean{localDefectPerRankBound}、\lean{GoodTwists.Selmer.ribetErrorAtGroupVal}、\lean{projectionDenominatorValuationBudget}）。素数ごとの、三つの上界（対数の単位）を
+（$\mathrm{crys}_p = \mathrm{crys}(\Delta/2, b, p)$、$\Delta/2$ は、半分の隙間）。素数ごとの、三つの上界（対数の単位）を
 \[
-  R_p = r_p\log p,\qquad \pi_p = c_p\log p,\qquad d_p = \bigl(c_p + v_p(h_1)\bigr)\log p
+  R_p = \mathrm{rrlog}(p;\ p_0, p_1, \mathrm{ram}_p) = r_p\log p,\qquad \pi_p = c_p\log p,\qquad d_p = \mathrm{pairlog}(p;\ h_1, c_p) = \bigl(c_p + v_p(h_1)\bigr)\log p
 \]
 とする。
 \end{definition}
@@ -10491,7 +10538,7 @@ $N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位
 
 %% BLOCK id=VR6D kind=prose role=main topic=gt-local-numbers
 %%   basis=lean-statement
-\noindent 三つの役目に、別々の数が付いている（定義を読んだ）。$L$ 値の比の上界は $r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}$ で、これは、$L$ 値の比と群環の元の値を結ぶ不等式（補題~\ref{lem:C-bridge-Lineq}）の右辺 $4v(\mathrm{N}w - 1)$ の形そのものである。$c_p$ も、定理~\ref{thm:C-ribet} の (2) の四つの項を、そのまま足した形である。
+\noindent 三つの役目に、別々の数が付いている（定義を読んだ）。$L$ 値の比の上界は $r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}$ で、これは、$L$ 値の比と群環の元の値を結ぶ不等式（補題~\ref{lem:C-bridge-Lineq}）の右辺 $4v(\mathrm{N}w - 1)$ の形そのものである。$c_p$ は、リベの方法の予算の不等式（定理~\ref{thm:C-ribetexit}：(2) の右辺 $+\ v_p(N_{\mathrm{GL}}) \le r'\cdot c_p$）が、$r' \ge 1$、$t' \le t$ のとき成り立つように、五項を足したものである（\lean{GoodTwists.Selmer.liftValuationBound_add_stabilizer_le}。読み方は解釈~\ref{int:C-ribet}）。Lean の名前の対応：$\mathrm{ram}_p$ は \lean{GoodTwists.Selmer.twistRamificationAllowance}、$\mathrm{sel}_p$ は \lean{GoodTwists.Selmer.twistedSelmerLengthBudget}、$r_p$ は \lean{GoodTwists.Selmer.inverseRatioValuationAwayFromPrime}、$\lambda_p$ は \lean{Selmer.localDefectBound}（中の $\mathrm{dfct}$ は \lean{Selmer.defectBound}）、$\eta_p$ は \lean{GoodTwists.Selmer.ribetErrorAtGroupVal}、$c_p$ は \lean{AdmissibleData.projectionDenominatorValuationBound}。$c_{\mathrm{tame}}$ は $b$ によらない。
 
 $p \nmid N_{\mathrm{GL}}$ なら $\mathrm{sel}_p = 2^{-p}$、$p \nmid p_{i(p)} - 1$ なら $r_p = 2^{-p}$ で、ほぼ $0$ である。$2^{-p}$ は、和が収束するように選んだ、任意の小さい数。どの数も、$\iota$ にも、ひねりにも、$j$ にもよらない。$R_p$ は $L$ 値の比、$\pi_p$ は、持ち上げ全体への射影、$d_p$ は、主な組への射影の内積（階数 $1$ の類数の分が足される）の上界である。
 %% END VR6D
@@ -10508,11 +10555,12 @@ $p \nmid N_{\mathrm{GL}}$ なら $\mathrm{sel}_p = 2^{-p}$、$p \nmid p_{i(p)} -
 定義~\ref{def:C-localexp} の数は、どれも、決まった整数の $p$ 進付値と、$2^{-p}$ の和である。だから、下界の側の素数の種類は、\textbf{どの整数を割るか}で決まる。Lean に、種類の述語は無い（数の定義の中の付値が、その役目をしている）。
 %% END X278
 
-%% BLOCK id=DR34 kind=def topic=gt-prime-kinds
+%% BLOCK id=DR34 kind=interp role=summary topic=gt-prime-kinds
 %%   lean=chosenGroupOrder,offPrimeLevelIndex,oddClassLengthBoundingInteger,crystallineLoss,crystallineLossInteger,inverseRatioValuationAwayFromPrime,twistedSelmerLengthBudget,tameCrystallineDefectBound,ribetErrorAtGroupVal,projectionDenominatorValuationBudget
-%%   basis=lean-statement collated=snap-20261207-4
-\begin{definition}[費用の出る素数の集合]\label{def:C-kinds}
-\leanhead{\lean{chosenGroupOrder}、\lean{Selmer.offPrimeLevelIndex}、\lean{oddClassLengthBoundingInteger}、\lean{crystallineLoss}、\lean{crystallineLossInteger}、\lean{GoodTwists.Selmer.inverseRatioValuationAwayFromPrime}、\lean{GoodTwists.Selmer.twistedSelmerLengthBudget}、\lean{tameCrystallineDefectBound}、\lean{GoodTwists.Selmer.ribetErrorAtGroupVal}、\lean{projectionDenominatorValuationBudget}}{MainProof/Data/LevelsAndForms.lean:101、KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean:30、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:197、KeyTheorems/GoodTwists/LocalLoss/Basic.lean:83、KeyTheorems/GoodTwists/LocalLoss/Basic.lean:78、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:184、KeyTheorems/GoodTwists/Denominators/TwistValuationBounds.lean:18、KeyTheorems/GoodTwists/LocalLoss/DefectBounds.lean:28、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:189、KeyTheorems/GoodTwists/Denominators/ProjectionValuationBounds.lean:21}
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[費用の出る素数の集合]\label{def:C-kinds}
+（この六つの集合の定義は、いまの Lean に無い。数の定義（定義~\ref{def:C-localexp-general}、\ref{def:C-localexp}）の中の付値が、その役目をしている。この文書の言い方である。）
+
 素数の、六つの有限集合を置く。
 \begin{center}\small
 \begin{tabular}{@{}p{0.2\linewidth}p{0.4\linewidth}p{0.32\linewidth}@{}}
@@ -10529,7 +10577,7 @@ $S_1$ & $\{p : p \mid h_1\}$ & $d_p$ の $v_p(h_1)\log p$ \\
 \end{tabular}
 \end{center}
 $p$ が、六つのどれにも入らなければ、$r_p = \mathrm{sel}_p = 2^{-p}$、$\lambda_p = \eta_p = 0$、$c_p = (1 + 2t)\,2^{-p}$。
-\end{definition}
+\end{interpretation}
 %% END DR34
 
 %% BLOCK id=QX3S kind=interp role=summary topic=gt-prime-kinds,prime-kinds
@@ -10564,15 +10612,15 @@ $S_{\mathrm{GL}}$、$S_{R}$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付値
 %% END 0P6F
 
 %% BLOCK id=YN92 kind=interp role=main topic=gt-regular-family
-%%   lean=HasProjectionAndPairingBounds
-%%   basis=lean-statement collated=snap-20261207-5
+%%   lean=HasProjectionAndPairingBounds,HasRegularProjectionAndPairingBoundsAt
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{interpretation}[正則な族（この文書の言い方）]\label{def:C-regular}
-（いまの Lean に、この述語の定義は無い。以前の \texttt{HasPrimewiseTwistBounds} は、印 \texttt{snap-20261207-5} で消えた。Lean の定理は、ひねりの族 $\iota \mapsto \xi_\iota$ と、下の (1)・(2) に当たる $\iota$ ごとの条件を、直に仮定に取る。(2) の条件は \lean{HasProjectionAndPairingBounds}。この文書では、二つの条件をまとめて言う時に、この言葉を使う。）
+（いまの Lean に、この述語の定義は無い。Lean の定理は、ひねりの族 $\iota \mapsto \xi_\iota$ と、下の (1)・(2) に当たる $\iota$ ごとの条件を、直に仮定に取る。(2) の条件は \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt}。この文書では、二つの条件をまとめて言う時に、この言葉を使う。）
 
 素数ごとの実数 $(R_p)_p$、$(\pi_p)_p$、$(d_p)_p$ を取る。$\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$（素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとに一つ）が、\textbf{$\bigl((R_p), (\pi_p), (d_p)\bigr)$ について正則}とは、次の二つが成り立つことである。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item すべての $\iota$ で、$\xi_\iota$ は、$\iota$ で、比が $R_p$ 以下（定義~\ref{def:C-smallratios}）。
-\item すべての $\iota$ と $1 \le j \le m$ について、$\iota$、$\xi_\iota^{\,j}$、$j$ で、分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。
+\item すべての $\iota$ と $1 \le j \le m$ について、$\iota$、$\xi_\iota^{\,j}$、$j$ で、射影の分母が $\pi_p$、主な組との内積が $d_p$ 以下（定義~\ref{def:C-denominators}、\ref{def:C-denominators-data}）。
 \end{enumerate}
 \end{interpretation}
 %% END YN92
@@ -10583,39 +10631,44 @@ $S_{\mathrm{GL}}$、$S_{R}$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付値
 
 %% BLOCK id=Q1FS kind=thm topic=gt-good-twists
 %%   lean=exists_twist_with_inverseRatio_projection_and_pairing_bounds,HasRegularProjectionAndPairingBoundsAt
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[良いひねりの存在（$\iota$ ごと）]\label{thm:C-goodtwists}
 \leanhead{\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}、\lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt}}{MainProof/LowerBound/RegularFamilyExistence/PointwiseTwistBounds.lean:197、MainProof/Data/CriticalPairs.lean:398}
-$(R_p)$、$(\pi_p)$、$(d_p)$ を、定義~\ref{def:C-localexp} の数とする。素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\xi \in \mathrm{Tw}^{(m)}$ で、次の二つを満たすものがある。
+$R_p$、$\pi_p$、$d_p$ を、定義~\ref{def:C-localexp} の数とする。素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\xi \in \mathrm{Tw}^{(m)}$ で、次の二つを満たすものがある。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\xi$ は、$\iota$ で、比が $R_p$ 以下（定義~\ref{def:C-smallratios}。$p \nmid q_\xi$ を含む）。
-\item すべての $1 \le j \le m$ について、$\iota$、$\xi^{\,j}$、$j$ で、分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。
+\item $\xi$ は、$\iota$ で、比が $R_p$ 以下（定義~\ref{def:C-smallratios}。$\mathcal{M}$ は選んだ素点の集合、$z_{\max} = t$、$w_{\max} = 4b$）。
+\item すべての $1 \le j \le m$ について、$\iota$、$\xi^{\,j}$、$j$ で、データの分母の条件が成り立つ（定義~\ref{def:C-denominators-data}。射影の分母が $\pi_p$、主な組との内積が $d_p$ 以下）。
 \end{enumerate}
 \end{theorem}
 %% END Q1FS
 %% BLOCK id=NBV0 kind=remark role=summary topic=gt-good-twists,gt-regular-family
 %%   lean=HasRegularProjectionAndPairingBoundsAt,exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds
 %%   basis=lean-statement
-\noindent 定理は、$\iota$ を一つ決めた形で述べてある。正則な族（解釈~\ref{def:C-regular}）が在ることは、これと同じことである：$\iota$ ごとに $\xi$ を一つ選べば族になり、族からは、$\xi_\iota$ が取れる（以前の Lean には、この同値の補題が在った。述語と一緒に、印 \texttt{snap-20261207-5} で消えた）。(2) の条件は、Lean では、$\iota$・ひねり・$j$ を引数にした一つの名前 \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt} で、体積の側の出口（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。\ref{sec:stateC}）の仮定にも、同じ名前で現れる。
+\noindent 定理は、$\iota$ を一つ決めた形で述べてある。正則な族（解釈~\ref{def:C-regular}）が在ることは、これと同じことである：$\iota$ ごとに $\xi$ を一つ選べば族になり、族からは、$\xi_\iota$ が取れる（いまの Lean に、この同値の補題は無い）。(2) の条件は、Lean では、$\iota$・ひねり・$j$ を引数にした一つの名前 \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt} で、体積の側の出口（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。\ref{sec:stateC}）の仮定にも、同じ名前で現れる。
 %% END NBV0
 
 %% BLOCK id=3CK5 kind=thm topic=gt-prime-sums
 %%   lean=sum_inverseRatioLogAtPrime_le,inverseRatioLogSumBound,sum_projectionDenominatorValuationBudget_mul_log_le,sum_projectionPairingLogAtPrime_le,tameDefectValuationCoefficient,localDefectLogSum
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{lemma}[素数についての和（三つの補題）]\label{lem:C-sums-general}
-\leanhead{\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le}、\lean{GoodTwists.Selmer.inverseRatioLogSumBound}、\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le}、\lean{GoodTwists.Selmer.sum_projectionPairingLogAtPrime_le}}{KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:224、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:215、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:341、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:281}
-$U$ を、素数の有限集合とする。
+\leanhead{\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le}、\lean{GoodTwists.Selmer.inverseRatioLogSumBound}、\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le}、\lean{GoodTwists.Selmer.projectionGroupOrderLogCoefficient}、\lean{GoodTwists.Selmer.oddClassLogBound}、\lean{GoodTwists.Selmer.sum_projectionPairingLogAtPrime_le}}{KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:224、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:215、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:341、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:289、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:32、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:281}
+$U$ を、素数の有限集合とする。記号は定義~\ref{def:C-localexp-general} のもの。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item 二つの数 $p_0$、$p_1$ と、素数ごとの数 $\mathrm{ram}_p \ge 0$ について、$\sum_{p \in U}\mathrm{ram}_p\log p \le 2$ なら
+\item 自然数 $P_0$、$P_1$ と、素数ごとの数 $a_p \ge 0$ について、$\sum_{p \in U}a_p\log p \le 2$ なら
 \[
-  \sum_{p \in U}\bigl(4\,v_p(p_{i(p)} - 1) + \mathrm{ram}_p\bigr)\log p \;\le\; 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2 .
+  \sum_{p \in U}\mathrm{rrlog}(p;\ P_0, P_1, a_p) \;\le\; 4\bigl(\log(P_0 - 1) + \log(P_1 - 1)\bigr) + 2 .
 \]
-\item 射影の分母の上界 $c_p$ について
+\item $E'$ を、$\mathbb{Q}(\zeta_{N'})$（$N' \ge 1$）に含まれる CM 体、$h_{E'}$ をその類数、$\bar{f}, \bar{r}, \bar{t}, \bar{h}, \bar{M}, \bar{m}, \bar{k}, \bar{b}, \bar{N} \in \mathbb{N}$、$o$ を、奇の類の長さを抑える最小の正の整数（\lean{GoodTwists.Selmer.oddClassLengthBoundingInteger}。長さの上界は $\bar{t}$）、$c = c_{\mathrm{tame}}(\bar{r}, \bar{t}, \bar{h})$ とする。
 \[
-  \sum_{p \in U}c_p\log p \;\le\; 4f\cdot\Bigl(c_{\mathrm{tame}}\log M + 3\cdot10^5\,\frac{m}{k}\log C_{\mathrm{crys}}\Bigr) + A\log N_{\mathrm{GL}} + t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) + 2(1 + 2t),
+  c_p' \;=\; \mathrm{bud}\Bigl(\bar{t};\ \mathrm{sel}\bigl(p;\ \bar{f}, \bar{r}, \bar{N}, \mathrm{ram}(p)\bigr),\ \mathrm{ram}(p),\ \mathrm{loc}\bigl(\bar{f}, \mathrm{dfct}(p;\ \bar{M}, c, \bar{m}, \bar{k}, \bar{h}, \bar{b})\bigr),\ \mathrm{err}\bigl(\bar{t}, \bar{f}, v_p(o), v_p(\bar{N}), \bar{h}\bigr),\ v_p(\bar{N})\Bigr)
 \]
-$c_{\mathrm{tame}}$ は、馴分岐の型の損の係数（\lean{tameDefectValuationCoefficient}。定義~\ref{def:C-localexp} の式）。第一項は、Lean の \lean{GoodTwists.Selmer.localDefectLogSum} の $4f$ 倍。
-\item 素数ごとの数 $\pi_p \ge 0$ と $h \in \mathbb{N}$ について、$\sum_{p \in U}\pi_p\log p \le B$（$B \in \mathbb{R}$）なら、$\sum_{p \in U}\bigl(\pi_p + v_p(h)\bigr)\log p \le B + \log h$。
+と置くと
+\begin{align*}
+  \sum_{p \in U}c_p'\log p \;&\le\; 4\bar{f}\cdot\Bigl(c\log\bar{M} + 3\cdot10^5\,\frac{\bar{m}}{\bar{k}}\log C_{\mathrm{crys}}(\bar{h}, \bar{b})\Bigr) + A'\log\bar{N} \\
+  &\qquad + \bar{t}\bigl(4(N' + \bar{t} + 3)^{27}\log 2 + \log h_{E'}\bigr) + 2(1 + 2\bar{t}),
+\end{align*}
+$A' = (4\bar{f} + 3)\bar{r} + 8\bar{f}\bar{t} + 3 + (4\bar{t} + 1)\bar{h}^{22} + \bar{h}$。
+\item 素数ごとの数 $\beta_p \ge 0$ と $h' \in \mathbb{N}$、$B \in \mathbb{R}$ について、$\sum_{p \in U}\beta_p\log p \le B$ なら、$\sum_{p \in U}\mathrm{pairlog}(p;\ h', \beta_p) \le B + \log h'$。
 \end{enumerate}
 \end{lemma}
 %% END 3CK5
@@ -10624,7 +10677,7 @@ $c_{\mathrm{tame}}$ は、馴分岐の型の損の係数（\lean{tameDefectValua
 %%   lean=sum_inverseRatioLogAtPrime_le_residueLinearGroupOrder,sum_projectionAndPairingLog_le_of_size_bounds,crystallineLossInteger
 %%   basis=lean-statement
 \begin{interpretation}[素数についての和]\label{lem:C-sums}
-（補題~\ref{lem:C-sums-general} を、定義~\ref{def:C-localexp} の数で読んだ形。(1) の仮定 $\sum_{p \in U}\mathrm{ram}_p\log p \le 2$ は、$\mathrm{ram}_p = 2^{-p}$ なので成り立つ（$\sum_p2^{-p}\log p \le 2$。\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le_residueLinearGroupOrder} の証明の中で使う）。$\Pi$ は、補題~\ref{lem:C-sums-general} (2) の右辺そのものである。Lean で、和をデータの大きさと比べる所は \lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}。）
+（補題~\ref{lem:C-sums-general} を、定義~\ref{def:C-localexp} の数で読んだ形。(1) の仮定 $\sum_{p \in U}\mathrm{ram}_p\log p \le 2$ は、$\mathrm{ram}_p = 2^{-p}$ なので成り立つ（$\sum_p2^{-p}\log p \le 2$。\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le_residueLinearGroupOrder} の証明の中で使う）。(2) は、定義~\ref{def:C-localexp} と同じ入力（$\bar{f} = f$、$\bar{r} = r$、$\bar{t} = t$、$\bar{h} = \Delta/2$、$\bar{M} = M$、$\bar{m} = m$、$\bar{k} = k$、$\bar{b} = b$、$\bar{N} = N_{\mathrm{GL}}$）と $E' = E$、$N' = N_{\mathrm{cyc}}$ で使い、このとき $c_p' = c_p$、$A' = A$、$C_{\mathrm{crys}}(\Delta/2, b) = C_{\mathrm{crys}}$ で、$\Pi$ は (2) の右辺そのものである。(1) は $(P_0, P_1) = (p_0, p_1)$、$a_p = \mathrm{ram}_p$ で、(3) は $\beta_p = c_p$、$h' = h_1$ で使う。Lean で、和をデータの大きさと比べる所は \lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}。）
 
 素数のすべての有限集合 $U$ について
 \begin{align*}
@@ -10641,18 +10694,18 @@ $A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{cry
 %%   basis=lean-statement
 \noindent 右辺は、丸める前の形である（定義を読んだ。和の補題の証明は読んでいない）：$c_{\mathrm{tame}}\log M$、$\log C_{\mathrm{crys}}$、$\log h_E$、$\log h_1$ が、そのまま出る。$R$ は、レベルの二つの素数の対数の和である（$p_i \le b^{11}$ なので、$R \le 88\log b + 2$）。
 
-下界の側は、これを、データの大きさの比べで、$R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + \log h_1 \le \mathcal{B}$ に丸めて使う（\lean{GoodTwists.Selmer.inverseRatioLogSumBound_le_of_dvd}、\lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}、\lean{GoodTwists.Selmer.projectionDenominatorLogSum_le_of_size_bounds}。$\mathcal{B} = fa(\log b)^3/(mk)$ は、定義~\ref{def:C-errors} のもの）。
+下界の側は、これを、データの大きさの比べで、$R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + \log h_1 \le \mathcal{B}$ に丸めて使う（\lean{GoodTwists.Selmer.inverseRatioLogSumBound_le_of_dvd}、\lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}。$\Pi \le \mathcal{B}$ だけの形は、証明の中の private の段 \texttt{GoodTwists.Selmer.projectionDenominatorLogSum\_le\_of\_size\_bounds}。$\mathcal{B} = fa(\log b)^3/(mk)$ は、定義~\ref{def:C-errors} のもの）。
 %% END 5QQM
 
 %% BLOCK id=D2M3 kind=interp role=main topic=gt-good-twists
 %%   basis=reading
 \begin{interpretation}[何を言っているか]\label{int:C-goodtwists}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{局所の条件と、和。}$\iota$ ごとの条件は三つ：導手が $p$ と素、$L$ 値の比が $p$ でほとんど割れない（$e^{R_p} = p^{r_p}$ まで）、射影の分母が小さい（$\pi_p$、$d_p$ まで）。族の条件は、この局所の三つだけで、素数についての和（解釈~\ref{lem:C-sums}）は、族にも $j$ にもよらない、データだけの事実として、別に述べてある。和の右辺 $R$、$\Pi$ は、丸める前の式である。
-\item \textbf{$\Pi$ の主な項は、結晶的な損の分 $12\cdot10^5\,f\,\tfrac{m}{k}\log C_{\mathrm{crys}}$ である}（$\log C_{\mathrm{crys}} \approx 2b\log b$。調査の報告による）。$f\,\tfrac{m}{k}\,b\log b$ の定数倍で、持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。\ref{sec:MI-origins} で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。馴分岐の分 $4f\,c_{\mathrm{tame}}\log M$ は、$b$ について $\log b$ の定数倍（$c_{\mathrm{tame}}$ は $b$ によらない。$\log M \approx 21\log b$）で、主な項より小さい。以前の版の Lean では、この項が $b\log M$ に丸めてあった（候補 142）。いまの版では、丸めていない。
+\item \textbf{局所の条件と、和。}$\iota$ ごとの条件は、定理~\ref{thm:C-goodtwists} の二つ：(1) 比が小さい（導手が $p$ と素で、$L$ 値の比が $p$ でほとんど割れない。$e^{R_p} = p^{r_p}$ まで）、(2) 射影の分母が小さい（$\pi_p$、$d_p$ まで）。族の条件は、この局所の二つだけで、素数についての和（解釈~\ref{lem:C-sums}）は、族にも $j$ にもよらない、データだけの事実として、別に述べてある。和の右辺 $R$、$\Pi$ は、丸める前の式である。
+\item \textbf{$\Pi$ の主な項は、結晶的な損の分 $12\cdot10^5\,f\,\tfrac{m}{k}\log C_{\mathrm{crys}}$ である}（$\log C_{\mathrm{crys}} \approx 2b\log b$。調査の報告による）。$f\,\tfrac{m}{k}\,b\log b$ の定数倍で、持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。\ref{sec:MI-origins} で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。馴分岐の分 $4f\,c_{\mathrm{tame}}\log M$ は、$b$ について $\log b$ の定数倍（$c_{\mathrm{tame}}$ は $b$ によらない。$\log M \approx 21\log b$）で、主な項より小さい。この項は、丸めていない（解釈~\ref{int:C-primekinds}）。
 \item \textbf{ひねりは、$\iota$ ごとに別である。}証明は、素数 $p$ と $\iota$ を一つ決めて、それに合わせたひねりを作る（調査の報告による）。無限素点は、出てこない。
 \item \textbf{一つのひねりの、最初の $m$ 個の冪が、同時に良い。}条件は、$\xi_\iota, \xi_\iota^2, \dots, \xi_\iota^m$ の全部についてである。
-\item \textbf{定理 C での使われ方。}比が小さいこと（(1)）は、スカラー（反復持ち上げの分解の比 $\mathrm{rat}_{ij}$、補助の形式の分母 $\tau_{ij}$）の、$\iota$ での大きさに使う。分母の条件（(2)、(3)）は、持ち上げ一本の費用（\ref{sec:C-liftcost} 章）の中で使う。
+\item \textbf{定理 C での使われ方。}比が小さいこと（(1)）は、スカラー（反復持ち上げの分解の比 $\mathrm{rat}_{ij}$、補助の形式の分母 $\mathrm{turn}_{ij}$）の、$\iota$ での大きさに使う。分母の条件（(2)）は、持ち上げ一本の費用（節~\ref{sec:C-liftcost}）の中で使う。
 \item \textbf{証明の二本の柱}（調査の報告による。まだ読んでいない）。(a) ひねりの定理：新しい素点で分岐するひねりを取ると、セルマー群が短くなり、$L$ 値の比が、ほとんど割れなくなる。(b) リベの方法：射影に分母があると、持ち上げと偽の持ち上げの間に合同ができ、それがセルマー群の元を与える。だから、セルマー群が短ければ、分母は小さい。
 \end{itemize}
 \end{interpretation}
@@ -10706,8 +10759,8 @@ $p > kt$、$\mathrm{crys}_p < h^3$ & 不分岐。$p > 2b$ では、損が $0$（
 \end{tabular}
 \end{center}
 四つとも、共通の核（キシン加群の議論。約 1,570 宣言）を使う。$p > 2b$ で損が $0$ になることも、核の全体を通して示されている。損の形は「跳びの高さ $\div\,(p - 3)$」（\lean{killsCokernel_of_isUnramified}）で、$p$ が重さより大きいと $0$ になる。
-\item \textbf{$\mathrm{crys}_p = 0 \iff p > 2b$。}$\mathrm{crys}_p = v_p\bigl((2b)!\cdot\prod_{|k - b| \le 30h^3}k^{h^3}\bigr)$、$h = r^8$（\lean{crystallineLoss}）。費用を払う素数は、少数ではなく、$p \le 2b$ の全部（約 $2b/\log b$ 個）である。和の主な項 $\log C_{\mathrm{crys}} \approx 2b\log b$ は、ここから来る。素数ごとに $b$ の程度を払う粗い評価では、和が $b^2$ になって、予算に入らない。
-\item \textbf{$\lambda_p$ の、$M$ を割る素数での項は、丸めていない。}$p = p_i$ で証明が出す損は、$b$ によらない定数（$r$、$t$、$\Delta/2$ の式）で、定義~\ref{def:C-localexp} の $c_{\mathrm{tame}}\,v_p(M)$ が、それである（\lean{tameDefectValuationCoefficient}）。以前の版の Lean は、これを $10^6\tfrac{m}{k}b$ に丸めていた（候補 142 で外した）。上界は、表現の成分ごとに、$x$ で割って使う（主成分は $x = 1$、階数 $1$ の指標の成分は $x = t$）ので、係数は、定数 $T$ そのものでなく、$t\cdot T$ の形である（$c_{\mathrm{tame}}$ の頭の $t$）。
+\item \textbf{$\mathrm{crys}_p = 0 \iff p > 2b$。}$\mathrm{crys}_p = v_p\bigl((2b)!\cdot(\prod_{b - 30h^3 < n \le b + 30h^3}n)^{h^3}\bigr)$、$h = \Delta/2 = r^8$（\lean{crystallineLoss}。定義~\ref{def:C-localexp-general}）。$30h^3 = 30r^{24} \le b$ なので、積の因子はどれも $2b$ 以下で、$\iff$ が成り立つ。費用を払う素数は、少数ではなく、$p \le 2b$ の全部（約 $2b/\log b$ 個）である。和の主な項 $\log C_{\mathrm{crys}} \approx 2b\log b$ は、ここから来る。素数ごとに $b$ の程度を払う粗い評価では、和が $b^2$ になって、予算に入らない。
+\item \textbf{$\lambda_p$ の、$M$ を割る素数での項は、丸めていない。}$p = p_i$ で証明が出す損は、$b$ によらない定数（$r$、$t$、$\Delta/2$ の式）で、定義~\ref{def:C-localexp} の $c_{\mathrm{tame}}\,v_p(M)$ が、それである（\lean{tameDefectValuationCoefficient}）。上界は、表現の成分ごとに、$x$ で割って使う（主成分は $x = 1$、階数 $1$ の指標の成分は $x = t$）ので、係数は、定数 $T$ そのものでなく、$t\cdot T$ の形である（$c_{\mathrm{tame}}$ の頭の $t$）。
 \item \textbf{$2, 3, 5, 7$ が導手に入っている理由の一つ。}不分岐な図の補題が $7 \le p$（一部は $5 \le p$）を使う。導手を割る素数は、全部、「分岐した図、符号が一定」の道へ行く。$p = 2$ を分ける所は、一か所（\lean{four_dvd_cyclotomicChar_sub_one}）。
 \end{itemize}
 
@@ -10731,10 +10784,10 @@ $p > kt$、$\mathrm{crys}_p < h^3$ & 不分岐。$p > 2b$ では、損が $0$（
 %%   basis=report
 定理~\ref{thm:C-goodtwists} の証明は、四つの段でできている。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{一つの $\iota$ で、ひねりを作る}（局所の定理。\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}）。素数 $p$ と $\iota$ を決めて、$m$ 重のひねり $\xi$ で、$p \nmid q_\xi$、$L$ 値の比の逆数が $\iota$ で $p^{r_p}$ 以下、分母が $d_p$ 以下、となるものを作る。これが本体である。
+\item \textbf{一つの $\iota$ で、ひねりを作る}（局所の定理。\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}）。素数 $p$ と $\iota$ を決めて、$m$ 重のひねり $\xi$ で、$p \nmid q_\xi$、$L$ 値の比の逆数が $\iota$ で $p^{r_p}$ 以下、射影の分母が $(\pi_p, d_p)$ 以下、となるものを作る。これが本体である。
 \item \textbf{$L$ 値の側の費用の和}：$\sum_pr_p\log p \le 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2$（数の計算。和は、$p_i - 1$ の素因数の分と、収束する級数 $\sum_p2^{-p}\log p$ の分になる）。
-\item \textbf{分母の側の費用の和}：$\sum_pd_p \le \mathcal{B}$（同じ仕組みの、数の計算）。
-\item \textbf{まとめる。}$\iota$ ごとに選んだひねりを並べて族にし、2、3 と合わせて、正則な族の条件にする。
+\item \textbf{分母の側の費用の和}：$\sum_p\pi_p \le \Pi$、$\sum_pd_p \le \Pi + \log h_1$（同じ仕組みの、数の計算。解釈~\ref{lem:C-sums}）。$\mathcal{B}$ への丸めは、別の補題（解釈~\ref{lem:C-sums} の後の注）。
+\item \textbf{まとめる。}$\iota$ ごとに選んだひねりを並べて族にする（正則な族。解釈~\ref{def:C-regular}。族の条件は $\iota$ ごとの (1)(2) だけ）。和（段 2、3）は、族とは別に、使う側（定理 C の証明）で合わせる。
 \end{enumerate}
 2、3 は、ひねりの選び方によらない。段 1 の中身は、次の四つである。
 \begin{enumerate}[label=(\alph*),leftmargin=*]
@@ -10830,7 +10883,7 @@ $S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、
 \item \textbf{同時に効く。}有限個のデータと系に、一つの指標の、最初の $m$ 個の冪が、同時に効く。定理 C で、反復持ち上げの $m$ 本を、一つのひねりで扱えるのは、このためである。
 \item \textbf{素数 $p$ は、はじめから固定である。}格子は $p$ 進の格子、付値は $p$ 進の付値、指標は $p$ 冪の位数。
 \item \textbf{証明の道具}（冒頭と注釈による）。指標を $\psi = \prod_{\mathfrak{q} \in Q}\zeta_{\mathfrak{q}}^{\lambda_{\mathfrak{q}}}$（$\zeta_{\mathfrak{q}}$ は $1$ の冪根、$\lambda_{\mathfrak{q}}$ は準同型）の形に限ると、セルマー群の長さと $L$ 値の付値が、変数 $\zeta_{\mathfrak{q}} - 1$ についての多項式の値の付値で抑えられる（\lean{twistPolynomialAuxiliaryBudget_spec}。セルマー群を、素点を足して小さくしていく降下は、ここに入る）。有限個の多項式が、同時に、付値の小さい値を取る $1$ の冪根がある（\lean{exists_rootsOfUnity_ellVal_eval_le_of_harmonic}）。
-\item \textbf{定理 C への当てはめ}（調査の報告による。まだ読んでいない）。$T_i$ は、持ち上げの空間の固有系のガロア表現の主成分から作り、$\beta_{T_i} \le (4f + 3)\,r\,v_p(N_{\mathrm{GL}})$。$Y_k$ は、ひねったヘッケの $L$ 値を補間する群環の元から作る。$\varepsilon = 2^{-p}$ と取ると、(2) のセルマー群の長さの上界が $\mathrm{sel}_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$、(4) の分岐の上界が $\mathrm{ram}_p = 2^{-p}$ になる（印 \texttt{snap-20261202-11} の定義による読み。(3) の $L$ 値の側は $r_p$）。
+\item \textbf{定理 C への当てはめ}（調査の報告による。まだ読んでいない）。$T_i$ は、持ち上げの空間の固有系のガロア表現の主成分から作り、$\beta_{T_i} \le (4f + 3)\,r\,v_p(N_{\mathrm{GL}})$。$Y_k$ は、ひねったヘッケの $L$ 値を補間する群環の元から作る。$\varepsilon = 2^{-p}$ と取ると、(2) のセルマー群の長さの上界が $\mathrm{sel}_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$、(4) の分岐の上界が $\mathrm{ram}_p = 2^{-p}$ になる（$\mathrm{sel}_p$、$\mathrm{ram}_p$ の式は、定義~\ref{def:C-localexp} と合う。(3) の $L$ 値の側は $r_p$）。
 \end{itemize}
 \end{interpretation}
 %% END WFD2
@@ -10849,7 +10902,7 @@ $S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、
 
 %% BLOCK id=6AH6 kind=def topic=gt-ribet,gt-proj-denominator
 %%   lean=DenominatorLe,IsOrthogonalToFalseLifts,falseLiftsAt,liftHeckeRoot
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[射影の分母]\label{def:C-denominatorLe}
 \leanhead{\lean{DenominatorLe}、\lean{DescentPair.IsOrthogonalToFalseLifts}、\lean{DescentPair.falseLiftsAt}}{AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean:40、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:136、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:117}
 $\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\beta \in \mathbb{R}$ とする。
@@ -10897,50 +10950,97 @@ $\mathrm{sel} \in [0, \infty]$ とする。$y \in \mathcal{A}(V)$ が、$\mathca
 %% END X8YA
 
 %% BLOCK id=WQEL kind=thm topic=gt-ribet
-%%   lean=exists_integral_projection_operator,exists_operator_ellVal_le_liftValuationBound,liftValuationBound,IsAuxTwist
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=exists_operator_ellVal_le_liftValuationBound,liftValuationBound,HasLiftHeckePolynomial,PreservesHeckeEigenspaces
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[分母の上界]\label{thm:C-ribet}
-\leanhead{\lean{GoodTwists.Selmer.exists_integral_projection_operator}、\lean{exists_operator_ellVal_le_liftValuationBound}、\lean{liftValuationBound}、\lean{IsAuxTwist}}{KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:295、KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean:375、KeyTheorems/GoodTwists/Denominators/RibetOperators.lean:33、KeyTheorems/GoodTwists/Selmer/AuxiliaryTwists.lean:43}
-$\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}$ 以下とする（導手とその共役が悪い素点を避け、$\vartheta^{-1}$ の $p$ 進の指標が反円分的で、$\sum_wv(\vartheta^{-1}(\gamma_w) - 1) \le \mathrm{ram}$）。$\mathrm{sel} < \infty$、$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の持ち上げの生成元$\}$ とする。このとき、$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
-\begin{enumerate}[label=(\arabic*),nosep]
-\item $\Lambda$ は、ヘッケの固有空間を保つ。
-\item $\Lambda$ のすべての固有値 $\mu$ について
+\leanhead{\lean{GoodTwists.Selmer.exists_operator_ellVal_le_liftValuationBound}、\lean{GoodTwists.Selmer.liftValuationBound}}{KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean:375、KeyTheorems/GoodTwists/Denominators/RibetOperators.lean:33}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$O$ を降下の対（階数 $r'$ の空間から、定値の空間 $V$ へ。$t' = n' - r'$）、$e_0$ を、選んだ素点の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$\mathrm{ram}, \mathrm{sel}, \mathrm{loc}, \mathrm{err} \in [0, \infty]$ とし、
 \[
-  v\bigl(\iota(\mu)\bigr) \;\le\; \mathrm{sel} \;+\; 2\,t'\cdot\mathrm{ram} \;+\; r'\cdot\lambda_p \;+\; \eta_p .
+  \mathrm{lvb} \;=\; \mathrm{sel} \;+\; 2\,t'\cdot\mathrm{ram} \;+\; r'\cdot\mathrm{loc} \;+\; \mathrm{err}
 \]
+と置く。$\mathsf{S} \subset \mathcal{A}(V)$ を、$\mathsf{S} \subset \mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\mathsf{S}$ となる集合とし、次を仮定する。
+\begin{itemize}[nosep]
+\item $\mathsf{S}$ のどの元も、ある固有系の持ち上げのヘッケ多項式を持つ（\lean{ThetaLift.DescentPair.HasLiftHeckePolynomial}）。
+\item どの $y_0 \in \mathsf{S}$ についても、線形写像 $G : \mathcal{A}(V) \to (\text{形式の空間})$ があって、(i) $\mathsf{S}$ のどの元 $y$ も $G$ の固有ベクトル（$Gy = \mu y$）、(ii) $Gy_0 = \mu y_0$ なら $v(\iota(\mu)) \le \mathrm{lvb}$、(iii) $\iota$ で整で、偽の持ち上げと直交する（$e_0$、$\mathcal{Z}^\perp$ について。定義~\ref{def:C-denominatorLe}）すべての $y$ について、$G(\mathrm{pr}_{\mathcal{Z}}\,y)$ は $\iota$ で整。
+\end{itemize}
+このとき、$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Lambda$ は、ヘッケの固有空間を保つ（レベルの外の、分裂する素点で）。
+\item $\Lambda$ のすべての固有値 $\mu$ について $v\bigl(\iota(\mu)\bigr) \le \mathrm{lvb}$。
 \item $\iota$ で整で、偽の持ち上げと直交する（$e_0$、$\mathcal{Z}^\perp$ について）すべての $y$ について、$\Lambda(\mathrm{pr}_{\mathcal{Z}}\,y)$ は $\iota$ で整。
 \end{enumerate}
 \end{theorem}
 %% END WQEL
+%% BLOCK id=6GZY kind=interp role=summary topic=gt-ribet
+%%   lean=exists_integral_projection_operator,IsAuxTwist,IsLiftGenerator
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[持ち上げの生成元で張られる時の、分母の上界]\label{int:C-ribet-lifts}
+（定理~\ref{thm:C-ribet} の $\mathsf{S}$ を、$\mathcal{Z}$ の $0$ でない持ち上げの生成元（定義~\ref{def:C-liftgen}）の全体とし、各生成元の $G$ を、private の補題 \texttt{GoodTwists.Selmer.exists\_integral\_projection\_operator}（生成元一つの作用素。データを取らず、設定の数を引数に取る）で作った形。$\mathrm{loc}$、$\mathrm{err}$ は、定理~\ref{thm:C-ribetexit} の $\lambda$、$\eta$ の式。この形の公開の宣言は、いまの Lean に無い。定理~\ref{thm:C-ribetexit} の証明の中で、この順に組み立てる。）
+
+$\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}$ 以下（導手とその共役が悪い素点を避け、$\vartheta^{-1}$ の $p$ 進の指標が反円分的で、$\sum_wv(\vartheta^{-1}(\gamma_w) - 1) \le \mathrm{ram}$。\lean{GoodTwists.Selmer.IsAuxTwist}）、$\mathrm{sel} < \infty$、$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の持ち上げの生成元$\}$ で、定理~\ref{thm:C-ribetexit} の設定の仮定が成り立つなら、$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ で、定理~\ref{thm:C-ribet} の (1)〜(3) を、$\mathrm{lvb} = \mathrm{sel} + 2t'\cdot\mathrm{ram} + r'\cdot\lambda + \eta$ で満たすものがある。
+\end{interpretation}
+%% END 6GZY
+
+%% BLOCK id=V5R3 kind=thm topic=gt-ribet
+%%   lean=denominatorLe_projectionDenominatorValuationBound,DenominatorLe
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{lemma}[固有値の付値の上界から、射影の分母へ]\label{lem:C-ribet-denominator}
+\leanhead{\lean{GoodTwists.Selmer.denominatorLe_projectionDenominatorValuationBound}}{KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean:460}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$O$、$e_0$、$\mathcal{Z}$、$r'$ を定理~\ref{thm:C-ribet} のとおりとする。$\bar{N} \ge 1$ を、$O$ のレベルの、どの類の固定群の位数でも割れる自然数、$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$、$\mathrm{lvb} \in [0, \infty]$、$\beta \ge 0$ とする。$\Lambda$ のすべての固有値 $\mu$ で $v(\iota(\mu)) \le \mathrm{lvb}$、$\iota$ で整で、偽の持ち上げと直交する（$e_0$、$\mathcal{Z}^\perp$ について）すべての $y$ で $\Lambda(\mathrm{pr}_{\mathcal{Z}}\,y)$ が $\iota$ で整、かつ
+\[
+  \mathrm{lvb} + v_p(\bar{N}) \;\le\; r'\cdot\beta
+\]
+なら、$\mathcal{Z}$ への射影の分母は、$\iota$ で $\beta\log p$ 以下である（定義~\ref{def:C-denominatorLe}。作用素は $\bar{N}\Lambda$）。
+\end{lemma}
+%% END V5R3
 
 %% BLOCK id=BJ5A kind=thm topic=gt-ribet,gt-local-numbers
-%%   lean=denominatorLe_of_lift_generators,denominatorLe_projectionDenominatorValuationBound,twistRamificationAllowance,twistedSelmerLengthBudget,projectionDenominatorValuationBudget
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=denominatorLe_of_lift_generators,liftGenerators,IsAuxTwist,HasProjectionLevel,liftValuationBound,tameCrystallineDefectBound,localDefectPerRankBound,ribetErrorAtGroupVal,tameDefectValuationCoefficient
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[分母の上界、出口の形]\label{thm:C-ribetexit}
-\leanhead{\lean{GoodTwists.Selmer.denominatorLe_of_lift_generators}、\lean{denominatorLe_projectionDenominatorValuationBound}}{KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:521、KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean:460}
-$\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamificationAllowance}）、$\mathcal{Z}$ が、セルマー群の長さの上界を
+\leanhead{\lean{GoodTwists.Selmer.denominatorLe_of_lift_generators}}{KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:521}
+$E$ を、$1$ の $5040$ 乗根を含む CM 体（ヴェイユのデータつき）で、無限素点の数を $f_E$ とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、レベル（二つの素数 $P_0$、$P_1$ と選んだ素点。\lean{GoodTwists.Selmer.LiftLevel}）、階数の上界 $\bar{r}, \bar{t}, \bar{m}, \bar{k}$（\lean{GoodTwists.Selmer.LiftRankBounds}）、隙間の半分 $\bar{h}$ を持つ重さの予定（\lean{GoodTwists.Selmer.LiftWeightSchedule}）、跳びの窓（その上の端の数 $\bar{b}$。\lean{GoodTwists.Selmer.LiftJumpWindows}）、馴分岐の指標の族 $\omega$、自然数 $\bar{N}$、$\vartheta \in \mathrm{Tw}^{(1)}$、$\mathrm{ram}, \mathrm{sel} \in [0, \infty]$、$O$、$e_0$、$\mathcal{Z}$、$r'$、$t'$ を定理~\ref{thm:C-ribet} のとおり、$\beta \ge 0$ とする。次を仮定する。
+\begin{enumerate}[label=(\alph*),nosep]
+\item （レベルとひねり）レベルが、$\omega$、$\bar{N}$ について射影のレベル（\lean{GoodTwists.Selmer.LiftLevel.HasProjectionLevel}）。悪い素点の有限集合 $\mathrm{Bad}$ が、$p$ の上の素点とレベルの上の素点を含む。$\vartheta$ が $\mathrm{Bad}$ について補助的で分岐が $\mathrm{ram}$ 以下（\lean{GoodTwists.Selmer.IsAuxTwist}）。$\mathrm{sel} < \infty$。
+\item （重さと跳び）窓の端が重さの予定に合う。文字の読み取りの条件（Lean の仮定 \texttt{h\_letters}）。
+\item （局所の損）自然数 $\bar{M} \ne 0$ を $P_0$、$P_1$ が割る。$p = P_i$ なら、局所のガロア群の埋め込みが全射。窓の始まりについて、$P_j$ が十分大きい（\texttt{h\_large}）。$3\bar{t} \le \bar{h}$、$4\bar{m}\bar{h} \le \bar{h}^2$。結晶的な大きさの条件（\texttt{h\_sizes}）。
+\item （円分）$E \subset \mathbb{Q}(\zeta_{N_c})$、$N_c + \bar{t} < \bar{h}$、$f_E \ge 4$。
+\item （奇の類）自然数 $o \ne 0$ で、十分大きい係数の環で、奇の類の長さが $v(o)$ 以下。
+\item （生成元）$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の、$\mathrm{sel}$ についての持ち上げの生成元$\}$（定義~\ref{def:C-liftgen}。\lean{GoodTwists.Selmer.liftGenerators}）。持ち上げの生成元が在れば、$\#\prod_wGL_{r'}(k_w)$ と、どの類の固定群の位数も、$\bar{N}$ を割る。
+\item （予算）持ち上げの生成元が在れば
 \[
-  \mathrm{sel}_p \;=\; (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}
+  \mathrm{sel} + 2\,t'\cdot\mathrm{ram} + r'\cdot\lambda + \eta + v_p(\bar{N}) \;\le\; r'\cdot\beta,
 \]
-とした持ち上げの生成元で張られるとする（\lean{GoodTwists.Selmer.twistedSelmerLengthBudget}）。このとき、$\mathcal{Z}$ への射影の分母は、$\iota$ で $c_p\log p$ 以下である。ここで
+ここで（定義~\ref{def:C-localexp-general} の成分で）
 \[
-  c_p \;=\; \lambda_p + \mathrm{sel}_p + 2t\cdot\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})
+  \lambda = \mathrm{loc}\bigl(f_E,\ \mathrm{dfct}(p;\ \bar{M}, c_{\mathrm{tame}}(\bar{r}, \bar{t}, \bar{h}), \bar{m}, \bar{k}, \bar{h}, \bar{b})\bigr),\qquad \eta = \mathrm{err}\bigl(\bar{t}, f_E, v_p(o), v_p(\bar{N}), \bar{h}\bigr) .
 \]
-（\lean{projectionDenominatorValuationBudget}）。
+\end{enumerate}
+このとき、$\mathcal{Z}$ への射影の分母は、$\iota$ で $\beta\log p$ 以下である（定義~\ref{def:C-denominatorLe}）。
 \end{theorem}
 %% END BJ5A
+%% BLOCK id=78G9 kind=interp role=summary topic=gt-ribet
+%%   lean=projectionDenominatorValuationBound,twistRamificationAllowance,twistedSelmerLengthBudget,liftValuationBound_add_stabilizer_le
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[出口の形を、データの数で読む]\label{int:C-ribetexit-data}
+（定理~\ref{thm:C-ribetexit} を、データの数で使った形。この形の宣言は、いまの Lean に無い。データでは、\lean{AdmissibleData.hasProjectionAndPairingBounds_of_selmer} の証明の中で、\lean{ThetaLift.Selmer.HasProjectionAndPairingBounds.of_lift_summands_at_cyclotomicTower} を経て、$\mathrm{ram} = \mathrm{ram}_p$、$\mathrm{sel} = \mathrm{sel}_p$、$\beta = c_p$（定義~\ref{def:C-localexp}）、$\bar{r} = r$、$\bar{t} = t$、$\bar{m} = m$、$\bar{k} = k$、$\bar{h} = \Delta/2$、$\bar{b} = b$、$\bar{M} = M$、$\bar{N} = N_{\mathrm{GL}}$、$o = h_{\mathrm{odd}}$ を入れる（窓の上の端 $\bar{b}$ が $b$ になることは、確かめていない）。このとき $\lambda = \lambda_p$、$\eta = \eta_p$ で、予算の不等式は、$r' \ge 1$、$t' \le t$ から出る（\lean{GoodTwists.Selmer.liftValuationBound_add_stabilizer_le}）。）
+
+$\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で、$\mathcal{Z}$ が、セルマー群の長さの上界を $\mathrm{sel}_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$ とした持ち上げの生成元で張られるなら（ほかの設定の仮定はデータが満たす）、$\mathcal{Z}$ への射影の分母は、$\iota$ で $c_p\log p$ 以下である。ここで $c_p = \lambda_p + \mathrm{sel}_p + 2t\cdot\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})$。
+\end{interpretation}
+%% END 78G9
 
 %% BLOCK id=BW1J kind=remark role=summary topic=gt-ribet
 %%   lean=exists_integral_projection_operator,exists_operator_ellVal_le_liftValuationBound,denominatorLe_projectionDenominatorValuationBound,denominatorLe_of_lift_generators
 %%   basis=lean-statement
-\noindent\textbf{Lean での分かれ方}（主張を読んだ）。定理~\ref{thm:C-ribet} は、Lean では二つの宣言を合わせたものである。
+\noindent\textbf{Lean での分かれ方}（主張を読んだ）。リベの方法は、Lean では三つの段に分かれ、どれもデータを取らない（設定の数を引数に取る）。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{生成元一つの作用素}（データを取る。下界の側 \src{New/LowerBound/RegularFamily/DenominatorForLifts.lean}。\lean{GoodTwists.Selmer.exists_integral_projection_operator}）：$\vartheta$ の仮定と、$0$ でない持ち上げの生成元 $v_0$（$\mathrm{sel} < \infty$）から、線形写像 $G$ を作る。どの生成元も $G$ の固有ベクトルで、$v_0$ での固有値の付値は (2) の右辺以下、整性 (3) が成り立つ。
-\item \textbf{組み立て}（データを取らない。良いひねりの側。\lean{exists_operator_ellVal_le_liftValuationBound}）：$\mathcal{Z}$ を張る集合 $A$ の元が、どれも持ち上げで、元ごとに上の形の $G$ があれば、$\mathcal{Z}$ の上の一つの作用素 $\Lambda$ で、(1)〜(3) を満たすものがある。数 $\mathrm{ram}$、$\mathrm{sel}$、局所の損、誤差は、引数である（$\lambda_p$、$\eta_p$ に限らない）。
+\item \textbf{生成元一つの作用素}（private の補題 \texttt{GoodTwists.Selmer.exists\_integral\_projection\_operator}。\src{KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean}）：$\vartheta$ の仮定と、$0$ でない持ち上げの生成元 $y_0$（$\mathrm{sel} < \infty$）から、線形写像 $G$ を作る。どの生成元も $G$ の固有ベクトルで、$y_0$ での固有値の付値は $\mathrm{lvb}$ 以下、整性が成り立つ。
+\item \textbf{組み立て}（定理~\ref{thm:C-ribet}）：元ごとに上の形の $G$ があれば、$\mathcal{Z}$ の上の一つの作用素 $\Lambda$ で、(1)〜(3) を満たすものがある。数 $\mathrm{ram}$、$\mathrm{sel}$、局所の損、誤差は、引数である（$\lambda_p$、$\eta_p$ に限らない）。
+\item \textbf{分母の述語へ}（補題~\ref{lem:C-ribet-denominator}）：$\Lambda$ を $\bar{N}$ 倍して、射影の分母の述語を出す。
 \end{itemize}
-出口（定理~\ref{thm:C-ribetexit}）も同じ形に分かれた：データを取らない \lean{denominatorLe_projectionDenominatorValuationBound}（$\Lambda$、固有値の付値の上界、類の安定化群の位数の公倍数から、分母の述語を出す。仮定は、付値の上界 $+\,v_p(\text{公倍数}) \le r'\cdot\beta$）と、データへの当てはめ \lean{GoodTwists.Selmer.denominatorLe_of_lift_generators}。良いひねりのまとまりからデータを外す依頼（候補 122）の結果である。
+出口（定理~\ref{thm:C-ribetexit}）は、この三つを、この順に合わせたものである。
 
-\noindent 出口の数 $c_p$ は、定理~\ref{thm:C-ribet} の (2) の右辺の四つの項を、そのまま足した形である（定義を読んだ）：セルマー群の長さ $\mathrm{sel}_p$、分岐 $2t\cdot\mathrm{ram}_p$、局所の損 $\lambda_p$、誤差 $\eta_p$。最後の $v_p(N_{\mathrm{GL}})$ は、類の安定化群の位数を払う分。定義~\ref{def:C-localexp} は、この形で書いてある。
+\noindent 出口に渡す数 $c_p$ は、(2) の右辺 $\mathrm{lvb}$ の四つの項（セルマー群の長さ $\mathrm{sel}_p$、分岐 $2t'\cdot\mathrm{ram}_p$、局所の損 $r'\cdot\lambda_p$、誤差 $\eta_p$）を、$r' \ge 1$、$t' \le t$ で階数 $1$ あたりに直し、類の安定化群の位数を払う分 $v_p(N_{\mathrm{GL}})$ を足した五項である（解釈~\ref{int:C-ribetexit-data}）。
 %% END BW1J
 
 %% BLOCK id=B846 kind=interp role=main topic=gt-ribet
@@ -10948,7 +11048,7 @@ $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamifi
 %%   basis=reading
 \begin{interpretation}[何を言っているか、どういう仕組みか]\label{int:C-ribet}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{出どころの見える形は、定理~\ref{thm:C-ribet} の (2) である。}右辺の四つの項は、順に、ひねった主成分のセルマー群の長さ、ひねりの新しい素点での分岐（$2t'$ 倍）、$p$ の上の局所の損（階数 $r'$ 倍）、そのほかの誤差。出口の $c_p = \lambda_p + \mathrm{sel}_p + 2t\,\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})$ は、$r' \le r$、$t' \le t$ で階数 $1$ あたりに直し、(ii) のために $N_{\mathrm{GL}}$ を掛けた分を足したものである。
+\item \textbf{出どころの見える形は、定理~\ref{thm:C-ribet} の (2) である。}右辺 $\mathrm{lvb}$ の四つの項は、順に、ひねった主成分のセルマー群の長さ、ひねりの新しい素点での分岐（$2t'$ 倍）、$p$ の上の局所の損（階数 $r'$ 倍）、そのほかの誤差。出口の $c_p = \lambda_p + \mathrm{sel}_p + 2t\,\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})$ は、$r' \ge 1$、$t' \le t$ で階数 $1$ あたりに直し（\lean{GoodTwists.Selmer.liftValuationBound_add_stabilizer_le}）、(ii) のために $N_{\mathrm{GL}}$ を掛けた分を足したものである。
 \item \textbf{仕組み}（ファイルの冒頭の解説による。証明は追っていない）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 持ち上げに付随する表現は、定義~\ref{def:C-liftgen} の (4) の形で、可約である。だから、すべての $g$ で $\det(1 - u(g)) = 0$（$u$ は正規化した表現）。逆に、この条件を満たす固有形式（弱い持ち上げ）では、分裂する素点でのヘッケ多項式が、根の鎖 $X_0, X_0q, \dots, X_0q^{t'-1}$ を持つ（\lean{isRoot_hecke_chain}）。
@@ -10977,7 +11077,7 @@ $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamifi
 %% END TFFT
 %% BLOCK id=5FC8 kind=prose role=summary topic=gt-ribet-notes
 %%   basis=reading
-\textbf{Lean の側。}良いひねりのまとまりの中を、データを取らない形にする依頼を出した（候補 122）。(a)、(c) の述語と定理を、「持ち上げ一つと、その周りの数と不等式」の構造体の上に書き直し、データへの当てはめは、下界の側で行う。出口は、$\mathrm{sel}$ と $\mathrm{ram}$ を分けたままの形（定理~\ref{thm:C-ribet}）で渡すのがよい。
+\textbf{Lean の側。}良いひねりのまとまりの中は、データを取らない形になっている（候補 122 の結果）。(a)、(c) の述語と定理は、「持ち上げ一つと、その周りの数と不等式」の上に書いてあり、データへの当てはめは、下界の側（\texttt{MainProof/LowerBound/RegularFamilyExistence}）で行う。残る提案：持ち上げの生成元から、$\mathrm{lvb}$ つきの作用素 $\Lambda$ を出す段（解釈~\ref{int:C-ribet-lifts}）を、公開の定理にすること。
 %% END 5FC8
 
 %% BLOCK id=H6RD kind=interp role=main topic=gt-aux-free
@@ -11008,20 +11108,45 @@ $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamifi
 
 %% BLOCK id=AGZE kind=prose role=summary topic=gt-bridge
 %%   basis=lean-statement
-良いひねりの条件は、保型形式の側の言葉（$L$ 値の比、射影の分母）で述べてある。証明は、それを、ガロア表現の側の言葉（群環の元の値、セルマー群の長さ）に直して行う。両方の言葉が、一つの主張に出てくる定理を、ここに並べる。主張と docstring は読んだ。証明は読んでいない。
+良いひねりの条件は、保型形式の側の言葉（$L$ 値の比、射影の分母）で述べてある。証明は、それを、ガロア表現の側の言葉（群環の元の値、セルマー群の長さ）に直して行う。両方の言葉が、一つの主張に出てくる定理を、ここに並べる。主張と docstring は読んだ。証明は読んでいない（ただし、補題~\ref{lem:C-bridge-Lineq} は、ノルムの等式から付値の評価を出す一般の補題 \lean{GoodTwists.Selmer.exists_stickelbergerSystem_ellVal_le_of_norm_eq} を、定理~\ref{thm:C-bridge-L} に当てたものであることを、主張と項で確かめた）。
 %% END AGZE
 
-%% BLOCK id=946Y kind=thm topic=gt-bridge
-%%   lean=exists_stickelbergerSystem_of_criticalTwistMeasures,stickelbergerChar
-%%   basis=lean-statement collated=snap-20261207-4
-\begin{theorem}[$L$ 値の比は、群環の元の、指標での値である]\label{thm:C-bridge-L}
-\leanhead{\lean{exists_stickelbergerSystem_of_criticalTwistMeasures}、\lean{CriticalPair.stickelbergerChar}}{KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems.lean:413、KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems.lean:25}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(\nu, z)$ を分岐した組、$\delta \in \{\pm1\}$、$w$ を、選んだ素点で $p$ の上にないもの、$g_0$ を、$w$ での馴分岐の惰性の生成元とする。このとき、$g_0$ についてのスティッケルベルガーの系 $Y$（定義~\ref{def:C-stickelberger}。群環の元 $\Theta_Q$ の族）があって
+%% BLOCK id=HGZJ kind=def topic=gt-bridge
+%%   lean=IsTwistMeasure,IsIntegralMeasure,integralAway
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{definition}[ひねりの測度]\label{def:C-twistmeasure}
+\leanhead{\lean{ClassField.CriticalPair.IsTwistMeasure}、\lean{ClassField.TameChar.IsIntegralMeasure}、\lean{ThetaLift.Seesaw.integralAway}}{KeyTheorems/GoodTwists/RegularFamily/Twisting/ClassSums.lean:109、AutomorphicTheory/ThetaLift/Chains/TameCharacterMeasures.lean:30、AutomorphicTheory/ThetaLift/Chains/AdmissibleCombinations.lean:26}
+$(\nu, z)$ を組（定義~\ref{def:C-smallratios}。$\mathcal{M}$、$z_{\max}$、$w_{\max}$ について）、$I$ を自然数の有限集合、$n \in \mathbb{N}$、$F : \mathrm{Tm} \to \mathbb{C}$ とする。$F$ が、組 $(\nu, z)$ についての、$(I, n)$ の\textbf{ひねりの測度}とは、次の四つが成り立つことである。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item 系の数は $\beta_Y \le v\bigl(1(\Theta_\emptyset)\bigr) + 4\,v(\mathrm{N}w - 1)$。
-\item ひねり $\xi$ の導手 $Q$ が補助的で、$\psi$（$\xi^{-1}$ の $p$ 進のガロア指標）が $Q$ についての指標なら
+\item $F(1) \ne 0$。
+\item （整な測度）すべての $\vartheta \in \mathrm{Tm}$ について、有限集合 $\mathsf{A}$ と、$u_a \in U(1)(\mathbb{A})$、$c_a \in \mathbb{C}$（$a \in \mathsf{A}$）があって、$q_\vartheta$ と素なすべての素数 $p'$ と環準同型 $j : \mathbb{C} \to \mathbb{C}_{p'}$ で $|j(c_a)| \le 1$、かつ、$Q_{\vartheta'} = Q_\vartheta$ のすべての $\vartheta' \in \mathrm{Tm}$ で $F(\vartheta') = \sum_{a \in \mathsf{A}}c_a\,\vartheta'(u_a)$。
+\item $\vartheta, \vartheta' \in \mathrm{Tm}$ と有限素点 $v \notin Q_\vartheta$ で、$Q_{\vartheta'} = Q_\vartheta \cup \{v\}$、$\vartheta'$ と $\vartheta$ の $U(1)(\mathbb{A})$ の指標と馴分岐の部分が同じなら
 \[
-  \bigl|\psi(\Theta_Q)\bigr|_p \;=\; \bigl|1(\Theta_\emptyset)\bigr|_p\cdot\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi, \delta)\bigr)\bigr|_p^{\,i},\qquad i = \begin{cases}2 & (z = 1) \\ 1 & (z \ge 2)\end{cases}
+  F(\vartheta') \;=\; F(\vartheta)\prod_{l \in I}\ \prod_{\varepsilon = \pm1}\Bigl(1 - \frac{(\nu\vartheta)_E(\varpi_v)^{\varepsilon}}{\mathrm{N}v^{\,l}}\Bigr),
+\]
+$(\nu\vartheta)_E(\varpi_v)$ は、$\nu\vartheta$ の $E$ への底変換の、$v$ の素元での値。
+\item すべての $\vartheta \in \mathrm{Tw}^{(1)}$ で $F(\vartheta) = F(1)\cdot q_\vartheta^{\,n}\cdot\mathrm{rat}(\nu, z; \vartheta, 1)^{n + 1}$（$\mathrm{rat}$ は定義~\ref{def:C-lratio}）。
+\end{enumerate}
+\end{definition}
+%% END HGZJ
+
+%% BLOCK id=946Y kind=thm topic=gt-bridge
+%%   lean=exists_stickelbergerSystem_of_criticalTwistMeasures,IsTwistMeasure,badPlaces,IsAuxiliary,IsFromU1
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{theorem}[$L$ 値の比は、群環の元の、指標での値である]\label{thm:C-bridge-L}
+\leanhead{\lean{GoodTwists.Selmer.exists_stickelbergerSystem_of_criticalTwistMeasures}}{KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems.lean:413}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$N \in \mathbb{N}$（$pN \ne 0$。ひねりの法）、$\mathcal{M}$ を $E$ の有限素点の集合、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$ とし、$\mathrm{Bad}_{pN}$ を、$pN$ を割る $E$ の有限素点の集合とする。次を仮定する。
+\begin{itemize}[nosep]
+\item $v \notin \mathrm{Bad}_{pN}$ なら、$v \nmid p$、$v \notin \mathcal{M}$、$\bar{v} \notin \mathcal{M}$。
+\item 有限素点 $w$ について、$w \in \mathcal{M}$、$\bar{w} \notin \mathcal{M}$、$w \nmid p$。$(\nu, z)$ は組（定義~\ref{def:C-smallratios}）で、$\nu_w \ne 1$。$\delta \in \{\pm1\}$。
+\item $z \ge 2$ なら、$F_{>1} : \mathrm{Tm} \to \mathbb{C}$ は、$(\nu, z)$ についての $(\{z\}, 0)$ のひねりの測度。$z = 1$ なら、$F_1 : \mathrm{Tm} \to \mathbb{C}$ は、$(\nu, z)$ についての $(\{0, 1\}, 1)$ のひねりの測度（定義~\ref{def:C-twistmeasure}）。
+\end{itemize}
+$g_0$ を、$w$ での馴分岐の惰性の生成元とする。このとき、$\mathrm{Bad}_{pN}$、$g_0$ についてのスティッケルベルガーの系 $Y$（定義~\ref{def:C-stickelberger}。群環の元 $\Theta_Q$ の族）があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\beta_Y \le v\bigl(1(\Theta_\emptyset)\bigr) + 4\,v(\mathrm{N}w - 1)$。
+\item $\xi \in \mathrm{Tw}^{(1)}$ で、導手 $Q_\xi$ が $\mathrm{Bad}_{pN}$ について補助的（定義~\ref{def:C-auxset}）で、$\xi$ の逆の $p$ 進のガロア指標 $\psi_{\mathrm{Gal}}$ が、$p$ の上で自明な、法 $Q_\xi$ の $U(1)$ のイデール類指標から来る（\lean{CyclotomicTower.IsFromU1}）なら
+\[
+  \bigl|\psi_{\mathrm{Gal}}(\Theta_{Q_\xi})\bigr|_p \;=\; \bigl|1(\Theta_\emptyset)\bigr|_p\cdot\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi, \delta)\bigr)\bigr|_p^{\,i},\qquad i = \begin{cases}2 & (z = 1) \\ 1 & (z \ge 2)\end{cases}
 \]
 （$\mathrm{rat}$ は、定義~\ref{def:C-lratio} の、$L$ 値の比）。
 \end{enumerate}
@@ -11029,13 +11154,13 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(\nu, z)$ を�
 %% END 946Y
 
 %% BLOCK id=ZACX kind=thm topic=gt-bridge
-%%   lean=exists_stickelbergerSystem_ellVal_le_of_norm_eq
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=exists_stickelbergerSystem_ellVal_le_of_criticalTwistMeasures,exists_stickelbergerSystem_ellVal_le_of_norm_eq
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{lemma}[不等式の形]\label{lem:C-bridge-Lineq}
-\leanhead{\lean{exists_stickelbergerSystem_ellVal_le_of_norm_eq}}{KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems.lean:465}
-同じ設定で、スティッケルベルガーの系 $Y$ があって、上の $\xi$、$\psi$ と、すべての $c \ge 0$ について
+\leanhead{\lean{GoodTwists.Selmer.exists_stickelbergerSystem_ellVal_le_of_criticalTwistMeasures}}{KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems.lean:486}
+定理~\ref{thm:C-bridge-L} と同じ仮定の下で、$\mathrm{Bad}_{pN}$、$g_0$ についてのスティッケルベルガーの系 $Y$ があって、定理~\ref{thm:C-bridge-L} (2) の条件を満たすすべての $\xi$ と、すべての $c \in [0, \infty]$ について
 \[
-  v\bigl(\psi(\Theta_Q)\bigr) \le \beta_Y + c \quad\Longrightarrow\quad v\bigl(\iota(\mathrm{rat}(\nu, z; \xi, \delta))\bigr) \le 4\,v(\mathrm{N}w - 1) + c .
+  v\bigl(\psi_{\mathrm{Gal}}(\Theta_{Q_\xi})\bigr) \le \beta_Y + c \quad\Longrightarrow\quad v\bigl(\iota(\mathrm{rat}(\nu, z; \xi, \delta))\bigr) \le 4\,v(\mathrm{N}w - 1) + c .
 \]
 \end{lemma}
 %% END ZACX
@@ -11093,7 +11218,7 @@ $L$ 値の比 $\mathrm{rat}$ の、$p$ 進の大きさ & 群環の元の値 $\ps
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{「短い冪で、自明にならない」は、補助の素点を選ぶためである。}$p$ と異なる、$M$ の側の素数 $p_l$ の上の、選んだ素点で、惰性群の元 $\gamma$ を取ると、ガロア表現 $R$ に、スカラー $y$ で作用する（$R(\gamma) = y\cdot1$）。$y$ は $1$ の冪根で、その位数は、$\omega$ の位数から決まる：$y^n = 1$ なら、$\omega$ の位数は $j\,n$ を割る（$j$ は持ち上げの段）。位数の条件から、$y^{p^a t} - 1$ が、すべての $a$ と $1 \le t \le 4r + 2$ で、$p$ 進の単数になる。これを、良いひねりの議論の、補助の素点（テイラー・ワイルズの型。解釈~\ref{int:C-auxfree}）を選ぶ所で使う：フロベニウス $\varphi$ に $\gamma^i$ を掛けると、行列が $y^i$ 倍になる。次数が $4r + 2$ 以下の多項式の根を、$y^i$ 倍で、全部、$1$ から外せる $i$ が、鳩の巣で取れる（$y^j - 1$ が、$1 \le j \le 4r + 2$ で単数だから）。その結果、特性多項式の、$1$ での値が、単数になるようなフロベニウスが在る。\textbf{$p_l \ne p$ が要るので、ここでも、$M$ の側の素数が二つ要る}（解釈~\ref{int:MI-twoprimes}）。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{多項式は、ひねった表現 $\psi\cdot R$ の、フロベニウスでの特性多項式で、次数は $r$ である}。鳩の巣の補題そのものは、「$y^j - 1$ が、$1 \le j \le (\text{次数})$ で単数」だけを要る（\lean{GoodTwists.Selmer.exists_pow_mul_root_distance_ge_one}。前の版では、指数を有限の探索で一つ決める \texttt{rootAvoidingIndex\_spec} だった。いまの版は、$0 \le i \le (\text{次数})$ の指数 $i$ の存在の形）。だから、この使い道には、$t \le r$ で足りる。$4r + 2$ は、余裕のある上界である（ほかに、$4r + 2$ まで要る使い道は、検索では見つからなかった）。
+\item \textbf{多項式は、ひねった表現 $\psi\cdot R$ の、フロベニウスでの特性多項式で、次数は $r$ である}。鳩の巣の補題そのものは、「$y^j - 1$ が、$1 \le j \le (\text{次数})$ で単数」だけを要る（\lean{GoodTwists.Selmer.exists_pow_mul_root_distance_ge_one}。$0 \le i \le (\text{次数})$ の指数 $i$ の存在の形）。だから、この使い道には、$t \le r$ で足りる。$4r + 2$ は、余裕のある上界である（ほかに、$4r + 2$ まで要る使い道は、検索では見つからなかった）。
 \item \textbf{選んだ補助の素点 $v$ で、成り立つこと}（\lean{exists_eventually_hasRootChain_mostFrobeniiAt} の結論）：(a) $v$ は、悪い素点とレベルを避ける。(b) 弱い持ち上げのヘッケ多項式は、$v$ で、円分指標の列 $\prod_{i < t}(X - q_v^i)$ と、残りの因子に分かれ、残りの因子は、$1$ での値が $1$ の、整な多項式を割る。(c) $\det(1 - \psi(\mathrm{Frob}_v)R(\mathrm{Frob}_v))$ が、$p$ 進の単数。(b)、(c) が、列の部分と残りを、分母を出さずに切り分けるための条件である（リベの方法の作用素。\lean{exists_taylorWilesPlaces_hasRootChain} が、これを使う）。
 \end{itemize}
 \item \textbf{良い型の定義の中の $q_2$ は、$\omega$ の冪でひねった「超平面の和」を消すためである。}良い型の冪等元 $e_0$ は、ラベルの多項式が、剰余体の中に、$1$ の $q_2$ 乗根である根を持たない型だけを残す。そうすると、$\chi^{q_2} = 1$ の指標 $\chi$ について、$\sum_h\chi(\det h)^{-1}h$（$h = 1 + u\,l^{t}$ は、超平面を固定する元を動く）に $e_0$ を掛けたものが、$0$ になる。$\omega$ の冪は、どれも $\chi^{q_2} = 1$ を満たすので、消える。だから、ここで要るのは、「法が、$\omega$ の位数の倍数であること」である。使い道は、\textbf{偽の持ち上げとの直交性}である（\lean{ThetaLift.DescentPair.hyperplaneSumsAnnihilate_of_allowedPolynomials}：選んだ馴分岐の指標の位数が法を割り、ラベルが法の $1$ の冪根を根に持たなければ、超平面の和は、ラベルの射影の和の像を消す）：補助の空間 $V_j$ の上の、良い型の形式 $\Xi$（$e_0$ の像）は、持ち上げの指標の馴分岐の部分（$\omega$ の冪）でひねった超平面の和に、消される。これが、良い型の形式の、偽の持ち上げに対する周期が消えることを与え、比較作用素の、像への圧縮の評価（無限素点でも、有限素点でも）に使われる（\ref{sec:C-comparison} に、比較作用素の作りが書いてある。\ref{sec:C-false} は、出口の主張が、まだ書いていない）。
@@ -11101,7 +11226,7 @@ $L$ 値の比 $\mathrm{rat}$ の、$p$ 進の大きさ & 群環の元の値 $\ps
 
 つまり、\textbf{$\omega$ の位数は、$m(4r + 2) \approx 4x^{5.5}$（上のとおり、$m\,r$ で足りるはず）より大きい素数冪を、二つの素数について含まなければならず、それ自体が、$x$ の冪の大きさである}（二乗は $x^{11}$ 以上）。法が $x$ の冪になる理由は、$E$ の導手（$x^{11}$）と、$\omega$ の位数（$x^{5.5}$ 以上）の、二つ在ることになる。$q_2 = (q_0d)^{s+6}$ は、これらを、まとめて満たす、作りやすい数で、最小ではない。
 
-\textbf{$r$ が $3$ の冪であること。}\textbf{良いひねりの証明の、一か所だけ}で使う（ほかは、$r$ が奇数であること）。有限体の補題（\lean{FiniteGL.injOn_Iio_pow_card_pow_of_isPrimitiveRoot}）：$q \equiv 1 \bmod 9$、$r = 3^{e+1}$、$\xi$ を位数 $q^r - 1$ の元、$l$ を素数とすると、$\xi^{l^a}$ は、どの $a$ でも、$\mathbb{F}_q$ の上に $r$ 個の相異なる共役を持つ。理由：$r$ が素数冪なので、真の部分体は、すべて $\mathbb{F}_Q$（$Q = q^{r/3}$）に入る。$\xi^{l^a}$ がそこに落ちるには、$1 + Q + Q^2 \mid l^a$ が要るが、$Q \equiv 1 \bmod 9$ なので、$1 + Q + Q^2$ は、$3$ で割れて $9$ で割れず、$3$ より大きい。だから、素数の冪でない。$9 \mid q - 1$ は、三つの特別な素数が $q_2^2$ を法として $1$ で、$3 \mid q_0$ であることから出る。使う所は、選んだ素点での型の多項式（次数 $r$ の原始多項式）の根について、「$p^u$ 乗しても、フロベニウスの共役が、$r$ 個とも相異なる」こと（\lean{IsLiftSetting.commonRootExponent_primitive_spec}）で、補助の素点を選ぶ条件（下の「短い冪で、自明にならない」）と、同じ場所である。$l$ は、係数の側の素数 $p$ で、どの $p$ でも成り立つ必要がある。
+\textbf{$r$ が $3$ の冪であること。}\textbf{良いひねりの証明の、一か所だけ}で使う（ほかは、$r$ が奇数であること）。有限体の補題（\lean{FiniteGL.injOn_Iio_pow_card_pow_of_isPrimitiveRoot}）：$q \equiv 1 \bmod 9$、$r = 3^{e+1}$、$\xi$ を位数 $q^r - 1$ の元、$l$ を素数とすると、$\xi^{l^a}$ は、どの $a$ でも、$\mathbb{F}_q$ の上に $r$ 個の相異なる共役を持つ。理由：$r$ が素数冪なので、真の部分体は、すべて $\mathbb{F}_Q$（$Q = q^{r/3}$）に入る。$\xi^{l^a}$ がそこに落ちるには、$1 + Q + Q^2 \mid l^a$ が要るが、$Q \equiv 1 \bmod 9$ なので、$1 + Q + Q^2$ は、$3$ で割れて $9$ で割れず、$3$ より大きい。だから、素数の冪でない。$9 \mid q - 1$ は、三つの特別な素数が $q_2^2$ を法として $1$ で、$3 \mid q_0$ であることから出る。使う所は、選んだ素点での型の多項式（次数 $r$ の原始多項式）の根について、「$p^u$ 乗しても、フロベニウスの共役が、$r$ 個とも相異なる」こと（\lean{IsLiftSetting.commonRootExponent_primitive_spec}）で、補助の素点を選ぶ条件（上の「短い冪で、自明にならない」）と、同じ場所である。$l$ は、係数の側の素数 $p$ で、どの $p$ でも成り立つ必要がある。
 \end{interpretation}
 %% END W8E7
 
@@ -11109,7 +11234,7 @@ $L$ 値の比 $\mathrm{rat}$ の、$p$ 進の大きさ & 群環の元の値 $\ps
 
 %% BLOCK id=2XG2 kind=box topic=certainty
 %%   basis=reading
-\noindent\textbf{確かさ（版）。}この章の主張は、印 \texttt{snap-20261204-1} までの形。名前と場所だけ、印 \texttt{snap-20261205-1} に合わせた（\ref{part:A} の頭の断り書き）。
+\noindent\textbf{確かさ（版）。}この章の定義・定理の主張は、Lean の主張と照らした（照らした印は、各ブロックのタグの \texttt{collated}）。証明の概略（解釈~\ref{int:C-aux-sketch}）は、調査の報告による。
 %% END 2XG2
 
 %% BLOCK id=DQQC kind=link topic=guide
@@ -11117,7 +11242,7 @@ $L$ 値の比 $\mathrm{rat}$ の、$p$ 進の大きさ & 群環の元の値 $\ps
 \noindent 六つの項の表の、\textbf{補うベクトル $z$ の行}を受け持つ。
 
 
-\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261205-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：いまは \texttt{New/LowerBound/AuxiliaryForms}、\texttt{New/LowerBound/AuxiliaryFormSpanning}（行き先の主題は、まだ決まっていない）。
+\noindent\textbf{焦点のディレクトリ}：当てはめは \texttt{MainProof/LowerBound/SpanningAuxiliaryForms}（と、同じ名前のファイル）、一般の部分は \texttt{AutomorphicTheory/ThetaLift/Chains}、\texttt{KeyTheorems/ChainVolume}、\texttt{KeyTheorems/Exchange/Squares}。
 
 \noindent\textbf{受け持つ仮定。}(H6)（\ref{sec:MI-application} の表と注の \ref{sec:MI-H6}）。
 %% END DQQC
@@ -11130,32 +11255,84 @@ $L$ 値の比 $\mathrm{rat}$ の、$p$ 進の大きさ & 群環の元の値 $\ps
 %% END 7NP6
 
 %% BLOCK id=RCCB kind=def topic=gt-aux-span
-%%   lean=turnRatio,HasAuxiliaryLiftBounds
-%%   basis=lean-statement collated=snap-20261207-4
+%%   lean=turnRatio,untwistedLiftChar,HasAuxiliaryLiftBounds
+%%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[曲がり角の比、補助の形式]\label{def:C-aux}
-\leanhead{\lean{turnRatio}、\lean{ThetaLift.HasAuxiliaryLiftBounds}}{KeyTheorems/Exchange/Squares/LiftCharacterStageRatios.lean:54、AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean:43}
-$0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
-\[
-  \tau_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_{i+1}\chi_{j+1};\ \psi^{\,j+1}\bigr) .
-\]
-数の族 $\gamma = (\gamma(\psi))_{\psi \in \mathrm{Tw}^{(m)}}$ と実数 $B$ について、$z \in \mathcal{T}$ が\textbf{$\gamma$、$B$ についての補助の形式}とは
+\leanhead{\lean{ThetaLift.turnRatio}、\lean{ThetaLift.untwistedLiftChar}、\lean{ThetaLift.HasAuxiliaryLiftBounds}}{KeyTheorems/Exchange/Squares/LiftCharacterStageRatios.lean:54、AutomorphicTheory/ThetaLift/Chains/LiftCharacters.lean:53、AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean:43}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $p \nmid q_\psi$ のすべての $\iota$、$\psi$ で、$\gamma(\psi)\,\Theta_\psi(z)$ は $\iota$ で整。
-\item すべての $\sigma$ で $\langle\Theta_1z, \Theta_1z\rangle_\sigma \le e^{B}$。
+\item $\chi_0$、$\chi$ を $U(1)(\mathbb{A})$ の指標、$g, z_{\max} \in \mathbb{N}$、$\mathcal{M}$ を $E$ の有限素点の集合とする。$j \in \mathbb{N}$ について $\chi_j' = \chi_0\,(\upsilon^{-g}\chi)^{j}$（$\upsilon$ は、分裂の指標の $U(1)(\mathbb{A})$ への制限）とし、$i, j \in \mathbb{N}$、$\vartheta \in \mathrm{Tw}^{(m)}$ について、\textbf{曲がり角の比}を
+\[
+  \mathrm{turn}_{ij}(\vartheta) \;=\; \Lambda_{z_{\max}}\bigl(\chi_{i+1}'\chi_{j+1}';\ \vartheta^{\,j+1}\bigr)
+\]
+とする（$\Lambda_{z_{\max}}$ は定義~\ref{def:C-lratio} の積。除く素点の集合は $\mathcal{M}$）。
+\item $O$ を添字の集合、$\mathsf{U}$ を複素線形空間、$\vartheta \in O$ ごとに $T_\vartheta : \mathsf{U} \to (\text{レベルつきの形式の空間})$ を線形写像とする。$\vartheta_0 \in O$、$\gamma : O \to \mathbb{C}$、許される組の関係 $\mathfrak{A}$（$\iota$ と $\vartheta \in O$ の組の集合）、$B : \mathrm{Aut}\,\mathbb{C} \to \mathbb{R}$ について、$z \in \mathsf{U}$ が\textbf{$(T_\vartheta)_\vartheta$、$\vartheta_0$、$\gamma$、$\mathfrak{A}$、$B$ についての補助の形式}とは
+\begin{enumerate}[label=(\alph*),nosep]
+\item $(\iota, \vartheta) \in \mathfrak{A}$ のすべてで、$\gamma(\vartheta)\,T_\vartheta z$ は $\iota$ で整。
+\item すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で $\|T_{\vartheta_0}z\|_\sigma^2 \le B(\sigma)$（共役のノルムの二乗）。
+\end{enumerate}
 \end{enumerate}
 \end{definition}
 %% END RCCB
+%% BLOCK id=TYBY kind=interp role=summary topic=gt-aux-span
+%%   lean=Θ,chiZero,chiM,gap,auxiliaryFormLogNormSqBound
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[データでの、曲がり角の比と補助の形式]\label{int:C-aux-data}
+（定義~\ref{def:C-aux} を、データで使う形。下の (1)(2) を一つにした宣言は、いまの Lean に無い。入れ方は、定理~\ref{thm:C-aux-formula}、\ref{thm:C-aux-lean} の主張の中に在る。）
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 曲がり角の比は、$\chi_0$、$\chi$ をデータの二つの指標（\lean{AdmissibleData.chiZero}、\lean{AdmissibleData.chiM}）、$g = \Delta$（隙間。\lean{AdmissibleData.gap}）、$\mathcal{M}$ を選んだ素点の集合、$z_{\max} = t$ として使う。$0 \le i, j < m$ の $m^2$ 個を使う。$\chi_j'$ は、$j$ 本目の持ち上げの、ひねらない指標である。
+\item 補助の形式は、$O = \mathrm{Tw}^{(m)}$、$\mathsf{U} = \mathcal{T}$、$T_\vartheta = \Theta_\vartheta$（\lean{AdmissibleData.Θ}）、基点のひねり $\vartheta_0 = 1$（自明なひねり）、$\mathfrak{A} = \{(\iota, \vartheta) : p \nmid q_\vartheta\}$、$B(\sigma) = e^{b_{\mathrm{aux}}}$（$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$。\lean{ThetaLift.auxiliaryFormLogNormSqBound}）として使う。$z \in \mathcal{T}$ が補助の形式であるとは：$p \nmid q_\vartheta$ のすべての $\iota$、$\vartheta$ で $\gamma(\vartheta)\,\Theta_\vartheta(z)$ が $\iota$ で整、かつ、すべての $\sigma$ で $\|\Theta_1z\|_\sigma^2 \le e^{b_{\mathrm{aux}}}$。
+\end{enumerate}
+\end{interpretation}
+%% END TYBY
 
+%% BLOCK id=GB7E kind=thm topic=gt-aux-span
+%%   lean=exists_spanningAuxiliaryForms_with_turnRatioNorm,HasAuxiliaryLiftBounds,auxiliaryFormLogNormSqBound,turnRatio
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{theorem}[補助の形式が張ることと、スカラーの絶対値の式]\label{thm:C-aux-formula}
+\leanhead{\lean{AdmissibleData.exists_spanningAuxiliaryForms_with_turnRatioNorm}}{MainProof/LowerBound/SpanningAuxiliaryForms.lean:199}
+$\gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$ と $e \in \mathbb{Z}$ があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item すべての $\vartheta \in \mathrm{Tw}^{(m)}$ で $\gamma(\vartheta) \ne 0$。
+\item $\mathrm{span}_{\mathbb{C}}\{z \in \mathcal{T} : z \text{ は } (\Theta_\vartheta)_\vartheta\text{、}1\text{、}\gamma\text{、}\{(\iota, \vartheta) : p \nmid q_\vartheta\}\text{、}e^{x^{99} + x^{202}b^2} \text{ についての補助の形式}\} = \mathcal{T}$（定義~\ref{def:C-aux} (2)。入れ方は解釈~\ref{int:C-aux-data}）。
+\item すべての $\vartheta \in \mathrm{Tw}^{(m)}$ で
+\[
+  |\gamma(\vartheta)| \;=\; q_\vartheta^{\,e/2}\prod_{0 \le i < m}\ \prod_{0 \le j < m}\mathrm{turn}_{ij}(\vartheta)
+\]
+（$\mathrm{turn}_{ij}$ は、定義~\ref{def:C-aux} (1) を、解釈~\ref{int:C-aux-data} (1) の入力で使ったもの）。
+\end{enumerate}
+\end{theorem}
+%% END GB7E
+%% BLOCK id=DCGE kind=thm topic=gt-aux-height
+%%   lean=norm_padic_inv_sq_le_of_turnRatio_product,auxiliaryScalarInverseNormSqLogBound,HasWeightZeroAndPowerTameSupport,liftWeightAt
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{lemma}[曲がり角の比の積で書けるスカラーの逆数の、一つの $\iota$ での大きさ]\label{lem:C-aux-local}
+\leanhead{\lean{ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product}、\lean{ThetaLift.auxiliaryScalarInverseNormSqLogBound}}{KeyTheorems/ChainVolume/AuxiliaryScalarBounds.lean:31、KeyTheorems/ChainVolume/LogBounds.lean:24}
+$m, z_{\max}, h \in \mathbb{N}$、$\mathcal{M}$ を $E$ の有限素点の集合、$w_{\max} \in \mathbb{R}$、$\chi_0$、$\chi$ を $U(1)(\mathbb{A})$ の指標、$\mathrm{w}_\tau \in \mathbb{N}$（無限素点 $\tau$ ごと）、$\omega_w$ を剰余体の乗法群の指標（有限素点 $w$ ごと）とし、$\lambda_\tau(j) = \mathrm{w}_\tau + (2j + 1)h$（\lean{SchurModule.liftWeightAt}）と書く。次を仮定する。
+\begin{itemize}[nosep]
+\item $\chi_0$ は、$\tau$ での重さが $-\lambda_\tau(0)$、馴分岐の部分が $1$。
+\item $\chi$ は、重さが $0$、馴分岐の部分が $\omega$ で、$w \notin \mathcal{M}$ で $\omega_w = 1$、かつ $n = i + j + 2$（$0 \le i, j < m$）について、$\omega_w^{\,n} \ne 1 \iff w \in \mathcal{M}$（\lean{ThetaLift.HasWeightZeroAndPowerTameSupport}）。
+\item $0 < z_{\max} \le h$。すべての $0 \le i, j < m$ と $\tau$ で $\lambda_\tau(j + 1) + \lambda_\tau(i + 1) \le w_{\max}$。
+\end{itemize}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}^{(m)}$、$\gamma \in \mathbb{C}$、$k \in \mathbb{Z}$、$R_\ast \in \mathbb{R}$ とし、曲がり角の比 $\mathrm{turn}_{ij}$ は、定義~\ref{def:C-aux} (1) を、$\chi_0$、$\chi$、$g = 2h$、$\mathcal{M}$、$z_{\max}$ で取ったものとする。
+\[
+  |\gamma| = q_\vartheta^{\,k/2}\prod_{0 \le i < m}\ \prod_{0 \le j < m}\mathrm{turn}_{ij}(\vartheta)
+\]
+で、$\vartheta$ が $\iota$ で比が $R_\ast$ 以下（定義~\ref{def:C-smallratios}。$\mathcal{M}$、$z_{\max}$、$w_{\max}$ について）なら
+\[
+  \bigl|\iota\bigl(|\gamma|^{-2}\bigr)\bigr|_p \;\le\; \exp\bigl(2\,m^2\,z_{\max}\,R_\ast\bigr) .
+\]
+\end{lemma}
+%% END DCGE
 %% BLOCK id=6J4G kind=thm topic=gt-aux-span
 %%   lean=exists_spanningAuxiliaryForms_of_inverseRatioBounds,HasAuxiliaryLiftBounds,auxiliaryFormLogNormSqBound,auxiliaryScalarInverseLocalLogBound
-%%   basis=lean-statement collated=snap-20261207-4
-\begin{theorem}[補助の形式が張ることと、スカラーの、$\iota$ での大きさ]\label{thm:C-aux-lean}
-\leanhead{\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}、\lean{ThetaLift.HasAuxiliaryLiftBounds}、\lean{ThetaLift.auxiliaryFormLogNormSqBound}}{MainProof/LowerBound/SpanningAuxiliaryForms.lean:238、AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean:43、KeyTheorems/ChainVolume/LogBounds.lean:20}
-$\xi = (\xi_\iota)_\iota$ を、$m$ 重のひねりの族とし、すべての $\iota$ で、$\xi_\iota$ は、$\iota$ で、比が $R_p$ 以下（定義~\ref{def:C-smallratios}）とする。このとき、$\gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$ があって
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{theorem}[補助の形式が張ることと、スカラーの、$\iota$ での大きさ（出口）]\label{thm:C-aux-lean}
+\leanhead{\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}、\lean{AdmissibleData.auxiliaryScalarInverseLocalLogBound}}{MainProof/LowerBound/SpanningAuxiliaryForms.lean:238、MainProof/LowerBound/SpanningAuxiliaryForms.lean:227}
+$\xi = (\xi_\iota)_\iota$ を、$\mathrm{Tw}^{(m)}$ の元の族（素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとに一つ）とし、すべての $\iota$ で、$\xi_\iota$ は、$\iota$ で、比が $R_p$ 以下（定義~\ref{def:C-smallratios}。$\mathcal{M}$ は選んだ素点の集合、$z_{\max} = t$、$w_{\max} = 4b$。$R_p$ は定義~\ref{def:C-localexp} の数）とする。このとき、$\gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$ があって
 \begin{enumerate}[label=(\arabic*),nosep]
 \item すべての $\vartheta$ で $\gamma(\vartheta) \ne 0$。
-\item 補助の形式（$\Theta_\vartheta$、定数 $1$、$\gamma$ について、$p \nmid q_\vartheta$ のすべての $\iota$ と $\vartheta$ で、$\gamma(\vartheta)$ 倍した持ち上げが整で、すべての $\sigma$ で、ひねらない持ち上げのノルムの二乗が $e^{b_{\mathrm{aux}}}$ 以下の形式。\lean{ThetaLift.HasAuxiliaryLiftBounds}）は、$\mathcal{T}$ を張る。
-\item すべての $\iota$ で、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le \exp\bigl(2\,m^2\,t\,R_p\bigr)$（指数は、Lean の \lean{AdmissibleData.auxiliaryScalarInverseLocalLogBound}。$R_p$ は、仮定の、比の上界）。
+\item 定理~\ref{thm:C-aux-formula} の (2) が成り立つ（補助の形式が $\mathcal{T}$ を張る）。
+\item すべての $\iota$ で、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le \exp\bigl(2\,m^2\,t\,R_p\bigr)$。
 \end{enumerate}
 \end{theorem}
 %% END 6J4G
@@ -11163,11 +11340,11 @@ $\xi = (\xi_\iota)_\iota$ を、$m$ 重のひねりの族とし、すべての $
 %% BLOCK id=M279 kind=interp role=main topic=gt-aux-span
 %%   basis=lean-statement
 \begin{interpretation}[補助の形式が張る]\label{thm:C-aux}
-（定理~\ref{thm:C-aux-lean} と、形が違う。いまの公開の定理は、良いひねりの族についての仮定を取り、$|\gamma|^{-2}$ の、$\iota$ での評価を結論に含む。下の主張に在る、$\gamma(1) = 1$ と、$|\gamma(\vartheta)|$ の式は、補助の形式の出口のファイルの中の、名前を外に出さない段にだけ在る。）
+（定理~\ref{thm:C-aux-formula} に、$\gamma(1) = 1$ を足して、データの言葉で読んだ形。$|\gamma(\vartheta)|$ の式は、定理~\ref{thm:C-aux-formula} の (3) で、公開の定理に在る。$\gamma(1) = 1$ は、証明の中の private の段 \texttt{AdmissibleData.span\_auxiliaryForms\_of\_pathData}（\lean{ThetaLift.firstPathScalarRatio_spec_of_liftWeights} から）の結論に在り、公開の定理の主張には無い。出口の定理~\ref{thm:C-aux-lean} は、式の代わりに、$|\gamma|^{-2}$ の $\iota$ での評価（補題~\ref{lem:C-aux-local}）を結論に持つ。）
 
 整数 $e$ と、数 $\gamma(\psi) \ne 0$（$\psi \in \mathrm{Tw}^{(m)}$）があって
 \[
-  \gamma(1) = 1,\qquad |\gamma(\psi)| = q_\psi^{\,e/2}\prod_{0 \le i, j < m}\tau_{ij}(\psi)\quad(\forall\,\psi),
+  \gamma(1) = 1,\qquad |\gamma(\psi)| = q_\psi^{\,e/2}\prod_{0 \le i, j < m}\mathrm{turn}_{ij}(\psi)\quad(\forall\,\psi),
 \]
 \[
   \mathrm{span}_{\mathbb{C}}\bigl\{z \in \mathcal{T} : z \text{ は } \gamma\text{、}b_{\mathrm{aux}} \text{ についての補助の形式}\bigr\} = \mathcal{T} .
@@ -11179,7 +11356,7 @@ $\xi = (\xi_\iota)_\iota$ を、$m$ 重のひねりの族とし、すべての $
 %%   lean=exists_spanningAuxiliaryForms_of_inverseRatioBounds
 %%   basis=report
 \begin{interpretation}[補助の形式が張ること：証明の概略と、要る精度]\label{int:C-aux-sketch}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットの整理による（2026-12-04）。本体 \texttt{New.Data.span\_isAuxiliaryForm\_eq\_top\_of\_firstPathPeriodTransfer}（印 \texttt{snap-20261207-3} には無い。代わり：\lean{AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds}） の証明を読み、呼ばれる補題は、主張と説明文だけを読んだ、とのこと。書き手は、Lean と照らしていない。}}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットの整理による（2026-12-04）。本体（いまの Lean では、定理~\ref{thm:C-aux-formula} の \lean{AdmissibleData.exists_spanningAuxiliaryForms_with_turnRatioNorm} と、その証明の中の段に当たる）の証明を読み、呼ばれる補題は、主張と説明文だけを読んだ、とのこと。書き手は、Lean と照らしていない。}}
 
 \textbf{要る精度は、粗い。}補うベクトルの費用は $(\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma)$ で、足りない方向は $\mathrm{dim} - n \le 4\,\mathrm{dim}/b^2$（定理 B）。だから、$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$ と、主不等式の誤差より、ずっと大きくてもよい。補うベクトルには、鋭い評価も、$\mathrm{rem}$ も、入らない。\textbf{難しいのは、精度でなく、整数性である}：目標の空間を張ることと、すべての許されるひねり $\vartheta$ で、$\gamma(\vartheta)\,\Theta_\vartheta(z)$ が整になる、$z$ によらない、共通の分母 $\gamma(\vartheta)$ が取れること。
 
@@ -11187,7 +11364,7 @@ $\xi = (\xi_\iota)_\iota$ を、$m$ 重のひねりの族とし、すべての $
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{定値の空間で、短い基底を取る。}もう一つの格子 $\tilde{Y}$ の端の空間（定値。上の列の $X$ ではなく、別の空間。次元は $k + mt$）の上の形式で、値が整で、共役のノルムが $\exp(x^{99}b^2)$ 以下のものが、空間を張る。
 \item \textbf{$Y_0$ の上の形式へ送る。}制限のペターソン周期で作った写像 $r$ は、全射である（どの制限とも直交する、$0$ でない形式は無い）。だから、短い形式の像も、張る。
-\item \textbf{ひねった持ち上げの値を、周期で表す。}ひねり $\vartheta$ での持ち上げを、双対の試験ベクトルで測った値は、定数を除いて、格子の、最後の道の周期に等しい。この等式は、最初の道から、最後の道へ、格子の正方形を $m^2$ 回「曲がる」（正方形ごとの、交換の恒等式）ことで得る。曲がるたびに出る定数の絶対値が、$L$ 値の比 $\tau_{ij}$ で、積が $|\gamma(\vartheta)| = q^{e/2}\prod\tau_{ij}$。だから、$\gamma$ は、ひねりだけで決まり、$z$ によらない。
+\item \textbf{ひねった持ち上げの値を、周期で表す。}ひねり $\vartheta$ での持ち上げを、双対の試験ベクトルで測った値は、定数を除いて、格子の、最後の道の周期に等しい。この等式は、最初の道から、最後の道へ、格子の正方形を $m^2$ 回「曲がる」（正方形ごとの、交換の恒等式）ことで得る。曲がるたびに出る定数の絶対値が、$L$ 値の比の積 $\mathrm{turn}_{ij}$ で、積が $|\gamma(\vartheta)| = q_\vartheta^{e/2}\prod\mathrm{turn}_{ij}(\vartheta)$。だから、$\gamma$ は、ひねりだけで決まり、$z$ によらない。
 \item \textbf{周期を、両方の素点で抑える。}有限素点：ひねりによらない整数を掛けると、許される $p$ で整。無限素点：大きさの上界。ここから、$\gamma$ 倍した持ち上げは整、ひねらない持ち上げのノルムは、有界。
 \item \textbf{目標の空間へ、射影する。}群環の、中心冪等元で射影する。平行移動は、整性を保ち、ノルムは、$\exp(x^{99})$ 倍までしか増えない。
 \end{enumerate}
@@ -11213,23 +11390,34 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s$ を有限集
 %%   lean=norm_padic_inv_lValueNormRatio_le_of_lowerPoint,norm_padic_inv_sq_le_of_turnRatio_product,IsRamifiedRatio
 %%   basis=lean-statement
 \begin{interpretation}[分岐した比の積の逆数の、一つの $\iota$ での大きさ]\label{lem:C-auxheight}
-（補題~\ref{lem:C-auxheight-general} を、$a_{i,k} = R_\ast$、$z_i = t$ で使った形。分岐した組の比についての仮定から、補題の仮定へは、\lean{ClassField.CriticalPair.norm_padic_inv_lValueNormRatio_le_of_lowerPoint} で移す。当てはめは、\lean{ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product} の証明の中の一段で、下の形の宣言は、いまの Lean に無い。）
+（補題~\ref{lem:C-auxheight-general} を、$a_{i,k} = R_\ast$、$z_i = t$ で使った形。分岐した組の比についての仮定から、補題の仮定へは、\lean{ClassField.CriticalPair.norm_padic_inv_lValueNormRatio_le_of_lowerPoint} で移す。分岐した比の一般の族についての、下の形の宣言は、いまの Lean に無い。曲がり角の比に当てはめた形は、公開の補題~\ref{lem:C-aux-local} で、その証明の中で、補題~\ref{lem:C-auxheight-general} を、この形で使う。）
 
-$(R_a)_{a \in s}$ を、分岐した比（$\mathrm{rat}_{ij}$、$\tau_{ij}$ のように、分岐した組の $L$ 値の比 $t$ 個の積で書ける $\mathrm{Tw}^{(m)}$ の関数。\lean{IsRamifiedRatio}）の有限族、$e \in \mathbb{Z}$ とする。$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$、$R_\ast \ge 0$ について、すべての $j$、$s' \in \{\pm1\}$、分岐した組 $(\nu, z)$ で $\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \psi^{\,j}, s')^{-1}\bigr)\bigr|_p \le e^{R_\ast}$ なら
+$(\mathrm{br}_a)_{a \in s}$ を、分岐した比（$\mathrm{rat}_{ij}$、$\mathrm{turn}_{ij}$ のように、分岐した組の $L$ 値の比 $t$ 個の積で書ける $\mathrm{Tw}^{(m)}$ の関数。\lean{IsRamifiedRatio}）の有限族、$e \in \mathbb{Z}$ とする。$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$、$R_\ast \ge 0$ について、すべての $j$、$s' \in \{\pm1\}$、分岐した組 $(\nu, z)$ で $\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \psi^{\,j}, s')^{-1}\bigr)\bigr|_p \le e^{R_\ast}$ なら
 \[
-  \Bigl|\iota\Bigl(\bigl(q_\psi^{\,e/2}\prod_{a \in s}R_a(\psi)\bigr)^{-1}\Bigr)\Bigr|_p \;\le\; \exp\bigl(\#s\cdot t\,R_\ast\bigr) .
+  \Bigl|\iota\Bigl(\bigl(q_\psi^{\,e/2}\prod_{a \in s}\mathrm{br}_a(\psi)\bigr)^{-1}\Bigr)\Bigr|_p \;\le\; \exp\bigl(\#s\cdot t\,R_\ast\bigr) .
 \]
 \end{interpretation}
 %% END L353
 %% BLOCK id=QQ0A kind=prose role=summary topic=gt-aux-height
 %%   basis=reading
-$q_\psi$ の有理数乗は、$p \nmid q_\psi$ なので、$\iota$ での大きさが $1$ である。定理 C の証明は、これを $R = \tau_{ij}$（$m^2$ 個）に使って $\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-1}\bigr)\bigr|_p \le \exp(m^2t\,R_p)$ を得る。二乗して、素数について足し、$R \le x_1$ と丸めたものが、$b_\gamma = 2m^2tx_1$ である。
+$q_\psi$ の有理数乗は、$p \nmid q_\psi$ なので、$\iota$ での大きさが $1$ である。補題~\ref{lem:C-aux-local} は、これを $\mathrm{br}_a = \mathrm{turn}_{ij}$（$m^2$ 個）に使って $\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-1}\bigr)\bigr|_p \le \exp(m^2t\,R_p)$ を得て、二乗したものである。それを素数について足し、和の上界 $R$ を $R \le x_1$ と丸めたものが、$b_\gamma = 2m^2tx_1$ である。
 %% END QQ0A
 
 %% BLOCK id=MY86 kind=prose role=summary topic=gt-aux-sketch
 %%   basis=reading
 $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$ のうち、$x^{99}$ は $\tilde{e}_0$ を掛ける分（定理 A(a) の、類の定数の上界と同じ数）、$x^{202}b^2$ は、補助の形式そのものの大きさである（どちらも、まだ丸めた数）。$e$ と $\gamma$ は、存在の形で与えられ、使われるのは、$\gamma(\psi) \ne 0$ と、絶対値の式だけである。
 %% END MY86
+%% BLOCK id=Y6AK kind=interp role=summary topic=gt-aux-span
+%%   basis=lean-statement collated=snap-20261207-6
+\begin{interpretation}[書いていて分かったこと]\label{int:C-aux-notes}
+\begin{itemize}[leftmargin=*,nosep]
+\item 補助の形式の述語は、一般の形（写像の族、基点のひねり、許される組、$\sigma$ ごとの上界）で、データは、出口の定理の中で入れる。上界は $B(\sigma)$ そのもので、$e^{b_{\mathrm{aux}}}$ の形は当てはめの後。
+\item 出口は三段に分かれた：張ることとスカラーの絶対値の式（定理~\ref{thm:C-aux-formula}）、局所の評価（補題~\ref{lem:C-aux-local}。データを取らない）、その二つを合わせた出口（定理~\ref{thm:C-aux-lean}）。出口は、絶対値の式を結論に残さない。
+\item $\gamma(1) = 1$ は、公開の主張に無い。使う側（定理 C）が要るのは、$\gamma \ne 0$、張ること、$\iota$ での評価だけである。
+\item 局所の評価で、比の上界は $m^2$ 個の曲がり角の比に $z_{\max} = t$ 個ずつ効き、二乗で $2m^2t$ 倍になる。
+\end{itemize}
+\end{interpretation}
+%% END Y6AK
 
 
 
