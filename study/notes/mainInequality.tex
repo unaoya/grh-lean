@@ -188,7 +188,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 %%   lean=star_inequality,totalRemainder,mainAmount,errorUnit
 %%   basis=lean-statement collated=snap-20261205-1
 \begin{theorem}[主不等式]\label{thm:MI}
-\leanhead{\lean{star_inequality}、\lean{Data.totalRemainder}、\lean{Data.mainAmount}、\lean{Data.errorUnit}}{MainProof/MainInequality/MainInequality/LogCostBounds.lean:399、MainProof/Data/PrimeSums.lean:64、MainProof/Data/PrimeSums.lean:58、MainProof/Data/Defs.lean:248}
+\leanhead{\lean{star_inequality}、\lean{AdmissibleData.totalRemainder}、\lean{AdmissibleData.mainAmount}、\lean{AdmissibleData.errorUnit}}{MainProof/MainInequality/MainInequality/LogCostBounds.lean:399、MainProof/Data/PrimeSums.lean:64、MainProof/Data/PrimeSums.lean:58、MainProof/Data/Defs.lean:248}
 すべてのデータ $D$ について
 \[
   m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
@@ -541,7 +541,7 @@ $n = \mathrm{dim}$ なら、理想の形である。
 1 & \lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le} & 積公式の補題（補題~\ref{lem:C-rational}）：上界の和は、負になれない \\
 2 & \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} & 芯：$H = F(1)\cdot\det\mathrm{Gram}(y, z)$ に、層 1 を当てる \\
 3 & \lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} & 現実の形：六つの項が、別々の仮定。$\mathrm{Main}$ が消え、利得は差 $G - \hat{G}$ だけが残る \\
-4 & \lean{New.Data.mul_totalRemainder_le_of_short_target_family} & データへの当てはめ \\
+4 & \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family} & データへの当てはめ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -910,7 +910,7 @@ $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）�
 \item \textbf{Lean の補題であるもの}：主項の等式 \lean{totalRemainder}（解釈~\ref{int:MI-excess-shift}）。
 \item \textbf{Lean の全体を検索して確かめたもの}：$s_{\mathrm{main}}$ の出てくる場所（三つのファイル。解釈~\ref{int:MI-excess-shift}）。
 \item \textbf{書き手の手の計算と読み}：量の意味（解釈~\ref{int:MI-excess}〜\ref{int:MI-main-vs-smain}）。
-\item \textbf{当てはめ}（\ref{sec:MI-application}）：設定の注の「$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整」が、$Y_m$ のレベルが十分小さいことから出ることは、その欄の証明を読んだ。(H2) の誤差の分け方は、当てはめ \lean{New.Data.mul_totalRemainder_le_of_short_target_family} の証明と、\src{New/LowerBound/ChainVolumeBounds.lean} の定義と主張を読んだ。表の「実現する Lean の出口」の列と、仮定ごとの注は、それを受け持つ章の主張を、短く言ったもので、確かさは、その章の箱と、終わりの解釈による。出口の宣言の名前は、第 III 部の前置きの一覧（\ref{sec:MI-ground}）と同じ。$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）は、証明の段（どの補題を、どの仮定で呼ぶか）を読んだ（注の (H7)）。
+\item \textbf{当てはめ}（\ref{sec:MI-application}）：設定の注の「$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整」が、$Y_m$ のレベルが十分小さいことから出ることは、その欄の証明を読んだ。(H2) の誤差の分け方は、当てはめ \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family} の証明と、\src{New/LowerBound/ChainVolumeBounds.lean} の定義と主張を読んだ。表の「実現する Lean の出口」の列と、仮定ごとの注は、それを受け持つ章の主張を、短く言ったもので、確かさは、その章の箱と、終わりの解釈による。出口の宣言の名前は、第 III 部の前置きの一覧（\ref{sec:MI-ground}）と同じ。$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）は、証明の段（どの補題を、どの仮定で呼ぶか）を読んだ（注の (H7)）。
 \item 決着していないことは、章の終わりの解釈~\ref{int:MI-ch2-uncertain} に、まとめた。
 \end{itemize}}}
 %% END M66M
@@ -927,7 +927,7 @@ $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）�
 %% BLOCK id=HSCU kind=def topic=data
 %%   lean=Data,E,aPlaces,n,liftWeight,placeOfInt,offWeight,cast_offWeight basis=lean-statement collated=snap-20261205-1
 \begin{definition}[数と体]\label{def:data}
-\leanhead{\lean{AdmissibleData}、\lean{Data.E}、\lean{gain}、\lean{Data.n}、\lean{Data.liftWeight}、\lean{Data.placeOfInt}}{MainProof/Data/Defs.lean:57、MainProof/Data/Defs.lean:170、MainProof/Data/Defs.lean:234、MainProof/Data/Defs.lean:214、MainProof/Data/Defs.lean:243、MainProof/Data/Defs.lean:210}
+\leanhead{\lean{AdmissibleData}、\lean{AdmissibleData.E}、\lean{gain}、\lean{AdmissibleData.n}、\lean{AdmissibleData.liftWeight}、\lean{AdmissibleData.placeOfInt}}{MainProof/Data/Defs.lean:57、MainProof/Data/Defs.lean:170、MainProof/Data/Defs.lean:234、MainProof/Data/Defs.lean:214、MainProof/Data/Defs.lean:243、MainProof/Data/Defs.lean:210}
 \textbf{パラメータ $P$}（先に固定する）：素数 $d$、虚二次体 $K = \mathbb{Q}(\sqrt{-d})$、その二次指標 $\chi_K$、自然数 $q_0$。
 
 \textbf{データ $D$}（$P$ の上で選ぶ。存在は、別の定理。ここでは、与えられたものとする）は、次の表のものを持つ。
@@ -963,14 +963,14 @@ $\Phi_b \subset \Phi$ & $\tau \equiv -1 \bmod q_0$（$\forall\,\tau \in \Phi_b$�
   w : \Phi \to \mathbb{N},\quad w(\tau) = \begin{cases} b & (\tau \in \Phi_b) \\ \lfloor a/x_1\rfloor & (\tau \notin \Phi_b) \end{cases},\qquad
   w_j : \Phi \to \mathbb{N},\quad w_j(\tau) = w(\tau) + (2j + 1)\,\frac{\Delta}{2}\quad(j \ge 0) .
 \]
-$q_1x_1 \mid b$ なので $x_1 \mid a$ で、$\lfloor a/x_1\rfloor = a/x_1$（\lean{Data.cast_offWeight}。Lean の名前は \lean{Data.offWeight}）。以下、$\Phi_b$ の外の重さを $a/x_1$ と書く。
+$q_1x_1 \mid b$ なので $x_1 \mid a$ で、$\lfloor a/x_1\rfloor = a/x_1$（\lean{AdmissibleData.cast_offWeight}。Lean の名前は \lean{AdmissibleData.offWeight}）。以下、$\Phi_b$ の外の重さを $a/x_1$ と書く。
 \end{enumerate}
 \end{definition}
 %% END HSCU
 
 %% BLOCK id=UM4K kind=remark topic=data
 %%   lean=halfGap uses=HSCU basis=lean-statement collated=snap-20261205-1
-以下、$h_2 = \Delta/2 = r^8$ と書く（\lean{Data.halfGap}）。
+以下、$h_2 = \Delta/2 = r^8$ と書く（\lean{AdmissibleData.halfGap}）。
 何が自由で、何が決まるかは、解釈~\ref{int:MI-parameters}（\ref{sec:MI-scales}）。
 %% END UM4K
 
@@ -1052,7 +1052,7 @@ $p_N$ の上の素点 $w$ と、その共役 $\bar{w}$ のうち、ちょうど�
 %% BLOCK id=6BXA kind=def topic=spaces-signs
 %%   lean=n,X,RowIndex,basisNumber,Y,signsY,entrySign_eq_ite,m_eq_two_mul_varrho_add_two,r_add_one basis=lean-statement collated=snap-20261205-1
 \begin{definition}[空間の添字と符号]\label{def:MI-spaces}
-\leanhead{\lean{Data.n}、\lean{Data.X}、\lean{Data.RowIndex}、\lean{Data.basisNumber}、\lean{Data.Y}、\lean{hasGap_signsY_paramW}、\lean{entrySign_eq_ite}、\lean{Data.ϱ}、\lean{Data.m_eq_two_mul_varrho_add_two}、\lean{k}}{MainProof/Data/Defs.lean:214、MainProof/Data/Sizes/LiftIndices.lean:34、MainProof/Data/RowIndices.lean:55、MainProof/Data/RowIndices.lean:81、MainProof/Data/RowIndices.lean:59、MainProof/Data/GridNodes.lean:67、Representations/DiscreteSeries/YoungDiagram/General/Signs.lean:45、MainProof/Data/Sizes/LiftIndices.lean:28、MainProof/Data/Sizes/LiftIndices.lean:38、MainProof/Data/Sizes/Magnitudes.lean:485}
+\leanhead{\lean{AdmissibleData.n}、\lean{AdmissibleData.X}、\lean{AdmissibleData.RowIndex}、\lean{AdmissibleData.basisNumber}、\lean{AdmissibleData.Y}、\lean{hasGap_signsY_paramW}、\lean{entrySign_eq_ite}、\lean{AdmissibleData.ϱ}、\lean{AdmissibleData.m_eq_two_mul_varrho_add_two}、\lean{k}}{MainProof/Data/Defs.lean:214、MainProof/Data/Sizes/LiftIndices.lean:34、MainProof/Data/RowIndices.lean:55、MainProof/Data/RowIndices.lean:81、MainProof/Data/RowIndices.lean:59、MainProof/Data/GridNodes.lean:67、Representations/DiscreteSeries/YoungDiagram/General/Signs.lean:45、MainProof/Data/Sizes/LiftIndices.lean:28、MainProof/Data/Sizes/LiftIndices.lean:38、MainProof/Data/Sizes/Magnitudes.lean:485}
 設定のデータは、持ち上げの本数 $m$ と、階数 $r$ を持つ。ほかの数は、それから決める：
 \[
   k = r + 1 - m,\qquad \varrho = \lfloor m/2\rfloor - 1,\qquad t = 5r,\qquad n_j = k + j(t + 1) .
@@ -1113,7 +1113,7 @@ $Y_j$（$0 \le j \le m$） & $\dim Y_j = r + jt$ & $\bigl(r + jt - \nu_j,\ \nu_j
 %% BLOCK id=DV6H kind=def topic=forms
 %%   lean=X,columnCountAt,cast_columnCountAt_rank,lastEntry,weylNormSq,AlgForm,FormX basis=lean-statement collated=snap-20261205-2
 \begin{definition}[上の列の空間と、ワイル加群]\label{sub:def:forms}
-\leanhead{\lean{Data.X}、\lean{SchurModule.columnCountAt}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{MainProof/Data/Sizes/LiftIndices.lean:34、Representations/SchurModule/YoungDiagram/General/TowerWeights.lean:36、MainProof/Data/WeightParameters.lean:74、Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean:290、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:138、MainProof/Data/Forms.lean:31}
+\leanhead{\lean{AdmissibleData.X}、\lean{SchurModule.columnCountAt}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{MainProof/Data/Sizes/LiftIndices.lean:34、Representations/SchurModule/YoungDiagram/General/TowerWeights.lean:36、MainProof/Data/WeightParameters.lean:74、Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean:290、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:138、MainProof/Data/Forms.lean:31}
 $0 \le j \le m$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $X_j = E^{n_j}$ に、標準のエルミート形式 $\langle u, v\rangle = \sum_i u_i\bar{v}_i$ を入れる（定値）。$U(X_j)$ をそのユニタリ群、
@@ -1222,7 +1222,7 @@ $n_i$（$i \ge 1$） & $\Delta - (t + 1)$ & 段ごとに足す分 \\
   \ell_{\tau,i}(n_{j+2}) \;=\; \ell_{\tau,i}(n_{j+1}) + \bigl(\Delta - (t + 1)\bigr)\qquad(0 \le i < n_{j+1})
 \]
 （\lean{SchurModule.liftDiagramAt_columnStageRank_succ}）。伸びるのは、第 $0$〜$n_{j+1} - 1$ 行の全部で、持ち上げ $j$ の図形で空だった第 $n_j$〜$n_{j+1} - 1$ 行（$t + 1$ 本）も、長さ $\Delta - (t + 1)$ になる。階数が $t + 1$ 増えるので、その下に、空の行が $t + 1$ 本加わる。
-\item \textbf{$\Delta - (t + 1)$ は、自由に選ぶ数ではない。}持ち上げの重さの条件（\lean{ThetaLift.IsLiftWeight}）は三つで、(i) 高さが $n_j$ と $n_{j+1}$ の間の列は無い、(ii) 階数が増える、(iii) $e_j(\tau) = \bigl(n_{j+1}/2 - w_{j+1}(\tau)\bigr) + \kappa_{X,\tau}(n_j)$（\lean{New.Data.isLiftWeight_columnCount}、\lean{New.Data.lastEntry_eq}）。(iii) に $e_j(\tau) = n_{j-1}/2 - w_j(\tau)$（$j \ge 1$）を入れると
+\item \textbf{$\Delta - (t + 1)$ は、自由に選ぶ数ではない。}持ち上げの重さの条件（\lean{ThetaLift.IsLiftWeight}）は三つで、(i) 高さが $n_j$ と $n_{j+1}$ の間の列は無い、(ii) 階数が増える、(iii) $e_j(\tau) = \bigl(n_{j+1}/2 - w_{j+1}(\tau)\bigr) + \kappa_{X,\tau}(n_j)$（\lean{AdmissibleData.isLiftWeight_columnCount}、\lean{New.Data.lastEntry_eq}）。(iii) に $e_j(\tau) = n_{j-1}/2 - w_j(\tau)$（$j \ge 1$）を入れると
 \[
   \kappa_{X,\tau}(n_j) \;=\; \bigl(w_{j+1}(\tau) - w_j(\tau)\bigr) - \frac{n_{j+1} - n_{j-1}}{2} \;=\; \Delta - (t + 1)
 \]
@@ -1271,7 +1271,7 @@ $n_i$（$i \ge 1$） & $\Delta - (t + 1)$ & 段ごとに足す分 \\
 %%   lean=columnCountAt,keptColumnsAt,diagramWeight,lastEntry,liftWeightAt,weightY_eq_weightX_add,branchingWeightSumDiff_eq_firstRowExcess_sub,branchingWeightSumDiff_eq_sum_columnLoss
 %%   uses=ERTF,RSWB basis=hand-calc collated=snap-20261205-2
 \begin{interpretation}[小さい例：$m = 4$ の図形]\label{int:MI-young-toy}
-\textbf{おもちゃの数である。}$k = 2$、$t = 1$、$\Delta = 18$（$\Delta/2 = 9$）、$w(\tau) = 60$、$a = 200$、$m = 4$。実際のデータ（$k \ge 100m$、$t = 5r$、$\Delta/2 = r^8$ など）とは桁が違い、データの条件も満たさない。行の長さの上界の補題（補題~\ref{sub:lem:rowmain}）の仮定 $k + t + 1 \le \Delta/2$（$4 \le 9$）と $m\Delta + \Delta/2 \le (\Delta/2)^2$（$81 \le 81$）は満たす。下の数は、書き手が、Lean の定義（\lean{SchurModule.columnCountAt}、\lean{SchurModule.keptColumnsAt}、\lean{MatrixAlgebra.diagramWeight}、\lean{New.Data.lastEntry}、\lean{SchurModule.liftWeightAt}）の式を、そのまま写して計算したものである。
+\textbf{おもちゃの数である。}$k = 2$、$t = 1$、$\Delta = 18$（$\Delta/2 = 9$）、$w(\tau) = 60$、$a = 200$、$m = 4$。実際のデータ（$k \ge 100m$、$t = 5r$、$\Delta/2 = r^8$ など）とは桁が違い、データの条件も満たさない。行の長さの上界の補題（補題~\ref{sub:lem:rowmain}）の仮定 $k + t + 1 \le \Delta/2$（$4 \le 9$）と $m\Delta + \Delta/2 \le (\Delta/2)^2$（$81 \le 81$）は満たす。下の数は、書き手が、Lean の定義（\lean{SchurModule.columnCountAt}、\lean{SchurModule.keptColumnsAt}、\lean{MatrixAlgebra.diagramWeight}、\lean{AdmissibleData.lastEntry}、\lean{SchurModule.liftWeightAt}）の式を、そのまま写して計算したものである。
 
 \textbf{数。}$n_j = 2, 4, 6, 8, 10$、$w_j = 69, 87, 105, 123, 141$、$e_j = 0, -86, -103, -120, -137$（$j = 0, \dots, 4$）。列の本数は、$\tau \in \Phi_a$ で $\kappa_{X,\tau}(1) = 200$、$\kappa_{X,\tau}(2) = 87 - 2 = 85$、$\kappa_{X,\tau}(4) = \kappa_{X,\tau}(6) = \kappa_{X,\tau}(8) = \kappa_{X,\tau}(10) = 16$。$\tau \notin \Phi_a$ では、高さ $1$ の列が無い（ほかは同じ）。残す列は $\mathrm{kept}(h) = 9 - 1 = 8$（$h = 2, 4, 6, 8, \dots$）。
 
@@ -1431,7 +1431,7 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 %% BLOCK id=BCM0 kind=def topic=forms
 %%   lean=spaceY,PrincipalForm,chosenGL,goodProjTranslate,TargetForm basis=lean-statement collated=snap-20261205-1
 \begin{definition}[下の列と、目標の保型形式]\label{def:target}
-\leanhead{\lean{Data.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{Data.e₀}、\lean{goodProjTranslate}、\lean{targetDim}}{MainProof/Data/GradedLiftSpaces.lean:61、MainProof/Data/PrincipalForms.lean:50、MainProof/Data/GoodTypes.lean:34、MainProof/Data/GoodTypes.lean:54、MainProof/Data/GoodProjection.lean:68、MainProof/Data/PrincipalForms.lean:73}
+\leanhead{\lean{AdmissibleData.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{AdmissibleData.e₀}、\lean{goodProjTranslate}、\lean{targetDim}}{MainProof/Data/GradedLiftSpaces.lean:61、MainProof/Data/PrincipalForms.lean:50、MainProof/Data/GoodTypes.lean:34、MainProof/Data/GoodTypes.lean:54、MainProof/Data/GoodProjection.lean:68、MainProof/Data/PrincipalForms.lean:73}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $Y_0$ を、$E$ の上の階数 $r$ のエルミート空間（定値でない。符号は、データで決まる）、$Y_m$ を、$X_m$ の最後の基底を除いた、階数 $n_m - 1$ の定値のエルミート空間とする。$G(Y_m) = U(Y_m)(\mathbb{A}_f)$。
 \item $\mathcal{A}^{\mathrm{pr}}(Y_0)$ を、$U(Y_0)(\mathbb{A})$ の上の保型形式で、無限素点での型がデータで決まるパラメータ $\varsigma$、レベルが $K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}$ のものの空間とする（式は、ここでは書いていない）。
@@ -1451,7 +1451,7 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 %% BLOCK id=JUK7 kind=def topic=maps
 %%   lean=poincareAt,poincare,besselPeriodInputs,besselPoint,besselPeriodFunctional basis=lean-statement collated=snap-20261205-1
 \begin{definition}[ポアンカレ写像]\label{def:poincare}
-\leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{MatchesGradedSpace.besselPeriodInputs}、\lean{MatchesGradedSpace.besselPoint}、\lean{MatchesGradedSpace.besselPeriodFunctional}}{MainProof/Data/PoincareMap.lean:54、MainProof/MainInequality/PoincareSpanningInputs.lean:57、KeyTheorems/PoincareMap/Series/BesselPeriodInputs.lean:29、KeyTheorems/PoincareMap/Series/BesselPeriodInputs.lean:23、KeyTheorems/PoincareMap/Series/PeriodExpansion.lean:688}
+\leanhead{\lean{poincareAt}、\lean{AdmissibleData.poincare}、\lean{MatchesGradedSpace.besselPeriodInputs}、\lean{MatchesGradedSpace.besselPoint}、\lean{MatchesGradedSpace.besselPeriodFunctional}}{MainProof/Data/PoincareMap.lean:54、MainProof/MainInequality/PoincareSpanningInputs.lean:57、KeyTheorems/PoincareMap/Series/BesselPeriodInputs.lean:29、KeyTheorems/PoincareMap/Series/BesselPeriodInputs.lean:23、KeyTheorems/PoincareMap/Series/PeriodExpansion.lean:688}
 $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形式 $t \in V_0^{\vee} = \mathrm{Hom}_{\mathbb{C}}(V_0, \mathbb{C})$ について、線形写像
 \[
   \mathcal{P}_{g,t} \;:\; \mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)
@@ -1463,7 +1463,7 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 %% BLOCK id=AEUM kind=def topic=maps
 %%   lean=lowerChain,normSqAt basis=lean-statement collated=snap-20261205-1
 \begin{definition}[下の反復持ち上げ、共役のノルム]\label{def:lower}
-\leanhead{\lean{Data.lowerChain}、\lean{Data.Θ}、\lean{LevelPlaces.LevelForm.normSqAt}}{MainProof/Data/RowChain.lean:153、MainProof/Data/RowChainLift.lean:89、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:402}
+\leanhead{\lean{AdmissibleData.lowerChain}、\lean{AdmissibleData.Θ}、\lean{LevelPlaces.LevelForm.normSqAt}}{MainProof/Data/RowChain.lean:153、MainProof/Data/RowChainLift.lean:89、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:402}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\Theta_1 : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列 $Y_0 \to Y_1 \to \cdots \to Y_m$ に沿って、（ひねらない）テータ持ち上げを $m$ 回合成した線形写像とする（構成は、この文書では書かない。出てくる持ち上げの一覧は \ref{sec:lifts-overview}）。$\mathcal{A}(Y_m)$ は、$Y_m$ の上の代数的保型形式の空間（定義~\ref{sub:def:forms} (4) と同じ形。値は、$Y_m$ の重さのワイル加群 $V_Y$）。
 \end{enumerate}
@@ -1656,11 +1656,11 @@ $\mathrm{main}$ が、なぜ値を知らなくてよいか、短い行が上界�
 %% BLOCK id=X8KW kind=def topic=prime-numbers
 %%   lean=gain,gainAtPrime,allowedLoss,primeLossByKind,gainExponent basis=lean-statement collated=snap-20261205-1
 \begin{definition}[素数ごとの数：利得、損、割り切れる指数]\label{def:primenumbers}
-\leanhead{\lean{Data.gain}、\lean{ThetaFunction.gainAtPrime}、\lean{allowedLoss}、\lean{primeLossByKind}、\lean{gainExponent}}{MainProof/Data/PrimeLossBounds.lean:49、AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean:33、MainProof/Data/PrimeSumsDivisibility.lean:86、AutomorphicTheory/ThetaLift/Divisibility/PrimeLossTotals.lean:119、MainProof/Data/PrimeSumsDivisibility.lean:103}
+\leanhead{\lean{AdmissibleData.gain}、\lean{ThetaFunction.gainAtPrime}、\lean{allowedLoss}、\lean{primeLossByKind}、\lean{gainExponent}}{MainProof/Data/PrimeLossBounds.lean:49、AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean:33、MainProof/Data/PrimeSumsDivisibility.lean:86、AutomorphicTheory/ThetaLift/Divisibility/PrimeLossTotals.lean:119、MainProof/Data/PrimeSumsDivisibility.lean:103}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathcal{P}_{\mathrm{ns}} = \{p \text{ 素数} : p < x_1,\ \chi_K(p) \ne 1\}$。素数 $p$ について、$v_p = \tfrac12$（$p = d$）、$v_p = 1$（$p \ne d$）、$I_p = \{e \ge 1 : e \text{ 奇数}\}$（$\chi_K(p) = -1$）、$I_p = \{e \ge 1\}$（$p = d$）、$I_p = \emptyset$（$\chi_K(p) = 1$）。
 \item 実数 $y$、$\tau \in \Phi$ について $s_p(y, \tau) = v_p\sum_{e \in I_p}\bigl(y/p^e - w(u(-p^e)\tau)\bigr)_+$。
-\item $\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau)\Bigr)$。Lean の \lean{Data.gain} は、$d$、$p$、$m$、$k$、$a$、$\Phi_a$、$e \mapsto u(-p^e)$、$w$ を引数に取る一般の定義 \lean{ThetaFunction.gainAtPrime} に、データの値を入れたもの。
+\item $\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau)\Bigr)$。Lean の \lean{AdmissibleData.gain} は、$d$、$p$、$m$、$k$、$a$、$\Phi_a$、$e \mapsto u(-p^e)$、$w$ を引数に取る一般の定義 \lean{ThetaFunction.gainAtPrime} に、データの値を入れたもの。
 \item $\mathrm{err}_p$ は、素数の種類ごとに、その素数で証明が出す損の量として定義する（定義~\ref{def:Ab-kinds}）。$p \in \mathcal{P}_{\mathrm{ns}}$ で例外でなければ、衝突の損と図形の比べの損の和。例外なら、図形の比べの損と、印の付いた加群の損。$p = p_N$ では、重さの和とフーリエ変換の分母。ほかの $p$ では $\mathrm{err}_p = 0$。上界は、$\epsilon_p = m$（$p \equiv \pm1 \bmod m$）、$\epsilon_p = 1$（それ以外）として、順に $7f\frac{a}{p}\epsilon_p$、$22f\frac{a}{p}$、$2mfb$。Lean の \lean{allowedLoss} は、この場合分けを、種類ごとの損を引数に取る一般の定義 \lean{primeLossByKind} で書いたもの。
 \item $g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}$。$p \notin \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ では $g_p = 0$。
 \end{enumerate}
@@ -1719,8 +1719,8 @@ $G$、$\hat{G}$ & --- & $G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}
 (H1) & $F$（等式） & $F(\psi)\,Z(\psi) = F(1)\,Z(1)$。$F$ は、$L$ 値の比などから、式で作る & \lean{New.Data.chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero}（(H1)〜(H3) をまとめた出口は \lean{New.Data.exists_normalizedChainVolume_at_goodTwists}） & \ref{part:C} \\[2pt]
 (H2) & $F$、無限素点 & $|\sigma(F(1))| \le e^{A_\infty}$。$\mathrm{Main} = \mathrm{main}$、$\mathrm{Err} = A_\infty + \mathrm{dim}\cdot\mathrm{main}$ & \lean{New.Data.norm_map_chainVolumeReciprocalAtVacuumPoint_one_le} & \ref{part:C} \\[2pt]
 (H3) & $F$、有限素点 & $\iota$ ごとの良いひねり $\xi_\iota$。$\mathrm{Err}_p\log p = \mathrm{chain}_p$（$|\iota(F(\xi_\iota))|_p \le e^{\mathrm{chain}_p}$） & \lean{New.exists_isRegularFamily}、\lean{New.Data.norm_padic_chainVolumeReciprocalAtVacuumPoint_le} & \ref{part:C}、\ref{part:twists} \\[2pt]
-(H4$'$) & $y$、無限素点 & $n \ge (1 - 4/b^2)\,\mathrm{dim}$ 本。$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$、$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$ & \lean{New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top}（定理 A(a)）、\lean{MatrixAlgebra.exists_few_translates_finrank_map_ge}（定理 B） & \ref{part:A}、\ref{part:B} \\[2pt]
-(H5$'$) & $y$、有限素点 & $e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$。$\sum_{p \in U}e_p\log p \le \mathrm{dim}\,I_0 - n\,\hat{G}$（$\delta = \mathrm{dim}\cdot I_0$） & \lean{New.Data.exists_targetMinorCoordinates_projectedPoincare}（定理 A(b)） & \ref{part:Ab} \\[2pt]
+(H4$'$) & $y$、無限素点 & $n \ge (1 - 4/b^2)\,\mathrm{dim}$ 本。$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$、$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$ & \lean{AdmissibleData.span_setOf_normSqAt_projectedPoincare_le_eq_top}（定理 A(a)）、\lean{MatrixAlgebra.exists_few_translates_finrank_map_ge}（定理 B） & \ref{part:A}、\ref{part:B} \\[2pt]
+(H5$'$) & $y$、有限素点 & $e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$。$\sum_{p \in U}e_p\log p \le \mathrm{dim}\,I_0 - n\,\hat{G}$（$\delta = \mathrm{dim}\cdot I_0$） & \lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}（定理 A(b)） & \ref{part:Ab} \\[2pt]
 (H6) & $z$、両方 & 大きさ $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$。分母 $\sum_pc_p\log p = b_\gamma = 2m^2t\,x_1$ & \lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists} & \ref{part:aux} \\[2pt]
 (H7) & --- & $\mathrm{main} \ge 0$ & \lean{mainAmount_nonneg} & --- \\
 \bottomrule
@@ -1740,7 +1740,7 @@ $G$、$\hat{G}$ & --- & $G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}
 \item[\textbf{(H4$'$)}]\setcurrentlabel{(H4$'$)}\label{sec:MI-H4}二つの定理を合わせる。定理 A(a)（\ref{sec:stateAa}）は「短い」：源の形式 $\varphi$ で、整で、$\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}$ となるものが、分岐した源の空間を張る。上回り（シーソー恒等式）で、jet の行列の積に直して測る（解釈~\ref{int:MI-ell-detail}）。定理 B（\ref{sec:MI-spanning}）は「$n$ 本」：平行移動した像 $s\mathfrak{p}$（$s \in t$）を合わせると、$\mathcal{T}$ の $(1 - 4/b^2)$ 倍以上の次元を張る。その像の中から、一次独立な族を選ぶ（組み立ての段 (1)）。当てはめは、族を長さのまま受け取り、格子の定理の中で、アダマールで共体積に直す。
 \item[\textbf{(H5$'$)}]\setcurrentlabel{(H5$'$)}\label{sec:MI-H5}$e_p$ は、負になりうる：像が $p^{g_p}$ で割り切れる分、指数が小さくなる。仮定は、$p$ で許される、すべてのひねりについてのもので、証明が使うのは、$\xi_\iota$ での値だけである（解釈~\ref{int:MI-abstract-notes}）。これも、上回りで測る：同じ jet の行列を、$p$ 進で評価する。損 $\mathrm{err}_p$ は、素数の種類ごとに決まる（定義~\ref{def:Ab-kinds}）。素数についての和は、組み立ての段 (2)。
 \item[\textbf{(H6)}]\setcurrentlabel{(H6)}\label{sec:MI-H6}補助の形式（\ref{sec:C-aux}。定義~\ref{def:C-aux}、定理~\ref{thm:C-aux}、補題~\ref{lem:C-auxheight}）が、$\mathcal{T}$ を張るので、どの族 $y$ にも、その中から選んで補える。費用は $(\mathrm{dim} - n)(b_{\mathrm{aux}} + b_\gamma) \le \mathrm{dim}\,b$（組み立ての段 (4)）。
-\item[\textbf{(H7)}]\setcurrentlabel{(H7)}\label{sec:MI-H7}体積の下界は $\mathrm{dim}\cdot\mathrm{Main}$、長さの上界に出るのは $n\cdot\mathrm{Main}$ で、差 $(\mathrm{dim} - n)\mathrm{Main}$ が残る。$\mathrm{main} \ge 0$（短い行の、大きさ $-$ 割り切れ方が、$0$ 以上）なので、符号が有利で、捨てられる。$\mathrm{main} \ge 0$ は、第 III 部のどの章も受け持たない：数論の側の補題 \lean{mainAmount_nonneg}（\src{MainProof/Data/PrimeSums.lean:78}）で、当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）が、直接、使う。証明は、素点ごとに $s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau) \ge w(\tau)\,L \ge 0$（$L \ge 4\log x_1$）を示して足す（\lean{New.directionAmount_jetRowSize_nonneg}）。使う仮定は、$\log(M/\Omega)$ が $[20L, 23L]$ に入ること（$M = p_0p_1$ が大きく、$|\Omega| \le 1$）と、重さが $a/x_1$ 以上 $a$ 以下であること。
+\item[\textbf{(H7)}]\setcurrentlabel{(H7)}\label{sec:MI-H7}体積の下界は $\mathrm{dim}\cdot\mathrm{Main}$、長さの上界に出るのは $n\cdot\mathrm{Main}$ で、差 $(\mathrm{dim} - n)\mathrm{Main}$ が残る。$\mathrm{main} \ge 0$（短い行の、大きさ $-$ 割り切れ方が、$0$ 以上）なので、符号が有利で、捨てられる。$\mathrm{main} \ge 0$ は、第 III 部のどの章も受け持たない：数論の側の補題 \lean{mainAmount_nonneg}（\src{MainProof/Data/PrimeSums.lean:78}）で、当てはめ（\lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family}）が、直接、使う。証明は、素点ごとに $s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau) \ge w(\tau)\,L \ge 0$（$L \ge 4\log x_1$）を示して足す（\lean{New.directionAmount_jetRowSize_nonneg}）。使う仮定は、$\log(M/\Omega)$ が $[20L, 23L]$ に入ること（$M = p_0p_1$ が大きく、$|\Omega| \le 1$）と、重さが $a/x_1$ 以上 $a$ 以下であること。
 \end{itemize}
 %% END 7THM
 
@@ -1793,7 +1793,7 @@ $G$、$\hat{G}$ は、上の表の式（$\mathrm{gain}_p$ は利得、$g_p \in \
 \item \textbf{なぜ、その入力に決めるか}（\ref{sec:lifts-data}）：2026-12-04 の調査。Lean の主張と注釈を読み、一部は証明も読んだ。段ごとに足す列の本数は、調査の手の計算。
 \item \textbf{jet の評価}（\ref{sec:jet}）：出口の主張と、それを述べるのに要る定義だけを書く。「箱の利得 $-$ 控除」の形は、定義の本文と注釈を読んだ。定理 A(a) での当てはめの数と、仕組みは、調査の報告による。上の列で $\pi_M$ と $\bar\pi_M$ が噛み合うこと（解釈~\ref{int:jet}）：割り切れ方の当てはめは、主張と証明を読んだ調査（2026-12-04）。「なぜ、共役か」は、定理の注釈と平行移動の定義からの読みで、指数の計算を一行ずつ追ってはいない。核の定義は、書き手も読んだ。
 \item \textbf{$s_{\mathrm{fin}}$ が生まれる場所}（解釈~\ref{int:sfin-birth}）：Lean の証明を読む調査二つ（2026-12-04）の報告による。「証明を読んだ」は、調査の報告の区別による：上界の側の段 (2)〜(5)、$2$ の出どころ、分解する素数、シューア行列の成分から小行列式の積へは、証明を読んだ調査による。$-\nu$ のマイナスが複素共役から来ること（(2)）も、証明を読んだ調査による。書き手自身が Lean と照らしたのは、正規形の定義（\lean{HasNormalForm}）と、割り切れ方の式の言い換え（\lean{predictedDivisibility_eq_posPart}）である。$\log(M/\Omega)$ の出どころとチョウラ・セルバーグ（解釈~\ref{int:jet-measures}）：主張を読んだ調査による（\lean{CMLattice.chowla_selberg} の証明は冒頭まで）。書き手は、挙げた宣言の主張を \texttt{grh-snapshot} で見た。
-\item \textbf{上と下の勘定}（解釈~\ref{int:upper-lower-match}）：下界の側の二つの式（\lean{ThetaLift.chainReciprocalArchLogBound}、\lean{liftReciprocalLocalLogBound}）は、書き手が Lean と照らした。$y$ の側と $F$ の側の違いの表は、証明を読んだ調査の報告（2026-12-04）による。長い行が下界の側に出ない理由の三つの段は、書き手が \texttt{grh-snapshot} で、\lean{weightY_eq_weightX_add}、\lean{keptColumns_eq_zero_of_lt_k}、\lean{ClassField.CriticalPair}、\lean{ClassField.CriticalPair.IsMainPair}、\lean{Data.liftWeight}、\lean{mainPairTestCoefficient_spec}、\lean{localPrimeSumTotal} の主張と定義を読んだもの（2026-12-05）。
+\item \textbf{上と下の勘定}（解釈~\ref{int:upper-lower-match}）：下界の側の二つの式（\lean{ThetaLift.chainReciprocalArchLogBound}、\lean{liftReciprocalLocalLogBound}）は、書き手が Lean と照らした。$y$ の側と $F$ の側の違いの表は、証明を読んだ調査の報告（2026-12-04）による。長い行が下界の側に出ない理由の三つの段は、書き手が \texttt{grh-snapshot} で、\lean{weightY_eq_weightX_add}、\lean{keptColumns_eq_zero_of_lt_k}、\lean{ClassField.CriticalPair}、\lean{ClassField.CriticalPair.IsMainPair}、\lean{AdmissibleData.liftWeight}、\lean{mainPairTestCoefficient_spec}、\lean{localPrimeSumTotal} の主張と定義を読んだもの（2026-12-05）。
 \item 推測は、その場に「推測」と書いた。決着していないことは、章の終わりの解釈~\ref{int:MI-ch4-uncertain} に、まとめた。
 \end{itemize}}}
 %% END F8KW
@@ -2089,7 +2089,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{定理 A(a)。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
 \item \textbf{定理 A(b)。}(1) は、$p \nmid p_Nd\,q_\psi$ の場合（定理~\ref{thm:generic}）と、$p = p_N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（定義~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - (\sum_{h < n_{j+1}}h)\,f\,n_{j+1}(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)$ である（引く項は、階乗の損。丸めると $f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ 以下）。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
-\item \textbf{上の列で、$\pi_M$ と $\bar\pi_M$ が噛み合って、損が $0$ になる仕組み。}上の列の核（\lean{Data.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測る（Lean では \texttt{star piMBar * jetScale}）。定理~\ref{thm:jetdiv} (1) は、水準 $\delta$ の標準のデータ $\mathrm{Std}_p(\delta)$（定義~\ref{def:vacuumcomb}）を尺度 $c$ で見ると、ゲージが高々 $\bigl(|\iota(c)|_p/|\iota(\bar\delta\,d)|_p\bigr)^{\mathrm{B}(\kappa)}$ 倍になる、という形である。上の列の平行移動は、$\bar\pi_Mx_j$ が整（定義~\ref{sub:def:weak} (a)。\lean{ThetaLift.Seesaw.weightedChainTranslations}）なので、データは、水準 $\delta = \bar\pi_M$ の標準のデータである（\lean{New.Data.IsWeakChainDatum.translateDatum_mem_standardData}）。核の尺度は $c = \pi_M$（Lean の \texttt{star piMBar}）。だから $c/\bar\delta = 1$ で、因子は $|\iota(d)|_p^{-\mathrm{B}(\kappa)}$ だけになり、$p \ne d$ では $1$、つまり損が $0$ である（使う補題は \lean{CyclotomicTower.Parameters.mem_raises_one_of_standardData_of_prime_ne} と \lean{ThetaLift.gaugeLe_weightedChainSum}。注釈も「データは $\delta = \bar\pi_M$ について標準で、尺度は $\bar\delta$」と言う）。$p \nmid M$ では、どの $\delta$ でもよく、$\delta = 1$ と $|\iota(\pi_M)|_p \le 1$（\lean{NumberFields.norm_padic_star_le_one_of_isIntegral}）を使う。
+\item \textbf{上の列で、$\pi_M$ と $\bar\pi_M$ が噛み合って、損が $0$ になる仕組み。}上の列の核（\lean{AdmissibleData.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測る（Lean では \texttt{star piMBar * jetScale}）。定理~\ref{thm:jetdiv} (1) は、水準 $\delta$ の標準のデータ $\mathrm{Std}_p(\delta)$（定義~\ref{def:vacuumcomb}）を尺度 $c$ で見ると、ゲージが高々 $\bigl(|\iota(c)|_p/|\iota(\bar\delta\,d)|_p\bigr)^{\mathrm{B}(\kappa)}$ 倍になる、という形である。上の列の平行移動は、$\bar\pi_Mx_j$ が整（定義~\ref{sub:def:weak} (a)。\lean{ThetaLift.Seesaw.weightedChainTranslations}）なので、データは、水準 $\delta = \bar\pi_M$ の標準のデータである（\lean{New.Data.IsWeakChainDatum.translateDatum_mem_standardData}）。核の尺度は $c = \pi_M$（Lean の \texttt{star piMBar}）。だから $c/\bar\delta = 1$ で、因子は $|\iota(d)|_p^{-\mathrm{B}(\kappa)}$ だけになり、$p \ne d$ では $1$、つまり損が $0$ である（使う補題は \lean{CyclotomicTower.Parameters.mem_raises_one_of_standardData_of_prime_ne} と \lean{ThetaLift.gaugeLe_weightedChainSum}。注釈も「データは $\delta = \bar\pi_M$ について標準で、尺度は $\bar\delta$」と言う）。$p \nmid M$ では、どの $\delta$ でもよく、$\delta = 1$ と $|\iota(\pi_M)|_p \le 1$（\lean{NumberFields.norm_padic_star_le_one_of_isIntegral}）を使う。
 \item \textbf{なぜ、共役か。}平行移動が核に入る仕方が、リーマン形式について共役線形だからである（選んだ素点と、その共役の、どちらで分母を持つか、の話ではない）。水準 $\delta$ のデータを尺度 $\bar\delta$ で見ると、テータの積の $\delta\bar\delta$ 乗と、整な級数の積になる（\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}）。平行移動したテータ $T_v\theta$ の指数の因子には $\bar v$ が入り、同種写像 $[\bar\delta]$ と $\delta v \in \Lambda$ の下で、$(T_v\theta)(\bar\delta z) = \theta^{\delta\bar\delta}\cdot(\text{整})$ となる（\lean{rescale_twistedTranslate_thetaTaylorQuotient_spec}）。リーマン形式 $\mathcal{E}$ について $\mathcal{E}(\bar\delta l, u) = \mathcal{E}(l, \delta u)$、つまり $\bar\delta$ の随伴が $\delta$ である（\lean{twistedTranslate_comp_mem} の証明の注釈）。平行移動の側の $\delta$（整性）と、変数の側の $\bar\delta$（尺度）が、組になる。
 \item \textbf{仕組み}は、下の解釈~\ref{int:jet-measures}（大きさと、割り切れ方の、それぞれ）と、解釈~\ref{int:sfin-birth}（割り切れ方の段ごと。置き換えの費用が、合同式を安い側に課すので $\mathrm{D}_p$ の中の $\min$ になること）。
 \end{itemize}
@@ -2217,10 +2217,10 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \textbf{長い行が、下界の側に出ない理由。}次の三つの段で、Lean で確かめられる。
 \begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
 \item \textbf{空間の側：長い行は、上の列の重さにだけ入り、$Y_m$ への分岐で消える。}長い行は、源 $X_0$ の重さの、高さ $1$ の列（$\Phi_a$ の素点で $a$ 本。Lean の名前は \lean{firstRowExcessAt} で、この文書の「超過」とは別の量。解釈~\ref{int:MI-young-dict}）である。$X_m$ から $Y_m$ への分岐では、$\mu(Y_m)_i = \mu(X_m)_{i+1} + (\text{高さ } i + 1 \text{ の列のうち、高さを保つものの数})$（\lean{weightY_eq_weightX_add}）で、高さが $k$ より小さい列は、高さを保たない（\lean{keptColumns_eq_zero_of_lt_k}）。だから、高さ $1$ の列 $a$ 本は、全部、箱を失って高さ $0$ になり、$Y_m$ の重さには残らない（$Y_m$ の第 $0$ 行は、$X_m$ の第 $1$ 行から作られる。例は図~\ref{fig:MI-young-toy}）。
-\item \textbf{$L$ 値の側：下界の側が測る組の重さは、$4b$ 以下で、$w$ だけから決まる。}下界の側が測るのは、臨界の組 $(\nu, z)$ の $L$ 値で、組の重さは $z \le c(\tau) \le 4b$（\lean{ClassField.CriticalPair} の、重さの上限。データでは $4b$）。主な組は、さらに $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（\lean{ClassField.CriticalPair.IsMainPair}。$w_j$ は \lean{Data.liftWeight}、重さ $w$ と間隔 $\Delta$ だけから作る）。$a = xb > 4b$ なので、長さ $a$ の行は、現れない。主な組の行の長さは $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$（\lean{ClassField.CriticalPair.IsMainPair.rowLength_mem_Icc}）。
+\item \textbf{$L$ 値の側：下界の側が測る組の重さは、$4b$ 以下で、$w$ だけから決まる。}下界の側が測るのは、臨界の組 $(\nu, z)$ の $L$ 値で、組の重さは $z \le c(\tau) \le 4b$（\lean{ClassField.CriticalPair} の、重さの上限。データでは $4b$）。主な組は、さらに $w_j(\tau) + r - t \le c(\tau) \le w_j(\tau)$（\lean{ClassField.CriticalPair.IsMainPair}。$w_j$ は \lean{AdmissibleData.liftWeight}、重さ $w$ と間隔 $\Delta$ だけから作る）。$a = xb > 4b$ なので、長さ $a$ の行は、現れない。主な組の行の長さは $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$（\lean{ClassField.CriticalPair.IsMainPair.rowLength_mem_Icc}）。
 \item \textbf{鋭さの側：下界の側の素数の項は、$w$ だけで決まる。}試験の形式との内積の下界の指数は $\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$（\lean{mainPairTestCoefficient_spec} の中の \lean{localPrimeSumTotal}。引数は、重さ $w$ だけ）で、$a$ は入らない。
 \end{enumerate}
-\textbf{つながり。}(ii) と (iii) は、同じ一つの事実（下界の側の量は、すべて、重さ $w$ から作る）を、$L$ 値の段と、jet の段で見たものである：(iii) の $\mathrm{fin}_p$ は、(ii) の主な組の行の長さ $c(\tau) - z$ を、$w(\tau)$ にそろえた所（次数のずれを $t$ に移す。解釈~\ref{int:C-sharpness}）から出る。(i) は、シーソーで上の列と出会う $Y_m$ の側の、形の話で、Lean は、(ii) の窓を (i) から導いてはいない：主な組の窓は、定義（\lean{Data.liftWeight}）で与えてある。三つとも、長い行（$\Phi_a$ と $a$）を、上の列の源の重さにだけ置いたことの、結果である。
+\textbf{つながり。}(ii) と (iii) は、同じ一つの事実（下界の側の量は、すべて、重さ $w$ から作る）を、$L$ 値の段と、jet の段で見たものである：(iii) の $\mathrm{fin}_p$ は、(ii) の主な組の行の長さ $c(\tau) - z$ を、$w(\tau)$ にそろえた所（次数のずれを $t$ に移す。解釈~\ref{int:C-sharpness}）から出る。(i) は、シーソーで上の列と出会う $Y_m$ の側の、形の話で、Lean は、(ii) の窓を (i) から導いてはいない：主な組の窓は、定義（\lean{AdmissibleData.liftWeight}）で与えてある。三つとも、長い行（$\Phi_a$ と $a$）を、上の列の源の重さにだけ置いたことの、結果である。
 \end{interpretation}
 %% END N6DJ
 
@@ -2230,7 +2230,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{運ぶ形式。}運ぶ形式の持ち上げで、jet をどう使うかは、読んでいない（$I_m^-$ の階数が $m$ であることは、\lean{carrierForm} の定義で確かめた）。
 \item \textbf{$s_{\mathrm{fin}}$ が生まれる場所}（解釈~\ref{int:sfin-birth}）で、分かっていないこと：小行列式の展開の等式の、文献。$2$ の意味を、直接述べた注釈は、見つかっていない（$2$ の出どころは、証明を読んだ調査による読み）。
-\item \textbf{長い行が、下界の側に出ない理由}（解釈~\ref{int:upper-lower-match}）：空間の側の (i) と、$L$ 値の側の (ii) を、一つの補題でつなぐ形は、Lean に無い（主な組の窓は、定義で与えてある）。2026-12-05 に探し直した：主な組・臨界の組のファイル（\src{NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean}、\src{New/NumberTheory/Twists/CriticalPairs.lean}、\textsf{New/LowerBound/HeckeValues}）は、$Y_m$ の重さ（\lean{Data.weightY}、\lean{keptColumnsAt}、\lean{branchingColumnCountsAt}）を参照しない。下界の側で $Y_m$ の重さが出る所（下の反復持ち上げの行き先の重さ、ワイル加群の次元。\src{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean}、\src{New/LowerBound/AuxiliaryFormSpanning.lean}）も、主な組の窓を、そこから導いてはいない。
+\item \textbf{長い行が、下界の側に出ない理由}（解釈~\ref{int:upper-lower-match}）：空間の側の (i) と、$L$ 値の側の (ii) を、一つの補題でつなぐ形は、Lean に無い（主な組の窓は、定義で与えてある）。2026-12-05 に探し直した：主な組・臨界の組のファイル（\src{NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean}、\src{New/NumberTheory/Twists/CriticalPairs.lean}、\textsf{New/LowerBound/HeckeValues}）は、$Y_m$ の重さ（\lean{AdmissibleData.weightY}、\lean{keptColumnsAt}、\lean{branchingColumnCountsAt}）を参照しない。下界の側で $Y_m$ の重さが出る所（下の反復持ち上げの行き先の重さ、ワイル加群の次元。\src{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean}、\src{New/LowerBound/AuxiliaryFormSpanning.lean}）も、主な組の窓を、そこから導いてはいない。
 \item \textbf{上の列での $\pi_M$ と $\bar\pi_M$}（解釈~\ref{int:jet}）\textbf{。}割り切れ方の定理の尺度 $\bar\delta\,d\,\varpi_{\mathrm{jet}}$ の、余分な因子 $d$ の出どころ（\lean{norm_jet_jetSeries_le_one} の中で、$d$ と周期の因子の積として出てくるが、判別式から来るのか、共役差積から来るのかは、読んでいない）。
 \item \textbf{書いていないもの}：ラリスの内積公式、素数の和の等式、データの存在は、まだ、独立した節が無い（積公式の補題は、\ref{sec:MI-product-formula} に在る）。jet の鋭さは、定理の環境が無い（読みだけを、\ref{part:C} の解釈~\ref{int:C-sharpness} に置いた）。テータ積の正規形の主張と証明。割り切れ方の評価の、印の付いた素点を除く版。
 \end{itemize}
@@ -2252,7 +2252,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{この章の確かさ（出どころと、読んだ範囲）。}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{この章は、全体が、設計の理由の読み（解釈）である。}定義の環境は、データの大きさの条件（定義~\ref{def:MI-sizes}）だけ。推測は、その場に「推測」と書いた。
-\item \textbf{書き手が Lean を読んだもの。}量の勘定（\ref{sec:accounts}）：二つの等式（\lean{New.two_mul_sum_gainAtPrime_mul_log}、\lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}）と、超過・端数の不等式（\lean{jetSize_sub_logMean_le}、\lean{mul_jetSize_sub_logMean_sub_logLevel_le}）は、主張と証明。$p_N$ の働き（解釈~\ref{int:MI-pNflow}）は、定義と主張と証明の骨組み（組ごとのスカラーが等式で出ることは証明。下界の側で $p_N$ が出る所は検索）。小さい素数での損（解釈~\ref{int:MI-m-whyA}）は、定義と、和の評価 \lean{sum_allowedLoss_mul_log_le} の四つの枝の証明（例外の素数の枝は、主張と上界の一行）。データの存在の定理と周りの定義（解釈~\ref{int:MI-parameters}）は、主張と注釈。合同条件 $\equiv 1 \bmod q_2^2$ を使う所（解釈~\ref{int:MI-q2}）は、Lean の全体を検索して主張を読んだ。組み立て（\ref{sec:MI-assembly}）は、\lean{star_inequality} の本文を全部読み、当てはめ \lean{New.Data.mul_totalRemainder_le_of_short_target_family} の主張と証明を読んだ（2026-12-04）。
+\item \textbf{書き手が Lean を読んだもの。}量の勘定（\ref{sec:accounts}）：二つの等式（\lean{New.two_mul_sum_gainAtPrime_mul_log}、\lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}）と、超過・端数の不等式（\lean{jetSize_sub_logMean_le}、\lean{mul_jetSize_sub_logMean_sub_logLevel_le}）は、主張と証明。$p_N$ の働き（解釈~\ref{int:MI-pNflow}）は、定義と主張と証明の骨組み（組ごとのスカラーが等式で出ることは証明。下界の側で $p_N$ が出る所は検索）。小さい素数での損（解釈~\ref{int:MI-m-whyA}）は、定義と、和の評価 \lean{sum_allowedLoss_mul_log_le} の四つの枝の証明（例外の素数の枝は、主張と上界の一行）。データの存在の定理と周りの定義（解釈~\ref{int:MI-parameters}）は、主張と注釈。合同条件 $\equiv 1 \bmod q_2^2$ を使う所（解釈~\ref{int:MI-q2}）は、Lean の全体を検索して主張を読んだ。組み立て（\ref{sec:MI-assembly}）は、\lean{star_inequality} の本文を全部読み、当てはめ \lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family} の主張と証明を読んだ（2026-12-04）。
 \item \textbf{調査の報告によるもの}（2026-12-04。書き手は、報告を読み、挙げた宣言の主張を \texttt{grh-snapshot} で見た。「証明を読んだ」「主張だけ」は、報告の区別）：\ref{sec:match-params} の、正規化が共通であること、$W_j$ を取る理由、比較作用素と空間 $S$（分岐した組の個数 $2m + \tfrac{3s_+}{2}$ と、一般の $s_+$ での形は、調査の手の計算）、主な組が $k/2$ 個である理由。$m$ の役目（\ref{sec:MI-m}）。三つの特別な素数の役目（\texttt{study/notes/findings-level-primes.md}）。$\Delta = 2r^8$ の $8$。組み立ての段と Lean の補題の対応（解釈~\ref{int:MI-cancel}）。
 \item \textbf{書き手の整理と、手の計算。}三つの役目（利用者のまとめを、質疑の整理（2026-12-04）で、役目で分けた）、何と何を合わせるかの表、$m \approx \sqrt{x}$ の釣り合い（誤差の内訳から読んだ。大きさは $\log$ の冪を除いた概算）、大きな数（大きさの比べ 392 か所を機械で拾った表 \texttt{study/notes/log-bound-table.tsv}。2026-12-03 の朝の版）、不等式の種類と五つの条件、誤差の出どころ（丸めの一行と前後の式を読んでの手の計算）、評価の全体図の「本当の大きさ」（概算。記録 \texttt{study/notes/findings-inequalities-survey.md}、\texttt{findings-log-bounds.md}）。図~\ref{fig:MI-signs} の数は、$m = 4$ の例を、定義の式から手で数えた。
 \item \textbf{\ref{part:assembly}・\ref{part:stage} から移した読み}（なぜ、この量か、$\mathrm{main}$ の意図、$m$ の意味と、符号がなぜ大事か、打ち消しの二種類）は、書き手の読みで、Lean を読み直したものではない。
@@ -2358,7 +2358,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 %%   uses=A9WZ,UQ49,KH0U,ERTF basis=lean-statement collated=snap-20261205-2
 \begin{interpretation}[正規化が共通であること（表の 3）]
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{同じ二つの定数で、正規化してある。}上の列の核（\lean{Data.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測り（Lean では \texttt{star piMBar * jetScale}。平行移動の整性は、共役の $\bar\pi_M x_j$ で述べる）、データは、整な真空（真空 $\times$ 真空の尺度の、階数乗）の平行移動である。階数 $1$ の持ち上げ（\lean{normalizedPairLift}）は、持ち上げに、（真空の尺度）${}^{\text{階数}}\cdot(\pi_M\cdot\varpi_{\mathrm{jet}})^{\text{行の長さの和}}$ を掛けたものである。
+\item \textbf{同じ二つの定数で、正規化してある。}上の列の核（\lean{AdmissibleData.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測り（Lean では \texttt{star piMBar * jetScale}。平行移動の整性は、共役の $\bar\pi_M x_j$ で述べる）、データは、整な真空（真空 $\times$ 真空の尺度の、階数乗）の平行移動である。階数 $1$ の持ち上げ（\lean{normalizedPairLift}）は、持ち上げに、（真空の尺度）${}^{\text{階数}}\cdot(\pi_M\cdot\varpi_{\mathrm{jet}})^{\text{行の長さの和}}$ を掛けたものである。
 \item \textbf{上の列での損は、$0$ である。}$\pi_M$ と $\bar\pi_M$ が噛み合って損が $0$ になる仕組みと、なぜ共役かは、\ref{sec:jet} の解釈~\ref{int:jet}。
 \item \textbf{$M/\Omega$ は、両側で、同じ仕組みから出る。}$M$ は $|\sigma(\pi_M)|^2 = M$ から、$\Omega$ は、共役を取ったときの尺度 $|t|^2 = \Omega^{-1}$ から（\lean{exists_isJetConjugation}。上の列の大きさの定理も、階数 $1$ のノルムの等式も、この同じ補題を通る。これは \lean{norm_gal_periodFactor_div_mul_areaScale_sq} を使って証明してある。出どころの詳しいことは、解釈~\ref{int:jet-measures}）。だから、両側に、同じ関数 \lean{jetSize}（$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$）が出る。\textbf{換算の定数は、無い。}
 \item \textbf{階乗の出どころは、違う。}上の列では、コーシー型の評価（$\rho^\ell \le \ell!\,e^{\cdots}$）から。階数 $1$ では、内積公式の側の、フック数（\lean{SchurModule.hookNumber}。ワイル加群の次元ではなく、最高ウェイトのベクトルのノルム。行一つの図形で $\ell!$。解釈~\ref{int:MI-young-dict}）から。真空の尺度は、上では誤差の項になり、下では、同じ階数の組との比を取るので、消える。
@@ -2373,7 +2373,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 %%   uses=A9WZ,MEQ0 basis=lean-proof collated=snap-20261205-1
 \begin{interpretation}[主な組が $k/2$ 個である理由（表の 3）]\label{int:MI-mainpairs}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{定義が点 $z$ に課すのは、$m < z \le r$ だけ。}主な組（\lean{Data.CriticalPair.IsMainPair}）の条件は、ほかに、$z \ge 2$、$1 \le j \le m$、馴分岐の部分が $\omega^j$、各素点 $v$ で $w_j + r - t \le c(v) \le w_j$ で、どれも $z$ によらない。
+\item \textbf{定義が点 $z$ に課すのは、$m < z \le r$ だけ。}主な組（\lean{AdmissibleData.CriticalPair.IsMainPair}）の条件は、ほかに、$z \ge 2$、$1 \le j \le m$、馴分岐の部分が $\omega^j$、各素点 $v$ で $w_j + r - t \le c(v) \le w_j$ で、どれも $z$ によらない。
 \item \textbf{使う点の区間と個数。}点は $z \in (7m/2,\ z_*]$（\lean{heckeMainIndices}）、$z_* = 7m/2 + k/2$（\lean{mainPairPoint}）。個数は $k/2$（\lean{two_mul_card_heckeMainIndices}）。残りの区間の個数は $5m$（\lean{card_lowerExchangeRatioIndices}）。
 \item \textbf{$k/2$ は、三度目の交換の階数の等式から決まる。}$\mathrm{rk}\,V'' = |S| + 2z_*$ から $z_* = (r + 6m + 1)/2$、$r + 1 = k + m$ を入れて $z_* = k/2 + 7m/2$。その上の端の $k/2$ 個が、主な組である。$k/2$ の出どころは $W_j$ の階数 $r$ で、$S$ の正の個数 $s_+$ によらない（一般の $s_+$ では $z_* = k/2 + (3m + 2s_+)/2$。手の計算）。重さの並びにも $k/2$ は出るが、$z_*$ は、そこからでなく、階数の勘定から出ている（二つを直接結ぶ補題は、見つかっていない）。
 \item \textbf{「上から」は、強いられていない。要るのは、個数である。}区間の点が主な組であることの証明（\lean{isMainPair_lowerPoint_exchangePair_none}）が $z$ について使うのは $z \in (m, r]$ だけなので、$(m, 7m/2]$ の点も、条件を満たすはずである（推測。証明の形からの読み）。上の端に取るのは、区間を、つながった二つに分けて、まとめるための取り方と読める（推測）。要るのは、個数がちょうど $k/2$（二乗して $k$）であることで、上界の側の短い行 $k$ 本と同じ $\mathrm{main}$ を出して、打ち消すためである（解釈~\ref{int:upper-lower-match}）。主な組一つの行の長さは $c(\tau) - z \in [w(\tau),\ w(\tau) + x^{42}]$（\lean{ClassField.CriticalPair.IsMainPair.rowLength_mem_Icc}）。
@@ -2576,7 +2576,7 @@ jet の行列の積から、直接出るのは、大きさの合計 $S = m\bigl(
   \sum_{\tau \in \Phi}n_\tau = \#\Phi_a\cdot a - f\,m\,\frac{\Delta}{2} .
 \]
 これが、$m$ 本の持ち上げの超過 $m(s_\infty(a) - s_{\mathrm{main}})$ を打ち消す $a\log p_N$ である（\lean{mul_jetSize_sub_logMean_sub_logLevel_le}）。
-\item \textbf{$p_N$ の上の素点では、割り算である。}$\bar\pi_N$ を割る素点で、値を $\bar\pi_N$ の冪で割ることになる。これが整のままで済むのは、$X_m$ の上の形式を、ずらした格子の点（\lean{Data.diagPointN}）で測っているからである（「格子の取り替えが、制限の写像の正規化の割り算を、打ち消す」。\lean{ThetaLift.gaugeLe_weightedChainSum}、\lean{ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting} の証明）。$\pi_N$ を割る素点でのレベル（最後の行が $(0, \dots, 0, 1)$ と合同）は、このためにある。
+\item \textbf{$p_N$ の上の素点では、割り算である。}$\bar\pi_N$ を割る素点で、値を $\bar\pi_N$ の冪で割ることになる。これが整のままで済むのは、$X_m$ の上の形式を、ずらした格子の点（\lean{AdmissibleData.diagPointN}）で測っているからである（「格子の取り替えが、制限の写像の正規化の割り算を、打ち消す」。\lean{ThetaLift.gaugeLe_weightedChainSum}、\lean{ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting} の証明）。$\pi_N$ を割る素点でのレベル（最後の行が $(0, \dots, 0, 1)$ と合同）は、このためにある。
 \item \textbf{ほかの有限素点では}、単数で、何もしない。
 \end{itemize}
 つまり、\textbf{無限素点での超過と、$p_N$ での割り切れの取り引きは、定理 A の中で、制限の写像の定義として、済んでいる}。$\bar\pi_N$ という一つの数についての積公式を、手で行っている形である。
@@ -2594,13 +2594,13 @@ jet の行列の積から、直接出るのは、大きさの合計 $S = m\bigl(
 \[
   |c|_{\iota} \;\le\; p_N^{\,\sum_{i=0}^{\varrho}W_{i,\iota}},\qquad W_{i,\iota} = \sum_{\tau \in \Phi}w_{j(i,\tau)}(\tau),\qquad j(i,\tau) \in \{2i + 1,\ 2i + 2\}
 \]
-（\lean{gluedDoubleLiftChainFactor_spec}、\lean{gluedPairLiftWeightSum}、\lean{Data.gluedLiftExponent}。$j(i,\tau)$ は、$\tau$ に対応する素点が $\pi_N$ の側か、その共役の側かで決まる。$m = 2(\varrho + 1)$）。
+（\lean{gluedDoubleLiftChainFactor_spec}、\lean{gluedPairLiftWeightSum}、\lean{AdmissibleData.gluedLiftExponent}。$j(i,\tau)$ は、$\tau$ に対応する素点が $\pi_N$ の側か、その共役の側かで決まる。$m = 2(\varrho + 1)$）。
 \end{itemize}
 \item \textbf{$\mathrm{err}_{p_N}$ は、この二つの指数の和である。}
 \[
   \mathrm{err}_{p_N} \;=\; \sup_{\iota \mid p_N}\sum_{i=0}^{\varrho}W_{i,\iota} \;+\; 2f\sum_{j<m}n_{j+1}n_j
 \]
-（\lean{Data.levelPrimeLoss}。$\iota$ ごとの量は \lean{levelPrimeLossAt}、合成持ち上げの評価は \lean{AutomorphicForm.GaugeLe.of_branching_restriction}）。大きさは：
+（\lean{AdmissibleData.levelPrimeLoss}。$\iota$ ごとの量は \lean{levelPrimeLossAt}、合成持ち上げの評価は \lean{AutomorphicForm.GaugeLe.of_branching_restriction}）。大きさは：
 \begin{itemize}[leftmargin=*,nosep]
 \item 第一項は、二本ずつ貼った組（$\varrho + 1 = m/2$ 個）ごとのスカラーの指数である。組ごとのスカラーは、持ち上げの指標の、$\mathrm{diag}(1, \dots, 1, N)$ での値で、ノルムは $N^{\text{重さ}}$（等式で出している）。第一項は、$\tfrac{m}{2}\sum_\tau w(\tau)$ の程度。$w$ は、$\Phi_b$ の外では $a/x_1$ で、$b$ より、ずっと小さいので、$m\cdot\#\Phi_b\cdot b/2$ の程度である。$w_j(\tau) \le 2b$ から、$mfb$ 以下。丸めで大きくなるのは、定数（$\varphi(q_0)$）と、高々 $\log b$ 倍で（$f = \varphi(q_0)\,\#\Phi_a \le \varphi(q_0)\,\#\Phi_b\log b$）、\textbf{$m$ に比例することは、本当である}。
 \item 第二項は、$f\,m\,k^2$ の程度（$f\,m\,x^{10}$ の程度。$b$ より、ずっと小さい）。$2n_{j+1}n_j \le b$ から、$mfb$ 以下。
@@ -3088,7 +3088,7 @@ $x$ から、式で決まる & $m$、$r$、$s$ & $m$ は、$\sqrt{x}$ 以上の�
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{自由なのは、$x$ と、窓の中の $x_1$（と、はじめに固定する $P$、$\varepsilon$）である。}データの存在の定理 \lean{New.eventually_exists_data_with_common_place_ratio} は、大きいどの $x$ についても、比 $c \in (0, x^{\varepsilon}]$ を先に出し、窓 $10^6\log x \le \log x_1 \le x^{\varepsilon/6}$ のどの整数 $x_1$ についても、$x$、$x_1$ を持ち、$\log b \le 2x^{\varepsilon}$、$\sqrt{x} \le m$、$\#\Phi_a/\#\Phi_b = c$ のデータ $D$ が在る、と言う。$m$、$r$、$b$ は、$x$、$x_1$ から名指しで作る（\lean{IsLargeScale.exists_isAdmissibleData}、\lean{New.eventually_exists_data_of_isAdmissibleData}）。
+\item \textbf{自由なのは、$x$ と、窓の中の $x_1$（と、はじめに固定する $P$、$\varepsilon$）である。}データの存在の定理 \lean{AdmissibleData.eventually_exists_data_with_common_place_ratio} は、大きいどの $x$ についても、比 $c \in (0, x^{\varepsilon}]$ を先に出し、窓 $10^6\log x \le \log x_1 \le x^{\varepsilon/6}$ のどの整数 $x_1$ についても、$x$、$x_1$ を持ち、$\log b \le 2x^{\varepsilon}$、$\sqrt{x} \le m$、$\#\Phi_a/\#\Phi_b = c$ のデータ $D$ が在る、と言う。$m$、$r$、$b$ は、$x$、$x_1$ から名指しで作る（\lean{IsLargeScale.exists_isAdmissibleData}、\lean{New.eventually_exists_data_of_isAdmissibleData}）。
 \item \textbf{選ぶもの（$\Phi_b$、三つの素数、二つの整数）は、どれを選んでも、よい。}主不等式は、条件を満たすどのデータについても成り立ち、結論（$R_{q_0}(x)$ の評価）には、選び方が残らない。
 \item \textbf{構造体としてのデータは、もっと緩い。}データの定義（定義~\ref{def:data}）は、$x_1$、$b$、$m$、$r$ を、範囲と条件で縛るだけで、上の式のとおりであることは、要求しない。主不等式は、その緩い条件だけを使う。
 \item $m$ が $2$ の冪であることは、三つの所で使う：(i) $2^s = m^{22}$ を、ちょうど成り立たせる（体 $E$ の塔の指数。\lean{m_pow_eq_two_pow_towerExp}）。(ii) 例外の素数の評価：非分裂の素数 $p$ で $p \not\equiv \pm1 \bmod m$ のとき、$-p$ の類の、無限素点の群 $(\mathbb{Z}/q_1)^\times$ での位数を、$m$ が割る（\lean{IsExceptional.m_dvd_orderOf}。指数の持ち上げで $2^s \mid (-p \pm 1)\cdot\text{位数}$ を出す）。これは、例外の素数で、単因子の定理を使うための条件である：位数が偶数なので、$p$ の上の素点が、共役と異なり（分解するヘッケ作用素に要る）、剰余体の大きさ $q = p^{\text{位数}}$ が、$a^4 \le 3^m \le q$ を満たす（解釈~\ref{int:MI-m-whyA}。衝突が高い冪でしか起きないことは、例外でない素数の定義から出ることで、この補題の役目ではない）。(iii) $m$ が偶数であること（$Y_0$ の双曲平面が $\varrho = m/2 - 1$ 個。$n_j$ の偶奇）。(iii) は、偶数であれば足りる。
@@ -3118,7 +3118,7 @@ $x$ から、式で決まる & $m$、$r$、$s$ & $m$ は、$\sqrt{x}$ 以上の�
 %%   lean=scale_inequalities,HasLogBound,hasLogBound_f,constantBound
 %%   uses=HSCU basis=lean-statement collated=snap-20261205-1
 \begin{definition}[データの大きさの条件と、量の評価]\label{def:MI-sizes}
-\leanhead{\lean{Data.scale_inequalities}、\lean{basisNumber}、\lean{Data.hasLogBound_f}}{MainProof/Data/Sizes/Magnitudes.lean:63、MainProof/Data/Sizes/Magnitudes.lean:52、MainProof/Data/Sizes/Magnitudes.lean:534}
+\leanhead{\lean{AdmissibleData.scale_inequalities}、\lean{basisNumber}、\lean{AdmissibleData.hasLogBound_f}}{MainProof/Data/Sizes/Magnitudes.lean:63、MainProof/Data/Sizes/Magnitudes.lean:52、MainProof/Data/Sizes/Magnitudes.lean:534}
 $X = \log x$、$Y = \log x_1$、$B = \log b$、$\lambda = \log\log b$ と書く。$c_P$ を、パラメータ $(q_0, d)$ だけで決まる定数（\lean{constantBound}。定義~\ref{def:data} の $c_P$）とする。データの条件は
 \[
   10^{12}\,c_P \le \lambda,\qquad 100\,\lambda \le X,\qquad 10^6X \le Y,\qquad 10^6\,Y \le B,\qquad 6\log Y \le \lambda .
@@ -3492,7 +3492,7 @@ Lean の四つの層（積公式、芯、現実の形、当てはめ）と、話
 \[
   0 \;\le\; c + n'\,b_{\mathrm{aux}} + 2\delta + n'\,b_\gamma + \mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})
 \]
-で、これが、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）と、その当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）の中身である。$c$ と $\delta$ に定理 A の値を入れると、$\mathrm{main}$ が消えて、主不等式になる。
+で、これが、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）と、その当てはめ（\lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family}）の中身である。$c$ と $\delta$ に定理 A の値を入れると、$\mathrm{main}$ が消えて、主不等式になる。
 
 \textbf{短い行は、素点の種類ごとに消える。}$\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ の二つの半分は、別々の素点から出て、別々の素点で消える：$s_\infty$ の半分は無限素点どうし（$y$ の上界と $F$ の上界）、$s_{\mathrm{fin}}$ の半分は有限素点どうし（$y$ の利得 $2\hat{G}$ と $F$ の上界）。格子の定理の入口では、これを $\mathrm{Main}$ と $G$、$\hat{G}$ にまとめた形で見ている。式を並べた表は、解釈~\ref{int:MI-fourparts}（図~\ref{fig:MI-sixterms}）。打ち消しに要る等式と上界の根拠：
 \begin{center}\small
@@ -3655,7 +3655,7 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{推測のもの。}指標を、全体で一つの等比の形にそろえてある、ということ（\ref{sec:match-params} の解釈「持ち上げの組ごとに見ると」）。パラメータを、中心と交互に置く理由と、$m$ の二つの顔、制限のスカラーが弦の基底の取り替えに由来すること（解釈~\ref{int:MI-m-twosources}）。$m^2$ の損が避けられないこと（解釈~\ref{int:MI-m-unavoidable}。この見立ては、$R_q$ の正規化と、$\Omega$ 型の評価を、照らし合わせて確かめたものではない）。$M$ の側が一つでも、対称に使う所は同じ議論が通りそうなこと（解釈~\ref{int:MI-twoprimes}）。$\Delta$ の指数が $8$ である由来と、$x_1$ の要る大きさ（解釈~\ref{int:MI-bignumbers}）。
 \item \textbf{比較作用素と、空間 $S$。}一般の $s_+$ の Lean の版は無く、条件の表は手の計算まで。窓の $s_+ \ge m$ の細部は、確かめ直していない。偽の持ち上げの条件 $t > 3r + 18m + 5$ の $18m$ が $s_+$ によるか。貼り合わせの格子の条件の中身。主な組：下の点 $z \in (m, 7m/2]$ で実際に作って確かめてはいない。$k/2$ より多く取ると何が壊れるか（$\mathrm{main}$ が両側で一致しなくなる、という読みは推測）。
-\item \textbf{$p_N$。}無限素点での節約の指数 $\sum_\tau n_\tau$ と、$p_N$ での損の指数（重さの和）は、どちらも「重さ $\times\log p_N$」の形である。二つが、同じ一つの勘定の、表と裏なのか。ずらした格子の点 \lean{Data.diagPointN} の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（\lean{GaugeLe.restrictToY_of_diag}）。
+\item \textbf{$p_N$。}無限素点での節約の指数 $\sum_\tau n_\tau$ と、$p_N$ での損の指数（重さの和）は、どちらも「重さ $\times\log p_N$」の形である。二つが、同じ一つの勘定の、表と裏なのか。ずらした格子の点 \lean{AdmissibleData.diagPointN} の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（\lean{GaugeLe.restrictToY_of_diag}）。
 \item \textbf{もう一つの格子 $\tilde{Y}$}（塊の長さ $t + 1$ と $t - 1$）は、下界の側でだけ使われる。上の列との対応は、確かめていない。
 \item \textbf{例外の素数。}消した長い行の利得と、払い戻される $A_{\mathfrak{l}}$ の、差し引きの勘定は、読んでいない。
 \item \textbf{本当に要る指数}が、いくつかは、丸めを外した後でないと、分からない：多くの誤差が、「$x_1$ 以下」「$b$ 以下」「$u$ 以下」と丸めてあり、元の大きさが見えない。途中の定理が、「この比べを仮定する」という形になれば（設定のデータを外す書き換え）、どの定理が、どの比べを要るかが、主張に出てくる。
@@ -3695,7 +3695,7 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{版。}第 III 部（\ref{part:A}〜\ref{part:aux}）の定理・定義の主張は、前の印（\texttt{snap-20261204-1}）までの形（設定のデータ $D$ を引数に取る形）で書いてある。いまの版（\texttt{snap-20261205-1}）では、その多くが、$D$ を取らず、要る性質を仮定に書いた、一般の形に替わっている（$D$ を型で取る宣言：定理 1,609 → 575、定義ほか 795 → 370）。名前と場所は、いまの版に合わせてある。主張の書き直しは、この書き換えが済んでから行う。
 \item \textbf{根拠の定理の一覧}（2026-12-05）：調査の担当が、\texttt{grh-snapshot} で、宣言の主張と、証明の中での使われ方（どの補題を呼ぶか）を見て作った。書き手は、すべての名前が版に在ること、場所の行、共有の主な呼び出し（シーソー、正規形、良いひねり）を、確かめた。主張だけ見たもの、証明の一部だけ見たものは、表の場所の欄に書いた。「何を言うか」は、主張を短く写したもので、丸めていないが、一部は言葉で縮めた。「既知の結果」の欄は、Lean のファイルの注釈だけによる（書き手は、既知かどうかを判定していない）。
-\item \textbf{主張だけ見たもの}：正規形 \lean{CyclotomicTower.Parameters.hasNormalForm_atRoot}、シーソー恒等式 \lean{New.Data.seesaw_identity}、周期の分母 \lean{ThetaLift.IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing} など（表の場所の欄）。\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare} は、主張も見ていない。$p_N$ での損（\lean{ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting}）と例外の素数の欄の「何を言うか」は、指数の形だけを書き、損の量の式は写していない。
+\item \textbf{主張だけ見たもの}：正規形 \lean{CyclotomicTower.Parameters.hasNormalForm_atRoot}、シーソー恒等式 \lean{AdmissibleData.seesaw_identity}、周期の分母 \lean{ThetaLift.IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing} など（表の場所の欄）。\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare} は、主張も見ていない。$p_N$ での損（\lean{ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting}）と例外の素数の欄の「何を言うか」は、指数の形だけを書き、損の量の式は写していない。
 \item \textbf{各項の上界の式}は、表の頭の定理の主張から写した（組み立ての証明 \lean{star_inequality} の本文と照らした）。
 \item 決着していないことは、この前置きの終わりの解釈~\ref{int:MI-ch3-uncertain} に、まとめた。
 \end{itemize}}}
@@ -3726,13 +3726,13 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \par\medskip\noindent\textbf{1.\ $y$、無限素点（長さ。定理 A(a)）}\par\nopagebreak
 \noindent 何の上界か：$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$（$i = 1, \dots, n$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$）、$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$、$G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$、$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$。格子の定理の中で、アダマールで、共体積 $c \le n\,\ell$ に直す。測り方：ひねらない。シーソーで上の列に移し、jet の行列の積の大きさ（\ref{sec:connect}）。\quad 受け持つ章：\ref{part:A}\par\nopagebreak
 \begin{groundtable}
-\lean{New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top}（\src{MainProof/UpperBound/ShortProjectedPoincareSpan.lean:98}） & 整な $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ で、すべての $s$、$\sigma$ で $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + B + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\bigr)$ となるものが、$\mathcal{A}_X^{\mathrm{ram}}$ を張る（$\log B_0 \le B$） & \lean{New.Data.IsSeesawScale}、\lean{CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}、\lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences} & \\[2pt]
-\lean{New.Data.seesaw_identity}（\src{New/UpperBound/Seesaw/SeesawIdentity.lean:1203}。主張だけ） & シーソー恒等式：$c_{\mathrm{ss}} \in \mathbb{C}^\times$ があって、$\Theta_\psi(\mathcal{P}\varphi)$ は、合成持ち上げの $\varphi$ での値の $c_{\mathrm{ss}}$ 倍（\lean{New.Data.IsSeesawScale} の形） & （主張だけ見た） & 注釈の関連文献：B. Wang 2025、Gomez–Zhu 2014、Gan–Ichino 2016、Gross 1999、Hsieh–Namikawa 2015、X. Zhang 2022 \\[2pt]
+\lean{AdmissibleData.span_setOf_normSqAt_projectedPoincare_le_eq_top}（\src{MainProof/UpperBound/ShortProjectedPoincareSpan.lean:98}） & 整な $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ で、すべての $s$、$\sigma$ で $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + B + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\bigr)$ となるものが、$\mathcal{A}_X^{\mathrm{ram}}$ を張る（$\log B_0 \le B$） & \lean{AdmissibleData.IsSeesawScale}、\lean{CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}、\lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences} & \\[2pt]
+\lean{AdmissibleData.seesaw_identity}（\src{New/UpperBound/Seesaw/SeesawIdentity.lean:1203}。主張だけ） & シーソー恒等式：$c_{\mathrm{ss}} \in \mathbb{C}^\times$ があって、$\Theta_\psi(\mathcal{P}\varphi)$ は、合成持ち上げの $\varphi$ での値の $c_{\mathrm{ss}}$ 倍（\lean{AdmissibleData.IsSeesawScale} の形） & （主張だけ見た） & 注釈の関連文献：B. Wang 2025、Gomez–Zhu 2014、Gan–Ichino 2016、Gross 1999、Hsieh–Namikawa 2015、X. Zhang 2022 \\[2pt]
 \lean{CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}（\src{AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:365}） & jet の大きさ：jet の行列を当てたベクトルの $\sigma$ でのノルム $\le$（jet の大きさの上界）$\cdot$（もとのノルム） & \lean{CyclotomicTower.Parameters.norm_jet_le_of_isVacuumCombination}、\lean{CyclotomicTower.Parameters.hasConjugateGrowth_schurCoeffPoly} & \\[2pt]
 \lean{ThetaLift.chainConjugateNormBound_of_jointInvariance}（\src{AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:81}。証明は一部） & 反復持ち上げの値は、行列の積の和：大きさは、類の数と $\bigl(\sum_t\|\sigma(\Psi_t)\|\bigr)\cdot\prod_jc_j\cdot B$ の積以下 & \lean{ThetaLift.apply_kernelProduct_le_prod_mul} & \\[2pt]
 \lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}（\src{AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean:42}。主張だけ） & $Y_m$ への制限：ノルムの二乗 $\le \exp\bigl(L - (\sum_\tau\beta_\tau)\log p_N\bigr)\cdot$（もとのノルムの二乗）。$p_N$ の制限のスカラー & （主張だけ見た） & \\[2pt]
 \lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq}（\src{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:176}） & 等式 $\mathrm{main} - m\cdot\mathrm{rem} + 2G = m\,\#\Phi_a\,s_{\mathrm{main}} + m\,k\sum_\tau s_\infty(w(\tau))$ & \lean{New.two_mul_sum_gainAtPrime_mul_log}、\lean{ThetaFunction.primeSum_eq_sum_localPrimeSum} & \\[2pt]
-\lean{New.Data.compositeLiftLogError}、\lean{ThetaLift.stirlingLevelExcess}（\src{AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean:36}、\src{AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean:36}。定義） & $E_{\mathrm{comp}}$ は四つの和で、四つめが $\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N\bigr)$ & \lean{New.Data.compositeLiftLogError_le_errorUnit}（$E_{\mathrm{comp}} \le u$。主不等式の証明が使う） & \\[2pt]
+\lean{AdmissibleData.compositeLiftLogError}、\lean{ThetaLift.stirlingLevelExcess}（\src{AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean:36}、\src{AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean:36}。定義） & $E_{\mathrm{comp}}$ は四つの和で、四つめが $\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N\bigr)$ & \lean{AdmissibleData.compositeLiftLogError_le_errorUnit}（$E_{\mathrm{comp}} \le u$。主不等式の証明が使う） & \\[2pt]
 \lean{mul_jetSize_sub_logMean_sub_logLevel_le}（\src{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:285}） & $m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log p_N \le 32\,a\log b$（超過を $p_N$ で払った端数） & \lean{jetSize_sub_logMean_le}（スターリング）、\texttt{Data.log\_N\_mem}（構造体の欄） & \\
 \end{groundtable}
 %% END QYJJ
@@ -3743,7 +3743,7 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \par\medskip\noindent\textbf{2.\ $y$、有限素点（割り切れ方。定理 A(b)）}\par\nopagebreak
 \noindent 何の上界か：$N_{\iota,\psi}(y) \le p^{e_p}$（$p$ で許される、すべてのひねり $\psi$）、$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$、$g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor$。足して $\sum_{p \in U}e_p\log p \le \mathrm{dim}\,I_0 - n\,\hat{G}$、$\hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p$（この和は、組み立ての段 (2)）。積公式には、$2\sum_pe_p\log p$ として入る。測り方：同じ jet の行列の、割り切れ方（正規形から $s_{\mathrm{fin}}$）。\quad 受け持つ章：\ref{part:Ab}\par\nopagebreak
 \begin{groundtable}
-\lean{New.Data.exists_targetMinorCoordinates_projectedPoincare}（\src{MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean:290}） & 素数ごとの余長 $\kappa_p \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ と、$p$ で許されるひねり $\psi$ で、指数 $\le p^{\#t\,\kappa_p - n\,g_p}$ & \lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le}、\lean{New.Data.localSourceModule_gauge}、\lean{New.Data.IsSeesawScale} & \\[2pt]
+\lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}（\src{MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean:290}） & 素数ごとの余長 $\kappa_p \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ と、$p$ で許されるひねり $\psi$ で、指数 $\le p^{\#t\,\kappa_p - n\,g_p}$ & \lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le}、\lean{New.Data.localSourceModule_gauge}、\lean{AdmissibleData.IsSeesawScale} & \\[2pt]
 \lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le}（\src{NumberTheory/ProductFormula/TwistedLattice/LocalMinorBounds.lean:23}） & 源の側の余長から、小行列式のノルム $\le p^{\#t\,\kappa_p - n\,g_p}$ & \lean{ProductFormula.coordinateMinorNorm_le_of_colengthNorm} & \\[2pt]
 \lean{New.Data.localSourceModule_gauge}（\src{New/UpperBound/Divisibility/LocalDivisibility.lean:407}） & 素数ごとの加群の元 $\varphi$ について、合成持ち上げのゲージ $\le p^{\mathrm{err}_p - \mathrm{gain}_p}$（素数の種類で場合分け） & \lean{ThetaLift.gaugeLe_weightedChainSum_of_empty_diagram_comparison}、\lean{AutomorphicForm.GaugeLe.rpow_of_mem_map_sup_smul_of_collision_le}、\lean{ThetaLift.gaugeLe_pairedTensorLift_sum_of_commuting} & 注釈の関連文献：X. Zhang 2022、Berger 2009、Prasanna 2006、Rallis 1982、V. Lafforgue 2011、Z. Liu 2025 \\[2pt]
 \lean{CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges_factorialLoss}（\src{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/VacuumJetBounds.lean:169}） & jet の割り切れ方：jet の行列の成分の $|\iota(\cdot)|_p$ は、$p$ の（充填の電荷 $-$ 予測の割り切れ方 $+$ 階乗の損）乗以下 & \lean{CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot} & \\[2pt]
@@ -3766,7 +3766,7 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \lean{New.Data.isNearIsometry_e₀_comp_scaledPoincare}（\src{New/BesselPoincare/NearIsometry.lean:66}） & $e_0 \circ \mathcal{P}$ は、誤差 $b^{-6} + 4b^{-4}$ で、ほぼ等長 & \lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}、\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare} & \\[2pt]
 \lean{New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le}（\src{New/MainInequality/Application/SecondMoment.lean:86}） & 二次モーメント：$\mathrm{dim}\cdot\sum_s\|L^*\rho(s)L\|_{\mathrm{HS}}^2 \le \#\bar{\mathsf G}\cdot\frac{1 + 4b^{-4}}{1 - b^{-4}}\cdot(\dim)^2$ & \lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} & \\[2pt]
 \lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.hasAmplitudeBlocks_scaledPoincare}（\src{KeyTheorems/PoincareMap/AmplitudeBlocks/ScaledPoincare.lean:50}） & ベッセル周期で作ったポアンカレ写像は、振幅の区画を持つ & \lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare}（主張も見ていない） & \\[2pt]
-\lean{New.Data.le_finrank_ramifiedSourceForm}（\src{MainProof/Data/SourceForms.lean:127}） & 分岐した源の空間 $\mathcal{A}_X^{\mathrm{ram}}$ の余次元は小さい（不足 $4\,\mathrm{dim}/b^2$ の半分の出どころ） & & \\
+\lean{AdmissibleData.le_finrank_ramifiedSourceForm}（\src{MainProof/Data/SourceForms.lean:127}） & 分岐した源の空間 $\mathcal{A}_X^{\mathrm{ram}}$ の余次元は小さい（不足 $4\,\mathrm{dim}/b^2$ の半分の出どころ） & & \\
 \end{groundtable}
 %% END CJTJ
 
@@ -3831,8 +3831,8 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \lean{ProductFormula.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq}（\src{NumberTheory/ProductFormula/ProductFormula.lean:163}） & 補題~\ref{lem:C-product}：$|\iota(F(1)\det\mathrm{Gram})|_p \le \exp(2e\log p + n'g + a)$ & \lean{ProductFormula.TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul} & 注釈の関連文献：Bost 2001、Laurent 1994 \\[2pt]
 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula}（\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean:30}） & $-B \le c + 2\delta + n'(h + G')$（$W = F(1)\det\mathrm{Gram}(y, z)$ に積公式） & \lean{ProductFormula.TwistedLattice.CovolumeLe.sumElim}、\lean{ProductFormula.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq}、\lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le} & \\[2pt]
 \lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}（\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean:26}） & 現実の形：$n \mathrm{Rem} \le n\varepsilon + 2n(G - \hat{G}) + 2\delta + \mathrm{Err} + A + (\mathrm{dim} - n)(b_{\mathrm{aux}} + C)$。$\mathrm{dim}\,\mathrm{Main} = n\,\mathrm{Main} + n'\mathrm{Main}$ と分け、$n'\mathrm{Main} \ge 0$ を捨てる & \lean{MatrixAlgebra.exists_extend_basis_of_span_eq_top}、\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le} & \\[2pt]
-\lean{New.Data.mul_totalRemainder_le_of_short_target_family}（\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:214}） & 上の式（$\mathrm{Rem} = m\cdot\mathrm{rem}$）。良いひねり $\theta$ を一度取り、体積の側と補助の形式に渡す & \lean{New.Data.chainReciprocalLogBound_add_sum_le}（$A_\infty + \sum_p\mathrm{chain}_p \le \mathrm{dim}(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$）、\lean{New.Data.sum_auxiliaryScalarInverseLocalLogBound_le}、\lean{New.Data.mainAmount_nonneg} & \\[2pt]
-\lean{star_inequality}（\src{MainProof/MainInequality/MainInequality.lean:255}） & $m\cdot\mathrm{rem} \le fa(\log b)^5$ & 1〜3 の定理、\lean{New.Data.sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}（$G - \hat{G} \le u + b$）、\lean{New.Data.compositeLiftLogError_le_errorUnit} & 注釈（大きさと割り切れ方による素数の和の評価）：Pritsker 2005、Granville–Stark 2000、Bombieri 1973、van Frankenhuijsen 2008 \\[2pt]
+\lean{AdmissibleData.mul_totalRemainder_le_of_short_target_family}（\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:214}） & 上の式（$\mathrm{Rem} = m\cdot\mathrm{rem}$）。良いひねり $\theta$ を一度取り、体積の側と補助の形式に渡す & \lean{New.Data.chainReciprocalLogBound_add_sum_le}（$A_\infty + \sum_p\mathrm{chain}_p \le \mathrm{dim}(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$）、\lean{New.Data.sum_auxiliaryScalarInverseLocalLogBound_le}、\lean{AdmissibleData.mainAmount_nonneg} & \\[2pt]
+\lean{star_inequality}（\src{MainProof/MainInequality/MainInequality.lean:255}） & $m\cdot\mathrm{rem} \le fa(\log b)^5$ & 1〜3 の定理、\lean{New.Data.sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}（$G - \hat{G} \le u + b$）、\lean{AdmissibleData.compositeLiftLogError_le_errorUnit} & 注釈（大きさと割り切れ方による素数の和の評価）：Pritsker 2005、Granville–Stark 2000、Bombieri 1973、van Frankenhuijsen 2008 \\[2pt]
 \lean{Data.primeRemainder_le}（\src{MainProof/Endgame/OneSidedBound.lean:99}） & \bref{WP87} &\lean{sum_classOne_weightedPrimeSum_sub_logMean_eq}（補題~\ref{lem:MI-remeq}） & \\
 \end{groundtable}
 \endgroup
@@ -3843,7 +3843,7 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 %%   uses=QYJJ,E32S,CJTJ,XHCM,1LB7,S7W1,DERU basis=lean-statement collated=snap-20261205-1
 \begin{interpretation}[一覧から読めること]\label{int:MI-ground}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{シーソー恒等式は、1 と 2 で共有。}\lean{New.Data.seesaw_identity} は主不等式の証明で一度だけ呼ばれ、同じスケールが、定理 A(a)（$\psi = 1$）と定理 A(b)（$p$ で許される $\psi$）に渡る。係数の展開 \lean{New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq} も、二つで共有。
+\item \textbf{シーソー恒等式は、1 と 2 で共有。}\lean{AdmissibleData.seesaw_identity} は主不等式の証明で一度だけ呼ばれ、同じスケールが、定理 A(a)（$\psi = 1$）と定理 A(b)（$p$ で許される $\psi$）に渡る。係数の展開 \lean{New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq} も、二つで共有。
 \item \textbf{正規形は、2 と 5 で共有。}\lean{CyclotomicTower.Parameters.hasNormalForm_atRoot} を、2 は jet の割り切れ方の上界（\lean{CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot} を経て）で、5 は鋭さ（\lean{ThetaFunction.leastValLE_twelve_of_couplings} から、惰性と小さい素数の場合に）で呼ぶ。向きは逆である（解釈~\ref{int:upper-lower-match}）。5 の無限素点の分（$|\sigma(t)|$）は、正規形を使わない。
 \item \textbf{jet の大きさは、1 と 4 で、量（$s_\infty$、\lean{jetSize}）は同じだが、通る定理は別。}1 は jet の行列のノルム（\lean{CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}）、4 は主な組の持ち上げのノルムの対数の等式（\lean{ClassField.CriticalPair.log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_eq}）。共通の補題を経るかは、確かめていない。
 \item \textbf{ラリスの内積公式は、等式 (H1) でだけ使う。}\lean{ThetaLift.exists_inner_chain_eq_of_rallis} は $F(\psi)Z(\psi) = F(1)Z(1)$ の証明に入り、4・5 の上界の証明にも、6 にも、出てこない。4 と 5 は、$F$ の形を通して、それに依る。
@@ -3894,8 +3894,8 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \item \lean{ThetaFunction.rowCollisionSum}、\lean{ThetaFunction.collisionSum}。
 \item \lean{SchurModule.eraseHeightOne}、\lean{markedNeighborLoss}（例外の素数。定義~\ref{def:primenumbers} (4)）。
 \item \lean{ThetaLift.restrictionLogError} の定義は $E_{\mathrm{br}} + f\cdot(m\,\Delta/2)\cdot\log p_N$（定理 A(a) の証明が、重さのずらしに $m\,\Delta/2$ を入れる）。$-m\,\Delta/2$ の列の言葉は、\lean{SchurModule.branchingWeightSumDiff_eq_sum_columnLoss} と \lean{SchurModule.branchingWeightSumDiff_eq_firstRowExcess_sub} の差（解釈~\ref{int:MI-pNflow}）。
-\item \lean{New.Data.tallColumnBoxBound}、\lean{New.Data.branchingLogNormSqBound}。長い行の箱は、ここに入らない。
-\item 箱の数 $\le f\,a$（\lean{SchurModule.sum_height_mul_columnCountsAt_le}）を、\lean{New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top} の証明が使う。
+\item \lean{AdmissibleData.tallColumnBoxBound}、\lean{AdmissibleData.branchingLogNormSqBound}。長い行の箱は、ここに入らない。
+\item 箱の数 $\le f\,a$（\lean{SchurModule.sum_height_mul_columnCountsAt_le}）を、\lean{AdmissibleData.span_setOf_normSqAt_projectedPoincare_le_eq_top} の証明が使う。
 \item \lean{SchurModule.hookNumber_le}（箱の数 $\le L$ なら、フック数 $\le (L^L)^3$）。前置きの一覧の 6。
 \end{enumerate}
 \end{interpretation}
@@ -3961,7 +3961,7 @@ Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lea
 \noindent\textbf{Lean のファイル}：\src{MainProof/Data/ColumnLiftData.lean}。
 
 \begin{definition}[指標]\label{def:twists}
-\leanhead{\lean{Data.liftKernel}}{MainProof/Data/ColumnLiftData.lean:113}
+\leanhead{\lean{AdmissibleData.liftKernel}}{MainProof/Data/ColumnLiftData.lean:113}
 $\mathrm{Tm} = \{(\psi, Q) : \text{(a)〜(c)}\}$。
 \begin{itemize}[nosep]
 \item[(a)] $\psi$ は $U(1)(\mathbb{A})$ の保型指標で、重さ $0$。
@@ -3975,7 +3975,7 @@ $\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w
 \noindent\textbf{Lean のファイル}：\src{MainProof/Data/ColumnLiftData.lean}、\src{MainProof/Data/CompositeLift.lean}、\src{AutomorphicTheory/ThetaLift/Chains/LiftChains.lean}、\src{New/ThetaLift/UpperRow/ColumnLiftData.lean}。
 
 \begin{definition}[一本の持ち上げ、平行移動、反復持ち上げ]\label{sub:def:chain}
-\leanhead{\lean{Data.liftKernel}、\lean{seesaw_identity}、\lean{translateDatum}、\lean{ThetaLift.weightedChainSum}}{MainProof/Data/ColumnLiftData.lean:113、MainProof/Data/CompositeLift.lean:29、MainProof/Data/CompositeLift.lean:36、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:70}
+\leanhead{\lean{AdmissibleData.liftKernel}、\lean{seesaw_identity}、\lean{translateDatum}、\lean{ThetaLift.weightedChainSum}}{MainProof/Data/ColumnLiftData.lean:113、MainProof/Data/CompositeLift.lean:29、MainProof/Data/CompositeLift.lean:36、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:70}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $j < m$ について、$\mathcal{S}_j$ を、$\mathrm{Hom}(X_j, X_{j+1}) \otimes \mathbb{A}_f = M_{n_{j+1} \times n_j}(\mathbb{A}_{E,f})$ の上のシュワルツ関数の空間とする。$G_j \times G_{j+1}$ は、ヴェイユ表現 $\omega$ で $\mathcal{S}_j$ に働く。$\phi \in \mathcal{S}_j$ ごとに、線形写像
 \[
@@ -4095,7 +4095,7 @@ $Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は
 \noindent\textbf{Lean のファイル}：\src{MainProof/MainInequality/SeesawIdentity/Periods.lean}、\src{MainProof/Data/ProjectedPoincare.lean}。
 
 \begin{theorem}[シーソー恒等式]\label{thm:seesaw}
-\leanhead{\lean{seesaw_identity}、\texttt{exists\_lowerChain\_poincare\_eq}（印 \texttt{snap-20261205-1} で消えた。シーソーの正規化は、定義 \lean{New.Data.IsSeesawScale} から直に使う）}{MainProof/MainInequality/SeesawIdentity/Periods.lean:78、MainProof/Data/ProjectedPoincare.lean:109}
+\leanhead{\lean{seesaw_identity}、\texttt{exists\_lowerChain\_poincare\_eq}（印 \texttt{snap-20261205-1} で消えた。シーソーの正規化は、定義 \lean{AdmissibleData.IsSeesawScale} から直に使う）}{MainProof/MainInequality/SeesawIdentity/Periods.lean:78、MainProof/Data/ProjectedPoincare.lean:109}
 $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^\times$ があって、すべての $\psi \in \mathrm{Tm}$ について、$\mathbf{c} \in \mathrm{Ch}_\psi$ があって、すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
 \[
   \Theta_\psi\bigl(\mathcal{P}_{g,t}\,\varphi\bigr) \;=\; c\cdot\mathrm{L}_{\psi,\mathbf{c}}(\varphi) .
@@ -4147,7 +4147,7 @@ $g$、$t$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C
 \begin{interpretation}[$c_{\mathrm{ss}}$ が使われる所]\label{int:cssuse}
 Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}\varphi)$（\lean{projectedPoincareAt}）と、定理 A(a)、A(b) の引数に取り、「$c$ はシーソーのスケール」を仮定にする。
 \begin{itemize}[leftmargin=*,nosep]
-\item 仮定を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。どちらも、定義~\ref{def:css} の二つめの式（前の版では補題 \texttt{exists\_lowerChain\_poincare\_eq}。いまの版では、定義 \lean{New.Data.IsSeesawScale} を直に使う）を通して。
+\item 仮定を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。どちらも、定義~\ref{def:css} の二つめの式（前の版では補題 \texttt{exists\_lowerChain\_poincare\_eq}。いまの版では、定義 \lean{AdmissibleData.IsSeesawScale} を直に使う）を通して。
 \item 主不等式は、証明の最初に、シーソー恒等式から、スケールを一つ取り出し、それを、A(a) と A(b) の両方に渡す。定理 B は、スケールの入らない写像 $\tilde{e}_0\,s\,\mathcal{P}$ の像について述べてあり、「$0$ でない数を掛けても像は同じ」（\lean{range_projectedPoincareAt}）でつなぐ。定理 C は、形式の族を受け取るだけで、スケールを知らない。
 \item だから、スケールについて使われる性質は、「$0$ でない」ことと、「同じ一つの数で、A(a) の式と、A(b) のすべての $\psi$ の式が成り立つ」ことだけである。後者が本質で、$c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ が、すべての $\sigma$ で大きさが抑えられ、同時に、すべての $\iota$ で整になる。スケールは、ただの複素数（代数的かどうかも分からない）なので、$\mathrm{gain}_p$ の分のように、素数についての和で打ち消すことはできない。
 \item 定理 A(a)、A(b) は、ベッセル系から決まる特定の $(g_{\mathrm{B}}, t_{\mathrm{B}})$ に限らず、任意の $(g, t)$ と、そのシーソーのスケールについての写像（\lean{projectedPoincareAt}）で述べてある。上界は、ポアンカレ写像の、点と線形形式の選び方によらない。主不等式が、定理 B の像とつなぐ所で、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ を入れる。
@@ -4190,7 +4190,7 @@ Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi 
 \[
   H_k = U(Y_k)(\mathbb{A}) = H_{k,\infty} \times H_{k,f},\qquad [H_k] = U(Y_k)(\mathbb{Q})\backslash H_k
 \]
-（元は $(a, x)$、$a \in H_{k,\infty}$、$x \in H_{k,f}$ と書く）。$k \le 2\varrho + 1$ では、$R_k \subset H_k$ をベッセル群（のアデールの点）、$[R_k] = R_k(\mathbb{Q})\backslash R_k$、$\iota_k : U(X_k)(\mathbb{A}) \to R_k$ を包含、$\psi_U$ を、$R_k$ の冪単な部分の上の指標とする。$Y_m$ では弦が無いので、$R_m = H_m$、$\iota_m$ は恒等写像と読む。$H_{k,f}$ の部分群として、$J^\circ$（標準の格子の固定群）、$J_k = J_{\psi,k} \subset J^\circ$（$\psi$ で決まるレベル。Lean の \lean{levelY}）、$k = 0$ では $J_M \subset J^\circ$（$M$ を割る素点で $1$ に還元される元。\lean{Data.chosenLevel}）を使う。$\theta^Y_{k} = \theta^Y_{\psi,k}$ を、下の列の $k$ 本目の持ち上げ（$Y_k$ の上の形式から、$Y_{k+1}$ の上の形式へ。シュワルツ関数は、決まった $\phi^Y_k$）とする：$\Theta_\psi = \theta^Y_{m-1}\circ\cdots\circ\theta^Y_0$。$\bar{\mathcal{A}}(Y_k)$ は、無限素点での型が共役な形式の空間（\lean{ConjFormY}）。形式 $F \in \mathcal{A}(X_j)$ と、線形形式 $l \in V_j^{\vee}$ について、$U(X_j)(\mathbb{A})$ の上の関数
+（元は $(a, x)$、$a \in H_{k,\infty}$、$x \in H_{k,f}$ と書く）。$k \le 2\varrho + 1$ では、$R_k \subset H_k$ をベッセル群（のアデールの点）、$[R_k] = R_k(\mathbb{Q})\backslash R_k$、$\iota_k : U(X_k)(\mathbb{A}) \to R_k$ を包含、$\psi_U$ を、$R_k$ の冪単な部分の上の指標とする。$Y_m$ では弦が無いので、$R_m = H_m$、$\iota_m$ は恒等写像と読む。$H_{k,f}$ の部分群として、$J^\circ$（標準の格子の固定群）、$J_k = J_{\psi,k} \subset J^\circ$（$\psi$ で決まるレベル。Lean の \lean{levelY}）、$k = 0$ では $J_M \subset J^\circ$（$M$ を割る素点で $1$ に還元される元。\lean{AdmissibleData.chosenLevel}）を使う。$\theta^Y_{k} = \theta^Y_{\psi,k}$ を、下の列の $k$ 本目の持ち上げ（$Y_k$ の上の形式から、$Y_{k+1}$ の上の形式へ。シュワルツ関数は、決まった $\phi^Y_k$）とする：$\Theta_\psi = \theta^Y_{m-1}\circ\cdots\circ\theta^Y_0$。$\bar{\mathcal{A}}(Y_k)$ は、無限素点での型が共役な形式の空間（\lean{ConjFormY}）。形式 $F \in \mathcal{A}(X_j)$ と、線形形式 $l \in V_j^{\vee}$ について、$U(X_j)(\mathbb{A})$ の上の関数
 \[
   F_l(h) = l\bigl(\rho_j(h_\infty)^{-1}F(h_f)\bigr)
 \]
@@ -5035,7 +5035,7 @@ $B_0 \le e^B$ なので、値が小さい形式の集合 $\mathcal{A}_X^{\mathrm
 \noindent\textbf{Lean のファイル}：\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/ThetaLift/LowerRow/RowChainLift.lean}、\src{New/NumberTheory/Twists/TameCharacters.lean}、\src{New/ThetaLift/LowerRow/TargetLattice.lean}、\src{Foundations/LinearAlgebra/Colength.lean}、\src{NumberTheory/ProductFormula/CoordinateMinors.lean}、\src{NumberTheory/ProductFormula/MinorNorm.lean}、\src{New/UpperBound/ProjectedPoincareMinors.lean}、\src{New/UpperBound/ProjectedPoincareLocalBounds.lean}、\src{New/UpperBound/ProjectedPoincareIndex.lean}。
 
 \begin{definition}[整な形式、整な目標の形式]\label{def:integral}
-\leanhead{\lean{IntegralForm}、\lean{Data.Θ}、\lean{MFoldTwist}、\lean{targetLattice}}{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:476、MainProof/Data/RowChainLift.lean:114、NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:193、New/ThetaLift/LowerRow/TargetLattice.lean:54}
+\leanhead{\lean{IntegralForm}、\lean{AdmissibleData.Θ}、\lean{MFoldTwist}、\lean{targetLattice}}{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:476、MainProof/Data/RowChainLift.lean:114、NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:193、New/ThetaLift/LowerRow/TargetLattice.lean:54}
 素数 $p$ と、同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ を取る。$\mathcal{O}_\iota = \{z \in \mathbb{C} : |\iota(z)|_p \le 1\}$（付値環）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\psi \in \mathrm{Tm}$（定義~\ref{def:twists}）について、$\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列に沿って、$\psi$ でひねったテータ持ち上げを $m$ 回合成した線形写像とする（$\psi = 1$ のとき、定義~\ref{def:lower} の $\Theta_1$。構成は、この文書では書かない）。
@@ -5274,7 +5274,7 @@ $p \ne p_N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\
 定理 A(b) の評価は、素数ごとに行い、素数の種類で、議論と数が違う。種類を、先に並べる。
 
 \begin{definition}[素数の種類（上界の側）]\label{def:Ab-kinds}
-\leanhead{\lean{Data.IsSmallNonsplit}、\lean{mem_smallNonsplitPrimes_iff_isSmallNonsplit}、\lean{Data.IsPlusMinusOneModLifts}、\lean{Data.o₀}、\lean{Data.IsExceptional}、\lean{Data.gain}、\lean{ordinaryPrimeLoss}、\lean{Data.exceptionalPrimeLoss}、\lean{Data.levelPrimeLoss}、\lean{Data.allowedLoss}}{New/NumberTheory/PrimeSums/PrimeLossBounds.lean:254、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:313、AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeLossBounds.lean:238、MainProof/Data/PrimeLossBounds.lean:71、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:287、MainProof/Data/PrimeLossBounds.lean:52、AutomorphicTheory/ThetaLift/Divisibility/PrimeLossTotals.lean:102、MainProof/Data/PrimeLosses.lean:151、MainProof/Data/LevelPrimeLiftLoss.lean:54、MainProof/Data/PrimeSumsDivisibility.lean:92}
+\leanhead{\lean{AdmissibleData.IsSmallNonsplit}、\lean{mem_smallNonsplitPrimes_iff_isSmallNonsplit}、\lean{Data.IsPlusMinusOneModLifts}、\lean{AdmissibleData.o₀}、\lean{AdmissibleData.IsExceptional}、\lean{AdmissibleData.gain}、\lean{ordinaryPrimeLoss}、\lean{AdmissibleData.exceptionalPrimeLoss}、\lean{AdmissibleData.levelPrimeLoss}、\lean{AdmissibleData.allowedLoss}}{New/NumberTheory/PrimeSums/PrimeLossBounds.lean:254、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:313、AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeLossBounds.lean:238、MainProof/Data/PrimeLossBounds.lean:71、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:287、MainProof/Data/PrimeLossBounds.lean:52、AutomorphicTheory/ThetaLift/Divisibility/PrimeLossTotals.lean:102、MainProof/Data/PrimeLosses.lean:151、MainProof/Data/LevelPrimeLiftLoss.lean:54、MainProof/Data/PrimeSumsDivisibility.lean:92}
 素数 $p$ について：
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{小さい非分裂}：$p < x_1$ かつ $\chi_K(p) \ne 1$。その全体が $\mathcal{P}_{\mathrm{ns}}$。
@@ -5647,13 +5647,13 @@ $b$ & データの大きさの一つ（定義~\ref{def:data}） \\
 \end{center}
 
 \begin{definition}[平行移動して、目標に射影したポアンカレ写像]\label{def:B-maps}
-\leanhead{\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.scaledPoincare}、\lean{Data.chosenGL}、\lean{targetDim}、\lean{targetDim_eq_finrank_goodForm_spaceW}、\lean{Data.RamifiedSourceForm}}{KeyTheorems/PoincareMap/Map.lean:72、MainProof/Data/GoodTypes.lean:34、MainProof/Data/PrincipalForms.lean:73、MainProof/Data/TargetFormDimension.lean:76、MainProof/Data/RamificationProjection.lean:145}
+\leanhead{\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.scaledPoincare}、\lean{AdmissibleData.chosenGL}、\lean{targetDim}、\lean{targetDim_eq_finrank_goodForm_spaceW}、\lean{AdmissibleData.RamifiedSourceForm}}{KeyTheorems/PoincareMap/Map.lean:72、MainProof/Data/GoodTypes.lean:34、MainProof/Data/PrincipalForms.lean:73、MainProof/Data/TargetFormDimension.lean:76、MainProof/Data/RamificationProjection.lean:145}
 $P$ を、定数倍したポアンカレ写像（定義~\ref{def:B-scaled}。源は、座標を取った $\mathcal{A}_X$）とする。$s \in \bar{\mathsf G}$ について
 \[
   \mathcal{P}_s \;=\; \rho(e_0)\circ\rho(s)\circ P\ :\ \mathcal{A}_X \longrightarrow \mathcal{T} .
 \]
 \end{definition}
-定義~\ref{def:maps} の写像 $s\mathfrak{p}$ とは、$0$ でない定数倍と、源の座標だけ違う。分岐した源の形式の像は同じである（\lean{Data.map_scaledPoincare_eq_range_projectedPoincareAt}）。
+定義~\ref{def:maps} の写像 $s\mathfrak{p}$ とは、$0$ でない定数倍と、源の座標だけ違う。分岐した源の形式の像は同じである（\lean{AdmissibleData.map_scaledPoincare_eq_range_projectedPoincareAt}）。
 
 \subsubsection{定理 B}\label{sec:B-thm}
 
@@ -5662,7 +5662,7 @@ $P$ を、定数倍したポアンカレ写像（定義~\ref{def:B-scaled}。源
 定理 B は、データを取らない線形代数の定理（定理~\ref{int:B-nodata}）である。データへの当てはめは、主不等式の証明の中で行う。当てはめた結果は、次のとおり（Lean では、名前の付いた定理でなく、\lean{star_inequality} の証明の最初の段）。
 
 \begin{definition}[張ることの誤差]\label{def:B-error}
-\leanhead{\lean{Data.poincareSpanningError}、\lean{BesselSeriesData.nearIsometryError}、\lean{BesselSeriesData.secondMomentFactor}}{MainProof/MainInequality/PoincareSpanningInputs.lean:87、KeyTheorems/PoincareMap/NearIsometry.lean:158、KeyTheorems/PoincareMap/SecondMoment.lean:37}
+\leanhead{\lean{AdmissibleData.poincareSpanningError}、\lean{BesselSeriesData.nearIsometryError}、\lean{BesselSeriesData.secondMomentFactor}}{MainProof/MainInequality/PoincareSpanningInputs.lean:87、KeyTheorems/PoincareMap/NearIsometry.lean:158、KeyTheorems/PoincareMap/SecondMoment.lean:37}
 \[
   \varepsilon_{\mathrm{sp}} \;=\; \max\Bigl(b^{-6} + 4\,b^{-4},\ \ \frac{1 + 4\,b^{-4}}{1 - b^{-4}} - 1\Bigr) .
 \]
@@ -5670,7 +5670,7 @@ $P$ を、定数倍したポアンカレ写像（定義~\ref{def:B-scaled}。源
 \end{definition}
 
 \begin{theorem}[定理 B を、データに当てはめた形]\label{thm:B}
-\leanhead{\lean{exists_few_translates_finrank_map_ge}、\lean{Data.poincareSpanningError_lt_one_div_sixteen}}{Foundations/LinearAlgebra/TheoremB.lean:30、MainProof/MainInequality/PoincareSpanningInputs.lean:99}
+\leanhead{\lean{exists_few_translates_finrank_map_ge}、\lean{AdmissibleData.poincareSpanningError_lt_one_div_sixteen}}{Foundations/LinearAlgebra/TheoremB.lean:30、MainProof/MainInequality/PoincareSpanningInputs.lean:99}
 $0 < \varepsilon_{\mathrm{sp}} < \tfrac1{16}$ で、有限集合 $t \subset \bar{\mathsf G}$ があって
 \begin{align*}
   \#t\cdot\dim\mathcal{A}_X &\;\le\; \frac52\Bigl(1 + \log\frac{1}{16\,\varepsilon_{\mathrm{sp}}}\Bigr)\,\mathrm{dim}, \\
@@ -5753,10 +5753,10 @@ $U \subset V$ を部分空間、$t \subset \Theta$ を有限集合とすると
 \begin{enumerate}[leftmargin=*,nosep]
 \item $\rho$ はユニタリ、$\rho(e_0)$ は、すべての $\rho(s)$ と可換な直交射影（$e_0$ は中心的な冪等元）。
 \item $\mathcal{T} \ne 0$（\lean{Data.targetDim_pos}。証明は、ポアンカレ写像を使わない：二つの、$M$ の側の素数の射影の跡から出す。担当の申告による）。
-\item $0 < \varepsilon_{\mathrm{sp}} < \tfrac1{16}$（$b \ge 1000$ から。\lean{Data.poincareSpanningError_pos}、\lean{Data.poincareSpanningError_lt_one_div_sixteen}）。
+\item $0 < \varepsilon_{\mathrm{sp}} < \tfrac1{16}$（$b \ge 1000$ から。\lean{AdmissibleData.poincareSpanningError_pos}、\lean{AdmissibleData.poincareSpanningError_lt_one_div_sixteen}）。
 \item ほぼ等長（定理~\ref{thm:B-isometry}）と、二次モーメント（定理~\ref{thm:B-moment}）。誤差は、どちらも $\varepsilon_{\mathrm{sp}}$ 以下（最大を取ってあるので）。
 \end{enumerate}
-結論が、定理~\ref{thm:B} である。像を、定理 A の写像 $s\mathfrak{p}$ の像に読み替えるのは、\lean{Data.map_scaledPoincare_eq_range_projectedPoincareAt}。
+結論が、定理~\ref{thm:B} である。像を、定理 A の写像 $s\mathfrak{p}$ の像に読み替えるのは、\lean{AdmissibleData.map_scaledPoincare_eq_range_projectedPoincareAt}。
 
 \begin{interpretation}[丸めについて]\label{int:B-rounding}
 誤差 $\varepsilon_{\mathrm{sp}}$（$b^{-4}$ の大きさ）と余次元は、そのまま、主不等式の証明まで渡る。丸めるのは、主不等式の証明の中である。
@@ -6056,7 +6056,7 @@ $Y_0$ は、$X_0$ に $z$ と $\varrho$ 個の双曲平面を足した空間で�
 二つを結ぶのが \lean{Data.poincare_eq_poincareMap_comp} である（$D$ を取る。主張だけ読んだ）。
 
 \begin{definition}[ベッセル周期と、ポアンカレ写像（データの形）]\label{def:PM-period}
-\leanhead{\texttt{Data.besselPeriod}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{UnitaryGroups.Grading.besselPeriodOn}）、\lean{Data.poincareAt}}{AutomorphicTheory/AutomorphicForm/General/LevelTrace.lean:156、MainProof/Data/PoincareMap.lean:54}
+\leanhead{\texttt{Data.besselPeriod}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{UnitaryGroups.Grading.besselPeriodOn}）、\lean{AdmissibleData.poincareAt}}{AutomorphicTheory/AutomorphicForm/General/LevelTrace.lean:156、MainProof/Data/PoincareMap.lean:54}
 $D$ をデータ、$\mathcal{A}(X_0)$ を源の形式の空間（\texttt{D.SourceForm}）、$\mathcal{A}(Y_0)$ を $Y_0$ の上の形式の空間（\texttt{D.PrincipalForm (D.spaceY 0)}。型は重さ \texttt{D.paramW} の離散系列、レベルは $J_M$）とする。$R_0(\mathbb{A})$ を $Y_0$ のベッセル群、$[R_0] = R_0(E)\backslash R_0(\mathbb{A})$ とし、その上の測度を $dr$（\texttt{besselMeasure}）とする。$g \in G_0(E_\infty)$ と、値の空間の上の線形形式 $t$ を取る。$\varphi \in \mathcal{A}(X_0)$ について、$R_0(\mathbb{A})$ の上の関数 $\mathcal{W}_\varphi = $ \texttt{sourceFn t φ} を
 \[
   \mathcal{W}_\varphi(uh) = \psi_U(u)\, t\bigl(\rho(h_\infty^{-1})\,\varphi(h_f)\bigr)
@@ -6996,7 +6996,7 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 \subsection{補助の空間}\label{sec:C-auxspaces}
 
 \begin{definition}[補助の空間 $W_j$、$V_j$]\label{def:C-auxspaces}
-\leanhead{\lean{Data.posRank}、\lean{Data.signsW}、\lean{x}、\lean{Data.descentPair}}{MainProof/Data/Defs.lean:224、MainProof/Data/RowIndices.lean:92、MainProof/Data/GradedLiftSpaces.lean:174、MainProof/Data/DescentPairOfData.lean:42}
+\leanhead{\lean{AdmissibleData.posRank}、\lean{AdmissibleData.signsW}、\lean{x}、\lean{AdmissibleData.descentPair}}{MainProof/Data/Defs.lean:224、MainProof/Data/RowIndices.lean:92、MainProof/Data/GradedLiftSpaces.lean:174、MainProof/Data/DescentPairOfData.lean:42}
 $1 \le j \le m$ とする。記号は定義~\ref{def:MI-spaces} のもの。
 \begin{center}\small
 \begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.46\linewidth}@{}}
@@ -7044,7 +7044,7 @@ $\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(
 \[
   \rho_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_j/\chi_i;\ \psi^{\,j-i}\bigr),
 \]
-$\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\lean{Data.untwistedLiftChar}）。
+$\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\lean{AdmissibleData.untwistedLiftChar}）。
 \end{definition}
 
 \begin{lemma}[分解の等式]\label{lem:C-chaineq}
@@ -7140,7 +7140,7 @@ $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 主な組の $L$ 値の比に掛ける数 $G$。jet の評価の、ちょうどの値（無限素点）と、割り切れ方の上界（有限素点）が入る所である。
 
 \begin{definition}[主な組の、正規化した逆数 $G$]\label{def:C-G}
-\leanhead{\texttt{untwistedNormMultiplier}（印 \texttt{snap-20261205-1} で消えた。比 $\mu$ の大きさは \lean{ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le} の主張に、式で入る）、\lean{Data.mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{AutomorphicTheory/ThetaLift/PairLifts/UntwistedPairNorm.lean:78、MainProof/LowerBound/NormalizedChainVolume/TestFormPairings.lean:120、MainProof/Data/MainPairReciprocal.lean:36}
+\leanhead{\texttt{untwistedNormMultiplier}（印 \texttt{snap-20261205-1} で消えた。比 $\mu$ の大きさは \lean{ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le} の主張に、式で入る）、\lean{AdmissibleData.mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{AutomorphicTheory/ThetaLift/PairLifts/UntwistedPairNorm.lean:78、MainProof/LowerBound/NormalizedChainVolume/TestFormPairings.lean:120、MainProof/Data/MainPairReciprocal.lean:36}
 $(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（\lean{CriticalPair.normalizedPairLift}）として
 \[
   G(\vartheta) \;=\; q_\vartheta^{\,n_z - 1}\cdot\frac{A\cdot c_0\,\bar{c}_0}{\|\varphi_\vartheta\|^{2}},
@@ -7170,7 +7170,7 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
 
 \subsection{段 (6)：小さい持ち上げを、jet で測る}\label{sec:C-step6}
 
-\noindent\textbf{(6)}\ \textbf{小さい持ち上げを、jet で測る}（\lean{Data.mainAmount}、\lean{ClassField.directionAmount}。注釈と、定義の形による）。$\varphi$ の重さの図形は、無限素点 $\tau$ ごとに、\textbf{一行だけ}で、行の長さは $c(\tau) - z$。$\varphi$ の値は、テータ核を、CM 点で、その階数だけ微分したもの（jet）で、上の列と同じ尺度（真空の尺度、jet の尺度）で正規化してある。だから
+\noindent\textbf{(6)}\ \textbf{小さい持ち上げを、jet で測る}（\lean{AdmissibleData.mainAmount}、\lean{ClassField.directionAmount}。注釈と、定義の形による）。$\varphi$ の重さの図形は、無限素点 $\tau$ ごとに、\textbf{一行だけ}で、行の長さは $c(\tau) - z$。$\varphi$ の値は、テータ核を、CM 点で、その階数だけ微分したもの（jet）で、上の列と同じ尺度（真空の尺度、jet の尺度）で正規化してある。だから
   \begin{itemize}[nosep]
   \item 無限素点での大きさは、jet の大きさ $s_\infty$（階乗と、周期 $\Omega$ の冪）で、
   \item 素点 $\iota$ での大きさは、jet の割り切れ（素数の和の、$p$ での項）と、分母で、
@@ -8251,46 +8251,46 @@ $\det(\mathrm{pr}\,U_{\xi_\iota^j})/\det(\mathrm{pr}\,U_1)$ & $\det(\mathrm{pr}\
 \begin{symtable}
 $P = (d, K, \chi_K, q_0)$ & パラメータ。素数 $d$、$K = \mathbb{Q}(\sqrt{-d})$、二次指標 $\chi_K$、自然数 $q_0$ & \ref{def:data} & \\
 $D$ & データ（$P$ の上で選ぶ） & \ref{def:data} & \lean{AdmissibleData} \\
-$x$、$x_1$、$b$ & 自然数。$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$ など & \ref{def:data} & \lean{Data.x}、\lean{Data.x₁}、\lean{Data.b} \\
-$a$ & $a = xb$ & \ref{def:data} & \lean{Data.a} \\
+$x$、$x_1$、$b$ & 自然数。$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$ など & \ref{def:data} & \lean{AdmissibleData.x}、\lean{AdmissibleData.x₁}、\lean{AdmissibleData.b} \\
+$a$ & $a = xb$ & \ref{def:data} & \lean{AdmissibleData.a} \\
 $m$、$r$ & 持ち上げの本数（$\sqrt{x} \le m \le 2\sqrt{x}$、$2$ の冪）、$r = \dim Y_0$（$x^5 \le r \le 3x^5$、$3$ の冪） & \ref{def:data} & \texttt{Data.m}、\texttt{Data.r}（構造体の欄） \\
 $s$ & $2^s = m^{22}$ & \ref{def:data} & \texttt{Data.towerExp}（構造体の欄） \\
-$k$、$\varrho$、$t$ & $k = r + 1 - m = \dim X_0$、$\varrho = \lfloor m/2\rfloor - 1$、$t = 5r$ & \ref{def:MI-spaces} & \lean{Data.k}、\lean{Data.ϱ}、\lean{Data.t} \\
-$n_j$ & $n_j = k + j(t + 1) = \dim X_j$ & \ref{def:MI-spaces} & \lean{Data.n} \\
-$\Delta$、$h_2$ & $\Delta = 2r^8$、$h_2 = \Delta/2 = r^8$（$h_2$ は \ref{part:design} の本文だけで使う） & \ref{def:data} & \lean{Data.gap}、\lean{Data.halfGap} \\
-$q_1$、$q_2$ & $q_1 = 3\,l_0\,m^{22}\,q_0$、$q_2 = (q_0d)^{s + 6}$ & \ref{def:data} & \lean{Data.q₁} \\
-$E$ & CM 体 $E = K(\zeta_{q_1})$ & \ref{def:data} & \lean{Data.E} \\
-$\mathrm{rd}_E$ & $E$ の根判別式 & \ref{def:MI-primes} & \lean{Data.rootDisc} \\
-$\Phi$、$f$ & $E$ の無限素点の集合（CM 型）、$f = \#\Phi$ & \ref{def:data} & \lean{Data.f} \\
+$k$、$\varrho$、$t$ & $k = r + 1 - m = \dim X_0$、$\varrho = \lfloor m/2\rfloor - 1$、$t = 5r$ & \ref{def:MI-spaces} & \lean{AdmissibleData.k}、\lean{AdmissibleData.ϱ}、\lean{AdmissibleData.t} \\
+$n_j$ & $n_j = k + j(t + 1) = \dim X_j$ & \ref{def:MI-spaces} & \lean{AdmissibleData.n} \\
+$\Delta$、$h_2$ & $\Delta = 2r^8$、$h_2 = \Delta/2 = r^8$（$h_2$ は \ref{part:design} の本文だけで使う） & \ref{def:data} & \lean{AdmissibleData.gap}、\lean{AdmissibleData.halfGap} \\
+$q_1$、$q_2$ & $q_1 = 3\,l_0\,m^{22}\,q_0$、$q_2 = (q_0d)^{s + 6}$ & \ref{def:data} & \lean{AdmissibleData.q₁} \\
+$E$ & CM 体 $E = K(\zeta_{q_1})$ & \ref{def:data} & \lean{AdmissibleData.E} \\
+$\mathrm{rd}_E$ & $E$ の根判別式 & \ref{def:MI-primes} & \lean{AdmissibleData.rootDisc} \\
+$\Phi$、$f$ & $E$ の無限素点の集合（CM 型）、$f = \#\Phi$ & \ref{def:data} & \lean{AdmissibleData.f} \\
 $\Phi_a$、$\Phi_b$ & $\Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}$、$\Phi_b \subset \Phi$（選ぶ。$\tau \equiv -1 \bmod q_0$） & \ref{def:data} & \lean{gain}、\texttt{Data.bPlaces}（欄） \\
-$u$（写像） & $u : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi$ & \ref{def:data} & \lean{Data.placeOfInt} \\
-$w$、$w_j$ & $w(\tau) = b$（$\tau \in \Phi_b$）、$\lfloor a/x_1\rfloor$（$\tau \notin \Phi_b$）。$w_j(\tau) = w(\tau) + (2j + 1)\,\Delta/2$ & \ref{def:data} & \texttt{Data.weight}（欄）、\lean{Data.liftWeight} \\
+$u$（写像） & $u : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi$ & \ref{def:data} & \lean{AdmissibleData.placeOfInt} \\
+$w$、$w_j$ & $w(\tau) = b$（$\tau \in \Phi_b$）、$\lfloor a/x_1\rfloor$（$\tau \notin \Phi_b$）。$w_j(\tau) = w(\tau) + (2j + 1)\,\Delta/2$ & \ref{def:data} & \texttt{Data.weight}（欄）、\lean{AdmissibleData.liftWeight} \\
 $\bar{w}$ & 重さの幾何平均 $\exp\bigl(\tfrac1f\sum_{\tau \in \Phi}\log w(\tau)\bigr)$ & \ref{def:MI-primes} & \\
 \end{symtable}
 
 \paragraph{素数の種類}\leavevmode\par\nopagebreak
 \begin{symtable}
-$p_0$、$p_1$、$M$ & $p_i \equiv 1 \bmod q_2^2$、$b^{10} \le p_i \le b^{11}$。$M = p_0p_1$ & \ref{def:MI-primes} & \texttt{Data.levelPrime}（欄）、\lean{Data.M} \\
-$\pi_M$ & $\pi_M\bar\pi_M = M$（$\pi_M \in \mathcal{O}_K$） & \ref{def:MI-primes} & \lean{Data.piM}（構造体の欄は、共役の \texttt{piMBar} $= \bar\pi_M$） \\
+$p_0$、$p_1$、$M$ & $p_i \equiv 1 \bmod q_2^2$、$b^{10} \le p_i \le b^{11}$。$M = p_0p_1$ & \ref{def:MI-primes} & \texttt{Data.levelPrime}（欄）、\lean{AdmissibleData.M} \\
+$\pi_M$ & $\pi_M\bar\pi_M = M$（$\pi_M \in \mathcal{O}_K$） & \ref{def:MI-primes} & \lean{AdmissibleData.piM}（構造体の欄は、共役の \texttt{piMBar} $= \bar\pi_M$） \\
 $p_N$、$p_N^-$ & $p_N \equiv 1 \bmod q_2^2$、$\log p_N^- \le \log p_N \le \log p_N^- + \sqrt{\log b}$、$p_N^- = \bar{w}^{\,m}(M\,\mathrm{rd}_E/2\pi)^{m-1}b^{-15/2}$ & \ref{def:MI-primes} & \texttt{Data.N}（欄） \\
 $\pi_N$、$P_N$ & $\pi_N\bar\pi_N = p_N$、$P_N = \{w : w \mid \pi_N\}$ & \ref{def:MI-primes} & \texttt{Data.piN}（欄）、\lean{gluedPairLiftWeightSum} \\
 $i(p)$ & $i(p) = 1$（$p = p_0$）、$0$（それ以外） & \ref{def:MI-primes} & \lean{Selmer.offPrimeLevelIndex} \\
 $\mathcal{P}_{\mathrm{ns}}$ & $\{p : p < x_1,\ \chi_K(p) \ne 1\}$（小さい非分裂の素数） & \ref{def:primenumbers} & \lean{mem_smallNonsplitPrimes_iff_isSmallNonsplit} \\
-例外の素数 & $\chi_K(p) = -1$、$p \not\equiv \pm1 \bmod m$、$o_0(p)$ が奇数、$o_0(p) \le \lceil\log_pm\rceil$ & \ref{def:exceptional} & \lean{Data.IsExceptional} \\
+例外の素数 & $\chi_K(p) = -1$、$p \not\equiv \pm1 \bmod m$、$o_0(p)$ が奇数、$o_0(p) \le \lceil\log_pm\rceil$ & \ref{def:exceptional} & \lean{AdmissibleData.IsExceptional} \\
 $S_M$、$S_{\mathrm{crys}}$ など & 良いひねりの費用の出る、素数の六つの有限集合 & \ref{def:C-kinds} & \\
 \end{symtable}
 
 \paragraph{空間と群}\leavevmode\par\nopagebreak
 \begin{symtable}
-$X_j$ & $E^{n_j}$。標準のエルミート形式（定値）。上の列 $X_0 \to \cdots \to X_m$ & \ref{sub:def:forms} & \lean{Data.X} \\
-$Y_j$ & 階数 $r + jt$、符号 $(r + jt - \nu_j, \nu_j)$。下の列 $Y_0 \to \cdots \to Y_m$ & \ref{def:MI-spaces} & \lean{Data.Y}、\lean{Data.spaceY} \\
+$X_j$ & $E^{n_j}$。標準のエルミート形式（定値）。上の列 $X_0 \to \cdots \to X_m$ & \ref{sub:def:forms} & \lean{AdmissibleData.X} \\
+$Y_j$ & 階数 $r + jt$、符号 $(r + jt - \nu_j, \nu_j)$。下の列 $Y_0 \to \cdots \to Y_m$ & \ref{def:MI-spaces} & \lean{AdmissibleData.Y}、\lean{AdmissibleData.spaceY} \\
 $\Gamma_j$、$G_j$ & $\Gamma_j = U(X_j)(\mathbb{Q})$、$G_j = U(X_j)(\mathbb{A}_f)$ & \ref{sub:def:forms} & \\
 $\kappa_X$、$\ell_{\tau,i}(n)$ & ヤング図形（列の高さと本数）。行の長さ $\ell_{\tau,i}(n) = \sum_{i < h < n}\kappa_{X,\tau}(h)$。高さ $1$ の列 $\kappa_{X,\tau}(1)$ が長い行、高さ $k$ の列 $\kappa_{X,\tau}(k)$ が短い行（行と列の辞書は解釈~\ref{int:MI-young-dict}） & \ref{sub:def:forms} & \lean{SchurModule.columnCountAt} \\
 $V_j$（ワイル加群） & 重さ $(\kappa_X, e_j)$ のワイル加群 $\mathbb{C}^{I_j}$、グラム行列 $\mathsf{G}_j$ & \ref{sub:def:forms} & \\
 $W_j$、$V_j$（補助の空間） & 下界の証明の補助の空間（$\dim W_j = r$、$\dim V_j = r + t$） & \ref{def:C-auxspaces} & \lean{x} \\
 $K_j$ & レベル：整、$\pi_M$ の上で $\equiv 1$、最後の行 $\equiv (0, \dots, 0, 1) \bmod \pi_N$ & \ref{def:forms} & \lean{levelX} \\
 $\bar{\mathsf G}$ & $\prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)$ & \ref{def:target} & \\
-$e_0$、$\tilde{e}_0$ & 良い型の中心の冪等元。$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ & \ref{def:target} & \lean{Data.e₀} \\
+$e_0$、$\tilde{e}_0$ & 良い型の中心の冪等元。$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ & \ref{def:target} & \lean{AdmissibleData.e₀} \\
 $\mathrm{Tw}$、$\mathrm{Tw}^{(m)}$、$q_\psi$ & ひねりの集合、$m$ 重のひねりの集合、導手のノルム & \ref{def:C-twists} & \lean{ClassField.Twist}、\lean{MFoldTwist} \\
 \end{symtable}
 
@@ -8303,10 +8303,10 @@ $\|\xi\|_{\iota,g}$ & ゲージ $\max_I|(\rho_j(g_\iota^{-1})\iota(\xi))_I|_p$ &
 $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ & $\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,p, \iota, g)\}$ & \ref{def:forms} & \lean{integralRamified} \\
 $\mathcal{A}^{\mathrm{pr}}(Y_0)$ & $U(Y_0)(\mathbb{A})$ の上の、型 $\varsigma$、レベル $K^{\mathrm{pr}}$ の保型形式 & \ref{def:target} & \lean{PrincipalForm} \\
 $\mathcal{T}$、$\mathrm{dim}$ & $\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)$、$\mathrm{dim} = \dim_{\mathbb{C}}\mathcal{T}$ & \ref{def:target} & \lean{targetDim} \\
-$\mathcal{P}_{g,t}$、$\mathcal{P}$ & ポアンカレ写像 $\mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)$。$\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ & \ref{def:poincare} & \lean{poincareAt}、\lean{Data.poincare} \\
+$\mathcal{P}_{g,t}$、$\mathcal{P}$ & ポアンカレ写像 $\mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)$。$\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ & \ref{def:poincare} & \lean{poincareAt}、\lean{AdmissibleData.poincare} \\
 $c_{\mathrm{ss}}$ & シーソーのスケール（$\in \mathbb{C}^\times$） & \ref{def:css} & \lean{IsSeesawScale} \\
 $s\mathfrak{p}$ & $s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$、$\mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}$ & \ref{def:maps} & \lean{projectedPoincareAt} \\
-$\Theta_1$ & 下の反復持ち上げ $\mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ & \ref{def:lower} & \lean{Data.lowerChain}、\lean{Data.Θ} \\
+$\Theta_1$ & 下の反復持ち上げ $\mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ & \ref{def:lower} & \lean{AdmissibleData.lowerChain}、\lean{AdmissibleData.Θ} \\
 $\|\eta\|_{2,\sigma}$ & 二乗和のノルム $\sum_c\mu_c\|\sigma(\eta(h_c))\|^2$ の平方根 & \ref{def:norms} & \lean{LevelPlaces.LevelForm.normSqAt} \\
 $Z(\psi)$ & 持ち上げの体積 $\det(\Theta_\psi^*\Theta_\psi)$ & \ref{def:C-volume} & \lean{TwistedLattice.volume} \\
 $F(\psi)$ & 体積の逆数（正規化した逆体積）。$F(\psi)\,Z(\psi) = F(1)\,Z(1)$ となるように式で作る & \ref{def:C-F} & \lean{normalizedChainVolumeReciprocal} \\
@@ -8328,8 +8328,8 @@ $R_q(y)$ & $\sum_{n \le y}\lambda_q(n)(1/n - 1/y) - \log y/\varphi(q) - c_q$（�
 超過 & $\#\Phi_a\cdot m(s_\infty(a) - s_{\mathrm{main}})$ & \ref{sec:accounts} & \\
 $s_p(y, \tau)$ & $v_p\sum_{e \in I_p}(y/p^e - w(u(-p^e)\tau))_+$ & \ref{def:primenumbers} & \lean{gain} \\
 $\mathrm{fin}_p$ & $\sum_{\tau \in \Phi}s_p(w(\tau), \tau)$（素数の和の、$p$ での項。短い行だけ）。有限集合 $T$ で $\sum_{p \in T}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（$x_1$ 未満の素数を全部含めば等号） & \ref{lem:C-G} & \lean{gain} \\
-$\mathrm{gain}_p$ & $m(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau))$（利得） & \ref{def:primenumbers} & \lean{Data.gain} \\
-$\mathrm{err}_p$ & 素数の種類ごとの損 & \ref{def:primenumbers}、\ref{def:Ab-kinds} & \lean{Data.allowedLoss} \\
+$\mathrm{gain}_p$ & $m(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau))$（利得） & \ref{def:primenumbers} & \lean{AdmissibleData.gain} \\
+$\mathrm{err}_p$ & 素数の種類ごとの損 & \ref{def:primenumbers}、\ref{def:Ab-kinds} & \lean{AdmissibleData.allowedLoss} \\
 $g_p$ & $\lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor$（割り切れる指数） & \ref{def:primenumbers} & \lean{gainExponent} \\
 $G$、$\hat{G}$ & $G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$、$\hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p$ & \ref{sec:MI-notation} & \\
 $\ell$ & 長さの上界 $\mathrm{main} - m\,\mathrm{rem} + 2G + \varepsilon$ & \ref{sec:MI-notation} & \\
@@ -8343,12 +8343,12 @@ $r_p$ & $4v_p(p_{i(p)} - 1) + 2^{-p}$ & \ref{def:C-localexp} & \lean{GoodTwists.
 
 \paragraph{誤差と定数}\leavevmode\par\nopagebreak
 \begin{symtable}
-$u$（誤差の単位） & $u = f\,a\,(\log b)^3$ & \ref{sec:MI-notation} & \lean{Data.errorUnit} \\
+$u$（誤差の単位） & $u = f\,a\,(\log b)^3$ & \ref{sec:MI-notation} & \lean{AdmissibleData.errorUnit} \\
 $L$ & $L = u\log b$ & \ref{sec:MI-notation} & \\
 $\mathcal{B}$ & $u/(mk)$ & \ref{def:C-errors} & \lean{projectionDenominatorLogBudget} \\
 $\varepsilon$ & $\log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$ & \ref{sec:MI-check} & \lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor} \\
 $I_0$、$\delta$ & $I_0 = \tfrac52(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}})\,u$、$\delta = \mathrm{dim}\,I_0$ & \ref{sec:MI-check} & \\
-$\varepsilon_{\mathrm{sp}}$ & 張ることの誤差 $\max(b^{-6} + 4b^{-4},\ (1 + 4b^{-4})/(1 - b^{-4}) - 1)$ & \ref{def:B-error} & \lean{Data.poincareSpanningError} \\
+$\varepsilon_{\mathrm{sp}}$ & 張ることの誤差 $\max(b^{-6} + 4b^{-4},\ (1 + 4b^{-4})/(1 - b^{-4}) - 1)$ & \ref{def:B-error} & \lean{AdmissibleData.poincareSpanningError} \\
 $E_{\mathrm{pair}}$、$E_{\mathrm{lift}}$、$E_{\mathrm{scal}}$ & 主な組一つ、持ち上げ一本、全体のスカラーの、誤差 & \ref{def:C-errors} & \lean{mainPairInverseRatioLogError}、\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound} \\
 $b_{\mathrm{aux}}$、$b_\gamma$ & $x^{99} + x^{202}b^2$、$2m^2t\,x_1$ & \ref{def:C-errors} & \lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqLogBound} \\
 $\mathrm{Main}$、$\mathrm{Rem}$、$\mathrm{Err}$、$\mathrm{Err}_p$ & 抽象的な形の量。当てはめると $\mathrm{Main} = \mathrm{main}$、$\mathrm{Rem} = m\cdot\mathrm{rem}$、$\mathrm{Err} + \sum_p\mathrm{Err}_p\log p$ は $\mathrm{dim}\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$ 以下 & \ref{sec:MI-abstract}、\ref{sec:MI-application} & \lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family} \\
