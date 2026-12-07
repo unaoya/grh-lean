@@ -3586,6 +3586,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 前の案の `targetCarrierTracePolynomial`・`targetCarrierIntegral` は、上の形にすれば要らなくなる。残さない、と報告に書く。
 - 使う側の四つの定理（`exists_mul_thirdExchangeLeftSide_eq_carrierIntegral`、`exists_carrierIntegral_eq_mul_stdClassSum_of_targetParameter` ほか）の、書き直した主張を、報告に並べる（いまは `let P₀`・`let W`・`let cols`・`let labels` が残っている。消えた形を見せてほしい）。
 
+### 名前の直しの回の方針（2026-12-07。利用者の決定。候補の表は for-main/NAME_CANDIDATES_20261207.{md,tsv}。実施は、波（Data、Unused、DVR、大きいファイルの分割）が全部終わってから）
+
+1. **一つの回の範囲**：格子の宣言の、案の在る 9 件（`turnRatio` → `liftCharacterLValueRatio`、`lastPathLiftCoeff` → `chainLiftCoeff`、`gridLiftChar` → `stageLiftChar` など）と、解析的な数論の確かさ「低」22 件を、同じ回に入れる。「低」は、一件ずつ、文書役に相談してから。
+2. **`Chosen`・`Standard`／`std`・`Marked`**：D の当てはめの意味で使っている所だけ直す。数学の言葉としての `std`（標準の空間、標準の加法指標）は残す。まず、ファイルとフォルダの名前（候補の表の 3 節の 14 件）から。
+3. **`…Data` の構造体**：`AdmissibleData` は残す。小さいもの（`PlaceData`、`LValueData`、`DoubleLiftData` など）は、対象の名前に付け直す。`BesselSeriesData`（下に 1,704 宣言）は、この回では残す。
+4. **名前空間とフォルダのずれ（971）**：名前空間を、フォルダ（主題）に合わせる。宣言は動かさない。大きい組から一つずつ（`KeyTheorems/ChainVolume` の中の `ThetaLift.` 189 と `Exchange.` 116、保型形式の中の `UnitaryGroups.` 99、テータ関数の中の `CyclotomicTower.` 74）。よその主題の構造体に付く補題は、いまのまま。
+5. **`_spec`（888）**：この回の対象から外す。
+6. **式をそのまま名前にしない**：定義は、その量が何であるかを言う言葉を残す（`jetRowSize`、`tameCupExponent`、`chainSquaredNormExcess`）。式を並べた長い名前（`Nat.threeMulSqMulSuccSqAdd150MulSumSucc` の類）にはしない。定理は、主張の中身で付ける。
+7. **`matched`／`partner`／`datum`**：文書役が、意味の表の案を作る。名前の直しは、その後。
+8. **80 字を超える宣言（365）**：3 と 4 の結果を見てから。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
