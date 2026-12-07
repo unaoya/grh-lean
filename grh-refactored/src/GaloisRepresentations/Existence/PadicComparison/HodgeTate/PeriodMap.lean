@@ -5,6 +5,12 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
 public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.GaloisWeight
 public import GaloisRepresentations.Existence.PadicComparison.Primitive.ComparisonTheorem
 public import GaloisRepresentations.Existence.PadicComparison.Primitive.Periods
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TorsionTheories
 
 /-!
 # The period map for ℓ-adic cohomology on p-adic tests, and Hodge–Tate weights

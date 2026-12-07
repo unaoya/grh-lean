@@ -20,6 +20,7 @@ public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentativ
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.LastEntry.KloostermanSum
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLevelComparison
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Localization of the coset amplitudes

@@ -40,7 +40,6 @@ theorem card_classAut_dvd_card_reduceFamily_of_free
 split prime has trivial stabilisers when the squared rank bound holds. -/
 lemma classAut_eq_bot_of_le_levelOf_abovePrimeDividing
     {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
-    [Nontrivial (NumberField.InfinitePlace (P.E s))]
     {a : NumberField.RingOfIntegers (P.E s)} {p c : ℕ} [Fact p.Prime]
     (h_split : p ≡ 1 [MOD P.q₁ s * P.d])
     (h_norm : a * star a = p * c ∧ p.Coprime c)
@@ -56,7 +55,6 @@ lemma classAut_eq_bot_of_le_levelOf_abovePrimeDividing
 at the places above a specified prime, where the rank bound gives trivial stabilisers. -/
 lemma classAut_eq_bot_of_le_levelOf_twoPrimeDivisors
     {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
-    [Nontrivial (NumberField.InfinitePlace (P.E s))]
     {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ) (i : Fin 2)
     [Fact (p i).Prime] {c : ℕ} (h_split : p i ≡ 1 [MOD P.q₁ s * P.d])
     (h_norm : a * star a = p i * c ∧ (p i).Coprime c)
@@ -77,7 +75,6 @@ lemma classAut_eq_bot_of_le_levelOf_twoPrimeDivisors
 at a split prime in the family, and `r` is at least the ambient rank. -/
 lemma card_classAut_dvd_residueLinearGroupOrder_of_twoPrimeDivisors
     {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
-    [Nontrivial (NumberField.InfinitePlace (P.E s))]
     {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ) (i : Fin 2)
     [∀ j, Fact (p j).Prime] {c r : ℕ} (h_split : p i ≡ 1 [MOD P.q₁ s * P.d])
     (h_norm : a * star a = p i * c ∧ (p i).Coprime c)

@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import Representations.SchurModule.GLn.Branching.IntegralMap
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Periods of algebraic forms over a block subgroup as class sums via branching
@@ -249,7 +250,7 @@ lemma integral_algFormCoeff_blockEmb_eq_mul_inner
     {A : Matrix (WeylIndex ι κ₀) (WeylIndex X κ) ℂ}
     (hA : SpansBranchingMaps (fun _ : InfinitePlace E ↦ σ) e₀ e A)
     (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (ψ : AlgForm X κ e)
-    (x : V.Form (FormKernel.ofWeight V κ₀ e₀ hw)) (res : AlgForm ι κ₀ e₀) (c : ℂ)
+    (x : V.Form (FormKernel.ofWeight (s := s) κ₀ e₀ hw)) (res : AlgForm ι κ₀ e₀) (c : ℂ)
     (h_res : ∀ g : Gf E ι,
       c • res.val g = A *ᵥ ψ.val (UnitaryGroups.G.blockEmb hσ ((1, g), 1)).2) :
     ∫ g : UnitaryGroups.G E s, star (x.val g) * algFormCoeff 1 t ψ (UnitaryGroups.G.blockEmb hσ (g, 1))

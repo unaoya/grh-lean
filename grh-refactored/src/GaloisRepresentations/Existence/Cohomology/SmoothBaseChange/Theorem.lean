@@ -3,6 +3,14 @@ module
 public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.ConstantLineFormula
 public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
 public import GaloisRepresentations.Existence.PadicComparison.Duality.GoodPairs
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.ProjectiveLineFormula
+public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.TestLerayHirschBases
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TorsionTheories
 
 /-!
 # Charted varieties, and smooth base change from a valuation ring to its fraction field

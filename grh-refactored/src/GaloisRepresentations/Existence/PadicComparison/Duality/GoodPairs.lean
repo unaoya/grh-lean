@@ -1,7 +1,19 @@
 module
 
-public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.TiltedLineFormula
+public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.ProjectiveLineCriterion
+public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.TestLerayHirschBases
 public import GaloisRepresentations.Existence.PadicComparison.Duality.LineIntegration
+public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.ZeroLocusCohomology
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.ChernClass
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.KummerTateAction
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.ProjectiveLineFormula
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.SliceCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TorsionTheories
 
 /-!
 # Good pairs: excision, Thom retraction and Alexander duality for principal opens

@@ -2,6 +2,7 @@ module
 
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.Model
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
 
 /-!
 # Existence of PEL data at levels good at all safe places, with the form ξ and a Lagrangian
@@ -197,7 +198,7 @@ lemma exists_cmBase_restrict_ne {d : ℕ} {E : Type} [Field E] [NumberField E] [
     grind [mk_embedding, mk_eq_iff]
 
 /-- On integers, the map `𝓞 (QuadField d) → 𝓞 E` induced by the inclusion is the algebra map. -/
-private lemma mapRingHom_algebraMap_eq {d : ℕ} {E : Type} [Field E] [NumberField E]
+private lemma mapRingHom_algebraMap_eq {d : ℕ} {E : Type} [Field E]
     [HasQuadSubfield d E] :
     RingOfIntegers.mapRingHom (algebraMap (QuadField d) E) = algebraMap (𝓞 (QuadField d)) (𝓞 E) :=
   rfl
@@ -255,12 +256,13 @@ lemma ψf_xiForm_eq_one_of_torsionClass_eq_zero {E : Type} [Field E] [NumberFiel
     hξ _ h_int
 
 /-- A group of torsion vectors killed by `(s c - 1) (s + 1) ^ 2` has order prime to `s`. -/
-lemma coprime_card_of_le_torsionBySet {E : Type} [Field E] [NumberField E] {m : Type} [Fintype m]
+lemma coprime_card_of_le_torsionBySet {E : Type} [Field E] [NumberField E] {m : Type} [Finite m]
     {s : ℕ} {c : 𝓞 E} {T : AddSubgroup (AdelicTorsion E m)}
     (hT :
       T ≤ (Submodule.torsionBySet (𝓞 E) (AdelicTorsion E m)
           (span {(s * c - 1) * (s.succ : 𝓞 E) ^ 2})).toAddSubgroup) :
     s.Coprime (Nat.card T) := by
+  let _ : Fintype m := Fintype.ofFinite m
   -- The order of `T` divides a power of the norm of `κ`, and that norm is prime to `s`.
   set κ : 𝓞 E := (s * c - 1) * (s.succ : 𝓞 E) ^ 2 with hκ
   refine coprime_of_dvd fun p hp hps hpT ↦ ?_

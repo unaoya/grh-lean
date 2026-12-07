@@ -7,6 +7,7 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.OpenCongruenceLevels
 public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.ParahoricStructure
+public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-!
 # Hecke operators of GL_n at a finite place and local criteria for principal level
@@ -332,8 +333,9 @@ lemma exists_residueKer_eq_and_inv_mul_mem_localIntGL (hg : g ∈ basicDoubleCos
   rw [residueKer, Units.val_mul, map_residueOrZero_mul hg_int l.property.isIntMatrix, mulVecLin_mul,
     h_red, h_comap, LinearMap.ker_comp]
 
-omit [DecidableEq n] in
-lemma exists_card_eq_finrank : ∃ s : Finset n, #s = finrank (ResField w) U := by
+omit [Fintype n] [DecidableEq n] in
+lemma exists_card_eq_finrank [Finite n] : ∃ s : Finset n, #s = finrank (ResField w) U := by
+  let : Fintype n := Fintype.ofFinite n
   obtain ⟨s, -, hs⟩ := exists_subset_card_eq (U.finrank_le.trans_eq (finrank_pi _))
   exact ⟨s, hs⟩
 

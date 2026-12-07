@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import KeyTheorems.PoincareMap.NearIsometry
 public import KeyTheorems.PoincareMap.SecondMoment
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
@@ -61,11 +62,11 @@ theorem sum_hilbertSchmidtNorm_sq_le_of_residueGroupEquiv
     (L : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V)
     (h_blocks : S.HasAmplitudeBlocks (.comp ρ e.toMonoidHom) L)
     (h_bounds : S.HasBesselLocalBounds)
-    (h_unitary : ∀ s (x y : V), inner ℂ (ρ s x) (ρ s y) = inner ℂ x y) :
+    (hρ : ρ.IsUnitary) :
     ∑ s : Γ, hilbertSchmidtNorm (L.adjoint ∘ₗ ρ s ∘ₗ L) ^ 2 ≤
       secondMomentFactor S.b * S.mainSecondMoment := by
   refine le_of_eq_of_le (Eq.symm ?_)
-    (h_blocks.sum_hilbertSchmidtNorm_sq_le h_bounds (fun s x y ↦ h_unitary (e s) x y))
+    (h_blocks.sum_hilbertSchmidtNorm_sq_le h_bounds (hρ.comp e.toMonoidHom))
   exact Finset.sum_equiv e.toEquiv (by simp) (fun _ _ ↦ rfl)
 
 end PoincareMap.BesselSeriesData

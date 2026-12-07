@@ -96,13 +96,14 @@ the Weyl coordinates in the first columns. -/
 lemma Exchange.comp_eval_stackedDetProdCoords_eq_of_toPoly_eq
     {Φ A N L : Type} [Fintype Φ] [DecidableEq Φ]
     [Fintype A] [DecidableEq A] [Fintype N] [DecidableEq N]
-    [Fintype L] [DecidableEq L] {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
+    {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
     (κ : Φ → ℕ → ℕ) (order : A ⊕ N ≃ Fin r ⊕ L)
     (rows : ∀ τ, ι τ → Matrix A (Fin r ⊕ L) ℂ)
     {φ : ℂ →+* ℂ} {z : Φ × N × L → ℂ} {ξ : WeylIndex N κ → ℂ}
     (hξ : toPoly (fun _ : Φ ↦ N) κ ξ =
       MvPolynomial.map (φ.comp (eval z)) (inFirstCols (stackedDetProd order rows))) :
     φ ∘ eval z ∘ Exchange.stackedDetProdCoords κ order rows = ξ := by
+  classical
   simp [funext_iff, Exchange.stackedDetProdCoords, firstColsCoord, map_fockPairing,
     MvPolynomial.map_map, ← hξ]
 
@@ -112,7 +113,7 @@ The bound on the number of determinants extends the original norm bound. -/
 lemma Exchange.sqrt_weylNormSq_zsmul_comp_eval_stackedDetProdCoords_le
     {Φ A N L : Type} [Fintype Φ] [DecidableEq Φ]
     [Fintype A] [DecidableEq A] [Fintype N] [DecidableEq N]
-    [Fintype L] [DecidableEq L] {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
+    {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
     (κ : Φ → ℕ → ℕ) (order : A ⊕ N ≃ Fin r ⊕ L)
     (rows : ∀ τ, ι τ → Matrix A (Fin r ⊕ L) ℂ)
     (H : ℤ) (σ : ℂ ≃+* ℂ) (z : Φ × N × L → ℂ)
@@ -384,7 +385,7 @@ multiplies their norm bounds after evaluation of the remaining variables. -/
 lemma Exchange.hasWeightNormSqLeIf_stackedDetProd_of_factors
     {Φ A N L : Type} [Fintype Φ] [DecidableEq Φ]
     [Fintype A] [DecidableEq A] [Fintype N] [DecidableEq N]
-    [Fintype L] [DecidableEq L] {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
+    {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
     (order : A ⊕ N ≃ Fin r ⊕ L) (rows : ∀ τ, ι τ → Matrix A (Fin r ⊕ L) ℂ)
     (height : ∀ τ, ι τ → ℕ) (φ : ℂ →+* ℂ) (z : Φ × N × L → ℂ)
     {small : Prop} {B : ℝ}
@@ -405,7 +406,7 @@ and the norm bound from all factors. -/
 lemma Exchange.hasWeightNormSqLeIf_stackedDetProd_of_detIndex
     {Φ A N L : Type} [Fintype Φ] [DecidableEq Φ]
     [Fintype A] [DecidableEq A] [Fintype N] [DecidableEq N]
-    [Fintype L] [DecidableEq L] {p extra : ℕ}
+    {p extra : ℕ}
     (cols : Φ → ℕ → ℕ) (order : A ⊕ N ≃ Fin p ⊕ L)
     (rows : ∀ τ, DetIndex (fun h : Fin p ↦ cols τ h) extra → Matrix A (Fin p ⊕ L) ℂ)
     (φ : ℂ →+* ℂ) (z : Φ × N × L → ℂ) {small : Prop} {B : ℝ}

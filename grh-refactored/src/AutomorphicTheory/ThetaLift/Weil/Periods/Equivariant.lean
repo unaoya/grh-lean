@@ -202,6 +202,7 @@ lemma commute_shift_ratCoordMatrix_inclX (a : G E (1 : X → ℤˣ)) :
   simp [commute_iff_eq, ratCoordMatrix_inclX, shift, ← submatrix_map, fromBlocks_map,
     submatrix_mul_equiv, fromBlocks_multiply]
 
+omit [Fintype X] in
 /-- Conjugation by an element `r` of `R` keeps the property that the matrix of `u`, minus `1`,
 raises grades by at least `d`. -/
 lemma hasDegreeGe_conj {d : ℤ} {r u : G E ε} (hr : r ∈ Y.besselGroup)

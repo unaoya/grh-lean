@@ -343,8 +343,8 @@ namespace NumberFields
 
 open NumberField in
 /-- The conjugate of the image of an integer under an embedding of CM fields. -/
-abbrev conjugateIntegerMap {K E : Type} [Field K] [Field E] [NumberField K] [NumberField E]
-    [IsCMField K] [IsCMField E] [Algebra K E] (a : 𝓞 K) : 𝓞 E :=
+abbrev conjugateIntegerMap {K E : Type} [Field K] [Field E] [NumberField E]
+    [IsCMField E] [Algebra K E] (a : 𝓞 K) : 𝓞 E :=
   star (algebraMap (𝓞 K) (𝓞 E) a)
 
 open NumberField in

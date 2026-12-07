@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import AutomorphicTheory.AutomorphicForm.General.ShortForms
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-!
 # Short forms in an analytic level space
@@ -37,7 +38,7 @@ lemma span_isIntegralAndWeylNormSqLe_levelSpace
     (hM : Fintype.card n * Fintype.card (InfinitePlace E) +
       boxes κ (Fintype.card n) ≤ M)
     {B : ℝ} (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
-    Submodule.span ℂ {y : levelSpace (V.formRep (FormKernel.ofWeight V κ e h)) K |
+    Submodule.span ℂ {y : levelSpace (V.formRep (FormKernel.ofWeight (s := s) κ e h)) K |
       IsIntegralAndWeylNormSqLe B ((V.algFormEquiv h K).symm y).1} = ⊤ := by
   let equiv := V.algFormEquiv h K
   have h_alg := AutomorphicForm.span_isShort_eq_top (κ := κ) (e := e) h_free hN hM hB

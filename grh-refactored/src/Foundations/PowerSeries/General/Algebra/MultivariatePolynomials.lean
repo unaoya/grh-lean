@@ -90,7 +90,7 @@ open MvPolynomial Finset Finsupp Submodule Ideal
 
 /-- If `p` vanishes to order `d` at the point `w`, then after translating `w` to the origin the
 coefficients of `p` of degree below `d` are zero. -/
-lemma FormalSeries.coeff_translate_eq_zero_of_mem_vanishingIdeal_pow {K ι : Type} [Field K] [Fintype ι]
+lemma FormalSeries.coeff_translate_eq_zero_of_mem_vanishingIdeal_pow {K ι : Type} [Field K]
     {w : ι → K} {d : ℕ} {p : MvPolynomial ι K} (hp : p ∈ vanishingIdeal K {w} ^ d) {γ : ι →₀ ℕ}
     (hγ : γ.degree < d) : (bind₁ (X + C ∘ w) p).coeff γ = 0 := by
   let T : MvPolynomial ι K →ₐ[K] MvPolynomial ι K := bind₁ (X + C ∘ w)
@@ -103,7 +103,7 @@ lemma FormalSeries.coeff_translate_eq_zero_of_mem_vanishingIdeal_pow {K ι : Typ
 
 /-- If the polynomials `φ u` vanish at the point `w`, the product `∏ φ u ^ γ u` vanishes at `w` to
 every order `d ≤ |γ|`. -/
-lemma FormalSeries.bind₁_monomial_mem_vanishingIdeal_pow {K ι : Type} [Field K] [Fintype ι] {w : ι → K}
+lemma FormalSeries.bind₁_monomial_mem_vanishingIdeal_pow {K ι : Type} [Field K] {w : ι → K}
     {φ : ι → MvPolynomial ι K} (hφ : ∀ u : ι, eval w (φ u) = 0) {d : ℕ} {γ : ι →₀ ℕ}
     (hγ : d ≤ γ.degree) : bind₁ φ (monomial γ 1) ∈ vanishingIdeal K {w} ^ d := by
   classical
@@ -113,11 +113,11 @@ lemma FormalSeries.bind₁_monomial_mem_vanishingIdeal_pow {K ι : Type} [Field 
   exact le_comap_pow _ d (pow_right_mono h_vars d h_mem)
 
 /-- The polynomial of the prescribed jet at one point, in the original coordinates. -/
-noncomputable def FormalSeries.localJetPolynomial {K ι : Type} [Field K] [Fintype ι]
+noncomputable def FormalSeries.localJetPolynomial {K ι : Type} [Field K]
     (z : ι → K) {Γ : Finset (ι →₀ ℕ)} (y : Γ → K) : MvPolynomial ι K :=
   bind₁ (X + C ∘ (-z)) (∑ γ : Γ, monomial γ (y γ))
 
-private lemma FormalSeries.coeff_translate_eq_of_sub_mem_jet {K ι : Type} [Field K] [Fintype ι]
+private lemma FormalSeries.coeff_translate_eq_of_sub_mem_jet {K ι : Type} [Field K]
     {z : ι → K} {d : ℕ} {Γ : Finset (ι →₀ ℕ)} {y : Γ → K} {p : MvPolynomial ι K}
     (hp : p - localJetPolynomial z y ∈ vanishingIdeal K {z} ^ d)
     (γ : Γ) (hγ : γ.val.degree < d) : (bind₁ (X + C ∘ z) p).coeff γ = y γ := by
@@ -127,10 +127,11 @@ private lemma FormalSeries.coeff_translate_eq_of_sub_mem_jet {K ι : Type} [Fiel
 
 /-- Chinese remainder theorem for jets: at finitely many distinct points `z t`, the coefficients
 of degree below `d` after translation to the origin can be prescribed arbitrarily. -/
-lemma FormalSeries.exists_forall_coeff_translate_eq {K ι S : Type} [Field K] [Fintype ι] [Fintype S]
+lemma FormalSeries.exists_forall_coeff_translate_eq {K ι S : Type} [Field K] [Finite ι] [Finite S]
     {z : S → ι → K} (hz_inj : z.Injective) {d : ℕ} {Γ : Finset (ι →₀ ℕ)}
     (hΓ : ∀ γ ∈ Γ, γ.degree < d) (y : S × Γ → K) :
     ∃ p : MvPolynomial ι K, ∀ (t : S) (γ : Γ), (bind₁ (X + C ∘ z t) p).coeff γ = y (t, γ) := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   have h_ideal_inj : Function.Injective fun w : ι → K ↦ vanishingIdeal K {w} := fun w w' h_eq ↦ by
     funext u
@@ -148,7 +149,7 @@ lemma FormalSeries.mem_of_forall_monomial_mem {K ι : Type} [Field K] {N : Submo
   exact N.sum_mem fun α hα ↦ by simpa [smul_monomial] using N.smul_mem _ (h_monomial α hα)
 
 /-- Comparing exponents by a monotone real function is well founded (Dickson's lemma). -/
-lemma FormalSeries.wellFounded_lt_of_monotone_finsupp {ι : Type} [Fintype ι] {c : (ι →₀ ℕ) → ℝ}
+lemma FormalSeries.wellFounded_lt_of_monotone_finsupp {ι : Type} [Finite ι] {c : (ι →₀ ℕ) → ℝ}
     (hc : Monotone c) : WellFounded fun α β : ι →₀ ℕ ↦ c α < c β := by
   let e : (fun α β : ι →₀ ℕ ↦ α ≤ β) →r fun α β : ι →₀ ℕ ↦ c α ≤ c β := ⟨id, fun h_le ↦ hc h_le⟩
   have h_wqo : WellQuasiOrdered fun α β : ι →₀ ℕ ↦ c α ≤ c β :=
@@ -159,7 +160,7 @@ lemma FormalSeries.wellFounded_lt_of_monotone_finsupp {ι : Type} [Fintype ι] {
 the monomials of `g u` cost less than `1`. If a submodule `N` contains the products
 `X ^ α * ψ ^ γ` with `α < κ` and `|γ| + cost α ≤ r`, then it contains all the products with
 `|γ| + cost α ≤ r`. -/
-lemma FormalSeries.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K] [Fintype ι] {κ : ι → ℕ}
+lemma FormalSeries.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K] [Finite ι] {κ : ι → ℕ}
     (hκ : ∀ u : ι, 0 < κ u) {g : ι → MvPolynomial ι K}
     (hg : ∀ u : ι, ∀ α ∈ (g u).support, weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α < 1)
     {N : Submodule K (MvPolynomial ι K)} {r : ℝ}
@@ -168,6 +169,7 @@ lemma FormalSeries.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K]
       monomial α 1 * bind₁ (fun u : ι ↦ X u ^ κ u - g u) (monomial γ 1) ∈ N)
     (α γ : ι →₀ ℕ) (h_le : γ.degree + weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α ≤ r) :
     monomial α 1 * bind₁ (fun u : ι ↦ X u ^ κ u - g u) (monomial γ 1) ∈ N := by
+  let : Fintype ι := Fintype.ofFinite ι
   set cost : (ι →₀ ℕ) →+ ℝ := weight (fun u : ι ↦ (κ u : ℝ))⁻¹ with h_cost
   have h_mono : Monotone cost := fun α β h_exp ↦ by
     simp only [h_cost, weight_eq_sum, nsmul_eq_mul, Pi.inv_apply]
@@ -196,12 +198,12 @@ lemma FormalSeries.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K]
   simpa [b, ← mul_assoc] using ih (δ + β) h_lt γ (by linarith)
 
 /-- The largest weight of the monomials in the support of a nonzero polynomial. -/
-noncomputable def FormalSeries.maximumMonomialWeight {K ι : Type} [Field K] [Fintype ι]
+noncomputable def FormalSeries.maximumMonomialWeight {K ι : Type} [Field K]
     (κ : ι → ℕ) (f : MvPolynomial ι K) (hf : f ≠ 0) : ℝ :=
   f.support.sup' (support_nonempty.2 hf) (weight (fun u : ι ↦ (κ u : ℝ))⁻¹)
 
 /-- A bound on the heaviest monomial is equivalent to a bound attained in the support. -/
-lemma FormalSeries.le_maximumMonomialWeight {K ι : Type} [Field K] [Fintype ι]
+lemma FormalSeries.le_maximumMonomialWeight {K ι : Type} [Field K]
     {κ : ι → ℕ} {f : MvPolynomial ι K} (hf : f ≠ 0) {d : ℝ} :
     d ≤ maximumMonomialWeight κ f hf ↔ ∃ α ∈ f.support, d ≤ weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α :=
   Finset.le_sup'_iff (support_nonempty.2 hf)
@@ -417,9 +419,10 @@ open IsLocalization.Away IsLocalRing MvPolynomial Algebra Localization PreSubmer
 a root) and `p i` finitely many polynomials in the variables `X i` with all coefficients in the
 maximal ideal. Then the system `x i = p i (x)` has a solution `x` in `A`. -/
 lemma FormalSeries.Variety.IsAbsIntegrallyClosedLocal.multivariate_hensel {A : Type*} [CommRing A]
-    [IsAbsIntegrallyClosedLocal A] {ι : Type} [Fintype ι] {p : ι → MvPolynomial ι A}
+    [IsAbsIntegrallyClosedLocal A] {ι : Type} [Finite ι] {p : ι → MvPolynomial ι A}
     (hp : ∀ (i : ι) (m : ι →₀ ℕ), (p i).coeff m ∈ maximalIdeal A) :
     ∃ x : ι → A, ∀ i : ι, x i = aeval x (p i) := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   -- The algebra `A[X] / (X - p)` with the Jacobian inverted is étale over `A`.
   let Q := MvPolynomial ι A ⧸ Ideal.span (Set.range (X - p))

@@ -10,7 +10,7 @@
 <p>二つの入力から、片側の評価を出す。まず、整数の点での評価（命題 <a class="ref" href="#prop:int">3.4.3</a>）を出し、それを、実数での評価（定理 <a class="ref" href="#thm:onesided">3.4.5</a>）に移す。整数の段は、無くせない：許容されるデータのスケール <span class="math inline">\(x\)</span> は整数で（定義 <a class="ref" href="sec-setting-data.html#def:scales">2.1.4</a>。Lean の欄 <code>natX</code>）、主不等式はデータごとの主張なので、そこから評価が出るのは、整数の点 <span class="math inline">\(x\)</span> での <span class="math inline">\(R_{d,q_0}(x)\)</span> だけである。実数 <span class="math inline">\(y\)</span> には、<span class="math inline">\(x=\lfloor y\rfloor\)</span> と取って、次の床の評価で移る。</p>
 <div class="env thm" data-num="3.4.1" id="lem:floor"><p class="env-head"><span class="env-name">補題 3.4.1</span><span class="env-title">（床の評価：整数部分との差）</span></p>
 <p><span class="anchor" id="rem:plan-floor"></span></p>
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/LegendrePrimeSum.lean#L106"><code>remainder_sub_remainder_floor_le</code></a><br>Lean の場所：<span class="src">NumberTheory/DirichletL/LegendrePrimeSum.lean:108</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/DirichletL/LegendrePrimeSum.lean#L106"><code>remainder_sub_remainder_floor_le</code></a><br>Lean の場所：<span class="src">NumberTheory/DirichletL/LegendrePrimeSum.lean:106</span></p>
 <p><span class="math inline">\(d\)</span> を素数、<span class="math inline">\(q\)</span> を正の整数、<span class="math inline">\(y\ge1\)</span> を実数とする。このとき <span class="math display">\[-\frac{y-\lfloor y\rfloor}{\varphi(q)\,\lfloor y\rfloor} \le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor) \le \frac{12\,(y-\lfloor y\rfloor)}{y}.\]</span></p>
 </div>
 <div class="env ex" data-num="3.4.2"><p class="env-head"><span class="env-name">注意 3.4.2</span><span class="env-title">（素性）</span></p>
@@ -18,7 +18,7 @@
 </div>
 <div class="env thm" data-num="3.4.3"><p class="env-head"><span class="env-name">命題 3.4.3</span><span class="env-title">（整数の点での、剰余の上からの評価）</span></p>
 <p><span class="anchor" id="prop:int"></span></p>
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Endgame/OneSidedBound.lean#L149"><code>CyclotomicTower.Parameters.eventually_remainder_natCast_le</code></a><br>Lean の場所：<span class="src">MainProof/Endgame/OneSidedBound.lean:151</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Endgame/OneSidedBound.lean#L150"><code>CyclotomicTower.Parameters.eventually_remainder_natCast_le</code></a><br>Lean の場所：<span class="src">MainProof/Endgame/OneSidedBound.lean:150</span></p>
 <p>パラメータ <span class="math inline">\(P\)</span> と、<span class="math inline">\(0&lt;\delta&lt;1/100\)</span> の実数 <span class="math inline">\(\delta\)</span> を固定する。十分大きいどの <span class="math inline">\(x\in\mathbb{N}\)</span> でも <span class="math display">\[R_{d,q_0}(x) \le \bigl(32\varphi(q_0)+1\bigr)\,x^{-1/2+6\delta}.\]</span></p>
 </div>
 <div class="env ex" data-num="3.4.4" id="rem:four-numbers"><p class="env-head"><span class="env-name">解釈 3.4.4</span><span class="env-title">（四つの数 <span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(m\)</span> は、主不等式より後で、どう効くか）</span></p>
@@ -42,7 +42,7 @@
 </div>
 <div class="env thm" data-num="3.4.5" id="thm:onesided"><p class="env-head"><span class="env-name">定理 3.4.5</span><span class="env-title">（片側の評価）</span></p>
 <p><span class="anchor" id="rem:plan-onesided"></span></p>
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Endgame/OneSidedBound.lean#L252"><code>LegendrePrimeSum.eventually_remainder_le_rpow</code></a><br>Lean の場所：<span class="src">MainProof/Endgame/OneSidedBound.lean:255</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Endgame/OneSidedBound.lean#L253"><code>LegendrePrimeSum.eventually_remainder_le_rpow</code></a><br>Lean の場所：<span class="src">MainProof/Endgame/OneSidedBound.lean:253</span></p>
 <p><span class="math inline">\(q_0\)</span> を <span class="math inline">\(1680\)</span> の正の倍数、<span class="math inline">\(d \equiv q_0/2 - 1 \pmod{q_0}\)</span> を素数、<span class="math inline">\(\varepsilon &gt; 0\)</span> とする。十分大きいどの実数 <span class="math inline">\(y\)</span> でも <span class="math display">\[R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.\]</span></p>
 </div>
 <div class="env ex" data-num="3.4.6" id="int:exponent-half"><p class="env-head"><span class="env-name">解釈 3.4.6</span><span class="env-title">（指数 <span class="math inline">\(-1/2\)</span> の出どころ）</span></p>

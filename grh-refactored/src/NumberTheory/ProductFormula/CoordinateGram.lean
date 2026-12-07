@@ -22,7 +22,7 @@ open scoped NNReal
 
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 variable {I : Type} [Fintype I] [DecidableEq I]
-variable {J J' : Type*} [Fintype J] [Fintype J']
+variable {J J' : Type*}
 
 omit [DecidableEq I] in
 private lemma sum_smul_mem_coordinateLattice {K : Type*} (μ : PrimePadicIso) (d : H →ₗ[ℂ] K → ℂ)
@@ -37,9 +37,10 @@ private lemma sum_smul_mem_coordinateLattice {K : Type*} (μ : PrimePadicIso) (d
 open Finset
 
 /-- A sufficiently high power of the prime clears all coordinates of one vector. -/
-private lemma exists_smul_mem_coordinateLattice (ι : PrimePadicIso)
+private lemma exists_smul_mem_coordinateLattice [Finite J] (ι : PrimePadicIso)
     (c : H →ₗ[ℂ] J → ℂ) (x : H) :
     ∃ a : ℂ, a ≠ 0 ∧ a • x ∈ coordinateLattice ι c := by
+  let : Fintype J := Fintype.ofFinite J
   let q : ℂ := (ι.prime : ℕ)
   let R : ℝ≥0 := univ.sup fun j ↦ ‖ι.iso (c x j)‖₊
   have hR : 0 < (R : ℝ) + 1 := by positivity
@@ -54,11 +55,10 @@ private lemma exists_smul_mem_coordinateLattice (ι : PrimePadicIso)
   calc _ ≤ ‖ι.iso q‖ ^ n * ((R : ℝ) + 1) := mul_le_mul_of_nonneg_left h_le (by positivity)
     _ ≤ 1 := (mul_lt_mul_of_pos_right hn hR).le.trans_eq (inv_mul_cancel₀ hR.ne')
 
-omit [Fintype J] in
 /-- If the pairing is bounded by one on the coordinate lattices, a vector with zero right-hand
 coordinates must be zero. Otherwise its inner product with a scaled version of itself can
 be made arbitrarily large by rescaling within the kernel. -/
-private lemma injective_coordinate_of_integral_pairing (ι : PrimePadicIso)
+private lemma injective_coordinate_of_integral_pairing [Finite J'] (ι : PrimePadicIso)
     (c : H →ₗ[ℂ] J → ℂ) (c' : H →ₗ[ℂ] J' → ℂ)
     (h_inner : ∀ u ∈ coordinateLattice ι.conj c', ∀ v ∈ coordinateLattice ι c,
       ‖ι.iso (inner ℂ u v)‖ ≤ 1) :
@@ -85,8 +85,7 @@ private lemma injective_coordinate_of_integral_pairing (ι : PrimePadicIso)
     norm_pos_iff.2 ((map_ne_zero ι.iso).2 (Nat.cast_ne_zero.2 ι.prime.prop.ne_zero))
   exact (not_lt_of_ge h) (one_lt_inv_iff₀.2 ⟨hq, ι.norm_iso_prime_lt_one⟩)
 
-omit [Fintype J'] in
-private lemma injective_conjCoordinate_of_integral_pairing (ι : PrimePadicIso)
+private lemma injective_conjCoordinate_of_integral_pairing [Finite J] (ι : PrimePadicIso)
     (c : H →ₗ[ℂ] J → ℂ) (c' : H →ₗ[ℂ] J' → ℂ)
     (h_inner : ∀ u ∈ coordinateLattice ι.conj c', ∀ v ∈ coordinateLattice ι c,
       ‖ι.iso (inner ℂ u v)‖ ≤ 1) :
@@ -97,6 +96,7 @@ private lemma injective_conjCoordinate_of_integral_pairing (ι : PrimePadicIso)
   rw [ι.conj_snd_apply, inner_conj_symm]
   exact h_inner u hu v hv
 
+variable [Fintype J] [Fintype J'] in
 /-- The Gram determinant is bounded by the product of the full-family minor norms
 in coordinates at an embedding and its conjugate. The local pairing is integral
 on the two coordinate lattices. -/

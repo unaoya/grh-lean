@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import NumberTheory.NumberFields.General.NumberTheory.PrimePowerRootNorms
 public import NumberTheory.NumberFields.ClassField.Places.ProfiniteGalois
 public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
@@ -243,7 +244,10 @@ lemma norm_smul_Cp (x : ℂ_[p]) : ‖g • x‖ = ‖x‖ := by simpa using dis
 
 variable {p : ℕ} [ThePrime p] (g : Gp p) (x : OC)
 
-instance : MulSemiringAction (Gp p) OC := (IsInvariantSubring.mk (by simp)).toMulSemiringAction
+instance : MulSemiringAction (Gp p) OC :=
+  (IsInvariantSubring.mk (S := (PadicComplexInt p).toSubring) (by
+    intro g y hy
+    simpa using hy)).toMulSemiringAction
 
 @[simp]
 lemma OC.coe_smul : (g • x).val = g • x := rfl
@@ -254,10 +258,10 @@ lemma OC.exists_dvd_pow {s t : OC} (hs_nonunit : ¬IsUnit s) (ht_ne_zero : t ≠
     ∃ n : ℕ, t ∣ s ^ n := by
   -- `‖s‖ < 1` and `0 < ‖t‖`, so `‖s‖ ^ n < ‖t‖` for some `n`
   have hs_lt : ‖s.val‖ < 1 := by
-    simpa [isUnit_iff_dvd_one, valRingCp.dvd_iff_norm_le] using hs_nonunit
+    simpa [isUnit_iff_dvd_one, PadicComplexInt.dvd_iff_norm_le] using hs_nonunit
   obtain ⟨n, hn⟩ : ∃ n : ℕ, ‖s.val‖ ^ n < ‖t.val‖ :=
     exists_pow_lt_of_lt_one (by simpa using ht_ne_zero) hs_lt
-  exact ⟨n, by simpa [valRingCp.dvd_iff_norm_le] using hn.le⟩
+  exact ⟨n, by simpa [PadicComplexInt.dvd_iff_norm_le] using hn.le⟩
 
 /-- `ℂ_p` is the localization `O_C[1/p]`. -/
 instance : Away (p : OC) ℂ_[p] := by
@@ -274,13 +278,13 @@ instance : IsAdicComplete (span {(p : OC)}) OC := by
   have h_ball (n : ℕ) : closedBall (0 : OC) (‖(p : ℂ_[p])‖ ^ n) =
       ((span {(p : OC)} ^ n : Ideal OC) : Set OC) := by
     ext z
-    simp [span_singleton_pow, mem_span_singleton, valRingCp.dvd_iff_norm_le]
+    simp [span_singleton_pow, mem_span_singleton, PadicComplexInt.dvd_iff_norm_le]
   have h_adic : IsAdic (span {(p : OC)}) := by
     refine IsTopologicalAddGroup.ext ⟨⟩ inferInstance ((nhds_basis_closedBall_pow
       (by simp [NeZero.ne]) (norm_p_lt_one (F := ℂ_[p]))).eq_of_same_basis ?_)
     simpa only [h_ball] using hasBasis_nhds_zero_adic (span {(p : OC)})
   -- `OC` is closed in the complete field `ℂ_p`.
-  exact h_adic.isAdicComplete_iff.mpr ⟨valRingCp.isClosed.completeSpace_coe, inferInstance⟩
+  exact h_adic.isAdicComplete_iff.mpr ⟨PadicComplexInt.isClosed.completeSpace_coe, inferInstance⟩
 
 /-- `O_C` is absolutely integrally closed: every monic polynomial of positive degree over `O_C`
 has a root in `O_C`. -/

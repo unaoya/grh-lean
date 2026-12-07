@@ -1,5 +1,7 @@
 module
 
+public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
+public import Representations.UnitaryGroups.Adelic.Unitary.StandardSpaces
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.RationalCoordinates
 public import Representations.DiscreteSeries.FlenstedJensen.KernelFixes
 public import Representations.UnitaryGroups.Adelic.Unitary.FiniteFrameGram
@@ -59,7 +61,7 @@ Part of a known construction: adelic points of unitary groups in rational coordi
 `Lib.Adelic.Unitary.WeakApproximation`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace DiscreteSeries.HCParam
 end DiscreteSeries.HCParam
@@ -161,18 +163,13 @@ string vector of weight `≥ 0` to itself plus a combination of string vectors o
 In the column `k` of such a vector, the entries in the rows `i` of weight at most that of `k` are
 those of the identity matrix. -/
 def besselGroup : Subgroup (G E ε) :=
-  Subgroup.comap V.ratCoordMatrix.toHomUnits <| agreeWithOneOn
-    (fun i k : ι ↦ (Y.indexEquiv.symm k).isRight ∧ 0 ≤ Y.gradeOf k ∧ Y.gradeOf i ≤ Y.gradeOf k)
-    (𝔸 E) <| by
-      -- Given a prescribed entry `(i, j)` and any `k`, one of `(i, k)` and `(k, j)` is prescribed:
-      -- `(k, j)` if the weight of `k` is at most that of `j`, and `(i, k)` otherwise.
-      intro i k j ⟨hj_string, hj_nonneg, hij⟩
-      obtain hkj | hjk := le_or_gt (Y.gradeOf k) (Y.gradeOf j)
-      · exact .inr ⟨hj_string, hj_nonneg, hkj⟩
-      · refine .inl ⟨?_, hj_nonneg.trans hjk.le, hij.trans hjk.le⟩
-        -- The weight of `k` is positive, while the vectors of `X` have weight `0`.
-        have hk_pos : 0 < Y.gradeOf k := hj_nonneg.trans_lt hjk
-        cases hk : Y.indexEquiv.symm k <;> simp_all
+  (partialUnitriangular (fun i ↦ -Y.gradeOf i)
+    (fun j ↦ (Y.indexEquiv.symm j).isRight ∧ 0 ≤ Y.gradeOf j) (by
+      intro i j hij hj
+      have hi : 0 < Y.gradeOf i := hj.2.trans_lt (neg_lt_neg_iff.mp hij)
+      obtain ⟨i | i, rfl⟩ := Y.indexEquiv.surjective i
+      · simp at hi
+      · exact ⟨by simp, hi.le⟩) (𝔸 E)).comap V.ratCoordMatrix.toHomUnits
 
 omit [Fintype X] in
 /-- An element `g` lies in the Bessel subgroup if and only if its matrix in rational coordinates
@@ -182,8 +179,11 @@ lemma mem_besselGroup {g : G E ε} :
     g ∈ Y.besselGroup ↔
       ∀ i k : ι, (Y.indexEquiv.symm k).isRight → 0 ≤ Y.gradeOf k → Y.gradeOf i ≤ Y.gradeOf k →
         V.ratCoordMatrix g i k = (1 : Matrix ι ι (𝔸 E)) i k := by
-  -- `gradeOf` is a local simp lemma, which would unfold the grades on one side only.
-  simp [besselGroup, -gradeOf]
+  constructor
+  · intro h i j hString hNonneg hGrade
+    exact h i j ⟨neg_le_neg hGrade, hString, hNonneg⟩
+  · intro h i j hj
+    exact h i j hj.2.1 hj.2.2 (neg_le_neg_iff.mp hj.1)
 
 /-- The rational points of U(V) that lie in the Bessel (Fourier–Jacobi) subgroup of the grading
 Y. -/
@@ -415,32 +415,42 @@ omit [Fintype X] in
 lemma gradeOf_stringReversal : ∀ i : ι, Y.gradeOf (Y.stringReversal i) = -Y.gradeOf i := by
   simp +arith [reindex_equiv Y.indexEquiv, stringReversal]
 
+omit [Fintype X] in
 /-- For the graded Gram matrix `Gr` over `E` with any constant `M`, a ring homomorphism
 `f : E →+* R` and a matrix `A` over `R`, the entry (i, p) of f(Gr) times `A` is
 f(Gr(i, σi)) · A(σi, p), where σ is the dual index `UnitaryGroups.Grading.stringReversal`. -/
 lemma map_gradedGram_mul_apply {R κ : Type} {M : E} [CommRing R] (f : E →+* R) (A : Matrix ι κ R) :
     ∀ (i : ι) (p : κ), ((gradedGram Y.indexEquiv M).map f * A) i p =
       f (gradedGram Y.indexEquiv M i (Y.stringReversal i)) * A (Y.stringReversal i) p := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   simp [gradedGram, mul_apply, reindex_equiv Y.indexEquiv, apply_ite f, ← Fin.rev_eq_iff,
     stringReversal, Matrix.one_apply]
 
+omit [Fintype X] in
 /-- The entry a of the row vector y J is y(σa) J(σa, a), with σ the dual index
 `UnitaryGroups.Grading.stringReversal`. -/
 lemma vecMul_J_apply (y : ι → 𝔸 E) :
     ∀ a : ι, (y ᵥ* V.J.map toAdele) a =
       y (Y.stringReversal a) * gradedGram Y.indexEquiv N (Y.stringReversal a) a := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- Column `a` of the Gram matrix has its only nonzero entry at the dual index.
   simp [Y.gram_eq, gradedGram, vecMul_apply_eq_sum, reindex_equiv Y.indexEquiv, apply_ite toAdele,
     stringReversal, Matrix.one_apply]
 
-@[simp]
+omit [Fintype X] in
+/-- Inverting the graded Gram matrix inverts its scalar entry. -/
 lemma J_inv_eq_gradedGram : V.J⁻¹ = gradedGram Y.indexEquiv N⁻¹ := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   rw [Y.gram_eq]
   refine inv_eq_left_inv ?_
   -- Blockwise: on the string both matrices are antidiagonal, with middle product (-N⁻¹) * (-N).
   simp [gradedGram, ← ext_iff, Matrix.mul_apply, reindex_equiv Y.indexEquiv, Matrix.one_apply]
   grind [Y.N_ne_zero_and_star_eq]
 
+omit [Fintype X] [Fintype X'] in
 /-- The entry (a, b) of the adjoint J⁻¹ yᴴ J' is the conjugate of the entry of y at the dual indices
 (σ'b, σa), times the entries J⁻¹(a, σa) and J'(σ'b, b). Here σ and σ' are the dual indices
 `UnitaryGroups.Grading.stringReversal` of `Y` and `Y'`. Both presentations have the same N. -/
@@ -455,6 +465,7 @@ lemma formAdjoint_apply (y : Matrix ι' ι (𝔸 E)) (a : ι) (b : ι') :
 
 /-! ### The Bessel subgroup and its projection to U(X) -/
 
+omit [Fintype X] in
 /-- g lies in `UnitaryGroups.Grading.besselGroup` if and only if its matrix agrees with the identity at every
 entry (i, k) such that weight(i) ≤ weight(k) and i or k is an index of the string. -/
 lemma mem_besselGroup_iff {g : G E ε} :
@@ -486,6 +497,7 @@ lemma mem_besselGroup_iff {g : G E ε} :
   suffices (V.ratCoordMatrix g - 1) i k = 0 by simpa [sub_eq_zero]
   grind [stringReversal, gradeOf_stringReversal]
 
+omit [Fintype X] in
 /-- The matrix of an element of `UnitaryGroups.Grading.besselGroup` in rational coordinates does not lower
 weights: its entry (i, k) is zero when weight(i) < weight(k). -/
 lemma hasDegreeGe_zero_of_mem_besselGroup {g : G E ε} (hg : g ∈ Y.besselGroup) :
@@ -781,11 +793,10 @@ end UnitaryGroups
 namespace UnitaryGroups.Grading
 
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
-  [DecidableEq ι'] [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+  [DecidableEq ι'] [DecidableEq X] [DecidableEq X']
   {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
   (Y : Grading V N X s) {Y' : Grading V' N X' (s - 1)}
 
-omit [Fintype X] [Fintype X'] in
 /-- For s' = s − 1, the map T = `UnitaryGroups.Grading.stringMap` lowers weights by at most 1. -/
 lemma hasDegreeGe_neg_one_stringMap : HasDegreeGe Y'.gradeOf Y.gradeOf (-1) (Y.stringMap Y') := by
   -- The only entries of T are between string vectors with the same number a, of weights
@@ -855,6 +866,10 @@ the map that kills `X` and the last string vector and moves each other string ve
 multiple of the next one. -/
 lemma formAdjoint_stringMap_mul_stringMap_eq_shift :
     V.formAdjoint V' (Y.stringMap Y') * Y.stringMap Y' = Y.shift := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
+  let _ : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
+    (Y'.indexEquiv.injective.comp Sum.inl_injective)
   -- `T` keeps the number of a string vector and `T†` raises it by one; the factors multiply.
   have h_factor (a b : ℕ) (hab : a = b + 1) :
       (if Odd s ↔ s < 2 * a + 1 then 1 else (Y.genericConst : E)) * (if 2 * a = s then -N else 1) *
@@ -882,6 +897,10 @@ lemma formAdjoint_stringMap_mul_stringMap_eq_shift :
 `T T†` is the shift `Y'.shift` of `Y'`. -/
 lemma stringMap_mul_formAdjoint_stringMap_eq_shift (hc : Y'.genericConst = Y.genericConst) :
     Y.stringMap Y' * V.formAdjoint V' (Y.stringMap Y') = Y'.shift := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
+  let _ : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
+    (Y'.indexEquiv.injective.comp Sum.inl_injective)
   -- `T†` raises the number of a string vector by one and `T` keeps it; the factors multiply.
   have h_factor (a b : ℕ) (hab : a = b + 1) (ha : a < s) :
       (if Odd s ↔ 2 * a + 1 < s then 1 else (Y.genericConst : E)) *
@@ -915,6 +934,46 @@ lemma formAdjoint_stringMap_mul_stringMap :
     (Y'.genericConst = Y.genericConst → Y.stringMap Y' * V.formAdjoint V' (Y.stringMap Y') =
       Y'.shift) :=
   ⟨Y.formAdjoint_stringMap_mul_stringMap_eq_shift, Y.stringMap_mul_formAdjoint_stringMap_eq_shift⟩
+
+end UnitaryGroups.Grading
+
+namespace UnitaryGroups.Grading
+
+open Space Matrix
+
+variable {E U ι : Type} [Field E] [CMType E] [DecidableEq U]
+  [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ} {V : Space E ι s}
+
+/-- In a grading with empty string, equality along `inclX` gives equality along the block
+embedding at every point. -/
+theorem forall_blockEmb_of_inclX [Fintype U] [V.IsStd] {N : E} (Y : Grading V N U 0) {β : Type*}
+    (f : UnitaryGroups.G E (1 : (U ⊕ Unit) → ℤˣ) → β) (F : UnitaryGroups.G E s → β)
+    (hσ : (1 : (U ⊕ Unit) → ℤˣ) ∘
+      ((Equiv.sumEmpty U (Fin 0)).symm.trans Y.indexEquiv).symm.sumCongr (.refl Unit) = Sum.elim s 1)
+    (hF : ∀ k : UnitaryGroups.G E (1 : U → ℤˣ), F (Y.inclX k) =
+      f (.blockEmb (e := .refl (U ⊕ Unit)) Sum.elim_one_one.symm (k, 1)))
+    (g : UnitaryGroups.G E s) : F g = f (UnitaryGroups.G.blockEmb hσ (g, 1)) := by
+  let basis := (Equiv.sumEmpty U (Fin 0)).symm.trans Y.indexEquiv
+  have hs : s = 1 := IsStd.signs_eq_one V
+  convert hF (.reindex basis.symm (by rw [hs]; rfl) g)
+  · apply V.isEmbedding_ratCoordMatrix.2
+    apply Matrix.ext
+    intro i j
+    obtain ⟨i | i, rfl⟩ := Y.indexEquiv.surjective i
+    · obtain ⟨j | j, rfl⟩ := Y.indexEquiv.surjective j
+      · simp [basis, gradedBlocks, ↓ratCoordMatrix_inclX, ratCoordMatrix_eq, IsStd.point_eq_one]
+      · exact Fin.elim0 j
+    · exact Fin.elim0 i
+  · exact UnitaryGroups.G.ext_adeleMatrix
+      (by simp [← ext_iff, UnitaryGroups.G.blockEmb, basis])
+
+/-- The rational Bessel subgroup of a grading with empty string is the rational subgroup. -/
+theorem ratBessel_eq_of_empty_string {N : E} (Y : Grading V N U 0) : Y.ratBessel = V.Γ := by
+  have h_noString (i : ι) : (Y.indexEquiv.symm i).isRight = false := by
+    cases Y.indexEquiv.symm i with
+    | inl i => rfl
+    | inr i => exact Fin.elim0 i
+  exact inf_eq_left.2 fun g _ ↦ by simp [mem_besselGroup_iff, h_noString]
 
 end UnitaryGroups.Grading
 

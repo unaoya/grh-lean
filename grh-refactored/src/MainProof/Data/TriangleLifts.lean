@@ -31,7 +31,6 @@ open ThetaLift.Rows
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

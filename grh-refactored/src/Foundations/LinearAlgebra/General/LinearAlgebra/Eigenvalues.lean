@@ -124,8 +124,9 @@ lemma MatrixAlgebra.det_one_sub_smul_eq_prod_roots {ι : Type*} [Fintype ι] [De
 
 /-! ## The trace of an idempotent matrix -/
 
+open scoped Classical in
 /-- The trace of an idempotent matrix over a field is its rank. -/
-lemma MatrixAlgebra.trace_eq_rank_of_isIdempotentElem {k n : Type*} [Field k] [Fintype n] [DecidableEq n]
+lemma MatrixAlgebra.trace_eq_rank_of_isIdempotentElem {k n : Type*} [Field k] [Fintype n]
     {p : Matrix n n k} (hp : IsIdempotentElem p) : p.trace = p.rank := by
   -- `p` is a projection, so its trace is the dimension of its range.
   rw [← p.trace_toLin'_eq]

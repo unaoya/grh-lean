@@ -69,8 +69,8 @@ twists cost a power of p for each prime. Tame ramification governed by Frobenius
 of units and the inductive choice of primes at every level are known. Related work: Gras–Munnier,
 Extensions cycliques T-totalement ramifiées, 1998; Hajir–Maire–Ramakrishna, Tame Z/pZ-extensions
 with prescribed ramification, 2022; Taylor–Wiles, Ring-theoretic properties of certain Hecke
-algebras, 1995; Darmon–Diamond–Taylor, Fermat's Last Theorem (2.19), 1995; Dotto–Thorne, Residually
-reducible representations of rank 2, 2026.
+algebras, 1995; Darmon–Diamond–Taylor, Fermat's Last Theorem (2.19), 1995; Dotto–Thorne, On the modularity of
+residually reducible Galois representations of rank 2, 2026.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -128,10 +128,11 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 reductions modulo `p` are linearly independent, then together they take every family of values (by
 Nakayama's lemma). -/
 lemma GoodTwists.Selmer.surjective_of_linearIndependent_cast {p ν : ℕ} [Fact p.Prime] (hν : 0 < ν)
-    {A ι : Type} [Group A] [Fintype ι] {ψ : ι → A → ZMod (p ^ ν)}
+    {A ι : Type} [Group A] [Finite ι] {ψ : ι → A → ZMod (p ^ ν)}
     (h_mul : ∀ (i : ι) (a b : A), ψ i (a * b) = ψ i a + ψ i b)
     (h_indep : LinearIndependent (ZMod p) fun (i : ι) (a : A) ↦ ((ψ i a).cast : ZMod p)) :
     Surjective fun (a : A) (i : ι) ↦ ψ i a := by
+  let : Fintype ι := Fintype.ofFinite ι
   -- The image spans modulo `p`, so by Nakayama's lemma it is everything.
   let red : ZMod (p ^ ν) →+* ZMod p := ZMod.castHom (dvd_pow_self p hν.ne') (ZMod p)
   let Ψ : Additive A →+ ι → ZMod (p ^ ν) :=
@@ -174,12 +175,13 @@ above `p` or below the `x i`), some Kummer map `ψ` of exponent `e` for `x` off 
 `G_ν → ℤ/p` outside the span of the `v i`. -/
 lemma GoodTwists.Selmer.exists_isKummerMap_notMem_span {p : ℕ} {E : Type} [ThePrime p] [Field E]
     [CMFieldWithRoot5040 E] {ν : ℕ} (hν : 0 < ν) (e : ℕ) (h_inf_places : 4 ≤ Core.numInfPlaces E)
-    {I : Type} [Fintype I] {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
+    {I : Type} [Finite I] {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (primeBelow_inj : Injective fun i : I ↦ primeBelowPlus (x i).place)
     (v : I → (cyclotomicCharMod (Γ := Gal(Ω/E)) Ω (p ^ ν)).ker → ZMod p) :
     ∃ (T : Finset (FinPlace (NumberField.maximalRealSubfield E))) (ψ : Gal(Ω/E) → ZMod (p ^ ν)),
       placesAbovePOrBelowFamily p x ⊆ T ∧ IsKummerMap e hx T ψ ∧
         reductionModL ψ ∉ Submodule.span (ZMod p) (Set.range v) := by
+  let : Fintype I := Fintype.ofFinite I
   obtain ⟨T, hT, h_dim⟩ : ∃ T, placesAbovePOrBelowFamily p x ⊆ T ∧
       Fintype.card I < Module.finrank (ZMod p) (kummerReductions e hx T) :=
     exists_card_lt_finrank_kummerReductions hν e h_inf_places hx primeBelow_inj
@@ -285,7 +287,7 @@ some `u` with `cyclotomicCharMod Ω (p ^ ν) u = 1` has `ψ i u = 0` for all `i`
 `ψ₀ u = ∏_{k ≠ e} (cyc γ ^ e - cyc γ ^ k)` over the `k < t`. Here `cyc` is
 `cyclotomicCharMod Ω (p ^ ν)` and `Ω` is the algebraic closure of `ℚ`. -/
 lemma GoodTwists.Selmer.exists_separating_element {p : ℕ} {E : Type} [ThePrime p] [Field E]
-    [CMFieldWithRoot5040 E] {ν t : ℕ} (hν : 0 < ν) (γ : Gal(Ω/E)) (e : Fin t) {I : Type} [Fintype I]
+    [CMFieldWithRoot5040 E] {ν t : ℕ} (hν : 0 < ν) (γ : Gal(Ω/E)) (e : Fin t) {I : Type} [Finite I]
     (ty : I → Fin t) {ψ : I → Gal(Ω/E) → ZMod (p ^ ν)}
     (hψ : ∀ i : I, HasKummerType ν (ty i) (ψ i))
     (h_indep : LinearIndependent (ZMod p) fun i : {i : I | ty i = e} ↦ reductionModL (ψ i))
@@ -295,6 +297,7 @@ lemma GoodTwists.Selmer.exists_separating_element {p : ℕ} {E : Type} [ThePrime
     ∃ u : Gal(Ω/E), cyclotomicCharMod Ω (p ^ ν) u = 1 ∧ (∀ i : I, ψ i u = 0) ∧
       ψ₀ u = ∏ k ∈ {e}ᶜ, ((cyclotomicCharMod Ω (p ^ ν) γ).val ^ e.val -
         (cyclotomicCharMod Ω (p ^ ν) γ).val ^ k.val) := by
+  let : Fintype I := Fintype.ofFinite I
   -- `ψ₀` and the maps of exponent `e` together are onto; let `g` go to `1` under `ψ₀` and to `0`
   -- under the others.
   let Ψ (o : Option {i : I | ty i = e}) (g : (cyclotomicCharMod (Γ := Gal(Ω/E)) Ω (p ^ ν)).ker) :
@@ -505,7 +508,7 @@ lemma GoodTwists.Selmer.TriangleEntry.exists_mayFollow {p : ℕ} {E : Type} [The
     (h_four : (4 : ℤ_[p]) ∣ p ^ (3 * h)) (hg : cyclotomicChar Ω p g = 1)
     {W : Set (FrobeniusDatum E)} (hW : ∀ g' : Gal(Ω/E),
       ∃ δ : Gal(Ω/E), cyclotomicChar Ω p δ = 1 ∧ W ∈ mostFrobeniiAt E (δ ^ p ^ ν * g'))
-    {I : Type} [Fintype I] (ty : I → Fin t) {f : I → TriangleEntry p E ν}
+    {I : Type} [Finite I] (ty : I → Fin t) {f : I → TriangleEntry p E ν}
     (primeBelow_inj : Injective fun i : I ↦ primeBelowPlus (f i).frobeniusDatum.place)
     (h_type : ∀ i : I, HasKummerType ν (ty i) (f i).kummerCandidate)
     (h_indep : LinearIndependent (ZMod p) fun i : {i : I | ty i = e} ↦
@@ -588,10 +591,11 @@ lemma GoodTwists.Selmer.TriangleEntry.exists_forall_mayFollow {p : ℕ} {E : Typ
     (hγ_dvd : ∀ a ∈ Set.Ioo 0 t, (cyclotomicChar Ω p γ ^ a).val - 1 ∣ p ^ h)
     {W : Set (FrobeniusDatum E)} (hW : ∀ g' : Gal(Ω/E),
       ∃ δ : Gal(Ω/E), cyclotomicChar Ω p δ = 1 ∧ W ∈ mostFrobeniiAt E (δ ^ p ^ ν * g'))
-    {J : Type} [Fintype J] [LinearOrder J] (ty : J → Fin t) {g : J → Gal(Ω/E)}
+    {J : Type} [Finite J] [LinearOrder J] (ty : J → Fin t) {g : J → Gal(Ω/E)}
     (hg : ∀ j : J, cyclotomicChar Ω p (g j) = 1) (h_four : Nonempty J → (4 : ℤ_[p]) ∣ p ^ (3 * h)) :
     ∃ f : J → TriangleEntry p E ν, ∀ j : J, MayFollow (fun i : Set.Iio j ↦ ty i)
       (fun i : Set.Iio j ↦ f i) (ty j) (g j) (p ^ (y * h)) W (f j) := by
+  let : Fintype J := Fintype.ofFinite J
   refine exists_forall_of_wellFoundedLT (P := fun j f ↦
     MayFollow (fun i : Set.Iio j ↦ ty i) f (ty j) (g j) (p ^ (y * h)) W) fun f j h_prev ↦ ?_
   have h_inj : Injective fun i : Set.Iio j ↦ primeBelowPlus (f i).frobeniusDatum.place :=
@@ -613,7 +617,7 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 (`MayFollow`), then their places lie above distinct primes of the real subfield. -/
 lemma GoodTwists.Selmer.TriangleEntry.primeBelowPlus_injective_of_mayFollow {p : ℕ} {E : Type} [ThePrime p]
     [Field E] [CMFieldWithRoot5040 E] {ν t n : ℕ} {W : Set (FrobeniusDatum E)}
-    {J : Type} [Fintype J] [LinearOrder J] {ty : J → Fin t}
+    {J : Type} [Finite J] [LinearOrder J] {ty : J → Fin t}
     {g : J → Gal(Ω/E)} {f : J → TriangleEntry p E ν} (hf : ∀ j : J,
       MayFollow (fun i : Set.Iio j ↦ ty i) (fun i : Set.Iio j ↦ f i) (ty j) (g j) n W (f j)) :
     Injective fun j : J ↦ primeBelowPlus (f j).frobeniusDatum.place :=
@@ -641,7 +645,7 @@ generators of the places before `j` and at the Frobenius elements of those among
 `ty j`. Then `n` kills the value of `z` at the tame generator of the `j`-th place. -/
 lemma GoodTwists.Selmer.TriangleEntry.nsmul_tameGenerator_eq_zero_of_mayFollow {p : ℕ} {E : Type}
     [ThePrime p] [Field E] [CMFieldWithRoot5040 E] {ν t n : ℕ} {W : Set (FrobeniusDatum E)}
-    {J : Type} [Fintype J] [LinearOrder J] {ty : J → Fin t} {g : J → Gal(Ω/E)}
+    {J : Type} [Finite J] [LinearOrder J] {ty : J → Fin t} {g : J → Gal(Ω/E)}
     {f : J → TriangleEntry p E ν} (hf : ∀ j : J,
       MayFollow (fun i : Set.Iio j ↦ ty i) (fun i : Set.Iio j ↦ f i) (ty j) (g j) n W (f j))
     {O : CoeffRing p} {j : J} {z : Gal(Ω/E) → Unit → QuotSpan (p ^ ν : ↑O)}
@@ -649,6 +653,7 @@ lemma GoodTwists.Selmer.TriangleEntry.nsmul_tameGenerator_eq_zero_of_mayFollow {
     (hz_tame : ∀ i : J, i < j → z (f i).frobeniusDatum.isPlaceOver.tameGenerator = 0)
     (hz_frob : ∀ i : J, i < j → ty i = ty j → z (f i).frobeniusDatum.frob = 0) :
     n • z (f j).frobeniusDatum.isPlaceOver.tameGenerator = 0 := by
+  let : Fintype J := Fintype.ofFinite J
   -- As `z` kills the earlier tame generators, it is unramified at the earlier places, so the
   -- reciprocity law of the `j`-th Kummer map applies at the places from `j` on.
   have h_range : (Set.range fun i : J ↦ (f i).frobeniusDatum.place) =

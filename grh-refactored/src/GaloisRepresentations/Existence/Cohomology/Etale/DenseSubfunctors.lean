@@ -3,6 +3,10 @@ module
 public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import GaloisRepresentations.Existence.Cohomology.Etale.BijectiveComparisons
 public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructions
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # Dense subfunctors, Mayer–Vietoris and partitions along idempotents

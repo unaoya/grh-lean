@@ -39,8 +39,8 @@ open Fintype
 /-- The jumps of the form, after the shift by the descent weight and rank
 difference, satisfy the main-summand window for a piecewise Harish–Chandra parameter. -/
 lemma isMainSummandWeights_of_piecewiseHCParam
-    {F : Type} [Field F] [CMType F] [WeilData F]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {F : Type} [Field F] [CMType F]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair F r n} {κ : Weight F}
     {ranks : LiftRankBounds} {weights : LiftWeightSchedule F}
     {parameter : NumberField.InfinitePlace F → ℕ → ℤ} {j : ℕ}
@@ -74,8 +74,8 @@ lemma isMainSummandWeights_of_piecewiseHCParam
 /-- A numbering in decreasing order reads the piecewise Harish–Chandra
 parameter from its diagram and gives the shifted weights of the main summand. -/
 lemma isMainSummandWeights_of_numberedPiecewiseHCParam
-    {F : Type} [Field F] [CMType F] [WeilData F]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {F : Type} [Field F] [CMType F]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair F r n} {κ : Weight F}
     {ranks : LiftRankBounds} {weights : LiftWeightSchedule F}
     {parameter : NumberField.InfinitePlace F → ℕ → ℤ} {j : ℕ}
@@ -106,8 +106,8 @@ lemma isMainSummandWeights_of_numberedPiecewiseHCParam
 /-- The target parameter built from the base weights supplies the shifted
 Hodge--Tate weights of the main summand at each allowed lift index. -/
 lemma isMainSummandWeights_of_targetParameterAt
-    {F : Type} [Field F] [CMType F] [WeilData F]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {F : Type} [Field F] [CMType F]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair F r n} {κ : Weight F} {ranks : LiftRankBounds} {j halfGap : ℕ}
     (base : NumberField.InfinitePlace F → ℕ)
     (number : r ≃ Fin ranks.r)

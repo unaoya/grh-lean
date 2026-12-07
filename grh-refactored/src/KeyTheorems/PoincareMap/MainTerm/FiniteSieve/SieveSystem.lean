@@ -75,8 +75,8 @@ open Finset ComplexOrder MeasureTheory Floors ENNReal PlaceData IntegralPlace.Is
 whose powers sizes are measured, `M = S.M` the product of the two level primes, `f = numInfPlaces E`
 the number of infinite places, and `n = 𝔰.n = ϱ + 1` with `ϱ` the number of hyperbolic planes. Then
 `(2 (M ^ f) ^ 2) ^ (n ^ 6) ≤ b ^ (n ^ 9 * f)`. -/
-lemma two_mul_M_pow_sq_pow_le {E : Type} {𝔰 : Shape} [Field E] [CMType E] [WeilData E]
-    (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] :
+lemma two_mul_M_pow_sq_pow_le {E : Type} {𝔰 : Shape} [Field E] [CMType E]
+    (S : BesselSeriesData E 𝔰) :
     (2 * ((S.M : ℝ) ^ numInfPlaces E) ^ 2) ^ 𝔰.n ^ 6 ≤ S.b ^ (𝔰.n ^ 9 * numInfPlaces E) := by
   have one_le_b : 1 ≤ S.b := S.one_le_b
   have exponent_le : 46 * numInfPlaces E + 1 ≤ 𝔰.n ^ 3 * numInfPlaces E := by
@@ -96,8 +96,8 @@ of `G`, `K(g) = F.congruenceSubgroup` its principal congruence subgroup and `vol
 the Haar measure. Then `F.massIntegral K = ∫_G |∫_K χ(y x y⁻¹) dy| ^ 2 dx`, with
 `χ = phase F.levelUnit` the generic character of the unipotent group `U` extended to `U K(g)` and by
 zero, is at most `vol(K) vol(K(g)) (1 + b⁻¹ ^ 6)`, where `b = S.b` is the size parameter of `S`. -/
-lemma IsFillingData.massIntegral_full_le {E : Type} {𝔰 : Shape} [Field E] [CMType E] [WeilData E]
-    {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
+lemma IsFillingData.massIntegral_full_le {E : Type} {𝔰 : Shape} [Field E] [CMType E]
+    {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
@@ -123,7 +123,7 @@ lemma IsFillingData.massIntegral_full_le {E : Type} {𝔰 : Shape} [Field E] [CM
 /-- Let `Z` be a group between the congruence subgroup of the place datum `F` and the integral
 points, and let `c = Z.massRatio` be its normalising constant in `ℝ≥0∞`. A bound `‖x‖ₑ ≤ c * D` with
 `D` finite gives `‖x / c.toReal‖ ≤ D.toReal`. -/
-lemma norm_div_massRatio_le {E : Type} {𝔰 : Shape} [Field E] [CMType E] [WeilData E]
+lemma norm_div_massRatio_le {E : Type} {𝔰 : Shape} [Field E] [CMType E]
     {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {P : IntegralPlace (LocProd T)}
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
@@ -144,7 +144,7 @@ n⁷) / 2) / [O : O ∩ ξ⁻¹ O] ^ 3 * b ^ (n⁹ f)` times the weights `finHea
 `0` if some `D` is not integral. Here `n = 𝔰.n = ϱ + 1`, `k = 𝔰.k`, `b = S.b`, `f` is the number of
 infinite places, and `[O : ξ O]` is the generalised index `genIndex ξ`. -/
 lemma IsFillingData.norm_floorForm_div_massRatio_le {E : Type} {𝔰 : Shape} [Field E] [CMType E]
-    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
+    {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
@@ -181,7 +181,7 @@ orbital integral `F.floorForm 0` of `Z.besselVector`, the vector of the translat
 character `χ = phase F.levelUnit` by the cosets of `K(g)` in `Z`. Its norm times the square of
 `F.unipotentMass` is at most `F.massIntegral Z = ∫_G |∫_Z χ(y x y⁻¹) dy| ^ 2 dx`. -/
 lemma IsFillingData.enorm_floorForm_zero_mul_le {E : Type} {𝔰 : Shape} [Field E] [CMType E]
-    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
+    {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
@@ -206,7 +206,7 @@ character, `b = S.b` for the size parameter and `k = 𝔰.k` for the rank of the
 `F.floorForm 0` of `Z.besselVector`, divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^
 2`, has norm at most `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ s`. -/
 lemma IsFillingData.norm_floorForm_zero_div_massRatio_le {E : Type} {𝔰 : Shape} [Field E]
-    [CMType E] [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)}
+    [CMType E] {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)}
     [T.StarStable] {P : IntegralPlace (LocProd T)}
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
@@ -281,14 +281,15 @@ scaled orbital integrals of `p` and `q` over the vectors of the top quadric with
 On finitely many sequences `a i` with the same entry `t` at position `ϱ = 𝔰.ϱ`, the number of
 hyperbolic planes, it is a positive semidefinite matrix. -/
 lemma IsFillingData.posSemidef_lastEntryDensity {E : Type} {𝔰 : Shape} [Field E] [CMType E]
-    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
+    {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
-    (hF : S.IsFillingData T F) (Z : F.IntermediateGroup) {κ : Type} [Fintype κ]
+    (hF : S.IsFillingData T F) (Z : F.IntermediateGroup) {κ : Type} [Finite κ]
     (a : κ → ℕ → (LocProd T)ˣ) (t : (LocProd T)ˣ) (ha : ∀ i : κ, a i 𝔰.ϱ = t) :
     (Matrix.of fun i j : κ ↦ F.lastEntryDensity (S.piNAt T) Z (a i) (a j)).PosSemidef := by
   classical
+  let : Fintype κ := Fintype.ofFinite κ
   refine ⟨.ext fun i j ↦ ?_, fun x ↦ ?_⟩
   · -- the pairing is Hermitian
     simp [lastEntryDensity, ← integral_conj, conj_fiberPairing, ha]

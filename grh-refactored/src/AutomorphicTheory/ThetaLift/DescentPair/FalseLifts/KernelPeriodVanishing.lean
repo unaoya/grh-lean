@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts.DescentTowerVanishing
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Vanishing theta kernel periods of a false lift
@@ -24,7 +26,7 @@ theta liftings for orthogonal groups, 2009; Jiang–Wu, On (χ,b)-factors of cus
 representations of unitary groups I, 2016; Rallis, On the Howe duality conjecture, 1984.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
 
@@ -34,7 +36,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 section MemberOrthogonality
 

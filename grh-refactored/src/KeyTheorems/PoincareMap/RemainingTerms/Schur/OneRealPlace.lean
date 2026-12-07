@@ -1,6 +1,9 @@
 module
 
+public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
 public import KeyTheorems.PoincareMap.RemainingTerms.Schur.FrameProjectionVolumes
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The weight of Schur's test at one real place

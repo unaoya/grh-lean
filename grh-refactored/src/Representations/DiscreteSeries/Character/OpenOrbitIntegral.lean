@@ -1,6 +1,7 @@
 module
 
 public import Representations.DiscreteSeries.Character.WeylCharacterFormula
+public import Representations.DiscreteSeries.Character.TorusAlternants
 
 /-!
 # Orbital integrals of discrete series coefficients and Weyl characters of U(n)
@@ -52,7 +53,7 @@ Conventions: `MatrixAlgebra.weightMinors l g` is the product over `t ∈ ℤ` of
 `MatrixAlgebra.principalMinor` of `g` on `{i | t ≤ l i}`, those with `t ≤ 0` divided by `det g`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

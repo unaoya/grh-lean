@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PoincareRestrictionEstimate
 public import AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspOscillation
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Vanishing under Petersson orthogonality to restrictions

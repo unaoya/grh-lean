@@ -1,7 +1,10 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
 public import GaloisRepresentations.PadicHodge.Lifting.CupProductBound
 public import GaloisRepresentations.PadicHodge.Lifting.TameChartData
+public import GaloisRepresentations.PadicHodge.Kisin.KisinModuleCharacterization
+public import GaloisRepresentations.PadicHodge.Kisin.KisinGaloisStability
 
 /-!
 # Cokernel bounds for Kisin modules on a tame chart

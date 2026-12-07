@@ -7,6 +7,8 @@ public import AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw
 public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.CyclotomicFrames
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Galois conjugation of jets as a semilinear map

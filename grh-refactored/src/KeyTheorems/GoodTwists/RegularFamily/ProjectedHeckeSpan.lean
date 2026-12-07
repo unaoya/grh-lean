@@ -27,12 +27,13 @@ that have Hecke polynomials, for a chosen-place group algebra element `e`. -/
 theorem range_projectedPrincipalLift_le_span_hasLiftHeckePolynomial
     {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
     {r n : Type} [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
-    (O : ThetaLift.DescentPair E r n) [_chosenDecEq : DecidableEq O.ChosenIndex]
+    (O : ThetaLift.DescentPair E r n)
     {l : InfinitePlace E → r → ℤ} (h_fit : O.FitsParams l) [Module.Finite ℂ (O.PrincipalFormW l)]
     (e : MonoidAlgebra ℂ (O.ChosenGL r)) :
     ((O.thetaLiftAtPrincipalLevel h_fit).domRestrict ((O.principalSourceRep l).asAlgebraHom e).range).range ≤ span ℂ
       {y | y ∈ (O.groupAlgAction e).range ∧
         ∃ b : FinPlace E → ℕ → ℂ, O.HasLiftHeckePolynomial y b} := by
+  classical
   let S : Submodule ℂ O.FormV := span ℂ
     {y | y ∈ (O.groupAlgAction e).range ∧
       ∃ b : FinPlace E → ℕ → ℂ, O.HasLiftHeckePolynomial y b}

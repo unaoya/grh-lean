@@ -19,7 +19,7 @@ namespace ThetaFunction
 /-- The diagram bounds for a stage of the lift tower follow from the first weight
 and the column counts at the initial and subsequent ranks. -/
 lemma diagramWeightBounds_columnCountsAt
-    {Φ : Type} [Fintype Φ] [DecidableEq Φ]
+    {Φ : Type} [DecidableEq Φ]
     (k t halfGap a j : ℕ) (A : Finset Φ) (W firstWeight : Φ → ℕ) (x x₁ : ℝ)
     (hk : 1 < k) (h_gap : k + t + 1 ≤ halfGap)
     (h_range : ∀ τ, a / x₁ ≤ (W τ : ℝ) ∧ (W τ : ℝ) ≤ a)

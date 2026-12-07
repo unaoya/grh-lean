@@ -64,7 +64,7 @@ factor X_j on the left (`Weil.Fock.fockMatrixCoeff_X_mul`). Induction by Euler's
 of the vacuum with its image.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 @[expose] public section
 
@@ -120,12 +120,13 @@ noncomputable instance : Invertible (complexLinearPart u) :=
     rw [det_complexLinearPart, h_pos]
     simp [realMultiplier_ne_zero, GeneralLinearGroup.det_ne_zero]
 
-omit [DecidableEq ι] in
+omit [Fintype ι] [DecidableEq ι] in
 /-- Induction for polynomials P with ∂_i∂_j P = 0 whenever r(i, j). A subspace S contains all of
 them if it contains 1 and contains X_j P whenever P ∈ S and ∂_i P = 0 for all i with r(i, j). -/
-lemma harmonic_induction {r : Rel ι ι} (S : Submodule ℂ (MvPolynomial ι ℂ)) (h_one : 1 ∈ S)
+lemma harmonic_induction [Finite ι] {r : Rel ι ι} (S : Submodule ℂ (MvPolynomial ι ℂ)) (h_one : 1 ∈ S)
     (h_mul : ∀ j : ι, ∀ P ∈ S, (∀ i : ι, r i j → pderiv i P = 0) → X j * P ∈ S)
     (P : MvPolynomial ι ℂ) (hP : ∀ i j : ι, r i j → pderiv i (pderiv j P) = 0) : P ∈ S := by
+  let : Fintype ι := Fintype.ofFinite ι
   have h_comm (j : ι) (m : ℕ) (R : MvPolynomial ι ℂ) :
       pderiv j (homogeneousComponent (m + 1) R) = homogeneousComponent m (pderiv j R) := by
     simp [MvPolynomial.ext_iff, coeff_pderiv, coeff_homogeneousComponent]

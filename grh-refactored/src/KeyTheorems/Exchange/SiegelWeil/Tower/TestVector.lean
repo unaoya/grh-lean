@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.Exchange.SiegelWeil.Tower.RealConeIntegral
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # The test vector of the zeta integral

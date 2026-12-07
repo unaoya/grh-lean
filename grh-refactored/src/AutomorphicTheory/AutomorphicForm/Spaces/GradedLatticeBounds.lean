@@ -37,7 +37,7 @@ Notions from other files:
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -62,10 +62,13 @@ with `X^⊥`, so the two are equal. The idempotent `idem {w}` cuts out the compo
 def LatticeSplitsAt (Y : Grading V N X s) (w : FinPlace E) (x : Gf E ι) : Prop :=
   (idem {w} : 𝔸f E) • Y.latticePlus x ≤ Y.latticeMinus x
 
+omit [Fintype X] in
 /-- If the lattice of `x` splits along `X` at the place `w`, then it splits at the complex conjugate
 place `star w` too. -/
 lemma LatticeSplitsAt.conj {Y : Grading V N X s} {w : FinPlace E} {x : Gf E ι}
     (h_split : Y.LatticeSplitsAt w x) : Y.LatticeSplitsAt (star w) x := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   have h_idem : (idem {star w} : 𝔸f E) = star (idem {w}) := by
     rw [star_idem]
     congr with u
@@ -140,6 +143,7 @@ lemma LatticeSplitsAt.conj_scalarFin_mem {Y : Grading V N X s} {w : FinPlace E} 
 
 end Splitting
 
+omit [Fintype X] in
 /-- Write `Λ⁺` and `Λ'⁺` for the projections to `X^⊥` of the lattices of `1` and `x`, `Λ⁻` and `Λ'⁻`
 for their intersections with `X^⊥`, and `M⁻` and `M'⁻` for the intersections with `X'^⊥` of the
 lattices of `1` and `x'` in `V'`. Let `sh Λ⁺ = a M⁻` and `(q̄ / a) sh Λ'⁺ ⊆ M'⁻` for finite ideles
@@ -152,6 +156,8 @@ lemma smul_latticeMinus_le_of_map_latticePlus {Y : Grading V N X s} {Y' : Gradin
     (h_shift_le : (star q / a).val •
       (Y.latticePlus x).map ((Y.stringMapFin Y').restrictScalars (Ô E)) ≤ Y'.latticeMinus x') :
     star q.val ^ (k + 1) • Y'.latticeMinus 1 ≤ Y'.latticeMinus x' := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   refine smul_le_iff_forall.2 fun y hy ↦ ?_
   obtain ⟨z, hz, hzy⟩ : ∃ z ∈ Y.latticePlus 1, Y.stringMapFin Y' z = a.val • y :=
     h_shift_one_eq.ge (Submodule.smul_mem_pointwise_smul y a.val _ hy)
@@ -201,6 +207,7 @@ lemma latticeSplitsAt_of_generates {Y : Grading V N X s} {q : (𝔸f E)ˣ} {k : 
   exact add_mem ((Y.latticeMinus x).smul_mem ⟨_, hn⟩ h_sub_mem)
     ((Y.latticeMinus x).smul_mem ⟨_, mul_mem (idem_mem_Ô _) hc⟩ hy)
 
+omit [Fintype X] in
 /-- Let the lattice of `1` have the basis `gradedLatticeBasis` built from the ideles `a`, `π` and
 the unitary adele `u`. Let `N = π π̄` with `π` a uniformiser at the places of `P`, none of which has
 its conjugate in `P`, and a unit elsewhere, and let `q` be a unit at the places of `P` and their
@@ -214,6 +221,8 @@ lemma SpansLattice.hasLatticeBounds_or_latticeSplitsAt {Y : Grading V N (X ⊕ U
     (hq : ∀ w : FinPlace E, w ∈ P ∨ star w ∈ P → v (q.val w) = 1)
     (h_lower : star q.val ^ k • Y.latticeMinus 1 ≤ Y.latticeMinus x) :
     Y.HasLatticeBounds q.val k x ∨ Odd s ∧ ∃ w ∈ P, Y.LatticeSplitsAt w x := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp (Sum.inl_injective.comp Sum.inl_injective))
   have h_dual : q.val ^ k • Y.latticePlus x ≤ Y.latticePlus 1 := by
     simpa only [star_pow, star_star] using star_smul_latticePlus_le h_lower
   refine or_iff_not_imp_left.2 fun h_fail ↦ ?_

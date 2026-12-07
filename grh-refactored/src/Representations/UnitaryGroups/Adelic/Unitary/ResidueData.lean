@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 
 /-!
@@ -10,7 +10,7 @@ A local element reduces to zero outside the local integers. A family of local re
 defines a function on finite adelic matrices supported on those integral at the family of places.
 -/
 
-open Analysis MatrixAlgebra NumberFields
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 

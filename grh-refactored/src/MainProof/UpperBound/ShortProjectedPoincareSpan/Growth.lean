@@ -1,12 +1,15 @@
 module
 
+public import MainProof.UpperBound.ShortProjectedPoincareSpan.Bounds
 public import MainProof.Data.PoincareMap
 
 import MainProof.Data.LevelsAndForms
 import MainProof.Data.ThetaLifts
 public import MainProof.Data.ThetaLifts
 
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossSums
 public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -105,15 +108,15 @@ private lemma log_levelTranslationCost_le {c : ℝ} (hc : 0 < c)
 
 open NumberField in
 /-- The translated vacuum at one step meets the standard conjugate growth bound. -/
-private lemma translateDatum_mem_conjGrowth (σ : ℂ ≃+* ℂ) (t : D.Translations) (j : ℕ) :
+lemma translateDatum_mem_conjGrowth (σ : ℂ ≃+* ℂ) (t : D.Translations) (j : ℕ) :
     D.translateDatum t j ∈ (D.liftKernel ClassField.TameChar.one j).conjGrowth σ
       (exp (D.jetExponent j)) := by
   intro g g' ξ
   have h_pi : ‖σ (star (D.piMBar : P.K).val)‖ ^ 2 = D.M :=
     norm_embedding_sq_of_mul_star_eq_natCast
       (σ.toRingHom.comp (ComplexEmbedding.conjugate P.K.val.toRingHom)) (a := (D.piMBar : P.K))
-      (by simpa [AdmissibleData.M] using congrArg (algebraMap (𝓞 P.K) P.K) D.piMBar_mul_star)
-  simpa only [D.card_X, AdmissibleData.jetExponent, h_pi, ThetaLift.jetRowSize, AdmissibleData.jetSize] using!
+      (by simpa [AdmissibleData.LevelPrimes.M] using congrArg (algebraMap (𝓞 P.K) P.K) D.piMBar_mul_star)
+  simpa only [D.card_X, AdmissibleData.jetExponent, h_pi, ThetaLift.jetRowSize, AdmissibleData.LevelPrimes.jetSize] using!
     sqrt_weylNormSq_schurJet_finHeisenbergOp_le_exp P D.towerExp
       (D.isLiftWeight_columnCount j) σ (star (D.piMBar : P.K).val) _ rfl D.a (t j) g g' ξ
 
@@ -121,7 +124,7 @@ private lemma translateDatum_mem_conjGrowth (σ : ℂ ≃+* ℂ) (t : D.Translat
 private lemma sum_rowSize_sub_branchingLevel_le :
     (∑ j ∈ range D.m, D.rowSize j) -
       (∑ τ : D.Φ, branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ) : ℝ) * log D.N ≤
-      D.mainAmount - D.m * D.totalRemainder + 2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) +
+      D.mainAmount - D.m * D.totalRemainder + 2 * D.gainSum +
         rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap
           (rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp)) +
         D.f * (D.m * D.halfGap) * log D.N +
@@ -138,7 +141,7 @@ private lemma sum_rowSize_sub_branchingLevel_le :
 /-- The logarithmic squared-norm bound for the restricted upper lift of a source of size `exp B`. -/
 noncomputable abbrev shortRestrictedCompositeLiftLogNormSqBound (B : ℝ) : ℝ :=
   B + (D.mainAmount - D.m * D.totalRemainder +
-    2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + D.compositeLiftLogError)
+    2 * D.gainSum + D.compositeLiftLogError)
 
 /-- Projection adds the logarithm of the class-count and coefficient factor. -/
 lemma shortRestrictedCompositeLiftLogNormSqBound_add_log_classFactor (B : ℝ) :
@@ -191,6 +194,7 @@ theorem exists_untwistedCompositeLift_with_shortNormSqBound {g₀ : GInf D.E (D.
     have h_rank := D.n_mono hj.le
     omega
   let exponent (τ : D.Φ) := branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ)
+  let branchingBound := SchurModule.branchingLogNormSqBound (SchurModule.tallColumnBoxBound D.Φ (D.n D.m) D.gap)
   have hUpper (φ : D.RamifiedSourceForm) (σ : ℂ ≃+* ℂ)
       (hShort : ∀ g, weylNormSq (σ ∘ ((φ : D.SourceForm) : D.FormX 0).val g) ≤ exp B)
       (y : Gf D.E (D.Y D.m)) :
@@ -199,9 +203,9 @@ theorem exists_untwistedCompositeLift_with_shortNormSqBound {g₀ : GInf D.E (D.
       (D.liftKernel ClassField.TameChar.one)
       (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star) h_m.symm h_rank h_atLevel
       (ClassField.TameChar.one : ClassField.TameChar D.E (D.M * D.N)).coprime.coprime_mul_left
-      h_coeff h_glued rfl hCoeffPos hFree σ D.jetExponent D.rowSize
+      ⟨h_coeff, h_glued⟩ rfl hCoeffPos hFree σ D.jetExponent D.rowSize
       (fun t j _ ↦ D.translateDatum_mem_conjGrowth σ t j) φ.val.prop hShort (Pi.mulSingle D.m (D.borderU y))
-      (D.piN : D.E) (by exact_mod_cast D.piN_mul_star) exponent D.branching D.branchingLogNormSqBound
+      (D.piN : D.E) (by exact_mod_cast D.piN_mul_star) exponent D.branching branchingBound
       (SchurModule.IsBranchingMap.weylNormSq_le D.isBranchingMap_branching)
     simp only [Pi.mulSingle_eq_same] at hRestricted
     refine hRestricted.trans ?_
@@ -210,14 +214,14 @@ theorem exists_untwistedCompositeLift_with_shortNormSqBound {g₀ : GInf D.E (D.
       _ ≤ B + (∑ j ∈ range D.m, D.rowSize j) -
             (∑ τ : D.Φ, exponent τ : ℝ) * log D.N +
             ThetaLift.chainCombinationLogError D.levelX D.m coeffLog D.jetExponent D.rowSize +
-            D.branchingLogNormSqBound := by
+            branchingBound := by
         simp only [ThetaLift.chainCombinationLogError]
         linarith only [hCoeffLog]
       _ ≤ D.shortRestrictedCompositeLiftLogNormSqBound B := by
         simp only [shortRestrictedCompositeLiftLogNormSqBound, compositeLiftLogError, ThetaLift.compositeLiftLogError,
           ThetaLift.restrictionLogError]
         have h_rows := D.sum_rowSize_sub_branchingLevel_le
-        dsimp only [exponent]
+        dsimp only [exponent, branchingBound]
         linarith only [h_rows]
   exact ⟨Ψ, hSeesaw, hUpper⟩
 

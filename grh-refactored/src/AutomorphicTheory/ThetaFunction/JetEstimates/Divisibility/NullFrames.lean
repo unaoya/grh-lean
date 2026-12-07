@@ -24,7 +24,7 @@ the deduction: `v(π)` times the sum of the numbers `ThetaFunction.columnBoxOver
   cost at most the deduction.
 
 Notions from other files:
-* `NumberFields.valRingCp p`: the integers of `ℂ_p`.
+* `PadicComplexInt p`: the integers of `ℂ_p`.
 -/
 
 /-!
@@ -55,9 +55,9 @@ chosen roots of the partner's first direction on the source side, or with the
 `p ^ e`-th powers of the source's first direction on the partner side. For `some l`,
 use the coordinate vector `Pi.single l 1`. -/
 noncomputable def ThetaFunction.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : Type*} [Fintype n]
-    (pr : ℕ → Φ → Φ) (S : Finset ℕ) (root : ℕ → valRingCp p → valRingCp p)
-    (y : Φ → n → ℕ → valRingCp p) (τ : Φ) (h : ℕ) :
-    S × Φ × PairingSide × Option (Fin h) → Fin h → valRingCp p
+    (pr : ℕ → Φ → Φ) (S : Finset ℕ) (root : ℕ → PadicComplexInt p → PadicComplexInt p)
+    (y : Φ → n → ℕ → PadicComplexInt p) (τ : Φ) (h : ℕ) :
+    S × Φ × PairingSide × Option (Fin h) → Fin h → PadicComplexInt p
   | (e, σ, .source, none) => fun k ↦ ∑ a : n, root e (y (pr e σ) a 0) * y τ a k
   | (e, σ, .partner, none) => fun k ↦ ∑ a : n, y σ a 0 ^ p ^ (e : ℕ) * y τ a k
   | (_, _, _, some l) => Pi.single l 1
@@ -67,10 +67,10 @@ The row operations make the nonexempt pairings divisible by `π`. The product of
 determinant norms, each taken with multiplicity `κ τ h` for `h < N`, is at least
 `‖π‖` raised to the sum of `columnBoxOverlapBound` over the exponents in `S` and the places. -/
 lemma ThetaFunction.directionRowOperations_congruence_spec {p : ℕ} [Fact p.Prime] {Φ n : Type}
-    [Fintype Φ] [DecidableEq Φ] [Fintype n] {π : valRingCp p} (hπ : π ∣ p)
+    [Fintype Φ] [DecidableEq Φ] [Fintype n] {π : PadicComplexInt p} (hπ : π ∣ p)
     (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
-    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p)
-    (root : ℕ → valRingCp p → valRingCp p) (h_root : ∀ e x, root e x ^ p ^ e = x)
+    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → PadicComplexInt p)
+    (root : ℕ → PadicComplexInt p → PadicComplexInt p) (h_root : ∀ e x, root e x ^ p ^ e = x)
     (indices : ∀ h : ℕ, List (S × Φ × PairingSide × Option (Fin h)))
     (h_nodup : ∀ h, (indices h).Nodup) (h_all : ∀ h, (indices h).toFinset = univ) :
     let c e τ := coveringCongruenceChoice p κ N marked τ (pr e τ) e
@@ -86,7 +86,7 @@ lemma ThetaFunction.directionRowOperations_congruence_spec {p : ℕ} [Fact p.Pri
   intro c g
   have cost_eq (e : ℕ) (σ : Φ) := (coveringCongruenceChoice_spec p κ N marked σ (pr e σ) e).1
   have cover (e : ℕ) (σ : Φ) := (coveringCongruenceChoice_spec p κ N marked σ (pr e σ) e).2
-  let α (τ : Φ) (h : ℕ) : S × Φ × PairingSide × Option (Fin h) → valRingCp p :=
+  let α (τ : Φ) (h : ℕ) : S × Φ × PairingSide × Option (Fin h) → PadicComplexInt p :=
     congruenceModulus pr S (fun e : ℕ ↦ root e π) c τ h
   let A (τ : Φ) (h : ℕ) := directionCongruenceForm pr S root y τ h
   have h_spec (τ : Φ) (h : ℕ) := directionRowOperations_spec (indices h) (A τ h) (α τ h)
@@ -97,8 +97,8 @@ lemma ThetaFunction.directionRowOperations_congruence_spec {p : ℕ} [Fact p.Pri
   have row_dvd (τ : Φ) (h : ℕ) (i) (k : Fin h) : α τ h i ∣ (g τ h *ᵥ A τ h i) k :=
     (h_spec τ h).2 i (List.mem_toFinset.1 (by rw [h_all h]; exact mem_univ i)) k
   refine ⟨fun e he τ h k h' k' not_exempt ↦ ?_, ?_⟩
-  · let β : n → valRingCp p := directionRowCombination g y τ h k
-    let β' : n → valRingCp p := directionRowCombination g y (pr e τ) h' k'
+  · let β : n → PadicComplexInt p := directionRowCombination g y τ h k
+    let β' : n → PadicComplexInt p := directionRowCombination g y (pr e τ) h' k'
     have source_dvd (form : Option (Fin h)) (h_imposed : (c e τ).imposes h .source form) :
         root e π ∣ g τ h k ⬝ᵥ A τ h (⟨e, he⟩, τ, .source, form) := by
       simpa [α, congruenceModulus, PairingSide.place, PairingSide.rootExponent, h_imposed,
@@ -154,7 +154,7 @@ lemma ThetaFunction.directionRowOperations_congruence_spec {p : ℕ} [Fact p.Pri
         gcongr with τ _ h
         exact dvd_iff_norm_le.1 (det_dvd τ h)
 
-/-- **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let
+/-- **Changing the directions.** Let `π` divide `p` in the integers `PadicComplexInt p` of `ℂ_p`, and let
 `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. There are square matrices `g τ h`,
 one for each place and height, such that the new directions `directionRowCombination g y τ h k a = ∑ k' : Fin
 h, g τ h k k' * y τ a k'` have two properties. First, for `e ∈ S`, the pairing
@@ -163,16 +163,16 @@ height `h'` at the partner `pr e τ` is divisible by `π`, unless the pair of he
 Second, the determinants of the `g τ h`, one for each of the `κ τ h` columns of height `h < N`, have
 total valuation at most `v(π)` times the sum of `columnBoxOverlapBound` over `e ∈ S` and places `τ`. -/
 lemma ThetaFunction.exists_congruenceDirectionInputs {p : ℕ} [Fact p.Prime] {Φ n : Type}
-    [Fintype Φ] [DecidableEq Φ] [Fintype n] {π : valRingCp p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
-    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p) :
-    ∃ g : (τ : Φ) → (h : ℕ) → Matrix (Fin h) (Fin h) (valRingCp p),
+    [Fintype Φ] [DecidableEq Φ] [Fintype n] {π : PadicComplexInt p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
+    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → PadicComplexInt p) :
+    ∃ g : (τ : Φ) → (h : ℕ) → Matrix (Fin h) (Fin h) (PadicComplexInt p),
       (∀ e ∈ S, ∀ (τ : Φ) (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
         ¬IsExemptPair marked τ (pr e τ) h h' →
           π ∣ ∑ a : n, directionRowCombination g y τ h k a ^ p ^ e * directionRowCombination g y (pr e τ) h' k' a) ∧
       ‖(π : ℂ_[p])‖ ^ ∑ e ∈ S, ∑ τ : Φ, columnBoxOverlapBound p κ N marked τ (pr e τ) e ≤
         ∏ τ : Φ, ∏ h : Fin N, ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h := by
   classical
-  have exists_root (e : ℕ) (x : valRingCp p) : ∃ r : valRingCp p, r ^ p ^ e = x :=
+  have exists_root (e : ℕ) (x : PadicComplexInt p) : ∃ r : PadicComplexInt p, r ^ p ^ e = x :=
     (Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn ℂ_[p]).exists_pow_eq (p ^ e) x
   choose root h_root using exists_root
   let indices (h : ℕ) := (univ : Finset (S × Φ × PairingSide × Option (Fin h))).toList

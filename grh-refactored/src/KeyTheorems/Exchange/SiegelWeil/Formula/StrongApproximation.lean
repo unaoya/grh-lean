@@ -2,6 +2,9 @@ module
 
 public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTerms
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Strong approximation and constancy of automorphic functions in equal rank
@@ -53,7 +56,7 @@ Source: M. Kneser, Starke Approximation in algebraischen Gruppen I, J. reine ang
 Publ. 61 (2013).
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

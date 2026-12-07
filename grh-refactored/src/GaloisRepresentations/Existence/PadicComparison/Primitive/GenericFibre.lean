@@ -4,6 +4,9 @@ public import GaloisRepresentations.Existence.PadicComparison.Completion
 public import GaloisRepresentations.Existence.PadicComparison.Descent.TestCovers
 public import GaloisRepresentations.PadicHodge.PeriodRings.CrystallineRings
 public import GaloisRepresentations.PadicHodge.Cohomology.Etale.PadicTestAlgebras
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # The ring R[1/p] of a p-adic test and the square-zero extension W(R♭)[1/p]/(ker θ)²

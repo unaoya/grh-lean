@@ -151,10 +151,12 @@ matrices and `1` on `n × b` matrices are matched functions for `χ⁻¹` (`AreM
 the rows of the inverses and on the columns of invertible matrices, with values differing by `χ⁻¹`
 of the determinant. -/
 lemma Exchange.areMatched_det_one {n a b R : Type}
-    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a]
     [IsEmpty b] [CommRing R] (σ : b ⊕ a ≃ n) (χ : MulChar R ℂ) :
     AreMatched ⊤ σ χ⁻¹ (fun x : Matrix a n R ↦ χ (x.submatrix id (σ ∘ Sum.inr)).det)
       (1 : Matrix n b R → ℂ) := by
+  classical
+  let : Fintype b := Fintype.ofIsEmpty
   -- These are the matched functions of `areMatched_blockDeterminantFns` for the constant function `1`.
   have h_row : (fun x : Matrix a n R ↦ χ (x.submatrix id (σ ∘ Sum.inr)).det) =
       blockDeterminantRowFn σ χ⁻¹ 1 := by
@@ -211,10 +213,11 @@ lemma isOpen_setOf_isIntegralUnit : IsOpen {x : F | IsIntegralUnit x} := by
     simpa [τ] using isIntegralUnit_one_sub_uniformizer_mul hz
   exact ⟨z_int, w * s, mul_mem w_int s_int, by rwa [mul_assoc]⟩
 
-omit [DecidableEq n] in
+omit [DecidableEq n] [Fintype a] in
 /-- The primitive `n × a` matrices over a semilocal field (entries in the ring of integers `O`, with
 a left inverse over `O`) form a closed and open set. -/
-lemma isClopen_setOf_isPrimitiveMatrix : IsClopen {y : Matrix n a F | IsPrimitiveMatrix O y} := by
+lemma isClopen_setOf_isPrimitiveMatrix [Finite a] : IsClopen {y : Matrix n a F | IsPrimitiveMatrix O y} := by
+  let : Fintype a := Fintype.ofFinite a
   constructor
   · -- The set is the projection of the compact set of integral pairs `(y, L)` with `L * y = 1`.
     let K : Set (Matrix n a F × Matrix a n F) :=
@@ -251,6 +254,7 @@ structure IsTwoSidedPrimitiveCosetSection (r : GL b F ⧸ intGL b (O : Subring F
     ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (r q).val⁻¹)
 
 variable (F b n) in
+omit [DecidableEq n] in
 /-- For a semilocal field `F` with ring of integers `O` there are representatives `r q` of the
 cosets `q` in `GL_b(F)/GL_b(O)` such that, for every `n × b` matrix `y` with a left inverse, exactly
 one `q` makes `y * r q` primitive and exactly one makes `y * (r q)⁻¹` primitive
@@ -293,18 +297,21 @@ The former name `commonCosetRep` referred to using them to make both products pr
 def cosetRepsForPrimitiveProducts : GL b F ⧸ intGL b O → GL b F :=
   (exists_isTwoSidedPrimitiveCosetSection F b n).choose
 
+omit [DecidableEq n] in
 /-- The chosen matrices `cosetRepsForPrimitiveProducts` represent the cosets of `GL_b(O)` in `GL_b(F)`. For each
 `n × b` matrix `y` with a left inverse, exactly one of them, `r`, makes `y * r` primitive, and
 exactly one makes `y * r⁻¹` primitive (`IsTwoSidedPrimitiveCosetSection`). -/
 lemma isTwoSidedPrimitiveCosetSection_cosetRepsForPrimitiveProducts : IsTwoSidedPrimitiveCosetSection n (cosetRepsForPrimitiveProducts F b n) :=
   (exists_isTwoSidedPrimitiveCosetSection F b n).choose_spec
 
+omit [DecidableEq n] in
 /-- For `y` with a left inverse, exactly one of the chosen coset representatives `r` makes `y * r`
 primitive (integral with an integral left inverse). -/
 lemma existsUnique_isPrimitiveMatrix_mul_cosetRepsForPrimitiveProducts {y : Matrix n b F} (hy : HasLeftInv y) :
     ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (cosetRepsForPrimitiveProducts F b n q).val) :=
   isTwoSidedPrimitiveCosetSection_cosetRepsForPrimitiveProducts.existsUnique_mul y hy
 
+omit [DecidableEq n] in
 /-- For `y` with a left inverse (`HasLeftInv y`), exactly one coset `q` of `GL b O` in `GL b F`
 makes `y * (cosetRepsForPrimitiveProducts F b n q)⁻¹` primitive (entries in `O`, with a left inverse that has
 entries in `O`). -/
@@ -312,6 +319,7 @@ lemma existsUnique_isPrimitiveMatrix_mul_inv_cosetRepsForPrimitiveProducts {y : 
     ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (cosetRepsForPrimitiveProducts F b n q).val⁻¹) :=
   isTwoSidedPrimitiveCosetSection_cosetRepsForPrimitiveProducts.existsUnique_mul_inv y hy
 
+omit [DecidableEq n] in
 /-- The coset evaluation of a Schwartz–Bruhat function on matrices with a left inverse has
 finite support along the orbit of a matrix with a left inverse. -/
 lemma finite_support_cosetEval (y : Matrix n b F) (hy : HasLeftInv y)
@@ -359,6 +367,7 @@ def detWeightedCosetSum (χ : MulChar F ℂ) (y : Matrix n b F) (Ψ : Matrix n b
   ∑ᶠ q : GL b F ⧸ intGL b O,
     χ (cosetRepsForPrimitiveProducts F b n q).val.det * Ψ (y * (cosetRepsForPrimitiveProducts F b n q).val)
 
+omit [DecidableEq n] in
 /-- Evaluate the determinant-weighted sum over any finite set containing the contributing cosets. -/
 lemma detWeightedCosetSum_eq_sum (χ : MulChar F ℂ) (y : Matrix n b F) (Ψ : Matrix n b F → ℂ)
     (t : Finset (GL b F ⧸ intGL b O))
@@ -367,6 +376,7 @@ lemma detWeightedCosetSum_eq_sum (χ : MulChar F ℂ) (y : Matrix n b F) (Ψ : M
       ∑ q ∈ t, χ (cosetRepsForPrimitiveProducts F b n q).val.det * Ψ (y * (cosetRepsForPrimitiveProducts F b n q).val) :=
   finsum_eq_sum_of_support_subset _ fun q hq ↦ ht q (right_ne_zero_of_mul hq)
 
+omit [DecidableEq n] in
 /-- Sections add on Schwartz–Bruhat functions supported on matrices with a left inverse. -/
 lemma detWeightedCosetSum_add (χ : MulChar F ℂ) (y : Matrix n b F) (hy : HasLeftInv y)
     {Φ Ψ : Matrix n b F → ℂ} (hΦ : Φ ∈ schwartzBruhat HasLeftInv)
@@ -379,6 +389,7 @@ lemma detWeightedCosetSum_add (χ : MulChar F ℂ) (y : Matrix n b F) (hy : HasL
   simpa only [detWeightedCosetSum, Pi.add_apply, mul_add] using
     finsum_add_distrib (h_finite hΦ) (h_finite hΨ)
 
+omit [DecidableEq n] in
 /-- Multiplying the matrix function by a scalar multiplies its coset section by that scalar. -/
 lemma detWeightedCosetSum_smul (χ : MulChar F ℂ) (y : Matrix n b F)
     (c : ℂ) (Ψ : Matrix n b F → ℂ) :
@@ -474,6 +485,7 @@ def primitiveCosetSection (χ : MulChar F ℂ) (y : Matrix n b F)
   let g := cosetRepsForPrimitiveProducts F b n q
   χ g.val.det * Ψ (y * g.val)
 
+omit [DecidableEq n] in
 /-- If the representative of `q` makes `y` primitive, only that coset contributes to
 `detWeightedCosetSum` on functions supported on primitive matrices. -/
 lemma primitiveCosetSection_spec (χ : MulChar F ℂ) (y : Matrix n b F)
@@ -488,12 +500,14 @@ lemma primitiveCosetSection_spec (χ : MulChar F ℂ) (y : Matrix n b F)
   simpa [primitiveCosetSection] using detWeightedCosetSum_eq_sum χ y Ψ {q} fun p hp ↦
     by simp [h_unique p (hΨ _ hp)]
 
+omit [DecidableEq b] [Fintype a] [Fintype b] in
 /-- A matrix `x` consists of the rows `a` of `k⁻¹` (`invLastRows`) for some `k` in `GL n O` exactly
 when `xᵀ` is primitive (integral, with an integral left inverse). -/
-lemma exists_eq_invLastRows_iff_isPrimitiveMatrix (e : b ⊕ a ≃ n) (x : Matrix a n F) :
+lemma exists_eq_invLastRows_iff_isPrimitiveMatrix [Finite a] [Finite b] (e : b ⊕ a ≃ n) (x : Matrix a n F) :
     (∃ k ∈ intGL n O, x = invLastRows e k) ↔ IsPrimitiveMatrix O xᵀ :=
   (exists_invLastRows_iff_transpose e).trans (isValuationPair.exists_firstCols_iff _)
 
+omit [DecidableEq n] in
 /-- Let `Φ` be locally constant with compact support in the `x` such that `xᵀ` has a left inverse.
 There is a finite set `t` of cosets `q` in `GL_a(F)/GL_a(O)` such that each `x` in the support has
 `xᵀ * r⁻¹` primitive for the chosen representative `r = cosetRepsForPrimitiveProducts F a n q` of some `q` in
@@ -518,6 +532,7 @@ open scoped Classical in
 def sectionOnPrimitiveRows (χ : MulChar F ℂ) (Φ : Matrix a n F → ℂ) (x : Matrix a n F) : ℂ :=
   if IsPrimitiveMatrix O xᵀ then detWeightedCosetSum χ xᵀ (fun y ↦ Φ yᵀ) else 0
 
+omit [DecidableEq n] in
 /-- An invariant linear map takes the same value on a Schwartz–Bruhat row function
 and on its section restricted to primitive rows. -/
 private lemma linearMap_sectionOnPrimitiveRows_eq (χ : MulChar F ℂ) {X : Type*}
@@ -610,13 +625,15 @@ lemma sameSectionPairs.exists_linear_factor (χ : MulChar F ℂ) (e : b ⊕ a �
     _ = f p := by rw [h_class, Submodule.mkQ_apply, Submodule.liftQ_apply]
     _ = Λ Φ := rfl
 
+omit [DecidableEq b] in
 /-- Multiplying the argument by a unit `ε` of `O` divides the second of two matched functions by
 `χ ε ^ card b`, the value of `χ` at the determinant of the scalar matrix `ε` of size `b`. -/
 lemma matchedColFn_eq_detChar_mul_scalarTranslate {R r : Type} [CommRing R]
-    [Fintype r] [DecidableEq r] {O : Subring R}
+    [Finite r] {O : Subring R}
     {σ : b ⊕ r ≃ n} {χ : MulChar R ℂ} {Φ : Matrix r n R → ℂ} {Ψ : Matrix n b R → ℂ}
     (h : AreMatched O σ χ Φ Ψ) (ε : Oˣ) (X : Matrix n b R) :
     Ψ X = χ ε ^ Fintype.card b * Ψ ((ε.val : R) • X) := by
+  classical
   have h_smul : (ε.val : R) • X = X * scalar b (ε.val : R) := by simp [← ext_iff, mul_comm]
   rw [h_smul, mul_comm]
   simpa [eq_comm] using h.right_mul _ ⟨.scalar b ε, rfl⟩ X
@@ -634,13 +651,14 @@ matrices `invLastRows e k` and `firstCols e k` respectively, and `Φ (invLastRow
 Ψ (firstCols e k)` for `k` in `intGL n O`. Let `i` be in `intGL n O` and `j` in `GL n R`. Suppose
 `invLastRows e j = invLastRows e i`. Suppose also that `firstCols e j`, the columns of `j` in the
 block `b`, is primitive. Then `Φ (invLastRows e j) = χ (det j) * Ψ (firstCols e j)`. -/
-lemma apply_invLastRows_eq_of_isPrimitiveMatrix {R a b n : Type} [CommRing R] [Fintype a]
-    [Fintype b] [DecidableEq b] [Fintype n] [DecidableEq n] {O : Subring R} {e : b ⊕ a ≃ n}
+lemma apply_invLastRows_eq_of_isPrimitiveMatrix {R a b n : Type} [CommRing R] [Finite a]
+    [Finite b] [DecidableEq b] [Fintype n] [DecidableEq n] {O : Subring R} {e : b ⊕ a ≃ n}
     {χ : MulChar R ℂ} {Φ : Matrix a n R → ℂ} {Ψ : Matrix n b R → ℂ} (hΦΨ : AreMatched O e χ Φ Ψ)
     {i j : GL n R} (hi : i ∈ intGL n O) (h_rows : invLastRows e j = invLastRows e i)
     (hj_prim : IsPrimitiveMatrix O (firstCols e j)) :
     Φ (invLastRows e j) = χ j.val.det * Ψ (firstCols e j) := by
   classical
+  let : Fintype b := Fintype.ofFinite b
   -- Both blocks of columns span the kernel of the common rows, so they differ by some `g`.
   have h_span {k l : GL n R} (hkl : invLastRows e l = invLastRows e k) :
       firstCols e l * (invFirstRows e l * firstCols e k) = firstCols e k :=
@@ -672,19 +690,22 @@ variable {a b n : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] 
   [DecidableEq n] {F : Type} [SemilocalField F] {χ : MulChar F ℂ} {e : b ⊕ a ≃ n}
   {Φ : Matrix a n F → ℂ} {Ψ : Matrix n b F → ℂ}
 
+omit [DecidableEq b] [Fintype a] [Fintype b] in
 /-- If `Φ` and `Ψ` are matched functions over the ring of integers `O` of `F` (`AreMatched`), then
 `y ↦ Φ yᵀ` vanishes off the primitive matrices (integral, with an integral left inverse). -/
-lemma isPrimitiveMatrix_of_apply_transpose_ne_zero (hΦΨ : AreMatched O e χ Φ Ψ) (y : Matrix n a F)
+lemma isPrimitiveMatrix_of_apply_transpose_ne_zero [Finite a] [Finite b] (hΦΨ : AreMatched O e χ Φ Ψ) (y : Matrix n a F)
     (hy : Φ yᵀ ≠ 0) : IsPrimitiveMatrix O y :=
   (exists_eq_invLastRows_iff_isPrimitiveMatrix e yᵀ).1 (hΦΨ.supp_left yᵀ hy)
 
+omit [DecidableEq b] [DecidableEq a] [Fintype a] [Fintype b] in
 /-- Let `F` be a semilocal field with ring of integers `O` (`SemilocalField.O`), and `χ` a tame
 character of `F`. Let `e : b ⊕ a ≃ n` mark `b` as the first and `a` as the last indices. Let `Φ` and
 `Ψ` be matched functions over `O` (`AreMatched`): they vanish off the rows `a` of `k⁻¹`
 (`invLastRows e k`) and off the columns `b` of `k` (`firstCols e k`), for `k` in `GL n O`, and `Φ
 (invLastRows e k) = χ (det k) * Ψ (firstCols e k)`. If `Ψ` is locally constant, so is `y ↦ Φ yᵀ`. -/
-lemma isLocallyConstant_comp_transpose (hχ : TameLocalChar χ) (hΦΨ : AreMatched O e χ Φ Ψ)
+lemma isLocallyConstant_comp_transpose [Finite a] [Finite b] (hχ : TameLocalChar χ) (hΦΨ : AreMatched O e χ Φ Ψ)
     (hΨ : IsLocallyConstant Ψ) : IsLocallyConstant fun y : Matrix n a F ↦ Φ yᵀ := by
+  classical
   let S : Set (Matrix n a F) := {y | IsPrimitiveMatrix O y}
   let f (y : Matrix n a F) : ℂ := Φ yᵀ
   have hS : IsClopen S := isClopen_setOf_isPrimitiveMatrix

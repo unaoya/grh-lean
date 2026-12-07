@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeMajorants
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Convergence and truncation of block amplitudes

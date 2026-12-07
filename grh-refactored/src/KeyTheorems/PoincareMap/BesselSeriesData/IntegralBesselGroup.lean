@@ -4,6 +4,9 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # Integral points and the level of the Bessel group
@@ -380,7 +383,7 @@ variable [StarRing A]
 /-- The vector representing a row against an invertible Hermitian matrix.
 Extracted by multiplying the row by the inverse and conjugating. -/
 noncomputable def hermitianRowVector (J : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A)
-    [IsHermitianUnit J] (l : 𝔰.BesselIndex → A) : 𝔰.BesselIndex → A :=
+    (l : 𝔰.BesselIndex → A) : 𝔰.BesselIndex → A :=
   star (rowMulMatrixInv J l)
 
 /-- For an invertible hermitian matrix `J`, every row vector is `vᴴ J` for some `v`. -/

@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.CongruenceLinkLifts
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Saturated lattices in the definite part of a link
@@ -35,6 +36,7 @@ variable {c c' : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ + 2)}
 
 variable [Fintype τ] {s : S.ResidueGL} {x : ℕ}
 
+omit [HasPrimitiveRoot5040 E] in
 /-- Let `V` be a subspace of `X₀` and let `Λ` be the lattice of the class `c`. Let the frame be
 `e₁, …, e_ϱ, z`, with isotropic part `A` spanned by `e₁, …, e_ϱ`, and let
 `k = S.translateByClassReps c c' γ`. The index of `Λ ∩ V ∩ L_γ` in the saturated lattice `Λ ∩ V`

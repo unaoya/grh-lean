@@ -175,7 +175,7 @@ lemma abs_conjHolomorphicWeight_le (c : D.RowIndex) :
     (by have := D.k_add_t_add_one_le_halfGap; omega) c
   have h_parameter : D.paramW τ = paramWAt D.basisNumber (targetParameterAt D.k (D.weight τ) D.halfGap) := rfl
   have h_bound : |conjHolomorphicWeight j τ c| ≤ (2 * D.liftWeight D.m τ + 2 * D.r : ℕ) := by
-    simpa only [conjHolomorphicWeight, h_parameter, liftWeight] using h_param
+    simpa only [conjHolomorphicWeight, h_parameter, AdmissibleData.WeightScales.liftWeight] using h_param
   grw [← cast_abs, h_bound]
   push_cast
   linarith [(D.le_of_hasLogBound : (2 * D.r : ℝ) ≤ D.b)]

@@ -1,9 +1,9 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbertData
 public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Kernels kill bounded radical-invariant functions; dilations along isotropic subspaces
@@ -43,7 +43,7 @@ constant terms that makes forms cuspidal. In the application `D` consists of dil
 isotropic subspace paired with their scale factors, and `H` is a logarithmic height.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 namespace AutomorphicForm.DiscreteSeries
 end AutomorphicForm.DiscreteSeries

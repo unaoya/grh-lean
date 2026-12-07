@@ -1,6 +1,7 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 
 /-!
 # Algebra norm of finite adeles

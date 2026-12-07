@@ -3,7 +3,8 @@ module
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.ParahoricStructure
-public import GaloisRepresentations.Existence.Shimura.Uniformisation.HolomorphicFamilies
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalInstances
 
 /-!
 # Quadratic relation and injectivity of U_t at pro-p Iwahori level
@@ -43,7 +44,7 @@ Conjugation by a monomial matrix carries one parahoric subgroup into another
 simple transposition.
 -/
 
-open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

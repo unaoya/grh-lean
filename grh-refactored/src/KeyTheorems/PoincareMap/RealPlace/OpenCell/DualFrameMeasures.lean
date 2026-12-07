@@ -3,6 +3,9 @@ module
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.FrameFibre
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.GramSection
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
 
 /-!
 # The dual frame and measures for its coordinates
@@ -17,7 +20,7 @@ component of the last vector.
 Source: undetermined.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -87,7 +90,7 @@ def finSumUnitEquiv (j : ℕ) : Fin j ⊕ Unit ≃ Fin (j + 1) :=
 /-- The matrix `joinCol (finSumUnitEquiv j) p`, made of the `j` columns of `p.1` followed by the vector
 `p.2`, agrees with `p.1` in each column before the last. -/
 @[simp]
-theorem joinCol_castSucc {l : Type} [Fintype l] [DecidableEq l] {j : ℕ}
+theorem joinCol_castSucc {l : Type} {j : ℕ}
     (p : Matrix l (Fin j) ℂ × (l → ℂ)) (i : l) (b : Fin j) :
     joinCol (finSumUnitEquiv j) p i b.castSucc = p.1 i b := by
   simpa [finSumUnitEquiv] using joinCol_inl (finSumUnitEquiv j) p i b
@@ -95,7 +98,7 @@ theorem joinCol_castSucc {l : Type} [Fintype l] [DecidableEq l] {j : ℕ}
 /-- The matrix `joinCol (finSumUnitEquiv j) p`, made of the `j` columns of `p.1` followed by the vector
 `p.2`, has the last column `p.2`. -/
 @[simp]
-theorem joinCol_last {l : Type} [Fintype l] [DecidableEq l] {j : ℕ}
+theorem joinCol_last {l : Type} {j : ℕ}
     (p : Matrix l (Fin j) ℂ × (l → ℂ)) (i : l) : joinCol (finSumUnitEquiv j) p i (last j) = p.2 i := by
   simpa [finSumUnitEquiv] using joinCol_inr (finSumUnitEquiv j) p i
 

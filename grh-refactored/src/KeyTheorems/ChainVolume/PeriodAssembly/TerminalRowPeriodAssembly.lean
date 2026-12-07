@@ -453,7 +453,7 @@ private lemma lastPathScale_eq_proportionalFactor_div_card_of_twistPlaces
 diagonal line periods is the branching class period with the two terminal scales. -/
 private lemma sum_diagonalLinePeriod_eq_mul_branchingClassPeriod
     {E X : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {n : Bool → Type}
-    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)] [Nonempty (n false)]
+    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)]
     {s : ∀ z, n z → ℤˣ} {r : Unit → ℤˣ} {σ : n false ⊕ Unit ≃ n true}
     {hσ : (s false ⊕ᵥ r) ∘ σ.symm = s true}
     {κ : Bool → InfinitePlace E → ℕ → ℕ} {e : Bool → InfinitePlace E → ℤ}
@@ -489,7 +489,7 @@ lemma sum_chainPairings_eq_mul_branchingClassPeriod
     {E R : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
     [CommRing R] [Fintype R]
     {n : Bool → ℕ → Type} [∀ z i, Fintype (n z i)] [∀ z i, DecidableEq (n z i)]
-    {m : ℕ} [Nonempty (n false m)]
+    {m : ℕ}
     {s : ∀ z i, n z i → ℤˣ} {line : Unit → ℤˣ}
     {σ : n false m ⊕ Unit ≃ n true m}
     {hσ : (s false m ⊕ᵥ line) ∘ σ.symm = s true m}

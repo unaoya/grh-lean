@@ -5,7 +5,6 @@ public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
 public import KeyTheorems.ChainVolume.CarrierForms.ExchangePairBounds
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.CarrierForms.DeterminantKernelEquivariance
@@ -15,6 +14,7 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.HarishChandra.SignedBasisNumber
 public import KeyTheorems.ChainVolume.CarrierForms.CarrierTraceClassSums
 import all KeyTheorems.ChainVolume.CarrierForms.CarrierTraceClassSums
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Rapid decrease and holomorphicity of the carrier trace period
@@ -44,7 +44,7 @@ open Finset Matrix Function
 highest vector gives the positive staircase weight, and the compact group's
 action on the letter polynomials extends this to its translates. -/
 private lemma polyVector_letterPoly_mem_holomorphicData_pos
-    {E n n' : Type} [Field E] [CMType E] [WeilData E]
+    {E n n' : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
     {s : n → ℤˣ} {O : n → ℤ} {o : n → ℕ} {l : n → ℤ}
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} (w : NumberField.InfinitePlace E → ℤ)

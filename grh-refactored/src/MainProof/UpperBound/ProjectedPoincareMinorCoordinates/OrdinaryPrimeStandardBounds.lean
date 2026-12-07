@@ -1,7 +1,10 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Divisibility.PrimeKindPartition
 public import MainProof.Data.ThetaLifts
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossSums
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.TranslationIntegrality
 public import MainProof.Data.LevelsAndForms
 import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaces
@@ -82,7 +85,7 @@ lemma diagramWeightBounds_for_chainGauge {P : Parameters} (D : AdmissibleData P)
       (D.x ^ 60) := by
   have := D.hasLogUpper_of_le (D.n_mono hj)
   have h_weight (τ : D.Φ) : D.liftWeight 1 τ = D.weight τ + 3 * D.halfGap := by
-    rw [D.liftWeight_eq, AdmissibleData.gap]
+    rw [D.liftWeight_eq, AdmissibleData.TowerRanks.gap]
     omega
   exact diagramWeightBounds_columnCountsAt D.k D.t D.halfGap D.a j D.aPlaces
     D.weight (D.liftWeight 1) D.x D.x₁
@@ -97,7 +100,7 @@ theorem gaugeLe_expandedChain_of_smallNonsplit {P : Parameters} {D : AdmissibleD
     [Fact p.Prime] [PadicPlace p]
     {ϑ : ClassField.TameChar D.E (D.M * D.N)} {Ψ : D.Translations →₀ ℂ}
     (hQ : p.Coprime ϑ.normQ)
-    (h_small : D.IsSmallNonsplit p)
+    (h_mem : p ∈ D.smallNonsplitPrimes)
     (h_support : ∀ x ∈ Ψ.support, x ∈ Seesaw.weightedChainTranslations D.X (ϑ.normQ * D.N)
       (star (D.piM : 𝔸f D.E)))
     (h_chain : IsIntegralWeightedChain (p := p) (D.liftKernel ϑ) D.m Ψ D.translateDatum)
@@ -109,6 +112,7 @@ theorem gaugeLe_expandedChain_of_smallNonsplit {P : Parameters} {D : AdmissibleD
     GaugeLe 1 (p ^ (collisionLoss + comparison - D.gain p))
       (ThetaLift.weightedChainSum (D.liftKernel ϑ) Ψ D.translateDatum D.m φ.val) := by
   classical
+  have h_small := mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem
   obtain ⟨hp_M, hp_N, -⟩ := h_small.not_dvd_M_mul_N
   have h_standard (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
       (D.translateDatum x j).val ∈ Parameters.standardData (D.homX j) 1 :=
@@ -129,24 +133,22 @@ theorem gaugeLe_expandedChain_of_notMem_smallNonsplit {P : Parameters} {D : Admi
     [Fact p.Prime] [PadicPlace p]
     {ϑ : ClassField.TameChar D.E (D.M * D.N)} {Ψ : D.Translations →₀ ℂ}
     (hQ : p.Coprime ϑ.normQ)
-    (hN : p ≠ D.N) (h_mem : p ∉ D.smallNonsplitPrimes)
+    (h : IsNeitherSmallNorLevel D.smallNonsplitPrimes D.N p)
     (h_support : ∀ x ∈ Ψ.support, x ∈ Seesaw.weightedChainTranslations D.X (ϑ.normQ * D.N)
       (star (D.piM : 𝔸f D.E)))
     (h_chain : IsIntegralWeightedChain (p := p) (D.liftKernel ϑ) D.m Ψ D.translateDatum)
     {φ : D.SourceForm} (hφ : φ ∈ D.IntegralSourceForm) :
     GaugeLe 1 1 (ThetaLift.weightedChainSum (D.liftKernel ϑ) Ψ D.translateDatum D.m φ.val) := by
   classical
+  obtain ⟨h_mem, hN⟩ := h
   have hd : p ≠ P.d := by
     rintro rfl
     exact h_mem (mem_smallNonsplitPrimes_iff_isSmallNonsplit.2
       ⟨D.lt_of_hasLogBound, by simp [chiK, ZMod.natCast_self]⟩)
-  have h_generator : D.piMBar ≠ 0 :=
-    NumberFields.ne_zero_of_mul_star_eq_natCast (N := D.M)
-      (by simpa only [AdmissibleData.M, Nat.cast_mul] using D.piMBar_mul_star)
   exact ThetaLift.gaugeLe_weightedChainSum_of_standardData_of_prime_ne
     (P := P) (s := D.towerExp) (p := p) (K := D.levelX)
     D.isLiftWeight_columnCount (D.hasWeight_rankTwist_source ϑ) (D.hasWeight_rankTwist_target ϑ)
-    h_generator hd h_chain
+    D.piMBar_ne_zero hd h_chain
     (fun x hx j _ ↦ translateDatum_mem_standardData hQ hN (h_support x hx) j (.inl rfl)) φ.prop hφ.2
 
 end AdmissibleData

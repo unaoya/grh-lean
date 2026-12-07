@@ -1,6 +1,14 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.PointClass.ProjectiveNonvanishing
+public import GaloisRepresentations.Existence.Cohomology.Hodge.GrothendieckSymbol
+public import GaloisRepresentations.Existence.Cohomology.Hodge.PointClasses
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.Cohomology.Hodge.CoincidenceJacobians
+public import GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
 
 /-!
 # The Hodge–Tate map keeps classes of points on a projective variety linearly independent
@@ -391,9 +399,9 @@ open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.
 the pairs `(x, [Λ(v)])` where `v` are coordinates of `x` with a unit entry and the values `Λ(v)`
 generate the unit ideal (`hΓ`). If the first projection `Γ → Y` is a monomorphism, then `Γ` is
 covered by charts of the dimension `d` of `Y`. -/
-lemma Existence.Variety.isChartCovered_graph_projection {k : Type} [Field k] [CharZero k]
+lemma Existence.Variety.isChartCovered_graph_projection {k : Type} [Field k]
     {R : CommRingCat} [Algebra R.carrier k] {Y : Over (AlgebraicGeometry.Spec R)} {d n : ℕ}
-    [HasAtlas d (algPointsOf k R Y)] {ι : Type} [Finite ι] {L : LineBundle Y.left ι}
+    [HasAtlas d (algPointsOf k R Y)] {ι : Type} {L : LineBundle Y.left ι}
     [Fact (L.IsProjEmbedding Y.hom)] {Λ : Fin (n + 1) → homogeneousSubmodule ι k 1}
     {Γ : Subfunctor (algPointsOf k R Y ⊗ projSpace k n)}
     (hΓ : ∀ (A : CommAlg k) (x : (algPointsOf k R Y ⊗ projSpace k n).obj A),

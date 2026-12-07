@@ -2,6 +2,12 @@ module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Heisenberg floor measures and the Bessel unipotent Haar measure
@@ -15,7 +21,7 @@ Source: undetermined. General facts on the Haar measure of a unipotent group as 
 Heisenberg measures; no reference is recorded here.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

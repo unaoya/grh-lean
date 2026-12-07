@@ -83,6 +83,7 @@ noncomputable def frameDifferenceColumns (S : BesselSeriesData E 𝔰) (j : Fin 
     Matrix 𝔰.κ (Fin 𝔰.ϱ) E :=
   (S.frameDifferenceQuotient j γ γ').submatrix id Fin.castSucc
 
+omit [HasPrimitiveRoot5040 E] in
 /-- For two terms of cell rank `j` with the same integral frame product `Z`, suppose the
 columns of the difference `Δ` of their `X₀` frame coordinates lie in `d • S.classLatticeX₀ c`
 after embedding in the finite adeles, with `d = M * leadingMinor Z j`. Then the columns of `η = S.frameDifferenceColumns j γ γ'` are
@@ -166,7 +167,7 @@ lemma genIndex_algebraMap_le_pow_of_norm_sq_le {x : E} {e : ℕ}
   simp
 
 omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
-private lemma mul_level_sq_pow_le_of_le_two [S.HasLevelAndSizeBounds] {a : ℝ} (ha : 0 ≤ a)
+private lemma mul_level_sq_pow_le_of_le_two {a : ℝ} (ha : 0 ≤ a)
     (h_a : a ≤ S.b ^ (270 * 𝔰.n ^ 2)) {r : ℕ} (hr : r ≤ 2) :
     (S.M : ℝ) ^ 2 * a ^ r ≤ S.b ^ (2 * 𝔰.n ^ 3) := by
   have h_cube : 300 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)
@@ -198,6 +199,7 @@ lemma HasBoxOverlap.genIndex_M_mul_leadingMinor_le {γ : S.G E} (j : Fin (𝔰.�
           (sq_nonneg _) (h_near.norm_map_leadingMinor_sq_le j v) (by decide)
 
 omit [S.HasLevelAndSizeBounds] in
+omit [HasPrimitiveRoot5040 E] in
 /-- If `Z` has integral entries, then the modulus `S.frameModulus j Z = M det (Y Yᴴ)` is integral,
 where `M = S.M` and `Y` consists of the first `j` rows of `Z` completed by rows of `1`. -/
 lemma frameModulus_mem_integralAdeles_of_isIntegral {j : Fin (𝔰.ϱ + 2)}

@@ -1,7 +1,10 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
 public import KeyTheorems.PoincareMap.LocalDensities.Places.Lengths
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Local data for the floor measures and the depth weights
@@ -16,7 +19,7 @@ points.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

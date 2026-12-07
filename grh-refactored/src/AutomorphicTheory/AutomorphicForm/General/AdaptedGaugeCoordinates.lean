@@ -4,6 +4,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEig
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import NumberTheory.ProductFormula.CoordinateMinors
 import NumberTheory.ProductFormula.CoordinateColength
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Integral gauges at adapted class representatives

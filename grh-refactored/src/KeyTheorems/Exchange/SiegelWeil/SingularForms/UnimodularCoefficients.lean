@@ -3,6 +3,8 @@ module
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.CentreCoefficients
 public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
 public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Singular forms governed by unimodular coefficients

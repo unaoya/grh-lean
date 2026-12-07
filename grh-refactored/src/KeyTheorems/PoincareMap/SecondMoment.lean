@@ -1,9 +1,11 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.Moments
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.FixerBounds
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.ClosedReductions
 public import Foundations.LinearAlgebra.HilbertSchmidt
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # The second moment of the Poincaré map
@@ -13,10 +15,13 @@ Hilbert–Schmidt norms of the translated operators.
 
 ## Relation to the literature
 
+For the expansion of Petersson inner products of Poincaré series, see H. Petersson,
+*Über die Entwicklungskoeffizienten der automorphen Formen*, Acta Math. 58 (1932).
+
 Source: new. The second moment of the Poincaré map, shown for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -184,26 +189,26 @@ a linear map from the source to `V`. Suppose `HasAmplitudeBlocks`: the block `(c
 `P_s = P* ρ(s) P` is the conjugate of `A(c, s, c') / ν`, where `ν = S.unipotentCovolume > 0` and
 `A(c, s, c')` is the sum, over the rational `γ` in `G` such that `h_c⁻¹ γ h_c'` is integral with
 reduction `s`, of an integral of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class
-`c`). Then `‖P* P‖² ≤ 2 D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the dimension of
+`c`). Then `‖P* P‖² ≤ (1 + 3 b⁻²⁰)² D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the dimension of
 the source. -/
 lemma HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le [HasPrimitiveRoot5040 E]
     (hP : S.HasAmplitudeBlocks ρ P) :
-    hilbertSchmidtNorm (P.adjoint ∘ₗ P) ^ 2 ≤ (1 + (S.b ^ 6)⁻¹) ^ 2 * S.sourceDim := by
+    hilbertSchmidtNorm (P.adjoint ∘ₗ P) ^ 2 ≤ (1 + 3 * (S.b ^ 20)⁻¹) ^ 2 * S.sourceDim := by
   let one : End ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)) := 1
   have h_triangle : hilbertSchmidtNorm (P.adjoint ∘ₗ P) ≤ hilbertSchmidtNorm (P.adjoint ∘ₗ P - one)
     + hilbertSchmidtNorm one := by
     simpa [hilbertSchmidtNorm] using norm_add_le (hilbertSchmidtVector (P.adjoint ∘ₗ P - one))
       (hilbertSchmidtVector one)
   have h_error : hilbertSchmidtNorm (P.adjoint ∘ₗ P - one) ≤
-      (S.b ^ 6)⁻¹ * hilbertSchmidtNorm one := by
+      3 * (S.b ^ 20)⁻¹ * hilbertSchmidtNorm one := by
     have h_sq : hilbertSchmidtNorm (P.adjoint ∘ₗ P - one) ^ 2 ≤
-        ((S.b ^ 6)⁻¹ * hilbertSchmidtNorm one) ^ 2 := by
-      rw [mul_pow, hilbertSchmidtNorm_one_sq_eq_sourceDim, inv_pow, ← pow_mul, ← div_eq_inv_mul]
+        ((3 * (S.b ^ 20)⁻¹) * hilbertSchmidtNorm one) ^ 2 := by
+      rw [mul_pow, hilbertSchmidtNorm_one_sq_eq_sourceDim]
       exact hP.hilbertSchmidtNorm_sub_one_sq_le
     exact (abs_le_of_sq_le_sq' h_sq
       (mul_nonneg (by positivity) (hilbertSchmidtNorm_nonneg _))).2
   calc hilbertSchmidtNorm (P.adjoint ∘ₗ P) ^ 2 ≤
-      ((1 + (S.b ^ 6)⁻¹) * hilbertSchmidtNorm one) ^ 2 := by
+      ((1 + 3 * (S.b ^ 20)⁻¹) * hilbertSchmidtNorm one) ^ 2 := by
         apply pow_le_pow_left₀ (hilbertSchmidtNorm_nonneg _) _ 2
         linarith
     _ = _ := by rw [mul_pow, hilbertSchmidtNorm_one_sq_eq_sourceDim]
@@ -226,7 +231,7 @@ constants of the local Bessel systems) and `UnitaryGroups.mass` (the sum of `1 /
 standard lattice). -/
 theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le [WeilData E] (hP : S.HasAmplitudeBlocks ρ P)
     (h_bessel_bounds : S.HasBesselLocalBounds)
-    (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) :
+    (hρ : ρ.IsUnitary) :
     ∑ s : S.ResidueGL, hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P) ^ 2 ≤
       secondMomentFactor S.b * S.mainSecondMoment := by
   -- The singleton values have positive type. The identity estimate bounds the scalar cosets.
@@ -235,21 +240,25 @@ theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le [WeilData E] (hP : S.Has
         (secondMoment (S.amplitudeSum .full .univ) {s⁻¹ * t} : ℝ) := by
     rw [inner_hilbertSchmidtVector_translate hρ, hP.hilbertSchmidtNorm_sq_eq_secondMoment]
   have h_one : secondMoment (S.amplitudeSum .full .univ) {1} ≤
-      (1 + (S.b ^ 6)⁻¹) ^ 2 * S.sourceDim := by
+      (1 + 3 * (S.b ^ 20)⁻¹) ^ 2 * S.sourceDim := by
     rw [← hP.hilbertSchmidtNorm_sq_eq_secondMoment, map_one, End.one_eq_id (M := V),
       LinearMap.id_comp]
     exact hP.hilbertSchmidtNorm_adjoint_comp_sq_le
-  have h_factor : (1 + (S.b ^ 6)⁻¹) ^ 2 ≤ 4 := by
-    calc _ ≤ (1 + 1 : ℝ) ^ 2 := by
-          gcongr
-          exact inv_le_one_of_one_le₀ (one_le_pow₀ S.one_le_b)
+  have h_factor : (1 + 3 * (S.b ^ 20)⁻¹) ^ 2 ≤ 4 := by
+    have h_pow : 3 ≤ S.b ^ 20 :=
+      (show 3 ≤ S.b by linarith [S.thousand_le_b]).trans (le_self_pow₀ S.one_le_b (by decide))
+    have h_small : 3 * (S.b ^ 20)⁻¹ ≤ 1 := by
+      rw [← div_eq_mul_inv]
+      exact (div_le_iff₀ (pow_pos S.b_pos _)).2 (by simpa using h_pow)
+    calc
+      _ ≤ (1 + 1 : ℝ) ^ 2 := by gcongr
       _ = _ := by norm_num
   have h_scalar_bound : (S.M : ℝ) ^ Core.numInfPlaces E * Nat.card (S.reducedImage besselS) *
         secondMoment (S.amplitudeSum .full Set.univ) {1} ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment / 2 := by
     calc _ ≤ (S.M : ℝ) ^ Core.numInfPlaces E * Nat.card (S.reducedImage besselS) *
-          ((1 + (S.b ^ 6)⁻¹) ^ 2 * S.sourceDim) := by gcongr
-      _ = (1 + (S.b ^ 6)⁻¹) ^ 2 * S.M ^ Core.numInfPlaces E * S.identitySecondMoment := by
+          ((1 + 3 * (S.b ^ 20)⁻¹) ^ 2 * S.sourceDim) := by gcongr
+      _ = (1 + 3 * (S.b ^ 20)⁻¹) ^ 2 * S.M ^ Core.numInfPlaces E * S.identitySecondMoment := by
           rw [identitySecondMoment]
           ring
       _ ≤ 4 * S.M ^ Core.numInfPlaces E * S.identitySecondMoment := by

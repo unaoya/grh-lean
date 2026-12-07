@@ -141,9 +141,9 @@ private lemma weightedPrimeSum_le_of_weight_lower {Φ : Type*} [Mul Φ]
     _ ≤ 2 * y * (2 * log x₁) := by grw [← mul_sum, sum_vonMangoldt_div_le, h_log]
     _ = 4 * y * log x₁ := by ring
 
-/-- The sum of the gains at the non-split primes below the cutoff is the sum of the
+/-- Twice the sum of the gains weighted by `log p` at the non-split primes below the cutoff is the sum of the
 prime contributions from the long rows and from all the places. -/
-private lemma two_mul_sum_gainAtPrime_mul_log {Φ : Type*} [Fintype Φ] [Mul Φ]
+lemma two_mul_sum_gainAtPrime_mul_log {Φ : Type*} [Fintype Φ] [Mul Φ]
     (a m k : ℕ) (A : Finset Φ) (placeOfInt : ℤ → Φ) (weight : Φ → ℕ)
     {x₁ : ℝ} (hx : 0 < x₁) (hxa : ⌈x₁⌉₊ ≤ a)
     (hW : ∀ τ, (a : ℝ) / x₁ ≤ weight τ ∧ (weight τ : ℝ) ≤ a) :
@@ -349,6 +349,44 @@ the infinite places, and its constant term comes from the logarithmic derivative
 abbrev _root_.ThetaFunction.mainPrimeSum {Φ : Type} [Fintype Φ]
     (d a f : ℕ) [Fact d.Prime] (weight : Φ → ℕ) : ℝ :=
   a * (log a - (∑ τ, log (weight τ)) / f + (LegendrePrimeSum.logDerivMean d 1 1).re)
+
+/-- The mean over all directions is the main term plus the averaged prime-sum
+remainder. Left multiplication by each integer's place permutes the directions. -/
+lemma mean_weightedPrimeSum_eq_mainPrimeSum_add_mean_remainder
+    {Φ : Type} [Fintype Φ] [Group Φ]
+    (d a : ℕ) [Fact d.Prime]
+    (placeOfInt : ℤ → Φ) (weight : Φ → ℕ)
+    (ha : 0 < a) (hweight : ∀ τ, 0 < weight τ) :
+    (∑ τ : Φ, ClassField.weightedPrimeSum d a placeOfInt weight a τ) / Fintype.card Φ =
+      mainPrimeSum d a (Fintype.card Φ) weight +
+        ((a : ℝ) / Fintype.card Φ) *
+          ∑ τ : Φ, LegendrePrimeSum.primeRemainder d 1 ((a : ℝ) / weight τ) := by
+  -- Re-index each inner sum by the target place `placeOfInt (-ν) * τ`.
+  have h_shift : ∑ τ : Φ, weightedPrimeSum d a placeOfInt weight a τ =
+      ∑ τ : Φ, ∑ ν ∈ Icc 1 a, LegendrePrimeSum.lambdaKResidueClass d 1 ν *
+        ((a : ℝ) / ν - weight τ)⁺ := by
+    simp only [weightedPrimeSum]
+    rw [sum_comm, sum_comm (s := univ)]
+    refine sum_congr rfl fun ν _ ↦ ?_
+    exact Fintype.sum_equiv (Equiv.mulLeft (placeOfInt (-ν))) _ _ (fun _ ↦ rfl)
+  have ha' : (0 : ℝ) < a := by exact_mod_cast ha
+  have h_inner (τ : Φ) : ∑ ν ∈ Icc 1 a, LegendrePrimeSum.lambdaKResidueClass d 1 ν *
+        ((a : ℝ) / ν - weight τ)⁺ =
+      a * (LegendrePrimeSum.primeRemainder d 1 ((a : ℝ) / weight τ) +
+        (log a - log (weight τ)) + (LegendrePrimeSum.logDerivMean d 1 1).re) := by
+    have hw : (0 : ℝ) < weight τ := by exact_mod_cast hweight τ
+    have hz : (0 : ℝ) < a / weight τ := div_pos ha' hw
+    have hzA : (a : ℝ) / weight τ ≤ a :=
+      div_le_self ha'.le (by exact_mod_cast hweight τ)
+    have h := sum_lambdaKResidueClass_mul_posPart (d := d) (q := 1) a hz hzA
+    rw [div_div_cancel₀ ha'.ne', Nat.totient_one, Nat.cast_one, div_one,
+      log_div ha'.ne' hw.ne'] at h
+    rw [h]
+  have hf : (0 : ℝ) < Fintype.card Φ := by exact_mod_cast Fintype.card_pos
+  rw [h_shift, sum_congr rfl fun τ _ ↦ h_inner τ, mainPrimeSum]
+  simp only [← mul_sum, sum_add_distrib, sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul]
+  field_simp
+  ring
 
 /-- The sum of the deviations of the weighted prime sums from their main term. -/
 abbrev _root_.ThetaFunction.totalRemainder {Φ : Type} [Mul Φ] (d a : ℕ) [Fact d.Prime]

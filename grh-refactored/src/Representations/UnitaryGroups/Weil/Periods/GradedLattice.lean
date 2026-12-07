@@ -3,6 +3,9 @@ module
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import Representations.UnitaryGroups.Weil.Periods.PointLattice
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
+public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-!
 # Iwasawa decomposition for the flag of the grades
@@ -34,7 +37,7 @@ Known result: the Iwasawa decomposition of an unramified unitary group. Source: 
 groups over local fields, Proc. Sympos. Pure Math. 33 (1979), 3.3.2.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.IsIntMatrix
 end MatrixAlgebra.IsIntMatrix
@@ -245,7 +248,7 @@ lemma gradeFlagBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) (hn : rows.N
 /-- The matrix `gradedGram Y.indexEquiv M`, the standard Gram matrix for the indexing of `Y` with
 any constant `M`, has row `i` zero outside column `Y.stringReversal i`, so it pairs grade `d` only
 with grade `-d`; this is stated for its image in the finite adeles. -/
-lemma map_gradedGram_apply_eq_zero [Fintype X]
+lemma map_gradedGram_apply_eq_zero
     (M : E) {i k : ι} (h_ne : -Y.gradeOf i ≠ Y.gradeOf k) :
     (gradedGram Y.indexEquiv M).map (algebraMap E (𝔸f E)) i k = 0 := by
   -- Row `i` of a graded Gram matrix vanishes outside column `Y.stringReversal i`.
@@ -267,7 +270,7 @@ differs from `V.xFin * x` by an element of `GL(Ô)`) such that `b` and `b⁻¹` 
 of the grading `Y`. Then for some `n` in `GL(Ô)`, with `n - 1` raising grades, the basis `b * n` has
 the same Gram matrix for the form `V.J` as the part of degree `0` of `b`. Here `E` is a CM field
 containing a primitive root of unity of order `5040`. -/
-lemma exists_gram_mul_eq_gram_degreeZeroPart [Fintype X]
+lemma exists_gram_mul_eq_gram_degreeZeroPart
     [HasPrimitiveRoot5040 E] {x : Gf E ι} {b : GL ι (𝔸f E)}
     (hb_int : (V.xFin * x.val)⁻¹ * b ∈ intGL ι (Ô E))
     (hb_deg : HasDegreeGe Y.gradeOf Y.gradeOf 0 b.val)
@@ -314,11 +317,13 @@ there is a `u` such that `(1, u)`, the adelic element that is `1` at the infinit
 `Y.unipotent` (its matrix in rational coordinates, minus `1`, raises grades) and the lattice
 `V.lattice (u * x)` of the point `u * x` is graded, that is, contains the part in each grade of each
 of its vectors. -/
-lemma exists_isGraded [Fintype X] [HasPrimitiveRoot5040 E] (x : Gf E ι) :
+lemma exists_isGraded [HasPrimitiveRoot5040 E] (x : Gf E ι) :
     ∃ u : Gf E ι, ((1, u) : G E ε) ∈ Y.unipotent ∧ Y.IsGraded (V.lattice (u * x)) := by
   -- The lattice has a basis `b * n` with the Gram matrix of the part `d` of degree `0` of `b`. So
   -- `v = b * n * d⁻¹` is a unipotent isometry, and `v⁻¹` carries the lattice to the span of `d`.
   classical
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   obtain ⟨xs, hx, hxs⟩ := ValuationPairOps.exists_fullOrder X
   let rows := Y.matrixIndexOrder xs
   have hr : ∀ i, i ∈ rows := Y.mem_matrixIndexOrder xs hxs
@@ -374,11 +379,13 @@ graded (closed under the projections to the grades) has the bounds `Y.HasLattice
 the orbit of `x` is bounded: some translate has both properties, as every orbit has a graded
 lattice. The field `E` is assumed to contain a primitive root of unity of order `5040`. -/
 lemma HasBoundedOrbit.of_forall {E X ι : Type} [Field E] [CMType E]
-    [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ} {N : E}
+    [Fintype ι] [DecidableEq ι] [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ} {N : E}
     {V : Space E ι ε} [HasPrimitiveRoot5040 E] {Y : Grading V N X s} {q : 𝔸f E} {k : ℕ}
     {x : Gf E ι} (h_bounds : ∀ r ∈ Y.besselFin,
       Y.IsGraded (V.lattice (r * x)) → Y.HasLatticeBounds q k (r * x)) :
     Y.HasBoundedOrbit q k x := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   obtain ⟨u, hu, h_graded⟩ :
       ∃ u : Gf E ι, ((1, u) : G E ε) ∈ Y.unipotent ∧ Y.IsGraded (V.lattice (u * x)) :=
     Y.exists_isGraded x

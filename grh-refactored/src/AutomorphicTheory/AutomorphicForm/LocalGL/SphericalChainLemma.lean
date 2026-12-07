@@ -41,7 +41,7 @@ linear group (non-archimedean case), Ann. ENS 19 (1986); Bernstein, P-invariant 
 GL(N), LNM 1041 (1983) for the inequality at the ends of segments.
 -/
 
-open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

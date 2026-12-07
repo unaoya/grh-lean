@@ -12,7 +12,7 @@ Finite covers by congruence cosets and expansions of compactly supported, locall
 Source: undetermined. The representatives describe finite adelic coverings and residue cosets.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
 
@@ -20,7 +20,6 @@ open ThetaLift
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -135,11 +134,16 @@ lemma blockRatioAnnihilatingRow_spec (h_unit : IsUnit (x.submatrix ι id).det) (
   rw [blockRatioAnnihilatingRow, sub_vecMul, inclMatrix_mulVec_vecMul, single_one_vecMul, sub_eq_zero]
   exact congrFun h_mul a
 
+section AnnihilatingRows
+
+omit [DecidableEq n]
+
 /-- If the block `x'` of the rows `ι` of `x` is singular, then `x` has an annihilating row: an
 integral row `l` with `l x = 0`, nonzero modulo `w` on `ι`, and zero modulo `w` outside `ι` unless
 `chosen` holds. The integral row is obtained by dividing the kernel row by its pivot. -/
 lemma exists_isAnnihilatingRow_of_det_eq_zero (h_det : (x.submatrix ι id).det = 0) :
     ∃ l : n → LocInt w, IsAnnihilatingRow ι chosen x l := by
+  classical
   -- Take the row `(λ, 0)` with `λ ≠ 0` and `λ x' = 0`, and an entry of `λ` of largest modulus.
   obtain ⟨lam, h_ne, h_ann⟩ : ∃ lam : r → LocField w, lam ≠ 0 ∧ lam ᵥ* x.submatrix ι id = 0 :=
     exists_vecMul_eq_zero_iff.2 h_det
@@ -172,6 +176,7 @@ lemma exists_isAnnihilatingRow_of_one_le (h_unit : IsUnit (x.submatrix ι id).de
     (ha : a ∉ Set.range ι) {b₀ : r} (h_ge : 1 ≤ v ((x * (x.submatrix ι id)⁻¹) a b₀))
     (h_gt : ¬chosen → 1 < v ((x * (x.submatrix ι id)⁻¹) a b₀)) :
     ∃ l : n → LocInt w, IsAnnihilatingRow ι chosen x l := by
+  classical
   -- The row `a` of the matrix `(x'' x'⁻¹, -1)` annihilates `x`, and it has an entry of largest
   -- modulus in the first block.
   let y : Matrix n r (LocField w) := x * (x.submatrix ι id)⁻¹
@@ -220,6 +225,8 @@ lemma exists_isAnnihilatingRow_of_not_hasIntegralBlockRatio
     exact exists_isAnnihilatingRow_of_one_le (Ne.isUnit h_det) ha h_ge (absurd h_chosen)
   · obtain ⟨a, ha, b, h_gt⟩ := h_int
     exact exists_isAnnihilatingRow_of_one_le (Ne.isUnit h_det) ha h_gt.le fun _ ↦ h_gt
+
+end AnnihilatingRows
 
 end Covered
 
@@ -316,7 +323,7 @@ lemma mem_factorialBox_iff_exists {i : ℕ} {x : m → 𝔸f E} :
   rintro ⟨y, hy, h_eq⟩
   rwa [h_eq, smul_smul, t.inv_mul, one_smul]
 
-lemma isOpen_factorialBox [Fintype m] (i : ℕ) : IsOpen (factorialBox m S i : Set (m → 𝔸f E)) :=
+lemma isOpen_factorialBox [Finite m] (i : ℕ) : IsOpen (factorialBox m S i : Set (m → 𝔸f E)) :=
   (isOpen_integralBox (S := S)).preimage (continuous_const_smul (factorialIdele E i)⁻¹.val)
 
 open scoped Classical in
@@ -329,7 +336,7 @@ lemma cosetIndicator_factorialIdele (i : ℕ) (x : m → 𝔸f E) :
 
 /-- The indicator of the class of `q` modulo `i!` at the places of `S` depends on `q` in a locally
 constant way. -/
-lemma isLocallyConstant_cosetIndicator_factorialIdele [Fintype m] (i : ℕ) :
+lemma isLocallyConstant_cosetIndicator_factorialIdele [Finite m] (i : ℕ) :
     IsLocallyConstant fun q : m → 𝔸f E ↦ cosetIndicator S (factorialIdele E i) q := by
   classical
   refine (IsLocallyConstant.iff_eventually_eq _).2 fun q ↦ ?_
@@ -354,13 +361,14 @@ end ThetaLift
 namespace Weil.IsSchwartzBruhat
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-variable {E m : Type} [Field E] [CMType E] [Fintype m] [DecidableEq m]
+variable {E m : Type} [Field E] [CMType E]
   {S : Set (FinPlace E)} (Ψ : (m → 𝔸f E) → ℂ) [hΨ : IsSchwartzBruhat S Ψ]
 
 /-- Let `Ψ` be a Schwartz–Bruhat function of the components at `S`. For large `i` it is constant on
 the class `x + factorialBox m S i` of `x` modulo `i!` at the places of `S`. -/
 lemma eventually_const (x : m → 𝔸f E) :
     ∀ᶠ i : ℕ in atTop, ∀ y : m → 𝔸f E, y - x ∈ factorialBox m S i → Ψ y = Ψ x := by
+  classical
   -- A multiple `N Ô^m` of the standard lattice lies in the neighbourhood of `0` on which
   -- `Ψ(· + idem S • x)` is constant, and `N ∣ i!` for `i ≥ N`.
   have h_nhds : {u : m → 𝔸f E | Ψ (u + idem S • x) = Ψ (0 + idem S • x)} ∈ nhds 0 :=
@@ -381,7 +389,7 @@ lemma eventually_const (x : m → 𝔸f E) :
 /-- Let `P` be a subspace of functions. If for each point `x` the indicator of the class of `x`
 modulo the idele `i!` at the places of `S` lies in `P` for large `i`, then `P` contains every
 Schwartz–Bruhat function `Ψ` of the components at `S`. -/
-lemma mem_of_eventually_coset (P : Submodule ℂ ((m → 𝔸f E) → ℂ))
+lemma mem_of_eventually_coset [Finite m] (P : Submodule ℂ ((m → 𝔸f E) → ℂ))
     (h_small : ∀ x : m → 𝔸f E, ∀ᶠ i : ℕ in atTop, cosetIndicator S (factorialIdele E i) x ∈ P) :
     Ψ ∈ P := by
   have h_level (x : m → 𝔸f E) : ∃ i : ℕ, cosetIndicator S (factorialIdele E i) x ∈ P ∧

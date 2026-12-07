@@ -12,7 +12,7 @@ Theta pairings with residue data, their equivariance, and the hyperplane sums on
 Source: undetermined. The identities relate descent pairings to finite averages of kernels.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
 
@@ -20,7 +20,6 @@ open ThetaLift
 
 open Exchange
 
-open PoincareMap
 
 open FiniteGL
 

@@ -40,7 +40,7 @@ the unitary group. The file proves the inequality that is used. Siegel, Über di
 der quadratischen Formen, Ann. of Math. 36 (1935).
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace DiscreteSeries.LeGramFibre
 end DiscreteSeries.LeGramFibre
@@ -78,10 +78,11 @@ theorem embedH_mul_definiteCols (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
   simp [coe_embedH, actOnCols, Matrix.sub_mul, Matrix.add_mul, Matrix.mul_assoc,
     conjTranspose_definiteCols_mul_self]
 
+omit [Fintype n] [DecidableEq n] in
 /-- Let `f` be a measurable map to the unitary group `G₁` whose values all fix the tuple of
 vectors given by the columns of `E`. Then almost every element for the image of `μ` under `f`
 fixes this tuple. -/
-theorem ae_map_mul_eq {X : Type} [MeasurableSpace X] {μ : Measure X} {f : X → 𝔰.G₁}
+theorem ae_map_mul_eq [Countable n] {X : Type} [MeasurableSpace X] {μ : Measure X} {f : X → 𝔰.G₁}
     {E : Matrix 𝔰.BesselIndex n ℂ} (hf : Measurable f) (h_fix : ∀ x : X, (f x).val.val * E = E) :
     ∀ᵐ g : 𝔰.G₁ ∂μ.map f, g.val.val * E = E :=
   (ae_map_iff hf.aemeasurable (measurableSet_eq_fun (by fun_prop) measurable_const)).2

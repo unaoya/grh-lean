@@ -36,6 +36,7 @@ public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.GridCentres
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-!
 # AdmissibleData for comparison operators
@@ -360,7 +361,7 @@ abbrev padCarrierSpace {E n : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E
 /-- The trace polynomial of the padded minors and the paired determinants
 for the selected class rows. This abbreviation retains their product for the determinant identities. -/
 abbrev paddedCarrierTracePolynomial {E R : Type} [Field E] [CMType E]
-    [Fintype R] [DecidableEq R] (m j k positive extra : ℕ) (rowAt : ℕ → R)
+    [Fintype R] (m j k positive extra : ℕ) (rowAt : ℕ → R)
     (columns : InfinitePlace E → Fin positive → ℕ)
     (rows : InfinitePlace E → Fin extra → Fin (2 * m) → FlatIndex m)
     (Y : Matrix (FlatIndex m) (FlatIndex m) E) :
@@ -551,8 +552,8 @@ lemma Exchange.lowerBound_negativeColumns_at_targetCut
 open Fintype Finset in
 /-- Each negative staircase sum includes the column count at the negative rank. -/
 lemma ThetaLift.DescentPair.FitsParams.colsMinus_negCount_le_sum
-    {E r n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {E r n : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
     (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
     {c : r} (hc : O.signs c = -1) {upper : ℕ} (h_upper : negCount O.signs < upper) :
@@ -627,8 +628,8 @@ lemma DiscreteSeries.abs_lowestKType_neg_paramWAt_le
 open Finset in
 /-- The numbering is strictly reversed relative to signed parameters within one sign. -/
 lemma ThetaLift.DescentPair.FitsParams.numbering_lt_iff_signed_param_gt
-    {E r n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {E r n : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
     (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
     {a b : r} (h_sign : O.signs a = O.signs b) :
@@ -665,8 +666,8 @@ lemma ThetaLift.DescentPair.FitsParams.numbering_lt_iff_signed_param_gt
 /-- The fitted parameter separates rows of the same sign, so its numbering gives
 a positive-first order without any extra ordering data. -/
 lemma ThetaLift.DescentPair.FitsParams.isPosFirstOrder_positiveFirstOrder
-    {E r n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {E r n : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
     (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E) :
     IsPosFirstOrder O.signs (positiveFirstOrder O.signs O.numbering) := by
@@ -685,8 +686,8 @@ lemma ThetaLift.DescentPair.FitsParams.isPosFirstOrder_positiveFirstOrder
 
 /-- Within a sign, the positive-first order increases the parameters. -/
 lemma ThetaLift.DescentPair.FitsParams.param_lt_of_positiveFirstOrder_lt
-    {E r n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {E r n : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
     (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E)
     {a b : r} (h_sign : O.signs a = O.signs b)
@@ -774,8 +775,8 @@ lemma _root_.ThetaLift.hasHolGap_staircaseWeight_of_neg_columns
 
 /-- A lower bound for the last negative column count gives the holomorphic gap of its staircase weight. -/
 lemma _root_.ThetaLift.DescentPair.FitsParams.hasHolGap_staircaseWeight_of_colsMinus_ge
-    {E I n N : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype I] [DecidableEq I] [Fintype n] [DecidableEq n] [Fintype N]
+    {E I n N : Type} [Field E] [CMType E]
+    [Fintype I] [DecidableEq I] [Fintype n] [Fintype N]
     {O : DescentPair E I n} {l : NumberField.InfinitePlace E → I → ℤ}
     (h_fit : O.FitsParams l) (τ : NumberField.InfinitePlace E) (γ : ℤ) {bound : ℕ}
     (h_cols : bound ≤ O.colsMinus τ (negCount O.signs))
@@ -821,7 +822,7 @@ lemma _root_.ThetaLift.staircaseWeight_eq_add_of_bounded_columns
 /-- At the two factor ranks the lowest K-type splits into the staircases of
 the two signs, provided the corresponding diagrams fit those ranks. -/
 lemma _root_.Exchange.lowestKType_eq_add_staircaseWeight_of_factorRanks
-    {E R : Type} [Field E] [CMType E] [WeilData E] [Fintype R] [DecidableEq R]
+    {E R : Type} [Field E] [CMType E] [Fintype R] [DecidableEq R]
     {m t r k j : ℕ} {O : DescentPair E R (R ⊕ Fin t)}
     {param : NumberField.InfinitePlace E → R → ℤ} (h_fit : O.FitsParams param) (τ : NumberField.InfinitePlace E)
     (hR : card R = r) (hj : j ≤ m) (hm : Even m)
@@ -862,7 +863,7 @@ lemma _root_.Exchange.lowestKType_eq_add_staircaseWeight_of_factorRanks
 /-- At the two factor ranks, the holomorphic gap of the lowest K-type
 is at least the lower bound for the last negative column count. -/
 lemma _root_.Exchange.hasHolGap_lowestKType_of_colsMinus_ge
-    {E R : Type} [Field E] [CMType E] [WeilData E] [Fintype R] [DecidableEq R]
+    {E R : Type} [Field E] [CMType E] [Fintype R] [DecidableEq R]
     {m t r k j bound : ℕ} {O : DescentPair E R (R ⊕ Fin t)}
     {param : NumberField.InfinitePlace E → R → ℤ}
     (h_fit : O.FitsParams param) (τ : NumberField.InfinitePlace E)

@@ -32,7 +32,7 @@ parts form an integral measure. The rank bound at one prime gives rank-one freen
 divisibility of stabilizer orders by the ambient residue group order. -/
 theorem integralAlgebraicPartAtLevel_measure_spec_of_splitGenerator
     {P : Parameters} {s modulus pointUpper : ℕ} {weightUpper : ℝ}
-    {n : Type} [Fintype n] [DecidableEq n] [Nontrivial (InfinitePlace (P.E s))]
+    {n : Type} [Fintype n] [DecidableEq n]
     {allowed : Set (FinPlace (P.E s))} {pair : CriticalPair (P.E s) allowed pointUpper weightUpper}
     (H : pair.HasLiftRank n) {q : Fin 2 → ℕ} {a : RingOfIntegers (P.E s)}
     (h_splitNorm : P.IsSplitPrimeProductNorm s q a)

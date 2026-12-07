@@ -3,6 +3,7 @@ module
 public import KeyTheorems.Exchange.EqualRankPeriod.NormalizedPeriod
 public import KeyTheorems.Exchange.MatchedFunctions.IntegralReduction
 public import KeyTheorems.Exchange.NumberTheory.Twists.SpaceCharacters
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Exchange of theta integrals for matched functions and for data modulo an ideal

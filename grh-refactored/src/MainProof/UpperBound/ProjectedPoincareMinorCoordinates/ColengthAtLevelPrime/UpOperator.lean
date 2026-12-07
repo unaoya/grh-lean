@@ -77,11 +77,13 @@ lemma upOperator_mem_sourceForm [PadicPlace D.N] {φ : D.FormX 0} (hφ : φ ∈ 
     simpa only [diagPointN, diagPoint, IsSplitLevel.levelDiagonalPoint] using
       IsSplitLevel.embedGL_mem_supportedOn _
   rw [D.sourceForm_eq_levelSpace] at hφ ⊢
+  have h_atPlaces := D.atPlaces_conj_mem_mirabolic (j := 0)
   have h_up := IsSplitLevel.upOperator_mem_levelSpace_of_conjugatedMirabolic
     (E := D.E) (I := D.InitIndex 0) (W := D.FormX 0) (N := D.N)
-    (P.conjugateInducedPlaces D.towerExp D.N) (D.levelX 0) (D.diagPointN 0) h_diagonal
-    (D.atPlaces_conj_mem_mirabolic (j := 0)) h_mirabolic
-    (algFormRep D.liftColumnCounts (D.lastEntry 0)) (φ := φ) hφ
+    (P.conjugateInducedPlaces D.towerExp D.N) (D.levelX 0) (D.diagPointN 0)
+    (by with_reducible exact h_diagonal) (by with_reducible exact h_atPlaces)
+    (by with_reducible exact h_mirabolic)
+    (algFormRep D.liftColumnCounts (D.lastEntry 0)) (φ := φ) (by with_reducible exact hφ)
   simp only [D.formRepAtN_def]
   with_reducible exact h_up
 

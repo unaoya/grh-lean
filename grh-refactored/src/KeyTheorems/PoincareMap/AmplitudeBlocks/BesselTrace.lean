@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.Moments
 public import KeyTheorems.PoincareMap.Abstract.CentralProjections
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # The Bessel trace at a level prime
@@ -34,8 +35,9 @@ open scoped BigOperators
 variable {E : Type} [Field E] [CMType E] [WeilData E] {𝔰 : Shape}
   (S : BesselSeriesData E 𝔰) [ok : S.HasLevelAndSizeBounds]
 
-/-- Let `S` be admissible filling data over a CM field `E` with Weil data. Let `γ` be in the Bessel
-subgroup and `k = translateByClassReps c c γ`, that is `h_c⁻¹ γ h_c` for the representative `h_c` of
+omit [WeilData E] in
+/-- Let `S` be admissible filling data over a CM field `E`. Let `γ` be in the Bessel subgroup and
+`k = translateByClassReps c c γ`, that is `h_c⁻¹ γ h_c` for the representative `h_c` of
 the class `c`. If `k` lies in the stabilizer `latticeStabilizer` of the lattice and reduces to `1`
 at the chosen places above the level prime `p_j`, then `k` lies in the unipotent subgroup
 `besselU`. -/
@@ -325,6 +327,7 @@ lemma integral_extendedBesselChar_conj_eq {T : Finset (FinPlace E)} [T.StarStabl
         reducedCharMean, χ]
       ring
 
+omit [WeilData E] in
 /-- The squared norm of the finite conjugate mean is bounded by the local mass integral,
 using the reduction fibers of the integral subgroup. -/
 private lemma sum_norm_reducedCharMean_sq_le_of_isFillingData {T : Finset (FinPlace E)} [T.StarStable]

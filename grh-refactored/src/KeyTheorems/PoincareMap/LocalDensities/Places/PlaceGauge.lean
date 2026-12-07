@@ -2,6 +2,11 @@ module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.NearFloorMass
 public import KeyTheorems.PoincareMap.LocalDensities.Places.TwoGauges -- shake: keep
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # A gauge for local floor estimates
@@ -16,7 +21,7 @@ coordinates.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -191,7 +196,7 @@ lemma Size.mem_vecsOfSize_and_mem_ofSize_of_heisenbergElem {S : Size T} {u : Aˣ
 namespace Gauge
 
 /-- The set of vectors all of whose entries have size `j` for the gauge `Γ` is measurable. -/
-lemma measurableSet_vecsOfSize {n : Type} [Fintype n] : MeasurableSet (Γ.vecsOfSize (n := n) j) :=
+lemma measurableSet_vecsOfSize {n : Type} [Countable n] : MeasurableSet (Γ.vecsOfSize (n := n) j) :=
   .univ_pi' fun _ ↦ (Γ.isCompact_ofSize j).measurableSet
 
 /-- If the isometry g is near at j for the place datum `F`, each vector e_a (`a : Fin 𝔰.ϱ`) with

@@ -29,7 +29,7 @@ variable {Φ : Type} [Fintype Φ] [DecidableEq Φ]
 open Matrix in
 /-- For the weight with one column of height `h < card N` at `τ`, the kernel `weylKernel` at `y`
 (the highest weight polynomial at `yᵀ x`) is the leading `h × h` minor of `yᵀ x` in block `τ`. -/
-lemma eval_weylKernel_single_eq_det {N : Type} [Fintype N] [DecidableEq N] (τ : Φ) {h : ℕ}
+lemma eval_weylKernel_single_eq_det {N : Type} [Fintype N] (τ : Φ) {h : ℕ}
     (h_lt : h < Fintype.card N) (y x : (Σ _ : Φ, N) × ℕ → ℂ) :
     (weylKernel (fun _ : Φ ↦ N) (Pi.single τ (Pi.single h 1)) y).eval x =
       (of fun a b : Fin h ↦ ∑ u : N, y (⟨τ, u⟩, a) * x (⟨τ, u⟩, b)).det := by
@@ -40,7 +40,7 @@ lemma eval_weylKernel_single_eq_det {N : Type} [Fintype N] [DecidableEq N] (τ :
 open Matrix in
 /-- At every place, put the unit columns indexed by `S` in the first `h` columns.
 All later columns are zero. -/
-noncomputable def singleColumnUnit {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N] {h : ℕ} (S : Set.powersetCard N h) : (Σ _ : Φ, N) × ℕ → ℂ := fun (⟨_, u⟩, a) ↦
+noncomputable def singleColumnUnit {N : Type} [LinearOrder N] [DecidableEq N] {h : ℕ} (S : Set.powersetCard N h) : (Σ _ : Φ, N) × ℕ → ℂ := fun (⟨_, u⟩, a) ↦
     if ha : a < h then (1 : Matrix N N ℂ) u (enumSubset S ⟨a, ha⟩) else 0
 
 /-- Write `κ = Pi.single τ (Pi.single h 1)` and let `E_S` be the submatrix of the identity formed
@@ -98,13 +98,13 @@ lemma singleColumnCoefficients_spec {N : Type} [Fintype N] [LinearOrder N] [Deci
 open Matrix in
 /-- Determinant of the matrix completed with the columns of `Z`. -/
 noncomputable def completedColumnDet {a N c : Type} [Fintype a] [DecidableEq a]
-    [Fintype N] [DecidableEq N] [Fintype c]
+    [Fintype N] [DecidableEq N]
     {h : ℕ} (e : a ⊕ N ≃ Fin h ⊕ c) (Z : Matrix (a ⊕ N) c ℂ) (X : Matrix N (Fin h) ℂ) : ℂ :=
   ((fromCols (((1 : Matrix (a ⊕ N) (a ⊕ N) ℂ).submatrix id Sum.inr) * X) Z).submatrix id e).det
 
 /-- Weyl coordinates of the completed determinant. -/
 noncomputable def completedColumnCoeffs {a N c : Type} [Fintype a] [DecidableEq a]
-    [Fintype N] [DecidableEq N] [Fintype c] (τ : Φ)
+    [Fintype N] [DecidableEq N] (τ : Φ)
     {h : ℕ} (e : a ⊕ N ≃ Fin h ⊕ c) (Z : Matrix (a ⊕ N) c ℂ) :=
   letI : LinearOrder N := .lift' (Fintype.equivFin N) (Equiv.injective _)
   singleColumnCoefficients τ (completedColumnDet e Z)

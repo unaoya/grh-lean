@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation
+public import AutomorphicTheory.ThetaLift.EdgePairs.FiniteZeroTermVacuum
 public import AutomorphicTheory.ThetaLift.EdgePairs.EvaluatedTensors
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis

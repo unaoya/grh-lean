@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAction
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData
@@ -48,7 +49,7 @@ def pointDatumCosetTerm
 
 /-- The Petersson factor for the chosen joint harmonic of two discrete series parameters. -/
 def jointHarmonicPeterssonFactor
-    {E n m : Type} [Field E] [CMType E] [WeilData E]
+    {E n m : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
     (s : n → ℤˣ) {t : m → ℤˣ} (T : Space E m t)
     (γ γ' : NumberField.InfinitePlace E → ℤ)
@@ -189,8 +190,8 @@ theorem mem_levelSpace_of_inner_eq_of_unitary_lift
     [NormedAddCommGroup Y] [InnerProductSpace ℂ Y]
     (ρ : Representation ℂ G X) (ρ' : Representation ℂ G' Y)
     (K : Subgroup G) (L : X → Y)
-    (hρ : ∀ g x y, ⟪ρ g x, ρ g y⟫ = ⟪x, y⟫)
-    (hρ' : ∀ g x y, ⟪ρ' g x, ρ' g y⟫ = ⟪x, y⟫)
+    (hρ : ρ.IsUnitary)
+    (hρ' : ρ'.IsUnitary)
     (h_move : ∀ u ∈ K, ∃ g : G', ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ x, ρ' g (L x) = c • L (ρ u x))
     {y v : X} (hy : y ∈ levelSpace ρ K) (hv : ∀ x, ⟪v, x⟫ = ⟪L y, L x⟫) :
     v ∈ levelSpace ρ K := by

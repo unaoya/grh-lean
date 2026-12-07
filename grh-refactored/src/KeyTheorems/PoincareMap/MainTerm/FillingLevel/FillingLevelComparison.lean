@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLevelData
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Comparison of global and local levels

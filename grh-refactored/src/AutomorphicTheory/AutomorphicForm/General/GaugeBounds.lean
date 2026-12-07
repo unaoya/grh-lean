@@ -8,7 +8,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 A gauge bound persists under a larger exponent, addition and scaling.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

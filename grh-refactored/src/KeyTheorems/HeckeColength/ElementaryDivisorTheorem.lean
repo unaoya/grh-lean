@@ -76,18 +76,27 @@ namespace FrobeniusCycle
 
 open MvPolynomial Ideal
 
-/-- The elementary divisor bound on the edge Hecke operator with its natural coordinates.
-The bound adds the cost of the two end matrices, the cost of the middle near inverse, and
-the cost of the extra generators at the requested precision `m`. -/
-theorem elementary_divisors_edgeHeckeOperator {N k n : ℕ} {W O : Type} [NeZero N] [CommRing W]
-    [IsLocalRing W] [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O]
-    (T : FrobeniusCycle N W O) {X H : Type*} [Fintype X] [Fintype H] [DecidableEq H]
-    (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ)
-    [Fintype (ParahoricCosets W k r)] (𝓔 : EdgeCoordinates W O k r X H) (m : ℕ) :
-    IsOntoUpToColength (T.p : O) ⊤ m (T.edgeHeckeOperator n (Equiv.refl _) 𝓔)
-      ((divisorConstant N T.P k n r + 2 * (N * T.multinomialExponent k : ℝ) + θ * m) *
-        (Nat.card X * Nat.card (Exponents N k n × H))) := by
+/-- The theorem on elementary divisors. Let `O` be a valuation domain of characteristic zero and `T`
+a Frobenius cycle with `N` letters, prime `p = T.p` and power `P = T.P` of `p`, so that the residue
+field of `W` has `q = T.q = P ^ N` elements. Let `k` be the rank and `n` the degree in each letter,
+and let `J` split the index set `I` into exponents and `H`. Let `p` be a non-unit of `O`, and let
+`Y ∘ f = f ∘ A` for the edge Hecke operator `A` of the edges `𝓔` between the representatives `X`.
+Let `0 < r ≤ k / 2`, `0 < θ ≤ 1`, `q ≥ n ^ 4` and `n ≥ (N k log q / θ) ^ 5 P ^ (3 r)`. Then `Y`
+keeps the image `L` of `f`, and for every `m` the colength of `Y L + p ^ m L` in `L` divides `p ^ l`
+for some `l ≤ (c_div + 2 N c₀ + θ m) |X| |I|`, where
+`c_div = divisorConstant N T.P k n r` and `c₀ = T.multinomialExponent k`. -/
+theorem elementary_divisors {N k n : ℕ} {W O : Type} [NeZero N] [CommRing W] [IsLocalRing W]
+    [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O] (T : FrobeniusCycle N W O)
+    {X : Type*} [Finite X] (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
+    (h_large : T.IsLargeDegree k n r θ) {H : Type*} {I M : Type} [Fintype H] [DecidableEq H]
+    [Fintype (ParahoricCosets W k r)] [Fintype I] [AddCommGroup M] [Module O M]
+    (J : I ≃ Exponents N k n × H) (𝓔 : EdgeCoordinates W O k r X H) (f : (X → I → O) →ₗ[O] M)
+    {Y : End O M} (hY : Y ∘ₗ f = f ∘ₗ T.edgeHeckeOperator n J 𝓔) (m : ℕ) :
+    IsOntoUpToColength (T.p : O) f.range m Y
+      ((elementaryDivisorConstant N T.P k n r T.frobExp + θ * m) *
+        (Nat.card X * Nat.card I)) := by
   classical
+  let : Fintype X := Fintype.ofFinite X
   let b := (T.edgePairingWeights k n).1
   let b' := (T.edgePairingWeights k n).2
   have hb : T.IsEdgePairing b b' := T.edgePairingWeights_spec hp h_large.degree_lt_q
@@ -112,67 +121,21 @@ theorem elementary_divisors_edgeHeckeOperator {N k n : ℕ} {W O : Type} [NeZero
     T.colengthDvd_range_pairingMap_mul_edgeRestriction hp h_large hb 𝓔.transition h_origin
       h_dual
       (by simp only [Fintype.card_prod, Subgroup.index, Nat.card_eq_fintype_card, mul_assoc]) m
-  let J : (Exponents N k n × H) ≃ (Exponents N k n × H) := Equiv.refl _
-  let π : ((H × X) × Exponents N k n → O) →ₗ[O] (X → Exponents N k n × H → O) := regroup J
-  have h_range : Submodule.map π ⊤ = ⊤ := by
-    rw [Submodule.map_top]
-    exact LinearMap.range_eq_top.2 (regroup_surjective J)
-  refine ⟨le_top, l, hl.trans_eq ?_, h_colength.map π (le_sup_of_le_left h_range.ge) ?_⟩
-  · simp only [Nat.card_eq_fintype_card, Fintype.card_prod, Nat.cast_mul]
+  let π : ((H × X) × Exponents N k n → O) →ₗ[O] M := f ∘ₗ regroup J
+  have h_range : Submodule.map π ⊤ = f.range := by
+    simp [π, LinearMap.range_comp, LinearMap.range_eq_top.2 (regroup_surjective J)]
+  have h_stable : f.range.map Y ≤ f.range := by
+    rw [← Submodule.map_top, ← Submodule.map_comp, hY, Submodule.map_comp]
+    exact Submodule.map_mono le_top
+  refine ⟨h_stable, l, hl.trans_eq ?_, h_colength.map π (le_sup_of_le_left h_range.ge) ?_⟩
+  · rw [Nat.card_congr J]
+    simp only [Nat.card_eq_fintype_card, Fintype.card_prod, Nat.cast_mul]
     ring
   · rw [Submodule.map_sup, Submodule.map_pointwise_smul, h_range]
     refine sup_le_sup_right ?_ _
     rintro _ ⟨_, ⟨F, rfl⟩, rfl⟩
-    exact ⟨_, mem_top, hb.edgeHeckeOperator_regroup J 𝓔 F⟩
-
-/-- The theorem on elementary divisors. Let `O` be a valuation domain of characteristic zero and `T`
-a Frobenius cycle with `N` letters, prime `p = T.p` and power `P = T.P` of `p`, so that the residue
-field of `W` has `q = T.q = P ^ N` elements. Let `k` be the rank and `n` the degree in each letter,
-and let `J` split the index set `I` into exponents and `H`. Let `p` be a non-unit of `O`, and let
-`Y ∘ f = f ∘ A` for the edge Hecke operator `A` of the edges `𝓔` between the representatives `X`.
-Let `0 < r ≤ k / 2`, `0 < θ ≤ 1`, `q ≥ n ^ 4` and `n ≥ (N k log q / θ) ^ 5 P ^ (3 r)`. Then `Y`
-keeps the image `L` of `f`, and for every `m` the colength of `Y L + p ^ m L` in `L` divides `p ^ l`
-for some `l ≤ (3 c_div + θ m) |X| |I|`, with `c_div = divisorConstant N T.P k n r`. -/
-theorem elementary_divisors {N k n : ℕ} {W O : Type} [NeZero N] [CommRing W] [IsLocalRing W]
-    [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O] (T : FrobeniusCycle N W O)
-    {X : Type*} [Fintype X] (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
-    (h_large : T.IsLargeDegree k n r θ) {H : Type*} {I M : Type} [Fintype H] [DecidableEq H]
-    [Fintype (ParahoricCosets W k r)] [Fintype I] [AddCommGroup M] [Module O M]
-    (J : I ≃ Exponents N k n × H) (𝓔 : EdgeCoordinates W O k r X H) (f : (X → I → O) →ₗ[O] M)
-    {Y : End O M} (hY : Y ∘ₗ f = f ∘ₗ T.edgeHeckeOperator n J 𝓔) (m : ℕ) :
-    IsOntoUpToColength (T.p : O) f.range m Y
-      ((3 * divisorConstant N T.P k n r + θ * m) * (Nat.card X * Nat.card I)) := by
-  classical
-  let reindex : (X → Exponents N k n × H → O) →ₗ[O] X → I → O :=
-    LinearMap.pi fun x ↦ (LinearMap.funLeft O O J) ∘ₗ LinearMap.proj x
-  have h_reindex_apply (F : X → Exponents N k n × H → O) (x : X) (i : I) :
-      reindex F x i = F x (J i) := rfl
-  have h_reindex_surj : Surjective reindex := fun F ↦
-    ⟨fun x j ↦ F x (J.symm j), by ext x i; simp [h_reindex_apply]⟩
-  have h_reindex (F : X → Exponents N k n × H → O) :
-      T.edgeHeckeOperator n J 𝓔 (reindex F) =
-        reindex (T.edgeHeckeOperator n (Equiv.refl _) 𝓔 F) := by
-    ext x i
-    simp only [edgeHeckeOperator_apply, h_reindex_apply, Equiv.refl_apply]
-    refine sum_congr rfl fun b _ ↦ ?_
-    rw [← J.symm.sum_comp]
-    simp only [Equiv.apply_symm_apply]
-  let π := f ∘ₗ reindex
-  have h_comm : Y ∘ₗ π = π ∘ₗ T.edgeHeckeOperator n (Equiv.refl _) 𝓔 := by
-    refine LinearMap.ext fun F ↦ ?_
-    simp only [π, LinearMap.comp_apply]
-    rw [← h_reindex F]
-    exact LinearMap.congr_fun hY (reindex F)
-  have hπ_range : Submodule.map π ⊤ = f.range := by
-    simp [π, LinearMap.range_comp, LinearMap.range_eq_top.2 h_reindex_surj]
-  have h_transported := IsOntoUpToColength.map_of_intertwines
-    (T.elementary_divisors_edgeHeckeOperator hp h_large 𝓔 m) π h_comm
-  rw [hπ_range] at h_transported
-  obtain ⟨h_keep, l, hl, h_colength⟩ := h_transported
-  refine ⟨h_keep, l, hl.trans ?_, h_colength⟩
-  rw [← Nat.card_congr J]
-  apply mul_le_mul_of_nonneg_right _ (by positivity)
-  linarith [h_large.mul_multinomialExponent_le_divisorConstant]
+    refine ⟨f (regroup J (fun y ↦ b y.2 * F y)), ⟨_, rfl⟩, ?_⟩
+    exact (LinearMap.congr_fun hY _).trans (congrArg f (hb.edgeHeckeOperator_regroup J 𝓔 F))
 
 end FrobeniusCycle
 

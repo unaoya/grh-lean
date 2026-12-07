@@ -2,6 +2,8 @@ module
 
 public import KeyTheorems.PoincareMap.Adelic.Reduction.LatticeCovolumes
 public import KeyTheorems.PoincareMap.Terms.Cells.BorderedDeterminant
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Orthogonal lifts and the two isotropic lists of a link
@@ -119,7 +121,7 @@ noncomputable def orthogonalLiftSystem (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) :
 
 /-- Apply a supplied solver to each column of the right-hand side with row blocks
 `0`, `(0 | v)`, and `(1 | 0)`. -/
-def orthogonalLiftOfSolve [DecidableEq τ] (j : Fin (𝔰.ϱ + 2))
+def orthogonalLiftOfSolve (j : Fin (𝔰.ϱ + 2))
     (v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E)
     (solve : ((((Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) ⊕ (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)) ⊕ IsotropicIndexAtOrAbove j) → E)
       →ₗ[E] 𝔰.BesselIndex → E) :
@@ -128,7 +130,7 @@ def orthogonalLiftOfSolve [DecidableEq τ] (j : Fin (𝔰.ϱ + 2))
 
 /-- A solver that is right inverse on the image gives an orthogonal lift when every
 prescribed column belongs to that image. -/
-lemma orthogonalLiftOfSolve_spec [DecidableEq τ]
+lemma orthogonalLiftOfSolve_spec
     (v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E)
     (solve : ((((Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) ⊕ (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)) ⊕ IsotropicIndexAtOrAbove j) → E)
       →ₗ[E] 𝔰.BesselIndex → E)
@@ -150,9 +152,10 @@ basis vector dual to `e_b`. If `γ` has cell rank `j` and the columns of `v` spa
 has an orthogonal lift `u`: its columns are orthogonal to `A` and `γ A`, their images in the link
 are the columns of `(0 | v)`, and their products with the `e*_b`, `b ≥ j`, form the matrix
 `(1 | 0)`. -/
-lemma exists_orthogonal_lift [Fintype τ] [DecidableEq τ] (hj : S.HasCellRank j γ)
+lemma exists_orthogonal_lift [Fintype τ] (hj : S.HasCellRank j γ)
     {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E} (hL : colSpan v = link γ) :
     ∃ u : Matrix 𝔰.BesselIndex (IsotropicIndexAtOrAbove j ⊕ τ) E, IsOrthogonalLift j γ v u := by
+  classical
   let r : IsotropicIndexBelow j ⊕ IsotropicIndexAtOrAbove j ≃ Fin 𝔰.ϱ := sumCompl fun a : Fin 𝔰.ϱ ↦ a.1 < j
   let m : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) E := isotropicFramePair γ
   let s : Matrix 𝔰.BesselIndex (IsotropicIndexAtOrAbove j) E := eStarCols E j
@@ -375,8 +378,8 @@ entries lie in the ring `Ô E` of integral finite adeles. Suppose that the colum
 `𝔸f E`-span of those of `M`. Then the index of the `Ô E`-span `colLattice M` of the columns of `M`
 in the integral vectors of the span of `P` divides the index of the integral vectors in the module
 `preimageLattice M` of the `y` with `M y` integral. -/
-lemma submoduleIndex_colLattice_dvd_preimageLattice {μ : Type} [Fintype μ] [DecidableEq μ]
-    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β]
+lemma submoduleIndex_colLattice_dvd_preimageLattice {μ : Type}
+    {α β : Type} [Fintype α] [Fintype β]
     {M : Matrix μ α (𝔸f E)} {P : Matrix μ β (𝔸f E)}
     (h_span : ∀ x : β, P.col x ∈ colSpan M) :
     submoduleIndex (colLattice (Ô E) M)

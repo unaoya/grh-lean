@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts.HyperbolicPlaneStep
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts.InitialDescentVanishing
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Vanishing descents up the hyperbolic tower
@@ -16,7 +17,7 @@ highest coefficient to every coefficient of the false lift.
 Source: undetermined. The induction uses the general hyperbolic-plane vanishing step.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 namespace ThetaLift.Rows
 end ThetaLift.Rows
@@ -29,7 +30,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 section MemberOrthogonality
 

@@ -4,6 +4,8 @@ public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm
 public import GaloisRepresentations.PadicHodge.HeckeAvatars.Characters
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.LocalConditions
 public import AutomorphicTheory.Weil.DualPair.FiniteAction
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Attached Galois representations: traces, characteristic polynomials and rank one

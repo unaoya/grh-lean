@@ -2,6 +2,8 @@ module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.SchurBound
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.MeanValue
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Haar integrals bounded through the Bessel quotient
@@ -21,7 +23,7 @@ Source: undetermined.
 diagonal are coordinates on 𝖴⁰∖𝖴.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

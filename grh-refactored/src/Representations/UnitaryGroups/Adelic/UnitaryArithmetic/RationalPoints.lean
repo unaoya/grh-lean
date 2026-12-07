@@ -1,6 +1,7 @@
 module
 
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.WeakApproximation
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Rational points and vectors of spaces under sums, moves and block embeddings
@@ -33,7 +34,7 @@ Witt's extension theorem for hermitian forms is classical; `UnitaryGroups.Space.
 `UnitaryGroups.witt` applied to the matrix of a space.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.U
 end MatrixAlgebra.U
@@ -185,12 +186,13 @@ lemma neg_mem_Gamma_iff [HasPrimitiveRoot5040 E] (W : Space E n s) (g : G E s) :
   rw [mem_Gamma_iff_range, mem_Gamma_iff_range]
   simp [Space.neg]
 
+omit [Fintype m] in
 /-- Witt's theorem. Let `J` be the matrix of `V`, and let `X` and `Y` be left invertible `n × m`
 matrices over `E` with `Xᴴ J X = Yᴴ J Y`. Then `g X = Y` for some `g` in the unitary group of `J`
 over `E`.
 For supplied left inverses, a column order and a skew element, `Space.wittTransport` gives the
 transport. -/
-protected lemma witt {X Y : Matrix n m E} (hX : HasLeftInv X) (hY : HasLeftInv Y)
+protected lemma witt [Finite m] {X Y : Matrix n m E} (hX : HasLeftInv X) (hY : HasLeftInv Y)
     (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) :
     ∃ g : U V.J, (g : Matrix n n E) * X = Y :=
   witt exists_isUnit_sub_star V.conjTranspose_J (by simp) hX hY h_gram

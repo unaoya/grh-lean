@@ -4,6 +4,7 @@ public import KeyTheorems.Exchange.Setup
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.SmoothWitt
 public import KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm
 public import KeyTheorems.Exchange.Weil.LineSlices.TargetZeroTerm
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # The image of the cone integral
@@ -165,7 +166,7 @@ lemma realSlice_eq_slice_scaledIsotropicOrbitPoint [IsBaseAdapted A] (kCompact :
 /-- If the first factor is compact and the support confines the squared norm of each unit
 coordinate to a closed interval with positive lower endpoint, the function has compact support. -/
 private lemma hasCompactSupport_of_unitCoordinates_mem_Icc
-    {α ι : Type*} [TopologicalSpace α] [R1Space α] [CompactSpace α] [Fintype ι] {lower upper : ℝ}
+    {α ι : Type*} [TopologicalSpace α] [R1Space α] [CompactSpace α] {lower upper : ℝ}
     {ρ : α × (ι → ℂ)ˣ → ℝ} (h_lower : 0 < lower)
     (hρ : ∀ (k : α) (a : (ι → ℂ)ˣ), ρ (k, a) ≠ 0 →
       ∀ w : ι, ‖a.val w‖ ^ 2 ∈ Set.Icc lower upper) :
@@ -179,8 +180,11 @@ private lemma hasCompactSupport_of_unitCoordinates_mem_Icc
   have h_zero : 0 ∉ annulus := by simp [annulus, not_le.mpr h_lower]
   have h_units : Set.univ.pi (fun _ : ι ↦ annulus) ⊆ Set.range Units.val :=
     fun a ha ↦ Pi.isUnit_iff.2 fun w ↦ (ne_of_mem_of_not_mem (ha w trivial) h_zero).isUnit
+  have h_val : Topology.IsInducing (Units.val : (ι → ℂ)ˣ → ι → ℂ) :=
+    (Topology.IsInducing.piMap fun _ : ι ↦ Units.isEmbedding_val₀.toIsInducing).comp
+      (ContinuousMulEquiv.piUnits (M := fun _ : ι ↦ ℂ)).toHomeomorph.isInducing
   have h_compact : IsCompact (Units.val ⁻¹' Set.univ.pi fun _ : ι ↦ annulus) :=
-    Units.isOpenEmbedding_val.isCompact_preimage' (isCompact_univ_pi fun _ ↦ h_annulus) h_units
+    h_val.isCompact_preimage' (isCompact_univ_pi fun _ ↦ h_annulus) h_units
   exact .of_support_subset_isCompact (isCompact_univ.prod h_compact)
     fun ⟨k, a⟩ h_ne ↦ ⟨Set.mem_univ k, fun w _ ↦ hρ k a h_ne w⟩
 
@@ -424,7 +428,7 @@ lemma isSchwartzVector_coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetS
 /-- At a fixed cone point, integrate the cone kernel over the target quotient.
 The real unitary translation supplied by the slice fixes the theta integral. -/
 lemma integral_coneKernel_eq_smul_of_coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetSplit]
-    (μ : InfinitePlace E → ℤ) {b : Type} [Fintype b] [DecidableEq b] (σ : b ⊕ r ≃ n)
+    (μ : InfinitePlace E → ℤ) {b : Type} (σ : b ⊕ r ≃ n)
     (hn : 2 ∣ card n) {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ}
     (hβ : ContDiff ℝ ∞ β) (hβ_supp : HasCompactSupport β)
     {k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t'}
@@ -501,7 +505,7 @@ lemma integral_coneKernel_eq_smul_of_coneSliceSection [IsBaseAdapted A] [IsBaseA
 /-- For a supplied cone section, its theta integral is multiplied by the Mellin transform
 of the induced density. -/
 lemma ramifiedThetaIntegral_cone_eq_mul_of_coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetSplit]
-    (μ : InfinitePlace E → ℤ) {b : Type} [Fintype b] [DecidableEq b] (σ : b ⊕ r ≃ n)
+    (μ : InfinitePlace E → ℤ) {b : Type} (σ : b ⊕ r ≃ n)
     (hn : 2 ∣ card n) {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ}
     (hβ : ContDiff ℝ ∞ β) (hβ_supp : HasCompactSupport β)
     {k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t'}
@@ -518,6 +522,9 @@ lemma ramifiedThetaIntegral_cone_eq_mul_of_coneSliceSection [IsBaseAdapted A] [I
         (stdRowDatum σ 𝔠.semilocalChar y) g =
       coneMellin (rankWeightedConeDensity targetSplit (card n) β) z *
         ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g := by
+  classical
+  let : Fintype b := Fintype.ofInjective (σ ∘ Sum.inl)
+    (σ.injective.comp Sum.inl_injective)
   let ρ := rankWeightedConeDensity targetSplit (card n) β
   let v' := coneSliceSection A targetSplit μ β k v
   have hv' : IsSchwartzVector v' :=
@@ -544,7 +551,7 @@ a Schwartz vector `v'` for `(W', V')` with this property: for all `z > 0`, the t
 ramified exactly at a non-empty set of split places, containing no place together with its
 conjugate, and for every standard datum `stdRowDatum σ 𝔠.semilocalChar y` at these places. -/
 theorem exists_cone_scaling_ramifiedThetaIntegral [IsBaseAdapted A] [IsBaseAdapted targetSplit]
-    (μ : InfinitePlace E → ℤ) {b : Type} [Fintype b] [DecidableEq b] (σ : b ⊕ r ≃ n)
+    (μ : InfinitePlace E → ℤ) {b : Type} (σ : b ⊕ r ≃ n)
     (hn : 2 ∣ card n) :
     ∃ B : ℝ → ℝ, (∀ z : ℝ, 0 < B z) ∧ AnalyticOnNhd ℝ (fun z : ℝ ↦ (B z : ℂ)) Set.univ ∧
       ∀ v : PairFock E s t, IsSchwartzVector v → ∃ v' : PairFock E s' t', IsSchwartzVector v' ∧
@@ -582,7 +589,7 @@ standard datum `stdRowDatum σ 𝔠.semilocalChar y` at these places: the functi
 `𝔠.semilocalChar⁻¹` of the determinant of the matrix with rows `y` and `x`, ordered by `σ`, if that
 matrix is integrally invertible, and to zero otherwise. -/
 theorem exists_cone_preserving_ramifiedThetaIntegral [IsBaseAdapted A] [IsBaseAdapted targetSplit] (μ : InfinitePlace E → ℤ)
-    {b : Type} [Fintype b] [DecidableEq b] (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n) {z : ℝ} (hz : 0 < z)
+    {b : Type} (σ : b ⊕ r ≃ n) (hn : 2 ∣ card n) {z : ℝ} (hz : 0 < z)
     {v : PairFock E s t} (hv : IsSchwartzVector v) :
     ∃ v' : PairFock E s' t', IsSchwartzVector v' ∧
       ∀ (𝔠 : SplitTameChar E μ) (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (g : G E s),

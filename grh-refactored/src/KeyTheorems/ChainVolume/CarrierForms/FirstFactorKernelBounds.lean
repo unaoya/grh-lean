@@ -203,7 +203,7 @@ number. Apply an explicit numerical bound after squaring the estimate. -/
 lemma _root_.AutomorphicForm.Rows.weylNormSq_smul_stdClassSum_stdClassSum_le
     {E L N V : Type} [Field E] [CMType E]
     [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
-    [Fintype V] [DecidableEq V] {κ : NumberField.InfinitePlace E → ℕ → ℕ}
+    [Fintype V] {κ : NumberField.InfinitePlace E → ℕ → ℕ}
     (σ : ℂ ≃+* ℂ) (z : ℂ) {B C : ℝ}
     {f : Gf E L → Gf E N → WeylIndex V κ → ℂ}
     (h_size : ‖σ z‖ ^ 2 * (Nat.card (StdClasses (stdLevel E L)) *
@@ -211,6 +211,7 @@ lemma _root_.AutomorphicForm.Rows.weylNormSq_smul_stdClassSum_stdClassSum_le
     (hf : ∀ w v, √(weylNormSq (σ ∘ f w v)) ≤ B) :
     weylNormSq (σ ∘ (z • stdClassSum (stdLevel E L)
       fun w ↦ stdClassSum (stdLevel E N) (f w))) ≤ C := by
+  classical
   have h_sum : √(weylNormSq (σ ∘ stdClassSum (stdLevel E L)
       fun w ↦ stdClassSum (stdLevel E N) (f w))) ≤ Nat.card (StdClasses (stdLevel E L)) *
         (Nat.card (StdClasses (stdLevel E N)) * B) :=
@@ -289,14 +290,15 @@ squared norm for the positive definite Hermitian form of the Gram matrix. Let `�
 automorphism of ℂ. Suppose that the `σ`-conjugates of the values of `v` on a set `S` have norm at
 most `B`. Suppose also that a linear form `θ` has `‖σ (θ Q)‖ ≤ C` for every homogeneous `Q` of
 degree `n` with `‖σ (Q z)‖ ≤ B` on `S`. Then the `σ`-conjugate of `θ ∘ v` has norm at most `C`. -/
-private lemma _root_.AdmissibleData.sqrt_weylNormSq_comp_le_of_eval_le {T N ι : Type} [Fintype T] [DecidableEq T] [Fintype N]
-    [DecidableEq N] {κ : T → ℕ → ℕ} (σ : ℂ ≃+* ℂ) (θ : MvPolynomial ι ℂ →ₗ[ℂ] ℂ)
+private lemma _root_.AdmissibleData.sqrt_weylNormSq_comp_le_of_eval_le
+    {T N ι : Type} [Fintype T] [DecidableEq T] [Fintype N] {κ : T → ℕ → ℕ} (σ : ℂ ≃+* ℂ) (θ : MvPolynomial ι ℂ →ₗ[ℂ] ℂ)
     {v : WeylIndex N κ → MvPolynomial ι ℂ} {n : ℕ} {S : Set (ι → ℂ)} {B C : ℝ}
     (hv_hom : ∀ l : WeylIndex N κ, (v l).IsHomogeneous n)
     (hv_le : ∀ z ∈ S, √(weylNormSq (σ ∘ eval z ∘ v)) ≤ B)
     (hθ : ∀ Q : MvPolynomial ι ℂ, Q.IsHomogeneous n → (∀ z ∈ S, ‖σ (Q.eval z)‖ ≤ B) →
       ‖σ (θ Q)‖ ≤ C) :
     √(weylNormSq (σ ∘ θ ∘ v)) ≤ C := by
+  classical
   -- Test against a functional f of norm at most one, and apply `hθ` to Q = ∑ f l • v l.
   refine sqrt_weylNormSq_le_of_dual σ fun f hf ↦ ?_
   have hQ_hom : (∑ l, f l • v l).IsHomogeneous n :=

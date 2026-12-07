@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Count.NearFrameUniqueness
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Coordinates of common vectors of two frames
@@ -221,7 +222,7 @@ noncomputable def sharedAdjugateFrameCoords {S : BesselSeriesData E 𝔰} (j : F
 /-- Let `γ` have cell rank `j` (`S.HasCellRank j γ`). Let `k ≥ j`. Then column `k` of `γ f · adj Y`
 lies in the span of the frame `f = frameImage 1`. Here `γ f = frameImage γ`, and `Y` is the first
 `j` rows of the matrix of products `S.frameProducts γ`, completed by rows of the identity matrix. -/
-lemma HasCellRank.sharedAdjugateFrameCoords_spec {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E]
+lemma HasCellRank.sharedAdjugateFrameCoords_spec {S : BesselSeriesData E 𝔰}
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val) :
     frameImage 1 *ᵥ sharedAdjugateFrameCoords j γ k =
@@ -252,7 +253,7 @@ lemma frameProducts_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰} {u : S.G E
 elements that fix each vector of the frame `f`. Then `u γ` and `γ` have the same shared vectors (the
 first `ϱ` coordinates of the columns `k ≥ j` of `γ f · adj Y`, see `sharedIsotropicCoords`), as these
 columns lie in the span of `f`. -/
-lemma HasCellRank.sharedIsotropicCoords_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E]
+lemma HasCellRank.sharedIsotropicCoords_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰}
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {u : S.G E} (hu : u ∈ besselU0) :
     S.sharedIsotropicCoords j (u * γ) = S.sharedIsotropicCoords j γ := by
   ext a k
@@ -277,7 +278,7 @@ frame `f` and `γ f`. If `k < j`, the column is zero. All these entries have nor
 `S.b ^ (182 n²)` under the embedding `Φ v` of every infinite place `v`, where `n = ϱ + 1`.
 The exponent bounds the sum of the coefficient recovery exponent `46 n²`, the adjugate
 exponent `(2 + 134 n) ϱ`, and the frame sum exponent `1 + 23 ϱ + 37 n`. -/
-lemma HasCellRank.norm_sharedIsotropicCoords_le [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E]
+lemma HasCellRank.norm_sharedIsotropicCoords_le [S.HasLevelAndSizeBounds]
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) (h_near : S.HasBoxOverlap γ)
     (v : InfinitePlace E) (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) :
     ‖Φ v (S.sharedIsotropicCoords j γ a k)‖ ≤ S.b ^ (182 * 𝔰.n ^ 2) := by

@@ -1,6 +1,5 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import Foundations.LinearAlgebra.General.LinearAlgebra.SmithAlgorithm
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus

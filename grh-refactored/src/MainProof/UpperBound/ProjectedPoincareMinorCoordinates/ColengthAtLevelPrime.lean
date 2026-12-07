@@ -12,6 +12,7 @@ import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ColengthAtLevelPri
 public import Representations.SchurModule.YoungDiagram.Weights.SourceDiagramBoxes
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeLossBounds
 public import MainProof.Data.Defs
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
 public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.HermitianSpaces
@@ -41,19 +42,19 @@ open Matrix Equiv IsSplitLevel NumberField Gf
 
 variable {P : Parameters} (D : AdmissibleData P)
 
-/-- At the level prime outside `D.smallNonsplitPrimes`, the coordinates lie in
-`D.upIntegralSourceLatticeAt ι h.2`. The colength norm relative to
+/-- At the level prime, the coordinates lie in
+`D.upIntegralSourceLatticeAt ι hN`. The colength norm relative to
 `D.ramifiedIntegralLatticeAt ι` is at most the prime raised to
 `D.levelPrimeLoss * Module.finrank ℂ D.SourceForm`. -/
 theorem exists_ramifiedSourceCoordinates_at_levelPrime
     {P : Parameters} (D : AdmissibleData P) (ι : PrimePadicIso)
-    (h : (ι.prime : ℕ) ∉ D.smallNonsplitPrimes ∧ (ι.prime : ℕ) = D.N) :
+    (hN : (ι.prime : ℕ) = D.N) :
     ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (D.ramifiedSourceCoordinateIndex → ℂ),
-      coordinateLattice ι cs ≤ D.upIntegralSourceLatticeAt ι h.2 ∧
+      coordinateLattice ι cs ≤ D.upIntegralSourceLatticeAt ι hN ∧
       colengthNorm ι cs (D.ramifiedIntegralLatticeAt ι) ≤
         ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^
         (D.levelPrimeLoss * Module.finrank ℂ D.SourceForm)) :=
-  D.exists_levelPrimeUpPullbackCoordinates ι h.2
+  D.exists_levelPrimeUpPullbackCoordinates ι hN
 
 end AdmissibleData
 

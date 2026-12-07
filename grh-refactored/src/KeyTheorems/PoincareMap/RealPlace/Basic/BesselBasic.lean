@@ -3,6 +3,10 @@ module
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.Basic
 import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.SchurBound
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Bessel systems at a real place
@@ -46,7 +50,7 @@ References on Bessel functions and kernels are in `BesselPoincare.LocalBesselSys
 the decay of discrete series coefficients are in `KeyTheorems.PoincareMap.RealPlace.CutTailBound`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.Shape
 end MatrixAlgebra.Shape

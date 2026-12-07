@@ -9,7 +9,6 @@ public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
@@ -38,6 +37,7 @@ public import AutomorphicTheory.AutomorphicForm.Levels.ChosenLevel
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.ClassNumberBounds
 
 import all KeyTheorems.ChainVolume.HeckeValues.FlatLiftClassSums
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-! # Pairings of four-block point forms -/
 
@@ -56,7 +56,6 @@ open ThetaLift.Rows
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

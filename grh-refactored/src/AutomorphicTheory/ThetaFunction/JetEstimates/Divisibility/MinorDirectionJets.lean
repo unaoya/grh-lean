@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import Representations.SchurModule.YoungDiagram.General.ProductsOfMinors
 public import Foundations.LinearAlgebra.NumberTheory.General.FactorialValuation
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.NullFrames
@@ -33,16 +34,17 @@ least `l / (p - 1) - card σ * (1 + Nat.log p l)`.
 For each exponent `m` of a monomial of `Q`, Legendre's formula bounds `v(m!)` from below by
 `m / (p - 1) - (1 + Nat.log p m)`. The sum of the exponents is `l`. -/
 lemma norm_jet_le_of_isHomogeneous {G : MvPowerSeries σ ℂ_[p]} {l : ℕ}
-    (hG : ∀ d : σ →₀ ℕ, d.degree = l → ‖G.coeff d‖ ≤ 1) {Q : MvPolynomial σ (valRingCp p)}
+    (hG : ∀ d : σ →₀ ℕ, d.degree = l → ‖G.coeff d‖ ≤ 1) {Q : MvPolynomial σ (PadicComplexInt p)}
     (hQ : Q.IsHomogeneous l) :
-    ‖jet ℂ_[p] (Q.map (valRingCp p).subtype) G‖ ≤
+    ‖jet ℂ_[p] (Q.map (PadicComplexInt p).subtype) G‖ ≤
       p ^ (card σ * (p.log l + 1) - l / (p - 1) : ℝ) := by
   rw [jet_eq_sum]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun d hd ↦ ?_
   have h_deg : d.degree = l := by
     rw [Finsupp.degree_apply]
-    exact ((hQ.map (valRingCp p).subtype).degree_eq_sum_deg_support hd).symm
-  have h_coeff : ‖(valRingCp p).subtype (Q.coeff d)‖ ≤ 1 := (Q.coeff d).property
+    exact ((hQ.map (PadicComplexInt p).subtype).degree_eq_sum_deg_support hd).symm
+  have h_coeff : ‖(PadicComplexInt p).subtype (Q.coeff d)‖ ≤ 1 :=
+    PadicComplexInt.mem_iff_norm_le_one.mp (Q.coeff d).property
   rw [coeff_map, norm_mul, norm_mul, ← h_deg]
   grw [h_coeff, norm_prod_factorial_le, hG d h_deg, one_mul, mul_one]
 
@@ -119,6 +121,7 @@ noncomputable def columnDetProd (i' : WeylIndex n' κ) :
   ∏ τ : Φ, ∏ h : Fin (card n'), ∏ j : Fin (κ τ h),
     (of fun b k : Fin h ↦ X (⟨h, k⟩, τ, (i' τ).1 h j b)).det
 
+omit [DecidableEq n'] in
 /-- The polynomial `columnDetProd R i'` is compatible with change of the coefficient ring. -/
 lemma map_columnDetProd {R' : Type} [CommRing R'] (φ : R →+* R') (i' : WeylIndex n' κ) :
     (columnDetProd R i').map φ = columnDetProd R' i' := by
@@ -137,6 +140,7 @@ lemma isHomogeneous_det_directionVar {N : ℕ} (τ : Φ) (h : Fin N) (I : Fin h 
       simpa only [of_apply] using
         isHomogeneous_X R ((⟨h, k⟩, τ, I b) : DirectionVar Φ n' N)
 
+omit [DecidableEq n'] in
 /-- The product `columnDetProd R i'` of the determinants of the columns of `κ` is homogeneous. Its
 degree `boxes κ (card n')` is the number of boxes in the columns of height below `card n'`. -/
 lemma isHomogeneous_columnDetProd (i' : WeylIndex n' κ) :
@@ -193,7 +197,7 @@ end Directions
 /-- The factorial loss is at most `f * N ^ 3 * (1 + Real.logb p (max B 1))`.
 The two factors bound the number of direction variables and `1 + Nat.log p B`,
 respectively. -/
-lemma directionJetFactorialLoss_le (p f N B : ℕ) [Fact p.Prime] :
+lemma directionJetFactorialLoss_le (p f N B : ℕ) :
     directionJetFactorialLoss p f N B ≤ f * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ)) := by
   have h_count : (∑ h ∈ range N, h) * (f * N) ≤ f * N ^ 3 := by
     simpa only [card_directionVar, Fintype.card_fin] using

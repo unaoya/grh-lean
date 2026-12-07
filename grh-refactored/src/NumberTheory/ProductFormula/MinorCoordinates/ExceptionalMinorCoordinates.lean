@@ -25,7 +25,7 @@ open Finset Matrix Submodule
 /-- Local operators with truncated colength bounds give coordinates for their iterated product
 after adjoining the precision lattice. Pulling the coordinates back preserves the bound. -/
 lemma exists_coordinateLattice_markedProduct_pow
-    {E I V W : Type} [Field E] [NumberField E] [Fintype I] [DecidableEq I]
+    {E I V W : Type} [Field E] [Fintype I]
     [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     (ι : PrimePadicIso) (Λ : Finset (FinPlace E)) (M : Submodule ι.integers V)
     (ev : V →ₗ[ℂ] I → ℂ) (F : (I → ι.integers) →ₗ[ι.integers] V)

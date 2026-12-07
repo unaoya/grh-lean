@@ -9,7 +9,7 @@ public import AutomorphicTheory.Weil.DualPair.KernelLaws
 
 /-! # Expansion of vacuum data in Heisenberg translates -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace CyclotomicTower.Parameters
 end CyclotomicTower.Parameters

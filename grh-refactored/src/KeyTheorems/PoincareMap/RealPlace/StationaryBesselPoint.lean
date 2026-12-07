@@ -2,6 +2,9 @@ module
 
 public import KeyTheorems.PoincareMap.RealPlace.BesselSystemType
 public import Representations.DiscreteSeries.StationaryPeriod
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The stationary point of a Bessel period
@@ -15,7 +18,7 @@ period is large.
 Source: new. A point where the Bessel period is large, shown for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 namespace DiscreteSeries
 end DiscreteSeries
@@ -351,7 +354,7 @@ lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B +
 open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries DiscreteSeries DiscreteSeries.IsSteep in
 open scoped Classical in
 omit p in
-lemma _root_.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec {X : Type} [Fintype X] {l : HCParam ε}
+lemma _root_.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec {X : Type} {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B : ℝ}
     {a : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
@@ -380,7 +383,7 @@ lemma _root_.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec {X : Type} [Fi
 open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries DiscreteSeries DiscreteSeries.IsSteep in
 open scoped Classical in
 /-- The Bessel point at the stationary position determined by the two parameters. -/
-noncomputable def _root_.DiscreteSeries.IsSteep.stationaryBesselPoint {X : Type} [Fintype X] {l : HCParam ε}
+noncomputable def _root_.DiscreteSeries.IsSteep.stationaryBesselPoint {X : Type} {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B : ℝ}
     {a : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
@@ -403,7 +406,7 @@ period. The period is the integral over `s` in `R`, with image `t` in `H`, of `c
 the conjugate of `c_u(t)` times `exp (conj σ - σ)`. Here `c_l = l.dsCoeff` and `c_u = u.dsCoeff` are
 the discrete series coefficients, and `σ = simpleRootSum s` is the sum of the entries of `s` just
 above the diagonal on the frame `e₁, …, e_ϱ, z`. -/
-theorem _root_.DiscreteSeries.IsSteep.stationaryBesselPoint_spec {X : Type} [Fintype X] {l : HCParam ε}
+theorem _root_.DiscreteSeries.IsSteep.stationaryBesselPoint_spec {X : Type} {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B b β : ℝ}
     {a L excess : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)

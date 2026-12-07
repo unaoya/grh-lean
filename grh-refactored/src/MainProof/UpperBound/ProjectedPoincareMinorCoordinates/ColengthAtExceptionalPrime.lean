@@ -1,7 +1,10 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Divisibility.PrimeKindPartition
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.SourceCoordinates
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossEstimates
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.PrimeLosses
 import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 import AutomorphicTheory.AutomorphicForm.General.AdaptedGaugeCoordinates
@@ -49,7 +52,7 @@ open Finset Real
 `D.exceptionalPrimeLoss ι.prime * Module.finrank ℂ D.SourceForm`. -/
 theorem exists_ramifiedSourceCoordinates_at_exceptionalPrime
     {P : Parameters} (D : AdmissibleData P) (ι : PrimePadicIso)
-    (hm : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime) :
+    (hm : IsExceptionalSmallPrime D.smallNonsplitPrimes D.IsExceptional ι.prime) :
     ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (D.ramifiedSourceCoordinateIndex → ℂ),
       coordinateLattice ι cs ≤ D.exceptionalSourceLatticeAt ι hm ∧
       colengthNorm ι cs (D.ramifiedIntegralLatticeAt ι) ≤
@@ -94,7 +97,7 @@ theorem exists_ramifiedSourceCoordinates_at_exceptionalPrime
       have h_level : maxCompactAt (D.X 0) l ≤ D.levelX 0 := h_sph u
       let number : D.X 0 ≃ Fin D.k := Fintype.equivFinOfCardEq (by simp [D.card_X 0])
       have h_rank : 1 < Fintype.card (D.X 0) := by
-        rw [card_X, n_apply_zero]
+        rw [card_X, AdmissibleData.TowerRanks.n_apply_zero]
         exact one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k
       have h_row (τ : D.Φ) (hτ : τ ∈ D.aPlaces) (h : ℕ) (_ : 0 < h) (hh : h < Fintype.card (D.X 0)) :
           D.liftColumnCounts τ h = if h = 1 then D.a else 0 := by
@@ -134,7 +137,7 @@ theorem exists_ramifiedSourceCoordinates_at_exceptionalPrime
       obtain ⟨h_stable, i, hi, h_index⟩ :=
         Columns.markedOperatorColength_of_conjugateDisjointImage (m := D.m) (a := D.a) number h_rank
           D.liftColumnCounts D.aPlaces h_geometry
-          (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) (fun τ ↦ by simp [AdmissibleData.aPlaces])
+          (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) (fun τ ↦ by simp [AdmissibleData.TowerRanks.aPlaces])
           h_exc.chiK_eq_neg_one h_exc.odd_o₀ h_order_bound h_exc.m_dvd_orderOf
           D.m_even (HasLogBound.pos D) (HasLogBound.pos D)
           (D.le_of_hasLogBound : ((D.ceilLogLifts p : ℝ) ^ 2 * D.m) ≤ D.k)
@@ -150,12 +153,13 @@ theorem exists_ramifiedSourceCoordinates_at_exceptionalPrime
       ← sum_mul, ← mul_assoc]
     apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
     have h_exceptional : D.IsExceptional p := hm.2
-    rw [D.exceptionalPrimeLoss_eq_of_inert h_exceptional.chiK_eq_neg_one (inferInstance : PadicPlace p)]
+    rw [D.exceptionalPrimeLoss_eq_diagram_neighbor_add_colength_of_inert
+      h_exceptional.chiK_eq_neg_one (inferInstance : PadicPlace p)]
     have h_diagram := diagramComparisonLossSum_nonneg P.d p D.m
       (fun j ↦ D.n (j + 1)) D.liftColumnCounts
       (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ (x₁ := D.x₁) (ε := D.x ^ 60)
       (pow_nonneg (HasLogBound.pos D : 0 < D.x).le _)
-    exact (le_add_of_nonneg_left (le_max_left 0 _)).trans (le_add_of_nonneg_left h_diagram)
+    exact le_add_of_nonneg_left (add_nonneg h_diagram (le_max_left 0 _))
   obtain ⟨cs, h_coords, h_colength⟩ := ProductFormula.exists_coordinateLattice_markedProduct_pow
     ι marks D.IntegralSourceForm ev.toLinearMap F ev.injective h_ev h_range D.RamifiedSourceForm.subtype
     operators (fun l ↦ cost l * Module.finrank ℂ D.SourceForm) D.m (D.collisionExponent p)

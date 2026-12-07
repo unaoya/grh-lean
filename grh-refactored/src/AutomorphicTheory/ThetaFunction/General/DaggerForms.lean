@@ -1,10 +1,11 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 
 /-! # Coefficients of Hermitian linear forms -/
 
-open Analysis MatrixAlgebra NumberFields
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 

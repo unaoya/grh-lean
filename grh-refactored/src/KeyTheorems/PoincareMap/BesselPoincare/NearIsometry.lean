@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.ScaledPoincare
 public import KeyTheorems.PoincareMap.BesselPoincare.GoodTypes
 public import KeyTheorems.PoincareMap.NearIsometry
@@ -31,7 +32,7 @@ theorem HasAmplitudeBlocks.isNearIsometry_goodIdempotents_comp
     {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
     {ρ : Representation ℂ S.ResidueGL V} {A : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V}
     (hA : S.HasAmplitudeBlocks ρ A)
-    (hρ : ∀ s x y, ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ)
+    (hρ : ρ.IsUnitary)
     (q₂ : ℕ) [NeZero q₂] (L : ℝ)
     (h_rank : 1 < card 𝔰.BesselIndex)
     (h_prime : ∀ i, card 𝔰.BesselIndex < S.levelPrime i)

@@ -5,6 +5,7 @@ public import NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacte
 public import Foundations.LinearAlgebra.General.Topology
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 public import Representations.UnitaryGroups.Adelic.Unitary.GaloisAction
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
 
 /-!
 # Sums of two squares, Landherr's theorem and the Hasse principle for unitary cocycles
@@ -106,8 +107,8 @@ lemma UnitaryGroups.exists_norm_eq_of_forall_mem_closure {M : Type} [Field M] [N
     hasse_norm _ (by simpa [norm_eq] using h_local) hx_pos
   exact ⟨z, (norm_eq z).symm.trans (congrArg Units.val hz)⟩
 
-/-- Trace coordinates of a CM element relative to a supplied imaginary unit. -/
-noncomputable def UnitaryGroups.normTwoSquaresCoordinates {E : Type} [Field E] [NumberField E] [IsCMField E]
+/-- Trace coordinates relative to a supplied imaginary unit. -/
+noncomputable def UnitaryGroups.normTwoSquaresCoordinates {E : Type} [Field E]
     (x I : E) : maximalRealSubfield E × maximalRealSubfield E :=
   (trace (maximalRealSubfield E) E (x / 2), trace (maximalRealSubfield E) E ((x * I) / 2))
 
@@ -320,6 +321,7 @@ lemma Core.normShear_spec (σ : Matrix Unit Unit (𝔸 E)) :
     using fun w : InfinitePlace E ↦ complexNormShear_spec ((σ () ()).1 w)
 
 open NumberFields.Core in
+omit [DecidableEq n] in
 /-- Let `K` be a matrix over `E` that represents `1` over the adeles, into which `toAdele` embeds
 `E`, and let `S` be finite. Then the value of `K` at some rational vector has positive real part
 under each embedding `Φ w` of the CM type and is a unit at `S.conjClosure`, the places of `S` and
@@ -329,6 +331,7 @@ lemma Core.exists_form_pos_and_unit {K : Matrix n n E} (z : Matrix n Unit (𝔸 
     ∃ u : Matrix n Unit E,
       (∀ w : InfinitePlace E, 0 < (Φ w ((uᴴ * (K * u)) () ())).re) ∧
       ∀ w ∈ S.conjClosure, w.valuation E ((uᴴ * (K * u)) () ()) = 1 := by
+  classical
   -- Both conditions define an open set `U` of adeles that contains `1`.
   let U : Set (𝔸 E) := (univ.pi fun _ : InfinitePlace E ↦ {c : ℂ | 0 < c.re}) ×ˢ
     ⋂ w ∈ S.conjClosure, evalAt w ⁻¹' {x : LocField w | Valued.v.restrict x = 1}
@@ -398,6 +401,7 @@ lemma Core.formOneVector_spec (K : Matrix n n E) (u v : Matrix n Unit E)
   exact ext fun _ _ ↦ by simpa only [form, Matrix.mul_assoc, one_apply_eq] using h_norm
 
 open NumberFields.Core in
+omit [DecidableEq n] in
 /-- Hasse principle for representing `1`: let `E` satisfy `NumberFields.HasPrimitiveRoot5040` and let `K` be
 a hermitian matrix over `E`, possibly degenerate. If `zᴴ K z = 1` for an adelic vector `z`, then
 `wᴴ K w = 1` for a vector `w` over `E`. -/

@@ -66,22 +66,20 @@ of `AdelicTorsion E n`. -/
 lemma torsionClass_induction {p : AdelicTorsion E n → Prop} :
     (∀ y : n → 𝔸f E, p (torsionClass y)) → ∀ s : AdelicTorsion E n, p s := Quot.ind
 
-variable [Fintype n]
-
-lemma exists_nsmul_adelicTorsion_eq_zero (s : AdelicTorsion E n) : ∃ m : ℕ, m ≠ 0 ∧ m • s = 0 := by
+lemma exists_nsmul_adelicTorsion_eq_zero [Finite n] (s : AdelicTorsion E n) : ∃ m : ℕ, m ≠ 0 ∧ m • s = 0 := by
   induction s using torsionClass_induction with | _ y =>
     let m := minimumCommonDenominator y
     obtain ⟨hm, h_integral⟩ := minimumCommonDenominator_spec y
     exact ⟨m, hm, by simpa [← map_nsmul] using h_integral⟩
 
 /-- `AdelicTorsion E n` is discrete: the preimage of every set under `torsionClass` is open. -/
-lemma isOpen_preimage_torsionClass (s : Set (AdelicTorsion E n)) :
+lemma isOpen_preimage_torsionClass [Finite n] (s : Set (AdelicTorsion E n)) :
     IsOpen (torsionClass (E := E) (n := n) ⁻¹' s) :=
   -- The quotient by the open subgroup Ôⁿ is discrete, so every subset of it is open.
   (discreteTopology (isOpen_set_pi (by simp) fun _ _ ↦ isOpen_Ô)).eq_bot.le s trivial
 
 /-- An integral matrix maps vectors of torsion class zero to vectors of torsion class zero. -/
-lemma torsionClass_mulVec_eq_zero (h_mem : ∀ i j : n, h i j ∈ Ô E) (hx : torsionClass x = 0) :
+lemma torsionClass_mulVec_eq_zero [Fintype n] (h_mem : ∀ i j : n, h i j ∈ Ô E) (hx : torsionClass x = 0) :
     torsionClass (h *ᵥ x) = 0 := by
   rw [torsionClass_eq_zero] at hx ⊢
   intro i

@@ -231,10 +231,6 @@ theorem hasProjectionAndPairingBounds_of_selmer
   let error := ribetErrorAtGroupVal D.t D.f
     (padicValNat p (oddClassLengthBoundingInteger D.t (P.algebraMap_mem_cycloField (s := D.towerExp))))
     (padicValNat p D.chosenGroupOrder) D.halfGap
-  have h_generator : (D.piMBar : ℂ) ≠ 0 := by
-    have h_field : (D.piMBar : P.K) ≠ 0 :=
-      NumberField.RingOfIntegers.coe_ne_zero_iff.mpr D.piMBar_ne_zero
-    exact fun h ↦ h_field (Subtype.coe_injective h)
   obtain ⟨h_windows, h_large, h_sizes⟩ := D.regularLiftJumpWindows_bounds
   refine HasProjectionAndPairingBounds.of_lift_summands_at_cyclotomicTower
     (P := P) (stage := D.towerExp) (p := p) (ι := ι)
@@ -261,8 +257,8 @@ theorem hasProjectionAndPairingBounds_of_selmer
     h_summand
     ?_ (fun a ↦ Selmer.isLiftSetting_of_mainPair ϑ a.prop)
     h_pair_rep h_pair_selmer
-    (fun a ↦ a.val.span_liftNormalization_smul_pairLift_eq (generator := (D.piMBar : ℂ)) h_generator
-      (a.val.lValueData a.prop.hasLiftRank ϑ))
+    (fun a ↦ a.val.span_liftNormalization_smul_pairLift_eq (generator := (D.piMBar : ℂ))
+      D.piMBar_coe_ne_zero (a.val.lValueData a.prop.hasLiftRank ϑ))
     (fun _ ↦ D.classAut_eq_bot_of_le_chosenLevel le_rfl
       (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)) ?_
     (D.regularMainPair_projectionPairing_budget p j ϑ) ?_

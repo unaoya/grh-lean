@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.OrthogonalQuotientGram
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The discriminant of the first link lattice

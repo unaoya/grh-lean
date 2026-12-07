@@ -2,6 +2,10 @@ module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.Basic
 public import Representations.DiscreteSeries.UnitaryLieActions.RightDerivatives
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Haar measures on the Bessel unipotent groups 𝖴⁰ ⊆ 𝖴 and σ-finiteness on G₁
@@ -60,7 +64,7 @@ dilations (`PoincareMap.RealPlace.exists_dilation`) conjugate each element of �
 prescribing entries.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds
 public import AutomorphicTheory.ThetaLift.Chains.VacuumDatumCombinations
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-!
 # Norm bounds for vacuum lifts and branching pairings
@@ -45,8 +46,8 @@ lemma sqrt_weylNormSq_vacuumDatum_indicator_le_of_boxes_le
       (card (P.Φ s × Fin (card n)) *
         ((L : ℝ) / 1 + Real.log L.factorial + L * |Real.log (‖σ 1‖ ^ 2 / P.bigOmega s)|) / 2) ≤ G)
     (g : Gf (P.E s) n) (h : Gf (P.E s) n') (v : WeylIndex n κ → ℂ) :
-    √(weylNormSq (σ ∘ (thetaKernel hκ (1 * P.jetScale s) ha hb K).jetMap
-      ((thetaKernel hκ (1 * P.jetScale s) ha hb K).ω (g, h)
+    √(weylNormSq (σ ∘ (P.normalizedThetaKernel hκ 1 ha hb K).jetMap
+      ((P.normalizedThetaKernel hκ 1 ha hb K).ω (g, h)
         (P.vacuumScale s ^ card (n' × n) •
           vacuumDatum (stdSpace (P.E s) n) (stdSpace (P.E s) n') 𝔪 (Pi.single x 1))) v)) ≤
       G * √(weylNormSq (σ ∘ v)) := by

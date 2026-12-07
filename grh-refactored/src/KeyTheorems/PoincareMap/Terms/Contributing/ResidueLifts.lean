@@ -3,6 +3,8 @@ module
 public import NumberTheory.NumberFields.NumberTheory.General.IntegralMatrixScaling
 public import Foundations.Analysis.Adelic.QuotientMeasure.UnfoldingInStages
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # Residue lifts in the integral adeles

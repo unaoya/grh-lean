@@ -72,34 +72,6 @@ private lemma mainPair_denominatorLog_le (q : D.CriticalPair) :
   let : D.HasLogUpper q.z (5 * D.logX + 8) := D.hasLogUpper_of_le q.z_mem.2
   exact D.le_of_hasLogBound
 
-/-- At the trivial twist, the vacuum-point reciprocal is nonzero and obeys
-the main-pair Hecke bound with the jet cost subtracted. -/
-private theorem mainPairReciprocalAtVacuumPoint_untwisted_spec
-    {q₂ : D.CriticalPair} (hq₂ : q₂.HasEmptyRow (Fin 4))
-    (y₀ : Fin 12 × Unit → 𝔸f D.E)
-    (j : D.LiftIndex) (a : ↥(heckeMainIndices D.m D.k))
-    (h_ne : mainPairTestCoefficient (isMainPair_lowerPoint_exchangePair_none j a.2) hq₂ y₀ ≠ 0)
-    (h_arch : ∀ σ : ℂ ≃+* ℂ,
-      ‖σ (mainPairTestCoefficient (isMainPair_lowerPoint_exchangePair_none j a.2) hq₂ y₀)‖ ≤
-        exp (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)) :
-    mainPairReciprocalAtVacuumPoint hq₂ y₀ j a 1 ≠ 0 ∧
-      ∀ σ : ℂ ≃+* ℂ, ‖σ (mainPairReciprocalAtVacuumPoint hq₂ y₀ j a 1)‖ ≤
-        exp (D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog) := by
-  have hp := isMainPair_lowerPoint_exchangePair_none j a.2
-  have h_norm : ((1 : ClassField.Twist D.E (D.M * D.N)).toTameChar).normQ = 1 :=
-    ClassField.Twist.normQ_one
-  simpa only [mainPairBaseHeckeLogBound, mainPairReciprocalAtVacuumPoint,
-    mainPairHeckeJetLog, ThetaLift.mainPairHeckeJetLog, AdmissibleData.jetSize, Parameters.jetLogSize,
-    normalizedMainPairReciprocal, ClassField.CriticalPair.normalizedTestFormReciprocal,
-    h_norm, one_pow] using!
-    ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds
-      (levelModulus := D.M * D.N) hp.hasLiftRank (mainPairEmptyRow_hasEmptyRow hp)
-      (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (fun χ ↦ (D.levelPlaces χ).apart)
-      D.range_chosenPlace D.piMBar (M := D.M) (order := D.chosenGroupOrder)
-      (by simpa [AdmissibleData.M] using D.piMBar_mul_star) h_ne h_arch
-      (mainPair_periodScale_le (D := D)) (weight_le_mainPair_jetDegree hp)
-      (mainPair_denominatorLog_le _)
-
 /-- A nonvanishing vacuum gives the nonzero untwisted reciprocal and its archimedean bound. -/
 theorem mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum
     {q₂ : D.CriticalPair} (hq₂ : q₂.HasEmptyRow (Fin 4))
@@ -108,10 +80,22 @@ theorem mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum
     (j : D.LiftIndex) (a : ↥(heckeMainIndices D.m D.k)) :
     mainPairReciprocalAtVacuumPoint hq₂ y₀ j a 1 ≠ 0 ∧
       ∀ σ : ℂ ≃+* ℂ, ‖σ (mainPairReciprocalAtVacuumPoint hq₂ y₀ j a 1)‖ ≤
-        exp (D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog) :=
+        exp (D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog) := by
   let hp := isMainPair_lowerPoint_exchangePair_none j a.2
-  mainPairReciprocalAtVacuumPoint_untwisted_spec hq₂ y₀ j a
-    (mainPairTestCoefficient_ne_zero hp hq₂ y₀ hy₀)
-    (norm_mainPairTestCoefficient_conjugate_le hp hq₂ y₀ hy₀)
+  have h_ne := mainPairTestCoefficient_ne_zero hp hq₂ y₀ hy₀
+  have h_arch := norm_mainPairTestCoefficient_conjugate_le hp hq₂ y₀ hy₀
+  have h_norm : ((1 : ClassField.Twist D.E (D.M * D.N)).toTameChar).normQ = 1 :=
+    ClassField.Twist.normQ_one
+  simpa only [mainPairBaseHeckeLogBound, mainPairReciprocalAtVacuumPoint,
+    mainPairHeckeJetLog, ThetaLift.mainPairHeckeJetLog, AdmissibleData.LevelPrimes.jetSize, Parameters.jetLogSize,
+    normalizedMainPairReciprocal, ClassField.CriticalPair.normalizedTestFormReciprocal,
+    h_norm, one_pow] using!
+    ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds
+      (levelModulus := D.M * D.N) hp.hasLiftRank (mainPairEmptyRow_hasEmptyRow hp)
+      (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (fun χ ↦ (D.levelPlaces χ).apart)
+      D.range_chosenPlace D.piMBar (M := D.M) (order := D.chosenGroupOrder)
+      (by simpa [AdmissibleData.LevelPrimes.M] using D.piMBar_mul_star) h_ne h_arch
+      (mainPair_periodScale_le (D := D)) (weight_le_mainPair_jetDegree hp)
+      (mainPair_denominatorLog_le _)
 
 end AdmissibleData

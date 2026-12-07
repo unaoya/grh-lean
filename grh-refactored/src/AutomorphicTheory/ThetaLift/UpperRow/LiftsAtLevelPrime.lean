@@ -10,7 +10,7 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 /-! # Direct lifts at a split level -/
 
 open AutomorphicForm ClassField CyclotomicTower DiscreteSeries FormalSeries MatrixAlgebra
-  NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+  NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -157,7 +157,7 @@ open Finset
 /-- The norm of the scalar of the glued chain is bounded by the product of the norms of its gluing
 factors `d` when each commutation factor `γ` has norm at most one. The primitive-vector counts
 are natural numbers, so their norms are at most one. -/
-private lemma norm_gluedDoubleLiftChainFactor_le_prod {E : Type} [Field E] [NumberField E]
+private lemma norm_gluedDoubleLiftChainFactor_le_prod {E : Type} [Field E]
     (S : Finset (FinPlace E)) (N : ℕ) [Fact N.Prime] [PadicPlace N] (n : ℕ → Type)
     [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)] (d γ : ℕ → ℂ) (k : ℕ)
     (h_γ : ∀ j, ‖ιₚ (γ j)‖ ≤ 1) :
@@ -169,7 +169,7 @@ private lemma norm_gluedDoubleLiftChainFactor_le_prod {E : Type} [Field E] [Numb
 
 /-- A bound by a power of `N` for each gluing factor gives the bound with the sum of
 the powers for the composite factor, provided the Up commutation factors are integral. -/
-lemma norm_gluedDoubleLiftChainFactor_le_pow_sum {E : Type} [Field E] [NumberField E]
+lemma norm_gluedDoubleLiftChainFactor_le_pow_sum {E : Type} [Field E]
     (S : Finset (FinPlace E)) (N : ℕ) [Fact N.Prime] [PadicPlace N] (n : ℕ → Type)
     [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)] (d γ : ℕ → ℂ) (k : ℕ)
     (a : ℕ → ℕ) (h_γ : ∀ j, ‖ιₚ (γ j)‖ ≤ 1)

@@ -423,7 +423,7 @@ open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.
 continuous representation `σ` with non-degenerate trace form has as trace the sum of the traces of
 the `ρ τ`; it acts on the rows `Σ τ, (ρ τ).Index` of their block diagonal sum. -/
 lemma Selmer.GaloisRep.exists_continuous_isTraceNondeg_trace_eq_sum {ℓ : ℕ} [ThePrime ℓ]
-    [PadicIso ℓ] {E ι : Type} [Field E] [EmbeddedNumberField E] [Fintype ι] [DecidableEq ι]
+    {E ι : Type} [Field E] [EmbeddedNumberField E] [Fintype ι] [DecidableEq ι]
     (ρ : ι → PadicRep Gal(Ω/E) ℓ) (ρ_cont : ∀ τ : ι, Continuous (ρ τ).rep) :
     ∃ σ : GalRep ℓ E (Σ τ : ι, (ρ τ).Index),
       Continuous σ ∧
@@ -449,7 +449,7 @@ in square matrices of size `∑ i, d i`. Suppose each `f' (piMatrixUnit i)` has 
 `piMatrixUnit i` is the matrix unit `E₀₀` in factor `i` and zero elsewhere. If `u` is not a
 Hodge–Tate jump at `γ` of the representation `f' ∘ s` restricted to the decomposition group of `A`,
 then it is not a jump at `γ` of `σ` restricted to that group. -/
-lemma Selmer.GaloisRep.jump_eq_zero_of_jump_eq_zero_of_trace_eq_one {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+lemma Selmer.GaloisRep.jump_eq_zero_of_jump_eq_zero_of_trace_eq_one {ℓ : ℕ} [ThePrime ℓ]
     {E m : Type} [Field E] [EmbeddedNumberField E] [Fintype m] [DecidableEq m] {b : ℕ}
     {d : Fin b → ℕ} [∀ i : Fin b, NeZero (d i)] {σ : GalRep ℓ E m}
     {s : Gal(Ω/E) →* PiMatrix (PadicAlgCl ℓ) d}
@@ -593,10 +593,11 @@ open ClassField.Period NumberFields.Period PadicHodge.Period in
 cyclotomic character. If a polynomial `F` over `ℂ_p` vanishes at `(χ(g) ^ (-κ i) g(x i))_i` for all
 `g ∈ G_p` near `1`, then `F` vanishes at `(T ^ (κ i) x i)_i` in the Laurent polynomials over
 `ℂ_p`. -/
-lemma Selmer.Period.aeval_cocharacter_eq_zero {p : ℕ} [ThePrime p] {n : Type _} [Fintype n] (κ : n → ℤ)
+lemma Selmer.Period.aeval_cocharacter_eq_zero {p : ℕ} [ThePrime p] {n : Type _} [Finite n] (κ : n → ℤ)
     (x : n → ℂ_[p]) (F : MvPolynomial n ℂ_[p])
     (h : ∀ᶠ g : Gp p in nhds 1, F.aeval (fun i : n ↦ (cyclotomicGp g ^ (-κ i)).val • g • x i) = 0) :
     F.aeval (fun i : n ↦ T (κ i) * C (x i)) = 0 := by
+  let : Fintype n := Fintype.ofFinite n
   -- View `F` as the vector of its coefficients, indexed by its monomials `ν`. The vectors that
   -- vanish at the twisted translates form a space `W` stable under the twisted Galois action, so
   -- by `le_of_hodgeTate_stable` it suffices to treat vectors of pure weight.

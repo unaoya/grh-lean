@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.NumberFields.General.NumberTheory.PadicComplexIntegerResidue
 public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosure
 public import NumberTheory.NumberFields.General.NumberTheory.CountableEmbeddings
 public import NumberTheory.NumberFields.General.NumberTheory.CoefficientRings
@@ -84,12 +85,6 @@ section TeichmullerLimits
 open NumberField Complex IsLocalRing PadicInt QuadField AddChar ComplexConjugate
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- The residue field of the valuation ring of `ℂ_[p]` has characteristic `p`, since `‖p‖ < 1`. -/
-instance : CharP (ResidueField (valRingCp p)) p := by
-  refine (CharP.charP_iff_prime_eq_zero hp.out).2 (residue_eq_iff_valuation_sub_lt_one.2 ?_)
-  change ‖(p : valRingCp p).val - 0‖₊ < 1
-  simpa [← NNReal.coe_lt_coe] using norm_p_lt_one
-
 /-- If `‖u - 1‖ < 1` in `ℂ_p` and `p ∣ q`, then `u ^ q ^ n` tends to `1` as `n → ∞`. -/
 lemma tendsto_pow_pow_of_norm_sub_one_lt {u : ℂ_[p]} (hu : ‖u - 1‖ < 1) {q : ℕ} (hq : p ∣ q) :
     Filter.Tendsto (fun n : ℕ ↦ u ^ q ^ n) Filter.atTop (nhds 1) := by
@@ -108,12 +103,15 @@ lemma tendsto_pow_pow_of_norm_sub_one_lt {u : ℂ_[p]} (hu : ‖u - 1‖ < 1) {q
 
 /-- If `x` and `y` in the valuation ring of `ℂ_p` have the same residue, `‖y‖ = 1`, `p ∣ q` and
 `y ^ q ^ n = y` for all `n`, then `x ^ q ^ n` tends to `y`. -/
-lemma tendsto_pow_pow_of_residue_eq {q : ℕ} (hq : p ∣ q) {x y : valRingCp p}
-    (hxy : residue (valRingCp p) x = residue (valRingCp p) y) (hy : ‖y.val‖ = 1)
+lemma tendsto_pow_pow_of_residue_eq {q : ℕ} (hq : p ∣ q) {x y : PadicComplexInt p}
+    (hxy : residue (PadicComplexInt p) x = residue (PadicComplexInt p) y) (hy : ‖y.val‖ = 1)
     (hy_fixed : ∀ n : ℕ, y.val ^ q ^ n = y.val) :
     Filter.Tendsto (fun n : ℕ ↦ x.val ^ q ^ n) Filter.atTop (nhds y.val) := by
   have hy_ne : y.val ≠ 0 := norm_pos_iff.1 (one_pos.trans_eq hy.symm)
-  have h_sub : ‖x.val - y.val‖ < 1 := residue_eq_iff_valuation_sub_lt_one.1 hxy
+  have h_residue : residue (PadicComplexInt p) (x - y) = 0 := by
+    rw [map_sub, hxy, sub_self]
+  have h_sub : ‖x.val - y.val‖ < 1 :=
+    PadicComplexInt.residue_eq_zero_iff_norm_lt_one.mp h_residue
   have h_div : ‖x.val / y.val - 1‖ < 1 := by simpa [div_sub_one hy_ne, hy] using h_sub
   simpa [div_pow, hy_fixed, hy_ne] using
     (tendsto_pow_pow_of_norm_sub_one_lt h_div hq).mul_const y.val
@@ -183,14 +181,14 @@ lemma mem_normPairClosure_of_pow_eq {ζ : ℂ_[p]} (hζ_norm : ‖ζ‖ = 1)
     (hζ_pow : ζ ^ primeNorm d p = ζ) : (ζ, ζ ^ (p + 1)) ∈ normPairClosure d := by
   -- Lift the residue of `ζ` to an integer `a` of `K` whose conjugate lifts that of `ζ ^ p`.
   -- With `q = q_p`, the powers `a ^ q ^ n` tend to `ζ` and their conjugates to `ζ ^ p`.
-  let φ : 𝓞 (QuadField d) →+* valRingCp p :=
-    ((ιₚ.domRestrict (QuadField d)).comp (algebraMap _ _)).codRestrict (valRingCp p)
-      (norm_ringOfIntegers_le (ιₚ.domRestrict (QuadField d)))
-  let z : valRingCp p := ⟨ζ, hζ_norm.le⟩
+  let φ : 𝓞 (QuadField d) →+* PadicComplexInt p :=
+    ((ιₚ.domRestrict (QuadField d)).comp (algebraMap _ _)).codRestrict (PadicComplexInt p)
+      (fun x ↦ PadicComplexInt.mem_iff_norm_le_one.mpr (norm_ringOfIntegers_le (ιₚ.domRestrict (QuadField d)) x))
+  let z : PadicComplexInt p := ⟨ζ, PadicComplexInt.mem_iff_norm_le_one.mpr hζ_norm.le⟩
   obtain ⟨a, ha, ha_star⟩ : ∃ a : 𝓞 (QuadField d),
-      residue (valRingCp p) (φ a) = residue (valRingCp p) z ∧
-      residue (valRingCp p) (φ (star a)) = residue (valRingCp p) z ^ p :=
-    exists_map_eq_and_map_star_eq_pow d ((residue (valRingCp p)).comp φ) _
+      residue (PadicComplexInt p) (φ a) = residue (PadicComplexInt p) z ∧
+      residue (PadicComplexInt p) (φ (star a)) = residue (PadicComplexInt p) z ^ p :=
+    exists_map_eq_and_map_star_eq_pow d ((residue (PadicComplexInt p)).comp φ) _
       (by rw [← map_pow]; exact congrArg _ (Subtype.ext hζ_pow))
   set q : ℕ := primeNorm d p
   have hq : p ∣ q := by simp [q, apply_ite]

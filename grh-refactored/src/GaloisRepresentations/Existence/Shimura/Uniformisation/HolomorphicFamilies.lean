@@ -6,6 +6,8 @@ public import GaloisRepresentations.Existence.PadicComparison.Descent.TestCatego
 public import GaloisRepresentations.Existence.Shimura.AbelianScheme.TangentCoordinates
 public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbertData
 public import GaloisRepresentations.Existence.General.Geometry.HolomorphicJets
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Holomorphic families of complex points, jets, uniformisations and theta coordinates

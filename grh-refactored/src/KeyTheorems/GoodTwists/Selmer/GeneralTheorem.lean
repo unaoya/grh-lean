@@ -71,7 +71,7 @@ noncomputable def twistOrderPrimeExponent (ψ : Gal(Ω/E) →* PadicAlgCl p) : �
 
 omit [NumberField.IsCMField E] in
 /-- A character killed by a power of `p` is killed by the power read from its order. -/
-lemma twistOrderPrimeExponent_spec [NumberField.IsCMField E] {ψ : Gal(Ω/E) →* PadicAlgCl p} {N : ℕ}
+lemma twistOrderPrimeExponent_spec {ψ : Gal(Ω/E) →* PadicAlgCl p} {N : ℕ}
     (hψ : ψ ^ p ^ N = 1) : ψ ^ p ^ twistOrderPrimeExponent ψ = 1 := by
   unfold twistOrderPrimeExponent
   rw [← orderOf_eq_prime_pow_factorization Fact.out hψ]

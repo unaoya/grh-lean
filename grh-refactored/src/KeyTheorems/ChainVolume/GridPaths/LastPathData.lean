@@ -57,7 +57,7 @@ open NumberField (InfinitePlace)
 Prescribed column multiplicities at higher ranks propagate this weight along the path. -/
 lemma pathWeights_of_columnsFromHalves
     {E : Type} [Field E] [NumberField E] {ι : ℕ → Type}
-    [∀ j, Fintype (ι j)] [DecidableEq (ι 0)]
+    [∀ j, Fintype (ι j)]
     (lowerWeight upperWeight : ℕ → InfinitePlace E → ℤ)
     (l : ∀ j, InfinitePlace E → ι j → ℤ) {s : ι 0 → ℤˣ} {m d c : ℕ}
     (hm : 1 ≤ m) (h_rank : StrictMono fun j ↦ card (ι j))
@@ -70,6 +70,7 @@ lemma pathWeights_of_columnsFromHalves
       (liftSourceDetExp (ι j) κ (upperWeight j))) ∧
     (∀ j, lowerWeight j = liftSourceDetExp (ι (j + 1)) κ (upperWeight (j + 1))) ∧
     ∀ j ≤ m, IsHCParam κ (liftSourceDetExp (ι j) κ (upperWeight j)) (l j) := by
+  classical
   dsimp only [lastPathColumnsFromHalves]
   obtain ⟨h_first, h_above⟩ := columnsFromHalves_spec
     (fun _ ↦ (Set.range fun j ↦ card (ι j)).indicator (fun _ ↦ d)) h_gap
@@ -81,7 +82,7 @@ lemma pathWeights_of_columnsFromHalves
 The comparison between layers two steps apart gives the determinant shift. -/
 lemma lastPathWeights_of_gridStages
     {E : Type} [Field E] [NumberField E] {n : ℕ → Type}
-    [∀ j, Fintype (n j)] [DecidableEq (n 0)]
+    [∀ j, Fintype (n j)]
     {s : n 0 → ℤˣ} (z : Bool) (t gap m : ℕ)
     (weight : ℕ → InfinitePlace E → ℕ) (l : ∀ j, InfinitePlace E → n j → ℤ)
     (ht : 0 < t) (hm : 1 ≤ m)

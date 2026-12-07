@@ -1,6 +1,6 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # The stabiliser of an isotropic subspace
@@ -17,7 +17,7 @@ Notions from other files:
   form the unipotent radical.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

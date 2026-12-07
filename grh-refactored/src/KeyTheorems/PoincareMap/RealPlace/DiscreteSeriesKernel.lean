@@ -16,7 +16,7 @@ Source: new. Transport of the discrete-series convolution to the Bessel coordina
 proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

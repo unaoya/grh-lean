@@ -1,7 +1,9 @@
 module
 
+public import NumberTheory.ClassField.Global.ExistenceTheorem
 public import GaloisRepresentations.Selmer.ClassField.SelmerConditions.TameSelmerCocycles
 public import GaloisRepresentations.Selmer.Cyclotomic.Kolyvagin.ReciprocityComponentBounds
+public import GaloisRepresentations.Selmer.Cyclotomic.Kolyvagin.CocycleReciprocityLaws
 public import GaloisRepresentations.Selmer.Cyclotomic.Voronoi
 
 /-!
@@ -170,7 +172,7 @@ private lemma tateTwist_smul_eq_self_of_nsmul_eq_zero {E : Type} [Field E]
 /-- If a place `v` of an intermediate field `K` of `Ω/ℚ` is prime to `l`, then so is some place of
 `E` lying under the chosen valuation subring `placeOver v` of `Ω`. -/
 private lemma exists_notMem_placesDividing_isPlaceOver (E : Type) [Field E]
-    [EmbeddedNumberField E] {l : ℕ} [ThePrime l] {K : IntermediateField ℚ Ω} [NumberField K]
+    [EmbeddedNumberField E] {l : ℕ} {K : IntermediateField ℚ Ω} [NumberField K]
     {v : FinPlace K} (hv : v ∉ placesDividing K l) :
     ∃ w : FinPlace E, w ∉ placesDividing E l ∧ IsPlaceOver (placeOver v) w := by
   have hv_over : IsPlaceOver (placeOver v) v := v.isPlaceOver_placeOver
@@ -403,7 +405,7 @@ private lemma four_mul_totient_smul_eq_zero_of_sum_eq {E : Type} [Field E] [Numb
 `shaLocalSet l E e`, where `e ≠ 0`. Let `g` lie in an inertia group at a place prime to `l`, or in
 `shaLocalSet l ℚ 1` (a decomposition group above `l`, with trivial cyclotomic character). Then `x`
 vanishes at each `w` whose image in `Gal(Ω/ℚ)` is the conjugate `u g u⁻¹`. -/
-private lemma apply_eq_zero_of_toAlgAut_eq_conj {E : Type} [Field E] [NumberField E] [IsCMField E]
+private lemma apply_eq_zero_of_toAlgAut_eq_conj {E : Type} [Field E] [NumberField E]
     [Algebra E Ω] {l e : ℕ} [ThePrime l] (he : e ≠ 0) {V : Type} [Zero V] {x : Gal(Ω/E) → V}
     (h_above : ∀ g ∈ shaLocalSet l E e, x g = 0)
     (h_unram : ∀ g ∈ inertiaAbove (placesDividing E l)ᶜ, x g = 0) {g : Gal(Ω/ℚ)}

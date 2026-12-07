@@ -8,6 +8,8 @@ public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
 public import Representations.SchurModule.YoungDiagram.Weights.WeightColumns
 import AutomorphicTheory.AutomorphicForm.General.AdaptedGaugeCoordinates
 public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Elementary divisor bound for the scaled Hecke operator via edges
@@ -54,7 +56,7 @@ Source: undetermined.
 The marked-cycle estimate applies this result to the local weight factors of the theta lift.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace HeckeColength.Columns
 end HeckeColength.Columns
@@ -73,11 +75,12 @@ open Finset Matrix
 /-- For a family of column counts, the local matrices at places with empty
 weights do not affect the Schur matrix. -/
 private lemma schur_eq_of_eq_at_nonempty_columns
-    {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+    {I J : Type} [Fintype I] [Fintype J] [DecidableEq J]
     {columns : J → ℕ → ℕ} (S : Finset J) (h_card : 1 < Fintype.card I)
     (h_empty : ∀ τ ∉ S, ∀ q : ℕ, 0 < q → q < Fintype.card I → columns τ q = 0)
     (A B : J → Matrix I I ℂ) (h_eq : ∀ τ ∈ S, A τ = B τ) :
     schur columns A = schur columns B := by
+  classical
   have h_place (τ : J) :
       schur (fun _ : Unit ↦ columns τ) (fun _ ↦ A τ) =
         schur (fun _ : Unit ↦ columns τ) (fun _ ↦ B τ) := by
@@ -100,7 +103,7 @@ private lemma schur_eq_of_eq_at_nonempty_columns
 /-- The Schur matrix factors into a Kronecker product of symmetric powers at
 the selected one-row places and a Schur matrix over the other places. -/
 private lemma schur_apply_eq_mul_kroneckerPi_of_oneRowPlaces
-    {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+    {I J : Type} [Fintype I] [Fintype J] [DecidableEq J]
     {N k a : ℕ} [NeZero N] {Q : J → Prop} [DecidablePred Q]
     {columns : J → ℕ → ℕ} (q : I ≃ Fin k) (t : ZMod N ≃ Subtype Q)
     (h_card : 1 < Fintype.card I)
@@ -112,6 +115,7 @@ private lemma schur_apply_eq_mul_kroneckerPi_of_oneRowPlaces
         kroneckerPi (fun s : ZMod N ↦ symPowMatrix a (c s • (z (t s))ᵀ.submatrix q.symm q.symm))
           (fun s ↦ oneRowMonomialEquiv q.symm h_card (h_row s) (fun _ ↦ j (t s)))
           (fun s ↦ oneRowMonomialEquiv q.symm h_card (h_row s) (fun _ ↦ i (t s))) := by
+  classical
   have h_monomial (s : ZMod N) := oneRowMonomialEquiv_spec q.symm h_card (h_row s)
   rw [schur_apply_eq_prod .refl, schur_apply_eq_prod .refl,
     ← Fintype.prod_subtype_mul_prod_subtype Q, ← t.prod_comp, ← mul_assoc, ← prod_pow,
@@ -339,7 +343,7 @@ private lemma isOntoUpToColength_scaledSplitHeckeAtLevel_of_edgeCoordinates
     IsOntoUpToColength (T.p : embValRing) M j₀
       (scaledSplitHeckeAtLevel (p := p) (algFormRep κ 0) K IsLevel.le hK
         hl r (a * #{i : ZMod N | T.isEven i}))
-      ((3 * divisorConstant N T.P k a r + θ * j₀) *
+      ((elementaryDivisorConstant N T.P k a r T.frobExp + θ * j₀) *
         Module.finrank ℂ (levelSpace (algFormRep κ 0) K)) := by
   classical
   have hr : r < k := by linarith [h_size.block_pos, h_size.two_mul_block_le]
@@ -387,7 +391,7 @@ private lemma isOntoUpToColength_scaledSplitHeckeAtLevel_of_edgeCoordinates
 
 open scoped Classical in
 /-- A Frobenius cycle of one-row weights gives an upper bound
-`(3 * divisorConstant + θ * j₀) * dim` on the truncated colength of the scaled Hecke operator.
+`(elementaryDivisorConstant + θ * j₀) * dim` on the truncated colength of the scaled Hecke operator.
 The remaining nonempty weights read integral transition matrices away from the marked pair. -/
 lemma isOntoUpToColength_scaledSplitHeckeAtLevel_of_oneRowCycle
     {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
@@ -414,7 +418,7 @@ lemma isOntoUpToColength_scaledSplitHeckeAtLevel_of_oneRowCycle
     IsOntoUpToColength (p : embValRing) M j₀
       (scaledSplitHeckeAtLevel (p := p) (algFormRep κ 0) K IsLevel.le hK
         hl r (a * #{i : ZMod N | T.isEven i}))
-      ((3 * divisorConstant N T.P k a r + θ * j₀) * Module.finrank ℂ S) := by
+      ((elementaryDivisorConstant N T.P k a r T.frobExp + θ * j₀) * Module.finrank ℂ S) := by
   intro S M
   obtain ⟨C⟩ := nonempty_heckeEdges r K hl q hp_mem
   let H := WeylIndex n fun τ : {τ : InfinitePlace E // ¬Q τ} ↦ κ τ

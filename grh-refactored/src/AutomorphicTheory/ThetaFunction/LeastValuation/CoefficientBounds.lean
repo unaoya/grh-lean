@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CurveTheta.OneCurve -- shake: keep
 public import AutomorphicTheory.ThetaFunction.General.Copies
 public import AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm
@@ -196,7 +197,7 @@ lemma LeastValLE.exists_monomial {C : CMLattice d} {μ : J → X → ℂ_[p]} {m
     (fun z hz ↦ List.mem_toFinset.1 (h_order.symm ▸ mem_boundedMonomials.2 (hz.trans (h_deg c))))
   refine ⟨α, e, rfl, fun c ↦ (he c).1.trans (h_deg c), h_le.trans ?_⟩
   · refine prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun c _ ↦ ?_
-    obtain ⟨G, hG⟩ : ∃ G : MvPowerSeries J (valRingCp p), (seriesToCp G).subst y = H c :=
+    obtain ⟨G, hG⟩ : ∃ G : MvPowerSeries J (PadicComplexInt p), (seriesToCp G).subst y = H c :=
       C.mem_multiSeriesRing_iff.1 (hH c)
     have h : ‖coeff (α c) ((seriesToCp G).subst y * C.thetaProd μ m)‖ ≤
         monomialCoeffMax y (C.thetaProd μ m) (α c) :=
@@ -329,7 +330,7 @@ lemma rescale_mem_range_seriesToCp_of_mem_multiSeriesRing (C : CMLattice d) {μ 
     {H : MvPowerSeries X ℂ_[p]} (hH : H ∈ C.multiSeriesRing μ) :
     H.rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range :=
   C.rescale_mem_range_of_mem_multiSeriesRing
-    (μ := fun i x ↦ ⟨μ i x, hμ i x⟩) hϖ hH
+    (μ := fun i x ↦ ⟨μ i x, PadicComplexInt.mem_iff_norm_le_one.mpr (hμ i x)⟩) hϖ hH
 
 end CMLattice
 

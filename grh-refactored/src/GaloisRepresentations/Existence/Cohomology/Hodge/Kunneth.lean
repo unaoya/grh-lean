@@ -3,6 +3,9 @@ module
 public import GaloisRepresentations.Existence.Cohomology.Hodge.DepthVanishing
 public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
 public import GaloisRepresentations.Existence.Cohomology.Hodge.LerayHirsch
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Künneth formula: Hodge classes on X × X are sums of external products

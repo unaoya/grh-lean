@@ -398,7 +398,7 @@ For the `i`-th double lift it multiplies the gluing factor `d i`, the number of 
 of the middle rank `n (2 i + 1)`, and the product of the Up commutation factors `γ l` for
 `l < 2 i + 2`. The name `AdmissibleData.gluedDoubleLiftChainFactor` denoted this scalar for the
 standard tower. -/
-def gluedDoubleLiftChainFactor {E : Type} [Field E] [NumberField E]
+def gluedDoubleLiftChainFactor {E : Type} [Field E]
     (P : Finset (FinPlace E)) (N : ℕ) [Fact N.Prime] (n : ℕ → Type)
     [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)] (d γ : ℕ → ℂ) (p : ℕ) : ℂ :=
   ∏ i ∈ range p, d i * #(primitiveVectors (P := P) (N := N) (n (2 * i + 1))) •

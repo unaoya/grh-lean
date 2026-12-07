@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.Weil.DualPair.KernelLaws
 public import AutomorphicTheory.ThetaLift.Weil.Lift
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Theta lifts for families of characters over a real edge and the seesaw of periods

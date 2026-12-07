@@ -1,6 +1,9 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.FrameDepth
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
 
 /-!
 # Weighted integrals of partial correlations
@@ -15,7 +18,7 @@ Source: new. Weighted bounds for partial correlations on the floors of the Poinc
 shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

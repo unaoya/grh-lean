@@ -79,7 +79,7 @@ theorem unfoldBesselChain_eq_of_eqOn
 
 private theorem isEquivariant_unfoldStep_of_length_eq
     {ι ι' X X' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
-    [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+    [DecidableEq X] [DecidableEq X']
     {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'}
     {N : E} {s s' : ℕ} {Y : Grading V N X s} {Y' : Grading V' N X' s'}
     {α : (n : Type) → [Fintype n] → AutChar E} {f : 𝒮 (V.hom V')}
@@ -89,6 +89,7 @@ private theorem isEquivariant_unfoldStep_of_length_eq
   subst s'
   exact Grading.isEquivariant_unfoldStep hW hConst g
 
+omit [∀ j, Fintype (X j)] in
 /-- Bessel equivariance persists along the chain when the adjacent gradings use
 the same unipotent character parameter. -/
 theorem isEquivariant_unfoldBesselChain (g : ∀ j, G E (ε j))
@@ -118,7 +119,7 @@ def unfoldBesselChainFromForm (g : ∀ j, G E (ε j)) :
 /-- The function on the next adelic unitary group after one more Bessel
 unfolding, before translating by the next outer point. -/
 def unfoldBesselStageFromForm (g : ∀ j, G E (ε j)) (j : ℕ) (hj : j ≤ m)
-    {X' : Type} {s' : ℕ} [Fintype X'] [DecidableEq X']
+    {X' : Type} {s' : ℕ} [DecidableEq X']
     (Y' : Grading (V (j + 1)) N X' s') : G E (ε (j + 1)) → ℂ :=
   (Y j hj).unfoldStep Y' (rankTwist (α j))
     (twistedPairWeil (rankTwist (α j)) (g j, 1) (datum j))
@@ -135,7 +136,7 @@ theorem unfoldBesselChainFromForm_succ (g : ∀ j, G E (ε j))
 /-- The unfolded function on the next group uses only the outer points through stage `j`. -/
 theorem unfoldBesselStageFromForm_eq_of_eqOn
     {g g' : ∀ j, G E (ε j)} (j : ℕ) (hj : j ≤ m)
-    {X' : Type} {s' : ℕ} [Fintype X'] [DecidableEq X']
+    {X' : Type} {s' : ℕ} [DecidableEq X']
     (Y' : Grading (V (j + 1)) N X' s') (h : ∀ i ≤ j, g i = g' i) :
     unfoldBesselStageFromForm Y α datum t φ g j hj Y' =
       unfoldBesselStageFromForm Y α datum t φ g' j hj Y' := by
@@ -149,7 +150,7 @@ theorem unfoldBesselStageFromForm_update
     (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j))
     {l : ℕ} (a : GInf E (ε l)) (b : Gf E (I l))
     (j : ℕ) (hj : j ≤ m) (hjl : j < l)
-    {X' : Type} {s' : ℕ} [Fintype X'] [DecidableEq X']
+    {X' : Type} {s' : ℕ} [DecidableEq X']
     (Y' : Grading (V (j + 1)) N X' s') :
     unfoldBesselStageFromForm Y α datum t φ
         (fun i ↦ (update ξ l a i, update y l b i)) j hj Y' =

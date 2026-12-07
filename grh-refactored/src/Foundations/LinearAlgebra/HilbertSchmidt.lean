@@ -1,6 +1,6 @@
 module
 
-public import GaloisRepresentations.Existence.General.Geometry.HolomorphicJets
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 
 /-!
@@ -11,7 +11,7 @@ viewed as one vector. Its square is a trace. Orthogonal projections give the nor
 inequalities used to compare a map with an isometry.
 -/
 
-open Existence MatrixAlgebra
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -241,17 +241,12 @@ lemma IsNearIsometry.proj_comp {A : S →ₗ[ℂ] T} {ε δ : ℝ} (hA : IsNearI
 
 variable {Γ : Type} [Group Γ] {ρ : Representation ℂ Γ T}
 
-lemma adjoint_rep_of_unitary (hρ : ∀ (s : Γ) (x y : T), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) (s : Γ) :
-    (ρ s).adjoint = ρ s⁻¹ := by
-  refine ((eq_adjoint_iff _ _).2 fun x y ↦ ?_).symm
-  rw [← hρ s, ρ.self_inv_apply]
-
 /-- Let `ρ` be a unitary representation of `Γ` on `T`. The vector `hilbertSchmidtVector X` lists the
 values of a map `X` on an orthonormal basis, so `⟪hilbertSchmidtVector X, hilbertSchmidtVector Y⟫`
 is the Hilbert–Schmidt inner product `tr (X* Y)`. This product of `s B B* s⁻¹` and `t B B* t⁻¹` is
 the squared Hilbert–Schmidt norm of `B* s⁻¹ t B`. So `s ↦ ‖B* s B‖²` has positive type in this
 norm. -/
-lemma inner_hilbertSchmidtVector_translate (hρ : ∀ (s : Γ) (x y : T), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ)
+lemma inner_hilbertSchmidtVector_translate (hρ : ρ.IsUnitary)
     (B : S →ₗ[ℂ] T) (s t : Γ) :
     ⟪hilbertSchmidtVector ((ρ s ∘ₗ B) ∘ₗ (ρ s ∘ₗ B).adjoint),
       hilbertSchmidtVector ((ρ t ∘ₗ B) ∘ₗ (ρ t ∘ₗ B).adjoint)⟫_ℂ =
@@ -259,7 +254,7 @@ lemma inner_hilbertSchmidtVector_translate (hρ : ∀ (s : Γ) (x y : T), ⟪ρ 
   set X : S →ₗ[ℂ] T := ρ s ∘ₗ B with hX
   set Y : S →ₗ[ℂ] T := ρ t ∘ₗ B with hY
   have h_factor : B.adjoint ∘ₗ ρ (s⁻¹ * t) ∘ₗ B = X.adjoint ∘ₗ Y := by
-    simp [hX, hY, adjoint_comp, adjoint_rep_of_unitary hρ, End.mul_eq_comp, comp_assoc]
+    simp [hX, hY, adjoint_comp, hρ.adjoint_eq, End.mul_eq_comp, comp_assoc]
   rw [h_factor, hilbertSchmidtNorm_sq_eq_trace, inner_hilbertSchmidtVector]
   calc trace ℂ T ((X ∘ₗ X.adjoint).adjoint ∘ₗ Y ∘ₗ Y.adjoint)
       = trace ℂ T (((X ∘ₗ X.adjoint) ∘ₗ Y) ∘ₗ Y.adjoint) := by

@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeScaleNorm
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
 public import AutomorphicTheory.ThetaFunction.CurveTheta.Exponent
@@ -64,14 +65,14 @@ namespace ThetaFunction
 /-- An element of the valuation ring of `ℂ_p` is divisible by `π_p` (`√-d` if `p = d`, else `p`)
 exactly when its norm is at most that of `π_p`. -/
 lemma piPrimeInt_dvd_iff {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] [PadicPlace p]
-    {x : valRingCp p} : piPrimeInt d ∣ x ↔ ‖(x : ℂ_[p])‖ ≤ ‖ιₚ (piPrime d p)‖ :=
+    {x : PadicComplexInt p} : piPrimeInt d ∣ x ↔ ‖(x : ℂ_[p])‖ ≤ ‖ιₚ (piPrime d p)‖ :=
   dvd_iff_norm_le
 
 /-- Restrict a map into the `p`-adic complex numbers to the rings of integers. -/
 noncomputable def ringOfIntegersToValRing {E : Type*} [Field E] {p : ℕ} [Fact p.Prime]
-    (φ : E →+* ℂ_[p]) : 𝓞 E →+* valRingCp p :=
-  (φ.comp (algebraMap (𝓞 E) E)).codRestrict (valRingCp p)
-    fun x ↦ (norm_ringOfIntegers_le φ x :)
+    (φ : E →+* ℂ_[p]) : 𝓞 E →+* PadicComplexInt p :=
+  (φ.comp (algebraMap (𝓞 E) E)).codRestrict (PadicComplexInt p)
+    fun x ↦ PadicComplexInt.mem_iff_norm_le_one.mpr (norm_ringOfIntegers_le φ x)
 
 /-- The restricted map has the same values in `ℂ_[p]` as the original map. -/
 lemma coe_ringOfIntegersToValRing {E : Type*} [Field E] {p : ℕ} [Fact p.Prime]
@@ -87,7 +88,7 @@ open ThetaFunction
 `√-d` if `p = d` and `p` otherwise. -/
 lemma norm_pow_succ_div_mul_piPrimeInt (P : Parameters) {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hp : chiK P.d p ≠ 1) {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p)) :
-    ‖ϖ ^ (p + 1) / p * (piPrimeInt P.d : valRingCp p)‖ = p ^ (-(1 / (p - 1)) : ℝ) :=
+    ‖ϖ ^ (p + 1) / p * (piPrimeInt P.d : PadicComplexInt p)‖ = p ^ (-(1 / (p - 1)) : ℝ) :=
   CyclotomicTower.norm_pow_succ_div_mul_piPrimeInt P.d hp hϖ
 
 /-- Modulo `π_p`, the map obtained from the partner and conjugation is the `p ^ e`-th
@@ -101,9 +102,9 @@ lemma reducePiPrime_galOfPartner_star_eq_pow {P : Parameters} {s p : ℕ}
   intro toValRing
   classical
   have h_coe (x : 𝓞 (P.E s)) : (toValRing x : ℂ_[p]) = ιₚ (Φ τ x) := rfl
-  let modPiPrime : valRingCp p →+* valRingCp p ⧸ Ideal.span {piPrimeInt P.d} := reducePiPrime P.d
+  let modPiPrime : PadicComplexInt p →+* PadicComplexInt p ⧸ Ideal.span {piPrimeInt P.d} := reducePiPrime P.d
   have h_sqrt :
-      (chiK P.d p : valRingCp p ⧸ Ideal.span {piPrimeInt P.d}) ^ e * (-1 : ℤ) *
+      (chiK P.d p : PadicComplexInt p ⧸ Ideal.span {piPrimeInt P.d}) ^ e * (-1 : ℤ) *
         modPiPrime (toValRing (P.sqrtNegDInE s)) = modPiPrime (toValRing (P.sqrtNegDInE s)) := by
     obtain h_eq | ⟨h_inert, h_odd⟩ := mem_partnerExponents.1 he
     · -- For `p = d` the image of `√-d` is `π_p`; for inert `p` the symbol is `-1` and `e` is odd.
@@ -155,18 +156,18 @@ lemma norm_conj_pow_sub_partner_le {P : Parameters} {s p : ℕ} [Fact p.Prime] [
   obtain ⟨hN, h_intN⟩ := hy.coprimeDenominator_spec
   let α : 𝓞 (P.E s) := ⟨(N : P.E s) * y, h_intN⟩
   have hα : (N : P.E s) * y = (α : P.E s) := rfl
-  let a : valRingCp p := ⟨ιₚ (conj (Φ τ y)), hy.norm_conj_le_one _⟩
-  let b : valRingCp p := ⟨ιₚ (Φ (P.partner s p e τ) y), hy.norm_le_one (ιₚ.comp _)⟩
+  let a : PadicComplexInt p := ⟨ιₚ (conj (Φ τ y)), PadicComplexInt.mem_iff_norm_le_one.mpr (hy.norm_conj_le_one _)⟩
+  let b : PadicComplexInt p := ⟨ιₚ (Φ (P.partner s p e τ) y), PadicComplexInt.mem_iff_norm_le_one.mpr (hy.norm_le_one (ιₚ.comp _))⟩
   have h_int : piPrimeInt P.d ∣ (N * a) ^ p ^ e - N * b := by
     simpa [piPrimeInt_dvd_iff, a, b, ← hα, coe_star_ringOfIntegers, map_star_complex] using
       norm_pow_sub_conj_partner_le he τ (star α)
-  have h_fermat : piPrimeInt P.d ∣ (N : valRingCp p) ^ p ^ e - N := by
+  have h_fermat : piPrimeInt P.d ∣ (N : PadicComplexInt p) ^ p ^ e - N := by
     have h_mod : (p : ℤ) ∣ (N : ℤ) ^ p ^ e - N :=
       (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).1 (by simp [ZMod.pow_card_pow])
-    have h_cast := map_dvd (Int.castRingHom (valRingCp p)) h_mod
+    have h_cast := map_dvd (Int.castRingHom (PadicComplexInt p)) h_mod
     refine (piPrimeInt_dvd_natCast P.d).trans ?_
     simpa only [Int.coe_castRingHom, Int.cast_sub, Int.cast_pow, Int.cast_natCast] using h_cast
-  have h_unit : IsUnit (N : valRingCp p) :=
+  have h_unit : IsUnit (N : PadicComplexInt p) :=
     isUnit_integer_iff_norm_eq_one.2 (hN.norm_natCast_eq_one ℂ_[p])
   exact (piPrimeInt_dvd_iff (x := a ^ p ^ e - b)).1
     (dvd_pow_sub_of_dvd_mul_pow_sub h_unit h_int h_fermat)
@@ -181,7 +182,7 @@ integers of `ℂ_p` through the embedding `ιₚ : ℂ → ℂ_p`. -/
 lemma dvd_pow_sub_sum_partner {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p] {e : ℕ}
     {n : Type} [Fintype n] (he : e ∈ partnerExponents P.d p)
     {y : n → P.E s} (hy : ∀ i : n, IsIntegralAbove p (y i))
-    {μ ν : P.Φ s × n → valRingCp p} (hμ : ∀ x : P.Φ s × n, (μ x : ℂ_[p]) = ιₚ (dagger y x))
+    {μ ν : P.Φ s × n → PadicComplexInt p} (hμ : ∀ x : P.Φ s × n, (μ x : ℂ_[p]) = ιₚ (dagger y x))
     (hν : ∀ x : P.Φ s × n, (ν x : ℂ_[p]) = ιₚ (Φ (P.partner s p e x.1) (y x.2))) :
     C (piPrimeInt P.d) ∣ linearSeries μ ^ p ^ e - ∑ x : P.Φ s × n, ν x • X x ^ p ^ e := by
   have h_add : C (piPrimeInt P.d) ∣ linearSeries μ ^ p ^ e - ∑ x, (μ x • X x) ^ p ^ e :=
@@ -213,14 +214,14 @@ lemma piPrimeInt_dvd_sum_linearSeries_sub_coupling (P : Parameters) (s : ℕ) {p
     {n J : Type} [Fintype n] [Fintype J] {u : J → n → P.E s} {m : J → ℕ} [DecidableEq n]
     {e : ℕ} (he : e ∈ partnerExponents P.d p)
     (h_res : IsResolution u m) (hu : ∀ (j : J) (i : n), IsIntegralAbove p (u j i))
-    {μ : J → P.Φ s × n → valRingCp p}
+    {μ : J → P.Φ s × n → PadicComplexInt p}
     (hμ : ∀ (j : J) (x : P.Φ s × n), (μ j x : ℂ_[p]) = daggerForms u j x) :
     C (piPrimeInt P.d) ∣
       ∑ j : J, m j * (linearSeries (μ j) ^ p ^ e * linearSeries (μ j)) -
         coupling (P.partner s p) e := by
   -- `ν j (τ, c)` is the coordinate `c` of `u j` at the partner of `τ`.
-  let ν (j : J) (x : P.Φ s × n) : valRingCp p :=
-    ⟨ιₚ (Φ (P.partner s p e x.1) (u j x.2)), (hu j x.2).norm_le_one (ιₚ.comp _)⟩
+  let ν (j : J) (x : P.Φ s × n) : PadicComplexInt p :=
+    ⟨ιₚ (Φ (P.partner s p e x.1) (u j x.2)), PadicComplexInt.mem_iff_norm_le_one.mpr ((hu j x.2).norm_le_one (ιₚ.comp _))⟩
   have h_pow (j : J) :
       C (piPrimeInt P.d) ∣ linearSeries (μ j) ^ p ^ e - ∑ x, ν j x • X x ^ p ^ e :=
     dvd_pow_sub_sum_partner he (hu j) (hμ j) fun _ ↦ rfl
@@ -228,7 +229,7 @@ lemma piPrimeInt_dvd_sum_linearSeries_sub_coupling (P : Parameters) (s : ℕ) {p
       ∑ j, (m j * ν j x) • linearSeries (μ j) = X (P.partner s p e x.1, x.2) :=
     h_res.sum_smul_linearSeries (P.partner s p e x.1, x.2) (fun _ ↦ rfl) hμ
   have h_coupling : coupling (P.partner s p) e =
-      ∑ j, (m j : MvPowerSeries (P.Φ s × n) (valRingCp p)) *
+      ∑ j, (m j : MvPowerSeries (P.Φ s × n) (PadicComplexInt p)) *
         ((∑ x, ν j x • X x ^ p ^ e) * linearSeries (μ j)) := by
     simp only [coupling, ← h_identity, mul_sum, sum_mul, smul_eq_C_mul, map_mul, map_natCast]
     rw [sum_comm]
@@ -267,16 +268,16 @@ If series `L_i` without constant term are such that `∑ m_i L_i ^ p ^ e * L_i` 
 for `e ∈ S`, then the `Ξ(L_i)`, each taken `m_i` times, add up to
 `couplingSum S partner l = ∑ λ_{e j} Γ_e ^ p ^ j` modulo `π`. -/
 lemma dvd_sum_subst_sub_couplingSum {Φ n J : Type} [Fintype Φ] [Fintype n] [Fintype J]
-    {S : Set ℕ} {partner : ℕ → Φ → Φ} {l : ℕ → ℕ → valRingCp p} {π : valRingCp p} (hπ : π ∣ p)
-    {Ξ : PowerSeries (valRingCp p)}
+    {S : Set ℕ} {partner : ℕ → Φ → Φ} {l : ℕ → ℕ → PadicComplexInt p} {π : PadicComplexInt p} (hπ : π ∣ p)
+    {Ξ : PowerSeries (PadicComplexInt p)}
     (hΞ : C π ∣ Ξ -
       ∑' x : S × ℕ, l x.1 x.2 • (PowerSeries.X ^ p ^ (x.1 : ℕ) * PowerSeries.X) ^ p ^ x.2)
-    {L : J → MvPowerSeries (Φ × n) (valRingCp p)} (hL : ∀ i : J, constantCoeff (L i) = 0)
+    {L : J → MvPowerSeries (Φ × n) (PadicComplexInt p)} (hL : ∀ i : J, constantCoeff (L i) = 0)
     {m : J → ℕ} (hΓ : ∀ e ∈ S, C π ∣ ∑ i : J, m i * (L i ^ p ^ e * L i) - coupling partner e) :
     C π ∣ ∑ i : J, m i • Ξ.subst (L i) - couplingSum S partner l := by
   classical
   have h_subst (i : J) : PowerSeries.HasSubst (L i) := .of_constantCoeff_zero (hL i)
-  set T : PowerSeries (valRingCp p) :=
+  set T : PowerSeries (PadicComplexInt p) :=
     ∑' x : S × ℕ, l x.1 x.2 • (PowerSeries.X ^ p ^ (x.1 : ℕ) * PowerSeries.X) ^ p ^ x.2
   have h_replace (i : J) : C π ∣ Ξ.subst (L i) - T.subst (L i) := by
     obtain ⟨G, hG⟩ : C π ∣ Ξ - T := hΞ
@@ -286,7 +287,7 @@ lemma dvd_sum_subst_sub_couplingSum {Φ n J : Type} [Fintype Φ] [Fintype n] [Fi
       HasSum (fun x : S × ℕ ↦ l x.1 x.2 • (L i ^ p ^ (x.1 : ℕ) * L i) ^ p ^ x.2)
         (T.subst (L i)) := by
     -- Substitution is continuous, so it maps the sum `T` term by term.
-    have h_cont : Continuous (PowerSeries.substAlgHom (R := valRingCp p) (h_subst i)) := by
+    have h_cont : Continuous (PowerSeries.substAlgHom (R := PadicComplexInt p) (h_subst i)) := by
       rw [PowerSeries.coe_substAlgHom]
       exact continuous_subst_of_constantCoeff_eq_zero fun _ ↦ hL i
     rw [← PowerSeries.coe_substAlgHom (h_subst i)]
@@ -307,14 +308,14 @@ lemma dvd_sum_subst_sub_couplingSum {Φ n J : Type} [Fintype Φ] [Fintype n] [Fi
     simp only [smul_eq_C_mul, mul_left_comm _ (C (l e j)), ← Finset.mul_sum, ← mul_sub]
     exact h_diff.mul_left _
   have h_sum_replace : C π ∣
-      ∑ i, (m i : MvPowerSeries (Φ × n) (valRingCp p)) * (Ξ.subst (L i) - T.subst (L i)) :=
+      ∑ i, (m i : MvPowerSeries (Φ × n) (PadicComplexInt p)) * (Ξ.subst (L i) - T.subst (L i)) :=
     Finset.dvd_sum fun i _ ↦ (h_replace i).mul_left _
   simpa only [nsmul_eq_mul, mul_sub, Finset.sum_sub_distrib, sub_add_sub_cancel] using
     h_sum_replace.add h_tsum_congr
 
 namespace CMLattice
 variable {d : ℕ} (C : CMLattice d) [PadicPlace p] {I X : Type} [Fintype I]
-  [Fintype X] {μ : I → X → valRingCp p} {ϖ : ℂ_[p]}
+  [Fintype X] {μ : I → X → PadicComplexInt p} {ϖ : ℂ_[p]}
 
 /-- Let `d ≡ 7 mod 8` be prime, `C` a lattice with complex multiplication by the integers of
 `ℚ(√-d)` and a point `t` of order two with `a₁² = 12 ℘(t)`, and `y` the Taylor series at `0`, read
@@ -331,7 +332,7 @@ lemma rescale_mem_range_of_mem_multiSeriesRing [PrimeSevenModEight d]
   obtain ⟨Y, hY⟩ : PowerSeries.rescale ϖ (taylorVia ιₚ C.translatedY) ∈ seriesToCp.range :=
     C.rescale_mem_range_seriesToCp hϖ C.isSeriesGenerator_translatedY.generator_mem
   have hY_zero : constantCoeff Y = 0 := by simpa using congrArg constantCoeff hY
-  let Z (i : I) : MvPowerSeries X (valRingCp p) := PowerSeries.subst (linearSeries (μ i)) Y
+  let Z (i : I) : MvPowerSeries X (PadicComplexInt p) := PowerSeries.subst (linearSeries (μ i)) Y
   have hZ (i : I) : seriesToCp (Z i) = rescale (fun _ ↦ ϖ)
       ((taylorVia ιₚ C.translatedY).subst (linearSeries fun x ↦ (μ i x : ℂ_[p]))) := by
     rw [rescale_subst_linearSeries_coe, ← hY, seriesToCp_subst (constantCoeff_linearSeries _)]
@@ -348,7 +349,7 @@ order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta functi
 embedding `ιₚ` of `ℂ`. Let `θ(ϖ z) = W exp (κ Ξ)` with integral series `W`, `Ξ` and `Ξ(0) = 0`. Then
 `C.thetaProd`, the product `∏ θ(μ_i z) ^ m_i` for integral linear forms `μ_i`, is at `ϖ z` the
 integral series `∏ W(μ_i z) ^ m_i` times `exp (κ ∑ m_i Ξ(μ_i z))`. -/
-lemma rescale_thetaProd_eq_mul_expSubst {κ : ℂ_[p]} {W Ξ : PowerSeries (valRingCp p)}
+lemma rescale_thetaProd_eq_mul_expSubst {κ : ℂ_[p]} {W Ξ : PowerSeries (PadicComplexInt p)}
     (hΞ : PowerSeries.constantCoeff Ξ = 0)
     (h_theta : (taylorVia ιₚ C.θ).rescale ϖ = seriesToCp W * expSubst (κ • seriesToCp Ξ))
     (m : I → ℕ) :
@@ -391,7 +392,7 @@ times and integral above `p`. Then the product `∏ θ(u_j† z) ^ m_j` times an
 the `y(u_j† z)` has the normal form. -/
 lemma hasNormalForm_atRoot (P : Parameters) (s : ℕ) [PadicPlace p] {ϖ : ℂ_[p]}
     (hp : chiK P.d p ≠ 1)
-    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
     let l := P.cmCurve.exponentCouplingCoefficient hp (P.cmCurve.scaledFormalSeries_spec h_root).1
     ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
     (chiK P.d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0)) ∧
@@ -409,8 +410,8 @@ lemma hasNormalForm_atRoot (P : Parameters) (s : ℕ) [PadicPlace p] {ϖ : ℂ_[
   intro n J _ _ _ u m h_res hu H hH
   -- The linear forms `u† z` are integral, so at `ϖ z` the series is an integral series times
   -- the exponential of `c_ϖ ∑ m_j Ξ(u_j† z)`.
-  let μ (j : J) (x : P.Φ s × n) : valRingCp p :=
-    ⟨daggerForms u j x, P.norm_daggerForms_le_one s hu j x⟩
+  let μ (j : J) (x : P.Φ s × n) : PadicComplexInt p :=
+    ⟨daggerForms u j x, PadicComplexInt.mem_iff_norm_le_one.mpr (P.norm_daggerForms_le_one s hu j x)⟩
   have hL (j : J) : constantCoeff (linearSeries (μ j)) = 0 := constantCoeff_linearSeries _
   obtain ⟨V, hV⟩ : H.rescale (fun _ : P.Φ s × n ↦ ϖ) ∈ seriesToCp.range :=
     P.cmCurve.rescale_mem_range_of_mem_multiSeriesRing (μ := μ) hϖ.le hH

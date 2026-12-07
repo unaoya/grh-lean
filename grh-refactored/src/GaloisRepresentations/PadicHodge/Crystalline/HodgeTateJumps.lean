@@ -1,5 +1,6 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
 public import GaloisRepresentations.PadicHodge.Crystalline.HodgeTateForms
 public import Foundations.Analysis.General.Measure.HaarModulus
 
@@ -685,10 +686,10 @@ variable {p : ℕ} [ThePrime p]
 /-! ### Modules that map to a family S_i -/
 
 include h_indep in
-omit [Algebra.IsAlgebraic ℤ_[p] R] [∀ i, Module ℤ_[p] (S i)] [∀ i, IsScalarTower ℤ_[p] R (S i)] in
+omit [Algebra.IsAlgebraic ℤ_[p] R] [∀ i, Module ℤ_[p] (S i)] [∀ i, IsScalarTower ℤ_[p] R (S i)] [Fintype κ] in
 /-- Under the independence hypothesis `h_indep`, for any bases b_i of the δ_i-semilinear forms on
 S_i, the pull-backs b_{i,y} ∘ f_i span over ℂ_p all γ'-semilinear forms on T'. -/
-lemma top_le_span_pullback {m : ι → Type _}
+lemma top_le_span_pullback [Finite κ] {m : ι → Type _}
     (b : ∀ i : ι, Basis (m i) ℂ_[p] (S i →ₛₗ[toRingHom (δ i)] ℂ_[p])) :
     ⊤ ≤ span ℂ_[p] (Set.range fun y : Sigma m ↦ b y.fst y.snd ∘ₛₗ f y.fst) := by
   set W : Submodule ℂ_[p] (T' →ₛₗ[(γ' : R' →+* ℂ_[p])] ℂ_[p]) :=
@@ -706,12 +707,13 @@ lemma top_le_span_pullback {m : ι → Type _}
   exact (map_le_map_iff_of_injective (evalOnBasis e).injective ⊤ W).1 (le_top.trans h_top)
 
 include h_indep h_potCrys h_equiv in
+omit [Fintype κ] in
 /-- Let `toGp` have open image, R be a domain algebraic over Z_p, and each S_i be finite free and
 potentially crystalline over R (`h_potCrys`). Let f_i: T' → S_i be φ-semilinear and equivariant
 near 1 (`h_equiv`), with δ_i∘φ = γ'. Let e be a finite basis of T'. Suppose (`h_indep`) that the
 vectors (δ_i(l(f_i e_a)))_{i,l}, indexed by a, are ℂ_p-independent, where l runs over the
 coordinates of S_i. Then every jump of T' at γ' is a jump of some S_i at δ_i. -/
-lemma exists_jump_of_linearIndependent : jump σ γ' u ≠ 0 → ∃ i : ι, jump (τ i) (δ i) u ≠ 0 := by
+lemma exists_jump_of_linearIndependent [Finite κ] : jump σ γ' u ≠ 0 → ∃ i : ι, jump (τ i) (δ i) u ≠ 0 := by
   -- Bases `b i` of the `δ i`-semilinear forms on `S i`, with `b i y` of weight `k i y`.
   choose _ k _ _ b hb _ using fun i : ι ↦
     (h_potCrys i).exists_isHodgeTateFrame (finBasis R (S i)) (δ i)
@@ -741,10 +743,11 @@ crystalline S_i (`h_potCrys`). Then every jump of T at γ is a jump of some S_i 
 
 This is a weak form, without multiplicities, of the additivity of Hodge–Tate weights in exact
 sequences. -/
-lemma exists_jump_of_jointly_injective [Fintype ι] (f : ∀ i : ι, T →ₗ[R] S i)
+lemma exists_jump_of_jointly_injective [Finite ι] (f : ∀ i : ι, T →ₗ[R] S i)
     (hf : ∀ (i : ι) (g : Γ) (x : T), f i (ρ g x) = τ i g (f i x))
     (h_inj : ∀ x : T, (∀ i : ι, f i x = 0) → x = 0) :
     jump ρ γ u ≠ 0 → ∃ i : ι, jump (τ i) γ u ≠ 0 := by
+  let : Fintype ι := Fintype.ofFinite ι
   let := γ.toAlgebra
   have : FaithfulSMul R ℂ_[p] := faithfulSMul_tower_top ℤ_[p] R ℂ_[p]
   -- The coordinates of the `f i` on a basis of `T` are independent over `R`, so over `ℂ_[p]`.
@@ -759,15 +762,17 @@ variable [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [Module ℤ_[p] T'] [Fai
 
 /-! ### Restriction of scalars from R to ℤ_p -/
 
+omit [Fintype κ] in
 /-- Let R ⊃ Z_p be an algebraic domain and each S_i finite free over R. Let the f_i: T' → S_i be
 Z_p-linear and jointly injective, and let (e_a) be a finite Z_p-basis of T'. Then the vectors
 v_a = (γ(l-th coordinate of f_i e_a))_{i,γ,l} are C_p-linearly independent, where γ runs over the
 Z_p-algebra maps R → C_p. -/
-lemma linearIndependent_algHom_coord (h_inj : ∀ x : T', (∀ i : ι, f i x = 0) → x = 0) :
+lemma linearIndependent_algHom_coord [Finite κ] (h_inj : ∀ x : T', (∀ i : ι, f i x = 0) → x = 0) :
     LinearIndependent ℂ_[p]
       fun (a : κ) (l : Σ i : ι × (R →ₐ[ℤ_[p]] ℂ_[p]), Fin (finrank R (S i.fst))) ↦
         l.fst.snd ((finBasis R (S l.fst.fst)).coord l.snd (f l.fst.fst (e a))) := by
   classical
+  let : Fintype κ := Fintype.ofFinite κ
   -- The claim: the space of linear relations `a : κ → ℂ_[p]` among the vectors is zero. It is
   -- stable under the Galois group, so by `le_of_hodgeTate_stable` it suffices to kill the fixed
   -- algebraic relations of norm at most one. These have coefficients in `ℤ_[p]`.

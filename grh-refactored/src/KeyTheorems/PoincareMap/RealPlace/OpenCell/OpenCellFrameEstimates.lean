@@ -2,6 +2,8 @@ module
 
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameDiscriminant
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.SobolevBound
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Estimates and changes of frame on the open Gram cell
@@ -22,7 +24,7 @@ Source: undetermined.
 Norms of matrices are `L²` operator norms.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

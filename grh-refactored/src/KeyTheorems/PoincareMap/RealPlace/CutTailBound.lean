@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.LargeFunction
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # The Bessel function at a real place: decay and cut
@@ -44,7 +46,7 @@ discrete series, 2015; Miličić, Asymptotic behavior of matrix coefficients of 
 See `BesselPoincare.LocalBesselSystems` for related work.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 @[expose] public section
 

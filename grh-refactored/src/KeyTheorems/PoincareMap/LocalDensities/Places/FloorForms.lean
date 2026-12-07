@@ -2,6 +2,12 @@ module
 
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
 public import KeyTheorems.PoincareMap.LocalDensities.Places.FrameDepth
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # The densities as integrals over pairs of frames
@@ -44,7 +50,7 @@ Source: new. Part of the proof of the Poincaré map estimate, shown for this pro
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for the global estimate.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

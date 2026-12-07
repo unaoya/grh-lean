@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LineDeterminant
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LineStabiliser
@@ -318,7 +319,7 @@ unitary representation, on the level cut by the stabiliser of a line at `w`, the
 `d = q ^ (n - 2)` and `c = q ^ n - 1`: `T⁻` is adjoint to `T⁺`, `T⁺ T⁻ = d (1 + c e)`, `e` is
 idempotent, and `A` commutes with `T⁺` and `T⁻`. -/
 lemma lineRelation_offAction (hw : w.IsSplit) (hK : maxCompactAt n w ≤ K) (i : n)
-    (hρ : ∀ (g : Gf E n) (x y : M), ⟪ρ g x, ρ g y⟫_ℂ = ⟪x, y⟫_ℂ)
+    (hρ : ρ.IsUnitary)
     (a : levelAlgebra (offRep hw ρ) K) :
     LineRelation ((w.q : ℝ) ^ (Fintype.card n - 2 : ℤ)) ((w.q : ℝ) ^ Fintype.card n - 1)
       (offAction hw ρ hK (lineStabilizer_le_localIntGL w i) a) (raiseAt hw ρ hK i)
@@ -355,8 +356,8 @@ and `a'` the part of `a` off `w`, has the same trace in both at level `K'` (`h_t
 `S'` are the two operators by which `b` acts there). Then `a` has the same trace at level `K` in
 both. -/
 theorem trace_eq_of_trace_cutLevel_eq (hw : w.IsSplit) (hK : maxCompactAt n w ≤ K) (i : n)
-    (hρ : ∀ (g : Gf E n) (x y : M), ⟪ρ g x, ρ g y⟫_ℂ = ⟪x, y⟫_ℂ)
-    (hρ' : ∀ (g : Gf E n) (x y : M'), ⟪ρ' g x, ρ' g y⟫_ℂ = ⟪x, y⟫_ℂ)
+    (hρ : ρ.IsUnitary)
+    (hρ' : ρ'.IsUnitary)
     [Module.Finite ℂ (levelSpace ρ (cutLevel K w (lineStabilizer w i)))]
     [Module.Finite ℂ (levelSpace ρ' (cutLevel K w (lineStabilizer w i)))]
     {a : ℂ[Gf E n]} (ha : a ∈ universalLevelAlgebra K)

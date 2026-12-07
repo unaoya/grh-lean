@@ -51,6 +51,7 @@ structure IsIntegralBoundedOrbitCover (Y : Grading V N X s) (J : Subgroup (Gf E 
     coverMultiplicity Y.besselFin (stdLevel E ι) T x ≠ 0
 
 open scoped Pointwise in
+omit [Fintype X] in
 /-- A finite cut exists for bounded Bessel orbits when the level is integral
 and for each point integral off the modulus some power of the modulus norm
 sends the conjugated level into the lattice stabiliser. -/

@@ -22,7 +22,7 @@ open Exchange
 
 open Rows
 
-open Exchange FormalSeries GoodTwists.Rows Matrix PoincareMap Weil.Rows
+open Exchange FormalSeries GoodTwists.Rows Matrix Weil.Rows
 open Complex Finset WeilData HeckeChar AlgHeckeChar AutChar HasWeight Unitary
 
 namespace GoodTwists.Selmer

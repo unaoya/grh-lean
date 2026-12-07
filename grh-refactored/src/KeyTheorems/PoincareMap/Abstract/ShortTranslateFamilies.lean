@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import Foundations.LinearAlgebra.General.Groups.CharacterTheory
 public import Foundations.LinearAlgebra.TheoremB
 public import KeyTheorems.PoincareMap.Abstract.CentralProjections
@@ -20,6 +21,14 @@ namespace MatrixAlgebra
 
 open Finset Module Submodule
 
+/-- The map `L` followed by the translate `ρ s` and projection into the range of
+`ρ.asAlgebraHom idempotent`. -/
+noncomputable def translatedProjectedMap
+    {S T Γ : Type*} [AddCommMonoid S] [Module ℂ S] [AddCommMonoid T] [Module ℂ T] [Monoid Γ]
+    (ρ : Representation ℂ Γ T) (idempotent : MonoidAlgebra ℂ Γ) (L : S →ₗ[ℂ] T)
+    (s : Γ) : S →ₗ[ℂ] (ρ.asAlgebraHom idempotent).range :=
+  (ρ.asAlgebraHom idempotent).rangeRestrict ∘ₗ ρ s ∘ₗ L
+
 /-- From a spanning set of source forms, the images under few projected translates
 contain an independent family. The missing dimension is at most the near-isometry
 loss plus the source codimension for each translate. -/
@@ -33,9 +42,9 @@ theorem exists_independent_short_translates
     (e : S' ≃ₗ[ℂ] S) {U : Submodule ℂ S'}
     {projected : Γ → U →ₗ[ℂ] (ρ.asAlgebraHom idempotent).range} {short : Set U}
     (hspan : span ℂ short = ⊤)
-    (himage : ∀ s, (U.map e.toLinearMap).map ((ρ.asAlgebraHom idempotent).rangeRestrict ∘ₗ ρ s ∘ₗ L) =
+    (himage : ∀ s, (U.map e.toLinearMap).map (translatedProjectedMap ρ idempotent L s) =
       (projected s).range)
-    (hρ : ∀ s x y, inner ℂ (ρ s x) (ρ s y) = inner ℂ x y)
+    (hρ : ρ.IsUnitary)
     (hcentral : IsCentralProj idempotent)
     (htarget : 0 < finrank ℂ (ρ.asAlgebraHom idempotent).range)
     {ε : ℝ} (hε : 0 < ε) (hε_lt : ε < 1 / 16)
@@ -60,7 +69,8 @@ theorem exists_independent_short_translates
   have h_image :
       (⨆ s ∈ t, (U.map e.toLinearMap).map (pr.rangeRestrict ∘ₗ ρ s ∘ₗ L)) = span ℂ images := by
     rw [h_span]
-    exact iSup_congr fun s ↦ iSup_congr fun _ ↦ himage s
+    exact iSup_congr fun s ↦ iSup_congr fun _ ↦ by
+      simpa only [translatedProjectedMap] using himage s
   rw [h_image, e.finrank_map_eq, ← e.finrank_eq] at hrank
   obtain ⟨y, hy_mem, -, h_indep⟩ := exists_fun_fin_finrank_span_eq ℂ images
   refine ⟨t, _, y, ?_, h_indep, ?_, fun i ↦ ?_⟩

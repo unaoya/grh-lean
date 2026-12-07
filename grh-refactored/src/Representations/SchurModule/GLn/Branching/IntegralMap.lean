@@ -3,6 +3,9 @@ module
 public import Representations.SchurModule.GLn.Branching.NormBound
 public import Mathlib.Algebra.MonoidAlgebra.Division
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 /-!
 # Branching from GL(n+1) to GL(n) × GL(1): integral equivariant branching maps
@@ -80,6 +83,7 @@ def _root_.SchurModule.SpansBranchingMaps (e₀ e : Φ → ℤ)
         T * weylRep κ e x = weylRep κ₀ e₀ g * T) →
     ∃ a : ℂ, T = a • A
 
+omit [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (N τ)] in
 /-- There is a complex vector `v` whose images `schur κ (diag(g, 1)) *ᵥ v`, for `g` ranging over
 tuples of lower triangular matrices on the rows `n τ`, span the whole space: a row vector `r`
 killing all of them is zero. Here `schur κ` is the Schur matrix, acting on the vectors indexed by
@@ -93,6 +97,7 @@ lemma exists_cyclic_lower_triangular (κ : Φ → ℕ → ℕ) :
       (∀ g : (τ : Φ) → Matrix (n τ) (n τ) ℂ, (∀ τ : Φ, (g τ)ᵀ.BlockTriangular (rowEquivFin n τ)) →
         r ⬝ᵥ schur κ (blockScalar ι g 1) *ᵥ v = 0) →
       r = 0 := by
+  classical
   -- Let `u` be the identity matrix with new row `(1, …, 1)` and `v` the evaluation vector at the
   -- permutation array `permArray E` of the row order `E` (new row last); the cyclic vector is
   -- `schur κ u *ᵥ v`.
@@ -178,7 +183,7 @@ private lemma map_branchKernel {S T : Type} [CommRing S] [CommRing T] (φ : S �
   simp [branchKernel, branchVector, weylKernel, eval_rowSubst, reindex_equiv (ι _), map_eval,
     apply_ite, blockScalar.eq_unfold, squarePart, permArray, Function.comp_def]
 
-omit [∀ τ : Φ, DecidableEq (N τ)] [∀ τ : Φ, DecidableEq (n τ)] in
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (N τ)] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- In `y`, `branchKernel` is a semi-invariant of the upper triangular group: replacing `y` by
 `borelMul Sigma.fst b y` multiplies it by the diagonal entries of `b` to the powers given by the
 weights of `γ` and `κ'`. -/
@@ -193,7 +198,7 @@ private lemma branchKernel_borelMul {S : Type} [CommRing S] (b : Φ × ℕ × �
     SetLike.mul_mem_graded (weylKernel_mem_nablaFamily _) (weylKernel_mem_nablaFamily _)
   simpa only [aeval_eq_eval, branchKernel] using mem_nabla.mp (rowSubst_mem_nabla _ h_mem) S b y
 
-omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (N τ)] in
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (N τ)] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Let `y'` be the array `diag(g, s) y` and `x'` the array `gᵀ x`. The kernel at `x` and `y'` is
 the kernel at `x'` and `y` times the product of the powers
 `s τ ^ diagramWeight (rankAt N) γ (τ, 0)`. -/
@@ -204,6 +209,7 @@ private lemma branchKernel_blockScalar {S : Type} [CommRing S] (g : ∀ τ : Φ,
       (∏ τ : Φ, s τ ^ diagramWeight (rankAt N) γ (τ, 0)) *
         branchKernel ι γ κ' (fun p : Sigma n × ℕ ↦
           ∑ a : n p.1.fst, (g p.1.fst)ᵀ p.1.snd a * x (⟨p.1.fst, a⟩, p.2)) y := by
+  classical
   -- With `a` the transposed square part of `x`, that of `gᵀ x` is `a g`. Now
   -- `diag(a, 1) diag(g, s) = diag(1, s) diag(a g, 1)`, and `diag(1, s)` scales `branchVector`.
   let a (τ : Φ) : Matrix (n τ) (n τ) S := (squarePart (rowEquivFin n) x τ)ᵀ
@@ -271,12 +277,15 @@ private lemma eval_detPowToPoly_eq_mul_branchKernel {c : ℤ} {η : WeylIndexFam
     ((∏ τ, ∏ h ∈ range (rankAt n τ), y (⟨τ, ι τ (.inr ())⟩, 0) ^ γ τ (h + 1)) •
       (∏ τ, (g τ).det ^ κ' τ (rankAt n τ)) • schur κ₀ g *ᵥ C ∘ η)) = _
   rw [map_smul, detPowToPoly_smul_schur_mulVec, detPowToPoly, LinearMap.comp_apply]
-  -- Expand both sides into minors. The flags `↓←` and `-finRotate_symm_apply` keep `toPoly` and
-  -- `finRotate.symm` in the form that `hη` has, for `← hη`.
-  simp [↓← map_toPoly, ← hη, branchKernel, branchVector, weylKernel, rowSubst_highestPoly,
-    rankAt_eq_succ ι, detPow, eval_rowSubst, mul_comm _ (x _), prod_range_succ' (_ ^ γ _ ·),
-    prod_range_succ, Matrix.map, g, -finRotate_symm_apply, minor, map_det, mul_assoc,
-    blockScalar.eq_unfold, squarePart, prod_mul_distrib]
+  -- Expand both sides into minors. Rewriting `map_toPoly` backwards before descending exposes
+  -- `← hη`, with `finRotate.symm` in the same form as in `hη`.
+  simp only [detPow, minor, ↓← map_toPoly, ← hη, weylKernel, rowSubst_highestPoly, zsmul_eq_mul,
+    map_mul, map_intCast, map_prod, map_pow, map_det, mapMatrix_apply, Matrix.map, of_apply,
+    map_sum, map_X, LinearMap.mulRight_apply, mul_assoc, smul_eval, eval_rowSubst, transpose_apply,
+    mul_comm _ (x _), eval_X, Equiv.apply_symm_apply, branchKernel, blockScalar.eq_unfold,
+    reindex_apply, squarePart, Pi.one_apply, diagonal_one, branchVector, rankAt_eq_succ ι,
+    prod_range_succ' (_ ^ γ _ ·), det_fin_zero, one_pow, mul_one, prod_range_succ,
+    prod_mul_distrib, submatrix_apply, g]
   simp [det_succ_row_zero, Fin.sum_univ_succ, reindex_equiv (ι _), newRowOrder, mul_pow,
     submatrix, hy, -finRotate_symm_apply, permArray, mul_assoc, prod_mul_distrib, Fin.top_eq_last]
   rw [mul_left_comm]
@@ -293,6 +302,7 @@ noncomputable def branchingRowCoordinates (κ : Φ → ℕ → ℕ) (f : MatrixP
     WeylIndexFamily N κ → ℤ :=
   fun j ↦ (weylGramOver *ᵥ hookScaledPolyCoords (κ := κ) f) j / hookNumber κ (rankAt N)
 
+omit [∀ τ : Φ, DecidableEq (N τ)] in
 private lemma branchingRowCoordinates_nablaCombination (κ : Φ → ℕ → ℕ)
     (v : WeylIndexFamily N κ → ℤ) :
     branchingRowCoordinates κ (nablaCombination κ v) = v := by
@@ -317,6 +327,7 @@ noncomputable def integralBranchingMatrix (γ κ' : Φ → ℕ → ℕ) (η : We
   let μ := branchClearExponent ι γ κ'
   of fun i ↦ branchingRowCoordinates (γ + κ') (AddMonoidAlgebra.divOf (θ i) μ)
 
+omit [∀ τ : Φ, DecidableEq (N τ)] in
 /-- Let `c • (weylKernel n γ₁ P₁ * weylKernel n κ' P) = toPoly n κ₀ η` for an integer `c` and an
 integer vector `η`, where `γ₁ τ h = γ τ (h + 1)`, `P` is the permutation array of the row order
 `rowEquivFin` and `P₁` that of `rowEquivFin` shifted cyclically by one. (`SchurModule.weylKernel` is the
@@ -345,6 +356,7 @@ lemma integralBranchingMatrix_spec {c : ℤ} {η : WeylIndexFamily n κ₀ → �
       B.map (Int.cast : ℤ → R) * schur (γ + κ') (blockScalar ι g s) =
         (∏ τ : Φ, s τ ^ diagramWeight (rankAt N) γ (τ, 0) * (g τ).det ^ κ' τ (rankAt n τ)) •
           (schur κ₀ g * B.map (Int.cast : ℤ → R)) := by
+  classical
   -- Say that `θ` represents `m` times the kernel at `y` if `detPowToPoly n κ₀ κ' S θ` has the
   -- values `m * branchKernel ι γ κ' x y`. We move `η` to the generic point, read off `B` from the
   -- coefficients of the kernel, and get both claims from one fact: `B ev_y` represents `c` times

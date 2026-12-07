@@ -305,9 +305,9 @@ lemma IsChar.exists_classInner_eq (hχ : IsChar χ) (hf : f ∈ virtualChars S G
     _ = algebraMap S ℂ (∑ j : Fin n, a j * m j) := by simp [hm]
 
 omit [Finite G] in
-/-- The pull-back along a homomorphism from a finite group of an `S`-linear combination of
+/-- The pull-back along a group homomorphism of an `S`-linear combination of
 characters is an `S`-linear combination of characters. -/
-lemma comp_mem_virtualChars (hf : f ∈ virtualChars S G) {H : Type*} [Group H] [Finite H]
+lemma comp_mem_virtualChars (hf : f ∈ virtualChars S G) {H : Type*} [Group H]
     (p : H →* G) : f ∘ p ∈ virtualChars S H :=
   -- precomposition with `p` is linear and maps characters to characters
   mapsTo_span (f := funLeft S ℂ p) (fun _ hχ ↦ hχ.comp p) hf
@@ -778,15 +778,17 @@ namespace MatrixAlgebra.IsCentralProj
 
 variable {G : Type*} [Group G] [Fintype G] {e : MonoidAlgebra ℂ G}
 
+omit [Fintype G] in
 /-- Let `ρ` be a representation of a finite group `G` on a complex vector space `V` and `σ` a field
 automorphism of `ℂ`. Let `B` be a `G`-invariant form on `V`, linear in the second argument and
 semilinear for `σ⁻¹ ∘ conj ∘ σ` in the first. Then a central idempotent `e` of `ℂ[G]` is
 self-adjoint for `B`: `B (e x) y = B x (e y)`. -/
-lemma self_adjoint {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
+lemma self_adjoint [Finite G] {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
     (he : IsCentralProj e) (σ : ℂ ≃+* ℂ)
     (B : V →ₛₗ[(↑σ⁻¹ : ℂ →+* ℂ).comp ((starRingEnd ℂ).comp (σ : ℂ →+* ℂ))] V →ₗ[ℂ] ℂ)
     (hB : ∀ (s : G) (x y : V), B (ρ s x) (ρ s y) = B x y) (x y : V) :
     B (ρ.asAlgebraHom e x) y = B x (ρ.asAlgebraHom e y) := by
+  let : Fintype G := Fintype.ofFinite G
   -- The coefficients of `σ e` are a character divided by `|G|`, so inversion conjugates them.
   -- Expand both sides over `G` and match the term of `s` with the term of `s⁻¹`.
   have h_coeff (s : G) : σ (e.coeff s⁻¹) = starRingEnd ℂ (σ (e.coeff s)) := by

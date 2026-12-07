@@ -32,7 +32,7 @@ is recorded here.
 See `KeyTheorems.PoincareMap.AmplitudeBlocks.Moments` for related work.
 -/
 
-open Analysis Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -87,10 +87,11 @@ lemma expect_addChar_dotProduct [DecidableEq m] [Fintype k] [DecidableEq k] {ψ 
 
 /-- For a primitive additive character `ψ` of a finite field with `q` elements, the functions
 `ζ ↦ ψ (-x ⬝ᵥ ζ) / √(q ^ |n|)`, one for each `x : kⁿ`, are orthonormal. -/
-lemma orthonormal_addChar_div_sqrt [Fintype k] [DecidableEq k] {ψ : AddChar k ℂ}
+lemma orthonormal_addChar_div_sqrt [Fintype k] {ψ : AddChar k ℂ}
     (hψ : ψ.IsPrimitive) :
     Orthonormal ℂ fun x : n → k ↦ (toLp 2 fun ζ : n → k ↦
       ψ (-x ⬝ᵥ ζ) / √((Fintype.card k : ℝ) ^ Fintype.card n) : EuclideanSpace ℂ (n → k)) := by
+  classical
   rw [orthonormal_iff_ite]
   intro x y
   have h_mul (ζ : n → k) :

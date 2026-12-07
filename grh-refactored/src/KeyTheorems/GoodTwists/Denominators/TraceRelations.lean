@@ -50,8 +50,8 @@ The torsion cocycles that Ribet's method produces in the summands of a lift's Ga
 need not reduce from crystalline ones. Local duality and a case analysis on p bound their total
 distance from the crystalline condition, over all summands and places above p, by an explicit bound.
 It is known that torsion crystalline classes can miss reductions of crystalline ones by a bounded
-defect that vanishes for small weights. Related work: Sweeting, Bloch–Kato conjecture for
-four-dimensional symplectic representations, 2025; Chang–Diamond, Extensions of rank one
+defect that vanishes for small weights. Related work: Sweeting, On the Bloch–Kato conjecture for some
+four-dimensional symplectic Galois representations, 2025; Chang–Diamond, Extensions of rank one
 (φ,Γ)-modules, 2011; T. Liu, Torsion p-adic Galois representations and a conjecture of Fontaine,
 2007.
 -/
@@ -96,12 +96,13 @@ open Ideal IsLocallyConstant in
 (`ribetCocycles`), where the `u x` are continuous and trivial on the inertia groups outside
 `S`. Then `z` is continuous and unramified outside `S`, so it lies in the Selmer module for `S`
 and for every set `L` of relations that it obeys. -/
-lemma ribetCocycles.mem_selmerModule [Fintype Y] {u : Y → Gal(Ω/E) →* Matrix n n O}
+lemma ribetCocycles.mem_selmerModule [Finite Y] {u : Y → Gal(Ω/E) →* Matrix n n O}
     (hu_cont : ∀ x : Y, Continuous (u x)) {S : Set (FinPlace E)}
     (h_unr : ∀ g : Gal(Ω/E), g ∈ inertiaAbove Sᶜ → ∀ x : Y, u x g = 1)
     {ρ : Gal(Ω/E) →* Matrix r r O} {b : ↑O} [NeZero b] {z : Gal(Ω/E) → r → QuotSpan b}
     (hz : z ∈ ribetCocycles u ρ b) {L : Set (Gal(Ω/E) →₀ Matrix r r O)}
     (hzL : z ∈ obeying L (QuotSpan b)) : z ∈ selmerModule ρ S L (QuotSpan b) := by
+  let : Fintype Y := Fintype.ofFinite Y
   obtain ⟨e, h_determined⟩ := exists_forall_apply_eq_of_reduction_eq u ρ hz
   have h_coc : ∀ g g' : Gal(Ω/E), z (g * g') = z g + ρ g • z g' :=
     mem_obeying_cocycleRelations.1 hz.1
@@ -310,7 +311,7 @@ cocycles in `T` modulo `p ^ m` that obey the linear relations among the `u x g -
 vanish at `γ`, at the `τ j` and at the inverses of their conjugates have length at most
 `crystallineColength T u m`, the length of all of them modulo those obeying the crystalline
 relations above `p`, plus the length of the Selmer cocycles `selmerCocycles ramifiedPlaces T Q m γ`. -/
-lemma length_ribetCocyclesVanishingOn_le [Fintype Y] (hw : IsTameGeneratorFamily ν w τ φ)
+lemma length_ribetCocyclesVanishingOn_le [Finite Y] (hw : IsTameGeneratorFamily ν w τ φ)
     {Q : Finset (FinPlace E)} {ramifiedPlaces : Set (FinPlace E)}
     {u : Y → Gal(Ω/E) →* Matrix n n O} (hu_cont : ∀ x : Y, Continuous (u x))
     (hu_unr : ∀ g ∈ inertiaAbove (placesDividing E p ∪ ramifiedPlaces ∪
@@ -320,6 +321,7 @@ lemma length_ribetCocyclesVanishingOn_le [Fintype Y] (hw : IsTameGeneratorFamily
     (m : ℕ) (γ : Gal(Ω/E)) :
     length O (ribetCocyclesVanishingOn u T (QuotSpan (p ^ m : ↑O)) (.range (withConjInv τ)) γ) ≤
       crystallineColength T u m + length O (selmerCocycles ramifiedPlaces T Q m γ) := by
+  let : Fintype Y := Fintype.ofFinite Y
   set Z : Submodule O (Gal(Ω/E) → r → QuotSpan (p ^ m : ↑O)) :=
     ribetCocyclesVanishingOn u T (QuotSpan (p ^ m : ↑O)) (.range (withConjInv τ)) γ
   let Zf : Submodule O (Gal(Ω/E) → r → QuotSpan (p ^ m : ↑O)) :=
@@ -358,7 +360,7 @@ at the earlier `τ i`, `φ i` and the inverses of their conjugates gives agreeme
 the cocycles unramified off `p` that change sign under `conjGal`. Moreover a member of `Z` is zero
 if it vanishes at the `τ j`, the inverses of their conjugates and on a set `s` that detects the
 cocycles unramified outside `p` (`IsDetectedBy`). -/
-lemma hasTriangleCost_of_isCharacterCocycle [Fintype Y] [Fintype K] [LinearOrder K]
+lemma hasTriangleCost_of_isCharacterCocycle [Finite Y] [Fintype K] [LinearOrder K]
     {ty : K →o {e : Fin t // 0 < e.val}} {g₀ : Gal(Ω/E)} {sep c : ℕ}
     (h_tri : IsPrimeTriangle ν w τ φ g₀ t ty sep c) {u : Y → Gal(Ω/E) →* Matrix n n O}
     (hu_cont : ∀ x : Y, Continuous (u x)) {W : Type} {q : W → FinPlace E} {δ : W → Gal(Ω/E)}
@@ -376,6 +378,7 @@ lemma hasTriangleCost_of_isCharacterCocycle [Fintype Y] [Fintype K] [LinearOrder
       {j : K | (ty j).val = e} (p ^ sep)
       (crystallineColength (tateTwist p E O e) u ν + length O (shaOdd p E O e ν)) ∧
     IsDetectedBy Z (s ∪ image (withConjInv τ) univ) := by
+  let : Fintype Y := Fintype.ofFinite Y
   have h_cover : placesDividing E p ∪ ramifiedPlaces ∪
       (.conjClosure Q ∪ (Set.range w).conjClosure) ⊆
       placesDividing E p ∪ (Set.range w).conjClosure ∪ (Set.range q).conjClosure := by
@@ -466,7 +469,7 @@ relations above `p` have colength at most the sum over `v` of the `dualDefect`. 
 length of the crystalline cocycles of the Tate dual of `ρ`, modulo those orthogonal under cup
 product to the class. -/
 lemma crystallineColength_le_sum_dualDefect {E : Type} [Field E] [CMFieldWithRoot5040 E]
-    [Fintype Y] {u : Y → Gal(Ω/E) →* Matrix n n O}
+    [Finite Y] {u : Y → Gal(Ω/E) →* Matrix n n O}
     {ρ : Gal(Ω/E) →* Matrix r r O}
     {F : ∀ v : placesDividing E p, Filter (decompGroup (Gal(Ω/E)) (placeOver v.1))}
     {C : ∀ v : placesDividing E p, decompGroup (Gal(Ω/E)) (placeOver v.1) → O[X] → Prop}
@@ -475,6 +478,7 @@ lemma crystallineColength_le_sum_dualDefect {E : Type} [Field E] [CMFieldWithRoo
     (hρ : ∀ v : placesDividing E p, InClass (F v) (C v) (U v) (localLattice ρ v)) (M : ℕ) :
     crystallineColength ρ u M ≤ ∑ v : placesDividing E p,
       dualDefect (InClass (F v) (C v) (U v)) (localLattice ρ v).tateDual := by
+  let : Fintype Y := Fintype.ofFinite Y
   rw [crystallineColength, obeying_crysRelations]
   exact (relLength_iInf_le _ _).trans (sum_le_sum fun v _ ↦
     relLength_ribetCocycles_le (localChart p E v).inducesPlace.2.1 (hu v) M (hρ v))

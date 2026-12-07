@@ -1,7 +1,14 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceCoordinateVolumes
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge
+public import KeyTheorems.PoincareMap.LocalDensities.Places.FrameDepth
 public import KeyTheorems.PoincareMap.RealPlace.Basic.LocalBounds
 public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealShells
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions
@@ -54,7 +61,7 @@ The estimates supply the local bounds of the Bessel systems built in
 `BesselPoincare.LocalBesselSystems`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -437,7 +444,8 @@ lemma IsCutBessel.r_eq_add (hF : IsCutBessel F rep ρ s b W f) : 𝔰.r = s + 5 
 /-- Let `F` be a cut Bessel function (`IsCutBessel`) with box radius `ρ` and base `b`. Let
 n = ϱ + 1, where ϱ is the number of hyperbolic planes of `𝔰`, and let r be the rank of G₁. If `x`
 lies in the position ball at the scale `T = b ^ (6 r) * ρ ^ (11 n)`, that is, the entries of `x - 1`
-have modulus at most `T ^ (99 n)`, then the matrix of `x` has operator norm at most
+have modulus at most `T ^ relativePositionSizeExponent 𝔰`, then the matrix of `x` has operator
+norm at most
 `b ^ (700 n r)`. -/
 lemma IsCutBessel.norm_le_of_mem_positionBall (hF : IsCutBessel F rep ρ s b W f) {x : 𝔰.G₁}
     (hx : x ∈ positionBall 𝔰 (b ^ (6 * 𝔰.r) * ρ ^ (11 * 𝔰.n))) :
@@ -446,7 +454,7 @@ lemma IsCutBessel.norm_le_of_mem_positionBall (hF : IsCutBessel F rep ρ s b W f
   have one_le_ρ : 1 ≤ ρ := by linarith [hF.four_le]
   have ρ_le : ρ ≤ b ^ (7 * 𝔰.n) := hF.rho_le_pow
   let X : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ := x
-  let R : ℝ := (b ^ (6 * 𝔰.r) * ρ ^ (11 * 𝔰.n)) ^ (99 * 𝔰.n)
+  let R : ℝ := (b ^ (6 * 𝔰.r) * ρ ^ (11 * 𝔰.n)) ^ (relativePositionSizeExponent 𝔰)
   have one_le_R : 1 ≤ R :=
     one_le_pow₀ (one_le_mul_of_one_le_of_one_le (one_le_pow₀ one_le_b) (one_le_pow₀ one_le_ρ))
   have h_entries : ‖X - 1‖ ≤ 𝔰.r * 𝔰.r * R := l2_opNorm_le_of_apply hx
@@ -456,15 +464,18 @@ lemma IsCutBessel.norm_le_of_mem_positionBall (hF : IsCutBessel F rep ρ s b W f
   calc ‖X‖ ≤ ‖X - 1‖ + 1 := by simpa using norm_add_le (X - 1) 1
     _ ≤ (𝔰.r * 𝔰.r + 1) * R := by linarith
     _ ≤ ρ ^ 2 * R := by gcongr
-    _ ≤ (b ^ (7 * 𝔰.n)) ^ 2 * (b ^ (6 * 𝔰.r) * (b ^ (7 * 𝔰.n)) ^ (11 * 𝔰.n)) ^ (99 * 𝔰.n) := by
+    _ ≤ (b ^ (7 * 𝔰.n)) ^ 2 *
+        (b ^ (6 * 𝔰.r) * (b ^ (7 * 𝔰.n)) ^ (11 * 𝔰.n)) ^ (relativePositionSizeExponent 𝔰) := by
       unfold R
       gcongr
     _ ≤ b ^ (700 * 𝔰.n * 𝔰.r) := by
       simp only [← pow_mul, ← pow_add]
       refine pow_le_pow_right₀ one_le_b ?_
       -- Exponents: `14 n + 7623 n ^ 3 ≤ 106 n r`, as `10 ^ 9 n ^ 3 ≤ r`.
+      have h_exp := relativePositionSizeExponent_le 𝔰
+      have h_mul := Nat.mul_le_mul_left (6 * 𝔰.r + (7 * 𝔰.n) * (11 * 𝔰.n)) h_exp
       have one_le_n : 1 ≤ 𝔰.n := Nat.succ_pos _
-      generalize 𝔰.n = n, 𝔰.r = r at *
+      generalize relativePositionSizeExponent 𝔰 = e, 𝔰.n = n, 𝔰.r = r at *
       nlinarith [Nat.le_self_pow three_ne_zero n]
 
 /-- For `2 ≤ b`, `n, r ≥ 1` and `f ≥ 4000 n`, the square of the error `2 b ^ (-r ^ 3 f)` times the

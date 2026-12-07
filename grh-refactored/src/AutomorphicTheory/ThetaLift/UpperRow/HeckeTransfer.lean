@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
+public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
@@ -12,7 +13,7 @@ public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings
 /-! # Hecke transfer for finite lifts -/
 
 open AutomorphicForm ClassField CyclotomicTower DiscreteSeries FormalSeries MatrixAlgebra
-  NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+  NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -231,7 +232,7 @@ noncomputable def signedHeckeTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPlace 
 
 /-- Multiply the signed Hecke coefficient by the integer quotient clearing its denominator. -/
 noncomputable abbrev scaledHeckeTransferCoeff
-    {E : Type*} [Field E] [NumberField E] [IsCMField E]
+    {E : Type*} [Field E] [NumberField E]
     {p : ℕ} [Fact p.Prime] [PadicPlace p] (l : FinPlace E) (h f r t : ℕ)
     (R : embValRing[X]) (i j : ℕ) : embValRing :=
   heckeTransferQuotient p h l f r t i * signedHeckeTransferCoeff R l.q i j

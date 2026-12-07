@@ -51,7 +51,7 @@ namespace ClassField.CriticalPair
 /-- A critical pair supplies the real nonzero ratio for the test-form estimate at a finite prime.
 The remaining inputs are integrality of the untwisted part, the local tests, and the two log bounds. -/
 theorem norm_padic_testFormReciprocal_le_of_pairRatio
-    {E V : Type} [Field E] [CMType E] [WeilData E]
+    {E V : Type} [Field E] [CMType E]
     [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     {allowed : Set (FinPlace E)} {pointUpper levelModulus : ℕ} {weightUpper : ℝ}
     (q : CriticalPair E allowed pointUpper weightUpper) (h_finite : allowed.Finite)

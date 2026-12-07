@@ -276,7 +276,7 @@ open Finset Function Matrix Space
 /-- Fourier reversal of the line and the square law give the corresponding relation between
 the sums of periods on the two paths. The two arriving forms depend only on the common edges. -/
 private lemma periodPairing_sum_eq_of_columnFourier_and_squareLaw
-    {E n m R B T U : Type} [Field E] [CMType E] [WeilData E]
+    {E n m R B T U : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [CommRing R] [Fintype R]
     [Fintype B] [DecidableEq B] [Fintype T] [DecidableEq T]
     {ι : GridNode → Type} [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)]
@@ -328,7 +328,7 @@ private lemma periodPairing_sum_eq_of_columnFourier_and_squareLaw
 
 /-- At a diagonal turn, the arriving forms depend only on the two common path halves. -/
 lemma periodPairing_sum_eq_of_diagonal_paths
-    {E R : Type} [Field E] [CMType E] [WeilData E] [CommRing R] [Fintype R]
+    {E R : Type} [Field E] [CMType E] [CommRing R] [Fintype R]
     {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
     {sign : ∀ z i j, ι (z, i, j) → ℤˣ} {m j : ℕ}
     {matching : ∀ i, ι (false, i + 1, i) ≃ ι (true, i, i + 1)}

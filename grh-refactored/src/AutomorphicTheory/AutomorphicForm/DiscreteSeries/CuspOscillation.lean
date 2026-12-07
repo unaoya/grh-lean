@@ -1,8 +1,11 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Cuspidality
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.CuspFrames
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.CuspidalOscillation
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
 public import AutomorphicTheory.AutomorphicForm.DiscreteSeries.TypeKernelDecay
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Oscillation of a form high in a cusp

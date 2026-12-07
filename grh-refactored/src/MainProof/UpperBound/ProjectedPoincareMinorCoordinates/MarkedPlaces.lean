@@ -5,7 +5,7 @@ public import NumberTheory.NumberFields.General.Algebra.FrobeniusCycles
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeDecomposition
-public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.Sizes.Scales
 public import AutomorphicTheory.ThetaFunction.NumberTheory.Marked.MarkedPlaces
 public import MainProof.Data.Defs

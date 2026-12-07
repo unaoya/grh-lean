@@ -1,10 +1,10 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 
 /-! # Coordinates of a rational vector in a finite adelic frame -/
 
-open Analysis MatrixAlgebra NumberFields
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 

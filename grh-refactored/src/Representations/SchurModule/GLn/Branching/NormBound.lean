@@ -114,6 +114,7 @@ lemma rowSubst_branchVector (s : Φ → R) :
 
 variable {R} {κ : Φ → ℕ → ℕ}
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For numberings `e τ` of the rows, the kernel at the array `permArray e` is the product over `τ`
 and `h` of the minor on the first `h` rows in the order `e τ`, to the power `κ τ h`. -/
 lemma weylKernel_permArray_eq_prod_minor (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) :
@@ -176,6 +177,7 @@ def extremalRows {τ : Φ} (k : ℕ) (h : Fin (rankAt n τ)) (j : ℕ) : Fin h �
   if j < k then (rowEquivFin n τ).symm ∘ Fin.castLE h.is_le'
   else (rowEquivFin n τ).symm ∘ finRotate (rankAt n τ) ∘ Fin.castLE h.is_le'
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Let `κ₀ τ h = κ' τ h + γ τ h` for `0 < h < rankAt n τ`. The product of the kernel of `γ` at the
 row order shifted by one and the kernel of `κ'` at the row order `rowEquivFin` is the product, over
 the columns of `κ₀`, of the minors on the rows `extremalRows (κ' τ h) h j`. -/
@@ -429,7 +431,7 @@ def branchRows (γ κ' : Φ → ℕ → ℕ) (τ : Φ) : Tableau (N τ) (rankAt 
     (fun _ : Fin (γ τ h) ↦ (newRowOrder ι 0 τ).symm ∘ Fin.castLE h.is_le')
     (fun _ : Fin (κ' τ h) ↦ (newRowOrder ι ⊤ τ).symm ∘ Fin.castLE h.is_le')
 
-omit [∀ τ : Φ, DecidableEq (n τ)] in
+omit [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (N τ)] in
 /-- The branching vector is the product of the minors on the columns of `branchRows`. -/
 lemma branchVector_eq_prod_tableauPoly :
     branchVector R ι γ κ' = ∏ τ : Φ, tableauPoly R (Sigma.mk τ) (branchRows ι γ κ' τ) := by
@@ -570,6 +572,7 @@ lemma extendedTensor_dotProduct
   -- The rows of a column filling are `fillingRows` by definition.
   rfl
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The Gram pairing of the evaluation vectors at `y` and `z` is the product of the leading minors
 of `yᵀ z` for `κ₀`, where `y` and `z` are cut down to their square parts. -/
 lemma weylEval_dotProduct_weylGram_mulVec_weylEval (y z : (Σ τ : Φ, n τ) × ℕ → R) :
@@ -583,6 +586,7 @@ lemma weylEval_dotProduct_weylGram_mulVec_weylEval (y z : (Σ τ : Φ, n τ) × 
   refine congrArg (· ^ _) (congrArg det (Matrix.ext fun s t ↦ ?_))
   simp [squarePart, mul_apply, mul_comm]
 
+omit [∀ τ : Φ, DecidableEq (N τ)] in
 /-- Let `v` be the Gram matrix `weylGramOver` times the evaluation vector at the permutation array
 of `rowEquivFin`. Let the integral matrix `B` be equivariant for the block group, and let the row
 vector `v ᵥ* B` be the coordinates of `c • branchVector ℂ ι γ κ'` in the basis of products of
@@ -631,6 +635,7 @@ lemma det_mul_dotProduct_mulVec_eq_extendedTensor {c : ℤ}
     _ = c * (extendedTensor ι γ κ' rows ⬝ᵥ E *ᵥ ξ) := by
       rw [h_subst, smul_dotProduct, mulVec_transpose, dotProduct_mulVec, smul_eq_mul]
 
+omit [DecidableEq Φ] in
 /-- The evaluation vectors at the arrays whose square parts have `∏ τ, det ^ d τ ≠ 0` span the
 Weyl module. -/
 lemma span_weylEval_eq_top (d : Φ → ℕ) :
@@ -687,6 +692,7 @@ lemma re_dotProduct_mulVec_le_of_forall_dotProduct_eq {I J Y : Type} [Fintype I]
   rw [h_norm]
   nlinarith
 
+omit [∀ τ : Φ, DecidableEq (N τ)] in
 /-- Let `κ₀ τ h = κ' τ h + γ τ (h + 1)` for `0 < h < rankAt n τ`, and let `B` be an integral matrix.
 Assume `B * schur (γ + κ') (diag(g, 1)) = (∏ τ, det (g τ) ^ κ' τ (rankAt n τ)) • (schur κ₀ g * B)`
 for all complex `g`, with `diag(g, 1)` built by `blockScalar ι`. Let `v` be the Gram matrix

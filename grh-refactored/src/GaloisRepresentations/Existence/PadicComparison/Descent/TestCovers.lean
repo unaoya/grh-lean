@@ -3,6 +3,10 @@ module
 public import GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits
 public import GaloisRepresentations.Existence.PadicComparison.Descent.CohomologyBaseChange
 public import GaloisRepresentations.Existence.General.Geometry.EtaleCharts
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # p-adic tests: tilts, Fontaine's map, covers by tests and flat base change

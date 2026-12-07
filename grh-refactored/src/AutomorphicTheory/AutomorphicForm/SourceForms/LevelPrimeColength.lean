@@ -8,6 +8,9 @@ public import AutomorphicTheory.ThetaFunction.CMConstants.ConstantBound
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import Representations.SchurModule.YoungDiagram.Weights.SourceDiagramBoxes
 import AutomorphicTheory.AutomorphicForm.GLn.Dual
+import AutomorphicTheory.AutomorphicForm.GLn.MixedCartanProduct
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Colength at a split level prime
@@ -21,7 +24,7 @@ total weight over tableaux and the contribution of each glued pair.
 Source: undetermined.
 -/
 
-open AutomorphicForm CyclotomicTower DiscreteSeries MatrixAlgebra NumberFields PadicHodge SchurModule UnitaryGroups Weil
+open AutomorphicForm CyclotomicTower DiscreteSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 @[expose] public section
 

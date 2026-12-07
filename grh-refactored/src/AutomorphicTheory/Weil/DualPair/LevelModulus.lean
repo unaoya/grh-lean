@@ -212,7 +212,7 @@ lemma Rows.reductionGL_map_modulusResidue (𝔪 : Modulus E) {w : FinPlace E} (h
   exact modulusResidue_reduction 𝔪 h _
 
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
-omit [DecidableEq n] [DecidableEq n'] in
+omit [Fintype ι] [Fintype n] [Fintype n'] [DecidableEq n] [DecidableEq n'] in
 /-- If the places of `𝔪` are the `w i`, then `UnitaryGroups.residueDatum w f` (`f` of the reductions at the
 `w i` on matrices integral there, `0` elsewhere) is the lift `NumberFields.Modulus.liftFn` to adelic vectors
 of the function that sends a matrix `T` modulo `𝔪` to `f` of the reductions `modulusResidue` of `T`
@@ -266,12 +266,13 @@ variable {n n' E : Type} [Field E] [CMType E] {ι : Type*} [Fintype ι] {w : ι 
   [DecidableEq n'] {x : n' × n → 𝔸f E} {𝔪 : Modulus E} [WeilData E] {s : n → ℤˣ} {s' : n' → ℤˣ}
   (V : Space E n s) (V' : Space E n' s')
 
-omit [WeilData E] in
+omit [Fintype ι] [Fintype n] [Fintype n'] [DecidableEq n] [DecidableEq n'] [WeilData E] in
 /-- If no `w i` is conjugate to a `w j`, then `UnitaryGroups.residueDatum w f` (`f` of the reductions at the
 `w i` on matrices integral there, `0` elsewhere) is Schwartz–Bruhat at the places `w i`: it depends
 only on the components there and, as a function of these, is locally constant of compact support. -/
-lemma isSchwartzBruhat_residueDatum (hw : ∀ i j : ι, star (w i) ≠ w j) :
+lemma isSchwartzBruhat_residueDatum [Finite ι] [Finite n] [Finite n'] (hw : ∀ i j : ι, star (w i) ≠ w j) :
     IsSchwartzBruhat (range w) (residueDatum w f) := by
+  let : Fintype ι := Fintype.ofFinite ι
   obtain ⟨𝔪, h𝔪, -⟩ := exists_modulus_places_eq hw
   rw [← h𝔪, ← liftFn_eq_residueDatum h𝔪 f]
   exact isSchwartzBruhat_liftFn 𝔪 _

@@ -25,7 +25,7 @@ power of `3` above `27 s` and `s` is the exponent of the tower. -/
 lemma x₁_pow_le_sqrt_b : D.x₁ ^ (3 * l₀ D.towerExp ^ 2) ≤ √D.b := by
   have hl₀_le : (l₀ D.towerExp : ℝ) ≤ 81 * D.towerExp := mod_cast l₀_le_mul D.towerExp_ne_zero
   have h_logX₁_pos : 0 < D.logX₁ := HasLogBound.pos D
-  rw [x₁, b, ← exp_nat_mul, ← exp_half, exp_le_exp]
+  rw [AdmissibleData.WeightScales.x₁, AdmissibleData.WeightScales.b, ← exp_nat_mul, ← exp_half, exp_le_exp]
   push_cast
   -- By sizes: `s ≤ 32 log x`, `log x ≤ log x₁`, `(log x₁) ^ 6 ≤ log b`, and `log x₁` is large.
   calc 3 * (l₀ D.towerExp : ℝ) ^ 2 * D.logX₁ ≤ 3 * (81 * D.towerExp) ^ 2 * D.logX₁ := by gcongr

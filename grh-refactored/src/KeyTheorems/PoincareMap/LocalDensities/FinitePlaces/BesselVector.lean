@@ -2,6 +2,10 @@ module
 
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.CongruenceBesselVectors
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.LeadingCoordinateUnits
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Correlations and norms of the finite Bessel vector

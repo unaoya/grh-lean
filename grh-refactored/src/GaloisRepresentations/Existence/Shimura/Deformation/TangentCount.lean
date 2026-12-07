@@ -1,6 +1,8 @@
 module
 
 public import GaloisRepresentations.Existence.Shimura.TorsionReduction.KernelReduction
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
 
 /-!
 # Counting w-torsion points bounds a space of natural semilinear functions by n − 1

@@ -41,7 +41,7 @@ Known; see `Representations.DiscreteSeries.Character.FormalDegree` and
 `Representations.DiscreteSeries.FlenstedJensen.PsiKTypes` for sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.IsBorelMatrix
 end MatrixAlgebra.IsBorelMatrix

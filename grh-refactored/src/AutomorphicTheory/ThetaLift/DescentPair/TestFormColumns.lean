@@ -54,7 +54,7 @@ open Rows in
 using the stacked columns at the chosen places and the row `e` at the twist places.
 The former name `AdmissibleData.monomialBlockForm` used the integral Weyl coefficients of a monomial
 for `c`. -/
-noncomputable def fourBlockPointForm [WeilData E]
+noncomputable def fourBlockPointForm
     (O : DescentPair E Unit (RankOneIndex z))
     (last : Unit ↪ Fin (2 * z - 20)) (e : Unit ↪ RankOneIndex z)
     (x₀ : Matrix (Fin 12) Unit (O.levelModulus 1 false).ResidueRing)

@@ -61,7 +61,7 @@ natural number that the data assign to it. The number `D.liftWeight j σ`, the w
 character used in step `j` of the chain of theta lifts, is `κ(σ) + j Δ + Δ / 2`, where
 `Δ = D.gap = 2 r ^ 8` and `Δ / 2 = D.halfGap`. -/
 lemma liftWeight_eq (j : ℕ) (σ : D.Φ) : D.liftWeight j σ = D.weight σ + j * D.gap + D.halfGap := by
-  rw [liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt, gap]
+  rw [AdmissibleData.WeightScales.liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt, AdmissibleData.TowerRanks.gap]
   ring
 attribute [grind =] liftWeight_eq
 /-- Increasing the index by `i` adds exactly `i * D.gap` to the weight. -/
@@ -138,7 +138,7 @@ lemma shiftedWeight_mem_Icc {i : ℕ} (hi : i ≤ 4 * D.m) (σ : D.Φ) :
     (D.shiftedWeight i σ : ℝ) ∈ Icc (D.weight σ : ℝ) (D.weight σ + D.x ^ 42) := by
   have h_gap : ((4 * D.m + 1) * D.halfGap : ℝ) ≤ D.x ^ 42 := D.le_of_hasLogBound
   have hi_real : (i : ℝ) ≤ 4 * D.m := mod_cast hi
-  rw [shiftedWeight, SchurModule.shiftedWeightAt]
+  rw [AdmissibleData.WeightScales.shiftedWeight, SchurModule.shiftedWeightAt]
   push_cast
   exact ⟨le_add_of_nonneg_right (by positivity), by grw [hi_real, h_gap]⟩
 

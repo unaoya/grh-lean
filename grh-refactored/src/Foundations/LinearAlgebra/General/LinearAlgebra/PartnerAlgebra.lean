@@ -126,11 +126,14 @@ lemma invLastRows_mul_firstCols : invLastRows e k * firstCols e k = 0 := by
 
 variable [Fintype a] [Fintype b]
 
+open scoped Classical in
+omit [Fintype a] in
 /-- Complete the rows `invLastRows e k` by rows `s` to a square matrix. Its determinant times
 `det k` is the determinant of `s * firstCols e k`. -/
-lemma det_fromRows_invLastRows [DecidableEq a] [DecidableEq b] (s : Matrix b n R) :
+lemma det_fromRows_invLastRows [Finite a] [DecidableEq b] (s : Matrix b n R) :
     ((fromRows s (invLastRows e k)).submatrix e.symm id).det * k.val.det =
       (s * firstCols e k).det := by
+  let : Fintype a := Fintype.ofFinite a
   -- In the blocks given by `e`, the product with `k` is upper triangular with diagonal blocks
   -- `s * firstCols e k` and `1`, since the rows `invLastRows e k` are rows of `k⁻¹`.
   let lastCols : Matrix n a R := k.val.submatrix id (e ∘ Sum.inr)
@@ -144,10 +147,12 @@ lemma det_fromRows_invLastRows [DecidableEq a] [DecidableEq b] (s : Matrix b n R
       invLastRows_mul_firstCols, h_one]
   rw [← det_mul, ← det_submatrix_equiv_self e, h_blocks, det_fromBlocks_zero₂₁, det_one, mul_one]
 
+omit [Fintype a] in
 /-- A matrix `y` that is killed by `invLastRows e k` is a combination of the columns
 `firstCols e k`, with coefficients `invFirstRows e k * y`. -/
-lemma firstCols_mul_invFirstRows_mul (h_kill : invLastRows e k * y = 0) :
+lemma firstCols_mul_invFirstRows_mul [Finite a] (h_kill : invLastRows e k * y = 0) :
     firstCols e k * (invFirstRows e k * y) = y := by
+  let : Fintype a := Fintype.ofFinite a
   let lastCols : Matrix n a R := k.val.submatrix id (e ∘ Sum.inr)
   -- Cut the product `k * k⁻¹ = 1` along `e`.
   have h_sum : firstCols e k * invFirstRows e k + lastCols * invLastRows e k = 1 := by
@@ -158,10 +163,13 @@ lemma firstCols_mul_invFirstRows_mul (h_kill : invLastRows e k * y = 0) :
 
 variable [DecidableEq a] [DecidableEq b]
 
+omit [DecidableEq b] [Fintype b] in
+open scoped Classical in
 /-- The set of the matrices `invLastRows e k` (rows `a` of `k⁻¹`) with `k ∈ GL n O` is stable under
 left multiplication by `GL a O`. -/
-lemma exists_mul_eq_invLastRows_iff {f : GL a R} (hf : f ∈ intGL a O) {x : Matrix a n R} :
+lemma exists_mul_eq_invLastRows_iff [Finite b] {f : GL a R} (hf : f ∈ intGL a O) {x : Matrix a n R} :
     (∃ k ∈ intGL n O, f.val * x = invLastRows e k) ↔ ∃ k ∈ intGL n O, x = invLastRows e k := by
+  let : Fintype b := Fintype.ofFinite b
   refine ⟨fun ⟨k, hk, hx⟩ ↦ ?_, ?_⟩
   · obtain ⟨j, hj, -, hj_rows, -⟩ := exists_firstCols_eq_mul e k O 1 (one_mem _) _ (inv_mem hf) hk
     exact ⟨j, hj, by simp [hj_rows, ← hx]⟩
@@ -256,11 +264,14 @@ variable [DecidableEq a] [DecidableEq b]
 
 variable {O : Subring R} {e : b ⊕ a ≃ n} {χ : MulChar R ℂ} {Φ : Matrix a n R → ℂ}
   {Ψ : Matrix n b R → ℂ}
+omit [DecidableEq b] [Fintype b] in
+open scoped Classical in
 /-- If `Φ`, `Ψ` are partners for `χ` over `O` (supported on the rows `a` of `k⁻¹` and the columns
 `b` of `k` for `k ∈ GL n O`, with values differing by the factor `χ (det k)`), then
 `χ (det g) * Φ (g * x) = Φ x` for all `g ∈ GL a O` and all `a × n` matrices `x`. -/
-lemma left_mul (h : AreMatched O e χ Φ Ψ) {g : GL a R} {x : Matrix a n R} (hg : g ∈ intGL a O) :
+lemma left_mul [Finite b] (h : AreMatched O e χ Φ Ψ) {g : GL a R} {x : Matrix a n R} (hg : g ∈ intGL a O) :
     χ g.val.det * Φ (g.val * x) = Φ x := by
+  let : Fintype b := Fintype.ofFinite b
   by_cases hx : ∃ k ∈ intGL n O, x = invLastRows e k
   · -- `g * invLastRows e k = invLastRows e j`, where `j` has the same columns `firstCols` as `k`
     -- and `det j * det g = det k`
@@ -276,11 +287,14 @@ lemma left_mul (h : AreMatched O e χ Φ Ψ) {g : GL a R} {x : Matrix a n R} (hg
       hx ((exists_mul_eq_invLastRows_iff e hg).1 (h.supp_left (g.val * x) h_ne))
     rw [h_left, by_contra fun h_ne ↦ hx (h.supp_left x h_ne), mul_zero]
 
+omit [DecidableEq a] [Fintype a] in
+open scoped Classical in
 /-- If `Φ`, `Ψ` are partners for `χ` over `O` (supported on the rows `a` of `k⁻¹` and the columns
 `b` of `k` for `k ∈ GL n O`, with values differing by the factor `χ (det k)`), then
 `Ψ (y * g) * χ (det g) = Ψ y` for all `g ∈ GL b O` and all `n × b` matrices `y`. -/
-lemma right_mul (h : AreMatched O e χ Φ Ψ) (g : GL b R) (hg : g ∈ intGL b O) (y : Matrix n b R) :
+lemma right_mul [Finite a] (h : AreMatched O e χ Φ Ψ) (g : GL b R) (hg : g ∈ intGL b O) (y : Matrix n b R) :
     Ψ (y * g.val) * χ g.val.det = Ψ y := by
+  let : Fintype a := Fintype.ofFinite a
   by_cases hy : ∃ k ∈ intGL n O, y = firstCols e k
   · -- `y * g = firstCols e j` for some `j` with the rows `invLastRows e k` and determinant
     -- `det k * det g`; compare `h.apply_eq` at `j` and at `k`, and cancel `χ (det k) ≠ 0`

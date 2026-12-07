@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Count.FrameParts
 public import NumberTheory.NumberFields.NumberTheory.General.IntegralVectorCounts
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Counting frames over a lattice of small discriminant
@@ -68,7 +69,7 @@ index in `K'`. Attach to each element of `A` a family `f a`, indexed by `ι`, of
 every nonempty subset of `A` whose families are congruent modulo `K` has at most `x` elements, then
 `A` has at most `[K' : K ∩ K'] ^ card ι * x` elements.
 The name `encard_le_of_colouring` regarded the congruence classes of the families as colours. -/
-lemma encard_le_of_congruenceClass_bound {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
+lemma encard_le_of_congruenceClass_bound {E : Type} [Field E] [CMType E]
     {α ι σ : Type} [Fintype ι] {A : Set α} (f : α → ι → σ → 𝔸f E)
     {K K' : Submodule (Ô E) (σ → 𝔸f E)} (h_index : submoduleIndex K K' ≠ 0)
     (hf : ∀ a ∈ A, ∀ i : ι, f a i ∈ K') {x : ℝ≥0∞}
@@ -154,6 +155,7 @@ lemma HasDistinctFrameOrbits.mono {c : S.Classes} {B : Set (S.Classes × S.G E)}
 
 variable [S.HasLevelAndSizeBounds] {c : S.Classes} {B : Set (S.Classes × S.G E)}
 
+omit [S.HasLevelAndSizeBounds] in
 /-- The matrix of products of the standard frame with the frame of a term of a frame set has
 integral entries. -/
 lemma HasDistinctFrameOrbits.isIntegral_frameProducts (hB : S.HasDistinctFrameOrbits c B) {p : S.Classes × S.G E}
@@ -208,6 +210,7 @@ section Rounds
 variable {j : Fin (𝔰.ϱ + 2)} {c : S.Classes} {B : Set (S.Classes × S.G E)}
   {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E} {r l : ℕ} {y : Matrix 𝔰.κ (Fin r) E}
 
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 /-- Let `γ` be a term over the block `(c, s, c')`: a rational element such that `h_c⁻¹ γ h_c'`, for
 the representatives of the classes `c` and `c'`, is integral with reduction `s`. The entries of its
 matrix of shared vectors for the index `j` are algebraic integers. -/
@@ -229,6 +232,7 @@ lemma isIntegral_sharedIsotropicCoords {γ : S.G E} {s : S.ResidueGL} {c' : S.Cl
   · exact algebraMap_mem_Ô.1 (h_frame.mul hY.adjugate a k)
   · exact isIntegral_zero
 
+omit [HasPrimitiveRoot5040 E] in
 /-- Let `B` be a frame set whose terms all have cell rank `j`: from the index `j` on, the flags of
 the standard frame `f` and of the frame `γ f` share vectors, and the leading minor of order `j` of
 their matrix of products is nonzero. Then there are at most `b ^ (366 n⁴ f')` matrices
@@ -257,6 +261,7 @@ lemma HasDistinctFrameOrbits.encard_range_sharedIsotropicCoords_le (hB : S.HasDi
   grw [h_packing, h_radius, ← pow_mul]
   exact ofReal_le_ofReal (pow_le_pow_right₀ (by linarith) h_exponent)
 
+omit [S.HasLevelAndSizeBounds] in
 /-- Let `γ` and `γ'` have the same integral matrix of products `Z` with nonzero leading minor of
 order `j`, the same shared vectors and the same part in the anisotropic space `X₀`. Let `c`, `c'`,
 `c''` be any three classes, with representatives `h_c`, `h_c'`, `h_c''`. If the first `ϱ` rows of
@@ -298,8 +303,9 @@ private lemma exists_frameImage_mul_eq_of_sub_mem {γ γ' : S.G E} {c' c'' : S.C
   exact exists_mem_classUnipotent₀_frameImage_mul_eq c hγ' hZ_int h_minor h_shared
     (apply_inr_besselFrame_eq hγ' h_part) hξ (smul_inv_smul₀ hd_ne ξ).symm
 
-/-- Let `E` be a CM field with a primitive 5040-th root of unity and `S` admissible filling data
-over `E`. Take near terms of cell rank `j` (from the index `j` on, the flags of the standard frame
+omit [S.HasLevelAndSizeBounds] in
+/-- Let `E` be a CM field with a primitive 5040-th root of unity. Take near terms of cell rank `j`
+(from the index `j` on, the flags of the standard frame
 and of the frame of the term share vectors, and the leading minor of order `j` of their matrix of
 products is nonzero), with frames different modulo moves and one matrix of products `Z`. Let `Y` be
 the first `j` rows of `Z` completed by rows of `1`. Suppose that the terms have the same matrix of

@@ -48,14 +48,14 @@ lemma areMatched_columnFourier (hc : c.IsTurn G χ w) (v' : Matrix T B R)
     (ε : ι c.low ⊕ ι c.high ≃ ι c.fst ⊕ B) (S : GridEdgeTuple R ι) :
     AreMatched ⊤ ε (c.matchingCharacter χ) (matchOf (c.matchingCharacter χ) ε (c.columnFourier ψ Ψ' S v'))
       (c.columnFourier ψ Ψ' S v') := by
-  refine areMatched_matchOf (fun y hy ↦ ?_) fun y k ↦ ?_
-  · -- The support condition: one of the blocks of `y` lies on a vertical edge.
-    obtain ⟨h_fst, h_snd, -⟩ := hc.hasLeftInv_of_columnFourier_ne_zero y v' hΨ' hy
-    exact exists_eq_firstCols split.isValuationPair ε (by grind [hc.vertical]) (some split)
-  · -- The character condition: invariance under the identity family, with `k` at `V'`.
+  refine areMatched_matchOf_lineColumnFourier split ε (c.matchingCharacter χ) ψ
+    (Ψ' := fun y v ↦ Ψ' (c.oldTuple S y v)) ?_ ?_ v'
+  · intro y v hy
+    obtain ⟨h_fst, h_snd, -⟩ := hc.hasLeftInv_of_oldTuple_ne_zero y v hΨ' hy
+    exact hc.vertical.elim (fun h ↦ Or.inl (h_fst h.1)) (fun h ↦ Or.inr (h_snd h.1))
+  · intro y k v
     simpa [gridTupleAction_one, gridEdgeCharProd, ← Prod.one_eq_mk] using
-      hc.columnFourier_tupleAction y v' hΨ' (g := 1)
-        G.one_mem k S
+      hc.oldTuple_invariant y v hΨ' (g := 1) G.one_mem k S
 
 /-- Let the corner `c` be a turn and `Ψ'` a path datum on the old path. The turned datum
 `c.turned (c.matchingCharacter χ) ε ψ Ψ'` is the match of the Fourier transform of `Ψ'` in the column of the line, read on

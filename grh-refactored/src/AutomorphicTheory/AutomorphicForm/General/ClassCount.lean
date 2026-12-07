@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
 public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import NumberTheory.NumberFields.NumberTheory.General.IntegralVectorCounts
+public import Representations.UnitaryGroups.Adelic.Reduction.EffectiveAdelicApproximation
 
 /-!
 # Explicit bound for the number of classes in the genus
@@ -42,7 +43,6 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 @[expose] public section
 
 
-open PoincareMap
 
 noncomputable section
 

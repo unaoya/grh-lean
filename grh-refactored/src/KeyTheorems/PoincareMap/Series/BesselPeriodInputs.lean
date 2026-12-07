@@ -28,7 +28,7 @@ noncomputable def besselPoint (X : S.MatchesGradedSpace V l kw Y η fitScale fit
 
 /-- The Bessel-period point and functional determined by the local averages of the filling
 series. -/
-noncomputable def besselPeriodInputs [WeilData E]
+noncomputable def besselPeriodInputs
     (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
     (A : (v : NumberField.InfinitePlace E) → BesselAverageData (S.besselSystem v) (l v)) :
     GInf E ε × ((WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ) :=

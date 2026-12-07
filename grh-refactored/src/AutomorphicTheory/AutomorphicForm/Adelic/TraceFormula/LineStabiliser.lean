@@ -1,11 +1,13 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LineCount
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TestFunction
 public import NumberTheory.NumberFields.Adelic.Hecke.SpanProducts
 public import NumberTheory.NumberFields.Adelic.Hecke.Basic
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.OpenCongruenceLevels
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteForm
+public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-!
 # The stabiliser of a line at a finite place
@@ -137,7 +139,7 @@ end Module
 let the `r a` lie in `J t J`. Then each `⟪ρ (r a) x, y⟫` equals `⟪ρ t x, y⟫`, so the sum over
 `a ∈ s` is this times `#s`. -/
 lemma inner_sum_of_mem_doubleCoset [NormedAddCommGroup W] [InnerProductSpace ℂ W]
-    {ρ : Representation ℂ G W} (hρ : ∀ (g : G) (x y : W), ⟪ρ g x, ρ g y⟫_ℂ = ⟪x, y⟫_ℂ) {x y : W}
+    {ρ : Representation ℂ G W} (hρ : ρ.IsUnitary) {x y : W}
     (hx : x ∈ levelSpace ρ J) (hy : y ∈ levelSpace ρ J) {s : Finset ι} {r : ι → G}
     (h_mem : ∀ a ∈ s, r a ∈ doubleCoset t J J) :
     ⟪∑ a ∈ s, ρ (r a) x, y⟫_ℂ = #s • ⟪ρ t x, y⟫_ℂ := by
@@ -273,11 +275,12 @@ lemma v_mul_uniformizer_lt_one_iff {x : LocField w} : v (x * (uniformizer w).1) 
 lemma v_uniformizer_lt_one : v (uniformizer w).1 < 1 := by
   rw [← one_mul (uniformizer w).1, v_mul_uniformizer_lt_one_iff, map_one]
 
-omit [Fintype n] in
+omit [Fintype n] [DecidableEq n] in
 /-- A property `p` of index pairs holds everywhere if it holds at `(i, i)`, on the rest of row `i`
 and of column `i`, and off both. -/
 lemma forall_entries (i : n) {p : n → n → Prop} (h_diag : p i i) (h_row : ∀ j ≠ i, p i j)
     (h_col : ∀ j ≠ i, p j i) (h_rest : ∀ a ≠ i, ∀ b ≠ i, p a b) (a b : n) : p a b := by
+  let : DecidableEq n := Classical.decEq n
   by_cases ha : a = i <;> by_cases hb : b = i <;> simp_all
 
 /-- Conjugation `g ↦ t⁻¹ g t` by `t = diag (ϖ, 1, …, 1)`, where the uniformiser `ϖ` is at the index
@@ -736,7 +739,7 @@ double coset of `diag (ϖ, 1, …, 1)⁻¹` is the adjoint of the operator `T⁺
 double coset of `diag (ϖ, 1, …, 1)`. -/
 theorem inner_lineRaise {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
     {ρ : Representation ℂ (GL n (LocField w)) W}
-    (hρ : ∀ (g : GL n (LocField w)) (x y : W), ⟪ρ g x, ρ g y⟫_ℂ = ⟪x, y⟫_ℂ) {x y : W}
+    (hρ : ρ.IsUnitary) {x y : W}
     (hx : x ∈ levelSpace ρ (lineStabilizer w i)) (hy : y ∈ levelSpace ρ (lineStabilizer w i)) :
     ⟪lineRaise i ρ x, y⟫_ℂ = ⟪x, lineLower i ρ y⟫_ℂ := by
   classical

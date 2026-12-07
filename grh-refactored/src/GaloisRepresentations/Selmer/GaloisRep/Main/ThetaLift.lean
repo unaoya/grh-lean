@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.AlgebraicBaseChange
+public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 
 /-!
 # Theta lift of an algebraic form to a larger definite unitary group and its Hecke polynomials
@@ -49,7 +51,6 @@ open Weil
 
 open ThetaLift
 
-open PoincareMap
 
 /-- At `x ≠ 0` the monic Hecke polynomial at the place `w`, with coefficients built from `t`, is
 `x ^ n` times the reciprocal one, `heckePolyEval`, at `x⁻¹`, where `n = card n`:
@@ -369,18 +370,18 @@ private lemma toAlgForm_formLift_ne_zero {κ κ' : InfinitePlace E → ℕ → �
     (hl : IsHCParam (n := n) κ e l) (hl' : IsHCParam (n := Fin (card n + s)) κ' 0 l')
     {v : Fock.fockSpace (realSigns E (homSigns 1 1))}
     (h_edge : IsEdge (realPairWeil 0 c)
-      (FormKernel.ofWeight (stdSpace E n) κ e hl)
-      (FormKernel.ofWeight (stdSpace E (Fin (card n + s))) κ' 0 hl') v)
+      (FormKernel.ofWeight κ e hl)
+      (FormKernel.ofWeight κ' 0 hl') v)
     (h_rank : 2 * card n < card (Fin (card n + s)))
     {S : Set (FinPlace E)} {Ψ : 𝒮 ((stdSpace E n).hom (stdSpace E (Fin (card n + s))))}
     {J : Subgroup (Gf E n)} {mass : ℂ} (h_sharp : IsSharp b S Ψ J mass)
-    {y : (stdSpace E n).Form (FormKernel.ofWeight (stdSpace E n) κ e hl)}
+    {y : (stdSpace E n).Form (FormKernel.ofWeight κ e hl)}
     (hJ : J ≤ rightStabilizer (toAlgForm (stdSpace E n) hl y).val)
     (hy_ne : (toAlgForm (stdSpace E n) hl y).val ≠ 0) :
     (toAlgForm (stdSpace E (Fin (card n + s))) hl'
       (formLift (pairThetaKer (stdSpace E n) (stdSpace E (Fin (card n + s))) 1 b)
-        (FormKernel.ofWeight (stdSpace E n) κ e hl)
-        (FormKernel.ofWeight (stdSpace E (Fin (card n + s))) κ' 0 hl')
+        (FormKernel.ofWeight κ e hl)
+        (FormKernel.ofWeight κ' 0 hl')
         (integrated _ v Ψ) y)).val ≠ 0 := by
   intro h_zero
   have hy_level : HasLevel y J := fun k hk ↦ by

@@ -2,6 +2,7 @@ module
 
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 public import AutomorphicTheory.Weil.Construction.AdelicRepresentation
+public import AutomorphicTheory.Weil.Construction.AdelicWeilAction
 
 /-! # The mixed Schrödinger model for an isotropic splitting -/
 

@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CM.Sigma.ThetaSections
 public import Foundations.PowerSeries.General.Algebra.IntegralPowerSeries
 
@@ -265,52 +266,55 @@ end Forms
 
 variable {p : ℕ} [Fact p.Prime]
 
-lemma norm_coe_valRingCp_le_one (a : valRingCp p) : ‖(a : ℂ_[p])‖ ≤ 1 :=
-  a.property
+lemma norm_coe_padicComplexInt_le_one (a : PadicComplexInt p) : ‖(a : ℂ_[p])‖ ≤ 1 :=
+  PadicComplexInt.mem_iff_norm_le_one.mp a.property
 
-lemma residue_eq_zero_iff_norm_lt_one {a : valRingCp p} :
-    residue (valRingCp p) a = 0 ↔ ‖(a : ℂ_[p])‖ < 1 := by
+lemma residue_eq_zero_iff_norm_lt_one {a : PadicComplexInt p} :
+    residue (PadicComplexInt p) a = 0 ↔ ‖(a : ℂ_[p])‖ < 1 := by
   rw [residue_eq_zero_iff, mem_maximalIdeal, mem_nonunits_iff,
-    isUnit_integer_iff_norm_eq_one, (norm_coe_valRingCp_le_one a).lt_iff_ne]
+    isUnit_iff_dvd_one, PadicComplexInt.dvd_iff_norm_le]
+  simp
 
-/-- A pair over the valuation ring `valRingCp p` of `ℂ_p` reduces to `0` over the residue field if
-and only if its maximum norm in `ℂ_p × ℂ_p` is less than one. -/
-lemma map_residue_eq_zero_iff {v : valRingCp p × valRingCp p} :
-    Prod.map (residue (valRingCp p)) (residue (valRingCp p)) v = 0 ↔
-      ‖Prod.map (valRingCp p).subtype (valRingCp p).subtype v‖ < 1 := by
+/-- A pair of p-adic complex integers reduces to zero over the residue field exactly when its
+maximum norm is less than one. -/
+lemma map_residue_eq_zero_iff {v : PadicComplexInt p × PadicComplexInt p} :
+    Prod.map (residue (PadicComplexInt p)) (residue (PadicComplexInt p)) v = 0 ↔
+      ‖Prod.map (PadicComplexInt p).subtype (PadicComplexInt p).subtype v‖ < 1 := by
   simp only [Prod.ext_iff, Prod.map_fst, Prod.map_snd, Prod.fst_zero, Prod.snd_zero,
-    residue_eq_zero_iff_norm_lt_one, Prod.norm_def, max_lt_iff, Subring.subtype_apply]
+    residue_eq_zero_iff_norm_lt_one, Prod.norm_def, max_lt_iff, ValuationSubring.subtype_apply]
 
 /-- A pair in `ℂ_p × ℂ_p` of maximum norm at most one comes from a pair over the valuation ring. -/
 lemma exists_eq_map_subtype {w : ℂ_[p] × ℂ_[p]} (hw_le : ‖w‖ ≤ 1) :
-    ∃ v : valRingCp p × valRingCp p, w = Prod.map (valRingCp p).subtype (valRingCp p).subtype v :=
-  ⟨(⟨w.1, (norm_fst_le w).trans hw_le⟩, ⟨w.2, (norm_snd_le w).trans hw_le⟩), rfl⟩
+    ∃ v : PadicComplexInt p × PadicComplexInt p,
+      w = Prod.map (PadicComplexInt p).subtype (PadicComplexInt p).subtype v :=
+  ⟨(⟨w.1, PadicComplexInt.mem_iff_norm_le_one.mpr ((norm_fst_le w).trans hw_le)⟩,
+    ⟨w.2, PadicComplexInt.mem_iff_norm_le_one.mpr ((norm_snd_le w).trans hw_le)⟩), rfl⟩
 
 /-- A pair over the valuation ring of `ℂ_p` has maximum norm at most one. -/
-lemma norm_map_subtype_le_one (v : valRingCp p × valRingCp p) :
-    ‖Prod.map (valRingCp p).subtype (valRingCp p).subtype v‖ ≤ 1 :=
-  max_le (norm_coe_valRingCp_le_one v.1) (norm_coe_valRingCp_le_one v.2)
+lemma norm_map_subtype_le_one (v : PadicComplexInt p × PadicComplexInt p) :
+    ‖Prod.map (PadicComplexInt p).subtype (PadicComplexInt p).subtype v‖ ≤ 1 :=
+  max_le (norm_coe_padicComplexInt_le_one v.1) (norm_coe_padicComplexInt_le_one v.2)
 
 /-- A pair over the valuation ring of `ℂ_p` has maximum norm `1` in `ℂ_p × ℂ_p` if and only if its
 reduction to the residue field is nonzero. -/
-lemma norm_map_subtype_eq_one_iff_map_residue_ne_zero {v : valRingCp p × valRingCp p} :
-    ‖Prod.map (valRingCp p).subtype (valRingCp p).subtype v‖ = 1 ↔
-      Prod.map (residue (valRingCp p)) (residue (valRingCp p)) v ≠ 0 := by
+lemma norm_map_subtype_eq_one_iff_map_residue_ne_zero {v : PadicComplexInt p × PadicComplexInt p} :
+    ‖Prod.map (PadicComplexInt p).subtype (PadicComplexInt p).subtype v‖ = 1 ↔
+      Prod.map (residue (PadicComplexInt p)) (residue (PadicComplexInt p)) v ≠ 0 := by
   rw [Ne, map_residue_eq_zero_iff, (norm_map_subtype_le_one v).lt_iff_ne, not_not]
 
 /-- If `c ∈ ℂ_p` is integral and `c ^ 4 - 64` is a unit, the quartic forms `doublingForms c` take
 pairs of maximum norm `1` to pairs of maximum norm `1`. -/
 lemma norm_doublingForms_eq_one {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (h_disc : ‖c ^ 4 - 64‖ = 1)
     {w : ℂ_[p] × ℂ_[p]} (hw : ‖w‖ = 1) : ‖doublingForms c w‖ = 1 := by
-  lift c to valRingCp p using hc
-  have h_res : residue (valRingCp p) c ^ 4 - 64 ≠ 0 := by
-    have h_norm : ‖((c ^ 4 - 64 : valRingCp p) : ℂ_[p])‖ = 1 := by exact_mod_cast h_disc
+  lift c to (PadicComplexInt p).toSubring using PadicComplexInt.mem_iff_norm_le_one.mpr hc
+  have h_res : residue (PadicComplexInt p) c ^ 4 - 64 ≠ 0 := by
+    have h_norm : ‖((c ^ 4 - 64 : PadicComplexInt p) : ℂ_[p])‖ = 1 := by exact_mod_cast h_disc
     simpa only [map_sub, map_pow, map_ofNat] using
       mt residue_eq_zero_iff_norm_lt_one.1 h_norm.not_lt
   -- A pair of norm `1` has a nonzero reduction, which is not a common zero of the reduced forms.
   obtain ⟨v, rfl⟩ := exists_eq_map_subtype hw.le
   rw [norm_map_subtype_eq_one_iff_map_residue_ne_zero] at hw
-  rw [← Subring.subtype_apply c, ← map_doublingForms,
+  rw [← ValuationSubring.subtype_apply c, ← map_doublingForms,
     norm_map_subtype_eq_one_iff_map_residue_ne_zero, map_doublingForms]
   exact mt (eq_zero_of_doublingForms_eq_zero h_res) hw
 
@@ -338,19 +342,20 @@ lemma norm_det_eq_one_of_iterate_doublingForms {c : ℂ_[p]} (hc : ‖c‖ ≤ 1
     (hw : ‖w‖ = 1) (hw' : ‖w'‖ = 1) {j : ℕ} (h_norm : ‖(doublingForms c)^[j] w‖ = 1)
     (h_fst : ((doublingForms c)^[j] w).1 = 0) (h_snd : ((doublingForms c)^[j] w').2 = 0) :
     ‖w.1 * w'.2 - w.2 * w'.1‖ = 1 := by
-  lift c to valRingCp p using hc
+  lift c to (PadicComplexInt p).toSubring using PadicComplexInt.mem_iff_norm_le_one.mpr hc
 
-  let red : valRingCp p × valRingCp p → ResidueField (valRingCp p) × ResidueField (valRingCp p) :=
-    Prod.map (residue (valRingCp p)) (residue (valRingCp p))
+  let red : PadicComplexInt p × PadicComplexInt p →
+      ResidueField (PadicComplexInt p) × ResidueField (PadicComplexInt p) :=
+    Prod.map (residue (PadicComplexInt p)) (residue (PadicComplexInt p))
   -- Both pairs and their iterates come from pairs over the valuation ring.
   obtain ⟨v, rfl⟩ := exists_eq_map_subtype hw.le
   obtain ⟨v', rfl⟩ := exists_eq_map_subtype hw'.le
-  rw [← Subring.subtype_apply c, ← map_iterate_doublingForms] at h_norm h_fst h_snd
-  let det : valRingCp p := v.1 * v'.2 - v.2 * v'.1
+  rw [← ValuationSubring.subtype_apply c, ← map_iterate_doublingForms] at h_norm h_fst h_snd
+  let det : PadicComplexInt p := v.1 * v'.2 - v.2 * v'.1
   change ‖(det : ℂ_[p])‖ = 1
-  refine le_antisymm (norm_coe_valRingCp_le_one det) (not_lt.1 fun h_lt ↦ ?_)
+  refine le_antisymm (norm_coe_padicComplexInt_le_one det) (not_lt.1 fun h_lt ↦ ?_)
   -- If the determinant is not a unit, the reduction of `w` is a multiple of that of `w'`.
-  obtain ⟨a, ha⟩ : ∃ a : ResidueField (valRingCp p), red v = a • red v' := by
+  obtain ⟨a, ha⟩ : ∃ a : ResidueField (PadicComplexInt p), red v = a • red v' := by
     refine exists_eq_smul_of_det_eq_zero
       (norm_map_subtype_eq_one_iff_map_residue_ne_zero.1 hw') ?_
     simpa [red, det] using residue_eq_zero_iff_norm_lt_one.2 h_lt
@@ -359,7 +364,7 @@ lemma norm_det_eq_one_of_iterate_doublingForms {c : ℂ_[p]} (hc : ‖c‖ ≤ 1
     simp only [red, map_iterate_doublingForms] at ha ⊢
     rw [ha, iterate_doublingForms_smul]
   have h_zero : red ((doublingForms c)^[j] v) = 0 := by
-    simp only [Prod.map_fst, Prod.map_snd, Subring.subtype_apply, ZeroMemClass.coe_eq_zero]
+    simp only [Prod.map_fst, Prod.map_snd, ValuationSubring.subtype_apply, ZeroMemClass.coe_eq_zero]
       at h_fst h_snd
     ext
     · simp [red, h_fst]

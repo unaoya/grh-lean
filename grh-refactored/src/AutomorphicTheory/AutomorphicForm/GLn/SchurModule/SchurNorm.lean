@@ -3,6 +3,8 @@ module
 public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.WeightRepresentation
 public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
 public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalInstances
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Norm bound for Schur matrices and basic facts on the weight representations
@@ -54,7 +56,7 @@ The Hermitian forms are `SchurModule.weylNormSq` (`ξ ↦ re (ξ* G ξ)`), and `
 between the two.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 namespace AutomorphicForm.GL
 end AutomorphicForm.GL
@@ -71,6 +73,7 @@ variable {Φ : Type} [Fintype Φ] [DecidableEq Φ]
   [∀ τ : Φ, Fintype (n' τ)] [∀ τ : Φ, DecidableEq (n' τ)] {κ : Φ → ℕ → ℕ}
 
 open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
+omit [∀ τ : Φ, DecidableEq (n' τ)] in
 /-- The adjoint formula: let `w`, `z` be families of complex `n' τ × n τ` matrices, and assume
 `FitsRanks n n' κ`: at each `τ`, `#(n τ) ≤ #(n' τ)` and `κ τ h = 0` for `#(n τ) < h < #(n' τ)`. Let
 `G` and `G'` be the integer Gram matrices `weylGram` for `n` and `n'`, taken in `ℂ`, and let
@@ -82,6 +85,7 @@ lemma GL.schur_conjTranspose_weylGram_schur (hF : FitsRanks n n' κ)
     (schur κ w)ᴴ * ((weylGram n' κ).map (Int.cast : ℤ → ℂ) * schur κ z) =
       (∏ τ : Φ, ((w τ)ᴴ * z τ).det ^ schurDetExp n n' κ τ) •
         (weylGramOver * schur κ fun τ : Φ ↦ (w τ)ᴴ * z τ) := by
+  classical
   -- Apply both sides to a vector `ξ`. By `vecMul_schur_eq_iff` and `toPoly_schur` the claim becomes
   -- an identity of polynomials: substituting `zᵀ` and then the conjugate `w'` of `w` is
   -- substituting `zᵀ * w'`, which multiplies `D` by the product of determinants.
@@ -103,9 +107,10 @@ lemma GL.schur_conjTranspose_weylGram_schur (hF : FitsRanks n n' κ)
 /-- Sorting: for numbers `d a ≥ 0`, `a ∈ S`, there is a sequence `ρ 0, ρ 1, …` whose first `#S`
 terms sum to `∑ a ∈ S, d a`. Also, the product of `d` over any `A ⊆ S` is at most the product of the
 first `#A` terms. -/
-lemma exists_enum_prod_le {ι : Type*} [DecidableEq ι] (d : ι → NNReal) (S : Finset ι) :
+lemma exists_enum_prod_le {ι : Type*} (d : ι → NNReal) (S : Finset ι) :
     ∃ ρ : ℕ → NNReal,
       ∑ i ∈ range #S, ρ i = ∑ a ∈ S, d a ∧ ∀ A ⊆ S, ∏ a ∈ A, d a ≤ ∏ i ∈ range #A, ρ i := by
+  classical
   induction S using induction_on_max_value d with
     | empty => simp
     | insert a S ha h_max ih =>
@@ -194,7 +199,7 @@ lemma dotProduct_weylGram_schur_diagonal_le (d : ∀ τ : Φ, n τ → NNReal) (
   exact sum_le_sum fun T _ ↦
     mod_cast mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.2 (h_entry T)) (sq_nonneg _)
 
-omit [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (n' τ)] in
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (n' τ)] in
 /-- Count the boxes of the diagram by rows and by columns. Assume `FitsRanks n n' κ`. The exponent
 `diagramWeight (rankAt n') κ (τ, i)` is the number of columns of height `h` with
 `i < h < #(n' τ)`. For `i < #(n τ)` these are the `schurDetExp n n' κ τ` columns of height `#(n τ)`
@@ -203,6 +208,7 @@ lemma prod_pow_diagramWeight_eq (hF : FitsRanks n n' κ) (ρ : Φ → ℕ → NN
     ∏ τ : Φ, ∏ i ∈ range (rankAt n τ), ρ τ i ^ diagramWeight (rankAt n') κ (τ, i) =
       (∏ τ : Φ, (∏ i ∈ range (rankAt n τ), ρ τ i) ^ schurDetExp n n' κ τ) *
         ∏ τ : Φ, ∏ h : Fin (rankAt n τ), (∏ i ∈ range h, ρ τ i) ^ κ τ h := by
+  classical
   have h_cols : ∏ τ : Φ, ∏ h : Fin (rankAt n τ), (∏ a ∈ range h, ρ τ a) ^ κ τ h =
       ∏ τ : Φ, ∏ h ∈ range (rankAt n τ), (∏ a ∈ range (min (rankAt n τ) h), ρ τ a) ^ κ τ h := by
     simp [prod_range (n := rankAt ..)]
@@ -210,6 +216,7 @@ lemma prod_pow_diagramWeight_eq (hF : FitsRanks n n' κ) (ρ : Φ → ℕ → NN
   simp +contextual [pow_add, diagramWeight, ← prod_pow_eq_pow_sum, ite_and, prod_pow, field,
     Finsupp.single_apply, prod_comm, -mem_range, prod_mul_distrib, h_cols]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (n' τ)] in
 /-- Let `z τ` be complex `n' τ × n τ` matrices, and assume `FitsRanks n n' κ`: at each `τ`,
 `#(n τ) ≤ #(n' τ)` and `κ τ h = 0` for `#(n τ) < h < #(n' τ)`. There are numbers `ρ τ i ≥ 0` (in the
 proof, the squares of the sorted singular values of `z τ`) with two properties. (a)
@@ -226,6 +233,7 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ : Φ, Matrix (n' 
         weylNormSq (schur κ z *ᵥ ξ) ≤
           (∏ τ : Φ, ∏ i ∈ range (rankAt n τ), ρ τ i ^ diagramWeight (rankAt n') κ (τ, i)) *
             weylNormSq ξ := by
+  classical
   -- Write `zᴴ z = U D Uᴴ` with `U` unitary and `D` diagonal with entries `d ≥ 0`; the `ρ τ i` are
   -- these eigenvalues, sorted. On tensors a column of height `h` contributes at most
   -- `ρ τ 0 ⋯ ρ τ (h - 1)`.

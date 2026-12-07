@@ -13,7 +13,7 @@ Period integrals expand over rational translates and over cosets of the group fi
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups
 
 @[expose] public section
 

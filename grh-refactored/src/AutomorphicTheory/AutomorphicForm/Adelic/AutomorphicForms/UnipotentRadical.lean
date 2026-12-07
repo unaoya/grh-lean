@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
 public import AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # The mean along a unipotent radical vanishes; reduction in the radical
@@ -356,6 +357,7 @@ noncomputable def radicalElem (J T : Matrix n n R) : Matrix n n R :=
 -- In this namespace `simp` unfolds `AutomorphicForm.Reduction.radicalElem`.
 attribute [scoped simp] radicalElem
 
+omit [DecidableEq n] in
 /-- If `J` is hermitian and `aᴴ J w = 0`, then `aᴴ J w z = 0` and `wᴴ J a z = 0` for all `z`. -/
 lemma form_mul_eq_zero (hJ : Jᴴ = J) {w : Matrix n n R} (hw : aᴴ * (J * w) = 0)
     (z : Matrix n n R) : aᴴ * (J * (w * z)) = 0 ∧ wᴴ * (J * (a * z)) = 0 := by

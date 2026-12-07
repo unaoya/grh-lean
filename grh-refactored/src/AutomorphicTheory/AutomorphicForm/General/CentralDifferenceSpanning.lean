@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.ShortForms
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-!
 # Short integral forms under central differences

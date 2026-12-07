@@ -155,6 +155,8 @@ lemma sum_addChar_trace_mul (hψ : ψ.IsPrimitive) (ρ : Matrix a N R) :
   simpa [← vec_bijective.sum_comp, vec_dotProduct_vec, card_of_bijective vec_bijective]
     using sum_addChar_dotProduct hψ ρᵀ.vec
 
+omit [DecidableEq R] in
+open scoped Classical in
 /-- Fourier inversion for matrices over a finite commutative ring R with a primitive additive
 character ψ: applying the transform `Analysis.Exchange.matrixFourier` twice to f gives y ↦ f(−y) times
 the number of matrices. -/
@@ -184,6 +186,8 @@ noncomputable def matrixFourierCoefficients (ψ : AddChar R ℂ) (f : Matrix N a
     Matrix a N R → ℂ :=
   Exchange.matrixFourier ψ fun t ↦ f (-t) / card (Matrix a N R)
 
+omit [DecidableEq R] in
+open scoped Classical in
 /-- Fourier inversion expresses a function on matrices by its character coefficients. -/
 lemma sum_smul_addChar_trace_eq (hψ : ψ.IsPrimitive) (f : Matrix N a R → ℂ) :
     ∑ u : Matrix a N R, matrixFourierCoefficients ψ f u • (fun y : Matrix N a R ↦ ψ (y * u).trace) =
@@ -192,6 +196,8 @@ lemma sum_smul_addChar_trace_eq (hψ : ψ.IsPrimitive) (f : Matrix N a R → ℂ
   simpa [matrixFourierCoefficients, Exchange.matrixFourier, card_ne_zero] using
     Exchange.matrixFourier_matrixFourier hψ (fun t ↦ f (-t) / card (Matrix a N R)) y
 
+omit [DecidableEq R] in
+open scoped Classical in
 /-- The first step towards the matrix Gauss sums. Let `R` be a finite commutative ring and `χ` a
 primitive multiplicative character of `R` (`IsPrimitiveMulChar`: for no nonzero `a` is `χ` trivial
 on the units congruent to `1` modulo `a`). Let `S` be a function on square matrices over `R` with
@@ -231,6 +237,8 @@ lemma Exchange.matrixFourier_eq_inv_det_mul (hχ : IsPrimitiveMulChar χ) (S : M
     simp [χ.inv_apply, ← h_shift g⁻¹ g]
   · rw [h_zero y hy, χ⁻¹.map_nonunit (by rwa [← isUnit_iff_isUnit_det]), zero_mul]
 
+omit [DecidableEq R] in
+open scoped Classical in
 /-- The second step towards the matrix Gauss sums. Let `ψ` be primitive, `χ` primitive in the sense
 of `Analysis.Exchange.IsPrimitiveMulChar`, and `S` a function on square matrices with
 `S (g d) = χ (det g) S d` for all invertible `g`. Let `γ` be the Gauss sum of `χ ∘ det`, the
@@ -250,6 +258,8 @@ lemma Exchange.star_matrixFourier_det_mul (hψ : ψ.IsPrimitive) (hχ : IsPrimit
       rw [← funext (matrixFourier_eq_inv_det_mul hχ S hS)]
     _ = S 1 * card (Matrix a a R) := by simpa using matrixFourier_matrixFourier hψ S (-1)
 
+omit [DecidableEq R] in
+open scoped Classical in
 /-- Gauss sums of matrices over a finite ring, both steps in one statement. Let `ψ` be primitive,
 `χ` primitive in the sense of `Analysis.Exchange.IsPrimitiveMulChar`, and `S` a function on square
 matrices with `S (g d) = χ (det g) S d` for all invertible `g`. Write `Ŝ` for its Fourier transform
@@ -269,6 +279,8 @@ lemma Exchange.matrixFourier_eq_and_star_mul_eq (hψ : ψ.IsPrimitive) (hχ : Is
 noncomputable def Exchange.matrixGaussConstant (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
   matrixFourier ψ (fun u : Matrix a a R ↦ χ u.det) 1
 
+omit [DecidableEq R] in
+open scoped Classical in
 /-- The Gauss constant gives the norm and the Fourier formula of determinant-equivariant functions. -/
 lemma Exchange.matrixGaussConstant_spec (hψ : ψ.IsPrimitive)
     (hχ : IsPrimitiveMulChar χ) :

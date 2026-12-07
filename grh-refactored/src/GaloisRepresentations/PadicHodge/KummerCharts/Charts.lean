@@ -1,5 +1,8 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfAdicCompleteness
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import GaloisRepresentations.PadicHodge.PeriodRings.DeRhamPeriods
 
 /-!
@@ -872,7 +875,7 @@ lemma eventually_exists_coeff_eq_of_fixed {y : OFlat}
   obtain ⟨α, hα⟩ : ∃ α : c.S, (thetaPhiInv n α.val : ℂ_[p]) = a • (1 : ℂ_[p]) :=
     (c.thetaPhiInvS n).range.smul_mem (one_mem _) a
   -- `x = t - (t - x)` is integral, so the value `a` of `α` divides the value `a • x` of `s`.
-  let x_int : OC := t - ⟨(t : ℂ_[p]) - x, mem_valRingCp.mpr (x_near.trans norm_p_lt_one).le⟩
+  let x_int : OC := t - ⟨(t : ℂ_[p]) - x, PadicComplexInt.mem_iff_norm_le_one.mpr (x_near.trans norm_p_lt_one).le⟩
   have hx_int : (x_int : ℂ_[p]) = x := by simp [x_int]
   have dvd : thetaPhiInv n α.val ∣ thetaPhiInv n s.val := by
     refine ⟨x_int, Subtype.ext ?_⟩
@@ -891,7 +894,7 @@ lemma eventually_exists_coeff_eq_of_fixed {y : OFlat}
     rw [← algebraMap_smul ℚ_[p] a, ← algebraMap_smul ℚ_[p] a] at h_smul
     exact smul_right_injective ℂ_[p] (by simpa using ne_zero ha) h_smul
   have congr_p : ↑p ∣ t - thetaPhiInv n s'.val := by
-    rw [valRingCp.dvd_iff_norm_le, AddSubgroupClass.coe_sub, ← h_x_eq]
+    rw [PadicComplexInt.dvd_iff_norm_le, AddSubgroupClass.coe_sub, ← h_x_eq]
     exact x_near.le
   -- Modulo `p`, `thetaPhiInv N [y]` reads off `y.coeff N` (`mk_thetaPhiInv_eq_coeff`).
   exact ⟨s', by simpa [t, mk_thetaPhiInv_eq_coeff] using mk_span_eq_iff_dvd_sub.mpr congr_p⟩

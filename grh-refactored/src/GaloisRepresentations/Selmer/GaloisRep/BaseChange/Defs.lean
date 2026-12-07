@@ -1,7 +1,9 @@
 module
 
 public import Representations.UnitaryGroups.Adelic.Unitary.GaloisAction
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 public import Foundations.LinearAlgebra.General.Groups.TwistedNorm
 public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.ParahoricStructure
 

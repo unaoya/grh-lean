@@ -1,5 +1,8 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceCoordinateVolumes
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge
 public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealShellDepth
 
 /-!
@@ -15,7 +18,7 @@ Source: new. Summation of the shell estimates at a real place in the Poincaré m
 for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -110,8 +113,9 @@ lemma formConst_mul_lintegral_le [Nonempty I]
 /-- Remote positions. Let `F` be a cut Bessel function and `p`, `q` heads of length `j ≤ ϱ` for the
 gauge of size `L ≥ ρ`. Let `1 ≤ t`. Integrate the majorant `formMajorant` over the positions `x`
 that are not in `positionBall` at the scale `t L ^ (11 n)`, meaning some entry of `x - 1` has
-modulus above that scale to the power `99 n`. This integral, times `formConst` and `headDensity`, is
-at most `scaledVolumeRatio * L ^ (10 ^ 9 n ^ 4) * ρ ^ (24 k) * t ^ (10 ^ 8 n ^ 4) / t ^ s`. -/
+modulus above that scale to the power `relativePositionSizeExponent 𝔰`. This integral, times
+`formConst` and `headDensity`, is at most
+`scaledVolumeRatio * L ^ (10 ^ 9 n ^ 4) * ρ ^ (24 k) * t ^ (10 ^ 8 n ^ 4) / t ^ s`. -/
 lemma formConst_mul_setLIntegral_compl_positionBall_le [Nonempty I]
     (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤ 𝔰.ϱ)
     {hL : ρ ≤ L} (hp : (hF.gauge hL).IsHead j p) (hq : (hF.gauge hL).IsHead j q) (ht : 1 ≤ t) :

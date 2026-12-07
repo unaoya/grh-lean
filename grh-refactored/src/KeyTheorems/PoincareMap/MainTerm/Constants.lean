@@ -3,6 +3,7 @@ module
 public import KeyTheorems.PoincareMap.MainTerm.SiegelStep.Gram
 public import KeyTheorems.PoincareMap.MainTerm.GlobalSieve
 public import NumberTheory.NumberFields.General.NumberTheory.RootDiscriminant
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Constants in the main-term bound
@@ -14,7 +15,7 @@ The sieve constants and the constants from the Siegel estimate give the main-ter
 Source: new. Constants of the main-term bound of the Poincaré map estimate, set up for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 /-- With `f` the number of infinite places, the factor `(1 + S.b⁻¹ ^ 10) ^ f` of the sieve is at
 most `1 + S.b⁻¹ ^ 9`, because `f ≤ S.b / 1000` by the hypothesis `S.HasLevelAndSizeBounds`. -/
-lemma one_add_inv_pow_ten_pow_le [S.HasLevelAndSizeBounds] :
+lemma one_add_inv_pow_ten_pow_le :
     (1 + S.b⁻¹ ^ 10) ^ Core.numInfPlaces E ≤ 1 + S.b⁻¹ ^ 9 := by
   have hb_one : 1 ≤ S.b := le_trans (by norm_num) S.thousand_le_b
   set u : ℝ := S.b⁻¹ ^ 9 / 1000 with hu_def
@@ -69,12 +70,12 @@ lemma one_add_pow_six_mul_add_pow_ten_le_one_add_pow_four {u : ℝ} (hu : 0 ≤ 
     _ ≤ 1 + s * (5 + 7 * 1 + 4 * 1 ^ 2 + 1 ^ 3) := by gcongr
     _ ≤ 1 + u ^ 4 := by linarith
 
-/-- Assume `S.HasLevelAndSizeBounds` and `𝔰.k = kPred + 1`. The product of the Poisson summation constants
+/-- Assume `𝔰.k = kPred + 1`. The product of the Poisson summation constants
 `S.poissonConst i` over `i < 𝔰.n` is `S.frameScaleProductOverBesselCard kPred ^ 2` times
 `volÔ E ^ 𝔰.n (dim / Λ) ^ 2 / c_G ^ f`, where `dim = Fintype.card S.BesselCoord` is the number of
 Bessel coordinates, `Λ = S.frameScaleProd`, `c_G = 𝔰.openCellConst` and `f` is the number of
 infinite places. -/
-lemma prod_poissonConst_eq [S.HasLevelAndSizeBounds] {kPred : ℕ} (hk : 𝔰.k = kPred + 1) :
+lemma prod_poissonConst_eq {kPred : ℕ} (hk : 𝔰.k = kPred + 1) :
     ∏ i ∈ Finset.range 𝔰.n, S.poissonConst i =
       S.frameScaleProductOverBesselCard kPred ^ 2 *
         (volÔ E ^ 𝔰.n * (Fintype.card S.BesselCoord / S.frameScaleProd) ^ 2 /
@@ -281,7 +282,7 @@ lemma sieve_constant_le [S.HasLevelAndSizeBounds] {kPred numSieved : ℕ} (hk : 
     _ = _ := by ring
 
 /-- The square of the normalising constant is positive. -/
-lemma frameScaleProductOverBesselCard_sq_pos [S.HasLevelAndSizeBounds] (kPred : ℕ) :
+lemma frameScaleProductOverBesselCard_sq_pos (kPred : ℕ) :
     0 < S.frameScaleProductOverBesselCard kPred ^ 2 := by
   have h_prod : 0 < ∏ v : NumberField.InfinitePlace E,
       √𝔰.openCellConst * ∏ a : Fin 𝔰.n, S.frameScaleSq v a ^ (kPred + 2 * a.rev) :=

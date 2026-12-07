@@ -78,6 +78,7 @@ private theorem lineColumnFourier_right_mul
   refine sum_congr rfl fun v _ ↦ ?_
   rw [mul_left_comm, h_right y k v]
 
+omit [DecidableEq hi] in
 /-- Left-invertible support and right equivariance give a match for a Fourier row of the old data. -/
 theorem areMatched_matchOf_lineColumnFourier
     (split : ValuationPairOps (⊤ : Subring R)) (ε : lo ⊕ hi ≃ W ⊕ B)

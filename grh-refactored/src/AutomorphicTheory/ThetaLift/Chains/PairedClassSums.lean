@@ -28,7 +28,7 @@ namespace ThetaLift
 
 open TensorChain
 
-variable {E : Type} [Field E] [CMType E] [WeilData E]
+variable {E : Type} [Field E] [CMType E]
   {n S : Bool → ℕ → Type} [∀ b j, Fintype (n b j)] [∀ b j, DecidableEq (n b j)]
   [∀ b j, AddCommGroup (S b j)] [∀ b j, Module ℂ (S b j)]
   {κ : Bool → InfinitePlace E → ℕ → ℕ}

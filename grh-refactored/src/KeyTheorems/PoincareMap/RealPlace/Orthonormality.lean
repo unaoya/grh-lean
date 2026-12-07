@@ -3,6 +3,8 @@ module
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.SchurBound
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Normalisation of a Bessel function and of its cut
@@ -39,7 +41,7 @@ proof.
 See `KeyTheorems.PoincareMap.RealPlace.CutTailBound` for related work.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

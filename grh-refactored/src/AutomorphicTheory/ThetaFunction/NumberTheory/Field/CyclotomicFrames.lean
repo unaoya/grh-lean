@@ -209,7 +209,7 @@ end Families
 
 open NumberFields.QuadField in
 /-- Rational part of an imaginary quadratic number, as half its field trace. -/
-noncomputable def _root_.NumberFields.QuadField.rationalPart {d : ℕ} [PrimeSevenModEight d] (a : QuadField d) : ℚ :=
+noncomputable def _root_.NumberFields.QuadField.rationalPart {d : ℕ} (a : QuadField d) : ℚ :=
   Algebra.trace ℚ (QuadField d) a / 2
 
 open NumberFields.QuadField in

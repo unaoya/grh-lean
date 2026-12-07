@@ -1,6 +1,11 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.ChernClasses.ChernClass
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.ProjectiveLineFormula
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.SliceCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TorsionTheories
 
 /-!
 # Naturality of the projective line formula

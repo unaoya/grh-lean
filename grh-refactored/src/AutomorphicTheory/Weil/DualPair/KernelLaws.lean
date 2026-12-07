@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.DualPair.FiniteAction
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
 
 /-!
 # Theta kernels of unitary pairs modulo an ideal: formal laws and seesaw identities
@@ -213,7 +214,7 @@ lemma modKernel_mul_stdLevel_right (k : stdLevel E n') (Ψ : Matrix n' n 𝔪.Re
   simp
 
 open NumberFields.Modulus in
-omit [DecidableEq n] [DecidableEq n₁] [DecidableEq n₂] [WeilData E] in
+omit [Fintype n] [Fintype n₁] [Fintype n₂] [DecidableEq n] [DecidableEq n₁] [DecidableEq n₂] [WeilData E] in
 /-- Along a splitting `e` of the coordinates, the lift `liftFn` to finite adelic vectors (Φ of the
 reduction mod 𝔪 of the components at the places dividing 𝔪 if these are integral, 0 otherwise) of a
 product of functions modulo `𝔪` of the two blocks is the product of their lifts. -/
@@ -221,6 +222,7 @@ lemma _root_.NumberFields.Modulus.liftFn_mul_blocks (e : n₁ ⊕ n₂ ≃ n) (�
     (Φ₂ : (n₂ → 𝔪.ResidueRing) → ℂ) :
     𝔪.liftFn (fun y : n → 𝔪.ResidueRing ↦ Φ₁ (y ∘ e ∘ Sum.inl) * Φ₂ (y ∘ e ∘ Sum.inr)) =
       fun x : n → 𝔸f E ↦ 𝔪.liftFn Φ₁ (x ∘ e ∘ Sum.inl) * 𝔪.liftFn Φ₂ (x ∘ e ∘ Sum.inr) := by
+  classical
   funext x
   -- `x` is integral at `𝔪.places` exactly when both blocks are
   have h_int : (∀ i : n, idem 𝔪.places * x i ∈ Ô E) ↔

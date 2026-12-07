@@ -2,9 +2,21 @@ module
 
 public import GaloisRepresentations.Existence.General.Geometry.SmoothnessCriterion
 public import GaloisRepresentations.Existence.Shimura.Deformation.TangentBound
-public import GaloisRepresentations.Existence.Shimura.GoodReduction.MultiplicativeNorm
+public import GaloisRepresentations.Existence.Shimura.GoodReduction.ThetaTorusGoodReduction
 public import GaloisRepresentations.Existence.Shimura.IntegralModel.BallImmersion
 public import GaloisRepresentations.Existence.Shimura.IntegralModel.FamilyFromPoints
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELThetaTori
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.ThetaCoordinateValuations
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.TorsionLattices
+public import GaloisRepresentations.Existence.Shimura.IntegralModel.DensePointGeometry
+public import GaloisRepresentations.Existence.Shimura.IntegralModel.RiemannRelationsFromPoints
+public import GaloisRepresentations.Existence.Shimura.IntegralModel.ArcModelRigidity
+public import GaloisRepresentations.Existence.Shimura.IntegralModel.UniversalFamily
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
+public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.AnalyticThetaFamilies
+public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.BallModel
 
 /-!
 # Existence of a universal theta family over a smooth projective base

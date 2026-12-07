@@ -4,6 +4,7 @@ public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.ShintaniLift
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.IwahoriCompatibility
 public import Representations.FiniteGL.Green.TauFunctions
 public import GaloisRepresentations.Selmer.GaloisRep.QuadraticDescent.GrunwaldSteps
+public import Representations.FiniteGL.Green.HallAlgebra
 
 /-!
 # Tame exponents of inertia and local-global compatibility for labelled forms

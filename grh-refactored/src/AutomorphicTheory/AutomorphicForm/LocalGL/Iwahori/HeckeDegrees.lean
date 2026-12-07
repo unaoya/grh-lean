@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.QuadraticRelation
 public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
+public import Foundations.Analysis.General.Measure.HaarModulus
+public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-!
 # Iwahori degrees, partial Hecke sums and Satake's formula
@@ -44,7 +46,7 @@ Notions from other files:
 Known; see `AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.SphericalExponents` for sources.
 -/
 
-open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -69,9 +71,15 @@ attribute [local simp] WithZero.exp_neg
 
 /-- The product of `‖t j / t i‖` over the pairs `i < j`. For dominant `t` it is the number of
 cosets in `K0 t K0 / K0`, the factor in `AutomorphicForm.heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul`. -/
-@[simp]
 def iwahoriDegree (t : Fin N → (LocField w)ˣ) : ℂ :=
   ∏ p : Fin N × Fin N with p.1 < p.2, ‖(t p.2 / t p.1).1‖
+
+@[simp]
+lemma iwahoriDegree_eq_div (t : Fin N → (LocField w)ˣ) :
+    iwahoriDegree t =
+      (∏ p : Fin N × Fin N with p.1 < p.2, (‖(t p.2).val‖ : ℂ)) /
+        ∏ p : Fin N × Fin N with p.1 < p.2, (‖(t p.1).val‖ : ℂ) := by
+  simp [iwahoriDegree, Finset.prod_div_distrib]
 
 /-- Multiplying on the left by an upper unitriangular `u` keeps the difference of the entries
 `(i, l)` of two matrices whose columns `l` agree below row `i`. -/
@@ -217,7 +225,8 @@ over `i < j`, the number of cosets in `K t K / K`. -/
     -- `𝒪 / (a)` has `‖a‖⁻¹` elements.
     rw [Nat.card_pi, Nat.cast_prod]
     -- `↓` makes both rewrites fire before their subterms are simplified.
-    simp [↓genIndex_eq_inv_norm, ↓← genIndex_eq_card (isOpen_integer _) (isCompact_LocInt _),
+    simp [iwahoriDegree, -iwahoriDegree_eq_div, ↓genIndex_eq_inv_norm,
+      ↓← genIndex_eq_card (isOpen_integer _) (isCompact_LocInt _),
       prod_subtype _ mem_filter_univ]
   have h_card_ne : Nat.card C ≠ 0 := by
     have h_degree_ne : iwahoriDegree t ≠ 0 := by simp [prod_eq_zero_iff]
@@ -261,7 +270,8 @@ lemma heckeCoset_mulSingle_zero_eq (hϖ : v ϖ.val = exp (-1)) {x : V} [IsSmooth
     simp +decide [t, dominantTorus, Monotone, hϖ, Fin.forall_fin_succ]
   -- Only the pairs `(0, j)` with `0 < j` contribute to the degree, each the factor `‖ϖ⁻¹‖ = q`.
   have h_deg : iwahoriDegree t = (w.q : ℂ) ^ n := by
-    simp +decide [t, hϖ, norm_locField_eq_q_zpow, prod_filter, Fintype.prod_prod_type,
+    simp +decide [iwahoriDegree, -iwahoriDegree_eq_div, t, hϖ, norm_locField_eq_q_zpow,
+      prod_filter, Fintype.prod_prod_type,
       Fin.prod_univ_succ]
   refine ⟨h_dom, ?_⟩
   rw [heckeCoset, heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul h_dom hx, h_deg,

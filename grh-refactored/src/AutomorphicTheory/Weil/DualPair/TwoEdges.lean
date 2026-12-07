@@ -3,6 +3,7 @@ module
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.Weil.DualPair.Flip
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
 
 /-!
 # Two edges V → V′ → V″ joined into one datum of the pair (V′, V⁻ ⊕ V″)

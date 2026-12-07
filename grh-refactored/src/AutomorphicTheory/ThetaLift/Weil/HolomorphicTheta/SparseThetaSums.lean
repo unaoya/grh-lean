@@ -9,6 +9,8 @@ public import AutomorphicTheory.Weil.Fock.OscillatorPair
 public import Foundations.Analysis.General.Analysis.PackingAndSobolev
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 ## First minimum of Hom(S, T) and sparse theta sums

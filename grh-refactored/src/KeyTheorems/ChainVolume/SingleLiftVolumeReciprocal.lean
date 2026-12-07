@@ -43,7 +43,7 @@ reciprocal, since the remaining ratios at that twist equal one. -/
 lemma normalizedLiftVolumeReciprocal_one_eq
     {E X V A B : Type} [Field E] [CMType E] [Fintype A]
     [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]
-    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (u : X →ₗ[ℂ] V) (T : End ℂ V) (M : Set (FinPlace E)) (H : LiftHeckeFactors E A B)
     (h_lower : ∀ i ∈ H.lower, (H.pair i).1⁻¹.L M (H.pair i).2 ≠ 0) :
     normalizedLiftVolumeReciprocal u T 1 M ∅ H =
@@ -72,13 +72,5 @@ lemma normalizedLiftVolumeReciprocal_one_ne_zero
   rw [normalizedLiftVolumeReciprocal_one_eq u T M H h_lower]
   exact mul_ne_zero (MatrixAlgebra.det_compressToRange_ne_zero_of_inner_ne_zero u h_inj T h_inner)
     (pow_ne_zero _ (pow_ne_zero _ (prod_ne_zero_iff.2 fun i _ ↦ h_main i)))
-
-
-/-- The archimedean comparison allowance for the specified places, steps and height.
-One carrier allowance bounds the carrier contribution, another bounds the squared gluing
-scale, and the third bounds the remaining gluing and frame terms together. -/
-noncomputable abbrev comparisonOperatorArchLogBound
-    (infinitePlaces steps : ℕ) (height logHeight : ℝ) : ℝ :=
-  3 * carrierArchLogBound infinitePlaces steps height logHeight
 
 end ThetaLift

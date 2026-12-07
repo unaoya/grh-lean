@@ -32,7 +32,7 @@ namespace ThetaLift
 `terminal S true` at `point g` using `branchingPairingBilin σ`.
 Take the class integral at level `K` and sum the results with weights `Ψ S`. -/
 def branchingClassPeriod {E α : Type} [Field E] [CMType E] {n : Bool → Type}
-    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)] [Nonempty (n false)]
+    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)]
     {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
     {e : Bool → NumberField.InfinitePlace E → ℤ}
     {l : NumberField.InfinitePlace E → n false → ℤ}
@@ -55,7 +55,7 @@ class period with `point h = U.block σ (h, u)`, multiplied by
 `C g * scale false * scale true / stdLevelIndex K`. -/
 lemma sum_integral_eq_mul_branchingClassPeriod
     {E X : Type} [Field E] [CMType E] {n : Bool → Type}
-    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)] [Nonempty (n false)]
+    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)]
     {s : ∀ z, n z → ℤˣ} {r : Unit → ℤˣ} {σ : n false ⊕ Unit ≃ n true}
     {hσ : (s false ⊕ᵥ r) ∘ σ.symm = s true}
     {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}

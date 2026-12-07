@@ -2,6 +2,9 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.Hodge.CupProduct
 public import GaloisRepresentations.Existence.General.Geometry.EtaleCharts
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
 
 /-!
 # Hodge cohomology on algebras with free modules; universal points of charts

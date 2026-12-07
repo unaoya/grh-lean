@@ -1,6 +1,8 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.Places.FrameDepth
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FiniteHeadGauges
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Small stable products at a finite place
@@ -97,7 +99,8 @@ lemma smallStableProductIndex_spec {F : PlaceData ι T (m + 1)} {j : ℕ} {σ : 
 subgroup of level `g` and the group of integral points, let `n = 𝔰.n`, and let `Γ` be the gauge of
 scale `α`, in which size 1 means that `α` times the element lies in `integers` and
 `Γ.loss = 2 / modulus α`. Let `c` divide every common denominator in `integers` of the entries of
-`(x - 1) / g`, let `σ < 1` satisfy `modulus c * Γ.loss ^ (10 n · 99 n) ≤ σ ^ (400 n²)`, let `p`, `q`
+`(x - 1) / g`, let `σ < 1` satisfy
+`modulus c * Γ.loss ^ (10 * n * relativePositionSizeExponent 𝔰) ≤ σ ^ (400 n²)`, let `p`, `q`
 be heads of length `j ≤ ϱ` for `Γ`, and let `g⁻¹` have size 1 if `j ≠ 0`. Suppose that the Bessel
 vectors of `Z` at `y` and `y * x` are not orthogonal and that these two points, moved back by the
 Weyl elements `weylElem j p` and `weylElem j q`, are near at `j`. Then for some `i ≥ j` the set
@@ -108,7 +111,8 @@ theorem smallStableProductIndices_nonempty {F : PlaceData ι T (m + 1)} [h : IsL
     {α : Aˣ} {hα_mem : α.val ∈ integers} {hα_star : star α.val = α.val}
     (hΓ : Γ = h.gauge α hα_mem hα_star) (hp_head : Γ.IsHead j p) (hq_head : Γ.IsHead j q)
     (hg_size : j ≠ 0 → F.levelUnit⁻¹.val ∈ Γ.ofSize 1) {c : Aˣ} {σ : ℝ≥0∞} (hσ_lt : σ < 1)
-    (hσ_bound : P.modulus c * Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) ≤ σ ^ (400 * 𝔰.n ^ 2))
+    (hσ_bound : P.modulus c * Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰) ≤
+      σ ^ (400 * 𝔰.n ^ 2))
     (h_den : ∀ ε : A, ε ∈ integers →
       (∀ i k : 𝔰.BesselIndex, ε * (F.levelUnit⁻¹.val • (x.val.val - 1)) i k ∈ integers) →
         c⁻¹.val * ε ∈ integers)
@@ -130,7 +134,8 @@ theorem smallStableProductIndices_nonempty {F : PlaceData ι T (m + 1)} [h : IsL
   set C := selfAdjointCommonMultiple j d
   obtain ⟨hC, hC_star, hC_div, hC_md⟩ := spec
   -- In the gauge of scale `α ^ (10 * 𝔰.n) * C` every `(d i)⁻¹`, `j ≤ i`, has size 1, so by
-  -- `Gauge.hasMatrixSize_sub_one_of_stableProducts` the matrix `(x - 1) / g` has size `99 * 𝔰.n`.
+  -- `Gauge.hasMatrixSize_sub_one_of_stableProducts` the matrix
+  -- `(x - 1) / g` has size `relativePositionSizeExponent 𝔰`.
   have h_scale : (α ^ (10 * 𝔰.n) * C).val ∈ integers := mul_mem (pow_mem hα_mem _) hC
   let Γ' : Gauge F :=
     h.gauge (α ^ (10 * 𝔰.n) * C) h_scale (by simp [hα_star, hC_star, mul_comm])
@@ -140,32 +145,37 @@ theorem smallStableProductIndices_nonempty {F : PlaceData ι T (m + 1)} [h : IsL
     simpa [Γ', mul_left_comm C.val, mul_assoc] using mul_mem hC hb_int
   have hd_inv (i : Fin 𝔰.ϱ) (hi : j ≤ i) : (d i)⁻¹.val ∈ Γ'.ofSize 1 := by
     simpa [Γ', mul_assoc, div_eq_mul_inv] using mul_mem (pow_mem hα_mem _) (hC_div i hi)
-  have h_size : Γ'.HasMatrixSize (99 * 𝔰.n) (F.levelUnit⁻¹.val • (x.val.val - 1)) :=
+  have h_size : Γ'.HasMatrixSize (relativePositionSizeExponent 𝔰)
+      (F.levelUnit⁻¹.val • (x.val.val - 1)) :=
     Γ'.hasMatrixSize_sub_one_of_stableProducts Γ hj hp_head hq_head hg_size (fun _ ↦ h_subset)
       (exists_mem_boxSet_hasMatrixSize_of_inner_ne_zero Z h_pair) hp_near hq_near
       fun i hi ↦ ⟨d i, hd_mem i, hd_inv i hi⟩
   -- That power of the scale is then a common denominator, so `c` divides it.
   have h_entries (i k : 𝔰.BesselIndex) :
-      (α ^ (10 * 𝔰.n) * C).val ^ (99 * 𝔰.n) * (F.levelUnit⁻¹.val • (x.val.val - 1)) i k ∈
+      (α ^ (10 * 𝔰.n) * C).val ^ (relativePositionSizeExponent 𝔰) *
+        (F.levelUnit⁻¹.val • (x.val.val - 1)) i k ∈
         integers :=
     h_size i k
-  have h_dvd : c⁻¹.val * (α ^ (10 * 𝔰.n) * C).val ^ (99 * 𝔰.n) ∈ integers :=
+  have h_dvd : c⁻¹.val * (α ^ (10 * 𝔰.n) * C).val ^ (relativePositionSizeExponent 𝔰) ∈ integers :=
     h_den _ (pow_mem h_scale _) h_entries
-  have h_md : P.modulus (c⁻¹ * C ^ (99 * 𝔰.n)).val ≤ Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) := by
+  have h_md : P.modulus (c⁻¹ * C ^ (relativePositionSizeExponent 𝔰)).val ≤
+      Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰) := by
     refine Γ.modulus_le _ _ ?_
     simpa [hΓ, ← pow_mul, mul_left_comm c⁻¹.val, mul_pow] using h_dvd
   -- One more power of σ gives the strict comparison because σ < 1.
-  have h_depth_exp : (4 * 𝔰.n) * (99 * 𝔰.n) + 1 ≤ 400 * 𝔰.n ^ 2 := by
+  have h_depth_exp : (4 * 𝔰.n) * relativePositionSizeExponent 𝔰 + 1 ≤ 400 * 𝔰.n ^ 2 := by
     have hn : 1 ≤ 𝔰.n := Nat.succ_pos _
     have hn_sq : 1 ≤ 𝔰.n ^ 2 := one_le_pow₀ hn
-    nlinarith only [hn_sq]
-  let X : ℝ≥0∞ := P.modulus (C ^ (99 * 𝔰.n)).val
+    have h_mul := Nat.mul_le_mul_left (4 * 𝔰.n) (relativePositionSizeExponent_le 𝔰)
+    nlinarith only [hn_sq, h_mul]
+  let X : ℝ≥0∞ := P.modulus (C ^ (relativePositionSizeExponent 𝔰)).val
   have hX_zero : X ≠ 0 := by simp [X]
   have hX_top : X ≠ ∞ := by simp [X]
   have hX_lt : X < X :=
-    calc X = P.modulus c * P.modulus (c⁻¹ * C ^ (99 * 𝔰.n)).val := by simp [X, ← map_mul]
+    calc X = P.modulus c * P.modulus (c⁻¹ * C ^ (relativePositionSizeExponent 𝔰)).val := by
+          simp [X, ← map_mul]
       _ ≤ σ ^ (400 * 𝔰.n ^ 2) := by grw [h_md, hσ_bound]
-      _ ≤ σ * (σ ^ (4 * 𝔰.n)) ^ (99 * 𝔰.n) := by
+      _ ≤ σ * (σ ^ (4 * 𝔰.n)) ^ (relativePositionSizeExponent 𝔰) := by
         simpa only [← pow_mul, ← pow_succ'] using
           pow_le_pow_right_of_le_one' hσ_lt.le h_depth_exp
       _ ≤ σ * X := by grw [hC_md, ← map_pow, ← C.val_pow_eq_pow_val]

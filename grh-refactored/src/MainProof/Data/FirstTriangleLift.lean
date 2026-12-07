@@ -48,7 +48,6 @@ open ThetaLift.Rows
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -145,7 +144,7 @@ lemma gridChar_tamePart_eq_one_off_triangleModulus {P : Parameters} (D : Admissi
 lemma triangle_downBlock_separation {P : Parameters} (D : AdmissibleData P) (z : Bool) {n : ℕ} (hn : n < D.m) :
     500 * (card (GridNodeIndex D.RowIndex D.t z 0 n) +
       card (GridNodeIndex D.RowIndex D.t z 0 (n + 1))) ^ 3 ≤ 2 * D.halfGap - D.t - 2 := by
-  simpa only [gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
+  simpa only [AdmissibleData.TowerRanks.gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
     D.mul_card_gridIndex_add_pow_three_le (z := z) (j := n) (j' := n + 1)
       D.m.zero_le (by omega) D.m.zero_le (by omega)
 

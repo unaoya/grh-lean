@@ -1,6 +1,10 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Fiber measures of the standard form, and the top quadric by its last entry

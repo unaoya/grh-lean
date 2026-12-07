@@ -6,7 +6,6 @@ public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPla
 public import KeyTheorems.ChainVolume.ComparisonOperators.ThetaKernelIsolation
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData

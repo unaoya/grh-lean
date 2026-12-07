@@ -13,6 +13,7 @@ public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.HarishChandra.SignedBasisNumber
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Class sums for the carrier form

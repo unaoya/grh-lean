@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence
 public import AutomorphicTheory.ThetaLift.Weil.Periods.ConstantTerm
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # One step of the seesaw unfolding of the theta integral over the Bessel group
@@ -109,6 +110,7 @@ section
 
 omit [WeilData E]
 
+omit [Fintype X] in
 /-- The substitution `w ↦ δ w γ⁻¹` keeps the maps of degree `≥ 0`. -/
 lemma nonnegMaps_le_comap_ratSubst (p : Y.ratBessel × V'.ratParabolic d) :
     Y.nonnegMaps d ≤ (Y.nonnegMaps d).comap (ratSubst p) := fun w hw ↦ by
@@ -126,13 +128,14 @@ noncomputable instance :
   one_smul := by simp [forall_mk, HSMul.hSMul, ratSubst]
   mul_smul := by simp [forall_mk, HSMul.hSMul, ratSubst, Matrix.mul_assoc]
 
+omit [Fintype X] in
 /-- The chosen representative of `(γ, δ) • w` lies in the class of `δ w γ⁻¹`, formed with the
 chosen representative of `w`. -/
 lemma mk_out_smul (p : Y.ratBessel × V'.ratParabolic d) (w : ratMatrices E ι' ι ⧸ Y.nonnegMaps d) :
     ((p • w).out : ratMatrices E ι' ι ⧸ Y.nonnegMaps d) = ratSubst p w.out :=
   (p • w).out_eq'.trans (congrArg _ w.out_eq'.symm)
 
-omit [Fintype X'] in
+omit [Fintype X'] [Fintype X] in
 /-- If `d ≤ Y'.gradeOf ⊔ 0`, the class `(γ, δ) • w` agrees with `T = Y.stringMap Y'` exactly if
 `δ w γ⁻¹` does. -/
 lemma agreesWithStringMap_out_smul (hd_le : d ≤ Y'.gradeOf ⊔ 0)
@@ -151,6 +154,7 @@ noncomputable def classTerm (w : ratMatrices E ι' ι ⧸ Y.nonnegMaps d) (h : G
     (r : Y.besselGroup) : ℂ :=
   W r * Y.constTerm d (twistedPairWeil α (r.1, h) Φ) w.out
 
+omit [Fintype X] [Fintype X'] in
 /-- For `W` equivariant and `d` odd, the term of a class is jointly continuous in `(h, r)`. -/
 lemma continuous_classTerm (hW : Y.IsEquivariant W)
     (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) (w : ratMatrices E ι' ι ⧸ Y.nonnegMaps d) :
@@ -162,6 +166,7 @@ lemma continuous_classTerm (hW : Y.IsEquivariant W)
   simp only [constTerm_eq_theta_zeroTerm D h_frame]
   fun_prop
 
+omit [Fintype X] [Fintype X'] in
 /-- For `W` equivariant and `d` odd, rational pairs permute the terms: the term of `(γ, δ) • w` at
 `(δ h, γ r)` is the term of `w` at `(h, r)`. -/
 lemma classTerm_smul (hW : Y.IsEquivariant W)
@@ -174,6 +179,7 @@ lemma classTerm_smul (hW : Y.IsEquivariant W)
   simp [classTerm, ratSubst, constTerm_mul_of_mem_ratBessel hd γ.2 δ.2, Matrix.mul_assoc,
     ← map_mul, ← (V'.ratCoordMatrix _⁻¹).mul_assoc]
 
+omit [Fintype X'] [Fintype X] in
 /-- Let `W` on the Bessel group of `Y` be equivariant (`UnitaryGroups.Grading.IsEquivariant`) and let the
 weights `d` be odd under `Y'.stringReversal`. The sum of the norms of the terms
 `classTerm α Φ W w h r` over any set `S` of classes of rational maps is at most a constant times the
@@ -215,6 +221,7 @@ lemma exists_tsum_enorm_classTerm_le (hW : Y.IsEquivariant W)
     _ ≤ b * (‖ρ‖ₑ * a) := by grw [ρ.le_opENorm, Ψ_le]
     _ = ‖ρ‖ₑ * (b * a : NNReal) := by rw [ENNReal.coe_mul, mul_left_comm]
 
+omit [Fintype X'] [Fintype X] in
 /-- For `W` equivariant and `d` odd, the sum of the norms of the terms has finite integral for
 `Y.besselMeasure`. -/
 lemma lintegral_tsum_enorm_classTerm_lt_top (hW : Y.IsEquivariant W)
@@ -224,6 +231,7 @@ lemma lintegral_tsum_enorm_classTerm_lt_top (hW : Y.IsEquivariant W)
   obtain ⟨a, ha⟩ := exists_tsum_enorm_classTerm_le Y' α Φ hW hd
   exact IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal Y.besselMeasure ⟨_, ha h 1 S⟩
 
+omit [Fintype X'] [Fintype X] in
 /-- For `W` equivariant and `d` odd, the terms can be integrated one by one: their integrals add up
 to the integral of the sum. -/
 lemma hasSum_integral_classTerm (hW : Y.IsEquivariant W)
@@ -236,6 +244,7 @@ lemma hasSum_integral_classTerm (hW : Y.IsEquivariant W)
   exact hasSum_integral_of_lintegral_tsum_lt_top
     (lintegral_tsum_enorm_classTerm_lt_top Y' α Φ hW hd h S)
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `W` be equivariant and `d` odd. If the chosen representative of `w` does not survive
 (`UnitaryGroups.Grading.Survives`), left translation by some `u` multiplies the term of `w` by a constant
 `c ≠ 1` of modulus one. -/
@@ -255,6 +264,7 @@ lemma exists_classTerm_mul_eq_of_not_survives (hW : Y.IsEquivariant W)
   exact ⟨u', _, by simp [Heisenberg.norm_eq_one], div_ne_one_of_ne phase_ne,
     fun r ↦ hW.unipotent_mul_constTerm hd (u := u') u_deg wu_deg r h⟩
 
+omit [Fintype X'] [Fintype X] in
 /-- Let `W` on `Y.besselGroup` be equivariant (`UnitaryGroups.Grading.IsEquivariant`) and let `d` be odd under
 `Y'.stringReversal`. Let `S` be a set of classes of rational matrices modulo `Y.nonnegMaps d` that
 is stable under `Y.ratBessel` and such that no chosen representative survives
@@ -302,6 +312,7 @@ lemma integral_tsum_classTerm_eq_zero (hW : Y.IsEquivariant W)
     (Quot.mk (orbitRel Y.ratBessel Z))).tsum_eq]
   exact (tsum_congr orbit_zero).trans tsum_zero
 
+omit [Fintype X'] [Fintype X] in
 /-- Let `W` be equivariant and `d` odd. Let `A ⊆ B` be sets of classes such that `B \ A` is stable
 under `Y.ratBessel` and no chosen representative of a class in `B \ A` survives
 (`UnitaryGroups.Grading.Survives`). Then `B \ A` may be dropped: the sum over `A` of the integrals of the
@@ -335,7 +346,7 @@ def agreeingTranslates : Set (ratMatrices E ι' ι ⧸ Y.nonnegMaps 0) :=
   {w : ratMatrices E ι' ι ⧸ Y.nonnegMaps 0 |
     ∃ δ : V'.ratParabolic 0, ((1 : Y.ratBessel), δ) • w ∈ Y.agreeingClasses Y' 0}
 
-omit [WeilData E] in
+omit [WeilData E] [Fintype X] [Fintype X'] in
 /-- For `d ≤ Y'.gradeOf ⊔ 0`, a pair `p = (γ, δ)` keeps a class of `𝒞 = Y.agreeingClasses Y' d`
 in `𝒞` exactly if `δ` lies in the Bessel group of `Y'`. -/
 lemma smul_mem_agreeingClasses_iff (hd_le : d ≤ Y'.gradeOf ⊔ 0)
@@ -347,6 +358,7 @@ lemma smul_mem_agreeingClasses_iff (hd_le : d ≤ Y'.gradeOf ⊔ 0)
     (Y.agreesWithStringMap_mul_iff Y' h_inv hw p.2)
 
 include Y' in
+omit [Fintype X] [Fintype X'] in
 /-- For the weights `d = 0`, the terms of all classes add up to `W r` times the theta kernel. -/
 lemma tsum_classTerm (h : G E ε') (r : Y.besselGroup) :
     ∑' w : (univ : Set (ratMatrices E ι' ι ⧸ Y.nonnegMaps 0)), classTerm α Φ W w.1 h r =
@@ -354,6 +366,7 @@ lemma tsum_classTerm (h : G E ε') (r : Y.besselGroup) :
   simp [classTerm, tsum_mul_left,
     (tsum_univ _).trans (Y.hasSum_constTerm_out (Y' := Y') (d := 0) (by simp)).tsum_eq]
 
+omit [Fintype X'] [Fintype X] in
 /-- Take the weights `d = 0` and `W` equivariant. Only the classes in `Y.agreeingTranslates Y'`, the
 rational translates of the classes that agree with `T = Y.stringMap Y'`, contribute: the integrals
 of their terms `classTerm α Φ W w h` add up to the period of `W` against the theta kernel. -/
@@ -379,6 +392,7 @@ lemma tsum_agreeingTranslates (hW : Y.IsEquivariant W) (h : G E ε') :
   simp only [← tsum_classTerm Y' α Φ]
   exact tsum_integral_eq_of_not_survives Y' α Φ hW (by simp) h (subset_univ _) h_killed h_stable
 
+omit [Fintype X] [Fintype X'] in
 /-- For `W` equivariant, the integrals of the terms of `𝒞` add up to `Y.unfoldStep Y' α Φ W h`:
 expanded again for the weights `Y'.gradeOf`, only the class of `T` survives. -/
 lemma tsum_integral_classTerm_agreeingClasses (hW : Y.IsEquivariant W) (h : G E ε') :
@@ -411,6 +425,7 @@ lemma tsum_integral_classTerm_agreeingClasses (hW : Y.IsEquivariant W) (h : G E 
         simp only [(hasSum_unique _).tsum_eq, default_coe_singleton, classTerm,
           constTerm_out Y'.gradeOf_stringReversal, unfoldStep, T]
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `W` be equivariant and `𝒞 = Y.agreeingClasses Y' 0`. The union of the translates of `𝒞` is
 in bijection with the pairs of a left coset `q` of `Y'.ratBessel` in `V'.Γ` and a class `w` of `𝒞`,
 such that the term of `(q, w)` at `h` is the term of `w` at `γ⁻¹ h`, where `γ` is the chosen
@@ -443,6 +458,7 @@ lemma exists_equiv_agreeingTranslates (hW : Y.IsEquivariant W) :
   rw [he, smul_eq]
   simpa [i] using classTerm_smul Y' α Φ hW (by simp) 1 (i q.out) w ((q.out : G E ε')⁻¹ * h) r
 
+omit [Fintype X] [Fintype X'] in
 /-- For `W` equivariant and every `h`, the period of `W` against the theta kernel at `h` is the sum
 of the values of the unfolded function `Y.unfoldStep Y' α Φ W` at `γ h`, over `γ` in
 `Y'.ratBessel \ V'.Γ`. Here `γ` is the inverse of the chosen representative of a left coset `q`. -/
@@ -468,6 +484,7 @@ lemma hasSum_unfoldStep (hW : Y.IsEquivariant W) (h : G E ε') :
   exact (e.hasSum_iff.2 all_translates).prod_fiberwise one_translate
 
 include Y' in
+omit [Fintype X'] [Fintype X] in
 /-- For the weights `d = 0`, an equivariant `W` and a rapidly decreasing `y`, the sums of the norms
 of the terms times `y h` are bounded, uniformly in `h`, `r` and the set of classes. -/
 lemma exists_tsum_enorm_classTerm_mul_le (hW : Y.IsEquivariant W) {y : G E ε' → ℂ}
@@ -491,6 +508,7 @@ lemma exists_tsum_enorm_classTerm_mul_le (hW : Y.IsEquivariant W) {y : G E ε' �
         rw [ofReal_mul (norm_nonneg _), ofReal_norm, ofReal_norm, mul_right_comm, mul_comm ‖ρ‖ₑ]
     _ ≤ .ofReal (2 ^ B * C) * a := by gcongr
 
+omit [Fintype X] [Fintype X'] in
 /-- For an equivariant `W` and a rapidly decreasing `y`, the sum over `γ` in `Y'.ratBessel \ V'.Γ`
 of the norms of `Y.unfoldStep Y' α Φ W (γ h) * y h` is at most a constant, independent of `h`, times
 the (finite) total mass of `Y.besselMeasure`. -/
@@ -523,6 +541,7 @@ lemma exists_tsum_enorm_unfoldStep_mul_le (hW : Y.IsEquivariant W) {y : G E ε' 
     _ ≤ ∫⁻ _, c ∂Y.besselMeasure := lintegral_mono (bound h _)
     _ = c * Y.besselMeasure univ := lintegral_const _
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `W` be a `ψ_U`-equivariant function on the Bessel group of `Y`, and let `y` be an
 automorphic function of rapid decay on `U(V')(𝔸)`. Write `Y.unfoldStep Y' α Φ W h` for the integral
 of `W r * Y.constTermAtStringMap Y' α Φ r h` over the Bessel group of `Y` modulo its rational

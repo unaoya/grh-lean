@@ -12,12 +12,12 @@ Source: undetermined.
 
 public section
 
-open NumberFields PadicHodge ThetaLift
+open NumberFields ThetaLift
 
 open Finset in
 /-- Marked lift losses agree when the marks have the same cardinality, their
 inducing sets coincide, and the summed scaled a-place counts agree. -/
-lemma AdmissibleData.markedLiftLoss_eq_of_card_and_scalingSum_eq {E : Type} [Field E] [NumberField E]
+lemma AdmissibleData.markedLiftLoss_eq_of_card_and_scalingSum_eq {E : Type} [Field E]
     [DecidableEq (NumberField.InfinitePlace E)]
     {marks marks' : Finset (FinPlace E)}
     {inducing inducing' : Finset (NumberField.InfinitePlace E)}
@@ -40,7 +40,7 @@ lemma AdmissibleData.markedLiftLoss_eq_of_card_and_scalingSum_eq {E : Type} [Fie
       markedNeighborLoss marks inducing aPlaces columns rankAt m (p.clog m) transfer restored =
         markedNeighborLoss marks' inducing' aPlaces columns rankAt m (p.clog m)
           transfer restored := by
-    unfold markedNeighborLoss
+    unfold markedNeighborLoss markedErasedGainRefund
     rw [h_card, h_inducing]
   exact congrArg₂ (fun neighbor colength ↦ max 0 neighbor + colength) h_neighbor h_colength
 

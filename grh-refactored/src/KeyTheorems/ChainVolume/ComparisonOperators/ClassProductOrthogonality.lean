@@ -27,8 +27,8 @@ theorem classProductMap_apply_mem_orthogonal_of_allowedPolynomials
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l]
-    [Nonempty r] [Fintype a] [Fintype I]
-    [Nontrivial (NumberField.InfinitePlace E)] {J : Type} [Fintype J]
+    [Nonempty r] [Fintype I]
+    {J : Type} [Fintype J]
     {O : ThetaLift.DescentPair E r n} {l₀ : NumberField.InfinitePlace E → r → ℤ} {z : r ↪ l}
     [Module.Finite ℂ (O.PrincipalFormW l₀)] [Module.Finite ℂ O.FormV]
     (V : DividedSplitting N l a O z) (h_fit : O.FitsParams l₀)

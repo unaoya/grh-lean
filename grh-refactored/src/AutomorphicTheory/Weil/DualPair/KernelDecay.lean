@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.Weil.DualPair.ShortIsotropicVectors
 public import AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Rapid decay of theta kernels of unitary dual pairs under support conditions
@@ -211,13 +213,15 @@ lemma col_rankOneMaps_mem_latticeBall {i : p} {j : q} {x y : ℝ}
       rfl
     _ ≤ (x * y) ^ 2 := by grw [hd_le, hc_le, mul_pow]
 
-omit [WeilData E] in
+omit [WeilData E] [Fintype p] [Fintype q] in
 /-- If the columns of `d`, or those of `c`, span an isotropic subspace, then the maps `dᵢ ⟨cⱼ, ·⟩`
 span an isotropic subspace of Hom(S, T). -/
-lemma isotropic_span_rankOneMaps (h_iso : dᴴ * T.J * d = 0 ∨ cᴴ * S.J * c = 0) :
+lemma isotropic_span_rankOneMaps [Finite p] [Finite q] (h_iso : dᴴ * T.J * d = 0 ∨ cᴴ * S.J * c = 0) :
     ∀ γ ∈ Submodule.span E (Set.range (S.rankOneMaps d c).col),
     ∀ η ∈ Submodule.span E (Set.range (S.rankOneMaps d c).col),
       star γ ⬝ᵥ (S.hom T).J *ᵥ η = 0 := by
+  let : Fintype p := Fintype.ofFinite p
+  let : Fintype q := Fintype.ofFinite q
   have h_source : (cᴴ * S.J)ᵀᴴ * S.J⁻¹ᵀ * (cᴴ * S.J)ᵀ = (cᴴ * S.J * c)ᴴᵀ := by
     rw [conjTranspose_transpose_eq_transpose_conjTranspose, ← transpose_mul, ← transpose_mul,
       ← Matrix.mul_assoc, conjTranspose_mul (cᴴ * S.J),
@@ -245,12 +249,14 @@ lemma mem_span_rankOneMaps_iff {d : Matrix n' n' E} (hd : IsUnit d) {c : Matrix 
     use matrixToVec (d⁻¹.val * z)
     simp [kronecker_mulVec_eq_matrixToVec, ← Matrix.mul_assoc]
 
+omit [Fintype p] in
 /-- For a short pair `d`, `c`, the functional `ℓ` is invariant under the Heisenberg operators of the
 span of the maps `dᵢ ⟨cⱼ, ·⟩`. -/
-lemma IsShortPair.invariant_span {ℓ : 𝒮 (S.hom T) →L[ℂ] ℂ} {Ψ : (n' × n → 𝔸f E) → ℂ} {x y t : ℝ}
+lemma IsShortPair.invariant_span [Finite p] {ℓ : 𝒮 (S.hom T) →L[ℂ] ℂ} {Ψ : (n' × n → 𝔸f E) → ℂ} {x y t : ℝ}
     (h_pair : IsShortPair g h ℓ Ψ d c x y t) :
     ∀ γ ∈ Submodule.span E (Set.range (S.rankOneMaps d c).col), ∀ f : 𝒮 (S.hom T),
       ℓ (ϱ (S.hom T) ((S.hom T).vecAtPoint γ) f) = ℓ f := by
+  let : Fintype p := Fintype.ofFinite p
   rw [← range_mulVecLin]
   rintro _ ⟨ξ, rfl⟩ f
   rw [mulVecLin_apply, kronecker_mulVec_eq_matrixToVec, vecAtPoint_hom, ← Matrix.mul_assoc]
@@ -261,7 +267,7 @@ end ShortPair
 /-- The mean-subtraction bound for the datum after the Schrödinger operator. -/
 noncomputable def schrodingerShortPairBound {S : Space E n s} {T : Space E n' s'}
     {P : Set (FinPlace E)}
-    {Ψ : (n' × n → 𝔸f E) → ℂ} [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
+    {Ψ : (n' × n → 𝔸f E) → ℂ} {f₀ : 𝒮 (S.hom T)}
     (hf₀ : f₀ ∈ finitePart (S.hom T)) (l : ℕ) (p q : Type) [Fintype p] [Fintype q] : ℝ :=
   (S.hom T).heisenbergSubspaceMeanBound (schrodingerOp_mem_finitePart P Ψ hf₀) l (p × q)
 
@@ -330,7 +336,7 @@ lemma schrodingerShortPairBound_spec {S : Space E n s} {T : Space E n' s'}
 growth and height constants. -/
 noncomputable def pairWeilSchrodingerDecayBound {S : Space E n s} {T : Space E n' s'}
     {P : Set (FinPlace E)}
-    {Ψ : (n' × n → 𝔸f E) → ℂ} [IsSchwartzBruhat P Ψ] {f₀ : 𝒮 (S.hom T)}
+    {Ψ : (n' × n → 𝔸f E) → ℂ} {f₀ : 𝒮 (S.hom T)}
     (hf₀ : f₀ ∈ finitePart (S.hom T)) (N A : ℕ) (Y Z : ℝ)
     (p q : Type) [Fintype p] [Fintype q] : ℝ :=
   (schrodingerShortPairBound (P := P) (Ψ := Ψ) hf₀ (N + A) p q * |Z| ^ (N + A) +
@@ -415,7 +421,7 @@ noncomputable def pairThetaTargetDecayMoment (S : Space E n s) (T : Space E n' s
 /-- The target decay coefficient for the vacuum at the untreated places. -/
 noncomputable def pairThetaTargetDecayBound (S : Space E n s) (T : Space E n' s')
     (a b : AutChar E) (P : Set (FinPlace E)) (Ψ : (n' × n → 𝔸f E) → ℂ)
-    [IsSchwartzBruhat P Ψ] (N : ℕ) : ℝ :=
+    (N : ℕ) : ℝ :=
   pairWeilSchrodingerDecayBound (S := S) (T := T) (P := P) (Ψ := Ψ) vacElem_mem_finitePart N
     (pairThetaKer S T a b).growthExponent (pairThetaKer S T a b).growthBound
     (Space.differentShortBasisConst E n) Unit n
@@ -556,14 +562,15 @@ variable {E n n' : Type} [Field E] [CMType E] {𝔪 : Modulus E} [Fintype n] [De
   [Fintype n'] [DecidableEq n'] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s')
 
 open MatrixAlgebra.Rows UnitaryGroups.Rows in
-omit [DecidableEq n'] in
+omit [Fintype n] [DecidableEq n'] in
 /-- Suppose Ψ(y) ≠ 0 forces the matrix of entries of y arranged by e to have a left inverse
 modulo 𝔪. Then wherever the adelic lift of Ψ is nonzero, the matrix so arranged is primitive
 over O_w at each w dividing 𝔪. -/
-lemma Rows.isPrimitiveMatrix_of_liftFn_ne_zero {ι : Type*} {Ψ : (ι → 𝔪.ResidueRing) → ℂ}
+lemma Rows.isPrimitiveMatrix_of_liftFn_ne_zero [Finite n] {ι : Type*} {Ψ : (ι → 𝔪.ResidueRing) → ℂ}
     (e : Matrix n' n ι) (h_inv : ∀ y : ι → 𝔪.ResidueRing, Ψ y ≠ 0 → HasLeftInv (e.map y))
     ⦃w : FinPlace E⦄ ⦃x : ι → 𝔸f E⦄ (hw : w ∈ 𝔪.places) (h_ne : 𝔪.liftFn Ψ x ≠ 0) :
     IsPrimitiveMatrix (LocInt w).toSubring ((e.map x).map (evalAt w)) := by
+  let : Fintype n := Fintype.ofFinite n
   -- Reduce a left inverse `L` modulo `𝔪` to the residue field at `w` and lift it to the local ring:
   -- the lift times the matrix is invertible, since it is `1` in the residue field.
   obtain ⟨h_int, hΨ⟩ :

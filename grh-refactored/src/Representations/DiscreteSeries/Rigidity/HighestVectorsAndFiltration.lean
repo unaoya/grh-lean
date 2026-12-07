@@ -57,7 +57,7 @@ of Math. 102 (1975) 535-564; Vogan-Zuckerman, Compositio 53 (1984) Prop 6.1; Nel
 vectors, Ann. of Math. 70 (1959) 572-615.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -623,8 +623,16 @@ theorem DiscreteSeries.sum_norm_sq_le_sum_re_inner_lie {n : Type} [Fintype n] [D
     ring
   have expand : (∑ p : n, ∑ q : n, ∑ c : n, ∑ d : n with ε c = ε d,
       ‖P (ρ.E q p (ρ.E d c y))‖ ^ 2) = l.casimirKValue l.lowestKType * N + 2 * C + R := by
-    simp +contextual [N, C, R, h_square, casimir_zero, sum_filter, ite_add_zero, sum_add_distrib,
-      mul_sum]
+    calc
+      _ = ∑ p : n, ∑ q : n, ∑ c : n, ∑ d : n with ε c = ε d,
+          (‖ρ.E d c (P (ρ.E q p y))‖ ^ 2 +
+            2 * re ⟪ρ.E d c (P (ρ.E q p y)), P (⁅ρ.E q p, ρ.E d c⁆ y)⟫_ℂ +
+            ‖P (⁅ρ.E d c, ρ.E q p⁆ y)‖ ^ 2) := by
+        refine sum_congr rfl fun p _ ↦ sum_congr rfl fun q _ ↦ sum_congr rfl fun c _ ↦ ?_
+        exact sum_congr rfl fun d hd ↦ h_square p q c d (mem_filter.mp hd).2.symm
+      _ = _ := by
+        simp only [sum_add_distrib, ← mul_sum]
+        simp only [N, C, R, sum_filter, casimir_zero, ← mul_sum]
   linarith
 
 /-- A finite family `J` of operators detects step `k` of the filtration

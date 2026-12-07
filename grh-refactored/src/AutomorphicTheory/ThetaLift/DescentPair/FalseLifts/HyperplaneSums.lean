@@ -12,7 +12,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.ChosenGLRep
 Source: undetermined. The criterion uses sums over hyperplanes in the residue data.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -21,7 +21,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 open FiniteGL
 
@@ -37,12 +36,14 @@ variable {R R' r n : Type} [CommRing R] [CommRing R'] [Fintype r] [DecidableEq n
 
 omit [Fintype r] in
 /-- The rows `ι` of the matrix `inclMatrix R ι = (1, 0)ᵀ` form the identity matrix. -/
-lemma submatrix_inclMatrix [DecidableEq r] [Fintype n] : (inclMatrix R ι).submatrix ι id = 1 := by
-  rw [← inclMatrix_transpose_mul, inclMatrix_transpose_mul_self]
+lemma submatrix_inclMatrix [DecidableEq r] : (inclMatrix R ι).submatrix ι id = 1 := by
+  ext i j
+  simp [one_apply, ι.injective.eq_iff]
 
 /-- The vector `inclMatrix R ι *ᵥ μ = (μ, 0)` has the entry `μ b` at the index `ι b`. -/
-lemma inclMatrix_mulVec_apply_embedding [DecidableEq r] (μ : r → R) (b : r) :
+lemma inclMatrix_mulVec_apply_embedding (μ : r → R) (b : r) :
     (inclMatrix R ι *ᵥ μ) (ι b) = μ b := by
+  classical
   simp [mulVec, dotProduct, one_apply]
 
 lemma inclMatrix_mulVec_apply_of_notMem_range (μ : r → R) {a : n} (ha : a ∉ Set.range ι) :
@@ -61,8 +62,9 @@ def completeColumns (u : Matrix n r R) : Matrix n n R :=
   1 + (u - inclMatrix R ι) * (inclMatrix R ι)ᵀ
 
 /-- The columns `ι` of `(u' 0; u'' 1)` are the columns of `u`. -/
-lemma completeColumns_mul_inclMatrix [DecidableEq r] [Fintype n] (u : Matrix n r R) :
+lemma completeColumns_mul_inclMatrix [Fintype n] (u : Matrix n r R) :
     completeColumns ι u * inclMatrix R ι = u := by
+  classical
   simp [completeColumns, Matrix.add_mul, Matrix.mul_assoc]
 
 /-- The determinant of `completeColumns ι u = (u' 0; u'' 1)` is that of `u' = u.submatrix ι id`, the
@@ -81,7 +83,7 @@ lemma completeColumns_apply_outside
     Finset.sum_const_zero, add_zero]
 
 /-- The upper right block of the completion is zero. -/
-lemma completeColumns_apply_of_notMem [DecidableEq r]
+lemma completeColumns_apply_of_notMem
     (u : Matrix n r R) (a : r) {b : n} (hb : b ∉ Set.range ι) :
     completeColumns ι u (ι a) b = 0 := by
   rw [completeColumns_apply_outside ι u _ hb, one_apply, ite_eq_right (fun h ↦ hb ⟨a, h⟩)]
@@ -99,7 +101,7 @@ lemma vecMul_inclMatrix (l : n → R) : l ᵥ* inclMatrix R ι = l ∘ ι := by
   simp [vecMul, dotProduct, one_apply]
 
 /-- The matrix `h_v = (1 + v λ, v λ'; 0, 1)` of a column `v` and a row `l = (λ, λ')`, where `λ` has
-the entries of `l` indexed by `ι` and `λ'` has the other entries. Formerly `rowShear`, this
+the entries of `l` indexed by `ι` and `λ'` has the other entries. This
 is the identity plus the outer product of the zero-extended column with `l`. -/
 def oneAddEmbeddedOuterProduct (v : r → R) (l : n → R) : Matrix n n R := 1 + vecMulVec (inclMatrix R ι *ᵥ v) l
 

@@ -26,7 +26,7 @@ subgroup for each summand. -/
 noncomputable def scaledSumOfClassMaps {E n I X Y : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype I]
     [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
-    [Module ℚ Y] [IsScalarTower ℚ ℂ Y]
+    [Module ℚ Y]
     (K : I → Subgroup (Gf E n)) (c : ℂ) (F : I → Gf E n → X →ₗ[ℂ] Y) : X →ₗ[ℂ] Y :=
   c • ∑ i, stdClassSum (K i) (F i)
 
@@ -34,7 +34,7 @@ noncomputable def scaledSumOfClassMaps {E n I X Y : Type} [Field E] [CMType E]
 lemma scaledSumOfClassMaps_apply {E n I X Y : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype I]
     [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
-    [Module ℚ Y] [IsScalarTower ℚ ℂ Y]
+    [Module ℚ Y]
     (K : I → Subgroup (Gf E n)) [∀ i, IsLevel (K i)]
     (c : ℂ) (F : I → Gf E n → X →ₗ[ℂ] Y) (x : X) :
     scaledSumOfClassMaps K c F x = c • ∑ i, stdClassSum (K i) fun g ↦ F i g x := by
@@ -47,7 +47,7 @@ belongs to an additive submonoid as soon as every scaled term does. -/
 lemma scaledSumOfClassMaps_mem_of_trivial_stabilizers
     {E n I X Y : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Fintype I]
     [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
-    [Module ℚ Y] [IsScalarTower ℚ ℂ Y]
+    [Module ℚ Y]
     (K : I → Subgroup (Gf E n)) [∀ i, IsLevel (K i)]
     (c : ℂ) (F : I → Gf E n → X →ₗ[ℂ] Y) (x : X) (S : AddSubmonoid Y)
     (h_stab : ∀ i g, classAut stdRatPoints (K i) g = ⊥)

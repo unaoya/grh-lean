@@ -45,7 +45,7 @@ Notions from other files:
 Known; see `Lib.DiscreteSeries.Holomorphic.HighestVectorExtension` for sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace DiscreteSeries.IsPosFirstOrder
 end DiscreteSeries.IsPosFirstOrder

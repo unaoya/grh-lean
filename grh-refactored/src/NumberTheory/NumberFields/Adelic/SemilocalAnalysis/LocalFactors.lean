@@ -6,6 +6,7 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceL
 public import Foundations.Analysis.General.Analysis.FiniteFourier
 public import NumberTheory.ClassField.SplittingCharacters.Defs
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.LocalIdeleComponents
+public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-!
 # Idelic generators of ideals, semilocal fields and tame local characters

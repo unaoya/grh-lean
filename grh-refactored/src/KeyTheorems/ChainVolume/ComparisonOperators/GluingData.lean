@@ -63,7 +63,7 @@ structure IsCommonResidueCardSubfamily
 /-- `classAut stdRatPoints K g = ⊥` when `K` reduces to the identity at the
 places in a common-residue-cardinality subfamily and `(2 * card n) ^ 2 < q`. -/
 lemma classAut_eq_bot_of_sq_lt_residueCard_on_subfamily
-    {E n I J : Type} [Field E] [CMType E] [Nontrivial (NumberField.InfinitePlace E)]
+    {E n I J : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype I]
     {w : J → FinPlace E} {f : I → J} {q : ℕ}
     (h_family : IsCommonResidueCardSubfamily w f q) (h_size : (2 * card n) ^ 2 < q)
@@ -108,7 +108,7 @@ open DescentPair Submodule LinearMap
 coordinates gives the Weyl inner product with the kernel vector at the point. -/
 lemma star_modKernelStdSpace_letterPoly_eq_inner_kernelVector
     {E r n m : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype r] [DecidableEq r] [Fintype n]
     [Fintype m] [DecidableEq m]
     (O : DescentPair E r n) (b : AutChar E) (𝔪 : Modulus E)
     (Ψ : Matrix m r 𝔪.ResidueRing → ℂ) (g : G E O.signs) (x : Gf E m)

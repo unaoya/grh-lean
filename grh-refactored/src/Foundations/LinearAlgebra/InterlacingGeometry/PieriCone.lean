@@ -116,7 +116,8 @@ lemma det_interlacing_indicator {x y : Fin k → ℝ} (hx : Antitone x) (hy : An
 omit [Add T] [One T] in
 /-- The slab `degreeSlab k D` is bounded, where `D j` is a real number for each letter `j` of a
 finite set `T`. -/
-lemma isBounded_degreeSlab [Fintype T] (D : T → ℝ) : IsBounded (degreeSlab k D) := by
+lemma isBounded_degreeSlab [Finite T] (D : T → ℝ) : IsBounded (degreeSlab k D) := by
+  let : Fintype T := Fintype.ofFinite T
   -- A nonnegative entry is at most the degree of its block.
   refine (Metric.isBounded_Icc 0 fun x : Fin k × T ↦ D x.2).subset ?_
   rintro β ⟨h_nonneg, h_deg⟩
@@ -125,7 +126,7 @@ lemma isBounded_degreeSlab [Fintype T] (D : T → ℝ) : IsBounded (degreeSlab k
 
 omit [Add T] [One T] in
 /-- The part of any set `Y` that lies in the slab `degreeSlab k D` is bounded. -/
-lemma isBounded_inter_degreeSlab [Fintype T] (D : T → ℝ) (Y : Set (Fin k × T → ℝ)) :
+lemma isBounded_inter_degreeSlab [Finite T] (D : T → ℝ) (Y : Set (Fin k × T → ℝ)) :
     IsBounded (Y ∩ degreeSlab k D) :=
   (isBounded_degreeSlab D).subset inter_subset_right
 
@@ -138,11 +139,14 @@ noncomputable def detOneSubPerm (q : ℝ) (τ : Perm (Fin k)) : ℝ :=
 
 variable (P : ℝ)
 
+open scoped Classical in
 /-- For linear maps `A : ℝ^ι → ℝ^κ` and `B : ℝ^κ → ℝ^ι`, the endomorphisms `1 - A B` and
 `1 - B A` have the same determinant. -/
-lemma det_one_sub_comp_comm {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+lemma det_one_sub_comp_comm {ι κ : Type} [Finite ι] [Finite κ]
     (A : (ι → ℝ) →ₗ[ℝ] κ → ℝ) (B : (κ → ℝ) →ₗ[ℝ] ι → ℝ) :
     (1 - A ∘ₗ B).det = (1 - B ∘ₗ A).det := by
+  let : Fintype ι := Fintype.ofFinite ι
+  let : Fintype κ := Fintype.ofFinite κ
   rw [← det_toMatrix', ← det_toMatrix', map_sub, map_sub, toMatrix'_one, toMatrix'_one,
     toMatrix'_comp, toMatrix'_comp, det_one_sub_mul_comm]
 

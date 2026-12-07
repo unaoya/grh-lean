@@ -91,7 +91,7 @@ the coefficients of those integrals are nonzero when `d ≠ 0` and `A ≠ 0`. -/
 theorem _root_.ThetaLift.Rows.DividedSplitting.injective_scaledAdjoint_classProductMap_comp_thetaLift
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype I] [Fintype J]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     [Module.Finite ℂ O.FormV] {l : NumberField.InfinitePlace E → r → ℤ}

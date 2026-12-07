@@ -25,7 +25,7 @@ and their level, where M = p₀p₁ is the product of the primes p₀, p₁ of t
   M, the polynomials that kill inertia.
 
 Notions from other files:
-* `AdmissibleData.E`: The field E = K(ζ), ζ a primitive root of unity of order q₁ = 3^c 2^s q₀, for the
+* `AdmissibleData.TowerRanks.E`: The field E = K(ζ), ζ a primitive root of unity of order q₁ = 3^c 2^s q₀, for the
   exponent s of the data.
 * `Selmer.AbsGal`: The absolute Galois group of the field E of the data D: automorphisms of an
   algebraic closure of E fixing E.

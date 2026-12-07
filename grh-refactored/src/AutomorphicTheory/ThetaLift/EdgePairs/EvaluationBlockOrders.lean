@@ -1,6 +1,8 @@
 module
 
 public import AutomorphicTheory.ThetaLift.EdgePairs.EvaluationCoordinates
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Adapted pair points in block order

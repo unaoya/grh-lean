@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-! # Bounds on standard classes at congruence levels -/
 

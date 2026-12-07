@@ -4,6 +4,8 @@ public import KeyTheorems.PoincareMap.RemainingTerms.Count.ColumnLattice
 public import KeyTheorems.PoincareMap.RemainingTerms.Count.FrameParts
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.LinkLattice
 public import KeyTheorems.PoincareMap.RemainingTerms.Schur.SchurTest
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Frame coordinates on translated orbits

@@ -5,6 +5,8 @@ public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IwasawaDe
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import AutomorphicTheory.Weil.MixedModel.ZeroTerm
 public import Representations.UnitaryGroups.ClassField.Local.AdelesAtPlaces
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Fourier coefficients along the centre of a unipotent radical and their partial means

@@ -1,5 +1,6 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Chains.AdmissibleGluedCoefficients
 public import AutomorphicTheory.ThetaLift.Chains.GluingCoefficients
 public import AutomorphicTheory.ThetaLift.EdgePairs.GluedVacuumTensors
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
@@ -10,7 +11,7 @@ public import AutomorphicTheory.Weil.DualPair.FiniteAction
 /-! # Expansion of glued chain data -/
 
 open AutomorphicForm ClassField CyclotomicTower DiscreteSeries FormalSeries MatrixAlgebra
-  NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+  NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -244,12 +245,8 @@ theorem expandGluedChainDatum_spec_of_support_and_rank [∀ j, IsLevel (K j)]
     (h_rank : ∀ i : Fin m, Fintype.card (I (2 * (i : ℕ) + 1) ⊕ Unit) ≤ r)
     (h_M : ∀ w : FinPlace E, ↑N ∈ w.asIdeal → ↑M ∉ w.asIdeal)
     (h_q : N.Coprime q)
-    (h_admissible : IsAdmissibleCoeffs
-      (weightedChainTranslations (fun j ↦ I j ⊕ Unit) q d ∩
-        translationsSupportedOn (fun j ↦ I j ⊕ Unit) {w : FinPlace E | ↑(M * q) ∈ w.asIdeal})
-      q 1 condition bound Ψ)
-    (h_inv : IsPairedTensorInvariant k m
-      (gluedScaledVacuumTensorSum stageSpace (doubleLiftGluingAt I S N) z m Ψ)) :
+    (h_datum : IsAdmissibleGluedChainCoeffs stageSpace k (doubleLiftGluingAt I S N)
+      z m M q d condition bound Ψ) :
     let Ψ' := expandGluedChainDatum I S N m Ψ
     IsAdmissibleCoeffs (weightedChainTranslations (fun j ↦ I j ⊕ Unit) (q * N) d)
       q 1 condition (bound * (N : ℝ) ^ (S.card * r * m)) Ψ' ∧
@@ -258,6 +255,7 @@ theorem expandGluedChainDatum_spec_of_support_and_rank [∀ j, IsLevel (K j)]
     ∀ φ : AlgForm (I 0 ⊕ Unit) κ (e 0),
       pairedTensorLift k m φ (gluedScaledVacuumTensorSum stageSpace (doubleLiftGluingAt I S N) z m Ψ) =
         weightedChainSum k Ψ' (fun t j ↦ translatedScaledVacuum stageSpace z j (t j)) (2 * m) φ := by
+  obtain ⟨h_admissible, h_inv⟩ := h_datum
   have h_classes : (Fintype.card (GluingClasses I S N m) : ℝ) ≤
       (N : ℝ) ^ (S.card * r * m) := by
     exact_mod_cast card_gluingClasses_le I S N m h_rank

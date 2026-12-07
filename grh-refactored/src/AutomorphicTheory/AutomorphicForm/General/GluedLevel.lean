@@ -41,7 +41,7 @@ isometries to an overlattice: the congruence on `h` plays the part of the condit
 preserve the gluing.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace UnitaryGroups.Grading
 end UnitaryGroups.Grading
@@ -49,7 +49,6 @@ end UnitaryGroups.Grading
 @[expose] public section
 
 
-open PoincareMap
 
 namespace AutomorphicForm
 

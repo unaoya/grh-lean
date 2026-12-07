@@ -12,6 +12,7 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
@@ -119,6 +120,24 @@ lemma exceptionalPrimeLoss_eq_of_inert {p : ℕ} [hp : Fact p.Prime]
     D.exceptionalPrimeLoss p = D.liftDiagramComparisonLoss p + @fullMarkLoss P D p hp ι := by
   exact congrArg (fun loss ↦ D.liftDiagramComparisonLoss p + loss)
     (D.uniformFullMarkLoss_eq_of_inert h_inert ι)
+
+/-- The diagram comparison loss plus the nonnegative part of the full mark's neighbor loss. -/
+noncomputable def diagramComparisonAndFullMarkNeighborLoss (p : ℕ)
+    [Fact p.Prime] [PadicPlace p] : ℝ :=
+  D.liftDiagramComparisonLoss p +
+    max 0 (markedNeighborLoss D.fullMark (placesInducing D.fullMark) D.aPlaces D.liftColumnCounts
+      (fun j ↦ D.n (j + 1)) D.m (p.clog D.m) (D.transferExponent p) (D.a / D.x₁))
+
+/-- At an inert prime the exceptional loss is the diagram and neighbor loss plus the
+colength loss of the full mark, computed at any embedding over the prime. -/
+lemma exceptionalPrimeLoss_eq_diagram_neighbor_add_colength_of_inert {p : ℕ} [Fact p.Prime]
+    (h_inert : chiK P.d p = -1) (ι : PadicPlace p) :
+    D.exceptionalPrimeLoss p =
+      (let : PadicPlace p := ι
+       D.diagramComparisonAndFullMarkNeighborLoss p + markedColengthLoss D.fullMark) := by
+  rw [D.exceptionalPrimeLoss_eq_of_inert h_inert ι]
+  let : PadicPlace p := ι
+  simp only [fullMarkLoss, markedLiftLoss, diagramComparisonAndFullMarkNeighborLoss, add_assoc]
 
 end AdmissibleData
 end

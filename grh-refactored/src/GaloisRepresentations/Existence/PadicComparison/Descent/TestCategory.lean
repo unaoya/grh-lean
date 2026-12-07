@@ -1,6 +1,9 @@
 module
 
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfAdicCompleteness
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 public import GaloisRepresentations.PadicHodge.PeriodRings.Ainf
 public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
@@ -409,7 +412,7 @@ open NumberFields.Variety.IsReductionMod in
 lemma _root_.NumberFields.Variety.IsReductionMod.exact {R A B : Type*} [SMul R A] [Zero B] {m : R} {g : A → B}
     (h_red : IsReductionMod m g) : Exact (m • ·) g := h_red.right
 
-private lemma subsingleton_wittVector {q : ℕ} {R : Type*} [CommRing R] [Subsingleton R] :
+private lemma subsingleton_wittVector {q : ℕ} {R : Type*} [Subsingleton R] :
     Subsingleton (WittVector q R) :=
   ⟨fun x y ↦ WittVector.ext fun n ↦ Subsingleton.elim (x.coeff n) (y.coeff n)⟩
 

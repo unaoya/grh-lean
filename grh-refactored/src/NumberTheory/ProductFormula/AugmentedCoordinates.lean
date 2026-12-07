@@ -31,7 +31,7 @@ open Finset Matrix Submodule
 has a matrix on the integral lattice. At precision `p^r` its truncated colength
 is at most `m` times the sum of the colength bounds for the individual operators. -/
 lemma exists_truncatedColengthMatrix_markedProduct_pow
-    {E I V : Type} [Field E] [NumberField E] [Fintype I] [DecidableEq I]
+    {E I V : Type} [Field E] [Fintype I] [DecidableEq I]
     (ι : PrimePadicIso) [AddCommGroup V] [Module ι.integers V]
     (Λ : Finset (FinPlace E)) (M : Submodule ι.integers V)
     (F : (I → ι.integers) →ₗ[ι.integers] V)

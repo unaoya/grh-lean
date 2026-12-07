@@ -1,7 +1,12 @@
 module
 
-public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
 public import Representations.DiscreteSeries.Haar.CayleyChart
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # The real unitary group G₁, unipotent coordinates and Bessel functions
@@ -48,7 +53,7 @@ Known; see `KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups`, `KeyTheo
 and `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.Shape
 end MatrixAlgebra.Shape
@@ -363,9 +368,13 @@ def freeEntries (p : Fin 𝔰.ϱ × 𝔰.BesselIndex → Prop) :
 frame-fixing unipotent group. The predicate is false for the columns `e_b` and `z` of the frame. It
 is true for the columns indexed by `κ`. For the column `e*_b` it says `a < b`. It differs from
 `PoincareMap.RealPlace.IsFreeEntry` by leaving out the columns of the frame. -/
-@[simp]
 def IsFreeEntry₀ (x : Fin 𝔰.ϱ × 𝔰.BesselIndex) : Prop :=
   (∃ i : 𝔰.κ, x.2 = 𝔰.indexX₀ i) ∨ ∃ b > x.1, x.2 = eStar b
+
+@[simp]
+lemma isFreeEntry₀_iff (x : Fin 𝔰.ϱ × 𝔰.BesselIndex) :
+    IsFreeEntry₀ x ↔ (∃ i : 𝔰.κ, x.2 = 𝔰.indexX₀ i) ∨ ∃ b, x.1 < b ∧ x.2 = eStar b :=
+  Iff.rfl
 
 /-- The positions (a, i) with row e_a and column e_b or e*_b for b > a, or any column of the middle
 block. -/

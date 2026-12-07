@@ -34,7 +34,7 @@ def restrictionLogError
 /-- The logarithmic excess at the infinite places with long rows, after subtracting the main
 prime sum and the corresponding level contribution. -/
 def stirlingLevelExcess
-    {E : Type} [Field E] [CMType E] (places : Finset (NumberField.InfinitePlace E))
+    {E : Type} [Field E] (places : Finset (NumberField.InfinitePlace E))
     (N m a : ℕ) (rowLog primeMain : ℝ) : ℝ :=
   places.card * (m * (rowLog - primeMain) - a * Real.log N)
 

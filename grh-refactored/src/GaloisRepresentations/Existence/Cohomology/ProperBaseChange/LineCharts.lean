@@ -2,6 +2,7 @@ module
 
 public import Foundations.PowerSeries.General.Algebra.MultivariatePolynomials
 public import GaloisRepresentations.PadicHodge.Cohomology.Etale.PadicTestAlgebras
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # Mayer–Vietoris for two charts of a line modulo an ideal

@@ -31,9 +31,9 @@ to be `X - 1`. Then the trivial `p`-adic representation of rank one satisfies `I
 conjugate self-dual with the parameter `1`, meets the local conditions of `IsConjSelfDualOfLevel` at
 all finite places (the level is `∅`) with the single jump `0` at each embedding of `E` in `ℂ`, and
 inertia at each chosen place acts through the root of the label. -/
-lemma GoodTwists.Selmer.isRepOfType_one {E : Type} [Field E] [CMType E] [WeilData E]
+lemma GoodTwists.Selmer.isRepOfType_one {E : Type} [Field E] [CMType E]
     [EmbeddedNumberField E] {p : ℕ} [ThePrime p] [PadicIso p]
-    {n : Type} [Fintype n] [DecidableEq n] (ramifiedPlaces : Set (FinPlace E))
+    {n : Type} [Fintype n] (ramifiedPlaces : Set (FinPlace E))
     (O : DescentPair E Unit n) :
     IsRepOfType ramifiedPlaces O (Fintype.card Unit) (fun _ : E →+* ℂ ↦ {0})
       (fun _ : O.ChosenIndex ↦ Polynomial.X - 1) ∅ (1 : GalRep p E Unit) := by

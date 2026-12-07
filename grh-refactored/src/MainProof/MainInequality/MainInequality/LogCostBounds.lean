@@ -1,5 +1,6 @@
 module
 
+public import MainProof.UpperBound.ShortProjectedPoincareSpan.Bounds
 import MainProof.Data.PoincareMap
 
 import MainProof.Data.LevelsAndForms
@@ -9,12 +10,16 @@ public import MainProof.Data.HermitianSpaces
 public import MainProof.Data.ThetaLifts
 public import MainProof.MainInequality.CompositeLiftBounds
 import MainProof.Data.CriticalPairs
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossSums
+import MainProof.Data.PrimeLosses.PrimeKinds
 import MainProof.Data.PrimeLosses
+import MainProof.Data.PrimeLosses.PrimeLossSums
 public import MainProof.Data.PoincareMap
 public import MainProof.MainInequality.SourceForms
 public import KeyTheorems.ChainVolume.LogBounds
-import MainProof.MainInequality.TotalRemainderOfShortFamily
+public import MainProof.MainInequality.TotalRemainderOfShortFamily
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -118,7 +123,7 @@ public import Foundations.Analysis.General.Analysis.WeightedFloor
 import Foundations.Analysis.General.Analysis.WeightedFloor
 public import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyEstimates
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
@@ -202,8 +207,21 @@ lemma spanningTranslateFactor_le_logBudget :
 /-- The lift ratios use the fourth-logarithm budget, and the pair scalars
 of the chain cost at most `b`. -/
 lemma normalizedVolumeLogCost_le :
-    D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound ≤
+    D.chainLiftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound ≤
       D.f * D.a * D.logB ^ 4 + D.b := by
+  have h_card : Fintype.card D.LiftIndex = D.m := by
+    let equiv : D.LiftIndex ≃ ↥(Finset.Icc 1 D.m) :=
+      Equiv.subtypeEquivRight fun j ↦ by simp only [LiftIndex, Set.mem_Icc, Finset.mem_Icc]
+    rw [Fintype.card_congr equiv]
+    simp only [Fintype.card_coe, Nat.card_Icc, Nat.add_sub_cancel]
+  have h_stage : D.chainComparisonArchLogBound ≤
+      D.m * ((11 / 4 : ℝ) * ThetaLift.carrierArchLogBound D.f D.m D.b D.logB) := calc
+    _ ≤ ∑ _ : D.LiftIndex, (11 / 4 : ℝ) * ThetaLift.carrierArchLogBound D.f D.m D.b D.logB :=
+      Finset.sum_le_sum fun j _ ↦
+        ThetaLift.comparisonStageArchLogBound_le
+          (D.comparisonGluingScaleLogBound_le_carrierArchLogBound j)
+          D.comparisonFrameArchLogBound_le_carrierArchLogBound_div_four
+    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, h_card, nsmul_eq_mul]
   let loss : ℝ := D.f * D.a * D.logB ^ 4
   have h_pair_norm : D.x ^ 33 + 8 * D.f ≤ D.projectionDenominatorLogBudget := D.le_of_hasLogBound
   have h_pair_test : D.f * D.m / D.k * D.b + 3 * D.x ^ 34 ≤ D.projectionDenominatorLogBudget :=
@@ -212,23 +230,28 @@ lemma normalizedVolumeLogCost_le :
   have h_pair : D.mainPairInverseRatioLogError ≤ 6 * D.projectionDenominatorLogBudget := by
     rw [AdmissibleData.mainPairInverseRatioLogError.eq_def, ThetaLift.mainPairInverseRatioLogError.eq_def]
     linarith only [h_pair_norm, h_pair_test, h_auxiliary]
-  have h_lift :
-      D.liftDeterminantRatioLogError ≤ D.k * (D.logB * D.projectionDenominatorLogBudget) := calc
-    _ ≤ D.comparisonOperatorArchLogBound + D.r * D.projectionDenominatorLogBudget +
-        10 * D.m * D.x₁ + D.k * (6 * D.projectionDenominatorLogBudget) := by
-      rw [liftDeterminantRatioLogError.eq_def]
-      have h_weighted := mul_le_mul_of_nonneg_left h_pair (Nat.cast_nonneg D.k)
-      linarith only [h_weighted]
-    _ ≤ _ := D.le_of_hasLogBound
-  have h_lifts : D.m * D.liftDeterminantRatioLogError ≤ loss := by
-    have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
-    have hk : (D.k : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
-    calc
-      _ ≤ D.m * (D.k * (D.logB * D.projectionDenominatorLogBudget)) := by gcongr
-      _ = loss := by
-        dsimp only [loss]
-        rw [projectionDenominatorLogBudget, errorUnit]
-        field_simp
+  have h_weightedPair := mul_le_mul_of_nonneg_left h_pair (Nat.cast_nonneg D.k)
+  have h_lift : (11 / 4 : ℝ) * ThetaLift.carrierArchLogBound D.f D.m D.b D.logB +
+      (D.r * D.projectionDenominatorLogBudget + 10 * D.m * D.x₁ +
+        D.k * (6 * D.projectionDenominatorLogBudget)) ≤
+      D.k * (D.logB * D.projectionDenominatorLogBudget) := D.le_of_hasLogBound
+  have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
+  have hk : (D.k : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
+  have h_lifts : D.chainLiftDeterminantRatioLogError ≤ loss := calc
+    _ ≤ D.m * ((11 / 4 : ℝ) * ThetaLift.carrierArchLogBound D.f D.m D.b D.logB) +
+        D.m * (D.r * D.projectionDenominatorLogBudget + 10 * D.m * D.x₁ +
+          D.k * (6 * D.projectionDenominatorLogBudget)) :=
+      add_le_add h_stage (mul_le_mul_of_nonneg_left
+        (add_le_add le_rfl h_weightedPair) (Nat.cast_nonneg D.m))
+    _ = D.m * ((11 / 4 : ℝ) * ThetaLift.carrierArchLogBound D.f D.m D.b D.logB +
+        (D.r * D.projectionDenominatorLogBudget + 10 * D.m * D.x₁ +
+          D.k * (6 * D.projectionDenominatorLogBudget))) := (mul_add ..).symm
+    _ ≤ D.m * (D.k * (D.logB * D.projectionDenominatorLogBudget)) :=
+      mul_le_mul_of_nonneg_left h_lift (Nat.cast_nonneg D.m)
+    _ = loss := by
+      dsimp only [loss]
+      rw [projectionDenominatorLogBudget, AdmissibleData.WeightScales.errorUnit]
+      field_simp
   have h_chain : D.chainDeterminantRatioScalarLogBound ≤ D.b := by
     have h_card : (D.m.choose 2 : ℝ) ≤ D.m * D.m := by
       exact_mod_cast (by simpa only [pow_two] using Nat.choose_le_pow D.m 2 :
@@ -269,7 +292,7 @@ noncomputable def shortLengthGainLogCost : ℝ :=
 
 open LevelPlaces.LevelForm Parameters NumberField in
 /-- The class factor is at most the exponential of the numerical projection budget. -/
-private lemma projectedPoincareClassFactor_le_exp : D.projectedPoincareClassFactor ≤ exp (D.x ^ 99) := by
+lemma projectedPoincareClassFactor_le_exp : D.projectedPoincareClassFactor ≤ exp (D.x ^ 99) := by
   -- The last level contains the principal level at `D.piM * D.piN`.
   have h_mem (i) : D.piM * D.piN ∈ ((D.levelPlaces ClassField.TameChar.one).placeAt i).asIdeal := by
     obtain ⟨i, v, h_above, hv⟩ | ⟨v, hv⟩ := i
@@ -312,42 +335,46 @@ private lemma projectedPoincareClassFactor_le_exp : D.projectedPoincareClassFact
       mul_le_mul_of_nonneg_right (exp_le_exp.2 h_class) (pow_nonneg (exp_nonneg _) _)
     _ ≤ _ := D.le_of_hasLogBound D.lt_of_hasLogBound
 
+/-- The difference between the gain sum and the rounded gain sum is at most
+`D.errorUnit + D.b`. -/
+lemma gainSum_sub_roundedGainSum_le :
+    D.gainSum - D.roundedGainSum ≤ D.errorUnit + D.b := by
+  have h_sum : D.gainSum = ProductFormula.weightedLogSum D.gainPrimes D.gain := by
+    simp only [gainSum, ProductFormula.weightedLogSum_eq_sum]
+    refine sum_subset subset_union_left fun p hp hp_notMem ↦ ?_
+    rw [mem_singleton.1 ((mem_union.1 hp).resolve_left hp_notMem)]
+    have h_gain : D.gain D.N = 0 :=
+      ThetaFunction.gainAtPrime_eq_zero_of_split P.d D.N D.m D.k D.a D.aPlaces
+        (fun e ↦ D.placeOfInt (-D.N ^ e)) D.weight
+        (Parameters.chiK_eq_one_of_modEq_one D.N_modEq_one_conductor)
+    rw [h_gain, zero_mul]
+  rw [h_sum, roundedGainSum]
+  simp only [ProductFormula.weightedLogSum_eq_sum]
+  calc
+    _ ≤ (∑ p ∈ D.gainPrimes, D.allowedLoss p * log p) +
+        ∑ p ∈ D.gainPrimes, log p :=
+      Analysis.sum_mul_sub_sum_floor_sub_mul_le D.gainPrimes
+        D.gain D.allowedLoss (fun p : ℕ ↦ log p) fun p hp ↦
+          log_nonneg (Nat.one_le_cast.2
+            (Nat.prime_of_mem_filter_prime_union_singleton D.N_prime hp).one_le)
+    _ ≤ _ := add_le_add ((D.sum_allowedLoss_mul_log_le _).trans D.primeLossLogBound_le_errorUnit)
+      D.sum_log_smallNonsplitPrimes_union_le
+
 /-- The short-length and gain cost fits the budget `f * a * log B ^ 4`. -/
 private lemma shortLengthLogCost_add_gainGap_le :
     D.shortLengthGainLogCost ≤ D.f * D.a * D.logB ^ 4 := by
   let B := log D.shortSpanningThreshold
   let logClassFactor := log D.projectedPoincareClassFactor
-  let gainSum : ℝ := ∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p
-  let roundedGainSum : ℝ := ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, (D.gainExponent p : ℝ) * log p
   let loss : ℝ := D.f * D.a * D.logB ^ 4
   have hB : exp B = D.shortSpanningThreshold := exp_log D.shortSpanningThreshold_pos
-  have h_cost : B + D.compositeLiftLogError + logClassFactor + 2 * (gainSum - roundedGainSum) ≤ loss := by
+  have h_cost : B + D.compositeLiftLogError + logClassFactor + 2 * (D.gainSum - D.roundedGainSum) ≤ loss := by
     have h_lift := D.compositeLiftLogError_le_errorUnit
     have h_source : B ≤ D.errorUnit :=
       exp_le_exp.1 (hB.le.trans D.shortSpanningThreshold_le_exp_errorUnit)
     have h_class : logClassFactor ≤ D.x ^ 99 :=
       (log_le_iff_le_exp D.projectedPoincareClassFactor_pos).2 D.projectedPoincareClassFactor_le_exp
-    have h_gain : gainSum - roundedGainSum ≤ D.errorUnit + D.b := by
-      have h_rounding : gainSum - roundedGainSum ≤
-          D.errorUnit +
-            ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, log p := by
-        dsimp only [gainSum, roundedGainSum]
-        have h_sum : (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) =
-            ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, D.gain p * log p := by
-          refine sum_subset subset_union_left fun p hp hp_notMem ↦ ?_
-          rw [mem_singleton.1 ((mem_union.1 hp).resolve_left hp_notMem)]
-          have h_gain : D.gain D.N = 0 :=
-            ThetaFunction.gainAtPrime_eq_zero_of_split P.d D.N D.m D.k D.a D.aPlaces
-            (fun e ↦ D.placeOfInt (-D.N ^ e)) D.weight
-            (Parameters.chiK_eq_one_of_modEq_one
-              D.N_modEq_one_conductor)
-          rw [h_gain, zero_mul]
-        rw [h_sum]
-        refine (Analysis.sum_mul_sub_sum_floor_sub_mul_le (D.smallNonsplitPrimes ∪ {D.N})
-          D.gain D.allowedLoss (fun p : ℕ ↦ log p) fun p hp ↦
-            log_nonneg (Nat.one_le_cast.2 (Nat.prime_of_mem_filter_prime_union_singleton D.N_prime hp).one_le)).trans ?_
-        exact add_le_add (D.sum_allowedLoss_mul_log_le_errorUnit _) le_rfl
-      exact h_rounding.trans (add_le_add le_rfl D.sum_log_smallNonsplitPrimes_union_le)
+    have h_gain : D.gainSum - D.roundedGainSum ≤ D.errorUnit + D.b :=
+      D.gainSum_sub_roundedGainSum_le
     have h_overhead : D.x ^ 99 + 4 * D.errorUnit + 2 * D.b ≤ loss := D.le_of_hasLogBound
     linarith
   exact h_cost
@@ -360,18 +387,18 @@ lemma shortFamilyDeficitFraction_le_half : 4 / D.b ^ 2 ≤ (2 : ℝ)⁻¹ :=
 lemma sum_projectedPoincareMinorExponent_mul_log_le
     {sourceSize translateFactor : ℝ} {n : ℕ} {U : Finset ℕ}
     (h_size : 0 ≤ sourceSize) (h_count : sourceSize ≤ translateFactor * D.targetDim)
-    (hU : ∀ p ∈ U, p.Prime) (h_sub : D.smallNonsplitPrimes ∪ {D.N} ⊆ U) :
+    (hU : ∀ p ∈ U, p.Prime) (h_sub : D.gainPrimes ⊆ U) :
     ∑ p ∈ U, (sourceSize * D.allowedLoss p - n * (D.gainExponent p : ℝ)) * log p ≤
-      -(n * ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, (D.gainExponent p : ℝ) * log p) +
+      -(n * D.roundedGainSum) +
         D.targetDim * (translateFactor * D.errorUnit) := by
   calc
     _ ≤ sourceSize * D.errorUnit -
-        n * ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, (D.gainExponent p : ℝ) * log p :=
+        n * D.roundedGainSum :=
       D.sum_scaledAllowedLoss_sub_scaledGain_mul_log_le h_sub h_size (fun p hp hmissing ↦ by
         let : Fact p.Prime := ⟨hU p hp⟩
         exact D.gainExponent_eq_zero_of_notMem p hmissing)
     _ ≤ (translateFactor * D.targetDim) * D.errorUnit -
-        n * ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, (D.gainExponent p : ℝ) * log p :=
+        n * D.roundedGainSum :=
       sub_le_sub_right (mul_le_mul_of_nonneg_right h_count (HasLogBound.pos D).le) _
     _ = _ := by ring
 

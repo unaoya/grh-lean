@@ -2,6 +2,9 @@ module
 
 public import AutomorphicTheory.ThetaLift.Weil.Periods.Unfolding
 public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation
+public import AutomorphicTheory.ThetaLift.EdgePairs.GradeZeroSplitting
+public import AutomorphicTheory.ThetaLift.EdgePairs.DoubleLiftData
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Products of constant terms along two lifts
@@ -9,7 +12,7 @@ public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation
 The product of two constant terms descends through the gradings of a pair of lifts.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -157,6 +160,7 @@ lemma DoubleLiftData.stackedPositiveCoords_spec (D : DoubleLiftData X'' q Y Y' Y
     kAdelic_mulVec σ rfl hu, iAdelic, Space.ratMap, Matrix.mul_assoc, ← mulVec_mulVec, ← mulVec_add]
   simp only [u, DoubleLiftData.stackedDifference, sub_add_cancel, x_inv_mulVec_matrixToVec]
 
+omit [Fintype X'] in
 /-- The stacked map `stackedStringMap Y Y' Y''` = (T*, T'), with `T = Y.stringMap Y'` and
 `T' = Y'.stringMap Y''`, is isotropic. Its `formAdjoint` for `flipSum V V''` times it is -T T* + T'*
 T' = 0: given the double-lift data `D`, both products depend only on `Y'` and the common constant
@@ -168,6 +172,7 @@ lemma formAdjoint_stackedStringMap_mul_stackedStringMap (D : DoubleLiftData X'' 
   rw [stackedStringMap, formAdjoint_fromRows]
   simp [formAdjoint_stringMap_mul_stringMap, D.c_eq, formAdjoint_formAdjoint, fromCols_mul_fromRows]
 
+omit [Fintype X] [Fintype X'] in
 /-- In the second argument `h` of `constTermAtStringMap`, a unipotent `n` in `Y'.unipotent` moves
 into the map at which `constTerm` is taken: `Y.stringMap Y'` is multiplied on the left by the matrix
 of `n⁻¹` in rational coordinates. -/
@@ -179,6 +184,7 @@ lemma constTermAtStringMap_unipotent_mul_right {Y' : Grading V' N X' (s - 1)}
   simpa using Y.constTerm_mul (Y' := Y') Y'.gradeOf_stringReversal
     (.inr ⟨one_mem _, Y'.mem_unipotent.1 hn⟩) g h _
 
+omit [Fintype X] [Fintype X'] in
 /-- For `n` in `Y.unipotent`, `Y.constTermAtStringMap Y' α f (n * g) h` is `Y.constTerm` for the
 weights `Y'.gradeOf` of `twistedPairWeil α (g, h) f` at `Y.stringMap Y' * V.ratCoordMatrix n`: the
 factor `n` moves into the point of the constant term, on the right. -/
@@ -190,6 +196,7 @@ lemma constTermAtStringMap_unipotent_mul_left {Y' : Grading V' N X' (s - 1)}
   simpa using Y.constTerm_mul (Y' := Y') Y'.gradeOf_stringReversal
     (.inr ⟨hn, Y'.mem_unipotent.1 (one_mem _)⟩) g h _
 
+omit [Fintype X] [Fintype X'] in
 /-- For odd `s` and `W` equivariant for `Y` (left translation by unipotents acts by a character),
 the product of `W` and the constant term at `Y.stringMap Y'`, with the characters `rankTwist a`, is
 invariant under the unipotent group of `Y`: the two characters cancel. -/

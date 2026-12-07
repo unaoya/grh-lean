@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Mixed models and zero terms of a pair with one split space: Levi and radical laws

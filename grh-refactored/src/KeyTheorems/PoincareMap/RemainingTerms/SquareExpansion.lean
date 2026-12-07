@@ -1,6 +1,10 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Sum
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # The expansion of the squares and the second moment near the Bessel subgroup
@@ -304,14 +308,14 @@ lemma amplitudeSum_besselS_eq_zero {side : FullOrCut} {s : S.ResidueGL}
 
 /-- The complement of the Bessel subgroup is stable under multiplication by the unipotent group
 `besselU` on both sides. -/
-lemma isStable_compl_besselS [HasPrimitiveRoot5040 E] :
+lemma isStable_compl_besselS :
     S.IsStable ((S.ratMiddle E).besselS : Set (S.G E))ᶜ :=
   fun u hu u' hu' γ ↦ (S.isStable_besselS u hu u' hu' γ).not
 
 /-- Let `E` contain a primitive `5040`-th root of unity and let the filling `S` be admissible
 (`HasLevelAndSizeBounds`). An integral `ζ ∈ E` with `ζ ζ̄ = 1` that is `1` modulo every place of
 `chosenPlaces i`, the finite places of norm `p_i = levelPrime i` chosen in `S`, is `1`. -/
-lemma eq_one_of_reduceAt_scalar_eq_one [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {ζ : E}
+lemma eq_one_of_reduceAt_scalar_eq_one [S.HasLevelAndSizeBounds] {ζ : E}
     (hζ : ζ * star ζ = 1) (h_int : (ζ : 𝔸f E) ∈ Ô E) (i : Fin 2)
     (h_residue : ∀ w : S.chosenPlaces i, NumberFields.reduceAt (w : FinPlace E) ⟨ζ, h_int⟩ = 1) : ζ = 1 := by
   -- View `ζ` as an isometry `z` of the standard lattice of rank one and apply freeness to it.
@@ -609,6 +613,23 @@ private lemma sqrt_inv_pow_mul_identitySecondMoment_le {e : ℕ} (he : 40 ≤ e)
     _ = _ := by
       rw [Real.sqrt_mul' _ h_id_nonneg, Real.sqrt_inv, pow_mul _ 20 2, Real.sqrt_sq (by positivity)]
 
+/-- Relative square-root errors for the cutoff and for pairs of terms with different links. -/
+noncomputable def remainingSecondMomentSqrtError (S : BesselSeriesData E 𝔰) : ℝ :=
+  (S.b ^ 20)⁻¹ + (√(S.b ^ (𝔰.k * Core.numInfPlaces E)))⁻¹
+
+/-- Each of the two square-root errors is bounded by the inverse twentieth power. -/
+lemma remainingSecondMomentSqrtError_le (S : BesselSeriesData E 𝔰) :
+    S.remainingSecondMomentSqrtError ≤ 2 * (S.b ^ 20)⁻¹ := by
+  have hb : 0 < S.b := S.b_pos
+  have h_root := Real.sqrt_le_sqrt
+    (pow_le_pow_right₀ S.one_le_b S.forty_le_k_mul_numInfPlaces)
+  rw [pow_mul S.b 20 2, Real.sqrt_sq (by positivity)] at h_root
+  have h_inv : (√(S.b ^ (𝔰.k * Core.numInfPlaces E)))⁻¹ ≤ (S.b ^ 20)⁻¹ :=
+    (inv_le_inv₀ (Real.sqrt_pos.2 (pow_pos hb (𝔰.k * Core.numInfPlaces E)))
+      (pow_pos hb 20)).2 h_root
+  unfold remainingSecondMomentSqrtError
+  linarith
+
 /-- Let `E` contain a primitive `5040`-th root of unity, let the filling `S` be admissible
 (`HasLevelAndSizeBounds`), and let `Ω` avoid the cosets of the reduction of the Bessel subgroup by the roots
 of unity `ζ ≠ 1`. For each block over `Ω` and each link, sum the amplitudes for the cut Bessel
@@ -616,38 +637,31 @@ function of the terms with that link and nonzero `termDisc`; let the squared nor
 (`linkSecondMoment`) add up to at most `C unipotentCovolume²`, with `C ≥ 0` and the positive
 constant `unipotentCovolume` that stands for the covolume of the unipotent lattice at a class. Then
 the second moment over `Ω` of the terms off the Bessel subgroup, for the full Bessel function, has
-square root at most `C^(1/2) + b⁻¹⁵ 𝒟_id^(1/2)`, where `b = S.b` and `𝒟_id = identitySecondMoment`
-is the order of the reduction of the Bessel subgroup times the number `sourceDim` of pairs of a
-class and a coordinate. -/
+square root at most `√C + S.remainingSecondMomentSqrtError * √S.identitySecondMoment`. -/
 theorem sqrt_secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     {Ω : Set S.ResidueGL} (hΩ : S.AvoidsScalarCosets Ω) {C : ℝ} (hC : 0 ≤ C)
     (h_links : linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤ .ofReal
       (C * S.unipotentCovolume ^ 2)) :
     √(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω) ≤
-      √C + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
-  have hb : 1000 ≤ S.b := S.thousand_le_b
-  have h_links_sqrt : √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E)) ≤
-      (S.b ^ 20)⁻¹ * √S.identitySecondMoment := by
-    rw [div_eq_inv_mul]
-    exact sqrt_inv_pow_mul_identitySecondMoment_le S.forty_le_k_mul_numInfPlaces
-  have h_small : 2 * (S.b ^ 5)⁻¹ ≤ 1 := by
-    grw [← hb]
-    norm_num
+      √C + S.remainingSecondMomentSqrtError * √S.identitySecondMoment := by
+  have hb : 0 < S.b := S.b_pos
+  have h_id : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
   calc
     _ ≤ √C + (√((S.b ^ 40)⁻¹ * S.identitySecondMoment) +
         √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) :=
       sqrt_secondMoment_compl_besselS_le_add_sqrt hΩ hC (secondMoment_sub_cut_le _) h_links
-    _ ≤ √C + ((S.b ^ 20)⁻¹ * √S.identitySecondMoment + (S.b ^ 20)⁻¹ * √S.identitySecondMoment) :=
-      add_le_add le_rfl (add_le_add (sqrt_inv_pow_mul_identitySecondMoment_le le_rfl) h_links_sqrt)
-    _ = √C + 2 * (S.b ^ 5)⁻¹ * ((S.b ^ 15)⁻¹ * √S.identitySecondMoment) := by ring
-    _ ≤ √C + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by grw [h_small, one_mul]
+    _ = _ := by
+      rw [remainingSecondMomentSqrtError, Real.sqrt_mul' _ h_id, Real.sqrt_inv,
+        pow_mul _ 20 2, Real.sqrt_sq (by positivity), Real.sqrt_div' _ (by positivity),
+        div_eq_inv_mul]
+      ring
 
 /-- Let `E` contain a primitive `5040`-th root of unity and let the filling `S` be admissible
 (`HasLevelAndSizeBounds`). Let `s` coincide, at the chosen places above `p_i = levelPrime i`, with an element
 `t` of `reducedImage besselS`, the reduction of the Bessel subgroup. Then the product of the norms
 `p_i` of these places and their conjugates is at most `frameIntersectionPlaceNormProd s`, the product of the norms of the
 places at which `s` meets, as `s` meets at each of them. -/
-lemma prod_levelPrime_le_frameIntersectionPlaceNormProd_of_eq [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
+lemma prod_levelPrime_le_frameIntersectionPlaceNormProd_of_eq
     {s t : S.ResidueGL} (ht : t ∈ S.reducedImage besselS) {i : Fin 2} (hs : s i = t i) :
     ∏ _ : S.chosenPlaces i × Bool, S.levelPrime i ≤ S.frameIntersectionPlaceNormProd s := by
   classical
@@ -660,7 +674,7 @@ lemma prod_levelPrime_le_frameIntersectionPlaceNormProd_of_eq [HasPrimitiveRoot5
 /-- The set of the `s` that coincide with an element of `R̄₀`, the reduction of the Bessel subgroup,
 at the chosen places above `p_i` avoids the cosets `ζ R̄₀` with `ζ ≠ 1`: such an `s` fixes the first
 frame vector there, so `ζ` is `1` modulo these places. -/
-lemma avoidsScalarCosets_setOf_exists_apply_eq [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
+lemma avoidsScalarCosets_setOf_exists_apply_eq [S.HasLevelAndSizeBounds]
     (i : Fin 2) : S.AvoidsScalarCosets
       {s : S.ResidueGL | ∃ t ∈ S.reducedImage besselS, s i = t i} := by
   rintro ζ h_int hζ h_ne s ⟨t, ht, hs⟩ ⟨t', ht', h_coset⟩
@@ -686,7 +700,7 @@ lemma M_div_b_le_levelPrime_sq (i : Fin 2) : S.M / S.b ≤ (S.levelPrime i : ℝ
 /-- The second moment near the Bessel subgroup. Let `E` contain a primitive `5040`-th root of unity
 and let the filling `S` be admissible (`HasLevelAndSizeBounds`). Let `Ω` be the set of `s` that coincide with
 an element of `R̄₀` at the chosen places above `p_i`. Then the second moment over `Ω` of the terms
-off the Bessel subgroup, that is `∑ ‖P_s - r_ψ(s)‖²`, is at most `b⁻¹² 𝒟_id`. Here `P_s` and
+off the Bessel subgroup, that is `∑ ‖P_s - r_ψ(s)‖²`, is at most `(3 b⁻²⁰)² 𝒟_id`. Here `P_s` and
 `r_ψ(s)` are the operators whose blocks at `s` are the conjugates of the amplitude sums of all terms
 and of the terms in the Bessel subgroup, divided by `unipotentCovolume`, `R̄₀` is the reduction of
 the Bessel subgroup, `p_i = levelPrime i`, `b` is the parameter `S.b` of the filling and
@@ -694,10 +708,10 @@ the Bessel subgroup, `p_i = levelPrime i`, `b` is the parameter `S.b` of the fil
 a coordinate. -/
 theorem secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [hS : S.HasLevelAndSizeBounds] (i : Fin 2) :
     secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ)
-      {s : S.ResidueGL | ∃ t ∈ S.reducedImage besselS, s i = t i} ≤ (S.b ^ 12)⁻¹ *
+      {s : S.ResidueGL | ∃ t ∈ S.reducedImage besselS, s i = t i} ≤ (3 * (S.b ^ 20)⁻¹) ^ 2 *
         S.identitySecondMoment := by
   classical
-  have hb : 1000 ≤ S.b := S.thousand_le_b
+  have hb : 0 < S.b := S.b_pos
   have h_id_nonneg : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
   have h_main_nonneg : 0 ≤ S.mainSecondMoment := mainSecondMoment_nonneg
   set Ω : Set S.ResidueGL := {s | ∃ t ∈ S.reducedImage besselS, s i = t i}
@@ -743,17 +757,12 @@ theorem secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [hS : S.HasLevelA
         add_le_add ((Real.sqrt_le_sqrt h_links).trans (sqrt_inv_pow_mul_identitySecondMoment_le h_exp))
           (add_le_add (sqrt_inv_pow_mul_identitySecondMoment_le le_rfl) h_different)
       _ = _ := by ring
-  have h_small : (3 * (S.b ^ 20)⁻¹) ^ 2 ≤ (S.b ^ 12)⁻¹ := by
-    have h_nine : 9 ≤ S.b ^ 28 :=
-      (by linarith : (9 : ℝ) ≤ S.b).trans (le_self_pow₀ S.one_le_b (by norm_num))
-    calc
-      _ = 9 * (S.b ^ 40)⁻¹ := by norm_num [mul_pow, inv_pow, ← pow_mul]
-      _ ≤ S.b ^ 28 * (S.b ^ 40)⁻¹ := mul_le_mul_of_nonneg_right h_nine (by positivity)
-      _ = _ := by
-        have h_pow : S.b ^ 40 = S.b ^ 28 * S.b ^ 12 := pow_add S.b 28 12
-        rw [h_pow]
-        field
-  grw [(Real.sqrt_le_iff.1 h_sqrt).2, mul_pow, Real.sq_sqrt h_id_nonneg, h_small]
+  calc
+    _ = (√(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω)) ^ 2 :=
+      (Real.sq_sqrt secondMoment_nonneg).symm
+    _ ≤ (3 * (S.b ^ 20)⁻¹ * √S.identitySecondMoment) ^ 2 :=
+      pow_le_pow_left₀ (Real.sqrt_nonneg _) h_sqrt 2
+    _ = _ := by rw [mul_pow, Real.sq_sqrt h_id_nonneg]
 
 end BesselSeriesData
 

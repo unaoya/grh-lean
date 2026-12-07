@@ -7,7 +7,7 @@ public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.DescentPairOfData
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
@@ -127,7 +127,6 @@ open GoodTwists
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -212,7 +211,7 @@ open Finset Fintype Subgroup LevelPlaces
 and the group orders of the initial and first stages, with a correction given
 by the number of entries above the diagonal blocks. The chosen places agree
 with those of the level without a twist. -/
-lemma lastLevelIndex_eq_of_firstBlock {E R T : Type} [Field E] [CMType E] [WeilData E]
+lemma lastLevelIndex_eq_of_firstBlock {E R T : Type} [Field E] [CMType E]
     [Fintype R] [DecidableEq R] [Fintype T] [DecidableEq T]
     (O₀ O : DescentPair E R (R ⊕ T)) [IsEmpty O₀.TwistIndex] (m : ℕ)
     (e : O₀.ChosenIndex ≃ O.ChosenIndex)
@@ -289,7 +288,7 @@ lemma LevelForm.inner_eq_mul_inner_of_toAlgForm_eq
     {S : LevelPlaces E}
     {H : Subgroup ((i : S.ChosenIndex ⊕ S.TwistIndex) → GL n (ResField (S.placeAt i)))}
     {χ : H →* ℂ} {φ ψ : S.LevelForm H χ κ e}
-    {f g : V.Form (FormKernel.ofWeight V κ e h_param)}
+    {f g : V.Form (FormKernel.ofWeight κ e h_param)}
     (hf : V.toAlgForm h_param f = φ.val) (hg : V.toAlgForm h_param g = ψ.val) :
     inner ℂ φ ψ = stdLevelIndex (levelOf S.placeAt H) * Fintype.card (WeylIndex n κ) * inner ℂ f g := by
   rw [LevelForm.inner_eq_petersson V h_param φ ψ, ← hf, ← hg,

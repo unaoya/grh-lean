@@ -29,6 +29,8 @@ public import MainProof.Data.Sizes.LevelPrimes
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Scales
 public import MainProof.Data.Sizes.Weights
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Products span
@@ -67,7 +69,7 @@ Steps 1 and 3 use only the carrier and the point where the approximation is take
   with the kernel θ°.
 
 Notions from other files:
-* `AdmissibleData.b`: The large scale b of the data, the weight at the b-places, as a real number.
+* `AdmissibleData.WeightScales.b`: The large scale b of the data, the weight at the b-places, as a real number.
 * `ThetaLift.kernelSeparationExponent`: The number n_* = 2ft³, where f is the number of infinite places of E and t = 5r.
 * `AdmissibleData.SecondFactorIndex`: The index set of V°: the r indices of W_j and t − 9m − 1 − r further
   ones.

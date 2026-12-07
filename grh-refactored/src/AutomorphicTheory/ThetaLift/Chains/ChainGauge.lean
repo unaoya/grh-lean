@@ -27,7 +27,7 @@ namespace ThetaLift
 
 open Finset Real
 
-variable {E : Type} [Field E] [CMType E] [WeilData E]
+variable {E : Type} [Field E] [CMType E]
   {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
   [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
   {κ : NumberField.InfinitePlace E → ℕ → ℕ}

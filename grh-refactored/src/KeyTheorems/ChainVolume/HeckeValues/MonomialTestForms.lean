@@ -9,7 +9,6 @@ public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
@@ -59,8 +58,8 @@ open ThetaLift.Rows
 /-- The stabilizer `classAut stdRatPoints K g` is trivial when the reduction at the
 selected subfamily is trivial and its common residue cardinality exceeds the squared rank bound. -/
 theorem _root_.AutomorphicForm.classAut_eq_bot_along_restricted_level_family
-    {E n I J : Type} [Field E] [CMType E] [Nontrivial (NumberField.InfinitePlace E)]
-    [Fintype n] [DecidableEq n] [Fintype I] [Fintype J]
+    {E n I J : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] [Fintype J]
     (w : I → FinPlace E) (e : J → I) (h_inj : Function.Injective (w ∘ e))
     (h_card : Fintype.card J = Core.numInfPlaces E) {p : ℕ} (h_q : ∀ i, (w (e i)).q = p)
     {K : Subgroup (Gf E n)} (h_level : K ≤ levelOf w ⊥)
@@ -74,7 +73,6 @@ theorem _root_.AutomorphicForm.classAut_eq_bot_along_restricted_level_family
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -120,7 +118,6 @@ form. A subfamily of chosen places gives the rank bound for the class stabilizer
 and the level divisibility and integral normalization give the weights at each prime. -/
 private theorem monomialPointClassSum_isTestForm_of_common_chosenPlaces
     {P : Parameters} {s : ℕ} {I J : Type} [Fintype I] [Fintype J]
-    [Nontrivial (NumberField.InfinitePlace (P.E s))]
     {allowed : Set (FinPlace (P.E s))} {pointUpper levelModulus : ℕ} {weightUpper : ℝ}
     {mainPair q₁ q₂ q₃ : ClassField.CriticalPair (P.E s) allowed pointUpper weightUpper}
     (h_main : mainPair.HasLiftRank (RankOneIndex mainPair.z))
@@ -234,7 +231,6 @@ and its kernel pairing is the product of the monomial kernel and the three integ
 algebraic parts. The same class sum supplies both conclusions. -/
 private theorem exists_monomialTestForm_of_common_chosenPlaces
     {P : Parameters} {s : ℕ} {I J : Type} [Fintype I] [Fintype J]
-    [Nontrivial (NumberField.InfinitePlace (P.E s))]
     {allowed : Set (FinPlace (P.E s))} {pointUpper levelModulus : ℕ} {weightUpper : ℝ}
     {mainPair q₁ q₂ q₃ : ClassField.CriticalPair (P.E s) allowed pointUpper weightUpper}
     (h_main : mainPair.HasLiftRank (RankOneIndex mainPair.z))

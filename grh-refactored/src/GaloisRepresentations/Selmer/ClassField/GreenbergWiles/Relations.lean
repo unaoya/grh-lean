@@ -236,7 +236,7 @@ lemma apply_eq_zero_of_notMem (hS : ∀ v ∈ D.localPrimes, ↑q ∈ v.asIdeal)
 Then some cocycle in `Z(range s.v)` has the values `a`, `-a`, `-cyc(g) g⁻¹ a` at `γ i`, `γ j`,
 `γ k` (added where indices coincide) and `0` at the other `γ n`. -/
 lemma exists_cocycle_three_values (hS : ∀ v ∈ D.localPrimes, ↑q ∈ v.asIdeal) {I : Set Gal(Ω/K)}
-    {J : Type} [Fintype J] [DecidableEq J] (s : SplitPlaces m q I D.subgroup J) {γ : J → Gal(Ω/K)}
+    {J : Type} [Finite J] [DecidableEq J] (s : SplitPlaces m q I D.subgroup J) {γ : J → Gal(Ω/K)}
     (hγ : ∀ i : J, IsTameGeneratorFor (K := K) m (s.valuationSubring i) (γ i)) {i j k : J}
     {g : Gal(Ω/K)}
     (hφ : ∀ y : DiscreteUnits Ω, m • y ∈ fixedSUnits q D.subgroup →
@@ -244,6 +244,7 @@ lemma exists_cocycle_three_values (hS : ∀ v ∈ D.localPrimes, ↑q ∈ v.asId
     ∃ z ∈ D.cocycles (range s.v), ∀ n : J, z (γ n) =
       (if n = i then a else 0) - (if n = j then a else 0) -
         if n = k then (cyclotomicCharMod Ω m g : ZMod m).val • M.ρ g⁻¹ a else 0 := by
+  let : Fintype J := Fintype.ofFinite J
   let : Module (ZMod m) M := AddCommGroup.zmodModule D.nsmul_eq_zero
   obtain ⟨⟨P₀, z⟩, hP, z_val⟩ := selmerZ1.exists_three_values s hγ D.apply_eq_of_mem
     D.notMem_of_isComplexConj hφ a

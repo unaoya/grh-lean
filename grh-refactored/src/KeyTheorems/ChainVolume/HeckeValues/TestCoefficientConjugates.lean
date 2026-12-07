@@ -9,7 +9,6 @@ public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
@@ -54,7 +53,6 @@ open ThetaLift.Rows
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

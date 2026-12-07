@@ -1,5 +1,7 @@
 module
 
+public import AutomorphicTheory.AutomorphicForm.General.LevelTrace
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.ThetaLift.Seesaw.StageCuts
 public import AutomorphicTheory.ThetaLift.Seesaw.UnfoldingStages
 public import AutomorphicTheory.ThetaLift.Weil.Periods.BesselOrbitBounds
@@ -73,7 +75,7 @@ theorem pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_thetaLiftChain
         stage(ξ,y,j,(Nat.le_of_succ_le hj),(Y (j + 1) hj)) z ≠ 0 →
         ∀ r ∈ (Y (j + 1) hj).besselFin, (Y (j + 1) hj).IsGraded ((V (j + 1)).lattice (r * z.2)) →
           (Y (j + 1) hj).HasLatticeBounds q.val (j + 1) (r * z.2))
-    {U : Type} [Fintype U] [DecidableEq U] (Y' : Grading (V (m + 1)) N U 0)
+    {U : Type} [DecidableEq U] (Y' : Grading (V (m + 1)) N U 0)
     (z : (V (m + 1)).Form (star (kernel (m + 1))))
     (a : (∀ j, GInf E (ε j)) → ℂ) (S : (∀ j, Gf E (I j) ⧸ J j) → ℂ)
     (hFactor : ∀ (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j)), y 0 ∈ H → y (m + 1) = 1 →
@@ -83,6 +85,8 @@ theorem pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_thetaLiftChain
         (fun i hi ↦ (Y i (Nat.le_of_lt_succ hi)).cutIntegral (stdLevel E (I i)) (β i (Nat.le_of_lt_succ hi)))
         m (Nat.lt_succ_self m) a *
       weightedCutSum (fun i ↦ ↑(1 : Gf E (I i))) (T.points H) (T.multiplicity Y) (m + 1) le_rfl S := by
+  let : Fintype U := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
+    (Y'.indexEquiv.injective.comp Sum.inl_injective)
   let Test (i : ℕ) := GradedConjugateForm (V (i + 1)) N (m - (i + 1)) (kernel (i + 1))
   let pairing (i : ℕ) (z : Test i) : ℂ :=
     ∫ h : G E (ε (i + 1)), z.form h * compUpTo lowerLift (i + 1) (source).val h ∂(V (i + 1)).quotMeasure
@@ -96,7 +100,6 @@ theorem pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_thetaLiftChain
     pairing (fun i ↦ lowerTranspose (i + 1)) ?_ ?_ ?_ ?_ hEquiv ?_
     m le_rfl Y' (by omega) z a S hFactor
   · intro z₀
-    let := z₀.indexFintype
     let := z₀.indexDecidableEq
     have hArrow := hDown 0 (Nat.zero_le m)
     rw [hDatum₀] at hArrow
@@ -108,10 +111,15 @@ theorem pairing_eq_iteratedCutIntegral_mul_weightedCutSum_of_thetaLiftChain
     exact (Y 0 (Nat.zero_le m)).integral_mul_firstLift_besselRieszMap z₀.grading hm (J 0) H hJ hH
       A g₀ t φ (rankTwist (α 0)) (datum 0) (hUp 0 (Nat.zero_le m)) (hDown 0 (Nat.zero_le m)) z₀.form hLevel
   · intro i hi z
-    exact (hUp (i + 1) hi).integral_mul_smul_formLift_swap (hDown (i + 1) hi)
-      (stdLevelIndex (J (i + 1)) : ℂ) _ z.form
+    dsimp only [pairing, lowerTranspose]
+    rw [compUpTo_succ_apply]
+    simp only [formLiftWithLevelIndex, transposedFormLiftWithLevelIndex]
+    convert congrArg ((stdLevelIndex (J (i + 1)) : ℂ) * ·)
+      ((hUp (i + 1) hi).integral_mul_formLift_swap (hDown (i + 1) hi)
+        (compUpTo lowerLift (i + 1) (source).val) z.form) using 1 <;>
+      rw [← integral_const_mul] <;> congr 1 <;> funext h <;>
+      simp only [LinearMap.smul_apply, Space.Form.smul_apply] <;> ac_rfl
   · intro i hi z ξ y x
-    let := z.indexFintype
     let := z.indexDecidableEq
     exact integral_unfoldBesselStageFromForm_mul_transposedFormLift
       Y α datum t φ.val ξ y i hi x (J (i + 1)) z.grading z.form

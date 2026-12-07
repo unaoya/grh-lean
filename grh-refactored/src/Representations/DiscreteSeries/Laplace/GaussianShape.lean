@@ -31,7 +31,7 @@ Except in the first section, the norm of a matrix is the Frobenius norm.
 See `Representations.DiscreteSeries.LaplaceMethod` for related work.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

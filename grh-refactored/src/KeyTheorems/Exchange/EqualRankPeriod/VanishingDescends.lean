@@ -3,6 +3,7 @@ module
 public import KeyTheorems.Exchange.SiegelWeil.Tower.FunctionalEquation
 public import KeyTheorems.Exchange.EqualRankPeriod.ConeImage
 public import KeyTheorems.Exchange.PlaneDescent.RemovingPlanes
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Vanishing of theta integrals descends along hyperbolic planes
@@ -88,6 +89,8 @@ lemma negCount_sumElim_hyperbolicSigns_unit {m : Type} [Fintype m] (ε : m → �
     negCount (Sum.elim (hyperbolicSigns Unit) ε) = negCount ε + 1 := by
   simp +arith [negCount_sumElim, negCount_one_and_neg_one]
 
+omit [DecidableEq b] in
+omit [Fintype b] in
 /-- Descent along one hyperbolic plane `H`. Let `A` and `X` be adapted splittings (orthonormal at
 the infinite and integral at the finite places) `W' = W ⊕ H` and `V' = V ⊕ H` of hermitian spaces.
 Let `W` be of even rank and `-k ≤ rk V - rk W / 2`, with `k ≤ μ w` at every infinite place `w`,
@@ -105,6 +108,7 @@ theorem ThetaIntegralVanishesOnIntegralRowData.of_add_plane {k : ℕ} {W : Space
     [IsBaseAdapted A] [IsBaseAdapted X] (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'} (hn_even : 2 ∣ card n)
     (hk_le : ∀ w : InfinitePlace E, k ≤ μ w) (h_range : -(k : ℤ) ≤ card r - card n / 2)
     (h_zero : ThetaIntegralVanishesOnIntegralRowData 𝔠 W' V' σ') : ThetaIntegralVanishesOnIntegralRowData 𝔠 W V σ := by
+  classical
   intro v hv y hy g
   -- Tate's integral of a suitable vector `v'` of `(W', V')` is a product of simple factors and the
   -- theta integral of `(W, V)` at `v`. Its value at `e + 1`, for `e = rk V - rk W / 2`, where these
@@ -155,7 +159,7 @@ theorem ThetaIntegralVanishesOnIntegralRowData.of_add_plane {k : ℕ} {W : Space
     (h_product (mem_Ioi.2 (mod_cast h_lower))).symm.trans h_tate_zero
   have hε_ne : ε true ≠ 0 := norm_pos_iff.1 ((ha_pos true).trans_eq (hε_norm true).symm)
   have hP_pos : 0 < P point := mul_pos (Real.rpow_pos_of_pos ideleAbs_pos _)
-    (Finset.prod_pos fun w _ ↦ Real.rpow_pos_of_pos (by simp [FinPlace.q_bounds]) _)
+    (Finset.prod_pos fun w _ ↦ Real.rpow_pos_of_pos (by simp) _)
   let coefficient : ℂ := ε true * (P point : ℂ) * Λ point * (B point : ℂ)
   have h_coefficient : coefficient ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero hε_ne (Complex.ofReal_ne_zero.mpr hP_pos.ne'))
@@ -163,6 +167,8 @@ theorem ThetaIntegralVanishesOnIntegralRowData.of_add_plane {k : ℕ} {W : Space
   have h_mul : coefficient * I = 0 := by simpa only [R, coefficient, mul_assoc] using h_R_zero
   exact (mul_eq_zero.mp h_mul).resolve_left h_coefficient
 
+omit [DecidableEq b] in
+omit [Fintype b] in
 /-- Descent along any positive number `j` of hyperbolic planes `H`. Let the hermitian space `W'`
 have the rank and number of negative signs of `W ⊕ H ^ j`, and let `V'` have the number of negative
 signs of `V ⊕ H ^ j`; its rank is then that of `V ⊕ H ^ j` too, by `σ` and `σ'`. Let `W` be of even
@@ -184,6 +190,8 @@ theorem ThetaIntegralVanishesOnIntegralRowData.of_add_planes {k : ℕ} {W' : Spa
     ThetaIntegralVanishesOnIntegralRowData 𝔠 W V σ := by
   induction j, hj using Nat.le_induction generalizing n r with
   | base =>
+    let : Fintype b := Fintype.ofInjective (σ' ∘ Sum.inl)
+      (σ'.injective.comp Sum.inl_injective)
     have h_card_W : card b + card r = card n := card_sum.symm.trans (card_congr σ)
     have h_card_W' : card b + card r' = card n' := card_sum.symm.trans (card_congr σ')
     obtain ⟨W₁, A, _⟩ := exists_isBaseAdapted Unit W s' (by simp [h_rank]) (by simp [h_negCount_W])

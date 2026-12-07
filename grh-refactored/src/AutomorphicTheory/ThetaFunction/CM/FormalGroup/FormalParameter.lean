@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.InseparableDegree
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.LogTheta
 public import AutomorphicTheory.ThetaFunction.CM.Sigma.Basic
@@ -57,14 +58,14 @@ lemma mem_normPairClosure_of_pow_eq_one {ζ : ℂ_[p]} (hζ : ζ ^ (primeNorm d 
 
 /-- The number `π_p` (`√-d` if `p = d`, and `p` otherwise) is not a unit of the valuation ring of
 `ℂ_[p]`. -/
-lemma not_isUnit_piPrimeInt : ¬IsUnit (piPrimeInt d : valRingCp p) := by
+lemma not_isUnit_piPrimeInt : ¬IsUnit (piPrimeInt d : PadicComplexInt p) := by
   rw [isUnit_integer_iff_norm_eq_one, coe_piPrimeInt]
   exact (norm_piPrime_lt_one d).ne
 
 /-- If `ϖ ^ (q - 1) = π_p u` with `q = primeNorm d p`, `π_p = piPrimeInt d` and `u` a unit of the
 valuation ring of `ℂ_[p]`, then `ϖ` has valuation `ρ_p = varpiValuation d p`. -/
-lemma norm_eq_rpow_neg_varpiValuation_of_pow_eq {ϖ : ℂ_[p]} {u : valRingCp p} (hu : IsUnit u)
-    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * u : valRingCp p)) :
+lemma norm_eq_rpow_neg_varpiValuation_of_pow_eq {ϖ : ℂ_[p]} {u : PadicComplexInt p} (hu : IsUnit u)
+    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * u : PadicComplexInt p)) :
     ‖ϖ‖ = (p : ℝ) ^ (-varpiValuation d p) := by
   rw [← pow_left_inj₀ (norm_nonneg _) (by positivity) (NeZero.ne (primeNorm d p - 1))]
   simp [← norm_piPrime_eq_rpow_pow, ← norm_pow, hϖ, isUnit_integer_iff_norm_eq_one.1 hu,
@@ -135,9 +136,9 @@ lemma coeff_one_formalParam : coeff 1 (C.formalParam : ℂ_[p]⟦X⟧) = 1 :=
 /-- Let `y` be the `p`-adic Taylor series of `C.translatedY`, let `q = primeNorm d p`, and let
 `T = C.formalParam` be the part of `y` in degrees `≡ 1` mod `q - 1`. A series `f` over `ℂ_[p]` lies
 in `𝒪[[y]] = C.integralSeriesRing` if and only if `f = g(T)` for some power series `g` with
-coefficients in the valuation ring `valRingCp p`. -/
+coefficients in the valuation ring `PadicComplexInt p`. -/
 lemma mem_integralSeriesRing_iff_exists_subst_formalParam {f : ℂ_[p]⟦X⟧} :
-    f ∈ C.integralSeriesRing ↔ ∃ g : (valRingCp p)⟦X⟧, f = subst C.formalParam (seriesToCp g) :=
+    f ∈ C.integralSeriesRing ↔ ∃ g : (PadicComplexInt p)⟦X⟧, f = subst C.formalParam (seriesToCp g) :=
   C.isSeriesGenerator_formalParam.mem_iff f
 
 /-- Taking the part of a series in degrees `≡ r` mod `q - 1`, where `q = primeNorm d p`, commutes
@@ -153,7 +154,7 @@ lemma congruencePart_subst_formalParam (r : ℕ) (f : ℂ_[p]⟦X⟧) :
 `q - 1` of the `p`-adic Taylor series of `C.translatedY`. If `T(π z) = g(T)` with `g = π z + ⋯` an
 integral series (`seriesToCp g` as a series over `ℂ_[p]`) supported in degrees `1 + i (q - 1)`, then
 the coefficient of `z ^ q` in `g` is a unit. -/
-lemma isUnit_coeff_primeNorm_of_rescale_formalParam_eq {g : (valRingCp p)⟦X⟧}
+lemma isUnit_coeff_primeNorm_of_rescale_formalParam_eq {g : (PadicComplexInt p)⟦X⟧}
     (hg : rescale (ιₚ (piPrime d p)) C.formalParam = subst C.formalParam (seriesToCp g))
     (h_degree : ∀ n : ℕ, coeff n g ≠ 0 → ∃ i : ℕ, n = 1 + i * (primeNorm d p - 1))
     (hg₁ : coeff 1 g = piPrimeInt d) : IsUnit (coeff (primeNorm d p) g) := by
@@ -164,11 +165,11 @@ lemma isUnit_coeff_primeNorm_of_rescale_formalParam_eq {g : (valRingCp p)⟦X⟧
   have hT_mem := (C.isSeriesGenerator_formalParam (p := p)).generator_mem
   have hT_order : C.reducedOrder (C.formalParam : ℂ_[p]⟦X⟧) = 1 :=
     C.reducedOrder_eq_one hT_mem C.constantCoeff_formalParam (by simp [coeff_one_formalParam])
-  have h_order : (g.map (residue (valRingCp p))).order = C.insepDegree (piPrime d p) := calc
+  have h_order : (g.map (residue (PadicComplexInt p))).order = C.insepDegree (piPrime d p) := calc
     _ = C.reducedOrder (rescale (ιₚ (piPrime d p)) C.formalParam) := by
       rw [hg, C.reducedOrder_subst hT_mem C.constantCoeff_formalParam, hT_order, mul_one]
     _ = _ := by rw [C.reducedOrder_rescale (piPrime_mem_quadInt d) hT_mem, hT_order, one_mul]
-  have h_lt : (primeNorm d p + 1 : ℕ) ≤ (g.map (residue (valRingCp p))).order := by
+  have h_lt : (primeNorm d p + 1 : ℕ) ≤ (g.map (residue (PadicComplexInt p))).order := by
     refine nat_le_order _ _ fun n hn ↦ ?_
     rw [coeff_map, residue_eq_zero_iff, mem_maximalIdeal, mem_nonunits_iff]
     intro h_unit
@@ -227,7 +228,7 @@ lemma rescale_piPrime_formalParam_mem :
     C.isSeriesGenerator_formalParam.generator_mem
 
 /-- Multiplication by `π` expressed as an integral series in the formal parameter. -/
-noncomputable def piPrimeFormalSeries : (valRingCp p)⟦X⟧ :=
+noncomputable def piPrimeFormalSeries : (PadicComplexInt p)⟦X⟧ :=
   integralCoefficients (subst C.inverseFormalParameter (rescale (ιₚ (piPrime d p)) C.formalParam))
     (C.subst_inverseFormalParameter_mem_range C.rescale_piPrime_formalParam_mem)
 
@@ -238,12 +239,12 @@ noncomputable def piPrimeFormalSeries : (valRingCp p)⟦X⟧ :=
 series `g = π z + b₁ z ^ q + ∑_{i ≥ 2} bᵢ z ^ (1 + i (q - 1))` (`seriesToCp g` as a series over
 `ℂ_[p]`) with `b₁` a unit. -/
 lemma piPrimeFormalSeries_spec :
-    let g : (valRingCp p)⟦X⟧ := C.piPrimeFormalSeries
+    let g : (PadicComplexInt p)⟦X⟧ := C.piPrimeFormalSeries
     rescale (ιₚ (piPrime d p)) C.formalParam = subst C.formalParam (seriesToCp g) ∧
     (∀ n : ℕ, coeff n g ≠ 0 → ∃ i : ℕ, n = 1 + i * (primeNorm d p - 1)) ∧
     coeff 1 g = piPrimeInt d ∧
     IsUnit (coeff (primeNorm d p) g) := by
-  let g : (valRingCp p)⟦X⟧ := C.piPrimeFormalSeries
+  let g : (PadicComplexInt p)⟦X⟧ := C.piPrimeFormalSeries
   have hT := C.isSeriesGenerator_formalParam (p := p)
   have hg : rescale (ιₚ (piPrime d p)) C.formalParam = subst C.formalParam (seriesToCp g) := by
     dsimp only [g]
@@ -274,19 +275,19 @@ lemma piPrimeFormalSeries_spec :
 
 /-- The coefficient in degree `q` of multiplication by `π`, with its inverse in the valuation
 ring. -/
-noncomputable def piPrimeLeadingUnit : (valRingCp p)ˣ :=
-  let a := coeff (primeNorm d p) (C.piPrimeFormalSeries : (valRingCp p)⟦X⟧)
+noncomputable def piPrimeLeadingUnit : (PadicComplexInt p)ˣ :=
+  let a := coeff (primeNorm d p) (C.piPrimeFormalSeries : (PadicComplexInt p)⟦X⟧)
   have ha : ‖(a : ℂ_[p])‖ = 1 :=
     isUnit_integer_iff_norm_eq_one.1 (C.piPrimeFormalSeries_spec (p := p)).2.2.2
   have hne : (a : ℂ_[p]) ≠ 0 := by
     intro h
     simp [h] at ha
-  ⟨a, ⟨(a : ℂ_[p])⁻¹, by change ‖(a : ℂ_[p])⁻¹‖ ≤ 1; simp [norm_inv, ha]⟩,
+  ⟨a, ⟨(a : ℂ_[p])⁻¹, PadicComplexInt.mem_iff_norm_le_one.mpr (by simp [norm_inv, ha])⟩,
     Subtype.ext (mul_inv_cancel₀ hne), Subtype.ext (inv_mul_cancel₀ hne)⟩
 
 /-- The scale is a root of degree `q - 1` in the algebraically closed field. -/
 lemma exists_formalParamScale :
-    ∃ ϖ : ℂ_[p], ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p) :=
+    ∃ ϖ : ℂ_[p], ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : PadicComplexInt p) :=
   IsAlgClosed.exists_pow_nat_eq _ (NeZero.pos (primeNorm d p - 1))
 
 /-- The formal parameter after rescaling, normalized to have linear coefficient one. -/
@@ -295,7 +296,7 @@ noncomputable def normalizedFormalSeries (ϖ : ℂ_[p]) : ℂ_[p]⟦X⟧ :=
 
 /-- The normalized series satisfies the integral functional equation at any such root. -/
 lemma normalizedFormalSeries_integral {ϖ : ℂ_[p]}
-    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
     (C.normalizedFormalSeries ϖ ∈ seriesToCp.range) ∧
       ∀ h : C.normalizedFormalSeries ϖ ∈ seriesToCp.range,
         let Y := integralCoefficients (C.normalizedFormalSeries ϖ) h
@@ -304,11 +305,11 @@ lemma normalizedFormalSeries_integral {ϖ : ℂ_[p]}
   have hq : 1 + (primeNorm d p - 1) = primeNorm d p :=
     Nat.add_sub_cancel' (one_lt_primeNorm d p).le
   -- Write `T(π z) = g(T)` with `g = π z + b₁ z ^ q + ⋯` and take `ϖ ^ (q - 1) = -π / b₁`.
-  let g : (valRingCp p)⟦X⟧ := C.piPrimeFormalSeries
+  let g : (PadicComplexInt p)⟦X⟧ := C.piPrimeFormalSeries
   obtain ⟨hg, h_degree, hg₁, -⟩ := C.piPrimeFormalSeries_spec (p := p)
-  let b₁ : (valRingCp p)ˣ := C.piPrimeLeadingUnit
+  let b₁ : (PadicComplexInt p)ˣ := C.piPrimeLeadingUnit
   have hb₁ : coeff (primeNorm d p) g = b₁ := rfl
-  set π : valRingCp p := piPrimeInt d
+  set π : PadicComplexInt p := piPrimeInt d
   have hπ : (π : ℂ_[p]) = ιₚ (piPrime d p) := coe_piPrimeInt d
   have hπ₀ : π ≠ 0 := by simp [← ZeroMemClass.coe_eq_zero, hπ, piPrime_ne_zero]
   have hπ_norm : ‖(π : ℂ_[p])‖ < 1 := by simpa only [hπ] using norm_piPrime_lt_one d
@@ -344,14 +345,14 @@ lemma normalizedFormalSeries_integral {ϖ : ℂ_[p]}
 
 /-- Pack the coefficients after rescaling into the valuation ring. -/
 noncomputable def scaledFormalSeries (ϖ : ℂ_[p])
-    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
-    (valRingCp p)⟦X⟧ :=
+    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
+    (PadicComplexInt p)⟦X⟧ :=
   integralCoefficients (C.normalizedFormalSeries ϖ) (C.normalizedFormalSeries_integral hϖ).1
 
 open scoped Classical in
 /-- The norm and congruences of the scaled parameter follow from the root equation. -/
 lemma scaledFormalSeries_spec {ϖ : ℂ_[p]}
-    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
     let Y := C.scaledFormalSeries ϖ hϖ
     ‖ϖ‖ = (p : ℝ) ^ (-varpiValuation d p) ∧
     rescale ϖ C.formalParam = ϖ • seriesToCp Y ∧
@@ -389,14 +390,15 @@ lemma rescale_mem_range_seriesToCp {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ (p : ℝ) 
   obtain ⟨hϖ₀, hY, -, -⟩ := C.scaledFormalSeries_spec h_root
   have h_le : (p : ℝ) ^ (-varpiValuation d p) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos
     (mod_cast (Fact.out : p.Prime).one_le) (neg_nonpos.2 (varpiValuation_nonneg d p))
-  obtain ⟨f, rfl⟩ : ∃ f : (valRingCp p)⟦X⟧, g = subst C.formalParam (seriesToCp f) :=
+  obtain ⟨f, rfl⟩ : ∃ f : (PadicComplexInt p)⟦X⟧, g = subst C.formalParam (seriesToCp f) :=
     C.mem_integralSeriesRing_iff_exists_subst_formalParam.1 hg
   -- `g(ϖ₀ z)` is an integral series in `ϖ₀ Y`.
   have h_scaled (n : ℕ) : ‖coeff n (rescale ϖ₀ (subst C.formalParam (seriesToCp f)))‖ ≤ 1 := by
     have h_mem : rescale ϖ₀ C.formalParam ∈ integralBelow p (n + 1) := by
       refine mem_integralBelow.2 fun k _ ↦ ?_
       rw [hY, coeff_smul, norm_smul, hϖ₀, coeff_seriesToCp]
-      exact (mul_le_of_le_one_left (norm_nonneg _) h_le).trans (coeff k Y).property
+      exact (mul_le_of_le_one_left (norm_nonneg _) h_le).trans
+        (PadicComplexInt.mem_iff_norm_le_one.mp (coeff k Y).property)
     rw [rescale_subst C.constantCoeff_formalParam]
     exact mem_integralBelow.1 (subst_seriesToCp_mem_integralBelow
       (by simp [constantCoeff_rescale, constantCoeff_formalParam]) h_mem f) n n.lt_succ_self

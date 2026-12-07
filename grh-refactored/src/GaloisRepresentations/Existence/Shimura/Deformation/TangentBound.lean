@@ -2,6 +2,10 @@ module
 
 public import GaloisRepresentations.Existence.General.Geometry.SerreTheorem
 public import GaloisRepresentations.Existence.Shimura.Deformation.TangentCount
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Drinfeld lifting over k[ε] and a bound on the tangent space of the moduli scheme

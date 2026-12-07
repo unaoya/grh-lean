@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
 public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings
 public import NumberTheory.NumberFields.ClassField.Places.SUnitsAndClassNumber
@@ -284,7 +285,7 @@ lemma piPrime_mem_quadInt (d : ℕ) {p : ℕ} [PrimeSevenModEight d] : piPrime d
   split_ifs
   exacts [I_mul_sqrt_mem_quadInt d, natCast_mem _ p]
 
-lemma piPrime_ne_zero (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] :
+lemma piPrime_ne_zero (d : ℕ) {p : ℕ} [Fact p.Prime] :
     piPrime d p ≠ 0 := by
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   unfold piPrime
@@ -339,19 +340,20 @@ lemma norm_piPrime_eq_rpow_pow (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact 
 /-- The image `ιₚ π_p` of the number `π_p` in the ring of integers of `ℂ_p`, for the `p`-adic
 place that is given by the instance `PadicPlace p`. -/
 noncomputable def piPrimeInt (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
-    [PadicPlace p] : valRingCp p := ⟨ιₚ (piPrime d p), (norm_piPrime_lt_one d).le⟩
+    [PadicPlace p] : PadicComplexInt p :=
+  ⟨ιₚ (piPrime d p), PadicComplexInt.mem_iff_norm_le_one.mpr ((norm_piPrime_lt_one d).le)⟩
 
 lemma coe_piPrimeInt (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] [PadicPlace p] :
     (piPrimeInt d : ℂ_[p]) = ιₚ (piPrime d p) := rfl
 
 lemma norm_piPrimeInt (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] [PadicPlace p] :
-    ‖((piPrimeInt d : valRingCp p) : ℂ_[p])‖ = p ^ (-piPrimeValuation d p) :=
+    ‖((piPrimeInt d : PadicComplexInt p) : ℂ_[p])‖ = p ^ (-piPrimeValuation d p) :=
   norm_piPrime d
 
-/-- In `valRingCp p`, the ring of integers of `ℂ_p`, the image `piPrimeInt d` of the number `π_p`
+/-- In `PadicComplexInt p`, the ring of integers of `ℂ_p`, the image `piPrimeInt d` of the number `π_p`
 (`√-d` if `p = d`, and `p` otherwise; the prime `p` is implicit in the notation) divides `p`. -/
 lemma piPrimeInt_dvd_natCast (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
-    [PadicPlace p] : piPrimeInt d ∣ (p : valRingCp p) := by
+    [PadicPlace p] : piPrimeInt d ∣ (p : PadicComplexInt p) := by
   obtain rfl | hd := eq_or_ne p d
   · have h_sq : ιₚ (piPrime p p) ^ 2 = -p := by rw [piPrime, ite_eq_left rfl, map_I_mul_sqrt_sq]
     exact ⟨-piPrimeInt p, Subtype.ext (by simp [coe_piPrimeInt, ← sq, h_sq])⟩

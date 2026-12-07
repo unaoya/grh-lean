@@ -1,6 +1,8 @@
 module
 
 public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCoefficients
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # The Hodge–Tate maps λ_h on pairs (S, M): construction, properties and restriction

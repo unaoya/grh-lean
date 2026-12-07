@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import NumberTheory.DirichletL.EntireLFunction
 public import AutomorphicTheory.ThetaFunction.CM.ConjugateCurve
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.IsogenyIntegrality
@@ -505,15 +506,19 @@ lemma CMLattice.norm_prod_le_one {p : ℕ} [Fact p.Prime] [PadicPlace p]
   -- the integral elements form an `𝓞_K`-algebra `O`; it contains each factor because a number
   -- that maps one CM lattice into another is integral (`norm_le_one_of_mapsTo_lattice`)
   let O : Subalgebra (𝓞 (QuadField d)) ℂ :=
-    ⟨(valRingCp p).toSubsemiring.comap ιₚ, norm_ringOfIntegers_le (ιₚ.domRestrict (QuadField d))⟩
+    ⟨(PadicComplexInt p).toSubsemiring.comap ιₚ, fun x ↦
+      PadicComplexInt.mem_iff_norm_le_one.mpr (norm_ringOfIntegers_le (ιₚ.domRestrict (QuadField d)) x)⟩
   have h_factor (c : ClassGroup (𝓞 (QuadField d))) : scaledIdeal d (f c) ≤ O.toSubmodule :=
-    fun a ha ↦ norm_le_one_of_mapsTo_lattice (A c) (Submodule.mul_le.mp (hf c) a ha)
+    fun a ha ↦ PadicComplexInt.mem_iff_norm_le_one.mpr
+      (norm_le_one_of_mapsTo_lattice (A c) (Submodule.mul_le.mp (hf c) a ha))
   have h_prod : scaledIdeal d (∏ c, f c) ≤ O.toSubmodule :=
     calc _ = ∏ c, scaledIdeal d (f c) := map_prod ..
       _ ≤ O.toSubmodule ^ classNumber (QuadField d) :=
           prod_le_pow_card univ _ _ fun c _ ↦ h_factor c
       _ = O.toSubmodule := O.isIdempotentElem_toSubmodule.pow_eq (classNumber_ne_zero _)
-  exact h_prod (mem_scaledIdeal.mpr ⟨1, h_one, by simp⟩)
+  have h_scaled : ((∏ c, f c).1 : ℂ) ∈ scaledIdeal d (∏ c, f c) :=
+    mem_scaledIdeal.mpr ⟨1, h_one, by simp⟩
+  exact PadicComplexInt.mem_iff_norm_le_one.mp (h_prod h_scaled)
 
 open NumberFields.QuadField in
 omit [PrimeSevenModEight d] in

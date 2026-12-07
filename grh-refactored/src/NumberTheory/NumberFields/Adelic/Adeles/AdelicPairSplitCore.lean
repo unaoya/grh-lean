@@ -1,11 +1,11 @@
 module
 
 public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 
 /-! # Explicit pair splitting over valued fields and finite adeles -/
 
-open Analysis MatrixAlgebra NumberFields
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 

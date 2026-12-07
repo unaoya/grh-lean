@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
 public import NumberTheory.NumberFields.ClassField.Places.Ideles
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.IdeleMaps

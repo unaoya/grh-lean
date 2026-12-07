@@ -8,7 +8,7 @@ An endomorphism of the lifted subspace clears the denominators of the
 orthogonal projections of integral forms that are orthogonal to the false lifts.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace ThetaLift.Selmer
 end ThetaLift.Selmer

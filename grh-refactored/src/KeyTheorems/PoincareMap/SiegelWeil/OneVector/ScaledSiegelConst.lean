@@ -3,6 +3,7 @@ module
 public import Foundations.Analysis.General.Analysis.IntervalSums
 public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.FrameMass
 public import KeyTheorems.PoincareMap.Terms.Contributing.ReducedGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # The scaled Siegel constant in terms of local frame masses

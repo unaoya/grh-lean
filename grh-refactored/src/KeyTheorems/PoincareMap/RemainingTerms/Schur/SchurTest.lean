@@ -3,6 +3,8 @@ module
 public import KeyTheorems.PoincareMap.RemainingTerms.Schur.OneRealPlace
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
 public import KeyTheorems.PoincareMap.BesselSeriesData.Box.BoxMeasurability
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Schur's test: Cauchy–Schwarz and integration in stages

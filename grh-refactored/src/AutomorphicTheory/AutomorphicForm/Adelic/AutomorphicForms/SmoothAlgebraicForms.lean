@@ -5,6 +5,7 @@ public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.WeightRepresenta
 public import Foundations.LinearAlgebra.General.LinearAlgebra.WeightsAndPolynomials
 public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 public import Representations.UnitaryGroups.Adelic.Unitary.StandardSpaces
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Algebraic forms on definite unitary groups, their pairing and Harish-Chandra parameters
@@ -316,7 +317,7 @@ lemma hcParameter_strictAnti {w : Φ} : StrictAnti (hcParameter κ e N w) :=
 
 /-- Index the entries of the decreasing sequence `hcParameter κ e (card n) w` by `n` through the
 enumeration `Fintype.equivFin n`. The resulting vector satisfies `IsHCParam κ e`. -/
-lemma isHCParam_hcParameter [DecidableEq Φ] (n : Type) [Fintype n] (κ : Φ → ℕ → ℕ) (e : Φ → ℤ) :
+lemma isHCParam_hcParameter (n : Type) [Fintype n] (κ : Φ → ℕ → ℕ) (e : Φ → ℤ) :
     IsHCParam κ e fun (w : Φ) (i : n) ↦
       hcParameter κ e (Fintype.card n) w (Fintype.equivFin n i) := by
   simp [IsHCParam, Function.Injective, hcParameter_strictAnti.injective.eq_iff, Fin.val_inj]

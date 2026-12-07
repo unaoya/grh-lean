@@ -2,6 +2,9 @@ module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure
 public import Representations.UnitaryGroups.Weil.Periods.Grading
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
 
 /-!
 # The group of the Bessel period at a real place
@@ -22,7 +25,7 @@ KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure.
 Known; see `KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure` for sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.Shape
 end MatrixAlgebra.Shape

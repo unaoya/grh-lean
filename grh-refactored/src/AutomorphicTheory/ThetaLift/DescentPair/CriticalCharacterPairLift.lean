@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaLift.DescentPair.CharacterPairLift
 public import AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Galois conjugates of character pair lifts
@@ -12,7 +13,7 @@ functions is moved past the Weil operators; on the block datum it acts by a cent
 only permutes the classes of `U(1)`.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -35,11 +36,12 @@ this weight `κ` fit the ranks `1` and `card n`. For a power series `F` in the e
 the Schur matrix `schur κ z`. Let `e` be a permutation of `Φ`. If the variables of `F` are renamed
 along `e.symm`, this matrix for `κ` is that of `F` for the weight `κ ∘ e.symm`, with rows and
 columns permuted by `e`. -/
-lemma schurJet_rename_perm {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n]
+lemma schurJet_rename_perm {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n]
     {κ : Φ → ℕ → ℕ} (hκ : FitsRanks (fun _ : Φ ↦ Unit) (fun _ : Φ ↦ n) κ) (e : Equiv.Perm Φ)
     (F : MvPowerSeries (Φ × n × Unit) ℂ) :
     schurJet κ (F.rename (Prod.map e.symm id)) =
       (schurJet (fun τ : Φ ↦ κ (e.symm τ)) F).submatrix (e.piCongrLeft' _) (e.piCongrLeft' _) := by
+  classical
   have hκ_perm : FitsRanks (fun _ : Φ ↦ Unit) _ (fun τ : Φ ↦ κ (e.symm τ)) := (hκ <| e.symm ·)
   ext i j
   -- It suffices that the polynomials at `(i, j)` correspond under the renaming of the variables.
@@ -60,7 +62,7 @@ lemma onHom_mul_scalarFin_inv {E n : Type} [Field E] [CMType E] [Fintype n] [Dec
 
 /-- The space `Hom(W, V)` from the standard line `W` to the standard space `V` of rank `card n`;
 its signs `homSigns 1 1`, the products of those of `W` and `V`, are all `1`. -/
-abbrev stdLineHom (E n : Type) [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] :
+abbrev stdLineHom (E n : Type) [Field E] [CMType E] [Fintype n] [DecidableEq n] :
     Space E (n × Unit) (homSigns 1 1) := (stdSpace E Unit).hom (stdSpace E n)
 
 /-- Let `L` be a `σ`-semilinear map on the Schwartz space of `stdLineHom`, the space `Hom(W, V)` of

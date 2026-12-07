@@ -4,6 +4,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothRe
 public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm
 public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
 public import Representations.SchurModule.GLn.Branching.IntegralMap
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-! # Branching maps and block restrictions of algebraic forms -/
 

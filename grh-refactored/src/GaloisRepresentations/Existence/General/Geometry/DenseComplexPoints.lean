@@ -1,6 +1,8 @@
 module
 
 public import GaloisRepresentations.Existence.General.Geometry.ProjectiveSpace
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Dense families of complex points: reduced closures, separation of maps, and arcs

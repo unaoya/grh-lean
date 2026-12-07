@@ -8,7 +8,7 @@ public import AutomorphicTheory.Weil.DualPair.TwoEdges
 
 /-! # Stability of standard data under the finite Weil action -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace ClassField.AutChar
 end ClassField.AutChar

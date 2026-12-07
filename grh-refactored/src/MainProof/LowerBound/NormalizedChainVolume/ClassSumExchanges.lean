@@ -14,7 +14,6 @@ public import KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
 public import KeyTheorems.ChainVolume.CarrierForms.ExchangePairBounds
 public import KeyTheorems.ChainVolume.CarrierForms.ExchangeKernelsAtRows
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
@@ -106,6 +105,12 @@ The character in the factor for a pair `(ν, z)` is `(ν * χ')⁻¹`, where `χ
 noncomputable abbrev heckeValueProd (ϑ : ClassField.Twist D.E (D.M * D.N)) : ℂ :=
   Exchange.twistedThreePairHeckeProduct (allowed := {w : FinPlace D.E | w.Divides D.piM})
     (exchangePair j) ϑ.Q ϑ.toAutChar
+
+/-- All three critical Hecke factors remain nonzero at every level twist. -/
+lemma heckeValueProd_ne_zero (ϑ : ClassField.Twist D.E (D.M * D.N)) : heckeValueProd j ϑ ≠ 0 :=
+  Exchange.twistedThreePairHeckeProduct_ne_zero (exchangePair j) ϑ.Q
+    ((FinPlace.finite_divisors_of_mul_star_eq_natCast D.piM_mul_star).union ϑ.toTameChar.Q.finite_toSet)
+    ϑ.toTameChar.hasWeight
 
 end AdmissibleData
 

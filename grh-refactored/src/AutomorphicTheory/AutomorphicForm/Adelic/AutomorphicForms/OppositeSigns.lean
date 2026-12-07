@@ -9,7 +9,7 @@ If `G.neg` carries the rational points of `W` to those of `S`, the pullback `F �
 preserves the type of a form and satisfies `∫ F ∂S.quotMeasure = ∫ (F ∘ G.neg) ∂W.quotMeasure`.
 -/
 
-open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups
 
 @[expose] public section
 

@@ -4,7 +4,8 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 public import AutomorphicTheory.AutomorphicForm.Adelic.Hecke.IntegralLatticeFunctions
 public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
 public import Representations.UnitaryGroups.Adelic.Unitary.Defs
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
 public import Representations.UnitaryGroups.Adelic.Unitary.SphericalVectors
 public import NumberTheory.NumberFields.Adelic.Hecke.ClassSums
 

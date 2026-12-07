@@ -1,6 +1,13 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.CrystallineDivisibility
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import GaloisRepresentations.PadicHodge.Kisin.KisinExponentDivisibility
+public import GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixBasis
 public import GaloisRepresentations.PadicHodge.Kisin.FrameTheorem
+public import GaloisRepresentations.PadicHodge.Kisin.KisinModuleCharacterization
+public import GaloisRepresentations.PadicHodge.Kisin.KisinGaloisStability
 
 /-!
 # Orders on localized Kisin lattices

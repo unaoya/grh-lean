@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import Foundations.LinearAlgebra.HilbertSchmidt
 
 /-!
@@ -11,11 +12,15 @@ of translates spanning nearly all of the target.
 
 ## Relation to the literature
 
-Rank bounds from second moments: Welch 1974. Greedy covering with a logarithmic loss:
-Wolsey, Greedy algorithm for the submodular set covering problem, 1982.
+Source: known.
+
+Rank bounds from second moments: L. R. Welch, Lower bounds on the maximum cross correlation of signals,
+IEEE Trans. Inform. Theory 20 (1974) 397–399.
+Greedy covering with a logarithmic loss: L. A. Wolsey, An analysis of the greedy algorithm for the
+submodular set covering problem, Combinatorica 2 (1982).
 -/
 
-open Existence MatrixAlgebra
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -58,7 +63,7 @@ variable {Γ : Type} [Group Γ] {ρ : Representation ℂ Γ T}
 `‖pr_W s B‖²` has square at most `dim W` times the order of the group times the sum of
 `‖B* s B‖²`. -/
 lemma sq_sum_hilbertSchmidtNorm_orthoProj_comp_le [Fintype Γ]
-    (hρ : ∀ (s : Γ) (x y : T), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) (B : S →ₗ[ℂ] T) (W : Submodule ℂ T) :
+    (hρ : ρ.IsUnitary) (B : S →ₗ[ℂ] T) (W : Submodule ℂ T) :
     (∑ s : Γ, hilbertSchmidtNorm (orthoProj W ∘ₗ ρ s ∘ₗ B) ^ 2) ^ 2 ≤
       finrank ℂ W * (Fintype.card Γ * ∑ s : Γ, hilbertSchmidtNorm (B.adjoint ∘ₗ ρ s ∘ₗ B) ^ 2) := by
   set sumBB : PiLp 2 fun _ : Fin (finrank ℂ T) ↦ T :=
@@ -91,7 +96,7 @@ For every subspace `W` of `T₀`, of dimension `α dim T₀`, the preimage of `W
 dimension at most `(1 + α + 3 ε) / 2 · dim S`.
 The name `isSpread_of_second_moment` described this bound on concentration from a second moment. -/
 theorem hasSmallPreimageFinrank_of_second_moment [Fintype Γ]
-    (hρ : ∀ (s : Γ) (x y : T), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {pr₀ : T →ₗ[ℂ] T}
+    (hρ : ρ.IsUnitary) {pr₀ : T →ₗ[ℂ] T}
     (hpr₀ : pr₀.IsSymmetricProjection) (h_comm : ∀ s : Γ, Commute pr₀ (ρ s)) {B : S →ₗ[ℂ] T}
     {ε : ℝ} (hε : 0 ≤ ε) (h_isom : IsNearIsometry (pr₀ ∘ₗ B) ε)
     (h_moment : finrank ℂ (range pr₀) * ∑ s : Γ, hilbertSchmidtNorm (B.adjoint ∘ₗ ρ s ∘ₗ B) ^ 2 ≤

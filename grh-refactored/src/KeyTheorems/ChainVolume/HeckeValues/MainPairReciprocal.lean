@@ -182,7 +182,7 @@ The residue fields of a subfamily of the chosen places control the stabilizers. 
 lemma norm_map_untwistedIntegralAlgebraicPartAtLevel_le_one
     {P : Parameters} {s levelModulus pointUpper : ℕ} {weightUpper : ℝ}
     {n I J : Type} [Fintype n] [DecidableEq n] [Fintype I] [Fintype J]
-    [Nontrivial (InfinitePlace (P.E s))] {allowed : Set (FinPlace (P.E s))}
+    {allowed : Set (FinPlace (P.E s))}
     {q : ClassField.CriticalPair (P.E s) allowed pointUpper weightUpper}
     (H : q.HasLiftRank n) (chosen : I → FinPlace (P.E s)) (h_allowed : allowed ⊆ Set.range chosen)
     (h_apart : IsConjApart (Sum.elim chosen

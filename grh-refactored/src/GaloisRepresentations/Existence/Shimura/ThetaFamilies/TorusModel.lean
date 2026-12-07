@@ -4,8 +4,14 @@ public import GaloisRepresentations.Existence.Shimura.AbelianScheme.IsogenyFlatn
 public import GaloisRepresentations.Existence.Shimura.Uniformisation.ArcExtension
 public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.ThetaFamilyRigidity
 public import GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert
-public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.BallModel
+public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.PeriodSignatures
 public import GaloisRepresentations.Existence.Shimura.Uniformisation.LieExponential
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELThetaTori
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.TorsionLattices
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Objects modelled on complex tori and their homomorphisms as rational matrices
@@ -768,7 +774,10 @@ lemma exists_isIsogenyOfMatrix (z : GL D.Index E) (hz : ratConj z ℓ = ℓ')
         (∀ v : V, m.uniformisation.expMap v ≫ ψ = m'.uniformisation.expMap (F v)) ∧
         x'.lineBundle.picClass.pull ψ.left = μ • x.lineBundle.picClass :=
     exists_hom_of_hasThetaCoords _ m.hasThetaCoords h_kill x.isThetaStructure.isUnit_card
-      (by grind [exists_isTranslationLift_of_dualLattice]) x'.isProjEmbedding
+      (fun b hb ↦
+        let h := m.exists_isTranslationLift_of_dualLattice b hb
+        ⟨h.1, h.2.imp fun _ hΦ ↦ hΦ.1⟩)
+      x'.isProjEmbedding
       x.isProjEmbedding x.hasClassLaws.1 x'.hasClassLaws.1 h_coords
   have hψ_π (w : RealVectors E D.Index) : m.π w ≫ ψ = m'.π (realVecAction z w) := by simp [F, hψ, π]
   -- The image of `ψ` contains the dense set of sections of `x'`.

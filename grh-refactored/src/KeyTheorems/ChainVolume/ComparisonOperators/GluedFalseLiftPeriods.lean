@@ -164,7 +164,7 @@ open scoped Classical in
 /-- `O.HyperplaneSumsAnnihilate Ξ` holds on the image of the sum of the label projectors
 when the labels satisfy `O.HasAllowedPolynomialLabels M S`. -/
 lemma _root_.ThetaLift.DescentPair.hyperplaneSumsAnnihilate_of_allowedPolynomials
-    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    {E r n : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     (O : DescentPair E r n) {M : ℕ}
     (S : Finset (∀ i : O.ChosenIndex, Polynomial (ResField (O.chosenPlace i))))
@@ -259,7 +259,7 @@ private lemma sum_inner_scaledClassSumOfProductForms_adjoint_eq_zero
     [Fintype (StdClasses (principalLevel l piSq))]
     (h_generator : O.chosenModulusSq.ideal = Ideal.span {piSq})
     (h_small : ∀ h : Gf E l, classAut stdRatPoints (principalLevel l piSq) h = ⊥)
-    (K : I → Subgroup (Gf E N)) [∀ i, IsLevel (K i)] [∀ i, Fintype (StdClasses (K i))]
+    (K : I → Subgroup (Gf E N)) [∀ i, IsLevel (K i)] [∀ i, Finite (StdClasses (K i))]
     (d : ℝ) (L : I → DividedLattice O) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
     (i : I) (b : AutChar E) (Ψ : Matrix l r O.chosenModulusSq.ResidueRing → ℂ)
     (g : G E O.signs) :
@@ -270,6 +270,7 @@ private lemma sum_inner_scaledClassSumOfProductForms_adjoint_eq_zero
         ((V.scaledClassSumOfProductForms
           (fun p : I × StdClasses (principalLevel l piSq) ↦ K p.1)
           (fun p ↦ L p.1) (fun p ↦ p.2.out) (d : ℂ) (fun p ↦ φ p.1)).adjoint Ξ (i, c)) = 0 := by
+  let : ∀ i, Fintype (StdClasses (K i)) := fun i ↦ Fintype.ofFinite (StdClasses (K i))
   let C := StdClasses (principalLevel l piSq)
   let adj := (V.scaledClassSumOfProductForms (fun p : I × C ↦ K p.1)
     (fun p ↦ L p.1) (fun p ↦ p.2.out) (d : ℂ) (fun p ↦ φ p.1)).adjoint
@@ -297,8 +298,8 @@ makes the second-factor stabilizers trivial. -/
 lemma _root_.ThetaLift.Rows.DividedSplitting.sum_secondFactorKernel_classProductMap_adjoint_eq_zero_of_allowedPolynomials
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype a] [Fintype I]
-    [Nontrivial (NumberField.InfinitePlace E)] {J : Type} [Fintype J]
+    [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype I]
+    {J : Type} [Fintype J]
     {O : DescentPair E r n} {l₀ : NumberField.InfinitePlace E → r → ℤ} {z : r ↪ l}
     [Module.Finite ℂ (O.PrincipalFormW l₀)] [Module.Finite ℂ O.FormV]
     (V : DividedSplitting N l a O z) (h_fit : O.FitsParams l₀)

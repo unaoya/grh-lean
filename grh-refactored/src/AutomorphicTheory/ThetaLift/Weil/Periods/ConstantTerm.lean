@@ -5,6 +5,7 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import AutomorphicTheory.Weil.DualPairIntegrals.MixedModel
 public import AutomorphicTheory.ThetaLift.Weil.Periods.BesselIntegral
 public import AutomorphicTheory.ThetaLift.Weil.Periods.Equivariant
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Constant terms of Weil functions along maps of positive degree
@@ -316,17 +317,20 @@ def unfoldStep (W : Y.besselGroup → ℂ) (h : G E ε') : ℂ :=
 
 variable {d α f Y} {W : Y.besselGroup → ℂ} {Y' : Grading V' N X' (s - 1)}
 
+omit [Fintype ι'] in
 /-- The classes of rational maps `V → V'` modulo maps of degree `≥ 0` are countable. -/
-instance : Countable (ratMatrices E ι' ι ⧸ Y.nonnegMaps d) := Quotient.countable
+instance [Finite ι'] : Countable (ratMatrices E ι' ι ⧸ Y.nonnegMaps d) := by
+  let : Fintype ι' := Fintype.ofFinite ι'
+  exact Quotient.countable
 
-omit [WeilData E] in
+omit [WeilData E] [Fintype X] in
 /-- Row `i` of a graded Gram matrix vanishes outside the column of the dual index
 `Y.stringReversal i`. -/
 lemma gradedGram_apply_eq_zero (Y : Grading V N X s) (M : E) {i k : ι}
     (hik : Y.stringReversal i ≠ k) : gradedGram Y.indexEquiv M i k = 0 := by
   simpa [hik] using Y.map_gradedGram_mul_apply (M := M) (RingHom.id E) 1 i k
 
-omit [WeilData E] in
+omit [WeilData E] [Fintype X] [Fintype X'] in
 /-- For weights `d` odd under the string reversal of `Y'`, the Gram matrix of `Hom (V, V')` pairs
 only coordinates of opposite degrees. -/
 lemma hom_J_eq_zero_of_mapDegree_ne_neg (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b)
@@ -345,6 +349,7 @@ lemma hom_J_eq_zero_of_mapDegree_ne_neg (hd : ∀ b : ι', d (Y'.stringReversal 
     rw [h_entry, Y.gradedGram_apply_eq_zero N⁻¹ h_source, mul_zero]
   · rw [h_entry, Y'.gradedGram_apply_eq_zero N h_target, zero_mul]
 
+omit [Fintype X] [Fintype X'] in
 /-- For weights `d` odd under the string reversal of `Y'`, the space `Hom (V, V')` has a splitting
 whose isotropic frame `D.k` consists of the coordinate vectors of positive degree. -/
 lemma exists_splitting_k_eq_inclMatrix (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) :
@@ -372,7 +377,7 @@ section Splitting
 
 variable {n₀ : Type} [Fintype n₀] [DecidableEq n₀] {t₀ : n₀ → ℤˣ} {U : Space E n₀ t₀}
 
-omit [WeilData E] in
+omit [WeilData E] [Fintype X] [Fintype X'] in
 /-- Let the weights `d` be odd under the string reversal of `Y'`, and let the frame `k` of the
 splitting `D` of `Hom (V, V')` consist of the coordinate vectors of positive degree. Then
 `J⁻¹ k k† J` is the projection to the coordinates of negative degree. -/
@@ -430,6 +435,7 @@ lemma constTerm_eq_theta_zeroTerm (D : (V.hom V').Splitting U {r // 0 < Y.mapDeg
 
 end Splitting
 
+omit [Fintype X] [Fintype X'] in
 /-- Let the weights `d` on the basis of `V'` be odd under the string reversal of `Y'`. Then
 `Hom (V, V')` has a splitting `D` with complement space `U` and isotropic frame indexed by the
 coordinates `(b, a)` with `0 < Y.mapDegree d (b, a)`, such that: (a) `D.k` consists of the
@@ -451,6 +457,7 @@ lemma exists_splitting_constTerm (hd : ∀ b : ι', d (Y'.stringReversal b) = -d
   obtain ⟨m, s₀, U, D, hD⟩ := Y.exists_splitting_k_eq_inclMatrix hd
   exact ⟨m, s₀, U, D, hD, J_inv_mul_k_mul_eq_diagonal hd D hD, constTerm_eq_theta_zeroTerm D hD⟩
 
+omit [Fintype X] [Fintype X'] in
 /-- For weights `d` odd under the string reversal of `Y'`, the constant term at a rational map
 depends only on its class modulo maps of degree `≥ 0`. -/
 lemma constTerm_congr_rat (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b)
@@ -482,6 +489,7 @@ lemma constTerm_congr_rat (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b)
       rev_eq]
   rw [integrand, integrand, phase]
 
+omit [Fintype X] [Fintype X'] in
 /-- For weights `d` odd under the string reversal of `Y'`, the constant term at the chosen
 representative of the class of a rational map `w` is the constant term at `w`. -/
 lemma constTerm_out (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) (w : ratMatrices E ι' ι) :
@@ -499,6 +507,7 @@ lemma agreesWithStringMap_congr_rat (hd_le : d ≤ Y'.gradeOf ⊔ 0) {w w' : rat
   have h_neg : d b < Y.gradeOf a + 0 := (hd_le b).trans_lt (by simp [ha, hba])
   exact (sub_eq_zero.1 (eq_iff_sub_mem.1 hw b a h_neg)).congr_left
 
+omit [Fintype X] [Fintype X'] in
 /-- For weights `d` odd under the string reversal of `Y'`: if `w - w'` has degree at least one,
 the constant term at `w'` is `β(w, w')` times that at `w`, with `β` the Heisenberg bicharacter of
 `Hom(V, V')` (`UnitaryGroups.Space.homBicharacter`). -/
@@ -519,6 +528,7 @@ lemma constTerm_eq_homBicharacter_mul (hd : ∀ b : ι', d (Y'.stringReversal b)
 
 /-! ### Fourier expansion -/
 
+omit [Fintype X] [Fintype X'] in
 /-- The degree of the entry `(b, a)` of a map is `d b` minus the grade of `a`. Let the weights `d`
 be odd under the string reversal of `Y'`, which fixes `X'` and exchanges string vectors `i` and
 `s − 2 − i`, and let the frame `k` of the splitting `D` of `Hom (V, V')`, with complement `U`,
@@ -570,6 +580,7 @@ lemma exists_equiv_constTerm_eq_theta_slice (hd : ∀ b : ι', d (Y'.stringRever
       rw [constTerm_eq_theta_zeroTerm D hD, homHeisenbergOp, h_point, slice,
         ContinuousLinearMap.comp_apply]
 
+omit [Fintype X] [Fintype X'] in
 /-- For weights `d` odd under the string reversal of `Y'`, the value `f 0` is the sum of the
 constant terms over the classes of rational maps modulo maps of degree `≥ 0`. -/
 lemma hasSum_constTerm_out (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) :
@@ -580,6 +591,7 @@ lemma hasSum_constTerm_out (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) :
   simp only [← e.hasSum_iff, comp_def, term_eq]
   exact D.hasSum_theta_slice f
 
+omit [Fintype X] [Fintype X'] in
 /-- For weights `d` odd under the string reversal of `Y'`, there is a constant `M` such that for
 every `f` the norms of the constant terms, over the classes of rational maps modulo maps of degree
 `≥ 0`, have sum at most `M * ‖f‖`. -/
@@ -597,6 +609,7 @@ lemma exists_tsum_enorm_constTerm_le (hd : ∀ b : ι', d (Y'.stringReversal b) 
     _ ≤ ‖U.θ‖ₑ * (M * ‖f‖ₑ) := by grw [U.θ.le_opENorm, ENNReal.tsum_mul_left, hM]
     _ = (‖U.θ‖₊ * M : NNReal) * ‖f‖ₑ := by rw [ENNReal.coe_mul, mul_assoc, enorm_eq_nnnorm]
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `d` be weights on the indices of `V'` that change sign under the string reversal of `Y'`.
 Take rational matrices modulo `Y.nonnegMaps d`, the ones whose entry `(b, a)` vanishes whenever
 `d b` is less than the grade of `a`. (a) The constant terms `Y.constTerm d f` along maps of positive
@@ -619,6 +632,7 @@ def agreeingClasses (Y' : Grading V' N X' (s - 1)) (d : ι' → ℤ) :
     Set (ratMatrices E ι' ι ⧸ Y.nonnegMaps d) :=
   {w : ratMatrices E ι' ι ⧸ Y.nonnegMaps d | Y.AgreesWithStringMap Y' w.out}
 
+omit [Fintype X] [Fintype X'] in
 /-- For weights `d ≤ Y'.gradeOf ⊔ 0` odd under the string reversal of `Y'`, take the classes of
 rational maps modulo `Y.nonnegMaps d` (entry `(b, a)` zero when `d b < Y.gradeOf a`) that agree with
 `T = Y.stringMap Y'`. The constant terms `Y.constTerm d f` at these classes add up to a Fourier
@@ -713,6 +727,7 @@ lemma constTerm_mul_of_zeroTerm_eq {n₀ : Type} [Fintype n₀] [DecidableEq n�
   rw [constTerm_eq_theta_zeroTerm D hD, constTerm_eq_theta_zeroTerm D hD, h_move]
   exact h_zero (homHeisenbergOp w' Ψ)
 
+omit [Fintype X] [Fintype X'] in
 /-- Substitution law of the constant term for rational points. Let the weights `d` on `V'` be odd
 under the string reversal of `Y'`, let `γ` be a rational point of the Bessel group of `Y` and `δ`
 one of `V'.ratParabolic d`, that is, `δ` rational and, in rational coordinates, not lowering the
@@ -777,6 +792,7 @@ lemma hasDegreeGe_ratCoordMatrix_onHom_sub_one {γ : G E ε} {δ : G E ε'} (hγ
   · rw [δ_eq h_target.le, one_apply_ne (ne_of_apply_ne d h_target.ne), zero_mul, zero_mul]
   · rw [γ_eq h_source.le, one_apply_ne (ne_of_apply_ne Y.gradeOf h_source.ne), mul_zero, mul_zero]
 
+omit [Fintype X] [Fintype X'] in
 /-- Substitution law of the constant term for unipotent points. Let the weights `d` on `V'` be odd
 under the string reversal of `Y'`, let `γ` be unipotent for the grading `Y`, and let `δ - 1` raise
 the weights `d` by at least one. In the translate of `f` by `(γ g, δ h)` the constant term at `w`
@@ -812,6 +828,7 @@ lemma constTerm_mul_of_mem_unipotent (hd : ∀ b : ι', d (Y'.stringReversal b) 
   simp [pairWeil_apply, det_eq_one_of_hasDegreeGe_one hδ,
     det_eq_one_of_hasDegreeGe_one (Y.mem_unipotent.1 hγ), h_omega]
 
+omit [Fintype X] [Fintype X'] in
 /-- Substitution law of the constant term along weights `d` on `V'` that are odd under the string
 reversal of `Y'`. Let `(γ, δ)` be of one of two kinds: rational (`γ` a rational point of the Bessel
 group of `Y`, `δ` one of the parabolic subgroup of `d`) or unipotent (`γ` for the grading `Y`, `δ`
@@ -829,6 +846,7 @@ lemma constTerm_mul (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) {γ : G E
   · exact constTerm_mul_of_mem_ratBessel hd hγ hδ g h w
   · exact constTerm_mul_of_mem_unipotent hd hγ hδ g h w
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `W` be equivariant, let `d` be weights odd under the string reversal of `Y'`, and let `u` be
 an element of the Bessel group of `Y` that raises grades by at least `2` and is such that `w u - w`
 has positive degree. Then `W (u r)` times the constant term `Y.constTerm d` at `w` of the twisted
@@ -861,6 +879,7 @@ lemma IsEquivariant.unipotent_mul_constTerm (hd : ∀ b : ι', d (Y'.stringRever
 
 /-! ### The unfolded function -/
 
+omit [Fintype X] [Fintype X'] in
 /-- For `s' = s - 1` the constant term at the string map `T`, for the weights `Y'.gradeOf`, is left
 invariant under the rational points of both Bessel subgroups. -/
 lemma constTermAtStringMap_rat_mul (γ : Y.ratBessel) (δ : Y'.ratBessel) (g : G E ε) (h : G E ε') :
@@ -880,6 +899,7 @@ lemma constTermAtStringMap_rat_mul (γ : Y.ratBessel) (δ : Y'.ratBessel) (g : G
       constTerm_mul_of_mem_ratBessel Y'.gradeOf_stringReversal ⟨hγ_rat, hγ_bessel⟩ δ_parab g h _
     _ = _ := Y.constTerm_congr_rat Y'.gradeOf_stringReversal T' T same_class
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `Y` grade `V` with a string of length `s`, and let `Y'` grade `V'` with a string of length
 `s - 1`. Suppose `W` on the Bessel group of `Y` is equivariant: it is continuous, left invariant
 under rational points, and transforms by the generic character `Y.unipotentChar` under elements
@@ -907,12 +927,14 @@ lemma continuous_unfoldStep (hW : Y.IsEquivariant W) : Continuous (Y.unfoldStep 
     simp [strongIntegral_apply _ _ F_int, F, unfoldStep, const_eq, rep_apply_apply]
   exact .congr (by fun_prop) unfold_eq
 
+omit [Fintype X] [Fintype X'] in
 /-- One unfolding step leaves the function `Y.unfoldStep Y' α f W` on U(V′)(𝔸), which is
 `h ↦ ∫ W(r) * Y.constTermAtStringMap Y' α f r h dr` over the Bessel group of `Y` modulo its rational
 points. This function is left invariant under the rational points of the Bessel group of `Y'`. -/
 lemma unfoldStep_rat_mul : Y'.ratBessel.FixesLeft (Y.unfoldStep Y' α f W) := fun γ hγ h ↦ by
   simp [unfoldStep, ← constTermAtStringMap_rat_mul 1 ⟨_, hγ⟩ _ h]
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `Y` grade `V` with a string of length `s`, and let `Y'` grade `V'` with a string of length
 `s - 1`. Suppose `W` on the Bessel group of `Y` is equivariant, meaning continuous, left invariant
 under rational points, and transforming by the generic character under elements raising grades by at

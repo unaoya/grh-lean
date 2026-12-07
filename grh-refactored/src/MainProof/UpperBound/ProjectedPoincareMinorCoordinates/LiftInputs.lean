@@ -74,7 +74,7 @@ variable {P : Parameters} (D : AdmissibleData P) (ϑ : ClassField.TameChar D.E (
 local notation "Σ_N" => P.conjugateInducedPlaces D.towerExp D.N
 
 local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
-  (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
+  D.piN_ne_zero
 
 /-- Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite
 datum. -/
@@ -90,7 +90,7 @@ determinants of integral invertible matrices. -/
 lemma detCharAt_chainChar_inclGL_eq_one (j : ℕ)
     {n : Type} [Fintype n] [DecidableEq n] (r : ℕ) (g : GL n O) :
     detCharAt (P := Σ_N) (D.liftChar (ϑ.pow (j + 1)) (j + 1)).baseChange r (inclGL g) = 1 := by
-  have h_even : Even (Fintype.card (D.X 0)) := by grind [card_X, n_apply]
+  have h_even : Even (Fintype.card (D.X 0)) := by grind [card_X, AdmissibleData.TowerRanks.n_apply]
   rw [← Weil.Exchange.spaceChar_rankTwist
     (ν := D.liftChar (ϑ.pow (j + 1)) (j + 1)) h_even.two_dvd]
   refine detCharAt_inclGL _ (fun w hw ↦ ?_) ..

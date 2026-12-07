@@ -4,6 +4,8 @@ public import Representations.UnitaryGroups.Adelic.Reduction.DefiniteClassSums
 public import Representations.UnitaryGroups.Adelic.Unitary.StandardSpaces
 public import Representations.DiscreteSeries.HarishChandra.Parameters
 public import Representations.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Automorphic forms on adelic unitary groups, the Petersson product and rapid decay
@@ -48,7 +50,7 @@ Known result: automorphic forms on unitary groups and their rapid decay. Cusp fo
 `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Cuspidality`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups
 
 @[expose] public section
 
@@ -87,18 +89,18 @@ open NumberField
 abbrev ofHC (l : InfinitePlace E → n → ℤ) (s : n → ℤˣ) : GInf E s → ℂ :=
   typeKernel l s
 
-/-- The kernel `typeKernel l s` for the weight `(κ, e)` on a standard space, using the given
+/-- The kernel `typeKernel l s` for the weight `(κ, e)`, using the given
 matching parameter `l` in its specified order. -/
-abbrev ofWeight (V : Space E n s) [V.IsStd] (κ : InfinitePlace E → ℕ → ℕ)
+abbrev ofWeight (κ : InfinitePlace E → ℕ → ℕ)
     (e : InfinitePlace E → ℤ) {l : InfinitePlace E → n → ℤ} (_h : IsHCParam κ e l) :
     GInf E s → ℂ :=
   ofHC l s
 
 example (l : InfinitePlace E → n → ℤ) : ofHC l s = typeKernel l s := rfl
 
-example (V : Space E n s) [V.IsStd] (κ : InfinitePlace E → ℕ → ℕ)
+example (κ : InfinitePlace E → ℕ → ℕ)
     (e : InfinitePlace E → ℤ) {l : InfinitePlace E → n → ℤ} (h : IsHCParam κ e l) :
-    ofWeight V κ e h = typeKernel l s := rfl
+    ofWeight (s := s) κ e h = typeKernel l s := rfl
 
 end FormKernel
 

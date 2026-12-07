@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPart
 public import KeyTheorems.GoodTwists.LiftRepresentations.SelmerHypotheses
 public import Representations.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Green.HallAlgebra
 
 /-!
 # Projection of a rank-one pair lift

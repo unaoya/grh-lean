@@ -49,18 +49,19 @@ lemma normalizedLiftVolumeReciprocal_mul_normDet_sq
         (lift.normDet : ℂ) ^ 2 =
       A.det * (∏ i ∈ (heckeMainIndices m k).attach, G i 1) ^ (2 * finrank ℂ X) := by
   intro base twisted h_base h_inner
-  let R := ClassField.normalizedHeckeValueReciprocal (heckeMainIndices m k).attach
-    (lowerExchangeRatioIndices m) (fun a ↦ (pairs none).lowerPoint a)
-    (fun b ↦ (pairs b.1).lowerPoint b.2) (fun b ↦ b.1.getD 1)
-    ϑ (ClassField.twistModulusNormExponent pairs) (fun a _ ↦ G a)
+  let R := ((ϑ.normQ : ℂ) ^ ClassField.twistModulusNormExponent pairs)⁻¹ *
+    ClassField.heckeReciprocalProd (heckeMainIndices m k).attach
+      (lowerExchangeRatioIndices m) (fun a ↦ (pairs none).lowerPoint a)
+      (fun b ↦ (pairs b.1).lowerPoint b.2) (fun b ↦ b.1.getD 1)
+      ϑ (fun a _ ↦ G a) ^ 2
   have h_cancel : R * twisted = (∏ a ∈ (heckeMainIndices m k).attach, G a 1) ^ 2 * base :=
-    ClassField.CriticalPair.normalizedHeckeValueReciprocal_mul_exchangeProd
+    ClassField.CriticalPair.heckeReciprocalProd_sq_cancel_exchangeProd
       m k pairs h_points ϑ h_finite h_disjoint G hG
   have h_ratio : R * (twisted / base) = (∏ a ∈ (heckeMainIndices m k).attach, G a 1) ^ 2 := by
     rw [← mul_div_assoc, h_cancel, mul_div_cancel_right₀ _ h_base]
   rw [pow_mul]
   simpa only [R, normalizedLiftVolumeReciprocal, LiftHeckeFactors.ofSignedCriticalPairs,
-    ClassField.normalizedHeckeValueReciprocal, ClassField.CriticalPair.ratio,
+    ClassField.heckeReciprocalProd, ClassField.CriticalPair.ratio,
     ClassField.TameChar.normQ, Finset.attach_eq_univ] using
     MatrixAlgebra.det_compressToRange_mul_pow_mul_normDet_sq lift h_inj T A h_inner h_ratio
 

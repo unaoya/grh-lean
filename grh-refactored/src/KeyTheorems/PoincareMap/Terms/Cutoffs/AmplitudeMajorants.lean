@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.CutoffIntegral
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Cutoff weights and majorants of block amplitudes

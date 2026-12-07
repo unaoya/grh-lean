@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
+public import NumberTheory.ClassField.HeckeL.NormOneEulerProductProperties
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import AutomorphicTheory.ThetaLift.Kernels.StandardKernelTranslation
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
@@ -41,7 +42,7 @@ Source: new. The period of a determinant theta kernel, computed for the twist me
 The rank-two period enters the twist measure in `LowerBound.RegularFamily.Twisting.ClassSums`.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace GoodTwists.Rows
 end GoodTwists.Rows
@@ -56,7 +57,6 @@ open ThetaLift
 open Rows
 
 
-open PoincareMap
 
 namespace GoodTwists.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows

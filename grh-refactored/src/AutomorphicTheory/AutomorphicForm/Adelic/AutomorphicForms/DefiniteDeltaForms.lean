@@ -30,7 +30,7 @@ and trivial character on the level `K`. -/
 noncomputable def automorphicDeltaForm (V : Space E n s) [hV : V.IsStd]
     (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n))
     [HasFiniteType (stdEmbFin (E := E) (n := n)).range K]
-    (x : Gf E n) (v : WeylIndex n κ → ℂ) : V.Form (FormKernel.ofWeight V κ e h) :=
+    (x : Gf E n) (v : WeylIndex n κ → ℂ) : V.Form (FormKernel.ofWeight (s := s) κ e h) :=
   (V.toAlgForm h).symm
     (AutomorphicForm.deltaForm (K := K) stdEmbFin ((stdSpace E n).weightRep κ e) 1 x v).val
 

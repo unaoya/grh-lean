@@ -3,12 +3,13 @@ module
 public import AutomorphicTheory.ThetaLift.UpperRow.LiftsAtLevelPrime
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-!
 # Gauge bounds for direct data at the level prime
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -75,7 +76,7 @@ private theorem schrodingerOpAt_directDatum_mem_raises_at_basis
     (x : (N ⊕ Unit) × (L ⊕ Unit) → 𝔸f (P.E s))
     (g₀ : Gf (P.E s) (L ⊕ Unit)) (g₁ : Gf (P.E s) (N ⊕ Unit)) :
     let V := (stdSpace (P.E s) (L ⊕ Unit)).hom (stdSpace (P.E s) (N ⊕ Unit))
-    let ker := thetaKernel hκ (c * P.jetScale s) ha hb K
+    let ker := P.normalizedThetaKernel hκ c ha hb K
     let φ := V.heisenbergFinPart x (integralVacuumFinPart P V)
     ker.ω (g₀, g₁) (IsSplitLevel.schrodingerOpAt (P := places) IsSplitLevel.directDatum φ) ∈
       ker.raises (p := p) g₀ g₁
@@ -90,7 +91,7 @@ private theorem schrodingerOpAt_directDatum_mem_raises_at_basis
   have hN_mem : (p : 𝓞 (P.E s)) * (1 : ℕ) ∈ 𝔪.ideal := by simpa using hmod.2.1
   set Θ := schrodingerOpAt (P := places) directDatum (φ)
   let denominator : ℕ := absNorm (span {(p : 𝓞 (P.E s))}) ^ Fintype.card ((N ⊕ Unit) × (L ⊕ Unit))
-  have h_transport := Kernel.omega_mem_raises_iff (thetaKernel hκ (c * P.jetScale s) ha hb K)
+  have h_transport := Kernel.omega_mem_raises_iff (P.normalizedThetaKernel hκ c ha hb K)
     (p := p) (d := 1) (d' := 1) (g₀ := g₀) (h₀ := g₁) (Φ := Θ)
     (B := ((absNorm (span {(p : 𝓞 (P.E s))}) : ℝ) ^ Fintype.card ((N ⊕ Unit) × (L ⊕ Unit))))
   simp only [mul_one] at h_transport
@@ -155,7 +156,7 @@ theorem schrodingerOpAt_directDatum_mem_raises_of_denominator_places
     (x : (N ⊕ Unit) × (L ⊕ Unit) → 𝔸f (P.E s))
     (g₀ : Gf (P.E s) (L ⊕ Unit)) (g₁ : Gf (P.E s) (N ⊕ Unit)) :
     let V := (stdSpace (P.E s) (L ⊕ Unit)).hom (stdSpace (P.E s) (N ⊕ Unit))
-    let ker := thetaKernel hκ (c * P.jetScale s) ha hb K
+    let ker := P.normalizedThetaKernel hκ c ha hb K
     let φ := V.heisenbergFinPart x (integralVacuumFinPart P V)
     ker.ω (g₀, g₁) (IsSplitLevel.schrodingerOpAt (P := places) IsSplitLevel.directDatum φ) ∈
       ker.raises (p := p) g₀ g₁

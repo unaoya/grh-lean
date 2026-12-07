@@ -1,6 +1,9 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FiniteStableProducts
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Finite-place gauges adapted to two heads

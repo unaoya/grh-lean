@@ -23,7 +23,7 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.EndomorphismSeries
 The determinant comparison identifies multiplicities on the source and the target of the lift.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -36,7 +36,6 @@ open Exchange
 
 open Rows
 
-open PoincareMap
 
 namespace UnitaryGroups.Gf
 

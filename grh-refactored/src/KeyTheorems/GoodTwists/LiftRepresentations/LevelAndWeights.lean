@@ -10,7 +10,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 Source: new. Ranks, weights and level for the main summands of the theta lifts in this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace GoodTwists.Selmer
 end GoodTwists.Selmer
@@ -50,7 +50,7 @@ structure LiftLevel (E : Type*) [Field E] [NumberField E] where
   chosenPlaces : Set (FinPlace E)
 
 /-- The finite places above either of two specified rational primes. -/
-def placesAbovePrimes (E : Type) [Field E] [NumberField E] (prime : Fin 2 → ℕ) : Set (FinPlace E) :=
+def placesAbovePrimes (E : Type) [Field E] (prime : Fin 2 → ℕ) : Set (FinPlace E) :=
   {v : FinPlace E | ∃ i : Fin 2, ↑(prime i) ∈ v.asIdeal}
 
 @[simp, grind =]

@@ -5,7 +5,7 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumCombinations
 
 /-! # Integral vacua and stability of standard data -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace CyclotomicTower.Parameters
 end CyclotomicTower.Parameters

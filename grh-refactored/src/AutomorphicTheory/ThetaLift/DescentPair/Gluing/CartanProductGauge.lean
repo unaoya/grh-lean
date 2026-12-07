@@ -1,6 +1,8 @@
 module
 
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # The p-adic gauge of products on glued lattices
@@ -253,7 +255,7 @@ open Finset ThetaLift.Rows
 counts weighted by the numbers of affected rows, summed over the infinite places. -/
 lemma denominatorExponent_le_of_column_counts
     {E r n N m a : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r]
-    [Fintype n] [DecidableEq n] [Fintype N] [Fintype m] [Fintype a]
+    [Fintype n] [Fintype N] [Fintype m] [Fintype a]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z) {Cplus Cminus : ℕ}
     (h_plus : ∀ τ : NumberField.InfinitePlace E,
       ∑ h ∈ range (Fintype.card N), O.colsPlus τ h ≤ Cplus)

@@ -354,10 +354,11 @@ noncomputable def fittingDual (L : Submodule O (n → O)) (a : O)
   let N := (b.symm.toLinearMap ∘ₗ g).toMatrix'
   Submodule.map (Nᵀ • (1 : End O (n → QuotSpan a))) ⊤
 
-omit [DecidableEq n] in
+omit [Fintype n] [DecidableEq n] in
 /-- A full-rank lattice contains a coordinate basis, using the nonzero scalar it contains. -/
-lemma nonempty_fittingCoordinates (L : Submodule O (n → O)) (ha : a ≠ 0)
+lemma nonempty_fittingCoordinates [Finite n] (L : Submodule O (n → O)) (ha : a ≠ 0)
     (h_smul : ∀ v : n → O, a • v ∈ L) : Nonempty ((n → O) ≃ₗ[O] L) := by
+  let : Fintype n := Fintype.ofFinite n
   let g : (n → O) →ₗ[O] L := (lsmul O _ a).codRestrict L h_smul
   have hg : Function.Injective g := (lsmul_injective ha).codRestrict h_smul
   exact ⟨ofFinrankEq _ _ (L.finrank_le.antisymm' (g.finrank_le_finrank_of_injective hg))⟩
@@ -682,11 +683,12 @@ variable {Φ N p}
 
 /-- Duality. Let `p ≠ 0` with `Φ (p • O^n) ⊆ N`. If every `O`-linear map `Ψ : O^n → O / p` (with
 values written in `Unit → O / p`) vanishing on `Φ⁻¹ N` vanishes at `v`, then `Φ v ∈ N`. -/
-lemma mem_of_forall_form_eq_zero [Fintype n] (hp : p ≠ 0) (hN : ∀ v : n → O, Φ (p • v) ∈ N)
+lemma mem_of_forall_form_eq_zero [Finite n] (hp : p ≠ 0) (hN : ∀ v : n → O, Φ (p • v) ∈ N)
     {v : n → O}
     (h_kill : ∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, (∀ ⦃u : n → O⦄, Φ u ∈ N → Ψ u = 0) → Ψ v = 0) :
     Φ v ∈ N := by
   classical
+  let : Fintype n := Fintype.ofFinite n
   -- `Φ⁻¹ N` is the annihilator of a module `S` of vectors modulo `p`, and each `w ∈ S` gives a
   -- linear form that vanishes on `Φ⁻¹ N`.
   let L := (N.restrictScalars O).comap Φ
@@ -742,7 +744,7 @@ for some `a : O`, then the image of `formsMod Φ z N' p` in the quotient by `V` 
 than the image of `formsMod Φ z N p`. -/
 lemma map_mkQ_formsMod_lt {O R G n ι : Type} [CommRing O]
   [IsDomain O] [IsDiscreteValuationRing O] [CommRing R] [Algebra O R]
-    {Φ : (n → O) →ₗ[O] ι → R} (z : G → n → O) {N : Submodule R (ι → R)} {p : O} [Fintype n]
+    {Φ : (n → O) →ₗ[O] ι → R} (z : G → n → O) {N : Submodule R (ι → R)} {p : O} [Finite n]
     (hp : p ≠ 0) (hN : ∀ u : n → O, Φ (p • u) ∈ N)
     {N' : Submodule R (ι → R)} (h_le : N ≤ N') {V : Submodule O (G → Unit → QuotSpan p)}
     {v : n → O} (h_kill : ∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, Ψ ∘ z ∈ V → Ψ v = 0) {a : O}
@@ -781,7 +783,7 @@ lemma fittingIdeal.relativeClosure_spec (V : Submodule O (G → Unit → QuotSpa
     exact ⟨hNK, by rintro _ ⟨v, hv, rfl⟩; exact hΦ hv⟩
 
 /-- Bound the relative Fitting cost with the target submodule fixed in advance. -/
-lemma fittingIdeal.exists_relativeClosureMultiplier [Fintype n] (hp : p ≠ 0)
+lemma fittingIdeal.exists_relativeClosureMultiplier [Finite n] (hp : p ≠ 0)
     (hN : ∀ v : n → O, Φ (p • v) ∈ N) [IsNoetherianRing R] [Fintype ι] [DecidableEq ι]
     (V : Submodule O (G → Unit → QuotSpan p)) :
     ∃ c : O, addVal O c ≤ relLength (formsMod Φ z N p) V ∧
@@ -823,7 +825,7 @@ lemma fittingIdeal.exists_relativeClosureMultiplier [Fintype n] (hp : p ≠ 0)
     simpa [mul_smul] using mul_mem_of_smul_mem h_smul _ (h_fitting d (h_ideals hd))
 
 /-- A power of the supplied uniformizer with exponent bounding the relative length suffices. -/
-lemma fittingIdeal.relativeClosure_pow_smul [Fintype n] (hp : p ≠ 0)
+lemma fittingIdeal.relativeClosure_pow_smul [Finite n] (hp : p ≠ 0)
     (hN : ∀ v : n → O, Φ (p • v) ∈ N) [IsNoetherianRing R] [Fintype ι] [DecidableEq ι]
     (V : Submodule O (G → Unit → QuotSpan p)) {ϖ : O} (hϖ : Irreducible ϖ) {L : ℕ}
     (hL : relLength (formsMod Φ z N p) V ≤ L) :

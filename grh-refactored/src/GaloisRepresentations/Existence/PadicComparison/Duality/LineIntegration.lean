@@ -1,6 +1,14 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.ChernClasses.LineComparison
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.ChernClass
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.KummerTateAction
+public import GaloisRepresentations.Existence.Cohomology.ChernClasses.ProjectiveLineFormula
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.SliceCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TorsionTheories
 
 /-!
 # Integration over ℙ¹, compared cohomology theories, and moving kernel classes in (ℙ¹)^d
@@ -660,6 +668,7 @@ lemma isFiniteLerayHirsch_of_retract [HasFlatValues N] (r : ι → NaturalOp 0 (
   let L : AbFunctor (TestOver A) := locConstAlong (𝟭 (TestOver A))
   let b (M : AbFunctor (TestOver A)) : (D.Index →₀ TotalH M L) →ₗ[ℤ] TotalH (g ⋙ M) D.functor :=
     lerayHirsch D.comparison M
+  have h_bij_N' : Bijective (b N') := ⟨hN'_inj, hN'_surj⟩
   have h_nat {M M' : AbFunctor (TestOver A)} (s : NaturalOp 0 M M') (w : D.Index →₀ TotalH M L) :
       b M' (w.mapRange (s.app stL) (s.app stL).map_zero) = s.app stD (b M w) :=
     -- `(… :)`: the stated type is that of `lerayHirsch_naturality` with `b`, `stL`, `stD` unfolded.
@@ -672,7 +681,7 @@ lemma isFiniteLerayHirsch_of_retract [HasFlatValues N] (r : ι → NaturalOp 0 (
     -- By `h_sum` for `D`, the pull-back of `x` is `∑ i, ρ i (r i x)`.
     have h_mem : ∑ i, (ρ i).app stD ((r i).app stD x) ∈ LinearMap.range (b N) := by
       refine (b N).range.sum_mem fun i _ ↦ ?_
-      obtain ⟨w, hw⟩ := hN'_surj ((r i).app stD x)
+      obtain ⟨w, hw⟩ := h_bij_N'.surjective ((r i).app stD x)
       exact ⟨w.mapRange ((ρ i).app stL) ((ρ i).app stL).map_zero,
         (h_nat (ρ i) w).trans (congrArg _ hw)⟩
     obtain ⟨a, ha⟩ := h_mem
@@ -708,15 +717,11 @@ lemma isFiniteLerayHirsch_of_retract [HasFlatValues N] (r : ι → NaturalOp 0 (
           _ = b (abCoker (ℓ • 𝟙 N)) w := hv
     -- `b N'` is injective and commutes with `r i`, so `r i` does not distinguish `w` from `δ u`.
     have h_r (i : ι) : (r i).app stL (δ (u m)) = (r i).app stL (w m) := by
-      have h_image :
-          b N' ((u.mapRange δ δ.map_zero).mapRange ((r i).app stL) ((r i).app stL).map_zero) =
-            b N' (w.mapRange ((r i).app stL) ((r i).app stL).map_zero) := by
-        rw [h_nat, h_nat, h_cob]
-      have h_eq : (u.mapRange δ δ.map_zero).mapRange ((r i).app stL) ((r i).app stL).map_zero =
-          w.mapRange ((r i).app stL) ((r i).app stL).map_zero :=
-        hN'_inj h_image
+      have h_left := h_nat (r i) (u.mapRange δ δ.map_zero)
+      have h_right := h_nat (r i) w
+      have h_image := h_left.trans ((congrArg ((r i).app stD) h_cob).trans h_right.symm)
       -- Evaluate at `m`; `Finsupp.mapRange_apply` holds by definition.
-      exact DFunLike.congr_fun h_eq m
+      exact DFunLike.congr_fun (h_bij_N'.injective h_image) m
     calc π (w m)
       _ = ∑ i, (ρ i).app stL ((r i).app stL (δ (u m))) := by simp only [h_r, hπ_sum]
       _ = π (δ (u m)) := hπ_sum _

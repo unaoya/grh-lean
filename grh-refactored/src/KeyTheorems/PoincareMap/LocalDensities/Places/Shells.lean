@@ -34,7 +34,7 @@ Source: new. Part of the proof of the Poincaré map estimate: the sum over the s
 shown for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

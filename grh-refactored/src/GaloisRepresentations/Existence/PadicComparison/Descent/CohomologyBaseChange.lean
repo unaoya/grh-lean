@@ -4,6 +4,9 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.BijectiveComparis
 public import GaloisRepresentations.Existence.PadicComparison.Descent.TestCategory
 public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructions
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Flat base change in functor cohomology, and the base change adjunction for algebras

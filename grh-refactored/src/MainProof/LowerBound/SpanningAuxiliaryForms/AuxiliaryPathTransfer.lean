@@ -20,6 +20,7 @@ public import MainProof.Data.GridNodes
 public import MainProof.Data.GridPathData
 public import MainProof.LowerBound.SpanningAuxiliaryForms.GridNodes
 public import MainProof.LowerBound.SpanningAuxiliaryForms.GridPathData
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-! # AuxiliaryPathTransfer -/
 
@@ -76,7 +77,7 @@ lemma t_le_halfGap (D : AdmissibleData P) : D.t ≤ D.halfGap := by
 private lemma gridUp_separation (z : Bool) {i j : ℕ} (hi : i < D.m) (hj : j ≤ D.m) :
     500 * (card (GridNodeIndex D.RowIndex D.t z i j) + card (GridNodeIndex D.RowIndex D.t z (i + 1) j)) ^ 3 ≤
       2 * D.halfGap - D.t - 2 := by
-  simpa only [gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
+  simpa only [AdmissibleData.TowerRanks.gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
     D.mul_card_gridIndex_add_pow_three_le (z := z) (i := i) (j := j) (i' := i + 1) (j' := j)
       hi.le hj (Nat.succ_le_of_lt hi) hj
 
@@ -130,7 +131,7 @@ lemma lastPathSourceChar_hasWeight
 /-- The theta kernel for an edge along either terminal row. -/
 noncomputable abbrev lastPathKernel (D : AdmissibleData P)
     (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (z : Bool) (j : ℕ) :=
-  ThetaLift.thetaKernel ((D.lastPathWeights z).1 j) (1 * P.jetScale D.towerExp)
+  P.normalizedThetaKernel ((D.lastPathWeights z).1 j) 1
     (lastPathSourceChar_hasWeight (D := D) ϑ z j)
     (gridChar_hasWeight ϑ z j (D.GridIndex z (j + 1) D.m))
     (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))

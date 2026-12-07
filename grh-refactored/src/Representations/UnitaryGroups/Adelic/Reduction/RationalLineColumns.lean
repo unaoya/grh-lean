@@ -1,9 +1,10 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
-public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Rational columns in a unitary space with an added line
@@ -16,7 +17,7 @@ Deep principal level separates these columns in the archimedean metric.
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups
 
 @[expose] public section
 

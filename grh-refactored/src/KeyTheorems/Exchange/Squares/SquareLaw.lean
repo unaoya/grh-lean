@@ -279,7 +279,7 @@ lemma matrixFourier_nextDatum_fromBlocks {R a b n : Type} [CommRing R] [Fintype 
     _ = _ := by simp [h_neg, sum_addChar_trace_mul hψ, ite_div]
 
 /-- The matrix Gauss sum of the corner, multiplied by the number of free rectangular blocks. -/
-def nextDatumFourierFactor {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
+def nextDatumFourierFactor {R : Type} [CommRing R] [Fintype R]
     (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T]
     (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
   matrixGaussConstant (a := T) ψ χ * card (Matrix N T R)
@@ -336,7 +336,7 @@ lemma nextDatumFourierFactor_spec {R : Type} [CommRing R] [Fintype R] [Decidable
     _ = _ := by rw [sum_nextDatum_mul]
 
 /-- The inverse of the Fourier factor for the two sides of the square law. -/
-def squareLawFourierFactor {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
+def squareLawFourierFactor {R : Type} [CommRing R] [Fintype R]
     (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T]
     (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
   (nextDatumFourierFactor N T ψ χ)⁻¹

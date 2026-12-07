@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.General.CoefficientMaxima
 public import AutomorphicTheory.ThetaFunction.General.LinearSubstitution
 public import AutomorphicTheory.ThetaFunction.CurveTheta.Exponent
@@ -264,13 +265,14 @@ lemma maxDerivNorm_add_le (m n : ℕ) :
 /-- Let `π_p` be `√-d` if `p = d` and `p` otherwise, and let `piPrimeInt d` be its image under the
 map `ιₚ : ℂ →+* ℂ_[p]` of `PadicPlace p`, an integer of norm less than `1`. An integer of `ℂ_p`
 that is `1` modulo `piPrimeInt d` has norm `1`. -/
-lemma norm_eq_one_of_piPrimeInt_dvd_sub_one {x : valRingCp p} (hx : piPrimeInt d ∣ x - 1) :
+lemma norm_eq_one_of_piPrimeInt_dvd_sub_one {x : PadicComplexInt p} (hx : piPrimeInt d ∣ x - 1) :
     ‖(x : ℂ_[p])‖ = 1 := by
   obtain ⟨c, hc⟩ := hx
-  set a : ℂ_[p] := ((piPrimeInt d * c : valRingCp p) : ℂ_[p]) with ha
+  set a : ℂ_[p] := ((piPrimeInt d * c : PadicComplexInt p) : ℂ_[p]) with ha
   have h_small : ‖a‖ < ‖(1 : ℂ_[p])‖ := by
-    rw [ha, Subring.coe_mul, norm_mul, norm_one]
-    exact (mul_le_of_le_one_right (norm_nonneg _) c.property).trans_lt (norm_piPrime_lt_one d)
+    rw [ha, MulMemClass.coe_mul, norm_mul, norm_one, coe_piPrimeInt]
+    exact (mul_le_of_le_one_right (norm_nonneg _)
+      (PadicComplexInt.mem_iff_norm_le_one.mp c.property)).trans_lt (norm_piPrime_lt_one d)
   calc ‖(x : ℂ_[p])‖ = ‖a + 1‖ := by rw [eq_add_of_sub_eq hc, Subring.coe_add, Subring.coe_one]
     _ = max ‖a‖ ‖(1 : ℂ_[p])‖ := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h_small.ne
     _ = 1 := by rw [max_eq_right h_small.le, norm_one]
@@ -288,7 +290,7 @@ lemma norm_coeff_formalParam_of_eq_primeNorm_pow {n j : ℕ} (hn : n + 1 = prime
   obtain ⟨hϖ, h_scale, -, h_coeff⟩ := C.scaledFormalSeries_spec h_root
   have h_dvd : piPrimeInt d ∣ coeff (n + 1) Y - 1 := by
     simpa only [ite_eq_left (⟨j, hn⟩ : ∃ i : ℕ, n + 1 = primeNorm d p ^ i)] using h_coeff (n + 1)
-  have h_eq : ϖ ^ (n + 1) * coeff (n + 1) C.formalParam = ϖ * (coeff (n + 1) Y : valRingCp p) := by
+  have h_eq : ϖ ^ (n + 1) * coeff (n + 1) C.formalParam = ϖ * (coeff (n + 1) Y : PadicComplexInt p) := by
     rw [← coeff_rescale, h_scale, coeff_smul, coeff_seriesToCp, smul_eq_mul]
   have h_norm : ‖ϖ‖ * (‖ϖ‖ ^ n * ‖coeff (n + 1) C.formalParam‖) = ‖ϖ‖ * 1 := by
     rw [← norm_eq_one_of_piPrimeInt_dvd_sub_one h_dvd, ← norm_mul ϖ, ← h_eq, norm_mul, norm_pow]

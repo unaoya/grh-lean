@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.Construction.AdelicRepresentation
+public import AutomorphicTheory.Weil.Construction.AdelicWeilAction
 public import AutomorphicTheory.Weil.Fock.PolynomialVectors
 public import AutomorphicTheory.Weil.Construction.SchwartzBruhat
 public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbertData
@@ -553,7 +554,6 @@ lemma projOn_vacElem : V.projOn S V.vacElem = V.vacElem :=
   V.map_projOn_eq_const 1 fun _ hy ↦
     finHeisenbergOp_vacElem (smul_mem_stdLattice (idem_mem_Ô S.conjClosure) hy)
 
-@[simp]
 lemma projReal_vacElem : V.projReal V.vacElem = V.vacElem := by
   simpa using (V.dataInner_vacElem_smul_vacElem V.vacElem).symm
 
@@ -591,7 +591,7 @@ lemma projOn_finHeisenbergOp {f : 𝒮 V} (hf_fix : V.projOn S f = f) (y : n →
 lemma rho_vacElem_eq_integrated (y : n → 𝔸 E) :
     V.ϱ y V.vacElem =
       V.integrated (rhoIntegratedVector y Fock.vacVector) (V.finHeisenbergOp (finCoord y) V.vacElem) := by
-  simpa using V.rhoIntegratedVector_spec y Fock.vacVector V.vacElem
+  simpa [projReal_vacElem] using V.rhoIntegratedVector_spec y Fock.vacVector V.vacElem
 
 open scoped Classical in
 /-- P^S is the operator on 𝒮(V) given by the mean over y in Ô^n of the finite Heisenberg operators

@@ -1,6 +1,10 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.FloorForms
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Descent of the integral forms on the floors
@@ -18,7 +22,7 @@ The forms and the mass formula at floor 0 are in
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

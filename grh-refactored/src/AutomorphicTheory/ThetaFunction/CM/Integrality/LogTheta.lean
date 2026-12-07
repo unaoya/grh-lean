@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.IsogenyIntegrality
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.SeriesGeneratorBounds
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
@@ -334,8 +335,8 @@ lemma expSubst_sub_rescale_mem {δ s : ℂ_[p]} (h_pair : (δ, s) ∈ normPairCl
 /-- For an integer `a` of `K = ℚ(√-d)` and `g = -log θ`, the number `a (ā - a) g''(0) / 2` is
 integral in `ℂ_p`: it is the coefficient of `y²` in `exp (a ā g(z) - g(a z)) ∈ 𝒪[[y]]`. Here
 `g''(0) / 2` is the second coefficient of `g`. -/
-lemma mul_coeff_two_negLogTheta_mem_valRingCp {a : ℂ} (ha : a ∈ quadInt d) :
-    ιₚ (a * (conj a - a)) * coeff 2 C.negLogTheta ∈ valRingCp p := by
+lemma mul_coeff_two_negLogTheta_mem_padicComplexInt {a : ℂ} (ha : a ∈ quadInt d) :
+    ιₚ (a * (conj a - a)) * coeff 2 C.negLogTheta ∈ PadicComplexInt p := by
   set f : ℂ_[p]⟦X⟧ := ιₚ (a * conj a) • C.negLogTheta - rescale (ιₚ a) C.negLogTheta with hf
   have h_zero : constantCoeff f = 0 :=
     constantCoeff_smul_sub_rescale C.constantCoeff_negLogTheta _ _
@@ -350,8 +351,8 @@ lemma mul_coeff_two_negLogTheta_mem_valRingCp {a : ℂ} (ha : a ∈ quadInt d) :
   have h_norm : ‖coeff 2 (expSubst f)‖ ≤ 1 :=
     C.isSeriesGenerator_translatedY.norm_coeff_two_le_one
       (C.expSubst_sub_rescale_mem_of_mem_quadInt ha) h_exp_one
-  -- An element of `valRingCp p` is by definition one of norm at most `1`.
-  rwa [h_exp_two, h_two] at h_norm
+  apply PadicComplexInt.mem_iff_norm_le_one.mpr
+  simpa only [h_exp_two, h_two] using h_norm
 
 /-- Let `d` be a prime that is 7 modulo 8 and `ιₚ : ℂ → ℂ_[p]` a `p`-adic place. Let `g = -log θ` be
 the negative logarithm, with `g(0) = 0`, of the Taylor series at `0` of the theta function `θ` of
@@ -367,14 +368,14 @@ lemma norm_sqrt_mul_coeff_two_negLogTheta_le_one :
     rw [← map_sub, Complex.conj_conj, hβ, conj_quadGen, quadGen]
     congr 1
     ring
-  have h_half : ιₚ (.I * √d) * coeff 2 C.negLogTheta ∈ valRingCp p := by
+  have h_half : ιₚ (.I * √d) * coeff 2 C.negLogTheta ∈ PadicComplexInt p := by
     rw [h_diff, sub_mul]
     exact sub_mem
-      (C.mul_coeff_two_negLogTheta_mem_valRingCp (conj_mem_quadInt quadGen_mem_quadInt))
-      (C.mul_coeff_two_negLogTheta_mem_valRingCp quadGen_mem_quadInt)
+      (C.mul_coeff_two_negLogTheta_mem_padicComplexInt (conj_mem_quadInt quadGen_mem_quadInt))
+      (C.mul_coeff_two_negLogTheta_mem_padicComplexInt quadGen_mem_quadInt)
   -- Multiply by `2`, which is integral.
   rw [mul_left_comm]
-  exact mul_mem (ofNat_mem _ 2) h_half
+  exact PadicComplexInt.mem_iff_norm_le_one.mp (mul_mem (ofNat_mem _ 2) h_half)
 
 end CMLattice
 
@@ -497,42 +498,45 @@ lemma constantCoeff_translatedY_subst_linearSeries (c : X → ℂ_[p]) :
   PowerSeries.constantCoeff_subst_eq_zero (constantCoeff_linearSeries c) _
     (by rw [constantCoeff_taylorVia, translatedY_zero, map_zero])
 
+omit [Fintype I] in
 /-- The family of series `y(μ_i z)` can be substituted into a power series in the variables indexed
 by `I`; here `y` is the Taylor series of `translatedY` at the origin, read in `ℂ_[p]` through
 `ιₚ`, and `linearSeries (μ i)` is the linear form `μ_i z`. -/
-lemma hasSubst_translatedY_subst (μ : I → X → ℂ_[p]) :
+lemma hasSubst_translatedY_subst [Finite I] (μ : I → X → ℂ_[p]) :
     HasSubst fun i : I ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)) :=
   hasSubst_of_constantCoeff_zero fun i : I ↦
     C.constantCoeff_translatedY_subst_linearSeries (μ i)
 
 /-- The ring `𝒪[[y(μ_i z)]]` of integral power series in the series `y(μ_i z)`, for a family of
-linear forms `μ_i` and `y = translatedY`: the image of the series over `valRingCp p`, mapped into
+linear forms `μ_i` and `y = translatedY`: the image of the series over `PadicComplexInt p`, mapped into
 `ℂ_[p]` by `seriesToCp`, under the substitution of the `y(μ_i z)`. -/
 noncomputable def multiSeriesRing (μ : I → X → ℂ_[p]) : Subring (MvPowerSeries X ℂ_[p]) :=
   ((substAlgHom (a := (taylorVia ιₚ C.translatedY).subst ∘ linearSeries ∘ μ)
     (C.hasSubst_translatedY_subst μ)).toRingHom.comp (seriesToCp (p := p))).range
 
 /-- A series lies in `𝒪[[y(μ_i z)]]` if and only if it is `G(y(μ_i z))` for a series `G` with
-coefficients in `valRingCp p`, the ring of integers of `ℂ_[p]`; `seriesToCp` is the inclusion of
+coefficients in `PadicComplexInt p`, the ring of integers of `ℂ_[p]`; `seriesToCp` is the inclusion of
 these series into those over `ℂ_[p]`. -/
-lemma mem_multiSeriesRing_iff : H ∈ C.multiSeriesRing μ ↔ ∃ G : MvPowerSeries I (valRingCp p),
+lemma mem_multiSeriesRing_iff : H ∈ C.multiSeriesRing μ ↔ ∃ G : MvPowerSeries I (PadicComplexInt p),
     (seriesToCp G).subst
       (fun i : I ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) = H := by
   simp only [multiSeriesRing, RingHom.mem_range, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe, coe_substAlgHom, Function.comp_def]
 
 lemma C_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) : MvPowerSeries.C c ∈ C.multiSeriesRing μ :=
-  C.mem_multiSeriesRing_iff.2 ⟨MvPowerSeries.C ⟨c, hc⟩, by
-    rw [map_C, subst_C, Subring.subtype_apply]⟩
+  C.mem_multiSeriesRing_iff.2
+    ⟨MvPowerSeries.C ⟨c, PadicComplexInt.mem_iff_norm_le_one.mpr hc⟩, by
+      rw [map_C, subst_C, ValuationSubring.subtype_apply]⟩
 
 lemma smul_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) :
     c • H ∈ C.multiSeriesRing μ := by
   rw [smul_eq_C_mul]
   exact mul_mem (C.C_mem_multiSeriesRing hc) hH
 
+omit [Fintype I] in
 /-- Substituting the series `y(μ_i z)`, for `y = translatedY`, into a series `G` does not change its
 constant term. -/
-lemma constantCoeff_subst_translatedY_subst (μ : I → X → ℂ_[p]) (G : MvPowerSeries I ℂ_[p]) :
+lemma constantCoeff_subst_translatedY_subst [Finite I] (μ : I → X → ℂ_[p]) (G : MvPowerSeries I ℂ_[p]) :
     constantCoeff (G.subst fun i : I ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) =
       constantCoeff G := by
   have hy := C.hasSubst_translatedY_subst μ
@@ -547,7 +551,7 @@ lemma norm_constantCoeff_le_of_mem_multiSeriesRing (hH : H ∈ C.multiSeriesRing
     ‖constantCoeff H‖ ≤ 1 := by
   obtain ⟨G, rfl⟩ := C.mem_multiSeriesRing_iff.1 hH
   rw [constantCoeff_subst_translatedY_subst, constantCoeff_map]
-  exact (constantCoeff G).2
+  exact PadicComplexInt.mem_iff_norm_le_one.mp (constantCoeff G).property
 
 /-- An element of `𝒪[[y(μ_i z)]]` whose constant term has norm one is a unit of that ring. -/
 lemma exists_mul_eq_one_of_mem_multiSeriesRing (hH : H ∈ C.multiSeriesRing μ)
@@ -598,11 +602,11 @@ variable {C}
 /-- An element `v` of `𝒪[[y]]` (the ring `integralSeriesRing` of the lattice), taken at the linear
 form `μ_i z` (`linearSeries (μ i)`), lies in the ring `𝒪[[y(μ_j z)]]` of all the forms. The
 hypothesis `PrimeSevenModEight d` says that `d` is a prime that is 7 modulo 8. -/
-lemma subst_mem_multiSeriesRing (μ : I → X → ℂ_[p]) [PrimeSevenModEight d] {v : PowerSeries ℂ_[p]}
+lemma subst_mem_multiSeriesRing (μ : I → X → ℂ_[p]) {v : PowerSeries ℂ_[p]}
     (hv : v ∈ C.integralSeriesRing) (i : I) :
     v.subst (linearSeries (μ i)) ∈ C.multiSeriesRing μ := by
   -- If `v = g(y)` with `g` integral, then `v(μ i)` is `g(X i)` evaluated at the series `y(μ j)`.
-  obtain ⟨g, rfl⟩ : ∃ g : PowerSeries (valRingCp p),
+  obtain ⟨g, rfl⟩ : ∃ g : PowerSeries (PadicComplexInt p),
       v = PowerSeries.subst (taylorVia ιₚ C.translatedY) (seriesToCp g) :=
     ((C.isSeriesGenerator_translatedY (p := p)).mem_iff v).1 hv
   set ys : I → MvPowerSeries X ℂ_[p] :=

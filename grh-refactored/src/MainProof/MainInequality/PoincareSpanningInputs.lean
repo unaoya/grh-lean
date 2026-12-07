@@ -3,12 +3,16 @@ module
 import MainProof.Data.LevelsAndForms
 import MainProof.Data.PrimeLosses
 import MainProof.Data.HermitianSpaces
-import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodLevelDimension
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
+public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodLevelDimension
 
+public import KeyTheorems.PoincareMap.Abstract.ShortTranslateFamilies
 public import KeyTheorems.PoincareMap.BesselPoincare.NearIsometry
 public import KeyTheorems.PoincareMap.BesselPoincare.Map
 public import MainProof.MainInequality.BesselFillingBounds
+public import MainProof.MainInequality.SecondMoment
 public import KeyTheorems.PoincareMap.SecondMoment
+public import KeyTheorems.PoincareMap.SiegelWeil.PrincipalLevelDimension
 public import KeyTheorems.PoincareMap.SpanningError
 public import Foundations.LinearAlgebra.TheoremB
 public import MainProof.Data.PoincareMap
@@ -85,7 +89,7 @@ private theorem poincare_eq_poincareMap_comp :
   have hj_genericConst : WeilData.j * (D.gradingY 0).genericConst =
       -(D.filling.M * D.filling.deltaE : D.E)⁻¹ := by
     have hj_ne_zero : (WeilData.j : D.E) ≠ 0 := WeilData.j_ne_zero
-    simp [gradingY, filling, M, field]
+    simp [gradingY, filling, AdmissibleData.LevelPrimes.M, field]
   exact D.filling_fits.rieszMap_besselPeriodOn_eq_poincareMap_comp
     (h_dim := inferInstanceAs (FiniteDimensional ℂ (D.PrincipalForm (D.spaceY 0))))
     (D.latticeScale 0) (fun v ↦ (D.besselSystemWithAverage v).2) hj_genericConst
@@ -97,11 +101,9 @@ def poincareSpanningError : ℝ :=
 
 /-- The near-isometry contribution makes the spreading error positive. -/
 lemma poincareSpanningError_pos : 0 < D.poincareSpanningError := by
-  have h : 0 < BesselSeriesData.nearIsometryError D.b := by
-    rw [BesselSeriesData.nearIsometryError.eq_def]
-    have hb : 0 < D.b := HasLogBound.pos D
-    exact add_pos_of_pos_of_nonneg (inv_pos.2 (pow_pos hb _))
-      (mul_nonneg (by norm_num) (inv_nonneg.2 (pow_nonneg hb.le _)))
+  have hb : 0 < D.b := HasLogBound.pos D
+  have h : 0 < BesselSeriesData.nearIsometryError D.b :=
+    (inv_pos.2 (pow_pos hb 4)).trans_le (BesselSeriesData.inv_pow_four_le_nearIsometryError D.b hb)
   exact h.trans_le (le_max_left ..)
 
 /-- The filling bound gives `D.poincareSpanningError < 1 / 16`. -/
@@ -112,14 +114,21 @@ lemma poincareSpanningError_lt_one_div_sixteen : D.poincareSpanningError < 1 / 1
     _ ≤ 6 / (1000 : ℝ) ^ 4 := by gcongr
     _ < _ := by norm_num
 
-/-- The good target forms have nonzero dimension. The definite-space comparison transfers the
-positive dimension obtained from the two prime projectors. -/
-lemma finrank_targetForm_ne_zero : finrank ℂ D.TargetForm ≠ 0 := by
-  classical
-  have h_card : Fintype.card D.RowIndex ≤ 2 * D.n D.m := D.nat_le_of_hasLogBound
-  have h_rank₄ : Fintype.card D.RowIndex ≤ 4 * D.n D.m := h_card.trans (by omega)
-  have h_rank (i : Fin 2) : (2 * Fintype.card D.RowIndex) ^ 2 < D.levelPrime i :=
-    (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 h_rank₄) 2).trans_lt D.nat_lt_of_hasLogBound
+/-- The forms of principal level on the definite space `D.spaceW D.m`, where the level is free, have
+dimension `#Ḡ · mass_r` times the product over the infinite places of the formal degrees of the
+parameter `D.paramW v` for the definite signs. Here `Ḡ = D.chosenGL` and `mass_r = mass D.E D.r`. -/
+lemma finrank_principalForm_spaceW :
+    (Module.finrank ℂ (D.PrincipalForm (D.spaceW D.m)) : ℝ) =
+      Nat.card D.chosenGL * mass D.E D.r * ∏ v : D.Φ, (toHCParam 1 (D.paramW v)).formalDegree := by
+  have h := (D.spaceW D.m).finrank_levelSpace_eq_mass_mul_formalDegree
+    (Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW) D.chosenLevel
+    (D.classAut_eq_bot_of_le_chosenLevel le_rfl D.nat_le_of_hasLogBound)
+  simpa only [relIndex_levelOf, Subgroup.index_bot, card_rowIndex] using h
+
+/-- At the two chosen primes, the sum of the discarded fractions is less than one. -/
+private lemma sum_goodTupleDiscardedFraction_lt_one :
+    goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 0) +
+      goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 1) < 1 := by
   have h_b : 1000 ≤ D.b := D.le_of_hasLogBound
   have h_bsmall : (D.b ^ 8)⁻¹ < 1 := by grw [← h_b]; norm_num
   have h_loss (i : Fin 2) :
@@ -142,19 +151,50 @@ lemma finrank_targetForm_ne_zero : finrank ℂ D.TargetForm ≠ 0 := by
           Real.exp (-(9 * D.logB)) :=
         add_le_add le_rfl (Real.exp_le_exp.mpr (neg_le_neg h_decayExponent))
       _ ≤ _ := D.le_of_hasLogBound
-  have h_dim := AutomorphicForm.finrank_goodTupleFamilies_grid_ne_zero
-    (P := P) (s := D.towerExp) (n := D.RowIndex) (a := D.piM) D.levelPrime
-    D.levelPrime_isSplitPrimeProductNorm h_rank
-    (r := D.r) (k := D.k) (t := D.t) (B := D.halfGap) (j := D.m) D.basisNumber D.weight D.k_pos
-    D.k_add_t_add_one_le_halfGap D.r_odd D.t_odd
+  linarith only [h_loss 0, h_loss 1, h_bsmall]
+
+/-- The target has dimension at least `(1 - loss 0 - loss 1) * Nat.card D.chosenGL *
+D.filling.besselDegree * mass D.E D.r`, where `loss i` bounds the fraction discarded at
+the chosen prime `D.levelPrime i`. -/
+lemma one_sub_goodTupleDiscardedFractions_mul_card_mul_besselDegree_mul_mass_le_targetDim :
+    (1 - goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 0) -
+      goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 1)) *
+        (Nat.card D.chosenGL : ℝ) * D.filling.besselDegree * mass D.E D.r ≤ D.targetDim := by
+  classical
+  have h_card : Fintype.card D.RowIndex ≤ 2 * D.n D.m := D.nat_le_of_hasLogBound
+  have h_rank₄ : Fintype.card D.RowIndex ≤ 4 * D.n D.m := h_card.trans (by omega)
+  have h_rank (i : Fin 2) : (2 * Fintype.card D.RowIndex) ^ 2 < D.levelPrime i :=
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 h_rank₄) 2).trans_lt D.nat_lt_of_hasLogBound
+  have h_bound := AutomorphicForm.le_finrank_goodTupleFamilies_rowStage
+    (P := P) (s := D.towerExp) (n := D.RowIndex) (a := D.piM) (p := D.levelPrime)
+    (r := D.r) (k := D.k) (t := D.t) (B := D.halfGap) (j := D.m)
+    (number := D.basisNumber) (weight := D.weight) (q₂ := P.q₂ D.towerExp)
+    D.levelPrime_isSplitPrimeProductNorm h_rank D.k_pos D.k_add_t_add_one_le_halfGap D.r_odd D.t_odd
     (fun v ↦ (D.nat_le_of_hasLogBound : 2 * D.gap ≤ D.liftWeight 1 v))
     (fun v ↦ (D.nat_le_of_hasLogBound : D.gap ≤ D.liftWeight D.m v))
     (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 500 * D.r ^ 3 ≤ D.halfGap))
-    D.f_even
-    (D.nat_le_of_hasLogBound : gapThreshold D.RowIndex (10 * Fintype.card D.RowIndex ^ 5) ≤ D.gap)
-    (D.spaceY 0) (D.spaceW D.m) D.instIsStdERowIndexSpaceWM (P.q₂ D.towerExp)
-    D.nat_lt_of_hasLogBound (by linarith only [h_loss 0, h_loss 1, h_bsmall])
-  exact h_dim
+    (D.spaceW D.m) D.instIsStdERowIndexSpaceWM D.nat_lt_of_hasLogBound D.sum_goodTupleDiscardedFraction_lt_one
+  change (1 - goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 0) -
+      goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 1)) *
+        (finrank ℂ (D.PrincipalForm (D.spaceW D.m)) : ℝ) ≤
+      (finrank ℂ ((D.principalRep (D.spaceW D.m)).asAlgebraHom D.e₀).range : ℝ) at h_bound
+  have h_dim : D.targetDim =
+      finrank ℂ ((D.principalRep (D.spaceW D.m)).asAlgebraHom D.e₀).range :=
+    D.targetDim_eq_finrank_goodForm_spaceW ⟨D.m, D.nat_le_of_hasLogBound, le_rfl⟩
+  rw [← h_dim, D.finrank_principalForm_spaceW, D.prod_formalDegree_paramW_eq_filling_besselDegree,
+    mul_right_comm (Nat.card D.chosenGL : ℝ) (mass D.E D.r) D.filling.besselDegree] at h_bound
+  simpa only [mul_assoc] using h_bound
+
+/-- The good target forms have nonzero dimension since the dimension retained by the two
+projectors at the chosen primes is positive. -/
+lemma finrank_targetForm_ne_zero : finrank ℂ D.TargetForm ≠ 0 := by
+  have h_fraction : 0 < 1 - goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 0) -
+      goodTupleDiscardedFraction D.f (Fintype.card D.RowIndex) (P.q₂ D.towerExp) (D.levelPrime 1) := by
+    linarith only [D.sum_goodTupleDiscardedFraction_lt_one]
+  have h_card : 0 < (Nat.card D.chosenGL : ℝ) := Nat.cast_pos.2 Nat.card_pos
+  have h_positive := mul_pos (mul_pos (mul_pos h_fraction h_card) D.filling.besselDegree_pos)
+    (mass_pos D.E D.r)
+  exact (Nat.cast_pos.1 (h_positive.trans_le D.one_sub_goodTupleDiscardedFractions_mul_card_mul_besselDegree_mul_mass_le_targetDim)).ne'
 
 open MeasureTheory Matrix Finset Fintype Filling BesselSeriesData RealPlace DiscreteSeries Norms.L2Operator CStarRing in
 /-- The Bessel functions of the filling data satisfy the local bounds at every infinite place. -/
@@ -185,7 +225,7 @@ lemma filling_hasBesselLocalBounds : D.filling.HasBesselLocalBounds := by
   exact (by exact_mod_cast h_abs i : |(l i : ℝ)| ≤ ↑(3 * D.a : ℕ)).trans D.le_of_hasLogBound
 
 /-- The good central projection of the scaled Poincaré map is a near-isometry. -/
-lemma isNearIsometry_projectedScaledPoincare [Fintype D.chosenGL] :
+lemma isNearIsometry_projectedScaledPoincare :
     IsNearIsometry
       (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀) ∘ₗ D.filling_fits.scaledPoincare)
       D.poincareSpanningError := by
@@ -226,8 +266,7 @@ lemma isNearIsometry_projectedScaledPoincare [Fintype D.chosenGL] :
 ramified source under each translated projection. -/
 lemma map_scaledPoincare_eq_range_projectedPoincareAt (scale : ℂˣ) (s : D.chosenGL) :
     (D.RamifiedSourceForm.map (D.filling_fits.translatedSourceFormCoords (D.latticeScale 0)).toLinearMap).map
-        (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
-          D.principalRep (D.spaceY 0) s ∘ₗ D.filling_fits.scaledPoincare) =
+        (translatedProjectedMap (D.principalRep (D.spaceY 0)) D.e₀ D.filling_fits.scaledPoincare s) =
       (D.projectedPoincareAt D.poincarePeriodInputs.1 D.poincarePeriodInputs.2 scale s).range := by
   rw [D.range_projectedPoincareAt]
   have h_scale : (D.filling.poincareScale : ℂ) ≠ 0 := mod_cast D.filling.poincareScale_pos.ne'

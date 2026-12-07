@@ -2,13 +2,13 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PoincareRestrictionPeriod
-public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
 public import Representations.DiscreteSeries.FlenstedJensen.SquareIntegrability
 public import Representations.DiscreteSeries.Haar.TotalMass
 public import Foundations.Analysis.General.Analysis.PackingAndSobolev
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.QuotientPeriods
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Periods of Poincaré series of deep level

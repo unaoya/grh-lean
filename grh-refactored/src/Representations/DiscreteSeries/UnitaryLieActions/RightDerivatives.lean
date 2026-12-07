@@ -43,7 +43,7 @@ Schur orthogonality, and the fact that coefficients of integrable discrete serie
 (see `AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel`).
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace NumberFields.smoothMatrixFunctions
 end NumberFields.smoothMatrixFunctions
@@ -205,7 +205,13 @@ def rightDerivMatrix : GlModule n (smoothMatrixFunctions n E) where
           I • mulRightDeriv (n := n) E (unitaryLiePart ε (-I • X))
       map_add' X Y := by
         ext f
-        simp [mulRightDeriv, unitaryLiePart, smul_sub, mul_add, add_mul, mul_assoc]
+        simp only [mulRightDeriv, unitaryLiePart, conjTranspose_add, mul_add, add_mul, mul_assoc,
+          smul_sub, smul_add, map_sub, map_add, map_smul, _root_.sub_apply, _root_.add_apply,
+          _root_.smul_apply, flip_apply, ContinuousLinearMap.mul_apply', neg_smul,
+          conjTranspose_neg, conjTranspose_smul, star_def, conj_I, neg_neg, Algebra.mul_smul_comm,
+          Algebra.smul_mul_assoc, smul_neg, map_neg, _root_.neg_apply, LinearMap.add_apply,
+          LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply, SetLike.mk_smul_mk,
+          AddMemClass.mk_add_mk, Pi.add_apply, Pi.smul_apply]
         module
       map_smul' := fun ⟨a, b⟩ X ↦ by
         -- Write the scalar as `a + b * I` and expand.
@@ -223,8 +229,14 @@ def rightDerivMatrix : GlModule n (smoothMatrixFunctions n E) where
     -- `decide` proves the side condition on the degree of smoothness.
     simp +decide [mulRightDeriv, lieBracket, -flip_apply,
       ← fderiv_apply_lieBracket (contDiffAt (n := ∞) f.property)]
-    simp [unitaryLiePart, smul_sub, smul_smul I, @smul_comm ℂ, mul_sub, sub_mul, mul_assoc, mul_add,
-      add_mul, det_ne_zero]
+    simp only [unitaryLiePart, conjTranspose_sub, conjTranspose_mul, mul_sub, sub_mul, mul_assoc,
+      smul_sub, map_sub, map_smul, _root_.sub_apply, _root_.smul_apply, flip_apply,
+      ContinuousLinearMap.mul_apply', neg_sub, conjTranspose_smul, star_def, conj_I, neg_smul,
+      sub_neg_eq_add, mul_add, mul_neg, Algebra.mul_smul_comm, add_mul, neg_mul,
+      Algebra.smul_mul_assoc, smul_add, smul_neg, map_add, map_neg, _root_.add_apply,
+      _root_.neg_apply, @smul_comm ℂ, isUnit_iff_ne_zero, ne_eq, det_ne_zero, not_false_eq_true,
+      mul_nonsing_inv_cancel_left, conjTranspose_neg, neg_neg, smul_smul I, I_mul_I, one_smul,
+      neg_add_rev]
     module
 
 /-- The right derivative on matrices of a smooth function `f` along `X = Y₁ + i Y₂`, with

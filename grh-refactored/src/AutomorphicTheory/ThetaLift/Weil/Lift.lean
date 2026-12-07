@@ -4,6 +4,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Cuspidal
 public import AutomorphicTheory.Weil.DiscreteSeries.Theta.BlockRule
 public import AutomorphicTheory.Weil.DiscreteSeries.Theta.LocalCorrespondence
 public import AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Theta lifts of forms: products of minors, edges, arrows between spaces of forms
@@ -22,12 +23,12 @@ swapped kernel, and the descent `y' ↦ conj (transposed lift of conj y')` is th
   for each sign, is nonzero, harmonic for both groups, and a highest weight vector for the rows and
   for the columns.
 * `ThetaLift.ParamsCorrespond`, `ThetaLift.jointHarmonic`: parameters `l`, `l'` that correspond at every
-  infinite place, and a chosen product of joint harmonics (`Weil.IsJointHarmonic`) for them.
+  infinite place, and the product of matched layer minors (`Weil.IsJointHarmonic`) for them.
 * `ThetaLift.IsHalfEdge`, `ThetaLift.IsEdge`: `e` is a cusp kernel, and the integral of `⟨Φ, Ω (x, 1) Φ⟩`
   against `conj e` is not zero. The lift with `Φ` of a form of type `e` is a form of type `e'` once
   it has a level. The lift with each polynomial Fock vector is a real convolution of it. An edge has
   this both ways.
-* `ThetaLift.ParamsCorrespond.isEdge_jointHarmonic`: for corresponding parameters the chosen product is
+* `ThetaLift.ParamsCorrespond.isEdge_jointHarmonic`: for corresponding parameters the product is
   an edge for the real Weil representation.
 * `ThetaLift.formLift`, `ThetaLift.IsArrow`: the lift on forms, and the data φ for which it sends forms of type
   e to forms of type e'.
@@ -68,7 +69,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -117,7 +117,7 @@ theorem ThetaLift.sum_sigma_filter_eq_sum_mul_sum_Ioo (N : ℕ) (k : ℤˣ → �
 
 /-- For injective `l`, number the columns `c` of sign `η` by decreasing `η * l c`: the number `o c`
 of columns of the same sign that come before `c` is a bijection onto an initial segment of `ℕ`. -/
-theorem ThetaLift.exists_equiv_fin_eq_card_filter_lt {r : Type} [Fintype r] [DecidableEq r] {s : r → ℤˣ}
+theorem ThetaLift.exists_equiv_fin_eq_card_filter_lt {r : Type} [Fintype r] {s : r → ℤˣ}
     {l : r → ℤ} (hl : Injective l) {o : r → ℕ}
     (ho : ∀ c : r, o c = #{d : r | s d = s c ∧ s c * l c < s c * l d}) (η : ℤˣ) :
     ∃ f : {c : r // s c = η} ≃ Fin (card {c : r // s c = η}),
@@ -130,7 +130,7 @@ theorem ThetaLift.exists_equiv_fin_eq_card_filter_lt {r : Type} [Fintype r] [Dec
 
 /-- For injective `l` and a sign `η`, the position of a row in the decreasing order of `η • l` is a
 bijection onto `Fin (card n)`, and the position for `-η` is the reversed one. -/
-theorem ThetaLift.exists_equiv_decreasingPosition_smul {n : Type} [Fintype n] [DecidableEq n] {l : n → ℤ}
+theorem ThetaLift.exists_equiv_decreasingPosition_smul {n : Type} [Fintype n] {l : n → ℤ}
     (hl : Injective l) (η : ℤˣ) :
     ∃ u : n ≃ Fin (Fintype.card n), ∀ a : n,
       decreasingPosition (η.val • l) a = u a ∧ decreasingPosition ((-η).val • l) a = (u a).rev := by
@@ -262,7 +262,7 @@ variable {E n n' ι : Type} [Field E] [CMType E] [WeilData E]
   (Ω : GInf E s × GInf E t → fockSpace (realSigns E η) →L[ℂ] fockSpace (realSigns E η))
   (e : GInf E s → ℂ) (e' : GInf E t → ℂ) (Φ : fockSpace (realSigns E η))
 
-/-! ### Corresponding parameters and the chosen joint harmonic -/
+/-! ### Corresponding parameters and the matched layer product -/
 
 /-- `-l` if `d` is true and `l` otherwise: the parameter of the forms of type `l`, or, if `d` is
 true, of their conjugates. -/
@@ -276,13 +276,12 @@ w. -/
 def ParamsCorrespond (s : n → ℤˣ) (t : n' → ℤˣ) : Prop :=
   ∀ w : InfinitePlace E, IsBlockRule (γ w) (γ' w) (toHCParam s (l w)) (toHCParam t (l' w))
 
-/-- A chosen joint harmonic polynomial at the place `w` for the signs `t`, `s`, the weights `γ w`,
-`-γ' w` and the parameters `l' w`, `-l w`; an arbitrary polynomial if none exists. See
-`isJointHarmonic_jointHarmonicAt`. -/
+/-- The product of the matched layer minors at `w` for the signs `t`, `s`, the weights `γ w`,
+`-γ' w` and the parameters `l' w`, `-l w`. It is a joint harmonic for matching parameters. -/
 def jointHarmonicAt (s : n → ℤˣ) (t : n' → ℤˣ) (w : InfinitePlace E) : MvPolynomial (n' × n) ℂ :=
-  Classical.epsilon (IsJointHarmonic (.std t s (γ w) (-γ' w)) (l' w) (-l w))
+  (FockDualPair.std t s (γ w) (-γ' w)).matchedLayerMinorProd (l' w) (-l w)
 
-/-- The product over the infinite places `w` of the chosen polynomials `jointHarmonicAt`, each in
+/-- The product over the infinite places `w` of the polynomials `jointHarmonicAt`, each in
 the variables of `w`. -/
 def jointHarmonic {E : Type} [Field E] [NumberField E] (γ γ' : InfinitePlace E → ℤ)
     (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ)
@@ -314,14 +313,14 @@ end
 
 /-- Let `w` be an infinite place of `E`. Suppose the doubled parameters `l' w` and `-l w` match
 (`Weil.IsMatch`) for the standard dual pair datum `.std t s (γ w) (-γ' w)`, which has rows with signs
-`t`, columns with signs `s`, and weights `γ w` and `-γ' w`. Then the chosen polynomial
+`t`, columns with signs `s`, and weights `γ w` and `-γ' w`. Then the polynomial
 `jointHarmonicAt γ γ' l l' s t w` is a joint harmonic for this datum (`Weil.IsJointHarmonic`): it is
 nonzero, highest for the row and column actions with the weights of the two lowest `K`-types, and
 termwise harmonic for the datum and for its swap. -/
 theorem isJointHarmonic_jointHarmonicAt {w : InfinitePlace E}
     (h_match : IsMatch (.std t s (γ w) (-γ' w)) (l' w) (-l w)) :
     IsJointHarmonic (.std t s (γ w) (-γ' w)) (l' w) (-l w) (jointHarmonicAt γ γ' l l' s t w) :=
-  Classical.epsilon_spec h_match.exists_isJointHarmonic
+  h_match.isJointHarmonic_matchedLayerMinorProd
 
 end Correspond
 
@@ -457,13 +456,15 @@ theorem integral_typeKernel_smul_piTensor {T : InfinitePlace E → FockDualPair 
   simpa [← hΩ_left, ContinuousMultilinearMap.map_smul_univ] using
     integral_piTensor_eq_integratedRep (fun w ↦ (hp w).unitary_rep) _ (by fun_prop) h_moment v L
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [Fintype ι] in
 /-- If the parameters `l w`, `l' w` have joint harmonics, the kernel of type `-l` is a cusp
 kernel. -/
 theorem isCuspKernel_typeKernel_neg_of_isJointHarmonic {T : InfinitePlace E → FockDualPair s t ι}
     (hΦ : ∀ w : InfinitePlace E, IsJointHarmonic (T w) (l w) (l' w) (Φ w)) :
-    IsCuspKernel 0 (FormKernel.ofHC (-l) s) :=
-  isCuspKernel_typeKernel (l := -l) fun w ↦ ((hΦ w).hasLargeGap (Nat.zero_le _)).neg
+    IsCuspKernel 0 (FormKernel.ofHC (-l) s) := by
+  refine isCuspKernel_typeKernel (l := -l) fun w ↦ ?_
+  let : Fintype ι := Fintype.ofEquiv (n × n') (T w).varEquiv
+  exact ((hΦ w).hasLargeGap (Nat.zero_le _)).neg
 
 end
 
@@ -533,8 +534,7 @@ theorem lift_piTensor_integratedRep {T : InfinitePlace E → FockDualPair s t ι
         exact integral_congr_ae (.of_forall fun x ↦ mul_left_comm (e x) value _)
     _ = S.lift Θ φ y g := by rw [hy.realConv_eq cusp.integrable]
 
-variable [Nonempty n']
-
+variable [Nonempty n'] in
 /-- Let `Ω` act on pure tensors through the oscillator pairs `π w`, `π' w` and on the theta kernel
 through its real points, let `y` be a form of type `-l`, and write `p w = π w (dsKernel (l w))`. Let
 `k w` be continuous, with integrable moment of order `card ι`, and
@@ -616,6 +616,8 @@ theorem integral_fockInner_mul_typeKernel_ne_zero {T : InfinitePlace E → FockD
   refine div_ne_zero (Finset.prod_ne_zero_iff.2 fun w _ ↦ ?_)
     (isCuspKernel_typeKernel_neg_of_isJointHarmonic hΦ).apply_one_ne_zero
   exact ne_zero_of_re_pos ((hp w).re_inner_integratedRep_pos (hΦ w))
+
+variable [Nonempty n']
 
 /-- If `Ω` acts on pure tensors place by place through oscillator pairs (commuting oscillator
 representations of the two groups), the tensor product of the Fock vectors of joint harmonics `Φ w`
@@ -732,7 +734,7 @@ theorem isEdge_of_isJointHarmonic {Φ : InfinitePlace E → MvPolynomial (n' × 
 /-- If `l`, `l'` correspond (the block rule holds at every infinite place), the Fock vector
 `jointHarmonic` is an edge for the real Weil representation `realPairWeil γ γ'` from
 `typeKernel l s` to `typeKernel l' t`. Here `jointHarmonic` is the product over places `w` of the
-chosen polynomials `jointHarmonicAt`. Being an edge means a half edge for these kernels, and also
+matched layer products `jointHarmonicAt`. Being an edge means a half edge for these kernels, and also
 for the representation with its groups exchanged and the conjugate kernels in reverse order.
 `typeKernel l s` is ∏_w (formal degree)·conj(discrete series coefficient) on U(diag s). -/
 theorem ParamsCorrespond.isEdge_jointHarmonic [Nonempty n] [Nonempty n']

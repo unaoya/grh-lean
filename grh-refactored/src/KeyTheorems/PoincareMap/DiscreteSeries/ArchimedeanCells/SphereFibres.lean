@@ -26,7 +26,7 @@ along spheres; no reference is recorded here.
 Elementary: polar coordinates.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

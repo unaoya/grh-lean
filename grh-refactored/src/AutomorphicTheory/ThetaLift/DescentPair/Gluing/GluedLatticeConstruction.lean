@@ -17,7 +17,7 @@ Source: undetermined. The construction uses Hermite factorisation over the
 integral finite adeles and column operations over the residue ring.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -246,7 +246,7 @@ def clearStackOverGenScalar (V : DividedSplitting N m a O z)
     rows cols s V.dividedEmb
 
 open scoped Classical in
-omit [DecidableEq n] [DecidableEq m] in
+omit [DecidableEq n] [DecidableEq m] [Fintype a] in
 /-- The cleared columns are killed by multiplication by the generator. -/
 lemma clearStackOverGenScalar_spec (V : DividedSplitting N m a O z)
     (entries : List O.chosenModulusSq.ResidueRing) (h_entries : ∀ i, i ∈ entries)
@@ -255,6 +255,7 @@ lemma clearStackOverGenScalar_spec (V : DividedSplitting N m a O z)
     let K := V.clearStackOverGenScalar entries h_entries rows cols s
     ∀ i : a ⊕ N, ∀ y ∉ range V.dividedEmb,
       O.genResidue * (V.stackOverGenScalar s * K.val) i y = 0 := by
+  let : Finite a := Set.finite_univ_iff.mp (cols.finite_toSet.subset fun i _ ↦ hc i)
   let split := ValuationPairOps.residueRingOfOrder O.chosenModulusSq entries h_entries
   let K := split.clearColsOfOrder rows cols s V.dividedEmb
   have hK : ∀ (i : a) (y : N), y ∉ range V.dividedEmb → (s * K.val) i y = 0 :=

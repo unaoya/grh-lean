@@ -6,6 +6,8 @@ public import Representations.FiniteGL.Shintani.LiftingGreenCharacters
 public import Representations.FiniteGL.Green.TauFunctions
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
+public import Representations.FiniteGL.Green.HallAlgebra
+public import Representations.FiniteGL.Green.HallFrobeniusReciprocity
 
 /-!
 # Local GL_N(E_w)-action on forms, parahoric types and labels at a split place

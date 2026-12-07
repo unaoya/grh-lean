@@ -20,6 +20,8 @@ public import KeyTheorems.PoincareMap.BesselSeriesData.FillingDataAndTerms
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingChosenPlaces
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Fixed lines in the finite sieve
@@ -70,7 +72,7 @@ completions at `T`. The form `(S.latticeMiddle A).splitGram` over a ring `A` con
 hyperbolic planes and the Gram matrix `S.latticeMiddle A` of X₀ ⊕ Ez in the lattice basis. Taking
 components at `T` (`S.toPlaces T`) maps the integral elements `S.latticeStabilizer` of the finite
 adelic unitary group of `S` onto `unitaryLevel P.integers 1`. -/
-theorem range_toPlaces_latticeStabilizer [WeilData E] {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)}
+theorem range_toPlaces_latticeStabilizer {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)}
     [fT : T.StarStable] [P : IntegralPlace (LocProd T)] :
     ((S.toPlaces T).comp S.latticeStabilizer.subtype).range =
       unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram := by
@@ -190,11 +192,12 @@ theorem fixedLineExponent_bounds (S : BesselSeriesData E 𝔰) :
 
 end Reduction
 
-variable [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
+variable {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
   {T T₀ : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
   {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
     (finitePlaceHyperbolicPairs 𝔰)}
 
+omit [S.HasLevelAndSizeBounds] in
 /-- Let `S` be an admissible filling with base `b = S.b`, and `F` a filling datum at `T`, where
 every place of `T` is a chosen place or the conjugate of one. Let `K = unitaryLevel P.integers 1 _`
 be the integral unitary group over the completions at `T` and `K(g) = F.congruenceSubgroup` its
@@ -529,9 +532,10 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 
   {ι : Type} [DecidableEq ι] (blk : FinPlace E → ι) [∀ i : ι, (placeFiber T blk i).StarStable]
   [Fintype ι] [P' : ∀ i : ι, IntegralPlace (LocProd (placeFiber T blk i))]
 
+omit [Fintype ι] in
 /-- The map `S.toFibers T blk` from the unitary group over the completions at `T` to the product of
 the unitary groups over the fibres of `blk` is a measurable embedding. -/
-lemma measurableEmbedding_toFibers : MeasurableEmbedding (S.toFibers T blk) := by
+lemma measurableEmbedding_toFibers [Countable ι] : MeasurableEmbedding (S.toFibers T blk) := by
   -- The projection to each fibre is continuous entry by entry, and the map is injective.
   have h_cont : Continuous (S.toFibers T blk) :=
     continuous_pi fun i : ι ↦ U.continuous_map (continuous_pi fun _ ↦ continuous_apply _)
@@ -760,7 +764,7 @@ theorem conjugatePlaceFiber_starStable {S : BesselSeriesData E 𝔰} {T : Finset
 
 open scoped Classical in
 /-- The product of vector fixers over the selected conjugate pairs and the remaining places. -/
-noncomputable def vectorFixerOnPlaces [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
+noncomputable def vectorFixerOnPlaces {S : BesselSeriesData E 𝔰}
     (T : Finset (FinPlace E)) [T.StarStable] (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) : Subgroup (S.latticeMiddle (LocProd T)).G :=
   let blk := conjugatePlaceBlock? Sg

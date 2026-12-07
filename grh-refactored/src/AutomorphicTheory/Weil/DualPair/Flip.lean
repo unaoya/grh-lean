@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.DualPair.KernelLaws
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Flipping a dual pair by adjoints: Weil actions and theta kernels modulo ideals

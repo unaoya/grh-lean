@@ -3,6 +3,10 @@ module
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLocalCharacter
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
 
 /-!
 # Filling data at a finite level

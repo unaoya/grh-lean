@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.QuadraticPrimeValuations
 public import Foundations.PowerSeries.General.Algebra.SeriesCongruences
 public import AutomorphicTheory.ThetaFunction.CurveTheta.FrobeniusCongruence
@@ -8,7 +9,7 @@ public import AutomorphicTheory.ThetaFunction.CurveTheta.FrobeniusCongruence
 # The exponent on one curve
 
 Let `d ≡ 7` mod `8` be a prime (`PrimeSevenModEight d`), let `p` be a prime that does not split in
-`ℚ(√-d)`, and let `𝒪` (`valRingCp p`) be the ring of integers of `ℂ_p`; a series is integral if its
+`ℚ(√-d)`, and let `𝒪` (`PadicComplexInt p`) be the ring of integers of `ℂ_p`; a series is integral if its
 coefficients lie in `𝒪`.
 
 * `ThetaFunction.CMLattice.exponentAtRoot_spec`: at a scale root `ϖ` of valuation `ρ_p` the series `θ(ϖ z)` is
@@ -69,11 +70,11 @@ and shifting down by `i + m`. Extracted coefficient by coefficient. -/
 noncomputable def congruenceTail {R : Type*} [Semiring R] (m i : ℕ) (G : R⟦X⟧) : R⟦X⟧ :=
   mk fun k ↦ if i + m + k ≡ i [MOD m] then coeff (i + m + k) G else 0
 
-/-- Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by
+/-- Let `G` be a series over the ring of integers `𝒪 = PadicComplexInt p` of `ℂ_p`, read over `ℂ_p` by
 `seriesToCp`, and let `i < m`. The part `congruencePart m i` of `G` in the degrees `≡ i` mod `m` is
 `l X ^ i + X ^ (i + m) H` with `l ∈ 𝒪` and `H ∈ 𝒪[[X]]`. -/
 lemma congruencePart_eq_smul_X_pow_add {p : ℕ} [Fact p.Prime] {m i : ℕ} (hi : i < m)
-    (G : (valRingCp p)⟦X⟧) :
+    (G : (PadicComplexInt p)⟦X⟧) :
     congruencePart m i (seriesToCp G) = (coeff i G).val • X ^ i +
       X ^ (i + m) * seriesToCp (congruenceTail m i G) := by
   unfold congruenceTail
@@ -100,22 +101,23 @@ lemma ne_zero_of_norm_eq_rpow {p : ℕ} [Fact p.Prime] {x : ℂ_[p]} {r : ℝ}
 
 /-- Read the coefficients of `F` over the valuation ring when their norms are at most one. -/
 noncomputable def integralCoeffSeries {p : ℕ} [Fact p.Prime] (F : ℂ_[p]⟦X⟧)
-    (hF : ∀ n : ℕ, ‖coeff n F‖ ≤ 1) : (valRingCp p)⟦X⟧ :=
+    (hF : ∀ n : ℕ, ‖coeff n F‖ ≤ 1) : (PadicComplexInt p)⟦X⟧ :=
   integralCoefficients F (mem_range_seriesToCp.2 hF)
 
 /-- Each coefficient of `F` has norm at most one when its difference from the corresponding
 integral coefficient of `G` has norm at most `‖π.val‖`. -/
-lemma norm_coeff_le_one_of_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p} {F : ℂ_[p]⟦X⟧}
-    {G : (valRingCp p)⟦X⟧} (h : ∀ n : ℕ, ‖coeff n F - (coeff n G).val‖ ≤ ‖π.val‖) (n : ℕ) :
+lemma norm_coeff_le_one_of_congruent {p : ℕ} [Fact p.Prime] {π : PadicComplexInt p} {F : ℂ_[p]⟦X⟧}
+    {G : (PadicComplexInt p)⟦X⟧} (h : ∀ n : ℕ, ‖coeff n F - (coeff n G).val‖ ≤ ‖π.val‖) (n : ℕ) :
     ‖coeff n F‖ ≤ 1 := by
   simpa using
     (IsUltrametricDist.norm_add_le_max (coeff n F - (coeff n G).val) (coeff n G).val).trans
-      (max_le ((h n).trans π.property) (coeff n G).property)
+      (max_le ((h n).trans (PadicComplexInt.mem_iff_norm_le_one.mp π.property))
+        (PadicComplexInt.mem_iff_norm_le_one.mp (coeff n G).property))
 
 /-- The integral series `Ξ` with the coefficients of `F` satisfies `seriesToCp Ξ = F` and
 `C π ∣ Ξ - G` when the coefficient differences have norm at most `‖π.val‖`. -/
-lemma integralCoeffSeries_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p} {F : ℂ_[p]⟦X⟧}
-    {G : (valRingCp p)⟦X⟧} (h : ∀ n : ℕ, ‖coeff n F - (coeff n G).val‖ ≤ ‖π.val‖) :
+lemma integralCoeffSeries_congruent {p : ℕ} [Fact p.Prime] {π : PadicComplexInt p} {F : ℂ_[p]⟦X⟧}
+    {G : (PadicComplexInt p)⟦X⟧} (h : ∀ n : ℕ, ‖coeff n F - (coeff n G).val‖ ≤ ‖π.val‖) :
     let Ξ := integralCoeffSeries F (norm_coeff_le_one_of_congruent h)
     seriesToCp Ξ = F ∧ C π ∣ Ξ - G := by
   constructor
@@ -229,7 +231,7 @@ lemma smul_exponentSeries {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0) :
 /-- The integral coefficients of `rescale ϖ (expSubst (g^♭ - g))`, with
 `g^♭ = C.negLogThetaPart` and `g = C.negLogTheta`. -/
 noncomputable def integralThetaFactor {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :
-    (valRingCp p)⟦X⟧ :=
+    (PadicComplexInt p)⟦X⟧ :=
   integralCoefficients _ (C.rescale_mem_range_seriesToCp hϖ C.expSubst_negLogThetaPart_sub_mem)
 
 /-- Let `θ` be the Taylor series of `C.θ`, the twisted translate of the sigma function of `C` by the
@@ -255,7 +257,7 @@ lemma integralThetaFactor_spec {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
 Its coefficients express `H` in `C.formalParam`. The former name `inParameter` referred to this
 change of variable. -/
 noncomputable def integralSeriesInFormalParameter {H : ℂ_[p]⟦X⟧}
-    (hH : H ∈ C.integralSeriesRing) : (valRingCp p)⟦X⟧ :=
+    (hH : H ∈ C.integralSeriesRing) : (PadicComplexInt p)⟦X⟧ :=
   integralCoefficients _ (C.subst_inverseFormalParameter_mem_range hH)
 
 /-- Leading coefficient in the congruence class of `i`. -/
@@ -293,7 +295,7 @@ lemma classRemainder_spec {i : ℕ} (hi : i < primeNorm d p - 1)
 
 /-- The coefficient of degree `leastCongruentDegree d p` in the Frobenius quotient
 written in the formal parameter. -/
-noncomputable def exponentLeadingCoeff (hp : chiK d p ≠ 1) : valRingCp p :=
+noncomputable def exponentLeadingCoeff (hp : chiK d p ≠ 1) : PadicComplexInt p :=
   C.classLeadingCoeff (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastCongruentDegree d p)
 
 /-- The part of the Frobenius quotient in degrees congruent to `leastCongruentDegree d p`
@@ -352,8 +354,8 @@ lemma exponentFrobeniusTail_spec (hp : chiK d p ≠ 1) :
 /-- Multiply the integral lift of the rescaled Frobenius tail by `Y ^ (i₀ + q_p - 1)`,
 where `i₀ = leastCongruentDegree d p` and `q_p = primeNorm d p`. -/
 noncomputable def scaledExponentFrobeniusTail {ϖ : ℂ_[p]}
-    (Y : (valRingCp p)⟦X⟧) (hp : chiK d p ≠ 1)
-    (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) : (valRingCp p)⟦X⟧ :=
+    (Y : (PadicComplexInt p)⟦X⟧) (hp : chiK d p ≠ 1)
+    (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) : (PadicComplexInt p)⟦X⟧ :=
   Y ^ (leastCongruentDegree d p + (primeNorm d p - 1)) *
     integralCoefficients _ (C.rescale_mem_range_seriesToCp hϖ (C.exponentFrobeniusTail_spec hp).1)
 
@@ -363,7 +365,7 @@ noncomputable def scaledExponentFrobeniusTail {ϖ : ℂ_[p]}
 `1 / (p² - 1)` if `p` is inert. If `‖ϖ‖ ≤ p ^ (-ρ_p)` and `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then
 `q_p f(z) - f(π_p z) = π_p ϖ ^ i₀ (λ' Y ^ i₀ + ϖ ^ (q_p - 1) R)` for some `λ' ∈ 𝒪` and
 `R ∈ 𝒪[[z]]`. -/
-lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (hp : chiK d p ≠ 1) (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
     let l := C.exponentLeadingCoeff hp
@@ -400,13 +402,13 @@ lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
 /-- The leading coefficient of the Frobenius quotient multiplied by the unit
 `-π_p * ϖ ^ i₀ / (q_p * (ϖ ^ (p + 1) / p))`, with `i₀ = leastCongruentDegree d p`. -/
 noncomputable def exponentCongruenceCoeff {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
-    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) : valRingCp p :=
+    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) : PadicComplexInt p :=
   let u : ℂ_[p] := -(ιₚ (piPrime d p) * ϖ ^ leastCongruentDegree d p /
     ((primeNorm d p : ℂ_[p]) * (ϖ ^ (p + 1) / p)))
   let hu : ‖u‖ = 1 :=
     (norm_neg _).trans (norm_piPrime_mul_pow_leastCongruentDegree_div hp
       (ne_zero_of_norm_eq_rpow hϖ) (by rw [hϖ, norm_piPrime_eq_rpow_pow]))
-  ⟨u, hu.le⟩ * C.exponentLeadingCoeff hp
+  ⟨u, PadicComplexInt.mem_iff_norm_le_one.mpr hu.le⟩ * C.exponentLeadingCoeff hp
 
 /-- The functional equation, modulo `π_p`, for the exponent `Ξ₁`. Let `p` be a prime that does not
 split in `ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`,
@@ -415,7 +417,7 @@ split in `ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`,
 `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then
 `(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ λ [z ^ n] Y ^ i₀` modulo `π_p 𝒪` for all `n`,
 with `λ = C.exponentCongruenceCoeff hp hϖ`. -/
-lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (hp : chiK d p ≠ 1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
     let l := C.exponentCongruenceCoeff hp hϖ
@@ -453,7 +455,7 @@ lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
   calc ‖(1 - π ^ n / q) * coeff n (C.exponentSeries ϖ) - u * l * (coeff n (Y ^ i)).val‖
     _ = ‖π‖ * ‖(coeff n R).val‖ := by
       rw [h_coeff, norm_mul, norm_mul, hu, one_mul, norm_pow, hϖπ]
-    _ ≤ ‖π‖ := mul_le_of_le_one_right (norm_nonneg π) (coeff n R).property
+    _ ≤ ‖π‖ := mul_le_of_le_one_right (norm_nonneg π) (PadicComplexInt.mem_iff_norm_le_one.mp (coeff n R).property)
 
 /-! ## Step 3: solving the functional equation -/
 
@@ -471,24 +473,24 @@ lemma coeff_exponentSeries_eq_zero_of_lt {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1) {n
   simp [exponentSeries, negLogThetaPart, congruencePart, h_not]
 
 /-- Let `p` be non-split (`chiK d p ≠ 1`), `π_p = piPrime d p`, `q_p = primeNorm d p`, and let
-`a ∈ valRingCp p` satisfy `(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ a` modulo `π_p` (through `ιₚ`) for the
+`a ∈ PadicComplexInt p` satisfy `(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ a` modulo `π_p` (through `ιₚ`) for the
 exponent `Ξ₁ = C.exponentSeries ϖ`. Then `[z ^ n] Ξ₁ ≡ a` if `n > 2`, where the factor is `≡ 1`, and
 if `n < leastCongruentDegree d p`, where `Ξ₁` has no term of degree `n`. -/
 lemma norm_coeff_exponentSeries_sub_le {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1) {n : ℕ}
-    (hn : n < leastCongruentDegree d p ∨ 2 < n) {a : valRingCp p}
+    (hn : n < leastCongruentDegree d p ∨ 2 < n) {a : PadicComplexInt p}
     (h_eq : ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) - a.val‖ ≤
       ‖ιₚ (piPrime d p)‖) :
     ‖coeff n (C.exponentSeries ϖ) - a.val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
   rcases hn with hn | hn
   · simpa only [C.coeff_exponentSeries_eq_zero_of_lt hp hn, mul_zero] using h_eq
   · exact norm_sub_le_of_norm_one_sub_mul_sub_le (norm_piPrime_lt_one d)
-      (norm_piPrime_pow_div_le hp hn) a.property h_eq
+      (norm_piPrime_pow_div_le hp hn) (PadicComplexInt.mem_iff_norm_le_one.mp a.property) h_eq
 
 /-- Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d`
 is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. If
 `‖ϖ‖ = p ^ (-ρ_p)` and `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]`
 by the inclusion `seriesToCp`, and `Ξ ≡ λ Y ^ (p + 1)` modulo `π_p` for some `λ ∈ 𝒪`. -/
-lemma norm_coeff_exponentSeries_sub_le_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma norm_coeff_exponentSeries_sub_le_of_inert {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) (n : ℕ) :
     let l := C.exponentCongruenceCoeff (by simp [h_inert]) hϖ
@@ -505,14 +507,14 @@ lemma norm_coeff_exponentSeries_sub_le_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p
 
 /-- At an inert prime, read `exponentSeries ϖ` over the valuation ring.
 Its residue is `λ • Y ^ (p + 1)`, as in `integralExponentOfInert_spec`. -/
-noncomputable def integralExponentOfInert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+noncomputable def integralExponentOfInert {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
-    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) : (valRingCp p)⟦X⟧ :=
+    (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) : (PadicComplexInt p)⟦X⟧ :=
   integralCoeffSeries _ (norm_coeff_le_one_of_congruent (π := piPrimeInt d)
     (C.norm_coeff_exponentSeries_sub_le_of_inert h_inert hϖ hY))
 
 /-- The integral exponent at an inert prime recovers the exponent and has the stated residue. -/
-lemma integralExponentOfInert_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma integralExponentOfInert_spec {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
     let Ξ := C.integralExponentOfInert h_inert hϖ hY
@@ -526,10 +528,10 @@ lemma integralExponentOfInert_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
 `Y ∈ 𝒪[[z]]` and `[z ^ 2] Y ^ 2 ≡ 1` modulo `π_p`, and let `half` be the inverse of `2` in `𝒪`. Then
 `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]` by the inclusion `seriesToCp`, and `Ξ ≡ λ (Y ^ 2 - z ^ 2 / 2)`
 modulo `π_p` for some `λ ∈ 𝒪`. -/
-lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
-    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : valRingCp p} (h_half : 2 * half = 1) (n : ℕ) :
+    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : PadicComplexInt p} (h_half : 2 * half = 1) (n : ℕ) :
     let l := C.exponentCongruenceCoeff (by simp [chiK_eq_zero_of_ramified hd]) hϖ
     ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • (Y ^ 2 - half • X ^ 2))).val‖ ≤
       ‖ιₚ (piPrime d p)‖ := by
@@ -549,7 +551,7 @@ lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (valRingC
   · -- In degree `2` the factor is `2`: from `2 x ≡ λ c` and `c ≡ 1` follows `x ≡ λ (c - 1 / 2)`.
     rw [ite_eq_left rfl, mul_one]
     set x : ℂ_[p] := coeff 2 (C.exponentSeries ϖ)
-    set c : valRingCp p := coeff 2 (Y ^ 2)
+    set c : PadicComplexInt p := coeff 2 (Y ^ 2)
     have h_factor : 1 - ιₚ (piPrime d p) ^ 2 / primeNorm d p = 2 := by
       rw [hq, piPrime_sq_of_ramified hd, neg_div, div_self (NeZero.ne _), sub_neg_eq_add,
         one_add_one_eq_two]
@@ -562,26 +564,26 @@ lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (valRingC
       push_cast
       linear_combination -(x - l * c) * h_coe
     rw [h_eq, norm_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) half.property).trans
+    exact (mul_le_of_le_one_left (norm_nonneg _) (PadicComplexInt.mem_iff_norm_le_one.mp half.property)).trans
       ((IsUltrametricDist.norm_add_le_max _ _).trans (max_le h_double h_one))
   · rw [ite_eq_right hn, mul_zero, sub_zero]
     exact C.norm_coeff_exponentSeries_sub_le hp (by omega) (hl n)
 
 /-- At a ramified prime, read `exponentSeries ϖ` over the valuation ring.
 Its residue is `λ • (Y ^ 2 - half • X ^ 2)`, as in `integralExponentOfRamified_spec`. -/
-noncomputable def integralExponentOfRamified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+noncomputable def integralExponentOfRamified {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
-    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : valRingCp p} (h_half : 2 * half = 1) :
-    (valRingCp p)⟦X⟧ :=
+    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : PadicComplexInt p} (h_half : 2 * half = 1) :
+    (PadicComplexInt p)⟦X⟧ :=
   integralCoeffSeries _ (norm_coeff_le_one_of_congruent (π := piPrimeInt d)
     (C.norm_coeff_exponentSeries_sub_le_of_ramified hd hϖ hY hY_two h_half))
 
 /-- The integral exponent at the ramified prime recovers the exponent and has the stated residue. -/
-lemma integralExponentOfRamified_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma integralExponentOfRamified_spec {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
-    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : valRingCp p} (h_half : 2 * half = 1) :
+    (hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2)) {half : PadicComplexInt p} (h_half : 2 * half = 1) :
     let Ξ := C.integralExponentOfRamified hd hϖ hY hY_two h_half
     let l := C.exponentCongruenceCoeff (by simp [chiK_eq_zero_of_ramified hd]) hϖ
     seriesToCp Ξ = C.exponentSeries ϖ ∧
@@ -604,17 +606,17 @@ lemma map_quotient_span_singleton_eq_iff {R : Type*} [CommRing R] (a : R) (F G :
 
 /-- Reduction modulo `π_p` of two series agrees if and only if their difference is divisible by
 the constant series `C π_p`. -/
-lemma map_reducePiPrime_eq_iff {F G : (valRingCp p)⟦X⟧} :
+lemma map_reducePiPrime_eq_iff {F G : (PadicComplexInt p)⟦X⟧} :
     F.map (reducePiPrime d) = G.map (reducePiPrime d) ↔ C (piPrimeInt d) ∣ F - G :=
   map_quotient_span_singleton_eq_iff (piPrimeInt d) F G
 
 open scoped Classical in
 /-- Let `Y ≡ ∑_j z ^ q_p ^ j` modulo `π_p`, where `q_p = primeNorm d p` and `π_p = piPrimeInt d`.
 If the powers of `q_p` are the `p ^ i` with `i ∈ I`, then `Y` reduces to `∑_{i ∈ I} z ^ p ^ i`. -/
-lemma map_reducePiPrime_eq_primePowerSeries {Y : (valRingCp p)⟦X⟧}
+lemma map_reducePiPrime_eq_primePowerSeries {Y : (PadicComplexInt p)⟦X⟧}
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0)
     {I : Set ℕ} (hI : ∀ n : ℕ, (∃ j : ℕ, n = primeNorm d p ^ j) ↔ ∃ i ∈ I, n = p ^ i) :
-    Y.map (reducePiPrime d) = primePowerSeries (valRingCp p ⧸ Ideal.span {piPrimeInt d}) p I := by
+    Y.map (reducePiPrime d) = primePowerSeries (PadicComplexInt p ⧸ Ideal.span {piPrimeInt d}) p I := by
   ext n
   rw [coeff_map, reducePiPrime_eq_iff.2 (hY n), primePowerSeries, coeff_mk,
     apply_ite (reducePiPrime d), map_one, map_zero]
@@ -624,11 +626,11 @@ open scoped Classical in
 /-- Let `Y ≡ ∑_j z ^ q_p ^ j` modulo `π_p`, where `q_p = primeNorm d p` and `π_p = piPrimeInt d`.
 If `q_p = p ^ 2`, as for inert `p`, then `Y ^ p Y` is congruent to the product of
 `∑_{i odd} z ^ p ^ i` and `∑_{i even} z ^ p ^ i`. -/
-lemma C_dvd_pow_sub_primePowerSeries_odd_mul_even {Y : (valRingCp p)⟦X⟧}
+lemma C_dvd_pow_sub_primePowerSeries_odd_mul_even {Y : (PadicComplexInt p)⟦X⟧}
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0)
     (hq : primeNorm d p = p ^ 2) :
-    C (piPrimeInt d) ∣ Y ^ (p + 1) - primePowerSeries (valRingCp p) p {i : ℕ | Odd i} *
-      primePowerSeries (valRingCp p) p {i : ℕ | Even i} := by
+    C (piPrimeInt d) ∣ Y ^ (p + 1) - primePowerSeries (PadicComplexInt p) p {i : ℕ | Odd i} *
+      primePowerSeries (PadicComplexInt p) p {i : ℕ | Even i} := by
   have h_powers (n : ℕ) :
       (∃ j : ℕ, n = primeNorm d p ^ j) ↔ ∃ i ∈ {i : ℕ | Even i}, n = p ^ i := by
     simp [hq, ← pow_mul, even_iff_exists_two_mul]
@@ -638,10 +640,10 @@ lemma C_dvd_pow_sub_primePowerSeries_odd_mul_even {Y : (valRingCp p)⟦X⟧}
 open scoped Classical in
 /-- Let `Y ≡ ∑_j z ^ q_p ^ j` modulo `π_p`, where `q_p = primeNorm d p` and `π_p = piPrimeInt d`.
 If `q_p = p`, as for `p = d`, then `Y ^ 2` is congruent to the square of `∑_i z ^ p ^ i`. -/
-lemma C_dvd_sq_sub_primePowerSeries_univ_sq {Y : (valRingCp p)⟦X⟧}
+lemma C_dvd_sq_sub_primePowerSeries_univ_sq {Y : (PadicComplexInt p)⟦X⟧}
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0)
     (hq : primeNorm d p = p) :
-    C (piPrimeInt d) ∣ Y ^ 2 - primePowerSeries (valRingCp p) p Set.univ ^ 2 := by
+    C (piPrimeInt d) ∣ Y ^ 2 - primePowerSeries (PadicComplexInt p) p Set.univ ^ 2 := by
   rw [← map_reducePiPrime_eq_iff, map_pow, map_pow, map_primePowerSeries,
     map_reducePiPrime_eq_primePowerSeries (I := Set.univ) hY fun n ↦ by simp [hq]]
 
@@ -686,11 +688,11 @@ variable {p : ℕ} [Fact p.Prime]
 /-- For any set `S` of exponents and any coefficients `λ_{e j}` in the valuation ring of `ℂ_p`, the
 family `λ_{e j} (X ^ p ^ e X) ^ p ^ j` over `e ∈ S` and `j ∈ ℕ` is summable in the topology of
 coefficientwise convergence. -/
-lemma summable_smul_X_pow_mul_X_pow (S : Set ℕ) (l : ℕ → ℕ → valRingCp p) :
+lemma summable_smul_X_pow_mul_X_pow (S : Set ℕ) (l : ℕ → ℕ → PadicComplexInt p) :
     Summable fun x : S × ℕ ↦
-      l x.1 x.2 • (X ^ p ^ (x.1 : ℕ) * X : (valRingCp p)⟦X⟧) ^ p ^ x.2 := by
+      l x.1 x.2 • (X ^ p ^ (x.1 : ℕ) * X : (PadicComplexInt p)⟦X⟧) ^ p ^ x.2 := by
   have h_order (e : ℕ) :
-      ((p ^ e + 1 : ℕ) : ℕ∞) ≤ MvPowerSeries.order (X ^ p ^ e * X : (valRingCp p)⟦X⟧) := by
+      ((p ^ e + 1 : ℕ) : ℕ∞) ≤ MvPowerSeries.order (X ^ p ^ e * X : (PadicComplexInt p)⟦X⟧) := by
     rw [← pow_succ]
     exact MvPowerSeries.le_order_pow_of_constantCoeff_eq_zero _ constantCoeff_X
   exact summable_smul_pow_pow (Fact.out : p.Prime).one_lt h_order S l
@@ -704,7 +706,7 @@ open scoped Classical in
 `Y ∈ 𝒪[[z]]` and `Y ≡ ∑_j z ^ q_p ^ j` modulo `π_p`. Then `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]` by
 the inclusion `seriesToCp`, and `Ξ ≡ ∑_{e odd} ∑_j λ (z ^ p ^ e z) ^ p ^ j` modulo `π_p` for a unit
 `λ` of `𝒪`. -/
-lemma CMLattice.inertExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma CMLattice.inertExponentTsum_spec {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hTY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
@@ -718,8 +720,8 @@ lemma CMLattice.inertExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
   let Ξ := C.integralExponentOfInert h_inert hϖ hTY
   let l := C.exponentCongruenceCoeff (by simp [h_inert]) hϖ
   obtain ⟨hΞ, hΞ_congr⟩ := C.integralExponentOfInert_spec h_inert hϖ hTY
-  set P : (valRingCp p)⟦X⟧ := primePowerSeries (valRingCp p) p {i : ℕ | Odd i} *
-    primePowerSeries (valRingCp p) p {i : ℕ | Even i}
+  set P : (PadicComplexInt p)⟦X⟧ := primePowerSeries (PadicComplexInt p) p {i : ℕ | Odd i} *
+    primePowerSeries (PadicComplexInt p) p {i : ℕ | Even i}
   have hY_pow_congr : PowerSeries.C (piPrimeInt d) ∣ Y ^ (p + 1) - P :=
     C_dvd_pow_sub_primePowerSeries_odd_mul_even hY (by rw [primeNorm, ite_eq_left h_inert])
   have h_dvd : PowerSeries.C (piPrimeInt d) ∣ Ξ - l • P :=
@@ -728,7 +730,7 @@ lemma CMLattice.inertExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
   · rwa [(hasSum_primePowerSeries_odd_mul_even hp_ne_two l).tsum_eq]
   · -- The number `λ` is congruent to the coefficient of `z ^ (p + 1)` in `Ξ`.
     have h_coeff : coeff (p + 1) P = 1 := by
-      simpa using coeff_primePowerSeries_odd_mul_even (R := valRingCp p) hp_ne_two odd_one 0
+      simpa using coeff_primePowerSeries_odd_mul_even (R := PadicComplexInt p) hp_ne_two odd_one 0
     have h_unit : IsUnit (coeff (p + 1) Ξ) := by
       rw [isUnit_integer_iff_norm_eq_one, ← coeff_seriesToCp, hΞ]
       exact C.norm_coeff_exponentSeries_eq_one h_inert (ne_zero_of_norm_eq_rpow hϖ)
@@ -739,20 +741,20 @@ lemma CMLattice.inertExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
 open scoped Classical in
 /-- At a ramified prime the congruence `Y ≡ ∑ⱼ X^(p^j)` modulo `π_p` gives
 `Y² ≡ (∑ⱼ X^(p^j))²` modulo `π_p`. -/
-lemma ramifiedFormalSeries_sq_congruent {Y : (valRingCp p)⟦X⟧} (hd : p = d)
+lemma ramifiedFormalSeries_sq_congruent {Y : (PadicComplexInt p)⟦X⟧} (hd : p = d)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
-    PowerSeries.C (piPrimeInt d) ∣ Y ^ 2 - primePowerSeries (valRingCp p) p Set.univ ^ 2 := by
+    PowerSeries.C (piPrimeInt d) ∣ Y ^ 2 - primePowerSeries (PadicComplexInt p) p Set.univ ^ 2 := by
   have hq : primeNorm d p = p := by simp [primeNorm, chiK_eq_zero_of_ramified hd]
   exact C_dvd_sq_sub_primePowerSeries_univ_sq hY hq
 
 open scoped Classical in
 /-- At a ramified prime, `coeff 2 (Y ^ 2) ≡ 1` modulo `π_p`. -/
-lemma ramifiedFormalSeries_coeff_two {Y : (valRingCp p)⟦X⟧} (hd : p = d)
+lemma ramifiedFormalSeries_coeff_two {Y : (PadicComplexInt p)⟦X⟧} (hd : p = d)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
     piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2) := by
   have hp_ne_two : p ≠ 2 := ne_two_of_chiK_ne_one (d := d) (by simp [chiK_eq_zero_of_ramified hd])
-  have h_coeff : coeff 2 (primePowerSeries (valRingCp p) p Set.univ ^ 2) = 1 := by
-    simpa using coeff_primePowerSeries_univ_sq (R := valRingCp p) hp_ne_two 0 0
+  have h_coeff : coeff 2 (primePowerSeries (PadicComplexInt p) p Set.univ ^ 2) = 1 := by
+    simpa using coeff_primePowerSeries_univ_sq (R := PadicComplexInt p) hp_ne_two 0 0
   rw [dvd_sub_comm, ← h_coeff, ← map_sub]
   exact C_dvd_iff_dvd_coeff.1 (ramifiedFormalSeries_sq_congruent hd hY) 2
 
@@ -763,11 +765,11 @@ open scoped Classical in
 let `half` be the inverse of `2` in `𝒪`. Then `Ξ₁` comes from a series `Ξ ∈ 𝒪[[z]]` by the inclusion
 `seriesToCp`, and there is `λ ∈ 𝒪` with `Ξ ≡ ∑_e ∑_j λ_{e j} (z ^ p ^ e z) ^ p ^ j` modulo `π_p`,
 where `λ_{0 0} = λ / 2`, `λ_{0 j} = λ` for `j ≥ 1`, and `λ_{e j} = 2 λ` for `e ≥ 1`. -/
-lemma CMLattice.ramifiedExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
+lemma CMLattice.ramifiedExponentTsum_spec {ϖ : ℂ_[p]} {Y : (PadicComplexInt p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hTY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0)
-    {half : valRingCp p} (h_half : 2 * half = 1) :
+    {half : PadicComplexInt p} (h_half : 2 * half = 1) :
     let Ξ := C.integralExponentOfRamified hd hϖ hTY (ramifiedFormalSeries_coeff_two hd hY) h_half
     let l := C.exponentCongruenceCoeff (by simp [chiK_eq_zero_of_ramified hd]) hϖ
     seriesToCp Ξ = C.exponentSeries ϖ ∧
@@ -785,7 +787,7 @@ lemma CMLattice.ramifiedExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X�
 
 /-- The element `2⁻¹` of the valuation ring at an odd prime.
 It satisfies `2 * integralHalfOfOddPrime hp = 1`. -/
-noncomputable def integralHalfOfOddPrime (hp : p ≠ 2) : valRingCp p :=
+noncomputable def integralHalfOfOddPrime (hp : p ≠ 2) : PadicComplexInt p :=
   ⟨(2 : ℂ_[p])⁻¹, by
     have h_coprime : p.Coprime 2 := (Nat.coprime_primes Fact.out Nat.prime_two).2 hp
     have h_norm : ‖(2 : ℂ_[p])‖ = 1 := by exact_mod_cast h_coprime.norm_natCast_eq_one ℂ_[p]
@@ -801,8 +803,8 @@ lemma two_mul_integralHalfOfOddPrime (hp : p ≠ 2) : 2 * integralHalfOfOddPrime
 /-- The integral lift of the exponent series at the scale root `ϖ`, using
 `integralExponentOfRamified` for `p = d` and `integralExponentOfInert` otherwise. -/
 noncomputable def CMLattice.integralExponentAtRoot {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
-    (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
-    (valRingCp p)⟦X⟧ :=
+    (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
+    (PadicComplexInt p)⟦X⟧ :=
   let h := C.scaledFormalSeries_spec h_root
   if hd : p = d then
     C.integralExponentOfRamified hd h.1 h.2.1 (ramifiedFormalSeries_coeff_two hd h.2.2.2)
@@ -814,7 +816,7 @@ noncomputable def CMLattice.integralExponentAtRoot {ϖ : ℂ_[p]} (hp : chiK d p
 At a ramified prime it is `λ / 2` for `(e, j) = (0, 0)`, `λ` for `e = 0 < j`,
 and `2 * λ` for `e > 0`. -/
 noncomputable def CMLattice.exponentCouplingCoefficient {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
-    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) (e j : ℕ) : valRingCp p :=
+    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) (e j : ℕ) : PadicComplexInt p :=
   let l := C.exponentCongruenceCoeff hp hϖ
   if p = d then
     if e = 0 then if j = 0 then l * integralHalfOfOddPrime (ne_two_of_chiK_ne_one hp) else l
@@ -826,7 +828,7 @@ integral and `c_ϖ = ϖ ^ (p + 1) / p`. Modulo `π_p`, `Ξ` is the sum of the co
 `(X ^ p ^ e * X) ^ p ^ j`. For inert `p`, the coefficients of the terms with odd `e` and `j = 0`
 are units. -/
 theorem CMLattice.exponentAtRoot_spec {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
-    (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
     let hϖ := (C.scaledFormalSeries_spec h_root).1
     let Ξ := C.integralExponentAtRoot hp h_root
     let W := C.integralThetaFactor hϖ.le
@@ -839,7 +841,7 @@ theorem CMLattice.exponentAtRoot_spec {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
       (chiK d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0)) := by
   obtain ⟨hϖ, hTY, -, hY⟩ := C.scaledFormalSeries_spec h_root
   have hW := C.integralThetaFactor_spec (ne_zero_of_norm_eq_rpow hϖ) hϖ.le
-  have h_zero {Ξ : (valRingCp p)⟦X⟧} (hΞ : seriesToCp Ξ = C.exponentSeries ϖ) :
+  have h_zero {Ξ : (PadicComplexInt p)⟦X⟧} (hΞ : seriesToCp Ξ = C.exponentSeries ϖ) :
       constantCoeff Ξ = 0 := by
     rw [← coeff_zero_eq_constantCoeff_apply, ← ZeroMemClass.coe_eq_zero, ← coeff_seriesToCp, hΞ,
       C.coeff_exponentSeries_eq_zero_of_lt hp (leastCongruentDegree_pos d p)]

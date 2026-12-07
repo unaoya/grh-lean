@@ -1,6 +1,9 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.PlaceData
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Mass bounds for points near the box on the floors
@@ -14,7 +17,7 @@ a bound for the convolution of the floor measures.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

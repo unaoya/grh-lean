@@ -74,7 +74,7 @@ open scoped NumberFields.HasFiniteType in
 classes at a principal level with nonzero generator in the ideal of `O.levelModulus 2`. -/
 lemma card_stdClasses_rowFixingLevel_le_of_mem_levelModulus
     {E r n N m a : Type} [Field E] [CMType E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype r] [DecidableEq r] [Fintype n]
     [Fintype N] [DecidableEq N] [Fintype m]
     {O : DescentPair E r n} {z : r ↪ m} (V : ThetaLift.Rows.DividedSplitting N m a O z)
     (s : Matrix a N O.chosenModulusSq.ResidueRing)
@@ -214,7 +214,7 @@ Here `e` is obtained from the first- and second-factor column bounds, and `k` fr
 absolute norm of `(M²)` when `M²` lies in the modulus ideal. -/
 lemma _root_.Exchange.pow_denominatorExponent_sq_mul_le_exp_of_column_bounds
     {E R n : Type} [Field E] [CMType E] [Fintype R] [DecidableEq R]
-    [Fintype n] [DecidableEq n]
+    [Fintype n]
     {m j t r extra M G Cplus gap : ℕ} {b : ℝ}
     {O : DescentPair E R n} {z : R ↪ Exchange.SecondFactorIndex R m t r}
     (V : DividedSplitting (FirstFactorIndex R m j) (Exchange.SecondFactorIndex R m t r)

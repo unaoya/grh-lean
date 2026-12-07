@@ -4,6 +4,7 @@ public import KeyTheorems.PoincareMap.MainTerm.OpenCellMoment
 public import KeyTheorems.PoincareMap.Abstract.PositiveType
 public import KeyTheorems.PoincareMap.RemainingTerms.SquareExpansion
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.SecondMoment
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Bounds for the second moment
@@ -16,7 +17,7 @@ part gives an upper bound for the full second moment of the amplitude blocks.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -93,7 +94,7 @@ lemma pow_mul_identitySecondMoment_le_mul_mainSecondMoment [S.HasLevelAndSizeBou
 frame modulo `w`. If its Boolean is `true`, it is taken modulo the conjugate of `w` instead. Let `s`
 fix all of them. So `frameIntersectionPlaceNormProd s`, the product of the norms of the places at which `s` meets, is at
 least `levelPrime 0 ^ numInfPlaces E`. -/
-lemma levelPrime_pow_le_frameIntersectionPlaceNormProd_of_mem_stabilizer [S.HasLevelAndSizeBounds]
+lemma levelPrime_pow_le_frameIntersectionPlaceNormProd_of_mem_stabilizer
     {vectors : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w} {s : S.ResidueGL}
     (hs : s ∈ S.frameVectorStabilizerAtPlaces univ vectors) : S.levelPrime 0 ^ Core.numInfPlaces E ≤ S.frameIntersectionPlaceNormProd s := by
   classical
@@ -108,7 +109,7 @@ lemma levelPrime_pow_le_frameIntersectionPlaceNormProd_of_mem_stabilizer [S.HasL
 open scoped Classical in
 /-- The second moment over the integral scalar cosets is at most the bound on their size times
 any pointwise upper bound `C` for the second moment. -/
-lemma sum_secondMoment_inScalarCoset_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
+lemma sum_secondMoment_inScalarCoset_le
     {C : ℝ} (hC : 0 ≤ C)
     (h_le : ∀ s : S.ResidueGL, secondMoment (S.amplitudeSum .full Set.univ) {s} ≤ C) :
     ∑ s : S.ResidueGL with ∃ ζ : Ô E, S.InScalarCoset ζ s,
@@ -137,7 +138,7 @@ lemma eight_mul_M_pow_mul_identitySecondMoment_le [S.HasLevelAndSizeBounds] :
 
 /-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`). The bound `(b^(2f) / p₀^f)^k 𝒟_main` on sums
 over links is at most an eighth of `b^(-6kf) 𝒟_main`, as `b¹⁰ ≤ p₀` (`le_levelPrime`). -/
-lemma div_levelPrime_pow_mul_mainSecondMoment_le [S.HasLevelAndSizeBounds] :
+lemma div_levelPrime_pow_mul_mainSecondMoment_le :
     (S.b ^ (2 * Core.numInfPlaces E) / (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ)) ^ 𝔰.k *
         S.mainSecondMoment ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment / 8 := by
@@ -153,6 +154,17 @@ lemma div_levelPrime_pow_mul_mainSecondMoment_le [S.HasLevelAndSizeBounds] :
       rw [card_univ, S.card_chosenPlaces, inv_pow, div_pow]
       field
     _ ≤ _ := by grw [← div_eq_inv_mul, h_eight]
+
+private lemma remainingSecondMomentSqrtError_le_half_inv_four :
+    S.remainingSecondMomentSqrtError ≤ (S.b ^ 4)⁻¹ / 2 := by
+  have hb : 0 < S.b := S.b_pos
+  have h_pow : 4 ≤ S.b ^ 16 :=
+    (show 4 ≤ S.b by linarith [S.thousand_le_b]).trans (le_self_pow₀ S.one_le_b (by decide))
+  refine S.remainingSecondMomentSqrtError_le.trans ?_
+  rw [← div_eq_mul_inv, inv_eq_one_div, div_div]
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+  rw [show S.b ^ 20 = S.b ^ 4 * S.b ^ 16 by rw [← pow_add]]
+  nlinarith only [mul_le_mul_of_nonneg_left h_pow (pow_nonneg S.b_pos.le 4)]
 
 open scoped Classical in
 /-- At each chosen place above the first level prime take a nonzero frame vector.
@@ -180,9 +192,11 @@ lemma secondMoment_frameStabilizer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelA
   let linkBound : ℝ := (S.b ^ (2 * Core.numInfPlaces E) /
     (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ)) ^ 𝔰.k * S.mainSecondMoment
   have h_links : linkBound ≤ target / 8 := div_levelPrime_pow_mul_mainSecondMoment_le
-  have h_id : (S.b ^ 15)⁻¹ ^ 2 * S.identitySecondMoment ≤ target / 8 := by
-    have h_inv : (S.b ^ 15)⁻¹ ^ 2 ≤ 1 :=
-      pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (one_le_pow₀ hb))
+  have h_id : S.remainingSecondMomentSqrtError ^ 2 * S.identitySecondMoment ≤ target / 8 := by
+    have h_inv : S.remainingSecondMomentSqrtError ^ 2 ≤ 1 := by
+      apply pow_le_one₀ (by unfold remainingSecondMomentSqrtError; positivity)
+      have h_four : (S.b ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ hb)
+      linarith [remainingSecondMomentSqrtError_le_half_inv_four (S := S)]
     grw [h_inv, ← h_id_le_target, ← one_le_pow₀ (Nat.one_le_cast.2 (one_le_two.trans two_le_M))]
     linarith
   have h_rest : ∑ s : S.ResidueGL with s ∈ Ω, β s ≤ target / 2 := by
@@ -192,13 +206,13 @@ lemma secondMoment_frameStabilizer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelA
     calc _ = secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω := by
           rw [← secondMoment_eq_sum_secondMoment_singleton,
             secondMoment_univ_eq_secondMoment_compl_besselS h_off]
-      _ ≤ (√linkBound + (S.b ^ 15)⁻¹ * √S.identitySecondMoment) ^ 2 := by
-        rw [← Real.sqrt_le_left (by positivity)]
+      _ ≤ (√linkBound + S.remainingSecondMomentSqrtError * √S.identitySecondMoment) ^ 2 := by
+        rw [← Real.sqrt_le_left (by unfold remainingSecondMomentSqrtError; positivity)]
         exact sqrt_secondMoment_compl_besselS_le h_avoid (by positivity)
           (linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd
           (pow_ne_zero _ (S.levelPrime_prime_and_ne 0).1.ne_zero)
           fun s hs ↦ levelPrime_pow_le_frameIntersectionPlaceNormProd_of_mem_stabilizer hs.1)
-      _ ≤ 2 * (linkBound + (S.b ^ 15)⁻¹ ^ 2 * S.identitySecondMoment) := by
+      _ ≤ 2 * (linkBound + S.remainingSecondMomentSqrtError ^ 2 * S.identitySecondMoment) := by
         grw [add_sq_le, mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt h_id_nonneg]
       _ ≤ target / 2 := by linarith [h_links, h_id]
   calc _ = ∑ s : S.ResidueGL with s ∈ S.frameVectorStabilizerAtPlaces univ vectors ∧ ∃ ζ : Ô E, S.InScalarCoset ζ s, β s +
@@ -238,15 +252,14 @@ lemma secondMoment_frameStabilizer_openCell_le [S.HasLevelAndSizeBounds] [WeilDa
     fun ζ h_int _ _ s hs h_coset ↦ h_coset.not_hasNonzeroLeadingFrameMinorsAtSomePlace hs.2
   have h_off : ∀ s ∈ Ω, s ∉ S.reducedImage besselS :=
     fun s hs h ↦ (inScalarCoset_one h).not_hasNonzeroLeadingFrameMinorsAtSomePlace hs.2
-  -- With `x = b⁻⁴` we have `(1 + x)^(1/2) ≤ 1 + x / 2` and `b⁻¹⁵ ≤ x / 2`.
+  -- With `x = b⁻⁴` we have `(1 + x)^(1/2) ≤ 1 + x / 2` and `the square-root error is at most `x / 2``.
   have hx₀ : 0 ≤ (S.b ^ 4)⁻¹ := by positivity
   have hx : (S.b ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ hb₁)
-  have h_small : (S.b ^ 15)⁻¹ ≤ (S.b ^ 4)⁻¹ / 2 := by
-    field_simp
-    linarith [le_self_pow₀ hb₁ (by norm_num : 11 ≠ 0)]
+  have h_small : S.remainingSecondMomentSqrtError ≤ (S.b ^ 4)⁻¹ / 2 :=
+    remainingSecondMomentSqrtError_le_half_inv_four
   have h_bound : √(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω) ≤
       (1 + (S.b ^ 4)⁻¹) * √target :=
-    calc _ ≤ √((1 + (S.b ^ 4)⁻¹) * target) + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
+    calc _ ≤ √((1 + (S.b ^ 4)⁻¹) * target) + S.remainingSecondMomentSqrtError * √S.identitySecondMoment := by
           refine sqrt_secondMoment_compl_besselS_le h_avoid (by positivity) ?_
           rw [h_target_def, ← mul_assoc]
           exact linkSecondMoment_openCell_le h_bessel_bounds places vectors

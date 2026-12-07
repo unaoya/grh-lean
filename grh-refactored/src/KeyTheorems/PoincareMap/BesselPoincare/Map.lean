@@ -19,7 +19,7 @@ open MeasureTheory Matrix UnitaryGroups
 the local Bessel averages. -/
 def rieszMapOfBesselAverages
     {E : Type} [Field E] [CMType E] [WeilData E]
-    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     {ε : 𝔰.BesselIndex → ℤˣ} [PoincareMap.DiscreteSeries.UnitarySignFrame 𝔰 ε]
     {l : NumberField.InfinitePlace E → HCParam ε}
     {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε}

@@ -4,10 +4,10 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelFor
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixNormBounds
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix
-public import GaloisRepresentations.Existence.PadicComparison.Descent.TestCategory
 public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
 public import Representations.UnitaryGroups.Adelic.Unitary.SphericalVectors
 public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # The p-adic gauge of algebraic forms, class sums, and integral forms of a level
@@ -52,7 +52,7 @@ Known; see `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlge
 sources.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -416,7 +416,7 @@ lemma norm_map_inner_le :
 
 /-- Let `ρ` be the representation `SchurModule.weylRep κ e` and `G` the Gram matrix of weight `κ`. Then
 `G ρ(a) = ρ(aᵀ)ᵀ G`: the matrices of `a` and of its transpose are adjoint for `G`. -/
-lemma _root_.AutomorphicForm.weylGramOver_mul_weylRep {Φ R : Type} [CommRing R] [IsDomain R] [CharZero R]
+lemma _root_.AutomorphicForm.weylGramOver_mul_weylRep {Φ R : Type} [CommRing R]
     [Fintype Φ] [DecidableEq Φ] {κ : Φ → ℕ → ℕ} (e : Φ → ℤ) (a : Φ → GL n R) :
     (weylGramOver : Matrix (WeylIndex n κ) (WeylIndex n κ) R) * weylRep κ e a =
       (weylRep κ e fun τ : Φ ↦ transposeGL (a τ))ᵀ * weylGramOver := by
@@ -606,6 +606,7 @@ lemma weylGauge_classSum_le_one (g : Gf E V) {e : InfinitePlace E → ℤ} {A : 
   rw [mul_comm, mul_smul, cast_smul_eq_nsmul]
   exact smul_classSum_mem S hA hf
 
+omit [DecidableEq V] in
 /-- If the conjugate by `σ` of every `f x` has norm at most `B`, that of the class sum of `f` has
 norm at most `B` times the number of double cosets. -/
 lemma sqrt_weylNormSq_classSum_le (σ : ℂ ≃+* ℂ) (hf : ∀ x : G, √(weylNormSq (σ ∘ f x)) ≤ B) :

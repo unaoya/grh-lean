@@ -145,6 +145,22 @@ lemma norm_LSeries_le {A : ℝ} (hA : 0 < A) (hs : 1 + 1 / A ≤ s.re) :
     _ ≤ 1 + 1 / (s.re - 1) := zeta_le
     _ ≤ 1 + A := by linarith [(one_div_le hA (sub_pos.2 hs_one)).1 (by linarith)]
 
+/-- At `s ≠ 1` with `LFunction χ s ≠ 0`, the logarithmic derivative of `entireL χ` differs
+from that of `LFunction χ` by `(if χ = 1 then 1 else 0) / (s - 1)`. -/
+lemma logDeriv_entireL_eq_logDeriv_LFunction_add (hs_ne : s ≠ 1)
+    (hL_ne : χ.LFunction s ≠ 0) :
+    logDeriv (entireL χ) s = logDeriv χ.LFunction s + (if χ = 1 then 1 else 0) / (s - 1) := by
+  obtain rfl | hχ := eq_or_ne χ 1
+  · have h_near : LFunctionTrivChar₁ N =ᶠ[𝓝 s] (fun z ↦ (z - 1) * LFunctionTrivChar N z) := by
+      filter_upwards [isOpen_ne.mem_nhds hs_ne] with z hz
+      exact Function.update_of_ne (Set.mem_ofPred.mp hz) ..
+    rw [entireL, ite_eq_left rfl, (logDeriv_congr_nhds h_near).eq_of_nhds,
+      logDeriv_fun_mul (f := fun z : ℂ ↦ z - 1) (g := LFunctionTrivChar N) s
+        (sub_ne_zero.mpr hs_ne) hL_ne (by fun_prop)
+        (differentiableAt_LFunction (1 : DirichletCharacter ℂ N) s (.inl hs_ne))]
+    simp [logDeriv_apply, LFunctionTrivChar, add_comm]
+  · simp [entireL, hχ]
+
 /-- For `re s > 1`, the series `∑ χ(n) Λ(n) n^{-s}` has the sum `-L'/L(s, χ)`, written through
 `entireL χ`, which is `L(s, χ)`, or `(s - 1) L(s, χ)` for principal `χ`. The term `1 / (s - 1)` is
 present only for `χ = 1`. -/
@@ -159,13 +175,8 @@ lemma _root_.ClassField.LSeriesHasSum_mul_vonMangoldt (hs : 1 < s.re) :
     rw [χ.deriv_LFunction_eq_deriv_LSeries hs, χ.LFunction_eq_LSeries hs]
     exact χ.LSeries_twist_vonMangoldt_eq hs
   have hL_ne : χ.LFunction s ≠ 0 := χ.LFunction_eq_LSeries hs ▸ LSeries_ne_zero_of_one_lt_re χ hs
-  rw [h_series, entireL, logDeriv_apply]
-  obtain rfl | hχ := eq_or_ne χ 1
-  · rw [ite_eq_left rfl, ite_eq_left rfl, deriv_LFunctionTrivChar₁_apply_of_ne_one N hs_ne,
-      LFunctionTrivChar₁, Function.update_of_ne hs_ne, LFunctionTrivChar]
-    field_simp [sub_ne_zero.2 hs_ne]
-    ring
-  · simp [hχ, neg_div]
+  rw [h_series, logDeriv_entireL_eq_logDeriv_LFunction_add χ hs_ne hL_ne, logDeriv_apply]
+  ring
 
 lemma analyticOrderAt_entireL_ne_top (s : ℂ) : analyticOrderAt (entireL χ) s ≠ ⊤ := by
   -- The Euler product gives a nonzero value at `2`.

@@ -1,6 +1,9 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.PlaceGauge
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Pairing kernels and partial correlations
@@ -17,7 +20,7 @@ The global estimate is in `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment`.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

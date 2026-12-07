@@ -20,6 +20,8 @@ public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLevelComparison
 public import KeyTheorems.PoincareMap.Terms.Cells.Terms
 public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Coset amplitudes in the big cell

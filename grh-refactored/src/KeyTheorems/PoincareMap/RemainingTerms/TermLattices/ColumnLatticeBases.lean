@@ -32,7 +32,7 @@ noncomputable section
 
 namespace PoincareMap
 namespace Filling
-open MatrixAlgebra.Filling UnitaryGroups.Filling
+open MatrixAlgebra.Filling
 
 open NumberField Matrix Module ENNReal
 

@@ -3,6 +3,8 @@ module
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import Representations.UnitaryGroups.Weil.Periods.Grading
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-!
 # The lattice of a finite point of a graded space
@@ -37,7 +39,7 @@ Sources: O'Meara, Introduction to Quadratic Forms; Jacobowitz, Hermitian forms o
 (1962).
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -58,6 +60,7 @@ lemma smul_le_iff_forall {c : 𝔸f E} {A B : Submodule (Ô E) (ι → 𝔸f E)}
     c • A ≤ B ↔ ∀ y ∈ A, c • y ∈ B :=
   Submodule.map_le_iff_le_comap
 
+omit [DecidableEq ι] in
 /-- A matrix `P` over the finite adeles with a left inverse (`HasLeftInv P`) is primitive (integral
 with an integral left inverse) if, for every vector `c`, the vector `P c` is integral if and only
 if `c` is. -/
@@ -272,11 +275,11 @@ lemma latticeMinus_le_lattice : Y.latticeMinus x ≤ V.lattice x := inf_le_left
 lemma latticeMinus_le_latticePlus : Y.latticeMinus x ≤ Y.latticePlus x :=
   fun y hy ↦ mem_latticePlus.2 ⟨y, mem_latticeMinus.1 hy⟩
 
-variable [Fintype X]
-
 /-- The projection to `X^⊥` is self-adjoint for the form of `V`. -/
 lemma formFin_stringProj (y z : ι → 𝔸f E) :
     V.formFin (Y.stringProj y) z = V.formFin y (Y.stringProj z) := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- The Gram matrix has no entries between `X` and the string.
   simp [Space.formFin, Y.gram_eq, gradedGram, dotProduct, mulVec, ← Y.indexEquiv.sum_comp,
     stringProj_apply_inl, stringProj_apply_inr, Finset.mul_sum]
@@ -306,7 +309,6 @@ order of `X`. -/
 def matrixIndexOrder (xs : List X) : List ι :=
   (xs.map Sum.inl ++ (List.finRange s).map Sum.inr).map Y.indexEquiv
 
-omit [Fintype X] in
 /-- Every coordinate occurs in the combined order when every index of `X` occurs. -/
 lemma mem_matrixIndexOrder (xs : List X) (hx : ∀ x, x ∈ xs) (i : ι) :
     i ∈ Y.matrixIndexOrder xs := by
@@ -314,7 +316,6 @@ lemma mem_matrixIndexOrder (xs : List X) (hx : ∀ x, x ∈ xs) (i : ι) :
   · exact List.mem_map.2 ⟨.inl j, by simp [hx j], rfl⟩
   · exact List.mem_map.2 ⟨.inr j, by simp, rfl⟩
 
-omit [Fintype X] in
 /-- The combined order has distinct indices if the supplied order does. -/
 lemma nodup_matrixIndexOrder (xs : List X) (hx : xs.Nodup) : (Y.matrixIndexOrder xs).Nodup := by
   apply List.Nodup.map Y.indexEquiv.injective
@@ -338,7 +339,6 @@ noncomputable def primitiveStringBasis (rows : List ι) (hr : ∀ i, i ∈ rows)
   S * b.val
 
 variable (Y x) in
-omit [Fintype X] in
 /-- The space `X^⊥` has a basis `B` that is primitive in the lattice of `x`: read in the frame
 `V.xFin * x`, the matrix `B` is integral with an integral left inverse. -/
 lemma primitiveStringBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) :
@@ -377,6 +377,8 @@ lemma primitiveStringBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) :
 if its products with the intersection `Λ'⁻` of this lattice with `X^⊥` are integral. -/
 lemma mem_latticePlus_iff_formFin (hz : Y.stringProj z = z) :
     z ∈ Y.latticePlus x ↔ ∀ y ∈ Y.latticeMinus x, V.formFin y z ∈ Ô E := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   refine ⟨fun hz_mem y hy ↦ ?_, fun h ↦ ?_⟩
   · rw [← Space.star_formFin]
     exact star_mem_Ô ((mem_latticeMinus_iff_formFin (mem_latticeMinus.1 hy).right).1 hy z hz_mem)
@@ -465,6 +467,8 @@ lemma finXBlock_decomp {g : Gf E ι}
   obtain ⟨i' | i', rfl⟩ := Y.indexEquiv.surjective i <;>
     obtain ⟨j' | j', rfl⟩ := Y.indexEquiv.surjective j <;>
       simp [finXBlock, M, h_row, h_col, one_apply]
+
+variable [Fintype X]
 
 /-- The block on `X` is unitary when the finite point fixes the string. -/
 lemma finXBlock_isometry {g : Gf E ι}

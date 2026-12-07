@@ -223,7 +223,7 @@ lemma primitivePreimageLattice_spec (split : ValuationPairOps R) (rows : List π
   have h := (split.primitiveMultiplier_spec rows cols hr hc hn m L hL).2
   exact ⟨preimageLattice_eq_colLattice_of_primitive b h, h⟩
 
-omit [IsTopologicalRing A] [LocallyCompactSpace A] in
+omit [DecidableEq π] [IsTopologicalRing A] [LocallyCompactSpace A] in
 /-- For an adelic pair `R ⊆ A` and a left invertible matrix `m` over `A`, there is an invertible
 `a` whose columns span `{y | m y integral}` over `R`, with `m * a` primitive over `R`.
 For a supplied Hermite reduction order, `primitivePreimageLattice_spec` describes the preimage
@@ -609,14 +609,14 @@ lemma existsUnique_mul_toRealVectors_add_mem [DecidableEq n] {t : RealVectors E 
   exact sub_eq_iff_eq_add.1 (toRealVectors_injective (ht.mul_left_cancel h_eq))
 
 /-- The parallelotope of a supplied real basis of the class lattice. -/
-noncomputable def classLatticeDomain {ι : Type*} [Fintype ι]
+noncomputable def classLatticeDomain {ι : Type*}
     (b : Module.Basis ι ℝ (RealVectors E n)) : Set (RealVectors E n) :=
   fundamentalDomain b
 
 /-- The volume and translations of the parallelotope from a supplied basis whose integral
 span is the class lattice. -/
 lemma classLatticeDomain_spec [DecidableEq n] (t : RealVectors E n) (ht : IsUnit t)
-    (m : GL n (𝔸f E)) {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ (RealVectors E n))
+    (m : GL n (𝔸f E)) {ι : Type*} (b : Module.Basis ι ℝ (RealVectors E n))
     (h_span : Submodule.span ℤ (Set.range b) = classLattice m⁻¹ ⊥ (.smulLeft ht.unit)) :
     let F := classLatticeDomain b
     MeasurableSet F ∧
@@ -625,6 +625,7 @@ lemma classLatticeDomain_spec [DecidableEq n] (t : RealVectors E n) (ht : IsUnit
         volÔ E ^ Fintype.card n ∧
     ∀ x : RealVectors E n, ∃! l : classLattice m⁻¹ ⊥ (ContinuousLinearEquiv.smulLeft ht.unit),
       l.val + x ∈ F := by
+  let : Finite ι := Module.Finite.finite_basis b
   let L : Submodule ℤ (RealVectors E n) := classLattice m⁻¹ ⊥ (.smulLeft ht.unit)
   let F := classLatticeDomain b
   have h_meas : MeasurableSet F := fundamentalDomain_measurableSet b
@@ -728,7 +729,7 @@ is coordinate `i` of some `γ ∈ Γ` whose other coordinates of degree `≤ deg
 Then for every `x` exactly one `γ ∈ Γ` has `c (x γ)` in the box over the `F i`.
 The construction `Filling.boxTranslation` describes the translate for supplied coordinates and
 lifts. -/
-lemma Filling.existsUnique_mul_mem_box {G ι : Type*} [Group G] [Fintype ι] {V : ι → Type*}
+lemma Filling.existsUnique_mul_mem_box {G ι : Type*} [Group G] [Finite ι] {V : ι → Type*}
     [∀ i : ι, AddGroup (V i)] (deg : ι → ℕ) (c : G → ∀ i : ι, V i) (h_inj : c.Injective)
     (Γ : Subgroup G) (L : ∀ i : ι, AddSubmonoid (V i)) (F : ∀ i : ι, Set (V i))
     (hF : ∀ (i : ι) (v : V i), ∃! l : L i, l.val + v ∈ F i)
@@ -739,6 +740,7 @@ lemma Filling.existsUnique_mul_mem_box {G ι : Type*} [Group G] [Fintype ι] {V 
     (x : G) :
     ∃! γ : Γ, c (x * γ) ∈ Set.univ.pi F := by
   classical
+  let : Fintype ι := Fintype.ofFinite ι
   have h_one (i : ι) : c 1 i = 0 := by simpa using h_transl 1 i (fun _ _ ↦ rfl) 1
   -- Existence: move the coordinates into their domains in the order of increasing degree.
   obtain ⟨γ, hγ⟩ : ∃ γ : Γ, ∀ i ∈ univ, c (x * γ) i ∈ F i := by
@@ -910,7 +912,7 @@ lemma volume_fundamentalDomain_basisOneI : volume (fundamentalDomain Complex.bas
 
 /-- The fundamental domain obtained from a supplied integral basis of the lattice. -/
 noncomputable def integralLatticeDomain {V σ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [FiniteDimensional ℝ V] [Fintype σ] (L : Submodule ℤ V) [DiscreteTopology L]
+    [FiniteDimensional ℝ V] (L : Submodule ℤ V) [DiscreteTopology L]
     [IsZLattice ℝ L] (b : Basis σ ℤ L) : Set V :=
   fundamentalDomain (b.ofZLatticeBasis ℝ L)
 

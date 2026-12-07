@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.Seesaw.SeesawIdentity
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
 
 /-!
 # Invariance of the finite seesaw datum from adapted pair points
@@ -44,7 +45,7 @@ theorem isPairedTensorInvariant_seesawDatum_of_adaptedPairPoints
     (hEmb : ∀ j hj (b : Gf E (X (2 * j + 1 + 1))), (R j hj).embX (1, b) = (1, b))
     (J : ∀ i, Subgroup (Gf E (I i)))
     {κ : InfinitePlace E → ℕ → ℕ} {e : ℕ → InfinitePlace E → ℤ}
-    {K : ∀ i, Subgroup (Gf E (X i))} [∀ i, IsLevel (K i)]
+    {K : ∀ i, Subgroup (Gf E (X i))}
     (kernels : ∀ i, Kernel (X i) (X (i + 1)) κ (e i) (e (i + 1)) (K i) (FinitePart(i)))
     (α : ℕ → AutChar E) (F : ∀ i, ((V i).hom (V (i + 1))).finitePart)
     (hWeil : ∀ i u, (kernels i).ω u = liftWeilFin (α i) u)

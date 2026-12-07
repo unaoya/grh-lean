@@ -1,6 +1,9 @@
 module
 
-public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
+public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
+public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
+public import Representations.UnitaryGroups.Adelic.Unitary.ResidueData
+public import Representations.UnitaryGroups.Adelic.Unitary.SphericalVectors
 public import Foundations.PowerSeries.General.Combinatorics
 public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import AutomorphicTheory.Weil.DualPair.FiniteAction
@@ -54,7 +57,7 @@ In this section, `a` is a character of `[U(1)]` (`ClassField.AutChar`), `n` is a
 cardinality `N`, and `w` is a finite place.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace NumberFields.FinPlace
 end NumberFields.FinPlace
@@ -70,7 +73,6 @@ end ThetaLift.SiegelWeil
 
 open Exchange
 
-open PoincareMap
 
 open NumberFields.FinPlace in
 /-- The complex number χ(ϖ_w)·q_w^{N/2}, where N is the cardinality of n,
@@ -159,7 +161,7 @@ lemma heckePolyOp_eq_sum (hw : w.IsSplit) {v : W} (hv : v ∈ sphericalAt π w) 
   simp [heckePolyOp, heckePolyEval, h_at, h_at_star]
 
 open ClassField.HeckeChar in
-@[simp]
+@[simp↓]
 lemma _root_.ClassField.HeckeChar.norm_atUniformizer (χ : HeckeChar E) (w : FinPlace E) : ‖χ.atUniformizer w‖ = 1 :=
   Circle.norm_coe _
 

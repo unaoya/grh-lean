@@ -9,7 +9,7 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.BlockSumLev
 /-! # The normalization of definite theta kernels -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries
-  MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+  MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace ThetaLift.Rows
 end ThetaLift.Rows

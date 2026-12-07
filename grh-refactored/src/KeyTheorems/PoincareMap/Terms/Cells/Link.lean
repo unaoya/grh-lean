@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cells.LinkIsometry
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The link on moved frame vectors and the term discriminant

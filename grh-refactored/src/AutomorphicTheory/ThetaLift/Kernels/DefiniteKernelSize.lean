@@ -33,7 +33,7 @@ Notions from other files:
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries
-  MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+  MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -210,14 +210,6 @@ lemma isModKernelScale_modKernelScaleAt (L N : Type)
     exact norm_modKernelScaleAt_mul_modKernelStdSpace_le_one hδ
   · intro a b ea eb ψ ψ' 𝔪 Ψ Q ha hb A hA hQ σ ρ B hρ hB g h
     exact norm_map_modKernelScaleAt_mul_modKernelStdSpace_le ha hb hA hQ σ hρ hB g h
-
-
-/-- The normalization is nonzero and satisfies the denominator and size bounds. -/
-lemma modKernelScale_spec (L N : Type) [Fintype L] [DecidableEq L] [Fintype N]
-    [DecidableEq N] (P : Parameters) (s δ d : ℕ) (hδ : δ ≠ 0) :
-    modKernelScaleAt P s δ d L N ≠ 0 ∧
-      IsModKernelScale L N P s δ d (modKernelScaleAt P s δ d L N) :=
-  ⟨modKernelScaleAt_ne_zero L N P hδ, isModKernelScale_modKernelScaleAt L N P s δ d hδ⟩
 
 
 end ThetaLift.Rows

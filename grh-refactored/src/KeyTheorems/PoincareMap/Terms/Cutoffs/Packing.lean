@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.ReducedPoints
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Class cutoffs and counting frames in boxes

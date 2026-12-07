@@ -1,6 +1,10 @@
 module
 
 public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCoefficients
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
 
 /-!
 # The perfect projective line glued from two perfect discs has the cohomology of a point

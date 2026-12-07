@@ -93,12 +93,17 @@ protected abbrev ChosenPlace (i : Fin 2) : Type :=
 lemma piM_mul_star : D.piM * star D.piM = D.M := by
   simpa only [piM, NumberFields.conjugateIntegerMap, star_star] using
     NumberFields.star_algebraMap_mul_algebraMap_eq_natCast (E := D.E) (a := D.piMBar) (N := D.M)
-      (by simpa only [M, Nat.cast_mul] using D.piMBar_mul_star)
+      (by simpa only [AdmissibleData.LevelPrimes.M, Nat.cast_mul] using D.piMBar_mul_star)
 
 @[simp]
 lemma piMBar_ne_zero : D.piMBar ≠ 0 :=
   NumberFields.ne_zero_of_mul_star_eq_natCast (N := D.M)
-    (by simpa only [M, Nat.cast_mul] using D.piMBar_mul_star)
+    (by simpa only [AdmissibleData.LevelPrimes.M, Nat.cast_mul] using D.piMBar_mul_star)
+
+/-- The image of `D.piMBar` in `ℂ` is nonzero. -/
+lemma piMBar_coe_ne_zero : (D.piMBar : ℂ) ≠ 0 :=
+  fun h ↦ D.piMBar_ne_zero
+    (NumberField.RingOfIntegers.coe_eq_zero_iff.mp (ZeroMemClass.coe_eq_zero.mp h))
 
 lemma piM_ne_zero : D.piM ≠ 0 :=
   NumberFields.ne_zero_of_mul_star_eq_natCast D.piM_mul_star
@@ -148,7 +153,7 @@ level primes, which split completely in the tower field. -/
 lemma levelPrime_isSplitPrimeProductNorm (D : AdmissibleData P) :
     P.IsSplitPrimeProductNorm D.towerExp D.levelPrime D.piM :=
   ⟨D.levelPrime_prime, D.levelPrime_injective, D.levelPrime_modEq_one,
-    by simpa only [Fin.prod_univ_two, AdmissibleData.M] using D.piM_mul_star⟩
+    by simpa only [Fin.prod_univ_two, AdmissibleData.LevelPrimes.M] using D.piM_mul_star⟩
 
 lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f :=
   card_abovePrimeDividing (D.levelPrime_modEq_one i)
@@ -234,7 +239,7 @@ private lemma chiMLocal_eq_pow_at_divisor :
   rw [chiMLocal, FinPlace.residueCharOnDivisors, dite_eq_left h_divides]
   exact ⟨_, rfl⟩
 
-/-- A fixed character of U(1)(𝔸), trivial on rational points, of weight −w₀ (`AdmissibleData.liftWeight`
+/-- A fixed character of U(1)(𝔸), trivial on rational points, of weight −w₀ (`AdmissibleData.WeightScales.liftWeight`
 at j = 0) and trivial tame part. -/
 def chiZero : AutChar D.E :=
   charOfCongruentWeightsAndTamePowers (offset := D.halfGap) (rootPower := P.q₂ D.towerExp)
@@ -365,9 +370,13 @@ open AutomorphicForm
 
 variable {P : Parameters} (D : AdmissibleData P) (j : ℕ) {w : FinPlace D.E}
 
+/-- The generator `D.piN` of norm `D.N` is nonzero in the ring of integers. -/
+lemma piN_ne_zero : D.piN ≠ 0 :=
+  NumberFields.ne_zero_of_mul_star_eq_natCast D.piN_mul_star
+
 /-- The finite set of primes w of E dividing π = `D.piN`, the integer of E with π π̄ = N. -/
 abbrev piNPlaces : Finset (FinPlace D.E) :=
-  placesDividingLevelGenerator D.piN (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
+  placesDividingLevelGenerator D.piN D.piN_ne_zero
 
 end AdmissibleData
 

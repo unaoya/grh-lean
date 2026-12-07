@@ -1,6 +1,7 @@
 module
 
-public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceCoordinateVolumes
 
 /-!
 # Dual vector lengths and stable products at the complex place
@@ -14,7 +15,7 @@ Source: new. Dual lengths and stable-product discs at the complex place for the 
 estimate, shown for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

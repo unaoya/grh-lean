@@ -1,6 +1,8 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.Hodge.CupProduct
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # The sign rule for connecting classes in total Ext

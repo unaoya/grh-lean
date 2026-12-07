@@ -4,6 +4,7 @@ import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-! # Gauge of standard data away from the quadratic prime -/
 
@@ -30,7 +31,7 @@ lemma mem_raises_one_of_standardData_of_prime_ne
     {v : ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
     {δ : NumberField.RingOfIntegers P.K} (hδ : δ ≠ 0) (hd : p ≠ P.d)
     (hv : v.val ∈ standardData ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) δ) :
-    v ∈ (thetaKernel hκ (star (δ : ℂ) * P.jetScale s) ha hb K).raises 1 1 1 := by
+    v ∈ (P.normalizedThetaKernel hκ (star (δ : ℂ)) ha hb K).raises 1 1 1 := by
   have h_norm_d : ‖(P.d : PadicComplex p)‖ = 1 :=
     ((p.coprime_primes hp.1 P.d_prime).2 hd).norm_natCast_eq_one _
   have h_ratio : ‖ιₚ (star (δ : ℂ))‖ / ‖ιₚ (star (δ : ℂ) * P.d)‖ = 1 := by

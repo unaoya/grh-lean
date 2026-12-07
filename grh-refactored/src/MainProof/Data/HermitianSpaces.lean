@@ -135,7 +135,7 @@ def basisNumber : D.RowIndex ≃ Fin D.r :=
 /-- Twice the entry numbered `D.basisNumber i` of the target parameter `SchurModule.targetParameterAt` at
 the place τ: the doubled parameter on W_j and on Y₀. The entries of the target parameter at τ are
 k/2 − 1, k/2 − 2, … (k − 1 of them), then h₂ − w₁(τ), …, h₂ − w_m(τ), with
-w_a = `AdmissibleData.liftWeight` a the weights of the lifts and h₂ = `D.halfGap` half the gap between
+w_a = `AdmissibleData.WeightScales.liftWeight` a the weights of the lifts and h₂ = `D.halfGap` half the gap between
 consecutive weights. -/
 def paramW (i : D.RowIndex) : ℤ := paramWAt D.basisNumber (targetParameterAt D.k (D.weight τ) D.halfGap) i
 
@@ -173,7 +173,7 @@ namespace AdmissibleData
 variable {P : Parameters} (D : AdmissibleData P) (j : ℕ) {w : FinPlace D.E}
 
 lemma card_X : card (D.X j) = D.n j :=
-  card_columnBasisIndex (by grind [n_apply])
+  card_columnBasisIndex (by grind [AdmissibleData.TowerRanks.n_apply])
 
 end AdmissibleData
 
@@ -472,7 +472,7 @@ lemma keptColumns_le_columnCount (τ : D.Φ) (u : ℕ) :
   exact keptColumnsAt_le_columnCountAt
     (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
     D.k_add_t_add_one_le_halfGap (firstWeight := D.liftWeight 1 τ)
-    (by rw [D.liftWeight_succ 0 τ, AdmissibleData.gap]; omega) (firstRowExcessAt D.aPlaces D.a τ) u
+    (by rw [D.liftWeight_succ 0 τ, AdmissibleData.TowerRanks.gap]; omega) (firstRowExcessAt D.aPlaces D.a τ) u
 
 /-- The weight `μ(Y_m)` at `τ` has at most `Δ = D.gap` columns of each height `u ≥ k`. -/
 lemma columnsY_le (τ : D.Φ) {u : ℕ} (hu : D.k ≤ u) :
@@ -695,7 +695,7 @@ elements) otherwise. -/
 abbrev indexEquivY : ∀ j < D.m, D.X j ⊕ Fin (2 * D.ϱ + 1 - j) ≃ D.Y j :=
   stageIndexEquiv D.shape.besselIndexEquiv (fun j hj ↦ by
     simp
-    grind [n_apply])
+    grind [AdmissibleData.TowerRanks.n_apply])
 
 /-- The hermitian space `Y_j` is standard at and above `D.m`. Below `D.m` it has the
 prescribed graded Gram matrix and a lattice basis adapted to the chosen places. -/
@@ -820,7 +820,7 @@ abbrev lastIndexEquiv : D.Y D.m ≃ D.InitIndex D.m :=
   (BlockIndex.equivFin (t := D.t) D.basisNumber D.m).trans (finCongr (by
     have h_card : card (D.Y D.m) = card (D.InitIndex D.m) := by
       simp only [BlockIndex.card, card_sum, Fintype.card_fin, card_unique]
-      grind [DiscreteSeries.rowHyperbolicRank, n_apply]
+      grind [DiscreteSeries.rowHyperbolicRank, AdmissibleData.TowerRanks.n_apply]
     simpa only [BlockIndex.card, D.card_rowIndex, Fintype.card_fin] using h_card))
 
 variable (D) in

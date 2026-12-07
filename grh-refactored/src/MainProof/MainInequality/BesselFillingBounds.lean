@@ -157,7 +157,7 @@ private lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
     D.weight D.levelX_zero_eq_comap
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq h_mod D.piN_mul_star)
     (card_placesDividingLevelGenerator h_mod D.piN_mul_star) D.x⁻¹ lower (√D.logB)
-    D.nat_le_of_hasLogBound h_mass (by simpa only [h_N, lower, AdmissibleData.M] using D.log_N_mem)
+    D.nat_le_of_hasLogBound h_mass (by simpa only [h_N, lower, AdmissibleData.LevelPrimes.M] using D.log_N_mem)
     (by simpa only [h_m, h_r, h_rank] using (log_filling_besselDegree_mem_Icc D))
   dsimp only at h_bound
   have h_center :

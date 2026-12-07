@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.NumberFields.General.Groups.TameHilbert90
-public import Representations.FiniteGL.Green.HallAlgebra
+public import Foundations.LinearAlgebra.General.Groups.CharacterTheory
 
 /-!
 # Root choices in a coset, induction, and extension of invariant characters

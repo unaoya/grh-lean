@@ -1,6 +1,8 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.General.AdaptedGaugeCoordinates
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-! # Source coordinates for the level-prime Up operator -/
 

@@ -29,12 +29,12 @@ variable {I E : Type} [Field E] [CMType E] {n : I → Type}
 /-- The family of forms has the given levels in the algebraic model. -/
 def HasAlgebraicLevels (V : (i : I) → Space E (n i) (s i)) [∀ i, (V i).IsStd]
     (h : ∀ i, IsHCParam (κ i) (e i) (l i)) (K : ∀ i, Subgroup (Gf E (n i)))
-    (y : ∀ i, (V i).Form (FormKernel.ofWeight (V i) (κ i) (e i) (h i))) : Prop :=
+    (y : ∀ i, (V i).Form (FormKernel.ofWeight (s := s i) (κ i) (e i) (h i))) : Prop :=
   ∀ i, (V i).toAlgForm (h i) (y i) ∈ levelSpace (algFormRep (κ i) (e i)) (K i)
 
 lemma hasAlgebraicLevels_iff (V : (i : I) → Space E (n i) (s i)) [∀ i, (V i).IsStd]
     (h : ∀ i, IsHCParam (κ i) (e i) (l i)) (K : ∀ i, Subgroup (Gf E (n i)))
-    (y : ∀ i, (V i).Form (FormKernel.ofWeight (V i) (κ i) (e i) (h i))) :
+    (y : ∀ i, (V i).Form (FormKernel.ofWeight (s := s i) (κ i) (e i) (h i))) :
     HasAlgebraicLevels V h K y ↔
       ∀ i, (V i).toAlgForm (h i) (y i) ∈ levelSpace (algFormRep (κ i) (e i)) (K i) :=
   Iff.rfl

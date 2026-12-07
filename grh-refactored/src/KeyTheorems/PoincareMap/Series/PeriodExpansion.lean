@@ -7,6 +7,8 @@ public import Representations.UnitaryGroups.Weil.Periods.RealAndFinitePoints
 public import KeyTheorems.PoincareMap.Series.BesselFormula
 public import AutomorphicTheory.AutomorphicForm.General.LevelTrace
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # The Poincaré map as a Poincaré series of the Bessel function
@@ -49,7 +51,7 @@ for this proof.
 Unfolding a Poincaré series against an automorphic form is standard.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

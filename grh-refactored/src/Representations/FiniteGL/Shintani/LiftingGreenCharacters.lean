@@ -2,6 +2,9 @@ module
 
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Representations.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Green.HallAlgebra
+public import Representations.FiniteGL.Green.HallBlockAverages
+public import Representations.FiniteGL.Green.HallFrobeniusReciprocity
 
 /-!
 # Shintani lifting of Green's characters along extensions of prime degree
@@ -135,7 +138,7 @@ lemma sum_evalGL_prod_eq_zero_iff [Finite k]
   · -- the case `y = 1` of the right side is the left side
     simpa using h_all 1
 
-@[simp]
+@[simp↓]
 lemma evalGL_detChar (χ : MulChar k ℂ) (g : GL n k) : (detChar χ).evalGL g = χ g.val.det := by
   simp [detChar, det_eq_sign_charpoly_coeff]
 
@@ -262,7 +265,7 @@ such that every root of `P` over `k'` is conjugate over `k'` to some `x ^ |k| ^ 
 `(j, i) ↦ F ^ (a j + deg P * i)`, for `F` the Frobenius of `k'` over `k`, is a bijection from
 `Fin g × Fin s` onto `Gal(k'/k)`. -/
 private lemma bijective_frobeniusAlgEquivOfAlgebraic_pow_of_roots (hP : Irreducible P)
-    (hx : Polynomial.aeval x P = 0) [FiniteDimensional k' k'⟮x⟯] {g s : ℕ} {a : Fin g → ℕ}
+    (hx : Polynomial.aeval x P = 0) {g s : ℕ} {a : Fin g → ℕ}
     (roots : ∀ z : K, Polynomial.aeval z (P.map (algebraMap k k')) = 0 →
       ∃ j : Fin g, ∃ v < finrank k' k'⟮x⟯,
         a j < P.natDegree ∧ z ^ Nat.card k' ^ v = x ^ Nat.card k ^ a j)
@@ -301,7 +304,7 @@ power of the Frobenius of `k'(x)` (`χ_frob`), and let these powers run once thr
 (`frob_bij`). Then for a unit `t` of `k' ⊗ L`, `conj θ_x` at `χ 0` of the norm `∏ τ, τ t` is the
 product over `j` of `conj θ_(x ^ |k| ^ a j)` at `χ (a j) t`. -/
 private lemma conj_thetaChar_prod_eq_prod_conj_thetaChar (hP : Irreducible P)
-    (hP_coeff : P.coeff 0 ≠ 0) (hx : Polynomial.aeval x P = 0) [FiniteDimensional k' k'⟮x⟯]
+    (hP_coeff : P.coeff 0 ≠ 0) (hx : Polynomial.aeval x P = 0)
     [Finite k'⟮x⟯] {g s : ℕ} {a : Fin g → ℕ}
     (hs : finrank k k' * finrank k' k'⟮x⟯ = P.natDegree * s)
     (χ : ℕ → k' ⊗[k] L →ₐ[k'] k'⟮x⟯)
@@ -480,6 +483,7 @@ private lemma lift_labelChar_map_of_forall_eq_one [Algebra k' k']
     exact (lift_brauerLift_pow_of_forall_eq_one T h_gal h_roots _).rankPart_mulMoebius_mul_constOne
   simpa using h_lift_P.mul h_lift_c
 
+omit [Finite k'] in
 /-- Let `k'` be an algebra over itself with surjective structure map `s` (`h_surj`), and let `F`
 lift to `F'` over it. Then `F'` at `s(g)` is `F` at `g`: a common lift `Φ` is `F'` on `GL n k'`
 and descends to `F` on the coset of `1`, whose fixed field is `k'`. -/
@@ -664,7 +668,7 @@ lemma DescendsTo.card_mul_classInner {F G : Hall k} {Φ Ψ : GalSemidirect k k' 
 degree `m` over `k` with `P(1) ≠ 0` and `Ξ_P = (-1) ^ m` times the rank-`m` part of
 `greenCuspidal k θ`, and let the character `J` descend to `greenCuspidal k θ` times `μ` over `k` and
 to `(-1) ^ m` times `Ξ_P μ` formed over `k'`. Then `Ξ_P` lifts by characters to `Ξ_P` over `k'`. -/
-private lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} [NeZero m] (hL : IsLabel m P)
+private lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} (hL : IsLabel m P)
     (h_not_root_one : ¬P.IsRoot 1) {θ : MulChar K ℂ}
     (h_labelChar_eq : labelChar T P = (-1 : ℂ) ^ m • rankPart m (greenCuspidal k θ))
     {J : GalSemidirect k k' (Fin m) → ℂ} (hJ : IsChar J)

@@ -3,6 +3,9 @@ module
 public import Representations.DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors
 public import AutomorphicTheory.Weil.MixedModel.NamedData
 public import AutomorphicTheory.Weil.MixedModel.RealTheta
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Zero term and mixed model of the Weil representation: slices and θ as a sum of slices
@@ -209,10 +212,16 @@ variable {E n n₀ p n₁ q : Type*} [Field E] [CMType E] [Fintype n] [Decidable
 
 /-- The rational map of a matrix i carries the frame x₀⁻¹k of V₀, for a rational matrix k, to the
 frame x⁻¹(ik) of V, where x and x₀ are the points of V and V₀. -/
-@[simp]
 lemma ratMap_mul_toAdele (i : Matrix n n₀ E) (k : Matrix n₀ p E) :
     V.ratMap V₀ i * (V₀.x⁻¹.val * k.map toAdele) = V.x⁻¹.val * (i * k).map toAdele := by
   simp [ratMap, Matrix.mul_assoc]
+
+/-- The rational map carries the frame obtained using the inverse of the matrix of `V₀.x`
+to the corresponding frame for `V.x`. -/
+@[simp]
+lemma ratMap_mul_inv_toAdele (i : Matrix n n₀ E) (k : Matrix n₀ p E) :
+    V.ratMap V₀ i * (V₀.x.val⁻¹ * k.map toAdele) = V.x.val⁻¹ * (i * k).map toAdele := by
+  simpa only [Matrix.coe_units_inv] using V.ratMap_mul_toAdele V₀ i k
 
 /-- The rational maps x⁻¹ i x₀ between spaces, formed with their points, compose like the matrices i
 that define them. -/

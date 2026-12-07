@@ -1,7 +1,8 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import AutomorphicTheory.Weil.DualPair.Defs
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Short isotropic vectors and means of theta functionals over isotropic subspaces
@@ -216,6 +217,7 @@ noncomputable abbrev shiftMatrix (s : n → ℤˣ) (X : Matrix n' p (𝔸 E)) (Y
     Matrix (n' × n) (p × q) (𝔸 E) :=
   X ⊗ₖ (Yᴴ * stdForm E s)ᵀ
 
+omit [DecidableEq p] in
 /-- Let `Ψ` be Schwartz–Bruhat above a set `P` of finite places disjoint from its conjugate. Let
 `ℓ` be a bounded functional on the data space of Hom(S, T) that is invariant under the Heisenberg
 operators `ϱ (X z Yᴴ ε)` for all adelic `z` (`shiftMatrix`; `ε` is the standard form). If the finite
@@ -228,6 +230,7 @@ lemma map_schrodingerOp_eq_zero_of_invariant {P : Set (FinPlace E)} (hP : Set.Is
     (h_supp : ∀ y : n' × n → 𝔸f E, Ψ y ≠ 0 → (X.map snd)ᴴ * (vecToMatrix y * Y.map snd) ≠ 0)
     (f : 𝒮 (S.hom T)) : ℓ (schrodingerOp (S.hom T) P Ψ f) = 0 := by
   classical
+  let : DecidableEq p := Classical.decEq p
   -- The entries of `Xᴴ y Y` are the pairings of `y` with the columns of `shiftMatrix s X Y`.
   refine map_eq_zero_of_support_not_orthogonal hP (LinearMap.range (shiftMatrix s X Y).mulVecLin)
     (Set.forall_mem_range.2 hℓ) (fun y hy ↦ ?_) f

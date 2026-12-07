@@ -27,4 +27,16 @@ lemma HeckeColength.divisorConstant_nonneg (N P k n r : ℕ) : 0 ≤ divisorCons
   unfold divisorConstant
   positivity
 
+/-- A bound for the mean elementary-divisor exponent from the two end matrices and the
+middle near inverse. The Frobenius exponent is `e`, and the multinomial exponent is
+`k ^ 2 * (e * N)`. -/
+def HeckeColength.elementaryDivisorConstant (N P k n r e : ℕ) : ℝ :=
+  divisorConstant N P k n r + 2 * ((N * (k ^ 2 * (e * N)) : ℕ) : ℝ)
+
+/-- The colength exponent per dimension of the product over the marked places across `m`
+lifts, with a common `divisorBound` and collision allowance at each mark. -/
+def Finset.markedElementaryDivisorLoss {I : Type*} (marks : Finset I) (m f collision : ℕ)
+    (divisorBound : ℝ) : ℝ :=
+  m * marks.card * (divisorBound + 1 / (m ^ 2 * f) * collision)
+
 end

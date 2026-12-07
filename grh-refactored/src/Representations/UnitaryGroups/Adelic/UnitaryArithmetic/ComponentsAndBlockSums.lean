@@ -1,8 +1,8 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 public import NumberTheory.NumberFields.General.NumberTheory.ConjugateDisjointPlaces
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
 
 /-!
 # Components of unitary adelic points at places; sums and moves of hermitian spaces
@@ -36,7 +36,7 @@ Notions from other files:
 * `UnitaryGroups.stdForm`: The diagonal adelic matrix that is diag(s) at infinity and 1 at the finite places.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.U
 end MatrixAlgebra.U

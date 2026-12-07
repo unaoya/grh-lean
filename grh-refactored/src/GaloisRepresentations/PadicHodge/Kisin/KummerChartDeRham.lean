@@ -1,6 +1,11 @@
 module
 
-public import GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixBasis
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfIteratedTheta
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfAdicCompleteness
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
+public import GaloisRepresentations.PadicHodge.Kisin.KisinExponentDivisibility
 
 /-!
 # Kummer charts: the different, the primes φ^a E of A_inf and their images in B_dR
@@ -147,7 +152,7 @@ lemma exists_derivative_dvd_p_pow :
   have h_coeff_OC : ((p ^ m : ℕ) : OC) ∣ (k.e : OC) := by
     simpa using (theta.comp (algebraMap (WittFq k.f) Ainf)).map_dvd h_coeff
   have h_norm : ‖((k.e : ℤ) : ℚ_[p])‖ ≤ (p : ℝ) ^ (-(m : ℤ)) := by
-    simpa [← PadicComplex.norm_extends', valRingCp.dvd_iff_norm_le, norm_p_eq_inv] using h_coeff_OC
+    simpa [← PadicComplex.norm_extends', PadicComplexInt.dvd_iff_norm_le, norm_p_eq_inv] using h_coeff_OC
   exact_mod_cast (Padic.norm_int_le_pow_iff_dvd _ _).mp h_norm
 
 /-- The subgroup Γ', with the restriction of j, is a group over G_p: its image is open. -/

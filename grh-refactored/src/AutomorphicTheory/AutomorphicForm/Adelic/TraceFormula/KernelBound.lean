@@ -3,6 +3,8 @@ module
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.Stretch
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TestFunction
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # The sum of a majorant over the rational points

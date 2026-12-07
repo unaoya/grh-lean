@@ -100,7 +100,7 @@ noncomputable def middleClassBlock {E : Type} [Field E] [CMType E]
 
 /-- Block decomposition and index from `exists_classBasis_eq_fromBlocks` for the displayed middle block. -/
 lemma middleClassBlock_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
-    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} (c : S.Classes) [S.HasLevelAndSizeBounds] :
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} (c : S.Classes) :
     (classBasis c).val = fromBlocks 1 0 0 (fromBlocks (middleClassBlock c) 0 0 1) ∧
       genIndex (middleClassBlock c).det = 1 / S.N ^ numInfPlaces E := by
   let M := (classBasis c).val.toBlocks₂₂.toBlocks₁₁
@@ -120,12 +120,12 @@ lemma middleClassBlock_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot504
     simpa [genIndex_natCast, ← sq, (genIndex_pos S.piN).le] using h_sq
   simp [M, Matrix.fromBlocks_multiply, classBasis, toBesselH, besselLatticeBasis, h_unitary, h_norm]
 
-/-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. Let `γ` lie in
+/-- Let `E` contain a primitive 5040th root of unity. Let `γ` lie in
 `S.classUnipotent c`, the rational unipotent elements that the representative of the class `c`
 conjugates into the principal congruence subgroup of level `S.M`. Then the row of γ − 1 at e_a,
 divided by `S.M`, has integral coordinates in the basis `classBasis c` of the lattice of `c`. -/
 lemma classUnipotent_sub_one_div_M_row_integral {E : Type} [Field E] [CMType E]
-    [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {c : S.Classes} [S.HasLevelAndSizeBounds]
+    [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {c : S.Classes}
     (γ : S.classUnipotent c) (a : Fin 𝔰.ϱ) (j : 𝔰.BesselIndex) :
     (finAdeleMatrix ((S.M : E)⁻¹ • ((γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1)) (inl a) ᵥ*
       (classBasis c).val) j ∈ Ô E := by
@@ -295,7 +295,7 @@ lemma star_inv_mul_apply_eStar_eq_neg {c : S.Classes} (γ : S.classUnipotent c) 
 
 /-- For admissible `S` and `γ ∈ S.classUnipotent c`, the (e_a, e*_a) entry of `γ` is the level
 `S.M` times an algebraic integer. -/
-lemma isIntegral_inv_mul_apply_eStar [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c : S.Classes}
+lemma isIntegral_inv_mul_apply_eStar [HasPrimitiveRoot5040 E] {c : S.Classes}
     (γ : S.classUnipotent c) (a : Fin 𝔰.ϱ) :
     IsIntegral ℤ
       ((S.M : E)⁻¹ * (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) (inl a) (eStar a)) := by

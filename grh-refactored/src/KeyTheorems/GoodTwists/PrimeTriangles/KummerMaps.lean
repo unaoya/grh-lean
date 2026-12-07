@@ -146,7 +146,7 @@ lemma cyclotomicPlusMod_eq_one_of_mem_decompGroup_at {d : FrobeniusDatum E}
 prime of `F` off `p` below a member of `x`. Then the decomposition group of `familyPlace x u`, the
 chosen place above `u`, lies in the kernel of `cyc⁺` modulo `p ^ ν`, because inertia and a Frobenius
 element do. -/
-lemma cyclotomicPlusMod_eq_one_of_mem_decompGroup [Finite I] {x : I → FrobeniusDatum E}
+lemma cyclotomicPlusMod_eq_one_of_mem_decompGroup {x : I → FrobeniusDatum E}
     (hx : ∀ i : I, IsNuSplitPlace ν (x i)) {u : FinPlace (maximalRealSubfield E)}
     (hu : ∃ i : I, primeBelowPlus (x i).place = u)
     (hℓ : (p : 𝓞 (maximalRealSubfield E)) ∉ u.asIdeal) {g : Gal(Ω/maximalRealSubfield E)}
@@ -495,7 +495,7 @@ theorem IsKummerMap.nsmul_apply_tameGenerator_eq_zero {ν e : ℕ} {I : Type} [F
     {x : I → FrobeniusDatum E} {hx : ∀ i : I, IsNuSplitPlace ν (x i)}
     {T : Finset (FinPlace (maximalRealSubfield E))}
     {ψ : Gal(Ω/E) → ZMod (p ^ ν)} (hψ : IsKummerMap e hx T ψ) (hT : placesAbovePOrBelowFamily p x ⊆ T)
-    {J : Type} [Fintype J] {w : J → FrobeniusDatum E} (hw : ∀ i : J, IsNuSplitPlace ν (w i))
+    {J : Type} [Finite J] {w : J → FrobeniusDatum E} (hw : ∀ i : J, IsNuSplitPlace ν (w i))
     (w_inj : Injective fun i : J ↦ primeBelowPlus (w i).place)
     (w_notMem : ∀ i : J, primeBelowPlus (w i).place ∉ T)
     {j : J} (h_zero : ∀ i : J, i ≠ j → ψ (w i).frob = 0)
@@ -503,6 +503,7 @@ theorem IsKummerMap.nsmul_apply_tameGenerator_eq_zero {ν e : ℕ} {I : Type} [F
     (hz : z ∈ evenClasses O (Set.range fun i : J ↦ (w i).place) ν e)
     (h_frob : ∀ i : I, z (x i).frob = 0)
     {n : ℕ} (hn : 2 * ψ (w j).frob ∣ n) : n • z (w j).isPlaceOver.tameGenerator = 0 := by
+  let : Fintype J := Fintype.ofFinite J
   choose δ hδ using fun i : J ↦ exists_isTameGeneratorFor Gal(Ω/maximalRealSubfield E) (p ^ ν)
     (w i).isPlaceOver.isPlaceOver_below
   let γ (i : J) := ofGalPlus (δ i)
@@ -541,11 +542,11 @@ lemma natCast_dvd_sub_of_cast_eq {ν : ℕ} {a b : ZMod (p ^ ν)}
   simpa using map_dvd (Int.castRingHom (ZMod (p ^ ν))) h.symm.dvd
 
 /-- The residue `b` defines the character `a ↦ ab / m` of `ℤ/m`. -/
-def cyclicCharacter (m : ℕ) [NeZero m] :
+def cyclicCharacter (m : ℕ) :
     ZMod m →ₗ[ZMod m] CharacterModule (ZMod m) :=
   LinearMap.toSpanSingleton (ZMod m) _ (ofZMod m)
 
-lemma cyclicCharacter_apply (m : ℕ) [NeZero m] (b a : ZMod m) :
+lemma cyclicCharacter_apply (m : ℕ) (b a : ZMod m) :
     cyclicCharacter m b a = ofZMod m (a * b) := by
   rw [mul_comm a b]
   rfl

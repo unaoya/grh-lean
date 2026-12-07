@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Contributing.FrameFixers
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # Agreement of Bessel characters

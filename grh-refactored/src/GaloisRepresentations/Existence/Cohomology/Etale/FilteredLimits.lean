@@ -1,6 +1,10 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.Etale.DenseSubfunctors
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # Continuity of cohomology along filtered limits, via test rings and relatively affine maps

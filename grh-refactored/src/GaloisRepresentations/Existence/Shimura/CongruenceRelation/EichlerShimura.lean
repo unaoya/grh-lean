@@ -2,6 +2,14 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.SmoothBaseChange.Theorem
 public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
+public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.ValuativeBaseChange
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.SliceCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
+public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.ProperFunctors
 
 /-!
 # The congruence relation and the trivial action of inertia on ℓ-adic cohomology

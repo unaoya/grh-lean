@@ -1,6 +1,10 @@
 module
 
-public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # The big cell: Bruhat decomposition of terms with non-zero leading minors, and its freeness
@@ -40,7 +44,7 @@ This is a case of the known Bruhat decomposition of a unitary group on its big c
 `Lib.DiscreteSeries.Bruhat.ComplexPlace`.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

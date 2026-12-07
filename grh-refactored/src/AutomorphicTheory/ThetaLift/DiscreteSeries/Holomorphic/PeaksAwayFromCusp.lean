@@ -1,6 +1,8 @@
 module
 
 public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.HolomorphicData
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # The peaks of a bounded holomorphic form lie away from the cusps
@@ -61,7 +63,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 open NumberField Matrix Real Finset UpperHalfPlane Function Prod ComplexConjugate Space G
   Norms.L2Operator
@@ -70,7 +71,7 @@ open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- An integer vector `u` with gap `1` for the signs `s` (`u i + 1 ≤ u j` whenever `s i = 1` and
 `s j = -1`) is separated by an integer `A`: its entries at the signs `+1` are less than `A`, those
 at the signs `-1` are at least `A`. -/
-lemma ThetaLift.Rows.exists_int_separating {n : Type} [Fintype n] [Nonempty n] {s : n → ℤˣ} {u : n → ℤ}
+lemma ThetaLift.Rows.exists_int_separating {n : Type} [Finite n] [Nonempty n] {s : n → ℤˣ} {u : n → ℤ}
     (hu : HasHolGap s u 1) :
     ∃ A : ℤ, (∀ k : n, s k = 1 → u k + 1 ≤ A) ∧ ∀ k : n, s k = -1 → A ≤ u k := by
   -- at a maximum `m` of `s * u`, take `u m + 1` if `s m = 1` and `u m` if `s m = -1`
@@ -84,10 +85,15 @@ lemma ThetaLift.Rows.exists_int_separating {n : Type} [Fintype n] [Nonempty n] {
 open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- For an injective `o`, the sum of `x l` over `o l < o k + 1` is the sum over `o l < o k` plus
 `x k`. -/
-lemma ThetaLift.Rows.sum_filter_lt_add_one {n : Type} [Fintype n] [DecidableEq n] {o : n → ℤ}
+lemma ThetaLift.Rows.sum_filter_lt_add_one {n : Type} [Fintype n] {o : n → ℤ}
     (o_inj : Injective o) (x : n → ℝ) (k : n) :
     ∑ l : n with o l < o k + 1, x l = (∑ l : n with o l < o k, x l) + x k := by
-  simp [le_iff_eq_or_lt, o_inj.eq_iff, filter_or, filter_eq', add_comm]
+  classical
+  have h_filter :
+      univ.filter (fun l ↦ o l < o k + 1) = insert k (univ.filter (fun l ↦ o l < o k)) := by
+    ext l
+    simp [le_iff_eq_or_lt, o_inj.eq_iff]
+  rw [h_filter, sum_insert (by simp), add_comm]
 
 open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- If `v` is isotropic for `J = diag s`, then `M = 1 - t v v^* J` has the Gram matrix
@@ -217,7 +223,7 @@ lemma ThetaLift.Rows.sum_mul_le_of_sign_mul_nonpos {n : Type} [Fintype n] {s : n
 open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Let `o` put the signs `1` first and let `x` have total `0` and the signs `s`. If
 `τ ∑ |x l| < 1`, then `1 - τ ∑ (x l, o l < a)` is positive for every `a`. -/
-lemma ThetaLift.Rows.one_sub_mul_sum_filter_pos {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+lemma ThetaLift.Rows.one_sub_mul_sum_filter_pos {n : Type} [Fintype n] {s : n → ℤˣ}
     {o : n → ℤ} {x : n → ℝ} {τ : ℝ} (ho : IsPosFirstOrder s o)
     (hx : ∀ k : n, 0 ≤ (s k : ℝ) * x k) (sum_x : ∑ k : n, x k = 0)
     (hτ : τ * ∑ k : n, |x k| < 1) (a : ℤ) : 0 < 1 - τ * ∑ l : n with o l < a, x l := by
@@ -243,11 +249,12 @@ open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- For an injective `o` and numbers `p a = 1 - τ ∑ (x l, o l < a)`, the sum of
 `log (p (o k + 1)) - log (p (o k))` over an initial segment `T` of the order `o` is
 `log (1 - τ ∑ (x k, k ∈ T))`. -/
-lemma ThetaLift.Rows.sum_log_sub_log_eq {n : Type} [Fintype n] [DecidableEq n] {o : n → ℤ}
+lemma ThetaLift.Rows.sum_log_sub_log_eq {n : Type} [Fintype n] {o : n → ℤ}
     {x : n → ℝ} {τ : ℝ} {p : ℤ → ℝ} (o_inj : Injective o)
     (hp : ∀ a : ℤ, p a = 1 - τ * ∑ l : n with o l < a, x l) (T : Finset n)
     (hT : ∀ l ∉ T, ∀ k ∈ T, o k < o l) :
     ∑ k ∈ T, ((p (o k + 1)).log - (p (o k)).log) = Real.log (1 - τ * ∑ k ∈ T, x k) := by
+  classical
   induction T using Finset.induction_on_max_value o with
   | empty => simp
   | insert a S haS h_max ih =>

@@ -1,5 +1,7 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfAdicCompleteness
 public import GaloisRepresentations.PadicHodge.HeckeAvatars.Characters
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.GoodReductionCriterion
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation

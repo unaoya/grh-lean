@@ -39,7 +39,7 @@ lemma IsLiftSetting.chosenGL_dvd_residueLinearGroupOrder
 
 /-- If the source rank bound is one less than the sum of the initial rank and
 the lift count, the target fits within the final column rank of a nonempty chain. -/
-lemma IsLiftSetting.card_target_le_finalColumnRank [Weil.WeilData E] [DecidableEq n]
+lemma IsLiftSetting.card_target_le_finalColumnRank
     (h : IsLiftSetting levelPrime chosenPlaces tamePart liftCount maxRank maxString O c L ψ)
     {initialRank : ℕ} (h_rank : maxRank + 1 = initialRank + liftCount)
     (h_count : 1 ≤ liftCount) :
@@ -62,7 +62,7 @@ lemma IsLiftSetting.liftValuationBound_add_stabilizer_le
 
 /-- A single lift setting supplies all three costs of the projection: the source group
 order, the target stabilizers, and the valuation budget. -/
-lemma IsLiftSetting.projectionCosts [Weil.WeilData E] [DecidableEq n]
+lemma IsLiftSetting.projectionCosts [DecidableEq n]
     (h : IsLiftSetting levelPrime chosenPlaces tamePart liftCount maxRank maxString O c L ψ)
     {initialRank ambientRank order : ℕ}
     (h_rank : maxRank + 1 = initialRank + liftCount) (h_count : 1 ≤ liftCount)

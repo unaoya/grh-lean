@@ -1,7 +1,7 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import Foundations.LinearAlgebra.Base
-public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexIntegerRing
 
 /-!
 # Power series with prime power exponents, congruences and convergent sums
@@ -36,7 +36,7 @@ convergence. Source: Bourbaki, Algebra II, Chapter IV.
 
 /-! ## Series with prime power exponents -/
 
-open MatrixAlgebra NumberFields
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -333,27 +333,21 @@ lemma summable_smul_pow_pow [TopologicalSpace R] {p : ℕ} (hp : 1 < p) {G : ℕ
 variable {p : ℕ} [Fact p.Prime]
 
 /-- In the valuation ring of `ℂ_[p]` the element `x` divides `y` exactly if `‖y‖ ≤ ‖x‖`. -/
-lemma dvd_iff_norm_le {x y : valRingCp p} : x ∣ y ↔ ‖(y : ℂ_[p])‖ ≤ ‖(x : ℂ_[p])‖ := by
-  refine ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨z, rfl⟩
-    simpa using mul_le_of_le_one_right (norm_nonneg _) z.property
-  obtain rfl | hx := eq_or_ne x 0
-  · simpa using h
-  have h_div : ‖(y / x : ℂ_[p])‖ ≤ 1 := by simpa using div_le_one_of_le₀ h (norm_nonneg _)
-  exact ⟨⟨y / x, h_div⟩, Subtype.ext (mul_div_cancel₀ _ (by simpa using hx)).symm⟩
+lemma dvd_iff_norm_le {x y : PadicComplexInt p} : x ∣ y ↔ ‖(y : ℂ_[p])‖ ≤ ‖(x : ℂ_[p])‖ :=
+  PadicComplexInt.dvd_iff_norm_le x y
 
 /-- In the valuation ring of `ℂ_[p]` the sum of a convergent family of multiples of `π` is a
 multiple of `π`. -/
-lemma dvd_of_hasSum {π a : valRingCp p} {f : ι → valRingCp p} (h_sum : HasSum f a)
+lemma dvd_of_hasSum {π a : PadicComplexInt p} {f : ι → PadicComplexInt p} (h_sum : HasSum f a)
     (hf : ∀ i : ι, π ∣ f i) : π ∣ a := by
-  have h_closed : IsClosed {y : valRingCp p | π ∣ y} := by
+  have h_closed : IsClosed {y : PadicComplexInt p | π ∣ y} := by
     simpa only [dvd_iff_norm_le] using isClosed_le continuous_subtype_val.norm continuous_const
   exact h_closed.mem_of_tendsto h_sum (.of_forall fun t ↦ Finset.dvd_sum fun i _ ↦ hf i)
 
-/-- A convergent sum of power series over the valuation ring `valRingCp p` of `ℂ_[p]`, each
+/-- A convergent sum of power series over the valuation ring `PadicComplexInt p` of `ℂ_[p]`, each
 divisible by the constant `π`, is divisible by `π`. -/
-lemma C_dvd_of_hasSum {π : valRingCp p} {F : MvPowerSeries σ (valRingCp p)}
-    {f : ι → MvPowerSeries σ (valRingCp p)} (h_sum : HasSum f F) (hf : ∀ i : ι, C π ∣ f i) :
+lemma C_dvd_of_hasSum {π : PadicComplexInt p} {F : MvPowerSeries σ (PadicComplexInt p)}
+    {f : ι → MvPowerSeries σ (PadicComplexInt p)} (h_sum : HasSum f F) (hf : ∀ i : ι, C π ∣ f i) :
     C π ∣ F :=
   C_dvd_iff_forall_dvd_coeff.2 fun d ↦ dvd_of_hasSum (hasSum_iff_hasSum_coeff.1 h_sum d) fun i ↦
     C_dvd_iff_forall_dvd_coeff.1 (hf i) d

@@ -3,6 +3,15 @@ module
 public import GaloisRepresentations.Existence.Shimura.IntegralModel.UniversalFamily
 public import GaloisRepresentations.Existence.Shimura.TraceFormula.DefiniteTrace
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.ModelExists
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.TorsionLattices
+public import GaloisRepresentations.Existence.Shimura.IntegralModel.UniversalGraphClosure
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
+public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.AnalyticThetaFamilies
+public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.BallModel
+public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.PeriodSignatures
 
 /-!
 # Balls immerse; holomorphy, arcs and complex points of the covers

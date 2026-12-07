@@ -302,11 +302,13 @@ lemma beta_mul_realVac (x y : ι → ℂ) :
   simp only [realHeisenberg, realVac, ← exp_add]
   rw [h_exponent]
 
+omit [DecidableEq ι] in
 /-- For every real C, the function u ↦ exp(C‖u‖) exp(−|u|²/2) on ℂ^ι, with ‖u‖ the maximum norm
 and |u| the Euclidean norm, is integrable for the normalised Lebesgue measure
 `Analysis.Fock.normalizedVolume`. -/
 lemma integrable_exp_mul_realVac (C : ℝ) :
     Integrable (fun u : ι → ℂ ↦ Real.exp (C * ‖u‖) * ‖realVac u‖) (normalizedVolume ι) := by
+  let : DecidableEq ι := Classical.decEq ι
   -- The wider Gaussian `exp (-|u|² / 4)` is integrable, since its integral is not zero.
   have h_accretive : (scalar ι (4⁻¹ : ℂ)).IsAccretive := by norm_num [IsAccretive]
   have h_gauss : ∫ u : ι → ℂ, exp (-(star u ⬝ᵥ scalar ι (4⁻¹ : ℂ) *ᵥ (u - 0))) ∂normalizedVolume ι =

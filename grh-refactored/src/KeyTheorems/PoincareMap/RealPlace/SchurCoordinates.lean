@@ -4,6 +4,8 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAl
 public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm
 public import Representations.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
 public import KeyTheorems.PoincareMap.RealPlace.Average
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Unitary coordinates for the Schur representation

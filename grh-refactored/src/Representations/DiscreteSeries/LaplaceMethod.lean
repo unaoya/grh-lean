@@ -47,7 +47,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-This file is the step of Laplace's method that makes restriction periods explicitly large. Near 1 a
+Source: new. This file is the step of Laplace's method that makes restriction periods explicitly large. Near 1 a
 discrete series coefficient of U(p,q) is an explicit phase times a number close to the interval
 [0,1], up to a tenth of its size and an exponentially small error, so that the losses at the
 archimedean places are at most powers of the weights. The integral formula for coefficients,
@@ -57,7 +57,7 @@ the Gan–Gross–Prasad conjecture for U(p,q), 2017; B. Sun, Matrix coefficient
 induced representations, 2007.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace DiscreteSeries.HCParam
 end DiscreteSeries.HCParam
@@ -515,7 +515,7 @@ norm: for `J : S →* U(ζ)` with `ζ` indexed by `ι` and `β ≥ 10¹²`, the 
 at most `β ^ (16 (card ι)²)` times that of `{‖J s - 1‖ ≤ (200 β⁵)⁻¹}`. The small radius
 is the one used for the near-identity lower bound on the integrand. The assumption on `β` gives
 `3 * (200 * β ^ 5) * (β + 1) ^ 2 ≤ β ^ 8` in the covering estimate. -/
-lemma measure_large_ball_le_pow_mul_small_ball {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+lemma measure_large_ball_le_pow_mul_small_ball {ι : Type} [Fintype ι] [DecidableEq ι]
     {ζ : ι → ℤˣ} (J : S →* USign ζ) (hβ : 10 ^ 12 ≤ β) :
     ν {s : S | ‖(J s : Matrix ι ι ℂ)‖ ≤ β + 1} ≤ ENNReal.ofReal (β ^ (16 * card ι ^ 2)) *
       ν {s : S | ‖(J s : Matrix ι ι ℂ) - 1‖ ≤ (200 * β ^ 5)⁻¹} := by

@@ -32,6 +32,7 @@ end Minors
 variable {Φ n n' R : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n]
   [DecidableEq n] [Fintype n'] [DecidableEq n'] [CommRing R] {κ : Φ → ℕ → ℕ}
 
+omit [DecidableEq n'] [DecidableEq n] in
 /-- Expansion of the product of minors `P_y(z) = minorProd i' y`: the entries of row `i'` of the
 Schur matrix of the variables `z_τ` are its coefficients in the family `nablaBasis i * detPow`
 evaluated at `y`. Here `nablaBasis i` is the product of minors for the filling `i`, and `detPow` is

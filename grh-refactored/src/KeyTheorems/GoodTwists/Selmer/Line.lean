@@ -158,7 +158,6 @@ def twistedSelmer {O O' n : Type} [CommRing O]
 where `S = T.places`, and satisfy the local conditions of `T`. -/
 def divisibleSelmer {O O' n : Type} [CommRing O]
   [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [CommRing O']
-  [IsDomain O'] [IsDiscreteValuationRing O']
     [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E))
     (e : O →+* O') (ψ : Gal(Ω/E) →* O') : Submodule O' (Gal(Ω/E) → n → DivisibleQuot O') :=
   T.twistedSelmerWithCoefficients Q e ψ (DivisibleQuot O')
@@ -166,7 +165,6 @@ def divisibleSelmer {O O' n : Type} [CommRing O]
 /-- The length over `O'` of the Selmer group `Sel_Q(T ψ)` with coefficients in `Frac(O') / O'`. -/
 def divisibleLength {O O' n : Type} [CommRing O]
   [IsDomain O] [IsDiscreteValuationRing O] [PadicIntegerRing O p] [CommRing O']
-  [IsDomain O'] [IsDiscreteValuationRing O']
     [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E))
     (e : O →+* O') (ψ : Gal(Ω/E) →* O') : ℕ∞ :=
   length O' (T.divisibleSelmer Q e ψ)
@@ -216,7 +214,7 @@ open scoped Classical in
 component) and slopes `s` indexed by `ι` (second component). The ties `z(γ_w) = s • z(φ_w)` with the
 slopes of index `i`, as relations by `n × n` matrices, at the primes of `I ∪ I'` are the ties at
 the primes of `I` together with those at the primes of `I'`. -/
-lemma tieRelations_union {O n ι : Type} [CommRing O] [Fintype n] [DecidableEq n] {q : ℕ}
+lemma tieRelations_union {O n ι : Type} [CommRing O] [DecidableEq n] {q : ℕ}
     (I I' : Finset (FinPlace E)) (d : FinPlace E → AuxPrimeData E q × (ι → O)) (i : ι) :
     tieRelations (n := n) (I ∪ I') d i = tieRelations I d i ∪ tieRelations I' d i := by
   ext f
@@ -227,7 +225,7 @@ lemma tieRelations_union {O n ι : Type} [CommRing O] [Fintype n] [DecidableEq n
 specialized Selmer module modulo `p ^ M` has length at most `v(P(x))`. Its specialization
 uses `ψ_x(g) = ∏ (1 + x_j) ^ (h_j g)`, whether or not this is a character.
 The former name `BoundsSelmer` referred to this pointwise length bound. -/
-def BoundsSelmerLengthByValuation (p : ℕ) {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+def BoundsSelmerLengthByValuation (p : ℕ) {E : Type} [Field E] [EmbeddedNumberField E]
     {O n σ : Type} [CommRing O] [Fintype n] [DecidableEq n] [Fintype σ] {q : ℕ} (M : ℕ)
     (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)) (ρ : Gal(Ω/E) →* Matrix n n O)
     (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (P : MvPolynomial σ O) : Prop :=

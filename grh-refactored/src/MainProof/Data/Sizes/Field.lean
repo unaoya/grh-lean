@@ -69,7 +69,7 @@ instance :
 the number field `E = P.E D.towerExp` of the data. -/
 instance hasLogBound_f :
     HasLogBound D u D.f (11 * D.logX + if u then Real.log D.logB / 5 + P.constantBound else 0) := by
-  rw [f, P.numInfPlaces_E]
+  rw [AdmissibleData.TowerRanks.f, P.numInfPlaces_E]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
 end AdmissibleData
@@ -95,7 +95,7 @@ variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The number `f` of infinite places of the field `E` of the data is even. -/
 lemma f_even : Even D.f := by
-  rw [f, P.numInfPlaces_E, towerDeg]
+  rw [AdmissibleData.TowerRanks.f, P.numInfPlaces_E, towerDeg]
   simp [Nat.even_pow, D.towerExp_ne_zero]
 
 end AdmissibleData

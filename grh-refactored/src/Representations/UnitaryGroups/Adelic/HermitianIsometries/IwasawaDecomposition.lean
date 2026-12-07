@@ -6,6 +6,10 @@ public import Representations.UnitaryGroups.Adelic.HermitianIsometries.Landherr
 public import Foundations.LinearAlgebra.General.LinearAlgebra.PolarDecomposition
 public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Maximal compact subgroup, splittings of isotropic frames and the Iwasawa decomposition
@@ -437,12 +441,14 @@ lemma isotropicCompactOfBlocks_spec {s : n → ℤˣ} {A B : Matrix n p ℂ}
         · exact fun h ↦ absurd (Finset.mem_univ _) h
     _ = B i j := congrFun (congrFun (hg (s i)) ⟨i, rfl⟩) j
 
+omit [Fintype p] in
 /-- Witt's theorem in K = U(diag s) ∩ U(n): two frames that are orthonormal and isotropic for
 diag s differ by an element of K. -/
-lemma exists_unitary_mul_eq_of_isotropic {s : n → ℤˣ} {A B : Matrix n p ℂ} (hA : Aᴴ * A = 1)
+lemma exists_unitary_mul_eq_of_isotropic [Finite p] {s : n → ℤˣ} {A B : Matrix n p ℂ} (hA : Aᴴ * A = 1)
     (hB : Bᴴ * B = 1) (hA₀ : Aᴴ * (signMatrix s : Matrix n n ℂ) * A = 0)
     (hB₀ : Bᴴ * (signMatrix s : Matrix n n ℂ) * B = 0) :
     ∃ κ ∈ (maxCompactU s : Set (USign s)), (κ : Matrix n n ℂ) * A = B := by
+  let _ : Fintype p := Fintype.ofFinite p
   -- An isotropic subspace is the graph of an isometry between the coordinates of sign 1 and those
   -- of sign -1: the rows of either sign of such a frame have the Gram matrix ½.
   let rows (ε : ℤˣ) (X : Matrix n p ℂ) : Matrix {i : n // s i = ε} p ℂ := X.submatrix (↑) id

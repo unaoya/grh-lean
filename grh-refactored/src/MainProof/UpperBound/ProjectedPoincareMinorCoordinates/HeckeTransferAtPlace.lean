@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -52,7 +53,6 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 
 open Selmer
 
-open PoincareMap
 
 namespace AdmissibleData
 
@@ -77,7 +77,7 @@ private lemma liftWeight_balance_of_mem_image {p : ℕ} [Fact p.Prime] [PadicPla
     CyclotomicTower.Parameters.sum_weighted_inducedPlace_eq_sum_star_of_inert_of_subset_image
       (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp)))
       h_exc.chiK_eq_neg_one h_exc.odd_o₀
-      D.aPlaces (fun τ hτ ↦ by simpa [aPlaces] using hτ) h_geometry.subset_image
+      D.aPlaces (fun τ hτ ↦ by simpa [AdmissibleData.TowerRanks.aPlaces] using hτ) h_geometry.subset_image
       (D.liftWeight e) (D.offWeight + e * D.gap + D.halfGap) D.bPlaces
       (fun τ hτ ↦ D.placeClass_of_mem_bPlaces τ hτ)
       (fun τ hτ ↦ by rw [D.liftWeight_eq, D.weight_eq_ite, ite_eq_right hτ]) contribution
@@ -228,7 +228,7 @@ lemma heckeTransferCoeffAt_spec {p : ℕ} [hp : Fact p.Prime]
       D.nat_le_of_hasLogBound (A := D.ceilLogLifts p)
     have h_rank (i : ℕ) : Fintype.card (D.X (i + 1)) = Fintype.card (D.X i) + (D.t + 1) := by
       simpa only [card_X] using columnStageRank_succ D.k D.t i
-    have h_even (i : ℕ) : Even (Fintype.card (D.X i)) := by grind [card_X, n_apply]
+    have h_even (i : ℕ) : Even (Fintype.card (D.X i)) := by grind [card_X, AdmissibleData.TowerRanks.n_apply]
     have h_r (i : ℕ) : Nat.clog p D.m ≤ Fintype.card (D.X i) := by
       simpa only [card_X] using h_k.trans (le_columnStageRank D.k D.t i)
     let R (i : ℕ) :=

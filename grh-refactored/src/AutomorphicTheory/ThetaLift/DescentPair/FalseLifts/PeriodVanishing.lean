@@ -2,6 +2,9 @@ module
 
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
 public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts.KernelPeriodVanishing
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
+public import Representations.FiniteGL.Green.HallAlgebra
 
 /-!
 # Vanishing class sums against point and product forms
@@ -15,7 +18,7 @@ apply to point forms and to the second block of a divided lattice.
 Source: undetermined. The class sums use kernel period vanishing for a divided splitting.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
 
@@ -25,7 +28,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 open FiniteGL
 

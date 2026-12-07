@@ -3,6 +3,9 @@ module
 public import KeyTheorems.Exchange.SiegelWeil.Tower.ConstantTerm
 public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import KeyTheorems.Exchange.SiegelWeil.Tower.LineGaussSums
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Removing a plane: the constant term on the side of the large space
@@ -102,12 +105,15 @@ split tame character `𝔠`, the standard function `stdRowDatum σ 𝔠.semiloca
 with entries in the ring `O` of local integers. Then `f` is fixed by the integral finite points `k`
 of `U(V)` in the Weil representation twisted by `rankTwist 𝔠.character⁻¹ n` and any character
 `c`. -/
-theorem pairWeil_stdRowDatum_eq_self [Fintype b] [DecidableEq b]
+theorem pairWeil_stdRowDatum_eq_self
     {c : AutChar E} {v : PairFock E s t}
     {z : Matrix b n (LocProd 𝔠.ramifiedPlaces)} {k : Gf E r} {f : 𝒮 (W.hom V)} (σ : b ⊕ r ≃ n)
     (hz : IsIntMatrix O z) (hk : k ∈ stdLevel E r)
     (hf : localDatum W V v (stdRowDatum σ 𝔠.semilocalChar z) 𝔠.readsAt = f) :
     pairWeil W V (rankTwist 𝔠.character⁻¹ n) c (1, (k : G E t)) f = f := by
+  classical
+  let : Fintype b := Fintype.ofInjective (σ ∘ Sum.inl)
+    (σ.injective.comp Sum.inl_injective)
   -- The point `k` translates the standard function by `atPlaces _ k⁻¹` and multiplies it by a
   -- character value. The translation multiplies the function by the inverse of that value.
   subst hf
@@ -407,7 +413,7 @@ lemma integral_stdKernelForm (σ : b ⊕ r ≃ n) (y : Matrix b n (LocProd 𝔠.
 at `α α₀`, where `α₀ = scaleIdele E`, is `l β * γ` times the finite factor `lineFinFactor` shifted
 by the uniformiser `ϖ` times the kernel of `(W, V)` on the real line term at `α∞` of `k v`. Here `l`
 is `lineVacuumFactor A X`, and `γ` is the corrected local Gauss integral `lineGaussFactor`. -/
-theorem lineValue_eq_spec [Fintype b] [DecidableEq b]
+theorem lineValue_eq_spec [DecidableEq b]
     (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
       ‖lineGaussFactor A σ' σ X 𝔠.readsAt 𝔠.semilocalChar‖ ^ 2 = (∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ))⁻¹ ∧
       ∀ (v : PairFock E s' t') (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)), IsIntMatrix O y →
@@ -586,7 +592,7 @@ let `ρ` be a Haar measure on the finite ideles such that Haar measure on the id
 Tate's integral at `x` (for `β = true`) or at `1 - x` (for `β = false`) converges, and it is the
 integral of the cone kernel times `L^S(x, ν)` and explicit factors, for `ν = 𝔠.character` and
 `S = 𝔠.ramifiedPlaces`. -/
-theorem integral_zetaIntegrand_of_one_lt [Fintype b] [DecidableEq b]
+theorem integral_zetaIntegrand_of_one_lt
     (h_factor : LineValueFactors 𝔠 A X σ v y g f κ)
     (hc : ∀ a : 𝔸f E, lineFinFactor 𝔠 ϖ.val a = lineFinFactor 𝔠 1 (a * c))
     (hn : 2 ∣ card n) (hv : IsSchwartzVector v) (u : (𝔸 E)ˣ)
@@ -623,7 +629,7 @@ theorem integral_zetaIntegrand_of_one_lt [Fintype b] [DecidableEq b]
 character `𝔠 : SplitTameChar E μ` in terms of the cone kernel holds for all `x ≥ 1`, under the same
 hypotheses, if Tate's integral is continuous in its exponent: both sides are then continuous up to
 `1`. -/
-theorem integral_zetaIntegrand_of_one_le [Fintype b] [DecidableEq b]
+theorem integral_zetaIntegrand_of_one_le
     (h_factor : LineValueFactors 𝔠 A X σ v y g f κ)
     (hc : ∀ a : 𝔸f E, lineFinFactor 𝔠 ϖ.val a = lineFinFactor 𝔠 1 (a * c))
     (hn : 2 ∣ card n) (hv : IsSchwartzVector v) (u : (𝔸 E)ˣ)
@@ -705,7 +711,7 @@ with `u = 1` or `rk V = rk W`. If Tate's integral `𝒵(e + 1)` of `planeDatum �
 integral of `Θ`, converges absolutely, then the constant term along `A` at `(u, g)` of the theta
 integral of `(W', V')` on this datum is `c 𝒵(e + 1)`. -/
 theorem planeConstantTerm_eq_integral_of_test (A : W'.Splitting W Unit) (X : V'.Splitting V Unit)
-    [IsBaseAdapted A] [IsBaseAdapted X] (σ' : b ⊕ r' ≃ n') (hn : 2 ∣ card n)
+    [IsBaseAdapted A] (σ' : b ⊕ r' ≃ n') (hn : 2 ∣ card n)
     (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀) (h₀ : (∫⁻ g, f₀ g) ≠ 0)
     (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
     let c := lineStabilizerMeasureFactor X f₀
@@ -771,6 +777,7 @@ def planeZetaIntegral (σ' : b ⊕ r' ≃ n') {μ : InfinitePlace E → ℤ}
     (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (u : (𝔸 E)ˣ) (g : G E s) (x : ℝ) : ℂ :=
   c * ∫ p, zetaIntegrand 𝔠.character A X (planeDatum 𝔠 A σ' v y) g u x p ∂zetaMeasure V t'
 
+omit [Fintype b] in
 /-- Let `E` be a CM field, let `W`, `V`, `W'`, `V'` be hermitian spaces with frames indexed by `n`,
 `r`, `n'`, `r'` and signs `s`, `t`, `s'`, `t'`, let `A` and `X` split a plane off `W'` and `V'`, and
 let `σ : b ⊕ r ≃ n` and `σ' : b ⊕ r' ≃ n'` list the rows of the standard data. For a split tame
@@ -825,7 +832,7 @@ theorem zetaIntegral_spec (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2 �
   obtain ⟨hc_abs, hc⟩ := lineFinFactor_uniformizer_eq 𝔠
   let K : (𝔸 E)ˣ := shiftIdele c
   let Q : ℝ := ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ)
-  have hQ : 0 < Q := Finset.prod_pos fun w _ ↦ by simp [FinPlace.q_bounds]
+  have hQ : 0 < Q := Finset.prod_pos fun w _ ↦ by simp
   -- The Gauss sum `γ` has modulus `Q ^ (-1/2)`, and `|K| = Q |α₀|`.
   refine ⟨fun β ↦ ?_, fun v hv y hy u g hu ↦ ?_⟩
   · have h_norm : ‖γ‖ * √Q = 1 := by
@@ -874,6 +881,7 @@ def planeConstantTermFactor (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
   zetaCoefficient A X σ' σ 𝔠 c β * (ideleAbs (scaleIdele E) ^ (z + 1 : ℝ) * Q : ℝ) *
     𝔠.character.L 𝔠.ramifiedPlaces (z + 1)
 
+omit [Fintype b] in
 /-- Let `rk W = card n` be even, `e = rk V - rk W / 2`, and let `e + 1` be `z + 1` (for `β = true`)
 or `1 - (z + 1)` (for `β = false`). There are `C > 0`, independent of `𝔠`, and `γ` with
 `|γ| = C L♯(z + 1)`, where `L♯(z) = |L^S(z, ν)| ∏_{w ∈ S} q_w ^ (z - 1/2)` (`lSharp`) for
@@ -913,6 +921,7 @@ theorem planeConstantTerm_eq_thetaLarge_of_test (σ' : b ⊕ r' ≃ n') (σ : b 
     rw [h_term, hz, h_zeta_eq β (z + 1) (by simp)]
     rfl
 
+omit [Fintype b] in
 /-- One plane: let `z = rk V - rk W / 2 ≥ 0`, with `rk W = card n` even. For a Schwartz vector `v'`
 and integral `y`, the constant term along `A` of the theta integral of `(W', V')` is `γ` times the
 theta integral of `(W, V)` on `cone A X μ (z + 1) v'` and `stdRowDatum σ 𝔠.semilocalChar y`. The
@@ -937,6 +946,7 @@ theorem planeConstantTerm_eq_thetaLarge_cone_of_test (σ' : b ⊕ r' ≃ n') (σ
   simpa only [cone] using
     planeConstantTerm_eq_thetaLarge_of_test A X σ' σ hn μ true (z := z) (by simp [hz]) f₀ hf₀ h₀ h_top
 
+omit [Fintype b] in
 /-- One plane for `rk V - rk W / 2 = -z - 1 < 0`, with `rk W = card n` even: for a Schwartz vector
 `v'` and integral `y`, at `u = 1` (the case `rk V = rk W` cannot occur here), the constant term
 along `A` of the theta integral of `(W', V')` is `γ` times the theta integral of `(W, V)` on

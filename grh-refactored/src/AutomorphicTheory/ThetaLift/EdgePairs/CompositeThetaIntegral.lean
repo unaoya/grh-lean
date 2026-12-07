@@ -2,6 +2,10 @@ module
 
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
 public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation -- shake: keep
+public import AutomorphicTheory.ThetaLift.EdgePairs.DoubleLiftData
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Theta integrals for composites of two lifts
@@ -9,7 +13,7 @@ public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation -- shake: keep
 On definite unitary groups a double theta integral gives a coefficient of the composite lift.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

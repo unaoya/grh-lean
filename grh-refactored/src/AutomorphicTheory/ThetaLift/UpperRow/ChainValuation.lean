@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-! # Gauge bounds for diagonal block restrictions -/
 

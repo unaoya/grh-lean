@@ -107,7 +107,7 @@ noncomputable def ribetCocycles.graphSubrepresentation {a : O} (e : ℕ) {c : G 
 
 /-- If the Artin–Rees intersections stabilize at `k`, the graph at `k + 1` is determined
 by the matrix component and contains every prescribed pair. -/
-lemma ribetCocycles.graphSubrepresentation_spec [Finite X] [IsNoetherianRing O] {a : O}
+lemma ribetCocycles.graphSubrepresentation_spec {a : O}
     {c : G → d → QuotSpan a} (hc : c ∈ ribetCocycles u ρ a) {k : ℕ}
     (hk : let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
       ∀ n ≥ k, a ^ n • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range =

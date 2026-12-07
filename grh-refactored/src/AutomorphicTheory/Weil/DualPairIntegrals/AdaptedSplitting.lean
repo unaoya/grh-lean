@@ -2,6 +2,9 @@ module
 
 public import AutomorphicTheory.Weil.DualPairIntegrals.MixedModel
 public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Adapted splittings: hyperbolic polarisation, Hom spaces, composition and stages

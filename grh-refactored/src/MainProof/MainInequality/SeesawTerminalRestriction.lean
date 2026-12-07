@@ -78,9 +78,8 @@ lemma lastGrading_branching_spans (D : AdmissibleData P) :
     D.isBranchingMap_branching.spans
 
 /-- The CM generator used in the final restriction has nonzero image in the field. -/
-lemma piN_ne_zero (D : AdmissibleData P) : (D.piN : D.E) ≠ 0 := by
-  have h : D.piN ≠ 0 := left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _))
-  simpa using h
+lemma piN_coe_ne_zero (D : AdmissibleData P) : (D.piN : D.E) ≠ 0 := by
+  simpa using D.piN_ne_zero
 
 end AdmissibleData
 

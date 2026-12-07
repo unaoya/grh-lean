@@ -130,7 +130,7 @@ private lemma IsEdgeFamily.comp
 /-- The ranks and signs of a numbered square satisfy the dimension, signature and parity
 conditions for its two composite lifts. -/
 private lemma numberedSquareBounds
-    {I : Type} [Fintype I] [DecidableEq I] {m t r baseRank a b : ℕ}
+    {I : Type} [Fintype I] {m t r baseRank a b : ℕ}
     (number : I ≃ Fin r) (z : Bool) (ht : 0 < t) (hb : b < m)
     {sgn : ∀ i j, GridNodeIndex I t z i j → ℤˣ}
     (h_card : ∀ i j, card (GridNodeIndex I t z i j) =

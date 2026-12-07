@@ -240,9 +240,11 @@ section
 
 omit [DecidableEq n]
 
+omit [Fintype n] in
 /-- The lift of the constant function `1` is the indicator of the vectors that are integral at the
 primes dividing `𝔪`. -/
 lemma liftFn_one : 𝔪.liftFn 1 = boxIndicator n 𝔪.places := by
+  classical
   ext x
   rw [liftFn_apply, boxIndicator_apply]
   split_ifs <;> simp_all [mem_integralBox]
@@ -279,11 +281,13 @@ lemma liftFn_single (x₀ : n → Ô E) :
         (mul_mem (idem_mem_Ô _) (x₀ i).property)
     rw [liftFn_apply, dite_eq_right hx, cosetIndicator, boxIndicator_apply, ite_eq_right h_not_mem]
 
+omit [Fintype n] in
 /-- Translating a function modulo `𝔪` by the class of an integral vector `z` translates its lift
 by `z`. -/
 lemma liftFn_reduction_add (F : (n → 𝔪.ResidueRing) → ℂ) (z : n → Ô E) (x : n → 𝔸f E) :
     𝔪.liftFn (fun v : n → 𝔪.ResidueRing ↦ F (𝔪.reduction ∘ z + v)) x =
       𝔪.liftFn F ((fun i : n ↦ (z i : 𝔸f E)) + x) := by
+  classical
   have hz (i : n) : idem 𝔪.places * (z i : 𝔸f E) ∈ Ô E := mul_mem (idem_mem_Ô _) (z i).property
   by_cases hx : ∀ i : n, idem 𝔪.places * x i ∈ Ô E
   · have h_sum (i : n) : idem 𝔪.places * ((z i : 𝔸f E) + x i) ∈ Ô E := by
@@ -304,20 +308,22 @@ variable {E : Type _} [Field E] [CMType E] {n : Type _} [Fintype n] [DecidableEq
   (Ψ : (n → 𝔪.ResidueRing) → ℂ) (x : Ô E) [WeilData E]
 
 open scoped Classical in
+omit [Fintype n] [DecidableEq n] in
 /-- The lift of any function Ψ on (O_E/𝔪)^n to finite adelic vectors is Schwartz–Bruhat on the
 places dividing 𝔪: it depends only on the components at these places, it is locally constant, and
 those components stay in a compact set on its support. -/
-instance isSchwartzBruhat_liftFn : IsSchwartzBruhat 𝔪.places (𝔪.liftFn Ψ) where
-  idem_smul := by simp [← mul_assoc, idem_mul_self, mem_Ô, liftFn_apply]
-  locally_constant := by
-    -- `Ψ` is a combination of point masses, and these lift to coset functions.
+instance isSchwartzBruhat_liftFn [Finite n] : IsSchwartzBruhat 𝔪.places (𝔪.liftFn Ψ) := by
+  let : DecidableEq n := Classical.decEq n
+  let : Fintype n := Fintype.ofFinite n
+  refine ⟨?_, ?_, ?_⟩
+  · simp [← mul_assoc, idem_mul_self, mem_Ô, liftFn_apply]
+  · -- `Ψ` is a combination of point masses, and these lift to coset functions.
     rw [pi_eq_sum_univ' Ψ, map_sum]
     refine sum_induction _ _ IsLocallyConstant.add (.const 0) fun y _ ↦ ?_
     obtain ⟨x₀, rfl⟩ := 𝔪.reduction_surjective.comp_left y
     rw [map_smul, liftFn_single]
     exact (IsSchwartzBruhat.locally_constant 𝔪.places).comp (Ψ (𝔪.reduction ∘ x₀) * ·)
-  compact_support := by
-    -- The lift vanishes off the box, so the compact set of the box indicator serves.
+  · -- The lift vanishes off the box, so the compact set of the box indicator serves.
     obtain ⟨C, hC_compact, hC_mem⟩ :=
       (isSchwartzBruhat_boxIndicator (n := n) (S := 𝔪.places)).compact_support
     refine ⟨C, hC_compact, fun x hx ↦ hC_mem x ?_⟩

@@ -35,7 +35,6 @@ open GoodTwists
 
 open Exchange
 
-open PoincareMap
 
 open FiniteGL
 
@@ -47,11 +46,12 @@ open ClassField.GaloisRep Polynomial Fintype Filter
 finite family and its conjugates is an eigenform for those polynomials. -/
 private theorem isEigenform_of_hasHeckePolyAt_off_family
     {F : Type} [Field F] [CMType F] [HasPrimitiveRoot5040 F]
-    {r I M : Type} [Fintype r] [DecidableEq r] [Fintype I] (chosen : I → FinPlace F)
+    {r I M : Type} [Fintype r] [DecidableEq r] [Finite I] (chosen : I → FinPlace F)
     {f : Gf F r → M → ℂ} (hf : f ≠ 0) {Q : FinPlace F → ℂ[X]}
     (h_hecke : ∀ (v : FinPlace F) (hv : IsSplitOffLevel (Set.range chosen) v),
       HasHeckePolyAt f v hv.isSplit (Q v)) : IsEigenform f Q := by
   classical
+  let : Fintype I := Fintype.ofFinite I
   refine ⟨hf, (eventually_notMem_star_notMem 1 (Finset.image chosen ⊤)).mono ?_⟩
   exact fun v h_off h_prime ↦ ⟨_, h_hecke v ⟨isSplit_of_q_prime h_prime, by simp_all⟩⟩
 
@@ -59,8 +59,8 @@ open scoped Classical in
 /-- A nonzero vector fixed by the sum of the allowed tensor idempotents has a tuple of
 one-block local labels in that family. -/
 private lemma exists_productLabel_of_sum_tupleIdem
-    {F : Type} [Field F] [CMType F] [WeilData F]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {F : Type} [Field F] [CMType F]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     {O : DescentPair F r n} [chosenDecEq : DecidableEq O.ChosenIndex]
     {V M : Type} [AddCommGroup V] [Module ℂ V]
     (π : Representation ℂ (O.ChosenGL r) V) (L : V →ₗ[ℂ] Gf F r → M → ℂ)

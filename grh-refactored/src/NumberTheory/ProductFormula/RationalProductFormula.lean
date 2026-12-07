@@ -12,8 +12,9 @@ and nonarchimedean bounds over a finite set of primes.
 
 ## Relation to the literature
 
-Source: undetermined. A form of the product formula for rational numbers; no reference is recorded
-here.
+Source: the number-field formulas `NumberField.prod_abs_eq_one` and
+`NumberField.FinitePlace.prod_eq_inv_abs_norm` in Mathlib. The rational logarithmic
+formula below uses `Nat.prod_pow_prime_padicValNat` to express the finite sum.
 -/
 
 open MatrixAlgebra NumberFields
@@ -24,8 +25,6 @@ open MatrixAlgebra NumberFields
 open Algebra Module Real Finset Filter IntermediateField AdjoinSimple Padic PadicAlgCl
 
 namespace ProductFormula
-
-variable {c : ℝ}
 
 /-- The product formula for `ℚ`, in logarithms: `log |q| + ∑ log |q|_p = 0` (`log q` is `log |q|`
 and `log 0 = 0`), the sum taken over the primes below any bound `M` that exceeds the absolute value
@@ -84,14 +83,14 @@ private lemma norm_algebraMap_norm_gen_le {F : Type} [NormedField F] [CharZero F
 
 /-- The product formula gives a nonnegative bound for the sum of the logarithmic norm bounds
 of a nonzero complex number. The finite sum must include the given set `S` of primes. -/
-lemma nonneg_of_norm_le_of_sum_mul_log_le {H : ℂ} {α : ℝ} {e : ℕ → ℝ} (S : Finset ℕ)
+lemma nonneg_of_norm_le_of_sum_mul_log_le {c : ℝ} {H : ℂ} {α : ℝ} {β : ℕ → ℝ} (S : Finset ℕ)
     (hS : ∀ p ∈ S, p.Prime) (hH : H ≠ 0) (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ exp α)
-    (he : ∀ ι : PrimePadicIso, ‖ι.iso H‖ ≤ ((ι.prime : ℕ) : ℝ) ^ e ι.prime)
+    (hβ : ∀ ι : PrimePadicIso, ‖ι.iso H‖ ≤ ((ι.prime : ℕ) : ℝ) ^ β ι.prime)
     (h_sum : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → S ⊆ T →
-      α + ∑ p ∈ T, e p * log p ≤ c) : 0 ≤ c := by
+      α + ∑ p ∈ T, β p * log p ≤ c) : 0 ≤ c := by
   have h_padic (p : ℕ) [hp : Fact p.Prime] (ι : ℂ ≃+* PadicAlgCl p) :
-      ‖ι H‖ ≤ exp (e p * log p) := by
-    simpa [rpow_def_of_pos, hp.out.pos, mul_comm] using he ⟨⟨p, hp.out⟩, ι⟩
+      ‖ι H‖ ≤ exp (β p * log p) := by
+    simpa [rpow_def_of_pos, hp.out.pos, mul_comm] using hβ ⟨⟨p, hp.out⟩, ι⟩
   -- `H` is algebraic, because its `2`-adic size is bounded uniformly in `ι`.
   have h_alg : IsAlgebraic ℚ H := isAlgebraic_of_norm_complexToCp_le (by simpa using h_padic 2)
   have : FiniteDimensional ℚ ℚ⟮H⟯ := adjoin.finiteDimensional h_alg.isIntegral
@@ -101,7 +100,7 @@ lemma nonneg_of_norm_le_of_sum_mul_log_le {H : ℂ} {α : ℝ} {e : ℕ → ℝ}
   have h_inf : log q ≤ n * α := by
     rw [← log_abs, log_le_iff_le_exp (by simpa using hq)]
     simpa using norm_algebraMap_norm_gen_le rfl h_alg hα
-  have h_fin (p : ℕ) (hp : p.Prime) : log (padicNorm p q) ≤ n * (e p * log p) := by
+  have h_fin (p : ℕ) (hp : p.Prime) : log (padicNorm p q) ≤ n * (β p * log p) := by
     have : Fact p.Prime := ⟨hp⟩
     rw [← Padic.eq_padicNorm, log_le_iff_le_exp (norm_pos_iff.2 (Rat.cast_ne_zero.2 hq)),
       ← PadicAlgCl.norm_extends]
@@ -115,9 +114,9 @@ lemma nonneg_of_norm_le_of_sum_mul_log_le {H : ℂ} {α : ℝ} {e : ℕ → ℝ}
   refine nonneg_of_mul_nonneg_right ?_ (Nat.cast_pos.2 (finrank_pos : 0 < n))
   calc 0 = log q + ∑ p ∈ range N with p.Prime, log (padicNorm p q) :=
       (log_product_formula (by omega) (by omega)).symm
-    _ ≤ n * α + ∑ p ∈ range N with p.Prime, n * (e p * log p) :=
+    _ ≤ n * α + ∑ p ∈ range N with p.Prime, n * (β p * log p) :=
       add_le_add h_inf (sum_le_sum fun p hp ↦ h_fin p (mem_filter.1 hp).2)
-    _ = n * (α + ∑ p ∈ range N with p.Prime, e p * log p) := by rw [mul_add, mul_sum]
+    _ = n * (α + ∑ p ∈ range N with p.Prime, β p * log p) := by rw [mul_add, mul_sum]
     _ ≤ n * c := mul_le_mul_of_nonneg_left (h_sum _ (fun p hp ↦ (mem_filter.1 hp).2) hST) n.cast_nonneg
 
 

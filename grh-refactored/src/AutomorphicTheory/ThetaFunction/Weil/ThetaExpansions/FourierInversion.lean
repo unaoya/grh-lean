@@ -160,10 +160,11 @@ lemma IsThetaFunction.ratShift {Y : AddSubgroup (n → E)} (hF : IsThetaFunction
 
 /-- Let `F` be a theta function for `Y` and let `γ j` represent the classes of `𝔞₀ⁿ` modulo `Y`.
 Then the sum of the signed translates of `F` by the `-γ j` is a theta function for `𝔞₀ⁿ`. -/
-lemma IsThetaFunction.sum_signedShift [DecidableEq n]
+lemma IsThetaFunction.sum_signedShift
     {Y : AddSubgroup (n → E)} (hF : IsThetaFunction Y F)
     {Γ : Type} [Fintype Γ] {γ : Γ → n → E} (hγ : IsRepresentativeSystem γ (idealLattice E n) Y) :
     IsThetaFunction (idealLattice E n) (∑ j : Γ, signedShift (-γ j) F) := by
+  classical
   have h_periodic : ∀ x ∈ idealLattice E n, ∀ x' ∈ idealLattice E n, x - x' ∈ Y →
       signedShift (-x) F = signedShift (-x') F := fun x hx x' hx' h ↦ by
     rw [show -x = -x' + -(x - x') by abel,
@@ -211,12 +212,17 @@ end
 
 variable [DecidableEq n]
 
+section IdealLatticeQuotients
+
+omit [DecidableEq n]
+
 /-- The index of `N 𝔞₀ⁿ` in the lattice `𝔞₀ⁿ = idealLattice E n` is `N ^ (2 r)`, with `r` the number
 of elements of `InfinitePlace E × n`: the real image `realLattice E n` of `𝔞₀ⁿ` is a lattice of
 rank `2 r`. -/
 lemma relIndex_map_nsmul_idealLattice (N : ℕ) :
     ((idealLattice E n).map (nsmulAddMonoidHom N)).relIndex (idealLattice E n) =
       N ^ (2 * Fintype.card (InfinitePlace E × n)) := by
+  classical
   have h_rank : Module.finrank ℤ (realLattice E n) = 2 * Fintype.card (InfinitePlace E × n) := by
     rw [ZLattice.rank ℝ, finrank_real_of_complex, Module.finrank_fintype_fun_eq_card]
   have h_lattice : (realLattice E n).toAddSubgroup = (idealLattice E n).map realImageHom := rfl
@@ -240,27 +246,37 @@ lemma relIndex_mul_relIndex_idealLattice (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne 
     (idealLattice_le_inv_smul hδ hδ_ne), relIndex_star_smul_inv_smul hδ_ne hN,
     relIndex_map_nsmul_idealLattice]
 
+omit [Fintype n] in
 /-- For `δ` integral with `δ δ̄ = N ≠ 0`, the group `δ⁻¹ 𝔞₀ⁿ⧸𝔞₀ⁿ`, where `𝔞₀ⁿ = idealLattice E n`,
 has a finite system of representatives. -/
-lemma exists_isRepresentativeSystem_inv_smul (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0)
+lemma exists_isRepresentativeSystem_inv_smul [Finite n] (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0)
     (hN : δ * star δ = N) :
     ∃ (Y : Type) (_ : Fintype Y) (y : Y → n → E),
-      IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n) :=
-  IsRepresentativeSystem.exists_of_relIndex_ne_zero <| right_ne_zero_of_mul <|
+      IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n) := by
+  let : Fintype n := Fintype.ofFinite n
+  exact IsRepresentativeSystem.exists_of_relIndex_ne_zero <| right_ne_zero_of_mul <|
     (relIndex_mul_relIndex_idealLattice hδ hN_ne hN).trans_ne (pow_ne_zero _ hN_ne)
 
+omit [Fintype n] in
 /-- For `δ` integral with `δ δ̄ = N ≠ 0`, the group `𝔞₀ⁿ⧸δ̄ 𝔞₀ⁿ`, where `𝔞₀ⁿ = idealLattice E n`,
 has a finite system of representatives. -/
-lemma exists_isRepresentativeSystem_star_smul (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0)
+lemma exists_isRepresentativeSystem_star_smul [Finite n] (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0)
     (hN : δ * star δ = N) :
     ∃ (Γ : Type) (_ : Fintype Γ) (γ : Γ → n → E),
-      IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n) :=
-  IsRepresentativeSystem.exists_of_relIndex_ne_zero <| left_ne_zero_of_mul <|
+      IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n) := by
+  let : Fintype n := Fintype.ofFinite n
+  exact IsRepresentativeSystem.exists_of_relIndex_ne_zero <| left_ne_zero_of_mul <|
     (relIndex_mul_relIndex_idealLattice hδ hN_ne hN).trans_ne (pow_ne_zero _ hN_ne)
+
+end IdealLatticeQuotients
 
 section Inversion
 
 variable {Y Γ : Type} [Fintype Y] [Fintype Γ] {y : Y → n → E} {γ : Γ → n → E}
+
+section FiniteSums
+
+omit [DecidableEq n]
 
 open Classical in
 /-- Let `δ ≠ 0` and `𝔞₀ⁿ = idealLattice E n`. For `x` in `𝔞₀ⁿ`, the sum of the commutators
@@ -288,14 +304,16 @@ lemma sum_ratPhase_star_smul
   -- `ratPhase z x = ratPhase (-x) z`, and `𝔞₀ⁿ` is its own dual.
   simp only [ratPhase_swap x, ← mem_idealLattice_iff_ratPhase, neg_mem_iff]
 
+omit [Fintype n] in
 /-- For `δ ≠ 0` and `𝔞₀ⁿ = idealLattice E n`, there are as many classes of `δ⁻¹ 𝔞₀ⁿ` modulo `𝔞₀ⁿ`
 as of `𝔞₀ⁿ` modulo `δ̄ 𝔞₀ⁿ`, as the commutator pairing makes them dual to each other. -/
-lemma card_representatives_inv_smul_eq_card_star_smul
+lemma card_representatives_inv_smul_eq_card_star_smul [Finite n]
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
     (hδ_ne : δ ≠ 0) : Fintype.card Y = Fintype.card Γ := by
   -- Both cardinalities are the double sum of the pairing, taken in the two orders of summation.
   classical
+  let : Fintype n := Fintype.ofFinite n
   obtain ⟨i₀, hi₀ : ∀ i, y i ∈ idealLattice E n ↔ i = i₀⟩ := hy.exists_mem_iff_eq
   obtain ⟨j₀, hj₀ : ∀ j, γ j ∈ star δ • idealLattice E n ↔ j = j₀⟩ := hγ.exists_mem_iff_eq
   have h_left : ∑ j : Γ, ∑ i : Y, ratPhase (γ j) (y i) = Fintype.card Y := by
@@ -346,6 +364,9 @@ lemma IsThetaFunction.sum_ratShift_sum_signedShift
     _ = (Fintype.card Y : ℂ) • signedShift (-γ j₀) F := by
         simp [fun j ↦ sum_ratPhase_inv_smul hy hδ_ne (neg_mem (hγ.mem j)), hj₀]
     _ = (Fintype.card Y : ℂ) • F := by rw [hF.signedShift_eq _ (neg_mem ((hj₀ j₀).2 rfl))]
+
+end FiniteSums
+
 open UnitaryGroups.Space in
 /-- The Fourier coefficient of the theta function, read by evaluating the averaged translate and
 the vacuum at a reference point. -/

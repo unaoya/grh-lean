@@ -247,7 +247,7 @@ lemma norm_coeff_comp_sub_charpoly_smul_lt_one {n : Type*} [Fintype n] [Decidabl
 one, then χ(s) = ι(X₀⁻¹), where X₀ = `O.charW.frobValue r w` and ι = `ιℓ` is the fixed isomorphism
 from ℂ to ℚ̄_p. -/
 lemma normalizingAvatar_eq_of_isFrob [PadicIso p] {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type}
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
+    [Fintype r] [DecidableEq r] [Fintype n] (O : DescentPair E r n)
     {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hℓ : ↑p ∉ w.asIdeal)
     {s : Gal(Ω/E)} (hs_inv : IsFrob A w.q s⁻¹) :
     (normalizingAvatar O s).val = ιℓ (O.charW.frobValue r w)⁻¹ := by
@@ -435,7 +435,7 @@ product. For a split place w the operator `O.heckePolyOnForms` is the Hecke poly
 ∑ᵢ (−X)^i q^(i(i−1)/2) T_{w,i}, evaluated at the complex number `X`. If `Z` is stable under these
 operators for all X at all split w off the places of `O` and their conjugates, then so is its
 orthogonal complement. -/
-lemma orthogonal_mem_invtSubmodule_heckePolyOnForms {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type}
+lemma orthogonal_mem_invtSubmodule_heckePolyOnForms {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] {r n : Type}
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     {Z : Submodule ℂ O.FormV}
     (hZ_stable : ∀ (w : FinPlace E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ),
@@ -458,7 +458,7 @@ V = `stdSpace E n`. Let `Z` be stable under the Hecke polynomial operators `O.he
 evaluated at any complex X, at all split places off the places of `O` and their conjugates. If every
 form of `Z` that, viewed as a smooth form on V, is nonzero and lies in an isotypic space lies in
 `N`, then `Z ≤ N`. -/
-lemma le_of_isotypic_mem {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type} [Fintype r] [DecidableEq r]
+lemma le_of_isotypic_mem {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] {r n : Type} [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] {O : DescentPair E r n} {Z N : Submodule ℂ O.FormV}
     (hZ_stable : ∀ (w : FinPlace E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ),
       Z ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule)

@@ -1,9 +1,9 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.SchurBound
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 public import KeyTheorems.PoincareMap.RealPlace.Average
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Bessel systems of discrete series type
@@ -17,7 +17,7 @@ coordinates and the integral that produces its full Bessel function.
 Source: new. Bessel systems of discrete series type, defined for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

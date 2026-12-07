@@ -39,7 +39,7 @@ coefficient of the lowest `K`-type of a discrete series
 (defined in `Lib.DiscreteSeries.FlenstedJensen.Defs`).
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -252,7 +252,7 @@ lemma norm_onBlock_gram_sub_one_le (e : X ⊕ Fin M ≃ n) (hε : ∀ x : X, ε 
 then `u`, extended by `1` on the coordinates from `Y`, is an element `s` of `USign ε`: `s -
 1 = inclMatrix ℂ (f ∘ .inl) * (u - 1) * (inclMatrix ℂ (f ∘ .inl))ᴴ`. Here `inclMatrix ℂ (f ∘ .inl)`
 is the matrix of the inclusion of `X` in `n`. -/
-lemma positiveExtension_preserves {u : Matrix X X ℂ} {Y : Type} [Fintype Y]
+lemma positiveExtension_preserves {u : Matrix X X ℂ} {Y : Type}
     (f : X ⊕ Y ≃ n) (hε : ∀ x : X, ε (f (.inl x)) = 1) (hu : uᴴ * u = 1) :
     let Q := inclMatrix ℂ (f ∘ .inl)
     (1 + Q * (u - 1) * Qᴴ)ᴴ * signMatrix ε * (1 + Q * (u - 1) * Qᴴ) = signMatrix ε := by
@@ -275,14 +275,14 @@ lemma positiveExtension_preserves {u : Matrix X X ℂ} {Y : Type} [Fintype Y]
 
 /-- Extend `u` by the identity outside the positive block: the full matrix is
 `1 + Q * (u - 1) * Qᴴ`, where `Q = inclMatrix ℂ (f ∘ Sum.inl)`. -/
-noncomputable def extendPositiveUnitary {u : Matrix X X ℂ} {Y : Type} [Fintype Y]
+noncomputable def extendPositiveUnitary {u : Matrix X X ℂ} {Y : Type}
     (f : X ⊕ Y ≃ n) (hε : ∀ x : X, ε (f (.inl x)) = 1) (hu : uᴴ * u = 1) : USign ε :=
   let Q := inclMatrix ℂ (f ∘ .inl)
   U.of IsHermitianInvolution.isUnit (1 + Q * (u - 1) * Qᴴ) (positiveExtension_preserves f hε hu)
 
 /-- Subtracting the identity from `extendPositiveUnitary f hε hu` gives `Q * (u - 1) * Qᴴ`
 for the inclusion matrix `Q = inclMatrix ℂ (f ∘ Sum.inl)`. -/
-lemma extendPositiveUnitary_spec {u : Matrix X X ℂ} {Y : Type} [Fintype Y]
+lemma extendPositiveUnitary_spec {u : Matrix X X ℂ} {Y : Type}
     (f : X ⊕ Y ≃ n) (hε : ∀ x : X, ε (f (.inl x)) = 1) (hu : uᴴ * u = 1) :
     let s := extendPositiveUnitary f hε hu
     (s : Matrix n n ℂ) - 1 =

@@ -2,8 +2,10 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BlockPeriods
 public import AutomorphicTheory.AutomorphicForm.GLn.Dual
+public import AutomorphicTheory.AutomorphicForm.GLn.MixedCartanProduct
 public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Branching pairings for interlacing weights
@@ -48,8 +50,8 @@ of the weight `(κ₀, e₀)` of `GL n`, where `#n' = #n + 1`. If `l` and `l'` i
 highest weights interlace: entry `q` of the highest weight of `(κ₀, e₀)` lies between the entries
 `q + 1` and `q` of that of `(κ, e)`. An entry is the exponent of the determinant plus a row length
 `diagramWeight`. -/
-lemma add_diagramWeight_mem_Icc_of_interlace {n n' : Type} [DecidableEq Φ] [Fintype n]
-    [DecidableEq n] [Fintype n'] [DecidableEq n'] {l : Φ → n → ℤ} {l' : Φ → n' → ℤ}
+lemma add_diagramWeight_mem_Icc_of_interlace {n n' : Type} [Fintype n]
+    [Fintype n'] {l : Φ → n → ℤ} {l' : Φ → n' → ℤ}
     (hn : card n' = card n + 1) (hl' : IsHCParam κ e l') (hl : IsHCParam κ₀ e₀ l)
     (h_interlace : ∀ (w : Φ) (x : ℤ),
       (#{j : n' | x < l' w j} - #{i : n | x < l w i} : ℤ) ∈ Icc 0 1)
@@ -57,6 +59,7 @@ lemma add_diagramWeight_mem_Icc_of_interlace {n n' : Type} [DecidableEq Φ] [Fin
     (e₀ w + diagramWeight (fun _ : Φ ↦ card n) κ₀ (w, q) : ℤ) ∈
       Icc (e w + diagramWeight (fun _ : Φ ↦ card n') κ (w, q + 1) : ℤ)
         (e w + diagramWeight (fun _ : Φ ↦ card n') κ (w, q)) := by
+  classical
   -- Take the index `i` at position `q` of `l w` and `j`, `j'` at positions `q`, `q + 1` of `l' w`.
   refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
   refine (Fintype.truncEquivFin n').induction_on fun order' ↦ ?_
@@ -194,7 +197,7 @@ def branchingLineExponent (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePl
     (τ, 0) + e τ
 
 /-- The branching map for the columns obtained by interlacing with the smaller parameter. -/
-noncomputable def parameterBranchingMatrix [DecidableEq n] [DecidableEq n']
+noncomputable def parameterBranchingMatrix [DecidableEq n]
     (σ : n ⊕ Unit ≃ n') (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ)
     (l : InfinitePlace E → n → ℤ) : Matrix (WeylIndex n (regularParameterColumns l))
       (WeylIndex n' κ) ℤ :=
@@ -207,7 +210,7 @@ lemma isHCParam_regularParameter_of_neg {l : InfinitePlace E → n → ℤ}
   weightsOfRegularParameter_spec fun w ↦ by simpa using (hl.hasGap w 0).neg
 
 /-- The normalized integer branching pairing is the duality matrix times the branching map. -/
-noncomputable def branchingPairingMatrix [DecidableEq n] [DecidableEq n'] [Nonempty n]
+noncomputable def branchingPairingMatrix [DecidableEq n]
     (σ : n ⊕ Unit ≃ n') (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ)
     {l : InfinitePlace E → n → ℤ} (hl : IsHCParam κ' e' (-l)) :
     Matrix (WeylIndex n κ') (WeylIndex n' κ) ℤ :=
@@ -215,14 +218,14 @@ noncomputable def branchingPairingMatrix [DecidableEq n] [DecidableEq n'] [Nonem
 
 /-- The bilinear pairing of the two Weyl coordinate spaces defined by the normalized
 integer branching matrix. -/
-abbrev branchingPairingBilin [DecidableEq n] [DecidableEq n'] [Nonempty n]
+abbrev branchingPairingBilin [DecidableEq n]
     (σ : n ⊕ Unit ≃ n') (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ)
     {l : InfinitePlace E → n → ℤ} (hl : IsHCParam κ' e' (-l)) :
     (WeylIndex n κ' → ℂ) →ₗ[ℂ] (WeylIndex n' κ → ℂ) →ₗ[ℂ] ℂ :=
   (dotProductBilin ℂ ℂ).compl₂ ((branchingPairingMatrix σ κ e hl).map (↑)).mulVecLin
 
 /-- Average the translated highest-weight functional against the explicit branching map. -/
-noncomputable def branchingPairingPeriodFactor [DecidableEq n] [DecidableEq n'] [Nonempty n]
+noncomputable def branchingPairingPeriodFactor [DecidableEq n] [DecidableEq n']
     (σ : n ⊕ Unit ≃ n') (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ)
     (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ)
     (g : GInf E (1 : n' → ℤˣ)) : ℂ :=

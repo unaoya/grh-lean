@@ -52,7 +52,7 @@ Notions from other files:
 See `UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace UnitaryGroups.Grading
 end UnitaryGroups.Grading
@@ -188,18 +188,20 @@ lemma _root_.UnitaryGroups.Grading.lineIdele_inv_mul_stringSum_mem_iff
     field_simp
   simp only [mem_Ô, h_cancel]
 
-omit [DecidableEq ι] in
+omit [Fintype X] [DecidableEq ι] in
 /-- The coordinates with index in `X ⊕ Unit` of a combination of the vectors of
 `AutomorphicForm.gradedLatticeBasis`: only the last one is rescaled, by `π̄⁻¹`, and only for odd `s`. -/
 lemma gradedLatticeBasis_mulVec_apply_inl (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (c : ι → 𝔸f E)
     (i : X ⊕ Unit) :
     (gradedLatticeBasis e a π u *ᵥ c) (e (.inl i)) =
       (if Odd s ∧ i = .inr () then (star π)⁻¹.val else 1) * c (e (.inl i)) := by
+  let : Fintype X := Fintype.ofInjective (e ∘ Sum.inl ∘ Sum.inl)
+    (e.injective.comp (Sum.inl_injective.comp Sum.inl_injective))
   rw [gradedLatticeBasis]
   by_cases hs : Odd s <;> cases i <;>
     simp [hs, submatrix_mulVec_equiv, fromBlocks_mulVec, mulVec_diagonal]
 
-omit [DecidableEq ι] in
+omit [Fintype X] [DecidableEq ι] in
 /-- The string coordinates of a combination of the vectors of `AutomorphicForm.gradedLatticeBasis`: the
 coordinate of `gradedLatticeBasis e a π u *ᵥ c` at the string vector `b` is `lineIdele a u b` times
 the coefficient `c` at `b`. For the middle vector, with `b = b.rev`, there is an added term:
@@ -208,6 +210,8 @@ lemma gradedLatticeBasis_mulVec_apply_inr (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (c
     (gradedLatticeBasis e a π u *ᵥ c) (e (.inr b)) =
       (if b = b.rev then u.val * (star π * π)⁻¹.val else 0) * c (e (.inl (.inr ()))) +
         (lineIdele a u b).val * c (e (.inr b)) := by
+  let : Fintype X := Fintype.ofInjective (e ∘ Sum.inl ∘ Sum.inl)
+    (e.injective.comp (Sum.inl_injective.comp Sum.inl_injective))
   simp [gradedLatticeBasis, lineIdele, mulVec, dotProduct, ← e.sum_comp, diagonal_apply,
     apply_ite Units.val]
 
@@ -221,7 +225,7 @@ def gradedBasisCoords (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (a π : (𝔸f E)ˣ) (
   | .inl (.inr _) => (if Odd s then star π.val else 1) * y₀
   | .inr b => (lineIdele a u b)⁻¹.val * y (e (.inr b)) - (if b = b.rev then π⁻¹.val * y₀ else 0)
 
-omit [DecidableEq ι] in
+omit [Fintype X] [DecidableEq ι] in
 /-- If `gradedLatticeBasis e a π u *ᵥ c = y`, then `gradedBasisCoords e a π u y = c`. -/
 lemma gradedBasisCoords_eq_of_mulVec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {y c : ι → 𝔸f E}
     (hc : gradedLatticeBasis e a π u *ᵥ c = y) : gradedBasisCoords e a π u y = c := by
@@ -401,6 +405,7 @@ lemma mem_latticePlus_iff {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
     obtain ⟨i | b, rfl⟩ := Y.indexEquiv.surjective i <;>
       simp [z, stringProj_apply_inl, stringProj_apply_inr, hy_zero]
 
+omit [Fintype X] in
 /-- The grading `Y` of the hermitian space `V` has a string of `s` basis vectors; `𝔢 ^ i` is a
 multiple of the string vector `i` by an element of `E` and has grade `s - 1 - 2 i`, and `N` is the
 element of `E` in the Gram matrix. Let the lattice `Λ = V.lattice 1` have the standard basis of
@@ -420,6 +425,7 @@ lemma stringSum_mem_latticeMinus_iff (hL : Y.SpansLattice a π (divStar a ^ ((s 
   refine forall_congr' fun b ↦ ?_
   simpa only [one_mul] using lineIdele_inv_mul_stringSum_mem_iff hc 1 t b
 
+omit [Fintype X] in
 /-- The grading `Y` of the hermitian space `V` has a string of `s` basis vectors; `𝔢 ^ i` is a
 multiple of the string vector `i` by an element of `E` and has grade `s - 1 - 2 i`. Let the lattice
 `Λ = V.lattice 1` have the standard basis of `gradedLatticeBasis` for the ideles `a`, `π` and the
@@ -445,6 +451,7 @@ lemma stringSum_mem_latticePlus_iff (hL : Y.SpansLattice a π (divStar a ^ ((s +
     grind [eq_rev_iff]
   rw [lineIdele_inv_mul_stringSum_mem_iff hc, h_factor]
 
+omit [Fintype X] [Fintype X'] in
 /-- `sh Λ⁺ = a Λ'⁻`: let `Y`, `Y'` be gradings of the hermitian spaces `V`, `V'` with strings of
 `s`, `s - 1` basis vectors and the same constant `genericConst`, which has the valuations of `a ā`.
 Let `N = π π̄` be split and squarefree, with `P` the places where `π` is a uniformiser. Suppose
@@ -461,6 +468,10 @@ lemma map_stringMapFin_latticePlus (hL : Y.SpansLattice a π (divStar a ^ ((s + 
       ((a.val * star a.val) w)) :
     (Y.latticePlus 1).map ((Y.stringMapFin Y').restrictScalars (Ô E)) =
       a.val • Y'.latticeMinus 1 := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp (Sum.inl_injective.comp Sum.inl_injective))
+  let : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl ∘ Sum.inl)
+    (Y'.indexEquiv.injective.comp (Sum.inl_injective.comp Sum.inl_injective))
   -- On the line of `𝔢 ^ i` with `i < s - 1` the conditions for `Λ⁺` and for `a Λ'⁻` are the same.
   have h_line (i : ℕ) (hi : i < s - 1) (x : 𝔸f E) :
       (if 2 * i + 1 < s then 1 else algebraMap E (𝔸f E) N) *

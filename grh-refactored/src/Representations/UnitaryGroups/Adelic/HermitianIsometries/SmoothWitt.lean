@@ -22,12 +22,11 @@ Known result: Witt's extension theorem for hermitian forms, here in a smooth loc
 isotropic vectors. See also `Lib.Adelic.Witt.IwasawaDecomposition`.
 -/
 
-open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+open Analysis FormalSeries MatrixAlgebra UnitaryGroups
 
 @[expose] public section
 
 namespace UnitaryGroups.Exchange
-open NumberFields.Exchange
 
 open Matrix ContDiff Norms.Elementwise Filter
 

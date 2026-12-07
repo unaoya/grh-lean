@@ -39,7 +39,7 @@ Known result: Smoothness and Schur's orthogonality relations for vectors of a di
 representation (Harish-Chandra).
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 namespace DiscreteSeries.HCParam
 end DiscreteSeries.HCParam

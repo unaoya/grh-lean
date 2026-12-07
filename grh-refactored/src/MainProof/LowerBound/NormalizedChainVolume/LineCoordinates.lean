@@ -71,7 +71,7 @@ lemma posRank_lt_card_firstFactorIndex (j : D.LiftIndex) :
   have h_stage := j.property.2
   rw [Exchange.card_firstFactorIndex h_stage, D.card_rowIndex]
   have hk := D.k_le_r
-  unfold AdmissibleData.posRank DiscreteSeries.positiveRankAt
+  unfold AdmissibleData.TowerRanks.posRank DiscreteSeries.positiveRankAt
   omega
 
 /-- The cardinality of `Exchange.DetIndex` with columns `(untwistedDescentPair j).colsPlus τ`
@@ -96,10 +96,10 @@ lemma card_detIndex_le (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E) :
   calc
     liftWeightAt (D.natB + D.offWeight) D.halfGap D.m =
         D.natB + D.offWeight + D.halfGap + D.m * D.gap := by
-      simp only [liftWeightAt, shiftedWeightAt, AdmissibleData.gap]
+      simp only [liftWeightAt, shiftedWeightAt, AdmissibleData.TowerRanks.gap]
       ring
     _ ≤ _ := by
-      have h_half : D.halfGap ≤ D.gap := by unfold AdmissibleData.gap; omega
+      have h_half : D.halfGap ≤ D.gap := by unfold AdmissibleData.TowerRanks.gap; omega
       omega
 
 end LineCoordinates

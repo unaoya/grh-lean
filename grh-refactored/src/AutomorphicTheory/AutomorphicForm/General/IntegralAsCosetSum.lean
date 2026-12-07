@@ -354,6 +354,7 @@ lemma lintegral_besselGroup_cutoff_mul {β : G E ε → ENNReal} (hβ_meas : Mea
       refine lintegral_congr fun u ↦ ?_
       rw [lintegral_mul_const _ (by fun_prop), hβ, one_mul]
 
+omit [Fintype X] in
 /-- Let `Y` be a grading of the hermitian space `V`, `Y.besselGroup` its Bessel subgroup of the
 adelic unitary group `G E ε = GInf E ε × Gf E ι`, and `Y.ratBessel` the rational points of that
 subgroup. Let `w` be a measurable weight on `G E ε` such that the integral of `r ↦ w (r * t)` over
@@ -369,6 +370,8 @@ lemma integral_quotMeasure_eq_integral_withDensity {w : G E ε → ENNReal} (hw 
     (hf_int : Integrable f Y.ratBessel.quotMeasure) (hf_supp : ∀ g : G E ε, g ∉ U → f g = 0) :
     ∫ g : G E ε, f g ∂Y.ratBessel.quotMeasure =
       ∫ t : G E ε, ∫ r : Y.besselGroup, f (r * t) ∂Y.besselMeasure ∂volume.withDensity w := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- The map `(t, r) ↦ r * t` carries the weighted measure times Haar measure to the measure on `U`.
   have h_push : MeasurePreserving (fun p : G E ε × Y.besselGroup ↦ (p.2 : G E ε) * p.1)
       ((volume.withDensity w).prod haar) (volume.restrict U) := by
@@ -407,6 +410,7 @@ noncomputable def _root_.UnitaryGroups.Grading.cutIntegral (Y : Grading V N X s)
   ∫ g, a g ∂volume.withDensity (fun g ↦ ∫⁻ u : Y.besselFin, β (g, u) ∂Y.cutHaar A)
 
 open UnitaryGroups.Grading in
+omit [Fintype X] in
 /-- Let `Y` be a grading of the hermitian space `V`, with Bessel subgroup `Y.besselGroup` of
 `G E ε`, finite part `Y.besselFin` and rational points `Y.ratBessel`. Given a level `A` and a
 function `a` on `GInf E ε`, there is a constant `κ` with the following property. For every level

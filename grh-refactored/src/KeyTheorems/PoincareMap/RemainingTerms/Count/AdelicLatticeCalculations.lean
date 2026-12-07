@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.TermAndPairLattices
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Matrices and lattice indices over the finite adeles
@@ -54,7 +55,7 @@ noncomputable def rationalKernelCoefficients {p ι : Type} {k : ℕ}
 /-- A linear system `M w = T` over `E` that has a solution `s` over the finite adeles
 (`finAdeleMatrix` reads a rational matrix there) has rational solutions near `s`: every open set
 that contains `s` contains one. -/
-lemma exists_rationalSolutionNear {m n ι : Type} [Fintype m] [Fintype n] {k : ℕ}
+lemma exists_rationalSolutionNear {m n ι : Type} [Finite m] [Fintype n] {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     {M : Matrix m n E}
     {T : Matrix m ι E} {U : Set (Matrix n ι (𝔸f E))} (hU : IsOpen U) {s : Matrix n ι (𝔸f E)}
@@ -63,6 +64,7 @@ lemma exists_rationalSolutionNear {m n ι : Type} [Fintype m] [Fintype n] {k : �
   -- Take a basis `y` of the kernel of `M` and write `1 = y e + b M`. The solutions are the matrices
   -- `y t + b T`, and `t` can be approximated by a rational matrix.
   classical
+  let : Fintype m := Fintype.ofFinite m
   let d : ℕ := finrank E M.mulVecLin.ker
   let y : Matrix n (Fin d) E := subspaceColumnBasis M.mulVecLin.ker
   have hy : colSpan y = M.mulVecLin.ker := (subspaceColumnBasis_spec M.mulVecLin.ker).2
@@ -157,7 +159,7 @@ basis `B = y a`, where `Bᴴ B` is integral. The rows of the products of `B` wit
 are the integral combinations of the rows of `Bᴴ B`. Their index among all integral rows, that is
 the index of `L` in its dual lattice, is the square of `discriminant r L`, which is by definition
 the square root of the generalised index of the Gram determinant `det (Bᴴ B)`. -/
-lemma submoduleIndex_colLattice_gram_transpose {κ : Type} [Fintype κ] [DecidableEq κ] {r : ℕ}
+lemma submoduleIndex_colLattice_gram_transpose {κ : Type} [Fintype κ] {r : ℕ}
     {y : Matrix κ (Fin r) E} (hy : HasLeftInv y) (a : GL (Fin r) (𝔸f E))
     (h_int : IsIntMatrix (Ô E) ((finAdeleMatrix y * a.val)ᴴ * (finAdeleMatrix y * a.val))) :
     (submoduleIndex (colLattice (Ô E) ((finAdeleMatrix y * a.val)ᴴ * (finAdeleMatrix y * a.val))ᵀ)

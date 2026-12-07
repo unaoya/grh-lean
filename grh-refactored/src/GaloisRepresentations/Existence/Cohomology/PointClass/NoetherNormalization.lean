@@ -4,6 +4,9 @@ public import Foundations.PowerSeries.General.Algebra.MultivariatePolynomials
 public import GaloisRepresentations.Existence.General.Geometry.PointsOfProperSchemes
 public import GaloisRepresentations.Existence.General.Geometry.ProjectiveSpace
 public import GaloisRepresentations.Existence.PadicComparison.Descent.TestCategory
+public import GaloisRepresentations.Existence.General.Geometry.LineBundleFrameDescent
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Projective Noether normalisation and homogeneous coordinates of embedded points
@@ -338,10 +341,11 @@ lemma exists_isNoetherNormalization [CharZero k] [Finite ι] (hg : g ≠ 0) :
 /-- Let `A` be the ring of invariants of the finite group of `A`-automorphisms of `B`. Two maps
 of `k`-algebras from `B` to a field (`k` of characteristic zero) that agree on `A` differ by such an
 automorphism. -/
-lemma exists_algEquiv_of_comp_eq [CharZero k] [Algebra A B] [IsScalarTower k A B] [Fintype Gal(B/A)]
+lemma exists_algEquiv_of_comp_eq [CharZero k] [Algebra A B] [IsScalarTower k A B] [Finite Gal(B/A)]
     (hinv : Algebra.IsInvariant A B Gal(B/A)) {χ ψ : B →ₐ[k] L}
     (h_agree : χ.comp (toAlgHom k A B) = ψ.comp (toAlgHom k A B)) :
     ∃ τ : Gal(B/A), ∀ a : B, ψ a = χ (τ a) := by
+  let _ : Fintype Gal(B/A) := Fintype.ofFinite _
   -- A vector space over the infinite field `k` is not a finite union of proper subspaces, so it
   -- is enough to find, for each `a`, some `τ` with `ψ a = χ (τ a)`.
   suffices hcover : ∀ a : B, ∃ τ : Gal(B/A), ψ a = χ (τ a) by

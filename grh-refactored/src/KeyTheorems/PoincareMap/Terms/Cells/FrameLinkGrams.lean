@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cells.Link
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Gram forms and lattice coordinates for a frame link
@@ -119,7 +120,7 @@ lemma gram_linkMatrix_mul {S : BesselSeriesData E 𝔰} {γ γ' : S.G E} {t : Ma
 the pairs of middle coordinates (those in `X₀ ⊕ E z`) of `t` and `γ⁻¹ t`, for `t` orthogonal to `A`
 and `γ A`. Two matrices `v`, `u` with columns in the link are orthogonal for the form
 `S.linkForm = diag(T, -T)`, where `T = S.ratMiddle E` is the Gram matrix of `X₀ ⊕ E z`. -/
-lemma gram_linkForm_eq_zero_of_le_link [Fintype τ] [DecidableEq τ] {S : BesselSeriesData E 𝔰} {γ : S.G E}
+lemma gram_linkForm_eq_zero_of_le_link [Fintype τ] {S : BesselSeriesData E 𝔰} {γ : S.G E}
     {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E} [Fintype σ]
     {u : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) σ E}
     (hv : colSpan v ≤ link γ) (hu : colSpan u ≤ link γ) : vᴴ * S.linkForm * u = 0 := by
@@ -321,8 +322,8 @@ coordinates to those of the lattice of `c`. In these the form has the Gram matri
 for the columns with the indices `g` of `framePair k = (f | k f)`. Then
 `F_g(k)ᴴ J (C t) = F_g(γ)ᴴ J₀ t` as finite adelic matrices, for every rational matrix `t` with rows
 indexed by the basis `e₁, …, e_ϱ, x_i, z, e*₁, …, e*_ϱ`. -/
-lemma framePair_translateByClassReps_mul_classCoord {S : BesselSeriesData E 𝔰} {ι ρ : Type} [Fintype ι]
-    [Fintype ρ] (c c' : S.Classes) (γ : S.G E) (g : ι → Fin (𝔰.ϱ + 1) ⊕ Fin (𝔰.ϱ + 1))
+lemma framePair_translateByClassReps_mul_classCoord {S : BesselSeriesData E 𝔰} {ι ρ : Type}
+    (c c' : S.Classes) (γ : S.G E) (g : ι → Fin (𝔰.ϱ + 1) ⊕ Fin (𝔰.ϱ + 1))
     (t : Matrix 𝔰.BesselIndex ρ E) :
     ((framePair (S.translateByClassReps c c' γ)).submatrix id g)ᴴ *
       (S.latticeMiddle (𝔸f E)).splitGram *

@@ -8,7 +8,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 Block matrix identities and the action of chosen general-linear representatives on triangular data.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -17,7 +17,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -38,9 +37,10 @@ lemma inclMatrix_apply_of_notMem_range {a : n} (ha : a ∉ Set.range ι) (b : r)
 variable [Fintype n]
 
 /-- If `tᵀ e = e sᵀ` for `e = inclMatrix R ι = (1, 0)ᵀ`, the first block of `t` is `s`. -/
-lemma submatrix_eq_of_transpose_mul_inclMatrix [DecidableEq r]
+lemma submatrix_eq_of_transpose_mul_inclMatrix
     {ι : r ↪ n} {t : Matrix n n R} {s : Matrix r r R}
     (hts : tᵀ * inclMatrix R ι = inclMatrix R ι * sᵀ) : t.submatrix ι ι = s := by
+  classical
   have h_block : (tᵀ * inclMatrix R ι).submatrix ι id = sᵀ := by
     simp [hts, ← inclMatrix_transpose_mul, ← Matrix.mul_assoc]
   exact transpose_injective (by simpa [mul_inclMatrix] using h_block)

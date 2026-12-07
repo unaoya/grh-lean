@@ -693,6 +693,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
   {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
   {O : DescentPair E r n} {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
 
+omit [WeilData E] in
 open scoped Classical in
 /-- The idempotent `typeProjection O c`, by which the tuple of labels `c` acts on the forms on the
 space `V` of the descent pair `O`, is self-adjoint. -/

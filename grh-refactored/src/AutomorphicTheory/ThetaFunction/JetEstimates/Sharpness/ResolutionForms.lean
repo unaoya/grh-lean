@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.ThetaProducts.Resolution
 public import AutomorphicTheory.ThetaFunction.LeastValuation
 public import AutomorphicTheory.ThetaFunction.Bridge.Scale -- shake: keep
@@ -175,9 +176,11 @@ lemma leastValLE_six_zero_of_inert {w : J → P.E s} {c : J → ℕ}
     P.cmCurve.LeastValLE (p := p) (P.resolutionForms s w) c 6 ν 0 := by
   have h_nonsplit : chiK P.d p ≠ 1 := by norm_num [h_inert]
   -- `∑ c_i τ(u_i) 𝔰 u_i† z = 𝔰 z_τ`, with integral coefficients `c_i τ(u_i)`
-  let a (x : P.Φ s × Unit) (i : J) : valRingCp p :=
+  let a (x : P.Φ s × Unit) (i : J) : PadicComplexInt p :=
     c i * ⟨ιₚ (NumberFields.Φ x.1 (divPiMBarVectors piBar w i x.2)),
-    (hlevel.isIntegralAbove_divPiMBarVectors hw h_nonsplit i x.2).norm_le_one (ιₚ.comp (NumberFields.Φ x.1))⟩
+      PadicComplexInt.mem_iff_norm_le_one.mpr
+        ((hlevel.isIntegralAbove_divPiMBarVectors hw h_nonsplit i x.2).norm_le_one
+          (ιₚ.comp (NumberFields.Φ x.1)))⟩
   refine P.cmCurve.leastValLE_zero_of_span c (hlevel.norm_taylorScale h_nonsplit) (a := a)
     (fun x y ↦ ?_) ν
   calc ∑ i, (a x i : ℂ_[p]) * P.resolutionForms s w i y
@@ -190,10 +193,10 @@ lemma leastValLE_six_zero_of_inert {w : J → P.E s} {c : J → ℕ}
 /-- At an inert prime the theta product of the frame has the coupling normal form, with unit coefficients at each odd exponent. -/
 lemma hasNormalForm_resolutionForms_atRoot {w : J → P.E s} {c : J → ℕ}
     (hw : IsTightFrame w c M) (h_inert : chiK P.d p = -1) {ϖ : ℂ_[p]}
-    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
     let hp : chiK P.d p ≠ 1 := by norm_num [h_inert]
     let hϖ := (P.cmCurve.scaledFormalSeries_spec h_root).1
-    let scale : valRingCp p := ⟨taylorScaleAt s piBar, (hlevel.norm_taylorScale hp).le⟩
+    let scale : PadicComplexInt p := ⟨taylorScaleAt s piBar, PadicComplexInt.mem_iff_norm_le_one.mpr ((hlevel.norm_taylorScale hp).le)⟩
     let lam (e j : ℕ) := scale ^ ((p ^ e + 1) * p ^ j) * P.cmCurve.exponentCouplingCoefficient hp hϖ e j
     ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
       (∀ e : ℕ, Odd e → IsUnit (lam e 0)) ∧
@@ -208,7 +211,7 @@ lemma hasNormalForm_resolutionForms_atRoot {w : J → P.E s} {c : J → ℕ}
       (hlevel.isResolution_divPiMBarVectors hw)
       (hlevel.isIntegralAbove_divPiMBarVectors hw h_nonsplit) 1 (one_mem _)
   -- the scale `𝔰` is a unit, so it keeps the `λ_(e 0)` units
-  let 𝔰 : valRingCp p := ⟨taylorScaleAt s piBar, (hlevel.norm_taylorScale h_nonsplit).le⟩
+  let 𝔰 : PadicComplexInt p := ⟨taylorScaleAt s piBar, PadicComplexInt.mem_iff_norm_le_one.mpr ((hlevel.norm_taylorScale h_nonsplit).le)⟩
   have h𝔰 : IsUnit 𝔰 := isUnit_integer_iff_norm_eq_one.2 (hlevel.norm_taylorScale h_nonsplit)
   refine ⟨hϖ, fun e he ↦ (h𝔰.pow _).mul (h_lam_unit h_inert e he), ?_⟩
   rw [hlevel.resolutionForms_eq_smul, CMLattice.thetaProd_smul]

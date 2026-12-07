@@ -3,6 +3,9 @@ module
 public import Foundations.PowerSeries.General.Algebra.MultivariatePolynomials
 public import GaloisRepresentations.Existence.General.Geometry.ProjectiveSpace
 public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Absolute Frobenius, Serre's theorem on sections of powers, and projective embeddings

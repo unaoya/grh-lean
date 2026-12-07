@@ -6,10 +6,11 @@ public import AutomorphicTheory.ThetaLift.Divisibility.OrdinaryPrimeChainGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeNotation
 public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-! # Gauge bounds for marked chains from neighboring data -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ open scoped Classical in
 /-- Transfer the ordered split Hecke product through every lift of a jointly invariant chain.
 The initial gauge is multiplied by the neighbor cost and the net scaling cost of each step. -/
 private lemma gaugeLe_weightedChainSum_scaledSplitHeckeAtLevelProduct_pow
-    {E : Type} [Field E] [CMType E] [WeilData E]
+    {E : Type} [Field E] [CMType E]
     {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
     [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
@@ -114,7 +115,7 @@ lemma gaugeLe_weightedChainSum_markedHeckeProduct_pow_of_neighbors
     (h_scaling : ∀ j,
       (∑ τ ∈ placesInducingAt (p := p) Λ, (heightOneColumns κ (Fintype.card (n (j + 1))) τ : ℝ)) =
         ∑ l ∈ Λ.attach, (scaling l : ℝ)) :
-    let ker (j : ℕ) := thetaKernel (hκ j) (c * P.jetScale s) (ha j) (hb j) (K j)
+    let ker (j : ℕ) := P.normalizedThetaKernel (hκ j) c (ha j) (hb j) (K j)
     IsIntegralWeightedChain (p := p) ker m Ψ datum →
     (∀ x ∈ Ψ.support, ∀ j (l : Λ) b, b ∈ maxCompactAt (n (j + 1)) l.val →
       (ker j).ω (1, b) (datum x j) = datum x j) →

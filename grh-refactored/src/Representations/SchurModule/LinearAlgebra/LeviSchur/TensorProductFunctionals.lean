@@ -61,13 +61,24 @@ lemma tensorDual_prod_rename (l : ι → Dual R (MvPolynomial σ R)) (f : ι →
 
 /-- On the monomial of exponent `ν`, the tensor product of the forms `l j` is the product of the
 values of `l j` at the monomials of exponent `ν.curry j`, the parts of `ν` in the blocks. -/
-lemma tensorDual_monomial [Fintype σ] (l : ι → Dual R (MvPolynomial σ R)) (ν : ι × σ →₀ ℕ) :
+lemma tensorDual_monomial (l : ι → Dual R (MvPolynomial σ R)) (ν : ι × σ →₀ ℕ) :
     tensorDual l (monomial ν 1) = ∏ j : ι, l j (monomial (ν.curry j) 1) := by
-  simp [← tensorDual_prod_rename, monomial_eq, prod_prod_type]
+  have h_exponents : (∑ j : ι, Finsupp.mapDomain (Prod.mk j) (ν.curry j)) = ν := by
+    ext ⟨i, s⟩
+    rw [Finset.sum_apply', Finset.sum_eq_single i]
+    · exact Finsupp.mapDomain_apply_of_injective (fun _ _ h ↦ congrArg Prod.snd h) _ s
+    · intro j _ hji
+      apply Finsupp.mapDomain_of_notMem_range
+      rintro ⟨t, h⟩
+      exact hji (congrArg Prod.fst h)
+    · simp
+  rw [← tensorDual_prod_rename]
+  simp_rw [rename_monomial]
+  rw [← monomial_sum_one, h_exponents]
 
 /-- The value of the tensor product of the forms `l j` at `f` is the sum over the monomials of `f`
 of the coefficient times the product of the values of the `l j` at the parts of the monomial. -/
-lemma tensorDual_eq_sum [Fintype σ] (l : ι → Dual R (MvPolynomial σ R))
+lemma tensorDual_eq_sum (l : ι → Dual R (MvPolynomial σ R))
     (f : MvPolynomial (ι × σ) R) :
     tensorDual l f = ∑ ν ∈ f.support, f.coeff ν * ∏ j : ι, l j (monomial (ν.curry j) 1) := by
   simp only [map_eq_sum_coeff_mul (tensorDual l) f, tensorDual_monomial]
@@ -94,7 +105,7 @@ def tensorDualExcept (l : ι → Dual R (MvPolynomial σ R)) (j : ι) (f : MvPol
 /-- Applying a form `m` to `tensorDualExcept l j f`, the polynomial left in the block `j` after the
 forms `l i` are applied in the other blocks, gives `tensorDual (update l j m) f`: the tensor product
 of the forms with `l j` replaced by `m`. -/
-lemma map_tensorDualExcept [Fintype σ] (l : ι → Dual R (MvPolynomial σ R)) (j : ι)
+lemma map_tensorDualExcept (l : ι → Dual R (MvPolynomial σ R)) (j : ι)
     (m : Dual R (MvPolynomial σ R)) (f : MvPolynomial (ι × σ) R) :
     m (tensorDualExcept l j f) = tensorDual (update l j m) f := by
   rw [tensorDual_eq_sum, tensorDualExcept, map_sum]

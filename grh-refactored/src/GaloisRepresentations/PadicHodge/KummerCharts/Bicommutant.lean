@@ -1,5 +1,10 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.CrystallineDivisibility
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfAdicCompleteness
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import GaloisRepresentations.PadicHodge.KummerCharts.Charts
 
 /-!
@@ -538,7 +543,7 @@ lemma z_dvd_sub {y : BPlus} {g : Gp p} (hg : FixesLambda c.f g) (hy : y ∈ c.bi
   obtain ⟨u, hu⟩ : c.z.val ∣ g • c.z.val := by
     -- `erw`: `g` acts on `Ainf` as its image in `FrobGal`, the action of `smul_teichmuller`.
     erw [z_eq_teichmuller, smul_teichmuller]
-    simp [map_dvd, untilt_dvd_iff.mp, valRingCp.dvd_iff_norm_le, untilt_frobGal_smul]
+    simp [map_dvd, untilt_dvd_iff.mp, PadicComplexInt.dvd_iff_norm_le, untilt_frobGal_smul]
   have h_dvd : ainfToBPlus c.z ∣ g • ((p : BPlus) ^ k * y) - (p : BPlus) ^ k * y := by
     rw [hk]
     simp [hg, hu, mul_assoc, ← mul_sub, -isUnit_map_iff]

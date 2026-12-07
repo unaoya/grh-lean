@@ -178,7 +178,7 @@ theorem card_mul_pow_le (hu : ∀ g ∈ inertiaAbove (S : Set (FinPlace K))ᶜ, 
     _ = _ := by ring
 
 /-- A prime does not divide two coprime integers. -/
-lemma _root_.Selmer.natCast_notMem_of_coprime {F : Type} [Field F] [NumberField F] {v : FinPlace F}
+lemma _root_.Selmer.natCast_notMem_of_coprime {F : Type} [Field F] {v : FinPlace F}
     {p q : ℕ} (hqp : q.Coprime p) (hq : ↑q ∈ v.1) : ↑p ∉ v.1 := fun hp ↦ by
   obtain ⟨c, d, h_one⟩ : IsCoprime (q : 𝓞 F) p := hqp.cast
   refine (Ideal.ne_top_iff_one _).1 v.isPrime.ne_top ?_
@@ -417,7 +417,7 @@ places above `q` and infinity with `g • P.1 x = P.1 (g x) + P.2 g`, such that 
 `a`, `-a`, `-χ(g) g⁻¹ a` at `γ i`, `γ j`, `γ k` (added where these indices agree) and `0` at the
 other `γ n`; here `χ` is the cyclotomic character modulo `m`. -/
 lemma exists_three_values {m : ℕ} [NeZero m] [Module (ZMod m) M] {q : ℕ}
-    {U : OpenNormalSubgroup Gal(Ω/K)} {I : Set Gal(Ω/K)} {J : Type} [NeZero q] [Fintype J]
+    {U : OpenNormalSubgroup Gal(Ω/K)} {I : Set Gal(Ω/K)} {J : Type} [NeZero q] [Finite J]
     [DecidableEq J] (s : SplitPlaces m q I U J)
     {γ : J → Gal(Ω/K)} (hγ : ∀ i : J, IsTameGeneratorFor (K := K) m (s.valuationSubring i) (γ i))
     (hU : M.TrivialOn U.1.1) (hc : ∀ {c : Gal(Ω/K)}, IsComplexConj c → c ∉ U) {i j k : J}
@@ -427,6 +427,7 @@ lemma exists_three_values {m : ℕ} [NeZero m] [Module (ZMod m) M] {q : ℕ}
       (if n = i then a else 0) - (if n = j then a else 0) -
         if n = k then (cyclotomicCharMod Ω m g).1 • M.ρ g⁻¹ a else 0 := by
   classical
+  let : Fintype J := Fintype.ofFinite J
   -- `b y i` is the power residue symbol: by `hb`, the root of unity with exponent `b y i` is
   -- `φ i x - x` whenever `m • x = y`. A linear relation `f` among the symbols of all units gives a
   -- cocycle with values read off from `f`.

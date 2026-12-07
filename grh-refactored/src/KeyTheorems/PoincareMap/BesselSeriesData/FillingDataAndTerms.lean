@@ -2,6 +2,7 @@ module
 
 public import Representations.UnitaryGroups.Adelic.Reduction.DefiniteClassSums -- shake: keep
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # The data, standing hypotheses and amplitudes of the filling theorem

@@ -1,8 +1,10 @@
 module
 
+public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.BaseChangeWeights
 public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.CongruenceLevelMatching
 public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.StepMatchingPairs
 public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.TwistedTraceIdentity
+public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.UnitaryRootQuotients
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 
 /-!

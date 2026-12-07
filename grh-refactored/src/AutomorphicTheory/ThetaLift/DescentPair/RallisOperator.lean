@@ -11,7 +11,7 @@ unramified Rallis series, multiplied by the real Petersson factor, the weight di
 the target level index and the mass of the finite block datum.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace UnitaryGroups.Space
 end UnitaryGroups.Space
@@ -23,7 +23,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

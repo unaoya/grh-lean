@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 public import Foundations.LinearAlgebra.Adelic.Unitary.SignCount
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices

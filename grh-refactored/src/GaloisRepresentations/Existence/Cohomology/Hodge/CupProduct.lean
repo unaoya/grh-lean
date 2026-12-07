@@ -1,6 +1,9 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.Etale.FunctorTensor
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Pointwise tensor product of functors, total Ext with Yoneda composition, external products

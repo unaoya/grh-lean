@@ -74,7 +74,7 @@ each level below that number. The signs cut the variables into four quadrants; t
 pair of signs are nested and give the leading minors of that quadrant.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 @[expose] public section
 
@@ -151,7 +151,7 @@ structure IsLayering (T : FockDualPair ε ε' ι) (l ν : HCParam ε) (ρ : (t :
   weight_eq (r : R) :
       ν r = T.vacuumWeight (ε r) + ∑ t : L, ∑ i : I t with ρ t i = r, (T.varSign (r, κ t i)).1
 
-omit [Fintype ι] in
+omit [Fintype ι] [DecidableEq C] in
 /-- Let `(ρ, κ)` be layers and let `P` be the product of their minors, with the matrices transposed.
 If `a = b`, or `a` has the sign of `b` and lies further out than `b` in the direction `s`, then the
 polarisation `∑ X (a, c) * ∂P/∂X (b, c)`, over the columns `c` where the variable `(b, c)` has sign
@@ -163,6 +163,7 @@ theorem IsLayering.polarisation_prod_det (H : IsLayering T l ν ρ κ) {P : MvPo
       (∑ t : L, ∑ i : I t,
         if ρ t i = b ∧ ρ t i = a ∧ T.varSign (b, κ t i) = s then 1 else 0) * P := by
   classical
+  let : DecidableEq C := Classical.decEq C
   -- The polarisation is a derivation, so `derivation_prod_det` applies.
   let D : Derivation ℂ (MvPolynomial ι ℂ) (MvPolynomial ι ℂ) :=
     .mk' (∑ c with T.varSign (b, c) = s,
@@ -193,7 +194,7 @@ theorem IsLayering.polarisation_prod_det (H : IsLayering T l ν ρ κ) {P : MvPo
 
 variable [Fintype R]
 
-omit [Fintype ι] in
+omit [Fintype ι] [DecidableEq C] in
 /-- Let `(ρ, κ)` be a layering of weight `ν` for `l`: finitely many layers `t`, each pairing
 distinct rows `ρ t` with columns `κ t`, such that layers sharing a row have columns of one sign,
 each layer contains with each of its rows all rows of the same sign lying further out in `l` in the
@@ -428,6 +429,25 @@ theorem IsMatch.isLayering (hm : IsMatch T l l') (s : Equiv.Perm (ℤˣ × ℤˣ
       obtain ⟨c, h_pair', h_sign⟩ := hm.exists_isMatchedPair_of_relWeight_ne_zero (r := r) (by lia)
       rwa [hm.col_eq_of_isMatchedPair h_pair' h_pair] at h_sign
 
+/-- The height is the magnitude of the relative row weight on a matched pair.
+Unmatched pairs have height zero. -/
+noncomputable def FockDualPair.matchHeight (T : FockDualPair ε ε' ι)
+    (l : HCParam ε) (l' : HCParam ε') (x : ι) : ℕ := by
+  classical
+  exact let (r, c) := T.varEquiv.symm x
+    if T.IsMatchedPair l l' r c then (T.relWeight l r).natAbs else 0
+
+omit [Fintype ι] in
+/-- Form the product of the minors of the height layers of the matched variables. -/
+noncomputable def FockDualPair.matchedLayerMinorProd (T : FockDualPair ε ε' ι)
+    (l : HCParam ε) (l' : HCParam ε') : MvPolynomial ι ℂ := by
+  classical
+  let : Fintype ι := Fintype.ofEquiv (R × C) T.varEquiv
+  let w := T.matchHeight l l'
+  exact ∏ t : Fin (univ.sup w) × ℤˣ × ℤˣ,
+    det (of fun i j : T.Layer 1 w t ↦ X (T.varEquiv (T.layerRow 1 w t i, T.layerCol 1 w t j)))
+
+omit [Fintype ι] in
 /-- If the parameters `l = 2λ`, `l' = 2λ'` match, there is a joint harmonic. With `n = card R` and
 `n' = card C`, matching means that both have gap `500(n+n')³`, and the entries
 `ξ r = λ r − γ + n'/2`, `ξ' c = λ' c − γ' + n/2` pair off as `ξ r = −ξ' c` with
@@ -437,15 +457,15 @@ that is highest of weights `DiscreteSeries.HCParam.lowestKType l` for the rows a
 along columns and along rows (for `T` and `T.swap`).
 
 This is the existence part of the known correspondence of discrete series by joint harmonics. -/
-theorem IsMatch.exists_isJointHarmonic (hm : IsMatch T l l') :
-    ∃ Φ : MvPolynomial ι ℂ, IsJointHarmonic T l l' Φ := by
+theorem IsMatch.isJointHarmonic_matchedLayerMinorProd (hm : IsMatch T l l') :
+    IsJointHarmonic T l l' (T.matchedLayerMinorProd l l') := by
   classical
+  let : Fintype ι := Fintype.ofEquiv (R × C) T.varEquiv
   -- Take the product of the minors of the layers of `IsMatch.isLayering`. The same layers serve
   -- for the columns, with the two signs exchanged.
-  let w : ι → ℕ := fun x ↦ let (r, c) := T.varEquiv.symm x
-    if T.IsMatchedPair l l' r c then (T.relWeight l r).natAbs else 0
+  let w := T.matchHeight l l'
   have h_rows (r : R) (c : C) : w (T.varEquiv (r, c)) =
-      if T.IsMatchedPair l l' r c then (T.relWeight l r).natAbs else 0 := by simp [w]
+      if T.IsMatchedPair l l' r c then (T.relWeight l r).natAbs else 0 := by simp [w, FockDualPair.matchHeight]
   have h_opposite (r : R) (c : C) (h : T.IsMatchedPair l l' r c) :
       (T.relWeight l r).natAbs = (T.swap.relWeight l' c).natAbs := by
     rw [hm.relWeight_eq_neg h, Int.natAbs_neg]
@@ -456,7 +476,69 @@ theorem IsMatch.exists_isJointHarmonic (hm : IsMatch T l l') :
     grind [pairSign, int_unit_val_eq_one_or_neg_one, val_mul, Units.val_neg]
   have h_col_layers : IsLayering T.swap l' l'.lowestKType (T.layerCol 1 w) (T.layerRow 1 w) :=
     hm.swap.isLayering (Equiv.prodComm ℤˣ ℤˣ) w h_cols
-  exact ⟨_, hm, (hm.isLayering 1 w h_rows).isJointHighest_prod_det h_col_layers⟩
+  exact ⟨hm, (hm.isLayering 1 w h_rows).isJointHighest_prod_det h_col_layers⟩
+
+omit [Fintype ι] [DecidableEq R] in
+/-- A point that is the identity on the matched entries of each layer evaluates the
+corresponding product of minors to one. -/
+theorem IsMatch.eval_matchedLayerMinorProd_eq_one (hm : IsMatch T l l') (a : ι → ℂ)
+    (h_match : ∀ r c, T.IsMatchedPair l l' r c →
+      ∀ d, a (T.varEquiv (r, d)) = if c = d then 1 else 0) :
+    eval a (T.matchedLayerMinorProd l l') = 1 := by
+  classical
+  let : Fintype ι := Fintype.ofEquiv (R × C) T.varEquiv
+  let w := T.matchHeight l l'
+  unfold FockDualPair.matchedLayerMinorProd
+  rw [map_prod]
+  apply Finset.prod_eq_one
+  intro t _
+  rw [RingHom.map_det]
+  have h_matched (i : T.Layer 1 w t) :
+      T.IsMatchedPair l l' (T.layerRow 1 w t i) (T.layerCol 1 w t i) := by
+    by_contra h
+    have h_zero : w i = 0 := by
+      change (if T.IsMatchedPair l l' (T.layerRow 1 w t i) (T.layerCol 1 w t i)
+        then (T.relWeight l (T.layerRow 1 w t i)).natAbs else 0) = 0
+      exact ite_eq_right h
+    exact (Nat.not_lt_zero (t.1 : ℕ)) (h_zero ▸ i.property.1)
+  have h_col_inj : Function.Injective (T.layerCol 1 w t) := by
+    intro i j h_eq
+    have h_row := hm.row_eq_of_isMatchedPair (h_matched i)
+      (show T.IsMatchedPair l l' (T.layerRow 1 w t j) (T.layerCol 1 w t i) by
+        rw [h_eq]
+        exact h_matched j)
+    apply Subtype.ext
+    simpa only [Equiv.apply_symm_apply] using
+      congrArg T.varEquiv (Prod.ext h_row h_eq)
+  have h_matrix :
+      (of fun i j : T.Layer 1 w t ↦ X (T.varEquiv (T.layerRow 1 w t i, T.layerCol 1 w t j))).map
+        (eval a) = 1 := by
+    ext i j
+    simp only [Matrix.map_apply, Matrix.of_apply, eval_X, Matrix.one_apply]
+    rw [h_match _ _ (h_matched i)]
+    simp only [h_col_inj.eq_iff]
+  simpa only [w, RingHom.mapMatrix_apply, det_one] using congrArg Matrix.det h_matrix
+
+omit [Fintype ι] [DecidableEq R] [DecidableEq C] in
+/-- The matched layer product is normalised to one at the matrix of the matching. -/
+theorem IsMatch.eval_matchingPoint_matchedLayerMinorProd (hm : IsMatch T l l') :
+    eval (T.matchingPoint l l') (T.matchedLayerMinorProd l l') = 1 := by
+  classical
+  apply hm.eval_matchedLayerMinorProd_eq_one
+  intro r c h d
+  simp only [FockDualPair.matchingPoint, Equiv.symm_apply_apply]
+  by_cases hcd : c = d
+  · subst d
+    rw [ite_eq_left (rfl : c = c)]
+    exact ite_eq_left h
+  · simp only [hcd, show ¬T.IsMatchedPair l l' r d from fun hd ↦ hcd (hm.col_eq_of_isMatchedPair h hd),
+      ite_false]
+
+omit [Fintype ι] in
+/-- Matching parameters admit a joint harmonic polynomial. -/
+theorem IsMatch.exists_isJointHarmonic (hm : IsMatch T l l') :
+    ∃ Φ : MvPolynomial ι ℂ, IsJointHarmonic T l l' Φ :=
+  ⟨_, hm.isJointHarmonic_matchedLayerMinorProd⟩
 
 end Weil
 
@@ -513,11 +595,9 @@ theorem Weil.IsMatch.centredParam_lt_or_lt (hm : IsMatch T l l') {a b : R} (h_le
     · exact .inl (by linarith)
   · exact .inr (by linarith [(abs_lt.1 h_free).1])
 
-variable [Fintype ι]
-
 /-- If `G` does not contain all polynomials of degree at most `j`, then some nonzero one of them is
 orthogonal to those in `G` for the Fischer inner product. -/
-theorem Weil.Fischer.perpInDegree_ne_bot {j : ℤ} {G : Submodule ℂ (MvPolynomial ι ℂ)}
+theorem Weil.Fischer.perpInDegree_ne_bot [Finite ι] {j : ℤ} {G : Submodule ℂ (MvPolynomial ι ℂ)}
     (hj : ¬ polyDegreeLE j ≤ G) : perpInDegree j G ≠ ⊥ := by
   intro h_bot
   have h_split : polyDegreeLE j ⊓ G ⊔ perpInDegree j G = polyDegreeLE j :=
@@ -528,7 +608,7 @@ theorem Weil.Fischer.perpInDegree_ne_bot {j : ℤ} {G : Submodule ℂ (MvPolynom
 columns (each `T.swap.fockLaplacian c d` with `ε' c ≠ ε' d` kills `Q`). If `s` times the centred
 parameter `l r - 2γ + card C` of row `r` exceeds `card C - card R`, then `Q` has no variable of sign
 `-s` in that row. -/
-theorem Weil.IsMatch.pderiv_eq_zero_of_lt_centredParam [DecidableEq C] [DecidableEq R]
+theorem Weil.IsMatch.pderiv_eq_zero_of_lt_centredParam [DecidableEq R]
     (hm : IsMatch T l l') {Q : MvPolynomial ι ℂ}
     (h_highest : l.IsKHighest T.oscRows l.lowestKType Q) (h_harm : T.swap.IsLaplaceHarmonic Q)
     (r : R) (s : ℤˣ) (hr : Fintype.card C - Fintype.card R < (s : ℤ) * T.centredParam l r)
@@ -560,6 +640,7 @@ theorem Weil.IsJointHarmonic.howe_argument [DecidableEq C] [DecidableEq R] {Φ :
     (h_diag : ∀ (a : R) (P : MvPolynomial ι ℂ),
       T.oscRows.E a a P - (l.lowestKType a : ℂ) • P ∈ G) :
     G = ⊤ := by
+  let : Fintype ι := Fintype.ofEquiv (R × C) T.varEquiv
   -- Induct on the degree. If `G` missed a polynomial of degree at most `j`, the orthogonal
   -- complement `perpInDegree j G` would contain a vector `Q ≠ 0` highest for the columns; it has
   -- all the properties that characterize the joint harmonic `Φ ∈ G` up to a scalar, so `Q ∈ G`
@@ -641,12 +722,12 @@ variable {R C I : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C] 
 open DiscreteSeries Fock Finset MeasureTheory Fintype GlModule Matrix.Norms.L2Operator
 
 /-- Let `T` be the data of a dual pair in Fock space: a sign `T.globalSign`, integers `T.rowShift`
-and `T.columnShift`, and variables indexed by `R × C`, with `R` and `C` nonempty. If `π` of `U(ε)`
+and `T.columnShift`, and variables indexed by `R × C`. If `π` of `U(ε)`
 and `π'` of `U(ε')` form an oscillator pair for `T` (two commuting oscillator representations on
 one Fock space, `π` on the rows and `π'` on the columns), then `π'` and `π` form an oscillator pair
 for `T.swap`. `T.swap` exchanges rows and columns, has sign `-T.globalSign`, row shift
 `T.columnShift` and column shift `T.rowShift`. -/
-theorem swap (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C] :
+theorem swap (hp : OscillatorPair T π π') :
     OscillatorPair T.swap π' π where
   toOscillatorRep := hp.column_rep
   column_rep := by
@@ -655,7 +736,7 @@ theorem swap (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C] :
   commute g h := (hp.commute h g).symm
 
 /-- The operator `π(e_λ)` commutes with the action of the second group. -/
-theorem map_integratedRep_dsKernel (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C]
+theorem map_integratedRep_dsKernel (hp : OscillatorPair T π π') [Nonempty R]
     (hΦ : IsJointHarmonic T l l' Φ) (g' : USign ε') (x : fockSpace η) :
     π' g' (integratedRep π l.dsKernel x) = integratedRep π l.dsKernel (π' g' x) := by
   -- `π(e_λ)` is an integral over the first group, and `π' g'` commutes with each `π g`.
@@ -669,7 +750,7 @@ theorem map_integratedRep_dsKernel (hp : OscillatorPair T π π') [Nonempty R] [
 
 /-- Along the map `P ↦ π(e_λ) P` from polynomials to Fock space, the representation `π'` of the
 second group has the column action `T.swap.oscRows` as its derived action. -/
-theorem isDerivedAction_integratedRep (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C]
+theorem isDerivedAction_integratedRep (hp : OscillatorPair T π π') [Nonempty R]
     (hΦ : IsJointHarmonic T l l' Φ) :
     IsDerivedAction π' ((integratedRep π l.dsKernel).toLinearMap ∘ₗ polyVector η)
       T.swap.oscRows := by
@@ -681,7 +762,7 @@ theorem isDerivedAction_integratedRep (hp : OscillatorPair T π π') [Nonempty R
 /-- For an oscillator pair π, π' on Fock space and a joint harmonic Φ of parameters `l = 2λ` and
 `l' = 2λ'`, the real part of ⟨Φ, π(e_λ)Φ⟩ is positive. Here `π(e_λ)` is the operator `∫ e_λ g • π g`
 of the discrete series kernel `e_λ` (`DiscreteSeries.HCParam.dsKernel`). -/
-theorem re_inner_integratedRep_pos (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C]
+theorem re_inner_integratedRep_pos (hp : OscillatorPair T π π') [Nonempty R]
     (hΦ : IsJointHarmonic T l l' Φ) :
     0 < (fockInner Φ (integratedRep π l.dsKernel Φ)).re := by
   -- `Φ` is highest of weight `Λ` and `⟨Φ, π z Φ⟩ > 0` for positive definite `z`
@@ -727,7 +808,7 @@ theorem integratedRep_integratedRep_eq_self (hp : OscillatorPair T π π') [None
 
 /-- If `Q` is highest of a weight `ν` with `ν - Λ` outside the cone of the positive roots, where `Λ`
 is the lowest `K`-type of `l`, then `π(e_λ)` kills every derivative `Y Q` of `Q` along the rows. -/
-theorem integratedRep_oscRows_eq_zero (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C]
+theorem integratedRep_oscRows_eq_zero (hp : OscillatorPair T π π') [Nonempty R]
     (hΦ : IsJointHarmonic T l l' Φ) {ν : R → ℤ} {Q : MvPolynomial I ℂ}
     (hQ : l.IsKHighest T.oscRows ν Q) (hν : ν - l.lowestKType ∉ l.rootCone) (Y : Matrix R R ℂ) :
     integratedRep π l.dsKernel (polyVector η (T.oscRows Y Q)) = 0 := by

@@ -3,6 +3,9 @@ module
 public import GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits
 public import GaloisRepresentations.Existence.PadicComparison.Completion
 public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # ℓ-adic cohomology with its Galois action; finiteness and bijectivity from coefficients mod ℓ

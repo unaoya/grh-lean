@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
 
 /-!
@@ -15,7 +15,7 @@ Source: new. Invariance of the frame discriminant under the Bessel unipotent gro
 proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

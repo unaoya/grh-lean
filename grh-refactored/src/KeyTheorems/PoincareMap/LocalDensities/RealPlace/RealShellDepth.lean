@@ -1,6 +1,11 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceCoordinateVolumes
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge
+public import KeyTheorems.PoincareMap.LocalDensities.Places.FrameDepth
 public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealCutBessel
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Depth and mass on the shells at a real place
@@ -15,7 +20,7 @@ Source: new. Depth and mass bounds on the dyadic shells at a real place in the P
 estimate, shown for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -86,7 +91,8 @@ lemma dualNormLowerBoundIndices_nonempty (hF : IsCutBessel F rep ρ s b F₀ f) 
     refine ⟨(Units.mk0 (T : ℂ) (by simpa using T_pos.ne'))⁻¹, ?_,
       by simp [Γ, hF.mem_ofSize_gauge, abs_of_pos T_pos]⟩
     simpa [hF.stableProducts_eq, inv_mul_lt_one₀ (pow_pos T_pos 2)] using h_shallow a ha
-  have h_size : Γ.HasMatrixSize (99 * 𝔰.n) (hF.complexData.levelUnit⁻¹.val • (x.val.val - 1)) :=
+  have h_size : Γ.HasMatrixSize (relativePositionSizeExponent 𝔰)
+      (hF.complexData.levelUnit⁻¹.val • (x.val.val - 1)) :=
     Γ.hasMatrixSize_sub_one_of_stableProducts (hF.gauge hL) hj hp hq (fun _ ↦ h_level)
       (fun _ ↦ h_subset) ⟨u, hu, v, hv, u_box, v_box, h_diff⟩ near_p near_q h_disc
   exact hx fun a c ↦ by simpa [Γ, hF.mem_ofSize_gauge] using h_size a c
@@ -144,29 +150,36 @@ lemma one_le_massBound (hF : IsCutBessel F rep ρ s b F₀ f) :
   have one_le_π : 1 ≤ π := one_le_two.trans two_le_pi
   exact one_le_ofReal.2 (by bound)
 
-/-- If `2 ≤ L`, `0 < τ ≤ 1`, `n ≠ 0` and `L ^ (2400 n²) ≤ τ ^ (400 n²) H`, then at the scale
-`T = L ^ (11 n + 1) / τ` the number `T ^ (99 n)` is at most half of `H`. -/
-lemma two_mul_div_pow_le_of_pow_le {n : ℕ} (hn : n ≠ 0) {L τ H : ℝ} (two_le_L : 2 ≤ L)
-    (τ_pos : 0 < τ) (τ_le : τ ≤ 1) (h_le : L ^ (2400 * n ^ 2) ≤ τ ^ (400 * n ^ 2) * H) :
-    2 * (L ^ (11 * n + 1) / τ) ^ (99 * n) ≤ H := by
+/-- If `2 ≤ L`, `0 < τ ≤ 1` and `L ^ (2400 n²) ≤ τ ^ (400 n²) H`, then at the scale
+`T = L ^ (11 n + 1) / τ` the entry bound `T ^ relativePositionSizeExponent 𝔰`
+is at most half of `H`. -/
+lemma two_mul_div_pow_le_of_pow_le {L τ H : ℝ} (two_le_L : 2 ≤ L)
+    (τ_pos : 0 < τ) (τ_le : τ ≤ 1) (h_le : L ^ (2400 * 𝔰.n ^ 2) ≤ τ ^ (400 * 𝔰.n ^ 2) * H) :
+    2 * (L ^ (11 * 𝔰.n + 1) / τ) ^ relativePositionSizeExponent 𝔰 ≤ H := by
   have one_le_L : 1 ≤ L := one_le_two.trans two_le_L
-  have n_le : n ≤ n ^ 2 := Nat.le_self_pow two_ne_zero n
-  refine le_of_mul_le_mul_left ?_ (pow_pos τ_pos (400 * n ^ 2))
-  calc τ ^ (400 * n ^ 2) * (2 * (L ^ (11 * n + 1) / τ) ^ (99 * n))
-      ≤ τ ^ (99 * n) * (L * (L ^ (11 * n + 1) / τ) ^ (99 * n)) := by
+  have n_le : 𝔰.n ≤ 𝔰.n ^ 2 := Nat.le_self_pow two_ne_zero _
+  have one_le_n_sq : 1 ≤ 𝔰.n ^ 2 := one_le_pow₀ (Nat.succ_pos 𝔰.ϱ)
+  have h_exp := relativePositionSizeExponent_le 𝔰
+  refine le_of_mul_le_mul_left ?_ (pow_pos τ_pos (400 * 𝔰.n ^ 2))
+  calc τ ^ (400 * 𝔰.n ^ 2) * (2 * (L ^ (11 * 𝔰.n + 1) / τ) ^ relativePositionSizeExponent 𝔰)
+      ≤ τ ^ relativePositionSizeExponent 𝔰 *
+          (L * (L ^ (11 * 𝔰.n + 1) / τ) ^ relativePositionSizeExponent 𝔰) := by
         gcongr ?_ * (?_ * _)
-        exact pow_le_pow_of_le_one τ_pos.le τ_le (by lia)
-    _ = L ^ ((11 * n + 1) * (99 * n) + 1) := by
+        exact pow_le_pow_of_le_one τ_pos.le τ_le (by nlinarith only [h_exp, n_le])
+    _ = L ^ ((11 * 𝔰.n + 1) * relativePositionSizeExponent 𝔰 + 1) := by
         rw [mul_left_comm, ← mul_pow, mul_div_cancel₀ _ τ_pos.ne', ← pow_mul, ← pow_succ']
-    _ ≤ L ^ (2400 * n ^ 2) := pow_le_pow_right₀ one_le_L (by lia)
-    _ ≤ τ ^ (400 * n ^ 2) * H := h_le
+    _ ≤ L ^ (2400 * 𝔰.n ^ 2) := by
+        refine pow_le_pow_right₀ one_le_L ?_
+        have h_mul := Nat.mul_le_mul_left (11 * 𝔰.n + 1) h_exp
+        nlinarith only [h_mul, n_le, one_le_n_sq]
+    _ ≤ τ ^ (400 * 𝔰.n ^ 2) * H := h_le
 
 /-- Let `F` be a cut Bessel function and `p`, `q` heads of length `j ≤ ϱ` for the gauge of size `L`,
 whose `loss` is L². The dyadic shell of index `i` is a shell of height H = `2 ^ i` for this gauge.
 It is covered by the positions `x` with `x - 1` of size 1 for at most 2 H ^ (9 n) gauges of loss at
 most L² H². If σ < 1 and L ^ (2400 n²) ≤ σ ^ (400 n²) H, then at each of its positions every active
 point has a vector e_a, `a ≥ j`, of depth at least σ⁻². -/
-lemma isShell_dyadicShell [Nonempty I]
+lemma isShell_dyadicShell
     (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤ 𝔰.ϱ) {hL : ρ ≤ L}
     (hp : (hF.gauge hL).IsHead j p) (hq : (hF.gauge hL).IsHead j q) (i : ℕ) :
     (hF.gauge hL).IsShell j p q F (dyadicShell 𝔰 i) (2 ^ i) := by
@@ -201,7 +214,7 @@ lemma isShell_dyadicShell [Nonempty I]
   have h_scale : L ^ (11 * 𝔰.n + 1) ≤ T := le_div_self (by positivity) τ_pos τ_lt.le
   have h_far : x ∉ positionBall 𝔰 T :=
     notMem_positionBall_of_mem_dyadicShell hx ((one_le_pow₀ one_le_L).trans h_scale)
-      (two_mul_div_pow_le_of_pow_le (by lia) two_le_L τ_pos τ_lt.le h_real)
+      (two_mul_div_pow_le_of_pow_le two_le_L τ_pos τ_lt.le h_real)
   have h_radius : T⁻¹ ≤ τ / 2 := by
     rw [inv_div]
     gcongr

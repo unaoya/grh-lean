@@ -9,12 +9,12 @@
 <p><span class="anchor"></span></p>
 <div class="env def" data-num="1.1.1" id="def:vonmangoldt"><p class="env-head"><span class="env-name">定義 1.1.1</span><span class="env-title">（フォン・マンゴルト関数）</span></p>
 
-<p class="leanhead">Lean の宣言：<code>ArithmeticFunction.vonMangoldt</code>（Mathlib）<br>Lean の場所：<span class="src">Mathlib/NumberTheory/ArithmeticFunction/VonMangoldt.lean:66</span></p>
+<p class="leanhead">Lean の宣言：<code>ArithmeticFunction.vonMangoldt</code>（Mathlib）</p>
 <p>正の整数 <span class="math inline">\(n\)</span> に対し <span class="math display">\[\Lambda(n) = \begin{cases} \log p &amp; (n = p^\nu),\\ 0 &amp; (\forall p,\nu:\ n \ne p^\nu)\end{cases}\]</span> とおく（<span class="math inline">\(p\)</span> は素数、<span class="math inline">\(\nu\)</span> は正の整数を動く）。</p>
 </div>
 <div class="env def" data-num="1.1.2" id="def:chebyshev"><p class="env-head"><span class="env-name">定義 1.1.2</span><span class="env-title">（チェビシェフ関数と、算術級数のチェビシェフ関数）</span></p>
 <p><span class="anchor" id="def:chebyshev-ap"></span></p>
-<p class="leanhead">Lean の宣言：<code>Chebyshev.psi</code>（Mathlib）<br>Lean の場所：<span class="src">Mathlib/NumberTheory/Chebyshev.lean:70</span></p>
+<p class="leanhead">Lean の宣言：<code>Chebyshev.psi</code>（Mathlib）</p>
 <p>実数 <span class="math inline">\(x \ge 1\)</span> に対し <span class="math display">\[\Psi(x) = \sum_{n\le x}\Lambda(n)\]</span> とおく。素数べき <span class="math inline">\(p^\nu \le x\)</span> を、重み <span class="math inline">\(\log p\)</span> で数えたものである。また、正の整数 <span class="math inline">\(q\)</span>、<span class="math inline">\(q\)</span> と互いに素な整数 <span class="math inline">\(\mathfrak{a}\)</span>、法 <span class="math inline">\(q\)</span> のディリクレ指標 <span class="math inline">\(\chi\)</span> に対し <span class="math display">\[\Psi(x;q,\mathfrak{a}) = \sum_{\substack{n\le x\\ n\equiv \mathfrak{a} \bmod q}}\Lambda(n),
   \qquad
   \Psi(x,\chi) = \sum_{n\le x}\chi(n)\Lambda(n)\]</span> とおく。</p>

@@ -52,7 +52,7 @@ group, Invent. Math. 130 (1997).
 
 /-! ## U(n) has mass one -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -134,9 +134,10 @@ lemma measurePreserving_normSq_sphereDensity [Nonempty κ] :
 as `DiscreteSeries.gramCoords`. -/
 noncomputable def outerCoords (w : n → ℂ) : Matrix n n ℝ := skewCoords (I • vecMulVec w (star w))
 
+omit [Fintype n] in
 @[fun_prop]
 theorem continuous_outerCoords : Continuous (outerCoords : (n → ℂ) → Matrix n n ℝ) :=
-  skewCoords.continuous_of_finiteDimensional.comp (by fun_prop)
+  continuous_skewCoords.comp (by fun_prop)
 
 /-- The Gram map `Y ↦ gramCoords 1 Y`, the real coordinates of `Yᴴ Y` for square matrices `Y`, has
 density `c` on the set `W` of real matrices: on `W` it carries Lebesgue measure to `c` times
@@ -420,8 +421,8 @@ theorem measure_ball_le_covering (ν : Measure S) [MeasurableMul S] [ν.IsMulRig
 
 /-- For a proper homomorphism `j` to `U J` and a measure `ν` that is finite on compact sets, the
 ball `‖j s - 1‖ ≤ R` in the operator norm has finite measure. -/
-lemma measure_ball_ne_top_of_isProperMap (ν : Measure S) [MeasurableMul S]
-    [ν.IsMulRightInvariant] {j : S →* U J} [TopologicalSpace S] [IsFiniteMeasureOnCompacts ν]
+lemma measure_ball_ne_top_of_isProperMap (ν : Measure S)
+    {j : S →* U J} [TopologicalSpace S] [IsFiniteMeasureOnCompacts ν]
     (hj : IsProperMap j) (R : ℝ) : ν {s : S | ‖(j s : Matrix n n ℂ) - 1‖ ≤ R} ≠ ⊤ := by
   have h_eq : {s : S | ‖(j s : Matrix n n ℂ) - 1‖ ≤ R} = j ⁻¹' Metric.closedBall 1 R :=
     Set.ext fun s ↦ (mem_closedBall_iff_norm (b := (j s : Matrix n n ℂ))).symm

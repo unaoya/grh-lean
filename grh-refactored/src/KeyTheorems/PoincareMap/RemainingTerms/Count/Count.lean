@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.Gain
 public import KeyTheorems.PoincareMap.RemainingTerms.Count.LatticesOfCorank
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # The sum over pairs of near terms
@@ -96,7 +97,7 @@ that are near, chosen in their double cosets and of some cell rank, and lie over
 which agrees (`S.Agrees s`). Such a pair has a common label `t`, and the lattices `S.termLattice` of
 both terms contain their common lattice `S.pairLattice c c' γ γ'`. This is a lattice in
 `Λ ∩ X₀ = S.classLatticeX₀ c`. -/
-lemma reducedBesselSubgroupFactor_spec [S.HasLevelAndSizeBounds] {c c' : S.Classes}
+lemma reducedBesselSubgroupFactor_spec {c c' : S.Classes}
     {γ γ' : S.G E} {s : S.ResidueGL}
     (h_left : S.IsNearRepresentativeAtCellRank c c' γ)
     (h_right : S.IsNearRepresentativeAtCellRank c c' γ')

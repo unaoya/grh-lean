@@ -1,9 +1,9 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
-public import GaloisRepresentations.Existence.Shimura.Uniformisation.HolomorphicFamilies
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Weil.Lift
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Theta lifts between definite unitary groups and algebraic lifts by jets
@@ -45,7 +45,7 @@ unspecified. Source: B. Gross, Algebraic modular forms, Israel J. Math. 113 (199
 
 /-! ## The harmonic theta lift of definite spaces as a multiple of the algebraic lift -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -54,7 +54,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 section DefiniteLift
 
@@ -141,34 +140,71 @@ lemma DiscreteSeries.IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (h�
 noncomputable def ThetaLift.matchingPositionEntry (l : n → ℤ) (l' : n' → ℤ) (a : n' × n) : ℂ :=
   if decreasingPosition l' a.1 = decreasingPosition l a.2 then 1 else 0
 
-/-- The factor that relates the joint harmonic to the Schur polynomial. -/
-noncomputable def ThetaLift.jointHarmonicSchurCoeff {E : Type} [Field E] [CMType E]
-    [DecidableEq n'] [DecidableEq n] [WeilData E]
-    (κ : InfinitePlace E → ℕ → ℕ) (ea eb : InfinitePlace E → ℤ)
-    (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ) : ℂ :=
-  (∏ w : InfinitePlace E, eval (matchingPositionEntry (l w) (l' w))
-    (jointHarmonicAt ea eb l l' 1 1 w)) *
-      (detPow ℂ (fun _ ↦ n) (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)).eval
-        (permArray fun w ↦ decreasingPosition (l w))
+/-- For corresponding definite parameters, matched indices have the same decreasing position. -/
+private theorem ThetaLift.decreasingPosition_eq_of_definiteMatch (hl : IsHCParam κ ec l)
+    (hl' : IsHCParam κ ea l') (hκ : IsLiftWeight n n' κ eb ec)
+    (w : InfinitePlace E) {r : n'} {c : n}
+    (h_pair : (FockDualPair.std 1 1 (ea w) (-eb w)).IsMatchedPair (l' w) (-l w) r c) :
+    decreasingPosition (l' w) r = decreasingPosition (l w) c := by
+  classical
+  obtain ⟨fits, h_lt, rfl⟩ := hκ
+  let p := decreasingPosition (l w) c
+  have hp : p < card n := by
+    dsimp only [p]
+    rw [(decreasingPositionEquiv_spec (hl w).1 c).1]
+    exact (decreasingPositionEquiv (hl w).1 c).isLt
+  have h_sum : ∑ x ∈ Ioo p (card n'), κ w x = ∑ x ∈ Ioc p (card n), κ w x :=
+    (sum_subset (Ioc_subset_Ioo_right h_lt) (by grind [FitsRanks])).symm
+  have h_split : (Ioo p (card n)).sum (κ w) + κ w (card n) = ∑ x ∈ Ioc p (card n), κ w x :=
+    sum_Ioo_add_eq_sum_Ioc hp
+  have h_shift :
+      hcParameter κ (fun τ ↦ eb τ + κ τ (card n)) (card n) w p - 2 * eb w + card n' =
+        hcParameter κ ea (card n') w p - 2 * ea w + card n := by
+    simp only [hcParameter, diagramWeight_apply, h_sum]
+    omega
+  have h_centred : l' w r - 2 * ea w + card n = l w c - 2 * eb w + card n' := by
+    have h := h_pair.1
+    change l' w r - 2 * ea w + (card n : ℤ) =
+      -(-l w c - 2 * (-eb w + (card n' : ℤ)) + (card n' : ℤ)) at h
+    linarith
+  rw [hl'.eq_hcParameter w r, hl.eq_hcParameter w c] at h_centred
+  exact hcParameter_strictAnti.injective (by linarith only [h_centred, h_shift])
 
-/-- The joint harmonic is a multiple of the Fock polynomial of two highest vectors. Let `E` be a CM
-field with Weil data, let the weight `(κ, ec)` of rank `n` go up to rank `n'` along `eb`, and let
-`l`, `l'` be parameters of `(κ, ec)` and `(κ, ea)`. Then `jointHarmonic ea eb l l' 1 1` is a
-multiple of `schurCoeffPoly` at the highest vectors of `l` and of `l'`, the latter paired by the
-Gram matrix `weylGramOver` of the weight. `jointHarmonic ea eb l l' 1 1` is the product over the
-infinite places `w` of the chosen polynomials `jointHarmonicAt`, each in the variables of `w` and,
-by `isJointHarmonic_jointHarmonicAt`, a joint highest vector for the match of `l' w` with `-l w`.
-Here a parameter is twice the Harish-Chandra parameter, and `schurCoeffPoly A ξ` is the polynomial
-`z ↦ Aᵀ S_κ(z) ξ` for the Schur matrix `S_κ`. -/
-lemma ThetaLift.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
-    {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
-    {ea eb ec : InfinitePlace E → ℤ} [DecidableEq n'] [DecidableEq n]
-    [WeilData E] (hl : IsHCParam κ ec l) (hl' : IsHCParam κ ea l')
-    (hκ : IsLiftWeight n n' κ eb ec) :
-    jointHarmonicSchurCoeff κ ea eb l l' • schurCoeffPoly (highestVector κ l' ᵥ* weylGramOver) (highestVector κ l) =
-      jointHarmonic ea eb l l' 1 1 := by
-  have h_match : ∀ w : InfinitePlace E, IsMatch (.std 1 1 (ea w) (-eb w)) (l' w) (-l w) :=
-    ((hl.paramsCorrespond_iff hκ).2 hl').isMatch
+/-- The product of matched layer minors evaluates to one at the equal-position matrix
+for corresponding definite parameters. -/
+private theorem ThetaLift.eval_matchingPositionEntry_matchedLayerMinorProd
+    (hl : IsHCParam κ ec l)
+    (hl' : IsHCParam κ ea l') (hκ : IsLiftWeight n n' κ eb ec) (w : InfinitePlace E) :
+    eval (matchingPositionEntry (l w) (l' w))
+      ((FockDualPair.std 1 1 (ea w) (-eb w)).matchedLayerMinorProd (l' w) (-l w)) = 1 := by
+  classical
+  have hm := ((hl.paramsCorrespond_iff hκ).2 hl').isMatch w
+  refine hm.eval_matchedLayerMinorProd_eq_one _ ?_
+  intro r c h d
+  have h_pos := decreasingPosition_eq_of_definiteMatch hl hl' hκ w h
+  let e := decreasingPositionEquiv (hl w).1
+  have he := decreasingPositionEquiv_spec (hl w).1
+  have h_same : decreasingPosition (l w) c = decreasingPosition (l w) d ↔ c = d := by
+    constructor
+    · intro hcd
+      apply e.injective
+      exact Fin.ext ((he c).1.symm.trans (hcd.trans (he d).1))
+    · rintro rfl
+      rfl
+  simp only [Equiv.refl_apply, matchingPositionEntry, h_pos, h_same]
+
+/-- For definite parameters, the product of matched layer minors is the staircase product. -/
+private theorem ThetaLift.matchedLayerMinorProd_eq_staircaseProd
+    (hl : IsHCParam κ ec l) (hl' : IsHCParam κ ea l') (hκ : IsLiftWeight n n' κ eb ec)
+    (w : InfinitePlace E) :
+    ((FockDualPair.std (1 : n' → ℤˣ) (1 : n → ℤˣ) (ea w) (-eb w))).matchedLayerMinorProd
+      (l' w) (-l w) =
+      ∏ p : Fin (card n'), (staircaseBlock (1 : n → ℤˣ) (decreasingPosition (l w)) (l' w) 1 p).det ^
+        κ w p := by
+  classical
+  have hm := ((hl.paramsCorrespond_iff hκ).2 hl').isMatch w
+  let layer := ((FockDualPair.std (1 : n' → ℤˣ) (1 : n → ℤˣ) (ea w) (-eb w))).matchedLayerMinorProd
+    (l' w) (-l w)
   -- The exponents `κ w i` vanish for `card n < i < card n'`; for the sign `-1` all are zero.
   have h_cols (w : InfinitePlace E) (η : ℤˣ) : ∀ i : ℕ, card {j : n // (1 : n → ℤˣ) j = η} < i →
       i < card n' → (Pi.single 1 (κ w) : ℤˣ → ℕ → ℕ) η i = 0 := by
@@ -181,89 +217,132 @@ lemma ThetaLift.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
   let M (w : InfinitePlace E) (p : ℕ) : Matrix (Fin p) (Fin p) (MvPolynomial (n' × n) ℂ) :=
     of fun i j ↦ ∑ a : n', ∑ c : n,
       if decreasingPosition (l' w) a = i ∧ decreasingPosition (l w) c = j then X (a, c) else 0
-  -- The staircase product of the minors is a joint harmonic, so by uniqueness the chosen joint
-  -- harmonic at `w` is a multiple of it.
-  let u (w : InfinitePlace E) := eval (matchingPositionEntry (l w) (l' w))
-    (jointHarmonicAt ea eb l l' 1 1 w)
-  have hu (w : InfinitePlace E) : jointHarmonicAt ea eb l l' 1 1 w =
-      u w • ∏ p : Fin (card n'), (M w p).det ^ κ w p := by
-    have h_highest := isJointHighest_prod_det_pow_staircaseWeight (s := 1) (γ := ea w) (γ' := -eb w)
-      (ν := HCParam.lowestKType (ε := 1) (l' w)) (o := decreasingPosition (l w))
-      (hl w).1 (hl' w).1 (by simp [decreasingPosition]) _ (h_cols w) (by simp)
-      (by simp [hl'.lowestKType_eq, diagramWeight_apply, vacuumWeight])
-    let c := matchingScalar (.std 1 1 (ea w) (-eb w)) (l' w) (-l w)
-      (jointHarmonicAt ea eb l l' 1 1 w) (∏ p : Fin (card n'), (M w p).det ^ κ w p)
-    have hc : jointHarmonicAt ea eb l l' 1 1 w =
-        c • ∏ p : Fin (card n'), (M w p).det ^ κ w p := by
-      simpa [c, M, staircaseBlock] using (h_match w).eq_smul_matchingScalar
-        (isJointHarmonic_jointHarmonicAt (h_match w)).isJointHighest.isPreJointHarmonic
-        h_highest.isPreJointHarmonic
-    let e := decreasingPositionEquiv (hl w).1
-    have he := decreasingPositionEquiv_spec (hl w).1
-    let e' := decreasingPositionEquiv (hl' w).1
-    have he' := decreasingPositionEquiv_spec (hl' w).1
-    have h_eval : eval (matchingPositionEntry (l w) (l' w))
-        (∏ p : Fin (card n'), (M w p).det ^ κ w p) = 1 := by
-      rw [map_prod]
-      apply Finset.prod_eq_one
-      intro p _
-      by_cases hp : p.val ≤ card n
-      · have h_block :
-            (M w p).map (eval (matchingPositionEntry (l w) (l' w))) = 1 := by
-          ext i j
-          let a : n' := e'.symm ⟨i, i.isLt.trans p.isLt⟩
-          let b : n := e.symm ⟨j, j.isLt.trans_le hp⟩
-          have ha : decreasingPosition (l' w) a = i := calc
-            _ = (e' a : ℕ) := (he' a).1
-            _ = i := by simp [a]
-          have hb : decreasingPosition (l w) b = j := calc
-            _ = (e b : ℕ) := (he b).1
-            _ = j := by simp [b]
-          simp only [M, Matrix.map_apply, Matrix.of_apply, map_sum]
-          rw [Finset.sum_eq_single a]
-          · rw [Finset.sum_eq_single b]
-            · simp [ha, hb, matchingPositionEntry, Matrix.one_apply, Fin.ext_iff]
-            · intro b' _ hne
-              have hb' : decreasingPosition (l w) b' ≠ j := by
-                rw [(he _).1, ← hb, (he _).1]
-                exact fun h ↦ hne (e.injective (Fin.ext h))
-              simp [hb']
-            · simp
-          · intro a' _ hne
-            have ha' : decreasingPosition (l' w) a' ≠ i := by
-              rw [(he' _).1, ← ha, (he' _).1]
-              exact fun h ↦ hne (e'.injective (Fin.ext h))
-            simp [ha']
+  have h_highest := isJointHighest_prod_det_pow_staircaseWeight (s := 1) (γ := ea w) (γ' := -eb w)
+    (ν := HCParam.lowestKType (ε := 1) (l' w)) (o := decreasingPosition (l w))
+    (hl w).1 (hl' w).1 (by simp [decreasingPosition]) _ (h_cols w) (by simp)
+    (by simp [hl'.lowestKType_eq, diagramWeight_apply, vacuumWeight])
+  let c := matchingScalar (.std 1 1 (ea w) (-eb w)) (l' w) (-l w)
+    layer (∏ p : Fin (card n'), (M w p).det ^ κ w p)
+  have hc : layer =
+      c • ∏ p : Fin (card n'), (M w p).det ^ κ w p := by
+    simpa [c, M, staircaseBlock] using hm.eq_smul_matchingScalar
+      (hm.isJointHarmonic_matchedLayerMinorProd).isJointHighest.isPreJointHarmonic
+      h_highest.isPreJointHarmonic
+  let e := decreasingPositionEquiv (hl w).1
+  have he := decreasingPositionEquiv_spec (hl w).1
+  let e' := decreasingPositionEquiv (hl' w).1
+  have he' := decreasingPositionEquiv_spec (hl' w).1
+  have h_eval : eval (matchingPositionEntry (l w) (l' w))
+      (∏ p : Fin (card n'), (M w p).det ^ κ w p) = 1 := by
+    rw [map_prod]
+    apply Finset.prod_eq_one
+    intro p _
+    by_cases hp : p.val ≤ card n
+    · have h_block :
+          (M w p).map (eval (matchingPositionEntry (l w) (l' w))) = 1 := by
+        ext i j
+        let a : n' := e'.symm ⟨i, i.isLt.trans p.isLt⟩
+        let b : n := e.symm ⟨j, j.isLt.trans_le hp⟩
+        have ha : decreasingPosition (l' w) a = i := calc
+          _ = (e' a : ℕ) := (he' a).1
+          _ = i := by simp [a]
+        have hb : decreasingPosition (l w) b = j := calc
+          _ = (e b : ℕ) := (he b).1
+          _ = j := by simp [b]
+        simp only [M, Matrix.map_apply, Matrix.of_apply, map_sum]
+        rw [Finset.sum_eq_single a]
+        · rw [Finset.sum_eq_single b]
+          · simp [ha, hb, matchingPositionEntry, Matrix.one_apply, Fin.ext_iff]
+          · intro b' _ hne
+            have hb' : decreasingPosition (l w) b' ≠ j := by
+              rw [(he _).1, ← hb, (he _).1]
+              exact fun h ↦ hne (e.injective (Fin.ext h))
+            simp [hb']
           · simp
-        rw [map_pow, RingHom.map_det]
-        change ((M w p).map (eval (matchingPositionEntry (l w) (l' w)))).det ^ κ w p = 1
-        rw [h_block, det_one, one_pow]
-      · have hκp : κ w p = 0 := by
-          simpa using h_cols w 1 p (by simpa using Nat.lt_of_not_ge hp) p.isLt
-        simp [hκp]
-    have hcu : u w = c := by
-      change eval (matchingPositionEntry (l w) (l' w)) (jointHarmonicAt ea eb l l' 1 1 w) = c
-      rw [hc, smul_eval, h_eval, mul_one]
-    exact hcu.symm ▸ hc
+        · intro a' _ hne
+          have ha' : decreasingPosition (l' w) a' ≠ i := by
+            rw [(he' _).1, ← ha, (he' _).1]
+            exact fun h ↦ hne (e'.injective (Fin.ext h))
+          simp [ha']
+        · simp
+      rw [map_pow, RingHom.map_det]
+      change ((M w p).map (eval (matchingPositionEntry (l w) (l' w)))).det ^ κ w p = 1
+      rw [h_block, det_one, one_pow]
+    · have hκp : κ w p = 0 := by
+        simpa using h_cols w 1 p (by simpa using Nat.lt_of_not_ge hp) p.isLt
+      simp [hκp]
+  have h_layer : eval (matchingPositionEntry (l w) (l' w)) layer = 1 :=
+    eval_matchingPositionEntry_matchedLayerMinorProd hl hl' hκ w
+  have hc_one : c = 1 := by
+    have h := congrArg (⇑(MvPolynomial.eval (matchingPositionEntry (l w) (l' w)))) hc
+    rw [h_layer, smul_eval, h_eval, mul_one] at h
+    exact h.symm
+  simpa [M, staircaseBlock, hc_one] using hc
+
+/-- The factor that relates the joint harmonic to the Schur polynomial. -/
+noncomputable def ThetaLift.jointHarmonicSchurCoeff {E : Type} [Field E] [CMType E]
+    (κ : InfinitePlace E → ℕ → ℕ) (ea eb : InfinitePlace E → ℤ)
+    (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ) : ℂ :=
+  (∏ w : InfinitePlace E, eval (matchingPositionEntry (l w) (l' w))
+    (jointHarmonicAt ea eb l l' 1 1 w)) *
+      (detPow ℂ (fun _ ↦ n) (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)).eval
+        (permArray fun w ↦ decreasingPosition (l w))
+
+/-- For corresponding definite parameters, the local layer products each evaluate to one.
+The Schur coefficient is the determinant factor of the column permutation array. -/
+private theorem ThetaLift.jointHarmonicSchurCoeff_eq_detPow {E : Type} [Field E] [CMType E]
+    {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
+    {ea eb ec : InfinitePlace E → ℤ}
+    (hl : IsHCParam κ ec l) (hl' : IsHCParam κ ea l') (hκ : IsLiftWeight n n' κ eb ec) :
+    jointHarmonicSchurCoeff κ ea eb l l' =
+      (detPow ℂ (fun _ ↦ n) (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)).eval
+        (permArray fun w ↦ decreasingPosition (l w)) := by
+  have h_one (w : InfinitePlace E) :
+      eval (matchingPositionEntry (l w) (l' w)) (jointHarmonicAt ea eb l l' 1 1 w) = 1 :=
+    eval_matchingPositionEntry_matchedLayerMinorProd hl hl' hκ w
+  simp [jointHarmonicSchurCoeff, h_one]
+
+/-- The joint harmonic is a multiple of the Fock polynomial of two highest vectors. Let `E` be a CM
+field, let the weight `(κ, ec)` of rank `n` go up to rank `n'` along `eb`, and let
+`l`, `l'` be parameters of `(κ, ec)` and `(κ, ea)`. Then `jointHarmonic ea eb l l' 1 1` is a
+multiple of `schurCoeffPoly` at the highest vectors of `l` and of `l'`, the latter paired by the
+Gram matrix `weylGramOver` of the weight. `jointHarmonic ea eb l l' 1 1` is the product over the
+infinite places `w` of the matched layer products `jointHarmonicAt`, each in the variables of `w` and,
+by `isJointHarmonic_jointHarmonicAt`, a joint highest vector for the match of `l' w` with `-l w`.
+Here a parameter is twice the Harish-Chandra parameter, and `schurCoeffPoly A ξ` is the polynomial
+`z ↦ Aᵀ S_κ(z) ξ` for the Schur matrix `S_κ`. -/
+lemma ThetaLift.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
+    {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
+    {ea eb ec : InfinitePlace E → ℤ}
+    (hl : IsHCParam κ ec l) (hl' : IsHCParam κ ea l')
+    (hκ : IsLiftWeight n n' κ eb ec) :
+    jointHarmonicSchurCoeff κ ea eb l l' • schurCoeffPoly (highestVector κ l' ᵥ* weylGramOver) (highestVector κ l) =
+      jointHarmonic ea eb l l' 1 1 := by
+  classical
+  let M (w : InfinitePlace E) (p : ℕ) : Matrix (Fin p) (Fin p) (MvPolynomial (n' × n) ℂ) :=
+    staircaseBlock 1 (decreasingPosition (l w)) (l' w) 1 p
+  have h_staircase (w : InfinitePlace E) :
+      jointHarmonicAt ea eb l l' 1 1 w = ∏ p : Fin (card n'), (M w p).det ^ κ w p :=
+    matchedLayerMinorProd_eq_staircaseProd hl hl' hκ w
   -- The Schur matrix of `x`, times the scalar `d`, maps the evaluation vector at the array `y` to
   -- the evaluation vector at the product `x y` (`schur_mulVec_weylEval`).
   let y : ((_ : InfinitePlace E) × n) × ℕ → ℂ := permArray fun w ↦ decreasingPosition (l w)
   let d : ℂ := (detPow ℂ (fun _ ↦ n) (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)).eval y
-  change ((∏ w : InfinitePlace E, u w) * d) • _ = _
+  rw [jointHarmonicSchurCoeff_eq_detPow hl hl' hκ]
+  change d • _ = _
   refine funext fun x ↦ ?_
   have h_schur : d * eval x (schurCoeffPoly (highestVector κ l' ᵥ* weylGramOver) (weylEval _ κ y)) =
       ∏ w : InfinitePlace E, ∏ p : Fin (card n'),
         eval (fun v : n' × n ↦ x (w, v)) (M w p)ᵀ.det ^ κ w p := by
     rw [eval_schurCoeffPoly hκ, ← smul_eq_mul, ← dotProduct_smul, schur_mulVec_weylEval hκ.1,
       highestVector, ← dotProduct_mulVec, ← GL.eval_toPoly, toPoly_weylEval]
-    simp [M, y, RingHom.map_det, AlgHom.map_det, Matrix.map, permArray, highestPoly, tableauPoly,
+    simp [M, staircaseBlock, y, RingHom.map_det, AlgHom.map_det, Matrix.map, permArray, highestPoly, tableauPoly,
       ite_and, apply_ite, weylKernel, rowSubst, minor, Matrix.transpose]
-  rw [smul_eval, mul_assoc, highestVector.eq_def κ l, h_schur]
-  simp [jointHarmonic, hu, det_transpose, prod_mul_distrib, eval_rename, Function.comp_def]
+  rw [smul_eval, highestVector.eq_def κ l, h_schur]
+  simp [jointHarmonic, h_staircase, det_transpose, eval_rename, Function.comp_def]
 
 /-- The coefficient relating the harmonic theta lift to the algebraic lift with jet scale `c`. -/
 noncomputable def ThetaLift.harmonicThetaLiftCoeff {E : Type} [Field E] [CMType E]
-    [DecidableEq n'] [DecidableEq n] [WeilData E]
     (κ : InfinitePlace E → ℕ → ℕ) (ea eb : InfinitePlace E → ℤ)
     (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ) (c : ℂ) : ℂ :=
   jointHarmonicSchurCoeff κ ea eb l l' / c ^ boxes κ (card n') / card (WeylIndex n κ)

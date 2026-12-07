@@ -159,6 +159,8 @@ lemma hasDerivAt_integral_inv_one_add_smul_mul (hX : ‖X‖ ≤ 2⁻¹) {s : �
 lemma commute_inv_one_add_smul (hY : Commute Y X) (s : ℝ) : Commute Y (1 + s • X)⁻¹ := by
   simpa using Matrix.Commute.zpow_right ((Commute.one_right Y).add_right (hY.smul_right s)) (-1)
 
+omit [DecidableEq n] in
+open scoped Classical in
 /-- A matrix that commutes with all values of a continuous function `G` commutes with its
 integral. -/
 lemma commute_intervalIntegral {G : ℝ → Matrix n n ℂ} {a b : ℝ}

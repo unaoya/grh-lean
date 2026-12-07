@@ -53,7 +53,7 @@ private lemma norm_inv_le_exp_of_ellVal_le {p : ℕ} [ThePrime p] {ι : PadicIso
 lattices in a finite family, at torsion level two above their common error bound. -/
 private lemma _root_.GoodTwists.Selmer.exists_torsionLevel_of_eventually_selmerData
     {p : ℕ} [ThePrime p] {E : Type} [Field E] [CMFieldWithRoot5040 E]
-    {I : Type} [Finite I] {r : I → Type}
+    {I : Type} {r : I → Type}
     [∀ i : I, Fintype (r i)] [∀ i : I, DecidableEq (r i)] {R : ∀ i : I, GalRep p E (r i)}
     {bad : Finset (FinPlace E)} {ramified : Set (FinPlace E)} {g₀ : Gal(Ω/E)} {rankBound c : ℕ}
     (h_rank : ∀ i : I, Fintype.card (r i) ≤ rankBound)

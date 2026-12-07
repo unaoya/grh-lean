@@ -1,6 +1,10 @@
 module
 
 public import KeyTheorems.Exchange.MatchedFunctions.MatchingPartners
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
 
 /-!
 # Criteria for a function with a matched function to lie in a stable space; vanishing of lifts
@@ -118,16 +122,19 @@ lemma IntegralFrame.basisDetCharacterValue_spec (A : IntegralFrame F n m b) (σ 
     simp [IntegralFrame.basisDetCharacterValue, IntegralFrame.basisMatrixLKI, h.dualL_mul_K,
       h.dualL_mul_I, h.dualL_mul_L, ↓fromRows_mul_fromCols, ← det_mul, ← submatrix_mul]
 
+omit [DecidableEq b] [Fintype a] [Fintype b] in
 /-- Let χ be tame (χ⁻¹ on the units of O is a primitive character of the finite ring O/ϖO) and let Ψ
 be locally constant with a matched function Φ for χ over O (`AreMatched`: for k in GL_n(O), Φ at the
 rows a of k⁻¹ is χ(det k) times Ψ at the columns b of k, in the order e, and both vanish
 elsewhere). Then for some c, the function Ψ is invariant under translation by ϖ ^ c times integral
 matrices. The former `matchedTranslationExponent_spec` used the least such exponent. -/
-lemma exists_pow_smul_translation_invariant (hΨ : IsLocallyConstant Ψ)
+lemma exists_pow_smul_translation_invariant [Finite a] [Finite b] (hΨ : IsLocallyConstant Ψ)
     (hΦΨ : AreMatched V.O e χ Φ Ψ) :
     ∃ c : ℕ, ∀ t : Matrix n b F, IsIntMatrix O t →
       ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y := by
   classical
+  let : Fintype a := Fintype.ofFinite a
+  let : Fintype b := Fintype.ofFinite b
   -- `Ψ` is locally constant with compact support, so the `t` that fix it form an open set. It
   -- contains `0`; the integral matrices are compact and `ϖ ^ c` tends to `0`.
   obtain ⟨-, hΨ_mem, -⟩ := mem_sameSectionPairs_iff.1 (hΦΨ.mem_sameSectionPairs hχ hΨ)
@@ -139,6 +146,7 @@ lemma exists_pow_smul_translation_invariant (hΨ : IsLocallyConstant Ψ)
       isCompact_O.matrix (h_translate.isOpen_fiber Ψ) (by simp_intro _ _)
   exact h_maps.exists.imp fun c hc t ht ↦ congrFun (hc ht)
 
+omit [Fintype a] in
 /-- Let χ be tame (χ⁻¹ on the units of O is a primitive character of the finite ring O/ϖO), let Φ be
 a matched function of Ψ for χ over O (`AreMatched`: Φ at the rows a of k⁻¹ is χ(det k) times Ψ at
 the columns b of k, for k in GL_n(O), the n indices being split as b ⊕ a by e, and both vanish
@@ -147,7 +155,7 @@ the standard datum `stdColDatum χ s` is χ⁻¹(det s y) at integral y with det
 elsewhere. Let x be integral with s x = 1, let Ψ be invariant under translation by ϖ ^ c times
 integral matrices, and let d = ϖ ^ (-c) (1 - x (s - ϖ ^ c s)). Then Ψ(k⁻¹ x) p(d k y) =
 |p(d k y)| Ψ(y) for k in GL_n(O). -/
-lemma match_mul_stdColDatum_translate (hΦΨ : AreMatched V.O e χ Φ Ψ) {p : Matrix n b F → ℂ}
+lemma match_mul_stdColDatum_translate [Finite a] (hΦΨ : AreMatched V.O e χ Φ Ψ) {p : Matrix n b F → ℂ}
     {x : Matrix n b F} {s : Matrix b n F} (hx : IsIntMatrix O x) (hs : IsIntMatrix O s)
     (hsx : s * x = 1) {r : Matrix n b F → ℕ}
     (hp_eq : ∀ y : Matrix n b F, p y = r y • stdColDatum χ s y) {c : ℕ}
@@ -221,6 +229,7 @@ private lemma integral_norm_intGL_translate [CompactSpace (intGL n V.O)]
     _ = _ := integral_mul_right_eq_self (μ := Measure.haar)
       (fun k : intGL n V.O ↦ ‖f ((d * k : GL n F).val * y)‖) q
 
+omit [Fintype a] in
 /-- Let χ be tame and let P be a GL_n(F)-stable space of functions on n × b matrices that are
 locally constant, compactly supported and zero outside a set U. Suppose that P contains
 p = r · `stdColDatum χ s`, where `stdColDatum χ s` is the standard datum of the integral matrix s
@@ -228,7 +237,7 @@ p = r · `stdColDatum χ s`, where `stdColDatum χ s` is the standard datum of t
 with r(x) ≠ 0 at an integral x with s x = 1. Then P contains every locally constant Ψ that has a
 matched function Φ for χ over O (with the n indices split as b ⊕ a by e, Φ at the rows a of k⁻¹ is
 χ(det k) times Ψ at the columns b of k, for k in GL_n(O), and both vanish elsewhere). -/
-lemma match_mem_of_stdColDatum
+lemma match_mem_of_stdColDatum [Finite a]
     (hP_stable : ∀ g : GL n F, ∀ f ∈ P, (fun y : Matrix n b F ↦ f (g.val * y)) ∈ P)
     (hP_le : P ≤ schwartzBruhat U) (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.O e χ Φ Ψ)
     {p : Matrix n b F → ℂ} {x : Matrix n b F} {s : Matrix b n F} (hp : p ∈ P)
@@ -316,7 +325,7 @@ lemma IntegralFrame.stdColDatum_shear_of_isIntMatrix (A : IntegralFrame F n m b)
 additive character of R with φ(π x) = ψ(ϖ⁻¹ x), and l a section of the reduction of matrices by π.
 The sum over b × b matrices r over R of η(det r) ψ(ϖ⁻¹ trace(T l(r))) is the finite matrix Fourier
 transform at π(T). It vanishes whenever η(det π(T)) = 0. -/
-lemma sum_mul_addChar_lift_eq_zero {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
+lemma sum_mul_addChar_lift_eq_zero {R : Type} [CommRing R] [Fintype R]
     {π : V.O →+* R} {η : MulChar R ℂ} (h_prim : IsPrimitiveMulChar η)
     {φ : AddChar R ℂ} (hφ : φ.IsPrimitive) {ψ : AddChar F ℂ}
     (hφπ : ∀ x : V.O, φ (π x) = ψ (V.ϖ⁻¹.1 * x)) {l : Matrix b b R → Matrix b b V.O}
@@ -389,6 +398,7 @@ private lemma map_matrixSectionPreservingOne {R S : Type} [Semiring R] [Semiring
   · simp [matrixSectionPreservingOne, hr, one_apply, apply_ite π]
   · simpa [matrixSectionPreservingOne, hr] using h_lift (r i j)
 
+omit [Fintype a] in
 /-- Let χ be tame, let ψ have conductor O, and let P be a GL_n(F)-stable space of locally constant,
 compactly supported functions on n × b matrices that vanish outside a set U. The standard datum of
 K' is the function S₀(y) = χ⁻¹(det K' y) at integral y with det K' y a unit of O, 0 elsewhere, and S
@@ -398,7 +408,7 @@ contains every f ∈ M with Λ f = 0 for all matrices T and functionals Λ such 
 Λ(S₀) for all z, and Λ(S₀) = 0 in case T is primitive, that is, integral with an integral left
 inverse; for the square matrix T this means T ∈ GL_b(O) (`h_kill`). Then P contains every locally
 constant Ψ that has a matched function Φ for χ over O. -/
-lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
+lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing [Finite a]
     (hP_stable : ∀ g : GL n F, ∀ f ∈ P, (fun y : Matrix n b F ↦ f (g.val * y)) ∈ P)
     (hP_le : P ≤ schwartzBruhat U) (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.O e χ Φ Ψ)
     (A : IntegralFrame F n m b) {ψ : AddChar F ℂ} {M : Submodule ℂ (Matrix n b F → ℂ)}
@@ -525,7 +535,7 @@ lemma Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
     (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) [IsBaseAdapted D]
     (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
-    {p : Type} [Fintype p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    {p : Type} [Finite p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
     {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ}
     (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched O σ 𝔠.semilocalChar Φ Ψ)
     (h_coeff : ∀ T : Matrix b b E, Tᴴ = -T →
@@ -585,7 +595,7 @@ the idempotent adele `idemAdele S.conjClosure`, which is `1` on `S` and `0` else
 integral at the places of `S` and their conjugates and the hermitian `Q` is integral at
 `𝔠.ramifiedPlaces`, then `e • P + (1 - e) • Q` has integral finite part. -/
 lemma Weil.Exchange.SplitTameChar.isIntMatrix_glue_hermitian {E : Type} [Field E] [CMType E]
-    {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) {ι : Type*} [Fintype ι]
+    {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) {ι : Type*}
     {S : Set (FinPlace E)} (hS : S = (𝔠.ramifiedPlaces : Set (FinPlace E)).conjClosureᶜ)
     {P Q : Matrix ι ι (𝔸 E)} (hQ : Qᴴ = Q) (P_int : IsIntMatrix (closureIntegers S) P)
     (Q_int : IsIntMatrix O (Q.map (componentsAt 𝔠))) :
@@ -893,7 +903,7 @@ theorem Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched
     (h_van : D.CentreCoeffVanishesOnSelfDualOrNonrepresented V'
       (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)))
     (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
-    {p : Type} [Fintype p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    {p : Type} [Finite p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
     {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ}
     (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched O σ 𝔠.semilocalChar Φ Ψ) :
     𝒟 Ψ = 0 := by

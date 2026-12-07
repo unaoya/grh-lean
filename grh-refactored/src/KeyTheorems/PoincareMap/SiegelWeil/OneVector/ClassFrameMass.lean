@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.Series.FillingClassMass
 public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.FrameMass
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Bounds for the class count weighted by the local frame masses

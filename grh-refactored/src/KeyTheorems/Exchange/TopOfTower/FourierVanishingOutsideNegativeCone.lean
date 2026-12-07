@@ -1,6 +1,9 @@
 module
 
 public import AutomorphicTheory.ThetaLift.Weil.Periods.DescentVanishing
+public import KeyTheorems.Exchange.SiegelWeil.SingularForms.CentreCoefficients
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Theta coefficients vanish off negative forms
@@ -47,7 +50,6 @@ open Exchange
 
 open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
-open PoincareMap
 
 section NonnegativeVanishing
 
@@ -317,7 +319,7 @@ subspace of finite dimension in which only `0` is fixed. Then an invariant bound
 vanishes at every vector of `W` with continuous orbit: the mean of the orbit is a fixed vector of
 `W`. -/
 lemma Exchange.apply_eq_zero_of_forall_fixed_eq_zero {G V : Type*} [Group G]
-    [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [NormedAddCommGroup V]
+    [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [NormedAddCommGroup V]
     [NormedSpace ℂ V] [CompleteSpace V] (ρ : G →* V →L[ℂ] V) {W : Submodule ℂ V}
     [FiniteDimensional ℂ W] (h_stable : ∀ g : G, ∀ w ∈ W, ρ g w ∈ W)
     (h_fixed : ∀ w ∈ W, (∀ g : G, ρ g w = w) → w = 0) {l : V →L[ℂ] ℂ}
@@ -439,7 +441,7 @@ open NumberField (InfinitePlace)
 /-- Right translation by an element of a compact subgroup preserves the left Haar measure of a
 locally compact group: the modular function is `1` on compact subgroups. -/
 lemma Exchange.haar_map_mul_right_of_isCompact {H : Type*} [Group H] [TopologicalSpace H]
-    [IsTopologicalGroup H] [LocallyCompactSpace H] [SecondCountableTopology H] [T2Space H]
+    [IsTopologicalGroup H] [LocallyCompactSpace H] [SecondCountableTopology H]
     [MeasurableSpace H] [BorelSpace H] {C : Subgroup H} (hC : IsCompact (C : Set H)) (k : C) :
     (haar : Measure H).map (· * (k : H)) = haar := by
   -- both sides are Haar measures, and they agree on the compact neighbourhood `A * C`, which is
@@ -456,7 +458,7 @@ variable {E : Type} [Field E] [CMType E] [H : WeilData E] {a b m n : Type} [Fint
   [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m] [Fintype n]
   [DecidableEq n]
 
-omit H [DecidableEq b] in
+omit H [DecidableEq b] [Fintype b] in
 /-- The stabiliser of an adelic frame is closed, as the inverse image of the frame
 under its continuous orbit map. -/
 private lemma isClosed_adelicFrameStabilizer {s : n → ℤˣ} (x' : Matrix n b (𝔸 E)) :
@@ -470,7 +472,7 @@ private lemma isCompact_conjMaxCompact_subgroupOf {s : n → ℤˣ} {S : Subgrou
     IsCompact (((ConjAct.toConjAct w • maxCompact E s).subgroupOf S) : Set S) :=
   (isCompact_maxCompact.smul _).preimage_val hS
 
-omit [DecidableEq b] in
+omit [DecidableEq b] [Fintype b] in
 /-- Let `C` be the elements of the stabiliser of an adelic frame `x'` that lie in the conjugate of
 `maxCompact E s` by `u⁻¹` at the real place `τ`, with an invariant probability measure `κ`. Suppose
 that only the zero functional on Fock space is invariant, for the weight `μ` of `ν`, under the

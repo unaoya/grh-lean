@@ -36,7 +36,6 @@ open Exchange
 
 open ThetaLift.Rows Rows
 
-open PoincareMap
 
 section Isolation
 
@@ -48,7 +47,7 @@ open ThetaLift.Rows
 
 /-- A point of the archimedean unitary group has operator norm at least `1` at every place, so the
 largest of these norms is at least `1`. -/
-@[bound] theorem one_le_maxOpNorm {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n]
+@[bound] theorem one_le_maxOpNorm {E n : Type} [Field E] [NumberField E] [Fintype n]
     [DecidableEq n] [Nonempty n] {s : n → ℤˣ} (h : GInf E s) : 1 ≤ maxOpNorm h := by
   obtain ⟨w⟩ : Nonempty (InfinitePlace E) := inferInstance
   exact (U.one_le_norm (h w)).trans (norm_le_pi_norm (fun w ↦ (h w : Matrix n n ℂ)) w)
@@ -259,7 +258,7 @@ private theorem integral_norm_holMinorsPi_mul_pow_le
 /-- The doubled parameter satisfies `|2 * u i + twoRho (-o) ⊤ i| ≤ 2 * ⌊A⌋₊ + card n`
 if the weight entry has `|(u i : ℝ)| ≤ A`. -/
 lemma abs_two_mul_add_twoRho_le_of_abs_le
-    {n : Type} [Fintype n] [DecidableEq n] (o u : n → ℤ) (i : n) {A : ℝ}
+    {n : Type} [Fintype n] (o u : n → ℤ) (i : n) {A : ℝ}
     (hi : |(u i : ℝ)| ≤ A) :
     |2 * u i + twoRho (-o) ⊤ i| ≤ (2 * ⌊A⌋₊ + Fintype.card n : ℕ) := by
   have h_abs : (u i).natAbs ≤ ⌊A⌋₊ := Nat.le_floor (by simpa using hi)

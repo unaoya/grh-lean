@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Holomorphic data, functions of a level, and theta kernels modulo 𝔪 as level multipliers

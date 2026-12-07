@@ -2,6 +2,7 @@ module
 
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.ReducedPoints
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Short vectors and uniqueness for near frames

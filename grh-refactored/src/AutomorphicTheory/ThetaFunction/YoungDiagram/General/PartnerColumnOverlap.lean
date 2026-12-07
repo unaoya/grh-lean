@@ -21,7 +21,7 @@ open Finset SchurModule
 /-- If the height-one places and the exceptional box-count places each belong to one
 class, two places in distinct classes have column overlap at most `3u` at exponent zero. -/
 lemma columnBoxOverlapBound_zero_le_of_ne_placeClass
-    {Φ : Type} {C : Type*} [Fintype Φ] [DecidableEq Φ] (cls : Φ → C)
+    {Φ : Type} {C : Type*} [DecidableEq Φ] (cls : Φ → C)
     (aClass bClass : C) (aPlaces bPlaces : Finset Φ)
     (ha : ∀ τ ∈ aPlaces, cls τ = aClass) (hb : ∀ τ ∈ bPlaces, cls τ = bClass)
     (k t gap a p N : ℕ) (firstWeight : Φ → ℕ) (h_rank : 1 < N)

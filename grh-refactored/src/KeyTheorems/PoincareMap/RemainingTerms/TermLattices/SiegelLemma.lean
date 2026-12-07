@@ -2,11 +2,13 @@ module
 
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
-public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import KeyTheorems.PoincareMap.Adelic.Reduction.LatticeCovolumes
 public import Foundations.Analysis.General.Analysis.PackingAndSobolev
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicMatrices
 public import KeyTheorems.PoincareMap.Abstract.SubmoduleIndexZeta
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Discriminants of sublattices, Siegel's lemma and a height zeta function of subspaces
@@ -420,12 +422,14 @@ lemma finrank_ker_conjTranspose {t s : ℕ} (hts : t + s = Fintype.card κ) {x :
   rw [h_range, finrank_top, Module.finrank_pi, Module.finrank_pi, Fintype.card_fin] at h_rank
   omega
 
+omit [DecidableEq κ] in
 /-- Let `E` be a CM field with a chosen CM type (`CMType E`), and let `x`, `y`, `B` be matrices over
 `E`. If the columns of `y` span the hermitian orthogonal `ker xᴴ` of the columns of `x` and `B` is
 invertible, then the hermitian orthogonal of the columns of `y Bᵀ` is the column span of `x`. -/
 lemma ker_conjTranspose_mul_transpose {t s : ℕ} {x : Matrix κ (Fin t) E} {y : Matrix κ (Fin s) E}
     (hy : colSpan y = xᴴ.mulVecLin.ker) {B : Matrix (Fin s) (Fin s) E} (hB : B.det ≠ 0) :
     (y * Bᵀ)ᴴ.mulVecLin.ker = colSpan x := by
+  classical
   have hxy : xᴴ * y = 0 := mul_eq_zero_of_colSpan_le_ker hy.le
   have hyx : yᴴ * x = 0 := by simpa using congrArg conjTranspose hxy
   obtain ⟨f, g, h_split⟩ := exists_mul_add_mul_eq_one hy.ge

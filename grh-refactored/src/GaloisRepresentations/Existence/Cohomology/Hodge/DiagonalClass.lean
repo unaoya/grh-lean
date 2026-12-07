@@ -1,6 +1,10 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.Hodge.GrothendieckSymbol
+public import GaloisRepresentations.Existence.Cohomology.Hodge.PointClasses
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # The Hodge class of the diagonal of a variety with an atlas, with its local description

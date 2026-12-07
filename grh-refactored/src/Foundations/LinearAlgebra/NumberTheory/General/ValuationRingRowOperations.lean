@@ -4,7 +4,7 @@ public import Foundations.PowerSeries.General.Algebra.SeriesCongruences
 
 /-! # Row operations over the p-adic valuation ring -/
 
-open FormalSeries MatrixAlgebra NumberFields
+open FormalSeries MatrixAlgebra
 
 @[expose] public section
 
@@ -13,19 +13,19 @@ open Finset Matrix
 open scoped Classical in
 /-- Divide values in the ambient field, returning an integral coefficient when possible. -/
 noncomputable def MatrixAlgebra.integralDirectionQuotient {p : ℕ} [Fact p.Prime]
-    (a b : valRingCp p) : valRingCp p :=
-  if h : (a : ℂ_[p]) / b ∈ valRingCp p then ⟨_, h⟩ else 0
+    (a b : PadicComplexInt p) : PadicComplexInt p :=
+  if h : (a : ℂ_[p]) / b ∈ PadicComplexInt p then ⟨_, h⟩ else 0
 
 /-- Eliminate the values of a single form, with the first largest pivot in row order. -/
 noncomputable def MatrixAlgebra.directionRowOperation {p : ℕ} [Fact p.Prime] {m : ℕ}
-    (a : Fin m → valRingCp p) (α : valRingCp p) : Matrix (Fin m) (Fin m) (valRingCp p) :=
+    (a : Fin m → PadicComplexInt p) (α : PadicComplexInt p) : Matrix (Fin m) (Fin m) (PadicComplexInt p) :=
   match (List.finRange m).argmax fun k ↦ ‖(a k : ℂ_[p])‖ with
   | none => 1
   | some k₀ => updateCol 1 k₀ fun k ↦ if k = k₀ then α else -integralDirectionQuotient (a k) (a k₀)
 
 /-- The row operation has determinant dividing the modulus and imposes divisibility on the form. -/
-lemma MatrixAlgebra.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin m → valRingCp p)
-    (α : valRingCp p) :
+lemma MatrixAlgebra.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin m → PadicComplexInt p)
+    (α : PadicComplexInt p) :
     let u := directionRowOperation a α
     u.det ∣ α ∧ ∀ k : Fin m, α ∣ (u *ᵥ a) k := by
   let weight (k : Fin m) := ‖(a k : ℂ_[p])‖
@@ -49,15 +49,15 @@ lemma MatrixAlgebra.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ
       · apply Subtype.ext
         simp [c, integralDirectionQuotient, ht, h₀]
       · have h_quot : (a k : ℂ_[p]) / a k₀ = (t : ℂ_[p]) := by simp [ht, h₀]
-        have h_mem : (a k : ℂ_[p]) / a k₀ ∈ valRingCp p := h_quot.symm ▸ t.property
+        have h_mem : (a k : ℂ_[p]) / a k₀ ∈ PadicComplexInt p := h_quot.symm ▸ t.property
         have h_c : c k = t := by
           apply Subtype.ext
           change (integralDirectionQuotient (a k) (a k₀) : ℂ_[p]) = _
           rw [integralDirectionQuotient, dite_eq_left h_mem]
           exact h_quot
         rwa [h_c]
-    let b (k : Fin m) : valRingCp p := if k = k₀ then α else -c k
-    let u : Matrix (Fin m) (Fin m) (valRingCp p) := updateCol 1 k₀ b
+    let b (k : Fin m) : PadicComplexInt p := if k = k₀ then α else -c k
+    let u : Matrix (Fin m) (Fin m) (PadicComplexInt p) := updateCol 1 k₀ b
     have h_u : directionRowOperation a α = u := by
       have h_some : (List.finRange m).argmax (fun k ↦ ‖(a k : ℂ_[p])‖) = some k₀ := h_arg
       simp [directionRowOperation, h_some, u, b, c]
@@ -77,13 +77,13 @@ lemma MatrixAlgebra.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ
 
 /-- Impose the congruences on a supplied list of forms by composing the row operations. -/
 noncomputable def MatrixAlgebra.directionRowOperations {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
-    (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
-    Matrix (Fin m) (Fin m) (valRingCp p) :=
+    (indices : List ι) (A : ι → Fin m → PadicComplexInt p) (α : ι → PadicComplexInt p) :
+    Matrix (Fin m) (Fin m) (PadicComplexInt p) :=
   indices.foldr (fun i g ↦ directionRowOperation (g *ᵥ A i) (α i) * g) 1
 
 /-- The composed operations impose every congruence on the list. -/
 lemma MatrixAlgebra.directionRowOperations_spec {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
-    (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
+    (indices : List ι) (A : ι → Fin m → PadicComplexInt p) (α : ι → PadicComplexInt p) :
     let g := directionRowOperations indices A α
     g.det ∣ (indices.map α).prod ∧ ∀ i ∈ indices, ∀ k : Fin m, α i ∣ (g *ᵥ A i) k := by
   induction indices with

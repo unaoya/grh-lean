@@ -1,8 +1,11 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Local measure bounds and local densities at a finite place
@@ -214,6 +217,7 @@ lemma contentScalar_mul_inv (u : Aˣ) {v c : A} (h : v * c = u.val) : c * (v * u
 def contentScalarUnit (u : Aˣ) (v c : A) (h : v * c = u.val) : Aˣ :=
   Units.mkOfMulEqOne c (v * u⁻¹.val) (contentScalar_mul_inv u h)
 
+omit [DecidableEq ι] in
 /-- Content: if some entry of `p` is a unit of `A`, there are a unit `t` of `A` and a row `r` over
 `integers` with `r ⬝ᵥ p = t` such that `c • p` is integral exactly when `t * c ∈ integers`.
 With supplied splitting operations, the Hermite computation determines the row. -/
@@ -222,6 +226,7 @@ theorem exists_content {p : ι → A} {i : ι} (h_unit : IsUnit (p i))
     ∃ t : Aˣ, ∃ r ∈ intVectors integers ι,
       r ⬝ᵥ p = t ∧
       ∀ c : A, (∀ j : ι, c * p j ∈ integers) ↔ t * c ∈ integers := by
+  classical
   -- Hermite form of the column `p`: there is `V` in `GL(O)` such that `p` is a scalar times column
   -- `i` of `V`, the scalar being the product of row `i` of `V⁻¹` with `p`.
   obtain ⟨V, (hV : V ∈ intGL ι P.integers), _, -,
@@ -249,10 +254,10 @@ otherwise. -/
 noncomputable def contentIndex (i : ι) (p : ι → A) : ℝ≥0∞ :=
   ⨅ _ : IsUnit (p i), volume {c : A | ∀ j : ι, c * p j ∈ integers}
 
-omit [DecidableEq ι] in
+omit [Fintype ι] [DecidableEq ι] in
 /-- The content index at `i` is a measurable function of the vector. -/
 @[fun_prop]
-theorem measurable_contentIndex {i : ι} : Measurable (P.contentIndex i) := by
+theorem measurable_contentIndex [Countable ι] {i : ι} : Measurable (P.contentIndex i) := by
   classical
   unfold contentIndex
   simp_rw [iInf_eq_if]
@@ -260,8 +265,10 @@ theorem measurable_contentIndex {i : ι} : Measurable (P.contentIndex i) := by
   -- integral; elsewhere it is constant.
   have h_units : MeasurableSet {p : ι → A | IsUnit (p i)} :=
     measurableEmbedding_units_val.measurableSet_range.preimage (by fun_prop)
+  have h_vectors : MeasurableSet (intVectors P.integers ι : Set (ι → A)) :=
+    MeasurableSet.univ_pi' (t := fun _ : ι ↦ (P.integers : Set A)) fun _ ↦ isOpen_O.measurableSet
   have h_integral : MeasurableSet {q : A × (ι → A) | ∀ j, q.1 * q.2 j ∈ integers} :=
-    measurable_smul isOpen_isCompact_volume_intVectors.1.measurableSet
+    measurable_smul h_vectors
   exact .ite h_units (measurable_measure_prodMk_right h_integral) measurable_const
 
 /-- Let ζ_O(μ) ≤ 2, V ∈ GL_ι(O), β a unit, and single out the coordinates indexed by κ of Vᴴw,

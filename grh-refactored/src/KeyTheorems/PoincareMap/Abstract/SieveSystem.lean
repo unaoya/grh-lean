@@ -84,7 +84,7 @@ structure SieveSystem (u : C → U) (ι : U → C) (n : ℕ) (J : ℕ → (ℕ �
       (IsUnit ξ → ‖∫ c : C, f c‖ ≤ β ξ * (Λ i p * Λ i q))
   /-- The top form `J (n + 1)` is a positive semidefinite kernel on heads with the same entry at
   position `n`. -/
-  posSemidef {κ : Type} [Fintype κ] (a : κ → ℕ → U) (t : U) :
+  posSemidef {κ : Type} [Finite κ] (a : κ → ℕ → U) (t : U) :
       (∀ i : κ, a i n = t) → (Matrix.of fun i j : κ ↦ J (n + 1) (a i) (a j)).PosSemidef
   /-- The top form `J (n + 1)` is jointly continuous. -/
   continuous : Continuous (J (n + 1)).uncurry
@@ -108,7 +108,7 @@ private lemma norm_prod_mul_le_prod_mul {f : τ → ℂ} {g : τ → ℝ} {a : �
 
 /-- Schur's product theorem for finitely many kernels: the entrywise product of positive
 semidefinite kernels `A v` over `v ∈ s` and `B` is positive semidefinite. -/
-private lemma posSemidef_prod_mul {σ κ : Type} [Fintype κ] {A : σ → κ → κ → ℂ} {B : κ → κ → ℂ}
+private lemma posSemidef_prod_mul {σ κ : Type} {A : σ → κ → κ → ℂ} {B : κ → κ → ℂ}
     (hA : ∀ v : σ, (Matrix.of (A v)).PosSemidef) (hB : (Matrix.of B).PosSemidef) (s : Finset σ) :
     (Matrix.of fun i j : κ ↦ (∏ v ∈ s, A v i j) * B i j).PosSemidef := by
   classical

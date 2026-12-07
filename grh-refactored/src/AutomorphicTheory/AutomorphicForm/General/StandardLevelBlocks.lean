@@ -4,7 +4,7 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceL
 
 /-! # Block sums in the standard level and their reduction -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 namespace AutomorphicForm.Rows
 end AutomorphicForm.Rows

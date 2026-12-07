@@ -112,7 +112,7 @@ instance : D.HasLogUpper (log D.chosenGroupOrder) (32 * D.logX) := by
   have h_size : (D.r * D.t : ℝ) ^ 2 * D.f * log D.M ≤ exp (32 * D.logX) :=
     D.le_of_hasLogBound
   have h_log : log D.chosenGroupOrder ≤ (D.r * D.t : ℝ) ^ 2 * D.f * log D.M := by
-    simpa only [AdmissibleData.chosenGroupOrder, AdmissibleData.M, Nat.cast_mul] using
+    simpa only [AdmissibleData.chosenGroupOrder, AdmissibleData.LevelPrimes.M, Nat.cast_mul] using
       log_residueLinearGroupOrder_le_of_levelProduct D.levelPrime_isSplitPrimeProductNorm (D.r * D.t)
   exact hasLogUpper_of_le_of_nonneg (h_log.trans h_size) (log_natCast_nonneg _)
 
@@ -305,13 +305,13 @@ def levelX : Subgroup (Gf D.E (D.X j)) :=
 /-- The level of stage j is a level: it lies in `UnitaryGroups.stdLevel` and is open. -/
 instance isLevel_levelX {j : ℕ} : IsLevel (D.levelX j) :=
   isLevel_lastRowCongruenceLevel D.chosenLevel
-    (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
+    D.piN_ne_zero
 
 /-- The level of stage 0 is free: for the group `Γ` of rational points and this level `K`, the
 groups `Γ ∩ g K g⁻¹` are trivial. -/
 lemma classAut_levelX_zero_eq_bot :
     ∀ g : Gf D.E (D.X 0), classAut stdRatPoints (D.levelX 0) g = ⊥ :=
-  D.classAut_eq_bot_of_le_chosenLevel inf_le_left (by grind [card_X, n_apply])
+  D.classAut_eq_bot_of_le_chosenLevel inf_le_left (by grind [card_X, AdmissibleData.TowerRanks.n_apply])
 
 end AdmissibleData
 

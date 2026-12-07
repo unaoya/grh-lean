@@ -21,9 +21,9 @@ open Polynomial Cardinal
 
 variable {E : Type} [Field.{0} E] [CMBase E] {n : Type} [Fintype.{0} n] [DecidableEq n]
 
-omit [DecidableEq n] in
+omit [Fintype n] [DecidableEq n] in
 /-- A finite type embeds in ℂ. -/
-lemma nonempty_embedding_complex : Nonempty (n ↪ ℂ) :=
+lemma nonempty_embedding_complex [Finite n] : Nonempty (n ↪ ℂ) :=
   (Cardinal.le_def n ℂ).mp (mk_le_aleph0.trans (aleph0_le_mk ℂ))
 
 /-- A chosen injection `n ↪ ℂ` that lists the roots of `t(P)` when these, counted with

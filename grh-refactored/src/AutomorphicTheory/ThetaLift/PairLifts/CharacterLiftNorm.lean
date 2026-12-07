@@ -39,7 +39,7 @@ level and the tame twist. See
 `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData` for the doubling formula.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -48,7 +48,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -378,7 +377,7 @@ noncomputable def pairLiftVolumeFactor (E : Type) [Field E] [CMType E]
 
 /-- The factor in the squared norm of the pair lift coming from volumes, chosen places,
 the hook number and the Weyl dimension. -/
-noncomputable def _root_.ThetaLift.LValueData.pairLiftNormFactor [WeilData E] : ℂ :=
+noncomputable def _root_.ThetaLift.LValueData.pairLiftNormFactor : ℂ :=
   pairLiftVolumeFactor E n * (∏ i : X.ChosenIndex, ((X.chosenPlace i).q - 1) : ℕ) *
     hookNumber X.descentPair.columnCount (rankAt fun _ : NumberField.InfinitePlace E ↦ n) *
     card (WeylIndex n X.descentPair.columnCount)

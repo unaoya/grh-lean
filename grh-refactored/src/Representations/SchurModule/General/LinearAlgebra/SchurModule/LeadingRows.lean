@@ -1,6 +1,7 @@
 module
 
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 /-!
 # Fillings whose columns begin with the leading rows
@@ -422,6 +423,7 @@ lemma sum_leadingWedgeMatrix_mulVec_smul [DecidableEq Φ]
 
 variable [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (m τ)]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Over the integers, the image under `fillingMatrix n κ` of the evaluation vector `weylEval n κ y`
 at an integer array `y` (a vector indexed by `WeylIndexFamily n κ`) has as coordinates the products
 of minors `fillingPoly` of the fillings, evaluated at `y`. -/
@@ -430,6 +432,7 @@ lemma fillingMatrix_mulVec_weylEval_int (y : (Σ τ : Φ, n τ) × ℕ → ℤ) 
       fun T : ColumnFilling n κ ↦ aeval y (fillingPoly ℤ T) :=
   funext fun T ↦ by rw [← fillingMatrixOver_int, fillingMatrixOver_mulVec_weylEval, aeval_eq_eval]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (m τ)] in
 /-- Here `fillingMatrix` embeds the Weyl module into tensors, with basis the fillings, and
 `weylEval` is its vector of evaluations at an integer array. Putting the first `q τ` rows on top of
 the fillings of the rows `m τ` (the map `leadingWedgeMatrix`) sends the tensor of the evaluation
@@ -459,6 +462,7 @@ noncomputable def leadingWedgeCoords
   (fillingMatrixLeftInverse (n := n) (κ := κ) *
     (leadingWedgeMatrix κ h_rank * fillingMatrix m (flatColumns q κ))) *ᵥ ζ
 
+omit [∀ τ : Φ, DecidableEq (m τ)] in
 /-- Adding the leading rows in Weyl coordinates gives the same tensor as adding them to the
 column fillings. -/
 lemma leadingWedgeCoords_spec
@@ -466,6 +470,7 @@ lemma leadingWedgeCoords_spec
     (ζ : WeylIndexFamily m (flatColumns q κ) → ℤ) :
     fillingMatrix n κ *ᵥ leadingWedgeCoords h_rank ζ =
       leadingWedgeMatrix κ h_rank *ᵥ fillingMatrix m (flatColumns q κ) *ᵥ ζ := by
+  classical
   -- With `Q` a left inverse of `F = fillingMatrix n κ`, the map `F Q` fixes the range of `F`. The
   -- images of the evaluation vectors lie in this range, and linear maps that agree on evaluation
   -- vectors are equal.
@@ -489,11 +494,13 @@ noncomputable def hookScaledLeadingWedgeCoords
     WeylIndexFamily n κ → ℤ :=
   leadingWedgeCoords h_rank (hookScaledPolyCoords (κ := flatColumns q κ) (fillingPoly ℤ T₀))
 
+omit [∀ τ : Φ, DecidableEq (m τ)] in
 /-- The lifted coordinates represent the larger product of minors scaled by the smaller hook number. -/
 theorem hookScaledLeadingWedgeCoords_spec
     (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt n τ) (T₀ : ColumnFilling m (flatColumns q κ)) :
     toPoly n κ (hookScaledLeadingWedgeCoords h_rank T₀) =
       hookNumber (flatColumns q κ) (rankAt m) • fillingPoly ℤ (leadingWedge h_rank T₀) := by
+  classical
   -- Take such a vector `ζ` for the smaller diagram, and let `η` be its image. At an array with
   -- invertible top blocks the claim is the identity for `ζ` at the Schur complement, times
   -- `leadingFactor`.

@@ -1,7 +1,9 @@
 module
 
+public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
 public import Representations.UnitaryGroups.Adelic.Unitary.StrongApproximation
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import Foundations.Analysis.General.Measure.HaarModulus
 public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbertData
 public import NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings

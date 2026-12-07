@@ -34,7 +34,7 @@ Notions from other files:
 Known; see `Representations.DiscreteSeries.HighestWeightCoefficients.HighestVectorExtension` for sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.maxCompactU
 end MatrixAlgebra.maxCompactU

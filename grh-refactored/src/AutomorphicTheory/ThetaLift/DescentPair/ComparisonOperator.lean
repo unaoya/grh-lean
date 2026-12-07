@@ -27,7 +27,7 @@ open Space LevelPlaces LevelPlaces.LevelForm Submodule
 
 /-- The comparison operator formed from a gluing map, a stabilizer multiplier and a hook number. -/
 noncomputable def comparisonOperator
-    {E r n U : Type} [Field E] [CMType E] [WeilData E]
+    {E r n U : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
     (O : DescentPair E r n) (G : U →ₗ[ℂ] O.FormV) (A : ℕ) (hk : ℤ) : Module.End ℂ O.FormV :=
@@ -35,7 +35,7 @@ noncomputable def comparisonOperator
 
 /-- Pull back a comparison operator along a lift by composing with the lift and its adjoint. -/
 noncomputable def pullbackComparison
-    {E r n U : Type} [Field E] [CMType E] [WeilData E]
+    {E r n U : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
     (O : DescentPair E r n) (Θ : U →ₗ[ℂ] O.FormV) (T : Module.End ℂ O.FormV) : Module.End ℂ U :=
@@ -64,7 +64,7 @@ lemma isOrthogonalToFalseLifts_smul_comp_adjoint
 then the scaled composition of `G` and its adjoint preserves integrality at `ι`. The
 integer `A` in the scale must be divisible by the orders of the class stabilizers. -/
 lemma smul_comp_adjoint_apply_mem_integralForm {E r n U I : Type}
-    [Field E] [CMType E] [WeilData E] [Fintype r] [DecidableEq r]
+    [Field E] [CMType E] [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] [NormedAddCommGroup U] [InnerProductSpace ℂ U]
     [Module.Finite ℂ U] [Fintype I]
     (O : DescentPair E r n) (G : U →ₗ[ℂ] O.FormV) (f : I → U) (A : ℕ) {κ : ℂ}
@@ -118,8 +118,6 @@ lemma normSqAt_sum_le (O : DescentPair E r n) (σ : ℂ ≃+* ℂ) {I : Type} [F
       exact Finset.sum_le_sum fun j _ ↦
         (Complex.re_le_norm _).trans (O.norm_map_innerAt_le σ (f i) (f j))
     _ = _ := by rw [pow_two, Finset.sum_mul_sum]
-
-variable [WeilData E]
 
 /-- At `σ`, the operator norm of the scaled composition from a tight frame is bounded by
 the stabilizer multiplier times the sum of the products of the norms of its images

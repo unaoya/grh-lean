@@ -22,12 +22,13 @@ open MvPolynomial Matrix IsLocalRing Function Module Finset Fintype Kronecker Po
 
 /-! ### Linear algebra and divisibility -/
 
+open scoped Classical in
 /-- Elementary divisors of a matrix `J` over a valuation domain with at least as many rows as
 columns, as witnessed by an embedding `ι` of the column indices in the row indices: there are an
 invertible `P` and a matrix `Q` with a left inverse `R` such that column `i` of `J * P⁻¹` is `t i`
 times column `i` of `Q`. -/
 lemma exists_mul_inv_eq_mul_diagonal {O I I' : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
-    [Fintype I] [DecidableEq I] [Fintype I'] [DecidableEq I'] (ι : I ↪ I') (J : Matrix I' I O) :
+    [Fintype I] [DecidableEq I] [Fintype I'] (ι : I ↪ I') (J : Matrix I' I O) :
     ∃ (Q : Matrix I' I O) (R : Matrix I I' O) (P : GL I O) (t : I → O),
       R * Q = 1 ∧ J * P⁻¹.val = Q * diagonal t := by
   -- A Hermite form reduces `J` to a square matrix `D`, which has a Smith form.
@@ -185,10 +186,10 @@ lemma card_add_card_le_mul_finrank [Fintype X] [Fintype I] [DecidableEq X] [Deci
   · rintro (j | j) hj
     exacts [hQ j, hU j (inr_mem_disjSum.1 hj)]
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [Fintype E] in
 /-- If `u` is a multiple of `a * w` with `w` in the maximal ideal and `a • O ^ E` lies in
 `G + u • O ^ E`, then `a • O ^ E` lies in `G`, by Nakayama's lemma. -/
-lemma smul_top_le_of_le_sup_smul_top {a u w : O} {G : Submodule O (E → O)}
+lemma smul_top_le_of_le_sup_smul_top [Finite E] {a u w : O} {G : Submodule O (E → O)}
     (hw : w ∈ maximalIdeal O) (hu : a * w ∣ u)
     (h_le : a • (⊤ : Submodule O (E → O)) ≤ G ⊔ u • ⊤) :
     a • (⊤ : Submodule O (E → O)) ≤ G := by
@@ -200,14 +201,15 @@ lemma smul_top_le_of_le_sup_smul_top {a u w : O} {G : Submodule O (E → O)}
   exact le_of_le_smul_of_le_jacobson_bot (Module.Finite.fg_top.map _)
     (maximalIdeal_le_jacobson ⊥) (h_le.trans (sup_le_sup_left h_small G))
 
+open scoped Classical in
 /-- Let `O` be a valuation domain. Let the matrix `Q` have the left inverse `R`, so that its columns
 are a basis of a direct summand of `O ^ (X × I)`, and let `B` be a near inverse of `A`: `A * B ≡ a`
 modulo `u`, where `u` is a multiple of `a` times a non-unit `w`. Let every vector `φ` in the images
 of `Q` and `B` have all its values `φ (x, ·)` in `C`, and let `h` reduce into `S` modulo the maximal
 ideal whenever `u • h ∈ C`. Then `a • O ^ E` lies in the span of the image of `A * Q` and of at most
 `#X * dim S - #E` further vectors. -/
-lemma exists_finset_card_le_smul_top_le_sup_span [Fintype X] [Fintype I] [DecidableEq X]
-    [DecidableEq I] {Q B : Matrix (X × I) E O} {R A : Matrix E (X × I) O}
+lemma exists_finset_card_le_smul_top_le_sup_span [Fintype X] [Fintype I]
+    {Q B : Matrix (X × I) E O} {R A : Matrix E (X × I) O}
     {a u w : O} {C : Submodule O (I → O)} {S : Submodule (ResidueField O) (I → ResidueField O)}
     (hR : R * Q = 1) (hw : w ∈ maximalIdeal O) (hu : a * w ∣ u)
     (h_near : ∀ i j : E, u ∣ (A * B - a • (1 : Matrix E E O)) i j)

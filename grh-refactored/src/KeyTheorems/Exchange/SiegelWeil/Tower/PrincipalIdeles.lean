@@ -29,7 +29,7 @@ open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields Un
 
 @[expose] public section
 
-open Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
+open Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
 

@@ -44,8 +44,8 @@ structure HasRallisTerminalLevel {E Row Tail : Type} [Field E] [CMType E] [WeilD
 /-- The chosen contribution to the Gram factor is invariant under a reindexing of
 the chosen places: `O₁.chosenFactor = O₂.chosenFactor`. -/
 theorem DescentPair.chosenFactor_eq_of_chosenPlace_equiv
-    {E Row Col : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype Row] [DecidableEq Row] [Fintype Col] [DecidableEq Col]
+    {E Row Col : Type} [Field E] [CMType E]
+    [Fintype Row] [DecidableEq Row] [Fintype Col]
     (O₁ O₂ : DescentPair E Row Col) (e : O₁.ChosenIndex ≃ O₂.ChosenIndex)
     (h_places : ∀ i, O₁.chosenPlace i = O₂.chosenPlace (e i)) :
     O₁.chosenFactor = O₂.chosenFactor := by
@@ -55,7 +55,7 @@ theorem DescentPair.chosenFactor_eq_of_chosenPlace_equiv
 /-- The Gram factor at `O₂`, divided by the number of its residue matrices,
 is `O₁.chosenFactor * O₂.twistFactor` when the chosen places of the two pairs agree. -/
 theorem DescentPair.gramFactor_div_card_eq_of_chosenPlace_equiv
-    {E Row Col : Type} [Field E] [CMType E] [WeilData E]
+    {E Row Col : Type} [Field E] [CMType E]
     [Fintype Row] [DecidableEq Row] [Fintype Col] [DecidableEq Col]
     (O₁ O₂ : DescentPair E Row Col) (e : O₁.ChosenIndex ≃ O₂.ChosenIndex)
     (h_places : ∀ i, O₁.chosenPlace i = O₂.chosenPlace (e i)) :

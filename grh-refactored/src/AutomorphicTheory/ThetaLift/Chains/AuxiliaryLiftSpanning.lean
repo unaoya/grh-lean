@@ -17,7 +17,7 @@ class count and conjugate coefficient norm sum.
 Source: undetermined.
 -/
 
-open AutomorphicForm Finset FormalSeries MatrixAlgebra NumberField NumberFields PadicHodge
+open AutomorphicForm Finset FormalSeries MatrixAlgebra NumberField NumberFields
   ProductFormula SchurModule
   UnitaryGroups
 

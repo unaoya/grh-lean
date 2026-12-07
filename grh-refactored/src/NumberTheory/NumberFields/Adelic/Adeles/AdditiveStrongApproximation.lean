@@ -1,5 +1,7 @@
 module
 
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.AdditiveCharacter
 public import NumberTheory.NumberFields.Adelic.Hecke.Basic
 public import Foundations.LinearAlgebra.General.Topology

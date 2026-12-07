@@ -126,7 +126,7 @@ relations `L` contains these images, then the module of cocycles for `ρ` unrami
 obey `L` is at most as long as `Sel_Q(T ψ)`, both with coefficients in `Frac(O) / O`. -/
 lemma divisibleSelmerLength_le_divisibleLength {p : ℕ} [ThePrime p] {E O n : Type} [Field E]
     [CMFieldWithRoot5040 E] [CommRing O]
-      [IsDomain O] [IsDiscreteValuationRing O] [Fintype n] [DecidableEq n]
+      [Fintype n] [DecidableEq n]
     {ρ : Gal(Ω/E) → Matrix n n O} {S : Set (FinPlace E)} {L : Set (Gal(Ω/E) →₀ Matrix n n O)}
     {O₀ : Type} [CommRing O₀] [IsDomain O₀] [IsDiscreteValuationRing O₀] [PadicIntegerRing O₀ p]
     {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} (T : SelmerDatum p S₀ g₀ O₀ n)

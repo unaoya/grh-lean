@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaLift.Weil.Periods.BesselOrbitCuts
 public import AutomorphicTheory.ThetaLift.Weil.Periods.Unfolding
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Finite cuts for an unfolded Bessel period
@@ -27,7 +28,7 @@ open AutomorphicForm.Seesaw MeasureTheory
 
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [WeilData E]
   [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
-  [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+  [DecidableEq X] [DecidableEq X']
   {s : ℕ} {N : E} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ}
   {V : Space E ι ε} {V' : Space E ι' ε'} {Y : Grading V N X s}
 

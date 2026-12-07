@@ -1,8 +1,8 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
-public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
 
 /-!
 # Hermitian spaces with a graded lattice

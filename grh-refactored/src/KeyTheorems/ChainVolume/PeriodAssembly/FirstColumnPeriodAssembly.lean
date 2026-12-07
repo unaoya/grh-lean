@@ -32,7 +32,7 @@ public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus

@@ -18,7 +18,7 @@ Cuspidal comparison identifies the Hecke multiplicities of the good form spaces.
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -74,7 +74,7 @@ private lemma trace_sphericalHeckeActionOnForms_mul_tupleIdem_eq
 the action of any element of the chosen residue group algebra. -/
 lemma sphericalHeckeActionOnForms_mapsTo_range_levelRep_bot
     {E n I : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [Fintype I] [DecidableEq I] (w : I → FinPlace E) [IsConjApart w]
+    [Finite I] (w : I → FinPlace E) [IsConjApart w]
     {s : n → ℤˣ} (V : Space E n s) (l : NumberField.InfinitePlace E → n → ℤ)
     (T : (sphericalHeckeActionOnForms (trivialOn n (Set.range w)) (levelOf w ⊥) l).range)
     (f : ℂ[∀ i : I, GL n (ResField (w i))]) :

@@ -47,6 +47,7 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {ζ : WeylIndex n κ → ℂ} {Ξ : (WeylIndex n κ' → ℂ) → ℂ}
 
 open scoped Classical in
+omit [DecidableEq n] in
 private lemma period_pairing_smul (N : ℕ) (β : ℂ)
     (h_period : ∀ v, v ⬝ᵥ A.map (↑) *ᵥ ζ = β * Ξ v)
     (v : WeylIndex n κ' → ℂ) :

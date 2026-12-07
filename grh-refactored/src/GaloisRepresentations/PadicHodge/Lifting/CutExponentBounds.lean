@@ -195,10 +195,11 @@ open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter in
 /-- Suppose that no three letters with `T` follow one another with both gaps between `1` and `J`.
 Then some letter `i.stepBack l` with `0 < l ≤ 2 * J + 1` is followed by `J` letters without `T`. -/
 lemma _root_.PadicHodge.Lift.KummerChart.Letter.exists_stepBack_hasThinSuccessors {T : k.Letter → Prop}
-    [DecidablePred T] {J : ℕ}
+    {J : ℕ}
     (h_sparse : ∀ i : k.Letter, ∀ s ∈ Icc 1 J, ∀ t ∈ Icc 1 J,
       T i → T ((k.letterFrob ^ s) i) → ¬T ((k.letterFrob ^ (s + t)) i)) (i : k.Letter) :
     ∃ l ∈ Set.Ioc 0 (2 * J + 1), (i.stepBack l).HasThinSuccessors T J := by
+  classical
   let cuts := (Ioc 0 (2 * J + 1)).filter fun l ↦ ∀ t ∈ Icc 1 J,
     ¬T ((k.letterFrob ^ t) (i.stepBack l))
   have h_mem {l : ℕ} : l ∈ cuts ↔

@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.ClassField.Local.TameLocalReciprocity
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 public import NumberTheory.ClassField.Global.AlbertBrauerHasseNoether
 

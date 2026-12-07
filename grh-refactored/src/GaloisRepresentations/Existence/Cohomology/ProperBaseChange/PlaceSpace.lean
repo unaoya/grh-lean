@@ -2,6 +2,7 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits
 public import GaloisRepresentations.Existence.General.Geometry.ProperFunctors
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # The space of places of residue fields and its properness over the base

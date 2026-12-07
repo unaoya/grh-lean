@@ -18,7 +18,7 @@ the product of the chosen places and `Q` is the product of the twist places.
 Source: undetermined. The local residue comparisons use the Chinese remainder theorem.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace AutomorphicForm.LevelPlaces
 end AutomorphicForm.LevelPlaces

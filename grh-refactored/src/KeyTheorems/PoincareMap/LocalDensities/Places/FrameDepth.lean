@@ -1,6 +1,10 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.DepthWeightsOnPositionBalls
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # From stable frame products to the size of a position
@@ -19,7 +23,7 @@ bound on the matrix of the relative position.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -34,6 +38,19 @@ open Matrix MeasureTheory Measure ENNReal Sum Set Function FloorGroups Size Plac
 variable {A ι : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A]
   [Place A] [Fintype ι] [DecidableEq ι] {m j : ℕ} {p : ℕ → Aˣ} {a : Fin 𝔰.ϱ} {T : 𝔰.Form A}
   [IsHermitianUnit T.splitGram] {F : PlaceData ι T m} {Γ : Gauge F} {g x y : T.G}
+
+/-- The relative position bound `9 + (4 * 5 + 12) * 𝔰.ϱ + 4` uses size 9 on the last quotient,
+short duals of size 5 on each floor, and cost 4 to pass from lengths to matrix entries.
+The fixed cost 12 per floor is `3 + 1 + 6 + 2` for taking a coefficient by the form, subtracting
+the dual component, comparing the forms at the two points, and subtracting the three lift terms. -/
+def relativePositionSizeExponent (𝔰 : Shape) : ℕ :=
+  9 + (4 * 5 + 12) * 𝔰.ϱ + 4
+
+/-- The relative position exponent fits below `99 * 𝔰.n` for comparison with the shell budgets. -/
+lemma relativePositionSizeExponent_le (𝔰 : Shape) :
+    relativePositionSizeExponent 𝔰 ≤ 99 * 𝔰.n := by
+  change 9 + (4 * 5 + 12) * 𝔰.ϱ + 4 ≤ 99 * (𝔰.ϱ + 1)
+  omega
 
 namespace Gauge
 
@@ -103,14 +120,15 @@ lemma hasCongruentLiftsWithSizeBound_last_quotient_of_close {u v : T.G}
 /-- Bounded depths bound the position. Let u x and v x y lie in the box `F.boxSet` for some u, v in
 the Bessel unipotent group `T.besselU`, with (v x y - u x) / `F.levelUnit` of size 2, where
 `F.levelUnit` is the level. If each set 𝔡_a = `F.stableProducts a x y` contains a unit whose inverse
-has size 1, then (y - 1) / `F.levelUnit` has size 99 n (`Γ.HasMatrixSize`), where n = `𝔰.n`. -/
+has size 1, then (y - 1) / `F.levelUnit` has size
+`relativePositionSizeExponent 𝔰` (`Γ.HasMatrixSize`). -/
 lemma hasMatrixSize_sub_one_of_forall_stableProducts
     (h_pair : ∃ u ∈ T.besselU, ∃ v ∈ T.besselU,
       u * x ∈ F.boxSet ∧
       v * (x * y) ∈ F.boxSet ∧
       Γ.HasMatrixSize 2 (F.levelUnit⁻¹.val • ((v * (x * y)).val.val - (u * x).val.val)))
     (h_unit : ∀ a : Fin 𝔰.ϱ, ∃ c : Aˣ, ↑c ∈ F.stableProducts a x y ∧ ↑c⁻¹ ∈ Γ.ofSize 1) :
-    Γ.HasMatrixSize (99 * 𝔰.n) (F.levelUnit⁻¹.val • (y.val.val - 1)) := by
+    Γ.HasMatrixSize (relativePositionSizeExponent 𝔰) (F.levelUnit⁻¹.val • (y.val.val - 1)) := by
   -- The frame is balanced at both points. Descend from Y^(ϱ) to the whole space.
   obtain ⟨u, hu, v, hv, hx, hy, h_close⟩ := h_pair
   have h_dual (a : Fin 𝔰.ϱ) : Γ.HasShortDual F.levelUnit x (x * y) a 5 := by
@@ -118,14 +136,14 @@ lemma hasMatrixSize_sub_one_of_forall_stableProducts
     exact hasShortDual_of_mem_stableProducts hc hc_size
   have h_top : Γ.HasCongruentLiftsWithSizeBound F.levelUnit x (x * y) 𝔰.ϱ 9 :=
     hasCongruentLiftsWithSizeBound_last_quotient_of_close hu hv hy h_close
-  -- Each floor costs `4 * 5 + 12`, and `9 + 32 ϱ` leaves room below `99 n`.
+  -- Each floor adds `4 * 5 + 12` to the length bound.
   have h_differ : Γ.HasCongruentLiftsWithSizeBound F.levelUnit x (x * y) 0 (9 + (4 * 5 + 12) * 𝔰.ϱ) :=
     h_top.on_whole_space_of_hasShortDual F.star_levelUnit Γ.levelUnit_mem_ofSize le_rfl
       (fun a ha ↦ (isBalanced_of_isNear (j := 𝔰.ϱ)
         (mem_partialUnitriangularGroup_of_mem_besselU hu) hx ha).inducedLengthLe)
       (fun a ha ↦ (isBalanced_of_isNear (j := 𝔰.ϱ)
         (mem_partialUnitriangularGroup_of_mem_besselU hv) hy ha).inducedLengthLe) fun a _ ↦ h_dual a
-  exact (h_differ.hasMatrixSize_sub_one F.star_levelUnit).mono
+  exact h_differ.hasMatrixSize_sub_one F.star_levelUnit
 
 /-- The multiplier used to construct a stable product below the head. -/
 def stableProductUnit (Γ : Gauge F) : Aˣ := Γ.closePairUnit (8 * 𝔰.ϱ + 7)
@@ -174,7 +192,7 @@ inverse of the level M = `F.levelUnit` have size 1 for S (`hM`), and let the num
 the Bessel unipotent group `T.besselU`, with (v x y - u x) / M of size 2. Let w_p⁻¹ x and w_q⁻¹ x y
 be near at j (`F.IsNear`), where w_p = `weylElem j p` and w_q = `weylElem j q`. If each
 𝔡_a = `F.stableProducts a x y` with a ≥ j contains a unit whose inverse has size 1, then (y - 1) / M
-has size 99 `𝔰.n`. Sizes refer to Γ unless S is named. -/
+has size `relativePositionSizeExponent 𝔰`. Sizes refer to Γ unless S is named. -/
 lemma hasMatrixSize_sub_one_of_stableProducts {q : ℕ → Aˣ} (S : Gauge F) (hj : j ≤ 𝔰.ϱ)
     (hp : S.IsHead j p) (hq : S.IsHead j q) (hM : j ≠ 0 → ↑F.levelUnit⁻¹ ∈ S.ofSize 1)
     (hS : j ≠ 0 → S.ofSize (10 * 𝔰.n) ⊆ Γ.ofSize 1)
@@ -186,7 +204,7 @@ lemma hasMatrixSize_sub_one_of_stableProducts {q : ℕ → Aˣ} (S : Gauge F) (h
     (h_near_y : F.IsNear j ((weylElem j q)⁻¹ * (x * y)))
     (h_unit : ∀ a : Fin 𝔰.ϱ, j ≤ a.val →
       ∃ c : Aˣ, ↑c ∈ F.stableProducts a x y ∧ ↑c⁻¹ ∈ Γ.ofSize 1) :
-    Γ.HasMatrixSize (99 * 𝔰.n) (F.levelUnit⁻¹.val • (y.val.val - 1)) := by
+    Γ.HasMatrixSize (relativePositionSizeExponent 𝔰) (F.levelUnit⁻¹.val • (y.val.val - 1)) := by
   -- Below `j` the heads provide the units, from `j` on the hypothesis `h_unit` does.
   refine hasMatrixSize_sub_one_of_forall_stableProducts h_pair fun a ↦ ?_
   by_cases ha : a < j

@@ -395,6 +395,12 @@ namespace AdmissibleData
 
 variable {P : Parameters} (D : AdmissibleData P)
 
+/-- The bound on the inverse ratios of a regular twist at a finite prime. -/
+abbrev HasRegularInverseRatioBoundAt
+    (ϑ : MFoldTwist D.E (D.M * D.N) D.m) (ι : PrimePadicIso) : Prop :=
+  ϑ.HasInverseRatioBoundAt (allowed := {w | D.IsChosen w}) (pointUpper := D.t)
+    (weightUpper := 4 * D.b) ι (D.regularRatioLogBound ι.prime)
+
 /-- The projection denominator and main-pair pairing bounds for the standard
 lifts at a given stage, tame character, and p-adic embedding. -/
 abbrev HasRegularProjectionAndPairingBoundsAt
@@ -427,17 +433,6 @@ open ThetaLift.Rows
 namespace AdmissibleData
 
 variable {P : Parameters}
-
-/-- The archimedean logarithmic bound for the comparison operator is
-`3 * (D.f * D.m * D.b * D.logB ^ 2)`. -/
-noncomputable abbrev comparisonOperatorArchLogBound (D : AdmissibleData P) : ℝ :=
-  ThetaLift.comparisonOperatorArchLogBound D.f D.m D.b D.logB
-
-/-- The logarithmic errors from the comparison determinant and the Hecke-value ratios
-for one lift, per dimension. -/
-noncomputable def liftDeterminantRatioLogError (D : AdmissibleData P) : ℝ :=
-  (D.comparisonOperatorArchLogBound + D.r * D.projectionDenominatorLogBudget) +
-    (10 * D.m * D.x₁ + D.k * D.mainPairInverseRatioLogError)
 
 /-- The summed logarithmic bound for the scalar in the chain determinant ratio, before raising it to the
 target dimension. There are `m.choose 2` pairs and at most `t` factors per pair. -/
@@ -481,11 +476,6 @@ noncomputable abbrev mainPairBaseHeckeLogBound (D : AdmissibleData P) : ℝ :=
 /-- The jet cost subtracted from the main Hecke log bound, `∑ τ, D.jetSize (D.weight τ)`. -/
 noncomputable abbrev mainPairHeckeJetLog (D : AdmissibleData P) : ℝ :=
   ThetaLift.mainPairHeckeJetLog D.weight D.jetSize
-
-/-- The logarithmic bound for the chain reciprocal at an archimedean embedding. -/
-noncomputable abbrev chainReciprocalArchLogBound (D : AdmissibleData P) : ℝ :=
-  ThetaLift.chainReciprocalArchLogBound D.m D.targetDim D.comparisonOperatorArchLogBound
-    (D.k * (D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog))
 
 end AdmissibleData
 end

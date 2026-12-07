@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import Foundations.LinearAlgebra.General.Groups.CharacterTheory
 
 /-!
@@ -31,8 +32,8 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 open MatrixAlgebra.IsCentralProj in
 /-- In a unitary representation `ρ` of a finite group, a central idempotent `z` of the group algebra
 (an idempotent whose coefficients form a class function) acts as an orthogonal projection. -/
-lemma _root_.MatrixAlgebra.IsCentralProj.isSymmetricProjection {H : Type} [Group H] [Fintype H]
-    {ρ : Representation ℂ H V} (hρ : ∀ (s : H) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ)
+lemma _root_.MatrixAlgebra.IsCentralProj.isSymmetricProjection {H : Type} [Group H] [Finite H]
+    {ρ : Representation ℂ H V} (hρ : ρ.IsUnitary)
     {z : MonoidAlgebra ℂ H} (hz : IsCentralProj z) :
     (ρ.asAlgebraHom z).IsSymmetricProjection :=
   have h_idem : IsIdempotentElem z := hz.1

@@ -50,8 +50,11 @@ lemma FixesColsOff.eq_one_add_mul_inclMatrix_transpose {e : r ↪ N} {z : Matrix
     (hz : FixesColsOff e z) : z = 1 + ((z - 1) * inclMatrix R e) * (inclMatrix R e)ᵀ := by
   linear_combination (norm := noncomm_ring [Matrix.mul_assoc]) hz
 
-private lemma submatrix_id_one_add_mul_inclMatrix_transpose (e : r ↪ N) (u : Matrix N r R) :
+omit [DecidableEq r] [Fintype N] in
+open scoped Classical in
+private lemma submatrix_id_one_add_mul_inclMatrix_transpose [Finite N] (e : r ↪ N) (u : Matrix N r R) :
     (1 + u * (inclMatrix R e)ᵀ).submatrix id e = inclMatrix R e + u := by
+  let : Fintype N := Fintype.ofFinite N
   simp [← mul_inclMatrix, Matrix.add_mul, Matrix.mul_assoc, inclMatrix_transpose_mul_self]
 
 /-- The determinant of a matrix fixing the columns outside `e` is the determinant of the
@@ -62,6 +65,8 @@ lemma FixesColsOff.det_submatrix_eq {e : r ↪ N} {z : Matrix N N R} (hz : Fixes
   rw [hz.eq_one_add_mul_inclMatrix_transpose, submatrix_id_one_add_mul_inclMatrix_transpose,
     ← inclMatrix_transpose_mul, Matrix.mul_add, inclMatrix_transpose_mul_self, det_one_add_mul_comm]
 
+omit [DecidableEq r] in
+open scoped Classical in
 /-- On a matrix fixing the columns outside `e`, checking that `w` is fixed after applying
 `φ` reduces to checking the columns indexed by `e`. -/
 lemma FixesColsOff.mul_map_submatrix_eq_iff {e : r ↪ N} {z : Matrix N N R}

@@ -107,7 +107,7 @@ noncomputable def normalizedChainVolumeReciprocal {E A B : Type} [Field E] [CMTy
     [Fintype A] (U : Type) [AddCommGroup U] [Module ℂ U]
     {m : ℕ} {X Y : ↥(Icc 1 m) → Type}
     [∀ j, NormedAddCommGroup (X j)] [∀ j, InnerProductSpace ℂ (X j)] [∀ j, Module.Finite ℂ (X j)]
-    [∀ j, NormedAddCommGroup (Y j)] [∀ j, InnerProductSpace ℂ (Y j)] [∀ j, Module.Finite ℂ (Y j)]
+    [∀ j, NormedAddCommGroup (Y j)] [∀ j, InnerProductSpace ℂ (Y j)]
     (ϑ : AutChar E) (M : Set (FinPlace E)) (Q : Finset (FinPlace E))
     (χ : ℕ → AutChar E) (t : ℕ) (e : ℤ) (lift : ∀ j, X j →ₗ[ℂ] Y j)
     (T : ∀ j, End ℂ (Y j)) (H : ↥(Icc 1 m) → LiftHeckeFactors E A B) : ℂ :=
@@ -122,7 +122,7 @@ lemma normalizedChainVolumeReciprocal_eq_prod_of_factor_eq_one
     (h_factor : chainNormQRatioFactor m t e ϑ M Q χ = 1)
     (U : Type) [AddCommGroup U] [Module ℂ U] {X Y : ↥(Icc 1 m) → Type}
     [∀ j, NormedAddCommGroup (X j)] [∀ j, InnerProductSpace ℂ (X j)] [∀ j, Module.Finite ℂ (X j)]
-    [∀ j, NormedAddCommGroup (Y j)] [∀ j, InnerProductSpace ℂ (Y j)] [∀ j, Module.Finite ℂ (Y j)]
+    [∀ j, NormedAddCommGroup (Y j)] [∀ j, InnerProductSpace ℂ (Y j)]
     (lift : ∀ j, X j →ₗ[ℂ] Y j) (T : ∀ j, End ℂ (Y j)) (H : ↥(Icc 1 m) → LiftHeckeFactors E A B) :
     normalizedChainVolumeReciprocal U ϑ M Q χ t e lift T H =
       ∏ j ∈ (Icc 1 m).attach, normalizedLiftVolumeReciprocal (lift j) (T j) (ϑ ^ j.1) M Q (H j) := by
@@ -135,7 +135,7 @@ lemma norm_map_normalizedChainVolumeReciprocal_le
     [FunLike F ℂ K] [RingHomClass F ℂ K] (σ : F)
     (U : Type) [AddCommGroup U] [Module ℂ U] {m : ℕ} {X Y : ↥(Icc 1 m) → Type}
     [∀ j, NormedAddCommGroup (X j)] [∀ j, InnerProductSpace ℂ (X j)] [∀ j, Module.Finite ℂ (X j)]
-    [∀ j, NormedAddCommGroup (Y j)] [∀ j, InnerProductSpace ℂ (Y j)] [∀ j, Module.Finite ℂ (Y j)]
+    [∀ j, NormedAddCommGroup (Y j)] [∀ j, InnerProductSpace ℂ (Y j)]
     (ϑ : AutChar E) (M : Set (FinPlace E)) (Q : Finset (FinPlace E))
     (χ : ℕ → AutChar E) (t : ℕ) (e : ℤ)
     (lift : ∀ j, X j →ₗ[ℂ] Y j) (T : ∀ j, End ℂ (Y j)) (H : ↥(Icc 1 m) → LiftHeckeFactors E A B)

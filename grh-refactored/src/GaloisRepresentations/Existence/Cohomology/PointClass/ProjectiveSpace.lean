@@ -2,6 +2,10 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.PointClass.NoetherNormalization
 public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCoefficients
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # Projective space as a functor, and injective pull-back along Noether normalisation
@@ -406,7 +410,7 @@ a family `y` of points of `Y` indexed by `G` with a map `v : B → A` of `k`-alg
 `v ∘ b σ` is a coordinate vector of `y σ` with a unit entry for each `σ`, and the values
 `v (f (X j))` generate the unit ideal. -/
 private def Existence.Variety.CutsOutLocus.galoisCover {k ι G : Type} [Field k] {R : CommRingCat}
-    [Algebra R.carrier k] [Finite ι] {Y : Over (AlgebraicGeometry.Spec R)}
+    [Algebra R.carrier k] {Y : Over (AlgebraicGeometry.Spec R)}
     (L : LineBundle Y.left ι) [Fact (L.IsProjEmbedding Y.hom)] {B : CommAlg k} {d : ℕ}
     (f : MvPolynomial (Fin (d + 1)) k →ₐ[k] B) (b : G → ι → B) : CommAlg k ⥤ Type 1 :=
   .mk
@@ -429,7 +433,7 @@ cover of a Noether normalisation. Here `f : k[X₀, …, X_d] → B` is finite a
 after every `ψ : A → C` that inverts `a`, there are `v : B → C` with `v ∘ f ∘ X = ψ ∘ w` and points
 of `Y` with coordinate vectors `v ∘ b σ`. -/
 lemma Existence.Variety.CutsOutLocus.exists_cover_point_near_prime {k ι F G : Type} [Field k] [Field F]
-    [Fintype G] {R : CommRingCat} [Algebra R k] [Finite ι] [Algebra k F]
+    [Finite G] {R : CommRingCat} [Algebra R k] [Finite ι] [Algebra k F]
     {Y : Over (AlgebraicGeometry.Spec R)} {L : LineBundle Y.left ι} [Fact (L.IsProjEmbedding Y.hom)]
     {ξ : PointsIn Y (CommAlgCat.of k F)} {g : ι → F} (hξ : IsCoordsWithUnit L ξ g) {d : ℕ}
     {Λ : Fin (d + 1) → ↥(homogeneousSubmodule ι k 1)} {B : CommAlg k}
@@ -464,6 +468,7 @@ lemma Existence.Variety.CutsOutLocus.exists_cover_point_near_prime {k ι F G : T
   choose i hi using fun σ : G ↦ ne_iff.mp (h_ne σ)
   have h_notMem (σ : G) : s (b σ (i σ)) ∉ m := fun h_mem ↦
     hi σ ((hv_s _).trans (algebraMap_residueField_eq_zero.mpr h_mem))
+  let _ : Fintype G := Fintype.ofFinite G
   refine ⟨a * ∏ σ : G, s (b σ (i σ)), m.primeCompl.mul_mem ha (prod_mem fun σ _ ↦ h_notMem σ),
     fun C ψ h_unit ↦ ?_⟩
   obtain ⟨ha_unit, h_unit_s⟩ : IsUnit (ψ a) ∧ ∀ σ : G, IsUnit (ψ (s (b σ (i σ)))) := by

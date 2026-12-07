@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.DualPair.FiniteAction
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
 
 /-!
 # Semilinear maps intertwining the Weil action up to σΔ/Δ

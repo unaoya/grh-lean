@@ -1,5 +1,6 @@
 module
 
+public import Foundations.PowerSeries.General.Algebra.PadicComplexIntegerSeries
 public import Foundations.PowerSeries.General.Algebra.FockPolynomialOperations
 public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 public import Foundations.PowerSeries.General.Algebra.PolynomialOperators
@@ -57,13 +58,13 @@ section PadicSeriesDefs
 
 variable {p : ℕ} [Fact p.Prime] {σ : Type}
 
-/-- The inclusion of power series over the integers `valRingCp p` into power series over `ℂ_[p]`, as
+/-- The inclusion of power series over the integers `PadicComplexInt p` into power series over `ℂ_[p]`, as
 a ring homomorphism. -/
-noncomputable abbrev FormalSeries.seriesToCp : MvPowerSeries σ (valRingCp p) →+* MvPowerSeries σ ℂ_[p] :=
-  MvPowerSeries.map (σ := σ) (valRingCp p).subtype
+noncomputable abbrev FormalSeries.seriesToCp : MvPowerSeries σ (PadicComplexInt p) →+* MvPowerSeries σ ℂ_[p] :=
+  PadicComplexInt.seriesToCp
 
 @[simp]
-lemma FormalSeries.seriesToCp_smul (k : valRingCp p) (f : MvPowerSeries σ (valRingCp p)) :
+lemma FormalSeries.seriesToCp_smul (k : PadicComplexInt p) (f : MvPowerSeries σ (PadicComplexInt p)) :
     seriesToCp (p := p) (σ := σ) (k • f) = (k : ℂ_[p]) • seriesToCp f :=
   rfl
 
@@ -80,26 +81,18 @@ namespace FormalSeries
 variable {σ : Type*} {R S : Type*} [CommRing R] [CommRing S] {p : ℕ} [Fact p.Prime]
 
 /-- A power series `f` in one variable over `ℂ_[p]` comes from a series over the ring of integers
-`valRingCp p` if and only if all its coefficients have norm at most one. -/
+`PadicComplexInt p` if and only if all its coefficients have norm at most one. -/
 lemma mem_range_seriesToCp {f : ℂ_[p]⟦X⟧} :
     f ∈ seriesToCp.range ↔ ∀ n : ℕ, ‖f.coeff n‖ ≤ 1 := by
-  constructor
-  · rintro ⟨g, rfl⟩ n
-    exact (g.coeff (Finsupp.single () n)).property
-  · intro hf
-    have h_mem (d : Unit →₀ ℕ) : f d ∈ valRingCp p := by
-      rw [d.unique_single]
-      exact hf (d ())
-    exact ⟨fun d ↦ ⟨f d, h_mem d⟩, rfl⟩
+  exact PadicComplexInt.mem_range_seriesToCp
 
 lemma map_pderiv (Ψ : R →+* S) (i : σ) (f : MvPowerSeries σ R) :
     MvPowerSeries.map Ψ (pderiv i f) = pderiv i (MvPowerSeries.map Ψ f) := by
   ext
   simp [coeff_pderiv]
 
-@[simp]
-lemma isUnit_integer_iff_norm_eq_one {c : valRingCp p} : IsUnit c ↔ ‖(c : ℂ_[p])‖ = 1 :=
-  Valued.integer.isUnit_iff_norm_eq_one
+lemma isUnit_integer_iff_norm_eq_one {c : PadicComplexInt p} : IsUnit c ↔ ‖(c : ℂ_[p])‖ = 1 :=
+  PadicComplexInt.isUnit_iff_norm_eq_one
 
 @[simp]
 lemma constantCoeff_linearSeries [Fintype σ] (c : σ → R) :
@@ -274,7 +267,6 @@ lemma rpow_le_norm_factorial {n : ℕ} : p ^ (-(n / (p - 1)) : ℝ) ≤ ‖(n ! 
     _ = ‖(n ! : ℂ_[p])‖ := by simp [norm_natCast_eq_inv_pow_padicValNat n.factorial_ne_zero]
 
 /-- Substituting `a` into the rescaled series `f(c X)` is substituting `c • a` into `f`. -/
-@[simp]
 lemma subst_rescale_eq_subst_smul {c : ℂ_[p]} (a : MvPowerSeries σ ℂ_[p]) (ha : HasSubst a)
     (f : ℂ_[p]⟦X⟧) :
     (rescale c f).subst a = f.subst (c • a) := by

@@ -39,7 +39,7 @@ public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import Mathlib.Algebra.Order.Chebyshev
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
@@ -130,7 +130,7 @@ variable {P : Parameters} {D : AdmissibleData P}
 
 /-- The normalized first-path scalar is nonzero, is one at the trivial twist, and has the
 prescribed modulus. Its auxiliary forms span the target space. -/
-private theorem span_auxiliaryForms_of_pathData
+theorem span_auxiliaryForms_of_pathData
     {scalar : ClassField.MFoldTwist D.E (D.M * D.N) D.m → ℂˣ} {e : ℤ} {β : ℂ}
     (h_lastPathDatum : D.HasLastPathDatum)
     (h_modulus : ClassField.HasAbsUpToNormPower (fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ ϑ.normQ) (fun ϑ ↦ (scalar ϑ : ℂ))
@@ -196,12 +196,12 @@ private theorem span_auxiliaryForms_of_pathData
   rw [ThetaLift.auxiliaryFormLogNormSqBound, exp_add]
   exact mul_le_mul (auxiliaryProjectionFactor_le_exp σ) h_period_norm (sq_nonneg _) (exp_nonneg _)
 
-/-- A normalized scalar gives auxiliary forms spanning the target. Its modulus is the product
-of the turn ratios times a power of the twisting norm. The exponent `e` is independent of
-the twist `ϑ`. -/
+/-- A scalar equal to one at the trivial twist gives auxiliary forms spanning the target.
+Its modulus is the product of the turn ratios times a power of the twisting norm, with exponent
+`e` independent of the twist `ϑ`. -/
 theorem exists_spanningAuxiliaryForms_with_turnRatioNorm :
     ∃ (γ : ClassField.MFoldTwist D.E (D.M * D.N) D.m → ℂ) (e : ℤ),
-      (∀ ϑ, γ ϑ ≠ 0) ∧
+      (∀ ϑ, γ ϑ ≠ 0) ∧ γ 1 = 1 ∧
       span ℂ {y : D.TargetForm |
         ThetaLift.HasAuxiliaryLiftBounds (fun ϑ ↦ D.Θ ϑ) 1 γ
           (fun ι ϑ ↦ Nat.Coprime ι.prime ϑ.normQ)
@@ -211,8 +211,9 @@ theorem exists_spanningAuxiliaryForms_with_turnRatioNorm :
           ThetaLift.turnRatio D.chiZero D.chiM D.gap {w | w.Divides D.piM} D.t i j ϑ := by
   obtain ⟨h_datum, scalar, ⟨e, h_modulus⟩, β, h_transfer⟩ :=
     D.exists_firstPathPeriodTransfer_with_lastPathDatum
-  obtain ⟨hγ_ne, -, hγ_norm, h_span⟩ := span_auxiliaryForms_of_pathData h_datum h_modulus h_transfer
-  exact ⟨ThetaLift.firstPathScalarRatio scalar, e, hγ_ne, h_span, hγ_norm⟩
+  obtain ⟨hγ_ne, hγ_one, hγ_norm, h_span⟩ :=
+    span_auxiliaryForms_of_pathData h_datum h_modulus h_transfer
+  exact ⟨ThetaLift.firstPathScalarRatio scalar, e, hγ_ne, hγ_one, h_span, hγ_norm⟩
 
 end AdmissibleData
 
@@ -248,7 +249,7 @@ theorem exists_spanningAuxiliaryForms_of_inverseRatioBounds
         (fun _ ↦ exp (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b)) z} = ⊤ ∧
       ∀ ι : PrimePadicIso, ‖ι.iso ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹‖ ≤
         exp (auxiliaryScalarInverseLocalLogBound D ι.prime) := by
-  obtain ⟨γ, e, hγ_ne, h_span, hγ_norm⟩ := exists_spanningAuxiliaryForms_with_turnRatioNorm (D := D)
+  obtain ⟨γ, e, hγ_ne, -, h_span, hγ_norm⟩ := exists_spanningAuxiliaryForms_with_turnRatioNorm (D := D)
   exact ⟨γ, hγ_ne, h_span, fun ι ↦
     ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product (κ := D.weight) (k := e)
       D.chiZero_hasWeight D.chiM_hasTurnPowerTameSupport D.t_odd.pos D.t_le_halfGap

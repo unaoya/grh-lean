@@ -5,10 +5,10 @@ public import KeyTheorems.ChainVolume.ChainVolumeBounds
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectionLogBounds
 
 /-!
-# Combined logarithmic bounds for the reciprocal of the chain volume
+# Archimedean and finite logarithmic bounds for the chain volume reciprocal
 
-The archimedean allowance and the finite-place bounds apply to the same chain.
-The weighted prime sums account for the jet term.
+The archimedean term separates the jet sum from the comparison and base Hecke allowances.
+The finite sum separates the weighted prime sums from the local allowances.
 -/
 
 open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductFormula Weil
@@ -26,11 +26,20 @@ namespace ThetaLift
 
 open Finset
 
+/-- The archimedean chain reciprocal separates the negative jet-size sum
+from the comparison and base Hecke allowances. -/
+lemma chainReciprocalArchLogBound_mul_sub_eq
+    (dim degree lifts : ℕ) (comparison baseHecke jet : ℝ) :
+    chainReciprocalArchLogBound lifts dim comparison (degree * (baseHecke - jet)) =
+      -(dim : ℝ) * (lifts * degree * jet) +
+        dim * (lifts * (comparison + degree * baseHecke)) := by
+  unfold chainReciprocalArchLogBound
+  ring
+
 open GoodTwists.Selmer NumberField GaloisRep _root_.Selmer UnitaryGroups Real in
-/-- Combine the archimedean and finite chain bounds using the numerical projection budget,
-the split-level inverse ratios and the weighted prime sums. The four finite-place estimates
-are derived within the theorem. -/
-lemma chainReciprocalLogBound_add_sum_le_of_level_and_weights
+/-- The weighted prime sums in the finite chain reciprocal are bounded separately
+from the projection, pairing and inverse-ratio allowances. -/
+lemma sum_chainReciprocalLocalLogBound_le_of_level_and_weights
     {P : Parameters} {stage : ℕ} {d : ℕ} [NeZero d]
     [Algebra (P.E stage) Ω]
     (hd : (d : NumberField.RingOfIntegers (P.E stage)) ∈ differentIdeal ℤ (NumberField.RingOfIntegers (P.E stage)))
@@ -67,7 +76,7 @@ lemma chainReciprocalLogBound_add_sum_le_of_level_and_weights
     (hx₁ : 0 < x₁) (h_scaleSize : ⌈x₁⌉₊ ≤ scale)
     (h_weight : ∀ τ, (scale : ℝ) / x₁ ≤ weight τ)
     (h_weightUpper : ∀ τ, (weight τ : ℝ) ≤ scale)
-    (dim : ℕ) (comparison baseHecke jet : ℝ)
+    (dim : ℕ)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
     let f := Core.numInfPlaces (P.E stage)
     let groupOrder := residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a q) residueRank
@@ -82,14 +91,13 @@ lemma chainReciprocalLogBound_add_sum_le_of_level_and_weights
     let ratio (p : ℕ) := inverseRatioLogAtPrime p q ((1 / 2) ^ p)
     let primeSumLog (p : ℕ) :=
       ThetaFunction.localPrimeSumTotal disc p (fun e ↦ placeOfInt (-p ^ e)) weight * log p
-    chainReciprocalArchLogBound steps dim comparison (sourceRank * (baseHecke - jet)) +
-      ∑ p ∈ T, chainReciprocalLocalLogBound dim steps length (ratio p)
+    ∑ p ∈ T, chainReciprocalLocalLogBound dim steps length (ratio p)
         (liftReciprocalLocalLogBound dim rank sourceRank steps ((projection p : ℝ) * log p)
           (projectionPairingLogAtPrime p (Nat.card (StdClasses K)) (projection p)) (ratio p) (primeSumLog p)) ≤
-    dim * (steps * ((comparison + rank * projectionBound) +
-      (10 * steps * ratioBound + sourceRank * (baseHecke + projectionBound + 2 * ratioBound))) +
-      chainRatioScalarLogBound steps length ratioBound -
-        steps * sourceRank * (jet - ∑ τ : Φ, ClassField.weightedPrimeSum disc scale placeOfInt weight (weight τ) τ)) := by
+    dim * (steps * sourceRank * ∑ τ : Φ, ClassField.weightedPrimeSum disc scale placeOfInt weight (weight τ) τ) +
+      dim * (steps * (rank * projectionBound +
+        (10 * steps * ratioBound + sourceRank * (projectionBound + 2 * ratioBound))) +
+        chainRatioScalarLogBound steps length ratioBound) := by
   intro f groupOrder oddBound defect projection ratio primeSumLog
   obtain ⟨h_projection, h_pairing⟩ := sum_projectionAndPairingLog_le_of_size_bounds
     (groupOrder := groupOrder) hd G classRank h_rank h_K h_x h_basis h_index h_scale h_class
@@ -99,11 +107,12 @@ lemma chainReciprocalLogBound_add_sum_le_of_level_and_weights
   have h_primes := ThetaFunction.sum_localPrimeSumTotal_mul_log_le disc placeOfInt weight
     hx₁ h_scaleSize h_weight h_weightUpper T hT
   simp only [nsmul_eq_mul, Nat.cast_ofNat, ← mul_sum] at h_primes
-  exact chainReciprocalLogBound_add_sum_le_of_component_bounds
-    T dim rank sourceRank steps length comparison baseHecke jet
+  refine (sum_chainReciprocalLocalLogBound_le T dim rank sourceRank steps length
     (fun p ↦ (projection p : ℝ) * log p)
     (fun p ↦ projectionPairingLogAtPrime p (Nat.card (StdClasses K)) (projection p))
     ratio primeSumLog (h_projection.trans h_projectionBound) (h_pairing.trans h_projectionBound)
-    h_ratio h_primes
+    h_ratio h_primes).trans_eq ?_
+  unfold chainRatioScalarLogBound
+  ring
 
 end ThetaLift

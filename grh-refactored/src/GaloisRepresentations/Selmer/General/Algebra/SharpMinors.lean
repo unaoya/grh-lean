@@ -71,7 +71,9 @@ lemma mem_matrixKernel {A : Matrix r k O} {B : Type*} [AddCommGroup B] [Module O
     w ∈ matrixKernel A B ↔ ∀ i : r, ∑ j : k, A i j • w j = 0 := by
   simp [matrixKernel]
 
-lemma smul_mem_rowLattice (A : Matrix r k O) (a : O) (v : k → O) : a • v ∈ rowLattice A a := by
+omit [Fintype k] in
+lemma smul_mem_rowLattice [Finite k] (A : Matrix r k O) (a : O) (v : k → O) : a • v ∈ rowLattice A a := by
+  let : Fintype k := Fintype.ofFinite k
   rw [pi_eq_sum_univ' v, Finset.smul_sum]
   refine sum_mem fun j _ ↦ ?_
   rw [smul_comm]
@@ -237,10 +239,12 @@ lemma length_quotient_span_row (N : Matrix k k O) :
         simp only [length_pi_of_fintype, Module.length_quotient_span_singleton_eq_addVal, addVal_prod]
     _ = addVal O (Q.1 * diagonal d * P.1).det := by simp [h_unit]
 
+omit [Fintype k] in
 /-- Over a discrete valuation ring and for `a ≠ 0` the lattice `rowLattice A a` of the rows of
 `A` and `a • 1` is free of full rank, so it is spanned by the rows of a square matrix. -/
-lemma exists_span_row_eq_rowLattice (A : Matrix r k O) {a : O} (ha : a ≠ 0) :
+lemma exists_span_row_eq_rowLattice [Finite k] (A : Matrix r k O) {a : O} (ha : a ≠ 0) :
     ∃ N : Matrix k k O, span O (Set.range N.row) = rowLattice A a := by
+  let : Fintype k := Fintype.ofFinite k
   -- Multiplication by `a` embeds `O ^ k` into the lattice, so the lattice has rank `card k`.
   let g : (k → O) →ₗ[O] rowLattice A a :=
     (LinearMap.lsmul O _ a).codRestrict _ (smul_mem_rowLattice A a)

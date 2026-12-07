@@ -45,7 +45,7 @@ Notions from other files:
 Known; see `AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries.RallisSeries` for sources.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace ClassField.AutChar
 end ClassField.AutChar

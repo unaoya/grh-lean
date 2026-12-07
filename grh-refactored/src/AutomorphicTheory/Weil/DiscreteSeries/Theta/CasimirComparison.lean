@@ -38,7 +38,7 @@ First occurrence for the dual pairs (U(p,q), U(r,s)), Canad. J. Math. 51 (1999),
 See also `AutomorphicTheory.Weil.DiscreteSeries.Theta.LocalCorrespondence`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 namespace DiscreteSeries.HCParam
 end DiscreteSeries.HCParam
@@ -154,9 +154,9 @@ end SumsOfSquares
 
 section Casimir
 
-variable {R C ι : Type} [Fintype R] [DecidableEq R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ}
+variable {R C ι : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ}
 
-omit [Fintype R] [DecidableEq R] in
+omit [Fintype R] in
 /-- The centred parameters `l r - 2γ + card C` of a vector `l` with distinct entries are
 distinct. -/
 theorem FockDualPair.centredParam_injective (T : FockDualPair ε ε' ι) {l : HCParam ε}
@@ -172,6 +172,7 @@ theorem IsMatch.three_mul_sum_sq_sub_of_le {T : FockDualPair ε ε' ι} {l : HCP
     {l' : HCParam ε'} (hm : IsMatch T l l') (h_le : card C ≤ card R) :
     3 * (∑ r : R, T.centredParam l r ^ 2 - ∑ c : C, T.swap.centredParam l' c ^ 2) =
       (card R - card C) * ((card R - card C) ^ 2 - 1) := by
+  classical
   -- Every index of the smaller group is matched, with one row `m c`.
   have h_matched (c : C) : ∃ r : R, T.centredParam l r = -T.swap.centredParam l' c := by
     obtain ⟨r, h_eq, -⟩ | h_lt := hm.right c
@@ -209,7 +210,7 @@ theorem IsMatch.three_mul_sum_sq_sub_of_le {T : FockDualPair ε ε' ι} {l : HCP
 /-- For matching parameters `l`, `l'` of the pair `T`, the squares of the centred parameters
 `l r - 2γ + n'` of the rows and `l' c - 2γ' + n` of the columns differ in sum by `d₀ (d₀² - 1) / 3`,
 where `n = card R`, `n' = card C`, and `d₀ = n - n'` may have either sign. -/
-theorem IsMatch.three_mul_sum_sq_sub [DecidableEq C] {T : FockDualPair ε ε' ι} {l : HCParam ε}
+theorem IsMatch.three_mul_sum_sq_sub {T : FockDualPair ε ε' ι} {l : HCParam ε}
     {l' : HCParam ε'} (hm : IsMatch T l l') :
     3 * (∑ r : R, T.centredParam l r ^ 2 - ∑ c : C, T.swap.centredParam l' c ^ 2) =
       (card R - card C) * ((card R - card C) ^ 2 - 1) := by
@@ -220,7 +221,7 @@ theorem IsMatch.three_mul_sum_sq_sub [DecidableEq C] {T : FockDualPair ε ε' ι
       simpa only [T.swap_swap] using hm.swap.three_mul_sum_sq_sub_of_le h_le
     linear_combination -h_swap
 
-variable [DecidableEq C] {A : Type*} [Ring A] [Algebra ℂ A]
+variable [DecidableEq R] [DecidableEq C] {A : Type*} [Ring A] [Algebra ℂ A]
 
 /-- For a square array `F` in a complex algebra, adding a scalar `t` to the diagonal adds
 `2t ∑ F_aa + n t²` to `∑ F_ab F_ba`, where `n = card R`. -/
@@ -355,6 +356,7 @@ theorem sign_mul_sign {n : Type*} (δ : n → ℤˣ) (s : ℤˣ) (a b : n) :
   · rw [ite_eq_right hab, ite_eq_right hab.symm, ← Int.cast_mul, Int.units_coe_mul_self,
       Int.cast_one]
 
+omit [DecidableEq C] in
 /-- The row action of the matrix unit `(a, b)` less `T.centre = T.rowShift - n'/2` on the diagonal
 is `∑ c, x_ac d_bc + (n'/2) δ_ab`, times the sign `T.globalSign` of the pair where the signs `ε a`,
 `ε b` differ; here `n' = card C`, `x = T.raise` and `d = T.lower`. -/
@@ -371,6 +373,7 @@ theorem oscRows_E_sub_centre (a b : R) :
     module
   · simp [hab]
 
+omit [DecidableEq R] in
 /-- The column action of the matrix unit `(a, b)` less `T.swap.centre = T.columnShift - n/2` on the
 diagonal is `-(∑ r, x_rb d_ra + (n/2) δ_ab)`, times the sign `T.globalSign` of the pair where the
 signs `ε' a`, `ε' b` differ; here `n = card R`, `x = T.raise`, `d = T.lower`, and `T.swap` is `T`
@@ -379,6 +382,7 @@ theorem swap_oscRows_E_sub_centre (a b : C) :
     (T.swap.oscRows.E a b - if a = b then T.swap.centre • 1 else 0) =
       -(if ε' a = ε' b then 1 else T.globalSign : ℂ) •
         (∑ r : R, T.raise r b * T.lower r a + if b = a then (card R / 2 : ℂ) • 1 else 0) := by
+  let : DecidableEq R := Classical.decEq R
   have h_unit : T.swap.oscRows.E a b = (if ε' a = ε' b then 1 else T.globalSign : ℂ) •
       -∑ r, T.lower r a * T.raise r b + if a = b then (T.columnShift : ℂ) • 1 else 0 := by
     simp [swap_oscRows_E, Int.cast_smul_eq_zsmul]
@@ -389,12 +393,14 @@ theorem swap_oscRows_E_sub_centre (a b : C) :
     module
   · simp [hab, hab.symm]
 
+omit [DecidableEq C] in
 /-- The Casimir element of the row action `T.oscRows` with the centre `T.centre` removed is
 `D₄ + (n + n') D₂ + n n'² / 4`, where `D₄ = T.quarticOp`, `D₂ = T.quadraticOp`, `n = card R` and
 `n' = card C`. -/
 theorem centredCasimir_oscRows : T.oscRows.centredCasimir T.centre =
     T.quarticOp + (card R + card C : ℂ) • T.quadraticOp +
       (card R * card C ^ 2 / 4 : ℂ) • 1 := by
+  let : DecidableEq C := Classical.decEq C
   have h_comm (r : R) (c c' : C) : T.lower r c * T.raise r c' =
       T.raise r c' * T.lower r c + if c = c' then 1 else 0 := by simp [lower_mul_raise]
   -- The sign factors cancel in the products.
@@ -405,12 +411,14 @@ theorem centredCasimir_oscRows : T.oscRows.centredCasimir T.centre =
       one_smul]
   rw [h_unsigned, sum_mul_eq_normal_order T.raise T.lower h_comm, quarticOp, quadraticOp]
 
+omit [DecidableEq R] in
 /-- The Casimir element of the column action `T.swap.oscRows` with the centre `T.swap.centre`
 removed is `D₄ + (n + n') D₂ + n² n' / 4`, where `D₄ = T.quarticOp`, `D₂ = T.quadraticOp`,
 `n = card R` and `n' = card C`. -/
 theorem centredCasimir_swap_oscRows : T.swap.oscRows.centredCasimir T.swap.centre =
     T.quarticOp + (card R + card C : ℂ) • T.quadraticOp +
       (card R ^ 2 * card C / 4 : ℂ) • 1 := by
+  let : DecidableEq R := Classical.decEq R
   -- Normal ordering with the roles of rows and columns exchanged gives the same `D₄` and `D₂`.
   have h_comm (c : C) (r r' : R) : T.lower r c * T.raise r' c =
       T.raise r' c * T.lower r c + if r = r' then 1 else 0 := by simp [lower_mul_raise]
@@ -446,6 +454,7 @@ theorem sum_centredParam_sq (l : HCParam ε) :
 
 end FockDualPair
 
+omit [DecidableEq R] [DecidableEq C] in
 /-- For matching parameters `l = 2λ`, `l' = 2λ'` of the pair `T` (both of large gap, with centred
 parameters that are opposite or small), `|u|² - |ρ|² + n n' d₀ / 4 = |u'|² - |ρ'|²`. Here
 `u = λ - T.centre` and `u' = λ' - T.swap.centre`, with the centres `T.rowShift - n'/2` and

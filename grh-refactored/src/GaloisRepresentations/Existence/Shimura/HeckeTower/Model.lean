@@ -5,6 +5,10 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.ThetaFamilyRigidity
 public import GaloisRepresentations.Existence.Shimura.Uniformisation.LieExponential
 public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
 
 /-!
 # Properties of a Kuga–Sato tower, Hecke operators at split places, torsion counts and levels
@@ -914,8 +918,10 @@ lemma exists_level_conj_mem (h𝔑 : 𝔑 ≠ 0) (s : Finset ((𝓞 E)⁰ × GUP
 killed by 𝔪. -/
 abbrev NonzeroTorsion (n : Type) : Type := {s : torsionBy (𝓞 E) (AdelicTorsion E n) 𝔪.val // s ≠ 0}
 
+omit [Fintype n] in
 /-- For a non-zero element 𝔪 of O_E, the 𝔪-torsion of (𝔸_f / Ô)ⁿ is finite. -/
-instance finite_torsionBy : Finite (torsionBy (𝓞 E) (AdelicTorsion E n) 𝔪.1) := by
+instance finite_torsionBy [Finite n] : Finite (torsionBy (𝓞 E) (AdelicTorsion E n) 𝔪.1) := by
+  let _ : Fintype n := Fintype.ofFinite n
   apply Nat.finite_of_card_ne_zero
   rw [← torsionBySet_span_singleton_eq, card_torsionBySet_adelicTorsion (by simp)]
   simp

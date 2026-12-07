@@ -65,7 +65,7 @@ private lemma mul_sumDegreeOf_le (u : D.X 0) :
       (D.liftColumnCounts, D.lastEntry 0) 1 D.classAut_levelX_zero_eq_bot, -Fintype.card_pi,
       -MonoidHom.coe_range]
   have h_card : Fintype.card (D.X 0) = D.k := (D.card_X 0).trans D.n_apply_zero
-  simpa only [sumDegreeOf, sumBasisTableauWeight, h_card, h_rank, J, AdmissibleData.f, Core.numInfPlaces] using!
+  simpa only [sumDegreeOf, sumBasisTableauWeight, h_card, h_rank, J, AdmissibleData.TowerRanks.f, Core.numInfPlaces] using!
     SchurModule.card_mul_sum_tableauWeight_over_basis_le (C := StdClasses (D.levelX 0))
       D.liftColumnCounts D.a u
       (fun τ ↦ sum_height_mul_columnCountsAt_le D.k D.t D.gap D.a D.aPlaces
@@ -114,7 +114,7 @@ lemma upIntegralExponent_le_levelPrimeLoss_mul_finrank [PadicPlace D.N] :
       have h_weight : (D.weight τ : ℝ) = D.b := by simp [D.weight_eq, hτ, D.cast_natB]
       rw [← h_weight]
       exact Nat.cast_le.2 (by
-        split <;> simp [AdmissibleData.liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt]))
+        split <;> simp [AdmissibleData.WeightScales.liftWeight, SchurModule.liftWeightAt, SchurModule.shiftedWeightAt]))
     (by exact_mod_cast D.mul_sumDegreeOf_le (.inr ()))
     (by push_cast; exact h_scale) ?_
   calc

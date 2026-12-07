@@ -29,7 +29,9 @@ structure GradedConjugateForm {E ι : Type} [Field E] [CMType E] [WeilData E]
     (kernel : GInf E ε → ℂ) where
   /-- The basis index type of the positive block of the grading. -/
   index : Type
+  /-- The finite indexing of the basis of the positive block. -/
   [indexFintype : Fintype index]
+  /-- Decidable equality on the basis indices of the positive block. -/
   [indexDecidableEq : DecidableEq index]
   /-- The grading used in computing the Bessel period. -/
   grading : Grading V N index s

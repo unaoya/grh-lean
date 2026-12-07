@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # Gauge bounds for restrictions of algebraic automorphic forms
@@ -10,7 +11,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 Source: new.
 -/
 
-open MatrixAlgebra NumberFields PadicHodge SchurModule UnitaryGroups
+open MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

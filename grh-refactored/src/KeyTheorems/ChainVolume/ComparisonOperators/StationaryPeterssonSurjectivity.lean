@@ -115,7 +115,7 @@ open NumberField Fintype UnitaryGroups.Space in
 when the lower and upper parameters and the levels satisfy the deep-level bounds. -/
 theorem UnitaryGroups.Space.surjective_diagonalPeterssonMap_at_stationaryRestrictionPoint
     {E n X : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
-    [Fintype n] [DecidableEq n] [Nonempty n] [Fintype X]
+    [Fintype n] [DecidableEq n] [Nonempty n]
     {M conductor A L h r : ℕ} [NeZero M] [NeZero conductor]
     {a : RingOfIntegers E} [Fact (a ≠ 0)] {β m : ℝ}
     {s : n → ℤˣ} {t : n ⊕ Unit → ℤˣ} {V : Space E n s}

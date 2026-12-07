@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import Foundations.LinearAlgebra.General.Groups.CharacterTheory
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteShells
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLevelComparison
@@ -8,6 +9,7 @@ public import Foundations.LinearAlgebra.HilbertSchmidt
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.SecondMoment
 public import KeyTheorems.PoincareMap.RemainingTerms.SquareExpansion
 public import KeyTheorems.PoincareMap.Terms.Contributing.ReducedGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Moments of the amplitude blocks and the Bessel trace
@@ -297,7 +299,7 @@ over the `γ` in the Bessel subgroup `besselS` (block unitriangular elements tim
 `R̄₀` be the image of that subgroup in `Ḡ`. Then `ρ(t) P = P r_ψ(t)` for `t` in `R̄₀`. -/
 lemma HasAmplitudeBlocks.rep_comp_eq_comp_besselTranslate [HasPrimitiveRoot5040 E]
     (hP : S.HasAmplitudeBlocks ρ P)
-    (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {t : S.ResidueGL}
+    (hρ : ρ.IsUnitary) {t : S.ResidueGL}
     (ht : t ∈ S.reducedImage besselS) :
     ρ t ∘ₗ P = P ∘ₗ S.besselTranslate t := by
   -- The difference `d` is orthogonal to all translates of the image of `P`, hence to itself.
@@ -332,12 +334,12 @@ summed only over the `γ` in the Bessel subgroup `besselS` (block unitriangular 
 `R̄₀`. -/
 lemma HasAmplitudeBlocks.adjoint_comp_rep_mul_left [HasPrimitiveRoot5040 E]
     (hP : S.HasAmplitudeBlocks ρ P)
-    (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) (s : S.ResidueGL)
+    (hρ : ρ.IsUnitary) (s : S.ResidueGL)
     {t : S.ResidueGL} (ht : t ∈ S.reducedImage besselS) :
     P.adjoint ∘ₗ ρ (t * s) ∘ₗ P = S.besselTranslate t ∘ₗ (P.adjoint ∘ₗ ρ s ∘ₗ P) := by
   -- The adjoint of `t⁻¹ P = P r_ψ(t⁻¹)` is `P* t = r_ψ(t) P*`.
   have h_adjoint : P.adjoint ∘ₗ ρ t = S.besselTranslate t ∘ₗ P.adjoint := by
-    simpa [LinearMap.adjoint_comp, adjoint_rep_of_unitary hρ, adjoint_besselTranslate] using
+    simpa [LinearMap.adjoint_comp, hρ.adjoint_eq, adjoint_besselTranslate] using
       congrArg LinearMap.adjoint (hP.rep_comp_eq_comp_besselTranslate hρ (inv_mem ht))
   rw [map_mul, End.mul_eq_comp, ← LinearMap.comp_assoc, ← LinearMap.comp_assoc, h_adjoint]
   simp only [LinearMap.comp_assoc]
@@ -390,7 +392,7 @@ rational `γ` in `G` such that `h_c⁻¹ γ h_c'` is integral with reduction `s`
 `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class `c`). Let
 `r_ψ(s) = S.besselTranslate s` be the operator on the source with the same blocks, but summed only
 over the `γ` in the Bessel subgroup `besselS` (block unitriangular elements times `U(X₀)`), and let
-`R̄₀` be the image of that subgroup in `Ḡ`. Then `∑ ‖P_s - r_ψ(s)‖² ≤ b⁻¹² 𝒟_id` in Hilbert–Schmidt
+`R̄₀` be the image of that subgroup in `Ḡ`. Then `∑ ‖P_s - r_ψ(s)‖² ≤ (3 b⁻²⁰)² 𝒟_id` in Hilbert–Schmidt
 norm, the sum being over the `s` that coincide with an element of `R̄₀` above the prime `p_(i+1)`
 other than `p_i`. Here `b = S.b ≥ 1000` is the size parameter of `S`, and
 `𝒟_id = S.identitySecondMoment` is `#R̄₀` times the dimension of the source. -/
@@ -398,7 +400,7 @@ theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le [Has
     (hP : S.HasAmplitudeBlocks ρ P) (i : Fin 2) :
     ∑ s : S.ResidueGL with ∃ t ∈ S.reducedImage besselS, s (i + 1) = t (i + 1),
       hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P - S.besselTranslate s) ^ 2 ≤
-      (S.b ^ 12)⁻¹ * S.identitySecondMoment := by
+      (3 * (S.b ^ 20)⁻¹) ^ 2 * S.identitySecondMoment := by
   simp only [hP.hilbertSchmidtNorm_sub_besselTranslate_sq]
   exact (secondMoment_eq_sum_secondMoment_singleton _
     {s | ∃ t ∈ S.reducedImage besselS, s (i + 1) = t (i + 1)}).symm.trans_le
@@ -406,14 +408,13 @@ theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le [Has
 
 omit ok in
 open scoped Classical in
-/-- If `#R̄₀ · y ≤ b⁻¹² 𝒟_id`, then `y ≤ b⁻¹² D_X`. Here `R̄₀` is the image of the Bessel subgroup
-in `S.ResidueGL`, `b = S.b`, `D_X = sourceDim` and `𝒟_id = identitySecondMoment = #R̄₀ · D_X`. -/
-lemma le_sourceDim_div_of_card_nsmul_le {y : ℝ}
+/-- If `#R̄₀ · y ≤ c 𝒟_id`, then `y ≤ c D_X`. Here `R̄₀` is the image of the Bessel subgroup
+in `S.ResidueGL`, `D_X = sourceDim` and `𝒟_id = identitySecondMoment = #R̄₀ · D_X`. -/
+private lemma le_sourceDim_mul_of_card_nsmul_le {c y : ℝ}
     (h_le : #{s : S.ResidueGL | s ∈ S.reducedImage besselS} • y ≤
-      (S.b ^ 12)⁻¹ * S.identitySecondMoment) :
-    y ≤ S.sourceDim / S.b ^ 12 := by
-  rw [identitySecondMoment, nsmul_eq_mul, ← Fintype.card_subtype, card_eq_nat_card, mul_left_comm,
-    ← div_eq_inv_mul] at h_le
+      c * S.identitySecondMoment) :
+    y ≤ c * S.sourceDim := by
+  rw [identitySecondMoment, nsmul_eq_mul, ← Fintype.card_subtype, card_eq_nat_card, mul_left_comm] at h_le
   exact le_of_mul_le_mul_left h_le (Nat.cast_pos.2 Nat.card_pos)
 
 /-- **Near isometry.** Let `S` be admissible filling data for a unitary group `G` over the CM field
@@ -426,11 +427,11 @@ linear map from the source to `V`. Suppose `HasAmplitudeBlocks`: the block `(c, 
 `P_s = P* ρ(s) P` is the conjugate of `A(c, s, c') / ν`, where `ν = S.unipotentCovolume > 0` and
 `A(c, s, c')` is the sum, over the rational `γ` in `G` such that `h_c⁻¹ γ h_c'` is integral with
 reduction `s`, of an integral of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class
-`c`). Then `‖P* P - 1‖² ≤ b⁻¹² D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the
+`c`). Then `‖P* P - 1‖² ≤ (3 b⁻²⁰)² D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the
 dimension of the source and `b = S.b ≥ 1000` is the size parameter of `S`. -/
 theorem HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le [HasPrimitiveRoot5040 E]
     (hP : S.HasAmplitudeBlocks ρ P) :
-    hilbertSchmidtNorm (P.adjoint ∘ₗ P - 1) ^ 2 ≤ S.sourceDim / S.b ^ 12 := by
+    hilbertSchmidtNorm (P.adjoint ∘ₗ P - 1) ^ 2 ≤ (3 * (S.b ^ 20)⁻¹) ^ 2 * S.sourceDim := by
   classical
   -- For `s ∈ R̄₀` we have `P_s - r_ψ(s) = (P* P - 1) r_ψ(s)`, which has the norm of `P* P - 1`.
   set D : End ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)) := P.adjoint ∘ₗ P - 1 with hD
@@ -445,7 +446,7 @@ theorem HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le [HasPrimitiveRoot504
         rw [← adjoint_besselTranslate, ← LinearMap.adjoint_comp, hilbertSchmidtNorm_adjoint]
       _ = hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P - S.besselTranslate s) := by
         rw [h_right, hD, LinearMap.sub_comp, End.one_eq_id, LinearMap.id_comp]
-  refine le_sourceDim_div_of_card_nsmul_le ?_
+  refine le_sourceDim_mul_of_card_nsmul_le ?_
   calc #{s : S.ResidueGL | s ∈ S.reducedImage besselS} • hilbertSchmidtNorm D ^ 2
     _ ≤ ∑ s with s ∈ S.reducedImage besselS,
         hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P - S.besselTranslate s) ^ 2 :=
@@ -454,7 +455,7 @@ theorem HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le [HasPrimitiveRoot504
         hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P - S.besselTranslate s) ^ 2 :=
       sum_le_sum_of_subset_of_nonneg (monotone_filter_right _ fun s _ hs ↦ ⟨s, hs, rfl⟩)
         fun s _ _ ↦ sq_nonneg _
-    _ ≤ (S.b ^ 12)⁻¹ * S.identitySecondMoment :=
+    _ ≤ (3 * (S.b ^ 20)⁻¹) ^ 2 * S.identitySecondMoment :=
       hP.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le 0
 
 omit ok in
@@ -486,19 +487,19 @@ over the `γ` in the Bessel subgroup `besselS` (block unitriangular elements tim
 `Ḡ = G_0 × G_1`, where `G_i` is the factor above `p_i`, made of matrices indexed by the basis
 `𝔰.BesselIndex` of the hermitian space of shape `𝔰`, and embedded by `Pi.mulSingle i`. Then for a
 central idempotent `x = ∑ x(t) t` of `ℂ[G_i]` (an idempotent whose coefficients form a class
-function; it is then self-adjoint) we have `‖∑ x(t) (P_t - r_ψ(t))‖² ≤ b⁻¹² D_X` in Hilbert–Schmidt
+function; it is then self-adjoint) we have `‖∑ x(t) (P_t - r_ψ(t))‖² ≤ (3 b⁻²⁰)² D_X` in Hilbert–Schmidt
 norm, the sum being over `t` in `G_i`. Here `b = S.b ≥ 1000` is the size parameter of `S` and
 `D_X = S.sourceDim` is the dimension of the source. -/
 lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [S.HasLevelAndSizeBounds]
     [HasPrimitiveRoot5040 E] {ρ : Representation ℂ S.ResidueGL V}
     {P : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V} (hP : S.HasAmplitudeBlocks ρ P)
-    (hρ : ∀ (s : S.ResidueGL) (v v' : V), ⟪ρ s v, ρ s v'⟫_ℂ = ⟪v, v'⟫_ℂ) (i : Fin 2)
+    (hρ : ρ.IsUnitary) (i : Fin 2)
     {x : MonoidAlgebra ℂ (∀ w : S.chosenPlaces i, GL 𝔰.BesselIndex (ResField w.val))}
     (hx : IsCentralProj x) :
     hilbertSchmidtNorm (∑ t : ∀ w : S.chosenPlaces i, GL 𝔰.BesselIndex (ResField w.val),
         x.coeff t •
           (P.adjoint ∘ₗ ρ (Pi.mulSingle i t) ∘ₗ P - S.besselTranslate (Pi.mulSingle i t))) ^ 2 ≤
-      S.sourceDim / S.b ^ 12 := by
+      (3 * (S.b ^ 20)⁻¹) ^ 2 * S.sourceDim := by
   -- Put `P'_s = P_s - r_ψ(s)` and `P'_x = ∑ x(t) P'_t`. The map `f ↦ ∑ x(t) f(· t)` is a
   -- contraction on functions on the group. Apply it to `P'` cut down to `Ω = R̄₀ G_i`, where `R̄₀`
   -- is the image of the Bessel subgroup; the value at `s ∈ R̄₀` is `r_ψ(s) P'_x`, which has the
@@ -533,7 +534,7 @@ lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [
     rw [← Equiv.sum_comp (Equiv.inv S.ResidueGL) (fun s ↦ ‖f s‖ ^ 2),
       ← Equiv.sum_comp (Equiv.inv S.ResidueGL)]
     simpa using hx.sum_norm_sq_conv_le φ (fun s ↦ f s⁻¹)
-  refine le_sourceDim_div_of_card_nsmul_le ?_
+  refine le_sourceDim_mul_of_card_nsmul_le ?_
   calc #{s : S.ResidueGL | s ∈ S.reducedImage besselS} • hilbertSchmidtNorm
          (∑ t : G i, x.coeff t • P' (φ t)) ^ 2
     _ ≤ ∑ s : S.ResidueGL with s ∈ S.reducedImage besselS, ‖∑ t : G i,
@@ -543,7 +544,7 @@ lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [
     _ ≤ ∑ s : S.ResidueGL, ‖f s‖ ^ 2 := h_conv
     _ = ∑ s : S.ResidueGL with s ∈ Ω, hilbertSchmidtNorm (P' s) ^ 2 := by
       simp [f, sum_filter, apply_ite (‖·‖), ite_pow, hilbertSchmidtNorm]
-    _ ≤ (S.b ^ 12)⁻¹ * S.identitySecondMoment :=
+    _ ≤ (3 * (S.b ^ 20)⁻¹) ^ 2 * S.identitySecondMoment :=
       hP.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le i
 
 end Moments

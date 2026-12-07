@@ -2,6 +2,11 @@ module
 
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.Model
 public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.TorusModel
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.TorsionLattices
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Every full complex object is modelled on a point (g, ℓ)

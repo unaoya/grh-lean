@@ -1,6 +1,9 @@
 module
 
 public import GaloisRepresentations.Existence.Shimura.HeckeTower.Model
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Reduction of isogeny kernels: Cartier density, the tangent line and torsion sections
@@ -661,14 +664,14 @@ private lemma exists_spec_map_comp_eq_torsionPoint_of_smul_eq_zero {S : CommAlgC
     specOver.map_bijective.surjective.exists.mp (ι_lift _ (by simp [hs, ← map_smul]))
   exact ⟨θ, by simpa [specOver.map, OverMorphism.ext_iff] using hθ⟩
 
-/-- Let the sections `e.torsionPoint (κ i)` factor through the closed immersion `ι` as distinct
+/-- Let the sections `e.torsionPoint (κ i)` factor through `ι` as distinct
 points `θ i` of `Spec S`, `S` finite over `V`, let `T` have nonzero derivative along each nonzero
 tangent vector at the `k`-point `o`, and let `γ : S → B` give `z'`, invert the elements nonzero at
 `o` and send `θ i T - T` to `t` for each `θ i` through `o`. If `ψ` kills each `e.torsionPoint (κ i)`
 and `G` kills `t ^ N`, `N` the number of `θ i` through `o`, then `ψ (ι z')` vanishes along `G`. -/
 private lemma vanishesAlong_of_map_pow_card_eq_zero [Algebra V k] {J : Type} [Finite J]
     {κ : J → AdelicTorsion E D.Index} {S : CommAlgCat V} [Module.Finite V S]
-    {ι : specOver V S ⟶ y.groupScheme} [IsClosedImmersion ι.left] {θ : J → S →ₐ[V] V}
+    {ι : specOver V S ⟶ y.groupScheme} {θ : J → S →ₐ[V] V}
     (hθ : ∀ i : J, Spec.map (ofHom (θ i)) ≫ ι.left = (e.torsionPoint (κ i)).left)
     (θ_inj : θ.Injective) {o : S →ₐ[V] k} {T : S}
     (hT : ∀ v : S →ₐ[V] k[ε], (∀ a : S, (v a).fst = o a) → (v T).snd = 0 → ∀ a : S, (v a).snd = 0)

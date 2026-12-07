@@ -137,7 +137,7 @@ private theorem exists_regularLiftTraceSummand
   let level := D.regularLiftLevel
   let ranks := D.regularLiftRanks
   let weights := D.regularLiftWeights
-  have h_rank : ∃ a : ℕ, D.r = 3 ^ (a + 1) := ⟨rankPowerIndex 3 D.r, D.ternaryPowerIndex_spec⟩
+  have h_rank : ∃ a : ℕ, D.r = 3 ^ (a + 1) := D.exists_r_eq_three_pow_succ
   classical
   set W : Space D.E D.RowIndex (D.signsW D.m) := D.spaceW D.m
   have hκ := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
@@ -197,8 +197,7 @@ main-pair pairing bounds through short Selmer groups. -/
 theorem AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds
     {P : Parameters} (D : AdmissibleData P) (place : PrimePadicIso) :
     ∃ τ : ClassField.MFoldTwist D.E (D.M * D.N) D.m,
-      τ.HasInverseRatioBoundAt (allowed := {w | D.IsChosen w}) (pointUpper := D.t)
-        (weightUpper := 4 * D.b) place (D.regularRatioLogBound place.prime) ∧
+      D.HasRegularInverseRatioBoundAt τ place ∧
       ∀ j : D.LiftIndex,
         D.HasRegularProjectionAndPairingBoundsAt (τ.powTwist j).toTameChar j place := by
   let p : ℕ := place.prime
@@ -217,7 +216,7 @@ theorem AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bou
       (max_le D.nat_le_of_hasLogBound ((Nat.sub_le D.t 1).trans D.nat_le_of_hasLogBound))
       (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw)
       (fun _ hw ↦ FinPlace.orderOf_residueCharOnDivisors hw) D.dvd_levelPrime_sub_one
-  have h_rank : ∃ a : ℕ, D.r = 3 ^ (a + 1) := ⟨rankPowerIndex 3 D.r, D.ternaryPowerIndex_spec⟩
+  have h_rank : ∃ a : ℕ, D.r = 3 ^ (a + 1) := D.exists_r_eq_three_pow_succ
   have h_short : AvoidsShortTamePowers (P.q₂ D.towerExp) p D.r D.m :=
     avoidsShortTamePowers_of_mul_lt D.nat_lt_of_hasLogBound
   let systems : Set (FinPlace D.E × ℕ → ℂ) :=

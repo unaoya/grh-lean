@@ -130,7 +130,7 @@ def scalarRep (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ) : Gal(Ω/E) →* GL (Fin 
 decomposition group at `A`; `cyclotomicGp` is the cyclotomic character of its image `L.toGp g`),
 twisting the scalar representation of `μ` by the `d`-th power of the cyclotomic character is its
 Tate twist by `d`. -/
-private lemma decompRep_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ]
+private lemma decompRep_scalarRep_cyclotomicCharIn_pow_mul
     (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ)
     (A : ClosurePlace) (d : ℕ) [L : PadicPlaceEmbedding E A ℓ] (g : decompGroup Gal(Ω/E) A)
     (x : Fin 1 → PadicAlgCl ℓ) :
@@ -141,7 +141,7 @@ private lemma decompRep_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ]
 
 /-- In a chart at `A` above `ℓ`, the scalar representation of `μ` is the Tate twist by `-d` of its
 twist by the `d`-th power of the cyclotomic character. -/
-private lemma decompRep_scalarRep_eq_cyclotomicCharIn_pow_mul [PadicIso ℓ]
+private lemma decompRep_scalarRep_eq_cyclotomicCharIn_pow_mul
     (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ) (A : ClosurePlace) (d : ℕ) [L : PadicPlaceEmbedding E A ℓ]
     (g : decompGroup Gal(Ω/E) A) (x : Fin 1 → PadicAlgCl ℓ) :
     decompRep (scalarRep μ) A g x =
@@ -152,7 +152,7 @@ private lemma decompRep_scalarRep_eq_cyclotomicCharIn_pow_mul [PadicIso ℓ]
 
 /-- Twisting a character by the `d`-th power of the cyclotomic character keeps it unramified or
 crystalline at `A`. -/
-lemma isGoodAt_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ] (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ)
+lemma isGoodAt_scalarRep_cyclotomicCharIn_pow_mul (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ)
     (A : ClosurePlace) (d : ℕ) (h : IsGoodAt (scalarRep μ) A) :
     IsGoodAt (scalarRep (cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ ^ d * μ)) A := by
   obtain ⟨h_inertia, h_crys⟩ := h
@@ -180,7 +180,7 @@ q ≠ 0. If X − q^d c kills s at A for the one-dimensional representation μ, 
 for χ_ℓ^d · μ, where χ_ℓ is the ℓ-adic cyclotomic character. "P kills s at A" (`PolyKillsAt`) means
 P(r(s)) = 0 when ℓ is a unit at A, and otherwise the Weil-pair condition `PadicHodge.Period.IsKilledBy`
 along every local datum at A. -/
-lemma polyKillsAt_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ]
+lemma polyKillsAt_scalarRep_cyclotomicCharIn_pow_mul
     (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ) (A : ClosurePlace) (d : ℕ) (s : Gal(Ω/E)) (q : ℕ)
     (c : PadicAlgCl ℓ) (hq : q ≠ 0) (hs : IsFrob A q s⁻¹)
     (h : PolyKillsAt (scalarRep μ) A s (X - C (q ^ d * c))) :

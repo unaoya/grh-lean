@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.Places.FrameDepth
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FramesFiniteDepth
 public import KeyTheorems.PoincareMap.LocalDensities.Places.Shells
 
@@ -137,7 +138,7 @@ theorem exists_generator_of_mem_idealShell {J : Ideal P.integers} {x : T.G}
 with level unit `g = F.levelUnit`, and let `Γ = h.gauge α` be the gauge of scale `α`. Let `p`, `q`
 be heads of length `j ≤ 𝔰.ϱ` for `Γ`, and let `g⁻¹` have size 1 if `j ≠ 0`. Let `x` lie in the shell
 `F.idealShell J` of the ideal `J` of `R = P.integers`. Suppose `σ < 1` and
-`Γ.loss ^ (990 𝔰.n²) ≤ σ ^ (400 𝔰.n²) · J.cardQuot`. Then
+`Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰) ≤ σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot`. Then
 `F.HasInverseVolumeLowerBound j p q Z.besselVector x (σ²)⁻¹` holds: at every point `y` that is active at `x` for
 the Bessel vector of `Z`, the depth `F.invStableProductVolume a y x` is at least `σ⁻²` for some index `a ≥ j`. -/
 theorem hasInverseVolumeLowerBound_of_mem_idealShell {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
@@ -146,14 +147,15 @@ theorem hasInverseVolumeLowerBound_of_mem_idealShell {F : PlaceData ι T (m + 1)
     (hp_head : Γ.IsHead j p) (hq_head : Γ.IsHead j q)
     (hg_size : j ≠ 0 → F.levelUnit⁻¹.val ∈ Γ.ofSize 1)
     {J : Ideal P.integers} {x : T.G} (hx : x ∈ F.idealShell J) {σ : ℝ≥0∞} (hσ_lt : σ < 1)
-    (hσ : Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) ≤ σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot) :
+    (hσ : Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰) ≤ σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot) :
     F.HasInverseVolumeLowerBound j p q Z.besselVector x (σ ^ 2)⁻¹ := by
   obtain ⟨c, -, h_card, hJ_eq⟩ :
       ∃ c : Aˣ, c.val ∈ integers ∧ J.cardQuot = (P.modulus c)⁻¹ ∧
         integers.subtype '' J = {ε : A | c⁻¹.val * ε ∈ integers} :=
     exists_generator_of_mem_idealShell hx
   obtain ⟨-, hx_den⟩ := hx
-  have h_root : P.modulus c * Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) ≤ σ ^ (400 * 𝔰.n ^ 2) := by
+  have h_root : P.modulus c * Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰) ≤
+      σ ^ (400 * 𝔰.n ^ 2) := by
     obtain ⟨hc_ne_zero, hc_ne_top⟩ := modulus_ne_zero_and_ne_top c
     grw [hσ, h_card, mul_left_comm, ENNReal.mul_inv_cancel hc_ne_zero hc_ne_top, mul_one]
   have h_dvd (ε : A) (hε : ε ∈ integers)
@@ -277,15 +279,19 @@ theorem isShell_dyadicShell {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGrou
     obtain ⟨J, ⟨hJ, rfl⟩, hxJ⟩ := Set.mem_iUnion₂.1 hx
     have h_half : (2 : ℝ≥0∞) ^ Nat.clog 2 J.cardQuot ≤ 2 * J.cardQuot := by
       exact_mod_cast two_pow_clog_le_two_mul hJ
-    have h_height_exp : 10 * 𝔰.n * (99 * 𝔰.n) + 1 ≤ 1200 * 𝔰.n ^ 2 := by
+    have h_height_exp : 10 * 𝔰.n * relativePositionSizeExponent 𝔰 + 1 ≤ 1200 * 𝔰.n ^ 2 := by
       have hn : 1 ≤ 𝔰.n := Nat.succ_pos _
       have hn_sq : 1 ≤ 𝔰.n ^ 2 := one_le_pow₀ hn
-      nlinarith only [hn_sq]
-    have h_double : 2 * Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) ≤ 2 * (σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot) :=
-      calc _ ≤ Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n) + 1) := by grw [Γ.two_le_loss, pow_succ']
+      have h_mul := Nat.mul_le_mul_left (10 * 𝔰.n) (relativePositionSizeExponent_le 𝔰)
+      nlinarith only [hn_sq, h_mul]
+    have h_double : 2 * Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰) ≤ 2 * (
+        σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot) :=
+      calc _ ≤ Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰 + 1) := by
+            grw [Γ.two_le_loss, pow_succ']
         _ ≤ Γ.loss ^ (1200 * 𝔰.n ^ 2) := pow_le_pow_right₀ Γ.one_le_loss h_height_exp
         _ ≤ 2 * (σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot) := by grw [hσ, h_half, mul_left_comm]
-    have h_large : Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) ≤ σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot := by
+    have h_large : Γ.loss ^ (10 * 𝔰.n * relativePositionSizeExponent 𝔰) ≤
+        σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot := by
       rwa [ENNReal.mul_le_mul_iff_right two_ne_zero ofNat_ne_top] at h_double
     exact hasInverseVolumeLowerBound_of_mem_idealShell Z hj hΓ hp_head hq_head hg_size hxJ hσ_lt h_large
 

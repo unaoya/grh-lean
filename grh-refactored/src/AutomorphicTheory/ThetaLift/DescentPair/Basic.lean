@@ -14,7 +14,7 @@ U(1)(𝔸). The forms on V carry the action of the residue groups at the chosen 
 operators at split places away from the level.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -23,7 +23,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

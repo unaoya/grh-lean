@@ -16,7 +16,7 @@ end Weil.Exchange
 noncomputable section
 
 namespace Weil.Exchange
-open NumberFields.Exchange UnitaryGroups.Exchange
+open UnitaryGroups.Exchange
 
 open NumberField
 
@@ -42,7 +42,7 @@ end Weil
 noncomputable section
 
 namespace Weil.Exchange
-open NumberFields.Exchange UnitaryGroups.Exchange
+open UnitaryGroups.Exchange
 
 open AddSubgroup Matrix Circle RingHom NumberField WeilData G Gf Prod
 

@@ -20,7 +20,7 @@ section Chains
 
 open MatrixAlgebra.TensorChain
 
-variable {E : Type} [Field E] [CMType E] [WeilData E]
+variable {E : Type} [Field E] [CMType E]
   {n S : ℕ → Type} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
   [∀ i, AddCommGroup (S i)] [∀ i, Module ℂ (S i)]
   {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}

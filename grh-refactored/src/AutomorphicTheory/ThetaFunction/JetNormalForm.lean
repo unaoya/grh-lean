@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm
 public import AutomorphicTheory.ThetaFunction.Bridge.Scale
 public import AutomorphicTheory.ThetaFunction.Bridge.StandardDataProducts
@@ -146,7 +147,7 @@ points integral above `p`, and let `c` be `p`-integral. With
 constant), let `F` be the Taylor series in `ℂ_[p]` of the theta function of `f` at
 `c * jetScale * z`, in the variables `z_(τ,i)` (place, coordinate). Then `F` has the normal form
 (`HasNormalForm`) `F(ϖ z) = W exp (ϖ ^ (p + 1) / p * ∑_e ∑_j l e j * Γ_e ^ p ^ j)`: the series `W`
-has coefficients in the valuation ring `valRingCp p` of `ℂ_[p]`, as are all `l e j`. Here `e` runs
+has coefficients in the valuation ring `PadicComplexInt p` of `ℂ_[p]`, as are all `l e j`. Here `e` runs
 over `partnerExponents P.d p` (`e` odd, or any `e` if `p = d`), the coupling `Γ_e` is the sum of all
 `z_(τ,i) ^ p ^ e * z_(τ',i)` with `τ' = P.partner s p e τ` the place `τ` moved by the class of
 `-p ^ e`, and `ϖ` has valuation `varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and
@@ -154,9 +155,9 @@ over `partnerExponents P.d p` (`e` odd, or any `e` if `p = d`), the coupling `Γ
 theorem hasNormalForm_jetSeries_atRoot [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
     {V : Space (E P s) n ε} [V.IsStd] [PadicPlace p] (hp_nonsplit : chiK P.d p ≠ 1) {f : 𝒮 V}
     (hf : f ∈ standardData V 1) {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1) {ϖ : ℂ_[p]}
-    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
+    (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : PadicComplexInt p)) :
     ‖ϖ‖ = p ^ (-varpiValuation P.d p) ∧
-      ∃ coeff : ℕ → ℕ → valRingCp p,
+      ∃ coeff : ℕ → ℕ → PadicComplexInt p,
         HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ coeff
           ((V.jetSeries (c * P.jetScale s) f).map ιₚ) := by
   -- A resolution writes the series as a theta product times an integral series; such series have
@@ -165,7 +166,8 @@ theorem hasNormalForm_jetSeries_atRoot [Fintype n] [DecidableEq n] {ε : n → �
     hp_nonsplit (P.chiK_eq_one_of_dvd Fact.out h_dvd)
   have h_scale : ‖ιₚ (c * P.periodFactor s)‖ ≤ 1 := by
     rwa [map_mul, norm_mul, P.norm_iota_periodFactor_eq_one s hp_not_dvd, mul_one]
-  let scale : valRingCp p := ⟨ιₚ (c * P.periodFactor s), h_scale⟩
+  let scale : PadicComplexInt p :=
+    ⟨ιₚ (c * P.periodFactor s), PadicComplexInt.mem_iff_norm_le_one.mpr h_scale⟩
   obtain ⟨hϖ, -, h_normalForm_thetaProd⟩ := P.hasNormalForm_atRoot s hp_nonsplit h_root
   obtain ⟨J, _, u, m, h_resolution, hu, H, hH, h_theta⟩ :=
     exists_jetSeries_map_eq_thetaProd_pow_mul (N := 1) one_ne_zero (by simp) hf

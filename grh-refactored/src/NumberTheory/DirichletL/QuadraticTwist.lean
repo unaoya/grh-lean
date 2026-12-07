@@ -538,11 +538,13 @@ lemma _root_.DirichletCharacter.zero_density_quadTwist {N : ℕ} [NeZero N] {δ 
       fun X : ℕ ↦ (X : ℝ) ^ (1 - δ / 2) := by
   -- Take `T² = N X`, pass from each `ξ` to the primitive character that induces it, and sum.
   have hN : (0 : ℝ) < N := Nat.cast_pos.2 (NeZero.pos N)
-  have h_exists (ξ : DirichletCharacter ℂ N) :
-      ∃ (M : ℕ) (hMN : M ∣ N) (ψ : DirichletCharacter ℂ M),
-        NeZero M ∧ ψ.IsPrimitive ∧ changeLevel hMN ψ = ξ :=
-    exists_isPrimitive_changeLevel_eq ξ
-  choose M hMN ψ hM hψ h_induced using h_exists
+  let M (ξ : DirichletCharacter ℂ N) := ξ.conductor
+  let ψ (ξ : DirichletCharacter ℂ N) : DirichletCharacter ℂ (M ξ) := ξ.primitiveCharacter
+  let hM_ne : ∀ ξ : DirichletCharacter ℂ N, NeZero (M ξ) := fun ξ ↦ ⟨ξ.conductor_ne_zero⟩
+  have hMN (ξ : DirichletCharacter ℂ N) : M ξ ∣ N := ξ.conductor_dvd_level
+  have hψ (ξ : DirichletCharacter ℂ N) : (ψ ξ).IsPrimitive := ξ.primitiveCharacter_isPrimitive
+  have h_induced (ξ : DirichletCharacter ℂ N) : changeLevel (hMN ξ) (ψ ξ) = ξ :=
+    ξ.changeLevel_primitiveCharacter
   -- Use `2i + 1`, with `i : Fin 4`, to index the four odd classes modulo 8.
   let S (p : DirichletCharacter ℂ N × Fin 4) (T : ℝ) : Finset ℕ :=
     {d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = 2 * p.2.val + 1 ∧ (M p.1).Coprime d ∧

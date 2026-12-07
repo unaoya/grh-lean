@@ -18,7 +18,7 @@ Fourier coefficient gives a finite expansion of a multiple of the vacuum.
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -39,7 +39,7 @@ lemma weilFourierCoefficient_vacuumExpansion {E n : Type} [Field E] [CMType E] [
     [DecidableEq n] {ε : n → ℤˣ} {V : Space E n ε} [V.IsStd] {δ : E} {N : ℕ}
     (hδ : ↑δ ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) {F : 𝒮 V}
     (hF : IsThetaFunction (star δ • idealLattice E n) (entireTheta F)) (hθ : V.θ F = 1)
-    {Y Γ : Type} [Fintype Y] [Fintype Γ] {y : Y → n → E} {γ : Γ → n → E}
+    {Y Γ : Type} [Finite Y] [Fintype Γ] {y : Y → n → E} {γ : Γ → n → E}
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n)) :
     (∃ i : Y, V.weilFourierCoefficient γ F (y i) ≠ 0) ∧
@@ -48,6 +48,7 @@ lemma weilFourierCoefficient_vacuumExpansion {E n : Type} [Field E] [CMType E] [
       ∑ j : Γ, V.finHeisenbergOp (finiteImage (γ j))
         (V.ϱ (finVec (finiteImage (-y i))) F) := by
   classical
+  let : Fintype Y := Fintype.ofFinite Y
   let c (i : Y) := V.weilFourierCoefficient γ F (y i)
   have h_card := (card_representatives_idealLattice hy hγ hδ hN_ne hN).2
   obtain ⟨h_average, h_inversion⟩ := V.weilFourierCoefficient_spec hy hγ hδ hN_ne hN hF

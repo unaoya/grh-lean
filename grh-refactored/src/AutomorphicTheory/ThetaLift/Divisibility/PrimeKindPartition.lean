@@ -4,15 +4,31 @@ public import Mathlib.Data.Finset.Defs
 
 /-! # The four cases for local prime bounds -/
 
-public section
+@[expose] public section
 
 namespace ThetaLift
+
+/-- A prime in the small set that satisfies the exceptional condition. -/
+def IsExceptionalSmallPrime (small : Finset ℕ) (exceptional : ℕ → Prop) (p : ℕ) : Prop :=
+  p ∈ small ∧ exceptional p
+
+/-- A prime in the small set that does not satisfy the exceptional condition. -/
+def IsNonexceptionalSmallPrime (small : Finset ℕ) (exceptional : ℕ → Prop) (p : ℕ) : Prop :=
+  p ∈ small ∧ ¬ exceptional p
+
+/-- The level prime, when it lies outside the small set. -/
+def IsLevelPrime (small : Finset ℕ) (level p : ℕ) : Prop :=
+  p ∉ small ∧ p = level
+
+/-- A prime outside the small set that differs from the level prime. -/
+def IsNeitherSmallNorLevel (small : Finset ℕ) (level p : ℕ) : Prop :=
+  p ∉ small ∧ p ≠ level
 
 /-- The cases are small exceptional, small nonexceptional, level outside `small`,
 and neither small nor level. The partition applies to every `p : ℕ`. -/
 theorem primeKind_partition (small : Finset ℕ) (exceptional : ℕ → Prop) (level p : ℕ) :
-    (p ∈ small ∧ exceptional p) ∨ (p ∈ small ∧ ¬ exceptional p) ∨
-      (p ∉ small ∧ p = level) ∨ (p ∉ small ∧ p ≠ level) := by
+    IsExceptionalSmallPrime small exceptional p ∨ IsNonexceptionalSmallPrime small exceptional p ∨
+      IsLevelPrime small level p ∨ IsNeitherSmallNorLevel small level p := by
   by_cases hs : p ∈ small
   · by_cases he : exceptional p
     · exact .inl ⟨hs, he⟩

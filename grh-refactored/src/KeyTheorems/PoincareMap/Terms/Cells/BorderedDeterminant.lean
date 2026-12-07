@@ -109,7 +109,7 @@ root of unity. Let `N = S.N` be the prime of the data `S`. Let `γ` have cell ra
 matrix for the others. The absolute value of the norm to `ℚ` of the determinant is
 `N ^ (2 r) * S.normalizedLeadingMinorNorm j γ`. -/
 lemma HasCellRank.abs_norm_det_updateRow_paddedLeadingRows {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)}
-    {γ : S.G E} [HasPrimitiveRoot5040 E] (h : S.HasCellRank j γ) :
+    {γ : S.G E} (h : S.HasCellRank j γ) :
     |(Algebra.norm ℚ ((paddedLeadingRows j (S.frameProducts γ)).updateRow 𝔰.top
         (S.frameProducts γ 𝔰.top)).det : ℝ)| =
       S.N ^ (2 * numInfPlaces E) * S.normalizedLeadingMinorNorm j γ := by
@@ -147,7 +147,7 @@ the absolute norm of `S.leadingAndLastMinor j γ`, the minor of `Z` on the first
 the last one, is `N ^ (2 r) * S.normalizedLeadingMinorNorm j γ`. Here `N = S.N` is the prime of the data `S`, and
 `S.normalizedLeadingMinorNorm j γ` is the absolute norm of `D_j`, divided by `N ^ (2 r)` when `j = ϱ + 1`. -/
 lemma HasCellRank.abs_norm_leadingAndLastMinor {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
-    [HasPrimitiveRoot5040 E] (hγ : S.HasCellRank j γ) :
+    (hγ : S.HasCellRank j γ) :
     |(Algebra.norm ℚ (S.leadingAndLastMinor j γ) : ℝ)| = S.N ^ (2 * numInfPlaces E) * S.normalizedLeadingMinorNorm j
       γ := by
   -- Completing the rows of the subframe by rows of the identity matrix keeps the determinant.
@@ -168,7 +168,7 @@ the lattice that they span, of the lattice spanned by the first `j` of them. The
 `𝗀♯ = S.indexNormalizedBorderedMinorNorm j c c' γ` is `N ^ r * S.normalizedLeadingMinorNorm j γ` divided by the product of these indices at
 `k` and at `k⁻¹`. -/
 lemma HasCellRank.indexNormalizedBorderedMinorNorm_eq {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
-    [HasPrimitiveRoot5040 E] (hγ : S.HasCellRank j γ) (c c' : S.Classes) :
+    (hγ : S.HasCellRank j γ) (c c' : S.Classes) :
     S.indexNormalizedBorderedMinorNorm j c c' γ = S.N ^ numInfPlaces E * S.normalizedLeadingMinorNorm j γ /
       (S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ) *
         S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ)⁻¹) := by
@@ -189,7 +189,7 @@ products of the frame `f = (e₁, …, e_ϱ, z)` with `k f`; `S.leadingIsotropic
 the lattice that they span, of the lattice spanned by the first `j` of them. Then
 `S.maxMinorGaugeAndDiscNorm j c c' γ` is `m` divided by the product of these indices at `k` and at `k⁻¹`. -/
 lemma HasCellRank.maxMinorGaugeAndDiscNorm_eq {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
-    [HasPrimitiveRoot5040 E] (hγ : S.HasCellRank j γ) (c c' : S.Classes) :
+    (hγ : S.HasCellRank j γ) (c c' : S.Classes) :
     S.maxMinorGaugeAndDiscNorm j c c' γ =
       (S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.normalizedLeadingMinorNorm j γ) /
       (S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ) *

@@ -4,6 +4,8 @@ public import KeyTheorems.Exchange.SiegelWeil.LineParabolics.LineTerms
 public import AutomorphicTheory.Weil.DualPairIntegrals.ThetaIntegrals
 public import AutomorphicTheory.Weil.MixedModel.FockSections
 public import KeyTheorems.Exchange.Weil.TameGaussSum
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Real, named and finite slices of data in the mixed model of an adapted splitting

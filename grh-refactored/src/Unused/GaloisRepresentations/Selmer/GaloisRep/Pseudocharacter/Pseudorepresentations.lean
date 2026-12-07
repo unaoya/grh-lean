@@ -23,11 +23,12 @@ open MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- If the matrices `T g` span all of `M_n(O)` over a commutative ring `O`, then for every ring map
 `f` from `O` to a field `k`, the only subspaces of `kⁿ` stable under all `f (T g)` are `0` and `kⁿ`.
 For a local ring `O` this says that the reduction of `T` is absolutely irreducible. -/
-theorem Selmer.eq_bot_or_eq_top_of_span_eq_top {X n O k : Type} [Fintype n] [DecidableEq n]
+theorem Selmer.eq_bot_or_eq_top_of_span_eq_top {X n O k : Type} [Fintype n]
     [CommRing O] [Field k] (f : O →+* k) {T : X → Matrix n n O}
     (h_span : span O (range T) = ⊤) (U : Submodule k (n → k))
     (h_stable : ∀ g : X, ∀ v ∈ U, (T g).map f *ᵥ v ∈ U) :
     U = ⊥ ∨ U = ⊤ := by
+  classical
   -- Every matrix over `O` is a combination of the `T g`, so its image under `f` also preserves `U`.
   have h_all (x : Matrix n n O) : ∀ v ∈ U, x.map f *ᵥ v ∈ U := by
     induction eq_top_iff'.1 h_span x using span_induction with

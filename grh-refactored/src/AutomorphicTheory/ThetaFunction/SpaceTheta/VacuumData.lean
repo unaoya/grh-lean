@@ -44,7 +44,7 @@ Notions from other files:
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace UnitaryGroups.Space
 end UnitaryGroups.Space
@@ -193,9 +193,30 @@ structure IsVacuumScale (P : Parameters) (s : ℕ) (c : ℂ) : Prop where
     ‖σ (c * (stdSpace (P.E s) Unit).vacElem (finVec x))‖ ≤
       Real.exp (P.vacuumBoundConst * P.q₁ s ^ 2)
 
-/-- The nonzero scale of the rank-one vacuum with integral finite values and conjugate bound
-`exp (P.vacuumBoundConst * P.q₁ s ^ 2)`, chosen from `vacuumBoundConst_spec`.
-For a supplied nonzero Fourier coefficient use `isVacuumScale_weilFourierCoefficient`. -/
+open Space Pointwise in
+/-- A nonzero Fourier coefficient of the rank-one theta product gives an integral vacuum scale
+with bounded conjugates. -/
+theorem isVacuumScale_weilFourierCoefficient (P : Parameters) (s : ℕ)
+    {F : 𝒮 (stdSpace (P.E s) Unit)}
+    (hF : IsThetaProduct (stdSpace (P.E s) Unit) P.cmCurve P.cmPeriod 1 F)
+    {Y Γ : Type} [Finite Y] [Fintype Γ] {y : Y → Unit → P.E s} {γ : Γ → Unit → P.E s}
+    (hy : IsRepresentativeSystem y ((P.q₁ s : P.E s)⁻¹ • idealLattice (P.E s) Unit)
+      (idealLattice (P.E s) Unit))
+    (hγ : IsRepresentativeSystem γ (idealLattice (P.E s) Unit)
+      (star (P.q₁ s : P.E s) • idealLattice (P.E s) Unit))
+    {i : Y} (hi : (stdSpace (P.E s) Unit).weilFourierCoefficient γ F (y i) ≠ 0) :
+    P.IsVacuumScale s ((stdSpace (P.E s) Unit).weilFourierCoefficient γ F (y i)) := by
+  have hδ : ((P.q₁ s : P.E s) : 𝔸f (P.E s)) ∈ Ô (P.E s) := by simp [mul_mem]
+  obtain ⟨-, h_card, h_average⟩ := weilFourierCoefficient_vacuumExpansion (N := P.q₁ s ^ 2)
+    hδ (NeZero.ne _) (by simp [sq]) (by simpa using hF.isThetaFunction)
+    hF.theta_eq_one hy hγ
+  obtain ⟨h_int, h_conj⟩ := P.vacuumBounds_of_fourierExpansion s hF h_card (h_average i)
+  exact ⟨hi, h_int, h_conj⟩
+
+/-- The nonzero scale of the rank-one vacuum is chosen from `vacuumBoundConst_spec`. The construction
+uses representatives of two finite lattice quotients, a point where the vacuum theta function is
+nonzero, and an index with nonzero Fourier coefficient. Downstream bounds use `IsVacuumScale`.
+For supplied Fourier data use `isVacuumScale_weilFourierCoefficient`. -/
 def vacuumScale (P : Parameters) (s : ℕ) : ℂ :=
   (P.vacuumBoundConst_spec s).choose
 

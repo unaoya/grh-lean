@@ -30,7 +30,7 @@ open NumberField Space Matrix Fintype
 
 /-- The adjacent nodes in the row direction satisfy the correspondence for the
 negative grid parameters. -/
-lemma paramsCorrespond_grid_insert_up {E A : Type} [Field E] [CMType E] [Fintype A]
+lemma paramsCorrespond_grid_insert_up {E A : Type} [Field E] [Fintype A]
     {r k t m halfGap i j : ℕ} (number : A ≃ Fin r) (z : Bool)
     (weight : InfinitePlace E → ℕ)
     (hk : 0 < k) (h_size : k + t + 1 ≤ halfGap) (h_rank : r + 1 = k + m)

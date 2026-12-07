@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cells.FrameLinkGrams
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Minor gauges and indices of near frames

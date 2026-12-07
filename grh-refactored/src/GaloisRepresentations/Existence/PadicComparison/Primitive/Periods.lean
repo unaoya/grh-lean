@@ -2,6 +2,9 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.Etale.EllAdicCohomology
 public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCoefficients
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # The primitive comparison with period coefficients

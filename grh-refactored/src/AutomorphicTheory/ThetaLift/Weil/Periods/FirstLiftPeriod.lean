@@ -2,7 +2,8 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.General.BesselRieszMap
 public import AutomorphicTheory.AutomorphicForm.General.CompactSubgroupCosets
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.AutomorphicForm.General.LevelTrace
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.ThetaLift.Weil.Periods.TransposedLift
 
 /-!
@@ -31,7 +32,7 @@ open Finset MeasureTheory UnitaryGroups.Space
 
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [WeilData E]
   [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
-  [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+  [Fintype X] [DecidableEq X] [DecidableEq X']
   {s : ℕ} {N : E} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ}
   {V : Space E ι ε} {V' : Space E ι' ε'}
 
@@ -85,8 +86,13 @@ theorem integral_mul_firstLift_besselRieszMap
       (Y.isEquivariant_sourceFn hs t φ.val) z hDown
   apply mul_left_cancel₀ (Nat.cast_ne_zero.2 h_ne)
   calc
-    _ = J.relIndex K * ∫ x : G E ε, z' x * f.val x ∂V.quotMeasure :=
-      congrArg _ (hUp.integral_mul_smul_formLift_swap hDown (stdLevelIndex J : ℂ) f.val z)
+    _ = J.relIndex K * ∫ x : G E ε, z' x * f.val x ∂V.quotMeasure := by
+      congr 1
+      simp only [formLiftWithLevelIndex, z']
+      convert congrArg ((stdLevelIndex J : ℂ) * ·)
+        (hUp.integral_mul_formLift_swap hDown f.val z) using 1 <;>
+        rw [← integral_const_mul] <;> congr 1 <;> funext h <;>
+        simp only [LinearMap.smul_apply, Form.smul_apply] <;> ac_rfl
     _ = ∑ q : K ⧸ J.subgroupOf K, period q.out :=
       integral_mul_besselRieszMap Y hs J K A g t φ z' hz'
     _ = ∑ c ∈ QuotientGroup.compactSubgroupCosets (IsLevel.isOpen (K := J))

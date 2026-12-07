@@ -275,6 +275,7 @@ theorem _root_.Analysis.HasGaussianIntegral.measurePreserving (e : V ≃ₗ[ℝ]
   · exact (h_emb.integral_map _).trans (by simpa [he] using h_gauss.integral_exp_eq pi_pos)
 
 open Analysis.HasGaussianIntegral in
+omit [DecidableEq n] in
 /-- Suppose `∫ exp (-t q) = (π / t) ^ a` on `V` for all `t > 0` (`HasGaussianIntegral a q`), and
 `V` has the dimension of the real `n × n` matrices. A linear map `f` from these matrices to `V`
 with `q (f y) = ∑ i, ∑ j, y i j ^ 2` is invertible, and its inverse preserves the volume. -/
@@ -282,13 +283,14 @@ theorem _root_.Analysis.HasGaussianIntegral.exists_measurePreserving_equiv (f : 
     (hf : ∀ y : Matrix n n ℝ, q (f y) = ∑ i : n, ∑ j : n, y i j ^ 2)
     (h_rank : finrank ℝ (Matrix n n ℝ) = finrank ℝ V) :
     ∃ e : V ≃ₗ[ℝ] Matrix n n ℝ, MeasurePreserving e ∧ ⇑e.symm = f := by
+  classical
   -- If `f y = 0`, then `∑ y i j ^ 2 = q 0 = q (f 0) = 0`.
   have f_inj : Function.Injective f := by
     refine (injective_iff_map_eq_zero _).2 fun y hy ↦ ext ?_
     have h_sum : ∑ i : n, ∑ j : n, y i j ^ 2 = 0 := by simpa [← hy, hf] using hf 0
     simpa [Finset.sum_eq_zero_iff_of_nonneg, Finset.sum_nonneg, sq_nonneg] using h_sum
   let e : Matrix n n ℝ ≃ₗ[ℝ] V := f.linearEquivOfInjective f_inj h_rank
-  exact ⟨e.symm, measurePreserving _ fun x ↦ (hf (e.symm x)).symm.trans
+  exact ⟨e.symm, measurePreserving e.symm fun x ↦ (hf (e.symm x)).symm.trans
     (congrArg q (e.apply_symm_apply x)), rfl⟩
 
 end LogDerivative

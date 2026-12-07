@@ -62,7 +62,7 @@ block diagonal `x`. Polarization of this invariance shows that the derivative of
 in the block diagonal directions.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -349,6 +349,7 @@ theorem analyticAt_splittingIntegral {l : HCParam ε} {g p r : Matrix n n ℂ}
   fun_prop (disch := simp [hp, hr, hz, hz.det_ne_zero, -det_mul, det_mul p, det_mul _ r,
     GeneralLinearGroup.det_ne_zero])
 
+omit [DecidableEq n] in
 /-- Polarization: a complex linear form on pairs that vanishes at `(p Y, Yᴴ)` for all `Y` in a
 complex subspace vanishes at `(p X, 0)` for each `X` in it, since `Y ↦ Yᴴ` is antilinear. -/
 theorem apply_mul_zero_eq_zero_of_polarization {D : Matrix n n ℂ × Matrix n n ℂ →L[ℂ] ℂ}
@@ -702,7 +703,7 @@ variable {n : Type _} [Fintype n] {ε : n → ℤˣ} {h : ℕ}
 the value `casimirKValue` that the Casimir operator takes on a lowest weight vector of weight
 `λ + ρ`, that is, a highest vector for the roots positive for `-l`, all pairs of indices counting
 as compact (`compactForm`). -/
-theorem casimirValue_eq_casimirKValue_paramAddRho [DecidableEq n] {l : HCParam (n := n) ε}
+theorem casimirValue_eq_casimirKValue_paramAddRho {l : HCParam (n := n) ε}
     (hl : l.HasGap h) :
     (l.casimirValue : ℂ) = (-l).compactForm.casimirKValue (paramAddRho l) := by
   -- Substitute `l = 2 (λ + ρ) - 2ρ`; the positive roots for `-l` are the negatives of those of `l`.

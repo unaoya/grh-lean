@@ -24,7 +24,7 @@ Source: new. Poisson bounds for the global sieve in the main term of the Poincar
 shown for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

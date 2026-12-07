@@ -482,7 +482,12 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
         ↓reduceIte, mul_sub, mul_zero, sum_sub_distrib, Finset.sum_ite_eq', mem_range, lt_add_iff_pos_right,
         Order.lt_one_iff, Finset.sum_ite_eq, Order.lt_add_one_iff, Nat.add_eq_left, one_ne_zero, map_comp_sub, Pi.add_apply,
         Pi.sub_apply, mapAlgHom_apply, map_sub, AlgHom.coe_restrictScalars, map_add]
-      split_ifs <;> subst_vars <;> simp_all [sub_eq_zero, mul_assoc] <;> ring
+      split_ifs <;> subst_vars <;>
+        simp_all only [ne_eq, Nat.add_eq_left, one_ne_zero, Nat.left_eq_add, not_false_eq_true,
+          le_add_iff_nonneg_right, _root_.zero_le, map_mul, map_X, map_C, RingHom.coe_coe,
+          Polynomial.aeval_X, mul_zero, map_zero, zero_mul, sub_self, zero_sub, neg_add_cancel,
+          sub_eq_zero, not_true_eq_false, Std.le_refl, sub_zero, Polynomial.aeval_C,
+          Polynomial.algebraMap_eq, mul_assoc, zero_add, C_1, mul_one, not_le] <;> ring
     · simp +zetaDelta only [ne_eq, single_apply, Prod.mk.injEq, ite_and, pow_ite, pow_one, pow_zero, mul_ite,
         ite_mul, one_mul, mul_one, Polynomial.X_mul_C, algHom, mul_assoc, rowExpansion, AlgHom.coe_comp,
         AlgEquiv.coe_toAlgHom, AlgEquiv.coe_trans, aeval_X, borelMul, Function.comp_apply, renameEquiv_apply,
@@ -493,7 +498,13 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
         sum_ite_irrel, Finset.sum_ite_eq, Order.lt_add_one_iff, sum_const_zero, map_comp_sub, Pi.add_apply, Pi.sub_apply,
         map_sub, map_mul, map_add, Polynomial.aeval_C, Polynomial.algebraMap_eq, Polynomial.aeval_X, C_0, add_zero,
         AlgHom.coe_restrictScalars]
-      split_ifs <;> subst_vars <;> simp_all
+      split_ifs <;> subst_vars <;>
+        simp_all only [ne_eq, tsub_self, Nat.add_eq_left, one_ne_zero, not_false_eq_true,
+          Std.le_refl, sub_zero, Polynomial.aeval_C, Polynomial.algebraMap_eq, map_zero,
+          not_true_eq_false, Nat.left_eq_add, le_add_iff_nonneg_right, _root_.zero_le,
+          zero_mul, add_zero, sub_add_cancel_right, Polynomial.aeval_X, mul_zero, map_add,
+          map_C, RingHom.coe_coe, map_mul, zero_sub, sub_add_cancel, mul_one, map_one,
+          sub_self, zero_add, not_le]
       ring
   -- After `T ↦ s T` the coefficient of `T ^ a` is divisible by `s ^ a`.
   have h_scale (p : P) {a k : ℕ} (hk : k < a) : ((scale p).coeff a).coeff k = 0 := by

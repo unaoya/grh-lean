@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.BlockAmplitudeTransport
 public import KeyTheorems.PoincareMap.RealPlace.Orthonormality
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # The identity block of the amplitude sum

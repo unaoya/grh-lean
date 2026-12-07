@@ -174,10 +174,10 @@ lemma IsProfiniteRing.of_retract (hR : IsProfiniteRing R) (i : B →+ R) (r : R 
   have hiy : i y = L := h_unique (i y) fun M hM ↦ (hy M hM).mono fun N ↦ h_dvd_i M N y
   rw [← hiy, hri y]
 
-omit [DecidableEq n] in
+omit [Fintype n] [DecidableEq n] in
 /-- If `R` is profinite (`NumberFields.IsProfiniteRing`), so is every ring `B` that is isomorphic as an
 additive group to `n → R`, through `coords`, for a finite type `n`. -/
-lemma IsProfiniteRing.of_addEquiv_pi (hR : IsProfiniteRing R) (coords : B ≃+ (n → R)) :
+lemma IsProfiniteRing.of_addEquiv_pi [Finite n] (hR : IsProfiniteRing R) (coords : B ≃+ (n → R)) :
     IsProfiniteRing B := by
   -- `n → R` is profinite, with limits taken coordinatewise, and `B` is a retract of it.
   have h_pi : IsProfiniteRing (n → R) := by

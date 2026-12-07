@@ -12,7 +12,7 @@ The class count for the terminal level and the norm sum of the projection coeffi
 give the factor used in the squared-norm estimate.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -33,7 +33,7 @@ open Finset Real Matrix NumberField in
 `exp (B + ∑ row + chainCombinationLogError … (log C) … + L - (∑ β) log N)`,
 where `C` bounds the conjugated coefficient sum. -/
 private theorem _root_.ThetaLift.weylNormSq_restrictedWeightedChainSum_le
-    {E : Type} [Field E] [CMType E] [WeilData E]
+    {E : Type} [Field E] [CMType E]
     {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
     [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
@@ -48,7 +48,7 @@ private theorem _root_.ThetaLift.weylNormSq_restrictedWeightedChainSum_le
     {φ : AlgForm (n 0) κ (e 0)} (hφ : φ ∈ levelSpace (algFormRep κ (e 0)) (K 0))
     (hB : ∀ g, weylNormSq (σ ∘ φ.val g) ≤ exp B)
     (g : ∀ j, Gf E (n j))
-    {r : Type} [Fintype r] [DecidableEq r] {κ' : NumberField.InfinitePlace E → ℕ → ℕ}
+    {r : Type} [Fintype r] {κ' : NumberField.InfinitePlace E → ℕ → ℕ}
     (z : E) (N : ℕ) [NeZero N] (hz : z * star z = N) (β : NumberField.InfinitePlace E → ℤ)
     (br : Matrix (WeylIndex r κ') (WeylIndex (n m) κ) ℤ)
     (L : ℝ) (hbr : ∀ ξ, weylNormSq (br.map (↑) *ᵥ ξ) ≤ exp L * weylNormSq ξ) :
@@ -102,12 +102,8 @@ theorem _root_.ThetaLift.Seesaw.weylNormSq_restrictedGluedChain_le
     (h_length : 2 * pairs = length)
     (h_rank : ∀ i : Fin pairs, Fintype.card (I (2 * (i : ℕ) + 1) ⊕ Unit) ≤ r)
     (h_M : ∀ w : FinPlace E, ↑N ∈ w.asIdeal → ↑M ∉ w.asIdeal) (h_q : N.Coprime q)
-    (h_coeff : IsAdmissibleCoeffs
-      (weightedChainTranslations (fun j ↦ I j ⊕ Unit) q d ∩
-        translationsSupportedOn (fun j ↦ I j ⊕ Unit) {w : FinPlace E | ↑(M * q) ∈ w.asIdeal})
-      q 1 condition bound Ψ)
-    (h_inv : IsPairedTensorInvariant k pairs
-      (gluedScaledVacuumTensorSum (fun j ↦ stdSpace E (I j ⊕ Unit)) (doubleLiftGluingAt I S N) z pairs Ψ))
+    (h_datum : IsAdmissibleGluedChainCoeffs (fun j ↦ stdSpace E (I j ⊕ Unit))
+      k (doubleLiftGluingAt I S N) z pairs M q d condition bound Ψ)
     (h_condition : condition) (h_bound : 0 < bound)
     (h_free : ∀ j < length, ∀ g, classAut stdRatPoints (K j) g = ⊥)
     (σ : ℂ ≃+* ℂ) (jet row : ℕ → ℝ)
@@ -118,7 +114,7 @@ theorem _root_.ThetaLift.Seesaw.weylNormSq_restrictedGluedChain_le
     (h_φ : φ ∈ levelSpace (algFormRep κ (e 0)) (K 0))
     (h_short : ∀ g, weylNormSq (σ ∘ φ.val g) ≤ exp B)
     (g : ∀ j, Gf E (I j ⊕ Unit))
-    {r' : Type} [Fintype r'] [DecidableEq r'] {κ' : InfinitePlace E → ℕ → ℕ}
+    {r' : Type} [Fintype r'] {κ' : InfinitePlace E → ℕ → ℕ}
     (zLevel : E) (h_π : zLevel * star zLevel = N) (β : InfinitePlace E → ℤ)
     (br : Matrix (WeylIndex r' κ') (WeylIndex (I length ⊕ Unit) κ) ℤ)
     (L : ℝ) (h_br : ∀ ξ, weylNormSq (br.map (↑) *ᵥ ξ) ≤ exp L * weylNormSq ξ) :
@@ -132,7 +128,7 @@ theorem _root_.ThetaLift.Seesaw.weylNormSq_restrictedGluedChain_le
         (L - (∑ τ : InfinitePlace E, β τ : ℝ) * log N)) := by
   subst length
   obtain ⟨h_sum, h_joint, h_lift⟩ :=
-    expandGluedChainDatum_spec_of_support_and_rank k hS h_rank h_M h_q h_coeff h_inv
+    expandGluedChainDatum_spec_of_support_and_rank k hS h_rank h_M h_q h_datum
   dsimp only
   rw [h_lift]
   have h_pos : 0 < (N : ℝ) := by exact_mod_cast hN.out.pos

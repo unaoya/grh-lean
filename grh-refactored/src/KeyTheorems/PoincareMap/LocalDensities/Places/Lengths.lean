@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
 
 /-!
 # Sizes, lengths and balanced frames
@@ -93,7 +94,7 @@ Source: new. Part of the proof of the Poincaré map estimate, shown for this pro
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for the global estimate.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 namespace PoincareMap.Floors
 end PoincareMap.Floors

@@ -1,12 +1,14 @@
 module
 
-public import Representations.DiscreteSeries.Character.WeylCharacterFormula
 public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm
 public import GaloisRepresentations.Existence.Shimura.TraceFormula.DefiniteTrace
 public import GaloisRepresentations.Existence.Shimura.TraceFormula.MarkedDefiniteSums
 public import GaloisRepresentations.Existence.Shimura.TraceFormula.TestFunction
 public import GaloisRepresentations.Existence.Shimura.Transfer.Lefschetz
 public import AutomorphicTheory.AutomorphicForm.Adelic.Hecke.HeckePolynomialCoefficients
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
+public import Representations.DiscreteSeries.Character.WeylDimensionFormula
 
 /-!
 # Coefficient systems from weights and the degrees where Hecke eigensystems occur

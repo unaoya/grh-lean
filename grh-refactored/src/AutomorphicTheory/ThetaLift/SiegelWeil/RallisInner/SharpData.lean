@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Doubling
 public import AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries.RallisSeries
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Rallis' inner product formula for sharp data and injectivity of the theta lift
@@ -73,7 +74,7 @@ liftings and Hecke L-functions, J. reine angew. Math. 485 (1997); Harris, Li, Sk
 inner product formula and p-adic L-functions (2005); Finis, Ann. of Math. 163 (2006).
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -84,7 +85,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

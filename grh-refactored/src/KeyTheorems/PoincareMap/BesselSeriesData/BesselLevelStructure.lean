@@ -1,6 +1,10 @@
 module
 
 public import KeyTheorems.PoincareMap.BesselSeriesData.IntegralBesselGroup -- shake: keep
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # Strong approximation for the Bessel unipotent
@@ -128,6 +132,9 @@ private lemma map_besselWord {T : 𝔰.Form E} [IsHermitianUnit T]
     · simp only [besselWord, dite_eq_left hj, map_mul, map_inv, map_heisenbergElem_finAdele hT, ih]
     · simp only [besselWord, dite_eq_right hj, ih]
 
+/-- The Heisenberg coordinate at `i` of the `eStar i.1` column of
+`(floorFactors i.1 x).1⁻¹`, with the central parameter multiplied by `element` when
+`i.2 = none`. -/
 def besselCoordinates {T : 𝔰.Form (𝔸f E)} [IsHermitianUnit T.splitGram]
     (x : T.G) (i : HeisenbergFloorParameterIndex 𝔰) : 𝔸f E :=
   let a := i.1
@@ -356,7 +363,7 @@ standing hypotheses `S.HasLevelAndSizeBounds`. For `i = 0, 1`, `S.chosenPlaces i
 places of `E` of norm the prime `S.levelPrime i`. Let `γ` be a rational point of the standard
 unitary group in `n` variables, `|n| ≤ 𝔰.k`, and `g` a finite adelic point. If `g⁻¹ γ g` is integral
 (lies in `stdLevel E n`) and reduces to `1` at every place of `S.chosenPlaces i`, then `γ = 1`. -/
-lemma eq_one_of_reduceAt_eq_one [_hS : S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] {n : Type}
+lemma eq_one_of_reduceAt_eq_one [_hS : S.HasLevelAndSizeBounds] {n : Type}
     [Fintype n] [DecidableEq n] (hn : card n ≤ 𝔰.k) (i : Fin 2) {γ : U (stdSpace E n).J}
     {g : Gf E n} (h_int : g⁻¹ * (stdSpace E n).embFin γ * g ∈ stdLevel E n)
     (h_red : ∀ w : S.chosenPlaces i,

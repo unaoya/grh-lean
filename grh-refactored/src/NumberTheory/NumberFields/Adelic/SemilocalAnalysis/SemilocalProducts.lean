@@ -1,7 +1,11 @@
 module
 
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
-public import KeyTheorems.PoincareMap.SiegelWeil.Mass
+public import Foundations.Analysis.General.Measure.HaarModulus
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
+public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
+public import NumberTheory.NumberFields.Adelic.Adeles.AdditiveStrongApproximation
+public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-!
 # Products of completions at finite sets of places and approximation of adeles by elements of E
@@ -35,14 +39,12 @@ Notions from other files:
 Known; see `Lib.Adelic.Adeles.Basic` for sources.
 -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups Weil
 
 namespace NumberFields.Filling
 end NumberFields.Filling
 
 @[expose] public section
-
-open PoincareMap
 
 noncomputable section
 
@@ -130,7 +132,7 @@ norm `-1`.
 
 section SemilocalPlace
 
-open Filling NumberField FinitePlace MeasureTheory Valued Pi Pointwise SemilocalField Floors ENNReal
+open Filling NumberField FinitePlace MeasureTheory Valued Pi Pointwise SemilocalField ENNReal
   Function Finset
 
 variable {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E))
@@ -141,7 +143,7 @@ def integralOff : Subring (𝔸f E) := ⨅ w ∉ S, (LocInt w).toSubring.comap (
 /-- The diagonal ring homomorphism from `E` to the product of the completions `E_w`, `w ∈ S`. -/
 abbrev ratToPlaces : E →+* LocProd S := (evalPlaces S).comp (algebraMap E (𝔸f E))
 
-open MatrixAlgebra.Filling UnitaryGroups.Filling in
+open MatrixAlgebra.Filling in
 /-- The ring of `S`-integers of `E`: the elements integral at every finite place outside `S`. -/
 abbrev Filling.ratIntegralOff : Subring E := (integralOff S).comap (algebraMap E (𝔸f E))
 

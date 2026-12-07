@@ -16,7 +16,7 @@ derivative estimates.
 Source: undetermined.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.Shape
 end MatrixAlgebra.Shape

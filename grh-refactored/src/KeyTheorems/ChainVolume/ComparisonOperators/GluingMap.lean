@@ -120,7 +120,7 @@ abbrev _root_.ThetaLift.Rows.DividedSplitting.scaledClassSumOfProductForms
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype I]
     {O : DescentPair E r n} {z : r ↪ m} (V : ThetaLift.Rows.DividedSplitting N m a O z)
-    (J : I → Subgroup (Gf E N)) [∀ i, IsLevel (J i)]
+    (J : I → Subgroup (Gf E N))
     (L : I → ThetaLift.Rows.DividedLattice O) (q : I → Gf E m) (c : ℂ)
     (y : I → Gf E N → WeylValueSpace N O.colsPlus) :
     (PiLp 2 (fun _ : I ↦ WeylValueSpace m O.colsMinus)) →ₗ[ℂ] O.FormV :=
@@ -132,9 +132,9 @@ abbrev _root_.ThetaLift.Rows.DividedSplitting.scaledClassSumOfProductForms
 glues the tuple on the second factor to the prescribed first factors.
 The inner class sum is at the level fixing the rows of `V.stackOverGenScalar (M i)`. -/
 def _root_.ThetaLift.Rows.DividedSplitting.classProductMap
-    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
+    {E r n N m a I J : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype I] [Fintype J]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     (d : ℂ) (M : I → Matrix a N O.chosenModulusSq.ResidueRing) (L : I → DividedLattice O)
@@ -147,9 +147,9 @@ def _root_.ThetaLift.Rows.DividedSplitting.classProductMap
 /-- `V.classProductMap d M L x φ ζ` evaluates each product on its own tuple component before
 taking the class sums. -/
 lemma _root_.ThetaLift.Rows.DividedSplitting.classProductMap_apply
-    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
+    {E r n N m a I J : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype I] [Fintype J]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     (d : ℂ) (M : I → Matrix a N O.chosenModulusSq.ResidueRing) (L : I → DividedLattice O)
@@ -184,7 +184,7 @@ of the first-factor class series and the second-factor kernels. -/
 lemma _root_.ThetaLift.Rows.DividedSplitting.conj_normalizedDescent_smul_sum_productForm
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Finite a]
     [Fintype I] [Fintype J]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     (g : G E O.signs) (d : ℝ)
@@ -217,7 +217,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The adjoint of a scaled family of class sums of product forms pairs by the
 Weyl inner products of those product values with the form at the glued points. -/
 lemma _root_.ThetaLift.Rows.DividedSplitting.inner_adjoint_scaledSumOfClassMaps_productForm
-    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
+    {E r n N m a I J : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype I] [Fintype J]
@@ -244,9 +244,9 @@ lemma _root_.ThetaLift.Rows.DividedSplitting.inner_adjoint_scaledSumOfClassMaps_
 /-- A principal-level form satisfies `y (g * (liftMod u.val).val) = y g` for
 `u : V.congruenceGroup`, since the lift reduces to `1` at the chosen places. -/
 lemma _root_.ThetaLift.Rows.DividedSplitting.apply_mul_liftMod_congruenceGroup
-    {E r n N m a : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    {E r n N m a : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n]
+    [Fintype N] [Fintype m]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     {l : NumberField.InfinitePlace E → r → ℤ} (y : O.PrincipalFormW l)
     (u : V.congruenceGroup) (g : G E O.signs) :
@@ -263,7 +263,7 @@ of the congruence group is the multiplicity of the right translates. -/
 lemma _root_.ThetaLift.Rows.DividedSplitting.inner_adjoint_scaledSumOfClassMaps_thetaLift
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Finite a]
     [Fintype I] [Fintype J]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     [Module.Finite ℂ O.FormV] {l : NumberField.InfinitePlace E → r → ℤ}
@@ -319,7 +319,7 @@ congruence group, and cuspidality and the tame character conditions give rapid d
 lemma _root_.ThetaLift.Rows.DividedSplitting.inner_adjoint_scaledSumOfClassMaps_thetaLift_of_hasWeight
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Finite a]
     [Fintype I] [Fintype J]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     [Module.Finite ℂ O.FormV] {l : NumberField.InfinitePlace E → r → ℤ}
@@ -381,7 +381,7 @@ is `star (A • φ i h)`, so the trace has coefficient `V.gluingPeriodFactor d (
 lemma _root_.ThetaLift.Rows.DividedSplitting.mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype I] [Fintype J]
     {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
     [Module.Finite ℂ O.FormV] {l : NumberField.InfinitePlace E → r → ℤ}
@@ -407,6 +407,7 @@ lemma _root_.ThetaLift.Rows.DividedSplitting.mul_inner_adjoint_scaledSumOfClassM
         ∑ i, V.gluingPeriodFactor d (L i) A *
           ∫ g, y.val g * trace i g * K i g ∂O.W.quotMeasure := by
   intro ψ Gmap F K h_trace
+  let : Finite a := Finite.of_injective V.dividedEmb V.dividedEmb.injective
   let Fₐ (i : I) (g : G E O.signs) :=
     kernelClassSum O b (V.stackOverGenScalar (M i)) V.fixedEmb (fun h ↦ star (ψ i h)) g
   have h_scaled (i : I) (g : G E O.signs) : c * Fₐ i g = A * trace i g := calc

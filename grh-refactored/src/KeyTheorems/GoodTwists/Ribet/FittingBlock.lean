@@ -166,11 +166,13 @@ lemma commonUnitRow_spec {Λ A E ι κ : Type} [CommRing Λ] [Ring A] [Algebra �
 `c j` be finitely many coordinates. If for each `e` and each `i` some `w ∈ N` has coordinates
 `w (c j)` that `η e` sends to the unit vector `i`, then for each `i` one `w ∈ N` does so for all `e`
 at once. -/
-lemma exists_common_unit_row {Λ A E ι κ : Type} [CommRing Λ] [Ring A] [Algebra Λ A] [Fintype E]
-    [Fintype κ] [DecidableEq κ] (η : E → A →ₐ[Λ] Λ) (N : Submodule A (ι → A)) (c : κ → ι)
+lemma exists_common_unit_row {Λ A E ι κ : Type} [CommRing Λ] [Ring A] [Algebra Λ A] [Finite E]
+    [Finite κ] [DecidableEq κ] (η : E → A →ₐ[Λ] Λ) (N : Submodule A (ι → A)) (c : κ → ι)
     (h_unit : ∀ (e : E) (i : κ), ∃ w ∈ N, ∀ j : κ, η e (w (c j)) = if j = i then 1 else 0) (i : κ) :
     ∃ w ∈ N, ∀ (e : E) (j : κ), η e (w (c j)) = if j = i then 1 else 0 := by
   classical
+  let : Fintype E := Fintype.ofFinite E
+  let : Fintype κ := Fintype.ofFinite κ
   choose m hm hm_eq using h_unit
   refine (Fintype.truncEquivFin E).recOnSubsingleton fun e ↦ ?_
   let l := List.ofFn e.symm
@@ -225,7 +227,7 @@ and `i : ι₀` some `w ∈ N` is, under `χ e`, the unit vector `i` on `ι₀`.
 `χ e` of the `ι`-part of some `w ∈ N` whose `ι₀`-part `χ e` kills. Then there is a square matrix `M`
 with rows in `N` such that `det (χ e M) = μ e ^ #ι det (B e)` for all `e`. -/
 lemma exists_rows_det_eq_pow_mul_det {Λ R E ι₀ ι : Type} [CommRing Λ] [Ring R] [Algebra Λ R]
-    [Fintype E] [DecidableEq E] [Fintype ι₀] [DecidableEq ι₀] [Fintype ι] [DecidableEq ι]
+    [Finite E] [DecidableEq E] [Fintype ι₀] [DecidableEq ι₀] [Fintype ι] [DecidableEq ι]
     (χ : E → R →ₐ[Λ] Λ) {π : E → R} {μ : E → Λ}
     (hπ : ∀ e e' : E, χ e' (π e) = if e' = e then μ e else 0) (N : Submodule R (ι₀ ⊕ ι → R))
     (h_gen : ∀ (e : E) (i : ι₀), ∃ w ∈ N, ∀ j : ι₀, χ e (w (.inl j)) = if j = i then 1 else 0)
@@ -236,6 +238,7 @@ lemma exists_rows_det_eq_pow_mul_det {Λ R E ι₀ ι : Type} [CommRing Λ] [Rin
       (∀ k : ι₀ ⊕ ι, M k ∈ N) ∧
       ∀ e : E, (M.map (χ e)).det = μ e ^ Fintype.card ι * (B e).det := by
   classical
+  let : Fintype E := Fintype.ofFinite E
   -- The rows of `ι₀`: one relation that is the unit vector on every character at once
   -- (`exists_common_unit_row`). The rows of `ι`: `∑ e π e w e l` with `w e l` from `hB`, which is
   -- `μ e` times row `l` of `B e` on `χ e`, and zero on `ι₀`.
@@ -484,7 +487,7 @@ vectors over `O` to rows, and let `N` hold the images under `Φ` of the cocycle 
 is a cocycle for `ξ` that obeys the linear relations and vanishes at the `δ w`; and if `c γ = 0`,
 then every `ξ g - 1` kills `c a`. -/
 lemma isCharacterCocycle_of_mem_formsMod
-  [IsDomain O] [IsDiscreteValuationRing O] {n ι R : Type} [CommRing R] [Algebra O R]
+  {n ι R : Type} [CommRing R] [Algebra O R]
     (Φ : (n → O) →ₗ[O] ι → R) (z : G → n → O) (N : Submodule R (ι → R)) {p : O} (ξ : G →* O)
     (δ : W → G) (a γ : G) (c₁ : O) (h_cocycle : ∀ g h : G, Φ (z (g * h) - z g - ξ g • z h) ∈ N)
     (h_δ : ∀ w : W, Φ (z (δ w)) ∈ N)
@@ -517,8 +520,8 @@ vanishes on `s` is zero. Then for each `i : S₀` some row in `N` is, under `η`
 on the `S₀`-coordinates. -/
 lemma exists_unit_row {O G : Type} [CommRing O]
   [IsDomain O] [IsDiscreteValuationRing O] {Λ A W S₀ : Type} [CommRing Λ]
-    [Algebra O Λ] [Ring A] [Algebra Λ A] [Algebra O A] [IsScalarTower O Λ A] [Fintype W]
-    [DecidableEq W] [Fintype S₀] [DecidableEq S₀] [DecidableEq G] {s : Finset G} (η : A →ₐ[Λ] Λ)
+    [Algebra O Λ] [Ring A] [Algebra Λ A] [Algebra O A] [IsScalarTower O Λ A] [Finite W]
+    [DecidableEq W] [Finite S₀] [DecidableEq S₀] [DecidableEq G] {s : Finset G} (η : A →ₐ[Λ] Λ)
     (N : Submodule A (W ⊕ S₀ ⊕ s → A)) (v : (W ⊕ S₀ ⊕ s → O) →ₗ[O] W ⊕ S₀ ⊕ s → A)
     (gen : W ⊕ S₀ ⊕ s → G) (z : G → W ⊕ S₀ ⊕ s → O) {p : O} (hp : p ≠ 0)
     (h_p : ∀ w : W ⊕ S₀ ⊕ s → A, p • w ∈ N)
@@ -530,6 +533,8 @@ lemma exists_unit_row {O G : Type} [CommRing O]
       IsDetectedBy (formsMod (E.restrictScalars O ∘ₗ v) z ((N.restrictScalars Λ).map E) p) s)
     (i : S₀) :
     ∃ w ∈ N, ∀ j : S₀, η (w (inr (inl j))) = if j = i then 1 else 0 := by
+  let : Fintype W := Fintype.ofFinite W
+  let : Fintype S₀ := Fintype.ofFinite S₀
   -- By duality (`mem_of_forall_form_eq_zero`), the image of `v (z (gen i))` lies in that of `N`;
   -- modulo `N` this row is the unit row `eᵢ`.
   let K : Submodule Λ (S₀ → Λ) := (N.restrictScalars Λ).map E

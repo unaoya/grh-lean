@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import Foundations.PowerSeries.General.Algebra.SeriesBounds
 public import Foundations.PowerSeries.General.Algebra.SeriesCongruences
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
@@ -21,7 +22,7 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
 
 ## Notation
 
-* `valRingCp p` is the valuation ring `𝒪` of `ℂ_[p]`; a series over it is called integral.
+* `PadicComplexInt p` is the valuation ring `𝒪` of `ℂ_[p]`; a series over it is called integral.
 * `seriesToCp W` is the series `W` over `𝒪`, seen as a series over `ℂ_[p]`.
 * `expSubst g` is the series `exp g`, for `g` without constant term.
 * The variables `z_x` are indexed by pairs `x = (τ, i)` in `Φ × c`, for finite types `Φ` and `c`;
@@ -60,25 +61,25 @@ variable {p : ℕ} [Fact p.Prime] {Φ c : Type} [Fintype Φ] [Fintype c]
 
 /-- The coupling `Γ_e = ∑ z_(τ,i) ^ p ^ e * z_(τ',i)`, summed over all `(τ, i) : Φ × c`, where
 `τ' = pr e τ` is the partner of `τ`. -/
-noncomputable def coupling (pr : ℕ → Φ → Φ) (e : ℕ) : MvPowerSeries (Φ × c) (valRingCp p) :=
+noncomputable def coupling (pr : ℕ → Φ → Φ) (e : ℕ) : MvPowerSeries (Φ × c) (PadicComplexInt p) :=
   ∑ x : Φ × c, X x ^ p ^ e * X (pr e x.1, x.2)
 
 /-- The series `Ξ = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, where `λ_{e j} = l e j` and `Γ_e` is the
 coupling for the partner rule `pr`. -/
-noncomputable def couplingSum (S : Set ℕ) (pr : ℕ → Φ → Φ) (l : ℕ → ℕ → valRingCp p) :
-    MvPowerSeries (Φ × c) (valRingCp p) :=
+noncomputable def couplingSum (S : Set ℕ) (pr : ℕ → Φ → Φ) (l : ℕ → ℕ → PadicComplexInt p) :
+    MvPowerSeries (Φ × c) (PadicComplexInt p) :=
   ∑' x : S × ℕ, l x.1 x.2 • coupling pr x.1 ^ p ^ x.2
 
 /-- `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`:
 `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and
 `c_ϖ = ϖ ^ (p + 1) / p`. -/
-def HasNormalForm (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : ℂ_[p]) (l : ℕ → ℕ → valRingCp p)
+def HasNormalForm (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : ℂ_[p]) (l : ℕ → ℕ → PadicComplexInt p)
     (F : MvPowerSeries (Φ × c) ℂ_[p]) : Prop :=
-  ∃ W : MvPowerSeries (Φ × c) (valRingCp p),
+  ∃ W : MvPowerSeries (Φ × c) (PadicComplexInt p),
     F.rescale (fun _ : Φ × c ↦ ϖ) =
       seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l))
 
-variable {S : Set ℕ} {pr : ℕ → Φ → Φ} {ϖ : ℂ_[p]} {l : ℕ → ℕ → valRingCp p}
+variable {S : Set ℕ} {pr : ℕ → Φ → Φ} {ϖ : ℂ_[p]} {l : ℕ → ℕ → PadicComplexInt p}
   {F : MvPowerSeries (Φ × c) ℂ_[p]}
 
 /-- A substitution `Z` that is allowed (`HasSubst Z`) commutes with the exponential:
@@ -89,21 +90,21 @@ lemma subst_expSubst {σ τ : Type} {g : MvPowerSeries σ ℂ_[p]} (hg : constan
   subst_comp_subst_apply (PowerSeries.HasSubst.of_constantCoeff_zero hg).const hZ _
 
 /-- The coupling after a substitution: `Γ_e(Z) = ∑ Z_(τ,i) ^ p ^ e * Z_(pr e τ, i)`. -/
-lemma subst_coupling {τ : Type} {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : HasSubst Z)
-    (e : ℕ) : (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)).subst Z =
+lemma subst_coupling {τ : Type} {Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)} (hZ : HasSubst Z)
+    (e : ℕ) : (coupling pr e : MvPowerSeries (Φ × c) (PadicComplexInt p)).subst Z =
       ∑ x : Φ × c, Z x ^ p ^ e * Z (pr e x.1, x.2) := by
   simp only [coupling, ← coe_substAlgHom hZ, map_sum, map_mul, map_pow, substAlgHom_X]
 
 /-- The coupling `Γ_e` is homogeneous of degree `p ^ e + 1`. -/
-lemma rescale_coupling (α : valRingCp p) (e : ℕ) :
-    rescale (fun _ : Φ × c ↦ α) (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)) =
+lemma rescale_coupling (α : PadicComplexInt p) (e : ℕ) :
+    rescale (fun _ : Φ × c ↦ α) (coupling pr e : MvPowerSeries (Φ × c) (PadicComplexInt p)) =
       α ^ (p ^ e + 1) • coupling pr e := by
   rw [rescale_eq_subst, subst_coupling (HasSubst.smul_X _), coupling, Finset.smul_sum]
   simp only [Pi.smul_apply', smul_pow, smul_mul_smul_comm, pow_succ]
 
 /-- The coupling `Γ_e` has order at least `p ^ e + 1`. -/
 lemma le_order_coupling (e : ℕ) :
-    ((p ^ e + 1 : ℕ) : ℕ∞) ≤ (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)).order := by
+    ((p ^ e + 1 : ℕ) : ℕ∞) ≤ (coupling pr e : MvPowerSeries (Φ × c) (PadicComplexInt p)).order := by
   refine le_order fun d hd ↦ ?_
   rw [coupling, map_sum]
   refine Finset.sum_eq_zero fun x _ ↦ coeff_of_lt_order (hd.trans_le ?_)
@@ -114,12 +115,12 @@ lemma le_order_coupling (e : ℕ) :
 orders of its terms tend to infinity. -/
 lemma hasSum_couplingSum :
     HasSum (fun x : S × ℕ ↦ l x.1 x.2 • coupling pr x.1 ^ p ^ x.2)
-      (couplingSum S pr l : MvPowerSeries (Φ × c) (valRingCp p)) :=
+      (couplingSum S pr l : MvPowerSeries (Φ × c) (PadicComplexInt p)) :=
   (summable_smul_pow_pow (Fact.out : p.Prime).one_lt le_order_coupling S l).hasSum
 
 /-- The series `couplingSum S pr l = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j` has no constant term. -/
 lemma constantCoeff_couplingSum :
-    constantCoeff (couplingSum S pr l : MvPowerSeries (Φ × c) (valRingCp p)) = 0 := by
+    constantCoeff (couplingSum S pr l : MvPowerSeries (Φ × c) (PadicComplexInt p)) = 0 := by
   refine ((hasSum_couplingSum (S := S) (pr := pr) (l := l)).map constantCoeff
     (continuous_constantCoeff _)).unique ?_
   simp [Function.comp_def, coupling, (Fact.out : p.Prime).ne_zero]
@@ -127,7 +128,7 @@ lemma constantCoeff_couplingSum :
 /-- A substitution of series `Z_x` without constant term into
 `couplingSum S pr l = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, where `λ_{e j} = l e j` and
 `Γ_e = coupling pr e`, may be carried out term by term. -/
-lemma hasSum_subst_couplingSum {τ : Type} {Z : Φ × c → MvPowerSeries τ (valRingCp p)}
+lemma hasSum_subst_couplingSum {τ : Type} {Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)}
     (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) :
     HasSum (fun x : S × ℕ ↦ l x.1 x.2 • (coupling (p := p) pr x.1).subst Z ^ p ^ x.2)
       ((couplingSum S pr l).subst Z) := by
@@ -139,10 +140,10 @@ lemma hasSum_subst_couplingSum {τ : Type} {Z : Φ × c → MvPowerSeries τ (va
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. As `Γ_e` is
 homogeneous of degree `p ^ e + 1`, the series `Ξ(α z)` is the same sum with `λ_{e j}` multiplied by
 `α ^ ((p ^ e + 1) p ^ j)`. -/
-lemma rescale_couplingSum (α : valRingCp p) :
-    rescale (fun _ : Φ × c ↦ α) (couplingSum S pr l : MvPowerSeries (Φ × c) (valRingCp p)) =
+lemma rescale_couplingSum (α : PadicComplexInt p) :
+    rescale (fun _ : Φ × c ↦ α) (couplingSum S pr l : MvPowerSeries (Φ × c) (PadicComplexInt p)) =
       couplingSum S pr fun e j : ℕ ↦ α ^ ((p ^ e + 1) * p ^ j) * l e j := by
-  let Z : Φ × c → MvPowerSeries (Φ × c) (valRingCp p) := (fun _ : Φ × c ↦ α) • X
+  let Z : Φ × c → MvPowerSeries (Φ × c) (PadicComplexInt p) := (fun _ : Φ × c ↦ α) • X
   have h_term (x : S × ℕ) : l x.1 x.2 • (coupling (p := p) pr x.1).subst Z ^ p ^ x.2 =
       (α ^ ((p ^ (x.1 : ℕ) + 1) * p ^ x.2) * l x.1 x.2) • coupling pr x.1 ^ p ^ x.2 := by
     rw [← rescale_eq_subst, rescale_coupling, smul_pow, smul_smul, ← pow_mul, mul_comm (l _ _)]
@@ -153,12 +154,12 @@ lemma rescale_couplingSum (α : valRingCp p) :
 /-- If `‖a π‖ ≤ p ^ (-1 / (p - 1))` and the integral series `G` has no constant term and
 coefficients divisible by `π` in degrees at most `B`, then `exp (a G)` is integral in these
 degrees. -/
-lemma norm_coeff_expSubst_smul_le_one {τ : Type} {a : ℂ_[p]} {π : valRingCp p}
-    (hπ : ‖a * π‖ ≤ p ^ (-(1 / (p - 1)) : ℝ)) {G : MvPowerSeries τ (valRingCp p)}
+lemma norm_coeff_expSubst_smul_le_one {τ : Type} {a : ℂ_[p]} {π : PadicComplexInt p}
+    (hπ : ‖a * π‖ ≤ p ^ (-(1 / (p - 1)) : ℝ)) {G : MvPowerSeries τ (PadicComplexInt p)}
     (hG : constantCoeff G = 0) {B : ℕ} (h_dvd : ∀ d : τ →₀ ℕ, d.degree ≤ B → π ∣ coeff d G)
     {m : τ →₀ ℕ} (hm : m.degree ≤ B) : ‖coeff m (expSubst (a • seriesToCp G))‖ ≤ 1 := by
   refine norm_coeff_expSubst_le_one (by simp [hG]) (fun d hd ↦ ?_) hm
-  calc ‖coeff d (a • seriesToCp G)‖ = ‖a * (coeff d G : valRingCp p)‖ := rfl
+  calc ‖coeff d (a • seriesToCp G)‖ = ‖a * (coeff d G : PadicComplexInt p)‖ := rfl
     _ ≤ p ^ (-(1 / (p - 1)) : ℝ) := by
       grw [← hπ, norm_mul, norm_mul, dvd_iff_norm_le.1 (h_dvd d hd)]
 
@@ -166,22 +167,23 @@ lemma norm_coeff_expSubst_smul_le_one {τ : Type} {a : ℂ_[p]} {π : valRingCp 
 `c_ϖ = ϖ ^ (p + 1) / p` and `Ξ₀ = couplingSum S pr l`, it is enough to know the exponent modulo a
 `π` with `‖c_ϖ π‖ ≤ p ^ (-1 / (p - 1))`: it suffices that `F(ϖ z) = W exp (c_ϖ Ξ)` with `W`, `Ξ`
 integral, `Ξ(0) = 0` and `Ξ ≡ Ξ₀` modulo `π`. -/
-lemma HasNormalForm.of_dvd_sub {π : valRingCp p}
+lemma HasNormalForm.of_dvd_sub {π : PadicComplexInt p}
     (hπ : ‖ϖ ^ (p + 1) / p * π‖ ≤ p ^ (-(1 / (p - 1)) : ℝ))
-    {W Ξ : MvPowerSeries (Φ × c) (valRingCp p)} (hΞ : constantCoeff Ξ = 0)
+    {W Ξ : MvPowerSeries (Φ × c) (PadicComplexInt p)} (hΞ : constantCoeff Ξ = 0)
     (h_dvd : C π ∣ Ξ - couplingSum S pr l)
     (hF : F.rescale (fun _ : Φ × c ↦ ϖ) =
       seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp Ξ)) :
     HasNormalForm S pr ϖ l F := by
   -- The exponential `V` of `c_ϖ` times the difference `G` is integral and is moved into `W`.
   let a : ℂ_[p] := ϖ ^ (p + 1) / p
-  set G : MvPowerSeries (Φ × c) (valRingCp p) := Ξ - couplingSum S pr l with hG
+  set G : MvPowerSeries (Φ × c) (PadicComplexInt p) := Ξ - couplingSum S pr l with hG
   have hG_zero : constantCoeff G = 0 := by simp [hG, hΞ, constantCoeff_couplingSum]
   have h_int (d : Φ × c →₀ ℕ) : ‖coeff d (expSubst (a • seriesToCp G))‖ ≤ 1 :=
     norm_coeff_expSubst_smul_le_one hπ hG_zero
       (fun d' _ ↦ C_dvd_iff_forall_dvd_coeff.1 h_dvd d') le_rfl
-  obtain ⟨V, hV⟩ : ∃ V : MvPowerSeries (Φ × c) (valRingCp p),
-      seriesToCp V = expSubst (a • seriesToCp G) := ⟨fun d ↦ ⟨_, h_int d⟩, rfl⟩
+  obtain ⟨V, hV⟩ : ∃ V : MvPowerSeries (Φ × c) (PadicComplexInt p),
+      seriesToCp V = expSubst (a • seriesToCp G) :=
+    ⟨fun d ↦ ⟨_, PadicComplexInt.mem_iff_norm_le_one.mpr (h_int d)⟩, rfl⟩
   have h_exp : expSubst (a • seriesToCp Ξ) =
       seriesToCp V * expSubst (a • seriesToCp (couplingSum S pr l)) := by
     rw [hV, ← expSubst_add _ (by simp [hG_zero]) (by simp [constantCoeff_couplingSum]), ← smul_add,
@@ -191,16 +193,16 @@ lemma HasNormalForm.of_dvd_sub {π : valRingCp p}
 /-- The candidate integral factor is `F(ϖ z) * exp (-c_ϖ Ξ)`, where
 `c_ϖ = ϖ ^ (p + 1) / p` and `Ξ = couplingSum S pr l`. -/
 noncomputable def normalPrefactor (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : ℂ_[p])
-    (l : ℕ → ℕ → valRingCp p) (F : MvPowerSeries (Φ × c) ℂ_[p]) :=
+    (l : ℕ → ℕ → PadicComplexInt p) (F : MvPowerSeries (Φ × c) ℂ_[p]) :=
   F.rescale (fun _ ↦ ϖ) * expSubst (-((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l)))
 
 /-- Any integral factor of the normal form equals `F(ϖ z) * exp (-c_ϖ Ξ)` after mapping
 its coefficients into `ℂ_[p]`. -/
-lemma HasNormalForm.prefactor_eq {W : MvPowerSeries (Φ × c) (valRingCp p)}
+lemma HasNormalForm.prefactor_eq {W : MvPowerSeries (Φ × c) (PadicComplexInt p)}
     (hW : F.rescale (fun _ ↦ ϖ) =
       seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l))) :
     normalPrefactor S pr ϖ l F = seriesToCp W := by
-  let g := (ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l : MvPowerSeries (Φ × c) (valRingCp p))
+  let g := (ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l : MvPowerSeries (Φ × c) (PadicComplexInt p))
   have hg : g.constantCoeff = 0 := by simp [g, constantCoeff_couplingSum]
   change F.rescale _ * expSubst (-g) = _
   rw [hW, mul_assoc, ← expSubst_add g hg (by simp [hg]), add_neg_cancel, expSubst,
@@ -210,24 +212,24 @@ lemma HasNormalForm.prefactor_eq {W : MvPowerSeries (Φ × c) (valRingCp p)}
 /-- In the normal form every coefficient of `F(ϖ z) * exp (-c_ϖ Ξ)` lies in the
 valuation ring. -/
 lemma HasNormalForm.prefactor_integral (hF : HasNormalForm S pr ϖ l F) (n : Φ × c →₀ ℕ) :
-    coeff n (normalPrefactor S pr ϖ l F) ∈ valRingCp p := by
+    coeff n (normalPrefactor S pr ϖ l F) ∈ PadicComplexInt p := by
   obtain ⟨W, hW⟩ := hF
   rw [HasNormalForm.prefactor_eq hW]
   exact (coeff n W).property
 
 /-- The integral factor after substituting the series `Z`. -/
 noncomputable def HasNormalForm.substFactor (hF : HasNormalForm S pr ϖ l F) {τ : Type}
-    (Z : Φ × c → MvPowerSeries τ (valRingCp p)) : MvPowerSeries τ (valRingCp p) :=
-  let W : MvPowerSeries (Φ × c) (valRingCp p) := fun n ↦ ⟨_, hF.prefactor_integral n⟩
+    (Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)) : MvPowerSeries τ (PadicComplexInt p) :=
+  let W : MvPowerSeries (Φ × c) (PadicComplexInt p) := fun n ↦ ⟨_, hF.prefactor_integral n⟩
   W.subst Z
 
 /-- Mapping the integral substituted factor into `ℂ_[p]` gives the substitution in
 the explicit prefactor `F(ϖ z) * exp (-c_ϖ Ξ)`. -/
 lemma HasNormalForm.seriesToCp_substFactor (hF : HasNormalForm S pr ϖ l F) {τ : Type}
-    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : HasSubst Z) :
+    {Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)} (hZ : HasSubst Z) :
     seriesToCp (hF.substFactor Z) =
       (normalPrefactor S pr ϖ l F).subst (fun x ↦ seriesToCp (Z x)) := by
-  let W : MvPowerSeries (Φ × c) (valRingCp p) := fun n ↦ ⟨_, hF.prefactor_integral n⟩
+  let W : MvPowerSeries (Φ × c) (PadicComplexInt p) := fun n ↦ ⟨_, hF.prefactor_integral n⟩
   calc
     _ = seriesToCp (W.subst Z) := rfl
     _ = (seriesToCp W).subst (fun x ↦ seriesToCp (Z x)) := map_subst hZ W
@@ -237,7 +239,7 @@ lemma HasNormalForm.seriesToCp_substFactor (hF : HasNormalForm S pr ϖ l F) {τ 
 integral. If the series `Z_x` are integral without constant term, then `F(ϖ Z)` is an integral
 series times `exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e(Z) ^ p ^ j)`. -/
 lemma HasNormalForm.substFactor_spec (hF : HasNormalForm S pr ϖ l F) {τ : Type}
-    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) :
+    {Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) :
     F.subst (fun x : Φ × c ↦ ϖ • seriesToCp (Z x)) =
         seriesToCp (hF.substFactor Z) *
           expSubst ((ϖ ^ (p + 1) / p) • seriesToCp ((couplingSum S pr l).subst Z)) := by
@@ -257,10 +259,10 @@ lemma HasNormalForm.substFactor_spec (hF : HasNormalForm S pr ϖ l F) {τ : Type
 /-- Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W`
 integral. Then, for integral `α`, the series `F(α z)` has the normal form with the same `ϖ` and with
 `λ_{e j}` multiplied by `α ^ ((p ^ e + 1) p ^ j)`. -/
-lemma HasNormalForm.rescale (hF : HasNormalForm S pr ϖ l F) (α : valRingCp p) :
+lemma HasNormalForm.rescale (hF : HasNormalForm S pr ϖ l F) (α : PadicComplexInt p) :
     HasNormalForm S pr ϖ (fun e j : ℕ ↦ α ^ ((p ^ e + 1) * p ^ j) * l e j)
       (F.rescale fun _ : Φ × c ↦ (α : ℂ_[p])) := by
-  let Z : Φ × c → MvPowerSeries (Φ × c) (valRingCp p) := (fun _ : Φ × c ↦ α) • X
+  let Z : Φ × c → MvPowerSeries (Φ × c) (PadicComplexInt p) := (fun _ : Φ × c ↦ α) • X
   have h_subst : (F.rescale fun _ ↦ (α : ℂ_[p])).rescale (fun _ ↦ ϖ) =
       F.subst fun x : Φ × c ↦ ϖ • seriesToCp (Z x) := by
     rw [rescale_rescale, rescale_eq_subst]
@@ -273,7 +275,7 @@ lemma HasNormalForm.rescale (hF : HasNormalForm S pr ϖ l F) (α : valRingCp p) 
 /-- Let `Γ_e = coupling pr e` be the coupling `∑ z_(τ,i) ^ p ^ e * z_(pr e τ, i)`, homogeneous of
 degree `p ^ e + 1`. A substitution of series `Z_x` without constant term does not lower orders, so
 `Γ_e(Z) ^ p ^ j` has order at least `p ^ e + 1`. -/
-lemma le_order_subst_coupling_pow {τ : Type} {Z : Φ × c → MvPowerSeries τ (valRingCp p)}
+lemma le_order_subst_coupling_pow {τ : Type} {Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)}
     (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) (e j : ℕ) :
     ((p ^ e + 1 : ℕ) : ℕ∞) ≤ ((coupling (p := p) pr e).subst Z ^ p ^ j).order := by
   calc ((p ^ e + 1 : ℕ) : ℕ∞) ≤ (coupling (p := p) (c := c) pr e).order := le_order_coupling e
@@ -286,15 +288,15 @@ lemma le_order_subst_coupling_pow {τ : Type} {Z : Φ × c → MvPowerSeries τ 
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. If the series
 `Z_x` have no constant term and `π` divides `Γ_e(Z)` for all `e ∈ S` with `e ≤ log_p B`, then `π`
 divides the coefficients of `Ξ(Z)` in degrees at most `B`. -/
-lemma dvd_coeff_subst_couplingSum {π : valRingCp p} {τ : Type}
-    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) {B : ℕ}
+lemma dvd_coeff_subst_couplingSum {π : PadicComplexInt p} {τ : Type}
+    {Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) {B : ℕ}
     (hΓ : ∀ e ∈ S, e ≤ p.log B →
-      C π ∣ (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)).subst Z)
+      C π ∣ (coupling pr e : MvPowerSeries (Φ × c) (PadicComplexInt p)).subst Z)
     {d : τ →₀ ℕ} (hd : d.degree ≤ B) : π ∣ coeff d ((couplingSum S pr l).subst Z) := by
   have hp : p.Prime := Fact.out
   refine dvd_of_hasSum (hasSum_iff_hasSum_coeff.1 (hasSum_subst_couplingSum hZ) d) ?_
   rintro ⟨⟨e, he⟩, j⟩
-  set G : MvPowerSeries τ (valRingCp p) := (coupling (p := p) pr e).subst Z ^ p ^ j
+  set G : MvPowerSeries τ (PadicComplexInt p) := (coupling (p := p) pr e).subst Z ^ p ^ j
   suffices h_dvd : π ∣ coeff d G by simpa only [coeff_smul] using h_dvd.mul_left (l e j)
   obtain h_le | h_lt := le_or_gt e (p.log B)
   · exact C_dvd_iff_forall_dvd_coeff.1 ((hΓ e he h_le).pow (pow_ne_zero j hp.ne_zero)) d
@@ -307,15 +309,15 @@ lemma dvd_coeff_subst_couplingSum {π : valRingCp p} {τ : Type}
 `‖c_ϖ π‖ ≤ p ^ (-1 / (p - 1))`, and let the series `Z_x` be integral without constant term, with `π`
 dividing `Γ_e(Z)` for all `e ∈ S` with `e ≤ log_p B`. Then the coefficients of `F(ϖ Z)` in degrees
 at most `B` have norm at most `1`. -/
-lemma HasNormalForm.norm_coeff_subst_le_one (hF : HasNormalForm S pr ϖ l F) {π : valRingCp p}
+lemma HasNormalForm.norm_coeff_subst_le_one (hF : HasNormalForm S pr ϖ l F) {π : PadicComplexInt p}
     (hπ : ‖ϖ ^ (p + 1) / p * π‖ ≤ p ^ (-(1 / (p - 1)) : ℝ)) {τ : Type}
-    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) {B : ℕ}
+    {Z : Φ × c → MvPowerSeries τ (PadicComplexInt p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) {B : ℕ}
     (hΓ : ∀ e ∈ S, e ≤ p.log B →
-      C π ∣ (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)).subst Z)
+      C π ∣ (coupling pr e : MvPowerSeries (Φ × c) (PadicComplexInt p)).subst Z)
     {m : τ →₀ ℕ} (hm : m.degree ≤ B) :
     ‖coeff m (F.subst fun x : Φ × c ↦ ϖ • seriesToCp (Z x))‖ ≤ 1 := by
   classical
-  set Ξ : MvPowerSeries τ (valRingCp p) := (couplingSum S pr l).subst Z
+  set Ξ : MvPowerSeries τ (PadicComplexInt p) := (couplingSum S pr l).subst Z
   have h_zero : constantCoeff Ξ = 0 :=
     constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero hZ) hZ constantCoeff_couplingSum
   have h_exp (d : τ →₀ ℕ) (hd : d.degree ≤ B) :
@@ -325,9 +327,11 @@ lemma HasNormalForm.norm_coeff_subst_le_one (hF : HasNormalForm S pr ϖ l F) {π
   let W := hF.substFactor Z
   have hW := hF.substFactor_spec hZ
   rw [hW, coeff_mul]
-  refine sum_mem (S := valRingCp p) fun ⟨d₁, d₂⟩ hd ↦ ?_
+  apply PadicComplexInt.mem_iff_norm_le_one.mp
+  refine sum_mem (S := PadicComplexInt p) fun ⟨d₁, d₂⟩ hd ↦ ?_
   have h_le : d₂ ≤ m := le_of_add_le_right (Finset.HasAntidiagonal.mem_antidiagonal.1 hd).le
-  exact mul_mem (coeff d₁ W).property (h_exp d₂ ((Finsupp.degree_mono h_le).trans hm))
+  exact mul_mem (coeff d₁ W).property
+    (PadicComplexInt.mem_iff_norm_le_one.mpr (h_exp d₂ ((Finsupp.degree_mono h_le).trans hm)))
 
 variable [DecidableEq Φ] [DecidableEq c]
 
@@ -335,12 +339,12 @@ open Classical in
 /-- The sum of the powers `z_x ^ p ^ e` over the `x = (τ, i)` whose partner `(pr e τ, i)` in the
 coupling `Γ_e` is `y`. -/
 noncomputable def partnerPowerSum (pr : ℕ → Φ → Φ) (e : ℕ) (y : Φ × c) :
-    MvPowerSeries (Φ × c) (valRingCp p) :=
+    MvPowerSeries (Φ × c) (PadicComplexInt p) :=
   ∑ x : Φ × c with (pr e x.1, x.2) = y, X x ^ p ^ e
 
 /-- The derivatives of a `p ^ e`-th power vanish modulo `p`, for `e > 0`. -/
-lemma dvd_pderiv_pow_pow {σ : Type} (G : MvPowerSeries σ (valRingCp p)) {e : ℕ} (he : e ≠ 0)
-    (y : σ) : C (p : valRingCp p) ∣ pderiv y (G ^ p ^ e) := by
+lemma dvd_pderiv_pow_pow {σ : Type} (G : MvPowerSeries σ (PadicComplexInt p)) {e : ℕ} (he : e ≠ 0)
+    (y : σ) : C (p : PadicComplexInt p) ∣ pderiv y (G ^ p ^ e) := by
   rw [Derivation.leibniz_pow, nsmul_eq_mul, Nat.cast_pow, map_natCast]
   exact (dvd_pow_self _ he).mul_right _
 
@@ -349,12 +353,12 @@ lemma dvd_pderiv_pow_pow {σ : Type} (G : MvPowerSeries σ (valRingCp p)) {e : �
 `∂Γ_e / ∂z_y` is congruent to `partnerPowerSum pr e y`, the sum of the `z_x ^ p ^ e` over the
 `x = (τ, i)` whose partner `(pr e τ, i)` is `y`. -/
 lemma dvd_pderiv_coupling_sub {e : ℕ} (he : e ≠ 0) (y : Φ × c) :
-    C (p : valRingCp p) ∣ pderiv y (coupling pr e) - partnerPowerSum pr e y := by
+    C (p : PadicComplexInt p) ∣ pderiv y (coupling pr e) - partnerPowerSum pr e y := by
   classical
   rw [coupling, map_sum, partnerPowerSum, Finset.sum_filter, ← Finset.sum_sub_distrib]
   refine Finset.dvd_sum fun x _ ↦ ?_
   have h_linear : X x ^ p ^ e * pderiv y (X (pr e x.1, x.2)) =
-      if (pr e x.1, x.2) = y then X (R := valRingCp p) x ^ p ^ e else 0 := by
+      if (pr e x.1, x.2) = y then X (R := PadicComplexInt p) x ^ p ^ e else 0 := by
         simp [pderiv_X, Pi.single_apply]
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, h_linear, add_sub_cancel_left]
   exact (dvd_pderiv_pow_pow (X x) he y).mul_left _
@@ -406,7 +410,7 @@ lemma summable_smul_partnerPowerSum (y : Φ × c) :
 modulo `p` only the linear factors in the terms `j = 0` count in the derivatives:
 `∂Ξ / ∂z_y ≡ ∑_{e ∈ S} λ_{e 0} * partnerPowerSum pr e y`. -/
 lemma dvd_pderiv_couplingSum_sub (hS : 0 ∉ S) (y : Φ × c) :
-    C (p : valRingCp p) ∣
+    C (p : PadicComplexInt p) ∣
       pderiv y (couplingSum S pr l) - ∑' e : S, l e 0 • partnerPowerSum pr e y := by
   have h_deriv :
       HasSum (fun x : S × ℕ ↦ pderiv y (l x.1 x.2 • coupling pr x.1 ^ p ^ x.2))
@@ -426,28 +430,30 @@ lemma dvd_pderiv_couplingSum_sub (hS : 0 ∉ S) (y : Φ × c) :
     exact (dvd_pderiv_pow_pow _ j.succ_ne_zero y).mul_left _
 
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. If `0 ∉ S`, then
-modulo the maximal ideal of `valRingCp p` the coefficients of `∂Ξ / ∂z_y` are those of
+modulo the maximal ideal of `PadicComplexInt p` the coefficients of `∂Ξ / ∂z_y` are those of
 `∑_{e ∈ S} λ_{e 0} * partnerPowerSum pr e y`. -/
 lemma residue_coeff_pderiv_couplingSum_eq (hS : 0 ∉ S) (y : Φ × c) (d : Φ × c →₀ ℕ) :
-    residue (valRingCp p) (coeff d (pderiv y (couplingSum S pr l))) =
-      residue (valRingCp p) (∑' e : S, l e 0 * coeff d (partnerPowerSum pr e y)) := by
+    residue (PadicComplexInt p) (coeff d (pderiv y (couplingSum S pr l))) =
+      residue (PadicComplexInt p) (∑' e : S, l e 0 * coeff d (partnerPowerSum pr e y)) := by
   have h_sum : ∑' e : S, l e 0 * coeff d (partnerPowerSum pr e y) =
       coeff d (∑' e : S, l e 0 • partnerPowerSum pr e y) :=
     (hasSum_iff_hasSum_coeff.1 (summable_smul_partnerPowerSum y).hasSum d).tsum_eq
-  have h_dvd : (p : valRingCp p) ∣ coeff d (pderiv y (couplingSum S pr l)) -
+  have h_dvd : (p : PadicComplexInt p) ∣ coeff d (pderiv y (couplingSum S pr l)) -
       ∑' e : S, l e 0 * coeff d (partnerPowerSum pr e y) := by
     simpa only [h_sum, ← map_sub] using
       C_dvd_iff_forall_dvd_coeff.1 (dvd_pderiv_couplingSum_sub hS y) d
   simpa only [map_natCast, CharP.cast_eq_zero, zero_dvd_iff, map_sub, sub_eq_zero] using
-    map_dvd (residue (valRingCp p)) h_dvd
+    map_dvd (residue (PadicComplexInt p)) h_dvd
 
+omit [DecidableEq Φ] [DecidableEq c] in
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. Let `0 ∉ S` and
 `e ∈ S`, and let `y = (pr e τ, i)` be the partner of `x = (τ, i)` for `e`. Modulo the maximal ideal
-of `valRingCp p`, the coefficient of the one monomial `z_x ^ p ^ e` in `∂Ξ / ∂z_y` is `λ_{e 0}`. -/
+of `PadicComplexInt p`, the coefficient of the one monomial `z_x ^ p ^ e` in `∂Ξ / ∂z_y` is `λ_{e 0}`. -/
 lemma residue_coeff_pderiv_couplingSum (hS : 0 ∉ S) {e : ℕ} (he : e ∈ S) (x : Φ × c) :
-    residue (valRingCp p)
+    residue (PadicComplexInt p)
         (coeff (.single x (p ^ e)) (pderiv (pr e x.1, x.2) (couplingSum S pr l))) =
-      residue (valRingCp p) (l e 0) := by
+      residue (PadicComplexInt p) (l e 0) := by
+  classical
   have h_zero (e' : S) (h_ne : e' ≠ ⟨e, he⟩) :
       coeff (.single x (p ^ e)) (partnerPowerSum (p := p) pr e' (pr e x.1, x.2)) = 0 := by
     by_contra h_ne_zero
@@ -459,11 +465,12 @@ lemma residue_coeff_pderiv_couplingSum (hS : 0 ∉ S) {e : ℕ} (he : e ∈ S) (
   rw [residue_coeff_pderiv_couplingSum_eq hS, tsum_eq_single ⟨e, he⟩ fun e' h_ne ↦ by
     simp [h_zero e' h_ne], coeff_partnerPowerSum_self, mul_one]
 
+omit [DecidableEq Φ] [DecidableEq c] in
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. If `0 ∉ S`, then
-modulo the maximal ideal of `𝒪 = valRingCp p` the series `∂Ξ / ∂z_y` has only monomials
+modulo the maximal ideal of `𝒪 = PadicComplexInt p` the series `∂Ξ / ∂z_y` has only monomials
 `z_x ^ p ^ e` with `e ∈ S` and `y = (pr e τ, i)` the partner of `x = (τ, i)` for `e`. -/
 lemma support_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : Φ × c →₀ ℕ}
-    (h_ne : residue (valRingCp p) (coeff d (pderiv y (couplingSum S pr l))) ≠ 0) :
+    (h_ne : residue (PadicComplexInt p) (coeff d (pderiv y (couplingSum S pr l))) ≠ 0) :
     ∃ e ∈ S, ∃ x : Φ × c, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e) := by
   classical
   have h_some : ∃ e : S, coeff d (partnerPowerSum (p := p) pr e y) ≠ 0 := by

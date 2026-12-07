@@ -692,8 +692,9 @@ lemma liftIntegralFn_of_not_isIntMatrix {B : Type*} (π : R → B) [Fintype m]
     (f : Matrix m n B → ℂ) (hM : ¬IsIntMatrix R M) : liftIntegralFn π f M = 0 :=
   dite_eq_right hM
 
+omit [Fintype n] in
 /-- If `R` is open in `A`, then `Rⁿ` is open in `Aⁿ` for the product topology. -/
-lemma isOpen_intVectors [TopologicalSpace A] (hR : IsOpen (R : Set A)) :
+lemma isOpen_intVectors [Finite n] [TopologicalSpace A] (hR : IsOpen (R : Set A)) :
     IsOpen (intVectors R n : Set (n → A)) := by
   -- `Rⁿ` is the product set of copies of `R`.
   simpa [intVectors, Set.pi] using isOpen_set_pi Set.finite_univ fun (_ : n) _ ↦ hR
@@ -738,6 +739,8 @@ omit [Fintype n] in
 lemma single_mem_intVectors (j : n) : Pi.single j 1 ∈ intVectors R n :=
   fun i ↦ by by_cases hij : i = j <;> simp [hij]
 
+omit [DecidableEq n] in
+open scoped Classical in
 lemma col_mem_colLattice (j : n) : M.col j ∈ colLattice R M :=
   ⟨Pi.single j 1, single_mem_intVectors j, by simp⟩
 

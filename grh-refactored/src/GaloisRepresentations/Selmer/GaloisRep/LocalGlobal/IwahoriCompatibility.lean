@@ -1,5 +1,7 @@
 module
 
+public import NumberTheory.ClassField.Local.TameLocalReciprocity
+public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.BaseChangeWeights
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.IwahoriEigenforms
 public import AutomorphicTheory.AutomorphicForm.Adelic.Hecke.IntegralLatticeFunctions
 public import GaloisRepresentations.Existence.General.Algebra.PositiveDegreeDescent

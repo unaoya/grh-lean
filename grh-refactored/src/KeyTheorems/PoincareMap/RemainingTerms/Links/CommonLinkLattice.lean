@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.SaturatedLinkLattices
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The cut: from the lattice of a link to the vectors common to two links
@@ -67,6 +68,7 @@ The name `LinkSplitting` referred to splitting the link along the intersection a
 structure LinkComplementLattice (c c' : S.Classes) (j : Fin (𝔰.ϱ + 2)) (x : ℕ) (γ γ' : S.G E) (i : ℕ) where
   /-- The index set of a family that spans the intersection of the links. -/
   CommonIndex : Type
+  /-- The finite indexing of the family spanning the intersection of the two links. -/
   [fintypeCommonIndex : Fintype CommonIndex]
   /-- A family that spans the intersection of the links. -/
   commonCols : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) CommonIndex E
@@ -263,7 +265,7 @@ images, in the links of `γ` and `γ'`, of vectors of the lattice of `c`. Then t
 columns of `w` with those of `w'` for the form `S.linkForm / M` are integral adeles. Here
 `S.linkForm = diag(T, -T)` on two copies of `X₀ ⊕ E z`, of Gram matrix `T`. -/
 lemma HasIntegralOrthogonalLinkLifts.isIntMatrix_linkForm {c c' : S.Classes} {s : S.ResidueGL} {γ γ' : S.G E}
-    {σ : Type} [Fintype σ] {w : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ (𝔸f E)}
+    {σ : Type} {w : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ (𝔸f E)}
     {w' : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) σ (𝔸f E)} (h_lift : HasIntegralOrthogonalLinkLifts c γ w)
     (hγ : γ ∈ S.termsOver c s c') (hγ' : γ' ∈ S.termsOver c s c')
     (h_lift' : HasIntegralOrthogonalLinkLifts c γ' w') :

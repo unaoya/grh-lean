@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.Weil.DualPair.Flip
 public import AutomorphicTheory.Weil.DualPair.KernelDecay
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Reindexed theta kernel weights and the line flip
@@ -36,7 +37,7 @@ open MeasureTheory Finset
 /-- When `u i` shares the comparison map of `w`, the identity
 `w.weightFn g = c * ∑ i, a i * (u i).weightFn g` gives the same weighted sum
 identity for the period of `w`. -/
-private lemma periodPairing_eq_mul_sum {E n m I : Type} [Field E] [CMType E] [WeilData E]
+private lemma periodPairing_eq_mul_sum {E n m I : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [Fintype I]
     {s : n → ℤˣ} {t : m → ℤˣ} {V : Space E n s} {W : Space E m t}
     {k : Bool → GInf E s → ℂ} {d : Bool} {κ : GInf E t → ℂ}

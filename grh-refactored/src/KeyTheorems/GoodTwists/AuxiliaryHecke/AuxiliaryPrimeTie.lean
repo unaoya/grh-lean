@@ -59,8 +59,6 @@ variable {p : ℕ} [ThePrime p] [PadicIso p] {E : Type} [Field E] [CMType E]
   {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (p ^ ν)) {N : Isotypic V κ → GalRep p E n}
   [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers}
 
-set_option synthInstance.maxHeartbeats 200000
-
 section
 
 omit [Nonempty n] [V.IsStd] [WeilData E]
@@ -68,10 +66,11 @@ omit [Nonempty n] [V.IsStd] [WeilData E]
 /-! ### From the top coefficient to the denominator -/
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
-omit [DecidableEq J] in
+omit [DecidableEq J] [Fintype J] in
 /-- For `A` and `δ₀` in the Hecke algebra, an integral scalar `n₀` and the constant `c` of the base
 data, `δ₀ - n₀` divides `(c² A δ₀) ^ k - (n₀ c²) ^ k A ^ k` in the Hecke algebra. -/
-lemma _root_.Selmer.Patching.BaseLevel.sub_dvd_pow_sub_smul_pow (A δ₀ : D.heckeAlgebra Q.place) (n₀ : EllAdicIntegers) (k : ℕ) :
+lemma _root_.Selmer.Patching.BaseLevel.sub_dvd_pow_sub_smul_pow [Finite J]
+    (A δ₀ : D.heckeAlgebra Q.place) (n₀ : EllAdicIntegers) (k : ℕ) :
     δ₀ - algebraMap EllAdicIntegers (D.heckeAlgebra Q.place) n₀ ∣
       (c ^ 2 • (A * δ₀)) ^ k - (n₀ * c ^ 2) ^ k • A ^ k := by
   have h_base : c ^ 2 • (A * δ₀) - (n₀ * c ^ 2) • A =
@@ -82,11 +81,13 @@ lemma _root_.Selmer.Patching.BaseLevel.sub_dvd_pow_sub_smul_pow (A δ₀ : D.hec
   exact (Dvd.intro _ h_base.symm).trans (sub_dvd_pow_sub_pow ..)
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
-omit [DecidableEq J] in
+omit [DecidableEq J] [Fintype J] in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- Let `A`, `δ₀` and `s` be in the Hecke algebra, which acts on forms through `heckeAction`, and
 let `c` be the common multiple of the stabiliser orders in the base data `D`. If `δ₀ y = n₀ y` for
 a form `y`, then `(c² A δ₀) ^ i s y = (n₀ c²) ^ i A ^ i s y`. -/
-lemma _root_.Selmer.Patching.BaseLevel.heckeAction_pow_apply {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers}
+lemma _root_.Selmer.Patching.BaseLevel.heckeAction_pow_apply [Finite J]
+    {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers}
     {y : D.FormOfLevel Q.place} (hy : (heckeAction δ₀).val y = n₀ • y) (i : ℕ)
     (s : D.heckeAlgebra Q.place) :
     (heckeAction ((c ^ 2 • (A * δ₀)) ^ i * s)).val y =
@@ -105,12 +106,13 @@ lemma _root_.Selmer.Patching.BaseLevel.heckeAction_pow_apply {A δ₀ : D.heckeA
 end
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
-omit [Nonempty n] in
+omit [Nonempty n] [V.IsStd] [WeilData E] in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- Assume that the auxiliary places are off the level of `D`. Let `Nm` be the sum of the action
 `residueRep` of the finite group `∏ GL_n(𝔽_{w j})` and `δ = c² A δ₀`, with `A`, `δ₀` in the Hecke
 algebra. If the forms `u`, `l`, `y` satisfy `Nm u = d c l` and `A δ₀ l = n₀ A y`, then
 `Nm δ s u = n₀ c² d c A s y` for all `s` in the Hecke algebra. -/
-lemma _root_.Selmer.Patching.BaseLevel.norm_mul_heckeAction_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.norm_mul_heckeAction_apply (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.FormOfLevel Q.place} {d : ℕ}
     (hu : (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g).val u =
       d • c • l)
@@ -135,14 +137,14 @@ lemma _root_.Selmer.Patching.BaseLevel.norm_mul_heckeAction_apply (hQ : ∀ j : 
         ring_nf
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
-omit [Nonempty n] in
+omit [Nonempty n] [V.IsStd] [WeilData E] in
 open Finset in
 /-- In the sum over subsets, the term indexed by `univ` supplies the norm at the top coefficient.
 Assume that the auxiliary places are off the level of `D`, whose common multiple of stabiliser orders is `c`. Let `Nm` be the sum of `residueRep`,
 `δ = c² A δ₀`, and let `Y ∅ = δ ^ i`. If `Nm u = d c l`, `A δ₀ l = n₀ A y`, `δ₀ y = n₀ y` and the
 Hecke elements `coef S` kill `y` for `S ≠ J`, then `∑ S, Y Sᶜ Nm δ (coef S)` sends `u` to
 `(n₀ c²) ^ (i + 1) d c A ^ (i + 1) (coef J) y`. -/
-lemma _root_.Selmer.Patching.BaseLevel.sum_mul_residueRep_apply_eq_smul (h_offLevel : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.sum_mul_residueRep_apply_eq_smul (h_offLevel : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.FormOfLevel Q.place}
     {d i : ℕ}
     (hu : (∑ g : (j : J) → GL (Fin (Fintype.card n)) (ResField (Q.place j)),
@@ -180,6 +182,8 @@ lemma _root_.Selmer.Patching.BaseLevel.sum_mul_residueRep_apply_eq_smul (h_offLe
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 open Finset in
+set_option synthInstance.maxHeartbeats 200000 in
+omit [DecidableEq J] in
 /-- The top coefficient `𝒟_J` clears denominators. Assume that the places `Q.place j` are off the
 level of `D`, and `N x` is the twist of `x.galRep` by a character `a` that is trivial at the tame
 generators. Let `c` be the common multiple of the stabiliser orders in `D`, let `p ^ ν` divide
@@ -195,7 +199,7 @@ satisfy `A δ₀ l = n₀ A y`, `δ₀ y = n₀ y` and `𝒟_S y = 0` for `S ≠
 divides `p ^ ν`, where `i₀ = #J + 1`, then `d c A ^ i₀ 𝒟_J y` is integral. In the application `𝒟`
 is Ribet's element, `A` is the indicator function of the congruent systems (so `A ^ i₀ = A`), and
 `y` is the projection of `l` to the lifts. -/
-theorem _root_.Selmer.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+theorem _root_.Selmer.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (A δ₀ : D.heckeAlgebra Q.place)
     (n₀ : EllAdicIntegers)
@@ -214,6 +218,7 @@ theorem _root_.Selmer.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm (hQ 
       (heckeAction (𝒟.coeff (∑ j ∈ S, .single j 1))).val y = 0) :
     d • c • ((heckeAction (A ^ (Fintype.card J + 1) * 𝒟.coeff (∑ j : J, .single j 1))).val y :
       V.AlgebraicForm κ) ∈ EllIntegralForm := by
+  let : DecidableEq J := Classical.decEq J
   -- Put `δ = c² A δ₀`, `n₁ = n₀ c²` and `i₀ = i + 1`, and let `G` be the coefficient of `∏ α j` in
   -- `𝒩 𝒟`. Modulo `p ^ ν / (2 n!)`, a multiple of `n₁ ^ i₀`, we have
   -- `n₁ ^ i₀ A ^ i₀ G ≡ δ ^ i₀ G = (δ ^ i 𝒩) (δ 𝒟) ≡ ∑ Y Sᶜ Nm δ 𝒟_S`. Apply both sides to
@@ -407,9 +412,11 @@ noncomputable def _root_.Selmer.Patching.BaseLevel.tiedTopCoefficient (hN : IsGa
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 open Finset Selmer in
+set_option synthInstance.maxHeartbeats 200000 in
+omit [DecidableEq J] in
 /-- The top coefficient of the given polynomial satisfies the valuation bound at `π` and
 clears the denominator of the projection onto the lifted forms. -/
-lemma _root_.Selmer.Patching.BaseLevel.tiedTopCoefficient_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.tiedTopCoefficient_spec (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {ι : Type} (δ : ι → D.Eigensystem Q.place → PadicAlgCl p)
     {K : Type} [Fintype K] (sel : K → ι) (liftValue : K → EllAdicIntegers)
@@ -439,6 +446,7 @@ lemma _root_.Selmer.Patching.BaseLevel.tiedTopCoefficient_spec (hQ : ∀ j : J, 
           u x = 0) →
           diagOp u l = diagOp u y) →
         d • c • diagOp s.val y ∈ EllIntegralForm := by
+  let : DecidableEq J := Classical.decEq J
   intro s
   -- Apply `smul_top_coeff_mem_ellIntegralForm` with `δ₀ = ∏ k, (liftValue k - β (sel k))`, `n₀`,
   -- where `β i` in the Hecke algebra has the values `δ i`, and with the indicator function `A` of
@@ -491,6 +499,7 @@ lemma _root_.Selmer.Patching.BaseLevel.tiedTopCoefficient_spec (hQ : ∀ j : J, 
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 open Finset Selmer in
+omit [DecidableEq J] in
 /-- Assume that the places `Q.place j` are off the level of `D`, and `N x` is the twist of
 `x.galRep` by a character `a` that is trivial at the tame generators. Let `c` be the common multiple
 of the stabiliser orders in `D` and `n` the index type of `V`, of cardinality also written `n`. Take
@@ -506,7 +515,7 @@ the `N x` has a common Ribet element for the `δ i` at `π` whose coefficient `r
 Then there is a function `s` on systems with `v (m s π) ≤ bound` such that, for every natural number
 `d`, the form `d c s y` is integral whenever `l` and `y` are forms of base level, `d l` is integral,
 `y` is supported on `𝓧` and agrees with `l` at the systems where `δ₀ ≠ 0`. -/
-lemma _root_.Selmer.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {ι : Type} (δ : ι → D.Eigensystem Q.place → PadicAlgCl p)
     {K : Type} [Fintype K] (sel : K → ι) (liftValue : K → EllAdicIntegers)
@@ -538,6 +547,7 @@ lemma _root_.Selmer.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForm (hQ : �
           u x = 0) →
           diagOp u l = diagOp u y) →
         d • c • diagOp s y ∈ EllIntegralForm := by
+  let : DecidableEq J := Classical.decEq J
   obtain ⟨β, f, hβ, hI, h_zero, h_low, h_top⟩ :=
     exists_heckeAlgebra_ribetElement Q hN δ 𝓧 π H h_ribet
   exact ⟨(tiedTopCoefficient Q hN h_int π f).val,

@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.GoodTwists.Ribet.FittingBlock
+public import KeyTheorems.GoodTwists.AuxiliaryHecke.TaylorWilesLocalChoices
+public import KeyTheorems.GoodTwists.AuxiliaryHecke.TiedTraceElements
 public import KeyTheorems.GoodTwists.AuxiliaryHecke.TiedTraces
 
 /-!
@@ -152,14 +154,15 @@ lemma _root_.Selmer.Patching.BaseLevel.map_traceElement_sub_pow_mul (hN : IsGalR
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
 /-- For the local data `P`, the derivative is `-Tr * B valMinAbs * Tr'`, with
 `B` given by the polynomial `(X - C (q ^ (t - 1))) * H` in the weighted Hecke operator. -/
-noncomputable def _root_.Selmer.Patching.BaseLevel.tameTraceDerivative (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+noncomputable def _root_.Selmer.Patching.BaseLevel.tameTraceDerivative (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (j : J) (P : Q.LocalChoice j) (H : EllAdicIntegers[X]) (t : ℕ) : D.integralEnd Q.place :=
   cosetDerivative (D.placeRep Q j) (residueLineStabilizer (ResField (Q.place j)) (card n))
     (aevalHeckeWeightedSum (a := a) hQ P ((X - C ((Q.place j).q ^ (t - 1) : EllAdicIntegers)) * H))
 
 open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel in
+omit [V.IsStd] [WeilData E] in
 /-- The derivative belongs to the ring of integral operators generated at `Q.place j`. -/
-lemma _root_.Selmer.Patching.BaseLevel.tameTraceDerivative_mem (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.tameTraceDerivative_mem (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (j : J) (P : Q.LocalChoice j) (H : EllAdicIntegers[X]) (t : ℕ) :
     tameTraceDerivative (a := a) Q hQ j P H t ∈ D.localOperators Q j := by
   let ρ : GL (Fin (card n)) (ResField (Q.place j)) →* D.integralEnd Q.place := D.placeRep Q j
@@ -177,7 +180,7 @@ set_option synthInstance.maxHeartbeats 200000 in
 /-- The derivative at the specified local data satisfies the tie
 `∂ tr[(γ - 1) g] ≡ Nm_j tr[(φ - 1) H(φ) g]`, the locality condition, and the norm
 factorization for `c ∂ (g - 1)`. -/
-theorem _root_.Selmer.Patching.BaseLevel.tameTraceDerivative_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+theorem _root_.Selmer.Patching.BaseLevel.tameTraceDerivative_spec (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     (j : J) (P : Q.LocalChoice j) {H : EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ : D.heckeAlgebra Q.place)
     (h_chain : ∀ x : D.Eigensystem Q.place, x.val ∈ D.Eigensystem ![] → δ.val x ≠ 0 →
@@ -282,7 +285,7 @@ open AutomorphicForm.Patching Selmer.Patching Patching Selmer.Patching.BaseLevel
 open Finset in
 /-- For the specified local data, the coefficients of `∏ j, (Nm j + α j ∂ j)`
 satisfy `𝒩 ∅ = Nm`, the tie congruence, and the norm factorization with `Y ∅ = δ ^ card J`. -/
-theorem _root_.Selmer.Patching.BaseLevel.deformedNormFamily_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+theorem _root_.Selmer.Patching.BaseLevel.deformedNormFamily_spec (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     (P : ∀ j : J, Q.LocalChoice j) {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ' : D.heckeAlgebra Q.place)
     (h_chain : ∀ (j : J) (x : D.Eigensystem Q.place), x.val ∈ D.Eigensystem ![] → δ'.val x ≠ 0 →
@@ -373,7 +376,7 @@ coefficients of `𝒩 = ∑ 𝒩 S α_S` with `α_S = ∏_{j ∈ S} α j`, that 
 `∏ α j`. As `𝔞` is an ideal, this covers all square-free monomials (multiply by `α_{Sᶜ}`), which are
 all that count where `α j ^ 2 = 0`.
 The full residue group uses the supplied Higman operator. -/
-theorem _root_.Selmer.Patching.BaseLevel.exists_deformed_norm_family_of_higman (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+theorem _root_.Selmer.Patching.BaseLevel.exists_deformed_norm_family_of_higman (hQ : ∀ j : J, D.IsOffLevel (ℓ := p) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ' : D.heckeAlgebra Q.place)
     (h_chain : ∀ (j : J) (x : D.Eigensystem Q.place), x.val ∈ D.Eigensystem ![] → δ'.val x ≠ 0 →

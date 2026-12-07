@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
 public import KeyTheorems.PoincareMap.BesselPoincare.LocalBesselSystems
 
 /-! # Bessel systems from Harish-Chandra parameters -/
@@ -13,7 +14,7 @@ open MeasureTheory Matrix Fintype PoincareMap PoincareMap.DiscreteSeries RealPla
 normalized discrete-series average at a real place. -/
 noncomputable def PoincareMap.BesselSystem.ofHCParam
     {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [UnitarySignFrame 𝔰 ε]
-    [IsHermitianInvolution 𝔰.J₁] {b : ℝ} {f A L m : ℕ} [NeZero f]
+    {b : ℝ} {f A L m : ℕ} [NeZero f]
     (l : _root_.DiscreteSeries.HCParam ε) (columns : ℕ → ℕ) (x : 𝔰.G₁)
     (h_gap : l.HasLargeGap A) (h_abs : ∀ i, |l i| ≤ L)
     (h_volume : besselBallVolume (ε := ε) x ≤ ENNReal.ofReal (b ^ m) *

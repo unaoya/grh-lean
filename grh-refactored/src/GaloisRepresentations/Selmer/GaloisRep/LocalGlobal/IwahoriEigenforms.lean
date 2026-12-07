@@ -1,5 +1,6 @@
 module
 
+public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.BaseChangeWeights
 public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfer
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.LocalFormTypes
 public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.HeckeDegrees

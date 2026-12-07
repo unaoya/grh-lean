@@ -6,6 +6,7 @@ public import AutomorphicTheory.AutomorphicForm.General.ShortForms
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import KeyTheorems.ChainVolume.ComparisonOperators.GluingData
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-!
 # Initial algebraic forms for the last path
@@ -37,7 +38,7 @@ open Fintype NumberField in
 generator is divisible by an integer in a family of distinct places of common
 residue cardinality exceeding the square of the doubled rank. -/
 lemma AutomorphicForm.classAut_eq_bot_of_le_principalLevel_of_sq_lt_common_residueCard
-    {E n I : Type} [Field E] [CMType E] [Nontrivial (InfinitePlace E)]
+    {E n I : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype I] {w : I → FinPlace E}
     (hw : w.Injective) (h_card : card I = Core.numInfPlaces E) {q : ℕ}
     (h_q : ∀ i, (w i).q = q) (h_rank : (2 * card n) ^ 2 < q)
@@ -51,7 +52,7 @@ open NumberField Fintype in
 /-- When the chosen residue fields are large enough for the rank, short integral
 forms span the principal-level space. -/
 lemma UnitaryGroups.Space.span_isIntegralAndWeylNormSqLe_principalLevel_of_chosenPlaces
-    {E n I : Type} [Field E] [CMType E] [Nontrivial (InfinitePlace E)]
+    {E n I : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Nonempty n] [Fintype I]
     {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
     {l : InfinitePlace E → n → ℤ} {s : n → ℤˣ}
@@ -63,7 +64,7 @@ lemma UnitaryGroups.Space.span_isIntegralAndWeylNormSqLe_principalLevel_of_chose
     {N M : ℕ} [NeZero N] (hN : ↑N ∈ differentIdeal ℤ (RingOfIntegers E))
     (hM : card n * card (InfinitePlace E) + boxes κ (card n) ≤ M)
     {B : ℝ} (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
-    Submodule.span ℂ {y : levelSpace (V.formRep (FormKernel.ofWeight V κ e h))
+    Submodule.span ℂ {y : levelSpace (V.formRep (FormKernel.ofWeight κ e h))
         (principalLevel n (gen ^ depth)) |
       IsIntegralAndWeylNormSqLe B ((V.algFormEquiv h (principalLevel n (gen ^ depth))).symm y).1} = ⊤ := by
   have : Fact (gen ^ depth ≠ 0) := ⟨pow_ne_zero _ Fact.out⟩
@@ -116,7 +117,7 @@ private lemma weylNormSq_toAlgForm_automorphicDeltaForm_le
 the level has sufficiently large residue fields at a subfamily of chosen places. -/
 lemma weylNormSq_toAlgForm_automorphicDeltaForm_le_of_chosenPlaces
     {E n I : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [Fintype I] [Nontrivial (InfinitePlace E)]
+    [Fintype I]
     {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
     {l : InfinitePlace E → n → ℤ} {s : n → ℤˣ}
     (V : Space E n s) [V.IsStd] (h : IsHCParam κ e l)
@@ -151,7 +152,7 @@ lemma hasAlgebraicLevels_automorphicDeltaForm_and_levelForm
     {K₁ : Subgroup (Gf E (n true))}
     (h_left : level false ≤ K₀) (h_right : level true ≤ K₁)
     (x : Gf E (n false)) (v : WeylIndex (n false) (κ false) → ℂ)
-    (φ : levelSpace ((V true).formRep (FormKernel.ofWeight (V true) (κ true) (e true) (hl true))) K₁) :
+    (φ : levelSpace ((V true).formRep (FormKernel.ofWeight (κ true) (e true) (hl true))) K₁) :
     HasAlgebraicLevels V hl level
       (fun z ↦ z.rec ((V false).automorphicDeltaForm (hl false) K₀ x v) φ.val) := by
   rw [hasAlgebraicLevels_iff]
@@ -176,7 +177,7 @@ noncomputable abbrev algebraicDeltaAndForm
     (K : Subgroup (Gf E (n false)))
     [HasFiniteType (stdEmbFin (E := E) (n := n false)).range K]
     (x : Gf E (n false)) (v : WeylIndex (n false) (κ false) → ℂ)
-    (φ : (V true).Form (FormKernel.ofWeight (V true) (κ true) (e true) (hl true)))
+    (φ : (V true).Form (FormKernel.ofWeight (κ true) (e true) (hl true)))
     (z : Bool) : AlgForm (n z) (κ z) (e z) :=
   (V z).toAlgForm (hl z) (z.rec ((V false).automorphicDeltaForm (hl false) K x v) φ)
 
@@ -185,7 +186,7 @@ have local Weyl gauge at most one. -/
 lemma weylGauge_automorphicDeltaForm_and_levelForm_le_one
     (K : Subgroup (Gf E (n false))) [level : IsLevel K]
     [finiteLevel : HasFiniteType (stdEmbFin (E := E) (n := n false)).range K]
-    (φ : (V true).Form (FormKernel.ofWeight (V true) (κ true) (e true) (hl true)))
+    (φ : (V true).Form (FormKernel.ofWeight (κ true) (e true) (hl true)))
     {B : ℝ} (hφ : IsIntegralAndWeylNormSqLe B ((V true).toAlgForm (hl true) φ))
     {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (x : Gf E (n false)) (hx : x ∈ integralAbove (n false) p) (v : WeylIndex (n false) (κ false) → ℤ) :
@@ -198,8 +199,8 @@ lemma weylGauge_automorphicDeltaForm_and_levelForm_le_one
 /-- If the chosen residue fields are large enough, the initial lower delta
 form is bounded by its test vector, and the upper form keeps its norm bound. -/
 lemma weylNormSq_automorphicDeltaForm_and_levelForm_le_of_chosenPlaces
-    {I : Type} [Nontrivial (InfinitePlace E)] [Fintype I]
-    (φ : (V true).Form (FormKernel.ofWeight (V true) (κ true) (e true) (hl true)))
+    {I : Type} [Fintype I]
+    (φ : (V true).Form (FormKernel.ofWeight (κ true) (e true) (hl true)))
     {B : ℝ} (hφ : IsIntegralAndWeylNormSqLe B ((V true).toAlgForm (hl true) φ))
     (S : LevelPlaces E) (f : I → S.ChosenIndex) (h_inj : (S.chosenPlace ∘ f).Injective)
     (h_card : Fintype.card I = Core.numInfPlaces E) {q : ℕ}

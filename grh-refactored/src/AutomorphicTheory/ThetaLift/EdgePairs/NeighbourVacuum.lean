@@ -1,7 +1,10 @@
 module
 
 public import AutomorphicTheory.ThetaLift.EdgePairs.NeighbourLattice
+public import AutomorphicTheory.ThetaLift.EdgePairs.NeighbourUnitary
+public import AutomorphicTheory.ThetaLift.EdgePairs.NeighbourLatticeIndex
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # The vacuum of the neighbour lattice
@@ -38,7 +41,7 @@ Notions from other files:
 See `UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

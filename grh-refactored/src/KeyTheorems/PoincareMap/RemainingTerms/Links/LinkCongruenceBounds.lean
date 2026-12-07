@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.CommonLinkLattice
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Congruence bounds for intersecting links

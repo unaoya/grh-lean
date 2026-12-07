@@ -58,7 +58,7 @@ See `KeyTheorems.ChainVolume.ComparisonOperators.GluingMaps` for gluing maps and
 `KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds` for first-factor bounds.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
 
@@ -97,7 +97,7 @@ variable {E r n N m a : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r] [
   [DecidableEq n] [Fintype N] [DecidableEq N] [Fintype m]
   {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z) {L : DividedLattice O}
 
-omit [DecidableEq r] in
+omit [DecidableEq r] [DecidableEq N] in
 /-- Let `f : N → n` map the letters `N` to the letters `n`, and let `κ` satisfy
 `HasColumnsBelow n N κ`: `#N ≤ #n`, and `κ` has no column of a height `h` with `#N ≤ h < #n`. The
 polynomial `letterPoly` of the image of `y` under the Schur matrix of the inclusion matrix of `f` is
@@ -107,6 +107,7 @@ lemma letterPoly_schur_inclMatrix_mulVec {Φ : Type} [Fintype Φ] [DecidableEq �
     (y : WeylIndex N κ → ℂ) :
     letterPoly s ord c κ (schur κ (fun _ : Φ ↦ inclMatrix ℂ f) *ᵥ y) =
       renameRowsCols f id (letterPoly s ord c κ y) := by
+  classical
   -- The Schur matrix acts on polynomials by substituting the transpose, with no determinant factor.
   have h_toPoly : toPoly (fun _ : Φ ↦ n) κ (schur κ (fun _ : Φ ↦ inclMatrix ℂ f) *ᵥ y) =
       rowSubst (fun _ : Φ ↦ (inclMatrix ℂ f)ᵀ) (toPoly (fun _ : Φ ↦ N) κ y) := by
@@ -115,18 +116,20 @@ lemma letterPoly_schur_inclMatrix_mulVec {Φ : Type} [Fintype Φ] [DecidableEq �
   rw [letterPoly, letterPoly, LinearMap.comp_apply, LinearMap.comp_apply, h_toPoly]
   simp [rowSubst, fockLetters, rename_bind₁, bind₁_bind₁, Matrix.one_apply]
 
+omit [DecidableEq N] in
 /-- Let `ε : N ⊕ m ≃ n` split the indices of `V = V″ ⊕ V°`, and let `O.colsPlus` and `O.colsMinus`
 satisfy `HasColumnsBelow`: each column of height below the rank of `V` has height below the rank of
 `V″`, respectively of `V°`. For `y` of weight `O.colsPlus` on `V″` and `η` of weight `O.colsMinus`
 on `V°`, the polynomial `O.fockPoly` of `cartanProduct ε 1 y η` is the polynomial `letterPoly` of
 `y` in the variables of the basis vectors of `O.W` of sign `1` on the rows of `V″`, times that of
 `η` in the variables of sign `-1` on the rows of `V°`. -/
-lemma fockPoly_cartanProduct [DecidableEq m] (h_plus : HasColumnsBelow n N O.colsPlus)
+lemma fockPoly_cartanProduct (h_plus : HasColumnsBelow n N O.colsPlus)
     (h_minus : HasColumnsBelow n m O.colsMinus) (ε : N ⊕ m ≃ n)
     (y : WeylIndex N O.colsPlus → ℂ) (η : WeylIndex m O.colsMinus → ℂ) :
     O.fockPoly (cartanProduct ε 1 y η) =
       renameRowsCols (ε ∘ inl) id (letterPoly O.signs O.numbering 1 O.colsPlus y) *
         renameRowsCols (ε ∘ inr) id (letterPoly O.signs O.numbering (-1) O.colsMinus η) := by
+  classical
   -- The polynomial is read on the image under `mixedCartan`, the tensor of the included vectors.
   calc O.fockPoly (cartanProduct ε 1 y η)
     _ = O.tensorPoly ((mixedCartan n O.colsPlus O.colsMinus).matrix.map (↑) *ᵥ
@@ -346,7 +349,7 @@ determinant of the rows `e = V.fixedEmb` of `σ` if `w σ ≡ w * inclMatrix _ e
 `star y` in the basis vectors of `O.W` of sign `1`.
 * On `V°`, at `h'`: the datum is the indicator of the inclusion matrix of `z : r ↪ m`, and the
 polynomial is that of `star η` in the basis vectors of sign `-1`. -/
-lemma normalizedDescent_productForm [DecidableEq m] [Fintype a] [WeilData E]
+lemma normalizedDescent_productForm [DecidableEq m] [Finite a] [WeilData E]
     (hL : V.HasBlockNormalisation s L) (hb : b * b' = O.charV) (h : Gf E N)
     (h' : Gf E m) (y : WeylIndex N O.colsPlus → ℂ) (η : WeylIndex m O.colsMinus → ℂ)
     (g : G E O.signs) :
@@ -360,6 +363,7 @@ lemma normalizedDescent_productForm [DecidableEq m] [Fintype a] [WeilData E]
             (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
             (letterPoly O.signs O.numbering (-1) O.colsMinus (star η))
             (g * (liftMod Y.val).val) h') := by
+  let : Fintype a := Fintype.ofFinite a
   -- Apply `normalizedDescent_classForm_mul` on the left. On the right, join the two kernels by the
   -- rule for sums `modKernelStdSpace_block` and move the lift of `Y` into the finite datum. Both
   -- sides are then values of the bilinear form `modKernelBilin`, and it remains to compare the
@@ -393,7 +397,7 @@ descent `O.normalizedDescent` of this sum to `O.W` is, at `g`, the complex conju
 term of `Y` is `kernelClassSum`, the theta kernel of `O.W` and `V″` summed over those classes, times
 the theta kernel `modKernelStdSpace` of `O.W` and `V°` at `h'`. Both are taken at `g` times
 `liftMod Y`, an integral lift of `Y`. -/
-lemma normalizedDescent_stdClassSum_productForm [DecidableEq m] [Fintype a] [WeilData E]
+lemma normalizedDescent_stdClassSum_productForm [DecidableEq m] [Finite a] [WeilData E]
     (hL : V.HasBlockNormalisation s L) (hb : b * b' = O.charV)
     (h' : Gf E m) (φ : Gf E N → WeylIndex N O.colsPlus → ℂ) (η : WeylIndex m O.colsMinus → ℂ)
     (g : G E O.signs) :

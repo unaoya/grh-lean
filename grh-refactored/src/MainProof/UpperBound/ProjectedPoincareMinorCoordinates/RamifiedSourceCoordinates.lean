@@ -1,11 +1,13 @@
 module
 
+import AutomorphicTheory.ThetaLift.Divisibility.PrimeKindPartition
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.SourceCoordinates
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+import MainProof.Data.PrimeLosses.PrimeKinds
 import MainProof.Data.PrimeLosses
 import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ColengthAtExceptionalPrime
 import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ColengthAtLevelPrime
-import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.ColengthAtOrdinaryPrime
 public import MainProof.Data.Defs
 public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.Sizes.LevelPrimes
@@ -26,7 +28,7 @@ namespace AdmissibleData
 variable {P : Parameters} (D : AdmissibleData P)
 
 private theorem ramifiedLocalSourceModuleAt_eq_upIntegral (ι : PrimePadicIso)
-    (h : (ι.prime : ℕ) ∉ D.smallNonsplitPrimes ∧ (ι.prime : ℕ) = D.N) :
+    (h : IsLevelPrime D.smallNonsplitPrimes D.N ι.prime) :
     D.ramifiedLocalSourceModuleAt ι = D.upIntegralSourceLatticeAt ι h.2 := by
   obtain ⟨hs, hN⟩ := h
   rcases ι with ⟨⟨p, hp⟩, iso⟩
@@ -34,7 +36,7 @@ private theorem ramifiedLocalSourceModuleAt_eq_upIntegral (ι : PrimePadicIso)
   subst p
   let iN : PrimePadicIso := ⟨⟨D.N, hp⟩, iso⟩
   let : PadicPlace D.N := iN.place
-  simp only [ramifiedLocalSourceModuleAt, upIntegralSourceLatticeAt, D.localSourceModule_eq_atLevel hs]
+  simp only [ramifiedLocalSourceModuleAt, upIntegralSourceLatticeAt, D.localSourceModule_eq_atLevel ⟨hs, rfl⟩]
 
 /-- Assemble the exceptional small nonsplit, nonexceptional small nonsplit, level,
 and remaining cases. At every embedding `ι`, the coordinates lie in
@@ -48,11 +50,11 @@ theorem exists_ramifiedSourceCoordinates (ι : PrimePadicIso) :
   let : PadicPlace ι.prime := ι.place
   rcases D.primeKind_partition (ι.prime : ℕ) with h | h | h | h
   · simpa only [ramifiedLocalSourceModuleAt, exceptionalSourceLatticeAt,
-      D.localSourceModule_eq_atExceptional h.1 h.2, D.allowedLoss_eq_of_exceptionalSmall h] using
+      D.localSourceModule_eq_atExceptional h, D.allowedLoss_eq_of_exceptionalSmall h] using
       D.exists_ramifiedSourceCoordinates_at_exceptionalPrime ι h
   · have hN : (ι.prime : ℕ) ≠ D.N := fun hN ↦ D.levelPrime_notMem_smallNonsplitPrimes (hN ▸ h.1)
-    have he : ¬ ((ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime) := fun he ↦ h.2 he.2
-    obtain ⟨cs, h_coords, h_bound⟩ := D.exists_ramifiedSourceCoordinates_at_ordinarySmallNonsplitPrime ι h
+    have he : ¬ IsExceptionalSmallPrime D.smallNonsplitPrimes D.IsExceptional ι.prime := fun he ↦ h.2 he.2
+    obtain ⟨cs, h_coords, h_bound⟩ := D.exists_ramifiedSourceCoordinates_integral ι
     refine ⟨cs, ?_, h_bound.trans ?_⟩
     · simpa only [ramifiedLocalSourceModuleAt, ramifiedIntegralLatticeAt,
         D.localSourceModule_eq_integral hN he] using h_coords
@@ -67,11 +69,11 @@ theorem exists_ramifiedSourceCoordinates (ι : PrimePadicIso) :
         (mul_nonneg (Nat.cast_nonneg _) (ThetaFunction.collisionSum_nonneg P.d ι.prime D.a
           D.aPlaces ∅ (fun e ↦ D.placeOfInt (-((ι.prime : ℕ) ^ e))) (Nat.cast_nonneg _)))
   · simpa only [D.ramifiedLocalSourceModuleAt_eq_upIntegral ι h, D.allowedLoss_eq_of_atLevel h] using
-      D.exists_ramifiedSourceCoordinates_at_levelPrime ι h
-  · have he : ¬ ((ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime) := fun he ↦ h.1 he.1
+      D.exists_ramifiedSourceCoordinates_at_levelPrime ι h.2
+  · have he : ¬ IsExceptionalSmallPrime D.smallNonsplitPrimes D.IsExceptional ι.prime := fun he ↦ h.1 he.1
     simpa only [ramifiedLocalSourceModuleAt, ramifiedIntegralLatticeAt,
       D.localSourceModule_eq_integral h.2 he, D.allowedLoss_eq_of_remaining h,
       zero_mul, Real.rpow_zero, ENNReal.ofReal_one] using
-      D.exists_ramifiedSourceCoordinates_at_remainingPrime ι h
+      D.exists_ramifiedSourceCoordinates_integral ι
 
 end AdmissibleData

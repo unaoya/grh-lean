@@ -53,7 +53,7 @@ projected to forms, from the theory of cusp forms. For sources see
 
 /-! ## Convolution over the real points; cusp kernels -/
 
-open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups
 
 namespace UnitaryGroups.Space
 end UnitaryGroups.Space

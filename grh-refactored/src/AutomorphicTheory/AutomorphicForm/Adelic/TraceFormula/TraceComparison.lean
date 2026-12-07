@@ -4,6 +4,8 @@ public import Representations.UnitaryGroups.Adelic.HermitianIsometries.Landherr
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.OrbitalUnfolding
 public import Representations.DiscreteSeries.Character.FormalDegree
 public import Representations.UnitaryGroups.Adelic.Unitary.FiniteFrameGram
+public import Representations.DiscreteSeries.Character.TorusAlternants
+public import Representations.DiscreteSeries.Character.WeylCharacterFormula
 
 /-!
 # Comparison of traces of operators on forms for different spaces and signs
@@ -429,14 +431,14 @@ theorem exists_classIntegral_eq [Nonempty n] (hB : 13 * card n ^ 3 ≤ B)
   rw [← class_eq, ← h_poly, h_unfold,
     V.orbitalIntegral_eq_prod_mul φ he.continuous.measurable h_embed cutoff]
 
-/-- Matching the classes. Let `E` contain the 5040th roots of unity, and let `ε`, `ε'` be families
+/-- Matching the classes. Let `ε`, `ε'` be families
 of signs, each with product `1`. There is a permutation `f` of the classes of pairs (finite frame,
 rational matrix) that carries those with polynomial `R` and signs `ε` onto those with polynomial
 `R` and signs `ε'`. If `(u, y)` has the signs `ε` (`y` is an elliptic isometry, with the signs `ε`
 on its eigenlines, of a form with orthonormal frame `u`), then `f` sends its class to the class of
 a pair `(x, y)` with signs `ε'` such that `u` and `x` conjugate the rational centraliser of `y` in
 the same way. -/
-theorem exists_perm_signedClasses [HasPrimitiveRoot5040 E] {ε ε' : InfinitePlace E → n → ℤˣ}
+theorem exists_perm_signedClasses {ε ε' : InfinitePlace E → n → ℤˣ}
     (hε : ∏ w : InfinitePlace E, ∏ i : n, ε w i = 1)
     (hε' : ∏ w : InfinitePlace E, ∏ i : n, ε' w i = 1) (R : E[X]) :
     ∃ f : Perm (FrameClass E n), f '' signedClasses R ε = signedClasses R ε' ∧

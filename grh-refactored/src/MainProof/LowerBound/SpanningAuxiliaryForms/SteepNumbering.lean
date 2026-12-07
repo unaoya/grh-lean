@@ -23,7 +23,6 @@ open Selmer
 
 open Rows
 
-open PoincareMap
 
 /-! ## Standard data -/
 

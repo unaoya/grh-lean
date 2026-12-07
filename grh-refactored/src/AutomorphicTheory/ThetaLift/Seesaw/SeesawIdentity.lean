@@ -12,6 +12,8 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.IntegratedBesselCoefficie
 public import AutomorphicTheory.ThetaLift.Weil.Periods.PairedBesselCoefficients
 public import AutomorphicTheory.ThetaLift.Weil.Periods.UnfoldedCutPeriod
 public import AutomorphicTheory.ThetaLift.Weil.SeesawNormalization
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Seesaw identity from paired coefficients and Bessel periods
@@ -444,7 +446,7 @@ the identity on the twist places. Deep enough powers of an element of this
 level stay integral after conjugation by a candidate orbit representative. -/
 theorem exists_integralBoundedOrbitCover_of_localCongruence
     {E ι X : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X]
+    [Fintype ι] [DecidableEq ι] [DecidableEq X]
     {ε : ι → ℤˣ} {V : Space E ι ε} {N : E} {s : ℕ}
     (Y : Grading V N X s) (J : Subgroup (Gf E ι)) [IsLevel J]
     (hJ : J ≤ stdLevel E ι) (Q : Finset (FinPlace E)) (a : (𝔸f E)ˣ) (k : ℕ)
@@ -466,9 +468,9 @@ Bessel cuts. The resulting representatives are integral off the twist norm,
 their multiplicities satisfy the divisibility bound, and the included
 source actions preserve the cuts and their weights. -/
 theorem initialCosets_and_besselCuts_spec
-    {E : Type} [Field E] [CMType E] [WeilData E]
+    {E : Type} [Field E] [CMType E]
     {I X : ℕ → Type} [∀ i, Fintype (I i)] [∀ i, DecidableEq (I i)]
-    [∀ i, Fintype (X i)] [∀ i, DecidableEq (X i)] {m : ℕ}
+    [∀ i, DecidableEq (X i)] {m : ℕ}
     {ε : ∀ i, I i → ℤˣ} {V : ∀ i, Space E (I i) (ε i)} {N : E} {r : ℕ → ℕ}
     (Y : ∀ i, i ≤ m → Grading (V i) N (X i) (r i))
     (K : ∀ i, Subgroup (Gf E (I i))) [IsLevel (K 0)]
@@ -534,7 +536,7 @@ theorem isPairedTensorInvariant_seesawDatum
     {ε : ∀ i, X i → ℤˣ}
     (V : ∀ i, Space E (X i) (ε i)) (J : ∀ i, Subgroup (Gf E (Y i)))
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
-    {K : ∀ i, Subgroup (Gf E (X i))} [∀ i, IsLevel (K i)]
+    {K : ∀ i, Subgroup (Gf E (X i))}
     (kernels : ∀ i, Kernel (X i) (X (i + 1)) κ (e i) (e (i + 1)) (K i)
       ((V i).hom (V (i + 1))).finitePart)
     (datum : (∀ i, Gf E (Y i)) → ∀ j,
@@ -584,7 +586,7 @@ theorem isPairedTensorInvariant_seesawDatum_of_boundedAction
     {ε : ∀ i, X i → ℤˣ}
     (V : ∀ i, Space E (X i) (ε i)) (J : ∀ i, Subgroup (Gf E (Y i)))
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
-    {K : ∀ i, Subgroup (Gf E (X i))} [∀ i, IsLevel (K i)]
+    {K : ∀ i, Subgroup (Gf E (X i))}
     (kernels : ∀ i, Kernel (X i) (X (i + 1)) κ (e i) (e (i + 1)) (K i)
       ((V i).hom (V (i + 1))).finitePart)
     (datum : (∀ i, Gf E (Y i)) → ∀ j,
@@ -625,7 +627,7 @@ theorem seesaw_identity
     {ε : ∀ i, X i → ℤˣ} {V : ∀ i, Space E (X i) (ε i)}
     {Twist Translation Source LowerStart LowerEnd H : Type*}
     [AddCommMonoid Source] [Module ℂ Source] [AddCommMonoid LowerStart] [Module ℂ LowerStart]
-    [AddCommMonoid LowerEnd] [Module ℂ LowerEnd] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [AddCommMonoid LowerEnd] [Module ℂ LowerEnd] [AddCommGroup H] [Module ℂ H]
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
     {K : Twist → ∀ i, Subgroup (Gf E (X i))} [∀ θ i, IsLevel (K θ i)]
     {kernels : ∀ θ i, Kernel (X i) (X (i + 1)) κ (e i) (e (i + 1)) (K θ i)
@@ -653,10 +655,9 @@ theorem seesaw_identity
       (seesawDatum V (J θ) (datum θ) r (cuts θ) (weights θ)))
     (hLower : ∀ θ φ, lower θ (poincare φ) = finish (analytic θ φ))
     (hRestrict : ∀ ψ, finish (res ψ) = restrict ψ)
-    (hPeriod : ∀ θ φ x, inner ℂ x (analytic θ φ) =
-      a * weightedCutSum (fun i ↦ ↑(1 : Gf E (Y i))) (cuts θ) (weights θ) (2 * r) le_rfl
-        (fun q ↦ inner ℂ x (res (pairedTensorLift (kernels θ) r (source φ)
-          (evaluatedTensorAtLevelClasses V (J θ) (datum θ) r q))))) :
+    (hPeriod : ∀ θ φ, analytic θ φ =
+      a • res (pairedTensorLift (kernels θ) r (source φ)
+        (seesawDatum V (J θ) (datum θ) r (cuts θ) (weights θ)))) :
     ∃ scale : ℂˣ, SeesawScale poincare lower
       (fun θ Ψ φ ↦ pairedTensorLift (kernels θ) r (source φ) (Ψ.sum fun x c ↦ c • vac x)) restrict
       datumOK scale := by
@@ -665,12 +666,7 @@ theorem seesaw_identity
   · intro θ b hb
     simp only [map_smul, hInv θ b hb]
   · intro θ φ
-    have h := eq_smul_map_weightedCutSum_of_inner le_rfl
-      (fun i ↦ ↑(1 : Gf E (Y i))) (cuts θ) (weights θ)
-      (evaluatedTensorAtLevelClasses V (J θ) (datum θ) r)
-      (res ∘ₗ pairedTensorLift (kernels θ) r (source φ)) (hPeriod θ φ)
-    rw [hLower, h, map_smul, LinearMap.comp_apply, hRestrict]
-    rfl
+    rw [hLower θ φ, hPeriod θ φ, map_smul, hRestrict]
 
 end ThetaLift.Seesaw
 

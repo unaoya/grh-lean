@@ -61,8 +61,7 @@ open MvPolynomial
 @[simp] lemma rescale_subst_linearSeries {a : ℂ_[p]} (c : X → ℂ_[p]) (g : PowerSeries ℂ_[p]) :
     rescale (fun _ : X ↦ a) (g.subst (linearSeries c)) = (g.rescale a).subst (linearSeries c) := by
   ext D
-  simp [coeff_subst_linearSeries, prod_pow_eq_pow_sum, degree_eq_sum, field,
-    -subst_rescale_eq_subst_smul]
+  simp [coeff_subst_linearSeries, prod_pow_eq_pow_sum, degree_eq_sum, field]
 
 /-- For a series `g` without constant term, `exp (n g) = exp(g) ^ n`. -/
 lemma expSubst_nsmul {σ : Type} {g : MvPowerSeries σ ℂ_[p]} (hg : constantCoeff g = 0) (n : ℕ) :
@@ -72,7 +71,7 @@ lemma expSubst_nsmul {σ : Type} {g : MvPowerSeries σ ℂ_[p]} (hg : constantCo
 /-- For a linear form `L = ∑ ν_x z_x` with integral coefficients, `g(L)` at `ϖ z` is the series
 `g(ϖ t)` at `t = L`. -/
 lemma rescale_subst_linearSeries_coe {X : Type} [Fintype X] (ϖ : ℂ_[p]) (g : PowerSeries ℂ_[p])
-    (ν : X → valRingCp p) :
+    (ν : X → PadicComplexInt p) :
     (g.subst (linearSeries fun x : X ↦ (ν x : ℂ_[p]))).rescale (fun _ : X ↦ ϖ) =
       (g.rescale ϖ).subst (seriesToCp (linearSeries ν)) := by
   rw [rescale_subst_linearSeries]
@@ -80,8 +79,8 @@ lemma rescale_subst_linearSeries_coe {X : Type} [Fintype X] (ϖ : ℂ_[p]) (g : 
 
 /-- The inclusion `seriesToCp` of integral series commutes with substituting a series `L` without
 constant term into a series `G` in one variable. -/
-lemma seriesToCp_subst {X : Type} {L : MvPowerSeries X (valRingCp p)} (hL : constantCoeff L = 0)
-    (G : PowerSeries (valRingCp p)) :
+lemma seriesToCp_subst {X : Type} {L : MvPowerSeries X (PadicComplexInt p)} (hL : constantCoeff L = 0)
+    (G : PowerSeries (PadicComplexInt p)) :
     seriesToCp (G.subst L) = PowerSeries.subst (seriesToCp L) (seriesToCp G) :=
   PowerSeries.map_subst (.of_constantCoeff_zero hL) G
 

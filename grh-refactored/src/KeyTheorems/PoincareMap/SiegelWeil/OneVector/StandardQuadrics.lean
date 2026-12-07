@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.QuadricBlocks
 public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.SemilocalDensityBounds
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # The quadrics of the standard form at a finite place

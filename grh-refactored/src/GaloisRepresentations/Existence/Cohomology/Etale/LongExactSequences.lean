@@ -1,6 +1,8 @@
 module
 
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructions
 
 /-!

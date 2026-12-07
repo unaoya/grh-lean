@@ -13,6 +13,8 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Archi
 public import AutomorphicTheory.Weil.DualPair.KernelLaws
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # The lift of a character: denominators, and one group ring element for all twists
@@ -62,7 +64,7 @@ squared norms of theta lifts from U(1) (see `AutomorphicTheory.ThetaLift.SiegelW
 side of the squared norms is treated.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -228,7 +230,7 @@ lemma _root_.ThetaLift.LValueData.weylGauge_smul_normalizedPointKernel_le_one
       (smul_vacuumDatum_mem_standardData (Ψ := X.descentPair.identityBlockIndicator) hmod
         (by grind [DescentPair.identityBlockIndicator, one_mem, zero_mem]) hp)
   have h_raises : (b : ℂ) • X.scaledPointDatum (P.vacuumScale s) ∈
-      (thetaKernel X.isLiftWeight (t * P.jetScale s) X.charW_hasWeight X.charV_hasWeight ⊤).raises 1 1 1 :=
+      (P.normalizedThetaKernel X.isLiftWeight t X.charW_hasWeight X.charV_hasWeight ⊤).raises 1 1 1 :=
     smul_mem_raises_of_dvd _ h_std ht hden
   simpa +contextual [weylGauge, weylRep, schur_eq_one, kernelValue] using!
     h_raises g h 1

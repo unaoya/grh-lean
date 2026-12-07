@@ -44,7 +44,7 @@ congruence at a split prime `N`, provided none of the places `w i` lies above `N
 theorem inclXFin_mem_levelOf_of_lastRowCongruenceLevel
     {E X ι I : Type} [Field E] [CMType E] [Fintype X] [DecidableEq X]
     [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} {V : Space E ι ε} {s N : ℕ}
-    [Fact N.Prime] (Y : Grading V (N : E) (X ⊕ Unit) s)
+    (Y : Grading V (N : E) (X ⊕ Unit) s)
     {a π : (𝔸f E)ˣ} {u : unitary (𝔸f E)} {π₀ : 𝓞 E}
     {S : Finset (FinPlace E)} {w : I → FinPlace E}
     (hL : Y.SpansLattice a π u) (hS : IsSplitLevel S N) (hπ : IsSplitSquarefree S (N : E) π)

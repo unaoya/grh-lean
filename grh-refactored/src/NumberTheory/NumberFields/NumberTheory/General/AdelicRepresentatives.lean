@@ -1,6 +1,7 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
 
 /-! # Rational representatives for finite adelic congruences -/
 

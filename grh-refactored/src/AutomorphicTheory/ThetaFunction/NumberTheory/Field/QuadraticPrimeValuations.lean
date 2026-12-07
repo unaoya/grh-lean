@@ -161,29 +161,29 @@ section Reduction
 
 variable {p : ℕ} [Fact p.Prime] {d : ℕ} [PrimeSevenModEight d] [PadicPlace p]
 
-/-- The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. -/
+/-- The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = PadicComplexInt p` and `π_p = piPrimeInt d`. -/
 noncomputable abbrev reducePiPrime (d : ℕ) [PrimeSevenModEight d] :
-    valRingCp p →+* valRingCp p ⧸ Ideal.span {piPrimeInt d} :=
+    PadicComplexInt p →+* PadicComplexInt p ⧸ Ideal.span {piPrimeInt d} :=
   Ideal.Quotient.mk (Ideal.span {piPrimeInt d})
 
-lemma reducePiPrime_eq_iff {a b : valRingCp p} :
+lemma reducePiPrime_eq_iff {a b : PadicComplexInt p} :
     reducePiPrime d a = reducePiPrime d b ↔ piPrimeInt d ∣ a - b := by
   rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]
 
 /-- The ring `𝒪 / π_p` is nontrivial, because `π_p` has norm less than one. -/
-instance : Nontrivial (valRingCp p ⧸ Ideal.span {(piPrimeInt d : valRingCp p)}) := by
+instance : Nontrivial (PadicComplexInt p ⧸ Ideal.span {(piPrimeInt d : PadicComplexInt p)}) := by
   rw [Ideal.Quotient.nontrivial_iff, Ne, Ideal.span_singleton_eq_top,
     isUnit_integer_iff_norm_eq_one]
   exact (norm_piPrime_lt_one d).ne
 
 /-- The ring `𝒪 / π_p` has characteristic `p`, because `π_p` divides `p`. -/
-instance : CharP (valRingCp p ⧸ Ideal.span {(piPrimeInt d : valRingCp p)}) p := by
+instance : CharP (PadicComplexInt p ⧸ Ideal.span {(piPrimeInt d : PadicComplexInt p)}) p := by
   rw [CharP.charP_iff_prime_eq_zero Fact.out, ← map_natCast (reducePiPrime d),
     Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
   exact piPrimeInt_dvd_natCast d
 
 /-- A residue congruence modulo `π_p` preserves being a unit. -/
-lemma isUnit_of_piPrimeInt_dvd_sub {a b : valRingCp p} (ha : IsUnit a)
+lemma isUnit_of_piPrimeInt_dvd_sub {a b : PadicComplexInt p} (ha : IsUnit a)
     (h_dvd : piPrimeInt d ∣ a - b) : IsUnit b := by
   have h_local : IsLocalHom (reducePiPrime (p := p) d) :=
     .of_surjective _ Ideal.Quotient.mk_surjective

@@ -2,8 +2,18 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula
 public import GaloisRepresentations.Existence.Cohomology.PointClass.ProjectiveSpace
-public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.TiltedLineFormula
+public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.TodaCancellation
 public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.Map
+public import GaloisRepresentations.Existence.Cohomology.Hodge.GrothendieckSymbol
+public import GaloisRepresentations.Existence.Cohomology.Hodge.GrothendieckSymbolProduct
+public import GaloisRepresentations.Existence.Cohomology.Hodge.PointClasses
+public import GaloisRepresentations.Existence.Cohomology.Hodge.CoincidenceJacobians
+public import GaloisRepresentations.Existence.Cohomology.Hodge.PointClassProducts
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
 
 /-!
 # The Hodge–Tate map does not kill point classes of the projective line and space

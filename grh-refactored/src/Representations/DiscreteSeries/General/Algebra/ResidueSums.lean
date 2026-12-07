@@ -36,7 +36,7 @@ section  -- was `namespace DiscreteSeries`
 
 section Residues
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {x : ι → ℝ} {F : ℝ[X]}
+variable {ι : Type*} [Fintype ι] {x : ι → ℝ} {F : ℝ[X]}
 
 /-- Let `p = nodal univ x` be the monic polynomial with the distinct roots `x i` and let `F` be
 monic of smaller degree. The residues `F (x i) / p' (x i)` of `F / p` add up to `1` if
@@ -45,6 +45,7 @@ theorem sum_eval_div_eval_derivative_nodal (hx : Function.Injective x) (hF : F.M
     (h_degree : F.natDegree < Fintype.card ι) :
     ∑ i : ι, F.eval (x i) / (derivative (nodal univ x)).eval (x i) =
       if F.natDegree + 1 = Fintype.card ι then 1 else 0 := by
+  classical
   -- By Lagrange's formula the sum is the coefficient of `F` in degree `deg p - 1`.
   simp_rw [Lagrange.eval_nodal_derivative_eval_node_eq (mem_univ _), Lagrange.eval_nodal]
   rw [← coeff_eq_sum hx.injOn (degree_le_natDegree.trans_lt (Nat.cast_lt.2 h_degree)), card_univ]
@@ -59,6 +60,7 @@ theorem sum_eval_div_sub_mul_eval_derivative_nodal (hx : Function.Injective x) {
     (hc : ∀ i : ι, c ≠ x i) (h_degree : F.natDegree < Fintype.card ι) :
     ∑ i : ι, F.eval (x i) / ((x i - c) * (derivative (nodal univ x)).eval (x i)) =
       -(F.eval c / (nodal univ x).eval c) := by
+  classical
   -- This is the barycentric form of Lagrange's formula for `F (c)`.
   have h_value : F.eval c = (nodal univ x).eval c *
       ∑ i : ι, nodalWeight univ x i * (c - x i)⁻¹ * F.eval (x i) := by

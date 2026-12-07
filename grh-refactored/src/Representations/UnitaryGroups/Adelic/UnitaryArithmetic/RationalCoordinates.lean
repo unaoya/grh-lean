@@ -9,7 +9,7 @@ Rational coordinates conjugate by the point of a hermitian space. The matrix ent
 characterise rational points, and the forms define the adjoint of a map.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

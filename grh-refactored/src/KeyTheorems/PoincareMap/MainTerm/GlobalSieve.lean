@@ -13,7 +13,7 @@ Fourier transform. Its bounds control the weighted sums of heads in the sieve.
 Source: new. The global sieve for the filling data in the main-term bound, shown for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -167,7 +167,7 @@ with entries in `A` and a common last entry. Up to the constant `poissonConst i 
 frameScaleSq v i ^ 2`, with `volÔ E` the volume of the integral finite adeles, the frequency `0`
 gives the sum of `J i` over all pairs of heads of length `i`, and the other frequencies give at most
 `ε` times the squared sum of the weights of these heads. -/
-lemma densitySum_succ_le [S.HasLevelAndSizeBounds] (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T)
+lemma densitySum_succ_le (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T)
     (K : S.IsGlobalSieveSystem T n J massBound Λ β) (hβ : S.BoundsDecay T β ε) {i : ℕ}
     (hi : i ≤ n) :
     S.densitySum T A J (i + 1) ≤ S.poissonConst i *
@@ -412,7 +412,7 @@ private lemma frequencyScaleBound_le_pow [S.HasLevelAndSizeBounds] (v : Infinite
   unfold frequencyScaleBound
   grw [div_le_self (by positivity) (mod_cast hMN), S.abs_realM_le]
 
-private lemma finiteFrequencyIndexCoefficient_pow_le [S.HasLevelAndSizeBounds] :
+private lemma finiteFrequencyIndexCoefficient_pow_le :
     (S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * ((S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)) ^ 2) ^ 3) ^ numInfPlaces E *
         S.b ^ (𝔰.n ^ 9 * numInfPlaces E) ≤
       S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E) := by
@@ -520,7 +520,7 @@ chosen complex embedding inducing `v`, and let `c j v` be the product of the sca
 entries. There the factor is `max 1 ‖c j v * Φ v δ‖⁻¹ ^ n⁶` if `‖c j v * Φ v δ‖ ≤ b ^ (60 n²)`, and
 `0` otherwise. At `T` the factor is `[O : δ O] ^ (n⁶ / 2)` if `ratToPlaces T δ` lies in `O`, and `0`
 otherwise. Here `O` is the ring of integers of the product of the completions at `T`. -/
-lemma globalWeight_scaledHead [S.HasLevelAndSizeBounds] {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) :
+lemma globalWeight_scaledHead {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) :
     let c (j : Fin i) (v : InfinitePlace E) : ℂ := ∏ a ∈ range (j + 1), S.frameScaleSq v a
     S.globalWeight T i (S.scaledHead T p 1) = ∏ j : Fin i,
       (∏ v : InfinitePlace E,

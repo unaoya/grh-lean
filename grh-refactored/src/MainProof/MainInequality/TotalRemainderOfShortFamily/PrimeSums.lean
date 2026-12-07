@@ -5,7 +5,8 @@ public import AutomorphicTheory.ThetaLift.Kernels.ArithmeticScaleBounds
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
-public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeKinds
+public import MainProof.Data.PrimeLosses.PrimeLossSums
 public import Mathlib.Analysis.SpecialFunctions.Stirling
 public import NumberTheory.DirichletL.LegendrePrimeSum
 public import MainProof.Data.Defs
@@ -37,7 +38,7 @@ variable {P : Parameters} (D : AdmissibleData P)
 the period ratio is at least `4 * log D.x₁`. -/
 lemma mainAmount_nonneg : 0 ≤ D.mainAmount := by
   have h_cutoff : 4 * log D.x₁ ≤ D.logB := by
-    simpa only [AdmissibleData.x₁, log_exp] using (D.le_of_hasLogBound : 4 * D.logX₁ ≤ D.logB)
+    simpa only [AdmissibleData.WeightScales.x₁, log_exp] using (D.le_of_hasLogBound : 4 * D.logX₁ ≤ D.logB)
   have h_logB : 0 ≤ D.logB := (HasLogBound.pos D).le
   have h_ratio : 4 * log D.x₁ ≤ log ((D.M : ℝ) / P.bigOmega D.towerExp) := calc
     _ ≤ D.logB := h_cutoff

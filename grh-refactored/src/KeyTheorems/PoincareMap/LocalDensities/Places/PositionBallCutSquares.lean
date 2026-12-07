@@ -1,6 +1,12 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.WeightedCorrelationIntegrals
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Squared correlations cut to the position ball
@@ -14,7 +20,7 @@ of the remaining floor measures control its integral.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -240,7 +246,7 @@ def PlaceData.cutSquareTailMeasure (F : PlaceData ι T m) : ℕ → ℕ → Meas
   | _, 0 => F.quotientMeasureFrom 0
   | l, n + 1 => heisenbergMeasure l ∗ₘ F.cutSquareTailMeasure (l + 1) n
 
-instance [F.groupMeasure.IsHaarMeasure] (l n : ℕ) :
+instance (l n : ℕ) :
     SFinite (F.cutSquareTailMeasure l n) := by
   induction n generalizing l with
   | zero => exact inferInstanceAs (SFinite (F.quotientMeasureFrom 0))

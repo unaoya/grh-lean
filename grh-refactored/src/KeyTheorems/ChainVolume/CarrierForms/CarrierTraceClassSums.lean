@@ -11,6 +11,7 @@ public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.CarrierForms.DeterminantKernelEquivariance
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
 public import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairs
+import NumberTheory.ClassField.HeckeL.NormOneEulerProductProperties
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import Representations.DiscreteSeries.HarishChandra.SignedBasisNumber
 public import KeyTheorems.ChainVolume.CarrierForms.CarrierFormClassSums
@@ -39,15 +40,48 @@ noncomputable section
 
 namespace Exchange
 
-open WeilData
+open WeilData NumberField
 
 /-- The product of the three critical Hecke factors twisted by a character of the norm-one ideles. -/
-noncomputable abbrev twistedThreePairHeckeProduct {E : Type} [Field E] [CMType E] [WeilData E]
+noncomputable abbrev twistedThreePairHeckeProduct {E : Type} [Field E] [CMType E]
     {allowed : Set (FinPlace E)} {t : ℕ} {bound : ℝ}
     (pairs : Option ℤˣ → ClassField.CriticalPair E allowed t bound)
     (Q : Set (FinPlace E)) (χ : AutChar E) : ℂ :=
   ∏ i : Option ℤˣ, (lValueProd (allowed ∪ Q)
     ((pairs i).character * χ ^ ((i.getD 1 : ℤˣ) : ℤ))⁻¹ (pairs i).z : ℝ)
+
+/-- `lValueProd S ν e ≠ 0` when `S` is finite and `ν` has a nonzero weight. -/
+theorem lValueProd_ne_zero_of_hasWeight {E : Type} [Field E] [CMType E]
+    {S : Set (FinPlace E)} (hS : S.Finite) {ν : AutChar E}
+    {e : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (h : ν.HasWeight e ψ) (he : e ≠ 0) (z : ℕ) : lValueProd S ν z ≠ 0 := by
+  unfold lValueProd
+  refine mul_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.2 ?_)) ?_
+  · exact finprod_mem_induction (fun n : ℕ ↦ n ≠ 0) one_ne_zero (fun _ _ ↦ mul_ne_zero)
+      fun w _ ↦ (Nat.zero_lt_of_lt w.one_lt_q).ne'
+  · refine Finset.prod_ne_zero_iff.2 fun s hs ↦ pow_ne_zero _ (norm_ne_zero_iff.2 ?_)
+    have : ν.HasWeight e ψ := h
+    exact AutChar.HasWeight.L_ne_zero hS he (by exact_mod_cast (Finset.mem_Icc.1 hs).1)
+
+/-- The three factors are nonzero when the twist has weight zero and the omitted places are finite. -/
+theorem twistedThreePairHeckeProduct_ne_zero {E : Type} [Field E] [CMType E]
+    {allowed : Set (FinPlace E)} {t : ℕ} {bound : ℝ}
+    (pairs : Option ℤˣ → ClassField.CriticalPair E allowed t bound)
+    (Q : Set (FinPlace E)) (hQ : (allowed ∪ Q).Finite) {χ : AutChar E}
+    {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} (hχ : χ.HasWeight 0 ψ)
+    [Nonempty (InfinitePlace E)] :
+    twistedThreePairHeckeProduct pairs Q χ ≠ 0 := by
+  unfold twistedThreePairHeckeProduct
+  refine Finset.prod_ne_zero_iff.2 fun i _ ↦ Complex.ofReal_ne_zero.2 ?_
+  have h := ((pairs i).hasWeight.mul (hχ.zpow ((i.getD 1 : ℤˣ) : ℤ))).inv
+  refine lValueProd_ne_zero_of_hasWeight hQ h ?_ _
+  intro h0
+  obtain ⟨v⟩ := ‹Nonempty (InfinitePlace E)›
+  have h1 := congrFun h0 v
+  have hz := (pairs i).le_negWeight v
+  have hz1 := (pairs i).z_mem.1
+  simp at h1
+  omega
 
 end Exchange
 
@@ -218,7 +252,7 @@ open Function Fintype Matrix Rows WeilData Sum
 and the determinants from the class representative. The signed enumeration
 locates the negative minor and the unit rows for the positive minors. -/
 private lemma signedBlockDeterminantPoly_constantRows {E R : Type} [Field E] [CMType E]
-    [Fintype R] [DecidableEq R] {r m j k extra : ℕ}
+    [Fintype R] {r m j k extra : ℕ}
     (number : R ≃ Fin r) (hk : 0 < k) (hkr : k ≤ r) (hj : j ≤ m)
     (h_rank : r + j = positiveRankAt k j + m)
     (columnCount : NumberField.InfinitePlace E → ℕ → ℕ)
@@ -530,7 +564,7 @@ open Fintype WeilData in
 The products in the datum and in the Weyl expansion are the corresponding factors of the kernel. -/
 private lemma stdClassSum_thirdExchangeKernel_productDatum_of_renaming
     {E n a : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] [Fintype a] {s : n → ℤˣ}
+    [Fintype n] [DecidableEq n] {s : n → ℤˣ}
     (V : Space E n s) (m j : ℕ) (ν χ : AutChar E)
     (𝔪 𝔪₀ : Modulus E) (reduce : 𝔪.ResidueRing →+* 𝔪₀.ResidueRing) (ψ : MulChar 𝔪.ResidueRing ℂ)
     (w : Matrix a (FirstFactorIndex n m j) 𝔪₀.ResidueRing)
@@ -575,7 +609,7 @@ kernel at the level fixing the rows. The stacked determinants give both the
 invariance needed for the change of level and the Weyl expansion of the kernel. -/
 theorem thirdExchangeLeftSide_eq_classSum_of_targetParameter
     {E n c l : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] [Fintype c] [Fintype l] [DecidableEq l]
+    [Fintype n] [DecidableEq n] [Fintype c] [Fintype l]
     {s : n → ℤˣ} (V : Space E n s) {m j k t halfGap : ℕ}
     (χ ν : AutChar E) (𝔪 𝔪₀ : Modulus E) (reduce : 𝔪.ResidueRing →+* 𝔪₀.ResidueRing)
     (ψ : MulChar 𝔪.ResidueRing ℂ)
@@ -612,6 +646,7 @@ theorem thirdExchangeLeftSide_eq_classSum_of_targetParameter
         (fun h ↦ modKernelStdSpace V (upsilonU1 ^ negCount s) ν 𝔪
           (columnDatum ψ reduce w (.trans .inl .inl))
           (letterPoly s number 1 cols (leftSideSeries m j 𝔪 𝔪₀ reduce ν χ Λ rowRep ζ h)) g h) := by
+  classical
   intro cols p M P K ζ h_tame
   have h_poly :
       renameRowsCols id (regroupEquiv n m j).symm P =

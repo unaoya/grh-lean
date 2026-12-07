@@ -104,7 +104,7 @@ lemma residueMatrixCardBound_eq_pow_absNorm :
   rw [residueMatrixCardBound, absNorm_span_singleton_eq_primeProd_pow D.piM_ne_zero
     D.levelPrime_modEq_one
     (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star
-      D.levelPrime_prime D.levelPrime_injective) D.levelPrime_injective, ← pow_mul, AdmissibleData.M]
+      D.levelPrime_prime D.levelPrime_injective) D.levelPrime_injective, ← pow_mul, AdmissibleData.LevelPrimes.M]
 
 /-- The three residue-matrix counts of a pair divide the fourth power of the
 square count at the final column rank. -/

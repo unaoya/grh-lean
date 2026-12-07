@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinates
 public import AutomorphicTheory.ThetaLift.Kernels.StandardKernelTranslation
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # The determinant expansion and equivariance of its theta kernel

@@ -4,6 +4,9 @@ public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.BigCell
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameDiscriminant
 public import KeyTheorems.PoincareMap.Terms.Cells.Terms
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Link coordinates and the stability of the cells
@@ -233,7 +236,7 @@ matrix of products of the frame `(e₁, …, e_ϱ, z)` with its image under `w_p
 of this matrix, that is `|D_{ϱ+1}|² - N² |D_ϱ|²` in its leading minors `D_l`, equals
 `d d̄ (t t̄ - N²)`. -/
 theorem BesselSeriesData.frameDisc_weylElem_mul {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
-    [IsHermitianUnit T.splitGram] {σ : T.G} {p : ℕ → Aˣ} (hσ : σ ∈ floorGroup 𝔰.ϱ) (N : A) :
+    {σ : T.G} {p : ℕ → Aˣ} (hσ : σ ∈ floorGroup 𝔰.ϱ) (N : A) :
     let t : A := T.frameGram σ 𝔰.top 𝔰.top
     let d : A := ∏ a : Fin 𝔰.ϱ, (p a).val
     frameDisc N (T.frameGram (weylElem 𝔰.ϱ p * σ).val) = d * star d * (t * star t - N ^ 2) := by
@@ -253,7 +256,7 @@ hyperbolic planes, and let `w_r = weylElem 𝔰.ϱ r` send `e_a` to `r a • e*_
 the graph of the middle block of `ρ`: a pair lies in it if and only if its first member is the image
 of the second under this block. -/
 lemma BesselSeriesData.mem_link_weylElem_mul_iff {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
-    [IsHermitianUnit T.splitGram] {ρ : T.G} (hρ : ρ ∈ floorGroup 𝔰.ϱ) (r : ℕ → Aˣ)
+    {ρ : T.G} (hρ : ρ ∈ floorGroup 𝔰.ϱ) (r : ℕ → Aˣ)
     {v : 𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → A} :
     v ∈ link (weylElem 𝔰.ϱ r * ρ) ↔ ρ.val.val.toBlocks₂₂.toBlocks₁₁ *ᵥ (v ∘ inr) = v ∘ inl := by
   -- `mem_link` asks for an `a` with one block of `w_r ρ` sending it to `0`: `a = 0` will do.
@@ -265,7 +268,7 @@ lemma BesselSeriesData.mem_link_weylElem_mul_iff {A : Type} [Field A] [StarRing 
 the hyperbolic planes, and let `w_p = weylElem 𝔰.ϱ p` send `e_a` to `p a • e*_a`. Then `w_p σ` and
 `w_q τ` have the same link exactly when `σ = τ`. -/
 theorem BesselSeriesData.link_weylElem_mul_eq_iff {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
-    [IsHermitianUnit T.splitGram] {σ τ : T.G} {p q : ℕ → Aˣ} (hσ : σ ∈ floorGroup 𝔰.ϱ)
+    {σ τ : T.G} {p q : ℕ → Aˣ} (hσ : σ ∈ floorGroup 𝔰.ϱ)
     (hτ : τ ∈ floorGroup 𝔰.ϱ) :
     link (weylElem 𝔰.ϱ p * σ) = link (weylElem 𝔰.ϱ q * τ) ↔ σ = τ := by
   -- The link of `w_p σ` is the graph of the middle block of `σ`, and this block determines `σ`.

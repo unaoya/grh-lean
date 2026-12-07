@@ -5,6 +5,10 @@ public import KeyTheorems.PoincareMap.LocalDensities.Places.QuadricPlancherel
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth -- shake: keep
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # The finite-place lattice datum

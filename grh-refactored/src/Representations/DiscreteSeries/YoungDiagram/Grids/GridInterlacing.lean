@@ -263,11 +263,10 @@ lemma card_gridNodeIndex_le_two_mul_columnStageRank
       omega
 
 /-- The grid node has an index whenever its base has one. -/
-lemma nonempty_gridNodeIndex_of_nonempty {I : Type} [Fintype I] (hI : Nonempty I)
+lemma nonempty_gridNodeIndex_of_nonempty {I : Type} (hI : Nonempty I)
     (t : ℕ) (z : Bool) (i j : ℕ) : Nonempty (GridNodeIndex I t z i j) := by
-  have h_card : 0 < card I := card_pos_iff.2 hI
-  rw [← card_pos_iff, card_gridNodeIndex]
-  omega
+  obtain ⟨a⟩ := hI
+  exact ⟨BlockIndex.firstBlock j (BlockIndex.firstBlock i (BlockIndex.firstBlock z.toNat a))⟩
 
 end DiscreteSeries
 

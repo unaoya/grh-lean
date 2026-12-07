@@ -17,7 +17,7 @@ pole and its conjugate row. The Schrödinger operator expresses this translation
 sum in terms of residue data.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -98,9 +98,9 @@ lemma sum_translate_eq_gluedDatum [hP : IsSplitLevel P N] (hS : IsSplitLevel S N
       grind
     apply selfDualAddChar_congr 0 (sub_mem h_prod h_red)
     simp [← sum_add_distrib, ← sum_neg_distrib, ← sum_sub_distrib, ← sub_add, mul_sub, mul_sum]
-    grind [idem_mul_residueOverN]
+    grind only [idem_mul_residueOverN, two_mul_half]
   -- By `hb` the two supports agree.
-  all_goals grind
+  all_goals grind only
 
 open scoped Classical in
 /-- **The glued datum in any model.** Let `P` and `S` each hold one place of every conjugate pair

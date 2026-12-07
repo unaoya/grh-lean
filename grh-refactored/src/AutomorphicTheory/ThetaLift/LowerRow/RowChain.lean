@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.LowerRow.RowLiftData
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 
@@ -88,9 +88,6 @@ theorem formRep_smul_formLift_inclusionPointDatum_eq_residueDetCharRatio_smul
     (k := k) (k' := k') (fun i ↦ by simpa only [mul_inclMatrix] using h_incl i) z
   simpa only [LinearMap.smul_apply, map_smul, smul_comm a] using
     congrArg (fun f ↦ a • f) h_transfer
-
-alias formRep_smul_formLift_inclusionPointDatum :=
-  formRep_smul_formLift_inclusionPointDatum_eq_residueDetCharRatio_smul
 
 /-- If the finite datum is fixed by a level on the first space, the scaled transposed lift
 with any archimedean vector is of that level. -/

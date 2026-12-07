@@ -18,11 +18,20 @@ namespace ProductFormula
 
 open Finset Real
 
+/-- The sum of weights against the logarithms of the indices in `S`. -/
+noncomputable def weightedLogSum (S : Finset ℕ) (weight : ℕ → ℝ) : ℝ :=
+  ∑ p ∈ S, weight p * log p
+
+/-- Expand the logarithmically weighted sum over its index set. -/
+lemma weightedLogSum_eq_sum (S : Finset ℕ) (weight : ℕ → ℝ) :
+    weightedLogSum S weight = ∑ p ∈ S, weight p * log p :=
+  rfl
+
 /-- The three short-length costs and twice the difference of the prime gain sums. -/
 noncomputable def shortLengthGainLogCost (shortThreshold liftError classFactor : ℝ)
     (primes : Finset ℕ) (levelPrime : ℕ) (gain : ℕ → ℝ) (roundedGain : ℕ → ℤ) : ℝ :=
   log shortThreshold + liftError + log classFactor +
-    2 * ((∑ p ∈ primes, gain p * log p) - (∑ p ∈ primes ∪ {levelPrime}, (roundedGain p : ℝ) * log p))
+    2 * (weightedLogSum primes gain - weightedLogSum (primes ∪ {levelPrime}) (fun p ↦ (roundedGain p : ℝ)))
 
 /-- When a family misses at most half of a positive target dimension, its
 cardinality is positive and the target-to-family ratio is at most two. -/

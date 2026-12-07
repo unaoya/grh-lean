@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.LinkCongruenceBounds
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The lattice common to two terms
@@ -342,6 +343,7 @@ lemma pairLattice_eq_leftTermLatticeInCommonLink_inf :
     S.pairLattice c c' γ γ' = S.leftTermLatticeInCommonLink c c' γ γ' ⊓ S.termLattice c c' γ' := by
   rw [pairLattice, leftTermLatticeInCommonLink, inf_assoc]
 
+omit [HasPrimitiveRoot5040 E] in
 /-- **The index.** Let `γ`, `γ'` both lie in `S.termsOver c s c'`, with lattices `L_γ`, `L_γ'` given
 by `S.termLattice`. The part of `L_γ` in `commonLinkX₀Projection γ γ'` is `S.leftTermLatticeInCommonLink c c' γ γ'`, and it
 contains the common lattice `L₁₂ = S.pairLattice c c' γ γ'`, the part of `L_γ ∩ L_γ'` in that space.

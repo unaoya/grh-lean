@@ -1,6 +1,7 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.LineCharts
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 
 /-!
 # Splitting absolutely integrally closed subrings with a Mayer–Vietoris sequence

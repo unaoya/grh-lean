@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.UnitaryRepresentations
 public import Foundations.LinearAlgebra.FewTranslates
 
 /-!
@@ -18,7 +19,7 @@ subspace span most of the target.
 | `t` | Finite set of group elements chosen in the conclusion |
 -/
 
-open Existence MatrixAlgebra
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ theorem exists_few_translates_finrank_map_ge
     [NormedAddCommGroup T] [InnerProductSpace ℂ T] [FiniteDimensional ℂ T]
     [Group Γ] [Fintype Γ]
     {ρ : Representation ℂ Γ T} {pr₀ : T →ₗ[ℂ] T} {B : S →ₗ[ℂ] T}
-    (hρ : ∀ (s : Γ) (x y : T), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ)
+    (hρ : ρ.IsUnitary)
     (hpr₀ : pr₀.IsSymmetricProjection) (h_comm : ∀ s : Γ, Commute pr₀ (ρ s))
     (hT₀ : 0 < finrank ℂ pr₀.range) (U : Submodule ℂ S)
     {ε : ℝ} (hε : 0 < ε) (hε_lt : ε < 1 / 16)

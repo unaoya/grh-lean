@@ -5,6 +5,9 @@ public import GaloisRepresentations.Selmer.GaloisRep.Pseudocharacter.Pseudorepre
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
 public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 /-!
 # ℓ-adic models of algebraic forms and congruences that change the weight

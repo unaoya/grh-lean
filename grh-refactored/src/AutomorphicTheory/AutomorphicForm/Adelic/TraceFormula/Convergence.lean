@@ -1,8 +1,10 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Cuspidality
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.CuspFrames
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.IsotropicStabiliser
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.KernelBound
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Convergence of the geometric side

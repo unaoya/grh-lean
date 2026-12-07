@@ -3,6 +3,7 @@ module
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
 public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.TermAndPairLattices
 public import KeyTheorems.PoincareMap.Terms.Contributing.TermStructure
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The vectors `z⁺` and `Υ_γ⁻¹ z⁺`

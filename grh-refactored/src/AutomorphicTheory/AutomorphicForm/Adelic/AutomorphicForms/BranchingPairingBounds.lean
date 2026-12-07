@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BranchingPairings
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.Weil.DualPair.FlipScalarBounds
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # A p-adic denominator for block branching pairings

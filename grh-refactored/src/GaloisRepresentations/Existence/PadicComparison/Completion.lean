@@ -2,6 +2,9 @@ module
 
 public import GaloisRepresentations.Existence.PadicComparison.Descent.CohomologyBaseChange
 public import GaloisRepresentations.Existence.General.Algebra.DerivedCompleteness
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Derived completeness, adic approximation of comparisons and completed base change

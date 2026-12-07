@@ -100,9 +100,11 @@ lemma sum_piMatrixUnit : ∑ i : Fin m, ∑ a : Fin (d i), (piMatrixUnit i a a :
   funext i
   simp_all [sum_eq_single i, sum_single_one]
 
+omit [DecidableEq n] [DecidableEq N] in
 /-- If `A'` has rank at most that of `A`, then `A' = U' * A * U` for some matrices `U`, `U'`. -/
 lemma exists_mul_mul_eq_of_rank_le {A : Matrix N N k} {A' : Matrix n n k} (h : A'.rank ≤ A.rank) :
     ∃ (U : Matrix N n k) (U' : Matrix n N k), U' * A * U = A' := by
+  classical
   -- The range of `A'` embeds by some `J` in the range of `A`. A lift of `J` through `A` gives `U`,
   -- and a left inverse of `J` gives `U'`.
   let R : Submodule k (N → k) := range A.mulVecLin
@@ -124,18 +126,22 @@ variable {p : Matrix n n k} (f : PiMatrix k d →ₐ[k] Matrix N N k)
   (f' : PiMatrix k d →ₐ[k] Matrix n n k) [Ring B] [Group H] [Algebra k B] [Module.Finite k B]
   (ρ : G →* B)
 
+omit [DecidableEq n] in
 lemma eq_zero_iff_trace_eq_zero_of_isIdempotentElem [CharZero k] [IsAlgClosed k]
     (hp : IsIdempotentElem p) :
     p = 0 ↔ p.trace = 0 := by
+  classical
   have h_rank : p.rank = 0 ↔ p = 0 := by
     rw [Matrix.rank, finrank_eq_zero, range_eq_bot, ← toLin'_apply', toLin'.map_eq_zero_iff]
   rw [trace_eq_rank_of_isIdempotentElem hp, Nat.cast_eq_zero, h_rank]
 
+omit [DecidableEq n] in
 /-- The trace of an idempotent matrix is its rank. In characteristic zero, the matrix is zero
 exactly when its trace is zero. -/
 lemma trace_of_idempotent [CharZero k] [IsAlgClosed k] (hp : IsIdempotentElem p) :
-    p.trace = p.rank ∧ (p = 0 ↔ p.trace = 0) :=
-  ⟨trace_eq_rank_of_isIdempotentElem hp, eq_zero_iff_trace_eq_zero_of_isIdempotentElem hp⟩
+    p.trace = p.rank ∧ (p = 0 ↔ p.trace = 0) := by
+  classical
+  exact ⟨trace_eq_rank_of_isIdempotentElem hp, eq_zero_iff_trace_eq_zero_of_isIdempotentElem hp⟩
 
 attribute [local ext] ext_linearMap
 

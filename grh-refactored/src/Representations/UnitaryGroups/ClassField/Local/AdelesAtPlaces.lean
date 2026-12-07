@@ -2,10 +2,11 @@ module
 
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.SemilocalProducts
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
+public import Representations.UnitaryGroups.Adelic.Unitary.GramMatrix
 
 /-! # Adelic projections and determinants at finite places -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups Weil
 
 @[expose] public section
 

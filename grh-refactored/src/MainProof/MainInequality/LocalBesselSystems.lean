@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import Representations.SchurModule.YoungDiagram.Sizes.SourceColumnBounds
@@ -103,6 +104,8 @@ noncomputable def besselAveragePoint (v : D.Φ) : D.shape.G₁ :=
 
 section StationaryPointBounds
 
+/-- The sign frame on `D.shape.J₁` with signs `D.signsY 0` is the underlying frame
+of `D.unitarySignFrameY`. -/
 noncomputable local instance : SignFrame D.shape.J₁ (D.signsY 0 ·) :=
   D.unitarySignFrameY.toSignFrame
 
@@ -243,7 +246,9 @@ noncomputable def filling : BesselSeriesData D.E D.shape :=
       -- The primes `D.levelPrime 0` and `D.levelPrime 1` are distinct, so their product divides `r`
       -- iff both do.
       have h_prod : ↑(D.levelPrime 0 * D.levelPrime 1) ∣ r ↔ ∀ i : Fin 2, ↑(D.levelPrime i) ∣ r := by
-        have h_cop : (D.levelPrime 0).Coprime (D.levelPrime 1) := by grind [coprime_primes, AdmissibleData]
+        have h_cop : (D.levelPrime 0).Coprime (D.levelPrime 1) :=
+          (Nat.coprime_primes (D.levelPrime_prime 0) (D.levelPrime_prime 1)).2
+            (D.levelPrime_injective.ne (by decide))
         simpa using ⟨fun h ↦ ⟨dvd_of_mul_right_dvd h, dvd_of_mul_left_dvd h⟩,
           fun ⟨h₀, h₁⟩ ↦ h_cop.cast.mul_dvd h₀ h₁⟩
       rw [h_prod, Sigma.forall]

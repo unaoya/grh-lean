@@ -1,7 +1,9 @@
 module
 
 public import Representations.UnitaryGroups.Adelic.Unitary.Defs
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 
 /-! # Galois action on the finite adelic unitary group -/
 

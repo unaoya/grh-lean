@@ -288,8 +288,8 @@ instance [D.HasLogUpper (A * Real.log A) l] : D.HasLogUpper (Real.log A !) l := 
   have h_le : Real.log A ! ≤ Real.log (A ^ A) := by grw [factorial_le_pow, cast_pow]
   exact hasLogUpper_of_le_of_nonneg h_le (log_natCast_nonneg A !)
 
-attribute [grind] t
-attribute [grind] gap
+attribute [grind] AdmissibleData.TowerRanks.t
+attribute [grind] AdmissibleData.TowerRanks.gap
 
 end AdmissibleData
 

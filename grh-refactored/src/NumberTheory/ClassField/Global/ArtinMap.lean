@@ -1,6 +1,8 @@
 module
 
+public import NumberTheory.ClassField.Local.GlobalArtinMap
 public import NumberTheory.ClassField.Local.ArtinMap
+public import NumberTheory.ClassField.Local.LocalArtinRange
 
 /-!
 # The global Artin map: product of local symbols, continuity, splitting and norms

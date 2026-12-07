@@ -1,6 +1,11 @@
 module
 
-public import KeyTheorems.Exchange.TopOfTower.ParabolicThetaPeriods
+public import KeyTheorems.Exchange.TopOfTower.ParabolicThetaTerms
+public import KeyTheorems.Exchange.MatchedFunctions.StableSpacesStandardData
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Change of point and sign, and descent of the exchange identity by removing hyperbolic planes
@@ -504,10 +509,9 @@ private lemma planeExchangeFactor_norm_and_succ {μ : NumberField.InfinitePlace 
   rw [hγ, lValueProdInt_succ_eq_lSharp_sq_mul]
   ring
 
+omit [Fintype b] in
 /-- The constant term on the upper pair is the lower theta integral times a nonzero
-coefficient. Its squared norm changes the L-value factor by one step with a fixed positive scale.
-The former name `exists_planeExchange_size` stated existence of the size before recording the
-constant-term identity and the recurrence for the L-value product. -/
+coefficient. Its squared norm changes the L-value factor by one step with a fixed positive scale. -/
 lemma planeExchangeSize_spec
     {V' : Space E r' t'} (A : W'.Splitting W Unit) [IsBaseAdapted A]
     {V : Space E r t} (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit]

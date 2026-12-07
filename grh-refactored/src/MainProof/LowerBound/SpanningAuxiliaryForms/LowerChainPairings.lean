@@ -153,7 +153,7 @@ lemma isEdgeFamily_grid_down (z : Bool) {i j : ℕ} (hi : i ≤ D.m) (hj : j < D
       DiscreteSeries.isBlockRule_grid_insert_last (o := 0) (i := i) (j := j) (weight := D.weight τ)
         D.basisNumber z D.k_pos D.k_add_t_add_one_le_halfGap D.r_add_one D.r_odd D.t_odd
         hi hj (.inl rfl) (by
-          simpa only [gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
+          simpa only [AdmissibleData.TowerRanks.gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
             D.mul_card_gridIndex_add_pow_three_le (z := z) (i := i) (j := j) (i' := i) (j' := j + 1)
               hi (by omega) hi (by omega)))
 

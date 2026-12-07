@@ -4,9 +4,13 @@ public import NumberTheory.ClassField.Global.NormTheorems
 public import NumberTheory.ClassField.Global.CMConjugation
 public import NumberTheory.CyclotomicTower.ClassField.Global.NormOneCharacters
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 public import NumberTheory.ClassField.Places.CMExtensions
 public import NumberTheory.ClassField.Global.AlbertBrauerHasseNoether
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralOrthonormalFrames
 
 /-!
 # CM fields: complex conjugation, invariant ideles and splitting characters

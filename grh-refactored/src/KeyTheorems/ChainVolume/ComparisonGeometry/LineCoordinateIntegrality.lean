@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinates
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 /-!
 # Degree and coefficient integrality of the line coordinates
@@ -46,7 +48,7 @@ open Finset hiding map
 number of the complementary diagram clears the coordinate denominators. -/
 lemma hookNumber_dual_smul_mem_range_of_toPoly_mem_range
     {Φ X R : Type} [Fintype Φ] [DecidableEq Φ] [CommRing R]
-    {n : Φ → Type} [∀ τ, Fintype (n τ)] [∀ τ, DecidableEq (n τ)]
+    {n : Φ → Type} [∀ τ, Fintype (n τ)]
     {κ κ' : Φ → ℕ → ℕ}
     (hκ : ∀ τ, ∀ h ∈ Finset.Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h))
     (A : Subring R) (v : WeylIndexFamily n κ → MvPolynomial X R)
@@ -112,15 +114,17 @@ open Finset hiding map in
 /-- Scaling the variables scales each stacked determinant, and taking its coordinate
 in the first columns removes the Schur degree from the total degree. -/
 lemma Exchange.stackedDetProdCoords_zsmul_isHomogeneous
-    {Φ A N L : Type} [Fintype Φ] [DecidableEq Φ]
+    {Φ A N L : Type} [Fintype Φ]
     [Fintype A] [DecidableEq A] [Fintype N] [DecidableEq N]
-    [Fintype L] [DecidableEq L] {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
+    [Finite L] {r : ℕ} {ι : Φ → Type} [∀ τ, Fintype (ι τ)]
     (κ : Φ → ℕ → ℕ) (order : A ⊕ N ≃ Fin r ⊕ L)
     (rows : ∀ τ, ι τ → Matrix A (Fin r ⊕ L) ℂ)
     (h_count : ∀ τ, card (ι τ) = ∑ h ∈ range (card N), κ τ h)
     (H : ℤ) (l : WeylIndexFamily (fun _ : Φ ↦ N) κ) :
     (H • Exchange.stackedDetProdCoords κ order rows l).IsHomogeneous
       (∑ τ, ∑ h ∈ range (card N), (card N - h) * κ τ h) := by
+  classical
+  let : Fintype L := Fintype.ofFinite L
   refine isHomogeneous_iff_aeval_smul_X.2 fun c hc ↦ ?_
   let n := card N
   let v := Exchange.stackedDetProdCoords κ order rows l

@@ -241,6 +241,18 @@ def agreeWithOneOn (r : n → n → Prop) (R : Type*) [CommRing R]
       _ = (y.val * y⁻¹.val) i j := rfl
       _ = (1 : Matrix n n R) i j := by rw [y.mul_inv]
 
+/-- Invertible matrices that agree with the identity on and below the diagonal blocks in the
+columns selected by `C`. Every column strictly earlier than a selected column is selected.
+Taking `C` to hold in every column gives the block unitriangular subgroup. -/
+def partialUnitriangular {ι α : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder α]
+    (level : ι → α) (C : ι → Prop)
+    (hC : ∀ ⦃i j⦄, level i < level j → C j → C i) (R : Type*) [CommRing R] :
+    Subgroup (GL ι R) :=
+  agreeWithOneOn (fun i j ↦ level j ≤ level i ∧ C j) R fun i k j ⟨hji, hj⟩ ↦ by
+    obtain hjk | hkj := le_or_gt (level j) (level k)
+    · exact Or.inr ⟨hjk, hj⟩
+    · exact Or.inl ⟨hkj.le.trans hji, hC hkj hj⟩
+
 /-- The group of block upper triangular matrices all of whose diagonal blocks are the identity. -/
 abbrev unitriangular (R : Type*) [CommRing R] : Subgroup (GL n R) :=
   agreeWithOneOn (fun i j : n ↦ lev i ≥ lev j) R fun i k _ hij ↦
@@ -253,6 +265,12 @@ lemma mem_agreeWithOneOn {r : n → n → Prop} {h_split : ∀ i k j : n, r i j 
     x ∈ agreeWithOneOn r R h_split ↔ ∀ a b : n, r a b → x a b = (1 : Matrix n n R) a b := .rfl
 
 attribute [simp] mem_agreeWithOneOn
+
+/-- With every column selected, partial block unitriangularity is block unitriangularity. -/
+theorem partialUnitriangular_true (R : Type*) [CommRing R] :
+    partialUnitriangular lev (fun _ ↦ True) (fun _ _ _ _ ↦ trivial) R = unitriangular lev R := by
+  ext g
+  simp [partialUnitriangular]
 
 /-- If `d` is block upper triangular and `u` is block upper unitriangular, both for the level
 function `lev`, then `d⁻¹ * u * d` is block upper unitriangular for `lev`. -/

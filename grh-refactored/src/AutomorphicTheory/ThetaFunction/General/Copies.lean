@@ -49,7 +49,7 @@ end LowestTerm
 
 /-- If each factor `f i` has lowest term `c i * z ^ α i` for the weights `w`, then the product of
 the `f i` has lowest term `(∏ c i) * z ^ (∑ α i)`. -/
-lemma IsLowestTerm.prod {X R ι : Type} [Fintype X] [CommRing R] {w : X → ℕ} {s : Finset ι}
+lemma IsLowestTerm.prod {X R ι : Type} [CommRing R] {w : X → ℕ} {s : Finset ι}
     {f : ι → MvPowerSeries X R} {α : ι → X →₀ ℕ} {c : ι → R}
     (hf : ∀ i ∈ s, IsLowestTerm w (f i) (α i) (c i)) :
     IsLowestTerm w (∏ i ∈ s, f i) (∑ i ∈ s, α i) (∏ i ∈ s, c i) := by
@@ -60,7 +60,7 @@ lemma IsLowestTerm.prod {X R ι : Type} [Fintype X] [CommRing R] {w : X → ℕ}
     exact (hf i (mem_cons_self i s)).mul (ih fun j hj ↦ hf j (mem_cons_of_mem hj))
 
 /-- If `f` has lowest term `c * z ^ α`, then `f ^ k` has lowest term `c ^ k * z ^ (k • α)`. -/
-lemma IsLowestTerm.pow {X R : Type} [Fintype X] [CommRing R] {w : X → ℕ} {f : MvPowerSeries X R}
+lemma IsLowestTerm.pow {X R : Type} [CommRing R] {w : X → ℕ} {f : MvPowerSeries X R}
     {α : X →₀ ℕ} {c : R} (hf : IsLowestTerm w f α c) (k : ℕ) :
     IsLowestTerm w (f ^ k) (k • α) (c ^ k) := by
   simpa using IsLowestTerm.prod (s := range k) fun _ _ ↦ hf
@@ -76,7 +76,8 @@ noncomputable def copySubst {X K R : Type} [Fintype X] [Fintype K] [CommRing R] 
 section copySubst
 variable {X K R : Type} [Fintype X] [Fintype K] [CommRing R]
 
-lemma hasSubst_sum_smul_X (a : K → R) :
+omit [Fintype X] in
+lemma hasSubst_sum_smul_X [Finite X] (a : K → R) :
     HasSubst fun x : X ↦ ∑ k : K, a k • (MvPowerSeries.X (x, k) : MvPowerSeries (X × K) R) :=
   hasSubst_of_constantCoeff_zero (by simp)
 
@@ -132,11 +133,13 @@ lemma rescale_copySubst (a : K → R) (r : R) (F : MvPowerSeries X R) :
   · simp [← coe_substAlgHom (hasSubst_sum_smul_X a), smul_sum,
       hasSubst_of_constantCoeff_zero]
 
+omit [Fintype X] in
 /-- The exponent `γ.mapDomain Prod.fst` adds up the copies of each variable in `γ`. -/
-lemma mapDomain_fst_apply (γ : X × K →₀ ℕ) (x : X) :
+lemma mapDomain_fst_apply [Finite X] (γ : X × K →₀ ℕ) (x : X) :
     γ.mapDomain Prod.fst x = ∑ k : K, γ (x, k) := by
-  classical simp [Finsupp.mapDomain, Finsupp.sum_fintype, Finsupp.single_apply,
-    Fintype.sum_prod_type]
+  classical
+  let : Fintype X := Fintype.ofFinite X
+  simp [Finsupp.mapDomain, Finsupp.sum_fintype, Finsupp.single_apply, Fintype.sum_prod_type]
 
 /-- For `γ : X × K →₀ ℕ`, let `γ.mapDomain Prod.fst` be the exponent on `X` that adds up `γ (x, k)`
 over `k`. Then `∏ x, (γ.mapDomain Prod.fst x)!` is `∏ y, (γ y)!` times the product over `x` of the

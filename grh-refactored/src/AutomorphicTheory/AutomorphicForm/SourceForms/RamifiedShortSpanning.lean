@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.General.CentralDifferenceSpanning
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-! # Short spanning bounds for ramified forms -/
 

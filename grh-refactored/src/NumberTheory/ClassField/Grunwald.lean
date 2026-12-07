@@ -2,6 +2,8 @@ module
 
 public import NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters
 public import NumberTheory.ClassField.Global.Chebotarev
+public import NumberTheory.ClassField.Global.IdelicPowerIndices
+public import NumberTheory.ClassField.Global.LocalCharacterApproximation
 public import NumberTheory.ClassField.Global.ExistenceTheorem
 public import NumberTheory.CyclotomicTower.ClassField.Places.CMBaseChangeSteps
 public import NumberTheory.NumberFields.Adelic.Adeles.CMFields

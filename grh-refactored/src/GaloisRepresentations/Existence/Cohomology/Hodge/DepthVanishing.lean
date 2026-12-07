@@ -3,6 +3,9 @@ module
 public import GaloisRepresentations.Existence.Cohomology.Hodge.Site
 public import GaloisRepresentations.Existence.Cohomology.Etale.BijectiveComparisons
 public import GaloisRepresentations.Existence.PadicComparison.Descent.AlmostDescent
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Vanishing of Hodge cohomology with supports below the depth, and Zariski descent
@@ -60,7 +63,7 @@ lemma bijective_lTensor_lTensor_toAlgHom_away {R B : Type} [CommRing R] [CommRin
 namespace Existence.Variety
 open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
-variable {A k ι : Type} [CommRing A] [CommRing k] {c : HodgeTest k} {n d : ℕ} [Fintype ι]
+variable {A k ι : Type} [CommRing A] [CommRing k] {c : HodgeTest k} {n d : ℕ} [Finite ι]
 
 /-- For a pair `c = (A, M)` and a family `(f_i)` in `A`, the subfunctor of h_c of the morphisms
 `y : c ⟶ X` whose ring map `A → X.baseAlg` sends some `f_i` to a unit. -/

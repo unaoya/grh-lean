@@ -19,7 +19,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

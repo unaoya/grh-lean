@@ -8,7 +8,7 @@ public import AutomorphicTheory.ThetaLift.Divisibility.NeighborLiftValuation
 
 /-! # Neighbor costs and sums of marked source lattices -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -20,21 +20,26 @@ open Module Finset Submodule Real
 
 namespace ThetaLift
 
+/-- The gain returned across all stages for the erased places carrying a long row. -/
+def markedErasedGainRefund {Φ : Type*} [DecidableEq Φ]
+    (inducing aPlaces : Finset Φ) (m : ℕ) (restoredPerPlace : ℝ) : ℝ :=
+  m * ((aPlaces ∩ inducing).card * restoredPerPlace)
+
 /-- Transfer and low-column costs for the marked chain, less the gain restored
 at the erased a-places. The ranks are indexed by the steps of the chain. -/
-noncomputable def markedNeighborLoss {E : Type} [Field E] [NumberField E]
+noncomputable def markedNeighborLoss {E : Type} [Field E]
     [DecidableEq (NumberField.InfinitePlace E)]
     (Λ : Finset (FinPlace E)) (S A : Finset (NumberField.InfinitePlace E))
     (κ : NumberField.InfinitePlace E → ℕ → ℕ) (rankAt : ℕ → ℕ)
     (m orderBound : ℕ) (transfer restoredPerPlace : ℝ) : ℝ :=
   (∑ j ∈ range m, ((#Λ : ℝ) * transfer +
     orderBound * ∑ σ ∈ S, (lowColumnCount κ (rankAt j) σ : ℝ))) -
-    m * (#(A ∩ S) * restoredPerPlace)
+    markedErasedGainRefund S A m restoredPerPlace
 
 /-- A bound for each stage by an allowance plus the restored gain gives
 `markedNeighborLoss Λ S A κ rankAt m orderBound transfer restoredPerPlace ≤ m * allowance`. -/
 lemma markedNeighborLoss_le_mul_of_step_le
-    {E : Type} [Field E] [NumberField E] [DecidableEq (NumberField.InfinitePlace E)]
+    {E : Type} [Field E] [DecidableEq (NumberField.InfinitePlace E)]
     (Λ : Finset (FinPlace E)) (S A : Finset (NumberField.InfinitePlace E))
     (κ : NumberField.InfinitePlace E → ℕ → ℕ) (rankAt : ℕ → ℕ)
     (m orderBound : ℕ) (transfer restoredPerPlace allowance : ℝ)
@@ -42,7 +47,7 @@ lemma markedNeighborLoss_le_mul_of_step_le
       orderBound * (∑ σ ∈ S, (lowColumnCount κ (rankAt j) σ : ℝ)) ≤
         allowance + #(A ∩ S) * restoredPerPlace) :
     markedNeighborLoss Λ S A κ rankAt m orderBound transfer restoredPerPlace ≤ m * allowance := by
-  unfold markedNeighborLoss
+  unfold markedNeighborLoss markedErasedGainRefund
   apply sub_le_iff_le_add.2
   calc
     _ ≤ ∑ _j ∈ range m, (allowance + #(A ∩ S) * restoredPerPlace) :=
@@ -114,7 +119,7 @@ lemma gaugeLe_of_marked_diagram_comparison
   simp only [h_noCollision', piPrimeValuation_of_ne h_ne, one_mul, zero_sub, h_loss] at h_div
   refine h_gauge.rpow_mono ?_
   have h_partner : P.partner s p = fun i τ ↦ partner i * τ := rfl
-  unfold markedNeighborLoss neighborLiftGaugeExponent
+  unfold markedNeighborLoss markedErasedGainRefund neighborLiftGaugeExponent
   rw [h_partner]
   simp only [partner, sum_add_distrib, sum_sub_distrib, sum_neg_distrib, Nat.cast_sum] at h_div ⊢
   linarith only [h_div]

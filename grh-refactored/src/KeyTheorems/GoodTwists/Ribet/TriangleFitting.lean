@@ -45,7 +45,7 @@ open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open Submodule Finset IsDiscreteValuationRing fittingIdeal MvPolynomial
 
 variable {O G J n : Type} [CommRing O]
-  [IsDomain O] [IsDiscreteValuationRing O] [LinearOrder J] [Fintype n]
+  [IsDomain O] [IsDiscreteValuationRing O] [LinearOrder J] [Finite n]
   {s : Finset G} {Φ : (n → O) →ₗ[O] s → MvPolynomial J O}
 
 /-- For the cocycles vanishing on the supplied set `L`, the ordered evaluations satisfy
@@ -82,6 +82,7 @@ lemma exists_mem_fittingIdeal_constantCoeff_eq_mul_pow [DecidableEq G] [Finite J
       relLength (formsMod Φ z (T ⊔ RingHom.ker (constantCoeff : MvPolynomial J O →+* O) • ⊤) p)
         (torsionBy O (G → Unit → QuotSpan p) C) ∧
       ∃ d ∈ fittingIdeal T, constantCoeff d = f * C ^ #s := by
+  let : Fintype n := Fintype.ofFinite n
   -- `K` adds to `T₀` the relations that make the forms `C`-torsion, at the cost `f`; it holds the
   -- rows of `C • 1`. So `f * C ^ #s` lies in `fittingIdeal T` up to a polynomial `r` without
   -- constant term.
@@ -142,6 +143,7 @@ lemma smul_X_smul_mem_of_forall_form {z : G → n → O}
     (h_form : ∀ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, (∀ ⦃v : n → O⦄, Φ v ∈ T → Ψ v = 0) →
       (∀ i < j, Ψ (z (τ i)) = Ψ (z (τ' i))) → C • Ψ (z (τ j)) = C • Ψ (z (τ' j))) :
     (C • X (R := O) j) • Φ (z (φ j) - z (φ' j)) ∈ T := by
+  let : Fintype n := Fintype.ofFinite n
   have h_rel : Φ (C • (z (τ j) - z (τ' j))) ∈ T := by
     -- By duality it is enough that every form `Ψ` kills the vector.
     refine mem_of_forall_form_eq_zero hp hT_smul_p fun Ψ hΨ ↦ ?_
@@ -166,6 +168,7 @@ lemma exists_smul_mul_prod_X_mem_fittingIdeal_of_costOn [DecidableEq G] [Finite 
       let F := (e * C ^ #I) • d
       addVal O (constantCoeff F) ≤ b + (#I + #s) * addVal O C ∧
       F * ∏ j ∈ I, X j ∈ fittingIdeal N := by
+  let : Fintype n := Fintype.ofFinite n
   -- Enlarge `N` in three stages and follow the Fitting ideal back. The first, to `K`, costs a
   -- length (`fittingIdeal.exists_relativeClosureMultiplier`). The second, to `T`, is a triangle
   -- (`fittingIdeal.adjoinSpan_spec`). In the third, what remains is read at `X j = 0`

@@ -50,7 +50,7 @@ public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds
 public import AutomorphicTheory.ThetaLift.Weil.SeesawNormalization
 public import MainProof.Data.Sizes.LevelPrimes
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
@@ -58,6 +58,7 @@ public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
+public import AutomorphicTheory.ThetaLift.Chains.AdmissibleGluedCoefficients
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import AutomorphicTheory.AutomorphicForm.Spaces.ProjectedPoincareNorm
 
@@ -160,7 +161,7 @@ end
 
 end UpperBoundProjectedPoincare
 
-/-! ## 射影と類の数 -/
+/-! ## シーソーの正規化 -/
 
 section ProjectedPoincare
 
@@ -176,16 +177,6 @@ namespace AdmissibleData
 
 variable {P : Parameters} (D : AdmissibleData P)
 
-open LevelPlaces.LevelForm in
-/-- The class count for the last level times the fourth power of the chosen group order. -/
-def projectedPoincareClassFactor : ℝ :=
-  UnitaryGroups.Space.projectedPoincareClassFactor
-    (blockParabolicLevel (D.levelPlaces ClassField.TameChar.one).placeAt
-      (blockNumber (R := D.RowIndex) (T := Fin D.t) D.m)) (Nat.card D.chosenGL)
-
-lemma projectedPoincareClassFactor_pos : 0 < D.projectedPoincareClassFactor :=
-  mul_pos (Nat.cast_pos.2 Nat.card_pos) (pow_pos (Nat.cast_pos.2 Nat.card_pos) _)
-
 open Seesaw in
 /-- A unit `scale` normalizes the seesaw identity for the source coefficient `t` and point `g`
 when it gives the identity for every tame character with admissible coefficients
@@ -195,41 +186,13 @@ def IsSeesawScale {P : Parameters} {D : AdmissibleData P}
     (g : GInf D.E (D.signsY 0)) (scale : ℂˣ) : Prop :=
   SeesawScaleOfComposites (fun ϑ (φ : D.RamifiedSourceForm) ↦ lowerChain ϑ (D.poincareAt g t φ))
     (fun ϑ Ψ (φ : D.RamifiedSourceForm) ↦ compositeLift ϑ Ψ φ)
-    (fun ϑ Ψ ↦
-      IsAdmissibleCoeffs
-        (ThetaLift.Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)) ∩
-          ThetaLift.Seesaw.translationsSupportedOn D.X
-            {w : FinPlace D.E | ↑(D.M * ϑ.normQ) ∈ w.asIdeal})
-        ϑ.normQ 1 (ϑ.Q = ∅)
-        (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ) Ψ ∧
-      IsPairedTensorInvariant (D.liftKernel ϑ) (D.ϱ + 1)
-        (ThetaLift.Seesaw.gluedScaledVacuumTensorSum (fun j ↦ stdSpace D.E (D.X j))
-          (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
-          (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ)) scale
+    (fun ϑ Ψ ↦ IsAdmissibleGluedChainCoeffs (fun j ↦ stdSpace D.E (D.X j)) (D.liftKernel ϑ)
+      (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
+      (P.vacuumScale D.towerExp) (D.ϱ + 1) D.M ϑ.normQ (star (D.piM : 𝔸f D.E)) (ϑ.Q = ∅)
+      (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ) Ψ) scale
 
 end AdmissibleData
 end
 end
 
 end ProjectedPoincare
-
-section ShortProjectedLiftBound
-
-open CyclotomicTower Real Finset
-
-@[expose] public section
-
-namespace AdmissibleData
-
-/-- The short form's logarithmic squared-norm bound after the lift and projection. -/
-noncomputable abbrev shortProjectedLiftLogNormSqBound {P : Parameters} (D : AdmissibleData P)
-    (B : ℝ) : ℝ :=
-  D.mainAmount - D.m * D.totalRemainder +
-    2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
-    log D.projectedPoincareClassFactor
-
-end AdmissibleData
-
-end
-
-end ShortProjectedLiftBound

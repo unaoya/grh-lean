@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.LinkLattice
 public import KeyTheorems.PoincareMap.RemainingTerms.Links.LinkVectors
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Congruence bounds for lifts of a link

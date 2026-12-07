@@ -4,6 +4,8 @@ public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficien
 public import KeyTheorems.Exchange.SiegelWeil.Tower.PrincipalIdeles
 public import KeyTheorems.Exchange.Weil.LineSlices.Slices
 public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # The real cone integral
@@ -37,7 +39,6 @@ open Weil
 
 open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
-open PoincareMap
 
 noncomputable section
 

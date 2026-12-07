@@ -46,7 +46,7 @@ is `Q * d`, where `det d`
 divides `w ^ l` and `l` is at most `c_div = divisorConstant N T.P k n r` times the rank.
 The former `IsLargeDegree.exists_basis_det_dvd` obtained this bound from the large-degree conditions. -/
 lemma exists_basis_det_dvd {r : ℕ} (hr : 0 < r) (hk : 2 * r ≤ k)
-    (hp : ¬IsUnit (T.p : O)) {X E : Type*} [Fintype X] [DecidableEq X] [Fintype E] [DecidableEq E]
+    (hp : ¬IsUnit (T.p : O)) {X E : Type*} [Fintype X] [DecidableEq X] [Fintype E]
     {src : E → X} {g : E → GL (Fin k) W}
     (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r)) :
     ∃ (Q : Matrix (E × Exponents N k n) (X × Exponents N k n) O)

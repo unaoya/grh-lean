@@ -2,7 +2,10 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.GLn.Dual
+public import AutomorphicTheory.AutomorphicForm.GLn.MixedCartanProduct
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-!
 # Short algebraic automorphic forms
@@ -31,13 +34,15 @@ def IsIntegralAndWeylNormSqLe (B : ℝ) (φ : AlgForm n κ e) : Prop :=
   (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], GaugeLe 1 1 φ) ∧
   ∀ (σ : ℂ ≃+* ℂ) (g : Gf E n), weylNormSq (σ ∘ φ.val g) ≤ B
 
+omit [DecidableEq n] in
 /-- The evaluation vector `weylEval n κ y` has norm at most one when all entries of `y` in
 ℂ_p do. Its coordinates evaluate the products of minors `SchurModule.nablaBasis`, which have integer
 coefficients. -/
-lemma norm_weylEval_le_one_of_integral {p : ℕ} [Fact p.Prime] [PadicPlace p]
+lemma norm_weylEval_le_one_of_integral {p : ℕ} [Fact p.Prime]
     {y : (Σ _ : InfinitePlace E, n) × ℕ → ℂ_[p]}
     (hy : ∀ x : (Σ _ : InfinitePlace E, n) × ℕ, ‖y x‖ ≤ 1) :
     ‖weylEval (fun _ : InfinitePlace E ↦ n) κ y‖ ≤ 1 := by
+  let : DecidableEq n := Classical.decEq n
   refine (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i ↦ ?_
   rw [weylEval, ← map_nablaBasis (Int.castRingHom ℂ_[p]), eval_map]
   change eval₂ (Int.castRingHom ℂ_[p]) y (nablaBasis ℤ (fun _ ↦ n) κ i) ∈

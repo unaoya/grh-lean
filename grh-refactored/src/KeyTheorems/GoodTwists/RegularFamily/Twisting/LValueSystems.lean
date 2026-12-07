@@ -307,7 +307,7 @@ nontrivial at every place of the modulus. If `Q` is auxiliary, then `N Q` is an 
 the norm of `ι F(ξ ^ δ)` is that of `ι F(1)` times the `(m + 1)`-th power of that of `pair.ratio ξ.toTameChar δ`,
 the ratio `r(ξ ^ δ)`. -/
 lemma _root_.GoodTwists.Selmer.norm_apply_twist
-    {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] [WeilData E]
+    {E : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p level : ℕ} [ThePrime p] [PadicIso p] [NeZero (p * level)]
     {allowed : Set (FinPlace E)} {pointUpper : ℕ} {weightUpper : ℝ}
     {pair : ClassField.CriticalPair E allowed pointUpper weightUpper} {K : Finset ℕ} {m : ℕ} {F : (ClassField.TameChar E level) → ℂ}

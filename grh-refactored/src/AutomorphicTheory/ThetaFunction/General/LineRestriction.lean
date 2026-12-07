@@ -15,7 +15,7 @@ open MvPowerSeries
 
 /-- Restricting a power series to the line of direction `v` substitutes `v p • X` for each
 variable `p`. -/
-lemma rename_rescale_eq_subst_line {σ R : Type*} [Fintype σ] [CommRing R]
+lemma rename_rescale_eq_subst_line {σ R : Type*} [Finite σ] [CommRing R]
     (v : σ → R) (S : MvPowerSeries σ R) :
     rename (fun _ : σ ↦ ()) (rescale v S) =
       S.subst (fun p ↦ v p • (PowerSeries.X : PowerSeries R)) := by
@@ -24,7 +24,7 @@ lemma rename_rescale_eq_subst_line {σ R : Type*} [Fintype σ] [CommRing R]
 
 /-- Two power series over `ℂ` in finitely many variables are equal if their restrictions
 `rename (fun _ ↦ ()) (rescale v S)` to the line spanned by `v` agree for every vector `v`. -/
-lemma mvPowerSeries_eq_of_forall_line {σ : Type*} [Fintype σ] {S T : MvPowerSeries σ ℂ}
+lemma mvPowerSeries_eq_of_forall_line {σ : Type*} [Finite σ] {S T : MvPowerSeries σ ℂ}
     (h_line : ∀ v : σ → ℂ, rename (fun _ : σ ↦ ()) (rescale v S) =
       rename (fun _ : σ ↦ ()) (rescale v T)) : S = T := by
   -- The homogeneous component of degree `|α|`, evaluated at `v`, is a coefficient of the

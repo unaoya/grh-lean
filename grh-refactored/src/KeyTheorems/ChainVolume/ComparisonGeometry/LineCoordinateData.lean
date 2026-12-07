@@ -128,7 +128,7 @@ firstColsCoord columnCount (stackedDetProd order rows)` gives the Weyl coordinat
 product of stacked determinants in the first columns. -/
 def stackedDetProdCoords
     {Φ a N L : Type} [Fintype Φ] [Fintype a] [DecidableEq a] [Fintype N]
-    [DecidableEq N] [Fintype L] [DecidableEq L] {rank : ℕ} {ι : Φ → Type}
+    [DecidableEq N] {rank : ℕ} {ι : Φ → Type}
     [∀ τ, Fintype (ι τ)] (columnCount : Φ → ℕ → ℕ)
     (order : a ⊕ N ≃ Fin rank ⊕ L) (rows : ∀ τ, ι τ → Matrix a (Fin rank ⊕ L) ℂ) :
     WeylIndexFamily (fun _ : Φ ↦ N) columnCount → MvPolynomial (Φ × N × L) ℂ :=

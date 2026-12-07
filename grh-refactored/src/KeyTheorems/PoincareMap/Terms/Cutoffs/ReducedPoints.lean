@@ -5,6 +5,8 @@ public import KeyTheorems.PoincareMap.Adelic.Reduction.LatticeCovolumes
 public import KeyTheorems.PoincareMap.Abstract.AdelicLatticeIndices
 public import KeyTheorems.PoincareMap.Terms.Cells.BorderedDeterminant
 public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
 
 /-!
 # Eichler-type unipotent elements, colouring bounds and reduced points

@@ -9,7 +9,6 @@ public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
@@ -36,6 +35,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.Levels.ChosenLevel
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.ClassNumberBounds
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-! # Integral class sums weighted by flat lifts -/
 
@@ -54,7 +54,6 @@ open ThetaLift.Rows
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -68,7 +67,7 @@ largest `p`-adic norm of a coordinate of `h⁻¹ v`, in the representation of we
 twisted by the determinant powers `O.detExp`, with coordinates indexed by
 `WeylIndex n O.columnCount`. -/
 private theorem pointForm_mem_integralForm {p : ℕ} [Fact p.Prime] {E r n : Type} [Field E] [CMType E]
-    [WeilData E] [Fintype r]
+    [Fintype r]
     [DecidableEq r] [Fintype n] [DecidableEq n] (j : PadicPlace p) {O : DescentPair E r n}
     {h : Gf E n} {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (.inl i)))}
     {hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective} {e : r ↪ n}
@@ -87,7 +86,7 @@ section ClassSum
 /-- A flat lift supplies integral class weights when its denominator clears
 its integral form lattice and the twist modulus is a local unit. -/
 private theorem flatPairLiftClassSum_mem
-    {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     {m p : ℕ} [Fact p.Prime] [v : PadicPlace p]
     {X : LValueData E n} {Y : LValueData E (Fin m)} (φ : Y.descentPair.FormV)
     (groupOrder den modulusNorm : ℕ) (h_flat : Y.rowLength = 0)

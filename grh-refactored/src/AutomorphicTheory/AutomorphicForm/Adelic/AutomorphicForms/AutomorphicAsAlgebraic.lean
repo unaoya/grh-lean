@@ -57,7 +57,6 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 @[expose] public section
 
 
-open PoincareMap
 
 noncomputable section
 
@@ -210,7 +209,7 @@ product over the infinite places of the formal degree times the conjugate discre
 coefficient. That is, this function is automorphic, bounded and fixed by convolution with that
 kernel over `G_∞`. -/
 lemma isForm_ofAlgForm [hV : V.IsStd] (h : IsHCParam (n := n) κ e l) (ψ : AlgForm n κ e) :
-    V.IsForm (FormKernel.ofWeight V κ e h) (ofAlgForm l s ψ) := by
+    V.IsForm (FormKernel.ofWeight (s := s) κ e h) (ofAlgForm l s ψ) := by
   -- `V.IsStd` leaves only the standard space: `s = 1` and the point is the identity.
   induction hV
   have h_aut : (stdSpace E n).IsAutomorphic (ofAlgForm l 1 ψ) :=
@@ -226,7 +225,7 @@ variable (V) in
 `typeKernel l s` are the smooth algebraic forms of weight `(κ, e)`. This is the inverse `y ↦ y♭` of
 `φ ↦ φ♮ = ofAlgForm l s φ`, which is injective as `(φ♮)♭ = φ`, and surjective as `y = (y♭)♮`. -/
 def toAlgForm [hV : V.IsStd] (h : IsHCParam (n := n) κ e l) :
-    V.Form (FormKernel.ofWeight V κ e h) ≃ₗ[ℂ] AlgForm n κ e :=
+    V.Form (FormKernel.ofWeight (s := s) κ e h) ≃ₗ[ℂ] AlgForm n κ e :=
   .symm <| .ofBijective ((ofAlgForm l s).codRestrict _ (isForm_ofAlgForm h)) <| by
     induction hV
     refine ⟨fun φ ψ h_eq ↦ Subtype.ext ?_, ?_⟩
@@ -244,7 +243,7 @@ form of type `typeKernel l s` on `V`, and let `φ = V.toAlgForm h y` be its alge
 `(κ, e)`. Then `ofAlgForm l s φ` gives `y` back: `y(g) = ⟨v⁺, ρ(g_∞⁻¹) φ(g_f)⟩`, with `v⁺` the
 highest vector for `l`. -/
 lemma ofAlgForm_toAlgForm [V.IsStd] (h : IsHCParam (n := n) κ e l)
-    (y : V.Form (FormKernel.ofWeight V κ e h)) :
+    (y : V.Form (FormKernel.ofWeight (s := s) κ e h)) :
     ofAlgForm l s (V.toAlgForm h y) = y :=
   congrArg Subtype.val ((V.toAlgForm h).left_inv y)
 
@@ -253,8 +252,8 @@ from forms of type `typeKernel l s` on a standard space to smooth algebraic form
 `(κ, e)` commutes with right translation by `G_f`. -/
 @[local simp]
 lemma toAlgForm_formRep [V.IsStd] (h : IsHCParam (n := n) κ e l) (a : Gf E n)
-    (y : V.Form (FormKernel.ofWeight V κ e h)) :
-    V.toAlgForm h (V.formRep (FormKernel.ofWeight V κ e h) a y) =
+    (y : V.Form (FormKernel.ofWeight (s := s) κ e h)) :
+    V.toAlgForm h (V.formRep (FormKernel.ofWeight (s := s) κ e h) a y) =
       algFormRep κ e a (V.toAlgForm h y) := by
   -- Apply the inverse `ofAlgForm`, which commutes with right translation.
   apply (V.toAlgForm h).symm.injective
@@ -269,7 +268,7 @@ variable (V) in
 φ ↦ `ofAlgForm l s φ` from K-fixed algebraic forms to K-fixed forms of type `typeKernel l s`. No
 hypothesis is put on K. -/
 def algFormEquiv [V.IsStd] (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n)) :
-    levelSpace (algFormRep κ e) K ≃ₗ[ℂ] levelSpace (V.formRep (FormKernel.ofWeight V κ e h)) K :=
+    levelSpace (algFormRep κ e) K ≃ₗ[ℂ] levelSpace (V.formRep (FormKernel.ofWeight (s := s) κ e h)) K :=
   -- `V.toAlgForm h` is equivariant, so it matches the vectors fixed by `K`.
   (V.toAlgForm h).symm.ofSubmodules (levelSpace (algFormRep κ e) K)
     (levelSpace (V.formRep (typeKernel l s)) K) <| by
@@ -283,7 +282,7 @@ level `(K, χ)`, provided `IsHCParam κ e l`. Its inverse is the restriction of 
 to that level and character. -/
 def algFormEquivOfChar [V.IsStd] (h : IsHCParam (n := n) κ e l)
     (K : Subgroup (Gf E n)) (χ : K →* ℂ) :
-    levelSpace (algFormRep κ e) K χ ≃ₗ[ℂ] V.LevelForm (FormKernel.ofWeight V κ e h) K χ :=
+    levelSpace (algFormRep κ e) K χ ≃ₗ[ℂ] V.LevelForm (FormKernel.ofWeight (s := s) κ e h) K χ :=
   (V.toAlgForm h).symm.ofSubmodules (levelSpace (algFormRep κ e) K χ)
     (V.levelFormSubmodule (typeKernel l s) K χ) <| by
     ext y
@@ -299,7 +298,7 @@ def algFormEquivOfChar [V.IsStd] (h : IsHCParam (n := n) κ e l)
 @[simp]
 lemma subtype_comp_algFormEquivOfChar [V.IsStd] (h : IsHCParam (n := n) κ e l)
     (K : Subgroup (Gf E n)) (χ : K →* ℂ) :
-    (V.levelFormSubmodule (FormKernel.ofWeight V κ e h) K χ).subtype ∘ₗ
+    (V.levelFormSubmodule (FormKernel.ofWeight (s := s) κ e h) K χ).subtype ∘ₗ
       (V.algFormEquivOfChar h K χ).toLinearMap =
     (V.toAlgForm h).symm.toLinearMap ∘ₗ (levelSpace (algFormRep κ e) K χ).subtype := rfl
 
@@ -309,7 +308,7 @@ lemma algFormEquivOfChar_comp_levelSpaceInclusion [V.IsStd] (h : IsHCParam (n :=
     {J K : Subgroup (Gf E n)} (χ : K →* ℂ) (hJK : J ≤ K) :
     (V.algFormEquivOfChar h J (χ.comp (Subgroup.inclusion hJK))).toLinearMap ∘ₗ
       levelSpaceInclusion (π := algFormRep κ e) hJK =
-    levelSpaceInclusion (π := V.formRep (FormKernel.ofWeight V κ e h)) hJK ∘ₗ
+    levelSpaceInclusion (π := V.formRep (FormKernel.ofWeight (s := s) κ e h)) hJK ∘ₗ
       (V.algFormEquivOfChar h K χ).toLinearMap := rfl
 
 example [V.IsStd] (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n)) :
@@ -319,7 +318,7 @@ example [V.IsStd] (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n)) :
 
 -- Both directions use the same character, even when it is nontrivial.
 example [V.IsStd] (h : IsHCParam (n := n) κ e l) (K : Subgroup (Gf E n)) (χ : K →* ℂ)
-    (_hχ : χ ≠ 1) (y : V.LevelForm (FormKernel.ofWeight V κ e h) K χ) :
+    (_hχ : χ ≠ 1) (y : V.LevelForm (FormKernel.ofWeight (s := s) κ e h) K χ) :
     V.algFormEquivOfChar h K χ ((V.algFormEquivOfChar h K χ).symm y) = y :=
   (V.algFormEquivOfChar h K χ).apply_symm_apply y
 
@@ -330,10 +329,10 @@ algebraic form, as a function on G_f, does. (`HasHeckePolynomial`: fixed by the 
 and an eigenvector of the Hecke operators there, as prescribed by p; `WeilData E`: the auxiliary
 element, idele and splitting character fixed on E.) -/
 lemma _root_.AutomorphicForm.hasHeckePolynomial_toAlgForm_iff [V.IsStd] (h : IsHCParam (n := n) κ e l)
-    [WeilData E] {y : V.Form (FormKernel.ofWeight V κ e h)} {w : FinPlace E} {p : ℂ → ℂ}
+    {y : V.Form (FormKernel.ofWeight (s := s) κ e h)} {w : FinPlace E} {p : ℂ → ℂ}
     {hw : star w ≠ w} :
     HasHeckePolynomial (rightRegular ℂ (Gf E n) (WeylIndex n κ → ℂ)) hw p (V.toAlgForm h y).val ↔
-      HasHeckePolynomial (V.formRep (FormKernel.ofWeight V κ e h)) hw p y := by
+      HasHeckePolynomial (V.formRep (FormKernel.ofWeight (s := s) κ e h)) hw p y := by
   -- `L` sends a form to its algebraic form, as a function; it is injective and equivariant.
   let L : V.Form (typeKernel l s) →ₗ[ℂ] Gf E n → WeylIndex n κ → ℂ :=
     (AlgForm n κ e).subtype ∘ₗ (V.toAlgForm h).toLinearMap

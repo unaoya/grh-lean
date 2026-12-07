@@ -254,7 +254,7 @@ lemma dataInner_heisenbergCombination (c c' : (n → 𝔸f E) →₀ ℂ) (f f' 
     apply fourier_boxIndicator y z
     simp [schrodingerAct, integralBox, apply_ite, ← add_assoc, ← map_add_eq_mul,
       ← inv_eq_conj, ← map_neg_eq_inv]
-    grind [add_mem_cancel_left]
+    grind only [add_mem_cancel_left, two_mul_half]
   -- On the left translate back by `-y`, which leaves the translation by `z` between projections.
   rw [← dataInner_rho _ (finVec (idem S.conjClosure • -y)), inner_translates]
   by_cases hz : z ∈ integralBox n S.conjClosure
@@ -268,15 +268,21 @@ lemma dataInner_heisenbergCombination (c c' : (n → 𝔸f E) →₀ ℂ) (f f' 
     simp_all [mem_integralBox, idem_mul_mem_Ô, ← heisenbergRep_right_rho, Heisenberg.Rep.mul,
       Heisenberg.self_eq_one, schrodingerAct_schrodingerAct, finHeisenbergOp, smul_smul,
         idem_mul_self]
-    grind
+    grind only
   · -- The projection kills the translate by `z`, which is not integral.
     have proj :
         V.projOn S (V.finHeisenbergOp (idem S.conjClosure • z) (V.projOn S f')) =
           boxIndicator n S.conjClosure (idem S.conjClosure • z) •
             V.finHeisenbergOp (idem S.conjClosure • z) (V.projOn S f') :=
       V.projOn_finHeisenbergOp (V.projOn_projOn f') _
-    simp_all [dataInner_projOn, schrodingerAct, integralBox, apply_ite,
-      finHeisenbergOp, ← heisenbergRep_right_rho, smul_smul, idem_mul_self, Heisenberg.Rep.mul]
+    have h_cut : idem S.conjClosure • z ∉ integralBox n S.conjClosure := by
+      simpa only [mem_integralBox, Pi.smul_apply, smul_eq_mul, ← mul_assoc, idem_mul_self]
+        using hz
+    rw [boxIndicator_apply, ite_eq_right h_cut, zero_smul] at proj
+    simp only [boxIndicator_apply, ite_eq_right hz, zero_mul]
+    simp [dataInner_projOn, finHeisenbergOp, ← heisenbergRep_right_rho,
+      Heisenberg.Rep.mul] at proj ⊢
+    simp [proj]
 
 /-- The name does not depend on the choice of coefficients: for `S` disjoint from its conjugate,
 the combination of translates of the indicator with coefficients `c` names

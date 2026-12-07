@@ -3,6 +3,8 @@ module
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
 public import AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel
 public import AutomorphicTheory.Weil.DualPair.WeilAction
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Growth of theta kernels and convergence of theta lifts
@@ -49,7 +51,6 @@ end UnitaryGroups.Space
 @[expose] public section
 
 
-open PoincareMap
 
 noncomputable section
 

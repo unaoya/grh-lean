@@ -3,6 +3,7 @@ module
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 public import Foundations.Analysis.General.Analysis.FiniteFourier
 public import AutomorphicTheory.Weil.Construction.FiniteMultiplier
+public import AutomorphicTheory.Weil.Construction.FiniteHeisenbergVacuum
 
 /-!
 # Primitive additive characters of residue rings

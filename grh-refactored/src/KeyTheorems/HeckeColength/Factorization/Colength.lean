@@ -53,13 +53,13 @@ lemma colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O : Type
     (h_dual : Surjective fun e : H × Ed ↦ ((src' e, ↑(g' e)⁻¹) : V × ParahoricCosets W k r))
     (h_card : Fintype.card (H × Ed) = Fintype.card V * (parahoric W (twoBlock k r)).index) (m : ℕ) :
     ∃ exponent : ℕ, (exponent : ℝ) ≤
-      (divisorConstant N T.P k n r + 2 * (N * T.multinomialExponent k : ℝ) + θ * m) *
+      (elementaryDivisorConstant N T.P k n r T.frobExp + θ * m) *
         (Fintype.card V * Fintype.card (Exponents N k n)) ∧
       ColengthDvd ⊤
         ((pairingMap u b (T.edgeRestriction n r src' g') *
           T.edgeRestriction n r src g).mulVecLin.range ⊔ (T.p : O) ^ m • ⊤) ((T.p : O) ^ exponent) := by
   let c₂ : ℕ := 2 * (N * T.multinomialExponent k)
-  obtain ⟨C, S, Av, hC⟩ := T.exists_edgeConditionData hp h_large hb
+  obtain ⟨C, S, Av, hC⟩ := T.exists_edgeConditionData hp h_large hb.adjoint
   -- The two ends have small colength: the columns of `Q` and `Q'` are bases of the functions that
   -- depend only on the origin, for the edges and for the dual edges. Between them lie few further
   -- generators, and the colengths add along `d'ᵀ * (pairingMap u b Q' * Q) * d`.
@@ -108,7 +108,9 @@ lemma colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O : Type
         = d'ᵀ.det * d.det * (T.p : O) ^ (c₂ * Fintype.card (V × Exponents N k n) + m * #s) := by
           ring
       _ ∣ _ := mul_dvd_mul_right h_ends _
-  exact ⟨l, by simpa only [c₂, Nat.cast_mul, Nat.cast_ofNat] using h_bound, h_colength⟩
+  refine ⟨l, ?_, h_colength⟩
+  simpa only [elementaryDivisorConstant, c₂, FrobeniusCycle.multinomialExponent,
+    Nat.cast_mul, Nat.cast_ofNat] using h_bound
 
 end FrobeniusCycle
 

@@ -41,7 +41,7 @@ instance [Finite ι] (places : ι → FinPlace E) (rank : ℕ) :
   out := Nat.card_ne_zero.mpr ⟨inferInstance, inferInstance⟩
 
 /-- Products of residue groups of smaller rank embed by adjoining an identity block. -/
-lemma card_GL_dvd_residueLinearGroupOrder [Finite ι] (places : ι → FinPlace E)
+lemma card_GL_dvd_residueLinearGroupOrder (places : ι → FinPlace E)
     {n : Type*} [Fintype n] [DecidableEq n] {rank : ℕ} (hn : Fintype.card n ≤ rank) :
     Nat.card (∀ i : ι, GL n (ResField (places i))) ∣ residueLinearGroupOrder places rank := by
   obtain ⟨u⟩ : Nonempty (n ↪ Fin rank) := nonempty_of_card_le (by simpa using hn)

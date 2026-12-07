@@ -25,7 +25,7 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.UnfoldedCutPeriod
 public import AutomorphicTheory.ThetaLift.Weil.SeesawNormalization
 public import AutomorphicTheory.ThetaLift.Weil.IteratedCutIntegrals
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import MainProof.Data.HermitianSpaces
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
@@ -125,15 +125,15 @@ For ramified source forms φ and every tame character, the restricted definite c
 of controlled support and denominators, is a non-zero constant, free of φ and the twist, times the
 indefinite chain of lifts of the Poincaré series of φ. The transfer of a Bessel or Fourier–Jacobi
 period under one theta lift is known, locally and globally. Related work: B. Wang, Global theta
-lifting and periods associated to nilpotent orbits, 2025; Gomez–Zhu, Local theta lifting of
-generalized Whittaker models, 2014; Gan–Ichino, The Gross–Prasad conjecture and local theta
-correspondence, 2016.
+lifting and automorphic periods associated to nilpotent orbits, 2025; Gomez–Zhu, Local theta lifting
+of generalized Whittaker models associated to nilpotent orbits, 2014; Gan–Ichino, The Gross–Prasad
+conjecture and local theta correspondence, 2016.
 
 Each period in the seesaw unfolding is a constant times a finite sum over cosets of a small level,
 weighted by reciprocals of stabiliser indices that divide powers of the norm of the twist's
 conductor. So the coefficients of the definite chain get no new denominators away from the
 conductor. Related work: Gross, Algebraic modular forms, 1999; Hsieh–Namikawa, Bessel periods and
-non-vanishing of Yoshida lifts modulo a prime, 2015; X. Zhang, Non-vanishing mod p of theta lifts
+the non-vanishing of Yoshida lifts modulo a prime, 2015; X. Zhang, Non-vanishing mod p of theta lifts
 for (O(2n+1), Mp(4n)), 2022.
 -/
 
@@ -241,13 +241,10 @@ theorem seesaw_identity {P : Parameters} {D : AdmissibleData P}
     (A := admissible)
     (A' := supported)
     (n := fun ϑ ↦ ϑ.normQ) (bounded := fun ϑ ↦ ϑ.Q = ∅) (B := fun _ ↦ B)
-    (datumOK := fun ϑ Ψ ↦
-      IsAdmissibleCoeffs (supported ϑ) ϑ.normQ 1 (ϑ.Q = ∅)
-        (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ) Ψ ∧
-      IsPairedTensorInvariant (D.liftKernel ϑ) (D.ϱ + 1)
-        (ThetaLift.Seesaw.gluedScaledVacuumTensorSum (fun j ↦ stdSpace D.E (D.X j))
-          (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
-          (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ))
+    (datumOK := fun ϑ Ψ ↦ IsAdmissibleGluedChainCoeffs (fun j ↦ stdSpace D.E (D.X j))
+      (D.liftKernel ϑ) (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
+      (P.vacuumScale D.towerExp) (D.ϱ + 1) D.M ϑ.normQ (star (D.piM : 𝔸f D.E)) (ϑ.Q = ∅)
+      (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ) Ψ)
     (d := d) (by simp [d, residueMatrixCardBound, NeZero.ne D.M])
     (fun _ _ hAdm hInv ↦ ⟨hAdm, hInv⟩)
     (fun ϑ ↦ by
@@ -280,7 +277,8 @@ theorem seesaw_identity {P : Parameters} {D : AdmissibleData P}
       exact ⟨1, .one, _, hy, by simpa only [one_smul] using h_vac⟩)
     (fun ϑ ↦ isPairedTensorInvariant_standardSeesawDatum hm ϑ (cuts ϑ) (hCutSpec ϑ).2)
     (lowerChain_eq_finish_compUpTo _ hm) (finish_restrictToFormY_eq_restrict _ hm)
-    (fun ϑ ↦ standardSeesawPairing_eq_weightedCutSum t g hm l ϑ (fun ξ ↦ h_stage ξ ϑ) (cuts ϑ) (h_cuts ϑ))
+    (fun ϑ ↦ standardSeesawLowerChain_eq_smul_restrict_pairedTensorLift_seesawDatum
+      t g hm l ϑ (fun ξ ↦ h_stage ξ ϑ) (cuts ϑ) (h_cuts ϑ))
 
 end AdmissibleData
 

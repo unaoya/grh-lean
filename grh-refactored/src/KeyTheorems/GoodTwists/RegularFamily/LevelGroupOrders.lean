@@ -7,7 +7,7 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
 
 /-! # Orders and cardinalities at the two admissible level primes -/
 
-open AutomorphicForm CyclotomicTower NumberField NumberFields PadicHodge Selmer UnitaryGroups
+open AutomorphicForm CyclotomicTower NumberField NumberFields Selmer UnitaryGroups
 
 @[expose] public section
 

@@ -41,8 +41,7 @@ theorem norm_mainPairReciprocalAtVacuumPoint_at_prime_le
     (hy₀ : P.intVacuum (ThetaFunction.V₁₂ P D.towerExp) (Weil.finVec y₀) ≠ 0)
     (ι : PrimePadicIso) (τ : ClassField.MFoldTwist D.E (D.M * D.N) D.m)
     (j : D.LiftIndex) (i : ↥(heckeMainIndices D.m D.k))
-    (h_ratio : τ.HasInverseRatioBoundAt (allowed := {w | D.IsChosen w}) (pointUpper := D.t)
-      (weightUpper := 4 * D.b) ι (D.regularRatioLogBound ι.prime))
+    (h_ratio : D.HasRegularInverseRatioBoundAt τ ι)
     (h_projection : D.HasRegularProjectionAndPairingBoundsAt (τ.powTwist j).toTameChar j ι) :
     ‖ι.iso (mainPairReciprocalAtVacuumPoint hq₂ y₀ j i (τ.powTwist j))‖ ≤
       Real.exp (D.mainPairProjectionPairingLogBound ι.prime + 2 * D.regularRatioLogBound ι.prime +

@@ -11,7 +11,10 @@ the cyclotomic tower parameters.
 
 ## Relation to the literature
 
-Source: undetermined.
+Source: known. Behrend's construction for several equations at once: Shapira, Behrend-type
+constructions for sets of linear equations, Acta Arith. 2006 (after Behrend, PNAS 32, 1946); compare
+Alon–Shapira, A characterization of easily testable induced subgraphs (2006), Lemma 4.1 (preprint
+numbering).
 -/
 
 open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil CyclotomicTower
@@ -69,10 +72,9 @@ structure _root_.CyclotomicTower.Parameters.IsAdmissibleData (P : Parameters) (x
   /-- `N ≡ 1` modulo `q₂²`. -/
   N_modEq_one : N ≡ 1 [MOD P.q₂ s ^ 2]
   /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, for the weights `b` on `T` and `x b / x₁` elsewhere. -/
-  log_N_mem :
-    let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / x₁
-    log N ∈ Set.Icc (P.logLevelMin s m κ (g 0 * g 1) (log b))
-      (P.logLevelMin s m κ (g 0 * g 1) (log b) + √(log b))
+  log_N_mem : log N ∈ Set.Icc
+    (P.logLevelMin s m (P.placeWeight T x x₁ b) (g 0 * g 1) (log b))
+    (P.logLevelMin s m (P.placeWeight T x x₁ b) (g 0 * g 1) (log b) + √(log b))
   /-- `β` times its complex conjugate is `N`. -/
   β_mul_star : β * star β = N
 
@@ -341,9 +343,13 @@ lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P 
     exact_mod_cast (log_le_log_iff hx_pos hx₁_pos).1 (by linarith)
   have hb_ge : x₁ ≤ b :=
     Nat.le_of_dvd (mod_cast (exp_pos L).trans_eq hb_eq) (dvd_of_mul_left_dvd hb.1.1)
-  let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / x₁
+  let κ := P.placeWeight T x x₁ b
   have hκ (τ : P.Φ s) : (κ τ : ℝ) ∈ Set.Icc 1 (exp L) := by
-    simpa [hb_eq] using ite_mul_div_mem_Icc (mod_cast hx_pos) hx_le hb_ge (τ ∈ T)
+    have h_nat : κ τ ∈ Set.Icc 1 b := by
+      simpa only [κ, Parameters.placeWeight] using
+        ite_mul_div_mem_Icc (mod_cast hx_pos) hx_le hb_ge (τ ∈ T)
+    rw [hb_eq]
+    exact ⟨by exact_mod_cast h_nat.1, by exact_mod_cast h_nat.2⟩
   -- Restrict the prime-window input to the needed modulus and starts in `[L, 24 m L]`.
   replace h_window (U : ℝ) (h_lower : L ≤ U) (h_upper : U ≤ 24 * m * L) :
       ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W) := by

@@ -32,7 +32,7 @@ All norms of matrices are Frobenius norms, and `ε : n → ℤˣ` is a vector of
 See `Representations.DiscreteSeries.LaplaceMethod` for related work.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

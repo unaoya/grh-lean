@@ -3,6 +3,8 @@ module
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts
 public import AutomorphicTheory.ThetaLift.DescentPair.VectorKernel
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Pair lift of critical characters
@@ -10,7 +12,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.VectorKernel
 The data of a critical character and the resulting theta lift and its kernel form.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

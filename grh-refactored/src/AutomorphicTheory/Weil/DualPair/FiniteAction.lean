@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.Weil.ThetaFunctionals.CanonicalTheta
 public import AutomorphicTheory.Weil.DualPair.WeilAction
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Weil representation of unitary pairs: finite action, sums, negation and change of point
@@ -50,7 +51,6 @@ end Weil.SiegelWeil
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

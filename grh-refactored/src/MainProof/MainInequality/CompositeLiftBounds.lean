@@ -1,6 +1,8 @@
 module
 
+public import MainProof.UpperBound.ShortProjectedPoincareSpan.Bounds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossSums
 public import MainProof.Data.ThetaLifts
 public import AutomorphicTheory.ThetaLift.Size.CompositeLiftSize
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -81,7 +83,7 @@ lemma shortBasisClassLog_le {P : Parameters} (D : AdmissibleData P) :
     _ ≤ _ := by simpa using D.le_of_hasLogBound
 
 /-- The standard long-row Stirling excess is at most `32 * (f * a * logB)`. -/
-private lemma stirlingLevelExcess_le_standardLogBudget {P : Parameters} (D : AdmissibleData P) :
+lemma stirlingLevelExcess_le_thirtyTwo_mul_f_mul_a_mul_logB {P : Parameters} (D : AdmissibleData P) :
     ThetaLift.stirlingLevelExcess D.aPlaces D.N D.m D.a (D.jetSize D.a) D.mainPrimeSum ≤
       32 * (D.f * D.a * D.logB) := by
   have h_stirlingSize : D.m * (1 + log D.a / 2) ≤ D.a * D.logB := D.le_of_hasLogBound
@@ -96,7 +98,7 @@ private lemma stirlingLevelExcess_le_standardLogBudget {P : Parameters} (D : Adm
   calc
     _ ≤ (#D.aPlaces : ℝ) * (D.m * (1 + log D.a / 2) +
         D.a * (log (D.M * D.rootDisc / (2 * Real.pi)) + 15 / 2 * D.logB)) := by
-      simpa only [ThetaLift.stirlingLevelExcess, jetSize, mainPrimeSum, AdmissibleData.rootDisc] using
+      simpa only [ThetaLift.stirlingLevelExcess, AdmissibleData.LevelPrimes.jetSize, mainPrimeSum, AdmissibleData.TowerRanks.rootDisc] using
         ThetaFunction.card_mul_jetSize_sub_logMean_sub_logLevel_le P D.towerExp D.a D.m D.N D.M
           D.weight D.aPlaces D.logB D.nat_le_of_hasLogBound (NeZero.pos D.M) D.log_N_mem.1
     _ ≤ (#D.aPlaces : ℝ) * (32 * (D.a * D.logB)) := by
@@ -107,7 +109,7 @@ private lemma stirlingLevelExcess_le_standardLogBudget {P : Parameters} (D : Adm
     _ = _ := by ring
 
 /-- The slack from the standard row-size estimate is at most `errorUnit / 2`. -/
-private lemma rowSizeSlackAt_le_half_errorUnit {P : Parameters} (D : AdmissibleData P) :
+lemma rowSizeSlackAt_le_half_errorUnit {P : Parameters} (D : AdmissibleData P) :
     rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap
       (rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp)) ≤ D.errorUnit / 2 := by
   have h_length : ((2 * D.a : ℕ) + 1 : ℝ) ≤ D.b ^ 2 := D.le_of_hasLogBound
@@ -131,7 +133,8 @@ lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P)
   let jetCost := ∑ j ∈ range D.m, (D.jetExponent j - D.rowSize j / 2)
   let rowSlack := rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap
     (rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp))
-  let restriction := ThetaLift.restrictionLogError D.E D.N D.branchingLogNormSqBound (D.m * D.halfGap)
+  let branchingBound := SchurModule.branchingLogNormSqBound (SchurModule.tallColumnBoxBound D.Φ (D.n D.m) D.gap)
+  let restriction := ThetaLift.restrictionLogError D.E D.N branchingBound (D.m * D.halfGap)
   let longRows := ThetaLift.stirlingLevelExcess D.aPlaces D.N D.m D.a (D.jetSize D.a) D.mainPrimeSum
   have h_principal (j : Fin D.m) : principalLevel (D.X j) (D.piM * D.piN) ≤ D.levelX j :=
     principalLevel_le_lastRowCongruenceLevel
@@ -149,8 +152,9 @@ lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P)
   have h_raw : D.compositeLiftLogError ≤
       rowSlack + 2 * (D.m * classLog + coeffLog + jetCost) + restriction + longRows :=
     add_le_add (add_le_add (add_le_add (le_refl rowSlack) h_chain) (le_refl restriction)) (le_refl longRows)
-  have h_branch : D.branchingLogNormSqBound ≤ D.x ^ 70 := by
-    simp only [branchingLogNormSqBound, tallColumnBoxBound, sum_const, card_univ, nsmul_eq_mul]
+  have h_branch : branchingBound ≤ D.x ^ 70 := by
+    simp only [branchingBound, SchurModule.branchingLogNormSqBound,
+      SchurModule.tallColumnBoxBound, sum_const, card_univ, nsmul_eq_mul]
     push_cast
     exact D.le_of_hasLogBound
   have h_jet (j : ℕ) (hj : j < D.m) :
@@ -171,7 +175,7 @@ lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P)
     unfold jetExponent rowSize
     rw [h_rank]
     refine h_bound.trans ?_
-    simp only [vacuumConjugateExponent, columnStageRank, n_apply, Nat.cast_mul, Nat.cast_ofNat]
+    simp only [vacuumConjugateExponent, columnStageRank, AdmissibleData.TowerRanks.n_apply, Nat.cast_mul, Nat.cast_ofNat]
     exact D.le_of_hasLogBound
   have h_jetCost : jetCost ≤ D.m * D.x ^ 50 := by
     simpa only [jetCost, sum_const, card_range, nsmul_eq_mul] using
@@ -183,7 +187,7 @@ lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P)
     exact D.le_of_hasLogBound
   have h_class : classLog ≤ D.x ^ 30 := D.shortBasisClassLog_le
   have h_stirling : longRows ≤ 32 * (D.f * D.a * D.logB) :=
-    D.stirlingLevelExcess_le_standardLogBudget
+    D.stirlingLevelExcess_le_thirtyTwo_mul_f_mul_a_mul_logB
   have h_rest : D.x ^ 70 + D.f * (D.m * D.halfGap) * log D.N +
       2 * (D.m * D.x ^ 30 + D.x ^ 60 + D.m * D.x ^ 50) +
       32 * (D.f * D.a * D.logB) ≤ D.errorUnit / 2 := by

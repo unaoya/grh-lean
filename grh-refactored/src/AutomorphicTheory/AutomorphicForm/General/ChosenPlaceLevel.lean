@@ -129,7 +129,7 @@ open NumberField Fintype Module in
 /-- If the chosen places have the same residue cardinality and their number is the number
 of infinite places, the square rank bound implies triviality of the class stabilisers. -/
 lemma classAut_eq_bot_of_sq_lt_common_residueCard
-    {E n ι : Type} [Field E] [CMType E] [Nontrivial (InfinitePlace E)]
+    {E n ι : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype ι]
     {w : ι → FinPlace E} (hw : w.Injective)
     (h_card : card ι = Core.numInfPlaces E) {q : ℕ}

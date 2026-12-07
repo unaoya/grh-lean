@@ -32,7 +32,7 @@ Notions from other files:
 * `IsLaplaceDatum` collects the hypotheses of Laplace's method on a map into `U(ε) × U(η)`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -490,7 +490,7 @@ integral.
 
 Here `positionGroup ε v` is the group of the `g` in `U(ε)` such that, for `j ≤ d + 1`, `g - 1` maps
 the span of `v_1, …, v_j` into that of `v_1, …, v_{j - 1}`. -/
-theorem IsStationary.integrable_periodIntegrand_and_measure_le [Fintype X] [DecidableEq X]
+theorem IsStationary.integrable_periodIntegrand_and_measure_le
     [Nonempty n] [Nonempty m] {l : HCParam ε} {k : HCParam η} {M M' L h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin M' ≃ m} {B β : ℝ}
     (hP : IsStationary l k e e' d v i₀) (h_steep : IsSteep l B e) (hB : 1 ≤ B)
@@ -508,6 +508,9 @@ theorem IsStationary.integrable_periodIntegrand_and_measure_le [Fintype X] [Deci
         ‖(g : Matrix n n ℂ)‖ ≤ β + 1 ∧ ‖(hP.inducedHom g : Matrix m m ℂ)‖ ≤ β + 1} ≤
       ENNReal.ofReal (β ^ (20 * (Fintype.card n + Fintype.card m) ^ 2) *
         ‖∫ g : positionGroup ε v, hP.periodIntegrand l k g ∂ν‖) := by
+  classical
+  let _ : Fintype X := Fintype.ofInjective (e ∘ Sum.inl)
+    (e.injective.comp Sum.inl_injective)
   let j : positionGroup ε v →* USign ε × USign η := (positionGroup ε v).subtype.prod hP.inducedHom
   have h_integrand_eq : hP.periodIntegrand l k = l.laplaceIntegrand k j
       (fun g : positionGroup ε v ↦ positionSum g - conj (positionSum g)) := by
@@ -543,7 +546,7 @@ that is finite on compact sets, the volume of the set where `‖g‖, ‖g'‖ �
 `β ^ (20 N²)` times the norm of the integral of
 `laplaceIntegrand = c_l g * conj (c_k g') * exp (conj (σ s) - σ s)`, with the discrete series
 coefficients `c_l`, `c_k`. -/
-theorem IsStationary.period_lower_bound_of_surjective [Fintype X] [DecidableEq X] [Nonempty n]
+theorem IsStationary.period_lower_bound_of_surjective [Nonempty n]
     [Nonempty m] {l : HCParam ε} {k : HCParam η} {M M' L h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin M' ≃ m} {B β : ℝ}
     (hP : IsStationary l k e e' d v i₀) (h_steep : IsSteep l B e) (hB : 1 ≤ B)
@@ -606,7 +609,7 @@ namespace DiscreteSeries
 section  -- was `namespace DiscreteSeries`
 open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries
 
-variable {n X : Type} [Fintype n] [DecidableEq n] [Fintype X] {ε : n → ℤˣ}
+variable {n X : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
 
 /-- Let `(v, i₀)` be a position of `U(ε)` in `U(ε ⊕ 1)` with one vector `v₁`, the only column of
 `v`. If `v₁` has norm `1` for the form `ε ⊕ 1`, the matrix `(i₀, v₁)` preserves that form. -/
@@ -731,7 +734,7 @@ lemma IsPosition.conj_inl_inducedHom_eq {v : Matrix (n ⊕ Unit) (Fin 1) ℂ} {i
   refine Subtype.ext (Units.ext (sub_left_injective (b := 1) ?_))
   exact (Units.mul_left_inj _).1 ((conj_inl_sub_one_mul w y).trans h_cols.symm)
 
-omit [Fintype X] [DecidableEq n] in
+omit [DecidableEq n] in
 /-- If `l` is steep (so its weight is `0` on `X` and in `[-3 B, -B]` elsewhere) and has a large gap,
 the weight of the lowest `K`-type of `-l` lies in `[0, 3 B]`. -/
 lemma IsSteep.lowestKType_neg_mem {B : ℝ} {l : HCParam ε} {M h : ℕ} {e : X ⊕ Fin M ≃ n}
@@ -789,7 +792,7 @@ lemma IsSteep.stationaryMatrices_even {B : ℝ} {l : HCParam ε}
 open scoped Classical in
 /-- The point `(i₀, v₁)⁻¹`, where `i₀` is the stationary isometry and `v₁` is the single
 column of `stationaryVectors` at `d = 0`. -/
-noncomputable def IsSteep.stationaryPeriodPoint [Nonempty n] {B : ℝ} {l : HCParam ε}
+noncomputable def IsSteep.stationaryPeriodPoint {B : ℝ} {l : HCParam ε}
     {l' : HCParam (Sum.elim ε (1 : Unit → ℤˣ))} {M h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M)
     (h_steep : IsSteep l B e) (h_steep' : IsSteep (-l') B e') (hB : 1 ≤ B)
@@ -803,7 +806,7 @@ noncomputable def IsSteep.stationaryPeriodPoint [Nonempty n] {B : ℝ} {l : HCPa
 
 open scoped Classical in
 /-- The inverse of the period point is the stationary isometry with the stationary column adjoined. -/
-lemma IsSteep.stationaryPeriodPoint_inv_val [Nonempty n] {B : ℝ} {l : HCParam ε}
+lemma IsSteep.stationaryPeriodPoint_inv_val {B : ℝ} {l : HCParam ε}
     {l' : HCParam (Sum.elim ε (1 : Unit → ℤˣ))} {M h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M)
     (h_steep : IsSteep l B e) (h_steep' : IsSteep (-l') B e') (hB : 1 ≤ B)

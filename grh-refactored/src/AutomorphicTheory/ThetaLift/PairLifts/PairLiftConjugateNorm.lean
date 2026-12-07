@@ -5,6 +5,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.JetLogSize
 public import AutomorphicTheory.ThetaLift.PairLifts.ConjugatePairing
 public import NumberTheory.ClassField.HeckeL.LogNormBound
 public import NumberTheory.ClassField.HeckeL.NormOneEulerProductProperties
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 /-!
 # Galois conjugates of the squared norm of a pair lift
@@ -27,7 +28,7 @@ accounts for the derivative scale.
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ClassField
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ClassField
 
 @[expose] public section
 
@@ -45,12 +46,12 @@ open Real Fintype Parameters ThetaLift.LValueData NumberField Module
 
 /-- The logarithmic error in the squared norm of the pair lift. It is the logarithm of the Weyl
 dimension plus the logarithm of the absolute partial Hecke L-value at `k`. -/
-noncomputable def pairLiftLogError {E n : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] (Y : LValueData E n) (k : ℕ) : ℝ :=
+noncomputable def pairLiftLogError {E n : Type} [Field E] [CMType E]
+    [Fintype n] (Y : LValueData E n) (k : ℕ) : ℝ :=
   log (Fintype.card (WeylIndex n Y.descentPair.columnCount)) + log ‖Y.u1Char⁻¹.L Y.places k‖
 
 private lemma inverseHeckeLValue_ne_zero_and_abs_log_norm_le {E n : Type}
-    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    [Field E] [CMType E] [Fintype n]
     (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
     Y.u1Char⁻¹.L Y.places k ≠ 0 ∧
       |log ‖Y.u1Char⁻¹.L Y.places k‖| ≤ pairLiftEulerLogBound E k :=
@@ -59,7 +60,7 @@ private lemma inverseHeckeLValue_ne_zero_and_abs_log_norm_le {E n : Type}
 
 /-- The partial inverse-character Hecke value of the lift data is nonzero at `k ≥ 2`. -/
 lemma ThetaLift.inverseHeckeLValue_pairLift_ne_zero {E n : Type}
-    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    [Field E] [CMType E] [Fintype n]
     (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
     Y.u1Char⁻¹.L Y.places k ≠ 0 :=
   (inverseHeckeLValue_ne_zero_and_abs_log_norm_le Y hk).1
@@ -67,7 +68,7 @@ lemma ThetaLift.inverseHeckeLValue_pairLift_ne_zero {E n : Type}
 /-- The log of the Weyl dimension is nonnegative, so the negative Euler log bound
 bounds the pair-lift log error from below. -/
 lemma ThetaLift.neg_pairLiftEulerLogBound_le_pairLiftLogError {E n : Type}
-    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    [Field E] [CMType E] [Fintype n]
     (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
     -pairLiftEulerLogBound E k ≤ pairLiftLogError Y k :=
   (abs_le.1 (inverseHeckeLValue_ne_zero_and_abs_log_norm_le Y hk).2).1.trans
@@ -76,7 +77,7 @@ lemma ThetaLift.neg_pairLiftEulerLogBound_le_pairLiftLogError {E n : Type}
 /-- When the row lengths vanish, the Weyl dimension is one and the Euler log bound
 bounds the pair-lift log error from above. -/
 lemma ThetaLift.pairLiftLogError_le_pairLiftEulerLogBound_of_rowLength_eq_zero {E n : Type}
-    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    [Field E] [CMType E] [Fintype n]
     (Y : LValueData E n) {k : ℕ} (hk : 2 ≤ k)
     (h_zero : ∀ τ : InfinitePlace E, Y.rowLength τ = 0) :
     pairLiftLogError Y k ≤ pairLiftEulerLogBound E k := by

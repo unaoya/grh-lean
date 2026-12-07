@@ -1,6 +1,9 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.QuadricPlancherel
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Stable products and depth weights of frame vectors
@@ -21,7 +24,7 @@ Source: new. Depth weights of frame vectors for the local densities of the Poinc
 shown for this proof.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

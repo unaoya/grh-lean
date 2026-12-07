@@ -177,7 +177,7 @@ lemma exists_eventually_hasRootChain_mostFrobeniiAt {E : Type}
       ∀ᶠ y : FrobeniusDatum E in mostFrobeniiAt E (δ ^ p ^ ν * g),
         -- (a)
         y.place ∉ S ∧
-        B.IsOffLevel ![] y.place ∧
+        B.IsOffLevel (ℓ := p) ![] y.place ∧
         -- (b)
         (∀ x : B.Eigensystem ![], IsWeakLift O x.val →
           ∀ H : (PadicAlgCl p)[X], 1 ≤ ‖H.eval 1‖ →
@@ -212,7 +212,7 @@ lemma exists_eventually_hasRootChain_mostFrobeniiAt {E : Type}
   have hF : F ≤ mostFrobenii E := inf_le_left
   have h_good : ∀ᶠ z : FrobeniusDatum E in F, z.place ∉ S :=
     hF (eventually_mostFrobenii S.eventually_cofinite_notMem fun _ hz ↦ hz)
-  have h_offLevel : ∀ᶠ z : FrobeniusDatum E in F, B.IsOffLevel ![] z.place :=
+  have h_offLevel : ∀ᶠ z : FrobeniusDatum E in F, B.IsOffLevel (ℓ := p) ![] z.place :=
     hF (eventually_mostFrobenii B.eventually_isOffLevel fun _ hz ↦ hz)
   have h_away : ∀ᶠ z : FrobeniusDatum E in F, 1 ≤ ‖(T z.frob).charpoly.eval 1‖ :=
     mem_inf_of_right (preimage_mem_comap hi)
@@ -261,7 +261,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {E : Type} [Field E] [CMType E] [CMF
         (halfGap ^ 22 * h) ∧
       -- (b)
       (∀ j : J, Q.place j ∉ S) ∧
-      (∀ j : J, B.IsOffLevel ![] (Q.place j)) ∧
+      (∀ j : J, B.IsOffLevel (ℓ := p) ![] (Q.place j)) ∧
       -- (c)
       ∃ e : J → EllAdicIntegers[X], (∀ j : J, (e j).eval 1 = 1) ∧
         ∀ (j : J) (x : B.Eigensystem ![]),
@@ -284,7 +284,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {E : Type} [Field E] [CMType E] [CMF
   let HasShape (x : B.Eigensystem ![]) (y : FrobeniusDatum E) (e : EllAdicIntegers[X]) : Prop :=
     HasRootChain (x.val.heckePolyAt y.place) (e.map (algebraMap EllAdicIntegers ℂ)) y.place.q
       (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ O.rankDiff
-  let W : Set (FrobeniusDatum E) := {y | y.place ∉ S ∧ B.IsOffLevel ![] y.place ∧
+  let W : Set (FrobeniusDatum E) := {y | y.place ∉ S ∧ B.IsOffLevel (ℓ := p) ![] y.place ∧
     (∀ x : B.Eigensystem ![], IsWeakLift O x.val → ∀ F : (PadicAlgCl p)[X], 1 ≤ ‖F.eval 1‖ →
       (∀ k : ℕ, ‖(χ x y.frob).coeff k - (F * chain y.frob).coeff k‖ < 1) →
       ∃ e : EllAdicIntegers[X], HasShape x y e ∧ e.eval 1 = 1) ∧
@@ -304,7 +304,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {E : Type} [Field E] [CMType E] [CMF
   have h_good (j : J) : Q.place j ∉ S := by
     obtain ⟨h_notMem, -⟩ := hQ j
     exact h_notMem
-  have h_offLevel (j : J) : B.IsOffLevel ![] (Q.place j) := by
+  have h_offLevel (j : J) : B.IsOffLevel (ℓ := p) ![] (Q.place j) := by
     obtain ⟨-, h_off, -⟩ := hQ j
     exact h_off
   -- So the condition in `W` applies with `S` the polynomial of the twist.

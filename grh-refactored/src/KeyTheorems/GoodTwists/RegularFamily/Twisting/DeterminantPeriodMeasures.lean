@@ -42,7 +42,6 @@ open GoodTwists
 
 open Exchange
 
-open PoincareMap
 
 open Matrix Finset Complex Rows WeilData HeckeChar AdmissibleData AlgHeckeChar AutChar HasWeight Unitary
 
@@ -200,8 +199,10 @@ private lemma detPeriodScale_spec
   have weight (ϑ : TameChar (P.E s) level) :
       (pair.character * ϑ.toAutChar * upsilonU1 ^ 1).HasWeight (-c ·) (pair.tamePart * ϑ.tamePart) :=
     ClassField.CriticalPair.hasWeight_mul_upsilonU1 pair ϑ
-  obtain ⟨hN, ker_int⟩ := modKernelScale_spec (Fin 2) (Fin 2) P s (primary ^ 2)
-    (univ.sum c * 2) (pow_ne_zero _ h_primary)
+  have hδ : primary ^ 2 ≠ 0 := pow_ne_zero _ h_primary
+  have hN := modKernelScaleAt_ne_zero (Fin 2) (Fin 2) P (s := s) (d := univ.sum c * 2) hδ
+  have ker_int := isModKernelScale_modKernelScaleAt (Fin 2) (Fin 2) P s (primary ^ 2)
+    (univ.sum c * 2) hδ
   refine ⟨hN, isIntegralMeasure_norm_sq_scaled_detPeriod pair modulus h_support h_same h_aut ?_⟩
   intro ϑ p _ _ hp g hg
   exact ThetaLift.Rows.IsModKernelScale.norm_scaled_detKernel_le_one

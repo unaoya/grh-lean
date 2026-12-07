@@ -11,19 +11,19 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-!
 # Divisibility of one lift at a neighboring point
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 
 open Exchange
 
-open PoincareMap
 
 namespace ThetaLift
 
@@ -51,10 +51,12 @@ variable {P : Parameters} {s p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
   {Λ : Finset (FinPlace (P.E s))}
 
 open scoped Classical in
+/-- The infinite places `τ : P.Φ s` for which `inducedPlace (p := p) τ ∈ Λ`. -/
 noncomputable abbrev placesInducingAt (Λ : Finset (FinPlace (P.E s))) : Finset (P.Φ s) :=
   univ.filter (fun τ ↦ inducedPlace (p := p) τ ∈ Λ)
 
 open scoped Classical in
+/-- The infinite places `τ : P.Φ s` for which `star (inducedPlace (p := p) τ) ∈ Λ`. -/
 noncomputable abbrev placesInducingConjAt (Λ : Finset (FinPlace (P.E s))) : Finset (P.Φ s) :=
   univ.filter (fun τ ↦ star (inducedPlace (p := p) τ) ∈ Λ)
 
@@ -238,7 +240,7 @@ private lemma sum_mul_neighborExponent_eq_zero
   exact_mod_cast h_eq
 
 private lemma sum_neighborExponent_add_neighborCharge_le
-    (hΛ : IsConjugateNeighborSupport (p := p) Λ) {ι : Type} [Fintype ι] [DecidableEq ι]
+    (hΛ : IsConjugateNeighborSupport (p := p) Λ) {ι : Type} [Fintype ι]
     {κ : P.Φ s → ℕ → ℕ} {r : ℕ}
     {J : FinPlace (P.E s) → Finset ι} (hJ : ∀ l ∈ Λ, #(J l) ≤ r)
     (T : WeylIndex ι κ) :
@@ -292,7 +294,7 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
     (hg : ∀ l : Λ, ∃ i ≤ r, g l ∈ basicDoubleCoset n' l.val i) :
     let N := Fintype.card n'
     let S := placesInducingAt (p := p) Λ
-    let ker := thetaKernel hκ (c * P.jetScale s) ha hb K
+    let ker := P.normalizedThetaKernel hκ c ha hb K
     ker.ω (1, ofSplitPlaces hsupport.1 g) φ ∈ ker.raises 1 1
       ((p : ℝ) ^ ((∑ τ ∈ S, (heightOneColumns κ N τ : ℝ)) +
         neighborLiftGaugeExponent (E := P.E s) P.d p S κ (P.partner s p) N r)) := by
@@ -317,8 +319,7 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
     (map_ofSplitPlaces_neighborDiagonal hsupport J) fun f hf rowFilling colFilling ↦ ?_
   -- The count of the jets, with the long rows at the places inducing a prime of `Λ` removed.
   let charge : P.Φ s → ℕ → n' → ℕ := neighborCharge (p := p) Λ J
-  have h_jet : ‖ιₚ (schurJet κ
-      (((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).jetSeries (c * P.jetScale s) f) rowFilling
+  have h_jet : ‖ιₚ (P.normalizedSchurJet κ c f rowFilling
           colFilling)‖ ≤
       p ^ ((∑ τ, ∑ h, ∑ c, ∑ b, charge τ h.1 ((rowFilling τ).1 h c b) : ℕ) -
         diagramDivisibilityAt P.d p (P.partner s p) κ (Fintype.card n') S) := by
@@ -349,7 +350,9 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
     rw [mul_sum]
     simp only [sum_add_distrib] at h_cost ⊢
     linarith
-  grw [h_weight, h_jet, ← rpow_add hp_pos]
+  rw [h_weight]
+  refine (mul_le_mul_of_nonneg_left h_jet (by positivity)).trans ?_
+  rw [← rpow_add hp_pos]
   exact rpow_le_rpow_of_exponent_le (mod_cast hp.1.pos) h_exponent
 
 end ThetaLift

@@ -139,6 +139,7 @@ open AutomorphicForm
 variable {E ι X : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [DecidableEq ι] [Fintype X]
   [DecidableEq X] {s : ℕ} {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} {Y : Grading V N X s}
 
+omit [Fintype X] in
 /-- Let `W` be an equivariant function on `R(𝔸)`: it is continuous and left invariant under `R(F)`,
 and `W (u r) = ψ_U (u) W (r)` for `u` in the subgroup `U^{≥2}(𝔸)` of elements for which `u - 1`
 raises the grading by at least `2`. Let `y` be an automorphic function on the unitary group `G E ε`
@@ -147,6 +148,8 @@ of `V`, and let `x` be a point of `G E ε`. Then `r ↦ W r * y (r * x)` is inte
 lemma IsEquivariant.integrable_mul {W : Y.besselGroup → ℂ} (hW : Y.IsEquivariant W)
     {y : G E ε → ℂ} (hy : V.IsAutomorphic y) (x : G E ε) :
     Integrable (fun r : Y.besselGroup ↦ W r * y (r.1 * x)) Y.besselMeasure := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   refine integrable_of_isCocompact Y.isCocompact_ratBessel
     (hW.continuous.mul (hy.continuous.comp (by fun_prop))) fun γ hγ r ↦ ?_
   have h_rat : γ.1 ∈ V.Γ := (Subgroup.mem_subgroupOf.1 hγ).1

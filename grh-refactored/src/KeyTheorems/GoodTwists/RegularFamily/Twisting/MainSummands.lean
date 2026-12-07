@@ -68,7 +68,7 @@ lemma ne_top_of_normLength_le {p : ℕ} [ThePrime p] {O : CoeffRing p} {k : ℕ�
 /-- A continuous lattice with crystalline local conditions, a scalar inertia element
 and finite bounds on the global and local terms gives a crystalline Selmer datum. -/
 lemma _root_.GoodTwists.Selmer.exists_crystalline_selmerDatum_of_lattice
-    {E n : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
+    {E n : Type} [Field E] [CMFieldWithRoot5040 E]
     {p : ℕ} [ThePrime p] [Fintype n] [DecidableEq n] [Nonempty n]
     {R : GalRep p E n} {O : CoeffRing p} {u : Gal(Ω/E) →* Matrix n n O}
     {bad places : Finset (FinPlace E)} {g₀ γ : Gal(Ω/E)} {ζ : ↑O}
@@ -228,7 +228,7 @@ lemma _root_.Selmer.IsLatticeIn.normLength_detSubOne_eq_ellVal
 The exponent `m` kills the inertia action, and combining it with a power of `p` bounds the
 cohomology on each quotient lattice. -/
 lemma _root_.GoodTwists.Selmer.normLength_localTerm_le_of_inertia
-    {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
+    {E n : Type} [Field E] [EmbeddedNumberField E]
     {p m : ℕ} [ThePrime p] [Fintype n] [DecidableEq n]
     {R : GalRep p E n} {O : CoeffRing p} {u : Gal(Ω/E) →* Matrix n n O}
     (hu : IsLatticeIn R u) {v : FinPlace E} (γ : inertiaGroup Gal(Ω/E) (placeOver v))

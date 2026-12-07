@@ -3,7 +3,7 @@ module
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import Foundations.Analysis.General.Analysis.NonarchimedeanCharacters
 public import NumberTheory.ClassField.HeckeL.EulerProduct
-public import NumberTheory.ClassField.Local.ArtinMap
+public import NumberTheory.ClassField.Local.GlobalArtinMap
 public import NumberTheory.ClassField.HeckeCharacter.Basic
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings

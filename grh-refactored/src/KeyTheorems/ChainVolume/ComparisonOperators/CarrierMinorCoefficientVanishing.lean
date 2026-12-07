@@ -6,7 +6,6 @@ public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPla
 public import KeyTheorems.ChainVolume.ComparisonOperators.ThetaKernelIsolation
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
@@ -19,6 +18,7 @@ public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 
 import all KeyTheorems.ChainVolume.ComparisonOperators.PaddedCarrierMinors
 import all KeyTheorems.ChainVolume.ComparisonOperators.CarrierKernelPeriods
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-! # Carrier minor coefficients and vanishing of class pairings -/
 
@@ -47,7 +47,7 @@ padded minor product. The signed rows give the coefficient factorization, and
 the three holomorphic weights add to the weight of its conjugate factor. -/
 theorem integral_mul_paddedMinorProd_coefficient
     {E n a b c : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c] [Nonempty (a ⊕ b)]
+    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c]
     {s : n → ℤˣ} (negativeRows : b → n) (positiveRows : c → a → n)
     (negativeExponent : InfinitePlace E → ℕ) (positiveExponent : InfinitePlace E → c → ℕ)
     (h_neg : ∀ i, s (negativeRows i) = -1) (h_pos : ∀ k i, s (positiveRows k i) = 1)

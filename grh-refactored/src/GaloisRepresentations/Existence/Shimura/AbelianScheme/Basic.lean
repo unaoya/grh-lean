@@ -4,6 +4,8 @@ public import GaloisRepresentations.Existence.General.Geometry.LineBundles
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
 public import GaloisRepresentations.Existence.General.Geometry.AdditiveSchemes
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Abelian schemes: base change, finite kernels and constant functions

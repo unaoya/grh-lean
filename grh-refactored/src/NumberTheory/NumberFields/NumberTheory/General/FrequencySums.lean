@@ -19,7 +19,7 @@ Notions from other files:
   (`PlaceEmbedding E`).
 -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
@@ -315,7 +315,7 @@ theorem sum_height_inv_cube_le [IsTotallyComplex E] (X : Finset E) :
 end NumberFields
 
 namespace NumberFields.Filling
-open MatrixAlgebra.Filling UnitaryGroups.Filling
+open MatrixAlgebra.Filling
 
 open AddSubgroup NumberField SemilocalField
 

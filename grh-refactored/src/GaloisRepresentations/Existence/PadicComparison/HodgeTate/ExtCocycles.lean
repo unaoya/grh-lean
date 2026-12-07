@@ -2,7 +2,8 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.Hodge.Site
 public import GaloisRepresentations.Existence.Cohomology.Hodge.ExtSigns
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Ext¹ classes of cocycles of functors, and contraction on exterior algebras

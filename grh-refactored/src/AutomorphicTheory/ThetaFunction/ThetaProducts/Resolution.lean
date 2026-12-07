@@ -17,7 +17,7 @@ integral series in the `y(μ_i z)`, for the parameter `y` of the elliptic curve 
 The following imported notions occur in the statements.
 
 * `Φ w` is the complex embedding of the CM type at the infinite place `w` of `E`.
-* `ιₚ` is a fixed embedding of `ℂ` into `ℂ_p`, and `valRingCp p` is the closed unit ball of `ℂ_p`.
+* `ιₚ` is a fixed embedding of `ℂ` into `ℂ_p`, and `PadicComplexInt p` is the closed unit ball of `ℂ_p`.
 * `C.multiSeriesRing μ` is the ring of power series with integral coefficients in the series
   `y(μ_i z)`, where `y` is the Taylor series of the parameter `C.translatedY` of the curve.
 
@@ -155,10 +155,10 @@ lemma IsIntegralAbove.norm_conj_le_one [PadicPlace p] {y : E} (hy : IsIntegralAb
 with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. Suppose the integral elements `ν j` of `ℂ_p`
 are the images of `Φ w (u j c)` under the embedding `ιₚ` of `ℂ`, and the integral vectors `μ j` are
 the coefficients `daggerForms u j` of the forms `u_j† z`, read in `ℂ_p` by `ιₚ`. Then
-`∑ m_j ν_j (μ_j z) = z_x` as power series over the valuation ring `valRingCp p` of `ℂ_p`. -/
+`∑ m_j ν_j (μ_j z) = z_x` as power series over the valuation ring `PadicComplexInt p` of `ℂ_p`. -/
 lemma IsResolution.sum_smul_linearSeries [PadicPlace p] [Fintype n] {u : J → n → E} {m : J → ℕ}
-    (hu : IsResolution u m) (x : InfinitePlace E × n) {ν : J → valRingCp p}
-    {μ : J → InfinitePlace E × n → valRingCp p}
+    (hu : IsResolution u m) (x : InfinitePlace E × n) {ν : J → PadicComplexInt p}
+    {μ : J → InfinitePlace E × n → PadicComplexInt p}
     (hν : ∀ j : J, (ν j : ℂ_[p]) = ιₚ (Φ x.1 (u j x.2)))
     (hμ : ∀ (j : J) (y : InfinitePlace E × n), (μ j y : ℂ_[p]) = daggerForms u j y) :
     ∑ j : J, (m j * ν j) • linearSeries (μ j) = MvPowerSeries.X x := by

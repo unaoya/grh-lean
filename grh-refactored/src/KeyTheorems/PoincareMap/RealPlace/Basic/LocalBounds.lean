@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.Abstract.SieveSystem
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # The local sieve bounds of a cut Bessel function
@@ -14,7 +15,7 @@ of normalized orbital integrals.
 Source: new. The local sieve bounds of a cut Bessel function, shown for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

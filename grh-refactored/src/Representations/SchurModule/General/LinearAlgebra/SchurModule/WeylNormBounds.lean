@@ -29,12 +29,14 @@ the Gram matrix of `κ` (`weylNormSq`) is at most `b`. -/
 def HasWeightNormSqLe (κ : Φ → ℕ → ℕ) (F : MatrixPoly (Σ _ : Φ, n) ℂ) (b : ℝ) : Prop :=
   ∃ ξ : WeylIndex n κ → ℂ, toPoly (fun _ : Φ ↦ n) κ ξ = F ∧ weylNormSq ξ ≤ b
 
+omit [DecidableEq n] in
 /-- A bound on the squared norm of a coordinate vector is nonnegative. -/
 lemma HasWeightNormSqLe.nonneg {κ : Φ → ℕ → ℕ} {F : MatrixPoly (Σ _ : Φ, n) ℂ} {b : ℝ}
     (hF : HasWeightNormSqLe κ F b) : 0 ≤ b := by
   obtain ⟨ξ, -, hξ_le⟩ := hF
   exact (weylNormSq_nonneg ξ).trans hξ_le
 
+omit [DecidableEq n] in
 lemma HasWeightNormSqLe.one :
     HasWeightNormSqLe (0 : Φ → ℕ → ℕ) (1 : MatrixPoly (Σ _ : Φ, n) ℂ) 1 := by
   -- The coordinate vector is evaluation at `0`; its polynomial is an empty product of minors.
@@ -43,6 +45,7 @@ lemma HasWeightNormSqLe.one :
   refine ⟨weylEval (fun _ ↦ n) 0 0, by rw [toPoly_weylEval, h_kernel], ?_⟩
   simp [weylNormSq, GL.star_weylEval, h_kernel]
 
+omit [DecidableEq n] in
 /-- If `F` is the polynomial of a vector of the Weyl module of weight `κ` with squared norm for the
 Gram matrix at most `b` (`HasWeightNormSqLe`), and likewise `G` for `κ'` and `c`, then `F * G` has
 weight `κ + κ'` and squared norm at most `b * c`. -/
@@ -67,6 +70,7 @@ def HasWeightNormSqLeIf (p : Prop) (κ : Φ → ℕ → ℕ) (F : MatrixPoly (Σ
     Prop :=
   ∃ ξ : WeylIndex n κ → ℂ, toPoly (fun _ : Φ ↦ n) κ ξ = F ∧ (p → weylNormSq ξ ≤ b)
 
+omit [DecidableEq n] in
 /-- `F` has weight `κ` and, under `p`, squared norm at most `b` exactly when it has weight `κ` and
 squared norm at most some `c` with `c ≤ b` under `p`. -/
 lemma hasWeightNormSqLeIf_iff {p : Prop} {κ : Φ → ℕ → ℕ} {F : MatrixPoly (Σ _ : Φ, n) ℂ}
@@ -75,6 +79,7 @@ lemma hasWeightNormSqLeIf_iff {p : Prop} {κ : Φ → ℕ → ℕ} {F : MatrixPo
   ⟨fun ⟨ξ, hξ, hξ_le⟩ ↦ ⟨weylNormSq ξ, ⟨ξ, hξ, le_rfl⟩, hξ_le⟩,
     fun ⟨_, ⟨ξ, hξ, hξ_le⟩, hc_le⟩ ↦ ⟨ξ, hξ, fun hp ↦ hξ_le.trans (hc_le hp)⟩⟩
 
+omit [DecidableEq n] in
 /-- If each `F i` has weight `κ i` and, under `p`, squared norm at most `b i`, then the product has
 weight `∑ κ i` and, under `p`, squared norm at most `∏ b i`. -/
 lemma HasWeightNormSqLeIf.prod {p : Prop} {ι : Type*} {s : Finset ι} {κ : ι → Φ → ℕ → ℕ}

@@ -10,7 +10,7 @@ Characterize rational points in a block embedding and show that the embedding ha
 and induces the topology on its domain.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

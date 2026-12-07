@@ -24,7 +24,7 @@ namespace ThetaLift
 
 /-- Evaluate the point indicator `Pi.single p 1` at `x.map ρ`. -/
 def reducedPointDatum {R R' m n : Type*} [CommRing R] [CommRing R'] [DecidableEq R']
-    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+    [Fintype m] [Fintype n]
     (ρ : R →+* R') (p : Matrix m n R') (x : Matrix m n R) : ℂ :=
   (show Matrix m n R' → ℂ from Pi.single p 1) (x.map ρ)
 
@@ -32,9 +32,10 @@ def reducedPointDatum {R R' m n : Type*} [CommRing R] [CommRing R'] [DecidableEq
 then `x` has a left inverse. -/
 lemma hasLeftInv_of_reducedPointDatum_ne_zero {R R' m n : Type*}
     [CommRing R] [CommRing R'] [DecidableEq R']
-    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+    [Fintype m] [Fintype n] [DecidableEq n]
     (ρ : R →+* R') [IsLocalHom ρ] {p x : Matrix m n R} (hp : HasLeftInv p)
     (hx : reducedPointDatum ρ (p.map ρ) x ≠ 0) : HasLeftInv x := by
+  classical
   obtain ⟨L, hL⟩ := hp
   have h_reduction : x.map ρ = p.map ρ := Pi.support_single_subset hx
   have h_map : (L * x).map ρ = 1 := by

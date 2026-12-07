@@ -9,7 +9,6 @@ public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
@@ -100,7 +99,7 @@ bound and the bounds for the three empty-row blocks, with sizes `4`, `4` and `2 
 The four blocks share the chosen places, and the degree couplings determine the local Taylor estimate. -/
 theorem mainPairTestCoefficientAtLevel_spec
     {P : Parameters} {s M k h R levelModulus pointUpper : ℕ} [NeZero M]
-    {I J : Type} [Fintype I] [Fintype J] [Nontrivial (InfinitePlace (P.E s))]
+    {I J : Type} [Fintype I] [Fintype J]
     {allowed : Set (FinPlace (P.E s))} {weightUpper : ℝ}
     {mainPair q₂ : ClassField.CriticalPair (P.E s) allowed pointUpper weightUpper}
     (h_main : mainPair.HasLiftRank (RankOneIndex mainPair.z)) (hq₂ : q₂.HasEmptyRow (Fin 4))

@@ -82,8 +82,8 @@ of `O`, and the residue field of `W` has `q = P ^ N` elements for the power `P =
 have `k` variables and degree `n` in each letter and are given by their coefficients, and
 `g ∈ GL_k(W)` acts on them by the matrix `ρ(g) = T.letterRep n g`. Let `0 < r ≤ k / 2`, `0 < θ ≤ 1`,
 `n ^ 4 ≤ q` and `(N k log q / θ) ^ 5 P ^ (3 r) ≤ n` (`h_large`). Let `b` be weights such that `ρ(g)`
-and `ρ(gᵀ)` are adjoint for `(h, h') ↦ h' ⬝ᵥ (b * h)`, with `b * b' = p ^ (N c₀)` for
-`c₀ = T.multinomialExponent k` (`hb`). Put `c = T.congruencePrecision k = 5 N c₀`, and let
+and `ρ(gᵀ)` are adjoint for `(h, h') ↦ h' ⬝ᵥ (b * h)` (`hb`). Put
+`c₀ = T.multinomialExponent k` and `c = T.congruencePrecision k = 5 N c₀`, and let
 `M = T.allEdgesForms k n r` be the module of forms that lie in the halfway lattices of all edges
 from a lattice. Then there are
 * a module `C` of forms that contains `M`,
@@ -96,7 +96,7 @@ from a lattice. Then there are
 The previous `edgeConditionData_spec` gave these congruence data with separate definitions
 for their witnesses. -/
 lemma exists_edgeConditionData (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
-    (h_large : T.IsLargeDegree k n r θ) {b b' : Exponents N k n → O} (hb : T.IsEdgePairing b b') :
+    (h_large : T.IsLargeDegree k n r θ) {b : Exponents N k n → O} (hb : T.IsEdgeAdjointWeight b) :
     ∃ (C : Submodule O (Exponents N k n → O))
       (S : Submodule (ResidueField O) (Exponents N k n → ResidueField O))
       (Av : Matrix (Exponents N k n) (Exponents N k n) O),
@@ -119,7 +119,7 @@ lemma exists_edgeConditionData (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
   have h_size := h_large.mul_degree_add_lt_P_pow T.card_isEven_add_self
   let Av := T.defectAverage a R T.card_isEven_add_self h_size c
   obtain ⟨h_mem : ∀ h : Exponents N k n → O, Av *ᵥ h ∈ C, h_pairing⟩ :=
-    T.defectAverage_spec hp ha T.card_isEven_add_self h_size hb.adjoint c
+    T.defectAverage_spec hp ha T.card_isEven_add_self h_size hb c
   have h_index : ((parahoric W (twoBlock k r)).index * finrank (ResidueField O) S : ℝ) ≤
       (1 + θ) * Fintype.card (Exponents N k n) := by
     have h_rank : 2 * (k + 1) ≤ defectThreshold k c :=

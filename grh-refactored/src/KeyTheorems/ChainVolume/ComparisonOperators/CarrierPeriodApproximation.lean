@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.ChainVolume.ComparisonOperators.CarrierBlockWeights
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Approximation of carrier periods by a fixed coefficient

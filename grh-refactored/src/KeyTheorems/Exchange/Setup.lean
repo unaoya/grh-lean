@@ -73,7 +73,7 @@ structure RankBoundsFromWeightAndSignature {n ι : Type*} [Fintype n] (signs : n
   rankUpper (τ : ι) : (card n : ℤ) ≤ 2 * μ τ + 2 * negCount signs
 
 /-- The signed and natural L-value products agree for the same places and a natural index. -/
-lemma exchangeLValueProd_nat {E : Type} [Field E] [CMType E] [WeilData E]
+lemma exchangeLValueProd_nat {E : Type} [Field E] [CMType E]
     {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ)
     {S : Set (FinPlace E)} (hS : (𝔠.ramifiedPlaces : Set (FinPlace E)) = S) (e : ℕ) :
     lValueProdInt 𝔠 e = lValueProd S 𝔠.character e := by

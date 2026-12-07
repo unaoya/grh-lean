@@ -2,7 +2,6 @@ module
 
 public import AutomorphicTheory.Weil.HeisenbergRepresentation.HeisenbergModel
 public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.FrameCoordinates
 public import Foundations.Analysis.General.Analysis.FourierCharacters
 

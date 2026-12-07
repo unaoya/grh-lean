@@ -22,7 +22,7 @@ namespace ThetaLift
 
 
 variable {R R' : Type*} [CommRing R] [CommRing R'] [DecidableEq R']
-  {ι : GridNode → Type*} [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)]
+  {ι : GridNode → Type*} [∀ p, Fintype (ι p)]
 
 /-- The indicator that every matrix in the column from `(a, b)` to `(a, m)` reduces to its
 specified reference matrix. For the first column with standard inclusions, this specializes to
@@ -60,6 +60,8 @@ def firstPointDatum {A : Bool → Type*} [∀ z, CommRing (A z)] [∀ z, Decidab
     (S : GridEdgeTuple R ι) : ℂ :=
   columnPointDatum (ρ false) false 0 0 m (reference false) S *
     columnPointDatum (ρ true) true 0 0 m (reference true) S
+
+variable [∀ p, DecidableEq (ι p)]
 
 /-- The first path point datum is fixed by a tuple action whose node matrices reduce to the identity
 and whose product of edge characters is one. -/

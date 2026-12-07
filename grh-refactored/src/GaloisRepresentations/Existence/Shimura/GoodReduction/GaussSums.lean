@@ -422,7 +422,7 @@ lemma isSelfAdjoint_quotMean_pow (c : R) {κ : R} [NeZero κ] (hκ : κ = c - st
   let b : Basis (Fin (finrank ℂ V)) ℂ V := finBasis ℂ V
   let e : (Fin (finrank ℂ V) → ℂ) ≃L[ℂ] V := b.equivFun.symm.toContinuousLinearEquiv
   let μ : Measure V := (normalizedVolume _).map e
-  have : DiscreteTopology L.toAddSubgroup := inferInstanceAs (DiscreteTopology L)
+  have : DiscreteTopology L.toAddSubgroup := ‹IsFullRankLattice L›.toDiscreteTopology
   have : IsFiniteMeasure (L.toAddSubgroup.quotMeasure μ) :=
     isFiniteMeasure_addOrbitMeasure μ isCocompact_of_isFullRankLattice
   -- `M a` is the matrix of the form `(x, y) ↦ B x (a y)` in the basis `b`.
@@ -465,8 +465,11 @@ lemma isSelfAdjoint_quotMean_pow (c : R) {κ : R} [NeZero κ] (hκ : κ = c - st
       (h.isAppellHumbert.poincareSeries (F (star c) x) (F c x)) :=
     h.hasSum_poincareSeries_mulKernel hκ x
   -- Unfold: the mean of a sum over `L` is the integral over `V` divided by the covolume.
-  rw [quotMean_tsum_eq_integral _ μ (integrable_finsetSum _ fun _ _ ↦ h_intg ..)
-    (by simpa using h.isContPeriodic_poincareSeries c 0) h_sum]
+  have h_periodic := h.isContPeriodic_poincareSeries c (0 : V)
+  simp only [add_zero] at h_periodic
+  have h_integrable : Integrable (fun x ↦ ∑ z : h.MulKernel κ, g α z.out * g c (x + z.out)) μ :=
+    integrable_finsetSum _ fun z _ ↦ h_intg z.out (g α z.out)
+  rw [quotMean_tsum_eq_integral L.toAddSubgroup μ h_integrable h_periodic h_sum]
   have h_sum_real :
       (∑ z : h.MulKernel κ, conj (g α z.out)) ^ 4 = (∑ z : h.MulKernel κ, g α z.out) ^ 4 :=
     -- on `κ⁻¹ L` the factor `g α` depends only on the class modulo `L`

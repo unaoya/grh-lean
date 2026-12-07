@@ -74,9 +74,10 @@ lemma isCompact_residueClass (g : Aˣ) (x₀ : κ → A) : IsCompact (residueCla
 
 variable [Fintype κ]
 
+omit [Fintype κ] in
 /-- For a finite index type `κ`, the lattice `g L` is open, where `L = R^κ` and `R = P.integers` is
 the ring of integers of the finite place `A`. -/
-lemma isOpen_latticeMultiple (g : Aˣ) : IsOpen (latticeMultiple κ g : Set (κ → A)) := by
+lemma isOpen_latticeMultiple [Finite κ] (g : Aˣ) : IsOpen (latticeMultiple κ g : Set (κ → A)) := by
   have h_factor : IsOpen {x : A | g⁻¹.val * x ∈ P.integers} :=
     isOpen_O.preimage (continuous_const_mul _)
   rw [coe_latticeMultiple]
@@ -89,9 +90,10 @@ lemma volume_latticeMultiple (g : Aˣ) :
   rw [coe_latticeMultiple, volume_pi_pi, volume_setOf_mul_mem, modulus_inv, inv_inv,
     Finset.prod_const, Finset.card_univ]
 
+omit [Fintype κ] in
 /-- The class `x₀ + g L` of a vector `x₀` modulo `g L`, `L` the lattice of integral vectors, is
 open when the index type is finite. -/
-lemma isOpen_residueClass (g : Aˣ) (x₀ : κ → A) : IsOpen (residueClass g x₀) :=
+lemma isOpen_residueClass [Finite κ] (g : Aˣ) (x₀ : κ → A) : IsOpen (residueClass g x₀) :=
   (isOpen_latticeMultiple g).preimage (continuous_sub_right x₀)
 
 /-- For a unit `g` of the finite place `A` and the lattice `L` of integral vectors, each class

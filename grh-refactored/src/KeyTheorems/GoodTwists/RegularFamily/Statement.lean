@@ -11,7 +11,7 @@ public import NumberTheory.ProductFormula.PrimePadicIso
 Denominator and inverse-ratio bounds control the twists used in the determinant comparison.
 -/
 
-open ClassField NumberFields PadicHodge ProductFormula ThetaLift UnitaryGroups Weil
+open ClassField NumberFields ProductFormula ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

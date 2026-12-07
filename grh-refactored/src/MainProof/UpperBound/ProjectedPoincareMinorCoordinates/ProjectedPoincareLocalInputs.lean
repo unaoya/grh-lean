@@ -119,14 +119,10 @@ invariance for the single lifts, and preserves the composite lift on each source
 lemma expandedChainDatum_spec
     {ϑ : ClassField.TameChar D.E (D.M * D.N)}
     {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
-    (h_coeff : IsAdmissibleCoeffs
-      (Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)) ∩
-        Seesaw.translationsSupportedOn D.X {w : FinPlace D.E | ↑(D.M * ϑ.normQ) ∈ w.asIdeal})
-      ϑ.normQ 1 (ϑ.Q = ∅) bound Ψ)
-    (h_glued : IsPairedTensorInvariant (D.liftKernel ϑ) (D.ϱ + 1)
-      (Seesaw.gluedScaledVacuumTensorSum (fun j ↦ stdSpace D.E (D.X j))
-        (Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
-        (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ)) :
+    (h_datum : Seesaw.IsAdmissibleGluedChainCoeffs (fun j ↦ stdSpace D.E (D.X j))
+      (D.liftKernel ϑ) (Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
+      (P.vacuumScale D.towerExp) (D.ϱ + 1) D.M ϑ.normQ (star (D.piM : 𝔸f D.E))
+      (ϑ.Q = ∅) bound Ψ) :
     IsAdmissibleCoeffs
       (Seesaw.weightedChainTranslations D.X (ϑ.normQ * D.N) (star (D.piM : 𝔸f D.E)))
       ϑ.normQ 1 (ϑ.Q = ∅) (bound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m)) (expandChain Ψ) ∧
@@ -136,12 +132,13 @@ lemma expandedChainDatum_spec
         ThetaLift.restrictWeightedChainSum (D.liftKernel ϑ) (expandChain Ψ) D.translateDatum D.m
           D.SourceForm D.restrictToY φ := by
   classical
+  have h_coeff := h_datum.1
   have h_mod := D.N_modEq_one_conductor
   have h_split : IsSplitLevel D.piNPlaces D.N :=
     isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
   obtain ⟨h_expanded_coeff, h_inv, h_lift⟩ :=
     Seesaw.expandGluedChainDatum_spec_of_support_and_rank (D.liftKernel ϑ) h_split
-      middleRank_le_terminalRank natCast_M_notMem_of_N_mem ϑ.coprime.coprime_mul_left h_coeff h_glued
+      middleRank_le_terminalRank natCast_M_notMem_of_N_mem ϑ.coprime.coprime_mul_left h_datum
   refine ⟨⟨h_expanded_coeff.support_subset, h_expanded_coeff.integral, ?_⟩, ?_, fun φ ↦ ?_⟩
   · intro hp σ
     have h_bound : 0 ≤ bound :=

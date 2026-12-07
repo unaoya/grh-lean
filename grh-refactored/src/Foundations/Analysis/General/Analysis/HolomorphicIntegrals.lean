@@ -137,11 +137,11 @@ variable {E F K : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimen
   {p : E} [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace K] [CompactSpace K]
   {f : E → K → ℂ}
 
-/-- Let μ be a finite Borel measure on a compact R₁ space K. The strong integral of the evaluation
+/-- Let μ be a finite Borel measure on a compact space K. The strong integral of the evaluation
 functionals `evalCLM ℂ k : g ↦ g k` (see `Analysis.strongIntegral`) sends a continuous f : K → ℂ to
 ∫ f dμ. -/
 lemma strongIntegral_eval {mK : MeasurableSpace K} [BorelSpace K] (μ : Measure K)
-    [IsFiniteMeasure μ] [R1Space K] (f : C(K, ℂ)) :
+    [IsFiniteMeasure μ] (f : C(K, ℂ)) :
     strongIntegral μ (evalCLM ℂ) f = ∫ k : K, f k ∂μ :=
   strongIntegral_apply μ (evalCLM ℂ) (fun g ↦ (g.memLp μ ℂ).integrable le_rfl) f
 
@@ -153,11 +153,11 @@ def DiscreteSeries.IsAnalyticFamily (f : E → K → ℂ) (a : E) : Prop :=
 
 open MatrixAlgebra.DiscreteSeries in
 omit [FiniteDimensional ℂ E] in
-/-- Let E be a complex normed space, K a compact R₁ space and μ a finite Borel
+/-- Let E be a complex normed space, K a compact space and μ a finite Borel
 measure on K. If x ↦ f(x, ·) is analytic at p ∈ E as a map to C(K, ℂ) (`IsAnalyticFamily f p`), then
 its integral against μ is an analytic function of x at p. -/
 lemma DiscreteSeries.IsAnalyticFamily.analyticAt_integral {mK : MeasurableSpace K} [BorelSpace K]
-    (μ : Measure K) [IsFiniteMeasure μ] [R1Space K] (hf : IsAnalyticFamily f p) :
+    (μ : Measure K) [IsFiniteMeasure μ] (hf : IsAnalyticFamily f p) :
     AnalyticAt ℂ (fun x : E ↦ ∫ k : K, f x k ∂μ) p := by
   obtain ⟨g, hg, h_eq⟩ := hf
   -- The integral is the continuous functional `strongIntegral μ (evalCLM ℂ)` applied to `g`.

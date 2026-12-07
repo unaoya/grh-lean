@@ -1,5 +1,6 @@
 module
 
+public import MainProof.UpperBound.ShortProjectedPoincareSpan.Bounds
 import MainProof.Data.PoincareMap
 
 import MainProof.Data.LevelsAndForms
@@ -8,8 +9,12 @@ public import MainProof.Data.LevelsAndForms
 public import MainProof.Data.HermitianSpaces
 import MainProof.Data.ThetaLifts
 import MainProof.Data.CriticalPairs
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossSums
+import MainProof.Data.PrimeLosses.PrimeKinds
 import MainProof.Data.PrimeLosses
+import MainProof.Data.PrimeLosses.PrimeLossSums
 public import MainProof.Data.PoincareMap
 import MainProof.MainInequality.SourceForms
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -117,7 +122,7 @@ public import Foundations.Analysis.General.Analysis.WeightedFloor
 import Foundations.Analysis.General.Analysis.WeightedFloor
 public import NumberTheory.ProductFormula.TwistedLattice.ShortFamilyEstimates
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
@@ -163,19 +168,20 @@ Notions from other files:
 ## The inputs
 
 * Theorem A: (a) `span_setOf_normSqAt_projectedPoincare_le_eq_top` (size) and
-  (b) `exists_targetMinorCoordinates_projectedPoincare` (minor norms and source colength).
+  (b) `exists_targetMinorCoordinates_projectedPoincare_le` (minor norm bounds).
 * The target dimension is nonzero by `AdmissibleData.finrank_targetForm_ne_zero`.
 * `AdmissibleData.exists_independent_short_projectedPoincare_translates` applies the
-  translate bound to the scaled Poincaré map. It supplies `n` independent short images,
-  with `dim - n ≤ 4 / D.b ^ 2 * dim`.
+  translate bound to the scaled Poincaré map. It supplies `n` independent short images and bounds
+  `dim - n` by the near-isometry loss plus the source codimension for each translate.
+  The main inequality bounds this deficit by `4 / D.b ^ 2 * dim`.
 * Theorem C gives the normalized chain volume reciprocal and the auxiliary forms.
-  `mul_totalRemainder_le_of_short_target_family` specializes the short-family
-  bound for twisted lattices to the target forms.
+  `mul_totalRemainder_le_of_short_target_family_stageSum` applies the target covolume bound
+  to the short family supplied by Theorems A and B.
 
 ## What cancels, and where
 
 * The main amount, between the upper and the lower bound:
-  `TwistedLattice.mul_remainder_le_of_short_family`.
+  `AdmissibleData.mul_totalRemainder_le_of_short_target_family_stageSum`.
 * The gains `∑ gain_p log p` in the size of the chain, against the integral gains subtracted from
   the signed index. The difference is paid by the prime loss and rounding bounds.
 * The constant `c₁ = (LegendrePrimeSum.logDerivMean d 1 1).re`, between the period and the expected value
@@ -196,7 +202,7 @@ The terms in the final comparison are:
 | Contribution | Bound or expression |
 |--------------|---------------------|
 | Short-form size | `B + D.compositeLiftLogError + log D.projectedPoincareClassFactor` |
-| Unrounded minus rounded gains | `2 * (gainSum - roundedGainSum)` |
+| Unrounded minus rounded gains | `2 * (D.gainSum - D.roundedGainSum)` |
 | Finite-place index per target dimension | `2 * translateFactor * D.errorUnit` |
 | Normalized volume per target dimension | `D.f * D.a * D.logB ^ 4 + D.b` |
 | Auxiliary completion per target dimension | `D.b` |
@@ -248,9 +254,6 @@ theorem AdmissibleData.star_inequality {P : Parameters} (D : AdmissibleData P) :
   let spanError := D.poincareSpanningError
   let translateFactor : ℝ := 5 / 2 * (1 + log (16 * spanError)⁻¹)
   have : Fintype D.chosenGL := .ofFinite D.chosenGL
-  let gainPrimes : Finset ℕ := D.smallNonsplitPrimes ∪ {D.N}
-  let gainSum : ℝ := ∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p
-  let roundedGainSum : ℝ := ∑ p ∈ gainPrimes, (D.gainExponent p : ℝ) * log p
   let B : ℝ := log D.shortSpanningThreshold
   let logClassFactor : ℝ := log D.projectedPoincareClassFactor
   let shortLengthError : ℝ := B + D.compositeLiftLogError + logClassFactor
@@ -263,7 +266,7 @@ theorem AdmissibleData.star_inequality {P : Parameters} (D : AdmissibleData P) :
   have h_span : span ℂ short = ⊤ := by
     simpa only [short] using
       D.span_setOf_normSqAt_projectedPoincare_le_eq_top h_scale B hB.ge
-  obtain ⟨translateSet, n, y, ht_card, h_indep, h_few, hy⟩ :=
+  obtain ⟨translateSet, n, y, ht_card, h_indep, h_deficit, hy⟩ :=
     D.exists_independent_short_projectedPoincare_translates scale h_span
   have hn_le : (n : ℝ) ≤ D.targetDim := by simpa using h_indep.fintype_card_le_finrank
   have hy_short (i : Fin n) (σ : ℂ ≃+* ℂ) : D.targetTwistedLattice.normSqAt (y i) σ ≤ exp (D.shortProjectedLiftLogNormSqBound B) := by
@@ -274,63 +277,61 @@ theorem AdmissibleData.star_inequality {P : Parameters} (D : AdmissibleData P) :
     rw [h_norm, ← hφ_eq]
     exact hφ_short g σ
   -- Bound the p-adic minor by p ^ e(p) and its logarithmic sum by −n * roundedGainSum + dim * indexPerDim.
-  obtain ⟨κ, coords, h_colength, h_minors⟩ :=
-    D.exists_targetMinorCoordinates_projectedPoincare h_scale translateSet (y := y)
+  obtain ⟨coords, h_minors⟩ :=
+    D.exists_targetMinorCoordinates_projectedPoincare_le h_scale translateSet (y := y)
       (fun ι i ↦ by
         obtain ⟨g, hg, φ, ⟨hφ_int, -⟩, hφ_eq⟩ := hy i
         exact ⟨g, hg, φ, D.integralRamified_subset_integralRamifiedAt ι hφ_int, hφ_eq⟩)
   let e (p : ℕ) : ℝ :=
     #translateSet * (finrank ℂ D.SourceForm * D.allowedLoss p) - n * (D.gainExponent p : ℝ)
-  have he (ι : PrimePadicIso) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) (hϑ : Nat.Coprime ι.prime ϑ.normQ) :
-      (coordinateMinorNorm ι ((coords ϑ ι.prime).comp (D.targetTwistedLattice.lift ϑ)) y : ℝ) ≤
-        ((ι.prime : ℕ) : ℝ) ^ e ι.prime := by
-    refine (h_minors ι ϑ hϑ).2.trans
-      (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast ι.prime.prop.one_le) ?_)
-    dsimp only [e]
-    apply sub_le_sub_right
-    rw [mul_comm (finrank ℂ D.SourceForm : ℝ)]
-    exact mul_le_mul_of_nonneg_left (h_colength ι.prime) (Nat.cast_nonneg _)
-  have he_sum (U : Finset ℕ) (hU : ∀ p ∈ U, p.Prime) (h_sub : gainPrimes ⊆ U) :
-      ∑ p ∈ U, e p * log p ≤ -(n * roundedGainSum) + D.targetDim * indexPerDim := by
-    simpa only [e, roundedGainSum, gainPrimes, indexPerDim, translateFactor, mul_assoc] using
+  have he_sum (U : Finset ℕ) (hU : ∀ p ∈ U, p.Prime) (h_sub : D.gainPrimes ⊆ U) :
+      ∑ p ∈ U, e p * log p ≤ -(n * D.roundedGainSum) + D.targetDim * indexPerDim := by
+    simpa only [e, indexPerDim, translateFactor, mul_assoc] using
       (D.sum_projectedPoincareMinorExponent_mul_log_le (n := n)
         (mul_nonneg (Nat.cast_nonneg #translateSet) (Nat.cast_nonneg (finrank ℂ D.SourceForm)))
         ht_card hU h_sub)
   -- The product formula gives n * m * totalRemainder ≤ lengthAndIndex + the volume and completion costs.
-  have h_remainder := mul_totalRemainder_le_of_short_target_family
-    (G := gainSum) (Ghat := roundedGainSum) (ε := shortLengthError) (δ := D.targetDim * indexPerDim)
+  have h_remainder := mul_totalRemainder_le_of_short_target_family_stageSum
+    (G := D.gainSum) (Ghat := D.roundedGainSum) (ε := shortLengthError) (δ := D.targetDim * indexPerDim)
     D.finrank_targetForm_ne_zero h_indep
-    (by simpa only [shortProjectedLiftLogNormSqBound, shortLengthError, gainSum, logClassFactor, add_assoc]
-      using hy_short) gainPrimes
+    (by simpa only [shortProjectedLiftLogNormSqBound, shortLengthError, logClassFactor, add_assoc]
+      using hy_short) D.gainPrimes
     (fun p hp ↦ Nat.prime_of_mem_filter_prime_union_singleton D.N_prime hp) coords
-    (fun ι ϑ hϑ ↦ (h_minors ι ϑ hϑ).1) he
-    he_sum
+    (fun ι ϑ hϑ ↦ (h_minors ι ϑ hϑ).1)
+    (fun ι ϑ hϑ ↦ (h_minors ι ϑ hϑ).2) he_sum
   -- Use dim / n ≤ 2 and the log budgets to bound m * totalRemainder by f * a * logB ^ 5.
+  have h_proportion : 0 ≤ (D.f : ℝ) / (D.N - 1) :=
+    div_nonneg (Nat.cast_nonneg _) (sub_nonneg.2 (Nat.one_le_cast.2 D.N_prime.one_le))
+  have h_few := h_deficit.trans (mul_le_mul_of_nonneg_right
+    (BesselSeriesData.sixteen_mul_add_mul_le_four_div_sq D.filling.thousand_le_b
+      (BesselSeriesData.spanningError_le_inv_eight_mul_sq _ D.filling.thousand_le_b)
+      h_proportion D.f_div_N_sub_one_le D.spanningTranslateFactor_le_logBudget)
+    D.targetDim.cast_nonneg)
   obtain ⟨hn_pos, h_ratio⟩ := ProductFormula.card_pos_and_dim_div_card_le_two_of_sub_le_half
     h_dim_pos (h_few.trans (mul_le_mul_of_nonneg_right D.shortFamilyDeficitFraction_le_half
       D.targetDim.cast_nonneg))
   have h_volume := mul_le_mul_of_nonneg_left D.normalizedVolumeLogCost_le D.targetDim.cast_nonneg
   have h_completion := D.auxiliaryCompletionLogCost_le hn_le h_few
   have hn_real : 0 < (n : ℝ) := Nat.cast_pos.2 hn_pos
-  let lengthAndIndex := n * shortLengthError + 2 * n * (gainSum - roundedGainSum) +
+  let lengthAndIndex := n * shortLengthError + 2 * n * (D.gainSum - D.roundedGainSum) +
     2 * (D.targetDim * indexPerDim)
   calc
     D.m * D.totalRemainder = (n * (D.m * D.totalRemainder)) / n := by field_simp [hn_real.ne']
     _ ≤ (lengthAndIndex +
-        D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound) +
+        D.targetDim * (D.chainLiftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound) +
         ((D.targetDim : ℝ) - n) * (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b +
           ThetaLift.auxiliaryScalarInverseNormSqLogBound D.m D.t D.x₁)) / n :=
       div_le_div_of_nonneg_right h_remainder hn_real.le
     _ ≤ (lengthAndIndex + D.targetDim * (D.f * D.a * D.logB ^ 4 + D.b) + D.targetDim * D.b) / n :=
       div_le_div_of_nonneg_right (add_le_add (add_le_add le_rfl h_volume) h_completion) hn_real.le
-    _ = shortLengthError + 2 * (gainSum - roundedGainSum) +
+    _ = shortLengthError + 2 * (D.gainSum - D.roundedGainSum) +
         ((D.targetDim : ℝ) / n) * (2 * indexPerDim + (D.f * D.a * D.logB ^ 4 + D.b) + D.b) := by
       dsimp only [lengthAndIndex]
       field_simp [hn_real.ne']
       ring
     _ ≤ D.f * D.a * D.logB ^ 5 := by
       simpa only [AdmissibleData.shortLengthGainLogCost, ProductFormula.shortLengthGainLogCost,
-        shortLengthError, B, logClassFactor, gainSum, roundedGainSum, gainPrimes] using
+        shortLengthError, B, logClassFactor] using
         D.shortFamilyLogCost_le h_ratio
 
 end

@@ -1,6 +1,10 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Divisibility.PrimeKindPartition
+import MainProof.Data.PrimeLosses.PrimeKinds
 import MainProof.Data.PrimeLosses
+import MainProof.Data.PrimeLosses.PrimeLossEstimates
+import MainProof.Data.PrimeLosses.PrimeLossSums
 import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 public import MainProof.Data.ThetaLifts
 import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.PrimeLosses
@@ -15,7 +19,10 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import AutomorphicTheory.ThetaLift.UpperRow.TranslationSupport
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossEstimates
+public import MainProof.Data.PrimeLosses.PrimeLossSums
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.MarkedPlaces
 public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
@@ -103,7 +110,7 @@ private lemma sum_lastEntry_eq_sum_star_of_mem_mark {P : Parameters} {D : Admiss
     have h_sum := Parameters.sum_weighted_inducedPlace_eq_sum_star_of_inert_of_subset_image
       (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp)))
       h_exc.chiK_eq_neg_one h_exc.odd_o₀ D.aPlaces
-      (fun τ hτ ↦ by simpa [aPlaces] using hτ)
+      (fun τ hτ ↦ by simpa [AdmissibleData.TowerRanks.aPlaces] using hτ)
       ((singleton_subset_iff.2 hl).trans h_geometry.subset_image)
       (D.liftWeight (j + 1)) (D.offWeight + (j + 1) * D.gap + D.halfGap) D.bPlaces
       (fun τ hτ ↦ D.placeClass_of_mem_bPlaces τ hτ)
@@ -132,14 +139,15 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
     [hp : Fact p.Prime] [PadicPlace p]
     {ϑ : ClassField.TameChar D.E (D.M * D.N)} {Ψ : D.Translations →₀ ℂ}
     (hQ : p.Coprime ϑ.normQ)
-    (h_mem : p ∈ D.smallNonsplitPrimes) (h_exc : D.IsExceptional p)
+    (h : IsExceptionalSmallPrime D.smallNonsplitPrimes D.IsExceptional p)
     (h_support : ∀ x ∈ Ψ.support, x ∈ Seesaw.weightedChainTranslations D.X (ϑ.normQ * D.N)
       (star (D.piM : 𝔸f D.E)))
     (h_chain : IsIntegralWeightedChain (p := p) (D.liftKernel ϑ) D.m Ψ D.translateDatum)
-    {φ : D.SourceForm} (hφ : φ ∈ D.exceptionalSourceModule p h_mem h_exc) :
+    {φ : D.SourceForm} (hφ : φ ∈ D.exceptionalSourceModule p h.1 h.2) :
     GaugeLe 1 (p ^ (D.exceptionalPrimeLoss p - D.gain p))
       (ThetaLift.weightedChainSum (D.liftKernel ϑ) Ψ D.translateDatum D.m φ.val) := by
   classical
+  obtain ⟨h_mem, h_exc⟩ := h
   let columns := D.liftColumnCounts
   let kernel := D.liftKernel ϑ
   let expanded := Ψ
@@ -188,7 +196,7 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
         ∑ l ∈ Λ.attach, (D.heckeScalingExponent l.val : ℝ) := by
     rw [h_set, card_X, Λ.sum_attach (fun l ↦ (D.heckeScalingExponent l : ℝ))]
     have h_rank : 1 < D.n (j + 1) := by
-      rw [n_apply]
+      rw [AdmissibleData.TowerRanks.n_apply]
       exact (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k).trans_le
         (le_columnStageRank D.k D.t (j + 1))
     exact sum_heightOneColumns_columnCountsAt_filterPreimage D.k D.t D.gap D.a
@@ -227,12 +235,11 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
     (HasLogBound.pos D).ne' h_small (by positivity) h_ne
     (Parameters.collisionSum_eq_zero_of_inert_and_conjugate_cover
       D.a D.aPlaces Λ h_exc.1 h_cover.mem_or_star_mem) D.diagramWeightBounds_for_chainGauge h_moved_gauge
-      (fun v hv ↦ gaugeLe_expandedChain_of_smallNonsplit hQ h_small h_support h_chain hv)
+      (fun v hv ↦ gaugeLe_expandedChain_of_smallNonsplit hQ h_mem h_support h_chain hv)
     (mul_collisionSum_le_collisionExponent (D := D)) φ hφ).rpow_mono ?_
-  rw [D.exceptionalPrimeLoss_eq_of_inert h_exc.1 (inferInstance : PadicPlace p)]
+  rw [D.exceptionalPrimeLoss_eq_diagram_neighbor_add_colength_of_inert h_exc.1
+    (inferInstance : PadicPlace p)]
   apply sub_le_sub_right
-  apply add_le_add le_rfl
-  unfold fullMarkLoss markedLiftLoss
-  exact le_add_of_nonneg_right (by unfold Finset.markedColengthLoss; positivity)
+  exact le_add_of_nonneg_right (by unfold markedColengthLoss Finset.markedColengthLoss; positivity)
 
 end AdmissibleData

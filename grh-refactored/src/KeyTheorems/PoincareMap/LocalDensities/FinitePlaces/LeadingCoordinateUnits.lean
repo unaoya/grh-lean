@@ -61,7 +61,7 @@ noncomputable def leadingCoordinateUnit {κ : Type} [Fintype κ] [DecidableEq κ
   .mkOfMulEqOne (b.val i i) (b⁻¹.val i i) (blockTriangular_mul_entry_inv_eq_one b wt i hb hi)
 
 lemma IntegralPlace.leadingCoordinateUnit_spec {n κ : Type} [Fintype n] [Fintype κ]
-    [DecidableEq n] [DecidableEq κ] {X : Matrix n κ A} (wt : κ → ℕ) (i : κ)
+    [DecidableEq κ] {X : Matrix n κ A} (wt : κ → ℕ) (i : κ)
     (hi : ∀ l : κ, wt l = wt i → l = i) (b : GL κ A) (hb_tri : b.val.BlockTriangular wt)
     (hXb : IsIntMatrix integers (X * b.val)) {L : Matrix κ n A}
     (hL : IsIntMatrix integers L) (hLXb : L * (X * b.val) = 1) (t : A) :

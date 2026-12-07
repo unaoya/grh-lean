@@ -99,10 +99,10 @@ lemma Cohomology.isReal_comp_algebraMap {j : Ω →+* ℂ} (hj : ∀ x : Ω, j (
   simp [← hj, ← star_def]
 
 variable (Γ) in
-/-- If the number field `K` has a real place `w`, some `c` in `Γ` acts on the field `Ω` (`NumberFields.Ω`,
+/-- If the field `K` has a real place `w`, some `c` in `Γ` acts on the field `Ω` (`NumberFields.Ω`,
 the algebraic closure of `ℚ`) as complex conjugation (`NumberFields.IsComplexConj`: under some embedding
 `j : Ω →+* ℂ`, `j (c • x)` is the complex conjugate of `j x`). -/
-lemma exists_isComplexConj [NumberField K] {w : InfinitePlace K} (hw : w.IsReal) :
+lemma exists_isComplexConj {w : InfinitePlace K} (hw : w.IsReal) :
     ∃ c : Γ, IsComplexConj c := by
   -- An extension `j` of the real embedding to `Ω` and its conjugate agree on `K`, so they differ
   -- by an element `c` of `Γ`.
@@ -219,7 +219,7 @@ attribute [local instance low] Fintype.ofFinite
 
 /-- Let ψ and finitely many c_i be homomorphisms from a monoid to ℂ, with ψ(x) = 1 whenever no
 c_i(x) is −1. Then ψ times the product of some of the c_i is trivial. -/
-lemma ClassField.exists_mul_prod_eq_one {G ι : Type*} [Monoid G] [Fintype ι] (ψ : G →* ℂ) (c : ι → G →* ℂ)
+lemma ClassField.exists_mul_prod_eq_one {G ι : Type*} [Monoid G] [Finite ι] (ψ : G →* ℂ) (c : ι → G →* ℂ)
     (h : ∀ x : G, (∀ i : ι, c i x ≠ -1) → ψ x = 1) :
     ∃ T : Finset ι, ψ * T.prod c = 1 := by
   classical

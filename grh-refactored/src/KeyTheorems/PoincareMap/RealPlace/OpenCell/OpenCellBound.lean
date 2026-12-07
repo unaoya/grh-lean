@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.OpenCellKernelAveraging
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Bounds near a point of Ω and the open cell bound for a Bessel system
@@ -47,7 +48,7 @@ Source: undetermined.
 See `BesselPoincare.LocalBesselSystems` for related work.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

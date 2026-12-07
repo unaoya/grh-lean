@@ -1,8 +1,8 @@
 module
 
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.TensorModel
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 public import Foundations.LinearAlgebra.General.MatrixMinors.MinorProducts
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 section TensorModel
 
@@ -36,7 +36,7 @@ end Action
 section Embedding
 
 variable {Φ R : Type} [CommRing R] {n : Φ → Type} [∀ τ : Φ, Fintype (n τ)] {κ : Φ → ℕ → ℕ}
-  [Fintype Φ] [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)]
+  [Fintype Φ]
 
 variable (R n κ) in
 /-- The module `nablaFamily R n κ` of Borel semi-invariants is the span of the products of minors
@@ -44,6 +44,7 @@ variable (R n κ) in
 lemma span_fillingPoly :
     Submodule.span R (Set.range fun T : ColumnFilling n κ ↦ fillingPoly R T) =
       nablaFamily R n κ := by
+  classical
   apply le_antisymm
   · exact Submodule.span_le.2 <| Set.range_subset_iff.2 fun T ↦
       prod_tableauPoly_mem_nabla (T := fillingRows T)

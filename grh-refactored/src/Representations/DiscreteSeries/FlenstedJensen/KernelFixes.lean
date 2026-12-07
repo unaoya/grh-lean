@@ -47,7 +47,7 @@ Known; see `Representations.DiscreteSeries.Rigidity.HighestVectorsAndFiltration`
 sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

@@ -29,7 +29,7 @@ lemma f_mem_Icc : D.f ∈ Icc (D.m ^ 22) D.q₁ := by
   · calc D.m ^ 22 = 2 ^ D.towerExp := D.m_pow_eq_two_pow_towerExp
       _ ≤ towerDeg D.towerExp := Nat.le_mul_of_pos_left _ (by positivity)
       _ ≤ towerDeg D.towerExp * P.q₀.totient := Nat.le_mul_of_pos_right _ (NeZero.pos _)
-  · rw [q₁, Parameters.q₁, mul_comm P.q₀]
+  · rw [AdmissibleData.TowerRanks.q₁, Parameters.q₁, mul_comm P.q₀]
     exact Nat.mul_le_mul_left _ (Nat.totient_le _)
 
 end AdmissibleData

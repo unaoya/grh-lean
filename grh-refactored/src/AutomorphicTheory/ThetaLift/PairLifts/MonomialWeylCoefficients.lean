@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.ThetaLift.DescentPair.CharacterPairLift
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Integral Weyl coefficients of monomials
@@ -24,7 +26,7 @@ linear combination in that basis.
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -47,10 +49,11 @@ are semi-invariant of this weight under the Borel subgroup acting on columns has
 is semi-invariant, then `toPoly` sends the vector of its coefficients in the basis polynomials to
 the monomial times `hookNumber κ (rankAt n) / δ!`. -/
 private lemma ThetaLift.toPoly_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ] {n : Φ → Type}
-    [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] {κ : Φ → ℕ → ℕ}
+    [∀ τ : Φ, Fintype (n τ)] {κ : Φ → ℕ → ℕ}
     {δ : (Σ τ : Φ, n τ) × ℕ →₀ ℕ} (hδ : monomial δ (1 : ℂ) ∈ nablaFamily ℂ n κ) :
     toPoly n κ (Int.cast ∘ (·.coeff δ) ∘ nablaBasis ℤ n κ) =
       ((hookNumber κ (rankAt n) : ℂ) / δ.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) • monomial δ (1 : ℂ) := by
+  classical
   obtain ⟨ξ, hξ⟩ : ∃ ξ : WeylIndexFamily n κ → ℂ, toPoly n κ ξ = monomial δ 1 := range_toPoly.ge hδ
   rw [← hξ, ← map_smul]
   congr 1
@@ -68,11 +71,12 @@ entry at `i` is the coefficient of that monomial in the basis polynomial `nablaB
 product of minors. -/
 private lemma ThetaLift.schur_mulVec_coeff_nablaBasis
     {Φ : Type} [Fintype Φ] [DecidableEq Φ] {n : Φ → Type}
-    [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] {κ : Φ → ℕ → ℕ}
+    [∀ τ : Φ, Fintype (n τ)] {κ : Φ → ℕ → ℕ}
     {δ : (Σ τ : Φ, n τ) × ℕ →₀ ℕ} {R : Type} [Field R] [CharZero R]
     {g : (τ : Φ) → Matrix (n τ) (n τ) R}
     (hg : rowSubst (fun τ : Φ ↦ (g τ)ᵀ) (monomial δ 1) = monomial δ (1 : R)) :
     schur κ g *ᵥ ((·.coeff δ) ∘ nablaBasis R n κ) = (·.coeff δ) ∘ nablaBasis R n κ := by
+  classical
   ext i
   have pairing : fockPairing R (monomial δ 1) (rowSubst g (nablaBasis R n κ i)) =
       fockPairing R (monomial δ 1) (nablaBasis R n κ i) := by
@@ -107,7 +111,7 @@ open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- At index `i`, take the coefficient of `δ = embedExponentInFirstColumn e α` in the
 integral basis polynomial `nablaBasis ℤ … i`. -/
 noncomputable def ThetaLift.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
+    [Fintype n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
     (α : InfinitePlace E × Fin r × Unit →₀ ℕ) :
     WeylIndex n (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus) → ℤ :=
   (·.coeff (ThetaLift.Rows.embedExponentInFirstColumn e α)) ∘

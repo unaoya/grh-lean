@@ -155,10 +155,13 @@ theorem MatrixAlgebra.exists_polar {ε : n → ℤˣ} (g : USign ε) :
     mem_U.2 (by simp [z_pos.inv.isHermitian.eq, g_adj, mul_assoc])
   exact ⟨⟨g * z⁻¹, k_mem⟩, z, z_pos, by simp, Set.mem_range_self _⟩
 
+omit [DecidableEq n] [Fintype n] in
+open scoped Classical in
 /-- The accretive matrices, those with `z + zᴴ` positive definite, form a neighbourhood of each
 accretive matrix `z`. -/
-theorem Matrix.IsAccretive.setOf_mem_nhds {z : Matrix n n ℂ} (hz : z.IsAccretive) :
+theorem Matrix.IsAccretive.setOf_mem_nhds [Finite n] {z : Matrix n n ℂ} (hz : z.IsAccretive) :
     {y : Matrix n n ℂ | y.IsAccretive} ∈ nhds z := by
+  let : Fintype n := Fintype.ofFinite n
   -- `y` is accretive exactly when the real spectrum of `y + star y` lies in the open set
   -- `(0, ∞)`, and the spectrum is upper hemicontinuous.
   have h_spec : UpperHemicontinuous fun y : Matrix n n ℂ ↦ spectrum ℝ (y + star y) :=

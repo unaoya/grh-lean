@@ -1,5 +1,7 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import GaloisRepresentations.PadicHodge.Kisin.Modules
 public import NumberTheory.NumberFields.ClassField.Places.TameInertia
 
@@ -195,7 +197,8 @@ lemma ramificationRoot_integral {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ : Pa
 
 /-- The root `ϖ` of `ϖ ^ e = p`, viewed as an element of the ring of integers. -/
 noncomputable def integralRamificationRoot {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ : PadicAlgCl p}
-    (hϖ : ϖ ^ e = p) : OC := ⟨ϖ, by simpa using ramificationRoot_integral he hϖ⟩
+    (hϖ : ϖ ^ e = p) : OC :=
+  ⟨ϖ, PadicComplexInt.mem_iff_norm_le_one.mpr (by simpa using ramificationRoot_integral he hϖ)⟩
 
 /-- The integral root has value `ϖ` and its `e`-th power equals `p`. -/
 lemma integralRamificationRoot_spec {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ : PadicAlgCl p}

@@ -1,8 +1,8 @@
 module
 
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower
 public import Representations.SchurModule.YoungDiagram.General.ColumnCounts
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-! # Box counts for Weyl tableaux -/
 

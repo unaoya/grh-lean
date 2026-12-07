@@ -63,7 +63,7 @@ The source and partner degrees satisfy `α + β ≤ ell`, with `η = ell - (α +
 At each place the valuation of the loss product bounds the factorial splitting loss
 plus the degree excess weighted by `gammaPrime d p` and the partner minimum weighted by
 `piPrimeValuation d p`, after deducting `j τ`. -/
-def FitsSmallPrimeCouplings {Φ : Type} [Fintype Φ] [DecidableEq Φ]
+def FitsSmallPrimeCouplings {Φ : Type}
     (d p h : ℕ) [Fact d.Prime] (pr : ℕ → Equiv.Perm Φ) (W : Φ → ℕ) (ell : Φ × Unit →₀ ℕ)
     (T : Finset Φ) (e j : Φ → ℕ) : Prop :=
   (∀ τ ∈ T, e τ ∈ positivePartnerExponents d p ∧ j τ = ell (τ, ()) / p ^ e τ) ∧
@@ -82,7 +82,7 @@ def FitsSmallPrimeCouplings {Φ : Type} [Fintype Φ] [DecidableEq Φ]
 
 /-- At least one linear form of the resolution has unit coefficients at all places. -/
 def HasUnitResolutionForm {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
-    {J : Type} [Fintype J] (w : J → P.E s) : Prop :=
+    {J : Type} (w : J → P.E s) : Prop :=
   ∃ i : J, ∀ u : P.Φ s × Unit, ‖(P.resolutionForms s w i u : ℂ_[p])‖ = 1
 
 /-- The cutoff `k` is at least `P.d`. Each inert prime above `k` has the prescribed degree

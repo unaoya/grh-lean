@@ -4,6 +4,9 @@ public import GaloisRepresentations.Existence.General.Geometry.GeometricPoints
 public import GaloisRepresentations.Existence.Shimura.AbelianScheme.ThetaGroup
 public import GaloisRepresentations.Existence.Shimura.ThetaNormality.NormalGeneration
 public import GaloisRepresentations.Existence.Shimura.Uniformisation.HolomorphicFamilies
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Uniformisations over an arc: theta coordinates, Weil pairing and extension of maps
@@ -486,7 +489,8 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
   have hA : IsSeparatingFamily (atGeneric u.expMap) :=
     isSeparatingFamily_atGeneric_of_surjective u.surjective
   -- `Γ → A` is proper and its image holds the dense points `atGeneric u.expMap z`
-  have h_surj : AlgebraicGeometry.Surjective (p ≫ π.left) := hA.2.surjective _ P (by grind)
+  have h_surj : AlgebraicGeometry.Surjective (p ≫ π.left) :=
+    hA.2.surjective _ P fun z ↦ by rw [← assoc, hP, ← hπ]
   -- a coordinate `i₀` of `M` whose theta function does not vanish at `0`
   obtain ⟨i₀, hi₀⟩ := (hf.hasFieldCoords 0).exists_ne_zero
   have hf_ne : (fun z : V ↦ f z i₀) ≠ 0 := ne_of_apply_ne (fun g ↦ g 0) hi₀
@@ -561,8 +565,9 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
   obtain ⟨e, he, heM⟩ :=
     hA.exists_map_of_coords (ProjSpace.isLinearSystem_hyperplaneBundle.pull W) hM h_lifts
       hf.hasFieldCoords
-  exact ⟨e, fun z ↦ bijective_restrict_genericPt.injective (he z), by rw [heM, hW_cls],
-    hA.hom_ext (by grind)⟩
+  refine ⟨e, fun z ↦ bijective_restrict_genericPt.injective (he z), by rw [heM, hW_cls],
+    hA.hom_ext fun z ↦ ?_⟩
+  rw [← assoc, he z, assoc, h_lift z, comp_id]
 
 /-- Let `u` uniformise the abelian scheme `A` over `O`, and let `N` be a projective embedding of `A`
 with theta coordinates of type `(B, χ)` along `u`, where `B` is positive. Let `n` be a unit of `O`

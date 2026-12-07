@@ -29,6 +29,11 @@ def CyclotomicTower.Parameters.IsSparse (P : Parameters) (s L : ℕ) (T : Finset
     ¬∃ σ ∈ T, ∃ τ ∈ T, ∃ ρ ∈ T, ∃ ε ε' : ℤˣ,
       (φ (τ / σ)).val = (ε : ℤ) * ℓ ^ i ∧ (φ (ρ / σ)).val = (ε' : ℤ) * ℓ ^ j
 
+/-- The weight at a place is `b` on the selected places and `x b / x₁` elsewhere. -/
+def CyclotomicTower.Parameters.placeWeight (P : Parameters) {s : ℕ}
+    (T : Finset (P.Φ s)) (x x₁ b : ℕ) (τ : P.Φ s) : ℕ :=
+  if τ ∈ T then b else x * b / x₁
+
 /-- The logarithm of `N₋ = κ̄ ^ m (M rd_E / 2π) ^ (m - 1) b ^ (-15 / 2)`, the lower end of the
 range for the level. Here `κ̄` is the geometric mean of the weights `κ τ` over the infinite
 places `τ` of `E = P.E s`, `rd_E` is the root discriminant of `E`, and `logB = log b`. -/

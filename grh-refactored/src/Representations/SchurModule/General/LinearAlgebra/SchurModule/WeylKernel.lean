@@ -1,6 +1,9 @@
 module
 
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.TensorModel
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 /-!
 # The Weyl kernel and its Gram matrix: the hook number bound, positivity, Schur's lemma
@@ -171,6 +174,7 @@ open MatrixAlgebra.GL
 `(a, b)` entry `y((τ, a), e τ b)`: the columns of block `τ` numbered below `|n τ|`. -/
 def squarePart (τ : Φ) : Matrix (n τ) (n τ) R := of fun a b : n τ ↦ y (⟨τ, a⟩, e τ b)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Every evaluation vector `ev_y` is the image of the evaluation vector at the permutation array
 of `e` under the Schur matrix of the square part `SchurModule.GL.squarePart e y` of `y`. -/
 lemma schur_squarePart_mulVec :
@@ -185,6 +189,7 @@ lemma schur_squarePart_mulVec :
       schur_mulVec_weylEval (FitsRanks.refl (κ := κ)) (squarePart e y) w
   have h_agree (τ : Φ) (i : n τ) (k : ℕ) (hk : k < rankAt n τ) :
       ∑ a : n τ, squarePart e y τ i a * w (⟨τ, a⟩, k) = y (⟨τ, i⟩, k) := by
+    classical
     lift k to Fin (rankAt n τ) using hk
     simp [squarePart, w, permArray, Fin.val_inj, ← eq_symm_apply]
   rw [h_frame]
@@ -192,6 +197,7 @@ lemma schur_squarePart_mulVec :
   simp (disch := omega) only [weylEval, nablaBasis, tableauPoly, minor, map_prod, RingHom.map_det,
     RingHom.mapMatrix_apply, Matrix.map, of_apply, eval_X, Function.comp_apply, h_agree]
 
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Two linear maps `L`, `L'` into a free module over a domain are equal if they agree on the
 evaluation vectors `weylEval n κ y`. It is enough to take the arrays `y` whose entries lie in an
 infinite set `s` and at which `detPow R n d`, the product of the powers `d τ` of the determinants
@@ -201,6 +207,7 @@ lemma ext_weylEval [IsDomain R] {M : Type*} [AddCommGroup M] [Module R M] [Modul
     (h_agree : ∀ y : (Σ τ : Φ, n τ) × ℕ → R, (∀ p : (Σ τ : Φ, n τ) × ℕ, y p ∈ s) →
       eval y (detPow R n d) ≠ 0 → L (weylEval n κ y) = L' (weylEval n κ y))
     (hs_infinite : s.Infinite) : L = L' := by
+  classical
   -- As `M` is free, it suffices to compare `ℓ (L eᵢ)` and `ℓ (L' eᵢ)` for linear forms `ℓ`.
   ext i
   refine eval_apply_injective R (LinearMap.ext fun ℓ ↦ ?_)
@@ -246,7 +253,7 @@ lemma weylKernel_symm :
 
 end
 
-omit [∀ τ : Φ, DecidableEq (n τ)] in
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Multiplying `y` on the right by the upper triangular part of `b` scales the kernel `K(·, y)`
 by `∏ b(τ, i, i) ^ λ(τ, i)`, with `λ = MatrixAlgebra.diagramWeight (rankAt n) κ`. -/
 lemma weylKernel_borelMul (b : Φ × ℕ × ℕ → R) :
@@ -266,6 +273,7 @@ lemma weylKernel_borelMul (b : Φ × ℕ × ℕ → R) :
   simp only [MvPolynomial.aeval_eq_eval, h_C_borelMul] at h_semi
   simpa [K, ← C_mul', map_finsuppProd, weylKernel_symm (R := R), comp_def] using h_semi
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For a vector ξ of the Weyl module over a commutative ring `R` and an array `y` over `R`, the
 value at `y` of the polynomial `toPoly n κ ξ = Σ_i (Gξ)_i b_i` equals ev_yᵀ G ξ. Here the b_i are
 the basis products of minors `nablaBasis`, indexed by `WeylIndexFamily n κ`, and
@@ -275,6 +283,7 @@ coefficients of the generic kernel in the products b_i(x) b_j(y), mapped into `R
 lemma eval_toPoly : MvPolynomial.eval y (toPoly n κ ξ) = weylEval n κ y ⬝ᵥ weylGramOver *ᵥ ξ := by
   simp [toPoly, mul_comm, linearCombination_apply, dotProduct, weylEval]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 lemma nablaCombination_weylGramOver_mulVec :
     nablaCombination κ (weylGramOver *ᵥ ξ) = toPoly n κ ξ := rfl
 
@@ -287,6 +296,7 @@ lemma diagramWeight_eq_succ_add (τ : Φ) (i : ℕ) :
       diagramWeight N κ (τ, i + 1) + if i + 1 < N τ then κ τ (i + 1) else 0 := by
   grind [diagramWeight_apply, =_ Ico_add_one_left_eq_Ioo, sum_eq_sum_Ico_succ_bot, Ico_eq_empty]
 
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The kernel `weylKernel n κ y` is the polynomial f(yᵀx) in x, with f the product of leading
 minors; here y is the permutation array of `e` (entry 1 at row (τ,a), column `e τ a`, else 0). If
 `g τ a b = 0` whenever `e τ a < e τ b`, substituting x ↦ g x in the kernel (`rowSubst g`) scales it
@@ -295,6 +305,7 @@ lemma rowSubst_weylKernel_permArray (hg_tri : ∀ τ : Φ, (g τ)ᵀ.BlockTriang
     rowSubst g (weylKernel n κ (permArray fun (τ : Φ) (i : n τ) ↦ (e τ i : ℕ))) =
       (∏ τ : Φ, ∏ a : n τ, g τ a a ^ diagramWeight (rankAt n) κ (τ, e τ a)) •
         weylKernel n κ (permArray fun (τ : Φ) (i : n τ) ↦ (e τ i : ℕ)) := by
+  classical
   -- Substituting `g` multiplies the array on the right by the triangular array `t` of the entries
   -- of `g` in the numbering `e`; by `weylKernel_borelMul` this scales the kernel by a monomial in
   -- the diagonal entries. In the product defining `t` the condition selects at most one factor.
@@ -325,6 +336,7 @@ end «GL»
 
 /-! ### The kernel formula -/
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The polynomial attached by the Gram matrix to the evaluation vector ev_y is the kernel x ↦
 f(yᵀx), f the highest weight product of leading minors. -/
 @[simp]
@@ -354,6 +366,7 @@ lemma toPoly_weylEval : toPoly n κ (weylEval n κ y) = weylKernel n κ y := by
   simp [← hK_at_y, hc_at_y, toPoly, linearCombination_apply]
 
 open MatrixAlgebra.GL in
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The Gram matrix `SchurModule.weylGram` does not depend on the labelling of the places: for a bijection
 `p` from `Φ` to `Ψ`, the Gram matrix of `(n, κ)` is that of the data transported to `Ψ`, with rows
 and columns reindexed along `p`. -/
@@ -362,6 +375,7 @@ lemma GL.weylGram_eq_submatrix {Ψ : Type} [Fintype Ψ] [DecidableEq Ψ] (κ : �
       (weylGram (fun σ : Ψ ↦ n (p.symm σ)) fun σ : Ψ ↦ κ (p.symm σ)).submatrix
         (p.piCongrLeft' fun τ : Φ ↦ BasisTableau (n τ) (rankAt n τ) (κ τ))
         (p.piCongrLeft' fun τ : Φ ↦ BasisTableau (n τ) (rankAt n τ) (κ τ)) := by
+  classical
   -- Compare the two matrices on the vectors `weylEval n κ y`, through the injective
   -- `nablaCombination κ`. For `Φ` this gives the kernel at `y` (`toPoly_weylEval`); for `Ψ` the
   -- same after renaming the variables.
@@ -373,6 +387,7 @@ lemma GL.weylGram_eq_submatrix {Ψ : Type} [Fintype Ψ] [DecidableEq Ψ] (κ : �
     linearCombination_apply, mulVec, dotProduct, weylEval, RingHom.map_det] using
     congrArg (rename (R := ℤ) e) (toPoly_weylEval (y ∘ e)).symm
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 @[simp]
 lemma map_toPoly : MvPolynomial.map φ (toPoly n κ ξ) = toPoly n κ (φ ∘ ξ) := by
   simp [toPoly, ← C_mul', linearCombination_apply, mulVec, dotProduct]
@@ -398,12 +413,14 @@ lemma weylKernel_eq_sum_fillingPoly (y : (Σ τ : Φ, n τ) × ℕ → R) :
   refine sum_congr rfl fun T _ ↦ ?_
   simp [prod_smul, fillingPoly, tableauPoly, m, fillingRows, comp_def]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Let F = `fillingMatrix n κ` be the integral matrix of the embedding of the Weyl module into
 tensors, whose row `T` holds the coordinates of the product of minors of `T` in the standard basis.
 Then FᵀF = `weylGram n κ`: the Gram matrix is that of the form on tensors for which the basis
 tensors are orthonormal, restricted to the Weyl module. -/
 lemma fillingMatrix_transpose_mul_self :
     (fillingMatrix n κ)ᵀ * fillingMatrix n κ = weylGram n κ := by
+  classical
   -- Compare the polynomials of both matrices applied to an evaluation vector: each is the kernel.
   refine toLin'.injective
     (ext_weylEval 0 (fun y _ _ ↦ nablaCombination_injective ?_) Set.infinite_univ)
@@ -414,6 +431,7 @@ lemma fillingMatrix_transpose_mul_self :
     ← fillingMatrixOver_int, nablaCombination_transpose_mulVec]
   simp only [fillingMatrixOver_mulVec_weylEval]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The Gram matrix `weylGramOver` over `R`, which is the integer matrix `SchurModule.weylGram` mapped into
 `R`, equals FᵀF. Here F = `fillingMatrixOver R n κ` is the integer matrix `fillingMatrix` mapped
 into `R`. Thus the Gram matrix is that of the form restricted from tensors. -/
@@ -423,24 +441,28 @@ lemma weylGramOver_eq_transpose_mul :
   rw [weylGramOver, ← fillingMatrix_transpose_mul_self]
   exact Matrix.map_mul (f := Int.castRingHom R)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The polynomial of a vector is the pairing of its tensor with the tensor of the variables. -/
 lemma toPoly_eq_sum_fillingPoly (ξ : WeylIndexFamily n κ → R) :
     toPoly n κ ξ = ∑ T : ColumnFilling n κ, (fillingMatrixOver R n κ *ᵥ ξ) T • fillingPoly R T := by
   rw [← nablaCombination_weylGramOver_mulVec, weylGramOver_eq_transpose_mul, ← mulVec_mulVec,
     nablaCombination_transpose_mulVec]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The integer Gram matrix `weylGram n κ` is symmetric. Its entries are the chosen coefficients of
 the generic kernel `weylKernel n κ` in the products b_i(x) b_j(y) of the basis minor products
 b = `nablaBasis`, indexed by `WeylIndexFamily n κ`. -/
 lemma weylGram_isSymm : (weylGram n κ).IsSymm := by
   rw [← fillingMatrix_transpose_mul_self, IsSymm, transpose_mul, transpose_transpose]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The Gram matrix `weylGram n κ` of the Weyl module, indexed by `WeylIndexFamily n κ` and with
 entries mapped into `ℂ` (`weylGramOver`), is positive definite. It is the Gram matrix of the
 restriction to the Weyl module of the form on tensors for which the standard basis tensors are
 orthonormal (see `fillingMatrix_transpose_mul_self`). -/
 lemma weylGramOver_posDef :
     (weylGramOver : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ) ℂ).PosDef := by
+  classical
   -- The form is restricted from tensors along a real matrix `F` with a left inverse.
   let F : Matrix (ColumnFilling n κ) (WeylIndexFamily n κ) ℂ := fillingMatrixOver ℂ n κ
   let Q := fillingMatrixLeftInverse (n := n) (κ := κ)
@@ -453,6 +475,7 @@ lemma weylGramOver_posDef :
   rw [weylGramOver_eq_transpose_mul, h_real]
   exact PosDef.conjTranspose_mul_self F h_inj
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For a family `g` of square matrices `g τ`, let `G = weylGramOver` be the integer Gram matrix
 `SchurModule.weylGram` for rows `n` and column counts `κ`, mapped into `R` and indexed by
 `WeylIndexFamily n κ`. Let `schur κ g` be the Schur matrix S_κ(g) of `g` acting on the Weyl module.
@@ -474,6 +497,7 @@ lemma weylGramOver_mul_schur :
 /-! ### Schur matrices and substitution -/
 
 open MatrixAlgebra.GL in
+omit [∀ τ : Φ, DecidableEq (n' τ)] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- If the ranks fit `κ`, then `c ᵥ* S_κ(z) = x` if and only if the substitution `y ↦ z y` sends
 `Σ_i c_i b'_i` to `(Σ_j x_j b_j) · ∏_τ det(y_τ)^{d_τ}`, with `d = MatrixAlgebra.schurDetExp n n' κ`. -/
 lemma GL.vecMul_schur_eq_iff (h_fits : FitsRanks n n' κ) (z : ∀ τ : Φ, Matrix (n' τ) (n τ) R)
@@ -487,6 +511,7 @@ lemma GL.vecMul_schur_eq_iff (h_fits : FitsRanks n n' κ) (z : ∀ τ : Φ, Matr
   -- The determinant factor cancels, and `nablaCombination κ` is injective.
   rw [h_subst, isRegular_detPow.right.eq_iff, nablaCombination_injective.eq_iff]
 
+omit [∀ τ : Φ, DecidableEq (n' τ)] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Let `R` be a domain of characteristic zero, and assume `FitsRanks n n' κ`: at each place τ,
 |n_τ| ≤ |n'_τ| and `κ τ h = 0` for |n_τ| < h < |n'_τ|. For a family `z τ` of `n' τ × n τ` matrices
 and a Weyl module vector ξ, the polynomial `toPoly n' κ` of S_κ(z)ξ, where S_κ(z) = `schur κ z` is
@@ -499,6 +524,7 @@ lemma toPoly_schur (h_fits : FitsRanks n n' κ) [IsDomain R] [CharZero R]
     (z : (τ : Φ) → Matrix (n' τ) (n τ) R) (ξ : WeylIndexFamily n κ → R) :
     toPoly n' κ (schur κ z *ᵥ ξ) =
       rowSubst (fun τ : Φ ↦ (z τ)ᵀ) (toPoly n κ ξ * detPow R n (schurDetExp n n' κ)) := by
+  classical
   -- Both sides are linear in `ξ`, so by `ext_weylEval` take `ξ = ev_y` with `D y ≠ 0`, and multiply
   -- by `D y`: the left side becomes the kernel at `z y`, that is `highestPoly` of rank `n'` at
   -- `yᵀ zᵀ x`.
@@ -531,9 +557,11 @@ lemma toPoly_schur (h_fits : FitsRanks n n' κ) [IsDomain R] [CharZero R]
 
 variable [IsDomain R] [CharZero R]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Over a domain of characteristic zero, the map sending a coordinate vector ξ to the
 polynomial ∑ (Gξ)_i b_i, G the Gram matrix, is injective. -/
 lemma toPoly_injective : Function.Injective (toPoly (R := R) n κ) := by
+  classical
   -- The integer `det G` is not zero, since `G` is positive definite over `ℂ`.
   have h_int : (weylGram n κ).det ≠ 0 := by
     simpa [weylGramOver, ← Int.cast_det] using (weylGramOver_posDef (n := n) (κ := κ)).det_pos.ne'
@@ -543,14 +571,16 @@ lemma toPoly_injective : Function.Injective (toPoly (R := R) n κ) := by
     eq_zero_of_mulVec_eq_zero h_det (nablaCombination_injective ?_)
   rw [nablaCombination_weylGramOver_mulVec, hξ, map_zero]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Let `toPoly n κ` be the map on the Weyl module `WeylIndexFamily n κ → ℂ` sending ξ to Σ_i (Gξ)_i
 b_i. Here G is the Gram matrix `weylGramOver` (the integer matrix `SchurModule.weylGram` mapped into ℂ), and
 b_i = `nablaBasis ℂ n κ i` are the basis minor products. Over ℂ, its range is exactly the module
 `SchurModule.nablaFamily ℂ n κ` of Borel semi-invariant polynomials of the weight given by κ. -/
-lemma range_toPoly : (toPoly n κ).range = nablaFamily ℂ n κ :=
+lemma range_toPoly : (toPoly n κ).range = nablaFamily ℂ n κ := by
+  classical
   -- The Gram matrix is invertible, so the range is that of `nablaCombination κ`, the span of the
   -- basis.
-  ((toLinearEquiv' _ weylGramOver_posDef.isUnit.invertible).range_comp _).trans
+  exact ((toLinearEquiv' _ weylGramOver_posDef.isUnit.invertible).range_comp _).trans
     range_nablaCombination
 
 end SchurModule
@@ -585,13 +615,15 @@ lemma GL.analyticOnNhd_evalMatrix {P : MvPolynomial ((τ : Φ) × n τ × n τ) 
   .eval_linearMap ⟨⟨_, by tauto⟩, by tauto⟩ P
 
 open MatrixAlgebra.GL in
+omit [Fintype Φ] in
 /-- The unitary group is Zariski dense. Let P be a complex polynomial in the entries of a family
 of square matrices `g τ`, and write `evalMatrix g P` for its value at `g`. If P vanishes at every
 family of unitary matrices (`(g τ)ᴴ * g τ = 1` for all τ), then it vanishes at every family x. -/
-lemma GL.zariski_dense_unitary (x : (τ : Φ) → Matrix (n τ) (n τ) ℂ)
+lemma GL.zariski_dense_unitary [Finite Φ] (x : (τ : Φ) → Matrix (n τ) (n τ) ℂ)
     (P : MvPolynomial ((τ : Φ) × n τ × n τ) ℂ)
     (hP : ∀ g : ∀ τ : Φ, Matrix (n τ) (n τ) ℂ, (∀ τ : Φ, (g τ)ᴴ * g τ = 1) → evalMatrix g P = 0) :
     evalMatrix x P = 0 := by
+  let _ : Fintype Φ := Fintype.ofFinite Φ
   -- `P` is entire and `exp` is a submersion at `0`, so it is enough that `P` vanish at each
   -- `exp y`.
   -- The entire function `s ↦ P (exp (I • (s • -ℜ y + ℑ y)))` vanishes for real `s`, where the

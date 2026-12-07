@@ -112,9 +112,11 @@ lemma isHaarMeasure_map_besselProdEquiv :
 
 /-- The groups `R(F_∞)` and `R(𝔸_fin)` of real and finite points of the Bessel subgroup `R` are
 unimodular: their left Haar measures are right invariant. -/
-theorem isMulRightInvariant_haar_besselReal_besselFin [Fintype X] :
+theorem isMulRightInvariant_haar_besselReal_besselFin :
     (haar : Measure Y.besselReal).IsMulRightInvariant ∧
     (haar : Measure Y.besselFin).IsMulRightInvariant := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- The group `R(𝔸)` is unimodular and is the product of the two groups.
   let ν : Measure Y.besselGroup := (haar.prod haar).map Y.besselProdEquiv
   have : ν.IsHaarMeasure := Y.isHaarMeasure_map_besselProdEquiv

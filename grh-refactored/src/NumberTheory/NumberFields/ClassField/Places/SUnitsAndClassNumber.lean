@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
 public import NumberTheory.NumberFields.General.NumberTheory.ImaginaryQuadraticField
 public import NumberTheory.NumberFields.ClassField.Places.Ideles
 

@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.EdgePairs.DoubleUnfoldingCoefficients
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
 
 /-!
 # Bessel coefficients of integrated data

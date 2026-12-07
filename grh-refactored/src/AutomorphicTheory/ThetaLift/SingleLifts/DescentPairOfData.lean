@@ -108,7 +108,7 @@ lemma _root_.DiscreteSeries.doubledHCParameterWithInsertedBlock_sub_offset
 /-- The positive columns vanish at heights `i > a` and the reflected negative columns
 vanish at heights `i < a + t` when the stem is separated from the inserted block. -/
 private lemma columnCounts_vanish_outside_insertedBlock
-    [WeilData E] [DecidableEq n] (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
+    (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
     (h_card : card n = card m + t) (ha : 0 < a)
     (h_far : ∀ q, if q < a then (t : ℤ) / 2 < ς q - O.weight τ
       else ς q - O.weight τ < -((t : ℤ) / 2))
@@ -133,7 +133,7 @@ private lemma columnCounts_vanish_outside_insertedBlock
 /-- The inserted parameter satisfies `L p = L (p + 1) + 2 * O.columnCount τ (p + 1) + 2`
 at adjacent entries, with `L = doubledHCParameterWithInsertedBlock (card m) a t (O.weight τ) ς`. -/
 private lemma doubledHCParameterWithInsertedBlock_step
-    [WeilData E] [DecidableEq n] (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
+    (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
     (h_card : card n = card m + t) (ha : a ∈ Ioc 0 (card m)) (h_odd : Odd t)
     (h_anti : StrictAnti ς)
     (h_far : ∀ q, if q < a then (t : ℤ) / 2 < ς q - O.weight τ
@@ -203,7 +203,7 @@ private lemma doubledHCParameterWithInsertedBlock_step
 /-- `hcParameter O.columnCount O.detExp (card n) τ p` equals the doubled stem parameter
 with the block of length `t` inserted at `a`, in the standard normalization of `O`. -/
 lemma hcParameter_eq_doubledHCParameterWithInsertedBlock
-    [WeilData E] [DecidableEq n] (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
+    (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
     (h_rank : card n = card m + t ∧ a ∈ Ioc 0 (card m) ∧ Odd t)
     (h_anti : StrictAnti ς)
     (h_far : ∀ q, if q < a then (t : ℤ) / 2 < ς q - O.weight τ
@@ -241,7 +241,7 @@ lemma hcParameter_eq_doubledHCParameterWithInsertedBlock
 those of the doubled stem `2 * ς` with a block of length `t` centred at `O.weight τ`
 inserted after the first `a` entries. -/
 lemma shiftedHCParameter_eq_insertBlockEntry
-    [WeilData E] [DecidableEq n] (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
+    (O : DescentPair E m n) (τ : InfinitePlace E) (a t : ℕ) (ς : ℕ → ℤ)
     (h_rank : card n = card m + t ∧ a ∈ Ioc 0 (card m) ∧ Odd t)
     (h_anti : StrictAnti ς)
     (h_far : ∀ q, if q < a then (t : ℤ) / 2 < ς q - O.weight τ
@@ -295,7 +295,7 @@ lemma hasBlockEntriesAndSigns_stem
 /-- The shifted target parameter of a descent pair with one block inserted has the entries
 and signs of the stem together with that block. -/
 lemma hasBlockEntriesAndSigns_insertedBlock
-    {ι : Type} [DecidableEq ι] [WeilData E] [DecidableEq n]
+    {ι : Type} [DecidableEq ι]
     (O : DescentPair E m n) (τ : InfinitePlace E)
     (a : ℕ) (ς : ℕ → ℤ) (X : CentreSystem ι) (c : ι) (u : ℤ)
     (h_centre : X.centres = {c} ∧ X.centre c = O.weight τ)
@@ -357,7 +357,7 @@ lemma negCount_signs_of_interval (O : DescentPair E m n) (number : m ≃ Fin (ca
 /-- Inserting a single, separated down block with the descent character's weight gives
 the block rule for the two doubled parameters. -/
 lemma isBlockRule_paramV_of_downCentre
-    {ι : Type} [DecidableEq ι] [WeilData E] [DecidableEq n] (O : DescentPair E m n)
+    {ι : Type} (O : DescentPair E m n)
     (τ : InfinitePlace E) (number : m ≃ Fin (card m)) (a : ℕ) (ς : ℕ → ℤ)
     (C : CentreSystem ι) (c : ι) (h : ℕ)
     (h_single : C.centres = {c}) (h_down : C.isUp c = false) (h_value : C.centre c = O.weight τ)
@@ -374,6 +374,7 @@ lemma isBlockRule_paramV_of_downCentre
     (h_gap : gapThreshold (m ⊕ n) 0 ≤ h) :
     IsBlockRule (negCount O.signs : ℤ) ((card n / 2 : ℕ) + O.weight τ)
       (toHCParam O.signs (paramWAt number ς)) (toHCParam 1 (O.paramV τ)) := by
+  classical
   let u : ℤ := (negCount O.signs : ℤ) - O.weight τ - (card m / 2 : ℕ)
   have h_away (p : ℕ) : if p < a then O.weight τ < ς p else ς p < O.weight τ := by
     have h_p := h_side p
@@ -463,7 +464,7 @@ lemma fitsParams_of_intervalNumbering
 /-- A separated descent centre gives the correspondence of the doubled parameters.
 The signs and the numbering within each sign are determined by the cut `a`. -/
 lemma fitsParams_of_descentCentres
-    [WeilData E] [DecidableEq n] (O : DescentPair E m n) (number : m ≃ Fin (card m))
+    (O : DescentPair E m n) (number : m ≃ Fin (card m))
     (a t j gap : ℕ) (ς : InfinitePlace E → ℕ → ℤ) (weight : InfinitePlace E → ℕ → ℕ)
     (hj : 1 ≤ j) (h_cut : a ∈ Ioc 0 (card m)) (h_card : card n = card m + t)
     (h_odd : Odd (card m)) (ht : Odd t) (h_gap : gapThreshold (m ⊕ n) 0 ≤ gap)

@@ -37,7 +37,7 @@ Known result: there are finitely many lattices between two given ones, and a lat
 by its local components. Source: O'Meara, Introduction to Quadratic Forms, §81.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -198,11 +198,13 @@ supported on `Q` and its conjugate such that `R x J°` meets `T` whenever the `R
 bounded (`HasBoundedOrbit`: some point of it has a graded lattice whose intersection with `X^⊥`
 satisfies the bounds given by `q` and `k`; graded means that it contains the part in each grade of
 each of its vectors). -/
-lemma exists_finite_representatives [Fintype X] [HasPrimitiveRoot5040 E] (q : (𝔸f E)ˣ) (k : ℕ)
+lemma exists_finite_representatives [HasPrimitiveRoot5040 E] (q : (𝔸f E)ˣ) (k : ℕ)
     {Q : Set (FinPlace E)} (hq : ∀ w : FinPlace E, w ∉ Q → v (q.val w) = 1) :
     ∃ T : Set (Gf E ι), T.Finite ∧ T ⊆ Gf.supportedOn ι Q ∧
       ∀ x : Gf E ι, Y.HasBoundedOrbit q.val k x →
         ∃ r ∈ Y.besselFin, r * x ∈ T * (stdLevel E ι : Set (Gf E ι)) := by
+  let _ : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- Take one point for each `Λ'⁻` and keep its components at `Q ∪ Q̄`. Lattices with the same
   -- `Λ'⁻` are translates of each other by the unitary group of `X`, which lies in `R`.
   let B : Set (Gf E ι) := {x : Gf E ι | Y.HasLatticeBounds q.val k x}

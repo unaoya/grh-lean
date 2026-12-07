@@ -1,5 +1,6 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
 public import GaloisRepresentations.PadicHodge.Crystalline.Basic
 public import NumberTheory.NumberFields.ClassField.Places.TameInertia
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups

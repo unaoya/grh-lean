@@ -2,6 +2,9 @@ module
 
 public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 public import AutomorphicTheory.Weil.Construction.FiniteMultiplier
+public import AutomorphicTheory.Weil.Construction.FiniteHeisenbergVacuum
+public import AutomorphicTheory.Weil.Construction.SaturatingMatrices
+public import AutomorphicTheory.Weil.Construction.FiniteGeneralLinearMultiplier
 public import AutomorphicTheory.Weil.HeisenbergRepresentation.WeilOperators
 
 /-!
@@ -43,6 +46,89 @@ open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields Un
 
 
 noncomputable section
+
+/-!
+## A sign from a real sum of roots of unity over orbits of order four
+
+`Weil.eq_one_of_apply_apply_eq_neg` determines a sign from a Gauss-type sum by a congruence modulo
+`4`.
+-/
+
+section GaussSumSign
+
+open Finset IsPrimitiveRoot
+
+/-- Let `X` be a finite abelian group without `2`-torsion and `f : X → X` a map with
+`f (f x) = -x`, so that off `0` the orbits of `f` have four points. Let `F : X → ℂ` be invariant
+under `f`, with roots of unity as values, `F 0 = 1` and real sum. Let `r ≡ 1` modulo `4`. If
+`‖c‖ = 1` and `c * r ^ a = (∑ x, F x) * r ^ b`, then `c = 1`: the sum is `1` plus `4` times an
+algebraic integer, which rules out `c = -1`. -/
+lemma Weil.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
+    (h_tors : ∀ x : X, -x = x → x = 0) {f : X → X} (h_sq : ∀ x : X, f (f x) = -x)
+    {F : X → ℂ} (h_inv : ∀ x : X, F (f x) = F x) (h_order : ∀ x : X, IsOfFinOrder (F x))
+    (h_zero : F 0 = 1) (h_real : IsSelfAdjoint (∑ x : X, F x)) {r : ℤ} (hr : r ≡ 1 [ZMOD 4])
+    {a b : ℕ} {c : ℂ} (hc : ‖c‖ = 1) (h_eq : c * r ^ a = (∑ x : X, F x) * r ^ b) :
+    c = 1 := by
+  classical
+  -- As ∑F is real, c is real, so c = ±1. If c = -1, then r^b·z = -(r^a + r^b)/4 for
+  -- z = (∑_{x ≠ 0} F x)/4. But z is an algebraic integer, so 4 ∣ r^a + r^b ≡ 2 mod 4.
+  by_contra hne
+  have pow_mod (n : ℕ) : r ^ n % 4 = 1 := by simpa using (hr.pow n).eq
+  -- Conjugating `h_eq` replaces c by c̄ = c⁻¹ and fixes the rest, so c⁻¹ = c.
+  have conj_eq : c⁻¹ * (r : ℂ) ^ a = (∑ x : X, F x) * (r : ℂ) ^ b := by
+    simpa [star_mul', ← c.inv_eq_conj hc, h_real.star_eq, mul_comm] using congrArg star h_eq
+  have r_ne : (r : ℂ) ≠ 0 := Int.cast_ne_zero.2 fun h ↦ by simp [h, Int.ModEq] at hr
+  have inv_eq : c⁻¹ = c := mul_right_cancel₀ (pow_ne_zero a r_ne) (conj_eq.trans h_eq.symm)
+  have c_sq : c * c = 1 := by
+    rw [← inv_mul_cancel₀ (norm_ne_zero_iff.1 (hc.trans_ne one_ne_zero)), inv_eq]
+  have c_neg : c = -1 := (mul_self_eq_one_iff.1 c_sq).resolve_left hne
+  set z : ℂ := (∑ x ∈ univ.erase (0 : X), F x) / 4 with hz
+  have sum_eq : ∑ x : X, F x = 1 + 4 * z := by
+    rw [hz, ← add_sum_erase univ F (mem_univ 0), h_zero]
+    ring
+  have rational : r ^ b • z = ((r ^ a + r ^ b) / -4 : ℚ) := by
+    rw [sum_eq, c_neg] at h_eq
+    push_cast [zsmul_eq_mul]
+    linear_combination (-1 / 4 : ℂ) * h_eq
+  -- Off zero the orbits have four elements and F is constant on them: z is a sum of values of F.
+  have integral : IsIntegral ℤ z := by
+    let orbit (x : X) : Finset X := {x, f x, -x, -f x}
+    rw [hz, sum_div, ← sum_fiberwise_of_maps_to fun _ ↦ mem_image_of_mem orbit]
+    refine .sum _ (forall_mem_image.2 fun y hy ↦ ?_)
+    have hy_ne : y ≠ 0 := ne_of_mem_erase hy
+    -- The map `f` is odd and `orbit x` is the orbit `x`, `f x`, `f² x`, `f³ x` of `x` under `f`.
+    have h_odd (x : X) : f (-x) = -f x := by rw [← h_sq x, h_sq (f x)]
+    have orbit_map (x : X) : orbit (f x) = orbit x := by grind
+    have orbit_neg (x : X) : orbit (-x) = orbit x := by rw [← h_sq, orbit_map, orbit_map]
+    have f_zero : f 0 = 0 := h_tors _ (by rw [← h_odd, neg_zero])
+    have hfy_ne : f y ≠ 0 := fun h ↦ hy_ne (by simpa [h, f_zero] using h_sq y)
+    have fibre : {x ∈ univ.erase (0 : X) | orbit x = orbit y} = orbit y := by
+      refine Subset.antisymm (fun x hx ↦ ?_) fun x hx ↦ ?_
+      · simp [← (mem_filter.1 hx).2, orbit]
+      · simp only [orbit, mem_insert, mem_singleton] at hx
+        obtain rfl | rfl | rfl | rfl := hx <;> simp [hy_ne, hfy_ne, orbit_map, orbit_neg]
+    -- A coincidence among the four points would give `-y = y` or `-f y = f y`.
+    have h_card : (orbit y).card = 4 := by
+      have neg_ne : -y ≠ y := mt (h_tors y) hy_ne
+      have neg_map_ne : -f y ≠ f y := mt (h_tors (f y)) hfy_ne
+      exact card_eq_four.2 ⟨y, f y, -y, -f y, by grind⟩
+    have h_neg (x : X) : F (-x) = F x := by rw [← h_sq, h_inv, h_inv]
+    have h_const : ∀ x ∈ orbit y, F x = F y := by simp [orbit, h_inv, h_neg]
+    have fibre_sum : ∑ x ∈ orbit y, F x / 4 = F y := by
+      simp [← sum_div, sum_congr rfl h_const, h_card]
+    simpa only [fibre, fibre_sum] using isIntegral (.orderOf (F y)) (h_order y).orderOf_pos
+  -- A rational algebraic integer is an integer.
+  obtain ⟨k, hk⟩ : ∃ k : ℤ, k = r ^ b • z :=
+    (integral.zsmul _).mem_range_ratCast_iff.1 ⟨_, rational.symm⟩
+  have four_dvd : r ^ a + r ^ b = -4 * k := by
+    apply Int.cast_injective (α := ℂ)
+    push_cast [← hk] at rational ⊢
+    linear_combination 4 * rational
+  -- But r ≡ 1 gives r^a + r^b ≡ 2 mod 4.
+  have two_mod : (r ^ a + r ^ b) % 4 = 2 := by simp [Int.add_emod, pow_mod]
+  omega
+
+end GaussSumSign
 
 namespace Weil.stdLattice
 

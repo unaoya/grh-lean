@@ -60,7 +60,7 @@ public import AutomorphicTheory.ThetaLift.UpperRow.ColumnLiftData
 public import MainProof.Data.Sizes.Ranks
 public import MainProof.Data.Sizes.LevelPrimes
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicEquivariance
 public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
@@ -93,6 +93,7 @@ public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
 public import Mathlib.Analysis.SpecialFunctions.Stirling
 public import NumberTheory.DirichletL.LegendrePrimeSum
 public import AutomorphicTheory.AutomorphicForm.General.ExponentialSupremum
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-! # ThetaLifts -/
 
@@ -289,7 +290,7 @@ def liftKernel :
       (D.homX j).finitePart :=
   -- Both characters are twists of `chainChar ϑ (j + 1)`, whose weight is
   -- `-D.liftWeight (j + 1)`; the twist by the rank `n_j` raises this weight to `lastEntry (j + 1)`.
-  thetaKernel (D.isLiftWeight_columnCount j) (star ↑D.piMBar * P.jetScale D.towerExp)
+  P.normalizedThetaKernel (D.isLiftWeight_columnCount j) (star ↑D.piMBar)
     (D.hasWeight_rankTwist_source ϑ j) (D.hasWeight_rankTwist_target ϑ j) (D.levelX j)
 
 end LiftKernelDefs
@@ -357,14 +358,6 @@ namespace AdmissibleData
 
 variable {P : Parameters} (D : AdmissibleData P)
 
-/-- The bound `card D.Φ * (D.n D.m)^2 * D.gap` for the number of boxes in the tall columns of
-the final diagram. The sum in the definition assigns the same bound to each infinite place. -/
-abbrev tallColumnBoxBound : ℕ := SchurModule.tallColumnBoxBound D.Φ (D.n D.m) D.gap
-
-/-- The branching norm exponent `6 l log l`, where `l` bounds the number of tall-column boxes. -/
-noncomputable abbrev branchingLogNormSqBound : ℝ :=
-  SchurModule.branchingLogNormSqBound D.tallColumnBoxBound
-
 local notation "sourceColumns" =>
   D.liftColumnCounts
 
@@ -384,7 +377,8 @@ lemma isBranchingMap_branching :
     SchurModule.IsBranchingMap (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
       sourceColumns (branchingColumnCountsAt sourceColumns keptColumns)
       (sourceColumns - (fun _ ↦ keptColumns)) (D.lastEntry D.m) (D.lastEntry D.m)
-      D.branching (Real.exp D.branchingLogNormSqBound) := by
+      D.branching (Real.exp
+        (SchurModule.branchingLogNormSqBound (SchurModule.tallColumnBoxBound D.Φ (D.n D.m) D.gap))) := by
   have h_last (τ : D.Φ) :
       D.lastEntry D.m τ = D.lastEntry D.m τ + keptColumns (card (RowStageIndex (D.n 0) D.t D.m D.m)) := by
     rw [card_Y_m, SchurModule.keptColumnsAt_columnStageRank_sub_one (k := D.k) D.t_odd
@@ -395,7 +389,8 @@ lemma isBranchingMap_branching :
     (branchingColumnCountsAt sourceColumns keptColumns) D.k (D.lastEntry D.m)
     (D.lastEntry D.m) (tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u)
     (fun _ _ _ ↦ rfl)
-    (fun _ _ ↦ SchurModule.keptColumnsAt_eq_zero_of_lt (k := D.k) D.t D.halfGap) h_last D.tallColumnBoxBound
+    (fun _ _ ↦ SchurModule.keptColumnsAt_eq_zero_of_lt (k := D.k) D.t D.halfGap) h_last
+    (SchurModule.tallColumnBoxBound D.Φ (D.n D.m) D.gap)
     (SchurModule.sum_tallColumn_boxes_le
       (fun _ ↦ by simpa only [rankAt, card_Y_m] using Nat.sub_le (D.n D.m) 1)
       (fun τ _ hu ↦ D.columnsY_le τ hu))
@@ -456,7 +451,7 @@ open scoped TensorProduct
 variable {P : Parameters} {D : AdmissibleData P} (ϑ : ClassField.TameChar D.E (D.M * D.N))
 
 local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
-  (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
+  D.piN_ne_zero
 
 /-- The composite lift: the chain of double lifts with the glued tensor of `Ψ` as data, followed by
 the restriction of forms from `X_m` to `Y_m`. -/
@@ -527,7 +522,7 @@ lemma paramsCorrespond_rowStep {j : ℕ} (hj : j < D.m) :
     D.k_pos D.k_add_t_add_one_le_halfGap D.r_add_one D.r_odd D.t_odd D.m.zero_le
     (by simpa only [Nat.add_zero] using Nat.succ_le_of_lt hj) (.inl rfl)
     (by
-      simpa only [gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
+      simpa only [AdmissibleData.TowerRanks.gap, card_gridIndex, card_gridNodeIndex, D.card_rowIndex] using
         D.mul_card_gridIndex_add_pow_three_le (z := false) (j := j) (j' := j + 1)
           D.m.zero_le (Nat.le_of_lt hj) D.m.zero_le (Nat.succ_le_of_lt hj))
 
@@ -575,7 +570,7 @@ lemma hasBlockParabolicLiftLaw_lowerChain (ϑ : ClassField.TameChar D.E (D.M * D
         (rankTwist (D.chainChar ϑ (i + 1)) (D.Y i))
         (rankTwist (D.chainChar ϑ (i + 1)) (D.Y (i + 1))) (pointDatumY ϑ i).prop
       have h_transfer :=
-        ThetaLift.formRep_smul_formLift_inclusionPointDatum (D.spaceY i) (D.spaceY (i + 1))
+        ThetaLift.formRep_smul_formLift_inclusionPointDatum_eq_residueDetCharRatio_smul (D.spaceY i) (D.spaceY (i + 1))
           (D.levelPlaces ϑ) Function.Embedding.inl
           (ThetaLift.liftChar_hasWeight D.chiZero_hasWeight D.chiM_hasWeight D.gap
             (ϑ.pow (i + 1)) (i + 1))
@@ -868,18 +863,6 @@ noncomputable abbrev jetExponent {P : Parameters} (D : AdmissibleData P) (j : �
 /-- The sum of the logarithmic jet costs of the rows at step `j`. -/
 noncomputable abbrev rowSize {P : Parameters} (D : AdmissibleData P) (j : ℕ) : ℝ :=
   rowSizeSumAt (D.n j) (D.n (j + 1)) D.liftColumnCounts D.jetSize
-
-/-- The four terms of the squared-norm exponent of the composite lift beyond its main term:
-row slack, chain expansion, restriction, and the excess of the long-row size. -/
-noncomputable def compositeLiftLogError {P : Parameters} (D : AdmissibleData P) : ℝ :=
-  ThetaLift.compositeLiftLogError D.levelX D.m
-      (ThetaLift.expandedTranslationLogBound (stdSpace D.E (D.X D.m)) D.N D.m
-          (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ))
-      D.jetExponent D.rowSize
-    (rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap
-      (rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp)))
-    (ThetaLift.restrictionLogError D.E D.N D.branchingLogNormSqBound (D.m * D.halfGap))
-    (ThetaLift.stirlingLevelExcess D.aPlaces D.N D.m D.a (D.jetSize D.a) D.mainPrimeSum)
 
 end AdmissibleData
 

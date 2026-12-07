@@ -1,7 +1,8 @@
 module
 
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 public import Foundations.LinearAlgebra.General.MatrixMinors.MinorProducts
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # The Weyl module inside the tensors of its diagram
@@ -193,10 +194,12 @@ variable (R n κ) in
 abbrev fillingMatrixOver : Matrix (ColumnFilling n κ) (WeylIndexFamily n κ) R :=
   (fillingMatrix n κ).map (Int.cast : ℤ → R)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 lemma fillingMatrixOver_int : fillingMatrixOver ℤ n κ = fillingMatrix n κ := by
   ext T i
   simp
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For a column filling `T` (an increasing sequence of rows in each column of the diagram `κ`), the
 row `T` of the embedding `fillingMatrixOver` of the Weyl module into tensors is the coordinate
 vector of the product of minors `fillingPoly R T`: the map `nablaCombination`, which takes
@@ -213,6 +216,7 @@ lemma nablaCombination_fillingMatrixOver (T : ColumnFilling n κ) :
   -- Apply the change of rings from `ℤ` to `R` to the expansion over `ℤ`.
   simp [← hmap, ← hZ, Fintype.linearCombination_apply, smul_eq_C_mul]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The embedding `fillingMatrixOver` of the Weyl module into tensors sends the vector `weylEval`,
 of the values at `y` of the standard basis of products of minors, to the vector whose coordinate at
 a column filling `T` is the value at `y` of the product of minors `fillingPoly R T`. -/
@@ -221,6 +225,7 @@ lemma fillingMatrixOver_mulVec_weylEval (y : (Σ τ : Φ, n τ) × ℕ → R) (T
   simp [← nablaCombination_fillingMatrixOver T, Fintype.linearCombination_apply, mulVec, dotProduct,
     weylEval]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For a tensor `v`, given by its values on column fillings, the transposed embedding
 `(fillingMatrixOver R n κ)ᵀ` takes `v` to the coordinates of the combination with coefficients `v`
 of the products of minors `fillingPoly`. Here `nablaCombination` takes coordinates to the
@@ -231,6 +236,7 @@ lemma nablaCombination_transpose_mulVec (v : ColumnFilling n κ → R) :
   -- The transposed matrix sends `v` to the combination of the rows with coefficients `v`.
   simp only [mulVec_transpose, vecMul_eq_sum, map_sum, map_smul, nablaCombination_fillingMatrixOver]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For a family `z` of square matrices, the embedding `fillingMatrixOver` of the Weyl module into
 tensors intertwines the Schur matrix `schur κ z`, the action of `z` on the Weyl module, with
 `minorsMatrix κ z`, the action of `z` on tensors by products of minors. -/

@@ -93,7 +93,7 @@ lemma val_splitNumbering {I : Type*} {a b r : ℕ} (number : I ≃ Fin r)
 /-- The near entries have trivial lowest K-type. On the remaining entries the
 signed count is smaller than the gap, so the lowest K-type is strictly decreasing
 and lies in the prescribed weight interval. -/
-lemma isSteep_splitNumbering {I : Type} [Fintype I] [DecidableEq I]
+lemma isSteep_splitNumbering {I : Type} [Fintype I]
     {a N k weight halfGap planes : ℕ} {signs : I → ℤˣ} {param : HCParam signs}
     (z : Bool) (ν : I ≃ Fin N) (h_size : a + (2 * planes + 2 + z.toNat) = N)
     (h_initial : a + 1 = k) (h_even : Even k) (h_rank_gap : N < 2 * halfGap)
@@ -166,7 +166,7 @@ lemma isSteep_splitNumbering {I : Type} [Fintype I] [DecidableEq I]
     exact_mod_cast h_mem
 
 /-- The initial grid node is steep for the numbering split at the end of its near block. -/
-lemma isSteep_gridParamAt_origin {I : Type} [Fintype I] [DecidableEq I]
+lemma isSteep_gridParamAt_origin {I : Type} [Fintype I]
     {r a k t weight halfGap planes : ℕ} (z : Bool) (number : I ≃ Fin r)
     (h_size : a + (2 * planes + 2 + z.toNat) = r + z.toNat)
     (h_initial : a + 1 = k) (h_even : Even k) (h_rank_gap : r + z.toNat < 2 * halfGap)
@@ -178,6 +178,7 @@ lemma isSteep_gridParamAt_origin {I : Type} [Fintype I] [DecidableEq I]
         (liftWeightAt weight halfGap))
     IsSteep param (liftWeightAt weight halfGap 0)
       (splitNumbering (gridBaseNumber number z) h_size) := by
+  classical
   intro param
   have h_entry (x : GridNodeIndex I t z 0 0) :
       let p := (gridBaseNumber number z x : ℕ)

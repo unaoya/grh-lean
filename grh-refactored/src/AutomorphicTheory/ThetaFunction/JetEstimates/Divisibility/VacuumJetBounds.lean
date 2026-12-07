@@ -4,6 +4,7 @@ public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.MinorJet
 public import AutomorphicTheory.ThetaFunction.JetNormalForm
 public import AutomorphicTheory.ThetaFunction.Bridge.StandardDataProducts
 public import AutomorphicTheory.ThetaFunction.ThetaProducts.ProductJetIntegrality
+public import AutomorphicTheory.ThetaFunction.JetScale.SchurJets
 
 /-!
 # Integrality and divisibility of the derivatives of standard data
@@ -176,8 +177,7 @@ theorem norm_schurJet_jetSeries_le_of_charges_factorialLoss
     (i' : WeylIndex n' κ) (i : WeylIndex n κ) :
     let N : ℕ := card n'
     let B : ℕ := boxes κ N
-    ‖ιₚ (schurJet κ (((stdSpace (E P s) n).hom (stdSpace (E P s) n')).jetSeries
-        (c * P.jetScale s) f) i' i)‖ ≤
+    ‖ιₚ (P.normalizedSchurJet κ c f i' i)‖ ≤
       p ^ (fillingCharge chargeExp i' -
         (predictedDivisibility P.d p (P.partner s p) (eraseHeightOne κ erasedPlaces) N +
           gammaPrime P.d p * (B - boxes (eraseHeightOne κ erasedPlaces) N) -
@@ -187,7 +187,7 @@ theorem norm_schurJet_jetSeries_le_of_charges_factorialLoss
   obtain ⟨hϖ, coeff, h_form⟩ := hasNormalForm_jetSeries_atRoot hp_nonsplit hf hc h_root
   set F : MvPowerSeries (P.Φ s × n' × n) ℂ :=
     ((stdSpace (E P s) n).hom (stdSpace (E P s) n')).jetSeries (c * P.jetScale s) f
-  rw [map_schurJet_apply_of_fitsRanks hκ ιₚ F i' i]
+  rw [normalizedSchurJet, LinearMap.comp_apply, map_schurJet_apply_of_fitsRanks hκ ιₚ F i' i]
   simpa only [one_mul] using
     (mul_norm_schurJet_le_of_minorProd_bound hκ (F.map ιₚ) i' i (c := 1) zero_le_one fun y ↦
       (one_mul _).trans_le (P.norm_jet_minorProd_le_of_charges_factorialLoss s hp_nonsplit hϖ h_form

@@ -47,7 +47,7 @@ open TensorProduct Seesaw Space TensorChain
 variable {P : Parameters} (D : AdmissibleData P)
 
 local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
-  (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
+  D.piN_ne_zero
 
 local notation "GluingClass" => Seesaw.GluingClasses D.InitIndex placesDividingPiN D.N (D.ϱ + 1)
 
@@ -88,7 +88,7 @@ lemma isJointlyInvariant_unglued
   have h_mod := D.N_modEq_one_conductor
   have h_split : IsSplitLevel placesDividingPiN D.N :=
     isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
-  have h_piN : D.piN ≠ 0 := left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _))
+  have h_piN : D.piN ≠ 0 := D.piN_ne_zero
   have h_integral (j : ℕ) : D.levelX j ≤ stdLevel D.E (D.X j) :=
     (isLevel_lastRowCongruenceLevel (n := D.InitIndex j) D.chosenLevel h_piN).le
   have h_invariant :=

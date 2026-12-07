@@ -95,8 +95,8 @@ open Real NumberField Matrix in
 /-- The interlacing parameters determine the branching matrix, and the lift
 denominator gives the common edge contribution to the last-path bound. -/
 lemma lastPathPeriodDenominator_branching_ne_zero_and_log_le_of_liftDenominator
-    {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [Fintype n'] [DecidableEq n'] [Nonempty n]
+    {E n n' : Type} [Field E] [CMType E] [Fintype n]
+    [Fintype n'] [Nonempty n]
     {s : n → ℤˣ} {t : n' → ℤˣ} {r : Unit → ℤˣ} {σ : n ⊕ Unit ≃ n'}
     {κ κ' : NumberField.InfinitePlace E → ℕ → ℕ} {e e' : NumberField.InfinitePlace E → ℤ}
     {l : NumberField.InfinitePlace E → n → ℤ} {l' : NumberField.InfinitePlace E → n' → ℤ}
@@ -117,6 +117,7 @@ lemma lastPathPeriodDenominator_branching_ne_zero_and_log_le_of_liftDenominator
         (depth * Real.log M + Real.log a)) +
         (m * Real.log (liftDenominator M depth (Core.numInfPlaces E) columnRank fieldDegree rowRank : ℝ) +
           m * Real.log (liftDenominator M depth (Core.numInfPlaces E) columnRank fieldDegree rowRank : ℝ)) := by
+  classical
   let : Nonempty n' := ⟨σ (.inr ())⟩
   have h_branch := branchingPairingMatrix_spec hσ ht hl' hl h_interlace
   let lift := liftDenominator M depth (Core.numInfPlaces E) columnRank fieldDegree rowRank

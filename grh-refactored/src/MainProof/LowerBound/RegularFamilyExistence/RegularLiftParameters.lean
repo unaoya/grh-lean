@@ -27,10 +27,10 @@ abbrev regularLiftRanks : LiftRankBounds := ⟨D.r, D.t, D.m, D.k⟩
 
 /-- Each selected level prime divides the standard level norm. -/
 lemma regular_levelPrime_dvd_M (i : Fin 2) : D.levelPrime i ∣ D.M := by
-  fin_cases i <;> simp [AdmissibleData.M]
+  fin_cases i <;> simp [AdmissibleData.LevelPrimes.M]
 
 /-- The high lift weights and their separation in the regular family. -/
-abbrev regularLiftWeights : LiftWeightSchedule D.E := ⟨D.halfGap, D.liftWeight⟩
+noncomputable abbrev regularLiftWeights : LiftWeightSchedule D.E := ⟨D.halfGap, D.liftWeight⟩
 
 /-- The allowance for the twisted Selmer length at the coefficient prime. -/
 noncomputable abbrev regularSelmerLengthBudget (p : ℕ) : NNReal :=

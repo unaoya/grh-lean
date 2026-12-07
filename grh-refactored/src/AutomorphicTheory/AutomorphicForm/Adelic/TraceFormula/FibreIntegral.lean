@@ -54,7 +54,7 @@ lemma TestFunction.conjugate_apply (j : Γ →ₜ* G) (g : Γ) (f : TestFunction
 
 /-- The action of `Γ` on the test functions on `G` by conjugation through `j` is smooth: every test
 function is fixed by the elements of a neighbourhood of `1`. -/
-instance TestFunction.isSmoothRep_conjugate [WeaklyLocallyCompactSpace G] (j : Γ →ₜ* G) :
+instance TestFunction.isSmoothRep_conjugate (j : Γ →ₜ* G) :
     IsSmoothRep (conjugate j) where
   eventually_fixed f :=
     ((j.continuous.prodMk j.continuous).tendsto' 1 1 (Prod.ext (map_one j) (map_one j))).eventually
@@ -143,10 +143,9 @@ lemma exists_isCompact_isOpen_superset_subset {G : Type} [Group G] [TopologicalS
   exact ⟨S * (M : Set G), M.isOpen.mul_left, hS.mul hM_compact, subset_mul_left S M.one_mem,
     (mul_subset_mul_left (hM.trans inter_subset_left)).trans hSN⟩
 
-/-- A compact open subset of a closed subset `C` of a locally compact Hausdorff non-archimedean
-group is cut out by a compact open subset of the group. -/
+/-- A compact open subset of a closed subset `C` of a locally compact non-archimedean group is cut out by a compact open subset of the group. -/
 lemma exists_isCompact_isOpen_preimage_eq {G : Type} [Group G] [TopologicalSpace G]
-    [NonarchimedeanGroup G] [T2Space G] [WeaklyLocallyCompactSpace G] {C : Set G} (hC : IsClosed C)
+    [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G] {C : Set G} (hC : IsClosed C)
     {A : Set C} (hA_open : IsOpen A) (hA_compact : IsCompact A) :
     ∃ V : Set G, IsOpen V ∧ IsCompact V ∧ ∀ x : C, (x : G) ∈ V ↔ x ∈ A := by
   have h_rest : IsClosed (Subtype.val '' Aᶜ) := hC.isClosedMap_subtype_val _ hA_open.isClosed_compl
@@ -201,7 +200,7 @@ structure IsInvariantDistribution (j : Γ →ₜ* G) (C : Set G) (I : TestFuncti
 
 section Mean
 
-variable {j : Γ →ₜ* G} {C : Set G} {I : TestFunction G →ₗ[ℂ] ℂ} [WeaklyLocallyCompactSpace G]
+variable {j : Γ →ₜ* G} {C : Set G} {I : TestFunction G →ₗ[ℂ] ℂ}
   {K L : Subgroup Γ} [CompactSpace K] [CompactSpace L]
 
 /-- An invariant distribution `I` on `C`, for conjugation by `Γ` through `j`, takes the same value

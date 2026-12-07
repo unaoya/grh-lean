@@ -59,10 +59,12 @@ theorem _root_.MatrixAlgebra.IsHermitianInvolution.norm_det : ‖J.det‖ = 1 :=
   refine (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 ?_
   rw [← norm_pow, sq, ← det_mul, IsHermitianInvolution.mul_self, det_one, norm_one]
 
+omit [DecidableEq n] in
 /-- Left multiplication by an element of the unitary group `U J` preserves Lebesgue measure on
 tuples of vectors. -/
 theorem measurePreserving_U_mul (g : U J) :
     MeasurePreserving fun y : Matrix ι n ℂ ↦ (g : Matrix ι ι ℂ) * y := by
+  classical
   refine ⟨by fun_prop, ext_of_lintegral _ fun K hK ↦ ?_⟩
   rw [lintegral_map hK (by fun_prop), lintegral_eq_det_mul_comp_mul_mul (P := (g : Matrix ι ι ℂ))
     (Q := 1) (norm_pos_iff.1 (by simp)) (by simp) hK]

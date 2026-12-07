@@ -73,17 +73,18 @@ lemma prod_lowerPoint_ratio_eq_mul_of_exchangePoints
 /-- The normalized reciprocal cancels the twisted ratios of the three exchange
 pairs. The remaining value is the squared product of untwisted main reciprocals
 times the product of the untwisted Hecke values. -/
-lemma normalizedHeckeValueReciprocal_mul_exchangeProd
+lemma heckeReciprocalProd_sq_cancel_exchangeProd
     (m k : ℕ) (pairs : Option ℤˣ → CriticalPair E allowed pointUpper weightUpper)
     (h_points : ∀ i, (pairs i).z = i.elim (mainPairPoint m k) (signPoint m))
     (ϑ : Twist E levelModulus) (hAllowed : allowed.Finite)
     (hDisjoint : Disjoint allowed (ϑ.Q : Set (FinPlace E)))
     (G : ↥(heckeMainIndices m k) → Twist E levelModulus → ℂ)
     (hG : ∀ a, G a ϑ * ((pairs none).lowerPoint a).ratio ϑ.toTameChar = G a 1) :
-    ClassField.normalizedHeckeValueReciprocal (heckeMainIndices m k).attach
+    ((ϑ.normQ : ℂ) ^ ClassField.twistModulusNormExponent pairs)⁻¹ *
+      ClassField.heckeReciprocalProd (heckeMainIndices m k).attach
         (lowerExchangeRatioIndices m) (fun a ↦ (pairs none).lowerPoint a)
         (fun b ↦ (pairs b.1).lowerPoint b.2) (fun b ↦ b.1.getD 1)
-        ϑ (ClassField.twistModulusNormExponent pairs) (fun a _ ↦ G a) *
+        ϑ (fun a _ ↦ G a) ^ 2 *
       (∏ i : Option ℤˣ, (lValueProd (allowed ∪ ϑ.Q)
         ((pairs i).character * ϑ.toAutChar ^ (i.getD 1 : ℤ))⁻¹ (pairs i).z : ℂ)) =
       (∏ a ∈ (heckeMainIndices m k).attach, G a 1) ^ 2 *
@@ -102,13 +103,13 @@ lemma normalizedHeckeValueReciprocal_mul_exchangeProd
     pairs (fun i ↦ i.getD 1) ϑ.toTameChar hAllowed hDisjoint
   rw [ClassField.CriticalPair.prod_lowerPoint_ratio_eq_mul_of_exchangePoints
     m k pairs h_points ϑ.toTameChar] at h_twisted
-  rw [ClassField.normalizedHeckeValueReciprocal, h_twisted,
+  rw [ClassField.heckeReciprocalProd, h_twisted,
     ← s.prod_attach (fun a : ℕ ↦ ((pairs none).lowerPoint a).ratio ϑ.toTameChar),
     ← mul_assoc, h_cancel]
 
 /-- The two index intervals contribute their cardinalities to the logarithmic
 bound. The modulus contributes no cost at a prime coprime to it. -/
-lemma norm_padic_normalizedHeckeValueReciprocal_le
+lemma norm_padic_scaled_heckeReciprocalProd_sq_le
     (m k : ℕ) (hm : Even m) (hk : Even k)
     (pairs : Option ℤˣ → CriticalPair E allowed pointUpper weightUpper)
     (ι : PrimePadicIso) (ϑ : Twist E levelModulus) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ)
@@ -116,10 +117,11 @@ lemma norm_padic_normalizedHeckeValueReciprocal_le
     (hG : ∀ i, ‖ι.iso (G i)‖ ≤ Real.exp a)
     (h_ram : ∀ b ∈ lowerExchangeRatioIndices m,
       ‖ι.iso (((pairs b.1).lowerPoint b.2).ratio ϑ.toTameChar (b.1.getD 1))⁻¹‖ ≤ Real.exp ρ) :
-    ‖ι.iso (ClassField.normalizedHeckeValueReciprocal (heckeMainIndices m k).attach
-      (lowerExchangeRatioIndices m) (fun i ↦ (pairs none).lowerPoint i)
-      (fun b ↦ (pairs b.1).lowerPoint b.2) (fun b ↦ b.1.getD 1) ϑ
-      (ClassField.twistModulusNormExponent pairs) (fun i _ _ ↦ G i))‖ ≤
+    ‖ι.iso (((ϑ.normQ : ℂ) ^ ClassField.twistModulusNormExponent pairs)⁻¹ *
+      ClassField.heckeReciprocalProd (heckeMainIndices m k).attach
+        (lowerExchangeRatioIndices m) (fun i ↦ (pairs none).lowerPoint i)
+        (fun b ↦ (pairs b.1).lowerPoint b.2) (fun b ↦ b.1.getD 1) ϑ
+        (fun i _ _ ↦ G i) ^ 2)‖ ≤
       Real.exp (k * a + 10 * m * ρ) := by
   let Q := (ϑ.normQ : ℂ) ^ ClassField.twistModulusNormExponent pairs
   have h_unit : ‖ι.iso Q⁻¹‖ = 1 := by
@@ -137,7 +139,7 @@ lemma norm_padic_normalizedHeckeValueReciprocal_le
     rw [card_lowerExchangeRatioIndices m hm]
     push_cast
     linear_combination a * h_main_card
-  simpa only [Q, ClassField.normalizedHeckeValueReciprocal, Finset.sum_const,
+  simpa only [Q, ClassField.heckeReciprocalProd, Finset.sum_const,
     nsmul_eq_mul, card_attach, h_cost] using h_bound
 
 /-- Lowering the point keeps the tame character and the weight shift.

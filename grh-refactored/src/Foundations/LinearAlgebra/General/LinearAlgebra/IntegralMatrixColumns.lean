@@ -88,10 +88,13 @@ lemma exists_firstCols_eq_mul (O : Subring R) (g : GL b R) (hg : g ∈ intGL b O
   refine ⟨k * d, mul_mem hk hd, ?_, ?_, by simp [d, mul_assoc, Ring.inverse_mul_cancel]⟩ <;>
     simp [d, mul_apply, reindex_equiv e, ← map_inv, ← ext_iff]
 
+omit [DecidableEq a] [Fintype a] in
+open scoped Classical in
 /-- The set of the matrices `firstCols e k` (columns `b` of `k`) with `k ∈ GL n O` is stable under
 right multiplication by `GL b O`. -/
-lemma exists_mul_eq_firstCols_iff {g : GL b R} (hg : g ∈ intGL b O) :
+lemma exists_mul_eq_firstCols_iff [Finite a] {g : GL b R} (hg : g ∈ intGL b O) :
     (∃ k ∈ intGL n O, y * g.val = firstCols e k) ↔ ∃ k ∈ intGL n O, y = firstCols e k := by
+  let : Fintype a := Fintype.ofFinite a
   refine ⟨fun ⟨k, hk, hy⟩ ↦ ?_, ?_⟩
   · obtain ⟨j, hj, hj_cols, -⟩ := exists_firstCols_eq_mul e k O g⁻¹ (inv_mem hg) 1 (one_mem _) hk
     exact ⟨j, hj, by simp [hj_cols, ← hy]⟩
@@ -99,7 +102,9 @@ lemma exists_mul_eq_firstCols_iff {g : GL b R} (hg : g ∈ intGL b O) :
     obtain ⟨j, hj, hj_cols, -⟩ := exists_firstCols_eq_mul e k O g hg 1 (one_mem _) hk
     exact ⟨j, hj, hj_cols.symm⟩
 
-private lemma exists_firstCols_iff_of_hermite
+omit [DecidableEq a] [Fintype a] in
+open scoped Classical in
+private lemma exists_firstCols_iff_of_hermite [Finite a]
     (h_hermite : ∃ᵉ (k ∈ intGL n O) (D : Matrix b b R),
       D.BlockTriangular (fun _ ↦ 0) ∧ y = firstCols e k * D ∧
         k⁻¹.val.submatrix (Embedding.inl.trans e.toEmbedding) id * y = D) :
@@ -115,21 +120,27 @@ private lemma exists_firstCols_iff_of_hermite
   exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp [Matrix.mul_assoc]⟩
 
 open MatrixAlgebra.IsValuationPair in
+omit [DecidableEq a] [Fintype a] [Fintype b] in
+open scoped Classical in
 /-- If the subring `O` of `R` satisfies `MatrixAlgebra.IsValuationPair` (any two elements `u`, `v` of `R` are
 `O`-multiples of `(1 - ε) u + ε v` for an idempotent `ε` of `O`), then an `n × b` matrix `y` is the
 block of the columns `b` of an element of `GL n O` exactly when `y` has entries in `O` and a left
 inverse over `O`.
 With explicit splitting operations, `ValuationPairOps.exists_firstCols_iff` gives the same
 characterization. -/
-lemma _root_.MatrixAlgebra.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
-    (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
-  exists_firstCols_iff_of_hermite e (hO.hermite (Embedding.inl.trans e.toEmbedding) y)
+lemma _root_.MatrixAlgebra.IsValuationPair.exists_firstCols_iff [Finite a] [Finite b]
+    (hO : IsValuationPair O) : (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y := by
+  let : Fintype b := Fintype.ofFinite b
+  exact exists_firstCols_iff_of_hermite e (hO.hermite (Embedding.inl.trans e.toEmbedding) y)
 
 open MatrixAlgebra.ValuationPairOps in
+omit [DecidableEq a] [Fintype a] [Fintype b] in
+open scoped Classical in
 /-- Use Hermite factors from a supplied valuation pair operation to complete the first columns. -/
-lemma _root_.MatrixAlgebra.ValuationPairOps.exists_firstCols_iff (split : ValuationPairOps O) :
-    (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
-  exists_firstCols_iff_of_hermite e (split.exists_hermite (Embedding.inl.trans e.toEmbedding) y)
+lemma _root_.MatrixAlgebra.ValuationPairOps.exists_firstCols_iff [Finite a] [Finite b]
+    (split : ValuationPairOps O) : (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y := by
+  let : Fintype b := Fintype.ofFinite b
+  exact exists_firstCols_iff_of_hermite e (split.exists_hermite (Embedding.inl.trans e.toEmbedding) y)
 
 end MatrixAlgebra
 

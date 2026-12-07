@@ -4,8 +4,11 @@ public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.Tor
 public import GaloisRepresentations.Existence.PadicComparison.Descent.AlmostDescent
 public import GaloisRepresentations.Existence.PadicComparison.Primitive.GenericFibre
 public import GaloisRepresentations.PadicHodge.Kisin.ArtinSchreierSequence
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 public import GaloisRepresentations.Existence.Cohomology.Hodge.CupProduct
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.SliceCohomology
 
 /-!
 # Tilts and period coefficients of p-adic tests: products, comparisons, theories

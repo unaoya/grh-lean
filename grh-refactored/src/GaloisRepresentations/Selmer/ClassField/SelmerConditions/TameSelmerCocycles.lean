@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.ClassField.Local.TameLocalReciprocity
 public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
 public import GaloisRepresentations.Selmer.ClassField.SelmerConditions.SelmerModules
 public import NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters

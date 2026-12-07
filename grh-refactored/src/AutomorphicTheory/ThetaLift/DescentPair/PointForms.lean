@@ -8,7 +8,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 Forms supported on the selected point and their compatibility with the lifts.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace ThetaLift.Rows
 end ThetaLift.Rows

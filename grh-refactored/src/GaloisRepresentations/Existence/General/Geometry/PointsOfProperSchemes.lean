@@ -7,6 +7,8 @@ public import GaloisRepresentations.Existence.General.Geometry.EtaleCharts
 public import GaloisRepresentations.Existence.General.Geometry.AdditiveSchemes
 public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructions
 public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Functors of points of proper schemes: closed loci, atlases and descent of relations

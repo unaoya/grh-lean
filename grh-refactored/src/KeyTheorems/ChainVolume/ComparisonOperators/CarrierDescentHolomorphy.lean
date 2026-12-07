@@ -6,7 +6,6 @@ public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPla
 public import KeyTheorems.ChainVolume.ComparisonOperators.ThetaKernelIsolation
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
@@ -16,6 +15,8 @@ public import AutomorphicTheory.ThetaLift.SingleLifts.AdjointThetaLift
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinates
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-! # Holomorphic descent and the norms of carrier coefficients -/
 

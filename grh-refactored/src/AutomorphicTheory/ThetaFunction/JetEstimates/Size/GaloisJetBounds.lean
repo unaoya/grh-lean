@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.ThetaFunction.GaloisConjugation
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumCombinations
+public import AutomorphicTheory.ThetaFunction.JetScale.SchurJets
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
@@ -45,7 +47,7 @@ def HasConjugateGrowth {ι : Type*} [Fintype ι] (σ : ℂ → ℂ) (Q : MvPolyn
 
 /-- Against `normalizedVolume ι`, which is Lebesgue measure on `ι → ℂ` divided by `π ^ card ι`, the
 Gaussian `exp (-|y|² / a)` has integral `a ^ card ι`. -/
-lemma integral_exp_neg_inv_mul_normalizedVolume {ι : Type} [Fintype ι] [DecidableEq ι] {a : ℝ}
+lemma integral_exp_neg_inv_mul_normalizedVolume {ι : Type} [Fintype ι] {a : ℝ}
     (ha : 0 < a) :
     ∫ y : ι → ℂ, exp (-a⁻¹ * ∑ i : ι, ‖y i‖ ^ 2) ∂normalizedVolume ι = a ^ card ι := by
   rw [normalizedVolume, integral_smul_nnreal_measure,
@@ -54,7 +56,7 @@ lemma integral_exp_neg_inv_mul_normalizedVolume {ι : Type} [Fintype ι] [Decida
 
 /-- If the norm of a function on `ι → ℂ` is bounded by `C * exp (-|y|² / a)` for `a > 0`,
 the norm of its integral against `normalizedVolume ι` is at most `C * a ^ card ι`. -/
-lemma norm_integral_normalizedVolume_le {ι : Type} [Fintype ι] [DecidableEq ι] {a C : ℝ}
+lemma norm_integral_normalizedVolume_le {ι : Type} [Fintype ι] {a C : ℝ}
     (ha : 0 < a) {f : (ι → ℂ) → ℂ} (hf : ∀ y : ι → ℂ, ‖f y‖ ≤ C * exp (-a⁻¹ * ∑ i : ι, ‖y i‖ ^ 2)) :
     ‖∫ y : ι → ℂ, f y ∂normalizedVolume ι‖ ≤ C * a ^ card ι := by
   rw [← integral_exp_neg_inv_mul_normalizedVolume ha, ← integral_const_mul]
@@ -64,7 +66,7 @@ lemma norm_integral_normalizedVolume_le {ι : Type} [Fintype ι] [DecidableEq ι
     (by positivity))
 
 /-- The vacuum `realVac y` has modulus `exp (-|y|² / 2)`. -/
-lemma norm_realVac {ι : Type} [Fintype ι] [DecidableEq ι] (y : ι → ℂ) :
+lemma norm_realVac {ι : Type} [Fintype ι] (y : ι → ℂ) :
     ‖realVac y‖ = exp (-(∑ i : ι, ‖y i‖ ^ 2) / 2) := by
   rw [realVac, star_dotProduct_self_eq_sum, Complex.norm_exp]
   norm_cast
@@ -301,7 +303,9 @@ noncomputable def schurGrowthExponent (n n' : Type) [Fintype n] [Fintype n'] {Φ
       log (diagramWeight (rankAt fun _ : Φ ↦ n') κ (τ, i)).factorial +
       diagramWeight (rankAt fun _ : Φ ↦ n') κ (τ, i) * u)) / 2
 
+omit [DecidableEq n'] in
 open CyclotomicTower.Parameters in
+omit [DecidableEq n'] [DecidableEq n] in
 /-- Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight
 `κ`. If the conjugate by `σ` of the covector `y` has dual norm at most one for the Gram norm
 `√(weylNormSq ·)`, the conjugated values are at most that norm of the conjugate of `ξ` times
@@ -370,15 +374,14 @@ lemma _root_.CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumC
     (hf : P.IsVacuumCombination ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) B f)
     {σ : ℂ ≃+* ℂ} {c : ℂ} (g : Gf (P.E s) n) (h : Gf (P.E s) n') (L : ℕ+)
     {κ : P.Φ s → ℕ → ℕ} {e : P.Φ s → ℤ} (hκ : IsLiftWeight n n' κ eb e) (ξ : WeylIndex n κ → ℂ) :
-    √(weylNormSq (σ ∘ (schurJet κ
-        (jetSeries ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) (c * P.jetScale s)
-          (pairWeil (stdSpace (P.E s) n) (stdSpace (P.E s) n') a b ((1, g), 1, h) f)) *ᵥ ξ))) ≤
+    √(weylNormSq (σ ∘ (P.normalizedSchurJet κ c
+        (pairWeil (stdSpace (P.E s) n) (stdSpace (P.E s) n') a b ((1, g), 1, h) f) *ᵥ ξ))) ≤
       P.jetSizeBound s n n' B L (schurGrowthExponent n n' κ L (log (‖σ c‖ ^ 2 / P.bigOmega s))) *
         √(weylNormSq (σ ∘ ξ)) := by
   -- By duality, apply the bound for jets to the polynomials `schurCoeffPoly y ξ`, where the
   -- conjugate of the covector `y` has norm at most one.
   refine sqrt_weylNormSq_le_of_dual σ fun y hy ↦ ?_
-  rw [dotProduct_schurJet_mulVec]
+  rw [normalizedSchurJet, LinearMap.comp_apply, dotProduct_schurJet_mulVec]
   exact P.norm_jet_le_of_isVacuumCombination hf g h (le_exp_log _)
     (P.hasConjugateGrowth_schurCoeffPoly hκ hy ξ L _)
 

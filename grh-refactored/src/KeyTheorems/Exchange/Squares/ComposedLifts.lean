@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import KeyTheorems.Exchange.ExchangeIdentity
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Point data and kernels for the square of theta lifts

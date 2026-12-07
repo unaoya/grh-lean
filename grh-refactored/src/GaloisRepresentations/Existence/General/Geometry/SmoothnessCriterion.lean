@@ -3,6 +3,7 @@ module
 public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
 public import GaloisRepresentations.Existence.General.Geometry.HolomorphicJets
 public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Smoothness near an arc from an immersive generic family and a bound on the tangent space

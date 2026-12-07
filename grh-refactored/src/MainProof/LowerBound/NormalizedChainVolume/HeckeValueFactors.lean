@@ -63,7 +63,7 @@ lemma isMainPair_lowerPoint_exchangePair_none (j : D.LiftIndex) {z : ℕ}
   · have hj := j.2.2
     have h_rank := D.r_add_one
     have h_k := D.k_pos
-    unfold AdmissibleData.t
+    unfold AdmissibleData.TowerRanks.t
     omega
 
 end AdmissibleData

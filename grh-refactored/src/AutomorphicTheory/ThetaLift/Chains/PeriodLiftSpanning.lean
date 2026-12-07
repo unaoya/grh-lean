@@ -15,7 +15,7 @@ still span when the restriction is surjective.
 Source: undetermined.
 -/
 
-open AutomorphicForm FormalSeries Matrix MatrixAlgebra NumberField NumberFields PadicHodge
+open AutomorphicForm FormalSeries Matrix MatrixAlgebra NumberField NumberFields
   SchurModule UnitaryGroups
 
 @[expose] public section

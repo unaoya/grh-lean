@@ -39,7 +39,7 @@ theorem lastLevelIndexExponent_eq {R T : Type} [Fintype R] [Fintype T] (m : ℕ)
 pair `O` at the trivial twist. The two group orders are taken over the residue ring of the
 level of `O`. Formerly `AdmissibleData.lastLevelIndexConstant` for the standard chain. -/
 noncomputable def lastLevelIndexConstant {E R V : Type}
-    [Field E] [CMType E] [WeilData E] [Fintype R] [DecidableEq R]
+    [Field E] [CMType E] [Fintype R] [DecidableEq R]
     [Fintype V] [DecidableEq V] (O : DescentPair E R V) (m : ℕ) : ℂ :=
   let A := (O.levelModulus 1).ResidueRing
   (Nat.card (GL R A) : ℂ) * ((Nat.card (GL V A) : ℂ) / O.gramFactor) ^ m

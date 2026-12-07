@@ -4,6 +4,10 @@ public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficien
 public import KeyTheorems.Exchange.SiegelWeil.LineParabolics.LineTerms
 public import KeyTheorems.Exchange.SiegelWeil.Tower.PrincipalIdeles
 public import AutomorphicTheory.Weil.DualPairIntegrals.ThetaIntegrals
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # The constant term of a theta integral, unfolded along isotropic lines

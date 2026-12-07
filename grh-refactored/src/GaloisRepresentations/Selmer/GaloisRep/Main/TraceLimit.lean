@@ -1,5 +1,7 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.LocalConditions
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import GaloisRepresentations.Selmer.PadicHodge.Limit.CrystallineLimit
@@ -153,7 +155,7 @@ lemma Selmer.Period.exists_norm_thetaBdR_mul_le {p : ℕ} [ThePrime p] (R : Coef
     clear he_ne_zero hc hκ
     simp_all [← thetaBPlus_algebraMap_Amax, ← thetaBdR_algebraMap_BPlus, ← algebraMap_apply,
       prime_xi.ne_zero, mul_assoc]
-  rw [h_theta, ← mem_valRingCp]
+  rw [h_theta, ← PadicComplexInt.mem_iff_norm_le_one]
   exact (thetaAmax a'').prop
 
 open ClassField.Period NumberFields.Period PadicHodge.Period in

@@ -60,7 +60,7 @@ lemma summable_deductionAt [Fact p.Prime] [Fact d.Prime] :
   · positivity
 
 /-- The deduction is the difference between the gain for all boxes and the predicted divisibility. -/
-lemma mul_tsum_deductionAt [Fact p.Prime] [Fact d.Prime] :
+lemma mul_tsum_deductionAt [Fact d.Prime] :
     piPrimeValuation d p * ∑' e : ℕ, deductionAt d p pr κ N e =
       gammaPrime d p * boxes κ N - predictedDivisibility d p pr κ N := by
   unfold predictedDivisibility
@@ -68,6 +68,7 @@ lemma mul_tsum_deductionAt [Fact p.Prime] [Fact d.Prime] :
   rw [h_decEq]
   ring
 
+omit [DecidableEq Φ] in
 /-- In positive-part form, the gain at each positive exponent is the sum of the excesses of the
 height-one columns and low boxes over the corresponding partner counts, less the weighted number of
 low columns. At a ramified prime the deduction at exponent zero remains. -/
@@ -83,9 +84,8 @@ lemma predictedDivisibility_eq_posPart [Fact p.Prime] [Fact d.Prime] :
       if p = d then
         1 / 2 * ∑ τ : Φ, (min (a τ) (a (pr 0 τ) + a' (pr 0 τ)) + a' τ + min (l τ) (l (pr 0 τ)))
       else 0 := by
+  let : DecidableEq Φ := fun x y ↦ Classical.propDecidable (x = y)
   unfold predictedDivisibility
-  have h_decEq : (fun x y : Φ ↦ Classical.propDecidable (x = y)) = ‹DecidableEq Φ› := Subsingleton.elim _ _
-  rw [h_decEq]
   extract_lets a a' l
   -- `a`, `a'`, `l` count columns of height one, low columns and their boxes. `zerothTerm` is the
   -- count at `e = 0`. Term by term, `u - min (u, u') = (u - u')₊`.

@@ -24,7 +24,7 @@ is smaller than the principal-level dimension.
 Source: undetermined.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -46,17 +46,18 @@ open Finset LinearMap Module
 
 /-- When nonidentity elements in each factor have trace zero, the coefficients at the
 identity bound the dimensions discarded by the two commuting projectors. -/
-private lemma finrank_range_piTensorElem_pos
-    {G : Fin 2 → Type} [∀ i, Group (G i)] [∀ i, Fintype (G i)]
+private lemma le_finrank_range_piTensorElem
+    {G : Fin 2 → Type} [∀ i, Group (G i)] [∀ i, Finite (G i)]
     {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
     (ρ : Representation ℂ (∀ i, G i) W) (good : ∀ i, MonoidAlgebra ℂ (G i))
     (h_idem : ∀ i, IsIdempotentElem (good i))
     (h_trace : ∀ i (g : G i), g ≠ 1 →
       LinearMap.trace ℂ W (ρ.comp (MonoidHom.mulSingle G i) g) = 0)
     (loss : Fin 2 → ℝ) (h_coeff : ∀ i, ((1 - good i).coeff 1).re ≤ loss i)
-    (h_total_loss : loss 0 + loss 1 < 1) (h_dim : 0 < finrank ℂ W) :
-    0 < finrank ℂ (ρ.asAlgebraHom (piTensorElem good)).range := by
+    : (1 - loss 0 - loss 1) * finrank ℂ W ≤
+        (finrank ℂ (ρ.asAlgebraHom (piTensorElem good)).range : ℝ) := by
   classical
+  let : ∀ i, Fintype (G i) := fun i ↦ Fintype.ofFinite (G i)
   let factorRep (i : Fin 2) : Representation ℂ (G i) W := ρ.comp (MonoidHom.mulSingle G i)
   let proj (i : Fin 2) : End ℂ W := (factorRep i).asAlgebraHom (good i)
   have h_trace_bad (i : Fin 2) :
@@ -96,7 +97,7 @@ private lemma finrank_range_piTensorElem_pos
       (finrank ℂ (1 - proj i).range : ℝ) ≤ (loss i) * finrank ℂ W := by
     simpa only [(h_proj i).one_sub.isProj_range.trace, Complex.natCast_re] using h_loss i
   rw [h_good]
-  exact finrank_range_mul_pos_of_commuting_projections proj h_proj h_comm loss h_loss_dim h_total_loss h_dim
+  exact le_finrank_range_mul_of_commuting_projections proj h_proj h_comm loss h_loss_dim
 
 end Representation
 
@@ -111,11 +112,10 @@ def goodTupleDiscardedFraction (f r q₂ q : ℕ) : ℝ :=
     Real.exp (-((f : ℝ) / (2 * r * (2 * (r * Real.log q) + 1))))
 
 open scoped Classical in
-/-- The good-form projection at the two chosen primes has positive dimension
-when the sum of the two bounds for the discarded fractions is less than one. -/
-private lemma finrank_goodTupleFamilies_rowStage_pos
+/-- At the definite row stage, the principal space has positive dimension and the two
+projectors retain at least the fraction `1 - loss 0 - loss 1` of that dimension. -/
+private lemma finrank_goodTupleFamilies_rowStage_bounds
     {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
-    [Nontrivial (NumberField.InfinitePlace (P.E s))]
     {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ)
     (h_splitNorm : P.IsSplitPrimeProductNorm s p a)
     (h_levelRank : ∀ i, (2 * Fintype.card n) ^ 2 < p i)
@@ -139,7 +139,11 @@ private lemma finrank_goodTupleFamilies_rowStage_pos
         h_splitNorm.prime h_splitNorm.injective) h_splitNorm.injective
     let rep := levelRep (w := w) (H := ⊥) (V.formRep (typeKernel l (signsWAt number k j)))
       1 (MonoidHom.id _) (by simp)
-    0 < finrank ℂ (rep.asAlgebraHom (∑ c ∈ S, tupleIdem n c)).range := by
+    (1 - goodTupleDiscardedFraction (Core.numInfPlaces (P.E s)) (Fintype.card n) q₂ (p 0) -
+      goodTupleDiscardedFraction (Core.numInfPlaces (P.E s)) (Fintype.card n) q₂ (p 1)) *
+        (finrank ℂ (V.levelFormSubmodule (typeKernel l (signsWAt number k j)) (levelOf w ⊥) 1) : ℝ) ≤
+          (finrank ℂ (rep.asAlgebraHom (∑ c ∈ S, tupleIdem n c)).range : ℝ) ∧
+    0 < finrank ℂ (V.levelFormSubmodule (typeKernel l (signsWAt number k j)) (levelOf w ⊥) 1) := by
   intro w l S rep
   let : V.IsStd := h_std
   let : ∀ i, Fact (p i).Prime := fun i ↦ ⟨h_splitNorm.prime i⟩
@@ -247,15 +251,61 @@ private lemma finrank_goodTupleFamilies_rowStage_pos
       (ρ := (stdSpace (P.E s) n).weightRep
         (Exchange.regularParameterColumns l) (Exchange.regularParameterDetExp l))
       (χ := 1) h_free (finrank_pos_iff.2 inferInstance)
+  refine ⟨?_, h_dim⟩
   rw [← h_proj]
-  exact Representation.finrank_range_piTensorElem_pos ρ good h_idem h_trace loss h_coeff h_loss h_dim
+  exact Representation.le_finrank_range_piTensorElem ρ good h_idem h_trace loss h_coeff
+
+section RowStageDimension
+
+variable {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+  {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ) [∀ i, Fact (p i).Prime]
+  {r k B j : ℕ} (number : n ≃ Fin r) (weight : P.Φ s → ℕ) (q₂ : ℕ)
+
+variable [IsConjApart (FinPlace.ofAbovePrimeDividing (E := P.E s) a p)]
+
+local notation "rowParameter(" num "," dim "," wt "," gap ")" =>
+  (fun v ↦ paramWAt num (targetParameterAt dim (wt v) gap))
+
+local notation "rowTuples(" gen "," primes "," avoid "," rank ")" =>
+  Finset.map (Equiv.toEmbedding (Equiv.symm
+    (Equiv.piCurry fun i (u : FinPlace.AbovePrimeDividing gen (primes i)) ↦
+      Polynomial (ResField (Subtype.val u)))))
+    (Fintype.piFinset fun _ ↦ goodTuples avoid (Fintype.card rank))
+
+open scoped Classical in
+/-- At the definite row stage, the two good-tuple projectors retain at least the fraction
+`1 - loss 0 - loss 1` of the principal-level dimension, where `loss i` is
+`goodTupleDiscardedFraction` for the prime `p i`. -/
+lemma le_finrank_goodTupleFamilies_rowStage
+    (h_splitNorm : P.IsSplitPrimeProductNorm s p a)
+    (h_levelRank : ∀ i, (2 * Fintype.card n) ^ 2 < p i)
+    {t : ℕ} (h_k : 0 < k) (h_sizes : k + t + 1 ≤ B) (h_r : Odd r) (h_t : Odd t)
+    (h_weight : ∀ v, 2 * (2 * B) ≤ liftWeightAt (weight v) B 1)
+    (h_lift : ∀ v, 2 * B ≤ liftWeightAt (weight v) B j)
+    (h_size : 500 * Fintype.card n ^ 3 ≤ B)
+    (V : Space (P.E s) n (signsWAt number k j)) (h_std : V.IsStd)
+    [NeZero q₂] (h_rank : 1 < Fintype.card n)
+    (h_loss : goodTupleDiscardedFraction (Core.numInfPlaces (P.E s)) (Fintype.card n) q₂ (p 0) +
+      goodTupleDiscardedFraction (Core.numInfPlaces (P.E s)) (Fintype.card n) q₂ (p 1) < 1) :
+    (1 - goodTupleDiscardedFraction (Core.numInfPlaces (P.E s)) (Fintype.card n) q₂ (p 0) -
+      goodTupleDiscardedFraction (Core.numInfPlaces (P.E s)) (Fintype.card n) q₂ (p 1)) *
+        (finrank ℂ (V.levelFormSubmodule (typeKernel (rowParameter(number, k, weight, B)) (signsWAt number k j))
+          (levelOf (FinPlace.ofAbovePrimeDividing (E := P.E s) a p) ⊥) 1) : ℝ) ≤
+      (finrank ℂ ((levelRep (n := n) (E := P.E s) (w := FinPlace.ofAbovePrimeDividing (E := P.E s) a p) (H := ⊥)
+        (V.formRep (typeKernel (rowParameter(number, k, weight, B)) (signsWAt number k j))) 1
+        (MonoidHom.id (residueLinearGroup n (FinPlace.ofAbovePrimeDividing (E := P.E s) a p))) (by simp)
+        ).asAlgebraHom (∑ c ∈ rowTuples(a, p, q₂, n), tupleIdem n c)).range : ℝ) :=
+  (finrank_goodTupleFamilies_rowStage_bounds p h_splitNorm h_levelRank number weight
+    h_k h_sizes h_r h_t h_weight h_lift h_size V h_std q₂ h_rank h_loss).1
+
+end RowStageDimension
 
 open scoped Classical in
 /-- The dimension of the initial good forms is nonzero by comparison with
 the positive-dimensional good forms at a definite row stage. -/
 lemma finrank_goodTupleFamilies_grid_ne_zero
     {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
-    [Nontrivial (NumberField.InfinitePlace (P.E s))] [HasPrimitiveRoot5040 (P.E s)]
+    [HasPrimitiveRoot5040 (P.E s)]
     {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ)
     (h_splitNorm : P.IsSplitPrimeProductNorm s p a)
     (h_levelRank : ∀ i, (2 * Fintype.card n) ^ 2 < p i)
@@ -291,10 +341,14 @@ lemma finrank_goodTupleFamilies_grid_ne_zero
       h_splitNorm.prime h_splitNorm.injective) h_splitNorm.injective
   have h_eq := finrank_goodTupleFamilies_grid_eq_rowStage (w := w) h_even h_rank number weight
     h_k h_sizes h_r h_t h_weight h_lift h_size h_large V₀ V q₂ (0 : Fin 2)
-  have h_pos := finrank_goodTupleFamilies_rowStage_pos (a := a) p h_splitNorm
+  obtain ⟨h_bound, h_principal⟩ := finrank_goodTupleFamilies_rowStage_bounds (a := a) p h_splitNorm
     h_levelRank number weight h_k h_sizes h_r h_t h_weight h_lift h_size
     V h_std q₂ h_rank h_loss
-  exact h_eq.trans_ne h_pos.ne'
+  have h_fraction : 0 < 1 - goodTupleDiscardedFraction (Core.numInfPlaces (P.E s))
+      (Fintype.card n) q₂ (p 0) -
+      goodTupleDiscardedFraction (Core.numInfPlaces (P.E s)) (Fintype.card n) q₂ (p 1) := by
+    linarith only [h_loss]
+  exact h_eq.trans_ne (Nat.cast_pos.1 ((mul_pos h_fraction (Nat.cast_pos.2 h_principal)).trans_le h_bound)).ne'
 
 end AutomorphicForm
 

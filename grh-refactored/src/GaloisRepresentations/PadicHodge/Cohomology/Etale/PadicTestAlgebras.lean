@@ -1,6 +1,6 @@
 module
 
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
 public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 public import GaloisRepresentations.PadicHodge.PeriodRings.Tilt
 public import GaloisRepresentations.PadicHodge.PeriodRings.ComplexIntegers

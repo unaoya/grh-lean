@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.OpenCellSectionMatrix
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The Gram section γ_Z of the frame Gram matrix map on the unitary group G₁
@@ -39,7 +40,7 @@ Notions from other files:
 Source: undetermined.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

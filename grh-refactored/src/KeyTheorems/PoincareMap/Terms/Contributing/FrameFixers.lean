@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Contributing.ResidueLifts
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Frame fixers at the level primes

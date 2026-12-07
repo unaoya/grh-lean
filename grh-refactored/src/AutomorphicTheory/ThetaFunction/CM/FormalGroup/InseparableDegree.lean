@@ -16,7 +16,7 @@ For `α ∈ 𝒪_K` let `o(α)` be the order in `y` of `y(α z) ∈ 𝒪[[y]]` m
 
 * `C : CMLattice d` is a lattice `Λ` stable under `𝒪_K = quadInt d`, the ring of integers of
   `K = ℚ(√-d)` in `ℂ`, with a point `t = C.t` of order two modulo `Λ`.
-* `ιₚ : ℂ →+* ℂ_[p]` is the chosen place, `𝒪 = valRingCp p` is the valuation ring of `ℂ_[p]`, and
+* `ιₚ : ℂ →+* ℂ_[p]` is the chosen place, `𝒪 = PadicComplexInt p` is the valuation ring of `ℂ_[p]`, and
   `seriesToCp` is the inclusion `𝒪[[X]] → ℂ_[p][[X]]`.
 * `taylorVia ιₚ f` is the Taylor series of `f` at `0` with `ιₚ` applied to its coefficients.
 * `x` and `y` are the series of `C.translatedX` and `C.translatedY`, the coordinates of the curve
@@ -69,9 +69,9 @@ variable {d : ℕ} (C : CMLattice d) [PadicPlace p]
 `g ∈ 𝒪[[X]]` and take the order of the reduction of `g`. Here `y` is the Taylor series of
 `C.translatedY`. The value for `f` outside `𝒪[[y]]` has no meaning. -/
 noncomputable def reducedOrder (f : ℂ_[p]⟦X⟧) : ℕ∞ :=
-  let expansion : (valRingCp p)⟦X⟧ :=
+  let expansion : (PadicComplexInt p)⟦X⟧ :=
     Function.invFun (fun g ↦ subst (taylorVia ιₚ C.translatedY) (seriesToCp g)) f
-  (expansion.map (residue (valRingCp p))).order
+  (expansion.map (residue (PadicComplexInt p))).order
 
 lemma constantCoeff_taylorVia_translatedY : constantCoeff (taylorVia ιₚ C.translatedY) = 0 :=
   C.isSeriesGenerator_translatedY.constantCoeff_eq_zero
@@ -81,16 +81,16 @@ lemma coeff_one_taylorVia_translatedY : coeff 1 (taylorVia ιₚ C.translatedY) 
 
 /-- Every element of `C.integralSeriesRing = 𝒪[[y]]` is `g(y)` for an integral series `g`. -/
 lemma exists_eq_subst_of_mem_integralSeriesRing {f : ℂ_[p]⟦X⟧} (hf : f ∈ C.integralSeriesRing) :
-    ∃ g : (valRingCp p)⟦X⟧, f = subst (taylorVia ιₚ C.translatedY) (seriesToCp g) :=
+    ∃ g : (PadicComplexInt p)⟦X⟧, f = subst (taylorVia ιₚ C.translatedY) (seriesToCp g) :=
   (C.isSeriesGenerator_translatedY.mem_iff f).1 hf
 
 /-- For an integral series `g ∈ 𝒪[[X]]`, viewed in `ℂ_[p][[X]]` by `seriesToCp`, the reduced order
 of `g(y)` is the order of the reduction of `g` modulo the maximal ideal of `𝒪`, where `y` is the
 Taylor series of `C.translatedY`. -/
-lemma reducedOrder_subst_translatedY (g : (valRingCp p)⟦X⟧) :
+lemma reducedOrder_subst_translatedY (g : (PadicComplexInt p)⟦X⟧) :
     C.reducedOrder (subst (taylorVia ιₚ C.translatedY) (seriesToCp g)) =
-      (g.map (residue (valRingCp p))).order := by
-  have h_inj : Function.Injective fun u : (valRingCp p)⟦X⟧ ↦
+      (g.map (residue (PadicComplexInt p))).order := by
+  have h_inj : Function.Injective fun u : (PadicComplexInt p)⟦X⟧ ↦
       (subst (taylorVia ιₚ C.translatedY) (seriesToCp u) : ℂ_[p]⟦X⟧) :=
     C.isSeriesGenerator_translatedY.subst_injective.comp seriesToCp_injective
   rw [reducedOrder, Function.leftInverse_invFun h_inj g]
@@ -110,9 +110,9 @@ lemma reducedOrder_mul {f g : ℂ_[p]⟦X⟧} (hf : f ∈ C.integralSeriesRing)
 The reduced order of `g(T)` (its order in `y` modulo the maximal ideal) is the order of the
 reduction of `g` times the reduced order of `T`. -/
 lemma reducedOrder_subst {T : ℂ_[p]⟦X⟧} (hT : T ∈ C.integralSeriesRing) (hT₀ : constantCoeff T = 0)
-    (g : (valRingCp p)⟦X⟧) :
+    (g : (PadicComplexInt p)⟦X⟧) :
     C.reducedOrder (subst T (seriesToCp g)) =
-      (g.map (residue (valRingCp p))).order * C.reducedOrder T := by
+      (g.map (residue (PadicComplexInt p))).order * C.reducedOrder T := by
   -- With `T = u(y)` we have `g(T) = g(u)(y)`, and reduction commutes with substitution.
   obtain ⟨u, rfl⟩ := C.exists_eq_subst_of_mem_integralSeriesRing hT
   set y : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedY
@@ -125,7 +125,7 @@ lemma reducedOrder_subst {T : ℂ_[p]⟦X⟧} (hT : T ∈ C.integralSeriesRing) 
       subst_comp_subst_apply (.of_constantCoeff_zero (by rwa [constantCoeff_subst_eq hy₀] at hT₀))
         (.of_constantCoeff_zero' hy₀)]
   rw [h_comp, reducedOrder_subst_translatedY, reducedOrder_subst_translatedY,
-    show map (residue (valRingCp p)) (subst u g) = subst (u.map _) (g.map _) from map_subst hu g,
+    show map (residue (PadicComplexInt p)) (subst u g) = subst (u.map _) (g.map _) from map_subst hu g,
     order_subst (by simp [← coeff_zero_eq_constantCoeff_apply, hu₀])]
 
 /-- A series in `C.integralSeriesRing = 𝒪[[y]]` whose constant coefficient has norm one has the
@@ -317,13 +317,13 @@ modulo the maximal ideal) at most `2 i`, where `x` is the series of `C.translate
 lemma reducedOrder_aeval_translatedX_le {R : Polynomial ℂ} (hR : ∀ j : ℕ, ‖ιₚ (R.coeff j)‖ ≤ 1)
     {i : ℕ} (hi : ‖ιₚ (R.coeff i)‖ = 1) :
     C.reducedOrder ((R.map ιₚ).aeval (taylorVia ιₚ C.translatedX)) ≤ 2 * i := by
-  obtain ⟨S, hS⟩ : ∃ S : (valRingCp p)⟦X⟧, seriesToCp S = (R.map ιₚ : Polynomial ℂ_[p]) :=
+  obtain ⟨S, hS⟩ : ∃ S : (PadicComplexInt p)⟦X⟧, seriesToCp S = (R.map ιₚ : Polynomial ℂ_[p]) :=
     mem_range_seriesToCp.2 (by simpa using hR)
-  have h_coeff : ((coeff i S : valRingCp p) : ℂ_[p]) = ιₚ (R.coeff i) :=
+  have h_coeff : ((coeff i S : PadicComplexInt p) : ℂ_[p]) = ιₚ (R.coeff i) :=
     (congrArg (coeff i) hS).trans (by simp)
   have h_unit : IsUnit (coeff i S) := isUnit_integer_iff_norm_eq_one.2 (by rw [h_coeff, hi])
-  have h_order : (S.map (residue (valRingCp p))).order ≤ i :=
-    order_le i (h_unit.map (residue (valRingCp p))).ne_zero
+  have h_order : (S.map (residue (PadicComplexInt p))).order ≤ i :=
+    order_le i (h_unit.map (residue (PadicComplexInt p))).ne_zero
   have hx₀ : constantCoeff (taylorVia ιₚ C.translatedX) = 0 := by
     simp [translatedX, constantCoeff_taylorVia]
   rw [← subst_coe (.of_constantCoeff_zero' hx₀), ← hS,

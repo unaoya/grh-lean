@@ -44,6 +44,7 @@ private lemma hermiteSweep_seen (split : ValuationPairOps R) (rows : List n) (ι
     ext j
     simp [ih]
 
+omit [Fintype k] in
 /-- Partial reduction preserves triangular zeros in all processed columns. -/
 private lemma hermiteSweep_spec (split : ValuationPairOps R) (rows : List n) (hr : ∀ i, i ∈ rows)
     (ι : k ↪ n) (y : Matrix n k A) (wt : k → ℕ) (cols : List k) (hn : cols.Nodup)
@@ -211,12 +212,14 @@ def clearColsOfOrder (split : ValuationPairOps R) (rows : List n) (cols : List k
     (M : Matrix k n A) (ι : k ↪ n) : GL n A :=
   transposeGL (split.hermiteOfOrder rows cols ι Mᵀ 0).1⁻¹
 
+omit [Fintype k] in
 /-- The right multiplier is integral and clears the prescribed columns. -/
-lemma clearColsOfOrder_spec (split : ValuationPairOps R) (rows : List n) (cols : List k)
+lemma clearColsOfOrder_spec [Finite k] (split : ValuationPairOps R) (rows : List n) (cols : List k)
     (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols) (hn : cols.Nodup)
     (M : Matrix k n A) (ι : k ↪ n) :
     let V := split.clearColsOfOrder rows cols M ι
     V ∈ intGL n R ∧ ∀ a j, j ∉ Set.range ι → (M * V.val) a j = 0 := by
+  let : Fintype k := Fintype.ofFinite k
   let h := split.hermiteOfOrder rows cols ι Mᵀ 0
   obtain ⟨hU, -, hprod, -⟩ := split.hermiteOfOrder_spec rows cols hr hc hn ι Mᵀ 0
   change transposeGL h.1⁻¹ ∈ intGL n R ∧ _
@@ -229,9 +232,11 @@ lemma clearColsOfOrder_spec (split : ValuationPairOps R) (rows : List n) (cols :
   simpa [clearColsOfOrder, h, transposeGL, mul_apply, mul_comm] using
     (congrFun₂ h_rows j a).trans he
 
+open scoped Classical in
 /-- An exhaustive order is available for proofs that only need an existential conclusion. -/
-lemma exists_fullOrder (ι : Type*) [Fintype ι] [DecidableEq ι] :
+lemma exists_fullOrder (ι : Type*) [Finite ι] :
     ∃ l : List ι, l.Nodup ∧ ∀ i, i ∈ l := by
+  let : Fintype ι := Fintype.ofFinite ι
   obtain ⟨l, hn, he⟩ := exists_finsetOrder (Finset.univ : Finset ι)
   exact ⟨l, hn, fun i ↦ List.mem_toFinset.1 (he.symm ▸ Finset.mem_univ i)⟩
 
@@ -248,6 +253,8 @@ lemma exists_hermite (split : ValuationPairOps R) (ι : k ↪ n) (y : Matrix n k
   have hs := split.hermiteOfOrder_spec rows cols hr hc hn ι y wt
   exact ⟨h.1, hs.1, h.2, hs.2⟩
 
+omit [DecidableEq n] in
+open scoped Classical in
 /-- The primitive computation recovers the original conclusion from existence of a left inverse. -/
 lemma exists_primitiveMultiplier (split : ValuationPairOps R) {X : Matrix n k A}
     (hX : HasLeftInv X) (wt : k → ℕ := 0) :
@@ -258,9 +265,9 @@ lemma exists_primitiveMultiplier (split : ValuationPairOps R) {X : Matrix n k A}
   exact ⟨split.primitiveMultiplier rows cols hr hc hn X L hL wt,
     split.primitiveMultiplier_spec rows cols hr hc hn X L hL wt⟩
 
-omit [DecidableEq k] in
+omit [DecidableEq k] [Fintype k] in
 /-- Column clearing recovers the original existence statement for all finite indices. -/
-lemma exists_clearCols (split : ValuationPairOps R) (M : Matrix k n A) (ι : k ↪ n) :
+lemma exists_clearCols [Finite k] (split : ValuationPairOps R) (M : Matrix k n A) (ι : k ↪ n) :
     ∃ V ∈ intGL n R, ∀ᵉ (a : k) (j ∉ Set.range ι), (M * V.val) a j = 0 := by
   classical
   obtain ⟨rows, -, hr⟩ := exists_fullOrder n

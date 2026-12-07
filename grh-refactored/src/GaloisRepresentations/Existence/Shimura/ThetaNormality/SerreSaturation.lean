@@ -2,6 +2,8 @@ module
 
 public import GaloisRepresentations.Existence.General.Geometry.SerreTheorem
 public import GaloisRepresentations.Existence.Shimura.ThetaNormality.NormalGeneration
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Saturation of forms and Serre's theorem on sections of powers

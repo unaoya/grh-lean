@@ -470,7 +470,7 @@ lemma IsTiedPrimes.relLength_tied_le_sum_ker [ThePrime p]
     (hp : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0)
     (i : ι) (h_unr : ∀ g ∈ inertiaAbove S₀ᶜ, reduceModPow p M ρ g = 1)
     (h_triv_of_V : ∀ g : Gal(Ω/E), V i g → reduceModPow p M ρ g = 1) {O' : Type} [CommRing O']
-    [IsDomain O'] [IsDiscreteValuationRing O'] (e : O →+* O') {y : O'}
+    (e : O →+* O') {y : O'}
     (h_geom_sum : ∀ α : O', y ∣ α - 1 → (p ^ M : O') ∣ ∑ j ∈ range (p ^ N), α ^ j)
     (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
     {I : Finset (FinPlace E)} (hI : I ⊆ J) (hy_zero_of_first_mem : P₀ ∈ I → y = 0) :

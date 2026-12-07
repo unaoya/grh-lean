@@ -2,6 +2,9 @@ module
 
 public import GaloisRepresentations.Existence.PadicComparison.Descent.AlmostDescent
 public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Wang sequence on C × Bℕ, lines, and root systems of units via periodic sequences
@@ -784,7 +787,10 @@ lemma PadicTest.isLine_compatibleRoots
       map_mul' a b := by
         have h_x_mul (k : ℕ) :
             ((x (a * b)).val k).untilt = 1 * ((x a * x b).val k).untilt := by
-          simp [hx, mul_pow, mul_mul_mul_comm]
+          have h_period (n : Multiplicative ℚ≥0) :
+              ((x n).val k).untilt = ζ n ^ k * r n := hx n k
+          simp only [h_period, MulMemClass.coe_mul, Pi.mul_apply, map_mul, mul_pow,
+            mul_mul_mul_comm, one_mul]
         simpa using untilt_map_eq_mul_of_forall ϕ 1 (x (a * b)) (x a * x b) h_x_mul }
   have h_sys_one {D : PadicTest} (ϕ : Hom D) : sys ϕ (ofAdd 1) = (baseOfHom ϕ).1 (r (ofAdd 1)) := by
     -- `ζ 1 = 1`, so the sequence `x 1` lifts the constant `r 1`

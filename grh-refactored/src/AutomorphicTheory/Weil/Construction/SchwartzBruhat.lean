@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.Weil.Construction.FiniteMultiplier
+public import AutomorphicTheory.Weil.Construction.FiniteHeisenbergVacuum
 public import Representations.UnitaryGroups.ClassField.Local.AdelesAtPlaces
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 
@@ -36,7 +37,7 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups Weil
 
 namespace UnitaryGroups.Space
 end UnitaryGroups.Space
@@ -121,8 +122,8 @@ lemma boxIndicator_apply (x : n → 𝔸f E) :
 omit [IsCMField E] [Fintype n] [DecidableEq n] in
 lemma mem_integralBox {x : n → 𝔸f E} : x ∈ integralBox n S ↔ ∀ i : n, idem S * x i ∈ Ô E := .rfl
 
-omit [IsCMField E] [DecidableEq n] in
-lemma isOpen_integralBox : (integralBox n S).IsOpen := isOpen_stdLattice.preimage (by continuity)
+omit [IsCMField E] [DecidableEq n] [Fintype n] in
+lemma isOpen_integralBox [Finite n] : (integralBox n S).IsOpen := isOpen_stdLattice.preimage (by continuity)
 
 open scoped Classical in
 /-- The component of the idele `detOn S g` (`g` a finite adelic unitary point) at a finite place
@@ -200,8 +201,9 @@ lemma isLocallyConstant_selfDualAddChar [WeilData E] : IsLocallyConstant (selfDu
   simp_all [map_add_eq_mul, selfDualAddChar_eq_one_of_mem]
 
 open scoped Classical in
+omit [Fintype n] in
 /-- The indicator of the vectors integral at every place of `S` is Schwartz–Bruhat above `S`. -/
-instance isSchwartzBruhat_boxIndicator : IsSchwartzBruhat S (boxIndicator n S) where
+instance isSchwartzBruhat_boxIndicator [Finite n] : IsSchwartzBruhat S (boxIndicator n S) where
   idem_smul := by simp [integralBox, smul_smul, idem_mul_self]
   -- The box is an open subgroup, hence also closed.
   locally_constant :=
@@ -237,9 +239,19 @@ lemma comp {m : Type*} [Fintype m] {A : Matrix n m (𝔸f E)} (B : Matrix m n (�
     refine ⟨idem S • (A *ᵥ x + y), h_supp _ hx, ?_⟩
     simp only [← h_smul, add_sub_cancel_right, h_left_inv]
 
+omit [Fintype n] [DecidableEq n] in
 /-- A translate of a Schwartz–Bruhat function above `S` is Schwartz–Bruhat above `S`. -/
 instance comp_add (y : n → 𝔸f E) : IsSchwartzBruhat S fun x : n → 𝔸f E ↦ Ψ (x + y) := by
-  simpa using comp (A := diagonal 1) 1 (by simp) y
+  refine ⟨fun x ↦ ?_, hΨ.locally_constant.comp_continuous (by fun_prop), ?_⟩
+  · calc
+      Ψ (idem S • x + y) = Ψ (idem S • (idem S • x + y)) := (hΨ.idem_smul _).symm
+      _ = Ψ (idem S • (x + y)) := by simp [smul_add, smul_smul, idem_mul_self]
+      _ = Ψ (x + y) := hΨ.idem_smul _
+  · obtain ⟨C, hC, h_mem⟩ := hΨ.compact_support
+    refine ⟨(fun z : n → 𝔸f E ↦ z - idem S • y) '' C, hC.image (by fun_prop), fun x hx ↦ ?_⟩
+    refine ⟨idem S • (x + y), h_mem _ hx, ?_⟩
+    change idem S • (x + y) - idem S • y = idem S • x
+    rw [smul_add, add_sub_cancel_right]
 
 /-- The composite of a Schwartz–Bruhat function above `S` with an invertible matrix over the finite
 adeles is Schwartz–Bruhat above `S`. -/
@@ -247,10 +259,11 @@ instance comp_mulVec (g : GL n (𝔸f E)) :
     IsSchwartzBruhat S fun x : n → 𝔸f E ↦ Ψ (g.val *ᵥ x) := by
   simpa using comp g.inv (by simp) 0
 
+omit [Fintype n] in
 /-- Let Ψ be Schwartz–Bruhat above S (instance `hΨ`) and t a finite idele, with Ψ(y) = Ψ(x) when
 Ψ(x) ≠ 0 and t⁻¹(y − x) is integral on S. Then there is a finite set A of vectors q with Ψ(q) ≠ 0
 such that Ψ = ∑_{q ∈ A} Ψ(q) · `cosetIndicator S t q`. -/
-lemma eq_sum_cosetIndicator (t : (𝔸f E)ˣ)
+lemma eq_sum_cosetIndicator [Finite n] (t : (𝔸f E)ˣ)
     (h_per : ∀ x : n → 𝔸f E, Ψ x ≠ 0 → ∀ y : n → 𝔸f E,
       t⁻¹.val • (y - x) ∈ integralBox n S → Ψ y = Ψ x) :
     ∃ A : Finset (n → 𝔸f E), (∀ q ∈ A, Ψ q ≠ 0) ∧ Ψ = ∑ q ∈ A, Ψ q • cosetIndicator S t q := by
@@ -308,10 +321,11 @@ lemma integrableOn_mul {F : (n → 𝔸f E) → ℂ} (hF : Continuous F) :
     exact ⟨idem S • x, h_supp x (right_ne_zero_of_mul hx), idem Sᶜ • x, hx_box, h_split⟩
   exact .of_inter_support isOpen_integralBox.measurableSet (h_int.mono_set h_subset)
 
+omit [Fintype n] in
 /-- A Schwartz–Bruhat function Ψ above S (instance `hΨ`) lies in a subspace P if each y with
 Ψ(y) ≠ 0 has a neighbourhood U such that P contains every coset function `cosetIndicator S t z`,
 t an integral idele, whose coset has S-parts in U. -/
-lemma mem_of_cosets (P : Submodule ℂ ((n → 𝔸f E) → ℂ))
+lemma mem_of_cosets [Finite n] (P : Submodule ℂ ((n → 𝔸f E) → ℂ))
     (h_small : ∀ y : n → 𝔸f E, Ψ y ≠ 0 → ∃ U ∈ nhds y,
       ∀ (t : (𝔸f E)ˣ) (z : n → 𝔸f E), t.val ∈ Ô E →
         (∀ x : n → 𝔸f E, t⁻¹.val • (x - z) ∈ integralBox n S → idem S • x ∈ U) →
@@ -370,12 +384,21 @@ end
 
 end IsSchwartzBruhat
 
-open scoped Classical in
+omit [Fintype n] [DecidableEq n] in
 /-- The coset functions are Schwartz–Bruhat above `S`. -/
-instance (t : (𝔸f E)ˣ) (z : n → 𝔸f E) :
+instance instIsSchwartzBruhatCosetIndicator [Finite n] (t : (𝔸f E)ˣ) (z : n → 𝔸f E) :
     IsSchwartzBruhat S fun x : n → 𝔸f E ↦ cosetIndicator S t z x := by
-  -- `using!`: simp unfolds `boxIndicator` only in the goal, and unfolding it in the term times out.
-  simpa [sub_eq_add_neg] using! (isSchwartzBruhat_boxIndicator.comp_add _).comp_mulVec (.scalar _ _)
+  have h_box := isSchwartzBruhat_boxIndicator (n := n) (S := S)
+  have h_scaled : IsSchwartzBruhat S fun x : n → 𝔸f E ↦ boxIndicator n S (t⁻¹.val • x) := by
+    refine ⟨fun x ↦ ?_, h_box.locally_constant.comp_continuous (by fun_prop), ?_⟩
+    · rw [smul_comm t⁻¹.val (idem S)]
+      exact h_box.idem_smul _
+    · obtain ⟨C, hC, h_mem⟩ := h_box.compact_support
+      refine ⟨(fun x : n → 𝔸f E ↦ t.val • x) '' C, hC.image (by fun_prop), fun x hx ↦ ?_⟩
+      refine ⟨idem S • (t⁻¹.val • x), h_mem _ hx, ?_⟩
+      change t.val • (idem S • (t⁻¹.val • x)) = idem S • x
+      rw [smul_comm t.val (idem S), smul_smul t.val t⁻¹.val, t.mul_inv, one_smul]
+  simpa only [cosetIndicator, sub_eq_add_neg] using h_scaled.comp_add (-z)
 
 include hS in
 /-- For `S` disjoint from its conjugate (hypothesis `hS`), the idempotents of `S` and of `S̄` have
@@ -538,6 +561,7 @@ lemma schrodingerAct_star_idem_smul (y : n → 𝔸f E) :
   rw [schrodingerAct_apply, h_exp x, h_part x]
 
 include hS in
+omit [DecidableEq n] in
 /-- The Schrödinger operators keep the Schwartz–Bruhat functions above `S`. -/
 instance (y : n → 𝔸f E) : IsSchwartzBruhat S (schrodingerAct S y Ψ) := by
   -- `schrodingerAct S y Ψ` is the translate of `Ψ` by `y` times a locally constant function.
@@ -559,6 +583,7 @@ instance (y : n → 𝔸f E) : IsSchwartzBruhat S (schrodingerAct S y Ψ) := by
 /-! ### Translates of the box function span -/
 
 open UnitaryGroups.Space in
+omit [DecidableEq n] in
 /-- Let `E` be a CM number field with Weil data (instances `CMType E`, `WeilData E`; they fix the
 character in `schrodingerAct`), `n` a finite index type and `S` a set of finite places of `E`
 disjoint from its complex conjugate. Let `Φ` be a function on finite adelic `n`-vectors that is

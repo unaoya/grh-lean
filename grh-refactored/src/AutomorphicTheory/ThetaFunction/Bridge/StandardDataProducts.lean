@@ -59,7 +59,7 @@ Notions from other files:
   `a` times the factor that keeps it a theta function.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -109,7 +109,7 @@ end Frames
 /-- The product over `i : I` of the quotients `(T_{y_i} θ)(δ̄ z_i) / θ(z_i)^N` at `z_i = μ_i z`.
 Here `T_{y_i}` is the degree-one twisted translation by `y_i`. Each quotient is formed in the
 p-adic Taylor series ring before the linear substitution. -/
-noncomputable def CMLattice.twistedTranslateThetaProdQuotient {d : ℕ} [PrimeSevenModEight d]
+noncomputable def CMLattice.twistedTranslateThetaProdQuotient {d : ℕ}
     (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] {I X : Type} [Fintype I] [Fintype X]
     (μ : I → X → ℂ_[p]) (δ : ℂ) (N : ℕ) (y : I → ℂ) : MvPowerSeries X ℂ_[p] :=
   ∏ i : I, (C.thetaTaylorQuotient N (fun z ↦ C.twistedTranslate 1 (y i) C.θ (conj δ * z))).subst
@@ -188,9 +188,10 @@ lemma finiteImage_singleCoordDivVector_mem [DecidableEq n] {I : Type} {w : I →
 
 variable [Fintype n]
 
+omit [Fintype n] in
 /-- A finite adelic vector that is integral above `p` becomes integral everywhere after
 multiplication by its prime-to-`p` denominator. -/
-lemma coprimeDenominator_of_mem_integralAfter_spec {x : n → 𝔸f (P.E s)}
+lemma coprimeDenominator_of_mem_integralAfter_spec [Finite n] {x : n → 𝔸f (P.E s)}
     (hx : x ∈ integralAfter (1 : 𝓞 P.K) fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal) :
     let m := finiteAdeleCoprimeDenominator p x
     p.Coprime m ∧ ∀ c : n, m * x c ∈ Ô (P.E s) :=
@@ -200,7 +201,7 @@ omit [Fact (Nat.Prime p)] in
 /-- A finite family of rational translates preserves the Weil vectors translated by the given
 finite adeles and preserves integrality after multiplication by `δ` at the places above `p`. -/
 lemma exists_rho_finiteImage_family_eq_and_mem_integralAfter [DecidableEq n]
-    {J : Type} [Fintype J] {ε : n → ℤˣ} {V : Space (E P s) n ε} [V.IsStd]
+    {J : Type} [Finite J] {ε : n → ℤˣ} {V : Space (E P s) n ε}
     {F : 𝒮 V} (hF : F ∈ V.finitePart) {δ : 𝓞 P.K} {x : J → n → 𝔸f (P.E s)}
     (hx : ∀ j, x j ∈ integralAfter δ fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal) :
     ∃ γ : J → n → P.E s, ∀ j,
@@ -231,9 +232,10 @@ lemma exists_rho_finiteImage_family_eq_and_mem_integralAfter [DecidableEq n]
   exact ⟨h_translate, by
     simpa only [sub_add_cancel] using add_mem (integralAfter.stdLattice_le hγ) (hx j)⟩
 
+omit [Fintype n] in
 /-- With a rational translate supplied, its denominator is the prime-to-`p` denominator
 of the finite image after scaling by `δ`. -/
-lemma rationalTranslationDenominator_spec {δ : 𝓞 P.K} {γ : n → P.E s}
+lemma rationalTranslationDenominator_spec [Finite n] {δ : 𝓞 P.K} {γ : n → P.E s}
     (hγ : finiteImage γ ∈ integralAfter δ fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal) :
     let m := finiteAdeleCoprimeDenominator p
       (finiteImage (fun c ↦ algebraMap P.K (P.E s) δ * γ c))

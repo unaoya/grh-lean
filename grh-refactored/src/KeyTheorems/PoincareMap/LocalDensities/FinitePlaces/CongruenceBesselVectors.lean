@@ -2,6 +2,8 @@ module
 
 public import KeyTheorems.PoincareMap.LocalDensities.Places.Densities
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Bessel vectors on cosets of the congruence subgroup

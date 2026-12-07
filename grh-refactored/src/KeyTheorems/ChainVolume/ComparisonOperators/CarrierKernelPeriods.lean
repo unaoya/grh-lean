@@ -6,7 +6,6 @@ public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPla
 public import KeyTheorems.ChainVolume.ComparisonOperators.ThetaKernelIsolation
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierHeckeIndices
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
@@ -16,6 +15,10 @@ public import AutomorphicTheory.ThetaLift.SingleLifts.AdjointThetaLift
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import KeyTheorems.ChainVolume.ComparisonGeometry.LineCoordinates
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-! # Carrier periods of the reproducing kernel -/
 
@@ -64,7 +67,7 @@ private lemma mul_alpha_mul_mem_integralAdeles_of_reduction_eq_zero
 
 /-- `‖Φ w (q / π²)‖ = q / M` at every infinite place when `π * star π = M`. -/
 private lemma norm_div_square_eq_div_of_mul_star
-    {E : Type} [Field E] [CMType E] [WeilData E] (π : 𝓞 E)
+    {E : Type} [Field E] [CMType E] (π : 𝓞 E)
     {q M : ℕ} (h_normPi : π * star π = M) (w : InfinitePlace E) :
     ‖Φ w (q / algebraMap (𝓞 E) E (π ^ 2))‖ = (q : ℝ) / M := by
   simpa [sq, -Nat.cast_mul] using
@@ -74,7 +77,7 @@ private lemma norm_div_square_eq_div_of_mul_star
 `minimumBound / (6 * conductor * (f * t)^2 * t * t)` when `minimumBound` bounds the
 product of the two minima from below and `t` bounds both ranks. Here `f` counts the infinite places. -/
 private lemma div_le_firstMinimum_hom_of_rank_le
-    {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+    {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     [Fintype n'] [DecidableEq n'] [Nonempty n] [Nonempty n'] {s : n → ℤˣ} {s' : n' → ℤˣ}
     (V : Space E n s) (V' : Space E n' s') {conductor t : ℕ} [NeZero conductor]
     (h_diff : (conductor : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
@@ -273,7 +276,7 @@ theorem exists_sum_thetaKernelPeriod_eq_integral_of_pairedDetProd
 /-- The definite-group translates of the Fock polynomial of a Weyl vector
 are in the span of the Fock images of the basis minor products. -/
 private lemma realPairWeil_fockLetters_mem_span_nablaBasis
-    {E n n' : Type} [Field E] [CMType E] [WeilData E]
+    {E n n' : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
     (s : n → ℤˣ) (ord : n → ℕ) (η : ℤˣ) (γ : InfinitePlace E → ℤ)
     (y : GInf E (1 : n' → ℤˣ)) {κ : InfinitePlace E → ℕ → ℕ}
@@ -293,7 +296,7 @@ real reproducing integral to vanish. The polynomial in each reproducing term
 is represented by a vector supported at its class. -/
 private theorem integral_mul_sum_eq_zero_of_kernelClassPairing
     {E n n' I J V : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n'] [Fintype I] [Fintype J]
+    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n'] [Fintype I] [Finite J]
     [AddCommMonoid V] [StarAddMonoid V] [Module ℂ V]
     {s : n → ℤˣ} {o : n → ℤ} {u : InfinitePlace E → n → ℤ}
     {𝔪 : Modulus E} {N : 𝓞 E} [Fact (N ≠ 0)]
@@ -319,6 +322,7 @@ private theorem integral_mul_sum_eq_zero_of_kernelClassPairing
     ∫ h : GInf E s, F (g * (h, 1)) * (∑ i, c i * period i (g * (h, 1))) *
       holMinorsPi s u h = 0 := by
   classical
+  let : Fintype J := Fintype.ofFinite J
   obtain ⟨a₀, h_repro⟩ :=
     reproducing_formula_modKernel ho hN h𝔪 S ha hb h_dom h_int h_rank e hQ₀_ne hQ₀_hol Q h_span g
   refine (h_repro _ (mul_sum_mem_rapidOfLevel h_level)).trans

@@ -16,7 +16,7 @@ See `Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels` fo
 at split places.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace AutomorphicForm.LevelPlaces
 end AutomorphicForm.LevelPlaces

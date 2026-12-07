@@ -24,7 +24,7 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.UnfoldedCutPeriod
 public import AutomorphicTheory.ThetaLift.Weil.SeesawNormalization
 public import AutomorphicTheory.ThetaLift.Weil.IteratedCutIntegrals
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import MainProof.Data.HermitianSpaces
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
@@ -83,6 +83,8 @@ public import AutomorphicTheory.ThetaLift.UpperRow.RamifiedLiftVanishing
 public import AutomorphicTheory.AutomorphicForm.SourceForms.ScalingPrimitives
 public import MainProof.Data.Defs
 public import MainProof.Data.Sizes.Ranks
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-! # The standard coefficients of the lower seesaw chain -/
 
@@ -209,7 +211,6 @@ open TensorProduct Seesaw Space Grading Prod
 
 variable {P : Parameters} {D : AdmissibleData P} (ϑ : (ClassField.TameChar D.E (D.M * D.N))) (y : ∀ k : ℕ, Gf D.E (D.Y k))
 
-set_option synthInstance.maxSize 512 in
 /-- The action of `(1, u)` on the second tensor factor fixes `evaluatedDatum ϑ y i` if
 `y (2 * i + 2)⁻¹ * z * y (2 * i + 2) ∈ levelY ϑ (2 * i + 2)`, where `z` is the image of
 `u` in `U(Y_{2i+2})`. The conjugated point is integral and reduces to `1` at the chosen
@@ -281,7 +282,7 @@ noncomputable abbrev unfoldStageOn :
     (fun j ↦ D.chainChar ϑ (j + 1)) (datumY ϑ) t φ.1 (fun j ↦ (ξ j, y j))
 
 /-- The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. -/
-noncomputable abbrev unfoldStage (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} {s : ℕ} [Fintype X]
+noncomputable abbrev unfoldStage (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} {s : ℕ}
     [DecidableEq X] (Y' : Grading (D.spaceY (k + 1)) D.N X s) : UnitaryGroups.G D.E (D.signsY (k + 1)) → ℂ :=
   unfoldBesselStageFromForm (m := 2 * D.ϱ + 1) (fun j hj ↦ D.gradingY j hj)
     (fun j ↦ D.chainChar ϑ (j + 1)) (datumY ϑ) t φ.1 (fun j ↦ (ξ j, y j)) k hk Y'
@@ -310,8 +311,9 @@ private lemma isThetaLift_liftKernel (D : AdmissibleData P) (j : ℕ) :
     IsThetaLift D.liftColumnCounts
       (D.lastEntry j) (D.lastEntry (j + 1))
     (fun ϑ : (ClassField.TameChar D.E (D.M * D.N)) ↦ rankTwist (D.chainChar ϑ (j + 1)))
-    fun ϑ : (ClassField.TameChar D.E (D.M * D.N)) ↦ (D.liftKernel ϑ j).lift :=
-  isThetaLift_thetaKernel (by simp)
+    fun ϑ : (ClassField.TameChar D.E (D.M * D.N)) ↦ (D.liftKernel ϑ j).lift := by
+  simp only [AdmissibleData.liftKernel, CyclotomicTower.Parameters.normalizedThetaKernel]
+  exact isThetaLift_thetaKernel (by simp)
 
 end Stages
 

@@ -120,7 +120,7 @@ lemma HasBoxOverlap.termDiscNorm_le [S.HasLevelAndSizeBounds] (h_near : S.HasBox
 
 /-- The second moment `D_j` against which the size of a term of cell rank `j` is measured is
 nonnegative. -/
-lemma cellRankSecondMoment_nonneg [S.HasLevelAndSizeBounds] (j : Fin (𝔰.ϱ + 2)) :
+lemma cellRankSecondMoment_nonneg (j : Fin (𝔰.ϱ + 2)) :
     0 ≤ S.cellRankSecondMoment j := by
   rw [cellRankSecondMoment]
   split_ifs <;> positivity [mainSecondMoment_nonneg (S := S), identitySecondMoment_nonneg (S := S),
@@ -129,7 +129,7 @@ lemma cellRankSecondMoment_nonneg [S.HasLevelAndSizeBounds] (j : Fin (𝔰.ϱ + 
 /-- At the top cell rank the orbit bound at `x` is
 `τ² (mainSecondMoment / (normalizedBesselOrderTimesClassCount M ^ (2 ϱ f k) x ^ k)) ^ (1 / 2)`, where `τ` is `tailScale`,
 `M` is the level and `f` is the number of infinite places. -/
-lemma orbitBound_top [S.HasLevelAndSizeBounds] (x : ℝ) : S.orbitBound ⊤ x = S.tailScale ^ 2 *
+lemma orbitBound_top (x : ℝ) : S.orbitBound ⊤ x = S.tailScale ^ 2 *
     √(S.mainSecondMoment / (S.normalizedBesselOrderTimesClassCount *
       (S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) * x ^ 𝔰.k))) := by
   rw [orbitBound, S.cellRankSecondMoment_of_lt (by simp), min_eq_left (by simp), mul_pow,
@@ -307,7 +307,7 @@ the number of classes and `N = -h(z, z)` the prime `S.N`, `n_p = normalizedBesse
 `#R̄₀ n_X N ^ (-k f)`, and `a_* = scaledSiegelConst` is `#R̄₀ n_X` times
 `unipotentOrder = M ^ (f ϱ (2 k + 2 ϱ + 1))` times `siegelConst = (π ^ k / ((k - 1)! N ^ k)) ^ f
 |disc E| ^ (1 / 4) vol(Ô) ^ k`. -/
-lemma two_pow_mul_normalizedBesselOrderTimesClassCount_mul_le [S.HasLevelAndSizeBounds] :
+lemma two_pow_mul_normalizedBesselOrderTimesClassCount_mul_le :
     2 ^ (𝔰.k * numInfPlaces E) * (S.normalizedBesselOrderTimesClassCount * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k)) ≤
       S.tailScale * (S.scaledSiegelConst * volÔ E ^ 𝔰.n) := by
   -- With `x = 200 f k rd` we have `x ^ 1000 ≤ b`, so `x ^ (4 k f) ≤ τ`. This absorbs the powers of

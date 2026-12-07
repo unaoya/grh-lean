@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix
 
 /-!
@@ -31,7 +31,7 @@ open Finset Matrix Real NumberField
 conjugated squared-norm bound to `exp (L - (∑ τ, β τ) * log N)` times the squared norm of
 the conjugated input. -/
 lemma weylNormSq_smul_mulVec_le_of_mul_star {E : Type} [Field E] [CMType E]
-    {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
+    {n n' : Type} [Fintype n] [Fintype n']
     {κ κ' : InfinitePlace E → ℕ → ℕ} (σ : ℂ →+* ℂ)
     (z : E) (N : ℕ) [NeZero N] (hz : z * star z = N)
     (β : InfinitePlace E → ℤ) (br : Matrix (WeylIndex n' κ') (WeylIndex n κ) ℤ)
@@ -39,6 +39,7 @@ lemma weylNormSq_smul_mulVec_le_of_mul_star {E : Type} [Field E] [CMType E]
     (ξ : WeylIndex n κ → ℂ) :
     weylNormSq (σ ∘ ((∏ τ : InfinitePlace E, Φ τ (star z) ^ (-β τ)) • (br.map (↑) *ᵥ ξ))) ≤
       exp (L - (∑ τ : InfinitePlace E, β τ : ℝ) * log N) * weylNormSq (σ ∘ ξ) := by
+  classical
   let c : ℂ := ∏ τ : InfinitePlace E, Φ τ (star z) ^ (-β τ)
   have hz_ne : z ≠ 0 :=
     left_ne_zero_of_mul (hz.trans_ne (Nat.cast_ne_zero.mpr (NeZero.ne N)))

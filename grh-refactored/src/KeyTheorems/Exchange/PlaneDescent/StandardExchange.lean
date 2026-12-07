@@ -1,10 +1,16 @@
 module
 
+public import KeyTheorems.Exchange.TopOfTower.ParabolicThetaPeriods
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.OppositeSigns
 public import Representations.UnitaryGroups.Adelic.Reduction.DefiniteClassSums
 public import AutomorphicTheory.Weil.DualPair.Flip
+public import KeyTheorems.Exchange.TopOfTower.ArchimedeanNormalizedSections
+public import KeyTheorems.Exchange.TopOfTower.ArchimedeanFrameSections
+public import KeyTheorems.Exchange.TopOfTower.UnitaryFrameCoordinates
 public import KeyTheorems.Exchange.TopOfTower.ArchimedeanData
 public import KeyTheorems.Exchange.PlaneDescent.RemovingPlanes
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
@@ -108,13 +114,13 @@ def normNegOneAtRamifiedPlaces {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameC
     (SemilocalField.O : Subring (LocProd 𝔠.ramifiedPlaces))ˣ :=
   normNegOne.map ((evalPlaces 𝔠.ramifiedPlaces).restrict _ _ evalPlaces_mem_O).toMonoidHom
 
-/-- The semilocal character of the norm-minus-one integral unit raised to `rank`.
-Formerly `adjointFiniteFunctionPhase`, this is the scalar on the finite function under adjoint
-transport. -/
+/-- The scalar on the finite function under adjoint transport, given by the semilocal character
+of the norm-minus-one integral unit raised to `rank`. -/
 def normNegOneCharacterPow {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (rank : ℕ) : Circle :=
   ⟨𝔠.semilocalChar (normNegOneAtRamifiedPlaces 𝔠) ^ rank, mem_sphere_zero_iff_norm.mpr
     (by simp [TameLocalChar.norm_eq_one, IsIntegralUnit, isIntegralUnit_iff_isUnit.2])⟩
 
+omit [Fintype r] [DecidableEq r] in
 /-- Let `σ` split `n` into `b` and `r`, let `𝔠` be a tame character: a character `ν = 𝔠.character`
 of `[U(1)]` of weight `μ`, tamely ramified exactly at a finite set `S = 𝔠.ramifiedPlaces` of split
 places, and let `y` lie in the real Fock space of `(V', W)`. Put
@@ -134,6 +140,8 @@ lemma localDatum_adjointFockVector_eq_smul (W : Space E n s) (V' : Space E b u) 
         localDatum W (flipSpace V') (adjointFockVector y)
             (fun x : Matrix b n (LocProd 𝔠.ramifiedPlaces) ↦ Ψ xᵀ) 𝔠.readsAt.star =
           (normNegOneCharacterPow 𝔠 (card b) : ℂ) • (adjointCoords E s u).map (localDatum V' W y Ψ 𝔠.readsAt) := by
+  classical
+  let : Finite r := Finite.of_injective (σ ∘ Sum.inr) (σ.injective.comp Sum.inr_injective)
   let f : CoordChange E (.id ℂ) (homSigns u s) (homSigns s (-u)) := adjointCoords E s u
   let ε := normNegOneAtRamifiedPlaces 𝔠
   refine ⟨Circle.norm_coe _, fun Φ Ψ hΨ hΦΨ ↦ ?_⟩
@@ -166,6 +174,7 @@ noncomputable def adjointIntegralPhase (W : Space E n s) (V' : Space E b u)
   normNegOneCharacterPow 𝔠 (card b) * pairThetaFlipPhase star_normNegOne_mul_self rfl V' W
     (flipSpace V') 1 (rankTwist 𝔠.character⁻¹ n)
 
+omit [Fintype r] [DecidableEq r] in
 /-- Let `W` have even rank, split by `σ` into `b` and `r`, let `𝔠` be a tame character: a character
 `ν = 𝔠.character` of `[U(1)]` of weight `μ`, tamely ramified exactly at a finite set
 `S = 𝔠.ramifiedPlaces` of split places, and put `rankCharacter = rankTwist ν⁻¹ n = ν⁻¹ υ ^ (rk W / 2)`. Put

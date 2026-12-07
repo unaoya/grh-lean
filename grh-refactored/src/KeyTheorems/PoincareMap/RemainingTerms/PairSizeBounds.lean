@@ -130,7 +130,7 @@ Let `c`, `c'` be classes and `γ` a rational point of cell rank `j = S.cellRank 
 `G = S.congruenceScaledGauge j c c' γ` is positive. If the constant `S.cellRankSecondMoment j` is at most `D`,
 then the square of the size `S.orbitBoundAtMaxGauge c c' γ` is at most `τ⁴ D / (n_p G ^ k)`. -/
 lemma orbitBoundAtMaxGauge_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
-    [S.HasLevelAndSizeBounds] {c c' : S.Classes} {γ : S.G E} {D : ℝ}
+    {c c' : S.Classes} {γ : S.G E} {D : ℝ}
     (h_gauge_pos : 0 < S.congruenceScaledGauge (S.cellRank γ) c c' γ)
     (hD : S.cellRankSecondMoment (S.cellRank γ) ≤ D) :
     S.orbitBoundAtMaxGauge c c' γ ^ 2 ≤
@@ -149,7 +149,7 @@ lattice `S.pairLattice`. Let `η > 0`. If `(d η)²` is at most the product of t
 constants `S.cellRankSecondMoment` of both cell ranks are at most `D`, then the product of the sizes
 `S.orbitBoundAtMaxGauge` is at most `τ⁴ D η ^ (-k) d ^ (-k) / n_p`. -/
 lemma IsNearPairOverAgreeingBlock.orbitBoundAtMaxGauge_mul_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) {η D : ℝ} (hη : 0 < η)
     (h_gain : (S.pairDiscriminant c c' γ γ' * η) ^ 2 ≤
       S.congruenceScaledGauge (S.cellRank γ) c c' γ * S.congruenceScaledGauge (S.cellRank γ') c c' γ')
@@ -184,7 +184,7 @@ Let `η > 0`. Suppose that `(d η)²` is at most the product of the two gauges, 
 constants `S.cellRankSecondMoment` of both cell ranks, and `τ ^ (l + 6) D η ^ (-k) ≤ B`. Then the
 product of the sizes `S.orbitBoundAtMaxGauge` is at most `B d ^ (-k) / (τ ^ (l + 2) n_p)`. -/
 lemma IsNearPairOverAgreeingBlock.ofReal_orbitBoundAtMaxGauge_mul_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) {η D B : ℝ} (hη : 0 < η)
     (h_gain : (S.pairDiscriminant c c' γ γ' * η) ^ 2 ≤
       S.congruenceScaledGauge (S.cellRank γ) c c' γ * S.congruenceScaledGauge (S.cellRank γ') c c' γ')
@@ -208,8 +208,7 @@ lemma IsNearPairOverAgreeingBlock.ofReal_orbitBoundAtMaxGauge_mul_le {E : Type} 
   grw [← ofReal_mul' (by positivity), hq.orbitBoundAtMaxGauge_mul_le hη h_gain hD hD', h_const]
 
 /-- The number `n³ + 1` of possible coranks is at most `τ = S.tailScale`. -/
-lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
-    [S.HasLevelAndSizeBounds] : ((𝔰.n ^ 3 + 1 : ℕ) : ℝ) ≤ S.tailScale := by
+lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰) : ((𝔰.n ^ 3 + 1 : ℕ) : ℝ) ≤ S.tailScale := by
   have hb : 2 ≤ S.b := two_le_b
   calc
     _ = (𝔰.n : ℝ) ^ 3 + 1 := by norm_cast

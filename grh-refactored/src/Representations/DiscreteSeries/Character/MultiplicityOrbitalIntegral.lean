@@ -2,6 +2,7 @@ module
 
 public import Representations.DiscreteSeries.Character.WeylCharacterFormula
 public import Representations.DiscreteSeries.FlenstedJensen.KernelFixes
+public import Representations.DiscreteSeries.Character.TorusAlternants
 
 /-!
 # K-type multiplicities of the discrete series and orbital integrals as Laurent polynomials
@@ -49,7 +50,7 @@ See `Representations.DiscreteSeries.Character.FormalDegree`.
 conjugation by `K` of `MatrixAlgebra.weightMinors ν`, divided by `DiscreteSeries.HCParam.kTypeNormSq ν`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 

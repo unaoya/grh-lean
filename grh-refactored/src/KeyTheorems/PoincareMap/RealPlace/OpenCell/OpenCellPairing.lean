@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.OpenCellBound
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # One pairing on the open cell, at all places together
@@ -43,7 +44,7 @@ Source: new. The pairing bound on the open cell at all places together, shown fo
 See `BesselPoincare.LocalBesselSystems` for related work.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

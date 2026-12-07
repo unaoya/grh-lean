@@ -1,7 +1,8 @@
 module
 
 public import Representations.DiscreteSeries.General.Algebra.ResidueSums
-public import GaloisRepresentations.Existence.Shimura.Uniformisation.HolomorphicFamilies -- shake: keep
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalInstances -- shake: keep
 public import Representations.DiscreteSeries.Positions.Traces
 
 /-!
@@ -32,7 +33,7 @@ Notions from other files:
   `A†` for the hermitian forms with the signs `ε` and `η`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ open Finset Lagrange
 
 namespace DiscreteSeries
 section  -- was `namespace DiscreteSeries`
-open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries
+open MatrixAlgebra.DiscreteSeries
 
 section Polynomials
 
@@ -492,6 +493,7 @@ lemma IsSteep.conjTranspose_mul_signMatrix_mul_apply {α β : Type} (hl : IsStee
   rw [mul_apply, ← e.sum_comp, Fintype.sum_sum_type]
   simp [signMatrix, hl.sign_inl, hl.sign_inr, mul_comm, mul_left_comm]
 
+omit [Fintype X] in
 /-- Let `l` be steep, so that through `e : X ⊕ Fin L ≃ n` the signs `ε` are `+1` on `X` and
 `+, -, …` on `Fin L`. Let the column `a` of `A` vanish on `X` and have the real coordinates `f i`
 on `Fin L`, and let the column `b` of `A'` have the real coordinates `g i` on `Fin L`. Then the
@@ -503,6 +505,8 @@ lemma IsSteep.conjTranspose_mul_signMatrix_mul_apply_of_real {α β : Type} (hl 
     (hA_inr : ∀ i : Fin L, A (e (Sum.inr i)) a = (f i : ℂ))
     (hA'_inr : ∀ i : Fin L, A' (e (Sum.inr i)) b = (g i : ℂ)) :
     (Aᴴ * signMatrix ε * A') a b = (alternatingSignForm f g : ℂ) := by
+  let _ : Fintype X := Fintype.ofInjective (e ∘ Sum.inl)
+    (e.injective.comp Sum.inl_injective)
   rw [hl.conjTranspose_mul_signMatrix_mul_apply]
   simp [alternatingSignForm, hA_inl, hA_inr, hA'_inr]
 
@@ -523,6 +527,7 @@ lemma AreOppositeNodes.linearIndependent_positionVec (h : AreOppositeNodes μ μ
       congrFun hc (e (Sum.inr (node j)))
   exact eq_zero_of_ne_zero_of_mul_right_eq_zero (mod_cast h.polyVec_nodal_ne_zero _) h_entry
 
+omit [Fintype X] in
 /-- Let `l` be steep, so that the signs `ε` are `+1` on `X` and `+, -, …` on `Fin L`, let the
 decreasing nodes `μ` lie below the increasing nodes `μ'`, and let `L = L' + 2 d + 1`. For the form
 with the matrix `signMatrix ε = diag ε`, the products of the vectors `[t ^ a q]`, `a ≤ d`, vanish,
@@ -539,7 +544,7 @@ lemma IsSteep.gram_positionVec (hl : IsSteep l B e) (h : AreOppositeNodes μ μ'
   rw [h_real, h.alternatingSignForm_polyVec_X_pow_mul_X_pow_mul hL (by lia)]
   simp [apply_ite Complex.ofReal]
 
-omit [Fintype m] [DecidableEq m] in
+omit [Fintype X] [Fintype m] [DecidableEq m] in
 /-- If `l` is steep, the nodes are opposite and `L = L' + 2 d + 1`, the columns outside `X` of
 `positionIsometry`, which are the scaled `[q_j] = polyVec μ μ' (q / (t - μ' j))`, are orthogonal
 with the norms `+1, -1, …` for the form with the matrix `signMatrix ε`. -/
@@ -558,6 +563,7 @@ lemma IsSteep.gram_positionIsometry_inr [DecidableEq X]
     h.isometryScale_mul_alternatingSignForm hL]
   simp [apply_ite Complex.ofReal]
 
+omit [Fintype X] in
 /-- Let `l` be steep with respect to `B` and `e` (`IsSteep l B e`): the signs `ε` are `+1` on `X`,
 where the weight of the lowest `K`-type is `0`, and `+, -, …` on `Fin L`, where that weight
 decreases strictly in `[-3 B, -B]`. Let the signs `η` be `+1` on `X` and `+, -, …` on `Fin L'`,
@@ -575,6 +581,8 @@ lemma IsSteep.isPosition [DecidableEq X]
     (h_alt : ∀ j : Fin L', η (e' (Sum.inr j)) = (-1) ^ j.val) :
     IsPosition ε η d (positionVec e μ μ' d) (positionIsometry e e' μ μ') where
   card_eq := by
+    let _ : Fintype X := Fintype.ofInjective (e ∘ Sum.inl)
+      (e.injective.comp Sum.inl_injective)
     simp [← Fintype.card_congr e, ← Fintype.card_congr e', hL, add_assoc]
   independent := h.linearIndependent_positionVec (by lia)
   gram_eq_zero a b hab := by
@@ -585,6 +593,8 @@ lemma IsSteep.isPosition [DecidableEq X]
   gram_last_eq_sign := by
     simpa [hl.gram_positionVec h hL, two_mul] using neg_one_pow_eq_or ℂ L'
   isometry := by
+    let _ : Fintype X := Fintype.ofInjective (e ∘ Sum.inl)
+      (e.injective.comp Sum.inl_injective)
     ext j j'
     obtain ⟨x | j, rfl⟩ := e'.surjective j
     · rw [hl.conjTranspose_mul_signMatrix_mul_apply]
@@ -597,6 +607,8 @@ lemma IsSteep.isPosition [DecidableEq X]
       · rw [hl.gram_positionIsometry_inr h hL]
         simp [diagonal_apply, h_alt]
   orthogonal := by
+    let _ : Fintype X := Fintype.ofInjective (e ∘ Sum.inl)
+      (e.injective.comp Sum.inl_injective)
     ext j a
     obtain ⟨x | j, rfl⟩ := e'.surjective j
     · simp [hl.conjTranspose_mul_signMatrix_mul_apply, positionIsometry_apply_inl,
@@ -719,6 +731,7 @@ def stationaryIsometry (l : HCParam ε) (k : HCParam η) (e : X ⊕ Fin L ≃ n)
     (e' : X ⊕ Fin L' ≃ m) : Matrix n m ℂ :=
   positionIsometry e e' (stationaryNodes l e) (stationaryNodes k e')
 
+omit [Fintype X] in
 /-- The matrices `v = stationaryVectors l k e e' d` and `i₀ = stationaryIsometry l k e e'`
 form a stationary position. The last column of `v` has squared norm `(-1) ^ L'` for the form of
 signs `ε`, and the entries of the columns of `v`, of `i₀` and of `μ ^ a v₁` for `a ≤ 2 d` have

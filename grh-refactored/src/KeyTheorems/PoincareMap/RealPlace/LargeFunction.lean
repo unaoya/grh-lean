@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.StationaryBesselPoint
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Integrals of Bessel averages
@@ -16,7 +17,7 @@ Source: new. Integrals of Bessel averages and a lower bound at the stationary po
 proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
 
 @[expose] public section
 

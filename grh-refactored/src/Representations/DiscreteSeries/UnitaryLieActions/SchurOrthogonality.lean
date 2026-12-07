@@ -5,6 +5,8 @@ public import Representations.DiscreteSeries.FlenstedJensen.PsiKTypes
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix
 public import Foundations.LinearAlgebra.General.LinearAlgebra.WeightsAndPolynomials
 public import Foundations.Analysis.Adelic.QuotientMeasure.Basic
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Algebraic representations of GL(n) on unitary groups: Schur orthogonality
@@ -45,7 +47,7 @@ Notions from other files:
 Known; see `AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm` and `Lib.GLn.SchurModule.MinorBasis` for sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 @[expose] public section
 
@@ -104,11 +106,12 @@ linear in ξ, with G the integer Gram matrix. -/
 def gramForm : (WeylIndex n κ → ℂ) →ₗ⋆[ℂ] (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ :=
   (dotProductBilin ℂ ℂ).compl₂ weylGramOver.mulVecLin ∘ₛₗ (starLinearEquiv ℂ).toLinearMap
 
+omit [DecidableEq n] in
 /-- The Gram form at `ξ` and `η` is `ξ* G η` for the Gram matrix `G = weylGramOver`. -/
 lemma gramForm_apply (ξ η : WeylIndex n κ → ℂ) : gramForm ξ η = star ξ ⬝ᵥ weylGramOver *ᵥ η := rfl
 
-open MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
-omit [DecidableEq Φ] in
+open MatrixAlgebra.Exchange NumberFields.Exchange in
+omit [DecidableEq Φ] [DecidableEq n] in
 /-- If all columns of `κ` have height `card n` (`κ τ k = 0` for `k ≠ card n`), every basis
 polynomial `nablaBasis R _ κ j` is the empty product `1`. -/
 lemma Exchange.nablaBasis_eq_one (hκ : ∀ τ : Φ, ∀ k ≠ Fintype.card n, κ τ k = 0)
@@ -120,7 +123,7 @@ lemma Exchange.nablaBasis_eq_one (hκ : ∀ τ : Φ, ∀ k ≠ Fintype.card n, �
     infer_instance
   simp [nablaBasis, tableauPoly, univ_eq_empty]
 
-open MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
+open MatrixAlgebra.Exchange NumberFields.Exchange in
 /-- If all columns of `κ` have height `card n` (`κ τ k = 0` for `k ≠ card n`), the Schur matrix of
 every tuple `z` of square matrices is the `1 × 1` identity matrix. -/
 lemma Exchange.schur_eq_one (hκ : ∀ τ : Φ, ∀ k ≠ Fintype.card n, κ τ k = 0)
@@ -150,16 +153,22 @@ open MeasureTheory Matrix ComplexConjugate Finset Fintype Fin Norms.Operator Mat
 
 namespace DiscreteSeries
 
+/-- The index type `WeylIndex n κ` is never empty: it indexes the coordinates of a vector of norm
+one. -/
+instance instNonemptyWeylIndex {Φ n : Type} [Fintype n] {κ : Φ → ℕ → ℕ} : Nonempty (WeylIndex n κ) := by
+  classical
+  have h_nonempty (τ : Φ) : Nonempty (BasisTableau n (Fintype.card n) (κ τ)) := by
+    by_contra h_empty
+    let _ : IsEmpty (WeylIndex (Φ := Unit) n (fun _ ↦ κ τ)) :=
+      ⟨fun i ↦ h_empty ⟨i ()⟩⟩
+    simpa [weylNormSq] using
+      weylNormSq_weylEval_permArray (κ := fun _ : Unit ↦ κ τ) (rowEquivFin fun _ ↦ n)
+  exact ⟨fun τ ↦ Classical.choice (h_nonempty τ)⟩
+
 variable {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n]
   {κ : Φ → ℕ → ℕ} {e : Φ → ℤ} {l : Φ → n → ℤ} {s : n → ℤˣ}
 
-/-- The index type `WeylIndex n κ` is never empty: it indexes the coordinates of a vector of norm
-one. -/
-instance : Nonempty (WeylIndex n κ) := by
-  by_contra! h_empty
-  simpa [weylNormSq] using weylNormSq_weylEval_permArray (κ := κ) (rowEquivFin fun _ ↦ n)
-
-omit [DecidableEq Φ] in
+omit [DecidableEq Φ] [DecidableEq n] in
 /-- For any integer labels `l w : n → ℤ` of the rows at each place `w`, `highestVector κ l` is the
 complex evaluation vector of weight `κ` at the array whose block `w` has entry 1 in row `a` exactly
 at column `#{j : l w j > l w a}`, and 0 elsewhere. This highest vector has real (integer)
@@ -169,11 +178,13 @@ lemma star_highestVector : star (highestVector κ l) = highestVector κ l := by
   rcongr
   simp [permArray]
 
+omit [DecidableEq n] in
 /-- The form `gramForm` is hermitian: swapping the arguments conjugates the value. -/
 lemma conj_gramForm (ξ η : WeylIndex n κ → ℂ) : conj (gramForm ξ η) = gramForm η ξ :=
   star_dotProduct_mulVec_comm weylGramOver_posDef.1 ξ η
 
 open ComplexOrder in
+omit [DecidableEq n] in
 /-- The Gram form is non-degenerate: a vector is determined by its pairings with all vectors. -/
 lemma ext_gramForm_left {ξ η : WeylIndex n κ → ℂ}
     (h : ∀ ζ : WeylIndex n κ → ℂ, gramForm ζ ξ = gramForm ζ η) : ξ = η := by
@@ -308,6 +319,7 @@ lemma schur_orthogonality (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[
         h_mean (f ∘ₗ toLin'.toLinearMap.flip b)
     _ = _ := by simp [hz, inv_mul_eq_div, -Fintype.card_pi]
 
+omit [DecidableEq n] in
 /-- For integer labels `l w : n → ℤ` of the rows at each place `w`, `highestVector κ l` is the
 complex evaluation vector of weight `κ` at the array whose block `w` has entry 1 in row `a` exactly
 at column `#{j : l w j > l w a}`, and 0 elsewhere. If each `l w` is injective, this highest vector

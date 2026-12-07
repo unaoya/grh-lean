@@ -2,6 +2,11 @@ module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FourierKernels
 public import KeyTheorems.PoincareMap.LocalDensities.Places.Correlations
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 
 /-!
 # Volumes on quadrics and on sections
@@ -40,7 +45,7 @@ Source: new. Part of the proof of the Poincaré map estimate, shown for this pro
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for the global estimate.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

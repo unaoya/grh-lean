@@ -45,7 +45,7 @@ noncomputable def firstPathLevelFactor {E : Type} [Field E] [CMType E]
 /-- Multiply `integralFactor` by the Weyl dimension `card (WeylIndex n κ)`
 and divide by `baseScalar`. -/
 noncomputable def lowerChainPairingFactor {Φ : Type} [Fintype Φ] [DecidableEq Φ]
-    (n : Type) [Fintype n] [DecidableEq n] (κ : Φ → ℕ → ℕ)
+    (n : Type) [Fintype n] (κ : Φ → ℕ → ℕ)
     (integralFactor : ℂ) (baseScalar : ℂˣ) : ℂ :=
   card (WeylIndex n κ) * integralFactor / baseScalar
 

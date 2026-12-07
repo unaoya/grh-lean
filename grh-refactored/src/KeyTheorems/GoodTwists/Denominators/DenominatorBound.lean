@@ -44,8 +44,8 @@ local losses, class number, level, odd classes and congruences between the chara
 the even classes, where Vandiver's conjecture lives, do not enter. Ribet-type bounds, Taylor–Wiles
 primes in the residually reducible case and the mass formula case are treated in the following
 works. Related work: Dasgupta–Kakde–Silliman–Wang, The residually indistinguishable case of Ribet's
-method for GL2, 2023; Dotto–Thorne, Modularity of residually reducible representations of rank 2,
-2026; Martin–Wakatsuki, Mass formulas and Eisenstein congruences in higher rank, 2024.
+method for GL2, 2023; Dotto–Thorne, On the modularity of residually reducible Galois
+representations of rank 2, 2026; Martin–Wakatsuki, Mass formulas and Eisenstein congruences in higher rank, 2024.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -180,7 +180,7 @@ lemma typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts
 
 /-- A form is integral at the place of `ℂ_p` given by `ιℓ` (gauge at most `1` everywhere) if and
 only if its algebraic form has `p`-integral coordinates at the points integral above `p`. -/
-lemma mem_integralForm_ofIso_iff {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {p : ℕ} [ThePrime p] [PadicIso p]
+lemma mem_integralForm_ofIso_iff {E : Type} [Field E] [CMType E] {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     {y : O.FormV} :
     y ∈ IntegralForm (PadicPlace.ofIso ιℓ) ↔ y.toSmoothForm ∈ BaseLevel.EllIntegralForm := by
@@ -194,12 +194,12 @@ lemma mem_integralForm_ofIso_iff {E : Type} [Field E] [CMType E] [WeilData E] [E
     simpa [PadicPlace.ιₚ_ofIso] using! hy g hg
 
 /-- Project to forms of type `c` and apply the diagonal operator with eigenvalues `ιℓ.symm (s x)`. -/
-noncomputable def diagOpOnType {E : Type} [Field E] [CMType E] [WeilData E]
+noncomputable def diagOpOnType {E : Type} [Field E] [CMType E]
     [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
     [PadicIso p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace E n) (O.columnCount, O.detExp) groupOrder}
-    {J : Type} [Finite J] {L : J → FinPlace E}
+    {J : Type} {L : J → FinPlace E}
     (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X])
     (s : B.Eigensystem L → PadicAlgCl p) :
     O.FormV →ₗ[ℂ] (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp) :=
@@ -212,7 +212,7 @@ lemma diagOp_toSmoothForm_typeProjection {E : Type} [Field E] [CMType E] [WeilDa
     [PadicIso p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace E n) (O.columnCount, O.detExp) groupOrder}
-    {J : Type} [Finite J] {L : J → FinPlace E}
+    {J : Type} {L : J → FinPlace E}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
     (s' : B.Eigensystem L → PadicAlgCl p) (x : B.Eigensystem L) {v : O.FormV}
     (hv : v ∈ (typeProjection O c).range) (hx : IsNonzeroIn v x.val) :
@@ -226,7 +226,7 @@ lemma smul_diagOpOnType_apply {E : Type} [Field E] [CMType E] [WeilData E]
     [PadicIso p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace E n) (O.columnCount, O.detExp) groupOrder}
-    {J : Type} [Finite J] {L : J → FinPlace E}
+    {J : Type} {L : J → FinPlace E}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
     (a : ℂ) (s' : B.Eigensystem L → PadicAlgCl p) (x : B.Eigensystem L) {v : O.FormV}
     (hv : v ∈ (typeProjection O c).range) (hx : IsNonzeroIn v x.val) :
@@ -242,7 +242,7 @@ lemma diagOp_typeProjection_eq_zero_of_mem_span
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair F r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace F n) (O.columnCount, O.detExp) groupOrder}
-    {J : Type} [Finite J] {L : J → FinPlace F}
+    {J : Type} {L : J → FinPlace F}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
     {A : Set O.FormV}
     (h_case : ∀ v ∈ A, typeProjection O c v = 0 ∨
@@ -288,7 +288,7 @@ lemma exists_linearMap_eq_smul_mem_integralForm
       groupOrder • (typeProjection O c y).toSmoothForm ∈ BaseLevel.EllIntegralForm)
     {v₀ : O.FormV} (hv₀c : v₀ ∈ (typeProjection O c).range)
     {x₀ : Isotypic (stdSpace F n) (O.columnCount, O.detExp)} (hx₀ : IsNonzeroIn v₀ x₀)
-    {J : Type} [Finite J] {L : J → FinPlace F} (s : B.Eigensystem L → PadicAlgCl p)
+    {J : Type} {L : J → FinPlace F} (s : B.Eigensystem L → PadicAlgCl p)
     {valuationBound : ENNReal}
     (h_val : ∀ x : B.Eigensystem L, x.val = x₀ →
       ellVal (ℓ := p) (groupOrder ^ 2 * s x) ≤ valuationBound)
@@ -347,7 +347,7 @@ lemma exists_linearMap_eq_smul_mem_integralForm
 
 /-- The operator `Λ` on `Z` preserves every eigenspace in `Z` of every Hecke polynomial at a split
 place off the places of `O` and their conjugates. -/
-def PreservesHeckeEigenspaces {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type} [Fintype r]
+def PreservesHeckeEigenspaces {E : Type} [Field E] [CMType E] [EmbeddedNumberField E] {r n : Type} [Fintype r]
     [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n} {Z : Submodule ℂ O.FormV}
     (Λ : Module.End ℂ Z) : Prop :=
   ∀ (w : FinPlace E) (hw : star w ≠ w) (hw_off : w ∉ O.places.conjClosure) (ξ a : ℂ) (z : Z),

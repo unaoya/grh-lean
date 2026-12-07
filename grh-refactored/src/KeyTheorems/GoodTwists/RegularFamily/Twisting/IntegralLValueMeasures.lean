@@ -88,7 +88,8 @@ lemma integralAlgebraicPartAtLevel_measure_spec
   have h_unram (ϑ : ClassField.TameChar (P.E s) modulus) (w : FinPlace (P.E s))
       (hw : w ∉ Set.range chosen ∪ ↑ϑ.Q) : pair.tamePart w * ϑ.tamePart w = 1 :=
     unram ϑ w (by simpa [LevelPlaces.ofFamilyAndFinset] using hw)
-  have h_interp := ClassField.CriticalPair.integralLiftNormFactorAt_spec (P := P) (s := s)
+  have h_interp := ClassField.CriticalPair.integralAlgebraicPartAtLevel_eq_mul_inverseL_of_chosenPlaces
+    (P := P) (s := s)
     H chosen h_apart h_unram π M
     (Core.numInfPlaces (P.E s)) A (pair.liftNormalization_ne_zero h_π (card n))
     (pair.cast_groupOrder_mul_liftDenominator_sq_ne_zero M (Core.numInfPlaces (P.E s)) P.d A)

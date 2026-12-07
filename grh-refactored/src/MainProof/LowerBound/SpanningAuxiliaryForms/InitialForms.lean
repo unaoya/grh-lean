@@ -33,7 +33,7 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import KeyTheorems.ChainVolume.ComparisonOperators.InitialAlgebraicForms
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
@@ -84,6 +84,7 @@ public import MainProof.Data.GridNodes
 public import MainProof.LowerBound.SpanningAuxiliaryForms.GridNodes
 public import MainProof.Data.Sizes.LogBound
 public import MainProof.Data.Sizes.Ranks
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-!
 # Initial forms on the last grid path

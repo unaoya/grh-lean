@@ -5,6 +5,9 @@ public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
 public import KeyTheorems.Exchange.SiegelWeil.LineParabolics.LineTerms
 public import KeyTheorems.Exchange.Weil.LineSlices.Slices
 public import AutomorphicTheory.Weil.DualPairIntegrals.MixedModel
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Zero terms of the mixed models of the Weil representation at the real places
@@ -299,7 +302,7 @@ lemma adeleMatrix_realFrameLeviElement {g : GInf E t'} {m : Matrix Unit Unit (�
 
 omit [WeilData E] in
 /-- Convert the action on each archimedean line into an action on the adelic frame. -/
-lemma realTargetFrameAction [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
+lemma realTargetFrameAction {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
     (hg : ∀ w : InfinitePlace E,
       (g w : Matrix r' r' ℂ) *ᵥ lineVector X w = a.val w • lineVector X w) :
     X.ActsOnFrame (g, 1) (GeneralLinearGroup.scalar Unit (realIdele a)).val := by
@@ -309,7 +312,7 @@ lemma realTargetFrameAction [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlac
   · simp [mul_apply, Prod.snd_sum, G.adeleMatrix_snd, one_apply]
 
 /-- The real Levi action on the smaller target. -/
-def realTargetLeviElement [IsBaseAdapted X] {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
+def realTargetLeviElement {g : GInf E t'} {a : (InfinitePlace E → ℂ)ˣ}
     (hg : ∀ w : InfinitePlace E,
       (g w : Matrix r' r' ℂ) *ᵥ lineVector X w = a.val w • lineVector X w) : GInf E t :=
   realFrameLeviElement X (realTargetFrameAction X hg)

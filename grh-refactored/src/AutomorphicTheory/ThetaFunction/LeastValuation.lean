@@ -38,7 +38,7 @@ six copies, with `H_c` in the ring `C.multiSeriesRing μ` of integral series in 
 `γ_p = gammaPrime d p = 1 / (p - 1) - ρ_p = p / (p² - 1)`. -/
 lemma leastValLE_six_of_isCouplingFamily [PadicPlace p] {J Φ : Type}
     [Fintype J] [Fintype Φ] {μ : J → Φ × Unit → ℂ_[p]} {m : J → ℕ} {pr : ℕ → Φ → Φ} {ϖ : ℂ_[p]}
-    {l : ℕ → ℕ → valRingCp p} {Φ₀ : Finset Φ} {e : Φ → ℕ} (h_inert : chiK d p = -1) (hp : 2 < p)
+    {l : ℕ → ℕ → PadicComplexInt p} {Φ₀ : Finset Φ} {e : Φ → ℕ} (h_inert : chiK d p = -1) (hp : 2 < p)
     (hμ : ∀ (i : J) (x : Φ × Unit), ‖μ i x‖ ≤ 1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hl : ∀ a : ℕ, Odd a → IsUnit (l a 0))
     (hΘ : HasNormalForm (partnerExponents d p) pr ϖ l (C.thetaProd μ m))
@@ -131,13 +131,14 @@ lemma leastValLE_of_unit_coefficients (C : CMLattice d) {μ : J → X → ℂ_[p
           norm_natCast_eq_inv_pow_padicValNat, factorial_ne_zero, prod_pow_eq_pow_sum, ← cast_sum,
           div_eq_mul_inv]
 
+omit [PrimeSevenModEight d] in
 /-- If each coordinate `z_x`, up to a unit `s`, is a combination `∑ a x j • μ_j z` with coefficients
-in the ring `valRingCp p` of integers of `ℂ_p`, then `val₆(ν) ≤ 0` in every degree `ν`: some
+in the ring `PadicComplexInt p` of integers of `ℂ_p`, then `val₆(ν) ≤ 0` in every degree `ν`: some
 coefficient of degree `ν` in some product `∏ (H_c Θ)(z_c)` over six copies `z_c` of the variables,
 with `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j` and `H_c ∈ C.multiSeriesRing μ`, has `p`-adic
 valuation at most `0`. -/
 lemma leastValLE_zero_of_span [DecidableEq X] (C : CMLattice d) {μ : J → X → ℂ_[p]}
-    (m : J → ℕ) {a : X → J → valRingCp p} {s : ℂ_[p]} (hs : ‖s‖ = 1)
+    (m : J → ℕ) {a : X → J → PadicComplexInt p} {s : ℂ_[p]} (hs : ‖s‖ = 1)
     (ha : ∀ x x' : X, ∑ i : J, (a x i : ℂ_[p]) * μ i x' = if x = x' then s else 0) (ν : X →₀ ℕ) :
     C.LeastValLE μ m 6 ν 0 := by
   let y : PowerSeries ℂ_[p] := taylorVia ιₚ C.translatedY

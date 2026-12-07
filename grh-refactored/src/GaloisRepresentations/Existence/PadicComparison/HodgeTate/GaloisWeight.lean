@@ -1,6 +1,8 @@
 module
 
 public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.Map
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Galois twists and the weight of the Hodge–Tate map

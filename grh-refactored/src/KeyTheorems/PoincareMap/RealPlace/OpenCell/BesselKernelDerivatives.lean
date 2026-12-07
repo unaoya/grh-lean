@@ -13,7 +13,7 @@ under the integral adds a letter supplied by the original Bessel function.
 Source: undetermined.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

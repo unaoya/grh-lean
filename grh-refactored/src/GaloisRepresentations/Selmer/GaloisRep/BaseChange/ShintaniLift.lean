@@ -1,8 +1,10 @@
 module
 
+public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.BaseChangeWeights
 public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfer
 public import Representations.FiniteGL.Shintani.LiftingGreenCharacters
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
+public import Representations.FiniteGL.Green.HallAlgebra
 
 /-!
 # Base change at an inert place carries a label to its Shintani lift
@@ -177,8 +179,7 @@ include h_unique hμ_trivial h_residue h_degree
 
 omit h_unique hμ_trivial h_residue h_degree in
 /-- The Galois action on `GL n` of the residue field applies the automorphism to the entries. -/
-private lemma galActionGL_apply {k k' : Type} [Field k] [Field k'] [Algebra k k'] [Finite k]
-    [Finite k'] (φ : Gal(k'/k)) (x : GL n k') :
+private lemma galActionGL_apply {k k' : Type} [Field k] [Field k'] [Algebra k k'] (φ : Gal(k'/k)) (x : GL n k') :
     galActionGL k k' n φ x = Matrix.GeneralLinearGroup.map (φ : k' →+* k') x :=
   rfl
 

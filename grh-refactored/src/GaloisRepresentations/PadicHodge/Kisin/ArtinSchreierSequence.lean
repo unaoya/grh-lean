@@ -1,5 +1,8 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfAdicCompleteness
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import GaloisRepresentations.PadicHodge.KummerCharts.KummerChartExistence
 
 /-!
@@ -116,7 +119,7 @@ lemma eventually_coeff_smul_eq (x : OFlat) (g : Gp p) (n : ℕ) :
   filter_upwards [h_near] with h h_dist
   -- The two classes agree as the distance is at most `‖p‖`.
   rw [h_coeff_smul, h_coeff_smul, Ideal.Quotient.eq]
-  simpa [mem_span_singleton, valRingCp.dvd_iff_norm_le, dist_eq_norm] using h_dist.le
+  simpa [mem_span_singleton, PadicComplexInt.dvd_iff_norm_le, dist_eq_norm] using h_dist.le
 
 /-- For the valuation topology on `C^♭`, the orbit map `g ↦ g • y` of each `y` is continuous. -/
 private lemma continuous_smul_cFlat (y : CFlat) :

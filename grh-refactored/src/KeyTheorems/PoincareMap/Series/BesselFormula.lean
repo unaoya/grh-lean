@@ -4,6 +4,8 @@ public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Weil.Periods.Equivariant
 public import Representations.UnitaryGroups.Weil.Periods.RealBesselGroup
 public import KeyTheorems.PoincareMap.Series.PoincareSeries
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 # The Bessel function as an integral over `R(F_∞)`
@@ -45,7 +47,7 @@ proof.
 For the second moments of the Poincaré series, see `PoincareMap.SecondMoment.Moments`.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

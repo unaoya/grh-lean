@@ -46,7 +46,7 @@ end LevelErrors
 
 /-- For a fixed point of the terminal stage the bound is the class count, times the
 coefficient norm sum, times the product of the kernel bounds, times the source bound. -/
-def ChainConjugateNormBound {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] [DecidableEq n]
+def ChainConjugateNormBound {E : Type} [Field E] [CMType E] {n : Type} [Fintype n]
     {κ : InfinitePlace E → ℕ → ℕ} {Translation : Type*}
     (σ : ℂ ≃+* ℂ) (classes m : ℕ) (Ψ : Translation →₀ ℂ) (c : ℕ → ℝ)
     (B : ℝ) (value : WeylIndex n κ → ℂ) : Prop :=
@@ -55,7 +55,7 @@ def ChainConjugateNormBound {E : Type} [Field E] [CMType E] {n : Type} [Fintype 
 
 /-- At free levels, a jointly invariant combination is bounded by the product of the kernel
 growth factors, the sum of the conjugated coefficient norms, and the number of classes. -/
-theorem chainConjugateNormBound_of_jointInvariance {E : Type} [Field E] [CMType E] [WeilData E]
+theorem chainConjugateNormBound_of_jointInvariance {E : Type} [Field E] [CMType E]
     {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
     [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
     {κ : InfinitePlace E → ℕ → ℕ} {e : ℕ → InfinitePlace E → ℤ}
@@ -93,7 +93,7 @@ theorem chainConjugateNormBound_of_jointInvariance {E : Type} [Field E] [CMType 
 square root of the norm to its squared-norm exponential. The contribution of a
 stage of size `exp (J j)` is `2 * J j`. -/
 theorem ChainConjugateNormBound.weylNormSq_le_exp
-    {E : Type} [Field E] [CMType E] {n : Type} [Fintype n] [DecidableEq n]
+    {E : Type} [Field E] [CMType E] {n : Type} [Fintype n]
     {κ : InfinitePlace E → ℕ → ℕ} {Translation : Type*}
     {σ : ℂ ≃+* ℂ} {classes m : ℕ} {Ψ : Translation →₀ ℂ} {J : ℕ → ℝ}
     {B C : ℝ} {value : WeylIndex n κ → ℂ}

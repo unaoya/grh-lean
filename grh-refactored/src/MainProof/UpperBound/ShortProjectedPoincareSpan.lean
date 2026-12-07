@@ -6,7 +6,6 @@ import MainProof.Data.LevelsAndForms
 import MainProof.Data.ThetaLifts
 public import MainProof.Data.ThetaLifts
 
-public import MainProof.Data.PrimeLosses
 public import MainProof.Data.LevelsAndForms
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -58,53 +57,3 @@ public import MainProof.UpperBound.ShortProjectedPoincareSpan.Growth
 The ramified source is spanned by integral forms whose projected lifts satisfy
 the archimedean bound for every translate.
 -/
-
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
-
-@[expose] public section
-
-open Selmer
-
-noncomputable section
-
-/-! ## Standard data -/
-
-namespace AdmissibleData
-
-open Submodule Module Real Finset LevelPlaces.LevelForm Parameters UnitaryGroups.Space Stirling
-
-variable {P : Parameters} (D : AdmissibleData P)
-
-variable {scale : ℂˣ}
-
-variable {g₀ : GInf D.E (D.signsY 0)}
-  {t₀ : (WeylIndex (D.X 0) D.liftColumnCounts → ℂ) →ₗ[ℂ] ℂ}
-  (h_scale : IsSeesawScale t₀ g₀ scale)
-
-include h_scale in
-open NumberField in
-/-- If `D.shortSpanningThreshold ≤ exp B`, the forms in `D.integralRamified` satisfying
-`(D.Θ 1 (D.projectedPoincareAt g₀ t₀ scale s φ)).normSqAt σ ≤
-exp (D.shortProjectedLiftLogNormSqBound B)` for every `s` and `σ` span
-`D.RamifiedSourceForm`. -/
-theorem span_setOf_normSqAt_projectedPoincare_le_eq_top (B : ℝ)
-    (hB : D.shortSpanningThreshold ≤ exp B) :
-    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),
-      (D.Θ 1 (D.projectedPoincareAt g₀ t₀ scale s φ)).normSqAt σ ≤
-        exp (D.shortProjectedLiftLogNormSqBound B)} = ⊤ := by
-  classical
-  refine eq_top_mono (span_mono ?_) (D.span_integral_at_primes_with_short_projected_normSq_le h_scale B hB)
-  rintro φ ⟨hInt, hBound⟩
-  refine ⟨fun ι ↦ ?_, fun s σ ↦ ?_⟩
-  · let : PadicPlace ι.1 := ι.place
-    exact ⟨φ.val.prop, hInt ι.1⟩
-  calc
-    _ ≤ D.projectedPoincareClassFactor * exp (D.shortRestrictedCompositeLiftLogNormSqBound B) := hBound s σ
-    _ = exp (D.shortRestrictedCompositeLiftLogNormSqBound B + log D.projectedPoincareClassFactor) := by
-      rw [exp_add (D.shortRestrictedCompositeLiftLogNormSqBound B) (log D.projectedPoincareClassFactor),
-        exp_log D.projectedPoincareClassFactor_pos, mul_comm]
-    _ = _ := by rw [D.shortRestrictedCompositeLiftLogNormSqBound_add_log_classFactor]
-
-end AdmissibleData
-
-end

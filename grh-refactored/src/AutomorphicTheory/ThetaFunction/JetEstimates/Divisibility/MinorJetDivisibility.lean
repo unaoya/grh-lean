@@ -28,7 +28,7 @@ gives the factor whose valuation is deducted. Each box gains about `γ_p`, and t
 and zero charge exponents.
 
 Notions from other files:
-* `valRingCp p`: the valuation ring of `ℂ_[p]`; its elements are called integral, and a lower bound
+* `PadicComplexInt p`: the valuation ring of `ℂ_[p]`; its elements are called integral, and a lower bound
   for a valuation is written as an upper bound for the norm.
 * `FormalSeries.jet R Q F`: the number `(Q(∂) F)(0)`, for a polynomial `Q` and a power series `F`.
 * `SchurModule.WeylIndex n κ`, `SchurModule.schur`, `ThetaFunction.schurJet`: `κ τ h` is the number of columns of height `h`
@@ -99,7 +99,7 @@ lemma dvd_sum_linearSeries_pow_mul_of_dvd_coefficients
 
 section Couplings
 variable {p : ℕ} [Fact p.Prime] {Φ n n' : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [Fintype n']
-  [DecidableEq n'] {π : valRingCp p} {pr : ℕ → Φ → Φ} {e : ℕ}
+  [DecidableEq n'] {π : PadicComplexInt p} {pr : ℕ → Φ → Φ} {e : ℕ}
 
 omit [DecidableEq Φ] in
 /-- Let `π` divide `p`, let `α` be the index type of the entries at one place, and substitute linear
@@ -107,9 +107,9 @@ forms `∑_o z x o * s_o` for the variables `X_x`, `x = (τ, a) ∈ Φ × α`, o
 `Γ_e = ∑ X_(τ, a) ^ p ^ e * X_(pr e τ, a)`. Modulo `p` the result is a combination of the
 `s_o ^ p ^ e * s_q`. If `π` divides all coefficients of this combination, it divides the result. -/
 lemma dvd_subst_coupling {α ι : Type} [Fintype α] [Fintype ι] (hπ : π ∣ p)
-    {z : Φ × α → ι → valRingCp p}
+    {z : Φ × α → ι → PadicComplexInt p}
     (hz : ∀ o q : ι, π ∣ ∑ x : Φ × α, z x o ^ p ^ e * z (pr e x.1, x.2) q) :
-    MvPowerSeries.C π ∣ (coupling pr e : MvPowerSeries (Φ × α) (valRingCp p)).subst
+    MvPowerSeries.C π ∣ (coupling pr e : MvPowerSeries (Φ × α) (PadicComplexInt p)).subst
       fun x : Φ × α ↦ linearSeries (z x) := by
   rw [subst_coupling (MvPowerSeries.hasSubst_of_constantCoeff_zero (by simp [linearSeries]))]
   exact dvd_sum_linearSeries_pow_mul_of_dvd_coefficients hπ e (fun x ↦ (pr e x.1, x.2)) z hz
@@ -120,11 +120,11 @@ substitution `z_(τ b a) = ∑_(h, k) c_(τ h b) * β_(τ h k a) * s_(τ h k b)`
 directions `β`. If `π` divides `c ^ p ^ e * c'` times the pairing `[β, β']_e = ∑ β_a ^ p ^ e * β'_a`
 for each place `τ` and its partner `pr e τ`, each row and all directions `β` at `τ` and `β'` at the
 partner, then `π` divides `Γ_e(z(s))`. -/
-lemma dvd_subst_coupling_directionSubst (hπ : π ∣ p) {N : ℕ} {c : Φ → ℕ → n' → valRingCp p}
-    {β : Φ → ∀ h : ℕ, Fin h → n → valRingCp p}
+lemma dvd_subst_coupling_directionSubst (hπ : π ∣ p) {N : ℕ} {c : Φ → ℕ → n' → PadicComplexInt p}
+    {β : Φ → ∀ h : ℕ, Fin h → n → PadicComplexInt p}
     (h_pair : ∀ (τ : Φ) (b : n') (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
       π ∣ c τ h b ^ p ^ e * c (pr e τ) h' b * ∑ a : n, β τ h k a ^ p ^ e * β (pr e τ) h' k' a) :
-    MvPowerSeries.C π ∣ (coupling pr e : MvPowerSeries (Φ × n' × n) (valRingCp p)).subst
+    MvPowerSeries.C π ∣ (coupling pr e : MvPowerSeries (Φ × n' × n) (PadicComplexInt p)).subst
       fun x : Φ × n' × n ↦ linearSeries (directionSubst (N := N) c β x) := by
   classical
   refine dvd_subst_coupling hπ fun ⟨⟨h, k⟩, τ, b⟩ ⟨⟨h', k'⟩, τ', b'⟩ ↦ ?_
@@ -157,7 +157,7 @@ diagrams `κ τ`, where `r` is the row that the filling `i'` puts into the box. 
 def fillingCharge {κ : Φ → ℕ → ℕ} (w : Φ → ℕ → n' → ℕ) (i' : WeylIndex n' κ) : ℕ :=
   ∑ τ : Φ, ∑ h : Fin (card n'), ∑ j : Fin (κ τ h), ∑ b : Fin h, w τ h ((i' τ).val h j b)
 
-omit [DecidableEq Φ] in
+omit [DecidableEq Φ] [DecidableEq n'] in
 lemma fillingCharge_zero {κ : Φ → ℕ → ℕ} (i' : WeylIndex n' κ) :
     fillingCharge (0 : Φ → ℕ → n' → ℕ) i' = 0 := by simp [fillingCharge]
 
@@ -168,18 +168,18 @@ and `τ' ∈ marked`. Suppose that `π` divides the pairings `∑ β_a ^ p ^ e *
 each exempt pair (`IsChargeExponent`), then `π` divides the coupling
 `Γ_e = ∑ z_(τ b a) ^ p ^ e * z_(pr e τ, b a)` after the substitution `directionSubst`. -/
 lemma dvd_subst_coupling_directionSubst_of_charges (hπ : π ∣ p) {N : ℕ} {marked : Finset Φ}
-    {w : Φ → ℕ → n' → ℕ} {β : Φ → ∀ h : ℕ, Fin h → n → valRingCp p}
+    {w : Φ → ℕ → n' → ℕ} {β : Φ → ∀ h : ℕ, Fin h → n → PadicComplexInt p}
     (hw : IsChargeExponent (pr e) marked w)
     (h_pair : ∀ (τ : Φ) (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
       ¬IsExemptPair marked τ (pr e τ) h h' →
         π ∣ ∑ a : n, β τ h k a ^ p ^ e * β (pr e τ) h' k' a) :
-    MvPowerSeries.C π ∣ (coupling pr e : MvPowerSeries (Φ × n' × n) (valRingCp p)).subst
+    MvPowerSeries.C π ∣ (coupling pr e : MvPowerSeries (Φ × n' × n) (PadicComplexInt p)).subst
       fun x : Φ × n' × n ↦ linearSeries (directionSubst (N := N)
-        (fun (τ : Φ) (h : ℕ) (b : n') ↦ (p : valRingCp p) ^ w τ h b) β x) := by
+        (fun (τ : Φ) (h : ℕ) (b : n') ↦ (p : PadicComplexInt p) ^ w τ h b) β x) := by
   refine dvd_subst_coupling_directionSubst hπ fun τ b h k h' k' ↦ ?_
   by_cases h_exempt : IsExemptPair marked τ (pr e τ) h h'
   · obtain ⟨rfl, h_place⟩ := h_exempt
-    have h_factor : (p : valRingCp p) ∣ (p ^ w τ 1 b) ^ p ^ e * p ^ w (pr e τ) h' b := by
+    have h_factor : (p : PadicComplexInt p) ∣ (p ^ w τ 1 b) ^ p ^ e * p ^ w (pr e τ) h' b := by
       obtain h_left | h_right := hw τ h' b h_place
       · exact (dvd_pow (dvd_pow_self _ h_left) (pow_ne_zero e (Nat.Prime.ne_zero Fact.out))
           ).mul_right _
@@ -197,7 +197,7 @@ the determinants `det (s_(τ h k r))`, with `k < h` and `r` among the rows of th
 former is that of the jet of `F` along the latter up to factors: each box gives `ϖ` and its row
 factor, and each column gives `det (g τ h)`. -/
 lemma norm_jet_columnDetProd_subst {κ : Φ → ℕ → ℕ} (i' : WeylIndex n' κ) (w : Φ → ℕ → n' → ℕ)
-    (g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) (valRingCp p)) (y : Φ → n → ℕ → valRingCp p)
+    (g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) (PadicComplexInt p)) (y : Φ → n → ℕ → PadicComplexInt p)
     (ϖ : ℂ_[p]) (F : MvPowerSeries (Φ × n' × n) ℂ_[p]) :
     ‖jet ℂ_[p] (columnDetProd ℂ_[p] i') (F.subst fun x : Φ × n' × n ↦ ϖ • seriesToCp
         (linearSeries (directionSubst (fun (τ : Φ) (h : ℕ) (b : n') ↦ p ^ w τ h b)
@@ -205,7 +205,7 @@ lemma norm_jet_columnDetProd_subst {κ : Φ → ℕ → ℕ} (i' : WeylIndex n' 
       ‖ϖ‖ ^ boxes κ (card n') * (p : ℝ)⁻¹ ^ fillingCharge w i' *
         (∏ τ : Φ, ∏ h : Fin (card n'), ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h) *
         ‖jet ℂ_[p] (minorProd i' fun (τ : Φ) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ := by
-  let g' (τ : Φ) (h : ℕ) : Matrix (Fin h) (Fin h) ℂ_[p] := (valRingCp p).subtype.mapMatrix (g τ h)
+  let g' (τ : Φ) (h : ℕ) : Matrix (Fin h) (Fin h) ℂ_[p] := (PadicComplexInt p).subtype.mapMatrix (g τ h)
   have h_subst (x : Φ × n' × n) : ϖ • seriesToCp
       (linearSeries (directionSubst (fun τ h b ↦ p ^ w τ h b) (directionRowCombination g y) x)) =
       linearSeries (directionSubst (N := card n') (fun τ h b ↦ ϖ * p ^ w τ h b)
@@ -214,7 +214,7 @@ lemma norm_jet_columnDetProd_subst {κ : Φ → ℕ → ℕ} (i' : WeylIndex n' 
     refine sum_congr rfl fun o _ ↦ congrArg (· • _) ?_
     simp only [directionSubst, of_apply]
     split_ifs <;> simp [g', directionRowCombination, dotProduct, mul_assoc]
-  simp only [h_subst, jet_columnDetProd_subst, g', ← RingHom.map_det, Subring.subtype_apply, boxes,
+  simp only [h_subst, jet_columnDetProd_subst, g', ← RingHom.map_det, ValuationSubring.subtype_apply, boxes,
     sum_range, fillingCharge, norm_prod, norm_mul, norm_pow, norm_p_eq_inv, prod_mul_distrib,
     prod_const, card_univ, Fintype.card_fin, ← pow_mul, prod_pow_eq_pow_sum]
   ring
@@ -225,7 +225,7 @@ end ThetaFunction
 namespace CyclotomicTower.Parameters
 open ThetaFunction
 variable (P : Parameters) (s : ℕ) {p : ℕ} [Fact p.Prime] [PadicPlace p] {n n' : Type} [Fintype n]
-  [Fintype n'] {κ : P.Φ s → ℕ → ℕ} {ϖ : ℂ_[p]} {l : ℕ → ℕ → valRingCp p}
+  [Fintype n'] {κ : P.Φ s → ℕ → ℕ} {ϖ : ℂ_[p]} {l : ℕ → ℕ → PadicComplexInt p}
   {F : MvPowerSeries (P.Φ s × n' × n) ℂ_[p]}
 
 /-- For `P_y = minorProd i' y` and `κ° = eraseHeightOne κ marked`, the sum
@@ -245,12 +245,12 @@ The filling `i'` selects rows in each column of `κ`. The product `P_y` uses the
 charges satisfy `IsChargeExponent`: for every exempt pair of heights at a source
 place `τ` and its partner `τ'`, at least one of `w τ 1 b` and `w τ' h b` is positive at
 each row `b`. -/
-theorem norm_jet_minorProd_le_of_charges_factorialLoss [DecidableEq n'] (hp : chiK P.d p ≠ 1)
+theorem norm_jet_minorProd_le_of_charges_factorialLoss (hp : chiK P.d p ≠ 1)
     (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p))
     (hF : HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l F)
     (marked : Finset (P.Φ s)) (w : P.Φ s → ℕ → n' → ℕ)
     (hw : ∀ e ∈ partnerExponents P.d p, IsChargeExponent (P.partner s p e) marked w)
-    (i' : WeylIndex n' κ) (y : P.Φ s → n → ℕ → valRingCp p) :
+    (i' : WeylIndex n' κ) (y : P.Φ s → n → ℕ → PadicComplexInt p) :
     let N : ℕ := card n'
     let B : ℕ := boxes κ N
     ‖jet ℂ_[p] (minorProd i' fun (τ : P.Φ s) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ ≤
@@ -268,7 +268,7 @@ theorem norm_jet_minorProd_le_of_charges_factorialLoss [DecidableEq n'] (hp : ch
           directionJetFactorialLoss p (card (P.Φ s)) N B) : ℝ) := by
     set m : ℕ := fillingCharge w i'
     have hp_pos : (0 : ℝ) < p := mod_cast Nat.Prime.pos Fact.out
-    let π : valRingCp p := piPrimeInt P.d
+    let π : PadicComplexInt p := piPrimeInt P.d
     have hπ_dvd : π ∣ p := piPrimeInt_dvd_natCast P.d
     have hπ : ‖(π : ℂ_[p])‖ = p ^ (-piPrimeValuation P.d p) := norm_piPrimeInt P.d
     -- Step 1: new directions, and the chain rule.
@@ -276,13 +276,14 @@ theorem norm_jet_minorProd_le_of_charges_factorialLoss [DecidableEq n'] (hp : ch
     let D : ℝ := ∑ e ∈ S, ∑ τ : P.Φ s, columnBoxOverlapBound p κ N marked τ (P.partner s p e τ) e
     obtain ⟨g, h_pair, h_det⟩ :=
       exists_congruenceDirectionInputs hπ_dvd (P.partner s p) S N κ marked y
-    let z := directionSubst (N := N) (fun τ h b ↦ (p : valRingCp p) ^ w τ h b) (directionRowCombination g y)
+    let z := directionSubst (N := N) (fun τ h b ↦ (p : PadicComplexInt p) ^ w τ h b) (directionRowCombination g y)
     let G : MvPowerSeries (DirectionVar (P.Φ s) n' N) ℂ_[p] :=
       F.subst fun x ↦ ϖ • seriesToCp (linearSeries (z x))
     let c : ℝ := ‖ϖ‖ ^ B * (p : ℝ)⁻¹ ^ m * ∏ τ, ∏ h : Fin N, ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h
     have h_chain : ‖jet ℂ_[p] (columnDetProd ℂ_[p] i') G‖ =
-        c * ‖jet ℂ_[p] (minorProd i' fun τ a k ↦ (y τ a k : ℂ_[p])) F‖ :=
-      norm_jet_columnDetProd_subst i' w g y ϖ F
+        c * ‖jet ℂ_[p] (minorProd i' fun τ a k ↦ (y τ a k : ℂ_[p])) F‖ := by
+      simpa only [G, z, c, N, B, m, Nat.cast_pow] using
+        (norm_jet_columnDetProd_subst (p := p) (Φ := P.Φ s) (n := n) (n' := n') (κ := κ) i' w g y ϖ F)
     -- Step 2: `G` is integral in degree `B`, as `π` divides the couplings of `z` for `e ∈ S`.
     have hG (d : DirectionVar (P.Φ s) n' N →₀ ℕ) (hd : d.degree = B) : ‖G.coeff d‖ ≤ 1 :=
       hF.norm_coeff_subst_le_one (P.norm_pow_succ_div_mul_piPrimeInt hp hϖ).le
@@ -291,7 +292,7 @@ theorem norm_jet_minorProd_le_of_charges_factorialLoss [DecidableEq n'] (hp : ch
     -- Step 3: Legendre's bound for `G`, divided by the factor `c` of the chain rule.
     have h_legendre : ‖jet ℂ_[p] (columnDetProd ℂ_[p] i') G‖ ≤
         p ^ (directionJetFactorialLoss p (card (P.Φ s)) N B - B / (p - 1) : ℝ) := by
-      rw [← map_columnDetProd (valRingCp p).subtype]
+      rw [← map_columnDetProd (PadicComplexInt p).subtype]
       simpa only [directionJetFactorialLoss, card_directionVar] using
         norm_jet_le_of_isHomogeneous hG (isHomogeneous_columnDetProd i')
     have h_factor : p ^ (-varpiValuation P.d p * B - m + -piPrimeValuation P.d p * D : ℝ) ≤ c := by

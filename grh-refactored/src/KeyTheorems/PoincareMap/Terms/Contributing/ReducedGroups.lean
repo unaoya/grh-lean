@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement -- shake: keep
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
 
 /-!
 # The finite groups `Ū`, `H̄` and `R̄`

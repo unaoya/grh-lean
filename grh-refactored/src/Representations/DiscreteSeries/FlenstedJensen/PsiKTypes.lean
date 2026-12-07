@@ -50,7 +50,7 @@ A. Knapp, Representation Theory of Semisimple Groups (1986), ch. IX.
 
 /-! ## Value at one, polar formula and symmetries of c_λ -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

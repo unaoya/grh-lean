@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
 
 /-! # The integral component of an adelic extension -/

@@ -4,6 +4,7 @@ import AutomorphicTheory.ThetaLift.UpperRow.DirectDatumLevelInvariance
 
 import MainProof.Data.ChosenPlaces
 public import MainProof.Data.ThetaLifts
+import MainProof.Data.PrimeLosses.PrimeKinds
 import MainProof.Data.PrimeLosses
 public import MainProof.Data.LevelsAndForms
 public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.GluedChain
@@ -29,6 +30,7 @@ public import MainProof.UpperBound.ProjectedPoincareMinorCoordinates.LevelPrimeC
 public import AutomorphicTheory.AutomorphicForm.General.UpOperator
 public import AutomorphicTheory.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
 public import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeOperators
@@ -299,14 +301,10 @@ prime loss at the last diagonal point. -/
 theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
     [Fact D.N.Prime] [PadicPlace D.N]
     {ϑ : ClassField.TameChar D.E (D.M * D.N)} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
-    (h_coeff : Seesaw.IsAdmissibleCoeffs
-      (Seesaw.weightedChainTranslations D.X ϑ.normQ (star (D.piM : 𝔸f D.E)) ∩
-        Seesaw.translationsSupportedOn D.X {w : FinPlace D.E | ↑(D.M * ϑ.normQ) ∈ w.asIdeal})
-      ϑ.normQ 1 (ϑ.Q = ∅) bound Ψ)
-    (h_glued : IsPairedTensorInvariant (D.liftKernel ϑ) (D.ϱ + 1)
-      (Seesaw.gluedScaledVacuumTensorSum (fun j ↦ stdSpace D.E (D.X j))
-        (Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
-        (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ))
+    (h_datum : Seesaw.IsAdmissibleGluedChainCoeffs (fun j ↦ stdSpace D.E (D.X j))
+      (D.liftKernel ϑ) (Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N)
+      (P.vacuumScale D.towerExp) (D.ϱ + 1) D.M ϑ.normQ (star (D.piM : 𝔸f D.E))
+      (ϑ.Q = ∅) bound Ψ)
     (h_free : ∀ j < D.m, ∀ g : Gf D.E (D.X j), classAut stdRatPoints (D.levelX j) g = ⊥)
     {φ : D.SourceForm} (hφ : φ.val ∈ D.UpIntegralForm) (h_ram : φ ∈ D.RamifiedSourceForm) :
     let gluedTensor := ThetaLift.Seesaw.gluedScaledVacuumTensor (fun j ↦ stdSpace D.E (D.X j))
@@ -316,6 +314,7 @@ theorem gaugeLe_pairedLift_atLevel {P : Parameters} {D : AdmissibleData P}
       (LinearEquiv.cast (R := ℂ) (M := fun j ↦ ↥(D.FormX j)) D.m_eq_two_mul_varrho_add_two.symm
         (pairedTensorLift (D.liftKernel ϑ) (D.ϱ + 1) φ (Ψ.sum fun x a ↦ a • gluedTensor x))) := by
   classical
+  obtain ⟨h_coeff, h_glued⟩ := h_datum
   have h_split := D.N_modEq_one_conductor
   let : IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
     P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N h_split

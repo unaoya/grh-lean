@@ -31,7 +31,7 @@ open ThetaLift.Rows Weil.Rows Finset
 class sum of the first-factor theta kernels. -/
 lemma mul_kernelClassSum_mem_rapidAutomorphicForm
     {E r n N a : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype r] [DecidableEq r] [Fintype n]
     [Fintype N] [DecidableEq N]
     (O : DescentPair E r n) (b : AutChar E) {e : NumberField.InfinitePlace E → ℤ}
     (hb : b.HasWeight e O.tamePart) (M : Matrix a N O.chosenModulusSq.ResidueRing)

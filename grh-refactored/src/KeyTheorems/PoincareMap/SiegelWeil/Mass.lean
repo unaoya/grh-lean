@@ -3,6 +3,8 @@ module
 public import Representations.UnitaryGroups.Adelic.Reduction.StandardMass
 public import NumberTheory.ClassField.HeckeL.EulerProduct
 public import AutomorphicTheory.Weil.Construction.FiniteMultiplier
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Masses of definite hermitian lattices and ideal zeta bounds for adelic Gauss sums

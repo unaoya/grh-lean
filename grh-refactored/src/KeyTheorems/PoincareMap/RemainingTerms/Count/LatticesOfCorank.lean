@@ -37,7 +37,7 @@ variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape}
 omit [HasPrimitiveRoot5040 E] in
 /-- The number `S.tailScale = b ^ (k f / 4)` is nonnegative, as the size parameter `b` is. Here
 `k = |κ|` and `f` is the number of infinite places of `E`. -/
-lemma tailScale_nonneg (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] : 0 ≤ S.tailScale := by
+lemma tailScale_nonneg (S : BesselSeriesData E 𝔰) : 0 ≤ S.tailScale := by
   have hb : 0 < S.b := by linarith [S.thousand_le_b]
   rw [tailScale]
   positivity
@@ -59,11 +59,11 @@ section
 
 omit [HasPrimitiveRoot5040 E]
 
-/-- Let `S` be filling data that satisfy the standing hypotheses `HasLevelAndSizeBounds`. The product
+/-- For the filling data `S`, the product
 `b ^ f H ^ (2 ϱ + 6) 2 ^ k` is at most `tailScale = b ^ (k f / 4)`. Here `b` is the size parameter
 of `S`, `k = #κ`, `f` is the number of infinite places of `E`, and
 `H = discriminantBound = b ^ (n ^ 3 f)` with `n = ϱ + 1`. -/
-lemma pow_mul_discriminantBound_pow_le (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] :
+lemma pow_mul_discriminantBound_pow_le (S : BesselSeriesData E 𝔰) :
     S.b ^ numInfPlaces E * S.discriminantBound ^ (2 * 𝔰.ϱ + 4 + 2) * 2 ^ 𝔰.k ≤ S.tailScale := by
   have hb : 2 ≤ S.b := by linarith [S.thousand_le_b]
   have discriminantBound_nonneg : 0 ≤ S.discriminantBound := pow_nonneg (zero_le_two.trans hb) _

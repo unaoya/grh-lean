@@ -3,6 +3,9 @@ module
 public import KeyTheorems.PoincareMap.Series.FittingSpaceGroups
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # Bessel coordinates of source forms
@@ -21,7 +24,7 @@ the class representatives and by Bessel coordinates.
 Source: new. Bessel coordinates of the source forms of the Poincaré map, shown for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -105,7 +108,34 @@ lemma mem_besselGroup_iff_mem_besselS
     simp only [X.gradeOf_eq_two_mul_sub_level]
     rcases j with j | (j | j) | j <;>
       simp [X.index_eq, BesselIndex.level, Shape.besselIndexEquiv] <;> grind
-  exact forall₂_congr fun i j ↦ imp_congr_left (h_entry i j)
+  rw [Y.mem_besselGroup]
+  refine forall₂_congr fun i j ↦ ?_
+  constructor
+  · intro h hj
+    obtain ⟨h_string, h_nonneg, h_grade⟩ := (h_entry i j).mpr hj
+    exact h h_string h_nonneg h_grade
+  · intro h h_string h_nonneg h_grade
+    exact h ((h_entry i j).mp ⟨h_string, h_nonneg, h_grade⟩)
+
+/-- The adelic isomorphism for a matched graded space carries its Bessel subgroup to the
+Bessel subgroup in split coordinates. -/
+theorem map_besselGroup_eq_besselS
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
+    Y.besselGroup.map X.adelicEquiv.toMonoidHom = Shape.Form.besselS := by
+  ext g
+  rw [Subgroup.mem_map_equiv]
+  simpa only [MulEquiv.apply_symm_apply] using
+    (X.mem_besselGroup_iff_mem_besselS (g := X.adelicEquiv.symm g))
+
+/-- The adelic isomorphism for a matched graded space carries its unipotent subgroup to the
+Bessel unipotent subgroup in split coordinates. -/
+theorem map_unipotent_eq_besselU
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
+    Y.unipotent.map X.adelicEquiv.toMonoidHom = Shape.Form.besselU := by
+  ext g
+  rw [Subgroup.mem_map_equiv]
+  simpa only [MulEquiv.apply_symm_apply] using
+    (X.mem_unipotent_iff_mem_besselU (g := X.adelicEquiv.symm g))
 
 /-- The image of `Y.inclX a` under `X.adelicEquiv` is, as a matrix over the adeles, the block matrix
 that acts by `G.toUnitary a` on the κ block and fixes all other basis vectors. -/

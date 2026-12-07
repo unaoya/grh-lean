@@ -550,9 +550,9 @@ def selmerAtPoint (p M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)
 variable {p M : ℕ} [NeZero p] {h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)}
   {ρ : Gal(Ω/E) →* Matrix n n O}
 
-omit [NeZero p] in
+omit [NeZero p] [Fintype σ] in
 /-- The common kernel of the finite characters and the reduced representation is open. -/
-lemma isOpen_pointTwistKernel (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
+lemma isOpen_pointTwistKernel [Finite σ] (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow p M ρ)) :
     IsOpen (((⨅ j : σ, (h j).ker : Subgroup Gal(Ω/E)) ⊓ (reduceModPow p M ρ).ker :
       Subgroup Gal(Ω/E)) : Set Gal(Ω/E)) := by

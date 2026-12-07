@@ -196,7 +196,7 @@ lemma coeff_charpoly_map_polyAction_single (ρ : G →* Matrix σ σ O) (g : G) 
 lie in `S` when `S` holds the variables and the coefficients of the characteristic polynomials of
 the `u x g`. Here `z g` are coordinates of `u · g - 1` in the `u · (gen i) - 1`
 (`AreCoordinates`). -/
-lemma C_det_linearCombination_mem [Fintype J]
+lemma C_det_linearCombination_mem
     (hS_X : ∀ j : J, (fun _ : Y ↦ MvPolynomial.X j) ∈ S)
     (hS_charpoly : ∀ (g : G) (k : ℕ),
       (fun x : Y ↦ MvPolynomial.C (algebraMap O L ((u x g).charpoly.coeff k))) ∈ S)
@@ -244,7 +244,7 @@ blocks, and let `q₀` be `μ₀` on `ξ 0` and `0` on the other characters. Let
 elements that every `u x` kills, by `p I`, by the ties `τ l - 1 - X j * (ε j)(φ l) * (φ l - 1)` for
 `l = (j, b)`, and by `I ρ₀`; here `p : O`, the `τ l` and `φ l` are elements of `G`, the `ε j` are
 polynomials over `O`, and `I` is the augmentation ideal. -/
-lemma exists_traceIdeal_multiplier_eq_sum_det [Fintype J] {r : Type} [Fintype r] [DecidableEq r]
+lemma exists_traceIdeal_multiplier_eq_sum_det {r : Type} [Fintype r] [DecidableEq r]
     {t : ℕ} [NeZero t] (blockEquiv : r ⊕ Fin t ≃ σ) {𝓧 : Set Y} (ρ : 𝓧 → G →* Matrix r r O)
     {ξ : Fin t → G →* O} (hξ₀ : ξ 0 = 1)
     (hu_block : ∀ (x : 𝓧) (g : G),
@@ -334,7 +334,7 @@ noncomputable def characterProjector {𝓧 : Type} (l : List 𝓧) (γ : 𝓧 �
 
 /-- The product has value `1` under each `polyChar J (ξ e)` and value `0` under
 `polyAction J (ρ x)` for each entry `x` of `l`. -/
-lemma characterProjector_spec [Fintype J] {r : Type} [Fintype r] [DecidableEq r] {t : ℕ}
+lemma characterProjector_spec {r : Type} [Fintype r] [DecidableEq r] {t : ℕ}
     {𝓧 : Type} (ρ : 𝓧 → G →* Matrix r r O) {ξ : Fin t → G →* O} {γ : 𝓧 → G} {y : 𝓧 → O}
     (hργ : ∀ x : 𝓧, ρ x (γ x) = y x • 1) (hy_unit : ∀ x : 𝓧, IsUnit (y x - 1))
     (hξγ : ∀ (x : 𝓧) (e : Fin t), ξ e (γ x) = 1) (l : List 𝓧) :
@@ -360,11 +360,12 @@ over the discrete valuation ring `O`. There are a finite `s₀ ⊆ G` and vector
 `u x g - 1 = ∑ z g i (u x (gen i) - 1)` for all `g` and `x` (`AreCoordinates`), where `gen` lists
 the `δ w`, the members of `s₀` and those of `s` (`ribetGenerators`). -/
 lemma exists_areCoordinates_ribetGenerators (u : Y → G →* Matrix σ σ O)
-  [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y]
+  [IsDomain O] [IsDiscreteValuationRing O] [Finite Y]
     [Fintype W] (δ : W → G) (s : Finset G) :
     ∃ (s₀ : Finset G) (z : G → W ⊕ s₀ ⊕ s → O),
       AreCoordinates u (ribetGenerators δ s₀ s) z := by
   classical
+  let : Fintype Y := Fintype.ofFinite Y
   let v (g : G) : Y → Matrix σ σ O := fun x ↦ u x g - 1
   have h_compact : IsCompactElement (⨆ g : G, O ∙ v g) := (fg_iff_compact _).1 .of_finite
   obtain ⟨s₀, hs₀⟩ : ∃ s₀ : Finset G, ⨆ g : G, (O ∙ v g) ≤ ⨆ g ∈ s₀, (O ∙ v g) :=
@@ -473,10 +474,11 @@ the families `(u x g - 1)_x` are torsion: by the coordinates of
 `exists_areCoordinates_ribetGenerators` the values of a member are combinations of finitely many of
 them, and each element of `K/O` has a nonzero denominator. -/
 lemma exists_smul_eq_zero_of_mem_ribetCocyclesIn
-  [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y] {r : Type} [Fintype r]
+  [IsDomain O] [IsDiscreteValuationRing O] [Finite Y] {r : Type} [Fintype r]
     [DecidableEq r] {ρ : G →* Matrix r r O} {c : G → r → DivisibleQuot O}
     (hc : c ∈ ribetCocyclesIn u ρ (DivisibleQuot O)) : ∃ a : O, a ≠ 0 ∧ a • c = 0 := by
   classical
+  let : Fintype Y := Fintype.ofFinite Y
   obtain ⟨-, h_rel⟩ := (mem_ribetCocyclesIn_iff u).1 hc
   obtain ⟨s₀, z, hz⟩ : ∃ (s₀ : Finset G) (z : G → Empty ⊕ s₀ ⊕ (∅ : Finset G) → O),
       AreCoordinates u (ribetGenerators Empty.elim s₀ ∅) z :=
@@ -513,11 +515,12 @@ every `M` those modulo `p ^ M` have length at most `b`, where `p ≠ 0` is not a
 with values in `K/O`: division by `a = p ^ (b + 1)` maps the cocycles modulo `a` onto the
 `a`-torsion, and as `v(a) > b` this torsion is everything. -/
 lemma length_ribetCocyclesVanishingOn_divisibleQuot_le
-  [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y] {r : Type}
+  [IsDomain O] [IsDiscreteValuationRing O] [Finite Y] {r : Type}
     [Fintype r] [DecidableEq r] (ρ : G →* Matrix r r O) (T : Set G) (γ : G) {p : O} (hp : p ≠ 0)
     (hp_unit : ¬IsUnit p) {b : ℕ}
     (h_length_pow : ∀ M : ℕ, length O (ribetCocyclesVanishingOn u ρ (QuotSpan (p ^ M)) T γ) ≤ b) :
     length O (ribetCocyclesVanishingOn u ρ (DivisibleQuot O) T γ) ≤ b := by
+  let : Fintype Y := Fintype.ofFinite Y
   set V : Submodule O (G → r → DivisibleQuot O) :=
     ribetCocyclesVanishingOn u ρ (DivisibleQuot O) T γ
   let a : O := p ^ (b + 1)
@@ -599,7 +602,7 @@ plus the length of `Z₁` modulo its `C`-torsion is at most `b e`, for every sub
 members vanish at all `τ k` and have `c (φ (j, true)) = c (φ (j, false))` for `j` of type `e`. -/
 lemma exists_isCommonRibetElement_addVal_le (u : Y → G →* Matrix σ σ O)
     {S : Subalgebra O (Y → MvPolynomial J L)} (𝒥 : Submodule S (Y → MvPolynomial J L))
-    [IsDomain O] [IsDiscreteValuationRing O] [Fintype Y] [Fintype J] [LinearOrder J] {r : Type}
+    [IsDomain O] [IsDiscreteValuationRing O] [Finite Y] [Fintype J] [LinearOrder J] {r : Type}
     [Fintype r] [DecidableEq r] {t : ℕ} [NeZero t] (blockEquiv : r ⊕ Fin t ≃ σ)
     -- (1) on `𝓧`, `u x` is the block `ρ x` plus the characters `ξ e`
     {𝓧 : Set Y} (π : 𝓧) (ρ : 𝓧 → G →* Matrix r r O) {ξ : Fin t → G →* O} (hξ₀ : ξ 0 = 1)
@@ -643,6 +646,7 @@ lemma exists_isCommonRibetElement_addVal_le (u : Y → G →* Matrix σ σ O)
         t * (∑ v : W, addVal O (eval 1 (o v)) + 2 * #s * addVal O C) +
         (Fintype.card J + 1) * addVal O C) := by
   classical
+  let : Fintype Y := Fintype.ofFinite Y
   -- Over `O[X j][G]`: a matrix `B₀` of tied rows whose determinant on the summand `ρ π` has bounded
   -- valuation at `X j = 0`, and matrices of tied rows giving a multiple of `∏ X j` on the
   -- characters, up to monomials that are not read, are glued by a projector `k` into one element.

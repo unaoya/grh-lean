@@ -204,7 +204,7 @@ open MeasureTheory Matrix Filling BesselSeriesData RealPlace PoincareMap.Discret
 the norm of the Bessel average of the highest Schur vector. -/
 theorem stationaryBesselPoint_spec_for_schurAverage
     {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [UnitarySignFrame 𝔰 ε]
-    {X : Type} [Fintype X] {l : HCParam ε} {u : Unit → HCParam (n := 𝔰.κ) 1}
+    {X : Type} {l : HCParam ε} {u : Unit → HCParam (n := 𝔰.κ) 1}
     {columns : Unit → ℕ → ℕ} (h_param : IsHCParam columns 0 u)
     {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B b β : ℝ}
     {a L excess : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
@@ -231,7 +231,7 @@ theorem stationaryBesselPoint_spec_for_schurAverage
 the stationary point and gives the bound on the compact parameter. -/
 theorem stationaryBesselPoint_spec_for_initialColumns
     {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [UnitarySignFrame 𝔰 ε]
-    {X : Type} [Fintype X] {l : HCParam ε} {u : Unit → HCParam (n := 𝔰.κ) 1}
+    {X : Type} {l : HCParam ε} {u : Unit → HCParam (n := 𝔰.κ) 1}
     {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B b β : ℝ} {L excess : ℕ}
     (h_steep : IsSteep l B e) (τ₀ : X ⊕ Unit ≃ 𝔰.κ)
     (k t gap firstWeight long : ℕ)
@@ -450,7 +450,7 @@ open Matrix PoincareMap.DiscreteSeries
 the normalized average of a unit vector against the local representation. -/
 noncomputable def ofNormalizedBesselAverage
     {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} [UnitarySignFrame 𝔰 ε]
-    [IsHermitianInvolution 𝔰.J₁] {b : ℝ} {f A : ℕ}
+    {b : ℝ} {f A : ℕ}
     (B : BesselSystem 𝔰 b f) {l : _root_.DiscreteSeries.HCParam ε} (x : 𝔰.G₁)
     {v : EuclideanSpace ℂ B.Index} (h_cont : Continuous B.rep) (hv : ‖v‖ = 1)
     (h_gap : l.HasLargeGap A)

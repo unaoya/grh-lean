@@ -47,7 +47,7 @@ shares one adelic group.
 
 /-! ## Closed embedding into matrices and discreteness of rational points -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 namespace UnitaryGroups.G
 end UnitaryGroups.G

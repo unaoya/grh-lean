@@ -106,6 +106,7 @@ noncomputable def freeBlock (c : S.Classes) (a : Fin 𝔰.ϱ) :
     obtain ⟨h_basis, -⟩ := middleClassBlock_spec c
     simp [det_toSquareBlockProp_isFreeEntry h_basis]
 
+omit [S.HasLevelAndSizeBounds] in
 lemma freeBlock_mulVec (c : S.Classes) (a : Fin 𝔰.ϱ) (l : 𝔰.BesselIndex → 𝔸f E)
     (j : {j : 𝔰.BesselIndex // IsFreeEntry (a, j)}) :
     ((freeBlock c a).val *ᵥ l ∘ Subtype.val) j = (l ᵥ* (classBasis c).val) j := by
@@ -113,6 +114,7 @@ lemma freeBlock_mulVec (c : S.Classes) (a : Fin 𝔰.ϱ) (l : 𝔰.BesselIndex �
   obtain ⟨h_basis, -⟩ := middleClassBlock_spec c
   exact transpose_toSquareBlockProp_mulVec h_basis a l j
 
+omit [S.HasLevelAndSizeBounds] in
 lemma genIndex_det_freeBlock (c : S.Classes) (a : Fin 𝔰.ϱ) :
     genIndex (freeBlock c a).val.det = 1 / S.N ^ numInfPlaces E := by
   let M := middleClassBlock c
@@ -147,6 +149,7 @@ noncomputable def freeLatticeDomain (c : S.Classes) (a : Fin 𝔰.ϱ) :
     (ContinuousLinearEquiv.smulLeft (isUnit_basisScale_ratio S a).unit)
   classLatticeDomain ((Module.finBasis ℤ L).ofZLatticeBasis ℝ)
 
+omit [S.HasLevelAndSizeBounds] in
 /-- The free row domain has the specified volume and has one translate per lattice class. -/
 lemma freeLatticeDomain_spec (c : S.Classes) (a : Fin 𝔰.ϱ) :
     let F := freeLatticeDomain c a
@@ -164,7 +167,8 @@ lemma freeLatticeDomain_spec (c : S.Classes) (a : Fin 𝔰.ϱ) :
   change volume.real (classLatticeDomain b) = _
   rw [h_vol, genIndex_det_freeBlock, prod_norm_basisScale_sq_div_eq]
 
-/-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. The free entries
+omit [S.HasLevelAndSizeBounds] in
+/-- Let `E` contain a primitive 5040th root of unity. The free entries
 (`IsFreeEntry`) of the row e_a of the real image of any `γ ∈ S.classUnipotent c` lie in
 `freeLattice c a`, the lattice of rescaled rational vectors `x` on the free columns with
 `freeBlock c a *ᵥ x` integral. -/
@@ -180,8 +184,8 @@ lemma rowCoords_fst_mem_freeLattice (c : S.Classes) (a : Fin 𝔰.ϱ) (γ : S.cl
   simp [funext_iff, mul_assoc, freeRowCoords, coe_classUnipotentToInf_apply,
     inl_ne_coe_isFreeEntry, field, -Nat.cast_mul]
 
-/-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. Fix a class `c` and
-a row e_a; its free columns (`IsFreeEntry`) are e_b and e*_b with b > a and the middle block. Let
+omit [S.HasLevelAndSizeBounds] in
+/-- Let `E` contain a primitive 5040th root of unity. Fix a class `c` and a row e_a; its free columns (`IsFreeEntry`) are e_b and e*_b with b > a and the middle block. Let
 `l` lie in `freeLattice c a`: its entries are the rescaled complex embeddings of a rational vector
 `x` on the free columns with `freeBlock c a *ᵥ x` integral, `freeBlock c a` being the transposed
 block of the lattice basis of `c` on these columns. Then `l` is the vector of free entries in the
@@ -224,8 +228,8 @@ lemma exists_rowCoords_fst_eq (c : S.Classes) (a : Fin 𝔰.ϱ)
       h_col, hd.ne']
   · simp [γ, row, funext_iff, imRowCoords, coe_classUnipotentToInf_apply, hγ, hd.ne']
 
-/-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. Suppose that at the
-place `v`, right multiplication by the image `classUnipotentToInf c γ v` of `γ ∈ S.classUnipotent c`
+omit [S.HasLevelAndSizeBounds] in
+/-- Let `E` contain a primitive 5040th root of unity. Suppose that at the place `v`, right multiplication by the image `classUnipotentToInf c γ v` of `γ ∈ S.classUnipotent c`
 adds its (e_a, e*_a) entry to that of every `x` in `besselU`. Then the imaginary parts of this entry
 of `classUnipotentToInf c γ` at all places form a vector `(S.M / S.frameScaleSq w a * Im Φ_w(s))_w`
 for an integer `s` of `E` with `star s = -s` (`imSkewLattice`). -/
@@ -276,16 +280,16 @@ lemma exists_rowCoords_snd_eq (c : S.Classes) (a : Fin 𝔰.ϱ) {l : InfinitePla
 
 end Lattices
 
-lemma imRowScale_ne_zero [S.HasLevelAndSizeBounds] (a : Fin 𝔰.ϱ) (v : InfinitePlace E) :
+lemma imRowScale_ne_zero (a : Fin 𝔰.ϱ) (v : InfinitePlace E) :
     S.M / S.frameScaleSq v a ≠ 0 := by simp [Nat.Prime.ne_zero]
 
 /-- The box for the imaginary coordinates of row `a` from the supplied imaginary unit. -/
-noncomputable def imRowDomain [S.HasLevelAndSizeBounds] (ι : 𝓞 E) (hι_sq : ι * ι = -1) (a : Fin 𝔰.ϱ) :
+noncomputable def imRowDomain (ι : 𝓞 E) (hι_sq : ι * ι = -1) (a : Fin 𝔰.ϱ) :
     Set (InfinitePlace E → ℝ) :=
   imSkewDomain (fun v ↦ S.M / S.frameScaleSq v a) ι hι_sq (imRowScale_ne_zero a)
 
 open scoped Classical in
-/-- Let `S` be admissible and `c` a class, with finite adelic representative h_c. The group
+/-- Let `c` be a class with finite adelic representative h_c. The group
 `S.classUnipotent c` consists of the rational unipotent `γ` with h_c⁻¹ γ h_c in the principal
 congruence subgroup of level `S.M`; let `Γ` be its image in the real unipotent group 𝖴_∞. In the
 basis e₁, …, e_ϱ, middle block, e*₁, …, e*_ϱ, the map `rowCoords` sends a point of 𝖴_∞ to the free
@@ -293,7 +297,7 @@ entries of each row e_a and the imaginary parts of the entries at (e_a, e*_a), a
 places. Each coset `u Γ` meets the box over the measurable free and imaginary row domains exactly
 once. The product of their volumes is
 `S.unipotentCovolume`, which does not depend on `c`. -/
-lemma rowDomains_spec [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
+lemma rowDomains_spec [HasPrimitiveRoot5040 E]
     (c : S.Classes) (ι : 𝓞 E) (hι_sq : ι * ι = -1) (hι_star : star ι = -ι) :
     let F := freeLatticeDomain c
     let F' := imRowDomain (S := S) ι hι_sq

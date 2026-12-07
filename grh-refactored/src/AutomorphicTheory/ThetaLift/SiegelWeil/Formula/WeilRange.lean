@@ -1,7 +1,12 @@
 module
 
 public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTerms
+public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTermBounds
+public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTermVanishing
 public import AutomorphicTheory.Weil.DualPairIntegrals.ThetaIntegrals
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Siegel sets and the Siegel–Weil formula in Weil's range
@@ -57,7 +62,7 @@ uses is from `Representations.UnitaryGroups.Adelic.Reduction.FiniteVolume`.
 
 /-! ## Siegel sets and uniform summability of the zero terms -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -66,7 +71,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 section SiegelSets
 
@@ -227,6 +231,7 @@ lemma exists_siegel_set :
   simp [← inl_apply, ← ht, dyadicDiag, mul_assoc, _root_.zpow_add, ↓ ← Pi.mul_def,
     -coe_units_inv]
 
+omit [DecidableEq p] in
 /-- Let `exps : ι → p → ℕ` give a vector of exponents for each index, let `d ≠ 0` and `C ≠ ∞`, and
 suppose that, for every vector `x`, at most `C * (2 ^ d) ^ (∑ i, ∑ j, (x i + x j)) * N` indices have
 exponents `x`. Then the sum over the indices `L` of `A / ((2 ^ d) ^ ∑ i, exps L i) ^ k` is finite
@@ -237,6 +242,7 @@ lemma tsum_div_two_pow_lt_top {ι : Type*} {exps : ι → p → ℕ} {d k N : �
       ((exps ⁻¹' {x}).encard : ℝ≥0∞) ≤
         C * ENNReal.ofReal ((2 ^ d) ^ ∑ i : p, ∑ j : p, (x i + x j : ℤ).toNat) * N) :
     ∑' L : ι, (A / ((2 ^ d) ^ ∑ i : p, exps L i) ^ k : ℝ≥0∞) < ∞ := by
+  classical
   -- Sum over the fibres of `exps`: a product of geometric series of ratio `ratio < 1`.
   let ratio : ℝ≥0∞ := .ofReal (2 ^ (2 * card p) / 2 ^ k) ^ d
   have summand_eq (x : p → ℕ) :

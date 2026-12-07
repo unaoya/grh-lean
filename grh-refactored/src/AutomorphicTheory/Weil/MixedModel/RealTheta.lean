@@ -3,6 +3,9 @@ module
 public import AutomorphicTheory.Weil.Construction.RealThetaFunctions
 public import AutomorphicTheory.Weil.MixedModel.IsotropicSplitting
 public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbertData
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # The real vacuum in a mixed Schrödinger model
@@ -329,10 +332,11 @@ lemma IsAdapted.fockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
           rw [integrated_realHeisenbergOp, omega_rho]
   exact (hL (V₀.integrated.flip (T 0 u)) (T 0 ∘L V.ω g ∘L V.integrated.flip f) h_translate v).symm
 
-set_option synthInstance.maxHeartbeats 150000 in
 /-- Correct the real slice on the vacuum line by a rank-one operator. -/
 noncomputable def vacuumPreservingFockSlice (D : V.Splitting V₀ p) (g : G E s) (t : GL p (𝔸 E)) :
     fockSpace (realSigns E s) →L[ℂ] fockSpace (realSigns E s₀) :=
+  letI : IsBoundedSMul ℂ (fockSpace (realSigns E s₀)) := NormedSpace.toIsBoundedSMul
+  letI : ContinuousSMul ℂ (fockSpace (realSigns E s₀)) := IsBoundedSMul.continuousSMul
   D.fockSlice g t +
     (fockInner (Fock.vacVector : fockSpace (realSigns E s))).smulRight
       (Fock.vacVector - D.fockSlice g t Fock.vacVector)

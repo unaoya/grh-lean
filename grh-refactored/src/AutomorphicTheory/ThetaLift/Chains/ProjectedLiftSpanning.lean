@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaLift.Chains.ProjectedChainNorm
 public import AutomorphicTheory.AutomorphicForm.General.CentralDifferenceSpanning
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 
 /-!
 # Integral spanning forms with bounded projected lifts

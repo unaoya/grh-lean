@@ -179,9 +179,15 @@ lemma IsTableauBasis.of_linearIndepOn_of_mem_span_of_character {s : Finset (Tabl
 /-- The standard fillings: the members of a chosen finite set of fillings that satisfies
 `IsTableauBasis` as soon as some set does. This is the case for a finite alphabet `m`
 (`isTableauBasis_epsilon`). They need not be semistandard tableaux. -/
-def BasisTableau (m : Type) [DecidableEq m] (N : ℕ) (k : ℕ → ℕ) : Type :=
+def BasisTableau (m : Type) (N : ℕ) (k : ℕ → ℕ) : Type :=
   {T : Tableau m N k // T ∈ (Classical.epsilon IsTableauBasis : Finset (Tableau m N k))}
-deriving Fintype, DecidableEq
+deriving Fintype
+
+/-- Equality of chosen tableaux is decidable when equality of their entries is decidable. -/
+instance instDecidableEqBasisTableau (m : Type) [DecidableEq m] (N : ℕ) (k : ℕ → ℕ) :
+    DecidableEq (BasisTableau m N k) := by
+  unfold BasisTableau
+  infer_instance
 
 /-- The fixed enumeration of the rows of n_τ by 0,…,|n_τ|−1, as an equivalence of n_τ with `Fin`
 |n_τ|. -/
@@ -194,7 +200,7 @@ abbrev WeylIndexFamily : Type := ∀ τ : Φ, BasisTableau (n τ) (rankAt n τ) 
 
 /-- The type of families of chosen standard fillings over the places, in the case where the row
 type is the same finite type n at every place. -/
-abbrev WeylIndex (n : Type) [Fintype n] [DecidableEq n] (κ : Φ → ℕ → ℕ) :
+abbrev WeylIndex (n : Type) [Fintype n] (κ : Φ → ℕ → ℕ) :
     Type := WeylIndexFamily (fun _ : Φ ↦ n) κ
 
 /-- The module of Borel semi-invariant polynomials in rows (τ,a), coloured by τ, whose weight is
@@ -288,6 +294,7 @@ def schur (z : ∀ τ : Φ, Matrix (n' τ) (n τ) R) :
     (Fintype.linearCombination R fun j ↦ nablaBasis R n κ j * detPow R n (schurDetExp n n' κ)) ∘
       rowSubst z ∘ nablaBasis R n' κ)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, DecidableEq (n' τ)] in
 /-- In the notation of `schur` (`n τ`, `n' τ` the finite row types and `κ τ h` the column counts at
 the place `τ`): if `b'_i(z y)` is a linear combination of the products
 `b_j(y) * ∏ τ, det(y_τ) ^ d τ`, then row `i` of the Schur matrix gives the coefficients of such a
@@ -348,7 +355,7 @@ def weylEval (i : WeylIndexFamily n κ) : R := (nablaBasis R n κ i).eval y
 /-- The chain rule for a linear substitution: the derivative of `p(zᵀx)` in `x_i` is
 `Σ_a z_{ia} (∂p/∂x_a)(zᵀx)`. -/
 lemma pderiv_linSubst {σ m R : Type} [CommRing R] [Fintype m] (z : Matrix m σ R) [Fintype σ]
-    [DecidableEq σ] (p : MvPolynomial σ R) (i : m) :
+    (p : MvPolynomial σ R) (i : m) :
     (linSubst z p).pderiv i = ∑ a : σ, z i a • linSubst z (p.pderiv a) := by
   classical
   -- By induction from the variables; the step for `p * X j` is the Leibniz rule.
@@ -363,7 +370,7 @@ lemma pderiv_linSubst {σ m R : Type} [CommRing R] [Fintype m] (z : Matrix m σ 
 /-- For an `m × σ` matrix `z` over the commutative ring `R`, the substitutions by `z` and by `zᵀ`
 (`FormalSeries.linSubst`) are adjoint for the Fock form `⟨p, q⟩ = p(∂) q (0)`. -/
 lemma fockPairing_linSubst {σ m R : Type} [CommRing R] [Fintype m] (z : Matrix m σ R) [Fintype σ]
-    [DecidableEq σ] (f : MvPolynomial m R) (g : MvPolynomial σ R) :
+    (f : MvPolynomial m R) (g : MvPolynomial σ R) :
     fockPairing R f (linSubst z g) = fockPairing R (linSubst zᵀ f) g := by
   classical
   -- A factor `X i` of `f` moves across the Fock form as `pderiv i` (`fockPairing_mul_X`), and
@@ -526,7 +533,7 @@ lemma map_fockPairing :
   simp [fockPairing, map_jet, h_coe]
 
 /-- The adjoint of substitution by `z` for the Fock pairing is substitution by the transposes. -/
-lemma fockPairing_rowSubst [∀ τ : Φ, DecidableEq (n τ)] (p : MatrixPoly ((τ : Φ) × n' τ) R) :
+lemma fockPairing_rowSubst (p : MatrixPoly ((τ : Φ) × n' τ) R) :
     ∀ q : MvPolynomial (((τ : Φ) × n τ) × ℕ) R,
       fockPairing R (rowSubst z p) q = fockPairing R p (rowSubst (fun τ : Φ ↦ (z τ)ᵀ) q) := by
   classical
@@ -581,7 +588,7 @@ lemma diagramWeight_add : diagramWeight N (κ + κ') = diagramWeight N κ + diag
   simp [diagramWeight, smul_sum, sum_add_distrib]
 
 @[simp]
-lemma map_nablaBasis [∀ τ : Φ, DecidableEq (n τ)] (i : WeylIndexFamily n κ) :
+lemma map_nablaBasis (i : WeylIndexFamily n κ) :
     MvPolynomial.map φ (nablaBasis R n κ i) = nablaBasis S n κ i := by
   simp [nablaBasis, tableauPoly, minor, det_apply]
 

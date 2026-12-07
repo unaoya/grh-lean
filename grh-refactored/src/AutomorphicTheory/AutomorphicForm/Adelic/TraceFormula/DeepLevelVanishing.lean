@@ -21,8 +21,8 @@ namespace UnitaryGroups
 
 /-- `reindexedStationaryRestrictionPoint h_signs … = h_signs ▸ stationaryRestrictionPoint …`
 transports the restriction point to the signs of the larger group. -/
-noncomputable def reindexedStationaryRestrictionPoint {E n X : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] [Nonempty n] [Fintype X] {s : n → ℤˣ}
+noncomputable def reindexedStationaryRestrictionPoint {E n X : Type} [Field E]
+    [Fintype n] [DecidableEq n] {s : n → ℤˣ}
     {t : n ⊕ Unit → ℤˣ} {l : InfinitePlace E → HCParam s}
     {l' : InfinitePlace E → HCParam (Sum.elim s (1 : Unit → ℤˣ))}
     {B : InfinitePlace E → ℝ} {M h : ℕ} {e : X ⊕ Fin M ≃ n}

@@ -23,7 +23,7 @@ open DiscreteSeries Fintype NumberField SchurModule
 If the added block exceeds the base rank by at least six, the target rank
 also exceeds twice the source rank, as required for the point-datum Rallis formula. -/
 lemma firstGridArrow_paramsCorrespond_and_rank
-    {E A : Type} [Field E] [NumberField E] [Fintype A]
+    {E A : Type} [Field E] [Fintype A]
     {r k t m halfGap offset : ℕ} (number : A ≃ Fin r) (z : Bool)
     (weight : InfinitePlace E → ℕ)
     (h_k : 0 < k) (h_sizes : k + t + 1 ≤ halfGap) (h_rank : r + 1 = k + m)

@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.BesselKernelDerivatives
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Unfolding bounds over G₁ and the L² bound at the section γ_Z via Sobolev
@@ -43,7 +44,7 @@ Source: undetermined.
 See `BesselPoincare.LocalBesselSystems` for related work.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

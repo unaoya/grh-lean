@@ -1,6 +1,9 @@
 module
 
 public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.LineBundleFrameDescent
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Projective space, linear systems and projective embeddings, with Segre and Veronese

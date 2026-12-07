@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm
 public import KeyTheorems.Exchange.SiegelWeil.Tower.TestVector
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # The functional equation of the `L`-function of a tamely ramified character
@@ -377,7 +378,7 @@ lemma analyticAt_ideleAbs_rpow_mul_prod_rpow {μ : InfinitePlace E → ℤ} (�
     fun_prop
   have h_place (w : 𝔠.ramifiedPlaces) : AnalyticAt ℝ (fun y : ℝ ↦ (w.val.q : ℝ) ^ (y - 1 / 2))
     x := by
-    simp only [rpow_def_of_pos (show (0 : ℝ) < w.val.q by simp [FinPlace.q_bounds])]
+    simp only [rpow_def_of_pos (show (0 : ℝ) < w.val.q by simp)]
     fun_prop
   exact (Complex.ofRealCLM.analyticAt _).comp
     (h_scale.mul (Finset.analyticAt_fun_prod _ fun w _ ↦ h_place w))
@@ -414,7 +415,7 @@ theorem exists_analytic_extension_functional_equation {μ : InfinitePlace E → 
   refine ⟨C, fun z hz ↦ div_pos (h_pos ha' (h_right hz.1)) (h_pos ha (h_left hz)), fun 𝔠 ↦ ?_⟩
   obtain ⟨κ, ε, ε', 𝒵, hκ, hε, hε', h_analytic, h_value⟩ := h_zeta 𝔠
   let Q (x : ℝ) : ℝ := ∏ w : 𝔠.ramifiedPlaces, (w.val.q : ℝ) ^ (x - 1 / 2)
-  have hQ (x : ℝ) : 0 < Q x := prod_pos fun w _ ↦ rpow_pos_of_pos (by simp [FinPlace.q_bounds]) _
+  have hQ (x : ℝ) : 0 < Q x := prod_pos fun w _ ↦ rpow_pos_of_pos (by simp) _
   -- Divide `𝒵` by the product `F` of its factors other than `L`, which is analytic without zeros.
   let F (x : ℝ) : ℂ := ε * (α ^ x * Q x : ℝ) * (gammaIntegral E m x * κ)
   have hF_norm {x : ℝ} (hx : -(k : ℝ) < x) :

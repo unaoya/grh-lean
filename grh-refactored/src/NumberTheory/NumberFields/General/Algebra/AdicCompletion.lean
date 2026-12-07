@@ -1,7 +1,7 @@
 module
 
 public import Foundations.LinearAlgebra.Base
-public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexIntegerRing
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 
 /-!
 # Adic completeness: p-adic tools, extension by continuity, topological bases
@@ -85,7 +85,7 @@ noncomputable section
 
 * `NumberFields.PadicField`: normed fields over `ℚ_[p]`. `NumberFields.norm_p_eq_inv` gives the norm of `p` there,
   and `Nat.Coprime.norm_natCast_eq_one` that of natural numbers prime to `p`.
-* `NumberFields.valRingCp`: the ring of integers of `ℂ_p`, a valuation ring with fraction field `ℂ_p`.
+* `PadicComplexInt`: the ring of integers of `ℂ_p`, a valuation ring with fraction field `ℂ_p`.
 * `NumberFields.pow_dvd_of_map`, `NumberFields.smodEq_span_pow_iff_dvd`, `NumberFields.eq_of_forall_pow_dvd_sub`,
   `NumberFields.isUnit_of_dvd_sub`: divisibility by powers of `π`, and its use in `π`-adically separated or
   complete rings.

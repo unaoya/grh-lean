@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 public import Foundations.Analysis.General.Measure.HaarModulus
 
 /-! # Maps of ideles and total positivity -/

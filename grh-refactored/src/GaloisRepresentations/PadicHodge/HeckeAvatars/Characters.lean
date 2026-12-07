@@ -3,7 +3,8 @@ module
 public import NumberTheory.ClassField.Global.ExistenceTheorem
 public import NumberTheory.NumberFields.ClassField.Places.FrobeniusFilters
 public import NumberTheory.ClassField.HeckeL.EulerProduct
-public import NumberTheory.ClassField.Local.ArtinMap
+public import NumberTheory.ClassField.Local.GlobalArtinMap
+public import NumberTheory.ClassField.Local.LocalArtinRange
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
 
 /-!

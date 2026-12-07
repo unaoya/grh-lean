@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
 public import Representations.UnitaryGroups.Adelic.Unitary.Defs
 public import Foundations.LinearAlgebra.General.Groups.BesselGroups
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups

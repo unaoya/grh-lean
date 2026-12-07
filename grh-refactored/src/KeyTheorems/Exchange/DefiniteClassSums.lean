@@ -1,6 +1,11 @@
 module
 
 public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
+public import KeyTheorems.Exchange.DefiniteSpace.DeterminantCircleMeans
+public import KeyTheorems.Exchange.DefiniteSpace.DeterminantClassSumMatching
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
+public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
+public import KeyTheorems.Exchange.MatchedFunctions.MatchingPartners
 
 /-!
 # Class sums of theta kernels on definite spaces

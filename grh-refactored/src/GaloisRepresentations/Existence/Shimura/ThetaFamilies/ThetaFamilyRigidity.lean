@@ -2,7 +2,9 @@ module
 
 public import GaloisRepresentations.Existence.Shimura.AbelianScheme.TangentCoordinates
 public import GaloisRepresentations.Existence.Shimura.AbelianScheme.ThetaGroup
-public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELThetaTori
+public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELPeriodData
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
 
 /-!
 # Theta objects of PEL moduli problems, their pull-backs, and rigidity over local rings

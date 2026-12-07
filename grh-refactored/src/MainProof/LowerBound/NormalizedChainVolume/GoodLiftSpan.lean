@@ -35,7 +35,7 @@ theorem goodLift_range_le_span_hasLiftHeckePolynomial
     inferInstanceAs (Module.Finite ℂ (D.PrincipalForm (D.spaceW j)))
   let O := D.descentPair ϑ j
   have h_span := GoodTwists.Selmer.range_projectedPrincipalLift_le_span_hasLiftHeckePolynomial
-    O (_chosenDecEq := Classical.decEq _) (D.fitsParams_descentPair ϑ j) D.e₀
+    O (D.fitsParams_descentPair ϑ j) D.e₀
   have h_lift : O.thetaLiftAtPrincipalLevelOnStages D.m j
         (fun hj ↦ D.fitsParams_descentPair ϑ ⟨j, hj⟩) =
       O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) := dite_eq_left j.property

@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.Global.ExistenceTheorem
+public import NumberTheory.ClassField.Global.LocalCharacterApproximation
 
 /-!
 # Selmer cocycles, N-units, split places and the equivariant S-unit theorem
@@ -484,13 +484,14 @@ lemma finrank_prod_int_le_of_surjective {A B : Type} [AddCommGroup A] [AddCommGr
 an integer `n`: at `v ∈ S` it vanishes exactly when `u` is a unit at `v`, and at an infinite place
 `w` it is `log |u|_w + n`. These functions are linearly independent over ℝ. For logarithms at all
 places this is the nonvanishing of the `S`-regulator. -/
-lemma linearIndependent_sUnit_log {S : Set (FinPlace K)} [Fintype S]
+lemma linearIndependent_sUnit_log {S : Set (FinPlace K)} [Finite S]
     {M : S ⊕ InfinitePlace K → S.unit K × ℤ → ℝ}
     (h_fin : ∀ (v : S) (u : S.unit K × ℤ), M (Sum.inl v) u = 0 ↔ v.val.valuation K u.1.val = 1)
     (h_inf : ∀ (w : InfinitePlace K) (u : S.unit K × ℤ),
       M (Sum.inr w) u = Real.log (w u.1.val) + u.2) :
     LinearIndependent ℝ M := by
   classical
+  let : Fintype S := Fintype.ofFinite S
   -- It is enough to find one pair for each place such that the matrix of values is invertible. At
   -- `v ∈ S` take an `S`-unit of valuation `exp h` at `v` and one elsewhere in `S`; at infinity,
   -- `(1, 1)` and the fundamental units. The matrix is block triangular.

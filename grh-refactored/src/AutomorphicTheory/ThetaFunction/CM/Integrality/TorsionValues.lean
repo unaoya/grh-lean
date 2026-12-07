@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.GoodReduction
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.Doubling
 
@@ -21,7 +22,7 @@ Notions from other files:
 * `twistedTranslate n v G`: the translate of a function `G` by `v`, multiplied by the exponential
   factor of `n` times the Hermitian form `H(l, z) = (π / area Λ) l̄ z`.
 * `ιₚ`: the fixed embedding of `ℂ` into `ℂ_p` (`PadicPlace p`); integral means of norm at most `1`,
-  that is, lying in `valRingCp p`, the set of elements of `ℂ_p` of norm at most `1`.
+  that is, lying in `PadicComplexInt p`, the set of elements of `ℂ_p` of norm at most `1`.
 
 ## Main definitions and results
 
@@ -53,8 +54,6 @@ namespace ThetaFunction.CMLattice
 
 variable {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime]
 
-lemma mem_valRingCp_iff_norm_le_one {x : ℂ_[p]} : x ∈ valRingCp p ↔ ‖x‖ ≤ 1 := Iff.rfl
-
 /-- If `g ^ 2 + u g = v` in `ℂ_p` and `‖u‖, ‖v‖ ≤ 1`, then `‖g‖ ≤ 1`: a root of a monic quadratic
 with integral coefficients is integral. -/
 lemma norm_le_one_of_sq_add_mul_eq {g u v : ℂ_[p]} (hu : ‖u‖ ≤ 1) (hv : ‖v‖ ≤ 1)
@@ -71,9 +70,9 @@ lemma norm_le_one_of_sq_add_mul_eq {g u v : ℂ_[p]} (hu : ‖u‖ ≤ 1) (hv : 
 `ℂ_p`. -/
 lemma norm_a₁_le_one [PadicPlace p] : ‖ιₚ C.a₁‖ ≤ 1 := by
   -- `a₁ ^ 4 = (a₁ ^ 4 - 64) + 64` is a sum of two integral elements.
-  have h_pow : ιₚ C.a₁ ^ 4 - 64 + 64 ∈ valRingCp p :=
-    add_mem (mem_valRingCp_iff_norm_le_one.2 (C.norm_disc_eq_one ιₚ).le) (ofNat_mem _ 64)
-  rwa [sub_add_cancel, mem_valRingCp_iff_norm_le_one, norm_pow,
+  have h_pow : ιₚ C.a₁ ^ 4 - 64 + 64 ∈ PadicComplexInt p :=
+    add_mem (PadicComplexInt.mem_iff_norm_le_one.2 (C.norm_disc_eq_one ιₚ).le) (ofNat_mem _ 64)
+  rwa [sub_add_cancel, PadicComplexInt.mem_iff_norm_le_one, norm_pow,
     pow_le_one_iff_of_nonneg (norm_nonneg _) four_ne_zero] at h_pow
 
 end ThetaFunction.CMLattice
@@ -296,7 +295,7 @@ lemma torsionValue_two_mul (G : ℂ → ℂ) (u : ℂ) :
 
 /-- For a prime `d ≡ 7 (mod 8)` the doubling formula for `θ` holds for torsion values:
 `θ[2 u] = θ[u] ^ 4 - σ[u] ^ 4`. -/
-lemma torsionValue_theta_two_mul [PrimeSevenModEight d] (u : ℂ) :
+lemma torsionValue_theta_two_mul (u : ℂ) :
     C.torsionValue 1 C.θ (2 * u) = C.torsionValue 1 C.θ u ^ 4 - C.torsionValue 1 C.σ u ^ 4 := by
   rw [torsionValue_two_mul]
   simp only [torsionValue_eq, theta_two_mul]
@@ -304,7 +303,7 @@ lemma torsionValue_theta_two_mul [PrimeSevenModEight d] (u : ℂ) :
 
 /-- For a prime `d ≡ 7 (mod 8)` the doubling formula for `σ²` holds for torsion values:
 `σ[2 u]² = θ[u]² σ[u]² (4 θ[u] ^ 4 + a₁² θ[u]² σ[u]² + 4 σ[u] ^ 4)`. -/
-lemma torsionValue_sigma_two_mul_sq [PrimeSevenModEight d] (u : ℂ) :
+lemma torsionValue_sigma_two_mul_sq (u : ℂ) :
     C.torsionValue 1 C.σ (2 * u) ^ 2 =
       C.torsionValue 1 C.θ u ^ 2 * C.torsionValue 1 C.σ u ^ 2 *
         (4 * C.torsionValue 1 C.θ u ^ 4 +
@@ -316,7 +315,7 @@ lemma torsionValue_sigma_two_mul_sq [PrimeSevenModEight d] (u : ℂ) :
 
 /-- For a prime `d ≡ 7 (mod 8)`, doubling acts on `w(u) = (θ[u]², σ[u]²)` through `doublingForms`,
 the quartic forms `(w₀² - w₁²)²` and `w₀ w₁ (4 w₀² + a₁² w₀ w₁ + 4 w₁²)`. -/
-lemma squarePair_two_mul [PrimeSevenModEight d] (u : ℂ) :
+lemma squarePair_two_mul (u : ℂ) :
     C.squarePair (2 * u) = doublingForms (ιₚ C.a₁) (C.squarePair u) := by
   ext
   · simp only [squarePair, doublingForms, C.torsionValue_theta_two_mul u, map_sub, map_pow,
@@ -327,7 +326,7 @@ lemma squarePair_two_mul [PrimeSevenModEight d] (u : ℂ) :
 /-- For a prime `d ≡ 7 (mod 8)` the pair `w(2 ^ j u)` is the `j`-th iterate of the map
 `doublingForms (ιₚ C.a₁)`, whose two quartic forms are given in `squarePair_two_mul`, at
 `w(u) = (θ[u]², σ[u]²)`. -/
-lemma squarePair_two_pow_mul [PrimeSevenModEight d] (u : ℂ) (j : ℕ) :
+lemma squarePair_two_pow_mul (u : ℂ) (j : ℕ) :
     C.squarePair (2 ^ j * u) = (doublingForms (ιₚ C.a₁))^[j] (C.squarePair u) := by
   induction j with
   | zero => simp
@@ -401,7 +400,7 @@ lemma hasIntegralValues_theta [PrimeSevenModEight d] : C.HasIntegralValues (p :=
 
 /-- For a prime `d ≡ 7 (mod 8)` the torsion values of `y θ³` (`translatedYThetaCube`) satisfy the
 monic quadratic equation that the cubic gives after multiplication by `θ ^ 6`. -/
-lemma torsionValue_translatedYThetaCube_sq_add [PrimeSevenModEight d] (u : ℂ) :
+lemma torsionValue_translatedYThetaCube_sq_add (u : ℂ) :
     C.torsionValue 3 C.translatedYThetaCube u ^ 2 +
       C.a₁ * C.torsionValue 1 C.θ u * C.torsionValue 1 C.σ u ^ 2 *
         C.torsionValue 3 C.translatedYThetaCube u =

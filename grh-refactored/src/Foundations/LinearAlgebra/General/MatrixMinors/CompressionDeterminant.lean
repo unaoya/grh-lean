@@ -23,7 +23,7 @@ open Function Module LinearMap InnerProductSpace
 /-- Restrict `T` to the range of `u` and project its values orthogonally back to that range. -/
 noncomputable def compressToRange {U V : Type}
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
-    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (u : U →ₗ[ℂ] V) (T : End ℂ V) : End ℂ u.range :=
   u.range.orthogonalProjectionOnto.toLinearMap ∘ₗ T.domRestrict u.range
 
@@ -118,7 +118,7 @@ lemma det_compressToRange_mul_pow_mul_normDet_sq {U V : Type}
 and the Hecke reciprocal add, with the latter taken once per source dimension. -/
 lemma norm_map_det_compressToRange_mul_pow_le {U V K F : Type} [NormedField K]
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
-    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [FunLike F ℂ K] [RingHomClass F ℂ K] (σ : F) (u : U →ₗ[ℂ] V) (T : End ℂ V) (R : ℂ) {a b : ℝ}
     (h_det : ‖σ (compressToRange u T).det‖ ≤ Real.exp (finrank ℂ U * a))
     (h_reciprocal : ‖σ R‖ ≤ Real.exp b) :

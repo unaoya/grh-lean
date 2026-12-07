@@ -4,6 +4,10 @@ public import NumberTheory.DirichletL.EntireLFunction
 public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.WeilRange
 public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
 
 /-!
 # Siegel–Weil for one vector, Siegel's class sum formula and the ratio of masses
@@ -61,7 +65,7 @@ formula of Shimura, Duke Math. J. 107 (2001); M. Kirschmer, Definite quadratic a
 with small class number (2016), 4.2.7, 4.2.9.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace PoincareMap.SiegelWeil
 end PoincareMap.SiegelWeil
@@ -505,7 +509,7 @@ lemma PoincareMap.SiegelWeil.siegel_weil_fourierCoeff {E κ : Type} [Field E] [C
 `ψ_f(z (x* x - α) / 2)`, integrated over the self-adjoint finite adeles `z`. The measure of `z`
 gives the codifferent the volume `1`, and that of each coordinate of `x` gives `Ô` the volume
 `volÔ E`. -/
-noncomputable def PoincareMap.normDensity {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype κ]
+noncomputable def PoincareMap.normDensity {E κ : Type} [Field E] [CMType E] [Fintype κ]
     (Φ₀ : (κ → 𝔸f E) → NNReal) (α : 𝔸f E) : ℂ :=
   ∫ z : selfAdjoint (𝔸f E), ∫ x : κ → 𝔸f E,
     (ψf E ((2⁻¹ : E) * (z.1 * (star x ⬝ᵥ x - α))) : ℂ) ∂volume.withDensity fun x ↦ Φ₀ x
@@ -627,7 +631,7 @@ components at the infinite places, `z.2` at the finite ones), is the product ove
 components `t` of `z` of `𝐞 (α t)` times a Gaussian integral over `ℂⁿ`, times the integral over the
 finite adelic vectors. Here `α` at an infinite place `v` is read as the real part of its embedding
 `Φ v α` of the CM type. -/
-lemma PoincareMap.integral_gaussian_mul_stdAddChar {E κ : Type} [Field E] [CMType E] [WeilData E]
+lemma PoincareMap.integral_gaussian_mul_stdAddChar {E κ : Type} [Field E] [CMType E]
     [Fintype κ] (Φ₀ : LocallyConstant (κ → 𝔸f E) NNReal) (α : E)
     (z : (InfinitePlace E → ℝ) × selfAdjoint (𝔸f E)) :
     ∫ x : κ → 𝔸 E, cexp (-∑ v : InfinitePlace E, ((star x ⬝ᵥ x).1 v).re) *

@@ -219,9 +219,10 @@ from A^ι × A^κ to A^(ι ⊔ κ). -/
 lemma measurePreserving_sumElim : MeasurePreserving fun p : (ι → A) × (κ → A) ↦ p.1 ⊕ᵥ p.2 :=
   volume_measurePreserving_sumPiEquivProdPi_symm fun _ ↦ A
 
+omit [CommRing A] [StarRing A] [TopologicalSpace A] P [Fintype ι] [Fintype κ] in
 @[fun_prop]
 lemma measurable_sumElim_pair : Measurable fun p : (ι → A) × (κ → A) ↦ p.1 ⊕ᵥ p.2 :=
-  measurePreserving_sumElim.measurable
+  (MeasurableEquiv.sumPiEquivProdPi (fun _ : ι ⊕ κ ↦ A)).symm.measurable
 
 /-- For a place A and a finite index set ι, the map (s, t, w) ↦ (s, t) ⊕ w from A × A × A^ι to
 vectors indexed by the disjoint union of Fin 2 and ι preserves the volume. -/

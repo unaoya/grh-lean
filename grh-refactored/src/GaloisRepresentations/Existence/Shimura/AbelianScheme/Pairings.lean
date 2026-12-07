@@ -1,10 +1,15 @@
 module
 
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
+public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructions
 public import Representations.UnitaryGroups.Adelic.Unitary.Defs
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 public import GaloisRepresentations.Existence.General.Geometry.ProjectiveSpace
 public import NumberTheory.NumberFields.General.NumberTheory.EmbeddingsAndDifferent
 public import GaloisRepresentations.Existence.Shimura.AbelianScheme.Basic
+public import GaloisRepresentations.Existence.General.Geometry.LineBundleFrameDescent
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Pairings of line bundle classes on abelian schemes and their fpqc descent

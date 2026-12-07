@@ -76,10 +76,10 @@ lemma lastRowsFibre_nonempty_of_matchOf_ne_zero {x : Matrix a n R}
   by_contra h_empty
   exact hx (by simp [matchOf, Finset.not_nonempty_iff_eq_empty.1 h_empty])
 
-omit [Fintype R] [DecidableEq a] [DecidableEq b] in
+omit [Fintype R] [DecidableEq a] [DecidableEq b] [Fintype a] in
 /-- Equal last inverse rows let one recover the first columns of `γ'` using the first inverse
 rows of `γ`. -/
-lemma firstCols_mul_transitionMatrix {γ γ' : GL n R}
+lemma firstCols_mul_transitionMatrix [Finite a] {γ γ' : GL n R}
     (h_eq : invLastRows e γ = invLastRows e γ') :
     firstCols e γ * (invFirstRows e γ * firstCols e γ') = firstCols e γ' :=
   firstCols_mul_invFirstRows_mul e γ (by rw [h_eq, invLastRows_mul_firstCols])
@@ -104,7 +104,7 @@ lemma firstColumnTransition_val {γ γ' : GL n R}
     (firstColumnTransition h_eq).val = invFirstRows e γ * firstCols e γ' :=
   rfl
 
-omit [Fintype R] in
+omit [Fintype R] [DecidableEq a] in
 /-- The transition changes the first columns and multiplies the determinant by its own
 determinant. -/
 lemma firstColumnTransition_spec {γ γ' : GL n R}
@@ -131,6 +131,7 @@ private lemma matchOf_eq_of_const_on_fibre {x : Matrix a n R} {c : ℂ}
   rw [matchOf, Finset.sum_congr rfl h_term, Finset.sum_const, nsmul_eq_mul, mul_comm,
     mul_div_cancel_right₀ _ h_card]
 
+omit [DecidableEq a] in
 /-- The finite average gives a function matched to `Ψ` when `Ψ` has the support and
 character conditions. The character condition makes the weighted terms constant on each fibre.
 The matching function is obtained by a finite average. -/
@@ -148,13 +149,14 @@ lemma areMatched_matchOf
     obtain ⟨h_cols, h_det⟩ := firstColumnTransition_spec h_eq
     rw [h_cols, h_det, map_mul, mul_assoc, h_right_mul]
 
-omit [DecidableEq a] [Fintype b] [DecidableEq b] in
+omit [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype R] [Fintype a] in
 /-- If `Φ` and `Φ'` are both matched with `Ψ` (`AreMatched ⊤ e χ`), then `Φ = Φ'`. Both vanish off
 the matrices `invLastRows e γ` (the rows `a` of `γ⁻¹`), for invertible `γ`. There both take the
 value `χ (det γ) * Ψ (firstCols e γ)`. -/
-lemma _root_.Exchange.AreMatched.unique [DecidableEq R]
+lemma _root_.Exchange.AreMatched.unique
     (hΦ : AreMatched ⊤ e χ Φ Ψ) (hΦ' : AreMatched ⊤ e χ Φ' Ψ) :
     Φ = Φ' := by
+  classical
   funext x
   by_cases hx : ∃ γ ∈ intGL n ⊤, x = invLastRows e γ
   · obtain ⟨γ, hγ, rfl⟩ := hx
@@ -205,13 +207,14 @@ private lemma fromCols_zero_right_mul_eq_one {X : Matrix (N ⊕ n) b R} {L : Mat
       congrArg (fromCols (0 : Matrix b N R) L * ·) X.fromRows_toRows.symm
     _ = 1 := by rw [fromCols_mul_fromRows, Matrix.zero_mul, zero_add, hL]
 
-omit [Fintype N] in
+omit [Fintype N] [DecidableEq a] [Fintype R] [Fintype b] in
 /-- Let `k` be invertible. If `firstCols e k` has a left inverse `s` whose columns indexed by an
 injection `f` vanish, then the columns indexed by `f` of `invLastRows e k` form a matrix with a left
 inverse. -/
-lemma hasLeftInv_submatrix_invLastRows (k : GL n R) {s : Matrix b n R}
+lemma hasLeftInv_submatrix_invLastRows [Finite b] (k : GL n R) {s : Matrix b n R}
     (hs : s * firstCols e k = 1) {f : N → n} (hf : Injective f) (h_zero : s.submatrix id f = 0) :
     HasLeftInv ((invLastRows e k).submatrix id f) := by
+  let : Fintype b := Fintype.ofFinite b
   -- The square matrix `P` with rows `s`, `invLastRows e k` has determinant inverse to `det k`. In
   -- `P⁻¹ P = 1`, read at the columns `f`, the rows `s` of `P` contribute nothing.
   let P : Matrix n n R := (fromRows s (invLastRows e k)).submatrix e.symm id
@@ -222,11 +225,12 @@ lemma hasLeftInv_submatrix_invLastRows (k : GL n R) {s : Matrix b n R}
   simpa [P, Matrix.mul_apply, ← e.sum_comp, h_entry, Matrix.one_apply, hf.eq_iff]
     using ext_iff.2 h_inv (f i) (f j)
 
+omit [DecidableEq a] [Fintype R] [Fintype b] in
 /-- Let `e` split the index set `N ⊕ n` into `b` and `a` and let `k` be invertible. Consider the
 columns `b` of `k` (`firstCols e k`) and the rows `a` of `k⁻¹` (`invLastRows e k`). If the rows `N`
 of the former have a left inverse, so have the columns `n` of the latter, and likewise with `N` and
 `n` exchanged. -/
-lemma hasLeftInv_toCols_of_hasLeftInv_toRows (e : b ⊕ a ≃ N ⊕ n) (k : GL (N ⊕ n) R) :
+lemma hasLeftInv_toCols_of_hasLeftInv_toRows [Finite b] (e : b ⊕ a ≃ N ⊕ n) (k : GL (N ⊕ n) R) :
     (HasLeftInv (firstCols e k).toRows₁ → HasLeftInv (invLastRows e k).toCols₂) ∧
     (HasLeftInv (firstCols e k).toRows₂ → HasLeftInv (invLastRows e k).toCols₁) := by
   -- Extend the given left inverse `L` by zero to a left inverse `s` of `firstCols e k`. Stacking
@@ -243,12 +247,12 @@ lemma hasLeftInv_toCols_of_hasLeftInv_toRows (e : b ⊕ a ≃ N ⊕ n) (k : GL (
     have h_zero : (fromCols (0 : Matrix b N R) L).submatrix id Sum.inl = 0 := toCols₁_fromCols 0 L
     exact hasLeftInv_submatrix_invLastRows k h_ext Sum.inl_injective h_zero
 
-omit [Fintype R] in
+omit [Fintype R] [DecidableEq a] [Fintype a] [Fintype b] in
 /-- Let any two elements `r`, `s` of `R` be multiples of `(1 - ε) r + ε s` for some idempotent `ε`
 (the hypothesis `hR`), and let `e` split the index set `N ⊕ n` into `b` and `a`. If the rows `N` or
 the rows `n` of an `(N ⊕ n) × b` matrix `y` have a left inverse, then `y` is the block
 `firstCols e γ` of the columns `b` of an invertible matrix `γ`. -/
-lemma exists_eq_firstCols (hR : IsValuationPair (⊤ : Subring R)) (e : b ⊕ a ≃ N ⊕ n)
+lemma exists_eq_firstCols [Finite a] [Finite b] (hR : IsValuationPair (⊤ : Subring R)) (e : b ⊕ a ≃ N ⊕ n)
     {y : Matrix (N ⊕ n) b R} (h_leftInv : HasLeftInv y.toRows₁ ∨ HasLeftInv y.toRows₂)
     (ops : Option (ValuationPairOps (⊤ : Subring R)) := none) :
     ∃ γ : GL (N ⊕ n) R, y = firstCols e γ := by

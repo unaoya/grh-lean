@@ -48,8 +48,8 @@ open Fintype Polynomial
 so it is bounded by the sum of their bounds. This is the dimension estimate in
 `GoodTwists.Selmer.IsLiftSetting.card_le` before substituting the standard ranks. -/
 lemma IsLiftSetting.card_target_le_add_rank_bounds
-    {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {E : Type} [Field E] [CMType E] [EmbeddedNumberField E]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     {levelPrime : Fin 2 → ℕ} {chosenPlaces : Set (FinPlace E)}
     {tamePart ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     {liftCount maxRank maxString : ℕ} {O : DescentPair E r n}

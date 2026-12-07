@@ -45,6 +45,17 @@ def comparisonFrameArchLogBound (infinitePlaces rank gap : ℕ) : ℝ :=
   let boxes := infinitePlaces * (rank * (rank * gap))
   (boxes : ℝ) * (↑(rank + 1) : ℝ) + 6 * ((boxes : ℝ) * boxes)
 
+/-- The archimedean allowance from gluing, the carrier and the frame at one stage. -/
+noncomputable abbrev comparisonStageArchLogBound (S T frame : ℝ) : ℝ :=
+  S + T + S / 2 + frame
+
+/-- When gluing and the frame fit the carrier allowance, the stage cost is at most `11 T / 4`. -/
+lemma comparisonStageArchLogBound_le {S T frame : ℝ}
+    (hS : S ≤ T) (hframe : frame ≤ T / 4) :
+    comparisonStageArchLogBound S T frame ≤ (11 / 4 : ℝ) * T := by
+  unfold comparisonStageArchLogBound
+  linarith
+
 end ThetaLift
 
 namespace ThetaLift.DescentPair
@@ -56,9 +67,9 @@ open NumberField Real Space LinearMap LevelPlaces.LevelForm
 Here `exp T` bounds the squared norm of the tuple map, `exp S` bounds the square of
 the tuple count times the stabilizer bound, and `frame` is `comparisonFrameArchLogBound`. -/
 lemma normSqAt_comparisonOperator_le_of_weyl_bounds
-    {E r n u I : Type} [Field E] [CMType E] [WeilData E]
+    {E r n u I : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    [Fintype u] [DecidableEq u] [Fintype I]
+    [Fintype u] [Fintype I]
     (O : DescentPair E r n) (κ : InfinitePlace E → ℕ → ℕ)
     (G : (PiLp 2 fun _ : I ↦ WeylValueSpace u κ) →ₗ[ℂ] O.FormV)
     {a t g : ℕ} {S T : ℝ}
@@ -69,6 +80,7 @@ lemma normSqAt_comparisonOperator_le_of_weyl_bounds
     let frame := comparisonFrameArchLogBound (Fintype.card (InfinitePlace E)) t g
     (O.comparisonOperator G a (hookNumber κ (rankAt fun _ ↦ u)) φ).normSqAt σ ≤
       exp (T + S / 2 + frame) ^ 2 * φ.normSqAt σ := by
+  classical
   intro frame
   let δ (_ : I) : U (stdSpace E u).J := 1
   let f := AutomorphicForm.tightFrameFormTuple κ 0 δ
@@ -110,7 +122,7 @@ open AutomorphicForm.Rows ThetaLift.Rows Rows in
 `exp (S + T + S / 2 + frame) ^ 2`, using the squared gluing scale bound `exp S`,
 the first-factor squared norm bound `exp T` and the Weyl frame bound `exp frame`. -/
 lemma normSqAt_comparisonOperator_le_of_productForms
-    {E r n N m a I : Type} [Field E] [CMType E] [WeilData E]
+    {E r n N m a I : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype a] [Fintype I]
@@ -158,7 +170,7 @@ open ComplexConjugate in
 gives an integral comparison operator whenever its stabilizer multiplier is
 divisible by the class stabilizer orders. -/
 lemma comparisonOperator_mem_integralForm_of_gluing
-    {E r n u I : Type} [Field E] [CMType E] [WeilData E]
+    {E r n u I : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype u] [DecidableEq u] [Fintype I]
     (O : DescentPair E r n) (κ : InfinitePlace E → ℕ → ℕ)
@@ -191,8 +203,7 @@ open AutomorphicForm.Rows LevelPlaces ThetaLift.Rows Rows in
 row-fixing levels have trivial class stabilizers by the residue-cardinality bound.
 The power of `M` clears the denominators of the product forms. -/
 lemma comparisonOperator_mem_integralForm_of_productForms
-    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
-    [Nontrivial (InfinitePlace E)]
+    {E r n N m a I J : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m]
     [Fintype a] [Fintype I] [Fintype J]
@@ -230,7 +241,7 @@ open scoped ComplexOrder in
 injective scaled-adjoint period. At the reference parameter `t₀` it is positive on
 nonzero source vectors. -/
 theorem comparisonOperator_pairing_of_period
-    {E r n S U T : Type} [Field E] [CMType E] [WeilData E]
+    {E r n S U T : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [NormedAddCommGroup S] [InnerProductSpace ℂ S] [Module.Finite ℂ S]
     [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
@@ -239,8 +250,8 @@ theorem comparisonOperator_pairing_of_period
     (a : ℕ) (hk : ℤ) (ha : 0 < a) (hhk : hk ≠ 0)
     (h_source : Module.finrank ℂ S ≠ 0) {c value : T → ℂ} {C : ℂ}
     (h_period : ∀ t, period.IsScaledAdjointPeriod (u t) (G t) (c t))
-    (h_norm : ∀ t, (‖c t‖ : ℂ) ^ 2 = C / value t) :
-    value t₀ ≠ 0 ∧
+    (h_value₀ : value t₀ ≠ 0)
+    (h_norm : ∀ t, (‖c t‖ : ℂ) ^ 2 * value t = C) :
     let compOp (t : T) := (O t).comparisonOperator (G t) a hk
     let pulledBack := (O t₀).pullbackComparison (u t₀) (compOp t₀)
     (∀ y, y ≠ 0 → 0 < inner ℂ y (pulledBack y)) ∧
@@ -248,17 +259,18 @@ theorem comparisonOperator_pairing_of_period
       value t / value t₀ * inner ℂ x (pulledBack y) := by
   have h_adjoint t := MatrixAlgebra.ne_zero_and_adjoint_apply_eq_inv_smul_of_smul_comp_eq
     (u t) (G t) period h_source (h_period t).injective (h_period t).adjoint_comp_eq
-  have h_constant_ne : C ≠ 0 := fun h_zero ↦ by simpa [h_zero, (h_adjoint t₀).1] using h_norm t₀
+  have h_sq_ne t : (‖c t‖ : ℂ) ^ 2 ≠ 0 :=
+    pow_ne_zero 2 (Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (h_adjoint t).1))
   have h_ratio t : value t / value t₀ = (‖c t₀‖ : ℂ) ^ 2 / (‖c t‖ : ℂ) ^ 2 := by
-    rw [h_norm t₀, h_norm t, div_div_div_cancel_left' _ _ h_constant_ne]
-  have h_value : value t₀ ≠ 0 := fun h_zero ↦ by simpa [h_zero, (h_adjoint t₀).1] using h_norm t₀
+    rw [div_eq_div_iff h_value₀ (h_sq_ne t)]
+    linear_combination h_norm t - h_norm t₀
   let A : ℝ := a * (hk : ℝ) ^ 2
   have hA : 0 < A :=
     mul_pos (Nat.cast_pos.2 ha) (sq_pos_of_ne_zero (Int.cast_ne_zero.2 hhk))
   have h_pairing t := MatrixAlgebra.inner_smul_comp_adjoint_pos_and_ratio
     (u t) (u t₀) (G t) (G t₀) period (h_period t₀).injective A hA
     (h_adjoint t₀).1 (h_adjoint t).2 (h_adjoint t₀).2
-  refine ⟨h_value, fun y hy ↦ ?_, fun t x y ↦ ?_⟩
+  refine ⟨fun y hy ↦ ?_, fun t x y ↦ ?_⟩
   · rw [pullbackComparison, comp_apply, (u t₀).adjoint_inner_right]
     simpa only [comparisonOperator, A, comp_apply, Complex.ofReal_mul, Complex.ofReal_pow,
       Complex.ofReal_natCast, Complex.ofReal_intCast] using (h_pairing t₀).1 y hy
@@ -287,6 +299,7 @@ variable {E r n N m a I J P X U W : Type} [Field E] [CMType E] [WeilData E]
 local notation "glueMap" => (fun t ↦ ThetaLift.Rows.DividedSplitting.classProductMap (V t)
   (M ^ DividedSplitting.denominatorExponent (V t) : ℂ) (s t) (L t) x (y t))
 
+omit [Nontrivial (InfinitePlace E)] in
 /-- For the class-product gluing operators `G t`, the pairing of
 `A * H ^ 2 • G t ∘ₗ (G t).adjoint`
 has ratio `value t / value t₀`, and the operators annihilate the pairing with false lifts on
@@ -308,7 +321,8 @@ theorem isComparisonOperatorFamily_of_gluedProductFamily
     (h_hook : ∀ t, hookNumber (O t).colsMinus (rankAt fun _ ↦ m) = H)
     {c value : P → ℂ} {C : ℂ}
     (h_period : ∀ t, period.IsScaledAdjointPeriod (u t) (glueMap t ∘ₗ (e t).toLinearMap) (c t))
-    (h_ratio : ∀ t, (‖c t‖ : ℂ) ^ 2 = C / value t)
+    (h_value₀ : value t₀ ≠ 0)
+    (h_norm : ∀ t, (‖c t‖ : ℂ) ^ 2 * value t = C)
     (h_orth : ∀ t v, (O t).IsOrthogonalToFalseLifts (e₀ t) (u t).rangeᗮ (glueMap t (e t (period v))))
     (h_rank : Fintype.card m ≤ rank) (h_columns : ∀ τ i, (O t₀).colsMinus τ i ≤ gap)
     (h_outer : (Nat.card (StdClasses (O t₀).levelGroup) : ℝ) ≤ exp b)
@@ -324,7 +338,7 @@ theorem isComparisonOperatorFamily_of_gluedProductFamily
     (hM : ∀ t, (M : RingOfIntegers E) ∈ ((O t).levelModulus 1 false).ideal) :
     IsComparisonOperatorFamily O u (fun t ↦ (O t).comparisonOperator (glueMap t) A H)
       t₀ value e₀
-      (S + T + S / 2 + comparisonFrameArchLogBound (Fintype.card (InfinitePlace E)) rank gap)
+      (comparisonStageArchLogBound S T (comparisonFrameArchLogBound (Fintype.card (InfinitePlace E)) rank gap))
       allowed := by
   let G (t : P) := glueMap t ∘ₗ (e t).toLinearMap
   have h_comp (t : P) :
@@ -338,9 +352,9 @@ theorem isComparisonOperatorFamily_of_gluedProductFamily
   have hH : H ≠ 0 := by
     rw [← h_hook t₀]
     exact ne_of_gt hookNumber_pos
-  obtain ⟨h_ne, h_positive, h_pairing⟩ :=
-    comparisonOperator_pairing_of_period O u G period t₀ A H hA hH h_source h_period h_ratio
-  refine ⟨h_ne, ?_, ?_, ?_, ?_, ?_⟩
+  obtain ⟨h_positive, h_pairing⟩ :=
+    comparisonOperator_pairing_of_period O u G period t₀ A H hA hH h_source h_period h_value₀ h_norm
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simpa only [h_comp] using h_positive
   · simpa only [h_comp] using h_pairing
   · intro t φ

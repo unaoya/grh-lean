@@ -1,6 +1,8 @@
 module
 
 public import GaloisRepresentations.Existence.Cohomology.Etale.BijectiveComparisons
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
 
 /-!
 # Tensor products of abelian-group-valued functors

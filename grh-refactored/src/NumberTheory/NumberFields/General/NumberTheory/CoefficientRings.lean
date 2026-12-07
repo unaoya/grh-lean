@@ -9,7 +9,7 @@ public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
 The coefficient rings over which ℓ-adic lattices are taken, and, for modules over an ℓ-adic
 integer ring, a comparison of length with cardinality.
 
-* `NumberFields.card_eq_pow_length`: over an ℓ-adic integer ring R with residue field k, a module of finite
+* `NumberFields.card_eq_pow_length`: over a discrete valuation ring R with residue field k, a module of finite
   length has #k ^ length elements.
 * `NumberFields.length_le_of_card_le`, `NumberFields.length_le_of_card_dvd`: an inequality of cardinalities (the
   smaller module being finite) or a divisibility of cardinalities gives an inequality of lengths.
@@ -42,10 +42,9 @@ open PadicInt IsDiscreteValuationRing NeZero IsLocalRing Module IntermediateFiel
 
 variable {R : Type*} (ℓ : ℕ) [ThePrime ℓ] {X Y : Type} [CommRing R]
 
-/-- Let R be an ℓ-adic integer ring (`NumberFields.PadicIntegerRing R ℓ`: a discrete valuation ring of
-characteristic 0, finite and free over ℤ_ℓ, with finite quotients by nonzero ideals) with residue
-field k. An R-module X of finite length has #k ^ length X elements. -/
-lemma card_eq_pow_length [IsDomain R] [IsDiscreteValuationRing R] [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
+/-- Over a discrete valuation ring `R` with residue field `k`, the cardinality of a finite-length
+module `X` is `Nat.card k` raised to the length of `X`. -/
+lemma card_eq_pow_length [IsDomain R] [IsDiscreteValuationRing R] [AddCommGroup X] [Module R X]
     (hX : length R X < ⊤) :
     Nat.card X = Nat.card (ResidueField R) ^ (length R X).lift hX := by
   -- induction on a composition series: each simple quotient is a copy of the residue field
@@ -77,7 +76,7 @@ lemma length_eq_top_of_infinite
   by_contra h_length
   -- the cardinality of `Y` would be a power of the size of the residue field, hence not `0`
   have h_card : Nat.card Y ≠ 0 := by
-    rw [card_eq_pow_length ℓ (lt_top_iff_ne_top.2 h_length)]
+    rw [card_eq_pow_length (lt_top_iff_ne_top.2 h_length)]
     exact pow_ne_zero _ Nat.card_pos.ne'
   exact h_card Nat.card_eq_zero_of_infinite
 
@@ -93,7 +92,7 @@ lemma length_le_of_card_le [IsDomain R] [IsDiscreteValuationRing R] [PadicIntege
   have hY : length R Y < ⊤ := length_ne_top.lt_top
   -- both cardinalities are powers of the size of the residue field: compare the exponents
   have h_exponent : (length R X).lift hX ≤ (length R Y).lift hY := by
-    rwa [card_eq_pow_length ℓ hX, card_eq_pow_length ℓ hY,
+    rwa [card_eq_pow_length hX, card_eq_pow_length hY,
       pow_le_pow_iff_right₀ Finite.one_lt_card] at h_card
   simpa using h_exponent
 

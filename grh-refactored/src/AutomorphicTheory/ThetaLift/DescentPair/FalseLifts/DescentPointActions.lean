@@ -12,7 +12,7 @@ The finite adelic matrix actions, local orbit calculations, and translated block
 Source: undetermined. The calculations concern the group action on descent points.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
 
@@ -20,7 +20,6 @@ open ThetaLift
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 

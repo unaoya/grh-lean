@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.IntegralParameter
 
 /-!
@@ -56,9 +57,10 @@ namespace ThetaFunction
 lemma norm_coeff_le_one_of_norm_eval_le_one {p : ℕ} [Fact p.Prime] {x : ℕ → ℂ_[p]}
     (hx : ∀ i : ℕ, ‖x i‖ ≤ 1) (h_sub : ∀ i j : ℕ, i ≠ j → ‖x i - x j‖ = 1) {P : Polynomial ℂ_[p]}
     (hP : ∀ i : ℕ, ‖P.eval (x i)‖ ≤ 1) (n : ℕ) : ‖P.coeff n‖ ≤ 1 := by
-  -- `S` holds the polynomials with coefficients in `valRingCp p`, that is, of norm at most `1`.
-  let S : Subring (Polynomial ℂ_[p]) := Polynomial.liftsRing (valRingCp p).subtype
-  have hC {a : ℂ_[p]} (ha : ‖a‖ ≤ 1) : Polynomial.C a ∈ S := ⟨.C ⟨a, ha⟩, Polynomial.map_C _⟩
+  -- `S` is the ring of polynomials with coefficients of norm at most `1`.
+  let S : Subring (Polynomial ℂ_[p]) := Polynomial.liftsRing (PadicComplexInt p).subtype
+  have hC {a : ℂ_[p]} (ha : ‖a‖ ≤ 1) : Polynomial.C a ∈ S :=
+    ⟨.C ⟨a, PadicComplexInt.mem_iff_norm_le_one.mpr ha⟩, Polynomial.map_C _⟩
   have hX : Polynomial.X ∈ S := ⟨Polynomial.X, Polynomial.map_X _⟩
   have h_inj : Function.Injective x := fun i j h ↦
     by_contra fun hij ↦ by simpa [h] using h_sub i j hij
@@ -72,7 +74,7 @@ lemma norm_coeff_le_one_of_norm_eval_le_one {p : ℕ} [Fact p.Prime] {x : ℕ �
     rw [norm_inv, h_sub i j (Finset.ne_of_mem_erase hj).symm, inv_one]
   obtain ⟨Q, rfl⟩ := h_mem
   rw [Polynomial.coe_mapRingHom, Polynomial.coeff_map]
-  exact (Q.coeff n).property
+  exact PadicComplexInt.mem_iff_norm_le_one.mp (Q.coeff n).property
 
 namespace CMLattice
 variable {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] {f : ℂ → ℂ} {m : ℕ}
@@ -184,12 +186,12 @@ function that is an integral combination of the monomials of the triples `(a, b,
 and degree `a + 2 b + 3 c = m` (the set `spanningExponents m`). -/
 lemma exists_mem_span_monomialSection_eq_theta_pow_mul_eval {P : Polynomial ℂ} {e : ℕ} (he : e ≤ 1)
     (h_deg : ∀ i : ℕ, P.coeff i ≠ 0 → 2 * i + 3 * e ≤ m) (h_int : ∀ i : ℕ, ‖ιₚ (P.coeff i)‖ ≤ 1) :
-    ∃ g ∈ Submodule.span ((valRingCp p).comap ιₚ) (C.monomialSection '' spanningExponents m),
+    ∃ g ∈ Submodule.span ((PadicComplexInt p).toSubring.comap ιₚ) (C.monomialSection '' spanningExponents m),
       Differentiable ℂ g ∧ ∀ z : ℂ, z + C.t ∉ C.Λ →
         g z = C.θ z ^ m * (C.translatedY z ^ e * P.eval (C.translatedX z)) := by
   refine ⟨∑ i ∈ P.support, P.coeff i • C.monomialSection (m - 2 * i - 3 * e, i, e),
     sum_mem fun i hi ↦ ?_, by fun_prop, fun z hz ↦ ?_⟩
-  · exact Submodule.smul_mem _ (⟨P.coeff i, h_int i⟩ : (valRingCp p).comap ιₚ)
+  · exact Submodule.smul_mem _ (⟨P.coeff i, PadicComplexInt.mem_iff_norm_le_one.mpr (h_int i)⟩ : (PadicComplexInt p).toSubring.comap ιₚ)
       (Submodule.subset_span (Set.mem_image_of_mem C.monomialSection (mk_mem_spanningExponents.2
         ⟨he, monomialDeg_sub_sub (h_deg i (Polynomial.mem_support_iff.1 hi))⟩)))
   · simp only [C.theta_pow_mul_eval_eq_sum h_deg hz, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -538,15 +540,16 @@ lemma norm_coeff_le_one_of_hasIntegralValues {P₀ P₁ : Polynomial ℂ}
     (h_int : C.HasIntegralValues m f) :
     (∀ n : ℕ, ‖ιₚ (P₀.coeff n)‖ ≤ 1) ∧ ∀ n : ℕ, ‖ιₚ (P₁.coeff n)‖ ≤ 1 := by
   -- Bound the values of `P₁` and then of `P₀` at the points `x(v i)`, and interpolate.
-  -- Membership in `valRingCp p` is by definition having norm at most `1`.
+  -- An element belongs to `PadicComplexInt p` exactly when its norm is at most `1`.
   let v (i : ℕ) : ℂ := C.halvingPoint (i + 1)
   let F (u : ℂ) : ℂ := P₀.eval (C.translatedX u) + C.translatedY u * P₁.eval (C.translatedX u)
   have hθ (i : ℕ) : ‖ιₚ (C.torsionValue 1 C.θ (v i))‖ = 1 :=
     C.norm_torsionValue_theta_halvingPoint i
   have hv (i : ℕ) : C.IsTorsion (v i) := C.isTorsion_halvingPoint (i + 1)
   have hF {u : ℂ} (hu : C.IsTorsion u) (hθu : ‖ιₚ (C.torsionValue 1 C.θ u)‖ = 1) :
-      ιₚ (F u) ∈ valRingCp p :=
-    h_int.norm_le_one_of_eq_theta_pow_mul hu hθu (h_eq u (C.add_t_notMem_of_norm_eq_one hθu))
+      ιₚ (F u) ∈ PadicComplexInt p :=
+    PadicComplexInt.mem_iff_norm_le_one.mpr
+      (h_int.norm_le_one_of_eq_theta_pow_mul hu hθu (h_eq u (C.add_t_notMem_of_norm_eq_one hθu)))
   have h₁ (i : ℕ) : ‖ιₚ (P₁.eval (C.translatedX (v i)))‖ ≤ 1 := by
     have h_diff : deriv C.translatedX (v i) * P₁.eval (C.translatedX (v i)) =
         F (v i) - F (-v i) := by
@@ -554,14 +557,16 @@ lemma norm_coeff_le_one_of_hasIntegralValues {P₀ P₁ : Polynomial ℂ}
       ring
     have h_le : ‖ιₚ (deriv C.translatedX (v i) * P₁.eval (C.translatedX (v i)))‖ ≤ 1 := by
       rw [h_diff, map_sub]
-      exact sub_mem (hF (hv i) (hθ i)) (hF (hv i).neg (by rw [torsionValue_theta_neg, hθ]))
+      exact PadicComplexInt.mem_iff_norm_le_one.mp
+        (sub_mem (hF (hv i) (hθ i)) (hF (hv i).neg (by rw [torsionValue_theta_neg, hθ])))
     rwa [map_mul, norm_mul, norm_deriv_translatedX_halvingPoint, one_mul] at h_le
   have h₀ (i : ℕ) : ‖ιₚ (P₀.eval (C.translatedX (v i)))‖ ≤ 1 := by
     have h_sum : ιₚ (P₀.eval (C.translatedX (v i))) + ιₚ (C.translatedY (v i)) *
-        ιₚ (P₁.eval (C.translatedX (v i))) ∈ valRingCp p := by
+        ιₚ (P₁.eval (C.translatedX (v i))) ∈ PadicComplexInt p := by
       simpa only [F, map_add, map_mul] using hF (hv i) (hθ i)
-    exact (add_mem_cancel_right
-      (mul_mem (C.norm_translatedY_le_one (hv i) (hθ i)) (h₁ i))).1 h_sum
+    exact PadicComplexInt.mem_iff_norm_le_one.mp ((add_mem_cancel_right
+      (mul_mem (PadicComplexInt.mem_iff_norm_le_one.mpr (C.norm_translatedY_le_one (hv i) (hθ i)))
+        (PadicComplexInt.mem_iff_norm_le_one.mpr (h₁ i)))).1 h_sum)
   exact ⟨C.norm_coeff_le_one_of_norm_eval_halvingPoint_le_one h₀,
     C.norm_coeff_le_one_of_norm_eval_halvingPoint_le_one h₁⟩
 
@@ -571,10 +576,10 @@ lemma norm_coeff_le_one_of_hasIntegralValues {P₀ P₁ : Polynomial ℂ}
 integral in `ℂ_p`, of the monomials of the triples `(a, b, c)` with `c ≤ 1` and degree
 `a + 2 b + 3 c = m` (the set `spanningExponents m`); off `t + Λ` these monomials are
 `θ ^ m translatedX ^ b translatedY ^ c`. The scalars are the complex numbers whose image under `ιₚ`
-lies in the valuation ring `valRingCp p`. -/
+lies in the valuation ring `PadicComplexInt p`. -/
 lemma mem_span_monomialSection {f : ℂ → ℂ} {m : ℕ} (hf : f ∈ C.sections m)
     (h_int : C.HasIntegralValues m f) :
-    f ∈ Submodule.span ((valRingCp p).comap ιₚ) (C.monomialSection '' spanningExponents m) := by
+    f ∈ Submodule.span ((PadicComplexInt p).toSubring.comap ιₚ) (C.monomialSection '' spanningExponents m) := by
   let P₀ := (C.sectionPolynomials m f).1
   let P₁ := (C.sectionPolynomials m f).2
   obtain ⟨h_deg₀, h_deg₁, h_eq⟩ := C.sectionPolynomials_spec hf
@@ -635,7 +640,7 @@ Then `f` is analytic at `0` and its Taylor series lies in `θ ^ m 𝒪[[y]]`, wh
 `y = translatedY`. -/
 lemma exists_taylorVia_eq_theta_pow_mul_of_mem_span {s : Set (ℕ × ℕ × ℕ)}
     (h_deg : ∀ x ∈ s, monomialDeg x = m)
-    (hf : f ∈ Submodule.span ((valRingCp p).comap ιₚ) (C.monomialSection '' s)) :
+    (hf : f ∈ Submodule.span ((PadicComplexInt p).toSubring.comap ιₚ) (C.monomialSection '' s)) :
     AnalyticAt ℂ f 0 ∧ ∃ u ∈ C.integralSeriesRing, taylorVia ιₚ f = taylorVia ιₚ C.θ ^ m * u := by
   induction hf using Submodule.span_induction with
   | mem g hg =>
@@ -656,7 +661,7 @@ lemma exists_taylorVia_eq_theta_pow_mul_of_mem_span {s : Set (ℕ × ℕ × ℕ)
   | smul a g _ h =>
     obtain ⟨hg, u, hu, h_eq⟩ := h
     refine ⟨analyticAt_const.mul hg, ιₚ (a : ℂ) • u,
-      C.isSeriesGenerator_translatedY.smul_mem a.property hu, ?_⟩
+      C.isSeriesGenerator_translatedY.smul_mem (PadicComplexInt.mem_iff_norm_le_one.mp a.property) hu, ?_⟩
     rw [show a • g = fun z : ℂ ↦ (a : ℂ) * g z from rfl, mul_smul_comm, ← h_eq, taylorVia,
       taylorAtZero_mul analyticAt_const hg, taylorAtZero_const, map_mul, map_C, smul_eq_C_mul]
 

@@ -1,5 +1,9 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.CrystallineDivisibility
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
+public import GaloisRepresentations.PadicHodge.Kisin.KisinExponentDivisibility
+public import GaloisRepresentations.PadicHodge.Kisin.CrystallinePeriodMatrixExistence
 public import GaloisRepresentations.Selmer.GaloisRep.Pseudocharacter.SemisimpleRepresentations
 public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
 public import GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame
@@ -377,9 +381,10 @@ lemma linearIndependent_of_mem_fixedPeriods {c : Chart} (hc : c.IsChartOf (Γ :=
     (halg : ∀ a : WittFq c.f, algebraMap Amax Bmax (algebraMap (WittFq c.f) Amax a) =
       algebraMap Ainf Bmax (algebraMap (WittFq c.f) Ainf a))
     {T : Type} [AddCommGroup T] [Module ℤ_[p] T] [Flat ℤ_[p] T] {ρ : Representation ℤ_[p] Δ T}
-    {n : Type} [Fintype n] {y : n → Amax ⊗[ℤ_[p]] T} (hy : ∀ i : n, y i ∈ fixedPeriods ρ Amax ⊤)
+    {n : Type} [Finite n] {y : n → Amax ⊗[ℤ_[p]] T} (hy : ∀ i : n, y i ∈ fixedPeriods ρ Amax ⊤)
     (hy_indep : LinearIndependent (WittFq c.f) y) :
     LinearIndependent Amax y := by
+  let : Fintype n := Fintype.ofFinite n
   -- It suffices to show independence over `B = Bmax` of the images in `B ⊗ T`.
   suffices hB : LinearIndependent Bmax (periodTensorMap Amax Bmax LinearMap.id ∘ y) by
     -- `Amax → Bmax` is injective, so independence over `Bmax` restricts to `Amax`.

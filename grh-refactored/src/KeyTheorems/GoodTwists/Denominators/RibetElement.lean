@@ -98,7 +98,7 @@ open Matrix Polynomial Fintype Module Filter ENNReal Finset CoeffRing
 open IsDiscreteValuationRing (addVal)
 
 variable {p : ℕ} [ThePrime p]
-  {K Y n r : Type} [Fintype n] [DecidableEq n] [Fintype Y] [Fintype r] [DecidableEq r]
+  {K Y n r : Type} [Fintype n] [DecidableEq n] [Finite Y] [Fintype r] [DecidableEq r]
 
 /-- A polynomial over the integers of `ℚ̄_p` is defined over every large coefficient ring. -/
 lemma eventually_exists_map_eq (H : (intQpBar p)[X]) : ∀ᶠ O : CoeffRing p in atTop,
@@ -290,6 +290,7 @@ lemma mainLatticeSelmerBound_spec {E : Type} [Field E] [CMFieldWithRoot5040 E]
       O.normLength (sumLocalTateDualDefects T F C U) +
           ∑ e : Fin t, O.normLength (crystallineColength (tateTwist p E O e) u ν) ≤
         card r * localDefect := by
+  let : Fintype Y := Fintype.ofFinite Y
   let lossT := sumLocalTateDualDefects T F C U
   have h_loc : O.normLength lossT + ∑ e : Fin t,
       O.normLength (crystallineColength (tateTwist p E O e) u ν) ≤
@@ -379,6 +380,7 @@ lemma ribet_columns {E : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
         ribetError V.rankDiff levelPlaceCount (padicValNat p oddBound)
           (padicValNat p groupOrder) separation budget := by
   classical
+  let : Fintype Y := Fintype.ofFinite Y
   -- Choose a ring `O` that carries all data, check the hypotheses of Ribet's lemma
   -- `exists_isCommonRibetElement_addVal_le` over `O`, and add up the losses in its bound for `d`.
   obtain ⟨-, hψ : IsFromU1 (placesDividing E p) Q ψ, -⟩ := id h_twist

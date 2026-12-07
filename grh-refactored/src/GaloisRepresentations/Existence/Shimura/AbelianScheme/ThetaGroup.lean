@@ -3,6 +3,9 @@ module
 public import GaloisRepresentations.Existence.Shimura.AbelianScheme.Pairings
 public import GaloisRepresentations.Existence.General.Geometry.LineBundles
 public import GaloisRepresentations.Existence.General.Geometry.ProjectiveSpace
+public import GaloisRepresentations.Existence.General.Geometry.LineBundleFrameDescent
+public import GaloisRepresentations.Existence.General.Geometry.PicardGroup
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Lifts of morphisms to sections of line bundles, and theta structures on abelian schemes
@@ -74,7 +77,6 @@ variable {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R'']
 /-- The map `Φ` on global sections is pull-back along `f` followed by `u`. Here `u` is a frame of
 `L' ⊗ (f^* L)⁻¹`, that is, an isomorphism `f^* L ≅ L'`. At every point that lands in the chart `i`
 of `L'` and whose image lands in the chart `a` of `L`, one has `(Φ s)_i = u_(i,a) · f^* s_a`. -/
-@[simp]
 def IsPullbackVia (u : κ × ι → PointFn X'.left) : Prop :=
   -- `u` trivialises `L' ⊗ (f^* L)⁻¹`
   (L'.mul (L.pull f).inv).IsFrame u ∧
@@ -239,7 +241,7 @@ lemma IsSectionLift.comp {X'' : Over (Spec (CommRingCat.of R''))} {μ : Type}
   let M := L''.mul (L.pull (g ≫ f)).inv
   have h_frame : ((M.mul T.inv).pull (𝟙 _)).IsFrame
       fun ((i, a), b) ↦ v (i, b) * pull g (u (b, a)) := by
-    simp [M, T, IsFrame, IsSection, IsRegularOn] at hu hv ⊢
+    simp [IsPullbackVia, M, T, IsFrame, IsSection, IsRegularOn] at hu hv ⊢
     grind [L'.transition_trans]
   -- Applied to the frame `1` of `T`, they glue to a frame `w` of `M`.
   have h_one : T.IsFrame 1 := by simp [T, IsFrame, IsSection, IsRegularOn]
@@ -257,7 +259,7 @@ lemma IsSectionLift.comp {X'' : Over (Spec (CommRingCat.of R''))} {μ : Type}
       (ht : LandsIn (t ≫ 𝟙 X''.left) (M.opens (i, a))) (htb : LandsIn t ((L'.pull g).opens b)) :
       (Θ (Φ s)).val i A (t ≫ 𝟙 X''.left) =
         (w (i, a) * pull (g ≫ f) (s.val a)) A (t ≫ 𝟙 X''.left) := by
-    simp [M, T, IsFrame, IsSection, IsRegularOn] at hu hv hw_eq ht htb ⊢
+    simp [IsPullbackVia, M, T, IsFrame, IsSection, IsRegularOn] at hu hv hw_eq ht htb ⊢
     grind
   simpa [M] using h_left.ext_of_dominant (𝟙 _) h_right (L'.pull g) h_local
 

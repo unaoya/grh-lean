@@ -20,8 +20,8 @@ namespace UnitaryGroups
 
 /-- Form the archimedean point from the stationary positions for the actual parameters on the
 smaller group and its sum with a positive line. -/
-noncomputable def stationaryRestrictionPoint {E n X : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] [Nonempty n] [Fintype X] {s : n → ℤˣ}
+noncomputable def stationaryRestrictionPoint {E n X : Type} [Field E]
+    [Fintype n] [DecidableEq n] {s : n → ℤˣ}
     {l : InfinitePlace E → HCParam s} {l' : InfinitePlace E → HCParam (Sum.elim s (1 : Unit → ℤˣ))}
     {B : InfinitePlace E → ℝ} {M h : ℕ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M)
@@ -31,8 +31,8 @@ noncomputable def stationaryRestrictionPoint {E n X : Type} [Field E] [CMType E]
 
 /-- Each component of the stationary restriction point satisfies the norm bound and the local
 pairing lower bound at its infinite place. -/
-theorem stationaryRestrictionPoint_spec {E n X : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] [Nonempty n] [Fintype X] {s : n → ℤˣ}
+theorem stationaryRestrictionPoint_spec {E n X : Type} [Field E]
+    [Fintype n] [DecidableEq n] [Nonempty n] {s : n → ℤˣ}
     {l : InfinitePlace E → HCParam s} {l' : InfinitePlace E → HCParam (Sum.elim s (1 : Unit → ℤˣ))}
     {B : InfinitePlace E → ℝ} {M L h : ℕ} {β : ℝ} {e : X ⊕ Fin M ≃ n}
     {e' : X ⊕ Fin (M + 1) ≃ n ⊕ Unit} (hM : Even M)

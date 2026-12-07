@@ -155,7 +155,7 @@ def firstColsCoord {p : ℕ} [Fintype Φ] (κ : Φ → ℕ → ℕ) (F : MvPolyn
     fockPairing (MvPolynomial (Φ × N × L) ℂ) (inFirstCols F)
       (nablaBasis (MvPolynomial (Φ × N × L) ℂ) (fun _ : Φ ↦ N) κ l)
 
-omit [DecidableEq L] in
+omit [DecidableEq L] [DecidableEq N] in
 /-- Let `F`, `F'` be polynomials in the entries of matrices `x_τ` with columns `Fin p ⊕ L`, and
 suppose that the substitution `x_τ ↦ c_τᵀ x_τ diag(1, g_τ)ᵀ` (`twoSidedSubst`) sends `F'` to
 `s • F`. Let `b_l` be the products of minors of weight `κ` in the first `p` columns (`nablaBasis`),

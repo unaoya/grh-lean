@@ -3,7 +3,6 @@ module
 public import Representations.DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors
 public import Foundations.PowerSeries.General.Analysis.MeanValueAndTaylor
 public import Foundations.LinearAlgebra.General.LinearAlgebra.PolarDecomposition
-public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbertData
 
 /-!
 # Exponentials in U(diag ε) and holomorphic extension of coefficients of highest vectors
@@ -55,7 +54,7 @@ Source: Harish-Chandra, Representations of semisimple Lie groups IV-VI, Amer. J.
 
 /-! ## Exponentials in U(diag ε) and its maximal compact subgroup -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.IsBorelMatrix
 end MatrixAlgebra.IsBorelMatrix

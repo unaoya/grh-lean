@@ -443,7 +443,7 @@ places, and let the `w i` be distinct finite places whose norms have product abo
 `g⁻¹ γ g` (with γ embedded in G_f) lies in the integral level `stdLevel E n`, which is
 G_f ∩ GL_n(Ô E) (hypothesis `hk`), and reduces to `1` modulo every `w i`, then `γ = 1`. -/
 lemma eq_one_of_reduceAt_eq_one {E : Type} [Field.{0} E] [CMType E] {w : ι → FinPlace E}
-    [Nontrivial (InfinitePlace E)] (hw : w.Injective)
+    (hw : w.Injective)
     (h_large : (2 * card n) ^ finrank ℚ E < ∏ i : ι, (w i).q)
     {γ : U (stdSpace E n).J} {g : Gf E n}
     (hk : g⁻¹ * (stdSpace E n).embFin γ * g ∈ stdLevel E n)
@@ -485,15 +485,14 @@ lemma eq_one_of_reduceAt_eq_one {E : Type} [Field.{0} E] [CMType E] {w : ι → 
   have h_pos : ((1 : Matrix n n E).map (Φ v)).PosDef := by simpa using PosDef.one
   exact Subtype.ext (eq_one_of_conjTranspose_mul_mul_eq_of_trace_eq v h_pos h_isom h_trace)
 
-/-- Let `E` be a CM field with at least two infinite places. Let the `w i` be distinct finite places
-whose norms have product above `(2 * card n) ^ [E : ℚ]`. Let `K` be a subgroup of the finite adelic
-unitary group `Gf E n` whose elements are integral and reduce to `1` modulo every `w i`. Then for
+/-- Let `E` be a CM field. Let the `w i` be distinct finite places whose norms have product above
+`(2 * card n) ^ [E : ℚ]`. Let `K` be a subgroup of the finite adelic unitary group `Gf E n` whose elements are integral and reduce to `1` modulo every `w i`. Then for
 `g` in `Gf E n`, the stabiliser of the coset `g K` is trivial. The stabiliser is taken in the
 unitary group over `E` of the definite form `stdSpace E n` (identity matrix, sum of norms of
 coordinates), embedded in `Gf E n`. A case of Minkowski's lemma on integral matrices of finite
 order. -/
 lemma classAut_eq_bot {E : Type} [Field.{0} E] [CMType E] {w : ι → FinPlace E}
-    [Nontrivial (InfinitePlace E)] (hw : w.Injective)
+    (hw : w.Injective)
     (h_large : (2 * card n) ^ finrank ℚ E < ∏ i : ι, (w i).q)
     {K : Subgroup (Gf E n)} (hK : K ≤ levelOf w ⊥) (g : Gf E n) :
     classAut (stdSpace E n).Γf K g = ⊥ := by

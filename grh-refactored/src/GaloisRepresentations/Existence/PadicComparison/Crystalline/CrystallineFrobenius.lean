@@ -1,8 +1,14 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import GaloisRepresentations.Existence.PadicComparison.Crystalline.ComparisonMap
+public import GaloisRepresentations.Existence.PadicComparison.Crystalline.CrystallineClassSpanning
 public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
 public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMap
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
 
 /-!
 # Crystallinity of p-adic cohomology of charted proper schemes and Frobenius congruences
@@ -752,14 +758,14 @@ lemma ellAdicCohom.isCrystalline_and_linearFrob_rel {p : ℕ} [ThePrime p] {R : 
   obtain @⟨I, e, ⟨rfl, hj⟩, h_completion⟩ := I
   -- The embedding `e` maps `R` into the integers of `ℂ_[p]`; `k` is the residue ring of `R` at the
   -- prime `𝔭` under the maximal ideal.
-  let σ : R →+* valRingCp p :=
-    ((algebraMap ..).comp (e.comp (algebraMap R Ω))).codRestrict (valRingCp p) (by simpa)
+  let σ : R →+* PadicComplexInt p :=
+    ((algebraMap ..).comp (e.comp (algebraMap R Ω))).codRestrict (PadicComplexInt p) (by simpa)
   have hσ (r : R) : (e (algebraMap R Ω r) : ℂ_[p]) = σ r := rfl
   let h_algebra : Algebra R OC := σ.toAlgebra
   let 𝔭 : Ideal R := (IsLocalRing.maximalIdeal _).comap σ
   let k : Type := R ⧸ 𝔭
   have h𝔭 (r : R) : r ∈ 𝔭 ↔ ‖e (algebraMap R Ω r)‖ < 1 := by
-    simp [𝔭, valRingCp.dvd_iff_norm_le, isUnit_iff_dvd_one, ← hσ]
+    simp [𝔭, PadicComplexInt.dvd_iff_norm_le, isUnit_iff_dvd_one, ← hσ]
   have hp : (p : R) ∈ 𝔭 := by simp [𝔭, out]
   -- The decomposition group fixes `R`, so a Weil pair `(toGp s, f)` forces `z ^ p ^ f = z` on `k`.
   have h_pow {s} {f : ℕ} : IsWeilPair (I.toGp s) f → ∀ z : k, z ^ p ^ f = z :=

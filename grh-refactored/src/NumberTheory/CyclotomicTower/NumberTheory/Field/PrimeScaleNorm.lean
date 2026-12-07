@@ -46,7 +46,7 @@ namespace CyclotomicTower
 `√-d` if `p = d` and `p` otherwise. -/
 lemma norm_pow_succ_div_mul_piPrimeInt (d : ℕ) [PrimeSevenModEight d] {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hp : chiK d p ≠ 1) {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) :
-    ‖ϖ ^ (p + 1) / p * (piPrimeInt d : valRingCp p)‖ = p ^ (-(1 / (p - 1)) : ℝ) := by
+    ‖ϖ ^ (p + 1) / p * (piPrimeInt d : PadicComplexInt p)‖ = p ^ (-(1 / (p - 1)) : ℝ) := by
   -- The valuations of `ϖ ^ (p + 1)`, `1 / p` and `π_p` add up to `1 / (p - 1)`.
   have hp_gt : (1 : ℝ) < p := mod_cast (Fact.out : p.Prime).one_lt
   have h_exponent :

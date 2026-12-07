@@ -34,7 +34,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known result: Behrend's construction for several equations at once. Source: Shapira, Behrend-type
+Source: known. Behrend's construction for several equations at once: Shapira, Behrend-type
 constructions for sets of linear equations, Acta Arith. 2006 (after Behrend, PNAS 32, 1946); compare
 Alon–Shapira, A characterization of easily testable induced subgraphs (2006), Lemma 4.1 (preprint
 numbering). Form here: all weights up to a given bound are avoided at once, modulo an
@@ -115,22 +115,17 @@ noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P :
   { h_adm with
     m, r, towerExp := s, levelPrime := g, N
     natX := x, natX₁ := x₁, natB := b
-    logX := log x, logX₁ := log x₁, logB := log b
     bPlaces := T, piMBar := α, piN := β
     levelPrime_prime := h_adm.levelPrime_prime
     levelPrime_modEq_one_q₂_sq := h_adm.levelPrime_modEq_one
     levelPrime_injective := h_adm.levelPrime_injective
     N_modEq_one_q₂_sq := h_adm.N_modEq_one
-    weight τ := if τ ∈ T then b else x * b / x₁
-    exp_logX := bounds.exp_logX
-    exp_logX₁ := bounds.exp_logX₁
-    exp_logB := bounds.exp_logB
-    constantBound_le := bounds.constantBound_le
-    mul_log_logB_le_logX := bounds.mul_log_logB_le_logX
-    logX_le_logX₁ := bounds.logX_le_logX₁
-    logX₁_le_logB := bounds.logX₁_le_logB
-    log_logX₁_le_log_logB := bounds.log_logX₁_le_log_logB
-    m_mem := bounds.m_mem, r_mem := bounds.r_mem
+    constantBound_le_log_log_natB := bounds.constantBound_le
+    mul_log_log_natB_le_log_natX := bounds.mul_log_logB_le_logX
+    mul_log_natX_le_log_natX₁ := bounds.logX_le_logX₁
+    mul_log_natX₁_le_log_natB := bounds.logX₁_le_logB
+    mul_log_log_natX₁_le_log_log_natB := bounds.log_logX₁_le_log_logB
+    m_mem_halfLogScale := bounds.m_mem, r_mem_fiveLogScale := bounds.r_mem
     binaryPowerIndex_spec := by
       rw [bounds.binaryRank_eq, bounds.towerExponent_eq]
       simp [binaryPowerAtLeastExpHalf, reductionTowerExponent, rankPowerIndex,
@@ -138,10 +133,11 @@ noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P :
     ternaryPowerIndex_spec := by
       rw [bounds.ternaryRank_eq]
       simp [ternaryPowerAtLeastExpFiveMul, rankPowerIndex, Nat.log_pow (by decide : 1 < 3)]
-    towerExp_le := bounds.towerExp_le, dvd_natB := bounds.dvd_natB, weight_eq _ := rfl
+    towerExp_le_mul_log_natX := bounds.towerExp_le, dvd_natB := bounds.dvd_natB
+    log_N_mem_levelWindow := h_adm.log_N_mem
     placeClass_of_mem_bPlaces := h_adm.placeClass_eq_neg_one
-    towerDeg_le_card_bPlaces_mul := h_adm.towerDeg_le
-    levelPrime_mem i := by simpa only [bounds.exp_logB] using h_adm.levelPrime_mem i
+    towerDeg_le_card_bPlaces_mul_log_natB := h_adm.towerDeg_le
+    levelPrime_mem_Icc_natB := h_adm.levelPrime_mem
     piMBar_mul_star := h_adm.α_mul_star, piN_mul_star := h_adm.β_mul_star }
 
 /-- For large `x` and `10⁶ log x ≤ log x₁ ≤ x^(ε/6)`, admissible data with scales `x, x₁`

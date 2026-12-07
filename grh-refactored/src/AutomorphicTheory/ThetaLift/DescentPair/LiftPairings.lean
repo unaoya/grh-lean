@@ -9,14 +9,13 @@ public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Doubling
 The Hecke polynomial operator vanishes at the root supplied by the descent pair.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 
 open Exchange
 
-open PoincareMap
 
 namespace ThetaLift
 

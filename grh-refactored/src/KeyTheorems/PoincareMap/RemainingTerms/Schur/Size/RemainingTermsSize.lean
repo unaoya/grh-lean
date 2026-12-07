@@ -4,6 +4,9 @@ public import KeyTheorems.PoincareMap.Terms.Cutoffs.SecondMoment
 public import KeyTheorems.PoincareMap.RealPlace.OpenCell.OpenCellPairing
 public import KeyTheorems.PoincareMap.RemainingTerms.Schur.SchurOrbit
 public import KeyTheorems.PoincareMap.Terms.Contributing.TermStructure
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # The orbit bound: a bound for a block of amplitudes; the second moment of a set of terms
@@ -278,7 +281,7 @@ the squared local pairing, in terms of the local value of `𝗀`, the radius `ρ
 the dimension of the Bessel system `S.besselSystem v`. Then the integral of `ω` times the cut kernel
 has norm at most `ε` plus the integral of `ω` times the norm of the difference of the full and the
 cut kernel. -/
-theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_near : S.HasBoxOverlap γ)
+theorem enorm_integral_besselKernel_le {γ : S.G E} (h_near : S.HasBoxOverlap γ)
     (h_disc : S.termDisc γ ≠ 0) {ω : (NumberField.InfinitePlace E → 𝔰.G₁) → ℝ≥0∞}
     (ω_meas : Measurable ω) (ω_le : ∀ y : NumberField.InfinitePlace E → 𝔰.G₁, ω y ≤ 1)
     (ω_inv : ∀ t y : NumberField.InfinitePlace E → 𝔰.G₁,
@@ -390,6 +393,7 @@ lemma exists_isNearRepresentative_of_besselKernel_ne_zero [HasPrimitiveRoot5040 
   let δ := frameFixerDoubleCosetRepresentativeOfTranslate c c' γ u
   exact ⟨δ, frameFixerDoubleCosetRepresentativeOfTranslate_spec hu h_near⟩
 
+omit [S.HasLevelAndSizeBounds] in
 /-- The element `𝗀(γ) = |D_{ϱ+1}|² - N² |D_ϱ|²` (`termDisc γ`), formed from the last two leading
 minors of the matrix of frame products, is an algebraic integer for a rational `γ` in
 `S.termsOver c s c'`. -/

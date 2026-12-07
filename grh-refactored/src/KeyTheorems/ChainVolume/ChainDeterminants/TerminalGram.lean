@@ -31,7 +31,7 @@ theorem LevelForm.inner_eq_mul_inner_of_weightedChain
     {F : ℕ → Type} [∀ j, NormedAddCommGroup (F j)] [∀ j, InnerProductSpace ℂ (F j)]
     (R : ℕ → Type) [∀ j, Fintype (R j)] [∀ j, DecidableEq (R j)]
     (a : ∀ j, F j →ₗ[ℂ] F (j + 1)) (steps : ℕ)
-    (toForm : F steps →ₗ[ℂ] V.Form (FormKernel.ofWeight V κ e h_param))
+    (toForm : F steps →ₗ[ℂ] V.Form (FormKernel.ofWeight κ e h_param))
     {x y : F 0} {φ ψ : S.LevelForm H χ κ e}
     (hx : V.toAlgForm h_param (toForm (compUpTo
       (fun j ↦ (stdLevelIndex (levelOf (n := R j) S.placeAt ⊥) : ℂ) • a j) steps x)) = φ.val)

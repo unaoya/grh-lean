@@ -20,7 +20,7 @@ general character is reduced to the primitive character that induces it by a Mö
 Pólya 1918, Vinogradov 1918; Davenport, Multiplicative Number Theory; Montgomery–Vaughan Thm 9.18.
 -/
 
-open ClassField MatrixAlgebra
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -190,7 +190,12 @@ theorem _root_.DirichletCharacter.polya_vinogradov (hχ : χ ≠ 1) (X : ℕ) :
     ‖∑ v ∈ Ioc 0 X, χ v‖ ≤ 2 * √q * (1 + Real.log q) := by
   -- Apply the bound for the primitive `ψ` mod `M` that induces `χ`, once for each divisor of
   -- `r = q / M`.
-  obtain ⟨M, hMq, ψ, _, hψ, h_ind⟩ := exists_isPrimitive_changeLevel_eq χ
+  let M := χ.conductor
+  have hMq : M ∣ q := χ.conductor_dvd_level
+  let ψ : DirichletCharacter ℂ M := χ.primitiveCharacter
+  let hM_ne : NeZero M := ⟨χ.conductor_ne_zero⟩
+  have hψ : ψ.IsPrimitive := χ.primitiveCharacter_isPrimitive
+  have h_ind : changeLevel hMq ψ = χ := χ.changeLevel_primitiveCharacter
   obtain ⟨r, hr⟩ := exists_eq_mul_right_of_dvd hMq
   have hM : M ≠ 1 := fun h ↦ hχ (by rw [← h_ind, ψ.level_one' h, map_one])
   have hM_pos : (0 : ℝ) < M := Nat.cast_pos.mpr (NeZero.pos M)

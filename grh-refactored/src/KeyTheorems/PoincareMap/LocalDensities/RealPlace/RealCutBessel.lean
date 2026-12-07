@@ -1,9 +1,14 @@
 module
 
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceHaarComparison
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceCoordinateVolumes
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge
+public import KeyTheorems.PoincareMap.LocalDensities.Places.FrameDepth
 public import KeyTheorems.PoincareMap.Abstract.SieveSystem
 public import KeyTheorems.PoincareMap.RealPlace.Orthonormality
 public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.DualLengths
 public import KeyTheorems.PoincareMap.LocalDensities.Places.Shells
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Cut Bessel functions and position shells at a real place
@@ -18,7 +23,7 @@ Source: new. Cut Bessel functions and position shells at a real place for the Po
 shown for this proof.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -52,9 +57,10 @@ structure IsCutBessel (F : C(𝔰.G₁, EuclideanSpace ℂ I))
     (∀ h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), Commute M (rep h : Matrix I I ℂ)) →
       M ∈ Set.range (Matrix.scalar I)
 
-/-- The position ball at scale `T`: the entries of `x - 1` have modulus at most `T ^ (99 n)`. -/
+/-- The position ball at scale `T`: the entries of `x - 1` have modulus at most
+`T ^ relativePositionSizeExponent 𝔰`. -/
 def positionBall (𝔰 : Shape) (T : ℝ) : Set 𝔰.G₁ :=
-  {x | ∀ a c : 𝔰.BesselIndex, ‖(x.val.val - 1) a c‖ ≤ T ^ (99 * 𝔰.n)}
+  {x | ∀ a c : 𝔰.BesselIndex, ‖(x.val.val - 1) a c‖ ≤ T ^ (relativePositionSizeExponent 𝔰)}
 
 lemma measurableSet_positionBall (T : ℝ) : MeasurableSet (positionBall 𝔰 T) := by
   simp only [positionBall, Set.ofPred_forall]
@@ -80,17 +86,17 @@ lemma mem_dyadicShell_index (x : 𝔰.G₁) : x ∈ dyadicShell 𝔰 (dyadicShel
   exact ⟨(bounds _).1 le_rfl, fun l hl ↦ (bounds l).2 hl⟩
 
 /-- A position `x` in the dyadic shell `dyadicShell 𝔰 i` of height `2 ^ i` is not in
-`positionBall 𝔰 T` for a scale `T ≥ 1` with `2 * T ^ (99 * 𝔰.n) ≤ 2 ^ i`. -/
+`positionBall 𝔰 T` for a scale `T ≥ 1` with `2 * T ^ (relativePositionSizeExponent 𝔰) ≤ 2 ^ i`. -/
 lemma notMem_positionBall_of_mem_dyadicShell {i : ℕ} {x : 𝔰.G₁} (hx : x ∈ dyadicShell 𝔰 i)
-    {T : ℝ} (one_le_T : 1 ≤ T) (h_half : 2 * T ^ (99 * 𝔰.n) ≤ 2 ^ i) :
+    {T : ℝ} (one_le_T : 1 ≤ T) (h_half : 2 * T ^ (relativePositionSizeExponent 𝔰) ≤ 2 ^ i) :
     x ∉ positionBall 𝔰 T := by
   intro h_close
   obtain ⟨-, h_least⟩ := hx
   cases i with
-  | zero => linarith [one_le_pow₀ one_le_T (n := 99 * 𝔰.n)]
+  | zero => linarith [one_le_pow₀ one_le_T (n := relativePositionSizeExponent 𝔰)]
   | succ i =>
     -- `2 ^ i` would bound the entries of `x - 1`, against the minimality of `i + 1`.
-    have pow_le : T ^ (99 * 𝔰.n) ≤ 2 ^ i := by linarith [pow_succ' (2 : ℝ) i]
+    have pow_le : T ^ (relativePositionSizeExponent 𝔰) ≤ 2 ^ i := by linarith [pow_succ' (2 : ℝ) i]
     exact i.not_succ_le_self (h_least fun a c ↦ (h_close a c).trans pow_le)
 
 namespace IsCutBessel

@@ -44,16 +44,70 @@ private lemma prod_Ioc_centered_le_pow (size width : ℕ) (h_pos : 0 < size + wi
       prod_le_pow_card _ _ _ fun k hk ↦ (Finset.mem_Ioc.1 hk).2
     _ ≤ (size + width) ^ (2 * width) := Nat.pow_le_pow_right h_pos h_card
 
+/-- A valuation at a prime vanishes off the prime factors of the integer. -/
+private lemma padicValNat_eq_zero_of_notMem_primeFactors {p a : ℕ}
+    (hp : p.Prime) (ha : p ∉ a.primeFactors) : padicValNat p a = 0 := by
+  by_cases h_zero : a = 0
+  · simp [h_zero]
+  · exact padicValNat.eq_zero_of_not_dvd fun h ↦ ha (Nat.mem_primeFactors.mpr ⟨hp, h, h_zero⟩)
+
+/-- Only the prime factors of the integer contribute to the weighted valuation sum. -/
+private lemma sum_padicValNat_mul_log_eq_inter_primeFactors
+    (a : ℕ) (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T, (padicValNat p a : ℝ) * log p =
+      ∑ p ∈ T ∩ a.primeFactors, (padicValNat p a : ℝ) * log p := by
+  rw [← Finset.filter_mem_eq_inter, Finset.sum_filter]
+  refine Finset.sum_congr rfl fun p hp ↦ ?_
+  by_cases hPa : p ∈ a.primeFactors
+  · simp only [ite_eq_left hPa]
+  · simp only [ite_eq_right hPa, padicValNat_eq_zero_of_notMem_primeFactors (hT p hp) hPa,
+      Nat.cast_zero, zero_mul]
+
+private lemma sum_padicValNat_mul_log_inter_primeFactors_le
+    (a : ℕ) (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T ∩ a.primeFactors, (padicValNat p a : ℝ) * log p ≤ log a :=
+  ProductFormula.sum_padicValNat_mul_log_le _ (fun p hp ↦ hT p (Finset.mem_inter.mp hp).1) le_rfl
+
+/-- The sum of the valuations on the prime factors of the level is at most its logarithm. -/
+lemma sum_levelValuation_mul_log_le (level : ℕ) (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T ∩ level.primeFactors, (padicValNat p level : ℝ) * log p ≤ log level :=
+  sum_padicValNat_mul_log_inter_primeFactors_le level T hT
+
+/-- The sum of crystalline losses on the prime factors of the crystalline-loss integer. -/
+lemma sum_crystallineLoss_mul_log_le (halfGap size : ℕ)
+    (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T ∩ (crystallineLossInteger halfGap size).primeFactors,
+      (crystallineLoss halfGap size p : ℝ) * log p ≤ log (crystallineLossInteger halfGap size) := by
+  simpa only [crystallineLoss, NNReal.coe_natCast] using
+    sum_padicValNat_mul_log_inter_primeFactors_le (crystallineLossInteger halfGap size) T hT
+
+/-- The sum of the valuations on the prime factors of the group order. -/
+lemma sum_groupOrderValuation_mul_log_le (groupOrder : ℕ) (T : Finset ℕ)
+    (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T ∩ groupOrder.primeFactors, (padicValNat p groupOrder : ℝ) * log p ≤ log groupOrder :=
+  sum_padicValNat_mul_log_inter_primeFactors_le groupOrder T hT
+
+/-- The sum of the valuations on the prime factors of the class number. -/
+lemma sum_classNumberValuation_mul_log_le (classNumber : ℕ) (T : Finset ℕ)
+    (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T ∩ classNumber.primeFactors, (padicValNat p classNumber : ℝ) * log p ≤ log classNumber :=
+  sum_padicValNat_mul_log_inter_primeFactors_le classNumber T hT
+
 /-- Sum the local defect times `log p` over a finite set of primes. -/
 private lemma sum_tameCrystallineDefectBound_mul_log_le (level tameCoefficient steps sourceRank halfGap size : ℕ)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
     ∑ p ∈ T, (tameCrystallineDefectBound p level tameCoefficient steps sourceRank halfGap size : ℝ) * log p ≤
       localDefectLogSum level tameCoefficient steps sourceRank halfGap size := by
+  have h_level := sum_levelValuation_mul_log_le level T hT
+  rw [← sum_padicValNat_mul_log_eq_inter_primeFactors level T hT] at h_level
+  have h_crystalline := sum_crystallineLoss_mul_log_le halfGap size T hT
+  simp only [crystallineLoss] at h_crystalline
+  rw [← sum_padicValNat_mul_log_eq_inter_primeFactors (crystallineLossInteger halfGap size) T hT]
+    at h_crystalline
   simpa only [localDefectLogSum, tameCrystallineDefectBound, NNReal.coe_add, NNReal.coe_mul,
     NNReal.coe_div, NNReal.coe_pow, NNReal.coe_natCast, NNReal.coe_ofNat, crystallineLoss] using
     sum_mul_log_le_of_weighted_add T
-      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := level) le_rfl)
-      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := crystallineLossInteger halfGap size) le_rfl)
+      h_level h_crystalline
       (c := tameCoefficient) (d := 3 * 10 ^ 5 * ((steps : ℝ) / sourceRank))
       (by positivity) (by positivity)
 
@@ -221,37 +275,43 @@ noncomputable def inverseRatioLogSumBound (prime : Fin 2 → ℕ) : ℝ :=
 noncomputable def inverseRatioLogAtPrime (p : ℕ) (prime : Fin 2 → ℕ) (ramification : NNReal) : ℝ :=
   inverseRatioValuationAwayFromPrime p prime ramification * log p
 
+/-- For one choice of level prime, sum the valuations at primes dividing its predecessor. -/
+lemma sum_levelPrimePredecessorValuation_mul_log_le (prime : Fin 2 → ℕ) (i : Fin 2)
+    (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ (T.filter fun p ↦ offPrimeLevelIndex prime p = i) ∩ (prime i - 1).primeFactors,
+      (padicValNat p (prime i - 1) : ℝ) * log p ≤ log (prime i - 1 : ℕ) :=
+  sum_padicValNat_mul_log_inter_primeFactors_le (prime i - 1) _
+    (fun p hp ↦ hT p (Finset.mem_filter.mp hp).1)
+
 /-- Sum the inverse-ratio bounds once the ramification contribution is at most two. -/
 lemma sum_inverseRatioLogAtPrime_le (prime : Fin 2 → ℕ) (ramification : ℕ → NNReal)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime)
     (h_ram : ∑ p ∈ T, (ramification p : ℝ) * log p ≤ 2) :
     ∑ p ∈ T, inverseRatioLogAtPrime p prime (ramification p) ≤ inverseRatioLogSumBound prime := by
-  let v₀ (p : ℕ) : ℝ := padicValNat p (prime 0 - 1)
-  let v₁ (p : ℕ) : ℝ := padicValNat p (prime 1 - 1)
-  have h_val (p : ℕ) :
-      (padicValNat p (prime (offPrimeLevelIndex prime p) - 1) : ℝ) ≤ v₀ p + v₁ p := by
+  let v (p : ℕ) : ℝ := padicValNat p (prime (offPrimeLevelIndex prime p) - 1)
+  have h_split : ∑ p ∈ T, v p * log p =
+      (∑ p ∈ T.filter (fun p ↦ offPrimeLevelIndex prime p = 0),
+        (padicValNat p (prime 0 - 1) : ℝ) * log p) +
+      ∑ p ∈ T.filter (fun p ↦ offPrimeLevelIndex prime p = 1),
+        (padicValNat p (prime 1 - 1) : ℝ) * log p := by
+    simp only [Finset.sum_filter, ← sum_add_distrib]
+    refine sum_congr rfl fun p _ ↦ ?_
+    dsimp only [v]
     generalize offPrimeLevelIndex prime p = i
-    fin_cases i
-    · exact le_add_of_nonneg_right (by unfold v₁; positivity)
-    · exact le_add_of_nonneg_left (by unfold v₀; positivity)
-  have h_pair : ∑ p ∈ T, (v₀ p + v₁ p) * log p ≤
-      log (prime 0 - 1 : ℕ) + log (prime 1 - 1 : ℕ) := by
-    simpa only [v₀, v₁, one_mul] using sum_mul_log_le_of_weighted_add T
-      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := prime 0 - 1) le_rfl)
-      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := prime 1 - 1) le_rfl)
-      (c := 1) (d := 1) zero_le_one zero_le_one
-  calc
-    _ ≤ ∑ p ∈ T, (4 * (v₀ p + v₁ p) + (ramification p : ℝ)) * log p := by
-      refine sum_le_sum fun p hp ↦ ?_
-      have h_log : 0 ≤ log (p : ℝ) := log_nonneg (Nat.one_le_cast.2 (hT p hp).pos)
-      unfold inverseRatioLogAtPrime
-      push_cast [inverseRatioValuationAwayFromPrime, inverseRatioValuationAtLevelPrime]
-      gcongr
-      exact h_val p
-    _ ≤ inverseRatioLogSumBound prime := by
-      simpa only [inverseRatioLogSumBound, one_mul] using
-        sum_mul_log_le_of_weighted_add T h_pair
-          h_ram (c := 4) (d := 1) (by norm_num) zero_le_one
+    fin_cases i <;> simp
+  have h_prime (i : Fin 2) :
+      ∑ p ∈ T.filter (fun p ↦ offPrimeLevelIndex prime p = i),
+        (padicValNat p (prime i - 1) : ℝ) * log p ≤ log (prime i - 1 : ℕ) := by
+    rw [sum_padicValNat_mul_log_eq_inter_primeFactors (prime i - 1) _
+      (fun p hp ↦ hT p (Finset.mem_filter.mp hp).1)]
+    exact sum_levelPrimePredecessorValuation_mul_log_le prime i T hT
+  have h_pair : ∑ p ∈ T, v p * log p ≤ log (prime 0 - 1 : ℕ) + log (prime 1 - 1 : ℕ) := by
+    rw [h_split]
+    exact add_le_add (h_prime 0) (h_prime 1)
+  simpa only [inverseRatioLogAtPrime, inverseRatioValuationAwayFromPrime, inverseRatioValuationAtLevelPrime,
+    NNReal.coe_add, NNReal.coe_mul, NNReal.coe_ofNat, NNReal.coe_natCast, v, inverseRatioLogSumBound,
+    one_mul] using
+    sum_mul_log_le_of_weighted_add T h_pair h_ram (c := 4) (d := 1) (by norm_num) zero_le_one
 
 /-- The two level-prime contributions are controlled by the group order. -/
 lemma inverseRatioLogSumBound_le_of_dvd (prime : Fin 2 → ℕ) (groupOrder : ℕ)
@@ -284,7 +344,8 @@ lemma sum_projectionPairingLogAtPrime_le (classNumber : ℕ) (projection : ℕ �
     (h_proj : ∑ p ∈ T, (projection p : ℝ) * log p ≤ bound) :
     ∑ p ∈ T, projectionPairingLogAtPrime p classNumber (projection p) ≤ bound + log classNumber := by
   simp only [projectionPairingLogAtPrime_eq_add, sum_add_distrib]
-  exact add_le_add h_proj (ProductFormula.sum_padicValNat_mul_log_le T hT (a := classNumber) le_rfl)
+  rw [sum_padicValNat_mul_log_eq_inter_primeFactors classNumber T hT]
+  exact add_le_add h_proj (sum_classNumberValuation_mul_log_le classNumber T hT)
 
 /-- The coefficient of the log of the level group order in the projection allowance. -/
 noncomputable def projectionGroupOrderLogCoefficient (placeCount rank length halfGap : ℕ) : ℝ :=
@@ -338,6 +399,46 @@ private lemma oddClassLengthBoundingInteger_le_of_cyclotomic
       2 ^ (4 * (conductor + lengthBound + 3) ^ 27) * NumberField.classNumber E :=
   (Nat.find_spec (exists_length_shaOdd_le conductor lengthBound E h_cyclotomic)).2.1
 
+/-- Sum the valuations over the prime factors of the odd class bound. -/
+lemma sum_oddClassBoundValuation_mul_log_le
+    {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Algebra E Ω]
+    {conductor : ℕ} [NeZero conductor]
+    (h_cyclotomic : ∀ x : E, algebraMap E Ω x ∈ cycloField conductor) (length : ℕ)
+    (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
+    let a := oddClassLengthBoundingInteger length h_cyclotomic
+    ∑ p ∈ T ∩ a.primeFactors, (padicValNat p a : ℝ) * log p ≤
+      oddClassLogBound conductor length (NumberField.classNumber E) := by
+  intro a
+  exact (sum_padicValNat_mul_log_inter_primeFactors_le a T hT).trans
+    (log_oddClassLengthBoundingInteger_le (NumberField.classNumber_ne_zero E)
+      (oddClassLengthBoundingInteger_le_of_cyclotomic (lengthBound := length) h_cyclotomic))
+
+/-- The geometric tolerance for the ramification of a twist at `p`. -/
+noncomputable def twistRamificationAllowance (p : ℕ) : NNReal := (1 / 2) ^ p
+
+/-- Away from the factors supporting the integral costs, only the geometric
+ramification allowance contributes to the projection budget. -/
+lemma projectionDenominatorValuationBudget_eq_geometric_of_notMem_primeFactors
+    {p level halfGap size groupOrder oddBound : ℕ}
+    (length placeCount rank tameCoefficient steps sourceRank : ℕ)
+    (hp : p.Prime) (h_level : p ∉ level.primeFactors)
+    (h_crys : p ∉ (crystallineLossInteger halfGap size).primeFactors)
+    (h_group : p ∉ groupOrder.primeFactors) (h_odd : p ∉ oddBound.primeFactors) :
+    projectionDenominatorValuationBudget length
+      (twistedSelmerLengthBudget p placeCount rank groupOrder (twistRamificationAllowance p))
+      (twistRamificationAllowance p)
+      (localDefectPerRankBound placeCount
+        (tameCrystallineDefectBound p level tameCoefficient steps sourceRank halfGap size))
+      (ribetErrorAtGroupVal length placeCount (padicValNat p oddBound)
+        (padicValNat p groupOrder) halfGap) (padicValNat p groupOrder) =
+      (1 + 2 * (length : NNReal)) * (1 / 2 : NNReal) ^ p := by
+  simp [projectionDenominatorValuationBudget, twistedSelmerLengthBudget, localDefectPerRankBound,
+    tameCrystallineDefectBound, crystallineLoss, ribetErrorAtGroupVal, ribetError,
+    twistRamificationAllowance, padicValNat_eq_zero_of_notMem_primeFactors hp h_level,
+    padicValNat_eq_zero_of_notMem_primeFactors hp h_crys,
+    padicValNat_eq_zero_of_notMem_primeFactors hp h_group,
+    padicValNat_eq_zero_of_notMem_primeFactors hp h_odd, add_mul]
+
 /-- Sum the allowances for clearing projection denominators over a finite set of primes.
 The local defect and the group-order valuation are bounded by the product formula. The
 odd-class contribution uses the cyclotomic bound, and the geometric contribution uses
@@ -365,10 +466,11 @@ lemma sum_projectionDenominatorValuationBudget_mul_log_le
   have ha : 0 ≤ a := by
     unfold a projectionGroupOrderLogCoefficient
     positivity
-  have h_group := ProductFormula.sum_padicValNat_mul_log_le T hT (a := groupOrder) le_rfl
-  have h_odd := (ProductFormula.sum_padicValNat_mul_log_le T hT (a := oddBound) le_rfl).trans
-    (log_oddClassLengthBoundingInteger_le (NumberField.classNumber_ne_zero E)
-      (oddClassLengthBoundingInteger_le_of_cyclotomic (lengthBound := length) h_cyclotomic))
+  have h_group := sum_groupOrderValuation_mul_log_le groupOrder T hT
+  rw [← sum_padicValNat_mul_log_eq_inter_primeFactors groupOrder T hT] at h_group
+  have h_odd := sum_oddClassBoundValuation_mul_log_le h_cyclotomic length T hT
+  change ∑ p ∈ T ∩ oddBound.primeFactors, (padicValNat p oddBound : ℝ) * log p ≤ _ at h_odd
+  rw [← sum_padicValNat_mul_log_eq_inter_primeFactors oddBound T hT] at h_odd
   calc
     _ = (∑ p ∈ T, (localDefectPerRankBound placeCount
             (tameCrystallineDefectBound p level defect steps sourceRank halfGap size) : ℝ) * log p) +
@@ -376,19 +478,27 @@ lemma sum_projectionDenominatorValuationBudget_mul_log_le
         length * (∑ p ∈ T, (padicValNat p oddBound : ℝ) * log p) +
         (1 + 2 * length) * (∑ p ∈ T, (1 / 2 : ℝ) ^ p * log p) := by
       simp only [mul_sum, ← sum_add_distrib]
-      refine sum_congr rfl fun p _ ↦ ?_
-      push_cast [projectionDenominatorValuationBudget, ribetErrorAtGroupVal, ribetError_eq_of_groupVal,
-        twistedSelmerLengthBudget, a, projectionGroupOrderLogCoefficient]
-      ring
+      refine sum_congr rfl fun p hp ↦ ?_
+      by_cases h_off : p ∉ level.primeFactors ∧
+          p ∉ (crystallineLossInteger halfGap size).primeFactors ∧
+          p ∉ groupOrder.primeFactors ∧ p ∉ oddBound.primeFactors
+      · obtain ⟨h_level, h_crys, h_group, h_odd⟩ := h_off
+        have hp_prime := hT p hp
+        have h_geometric := congrArg (fun x : NNReal ↦ (x : ℝ))
+          (projectionDenominatorValuationBudget_eq_geometric_of_notMem_primeFactors
+            length placeCount rank defect steps sourceRank hp_prime h_level h_crys h_group h_odd)
+        push_cast [twistRamificationAllowance] at h_geometric
+        rw [h_geometric]
+        simp [localDefectPerRankBound, tameCrystallineDefectBound, crystallineLoss, mul_assoc,
+          padicValNat_eq_zero_of_notMem_primeFactors hp_prime h_level,
+          padicValNat_eq_zero_of_notMem_primeFactors hp_prime h_crys,
+          padicValNat_eq_zero_of_notMem_primeFactors hp_prime h_group,
+          padicValNat_eq_zero_of_notMem_primeFactors hp_prime h_odd]
+      · push_cast [projectionDenominatorValuationBudget, ribetErrorAtGroupVal, ribetError_eq_of_groupVal,
+          twistedSelmerLengthBudget, a, projectionGroupOrderLogCoefficient]
+        ring
     _ ≤ _ := by
       grw [sum_localDefectPerRankBound_mul_log_le placeCount level defect steps sourceRank halfGap size T hT,
         h_group, h_odd, sum_half_pow_mul_log_le T]
-
-end GoodTwists.Selmer
-
-namespace GoodTwists.Selmer
-
-/-- The geometric tolerance for the ramification of a twist at `p`. -/
-noncomputable def twistRamificationAllowance (p : ℕ) : NNReal := (1 / 2) ^ p
 
 end GoodTwists.Selmer

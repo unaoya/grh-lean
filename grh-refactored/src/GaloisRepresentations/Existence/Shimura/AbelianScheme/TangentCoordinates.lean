@@ -3,6 +3,7 @@ module
 public import GaloisRepresentations.Existence.General.Geometry.PointsOfProperSchemes
 public import GaloisRepresentations.Existence.Shimura.AbelianScheme.Basic
 public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # Étale coordinates at zero, infinitesimal points and unramified torsion

@@ -44,14 +44,6 @@ lemma DirichletCharacter.prod_primeFactors_one_sub_mul_cpow_ne_zero {M : ℕ} {s
     (Real.rpow_right_inj (mod_cast hp.pos) (mod_cast hp.ne_one)).1 h_rpow
   exact h_re (self_eq_neg.1 h_neg)
 
-/-- Every complex Dirichlet character χ mod N, with N ≥ 1, is induced by a primitive character ψ
-mod M for some divisor M ≥ 1 of N. -/
-lemma ClassField.exists_isPrimitive_changeLevel_eq :
-    ∃ (M : ℕ) (hM : M ∣ N) (ψ : DirichletCharacter ℂ M),
-      NeZero M ∧ IsPrimitive ψ ∧ changeLevel hM ψ = χ :=
-  ⟨χ.conductor, χ.conductor_dvd_level, χ.primitiveCharacter, ⟨χ.conductor_ne_zero⟩,
-    χ.primitiveCharacter_isPrimitive, χ.changeLevel_primitiveCharacter⟩
-
 /-- A character induced by `ψ` has the parity of `ψ`, hence the same gamma factor. -/
 lemma DirichletCharacter.gammaFactor_changeLevel {M L : ℕ} (hM : M ∣ L) (ψ : DirichletCharacter ℂ M) (s : ℂ) :
     (changeLevel hM ψ).gammaFactor s = ψ.gammaFactor s := by
@@ -69,7 +61,13 @@ lemma DirichletCharacter.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero (s : �
     (h_ne_one : s ≠ 1) (hs : χ.LFunction s = 0) :
     χ.gammaFactor s = 0 ∨ LFunction χ⁻¹ (1 - s) = 0 := by
   -- Pass to the primitive character `ψ` inducing `χ` and use its functional equation.
-  obtain ⟨M, hM, ψ, _, hψ, rfl⟩ := ClassField.exists_isPrimitive_changeLevel_eq χ
+  let M := χ.conductor
+  have hM : M ∣ N := χ.conductor_dvd_level
+  let ψ : DirichletCharacter ℂ M := χ.primitiveCharacter
+  let hM_ne : NeZero M := ⟨χ.conductor_ne_zero⟩
+  have hψ : ψ.IsPrimitive := χ.primitiveCharacter_isPrimitive
+  have h_induced : changeLevel hM ψ = χ := χ.changeLevel_primitiveCharacter
+  rw [← h_induced] at hs ⊢
   -- `L(s, χ)` is `L(s, ψ)` times inverse Euler factors, which do not vanish at `s`.
   have hL : LFunction ψ s = 0 := by
     rw [LFunction_changeLevel hM ψ (.inr h_ne_one)] at hs

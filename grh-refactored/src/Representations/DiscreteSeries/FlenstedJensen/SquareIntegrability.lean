@@ -50,7 +50,7 @@ Known; see `Representations.DiscreteSeries.Rigidity.HighestVectorsAndFiltration`
 `Representations.DiscreteSeries.FlenstedJensen.PsiKTypes` and `AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel` for sources.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace MatrixAlgebra.U
 end MatrixAlgebra.U
@@ -410,7 +410,7 @@ theorem norm_dsCoeff_le_one (hg : l.HasGap h) (g : USign ε) : ‖l.dsCoeff g‖
 conj(m_Λ(k)) w(k⁻¹g) dk = ∫_K |m_Λ|² · w(g) for all g (m_Λ = `MatrixAlgebra.weightMinors` of the lowest K-type
 Λ, and dk = `haarK ε` is the Haar measure of mass one on K = U(diag ε) ∩ U(n)).
 Then ∫ w(g)c_λ(xga) dg = c_λ(x) ∫ w(g)c_λ(ga) dg. -/
-theorem integral_mul_dsCoeff_translate [Nonempty n] (hg : l.HasLargeGap A) {w : USign ε → ℂ}
+theorem integral_mul_dsCoeff_translate (hg : l.HasLargeGap A) {w : USign ε → ℂ}
     (hw_int : Integrable w)
     (hw_type : ∀ g : USign ε,
       ∫ k : maxCompactU ε, conj (weightMinors l.lowestKType k) * w (k.val⁻¹ * g) ∂haarK ε =
@@ -601,8 +601,8 @@ def toL2 (hg : l.HasLargeGap A) : l.DsModule →ₗ[ℂ] USign ε →₂[volume]
 omit [Nonempty n] in
 /-- For square integrable functions `w` and `z` on `U(diag ε)`, the inner product in `L²` of `w`
 with the right translate of `z` by `x` is `∫ g, z (g * x) * conj (w g)`. -/
-theorem _root_.DiscreteSeries.inner_toLp_rightRegularL2_toLp {w z : USign ε → ℂ} (hw : MemLp w 2)
-    (hz : MemLp z 2) (x : USign ε) :
+theorem _root_.DiscreteSeries.inner_toLp_rightRegularL2_toLp {w z : USign ε → ℂ}
+    (hw : MemLp w 2 volume) (hz : MemLp z 2 volume) (x : USign ε) :
     ⟪hw.toLp w, rightRegularL2 x (hz.toLp z)⟫_ℂ = ∫ g : USign ε, z (g * x) * conj (w g) :=
   integral_congr_ae (hw.coeFn_toLp.comp₂ _ (AEEqFun.coeFn_mk ..))
 

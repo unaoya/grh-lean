@@ -1,12 +1,13 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.TorsionValues
 public import Foundations.PowerSeries.General.Algebra.IntegralPowerSeries
 
 /-!
 # Integral series rings 𝔬[[T]], congruence parts of power series, a functional equation
 
-Let `𝔬` (`NumberFields.valRingCp p`) be the valuation ring of `ℂ_[p]`, and let `𝔬[[X]]` be the range of the
+Let `𝔬` (`PadicComplexInt p`) be the valuation ring of `ℂ_[p]`, and let `𝔬[[X]]` be the range of the
 inclusion `FormalSeries.seriesToCp` into `ℂ_[p]⟦X⟧`. For a series `T = X + ⋯`, the file studies the ring
 `𝔬[[T]]` of integral series in `T`. For the coordinate `y` of a CM curve, it shows that `𝔬[[y]]`
 contains `x` and is stable under `d/dz`. It then treats the part of a series in the degrees of one
@@ -65,18 +66,18 @@ namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime]
 
-lemma seriesToCp_eq_map (g : (valRingCp p)⟦X⟧) :
-    seriesToCp g = PowerSeries.map (valRingCp p).subtype g := rfl
+lemma seriesToCp_eq_map (g : (PadicComplexInt p)⟦X⟧) :
+    seriesToCp g = PowerSeries.map (PadicComplexInt p).subtype g := rfl
 
-lemma coeff_seriesToCp (n : ℕ) (g : (valRingCp p)⟦X⟧) :
-    coeff n (seriesToCp g) = (coeff n g : valRingCp p) := rfl
+lemma coeff_seriesToCp (n : ℕ) (g : (PadicComplexInt p)⟦X⟧) :
+    coeff n (seriesToCp g) = (coeff n g : PadicComplexInt p) := rfl
 
-lemma constantCoeff_seriesToCp (g : (valRingCp p)⟦X⟧) :
-    constantCoeff (seriesToCp g) = (constantCoeff g : valRingCp p) := rfl
+lemma constantCoeff_seriesToCp (g : (PadicComplexInt p)⟦X⟧) :
+    constantCoeff (seriesToCp g) = (constantCoeff g : PadicComplexInt p) := rfl
 
-lemma derivative_seriesToCp (g : (valRingCp p)⟦X⟧) :
+lemma derivative_seriesToCp (g : (PadicComplexInt p)⟦X⟧) :
     d⁄dX (seriesToCp g) = seriesToCp (d⁄dX g) :=
-  (map_pderiv (valRingCp p).subtype () g).symm
+  (map_pderiv (PadicComplexInt p).subtype () g).symm
 
 /-- The series `T = X + ⋯` generates the subring `A` of `ℂ_[p]⟦X⟧`: `A = 𝔬[[T]]` consists exactly
 of the `g(T)` with `g` a series over the valuation ring `𝔬` of `ℂ_[p]`. -/
@@ -86,7 +87,7 @@ structure IsSeriesGenerator (A : Subring ℂ_[p]⟦X⟧) (T : ℂ_[p]⟦X⟧) : 
   /-- The linear coefficient of `T` is `1`. -/
   coeff_one : coeff 1 T = 1
   /-- The elements of `A` are the series `g(T)` with `g` integral. -/
-  mem_iff (f : ℂ_[p]⟦X⟧) : f ∈ A ↔ ∃ g : (valRingCp p)⟦X⟧, f = subst T (seriesToCp g)
+  mem_iff (f : ℂ_[p]⟦X⟧) : f ∈ A ↔ ∃ g : (PadicComplexInt p)⟦X⟧, f = subst T (seriesToCp g)
 
 @[simp]
 lemma rescale_smul {a c : ℂ_[p]} {f : ℂ_[p]⟦X⟧} : rescale a (c • f) = c • rescale a f := by
@@ -110,8 +111,8 @@ lemma rescale_subst {a : ℂ_[p]} {T : ℂ_[p]⟦X⟧} (hT₀ : T.constantCoeff 
 
 /-- For integral series `F`, `G` and a series `T` with `F(0) = T(0) = 0`, the composite `G ∘ F`
 formed over `𝔬` satisfies `(G ∘ F)(T) = G(F(T))`. -/
-lemma subst_seriesToCp_subst {T : ℂ_[p]⟦X⟧} (hT₀ : constantCoeff T = 0) {F : (valRingCp p)⟦X⟧}
-    (hF₀ : constantCoeff F = 0) (G : (valRingCp p)⟦X⟧) :
+lemma subst_seriesToCp_subst {T : ℂ_[p]⟦X⟧} (hT₀ : constantCoeff T = 0) {F : (PadicComplexInt p)⟦X⟧}
+    (hF₀ : constantCoeff F = 0) (G : (PadicComplexInt p)⟦X⟧) :
     subst T (seriesToCp (subst F G)) = subst (subst T (seriesToCp F)) (seriesToCp G) := by
   rw [map_subst (.of_constantCoeff_zero' hF₀), ← seriesToCp_eq_map, subst_comp_subst_apply
     (.of_constantCoeff_zero' (by simp [constantCoeff_seriesToCp, hF₀]))
@@ -204,7 +205,7 @@ lemma of_mem (hB : IsSeriesGenerator B T) {f : ℂ_[p]⟦X⟧} (hf : f ∈ B) (h
   have hF₀ : constantCoeff F = 0 := by simpa [hT₀, constantCoeff_seriesToCp] using hf₀
   have hF₁ : coeff 1 F = 1 := by
     simpa [coeff_one_subst hT₀, hB.coeff_one, coeff_seriesToCp] using hf₁
-  have h_surj : (subst F : (valRingCp p)⟦X⟧ → (valRingCp p)⟦X⟧).Surjective := fun G ↦
+  have h_surj : (subst F : (PadicComplexInt p)⟦X⟧ → (PadicComplexInt p)⟦X⟧).Surjective := fun G ↦
     ⟨subst (F.substInvOfIsUnit (by simp [hF₁])) G, by
       rw [subst_comp_subst_apply (.of_constantCoeff_zero' (by simp)) (.of_constantCoeff_zero' hF₀),
         subst_substInvOfIsUnit_left F hF₀, X_subst]⟩
@@ -253,7 +254,7 @@ noncomputable def integralSeriesRing : Subring ℂ_[p]⟦X⟧ :=
 
 /-- The elements of `𝔬[[y]]` are the series `g(y)` with `g` integral. -/
 lemma mem_integralSeriesRing {f : ℂ_[p]⟦X⟧} : f ∈ C.integralSeriesRing ↔
-    ∃ g : (valRingCp p)⟦X⟧, f = subst (taylorVia ιₚ C.translatedY) (seriesToCp g) := by
+    ∃ g : (PadicComplexInt p)⟦X⟧, f = subst (taylorVia ιₚ C.translatedY) (seriesToCp g) := by
   simp [integralSeriesRing, eq_comm, coe_substAlgHom]
 
 /-- The Taylor series of `y = C.translatedY` in `ℂ_[p]⟦X⟧` begins with `X` and generates
@@ -269,11 +270,11 @@ variable [PrimeSevenModEight d]
 omit [PadicPlace p] in
 /-- For `a` in the valuation ring `𝔬` of `ℂ_[p]`, the cubic `Y³ + (1 - a X) Y - X²` over `𝔬[[X]]`
 has a root without constant term, by Hensel's lemma. -/
-lemma _root_.ThetaFunction.exists_isRoot_cubic_constantCoeff_eq_zero (a : valRingCp p) :
-    ∃ y : (valRingCp p)⟦X⟧,
-      (⟨1, 0, 1 - .C a * X, -X * X⟩ : Cubic (valRingCp p)⟦X⟧).toPoly.IsRoot y ∧
+lemma _root_.ThetaFunction.exists_isRoot_cubic_constantCoeff_eq_zero (a : PadicComplexInt p) :
+    ∃ y : (PadicComplexInt p)⟦X⟧,
+      (⟨1, 0, 1 - .C a * X, -X * X⟩ : Cubic (PadicComplexInt p)⟦X⟧).toPoly.IsRoot y ∧
       constantCoeff y = 0 := by
-  set F : Cubic (valRingCp p)⟦X⟧ := ⟨1, 0, 1 - .C a * X, -X * X⟩ with hF
+  set F : Cubic (PadicComplexInt p)⟦X⟧ := ⟨1, 0, 1 - .C a * X, -X * X⟩ with hF
   have h_approx : F.toPoly.eval 0 ∈ Ideal.span {X} := by
     simp [hF, Cubic.toPoly, Ideal.mem_span_singleton]
   have h_simple : IsUnit (Ideal.Quotient.mk (Ideal.span {X}) (F.toPoly.derivative.eval 0)) := by
@@ -294,15 +295,15 @@ lemma taylorVia_translatedX_mem_integralSeriesRing :
   -- The equation of the curve says that `x` is a root of `Y³ + (1 - a₁ y) Y - y²`. The cubic
   -- `Y³ + (1 - a₁ X) Y - X²` has a root `r` in `X 𝔬[[X]]`, and `r(y)` is the same root: over a
   -- local ring two roots that are congruent and simple modulo the maximal ideal agree.
-  let a₁ : valRingCp p := ⟨ιₚ C.a₁, C.norm_a₁_le_one⟩
-  let F : Cubic (valRingCp p)⟦X⟧ := ⟨1, 0, 1 - PowerSeries.C a₁ * X, -X * X⟩
+  let a₁ : PadicComplexInt p := ⟨ιₚ C.a₁, PadicComplexInt.mem_iff_norm_le_one.mpr C.norm_a₁_le_one⟩
+  let F : Cubic (PadicComplexInt p)⟦X⟧ := ⟨1, 0, 1 - PowerSeries.C a₁ * X, -X * X⟩
   obtain ⟨r, hr_root : F.toPoly.IsRoot r, hr₀⟩ := exists_isRoot_cubic_constantCoeff_eq_zero a₁
   set y : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedY with hy
   set x : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedX with hx
   have hy₀ : constantCoeff y = 0 := by simp [hy]
   have hy_subst : HasSubst y := .of_constantCoeff_zero' hy₀
-  let Φ : (valRingCp p)⟦X⟧ →+* ℂ_[p]⟦X⟧ := (substAlgHom hy_subst).toRingHom.comp seriesToCp
-  have hΦ (g : (valRingCp p)⟦X⟧) : Φ g = subst y (seriesToCp g) := by simp [Φ, coe_substAlgHom]
+  let Φ : (PadicComplexInt p)⟦X⟧ →+* ℂ_[p]⟦X⟧ := (substAlgHom hy_subst).toRingHom.comp seriesToCp
+  have hΦ (g : (PadicComplexInt p)⟦X⟧) : Φ g = subst y (seriesToCp g) := by simp [Φ, coe_substAlgHom]
   have hΦr₀ : constantCoeff (Φ r) = 0 := by simp [hΦ, hy₀, constantCoeff_seriesToCp, hr₀]
   have h_map : F.toPoly.map Φ =
       Polynomial.X ^ 3 + Polynomial.C (1 - PowerSeries.C (ιₚ C.a₁) * y) * Polynomial.X -
@@ -361,8 +362,8 @@ namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime] {m r n : ℕ} {f T : ℂ_[p]⟦X⟧}
 
-lemma seriesToCp_injective : Function.Injective (seriesToCp : (valRingCp p)⟦X⟧ → ℂ_[p]⟦X⟧) :=
-  map_injective (valRingCp p).subtype Subtype.coe_injective
+lemma seriesToCp_injective : Function.Injective (seriesToCp : (PadicComplexInt p)⟦X⟧ → ℂ_[p]⟦X⟧) :=
+  map_injective (PadicComplexInt p).subtype Subtype.coe_injective
 
 /-- The part of `f` in degrees `≡ r` mod `m`. -/
 noncomputable def congruencePart (m r : ℕ) (f : ℂ_[p]⟦X⟧) : ℂ_[p]⟦X⟧ :=
@@ -441,9 +442,9 @@ lemma IsSeriesGenerator.subst_injective {T : ℂ_[p]⟦X⟧} {B : Subring ℂ_[p
 variable (p) in
 /-- The ring of the power series whose coefficients in degrees below `n` are integral. -/
 def integralBelow (n : ℕ) : Subring ℂ_[p]⟦X⟧ where
-  carrier := {f : ℂ_[p]⟦X⟧ | ∀ k < n, coeff k f ∈ valRingCp p}
+  carrier := {f : ℂ_[p]⟦X⟧ | ∀ k < n, coeff k f ∈ PadicComplexInt p}
   zero_mem' k _ := by simp
-  one_mem' k _ := by simp [coeff_one, apply_ite (· ∈ valRingCp p)]
+  one_mem' k _ := by simp [coeff_one, apply_ite (· ∈ PadicComplexInt p)]
   add_mem' hf hg k hk := by simpa using add_mem (hf k hk) (hg k hk)
   neg_mem' hf k hk := by simpa using hf k hk
   mul_mem' hf hg k hk := by
@@ -452,7 +453,9 @@ def integralBelow (n : ℕ) : Subring ℂ_[p]⟦X⟧ where
     rw [HasAntidiagonal.mem_antidiagonal] at hij
     exact mul_mem (hf i (by omega)) (hg j (by omega))
 
-lemma mem_integralBelow : f ∈ integralBelow p n ↔ ∀ k < n, ‖coeff k f‖ ≤ 1 := Iff.rfl
+lemma mem_integralBelow : f ∈ integralBelow p n ↔ ∀ k < n, ‖coeff k f‖ ≤ 1 := by
+  change (∀ k < n, coeff k f ∈ PadicComplexInt p) ↔ _
+  simp only [PadicComplexInt.mem_iff_norm_le_one]
 
 lemma X_mul_mem_integralBelow : X * f ∈ integralBelow p (n + 1) ↔ f ∈ integralBelow p n := by
   rw [mem_integralBelow, Nat.forall_lt_succ_left]
@@ -462,10 +465,10 @@ lemma X_mul_mem_integralBelow : X * f ∈ integralBelow p (n + 1) ↔ f ∈ inte
 norm at most one and `g` is a series over the valuation ring of `ℂ_[p]`, then the coefficients of
 `g(T)` in degrees below `n` have norm at most one. -/
 lemma subst_seriesToCp_mem_integralBelow (hT₀ : constantCoeff T = 0) (hT : T ∈ integralBelow p n)
-    (g : (valRingCp p)⟦X⟧) : subst T (seriesToCp g) ∈ integralBelow p n := by
+    (g : (PadicComplexInt p)⟦X⟧) : subst T (seriesToCp g) ∈ integralBelow p n := by
   intro k hk
   rw [coeff_subst' (.of_constantCoeff_zero' hT₀)]
-  exact finsum_induction (· ∈ valRingCp p) (zero_mem _) (fun _ _ ↦ add_mem)
+  exact finsum_induction (· ∈ PadicComplexInt p) (zero_mem _) (fun _ _ ↦ add_mem)
     fun i ↦ mul_mem (SetLike.coe_mem (coeff i g)) (pow_mem hT i k hk)
 
 lemma integralBelow_anti {k n : ℕ} (hkn : k ≤ n) : integralBelow p n ≤ integralBelow p k :=
@@ -481,12 +484,12 @@ lemma norm_pow_sub_one_eq_one {π : ℂ_[p]} (hπ : ‖π‖ < 1) {n : ℕ} (hn 
 `seriesToCp` maps to `ℂ_[p]⟦X⟧`. A series `Y = z + ⋯` with `Y(π z) = π G(Y)` has coefficients in
 the valuation ring, that is, lies in the range of `seriesToCp`. -/
 lemma mem_range_seriesToCp_of_rescale_eq {π : ℂ_[p]} (hπ₀ : π ≠ 0) (hπ : ‖π‖ < 1) {Y : ℂ_[p]⟦X⟧}
-    (hY₀ : constantCoeff Y = 0) (hY₁ : coeff 1 Y = 1) {G : (valRingCp p)⟦X⟧} (hG : X ^ 2 ∣ G - X)
+    (hY₀ : constantCoeff Y = 0) (hY₁ : coeff 1 Y = 1) {G : (PadicComplexInt p)⟦X⟧} (hG : X ^ 2 ∣ G - X)
     (h_rescale : rescale π Y = π • subst Y (seriesToCp G)) : Y ∈ seriesToCp.range := by
   -- Induction on the degree: with `G = X + X ^ 2 H`, the equation in degree `n` expresses
   -- `(π ^ (n - 1) - 1) coeff n Y` by coefficients of lower degree, and `π ^ (n - 1) - 1` is a
   -- unit for `n ≥ 2`.
-  obtain ⟨H : (valRingCp p)⟦X⟧, hH : G - X = X ^ 2 * H⟩ := hG
+  obtain ⟨H : (PadicComplexInt p)⟦X⟧, hH : G - X = X ^ 2 * H⟩ := hG
   obtain ⟨Y₁ : ℂ_[p]⟦X⟧, hY : Y = X * Y₁⟩ := X_dvd_iff.2 hY₀
   have hY_subst : HasSubst Y := .of_constantCoeff_zero' hY₀
   set R : ℂ_[p]⟦X⟧ := X * (X * (Y₁ ^ 2 * subst Y (seriesToCp H))) with hR
@@ -520,8 +523,8 @@ lemma mem_range_seriesToCp_of_rescale_eq {π : ℂ_[p]} (hπ₀ : π ≠ 0) (hπ
 
 -- Define the remainder coefficient by coefficient.
 /-- Integral remainder of the rescaled series beyond degree `1 + m`. -/
-noncomputable def rescaleRemainder (m : ℕ) (π : valRingCp p) (g : (valRingCp p)⟦X⟧)
-    (b₁ : (valRingCp p)ˣ) : (valRingCp p)⟦X⟧ :=
+noncomputable def rescaleRemainder (m : ℕ) (π : PadicComplexInt p) (g : (PadicComplexInt p)⟦X⟧)
+    (b₁ : (PadicComplexInt p)ˣ) : (PadicComplexInt p)⟦X⟧ :=
   mk fun n : ℕ ↦ if 1 + m < n then
     coeff n g * (-b₁⁻¹) ^ ((n - 1) / m) * π ^ ((n - 1) / m - 2) else 0
 
@@ -529,10 +532,10 @@ noncomputable def rescaleRemainder (m : ℕ) (π : valRingCp p) (g : (valRingCp 
 `g = π z + b₁ z ^ (1 + m) + ∑_{i ≥ 2} bᵢ z ^ (1 + i m)` have coefficients in `𝔬`, with `b₁` a unit,
 and let `ϖ ^ m = -π / b₁`. Then `g(ϖ z) = ϖ π (z - z ^ (1 + m) + π E)` for an integral series `E`
 of order at least two. -/
-lemma rescaleRemainder_spec {m : ℕ} (hm : m ≠ 0) {π : valRingCp p} (hπ₀ : π ≠ 0)
-    {g : (valRingCp p)⟦X⟧} (h_degree : ∀ n : ℕ, coeff n g ≠ 0 → ∃ i : ℕ, n = 1 + i * m)
-    (hg₁ : coeff 1 g = π) {b₁ : (valRingCp p)ˣ} (hb₁ : coeff (1 + m) g = b₁) {ϖ : ℂ_[p]}
-    (hϖ : ϖ ^ m = (π * -b₁⁻¹ : valRingCp p)) :
+lemma rescaleRemainder_spec {m : ℕ} (hm : m ≠ 0) {π : PadicComplexInt p} (hπ₀ : π ≠ 0)
+    {g : (PadicComplexInt p)⟦X⟧} (h_degree : ∀ n : ℕ, coeff n g ≠ 0 → ∃ i : ℕ, n = 1 + i * m)
+    (hg₁ : coeff 1 g = π) {b₁ : (PadicComplexInt p)ˣ} (hb₁ : coeff (1 + m) g = b₁) {ϖ : ℂ_[p]}
+    (hϖ : ϖ ^ m = (π * -b₁⁻¹ : PadicComplexInt p)) :
     X ^ 2 ∣ rescaleRemainder m π g b₁ ∧
       rescale ϖ (seriesToCp g) = (ϖ * π) •
         seriesToCp (X - X ^ (1 + m) + C π * rescaleRemainder m π g b₁) := by
@@ -543,10 +546,10 @@ lemma rescaleRemainder_spec {m : ℕ} (hm : m ≠ 0) {π : valRingCp p} (hπ₀ 
     ext fun n ↦ ?_⟩
   -- In degree `n` the identity is an equation in `ℂ_[p]` between elements of `𝔬`.
   suffices h_coeff : ϖ ^ n * coeff n g = ϖ * π * ((if n = 1 then 1 else 0) -
-      (if n = 1 + m then 1 else 0) + (π * coeff n E : valRingCp p)) by
+      (if n = 1 + m then 1 else 0) + (π * coeff n E : PadicComplexInt p)) by
     simp only [coeff_rescale, coeff_smul, coeff_seriesToCp, map_add, map_sub, coeff_X, coeff_X_pow,
       coeff_C_mul, smul_eq_mul]
-    simpa [apply_ite (Subtype.val : valRingCp p → ℂ_[p])] using h_coeff
+    simpa [apply_ite (Subtype.val : PadicComplexInt p → ℂ_[p])] using h_coeff
   simp only [E, rescaleRemainder, coeff_mk]
   by_cases hn : coeff n g = 0
   · have hn₁ : n ≠ 1 := fun h ↦ hπ₀ (by rw [← hg₁, ← h, hn])
@@ -558,7 +561,7 @@ lemma rescaleRemainder_spec {m : ℕ} (hm : m ≠ 0) {π : valRingCp p} (hπ₀ 
   · -- Degree one.
     simp [hg₁, hm]
   · -- Degree `1 + m`.
-    have h_inv : ((b₁⁻¹ : (valRingCp p)ˣ) : ℂ_[p]) * b₁ = 1 := mod_cast b₁.inv_mul
+    have h_inv : ((b₁⁻¹ : (PadicComplexInt p)ˣ) : ℂ_[p]) * b₁ = 1 := mod_cast b₁.inv_mul
     simp [hb₁, hm, mul_assoc, h_inv]
   · -- Degree `1 + (i + 2) m`, the only degrees in which `E` can be nonzero.
     have h_lt : 1 + m < 1 + (i + 1 + 1) * m := by nlinarith [hm.bot_lt]
@@ -590,8 +593,8 @@ lemma C_dvd_sub_pow_sub_X_of_rescale_eq {R : Type*} [CommRing R] [IsDomain R] {�
 
 /-- Let `0 < |π| < 1`, `q > 1` and let `E` be integral of order at least two. A series `Y = z + ⋯`
 with `Y(π z) / π = Y - Y ^ q + π E(Y)` is integral. -/
-lemma mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow {π : valRingCp p} (hπ₀ : π ≠ 0)
-    (hπ : ‖(π : ℂ_[p])‖ < 1) {q : ℕ} (hq : 1 < q) {E : (valRingCp p)⟦X⟧} (hE : X ^ 2 ∣ E)
+lemma mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow {π : PadicComplexInt p} (hπ₀ : π ≠ 0)
+    (hπ : ‖(π : ℂ_[p])‖ < 1) {q : ℕ} (hq : 1 < q) {E : (PadicComplexInt p)⟦X⟧} (hE : X ^ 2 ∣ E)
     {Y : ℂ_[p]⟦X⟧} (hY₀ : constantCoeff Y = 0) (hY₁ : coeff 1 Y = 1)
     (h_rescale : rescale (π : ℂ_[p]) Y = (π : ℂ_[p]) • subst Y (seriesToCp (X - X ^ q + C π * E))) :
     Y ∈ seriesToCp.range := by
@@ -602,8 +605,8 @@ lemma mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow {π : valRingCp p} (hπ₀ 
 
 /-- Read a series known to have integral coefficients over the valuation ring. -/
 noncomputable def integralCoefficients {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧)
-    (hf : f ∈ seriesToCp.range) : (valRingCp p)⟦X⟧ :=
-  PowerSeries.mk fun n ↦ ⟨coeff n f, mem_range_seriesToCp.1 hf n⟩
+    (hf : f ∈ seriesToCp.range) : (PadicComplexInt p)⟦X⟧ :=
+  PowerSeries.mk fun n ↦ ⟨coeff n f, PadicComplexInt.mem_iff_norm_le_one.mpr (mem_range_seriesToCp.1 hf n)⟩
 
 lemma integralCoefficients_spec {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧) (hf : f ∈ seriesToCp.range) :
     seriesToCp (integralCoefficients f hf) = f := by
@@ -613,8 +616,8 @@ lemma integralCoefficients_spec {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧) (h
 /-- Let `0 < |π| < 1`, `q > 1` and let `E` be integral of order at least two. A series `Y = z + ⋯`
 with `Y(π z) / π = Y - Y ^ q + π E(Y)` comes from an integral series `S`, and `S - S ^ q ≡ z`
 modulo `π`. -/
-lemma C_dvd_integralCoefficients_sub_pow_sub_X {π : valRingCp p} (hπ₀ : π ≠ 0) (hπ : ‖(π : ℂ_[p])‖ < 1)
-    {q : ℕ} (hq : 1 < q) {E : (valRingCp p)⟦X⟧} (hE : X ^ 2 ∣ E) {Y : ℂ_[p]⟦X⟧}
+lemma C_dvd_integralCoefficients_sub_pow_sub_X {π : PadicComplexInt p} (hπ₀ : π ≠ 0) (hπ : ‖(π : ℂ_[p])‖ < 1)
+    {q : ℕ} (hq : 1 < q) {E : (PadicComplexInt p)⟦X⟧} (hE : X ^ 2 ∣ E) {Y : ℂ_[p]⟦X⟧}
     (hY₀ : constantCoeff Y = 0) (hY₁ : coeff 1 Y = 1)
     (h_rescale : rescale (π : ℂ_[p]) Y = (π : ℂ_[p]) • subst Y (seriesToCp (X - X ^ q + C π * E))) :
     let S := integralCoefficients Y

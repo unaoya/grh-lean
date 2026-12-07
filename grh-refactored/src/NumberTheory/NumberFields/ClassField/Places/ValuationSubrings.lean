@@ -1,6 +1,8 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 public import NumberTheory.NumberFields.ClassField.Places.ProfiniteGalois
 public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 public import Foundations.LinearAlgebra.General.Topology

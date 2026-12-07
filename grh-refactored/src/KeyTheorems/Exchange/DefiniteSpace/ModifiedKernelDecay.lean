@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.Weil.DualPair.KernelDecay
 public import AutomorphicTheory.Weil.DualPair.KernelLaws
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Rapid decay and integration of the modified kernel

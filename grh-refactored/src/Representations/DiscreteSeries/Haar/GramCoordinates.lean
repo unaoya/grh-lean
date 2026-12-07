@@ -52,8 +52,14 @@ def joinCols (e : n₁ ⊕ n₂ ≃ n) : (Matrix ι n₁ ℂ × Matrix ι n₂ �
 
 /-- Joining two groups of columns is continuous. -/
 @[fun_prop]
-theorem continuous_joinCols [Fintype ι] [Fintype n₁] [Fintype n₂] (e : n₁ ⊕ n₂ ≃ n) :
-    Continuous (joinCols (ι := ι) e) := (joinCols e).continuous_of_finiteDimensional
+theorem continuous_joinCols (e : n₁ ⊕ n₂ ≃ n) : Continuous (joinCols (ι := ι) e) := by
+  refine continuous_matrix fun i j ↦ ?_
+  change Continuous fun p : Matrix ι n₁ ℂ × Matrix ι n₂ ℂ ↦ fromCols p.1 p.2 i (e.symm j)
+  cases e.symm j with
+  | inl j =>
+    exact (continuous_fst : Continuous (Prod.fst : Matrix ι n₁ ℂ × Matrix ι n₂ ℂ → _)).matrix_elem i j
+  | inr j =>
+    exact (continuous_snd : Continuous (Prod.snd : Matrix ι n₁ ℂ × Matrix ι n₂ ℂ → _)).matrix_elem i j
 
 /-- Joining two groups of complex columns (`joinCols`) preserves Lebesgue measure. -/
 theorem measurePreserving_joinCols [Fintype ι] [Fintype n] [Fintype n₁] [Fintype n₂]
@@ -115,7 +121,7 @@ theorem joinCol_inr (e : n₁ ⊕ Unit ≃ n) (p : Matrix ι n₁ ℂ × (ι →
     joinCol e p i (e (.inr ())) = p.2 i := by simp [joinCol, joinCols]
 
 @[fun_prop]
-theorem continuous_joinCol [Fintype ι] [Fintype n₁] (e : n₁ ⊕ Unit ≃ n) :
+theorem continuous_joinCol (e : n₁ ⊕ Unit ≃ n) :
     Continuous (joinCol (ι := ι) e) := (continuous_joinCols e).comp (by fun_prop)
 
 /-- Adjoining a complex vector as a further column (`joinCol`) preserves Lebesgue measure. -/
@@ -144,8 +150,9 @@ theorem volume_eq_dirac_of_isEmpty [Fintype ι] [Fintype n] {R : Type} [MeasureS
   exact (pi_univ _).trans (Finset.prod_eq_one fun _ _ ↦ pi_empty_univ _)
 
 /-- The conjugate transpose preserves Lebesgue measure on complex matrices. -/
-theorem measurePreserving_conjTranspose [Fintype ι] [Fintype n] [DecidableEq ι] [DecidableEq n] :
+theorem measurePreserving_conjTranspose [Fintype ι] [Fintype n] :
     MeasurePreserving fun b : Matrix ι n ℂ ↦ bᴴ := by
+  classical
   have h_norm (b : Matrix ι n ℂ) :
       ∑ a : n, ∑ i : ι, ‖bᴴ a i‖ ^ 2 = ∑ i : ι, ∑ a : n, ‖b i a‖ ^ 2 := by
     simpa using Finset.sum_comm
@@ -159,12 +166,16 @@ variable [Fintype ι] [DecidableEq n]
 
 /-! ### Measurability and linear changes of variables -/
 
+omit [Fintype ι] [DecidableEq n] in
 /-- The product of two measurable families of complex matrices is measurable. -/
 @[fun_prop]
-theorem _root_.Measurable.matrix_mul [Fintype n] {X : Type} [MeasurableSpace X] [Fintype n₁]
+theorem _root_.Measurable.matrix_mul {X : Type} [MeasurableSpace X] [Fintype n₁]
     {A : X → Matrix ι n₁ ℂ} {B : X → Matrix n₁ n ℂ} (hA : Measurable A) (hB : Measurable B) :
-    Measurable fun x : X ↦ A x * B x :=
-  (continuous_fst.matrix_mul continuous_snd).measurable.comp (hA.prodMk hB)
+    Measurable fun x : X ↦ A x * B x := by
+  refine Measurable.of_eval fun i ↦ Measurable.of_eval fun j ↦ ?_
+  simp only [Matrix.mul_apply]
+  exact Finset.measurable_sum _ fun k _ ↦
+    ((hA.eval (a := i)).eval (a := k)).mul ((hB.eval (a := k)).eval (a := j))
 
 @[fun_prop]
 theorem measurable_matrix_det [Fintype n] : Measurable fun Z : Matrix n n ℂ ↦ Z.det :=
@@ -229,14 +240,26 @@ theorem hermOfReal_gramCoords {J : Matrix ι ι ℂ} (hJ : J.IsHermitian) (Y : M
     simp [conjTranspose_smul, hJ.eq, Matrix.mul_assoc]
   simp [hermOfReal, gramCoords, skewOfReal_skewCoords h_skew, smul_smul]
 
-@[fun_prop]
-theorem continuous_gramCoords [Fintype n] (J : Matrix ι ι ℂ) :
-    Continuous (gramCoords J : Matrix ι n ℂ → Matrix n n ℝ) :=
-  skewCoords.continuous_of_finiteDimensional.comp (by fun_prop)
+/-- Taking the real coordinates of a complex matrix is continuous in the entrywise topology. -/
+theorem _root_.MatrixAlgebra.continuous_skewCoords :
+    Continuous (skewCoords : Matrix n n ℂ → Matrix n n ℝ) := by
+  refine continuous_matrix fun i j ↦ ?_
+  change Continuous fun x : Matrix n n ℂ ↦
+    ((x i j).re + (x i j).im) / (if i = j then 1 else Real.sqrt 2)
+  exact ((continuous_re.comp (continuous_id.matrix_elem i j)).add
+    (continuous_im.comp (continuous_id.matrix_elem i j))).div_const _
 
 @[fun_prop]
-theorem continuous_hermOfReal [Fintype n] : Continuous (hermOfReal : Matrix n n ℝ → Matrix n n ℂ) :=
-  skewOfReal.continuous_of_finiteDimensional.const_smul (-I)
+theorem continuous_gramCoords (J : Matrix ι ι ℂ) :
+    Continuous (gramCoords J : Matrix ι n ℂ → Matrix n n ℝ) :=
+  continuous_skewCoords.comp (by fun_prop)
+
+@[fun_prop]
+theorem continuous_hermOfReal : Continuous (hermOfReal : Matrix n n ℝ → Matrix n n ℂ) := by
+  refine continuous_matrix fun i j ↦ ?_
+  simp only [hermOfReal, Matrix.smul_apply, smul_eq_mul, skewOfReal, LinearMap.coe_mk,
+    AddHom.coe_mk, Matrix.of_apply]
+  fun_prop
 
 /-- In the real coordinates `t` of hermitian matrices `T = hermOfReal t` of size `n`, the congruence
 `T ↦ Cᴴ T C` has the Jacobian `|det C| ^ (2 n)`. -/
@@ -393,13 +416,13 @@ theorem lintegral_eq_skewOfReal_add_hermOfReal {K : Matrix n n ℂ → ℝ≥0�
 /-- A hermitian matrix of size `n₁ + n₂` is given by its two diagonal blocks, which are hermitian,
 and by one block off the diagonal. In the real coordinates `t`, for which the matrix itself is
 `hermOfReal t`, this change of variables preserves volume. -/
-theorem exists_measurePreserving_hermBlocks [Fintype n₁] [Fintype n₂] [DecidableEq n₁]
-    [DecidableEq n₂] (e : n₁ ⊕ n₂ ≃ n) :
+theorem exists_measurePreserving_hermBlocks [Fintype n₁] [Fintype n₂] (e : n₁ ⊕ n₂ ≃ n) :
     ∃ φ : Matrix n n ℝ ≃ₜ Matrix n₁ n₁ ℝ × Matrix n₁ n₂ ℂ × Matrix n₂ n₂ ℝ,
       MeasurePreserving φ ∧
       ∀ t : Matrix n n ℝ, φ t = (t.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl),
         (hermOfReal t).submatrix (e ∘ Sum.inl) (e ∘ Sum.inr),
         t.submatrix (e ∘ Sum.inr) (e ∘ Sum.inr)) := by
+  classical
   -- The map is a linear isometry between Euclidean spaces of the same dimension.
   let f : Matrix n n ℝ →ₗ[ℝ] Matrix n₁ n₁ ℝ × Matrix n₁ n₂ ℂ × Matrix n₂ n₂ ℝ :=
     { toFun t := (t.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl),
@@ -437,8 +460,7 @@ end Hermitian
 /-- A hermitian matrix `hermOfReal t` of size `n₁ + 1`, with the extra index placed by `e`, is given
 by a hermitian block of size `n₁`, by the rest of the column at the extra index and by the real
 diagonal entry there. In the real coordinates `t` this change of variables preserves volume. -/
-theorem exists_measurePreserving_hermCorner [Fintype n] [Fintype n₁] [DecidableEq n]
-    [DecidableEq n₁] (e : n₁ ⊕ Unit ≃ n) :
+theorem exists_measurePreserving_hermCorner [Fintype n] [Fintype n₁] [DecidableEq n] (e : n₁ ⊕ Unit ≃ n) :
     ∃ φ : Matrix n n ℝ ≃ₜ Matrix n₁ n₁ ℝ × (n₁ → ℂ) × ℝ,
       MeasurePreserving φ ∧
       ∀ t : Matrix n n ℝ, φ t = (t.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl),

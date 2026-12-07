@@ -13,7 +13,7 @@ level of `b` when `a ∣ b` and that principal level is contained in `J`.
 Source: undetermined.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

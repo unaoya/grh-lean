@@ -3,6 +3,9 @@ module
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TestFunction
 public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Representations.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Green.HallAlgebra
+public import Representations.FiniteGL.Green.HallBlockAverages
+public import Representations.FiniteGL.Green.HallFrobeniusReciprocity
 
 /-!
 # An irreducible label in a tuple gives a cuspidal test function
@@ -174,11 +177,12 @@ lemma coe_mem_levelOf_bot {k : stdLevel E n} :
     k.1 ∈ levelOf w ⊥ ↔ stdLevel.reduceFamily w k = 1 := by
   rw [mem_levelOf, exists_prop_of_true k.2, Subgroup.mem_bot]
 
+omit [Fintype ι] in
 /-- For places `w i`, none conjugate to another or to itself, lift an element `a` of the group
 algebra of their finite groups by `liftResidue` and convolve it with the indicator of `levelOf w ⊥`.
 On the maximal compact subgroup, this test function is the coefficient function of `a`, composed
 with reduction. -/
-lemma convIndicator_mapDomain_liftResidue [hw : IsConjApart w]
+lemma convIndicator_mapDomain_liftResidue [Finite ι] [hw : IsConjApart w]
     {hK_open : IsOpen (levelOf (n := n) w ⊥ : Set (Gf E n))}
     {hK_compact : IsCompact (levelOf (n := n) w ⊥ : Set (Gf E n))}
     (a : ℂ[∀ i : ι, GL n (ResField (w i))]) (k : stdLevel E n) :
@@ -196,11 +200,12 @@ lemma convIndicator_mapDomain_liftResidue [hw : IsConjApart w]
         reduceFamily_liftResidue, inv_mul_eq_one]
     simp [convIndicator_single, Finsupp.single_apply, h_iff]
 
+omit [Fintype ι] in
 /-- For places `w i`, none conjugate to another or to itself, the test function `convIndicator` of
 an element of the group algebra of their finite groups, lifted by the section `liftResidue` of
 reduction and convolved with the indicator of `levelOf w ⊥`, vanishes off the maximal compact
 subgroup `stdLevel E n`. -/
-lemma convIndicator_mapDomain_liftResidue_of_notMem [hw : IsConjApart w]
+lemma convIndicator_mapDomain_liftResidue_of_notMem [Finite ι] [hw : IsConjApart w]
     {hK_open : IsOpen (levelOf (n := n) w ⊥ : Set (Gf E n))}
     {hK_compact : IsCompact (levelOf (n := n) w ⊥ : Set (Gf E n))}
     (a : ℂ[∀ i : ι, GL n (ResField (w i))]) {g : Gf E n} (hg : g ∉ stdLevel E n) :

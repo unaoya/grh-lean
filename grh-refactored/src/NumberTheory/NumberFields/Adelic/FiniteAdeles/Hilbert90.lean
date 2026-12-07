@@ -1,6 +1,9 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 public import NumberTheory.NumberFields.General.Groups.TameHilbert90
 
 open Analysis MatrixAlgebra NumberFields

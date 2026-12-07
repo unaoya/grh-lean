@@ -1,5 +1,7 @@
 module
 
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleIdempotents
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleMaps
 public import Representations.UnitaryGroups.Adelic.Unitary.Defs
 public import Foundations.Analysis.Adelic.QuotientMeasure.PeriodicFourier
 public import NumberTheory.NumberFields.General.NumberTheory.EmbeddingsAndDifferent

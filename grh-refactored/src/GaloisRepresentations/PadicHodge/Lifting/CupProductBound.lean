@@ -1,5 +1,7 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.CrystallineDivisibility
+public import GaloisRepresentations.PadicHodge.Kisin.KisinExponentDivisibility
 public import GaloisRepresentations.PadicHodge.Lifting.ScaledCupPairing
 
 /-!

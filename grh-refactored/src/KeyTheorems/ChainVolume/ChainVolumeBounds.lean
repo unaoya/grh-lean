@@ -19,8 +19,8 @@ public import Foundations.LinearAlgebra.General.Groups.FiniteProductCancellation
 # Bounds for the normalized reciprocal of the chain volume
 
 At a lower critical point, the ratio can be read from the original character
-and the power of the twist for that stage. The combined logarithmic bound
-sums the archimedean allowance and the primewise bounds for the reciprocal.
+and the power of the twist for that stage. At the trivial twist, the comparison
+operator and Hecke factors bound the archimedean reciprocal.
 -/
 
 open AutomorphicForm ClassField CyclotomicTower NumberFields ProductFormula Weil
@@ -66,29 +66,6 @@ end ClassField
 namespace ThetaLift
 
 open Finset
-
-/-- Combine the archimedean and finite reciprocal bounds. The jet sum and the
-weighted prime sum enter the result through their difference. -/
-lemma chainReciprocalLogBound_add_sum_le_of_component_bounds
-    {I : Type*} (s : Finset I) (dim rank degree lifts t : ℕ)
-    (comparison baseHecke jet : ℝ) (projection pairing ratio primeSumLog : I → ℝ)
-    {P B R S : ℝ}
-    (h_projection : ∑ i ∈ s, projection i ≤ P)
-    (h_pairing : ∑ i ∈ s, pairing i ≤ B)
-    (h_ratio : ∑ i ∈ s, ratio i ≤ R)
-    (h_primeSum : 2 * ∑ i ∈ s, primeSumLog i ≤ S) :
-    chainReciprocalArchLogBound lifts dim comparison (degree * (baseHecke - jet)) +
-      ∑ i ∈ s, chainReciprocalLocalLogBound dim lifts t (ratio i)
-        (liftReciprocalLocalLogBound dim rank degree lifts (projection i) (pairing i) (ratio i) (primeSumLog i)) ≤
-    dim * (lifts * ((comparison + rank * P) + (10 * lifts * R + degree * (baseHecke + B + 2 * R))) +
-      chainRatioScalarLogBound lifts t R - lifts * degree * (jet - S)) := by
-  calc
-    _ ≤ chainReciprocalArchLogBound lifts dim comparison (degree * (baseHecke - jet)) +
-          (dim * (lifts.choose 2 * (t * R)) +
-            lifts * (dim * (rank * P + degree * (B + 2 * R + S) + 10 * lifts * R))) :=
-      add_le_add (le_refl _) (sum_chainReciprocalLocalLogBound_le s dim rank degree lifts t
-        projection pairing ratio primeSumLog h_projection h_pairing h_ratio h_primeSum)
-    _ = _ := by unfold chainReciprocalArchLogBound chainRatioScalarLogBound; ring
 
 open Module LinearMap in
 /-- At the trivial twist, a comparison operator on a space spanned by lifted
@@ -151,27 +128,22 @@ lemma norm_map_prod_normalizedLiftVolumeReciprocal_one_le
     (h_span : ∀ j, (u j).range ≤ Submodule.span ℂ {y | y ∈ ((O j).groupAlgAction (e₀ j)).range ∧
       ∃ z : FinPlace E → ℕ → ℂ, (O j).HasLiftHeckePolynomial y z})
     (h_orth : ∀ j (z : (u j).range), (O j).IsOrthogonalToFalseLifts (e₀ j) (u j).rangeᗮ (T j z))
-    {comparison : ℝ} (h_norm : ∀ j (z : (u j).range),
-      (T j z).normSqAt σ ≤ Real.exp comparison ^ 2 * z.1.normSqAt σ)
+    {comparison : I → ℝ} (h_norm : ∀ j (z : (u j).range),
+      (T j z).normSqAt σ ≤ Real.exp (comparison j) ^ 2 * z.1.normSqAt σ)
     {a : I → A → ℝ} {heckeLog : ℝ} (h_main : ∀ j i, ‖σ ((H j).main i)‖ ≤ Real.exp (a j i))
     (h_sum : ∀ j, 2 * ∑ i, a j i ≤ heckeLog)
     (h_lower : ∀ j, ∀ i ∈ (H j).lower, ((H j).pair i).1⁻¹.L M ((H j).pair i).2 ≠ 0) :
     ‖σ (∏ j, normalizedLiftVolumeReciprocal (u j) (T j) 1 M ∅ (H j))‖ ≤
-      Real.exp (chainReciprocalArchLogBound (Fintype.card I) dim comparison heckeLog) := by
-  let b : ℝ := dim * (comparison + heckeLog)
+      Real.exp (∑ j : I, (dim : ℝ) * (comparison j + heckeLog)) := by
   have h_bound (j : I) :
-      ‖σ (normalizedLiftVolumeReciprocal (u j) (T j) 1 M ∅ (H j))‖ ≤ Real.exp b := by
+      ‖σ (normalizedLiftVolumeReciprocal (u j) (T j) 1 M ∅ (H j))‖ ≤ Real.exp ((dim : ℝ) * (comparison j + heckeLog)) := by
     have h_stage := norm_map_normalizedLiftVolumeReciprocal_one_le σ (O j) (u j) (T j)
       M (H j) (he j) (h_inj j) (h_span j) (h_orth j) (h_norm j) (h_main j) (h_lower j)
     rw [h_dim j] at h_stage
     exact h_stage.trans (Real.exp_le_exp.2
-      (mul_le_mul_of_nonneg_left (add_le_add (le_refl comparison) (h_sum j)) (Nat.cast_nonneg dim)))
-  rw [map_prod, norm_prod]
-  calc
-    _ ≤ ∏ _j : I, Real.exp b :=
-      prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) (fun j _ ↦ h_bound j)
-    _ = _ := by
-      rw [prod_const, card_univ, ← Real.exp_nat_mul, chainReciprocalArchLogBound]
+      (mul_le_mul_of_nonneg_left (add_le_add (le_refl (comparison j)) (h_sum j)) (Nat.cast_nonneg dim)))
+  rw [map_prod, norm_prod, Real.exp_sum]
+  exact prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) (fun j _ ↦ h_bound j)
 
 open Module LinearMap in
 /-- The untwisted chain has nonzero reciprocal when the lifts are injective,
@@ -215,8 +187,8 @@ lemma normalizedChainVolumeReciprocal_one_ne_zero_and_norm_map_le
       ∃ a : FinPlace E → ℕ → ℂ, (O j).HasLiftHeckePolynomial z a})
     (h_orth : ∀ j (z : (lift j).range), (O j).IsOrthogonalToFalseLifts (e₀ j) (lift j).rangeᗮ (T j z))
     (h_inner : ∀ j (x : X j), x ≠ 0 → inner ℂ (lift j x) (T j (lift j x)) ≠ 0)
-    {comparison : ℝ} (h_norm : ∀ (σ : ℂ ≃+* ℂ) j (z : (lift j).range),
-      (T j z).normSqAt σ ≤ Real.exp comparison ^ 2 * z.1.normSqAt σ)
+    {comparison : ↥(Icc 1 m) → ℝ} (h_norm : ∀ (σ : ℂ ≃+* ℂ) j (z : (lift j).range),
+      (T j z).normSqAt σ ≤ Real.exp (comparison j) ^ 2 * z.1.normSqAt σ)
     {a : ↥(Icc 1 m) → A → ℝ} {heckeLog : ℝ}
     (h_main_ne : ∀ j i, (H j).main i ≠ 0)
     (h_main_norm : ∀ (σ : ℂ ≃+* ℂ) j i, ‖σ ((H j).main i)‖ ≤ Real.exp (a j i))
@@ -224,14 +196,13 @@ lemma normalizedChainVolumeReciprocal_one_ne_zero_and_norm_map_le
     (h_lower : ∀ j, ∀ i ∈ (H j).lower, ((H j).pair i).1⁻¹.L M ((H j).pair i).2 ≠ 0) :
     let F := normalizedChainVolumeReciprocal V 1 M ∅ χ t e lift T H
     F ≠ 0 ∧ ∀ σ : ℂ ≃+* ℂ, ‖σ (F)‖ ≤
-      Real.exp (chainReciprocalArchLogBound m (finrank ℂ V) comparison heckeLog) := by
+      Real.exp (∑ j : ↥(Icc 1 m), (finrank ℂ V : ℝ) * (comparison j + heckeLog)) := by
   dsimp only
   rw [normalizedChainVolumeReciprocal_eq_prod_of_factor_eq_one h_factor, attach_eq_univ]
   simp only [one_pow]
   refine ⟨prod_normalizedLiftVolumeReciprocal_one_ne_zero lift T M H h_inj h_inner h_main_ne h_lower,
     fun σ ↦ ?_⟩
-  simpa only [Fintype.card_coe, Nat.card_Icc, Nat.add_sub_cancel] using
-    norm_map_prod_normalizedLiftVolumeReciprocal_one_le σ O lift T M H he h_dim h_inj h_span h_orth
+  exact norm_map_prod_normalizedLiftVolumeReciprocal_one_le σ O lift T M H he h_dim h_inj h_span h_orth
       (h_norm σ) (h_main_norm σ) h_sum h_lower
 
 /-- The archimedean main-pair allowance before subtracting the cost of the weight jets. -/
@@ -337,11 +308,11 @@ lemma norm_padic_normalizedLiftVolumeReciprocal_le_of_clearsProjection
   obtain ⟨Λ, hΛ⟩ := h_clears
   have h_det := O.norm_padic_det_compressToRange_le u T ι.iso hΛ h_integral h_orth
   rw [finrank_range_of_inj h_inj] at h_det
-  have h_hecke := ClassField.CriticalPair.norm_padic_normalizedHeckeValueReciprocal_le
+  have h_hecke := ClassField.CriticalPair.norm_padic_scaled_heckeReciprocalProd_sq_le
     m k hm hk pairs ι ϑ hQ h_main h_lower
   have h := MatrixAlgebra.norm_map_det_compressToRange_mul_pow_le ι.iso u T _ h_det h_hecke
   rw [normalizedLiftVolumeReciprocal, LiftHeckeFactors.ofSignedCriticalPairs]
-  simpa only [ClassField.normalizedHeckeValueReciprocal, Finset.attach_eq_univ,
+  simpa only [ClassField.heckeReciprocalProd, Finset.attach_eq_univ,
     ClassField.CriticalPair.ratio] using h
 
 open Module LinearMap LevelPlaces.LevelForm _root_.Exchange in

@@ -49,9 +49,11 @@ namespace MatrixAlgebra
 
 variable {r n : Type*} [Fintype r] [Fintype n] [DecidableEq n] (ι : r ↪ n)
 
-lemma inclMatrix_mulVecLin_injective (k : Type*) [Field k] :
-    Function.Injective (inclMatrix k ι).mulVecLin :=
-  mulVec_injective_iff.2 ((linearIndependent_cols_of_isUnit isUnit_one).comp ι ι.injective)
+omit [Fintype n] in
+lemma inclMatrix_mulVecLin_injective [Finite n] (k : Type*) [Field k] :
+    Function.Injective (inclMatrix k ι).mulVecLin := by
+  let : Fintype n := Fintype.ofFinite n
+  exact mulVec_injective_iff.2 ((linearIndependent_cols_of_isUnit isUnit_one).comp ι ι.injective)
 
 /-- Complete the prescribed columns with the indicated coordinate vectors. -/
 def columnCompletionCandidate {k : Type*} [Field k] {m t : ℕ}
@@ -138,9 +140,12 @@ lemma orderedColumnCompletion_spec {k : Type*} [Field k] {m t : ℕ}
     (orderedColumnCompletion order positions h).val * inclMatrix k ι = b := by
   exact columnCompletionCandidate_spec ι order positions b _ h_pos
 
+omit [DecidableEq n] [Fintype n] [Fintype r] in
+open scoped Classical in
 /-- Complete the positions of the prescribed columns by an enumeration of the complement. -/
-lemma exists_columnCompletionPositions :
+lemma exists_columnCompletionPositions [Finite n] :
     ∃ t, ∃ positions : r ⊕ Fin t ≃ n, ∀ j, positions (.inl j) = ι j := by
+  let : Fintype n := Fintype.ofFinite n
   classical
   obtain ⟨complement⟩ := Fintype.truncEquivFin {j : n // j ∉ Set.range ι}
   let positions := (Equiv.sumCongr (Equiv.ofInjective ι ι.injective) complement.symm).trans
@@ -184,8 +189,9 @@ lemma inclMatrix_transpose_mul_self [DecidableEq r] (u : r ↪ n) :
 
 variable [Fintype r]
 
+open scoped Classical in
 /-- The transpose of `inclMatrix R u` cancels `inclMatrix R u` on the left of a product. -/
-lemma inclMatrix_transpose_mul_cancel_left [DecidableEq r] (u : r ↪ n) (A : Matrix r n' R) :
+lemma inclMatrix_transpose_mul_cancel_left (u : r ↪ n) (A : Matrix r n' R) :
     (inclMatrix R u)ᵀ * (inclMatrix R u * A) = A := by
   rw [← Matrix.mul_assoc, inclMatrix_transpose_mul_self, Matrix.one_mul]
 
@@ -244,9 +250,10 @@ lemma mem_stabilizer_col_iff {x : GL n R} :
   exact transpose_inj
 
 omit [Fintype n] in
+open scoped Classical in
 /-- A matrix T is the extension by zero of its rows indexed by u exactly when its other rows
 vanish. -/
-lemma eq_inclMatrix_mul_iff [DecidableEq r] (u : r ↪ n) :
+lemma eq_inclMatrix_mul_iff (u : r ↪ n) :
     T = inclMatrix R u * T.submatrix u id ↔ ∀ i ∉ range u, ∀ j : n', T i j = 0 := by
   -- row `i` of the product is row `i` of `T` if `i` is in the image of `u`, and zero otherwise
   rw [← ext_iff]
@@ -265,9 +272,10 @@ lemma notMem_lt_notMem_iff {α : Type*} {s : Set α} {i j : α} :
 
 attribute [local instance] Prop.linearOrder
 
+open scoped Classical in
 /-- An invertible matrix is block upper triangular, for the image of `u` as first block, exactly
 when it keeps the span of the basis vectors indexed by `u`, the columns of `inclMatrix R u`. -/
-lemma mem_parabolic_iff_mul_inclMatrix [DecidableEq r] (u : r ↪ n) {x : GL n R} :
+lemma mem_parabolic_iff_mul_inclMatrix (u : r ↪ n) {x : GL n R} :
     x ∈ parabolic (· ∉ range u) ↔
       x.val * inclMatrix R u = inclMatrix R u * ((inclMatrix R u)ᵀ * (x.val * inclMatrix R u)) := by
   have h_entry (i : n) (j : r) : (x.val * inclMatrix R u) i j = x.val i (u j) := by
@@ -353,10 +361,12 @@ lemma index_rangeParabolic_mul_card_GL [DecidableEq r] (u : r ↪ n) :
   rw [index_rangeParabolic, ← Subgroup.relIndex_mul_index h_le, Subgroup.relIndex, h_ker,
     Subgroup.index_ker, MonoidHom.range_eq_top.2 h_onto, Subgroup.card_top, mul_comm]
 
+omit [Fintype r] in
 /-- Over a field, the orbit under `GL_n` of the family of the basis vectors indexed by `u` is the
 set of all linearly independent families indexed by `r`. -/
-lemma orbit_col_inclMatrix (k : Type*) [Field k] (u : r ↪ n) :
+lemma orbit_col_inclMatrix [Finite r] (k : Type*) [Field k] (u : r ↪ n) :
     MulAction.orbit (GL n k) (inclMatrix k u).col = {s : r → n → k | LinearIndependent k s} := by
+  let : Fintype r := Fintype.ofFinite r
   have h_smul (g : GL n k) : g • (inclMatrix k u).col = (g.val * inclMatrix k u).col := rfl
   ext s
   simp only [MulAction.mem_orbit_iff, h_smul, mem_ofPred_eq]

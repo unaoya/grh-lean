@@ -52,7 +52,6 @@ open GoodTwists
 
 open Exchange
 
-open PoincareMap
 
 namespace GoodTwists
 namespace Selmer

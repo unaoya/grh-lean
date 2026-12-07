@@ -428,9 +428,10 @@ private lemma exists_eq_nat_mul_of_eval_newtonPoly_eq_zero {A : Type*} [Ring A] 
 /-- More than `card n ^ 2` linear forms `A ↦ trace (M i * A)` on the `n × n` matrices over a
 field are linearly dependent. -/
 private lemma _root_.Matrix.not_linearIndependent_trace_mul_of_card_lt {k n N : Type*} [Field k]
-    [Fintype n] [DecidableEq n] [Fintype N] (M : N → Matrix n n k)
+    [Fintype n] [Fintype N] (M : N → Matrix n n k)
     (h_card : Fintype.card n * Fintype.card n < Fintype.card N) :
     ¬LinearIndependent k fun (i : N) (A : Matrix n n k) ↦ (M i * A).trace := by
+  classical
   intro h_ind
   -- the `M i` would be independent in a space of dimension `card n * card n`
   have h_le : Fintype.card N ≤ Module.finrank k (Matrix n n k) :=

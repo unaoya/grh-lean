@@ -71,10 +71,12 @@ open Matrix Fintype Fock MvPolynomial Finset GlModule
 variable {R C ι : Type} [DecidableEq R] [Fintype C] [DecidableEq C] [Fintype ι]
 
 open Analysis.Fock in
+omit [DecidableEq R] in
 /-- The raising operators of the Fock model for the signs `η` commute: `raiseOp η a` is
 multiplication by `X a` if `η a = 1` and `-∂ a` otherwise. -/
 theorem Fock.raiseOp_comm (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) :
     raiseOp η a (raiseOp η b P) = raiseOp η b (raiseOp η a P) := by
+  classical
   rcases eq_or_ne a b with rfl | hab
   · rfl
   -- For `a ≠ b`, each of `X a`, `∂ a` commutes with each of `X b`, `∂ b`.
@@ -82,10 +84,12 @@ theorem Fock.raiseOp_comm (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) 
     simp [raiseOp, ha, hb, hab, hab.symm, mul_left_comm, FormalSeries.pderiv_comm a]
 
 open Analysis.Fock in
+omit [DecidableEq R] in
 /-- The lowering operators of the Fock model for the signs `η` commute: `lowerOp η a` is `∂ a` if
 `η a = 1` and multiplication by `X a` otherwise. -/
 theorem Fock.lowerOp_comm (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) :
     lowerOp η a (lowerOp η b P) = lowerOp η b (lowerOp η a P) := by
+  classical
   rcases eq_or_ne a b with rfl | hab
   · rfl
   -- For `a ≠ b`, each of `X a`, `∂ a` commutes with each of `X b`, `∂ b`.
@@ -185,7 +189,7 @@ def oscRowsUnit (a b : R) : Module.End ℂ (MvPolynomial ι ℂ) :=
       ∑ c : C, glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) +
     if a = b then ↑T.rowShift else 0
 
-omit [Fintype R] in
+omit [Fintype R] [DecidableEq C] in
 /-- The sums over the columns `x` of the operators `glOp` between the variables `(a, x)` and
 `(b, x)` satisfy the commutation rule of the matrix units `E a b` of `gl R`. Here `T.varEquiv` names
 the variables, `T.indexSign` gives their signs, and `glOp η i j` raises in `i` after lowering in
@@ -215,7 +219,7 @@ theorem _root_.Weil.ite_units_eq_mul_ite_units_eq (σ s t u : ℤˣ) :
     rcases Int.units_eq_one_or t with rfl | rfl <;> rcases Int.units_eq_one_or u with rfl | rfl <;>
     simp
 
-omit [Fintype R] [Fintype ι] in
+omit [Fintype R] [Fintype ι] [DecidableEq C] in
 /-- The operators `oscRowsUnit a b`, by which the matrix units of `gl R` act on the rows, satisfy
 the commutation rule `[E a b, E c d] = δ_bc E a d - δ_ad E c b`. -/
 theorem oscRowsUnit_commutator (a b c d : R) :
@@ -279,6 +283,7 @@ section
 
 omit [Fintype ι]
 
+omit [DecidableEq C] in
 theorem oscRows_E (a b : R) : T.oscRows.E a b = T.oscRowsUnit a b := by
   simp [oscRows, E]
 
@@ -340,6 +345,7 @@ theorem swap_indexSign : T.swap.indexSign = -T.indexSign := by
   ext i
   simp [pairSign, mul_right_comm T.globalSign]
 
+omit [DecidableEq R] in
 /-- For a dual pair `T` in Fock space, with sign `σ`, integers `γ` and `γ'`, and variables
 `varEquiv (r, c)` indexed by rows `r : R` and columns `c : C`, the matrix unit `E a b` of `gl C`
 acts on the columns by `s • (-∑ r, lowerOp η (varEquiv (r, a)) * raiseOp η (varEquiv (r, b))) + γ'
@@ -448,7 +454,7 @@ variable [DecidableEq R] [DecidableEq C]
 /-- Let `P ≠ 0` be termwise harmonic for both sides, and `K`-highest of weight `ν` for the rows and
 of weight `ν'` for the columns of `T`. Then it is so for `T.swap`, with the parameters `l`, `l'`
 and the weights `ν`, `ν'` exchanged. -/
-theorem FockDualPair.IsJointHighest.swap [Fintype ι]
+theorem FockDualPair.IsJointHighest.swap
     {l' : HCParam ε'} {l : HCParam ε} {P : MvPolynomial ι ℂ}
     {ν : R → ℤ} {ν' : C → ℤ} (hP : T.IsJointHighest l l' P ν ν') :
     T.swap.IsJointHighest l' l P ν' ν where
@@ -464,12 +470,13 @@ by `-σ` and swaps `γ`, `γ'`. Here a joint harmonic for matching parameters is
 that is `K`-highest of the lowest `K`-type weights for the row and column actions, and that has no
 monomial with two variables of one column from rows of opposite signs, or of one row from columns of
 opposite signs. -/
-theorem IsJointHarmonic.swap [Fintype ι] {l' : HCParam ε'} {l : HCParam ε} {P : MvPolynomial ι ℂ}
+theorem IsJointHarmonic.swap {l' : HCParam ε'} {l : HCParam ε} {P : MvPolynomial ι ℂ}
     (hP : IsJointHarmonic T l l' P) : IsJointHarmonic T.swap l' l P :=
   ⟨hP.toIsMatch.swap, hP.isJointHighest.swap⟩
 
 namespace Fischer
 
+omit [DecidableEq C] in
 /-- For rows `a`, `b` of equal sign, the matrix unit `E a b` of the row action sends `P` to the
 polarisation `∑ X_ac ∂_bc P` over the columns `c` where `(b, c)` has sign `1`, minus `∑ X_bc ∂_ac P`
 over those where it has sign `-1`, plus `T.vacuumWeight (ε a)` (the weight by which `E a a` acts on
@@ -534,7 +541,7 @@ indexed by `ι`. -/
 def polyDegreeLE (j : ℤ) : Submodule ℂ (MvPolynomial ι ℂ) :=
   restrictSupport ℂ {d : ι →₀ ℕ | d.degree ≤ j}
 
-variable [Fintype ι] in
+variable [Finite ι] in
 instance {j : ℤ} : Module.Finite ℂ (polyDegreeLE (ι := ι) j) :=
   finiteDimensional_of_le (S₂ := restrictTotalDegree ι ℂ j.toNat)
     (restrictSupport_mono ℂ fun _ ↦ toNat_le_toNat)
@@ -574,6 +581,7 @@ theorem eq_zero_of_mem_perpInDegree {N : Submodule ℂ (MvPolynomial ι ℂ)} {j
     {P : MvPolynomial ι ℂ} (hP : P ∈ perpInDegree j N) (hN : P ∈ N) : P = 0 := by
   exact inner_self_eq_zero.1 (hP.1 P ⟨hP.2, hN⟩)
 
+omit [DecidableEq C] in
 /-- The inductive step in Fischer's argument. Let `G` contain all polynomials of degree
 less than `j`, let `P` have degree at most `j` and be orthogonal to the part of `G` of degree at
 most `j`, and let `ε a ≠ ε b`. Let `Q = fockLaplacian a b P`, the sum of the `-∂_ac ∂_bc P` over
@@ -627,6 +635,7 @@ theorem fockLaplacian_eq_zero {a : R} {G : Submodule ℂ (MvPolynomial ι ℂ)} 
     _ = 0 := by
         rw [sum_neg_distrib, ← sum_inner, hP_perp _ ⟨sum_mem fun c _ ↦ hA_deg c, hA_sum⟩, neg_zero]
 
+omit [DecidableEq C] in
 /-- Let `P` be `K`-highest of weight `ν` for the action `T.oscRows` on rows: each `E r r` acts on it
 by `ν r`, and the compact raising operators of `l` kill it. Suppose that no nonzero Laplacian
 `T.fockLaplacian a b P` with `ε a ≠ ε b` is `K`-highest of weight
@@ -682,6 +691,7 @@ theorem isLaplaceHarmonic_of_isKHighest {ν : R → ℤ} {l : HCParam ε} {P : M
       · rfl
     simp only [map_zero, h_left, h_right, add_zero, sub_zero]
 
+omit [DecidableEq C] in
 /-- Let `ε a = ε b`. If the compact matrix unit `E b a` of the row action maps `N` into `G`, then
 `E a b` maps `perpInDegree j G` (the orthogonal complement of `G` in degree at most `j`) into
 `perpInDegree j N`. -/

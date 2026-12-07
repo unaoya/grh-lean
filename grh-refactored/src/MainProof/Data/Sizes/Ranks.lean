@@ -72,14 +72,18 @@ namespace AdmissibleData
 
 variable {P : Parameters} (D : AdmissibleData P) {F G l l' c : ℝ} {A B : ℕ} {u : Bool}
 
+/-- The target rank is a positive power of three. -/
+lemma exists_r_eq_three_pow_succ : ∃ e : ℕ, D.r = 3 ^ (e + 1) :=
+  ⟨rankPowerIndex 3 D.r, D.ternaryPowerIndex_spec.symm⟩
+
 /-- The rank `r` is odd, since it is a power of `3`. -/
 lemma r_odd : Odd D.r := by
-  rw [D.ternaryPowerIndex_spec]
+  rw [← D.ternaryPowerIndex_spec]
   exact Odd.pow (by decide)
 attribute [grind! .] r_odd
 /-- The rank `m` is even, since it is a power of `2` with positive exponent. -/
 lemma m_even : Even D.m := by
-  rw [D.binaryPowerIndex_spec.1]
+  rw [← D.binaryPowerIndex_spec.1]
   simp [parity_simps]
 attribute [grind! .] m_even
 
@@ -117,11 +121,11 @@ instance : HasLogBound D u D.r (5 * D.logX + (if u then 3 else 0)) :=
 
 /-- A positive power of two is at least two. -/
 lemma two_le_m : 2 ≤ D.m := by
-  rw [D.binaryPowerIndex_spec.1]
+  rw [← D.binaryPowerIndex_spec.1]
   exact Nat.le_self_pow (Nat.succ_ne_zero _) 2
 
 private lemma three_le_r : 3 ≤ D.r := by
-  rw [D.ternaryPowerIndex_spec]
+  rw [← D.ternaryPowerIndex_spec]
   exact Nat.le_self_pow (Nat.succ_ne_zero _) 3
 
 private lemma logX_ge_constantBound : 100 * (1e12 * P.constantBound) ≤ D.logX :=
@@ -164,7 +168,7 @@ lemma r_add_one : D.r + 1 = D.k + D.m := by
 /-- The rank `k = r + 1 - m` is at most the rank `r`. -/
 lemma k_le_r : D.k ≤ D.r := by
   have hm := D.two_le_m
-  rw [k]
+  rw [AdmissibleData.TowerRanks.k]
   omega
 attribute [grind! .] k_le_r
 /-- The rank `k` lies between `e⁻² x⁵` and `e³ x⁵`. -/
@@ -172,27 +176,27 @@ instance : HasLogBound D u D.k (5 * D.logX + (if u then 3 else -2)) := by
   -- `k = r + 1 - m` lies between `r / 2` and `r`, since `1 ≤ m ≤ r / 2`
   have m_le : D.m ≤ (D.r / 2 : ℝ) := D.le_of_hasLogBound
   have h_mem : (D.k : ℝ) ∈ Set.Icc (D.r / 2 : ℝ) D.r := by
-    grind [ten_thousand_le_m, k, cast_sub, one_le_cast]
+    grind [ten_thousand_le_m, AdmissibleData.TowerRanks.k, cast_sub, one_le_cast]
   exact .of_mem_Icc (D.r / 2) D.r h_mem (by cases u <;> grind [D.scale_inequalities])
 
 /-- The number `t = 5 r` lies between `x⁵` and `e⁸ x⁵`. -/
 instance : HasLogBound D u D.t (5 * D.logX + (if u then 8 else 0)) := by
-  rw [t]
+  rw [AdmissibleData.TowerRanks.t]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
 /-- The last rank `n m = k + m (t + 1)` lies between `x^{5.5}` and `e^{12} x^{5.5}`. -/
 instance : HasLogBound D u (D.n D.m) (5.5 * D.logX + (if u then 12 else 0)) := by
-  rw [AdmissibleData.n_apply]
+  rw [AdmissibleData.TowerRanks.n_apply]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
 /-- The half-gap `halfGap = r ^ 8` lies between `x⁴⁰` and `e²⁵ x⁴⁰`. -/
 instance : HasLogBound D u D.halfGap (40 * D.logX + (if u then 25 else 0)) := by
-  rw [halfGap]
+  rw [AdmissibleData.TowerRanks.halfGap]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
 /-- The gap `Δ = 2 r ^ 8` lies between `x⁴⁰` and `e²⁷ x⁴⁰`. -/
 instance : HasLogBound D u D.gap (40 * D.logX + (if u then 27 else 0)) := by
-  rw [gap]
+  rw [AdmissibleData.TowerRanks.gap]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
 /-- The rank `k = r + 1 - m` is at least `100 m`, for the number `m` of lifts. -/
@@ -200,7 +204,7 @@ lemma hundred_mul_m_le_k : 100 * D.m ≤ D.k := by
   have h_exp : 2 * (101 : ℝ) ≤ exp (9 * D.logX / 2) := by
     linarith [D.logX_ge_constantBound, (le_constantBound (P := P)).1, add_one_le_exp (9 * D.logX / 2)]
   have hr := D.mul_m_le_r_of_le_exp 101 (by simpa using h_exp)
-  rw [k]
+  rw [AdmissibleData.TowerRanks.k]
   omega
 attribute [grind! .] hundred_mul_m_le_k
 /-- The rank `k = r + 1 - m` is positive. -/
@@ -222,7 +226,7 @@ attribute [grind! .] t_odd
 /-- `r + 6 ≤ t`, as `t = 5 r` and `r` is a positive power of `3`. -/
 lemma r_add_six_le_t : D.r + 6 ≤ D.t := by
   have hr := D.three_le_r
-  rw [t]
+  rw [AdmissibleData.TowerRanks.t]
   omega
 
 /-- The number `k + t + 1` is at most the half-gap `halfGap = r ^ 8`. -/
@@ -231,7 +235,7 @@ lemma k_add_t_add_one_le_halfGap : D.k + D.t + 1 ≤ D.halfGap := by
   have hk := D.k_le_r
   calc
     D.k + D.t + 1 ≤ 9 * D.r := by
-      rw [t]
+      rw [AdmissibleData.TowerRanks.t]
       omega
     _ ≤ D.r ^ 3 := by
       rw [pow_succ]

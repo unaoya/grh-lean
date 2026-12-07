@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.DescentPair.Basic
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
 
 /-!
 ## The real datum and its harmonic vectors
@@ -13,7 +14,7 @@ Throughout, r₋ = `card {c // O.signs c = -1}` is the number of minus signs of 
 `O.colsPlus` and `O.colsMinus`, and P_ξ is `O.fockPoly ξ`.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -24,7 +25,6 @@ open Exchange
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -164,7 +164,7 @@ lemma _root_.ThetaLift.fockRowSubst_fockLetters (s : r → ℤˣ) (ord : r → �
 /-- If the first weight is the number of negative signs of s, then (1, y), y in the compact group
 U(n)(ℝ), acts on the Fock vector of `AutomorphicForm.fockLetters s ord c F` by substituting yᵀ in the variables
 of F if c = 1, and y⁻¹ otherwise. -/
-lemma _root_.ThetaLift.realPairWeil_fockLetters [WeilData E]
+lemma _root_.ThetaLift.realPairWeil_fockLetters
     (s : r → ℤˣ) (ord : r → ℕ) (γ' : InfinitePlace E → ℤ)
     (y : GInf E 1) (c : ℤˣ) (F : MatrixPoly ((_ : InfinitePlace E) × n) ℂ) :
     realPairWeil (n' := n) (s := s) (fun _ ↦ negCount s) γ' (1, y) (fockLetters s ord c F) =
@@ -304,6 +304,156 @@ lemma FitsParams.isJointHighest_productOfMinors {O : DescentPair E r n}
       sum_add_distrib, negCount, rankAt]
     omega
 
+omit [DecidableEq n] in
+/-- Matched rows and columns have the same position in the order for the column sign. -/
+private lemma FitsParams.decreasingPosition_eq_numbering_of_isMatchedPair
+    {O : DescentPair E r n} {l : InfinitePlace E → r → ℤ} (h_fits : O.FitsParams l)
+    (w : InfinitePlace E) {a : n} {c : r}
+    (h_pair : (FockDualPair.std 1 O.signs (negCount O.signs)
+        (-((card n / 2 : ℕ) + O.weight w))).IsMatchedPair (O.paramV w) (-l w) a c) :
+    decreasingPosition ((O.signs c).val • O.paramV w) a = O.numbering c := by
+  classical
+  let γ : ℤ := (card n / 2 : ℕ) + O.weight w
+  let A : n → ℤ := shiftedEntry (negCount O.signs) (card r) (O.paramV w)
+  let C : r → ℤ := shiftedEntry γ (card n) (l w)
+  have hm := h_fits.paramsCorrespond.isMatch w
+  have h_rank : (card r : ℤ) ≤ card n := by exact_mod_cast O.rank_lt.le
+  let δ : ℤ := (card n : ℤ) - card r
+  have hδ : 0 ≤ δ := sub_nonneg.mpr h_rank
+  have h_match (b : n) (d : r) :
+      (FockDualPair.std 1 O.signs (negCount O.signs) (-γ)).IsMatchedPair (O.paramV w) (-l w) b d ↔
+        A b = C d ∧ δ < (O.signs d : ℤ) * A b := by
+    simpa [δ, A, C, abs_of_nonneg hδ] using
+      (isMatchedPair_std_iff (t := (1 : n → ℤˣ)) (s := O.signs)
+        (γ := (negCount O.signs : ℤ)) (γ' := γ) (l := l w) (l' := O.paramV w) b d)
+  have hc := (h_match a c).1 h_pair
+  have h_cols (d : r) : ∃ b : n,
+      (FockDualPair.std 1 O.signs (negCount O.signs) (-γ)).IsMatchedPair (O.paramV w) (-l w) b d := by
+    obtain ⟨b, hb⟩ := hm.exists_row_of_le O.rank_lt.le d
+    exact ⟨b, (isMatchedPair_std_iff b d).2 hb⟩
+  choose f hf using h_cols
+  have hf_eq (d : r) := ((h_match _ _).1 (hf d)).1
+  have h_row_order (b : n) :
+      ((O.signs c).val • O.paramV w) a < ((O.signs c).val • O.paramV w) b ↔
+        (O.signs c : ℤ) * A a < (O.signs c : ℤ) * A b := by
+    simp only [A, shiftedEntry, Pi.smul_apply, _root_.smul_eq_mul, mul_add, mul_sub]
+    omega
+  have h_col_order (d : r) :
+      (O.signs c : ℤ) * l w c < (O.signs c : ℤ) * l w d ↔
+        (O.signs c : ℤ) * C c < (O.signs c : ℤ) * C d := by
+    simp only [C, shiftedEntry, mul_add, mul_sub]
+    omega
+  rw [decreasingPosition, h_fits.numbering_eq w c, eq_comm]
+  refine Finset.card_bij (fun d _ ↦ f d) ?_ ?_ ?_
+  · intro d hd
+    have hd' := (Finset.mem_filter.1 hd).2.2
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [h_row_order (f d), hf_eq, hc.1]
+    exact (h_col_order d).1 hd'
+  · intro d _ e _ h
+    exact hm.col_eq_of_isMatchedPair (hf d) (h.symm ▸ hf e)
+  · intro b hb
+    have h_outer := (h_row_order b).1 (Finset.mem_filter.1 hb).2
+    have h_big : δ < (O.signs c : ℤ) * A b := hc.2.trans h_outer
+    have h_not_small : ¬ |A b| < δ := by
+      rcases Int.units_eq_one_or (O.signs c) with hs | hs
+      · simp [hs] at h_big
+        linarith [le_abs_self (A b)]
+      · simp [hs] at h_big
+        linarith [neg_le_abs (A b)]
+    have h_rows := (isMatch_std_iff.1 hm).2.2.1 b
+    obtain ⟨d, hd⟩ := h_rows.resolve_right h_not_small
+    have hd_pair := (isMatchedPair_std_iff b d).2 hd
+    have hd' := (h_match b d).1 hd_pair
+    have h_sign : O.signs d = O.signs c := by
+      rcases Int.units_eq_one_or (O.signs d) with hd₁ | hd₁ <;>
+        rcases Int.units_eq_one_or (O.signs c) with hc₁ | hc₁ <;>
+        simp [hd₁, hc₁] at h_big hd' ⊢ <;> linarith
+    refine ⟨d, Finset.mem_filter.2 ⟨Finset.mem_univ _, h_sign, (h_col_order d).2 ?_⟩,
+      hm.row_eq_of_isMatchedPair (hf d) hd_pair⟩
+    rwa [← hc.1, ← hd'.1]
+
+omit [DecidableEq n] in
+/-- The staircase product evaluates to one at the matching point. -/
+private lemma FitsParams.eval_productOfMinors_matchingPoint {O : DescentPair E r n}
+    {l : InfinitePlace E → r → ℤ} (h_fits : O.FitsParams l) (w : InfinitePlace E) :
+    eval ((FockDualPair.std 1 O.signs (negCount O.signs)
+        (-((card n / 2 : ℕ) + O.weight w))).matchingPoint (O.paramV w) (-l w))
+      (O.productOfMinors w) = 1 := by
+  classical
+  let T : FockDualPair (1 : n → ℤˣ) O.signs (n × r) :=
+    FockDualPair.std 1 O.signs (negCount O.signs) (-((card n / 2 : ℕ) + O.weight w))
+  let point := T.matchingPoint (O.paramV w) (-l w)
+  have hm := h_fits.paramsCorrespond.isMatch w
+  change eval point (O.productOfMinors w) = 1
+  rw [productOfMinors, map_prod]
+  refine Finset.prod_eq_one fun η _ ↦ ?_
+  rw [map_prod]
+  refine Finset.prod_eq_one fun p _ ↦ ?_
+  rw [map_pow]
+  by_cases hp : (p : ℕ) ≤ card {c // O.signs c = η}
+  · have h_inj := (h_fits.paramsCorrespond w).hasGap_left.injective
+    obtain ⟨f, hf⟩ := exists_equiv_fin_eq_card_filter_lt h_inj (h_fits.numbering_eq w) η
+    let M := staircaseBlock O.signs O.numbering (O.paramV w) η p
+    have h_one : (M.map (eval point)) = 1 := by
+      ext i j
+      let c₀ := f.symm ⟨j, j.isLt.trans_le hp⟩
+      let c : r := c₀.val
+      have hc : O.signs c = η := c₀.prop
+      have hc_pos : O.numbering c = j := by
+        rw [← hf c₀]
+        exact congrArg Fin.val (f.apply_symm_apply _)
+      have h_col (d : r) : O.signs d = η ∧ O.numbering d = j ↔ d = c := by
+        constructor
+        · rintro ⟨hd, hd_pos⟩
+          exact congrArg Subtype.val (f.injective (Fin.ext ((hf ⟨d, hd⟩).trans (hd_pos.trans (hc_pos.symm.trans (hf c₀).symm)))))
+        · rintro rfl
+          exact ⟨hc, hc_pos⟩
+      obtain ⟨a, ha⟩ := hm.exists_row_of_le O.rank_lt.le c
+      have ha_pair : T.IsMatchedPair (O.paramV w) (-l w) a c := (isMatchedPair_std_iff a c).2 ha
+      have ha_pos := h_fits.decreasingPosition_eq_numbering_of_isMatchedPair w ha_pair
+      rw [hc, hc_pos] at ha_pos
+      simp only [M, staircaseBlock, Matrix.map_apply, Matrix.of_apply, map_sum, h_col]
+      simp only [ite_and, apply_ite, eval_X, map_zero, sum_ite_irrel, sum_const_zero, Fintype.sum_ite_eq']
+      have h_point (b : n) : point (b, c) =
+          if T.IsMatchedPair (O.paramV w) (-l w) b c then 1 else 0 := rfl
+      rw [Finset.sum_eq_single a]
+      · rw [h_point, ite_eq_left ha_pair, ha_pos, Matrix.one_apply]
+        by_cases hij : i = j
+        · subst j
+          simp
+        · have hji : (j : ℕ) ≠ (i : ℕ) := fun h ↦ hij (Fin.ext h.symm)
+          simp [hij, hji]
+      · intro b _ hne
+        have h_not : ¬ T.IsMatchedPair (O.paramV w) (-l w) b c :=
+          fun hb ↦ hne (hm.row_eq_of_isMatchedPair hb ha_pair)
+        simp [h_point, h_not]
+      · simp
+    rw [RingHom.map_det]
+    change (M.map (eval point)).det ^ _ = 1
+    rw [h_one, det_one, one_pow]
+  · have hp' := Nat.lt_of_not_ge hp
+    have h_exp : (if η = 1 then O.colsPlus w else O.colsMinus w) p = 0 := by
+      rcases Int.units_eq_one_or η with rfl | rfl
+      · simpa using h_fits.colsPlus_eq_zero w p hp'
+      · simpa using h_fits.colsMinus_eq_zero w p hp'
+    rw [h_exp, pow_zero]
+
+omit [DecidableEq n] in
+/-- The ordered staircase minors and the matched layer minors give the same polynomial. -/
+private lemma FitsParams.productOfMinors_eq_matchedLayerMinorProd {O : DescentPair E r n}
+    {l : InfinitePlace E → r → ℤ} (h_fits : O.FitsParams l) (w : InfinitePlace E) :
+    O.productOfMinors w =
+      (FockDualPair.std 1 O.signs (negCount O.signs) (-((card n / 2 : ℕ) + O.weight w))).matchedLayerMinorProd (O.paramV w) (-l w) := by
+  classical
+  have hm := h_fits.paramsCorrespond.isMatch w
+  simpa only [matchingScalar, h_fits.eval_productOfMinors_matchingPoint w,
+    hm.eval_matchingPoint_matchedLayerMinorProd, div_one, one_smul] using
+    hm.eq_smul_matchingScalar
+      (h_fits.isJointHighest_productOfMinors w).isPreJointHarmonic
+      hm.isJointHarmonic_matchedLayerMinorProd.isJointHighest.isPreJointHarmonic
+
+omit [DecidableEq n] in
 /-- If l fits O, the lowest K-type of −l_w on W is `ThetaLift.staircaseWeight`, the column weight of the
 staircase, that is, of the product over both signs and all p < n of the leading p × p minors to the
 powers k⁺(p) = `O.colsPlus w p` (sign 1) and k⁻(p) = `O.colsMinus w p` (sign −1), for the weight
@@ -314,29 +464,13 @@ lemma FitsParams.lowestKType_eq_staircaseWeight {O : DescentPair E r n}
       staircaseWeight n O.signs O.numbering
         (fun η : ℤˣ ↦ if η = 1 then O.colsPlus w else O.colsMinus w)
         (-((Fintype.card n / 2 : ℕ) + O.weight w)) c := by
-  -- A joint harmonic `Q` for the two lowest K-types exists by `paramsCorrespond`, and it spans the
-  -- polynomials with the properties of the product of minors. So both have the same column weight.
-  let γ : ℤ := (card n / 2 : ℕ) + O.weight w
-  let T : FockDualPair (1 : n → ℤˣ) O.signs (n × r) :=
-    FockDualPair.std 1 O.signs (negCount O.signs) (-γ)
-  let ν : r → ℤ := staircaseWeight n O.signs O.numbering
-    (fun η ↦ if η = 1 then O.colsPlus w else O.colsMinus w) (-γ)
-  obtain ⟨Q, hQ⟩ : ∃ Q : MvPolynomial (n × r) ℂ, IsJointHarmonic T (O.paramV w) (-l w) Q :=
-    (h_fits.paramsCorrespond.isMatch w).exists_isJointHarmonic
-  obtain ⟨h_ne, ⟨h_torus, h_cols⟩, h_harm, h_rows, h_harm_swap⟩ :
-      T.IsJointHighest (O.paramV w) (-l w) (O.productOfMinors w)
-        (toHCParam 1 (O.paramV w)).lowestKType ν :=
-    h_fits.isJointHighest_productOfMinors w
-  obtain ⟨a, ha⟩ : ∃ a : ℂ, O.productOfMinors w = a • Q :=
-    hQ.exists_eq_smul_of_row_weight h_harm h_harm_swap h_rows h_cols
-  -- Compare the eigenvalues of the column torus on the nonzero polynomial `a • Q`.
-  have h_eigen : T.swap.oscRows.E c c (O.productOfMinors w) =
-      ((toHCParam O.signs (-l w)).lowestKType c : ℂ) • O.productOfMinors w := by
-    obtain ⟨h_torus_Q, -⟩ := hQ.isJointHighest.isKHighest_cols
-    rw [ha, map_smul, h_torus_Q, smul_comm]
-  have h_cast : ((toHCParam O.signs (-l w)).lowestKType c : ℂ) = ν c :=
-    (smul_left_inj h_ne).1 (h_eigen.symm.trans (h_torus c))
-  exact Int.cast_injective h_cast
+  classical
+  have h_highest := (h_fits.paramsCorrespond.isMatch w).isJointHarmonic_matchedLayerMinorProd
+  rw [← h_fits.productOfMinors_eq_matchedLayerMinorProd w] at h_highest
+  have h_ne := h_highest.isJointHighest.ne_zero
+  have h_torus := h_highest.isJointHighest.isKHighest_cols.1 c
+  have h_staircase := (h_fits.isJointHighest_productOfMinors w).isKHighest_cols.1 c
+  exact Int.cast_injective ((smul_left_inj h_ne).1 (h_torus.symm.trans h_staircase))
 
 /-- If l fits O, the product of minors at w is a joint harmonic for (V, W), with weights r₋ (the
 number of minus signs of W) and −(⌊n/2⌋ + `O.weight w`) and parameters `O.paramV w` and −l_w. -/
@@ -345,9 +479,8 @@ lemma FitsParams.isJointHarmonic_productOfMinors {O : DescentPair E r n}
     IsJointHarmonic
       (FockDualPair.std 1 O.signs (negCount O.signs) (-((Fintype.card n / 2 : ℕ) + O.weight w)))
       (O.paramV w) (-l w) (O.productOfMinors w) := by
-  refine ⟨h_fits.paramsCorrespond.isMatch w, ?_⟩
-  rw [funext (h_fits.lowestKType_eq_staircaseWeight w)]
-  exact h_fits.isJointHighest_productOfMinors w
+  rw [h_fits.productOfMinors_eq_matchedLayerMinorProd w]
+  exact (h_fits.paramsCorrespond.isMatch w).isJointHarmonic_matchedLayerMinorProd
 
 /-- Let the parameter l fit O, let l' = `O.paramV`, let r₋ be the number of minus signs of W and
 γ_w = ⌊n/2⌋ + `O.weight w`. There are polynomials Φ_w, one for each infinite place w, such that
@@ -383,7 +516,7 @@ lemma FitsParams.isEdge [Nonempty r] {l : InfinitePlace E → r → ℤ} (h_fits
       (realPairWeil (fun _ ↦ negCount O.signs)
         fun w : InfinitePlace E ↦ (Fintype.card n / 2 : ℕ) + O.weight w)
       (FormKernel.ofHC l O.signs)
-      (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
+      (FormKernel.ofWeight (s := (1 : n → ℤˣ)) O.columnCount O.detExp O.isHCParam_paramV)
       (O.fockPoly (highestVector O.columnCount O.paramV)) := by
   have : Nonempty n := .map O.incl inferInstance
   rw [O.fockPoly_highestVector]

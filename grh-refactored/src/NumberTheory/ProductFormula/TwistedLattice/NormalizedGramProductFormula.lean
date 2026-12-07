@@ -34,10 +34,10 @@ lemma neg_le_covolume_add_index_of_product_formula
     (h_card : finrank ℂ V = n + n')
     (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
     (θ : PrimePadicIso → T) (hθ : ∀ ι, L.IsAllowed ι.prime (θ ι))
-    {F γ : T → ℂ} {A c h δ G B : ℝ} {a e g : ℕ → ℝ}
+    {F γ : T → ℂ} {α c h δ' C B : ℝ} {a e g : ℕ → ℝ}
     (hF : ∀ ξ, F ξ * L.volume ξ = F 1 * L.volume 1)
     (hF_ne : F 1 ≠ 0)
-    (hF_arch : ∀ σ : ℂ ≃+* ℂ, ‖σ (F 1)‖ ≤ exp A)
+    (hF_arch : ∀ σ : ℂ ≃+* ℂ, ‖σ (F 1)‖ ≤ exp α)
     (hF_loc : ∀ ι : PrimePadicIso, ‖ι.iso (F (θ ι))‖ ≤ ((ι.prime : ℕ) : ℝ) ^ a ι.prime)
     (hc : L.CovolumeLe y c)
     (hz_short : ∀ i σ, L.normSqAt (z i) σ ≤ exp h)
@@ -57,16 +57,16 @@ lemma neg_le_covolume_add_index_of_product_formula
     (hz_int_conj : ∀ i ι, γ (θ ι) • L.lift (θ ι) (z i) ∈ L.lattice (θ ι) ι.conj)
     (hγ_loc : ∀ ι : PrimePadicIso, ‖ι.iso ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹‖ ≤ ((ι.prime : ℕ) : ℝ) ^ g ι.prime)
     (he_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
-      ∑ p ∈ U, e p * log p ≤ δ)
+      ∑ p ∈ U, e p * log p ≤ δ')
     (hg_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
-      ∑ p ∈ U, g p * log p ≤ G)
+      ∑ p ∈ U, g p * log p ≤ C)
     (ha_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
-      A + ∑ p ∈ U, a p * log p ≤ B) :
-    -B ≤ c + 2 * δ + n' * (h + G) := by
+      α + ∑ p ∈ U, a p * log p ≤ B) :
+    -B ≤ c + 2 * δ' + n' * (h + C) := by
   let W := F 1 * (gram ℂ (L.lift 1 ∘ Sum.elim y z)).det
   have hW : W ≠ 0 := mul_ne_zero hF_ne
     (det_gram_ne_zero_iff_linearIndependent.2 (h_indep.map_injOn _ h_inj.injOn))
-  have h_arch (σ : ℂ ≃+* ℂ) : ‖σ W‖ ≤ exp ((c + n' * h) + A) := by
+  have h_arch (σ : ℂ ≃+* ℂ) : ‖σ W‖ ≤ exp ((c + n' * h) + α) := by
     dsimp only [W]
     rw [map_mul, norm_mul, exp_add, mul_comm ‖σ (F 1)‖]
     exact mul_le_mul_of_nonneg ((hc.sumElim hz_short).norm_map_det_gram_le σ) (hF_arch σ)
@@ -86,7 +86,7 @@ lemma neg_le_covolume_add_index_of_product_formula
     congr 1
     dsimp only [b]
     ring
-  have h_nonneg : 0 ≤ c + 2 * δ + n' * (h + G) + B := by
+  have h_nonneg : 0 ≤ c + 2 * δ' + n' * (h + C) + B := by
     refine nonneg_of_norm_le_of_sum_mul_log_le S hS hW h_arch h_loc fun U hU hSU ↦ ?_
     simp only [b, add_mul, mul_assoc, sum_add_distrib, ← mul_sum]
     have h_index := mul_le_mul_of_nonneg_left (he_sum U hU hSU) zero_le_two

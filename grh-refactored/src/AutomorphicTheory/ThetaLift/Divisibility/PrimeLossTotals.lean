@@ -3,6 +3,7 @@ module
 public import AutomorphicTheory.ThetaFunction.NumberTheory.Marked.MarkedPlaces
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeLossBounds
 public import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
+public import AutomorphicTheory.ThetaLift.Divisibility.PrimeKindPartition
 import Foundations.Analysis.General.Analysis.HarmonicSums
 
 /-!
@@ -33,7 +34,7 @@ namespace ThetaLift
 open Finset in
 /-- The loss at the marked places is the nonnegative part of the neighbor
 loss plus the colength loss of the marked Hecke product. -/
-def markedLiftLoss {E : Type} [Field E] [NumberField E]
+def markedLiftLoss {E : Type} [Field E]
     [DecidableEq (NumberField.InfinitePlace E)]
     (marks : Finset (FinPlace E)) (inducing aPlaces : Finset (NumberField.InfinitePlace E))
     (columns : NumberField.InfinitePlace E → ℕ → ℕ) (rankAt : ℕ → ℕ)
@@ -59,43 +60,6 @@ def exceptionalMarkedLiftLoss {Φ : Type} {I : Type*} [Fintype Φ] [DecidableEq 
     (marks : PadicPlace p → Finset I) (cost : PadicPlace p → Finset I → ℝ) : ℝ :=
   diagramComparisonLossSum d p m rankAt columns partners ∅ x₁ ε +
     uniformMarkedLiftLoss p marks cost
-
-open scoped Classical in
-/-- Ordinary small nonsplit primes congruent to one or minus one modulo the number of lifts. -/
-def ordinaryPrimesModLifts (smallNonsplit : Finset ℕ)
-    (exceptional congruent : ℕ → Prop) : Finset ℕ :=
-  smallNonsplit.filter fun p ↦ ¬exceptional p ∧ congruent p
-
-open scoped Classical in
-/-- Ordinary small nonsplit primes outside the two congruence classes for the number of lifts. -/
-def ordinaryPrimesOffModLifts (smallNonsplit : Finset ℕ)
-    (exceptional congruent : ℕ → Prop) : Finset ℕ :=
-  smallNonsplit.filter fun p ↦ ¬exceptional p ∧ ¬congruent p
-
-open scoped Classical in
-/-- The small nonsplit exceptional primes, where the marked source module is used. -/
-def exceptionalSmallPrimes (smallNonsplit : Finset ℕ) (exceptional : ℕ → Prop) : Finset ℕ :=
-  smallNonsplit.filter exceptional
-
-private lemma mem_ordinaryPrimesModLifts {smallNonsplit : Finset ℕ}
-    {exceptional congruent : ℕ → Prop} {p : ℕ} :
-    p ∈ ordinaryPrimesModLifts smallNonsplit exceptional congruent ↔
-      p ∈ smallNonsplit ∧ ¬exceptional p ∧ congruent p := by
-  classical
-  exact Finset.mem_filter
-
-private lemma mem_ordinaryPrimesOffModLifts {smallNonsplit : Finset ℕ}
-    {exceptional congruent : ℕ → Prop} {p : ℕ} :
-    p ∈ ordinaryPrimesOffModLifts smallNonsplit exceptional congruent ↔
-      p ∈ smallNonsplit ∧ ¬exceptional p ∧ ¬congruent p := by
-  classical
-  exact Finset.mem_filter
-
-private lemma mem_exceptionalSmallPrimes {smallNonsplit : Finset ℕ}
-    {exceptional : ℕ → Prop} {p : ℕ} :
-    p ∈ exceptionalSmallPrimes smallNonsplit exceptional ↔ p ∈ smallNonsplit ∧ exceptional p := by
-  classical
-  exact Finset.mem_filter
 
 /-- At a small ordinary nonsplit prime, add the loss from the row collisions to the comparison
 loss of the column diagrams at the successive ranks. -/
@@ -124,26 +88,39 @@ noncomputable def primeLossByKind (small : Finset ℕ) (exceptional : ℕ → Pr
     if exceptional p then exceptionalLoss p hp else ordinaryLoss p
   else if p = level then levelLoss else 0
 
-open scoped Classical in
-/-- The loss sum splits into the two ordinary congruence classes, the exceptional primes,
-and the level prime. -/
-private lemma sum_primeLoss_mul_log_eq (U small : Finset ℕ) (exceptional congruent : ℕ → Prop)
-    (level : ℕ) (h_level : level ∉ small) (loss : ℕ → ℝ)
-    (h_zero : ∀ p, p ∉ small → p ≠ level → loss p = 0) :
-    (∑ p ∈ U, loss p * Real.log p) =
-      (∑ p ∈ U.filter (· ∈ ordinaryPrimesModLifts small exceptional congruent), loss p * Real.log p) +
-      (∑ p ∈ U.filter (· ∈ ordinaryPrimesOffModLifts small exceptional congruent), loss p * Real.log p) +
-      (∑ p ∈ U.filter (· ∈ exceptionalSmallPrimes small exceptional), loss p * Real.log p) +
-      ∑ p ∈ U.filter (· = level), loss p * Real.log p := by
-  simp only [Finset.sum_filter, mem_ordinaryPrimesModLifts, mem_ordinaryPrimesOffModLifts,
-    mem_exceptionalSmallPrimes, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun p _ ↦ ?_
-  by_cases h : p = level
-  · subst p
-    simp [h_level]
-  · by_cases hp : p ∈ small
-    · by_cases he : exceptional p <;> by_cases hc : congruent p <;> simp [h, hp, he, hc]
-    · simp [h, hp, h_zero p hp h]
+section PrimeLossByKind
+
+variable {small : Finset ℕ} {exceptional : ℕ → Prop} {level p : ℕ}
+    (ordinaryLoss : ℕ → ℝ) (exceptionalLoss : ∀ p, p ∈ small → ℝ) (levelLoss : ℝ)
+
+/-- At a small exceptional prime the selector gives the exceptional loss. -/
+lemma primeLossByKind_of_isExceptionalSmallPrime (h : IsExceptionalSmallPrime small exceptional p) :
+    primeLossByKind small exceptional level ordinaryLoss exceptionalLoss levelLoss p =
+      exceptionalLoss p h.1 := by
+  classical
+  simp only [primeLossByKind, h.1, h.2, dite_true, ite_true]
+
+/-- At a small nonexceptional prime the selector gives the ordinary loss. -/
+lemma primeLossByKind_of_isNonexceptionalSmallPrime
+    (h : IsNonexceptionalSmallPrime small exceptional p) :
+    primeLossByKind small exceptional level ordinaryLoss exceptionalLoss levelLoss p = ordinaryLoss p := by
+  classical
+  simp only [primeLossByKind, h.1, h.2, dite_true, ite_false]
+
+/-- At the level prime outside the small set the selector gives the level loss. -/
+lemma primeLossByKind_of_isLevelPrime (h : IsLevelPrime small level p) :
+    primeLossByKind small exceptional level ordinaryLoss exceptionalLoss levelLoss p = levelLoss := by
+  classical
+  obtain ⟨h_small, rfl⟩ := h
+  simp [primeLossByKind, h_small]
+
+/-- Outside the small set and the level prime the loss is zero. -/
+lemma primeLossByKind_of_isNeitherSmallNorLevel (h : IsNeitherSmallNorLevel small level p) :
+    primeLossByKind small exceptional level ordinaryLoss exceptionalLoss levelLoss p = 0 := by
+  classical
+  simp only [primeLossByKind, h.1, h.2, dite_false, ite_false]
+
+end PrimeLossByKind
 
 /-- For a nonexceptional prime outside the two congruence classes, every collision
 exponent lies above the logarithmic cutoff for the number of lifts. -/
@@ -196,47 +173,54 @@ lemma sum_primeLoss_mul_log_le_of_pointwise
     (hexceptional_nonneg : 0 ≤ exceptionalBound) (hlevel_nonneg : 0 ≤ levelBound)
     (hlevel_out : level ∉ small)
     (hsmall : ∀ p ∈ small, p.Prime ∧ (p : ℝ) ≤ cutoff)
-    (hmod : ∀ p, p ∈ small ∧ ¬ exceptional p ∧ IsPlusMinusOneModLifts m p →
+    (hmod : ∀ p, IsNonexceptionalSmallPrime small exceptional p ∧ IsPlusMinusOneModLifts m p →
       loss p ≤ modBound / p)
-    (hoff : ∀ p, p ∈ small ∧ ¬ exceptional p ∧ ¬ IsPlusMinusOneModLifts m p →
+    (hoff : ∀ p, IsNonexceptionalSmallPrime small exceptional p ∧ ¬ IsPlusMinusOneModLifts m p →
       loss p ≤ offBound / p)
-    (hexceptional : ∀ p, p ∈ small ∧ exceptional p → loss p ≤ exceptionalBound / p)
+    (hexceptional : ∀ p, IsExceptionalSmallPrime small exceptional p → loss p ≤ exceptionalBound / p)
     (hlevel : loss level * Real.log level ≤ levelBound)
-    (hzero : ∀ p, p ∉ small ∧ p ≠ level → loss p = 0) :
+    (hzero : ∀ p, IsNeitherSmallNorLevel small level p → loss p = 0) :
     ∑ p ∈ U, loss p * Real.log p ≤
       (4 * (modBound / m) + offBound + exceptionalBound) * Real.log cutoff * (1 + Real.log cutoff) + levelBound := by
   classical
-  let on := U.filter (· ∈ ordinaryPrimesModLifts small exceptional (IsPlusMinusOneModLifts m))
-  let off := U.filter (· ∈ ordinaryPrimesOffModLifts small exceptional (IsPlusMinusOneModLifts m))
-  let exc := U.filter (· ∈ exceptionalSmallPrimes small exceptional)
+  let on := U.filter (fun p ↦ IsNonexceptionalSmallPrime small exceptional p ∧ IsPlusMinusOneModLifts m p)
+  let off := U.filter (fun p ↦ IsNonexceptionalSmallPrime small exceptional p ∧ ¬ IsPlusMinusOneModLifts m p)
+  let exc := U.filter (IsExceptionalSmallPrime small exceptional)
   let L := U.filter (· = level)
   have hparts : (∑ p ∈ U, loss p * Real.log p) =
       (∑ p ∈ on, loss p * Real.log p) + (∑ p ∈ off, loss p * Real.log p) +
-        (∑ p ∈ exc, loss p * Real.log p) + ∑ p ∈ L, loss p * Real.log p :=
-    sum_primeLoss_mul_log_eq U small exceptional (IsPlusMinusOneModLifts m) level hlevel_out loss
-      (fun p hs hne ↦ hzero p ⟨hs, hne⟩)
+        (∑ p ∈ exc, loss p * Real.log p) + ∑ p ∈ L, loss p * Real.log p := by
+    simp only [on, off, exc, L, Finset.sum_filter, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun p _ ↦ ?_
+    simp only [IsNonexceptionalSmallPrime, IsExceptionalSmallPrime]
+    by_cases h : p = level
+    · subst p
+      simp [hlevel_out]
+    · by_cases hp : p ∈ small
+      · by_cases he : exceptional p <;> by_cases hc : IsPlusMinusOneModLifts m p <;> simp [h, hp, he, hc]
+      · simp [h, hp, hzero p ⟨hp, h⟩]
   have hm_pos : (0 : ℝ) < m := Nat.cast_pos.2 (by omega)
   have hon : ∑ p ∈ on, loss p * Real.log p ≤ 4 * (modBound / m) * Real.log cutoff * (1 + Real.log cutoff) := by
     refine Analysis.sum_mul_log_le_of_two_congruence_classes on loss m cutoff hx
       (div_nonneg hmod_nonneg hm_pos.le) ?_ ?_
     · intro p hp
-      obtain ⟨_, hs, he, hc⟩ := by
-        simpa only [on, ordinaryPrimesModLifts, mem_filter] using hp
+      obtain ⟨_, hkind, hc⟩ := by
+        simpa only [on, mem_filter] using hp
       have hcoef : modBound / (m : ℝ) * m = modBound := div_mul_cancel₀ _ hm_pos.ne'
-      exact ⟨(hsmall p hs).1.pos, (hsmall p hs).2, by simpa only [hcoef] using hmod p ⟨hs, he, hc⟩⟩
+      exact ⟨(hsmall p hkind.1).1.pos, (hsmall p hkind.1).2, by simpa only [hcoef] using hmod p ⟨hkind, hc⟩⟩
     · intro p hp
-      obtain ⟨_, hs, _, hc⟩ := by
-        simpa only [on, ordinaryPrimesModLifts, mem_filter] using hp
-      exact ⟨(p + 1) / m, Nat.add_one_div_spec_of_dvd_sub_or_add_one hm (hsmall p hs).1.two_le hc⟩
+      obtain ⟨_, hkind, hc⟩ := by
+        simpa only [on, mem_filter] using hp
+      exact ⟨(p + 1) / m, Nat.add_one_div_spec_of_dvd_sub_or_add_one hm (hsmall p hkind.1).1.two_le hc⟩
   have hoff_total : ∑ p ∈ off, loss p * Real.log p ≤ offBound * Real.log cutoff * (1 + Real.log cutoff) := by
     refine Analysis.sum_mul_log_le_of_le_div off loss cutoff hx hoff_nonneg fun p hp ↦ ?_
-    obtain ⟨_, hs, he, hc⟩ := by
-      simpa only [off, ordinaryPrimesOffModLifts, mem_filter] using hp
-    exact ⟨(hsmall p hs).1.pos, (hsmall p hs).2, hoff p ⟨hs, he, hc⟩⟩
+    obtain ⟨_, hkind, hc⟩ := by
+      simpa only [off, mem_filter] using hp
+    exact ⟨(hsmall p hkind.1).1.pos, (hsmall p hkind.1).2, hoff p ⟨hkind, hc⟩⟩
   have hexc : ∑ p ∈ exc, loss p * Real.log p ≤ exceptionalBound * Real.log cutoff * (1 + Real.log cutoff) := by
     refine Analysis.sum_mul_log_le_of_le_div exc loss cutoff hx hexceptional_nonneg fun p hp ↦ ?_
-    obtain ⟨_, hs, he⟩ := by simpa only [exc, exceptionalSmallPrimes, mem_filter] using hp
-    exact ⟨(hsmall p hs).1.pos, (hsmall p hs).2, hexceptional p ⟨hs, he⟩⟩
+    obtain ⟨_, hkind⟩ := by simpa only [exc, mem_filter] using hp
+    exact ⟨(hsmall p hkind.1).1.pos, (hsmall p hkind.1).2, hexceptional p hkind⟩
   have hL := sum_levelPrimeLoss_mul_log_le U level loss hlevel_nonneg hlevel
   rw [hparts]
   exact (add_le_add (add_le_add (add_le_add hon hoff_total) hexc) hL).trans_eq (by ring)

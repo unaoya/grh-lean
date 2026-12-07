@@ -56,7 +56,7 @@ open DiscreteSeries.Exchange Fintype
 /-- The initial character data `e` and `l` determine the short columns.
 The multiplicity contribution is `step` on `Set.range (fun j ↦ card (n j))`. -/
 def lastPathColumnsFromHalves {Φ : Type} (n : ℕ → Type)
-    [∀ j, Fintype (n j)] [DecidableEq (n 0)]
+    [∀ j, Fintype (n j)]
     (step : ℕ) (e : Φ → ℤ) (l : Φ → n 0 → ℤ) : Φ → ℕ → ℕ :=
   columnsFromHalves (fun _ ↦ (Set.range fun j ↦ card (n j)).indicator (fun _ ↦ step)) e l
 

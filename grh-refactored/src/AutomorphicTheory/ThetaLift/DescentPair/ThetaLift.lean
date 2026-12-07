@@ -1,6 +1,6 @@
 module
 
-public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
+public import NumberTheory.ClassField.HeckeL.NormOneEulerProductProperties
 public import AutomorphicTheory.ThetaLift.DescentPair.BlockMass
 public import AutomorphicTheory.ThetaLift.DescentPair.LiftPairings -- shake: keep
 public import AutomorphicTheory.ThetaLift.DescentPair.ResidueFormAction
@@ -13,7 +13,7 @@ the finite group at the chosen places. The normalized descent is its
 adjoint for the Petersson inner product on `W` and the class sum on `V`.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -22,7 +22,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -101,7 +100,7 @@ to `V`: the theta lift by it takes forms of parameter `l` to forms of parameter 
 lemma DescentPair.FitsParams.isArrow_fockDatum [Nonempty r] {O : DescentPair E r n}
     {l : NumberField.InfinitePlace E → r → ℤ} (hfit : O.FitsParams l) :
     IsArrow O.pairThetaKernel (FormKernel.ofHC l O.signs)
-        (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
+        (FormKernel.ofWeight (s := (1 : n → ℤˣ)) O.columnCount O.detExp O.isHCParam_paramV)
       (O.fockDatum (highestVector O.columnCount O.paramV)) :=
   (hfit.isEdge.isArrow O.charW O.charV O.blockDatum.property).left
 
@@ -137,7 +136,7 @@ lemma DescentPair.ofAlgForm_thetaLift [Nonempty r] {l : NumberField.InfinitePlac
     (hfit : O.FitsParams l) (y : O.FormW l) :
     ofAlgForm O.paramV 1 (O.thetaLift hfit y).val =
       formLift O.pairThetaKernel (FormKernel.ofHC l O.signs)
-        (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
+        (FormKernel.ofWeight (s := (1 : n → ℤˣ)) O.columnCount O.detExp O.isHCParam_paramV)
         (O.fockDatum (highestVector O.columnCount O.paramV)) y :=
   ofAlgForm_toAlgForm O.isHCParam_paramV _
 
@@ -147,7 +146,7 @@ lemma DescentPair.coe_thetaLift [Nonempty r] {l : NumberField.InfinitePlace E �
     (hfit : O.FitsParams l) (y : O.FormW l) :
     (O.thetaLift hfit y).val = (stdSpace E n).toAlgForm O.isHCParam_paramV
       (formLift O.pairThetaKernel (FormKernel.ofHC l O.signs)
-        (FormKernel.ofWeight (stdSpace E n) O.columnCount O.detExp O.isHCParam_paramV)
+        (FormKernel.ofWeight (s := (1 : n → ℤˣ)) O.columnCount O.detExp O.isHCParam_paramV)
         (O.fockDatum (highestVector O.columnCount O.paramV)) y) :=
   rfl
 

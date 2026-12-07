@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeScaleNorm
 public import AutomorphicTheory.ThetaFunction.LeastValuation.CoefficientBounds
 
@@ -7,7 +8,7 @@ public import AutomorphicTheory.ThetaFunction.LeastValuation.CoefficientBounds
 # Least valuations along couplings
 
 Throughout, `v` is the valuation of `ℂ_[p]` with `‖x‖ = p ^ (-v x)`, a series is integral if its
-coefficients lie in the valuation ring `valRingCp p`, and `seriesToCp` views an integral series as a
+coefficients lie in the valuation ring `PadicComplexInt p`, and `seriesToCp` views an integral series as a
 series over `ℂ_[p]`.
 
 ## Main definitions and results
@@ -110,22 +111,23 @@ open IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {X Y : Type}
 
 /-- The constant coefficient of a unit series, with inverse in the valuation ring. -/
-noncomputable def constantUnit {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) :
-    (valRingCp p)ˣ :=
+noncomputable def constantUnit {W : MvPowerSeries X (PadicComplexInt p)} (hW : IsUnit W) :
+    (PadicComplexInt p)ˣ :=
   let a := W.constantCoeff
   have ha : ‖(a : ℂ_[p])‖ = 1 := isUnit_integer_iff_norm_eq_one.1 (isUnit_iff_constantCoeff.1 hW)
-  .mkOfMulEqOne a ⟨(a : ℂ_[p])⁻¹, (norm_inv _).trans_le (by simp [ha])⟩
+  .mkOfMulEqOne a
+    ⟨(a : ℂ_[p])⁻¹, PadicComplexInt.mem_iff_norm_le_one.mpr ((norm_inv _).trans_le (by simp [ha]))⟩
     (Subtype.ext (mul_inv_cancel₀ (norm_ne_zero_iff.1 (ha.trans_ne one_ne_zero))))
 
 /-- The integral logarithmic derivative of the unit factor. -/
-noncomputable def logDerivative {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) (x : X) :=
+noncomputable def logDerivative {W : MvPowerSeries X (PadicComplexInt p)} (hW : IsUnit W) (x : X) :=
   pderiv x W * W.invOfUnit (constantUnit hW)
 
 /-- For integral series `W`, `Ξ` with `W` a unit and `Ξ(0) = 0`, and for any scalar `κ ∈ ℂ_[p]`, the
 logarithmic derivative of `W exp (κ Ξ)` in the variable `x` is `κ ∂Ξ + B` with `B = ∂W / W`
 integral. Here `expSubst a` is the series `exp a` and `seriesToCp` views an integral series as a
 series over `ℂ_[p]`. -/
-lemma logDerivative_spec {W Ξ : MvPowerSeries X (valRingCp p)} (hW : IsUnit W)
+lemma logDerivative_spec {W Ξ : MvPowerSeries X (PadicComplexInt p)} (hW : IsUnit W)
     (hΞ : Ξ.constantCoeff = 0) (κ : ℂ_[p]) (x : X) :
     pderiv x (seriesToCp W * expSubst (κ • seriesToCp Ξ)) =
       (κ • seriesToCp (pderiv x Ξ) + seriesToCp (logDerivative hW x)) *
@@ -143,22 +145,22 @@ lemma logDerivative_spec {W Ξ : MvPowerSeries X (valRingCp p)} (hW : IsUnit W)
 /-- The integral coefficient after one differentiation of `g G` and division by `κ`.
 Extracted from the product rule. -/
 noncomputable def integralDerivStep {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) (y : Y)
-    (A B g : MvPowerSeries Y (valRingCp p)) : MvPowerSeries Y (valRingCp p) :=
-  let κInv : valRingCp p := ⟨κ⁻¹, (norm_inv κ).trans_le (inv_le_one_of_one_le₀ hκ.le)⟩
+    (A B g : MvPowerSeries Y (PadicComplexInt p)) : MvPowerSeries Y (PadicComplexInt p) :=
+  let κInv : PadicComplexInt p := ⟨κ⁻¹, PadicComplexInt.mem_iff_norm_le_one.mpr ((norm_inv κ).trans_le (inv_le_one_of_one_le₀ hκ.le))⟩
   g * A + C κInv * (pderiv y g + g * B)
 
 /-- Let `κ ∈ ℂ_[p]` have norm greater than `1`, and let `∂` be the derivative in the variable `y`.
 If `∂G = (κ A + B) G` with `A`, `B` integral, then for integral `g` we have `∂(g G) = κ g' G` with
 `g'` integral and congruent to `g A` modulo the maximal ideal. -/
 lemma integralDerivStep_spec {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSeries Y ℂ_[p]}
-    {A B : MvPowerSeries Y (valRingCp p)} {y : Y}
+    {A B : MvPowerSeries Y (PadicComplexInt p)} {y : Y}
     (hG : pderiv y G = (κ • seriesToCp A + seriesToCp B) * G)
-    (g : MvPowerSeries Y (valRingCp p)) :
+    (g : MvPowerSeries Y (PadicComplexInt p)) :
     pderiv y (seriesToCp g * G) = κ • (seriesToCp (integralDerivStep hκ y A B g) * G) ∧
-      (integralDerivStep hκ y A B g).map (residue (valRingCp p)) =
-        g.map (residue (valRingCp p)) * A.map (residue (valRingCp p)) := by
+      (integralDerivStep hκ y A B g).map (residue (PadicComplexInt p)) =
+        g.map (residue (PadicComplexInt p)) * A.map (residue (PadicComplexInt p)) := by
   -- `g' = g A + κ⁻¹ (∂g + g B)`, and `κ⁻¹` lies in the maximal ideal
-  let κInv : valRingCp p := ⟨κ⁻¹, (norm_inv κ).trans_le (inv_le_one_of_one_le₀ hκ.le)⟩
+  let κInv : PadicComplexInt p := ⟨κ⁻¹, PadicComplexInt.mem_iff_norm_le_one.mpr ((norm_inv κ).trans_le (inv_le_one_of_one_le₀ hκ.le))⟩
   have h_cancel : C κ * seriesToCp (C κInv) = (1 : MvPowerSeries Y ℂ_[p]) := by
     simp [κInv, ← map_mul, norm_pos_iff.1 (one_pos.trans hκ)]
   dsimp only [integralDerivStep]
@@ -169,7 +171,7 @@ lemma integralDerivStep_spec {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSer
 
 /-- Apply the integral derivative step once per index in the given order. -/
 noncomputable def iteratedDeriv {ι : Type} {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) (t : ι → Y)
-    (A B : ι → MvPowerSeries Y (valRingCp p)) (L : List ι) : MvPowerSeries Y (valRingCp p) :=
+    (A B : ι → MvPowerSeries Y (PadicComplexInt p)) (L : List ι) : MvPowerSeries Y (PadicComplexInt p) :=
   L.foldr (fun i g ↦ integralDerivStep hκ (t i) (A i) (B i) g) 1
 
 /-- Let `κ ∈ ℂ_[p]` have norm greater than `1`. If `∂_(t i) G = (κ A_i + B_i) G` with `A_i`, `B_i`
@@ -177,11 +179,11 @@ integral, then `(∏_(i ∈ T) ∂_(t i)) G = κ ^ #T g G` with `g` integral and
 modulo the maximal ideal. The identity is stated after applying each differential operator `f(∂)`
 and evaluating at `0`: `jet ℂ_[p] f G` is `f(∂) G (0)`. -/
 lemma iteratedDeriv_spec {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSeries Y ℂ_[p]} {ι : Type}
-    {t : ι → Y} {A B : ι → MvPowerSeries Y (valRingCp p)}
+    {t : ι → Y} {A B : ι → MvPowerSeries Y (PadicComplexInt p)}
     (hG : ∀ i, pderiv (t i) G = (κ • seriesToCp (A i) + seriesToCp (B i)) * G)
     (L : List ι) :
     let g := iteratedDeriv hκ t A B L
-    g.map (residue (valRingCp p)) = (L.map fun i ↦ (A i).map (residue (valRingCp p))).prod ∧
+    g.map (residue (PadicComplexInt p)) = (L.map fun i ↦ (A i).map (residue (PadicComplexInt p))).prod ∧
       ∀ f : MvPolynomial Y ℂ_[p],
         jet ℂ_[p] (f * (L.map fun i ↦ .X (t i)).prod) G = κ ^ L.length * jet ℂ_[p] f (seriesToCp g * G) := by
   induction L with
@@ -229,11 +231,11 @@ family (`e τ₁` is odd on `Φ₀`, and no other pair of an odd `a ≤ e τ` an
 `Ξ_τ = ∂Ξ / ∂z_(τ⁺)` agrees with `l (e τ) 0 • z_τ ^ p ^ e τ` in all total degrees up to
 `p ^ e τ`. -/
 lemma IsCouplingFamily.isLowestTerm_pderiv_couplingSum {pr : ℕ → Φ → Φ} {Φ₀ : Finset Φ}
-    {e : Φ → ℕ} {l : ℕ → ℕ → valRingCp p} (he : IsCouplingFamily pr Φ₀ e) {τ : Φ} (hτ : τ ∈ Φ₀) :
+    {e : Φ → ℕ} {l : ℕ → ℕ → PadicComplexInt p} (he : IsCouplingFamily pr Φ₀ e) {τ : Φ} (hτ : τ ∈ Φ₀) :
     IsLowestTerm 1 (rescale (fun x : Φ × Unit ↦ if x.1 ∈ Φ₀ then 1 else 0)
         ((pderiv (pr (e τ) τ, ()) (couplingSum {a : ℕ | Odd a} pr l)).map
-          (residue (valRingCp p))))
-      (.single (τ, ()) (p ^ e τ)) (residue (valRingCp p) (l (e τ) 0)) := by
+          (residue (PadicComplexInt p))))
+      (.single (τ, ()) (p ^ e τ)) (residue (PadicComplexInt p) (l (e τ) 0)) := by
   have hp : 1 < p := Fact.out (p := p.Prime).one_lt
   have h_zero : 0 ∉ {a : ℕ | Odd a} := by simp
   intro d hd
@@ -255,7 +257,7 @@ lemma IsCouplingFamily.isLowestTerm_pderiv_couplingSum {pr : ℕ → Φ → Φ} 
 /-- A series with constant term `1` has lowest term `1 = 1 z ^ 0` for the total degree:
 `IsLowestTerm w f m c` says that, in `w`-weight at most that of `m`, the coefficients of `f` are
 those of `c z ^ m`, here with all weights `1`, `m = 0` and `c = 1`. -/
-lemma isLowestTerm_zero_one {X R : Type} [Fintype X] [CommRing R] {f : MvPowerSeries X R}
+lemma isLowestTerm_zero_one {X R : Type} [CommRing R] {f : MvPowerSeries X R}
     (hf : f.constantCoeff = 1) : IsLowestTerm 1 f 0 1 := by
   intro d hd
   obtain rfl : d = 0 := by
@@ -270,33 +272,33 @@ degree among the `z_τ₁ ^ p ^ a * z_(τ⁺)` with `τ₁ ∈ Φ₀`, `a` odd a
 `z ^ ν'` in `g U` is a unit, where `ν' = powerDegree p Φ₀ e j` is the degree of
 `∏ z_τ ^ (p ^ e τ * j τ)`. -/
 lemma IsCouplingFamily.norm_coeff_powerDegree {pr : ℕ → Φ → Φ} {Φ₀ : Finset Φ} {e : Φ → ℕ}
-    {l : ℕ → ℕ → valRingCp p} (he : IsCouplingFamily pr Φ₀ e)
+    {l : ℕ → ℕ → PadicComplexInt p} (he : IsCouplingFamily pr Φ₀ e)
     (hl : ∀ a : ℕ, Odd a → IsUnit (l a 0)) {j : Φ → ℕ}
-    {g U : MvPowerSeries (Φ × Unit) (valRingCp p)}
-    (hg : g.map (residue (valRingCp p)) = ∏ τ ∈ Φ₀,
+    {g U : MvPowerSeries (Φ × Unit) (PadicComplexInt p)}
+    (hg : g.map (residue (PadicComplexInt p)) = ∏ τ ∈ Φ₀,
       (pderiv (pr (e τ) τ, ()) (couplingSum {a : ℕ | Odd a} pr l)).map
-        (residue (valRingCp p)) ^ j τ)
+        (residue (PadicComplexInt p)) ^ j τ)
     (hU : U.constantCoeff = 1) :
     ‖coeff (powerDegree p Φ₀ e j) (seriesToCp (g * U))‖ = 1 := by
   classical
   -- After reducing and putting `z_τ₁ = 0` for `τ₁ ∉ Φ₀` (the map `Z`), the lowest term of `g U` is
   -- `lead * z ^ ν'` with `lead ≠ 0`.
-  let Z := rescale (R := ResidueField (valRingCp p)) fun x : Φ × Unit ↦ if x.1 ∈ Φ₀ then 1 else 0
-  let lead : ResidueField (valRingCp p) := ∏ τ ∈ Φ₀, residue (valRingCp p) (l (e τ) 0) ^ j τ
+  let Z := rescale (R := ResidueField (PadicComplexInt p)) fun x : Φ × Unit ↦ if x.1 ∈ Φ₀ then 1 else 0
+  let lead : ResidueField (PadicComplexInt p) := ∏ τ ∈ Φ₀, residue (PadicComplexInt p) (l (e τ) 0) ^ j τ
   have h_lead : lead ≠ 0 := prod_ne_zero_iff.2 fun τ hτ ↦
     pow_ne_zero _ ((residue_ne_zero_iff_isUnit _).2 (hl (e τ) (he.odd τ hτ)))
   have hg_low :
-      IsLowestTerm 1 (Z (g.map (residue (valRingCp p)))) (powerDegree p Φ₀ e j) lead := by
+      IsLowestTerm 1 (Z (g.map (residue (PadicComplexInt p)))) (powerDegree p Φ₀ e j) lead := by
     rw [hg, map_prod]
     refine IsLowestTerm.prod fun τ hτ ↦ ?_
     simpa [Z, mul_comm] using (he.isLowestTerm_pderiv_couplingSum (l := l) hτ).pow (j τ)
   have h_coeff :
-      coeff (powerDegree p Φ₀ e j) (Z ((g * U).map (residue (valRingCp p)))) = lead := by
-    have hU_low : IsLowestTerm 1 (Z (U.map (residue (valRingCp p)))) 0 1 :=
+      coeff (powerDegree p Φ₀ e j) (Z ((g * U).map (residue (PadicComplexInt p)))) = lead := by
+    have hU_low : IsLowestTerm 1 (Z (U.map (residue (PadicComplexInt p)))) 0 1 :=
       isLowestTerm_zero_one (by simp [← coeff_zero_eq_constantCoeff_apply, Z, hU])
     rw [map_mul, map_mul, hg_low.mul hU_low _ (by simp), add_zero, mul_one, coeff_monomial_same]
   rw [coeff_rescale, coeff_map] at h_coeff
-  rw [coeff_map, Subring.coe_subtype, ← isUnit_integer_iff_norm_eq_one]
+  rw [coeff_map, ValuationSubring.coe_subtype, ← isUnit_integer_iff_norm_eq_one]
   exact (residue_ne_zero_iff_isUnit _).1 (right_ne_zero_of_mul (h_coeff.trans_ne h_lead))
 
 /-- The coefficients of the substitution `z_0 = δ_0 z' + z''`, `z_c = δ_c z'` for `c ≠ 0`, in two
@@ -353,7 +355,7 @@ lemma monomial_mul_prod_X_partner {R : Type} [CommRing R] (pr : ℕ → Φ → �
 
 /-- The iterated derivative coefficient for the product of copies. -/
 noncomputable def copyDeriv {X ι : Type} [Fintype X] {κ : ℂ_[p]} (hκ : 1 < ‖κ‖)
-    {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) (Ξ : MvPowerSeries X (valRingCp p))
+    {W : MvPowerSeries X (PadicComplexInt p)} (hW : IsUnit W) (Ξ : MvPowerSeries X (PadicComplexInt p))
     (t : ι → X) (L : List ι) :=
   iteratedDeriv hκ (fun i ↦ (t i, (1 : Fin 2))) (fun i ↦ copySubst 1 (pderiv (t i) Ξ))
     (fun i ↦ copySubst 1 (logDerivative hW (t i))) L
@@ -363,13 +365,13 @@ unit and `Ξ(0) = 0`, let `δ 0 = 1` and let `G = F(z' + z'') ∏_(c ≠ 0) F(δ
 `z''` of the variables. Differentiating `G` in the variables `z''_(t i)`, `i ∈ T`, gives
 `κ ^ #T g G` with `g` integral and `g(z', 0) ≡ ∏ ∂_(t i) Ξ` modulo the maximal ideal. -/
 lemma copyDeriv_spec {X ι : Type} [Fintype X] {κ : ℂ_[p]} (hκ : 1 < ‖κ‖)
-    {W Ξ : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) (hΞ : Ξ.constantCoeff = 0)
+    {W Ξ : MvPowerSeries X (PadicComplexInt p)} (hW : IsUnit W) (hΞ : Ξ.constantCoeff = 0)
     {F : MvPowerSeries X ℂ_[p]} (hF : F = seriesToCp W * expSubst (κ • seriesToCp Ξ))
     {n : ℕ} {δ : Fin (n + 1) → ℂ_[p]} (hδ : δ 0 = 1) {G : MvPowerSeries (X × Fin 2) ℂ_[p]}
     (hG : G = ∏ c : Fin (n + 1), copySubst (couplingSubst δ c) F) (t : ι → X) (L : List ι) [DecidableEq ι] (hL : L.Nodup) :
     let g := copyDeriv hκ hW Ξ t L
-    (killCompl (Function.Embedding.sectL X 0) g).map (residue (valRingCp p)) =
-      ∏ i ∈ L.toFinset, (pderiv (t i) Ξ).map (residue (valRingCp p)) ∧
+    (killCompl (Function.Embedding.sectL X 0) g).map (residue (PadicComplexInt p)) =
+      ∏ i ∈ L.toFinset, (pderiv (t i) Ξ).map (residue (PadicComplexInt p)) ∧
       ∀ f : MvPolynomial (X × Fin 2) ℂ_[p],
         jet ℂ_[p] (f * ∏ i ∈ L.toFinset, .X (t i, 1)) G = κ ^ L.toFinset.card * jet ℂ_[p] f (seriesToCp g * G) := by
   have h_log (i : ι) : pderiv (t i, 1) G =
@@ -394,9 +396,9 @@ the coefficient of `z' ^ ν' * z'' ^ ν''` in the product `G = F(z' + z'') ∏_(
 by `couplingSubst δ` has valuation `|j| v(κ) - v(ν''!)`, where `|j| = ∑ j τ` and
 `ν''! = ∏ (ν'' x)!`. -/
 lemma IsCouplingFamily.norm_coeff_pairExponent {pr : ℕ → Φ → Φ} {Φ₀ : Finset Φ} {e : Φ → ℕ}
-    {l : ℕ → ℕ → valRingCp p} (he : IsCouplingFamily pr Φ₀ e)
+    {l : ℕ → ℕ → PadicComplexInt p} (he : IsCouplingFamily pr Φ₀ e)
     (hl : ∀ a : ℕ, Odd a → IsUnit (l a 0)) {κ : ℂ_[p]} (hκ : 1 < ‖κ‖)
-    {W U : MvPowerSeries (Φ × Unit) (valRingCp p)} (hW : IsUnit W) (hU : U.constantCoeff = 1)
+    {W U : MvPowerSeries (Φ × Unit) (PadicComplexInt p)} (hW : IsUnit W) (hU : U.constantCoeff = 1)
     {F : MvPowerSeries (Φ × Unit) ℂ_[p]}
     (hF : F = seriesToCp W * expSubst (κ • seriesToCp (couplingSum {a : ℕ | Odd a} pr l)))
     {n : ℕ} {δ : Fin (n + 1) → ℂ_[p]} (hδ : δ 0 = 1)
@@ -429,9 +431,9 @@ lemma IsCouplingFamily.norm_coeff_pairExponent {pr : ℕ → Φ → Φ} {Φ₀ :
   let ι : Φ × Unit ↪ (Φ × Unit) × Fin 2 := Function.Embedding.sectL (Φ × Unit) 0
   have hG_zero : killCompl ι G = seriesToCp U := by
     simp [G, ι, killCompl_copySubst, couplingSubst, ← h_prod]
-  have hg_zero : (killCompl ι g).map (residue (valRingCp p)) = ∏ τ ∈ Φ₀,
+  have hg_zero : (killCompl ι g).map (residue (PadicComplexInt p)) = ∏ τ ∈ Φ₀,
       (pderiv (pr (e τ) τ, ()) (couplingSum {a : ℕ | Odd a} pr l)).map
-        (residue (valRingCp p)) ^ j τ := by
+        (residue (PadicComplexInt p)) ^ j τ := by
     simp only [ι, hg_res, prod_sigma, prod_const, card_range]
   have h_unit : ‖coeff ν'₀ (seriesToCp g * G)‖ = 1 := by
     rw [show ν'₀ = ν'.embDomain ι from (Finsupp.embDomain_eq_mapDomain ι ν').symm,
@@ -485,7 +487,7 @@ theta function `C.θ`, and suppose that `Θ = C.thetaProd μ m = ∏ θ(μ_i z) 
 factorization `Θ(ϖ z) = W exp (κ Ξ)` with scalars `ϖ`, `κ ∈ ℂ_[p]`, integral series `W`, `Ξ` and
 `Ξ(0) = 0`. Then `W` is a unit, since its constant term is `Θ(0) = 1`. -/
 lemma isUnit_of_rescale_thetaProd_eq [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
-    {μ : J → X → ℂ_[p]} {m : J → ℕ} {ϖ κ : ℂ_[p]} {W Ξ : MvPowerSeries X (valRingCp p)}
+    {μ : J → X → ℂ_[p]} {m : J → ℕ} {ϖ κ : ℂ_[p]} {W Ξ : MvPowerSeries X (PadicComplexInt p)}
     (hΞ : Ξ.constantCoeff = 0)
     (hW : (C.thetaProd μ m).rescale (fun _ : X ↦ ϖ) = seriesToCp W * expSubst (κ • seriesToCp Ξ)) :
     IsUnit W := by
@@ -506,15 +508,15 @@ lemma rescale_scaledThetaProd_mem_range [PadicPlace p] {J X : Type} [Fintype J] 
 lemma norm_coeff_le_one_of_mem_seriesToCp_range {X : Type} {F : MvPowerSeries X ℂ_[p]}
     (hF : F ∈ seriesToCp.range) (a : X →₀ ℕ) : ‖coeff a F‖ ≤ 1 := by
   obtain ⟨G, rfl⟩ := hF
-  exact (coeff a G).property
+  exact PadicComplexInt.mem_iff_norm_le_one.mp (coeff a G).property
 
 /-- Read the coefficients of the rescaled product in the valuation ring. -/
 noncomputable def integralScaledThetaProd [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
     (μ : J → X → ℂ_[p]) (m : J → ℕ) (δ : Fin 6 → ℤ_[p]) (ϖ : ℂ_[p])
     (h : (C.scaledThetaProd μ m δ).rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range) :
-    MvPowerSeries X (valRingCp p) :=
+    MvPowerSeries X (PadicComplexInt p) :=
   fun a ↦ ⟨coeff a ((C.scaledThetaProd μ m δ).rescale fun _ : X ↦ ϖ),
-    norm_coeff_le_one_of_mem_seriesToCp_range h a⟩
+    PadicComplexInt.mem_iff_norm_le_one.mpr (norm_coeff_le_one_of_mem_seriesToCp_range h a)⟩
 
 omit [PrimeSevenModEight d] in
 /-- The integral product has constant term one and recovers the scaled product over `ℂ_p`. -/
@@ -550,7 +552,7 @@ valuation of a coefficient of degree `ν` in a product `∏ (H_c Θ)(z_c)` over 
 `|j| = ∑ j τ` and `ν''! = ∏ (ν'' x)!`. -/
 lemma leastValLE_partnerDegree_of_isCouplingFamily [PadicPlace p] {J Φ : Type}
     [Fintype J] [Fintype Φ] {μ : J → Φ × Unit → ℂ_[p]} {m : J → ℕ} {pr : ℕ → Φ → Φ} {ϖ : ℂ_[p]}
-    {l : ℕ → ℕ → valRingCp p} {Φ₀ : Finset Φ} {e : Φ → ℕ} (h_inert : chiK d p = -1) (hp : 2 < p)
+    {l : ℕ → ℕ → PadicComplexInt p} {Φ₀ : Finset Φ} {e : Φ → ℕ} (h_inert : chiK d p = -1) (hp : 2 < p)
     (hμ : ∀ (i : J) (x : Φ × Unit), ‖μ i x‖ ≤ 1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hl : ∀ a : ℕ, Odd a → IsUnit (l a 0))
     (hΘ : HasNormalForm (partnerExponents d p) pr ϖ l (C.thetaProd μ m))

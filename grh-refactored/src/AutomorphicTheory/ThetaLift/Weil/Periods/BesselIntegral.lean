@@ -3,6 +3,7 @@ module
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import Foundations.Analysis.Adelic.QuotientMeasure.UnfoldingInStages
 public import AutomorphicTheory.Weil.DualPair.WeilAction
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # Integrals over the Bessel subgroup and the orbits surviving unipotent twists
@@ -140,9 +141,12 @@ private lemma exists_unitriangular_mul_map_mem_matrix (w : ι → ℤ) {A : Set 
   · exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (hq _))
 
 open scoped Pointwise in
+omit [Fintype X] in
 /-- The rational points are cocompact in the adelic Bessel subgroup B of Y: there is a compact C ⊆ B
 such that every g ∈ B has a rational γ ∈ B with γg ∈ C. -/
 lemma isCocompact_ratBessel : (Y.ratBessel.subgroupOf Y.besselGroup).IsCocompact := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- Reduce first the image of `g` in `U(X)`, which is compact modulo rational points, and then the
   -- unipotent part, whose entries are moved into a compact set by a rational unitriangular matrix.
   -- Adding the rational `q a` moves an adele `a` into the compact set `A`.
@@ -209,6 +213,7 @@ lemma isCocompact_ratBessel : (Y.ratBessel.subgroupOf Y.besselGroup).IsCocompact
   rw [Set.mem_preimage, h_factor]
   exact Set.mul_mem_mul β_mem (Set.mem_image_of_mem Y.inclX (δ_mem (p g)))
 
+omit [Fintype X] in
 /-- Let `J` be the Gram matrix of `V` mapped to the adeles, and `h(v, w) = vᴴ J w` its form. Let
 `x` be supported in grades above `max 0 k` (hypothesis `hx`) and `y` in grade `-k` (hypothesis
 `hy`). Then the Eichler map of `x`, `y` and `h(y, y) / 2` is the matrix, in rational coordinates,
@@ -269,11 +274,13 @@ quotient of B by its rational points: Haar measure times a chosen cutoff. -/
 noncomputable abbrev besselMeasure : Measure Y.besselGroup :=
   (Y.ratBessel.subgroupOf Y.besselGroup).quotMeasure haar
 
+omit [Fintype X] in
 /-- The measure `UnitaryGroups.Grading.besselMeasure` is finite, since the rational points are cocompact in
 `B`. -/
 instance isFiniteMeasure_besselMeasure : IsFiniteMeasure Y.besselMeasure :=
   isFiniteMeasure_quotMeasure_of_cocompact _ Y.isCocompact_ratBessel
 
+omit [Fintype X] in
 /-- The left Haar measure of the adelic Bessel group `B` is right invariant, that is, `B` is
 unimodular, since its rational points have finite covolume. -/
 instance isMulRightInvariant_haar_besselGroup : IsMulRightInvariant (G := Y.besselGroup) haar :=
@@ -339,15 +346,20 @@ private lemma besselRow_eq_of_ratCoordMatrix_eq_eichlerMap {q : Type*} [Fintype 
   simp [besselRow, hu, eichlerMap, vecMulVec_apply, h_x, h_xJ, h_yJ, ← mul_assoc, ← map_mul,
     Y.genericConst.property]
 
+omit [Fintype X] in
 /-- Eichler maps translate the row. There is a continuous family `u b` of elements of the unipotent
 group, indexed by the row vectors `b`, such that the row of `n * u b` is `b` plus the row of `n`
 for every unipotent `n`; `u b` is the Eichler map of
 `UnitaryGroups.Grading.besselRow_eq_of_ratCoordMatrix_eq_eichlerMap`. -/
-private lemma exists_continuous_unipotent_besselRow_mul {q : Type*} [Fintype q]
+private lemma exists_continuous_unipotent_besselRow_mul {q : Type*}
     (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
     ∃ u : (q × X → 𝔸 E) → G E ε, Continuous u ∧ (∀ b : q × X → 𝔸 E, u b ∈ Y.unipotent) ∧
       ∀ n : G E ε, n ∈ Y.unipotent → ∀ b : q × X → 𝔸 E,
         Y.besselRow v (n * u b) = b + Y.besselRow v n := by
+  let : Fintype q := Fintype.ofInjective (fun j ↦ (v j : ι))
+    (Subtype.val_injective.comp v.injective)
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- `x` is the indicator of grade `1`, and `y b` lives on `X`, in grade `0`.
   let J : Matrix ι ι (𝔸 E) := V.J.map toAdele
   let x : ι → 𝔸 E := Pi.single 1 1 ∘ Y.gradeOf
@@ -412,7 +424,7 @@ noncomputable def besselMeasureMeanFactor : ℝ :=
   Y.besselMeasure.real Set.univ / (stdSpace E X).quotMeasure.real Set.univ
 
 /-- The Bessel mean integrates with the quotient-measure ratio. -/
-lemma integral_besselMeasure_eq_of_mean_spec {q : Type*} [Fintype q]
+lemma integral_besselMeasure_eq_of_mean_spec {q : Type*}
     (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
     let row (n : G E ε) (p : q × X) : 𝔸 E :=
       ↑Y.genericConst * (V.ratCoordMatrix n - 1) (v p.fst) (Y.indexEquiv (.inl p.snd))
@@ -424,13 +436,17 @@ lemma integral_besselMeasure_eq_of_mean_spec {q : Type*} [Fintype q]
         φ (⟨n, Y.unipotent_le_besselGroup hn⟩ * ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩) =
           f a (row n)) →
       (f_mean : ∀ a : G E (1 : X → ℤˣ), IsContPeriodic (ratVectors E (q × X)) (f a) ∧
-        quotMean (ratVectors E (q × X)) (f a) = M a) →
+        (let : Fintype q := Fintype.ofInjective (fun j ↦ (v j : ι))
+           (Subtype.val_injective.comp v.injective)
+         quotMean (ratVectors E (q × X)) (f a)) = M a) →
       (M_cont : Continuous M) → (M_inv : (stdSpace E X).Γ.FixesLeft M) →
       ∫ r : Y.besselGroup, φ r ∂Y.besselMeasure =
         (c : ℂ) * ∫ a : G E (1 : X → ℤˣ), M a ∂(stdSpace E X).quotMeasure := by
   -- Let `pr : Y.besselGroup → U(X)` be the projection. Averaging `φ - M ∘ pr` over the Eichler maps
   -- `u b` gives 0, so its integral for `Y.besselMeasure` vanishes; and `M ∘ pr` integrates to a
   -- multiple of `∫ M`.
+  let : Fintype q := Fintype.ofInjective (fun j ↦ (v j : ι))
+    (Subtype.val_injective.comp v.injective)
   intro row c
   let pr := Y.besselProj
   have unip_part := Y.mul_inv_inclX_besselProj_mem_unipotent
@@ -558,7 +574,7 @@ abbrev Survives (D : ι' → ℤ) (w : Matrix ι' ι (𝔸 E)) : Prop :=
     V.homBicharacter V' (Y.stringMap Y' * V.ratCoordMatrix u) (Y.stringMap Y') =
       V.homBicharacter V' (w * V.ratCoordMatrix u) w
 
-omit [Fintype X'] in
+omit [Fintype X'] [Fintype X] in
 /-- Let `T` be `Y.stringMap Y'`, the rational map V → V' that kills `X` and the last string vector
 and sends each other string vector to a multiple of the string vector of `V'` with the same number.
 Suppose that `w` survives the unipotent twists for target weights `D` (`UnitaryGroups.Grading.Survives`:
@@ -629,7 +645,7 @@ lemma formAdjoint_mul_self_mulVec_apply_eq_of_survives {w : Matrix ι' ι (𝔸 
     formAdjoint, Y.J_inv_eq_gradedGram, map_gradedGram_mul_apply, mulVec_apply_eq_sum, mul_sum,
     mul_comm t (toAdele _), j_ne_zero, Matrix.mul_assoc, mul_sub] using h_phase
 
-omit [WeilData E] [Fintype X] in
+omit [WeilData E] [Fintype X] [Fintype X'] in
 /-- Let `k` be an index of `Y'` whose weight is at least `0` if `k` is on the string and at least
 `1` otherwise; as the weight off the string is `0`, `k` is on the string. Write `T` for
 `Y.stringMap Y'`. There is an index `a` of `Y` with (a) weight one more than `k`; (b) `T k a` a
@@ -643,6 +659,8 @@ lemma exists_gradeOf_succ_isUnit_stringMap (k : ι')
       ∀ {w : Matrix ι' ι (𝔸 E)}, Y.AgreesWithStringMap Y' w → ∀ m : ι' → 𝔸 E,
         (∀ l : ι', Y'.gradeOf l ≤ Y'.gradeOf k ∨ m l = 0) →
         m ⬝ᵥ (fun l : ι' ↦ w l a) = m k * Y.stringMap Y' k a := by
+  let : Fintype X' := Fintype.ofInjective (Y'.indexEquiv ∘ Sum.inl)
+    (Y'.indexEquiv.injective.comp Sum.inl_injective)
   -- `k` lies on the string: off it the weight is `0` and the hypothesis asks for weight `≥ 1`.
   obtain ⟨x' | k', rfl⟩ := Y'.indexEquiv.surjective k
   · simp at hk
@@ -659,7 +677,7 @@ lemma exists_gradeOf_succ_isUnit_stringMap (k : ι')
       at hk hw hm ⊢
     grind [sum_eq_single k', sum_eq_zero]
 
-omit [WeilData E] in
+omit [WeilData E] [Fintype X] [Fintype X'] in
 /-- Let `w` be of type `UnitaryGroups.Grading.AgreesWithStringMap` and let `γ` lie in `Y.besselGroup`. Then
 `δ w γ` is again of type `AgreesWithStringMap` exactly when `δ` lies in `Y'.besselGroup`. Here `δ`
 and `γ` are taken in rational coordinates. -/
@@ -690,6 +708,7 @@ lemma agreesWithStringMap_mul_iff {w : Matrix ι' ι (𝔸 E)} {γ : G E ε} (h�
       (1 : Matrix ι' ι' (𝔸 E)) * (w * V.ratCoordMatrix γ)) b a = 0
   simp (disch := grind) [hδ b a, agrees b a]
 
+omit [Fintype X] [Fintype X'] in
 /-- Let `T = Y.stringMap Y'` be the map that kills `X` and the last string vector of `V` and sends
 each other string vector to a multiple of the same-numbered string vector of `V'`. Suppose `w`
 agrees with `T` at every entry `(b, a)` where `a` has positive grade and `b` has grade below that
@@ -772,12 +791,15 @@ lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStr
   rw [← V.formAdjoint_formAdjoint _ w, Y'.formAdjoint_apply Y, ← adj_eq, ← formAdjoint_apply,
     formAdjoint_formAdjoint]
 
+omit [Fintype X'] [Fintype X] in
 /-- Let the map `x` over `E` survive the unipotent twists (target weights `0`). Then `x` is
 injective on the span of the basis vectors of positive weight: its restriction to them has a left
 inverse. -/
 private lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
     (hx : Y.Survives Y' 0 (x.map toAdele)) :
     HasLeftInv (k := univ.filter fun a : ι ↦ 0 < Y.gradeOf a) (x.submatrix id (↑)) := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   set A : Finset ι := univ.filter fun a : ι ↦ 0 < Y.gradeOf a with hA
   -- A kernel vector `u` vanishes, by induction on the weight of the coordinate.
   refine .of_ker_le_bot fun u hu ↦ funext (int_weight_induction (fun a : A ↦ Y.gradeOf a) ?_)
@@ -818,6 +840,7 @@ private lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
   split_ifs at shift_eq <;> simp [Y.N_ne_zero_and_star_eq.1, Y.genericConst.prop.1,
     u_ne] at shift_eq
 
+omit [Fintype X'] [Fintype X] in
 /-- Let `w` be a rational map `V → V'`, meaning an adelic matrix coming from a matrix over `E`, that
 survives the unipotent twists with target weights `0` (`UnitaryGroups.Grading.Survives`). That is, for every
 `u` in `Y.unipotent` with `u - 1` of degree at least `2` and `w (u - 1)` of degree at least `1`,
@@ -830,6 +853,8 @@ rational unitary `δ` of `V'` makes `δ w` (in rational coordinates) agree with 
 lemma exists_agreesWithStringMap (w : Matrix ι' ι (𝔸 E)) (hw : w ∈ ratMatrices E ι' ι)
     (survives : Y.Survives Y' 0 w) :
     ∃ δ ∈ V'.Γ, Y.AgreesWithStringMap Y' (V'.ratCoordMatrix δ * w) := by
+  let : Fintype X := Fintype.ofInjective (Y.indexEquiv ∘ Sum.inl)
+    (Y.indexEquiv.injective.comp Sum.inl_injective)
   -- On the basis vectors of positive weight, `w` and `stringMap` are injective and have the same
   -- Gram matrix; Witt's theorem moves one to the other.
   obtain ⟨w, rfl⟩ := hw

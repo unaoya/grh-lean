@@ -2,6 +2,9 @@ module
 
 public import GaloisRepresentations.Existence.General.Algebra.AbelianFunctorOperations
 public import GaloisRepresentations.Existence.Cohomology.Etale.LongExactSequences
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Criteria for comparison maps of Ext cohomology of functors of points to be bijective

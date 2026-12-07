@@ -12,6 +12,7 @@ public import AutomorphicTheory.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BranchingPairingBounds
 public import Representations.DiscreteSeries.YoungDiagram.General.ColumnBasis
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-!
 # Denominator and norm bounds for the last-path period
@@ -56,7 +57,7 @@ lemma smul_vacuumDatum_indicator_mem_raises_of_rank_le
     (ThetaLift.liftDenominator A depth (Core.numInfPlaces (P.E s)) columnRank P.d rowRank : ℂ) •
         (P.vacuumScale s ^ card (n' × n) •
           vacuumDatum (stdSpace (P.E s) n) (stdSpace (P.E s) n') 𝔪 (Pi.single x 1)) ∈
-      (thetaKernel hκ (1 * P.jetScale s) ha hb K).raises 1 1 1 := by
+      (P.normalizedThetaKernel hκ 1 ha hb K).raises 1 1 1 := by
   have h_dvd : (A ^ depth) ^ (2 * Core.numInfPlaces (P.E s) * card (n' × n)) *
       (A ^ depth * P.d) ^ boxes κ (card n') ∣
       ThetaLift.liftDenominator A depth (Core.numInfPlaces (P.E s)) columnRank P.d rowRank := by
@@ -75,7 +76,7 @@ along the last rows with the vacuum data on each edge. -/
 noncomputable abbrev lastPathBranchingClassPeriod
     {E A : Type} [Field E] [CMType E] [WeilData E] [CommRing A]
     {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
-    {m : ℕ} [Nonempty (ι (false, m, m))]
+    {m : ℕ}
     {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
     {e : Bool → ℕ → NumberField.InfinitePlace E → ℤ}
     {l : NumberField.InfinitePlace E → ι (false, m, m) → ℤ}

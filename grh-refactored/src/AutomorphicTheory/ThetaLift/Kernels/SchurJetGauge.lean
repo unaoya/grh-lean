@@ -6,6 +6,9 @@ public import AutomorphicTheory.ThetaLift.Kernels.DiagonalWeight
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.StandardDataStability
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility
 public import AutomorphicTheory.ThetaLift.Chains.VacuumDatumCombinations
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-!
 # p-adic gauge bounds for one theta lift
@@ -41,7 +44,7 @@ See `UpperBound.Divisibility.LocalDivisibility` and
 
 /-! ## Standard data and the p-adic gauge of a theta kernel -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -134,7 +137,7 @@ lemma omega_mem_raises_of_schurJet_le {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
       rw [← weylGauge_embFin (g := g * 1) (γ := γ), ← weylGauge_mul_of_mem_integralAbove (hk := hγ),
         one_mul, mul_one]
 
-/-- Take the theta kernel (`ThetaLift.thetaKernel`) of scale `c * P.jetScale s`, at any level `K`, of the
+/-- Take the normalized theta kernel (`CyclotomicTower.Parameters.normalizedThetaKernel`) of scale `c` at level `K`, of the
 standard definite spaces of ranks `n`, `n'` over the CM field `P.E s`, with characters `a`, `b` of
 exponents `ea`, `eb` and weight `(κ, e)` (`IsLiftWeight`). Here `P.jetScale s` is the scale at
 which Taylor series of theta functions are taken and `P.d` is the prime with `P.K = ℚ(√(-P.d))`.
@@ -151,11 +154,11 @@ lemma mem_raises_of_standardData {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
     {Φ : ↥((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
     {δ : NumberField.RingOfIntegers P.K} (hδ : δ ≠ 0)
     (hΦ : Φ.val ∈ standardData ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) δ) :
-    Φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1
+    Φ ∈ (P.normalizedThetaKernel hκ c ha hb K).raises 1 1
         ((‖ιₚ c‖ / ‖ιₚ (star (δ : ℂ) * P.d)‖) ^ boxes κ (card n')) := by
   -- Apply `omega_mem_raises_of_schurJet_le` with `x = d = y = 1`; the entrywise bound is
   -- `norm_jet_jetSeries_le_pow`.
-  have h_one : (thetaKernel hκ (c * P.jetScale s) ha hb K).ω (1, 1 * 1 * 1) Φ = Φ := by
+  have h_one : (P.normalizedThetaKernel hκ c ha hb K).ω (1, 1 * 1 * 1) Φ = Φ := by
     simp [Prod.mk_one_one]
   rw [← h_one]
   refine omega_mem_raises_of_schurJet_le hΦ (one_mem _) (one_mem _) (u := 1) (by simp)
@@ -182,12 +185,12 @@ lemma mem_raises_predictedDivisibility_factorialLoss {c : ℂ} {K : Subgroup (Gf
     {Φ : ↥((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
     (hΦ : Φ.val ∈ standardData ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) 1) :
     let N : ℕ := card n'
-    Φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1
+    Φ ∈ (P.normalizedThetaKernel hκ c ha hb K).raises 1 1
       (p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
         directionJetFactorialLoss p (card (P.Φ s)) N (boxes κ N)) : ℝ)) := by
   -- Apply the Schur entry bound with every column retained and no charges.
   intro N
-  have h_one : (thetaKernel hκ (c * P.jetScale s) ha hb K).ω (1, 1 * 1 * 1) Φ = Φ := by
+  have h_one : (P.normalizedThetaKernel hκ c ha hb K).ω (1, 1 * 1 * 1) Φ = Φ := by
     simp [Prod.mk_one_one]
   rw [← h_one]
   refine omega_mem_raises_of_schurJet_le hΦ (one_mem _) (one_mem _) (d := 1) (u := 1) (by simp)
@@ -195,9 +198,8 @@ lemma mem_raises_predictedDivisibility_factorialLoss {c : ℂ} {K : Subgroup (Gf
   simpa [N, diagonalWeight_one, eraseHeightOne_empty, fillingCharge_zero] using
     norm_schurJet_jetSeries_le_of_charges_factorialLoss hp hκ.1 hf hc ∅ 0 (by simp [IsChargeExponent]) i' i
 
-/-- Take the theta kernel (`ThetaLift.thetaKernel`) of weight `(κ, e)`, with `κ` giving the column numbers
-of the diagrams, and of scale `c * P.jetScale s`, where `P.jetScale s` is the scale of Taylor series
-of theta functions and `‖ιₚ c‖ ≤ 1` for the chosen embedding `ιₚ : ℂ →+* ℂ_[p]`. Let `f` be a datum
+/-- Take the normalized theta kernel of weight `(κ, e)`, with `κ` giving the column numbers
+of the diagrams, and of scale `c`, where `‖ιₚ c‖ ≤ 1` for the chosen embedding `ιₚ : ℂ →+* ℂ_[p]`. Let `f` be a datum
 such that `d • f` is standard for the natural number `N ≠ 0`. If `d * (N * P.d) ^ L` divides `M`,
 where `L` is the number of boxes of `κ` in columns of height below `card n'`, then `M • f` does not
 increase the `p`-adic gauge `AutomorphicForm.weylGauge` (`ThetaLift.Kernel.raises` with bound `1`). -/
@@ -209,7 +211,7 @@ lemma smul_mem_raises_of_dvd {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
     (hf : (d : ℂ) • f.val ∈
       standardData (p := p) ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) N)
     (hc : ‖ιₚ c‖ ≤ 1) (hM_dvd : d * (N * P.d) ^ boxes κ (card n') ∣ M) :
-    (M : ℂ) • f ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises (p := p) 1 1 1 := by
+    (M : ℂ) • f ∈ (P.normalizedThetaKernel hκ c ha hb K).raises (p := p) 1 1 1 := by
   -- Write `M = d * (N * P.d) ^ boxes * q`. The datum `d • f` is standard for `N`, so it raises
   -- gauges by at most `(‖ιₚ c‖ / ‖ιₚ (N * P.d)‖) ^ boxes`; `(N * P.d) ^ boxes` cancels the divisor.
   obtain ⟨q, rfl⟩ := hM_dvd

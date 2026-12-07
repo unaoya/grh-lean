@@ -12,7 +12,7 @@ Local block calculations and the vanishing argument at the bottom of the theta t
 Source: undetermined. The formulas establish vanishing at the initial descent of the tower.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
 
 @[expose] public section
 
@@ -20,7 +20,6 @@ open ThetaLift
 
 open Exchange
 
-open PoincareMap
 
 open FiniteGL
 

@@ -1,6 +1,7 @@
 module
 
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.SemilocalProducts
+public import NumberTheory.ClassField.SplittingCharacters.WeilData
 public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLevelStructure
 
 /-!
@@ -15,7 +16,7 @@ Source: new. The additive character of the filling data at the selected places, 
 proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

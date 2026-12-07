@@ -10,7 +10,7 @@ The rational group `U V.J` acts on the Schur coordinate space `WeylIndex n κ �
 through its archimedean components and the weight `(κ, e)`.
 -/
 
-open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups
 
 namespace UnitaryGroups.Space
 end UnitaryGroups.Space

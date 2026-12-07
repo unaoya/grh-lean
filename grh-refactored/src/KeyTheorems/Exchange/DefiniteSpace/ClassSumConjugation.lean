@@ -1,7 +1,9 @@
 module
 
-public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
+public import AutomorphicTheory.Weil.DualPair.KernelLaws
+public import Foundations.PowerSeries.General.Algebra.PolynomialOperators
 
 /-!
 # Conjugating class sums and invariant Fock coefficients
@@ -12,7 +14,7 @@ Source: new. Conjugation of class sums on standard definite spaces and invariant
 shown for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField DiscreteSeries FormalSeries MatrixAlgebra NumberFields ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -24,7 +26,6 @@ open Exchange
 
 open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -51,7 +52,7 @@ level `stdLevel`, of the theta kernel of `(I_m, I_m)` with characters `c⁻¹, c
 sum of the kernel of `(I_m⁻, I_m)` with characters `c υ ^ m, c υ ^ m` and function `χ ∘ det`. Here
 `υ = upsilonU1` is the splitting character of `WeilData E` on the norm-one ideles, and
 `η = 𝔪.normNegOne` is the unit mod 𝔪 that is the reduction of a chosen element of norm -1. -/
-lemma stdClassSumNegPhase_spec {m : ℕ} [NeZero m] :
+lemma stdClassSumNegPhase_spec {m : ℕ} :
     let n := stdClassSumNegPhase E m
     ‖n‖ = 1 ∧ ∀ (𝔪 : Modulus E) (c : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ) (γ : ℂ),
       (∀ g : G E (1 : Fin m → ℤˣ), γ * stdClassSum (stdLevel E (Fin m))
@@ -83,7 +84,7 @@ def carrierClassSumFactor (m : ℕ) {𝔪 : Modulus E} (χ : MulChar 𝔪.Residu
 variable {E} in
 /-- The phase and the residue character have norm one, so the squared norms of the two exchange
 coefficients multiply. -/
-lemma norm_carrierClassSumFactor_sq (m : ℕ) [NeZero m] {𝔪 : Modulus E}
+lemma norm_carrierClassSumFactor_sq (m : ℕ) {𝔪 : Modulus E}
     (χ : MulChar 𝔪.ResidueRing ℂ) (γ₁ γ₂ : ℂ) :
     ‖carrierClassSumFactor m χ γ₁ γ₂‖ ^ 2 = ‖γ₂‖ ^ 2 * ‖γ₁‖ ^ 2 := by
   have h_phase : ‖stdClassSumNegPhase E m‖ = 1 := (stdClassSumNegPhase_spec E (m := m)).1
@@ -108,7 +109,7 @@ runs over the infinite places and `y⁻_τ` is the `m × m` block of variables i
 copies of the compact group `U(0, m)`.
 Here `Ω = realPairWeil 0 0` is the real Weil representation of the pair with both weights `0`, and
 `⟨·, ·⟩ = Fock.fockInner` is the sesquilinear form of the Fock space. -/
-lemma fockInner_realPairWeil_variableMinor_pow_eq_self {m : ℕ} [NeZero m]
+lemma fockInner_realPairWeil_variableMinor_pow_eq_self {m : ℕ}
     (u : GInf E (-1 : Fin m → ℤˣ)) :
     let v : PairFock E (-1 : Fin m → ℤˣ) (1 ⊕ᵥ -1 : Fin (2 * m) ⊕ Fin m → ℤˣ) :=
       Fock.polyVector (realSigns E (homSigns (-1) (1 ⊕ᵥ -1)))

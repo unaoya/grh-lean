@@ -1,5 +1,7 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
+public import GaloisRepresentations.PadicHodge.PeriodRings.AinfThetaKernel
 public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixNormBounds
 public import GaloisRepresentations.PadicHodge.Lifting.ExponentLattices
 

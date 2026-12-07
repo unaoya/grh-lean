@@ -2,6 +2,9 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.Etale.DenseSubfunctors
 public import GaloisRepresentations.Existence.Cohomology.Etale.FunctorTensor
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
 
 /-!
 # Relative chains ℤ[V]/ℤ[U]: local isomorphisms, transfer, excision and gluing

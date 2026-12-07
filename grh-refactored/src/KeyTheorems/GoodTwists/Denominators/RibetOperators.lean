@@ -116,7 +116,7 @@ lemma primePowDivisibilityBound_spec {p : ℕ} [ThePrime p] {b : EllAdicIntegers
 generator of a place `A` over `w ∤ p`. -/
 lemma normalizingAvatar_tameGenerator {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
     [PadicIso p]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] (O : DescentPair E r n)
     {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hw : ↑p ∉ w.asIdeal) :
     (normalizingAvatar O hA.tameGenerator : PadicAlgCl p) = 1 := by
   rw [normalizingAvatar_eq_of_isFrob_inv hA hw 0 (inv_mem hA.tameGenerator.prop), pow_zero]
@@ -147,7 +147,7 @@ lemma exists_isCommonRibetElement_ellVal_le {E : Type} [Field E] [CMType E]
     {oddBound : ℕ} (h_oddBound : oddBound ≠ 0)
     (h_odd_length : ∀ᶠ A : CoeffRing p in Filter.atTop, ∀ e < O.rankDiff, ∀ ν : ℕ,
       Module.length A (shaOdd p E A e ν) ≤ IsDiscreteValuationRing.addVal A oddBound)
-    {Y : Type} [Fintype Y] {sys : Y → Isotypic (stdSpace E n) (O.columnCount, O.detExp)}
+    {Y : Type} [Finite Y] {sys : Y → Isotypic (stdSpace E n) (O.columnCount, O.detExp)}
     {wt : (E →+* ℂ) → Multiset ℤ}
     (h_isRepOfType : ∀ x : Y, IsRepOfType level.placesAboveLevel O O.rankDiff wt
       (fun i : O.ChosenIndex ↦ scaledTypePoly O c i * (X - 1) ^ O.rankDiff)
@@ -173,6 +173,7 @@ lemma exists_isCommonRibetElement_ellVal_le {E : Type} [Field E] [CMType E]
       ellVal (ℓ := p) (groupOrder ^ 2 * d) ≤ liftValuationBound (card r) O.rankDiff ram sel
           localDefect (ribetError O.rankDiff levelPlaceCount (padicValNat p oddBound)
             (padicValNat p groupOrder) separation budget) := by
+  let : Fintype Y := Fintype.ofFinite Y
   simp only [IsLiftWithTwistedLattice] at h_lift
   choose jumps R hR h_trace γ y h_lattice h_selmer using
     fun x : sys ⁻¹' 𝓧 ↦ h_lift (sys x) x.prop
@@ -389,7 +390,7 @@ lemma exists_heckePolyOnForms_eq_zero {E : Type} [Field E] [CMType E] [WeilData 
       ((GaloisRep.eventually_notMem_star_notMem 1 O.places.toFinset).mono
         fun w h_off h_prime ↦ ⟨isSplit_of_q_prime h_prime, by grind⟩)
   obtain ⟨w, ⟨-, -, hℓ, h_eigen⟩, hw, hS⟩ :
-      ∃ w : FinPlace E, B.IsOffLevel ![] w ∧ w.IsSplit ∧ w ∉ O.places.conjClosure :=
+      ∃ w : FinPlace E, B.IsOffLevel (ℓ := p) ![] w ∧ w.IsSplit ∧ w ∉ O.places.conjClosure :=
     ((B.eventually_isOffLevel (L := ![])).and_frequently h_split).exists
   refine ⟨w, hw, hS, fun x v hv hv₀ h_weak ↦ ?_⟩
   have h_hecke : HasHeckePolyAt (toSmoothForm v :

@@ -208,8 +208,8 @@ imposed on all columns of height less than `N` at `σ`, divided by `p ^ e`, plus
 at `pr e σ`. -/
 lemma ThetaFunction.norm_rpow_sum_cost_eq_prod_congruenceModulus {p : ℕ} [Fact p.Prime] {Φ : Type*}
     [Fintype Φ]
-    [DecidableEq Φ] (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ) (κ : Φ → ℕ → ℕ) {π : valRingCp p}
-    {root : ℕ → valRingCp p} (h_root : ∀ e : ℕ, root e ^ p ^ e = π)
+    [DecidableEq Φ] (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ) (κ : Φ → ℕ → ℕ) {π : PadicComplexInt p}
+    {root : ℕ → PadicComplexInt p} (h_root : ∀ e : ℕ, root e ^ p ^ e = π)
     (c : ℕ → Φ → CongruenceChoice) :
     ‖π‖ ^ ∑ e ∈ S, ∑ σ : Φ, (c e σ).cost p e N (κ σ) (κ (pr e σ)) =
       ∏ τ : Φ, ∏ h : Fin N,

@@ -116,9 +116,8 @@ lemma eq_zero_of_forall_hom_eq_zero {a : A} (h_eval : ∀ u : A →+ QZ, u a = 0
 
 /-! ### The embedding of `ZMod n` -/
 
-/-- For `n` nonzero, the additive homomorphism `ℤ/n → ℚ/ℤ` sending the class of `k` to the class
-of `k / n`. -/
-def ofZMod (n : ℕ) [NeZero n] : ZMod n →+ QZ :=
+/-- The additive homomorphism `ℤ/n → ℚ/ℤ` sending the class of `k` to the class of `k / n`. -/
+def ofZMod (n : ℕ) : ZMod n →+ QZ :=
   ZMod.lift n ⟨zmultiplesHom QZ (NumberFields.QZ.mk (n : ℚ)⁻¹), int.divByNat_self n⟩
 
 variable [NeZero n]
@@ -203,8 +202,8 @@ attribute [instance] isClosed_topologicalClosure
 namespace QZChar
 
 /-- The additive map sending a continuous 1-cocycle of `G` with values in `ℤ/n` (trivial action)
-to the character `G → ℚ/ℤ` obtained by composing with the embedding `ofZMod n`. -/
-noncomputable abbrev ofZModCocycle (n : ℕ) [NeZero n] :
+to the character `G → ℚ/ℤ` obtained by composing with `ofZMod n`. -/
+noncomputable abbrev ofZModCocycle (n : ℕ) :
     Z1 (Representation.trivial ℤ G (ZMod n)) →+ QZChar G :=
   pairMapZ1 (ContinuousMonoidHom.id G) (ofZMod n).toIntLinearMap
 

@@ -38,7 +38,7 @@ lemma scale_inequalities :
 
 /-- As a real number, `D.a` is the product of the scales `D.x` and `D.b`. -/
 lemma cast_a : (D.a : ℝ) = D.x * D.b := by
-  rw [a, cast_mul, ← D.exp_logX, ← D.exp_logB]
+  rw [AdmissibleData.WeightScales.a, cast_mul, ← D.exp_logX, ← D.exp_logB]
 
 /-- `q₁ x₁` divides `a = x b`. Here `x₁ = D.natX₁` is the second scale of the data and
 `q₁ = D.q₁` is the order of the root of unity that generates the field `E` of the data over `K`. -/
@@ -47,7 +47,7 @@ lemma q₁_mul_natX₁_dvd_a : D.q₁ * D.natX₁ ∣ D.a := D.dvd_natB.mul_left
 /-- The division in `offWeight = a / x₁` is exact, so `offWeight` is this quotient as a real
 number. -/
 lemma cast_offWeight : (D.offWeight : ℝ) = D.a / D.x₁ := by
-  rw [offWeight, cast_div_charZero ((dvd_mul_left D.natX₁ D.q₁).trans D.q₁_mul_natX₁_dvd_a),
+  rw [AdmissibleData.WeightScales.offWeight, cast_div_charZero ((dvd_mul_left D.natX₁ D.q₁).trans D.q₁_mul_natX₁_dvd_a),
     ← D.exp_logX₁]
 
 /-- The natural number `D.natB` is the scale `D.b` as a real number. -/
@@ -72,7 +72,7 @@ instance : HasLogBound D u D.logX₁ (Real.log D.logX₁) := by
 /-- The exponent `s = D.towerExp`, which satisfies `2 ^ s = m ^ 22`, is at most `log x₁`, since
 `s ≤ 32 log x` and `10⁶ log x ≤ log x₁`. -/
 instance : D.HasLogUpper D.towerExp (Real.log D.logX₁) := by
-  grind [D.scale_inequalities, HasLogBound, exp_log, towerExp_le]
+  grind [D.scale_inequalities, HasLogBound, exp_log, AdmissibleData.TowerRanks.towerExp_le]
 
 /-- If `exp l' ≤ F ≤ exp l`, then `|log F| ≤ max l (-l')`. The upper exponent given here for
 `log F` comes from the bound `max l (-l') ≤ 99 log b + exp (max l (-l') - 99 log b)`. -/
@@ -114,7 +114,7 @@ instance [HasLogBound D u (D.m ^ 22) l] : HasLogBound D u (ofNat(2) ^ D.towerExp
   -- `m = 2 ^ (e + 1)` and `s = 22 * (e + 1)`, so `2 ^ s = m ^ 22`
   obtain ⟨hm, hs⟩ := D.binaryPowerIndex_spec
   generalize rankPowerIndex 2 D.m = e at hm hs
-  have h_pow : (2 : ℝ) ^ D.towerExp = D.m ^ 22 := by simp [hm, hs, pow_mul]
+  have h_pow : (2 : ℝ) ^ D.towerExp = D.m ^ 22 := by simp [← hm, hs, pow_mul]
   rwa [h_pow]
 
 /-- `a = x b` has the exponent `log b + log x`. -/
@@ -165,7 +165,7 @@ lemma towerExp_ne_zero : D.towerExp ≠ 0 := by
 satisfy `m ^ 22 = 2 ^ s`. -/
 lemma m_pow_eq_two_pow_towerExp : D.m ^ 22 = 2 ^ D.towerExp := by
   rw [D.binaryPowerIndex_spec.2, pow_mul]
-  exact congrArg (· ^ 22) D.binaryPowerIndex_spec.1
+  exact congrArg (· ^ 22) D.binaryPowerIndex_spec.1.symm
 
 end AdmissibleData
 end

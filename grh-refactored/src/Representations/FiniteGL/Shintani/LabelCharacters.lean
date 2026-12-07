@@ -5,6 +5,9 @@ public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalIn
 public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 public import Representations.FiniteGL.Shintani.CosetDescent
 public import Representations.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Green.HallAlgebra
+public import Representations.FiniteGL.Green.HallBlockAverages
+public import Representations.FiniteGL.Green.HallFrobeniusReciprocity
 
 /-!
 # Label characters Ξ_c: orthonormality, central idempotents and twisting by χ∘det

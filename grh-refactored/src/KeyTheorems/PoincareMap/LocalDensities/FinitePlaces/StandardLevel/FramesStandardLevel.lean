@@ -1,6 +1,13 @@
 module
 
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.LatticePlaceData
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorConvolutions
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroupConjugation
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorHeisenbergMeasures
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.EichlerIsometries
 
 /-!
 # Place data and gauges at a finite place from the lattice of integral vectors
@@ -228,7 +235,7 @@ lemma exists_intGL_mulVec_mem_commonVectors {x y u k : T.G}
     exact ⟨h_int.mulVec ht, by simpa only [smul_mulVec, sub_mulVec] using h_cong.mulVec ht⟩
 
 /-- Evaluate the common-vector bound using a matrix of common columns. -/
-noncomputable def commonColumnBound {r : Type} [Fintype r]
+noncomputable def commonColumnBound {r : Type}
     (i : r) (Y : Matrix F.FreeIndex r A) (u : F.FreeIndex → A) : ℝ≥0∞ :=
   P.contentIndex i (Yᴴ *ᵥ u)
 

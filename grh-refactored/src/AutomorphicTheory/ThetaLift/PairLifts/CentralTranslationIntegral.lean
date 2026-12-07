@@ -22,7 +22,7 @@ The character of the kernel has norm one on integral determinants.
 Source: undetermined.
 -/
 
-open AutomorphicForm ClassField MatrixAlgebra NumberFields PadicHodge UnitaryGroups Weil
+open AutomorphicForm ClassField MatrixAlgebra NumberFields UnitaryGroups Weil
 
 @[expose] public section
 

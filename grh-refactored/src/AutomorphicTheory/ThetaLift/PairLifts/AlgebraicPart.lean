@@ -15,7 +15,7 @@ Source: undetermined.
 
 open ThetaLift (pairLiftVolumeFactor)
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -23,7 +23,6 @@ open ThetaLift
 
 open Exchange
 
-open PoincareMap
 
 section AlgebraicPartFactors
 
@@ -225,8 +224,6 @@ theorem integralAlgebraicPartAtLevel_eq_mul_inverseL_of_chosenPlaces (πM : ℂ)
   dsimp only [LValueData.integralLiftNormFactor]
   rw [ClassField.CriticalPair.integralAlgebraicPartAtLevel, h_norm ϑ,
     (p.hasWeight.mul ϑ.hasWeight).L_inv (h_unram ϑ), mul_assoc]
-
-alias integralLiftNormFactorAt_spec := integralAlgebraicPartAtLevel_eq_mul_inverseL_of_chosenPlaces
 
 end Normalization
 

@@ -1,5 +1,6 @@
 module
 
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import NumberTheory.NumberFields.General.NumberTheory.CMBase
 

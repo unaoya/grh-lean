@@ -2,6 +2,8 @@ module
 
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.BesselVector
 public import KeyTheorems.PoincareMap.LocalDensities.Places.OneFrame
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorFrameCoordinates
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Stable products of integral frame vectors

@@ -24,7 +24,7 @@ graded lattices. This uses the behaviour at the level prime and the coefficient
 formula after each pair of unfolding steps.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -36,7 +36,7 @@ namespace AutomorphicForm.IsSplitLevel
 /-- At a level place, neither it nor its conjugate is among the smaller chosen places
 or the support of the twist. -/
 lemma notMem_conjClosure_chosen_twist {E I : Type} [Field E] [CMType E]
-    {S : Finset (FinPlace E)} {N m : ℕ} [Fact N.Prime] (hS : IsSplitLevel S N)
+    {S : Finset (FinPlace E)} {N m : ℕ} (hS : IsSplitLevel S N)
     {w : FinPlace E} (hw : w ∈ S) (chosen : I → FinPlace E) (ϑ : ClassField.TameChar E m)
     (h_bound : ∀ u ∈ Set.range chosen, u.q < N) (h_div : N ∣ m) :
     w ∉ (Set.range (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace E))).conjClosure := by
@@ -60,7 +60,7 @@ open TensorProduct in
 /-- A paired chain invariant under diagonal scalar translation kills a form with
 zero cyclic scalar sum if the target translation fixes one of the pairs. -/
 theorem doubleLiftChain_eq_zero_of_centralRep_sum_eq_zero
-    {E : Type} [Field E] [CMType E] [WeilData E]
+    {E : Type} [Field E] [CMType E]
     {n S : ℕ → Type} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
     [∀ i, AddCommGroup (S i)] [∀ i, Module ℂ (S i)]
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
@@ -118,7 +118,7 @@ theorem integral_unfoldBesselStageFromForm_mul_transposedFormLift
     (t : (WeylIndex (X 0) κ → ℂ) →ₗ[ℂ] ℂ) (φ : AlgForm (E := E) (X 0) κ e₀)
     (ξ : ∀ j, GInf E (ε j)) (y : ∀ j, Gf E (I j))
     (j : ℕ) (hj : j + 1 ≤ m) (x : G E (ε (j + 1)))
-    (J : Subgroup (Gf E (I (j + 1)))) {X' : Type} [Fintype X'] [DecidableEq X']
+    (J : Subgroup (Gf E (I (j + 1)))) {X' : Type} [DecidableEq X']
     (Y' : Grading (V (j + 1 + 1)) N X' (m - (j + 1) - 1))
     {e₁ : GInf E (ε (j + 1)) → ℂ} {e₂ : GInf E (ε (j + 1 + 1)) → ℂ}
     (z : (V (j + 1 + 1)).Form e₂)
@@ -150,31 +150,34 @@ namespace UnitaryGroups.Grading
 open scoped Pointwise
 open AutomorphicForm.Seesaw
 
-/-- The shift of the projected lattice supplies the lower bound at the next stage.
-If the lattice cannot split at a level place when the next string is odd, this also
-forces the upper bound. -/
-lemma hasLatticeBounds_of_shift_and_not_splits
+/-- If the unfolded stage has nonzero value, a bounded orbit and the shift of its
+projected lattice give the next lattice bounds. Vanishing at split lattices
+supplies the upper bound when the next string is odd. -/
+lemma hasLatticeBounds_of_boundedOrbit_of_nonzero
     {E X X' I I' : Type} [Field E] [CMType E]
-    [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+    [DecidableEq X] [DecidableEq X']
     [Fintype I] [DecidableEq I] [Fintype I'] [DecidableEq I']
     {ε : I → ℤˣ} {ε' : I' → ℤˣ} {V : Space E I ε} {V' : Space E I' ε'}
     {N : E} {s k : ℕ} {Y : Grading V N X s} {Y' : Grading V' N (X' ⊕ Unit) (s - 1)}
-    {a π q : (𝔸f E)ˣ} {u : unitary (𝔸f E)} {S : Finset (FinPlace E)}
-    {x : Gf E I} {x' : Gf E I'}
+    {a π q shift : (𝔸f E)ˣ} {u : unitary (𝔸f E)} {S : Finset (FinPlace E)}
+    {x : Gf E I} {x' : Gf E I'} {value : ℂ}
     (hL : Y'.SpansLattice a π u) (hπ : IsSplitSquarefree S N π)
     (hq : ∀ w : FinPlace E, w ∈ S ∨ star w ∈ S → Valued.v (q.val w) = 1)
-    {shift : (𝔸f E)ˣ}
     (h_shift_one : (Y.latticePlus 1).map ((Y.stringMapFin Y').restrictScalars (Ô E)) =
       shift.val • Y'.latticeMinus 1)
-    (h_upper : q.val ^ k • Y.latticeMinus x ≤ Y.latticeMinus 1)
-    (h_shift : (star q / shift).val •
-      (Y.latticePlus x).map ((Y.stringMapFin Y').restrictScalars (Ô E)) ≤ Y'.latticeMinus x')
-    (h_not_splits : Odd (s - 1) → ∀ w ∈ S, ¬Y'.LatticeSplitsAt w x') :
+    (h_orbit : Y.HasBoundedOrbit q.val k x) (h_ne : value ≠ 0)
+    (h_shift : ∀ r ∈ Y.besselFin, Y.IsGraded (V.lattice (r * x)) →
+      (star q / shift).val •
+        (Y.latticePlus (r * x)).map ((Y.stringMapFin Y').restrictScalars (Ô E)) ≤
+          Y'.latticeMinus x')
+    (h_vanish : Odd (s - 1) → ∀ w ∈ S, Y'.LatticeSplitsAt w x' → value = 0) :
     Y'.HasLatticeBounds q.val (k + 1) x' := by
-  have h_lower := smul_latticeMinus_le_of_map_latticePlus h_shift_one h_upper h_shift
+  obtain ⟨r, hr, h_graded, h_bounds⟩ := h_orbit
+  have h_lower := smul_latticeMinus_le_of_map_latticePlus h_shift_one h_bounds.upper
+    (h_shift r hr h_graded)
   obtain h_bounds | ⟨hs, w, hw, h_split⟩ := hL.hasLatticeBounds_or_latticeSplitsAt hπ hq h_lower
   · exact h_bounds
-  · exact (h_not_splits hs w hw h_split).elim
+  · exact (h_ne (h_vanish hs w hw h_split)).elim
 
 end UnitaryGroups.Grading
 

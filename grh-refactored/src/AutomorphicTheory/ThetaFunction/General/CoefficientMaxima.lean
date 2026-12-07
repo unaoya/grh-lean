@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexInt
 public import AutomorphicTheory.ThetaFunction.CM.Integrality.IntegralParameter
 public import Foundations.PowerSeries.General.Algebra.SeriesBounds
 
@@ -81,11 +82,12 @@ lemma monomialCoeffMaximizer_spec [Fintype I] (order : List (I →₀ ℕ))
       (Finset.le_sup' v (mem_boundedMonomials.2 he_deg))⟩
     exact List.le_of_mem_argmax (f := v) (h_mem m hm) h_e
 
+omit [Fintype X] in
 /-- For integral coefficients, substitution into series with zero constant coefficient is bounded
 at `α` by the maximum over the contributing monomials. -/
-lemma norm_coeff_subst_mul_le_monomialCoeffMax [Fintype I] {f : I → MvPowerSeries X ℂ_[p]}
+lemma norm_coeff_subst_mul_le_monomialCoeffMax [Finite X] [Fintype I] {f : I → MvPowerSeries X ℂ_[p]}
     (hf : HasSubst f) (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ)
-    (G : MvPowerSeries I (valRingCp p)) :
+    (G : MvPowerSeries I (PadicComplexInt p)) :
     ‖coeff α ((seriesToCp G).subst f * s)‖ ≤ monomialCoeffMax f s α := by
   let a (d : I →₀ ℕ) : ℂ_[p] := coeff α ((∏ i : I, f i ^ d i) * s)
   have h_nonneg : 0 ≤ monomialCoeffMax f s α :=
@@ -104,7 +106,8 @@ lemma norm_coeff_subst_mul_le_monomialCoeffMax [Fintype I] {f : I → MvPowerSer
   rw [h_sum]
   refine norm_sum_le_of_forall_le_of_nonneg h_nonneg fun d hd ↦ ?_
   have hd_deg : d.degree ≤ α.degree := by simpa [Nat.lt_succ_iff] using hd
-  have h_coeff : ‖coeff d (seriesToCp G)‖ ≤ 1 := (coeff d G).property
+  have h_coeff : ‖coeff d (seriesToCp G)‖ ≤ 1 :=
+    PadicComplexInt.mem_iff_norm_le_one.mp (coeff d G).property
   have h_le : ‖a d‖ ≤ monomialCoeffMax f s α :=
     le_sup' (fun m ↦ ‖a m‖) (mem_boundedMonomials.2 hd_deg)
   simpa only [one_mul] using norm_mul_le_of_le h_coeff h_le

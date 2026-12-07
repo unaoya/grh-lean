@@ -47,7 +47,7 @@ the unitary group of the identity form. Source: V. Platonov, A. Rapinchuk, Algeb
 number theory, ch. 3 and 5; B. H. Gross, Algebraic modular forms, Israel J. Math. 113 (1999) 61-93.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 namespace UnitaryGroups.Variety
 end UnitaryGroups.Variety
@@ -339,7 +339,7 @@ lemma relIndex_ne_zero_of_isLevel (K : Subgroup (Gf E n)) [IsLevel K] :
 says that `w i` is split), a matrix `k` in `localIntGL n (w i)` = GL_n(O_{w i}) put at the split
 place `w i` by `UnitaryGroups.ofSplitPlace` reduces to `reduceGL k`, the reduction of `k` modulo `w i`, at
 `w i` and to `1` at the other places of the family. -/
-lemma reduceFamily_ofSplitPlace [Finite ι] [IsConjApart w] [DecidableEq ι] (i : ι)
+lemma reduceFamily_ofSplitPlace [IsConjApart w] [DecidableEq ι] (i : ι)
     (k : localIntGL n (w i)) :
     reduceFamily w ⟨ofSplitPlace (IsConjApart.star_ne (w := w) i i) k, by simp⟩ =
       Pi.mulSingle i (reduceGL k) := by

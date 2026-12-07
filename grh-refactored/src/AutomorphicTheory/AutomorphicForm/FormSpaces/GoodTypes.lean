@@ -1,7 +1,7 @@
 module
 
 public import Foundations.LinearAlgebra.General.NumberTheory.FiniteFieldCharacters
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
 public import Representations.FiniteGL.Labels
 
 /-! # Finite general linear groups and products of character idempotents -/

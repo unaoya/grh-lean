@@ -8,6 +8,12 @@ public import GaloisRepresentations.Existence.PadicComparison.Crystalline.Crysta
 public import GaloisRepresentations.Selmer.PadicHodge.Limit.CrystallineLimit
 public import GaloisRepresentations.Existence.Shimura.CongruenceRelation.EichlerShimura
 public import GaloisRepresentations.Existence.Shimura.Transfer.Lefschetz
+public import GaloisRepresentations.Existence.Cohomology.Hodge.PointClasses
+public import GaloisRepresentations.Existence.General.Geometry.LineBundles
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
+public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.GaloisCoveringTransfer
 
 /-!
 # Eigenquotients for Hecke eigensystems and the Galois representations they cut out
@@ -159,7 +165,7 @@ variable {ρ T}
 exists, and it is continuous if the `ρ i` are. Continuity of `ρ i` is assumed in the form in
 which it is used: `g ↦ f (ρ i g x)` is continuous for every `x` and every `ℚ_ℓ`-linear
 `f : V i → ℚ̄_ℓ ^ N`, so no topology on `V i` is needed. -/
-lemma exists_isEigenQuotient [Fintype ι] [∀ i, Module.Finite ℚ_[ℓ] (V i)]
+lemma exists_isEigenQuotient [Finite ι] [∀ i, Module.Finite ℚ_[ℓ] (V i)]
     [TopologicalSpace Γ] [IsTopologicalGroup Γ]
     (h_comm : ∀ (i : ι) (s : σ) (g : Γ), Commute (T i s) (ρ i g))
     (hρ_cont : ∀ (i : ι) (x : V i) {N : ℕ} (f : V i →ₗ[ℚ_[ℓ]] Fin N → PadicAlgCl ℓ),
@@ -289,7 +295,7 @@ crystalline (`hρ`), `toGp` (from `[OverGp Γ ℓ]`) of open image, and the `T i
 other and with `Γ`. Let `γ : ℚ̄_ℓ → ℂ_ℓ` agree with `a ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)`. If `u` is not a Hodge–Tate
 jump of `r` at `γ`, some combination `c` of words in `σ` has (a) `c(a ∘ θ) = 1` and
 (b) `c(T)` killing the vectors of Hodge–Tate weight `u` in each `ℂ_ℓ ⊗ V i`. -/
-lemma IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero [Fintype ι]
+lemma IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero [Finite ι]
     [∀ i, Module.Finite ℚ_[ℓ] (V i)] {γ : PadicAlgCl ℓ →ₐ[ℤ_[ℓ]] ℂ_[ℓ]} {u : ℤ}
     {a : Gp ℓ} (ha : ∀ x : PadicAlgCl ℓ, γ x = a x)
     (hTρ : ∀ (i : ι) (s : σ) (g : Γ), Commute (T i s) (ρ i g))
@@ -419,7 +425,7 @@ open scoped NumberField
 open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- If `R` is the localization of `𝓞 E` at a set `M` of denominators prime to `w`, then `R` is
 integral at every place `A` of `Ω` above `w`. -/
-lemma Existence.Variety.algebraMap_mem_of_isLocalization {E : Type} [Field E] [NumberField E]
+lemma Existence.Variety.algebraMap_mem_of_isLocalization {E : Type} [Field E]
     [Algebra E Ω] {R : Subalgebra (𝓞 E) E} {M : Submonoid (𝓞 E)} [IsLocalization M R]
     {w : FinPlace E} (hM : M ≤ w.asIdeal.primeCompl) {A : ClosurePlace} (hA : IsPlaceOver A w)
     (x : R) :
@@ -569,7 +575,7 @@ the model `X` act through the legs of the levels `l w` (`hT_pull`), whose pull-b
 the Hecke polynomial of `θ` at `w` kills `r s` for every geometric Frobenius `s` at `A`. -/
 lemma Existence.Variety.Model.aeval_heckePoly_eq_zero_of_isEigenQuotient {E : Type} [Field E] [CMBase E]
     {a d₀ : ℕ} [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
-    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] [ThePrime ℓ] [Algebra E Ω]
+    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [ThePrime ℓ] [Algebra E Ω]
     (M : Submonoid (𝓞 E)) [IsLocalization M R] [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ)
     {w : SafePlace 𝔑} {A : ClosurePlace} (hA : IsPlaceOver A w.val.val)
     (hR : ∀ x : CommRingCat.of R, algebraMap (CommRingCat.of R) Ω x ∈ A)
@@ -645,7 +651,7 @@ crystalline cohomology. Then for `s` a geometric Frobenius at `A` and `(s, k)` a
 Hecke polynomial of `ιℓ ∘ θ` at `w` kills `decompRep r A` at `(s, k)`. -/
 lemma Existence.Variety.Model.isKilledBy_heckePoly_of_isEigenQuotient {E : Type} [Field E] [CMBase E]
     {a d₀ : ℕ} [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
-    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] [ThePrime ℓ] [Algebra E Ω]
+    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [ThePrime ℓ] [Algebra E Ω]
     (M : Submonoid (𝓞 E)) [IsLocalization M R] [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ)
     {w : SafePlace 𝔑} {A : ClosurePlace} (hA : IsPlaceOver A w.val.val)
     (hR : ∀ x : CommRingCat.of R, algebraMap (CommRingCat.of R) Ω x ∈ A)

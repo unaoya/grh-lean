@@ -9,6 +9,7 @@ public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.ThetaLift.Kernels.RowSize
 public import AutomorphicTheory.AutomorphicForm.General.ExponentialSupremum
+public import AutomorphicTheory.ThetaFunction.JetScale.SchurJets
 
 /-!
 # Conjugate growth exponent for a jet map
@@ -42,7 +43,7 @@ def jetMapConjugateExponentAt {Φ : Type} [Fintype Φ]
 
 end ThetaLift
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 open Finset Real in
 /-- For a single translate the coefficient bound is one. The Schur term of
@@ -77,9 +78,9 @@ theorem sqrt_weylNormSq_schurJet_finHeisenbergOp_le_exp
       (P.vacuumConjugateExponent s (Fintype.card n' * Fintype.card n))
       (Fintype.card n) (Fintype.card n') L (rankAt fun _ : P.Φ s ↦ n') κ
       (ThetaLift.jetRowSize (q / P.bigOmega s))
-    √(weylNormSq (σ ∘ (schurJet κ (jetSeries V (c * P.jetScale s)
+    √(weylNormSq (σ ∘ (P.normalizedSchurJet κ c
       (pairWeil (stdSpace (P.E s) n) (stdSpace (P.E s) n') a b ((1, g), 1, h)
-        (V.finHeisenbergOp x (P.intVacuum V)))) *ᵥ ξ))) ≤
+        (V.finHeisenbergOp x (P.intVacuum V))) *ᵥ ξ))) ≤
       exp exponent * √(weylNormSq (σ ∘ ξ)) := by
   intro V exponent
   refine (P.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination

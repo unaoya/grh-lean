@@ -536,7 +536,7 @@ lemma mem_labelFixedForms_iff {c : (i : O.ChosenIndex) → (ResField (O.chosenPl
 open scoped Classical in
 /-- The forms of the base level are those fixed by the label idempotent in the specified
 level and character space. The supplied group order is divisible by each class stabilizer order. -/
-noncomputable def baseLevelOfLabels [Nonempty n] (O : DescentPair E r n) (groupOrder : ℕ)
+noncomputable def baseLevelOfLabels (O : DescentPair E r n) (groupOrder : ℕ)
     (c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X])
     (h_aut : ∀ g : Gf E n,
       Nat.card (classAut (stdSpace E n).Γf (stdLevel E n) g) ∣ groupOrder) :

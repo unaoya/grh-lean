@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.Basic
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
 
 /-!
 # Traces and L² bounds for Bessel functions
@@ -48,7 +49,7 @@ Let σ(u) = `PoincareMap.simpleRootSum` u be the sum of the entries of u just ab
 (e_0, …, e_{ϱ-1}, z) (`MatrixAlgebra.Shape.besselFrame`). Here A is a commutative star ring.
 -/
 
-open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis DiscreteSeries MatrixAlgebra NumberFields UnitaryGroups
 
 namespace Analysis.IsIdempotentKernel
 end Analysis.IsIdempotentKernel

@@ -4,6 +4,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.DescentPair.CriticalCharacterPairLift
 public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
 public import AutomorphicTheory.ThetaFunction.GaloisConjugation
+public import AutomorphicTheory.ThetaFunction.JetScale.SchurJets
 
 /-!
 # Conjugation of the pair lift
@@ -11,7 +12,7 @@ public import AutomorphicTheory.ThetaFunction.GaloisConjugation
 The pair lift commutes with conjugation of its character data.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -109,12 +110,15 @@ lemma LValueData.map_pairLift {P : Parameters} {s : ℕ} (n : Type) [Fintype n] 
   let f : V.finitePart := pairWeilFinite (stdSpace (P.E s) Unit) (stdSpace (P.E s) n)
     X.descentPair.charW X.descentPair.charV (g, h) X.descentPair.blockDatum
   calc σ (P.jetScale s) ^ D * σ (X.kernelForm g h i)
-    _ = σ ((schurJet X.descentPair.columnCount (jetSeries V (P.jetScale s) f) *ᵥ 1) i) := by
+    _ = σ ((P.normalizedSchurJet X.descentPair.columnCount 1 f.val *ᵥ 1) i) := by
+      simp only [normalizedSchurJet, LinearMap.comp_apply, one_mul]
       rw [← map_pow, ← map_mul, ← X.schurJet_jetSeries_eq_kernelForm]
       rfl
     _ = (schurJet X.descentPair.columnCount
           ((jetSeries V (P.jetScale s) f).map (σ : ℂ →+* ℂ)) *ᵥ 1) i := by
-      simp [mulVec, dotProduct, ← map_schurJet X.isLiftWeight]
+      simp [normalizedSchurJet, LinearMap.comp_apply, one_mul, mulVec, dotProduct,
+        ← map_schurJet X.isLiftWeight]
+      rfl
     _ = (schurJet Y.descentPair.columnCount (jetSeries V t (L f)) *ᵥ 1) i' := by
       rw [hL_jet f f.prop, schurJet_rename_perm X.isLiftWeight.1 e, submatrix_mulVec_equiv]
       rfl

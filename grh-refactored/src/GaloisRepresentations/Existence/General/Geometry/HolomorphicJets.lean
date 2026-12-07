@@ -2,6 +2,7 @@ module
 
 public import GaloisRepresentations.Existence.General.Geometry.LineBundles
 public import Foundations.LinearAlgebra.General.Topology
+public import GaloisRepresentations.Existence.General.Geometry.PointFunctionDescent
 
 /-!
 # First-order jets of families of complex points

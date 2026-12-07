@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLocalBounds
 public import KeyTheorems.PoincareMap.MainTerm.SiegelStep
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # The Siegel estimate over heads
@@ -14,7 +15,7 @@ use the Siegel estimate to sum the squared class sums.
 Source: new. The Siegel estimate over heads in the main-term bound, shown for this proof.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -79,7 +80,7 @@ infinite places of √`openCellConst` and powers of the squared scales `frameSca
 vectors, divided by the number of Bessel coordinates.
 The name `normalizingConst` referred to this factor in the normalization of the main term. -/
 noncomputable abbrev frameScaleProductOverBesselCard (S : BesselSeriesData E 𝔰)
-    [S.HasLevelAndSizeBounds] (k : ℕ) : ℝ :=
+    (k : ℕ) : ℝ :=
   (∏ v : NumberField.InfinitePlace E,
     √𝔰.openCellConst * ∏ a : Fin 𝔰.n, S.frameScaleSq v a ^ (k + 2 * a.rev)) /
       Fintype.card S.BesselCoord
@@ -96,8 +97,8 @@ product is `S.frameScaleProductOverBesselCard kPred`, with `kPred = 𝔰.k - 1`,
 of (∏ (‖t‖² -
 N²))^(𝔰.k - 1). By the product formula the powers of `p` cancel; the constant collects
 √`openCellConst`, the powers of the squared scales and the numbers of indices. -/
-lemma gramScalar_mul_headDensity [WeilData E]
-    [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable] {P : Floors.IntegralPlace (LocProd T)}
+lemma gramScalar_mul_headDensity
+    {T : Finset (FinPlace E)} [T.StarStable] {P : Floors.IntegralPlace (LocProd T)}
     {G : Floors.PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)} (_hG : S.IsFillingData T G) {kPred : ℕ} (hk : 𝔰.k = kPred + 1)
     {T₀ : Finset Eˣ} (hT₀ : ∀ x ∈ T₀, x.val ∈ ratIntegralOff T ∧ x⁻¹.val ∈ ratIntegralOff T)
@@ -150,7 +151,7 @@ over `v` of `bandLimit 𝔰.n`, the top one of the forms on pairs of heads that 
 each weighted by the product over `v` of the scalar of `normalizedOrbitalIntegral`, √c_G · (|x_ϱ|² -
 1)^((k - 1)/2) · |I|⁻¹ · ∏_{a<ϱ} |x_a|^(k + 1 + 2(ϱ - a - 1)), where `x = x v p`, `k = 𝔰.k`,
 `c_G = 𝔰.openCellConst` and `I` is the index set of the Bessel system at `v`. -/
-lemma prod_bandLimit_eq_gram [S.HasLevelAndSizeBounds] (h_bessel_bounds : S.HasBesselLocalBounds)
+lemma prod_bandLimit_eq_gram (h_bessel_bounds : S.HasBesselLocalBounds)
     {T₀ : Finset Eˣ} {σ : S.G E} {t : Eˣ}
     (hσ : σ ∈ Shape.Form.floorGroup 𝔰.ϱ) (h_tail : S.frameProducts σ 𝔰.top 𝔰.top = t) :
     let x (v : NumberField.InfinitePlace E) (p : Fin 𝔰.ϱ → T₀) (a : ℕ) : ℂˣ :=

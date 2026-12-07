@@ -34,7 +34,7 @@ open Matrix
 constant one, for any numbering of its basis. -/
 @[simps indexEquiv]
 def ofIsStd {E I X : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
-    [Fintype X] [DecidableEq X] {ε : I → ℤˣ} {V : Space E I ε} {N : E}
+    [DecidableEq X] {ε : I → ℤˣ} {V : Space E I ε} {N : E}
     (hV : V.IsStd) (e : X ≃ I) (hN : N ≠ 0 ∧ star N = N) : Grading V N X 0 where
   indexEquiv := (Equiv.sumEmpty X (Fin 0)).trans e
   gram_eq := hV.std_induction (funext₂ (by simp [gradedGram, Matrix.one_apply]))

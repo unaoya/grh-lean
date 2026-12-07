@@ -236,10 +236,11 @@ lemma ColengthDvd.of_diagonal [IsDomain O] [ValuationRing O] [Fintype ι] [Decid
   refine of_det_dvd_of_factors 1 1 d (by simp [det_diagonal]) ?_
   simp
 
+open scoped Classical in
 /-- Over a valuation domain `O`, the submodule `a • O ^ ι` of `O ^ ι` has colength dividing
 `a ^ #ι` in the sense of `ColengthDvd`: every finite family in `O ^ ι` is carried into `a • O ^ ι`
 by a square matrix whose determinant divides `a ^ #ι`. -/
-lemma colengthDvd_top_smul_top [IsDomain O] [ValuationRing O] [Fintype ι] [DecidableEq ι] (a : O) :
+lemma colengthDvd_top_smul_top [IsDomain O] [ValuationRing O] [Fintype ι] (a : O) :
     ColengthDvd (⊤ : Submodule O (ι → O)) (a • ⊤) (a ^ Fintype.card ι) := by
   have h_le : LinearMap.range (diagonal fun _ : ι ↦ a).mulVecLin ≤ a • ⊤ := by
     rintro _ ⟨v, rfl⟩

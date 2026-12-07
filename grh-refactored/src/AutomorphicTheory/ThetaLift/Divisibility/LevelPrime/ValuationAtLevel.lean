@@ -15,7 +15,7 @@ public import AutomorphicTheory.ThetaLift.Chains.EndomorphismTransport
 # Divisibility of the composite lift at the level prime
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -117,7 +117,7 @@ lemma pairedTensorLift_pure_eq_smul_directChain
   rw [h_pure, doubleLiftChain, funext h_glue, chain, funext h_direct]
   exact compUpTo_gluedLift_eq_smul action h_law hφ pairs
 
-variable {E : Type} [Field E] [CMType E] [WeilData E]
+variable {E : Type} [Field E] [CMType E]
   {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
   [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
   {κ : NumberField.InfinitePlace E → ℕ → ℕ}

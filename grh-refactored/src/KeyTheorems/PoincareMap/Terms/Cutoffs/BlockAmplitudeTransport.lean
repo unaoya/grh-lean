@@ -1,6 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.BlockAmplitudeConvergence
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Transport of block amplitudes

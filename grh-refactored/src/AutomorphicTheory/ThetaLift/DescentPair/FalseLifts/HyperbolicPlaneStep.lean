@@ -2,6 +2,12 @@ module
 
 public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTerms
 public import AutomorphicTheory.ThetaLift.Weil.Periods.DescentVanishing
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.OppositeParabolicGeneration
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Vanishing of theta descents from W to W plus hyperbolic planes
@@ -50,7 +56,7 @@ Source: undetermined. The argument propagates the vanishing of descents across a
 See `LowerBound.ComparisonOperator.PeriodsOfFalseLifts` for related work.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace ThetaLift.SiegelWeil.DescentsVanish
 end ThetaLift.SiegelWeil.DescentsVanish
@@ -302,7 +308,7 @@ lemma subspaceMean_theta_sub_zeroTerm_eq_zero (D : W'.Splitting W Unit) {d : Mat
 Here `i` is the growth exponent of the swapped theta kernel and `v_P` is the Fock vector of `P`. -/
 noncomputable def thetaZeroTermDifferenceBound (χ : AutChar E)
     {A : Set (FinPlace E)} (P : MvPolynomial (NumberField.InfinitePlace E × n × m) ℂ)
-    (Ψ : (n × m → 𝔸f E) → ℂ) [IsSchwartzBruhat A Ψ] : ℝ :=
+    (Ψ : (n × m → 𝔸f E) → ℂ) : ℝ :=
   let K := (pairThetaKer W' V χ 1).swap
   let i := K.growthExponent
   pairWeilSchrodingerDecayBound (S := W') (T := V) (P := A) (Ψ := Ψ)

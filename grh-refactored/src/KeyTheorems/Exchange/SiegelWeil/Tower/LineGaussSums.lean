@@ -4,6 +4,8 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients
 public import KeyTheorems.Exchange.Weil.LineSlices.Slices
 public import AutomorphicTheory.Weil.Construction.SchwartzBruhat
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Standard partners, shear invariance, Gauss sums along lines and coefficients of lifts
@@ -100,7 +102,7 @@ lemma _root_.Membership.mem.transpose_mem_schwartzBruhat (h : Ψ ∈ schwartzBru
   schwartzBruhat.comp h transpose transpose_transpose fun _ hx ↦ hx
 
 open NumberFields.schwartzBruhat in
-omit [DecidableEq n] in
+omit [Fintype b] [DecidableEq n] in
 /-- A locally constant function that vanishes off the primitive matrices has compact support and
 vanishes off the matrices with a left inverse. -/
 lemma _root_.NumberFields.schwartzBruhat.mem_of_support_isPrimitiveMatrix (h : IsLocallyConstant Ψ)
@@ -152,9 +154,11 @@ partners for `χ` over `O`. The row datum sends `x` to `χ⁻¹ (det (s; x))` (r
 `det (s y)` a unit to `χ⁻¹ (det (s y))`, and every other `y` to `0`. Being partners means: they
 vanish off the last rows `a` of `k⁻¹`, resp. the first columns `b` of `k`, for `k ∈ GL_n(O)`, and
 the first at `invLastRows e k` is `χ (det k)` times the second at `firstCols e k`. -/
-lemma areMatched_stdRowDatum_stdColDatum [Fintype a] (hs : IsIntMatrix O s) :
+lemma areMatched_stdRowDatum_stdColDatum (hs : IsIntMatrix O s) :
     AreMatched O e χ (stdRowDatum e χ s) (stdColDatum χ s) := by
   classical
+  let : Fintype a := Fintype.ofInjective (e ∘ Sum.inr)
+    (e.injective.comp Sum.inr_injective)
   refine ⟨fun x (hx : stdColDatum χ 1 ((s.fromRows x).submatrix e.symm id) ≠ 0) ↦ ?_,
     fun y hy ↦ ?_, fun k hk ↦ ?_⟩
   · -- The matrix with rows `s` and `x` is some `g` in `intGL n O`; take `k = g⁻¹`.
@@ -306,12 +310,14 @@ noncomputable def frameMatrix (K L : Matrix r' Unit F) (I : Matrix r' r F) :
   ((fromRows 0 K).fromCols
     (((fromBlocks 1 0 0 I).submatrix id σ.symm).fromCols (fromRows 0 L))).submatrix σ'.symm id
 
-omit [Fintype n] [DecidableEq n'] in
+omit [Fintype n] [DecidableEq n'] [Fintype b] in
 /-- For an integral frame `Q` (blocks `K`, `I`, `L` of columns with dual blocks of rows, integral
 and inverse to each other), the matrix `frameMatrix σ' σ Q.K Q.L Q.I` is primitive: integral, with
 an integral left inverse, which is built from the dual blocks. -/
 lemma isPrimitiveMatrix_frameMatrix (Q : IntegralFrame F r' r Unit) :
     IsPrimitiveMatrix O (frameMatrix σ' σ Q.K Q.L Q.I) := by
+  let : Fintype b := Fintype.ofInjective (σ' ∘ Sum.inl)
+    (σ'.injective.comp Sum.inl_injective)
   obtain ⟨basis_int, dual_int, -, h_dual⟩ := Q.isIntMatrix_and_mul_eq_one
   have basis_blocks : (∀ i j, Q.K i j ∈ O) ∧ (∀ i j, Q.I i j ∈ O) ∧ ∀ i j, Q.L i j ∈ O := by
     simpa [IsIntMatrix, forall_and] using basis_int
@@ -396,6 +402,7 @@ lemma ite_isIntegralUnit_eq_ite_invOnUnits_div (q : Prop) (x y : F) [Decidable q
 
 end Local
 
+omit [Fintype b] in
 /-- In the frame of `lineTermSplitting A X β` (the matrix `frameAt` of its basis, with coordinates
 indexed by `LineIndex n r` and by `r × n`), at the point with line coordinate `a` and other
 coordinates `z` and `y`, the standard datum of `p * I'` equals `stdColDatum χ 1` (`χ⁻¹ det` if
@@ -417,6 +424,8 @@ lemma stdRowDatum_frameAt_lineTermSplitting (X : V'.Splitting V Unit) [IsBaseAda
           (πf ∘ w ⊕ᵥ z ⊕ᵥ matrixToVec y))) =
       stdColDatum χ 1 (G * triangularForm σ β (π a.2) p y z * R) := by
   intro w R G πf
+  let : Fintype b := Fintype.ofInjective (σ ∘ Sum.inl)
+    (σ.injective.comp Sum.inl_injective)
   -- It suffices to compare the two matrices. Insert the Kronecker form of the frame of the line
   -- term (`↓`: before its factors are rewritten) and multiply out the blocks.
   refine congrArg (stdColDatum χ 1) ?_
@@ -444,6 +453,7 @@ noncomputable def lineGaussFactor (X : V'.Splitting V Unit) [IsBaseAdapted A] [I
   invOnUnits χ (R * frameMatrix σ' σ B.K B.L B.I).det * localGaussSum χ rd.ψ
 
 open scoped Classical in
+omit [Fintype b] in
 /-- Let `A` and `X` be adapted splittings of a hyperbolic plane off `W'` and `V'`, leaving `W` and
 `V`. `lineTerm A X β x` maps data on `Hom(W', V')` to data on `Hom(W, V)`, and `β` picks one of two
 models. A datum `localDatum W' V' v Φ rd` has real part `v` (in the Fock space `PairFock`). At a set

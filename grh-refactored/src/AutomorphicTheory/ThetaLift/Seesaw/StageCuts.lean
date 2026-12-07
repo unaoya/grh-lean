@@ -20,7 +20,7 @@ namespace ThetaLift.Seesaw
 theorem exists_positiveStageCuts_of_localCongruence
     {E : Type} [Field E] [CMType E] [WeilData E]
     {I X : ℕ → Type} [∀ i, Fintype (I i)] [∀ i, DecidableEq (I i)]
-    [∀ i, Fintype (X i)] [∀ i, DecidableEq (X i)]
+    [∀ i, DecidableEq (X i)]
     {ε : ∀ i, I i → ℤˣ} {V : ∀ i, Space E (I i) (ε i)} {N : E} {m : ℕ}
     (Y : ∀ i, i ≤ m → Grading (V i) N (X i) (m - i))
     (J : ∀ i, Subgroup (Gf E (I i))) [∀ i, IsLevel (J i)]
@@ -53,9 +53,9 @@ noncomputable def PositiveStageCuts.points
 /-- The first cut has weight one. At a positive stage the weight counts the
 translates of the cut that cover the coset. -/
 noncomputable def PositiveStageCuts.multiplicity
-    {E : Type} [Field E] [CMType E] [WeilData E]
+    {E : Type} [Field E] [CMType E]
     {I X : ℕ → Type} [∀ i, Fintype (I i)] [∀ i, DecidableEq (I i)]
-    [∀ i, Fintype (X i)] [∀ i, DecidableEq (X i)]
+    [∀ i, DecidableEq (X i)]
     {ε : ∀ i, I i → ℤˣ} {V : ∀ i, Space E (I i) (ε i)} {N : E} {m : ℕ}
     (Y : ∀ i, i ≤ m → Grading (V i) N (X i) (m - i))
     {J : ∀ i, Subgroup (Gf E (I i))} (T : PositiveStageCuts J m) :

@@ -1,6 +1,10 @@
 module
 
 public import AutomorphicTheory.Weil.MixedModel.ZeroTerm
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IntegralHyperbolicFrames
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.OppositeParabolicGeneration
 
 /-!
 # Mixed model of the Weil representation: Levi intertwining and invariance of θ

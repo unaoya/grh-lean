@@ -1,6 +1,7 @@
 module
 
-public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeKinds
+public import MainProof.Data.PrimeLosses.PrimeLossSums
 public import MainProof.Endgame.PrimeSums
 public import MainProof.Data.Existence
 public import MainProof.MainInequality.MainInequality
@@ -105,7 +106,7 @@ private lemma Nat.modEq_half_sub_one_iff_dvd_two_mul_succ_and_not_dvd_succ {q₀
 `(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and `log log b ≥ 10¹² P.constantBound`, and an
 integer `m = D.m` in `[√x, 2 √x]`. For `c = #Φ_a / #Φ_b` we have
 `R_{q₀}(x) ≤ φ(q₀) c (log b)^5 / m + (R_{q₀}(x₁) - c R₁(x₁))`. -/
-private lemma AdmissibleData.primeRemainder_le {P : Parameters} (D : AdmissibleData P) :
+lemma AdmissibleData.primeRemainder_le_totient_mul_placeRatio_div_add_remainderGap {P : Parameters} (D : AdmissibleData P) :
     LegendrePrimeSum.primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * ((#D.aPlaces : ℝ) / #D.bPlaces) * D.logB ^ 5 / D.m +
       (LegendrePrimeSum.primeRemainder P.d P.q₀ D.x₁ - #D.aPlaces / #D.bPlaces * LegendrePrimeSum.primeRemainder P.d 1 D.x₁) := by
   -- Write `R_{q₀}(x)` through the total remainder, divide the main inequality by `m a #Φ_b`, and
@@ -129,7 +130,7 @@ private lemma AdmissibleData.primeRemainder_le {P : Parameters} (D : AdmissibleD
   have h_remainder : D.totalRemainder =
       D.a * (#D.bPlaces * (LegendrePrimeSum.primeRemainder P.d P.q₀ D.x - LegendrePrimeSum.primeRemainder P.d P.q₀ D.x₁) +
         #D.aPlaces * LegendrePrimeSum.primeRemainder P.d 1 D.x₁) := by
-    simpa only [AdmissibleData.totalRemainder, AdmissibleData.mainPrimeSum, AdmissibleData.aPlaces] using
+    simpa only [AdmissibleData.totalRemainder, AdmissibleData.mainPrimeSum, AdmissibleData.TowerRanks.aPlaces] using
       ThetaFunction.sum_classOne_weightedPrimeSum_sub_logMean_eq P D.towerExp D.a D.bPlaces D.weight
         (x := D.x) (x₁ := D.x₁) ⟨exp_pos _, D.le_of_hasLogBound⟩
         ⟨exp_pos _, D.le_of_hasLogBound⟩ D.placeClass_of_mem_bPlaces D.cast_weight
@@ -148,7 +149,7 @@ private lemma AdmissibleData.primeRemainder_le {P : Parameters} (D : AdmissibleD
 
 /-- For `0 < δ < 1/100` and all large integers `x`, the remainder satisfies
 `R_{q₀}(x) ≤ (32 φ(q₀) + 1) x^(-1/2 + 6δ)`. -/
-private lemma CyclotomicTower.Parameters.eventually_remainder_natCast_le (P : Parameters) {δ : ℝ} (hδ : 0 < δ)
+lemma CyclotomicTower.Parameters.eventually_remainder_natCast_le (P : Parameters) {δ : ℝ} (hδ : 0 < δ)
     (hδ_lt : δ < 1 / 100) :
     ∀ᶠ x : ℕ in atTop,
       LegendrePrimeSum.primeRemainder P.d P.q₀ x ≤ (32 * P.q₀.totient + 1) * (x : ℝ) ^ (-1 / 2 + 6 * δ) := by
@@ -205,8 +206,8 @@ private lemma CyclotomicTower.Parameters.eventually_remainder_natCast_le (P : Pa
     linarith
   have hhi : log x₁ ≤ (x : ℝ) ^ (δ / 6) := hx₁.2.trans h_square
   obtain ⟨D, hDx, hDx₁, hB, hm, h_ratio⟩ := h_data x₁ hlo hhi
-  have hDx' : D.x = x := by rw [AdmissibleData.x, D.exp_logX, hDx]
-  have hDx₁' : D.x₁ = x₁ := by rw [AdmissibleData.x₁, D.exp_logX₁, hDx₁]
+  have hDx' : D.x = x := by rw [AdmissibleData.TowerRanks.x, D.exp_logX, hDx]
+  have hDx₁' : D.x₁ = x₁ := by rw [AdmissibleData.WeightScales.x₁, D.exp_logX₁, hDx₁]
   -- (iv) At the integer point, R_q₀(x) ≤ (32 φ(q₀) + 1) x^(-1/2 + 6δ).
   have h_tail : exp (-t) * (3 + 12 * c) ≤ (x : ℝ) ^ τ := by
     have h_exp : exp (-t) ≤ (x : ℝ) ^ (-1 : ℝ) := by
@@ -225,7 +226,7 @@ private lemma CyclotomicTower.Parameters.eventually_remainder_natCast_le (P : Pa
         congr 1
         ring
       _ ≤ (x : ℝ) ^ τ := rpow_le_rpow_of_exponent_le hx_one (by dsimp only [τ]; linarith)
-  have h_bound := D.primeRemainder_le
+  have h_bound := D.primeRemainder_le_totient_mul_placeRatio_div_add_remainderGap
   rw [h_ratio, hDx', hDx₁'] at h_bound
   have hB_pos : 0 < D.logB := AdmissibleData.HasLogBound.pos D
   have h_power : (x : ℝ) ^ δ * (2 * (x : ℝ) ^ δ) ^ 5 / √(x : ℝ) =
@@ -252,7 +253,7 @@ private lemma CyclotomicTower.Parameters.eventually_remainder_natCast_le (P : Pa
 /-- **One-sided bound.** Let `q₀ > 0` be a multiple of `1680`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be
 a prime, and let `ε > 0`. Then `R = LegendrePrimeSum.primeRemainder d q₀` satisfies `R(y) ≤ y ^ (-1/2 + ε)` for all
 large real `y`. -/
-private theorem LegendrePrimeSum.eventually_remainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀) {d : ℕ}
+theorem LegendrePrimeSum.eventually_remainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀) {d : ℕ}
     [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ y : ℝ in atTop, LegendrePrimeSum.primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε) := by
   let P : Parameters :=
@@ -303,7 +304,7 @@ private theorem LegendrePrimeSum.eventually_remainder_le_rpow {q₀ : ℕ} [NeZe
 
 /-- Dirichlet L-functions modulo a positive multiple of `1680` do not vanish in
 `re s > 1/2`, with `s ≠ 1` for a principal character. -/
-private theorem DirichletCharacter.LFunction_ne_zero_of_one_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀)
+theorem DirichletCharacter.LFunction_ne_zero_of_one_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀)
     (χ : DirichletCharacter ℂ q₀) {s₀ : ℂ} (hs₀ : 1 / 2 < s₀.re) (h_pole : χ ≠ 1 ∨ s₀ ≠ 1) :
     χ.LFunction s₀ ≠ 0 := by
   obtain ⟨m, rfl⟩ := hq₀

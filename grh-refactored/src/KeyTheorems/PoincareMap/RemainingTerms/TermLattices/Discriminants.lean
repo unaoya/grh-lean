@@ -2,6 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.ColumnLatticeBases
 public import KeyTheorems.PoincareMap.RemainingTerms.TermLattices.SiegelLemma
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Discriminants of lattices and sums over sublattices
@@ -32,7 +33,7 @@ open PoincareMap
 noncomputable section
 
 namespace PoincareMap.Filling
-open MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
+open MatrixAlgebra.Filling NumberFields.Filling
 
 open NumberField Matrix Module ENNReal
 

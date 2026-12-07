@@ -188,7 +188,7 @@ above `ℓ`; (b) for each system `x` of level `L`, the forms of `x` in `D.FormOf
 `EigenformAt V κ w (t w)`, where `t = x.heckeEigenvalues` is the chosen system of eigenvalues that
 defines `x`. If `w` splits, (b) says that these forms are spherical at `w` with Hecke eigenvalues
 `t w`; otherwise it is no condition. -/
-def IsOffLevel [ThePrime ℓ] (w : FinPlace E) : Prop :=
+def IsOffLevel (w : FinPlace E) : Prop :=
   -- (a) `w` and its conjugate are off `D.places`, and `w` is not above `ℓ`
   w ∉ D.places ∧
   star w ∉ D.places ∧
@@ -209,8 +209,12 @@ lemma repOff_eq_of_mem_trivialOn (k : Gf E n) (hk : k ∈ trivialOn n D.places) 
 `Selmer.Patching.BaseLevel.FormOfLevel` attached to the base data D and the family of finite places
 L. -/
 @[reducible]
-def FormEnd [ThePrime ℓ] [PadicIso ℓ] : Type := End ℂ (D.FormOfLevel L)
-  deriving Semiring, Ring, Algebra EllAdicIntegers
+def FormEnd : Type := End ℂ (D.FormOfLevel L)
+  deriving Semiring, Ring
+
+instance instAlgebraEllAdicIntegersFormEnd [ThePrime ℓ] [PadicIso ℓ] :
+    Algebra EllAdicIntegers (D.FormEnd L) :=
+  inferInstanceAs (Algebra EllAdicIntegers (End ℂ (D.FormOfLevel L)))
 
 /-- The `Selmer.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
 `Selmer.Patching.BaseLevel.FormOfLevel` that preserve its integral forms. -/
@@ -323,7 +327,7 @@ lemma _root_.Selmer.Patching.Isotypic.eventually_le_eigenformAt_of_fg (x : Isoty
 omit [PadicIso ℓ] in
 /-- Almost every finite place is off the level `L`: it avoids `D.places`, its conjugates and the
 places above `ℓ`, and each system of level `L` has its eigenvalues there. -/
-lemma eventually_isOffLevel : ∀ᶠ w : FinPlace E in cofinite, D.IsOffLevel L w := by
+lemma eventually_isOffLevel : ∀ᶠ w : FinPlace E in cofinite, D.IsOffLevel (ℓ := ℓ) L w := by
   -- Each of the finitely many systems `x` of level `L` has its eigenvalues at almost all places on
   -- `x.val ⊓ D.FormOfLevel L`, a space of finite dimension.
   have h_systems : ∀ᶠ w : FinPlace E in cofinite, ∀ x ∈ D.Eigensystem L,
@@ -425,6 +429,7 @@ lemma formOfLevel_le_of_eigensystem {N : Submodule ℂ (V.AlgebraicForm κ)}
     have hx : x ∈ D.Eigensystem L := ⟨f, ⟨hfx, hf⟩, hf_ne⟩
     exact hN ⟨x, hx⟩ ⟨hfx, hf⟩
 
+omit [PadicIso ℓ] in
 /-- Two endomorphisms of the space `Selmer.Patching.BaseLevel.FormOfLevel` L are equal if they agree
 on every form that lies in an isotypic space of a system of level L. -/
 lemma formEnd_ext {a b : D.FormEnd L}
@@ -590,8 +595,9 @@ lemma mem_formOfLevel_empty_iff_residueRep_fixed {y : ↥(FormOfLevel Q.place)} 
       apply_liftResidue_eq (χ := 1) ⟨_, hy_level⟩ k ((reindexResidueGL Q).right_inv _).symm
     simpa [hy] using h_red.symm
 
+omit [Fintype J] in
 /-- An operator at `w j` commutes with the operator of every element t of the Hecke algebra. -/
-lemma localOperators.commute_heckeAction {a : integralEnd Q.place} (ha : a ∈ D.localOperators Q j)
+lemma localOperators.commute_heckeAction [Finite J] {a : integralEnd Q.place} (ha : a ∈ D.localOperators Q j)
     (t : heckeAlgebra Q.place) :
     Commute (heckeAction t) a := by
   -- test on forms `y` of one system `x`: `a` keeps these, and `heckeAction t` acts on them by a
@@ -611,7 +617,7 @@ of base level in each system have its eigenvalues at `w j` (`Selmer.Patching.Bas
 /-- Let the places `w j` be off the base level. For an integral matrix `k` at `w j`, its reduction
 placed at the index `j` acts on a form `y` of principal level as `k` does in the representation
 `Selmer.Patching.localFormRep` of GL_N(E_{w j}) on forms. -/
-lemma residueRep_mulSingle [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma residueRep_mulSingle [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (k : localIntGL (Fin (card n)) (Q.place j)) (y : ↥(FormOfLevel Q.place)) :
     ((D.residueRep Q (Pi.mulSingle j (reduceGL k))).val y).val =
       localFormRep V κ (Q.apart.star_ne j j) k y := by
@@ -635,7 +641,7 @@ lemma residueRep_mulSingle [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel ![] (Q.
 
 /-- Let the places `w j` be off the base level. An element `g` of GL_N(k_{w j}), placed at the
 index `j`, acts by an operator at `w j`. -/
-lemma residueRep_mem_localOperators [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma residueRep_mem_localOperators [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (g : GL (Fin (card n)) (ResField (Q.place j))) :
     D.residueRep Q (Pi.mulSingle j g) ∈ D.localOperators Q j := by
   -- `g` is the reduction of an integral `k`, and acts as the translation by `k` at `w j`
@@ -676,7 +682,7 @@ omit [Fintype J] in
 /-- Composing two operators with the given local support and invariance preserves the level
 space. -/
 lemma localOperatorComp_mem_formOfLevel
-    (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) (a : D.integralEnd Q.place)
+    (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j)) (a : D.integralEnd Q.place)
     (T : Module.End ℂ (V.AlgebraicForm κ)) (T_local : T ∈ localGroupAlgebra (Q.place j)) :
     let ρ := localFormRep V κ (Q.apart.star_ne j j)
     (∀ z ∈ levelSpace ρ.ρ proIwahori, T z ∈ levelSpace ρ.ρ proIwahori) →
@@ -715,7 +721,7 @@ lemma localOperatorComp_mem_formOfLevel
 
 /-- The polynomial in the Hecke double-coset operator, composed with an endomorphism whose values
 are fixed by the pro-p Iwahori. The composition preserves the level and its integral forms. -/
-noncomputable def localAevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+noncomputable def localAevalHecke (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (a : D.integralEnd Q.place)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
     (ha_fix : ∀ y : D.FormOfLevel Q.place,
@@ -730,7 +736,7 @@ noncomputable def localAevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
 
 omit [Fintype J] in
 /-- The composition acts by polynomial evaluation on the value of the original operator. -/
-lemma localAevalHecke_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma localAevalHecke_apply (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (a : D.integralEnd Q.place)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
     (ha_fix : ∀ y : D.FormOfLevel Q.place,
@@ -742,7 +748,7 @@ lemma localAevalHecke_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
 
 omit [Fintype J] in
 /-- If the original endomorphism is local at the indicated place, the composition is also local. -/
-lemma localAevalHecke_mem (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma localAevalHecke_mem (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     {a : D.integralEnd Q.place} (ha : a ∈ D.localOperators Q j)
     (g : GL (Fin (card n)) (LocField (Q.frobData j).place)) (P : EllAdicIntegers[X])
     (ha_fix : ∀ y : D.FormOfLevel Q.place,
@@ -825,7 +831,7 @@ private lemma exists_orbitTransport {G H Δ : Type*} [Group G] [Group H] [Group 
 embedded by φ in ∏_j GL_N(k_{w_j}), N = |n|, some operator Ψ on forms of principal level that keeps
 the integral forms has ∑_{g∈Δ} g⁻¹Ψg = c, with g acting by `Selmer.Patching.BaseLevel.residueRep` and c
 the common multiple of the stabiliser orders fixed in `D`. -/
-lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     {Δ : Type*} [Group Δ] [Fintype Δ]
     (φ : Δ →* ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) (hφ : Function.Injective φ) :
     ∃ Ψ : D.integralEnd Q.place, ∑ g : Δ,

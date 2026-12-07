@@ -2,6 +2,13 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.PointClass.LinearIndependence
 public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
+public import GaloisRepresentations.Existence.Cohomology.Hodge.PointClasses
+public import GaloisRepresentations.Existence.Cohomology.Hodge.CoincidenceJacobians
+public import GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TangentPolynomials
 
 /-!
 # Woods Hole (half of Atiyah–Bott): maps killed under λ_h on Hodge classes are h-null
@@ -148,7 +155,7 @@ Here `Φ t i z` is `z` pulled back along `(u i ∘ s_t, c)` (`Existence.Variety.
 `s_t : (a, m) ↦ (a, t m)` on the square-zero extension `B ⊕ M` of a `k`-algebra `B`. -/
 lemma Existence.Variety.sum_mul_hodgeTateMap_scaledGraph_eq_zero {p : ℕ} {A : Type*} {E k : Type}
     {d h : ℕ} {I : Type} [CommRing A] [Field E] [CharZero E] [Algebra A E] [Field k]
-    [IsAlgClosed k] [EmbeddedInQpBar p k] [Algebra E k] {R : Subalgebra A E}
+    [EmbeddedInQpBar p k] [Algebra E k] {R : Subalgebra A E}
     {W Y : Over (Spec (CommRingCat.of R))} {u : I → (W ⟶ Y)} {b : I →₀ k}
     (hY_atlas : HasAtlas d (algPointsOf E (CommRingCat.of R) Y))
     (h_null : h ≤ d → ∀ q : ℕ, q ≤ d →

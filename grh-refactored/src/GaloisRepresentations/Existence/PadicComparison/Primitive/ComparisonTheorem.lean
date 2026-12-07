@@ -2,6 +2,16 @@ module
 
 public import GaloisRepresentations.Existence.Cohomology.SmoothBaseChange.Theorem
 public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
+public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.TestLerayHirschBases
+public import GaloisRepresentations.Existence.Cohomology.ProjectiveLine.TiltedLineFormula
+public import GaloisRepresentations.Existence.Cohomology.Etale.AdditiveYoneda
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyAsExt
+public import GaloisRepresentations.Existence.Cohomology.Etale.CohomologyFunctoriality
+public import GaloisRepresentations.Existence.Cohomology.Etale.TestCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.SliceCohomology
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TensorClasses
+public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.TorsionTheories
+public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.ProperFunctors
 
 /-!
 # The primitive comparison theorem and finiteness of p-adic cohomology
@@ -186,7 +196,7 @@ lemma ComparedTheory.isFiniteLerayHirsch_freeAb_iff_relFreeAb {ℓ : ℕ} {Ω : 
 omit [ThePrime p] [Algebra Ω ℂ_[p]] in
 /-- The points of a proper `Y` over `R` on tests over `Ω` have flat base change: the functor is
 covered by affine pieces (`isAffinelyCovered_algPointsOf`). -/
-lemma hasFlatBaseChange_algPointsOf [InvertsPrime Ω p] (Y : Over (Spec R)) [IsProper Y.hom] :
+lemma hasFlatBaseChange_algPointsOf (Y : Over (Spec R)) [IsProper Y.hom] :
     HasFlatBaseChange
       (freeAb (ObjectProperty.ι _ ⋙ algPointsOf Ω R Y) : AbFunctor (TestOver Ω)) :=
   (isAffinelyCovered_algPointsOf (·.2.2) Y).hasFlatBaseChange
@@ -196,7 +206,7 @@ omit [ThePrime p] [Algebra Ω ℂ_[p]] in
 from all test rings to tests over `Ω` is bijective on cohomology (`isBijective_algToBaseChange`)
 and commutes with base change (`baseChangeMap_pull`), and on tests over `Ω` flat base change holds
 by `hasFlatBaseChange_algPointsOf`. -/
-lemma hasFlatBaseChange_geomPoints [InvertsPrime Ω p] (Y : Over (Spec R)) [IsProper Y.hom] :
+lemma hasFlatBaseChange_geomPoints (Y : Over (Spec R)) [IsProper Y.hom] :
     HasFlatBaseChange (freeAb (testIncl ⋙ geomPoints R Ω Y)) := by
   -- the eight instance arguments of `HasFlatBaseChange` stay anonymous
   intro S T L _ _ _ _ _ _ _ _ Φ n

@@ -8,7 +8,7 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceL
 The standard congruence subgroup at a finite place is open in the local unitary group.
 -/
 
-open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 

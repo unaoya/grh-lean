@@ -55,11 +55,11 @@ variable {G H V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (ν : Measure H) [IsHaarMeasure ν]
 
 /-- Unfold the source quotient measure along the homomorphism and the target lattice. -/
-noncomputable def Analysis.unfoldingPushforward [T2Space H] (π : H →* G) : Measure G :=
+noncomputable def Analysis.unfoldingPushforward (π : H →* G) : Measure G :=
   ((Λ.quotMeasure ν).prod count).map fun p : H × Γ ↦ (p.2 : G) * π p.1
 
 /-- The scaling factor for integrals pulled back between the two quotients. -/
-noncomputable def Analysis.quotientPullbackScale [T2Space H] (π : H →* G) : ℝ :=
+noncomputable def Analysis.quotientPullbackScale (π : H →* G) : ℝ :=
   (rightHaarScale μ (unfoldingPushforward (Γ := Γ) Λ ν π)).toReal
 
 /-- The explicit scale relates the integrals of every measurable invariant function. -/

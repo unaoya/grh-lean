@@ -1,6 +1,9 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Divisibility.PrimeKindPartition
+public import MainProof.Data.PrimeLosses.PrimeKinds
 public import MainProof.Data.PrimeLosses
+public import MainProof.Data.PrimeLosses.PrimeLossEstimates
 import MainProof.Data.ChosenPlaces
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeSourceModule
@@ -155,27 +158,27 @@ exceptional prime use `D.exceptionalSourceModule p`. At `p = D.N` outside
 Both other cases use `D.IntegralSourceForm`. -/
 noncomputable def localSourceModule {P : Parameters} (D : AdmissibleData P) (p : ℕ) [hp : Fact p.Prime]
     [pl : PadicPlace p] : Submodule embValRing D.SourceForm :=
-  localSourceModuleAt p D.N D.smallNonsplitPrimes (D.IsExceptional p) D.IntegralSourceForm
+  localSourceModuleAt p D.N D.smallNonsplitPrimes D.IsExceptional D.IntegralSourceForm
     (D.exceptionalSourceModule p) fun hn ↦
       match p, hn, hp, pl with
       | _, rfl, _, _ => D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing)
 
 /-- At a small exceptional prime the selector gives the marked Hecke source module. -/
 lemma localSourceModule_eq_atExceptional {P : Parameters} (D : AdmissibleData P) {p : ℕ}
-    [Fact p.Prime] [PadicPlace p] (hm : p ∈ D.smallNonsplitPrimes) (he : D.IsExceptional p) :
-    D.localSourceModule p = D.exceptionalSourceModule p hm he :=
-  localSourceModuleAt_eq_exceptional _ _ _ hm he
+    [Fact p.Prime] [PadicPlace p] (h : IsExceptionalSmallPrime D.smallNonsplitPrimes D.IsExceptional p) :
+    D.localSourceModule p = D.exceptionalSourceModule p h.1 h.2 :=
+  localSourceModuleAt_eq_exceptional _ _ _ h
 
 /-- At the level prime the selector gives the pullback of the Up-integral forms. -/
 lemma localSourceModule_eq_atLevel {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
-    (hN : D.N ∉ D.smallNonsplitPrimes) :
+    (hN : IsLevelPrime D.smallNonsplitPrimes D.N D.N) :
     D.localSourceModule D.N = D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing) :=
-  localSourceModuleAt_eq_level _ _ _ hN rfl
+  localSourceModuleAt_eq_level _ _ _ hN
 
 /-- At an ordinary prime the selector gives the integral source. -/
 lemma localSourceModule_eq_integral {P : Parameters} (D : AdmissibleData P) {p : ℕ}
     [Fact p.Prime] [PadicPlace p] (hN : p ≠ D.N)
-    (h : ¬(p ∈ D.smallNonsplitPrimes ∧ D.IsExceptional p)) :
+    (h : ¬ IsExceptionalSmallPrime D.smallNonsplitPrimes D.IsExceptional p) :
     D.localSourceModule p = D.IntegralSourceForm :=
   localSourceModuleAt_eq_integral _ _ _ hN h
 

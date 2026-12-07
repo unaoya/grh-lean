@@ -83,21 +83,6 @@ lemma norm_det_mul_det_gram_le_one {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllo
   exact norm_det_mul_det_gram_mul_det_le_one ι.iso.toRingHom fun i k ↦
     L.norm_inner_le_one ι hξ _ (hu' i) _ (hu k)
 
-/-- Estimate the Gram determinant using the coordinates of the lifted family at one
-allowed twist. Both coordinate lattices refer to that same twist. -/
-lemma nnnorm_padic_det_gram_le_minorNorm_mul
-    {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ)
-    {S J J' : Type} [Fintype S] [DecidableEq S] [Fintype J] [Fintype J']
-    (c : L.Space ξ →ₗ[ℂ] J → ℂ) (c' : L.Space ξ →ₗ[ℂ] J' → ℂ)
-    (h_coord : coordinateLattice ι c = L.lattice ξ ι)
-    (h_coord' : coordinateLattice ι.conj c' = L.lattice ξ ι.conj) (w : S → V) :
-    ‖ι.iso (gram ℂ (L.lift ξ ∘ w)).det‖₊ ≤
-      coordinateMinorNorm ι (c.comp (L.lift ξ)) w *
-        coordinateMinorNorm ι.conj (c'.comp (L.lift ξ)) w :=
-  nnnorm_padic_det_gram_le_coordinateMinorNorm_mul ι c c'
-    (fun u hu v hv ↦ L.norm_inner_le_one ι hξ u (h_coord' ▸ hu) v (h_coord ▸ hv))
-    (L.lift ξ ∘ w)
-
 /-- Complete the family with rows that become integral after multiplication by a single scalar.
 At the two conjugate embeddings, only the maximal minor norms of the original family remain. -/
 lemma nnnorm_padic_scaled_det_gram_le_minorNorm_mul
@@ -135,7 +120,9 @@ lemma nnnorm_padic_scaled_det_gram_le_minorNorm_mul
     simpa only [LinearMap.map_smul, coordinateMatrix, Matrix.of_apply, Matrix.smul_apply,
       LinearMap.comp_apply, Pi.smul_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] using hi
   let v := Sum.elim y z
-  have h_gram := (nnnorm_padic_det_gram_le_minorNorm_mul hξ c c' h_coord h_coord' v).trans
+  have h_gram := (nnnorm_padic_det_gram_le_coordinateMinorNorm_mul ι c c'
+    (fun x hx w hw ↦ L.norm_inner_le_one ι hξ x (h_coord' ▸ hx) w (h_coord ▸ hw))
+    (L.lift ξ ∘ v)).trans
     (mul_le_mul_of_nonneg (h_block ι c) (h_block ι.conj c') zero_le zero_le)
   have h_γ : (‖γ‖ : ℂ) ^ 2 = starRingEnd ℂ γ * γ := (Complex.conj_mul' γ).symm
   let Ny := coordinateMinorNorm ι (c.comp (L.lift ξ)) y

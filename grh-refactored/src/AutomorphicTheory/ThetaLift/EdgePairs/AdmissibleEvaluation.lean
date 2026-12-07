@@ -2,6 +2,8 @@ module
 
 public import AutomorphicTheory.ThetaLift.Chains.FlipScale
 public import AutomorphicTheory.ThetaLift.EdgePairs.NeighbourVacuum
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicLeviRadical
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations
@@ -41,7 +43,7 @@ Notions from other files:
 See `UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace UnitaryGroups.Grading
 end UnitaryGroups.Grading
@@ -76,7 +78,7 @@ middle of the string. Let `vec` have the component `x` in `n₀ ⊕ Unit`, the c
 and `0` at the other vectors of the string. If `c`, `π̄ * x e` and the other entries of `x` are
 integral, then `vec` lies in that lattice. -/
 lemma inv_xFin_mulVec_mem_of_spansLattice {E : Type} [Field E] [CMType E]
-    [DecidableEq n] [Fintype n₀] [DecidableEq n₀]
+    [DecidableEq n] [Finite n₀] [DecidableEq n₀]
     {s : n → ℤˣ} {N : E} {m : ℕ} {a π : (𝔸f E)ˣ} {u : unitary (𝔸f E)} {V : Space E n s}
     {Y : Grading V N (n₀ ⊕ Unit) m} (hL : Y.SpansLattice a π u) (hm : Odd m) {x : n₀ ⊕ Unit → 𝔸f E}
     {c : 𝔸f E} (hx_int : ∀ i : n₀, x (Sum.inl i) ∈ Ô E)
@@ -86,6 +88,7 @@ lemma inv_xFin_mulVec_mem_of_spansLattice {E : Type} [Field E] [CMType E]
     (h_string : ∀ b : Fin m, vec (Y.indexEquiv (Sum.inr b)) =
       if 2 * b.val + 1 = m then u * (↑π⁻¹ * x (Sum.inr ()) + c) else 0) :
     V.xFin⁻¹.val *ᵥ vec ∈ stdLattice E n := by
+  let : Fintype n₀ := Fintype.ofFinite n₀
   obtain ⟨k, hk, h_point⟩ : ∃ k ∈ intGL n (Ô E),
       V.xFin.val = gradedLatticeBasis Y.indexEquiv a π u * k.val := hL
   -- The coordinates of `vec` in `gradedLatticeBasis`: `x` on `n₀`, `π̄ * x e` at the glue vector,
@@ -164,13 +167,14 @@ def _root_.UnitaryGroups.Grading.gradeZeroRows (Y' : Grading V' N (X' ⊕ Unit) 
   (inclMatrix (𝔸f E) (Y'.indexEquiv ∘ Sum.inl))ᵀ * V'.xFin.val
 
 open UnitaryGroups.Grading in
-omit [WeilData E] in
+omit [WeilData E] [Fintype X'] in
 /-- Let `Y'` present `V'` as `X' ⊕ Unit` plus a string of even length `m'`, and suppose that the
 finite point of `V'` spans the lattice of `gradedLatticeBasis` for `a`, `π`, `u`. For even length
 this basis is the identity on `X' ⊕ Unit` and scales the string vectors by `u a⁻¹` or `u ā`. Then
 the rows of the point at `X' ⊕ Unit` are integral. -/
-lemma _root_.UnitaryGroups.Grading.isIntMatrix_gradeZeroRows {a π : (𝔸f E)ˣ} {u : unitary (𝔸f E)}
+lemma _root_.UnitaryGroups.Grading.isIntMatrix_gradeZeroRows [Finite X'] {a π : (𝔸f E)ˣ} {u : unitary (𝔸f E)}
     (hL : Y'.SpansLattice a π u) (h_even : ¬Odd m') : IsIntMatrix (Ô E) Y'.gradeZeroRows := by
+  let : Fintype X' := Fintype.ofFinite X'
   obtain ⟨k, hk, h_point⟩ : ∃ k ∈ intGL ι' (Ô E),
       V'.xFin.val = gradedLatticeBasis Y'.indexEquiv a π u * k.val := hL
   intro l j
@@ -183,11 +187,12 @@ lemma _root_.UnitaryGroups.Grading.isIntMatrix_gradeZeroRows {a π : (𝔸f E)ˣ
   exact (mem_intGL.1 hk).1 _ j
 
 open UnitaryGroups.Grading in
-omit [WeilData E] in
+omit [WeilData E] [Fintype X'] in
 /-- The adjoint of the rows of the point of `V'` at `X' ⊕ Unit` consists of the columns of the
 inverse point at these basis vectors, since the form of `V'` is `1` on them. -/
-lemma _root_.UnitaryGroups.Grading.conjTranspose_gradeZeroRows (Y' : Grading V' N (X' ⊕ Unit) m') :
+lemma _root_.UnitaryGroups.Grading.conjTranspose_gradeZeroRows [Finite X'] (Y' : Grading V' N (X' ⊕ Unit) m') :
     Y'.gradeZeroRowsᴴ = V'.xFin⁻¹.val * inclMatrix (𝔸f E) (Y'.indexEquiv ∘ Sum.inl) := by
+  let : Fintype X' := Fintype.ofFinite X'
   -- The inverse of the point is its adjoint times the Gram matrix, which is `1` on `X' ⊕ Unit`.
   simp [gradeZeroRows, inv_eq_left_inv V'.gram_xFin, ← Matrix.ext_iff, mul_apply, Y'.gram_eq,
     gradedGram, inclMatrix, Matrix.one_apply, reindex_equiv Y'.indexEquiv]
@@ -247,14 +252,16 @@ def latticeLift : Matrix ((ι ⊕ ι'') × ι') (PairIndex X X'' × (X' ⊕ Unit
 
 variable {P π u κ} {a : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
 
+omit [Fintype X'] in
 /-- For a finite set of places `P`, an idele `π`, a unitary adele `u` and scaling factors `κ`, let
 `B = latticeLift` be the matrix of `x ↦ A x R`. Here the columns of `A` are the lifts to `V⁻ ⊕ V''`
 of the columns of `neighbourMatrix`, and `R` consists of the rows of the point of `V'` at
 `X' ⊕ Unit`. Then `Bᴴ` kills `stackedStringMapFin`, the finite coordinates of the map
 `V' → V⁻ ⊕ V''` made of the adjoint of `stringMap` for `V → V'` and of `stringMap` for `V' → V''`;
 these maps only move vectors of the strings. -/
-lemma conjTranspose_latticeLift_mulVec_stackedStringMapFin :
+lemma conjTranspose_latticeLift_mulVec_stackedStringMapFin [Finite X'] :
     (D.latticeLift P π u κ)ᴴ *ᵥ stackedStringMapFin Y Y' Y'' = 0 := by
+  let : Fintype X' := Fintype.ofFinite X'
   -- `Bᴴ` first restricts a map to `X' ⊕ Unit`. There the shift vanishes, as the two string maps
   -- only move vectors of the strings.
   have h_vanish : (stackedStringMap Y Y' Y'').map Prod.snd *
@@ -269,6 +276,7 @@ lemma conjTranspose_latticeLift_mulVec_stackedStringMapFin :
 
 variable [Fact N.Prime]
 
+omit [Fact N.Prime] in
 /-- Let `P` contain one place of each conjugate pair above the prime `N` (`hP`), let `N = π π̄`
 with `π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling
 factors with values `1` or `δ`, trivial above `N`, with denominators bounded by the integral adele
@@ -329,12 +337,13 @@ lemma latticeLift_eq_latticeUnitary_add_isotropic (hP : IsSplitLevel P N)
     transpose_mul, transpose_transpose]
   simp [M, R, Matrix.mul_add, Matrix.mul_assoc, add_kronecker, ← mul_kronecker_mul]
 
+omit [Fintype X'] [Fact N.Prime] in
 /-- Let `P` contain one place of each conjugate pair above `N`, let `π` be the matching idele and
 `κ` scaling factors with values `1` or `δ`. Suppose that the point of `V'` spans the lattice of
 its grading `Y'` and that all neighbour vectors lift to the lattice of `V⁻ ⊕ V''`. Then the matrix
 `B = latticeLift` of the pair of edges `D : Y → Y' → Y''` is integral:
 its columns lie in the lattice `L` of the vacuum of `Hom (V', V⁻ ⊕ V'')`. -/
-lemma isIntMatrix_latticeLift (hP : IsSplitLevel P N) (hπ : IsSplitSquarefree P (N : E) π)
+lemma isIntMatrix_latticeLift [Finite X'] (hP : IsSplitLevel P N) (hπ : IsSplitSquarefree P (N : E) π)
     (hκ : IsScalingAtM N β δ κ) {u' : unitary (𝔸f E)} (hL : Y'.SpansLattice a π u')
     (h_lift : D.LiftsNeighbours π u κ δ) : IsIntMatrix (Ô E) (D.latticeLift P π u κ) := by
   intro i j
@@ -344,6 +353,7 @@ lemma isIntMatrix_latticeLift (hP : IsSplitLevel P N) (hπ : IsSplitSquarefree P
   exact mul_mem h_entry
     (Y'.isIntMatrix_gradeZeroRows hL (Nat.not_odd_iff_even.2 D.even_length_middle) j.2 i.2)
 
+omit [Fact N.Prime] in
 /-- Let `P` contain one place of each conjugate pair above the prime `N` (`hP`), let `N = π π̄`
 with `π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling
 factors with values `1` or `δ`, trivial above `N`, with denominators bounded by the integral adele
@@ -447,6 +457,7 @@ lemma conjTranspose_latticeLift_mulVec_mem (hP : IsSplitLevel P N) (hκ : IsScal
 
 end
 
+omit [Fact N.Prime] in
 /-- Let `P` contain one place of each conjugate pair above the prime `N` (`hP`), let `N = π π̄` with
 `π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling factors
 with values `1` or `δ`, trivial above `N`, with denominators bounded by the integral adele `β` and
@@ -485,6 +496,7 @@ lemma latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec (hP : IsSplitLevel 
     ← U.inv_val_eq_conjTranspose]
   exact smul_inv_smul (latticeUnitary (X' ⊕ Unit) hπ hκ) _
 
+omit [Fact N.Prime] in
 /-- Let `P` contain one place of each conjugate pair above the prime `N` (`hP`), let `N = π π̄` with
 `π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling factors
 with values `1` or `δ`, trivial above `N`, with denominators bounded by the integral adele `β` and
@@ -521,6 +533,7 @@ noncomputable def finEvalVacuumPhase (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')
     zeroTermFinVacuumPhase D.splitting gₐ (latticeUnitary (X' ⊕ Unit) hπ hκ)
       (D.latticeLift P π u κ) rows cols hr hc hn (τ + y)
 
+omit [Fact N.Prime] in
 /-- The phase and the projected translate give the finite evaluation of the vacuum. -/
 lemma finEvalVacuumPhase_spec (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
     (hP : IsSplitLevel P N)
@@ -690,6 +703,7 @@ section Pairs
 variable {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
   [Fintype ι''] [DecidableEq ι''] {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ}
 
+omit [Fintype X'] in
 /-- Let `Y`, `Y'`, `Y''` present the hermitian spaces `V`, `V'`, `V''` as orthonormal vectors
 `X ⊕ Unit`, `X' ⊕ Unit`, `X'' ⊕ Unit` plus strings of `m`, `m - 1`, `m - 2` further basis vectors,
 paired in reverse order, with `m` odd and `Y.genericConst = Y'.genericConst` (`h_string`). Let
@@ -744,6 +758,7 @@ lemma liftsNeighbours_middleDoubleLift {V : Space E ι ε} {V' : Space E ι' ε'
       (hx.star_mul_mem lastTarget) hx.sub_target_mem hy_target fun b ↦ ?_
     simp [hy_string'', h_coeff]
 
+omit [Fintype X'] in
 /-- In a middle pair (strings of lengths `m`, `m - 1`, `m - 2` with `m` odd and not `1`) the
 inclusion of `(X ⊕ Unit)⁻ ⊕ (X'' ⊕ Unit)` in `V⁻ ⊕ V''` keeps each index in its block, so the
 denominators `β` on the first block and `β̄` on the second match without any scaling. -/
@@ -761,6 +776,7 @@ variable (X X'') in
 elsewhere. -/
 def lastScaling (δ : 𝔸f E) : PairIndex X X'' → 𝔸f E := 1 ⊕ᵥ (1 ⊕ᵥ fun _ ↦ δ)
 
+omit [Fintype X'] in
 /-- Let `Y`, `Y'`, `Y''` present the hermitian spaces `V`, `V'`, `V''` as orthonormal vectors
 `X ⊕ Unit`, `X' ⊕ Unit`, `X''` plus strings of `1`, `0`, `0` further basis vectors, with
 `Y.genericConst = Y'.genericConst` (`h_string`, `hm`). Let `V''` be standard, `dim V + dim V''` even
@@ -826,6 +842,7 @@ lemma liftsNeighbours_lastDoubleLift {V : Space E ι ε} {V' : Space E ι' ε'}
     · simpa [h_point, hy_target] using hx.mem_of_ne _ (by simp) (by simp)
     · exact (b.cast (by rw [h_string.length_last, h_string.length_middle, hm])).elim0
 
+omit [Fintype X'] in
 /-- Let `Y`, `Y'`, `Y''` present the hermitian spaces `V`, `V'`, `V''` as orthonormal vectors
 `X ⊕ Unit`, `X' ⊕ Unit`, `X''` plus strings of `m = 1`, `m' = 0`, `m'' = 0` further basis vectors,
 with `Y.genericConst = Y'.genericConst` (`h_string`, `hm`). Let `dim V + dim V''` be even and

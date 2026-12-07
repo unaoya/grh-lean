@@ -76,7 +76,7 @@ theorem card_le_b_of_subset_chosenPlacesAndConj {S : BesselSeriesData E 𝔰} {T
 of `S` or the conjugate of one, and let `P.integers` be the ring of integers of the product
 `LocProd T` of the completions at `T`, with units `P.intUnits`. Then (a) `2 ≤ b ^ 9`, and (b) the
 integers that are not units have volume at most `(b ^ 9)⁻¹`. -/
-theorem volume_integers_diff_intUnits_le [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
+theorem volume_integers_diff_intUnits_le {S : BesselSeriesData E 𝔰}
     {T : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
     (hT : T ⊆ S.chosenPlacesAndConj) :
     2 ≤ ENNReal.ofReal (S.b ^ 9) ∧

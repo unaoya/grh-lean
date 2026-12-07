@@ -3,6 +3,9 @@ module
 public import Representations.SchurModule.General.LinearAlgebra.SchurModule.WeylKernel
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.DeterminantTwistedSchur
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurTableauBasis
 
 /-!
 # Fock pairing, Hermitian norm and Cartan products for the Gram matrix of the Weyl kernel
@@ -66,6 +69,7 @@ variable {Φ : Type} {R : Type _} [CommRing R] [Fintype Φ] [DecidableEq Φ]
   {n : Φ → Type} [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] {κ : Φ → ℕ → ℕ}
   (ξ η : WeylIndexFamily n κ → R)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The Fock pairing of the polynomial Σ_i (Gξ)_i b_i attached to ξ with b_k is the coordinate k of
 HᵀGξ, where G is the Gram matrix and H the integer matrix of the Fock pairings ⟨b_i, b_j⟩. -/
 lemma fockPairing_toPoly_nablaBasis_eq_mulVec (k : WeylIndexFamily n κ) :
@@ -81,13 +85,14 @@ lemma fockPairing_toPoly_nablaBasis_eq_mulVec (k : WeylIndexFamily n κ) :
   simp [Fintype.linearCombination_apply, mulVec.eq_1 _ (weylGramOver *ᵥ ξ), dotProduct, h_entry,
     mul_comm]
 
-omit [DecidableEq Φ] in
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The kernel at the permutation array of the row numbering `rowEquivFin` is the product of the
 leading minors with the rows renamed, so its Fock pairing with itself is the hook number. -/
 lemma fockPairing_weylKernel_permArray_self :
     fockPairing R (weylKernel n κ (permArray fun (τ : Φ) (i : n τ) ↦ (rowEquivFin n τ i : ℕ)))
         (weylKernel n κ (permArray fun (τ : Φ) (i : n τ) ↦ (rowEquivFin n τ i : ℕ))) =
       hookNumber κ (rankAt n) := by
+  classical
   let p (τ : Φ) : Matrix (Fin (rankAt n τ)) (n τ) R :=
     of fun i a ↦ permArray (fun (σ : Φ) (b : n σ) ↦ (rowEquivFin n σ b : ℕ)) (⟨τ, a⟩, i)
   have h_orth (τ : Φ) : p τ * (p τ)ᵀ = 1 := by
@@ -152,6 +157,7 @@ lemma weylGram_mul_fockPairing :
     simp [← h_const, Matrix.map_intCast, diagonal_intCast]
   simpa [weylGram_isSymm.eq] using congrArg transpose h_int
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Let ξ be a vector of the Weyl module `WeylIndexFamily n κ → R` over any commutative ring `R`,
 and let `toPoly n κ ξ` be its polynomial Σ_i (Gξ)_i b_i. Here G is the Gram matrix `weylGramOver`
 and b_i = `nablaBasis R n κ i` are the basis minor products. For each index k, the Fock pairing
@@ -160,10 +166,12 @@ and b_i = `nablaBasis R n κ i` are the basis minor products. For each index k, 
 @[simp]
 lemma fockPairing_toPoly_nablaBasis (k : WeylIndexFamily n κ) :
     fockPairing R (toPoly n κ ξ) (nablaBasis R n κ k) = hookNumber κ (rankAt n) * ξ k := by
+  classical
   rw [fockPairing_toPoly_nablaBasis_eq_mulVec, ← weylGram_isSymm.eq, ← transpose_mul,
     weylGram_mul_fockPairing]
   simp [Matrix.map_intCast, mulVec_diagonal]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For vectors ξ, η of the Weyl module over a commutative ring `R` (functions on
 `WeylIndexFamily n κ`), the Fock pairing ⟨P,Q⟩ = P(∂)Q(0) of the polynomials
 `toPoly n κ ξ = Σ_i (Gξ)_i b_i` and `toPoly n κ η` equals the hook number times ξᵀ G η. Here the b_i
@@ -186,10 +194,12 @@ noncomputable def nablaFockPairingMatrix : Matrix (WeylIndexFamily n κ) (WeylIn
 noncomputable def hookScaledTensorCoords (v : ColumnFilling n κ → ℤ) : WeylIndexFamily n κ → ℤ :=
   nablaFockPairingMatrix *ᵥ ((fillingMatrix n κ)ᵀ *ᵥ v)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The scaled projection has the required pairings with every Weyl vector. -/
 lemma hookScaledTensorCoords_spec (v : ColumnFilling n κ → ℤ) :
     weylGram n κ *ᵥ hookScaledTensorCoords v =
       hookNumber κ (rankAt n) • ((fillingMatrix n κ)ᵀ *ᵥ v) := by
+  classical
   rw [hookScaledTensorCoords, mulVec_mulVec, nablaFockPairingMatrix, weylGram_mul_fockPairing,
     smul_mulVec, one_mulVec]
 
@@ -252,9 +262,10 @@ lemma prod_tableauPoly_one_row [CommRing R] {N : Φ → ℕ} (hN : ∀ τ : Φ, 
 
 /-- The hook number of a weight with one row at each place is the product of the factorials of the
 row lengths. -/
-lemma hookNumber_one_row [DecidableEq Φ] {N : Φ → ℕ} (hN : ∀ τ : Φ, 1 < N τ)
+lemma hookNumber_one_row {N : Φ → ℕ} (hN : ∀ τ : Φ, 1 < N τ)
     (hκ : ∀ (τ : Φ) (h : ℕ), 1 < h → h < N τ → κ τ h = 0) :
     hookNumber κ N = (∏ τ : Φ, (κ τ 1)! : ℕ) := by
+  classical
   rw [hookNumber, highestPoly, prod_tableauPoly_one_row hN hκ, fockPairing_monomial,
     prod_firstColumnExponent _ _ fun _ ↦ by simp, coeff_monomial, ite_eq_left rfl]
   simp only [mul_one, cast_prod]
@@ -292,12 +303,15 @@ matrix. It is the squared norm of ξ for the Hermitian form of G, which is posit
 noncomputable def weylNormSq : ℝ :=
   re (star ξ ⬝ᵥ (weylGram n κ).map (Int.cast : ℤ → ℂ) *ᵥ ξ)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 @[simp]
 lemma weylNormSq_nonneg : 0 ≤ weylNormSq ξ := weylGramOver_posDef.posSemidef.re_dotProduct_nonneg ξ
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 lemma weylNormSq_smul (t : ℂ) : weylNormSq (t • ξ) = ‖t‖ ^ 2 * weylNormSq ξ := by
   simp [weylNormSq, mulVec_smul, ← mul_assoc, mul_conj', sq]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The squared Gram norm of `σ ∘ (t • ξ)` is `‖σ t‖ ^ 2` times that of `σ ∘ ξ`, for multiplicative
 `σ`. -/
 @[simp]
@@ -309,12 +323,13 @@ lemma weylNormSq_comp_smul {F : Type*} [FunLike F ℂ ℂ] [MulHomClass F ℂ �
 namespace «GL»
 open MatrixAlgebra.GL
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- As a complex number, the squared Gram norm `weylNormSq ξ` is `ξ* G ξ` itself: its imaginary part
 is zero because G is positive semidefinite. -/
 lemma coe_weylNormSq : weylNormSq ξ = star ξ ⬝ᵥ weylGramOver *ᵥ ξ :=
   (eq_re_of_ofReal_le (weylGramOver_posDef.posSemidef.dotProduct_mulVec_nonneg ξ)).symm
 
-omit [DecidableEq Φ] in
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The complex conjugate of the evaluation vector at y (the values `b_i y` of the basis minor
 products) is the evaluation vector at the conjugate array, since the `b_i` have integer
 coefficients. -/
@@ -323,6 +338,7 @@ lemma star_weylEval (y : ((τ : Φ) × n τ) × ℕ → ℂ) :
   ext i
   simp [weylEval, map_eval, Function.comp_def, Pi.star_def]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For enumerations `e τ` of the rows, the evaluation vector at the permutation array of e (entry
 1 at row `(τ, a)` and column `e τ a`, and 0 elsewhere) has Gram norm 1. -/
 lemma weylNormSq_weylEval_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) :
@@ -345,6 +361,7 @@ lemma weylNormSq_weylEval_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)
 noncomputable def tightFrameVector (T : ColumnFilling n κ) : WeylIndexFamily n κ → ℤ :=
   nablaFockPairingMatrix *ᵥ fillingMatrix n κ T
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The scaled projected basis tensors form a tight frame and satisfy the hook-number norm bound. -/
 lemma tightFrameVector_spec :
     let η := tightFrameVector (n := n) (κ := κ)
@@ -353,6 +370,7 @@ lemma tightFrameVector_spec :
         (hookNumber κ (rankAt n) : ℂ) ^ 2 • ξ) ∧
     ∀ T : ColumnFilling n κ,
       weylNormSq (Int.cast ∘ η T) ≤ (hookNumber κ (rankAt n) : ℝ) ^ 2 := by
+  classical
   intro η
   -- Take for `η T` the hook number times the orthogonal projection of `T` to the Weyl module.
   -- With `F` the embedding into tensors and `G = Fᵀ F`, this means `G (η T) = hk Fᵀ T`, so
@@ -415,10 +433,12 @@ lemma card_columnFilling_le {t L : ℕ} (ht : 1 ≤ t) (h_rank : ∀ τ : Φ, ra
 noncomputable def hookScaledPolyCoords (f : MatrixPoly (Sigma n) R) : WeylIndexFamily n κ → R :=
   fun i ↦ fockPairing R (nablaBasis R n κ i) f
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For a Borel semi-invariant the polynomial of the hook-scaled coordinates is the hook number
 times the original polynomial. -/
 lemma hookScaledPolyCoords_spec {f : MatrixPoly (Sigma n) R} (hf : f ∈ nablaFamily R n κ) :
     toPoly n κ (hookScaledPolyCoords f) = hookNumber κ (rankAt n) • f := by
+  classical
   obtain ⟨c, rfl⟩ : f ∈ (nablaCombination κ).range := range_nablaCombination.ge hf
   have h_entry (i j : WeylIndexFamily n κ) :
       (fockPairing ℤ (nablaBasis ℤ n κ i) (nablaBasis ℤ n κ j) : R) =
@@ -464,6 +484,7 @@ noncomputable def comulMatrix :
   of fun (p, q) k ↦
     (Function.invFun (nablaCombination (κ + κ')) (nablaBasis ℤ n κ p * nablaBasis ℤ n κ' q) k : ℤ)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The multiplication matrix sends the evaluation vector at `y` for `κ + κ'` to the tensor product
 of those for `κ` and `κ'`: the right side is `(p, q) ↦ weylEval n κ' y q * weylEval n κ y p`. -/
 lemma comulMatrix_mulVec_weylEval (y : (Σ τ : Φ, n τ) × ℕ → R) :
@@ -483,6 +504,7 @@ lemma comulMatrix_mulVec_weylEval (y : (Σ τ : Φ, n τ) × ℕ → R) :
 
 variable [IsDomain R] [Infinite R]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Work over an infinite domain, and let `a ⊗ b` be the row vector `(vecMulVec b a).vec`, with
 entry `b q * a p` at `(p, q)`. Then `a ⊗ b` times the multiplication matrix is `x` exactly when the
 product of the polynomials with coordinates `a` (basis for `κ`) and `b` (basis for `κ'`) has
@@ -503,11 +525,13 @@ lemma vecMul_comulMatrix_eq_iff {a : WeylIndexFamily n κ → R} {b : WeylIndexF
   rw [← nablaCombination_injective.eq_iff, MvPolynomial.funext_iff, MvPolynomial.funext_iff]
   simp only [h_eval_product]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Over an infinite domain, the multiplication matrix `C` is an isometry for the Gram forms:
 `Cᵀ (G κ ⊗ G κ') C = G (κ + κ')`, where `G` is the Gram matrix `weylGram` mapped into `R`. -/
 lemma comulMatrix_isometry :
     (comulMatrix R n κ κ')ᵀ * ((weylGram n κ).map (Int.cast : ℤ → R) ⊗ₖ
         (weylGram n κ').map (Int.cast : ℤ → R) * comulMatrix R n κ κ') = weylGramOver := by
+  classical
   -- Test on the evaluation vectors, which `C` sends to tensor products
   -- (`comulMatrix_mulVec_weylEval`).
   refine toLin'.injective (ext_weylEval 0 (fun y _ _ ↦ ?_) Set.infinite_univ)
@@ -517,11 +541,13 @@ lemma comulMatrix_isometry :
     pow_add, kronecker_mulVec_vec, mul_vecMulVec, vecMulVec_mul, vecMul_transpose,
     mulVec_transpose, weylKernel, highestPoly, tableauPoly, Finset.prod_mul_distrib]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Over an infinite domain, the multiplication matrix `C` is equivariant: for the Schur matrices
 `S` of a family `g` of square matrices, `(S κ g ⊗ S κ' g) C = C * S (κ + κ') g`. -/
 lemma comulMatrix_equivariant (g : ∀ τ : Φ, Matrix (n τ) (n τ) R) :
     schur κ g ⊗ₖ schur κ' g * comulMatrix R n κ κ' =
       comulMatrix R n κ κ' * schur (κ + κ') g := by
+  classical
   -- Test on the evaluation vectors, which `C` sends to tensor products
   -- (`comulMatrix_mulVec_weylEval`).
   refine toLin'.injective (ext_weylEval 0 (fun y _ _ ↦ ?_) Set.infinite_univ)
@@ -550,6 +576,7 @@ lemma hasLeftInv_comulMatrix : HasLeftInv (comulMatrix ℤ n κ κ') := by
     ext_row fun k ↦ vecMul_comulMatrix_eq_iff.mpr ?_⟩
   simp [Fintype.linearCombination_apply, ↓sum_coords_nablaBasis, hf, hg, hfg, one_apply]
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Let ξ, η, ζ be complex vectors of the Weyl modules of weights κ, κ' and κ+κ'. Assume the
 polynomial of ζ is the product of those of ξ and η, where the polynomial `toPoly` of a vector ξ is
 Σ_i (Gξ)_i b_i, with G the integer Gram matrix and b_i the basis minor products. Then
@@ -559,6 +586,7 @@ lemma _root_.SchurModule.weylNormSq_le_mul_of_toPoly_eq {ξ : WeylIndexFamily n 
     {η : WeylIndexFamily n κ' → ℂ} {ζ : WeylIndexFamily n (κ + κ') → ℂ}
     (h_toPoly_eq : toPoly n (κ + κ') ζ = toPoly n κ ξ * toPoly n κ' η) :
     weylNormSq ζ ≤ weylNormSq ξ * weylNormSq η := by
+  classical
   -- Cauchy–Schwarz for the form `B = G κ ⊗ G κ'` on `C *ᵥ ζ` and `v = ξ ⊗ η`: their pairing is
   -- `weylNormSq ζ` by `h_toPoly_eq`, and `C` is an isometry by `comulMatrix_isometry`.
   let C := comulMatrix ℂ n κ κ'
@@ -628,6 +656,7 @@ open Matrix «GL»
 variable {T n : Type} [Fintype T] [DecidableEq T] [Fintype n] [DecidableEq n] {κ : T → ℕ → ℕ}
   (σ : ℂ ≃+* ℂ)
 
+omit [DecidableEq n] in
 /-- Duality for the Gram norm `ξ ↦ √(weylNormSq ξ)` after an automorphism `σ` of `ℂ`, on vectors
 indexed by `WeylIndex n κ` (families of basis tableaux): here `weylNormSq ξ` is `Re (ξ* G ξ)` for
 the positive definite integer Gram matrix `G = weylGram n κ` of the Weyl-module basis given by these
@@ -658,6 +687,7 @@ lemma sqrt_weylNormSq_le_of_dual {v : WeylIndex n κ → ℂ} {C : ℝ}
   refine le_of_eq_of_le ?_ (h_dual c h_norm)
   simp [hc, ← coe_weylNormSq, abs_of_nonneg (weylNormSq_nonneg _), hN]
 
+omit [DecidableEq n] in
 /-- Triangle inequality for the Gram norm `ξ ↦ √(weylNormSq ξ)` on vectors indexed by
 `WeylIndex n κ` (families of basis tableaux, entries in `n`, column multiplicities `κ τ`), where
 `weylNormSq ξ = Re (ξ* G ξ)` for the positive definite integer Gram matrix `G = weylGram n κ`, after

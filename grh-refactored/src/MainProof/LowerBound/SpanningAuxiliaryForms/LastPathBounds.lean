@@ -34,7 +34,7 @@ public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import Mathlib.Algebra.Order.Chebyshev
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
-public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
+public import AutomorphicTheory.ThetaLift.Weil.Lift
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import MainProof.Data.HermitianSpaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
@@ -216,7 +216,7 @@ private lemma lastPathDenominatorLogBound_le :
         D.m * log (lastPathEdgeDenominator (D := D) : ℝ)) ≤
       D.x ^ 99 * D.b ^ 2 := by
   have h_log_q : log D.q₁ = log P.q₀ + log (towerDeg D.towerExp) := by
-    simp [AdmissibleData.q₁, Parameters.q₁, log_mul, NeZero.ne]
+    simp [AdmissibleData.TowerRanks.q₁, Parameters.q₁, log_mul, NeZero.ne]
   rw [lastPathEdgeDenominator, ThetaLift.log_liftDenominator _ _ _ _ _ _
     (NeZero.ne _) (NeZero.ne _), h_log_q]
   simpa using D.le_of_hasLogBound

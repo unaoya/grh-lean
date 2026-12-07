@@ -50,7 +50,7 @@ lemma omega_heckeSplit_eq {ψ : S}
 
 /-- Lifting with a fixed source form intertwines the split Hecke operators on the data and
 on the lifted forms. -/
-lemma lift_heckeSplit_eq [WeilData E] [IsLevel K] (ψ : S) (φ : AlgForm (E := E) n κ e) :
+lemma lift_heckeSplit_eq [IsLevel K] (ψ : S) (φ : AlgForm (E := E) n κ e) :
     k.lift (heckeSplit (k.ω.comp (MonoidHom.inr (Gf E n) (Gf E n'))) hw i ψ) φ =
       heckeSplit (algFormRep κ e') hw i (k.lift ψ φ) :=
   map_heckeSplit hw i (k.lift.flip φ) (by simp [← lift_equivariant _ 1])

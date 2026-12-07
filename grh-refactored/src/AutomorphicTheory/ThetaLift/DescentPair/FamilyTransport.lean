@@ -56,7 +56,6 @@ structure IsComparisonOperatorFamily
     (operator : ∀ v, End ℂ (O v).FormV) (baseTwist : 𝒯) (value : 𝒯 → ℂ)
     (e₀ : ∀ v, MonoidAlgebra ℂ ((O v).ChosenGL Row))
     (logBound : ℝ) (allowed : 𝒯 → ℕ → Prop) : Prop where
-  base_ne_zero : value baseTwist ≠ 0
   base_positive : ∀ x, x ≠ 0 → 0 < inner ℂ x
     ((O baseTwist).pullbackComparison (lift baseTwist) (operator baseTwist) x)
   pairing : ∀ v x y, inner ℂ (lift v x) (operator v (lift v y)) =
@@ -85,7 +84,7 @@ theorem reindex {S : Type} (f : S → 𝒯) (s₀ : S) (h_base : f s₀ = baseTw
     IsComparisonOperatorFamily (O ∘ f) (fun s ↦ lift (f s)) (fun s ↦ operator (f s)) s₀
       (value ∘ f) (fun s ↦ e₀ (f s)) logBound (fun s p ↦ allowed (f s) p) := by
   subst baseTwist
-  exact ⟨h.base_ne_zero, h.base_positive, fun s ↦ h.pairing (f s),
+  exact ⟨h.base_positive, fun s ↦ h.pairing (f s),
     fun s ↦ h.orthogonal (f s), h.normSqAt_le, fun s ↦ h.integral (f s)⟩
 
 end IsComparisonOperatorFamily
@@ -120,21 +119,6 @@ theorem _root_.LinearMap.IsScaledAdjointPeriod.comp_refl
   have h_refl : (LinearIsometryEquiv.refl ℂ U).toLinearMap = LinearMap.id := rfl
   rw [h_refl, LinearMap.comp_id]
   exact h
-
-open LevelPlaces.LevelForm in
-/-- A comparison family satisfies any larger archimedean logarithmic bound. -/
-theorem DescentPair.IsComparisonOperatorFamily.mono_logBound
-    {E Row Col 𝒯 X : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype Row] [DecidableEq Row] [Fintype Col] [DecidableEq Col]
-    [NormedAddCommGroup X] [InnerProductSpace ℂ X] [Module.Finite ℂ X]
-    {O : 𝒯 → DescentPair E Row Col} {lift : ∀ v, X →ₗ[ℂ] (O v).FormV}
-    {operator : ∀ v, Module.End ℂ (O v).FormV} {baseTwist : 𝒯} {value : 𝒯 → ℂ}
-    {e₀ : ∀ v, MonoidAlgebra ℂ ((O v).ChosenGL Row)} {allowed : 𝒯 → ℕ → Prop}
-    {bound upper : ℝ} (h : DescentPair.IsComparisonOperatorFamily O lift operator baseTwist value e₀ bound allowed)
-    (h_bound : bound ≤ upper) : DescentPair.IsComparisonOperatorFamily O lift operator baseTwist value e₀ upper allowed :=
-  { h with
-    normSqAt_le := fun φ σ ↦ (h.normSqAt_le φ σ).trans (mul_le_mul_of_nonneg_right
-      (pow_le_pow_left₀ (Real.exp_pos _).le (Real.exp_le_exp.2 h_bound) 2) (normSqAt_nonneg φ σ)) }
 
 /-- Transport a comparison family along a stage power, keeping the same coprimality
 condition at the finite primes because the modulus norm is unchanged. -/

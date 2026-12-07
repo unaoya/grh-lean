@@ -3,10 +3,11 @@ module
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
 public import AutomorphicTheory.ThetaLift.Divisibility.RestrictedChainValuation
 public import AutomorphicTheory.ThetaLift.Divisibility.PrimeLossTotals
+public import AutomorphicTheory.ThetaLift.Kernels.NormalizedThetaKernel
 
 /-! # Integral weighted chains and gauge bounds -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -51,7 +52,7 @@ variable {P : Parameters} {s p m : ℕ} [Fact p.Prime] [PadicPlace p]
     (stdSpace (P.E s) (n (j + 1)))).finitePart}
 
 local notation "kernels" =>
-  fun c j ↦ thetaKernel (hκ j) (c * P.jetScale s) (ha j) (hb j) (K j)
+  fun c j ↦ P.normalizedThetaKernel (hκ j) c (ha j) (hb j) (K j)
 
 /-- At `p ≠ d`, the weighted chain with standard data at `δ` and scale
 `star δ * jetScale` preserves the gauge bound `1` at the identity. -/
@@ -90,7 +91,7 @@ variable {P : Parameters} {s p m : ℕ} [Fact p.Prime] [PadicPlace p]
     (stdSpace (P.E s) (n (j + 1)))).finitePart}
 
 local notation "kernels" =>
-  fun c j ↦ thetaKernel (hκ j) (c * P.jetScale s) (ha j) (hb j) (K j)
+  fun c j ↦ P.normalizedThetaKernel (hκ j) c (ha j) (hb j) (K j)
 
 /-- At a small nonsplit prime, standard data at `1` give the gauge bound
 `p ^ (collision loss + diagram comparison loss - gain)`. -/

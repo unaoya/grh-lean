@@ -173,6 +173,8 @@ lemma IsValuationPair.hermite (hR : IsValuationPair R) (ι : k ↪ n) (y : Matri
     _ = U⁻¹.1.submatrix id ι * (U.1 * y).submatrix ι id := ext fun i j ↦
       (Fintype.sum_of_injective ι ι.injective _ _ (by simp +contextual [hrows]) fun _ ↦ rfl).symm
 
+omit [DecidableEq n] in
+open scoped Classical in
 /-- If (A, R) satisfies `MatrixAlgebra.IsValuationPair` (any u, v in A are R-multiples of u - e(u - v) for
 some idempotent e of R) and the n × k matrix X over A has a left inverse, there is an invertible
 b, block upper triangular for wt, such that X b has entries in R and a left inverse with entries
@@ -198,15 +200,17 @@ lemma IsValuationPair.exists_isPrimitiveMatrix_mul (hR : IsValuationPair R) [Dec
     ext fun i j ↦ by simpa [toBlocks₂₁, mul_apply] using congrFun₂ h_inv i j
   rw [← Matrix.mul_assoc, h_left, Units.mul_inv]
 
+omit [Fintype k] in
 /-- Transposed Hermite form: if the subring R of A satisfies `MatrixAlgebra.IsValuationPair` (any u, v in A
 are R-multiples of u - e(u - v) for some idempotent e of R), then for a k×n matrix M over A and an
 injection ι: k → n, some V in GL_n(R) makes the columns of MV outside the image of ι vanish.
 
 A weaker form of the Hermite normal form, without triangular shape, normalised pivots or
 uniqueness. -/
-lemma IsValuationPair.exists_mul_clear_cols (hR : IsValuationPair R) (M : Matrix k n A)
+lemma IsValuationPair.exists_mul_clear_cols [Finite k] (hR : IsValuationPair R) (M : Matrix k n A)
     (ι : k ↪ n) :
     ∃ V ∈ intGL n R, ∀ᵉ (a : k) (j ∉ Set.range ι), (M * V.val) a j = 0 := by
+  let : Fintype k := Fintype.ofFinite k
   -- The Hermite form of `Mᵀ` gives `U` such that `U⁻¹ * Mᵀ` vanishes off the rows `ι`; transpose.
   obtain ⟨U, hU, D, -, (h_form : Mᵀ = U.val.submatrix id ι * D), -⟩ := hR.hermite ι Mᵀ
   have h_rows : U⁻¹.1 * Mᵀ = (1 : Matrix n n A).submatrix id ι * D := by

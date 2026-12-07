@@ -1,6 +1,7 @@
 module
 
-public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleCompletions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.FiniteAdeleTopology
 public import Foundations.Analysis.Adelic.QuotientMeasure.Basic
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 public import NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings
@@ -496,18 +497,23 @@ lemma finite_setOf_toAdele_mem {K : Set (𝔸 E)} (hK : IsCompact K) :
     {x : E | toAdele x ∈ K}.Finite :=
   (isCovolOneLattice_ratAdeles (E := E)).finite_preimage (toAdele (E := E)).injective hK
 
+omit [Fintype n] in
 /-- For totally complex `E` and finite `n`, a compact set of adelic vectors indexed by `n` contains
 the coordinatewise diagonal images of only finitely many vectors over `E`. -/
-lemma isCovolOneLattice_ratVectors.finite_preimage {K : Set (n → 𝔸 E)} (hK : IsCompact K) :
-    {ξ : n → E | toAdele ∘ ξ ∈ K}.Finite :=
-  IsCovolOneLattice.finite_preimage (isCovolOneLattice_ratVectors (E := E) (n := n))
+lemma isCovolOneLattice_ratVectors.finite_preimage [Finite n] {K : Set (n → 𝔸 E)} (hK : IsCompact K) :
+    {ξ : n → E | toAdele ∘ ξ ∈ K}.Finite := by
+  let : Fintype n := Fintype.ofFinite n
+  exact IsCovolOneLattice.finite_preimage (isCovolOneLattice_ratVectors (E := E) (n := n))
     (toAdele (E := E)).injective.comp_left hK
 
+omit [Fintype n] in
 /-- For totally complex `E` and finite `m`, `n`, a compact set of adelic `m × n` matrices contains
 the entrywise diagonal images of only finitely many matrices over `E`. -/
-lemma finite_setOf_map_toAdele_mem [Fintype m] {K : Set (Matrix m n (𝔸 E))} (hK : IsCompact K) :
-    {A : Matrix m n E | A.map toAdele ∈ K}.Finite :=
-  (isCovolOneLattice_ratMatrices (E := E) (m := m) (n := n)).finite_preimage
+lemma finite_setOf_map_toAdele_mem [Finite n] [Finite m] {K : Set (Matrix m n (𝔸 E))} (hK : IsCompact K) :
+    {A : Matrix m n E | A.map toAdele ∈ K}.Finite := by
+  let : Fintype n := Fintype.ofFinite n
+  let : Fintype m := Fintype.ofFinite m
+  exact (isCovolOneLattice_ratMatrices (E := E) (m := m) (n := n)).finite_preimage
     (Matrix.map_injective (toAdele (E := E)).injective) hK
 
 variable [StarAddMonoid B] [ContinuousStar B]

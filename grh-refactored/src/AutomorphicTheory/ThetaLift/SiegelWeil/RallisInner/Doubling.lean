@@ -3,6 +3,9 @@ module
 public import AutomorphicTheory.Weil.DualPair.WeilMatrixCoefficients
 public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.WeilRange
 public import AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumBounds
+public import Representations.UnitaryGroups.Adelic.Reduction.LatticeTransference
 
 /-!
 # Doubling: clean data, the doubling identity and the inner product formula
@@ -45,7 +48,7 @@ S. Rallis, L-functions and the oscillator representation, LNM 1245 (1987); J.-S.
 Eischen–Harris–Li–Skinner 4.1.4.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -54,7 +57,6 @@ open Weil
 
 open Exchange
 
-open PoincareMap
 
 noncomputable section
 
@@ -92,7 +94,6 @@ def doubleDatum : 𝒮 (S.hom T) →L⋆[ℂ] 𝒮 (S.hom T) →L[ℂ] 𝒮 ((S.
 /-- For a rational isometry `δ` of `S`, the splitting of `S ⊕ S⁻` into hyperbolic planes whose
 Lagrangian is the graph `{(δ y, -y)}`; the dual frame spans `{(δ y, y)}`. Here `k` is the isotropic
 frame, `l` the dual frame (`lᴴ J k = 1`), and the anisotropic part `i` is empty. -/
-@[simp]
 def graphSplitting (S : Space E n s) (δ : U S.J) : CompleteSplitting (S.sum S.neg) n where
   k := fromRows δ (-1)
   l := fromRows (δ : Matrix n n E) 1 * (2⁻¹ : E) • S.J⁻¹
@@ -347,7 +348,7 @@ lemma exists_graph_eq_of_zeroTerm_ne_zero {a b : AutChar E} {f : 𝒮 (S.hom T)}
   -- The graph lies in `L`, since its vector at `y` is `D.k *ᵥ (-B *ᵥ y)`; Lagrangians are maximal.
   refine ⟨(U.of (by simp) (-K * B) h_unitary)⁻¹, eq_of_le ?_⟩
   rintro _ ⟨y, rfl⟩
-  exact ⟨-B *ᵥ y, by simp [hk, hB]⟩
+  exact ⟨-B *ᵥ y, by simp [graphSplitting, hk, hB]⟩
 
 /-- Distinct isometries `δ` of `S` have distinct graphs, so `δ ↦ (graphSplitting S δ⁻¹).lagrangian`
 is injective. -/
@@ -369,7 +370,7 @@ lemma graphSplitting_lagrangian_injective :
       (fun i ↦ h_eq.ge ⟨_, mulVec_single_one _ i⟩)
   have h_frames : ∃ c : Matrix n n E, P.k * c = Q.k := ⟨c, hc⟩
   -- `-coe_units_inv` keeps the inverse of a unit from turning into a matrix inverse.
-  simpa [P, Q, fromRows_ext_iff, ← Units.ext_iff, -coe_units_inv] using h_frames
+  simpa [P, Q, graphSplitting, fromRows_ext_iff, ← Units.ext_iff, -coe_units_inv] using h_frames
 
 /-- For spaces `S`, `T` with data `f`, `f'`, the conjugate theta kernel of `f'` at
 `(g', x)` times the theta kernel of `f` at `(g, x)` is the theta kernel of the pair `S ⊕ S⁻, T` at
@@ -645,12 +646,14 @@ lemma weilMatrixCoeff_mul {A : Set (FinPlace E)} (b : AutChar E) {f : 𝒮 (S.ho
 
 /-! ### An integral isotropic frame -/
 
+omit [DecidableEq m] in
 /-- If `2 n ≤ m` for the cardinalities of `n` and `m`, there is an `m × n` matrix `x` over the
 integral adeles `Ô E` with `xᴴ x = 0` (an integral isotropic frame), some `n` of whose rows form the
 identity matrix. -/
 lemma exists_integral_isotropic_frame (h_rank : 2 * card n ≤ card m) :
     ∃ x : Matrix m n (𝔸f E), (∀ (i : m) (j : n), x i j ∈ Ô E) ∧ xᴴ * x = 0 ∧
       ∃ u : n ↪ m, ∀ i : n, x (u i) = Pi.single i 1 := by
+  classical
   -- Pick `2 n` distinct rows; column `j` of `x` has `1` in row `ι (inl j)` and the integral element
   -- `ε = normNegOne` of norm `-1` in row `ι (inr j)`.
   obtain ⟨ι⟩ : Nonempty (n ⊕ n ↪ m) := Function.Embedding.nonempty_of_card_le (by grind [card_sum])

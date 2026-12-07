@@ -25,6 +25,8 @@ public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentativ
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.LastEntry.KloostermanSum
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
 public import KeyTheorems.PoincareMap.Terms.Contributing.ReducedGroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
 
 /-!
 # Siegel's formula as an upper bound, and domination of class sums by the density at the last entry
@@ -73,7 +75,7 @@ Source: new. Siegel's step for the class sums in the main-term bound, shown for 
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for related work.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -152,7 +154,7 @@ is `x ↦ ψf E (-x / ϖ)` (`S.charOnPlaces T`).
 This is a two-factor form of the factorization of the finite adelic density into local densities,
 as in Siegel–Weil theory: the density at `T` and one integral of Gauss sums, not split over the
 remaining places. -/
-lemma normDensity_indicator_eq_mul [WeilData E] (hψ : P.ψ = S.charOnPlaces T) {κ : Type} [Fintype κ]
+lemma normDensity_indicator_eq_mul (hψ : P.ψ = S.charOnPlaces T) {κ : Type} [Fintype κ]
     {Ψ : (κ → LocProd T) → ℝ≥0} (hΨ : Continuous Ψ) {β : 𝔸f E} (hβ : star β = β) :
     normDensity ((intVectors (integralOff T) κ : Set (κ → 𝔸f E)).indicator
         fun x : κ → 𝔸f E ↦ Ψ (evalPlaces T ∘ x)) β =
@@ -392,7 +394,7 @@ integral of `Ψ` over the sphere `y* y = β` at `T`. The sphere carries the fibe
 
 This is an upper bound form of the factorization into local densities in Siegel–Weil theory: the
 factor at `T` is kept, and the remaining factor is only bounded, by `(1 + S.b⁻⁶) volÔ E ^ k`. -/
-lemma IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure [WeilData E]
+lemma IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure
     (hF : S.IsFillingData T F)
     {Ψ : (𝔰.κ → LocProd T) → ℝ≥0} (hΨ : Continuous Ψ) (h_supp : HasCompactSupport Ψ) {β : 𝔸f E}
     (hβ : star β = β) {δβ : skewAdjoint (LocProd T)}

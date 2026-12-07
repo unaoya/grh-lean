@@ -56,7 +56,7 @@ private theorem standardTriangle_character (z : Bool) (i n : ℕ) (hn : n + 1 �
             gridLiftChar D.chiZero D.chiM (2 * D.halfGap) ϑ.toTameChar (!z) i (card L)) q =
       rankTwist ((D.quotientPair ⟨n + 1, n.succ_pos, hn⟩).character *
         (ThetaLift.Exchange.gridTriangleTwist z ϑ).toAutChar ^ (n + 1)) K := by
-  simpa only [gridChar, leftPairChar, AdmissibleData.gap, Nat.zero_add, triangleTwist,
+  simpa only [gridChar, leftPairChar, AdmissibleData.TowerRanks.gap, Nat.zero_add, triangleTwist,
     ThetaLift.Exchange.gridTriangleTwist] using!
     D.gridSquare_character_product z i n hn ϑ p q K h_rank h_even
 

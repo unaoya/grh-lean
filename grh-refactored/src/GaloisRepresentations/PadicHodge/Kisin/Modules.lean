@@ -1,5 +1,6 @@
 module
 
+public import GaloisRepresentations.PadicHodge.PeriodRings.PeriodRingDomains
 public import GaloisRepresentations.PadicHodge.Kisin.CrystallineDuality
 public import GaloisRepresentations.PadicHodge.Kisin.ArtinSchreierSequence
 public import GaloisRepresentations.PadicHodge.Kisin.KummerChartDeRham

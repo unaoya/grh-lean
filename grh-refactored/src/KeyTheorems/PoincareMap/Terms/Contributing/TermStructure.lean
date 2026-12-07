@@ -1,6 +1,10 @@
 module
 
 public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorBesselSubgroups
+public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.AdelicWittExtension
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # The structure of a term
@@ -832,7 +836,7 @@ lemma _root_.PoincareMap.HasNormOneCommonFrameTail.notMem_remainingTerms
 `Γ*` of the remaining terms, then a norm-one pair occurs for `γ` from the index `0` on: for one `ζ`
 with `ζ ζ̄ = 1`, the frame and its image under `γ` share a vector with the leading coefficients `ζ`
 and `1` at every index. -/
-lemma UnipotentCharAgreesOnConjugateIntersection.hasNormOneCommonFrameTail_zero [HasPrimitiveRoot5040 E]
+lemma UnipotentCharAgreesOnConjugateIntersection.hasNormOneCommonFrameTail_zero
     (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ)
     (hγ : γ ∉ S.remainingTerms) : HasNormOneCommonFrameTail 0 γ := by
   have h_disc : S.termDisc γ = 0 := by_contra fun h ↦ hγ (.inl h)

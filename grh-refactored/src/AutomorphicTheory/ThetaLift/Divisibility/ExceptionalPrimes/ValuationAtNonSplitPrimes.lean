@@ -35,7 +35,7 @@ The standard application is in `MainProof.UpperBound.ProjectedPoincareMinorCoord
 See `AutomorphicTheory.ThetaLift.Divisibility.LevelPrime.ValuationAtLevel` for related work.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -52,7 +52,7 @@ open scoped Classical in
 The transfer preserves commutation, transports the lift, and charges the prescribed
 exponent at each transferred place when the transfer coefficients are integral. -/
 lemma weightedHeckeSplitListProduct_transfer_spec
-    {E n₀ n n' W : Type} [Field E] [CMType E] [WeilData E]
+    {E n₀ n n' W : Type} [Field E] [CMType E]
     [Fintype n₀] [DecidableEq n₀] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
     [AddCommGroup W] [Module ℂ W] {κ : NumberField.InfinitePlace E → ℕ → ℕ}
     {e₀ e e' : NumberField.InfinitePlace E → ℤ}
@@ -163,7 +163,7 @@ open Finset Real
 the gauge bound for the original weighted chain applies to the corresponding power
 of the endomorphism on the input. -/
 lemma gaugeLe_weightedChainSum_endPow_of_step
-    {E : Type} [Field E] [CMType E] [WeilData E]
+    {E : Type} [Field E] [CMType E]
     {n S : ℕ → Type} [∀ j, Fintype (n j)] [∀ j, DecidableEq (n j)]
     [∀ j, AddCommGroup (S j)] [∀ j, Module ℂ (S j)]
     {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : ℕ → NumberField.InfinitePlace E → ℤ}
