@@ -7539,18 +7539,18 @@ $\nu$ を $U(1)(\mathbb{A})$ の指標、$z \ge 1$ を整数、$\psi \in \mathrm
 $L^M$ は、選んだ素点（$M$ を割る素点）とその共役でのオイラー因子を除いたヘッケの $L$ 関数、$L^{MQ}$ は、さらに $\psi$ の導手の素点 $Q$ とその共役でも除いたもの。
 \end{definition}
 
-\begin{definition}[比が小さい族]\label{def:C-smallratios}
-\leanhead{\lean{HasCoprimeModuliAndInverseRatioBounds}、\lean{Data.CriticalPair.IsRamified}}{New/LowerBound/RegularFamily/Statement.lean:28、NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean:109}
-素数ごとの実数 $\rho = (\rho_p)_p$ を取る。$\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$ が、\textbf{$\rho$ について、比が小さい}とは：
+\begin{definition}[$\iota$ で、比が小さい]\label{def:C-smallratios}
+\leanhead{\lean{ClassField.MFoldTwist.HasInverseRatioBoundAt}、\lean{ClassField.CriticalPair.IsRamified}}{NumberTheory/ClassField/NumberTheory/Twists/LValues/TwistRatioBounds.lean:19、NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean:109}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\tau \in \mathrm{Tw}^{(m)}$、$\rho \in \mathbb{R}$ とする。\textbf{$\tau$ が、$\iota$ で、比が $\rho$ 以下}とは：
 \begin{enumerate}[label=(\arabic*),nosep]
-\item すべての $\iota$ で $p \nmid q_{\xi_\iota}$。
-\item すべての $\iota$、$1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$（指標 $\nu$ の馴分岐の部分が、ちょうど選んだ素点で自明でないもの。$1 \le z \le t$）について
+\item $p \nmid q_\tau$。
+\item すべての $1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$（指標 $\nu$ の馴分岐の部分が、ちょうど選んだ素点で自明でないもの。$1 \le z \le t$）について
 \[
-  \bigl|\iota\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)\bigr|_p \;\le\; e^{\rho_p} .
+  \bigl|\iota\bigl(\varrho(\nu, z; \tau^{\,j}, s)^{-1}\bigr)\bigr|_p \;\le\; e^{\rho} .
 \]
 \end{enumerate}
 \end{definition}
-名前は「小さい」だが、(2) は、「ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で、あまり余計に割れない」という条件である。条件は、$\iota$ ごと（局所）である。素数についての和は、別の補題にある（補題~\ref{lem:C-sums}）。
+名前は「小さい」だが、(2) は、「ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で、あまり余計に割れない」という条件である。述語は、一つの $\iota$ と、一つのひねり $\tau$ についてのもの（局所）である。素数についての和は、別の補題にある（補題~\ref{lem:C-sums}）。Lean の述語は、組 $(\nu, z)$ の動く範囲（選んだ素点の集合、点の上界 $t$、重さの上界 $4b$）を、引数に持つ。
 
 \begin{definition}[射影の分母]\label{def:C-denominators}
 \leanhead{\lean{ThetaLift.Selmer.ClearsProjectionAt}、\lean{HasProjectionAndPairingBounds}}{AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean:29、KeyTheorems/GoodTwists/RegularFamily/Statement.lean:23}
@@ -7648,16 +7648,21 @@ $S_{\mathrm{GL}}$、$S_\rho$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付�
 \leanhead{\lean{HasPrimewiseTwistBounds}、\lean{HasProjectionAndPairingBounds}}{KeyTheorems/GoodTwists/RegularFamily/Statement.lean:45、KeyTheorems/GoodTwists/RegularFamily/Statement.lean:23}
 素数ごとの実数 $\rho = (\rho_p)_p$、$\pi = (\pi_p)_p$、$d = (d_p)_p$ を取る。$\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$（素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとに一つ）が、\textbf{$(\rho, \pi, d)$ について正則}とは、次の二つが成り立つことである。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\xi$ は、$\rho$ について、比が小さい（定義~\ref{def:C-smallratios}）。
+\item すべての $\iota$ で、$\xi_\iota$ は、$\iota$ で、比が $\rho_p$ 以下（定義~\ref{def:C-smallratios}）。
 \item すべての $\iota$ と $1 \le j \le m$ について、$\iota$、$\xi_\iota^{\,j}$、$j$ で、分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。
 \end{enumerate}
 \end{definition}
 条件は、どちらも、$\iota$ ごと（局所）である。素数についての和は、族の条件には入っていない。
 
-\begin{theorem}[良いひねりの族の存在]\label{thm:C-goodtwists}
-\leanhead{\lean{exists_isRegularFamily}、\lean{exists_isRegularFamily}}{New/LowerBound/RegularFamily.lean:52}
-定義~\ref{def:C-localexp} の $(\rho_p)$、$(\pi_p)$、$(d_p)$ について、正則な族が、存在する。$\iota$ ごとの形：素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\tau \in \mathrm{Tw}^{(m)}$ で、$p \nmid q_\tau$、比の逆数が $e^{\rho_p}$ 以下、すべての $j$ で、分母が $(\pi_p, d_p)$ 以下、となるものがある。
+\begin{theorem}[良いひねりの存在（$\iota$ ごと）]\label{thm:C-goodtwists}
+\leanhead{\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}、\lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt}、\lean{ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise}}{MainProof/LowerBound/RegularFamilyExistence/PointwiseTwistBounds.lean、MainProof/Data/RegularTwistBounds.lean:38、KeyTheorems/GoodTwists/RegularFamily/Statement.lean}
+$(\rho_p)$、$(\pi_p)$、$(d_p)$ を、定義~\ref{def:C-localexp} の数とする。素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\tau \in \mathrm{Tw}^{(m)}$ で、次の二つを満たすものがある。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\tau$ は、$\iota$ で、比が $\rho_p$ 以下（定義~\ref{def:C-smallratios}。$p \nmid q_\tau$ を含む）。
+\item すべての $1 \le j \le m$ について、$\iota$、$\tau^{\,j}$、$j$ で、分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。
+\end{enumerate}
 \end{theorem}
+\noindent 定理は、$\iota$ を一つ決めた形で述べてある。正則な族（定義~\ref{def:C-regular}）が存在することは、これと同値である：$\iota$ ごとに $\tau$ を一つ選べば族になり、族からは、$\xi_\iota$ が取れる（\lean{ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise}）。(2) の条件は、Lean では、$\iota$・ひねり・$j$ を引数にした一つの名前 \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt} で、体積の側の出口（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。\ref{sec:stateC}）の仮定にも、同じ名前で現れる。
 
 \begin{lemma}[素数についての和]\label{lem:C-sums}
 \leanhead{\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le}、\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le}、\lean{GoodTwists.Selmer.sum_projectionPairingLogAtPrime_le}、\lean{GoodTwists.Selmer.inverseRatioLogSumBound}、\texttt{regularProjectionLogSumBound}（印 \texttt{snap-20261205-2} で消えた。代わり：\lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}）、\texttt{regularDenominatorLogSumBound}（印 \texttt{snap-20261205-1} で消えた。射影の対数和の上界に、階数一の類数の対数を足したもの）}{KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:231、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:353、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:291、KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean:222、KeyTheorems/GoodTwists/RegularFamily/ProjectionLogBounds.lean:95}
