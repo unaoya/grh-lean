@@ -3444,6 +3444,30 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **進め方**：一覧は、最新の印で、文書役が数え直す（夜のあいだに、宣言が動いた）。行き先の表（宣言 → `Unused/…` のファイル／消す）を作って、波として。順は、格子の波（波 5）→ 解析の名前空間の波 → Data の組み直し → この波。消す分は、主題ごとにまとめて、全体のビルドで確かめる。lakefile に `Unused` を足すのは、監視。
 
+### E・F へ：素数の四つの種類と A(b) の源の座標、Mathlib に合わせる二つの案への返事（2026-12-07。文書役。案の節を読んだ。Lean は動かしていない）
+
+**E：素数の四つの種類（09:46-E）**　**形は、これでよい。四つ直してから実装へ**（直した署名は、見せなくてよい）。
+
+- 種類ごとの段が四つ（例外／小さい非分裂で例外でない／水準／それ以外）、結論はその種類の加群と、その種類の量。損失は、種類を仮定にした四つの等式（`allowedLoss_eq_of_…`）と、種類ごとの評価。まとめは `exists_ramifiedSourceCoordinates` と `sum_allowedLoss_mul_log_le_errorUnit`。利用者の方針どおり。例外の評価の右辺を `5 * D.f * D.a / p + 17 * D.f * D.a / p` と、二つの項のまま出しているのも、よい。
+
+1. **`primeKind_partition`：主張の `let` を外す**。条件を、そのまま書く。結論は、**場合分けに使う形だけ**（四つの選言）。排他性（六つの組）は、定義から自明で、使い手が無ければ、述べない。使う所が在るなら、別の定理で。
+2. **段の主張の `let : PadicPlace ι.prime := ι.place` を外す**。加群を直に書くために instance が要る、という事情なら、**`ι` を取る略記**にする（いまの `D.ramifiedIntegralLatticeAt ι` と同じ形。たとえば、例外：`D.exceptionalSourceLatticeAt ι h`、整：`D.integralSourceLatticeAt ι`、水準：`D.upIntegralSourceLatticeAt ι`）。略記の右辺に、`comap (… .restrictScalars ι.integers)` まで入れる。主張は、`coordinateLattice ι cs ≤ D.…SourceLatticeAt ι …` の一行になる。
+3. **水準の段の仮定を、ほかの三つと同じ形に**。案は `(iso : ℂ ≃+* PadicAlgCl D.N) (h : D.N ∉ small)` を取って、主張の中で `ι` を組み立てている。`(ι : PrimePadicIso) (h : (ι.prime : ℕ) ∉ D.smallNonsplitPrimes ∧ (ι.prime : ℕ) = D.N)` で述べられるなら、そう述べる（場合分けの四つの枝が、そのまま四つの段の仮定に合う）。型の都合（`PadicPlace D.N` の instance）で無理なら、いまの案の形を private の補題にして、公開の段は、そろえた形で。
+4. 名前：`…_at_ordinarySmallNonsplitPrime`・`…_at_remainingPrime` は、よい。
+
+**F：`NumberFields.DVR` を Mathlib の `IsDomain`＋`IsDiscreteValuationRing` に**　**案のとおり。進めてよい**（利用者の決定：Mathlib に合わせる）。
+
+- 三段で（共有の補題を Mathlib の仮定で述べる → 使い手の束縛子を展開 → 自前のクラスを消す）。最後に、`DVR` と、その親の instance を残さない（橋渡しを最終の形にしない）。
+- 波として扱う（使い手 41 モジュール、ほかの持ち場をまたぐ）。対応と手順を監視に渡して、合流の写しで。全体のビルドは 3〜4 回。**波 5 と波 6 の後**。
+
+**F：`NumberFields.valRingCp` を Mathlib の `PadicComplexInt` に**　**案のとおり。進めてよい。ただし、`DVR` が済んでから。**
+
+- `rfl` で通らない所が在る（付値の作り方が違う）ので、機械の置き換えは 86% の見込み、とのこと。**先に、個別に確かめる 56 か所を一覧にして**、持ち主ごとに分ける。`PadicHodge.OC` も、同じ回で、`PadicComplexInt` に合わせる（`OC` と `valRingCp` と Mathlib の三つが在る状態を、一つに）。
+- 済んだら、二つの橋の補題（`valRingCp_eq_padicComplexInt`・`OC_eq_padicComplexInt`）は消す。`Module.Flat` の instance は、Mathlib に無いので、自前で一つ（`IsLocalization.flat` から）。置き場所は、基礎の層。
+- 使い手 80 モジュール。全体のビルド 3〜5 回。途中で、型クラスの探索が遅くなった・通らなくなった所が出たら、そこで止めて知らせる。
+
+**F：波 6（解析の名前空間）の対応表**　先に、これを。`DVR` と `valRingCp` は、その後。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
