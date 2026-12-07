@@ -4002,6 +4002,18 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 案の形の細かい点（出し直す時に）：名前が `neg_le` なのに結論が `0 ≤`、主張の中の `let`、`Classical` で filter を取っている所。
 出し直す形の案は、根拠のファイルに在る。
 
+### B・C・F の署名の案（文書 #44・#47・#53・#46・#51）への返事（2026-12-07 23:0x、文書役）
+
+根拠は `study/private/par/for-main/REVIEW_BCF_doc_signatures_20261207.md`（調べの作業が、grh-view で、五つとも Lean を通して確かめた。確かめ用のファイルは scratchpad/reviewBCF/）。**通す 3、直して通す 2、戻す 0。**
+
+| # | レーン | 判定 | 直す点 |
+|---|---|---|---|
+| 44 | B | 通す | 任意：末尾の含意を、名前の付いた仮定に。はじめの三つの結論は、一般の `firstPathScalarRatio_spec_of_liftWeights` の繰り返しなので、結論を、張ることだけに絞ってもよい |
+| 47 | B | 通す | 注釈（docstring）を付ける。`mul_totalRemainder_le_of_short_target_family` の中の、同じ当てはめの式を、この宣言で置き換える（通ることを確かめた）。別の件：一般の補題の名前が、主張に出てこない D だけの定義を指している（名前の直しの時に） |
+| 53 | C | 直して通す | (1) 共通の `MatrixAlgebra.partialUnitriangular` と、既存の `unitriangular` の関係を書く（列の条件を True にすると `unitriangular` に等しい。確かめた）。(2) 冪単の組にも、対応する等式 `map_unipotent_eq_besselU` を足す。(3) 案が、直す文書に mainproof.tex・mainInequality.tex を挙げている：対象は grhProof.tex だけ。二つの群は、違う型の上の、同じ群の二つの座標の取り方（`adelicEquiv` で、一方が他方にちょうど写る）：C の見立ては正しい。`besselS` を `besselGroup` に改名する件（44 ファイル・265 か所）は、別に相談 |
+| 46 | F | 通す | 主張は、文書の式と一致（重さは一般の関数、和は Φ の全体、定数 c_{d,1} は `mainPrimeSum` の中）。F が確かめたのは主張だけ：**実装では、証明を付ける**（調べの作業が証明した。scratchpad/reviewBCF/Review46.lean） |
+| 51 | F | 直して通す | A・δ のほかに、同じ種類のぶつかりが、もう二つ在る：`G`（格子の定理では Gain、芯の補題では補うベクトルの和の上界）と、`c`（格子の定理では素数ごとの分母、芯の補題では共体積。芯の補題は、その分母を `g` と呼ぶ）。一緒に直す：芯の補題の `G` → `C`、格子の定理の `c` → `g`（呼び手の一か所の、名前つきの引数 `(c := …)` も） |
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
