@@ -7324,8 +7324,41 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
 （前の版では、$\mu$ が \texttt{untwistedNormMultiplier}）。定理 C は、$c_0$ として、試験形式との対の係数（\lean{mainPairTestCoefficient}。存在定理から選んだ数）を取る。
 \end{definition}
 
+\begin{lemma}[試験形式つきの逆数と、$L$ 値の比（等式）]\label{lem:C-G-ratio}
+\leanhead{\lean{ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio}、\lean{ThetaLift.testFormReciprocal}、\lean{ClassField.CriticalPair.normalizedPairLiftAtLevel}、\lean{ClassField.CriticalPair.integralAlgebraicPartAtLevel}}{KeyTheorems/ChainVolume/HeckeValues/MainPairReciprocal.lean:134、AutomorphicTheory/ThetaLift/DescentPair/TestFormReciprocal.lean:37}
+$(\nu, z)$、$(\nu', z)$ を、同じ階数の添字の集合 $n$ を持つ二つの組、選んだ素点の族を一つ（その全体が、組の許された素点の集合）、$\pi \in \mathbb{C}^\times$、$c \in \mathbb{C}$ とする。ひねり $\vartheta$ ごとに、レベルを、選んだ素点と $\vartheta$ の導手の素点から作り、$\varphi_\vartheta$ を、$(\nu, z)$ の、ひねり $\vartheta$ での、$\pi$ で正規化した持ち上げとする。$A$ を、$(\nu', z)$ の、ひねらない値の、整な代数的部分とし
+\[
+  G(\vartheta) \;=\; q_\vartheta^{\,\#n - 1}\cdot\frac{A\cdot c\,\bar{c}}{\|\varphi_\vartheta\|^{2}}
+\]
+と置く。すべての $\vartheta$ で、$G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
+\end{lemma}
+
+\begin{theorem}[主な組の逆数：ひねらない値（$0$ でないことと、無限素点での大きさ）]\label{thm:C-G-arch}
+\leanhead{\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec}、\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint}、\lean{AdmissibleData.mainPairBaseHeckeLogBound}、\lean{AdmissibleData.mainPairHeckeJetLog}、\lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}}{MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:65、MainProof/Data/MainPairHeckeBounds.lean:31}
+$(\nu_2, z_2)$ を、階数 $4$ の、空の行を持つ組、$y_0$ を、真空の点とする。$1 \le j \le m$ と、主な組の添字 $a$ について、$(\nu, z)$ を、交換の、$j$ についての主な組、$c_0$ を、その試験形式との対の係数（$(\nu_2, z_2)$ と $y_0$ から作る）、$G$ を、$(\nu, z)$ と $c_0$ から作った、正規化した逆数（定義~\ref{def:C-G}）とする。$c_0 \ne 0$ で、$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）なら
+\[
+  G(1) \ne 0,\qquad |\sigma(G(1))| \;\le\; \exp\Bigl(x^{33} + 8f + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr) - \sum_{\tau \in \Phi}s_\infty(w(\tau))\Bigr)\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}) .
+\]
+指数は、Lean では、名前の付いた二つの量の差である（$x^{33} + 8f + 2(\tfrac{fm}{k}b + 3x^{34})$ が \lean{AdmissibleData.mainPairBaseHeckeLogBound}、$\sum_\tau s_\infty(w(\tau))$ が \lean{AdmissibleData.mainPairHeckeJetLog}）。
+\end{theorem}
+\noindent 係数 $c_0$ についての二つの仮定は、真空の点 $y_0$ での、整な真空の値が $0$ でなければ、成り立つ（\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum}）。データによらない一般の形は \lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}。
+
+\begin{theorem}[試験形式つきの逆数：一つの $\iota$ での大きさ]\label{thm:C-G-padic}
+\leanhead{\lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}}{KeyTheorems/ChainVolume/MainPairFiniteBounds.lean:74}
+$(\nu, z)$ を、階数の添字の集合 $n$ を持つ組、$(\nu_2, z_2)$ を組、$\vartheta$ をひねり、レベルを一つ（その外の素点で、$\nu$ と $\vartheta$ の馴分岐の部分の積が自明）、$\pi \in \mathbb{C}$、$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$A, c \in \mathbb{C}$、$\beta, \rho, x \in \mathbb{R}$ とする。$\varphi$ を、$(\nu, z)$ の、ひねり $\vartheta$ での、$\pi$ で正規化した持ち上げとする。許された素点の集合は有限、$c \ne 0$、$|\iota(A)|_p \le 1$ とし、次の三つを仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $p$ の上のすべての $\iota'$ について、試験形式 $\Xi$ があって、$\bigl|\iota'\bigl(c\cdot\varrho(\nu_2, z_2; \vartheta)\bigr)\bigr|_p\cdot p^{-x} \le \bigl|\iota'\bigl(\langle\Xi, \varphi\rangle\bigr)\bigr|_p$。
+\item すべての試験形式 $\Xi$、$\Xi'$ について、$\bigl|\iota\bigl(\langle\mathrm{pr}_{\mathbb{C}\varphi}\,\Xi,\ \mathrm{pr}_{\mathbb{C}\varphi}\,\Xi'\rangle\bigr)\bigr|_p \le e^{\beta}$。
+\item $\bigl|\iota\bigl(\varrho(\nu_2, z_2; \vartheta)^{-1}\bigr)\bigr|_p \le e^{\rho}$。
+\end{enumerate}
+このとき
+\[
+  \Bigl|\iota\Bigl(q_\vartheta^{\,\#n - 1}\cdot\frac{A\cdot c\,\bar{c}}{\|\varphi\|^{2}}\Bigr)\Bigr|_p \;\le\; \exp\bigl(\beta + 2\rho + 2\,x\log p\bigr) .
+\]
+\end{theorem}
+
 \begin{interpretation}[$G$ の三つの性質]\label{lem:C-G}
-（いまの Lean に、この三つを、$G$ について、この形で述べた宣言は無い。(1) は、一般の補題 \lean{ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio}（組、選んだ素点、生成元、係数 $c$ を引数に取る等式）。(2) は、データに当てはめた定理 \lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec}（交換の主な組と、真空の点の係数についてだけ。$0$ でないことと一緒に述べ、上界は、名前の付いた二つの量の差）と、その一般の形 \lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}。(3) は、一般の定理 \lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}（試験形式との対の不等式を、仮定に取る）で、データへの当てはめは、体積の側の出口の証明の中に在る。三つの Lean の主張そのものは、この節には、まだ書いていない。）
+（補題~\ref{lem:C-G-ratio}、定理~\ref{thm:C-G-arch}、\ref{thm:C-G-padic} を、定義~\ref{def:C-G} の $G$ について、まとめて読んだ形。いまの Lean に、この三つを、一つの $G$ について、この形で述べた宣言は無い：(1) と (3) は、データによらない一般の定理で、データへの当てはめは、体積の側の出口の証明の中に在る。(3) の $\mathrm{fin}_p$ は、定理~\ref{thm:C-G-padic} の仮定 (1) の $x$ に、試験形式との対の評価 \lean{AdmissibleData.mainPairTestCoefficient_bounds} から入る。(2) は、定理~\ref{thm:C-G-arch} で、交換の主な組と、真空の点の係数について述べてある。）
 
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{等式。}すべての $\vartheta \in \mathrm{Tw}$ で $G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
