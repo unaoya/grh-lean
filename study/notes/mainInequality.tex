@@ -1914,7 +1914,7 @@ $G$、$\hat{G}$ は、上の表の式（$\mathrm{gain}_p$ は利得、$g_p \in \
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{ヴェイユ表現と、テータ核。}CM 体 $E$ の上のエルミート空間 $S$、$T$ について、$U(S)(\mathbb{A}) \times U(T)(\mathbb{A})$ が、$\mathrm{Hom}(S, T)$ の上のシュワルツ関数に、ヴェイユ表現 $\omega$ で働く（分裂の指標を、二つ選ぶ）。テータ汎関数 $\theta$ は、有理点についての和。持ち上げは $y \mapsto \bigl(h \mapsto \int_{[U(S)]}\theta(\omega(g, h)\phi)\,y(g)\,dg\bigr)$。$\phi$ が、データ（シュワルツ関数）である。
 \item \textbf{データ $\phi = \phi_\infty \otimes \phi_f$。}$\phi_\infty$ は、同時調和多項式 $\times$ ガウス関数で、型を決める（定値ならヤング図形。定値でなければ、離散系列のパラメータ）。同時調和多項式は、入れ子になった小行列式の冪の積である（コンパクトな双対対の、最高ウェイトの対応。Kashiwara–Vergne, Invent.\ Math.\ 44 (1978)。Lean も引いている）。$\phi_f$ は、レベルの素点の外では\textbf{真空}（ハイゼンベルク表現の、基底状態に当たる関数。格子の特性関数）、レベルの素点では指示関数、上の列では、真空の平行移動 $T(x)\phi^\circ$ の一次結合。ひねり $\psi$ は、分裂の指標に $\psi^{j+1}$ を掛け、有限素点のデータとレベルに、$Q$ の素点を加える。
-\item \textbf{定値なら、積分は、有限和で、持ち上げは、行列を掛けることである。}形式は、有限個の類 $\mathrm{Cl} = \Gamma\backslash G/K$ の代表での値で決まり、値は、重さのワイル加群の元である（解釈~\ref{int:definite-groups}）。持ち上げは $(\Theta y)(h) = \sum_c\tfrac{1}{\#\Gamma_c}\theta(\omega(g_c, h)\phi)\,y(g_c)$ で、類の組 $(c, c')$ ごとに、小さい行列 $J(\omega(g_c, g_{c'})\phi)$ があり、持ち上げは、それを並べたブロック行列を掛けることである（定義~\ref{sub:def:classes}、解釈~\ref{sub:thm:sum}、\ref{sec:blockview}）。$m$ 本の持ち上げは、$m$ 個の行列の積になる：
+\item \textbf{定値なら、積分は、有限和で、持ち上げは、行列を掛けることである。}形式は、有限個の類 $\mathrm{Cl} = \Gamma\backslash G/K$ の代表での値で決まり、値は、重さのワイル加群の元である（解釈~\ref{int:definite-groups}）。持ち上げは $(\Theta y)(h) = \sum_c\tfrac{1}{\#\Gamma_c}\theta(\omega(g_c, h)\phi)\,y(g_c)$ で、類の組 $(c, c')$ ごとに、小さい行列 $J(\omega(g_c, g_{c'})\phi)$ があり、持ち上げは、それを並べたブロック行列を掛けることである（定義~\ref{sub:def:classes}、解釈~\ref{sub:thm:sum}、\ref{sec:blockview} 節）。$m$ 本の持ち上げは、$m$ 個の行列の積になる：
 \[
   (\Theta^X_\Psi\varphi)(g_m) \;=\; \sum_{(c_0, \dots, c_{m-1})}\ \sum_{\mathbf{x}}\Psi(\mathbf{x})\cdot J_{m-1}\cdots J_1J_0\,\varphi(g_{c_0}) .
 \]
@@ -1966,7 +1966,7 @@ $m$ 本の持ち上げ & $m$ 個の行列の積の、有限和 \\
 \item \textbf{無限素点：型の対応が、ほとんど全部を決める。}持ち上げの前後で、型（重さ、または、離散系列のパラメータ）が対応する、という条件（定値どうしでは \lean{IsLiftWeight}：高さが $n_j$ と $n_{j+1}$ の間の列は無い、など。定値でない所では、パラメータの対応）が、同時調和多項式と、ヤング図形の列の本数を、\textbf{強制する}。段ごとに足す、高さ $n_j$ の列の本数 $\Delta - (t + 1)$ は、選んだ数ではない：指標の重さの間隔 $\Delta$ と、階数の増分 $t + 1$ から決まる（\lean{isLiftWeight_columnCount}。$j = 0$ の条件からは、高さ $k$ の列の本数 $w_1(\tau) - n_1/2$ も決まる。計算は解釈~\ref{int:MI-young-dict}）。\textbf{条件に縛られないのは、高さ $1$〜$k - 1$ の列（$X_0$ の重さ）である。}そのうち、高さ $1$ に、$\Phi_a$ の素点で $a$ 本を置き、高さ $2$〜$k - 1$ を $0$ 本にしたのは、定義（\lean{SchurModule.columnCountAt}）での選択である。長い行は、型の対応に縛られない自由度を使って、入れてある。
 \item \textbf{有限素点：レベルの素点のデータは、一つの形に統一してある。}下の列、補助の持ち上げ、階数 $1$ の持ち上げ、格子の道の、どれも、「包含の行列を選ぶ、指示関数」（ひねりの素点では、指標つき）である。レベルの外は、真空。この一つの形から、三つの性質が、同時に出る：
 \begin{itemize}[nosep]
-\item レベルと、従順な指標で、正しく変換する（持ち上げが、決まったレベルの空間に入る）。
+\item レベルと、馴分岐の指標で、正しく変換する（持ち上げが、決まったレベルの空間に入る）。
 \item \textbf{鋭いデータである}（\lean{IsSharp}：行列係数 $\langle F, \omega(g)F\rangle$ が、ある部分群の上で一定、外で $0$）。だから、内積公式の積分が、剰余類の和に切れて、ラリスの級数が、不分岐の形になる。
 \item 真空の平行移動の、一次結合として書ける。だから、シーソーに入れられる。
 \end{itemize}
@@ -2089,7 +2089,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{定理 A(a)。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
 \item \textbf{定理 A(b)。}(1) は、$p \nmid p_Nd\,q_\psi$ の場合（解釈~\ref{thm:generic}）と、$p = p_N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（解釈~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - (\sum_{h < n_{j+1}}h)\,f\,n_{j+1}(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)$ である（引く項は、階乗の損。丸めると $f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ 以下）。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
-\item \textbf{上の列で、$\pi_M$ と $\bar\pi_M$ が噛み合って、損が $0$ になる仕組み。}上の列の核（\lean{AdmissibleData.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測る（Lean では \texttt{star piMBar * jetScale}）。定理~\ref{thm:jetdiv} (1) は、水準 $\delta$ の標準のデータ $\mathrm{Std}_p(\delta)$（定義~\ref{def:vacuumcomb}）を尺度 $c$ で見ると、ゲージが高々 $\bigl(|\iota(c)|_p/|\iota(\bar\delta\,d)|_p\bigr)^{\mathrm{B}(\kappa)}$ 倍になる、という形である。上の列の平行移動は、$\bar\pi_Mx_j$ が整（解釈~\ref{sub:def:weak} (a)。\lean{ThetaLift.Seesaw.weightedChainTranslations}）なので、データは、水準 $\delta = \bar\pi_M$ の標準のデータである（\lean{New.Data.IsWeakChainDatum.translateDatum_mem_standardData}）。核の尺度は $c = \pi_M$（Lean の \texttt{star piMBar}）。だから $c/\bar\delta = 1$ で、因子は $|\iota(d)|_p^{-\mathrm{B}(\kappa)}$ だけになり、$p \ne d$ では $1$、つまり損が $0$ である（使う補題は \lean{CyclotomicTower.Parameters.mem_raises_one_of_standardData_of_prime_ne} と \lean{ThetaLift.gaugeLe_weightedChainSum}。注釈も「データは $\delta = \bar\pi_M$ について標準で、尺度は $\bar\delta$」と言う）。$p \nmid M$ では、どの $\delta$ でもよく、$\delta = 1$ と $|\iota(\pi_M)|_p \le 1$（\lean{NumberFields.norm_padic_star_le_one_of_isIntegral}）を使う。
+\item \textbf{上の列で、$\pi_M$ と $\bar\pi_M$ が噛み合って、損が $0$ になる仕組み。}上の列の核（\lean{AdmissibleData.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測る（Lean では \texttt{star piMBar * jetScale}）。定理~\ref{thm:jetdiv} (1) は、水準 $\delta$ の標準のデータ $\mathrm{Std}_p(\delta)$（定義~\ref{def:vacuumcomb}）を尺度 $c$ で見ると、ゲージが高々 $\bigl(|\iota(c)|_p/|\iota(\bar\delta\,d)|_p\bigr)^{\mathrm{B}(\kappa)}$ 倍になる、という形である。上の列の平行移動は、$\bar\pi_Mx_j$ が整（解釈~\ref{sub:def:weak} (a)。\lean{ThetaLift.Seesaw.weightedChainTranslations}）なので、データは、水準 $\delta = \bar\pi_M$ の標準のデータである（\lean{AdmissibleData.translateDatum_mem_standardData}）。核の尺度は $c = \pi_M$（Lean の \texttt{star piMBar}）。だから $c/\bar\delta = 1$ で、因子は $|\iota(d)|_p^{-\mathrm{B}(\kappa)}$ だけになり、$p \ne d$ では $1$、つまり損が $0$ である（使う補題は \lean{CyclotomicTower.Parameters.mem_raises_one_of_standardData_of_prime_ne} と \lean{ThetaLift.gaugeLe_weightedChainSum}。注釈も「データは $\delta = \bar\pi_M$ について標準で、尺度は $\bar\delta$」と言う）。$p \nmid M$ では、どの $\delta$ でもよく、$\delta = 1$ と $|\iota(\pi_M)|_p \le 1$（\lean{NumberFields.norm_padic_star_le_one_of_isIntegral}）を使う。
 \item \textbf{なぜ、共役か。}平行移動が核に入る仕方が、リーマン形式について共役線形だからである（選んだ素点と、その共役の、どちらで分母を持つか、の話ではない）。水準 $\delta$ のデータを尺度 $\bar\delta$ で見ると、テータの積の $\delta\bar\delta$ 乗と、整な級数の積になる（\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}）。平行移動したテータ $T_v\theta$ の指数の因子には $\bar v$ が入り、同種写像 $[\bar\delta]$ と $\delta v \in \Lambda$ の下で、$(T_v\theta)(\bar\delta z) = \theta^{\delta\bar\delta}\cdot(\text{整})$ となる（\lean{rescale_twistedTranslate_thetaTaylorQuotient_spec}）。リーマン形式 $\mathcal{E}$ について $\mathcal{E}(\bar\delta l, u) = \mathcal{E}(l, \delta u)$、つまり $\bar\delta$ の随伴が $\delta$ である（\lean{twistedTranslate_comp_mem} の証明の注釈）。平行移動の側の $\delta$（整性）と、変数の側の $\bar\delta$（尺度）が、組になる。
 \item \textbf{仕組み}は、下の解釈~\ref{int:jet-measures}（大きさと、割り切れ方の、それぞれ）と、解釈~\ref{int:sfin-birth}（割り切れ方の段ごと。置き換えの費用が、合同式を安い側に課すので $\mathrm{D}_p$ の中の $\min$ になること）。
 \end{itemize}
@@ -2669,7 +2669,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \[
   \ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}},\qquad G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p .
 \]
-\textbf{出どころは、jet の行列の積の、大きさである。}シーソー恒等式で上の列に移すと、値は、jet の行列の積の有限和になり（解釈~\ref{int:lift-to-theta}、\ref{sec:connect}）、行ごとの jet の評価を足すと、大きさの合計 $S$（解釈~\ref{int:MI-why}。\texttt{chainSize}（印 \texttt{snap-20261207-3} には無い。代わり：\lean{ThetaLift.sum_tower_rowSizeSumAt_le}））が出る。制限の写像のスカラーで、$\#\Phi_a\cdot a\log p_N$ を引く（解釈~\ref{int:MI-pNflow}）。ここまでで出るのは、大きさ $s_\infty$ だけで、割り切れ方 $s_{\mathrm{fin}}$ は、まだ出ていない。
+\textbf{出どころは、jet の行列の積の、大きさである。}シーソー恒等式で上の列に移すと、値は、jet の行列の積の有限和になり（解釈~\ref{int:lift-to-theta}、\ref{sec:connect} 節）、行ごとの jet の評価を足すと、大きさの合計 $S$（解釈~\ref{int:MI-why}。\texttt{chainSize}（印 \texttt{snap-20261207-3} には無い。代わり：\lean{ThetaLift.sum_tower_rowSizeSumAt_le}））が出る。制限の写像のスカラーで、$\#\Phi_a\cdot a\log p_N$ を引く（解釈~\ref{int:MI-pNflow}）。ここまでで出るのは、大きさ $s_\infty$ だけで、割り切れ方 $s_{\mathrm{fin}}$ は、まだ出ていない。
 
 \textbf{$s_{\mathrm{fin}}$ は、足して引く。}利得の和 $2G$ は、素数の和の合計である（等式 \lean{New.two_mul_sum_gainAtPrime_mul_log}。式は、解釈~\ref{int:MI-gain}）。これを使うと、(3)、(4) で出た量は、次のように書き分けられる（等式。\lean{directionAmount_sub_remainder_add_two_mul_sum_gain_eq} と、その使い方）：
 \[
@@ -2955,7 +2955,7 @@ Lean の証明の構造から読める理由は、次のとおり（「一つで
   v_p\,f\,\lceil\log_px_1\rceil\cdot2x^{60} \;+\; \gamma_p\sum_\tau(\text{低い列の数}) \;+\; (p = d \text{ の重なり}) \;+\; (\text{階乗の損}) .
 \]
 どの項にも、$a$ は入らない：素数の和の切り捨ては、項の数 $\times$ 丸め、低い列は、短い行の側の量（$b$ の程度）、階乗の損は、階数と $\log$。$m$ 本ぶん足しても、$5\,f\,a/p$ 以下（$a = x\,b$ が、$m\,b$ や、$m\,x^{60}$ より、ずっと大きいから）。
-\item \textbf{衝突の損}（$m$ 倍の \lean{Data.collisionSum} $= m\cdot\sum_{(\tau, e)\text{ が衝突}}a/p^e$）。これだけが、$a$ に比例し、$m$ 倍される。衝突は、素点 $\tau$ と、相手の素点 $u(-p^e)\tau$ が、どちらも $\Phi_a$ に入ること：二つの長い行が重なって、割り切れ方が、$s_{\mathrm{fin}}$ の式より、$a/p^e$ だけ減る。
+\item \textbf{衝突の損}（$m$ 倍の \lean{ThetaFunction.collisionSum} $= m\cdot\sum_{(\tau, e)\text{ が衝突}}a/p^e$）。これだけが、$a$ に比例し、$m$ 倍される。衝突は、素点 $\tau$ と、相手の素点 $u(-p^e)\tau$ が、どちらも $\Phi_a$ に入ること：二つの長い行が重なって、割り切れ方が、$s_{\mathrm{fin}}$ の式より、$a/p^e$ だけ減る。
 \end{enumerate}
 衝突の損が、$m$ 倍にならない理由は、素数の種類ごとに、違う。
 \begin{center}\small
@@ -3407,9 +3407,9 @@ $N_{\mathrm{GL}}$、$p_i - 1$、$h_{\mathrm{odd}}$、$h_1$ を割る素数 & 上
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{族を作る}（(H4$'$) の「$n$ 本」と「短い」）。シーソー恒等式（\ref{sec:seesaw}）から、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのスケールを一つ取り、目標への写像 $s\mathfrak{p}$ を決める。短い形式の集合を
 \[
-  \mathrm{short} = \bigl\{\varphi \text{ 整で分岐した源の形式} \bigm| \forall g,\ \forall\sigma,\ \|\Theta_1(g\,s\mathfrak{p}\,\varphi)\|_\sigma^2 \le e^{\ell}\bigr\},\qquad \ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon
+  \mathrm{short} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \bigm| \varphi \in \mathcal{A}_{X,\iota}\ (\forall\,\iota),\ \forall g,\ \forall\sigma,\ \|\Theta_1(g\,s\mathfrak{p}\,\varphi)\|_\sigma^2 \le e^{\ell}\bigr\},\qquad \ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon
 \]
-と置く。$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$（\lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor}）。$\ell$ は、Lean では一つの名前の量 \lean{AdmissibleData.shortProjectedLiftLogNormSqBound}（引数は $\log B_0$）で、定理 A(a) の結論と、ここで、同じ名前で現れる。定理 A(a)（\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top}）は、$\mathrm{short}$ が源の空間を張ることを言う。そこから、定理 B（\lean{exists_independent_short_projectedPoincare_translates}）で、平行移動の集合 $t$ と、$\mathrm{short}$ の像に入る一次独立な $y_1, \dots, y_n$ を取る。得られるのは
+と置く（$\mathcal{A}_X^{\mathrm{ram}}$ は、分岐した源の形式、$\mathcal{A}_{X,\iota}$ は、$\iota$ で整な源の形式。定理~\ref{thm:Abp}）。$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$（\lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor}）。$\ell$ は、Lean では一つの名前の量 \lean{AdmissibleData.shortProjectedLiftLogNormSqBound}（引数は $\log B_0$）で、定理 A(a) の結論と、ここで、同じ名前で現れる。定理 A(a)（\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top}）は、$\mathrm{short}$ が源の空間を張ることを言う。そこから、定理 B（\lean{exists_independent_short_projectedPoincare_translates}）で、平行移動の集合 $t$ と、$\mathrm{short}$ の像に入る一次独立な $y_1, \dots, y_n$ を取る。得られるのは
 \[
   \mathrm{dim} - n \;\le\; \frac{4}{b^2}\,\mathrm{dim},\qquad \#t\cdot\dim\mathcal{A}_X \;\le\; \tfrac52\Bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\Bigr)\,\mathrm{dim},\qquad \|\Theta_1y_i\|_\sigma^2 \;\le\; e^{\ell}
 \]
@@ -3966,7 +3966,7 @@ $\mathrm{Tm} = \{(\psi, Q) : \text{(a)〜(c)}\}$。
 \begin{itemize}[nosep]
 \item[(a)] $\psi$ は $U(1)(\mathbb{A})$ の保型指標で、重さ $0$。
 \item[(b)] $Q$ は $E$ の有限素点の有限集合で、$Q \cap \bar{Q} = \emptyset$、$\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1$。
-\item[(c)] $\psi$ の従順な部分 $\psi_w$（素点 $w$ の剰余体の乗法群の指標）は、$w \notin Q$ で $\psi_w = 1$。
+\item[(c)] $\psi$ の馴分岐の部分 $\psi_w$（素点 $w$ の剰余体の乗法群の指標）は、$w \notin Q$ で $\psi_w = 1$。
 \end{itemize}
 $\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$ と置く。$1 = (1, \emptyset) \in \mathrm{Tm}$。$\psi \in \mathrm{Tm}$ ごとに、ひねった持ち上げ $\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$（$j < m$）と、下の反復持ち上げ $\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ が決まる（構成は、この文書では書かない。$\psi = 1$ のとき、定義~\ref{sub:def:chain} の $\theta_j$ と、定義~\ref{def:lower} の $\Theta_1$）。
 \end{definition}
@@ -3999,17 +3999,17 @@ $\Theta^X_\Psi = \Theta^X_{1,\Psi}$ と書く。
 \begin{definition}[条件つきの係数、鎖の不変性]\label{def:admissible-coeffs}
 \leanhead{\lean{ThetaLift.Seesaw.IsAdmissibleCoeffs}、\lean{ThetaLift.IsJointlyInvariant}、\lean{ThetaLift.IsPairedTensorInvariant}}{AutomorphicTheory/ThetaLift/Chains/AdmissibleCombinations.lean、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $X$ を集合、$A \subset X$、$n, d \in \mathbb{N}$、$P$ を命題、$B \in \mathbb{R}$、$r : X \to \mathbb{C}$ を、有限個の点を除いて $0$ の関数とする。\textbf{$r$ が、$(A, n, d, P, B)$ について、条件つきの係数}とは、次の三つが成り立つことである。
+\item $O$ を集合、$A \subset O$、$n, \delta \in \mathbb{N}$、$P$ を命題、$B \in \mathbb{R}$、$r : O \to \mathbb{C}$ を、有限個の点を除いて $0$ の関数とする。\textbf{$r$ が、$(A, n, \delta, P, B)$ について、条件つきの係数}とは、次の三つが成り立つことである。
 \begin{itemize}[nosep]
-\item[(i)] $r(x) \ne 0$ なら $x \in A$。
-\item[(ii)] すべての $x \in X$ で、$d\cdot r(x)$ は、$n$ を割らない素数で整：$|\iota(d\,r(x))|_p \le 1$（$\forall\,p \nmid n$、$\forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$）。
-\item[(iii)] $P$ が成り立つなら、$\sum_{x}|\sigma(r(x))| \le B$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）。
+\item[(i)] $r(o) \ne 0$ なら $o \in A$。
+\item[(ii)] すべての $o \in O$ で、$\delta\cdot r(o)$ は、$n$ を割らない素数で整：$|\iota(\delta\,r(o))|_p \le 1$（$\forall\,p \nmid n$、$\forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$）。
+\item[(iii)] $P$ が成り立つなら、$\sum_{o \in O}|\sigma(r(o))| \le B$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）。
 \end{itemize}
-\item $m \in \mathbb{N}$、$s \subset X$ を有限集合、$x \in X$ ごとに、線形写像 $L_x$（$m$ 段めの重さのワイル加群の双対から、加群 $\mathsf{M}$ へ）と、シュワルツ関数の列 $(\Phi_{x,j})_j$、$\Phi_{x,j} \in \mathcal{S}_j$ を取る。\textbf{$(s, L, \Phi)$ が、$m$ 段まで、合わせて不変}とは、すべての $(a_j)_j$（$a_j \in K_j$、$j \ge m$ では $a_j = 1$）と、すべての線形写像 $\beta$（$\mathcal{S}_0 \otimes \cdots \otimes \mathcal{S}_{m-1}$ から、$m$ 段めのワイル加群の双対へ）について
+\item $m \in \mathbb{N}$、$s \subset O$ を有限集合、$o \in O$ ごとに、線形写像 $L_o$（$m$ 段めの重さのワイル加群から、加群 $\mathsf{M}$ へ。ワイル加群の Lean の型は \texttt{WeylIndex (n m) κ → ℂ}）と、シュワルツ関数の列 $(\Phi_{o,j})_j$、$\Phi_{o,j} \in \mathcal{S}_j$ を取る。\textbf{$(s, L, \Phi)$ が、$m$ 段まで、合わせて不変}とは、すべての $(a_j)_j$（$a_j \in K_j$、$j \ge m$ では $a_j = 1$）と、すべての線形写像 $\beta$（$\mathcal{S}_0 \otimes \cdots \otimes \mathcal{S}_{m-1}$ から、$m$ 段めの重さのワイル加群へ）について
 \[
-  \sum_{x \in s}L_x\Bigl(\beta\Bigl(\bigotimes_{j<m}\omega(a_j, a_{j+1})\Phi_{x,j}\Bigr)\Bigr) \;=\; \sum_{x \in s}L_x\Bigl(\beta\Bigl(\bigotimes_{j<m}\Phi_{x,j}\Bigr)\Bigr) .
+  \sum_{o \in s}L_o\Bigl(\beta\Bigl(\bigotimes_{j<m}\omega(a_j, a_{j+1})\Phi_{o,j}\Bigr)\Bigr) \;=\; \sum_{o \in s}L_o\Bigl(\beta\Bigl(\bigotimes_{j<m}\Phi_{o,j}\Bigr)\Bigr) .
 \]
-\item $m \in \mathbb{N}$、$T \in \bigotimes_{i<m}(\mathcal{S}_{2i} \otimes \mathcal{S}_{2i+1})$ とする。\textbf{$T$ が、二本ずつの組で不変}とは、すべての $(b_j)_j$（$b_j \in K_j$、$b_{2m} = 1$）について、$\bigotimes_{i<m}\bigl(\omega(b_{2i}, b_{2i+1}) \otimes \omega(b_{2i+1}, b_{2i+2})\bigr)T = T$。
+\item $m \in \mathbb{N}$、$\mathsf{w} \in \bigotimes_{i<m}(\mathcal{S}_{2i} \otimes \mathcal{S}_{2i+1})$ とする。\textbf{$\mathsf{w}$ が、二本ずつの組で不変}とは、すべての $(b_j)_j$（$b_j \in K_j$、$b_{2m} = 1$）について、$\bigotimes_{i<m}\bigl(\omega(b_{2i}, b_{2i+1}) \otimes \omega(b_{2i+1}, b_{2i+2})\bigr)\mathsf{w} = \mathsf{w}$。
 \end{enumerate}
 \end{definition}
 
@@ -4047,11 +4047,11 @@ $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi
 
 \begin{theorem}[値は、核の行列の積の、類についての有限和（一般の形）]\label{thm:sum-general}
 \leanhead{\lean{ThetaLift.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct}、\lean{ThetaLift.kernelProduct}、\lean{ThetaLift.classPoints}}{AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:290}
-$(k_j)_j$ を、段ごとの核（レベル $K_j$、シュワルツ関数の空間 $\mathcal{S}_j$）の列、$m \in \mathbb{N}$、$s$ を有限集合、$x \in s$ ごとに、線形写像 $L_x$ と、シュワルツ関数の列 $(\Phi_{x,j})_j$ を取り、$(s, L, \Phi)$ は、$m$ 段まで、合わせて不変（定義~\ref{def:admissible-coeffs} (2)）とする。$j < m$ で、$K_j$ は、類の代表の固定群が自明（有理点との共通部分が自明）とし、$\varphi$ を、レベル $K_0$ の代数的な形式、$g = (g_j)_j$ を点の列とする。このとき
+$(k_j)_j$ を、段ごとの核（レベル $K_j$、シュワルツ関数の空間 $\mathcal{S}_j$）の列、$m \in \mathbb{N}$、$s$ を有限集合、$o \in s$ ごとに、線形写像 $L_o$（$m$ 段めの重さのワイル加群から、加群 $\mathsf{M}$ へ）と、シュワルツ関数の列 $(\Phi_{o,j})_j$、$\Phi_{o,j} \in \mathcal{S}_j$ を取り、$(s, L, \Phi)$ は、$m$ 段まで、合わせて不変（定義~\ref{def:admissible-coeffs} (2)）とする。$j < m$ で、$K_j$ は、類の代表の固定群が自明（有理点との共通部分が自明）とし、$\varphi$ を、レベル $K_0$ の代数的な形式、$g = (g_j)_j$ を、段ごとの群の有限アデールの点 $g_j \in G_j$ の列とする。このとき
 \[
-  \sum_{x \in s}L_x\Bigl(\bigl(\theta_{m-1}(\Phi_{x,m-1})\circ\cdots\circ\theta_0(\Phi_{x,0})\,\varphi\bigr)(g_m)\Bigr) \;=\; \sum_{(c_j)_{j<m} \in \prod_j\mathrm{Cl}_j}\ \sum_{x \in s}L_x\Bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\Bigr),
+  \sum_{o \in s}L_o\Bigl(\bigl(\theta_{m-1}(\Phi_{o,m-1})\circ\cdots\circ\theta_0(\Phi_{o,0})\,\varphi\bigr)(g_m)\Bigr) \;=\; \sum_{(c_j)_{j<m} \in \prod_j\mathrm{Cl}_j}\ \sum_{o \in s}L_o\Bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\Bigr),
 \]
-$J_j$ は、$\omega(g_{c_j}, g_{c_{j+1}})\Phi_{x,j}$ の、核 $k_j$ での行列（$g_{c_m} = g_m$ と読む）。
+$J_j$ は、$\omega(g_{c_j}, g_{c_{j+1}})\Phi_{o,j}$ の、核 $k_j$ での行列（$g_{c_m} = g_m$ と読む）。
 \end{theorem}
 
 \begin{interpretation}[部品 1：値は、行列の積の有限和]\label{sub:thm:sum}
@@ -4149,8 +4149,8 @@ $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^
 \noindent\textbf{Lean のファイル}：\src{MainProof/Data/ProjectedPoincare.lean}、\src{AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincare.lean}。
 
 \begin{definition}[シーソーのスケール]\label{def:css}
-\leanhead{\lean{AdmissibleData.IsSeesawScale}、\lean{ThetaLift.Seesaw.SeesawScaleOfComposites}、\lean{ThetaLift.seesawChainCoeffBound}}{MainProof/Data/ProjectedPoincare.lean:112、AutomorphicTheory/ThetaLift/Weil/SeesawNormalization.lean:31}
-$g$、$t$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C}^\times$ が、\textbf{$(g, t)$ についてのシーソーのスケール}とは：すべての $\psi \in \mathrm{Tm}$ について、$\mathbf{c}_\psi \in \mathbb{C}^{(\mathrm{Tr})}$ があって、$\mathbf{c}_\psi$ は、条件つきの係数（定義~\ref{def:admissible-coeffs} (1)。台と $n$、$d$、条件は、解釈~\ref{def:composite-ch} の (a)(b)(c) のもの、上界は $B^{2m}\cdot B^{2\varrho+2}$、$B = M^{fn_m^2}$）で、糊付けしたテンソルは、二本ずつの組で不変（同 (3)）で、
+\leanhead{\lean{AdmissibleData.IsSeesawScale}、\lean{ThetaLift.Seesaw.SeesawScaleOfComposites}、\lean{ThetaLift.seesawChainCoeffBound}}{MainProof/Data/ProjectedPoincare.lean:112、AutomorphicTheory/ThetaLift/Weil/SeesawNormalization.lean:31、AutomorphicTheory/ThetaLift/Chains/CoefficientBounds.lean:32}
+$g$、$t$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C}^\times$ が、\textbf{$(g, t)$ についてのシーソーのスケール}とは：すべての $\psi \in \mathrm{Tm}$ について、$\mathbf{c}_\psi \in \mathbb{C}^{(\mathrm{Tr})}$ があって、$\mathbf{c}_\psi$ は、条件つきの係数（定義~\ref{def:admissible-coeffs} (1)。台と $n$、$\delta$、条件は、解釈~\ref{def:composite-ch} の (a)(b)(c) のもの、上界は $B^{2m}\cdot B^{2\varrho+2}$、$B = M^{fn_m^2}$）で、糊付けしたテンソルは、二本ずつの組で不変（同 (3)）で、
 \[
   \Theta_\psi\bigl(\mathcal{P}_{g,t}\,\varphi\bigr) \;=\; c\cdot\mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
 \]
@@ -4182,7 +4182,7 @@ Lean に、$c_{\mathrm{ss}}$ という定数の宣言は無い。後の定理は
 \begin{interpretation}[$c_{\mathrm{ss}}$ が使われる所]\label{int:cssuse}
 Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}\varphi)$（\lean{projectedPoincareAt}）と、定理 A(a)、A(b) の引数に取り、「$c$ はシーソーのスケール」を仮定にする。
 \begin{itemize}[leftmargin=*,nosep]
-\item 仮定を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。どちらも、定義~\ref{def:css} の二つめの式（前の版では補題 \texttt{exists\_lowerChain\_poincare\_eq}。いまの版では、定義 \lean{AdmissibleData.IsSeesawScale} を直に使う）を通して。
+\item 仮定を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。どちらも、定義~\ref{def:css} の式（前の版では補題 \texttt{exists\_lowerChain\_poincare\_eq}。いまの版では、定義 \lean{AdmissibleData.IsSeesawScale} を直に使う）を通して。
 \item 主不等式は、証明の最初に、シーソー恒等式から、スケールを一つ取り出し、それを、A(a) と A(b) の両方に渡す。定理 B は、スケールの入らない写像 $\tilde{e}_0\,s\,\mathcal{P}$ の像について述べてあり、「$0$ でない数を掛けても像は同じ」（\lean{range_projectedPoincareAt}）でつなぐ。定理 C は、形式の族を受け取るだけで、スケールを知らない。
 \item だから、スケールについて使われる性質は、「$0$ でない」ことと、「同じ一つの数で、A(a) の式と、A(b) のすべての $\psi$ の式が成り立つ」ことだけである。後者が本質で、$c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ が、すべての $\sigma$ で大きさが抑えられ、同時に、すべての $\iota$ で整になる。スケールは、ただの複素数（代数的かどうかも分からない）なので、$\mathrm{gain}_p$ の分のように、素数についての和で打ち消すことはできない。
 \item 定理 A(a)、A(b) は、ベッセル系から決まる特定の $(g_{\mathrm{B}}, t_{\mathrm{B}})$ に限らず、任意の $(g, t)$ と、そのシーソーのスケールについての写像（\lean{projectedPoincareAt}）で述べてある。上界は、ポアンカレ写像の、点と線形形式の選び方によらない。主不等式が、定理 B の像とつなぐ所で、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ を入れる。
@@ -4194,7 +4194,7 @@ Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi 
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/LowerRow/RowChain.lean}、\src{AutomorphicTheory/ThetaLift/Weil/Periods/Equivariant.lean}、\src{AutomorphicTheory/AutomorphicForm/General/BesselRieszMap.lean}、\src{AutomorphicTheory/ThetaLift/Weil/Periods/ConstantTerm.lean}、\src{MainProof/MainInequality/SeesawIdentity/Coefficients.lean}、\src{Foundations/Analysis/Adelic/QuotientMeasure/Basic.lean}、\src{AutomorphicTheory/ThetaLift/Weil/Periods/TransposedLift.lean}、\src{AutomorphicTheory/ThetaLift/Weil/Periods/Unfolding.lean}、\src{AutomorphicTheory/ThetaLift/EdgePairs/EvaluatedTensors.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{AutomorphicTheory/ThetaLift/UpperRow/FinalRestriction.lean}、\src{MainProof/MainInequality/SeesawTerminalRestriction.lean}、\src{AutomorphicTheory/ThetaLift/Seesaw/UnfoldingStages.lean}、\src{AutomorphicTheory/ThetaLift/Weil/Periods/BesselOrbitCuts.lean}、\src{AutomorphicTheory/AutomorphicForm/General/CompactSubgroupCosets.lean}、\src{AutomorphicTheory/AutomorphicForm/General/IntegralAsCosetSum.lean}、\src{AutomorphicTheory/ThetaLift/Weil/WeightedCutSums.lean}、\src{AutomorphicTheory/ThetaLift/Weil/IteratedCutIntegrals.lean}、\src{AutomorphicTheory/ThetaLift/Weil/Periods/FirstLiftPeriod.lean}、\src{AutomorphicTheory/ThetaLift/EdgePairs/GluedVacuumTensors.lean}、\src{Representations/UnitaryGroups/Adelic/UnitaryArithmetic/CongruenceLevels.lean}。
 
-\noindent\textbf{確かさ。}下の定義と補題の主張は、Lean の宣言と、その注釈を読んで書いた。証明を読んだのは、組み立ての部分（解釈~\ref{lem:ss-sum}、\ref{lem:ss-pre}、\ref{lem:ss-supp} と、定理の本文）で、ほかの補題の証明は読んでいない。式を書かなかった定義（定数項、$\mathrm{ev}_i$）は、その旨を書いた。
+\noindent\textbf{確かさ。}下の定義と補題の主張は、Lean の宣言と、その注釈を読んで書いた。証明を読んだのは、組み立ての部分（解釈~\ref{lem:ss-sum}、\ref{lem:ss-pre}、補題~\ref{lem:ss-supp} と、定理の本文）で、ほかの補題の証明は読んでいない。式を書かなかった定義（定数項、$\mathrm{ev}_i$）は、その旨を書いた。
 
 \textbf{舞台。}下の列の空間 $Y_j$ は、上の列の空間 $X_j$ に、長さ $2\varrho + 1 - j$ の\textbf{弦}（等方的なベクトルの列）を足したものとして書ける（図~\ref{fig:strings}。$m = 2\varrho + 2$）。$j$ が一つ進むごとに、$X$ の部分が大きくなり、弦が一つ短くなる。$Y_m$ は、弦が無く、$X_m$ から基底を一つ除いたもので、定値である。弦に付随して、$U(Y_j)$ の中に\textbf{ベッセル群} $R_j$ がある：弦のベクトルを、自分より次数の高い弦のベクトルの和だけずらす元の群で、$U(X_j)$ と、冪単な群からできている。
 
@@ -4231,7 +4231,7 @@ Lean では、定数の定義は無く、スケール $c$ を、写像 $\varphi 
 \]
 を、$F$ の\textbf{係数}と呼ぶ（\lean{algFormCoeff}）。
 
-\textbf{筋。}$Y_m$ の上の形式 $z$ を取り、内積 $\langle z, \Theta_\psi(\mathcal{P}\varphi)\rangle$ を計算する。すべての $z$ で右辺と一致すれば、形式として一致する。以下、$g \in H_{0,\infty}$、$t \in V_0^{\vee}$、$\psi \in \mathrm{Tm}$ を固定し、$\mathcal{P} = \mathcal{P}_{g,t}$ と書く。補題~\ref{lem:ss-adj}〜\ref{lem:ss-top} は、$\varphi$ が分岐していなくても成り立つ。分岐を使うのは、補題~\ref{lem:ss-supp} である。
+\textbf{筋。}$Y_m$ の上の形式 $z$ を取り、内積 $\langle z, \Theta_\psi(\mathcal{P}\varphi)\rangle$ を計算する。すべての $z$ で右辺と一致すれば、形式として一致する。以下、$g \in H_{0,\infty}$、$t \in V_0^{\vee}$、$\psi \in \mathrm{Tm}$ を固定し、$\mathcal{P} = \mathcal{P}_{g,t}$ と書く。補題~\ref{lem:ss-adj} から解釈~\ref{lem:ss-top} までの主張は、$\varphi$ が分岐していなくても成り立つ。分岐を使うのは、補題~\ref{lem:ss-supp} である。
 
 \medskip\noindent\textbf{段 1：持ち上げを、$z$ の側へ移す。}\par\smallskip
 
@@ -4281,11 +4281,11 @@ $F \in \mathcal{A}(X_k)$、$l \in V_k^{\vee}$ について、$R_k$ の上の関�
 
 \begin{theorem}[ベッセル周期のリースの写像との積分を、ほどく]\label{thm:ss-poincare-general}
 \leanhead{\lean{UnitaryGroups.Grading.integral_mul_besselRieszMap}、\lean{UnitaryGroups.Grading.besselPeriodOn}}{AutomorphicTheory/AutomorphicForm/General/BesselRieszMap.lean:33}
-$V$ をエルミート空間、$\mathsf{Y}$ を、$V$ の次数付け（定値の部分 $X$、弦の長さ $s$ は奇数）、$J \subset K$ を、$V$ の有限アデールの群の部分群（$K/J$ は有限）、$e'$ を $V$ の無限素点の型で、レベル $K$ の型 $e'$ の形式の空間は有限次元とする。$A$ を、$X$ の上の代数的な形式の部分空間、$g$ を無限素点の点、$t$ を線形形式、$\varphi \in A$ とし、$P$ を、ベッセル周期 $F \mapsto$（$F$ の、$(g, t)$ でのベッセル周期と $\varphi$ の対）の、リースの表現（レベル $K$ の形式）とする。レベル $J$ の、共役の型の形式 $z$ について
+$V$ をエルミート空間、$\mathsf{Y}$ を、$V$ の次数付け（定値の部分 $X$、弦の長さ $s$ は奇数）、$J$、$K$ を、$V$ の有限アデールの群の部分群で、$K/(J \cap K)$ が有限なもの、$e'$ を $V$ の無限素点の型で、レベル $K$ の型 $e'$ の形式の空間は有限次元とする。$A$ を、$X$ の上の代数的な形式の部分空間、$g$ を無限素点の点、$t$ を線形形式、$\varphi \in A$ とし、$P$ を、ベッセル周期 $F \mapsto$（$F$ の、$(g, t)$ でのベッセル周期と $\varphi$ の対）の、リースの表現（レベル $K$ の形式）とする。レベル $J$ の、共役の型の形式 $z$ について
 \[
-  [K : J]\int_{[G(V)]}z\cdot P \;=\; \sum_{q \in K/J}\int_{[R]}\mathcal{W}_{t,\varphi}(r)\,z\bigl(r\cdot(g, q)\bigr)\,dr .
+  [K : J \cap K]\int_{[G(V)]}z\cdot P \;=\; \sum_{q \in K/(J \cap K)}\int_{[R]}\mathcal{W}_{t,\varphi}(r)\,z\bigl(r\cdot(g, q)\bigr)\,dr .
 \]
-$R$ は、$\mathsf{Y}$ のベッセル群、$\mathcal{W}_{t,\varphi}$ は、$\varphi$ のベッセル関数（定義~\ref{def:ss-bessel}）。
+$R$ は、$\mathsf{Y}$ のベッセル群、$[R]$ は、$R$ を有理点で割った商（Lean では、商の上の積分を計算する、$R$ の上の測度 \lean{besselMeasure} で書く）、$\mathcal{W}_{t,\varphi}$ は、$\varphi$ のベッセル関数（定義~\ref{def:ss-bessel}）。
 \end{theorem}
 
 \begin{interpretation}[ポアンカレ級数を、ほどく]\label{lem:ss-poincare}
@@ -4312,14 +4312,14 @@ $V$、$V'$ をエルミート空間、$\mathsf{Y}$、$\mathsf{Y}'$ を、その�
 \]
 \item 空間の列 $(V_j)_{j \le m+1}$、次数付けの列 $(\mathsf{Y}_j)_{j \le m}$、指標の列 $(\alpha_j)$、シュワルツ関数の列 $(\phi_j)$、線形形式 $t$、形式 $\varphi$、点の列 $g = (g_j)_j$ について、$W_0 = \mathcal{W}_{t,\varphi}$（$\varphi$ のベッセル関数）とし、$j \le m$ と、$V_{j+1}$ の次数付け $\mathsf{Y}'$ について
 \[
-  \mathcal{W}_{j+1}^{\mathsf{Y}'} \;=\; \mathrm{U}_j W_j\quad(\text{$\phi$ を $\omega(g_j, 1)\phi_j$ に替えた (2)}),\qquad W_{j+1} = \mathcal{W}_{j+1}^{\mathsf{Y}_{j+1}}\big|_{R_{j+1}} .
+  \mathcal{W}_{j+1}^{\mathsf{Y}'} \;=\; \mathrm{U}_j W_j,\qquad W_{j+1} = \mathcal{W}_{j+1}^{\mathsf{Y}_{j+1}}\big|_{R_{j+1}} .
 \]
+$\mathrm{U}_j$ は、(2) の $\mathrm{U}$ で、$\mathsf{Y} = \mathsf{Y}_j$、$\alpha = \alpha_j$ とし、$\phi$ を $\omega(g_j, 1)\phi_j$ に替えたもの。$R_{j+1}$ は、$\mathsf{Y}_{j+1}$ のベッセル群。
 \end{enumerate}
-データでは、$\mathsf{Y}_j$ を $Y_j$ の次数付け、$\alpha_j$ を鎖の指標、$\phi_j = \phi^Y_j$、$g_j = (\xi_j, y_j)$ として、$W_k$ が \lean{AdmissibleData.unfoldStageOn}、$\mathcal{W}_{k+1}^{\mathsf{Y}'}$ が \lean{AdmissibleData.unfoldStage} である。
 \end{definition}
 
 \begin{interpretation}[ほどいた後に残る関数]\label{def:ss-stage}
-（定義~\ref{def:ss-stage-general} を、下の列のデータで読んだ形。(1)〜(3) は、いまの Lean の定義と合う。(4) の $\Xi_{k+1}$ に当たる定義は、いまの Lean に無い（\texttt{unfoldedPeriod} は消えた。Lean は、積分を、その場に式で書く）。末尾の主張（後ろの変数によらないこと）は、一般の定理 \lean{ThetaLift.Seesaw.unfoldBesselStageFromForm_update} である。）
+（定義~\ref{def:ss-stage-general} を、下の列のデータで読んだ形：$\mathsf{Y}_j$ を $Y_j$ の次数付け、$\alpha_j$ を鎖の指標、$\phi_j = \phi^Y_j$、$g_j = (\xi_j, y_j)$ として、$W_k$ が \lean{AdmissibleData.unfoldStageOn}、$\mathcal{W}_{k+1}^{\mathsf{Y}'}$ が \lean{AdmissibleData.unfoldStage} である。(1)〜(3) は、いまの Lean の定義と合う。(4) の $\Xi_{k+1}$ に当たる定義は、いまの Lean に無い（\texttt{unfoldedPeriod} は消えた。Lean は、積分を、その場に式で書く）。末尾の主張（後ろの変数によらないこと）は、一般の定理 \lean{ThetaLift.Seesaw.unfoldBesselStageFromForm_update} である。）
 
 $k \le 2\varrho + 1$ について、$R_k$ の上の関数 $W_k$ と、$H_{k+1}$ の上の関数 $\mathcal{W}_{k+1}$ を、順に定める。
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -4335,9 +4335,9 @@ $\mathcal{W}_{k+1}$ と $\Xi_{k+1}$ は、$\psi$、$t$、$\varphi$ と、$g_0, \
 \leanhead{\lean{UnitaryGroups.Grading.integral_mul_transposedFormLift}、\lean{UnitaryGroups.Grading.integral_besselGroup_unfold}、\lean{ThetaLift.Seesaw.integral_unfoldBesselStageFromForm_mul_transposedFormLift}}{AutomorphicTheory/ThetaLift/Weil/Periods/TransposedLift.lean:37、AutomorphicTheory/ThetaLift/Weil/Periods/Unfolding.lean:532、AutomorphicTheory/ThetaLift/Seesaw/UnfoldingStages.lean:107}
 $V$、$V'$ をエルミート空間、$\mathsf{Y}$ を $V$ の次数付け（弦の長さ $s$）、$\mathsf{Y}'$ を $V'$ の次数付け（弦の長さ $s - 1$）、$\alpha$ を指標、$\phi$ をシュワルツ関数、$J$ を $V$ の側のレベル、$g \in G(V)$、$W$ を、$\mathsf{Y}$ のベッセル群 $R$ の上の、同変な関数とする。$e$、$e'$ を、$V$、$V'$ の無限素点の型とし、転置の核と $\phi$ は、型 $e'$ の形式を型 $e$ の形式に送るとする。$V'$ の上の、型 $e'$ の形式 $z$ について
 \[
-  \int_{R}W(r)\cdot\bigl([J^\circ : J]\cdot\theta^{\mathsf{t}}(\phi)\,z\bigr)(r\,g)\,dr \;=\; [J^\circ : J]\int_{[R']}(\mathrm{U}W)(h)\,z(h)\,dh .
+  \int_{R}W(r)\cdot\bigl([J^\circ : J]\cdot\theta^{\mathsf{t}}(\phi)\,z\bigr)(r\,g)\,dr \;=\; [J^\circ : J]\int_{R'(\mathbb{Q})\backslash G(V')}(\mathrm{U}W)(h)\,z(h)\,dh .
 \]
-$\mathrm{U}$ は、定義~\ref{def:ss-stage-general} (2) で、$\phi$ を $\omega_\alpha(g, 1)\phi$ に替えたもの、$R'$ は、$\mathsf{Y}'$ のベッセル群、右辺の積分は、その有理点での商の上。右辺の被積分関数は、$z$ が保型的で急減少なら、可積分である。
+$\mathrm{U}$ は、定義~\ref{def:ss-stage-general} (2) で、$\phi$ を $\omega_\alpha(g, 1)\phi$ に替えたもの、$R'$ は、$\mathsf{Y}'$ のベッセル群で、右辺は、$G(V')$ を $R'$ の有理点で割った商の上の積分。右辺の被積分関数は、$z$ が保型的で急減少なら、可積分である。
 \end{theorem}
 
 \begin{interpretation}[一段ほどく]\label{lem:ss-step}
@@ -4363,17 +4363,17 @@ $i \le \varrho$ とする。$\mathrm{ev}_i$ を、二本の持ち上げ $Y_{2i} 
 
 \begin{lemma}[二段ほどくと、二本の持ち上げの係数（一般の段）]\label{lem:ss-double-general}
 \leanhead{\lean{ThetaLift.Seesaw.DoubleLiftData.exists_unfoldBesselStageFromForm_eq_algFormCoeff_of_integrated}、\lean{ThetaLift.Seesaw.DoubleLiftData}}{AutomorphicTheory/ThetaLift/Seesaw/SeesawIdentity.lean}
-$(V_j)_j$ をエルミート空間の列、$j \le m$ ごとに、$V_j$ の次数付け（定値の部分 $X_j$ と、長さ $m - j$ の弦）を取る。$2i + 1 \le m$ とし、$V_{2i+2}$ の次数付け $\mathsf{Y}'$（定値の部分 $U$）と、三つの段 $2i$、$2i + 1$、$2i + 2$ についての、二本の持ち上げのデータ $R$（\lean{ThetaLift.Seesaw.DoubleLiftData}）を取る。$O$ を添字の集合とし、$o \in O$ ごとに、指標の列 $(\alpha_{o,j})_j$、シュワルツ関数の列 $(\phi_{o,j})_j$、定値の側の写像の列 $(K_{o,j})_j$ を取る。$K_{o,2i}$ と $K_{o,2i+1}$ は、指標 $\alpha_{o,2i}$、$\alpha_{o,2i+1}$ についてのテータ持ち上げであるとする。$R$ に適合した点 $g_{\mathrm{a}}$、二つの辺の実の素点の真空の模型 $v$、$v'$、線形形式 $t \in V_{2i}^{\vee}$ を固定する。
+$(V_j)_j$ をエルミート空間の列、$j \le m$ ごとに、$V_j$ の次数付け（定値の部分 $X_j$ と、長さ $m - j$ の弦）を取る。$2i + 1 \le m$ とし、$V_{2i+2}$ の次数付け $\mathsf{Y}'$（定値の部分 $X'$）と、三つの段 $2i$、$2i + 1$、$2i + 2$ についての、二本の持ち上げのデータ $R$（\lean{ThetaLift.Seesaw.DoubleLiftData}）を取る。$O$ を添字の集合とし、$o \in O$ ごとに、指標の列 $(\alpha_{o,j})_j$、シュワルツ関数の列 $(\phi_{o,j})_j$、定値の側の写像の列 $(\vartheta_{o,j})_j$（$\vartheta_{o,j}$ は、シュワルツ関数の有限素点の部分を取り、$X_j$ の上の代数的な形式を $X_{j+1}$ の上の代数的な形式に送る線形写像）を取る。$\vartheta_{o,2i}$ と $\vartheta_{o,2i+1}$ は、指標 $\alpha_{o,2i}$、$\alpha_{o,2i+1}$ についてのテータ持ち上げであるとする。$R$ に適合した点 $g_{\mathrm{a}}$、二つの辺の実の素点の真空の模型 $v$、$v'$、線形形式 $t \in V_{2i}^{\vee}$ を固定する。
 
-このとき、線形形式 $t' \in V_{2i+2}^{\vee}$ があって、すべての $o \in O$、$g = (g_j)_j$、$g_2$、$t_0$、$\varphi$、$X_{2i}$ の上の形式 $F$、有限素点の側のシュワルツ関数 $w$、$w'$ について、次の三つ
+このとき、線形形式 $t' \in V_{2i+2}^{\vee}$ があって、すべての $o \in O$、点の列 $g = (g_j)_j$（$g_j \in G(V_j)$）、$g_2 \in G(V_{2i+2})$、$X_0$ の重さのワイル加群の線形形式 $t_0$、$X_0$ の上の代数的な形式 $\varphi$、$X_{2i}$ の上の代数的な形式 $F$、二つの辺のシュワルツ関数の有限素点の部分 $w$、$w'$ について、次の三つ
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $2i$ 段までほどいた関数は、$F$ のベッセル関数：$W_{2i} = \mathcal{W}_{t,F}$。
+\item $t_0$、$\varphi$、$g$ から $2i$ 段までほどいた関数（定義~\ref{def:ss-stage-general} (3)）は、$F$ のベッセル関数：$W_{2i} = \mathcal{W}_{t,F}$。
 \item $\omega(g_{2i}, g_{2i+1})\phi_{o,2i}$ は、$v$ と $w$ から作ったシュワルツ関数に等しい。
 \item $\omega(g_{2i+1}, g_2)\phi_{o,2i+1}$ は、$v'$ と $w'$ から作ったシュワルツ関数に等しい。
 \end{enumerate}
-が成り立てば、すべての $x \in U(U)(\mathbb{A})$ について
+が成り立てば、すべての $u \in U(X')(\mathbb{A})$ について
 \[
-  \mathcal{W}_{2i+2}\bigl(\iota'(x)\cdot g_2\bigr) \;=\; \Bigl(K_{o,2i+1}\circ K_{o,2i}\bigl(R(g_{\mathrm{a}})(w \otimes w')\bigr)\,F\Bigr)_{t'}\bigl(\epsilon_R(x)\bigr) .
+  \mathcal{W}_{2i+2}\bigl(\iota'(u)\cdot g_2\bigr) \;=\; \Bigl(\vartheta_{o,2i+1}\circ\vartheta_{o,2i}\bigl(R(g_{\mathrm{a}})(w \otimes w')\bigr)\,F\Bigr)_{t'}\bigl(\epsilon_R(u)\bigr) .
 \]
 $\mathcal{W}_{2i+2}$ は、$2i + 1$ 段までほどいて、$\mathsf{Y}'$ で読んだ関数、$\iota'$ は $\mathsf{Y}'$ の定値の部分の埋め込み、$R(g_{\mathrm{a}})$ は、$R$ の有限素点の評価、$\epsilon_R$ は、$R$ の埋め込み。$t'$ は、$o$、$g$、$\varphi$、$F$、$w$、$w'$ によらない。
 \end{lemma}
@@ -4392,35 +4392,35 @@ $t$、$(\xi_k)_k$、$i \le \varrho$、$x \in H_{2i+2,\infty}$ を固定する。
 \medskip\noindent\textbf{段 5：頂上で、制限と比べる。}\par\smallskip
 
 \begin{theorem}[頂上：係数の積分は、制限との内積（一般の形）]\label{thm:ss-top-general}
-\leanhead{\lean{UnitaryGroups.Grading.integral_algFormCoeff_inclX_eq_mul_inner}、\lean{ThetaLift.scaledBlockPeriodCoefficient}、\lean{AdmissibleData.topRestrictionCoefficient}}{AutomorphicTheory/ThetaLift/UpperRow/FinalRestriction.lean:45、MainProof/MainInequality/SeesawTerminalRestriction.lean}
-$V$ をエルミート空間、$\mathsf{Y}$ を、$V$ の次数付けで、弦の長さが $0$ のもの（定値の部分 $U$）とする。$t$ を、$U \oplus 1$ の上のワイル加群の線形形式、$x$ を $V$ の上の形式、$\psi$ を $U \oplus 1$ の上の代数的な形式、$F$ を $G(V)$ の上の関数、$\mathsf{B}$ を、分岐の写像を張る行列、$\pi \in E^\times$、$(n_\tau)_\tau$ を整数の族とする。次の二つを仮定する。
+\leanhead{\lean{UnitaryGroups.Grading.integral_algFormCoeff_inclX_eq_mul_inner}、\lean{AutomorphicForm.Seesaw.scaledBlockPeriodCoefficient}、\lean{AdmissibleData.topRestrictionCoefficient}}{AutomorphicTheory/ThetaLift/UpperRow/FinalRestriction.lean:45、MainProof/MainInequality/SeesawTerminalRestriction.lean}
+$V$ を標準の（定値の）エルミート空間、$\mathsf{Y}$ を、$V$ の次数付けで、弦の長さが $0$ のもの（定値の部分 $X'$）とする。$(\kappa_0, e_0)$ を $V$ の側の重さ、$l$ を、その最高ウェイト（Lean の仮定 \texttt{IsHCParam κ₀ e₀ l}）、$(\kappa, e)$ を $X' \oplus 1$ の側の重さとする。$t$ を、$X' \oplus 1$ の重さ $(\kappa, e)$ のワイル加群の線形形式、$z$ を $V$ の上の、重さ $(\kappa_0, e_0)$ の形式、$\eta$ を $X' \oplus 1$ の上の代数的な形式、$F : G(V) \to \mathbb{C}$ を関数、$\mathsf{B}$ を、分岐の写像を張る行列（$X' \oplus 1$ のワイル加群から $V$ のワイル加群へ）、$\pi \in E^\times$、$(n_\tau)_\tau$ を整数の族とする。$X' \oplus 1$ の基底の並べ替えで、符号が $V$ の符号と合うとする（Lean の仮定 \texttt{hσ}）。次の二つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item すべての $k \in U(U)(\mathbb{A})$ で、$F(\iota(k)) = \psi_t\bigl(\mathrm{diag}(k, 1)\bigr)$（$\psi_t$ は $\psi$ の係数）。
-\item $V$ の上の代数的な形式 $\mathrm{res}$ が、$\mathrm{res}(g) = \prod_\tau\tau(\bar\pi)^{-n_\tau}\cdot\mathsf{B}\,\psi\bigl(\mathrm{diag}(g, 1)\bigr)$ で与えられる。
+\item すべての $k \in U(X')(\mathbb{A})$ で、$F(\iota(k)) = \eta_t\bigl(\mathrm{diag}(k, 1)\bigr)$（$\eta_t$ は $\eta$ の係数）。
+\item $V$ の上の代数的な形式 $\mathrm{res}$ が、$\mathrm{res}(g) = \prod_\tau\tau(\bar\pi)^{-n_\tau}\cdot\mathsf{B}\,\eta\bigl(\mathrm{diag}(g, 1)\bigr)$ で与えられる。
 \end{enumerate}
 このとき
 \[
-  \int_{[R]}F\cdot\bar{x} \;=\; C\cdot\langle x, \mathrm{res}\rangle,
+  \int_{R(\mathbb{Q})\backslash G(V)}F\cdot\bar{z} \;=\; c_{\mathrm{top}}\cdot\langle z, \mathrm{res}\rangle,\qquad c_{\mathrm{top}} \;=\; b(\mathsf{B}, t, v_l)\cdot\dim W_{\kappa_0}\cdot\prod_\tau\tau(\bar\pi)^{n_\tau} .
 \]
-$C$ は、$\mathsf{B}$、$t$、最高ウェイトのベクトル、$c = \prod_\tau\tau(\bar\pi)^{n_\tau}$ から、式で決まる数（\lean{ThetaLift.scaledBlockPeriodCoefficient}）。
+$R$ は $\mathsf{Y}$ のベッセル群、$W_{\kappa_0}$ は $V$ の側のワイル加群、$v_l \in W_{\kappa_0}$ は最高ウェイトのベクトル。$b(\mathsf{B}, t, v_l) \in \mathbb{C}$ は、ブロックの周期の係数（\lean{blockPeriodCoefficient}）：階数 $1$ の写像 $w \mapsto t(w)\,v_l$ を、$U(X')$ の無限素点の群の上で平均した写像は、$\mathsf{B}$ の定数倍で、その定数が $b(\mathsf{B}, t, v_l)$ である。$c_{\mathrm{top}}$ は、Lean の \lean{AutomorphicForm.Seesaw.scaledBlockPeriodCoefficient}。
 \end{theorem}
 
 \begin{interpretation}[頂上]\label{lem:ss-top}
-（定理~\ref{thm:ss-top-general} を、$V = Y_m$、$\mathsf{B}$ を分岐の行列、$\pi = \pi_N$ で使った形。Lean では、$C(l)$ は、存在でなく、式で与えた数 \lean{AdmissibleData.topRestrictionCoefficient} である。データに当てはめた補題は、シーソーの周期のファイルの中の、名前を外に出さない補題である。）
+（定理~\ref{thm:ss-top-general} を、$V = Y_m$、$\mathsf{B}$ を分岐の行列、$\pi = \pi_N$ で使った形。Lean では、$c_{\mathrm{top}}(l)$ は、存在でなく、式で与えた数 \lean{AdmissibleData.topRestrictionCoefficient} である。データに当てはめた補題は、シーソーの周期のファイルの中の、名前を外に出さない補題である。）
 
-$l \in V_m^{\vee}$ とする。数 $C(l) \in \mathbb{C}$（$l$ だけで決まる）があって、$x \in \mathcal{A}(Y_m)$、$F \in \mathcal{A}(X_m)$ と、関数 $\mathcal{W} : H_m \to \mathbb{C}$ が
+$l \in V_m^{\vee}$ とする。数 $c_{\mathrm{top}}(l) \in \mathbb{C}$（$l$ だけで決まる）があって、$x \in \mathcal{A}(Y_m)$、$F \in \mathcal{A}(X_m)$ と、関数 $\mathcal{W} : H_m \to \mathbb{C}$ が
 \[
   \mathcal{W}(h) = F_l\bigl(\mathrm{diag}(h, 1)\bigr)\qquad(\forall\,h \in H_m)
 \]
 を満たせば
 \[
-  \int_{[H_m]}\mathcal{W}\cdot\bar{x} \;=\; C(l)\cdot\langle x, \mathrm{res}\,F\rangle .
+  \int_{[H_m]}\mathcal{W}\cdot\bar{x} \;=\; c_{\mathrm{top}}(l)\cdot\langle x, \mathrm{res}\,F\rangle .
 \]
 \end{interpretation}
 
 \noindent 解釈~\ref{lem:ss-double}（$i = \varrho$、$x = 1$、$y_m = 1$）と合わせると、$l = l(\xi)$ として
 \[
-  \Xi_m(\bar{x}) \;=\; C\bigl(l(\xi)\bigr)\cdot\bigl\langle x,\ \mathrm{res}\,\theta_\psi(D(y))\,\varphi\bigr\rangle\qquad(y_m = 1) .
+  \Xi_m(\bar{x}) \;=\; c_{\mathrm{top}}\bigl(l(\xi)\bigr)\cdot\bigl\langle x,\ \mathrm{res}\,\theta_\psi(D(y))\,\varphi\bigr\rangle\qquad(y_m = 1) .
 \]
 右辺は、「$\xi$ だけの関数」と「$y$ の類だけの関数」の積になっている。
 
@@ -4440,31 +4440,32 @@ $\Lambda$ は $Y_j$ の標準の格子、$\Lambda^-$、$\Lambda'^-$ は、弦が
 \begin{definition}[軌道の被覆、切り口の点と重複度、重みつきの和]\label{def:ss-cut-general}
 \leanhead{\lean{UnitaryGroups.Grading.IsIntegralBoundedOrbitCover}、\lean{AutomorphicForm.Seesaw.coverMultiplicity}、\lean{ThetaLift.Seesaw.PositiveStageCuts}、\lean{ThetaLift.Seesaw.PositiveStageCuts.points}、\lean{ThetaLift.Seesaw.PositiveStageCuts.multiplicity}、\lean{ThetaLift.Seesaw.weightedCutSumAt}、\lean{ThetaLift.Seesaw.weightedCutSum}、\lean{ThetaLift.Seesaw.exists_positiveStageCuts_of_localCongruence}}{AutomorphicTheory/ThetaLift/Weil/Periods/BesselOrbitCuts.lean:33、AutomorphicTheory/AutomorphicForm/General/IntegralAsCosetSum.lean:56、AutomorphicTheory/ThetaLift/Seesaw/StageCuts.lean:42、AutomorphicTheory/ThetaLift/Weil/WeightedCutSums.lean:30}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\mathsf{Y}$ を、$V$ の次数付け、$J$ を $V$ の有限アデールの群の部分群、$T \subset G_f/J$ を有限集合とする。$t \in G_f/J$ の\textbf{重複度} $\mu_T(t)$ を、ベッセル群の有限アデールの部分 $R_f$ の、標準のレベルに入る元 $r$ で $r^{-1}t \in T$ となるものの、類の数とする。
-\item $Q$ を素点の有限集合、$a$ をイデール、$k \in \mathbb{N}$ とする。$T$ が、\textbf{整で有界な軌道の被覆}とは、次の四つが成り立つことである。
+\item $\mathsf{Y}$ を、$V$ の次数付け、$J$ を $V$ の有限アデールの群の部分群、$\Omega \subset G_f/J$ を有限集合とする。$c \in G_f/J$ の\textbf{重複度} $\mu_\Omega(c)$ を、ベッセル群の有限アデールの部分 $R_f$ の、標準のレベルに入る元 $r$ で $r^{-1}c \in \Omega$ となるものの、類の数とする。
+\item $Q$ を素点の有限集合、$a$ をイデール、$k \in \mathbb{N}$ とする。$\Omega$ が、\textbf{整で有界な軌道の被覆}とは、次の四つが成り立つことである。
 \begin{itemize}[nosep]
-\item[(i)] 標準のレベルに入る $p \in R_f$ について、$c \in T \iff p\,c \in T$。
-\item[(ii)] $T$ の類の代表は、$\prod_{v \in Q}\mathrm{N}v$ を含まない素点で整。
-\item[(iii)] $T$ の類 $x$ の重複度 $n = \mu_T(x)$ は、$\bigl(\prod_{v \in Q}\mathrm{N}v\bigr)^{d(n)}$ を割る（$d(n)$ は、$n$ から式で決まる指数）。
-\item[(iv)] $x$ の軌道が（$a$、$k$ について）有界なら、$\mu_T(x) \ne 0$。
+\item[(i)] 標準のレベルに入る $p \in R_f$ について、$c \in \Omega \iff p\,c \in \Omega$。
+\item[(ii)] $\Omega$ の類の代表は、$\prod_{v \in Q}\mathrm{N}v$ を含まない素点で整。
+\item[(iii)] $\Omega$ の類 $c$ の重複度 $n = \mu_\Omega(c)$ は、$\bigl(\prod_{v \in Q}\mathrm{N}v\bigr)^{\max(1,\,\mathrm{len}(n))}$ を割る。$\mathrm{len}(n)$ は、$n$ の素因数の、重複を込めた個数（指数は、Lean の \lean{divisorPowerExponent}）。
+\item[(iv)] $c$ の軌道が（$a$、$k$ について）有界なら、$\mu_\Omega(c) \ne 0$。
 \end{itemize}
-\item レベルの列 $(J_i)_i$ と $m$ について、\textbf{正の段の切り口} $T$ とは、$j + 1 \le m$ ごとの、有限集合 $T_j \subset G_{j+1,f}/J_{j+1}$ の族である。部分群 $H$（$J_0 \le H$）について、切り口の\textbf{点} $\Omega_i$（$i \le m$）を、$\Omega_0 = H/J_0$、$\Omega_{j+1} = T_j$ とし、\textbf{重複度} $\mu_i$ を、$\mu_0 = 1$、$\mu_{j+1} = \mu_{T_j}$ とする。
-\item 類の組の関数 $S$ について
+\item レベルの列 $(J_i)_i$ と $m$ について、\textbf{正の段の切り口}とは、$1 \le i \le m$ ごとの、有限集合 $\Omega_i \subset G_{i,f}/J_i$ の族である。部分群 $H$（$J_0 \le H$）について、切り口の\textbf{点}を、$\Omega_0 = H/J_0$ と、切り口の $\Omega_i$（$1 \le i \le m$）とし、\textbf{重複度} $\mu_i$ を、$\mu_0 = 1$、$\mu_i = \mu_{\Omega_i}$（$i \ge 1$）とする。
+\item 類の組の関数 $S$ と、起点（類の組）$q_0$ について
 \[
-  \textstyle\sum^{\Omega}_{0}S = S(1, 1, \dots),\qquad \textstyle\sum^{\Omega}_{k+1}S = \sum^{\Omega}_{k}\Bigl(q \mapsto \sum_{x \in \Omega_k}\mu_k(x)^{-1}\,S(q[k := x])\Bigr) .
+  \textstyle\sum^{\Omega}_{0}S = S(q_0),\qquad \textstyle\sum^{\Omega}_{k+1}S = \sum^{\Omega}_{k}\Bigl(q \mapsto \sum_{c \in \Omega_k}\mu_k(c)^{-1}\,S(q[k := c])\Bigr) .
 \]
+（$q[k := c]$ は、$q$ の $k$ 番めの成分を $c$ に替えたもの。）
 \end{enumerate}
 \end{definition}
 \noindent 切り口が在ること：局所の合同の条件の下で、各段が、整で有界な軌道の被覆であるような、正の段の切り口が在る（\lean{ThetaLift.Seesaw.exists_positiveStageCuts_of_localCongruence}）。
 
 \begin{interpretation}[類の集合と、重みつきの和]\label{def:ss-cut}
-（定義~\ref{def:ss-cut-general} を、下の列のデータ（段 $Y_k$、レベル $J_k$、$H = J_M$）で読んだ形。切り口 $T$ は、\lean{AdmissibleData.seesaw_identity} の証明の中で、存在の定理から取り出す。データに当てはめた定義は、いまの Lean に無い（\texttt{cutPoints}・\texttt{cutMultiplicity}・\texttt{cutSum} は消えた）。条件の書き方は、定義~\ref{def:ss-cut-general} (2) の形が、Lean の形である。）
+（定義~\ref{def:ss-cut-general} を、下の列のデータ（段 $Y_k$、レベル $J_k$、$H = J_M$）で読んだ形。切り口は、\lean{AdmissibleData.seesaw_identity} の証明の中で、存在の定理から取り出す。データに当てはめた定義は、いまの Lean に無い（\texttt{cutPoints}・\texttt{cutMultiplicity}・\texttt{cutSum} は消えた）。条件の書き方は、定義~\ref{def:ss-cut-general} (2) の形が、Lean の形である。）
 
 $j \le 2\varrho + 1$ について、有限集合 $\Omega_j \subset H_{j,f}/J_j$ と、重み $\mu_j : H_{j,f}/J_j \to \mathbb{N}$ を定める。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\Omega_0 = \{xJ_0 : x \in J_M\}$、$\mu_0 = 1$。
 \item $j \ge 1$ では、$\mu_j(c) = \#\{\rho \in R_j(\mathbb{A}_f)/(R_j(\mathbb{A}_f) \cap J^\circ) : c \in \rho\,\Omega_j\}$ とし、$\Omega_j$ は、次の四つを満たす有限集合の一つ（存在から取り出す。\texttt{exists\_positiveStageCuts}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{UnitaryGroups.Grading.exists_integralBoundedOrbitCover}）、\lean{IsIntegralBoundedOrbitCover}）：(i) $R_j(\mathbb{A}_f) \cap J^\circ$ の作用で保たれる。(ii) $\Omega_j$ の類の点は、$q_\psi$ を割らない素点で整。(iii) $\Omega_j$ の上で、$\mu_j$ は $q_\psi$ の冪を割る。(iv) $x$ の $R_j(\mathbb{A}_f)$ 軌道に、補題~\ref{lem:ss-supp} の二つの包含を満たす次数つきの格子の点があれば、$\mu_j(xJ_j) \ne 0$。
-\item 類の組の関数 $S$ と $k \le m$ について
+\item 類の組の関数 $S$ と $k \le m$ について（起点は $q_0 = (1, 1, \dots)$）
 \[
   \textstyle\sum^{\Omega}_{k}S \;=\; \sum_{(c_0, \dots, c_{k-1}) \in \Omega_0 \times \cdots \times \Omega_{k-1}}\;\prod_{j < k}\mu_j(c_j)^{-1}\cdot S(c_0, \dots, c_{k-1}, 1, 1, \dots) .
 \]
@@ -4473,19 +4474,19 @@ $j \le 2\varrho + 1$ について、有限集合 $\Omega_j \subset H_{j,f}/J_j$ 
 
 \begin{lemma}[切り口の積分と、重みつきの和の反復（抽象的な形）]\label{lem:ss-sum-abstract}
 \leanhead{\lean{ThetaLift.Seesaw.pairing_eq_iteratedCutIntegral_mul_weightedCutSum}、\lean{ThetaLift.Seesaw.iteratedCutIntegral}、\lean{ThetaLift.Seesaw.weightedCutSum}}{AutomorphicTheory/ThetaLift/Weil/IteratedCutIntegrals.lean、AutomorphicTheory/ThetaLift/Weil/WeightedCutSums.lean}
-$m \in \mathbb{N}$ とし、$i < m$ ごとに、集合 $A_i$、$Q_i$、$Z_i$ を取る。次のものを固定する：点 $\xi_0 \in \prod_iA_i$、$q_0 \in \prod_iQ_i$、数 $c_0 \in \mathbb{C}$、$i < m$ ごとの、汎関数 $\int_i : \mathbb{C}^{A_i} \to \mathbb{C}$、有限集合 $\Omega_i \subset Q_i$ と重複度 $\mu_i : Q_i \to \mathbb{N}$、関数 $P_i : Z_i \to \mathbb{C}$、述語 $\mathrm{Fac}_i(z, a, S)$（$z \in Z_i$、$a : \prod_jA_j \to \mathbb{C}$、$S : \prod_jQ_j \to \mathbb{C}$）、写像 $\tau_i : Z_{i+1} \to Z_i$。$a$ について
+$m \in \mathbb{N}$ とし、$i < m$ ごとに、集合 $A_i$、$Q_i$、$Z_i$ を取る。次のものを固定する：点 $\xi_0 \in \prod_iA_i$、$q_0 \in \prod_iQ_i$、数 $c_0 \in \mathbb{C}$、$i < m$ ごとの、汎関数 $\int_i : \mathbb{C}^{A_i} \to \mathbb{C}$、有限集合 $\Omega_i \subset Q_i$ と重複度 $\mu_i : Q_i \to \mathbb{N}$、関数 $P_i : Z_i \to \mathbb{C}$、述語 $\mathrm{Fac}_i(z, a, S)$（$z \in Z_i$、$a : \prod_jA_j \to \mathbb{C}$、$S : \prod_jQ_j \to \mathbb{C}$）、写像 $\partial_i : Z_{i+1} \to Z_i$。$a$ について
 \[
-  I_0(a) = c_0\cdot a(\xi_0),\qquad I_{k+1}(a) = I_k\Bigl(\xi \mapsto \textstyle\int_{k+1}\bigl(x \mapsto a(\xi[k{+}1 := x])\bigr)\Bigr)
+  I_0(a) = c_0\cdot a(\xi_0),\qquad I_{k+1}(a) = I_k\Bigl(\xi \mapsto \textstyle\int_{k+1}\bigl(u \mapsto a(\xi[k{+}1 := u])\bigr)\Bigr)
 \]
-と置く（$\xi[k{+}1 := x]$ は、$\xi$ の $k + 1$ 番めの成分を $x$ に替えたもの）。$k < m$ とし、次の三つを仮定する。
+と置く（$\xi[k{+}1 := u]$ は、$\xi$ の $k + 1$ 番めの成分を $u$ に替えたもの）。$k < m$ とし、次の三つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\mathrm{Fac}_0(z, a, S)$ なら、$P_0(z) = c_0\cdot a(\xi_0)\cdot\sum_{q \in \Omega_0}\mu_0(q)\,S(q_0[0 := q])$。
-\item $i + 1 \le k$ なら、$P_{i+1}(z) = P_i(\tau_i z)$。
-\item $i + 1 \le k$ で、$\mathrm{Fac}_{i+1}(z, a, S)$ なら、$\mathrm{Fac}_i\bigl(\tau_i z,\ \xi \mapsto \int_{i+1}(x \mapsto a(\xi[i{+}1 := x])),\ c \mapsto \sum_{q \in \Omega_{i+1}}\mu_{i+1}(q)\,S(c[i{+}1 := q])\bigr)$。
+\item $\mathrm{Fac}_0(z, a, S)$ なら、$P_0(z) = c_0\cdot a(\xi_0)\cdot\sum_{q \in \Omega_0}\mu_0(q)^{-1}\,S(q_0[0 := q])$。
+\item $i + 1 \le k$ なら、$P_{i+1}(z) = P_i(\partial_i z)$。
+\item $i + 1 \le k$ で、$\mathrm{Fac}_{i+1}(z, a, S)$ なら、$\mathrm{Fac}_i\bigl(\partial_i z,\ \xi \mapsto \int_{i+1}(u \mapsto a(\xi[i{+}1 := u])),\ c \mapsto \sum_{q \in \Omega_{i+1}}\mu_{i+1}(q)^{-1}\,S(c[i{+}1 := q])\bigr)$。
 \end{enumerate}
 このとき、$\mathrm{Fac}_k(z, a, S)$ なら
 \[
-  P_k(z) \;=\; I_k(a)\cdot\textstyle\sum^{\Omega}_{k+1}S,\qquad \textstyle\sum^{\Omega}_{k+1}S = \displaystyle\sum_{q_0' \in \Omega_0}\cdots\sum_{q_k' \in \Omega_k}\mu_0(q_0')\cdots\mu_k(q_k')\,S\bigl(q_0[0 := q_0', \dots, k := q_k']\bigr) .
+  P_k(z) \;=\; I_k(a)\cdot\textstyle\sum^{\Omega}_{k+1}S,\qquad \textstyle\sum^{\Omega}_{k+1}S = \displaystyle\sum_{q_0' \in \Omega_0}\cdots\sum_{q_k' \in \Omega_k}\mu_0(q_0')^{-1}\cdots\mu_k(q_k')^{-1}\,S\bigl(q_0[0 := q_0', \dots, k := q_k']\bigr) .
 \]
 \end{lemma}
 
@@ -4520,7 +4521,7 @@ $t$、$g$、$k \le 2\varrho + 1$ と、$\xi = (\xi_i)_i$ の関数 $\alpha$ を�
 \]
 \end{interpretation}
 
-\noindent $c(\alpha)$ は、$\alpha$ を、$\xi_k, \dots, \xi_1$ について順に積分し（\lean{cutIntegral}）、$\xi_0 = g$ を入れて、$[J^\circ : J_M]$ を掛けたものである。Lean では、$c(\alpha)$ は、存在でなく、この式そのもの（\lean{ThetaLift.Seesaw.iteratedCutIntegral}）として、結論に書いてある。定理は二つに分かれている：抽象的な帰納法（積分する操作、点の集合と重み、一段ごとの分解の述語を仮定に取る。保型形式は出ない）と、それを、テータ持ち上げの鎖に当てはめたもの（頂上の段についての主張）。証明は $k$ についての帰納法。$k = 0$ は、補題~\ref{lem:ss-adj}、\ref{lem:ss-poincare}（$J = J_0$）、\ref{lem:ss-step} を続けて使う：
+\noindent $c(\alpha)$ は、$\alpha$ を、$\xi_k, \dots, \xi_1$ について順に積分し（\lean{cutIntegral}）、$\xi_0 = g$ を入れて、$[J^\circ : J_M]$ を掛けたものである。Lean では、$c(\alpha)$ は、存在でなく、この式そのもの（\lean{ThetaLift.Seesaw.iteratedCutIntegral}）として、結論に書いてある。定理は二つに分かれている：抽象的な帰納法（積分する操作、点の集合と重み、一段ごとの分解の述語を仮定に取る。保型形式は出ない）と、それを、テータ持ち上げの鎖に当てはめたもの（頂上の段についての主張）。証明は $k$ についての帰納法。$k = 0$ は、補題~\ref{lem:ss-adj}、解釈~\ref{lem:ss-poincare}（$J = J_0$）、\ref{lem:ss-step} を続けて使う：
 \[
   \int_{[H_1]}z\cdot\theta^Y_0(\mathcal{P}\varphi) \;=\; [J^\circ : J_M]\sum_{c \in \Omega_0}\Xi_1(z)\big|_{g_0 = (g, c)} .
 \]
@@ -4559,7 +4560,7 @@ $c_{\mathbb{R}}(g, l)$ は、$g$ と $l$ で決まる数（\lean{AdmissibleData.
 \end{interpretation}
 
 \begin{proof}
-$x \in \mathcal{A}(Y_m)$ と内積を取る。解釈~\ref{lem:ss-sum} を、$k = 2\varrho + 1$、$z = \bar{x}$、$\alpha(\xi) = C(l(\xi))$、$S(c) = \langle x, \mathrm{res}\,\theta_\psi(D(c))\varphi\rangle$ で使う。仮定は、段 5 の最後の式である。$c_0 = c(\alpha)$ と置くと
+$x \in \mathcal{A}(Y_m)$ と内積を取る。解釈~\ref{lem:ss-sum} を、$k = 2\varrho + 1$、$z = \bar{x}$、$\alpha(\xi) = c_{\mathrm{top}}(l(\xi))$、$S(c) = \langle x, \mathrm{res}\,\theta_\psi(D(c))\varphi\rangle$ で使う。仮定は、段 5 の最後の式である。$c_0 = c(\alpha)$ と置くと
 \[
   \langle x, \Theta_\psi(\mathcal{P}\varphi)\rangle \;=\; c_0\cdot\textstyle\sum^{\Omega}_{m}S \;=\; c_0\cdot\langle x, \mathrm{res}\,\theta_\psi(\Phi_\psi)\varphi\rangle
 \]
@@ -4568,30 +4569,30 @@ $x \in \mathcal{A}(Y_m)$ と内積を取る。解釈~\ref{lem:ss-sum} を、$k =
 
 \begin{lemma}[組ごとの条件つきの一次結合から、全体の条件つきの一次結合]\label{lem:ss-adm-general}
 \leanhead{\lean{isAdmissibleCombination_seesawDatum_of_pairCombinations}、\lean{ThetaLift.Seesaw.IsAdmissibleCombination}}{AutomorphicTheory/ThetaLift/Seesaw/SeesawIdentity.lean、AutomorphicTheory/ThetaLift/Chains/AdmissibleCombinations.lean}
-$(V_i)_i$ をエルミート空間の列、$(J_i)_i$ を、段ごとの有限アデールの群の部分群の列、$(\mathrm{Gl}_i)_i$ を、二本ずつの組のシュワルツ関数の空間の上の線形作用素の列、$z \in \mathbb{C}^\times$、$(\lambda_j)_j$ を複素数の列、$r, \rho \in \mathbb{N}$、$Q$ を $E$ の有限素点の有限集合、$\beta \in \mathcal{O}_E$、$\beta \ne 0$ とする。$i < 2r$ ごとに、類の有限集合 $\Omega_i \subset G_i/J_i$ と、重複度 $\mu_i : G_i/J_i \to \mathbb{N}$ を取り、$y = (y_i)_i$ の関数 $D(y) = (D_j(y))_j$（$D_j(y)$ は、$j$ 番めの組のシュワルツ関数。$y$ の類 $(y_iJ_i)_i$ だけによる）を取る。$i < 2r$ で、段の階数は $\rho$ 以下、$Q = \emptyset$ なら $J_i$ は主合同部分群 $\Gamma(\beta)$ を含むとする。
+$(V_i)_i$ をエルミート空間の列、$(J_i)_i$ を、段ごとの有限アデールの群の部分群の列、$(\mathrm{Gl}_i)_i$ を、二本ずつの組のシュワルツ関数の空間の上の線形作用素の列、$a \in \mathbb{C}^\times$、$(\lambda_j)_j$ を複素数の列、$r, n \in \mathbb{N}$、$Q$ を $E$ の有限素点の有限集合、$\varpi \in \mathcal{O}_E$、$\varpi \ne 0$ とする。$i < 2r$ ごとに、類の有限集合 $\Omega_i \subset G_i/J_i$ と、重複度 $\mu_i : G_i/J_i \to \mathbb{N}$ を取り、$y = (y_i)_i$ の関数 $D(y) = (D_j(y))_j$（$D_j(y)$ は、$j$ 番めの組のシュワルツ関数。$y$ の類 $(y_iJ_i)_i$ だけによる）を取る。$i < 2r$ で、段の階数は $n$ 以下、$Q = \emptyset$ なら $J_i$ は主合同部分群 $\Gamma(\varpi)$ を含むとする。
 \[
-  q = \prod_{w \in Q}\mathrm{N}w,\qquad B = \mathrm{N}(\beta)^{\rho^2}
+  q = \prod_{w \in Q}\mathrm{N}w,\qquad B = \mathrm{N}(\varpi)^{n^2}
 \]
 と置く。次の三つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\Omega_i$ の類の代表は、$q$ と素な素点で整。
 \item $\Omega_i$ の類の重複度は、$q$ の冪を割る。
-\item $j < r$ と、$q$ と素な素点で整なすべての $y$ について、$D_j(y)$ は、糊付けした真空の組の平行移動（$\lambda_j$ 倍）の、条件つきの一次結合：台は、$\bar\beta x$ が $q$ と素な素点で整な移動の組、係数は、$B^4$ 倍すると $q$ の外で整、$Q = \emptyset$ なら係数の絶対値の和（すべての $\sigma$ で）が $1$ 以下。
+\item $j < r$ と、$q$ と素な素点で整なすべての $y$ について、$D_j(y)$ は、糊付けした真空の組の平行移動（$\lambda_j$ 倍）の、条件つきの一次結合：台は、$\bar\varpi x$ が $q$ と素な素点で整な移動の組、係数は、$B^4$ 倍すると $q$ の外で整、$Q = \emptyset$ なら係数の絶対値の和（すべての $\sigma$ で）が $1$ 以下。
 \end{enumerate}
-このとき、類についての重みつきの和 $\Phi = \sum^{\Omega}_{2r}\bigotimes_{j<r}D_j$ は、糊付けした真空のテンソルの平行移動（定数 $C_{\mathrm{vac}}$ 倍）の、条件つきの一次結合である：台は、すべての段で $\bar\beta x_j$ が $q$ と素な素点で整な移動の列、係数は、$(B^4)^r$ 倍すると $q$ の外で整、$Q = \emptyset$ なら係数の絶対値の和（すべての $\sigma$ で）が $B^{2r}$ 以下。
+このとき、類についての重みつきの和 $\Phi = \sum^{\Omega}_{2r}\bigotimes_{j<r}D_j$ は、糊付けした真空のテンソルの平行移動（定数 $a_{\mathrm{vac}} \in \mathbb{C}$ 倍）の、条件つきの一次結合である：台は、すべての段で $\bar\varpi x_j$ が $q$ と素な素点で整な移動の列、係数は、$(B^4)^r$ 倍すると $q$ の外で整、$Q = \emptyset$ なら係数の絶対値の和（すべての $\sigma$ で）が $B^{2r}$ 以下。
 \end{lemma}
 
 \begin{interpretation}[$\Phi_\psi$ は、真空の平行移動の、条件つきの一次結合]\label{lem:ss-adm}
-（補題~\ref{lem:ss-adm-general} を、データに当てはめた形。$r = \varrho + 1$、$\beta = \pi_M$、$\rho = n_m$ で、$B = M^{fn_m^2}$ になる。当てはめは、\lean{seesaw_identity} の証明の中で行い、Lean に、この形の宣言は無い。関係する宣言：\texttt{gluedVacuumScale\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.isAdmissibleCombination_gluedScaledVacuumTensor}）、\lean{ThetaLift.Seesaw.map_weightedCutSum_eq_of_equivariant}、\lean{QuotientGroup.card_finset_le_relIndex_of_out_mem}、\lean{UnitaryGroups.relIndex_principalLevel_le}。不変性は、別の定理 \lean{ThetaLift.Seesaw.isPairedTensorInvariant_seesawDatum_of_adaptedPairPoints}。）
-$B = M^{fn_m^2}$ と置く。数 $C_{\mathrm{vac}} \in \mathbb{C}$ があって、すべての $\psi \in \mathrm{Tm}$ について、有限個の $\mathbf{x} \in \mathrm{Tr}$ を除いて $0$ の $r : \mathrm{Tr} \to \mathbb{C}$ があって
+（補題~\ref{lem:ss-adm-general} を、データに当てはめた形。$r = \varrho + 1$、$\varpi = \pi_M$、$n = n_m$ で、$B = M^{fn_m^2}$ になる。当てはめは、\lean{seesaw_identity} の証明の中で行い、Lean に、この形の宣言は無い。関係する宣言：\texttt{gluedVacuumScale\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.isAdmissibleCombination_gluedScaledVacuumTensor}）、\lean{ThetaLift.Seesaw.map_weightedCutSum_eq_of_equivariant}、\lean{QuotientGroup.card_finset_le_relIndex_of_out_mem}、\lean{UnitaryGroups.relIndex_principalLevel_le}。不変性は、別の定理 \lean{ThetaLift.Seesaw.isPairedTensorInvariant_seesawDatum_of_adaptedPairPoints}。）
+$B = M^{fn_m^2}$ と置く。数 $a_{\mathrm{vac}} \in \mathbb{C}$ があって、すべての $\psi \in \mathrm{Tm}$ について、有限個の $\mathbf{x} \in \mathrm{Tr}$ を除いて $0$ の $b : \mathrm{Tr} \to \mathbb{C}$ があって
 \[
-  \Phi_\psi \;=\; C_{\mathrm{vac}}\sum_{\mathbf{x} \in \mathrm{Tr}}r(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
+  \Phi_\psi \;=\; a_{\mathrm{vac}}\sum_{\mathbf{x} \in \mathrm{Tr}}b(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
 \]
 で、次を満たす。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $r(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は $q_\psi$ と素な素点で整。
-\item $B^{2m}\,r(\mathbf{x})$ は、$q_\psi$ を割らない素数で整。
-\item $Q = \emptyset$ なら $\sum_{\mathbf{x}}|\sigma(r(\mathbf{x}))| \le B^{2\varrho+2}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$。
+\item $b(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は $q_\psi$ と素な素点で整。
+\item $B^{2m}\,b(\mathbf{x})$ は、$q_\psi$ を割らない素数で整。
+\item $Q = \emptyset$ なら $\sum_{\mathbf{x}}|\sigma(b(\mathbf{x}))| \le B^{2\varrho+2}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$。
 \end{enumerate}
 また、$\Phi_\psi$ は、$X_0, \dots, X_{m-1}$ のレベルの作用で不変である。
 \end{interpretation}
@@ -4599,11 +4600,11 @@ $B = M^{fn_m^2}$ と置く。数 $C_{\mathrm{vac}} \in \mathbb{C}$ があって�
 \noindent 出どころ：一つの $D(y)$（$y_k$ が $q_\psi$ の外で整）が、係数の絶対値の和 $\le 1$、分母 $B^{2m}$ で、そういう一次結合である（\texttt{gluedVacuumScale\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.Seesaw.isAdmissibleCombination_gluedScaledVacuumTensor}）。有限素点ごとの計算）。類についての和の重み $\mu_j^{-1}$ の分母は、$q_\psi$ の冪を割る（解釈~\ref{def:ss-cut} (2)(iii)）。$Q = \emptyset$ のとき、$\#\Omega_j \le B$（\texttt{card\_le\_residueMatrixCardBound}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{QuotientGroup.card_finset_le_relIndex_of_out_mem}、\lean{UnitaryGroups.relIndex_principalLevel_le}））で、$\mu_j \ge 1$ なので、和の大きさは $B^{m}$ 倍以下。不変性は、$\Omega_j$ と $\mu_j$ が、$X_j$ のレベルの作用で変わらないことによる。
 
 \begin{proof}[定理~\ref{thm:seesaw} の証明（解釈~\ref{lem:ss-pre}、\ref{lem:ss-adm} から）]
-$w = c_0\,C_{\mathrm{vac}}/B^{2m}$ と置き、$u = w^{-1}$（$w = 0$ なら $u = 1$）、$c = u^{-1}$ とする。$c$ は $\psi$ によらない。解釈~\ref{lem:ss-adm} から
+$w = c_0\,a_{\mathrm{vac}}/B^{2m}$ と置き、$u = w^{-1}$（$w = 0$ なら $u = 1$）、$c = u^{-1}$ とする。$c$ は $\psi$ によらない。解釈~\ref{lem:ss-adm} から
 \[
-  u\,c_0\,\Phi_\psi \;=\; \sum_{\mathbf{x}}B^{2m}r(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
+  u\,c_0\,\Phi_\psi \;=\; \sum_{\mathbf{x}}B^{2m}b(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
 \]
-（$w \ne 0$ のとき。$w = 0$ なら $c_0\,C_{\mathrm{vac}} = 0$ で、左辺は $0$ なので、係数をすべて $0$ に取る）。係数 $B^{2m}r(\mathbf{x})$ は、$q_\psi$ の外で整で、$Q = \emptyset$ のとき絶対値の和が $B^{2m}\cdot B^{2\varrho+2} = M^{3fmn_m^2}$ 以下。平行移動 $\mathbf{x}$ を、$Mq_\psi$ と素な素点で $0$ のものに取り替えても、糊付けした真空は変わらない（\lean{ThetaLift.Seesaw.restrictChainTranslation_spec}）。これで、$\mathbf{c} \in \mathrm{Ch}_\psi$（定義~\ref{def:composite} (5) の (a)〜(d)）が得られ、補題~\ref{lem:ss-pre} から
+（$w \ne 0$ のとき。$w = 0$ なら $c_0\,a_{\mathrm{vac}} = 0$ で、左辺は $0$ なので、係数をすべて $0$ に取る）。係数 $B^{2m}b(\mathbf{x})$ は、$q_\psi$ の外で整で、$Q = \emptyset$ のとき絶対値の和が $B^{2m}\cdot B^{2\varrho+2} = M^{3fmn_m^2}$ 以下。平行移動 $\mathbf{x}$ を、$Mq_\psi$ と素な素点で $0$ のものに取り替えても、糊付けした真空は変わらない（\lean{ThetaLift.Seesaw.restrictChainTranslation_spec}）。これで、$\mathbf{c} \in \mathrm{Ch}_\psi$（解釈~\ref{def:composite-ch} の (a)〜(d)）が得られ、解釈~\ref{lem:ss-pre} から
 \[
   \Theta_\psi(u\,\mathcal{P}\varphi) \;=\; \mathrm{res}\bigl(\theta_\psi(u\,c_0\,\Phi_\psi)\varphi\bigr) \;=\; \mathrm{L}_{\psi,\mathbf{c}}(\varphi) .\qedhere
 \]
@@ -4612,7 +4613,7 @@ $w = c_0\,C_{\mathrm{vac}}/B^{2m}$ と置き、$u = w^{-1}$（$w = 0$ なら $u 
 \begin{interpretation}[書いていて分かったこと]\label{int:ss-notes}
 \begin{itemize}[leftmargin=*,nosep]
 \item 分岐を使うのは、支えの補題~\ref{lem:ss-supp} だけである。段 1〜5 の補題は、分岐していない $\varphi$ でも成り立つ形で述べてある。分岐は、$\pi_N$ を割る素点で格子が弦に沿って分かれる場合に、$\mathcal{W}_j = 0$ となることに使う。
-\item 定数 $c$ が $\psi$ によらない仕組み：解釈~\ref{lem:ss-double} の $l$ と、解釈~\ref{lem:ss-top} の $C(l)$ が、$\psi$、$\varphi$、$y$ によらないので、周期 $\Xi_m$ が「$\xi$ だけの関数」と「$y$ の類だけの関数」の積に分かれる。解釈~\ref{lem:ss-sum} が、前者を数 $c(\alpha)$ に、後者を類についての和にする。
+\item 定数 $c$ が $\psi$ によらない仕組み：解釈~\ref{lem:ss-double} の $l$ と、解釈~\ref{lem:ss-top} の $c_{\mathrm{top}}(l)$ が、$\psi$、$\varphi$、$y$ によらないので、周期 $\Xi_m$ が「$\xi$ だけの関数」と「$y$ の類だけの関数」の積に分かれる。解釈~\ref{lem:ss-sum} が、前者を数 $c(\alpha)$ に、後者を類についての和にする。
 \item 解釈~\ref{lem:ss-pre} の $c_0$ は、$0$ かもしれない形で述べてある。定理で $c \ne 0$ になるのは、最後に正規化するとき、$0$ の場合を別に扱うからである。
 \item Lean の名前には、主張と合っていないものがある（\lean{unfoldStageOn} と \lean{unfoldStage} は、別の群の上の別の関数で、番号が一つずれている。\lean{sourceFn} は、途中の形式にも使う。\texttt{cutPoints}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{QuotientGroup.compactSubgroupCosets}） などの cut は、手順の名前）。
 \end{itemize}
@@ -4830,19 +4831,26 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 補題の証明の本文（印 \texttt{snap-20261205-2} で読んだ）は、高さの段ごとの帰納で、どの行でも $\ell_{\tau,i}(n_{j+1}) \le \ell^{\mathrm{main}}_{\tau,i} + (j + 1)\Delta + \Delta/2 = \ell^{\mathrm{main}}_{\tau,i} + \bigl(w_{j+1}(\tau) - w(\tau)\bigr)$（$w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$）を示し、データの条件 $m\Delta + \Delta/2 \le (\Delta/2)^2$ で、右辺を $\ell^{\mathrm{main}}_{\tau,i} + (\Delta/2)^2$ にする。つまり、第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$ 以下、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$ 以下、第 $k$ 行より下は $(j + 1)\Delta + \Delta/2$ 以下。正確な長さ（短い行で $\kappa_{X,\tau}(k) + j(\Delta - (t + 1))$）は、解釈~\ref{int:MI-young-count}。（同じ形の上界を述べる \lean{SchurModule.liftDiagramAt_columnStageRank_le}（第 $k$ 行より下は $m\Delta$ 以下）もあるが、直接の使い手が無く、評価の道は、上の補題である。）
 
 \begin{lemma}[塔に沿った、行の大きさの和（一般の形）]\label{lem:rows-general}
-\leanhead{\lean{ThetaLift.sum_tower_rowSizeSumAt_le}、\lean{ThetaLift.rowSizeSumAt}、\lean{ThetaLift.rowSizeSlackAt}、\lean{ThetaLift.rowSizeBoxCostAt}}{AutomorphicTheory/ThetaLift/Size/CompositeLiftSize.lean}
-$\Phi$ を有限集合、$\Phi_a \subset \Phi$、$a, k, t, m, h, \beta \in \mathbb{N}$、$w : \Phi \to \mathbb{N}$、$q \in \mathbb{R}$ とし、
+\leanhead{\lean{ThetaLift.sum_tower_rowSizeSumAt_le}、\lean{ThetaLift.rowSizeSumAt}、\lean{ThetaLift.rowSizeSlackAt}、\lean{ThetaLift.rowSizeBoxCostAt}}{AutomorphicTheory/ThetaLift/Kernels/RowSize.lean:87、AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean:34}
+$\Phi$ を有限集合、$\Phi_a \subset \Phi$、$a, k, t, m, \Delta', w_{\max} \in \mathbb{N}$、$w : \Phi \to \mathbb{N}$、$q \in \mathbb{R}$ とし、
 \[
-  1 \le q,\qquad 1 < k,\qquad k + t + 1 \le h,\qquad m\cdot2h + h \le h^2,\qquad w(\tau) \le \beta\ (\forall\,\tau),\qquad \beta + h^2 \le a
+  1 \le q,\qquad 1 < k,\qquad k + t + 1 \le \Delta',\qquad m\cdot2\Delta' + \Delta' \le \Delta'^2,\qquad w(\tau) \le w_{\max}\ (\forall\,\tau),\qquad w_{\max} + \Delta'^2 \le a
 \]
-を仮定する。$n_j$ を、$j$ 段めの階数（$k$ と $t$ から決まる）、$\kappa$ を、$k$、$t$、隙間 $2h$、重み $w$、$\Phi_a$ と $a$ から決まる列の数、$S_j$ を、$j$ 段めの行の大きさの和（階数 $n_j$、$n_{j+1}$ と $\kappa$、一行の大きさ $s_q$ から決まる）とする。このとき
+を仮定する。次のように置く。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 段の階数：$n_j = k + j(t + 1)$。
+\item 列の数 $\kappa_\tau(h')$（$\tau \in \Phi$、高さ $h' \in \mathbb{N}$）：$\kappa_\tau(1) = a$（$\tau \in \Phi_a$）、$0$（$\tau \notin \Phi_a$）。$\kappa_\tau(k) = w(\tau) + 3\Delta' - \lfloor(k + t + 1)/2\rfloor$。$h' = k + j(t + 1)$（$j \ge 1$）では $\kappa_\tau(h') = 2\Delta' - (t + 1)$。ほかの高さでは $0$。（自然数の引き算で、負になるときは $0$。）
+\item 一行の大きさ：$s_q(\ell) = \log\ell! + \ell\log q$。
+\item $j$ 段めの行の大きさの和：$S_j = \sum_{\tau \in \Phi}\sum_{i < n_j}s_q\bigl(\ell_{\tau,i}\bigr)$、$\ell_{\tau,i} = \sum_{i < h' < n_{j+1}}\kappa_\tau(h')$。
+\end{enumerate}
+このとき
 \[
-  \sum_{j<m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_q(a) + k\sum_{\tau \in \Phi}s_q(w(\tau))\Bigr) \;+\; m\cdot\#\Phi\cdot\bigl(\log(2a + 1) + \log q\bigr)\bigl(\beta + n_m\,h^2\bigr) .
+  \sum_{j<m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_q(a) + k\sum_{\tau \in \Phi}s_q(w(\tau))\Bigr) \;+\; m\cdot\#\Phi\cdot\bigl(\log(2a + 1) + \log q\bigr)\bigl(w_{\max} + n_m\,\Delta'^2\bigr) .
 \]
 \end{lemma}
 
 \begin{interpretation}[図形の大きさの勘定]\label{sub:thm:rows}
-（補題~\ref{lem:rows-general} を、$w$ を重さ、$q = M/\Omega$、$h = \Delta/2$、$\beta = b + \lfloor a/x_1\rfloor$ で使った形。右辺の第二項（slack）が $\tfrac12 fa(\log b)^3$ 以下であることは、データの大きさの比べで、合成持ち上げの誤差のファイルの中の、名前を外に出さない補題である。当てはめは、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le} の使い手の証明の中で行う。）
+（補題~\ref{lem:rows-general} を、$w$ を重さ、$q = M/\Omega$、$\Delta' = \Delta/2$、$w_{\max} = b + \lfloor a/x_1\rfloor$ で使った形。右辺の第二項（slack）が $\tfrac12 fa(\log b)^3$ 以下であることは、データの大きさの比べで、合成持ち上げの誤差のファイルの中の、名前を外に出さない補題である。当てはめは、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le} の使い手の証明の中で行う。）
 
 $c_{\mathrm{box}} = \log(2a + 1) + \log(M/\Omega)$、$\mathrm{slack} = m\cdot f\cdot c_{\mathrm{box}}\cdot\bigl(b + \lfloor a/x_1\rfloor + n_m(\Delta/2)^2\bigr)$ と置く。
 \[
@@ -4921,9 +4929,9 @@ $(k_j)_j$ を核の列（レベル $K_j$）、$m \in \mathbb{N}$、$\Psi$ を、
 
 \begin{theorem}[上界を、指数の形に]\label{thm:goalA-general}
 \leanhead{\lean{ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp}、\lean{ThetaLift.chainCombinationLogError}}{AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:118}
-$v$ が、$\bigl(\sigma, N, m, \Psi, (e^{J_j})_j, \sqrt{e^{B}}\bigr)$ の上界を持ち、$N > 0$、$\sum_t|\sigma(\Psi(t))| \le e^{C}$ なら
+$(\mathrm{jet}_j)_j$ を実数の列、$B, C \in \mathbb{R}$ とする。$v$ が、$\bigl(\sigma, N, m, \Psi, (e^{\mathrm{jet}_j})_j, \sqrt{e^{B}}\bigr)$ の上界を持ち、$N > 0$、$\sum_t|\sigma(\Psi(t))| \le e^{C}$ なら
 \[
-  \|\sigma(v)\|^2 \;\le\; \exp\Bigl(B + 2\bigl(\log N + C + \sum_{j<m}J_j\bigr)\Bigr) .
+  \|\sigma(v)\|^2 \;\le\; \exp\Bigl(B + 2\bigl(\log N + C + \sum_{j<m}\mathrm{jet}_j\bigr)\Bigr) .
 \]
 \end{theorem}
 
@@ -5094,8 +5102,8 @@ $E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ �
 \end{proof}
 
 \begin{theorem}[中心の差分の積の像は、整で短い形式で張られる（一般の形）]\label{thm:span-general}
-\leanhead{\lean{AutomorphicForm.span_isShort_centralDifferenceProduct_range_eq_top}、\lean{AutomorphicForm.IsIntegralAndWeylNormSqLe}、\lean{AutomorphicForm.centralDifferenceProduct}、\lean{AutomorphicForm.shortBasisConst}}{AutomorphicTheory/AutomorphicForm}
-$n$ を空でない有限集合、$K$ をレベルで、類の代表の固定群が自明なもの、$S$ を有限集合、$s \in S$ ごとに、ノルム $1$ のイデール $z_s$ で、そのスカラーが標準のレベルに入るものを取る。$N, M \in \mathbb{N}$、$N \ne 0$、$N$ は $E$ の共役差積に入り、$\#n\cdot f + \mathrm{boxes}(\kappa, \#n) \le M$ とする。$B \in \mathbb{R}$ が $4^{\#S}\cdot c_E(n, N)^{6M} \le B$ を満たすなら、差分の作用素の積 $\prod_{s \in S}(1 - z_s)$ の像は、整で、すべての共役でノルムの二乗が $B$ 以下の形式で、張られる。$c_E(n, N)$ は、短い基底の定数（\lean{AutomorphicForm.shortBasisConst}）。
+\leanhead{\lean{AutomorphicForm.span_isShort_centralDifferenceProduct_range_eq_top}、\lean{AutomorphicForm.IsIntegralAndWeylNormSqLe}、\lean{AutomorphicForm.centralDifferenceProduct}、\lean{UnitaryGroups.Space.shortBasisConst}}{AutomorphicTheory/AutomorphicForm}
+$n$ を空でない有限集合、$K$ をレベルで、類の代表の固定群が自明なもの、$S$ を有限集合、$s \in S$ ごとに、ノルム $1$ のイデール $z_s$ で、そのスカラーが標準のレベルに入るものを取る。$N_0, M_0 \in \mathbb{N}$、$N_0 \ne 0$、$N_0$ は $E$ の共役差積に入り、$\#n\cdot f + \mathrm{boxes}(\kappa, \#n) \le M_0$ とする。$B \in \mathbb{R}$ が $4^{\#S}\cdot c_E(n, N_0)^{6M_0} \le B$ を満たすなら、差分の作用素の積 $\prod_{s \in S}(1 - z_s)$ の像は、整で、すべての共役でノルムの二乗が $B$ 以下の形式で、張られる。$c_E(n, N_0)$ は、短い基底の定数（\lean{UnitaryGroups.Space.shortBasisConst}）。
 \end{theorem}
 
 \begin{interpretation}[値が小さい形式が張る]\label{thm:span}
@@ -5144,15 +5152,15 @@ $E_{\mathrm{comp}}$ の四つの項：$\mathrm{slack}$ は、余りの箱（解�
 
 \begin{lemma}[スカラー倍した整数行列の像の、共役のノルム（一般の形）]\label{lem:restrict-general}
 \leanhead{\lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}、\lean{SchurModule.sum_branchingWeightSumDiff_eq}}{AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean:42}
-$\sigma$ を $\mathbb{C}$ の自己準同型、$z \in E$、$N \in \mathbb{N}$、$N \ne 0$、$z\bar{z} = N$、$(\beta_\tau)_\tau$ を整数の族、$\mathsf{B}$ を、二つのワイル加群の間の整数成分の行列、$L \in \mathbb{R}$ とし、すべての $\xi$ で $\|\mathsf{B}\xi\|^2 \le e^{L}\|\xi\|^2$ とする。このとき、すべての $\xi$ で
+$\sigma$ を $\mathbb{C}$ の自己準同型、$\pi \in E$、$N \in \mathbb{N}$、$N \ne 0$、$\pi\bar{\pi} = N$、$(n_\tau)_\tau$ を整数の族、$\mathsf{B}$ を、二つのワイル加群の間の整数成分の行列、$L \in \mathbb{R}$ とし、すべての $\xi$ で $\|\mathsf{B}\xi\|^2 \le e^{L}\|\xi\|^2$ とする。このとき、すべての $\xi$ で
 \[
-  \Bigl\|\sigma\Bigl(\prod_\tau\tau(\bar{z})^{-\beta_\tau}\cdot\mathsf{B}\,\xi\Bigr)\Bigr\|^2 \;\le\; \exp\Bigl(L - \Bigl(\sum_\tau\beta_\tau\Bigr)\log N\Bigr)\cdot\|\sigma(\xi)\|^2 .
+  \Bigl\|\sigma\Bigl(\prod_\tau\tau(\bar{\pi})^{-n_\tau}\cdot\mathsf{B}\,\xi\Bigr)\Bigr\|^2 \;\le\; \exp\Bigl(L - \Bigl(\sum_\tau n_\tau\Bigr)\log N\Bigr)\cdot\|\sigma(\xi)\|^2 .
 \]
-指数の和について：$\Phi_a \subset \Phi$、$a, m, h, n \in \mathbb{N}$ と、列と行の重みについて、各 $\tau$ で、分岐の重みの和の差が $\mathbf{1}_{\tau \in \Phi_a}\,a - m\,h$ に等しければ、その $\tau$ についての和は $\#\Phi_a\cdot a - \#\Phi\cdot m\,h$。
+指数の和について：$\Phi_a \subset \Phi$、$a, m, \Delta' \in \mathbb{N}$ と、列と行の重みについて、各 $\tau$ で、分岐の重みの和の差が $\mathbf{1}_{\tau \in \Phi_a}\,a - m\,\Delta'$ に等しければ、その $\tau$ についての和は $\#\Phi_a\cdot a - \#\Phi\cdot m\,\Delta'$。
 \end{lemma}
 
 \begin{interpretation}[制限の大きさ]\label{sub:thm:restrict}
-（補題~\ref{lem:restrict-general} を、$z = \pi_N$、$N = p_N$、$\beta_\tau = n_\tau$、$\mathsf{B}$ を分岐の行列、$\xi = F(\mathrm{diag}(h, 1))$ で使った形。$\mathrm{res}\,F$（\lean{AdmissibleData.restrictToY}）についての、この形の宣言は、いまの Lean に無い。）
+（補題~\ref{lem:restrict-general} を、$\pi = \pi_N$、$N = p_N$、$(n_\tau)$ をデータの $(n_\tau)$、$\mathsf{B}$ を分岐の行列、$\xi = F(\mathrm{diag}(h, 1))$ で使った形。$\mathrm{res}\,F$（\lean{AdmissibleData.restrictToY}）についての、この形の宣言は、いまの Lean に無い。）
 
 $F \in \mathcal{A}(X_m)$、$h \in G(Y_m)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
@@ -5173,23 +5181,24 @@ $Y_m$ の重さには、$X_m$ の高さ $1$ の列が残らない：長い行は
 （等式）。主不等式の左辺の $-m\cdot\mathrm{rem}$ は、ここから出る。
 
 \begin{theorem}[糊付けした鎖の、制限した値の大きさ（一般の形）]\label{thm:goal2-general}
-\leanhead{\lean{ThetaLift.Seesaw.weylNormSq_restrictedGluedChain_le}、\lean{ThetaLift.chainCombinationLogError}、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}}{AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincareNorm.lean:89、AutomorphicTheory/ThetaLift/Size/CompositeLiftSize.lean:37}
-$(k_j)_j$ を核の列（レベル $K_j$、類の代表の固定群は自明）、$N$ を素数、$S$ を、$N$ の上の、分解するレベルの素点の集合、組の数 $r'$ と長さ $\ell = 2r'$、$\Psi$ を係数とする。次を仮定する。
+\leanhead{\lean{ThetaLift.Seesaw.weylNormSq_restrictedGluedChain_le}、\lean{ThetaLift.chainCombinationLogError}、\lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}}{AutomorphicTheory/AutomorphicForm/Spaces/ProjectedPoincareNorm.lean:92、AutomorphicTheory/ThetaLift/Size/CompositeLiftSize.lean:37}
+$(k_j)_j$ を核の列（レベル $K_j$、類の代表の固定群は自明）、$N$ を素数、$S$ を、$N$ の上の、分解するレベルの素点の集合、$r' \in \mathbb{N}$ を組の数、$\ell = 2r'$ を長さ、$q, M, n \in \mathbb{N}$、$\mathsf{d}$ を $E$ の有限アデール、$\Psi$ を、平行移動の列の上の、有限個を除いて $0$ の係数とする。次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\Psi$ は、条件つきの係数（定義~\ref{def:admissible-coeffs} (1)。上界 $\beta_0 > 0$、条件 $P$ は成り立つ）で、糊付けしたテンソルは、二本ずつの組で不変。
+\item $M$ は、$N$ の上のどの素点にも入らず、$N$ と $q$ は互いに素。$i < r'$ で、$2i + 1$ 段めの階数は $n$ 以下。
+\item $\Psi$ は、条件つきの係数（定義~\ref{def:admissible-coeffs} (1)）：台 $A$ は、$(q, \mathsf{d})$ の重みつきの平行移動の列（\lean{weightedChainTranslations}）で、$Mq$ を割る素点の外で $0$ のもの、$n$ と $\delta$ に当たる数は $q$ と $1$、上界は $b_0 > 0$、条件 $P$ は成り立つ。糊付けしたテンソルは、二本ずつの組で不変（同 (3)）。
 \item $\sigma \in \mathrm{Aut}\,\mathbb{C}$ と、実数の列 $(\mathrm{jet}_j)$、$(\mathrm{row}_j)$ について、$j < \ell$ で、移動した真空の核の行列は、$\sigma$ について、ノルムを高々 $e^{\mathrm{jet}_j}$ 倍にする。
 \item $\varphi$ はレベル $K_0$ の形式で、$\|\sigma(\varphi(g))\|^2 \le e^{B}$（$\forall\,g$）。
-\item $z \in E$、$z\bar{z} = N$、整数の族 $(\beta_\tau)$、整数行列 $\mathsf{B}$ と $L$ は、補題~\ref{lem:restrict-general} のとおり。
+\item $\pi \in E$、$\pi\bar{\pi} = N$、整数の族 $(n_\tau)$、整数行列 $\mathsf{B}$ と $L$ は、補題~\ref{lem:restrict-general} のとおり。
 \end{enumerate}
-$v$ を、糊付けしたテンソルによる、$\varphi$ の持ち上げとし、$C = \beta_0\cdot N^{\#S\cdot\rho\cdot r'}$（$\rho$ は階数の上界）と置く。このとき、点の列 $g$ について
+$v$ を、糊付けしたテンソルによる、$\varphi$ の持ち上げとし、$b_1 = b_0\cdot N^{\#S\cdot n\cdot r'}$ と置く。このとき、すべての点の列 $g = (g_j)_j$（$g_j$ は $j$ 段めの群の有限アデールの点）について
 \[
-  \Bigl\|\sigma\Bigl(\prod_\tau\tau(\bar{z})^{-\beta_\tau}\cdot\mathsf{B}\,v(g_\ell)\Bigr)\Bigr\|^2 \;\le\; \exp\Bigl(B + \sum_{j<\ell}\mathrm{row}_j + E_{\mathrm{chain}}(\log C) + L - \Bigl(\sum_\tau\beta_\tau\Bigr)\log N\Bigr),
+  \Bigl\|\sigma\Bigl(\prod_\tau\tau(\bar{\pi})^{-n_\tau}\cdot\mathsf{B}\,v(g_\ell)\Bigr)\Bigr\|^2 \;\le\; \exp\Bigl(B + \sum_{j<\ell}\mathrm{row}_j + E_{\mathrm{chain}}(\log b_1) + L - \Bigl(\sum_\tau n_\tau\Bigr)\log N\Bigr),
 \]
-$E_{\mathrm{chain}}(\log C) = 2\bigl(\sum_{j<\ell}\log\#\mathrm{Cl}_j + \log C + \sum_{j<\ell}(\mathrm{jet}_j - \mathrm{row}_j/2)\bigr)$。
+$E_{\mathrm{chain}}(\log b_1) = 2\bigl(\sum_{j<\ell}\log\#\mathrm{Cl}_j + \log b_1 + \sum_{j<\ell}(\mathrm{jet}_j - \mathrm{row}_j/2)\bigr)$。
 \end{theorem}
 
 \begin{interpretation}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
-（定理~\ref{thm:goal2-general} を、上の列のデータで使い、指数を、別の一般の補題 \lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}（$\sum_j\mathrm{row}_j - \sum_\tau\beta_\tau\log N$ を、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ と誤差で抑える）でまとめた形。合成は、定理~\ref{thm:glued-size}（\lean{AdmissibleData.exists_untwistedCompositeLift_with_shortNormSqBound}）の証明の中で行う。下の形（$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$ を与えて、$C$ を自由に取る形）の宣言は、いまの Lean に無い。）
+（定理~\ref{thm:goal2-general} を、上の列のデータで使い、指数を、別の一般の補題 \lean{ThetaLift.sum_rowSize_sub_branchingWeightSumDiff_mul_log_le}（$\sum_j\mathrm{row}_j - \sum_\tau n_\tau\log N$ を、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ と誤差で抑える）でまとめた形。合成は、定理~\ref{thm:glued-size}（\lean{AdmissibleData.exists_untwistedCompositeLift_with_shortNormSqBound}）の証明の中で行う。下の形（$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$ を与えて、$C$ を自由に取る形）の宣言は、いまの Lean に無い。）
 
 $C \in \mathbb{R}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \begin{align*}
@@ -5229,8 +5238,9 @@ $(g_0, t_0)$ についてのシーソーのスケール $c$ を取る（定理~\
   \;\le\; \exp\Bigl(B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_{\mathrm{comp}}\Bigr)\quad(\forall\,h \in G(Y_m)) .
 \]
 \end{enumerate}
-右辺の指数は、Lean では、一つの名前の量（\lean{AdmissibleData.shortRestrictedCompositeLiftLogNormSqBound}。引数は $B$）である。
 \end{theorem}
+\noindent 注意：(2) の右辺の指数は、Lean では、一つの名前の量（\lean{AdmissibleData.shortRestrictedCompositeLiftLogNormSqBound}。引数は $B$）である。
+
 
 \begin{interpretation}[合成持ち上げの大きさ（係数を仮定に取る形）]\label{sub:thm:glued}
 定理~\ref{thm:glued-size} の (2) は、シーソーが出す係数に限らず、許される係数すべてについて成り立つ形で、証明される：$\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ について、$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
@@ -5295,19 +5305,19 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 Lean の証明は、二つの宣言に分かれている（ノルムの含意、定理）。順に書く。
 
 \begin{theorem}[シーソーの等式から、射影した値の、類についての二乗和（一般の形）]\label{thm:normimp-general}
-\leanhead{\lean{ThetaLift.classSum_weylNormSq_projected_le_of_seesaw}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences}}{AutomorphicTheory/AutomorphicForm/Spaces}
-$K$ をレベル、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathrm{low}$ を、ベクトル空間 $F$ から代数的な形式への線形写像、$T$ を有限集合、$t \in T$ ごとに、係数 $a_t \in \mathbb{C}$ と、点の移動 $\lambda_t$ を取り、
+\leanhead{\lean{ThetaLift.classSum_weylNormSq_projected_le_of_seesaw}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences}}{AutomorphicTheory/ThetaLift/Chains/ProjectedChainNorm.lean:33、AutomorphicTheory/ThetaLift/Chains/ProjectedLiftSpanning.lean:35}
+$K$ をレベル、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathrm{low}$ を、ベクトル空間 $F$ から代数的な形式への線形写像、$I$ を有限集合、$i \in I$ ごとに、係数 $a_i \in \mathbb{C}$ と、点の移動 $\lambda_i$（有限アデールの群から、それ自身への写像）を取り、
 \[
-  \mathrm{proj}(z)(g) \;=\; \sum_{t \in T}a_t\cdot\mathrm{low}(z)\bigl(\lambda_t(g)\bigr)
+  \mathrm{proj}(z)(g) \;=\; \sum_{i \in I}a_i\cdot\mathrm{low}(z)\bigl(\lambda_i(g)\bigr)
 \]
-とする。$z \in F$、$c \in \mathbb{C}^\times$、形式 $\psi$ について、$\mathrm{low}(z) = c\cdot\psi$ で、$\|\sigma(\psi(g))\|^2 \le B$（$\forall\,g$。$B \ge 0$）なら
+とする。$z \in F$、$c \in \mathbb{C}^\times$、代数的な形式 $\eta$ について、$\mathrm{low}(z) = c\cdot\eta$ で、$\|\sigma(\eta(g))\|^2 \le B$（$\forall\,g$。$B \ge 0$）なら
 \[
-  \sum_{g \in \mathrm{Cl}(K)}\bigl\|\sigma\bigl(\mathrm{proj}(c^{-1}z)(g)\bigr)\bigr\|^2 \;\le\; \#\mathrm{Cl}(K)\cdot\Bigl(\sum_{t \in T}|\sigma(a_t)|\Bigr)^2\cdot B .
+  \sum_{g \in \mathrm{Cl}(K)}\bigl\|\sigma\bigl(\mathrm{proj}(c^{-1}z)(g)\bigr)\bigr\|^2 \;\le\; \#\mathrm{Cl}(K)\cdot\Bigl(\sum_{i \in I}|\sigma(a_i)|\Bigr)^2\cdot B .
 \]
 \end{theorem}
 
 \begin{interpretation}[ノルムの含意：値が小さければ、持ち上げは短い]\label{lem:normimp}
-（定理~\ref{thm:normimp-general} を、$\mathrm{low} = \Theta_1$、$\mathrm{proj}$ を $\tilde{e}_0 s$ を掛ける写像、$z = \mathcal{P}\varphi$、$\psi = \mathrm{L}_{1,\Psi}(\varphi)$ で使った形。右辺の、類の数と係数の和の二乗の積が、$K_{\mathrm{cl}}$（\lean{AdmissibleData.projectedPoincareClassFactor}）以下で、全体の指数が \lean{AdmissibleData.shortProjectedLiftLogNormSqBound} になる。$\varphi$ ごとの含意の形の宣言は、いまの Lean に無い。定理 A(a) の段の定理 \lean{AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le} の結論の中に、張る元についての条件として現れる。）
+（定理~\ref{thm:normimp-general} を、$\mathrm{low} = \Theta_1$、$\mathrm{proj}$ を $\tilde{e}_0 s$ を掛ける写像、$z = \mathcal{P}\varphi$、$\eta = \mathrm{L}_{1,\Psi}(\varphi)$ で使った形。右辺の、類の数と係数の和の二乗の積が、$K_{\mathrm{cl}}$（\lean{AdmissibleData.projectedPoincareClassFactor}）以下で、全体の指数が \lean{AdmissibleData.shortProjectedLiftLogNormSqBound} になる。$\varphi$ ごとの含意の形の宣言は、いまの Lean に無い。定理 A(a) の段の定理 \lean{AdmissibleData.span_integral_at_primes_with_short_projected_normSq_le} の結論の中に、張る元についての条件として現れる。）
 
 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
@@ -5397,9 +5407,9 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$V$ �
 \]
 （$e$ は、列の選び方。単射でない $e$ の行列式は $0$）。
 \item \textbf{すべての大きさの小行列式のノルムの最大}：$N^{\mathrm{all}}_\iota(c; x)$ を、座標 $c$ の前に、単位行列の $\#I$ 列を足した行列についての $N_\iota$ とする（部分族の小行列式が、すべて入る。空の小行列式の $1$ も入るので、$N^{\mathrm{all}}_\iota \ge 1$）。
-\item $M \subset V$ を $\mathcal{O}_\iota$ 部分加群とする。\textbf{$M$ の、余長のノルム}：
+\item $\mathsf{M} \subset V$ を $\mathcal{O}_\iota$ 部分加群とする。\textbf{$\mathsf{M}$ の、余長のノルム}：
 \[
-  \mathrm{coN}_\iota(c; M) \;=\; \sup_{n \in \mathbb{N},\ x \in M^n}N_\iota(c; x) \;\in\; [0, \infty] .
+  \mathrm{coN}_\iota(c; \mathsf{M}) \;=\; \sup_{n \in \mathbb{N},\ x \in \mathsf{M}^n}N_\iota(c; x) \;\in\; [0, \infty] .
 \]
 \end{enumerate}
 \end{definition}
@@ -5419,11 +5429,11 @@ Lean の (2)、(3) は、体 $F$、ノルム付きの体 $K$、環準同型 $F \
 
 \begin{theorem}[A(b)：整な形式の像の、ひねりごとの指数]\label{thm:Abp}
 \leanhead{\lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}、\lean{ProductFormula.primeSourceColength}、\lean{ProductFormula.coordinateMinorNorm}}{MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean:290}
-$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。$c$ を、$(g, t_0)$ についてのシーソーのスケール（定義~\ref{def:css}）とし、目標への写像 $s\mathfrak{p}$ を、$g$、$t_0$、$c$ から作る。$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とし、すべての素数 $p$、$\iota$、$i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ があって $y_i = s\mathfrak{p}\,\varphi$ とする。このとき、$\iota$ ごとの数 $\kappa_\iota \in [0, \infty]$ と、$\psi \in \mathrm{Tw}^{(m)}$ と素数 $p$ ごとの、$\mathcal{A}(Y_m)_\psi$ の座標 $c_{\psi,p}$ があって、
+$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。$c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t_0)$ についてのシーソーのスケール（定義~\ref{def:css}）とし、目標への写像 $s\mathfrak{p}$ を、$g$、$t_0$、$c_{\mathrm{ss}}$ から作る。$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とし、すべての素数 $p$、$\iota$、$i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ があって $y_i = s\mathfrak{p}\,\varphi$ とする。このとき、$\iota$ ごとの数 $\kappa_\iota \in [0, \infty]$ と、$\psi \in \mathrm{Tw}^{(m)}$ と素数 $p$ ごとの、$\mathcal{A}(Y_m)_\psi$ の座標 $c_{\psi,p}$ があって、
 \[
   \ell_p \;:=\; \log_p\Bigl(\sup_{\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p}\kappa_\iota\Bigr)
 \]
-と置くと
+と置くと（上限が $0$ か $\infty$ のときは、$\ell_p = 0$ とする。Lean は、上限の \texttt{toReal} の対数を取る）
 \begin{enumerate}[label=(\arabic*),nosep]
 \item すべての素数 $p$ で $\ell_p \le \mathrm{err}_p\cdot\dim_{\mathbb{C}}\mathcal{A}_X$。
 \item すべての $\iota$ と、$p \nmid q_\psi$ の $\psi \in \mathrm{Tw}^{(m)}$ で
@@ -5530,7 +5540,7 @@ $S$ を $X_j$（$0 \le j \le m$）か $Y_m$、$G_S$ をそのユニタリ群の�
 \end{interpretation}
 
 \begin{definition}[損失、衝突の和]\label{def:collision}
-\leanhead{\lean{collisionSum}、\lean{Data.collisionSum}}{AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean:42、AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean:50}
+\leanhead{\lean{collisionSum}、\lean{ThetaFunction.collisionSum}}{AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean:42、AutomorphicTheory/ThetaFunction/CM/FormalGroup/PrimeGains.lean:50}
 $p$ を素数とする。$v_p$、$I_p$、$\epsilon_p$ は定義~\ref{def:primenumbers} のもの、$u(\nu) \in \Phi$ は、整数 $\nu$ の定める無限素点（$\Phi$ は群 $(\mathbb{Z}/q_1)^\times$ と同一視する）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item （Lean に、一律の損の定義 \textsf{Data.loss}（$f(\log b)^2\frac{a}{p}\epsilon_p$）が残っているが、$\mathrm{err}_p$ は、これを使わない。使う所が残っているかは、見ていない。）
@@ -5559,17 +5569,17 @@ $\mathcal{S}_j$ の、和で閉じた部分集合である（ゲージが超距�
 
 \begin{theorem}[反復持ち上げの割り切れ方（一般の形）]\label{thm:gaugechain-general}
 \leanhead{\lean{ThetaLift.gaugeLe_weightedChainSum}、\lean{ThetaLift.IsJointlyInvariant.map_commuting}、\lean{ThetaLift.Kernel.raises}}{AutomorphicTheory/ThetaLift/Chains/ChainGauge.lean:39、AutomorphicTheory/ThetaLift/Chains/EndomorphismTransport.lean:46}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(k_j)_j$ を核の列（レベル $K_j$）、$m \in \mathbb{N}$、$\Psi$ を係数、$\Phi_{x,j}$ をシュワルツ関数とし、次を仮定する。
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(k_j)_j$ を核の列（レベル $K_j$）、$m \in \mathbb{N}$、$O$ を添字の集合、$\Psi : O \to \mathbb{C}$ を、有限個を除いて $0$ の係数、$\Phi_{o,j} \in \mathcal{S}_j$（$o \in O$）をシュワルツ関数とし、次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $j < m$ で、$K_j$ の類の代表の固定群は自明。
-\item $(\mathrm{supp}\,\Psi,\ \Psi(x)\cdot\mathrm{id},\ \Phi)$ は、$m$ 段まで、合わせて不変。
-\item $\Psi(x) \ne 0$ なら $|\iota(\Psi(x))|_p \le 1$。
-\item 点の列 $(d_j)_j$ と実数の列 $(r_j)_j$ について、$\Psi(x) \ne 0$、$j < m$ で、$\Phi_{x,j}$ の核の行列は、$d_j$ でのゲージが $1$ 以下の形式を、$d_{j+1}$ でのゲージが $p^{r_j}$ 以下の形式に送る。
-\item $\varphi$ は、レベル $K_0$ の形式で、$d_0$ でのゲージが $1$ 以下。
+\item $(\mathrm{supp}\,\Psi,\ \Psi(o)\cdot\mathrm{id},\ \Phi)$ は、$m$ 段まで、合わせて不変。
+\item $\Psi(o) \ne 0$ なら $|\iota(\Psi(o))|_p \le 1$。
+\item 点の列 $(g_j)_j$（$g_j$ は、$j$ 段めの群の有限アデールの点）と実数の列 $(r_j)_j$ について、$\Psi(o) \ne 0$、$j < m$ で、$\Phi_{o,j}$ の核の行列は、$g_j$ でのゲージが $1$ 以下のベクトルを、$g_{j+1}$ でのゲージが $p^{r_j}$ 以下のベクトルに送る。
+\item $\varphi$ は、レベル $K_0$ の形式で、$g_0$ でのゲージが $1$ 以下。
 \end{enumerate}
-このとき、$\sum_x\Psi(x)\,\theta_{m-1}(\Phi_{x,m-1})\circ\cdots\circ\theta_0(\Phi_{x,0})\,\varphi$ の、$d_m$ でのゲージは、$p^{\sum_{j<m}r_j}$ 以下である。
+このとき、$\sum_{o}\Psi(o)\,\theta_{m-1}(\Phi_{o,m-1})\circ\cdots\circ\theta_0(\Phi_{o,0})\,\varphi$ の、$g_m$ でのゲージは、$p^{\sum_{j<m}r_j}$ 以下である。
 
-不変性の移し方：(2) が成り立ち、段ごとの線形写像 $t_j : \mathcal{S}_j \to \mathcal{S}_j$ が、$\Psi(x) \ne 0$ のすべての $x$ で、レベルの作用と可換（$\omega(a, b)\,t_j\Phi_{x,j} = t_j\,\omega(a, b)\Phi_{x,j}$）なら、$(\mathrm{supp}\,\Psi,\ \Psi(x)\cdot\mathrm{id},\ t_j\Phi_{x,j})$ も、合わせて不変である。
+不変性の移し方：(2) が成り立ち、段ごとの線形写像 $u_j : \mathcal{S}_j \to \mathcal{S}_j$ が、$\Psi(o) \ne 0$ のすべての $o$ で、レベルの作用と可換（$\omega(a, b)\,u_j\Phi_{o,j} = u_j\,\omega(a, b)\Phi_{o,j}$）なら、$(\mathrm{supp}\,\Psi,\ \Psi(o)\cdot\mathrm{id},\ u_j\Phi_{o,j})$ も、合わせて不変である。
 \end{theorem}
 
 \begin{interpretation}[サブゴール：反復持ち上げの割り切れ方]\label{thm:gaugechain}
@@ -5623,7 +5633,7 @@ $p \ne p_N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\
 定理 A(b) の評価は、素数ごとに行い、素数の種類で、議論と数が違う。種類を、先に並べる。
 
 \begin{definition}[素数の種類（上界の側）]\label{def:Ab-kinds}
-\leanhead{\lean{AdmissibleData.IsSmallNonsplit}、\lean{mem_smallNonsplitPrimes_iff_isSmallNonsplit}、\lean{Data.IsPlusMinusOneModLifts}、\lean{AdmissibleData.o₀}、\lean{AdmissibleData.IsExceptional}、\lean{AdmissibleData.gain}、\lean{ordinaryPrimeLoss}、\lean{AdmissibleData.exceptionalPrimeLoss}、\lean{AdmissibleData.levelPrimeLoss}、\lean{AdmissibleData.allowedLoss}}{New/NumberTheory/PrimeSums/PrimeLossBounds.lean:254、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:313、AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeLossBounds.lean:238、MainProof/Data/PrimeLossBounds.lean:71、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:287、MainProof/Data/PrimeLossBounds.lean:52、AutomorphicTheory/ThetaLift/Divisibility/PrimeLossTotals.lean:102、MainProof/Data/PrimeLosses.lean:151、MainProof/Data/LevelPrimeLiftLoss.lean:54、MainProof/Data/PrimeSumsDivisibility.lean:92}
+\leanhead{\lean{AdmissibleData.IsSmallNonsplit}、\lean{mem_smallNonsplitPrimes_iff_isSmallNonsplit}、\lean{ThetaFunction.IsPlusMinusOneModLifts}、\lean{AdmissibleData.o₀}、\lean{AdmissibleData.IsExceptional}、\lean{AdmissibleData.gain}、\lean{ordinaryPrimeLoss}、\lean{AdmissibleData.exceptionalPrimeLoss}、\lean{AdmissibleData.levelPrimeLoss}、\lean{AdmissibleData.allowedLoss}}{New/NumberTheory/PrimeSums/PrimeLossBounds.lean:254、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:313、AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeLossBounds.lean:238、MainProof/Data/PrimeLossBounds.lean:71、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:287、MainProof/Data/PrimeLossBounds.lean:52、AutomorphicTheory/ThetaLift/Divisibility/PrimeLossTotals.lean:102、MainProof/Data/PrimeLosses.lean:151、MainProof/Data/LevelPrimeLiftLoss.lean:54、MainProof/Data/PrimeSumsDivisibility.lean:92}
 素数 $p$ について：
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{小さい非分裂}：$p < x_1$ かつ $\chi_K(p) \ne 1$。その全体が $\mathcal{P}_{\mathrm{ns}}$。
@@ -5639,7 +5649,7 @@ $p \ne p_N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\
 \]
 $s_p(y, \sigma) = v_p\sum_{e \in I_p}\bigl(y/p^e - \kappa(-p^e\sigma)\bigr)_+$ は、素数の和の、$p$ での項。損の部品は：
 \begin{itemize}[leftmargin=*,nosep]
-\item $\mathrm{cl}_p = m\cdot\mathrm{coll}_p(\emptyset)$：衝突の損（定義~\ref{def:collision}。$m$ 倍の \lean{Data.collisionSum}。前の名前 \texttt{collisionLoss} は、印 \texttt{snap-20261205-3} で消えた）。
+\item $\mathrm{cl}_p = m\cdot\mathrm{coll}_p(\emptyset)$：衝突の損（定義~\ref{def:collision}。$m$ 倍の \lean{ThetaFunction.collisionSum}。前の名前 \texttt{collisionLoss} は、印 \texttt{snap-20261205-3} で消えた）。
 \item $\mathrm{dg}_p = \sum_{j<m}\mathrm{dg}_{p,j}(\emptyset)$：図形の比べの損（\texttt{chainDiagramLoss}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaFunction.diagramComparisonLossSum}）。一段ぶん $\mathrm{dg}_{p,j}(S)$ は \texttt{liftDiagramLoss}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaFunction.diagramComparisonLoss}）。$p = d$ では、指数 $0$ での重なりを含む。中身の式は、一般の定義 \lean{diagramComparisonLoss} にあり、ここには書き下していない）。
 \item $\mathrm{mk}_{p,\iota} = \max(0, \mathrm{nb}(\Lambda)) + \mathrm{mc}(\Lambda)$、$\Lambda$ は $\iota$ での印（\lean{fullMark}）：印の付いた加群の損（\lean{fullMarkLoss}）。$\mathrm{nb}$ は、移しと低い列の指数から、消した $a$ の素点で戻る分を引いたもの（\lean{markedNeighborLoss}）、$\mathrm{mc}(\Lambda) = m\sum_{\mathfrak{l} \in \Lambda}\bigl(12A_{\mathfrak{l}}/(mp) + j_p/(m^2f)\bigr)$ は、次元あたりの余長の指数（\lean{markedColengthLoss}。$j_p = \lceil 2mfa/p\rceil$）。
 \item $W_{i,\iota}$：二本の持ち上げの組 $i$ の、重さの和（\lean{gluedPairLiftWeightSum}。解釈~\ref{int:MI-pNflow}）。第二項は、直接の持ち上げのフーリエ変換の分母（\lean{directLiftExponentSum}）。
@@ -5649,7 +5659,7 @@ $\sup_\iota$ を取るのは、積公式が、$p$ の上のすべての $\iota$ 
 
 \begin{lemma}[分解する素数と、切り口より大きい素数では、利得は $0$（一般の形）]\label{lem:gainzero-general}
 \leanhead{\lean{ThetaFunction.gainAtPrime_eq_zero_of_split_or_cutoff}、\lean{ThetaFunction.gainAtPrime}}{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeLossBounds.lean:119}
-$\Phi$ を、積を持つ有限集合、$d$ を素数、$p, m, k, a \in \mathbb{N}$、$c \in \mathbb{R}$、$\Phi_a \subset \Phi$、相手の素点を与える写像と、重さ $W : \Phi \to \mathbb{N}$ を取る。$1 \le c$、$a/c \le W(\tau) \le a$（$\forall\,\tau$）とする。$\chi_K(p) = 1$ または $c \le p$ なら、$p$ での利得は $0$ である。
+$\Phi$ を、積を持つ有限集合、$d$ を素数、$p, m, k, a \in \mathbb{N}$、$x_{\mathrm{cut}} \in \mathbb{R}$、$\Phi_a \subset \Phi$、相手の素点を与える写像と、重さ $W : \Phi \to \mathbb{N}$ を取る。$1 \le x_{\mathrm{cut}}$、$a/x_{\mathrm{cut}} \le W(\tau) \le a$（$\forall\,\tau$）とする。$\chi_K(p) = 1$ または $x_{\mathrm{cut}} \le p$ なら、$p$ での利得は $0$ である。
 \end{lemma}
 
 \begin{interpretation}[利得が $0$ の素数]\label{lem:Ab-gainzero}
@@ -5690,13 +5700,13 @@ $p_N$ & $0$ & 重さの和 $\tfrac{m}{2}\sum_\tau\kappa(\tau)$ の程度＋フ�
 
 \begin{theorem}[$p \ne d$ では、標準のデータの鎖は、整を保つ（一般の形）]\label{thm:generic-general}
 \leanhead{\lean{ThetaLift.gaugeLe_weightedChainSum_of_standardData_of_prime_ne}、\lean{ThetaLift.IsIntegralWeightedChain}、\lean{CyclotomicTower.Parameters.standardData}}{AutomorphicTheory/ThetaLift/Divisibility/OrdinaryPrimeChainGauge.lean:56}
-$p$ を素数、$\delta \in \mathcal{O}_K$、$\delta \ne 0$、$p \ne d$ とする。核の列を、jet の尺度に $\bar\delta$ を掛けたテータ核とし、$\Psi$ を係数、$\Phi_{x,j}$ をシュワルツ関数として、次を仮定する。
+$p$ を素数、$\delta \in \mathcal{O}_K$、$\delta \ne 0$、$p \ne d$ とする。核の列を、jet の尺度に $\bar\delta$ を掛けたテータ核とし、$O$ を添字の集合、$\Psi : O \to \mathbb{C}$ を、有限個を除いて $0$ の係数、$\Phi_{o,j}$（$o \in O$）をシュワルツ関数として、次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $(\Psi, \Phi)$ は、$p$ で整な、重みつきの鎖（\lean{ThetaLift.IsIntegralWeightedChain}）。
-\item $\Psi(x) \ne 0$、$j < m$ で、$\Phi_{x,j}$ は、$\delta$ についての標準のデータ。
+\item $\Psi(o) \ne 0$、$j < m$ で、$\Phi_{o,j}$ は、$\delta$ についての標準のデータ。
 \item $v$ は、レベル $K_0$ の形式で、ゲージが $1$ 以下。
 \end{enumerate}
-このとき、$\sum_x\Psi(x)\,\theta_{m-1}(\Phi_{x,m-1})\circ\cdots\circ\theta_0(\Phi_{x,0})\,v$ のゲージは、$1$ 以下である。
+このとき、$\sum_{o}\Psi(o)\,\theta_{m-1}(\Phi_{o,m-1})\circ\cdots\circ\theta_0(\Phi_{o,0})\,v$ のゲージは、$1$ 以下である。
 \end{theorem}
 
 \begin{interpretation}[$p \nmid Nd\,q_\psi$ では、整を保つ]\label{thm:generic}
@@ -5707,9 +5717,9 @@ $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\
 
 \begin{definition}[図形から決まる、割り切れ方の指数]\label{def:divbound-general}
 \leanhead{\lean{ThetaFunction.diagramDivisibilityAt}、\lean{ThetaFunction.predictedDivisibility}、\lean{ThetaFunction.gammaPrime}、\lean{ThetaFunction.directionJetFactorialLoss}}{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/DiagramComparison.lean:30}
-$\Phi$ を有限集合、$d$、$p$ を素数、$\mathrm{pr}_e : \Phi \to \Phi$（$e \in \mathbb{N}$）を写像の列、$\kappa$ を、素点ごとの列の数、$N \in \mathbb{N}$、$S \subset \Phi$ とする。$\kappa^S$ を、$\kappa$ から、$S$ の素点の高さ $1$ の列を除いたもの、$\mathrm{B}(\kappa)$ を箱の数とする。
+$\Phi$ を有限集合、$d$ を素数、$p \in \mathbb{N}$、$\mathrm{pr}_e : \Phi \to \Phi$（$e \in \mathbb{N}$）を写像の列、$\kappa$ を、素点ごとの列の数、$N \in \mathbb{N}$、$S \subset \Phi$ とする。$\kappa^S$ を、$\kappa$ から、$S$ の素点の高さ $1$ の列を除いたもの、$\mathrm{B}(\kappa)$ を箱の数とする。
 \[
-  D_p(\kappa, N; S) \;=\; \mathrm{D}_p(\kappa^S, N) \;+\; \gamma_p\,\bigl(\mathrm{B}(\kappa) - \mathrm{B}(\kappa^S)\bigr) \;-\; \Bigl(\sum_{h < N}h\Bigr)\,\#\Phi\,N\,\bigl(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1\bigr) .
+  \mathrm{dv}_p(\kappa, N; S) \;=\; \mathrm{D}_p(\kappa^S, N) \;+\; \gamma_p\,\bigl(\mathrm{B}(\kappa) - \mathrm{B}(\kappa^S)\bigr) \;-\; \Bigl(\sum_{h < N}h\Bigr)\,\#\Phi\,N\,\bigl(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1\bigr) .
 \]
 $\mathrm{D}_p$ は、予想される割り切れ方（定義~\ref{def:predicted}。\lean{ThetaFunction.predictedDivisibility}）、$\gamma_p = \tfrac{1}{p - 1} - v(\varpi)$（$v(\varpi)$ は、$\varpi$ の、$p$ での付値。\lean{ThetaFunction.gammaPrime}）。
 \end{definition}
@@ -5728,6 +5738,8 @@ $\gamma_p = v_p\sum_{e \in I_p}p^{-e}$。最後の項は、方向の変数につ
 \leanhead{\lean{AdmissibleData.liftDiagramComparisonLoss_le_at_smallNonsplit}、\lean{AdmissibleData.liftDiagramComparisonLoss}、\lean{ThetaFunction.sum_neg_diagramDivisibilityAt_le_comparison}}{MainProof/Data/PrimeDiagramLossBounds.lean:90、MainProof/Data/PrimeLosses.lean:96}
 $p$ を、小さい非分裂の素数とする。図形の比べの損 $\mathrm{dg}_p = \sum_{j<m}\mathrm{dg}_{p,j}(\emptyset)$（\lean{AdmissibleData.liftDiagramComparisonLoss}）は、$\mathrm{dg}_p \le 5\,f\,a/p$ を満たす。
 \end{lemma}
+\noindent 注意：$5fa/p$ は、まだ丸めた数である。$\mathrm{dg}_p$ の定義は、五つの項の和（量のまま）で、Lean は、項ごとの上界を足して、一つの数 $5fa/p$ にまとめている（項の中身は、解釈~\ref{int:Ab-loss}）。
+
 
 \begin{interpretation}[指数は、$\mathrm{gain}_p$ から衝突の和と、図形の比べの損を引いたもの以上]\label{thm:divbound}
 （前半の不等式は、一般の補題（図形の重さの上界 \lean{ThetaFunction.DiagramWeightBounds} と $\varepsilon \ge 0$ を仮定に取る。割り切れ方の指数のファイルの中の、名前を外に出さない補題）を、$N = n_{j+1}$、$\kappa = \kappa_X$、$\varepsilon = x^{60}$ で使った形で、公開の宣言は、$m$ 段の和の形 \lean{ThetaFunction.sum_neg_diagramDivisibilityAt_le_comparison} である。下の、一段ごとの形の公開の宣言は、いまの Lean に無い。後半の上界は、補題~\ref{lem:diagram-loss-D}。）
@@ -5748,8 +5760,9 @@ $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \in \math
 \[
   \bigl\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\bigr\|_{\iota,h} \;\le\; p^{\,\mathrm{cl}_p + \mathrm{dg}_p - \mathrm{gain}_p}\quad(\forall\,h \in G(Y_m)) .
 \]
-$p$ が例外（定義~\ref{def:exceptional}）でなければ、定義から $\mathrm{err}_p = \mathrm{cl}_p + \mathrm{dg}_p$ で、右辺は $p^{\mathrm{err}_p - \mathrm{gain}_p}$ に等しい。
 \end{theorem}
+\noindent 読み方：$p$ が例外（定義~\ref{def:exceptional}）でなければ、定義から $\mathrm{err}_p = \mathrm{cl}_p + \mathrm{dg}_p$ で、右辺は $p^{\mathrm{err}_p - \mathrm{gain}_p}$ に等しい。
+
 \begin{proof}[証明（前半は、Lean の本文を読んだ）]
 一段の評価：$\mathbf{x} \in \mathrm{supp}\,\Psi$、$j < m$ について $\phi_{\mathbf{x},j} \in \mathcal{R}_{\psi,j}(1, 1; p^{-D_{p,j}(\emptyset)})$（jet の割り切れ方。主張だけ）。解釈~\ref{thm:divbound} を $S = \emptyset$ で使うと $-D_{p,j}(\emptyset) \le \mathrm{coll}_p(\emptyset) + \mathrm{dg}_{p,j}(\emptyset) - \mathrm{gain}_p/m$。サブゴール（解釈~\ref{thm:gaugechain}。$t_j = 1$、$d_j = 1$）で $j < m$ について足し、補題~\ref{lem:gaugeres} で制限する（$p \in \mathcal{P}_{\mathrm{ns}}$ なら $p \ne p_N$）。後半は、$\mathrm{err}_p$ の定義の場合分けを開くだけである。以前あった、数の計算 $m\cdot\mathrm{coll}_p(\emptyset) \le \mathrm{loss}_p$ は、要らなくなった。
 \end{proof}
@@ -5779,7 +5792,7 @@ $p_N$ & $\mathrm{err}_{p_N} \le 2\,m\,f\,b$（\lean{levelPrimeLoss_mul_log_le} �
   \sum_{\text{例外}}\mathrm{err}_p\log p &\le 22\,f\,a\,\log x_1\,(1 + \log x_1), &
   \mathrm{err}_{p_N}\log p_N &\le 2\,m\,f\,b\log p_N
 \end{align*}
-（\texttt{sum\_ordinaryOffModLiftsLoss\_mul\_log\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{Analysis.sum_mul_log_le_of_le_div}）、\texttt{sum\_ordinaryModLiftsLoss\_mul\_log\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{Analysis.sum_mul_log_le_of_two_congruence_classes}）、\texttt{sum\_exceptionalLoss\_mul\_log\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{Analysis.sum_mul_log_le_of_le_div}）、\texttt{sum\_allowedLoss\_at\_levelPrime\_mul\_log\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\texttt{Finset.sum\_singleton}））。小さい素数の三つは、$\log p \le \ell$ と、調和級数 $\sum_{c \le x_1}1/c \le 1 + \ell$ による。$\equiv \pm1 \bmod m$ の素数は、$p = mc \pm 1$ の $c$ で数える（$c$ ごとに二つ。$m/p \le 2/c$ の程度なので、$m$ 倍が消える）。合わせて $57\,f\,a\,\ell(1 + \ell) + 2mfb\log p_N$ で、これが $u$ 以下であることは、大きさの条件の比べである。\textbf{丸めは、ここで一度だけ}になった。
+（\texttt{sum\_ordinaryOffModLiftsLoss\_mul\_log\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{Analysis.sum_mul_log_le_of_le_div}）、\texttt{sum\_ordinaryModLiftsLoss\_mul\_log\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{Analysis.sum_mul_log_le_of_two_congruence_classes}）、\texttt{sum\_exceptionalLoss\_mul\_log\_le}（公開の宣言ではない。\src{AutomorphicTheory/ThetaLift/Divisibility/PrimeLossTotals.lean} の中の、名前を外に出さない補題。使う一般の補題は \lean{Analysis.sum_mul_log_le_of_le_div}）、\texttt{sum\_allowedLoss\_at\_levelPrime\_mul\_log\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\texttt{Finset.sum\_singleton}））。小さい素数の三つは、$\log p \le \ell$ と、調和級数 $\sum_{c \le x_1}1/c \le 1 + \ell$ による。$\equiv \pm1 \bmod m$ の素数は、$p = mc \pm 1$ の $c$ で数える（$c$ ごとに二つ。$m/p \le 2/c$ の程度なので、$m$ 倍が消える）。合わせて $57\,f\,a\,\ell(1 + \ell) + 2mfb\log p_N$ で、これが $u$ 以下であることは、大きさの条件の比べである。\textbf{丸めは、ここで一度だけ}になった。
 
 \textbf{和の、本当の大きさ}（書き手の概算）。非分裂の素数の分は、メルテンスの評価 $\sum_{p < x_1}\log p/p \approx \log x_1$ から、$f\,a\log x_1$ の定数倍（$\epsilon_p = m$ の素数は、割合が $2/\varphi(m)$ なので、合わせても定数倍）。$p_N$ の分は、解釈~\ref{int:MI-pNflow} のとおり、$\tfrac{m}{2}\sum_\tau\kappa(\tau)\cdot\log p_N \approx f\,m^2\,b\log b$ の定数倍で、$m^2 \le 4x$ から、$f\,a\log b$ の定数倍。$\log x_1 \ll \log b$ なので、\textbf{和の主な項は、$p_N$ の分で、大きさは $f\,a\log b$ の定数倍}である。誤差の単位 $u = f\,a(\log b)^3$ は、それより $(\log b)^2$ 倍ほど大きい。
 
@@ -5860,11 +5873,11 @@ $p = p_N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le \mathrm{err}_{p_N
 
 \begin{lemma}[中心の冪等元の定数倍を掛けても、持ち上げは整のまま]\label{lem:goodprojint-general}
 \leanhead{\lean{ThetaLift.lift_scaledCentralProjection_mem_integralForm}、\lean{ThetaLift.scaledCentralProjection}}{AutomorphicTheory/ThetaLift/Chains/CentralProjection.lean:73}
-$H$ を有限群、$\rho$ を $H$ の、複素ベクトル空間 $U$ での表現、$\varepsilon \in \mathbb{C}[H]$ を中心の冪等元（指標で書ける射影）、$L$ を、$U$ から、レベルつきの形式の空間への線形写像、$\lambda : H \to J^\circ$ を写像とし、すべての $t \in H$、$y \in U$、$g$ で
+$H$ を有限群、$\mathsf{r}$ を $H$ の、複素ベクトル空間 $\mathsf{U}$ での表現、$\varepsilon \in \mathbb{C}[H]$ を中心の冪等元（指標で書ける射影）、$L$ を、$\mathsf{U}$ から、レベルつきの形式の空間への線形写像、$\lambda : H \to J^\circ$ を写像とし、すべての $h \in H$、$y \in \mathsf{U}$、$g$ で
 \[
-  L(\rho(t)y)(g) \;=\; L(y)\bigl(g\,\lambda(t)\bigr)
+  L(\mathsf{r}(h)y)(g) \;=\; L(y)\bigl(g\,\lambda(h)\bigr)
 \]
-とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y \in U$、$\gamma \in \mathbb{C}$ について、$\gamma\cdot L(y)$ が $\iota$ で整なら、$\gamma\cdot L\bigl(\#H\cdot\rho(\varepsilon)\,y\bigr)$ も $\iota$ で整である。
+とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y \in \mathsf{U}$、$\gamma \in \mathbb{C}$ について、$\gamma\cdot L(y)$ が $\iota$ で整なら、$\gamma\cdot L\bigl(\#H\cdot\mathsf{r}(\varepsilon)\,y\bigr)$ も $\iota$ で整である。
 \end{lemma}
 
 \begin{interpretation}[$\tilde{e}_0\,s$ を掛けても、整のまま]\label{lem:goodprojint}
@@ -7449,7 +7462,7 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 \]
 （$A_j \ne 0$ は $\psi$ によらない）。$W_j$ を使う理由は、ここにある：$Y_0$ の上では、$R_j$ を、定値の空間への持ち上げの $u^*u$ として書く手段が無い。(1)〜(3) を合わせたものが、Lean の一つの補題である（\texttt{exists\_chainDeterminant\_eq\_pow\_mul\_prod\_liftDeterminant}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}）。印 \texttt{snap-20261203-1} から、比の形でなく、$Z(\psi)$ そのものの等式で述べてある：解釈~\ref{lem:C-chaineq}）：
 \[
-  \det(\Theta_\psi^*\Theta_\psi) = \Bigl(C\,(\mathrm{N}Q)^{e/2}\prod_{i<j}\rho_{ij}(\psi)\Bigr)^{\mathrm{dim}}\prod_{j=1}^{m}Z_j(\psi^j) .
+  \det(\Theta_\psi^*\Theta_\psi) = \Bigl(c_{\det}\,(\mathrm{N}Q)^{e/2}\prod_{i<j}\rho_{ij}(\psi)\Bigr)^{\mathrm{dim}}\prod_{j=1}^{m}Z_j(\psi^j) .
 \]
 
 \subsection{反復持ち上げの行列式}\label{sec:C-chain}
@@ -7476,26 +7489,30 @@ $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\le
 \end{interpretation}
 
 \begin{lemma}[ラリスの積から、行列式の分解（一般の形）]\label{lem:C-chaineq-general}
-\leanhead{\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{ThetaLift.chainDeterminantFactor}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean}
-$I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$U$ を、次元が正の内積空間、$t \in I$ ごとに、線形写像 $f_t : U \to V_t$ と、段ごとの線形写像 $f_{t,i} : X_i \to Y_{t,i}$（$i < m$、$\dim X_i = \dim U$）、$U$ と $X_i$ の自己準同型 $S_{t,i}$、$R_{t,i}$、数 $c_t, q_t \in \mathbb{C}$、$a_i \in \mathbb{C}$ を取り、次を仮定する。
+\leanhead{\lean{ThetaLift.normDet_sq_eq_baseFactor_mul_prod_of_rallis}、\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{ThetaLift.chainDeterminantFactor}、\lean{ClassField.HasAbsUpToNormPower}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean:55、AutomorphicTheory/ThetaLift/Chains/RallisDeterminant.lean:30、NumberTheory/ClassField/NumberTheory/Twists/LValues/ModulusNormPowers.lean:20}
+$I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$\mathsf{U}$ を、次元が正の、有限次元の内積空間、$\vartheta \in I$ ごとに、線形写像 $f_\vartheta : \mathsf{U} \to V_\vartheta$ と、段ごとの線形写像 $f_{\vartheta,i} : X_i \to Y_{\vartheta,i}$（$i < m$、$\dim X_i = \dim\mathsf{U}$）、$\mathsf{U}$ と $X_i$ の自己準同型 $S_{\vartheta,i}$、$R_{\vartheta,i}$、数 $c_\vartheta, q_\vartheta \in \mathbb{C}$、$a_i \in \mathbb{C}$、$\mathrm{N}_\vartheta \in \mathbb{N}$、$\rho_\vartheta \in \mathbb{R}$、$e \in \mathbb{Z}$ を取り、次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\langle f_tx, f_ty\rangle = c_t\,q_t^{\,m}\,\langle x, S_{t,m-1}\cdots S_{t,0}\,y\rangle$（ラリスの積の形）。
-\item $\langle f_{t,i}x, f_{t,i}y\rangle = a_i\,q_t\,\langle x, R_{t,i}\,y\rangle$、$\det R_{t,i} = \det S_{t,i}$。
-\item $|c_t| = \mathrm{N}_t^{\,e/2}\cdot\rho_t$（$\mathrm{N}_t \in \mathbb{N}$、$\rho_t \ge 0$、$e \in \mathbb{Z}$）で、$\mathrm{N}_{\mathsf{b}} = 1$、$\rho_{\mathsf{b}} = 1$。
+\item $\langle f_\vartheta x, f_\vartheta y\rangle = c_\vartheta\,q_\vartheta^{\,m}\,\langle x, S_{\vartheta,m-1}\cdots S_{\vartheta,0}\,y\rangle$（ラリスの積の形）。
+\item $\langle f_{\vartheta,i}x, f_{\vartheta,i}y\rangle = a_i\,q_\vartheta\,\langle x, R_{\vartheta,i}\,y\rangle$、$\det R_{\vartheta,i} = \det S_{\vartheta,i}$。
+\item 実数 $c'$ があって、すべての $\vartheta \in I$ で $|c_\vartheta|^2 = c'\cdot\mathrm{N}_\vartheta^{\,e}\cdot\rho_\vartheta^{\,2}$。また、$\rho_\vartheta \ge 0$（$\forall\,\vartheta$）、$\mathrm{N}_{\mathsf{b}} = 1$、$\rho_{\mathsf{b}} = 1$。
 \item $f_{\mathsf{b}}$ と、すべての $f_{\mathsf{b},i}$ は単射。
 \end{enumerate}
-このとき、$C > 0$（$f_{\mathsf{b}}$ と $f_{\mathsf{b},i}$ から式で決まる数）について、すべての $t \in I$ で
+このとき
 \[
-  \bigl|\det f_t\bigr|^2 \;=\; \bigl(C\cdot\mathrm{N}_t^{\,e/2}\cdot\rho_t\bigr)^{\dim U}\cdot\prod_{i<m}\bigl|\det f_{t,i}\bigr|^2 .
+  c_{\det} \;=\; \Bigl(\frac{|\det f_{\mathsf{b}}|^2}{\prod_{i<m}|\det f_{\mathsf{b},i}|^2}\Bigr)^{1/\dim\mathsf{U}}
+\]
+（$|\det f|^2 = \det(f^*f)$。\lean{ThetaLift.chainDeterminantFactor}）と置くと、$c_{\det} > 0$ で、すべての $\vartheta \in I$ で
+\[
+  \bigl|\det f_\vartheta\bigr|^2 \;=\; \bigl(c_{\det}\cdot\mathrm{N}_\vartheta^{\,e/2}\cdot\rho_\vartheta\bigr)^{\dim\mathsf{U}}\cdot\prod_{i<m}\bigl|\det f_{\vartheta,i}\bigr|^2 .
 \]
 \end{lemma}
 
 \begin{interpretation}[分解の等式]\label{lem:C-chaineq}
-（補題~\ref{lem:C-chaineq-general} を、$I$ を $m$ 重のひねりの集合、$\mathsf{b} = 1$、$\mathrm{N}_\vartheta = q_\vartheta$、$\rho_\vartheta = \prod_{i<j}\rho_{ij}(\vartheta)$、$f_\vartheta = \Theta_\vartheta$、$f_{\vartheta,i}$ を段の持ち上げ、で使った形。Lean では、$C$ は、存在でなく、式で与えた数で、$e$ は、仮定の引数である。当てはめは、体積の逆数の等式の証明の中（名前を外に出さない補題）で行い、下の形の宣言は、いまの Lean に無い。）
+（補題~\ref{lem:C-chaineq-general} を、$I$ を $m$ 重のひねりの集合、$\mathsf{b} = 1$、$\mathrm{N}_\vartheta = q_\vartheta$、$\rho_\vartheta = \prod_{i<j}\rho_{ij}(\vartheta)$、$f_\vartheta = \Theta_\vartheta$、$f_{\vartheta,i}$ を段の持ち上げ、で使った形。仮定 (3) の比例の定数は、$\vartheta = 1$ での値 $|c_1|^2$ である。Lean では、$c_{\det}$ は、存在でなく、式で与えた数で、$e$ は、仮定の引数である。当てはめは、体積の逆数の等式の証明の中（名前を外に出さない補題）で行い、下の形の宣言は、いまの Lean に無い。）
 
-実数 $C > 0$ と整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
+実数 $c_{\det} > 0$ と整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
 \[
-  Z(\psi) \;=\; \Bigl(C\,q_\psi^{\,e/2}\prod_{0 < i < j \le m}\rho_{ij}(\psi)\Bigr)^{\mathrm{dim}}\cdot\prod_{j = 1}^{m}Z_j(\psi) .
+  Z(\psi) \;=\; \Bigl(c_{\det}\,q_\psi^{\,e/2}\prod_{0 < i < j \le m}\rho_{ij}(\psi)\Bigr)^{\mathrm{dim}}\cdot\prod_{j = 1}^{m}Z_j(\psi) .
 \]
 \end{interpretation}
 
@@ -7511,26 +7528,26 @@ $I$ を添字の集合、$\mathsf{b} \in I$ を基準の添字、$U$ を、次�
 
 \begin{lemma}[分解から、ひねりによらない積（代数）]\label{lem:C-chainF-eq}
 \leanhead{\lean{Finset.inv_pow_mul_prod_mul_eq_of_factorization}}{KeyTheorems/ChainVolume}
-$\mathbb{K}$ を体、$s$ を有限集合、$C \in \mathbb{K}$、$d \in \mathbb{N}$、$t$ ごとに $q_t, V_t \in \mathbb{K}$ と、$i \in s$ ごとに $R_{t,i}, A_{t,i} \in \mathbb{K}$、$B_i \in \mathbb{K}$ を取る。$V_t = (C\,q_t)^{d}\prod_{i \in s}A_{t,i}$、$V_t \ne 0$、$R_{t,i}A_{t,i} = B_i$（$\forall\,t$、$i \in s$）なら、すべての $t$、$t_0$ で
+$\mathbb{K}$ を体、$s$ を有限集合、$I$ を添字の集合、$c_{\det} \in \mathbb{K}$、$n \in \mathbb{N}$、$\vartheta \in I$ ごとに $q_\vartheta, V_\vartheta \in \mathbb{K}$ と、$i \in s$ ごとに $R_{\vartheta,i}, A_{\vartheta,i} \in \mathbb{K}$、$B_i \in \mathbb{K}$ を取る。$V_\vartheta = (c_{\det}\,q_\vartheta)^{n}\prod_{i \in s}A_{\vartheta,i}$、$V_\vartheta \ne 0$、$R_{\vartheta,i}A_{\vartheta,i} = B_i$（$\forall\,\vartheta \in I$、$i \in s$）なら、すべての $\vartheta, \vartheta_0 \in I$ で
 \[
-  \Bigl(q_t^{-d}\prod_{i \in s}R_{t,i}\Bigr)V_t \;=\; \Bigl(q_{t_0}^{-d}\prod_{i \in s}R_{t_0,i}\Bigr)V_{t_0} .
+  \Bigl(q_\vartheta^{-n}\prod_{i \in s}R_{\vartheta,i}\Bigr)V_\vartheta \;=\; \Bigl(q_{\vartheta_0}^{-n}\prod_{i \in s}R_{\vartheta_0,i}\Bigr)V_{\vartheta_0} .
 \]
 \end{lemma}
 
 \begin{lemma}[鎖の、正規化した逆体積の大きさ（段の上界から）]\label{lem:C-chainF-norm}
 \leanhead{\lean{ThetaLift.norm_map_normalizedChainVolumeReciprocal_le}、\lean{ThetaLift.normalizedChainVolumeReciprocal}、\lean{ThetaLift.chainNormQRatioFactor}}{KeyTheorems/ChainVolume/ChainVolumeBounds.lean}
-$\sigma : \mathbb{C} \to \mathbb{K}$ を、ノルムの付いた体への環の準同型、$\vartheta$ をひねり、$F(\vartheta)$ を、鎖の、正規化した逆体積、$F_j(\vartheta^{\,j})$ を、段 $j$ の、正規化した逆体積、$r(\vartheta)$ を、鎖のスカラーの因子（導手のノルムの冪と、$\rho_{ij}$ の積）とする。$\|\sigma(r(\vartheta)^{-1})\| \le e^{\beta}$、$\|\sigma(F_j(\vartheta^{\,j}))\| \le e^{a_j}$（$1 \le j \le m$）なら
+$\sigma : \mathbb{C} \to \mathbb{K}$ を、ノルムの付いた体への環の準同型、$\vartheta$ をひねり、$F(\vartheta)$ を、鎖の、正規化した逆体積、$F_j(\vartheta^{\,j})$ を、段 $j$ の、正規化した逆体積、$r(\vartheta)$ を、鎖のスカラーの因子（導手のノルムの冪と、$\rho_{ij}$ の積）、$\mathsf{U}$ を、鎖の源の空間、$a_0, a_1, \dots, a_m \in \mathbb{R}$ とする。$\|\sigma(r(\vartheta)^{-1})\| \le e^{a_0}$、$\|\sigma(F_j(\vartheta^{\,j}))\| \le e^{a_j}$（$1 \le j \le m$）なら
 \[
-  \|\sigma(F(\vartheta))\| \;\le\; \exp\Bigl(\dim U\cdot\beta + \sum_{j=1}^{m}a_j\Bigr) .
+  \|\sigma(F(\vartheta))\| \;\le\; \exp\Bigl(\dim\mathsf{U}\cdot a_0 + \sum_{j=1}^{m}a_j\Bigr) .
 \]
 \end{lemma}
 
 \begin{interpretation}[$F$ の三つの性質]\label{lem:C-chainF}
-（補題~\ref{lem:C-chainF-eq}、\ref{lem:C-chainF-norm} を、$F$ について、まとめて読んだ形。(1) は、補題~\ref{lem:C-chainF-eq} を、体積の逆数の等式の証明の中で使ったもの。(2) は、補題~\ref{lem:C-chainF-norm} の、$\vartheta = 1$、$\beta = 0$、$a_j = \alpha$ の場合。(3) の、「段の上界を仮定に取る」形の公開の宣言は、いまの Lean に無い：公開の宣言 \lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection} は、段の上界を、射影の分母・整であること・直交・主な因子の上界から出す形である。三つを束ねた定理は、一般の形 \lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis} と、データでの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。）
+（補題~\ref{lem:C-chainF-eq}、\ref{lem:C-chainF-norm} を、$F$ について、まとめて読んだ形。(1) は、補題~\ref{lem:C-chainF-eq} を、体積の逆数の等式の証明の中で使ったもの。(2) は、補題~\ref{lem:C-chainF-norm} の、$\vartheta = 1$、$a_0 = 0$、$a_j = \alpha$ の場合。(3) の、「段の上界を仮定に取る」形の公開の宣言は、いまの Lean に無い：公開の宣言 \lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection} は、段の上界を、射影の分母・整であること・直交・主な因子の上界から出す形である。三つを束ねた定理は、一般の形 \lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis} と、データでの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。）
 
 $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{等式。}$e$ が解釈~\ref{lem:C-chaineq} の等式を（ある $C$ で）満たし、各 $j$ で $F_j(\vartheta)\,Z_j[\vartheta]$ が $\vartheta \in \mathrm{Tw}$ によらない（$Z_j[\vartheta]$ は、ひねり $\vartheta$ での、$j$ 本目の持ち上げの体積。$Z_j(\psi) = Z_j[\psi^{\,j}]$）なら、すべての $\psi \in \mathrm{Tw}^{(m)}$ で $F(\psi)\,Z(\psi) = F(1)\,Z(1)$。
+\item \textbf{等式。}$e$ が解釈~\ref{lem:C-chaineq} の等式を（ある $c_{\det}$ で）満たし、各 $j$ で $F_j(\vartheta)\,Z_j[\vartheta]$ が $\vartheta \in \mathrm{Tw}$ によらない（$Z_j[\vartheta]$ は、ひねり $\vartheta$ での、$j$ 本目の持ち上げの体積。$Z_j(\psi) = Z_j[\psi^{\,j}]$）なら、すべての $\psi \in \mathrm{Tw}^{(m)}$ で $F(\psi)\,Z(\psi) = F(1)\,Z(1)$。
 \item \textbf{無限素点。}$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\alpha \in \mathbb{R}$ について、$|\sigma(F_j(1))| \le e^{\alpha}$（$\forall\,j$）なら $|\sigma(F(1))| \le e^{m\alpha}$。
 \item \textbf{一つの $\iota$。}$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$、実数 $a$、$\rho \ge 0$ について、$|\iota(F_j(\psi^{\,j}))|_p \le e^{a}$（$\forall\,j$）で、すべての $j$、$s \in \{\pm1\}$、分岐した組 $(\nu, z)$ で $\bigl|\iota\bigl(\varrho(\nu, z; \psi^{\,j}, s)^{-1}\bigr)\bigr|_p \le e^{\rho}$ なら
 \[
@@ -7627,30 +7644,31 @@ $(\nu, z)$、$(\nu', z)$ を、同じ階数の添字の集合 $n$ を持つ二�
 
 \begin{theorem}[主な組の逆数：ひねらない値（$0$ でないことと、無限素点での大きさ）]\label{thm:C-G-arch}
 \leanhead{\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec}、\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint}、\lean{AdmissibleData.mainPairBaseHeckeLogBound}、\lean{AdmissibleData.mainPairHeckeJetLog}、\lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}}{MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:65、MainProof/Data/MainPairHeckeBounds.lean:31}
-$(\nu_2, z_2)$ を、階数 $4$ の、空の行を持つ組、$y_0$ を、真空の点とする。$1 \le j \le m$ と、主な組の添字 $a$ について、$(\nu, z)$ を、交換の、$j$ についての主な組、$c_0$ を、その試験形式との対の係数（$(\nu_2, z_2)$ と $y_0$ から作る）、$G$ を、$(\nu, z)$ と $c_0$ から作った、正規化した逆数（定義~\ref{def:C-G}）とする。$c_0 \ne 0$ で、$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）なら
+$(\nu_2, z_2)$ を、階数 $4$ の、空の行を持つ組、$y_0 \in \mathbb{A}_{E,f}^{12}$ を、真空の点とする。$1 \le j \le m$ と、主な組の添字 $a$ について、$(\nu, z)$ を、交換の、$j$ についての主な組、$c_0$ を、その試験形式との対の係数（$(\nu_2, z_2)$ と $y_0$ から作る）、$G$ を、$(\nu, z)$ と $c_0$ から作った、正規化した逆数（定義~\ref{def:C-G}）とする。$c_0 \ne 0$ で、$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）なら
 \[
   G(1) \ne 0,\qquad |\sigma(G(1))| \;\le\; \exp\Bigl(x^{33} + 8f + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr) - \sum_{\tau \in \Phi}s_\infty(w(\tau))\Bigr)\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}) .
 \]
-指数は、Lean では、名前の付いた二つの量の差である（$x^{33} + 8f + 2(\tfrac{fm}{k}b + 3x^{34})$ が \lean{AdmissibleData.mainPairBaseHeckeLogBound}、$\sum_\tau s_\infty(w(\tau))$ が \lean{AdmissibleData.mainPairHeckeJetLog}）。
 \end{theorem}
+\noindent 注意：指数は、Lean では、名前の付いた二つの量の差である（$x^{33} + 8f + 2(\tfrac{fm}{k}b + 3x^{34})$ が \lean{AdmissibleData.mainPairBaseHeckeLogBound}、$\sum_\tau s_\infty(w(\tau))$ が \lean{AdmissibleData.mainPairHeckeJetLog}）。$x^{33}$ と $3x^{34}$ は、まだ丸めた数である（$x^{33}$ は、ヘッケの値の、図形によらない部分の上界、$3x^{34}$ は、試験形式との対の係数の上界の、$\tfrac{fm}{k}b$ 以外の部分を、Lean が $x$ の冪にまとめたもの）。
+
 \noindent 係数 $c_0$ についての二つの仮定は、真空の点 $y_0$ での、整な真空の値が $0$ でなければ、成り立つ（\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint_untwisted_spec_of_ne_zero_vacuum}）。データによらない一般の形は \lean{ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds}。
 
 \begin{theorem}[試験形式つきの逆数：一つの $\iota$ での大きさ]\label{thm:C-G-padic}
 \leanhead{\lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}}{KeyTheorems/ChainVolume/MainPairFiniteBounds.lean:74}
-$(\nu, z)$ を、階数の添字の集合 $n$ を持つ組、$(\nu_2, z_2)$ を組、$\vartheta$ をひねり、レベルを一つ（その外の素点で、$\nu$ と $\vartheta$ の馴分岐の部分の積が自明）、$\pi \in \mathbb{C}$、$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$A, c \in \mathbb{C}$、$\beta, \rho, x \in \mathbb{R}$ とする。$\varphi$ を、$(\nu, z)$ の、ひねり $\vartheta$ での、$\pi$ で正規化した持ち上げとする。許された素点の集合は有限、$c \ne 0$、$|\iota(A)|_p \le 1$ とし、次の三つを仮定する。
+$(\nu, z)$ を、階数の添字の集合 $n$ を持つ組、$(\nu_2, z_2)$ を組、$\vartheta$ をひねり、レベルを一つ（その外の素点で、$\nu$ と $\vartheta$ の馴分岐の部分の積が自明）、$\pi \in \mathbb{C}$、$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$A, c \in \mathbb{C}$、$a_1, a_2, u \in \mathbb{R}$ とする。$\varphi$ を、$(\nu, z)$ の、ひねり $\vartheta$ での、$\pi$ で正規化した持ち上げとする。許された素点の集合は有限、$c \ne 0$、$|\iota(A)|_p \le 1$ とし、次の三つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $p$ の上のすべての $\iota'$ について、試験形式 $\Xi$ があって、$\bigl|\iota'\bigl(c\cdot\varrho(\nu_2, z_2; \vartheta)\bigr)\bigr|_p\cdot p^{-x} \le \bigl|\iota'\bigl(\langle\Xi, \varphi\rangle\bigr)\bigr|_p$。
-\item すべての試験形式 $\Xi$、$\Xi'$ について、$\bigl|\iota\bigl(\langle\mathrm{pr}_{\mathbb{C}\varphi}\,\Xi,\ \mathrm{pr}_{\mathbb{C}\varphi}\,\Xi'\rangle\bigr)\bigr|_p \le e^{\beta}$。
-\item $\bigl|\iota\bigl(\varrho(\nu_2, z_2; \vartheta)^{-1}\bigr)\bigr|_p \le e^{\rho}$。
+\item $p$ の上のすべての $\iota'$ について、試験形式 $\Xi$ があって、$\bigl|\iota'\bigl(c\cdot\varrho(\nu_2, z_2; \vartheta)\bigr)\bigr|_p\cdot p^{-u} \le \bigl|\iota'\bigl(\langle\Xi, \varphi\rangle\bigr)\bigr|_p$。
+\item すべての試験形式 $\Xi$、$\Xi'$ について、$\bigl|\iota\bigl(\langle\mathrm{pr}_{\mathbb{C}\varphi}\,\Xi,\ \mathrm{pr}_{\mathbb{C}\varphi}\,\Xi'\rangle\bigr)\bigr|_p \le e^{a_1}$。
+\item $\bigl|\iota\bigl(\varrho(\nu_2, z_2; \vartheta)^{-1}\bigr)\bigr|_p \le e^{a_2}$。
 \end{enumerate}
 このとき
 \[
-  \Bigl|\iota\Bigl(q_\vartheta^{\,\#n - 1}\cdot\frac{A\cdot c\,\bar{c}}{\|\varphi\|^{2}}\Bigr)\Bigr|_p \;\le\; \exp\bigl(\beta + 2\rho + 2\,x\log p\bigr) .
+  \Bigl|\iota\Bigl(q_\vartheta^{\,\#n - 1}\cdot\frac{A\cdot c\,\bar{c}}{\|\varphi\|^{2}}\Bigr)\Bigr|_p \;\le\; \exp\bigl(a_1 + 2a_2 + 2\,u\log p\bigr) .
 \]
 \end{theorem}
 
 \begin{interpretation}[$G$ の三つの性質]\label{lem:C-G}
-（補題~\ref{lem:C-G-ratio}、定理~\ref{thm:C-G-arch}、\ref{thm:C-G-padic} を、定義~\ref{def:C-G} の $G$ について、まとめて読んだ形。いまの Lean に、この三つを、一つの $G$ について、この形で述べた宣言は無い：(1) と (3) は、データによらない一般の定理で、データへの当てはめは、体積の側の出口の証明の中に在る。(3) の $\mathrm{fin}_p$ は、定理~\ref{thm:C-G-padic} の仮定 (1) の $x$ に、試験形式との対の評価 \lean{AdmissibleData.mainPairTestCoefficient_bounds} から入る。(2) は、定理~\ref{thm:C-G-arch} で、交換の主な組と、真空の点の係数について述べてある。）
+（補題~\ref{lem:C-G-ratio}、定理~\ref{thm:C-G-arch}、\ref{thm:C-G-padic} を、定義~\ref{def:C-G} の $G$ について、まとめて読んだ形。いまの Lean に、この三つを、一つの $G$ について、この形で述べた宣言は無い：(1) と (3) は、データによらない一般の定理で、データへの当てはめは、体積の側の出口の証明の中に在る。(3) の $\mathrm{fin}_p$ は、定理~\ref{thm:C-G-padic} の仮定 (1) の $u$ に、試験形式との対の評価 \lean{AdmissibleData.mainPairTestCoefficient_bounds} から入る。(2) は、定理~\ref{thm:C-G-arch} で、交換の主な組と、真空の点の係数について述べてある。）
 
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{等式。}すべての $\vartheta \in \mathrm{Tw}$ で $G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
@@ -7962,7 +7980,7 @@ $n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{
 \[
   F(\psi)\,Z(\psi) \;=\; F(1)\,Z(1)\qquad(\forall\,\psi \in \mathrm{Tw}^{(m)}),\qquad F(1) \ne 0 .
 \]
-\item \textbf{$F$ の、無限素点での大きさ}（解釈~\ref{lem:C-chainF} (2)、\ref{lem:C-liftF} (2)、\ref{lem:C-G} (2)）。ひねらない値 $F(1)$ について
+\item \textbf{$F$ の、無限素点での大きさ}（解釈~\ref{lem:C-chainF} (2)、定理~\ref{lem:C-liftF} (2)、解釈~\ref{lem:C-G} (2)）。ひねらない値 $F(1)$ について
 \[
   |\sigma(F(1))| \;\le\; e^{A}\quad(\forall\,\sigma),\qquad A = m\,\mathrm{dim}\Bigl(3fmb(\log b)^2 + k\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr)\Bigr) .
 \]
@@ -8049,12 +8067,12 @@ $L^M$ は、選んだ素点（$M$ を割る素点）とその共役でのオイ�
 
 \begin{definition}[$\iota$ で、比が小さい]\label{def:C-smallratios}
 \leanhead{\lean{ClassField.MFoldTwist.HasInverseRatioBoundAt}、\lean{ClassField.CriticalPair.IsRamified}}{NumberTheory/ClassField/NumberTheory/Twists/LValues/TwistRatioBounds.lean:19、NumberTheory/ClassField/NumberTheory/Twists/CriticalPairs.lean:109}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\tau \in \mathrm{Tw}^{(m)}$、$\rho \in \mathbb{R}$ とする。\textbf{$\tau$ が、$\iota$ で、比が $\rho$ 以下}とは：
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\xi \in \mathrm{Tw}^{(m)}$、$\rho \in \mathbb{R}$ とする。\textbf{$\xi$ が、$\iota$ で、比が $\rho$ 以下}とは：
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $p \nmid q_\tau$。
+\item $p \nmid q_\xi$。
 \item すべての $1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$（指標 $\nu$ の馴分岐の部分が、ちょうど選んだ素点で自明でないもの。$1 \le z \le t$）について
 \[
-  \bigl|\iota\bigl(\varrho(\nu, z; \tau^{\,j}, s)^{-1}\bigr)\bigr|_p \;\le\; e^{\rho} .
+  \bigl|\iota\bigl(\varrho(\nu, z; \xi^{\,j}, s)^{-1}\bigr)\bigr|_p \;\le\; e^{\rho} .
 \]
 \end{enumerate}
 \end{definition}
@@ -8164,28 +8182,28 @@ $S_{\mathrm{GL}}$、$S_\rho$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付�
 
 \begin{theorem}[良いひねりの存在（$\iota$ ごと）]\label{thm:C-goodtwists}
 \leanhead{\lean{AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds}、\lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt}、\lean{ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise}}{MainProof/LowerBound/RegularFamilyExistence/PointwiseTwistBounds.lean、MainProof/Data/RegularTwistBounds.lean:38、KeyTheorems/GoodTwists/RegularFamily/Statement.lean}
-$(\rho_p)$、$(\pi_p)$、$(d_p)$ を、定義~\ref{def:C-localexp} の数とする。素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\tau \in \mathrm{Tw}^{(m)}$ で、次の二つを満たすものがある。
+$(\rho_p)$、$(\pi_p)$、$(d_p)$ を、定義~\ref{def:C-localexp} の数とする。素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\xi \in \mathrm{Tw}^{(m)}$ で、次の二つを満たすものがある。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\tau$ は、$\iota$ で、比が $\rho_p$ 以下（定義~\ref{def:C-smallratios}。$p \nmid q_\tau$ を含む）。
-\item すべての $1 \le j \le m$ について、$\iota$、$\tau^{\,j}$、$j$ で、分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。
+\item $\xi$ は、$\iota$ で、比が $\rho_p$ 以下（定義~\ref{def:C-smallratios}。$p \nmid q_\xi$ を含む）。
+\item すべての $1 \le j \le m$ について、$\iota$、$\xi^{\,j}$、$j$ で、分母が $(\pi_p, d_p)$ 以下（定義~\ref{def:C-denominators}）。
 \end{enumerate}
 \end{theorem}
 \noindent 定理は、$\iota$ を一つ決めた形で述べてある。正則な族（定義~\ref{def:C-regular}）が存在することは、これと同値である：$\iota$ ごとに $\tau$ を一つ選べば族になり、族からは、$\xi_\iota$ が取れる（\lean{ThetaLift.Selmer.HasPrimewiseTwistBounds.exists_iff_pointwise}）。(2) の条件は、Lean では、$\iota$・ひねり・$j$ を引数にした一つの名前 \lean{AdmissibleData.HasRegularProjectionAndPairingBoundsAt} で、体積の側の出口（\lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}。\ref{sec:stateC}）の仮定にも、同じ名前で現れる。
 
 \begin{lemma}[素数についての和（三つの補題）]\label{lem:C-sums-general}
 \leanhead{\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le}、\lean{GoodTwists.Selmer.inverseRatioLogSumBound}、\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le}、\lean{GoodTwists.Selmer.sum_projectionPairingLogAtPrime_le}}{KeyTheorems/GoodTwists/RegularFamily/LocalExponents.lean}
-$T$ を、素数の有限集合とする。
+$U$ を、素数の有限集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item 二つの数 $p_0$、$p_1$ と、素数ごとの数 $\mathrm{ram}_p \ge 0$ について、$\sum_{p \in T}\mathrm{ram}_p\log p \le 2$ なら
+\item 二つの数 $p_0$、$p_1$ と、素数ごとの数 $\mathrm{ram}_p \ge 0$ について、$\sum_{p \in U}\mathrm{ram}_p\log p \le 2$ なら
 \[
-  \sum_{p \in T}\bigl(4\,v_p(p_{i(p)} - 1) + \mathrm{ram}_p\bigr)\log p \;\le\; 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2 .
+  \sum_{p \in U}\bigl(4\,v_p(p_{i(p)} - 1) + \mathrm{ram}_p\bigr)\log p \;\le\; 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2 .
 \]
 \item 射影の分母の上界 $c_p$ について
 \[
-  \sum_{p \in T}c_p\log p \;\le\; 4f\cdot\Bigl(c_{\mathrm{tame}}\log M + 3\cdot10^5\,\frac{m}{k}\log C_{\mathrm{crys}}\Bigr) + A\log N_{\mathrm{GL}} + t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) + 2(1 + 2t),
+  \sum_{p \in U}c_p\log p \;\le\; 4f\cdot\Bigl(c_{\mathrm{tame}}\log M + 3\cdot10^5\,\frac{m}{k}\log C_{\mathrm{crys}}\Bigr) + A\log N_{\mathrm{GL}} + t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) + 2(1 + 2t),
 \]
 $c_{\mathrm{tame}}$ は、馴分岐の型の損の係数（\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le} の引数）。
-\item 素数ごとの数 $\pi_p \ge 0$ と $h \in \mathbb{N}$ について、$\sum_{p \in T}\pi_p\log p \le \beta$ なら、$\sum_{p \in T}\bigl(\pi_p + v_p(h)\bigr)\log p \le \beta + \log h$。
+\item 素数ごとの数 $\pi_p \ge 0$ と $h \in \mathbb{N}$ について、$\sum_{p \in U}\pi_p\log p \le B$（$B \in \mathbb{R}$）なら、$\sum_{p \in U}\bigl(\pi_p + v_p(h)\bigr)\log p \le B + \log h$。
 \end{enumerate}
 \end{lemma}
 
@@ -8381,7 +8399,7 @@ $H_w(\xi)$ は $w$ でのヘッケ多項式の作用素の $\xi$ での値、$\x
 \end{definition}
 
 \begin{definition}[持ち上げの生成元]\label{def:C-liftgen}
-\leanhead{\lean{New.Selmer.IsLiftGenerator}、\lean{New.Selmer.liftGenerators}、\lean{IsConjSelfDualLiftTraceSummand}、\lean{HasDivisibleSelmerLengthLe}}{KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:57、KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:76、KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:654、KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:350}
+\leanhead{\lean{GoodTwists.Selmer.IsLiftGenerator}、\lean{GoodTwists.Selmer.liftGenerators}、\lean{IsConjSelfDualLiftTraceSummand}、\lean{HasDivisibleSelmerLengthLe}}{KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:57、KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:76、KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:654、KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:350}
 $\mathrm{sel} \in [0, \infty]$ とする。$y \in \mathcal{A}(V)$ が、$\mathcal{Z}$ の（$\vartheta$、$e_0$、$\mathrm{sel}$ についての）\textbf{持ち上げの生成元}とは、ラベルの組 $c$、固有系 $z$、$p$ 進のガロア表現 $T$（階数 $r'$）、対 $O'$ などの組があって
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $y \in \mathcal{Z}$。
@@ -8589,7 +8607,7 @@ $\xi = (\xi_\iota)_\iota$ を、$m$ 重のひねりの族とし、すべての $
 \begin{enumerate}[label=(\arabic*),nosep]
 \item すべての $\vartheta$ で $\gamma(\vartheta) \ne 0$。
 \item 補助の形式（$\Theta_\vartheta$、定数 $1$、$\gamma$ について、$p \nmid q_\vartheta$ のすべての $\iota$ と $\vartheta$ で、$\gamma(\vartheta)$ 倍した持ち上げが整で、すべての $\sigma$ で、ひねらない持ち上げのノルムの二乗が $e^{b_{\mathrm{aux}}}$ 以下の形式。\lean{ThetaLift.HasAuxiliaryLiftBounds}）は、$\mathcal{T}$ を張る。
-\item すべての $\iota$ で、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le e^{c_p\log p}$（$c_p$ は、定義~\ref{def:C-errors} の $b_\gamma$ の、素数ごとの項）。
+\item すべての $\iota$ で、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le \exp\bigl(2\,m^2\,t\,\rho_p\bigr)$（指数は、Lean の \lean{AdmissibleData.auxiliaryScalarInverseLocalLogBound}。$\rho_p$ は、仮定の、比の上界）。
 \end{enumerate}
 \end{theorem}
 
@@ -8625,9 +8643,9 @@ $b_{\mathrm{aux}}$ の $x^{99}$ は (5)、$x^{202}b^2$ は (1)(4) から。分�
 
 \begin{lemma}[$L$ 値の比の積の逆数の、一つの $\iota$ での大きさ（一般の形）]\label{lem:C-auxheight-general}
 \leanhead{\lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le}}{NumberTheory/ClassField/NumberTheory/Twists/LValues}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s$ を有限集合、$\vartheta$ を指標、$i \in s$ ごとに、指標 $\nu_i$ と $n_i, z_i \in \mathbb{N}$、$\mathcal{M}$ を素点の集合、$Q$ を素点の有限集合、$e \in \mathbb{Z}$ とする。$p \nmid \prod_{w \in Q}\mathrm{N}w$ で、$i \in s$、$1 \le k \le z_i$ について、$\bigl|\iota\bigl(\varrho(\nu_i, k; \vartheta^{n_i})^{-1}\bigr)\bigr|_p \le e^{a_{i,k}}$ なら
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s$ を有限集合、$\vartheta$ を指標、$i \in s$ ごとに、指標 $\nu_i$ と $n_i, z_i \in \mathbb{N}$、$\mathcal{M}$ を素点の集合、$Q$ を素点の有限集合、$r \in \mathbb{Z}$、$a_{i,k} \in \mathbb{R}$ とする。$p \nmid \prod_{w \in Q}\mathrm{N}w$ で、$i \in s$、$1 \le k \le z_i$ について、$\bigl|\iota\bigl(\varrho(\nu_i, k; \vartheta^{n_i})^{-1}\bigr)\bigr|_p \le e^{a_{i,k}}$ なら
 \[
-  \Bigl|\iota\Bigl(\Bigl(\bigl(\textstyle\prod_{w \in Q}\mathrm{N}w\bigr)^{e/2}\prod_{i \in s}\Lambda_{z_i}\bigl(\nu_i; \vartheta^{n_i}\bigr)\Bigr)^{-1}\Bigr)\Bigr|_p \;\le\; \exp\Bigl(\sum_{i \in s}\sum_{k=1}^{z_i}a_{i,k}\Bigr) .
+  \Bigl|\iota\Bigl(\Bigl(\bigl(\textstyle\prod_{w \in Q}\mathrm{N}w\bigr)^{r/2}\prod_{i \in s}\Lambda_{z_i}\bigl(\nu_i; \vartheta^{n_i}\bigr)\Bigr)^{-1}\Bigr)\Bigr|_p \;\le\; \exp\Bigl(\sum_{i \in s}\sum_{k=1}^{z_i}a_{i,k}\Bigr) .
 \]
 \end{lemma}
 
