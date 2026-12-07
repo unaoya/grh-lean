@@ -3634,6 +3634,20 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 「残す」の 29 件（C 14、D 15）は、そのままでよい（名前に数学の意味が在る、と仕分けたもの）。
 - **監視の一覧の数（717＋845）は、構造体の射影・欄を含むので、「畳める定義の数」としては使わない。** 手書きの分だけを数える道具に直すなら、宣言の表の列だけでなく、ソースの `def`・`abbrev` の行で拾う。急がない。
 
+### Unused の波：消す・動かすの一覧が決まった（2026-12-07。利用者の了承。表は for-main/UNUSED_snap6.{md,tsv} と、手順の案 UNUSED_snap6_PLAN.tsv。印 snap-20261207-6 で作った。Lean は動かしていない）
+
+- **A が、手順の案（UNUSED_snap6_PLAN.tsv）の順に実施する。lakefile に `Unused` を足すのは、監視。**
+  - 消す：表の「消す」91 件のうち、**下の二つを除いた 89 件**。丸ごと消せるファイルは 6（`ApartLevelPlaces`、`DeepLevelRestriction`、`LocalPrimeSums`、`ThetaLift/PathPeriods/ColumnPointMaps`、`NormalFormExamples`、`TruncatedEdgeColength`。うち 4 は、ほかのファイルの import を外す）。`carrierSplittingSecondRowsFirst` は、`ComparisonGluingData` の `open … (…)` の並びからも外す。C・D の仕分けで出た `AdmissibleData.integralAlgebraicPartGeometricMean` も、ここで消す。
+  - `src/Unused/` へ動かす：48 件（全部、宣言の切り出し）。`Unused` は、証明の側（届く宣言）だけを import し、証明の側からは import しない。ビルドと検査はする。中は、今後、直しの対象にしない。順番は、消すのが先。
+  - `@[simp]` を付ける：10 件（一般の定義についての、基本の rfl の補題）。
+  - 誤検出 209 件は、そのまま。
+- **消さない二つ（E へ）**：`AdmissibleData.ordinaryPrimeLoss_le_of_ordinarySmall`、`AdmissibleData.exceptionalPrimeLoss_le_of_exceptionalSmall`（今朝、E が足した、素数の種類ごとの損の上界）。いまは、どこからも使われていない。**消さずに、和の証明で使う形にする。**
+  - いま：和 `sum_allowedLoss_mul_log_le_errorUnit` は、一般の `ThetaLift.sum_primeLossByKind_mul_log_le` を一度呼び、その中で、和を「ふつうで ±1 mod m でない／ふつうで ±1 mod m／例外／レベル」の四つに分けて、private の補題で抑える。種類ごとの上界の補題は、使わない。
+  - 頼むこと：種類ごとの、素数ごとの上界（例外、ふつう、レベル）を、仮定として受ける形の和の補題にして、データの側は、種類ごとの上界の補題を渡す。ふつうの素数の上界は、衝突の項を残さずに、合同（±1 mod m かどうか）で分けた二つの上界（`7fa/p`、`7mfa/p` に当たるもの。丸めない形）を、公開の補題にする。**署名の案を先に**（報告に置く。文書役が見る）。素数は、種類で分けて評価する、の決まり（code-quality.md 7.3.2）。
+- **迷う 49 件**：うち 18 は、レーンが作業中のもの（B の格子の書き直し 10、C 3、D の第一因子 5。一覧は UNUSED_snap6.md の「迷う」の節）。B・C・D が、「これから使う／もう要らない」を、報告に一行ずつ書く。残り 31 は、表の案（Unused へ 17、消す 14）のとおりにしてよい。
+- 文書が名を挙げている宣言が 7 件在る（消す 4、迷う 2、Unused へ 1）。文書の側は、文書役が、印の取り込みの時に直す。
+- 済んだら、監視が、届かない宣言を数え直す（Unused を別に数える）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
