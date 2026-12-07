@@ -4077,6 +4077,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 | 第 3 段（対数を定義に） | 直して通す。**進めてよい** | 欄の接尾 `_of_natScales`・`_of_places` は「仮定から」と読める。主張を言う名前に。11 個の補題は、従来の名前・型のままで引ける（確かめた） |
 | 第 4 段（extends の段） | **返事は、もう少し待つ**（段の数と名前を、利用者と相談している） | 見立ては、記録に在る：順と、条件の置き場所は、よい。x だけの段（欄が一つで、条件が無い）をやめて五段にする案、`PrincipalLevel` は既存の `principalLevel`（部分群。266 か所）と紛れるので `LevelPrimes` に、の二点を諮っている。A に尋ねたいこと：**x だけの段を置く理由**（`HasLogBound` を、x の段で取る計画が在る、など）が在れば、報告に。x の大きさの条件は (S1)・(S2) として、b との比で書いて在るので、`exp_logX` や「x が大きい」を使う補題は、x₁・b の段を取ることになる |
 
+### A の、文書 #55 の第 4 段（extends の段）への返事（2026-12-07 23:5x、文書役。利用者の了承）
+
+根拠は `study/private/par/for-main/REVIEW_A55_stages_20261207.md`（1 節に、段ごとの欄の表：A の案と、直した案）。**直して通す。進めてよい。**
+
+- **五段にする**（x だけの段 `PrimeSumScale` は置かない。欄が自然数一つで、条件が無い。x は、`TowerRanks` に入れる）。A に、x の段を置く理由（`HasLogBound` を x の段で取る計画、など）が在れば、実装の前に報告に書いてほしい。在れば、考え直す。
+- **段と名前**：`TowerRanks`（x、m、r、s。条件：m・r の範囲と冪、s ≤ 32 log x）→ `SparsePlaces`（Φ_b。類が −1、疎）→ `WeightScales`（x₁、b。(S1)〜(S5)、q₁x₁ ∣ b、towerDeg ≤ #Φ_b · log b）→ `LevelPrimes`（p₀、p₁、π_M。**`PrincipalLevel` は、既存の `principalLevel`（合同部分群。266 か所）と紛れるので、この名前に**）→ `AdmissibleData`（N、π_N）。
+- **決まるもの・補題は、いちばん早い段の名前空間に置く**（`E`・`Φ`・`q₁`・`f`・`aPlaces`・`k`・`t`・`gap` などは `TowerRanks`、`a`・`weight`・`liftWeight`・`errorUnit` などは `WeightScales`、`M`・`jetSize` は `LevelPrimes`）。`D.E` のような引き方は変わらない。全名で書いた所（約 35 か所・20 ファイル）は、名前が変わる：直す。主張の変わった宣言の一覧に、名前の対応（旧 → 新）を載せる（文書の `\lean{AdmissibleData.E}` などを、こちらで直す）。
+- 注意：`exp_logX`（exp D.logX = D.natX）は、x > 0 が要り、それは (S1)・(S2) からしか出ないので、`WeightScales` の段の補題になる。`Data/Sizes/Ranks.lean` の `ten_thousand_le_m` なども、同じ理由で `WeightScales` を取る。
+- **段だけを取る形にできる所**の一覧に、`Data/Sizes` の分が無い（Endgame の 2 件だけだった）：足す。段だけを取る定理を書くには、`HasLogBound` の類の引数を、段に変える必要が在る：それをやるか・やらないかの見立ても、報告に（今回の範囲の外でよい）。
+- 文書は、段が検査済みに入ったら、2 章のデータの定義を、この五段に合わせる（r と、疎であることの条件も、2 章に入れる）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
