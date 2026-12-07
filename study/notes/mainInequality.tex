@@ -2088,7 +2088,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 どちらも、「平行移動したデータの核の行列 $J_c(\omega(g, h)\phi)$ が、ベクトルの大きさを何倍にするか」の評価である。データの条件は、大きさの側が「係数の絶対値の和が、すべての共役で $B$ 以下」、割り切れ方の側が「係数が $p$ 進で整」。倍率の主な項は、大きさの側が、行の長さ $\ell$ ごとの $\tfrac12(\log\ell! + \ell\log(|\sigma(c)|^2/\Omega))$、割り切れ方の側が、列の数から決まる $\mathrm{D}_p$ である。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{定理 A(a)。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
-\item \textbf{定理 A(b)。}(1) は、$p \nmid p_Nd\,q_\psi$ の場合（解釈~\ref{thm:generic}）と、$p = p_N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（解釈~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - (\sum_{h < n_{j+1}}h)\,f\,n_{j+1}(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)$ である（引く項は、階乗の損。丸めると $f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ 以下）。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
+\item \textbf{定理 A(b)。}(1) は、$p \nmid q_\psi$、$p \ne p_N$、$p \notin \mathcal{P}_{\mathrm{ns}}$ の場合（定理~\ref{thm:generic}）と、$p = p_N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（解釈~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - (\sum_{h < n_{j+1}}h)\,f\,n_{j+1}(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)$ である（引く項は、階乗の損。丸めると $f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ 以下）。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
 \item \textbf{上の列で、$\pi_M$ と $\bar\pi_M$ が噛み合って、損が $0$ になる仕組み。}上の列の核（\lean{AdmissibleData.liftKernel}）は、微分を $\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測る（Lean では \texttt{star piMBar * jetScale}）。定理~\ref{thm:jetdiv} (1) は、水準 $\delta$ の標準のデータ $\mathrm{Std}_p(\delta)$（定義~\ref{def:vacuumcomb}）を尺度 $c$ で見ると、ゲージが高々 $\bigl(|\iota(c)|_p/|\iota(\bar\delta\,d)|_p\bigr)^{\mathrm{B}(\kappa)}$ 倍になる、という形である。上の列の平行移動は、$\bar\pi_Mx_j$ が整（解釈~\ref{sub:def:weak} (a)。\lean{ThetaLift.Seesaw.weightedChainTranslations}）なので、データは、水準 $\delta = \bar\pi_M$ の標準のデータである（\lean{AdmissibleData.translateDatum_mem_standardData}）。核の尺度は $c = \pi_M$（Lean の \texttt{star piMBar}）。だから $c/\bar\delta = 1$ で、因子は $|\iota(d)|_p^{-\mathrm{B}(\kappa)}$ だけになり、$p \ne d$ では $1$、つまり損が $0$ である（使う補題は \lean{CyclotomicTower.Parameters.mem_raises_one_of_standardData_of_prime_ne} と \lean{ThetaLift.gaugeLe_weightedChainSum}。注釈も「データは $\delta = \bar\pi_M$ について標準で、尺度は $\bar\delta$」と言う）。$p \nmid M$ では、どの $\delta$ でもよく、$\delta = 1$ と $|\iota(\pi_M)|_p \le 1$（\lean{NumberFields.norm_padic_star_le_one_of_isIntegral}）を使う。
 \item \textbf{なぜ、共役か。}平行移動が核に入る仕方が、リーマン形式について共役線形だからである（選んだ素点と、その共役の、どちらで分母を持つか、の話ではない）。水準 $\delta$ のデータを尺度 $\bar\delta$ で見ると、テータの積の $\delta\bar\delta$ 乗と、整な級数の積になる（\lean{exists_jetSeries_map_eq_thetaProd_pow_mul}）。平行移動したテータ $T_v\theta$ の指数の因子には $\bar v$ が入り、同種写像 $[\bar\delta]$ と $\delta v \in \Lambda$ の下で、$(T_v\theta)(\bar\delta z) = \theta^{\delta\bar\delta}\cdot(\text{整})$ となる（\lean{rescale_twistedTranslate_thetaTaylorQuotient_spec}）。リーマン形式 $\mathcal{E}$ について $\mathcal{E}(\bar\delta l, u) = \mathcal{E}(l, \delta u)$、つまり $\bar\delta$ の随伴が $\delta$ である（\lean{twistedTranslate_comp_mem} の証明の注釈）。平行移動の側の $\delta$（整性）と、変数の側の $\bar\delta$（尺度）が、組になる。
 \item \textbf{仕組み}は、下の解釈~\ref{int:jet-measures}（大きさと、割り切れ方の、それぞれ）と、解釈~\ref{int:sfin-birth}（割り切れ方の段ごと。置き換えの費用が、合同式を安い側に課すので $\mathrm{D}_p$ の中の $\min$ になること）。
@@ -2745,7 +2745,7 @@ Lean の証明の構造から読める理由は、次のとおり（「一つで
 \item \textbf{二つは、互いに補い合う。}片方の側の評価に、もう片方の側の固定群の自明さを使う。どちらが「$p$ から離れた方」になるかは、$p$ による。だから、良い冪等元は、両方の素数で要る。
 \item \textbf{$D$ の存在の証明でも、二つが要る（こちらは、作り方の都合）。}$K$ の整数 $\pi_M$ で $\pi_M\bar\pi_M = M$ となるものを、類数 $h_K$ についての鳩の巣論法で作る：窓から取った $h_K + 1$ 個の、分解する素数のうち、上の素イデアルの類が等しい二つ $p_i$、$p_j$ を選ぶと、積のイデアルが単項になる（\lean{exists_prime_pair_norm}）。素数一つで作るには、単項な素イデアルの上の素数が要り、ヒルベルト類体でのチェボタレフの定理が要る。Lean は、それを使わない。$\pi_N$ は、$E$ が $i$ を含むので、$p_N = a^2 + b^2$ から $a + bi$ として、一つの素数で作れる。
 \item \textbf{二つにしたための費用。}$p_0$ と $p_1$ の大きさが揃っていること（$M/b \le p_i^2$。ポアンカレ写像の残りの項の評価で使う）。ほぼ等長の誤差と、次元の損が、素数ごとの分の二倍になること。
-\item \textbf{二つを区別しない所。}$\chi_M$、$s_\infty$ の $\log M$、局所の損の $b\,v_p(M)$、テータの尺度、上界の側は、$M = p_0p_1$ を、まとめて、対称に使う。素数が一つでも、同じ議論が通りそうである（推測）。
+\item \textbf{二つを区別しない所。}$\chi_M$、$s_\infty$ の $\log M$、局所の損の $c_{\mathrm{tame}}\,v_p(M)$、テータの尺度、上界の側は、$M = p_0p_1$ を、まとめて、対称に使う。素数が一つでも、同じ議論が通りそうである（推測）。
 \end{itemize}
 \end{interpretation}
 %% END 4CAS
@@ -3009,7 +3009,7 @@ $e$ の中の $3m$（\lean{denominatorExponent}）は、\textbf{空間 $S$ の�
   12f\log M + 2f\,n\log(2b + n) + 12\,C\,q_1^2,\qquad n = \lceil 6b/k\rceil
 \]
 （\lean{ThetaFunction.sharpnessVacuumConjugateBound_le_exp}、\lean{hasSharpnessCouplings_of_nearPairs}。丸める前の数は、定義 \lean{ThetaFunction.sharpnessVacuumConjugateBound}（整数の因子 $M^{12f}\prod_\tau B_\tau^2$ と、真空の共役の上界の積）として、取り出されている）。主な項は $12fb\log(2b)/k$ で、$m$ を含まない。$\tfrac{fm}{k}b$ に丸めるのに、$12\log(2b) \lesssim m$ を使っている。組は、一本あたり $k/2$ 個で、ノルムの二乗で $2$ 倍（$\mathrm{main}$ の式では $k$ 本）、持ち上げは $m$ 本なので、一次元あたりの本当の大きさは、$f\,m\,b\,\log b$ の定数倍で、$m$ について一次である。
-\item \textbf{射影の分母（下界。本当の釣り合い）。}$r\,\mathcal{B}$ の $\mathcal{B} = u/(mk)$ は、良いひねりの、分母の和 $\sum_pd_p$ の上界として決めた数で、$m\cdot r\cdot\mathcal{B} = u\,r/k \le L$ となるように取ってある。和の丸める前の式（解釈~\ref{lem:C-sums} の $\Pi$）の主な項は $4\cdot10^6\,f\,\tfrac{m}{k}\,b\log M$（$\log M \approx 21\log b$ なので、$f\,\tfrac{m}{k}\,b\log b$ の定数倍）。$r$ 倍して、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍になる。つまり、これも、$f\,m^2\,b$ の大きさの誤差である。二つの項で、事情が違う。結晶的な項の $m/k$ は、本当の量から来る（「小さい跳びの数 $\times\,k \le r\,m$」。\lean{IsMainSummandWeights} の条件 \texttt{card\_small\_le}）。馴分岐の項の $m/k$ は、丸めである。和で主になるのは、結晶的な項なので、全体としては、$f\,m^2\,b\log b\cdot(r/k)$ の程度で、丸めではない。
+\item \textbf{射影の分母（下界。本当の釣り合い）。}$r\,\mathcal{B}$ の $\mathcal{B} = u/(mk)$ は、良いひねりの、分母の和 $\sum_pd_p$ の上界として決めた数で、$m\cdot r\cdot\mathcal{B} = u\,r/k \le L$ となるように取ってある。和の丸める前の式（解釈~\ref{lem:C-sums} の $\Pi$）の主な項は $12\cdot10^5\,f\,\tfrac{m}{k}\log C_{\mathrm{crys}}$（$\log C_{\mathrm{crys}} \approx 2b\log b$ なので、$f\,\tfrac{m}{k}\,b\log b$ の定数倍）。$r$ 倍して、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍になる。つまり、これも、$f\,m^2\,b$ の大きさの誤差である。結晶的な項の $m/k$ は、本当の量から来る（「小さい跳びの数 $\times\,k \le r\,m$」。\lean{IsMainSummandWeights} の条件 \texttt{card\_small\_le}）。馴分岐の項 $4f\,c_{\mathrm{tame}}\log M$ は、$b$ について $\log b$ の定数倍で、主な項より小さい。全体としては、$f\,m^2\,b\log b\cdot(r/k)$ の程度で、丸めではない。
 \end{enumerate}
 \textbf{共通の形。}三つとも、「一本あたりの費用が $m$ に比例し、それが $m$ 本」である。$m$ は、反復持ち上げの幾何（組の数 $m/2$、$W_j$ の負の個数、補助の空間の階数）を通して、一本の費用に入っている。
 ほかに、持ち上げの対の誤差の $\pm4f$ は、丸めである（オイラー積の評価の変数を $2$ に固定したため。$4f\cdot2^{2-k}$ まで下げられる）。
@@ -3627,7 +3627,7 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\
 定理 A(b)：和 & $\sum_p\mathrm{err}_p\log p \le f\,a(\log b)^3$ & $f\,a\log b$ の定数倍（$p_N$ の分が主） & 調和級数、$\log p \le \log x_1$ \\
 定理 B：重複 & $\tfrac52(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}) \le 5\log(1 + 2b^2)$ & $\approx 20\log b$ & --- \\
 体積の逆数 $F$：比較作用素 & $3\,f\,m\,b(\log b)^2$（一本） & $f\,m\,b\log M$ の数百倍 & $\log M$ と定数を $(\log b)^2$ で \\
-体積の逆数 $F$：射影の分母 & $r\,\mathcal{B}$、$\mathcal{B} = \tfrac{fa(\log b)^3}{mk}$ & $r\cdot4\cdot10^6f\tfrac{m}{k}\cdot2b\log b$ & $\Pi \le \mathcal{B}$。$b\log M$ の項（候補 142） \\
+体積の逆数 $F$：射影の分母 & $r\,\mathcal{B}$、$\mathcal{B} = \tfrac{fa(\log b)^3}{mk}$ & $r\cdot12\cdot10^5f\tfrac{m}{k}\cdot2b\log b$ & $\Pi \le \mathcal{B}$ \\
 補う族：補助の形式 & $(\mathrm{dim} - n)(x^{99} + x^{202}b^2)$ & $b^2$ は本物（レベル $\pi_M^{\,b}$） & $x$ の冪は包み \\
 ポアンカレ写像：誤差 & $b^{-6} + 4b^{-4}$ & $2^{-\varrho}$ と、$(b^3/M)^{kf}\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})$ & $b$ の冪への換算 \\
 \bottomrule
@@ -5675,7 +5675,7 @@ $p_N$ は、$K$ で分解し、$x_1$ より大きいので、$\mathrm{gain}_{p_N
 \toprule
 種類 & 利得 & 損（証明が出す量。解釈~\ref{int:Ab-loss}） & 議論 \\
 \midrule
-分解、または $p \ge x_1$（$p \ne p_N$） & $0$ & $0$ & 整を保つ（解釈~\ref{thm:generic}） \\
+分解、または $p \ge x_1$（$p \ne p_N$） & $0$ & $0$ & 整を保つ（定理~\ref{thm:generic}） \\
 小さい非分裂、例外でない、$\not\equiv \pm1$ & あり & 衝突 $\le 2fa/p$（$e \ge \lceil\log_pm\rceil + 1$ から）＋図形の比べ $\le 5fa/p$ & 一段の割り切れ方を、$m$ 段ぶん足す（定理~\ref{thm:nonexc}） \\
 小さい非分裂、$\equiv \pm1 \bmod m$ & あり & 衝突 $\le 2mfa/p$（$e \ge 1$ から。$m$ 倍）＋図形の比べ & 同じ議論。損だけ $m$ 倍 \\
 例外 & あり & 図形の比べ $\le 5fa/p$ ＋印の付いた加群の損 $\le 17fa/p$（隣への移し $\le 2fa/p$ と、余長） & 加群 $S_p$ を、ヘッケ作用素でずらす。ヘッケの余長の定理（\ref{sec:Ab-exceptional}） \\
@@ -5709,10 +5709,24 @@ $p$ を素数、$\delta \in \mathcal{O}_K$、$\delta \ne 0$、$p \ne d$ とす�
 このとき、$\sum_{o}\Psi(o)\,\theta_{m-1}(\Phi_{o,m-1})\circ\cdots\circ\theta_0(\Phi_{o,0})\,v$ のゲージは、$1$ 以下である。
 \end{theorem}
 
-\begin{interpretation}[$p \nmid Nd\,q_\psi$ では、整を保つ]\label{thm:generic}
-（定理~\ref{thm:generic-general} を、$\delta = \bar\pi_M$、上の列の核、$\Phi_{\mathbf{x},j} = \phi_{\mathbf{x},j}$ で使い、制限を取った形。一般の定理は、$p \ne p_N$ を要らない。データに当てはめた定理 \lean{AdmissibleData.gaugeLe_expandedChain_of_notMem_smallNonsplit} は、仮定が「$p \nmid q_\psi$、$p \ne p_N$、$p \notin \mathcal{P}_{\mathrm{ns}}$」で、下の主張の仮定（$p \ne d$）とは違う：$p \ne d$ で、小さい非分裂の素数の場合を、含まない。下の形（$p \nmid q_\psi$、$p \ne p_N$、$p \ne d$）の宣言は、いまの Lean に無い。）
+\begin{theorem}[$p \nmid q_\psi$、$p \ne p_N$、$p \notin \mathcal{P}_{\mathrm{ns}}$ では、展開した鎖は、整を保つ]\label{thm:generic}
+\leanhead{\lean{AdmissibleData.gaugeLe_expandedChain_of_notMem_smallNonsplit}}{MainProof/UpperBound/ProjectedPoincareMinorCoordinates/OrdinaryPrimeStandardBounds.lean:128}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tm}$、$\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ とし、次を仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $p \nmid q_\psi$、$p \ne p_N$、$p \notin \mathcal{P}_{\mathrm{ns}}$（$p$ は、小さい非分裂の素数でない）。
+\item $\Psi(\mathbf{x}) \ne 0$ なら、$\mathbf{x}$ は、$(q_\psi\,p_N,\ \bar\pi_M)$ の重みつきの平行移動の列（\lean{weightedChainTranslations}）。
+\item $(\Psi, (\phi_{\mathbf{x},j}))$ は、上の列の核（ひねり $\psi$）について、$p$ で整な、重みつきの鎖（\lean{ThetaLift.IsIntegralWeightedChain}）。
+\end{enumerate}
+このとき、すべての $v \in \mathcal{A}_{X,\iota}$ について、$\Theta^X_{\psi,\Psi}v$ のゲージは $1$ 以下：$\|(\Theta^X_{\psi,\Psi}v)(g)\|_{\iota,g} \le 1$（$\forall\,g \in G_m$）。
+\end{theorem}
 
-$\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\psi$、$p \ne p_N$、$p \ne d$、$v \in \mathcal{A}_{X,\iota}$ とする。このとき $\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\|_{\iota,h} \le 1$（$\forall\,h \in G(Y_m)$）。
+\begin{interpretation}[定理~\ref{thm:generic} の読み方]\label{int:generic-reading}
+\begin{itemize}[leftmargin=*,nosep]
+\item 定理~\ref{thm:generic} は、一般の定理~\ref{thm:generic-general} を、$\delta = \bar\pi_M$、上の列の核、$\Phi_{\mathbf{x},j} = \phi_{\mathbf{x},j}$ で使ったものである。一般の定理が、素数について仮定するのは $p \ne d$ だけである。$p \nmid q_\psi$ と $p \ne p_N$ は、一般の定理の仮定 (2)（平行移動したシュワルツ関数が、標準のデータであること）を、データで確かめるのに使う（\lean{AdmissibleData.translateDatum_mem_standardData}）。
+\item 素数の範囲。$d$ は、小さい非分裂の素数である（$d < x_1$ で、$\chi_K(d) = 0$）。だから、$p \notin \mathcal{P}_{\mathrm{ns}}$ から $p \ne d$ が出て、一般の定理が使える。逆に、$p \ne d$ の小さい非分裂の素数でも、一般の定理は成り立つが、定理 A(b) は、そこでは、整を保つことでなく、利得 $\mathrm{gain}_p$ のある評価（定理~\ref{thm:nonexc}）を使う。
+\item 素数の四つの種類（例外の小さい素数、ふつうの小さい非分裂の素数、$p_N$、残り）のうち、この定理は、「残り」の素数の主張である：損も利得も $0$。
+\item 制限 $\mathrm{res}$ を取った形 $\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\|_{\iota,h} \le 1$（$h \in G(Y_m)$）は、定理 A(b) の証明（\lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}）の中で、この定理から出す。その形の宣言は、いまの Lean に無い。
+\end{itemize}
 \end{interpretation}
 
 \begin{definition}[図形から決まる、割り切れ方の指数]\label{def:divbound-general}
@@ -5833,7 +5847,7 @@ $S_p$ は、素数の種類で、次のように定義されている（調査�
 \toprule
 $p$ & $S_p$ & 余長の指数 & (3) の出どころ \\
 \midrule
-$p \notin \mathcal{P}_{\mathrm{ns}}$、$p \ne p_N$ & $\mathcal{A}_{X,\iota}$ & $0$ & 解釈~\ref{thm:generic}（$\mathrm{gain}_p = \mathrm{err}_p = 0$） \\
+$p \notin \mathcal{P}_{\mathrm{ns}}$、$p \ne p_N$ & $\mathcal{A}_{X,\iota}$ & $0$ & 定理~\ref{thm:generic}（$\mathrm{gain}_p = \mathrm{err}_p = 0$） \\
 $p \in \mathcal{P}_{\mathrm{ns}}$、例外でない & $\mathcal{A}_{X,\iota}$ & $0$ & 定理~\ref{thm:nonexc} \\
 $p \in \mathcal{P}_{\mathrm{ns}}$、例外 & $Y^m\mathcal{A}_{X,\iota} + p^{j_p}\mathcal{A}_{X,\iota}$ & $\le \mathrm{mc}(\Lambda)\cdot\dim\mathcal{A}_X \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ & \ref{sec:Ab-exceptional} \\
 $p = p_N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le \mathrm{err}_{p_N}\cdot\dim\mathcal{A}_X$ & \ref{sec:Ab-levelN} \\
@@ -8104,11 +8118,11 @@ $N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位
   \mathrm{ram}_p &= 2^{-p}, \\
   \mathrm{sel}_p &= (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}, \\
   r_p &= 4\,v_p\bigl(p_{i(p)} - 1\bigr) + 2^{-p}, \\
-  \lambda_p &= 4f\cdot10^6\,\frac{m}{k}\Bigl(b\,v_p(M) + \mathrm{crys}_p\Bigr), \\
+  \lambda_p &= 4f\Bigl(c_{\mathrm{tame}}\,v_p(M) + 3\cdot10^5\,\frac{m}{k}\,\mathrm{crys}_p\Bigr),\qquad c_{\mathrm{tame}} = 2t\Bigl(3r^2\bigl((r + t)r + 1\bigr)^2 + 150\bigl((\tfrac{\Delta}{2})^2 + 4t + 2\bigr)\Bigr), \\
   \eta_p &= t\,v_p(h_{\mathrm{odd}}) + \Bigl(8ft + 2 + (4t + 1)\bigl(\tfrac{\Delta}{2}\bigr)^{22} + \tfrac{\Delta}{2}\Bigr)v_p(N_{\mathrm{GL}}), \\
   c_p &= \lambda_p + \mathrm{sel}_p + 2t\cdot\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})
 \end{align*}
-（$\mathrm{crys}_p$ は、$p$ の上の、結晶的な損失 \lean{crystallineLoss}。$\Delta/2$ は、半分の隙間。Lean の名前は、順に \lean{twistRamificationAllowance}、\lean{GoodTwists.Selmer.twistedSelmerLengthBudget}、\lean{GoodTwists.Selmer.inverseRatioValuationAwayFromPrime}、\lean{localDefectPerRankBound}、\lean{GoodTwists.Selmer.ribetErrorAtGroupVal}、\lean{projectionDenominatorValuationBudget}）。素数ごとの、三つの上界（対数の単位）を
+（$\mathrm{crys}_p$ は、$p$ の上の、結晶的な損失 \lean{crystallineLoss}。$c_{\mathrm{tame}}$ は、馴分岐の型の損の係数 \lean{tameDefectValuationCoefficient}（中の式は \lean{tameCupExponent}）で、$b$ によらない。$\Delta/2$ は、半分の隙間。Lean の名前は、順に \lean{twistRamificationAllowance}、\lean{GoodTwists.Selmer.twistedSelmerLengthBudget}、\lean{GoodTwists.Selmer.inverseRatioValuationAwayFromPrime}、\lean{localDefectPerRankBound}、\lean{GoodTwists.Selmer.ribetErrorAtGroupVal}、\lean{projectionDenominatorValuationBudget}）。素数ごとの、三つの上界（対数の単位）を
 \[
   \rho_p = r_p\log p,\qquad \pi_p = c_p\log p,\qquad d_p = \bigl(c_p + v_p(h_1)\bigr)\log p
 \]
@@ -8133,7 +8147,7 @@ $p \nmid N_{\mathrm{GL}}$ なら $\mathrm{sel}_p = 2^{-p}$、$p \nmid p_{i(p)} -
 \toprule
 集合 & 定義 & $0$ でなくなる数 \\
 \midrule
-$S_M$ & $\{p : p \mid M\} = \{p_0, p_1\}$ & $\lambda_p$ の $b\,v_p(M)$ \\
+$S_M$ & $\{p : p \mid M\} = \{p_0, p_1\}$ & $\lambda_p$ の $c_{\mathrm{tame}}\,v_p(M)$ \\
 $S_{\mathrm{crys}}$ & $\{p : \mathrm{crys}_p \ne 0\}$、$\mathrm{crys}_p = v_p(C_{\mathrm{crys}})$ & $\lambda_p$ の $\mathrm{crys}_p$ \\
 $S_{\mathrm{GL}}$ & $\{p : p \mid N_{\mathrm{GL}}\}$ & $\mathrm{sel}_p$、$\eta_p$、$c_p$ の $v_p(N_{\mathrm{GL}})$ \\
 $S_\rho$ & $\{p : p \mid p_{i(p)} - 1\}$ & $r_p$ の $4v_p(p_{i(p)} - 1)$ \\
@@ -8154,13 +8168,13 @@ $p$ が、六つのどれにも入らなければ、$r_p = \mathrm{sel}_p = 2^{-
 \midrule
 どの集合にも入らない（$p > 2b$ の、ほとんど） & $2^{-p}$ だけ & ひねりは要る。局所の損は $0$（不分岐の道。フォンテーヌ・ラファイユの範囲に当たる） \\
 $S_{\mathrm{crys}}$（$p \le 2b$） & $\lambda_p \propto \mathrm{crys}_p \ge \lfloor 2b/p\rfloor$ & 局所の損の、三つの道：$p \le kt$（分岐した図）、$p > kt$ で $\mathrm{crys}_p \ge h^3$、$p > kt$ で $\mathrm{crys}_p < h^3$ \\
-$S_M$（$p_0$、$p_1$） & $\lambda_p \propto b$（丸め。証明が要るのは、$b$ によらない定数 $t\cdot T$。候補 142） & 局所の損の、馴分岐の型の道。ひねりは、もう一方の、$M$ の側の素数から作る \\
+$S_M$（$p_0$、$p_1$） & $\lambda_p = 4f\,c_{\mathrm{tame}}\,v_p(M)$（$b$ によらない） & 局所の損の、馴分岐の型の道。ひねりは、もう一方の、$M$ の側の素数から作る \\
 $S_{\mathrm{GL}}$、$S_\rho$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付値 & 議論は、ほかの素数と同じ。数だけが大きくなる \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{和への寄与}（解釈~\ref{lem:C-sums}）：$S_{\mathrm{crys}}$ の分 $\log C_{\mathrm{crys}} \approx 2b\log b$ が主。$S_M$ の分 $b\log M$ は、丸めた形では同じ大きさだが、本当は定数 $\times\log M$。$S_{\mathrm{GL}}$ の分 $A\log N_{\mathrm{GL}}$、類数の分は、$x$ の冪で、無視できる。$2^{-p}$ の分は、収束する級数。
+\item \textbf{和への寄与}（解釈~\ref{lem:C-sums}）：$S_{\mathrm{crys}}$ の分 $\log C_{\mathrm{crys}} \approx 2b\log b$ が主。$S_M$ の分は $4f\,c_{\mathrm{tame}}\log M$（$c_{\mathrm{tame}}$ は $b$ によらない）。$S_{\mathrm{GL}}$ の分 $A\log N_{\mathrm{GL}}$、類数の分は、$x$ の冪で、無視できる。$2^{-p}$ の分は、収束する級数。
 \item \textbf{議論が変わるのは、$S_{\mathrm{crys}}$ と $S_M$ だけ}で、それも、局所の損の所だけである。残りの四つは、付値として、数に入るだけ。
 \item 上界の側の種類（定義~\ref{def:Ab-kinds}）は、$K$ での分解と、$x_1$ で決まる。こちらは、重さ $b$ と、レベル $M$ で決まる。二つを並べた表は、\ref{sec:MI-primekinds}。
 \end{itemize}
@@ -8202,31 +8216,31 @@ $U$ を、素数の有限集合とする。
 \[
   \sum_{p \in U}c_p\log p \;\le\; 4f\cdot\Bigl(c_{\mathrm{tame}}\log M + 3\cdot10^5\,\frac{m}{k}\log C_{\mathrm{crys}}\Bigr) + A\log N_{\mathrm{GL}} + t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) + 2(1 + 2t),
 \]
-$c_{\mathrm{tame}}$ は、馴分岐の型の損の係数（\lean{GoodTwists.Selmer.sum_projectionDenominatorValuationBudget_mul_log_le} の引数）。
+$c_{\mathrm{tame}}$ は、馴分岐の型の損の係数（\lean{tameDefectValuationCoefficient}。定義~\ref{def:C-localexp} の式）。第一項は、Lean の \lean{GoodTwists.Selmer.localDefectLogSum} の $4f$ 倍。
 \item 素数ごとの数 $\pi_p \ge 0$ と $h \in \mathbb{N}$ について、$\sum_{p \in U}\pi_p\log p \le B$（$B \in \mathbb{R}$）なら、$\sum_{p \in U}\bigl(\pi_p + v_p(h)\bigr)\log p \le B + \log h$。
 \end{enumerate}
 \end{lemma}
 
 \begin{interpretation}[素数についての和]\label{lem:C-sums}
-（補題~\ref{lem:C-sums-general} を、データの数で読んだ形。違いが二つ在る。(ア) $\rho_p$ の和には、補題~\ref{lem:C-sums-general} (1) の仮定（$\sum_p\mathrm{ram}_p\log p \le 2$）が要る。下の主張には、書いていない。(イ) 下の $\Pi$ の第一項 $4\cdot10^6f\tfrac{m}{k}(b\log M + \log C_{\mathrm{crys}})$ は、補題~\ref{lem:C-sums-general} (2) の第一項を、上から丸めた形で、いまの Lean の、どの宣言の右辺とも一致しない。Lean で、和をデータの大きさと比べる所は \lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}。）
+（補題~\ref{lem:C-sums-general} を、定義~\ref{def:C-localexp} の数で読んだ形。(1) の仮定 $\sum_{p \in U}\mathrm{ram}_p\log p \le 2$ は、$\mathrm{ram}_p = 2^{-p}$ なので成り立つ（$\sum_p2^{-p}\log p \le 2$。\lean{GoodTwists.Selmer.sum_inverseRatioLogAtPrime_le_residueLinearGroupOrder} の証明の中で使う）。$\Pi$ は、補題~\ref{lem:C-sums-general} (2) の右辺そのものである。Lean で、和をデータの大きさと比べる所は \lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}。）
 
 素数のすべての有限集合 $U$ について
 \begin{align*}
   \sum_{p \in U}\rho_p &\;\le\; R := 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2, \\
-  \sum_{p \in U}\pi_p &\;\le\; \Pi := 4\cdot10^6\,f\,\frac{m}{k}\bigl(b\log M + \log C_{\mathrm{crys}}\bigr) \;+\; A\log N_{\mathrm{GL}} \;+\; t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) \;+\; 2(1 + 2t), \\
+  \sum_{p \in U}\pi_p &\;\le\; \Pi := 4f\Bigl(c_{\mathrm{tame}}\log M + 3\cdot10^5\,\frac{m}{k}\log C_{\mathrm{crys}}\Bigr) \;+\; A\log N_{\mathrm{GL}} \;+\; t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) \;+\; 2(1 + 2t), \\
   \sum_{p \in U}d_p &\;\le\; \Pi + \log h_1,
 \end{align*}
 $A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{crys}}$ は、結晶的な損失をまとめた自然数（\lean{crystallineLossInteger}。$\sum_p\mathrm{crys}_p\log p \le \log C_{\mathrm{crys}}$ の形で使う、と読んだ）、$N_{\mathrm{cyc}}$ は、$E$ を含む円分体の導手、$h_E$ は $E$ の類数。したがって、$\rho$ について比が小さい族では、$\bigl|\iota\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)\bigr|_p$ の対数の、素数についての和は $R$ 以下。
 \end{interpretation}
 
-\noindent 右辺は、丸める前の形である（定義を読んだ。和の補題の証明は読んでいない）：$b\log M + \log C_{\mathrm{crys}}$、$\log h_E$、$\log h_1$ が、そのまま出る。$R$ は、レベルの二つの素数の対数の和である（$p_i \le b^{11}$ なので、$R \le 88\log b + 2$）。
+\noindent 右辺は、丸める前の形である（定義を読んだ。和の補題の証明は読んでいない）：$c_{\mathrm{tame}}\log M$、$\log C_{\mathrm{crys}}$、$\log h_E$、$\log h_1$ が、そのまま出る。$R$ は、レベルの二つの素数の対数の和である（$p_i \le b^{11}$ なので、$R \le 88\log b + 2$）。
 
 下界の側は、これを、データの大きさの比べで、$R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + \log h_1 \le \mathcal{B}$ に丸めて使う（\lean{GoodTwists.Selmer.inverseRatioLogSumBound_le_of_dvd}、\lean{GoodTwists.Selmer.sum_projectionAndPairingLog_le_of_size_bounds}、\lean{GoodTwists.Selmer.projectionDenominatorLogSum_le_of_size_bounds}。$\mathcal{B} = fa(\log b)^3/(mk)$ は、定義~\ref{def:C-errors} のもの）。
 
 \begin{interpretation}[何を言っているか]\label{int:C-goodtwists}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{局所の条件と、和。}$\iota$ ごとの条件は三つ：導手が $p$ と素、$L$ 値の比が $p$ でほとんど割れない（$e^{\rho_p} = p^{r_p}$ まで）、射影の分母が小さい（$\pi_p$、$d_p$ まで）。族の条件は、この局所の三つだけで、素数についての和（解釈~\ref{lem:C-sums}）は、族にも $j$ にもよらない、データだけの事実として、別に述べてある。和の右辺 $R$、$\Pi$ は、丸める前の式である。
-\item \textbf{$\Pi$ の主な項は、$f\,\tfrac{m}{k}\,b\log b$ の定数倍である}（局所の損 $\lambda_p$ の和。$\sum_pv_p(M)\log p = \log M \approx 21\log b$ から）。持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。\ref{sec:MI-origins} で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。\textbf{ただし、この中の $b\log M$ は、丸めでできた大きさである}（解釈~\ref{int:C-primekinds}）。丸めを外すと、$\Pi$ の主な項は $\log C_{\mathrm{crys}} \approx 2b\log b$ だけになる。
+\item \textbf{$\Pi$ の主な項は、結晶的な損の分 $12\cdot10^5\,f\,\tfrac{m}{k}\log C_{\mathrm{crys}}$ である}（$\log C_{\mathrm{crys}} \approx 2b\log b$。調査の報告による）。$f\,\tfrac{m}{k}\,b\log b$ の定数倍で、持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。\ref{sec:MI-origins} で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。馴分岐の分 $4f\,c_{\mathrm{tame}}\log M$ は、$b$ について $\log b$ の定数倍（$c_{\mathrm{tame}}$ は $b$ によらない。$\log M \approx 21\log b$）で、主な項より小さい。以前の版の Lean では、この項が $b\log M$ に丸めてあった（候補 142）。いまの版では、丸めていない。
 \item \textbf{ひねりは、$\iota$ ごとに別である。}証明は、素数 $p$ と $\iota$ を一つ決めて、それに合わせたひねりを作る（調査の報告による）。無限素点は、出てこない。
 \item \textbf{一つのひねりの、最初の $m$ 個の冪が、同時に良い。}条件は、$\xi_\iota, \xi_\iota^2, \dots, \xi_\iota^m$ の全部についてである。
 \item \textbf{定理 C での使われ方。}比が小さいこと（(1)）は、スカラー（反復持ち上げの分解の比 $\rho_{ij}$、補助の形式の分母 $\tau_{ij}$）の、$\iota$ での大きさに使う。分母の条件（(2)、(3)）は、持ち上げ一本の費用（\ref{sec:C-liftcost} 章）の中で使う。
@@ -8280,7 +8294,7 @@ $p > kt$、$\mathrm{crys}_p < h^3$ & 不分岐。$p > 2b$ では、損が $0$（
 \end{center}
 四つとも、共通の核（キシン加群の議論。約 1,570 宣言）を使う。$p > 2b$ で損が $0$ になることも、核の全体を通して示されている。損の形は「跳びの高さ $\div\,(p - 3)$」（\lean{killsCokernel_of_isUnramified}）で、$p$ が重さより大きいと $0$ になる。
 \item \textbf{$\mathrm{crys}_p = 0 \iff p > 2b$。}$\mathrm{crys}_p = v_p\bigl((2b)!\cdot\prod_{|k - b| \le 30h^3}k^{h^3}\bigr)$、$h = r^8$（\lean{crystallineLoss}）。費用を払う素数は、少数ではなく、$p \le 2b$ の全部（約 $2b/\log b$ 個）である。和の主な項 $\log C_{\mathrm{crys}} \approx 2b\log b$ は、ここから来る。素数ごとに $b$ の程度を払う粗い評価では、和が $b^2$ になって、予算に入らない。
-\item \textbf{$\lambda_p$ の $b\,v_p(M)$ は、丸めである。}$p = p_i$ で証明が出す損は、$b$ によらない定数（$r$、$t$、$h$ の式）で、それを、大きさの比べで、$10^6\tfrac{m}{k}b$ 以下と見積もってある（\lean{GoodTwists.Selmer.two_mul_tame_exponent_le_tameCrystallineDefectBound}）。丸めを外す書き換えを、頼んである（候補 142）。 ただし、上界は、表現の成分ごとに、$x$ で割って使う（主成分は $x = 1$、階数 $1$ の指標の成分は $x = t$）。だから、丸めを外した入力は、定数 $T$ そのものでなく、$t\cdot T$ である（レーンの検査で分かった。依頼の式を、そう直した）。
+\item \textbf{$\lambda_p$ の、$M$ を割る素数での項は、丸めていない。}$p = p_i$ で証明が出す損は、$b$ によらない定数（$r$、$t$、$\Delta/2$ の式）で、定義~\ref{def:C-localexp} の $c_{\mathrm{tame}}\,v_p(M)$ が、それである（\lean{tameDefectValuationCoefficient}）。以前の版の Lean は、これを $10^6\tfrac{m}{k}b$ に丸めていた（候補 142 で外した）。上界は、表現の成分ごとに、$x$ で割って使う（主成分は $x = 1$、階数 $1$ の指標の成分は $x = t$）ので、係数は、定数 $T$ そのものでなく、$t\cdot T$ の形である（$c_{\mathrm{tame}}$ の頭の $t$）。
 \item \textbf{$2, 3, 5, 7$ が導手に入っている理由の一つ。}不分岐な図の補題が $7 \le p$（一部は $5 \le p$）を使う。導手を割る素数は、全部、「分岐した図、符号が一定」の道へ行く。$p = 2$ を分ける所は、一か所（\lean{four_dvd_cyclotomicChar_sub_one}）。
 \end{itemize}
 
