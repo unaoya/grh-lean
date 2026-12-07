@@ -3573,6 +3573,19 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
   - 案 (c)（二つのファイルを残して先へ）は、旧い class と新しい class が混ざるので、採らない。
 - `maxHeartbeats` を上げて通すのは、しない。
 
+### C の二件への返事：「10:41-C 非公開の対リフトの整性と共役の署名」は承認、「11:56-C 任意の列数で共用する担体積分」は直してから（2026-12-07。文書役。REPORT_C.md の署名と、grh-view/src の定義・使い手を、調べの作業が読んだ。Lean は動かしていない）
+
+**対リフト（4 署名と、private の略記）：案のとおり実装する。**
+- `pairLiftWithVacuumAndJetScale`（private abbrev）、`denom_smul_pairLift_mem_integralForm`、`integralAlgebraicPart_mem_integralAway_of_pairLift`、`exists_common_log_norm_term_atLevel`、`exists_map_inner_jetScaledPairLift_eq_mul`。使い手は同じファイルの中だけで、private は合っている。主張の `let` は消えている。
+- 検討を一つ（承認は止めない）：略記の中身は、既存の `CriticalPair.normalizedPairLiftAtLevel`（`CharacterLiftNorm.lean`）で `t = star π` と置いた形と同じ対象に見える。違いは指数の書き方（`boxes …` と `rowLengthSum`。等しいことは補題 `boxes_columnCount`）。一つの定義に寄せられるかを見て、結果を報告に書く。
+- ついでに：`exists_map_inner_jetScaledPairLift_eq_mul` の `(k : ℕ) … card n = 2 * k` は、偶数の条件にしか使っていない。`Even (card n)` にする（公開の `exists_norm_map_inner_jetScaledPairLift_eq_mul` も、一緒に）。
+
+**担体積分（2 定義）：直してから。同じ対象の二つめの定義になっている。**
+- `Exchange.carrierIntegralAtColumns`：既存の `Exchange.carrierTracePeriod`（`ComparisonData.lean`）と同じ積分。新しい定義は作らず、定理の主張を `carrierTracePeriod` で書く。使い手（`ComparisonOperatorFamily.lean`）の `unfold … carrierTracePeriodAtChoice carrierTracePeriod` での照合が、要らなくなるはず。
+- `Exchange.carrierTracePolynomialAtColumns`：同じ多項式が、既存の `carrierTracePeriodAtChoice` の中に書いてある。`rowAt`・`positive`・`columns` を引数に取る一つの定義にして、`carrierTracePeriodAtChoice` も、それを使う。名前は、中身の数学で（「AtColumns」は引数の種類を言っているだけ）。
+- 前の案の `targetCarrierTracePolynomial`・`targetCarrierIntegral` は、上の形にすれば要らなくなる。残さない、と報告に書く。
+- 使う側の四つの定理（`exists_mul_thirdExchangeLeftSide_eq_carrierIntegral`、`exists_carrierIntegral_eq_mul_stdClassSum_of_targetParameter` ほか）の、書き直した主張を、報告に並べる（いまは `let P₀`・`let W`・`let cols`・`let labels` が残っている。消えた形を見せてほしい）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
