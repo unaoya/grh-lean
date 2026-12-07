@@ -347,7 +347,7 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 ここから決まる量：
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{体積}：$Z(\psi) = \det(T_\psi^{*}T_\psi)$。$T_\psi^{*}$ は随伴で、数として定めるには、$V$ に内積を一つ決める。下の仮定 (H1) は、比 $Z(\psi)/Z(1)$ だけの主張で、結論も、内積の取り方によらない。$v_1, \dots, v_d \in V$ について、送った先のグラム行列式は、$\det\bigl(\langle T_\psi v_i, T_\psi v_k\rangle\bigr) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)$：送ったベクトルが張る平行体の体積（の二乗）は、写像の倍率と、もとの平行体の体積の積である。
-\item \textbf{指数}：$V$ の元の族 $y = (y_1, \dots, y_n)$ について、$N_{\iota,\psi}(y)$。$T_\psi y_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。解釈~\ref{def:index} の形）。
+\item \textbf{指数}：$V$ の元の族 $y = (y_1, \dots, y_n)$ について、$N_{\iota,\psi}(y)$。$T_\psi y_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義~\ref{def:index} の形）。
 \end{itemize}
 %% END 7GC9
 
@@ -1675,7 +1675,7 @@ $\mathrm{main}$ が、なぜ値を知らなくてよいか、短い行が上界�
 %% BLOCK id=7H4Y kind=interp role=summary topic=accounts
 %%   lean=AdmissibleData.shortFamilyLogCost_le uses=X8KW basis=reading collated=snap-20261207-3
 \begin{interpretation}[$\mathrm{gain}_p$ の行き先。前の形の定数 $c_B$]\label{int:cB}
-二つの定理（定理 A(a)、A(b)）は、同じ写像 $s\mathfrak{p}$ について、同じ数 $\mathrm{gain}_p$ を、別の側で言う：大きさの上界に $+2\sum_p\mathrm{gain}_p\log p$ が入り、割り切れ方では、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである（解釈~\ref{int:MI-gain}）。以前の Lean は、$c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$ で、打ち消してから二つの定理を述べていた。いまは、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（解釈~\ref{def:index}）で持つ。
+二つの定理（定理 A(a)、A(b)）は、同じ写像 $s\mathfrak{p}$ について、同じ数 $\mathrm{gain}_p$ を、別の側で言う：大きさの上界に $+2\sum_p\mathrm{gain}_p\log p$ が入り、割り切れ方では、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである（解釈~\ref{int:MI-gain}）。以前の Lean は、$c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$ で、打ち消してから二つの定理を述べていた。いまは、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。
 \end{interpretation}
 %% END 7H4Y
 
@@ -5386,9 +5386,8 @@ $\mathcal{O}$ を可換環、$V$ を $\mathcal{O}$ 加群、$M, M' \subset V$ �
 \]
 \end{definition}
 
-\begin{interpretation}[座標の格子、小行列式のノルム、ひねりごとの指数、余長のノルム]\label{def:index}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{ProductFormula.coordinateLattice}、\lean{ProductFormula.coordinateMatrix}、\lean{Matrix.maximalMinorNorm}、\lean{ProductFormula.coordinateMinorNorm}、\lean{Matrix.allMinorNorm}、\lean{ProductFormula.coordinateAllMinorNorm}、\lean{ProductFormula.colengthNorm}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
-
+\begin{definition}[座標の格子、小行列式のノルム、余長のノルム]\label{def:index}
+\leanhead{\lean{ProductFormula.coordinateLattice}、\lean{ProductFormula.coordinateLattice_mem_iff}、\lean{ProductFormula.coordinateMatrix}、\lean{Matrix.maximalMinorNorm}、\lean{ProductFormula.coordinateMinorNorm}、\lean{Matrix.allMinorNorm}、\lean{ProductFormula.coordinateAllMinorNorm}、\lean{ProductFormula.colengthNorm}}{NumberTheory/ProductFormula/CoordinateMinors.lean:25}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$V$ を $\mathbb{C}$ ベクトル空間、$J$ を有限集合、$c = (c_j)_{j \in J} : V \to \mathbb{C}^J$ を線形写像（座標）とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{座標の格子}：$\Lambda_\iota(c) = \{v \in V : |\iota(c_j(v))|_p \le 1\ (\forall\,j \in J)\}$。
@@ -5402,11 +5401,15 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$V$ �
 \[
   \mathrm{coN}_\iota(c; M) \;=\; \sup_{n \in \mathbb{N},\ x \in M^n}N_\iota(c; x) \;\in\; [0, \infty] .
 \]
-\item $\psi \in \mathrm{Tw}^{(m)}$、$c$ を $\mathcal{A}(Y_m)_\psi$ の座標、$y = (y_i)_{i \le n}$ を $\mathcal{T}$ の元の族とする。
-\[
-  N_{\iota,\psi}(c; y) \;=\; N_\iota\bigl(c \circ \Theta_\psi;\ y\bigr) .
-\]
 \end{enumerate}
+\end{definition}
+
+\begin{interpretation}[記号 $N_{\iota,\psi}$]\label{int:index-psi}
+$\psi \in \mathrm{Tw}^{(m)}$、$c$ を $\mathcal{A}(Y_m)_\psi$ の座標、$y = (y_i)_{i \le n}$ を $\mathcal{T}$ の元の族として
+\[
+  N_{\iota,\psi}(c; y) \;=\; N_\iota\bigl(c \circ \Theta_\psi;\ y\bigr)
+\]
+と書く。この記号に当たる定義は、いまの Lean に無い（\texttt{targetIndexNorm} は消えた）。Lean は、使う所で、右辺の形を、直に書く。
 \end{interpretation}
 Lean の (2)、(3) は、体 $F$、ノルム付きの体 $K$、環準同型 $F \to K$ と、$F$ の成分の行列について述べた、一般の線形代数の定義である（\lean{Matrix.maximalMinorNorm}）。ここでは $F = \mathbb{C}$、$K = \bar{\mathbb{Q}}_p$、準同型は $\iota$。
 
@@ -5414,10 +5417,9 @@ Lean の (2)、(3) は、体 $F$、ノルム付きの体 $K$、環準同型 $F \
 
 \noindent 指数は、ひねり一つごとの、式で定めた数 $N_{\iota,\psi}$ である（定義と主張を読んだ。存在を含む述語で述べていた以前の形との比べは、\ref{sec:history}）。
 
-\begin{interpretation}[A(b)：整な形式の像の、ひねりごとの指数]\label{thm:Abp}
-（いまの Lean の宣言と、形が違う所が在る。いまの Lean の宣言：\lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}、\lean{ProductFormula.coordinateMinorNorm_le_of_colengthNorm}、\lean{ProductFormula.primeSourceColength_bounds_of_colengthNorm_le}、\lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le}、\lean{ProductFormula.primeSourceColengthNorm}、\lean{ProductFormula.primeSourceColength}。これらの主張そのものは、この節には、まだ書いていない。照合の記録は、印 \texttt{snap-20261207-4}。）
-
-$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とし、すべての素数 $p$、$\iota$、$i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ があって $y_i = s\mathfrak{p}\,\varphi$ とする。このとき、$\iota$ ごとの数 $\kappa_\iota \in [0, \infty]$ と、$\psi \in \mathrm{Tw}^{(m)}$ と素数 $p$ ごとの、$\mathcal{A}(Y_m)_\psi$ の座標 $c_{\psi,p}$ があって、
+\begin{theorem}[A(b)：整な形式の像の、ひねりごとの指数]\label{thm:Abp}
+\leanhead{\lean{AdmissibleData.exists_targetMinorCoordinates_projectedPoincare}、\lean{ProductFormula.primeSourceColength}、\lean{ProductFormula.coordinateMinorNorm}}{MainProof/UpperBound/ProjectedPoincareMinorCoordinates.lean:290}
+$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。$c$ を、$(g, t_0)$ についてのシーソーのスケール（定義~\ref{def:css}）とし、目標への写像 $s\mathfrak{p}$ を、$g$、$t_0$、$c$ から作る。$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とし、すべての素数 $p$、$\iota$、$i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ があって $y_i = s\mathfrak{p}\,\varphi$ とする。このとき、$\iota$ ごとの数 $\kappa_\iota \in [0, \infty]$ と、$\psi \in \mathrm{Tw}^{(m)}$ と素数 $p$ ごとの、$\mathcal{A}(Y_m)_\psi$ の座標 $c_{\psi,p}$ があって、
 \[
   \ell_p \;:=\; \log_p\Bigl(\sup_{\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p}\kappa_\iota\Bigr)
 \]
@@ -5429,7 +5431,12 @@ $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\mathcal{A}_{X,\io
   \Lambda_\iota(c_{\psi,p}) = \Lambda_{\psi,\iota},\qquad N_{\iota,\psi}(c_{\psi,p}; y) \;\le\; p^{\,\#t\cdot\ell_p - n\cdot g_p} .
 \]
 \end{enumerate}
+（(2) の左辺の $N_{\iota,\psi}(c; y)$ は、$N_\iota(c \circ \Theta_\psi; y)$。）
+\end{theorem}
+
+\begin{interpretation}[$\iota$ 一つの形]\label{int:Abp-one}
 $\iota$ 一つの形（\texttt{targetIndexNorm\_projectedPoincare\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ProductFormula.coordinateMinorNorm_le_of_colengthNorm}））：$\iota$、$p \nmid q_\psi$ の $\psi$、$\Lambda_\iota(c) = \Lambda_{\psi,\iota}$ となる座標 $c$、源の座標 $c^{\mathrm{src}}$（$\mathcal{A}_X^{\mathrm{ram}}$ の座標）で $\Lambda_\iota(c^{\mathrm{src}}) \subset S_p$（$S_p$ は、解釈~\ref{thm:localmodule} の加群）となるもの、$\mathrm{coN}_\iota\bigl(c^{\mathrm{src}}; \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}\bigr) \le \kappa_\iota$、$\sup_{\iota' \mid p}\kappa_{\iota'} < \infty$ を仮定すると、$N_{\iota,\psi}(c; y) \le p^{\,\#t\cdot\ell_p - n\cdot g_p}$。
+この形は、一般の定理 \lean{ProductFormula.coordinateMinorNorm_le_of_colengthNorm}、\lean{ProductFormula.primeSourceColength_bounds_of_colengthNorm_le}、\lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le} を、データで読んだもので、定理~\ref{thm:Abp} の証明の中で使う。
 \end{interpretation}
 座標 $c_{\psi,p}$ は、類の代表（$p$ の上で整なもの）での値で、$p$ だけで決まり、$\iota$ によらない（$\iota$ と $\bar\iota$ に共通に使える）。$\ell_p$ は、$p$ の上のすべての $\iota$ についての上限で、$p$ だけの数である。
 
@@ -5480,7 +5487,7 @@ $\mathrm{gain}_p$ の行き先 & 上界の中の $+2\sum_p\mathrm{gain}_p\log p$
 主張 & 局所か、大域か & どこにあるか \\
 \midrule
 $\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとに、$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}$ の上界 & 局所（無限素点） & 定理 A(a)（定理~\ref{thm:Aa}） \\
-$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ と、許されるひねり $\psi$ ごとに、族の小行列式のノルムの上界（$\iota$ と $\psi$ での指数の上界） & 局所（有限素点） & 定理 A(b)（解釈~\ref{thm:Abp}） \\
+$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ と、許されるひねり $\psi$ ごとに、族の小行列式のノルムの上界（$\iota$ と $\psi$ での指数の上界） & 局所（有限素点） & 定理 A(b)（定理~\ref{thm:Abp}） \\
 $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$ & 数の計算（素数の和） & 主不等式の証明の中 \\
 族のグラム行列式（$0$ でない代数的数）について、すべての素点での大きさを合わせる（積公式） & 大域 & 定理 C の証明の中（この文書では扱わない） \\
 \bottomrule
@@ -5502,7 +5509,7 @@ $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\l
 \item シーソー恒等式（\ref{sec:seesaw}）：下の列の側の量 $\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ の、ゲージの評価になる。
 \item $p^{g_p}$ で割る：$g_p \le \mathrm{gain}_p - \mathrm{err}_p$ なので、$p^{-g_p}\cdot\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は整。
 \item $\tilde{e}_0\,s$ を掛ける（解釈~\ref{lem:goodprojint}）：整のまま。$p \nmid q_\psi$ のすべての $\psi$ で、$p^{-g_p}\cdot\Theta_\psi(s\mathfrak{p}\,\varphi) \in \Lambda_{\psi,\iota}$（解釈~\ref{lem:localint}）。
-\item 余長のノルムを、族の小行列式のノルムに直し、$s \in t$ について掛けて、$p^{-g_p}$ を外へ出す（解釈~\ref{thm:Abp}）。素数についての和は、取らない（主不等式の側）。
+\item 余長のノルムを、族の小行列式のノルムに直し、$s \in t$ について掛けて、$p^{-g_p}$ を外へ出す（定理~\ref{thm:Abp}）。素数についての和は、取らない（主不等式の側）。
 \end{enumerate}
 
 \subsubsection{記号：基点つきのゲージ、損失、衝突}\label{sec:Ab-notation}
@@ -5514,7 +5521,7 @@ $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\l
 $S$ を $X_j$（$0 \le j \le m$）か $Y_m$、$G_S$ をそのユニタリ群の有限アデールの点の群、$F \in \mathcal{A}(S)$、$d \in G_S$、$c \in \mathbb{R}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{$F$ のゲージが、基点 $d$ で $c$ 以下}：$\|F(g)\|_{\iota,gd} \le c\ \ (\forall\,g \in G_S)$。
-\item \textbf{$\iota$ で整な源の形式}の加群：$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$。$\mathcal{O}_\iota$ 加群である。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}} = \mathcal{A}_X^{\mathrm{ram}} \cap \bigcap_{p,\iota}\mathcal{A}_{X,\iota}$（定義~\ref{def:forms} (5)。解釈~\ref{thm:Abp} で使ったもの）。
+\item \textbf{$\iota$ で整な源の形式}の加群：$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$。$\mathcal{O}_\iota$ 加群である。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}} = \mathcal{A}_X^{\mathrm{ram}} \cap \bigcap_{p,\iota}\mathcal{A}_{X,\iota}$（定義~\ref{def:forms} (5)。定理~\ref{thm:Abp} で使ったもの）。
 \end{enumerate}
 \end{definition}
 
@@ -5796,7 +5803,7 @@ $p_N$ & $\mathrm{err}_{p_N} \le 2\,m\,f\,b$（\lean{levelPrimeLoss_mul_log_le} �
 \[
   \mathrm{coN}_\iota\bigl(c^{\mathrm{src}};\ \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}\bigr) \;\le\; p^{\,\mathrm{err}_p\cdot\dim_{\mathbb{C}}\mathcal{A}_X}
 \]
-（$\Lambda_\iota$、$\mathrm{coN}_\iota$ は解釈~\ref{def:index}）。
+（$\Lambda_\iota$、$\mathrm{coN}_\iota$ は定義~\ref{def:index}）。
 \item \textbf{$p = p_N$ のとき。}自然数 $\mathrm{colen}_{p_N}$（\lean{upIntegralExponent}。式で定めた数）について、$\mathrm{colen}_{p_N} \le \mathrm{err}_{p_N}\cdot\dim_{\mathbb{C}}\mathcal{A}_X$ で、$\mathcal{A}_{X,\iota}$ の中での $S_{p_N}$ の余長は、$p_N^{\mathrm{colen}_{p_N}}$ を割る（定義~\ref{def:colength} の、行列の存在の形。(1) の $p = p_N$ の場合は、これから出す）。
 \item $\psi \in \mathrm{Tm}$、$\mathbf{c} \in \mathrm{Ch}_\psi$、$p \nmid q_\psi$、$\varphi \in S_p \cap \mathcal{A}_X^{\mathrm{ram}}$ なら
 \[
@@ -5805,7 +5812,7 @@ $p_N$ & $\mathrm{err}_{p_N} \le 2\,m\,f\,b$（\lean{levelPrimeLoss_mul_log_le} �
 \end{enumerate}
 \end{interpretation}
 \begin{interpretation}[A(a) との対応、場合分け]
-定理 A(a) では、源の形式を「値が小さい形式」に限り、その上で、合成持ち上げのノルムを抑えた（解釈~\ref{sub:thm:glued}）。値が小さい形式は、全体を張る。定理 A(b) では、源の形式を加群 $S_p$ に限り、その上で、合成持ち上げが $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れることを示す。$S_p$ は、整な形式の全体に近い（余長が小さい）。(3) の右辺の $\mathrm{gain}_p$ が、定理 A(b) の指数の上界の $-g_p$ になり、(1) の余長のノルムの上界が、$+\ell_p$（解釈~\ref{thm:Abp}）になる。
+定理 A(a) では、源の形式を「値が小さい形式」に限り、その上で、合成持ち上げのノルムを抑えた（解釈~\ref{sub:thm:glued}）。値が小さい形式は、全体を張る。定理 A(b) では、源の形式を加群 $S_p$ に限り、その上で、合成持ち上げが $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れることを示す。$S_p$ は、整な形式の全体に近い（余長が小さい）。(3) の右辺の $\mathrm{gain}_p$ が、定理 A(b) の指数の上界の $-g_p$ になり、(1) の余長のノルムの上界が、$+\ell_p$（定理~\ref{thm:Abp}）になる。
 
 $S_p$ は、素数の種類で、次のように定義されている（調査の報告による）。表の三列めは、(1) の余長のノルムの上界の、$p$ の指数である（例外の素数と $p = p_N$ では、行列の存在の形の余長から出す）。
 \begin{center}\small
@@ -5892,7 +5899,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 \end{enumerate}
 \end{proof}
 
-\begin{proof}[解釈~\ref{thm:Abp} の証明（Lean の本文を読んだ。小行列式のノルムの補題は、主張だけ）]
+\begin{proof}[定理~\ref{thm:Abp} の証明（Lean の本文を読んだ。小行列式のノルムの補題は、主張だけ）]
 \begin{enumerate}[leftmargin=*]
 \item \textbf{源の座標と $\kappa$}（\texttt{exists\_sourceColengthNorms}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ProductFormula.primeSourceColength_bounds_of_colengthNorm_le}））。$\iota$ ごとに、$\mathcal{A}_X^{\mathrm{ram}}$ の座標 $c^{\mathrm{src}}_\iota$ と数 $\kappa_\iota$ を取る：$\Lambda_\iota(c^{\mathrm{src}}_\iota) \subset S_p$、$\mathrm{coN}_\iota\bigl(c^{\mathrm{src}}_\iota; \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}\bigr) \le \kappa_\iota \le p^{\,\mathrm{err}_p\cdot\dim\mathcal{A}_X}$。三つの場合（$p = p_N$、例外の小さい非分裂の素数、それ以外）に分けて作る。それ以外の場合は $\kappa_\iota = 1$。これで (1)。
 \item \textbf{目標の座標}（\texttt{coordinateLattice\_valueCoordAt\_target}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{AutomorphicForm.LevelPlaces.coordinateLattice_valueCoordAt}））。$\psi$ と $p$ ごとに、類の代表を、$p$ の上で整なものに取り、その代表での値を座標 $c_{\psi,p}$ とする。$\Lambda_\iota(c_{\psi,p}) = \Lambda_{\psi,\iota}$。
@@ -7263,7 +7270,7 @@ $\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$。
 \item \textbf{平行移動した像は、互いに独立な、でたらめな部分空間のように広がる。}$\|P^*sP\|_{\mathrm{HS}}^2$ は、像 $\mathrm{im}\,P$ と、動かした像 $s\cdot\mathrm{im}\,P$ の重なりを測る。(3) を $\#\bar{\mathsf G}$ で割ると、重なりの平均は、ほぼ $D_X^2/\mathrm{dim}$ 以下。これは、$\dim\mathcal{T}$ 次元の空間の中の、$D_X$ 次元のでたらめな二つの部分空間の重なりと、同じ大きさである。
 \item \textbf{だから、足すたびに、残りが一定の割合で減る。}まだ埋まっていない部分の割合が大きい間は、うまく選んだ平行移動を一つ足すと、その割合が $(1 - \tfrac{2D_X}{5\,\mathrm{dim}})$ 倍以下になる（定理~\ref{thm:B-few} の貪欲な選び方）。割合を $16\varepsilon_{\mathrm{sp}}$ まで減らすのに要る個数は、$\tfrac{5\,\mathrm{dim}}{2D_X}\bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\bigr)$ 以下。対数は、ここから出る。
 \item \textbf{効いているのは、個数 $\#t$ でなく、使った次元の合計 $\#t\cdot D_X$ である。}定理 B の一つめの不等式は $\#t\cdot D_X \le \tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\,\mathrm{dim}$。目標の次元 $\dim\mathcal{T}$ に対して、重複をこめて、対数倍の次元しか使わない、という主張である。
-\item \textbf{平行移動の費用は、余長だけである。}大きさは、動かしても高々 $\exp(x^{99})$ 倍（解釈~\ref{lem:goodproj}。群の作用は、点をずらすだけ）。整であることも保たれる（解釈~\ref{lem:goodprojint}）。指数の上界（解釈~\ref{thm:Abp}）は $\#t\cdot\ell_p - n\,g_p$ で、平行移動一つごとに、余長 $\ell_p \le \mathrm{err}_p\cdot D_X$ を一回払う。素数について足すと、費用は $\#t\cdot D_X\cdot\sum_p\mathrm{err}_p\log p$ で、上の不等式から、$\dim\mathcal{T}$ あたり $\tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\cdot\sum_p\mathrm{err}_p\log p$ 以下になる。主不等式の誤差の表の、指数の項である。
+\item \textbf{平行移動の費用は、余長だけである。}大きさは、動かしても高々 $\exp(x^{99})$ 倍（解釈~\ref{lem:goodproj}。群の作用は、点をずらすだけ）。整であることも保たれる（解釈~\ref{lem:goodprojint}）。指数の上界（定理~\ref{thm:Abp}）は $\#t\cdot\ell_p - n\,g_p$ で、平行移動一つごとに、余長 $\ell_p \le \mathrm{err}_p\cdot D_X$ を一回払う。素数について足すと、費用は $\#t\cdot D_X\cdot\sum_p\mathrm{err}_p\log p$ で、上の不等式から、$\dim\mathcal{T}$ あたり $\tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\cdot\sum_p\mathrm{err}_p\log p$ 以下になる。主不等式の誤差の表の、指数の項である。
 \item \textbf{群の元を全部使わない理由。}$t = \bar{\mathsf G}$ とすれば、像の和は（$e_0$ の像の中で）確実に張るが、費用は $\#\bar{\mathsf G}\cdot D_X$ に比例する。これが $\dim\mathcal{T}$ の何倍になるかは、$D_X$ と $\deg\cdot\mathrm{mass}_r$ の比で決まる（次の項）。
 \end{itemize}
 \end{interpretation}
@@ -7859,7 +7866,7 @@ $\mathcal{T}$、$\mathrm{dim}$ & 目標の保型形式の空間（$Y_0$ の上�
 $\mathrm{Tw}^{(m)}$、$q_\psi$ & $m$ 重のひねりの集合、ひねり $\psi$ の導手のノルム \\
 $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m)$ & 下の列に沿った、$\psi$ でひねった持ち上げ（$m$ 本の合成）。$\Theta_1$ は、ひねらないもの \\
 $\sigma$、$\iota$ & $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$（$p$ は素数）。$\mathcal{O}_\iota = \{z \in \mathbb{C} : |\iota(z)|_p \le 1\}$ \\
-$\Lambda_{\psi,\iota}$、$N_{\iota,\psi}(c; y)$ & $\Theta_\psi$ の行き先の空間の、$\iota$ で整な形式。族 $y$ の、$\iota$ と $\psi$ での、小行列式のノルムの最大（解釈~\ref{def:index}） \\
+$\Lambda_{\psi,\iota}$、$N_{\iota,\psi}(c; y)$ & $\Theta_\psi$ の行き先の空間の、$\iota$ で整な形式。族 $y$ の、$\iota$ と $\psi$ での、小行列式のノルムの最大（定義~\ref{def:index}） \\
 $s_\infty$、$s_{\mathrm{fin}}$ & jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$、素数の和 $s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+$ \\
 $\mathrm{main}$ & 主項：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ \\
 \bottomrule
@@ -7891,7 +7898,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\mathcal{V}$ �
 \]
 \end{definition}
 
-\begin{interpretation}[$\iota$ と $\psi$ での、小行列式のノルム（解釈~\ref{def:index} の再掲）]\label{def:C-index}
+\begin{interpretation}[$\iota$ と $\psi$ での、小行列式のノルム（定義~\ref{def:index} の再掲）]\label{def:C-index}
 （定義~\ref{def:C-index-general} を、$\mathcal{V} = \mathcal{A}(Y_m)_\psi$、$x_i = \Theta_\psi y_i$ で使ったもの。ひねり $\psi$ を添字にした記号 $N_{\iota,\psi}$ に当たる定義は、いまの Lean に無い（\texttt{targetIndexNorm} は消えた）。）
 
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$ とする。$\mathcal{A}(Y_m)_\psi$ を $\Theta_\psi$ の行き先の空間、$\Lambda_{\psi,\iota}$ を、その中の、$\iota$ で整な形式の加群とする。$J$ を有限集合、$c = (c_j)_{j \in J} : \mathcal{A}(Y_m)_\psi \to \mathbb{C}^J$ を線形写像、$y = (y_i)_{i \le n}$ を $\mathcal{T}$ の元の族とする。
@@ -8738,12 +8745,12 @@ $F$ & 定理 C の中：式で定義する（定義~\ref{def:C-G}、\ref{def:C-F
 
 \paragraph{指数について、決まったこと}（印 \texttt{snap-20261203-2}）。以前の指数は、「行列 $u \in M_n(\mathbb{C})$ があって、$|\iota(\det u)|_p \ge p^{-e}$、$u\,y \in \mathcal{T}_\iota$」という述語で、$\mathcal{T}_\iota = \bigcap_\psi\Theta_\psi^{-1}(\Lambda_{\psi,\iota})$ は、無限個のひねりについての共通部分だった。量にするのを妨げていたのは、$\mathcal{O}_\iota$ が離散付値環でないことではなく、この共通部分だった：共通部分の中での「指数」は、行列についての下限としてしか定義できず、下限が実現されるとは限らない。一方、積公式の補題が使うのは、共通部分のうち、ひねり一つ分だけである。
 
-いまの形は、ひねり一つごとに、座標の行列の、最大の小行列式のノルム $N_{\iota,\psi}(c; y)$ を取る（解釈~\ref{def:index}）。存在が無く、式で決まる数である。変わった所は：
+いまの形は、ひねり一つごとに、座標の行列の、最大の小行列式のノルム $N_{\iota,\psi}(c; y)$ を取る（定義~\ref{def:index}）。存在が無く、式で決まる数である。変わった所は：
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{定理 C の入口。}「すべての許される $\psi$ で $N_{\iota,\psi}(c_{\psi,p}; y) \le p^{e_p}$」。以前の述語から出る（解釈~\ref{def:index} の後の注）ので、仮定は弱くなり、定理は、少し強くなった。
+\item \textbf{定理 C の入口。}「すべての許される $\psi$ で $N_{\iota,\psi}(c_{\psi,p}; y) \le p^{e_p}$」。以前の述語から出る（定義~\ref{def:index} の後の注）ので、仮定は弱くなり、定理は、少し強くなった。
 \item \textbf{定理 A(b) の出口。}同じ量の上界。以前は、すべてのひねりに共通の行列を与えていた。いまは、ひねりごとの上界で、その分、結論は弱い。定理 C が、共通の行列を要らなくなったので、合わせた結果は同じである。
 \item \textbf{余長。}源の側は、余長のノルム $\mathrm{coN}_\iota$（整な加群の元の有限族についての、小行列式のノルムの上限）で運ぶ。基底があれば、基底で実現される（\lean{colengthNorm_eq_coordinateAllMinorNorm_basis}。主張だけ読んだ）。
-\item \textbf{存在が残っている所。}座標の選び方（類の代表）と、源の側の $\kappa_\iota$、$c^{\mathrm{src}}_\iota$（解釈~\ref{thm:Abp} の証明の段 1）。源の加群 $S_p$ と、その余長が $p^{\mathrm{colen}_p}$ を割ること（解釈~\ref{thm:localmodule}）は、まだ、行列の存在の形（\lean{ColengthDvd}）で述べてある。単因子の定理の中も、同じ形である。ここを量にするかは、これから決める。
+\item \textbf{存在が残っている所。}座標の選び方（類の代表）と、源の側の $\kappa_\iota$、$c^{\mathrm{src}}_\iota$（定理~\ref{thm:Abp} の証明の段 1）。源の加群 $S_p$ と、その余長が $p^{\mathrm{colen}_p}$ を割ること（解釈~\ref{thm:localmodule}）は、まだ、行列の存在の形（\lean{ColengthDvd}）で述べてある。単因子の定理の中も、同じ形である。ここを量にするかは、これから決める。
 \end{itemize}
 座標の取り方によらないか（$\Lambda_\iota(c) = \Lambda_\iota(c')$ なら $N_\iota(c; x) = N_\iota(c'; x)$ か）は、確かめていない。定理は、座標を仮定として受け取る形なので、要らない。
 
