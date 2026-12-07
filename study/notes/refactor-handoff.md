@@ -4167,6 +4167,23 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
   3. `adjoint_rep_of_unitary` は、主張で名前を付け直す：`Representation.IsUnitary.adjoint_eq`。
 - **利用者に確かめていること**：Mathlib の名前空間 `Representation.` に、新しい定義を足してよいか（`ρ.IsUnitary` と書ける利点が在る。将来、Mathlib が同じ名前を足した時は、そちらに合わせる）。返事が出るまで、付け替えの準備（一覧の直し、同値の補題）から進めてよい。
 
+
+### 文献の注釈の直し（文書の文献を、外の書誌で確かめた結果。2026-12-08）
+
+文書の文献は、Lean のファイルの頭の注釈から取る決まり。確かめたら、注釈の側に、題の誤りと、足りない所が在った。注釈だけの直しで、宣言は変わらない。急がない（ほかの直しのついでに）。
+
+| # | ファイル | 直すこと |
+|---|---|---|
+| 72 | Foundations/LinearAlgebra/FewTranslates.lean | Wolsey の題を "An analysis of the greedy algorithm for the submodular set covering problem", Combinatorica 2 (1982) に。Welch に題を足す："Lower bounds on the maximum cross correlation of signals", IEEE Trans. Inform. Theory 20 (1974) 397–399。「Source:」の行を足す |
+| 73 | MainProof/MainInequality/SeesawIdentity.lean | B. Wang "Global theta lifting and automorphic periods associated to nilpotent orbits"（Weil/Periods/Unfolding.lean の題に揃える）。Gomez–Zhu "Local theta lifting of generalized Whittaker models associated to nilpotent orbits"。Hsieh–Namikawa "Bessel periods and the non-vanishing of Yoshida lifts modulo a prime" |
+| 74 | DenominatorBound.lean、PrimeTriangles/TrianglePrimes.lean | Dotto–Thorne の題が、二つのファイルで違う。"On the modularity of residually reducible Galois representations of rank 2" に揃える |
+| 75 | Denominators/TraceRelations.lean | Sweeting の題："On the Bloch–Kato conjecture for some four-dimensional symplectic Galois representations" |
+| 76 | 定理 B の二次モーメントの所、体積の逆数 F の出口の所 | 短い版 grh-compact の注釈にだけ在る文献（Petersson 1932、Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024）を、整理した版の注釈に写す |
+| 77 | AutomorphicTheory/ThetaFunction/CMConstants/AdmissibleDataExistence.lean と MainProof/Data/Existence.lean | 「Source:」が、undetermined と Known result で食い違う。揃える |
+| 78 | Representations/DiscreteSeries/LaplaceMethod.lean | 「Source:」の行が無い。足す |
+
+根拠の表：study/private/par/for-main/CITATIONS_CHECK_20261208.md。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

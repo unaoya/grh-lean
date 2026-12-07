@@ -1179,7 +1179,7 @@ Lean のコードで確かめたことを、次に並べる。
 %%   lean=exists_prime_modEq_one_log_mem_Icc,IsLargeScale.exists_isAdmissibleData uses=CC54
 %%   basis=reading collated=snap-20261205-3
 \begin{remark}[素性]
-既知の道具の組み合わせである。命題は \src{MainProof/Data/Existence.lean}、その下の存在の補題（\lean{IsLargeScale.exists_isAdmissibleData}）は \src{AutomorphicTheory/ThetaFunction/CMConstants/AdmissibleDataExistence.lean} に在る。使う既知の結果は、Behrend 型の集合（Lean の注釈による：``Known result: Behrend's construction for several equations at once.'' Shapira, Acta Arith.\ 2006、Behrend, PNAS 32, 1946、Alon--Shapira 2006 の Lemma 4.1）と、算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem_Icc}。Lean の注釈による：``It is a consequence of the Siegel--Walfisz theorem.'' Montgomery--Vaughan Cor.~11.19）、$K$ の類群での鳩の巣論法、二平方和。証明は \ref{sec:app-exists}、材料ごとの補題は、その節の表（主張だけ）。
+既知の道具の組み合わせである。命題は \src{MainProof/Data/Existence.lean}、その下の存在の補題（\lean{IsLargeScale.exists_isAdmissibleData}）は \src{AutomorphicTheory/ThetaFunction/CMConstants/AdmissibleDataExistence.lean} に在る。使う既知の結果は、Behrend 型の集合（Lean の注釈による：``Known result: Behrend's construction for several equations at once.'' Shapira, Acta Arith.\ 2006、Behrend, PNAS 32, 1946、Alon--Shapira 2006 の Lemma 4.1（プレプリントの番号））と、算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem_Icc}。Lean の注釈による：``It is a consequence of the Siegel--Walfisz theorem.'' Montgomery--Vaughan Cor.~11.19）、$K$ の類群での鳩の巣論法、二平方和。証明は \ref{sec:app-exists}、材料ごとの補題は、その節の表（主張だけ）。
 \end{remark}
 %% END 8AFS
 
@@ -1586,7 +1586,7 @@ $E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。類 $d_0$
 \begin{interpretation}[留数の符号は、判定法の証明のどこで効くか]\label{int:residue-sign-proof}
 留数の符号（解釈~\ref{rem:residue-sign}）が効くのは、定理~\ref{thm:criterion} の証明（\ref{sec:proof-criterion}）の段 3〜7 である：段 1 で選んだ $d$ について、補題~\ref{lem:choose-d} の箱（$\operatorname{Re}s\ge\beta$、$|\operatorname{Im}s|\le H$）の中では、ひねった側の項が消えて見えない零点が残らず（段 3）、ランダウの補題の符号の仮定（段 4）が成り立つ。見えない零点を持ち込む重み $1-\chi_K$ は、主不等式の算術から来るもので（解釈~\ref{rem:residue-sign} の (1)）、それを $d$ を動かして避けるのが補題~\ref{lem:choose-d}（段 1）で、片側の判定法の、数論の中身である。
 
-\textbf{古典的な片側版との比べ。}\label{int:onesided-real}古典的な同値は両側の評価についてで、古典的な片側版（Montgomery–Vaughan 15.1 など）では、\textbf{実の零点}（ジーゲル零点のようなもの）が障害になり、「実の零点が無ければ」という条件が付く（注意~\ref{rem:residue-sign-lean} の引用）。Alpöge の証明では、障害になる実の零点はひねった側 $L(s,\psi\chi_K)$ にだけ現れ（解釈~\ref{rem:residue-sign}）、それを素数 $d$ の選び方（補題~\ref{lem:choose-d}）で箱の外へ追い出すので、定理~\ref{thm:criterion} の仮定は、$L$ の実の零点について何も言わない。
+\textbf{古典的な片側版との比べ。}\label{int:onesided-real}古典的な同値は両側の評価についてで、古典的な片側版（Montgomery–Vaughan §15.1 など）では、\textbf{実の零点}（ジーゲル零点のようなもの）が障害になり、「実の零点が無ければ」という条件が付く（注意~\ref{rem:residue-sign-lean} の引用）。Alpöge の証明では、障害になる実の零点はひねった側 $L(s,\psi\chi_K)$ にだけ現れ（解釈~\ref{rem:residue-sign}）、それを素数 $d$ の選び方（補題~\ref{lem:choose-d}）で箱の外へ追い出すので、定理~\ref{thm:criterion} の仮定は、$L$ の実の零点について何も言わない。
 \end{interpretation}
 %% END HEF9
 
@@ -1614,7 +1614,7 @@ $E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。類 $d_0$
 %%   uses=595T
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[明示公式との対応]\label{int:explicit-formula}
-仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは $\sum\Lambda(n)n^{-s} = -\zeta'/\zeta(s)$ で、$\Psi(x) = \sum_{n\le x}\Lambda(n)$ の変換は $s=1$（主項 $x$）と $\zeta$ の零点に極を持ち、明示公式（\ref{sec:error-classical}。和は $\zeta(s)=0$、$0<\operatorname{Re}s<1$ となる $s$ にわたる）により、零点の実部が誤差の大きさを決める（だから $\Psi(x) - x = O(x^{1/2+\varepsilon})$ とリーマン予想は同値。von Koch 1901）。ここでは
+仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは $\sum\Lambda(n)n^{-s} = -\zeta'/\zeta(s)$ で、$\Psi(x) = \sum_{n\le x}\Lambda(n)$ の変換は $s=1$（主項 $x$）と $\zeta$ の零点に極を持ち、明示公式（\ref{sec:error-classical}。和は $\zeta(s)=0$、$0<\operatorname{Re}s<1$ となる $s$ にわたる）により、零点の実部が誤差の大きさを決める（だから $\Psi(x) - x = O(x^{1/2+\varepsilon})$ とリーマン予想は同値。$\pi(x) = \mathrm{li}(x) + O(\sqrt{x}\log x)$ の形で、von Koch 1901。標準の事実で、Lean の注釈には無い）。ここでは
 \begin{center}
 \small
 \begin{tabular}{lll}
@@ -1635,7 +1635,7 @@ $E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。類 $d_0$
 %% BLOCK id=27WD kind=interp role=summary topic=criterion-views
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[誤差項を直接評価する、という向き]\label{int:direct}
-「誤差項を直接評価して、零点が無いことを出す」向きは、同値の片側として古典的で、リーマン予想への攻め方として昔からある：素数定理の初等的証明（Selberg、Erdős 1949）、ゲルフォント–シュニレルマンの方法（次数 $n$ の整数係数の多項式 $\mathsf{P}$ について $\int_0^1 \mathsf{P}$ の分母は $\mathrm{lcm}(1,\dots,n+1) = e^{\Psi(n+1)}$ を割り、$0$ でなければ $|\int_0^1 \mathsf{P}| \ge e^{-\Psi(n+1)}$。大きさと割り切れ方の比較からチェビシェフ型の評価）、有限体上の曲線のリーマン予想の Stepanov–Bombieri の証明（点の個数を補助多項式で直接評価）。主不等式の証明も、大きさと割り切れ方を比べる型である：一つの数 $W \ne 0$ について、積公式の各項（無限素点での大きさ、有限素点での割り切れ方）を、互いにうまく打ち消し合うように上から評価し、積公式から「上界の和は負になれない」ことを使って不等式を出す。上から評価する短いベクトルの側が上界の側（\ref{part:A}、\ref{part:Ab}、\ref{part:B}）、体積の逆数の側が下界の側（\ref{part:C} と \ref{part:twists}）である（\ref{part:story}）。
+「誤差項を直接評価して、零点が無いことを出す」向きは、同値の片側として古典的で、リーマン予想への攻め方として昔からある：素数定理の初等的証明（Selberg、Erdős 1949。Lean の注釈には無い）、ゲルフォント–シュニレルマンの方法（次数 $n$ の整数係数の多項式 $\mathsf{P}$ について $\int_0^1 \mathsf{P}$ の分母は $\mathrm{lcm}(1,\dots,n+1) = e^{\Psi(n+1)}$ を割り、$0$ でなければ $|\int_0^1 \mathsf{P}| \ge e^{-\Psi(n+1)}$。大きさと割り切れ方の比較からチェビシェフ型の評価）、有限体上の曲線のリーマン予想の Stepanov–Bombieri の証明（点の個数を補助多項式で直接評価）。主不等式の証明も、大きさと割り切れ方を比べる型である：一つの数 $W \ne 0$ について、積公式の各項（無限素点での大きさ、有限素点での割り切れ方）を、互いにうまく打ち消し合うように上から評価し、積公式から「上界の和は負になれない」ことを使って不等式を出す。上から評価する短いベクトルの側が上界の側（\ref{part:A}、\ref{part:Ab}、\ref{part:B}）、体積の逆数の側が下界の側（\ref{part:C} と \ref{part:twists}）である（\ref{part:story}）。
 \end{interpretation}
 %% END 27WD
 
@@ -1780,7 +1780,7 @@ Mathlib の \texttt{RiemannHypothesis} が成り立つ。
 事実 & 使う所 & 注釈の言い方と文献 & 置き場所 \\
 \midrule
 主不等式 & 系~\ref{cor:Rx} & 主不等式の証明（\ref{part:assembly}〜\ref{part:design}、\ref{sec:MI-ground}〜\ref{part:aux}） & New \\[2pt]
-Behrend 型の構成 & データの存在（命題~\ref{prop:exists}） & ``Known result: Behrend's construction for several equations at once.'' Shapira, Acta Arith.\ 2006（after Behrend, PNAS 32, 1946）; Alon--Shapira (2006), Lemma 4.1 & New \\[2pt]
+Behrend 型の構成 & データの存在（命題~\ref{prop:exists}） & ``Known result: Behrend's construction for several equations at once.'' Shapira, Acta Arith.\ 2006（after Behrend, PNAS 32, 1946）; Alon--Shapira (2006), Lemma 4.1（プレプリントの番号） & New \\[2pt]
 類群の鳩の巣、二平方和 & データの存在 & 文献は注釈に無い & New \\[2pt]
 素数の窓（定理~\ref{thm:prime-window}） & データの存在 & ``Known result: \dots\ It is a consequence of the Siegel--Walfisz theorem. Only one prime is found, in a long window, \dots'' MV Cor.~11.19 & 主題別 \\[2pt]
 固定した円板での $L$ 関数の上界（補題~\ref{lem:disc-bound}） & 素数の窓の入力（補題~\ref{lem:near-one}） & ファイルの注釈 ``Known result: the transformation formula and the Mellin transform of the theta series of a Dirichlet character.'' Davenport; MV ch.~10 & Lib \\[2pt]
@@ -8277,7 +8277,7 @@ private の \texttt{AdmissibleData.span\_auxiliaryForms\_of\_pathData}（\src{Ma
 private の \texttt{ThetaLift.exists\_inner\_chain\_eq\_of\_rallis}（\src{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean:192}） & 反復持ち上げのグラム形式（ラリスの内積公式）：$\langle\Theta_\psi x, \Theta_\psi y\rangle = c(\psi)\,\epsilon_\psi^{\,m}\,\langle x, H_\psi y\rangle$。$\epsilon_\psi$ はひねりの因子、$H_\psi$ はヘッケ作用素の積 & \lean{MatrixAlgebra.Exchange.IsTriangle.exists_inner_weightedChain_eq_rallisProduct}、\lean{AutomorphicForm.LevelPlaces.LevelForm.inner_eq_mul_inner_of_weightedChain} & 次の層のファイルの注釈：Gan–Qiu–Takeda 2014、Bruinier–Funke 2010、He 2005 \\[2pt]
 同じ出口の、結論の三つめ（$A_\infty$ は \lean{AdmissibleData.chainReciprocalArchLogBound}。定義は \src{MainProof/Data/CriticalPairs.lean:486}） & $|\sigma(F(1))| \le e^{A_\infty}$。$3fmb(\log b)^2$ は比較作用素の行列式、$k(\cdots)$ は主な組 & \lean{ThetaLift.DescentPair.norm_map_det_compressToRange_le}、\lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}、\lean{Finset.norm_map_inv_mul_prod_inv_sq_le}、\lean{Finset.norm_map_inv_pow_mul_prod_le} & \\[2pt]
 \lean{AdmissibleData.isComparisonOperatorFamily_comparisonOperatorAt}（\src{MainProof/LowerBound/NormalizedChainVolume/ComparisonOperatorFamily.lean:408}） & 比較作用素：$\langle\Theta x', U_\psi\Theta y\rangle = \frac{h(\psi)}{h(1)}\langle x', U_0y\rangle$（$h$ はヘッケ値の積）、$U_0$ は正定値 & \lean{Exchange.exists_mul_thirdExchangeLeftSide_eq_carrierIntegral} & \\[2pt]
-private の \texttt{AdmissibleData.mainPairReciprocalAtVacuumPoint\_untwisted\_spec}（\src{MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:77}） & $|\sigma(G(1))| \le \exp\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fm}{k}\,b + 3x^{34})\bigr)$ & \lean{ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le}、\lean{AdmissibleData.mainPairTestCoefficient_bounds} & 注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024 \\[2pt]
+private の \texttt{AdmissibleData.mainPairReciprocalAtVacuumPoint\_untwisted\_spec}（\src{MainProof/LowerBound/NormalizedChainVolume/VacuumPointReciprocal.lean:77}） & $|\sigma(G(1))| \le \exp\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fm}{k}\,b + 3x^{34})\bigr)$ & \lean{ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le}、\lean{AdmissibleData.mainPairTestCoefficient_bounds} & 短い版（grh-compact）の注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024 \\[2pt]
 \lean{ClassField.CriticalPair.norm_map_untwistedNormMultiplierAtLevel_le}（\src{AutomorphicTheory/ThetaLift/PairLifts/UntwistedPairNorm.lean:81}） & $|\sigma(\mu)| \le \exp\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau))\bigr)$（主な組の持ち上げのノルム。$s_\infty$ は jet の大きさ） & \lean{ClassField.CriticalPair.log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_eq}、\lean{ThetaLift.jetRowSize_le_add} & \\
 \end{groundtable}
 %% END XHCM
@@ -8289,7 +8289,7 @@ private の \texttt{AdmissibleData.mainPairReciprocalAtVacuumPoint\_untwisted\_s
 \noindent 何の上界か：(H3)（定理~\ref{thm:F-exit} の (iv)。$\mathrm{chain}_p$ は定義~\ref{def:F-bounds}。素数の和との比べは、解釈~\ref{int:MI-F-sum}）。測り方：$\iota$ ごとの良いひねり $\xi_\iota$ での値。jet の鋭さで $+s_{\mathrm{fin}}$（短い行だけ。$2k\,\mathrm{fin}_p\log p$）、良いひねりの費用（$R_p$、$\pi_p$、$d_p$）。\quad 受け持つ章：\ref{part:C}、\ref{part:twists}\par\nopagebreak
 \begin{groundtable}
 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}（結論の四つめ。\src{MainProof/LowerBound/NormalizedChainVolume.lean:218}） & $p \nmid q_{\xi_\iota}$、$|\iota(F(\xi_\iota))|_p \le e^{\mathrm{chain}_p}$ & \lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le}、\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{ClassField.CriticalPair.norm_padic_normalizedHeckeValueReciprocal_le} & \\[2pt]
-\lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}（\src{KeyTheorems/ChainVolume/MainPairFiniteBounds.lean:89}） & $|\iota(G(\psi))|_p \le \exp\bigl(d_p + 2R_p + 2\,\mathrm{fin}_p\log p\bigr)$ & \lean{AdmissibleData.mainPairTestCoefficient_bounds}、\lean{ThetaLift.norm_padic_testFormReciprocal_le} & 注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024 \\[2pt]
+\lean{ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le}（\src{KeyTheorems/ChainVolume/MainPairFiniteBounds.lean:89}） & $|\iota(G(\psi))|_p \le \exp\bigl(d_p + 2R_p + 2\,\mathrm{fin}_p\log p\bigr)$ & \lean{AdmissibleData.mainPairTestCoefficient_bounds}、\lean{ThetaLift.norm_padic_testFormReciprocal_le} & 短い版（grh-compact）の注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024 \\[2pt]
 \lean{AdmissibleData.mainPairTestCoefficient_bounds}（\src{MainProof/LowerBound/NormalizedChainVolume/TestCoefficientBounds.lean:31}。証明は中盤まで） & 試験の形式 $\Xi$ があって、$|\iota(c_0\,\mathrm{rat}(\psi))|_p\cdot p^{-\mathrm{fin}_p} \le |\iota\langle\Xi, \varphi_\psi\rangle|_p$ & \lean{ThetaFunction.sharpnessVacuumScale_spec_of_levelFrame} & \\[2pt]
 \lean{ThetaFunction.sharpnessVacuumScale_spec_of_levelFrame}（\src{AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/AdmissibleData.lean:241}。データを取らない形） & 鋭さ：$\eta \ne 0$、$|\sigma(\eta)|$ は共役の上界（\lean{ThetaFunction.sharpnessVacuumConjugateBound}）以下（データでは $\exp(fmb/k)$ 以下：\lean{ThetaFunction.sharpnessVacuumConjugateBound_le_exp}）、ある jet の係数について $p^{-\mathrm{fin}_p} \le |\iota(\cdots)|_p$ & \lean{ThetaFunction.sharpnessVacuumScale_spec_of_tightFrame} & \\[2pt]
 \lean{ThetaFunction.sharpnessVacuumScale_spec_of_tightFrame}（\src{AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/BoundAttained.lean:46}） & 局所の下界が、ちょうど達せられる & \lean{ThetaFunction.leastValLE_twelve_of_couplings}（その中で正規形 \lean{CyclotomicTower.Parameters.hasNormalForm_atRoot}） & 注釈：Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001、Bannai–Kobayashi 2016（一つの曲線の場合） \\[2pt]
@@ -9861,8 +9861,8 @@ Lean では、一般の定理 \lean{ThetaLift.Seesaw.seesawScale_of_admissibleTe
 
 Lean の注釈が挙げる、関連する文献：
 \begin{itemize}[leftmargin=*,nosep]
-\item 一回のテータ持ち上げで、ベッセル周期（フーリエ・ヤコビ周期）がどう移るか（段 2 の一段分。局所でも、大域でも知られている）：B.~Wang, \textit{Global theta lifting and periods associated to nilpotent orbits}, 2025；Gomez--Zhu, \textit{Local theta lifting of generalized Whittaker models}, 2014；Gan--Ichino, \textit{The Gross--Prasad conjecture and local theta correspondence}, 2016。
-\item 周期が、小さいレベルの剰余類についての有限和で、重みが安定化群の指数の逆数になること（係数に、導手の外で新しい分母が出ないこと）：Gross, \textit{Algebraic modular forms}, 1999；Hsieh--Namikawa, \textit{Bessel periods and non-vanishing of Yoshida lifts modulo a prime}, 2015；X.~Zhang, \textit{Non-vanishing mod $p$ of theta lifts for $(O(2n+1), Mp(4n))$}, 2022。
+\item 一回のテータ持ち上げで、ベッセル周期（フーリエ・ヤコビ周期）がどう移るか（段 2 の一段分。局所でも、大域でも知られている）：B.~Wang, \textit{Global theta lifting and automorphic periods associated to nilpotent orbits}, 2025；Gomez--Zhu, \textit{Local theta lifting of generalized Whittaker models associated to nilpotent orbits}, 2014；Gan--Ichino, \textit{The Gross--Prasad conjecture and local theta correspondence}, 2016。
+\item 周期が、小さいレベルの剰余類についての有限和で、重みが安定化群の指数の逆数になること（係数に、導手の外で新しい分母が出ないこと）：Gross, \textit{Algebraic modular forms}, 1999；Hsieh--Namikawa, \textit{Bessel periods and the non-vanishing of Yoshida lifts modulo a prime}, 2015；X.~Zhang, \textit{Non-vanishing mod $p$ of theta lifts for $(O(2n+1), Mp(4n))$}, 2022。
 \end{itemize}
 注釈の立場では、ここで足しているのは、$m$ 段を通した組み立てと、定数が $\varphi$ と $\psi$ によらないこと、データの台と分母を抑えることである。文献の内容と、この対応は、自分では確かめていない。
 \end{interpretation}
@@ -13265,7 +13265,7 @@ $\mathfrak{F}$ が条件を満たし、$E$ がヴェイユのデータを持ち�
 \item \textbf{二次モーメント}は、すべての $s$ の区画の話である：$\sum_s\|P^*\rho(s)P\|^2$ は、平行移動した像が、どれだけ重なるかを測る。$\mathcal{D}_{\mathrm{main}} = D_X^2/(\deg\cdot\mathrm{mass})$ が、重なりが最小の場合の値に当たる（像が、偏らずに広がっている）。
 \item \textbf{使い方}は \ref{sec:B-apply}（データの有限群、良い形式への射影、目標の次元の上界 $\#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$ を入れる）。
 \item \textbf{二つの誤差は、丸めた数である}（まだ丸めた数。中身は、解釈~\ref{int:PM-isometry}、\ref{int:PM-moment}）。\textbf{条件の表の数も、丸めた数である}（調査の報告による）。条件が、すべて $b$ の冪で書かれているので、どの量の間の関係が本当に要るのかは、この形からは読めない（条件の役目は \ref{sec:PM-sizes}）。
-\item \textbf{既知の理論との関係}（Lean の注釈に挙がっているもの。中身は確かめていない）：ポアンカレ級数のペテルソン内積の展開は Petersson 1932。相対跡公式の型の、クルースターマン和と軌道積分への分解は Jacquet–Ye 1999、Y. Liu 2014。ジーゲルの公式 1935。合同と個数で残りの項を捨てる手法の関連として Michel–Ramakrishnan–Yang 2023、Blomer 2023（\src{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean} の注釈）。この設定での、二次モーメントの評価は New。
+\item \textbf{既知の理論との関係}（Lean の注釈に挙がっているもの。中身は確かめていない）：ポアンカレ級数のペテルソン内積の展開は Petersson 1932（これは、短い版 grh-compact の注釈にだけ在る）。相対跡公式の型の、クルースターマン和と軌道積分への分解は Jacquet–Ye 1999、Y. Liu 2014。ジーゲルの公式 1935。合同と個数で残りの項を捨てる手法の関連として Michel–Ramakrishnan–Yang 2023、Blomer 2023（\src{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean} の注釈）。この設定での、二次モーメントの評価は New。
 \end{itemize}
 \end{interpretation}
 %% END 4ATX
@@ -14111,7 +14111,7 @@ Lean では、係数の体は任意である（複素数に限らない）。
 \item \textbf{どれも、仮定の数から結論の数を出す形である。}外からの定数は入っていない。
 \item \textbf{(ii) は、二次モーメントの条件である。}左辺の和を $\#\Gamma$ で割ったものは、平均の作用素 $\mathbb{E}_s\,\rho(s)BB^*\rho(s)^{-1}$ のヒルベルト・シュミットのノルムの二乗に等しい。(ii) は、この作用素が、$\mathsf{T}_0$ の上で、スカラーに近い（像が、偏らずに広がっている）ことを言う（等式は、定理~\ref{thm:B-one} の証明の段 1 の $\|\mathsf{M}\|_{\mathrm{HS}}^2 = \#\Gamma\sum_s\|B^*\rho(s)B\|_{\mathrm{HS}}^2$。「スカラーに近い」は読み）。
 \item \textbf{定理~\ref{thm:B-few} は、貪欲に選ぶ。}足りない部分の割合が $16\varepsilon$ より大きいうちは、一つ選ぶごとに、その割合が $\bigl(1 - \tfrac{2\dim \mathsf{V}}{5\dim \mathsf{W}}\bigr)$ 倍以下になる。$\log\tfrac{1}{16\varepsilon}$ は、その段数から出る。
-\item \textbf{文献}（Lean の注釈に挙がっているもの。\src{Foundations/LinearAlgebra/FewTranslates.lean} の冒頭。中身は確かめていない）。二次モーメントからの階数の評価は Welch 1974（注釈は名前と年だけ。L.~R.~Welch, Lower bounds on the maximum cross correlation of signals, IEEE Trans.\ Inform.\ Theory 20 (1974) と見るのは、書き手の見立て）：定理~\ref{thm:B-one} の証明の段 1・2（跡のコーシー・シュワルツ）が、この型である。対数の損のある貪欲な被覆は Wolsey 1982（Greedy algorithm for the submodular set covering problem）：定理~\ref{thm:B-few} の証明が、この型である。補題~\ref{lem:B-restrict} は、ふつうの線形代数（補空間と次元の勘定）。二次モーメントの評価をほぼ等長と組み合わせて逆像の次元を抑える段（定理~\ref{thm:B-one} の段 4・5）と、定数 $\tfrac32$、$16$、$\tfrac52$ を付けた形の定理は、この証明のためのもの（New）。Lean では、三つとも \src{Foundations/LinearAlgebra} に置く。
+\item \textbf{文献}（Lean の注釈に挙がっているもの。\src{Foundations/LinearAlgebra/FewTranslates.lean} の冒頭。中身は確かめていない）。二次モーメントからの階数の評価は Welch 1974（注釈は名前と年だけ。L.~R.~Welch, Lower bounds on the maximum cross correlation of signals, IEEE Trans.\ Inform.\ Theory 20 (1974) 397--399。題と巻は、書き手が足して、外の書誌で確かめた）：定理~\ref{thm:B-one} の証明の段 1・2（跡のコーシー・シュワルツ）が、この型である。対数の損のある貪欲な被覆は Wolsey 1982（L.~A.~Wolsey, An analysis of the greedy algorithm for the submodular set covering problem, Combinatorica 2 (1982)。注釈の題は、頭の ``An analysis of the'' が抜けている）：定理~\ref{thm:B-few} の証明が、この型である。補題~\ref{lem:B-restrict} は、ふつうの線形代数（補空間と次元の勘定）。二次モーメントの評価をほぼ等長と組み合わせて逆像の次元を抑える段（定理~\ref{thm:B-one} の段 4・5）と、定数 $\tfrac32$、$16$、$\tfrac52$ を付けた形の定理は、この証明のためのもの（New）。Lean では、三つとも \src{Foundations/LinearAlgebra} に置く。
 \end{itemize}
 \end{interpretation}
 %% END NRXQ
@@ -14555,7 +14555,7 @@ $b$ の冪への換算 & $M \le b^{23}$、$p_i \le b^{11}$、$p_N \le b^{60n_{\m
 \]
 内積公式は、ラリスの内積公式（定理~\ref{thm:C-rallis}。既知）：テータ持ち上げ $\Theta$ について、$\langle\Theta y', \Theta y\rangle$ は、もとの内積に、$L$ 関数のオイラー積になる級数を作用させたものに等しい。一回目は、下の列の一段に当てて、体積を $L$ 値に落とす（下の表の段 (3)、(4)）。二回目は、いちばん小さい場合（$U(1)$ の上の定数関数 $1$ の持ち上げ）に当てて、同じ $L$ 値を、具体的な形式のノルムとして書く（段 (5)）。$L$ 値は、両方の公式に出るので、消すと、「大きい持ち上げの体積」が「小さい持ち上げのノルムたちの積」になる。小さい持ち上げは、定値の群の上にあり、重さの図形が一行だけなので、上の列と同じ道具（jet の大きさ $s_\infty$ と、素数の和 $s_{\mathrm{fin}}$）で測れる（段 (6)）。\textbf{ここまでは等式。}最後の、jet を数で抑える所だけが不等式で、上の列とは、向きが逆になる。}}\smallskip
 
-$L$ 値を「代数的な部分 $\times$ 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（Lean の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。中身は確かめていない）。二つの原則（測れるのは定値の群の上だけ、等式で結ぶ道具は内積公式だけ）は、解釈~\ref{int:lower-plan}。
+$L$ 値を「代数的な部分 $\times$ 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（短い版 grh-compact の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。整理した版の注釈には無い。中身は確かめていない）。二つの原則（測れるのは定値の群の上だけ、等式で結ぶ道具は内積公式だけ）は、解釈~\ref{int:lower-plan}。
 %% END 0F55
 
 %% BLOCK id=P49V kind=prose role=main topic=cf-steps-tools
