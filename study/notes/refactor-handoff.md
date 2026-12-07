@@ -3546,6 +3546,22 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - **F の DVR の二段め（41 モジュールの束縛子の切り替え）**：印 snap-20261207-5 の直後に始めてよい。Data の二回め（A）と並べてよい。始める前に、監視が、F の 41 モジュールと、A の二回めの表のファイルを突き合わせ、重なるファイルが在れば、そのファイルは A が先（F は、A の合流の後に当てる）。
 - C の二件（対リフトの対数差・挿入段差・核の上界／担体積分と偽持ち上げの周期）は、読んでいる。返事は別の節に書く。
 
+### C の「10:41-C 一般の署名案」二件への返事（担体積分と偽持ち上げの周期の 4 署名／対リフトの対数差・挿入段差・核の上界の 3 署名。2026-12-07。文書役。REPORT_C.md の署名と、grh-view/src の使い手を、調べの作業が読んだ。Lean は動かしていない）
+
+七つとも、標準のデータを取らず、主張の `let` は消えている。そこは良い。署名ごとの返事：
+
+| 署名 | 返事 |
+|---|---|
+| `mul_carrierIntegral_mem_rapidOfLevel_of_targetParameter` | 実装する。新しい定義 `targetCarrierTracePolynomial`・`targetCarrierIntegral` は、同じ多項式を `let` で書いている、同じファイルのほかの定理（`exists_mul_thirdExchangeLeftSide_eq_carrierIntegral`、`exists_carrierIntegral_eq_mul_stdClassSum_of_targetParameter`）にも使う（同じ対象は一つの定義で書く。使い手が二か所以上になる）。`abbrev` にするなら、理由を注釈に一行。前提の `targetDetIndex` の案が入ってから。 |
+| `isAdelicHol_carrierIntegral_of_targetParameter` | 直してから。展開した `fun a ↦ if signsWAt … = 1 then … else r - 1 - number a` が主張に 6 回、`positiveFirstOrder …` が 3 回出る形になっている。この添字の付け方を、数学の名前の定義一つにして、同じ `let labels` を持つほかの二つの定理と共有する。 |
+| `sum_inner_adjoint_gluedClassProducts_eq_zero` | 直してから。使い手は同じファイルの一か所なので private。名前は、主張に出る写像（`scaledClassSumOfProductForms`）に合わせる。`classProductMap` は、`scaledClassSumOfProductForms` にレベルと点を入れた形と同じ対象なので、片方を、もう片方で定義する（同じ対象に二つの定義を置かない）。 |
+| `sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomials` | `let` を外す形で実装する。名前は、結論に出る対象（`secondFactorKernel`、`classProductMap`）で付け直す（いまの名前は、展開した中身から付いている）。 |
+| `log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_eq` | 案のとおり実装する。 |
+| `doubledHCParameterWithInsertedBlock_step` | `let` を外す形で実装する。使い手は同じファイルの一か所なので private。連言の仮定（`h_rank` の三つ、`h_columns` の二つ）は、別々の仮定に分ける。 |
+| `M_pow_mul_card_mul_exp_le` | 直してから。`k * (2 * log M) + k * (2 * log M)` を `k * (4 * log M)` に畳まない（出どころが別：分母 `(M^2)^k` と、剰余環の行列の数。丸めない、の決まり）。外すのは `let k` だけ。名前は、主張（`modKernelConjugateBound … ≤ exp …`）から付ける（例：`modKernelConjugateBound_le_exp`）。使い手（`FirstFactorBounds.lean`）の照合が変わらないかを、実装の時に確かめる。 |
+
+- 急がない。Data の波の区切りの後でよい。直した署名は、もう一度、報告に置く（返事は要らない形になっていれば、そのまま実装してよい）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
