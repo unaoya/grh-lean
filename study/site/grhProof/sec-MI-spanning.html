@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-B.html">13 短いベクトルが張ること：定理 B と、ポアンカレ写像</a></div>
 <h2 id="sec:MI-spanning"><span class="secno" data-lv="1">13.1</span> 定理 B：張ること（線形代数と、当てはめ）</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok4694zz-記号"><span class="secno" data-lv="2">13.1.1</span> 記号</h3>
+<h3 id="zztok4729zz-記号"><span class="secno" data-lv="2">13.1.1</span> 記号</h3>
 <p><span class="anchor" id="sec:B-notation"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">KeyTheorems/PoincareMap/Map.lean</span>、<span class="src">MainProof/Data/GoodTypes.lean</span>、<span class="src">MainProof/Data/TargetFormDimension.lean</span>、<span class="src">MainProof/Data/RamificationProjection.lean</span>。</p>
 <p>この節で要る記号を、並べる。</p>
@@ -60,7 +60,7 @@
 <p><span class="math inline">\(P\)</span> を、定数倍したポアンカレ写像（定義 <a class="ref" href="sec-B-assembly.html#def:B-scaled">13.2.11</a>。源は、座標の空間 <span class="math inline">\(\mathbb{C}^{\mathrm{Cl}\times I}\)</span>）とする。<span class="math inline">\(s \in \bar{\mathsf G}\)</span> について <span class="math display">\[\mathcal{P}_s \;=\; \rho(e_0)\circ\rho(s)\circ P\ :\ \mathbb{C}^{\mathrm{Cl}\times I} \longrightarrow \mathcal{T} .\]</span></p>
 </div>
 <p>定義 <a class="ref" href="sec-stage-maps.html#def:maps">5.3.4</a> の写像 <span class="math inline">\(s\mathfrak{p}\)</span> とは、<span class="math inline">\(0\)</span> でない定数倍と、源の座標だけ違う。分岐した源の形式の像は同じである（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/PoincareSpanningInputs.lean#L225"><code>AdmissibleData.map_scaledPoincare_eq_range_projectedPoincareAt</code></a>）。</p>
-<h3 id="zztok4711zz-定理-b"><span class="secno" data-lv="2">13.1.2</span> 定理 B</h3>
+<h3 id="zztok4746zz-定理-b"><span class="secno" data-lv="2">13.1.2</span> 定理 B</h3>
 <p><span class="anchor" id="sec:B-thm"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">MainProof/MainInequality/PoincareSpanningInputs.lean</span>、<span class="src">KeyTheorems/PoincareMap/NearIsometry.lean</span>、<span class="src">KeyTheorems/PoincareMap/SecondMoment.lean</span>、<span class="src">Foundations/LinearAlgebra/TheoremB.lean</span>。</p>
 <p>定理 B は、二つの定理で述べる。一般の形（定理 <a class="ref" href="sec-six-claims.html#thm:B-general">4.4.3</a>）は、データを取らない：線形代数の定理 <a class="ref" href="sec-B-assembly.html#int:B-nodata">13.2.9</a> から、短い元の族の中に、一次独立な族を取り出す。データの形（定理 <a class="ref" href="sec-six-claims.html#thm:B">4.4.4</a>）は、それをデータに当てはめ、不足を <span class="math inline">\(4/b^2\)</span> に丸めた定理で、主不等式の証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/MainInequality/MainInequality.lean#L237"><code>star_inequality</code></a>）が、最初の段で呼ぶ。</p>

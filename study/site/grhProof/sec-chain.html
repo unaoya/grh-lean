@@ -13,7 +13,7 @@
 <p class="caption">図 7：サブゴールの舞台。どの空間も定値である。</p>
 <p><span class="anchor" id="fig:upper"></span></p>
 </div>
-<h3 id="zztok3283zz-指標"><span class="secno" data-lv="2">11.1.1</span> 指標</h3>
+<h3 id="zztok3314zz-指標"><span class="secno" data-lv="2">11.1.1</span> 指標</h3>
 <p><strong>Lean のファイル</strong>：<span class="src">MainProof/Data/ColumnLiftData.lean</span>。</p>
 <div class="env def" data-num="11.1.1" id="def:twists"><p class="env-head"><span class="env-name">定義 11.1.1</span><span class="env-title">（指標）</span></p>
 
@@ -30,14 +30,14 @@
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean#L27"><code>ClassField.TameChar</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean#L141"><code>ClassField.Twist</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean#L192"><code>ClassField.MFoldTwist</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean#L223"><code>ClassField.MFoldTwist.powTwist</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:27</span>、<span class="src">NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:141</span>、<span class="src">NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:192</span>、<span class="src">NumberTheory/ClassField/NumberTheory/Twists/TameTwists.lean:223</span></p>
 <ol class="ol-arabicparen">
-<li><p><span class="math inline">\(\mathrm{Tm} = \{(\psi, Q)\}\)</span>：<span class="math inline">\(\psi\)</span> は <span class="math inline">\(U(1)(\mathbb{A})\)</span> の保型指標で、重さ <span class="math inline">\(0\)</span>。<span class="math inline">\(Q\)</span> は <span class="math inline">\(E\)</span> の有限素点の有限集合で、<span class="math inline">\(Q \cap \bar{Q} = \emptyset\)</span>、<span class="math inline">\(\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1\)</span>。<span class="math inline">\(\psi\)</span> の馴分岐の部分 <span class="math inline">\(\psi_w\)</span>（素点 <span class="math inline">\(w\)</span> の剰余体の乗法群の指標）は、<span class="math inline">\(w \notin Q\)</span> で <span class="math inline">\(\psi_w = 1\)</span>。（定理 A の部の定義と同じ。）</p></li>
+<li><p><span class="math inline">\(\mathrm{Tm} = \{(\psi, Q)\}\)</span>：<span class="math inline">\(\psi\)</span> は <span class="math inline">\(U(1)(\mathbb{A})\)</span> の保型指標で、重さ <span class="math inline">\(0\)</span>。<span class="math inline">\(Q\)</span> は <span class="math inline">\(E\)</span> の有限素点の有限集合で、<span class="math inline">\(Q \cap \bar{Q} = \emptyset\)</span>、<span class="math inline">\(\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1\)</span>。<span class="math inline">\(\psi\)</span> の馴分岐の部分 <span class="math inline">\(\psi_w\)</span>（素点 <span class="math inline">\(w\)</span> の剰余体の乗法群の指標）は、<span class="math inline">\(w \notin Q\)</span> で <span class="math inline">\(\psi_w = 1\)</span>。（定義 <a class="ref" href="#def:twists">11.1.1</a> と同じ。）</p></li>
 <li><p><strong>ひねり</strong>：<span class="math inline">\(\mathrm{Tw}^{(1)} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w \ne 1\ (\forall\,w \in Q)\}\)</span>。<span class="math inline">\(Q\)</span> は、ちょうど、<span class="math inline">\(\psi\)</span> が分岐する素点の集合になる。</p></li>
 <li><p><strong><span class="math inline">\(m\)</span> 重のひねり</strong>：<span class="math inline">\(\mathrm{Tw}^{(m)} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w^{\,n} \ne 1\ (\forall\,w \in Q,\ 1 \le n \le m)\}\)</span>。</p></li>
 <li><p><strong>冪</strong>：<span class="math inline">\(\psi \in \mathrm{Tw}^{(m)}\)</span>、<span class="math inline">\(1 \le n \le m\)</span> について、<span class="math inline">\(\psi^{n} = (\psi^n, Q) \in \mathrm{Tw}^{(1)}\)</span>（同じ <span class="math inline">\(Q\)</span>）。</p></li>
 </ol>
 <p><span class="math inline">\(\psi\)</span> と書いて <span class="math inline">\((\psi, Q)\)</span> を表し、<span class="math inline">\(q_\psi = \prod_{w \in Q}\mathrm{N}w\)</span>（導手のノルム）。<span class="math inline">\(1 = (1, \emptyset)\)</span>。</p>
 </div>
-<h3 id="zztok3299zz-反復持ち上げと係数"><span class="secno" data-lv="2">11.1.2</span> 反復持ち上げと、係数</h3>
+<h3 id="zztok3331zz-反復持ち上げと係数"><span class="secno" data-lv="2">11.1.2</span> 反復持ち上げと、係数</h3>
 <p><span class="anchor" id="sec:chaindef"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">MainProof/Data/ColumnLiftData.lean</span>、<span class="src">MainProof/Data/CompositeLift.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/LiftChains.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/AdmissibleCombinations.lean</span>。</p>
 <div class="env def" data-num="11.1.3" id="sub:def:chain"><p class="env-head"><span class="env-name">定義 11.1.3</span><span class="env-title">（一本の持ち上げ、平行移動、反復持ち上げ）</span></p>
@@ -79,7 +79,7 @@
 <li><p>大きさのサブゴール（解釈 <a class="ref" href="sec-connect.html#sub:thm:goalA">11.4.17</a>）で使うのは、<span class="math inline">\(\psi = 1\)</span> の (c) と (d) だけ。(d) は、値が類についての有限和に書けるため（部品 1）、(c) は、その和に三角不等式を当てるため。割り切れ方のサブゴール（解釈 <a class="ref" href="sec-proofAb.html#thm:gaugechain">12.3.6</a>）で使うのは (a)、(b)、(d)：(b) は、和に超距離の不等式を当てるため、(a) は、一段の割り切れ方の評価に使う。</p></li>
 <li><p>「弱い」：<span class="math inline">\(\mathrm{Ch}_1\)</span>（解釈 <a class="ref" href="sec-seesaw.html#def:composite-ch">11.2.2</a>）の元を、糊付けを展開して書き直すと、<span class="math inline">\(\mathrm{Ch}^{\mathrm{w}}\)</span> の元になる（解釈 <a class="ref" href="sec-connect.html#sub:thm:glued">11.4.36</a> の証明）。</p></li>
 </ul>
-<h3 id="zztok3330zz-部品-1値は行列の積の有限和"><span class="secno" data-lv="2">11.1.3</span> 部品 1：値は、行列の積の有限和</h3>
+<h3 id="zztok3362zz-部品-1値は行列の積の有限和"><span class="secno" data-lv="2">11.1.3</span> 部品 1：値は、行列の積の有限和</h3>
 <p><span class="anchor" id="sec:part1"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/LevelForms.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/LiftChains.lean</span>。</p>
 <div class="env def" data-num="11.1.6" id="sub:def:classes"><p class="env-head"><span class="env-name">定義 11.1.6</span><span class="env-title">（類と、核の行列）</span></p>

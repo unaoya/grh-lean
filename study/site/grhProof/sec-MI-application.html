@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-stage.html">5 舞台：データ、空間、量</a></div>
 <h2 id="sec:MI-application"><span class="secno" data-lv="1">5.5</span> 当てはめ：抽象的な形との対応</h2>
 <p><span class="anchor"></span></p>
-<p>抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">4.2.2</a>）の「現実の形」に、具体的な対象と数を入れる。設定を、どう取るか（下の一つめの表）、三つの量と仮定 (H1)〜(H7) を、何が実現し、どの章が受け持つか（二つめの表）、表に入らない中身（表の後の注）を置く。数を入れた計算は、<a class="ref" href="part-design.html#part:design">7</a> の終わりの <a class="ref" href="sec-MI-assembly.html#sec:MI-check">7.7.1</a>、根拠の定理を下の層まで並べた一覧は、<a class="ref" href="sec-MI-ground.html#sec:MI-ground">9</a>。</p>
+<p>抽象的な形（<a class="ref" href="sec-MI-tool.html#sec:MI-abstract">4.2.2</a>）の「現実の形」に、具体的な対象と数を入れる。設定を、どう取るか（下の一つめの表）、三つの量と仮定 (H1)〜(H7) を、何が実現し、どの章が受け持つか（二つめの表）、表に入らない中身（表の後の注）を置く。数を入れた計算は、<a class="ref" href="part-design.html#part:design">7</a> の終わりの <a class="ref" href="sec-MI-assembly.html#sec:MI-check">7.8.1</a>、根拠の定理を下の層まで並べた一覧は、<a class="ref" href="sec-MI-ground.html#sec:MI-ground">9</a>。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -99,7 +99,7 @@
 <td style="text-align: left;">—</td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Gain} = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p\)</span>（<span class="math inline">\(g_p\)</span> は整数に丸めた、割り切れる指数）</td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/MainProof/Data/PrimeLosses.lean#L1053"><code>gainExponent</code></a></td>
-<td style="text-align: left;"><a class="ref" href="sec-accounts.html#sec:accounts">7.2</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-accounts.html#sec:accounts">7.3</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(H1)</td>
@@ -153,7 +153,7 @@
 </tbody>
 </table></div>
 </div>
-<h3 id="zztok1472zz-入力記号と入力の側で丸めてある不等式"><span class="secno" data-lv="2">5.5.1</span> 入力：記号と、入力の側で丸めてある不等式</h3>
+<h3 id="zztok1495zz-入力記号と入力の側で丸めてある不等式"><span class="secno" data-lv="2">5.5.1</span> 入力：記号と、入力の側で丸めてある不等式</h3>
 <p><span class="anchor" id="sec:MI-inputs"></span></p>
 <h4 id="記号">記号。</h4>
 <p><span class="anchor" id="sec:MI-notation"></span>組み立てで使う記号：<span class="math inline">\(\mathrm{dim} = \dim\mathcal{T}\)</span>（目標の次元）、<span class="math inline">\(n\)</span>（作る族の個数）、 <span class="math display">\[u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad \mathcal{L} = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .\]</span> <span class="math inline">\(\mathrm{Gain}\)</span>、<span class="math inline">\(\widehat{\mathrm{Gain}}\)</span> は、上の表の式（<span class="math inline">\(\mathrm{gain}_p\)</span> は利得、<span class="math inline">\(g_p \in \mathbb{Z}\)</span> は、それを整数に丸めた、割り切れる指数）。</p>
