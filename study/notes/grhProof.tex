@@ -1020,7 +1020,7 @@ $\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\varepsilon}$ & 命�
 %% BLOCK id=2FJY kind=interp role=main topic=sfin-classes
 %%   lean=weightedPrimeSum
 %%   uses=9RF9,FUJF,7BLG,NGGH basis=reading collated=snap-20261207-7
-\begin{interpretation}[$s_{\mathrm{fin}}$ は、何を数えるか：どの類を、どこまで]\label{int:MI-excess}\label{int:MI-excess-classes}
+\begin{interpretation}[$s_{\mathrm{fin}}$ は、何を数えるか：どの類を、どこまで]\label{int:MI-excess}\label{int:MI-excess-classes}\label{int:sfin}
 \textbf{重みを付けた和。}リーマンのゼータ関数の場合に、$\pi(x)$ の代わりに $\Psi(x) = \sum_{n \le x}\Lambda(n)$ を使うのと同じ理由で、素数を $\Lambda$ の重みで数え、さらに $1/\nu - 1/y$ の重みを付けた、長さ $y$ の和を使う。$s_{\mathrm{fin}}$ は、はじめから、この形である：$y = a/w$ と置くと
 \[
   \sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w\Bigr)_+ \;=\; a\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr) .
@@ -1069,7 +1069,7 @@ $\tfrac1f\sum_{\tau'}\log w(\tau') = \log\bar{w}$ は、重さの幾何平均の
 
 %% BLOCK id=D8X5 kind=interp role=main topic=rem-reading
 %%   uses=9RF9,K520,6EAG,7BLG basis=reading collated=snap-20261207-7
-\begin{interpretation}[$\mathrm{rem}$ は、$\Phi_a$ で足したズレ。主な項は $R_{d,q_0}(x)$]\label{int:MI-rem-reading}
+\begin{interpretation}[$\mathrm{rem}$ は、$\Phi_a$ で足したズレ。主な項は $R_{d,q_0}(x)$]\label{int:MI-rem-reading}\label{int:rem-only}
 \textbf{$\mathrm{rem}$ は、$\Phi_a$ から出発した時の、平均からのズレである。}$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。$\Phi$ の全体で足せば、ズレは打ち消す（解釈~\ref{int:MI-excess-shift}）。$\Phi_a$ だけで足すのは、長さ $a$ の行を持つのが $\tau \in \Phi_a$ だけで、構成が出す和が、はじめから $\Phi_a$ についての和だからである。
 
 \textbf{足すと、$q_0$ を法とする類だけの話になる。}$\tau \in \Phi_a$ と $\tau' \in \Phi_b$ について $\mathrm{pl}(-\nu)\tau = \tau'$ となるのは $\nu \equiv 1 \bmod q_0$ のときだけで、二重の和は、$\nu \equiv 1 \bmod q_0$ についての和の $\#\Phi_b$ 倍になる（補題~\ref{lem:rem} の証明（\ref{sec:rem-words-proof}）の段 3、段 4）。$q_1$ を法とする細かい類は、足すと消える。
@@ -1581,10 +1581,12 @@ $E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。類 $d_0$
 %% END YV0P
 
 %% BLOCK id=HEF9 kind=interp role=summary topic=residue-sign,criterion
-%%   lean=LFunction_ne_zero_of_eventually_remainder_le uses=VESN,JV2G,YV0P,95LX,595T
+%%   lean=LFunction_ne_zero_of_eventually_remainder_le uses=VESN,JV2G,YV0P,95LX,595T,Q92V
 %%   basis=reading collated=snap-20261205-3
 \begin{interpretation}[留数の符号は、判定法の証明のどこで効くか]\label{int:residue-sign-proof}
 留数の符号（解釈~\ref{rem:residue-sign}）が効くのは、定理~\ref{thm:criterion} の証明（\ref{sec:proof-criterion}）の段 3〜7 である：段 1 で選んだ $d$ について、補題~\ref{lem:choose-d} の箱（$\operatorname{Re}s\ge\beta$、$|\operatorname{Im}s|\le H$）の中では、ひねった側の項が消えて見えない零点が残らず（段 3）、ランダウの補題の符号の仮定（段 4）が成り立つ。見えない零点を持ち込む重み $1-\chi_K$ は、主不等式の算術から来るもので（解釈~\ref{rem:residue-sign} の (1)）、それを $d$ を動かして避けるのが補題~\ref{lem:choose-d}（段 1）で、片側の判定法の、数論の中身である。
+
+\textbf{古典的な片側版との比べ。}\label{int:onesided-real}古典的な同値は両側の評価についてで、古典的な片側版（Montgomery–Vaughan 15.1 など）では、\textbf{実の零点}（ジーゲル零点のようなもの）が障害になり、「実の零点が無ければ」という条件が付く（注意~\ref{rem:residue-sign-lean} の引用）。Alpöge の証明では、障害になる実の零点はひねった側 $L(s,\psi\chi_K)$ にだけ現れ（解釈~\ref{rem:residue-sign}）、それを素数 $d$ の選び方（補題~\ref{lem:choose-d}）で箱の外へ追い出すので、定理~\ref{thm:criterion} の仮定は、$L$ の実の零点について何も言わない。
 \end{interpretation}
 %% END HEF9
 
@@ -1600,13 +1602,35 @@ $E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。類 $d_0$
 
 %% BLOCK id=CJM3 kind=link topic=guide
 %%   basis=reading collated=snap-20261205-1
-定理~\ref{thm:criterion}（片側の判定法）について、見方を二つ、解釈として述べる（族の和から個々の $L$ 関数への移りは、解釈~\ref{int:family}）。
+定理~\ref{thm:criterion}（片側の判定法）について、見方を三つ、解釈として述べる（族の和から個々の $L$ 関数への移りは、解釈~\ref{int:family}）。
 %% END CJM3
 
 %% BLOCK id=2XBJ kind=prose role=pointer topic=symbols
 %%   basis=reading collated=snap-20261205-3
 \textbf{この小節の文字の約束。}この小節には、この小節だけの字は無い。字は、すべて文書の全体の意味で使う（チェビシェフ関数は $\Psi$。付録「記号の表」）。
 %% END 2XBJ
+
+%% BLOCK id=QV6E kind=interp role=main topic=criterion-views
+%%   uses=595T
+%%   basis=reading collated=snap-20261205-1
+\begin{interpretation}[明示公式との対応]\label{int:explicit-formula}
+仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは $\sum\Lambda(n)n^{-s} = -\zeta'/\zeta(s)$ で、$\Psi(x) = \sum_{n\le x}\Lambda(n)$ の変換は $s=1$（主項 $x$）と $\zeta$ の零点に極を持ち、明示公式（\ref{sec:error-classical}。和は $\zeta(s)=0$、$0<\operatorname{Re}s<1$ となる $s$ にわたる）により、零点の実部が誤差の大きさを決める（だから $\Psi(x) - x = O(x^{1/2+\varepsilon})$ とリーマン予想は同値。von Koch 1901）。ここでは
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+ & ゼータ & 定理~\ref{thm:criterion} \\
+\midrule
+数えるもの & 素数べき（重み $\Lambda$） & $n\equiv1 \bmod q$ の、$K$ で非分裂の素数べき（重み $\lambda_{d,q}$） \\
+和の取り方 & $\sum_{n\le x}\Lambda(n)$ & $\sum_{n\le x}\lambda_{d,q}(n)(1/n-1/x)$（リース型の平滑化） \\
+ディリクレ級数 & $-\zeta'/\zeta$ & $\frac{1}{\varphi(q)}\sum_\psi(-L'/L(s,\psi) + L'/L(s,\psi\chi_K))$ \\
+変換の極 & $\zeta$ の零点 & $L(s,\psi)$ とひねった $L(s,\psi\chi_K)$ の零点 \\
+\bottomrule
+\end{tabular}
+\end{center}
+算術級数への制限は、ディリクレの算術級数定理と同じく、指標の直交性で $L$ 関数の和に分ける。平滑化 $(1/n-1/x)$ は変換の側で $1/(s(s-1))$ を与える。したがって $R_{d,q_0}(x) = O(x^{-1/2+\varepsilon})$ は、この $L$ 関数たちの GRH から出る主張である。逆は、このままでは言えない：変換の極の留数は、二種類の零点の位数の差なので、打ち消し合いうる（\ref{sec:error-same-shape}）。\textbf{主不等式は実質的に、この重み付きの素数の数え上げに $\sqrt x$ の節約を（上から）与える定理}である。（明示公式そのものは Lean のコードには無い。使うのは変換の極と留数、ランダウの補題（補題~\ref{lem:landau}）だけ。）
+\end{interpretation}
+%% END QV6E
 
 %% BLOCK id=27WD kind=interp role=summary topic=criterion-views
 %%   basis=reading collated=snap-20261205-1
@@ -2741,7 +2765,7 @@ $V$、$\mathsf{Y}$、$X$ を定義~\ref{def:ss-bessel} のものとし、弦の�
 
 %% BLOCK id=JUK7 kind=def topic=maps
 %%   lean=poincareAt,poincare,besselPeriodInputs,besselPoint,besselPeriodFunctional,inner_rieszMap,besselPeriodOn,besselRieszMap uses=1ZZZ basis=lean-statement collated=snap-20261207-7
-\begin{definition}[ポアンカレ写像]\label{def:poincare}
+\begin{definition}[ポアンカレ写像]\label{def:poincare}\label{def:PM-period}\label{int:PM-period-adjoint}
 \leanhead{\lean{poincareAt}、\lean{AdmissibleData.poincare}、\lean{MatchesGradedSpace.besselPeriodInputs}、\lean{MatchesGradedSpace.besselPoint}、\lean{MatchesGradedSpace.besselPeriodFunctional}、\lean{AutomorphicForm.inner_rieszMap}}{MainProof/Data/PoincareMap.lean:115、MainProof/MainInequality/PoincareSpanningInputs.lean:75、KeyTheorems/PoincareMap/Series/BesselPeriodInputs.lean:31、KeyTheorems/PoincareMap/Series/BesselPeriodInputs.lean:25、KeyTheorems/PoincareMap/Series/PeriodExpansion.lean:689、AutomorphicTheory/AutomorphicForm/General/LevelTrace.lean:46}
 $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形式 $l \in V_0^{\vee} = \mathrm{Hom}_{\mathbb{C}}(V_0, \mathbb{C})$ について、線形写像
 \[
@@ -3910,6 +3934,7 @@ Lean に、この二つの定義は無い：主不等式 \lean{star_inequality} 
 
 %% BLOCK id=1C19 kind=table role=main topic=application-setting
 %%   lean=AdmissibleData.targetTwistedLattice uses=7GC9,FPUX,91A1 basis=lean-statement collated=snap-20261207-5
+\phantomsection\label{int:C-volume-data}\label{int:C-product-data}%
 \begin{center}\small
 \begin{tabular}{@{}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
 \toprule
@@ -4323,6 +4348,14 @@ $p$、$\iota$、$V$、座標 $\mathfrak{c} : V \to \mathbb{C}^J$、族 $y = (y_i
 \end{enumerate}
 \end{definition}
 %% END 37DE
+
+%% BLOCK id=UXNB kind=remark role=summary topic=ab-minor-norm
+%%   lean=maximalMinorNorm,allMinorNorm
+%%   uses=KWAJ,37DE basis=lean-statement collated=snap-20261207-7
+\begin{remark}
+Lean の (2)（定義~\ref{def:index}）、(3)（定義~\ref{def:index-colength}）は、体、ノルム付きの体、その間の環準同型と、はじめの体の成分の行列について述べた、一般の線形代数の定義である（\lean{Matrix.maximalMinorNorm}、\lean{Matrix.allMinorNorm}）。ここでは、はじめの体が $\mathbb{C}$、ノルム付きの体が $\bar{\mathbb{Q}}_p$、準同型は $\iota$。
+\end{remark}
+%% END UXNB
 
 %% BLOCK id=P1F1 kind=thm topic=ab-statement
 %%   lean=exists_primeSourceColength_and_coordinateMinor_le,TwistedLattice,primeSourceColength,primeSourceColengthNorm
@@ -5053,7 +5086,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 %% BLOCK id=7QLK kind=interp role=main topic=accounts
 %%   lean=ThetaLift.sum_tower_rowSizeSumAt_le,directionAmount_sub_remainder_add_two_mul_sum_gain_eq,gainExponent
 %%   uses=4LS2,9GG8,JHG4,67CK,BDYX,WH6Q basis=lean-proof collated=snap-20261207-5
-\begin{interpretation}[利得と、長さの上界 $\ell$ の書き分け]\label{int:MI-gain}\label{int:MI-ell-detail}\label{int:MI-ell}
+\begin{interpretation}[利得と、長さの上界 $\ell$ の書き分け]\label{int:MI-gain}\label{int:MI-ell-detail}\label{int:MI-ell}\label{int:cB}
 （①〜④ は、解釈~\ref{int:MI-fourparts} の行ごとの見方の番号。）
 
 \textbf{何の数か。}利得は、割り切れ方の合計である。利得の和 $\mathrm{Gain}$（解釈~\ref{int:gain-sums}）について
@@ -5229,7 +5262,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 
 %% BLOCK id=BZKW kind=box topic=open-points
 %%  basis=guess collated=snap-20261207-7
-\begin{interpretation}[主不等式の組み立ての、決着していないこと]\label{int:MI-build-uncertain}
+\begin{interpretation}[主不等式の組み立ての、決着していないこと]\label{int:MI-build-uncertain}\label{int:MI-ch1-uncertain}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{入口を素点の種類で分けた形}（推測。Lean で確かめていない）。格子の定理の入口を分けて、無限素点で $-\mathrm{dim}\,m\,k\sum_\tau s_\infty(w(\tau))$、有限素点で $+\mathrm{dim}\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ を別々に受け取る形にすると（いまは和にしてある。解釈~\ref{int:MI-F-sum}）、$(\mathrm{dim} - n)$ 倍の残りの扱いが変わる：いまは $(\mathrm{dim} - n)\mathrm{Main} \ge 0$ でまとめて捨てるが、分けると、有限素点に $(\mathrm{dim} - n)\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ が残る。$\mathrm{dim} - n \le 4\,\mathrm{dim}/b^2$ なので小さいはずだが、確かめていない。二つの評価の証明は、互いに独立である（無限素点は自明なひねり、有限素点は良いひねり $\xi_\iota$ で評価する）。
 \end{itemize}
@@ -9051,7 +9084,7 @@ $\varphi \in \mathcal{A}_X$、$J \subset H_{0,f}$ を部分群で $[J_M : J \cap
 %% BLOCK id=JFW4 kind=remark role=summary topic=aa-ss-unfold-poincare
 %%   lean=inner_rieszMap
 %%   uses=JUK7 basis=lean-statement
-\noindent これは、$\mathcal{P}$ の定義（定義~\ref{def:poincare}：$\langle y, \mathcal{P}\varphi\rangle$ が、$y$ のベッセル周期になること。\lean{AutomorphicForm.inner_rieszMap}）を、レベル $J_M$ でない $z$ に延ばしたものである。
+\noindent これは、$\mathcal{P}$ の定義（定義~\ref{def:poincare}：$\langle y, \mathcal{P}\varphi\rangle$ が、$y$ のベッセル周期になること。\lean{AutomorphicForm.inner_rieszMap}）を、レベル $J_M$ でない $z$ に延ばしたものである。\textbf{どこから出るか。}$z$ のレベルの跡 $\sum_q z(\cdot\,q)$ の共役を $y$ と置いて、この定義の等式を当てはめる（証明を読んだ）。
 %% END JFW4
 
 %% BLOCK id=S814 kind=link topic=guide
