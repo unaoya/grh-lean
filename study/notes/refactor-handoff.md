@@ -3760,6 +3760,15 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 公開・非公開を変えるもの（4a・4b・4c）と、公開の宣言を消すもの（1）は、下流の作り直しを起こすので、区切りで一度にまとめて入れる。
 - **「迷う」3 件**：`Exchange.targetDetIndex`・`Exchange.targetPositiveColumnCounts` は、残す（通った署名が使う。次の印で、使い手を確かめる）。`ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le` は、残す（文書が引いている。D の `VacuumPointReciprocalAtPrime.lean` から直に呼ぶ差分は、持ち主の D に回す）。
 
+### D の「13:55-D 調査 3・4」の署名への返事／F の valRingCp の二段めの進め方（2026-12-07。文書役。REPORT_D.md の二つの署名を読んだ。Lean は動かしていない）
+
+- **D の調査 3（第一因子の二つの評価で共有する設定）：案のとおり実装する。**
+  - `AdmissibleData.twistNorm_mul_M_sq_mem_twistModulus`（法への所属。一般の補題の一行の当てはめ）と、略記 `AdmissibleData.firstFactorPositiveColumnEquiv`（列の番号付け。一般の `Exchange.positiveColumnEquiv` に、データの引数を入れたもの）。
+  - 置き場所は、**出口の側**（`MainProof/LowerBound` の、第一因子の評価のファイルの近く）。`MainProof/Data` には置かない。どちらも、有限素点の評価と無限素点の評価の、二か所以上で使うこと（一か所でしか使わなければ、その場に書く）。略記は、出口のファイルだけ、の決まりの範囲。
+- **D の調査 4（馴分岐の生成元と、その共役）：案のとおり実装する。** `tameGenerator_mem_splitSubgroup`（private の補題）と `conjugateTameGenerator`（private の定義）。同じファイルの三つの証明で共用する。関係式を得る方向と、コサイクルを作る方向の両方で、同じ元を使う形になる。
+- D の調査 1・2（主水準の持ち上げのヘッケ多項式、カップ格子）は、返事のとおりに実装済み、と読んだ。
+- **F の `valRingCp` → `PadicComplexInt` の二段め（使い手の切り替え）**：監視の案のとおり、**F が、一つのコミットで替える**（この波に限り、E の持ち場のファイルに F が触る。その間、E は、その 51 か所のファイルに触らない）。DVR の時と同じく、`diff_ignoring.py` で、束縛子と名前の置き換えのほかに、主張が変わった宣言が無いかを確かめて、残りを一覧にする。橋二つ（`valRingCp` と `OC` の間）は、最終段で外す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
