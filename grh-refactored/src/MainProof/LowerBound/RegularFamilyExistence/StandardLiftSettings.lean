@@ -1,5 +1,6 @@
 module
 
+import MainProof.Data.GoodTupleLabels
 public import MainProof.Data.DescentPairOfData
 
 public import KeyTheorems.GoodTwists.RegularFamily.LiftSettings
@@ -7,7 +8,7 @@ public import MainProof.Data.GoodTypes
 public import MainProof.Data.CharacterLiftNorm
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -51,12 +52,7 @@ lemma Selmer.isLiftSetting_of_goodTupleFamilies {P : Parameters} {D : Admissible
     ϑ.toTameChar rfl Subtype.range_coe j rfl
     ⟨by simpa only [h_card] using D.r_odd, h_string.symm ▸ D.t_odd⟩ h_card h_string.le ?_
   intro k
-  rw [AdmissibleData.goodTupleFamilies] at hc
-  have h_parts := (Fintype.mem_piFinset_map_piCurry_symm
-    (A := fun i w ↦ Polynomial
-      (ResField (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime ⟨i, w⟩)))
-    (fun _ ↦ FiniteGL.goodTuples (P.q₂ D.towerExp) (Fintype.card D.RowIndex)) (c := c)).1 hc
-  exact mem_goodTuples.1 (h_parts k)
+  exact mem_goodTuples.1 (D.goodTupleFamily_mem_goodTuples hc k)
 
 open GoodTwists.Selmer Fintype Polynomial in
 /-- A standard main pair has the rank-one lift setting for any twist. -/

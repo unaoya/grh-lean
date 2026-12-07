@@ -14,8 +14,9 @@ used in the constant rows.
 
 * `Exchange.stackedDetProdCoords_zsmul_isHomogeneous` gives the degree of each scaled coordinate.
 * `Exchange.hookNumber_zsmul_stackedDetProdCoords_mem_range_of_targetParameter` gives its coefficient ring.
-* `AdmissibleData.stackedMinorDegree_le` and `AdmissibleData.stackedMinorDenominator_bounds` bound the degree and
-  the denominator.
+* `AdmissibleData.stackedMinorDegree_le` bounds the degree.
+* `AdmissibleData.stackedMinorDenominator_pos` and `AdmissibleData.stackedMinorDenominator_le`
+  give the positivity and upper bound of the denominator.
 
 ## Relation to the literature
 
@@ -75,12 +76,16 @@ lemma stackedMinorDegree_le (j : D.LiftIndex) :
   have h_rank := D.r_add_one
   omega
 
-/-- The hook denominator is positive and at most `(d ^ d) ^ 3` for the degree `d` in the
-added columns. These are the denominator bounds from `stackedMinorDegreeAndDenominator_spec`. -/
-lemma stackedMinorDenominator_bounds (j : D.LiftIndex) :
-    let d := stackedMinorDegree j
-    0 < stackedMinorDenominator j ∧ stackedMinorDenominator j ≤ (d ^ d) ^ 3 := by
-  exact SchurModule.hookNumber_reflected_bounds _ _
+/-- The hook denominator for the added columns is positive. -/
+lemma stackedMinorDenominator_pos (j : D.LiftIndex) : 0 < stackedMinorDenominator j :=
+  (SchurModule.hookNumber_reflected_bounds (untwistedDescentPair j).colsPlus
+    (card (FirstFactorIndex D.RowIndex D.m j))).1
+
+/-- The hook denominator is at most `(d ^ d) ^ 3` for the degree `d` in the added columns. -/
+lemma stackedMinorDenominator_le (j : D.LiftIndex) :
+    stackedMinorDenominator j ≤ (stackedMinorDegree j ^ stackedMinorDegree j) ^ 3 :=
+  (SchurModule.hookNumber_reflected_bounds (untwistedDescentPair j).colsPlus
+    (card (FirstFactorIndex D.RowIndex D.m j))).2
 
 end AdmissibleData
 

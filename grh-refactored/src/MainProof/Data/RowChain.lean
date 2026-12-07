@@ -5,6 +5,7 @@ public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import MainProof.Data.RowLiftData
 public import MainProof.Data.Forms
+public import MainProof.Data.LiftColumnCounts
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
@@ -26,7 +27,6 @@ public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -57,7 +57,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 
 /-!
 # The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance
@@ -154,7 +154,8 @@ local notation "lowerLift(" D "," ϑ ")" =>
 chosen places on Y₀ to forms on Y_m, read as algebraic forms of weight λ°. The subscript μ stands
 for the characters μ_j⁰ϑ^j = `ThetaLift.chainChar D.chiZero D.chiM D.gap ϑ j` (1 ≤ j ≤ m) of the lifts. -/
 def lowerChain (ϑ : ClassField.TameChar D.E (D.M * D.N)) :
-    D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] AlgForm (D.Y D.m) (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
+    D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] AlgForm (D.Y D.m)
+      (branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
   ThetaLift.algebraicChainLift D.spaceY D.paramY D.m D.isHCParam_paramY
     (D.PrincipalForm (D.spaceY 0)).subtype lowerLift(D, ϑ)
 

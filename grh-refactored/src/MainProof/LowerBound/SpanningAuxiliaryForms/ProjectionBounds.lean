@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.GoodCentralProjection
 public import MainProof.Data.RowChain
 
 public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
@@ -25,7 +26,7 @@ public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
@@ -34,6 +35,8 @@ public import AutomorphicTheory.ThetaLift.LowerRow.GoodProjectionLifts
 public import Mathlib.Algebra.Order.Chebyshev
 public import MainProof.Data.GoodProjection
 public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftSpanning
+public import AutomorphicTheory.ThetaLift.Chains.AuxiliaryLiftNormBounds
+public import AutomorphicTheory.ThetaLift.Chains.ProjectionClassFactorBounds
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
@@ -58,7 +61,6 @@ public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -89,7 +91,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
 
@@ -117,43 +119,6 @@ open ThetaLift.Rows Rows
 open ThetaLift.Rows
 
 open ProductFormula
-
-namespace ThetaLift
-
-open Finset in
-/-- The class-sum cost of a central projection is bounded by the number of classes and the fourth power of the group order. -/
-private lemma scaledCentralProjectionClassFactor_le_card_mul_card_pow
-    {E n H : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [Group H] [Fintype H] (ε : MonoidAlgebra ℂ H)
-    (level : Subgroup (Gf E n)) (σ : ℂ ≃+* ℂ)
-    (h_proj : IsCentralProj ε) :
-    scaledCentralProjectionClassFactor ε level σ ≤
-      Nat.card (StdClasses level) * (Nat.card H : ℝ) ^ 4 := by
-  have h_coeff := h_proj.sum_norm_map_coeff_le_card σ Finset.univ
-  have h_sum : (∑ i : H, ‖σ (Nat.card H * ε.coeff i)‖) ≤ (Nat.card H : ℝ) ^ 2 := by
-    simp only [map_mul, map_natCast, norm_mul, Complex.norm_natCast, ← Finset.mul_sum, pow_two]
-    exact mul_le_mul_of_nonneg_left h_coeff (Nat.cast_nonneg _)
-  unfold scaledCentralProjectionClassFactor
-  calc
-    _ ≤ Nat.card (StdClasses level) * ((Nat.card H : ℝ) ^ 2) ^ 2 := by gcongr
-    _ = _ := by ring
-
-/-- Enlarging the norm allowance preserves the integral and norm bounds for a lift. -/
-lemma HasAuxiliaryLiftBounds.mono_normBound
-    {E n U T : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [AddCommGroup U] [Module ℂ U]
-    {S : T → LevelPlaces E}
-    {K : (θ : T) → Subgroup (∀ i : (S θ).ChosenIndex ⊕ (S θ).TwistIndex,
-      GL n (ResField ((S θ).placeAt i)))}
-    {χ : (θ : T) → K θ →* ℂ} {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}
-    {L : (θ : T) → U →ₗ[ℂ] (S θ).LevelForm (K θ) (χ θ) κ e}
-    {θ₀ : T} {γ : T → ℂ} {allowed : PrimePadicIso → T → Prop}
-    {B B' : (ℂ ≃+* ℂ) → ℝ} {z : U}
-    (h : HasAuxiliaryLiftBounds L θ₀ γ allowed B z) (hle : ∀ σ, B σ ≤ B' σ) :
-    HasAuxiliaryLiftBounds L θ₀ γ allowed B' z :=
-  ⟨h.1, fun σ ↦ (h.2 σ).trans (hle σ)⟩
-
-end ThetaLift
 
 namespace AdmissibleData
 
@@ -217,10 +182,7 @@ lemma auxiliaryProjectionFactor_le_exp [Fintype D.chosenGL] (σ : ℂ ≃+* ℂ)
     P.conductor_mem_differentIdeal (D.M * D.N) (2 * D.n D.m) h_rank h_level
     (auxiliaryShortBasis_log_le (D := D)) (auxiliaryShortBasis_index_le (D := D))
   have h_class := h_count.trans (exp_le_exp.2 (auxiliaryClassCount_log_le (D := D)))
-  have h_e₀_central : MatrixAlgebra.IsCentralProj D.e₀ := by
-    classical
-    exact FiniteGL.isCentralProj_sum_tupleIdem
-  exact (ThetaLift.scaledCentralProjectionClassFactor_le_card_mul_card_pow D.e₀ K σ h_e₀_central).trans
+  exact (ThetaLift.scaledCentralProjectionClassFactor_le_card_mul_card_pow D.e₀ K σ D.isCentralProj_e₀).trans
     ((mul_le_mul_of_nonneg_right h_class (by positivity)).trans
       (auxiliaryClassProjection_scale_le (D := D)))
 

@@ -1,6 +1,6 @@
 module
 
-public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
+public import AutomorphicTheory.AutomorphicForm.Adelic.Hecke.HeckePolynomialCoefficients
 public import AutomorphicTheory.AutomorphicForm.Adelic.Hecke.IntegralLatticeFunctions
 public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.HeckeDegrees
 

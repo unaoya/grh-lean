@@ -1,11 +1,11 @@
 module
 
 public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
-public import AutomorphicTheory.Weil.DualPair.LevelModulus
+public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 
 /-! # Cardinality of a residue ring modulo an ideal -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open NumberFields
 
 namespace NumberFields.Modulus
 end NumberFields.Modulus

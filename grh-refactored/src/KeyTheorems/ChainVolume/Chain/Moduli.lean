@@ -15,7 +15,7 @@ public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Chains.LiftLawsModuloN
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.LevelGenerator
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus

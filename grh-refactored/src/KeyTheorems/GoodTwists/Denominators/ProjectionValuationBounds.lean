@@ -19,7 +19,7 @@ namespace GoodTwists.Selmer
 open scoped ENNReal
 
 /-- The valuation budget per unit rank, including the stabilizer term in addition to the
-projection costs. This is the component form of `Selmer.projectionDenominatorValuationBound`. -/
+projection costs. This is the component form used by `AdmissibleData.projectionDenominatorValuationBound`. -/
 def projectionDenominatorValuationBudget
     (length : ℕ) (sel ram localDefect : NNReal) (error stabilizerValuation : ℕ) : NNReal :=
   localDefect + sel + 2 * length * ram + error + stabilizerValuation

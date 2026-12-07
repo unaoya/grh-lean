@@ -2,7 +2,6 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckePolynomials
 public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
 public import Representations.UnitaryGroups.Adelic.Unitary.SphericalVectors

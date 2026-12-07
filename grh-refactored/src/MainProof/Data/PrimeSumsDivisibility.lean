@@ -43,7 +43,7 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import Representations.SchurModule.YoungDiagram.General.TruncatedDiagramCounts
-public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
+public import MainProof.Data.NearPairs
 public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge

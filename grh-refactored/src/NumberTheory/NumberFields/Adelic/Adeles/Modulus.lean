@@ -2,7 +2,7 @@ module
 
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
-public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
+public import NumberTheory.NumberFields.General.NumberTheory.ConjugateDisjointPlaces
 public import Foundations.LinearAlgebra.General.LinearAlgebra.ValuationPairBasics
 
 /-! # Moduli and reduction on the integral finite adeles -/

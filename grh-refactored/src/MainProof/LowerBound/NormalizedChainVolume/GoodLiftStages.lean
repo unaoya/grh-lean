@@ -29,7 +29,6 @@ public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -58,7 +57,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import MainProof.Data.TwistGoodLifts
@@ -215,12 +214,9 @@ private theorem goodLiftStage_properties
     rallisSumAt(D.spaceY 0, t, j) rallisSumAt(D.spaceW j, t, j)
     (D.det_heckeOnGood_eq (D.spaceY 0) (D.spaceW j)) liftAtPrincipalLevel h_gram
   dsimp only at h_stage
-  change (∀ x y : D.GoodForm (D.spaceW j),
-      inner ℂ (liftAtPrincipalLevel x.val) (liftAtPrincipalLevel y.val) =
-        (O.rallisGramFactorAtChosenPlaces D.paramW * O.twistFactor) *
-          inner ℂ x (rallisOnGood t j (D.spaceW j) y)) ∧
-    (rallisOnGood t j (D.spaceW j)).det = (rallisOnGood t j (D.spaceY 0)).det
-  dsimp only [rallisOnGood]
+  have h_lift (x : D.GoodForm (D.spaceW j)) :
+      D.goodLift t j x = liftAtPrincipalLevel x.val := rfl
+  simp only [h_lift, rallisOnGood]
   exact h_stage
 
 /-- The good lift at this stage is injective. -/

@@ -2,7 +2,6 @@ module
 
 public import Representations.DiscreteSeries.UnitaryLieActions.RightDerivatives
 public import AutomorphicTheory.Weil.Fock.PolynomialVectors
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
 
 /-!

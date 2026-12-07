@@ -2,7 +2,6 @@ module
 
 public import Representations.DiscreteSeries.FlenstedJensen.PsiKTypes
 public import Representations.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
-public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbertData
 
 /-!
 # Decay, tail bounds and the L² model of the discrete series coefficient c_λ

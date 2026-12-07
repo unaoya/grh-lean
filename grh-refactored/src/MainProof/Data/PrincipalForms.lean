@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.GoodCentralProjection
 public import MainProof.Data.GoodTypes
 public import MainProof.Data.GradedLiftSpaces
 public import MainProof.Data.TargetParameter -- shake: keep
@@ -32,7 +33,7 @@ public import AutomorphicTheory.AutomorphicForm.FormSpaces.PrincipalForms
 The principal forms have trivial character at the chosen level. The good and target forms are images of the action of the idempotent `e₀`.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -65,9 +66,7 @@ The abbreviation retains the submodule operations of the image. -/
 abbrev GoodForm : Submodule ℂ (D.PrincipalForm V) :=
   projectedLevelSpace (V.formRep (FormKernel.ofHC D.paramW s)) D.chosenLevel 1
     ((D.principalRep V).asAlgebraHom D.e₀)
-    ((show MatrixAlgebra.IsCentralProj D.e₀ from by
-      classical
-      exact FiniteGL.isCentralProj_sum_tupleIdem).isIdempotentElem.map (D.principalRep V).asAlgebraHom)
+    (D.isCentralProj_e₀.isIdempotentElem.map (D.principalRep V).asAlgebraHom)
 
 /-- The target forms are `D.GoodForm (D.spaceY 0)`, the `e₀`-image on the principal forms of Y₀. -/
 abbrev TargetForm : Submodule ℂ (D.PrincipalForm (D.spaceY 0)) := D.GoodForm (D.spaceY 0)

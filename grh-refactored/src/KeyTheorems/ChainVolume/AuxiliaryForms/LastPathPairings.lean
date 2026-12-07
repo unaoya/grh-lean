@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.ChainVolume.AuxiliaryForms.RowChainBranchingPairings
 public import KeyTheorems.ChainVolume.AuxiliaryForms.GridLevelFactors
 public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathData
 public import KeyTheorems.ChainVolume.GridPaths.PathData
@@ -8,6 +9,7 @@ public import AutomorphicTheory.ThetaLift.Grid.EdgeVacuumData
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
 public import AutomorphicTheory.ThetaLift.Chains.LiftChains
 public import Representations.FiniteGL.FiniteRingCounts
+import all KeyTheorems.ChainVolume.AuxiliaryForms.RowChainBranchingPairings
 
 /-!
 # Pairing the forms on the last grid path
@@ -19,6 +21,8 @@ The resulting branching period is normalized using the reference residue level.
 
 Source: undetermined.
 -/
+
+open LinearMap
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil
 
@@ -119,6 +123,27 @@ private lemma row_formMap_eq_compUpTo
     simp only [GridPath.formMap] at ih ⊢
     simp only [GridPath.row, gridPathFormMap, compUpTo, ih]
 
+/-- The row form map composes precisely the lifts indexed by the matrices on that row. -/
+lemma row_formMap_eq_compUpToWithMatrices
+    {E R : Type} [Field E] [CMType E] [CommRing R] {ι : GridNode → Type}
+    [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)]
+    {sign : ∀ z i j, ι (z, i, j) → ℤˣ}
+    (m j : ℕ) (S : GridEdgeTuple R ι) (z : Bool)
+    (V : ∀ i j, Space E (ι (z, i, j)) (sign z i j))
+    (k : ∀ i j, GInf E (sign z i j) → ℂ)
+    (down : ∀ i j, Matrix (ι (z, i, j + 1)) (ι (z, i, j)) R →
+      (V i (j + 1)).Form (k i (j + 1)) →ₗ[ℂ] (V i j).Form (k i j))
+    (right : ∀ i j, Matrix (ι (z, i + 1, j)) (ι (z, i, j)) R →
+      (V i j).Form (k i j) →ₗ[ℂ] (V (i + 1) j).Form (k (i + 1) j)) :
+  (GridPath.row m j).formMap S z V k down right =
+    compUpToWithMatrices (n := fun i ↦ ι (z, i, m))
+      (F := fun i ↦ (V i m).Form (k i m)) (fun i ↦ right i m)
+      (fun i : ↥(Finset.Ico 0 j) ↦ S (rowEdge z i.val m)) := by
+  rw [row_formMap_eq_compUpTo]
+  exact (compUpToWithMatrices_eq_compUpTo (n := fun i ↦ ι (z, i, m))
+    (F := fun i ↦ (V i m).Form (k i m)) (m := j) (fun i ↦ right i m)
+    (fun i ↦ S (rowEdge z i m))).symm
+
 open NumberField in
 /-- Compare the row form map with the algebraic chain. The indices at positive
 row stages depend only on the common target modulus. -/
@@ -171,77 +196,87 @@ lemma row_formMap_eq_ofAlgForm_smul_chain
 
 end ThetaLift.GridPath
 
-namespace AutomorphicForm.IsBranchingPairing
-
-open Matrix Finset MeasureTheory
-
-/-- Compare the weighted sum of analytic periods of normalized forms with the
-weighted branching class period of the underlying algebraic forms. -/
-lemma sum_integral_eq_mul_branchingClassPeriod
-    {E X : Type} [Field E] [CMType E] {n : Bool → Type}
-    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)] [Nonempty (n false)]
-    {s : ∀ z, n z → ℤˣ} {r : Unit → ℤˣ} {σ : n false ⊕ Unit ≃ n true}
-    {hσ : (s false ⊕ᵥ r) ∘ σ.symm = s true}
-    {κ : Bool → NumberField.InfinitePlace E → ℕ → ℕ}
-    {e : Bool → NumberField.InfinitePlace E → ℤ}
-    {l : NumberField.InfinitePlace E → n false → ℤ}
-    {l' : NumberField.InfinitePlace E → n true → ℤ}
-    (hl : IsHCParam (κ false) (e false) (-l))
-    {C : GInf E (s true) → ℂ}
-    (hB : IsBranchingPairing hσ (e true) (e false) l l'
-      (branchingPairingMatrix σ (κ true) (e true) hl) C)
-    (V : Space E (n false) (s false)) [V.IsStd]
-    (K : Subgroup (Gf E (n false))) [IsLevel K]
-    (g : GInf E (s true)) (u : Gf E Unit)
-    (support : Finset X) (Ψ : X → ℂ)
-    (terminal : X → (z : Bool) → AlgForm (n z) (κ z) (e z))
-    (f : (z : Bool) → X → G E (s z) → ℂ) (scale : Bool → ℂ)
-    (h_left : ∀ S ∈ support, f false S = ofAlgForm (-l) (s false) (scale false • terminal S false))
-    (h_right : ∀ S ∈ support, f true S = ofAlgForm l' (s true) (scale true • terminal S true)) :
-    (∑ S ∈ support, Ψ S * ∫ x : G E (s false), f false S x *
-      f true S (G.reindex σ hσ (G.sum (x, 1, u)) * (g, 1)) ∂V.quotMeasure) =
-      (C g * scale false * scale true / stdLevelIndex K) *
-        ThetaLift.branchingClassPeriod (n := n) (κ := κ) (e := e) support Ψ K σ hl (fun h ↦ U.block σ (h, u)) terminal := by
-  unfold ThetaLift.branchingClassPeriod
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun S hS ↦ ?_
-  rw [h_left S hS, h_right S hS, hB.integral_eq g V _ _ u K]
-  simp [branchingPairingBilin, Matrix.mulVec_smul]
-  ring
-
-end AutomorphicForm.IsBranchingPairing
-
 
 namespace ThetaLift
 
 open NumberField Space Matrix Fintype
 
-/-- For standard spaces, the joint-harmonic lift with a residue datum agrees with the
-algebraic lift at its vacuum datum, up to the harmonic scalar and the level index. -/
-private lemma lift_modDatum_ofAlgForm_eq_smul_of_isStd
-    {E n n' : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {s : n → ℤˣ} {t : n' → ℤˣ} {V : Space E n s} {W : Space E n' t}
-    (hV : V.IsStd) (hW : W.IsStd)
-    {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ}
-    {l' : InfinitePlace E → n' → ℤ} {ea eb ec : InfinitePlace E → ℤ}
-    (hl : IsHCParam κ ec l) (hl' : IsHCParam κ ea l') (hw : IsLiftWeight n n' κ eb ec)
-    {c : ℂ} (hc : c ≠ 0) {a b : AutChar E}
-    {ψ ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ}
-    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ')
-    (K : Subgroup (Gf E n)) [IsLevel K] (𝔪 : Modulus E)
-    (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (φ : AlgForm n κ ec) :
-    Space.lift (pairThetaKer V W a b)
-        (modDatum V W 𝔪 Ψ
-          (Fock.polyVector (realSigns E (homSigns s t)) (jointHarmonic ea eb l l' s t)))
-        (ofAlgForm l s φ) =
-      (harmonicThetaLiftCoeff κ ea eb l l' c / stdLevelIndex K) •
-        ofAlgForm l' t ((thetaKernel hw c ha hb K).lift
-          (vacuumDatum (stdSpace E n) (stdSpace E n') 𝔪 Ψ) φ) := by
-  refine hV.std_induction ?_
-  refine hW.std_induction ?_
-  exact lift_ofAlgForm_eq_smul hl hl' hw hc ha hb K
-    (vacuumDatum (stdSpace E n) (stdSpace E n') 𝔪 Ψ) φ
+
+section Chain
+
+variable {E R : Type} [Field E] [CMType E] [WeilData E] [CommRing R]
+    {n : ℕ → Type} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    {s : ∀ i, n i → ℤˣ} (V : ∀ i, Space E (n i) (s i))
+    (k : ∀ i, GInf E (s i) → ℂ) (M : Modulus E)
+    (α : ℕ → (N : Type) → [Fintype N] → AutChar E)
+    {κ : InfinitePlace E → ℕ → ℕ} {e weight : ℕ → InfinitePlace E → ℤ}
+    {l : ∀ i, InfinitePlace E → n i → ℤ}
+    {ψa ψb : ℕ → (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (ha : ∀ i, (α i (n i)).HasWeight (e (i + 1)) (ψa i))
+    (hb : ∀ i, (α i (n (i + 1))).HasWeight (weight i) (ψb i))
+    (h_lift : ∀ i, IsLiftWeight (n i) (n (i + 1)) κ (weight i) (e i))
+    (K : ∀ i, Subgroup (Gf E (n i))) [∀ i, IsLevel (K i)]
+    (vacuum scale : ℂ)
+
+local notation "harmonic" i =>
+  jointHarmonic (e (i + 1)) (weight i) (l i) (l (i + 1)) (s i) (s (i + 1))
+
+local notation "advance" =>
+  (fun (i : ℕ) (Y : Matrix (n (i + 1)) (n i) M.ResidueRing) ↦
+    modLift (V i) (V (i + 1)) (α i) (harmonic i) (Pi.single Y 1) (k i) (k (i + 1)))
+
+local notation "vacuumStep" =>
+  (fun (i : ℕ) (Y : Matrix (n (i + 1)) (n i) M.ResidueRing) ↦
+    Kernel.lift (thetaKernel (h_lift i) scale (ha i) (hb i) (K i))
+      (edgeVacuumScale vacuum (n i) (n (i + 1)) •
+        vacuumDatum (stdSpace E (n i)) (stdSpace E (n (i + 1))) M (Pi.single Y 1)))
+
+/-- Compose the analytic lifts with finite point data and compare them with the algebraic
+lifts of the corresponding vacuum data. The normalization uses the two endpoint indices. -/
+lemma compUpToWithMatrices_eq_ofAlgForm_smul_chain_of_vacuumDatum
+    (ref : ∀ i, Subgroup (GL (n i) R)) {m : ℕ}
+    (X : (i : ↥(Finset.Ico 0 m)) → Matrix (n (i.val + 1)) (n i.val) M.ResidueRing)
+    (h_vacuum : vacuum ≠ 0) (h_scale : scale ≠ 0)
+    (h_std : ∀ i, (V i).IsStd)
+    (h_param : ∀ i ≤ m, IsHCParam κ (e i) (l i))
+    (h_index : ∀ i, i + 1 ≤ m → stdLevelIndex (K (i + 1)) = (ref (i + 1)).index)
+    (h_arrow : ∀ i : ↥(Finset.Ico 0 m), IsArrow
+      (pairThetaKer (V i.val) (V (i.val + 1)) (α i.val (n i.val)) (α i.val (n (i.val + 1))))
+      (k i.val) (k (i.val + 1))
+      (modDatum (V i.val) (V (i.val + 1)) M (Pi.single (X i) 1)
+        (Fock.polyVector (realSigns E (homSigns (s i.val) (s (i.val + 1)))) (harmonic i.val))))
+    (y : (V 0).Form (k 0)) (φ : AlgForm (n 0) κ (e 0))
+    (h_start : y.val = ofAlgForm (l 0) (s 0) φ) :
+  (compUpToWithMatrices advance X y).val =
+    ofAlgForm (l m) (s m)
+      ((lastPathLiftCoeff n vacuum
+          (fun i ↦ harmonicThetaLiftCoeff κ (e (i + 1)) (weight i) (l i) (l (i + 1)) scale) ref m *
+        stdLevelIndex (K m) / stdLevelIndex (K 0)) •
+        compUpToWithMatrices vacuumStep X φ) := by
+  let entry (i : ℕ) : Matrix (n (i + 1)) (n i) M.ResidueRing :=
+    if hi : i ∈ Finset.Ico 0 m then X ⟨i, hi⟩ else 0
+  let kernel (i : ℕ) := thetaKernel (h_lift i) scale (ha i) (hb i) (K i)
+  let datum (i : ℕ) := vacuumDatum (stdSpace E (n i)) (stdSpace E (n (i + 1))) M
+    (Pi.single (entry i) 1)
+  let coeff (i : ℕ) := harmonicThetaLiftCoeff κ (e (i + 1)) (weight i) (l i) (l (i + 1)) scale
+  have h_edge (i : ℕ) (hi : i < m) (F : (V i).Form (k i)) (ψ : AlgForm (n i) κ (e i))
+      (hF : F.val = ofAlgForm (l i) (s i) ψ) :
+      (advance i (entry i) F).val =
+        (coeff i / stdLevelIndex (K i)) • ofAlgForm (l (i + 1)) (s (i + 1))
+          ((kernel i).lift (datum i) ψ) := by
+    have hmem : i ∈ Finset.Ico 0 m := Finset.mem_Ico.mpr ⟨Nat.zero_le i, hi⟩
+    simp only [datum, entry, dite_eq_left hmem]
+    refine (h_arrow ⟨i, hmem⟩).coe_formLift F |>.trans ?_
+    rw [hF]
+    exact lift_modDatum_ofAlgForm_eq_smul_of_isStd (h_std i) (h_std (i + 1))
+      (h_param i hi.le) (h_param (i + 1) hi) (h_lift i) h_scale (ha i) (hb i)
+      (K i) M (Pi.single (X ⟨i, hmem⟩) 1) ψ
+  exact compUpTo_eq_ofAlgForm_smul_chain
+    (E := E) (n := n) (κ := κ) (e := e) (l := l) (s := s)
+    (fun i ↦ (V i).Form (k i)) (fun _ F ↦ F.val) K ref kernel vacuum h_vacuum
+    coeff datum (fun i ↦ advance i (entry i)) h_index h_edge y φ h_start le_rfl
+
+end Chain
 
 open ThetaLift.Exchange in
 /-- The analytic path along the last row agrees with the algebraic chain of
@@ -291,15 +326,48 @@ lemma GridPath.row_formMap_eq_ofAlgForm_smul_chain_of_vacuumDatum
             gridNodeResidueLevelIndex (ι := ι) (Ideal.Quotient.factor h) (z, 0, m)) •
           chain kernel (fun i ↦ edgeVacuumScale vacuum (ι (z, i, m)) (ι (z, i + 1, m)) • f i) j ψ) := by
   intro right kernel coeff f ref
-  refine GridPath.row_formMap_eq_ofAlgForm_smul_chain h h₀ m j S z V k down right
-    kernel vacuum h_vacuum coeff f ?_ y ψ h_start
-  intro i hi F φ hF
-  refine (h_arrow i hi).coe_formLift F |>.trans ?_
-  rw [hF, h_poly i hi]
-  exact lift_modDatum_ofAlgForm_eq_smul_of_isStd (h_std i) (h_std (i + 1))
-    (h_param i hi.le) (h_param (i + 1) hi) (h_lift i) h_scale (ha i) (hb i)
-    (gridNodeLevel (ι := ι) M (Ideal.Quotient.factor h) (z, i, m)) M
-    (Pi.single (S (rowEdge z i m)) 1) φ
+  let K (i : ℕ) := gridNodeLevel (ι := ι) M (Ideal.Quotient.factor h) (z, i, m)
+  let harmonic (i : ℕ) := jointHarmonic (e (i + 1)) (weight i) (l i) (l (i + 1))
+    (sign z i m) (sign z (i + 1) m)
+  let advance (i : ℕ) (Y : Matrix (ι (z, i + 1, m)) (ι (z, i, m)) M.ResidueRing) :=
+    modLift (V i m) (V (i + 1) m) (α i m) (harmonic i) (Pi.single Y 1) (k i m) (k (i + 1) m)
+  let lift (i : ℕ) (Y : Matrix (ι (z, i + 1, m)) (ι (z, i, m)) M.ResidueRing) :=
+    (kernel i).lift (edgeVacuumScale vacuum (ι (z, i, m)) (ι (z, i + 1, m)) •
+      vacuumDatum (stdSpace E (ι (z, i, m))) (stdSpace E (ι (z, i + 1, m))) M (Pi.single Y 1))
+  have h_index (i : ℕ) (_ : i + 1 ≤ j) : stdLevelIndex (K (i + 1)) = (ref (i + 1)).index :=
+    Modulus.stdLevelIndex_levelOfSubgroup.trans
+      (index_gridNodeResidueLevel_eq_of_same_target (ι := ι) h h₀ (.inr i.succ_ne_zero))
+  have h_chain := compUpToWithMatrices_eq_ofAlgForm_smul_chain_of_vacuumDatum
+    (V := fun i ↦ V i m) (k := fun i ↦ k i m) (M := M) (α := fun i ↦ α i m)
+    (ha := ha) (hb := hb) (h_lift := h_lift) (K := K) (vacuum := vacuum) (scale := scale)
+    ref (fun i : ↥(Finset.Ico 0 j) ↦ S (rowEdge z i.val m)) h_vacuum h_scale h_std h_param h_index
+    (fun i ↦ by
+      have hi := (Finset.mem_Ico.mp i.property).2
+      simpa only [h_poly i.val hi] using h_arrow i.val hi)
+    y ψ h_start
+  let matrices (i : ℕ) : Matrix (ι (z, i + 1, m)) (ι (z, i, m)) M.ResidueRing :=
+    S (rowEdge z i m)
+  have h_advance := compUpToWithMatrices_eq_compUpTo (n := fun i ↦ ι (z, i, m))
+    (F := fun i ↦ (V i m).Form (k i m)) (m := j) advance matrices
+  have h_right := compUpToWithMatrices_eq_compUpTo (n := fun i ↦ ι (z, i, m))
+    (F := fun i ↦ (V i m).Form (k i m)) (m := j) (fun i ↦ right i m) matrices
+  have h_lift_chain := compUpToWithMatrices_eq_compUpTo (n := fun i ↦ ι (z, i, m))
+    (F := fun i ↦ AlgForm (ι (z, i, m)) κ (e i)) (m := j) lift matrices
+  have h_steps :
+      compUpTo (fun i ↦ right i m (matrices i)) j =
+        compUpTo (fun i ↦ advance i (matrices i)) j :=
+    compUpTo_congr_before _ _ j fun i hi ↦ by simp only [right, advance, harmonic, h_poly i hi]
+  let c := lastPathLiftCoeff (fun i ↦ ι (z, i, m)) vacuum coeff ref j *
+    stdLevelIndex (K j) / stdLevelIndex (K 0)
+  change (compUpToWithMatrices (n := fun i ↦ ι (z, i, m))
+      (F := fun i ↦ (V i m).Form (k i m)) (m := j) advance (fun i ↦ matrices i.val) y).val =
+    ofAlgForm (l j) (sign z j m)
+      (c • compUpToWithMatrices (n := fun i ↦ ι (z, i, m))
+        (F := fun i ↦ AlgForm (ι (z, i, m)) κ (e i)) (m := j) lift (fun i ↦ matrices i.val) ψ) at h_chain
+  rw [h_lift_chain] at h_chain
+  rw [GridPath.row_formMap_eq_compUpToWithMatrices, h_right.trans (h_steps.trans h_advance.symm)]
+  simpa only [c, K, gridNodeLevel, gridNodeResidueLevelIndex, Modulus.stdLevelIndex_levelOfSubgroup,
+    lift, f, chain, matrices] using h_chain
 
 /-- The level ratios on the two last rows give a twist-independent coefficient
 after normalizing by the order of the lower triangle's residue group. -/
@@ -413,6 +481,60 @@ private lemma sum_diagonalLinePeriod_eq_mul_branchingClassPeriod
     hl hB V K g u support Ψ terminal value scale h_left h_right
   refine (Finset.sum_congr rfl fun S _ ↦ ?_).trans h_integral
   exact congrArg (Ψ S * ·) (diagonalLinePeriod_apply hK r σ hσ h_sum u g (f S) (f' S))
+
+open Finset in
+/-- If the two analytic chains end in scaled algebraic forms, their summed diagonal
+period is the branching class period times the product of the terminal factors. -/
+lemma sum_chainPairings_eq_mul_branchingClassPeriod
+    {E R : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
+    [CommRing R] [Fintype R]
+    {n : Bool → ℕ → Type} [∀ z i, Fintype (n z i)] [∀ z i, DecidableEq (n z i)]
+    {m : ℕ} [Nonempty (n false m)]
+    {s : ∀ z i, n z i → ℤˣ} {line : Unit → ℤˣ}
+    {σ : n false m ⊕ Unit ≃ n true m}
+    {hσ : (s false m ⊕ᵥ line) ∘ σ.symm = s true m}
+    {V : ∀ z i, Space E (n z i) (s z i)} [(V false m).IsStd]
+    (h_sum : V true m = ((V false m).sum (signedSpace E line)).reindex σ hσ)
+    (kernel : ∀ z i, GInf E (s z i) → ℂ)
+    (opposite : GInf E (s false m) → ℂ)
+    (hK : ThetaLift.Exchange.IsConjKernelPair (fun d ↦ bif d then opposite else kernel false m))
+    {κ : Bool → InfinitePlace E → ℕ → ℕ} {e : Bool → ℕ → InfinitePlace E → ℤ}
+    {l : InfinitePlace E → n false m → ℤ} {l' : InfinitePlace E → n true m → ℤ}
+    (hl : IsHCParam (κ false) (e false m) (-l))
+    {C : GInf E (s true m) → ℂ}
+    (hB : IsBranchingPairing hσ (e true m) (e false m) l l'
+      (branchingPairingMatrix σ (κ true) (e true m) hl) C)
+    (advance : ∀ z i, Matrix (n z (i + 1)) (n z i) R →
+      (V z i).Form (kernel z i) →ₗ[ℂ] (V z (i + 1)).Form (kernel z (i + 1)))
+    (lift : ∀ z i, Matrix (n z (i + 1)) (n z i) R →
+      AlgForm (n z i) (κ z) (e z i) →ₗ[ℂ] AlgForm (n z (i + 1)) (κ z) (e z (i + 1)))
+    (start : ∀ z, (V z 0).Form (kernel z 0))
+    (startAlg : ∀ z, AlgForm (n z 0) (κ z) (e z 0))
+    (K : Subgroup (Gf E (n false m))) [IsLevel K]
+    (g : GInf E (s true m)) (u : Gf E Unit)
+    (Ψ : (∀ z (i : ↥(Finset.Ico 0 m)), Matrix (n z (i.val + 1)) (n z i.val) R) → ℂ)
+    (scale : Bool → ℂ)
+    (h_arrive_false : ∀ (X : (i : ↥(Finset.Ico 0 m)) → Matrix (n false (i.val + 1)) (n false i.val) R),
+      (compUpToWithMatrices (advance false) X (start false)).val =
+        ofAlgForm (-l) (s false m) (scale false • compUpToWithMatrices (lift false) X (startAlg false)))
+    (h_arrive_true : ∀ (X : (i : ↥(Finset.Ico 0 m)) → Matrix (n true (i.val + 1)) (n true i.val) R),
+      (compUpToWithMatrices (advance true) X (start true)).val =
+        ofAlgForm l' (s true m) (scale true • compUpToWithMatrices (lift true) X (startAlg true))) :
+    (∑ X, Ψ X * diagonalLinePeriod (d := false) hK line σ hσ h_sum u g
+      (compUpToWithMatrices (advance false) (X false) (start false))
+      (compUpToWithMatrices (advance true) (X true) (start true))) =
+      (C g * scale false * scale true / stdLevelIndex K) *
+        branchingClassPeriod Finset.univ Ψ K σ hl (fun y ↦ U.block σ (y, u))
+          (fun X z ↦ compUpToWithMatrices (lift z) (X z) (startAlg z)) := by
+  exact sum_diagonalLinePeriod_eq_mul_branchingClassPeriod
+    (X := ∀ z (i : ↥(Finset.Ico 0 m)), Matrix (n z (i.val + 1)) (n z i.val) R)
+    (n := fun z ↦ n z m) (s := fun z ↦ s z m) (κ := κ) (e := fun z ↦ e z m)
+    (k := fun d ↦ bif d then opposite else kernel false m) (k' := kernel true m) (d := false)
+    hl hB (V false m) h_sum hK K g u
+    Finset.univ Ψ (fun X z ↦ compUpToWithMatrices (lift z) (X z) (startAlg z))
+    (fun X ↦ compUpToWithMatrices (advance false) (X false) (start false))
+    (fun X ↦ compUpToWithMatrices (advance true) (X true) (start true))
+    scale (fun X _ ↦ h_arrive_false (X false)) (fun X _ ↦ h_arrive_true (X true))
 
 open Finset in
 /-- The weighted sum of diagonal periods equals `β₀ * (period / |GL(T)|)`, where

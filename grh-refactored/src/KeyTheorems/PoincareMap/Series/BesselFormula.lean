@@ -2,6 +2,7 @@ module
 
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.ThetaLift.Weil.Periods.Equivariant
+public import Representations.UnitaryGroups.Weil.Periods.RealBesselGroup
 public import KeyTheorems.PoincareMap.Series.PoincareSeries
 
 /-!

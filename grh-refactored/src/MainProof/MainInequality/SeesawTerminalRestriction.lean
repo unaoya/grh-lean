@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import MainProof.Data.Forms
 public import MainProof.Data.ColumnLiftData
 public import MainProof.Data.LiftTowerGrading
@@ -40,19 +41,19 @@ variable {P : Parameters} {D : AdmissibleData P} {M : ℕ}
 is `D.restrictToY` read in automorphic forms. Here `M` is any index equal to `m`. -/
 noncomputable def restrictToFormY (hM : D.m = M) :
     AlgForm (D.X M)
-      (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry M) →ₗ[ℂ]
+      D.liftColumnCounts (D.lastEntry M) →ₗ[ℂ]
       (D.spaceY M).Form (FormKernel.ofHC (D.paramY M) (D.signsY M)) :=
   hM ▸ ((toAlgForm _ D.isHCParam_paramY).symm.toLinearMap ∘ₗ D.restrictToY)
 
 /-- The coefficient of the top restriction period, including the normalization of the Weyl
 inner product and the branching power of the CM generator. -/
 noncomputable abbrev topRestrictionCoefficient (hM : D.m = M) :
-    ((WeylIndex (D.X M) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) → ℂ :=
+    ((WeylIndex (D.X M) D.liftColumnCounts → ℂ) →ₗ[ℂ] ℂ) → ℂ :=
   hM ▸ fun t ↦
     scaledBlockPeriodCoefficient (D.lastEntry D.m) (D.lastEntry D.m)
       (σ := D.lastIndexEquiv.sumCongr (.refl Unit)) (by simp) (D.branching.map (↑)) t
       (highestVector (branchingColumnCountsAt
-        (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+        D.liftColumnCounts
         (keptColumnsAt D.k D.t D.halfGap)) (D.paramY D.m))
       (∏ τ, NumberFields.Φ τ (star ↑D.piN) ^
         (branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ)))

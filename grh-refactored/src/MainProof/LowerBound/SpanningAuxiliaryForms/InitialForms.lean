@@ -1,5 +1,6 @@
 module
 
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TrivialReductionLevel
 public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.PeterssonRestrictionSurjectivity
 public import MainProof.LowerBound.SpanningAuxiliaryForms.LowerChainPairings
@@ -23,7 +24,7 @@ public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
@@ -57,7 +58,6 @@ public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -88,7 +88,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import MainProof.Data.AuxiliaryPathTransfer
 
@@ -116,17 +116,6 @@ open ThetaLift.Rows Rows
 open ThetaLift.Rows
 
 open ProductFormula
-
-open NumberField Matrix in
-/-- A modulus level with trivial reduction lies in every level requiring trivial
-reduction at a family of places of that modulus. -/
-private lemma NumberFields.Modulus.levelOfSubgroup_bot_le_levelOf_bot
-    {E n I : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    (𝔪 : Modulus E) (w : I → FinPlace E) (h_mem : ∀ i, w i ∈ 𝔪.places) :
-    𝔪.levelOfSubgroup (n := n) ⊥ ≤ levelOf w ⊥ := by
-  refine Subgroup.map_mono fun k hk ↦ funext fun i ↦ Units.ext ?_
-  have h_reduction : 𝔪.reductionGL k = 1 := hk
-  simpa using! congrArg (fun u ↦ u.1.map (Weil.Rows.modulusResidue 𝔪 (h_mem i))) h_reduction
 
 namespace AdmissibleData
 
@@ -226,11 +215,6 @@ noncomputable abbrev lastPathDeltaForm
   letI := D.isStd_gridSpace_last
   (D.spaceY D.m).automorphicDeltaForm ((D.lastPathWeights false).2.2 0 zero_le)
     (levelOf (D.levelPlaces ϑ.toTameChar).placeAt ⊥) x v
-
-/-- The determinant exponent at the source of an edge of the last path. -/
-noncomputable abbrev lastPathDetExp (z : Bool) (j : ℕ) :=
-  liftSourceDetExp (D.GridIndex z j D.m) (D.lastPathColumns z)
-    (D.gridWeight z j (D.GridIndex z (j + 1) D.m))
 
 /-- The two initial algebraic forms are the lower delta form and the supplied upper form. -/
 noncomputable abbrev lastPathInitialAlgebraicForm

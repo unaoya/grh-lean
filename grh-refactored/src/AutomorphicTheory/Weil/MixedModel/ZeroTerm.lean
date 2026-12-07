@@ -3,7 +3,6 @@ module
 public import Representations.DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors
 public import AutomorphicTheory.Weil.MixedModel.NamedData
 public import AutomorphicTheory.Weil.MixedModel.RealTheta
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 
 /-!
 # Zero term and mixed model of the Weil representation: slices and θ as a sum of slices

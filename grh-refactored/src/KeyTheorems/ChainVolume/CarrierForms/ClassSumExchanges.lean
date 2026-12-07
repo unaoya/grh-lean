@@ -433,7 +433,6 @@ private lemma rowStabilizerProductDatum_regroup_eq
   classical
   let e : n ↪ FirstFactorIndex n m j := .trans .inl .inl
   let y := x.submatrix id (regroupEquiv n m j).symm
-  change rowStabilizerProductDatum χ reduce w e (averagedTraceChar reduce Λ) y = _
   have h_cols : FixesColsOff e y.toCols₂ ↔
       x.toCols₂.toCols₁ = inclMatrix 𝔪.ResidueRing (Sum.inl ∘ Sum.inr ∘ Sum.inl) ∧
       x.toCols₂.toCols₂.submatrix id (Sum.map id Sum.inl) =
@@ -449,7 +448,7 @@ private lemma rowStabilizerProductDatum_regroup_eq
       ext a b
       rfl
     rw [rowStabilizerProductDatum, ite_eq_left hf, h_rows, h_carrier, ite_eq_left h_negative]
-    simp [addedDatum, averagedTraceChar, h_added, e]
+    simp [addedDatum, averagedTraceChar, h_added]
     exact Or.inl rfl
   · rw [rowStabilizerProductDatum, ite_eq_right hf, mul_zero]
     simp [addedDatum, ← ite_and, mt h_cols.2 hf]
@@ -522,9 +521,11 @@ lemma signsWAt_eq_one_and_number_eq_iff_eq_indexOfNumber {R : Type*} {r m j k : 
   constructor
   · rintro ⟨_, h_number⟩
     exact number.injective (Fin.ext (h_number.trans h_pick.symm))
-  · rintro rfl
-    change signsWAt number k j pick = 1 ∧ (number pick : ℕ) = i
-    exact ⟨by simp [signsWAt, h_pick, not_le_of_gt i.isLt], h_pick⟩
+  · intro ha
+    have h_sign : signsWAt number k j pick = 1 := by
+      simp [signsWAt, h_pick, not_le_of_gt i.isLt]
+    rw [ha]
+    exact ⟨h_sign, h_pick⟩
 
 /-- The signed enumeration sends the positive block to the positive signs and
 the negative block to the negative signs, including the original rows and the
@@ -742,6 +743,9 @@ and divides by the number of residue general linear group elements. -/
 def thirdExchangeFactor (N : ℕ) (κ ζ c₁₂ : ℂ) : ℂ :=
   κ / ζ * (c₁₂ / N)
 
+private lemma thirdExchangeFactor_eq (N : ℕ) (κ ζ c₁₂ : ℂ) :
+    thirdExchangeFactor N κ ζ c₁₂ = κ / ζ * (c₁₂ / N) := rfl
+
 /-- The squared norm of the third exchange factor is the reciprocal of the
 product of the Hecke values of the three exchanged pairs, up to the indicated constant. -/
 private lemma norm_thirdExchangeFactor_sq
@@ -764,7 +768,7 @@ private lemma norm_thirdExchangeFactor_sq
         ∏ i : Option ℤˣ, (lValueProd S (ν i * ϑ.toAutChar ^ (i.getD 1 : ℤ))⁻¹ (z i) : ℂ) := by
   dsimp only
   rw [prod_lValueProd_exchangeCharacters S base levelChar ϑ m t k gap j hm ht h_rank]
-  simp [thirdExchangeFactor, mul_pow, ← Complex.ofReal_pow,
+  simp [thirdExchangeFactor_eq, mul_pow, ← Complex.ofReal_pow,
     h_carrier, h_exchange, div_eq_mul_inv, _root_.mul_inv_rev]
   ring
 
@@ -1127,7 +1131,7 @@ lemma exists_mul_thirdExchangeLeftSide_eq_carrierIntegral
   · intro Λ rows Y g rowRep A P P₀ W'
     have h_rapid := (carrierForm_mem_rapidOfLevel_and_isAdelicHol hm (h_tame ϑ)).1 1
     have hγ := carrierChar_hasWeight (w := fun τ ↦ w₀ τ + j * gap) m t k gap j h_base (fun τ ↦ rfl)
-    change κ₃ / ζ₃ ϑ * (c₁₂ ϑ / N) * _ = _
+    simp only [thirdExchangeFactor_eq]
     refine div_card_mul_stdClassSum_eq_integral_traceChar (𝔪 := M₀) (𝔪' := M ϑ)
       (a := upsilonU1 ^ m) (g := G.sum (G.sum (g, 1), (1, rowRep))) carrier W'
       (h_tame ϑ).1 (h_le ϑ) hγ h_rapid (hc₁₂ ϑ).2 Λ

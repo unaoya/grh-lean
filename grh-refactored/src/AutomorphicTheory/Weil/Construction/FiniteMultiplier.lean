@@ -1,6 +1,7 @@
 module
 
 public import NumberTheory.CyclotomicTower.Weil.Construction.WeilData
+public import NumberTheory.ClassField.SplittingCharacters.TraceOneAdele
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import Foundations.LinearAlgebra.General.LinearAlgebra.SmithAlgorithm
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
@@ -164,9 +165,6 @@ def selfDualAddChar : AddChar (𝔸f E) ℂ :=
 
 variable {E ι}
 
-/-- The integer c₀ of the Weil data (c₀ + c̄₀ = 1), viewed as a finite adele of E. -/
-def traceOneAdele : 𝔸f E := (WeilData.traceOne : E)
-
 /-- The number ½, viewed as a finite adele of E. -/
 def half {E : Type*} [Field E] [NumberField E] : 𝔸f E := (2⁻¹ : E)
 
@@ -207,19 +205,13 @@ lemma forall_selfDualAddChar_mul_eq_one_iff (z : 𝔸f E) :
     rw [h_val, h_dual, ← WithZero.exp_add, neg_add_cancel, WithZero.exp_zero]
   simp [mem_Ô, ← mul_assoc, h_unit]
 
-lemma traceOneAdele_mem : traceOneAdele ∈ Ô E := algebraMap_mem_Ô.mpr isIntegral_traceOne
-
-@[simp]
-lemma traceOneAdele_add_star : traceOneAdele + star traceOneAdele = (1 : 𝔸f E) := by
-  simp [traceOneAdele, WeilData.traceOne, ← map_add, ← add_div]
-
 omit [WeilArithmeticData E] in
 lemma two_mul_half : 2 * half = (1 : 𝔸f E) := by norm_num [half, two_mul, ← map_add]
 
 omit [WeilArithmeticData E] in
 lemma star_half : star (half : 𝔸f E) = half := by simp [half]
 
-attribute [grind .] traceOneAdele_add_star two_mul_half star_half
+attribute [grind .] two_mul_half star_half
 
 lemma selfDualAddChar_eq_one_of_mem {o : 𝔸f E} (ho : o ∈ Ô E) : selfDualAddChar E o = 1 := by
   simpa using (forall_selfDualAddChar_mul_eq_one_iff o).2 ho 1 (one_mem _)

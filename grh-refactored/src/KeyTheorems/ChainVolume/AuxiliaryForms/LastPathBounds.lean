@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.ChainVolume.AuxiliaryForms.VacuumLiftNormBounds
 public import AutomorphicTheory.ThetaLift.Grid.GridPeriodTransfer
 public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathPairings
 public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathClassSums
@@ -63,51 +64,6 @@ lemma smul_vacuumDatum_indicator_mem_raises_of_rank_le
     (P.smul_vacuumDatum_mem_standardData h_modulus (by simp [ite_mem, Pi.single_apply]) hp)
     embValRing.one_mem h_dvd
 
-/-- Bound the conjugate norm of a lift from an indicator at the residue level.
-Every row length is at most the total number of boxes, which gives a common
-Schur growth bound for the jet. -/
-lemma sqrt_weylNormSq_vacuumDatum_indicator_le_of_boxes_le
-    {P : Parameters} {s : ℕ} {n n' : Type}
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {κ : P.Φ s → ℕ → ℕ} {ea eb e : P.Φ s → ℤ} {a b : AutChar (P.E s)}
-    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
-    [ha : a.HasWeight ea ψ] [hb : b.HasWeight eb ψ']
-    {𝔪 : Modulus (P.E s)} (hκ : IsLiftWeight n n' κ eb e)
-    (K : Subgroup (Gf (P.E s) n)) (x : Matrix n' n 𝔪.ResidueRing)
-    (σ : ℂ ≃+* ℂ) {L : ℕ} {G : ℝ} (h_boxes : boxes κ (card n') ≤ L)
-    (h_size : P.jetSizeBound s n n' 1 1
-      (card (P.Φ s × Fin (card n)) *
-        ((L : ℝ) / 1 + Real.log L.factorial + L * |Real.log (‖σ 1‖ ^ 2 / P.bigOmega s)|) / 2) ≤ G)
-    (g : Gf (P.E s) n) (h : Gf (P.E s) n') (v : WeylIndex n κ → ℂ) :
-    let k := thetaKernel hκ (1 * P.jetScale s) ha hb K
-    let f := P.vacuumScale s ^ card (n' × n) •
-      vacuumDatum (stdSpace (P.E s) n) (stdSpace (P.E s) n') 𝔪 (Pi.single x 1)
-    √(weylNormSq (σ ∘ k.jetMap (k.ω (g, h) f) v)) ≤ G * √(weylNormSq (σ ∘ v)) := by
-  apply (P.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination (a := a) (b := b)
-    (σ := σ) (c := 1) (P.isVacuumCombination_of_isAdmissibleCombination
-      (P.isAdmissibleCombination_vacuumDatum_indicator x)) g h 1 hκ v).trans
-  let u := Real.log (‖σ 1‖ ^ 2 / P.bigOmega s)
-  have h_row (r : P.Φ s × Fin (card n)) :
-      diagramWeight (rankAt fun _ : P.Φ s ↦ n') κ (r.1, r.2.val) ≤ L :=
-    (Finset.single_le_sum (by simp) (Finset.mem_univ r)).trans
-      (hκ.1.sum_diagramWeight_eq_boxes.trans_le h_boxes)
-  let w : ℝ := card (P.Φ s × Fin (card n)) *
-    ((L : ℝ) / 1 + Real.log L.factorial + L * |u|) / 2
-  have h_growth : schurGrowthExponent n n' κ 1 u ≤ w := by
-    rw [schurGrowthExponent]
-    simp_rw [sum_range, ← sum_prod_type']
-    calc
-      _ ≤ (∑ _r : P.Φ s × Fin (card n),
-          ((L : ℝ) / 1 + Real.log L.factorial + L * |u|)) / 2 := by
-          grw [le_abs_self u, h_row]
-          simp
-      _ = w := by simp only [sum_const, card_univ, nsmul_eq_mul, w]
-  have h_jet : P.jetSizeBound s n n' 1 1 (schurGrowthExponent n n' κ 1 u) ≤
-      P.jetSizeBound s n n' 1 1 w := by
-    unfold Parameters.jetSizeBound
-    exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (add_le_add le_rfl h_growth))
-      zero_le_one
-  exact mul_le_mul_of_nonneg_right (h_jet.trans h_size) (Real.sqrt_nonneg _)
 
 end CyclotomicTower.Parameters
 
@@ -145,11 +101,13 @@ noncomputable def lastPathBranchingPeriodDenominator
   gridPathPeriodDenominator (TwoGridPath.last m)
     (branchingPairingDenominator n' κ e l modulusScale lineScale m) (fun _ ↦ edgeDenominator)
 
-/-- The scalar in the last-path conjugate norm bound combines the number of terms,
-the class-count bound `H`, the branching bound and the edge norm bound `G`. -/
-def lastPathBranchingNormFactor (m terms boxBound : ℕ) (G H : ℝ) : ℝ :=
-  let branchBound : ℕ := (boxBound ^ boxBound) ^ 3
-  terms * (H ^ m * H ^ (m + 1)) * (branchBound * G ^ m * G ^ m)
+
+/-- Count tuples on the last path together with the matrices used for the two rows
+in the branching norm estimate. -/
+abbrev lastPathBranchingTermCount (R : Type*) [Fintype R] (m rank : ℕ) : ℕ :=
+  gridPathDatumRootCountBound (TwoGridPath.last m) (vectorCountBound R rank)
+      (edgeMatrixCountBound R rank ^ (2 * m)) *
+    edgeMatrixCountBound R rank ^ (2 * m)
 
 end ThetaLift
 
@@ -206,9 +164,9 @@ lemma mul_branchingClassPeriod_mem_embValRing
       (d : ℂ) • gridEdgeVacuumDatum M vacuum S (rowEdge z j m) ∈ (k z j).raises 1 1 1)
     (h_int : ∀ (z : Bool) (g : Gf E (ι (z, 0, m))),
       weylGauge (κ z) (e z 0) g ((φ z).val g) ≤ 1) :
-    let denominator := lastPathBranchingPeriodDenominator (ι (true, m, m))
-      (κ true) (e true m) l modulusScale lineScale m d
-    denominator * lastPathBranchingClassPeriod M ρ vacuum Ψ (σ m) hl k φ ∈ embValRing := by
+    lastPathBranchingPeriodDenominator (ι (true, m, m))
+      (κ true) (e true m) l modulusScale lineScale m d *
+        lastPathBranchingClassPeriod M ρ vacuum Ψ (σ m) hl k φ ∈ embValRing := by
   let pairingDenominator := branchingPairingDenominator (ι (true, m, m))
     (κ true) (e true m) l modulusScale lineScale m
   let denominator : ℕ := pairingDenominator * (d ^ m * d ^ m)
@@ -293,9 +251,9 @@ lemma norm_branchingClassPeriod_le_of_classCount_le
           G * √(weylNormSq (σ ∘ x)))
     (h_init : ∀ (z : Bool) (g : Gf E (ι (z, 0, m))),
       weylNormSq (σ ∘ (φ z).val g) ≤ B z) :
-    let terms := N * edgeMatrixCountBound M.ResidueRing rank ^ (2 * m)
     ‖σ (lastPathBranchingClassPeriod M ρ vacuum Ψ (diag m) hl k φ)‖ ≤
-      lastPathBranchingNormFactor m terms boxBound G H * √(B false) * √(B true) := by
+      lastPathBranchingNormFactor m (N * edgeMatrixCountBound M.ResidueRing rank ^ (2 * m))
+        boxBound G H * √(B false) * √(B true) := by
   let reached (z : Bool) (j : ℕ) (v : WeylIndex (ι (z, j, m)) (κ z) → ℂ) :=
     √(weylNormSq (σ ∘ v)) ≤ G ^ j * √(B z)
   have h_step (S : GridEdgeTuple M.ResidueRing ι) (z : Bool) (j : ℕ) (hj : j < m)

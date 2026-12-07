@@ -27,7 +27,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `GoodTwists.Twisting.TwistingTheorem` for related work.
+See `KeyTheorems.GoodTwists.RegularFamily.Twisting.TwistingTheorem` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -66,9 +66,7 @@ lemma ne_top_of_normLength_le {p : ℕ} [ThePrime p] {O : CoeffRing p} {k : ℕ�
   exact hb (top_le_iff.1 hk)
 
 /-- A continuous lattice with crystalline local conditions, a scalar inertia element
-and finite bounds on the global and local terms gives a crystalline Selmer datum.
-Formerly `IsConjSelfDualWithInertiaBounds.eventually_exists_selmerDatum` assembled the
-datum for the standard family of main summands. -/
+and finite bounds on the global and local terms gives a crystalline Selmer datum. -/
 lemma _root_.GoodTwists.Selmer.exists_crystalline_selmerDatum_of_lattice
     {E n : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
     {p : ℕ} [ThePrime p] [Fintype n] [DecidableEq n] [Nonempty n]
@@ -118,8 +116,7 @@ lemma _root_.GoodTwists.Selmer.exists_crystalline_selmerDatum_of_lattice
     _ ≤ (globalBound : ENNReal) + localBound := add_le_add h_global h_local
 
 /-- A trace identity for the ambient representation gives the same identity
-on its integral lattice. Formerly `IsConjSelfDualWithInertiaBounds.trace_lattice_conjGal`
-used the trace identity of the standard main summand. -/
+on its integral lattice. -/
 lemma _root_.Selmer.IsLatticeIn.trace_conjGal_of_trace_conj
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p t : ℕ} [ThePrime p] [Fintype n] [DecidableEq n]
@@ -134,9 +131,7 @@ lemma _root_.Selmer.IsLatticeIn.trace_conjGal_of_trace_conj
   simpa [Subtype.ext_iff, cyclotomicInv] using h
 
 /-- If a lattice action spans all matrices, its trace identity determines the scalar
-at the conjugate inverse of an element acting by a scalar. Formerly
-`IsConjSelfDualWithInertiaBounds.conjGal_inv_eq_smul_one` supplied the trace identity
-from a main summand of the standard family. -/
+at the conjugate inverse of an element acting by a scalar. -/
 lemma _root_.GoodTwists.Selmer.conjGal_inv_eq_smul_one_of_trace_conj
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p t : ℕ} [ThePrime p] [Fintype n] [DecidableEq n]
@@ -165,8 +160,7 @@ lemma _root_.GoodTwists.Selmer.conjGal_inv_eq_smul_one_of_trace_conj
   exact ext_iff_trace_mul_left.2 (LinearMap.ext_iff.1 h_forms)
 
 /-- A scalar obtained from a group action on a nonzero finite free module is a
-unit. Formerly `IsConjSelfDualWithInertiaBounds.isUnit_of_eq_smul_one` used the
-positive rank of a main summand. -/
+unit. -/
 lemma _root_.GoodTwists.Selmer.isUnit_of_scalar_lattice_action
     {G O n : Type} [Group G] [CommRing O] [Fintype n] [DecidableEq n] [Nonempty n]
     {u : G →* Matrix n n O} {g : G} {α : O} (h : u g = α • 1) : IsUnit α := by
@@ -175,8 +169,7 @@ lemma _root_.GoodTwists.Selmer.isUnit_of_scalar_lattice_action
 
 /-- The scalar action at a lattice element and its conjugate inverse bounds the
 global term by the valuation of the difference of the relevant cyclotomic power
-from one. Formerly `IsConjSelfDualWithInertiaBounds.normLength_congruenceTerm_le`
-specialized to a standard level prime. -/
+from one. -/
 lemma _root_.GoodTwists.Selmer.normLength_congruenceTerm_le_of_scalar
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p t q : ℕ} [ThePrime p] [Fintype n] [DecidableEq n] [Nonempty n]
@@ -198,9 +191,7 @@ lemma _root_.GoodTwists.Selmer.normLength_congruenceTerm_le_of_scalar
   grw [h_term, O.normLength_natCast_mul, O.normLength_addVal, h_gap, h_order]
 
 /-- The congruence length is bounded by the lattice rank times a uniform cyclotomic
-valuation bound over the allowed exponents. Formerly
-`IsConjSelfDualWithInertiaBounds.normLength_congruenceTerm_le` used the exponent
-range of the standard level. -/
+valuation bound over the allowed exponents. -/
 lemma _root_.GoodTwists.Selmer.normLength_congruenceTerm_le_of_rank_and_trace
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p t q rankBound weightBound : ℕ} [ThePrime p] [Fintype n] [DecidableEq n]
@@ -223,7 +214,7 @@ lemma _root_.GoodTwists.Selmer.normLength_congruenceTerm_le_of_rank_and_trace
     (conjGal_inv_eq_smul_one_of_trace_conj h_dual h_span hg) (h_valuation _ h_exp)
 
 /-- Normalize the valuation of the lattice determinant using the corresponding determinant
-in the ambient representation. Formerly `normLength_addVal_det_sub_one` used the standard field. -/
+in the ambient representation. -/
 lemma _root_.Selmer.IsLatticeIn.normLength_detSubOne_eq_ellVal
     {E n : Type} [Field E] [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
     [Fintype n] [DecidableEq n]
@@ -235,8 +226,7 @@ lemma _root_.Selmer.IsLatticeIn.normLength_detSubOne_eq_ellVal
 
 /-- The local term is bounded by the determinant of the ambient action at an inertia element.
 The exponent `m` kills the inertia action, and combining it with a power of `p` bounds the
-cohomology on each quotient lattice. Formerly the standard main summand supplied these conditions
-inside `IsConjSelfDualWithInertiaBounds.normLength_localTerm_le`. -/
+cohomology on each quotient lattice. -/
 lemma _root_.GoodTwists.Selmer.normLength_localTerm_le_of_inertia
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p m : ℕ} [ThePrime p] [Fintype n] [DecidableEq n]
@@ -258,8 +248,7 @@ lemma _root_.GoodTwists.Selmer.normLength_localTerm_le_of_inertia
 open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- At a ramified place away from `p`, the inertia bound on the representation bounds the
 normalized length of the local lattice term by the rank times the valuation of the common
-inertia group order. Formerly `IsConjSelfDualWithInertiaBounds.normLength_localTerm_le`
-used the standard level and group order. -/
+inertia group order. -/
 lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_localTerm_le_of_level
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p : ℕ} [ThePrime p] [PadicIso p] [Fintype n] [DecidableEq n]
@@ -286,8 +275,7 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_localT
     (fun g hg ↦ hu.eq_one (hm_pow g hg)) h_near).trans h_det
 
 /-- The two distinguished local terms are the determinant valuations at the element and its
-conjugate inverse. Formerly `IsConjSelfDualWithInertiaBounds.normLength_firstPrimeTerms_le`
-computed this sum for the standard tame generator. -/
+conjugate inverse. -/
 lemma _root_.Selmer.IsLatticeIn.normLength_firstPrimeTerms_eq
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
     [Fintype n] [DecidableEq n]
@@ -299,9 +287,7 @@ lemma _root_.Selmer.IsLatticeIn.normLength_firstPrimeTerms_eq
   simp only [hu.normLength_detSubOne_eq_ellVal, idOrConjInv, Bool.cond_false, Bool.cond_true]
 
 open scoped Classical in
-/-- Sum the local bounds over the places away from `p` and include the two distinguished terms.
-Formerly `IsConjSelfDualWithInertiaBounds.normLength_placeTerms_add_firstPrimeTerms_le`
-counted the places of the standard family. -/
+/-- Sum the local bounds over the places away from `p` and include the two distinguished terms. -/
 lemma _root_.GoodTwists.Selmer.normLength_placeTerms_add_firstPrimeTerms_le_of_bounds
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E] {p count : ℕ} [ThePrime p]
     [Fintype n] [DecidableEq n]
@@ -321,8 +307,7 @@ lemma _root_.GoodTwists.Selmer.normLength_placeTerms_add_firstPrimeTerms_le_of_b
     _ = _ := by simp [add_mul]
 
 /-- A bound for the negative jumps at each conjugate pair gives the bound over all
-complex embeddings. Formerly `IsConjSelfDualWithInertiaBounds.sum_countP_neg_le`
-used the negative jumps of a main summand. -/
+complex embeddings. -/
 lemma _root_.GoodTwists.Selmer.sum_countP_neg_le_of_conj
     {E : Type} [Field E] [CMType E] {J : (E →+* ℂ) → Multiset ℤ} {rankBound : ℕ}
     (h_neg : ∀ σ, (J σ).countP (· < 0) + (J (star σ)).countP (· < 0) ≤ rankBound) :
@@ -337,9 +322,7 @@ lemma _root_.GoodTwists.Selmer.sum_countP_neg_le_of_conj
       simp [Embeddings.card, finrank_eq_two_mul_card_infinitePlace, mul_assoc]
 
 /-- For potentially crystalline local lattices, sum the rank formula for crystalline
-cocycles using the bound on negative jumps at each conjugate pair. Formerly
-`IsConjSelfDualWithInertiaBounds.sum_finrank_crysCocyclesAt_le` supplied the local hypotheses
-from the standard main summand. -/
+cocycles using the bound on negative jumps at each conjugate pair. -/
 lemma _root_.GoodTwists.Selmer.sum_finrank_crysCocyclesAt_le_of_conj_jumps
     {E n : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
     {p : ℕ} [ThePrime p] [PadicIso p] [Fintype n] [DecidableEq n]
@@ -367,8 +350,7 @@ lemma _root_.GoodTwists.Selmer.sum_finrank_crysCocyclesAt_le_of_conj_jumps
 /-- For a lattice with crystalline local conditions, scalar inertia away from `p`
 also supplies scalar action at the conjugate inverse by the trace identity.
 The places of the datum are the places above `p` together with the specified
-ramification set. Formerly `IsConjSelfDualWithInertiaBounds.eventually_exists_selmerDatum`
-did this for the standard level primes. -/
+ramification set. -/
 lemma _root_.GoodTwists.Selmer.exists_crystalline_selmerDatum_of_scalar_inertia
     {E n : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
     {p t : ℕ} [ThePrime p] [Fintype n] [DecidableEq n] [Nonempty n]
@@ -413,8 +395,7 @@ lemma _root_.GoodTwists.Selmer.exists_crystalline_selmerDatum_of_scalar_inertia
 
 open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- Over places above `p`, the sum of crystalline cocycle ranks is bounded by the
-representation rank times the total number of such places and infinite places.
-Formerly `IsConjSelfDualWithInertiaBounds.sum_finrank_crysCocyclesAt_le` used the standard level. -/
+representation rank times the total number of such places and infinite places. -/
 lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.sum_finrank_crysCocyclesAt_le_of_level
     {E n : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E]
     {p : ℕ} [ThePrime p] [PadicIso p] [Fintype n] [DecidableEq n]
@@ -433,8 +414,7 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.sum_finrank_crysC
 
 open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- At a chosen ramified place away from `p`, the determinant bounds at the tame
-inertia generator and its conjugate inverse bound the sum of the two terms.
-Formerly `IsConjSelfDualWithInertiaBounds.normLength_firstPrimeTerms_le` used the standard level. -/
+inertia generator and its conjugate inverse bound the sum of the two terms. -/
 lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_firstPrimeTerms_le_of_level
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p : ℕ} [ThePrime p] [PadicIso p] [Fintype n] [DecidableEq n]
@@ -453,8 +433,7 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_firstP
 
 open Selmer.IsLatticeIn in
 /-- If the ambient action is scalar, any diagonal entry recovers that scalar
-and gives the scalar action on the lattice.
-Formerly `Selmer.IsLatticeIn.latticeScalarAt_spec` used the standard field. -/
+and gives the scalar action on the lattice. -/
 lemma _root_.Selmer.IsLatticeIn.diagonal_eq_of_scalar
     {E n : Type} [Field E] [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
     [Fintype n] [DecidableEq n] {R : GalRep p E n}
@@ -537,9 +516,7 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_congru
 
 open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- A scalar inertia action of the representation transfers to an integral
-lattice with a scalar whose square differs from one by a unit.
-Formerly `IsConjSelfDualWithInertiaBounds.exists_mem_inertiaAbove_eq_smul_one_isUnit`
-used the standard level. -/
+lattice with a scalar whose square differs from one by a unit. -/
 lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.exists_scalar_lattice_inertia_isUnit
     {E n : Type} [Field E] [CMType E] [EmbeddedNumberField E]
     {p : ℕ} [ThePrime p] [PadicIso p] [Fintype n] [DecidableEq n]

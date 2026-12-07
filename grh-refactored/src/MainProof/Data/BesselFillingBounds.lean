@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -16,6 +16,7 @@ public import Foundations.LinearAlgebra.General.Groups.IndexOfProduct
 public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.FrameMass
 public import MainProof.Data.LocalBesselSystems
 public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.ScaledSiegelConst
+public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.SplitSquarefreeSiegelConst
 public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.ClassFrameMass
 public import KeyTheorems.PoincareMap.Series.FillingClassMass
 public import KeyTheorems.PoincareMap.Series.FillingLevelIndex
@@ -35,7 +36,6 @@ public import MainProof.Data.LevelMChosenPlaces
 public import MainProof.Data.TargetParameter
 public import MainProof.Data.RowLiftData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -46,7 +46,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Matri
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import Representations.UnitaryGroups.Weil.Periods.Grading
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -152,42 +152,6 @@ the masses and of `N` then give the range of this ratio
 (`AdmissibleData.mainSecondMoment_div_identitySecondMoment_mem_Icc`).
 -/
 
-namespace PoincareMap.BesselSeriesData
-
-open Finset Real Filling Subgroup MulAction Fintype Shape NumberField Seesaw
-
-/-- The split squarefree level gives the bound for `S.scaledSiegelConst` in terms of
-`(1 + S.b⁻¹ ^ 9) * S.mainSecondMoment` and the frame normalization. -/
-private lemma scaledSiegelConst_le_of_splitSquarefree
-    {P : Parameters} {s : ℕ} {𝔰 : Shape} (S : BesselSeriesData (P.E s) 𝔰)
-    {Q : Finset (FinPlace (P.E s))}
-    (hδ : S.deltaE = P.deltaE s)
-    (h_source : S.sourceLevel = S.principalLevel.comap S.inclHFin)
-    (h_split : IsSplitSquarefree Q (S.N : P.E s) S.piN)
-    (h_card : Q.card = Core.numInfPlaces (P.E s))
-    (h_places : 8 * Core.numInfPlaces (P.E s) ≤ 2 ^ 𝔰.ϱ)
-    (h_rank : 4 * 𝔰.ϱ + 12 ≤ 𝔰.k)
-    (h_budget : ((𝔰.r : ℝ) - 𝔰.k) * (2 / 2 ^ 𝔰.ϱ) +
-      2 * (Core.numInfPlaces (P.E s) * (2 / S.N)) ≤ 2 * S.b⁻¹ ^ 9 / (S.b⁻¹ ^ 9 + 2)) :
-    S.scaledSiegelConst ≤
-      (1 + S.b⁻¹ ^ 9) * S.mainSecondMoment * S.besselDegree *
-        𝔰.openCellConst ^ Core.numInfPlaces (P.E s) / volÔ (P.E s) ^ 𝔰.n *
-        (S.unipotentCovolume * S.frameScaleProd / Fintype.card S.BesselCoord) ^ 2 := by
-  have h_bound := S.card_mul_card_classes_mul_prod_le hδ h_source
-    (S.relIndex_latticeStabilizer_of_splitSquarefree h_split h_card) h_places h_rank h_budget
-  let scale : ℝ := S.besselDegree * 𝔰.openCellConst ^ Core.numInfPlaces (P.E s) /
-    volÔ (P.E s) ^ 𝔰.n * (S.unipotentCovolume * S.frameScaleProd / Fintype.card S.BesselCoord) ^ 2
-  have h_vol : (0 : ℝ) < volÔ (P.E s) := by
-    rw [volÔ_eq]
-    positivity [rootDiscr_pos (P.E s)]
-  have h_scale : 0 ≤ scale := by
-    dsimp [scale]
-    positivity [S.besselDegree_pos, 𝔰.openCellConst_pos]
-  rw [S.scaledSiegelConst_eq_mul_prod_frameMass hδ]
-  exact (mul_le_mul_of_nonneg_right h_bound h_scale).trans_eq (by dsimp [scale]; ring)
-
-end PoincareMap.BesselSeriesData
-
 /-! ## Standard data -/
 
 namespace AdmissibleData
@@ -200,7 +164,7 @@ variable {P : Parameters} (D : AdmissibleData P)
 over the infinite places `v` and over `k - 1 ≤ l < r`, of `∑_{i<l} log (ς_i - ς_l) - log l!`. Here
 `ς = targetParameterAt D.k (D.weight v) D.halfGap` is the sequence of `r = D.r` entries from which the Harish-Chandra
 parameters at `v` are read off, and `k = D.k`. -/
-lemma filling_besselDegree_eq_exp_sum :
+private lemma filling_besselDegree_eq_exp_sum :
     D.filling.besselDegree = exp (∑ v : D.Φ, ∑ l ∈ Ico (D.k - 1) D.r,
       ((∑ i ∈ range l,
         log (targetParameterAt D.k (D.weight v) D.halfGap i -
@@ -216,13 +180,13 @@ over `k − 1 ≤ l < r`, lies between `∑_v m (k − 1) log W_v` and `∑_v m 
 runs over the `f` infinite places, `k` is the rank of `X₀`, `r` is the number of entries of the
 target parameter, `m = r - k + 1`, `x` is the parameter `D.x` of the data and `W_v` is
 `D.weight v`. -/
-lemma log_filling_besselDegree_mem_Icc :
+private lemma log_filling_besselDegree_mem_Icc :
     Real.log D.filling.besselDegree + D.f * (∑ l ∈ Ico (D.k - 1) D.r, Real.log (Nat.factorial l)) ∈ Set.Icc
       (∑ v : D.Φ, D.m * ((D.k - 1) * Real.log (D.weight v)))
       (∑ v : D.Φ, D.m * (D.r * (Real.log (D.weight v) + D.x⁻¹))) := by
   refine log_degree_add_factorialSum_mem_Icc D.weight D.k_pos D.r_add_one
     (by have := D.k_add_t_add_one_le_halfGap; omega) (fun v ↦ ?_) (fun v {j} hj ↦ ?_)
-    D.filling_besselDegree_eq_exp_sum
+    (filling_besselDegree_eq_exp_sum D)
   · exact_mod_cast (HasLogBound.pos D : (0 : ℝ) < D.weight v)
   · exact D.log_liftWeight_le (by omega) v
 
@@ -231,7 +195,7 @@ moment is `(M b ^ (-15 / 2)) ^ (k f) d ((k - 1)!) ^ f`. Here `b` is the weight a
 the admissible data `D`, `M = p₀ p₁` is the principal level, `d` is the number of coordinates of the
 tensor product of the Bessel systems, `k` is the rank of `X₀` and `f` is the number of infinite
 places. The statement is for the logarithms, with `D.logB = log b`. -/
-lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
+private lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
     |log (D.filling.mainSecondMoment / D.filling.identitySecondMoment) -
         (D.f * D.k * (log D.M - 15 / 2 * D.logB) +
           log (Fintype.card D.filling.BesselCoord * (D.k - 1).factorial ^ D.f))| ≤
@@ -242,7 +206,7 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
   have h_b : D.filling.b = D.b := rfl
   have h_M : D.filling.M = D.M := rfl
   have h_N : D.filling.N = D.N := rfl
-  have h_mod := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   let lower := P.logLevelMin D.towerExp D.m D.weight D.M D.logB
   have h_mass : ((D.shape.r : ℝ) - D.shape.k) * (2 / 2 ^ D.shape.ϱ) +
       2 * (D.f * (2 / D.filling.N)) ≤
@@ -254,7 +218,7 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq h_mod D.piN_mul_star)
     (card_placesDividingLevelGenerator h_mod D.piN_mul_star) D.x⁻¹ lower (√D.logB)
     D.nat_le_of_hasLogBound h_mass (by simpa only [h_N, lower, AdmissibleData.M] using D.log_N_mem)
-    (by simpa only [h_m, h_r, h_rank] using D.log_filling_besselDegree_mem_Icc)
+    (by simpa only [h_m, h_r, h_rank] using (log_filling_besselDegree_mem_Icc D))
   dsimp only at h_bound
   have h_center :
       lower - ((2 * D.shape.ϱ + 2 : ℕ) *
@@ -272,13 +236,13 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
 /-- For admissible data `D`, the ratio of the main second moment to the identity second moment lies
 between `b ^ (11 k f)` and `(M / b ^ 6) ^ (k f)`. Here `b = D.b` is the weight at the `b`-places,
 `M = p₀ p₁` is the principal level, `k` the rank of `X₀` and `f` the number of infinite places. -/
-theorem mainSecondMoment_div_identitySecondMoment_mem_Icc :
+private theorem mainSecondMoment_div_identitySecondMoment_mem_Icc :
     D.filling.mainSecondMoment / D.filling.identitySecondMoment ∈
       Set.Icc (D.b ^ (11 * (D.k * D.f))) ((D.M / D.b ^ 6) ^ (D.k * D.f)) := by
   have h_rank : D.shape.k = D.k := card_columnBasisIndex_stage_zero D.t D.k_pos
   have h_b : D.filling.b = D.b := rfl
   have h_M : D.filling.M = D.M := rfl
-  have h_mod := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   rw [← h_rank, ← h_b, ← h_M]
   refine D.filling.mainSecondMoment_div_identitySecondMoment_mem_Icc_of_splitSquarefree (a := D.a)
     D.levelX_zero_eq_comap (Seesaw.isSplitSquarefree_principalIdeleOfNormEq h_mod D.piN_mul_star)
@@ -291,7 +255,7 @@ theorem mainSecondMoment_div_identitySecondMoment_mem_Icc :
   · rw [h_rank, h_b]
     exact D.le_of_hasLogBound
   · simpa only [h_rank, h_b, h_M, log_exp] using
-      D.abs_log_mainSecondMoment_div_identitySecondMoment_sub_le
+      (abs_log_mainSecondMoment_div_identitySecondMoment_sub_le D)
 
 /-- The filling data of `D` satisfy the standing level and size hypotheses of the Bessel series. -/
 instance : D.filling.HasLevelAndSizeBounds := by
@@ -318,12 +282,12 @@ instance : D.filling.HasLevelAndSizeBounds := by
       h_rank (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
       (a := D.a) (by by_cases hv : v ∈ D.aPlaces <;> simp [firstRowExcessAt, hv])
     simpa only [h_rank] using h_bound
-  have h_mod := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   have h_split := Seesaw.isSplitSquarefree_principalIdeleOfNormEq h_mod D.piN_mul_star
   have h_card := card_placesDividingLevelGenerator h_mod D.piN_mul_star
   have h_energy : 0 < D.filling.identitySecondMoment :=
     mul_pos (Nat.cast_pos.2 Nat.card_pos) (Nat.cast_pos.2 D.filling_fits.finrank_levelSpace_eq_sourceDim.2.2)
-  have h_moments := D.mainSecondMoment_div_identitySecondMoment_mem_Icc
+  have h_moments := (mainSecondMoment_div_identitySecondMoment_mem_Icc D)
   rw [← h_rank, ← h_b, ← h_M] at h_moments
   refine
     { sourceLevel_eq := D.levelX_zero_eq_comap

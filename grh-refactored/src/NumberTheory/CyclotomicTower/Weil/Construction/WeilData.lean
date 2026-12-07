@@ -1,7 +1,7 @@
 module
 
 public import Representations.UnitaryGroups.Adelic.Unitary.GramMatrix
-public import AutomorphicTheory.Weil.WeilData
+public import NumberTheory.ClassField.SplittingCharacters.WeilData
 public import AutomorphicTheory.Weil.HeisenbergRepresentation.HeisenbergModel
 
 /-!

@@ -95,7 +95,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、書き手は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-2}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261207-3}（コミット \texttt{7746e650a}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録~\ref{sec:app-changes}）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
 %% END 4PES
 
 %% BLOCK id=26ZZ kind=prose role=summary topic=doc-principles
@@ -723,7 +723,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 %%   lean=star_inequality
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[主不等式]\label{thm:star}
-\leanhead{\lean{star_inequality}}{MainProof/MainInequality/MainInequality.lean:609}
+\leanhead{\lean{star_inequality}}{MainProof/MainInequality/MainInequality.lean:262}
 パラメータ $P$ の任意の許容されるデータ $D$ について
 \[
   m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
@@ -921,7 +921,7 @@ Lean のコードで確かめたことを、次に並べる。
 %%   lean=Data.primeRemainder_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{corollary}[主不等式から、データごとの片側の上界]\label{cor:Rx}\label{rem:plan-data-bound}
-\leanhead{\lean{Data.primeRemainder_le}}{MainProof/Endgame/OneSidedBound.lean:91}
+\leanhead{\lean{Data.primeRemainder_le}}{MainProof/Endgame/OneSidedBound.lean:93}
 パラメータ $P$ の任意の許容されるデータ $D$ を取る。$x$、$x_1$、$b$ を $D$ のスケール、$m$ を $D$ の持ち上げの数、$\Phi_a$、$\Phi_b$ を $D$ の素点の集合（定義~\ref{def:E}、\ref{def:data}）とし、$Q=\#\Phi_a/\#\Phi_b$ とおくと
 \[
   R_{d,q_0}(x) \le \frac{\varphi(q_0)\,Q\,(\log b)^5}{m} + \Bigl( R_{d,q_0}(x_1) - Q\,R_{d,1}(x_1) \Bigr).
@@ -1069,7 +1069,7 @@ $x_1$ は、こちらが選べる補助の数である（定義~\ref{def:data} �
 %%   lean=eventually_exists_window_primeRemainder_sub_mul_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{corollary}[窓の系：整数の点で、括弧が小さい]\label{lem:window-cor}
-\leanhead{\lean{eventually_exists_window_primeRemainder_sub_mul_le}}{MainProof/Endgame/OneSidedBound.lean:142}
+\leanhead{\lean{eventually_exists_window_primeRemainder_sub_mul_le}}{NumberTheory/ClassField/Analytic/PrimeRemainderWindows.lean:19}
 $d\ne2$ を素数、$q$ を $d$ と素な正の整数とする。十分大きいどの実数 $t$ と、どの $Q\in[0,e^{t}]$ にも、$x_1\in\mathbb{N}$ が在って
 \[
   t-1\le\log x_1\le t^2,\qquad R_{d,q}(x_1)-Q\,R_{d,1}(x_1)\le e^{-t}\,(3+12Q).
@@ -1116,7 +1116,7 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ を実数とする。このとき
 %%   lean=eventually_primeRemainder_natCast_le
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{proposition}[整数の点での、剰余の上からの評価]\label{prop:int}
-\leanhead{\lean{eventually_primeRemainder_natCast_le}}{MainProof/Endgame/OneSidedBound.lean:222}
+\leanhead{\lean{eventually_primeRemainder_natCast_le}}{MainProof/Endgame/OneSidedBound.lean:144}
 パラメータ $P$ と、$0<\delta<1/100$ の実数 $\delta$ を固定する。十分大きいどの $x\in\mathbb{N}$ でも
 \[
   R_{d,q_0}(x) \le \bigl(32\varphi(q_0)+1\bigr)\,x^{-1/2+6\delta}.
@@ -1202,7 +1202,7 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ を実数とする。このとき
 %%   lean=eventually_primeRemainder_le_rpow
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[片側の評価]\label{thm:onesided}\label{rem:plan-onesided}
-\leanhead{\lean{eventually_primeRemainder_le_rpow}}{MainProof/Endgame/OneSidedBound.lean:325}
+\leanhead{\lean{eventually_primeRemainder_le_rpow}}{MainProof/Endgame/OneSidedBound.lean:247}
 $q_0$ を $1680$ の正の倍数、$d \equiv q_0/2 - 1 \pmod{q_0}$ を素数、$\varepsilon > 0$ とする。十分大きいどの実数 $y$ でも
 \[
   R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.
@@ -1434,7 +1434,7 @@ $E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。類 $d_0$
 %%   lean=LFunction_ne_zero_of_primeRemainder_le uses=B2Y7
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[片側の判定法]\label{thm:criterion}
-\leanhead{\lean{LFunction_ne_zero_of_primeRemainder_le}}{MainProof/Endgame/Criterion.lean:38}
+\leanhead{\lean{LFunction_ne_zero_of_primeRemainder_le}}{NumberTheory/ClassField/Analytic/PrimeRemainderCriterion.lean:38}
 次を仮定する。
 \begin{itemize}[nosep]
   \item $q_0$ は正の偶数（$2\mid q_0$）。
@@ -1541,7 +1541,7 @@ $\mathcal{N}(s)$ は、ひねっていない $L$ 関数の、零点の位数の�
 %%   lean=LFunction_ne_zero_of_half_lt_re_of_1680_dvd
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[法が $1680$ の倍数のときの、$\operatorname{Re}s>1/2$ での非消滅]\label{thm:goal}
-\leanhead{\lean{New.LFunction_ne_zero_of_half_lt_re_of_1680_dvd}}{MainProof/Endgame/OneSidedBound.lean:373}
+\leanhead{\lean{New.LFunction_ne_zero_of_half_lt_re_of_1680_dvd}}{MainProof/Endgame/OneSidedBound.lean:295}
 $q_0$ を $1680$ の正の倍数、$\chi$ を法 $q_0$ のディリクレ指標、$s\in\mathbb{C}$ を $\operatorname{Re}s>1/2$ の点とする。$\chi\ne1$ または $s\ne1$ ならば、$L(s,\chi)\ne0$。
 \end{theorem}
 %% END PE0M
@@ -1575,7 +1575,7 @@ $q_0/2$ は偶数なので $d_0$ は奇数で、$\gcd(d_0,2)=1$、$\gcd(d_0,d_0+
 %%   lean=grh
 %%   basis=lean-statement collated=snap-20261205-3
 \begin{theorem}[一般リーマン予想]\label{thm:grh}
-\leanhead{\lean{grh}}{MainProof/Endgame/OneSidedBound.lean:409}
+\leanhead{\lean{grh}}{MainProof/Endgame/OneSidedBound.lean:331}
 どの正の整数 $q$、法 $q$ のどの指標 $\chi$、$\operatorname{Re}s > 1/2$ のどの $s$ についても、$\chi \ne 1$ または $s \ne 1$ なら $L(s,\chi) \ne 0$。
 \end{theorem}
 %% END M66W

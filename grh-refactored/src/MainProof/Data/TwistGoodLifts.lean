@@ -4,7 +4,7 @@ public import MainProof.Data.DescentPairOfData
 
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces

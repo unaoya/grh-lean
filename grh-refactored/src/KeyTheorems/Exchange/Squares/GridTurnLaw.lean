@@ -95,7 +95,7 @@ lemma turned_tupleAction (hc : c.IsTurn G χ w) (hΨ' : IsGridPathDatum G χ N (
   -- Opposite edges have the same character.
   have h_char : gridEdgeCharProd χ g (c.newEdges w) * c.matchingCharacter χ (g c.high).val.det =
       a * c.matchingCharacter χ (c.sumGL g).val.det := by
-    simp [a, gridEdgeCharProd, matchingCharacter, hc.high_notMem, hc.highExt_notMem, hc.fst_ne_snd.symm,
+    simp [a, gridEdgeCharProd, matchingCharacter, hc.toHasDisjointTurnEdges.high_notMem, hc.toHasDisjointTurnEdges.highExt_notMem, hc.fst_ne_snd.symm,
       hc.edgeChar_fst, hc.edgeChar_snd, hc.apply_highExt g hg, MulChar.inv_apply_eq_inv']
     field [MulChar.apply_eq_zero_iff]
   rw [h_value, ← mul_assoc, h_char, h_sum]
@@ -163,7 +163,7 @@ lemma isSumOfRootsOfUnity_turned (hc : c.IsTurn G χ w) (hΨ' : IsGridPathDatum 
     (c.matchingCharacter χ).isOfFinOrder (isUnits_det_units γ).isOfFinOrder
   have h_psi (r : R) : IsOfFinOrder (ψ r) :=
     ψ.toMonoidHom.isOfFinOrder (isMulTorsion_of_finite _)
-  rw [h_value]
+  rw [h_value, GridCorner.columnFourier_apply]
   exact .mul_left (.sum fun v ↦ (hΨ'.isSumOfRootsOfUnity _).mul_left (h_psi _)) h_char
 
 end Turned
@@ -198,14 +198,84 @@ theorem isGridPathDatum_turned (hc : c.IsTurn G χ w) (split : ValuationPairOps 
       matchOf (c.matchingCharacter χ) ε (c.columnFourier ψ Ψ' S v') := by
     funext x
     rw [GridCorner.turned, GridCorner.newRow_newTuple, c.newMatrix_newTuple hc.fst_ne_snd,
-      hc.columnFourier_congr hΨ' fun e he ↦ hc.newTuple_apply_of_mem x v' he]
+      hc.columnFourier_congr hΨ' fun e he ↦ hc.toHasDisjointTurnEdges.newTuple_apply_of_mem x v' he]
   simpa only [h_turned] using hc.areMatched_columnFourier (split := split) v' hΨ' ε S
+
+end IsTurn
+
+namespace HasDisjointTurnEdges
 
 /-- In the sum over `c.oldEdges w`, weight each old tuple by `Ψ' S` and sum the terms
 `ψ (v' * c.oldColumn S).trace * L' (f S v') (c.oldMatrix S)` over rows `v'`.
 The square law gives `C` times the sum of
 `Ψ S * L (f S (c.newRow S)) (c.newMatrix S)` over `c.newEdges w`.
 The index `f S v'` reads the preserved edges `w` and the row `v'`. -/
+lemma sum_eq_of_squareLaw (hc : c.HasDisjointTurnEdges w) {Ψ : GridEdgeTuple R ι → ℂ}
+    {χ : MulChar R ℂ} {ψ : AddChar R ℂ}
+    {ε : ι c.low ⊕ ι c.high ≃ ι c.fst ⊕ B}
+    (h_match : ∀ (S : GridEdgeTuple R ι) (v' : Matrix T B R),
+      AreMatched ⊤ ε χ
+        (fun x : Matrix (ι c.high) (ι c.fst ⊕ B) R ↦
+          Ψ (c.newTuple S x v'))
+        (c.columnFourier ψ Ψ' S v'))
+    {J : Type} {C : ℂ}
+    {L : J → Matrix (ι c.high) (ι c.fst ⊕ B) R → ℂ}
+    {L' : J → Matrix (ι c.fst ⊕ B) (ι c.low) R → ℂ}
+    (h_law : ∀ i : J, SquareLaw χ ε C (L i) (L' i))
+    {f : GridEdgeTuple R ι → Matrix T B R → J} (hf : DependsOn f w) :
+    ∑ S ∈ gridTuplesOn R ι (c.oldEdges w), Ψ' S *
+        ∑ v' : Matrix T B R,
+          ψ (v' * c.oldColumn S).trace * L' (f S v') (c.oldMatrix S) =
+      C * ∑ S ∈ gridTuplesOn R ι (c.newEdges w), Ψ S * L (f S (c.newRow S)) (c.newMatrix S) := by
+  rw [hc.sum_tuplesOn_oldEdges, hc.sum_tuplesOn_newEdges, mul_sum]
+  refine sum_congr rfl fun S _ ↦ ?_
+  -- The index does not see the matrices on the sides of the square.
+  have h_old (y : Matrix (ι c.fst ⊕ B) (ι c.low) R)
+      (v : Matrix B T R) : f (c.oldTuple S y v) = f S :=
+    hf fun _ ↦ hc.oldTuple_apply_of_mem y v
+  have h_new (x : Matrix (ι c.high) (ι c.fst ⊕ B) R)
+      (v' : Matrix T B R) : f (c.newTuple S x v') = f S :=
+    hf fun _ ↦ hc.newTuple_apply_of_mem x v'
+  simp only [h_old, c.oldMatrix_oldTuple hc.fst_ne_snd, GridCorner.oldColumn_oldTuple,
+    h_new, GridCorner.newRow_newTuple, c.newMatrix_newTuple hc.fst_ne_snd]
+  exact Exchange.sum_eq_of_squareLaw_and_lineColumnFourier ε χ ψ
+    (Ψ := fun x v' ↦ Ψ (c.newTuple S x v'))
+    (Ψ' := fun y v ↦ Ψ' (c.oldTuple S y v))
+    (f S) (h_match S) h_law
+
+/-- Transport a form by the old or new corner map and apply the functional determined by
+the remaining edges and the added row. Both paths give the same weighted sum up to `C`. -/
+theorem sum_eq_of_transported_forms
+    (hc : c.HasDisjointTurnEdges w)
+    {U V : Type} [AddCommGroup V] [Module ℂ V]
+    {χ : MulChar R ℂ} {ψ : AddChar R ℂ} {C : ℂ}
+    {ε : ι c.low ⊕ ι c.high ≃ ι c.fst ⊕ B}
+    {Ψ Ψ' : GridEdgeTuple R ι → ℂ}
+    (first : GridEdgeTuple R ι → U)
+    (last : GridEdgeTuple R ι → Matrix T B R → V →ₗ[ℂ] ℂ)
+    (newMove : Matrix (ι c.high) (ι c.fst ⊕ B) R → U → V)
+    (oldMove : Matrix (ι c.fst ⊕ B) (ι c.low) R → U → V)
+    (h_first : DependsOn first w) (h_last : DependsOn last w)
+    (h_match : ∀ S v', AreMatched ⊤ ε χ
+      (fun X ↦ Ψ (c.newTuple S X v')) (c.columnFourier ψ Ψ' S v'))
+    (h_law : ∀ f (l : V →ₗ[ℂ] ℂ), SquareLaw χ ε C
+      (fun X ↦ l (newMove X f)) (fun Y ↦ l (oldMove Y f))) :
+    ∑ S ∈ gridTuplesOn R ι (c.oldEdges w), Ψ' S * ∑ v',
+        ψ (v' * c.oldColumn S).trace * last S v' (oldMove (c.oldMatrix S) (first S)) =
+      C * ∑ S ∈ gridTuplesOn R ι (c.newEdges w),
+        Ψ S * last S (c.newRow S) (newMove (c.newMatrix S) (first S)) := by
+  refine hc.sum_eq_of_squareLaw (J := U × (V →ₗ[ℂ] ℂ))
+    (L := fun i X ↦ i.2 (newMove X i.1)) (L' := fun i Y ↦ i.2 (oldMove Y i.1))
+    (f := fun S v' ↦ (first S, last S v')) h_match (fun i ↦ h_law i.1 i.2) ?_
+  intro S S' h
+  funext v'
+  exact Prod.ext (h_first h) (congrFun (h_last h) v')
+
+end HasDisjointTurnEdges
+
+namespace IsTurn
+
+/-- Apply the square law with the matching character of a turn. -/
 lemma sum_eq_of_squareLaw (hc : c.IsTurn G χ w) {Ψ : GridEdgeTuple R ι → ℂ}
     {ψ : AddChar R ℂ}
     {ε : ι c.low ⊕ ι c.high ≃ ι c.fst ⊕ B}
@@ -222,63 +292,33 @@ lemma sum_eq_of_squareLaw (hc : c.IsTurn G χ w) {Ψ : GridEdgeTuple R ι → �
     ∑ S ∈ gridTuplesOn R ι (c.oldEdges w), Ψ' S *
         ∑ v' : Matrix T B R,
           ψ (v' * c.oldColumn S).trace * L' (f S v') (c.oldMatrix S) =
-      C * ∑ S ∈ gridTuplesOn R ι (c.newEdges w), Ψ S * L (f S (c.newRow S)) (c.newMatrix S) := by
-  rw [hc.sum_tuplesOn_oldEdges, hc.sum_tuplesOn_newEdges, mul_sum]
-  refine sum_congr rfl fun S _ ↦ ?_
-  -- The index does not see the matrices on the sides of the square.
-  have h_old (y : Matrix (ι c.fst ⊕ B) (ι c.low) R)
-      (v : Matrix B T R) : f (c.oldTuple S y v) = f S :=
-    hf fun _ ↦ hc.oldTuple_apply_of_mem y v
-  have h_new (x : Matrix (ι c.high) (ι c.fst ⊕ B) R)
-      (v' : Matrix T B R) : f (c.newTuple S x v') = f S :=
-    hf fun _ ↦ hc.newTuple_apply_of_mem x v'
-  calc _
-    _ = ∑ v', ∑ y, c.columnFourier ψ Ψ' S v' y * L' (f S v') y := by
-      simp only [h_old, c.oldMatrix_oldTuple hc.fst_ne_snd, GridCorner.oldColumn_oldTuple, GridCorner.columnFourier, mul_sum, sum_mul]
-      rw [sum_comm_cycle]
-      simp only [mul_assoc, mul_left_comm (Ψ' _)]
-    _ = ∑ v', C * ∑ x, Ψ (c.newTuple S x v') * L (f S v') x :=
-      sum_congr rfl fun v' _ ↦ (h_law (f S v')).sum_eq_of_areMatched _ _ (h_match S v')
-    _ = _ := by simp only [h_new, GridCorner.newRow_newTuple, c.newMatrix_newTuple hc.fst_ne_snd, mul_sum]
-
-end IsTurn
-
-end ThetaLift.GridCorner
-
-namespace ThetaLift.GridCorner.IsTurn
-
-variable {I R : Type} [Fintype I] [DecidableEq I] [CommRing R] [Fintype R] {t j : ℕ}
-
-local notation "Node" => (fun p : GridNode ↦
-  GridNodeIndex I t (Prod.fst p) (Prod.fst (Prod.snd p)) (Prod.snd (Prod.snd p)))
-
-local instance : ∀ p : GridNode, Fintype (Node p) := fun _ ↦ inferInstance
-local instance : ∀ p : GridNode, DecidableEq (Node p) := fun _ ↦ inferInstance
+      C * ∑ S ∈ gridTuplesOn R ι (c.newEdges w), Ψ S * L (f S (c.newRow S)) (c.newMatrix S) :=
+  hc.toHasDisjointTurnEdges.sum_eq_of_squareLaw h_match h_law hf
 
 /-- If the column pairing is the Fourier sum of the row pairings, the square law transfers the
 column period sum to the row period sum, with the two factors from these identities. -/
 lemma periodSum_eq_of_columnFourier_and_squareLaw
-    {corner : GridCorner Node (GridNodeIndex I t false (j + 1) j) Unit}
-    {G : Subgroup (GridNodeFamily R Node)} {χ : GridNode × GridNode → MulChar R ℂ}
-    {w : Finset (GridNode × GridNode)} (hc : corner.IsTurn G χ w)
-    {Ψ Ψ' : GridEdgeTuple R Node → ℂ} {ψ : AddChar R ℂ}
-    {σ : Node corner.low ⊕ Node corner.high ≃ Node corner.fst ⊕ GridNodeIndex I t false (j + 1) j}
+    {corner : GridCorner ι B T} (hc : corner.IsTurn G χ w)
+    {Ψ Ψ' : GridEdgeTuple R ι → ℂ} {ψ : AddChar R ℂ}
+    {σ : ι corner.low ⊕ ι corner.high ≃ ι corner.fst ⊕ B}
     {J : Type} {c C : ℂ}
-    {L : J → Matrix (Node corner.high) (Node corner.fst ⊕ GridNodeIndex I t false (j + 1) j) R → ℂ}
-    {L' : J → Matrix (Node corner.fst ⊕ GridNodeIndex I t false (j + 1) j) (Node corner.low) R → ℂ}
-    {f : GridEdgeTuple R Node → Matrix Unit (GridNodeIndex I t false (j + 1) j) R → J}
-    {columnValue : GridEdgeTuple R Node → ℂ}
+    {L : J → Matrix (ι corner.high) (ι corner.fst ⊕ B) R → ℂ}
+    {L' : J → Matrix (ι corner.fst ⊕ B) (ι corner.low) R → ℂ}
+    {f : GridEdgeTuple R ι → Matrix T B R → J}
+    {columnValue : GridEdgeTuple R ι → ℂ}
     (h_column : ∀ S, columnValue S = c * ∑ v',
       ψ (v' * corner.oldColumn S).trace * L' (f S v') (corner.oldMatrix S))
     (h_law : ∀ i, SquareLaw (corner.matchingCharacter χ) σ C (L i) (L' i))
     (h_match : ∀ S v', AreMatched ⊤ σ (corner.matchingCharacter χ)
       (fun X ↦ Ψ (corner.newTuple S X v')) (corner.columnFourier ψ Ψ' S v'))
     (hf : DependsOn f w) :
-    ∑ S ∈ gridTuplesOn R Node (corner.oldEdges w), Ψ' S * columnValue S =
-      c * (C * ∑ S ∈ gridTuplesOn R Node (corner.newEdges w),
+    ∑ S ∈ gridTuplesOn R ι (corner.oldEdges w), Ψ' S * columnValue S =
+      c * (C * ∑ S ∈ gridTuplesOn R ι (corner.newEdges w),
         Ψ S * L (f S (corner.newRow S)) (corner.newMatrix S)) := by
   rw [← hc.sum_eq_of_squareLaw h_match h_law hf, mul_sum]
   refine sum_congr rfl fun S _ ↦ ?_
   rw [h_column, mul_left_comm]
 
-end ThetaLift.GridCorner.IsTurn
+end IsTurn
+
+end ThetaLift.GridCorner

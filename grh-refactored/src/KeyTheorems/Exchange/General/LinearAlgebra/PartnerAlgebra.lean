@@ -1,5 +1,0 @@
-module
-
-public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralMatrixColumns
-public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
-public import Foundations.LinearAlgebra.General.LinearAlgebra.PartnerAlgebra

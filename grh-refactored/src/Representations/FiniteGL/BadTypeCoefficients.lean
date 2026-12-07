@@ -1,6 +1,6 @@
 module
 
-public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.Primes
+public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.PrimesInLogWindow
 public import Representations.FiniteGL.Labels
 
 /-!

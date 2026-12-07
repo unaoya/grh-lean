@@ -1,6 +1,7 @@
 module
 
-public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
+public import Foundations.LinearAlgebra.Base
+public import Foundations.LinearAlgebra.NumberTheory.General.PadicComplexIntegerRing
 
 /-!
 # Power series with prime power exponents, congruences and convergent sums

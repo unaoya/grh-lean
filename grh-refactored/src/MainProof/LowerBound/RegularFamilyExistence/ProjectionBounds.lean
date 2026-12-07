@@ -1,5 +1,7 @@
 module
 
+public import MainProof.Data.RegularLiftEigenspaces
+public import MainProof.Data.RegularLiftParameters
 public import MainProof.Data.DescentPairOfData
 
 public import KeyTheorems.GoodTwists.RegularFamily.CrystallineWindows
@@ -49,7 +51,6 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
@@ -97,10 +98,6 @@ open Selmer Submodule AdmissibleData GaloisRep Polynomial Multiset Finset Real
 namespace AdmissibleData
 
 variable {P : Parameters} (D : AdmissibleData P)
-
-/-- Each selected level prime divides the standard level norm. -/
-lemma regular_levelPrime_dvd_M (i : Fin 2) : D.levelPrime i ∣ D.M := by
-  fin_cases i <;> simp [AdmissibleData.M]
 
 /-- The half gap bounds the number of complex embeddings counted in the defect estimate. -/
 private lemma regular_card_embeddings_le_halfGap : Nat.card (D.E →+* ℂ) ≤ D.halfGap := by
@@ -166,13 +163,6 @@ private lemma regular_four_le_numInfPlaces : 4 ≤ D.f :=
   calc 4 ≤ D.m ^ 22 := D.nat_le_of_hasLogBound
     _ ≤ D.f := D.f_mem_Icc.1
 
-/-- The high lift weights and their separation in the regular family. -/
-abbrev regularLiftWeights : LiftWeightSchedule D.E := ⟨D.halfGap, D.liftWeight⟩
-
-/-- The allowance for the twisted Selmer length at the coefficient prime. -/
-noncomputable abbrev regularSelmerLengthBudget (p : ℕ) : NNReal :=
-  twistedSelmerLengthBudget p D.f D.r D.chosenGroupOrder (twistRamificationAllowance p)
-
 open ClassField.Selmer CyclotomicTower.Selmer GoodTwists.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
   PadicHodge.Selmer ThetaLift.Selmer Space in
 /-- At a fixed twist, the Selmer length bounds imply the projection and main-pair pairing estimates. -/
@@ -195,10 +185,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
       (a.val.lValueData a.prop.hasLiftRank (1 : ClassField.Twist D.E (D.M * D.N))).descentPair 1 (R a))
     (h_pair_selmer : ∀ a, ∃ (γ : Gal(Ω/D.E)) (ζ : intQpBar p),
       HasDivisibleSelmerLengthLe D.regularLiftLevel.placesAboveLevel ϑ.invAvatar (R a) ϑ.Q γ ζ (D.regularSelmerLengthBudget p)) :
-    HasProjectionAndPairingBounds ι.ιℓ (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).range
-      (fun (a : {pair : D.CriticalPair // pair.IsMainPair j}) ↦ a.val.lValueData a.prop.hasLiftRank ϑ)
-      (D.regularMainPairLift ϑ.toTameChar j)
-      (D.regularProjectionLogBound p) (D.mainPairProjectionPairingLogBound p) := by
+    D.HasRegularProjectionAndPairingBoundsAt ϑ.toTameChar j ⟨⟨p, Fact.out⟩, ι.ιℓ⟩ := by
   let : PadicIso p := ι
   let level := D.regularLiftLevel
   let ranks := D.regularLiftRanks
@@ -238,7 +225,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
     (occurs := fun q ↦ D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥)
     (pairRef := fun a ↦ (a.val.lValueData a.prop.hasLiftRank (1 : ClassField.Twist D.E (D.M * D.N))).descentPair)
     (R := R)
-    (bound := projectionDenominatorValuationBound D p)
+    (bound := D.projectionDenominatorValuationBound p)
     ?_ ?_
     h_summand
     ?_ (fun a ↦ Selmer.isLiftSetting_of_mainPair ϑ a.prop)
@@ -250,7 +237,7 @@ theorem hasProjectionAndPairingBounds_of_selmer
   · have h_one : (ClassField.TameChar.one : ClassField.TameChar D.E (D.M * D.N)).toAutChar = 1 := rfl
     simp [descentPair, ThetaLift.liftChar_eq, h_one]
   -- The spanning lemma already uses the standard lift and stage parameters.
-  · with_reducible exact D.goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel j ϑ
+  · exact D.goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel j ϑ
   · intro a
     simp [ClassField.toAutChar_one_and_toTwist_one_and_Q_one
       (E := D.E) (levelModulus := D.M * D.N) (m := D.m)]

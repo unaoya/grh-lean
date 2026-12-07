@@ -22,11 +22,8 @@ noncomputable section
 
 namespace ThetaLift.GridCorner
 
-variable {R : Type} [CommRing R] {ι : GridNode → Type} {B T : Type}
-    [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)] [Fintype T] [DecidableEq T]
-    {c : GridCorner ι B T} {G : Subgroup (GridNodeFamily R ι)}
-    {χ : GridNode × GridNode → MulChar R ℂ} {w : Finset (GridNode × GridNode)} {N : ℕ}
-    {Ψ' : GridEdgeTuple R ι → ℂ}
+variable {R : Type} {ι : GridNode → Type} {B T : Type}
+    {c : GridCorner ι B T} {w : Finset (GridNode × GridNode)}
 
 section Tuples
 
@@ -36,23 +33,27 @@ variable {S : GridEdgeTuple R ι}
   (x : Matrix (ι c.high) (ι c.fst ⊕ B) R)
   (v' : Matrix T B R)
 
-namespace IsTurn
+namespace HasDisjointTurnEdges
 
-lemma oldTuple_apply_of_mem (hc : c.IsTurn G χ w) {e : GridNode × GridNode} (he : e ∈ w) :
+lemma oldTuple_apply_of_mem (hc : c.HasDisjointTurnEdges w) {e : GridNode × GridNode} (he : e ∈ w) :
     c.oldTuple S y v e = S e := by
   simp [GridCorner.oldTuple, ne_of_mem_of_not_mem he hc.lowExt_notMem, ne_of_mem_of_not_mem he hc.low_notMem]
 
-lemma newTuple_apply_of_mem (hc : c.IsTurn G χ w) {e : GridNode × GridNode} (he : e ∈ w) :
+lemma newTuple_apply_of_mem (hc : c.HasDisjointTurnEdges w) {e : GridNode × GridNode} (he : e ∈ w) :
     c.newTuple S x v' e = S e := by
   simp [GridCorner.newTuple, ne_of_mem_of_not_mem he hc.highExt_notMem, ne_of_mem_of_not_mem he hc.high_notMem]
 
-end IsTurn
+end HasDisjointTurnEdges
 
 end Tuples
 
-variable [Fintype B] [DecidableEq B]
+variable [CommRing R] [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)]
+    [Fintype T] [DecidableEq T] [Fintype B] [DecidableEq B]
+    {G : Subgroup (GridNodeFamily R ι)}
+    {χ : GridNode × GridNode → MulChar R ℂ} {N : ℕ}
+    {Ψ' : GridEdgeTuple R ι → ℂ}
 
-namespace IsTurn
+namespace HasDisjointTurnEdges
 
 section FiniteRing
 
@@ -62,7 +63,7 @@ variable [Fintype R]
 the tuples on the old edges is a sum over three things, put together by `oldTuple`: a tuple `S` on
 the preserved edges `w`, a matrix `y` on the old edges and a matrix `v` of type `Matrix B T`. All
 the matrices in the supported tuples are over `R`. -/
-lemma sum_tuplesOn_oldEdges (hc : c.IsTurn G χ w) (F : GridEdgeTuple R ι → ℂ) :
+lemma sum_tuplesOn_oldEdges (hc : c.HasDisjointTurnEdges w) (F : GridEdgeTuple R ι → ℂ) :
     ∑ S ∈ gridTuplesOn R ι (c.oldEdges w), F S = ∑ S ∈ gridTuplesOn R ι w,
       ∑ y : Matrix (ι c.fst ⊕ B) (ι c.low) R,
         ∑ v : Matrix B T R, F (c.oldTuple S y v) := by
@@ -77,7 +78,7 @@ lemma sum_tuplesOn_oldEdges (hc : c.IsTurn G χ w) (F : GridEdgeTuple R ι → �
 /-- Let the corner `c` be a turn of a path whose other edges are `w`. A sum over
 the tuples on the new edges is a sum over three things, put together by `newTuple`: a tuple `S` on
 the preserved edges `w`, a matrix `v'` of type `Matrix T B` and a matrix `x` on the new edges. -/
-lemma sum_tuplesOn_newEdges (hc : c.IsTurn G χ w) (F : GridEdgeTuple R ι → ℂ) :
+lemma sum_tuplesOn_newEdges (hc : c.HasDisjointTurnEdges w) (F : GridEdgeTuple R ι → ℂ) :
     ∑ S ∈ gridTuplesOn R ι (c.newEdges w), F S = ∑ S ∈ gridTuplesOn R ι w,
       ∑ v' : Matrix T B R,
         ∑ x : Matrix (ι c.high) (ι c.fst ⊕ B) R,
@@ -91,6 +92,16 @@ lemma sum_tuplesOn_newEdges (hc : c.IsTurn G χ w) (F : GridEdgeTuple R ι → �
   rw [← (reindex c.highEquiv c.sndEquiv).sum_comp, sum_eq_sum_fromRows]
   simp [GridCorner.newTuple]
 
+end FiniteRing
+
+end HasDisjointTurnEdges
+
+namespace IsTurn
+
+section FiniteRing
+
+variable [Fintype R]
+
 section Turned
 
 variable {ψ : AddChar R ℂ}
@@ -101,12 +112,13 @@ lemma columnFourier_congr {S S' : GridEdgeTuple R ι} (hc : c.IsTurn G χ w)
     (hΨ' : IsGridPathDatum G χ N (c.oldEdges w) Ψ') (h_eq : ∀ e ∈ w, S e = S' e) :
     c.columnFourier ψ Ψ' S = c.columnFourier ψ Ψ' S' := by
   funext v' y
+  simp only [GridCorner.columnFourier_apply]
   refine sum_congr rfl fun v _ ↦ congrArg _ (hΨ'.dependsOn fun e he ↦ ?_)
   -- The tuples of `S, y, v` and of `S', y, v` agree on every old edge.
   obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by simpa using he
   · simp [GridCorner.oldTuple]
   · simp [c.oldTuple_low hc.fst_ne_snd]
-  · simp [hc.oldTuple_apply_of_mem _ _ he, h_eq e he]
+  · simp [hc.toHasDisjointTurnEdges.oldTuple_apply_of_mem _ _ he, h_eq e he]
 
 /-- Let the corner be a turn and `Ψ'` a path datum on the old path, let `g` be an admissible family
 and let `k` be an invertible matrix at the removed node `c.low`. Then moving `S` by `g`, replacing
@@ -138,7 +150,7 @@ lemma columnFourier_tupleAction (hc : c.IsTurn G χ w)
       c.matchingCharacter χ k.val.det *
       χ (c.low, c.fst) (g c.fst).val.det *
         χ (c.lowExt, c.snd) (g c.snd).val.det * gridEdgeCharProd χ g w := by
-    simp +contextual [gridEdgeCharProd, matchingCharacter, hc.low_notMem, hc.lowExt_notMem, hc.fst_ne_snd.symm,
+    simp +contextual [gridEdgeCharProd, matchingCharacter, hc.toHasDisjointTurnEdges.low_notMem, hc.toHasDisjointTurnEdges.lowExt_notMem, hc.fst_ne_snd.symm,
       h_low, h_ext, h_fst, h_snd, h_w, MulChar.inv_apply_eq_inv', field]
   -- Moving the tuple of `S, y, v` by `g'` moves `S`, `y` and `v` separately.
   have h_tuple (v : Matrix B T R) :
@@ -152,8 +164,8 @@ lemma columnFourier_tupleAction (hc : c.IsTurn G χ w)
     · -- On `V' → W₁` it is the block `y₁` that moves.
       simp [gridTupleAction, c.oldTuple_low hc.fst_ne_snd, h_low, h_fst, ← Matrix.ext_iff, ← map_inv,
         Matrix.mul_apply, toRows₁]
-    · simp [gridTupleAction, hc.oldTuple_apply_of_mem _ _ he, h_w e he]
-  rw [← h_char, GridCorner.columnFourier, GridCorner.columnFourier,
+    · simp [gridTupleAction, hc.toHasDisjointTurnEdges.oldTuple_apply_of_mem _ _ he, h_w e he]
+  rw [← h_char, GridCorner.columnFourier_apply, GridCorner.columnFourier_apply,
     ← (mul_right_injective_of_invertible (c.sndGL g)⁻¹.val).bijective_of_finite.sum_comp, mul_sum]
   refine sum_congr rfl fun v _ ↦ ?_
   have h_cancel : v' * (c.sndGL g).val * ((c.sndGL g)⁻¹.val * v) = v' * v := by
@@ -172,6 +184,7 @@ lemma hasLeftInv_of_columnFourier_ne_zero {S : GridEdgeTuple R ι} (hc : c.IsTur
     (IsGridVerticalEdge c.low c.fst → HasLeftInv y.toRows₁) ∧
     (IsGridVerticalEdge c.lowExt c.snd → HasLeftInv y.toRows₂) ∧
     ∀ e ∈ w, IsGridVerticalEdge e.1 e.2 → HasLeftInv (S e) := by
+  rw [GridCorner.columnFourier_apply] at h_ne
   obtain ⟨v, -, hv⟩ := exists_ne_zero_of_sum_ne_zero h_ne
   have h_inv : ∀ e ∈ c.oldEdges w, IsGridVerticalEdge e.1 e.2 → HasLeftInv (c.oldTuple S y v e) :=
     hΨ'.hasLeftInv _ (right_ne_zero_of_mul hv)
@@ -182,7 +195,7 @@ lemma hasLeftInv_of_columnFourier_ne_zero {S : GridEdgeTuple R ι} (hc : c.IsTur
     refine ⟨L.submatrix (c.lowEquiv ∘ .inl) c.sndEquiv, Matrix.ext fun i j ↦ ?_⟩
     simpa [GridCorner.oldTuple, Matrix.mul_apply, reindex_equiv c.sndEquiv, one_apply] using
       congrFun₂ hL (c.lowEquiv (.inl i)) (c.lowEquiv (.inl j))
-  · simpa [hc.oldTuple_apply_of_mem _ _ he] using h_inv e (by simp [he]) h_vert
+  · simpa [hc.toHasDisjointTurnEdges.oldTuple_apply_of_mem _ _ he] using h_inv e (by simp [he]) h_vert
 
 end Turned
 

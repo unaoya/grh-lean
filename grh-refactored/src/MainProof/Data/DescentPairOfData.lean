@@ -2,7 +2,7 @@ module
 
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms -- shake: keep
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -82,6 +82,14 @@ variable {P : Parameters} (D : AdmissibleData P)
 
 local notation "ιW" => RowBasisIndex (D.n 0) D.m
 
+private lemma descentPair_signs_apply (ϑ : ClassField.TameChar D.E (D.M * D.N))
+    (j : D.LiftIndex) (x : D.RowIndex) :
+    (D.descentPair ϑ j).signs x =
+      if D.posRank j ≤ (D.basisNumber x : ℕ) then -1 else 1 := rfl
+
+private lemma posRank_eq_k_add_stage_sub_one (j : D.LiftIndex) :
+    D.posRank j = D.k + (j : ℕ) - 1 := rfl
+
 /-- The doubled parameter 2ς = `D.paramW` on W_j fits the j-th descent pair (W_j, V_j), that is:
 * it corresponds to the doubled parameter `paramV` on V_j, with weights `negCount (D.signsW j)`
   and ⌊(r + t)/2⌋ − w_j(τ);
@@ -101,11 +109,9 @@ lemma fitsParams_descentPair
   have h_param : (fun τ ↦ paramWAt number (ς τ)) = D.paramW := rfl
   have h_number (x : D.RowIndex) : (number x : ℕ) = (D.basisNumber x : ℕ) := rfl
   have h_signs (x : D.RowIndex) : O.signs x = if (number x : ℕ) < a then 1 else -1 := by
-    change (if a ≤ (D.basisNumber x : ℕ) then -1 else 1) = _
-    simp only [← h_number x, ← not_lt, ite_not]
+    simp only [O, a, descentPair_signs_apply D, ← h_number x, ← not_lt, ite_not]
   have h_cut : a ∈ Ioc 0 (card D.RowIndex) := by
-    rw [mem_Ioc, D.card_rowIndex]
-    change 0 < D.k + (j : ℕ) - 1 ∧ D.k + (j : ℕ) - 1 ≤ D.r
+    simp only [a, mem_Ioc, D.card_rowIndex, posRank_eq_k_add_stage_sub_one D]
     have hj_min := j.property.1
     have hj_max := j.property.2
     have h_rank := D.r_add_one

@@ -1,6 +1,8 @@
 module
 
-public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteForm
+public import Foundations.LinearAlgebra.General.LinearAlgebra.RelativeLength
+public import Foundations.LinearAlgebra.NumberTheory.General.DiscreteValuationRingLength
 import GaloisRepresentations.Selmer.General.Algebra.SharpMinors
 
 /-!

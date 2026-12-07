@@ -1,8 +1,8 @@
 module
 
+public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import MainProof.Data.LiftRanks
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
@@ -70,13 +70,12 @@ abbrev spaceY : Space D.E (D.Y j) (D.signsY j) :=
       (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α)
     (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq
-      (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+      D.N_modEq_one_conductor
       D.piN_mul_star).algebraMap_eq_mul_star
     (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
 
-private lemma spaceY_gradedGram_and_latticeBasis (hj : j < D.m) :
-    (D.spaceY j).J = gradedGram (D.indexEquivY j hj) (D.N : D.E) ∧
-      ∃ k : intGL (D.Y j) (Ô D.E),
+private lemma exists_spaceY_latticeBasis_mul_integralChange (hj : j < D.m) :
+    ∃ k : intGL (D.Y j) (Ô D.E),
         (∀ x : Σ i : Fin 2, D.ChosenPlace i,
           intGL.map (reduceAt (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime x)) k = 1) ∧
         (D.spaceY j).xFin.val = gradedLatticeBasis (D.indexEquivY j hj)
@@ -84,7 +83,7 @@ private lemma spaceY_gradedGram_and_latticeBasis (hj : j < D.m) :
             (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α)
           (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j) *
             (k : GL (D.Y j) (𝔸f D.E)).val := by
-  exact spaceAtGradingCutoff_gram_and_lattice_basis (D.indexEquivY j) (finCongr (Fintype.card_fin (D.n j - 1)).symm)
+  exact (spaceAtGradingCutoff_gram_and_lattice_basis (D.indexEquivY j) (finCongr (Fintype.card_fin (D.n j - 1)).symm)
     D.N_prime.pos (by intro hj; exact D.gridSigns_eq_one hj)
     (by
       intro hj
@@ -93,9 +92,9 @@ private lemma spaceY_gradedGram_and_latticeBasis (hj : j < D.m) :
       (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α)
     (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq
-      (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+      D.N_modEq_one_conductor
       D.piN_mul_star).algebraMap_eq_mul_star
-    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) hj
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) hj).2
 
 /-- For `D.m ≤ j` the space `Y_j` is standard: all its signs are `1` and its point is `1`. -/
 private lemma isStd_spaceY_of_le (hj : D.m ≤ j) : (D.spaceY j).IsStd := by
@@ -106,13 +105,24 @@ private lemma isStd_spaceY_of_le (hj : D.m ≤ j) : (D.spaceY j).IsStd := by
 on a string of `2 ϱ + 1 - j` further vectors, with entries `1` except for `-N` at the middle vector
 if there is one. -/
 lemma spaceY_gram_eq (hj : j < D.m) :
-    (D.spaceY j).J = gradedGram (D.indexEquivY j hj) (D.N : D.E) :=
-  (D.spaceY_gradedGram_and_latticeBasis j hj).1
+    (D.spaceY j).J = gradedGram (D.indexEquivY j hj) (D.N : D.E) := by
+  exact (spaceAtGradingCutoff_gram_and_lattice_basis (D.indexEquivY j) (finCongr (Fintype.card_fin (D.n j - 1)).symm)
+    D.N_prime.pos (by intro hj; exact D.gridSigns_eq_one hj)
+    (by
+      intro hj
+      exact (D.negCount_gridSigns false 0 j).trans (by grind))
+    (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero
+      (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α)
+    (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)
+    (Seesaw.isSplitSquarefree_principalIdeleOfNormEq
+      D.N_modEq_one_conductor
+      D.piN_mul_star).algebraMap_eq_mul_star
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) hj).1
 
 /-- The explicit graded lattice basis is invertible. -/
 private lemma isUnit_gradedLatticeBasis (hj : j < D.m) :
     IsUnit (gradedLatticeBasis (D.indexEquivY j hj) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ AdmissibleData.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale j)) := by
-  obtain ⟨k, -, hk⟩ := (D.spaceY_gradedGram_and_latticeBasis j hj).2
+  obtain ⟨k, -, hk⟩ := D.exists_spaceY_latticeBasis_mul_integralChange j hj
   apply isUnit_of_mul_isUnit_left (y := k.val.val)
   rw [← hk]
   exact Units.isUnit _
@@ -136,24 +146,26 @@ lemma spaceY_xFin_eq (hj : j < D.m) :
   exact congrArg Units.val
     (mul_inv_cancel_left (D.gradedLatticeBasisGL j hj) (D.spaceY j).xFin).symm
 
-private lemma spaceYFiniteChange_mem_and_reduce_eq_one (hj : j < D.m) :
-    (D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E)) ∧
-      ∀ (hk : D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E)) (x : Σ i : Fin 2, D.ChosenPlace i),
-        intGL.map (reduceAt ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) x)) ⟨_, hk⟩ = 1 := by
-  obtain ⟨k, h_red, h_basis⟩ := (D.spaceY_gradedGram_and_latticeBasis j hj).2
-  exact inv_mul_mem_intGL_and_reduce_eq_one_of_eq_mul
-    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-    (L := D.gradedLatticeBasisGL j hj) (x := (D.spaceY j).xFin) k h_red h_basis
-
 /-- The change `L⁻¹ * (D.spaceY j).xFin` is integral. -/
 lemma spaceYFiniteChange_mem (hj : j < D.m) :
-    D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E) :=
-  (D.spaceYFiniteChange_mem_and_reduce_eq_one j hj).1
+    D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E) := by
+  obtain ⟨k, h_red, h_basis⟩ := D.exists_spaceY_latticeBasis_mul_integralChange j hj
+  exact (inv_mul_mem_intGL_and_reduce_eq_one_of_eq_mul
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+    (L := D.gradedLatticeBasisGL j hj) (x := (D.spaceY j).xFin) k h_red h_basis).1
+
+/-- At each chosen place `x`, reduction of the integral change of basis gives `1`. -/
+lemma spaceYFiniteChange_reduce_eq_one (hj : j < D.m) (x : Σ i : Fin 2, D.ChosenPlace i) :
+    intGL.map (reduceAt ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) x)) ⟨_, D.spaceYFiniteChange_mem j hj⟩ = 1 := by
+  obtain ⟨k, h_red, h_basis⟩ := D.exists_spaceY_latticeBasis_mul_integralChange j hj
+  exact (inv_mul_mem_intGL_and_reduce_eq_one_of_eq_mul
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+    (L := D.gradedLatticeBasisGL j hj) (x := (D.spaceY j).xFin) k h_red h_basis).2 (D.spaceYFiniteChange_mem j hj) x
 
 /-- At each chosen place `x`, reduction of the integral change of basis gives `1`. -/
 lemma spaceYFiniteChange_spec (hj : j < D.m) (x : Σ i : Fin 2, D.ChosenPlace i) :
     intGL.map (reduceAt ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) x)) ⟨_, D.spaceYFiniteChange_mem j hj⟩ = 1 :=
-  (D.spaceYFiniteChange_mem_and_reduce_eq_one j hj).2 _ x
+  D.spaceYFiniteChange_reduce_eq_one j hj x
 
 /-- The last space Y_m is standard: all its signs are +1 and its point is 1. -/
 instance isStd_spaceY_last : (D.spaceY D.m).IsStd := by

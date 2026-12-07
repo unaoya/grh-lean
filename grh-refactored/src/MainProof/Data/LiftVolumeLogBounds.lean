@@ -6,7 +6,7 @@ public import MainProof.Data.MainPairInverseRatioLogError
 public import KeyTheorems.ChainVolume.MainPairFiniteBounds
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -20,7 +20,7 @@ public import Foundations.LinearAlgebra.General.Groups.FiniteProductCancellation
 public import AutomorphicTheory.ThetaFunction.IntegralVacuum
 public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
-public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
+public import MainProof.Data.NearPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRatios

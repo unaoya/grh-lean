@@ -241,8 +241,9 @@ lemma Exchange.sum_detIndex_single_height
   classical
   let height (σ : Φ) (l : DetIndex (fun i : Fin p ↦ cols σ i) extra) : ℕ :=
     l.elim (fun i ↦ (i.1 : ℕ)) (fun _ ↦ p)
-  change (∑ σ : Φ, ∑ l : DetIndex (fun i : Fin p ↦ cols σ i) extra,
-    Pi.single σ (Pi.single (height σ l) 1)) = _
+  have h_height (σ : Φ) (l : DetIndex (fun i : Fin p ↦ cols σ i) extra) :
+      l.elim (fun i ↦ (i.1 : ℕ)) (fun _ ↦ p) = height σ l := rfl
+  simp_rw [h_height]
   funext τ h
   rw [Finset.sum_apply, Finset.sum_apply]
   have h_place (σ : Φ) :

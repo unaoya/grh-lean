@@ -1,7 +1,9 @@
 module
 
+public import MainProof.Data.GeneratorPlaces
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.LevelPrimes
+public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
 public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
 public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
@@ -16,6 +18,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Scala
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 
 public import AutomorphicTheory.AutomorphicForm.SourceForms.RamificationProjection
+import AutomorphicTheory.AutomorphicForm.SourceForms.SplitDivisorScaling
 
 /-!
 # The ramified subspace of source forms
@@ -40,58 +43,6 @@ open Selmer
 
 noncomputable section
 
-namespace AutomorphicForm
-
-open NumberField Matrix Valued
-
-open scoped Classical in
-/-- At a divisor of a generator of split prime norm, the least natural residue
-of full multiplicative order is a nonzero representative below that prime. -/
-private lemma find_natCast_orderOf_eq_natCard_units_at_splitDivisor
-    {P : CyclotomicTower.Parameters} {s N : ℕ} [hN : Fact N.Prime]
-    {a : NumberField.RingOfIntegers (P.E s)} {w : FinPlace (P.E s)}
-    (h_mod : N ≡ 1 [MOD P.q₁ s * P.d]) (h_norm : a * star a = N)
-    (hw : a ∈ w.asIdeal) :
-    letI : Fintype (ResField w) := Fintype.ofFinite _
-    let h_card : Fintype.card (ResField w) = N := by
-      rw [Fintype.card_eq_nat_card, card_ResField, P.q_eq_of_modEq_one h_mod]
-      simpa only [h_norm] using w.asIdeal.mul_mem_right (star a) hw
-    let z := leastFullOrderResidue w N hN.out h_card
-    z < N ∧ (z : ResField w) ≠ 0 ∧ orderOf (z : ResField w) = Nat.card (ResField w)ˣ := by
-  intro h_card z
-  let : Fintype (ResField w) := Fintype.ofFinite _
-  exact Nat.find_spec (AdmissibleData.exists_natCast_orderOf_eq_natCard_units hN.out h_card)
-
-/-- Integral points supported over a split prime larger than both primes in the
-norm of the chosen generator reduce to the identity at its divisors. -/
-private lemma inf_supportedOn_le_levelOf_twoPrimeDivisors
-    {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
-    {a : 𝓞 (P.E s)} {N : ℕ} [Fact N.Prime]
-    (p : Fin 2 → ℕ) [∀ i, Fact (p i).Prime]
-    (h_mod : N ≡ 1 [MOD P.q₁ s * P.d])
-    (h_split : ∀ i, p i ≡ 1 [MOD P.q₁ s * P.d])
-    (h_lt : ∀ i, p i < N)
-    (h_norm : a * star a = (p 0 * p 1 : ℕ))
-    {S : Set (FinPlace (P.E s))}
-    (h_above : ∀ w ∈ S, (N : 𝓞 (P.E s)) ∈ w.asIdeal) :
-    stdLevel (P.E s) n ⊓ Gf.supportedOn n S ≤
-      levelOf (n := n) (FinPlace.ofAbovePrimeDividing a p) ⊥ := by
-  have h_support (u : FinPlace (P.E s)) (hu : a ∈ u.asIdeal) :
-      ∃ i, (p i : 𝓞 (P.E s)) ∈ u.asIdeal := by
-    have h_mem : u ∈ Set.range (FinPlace.ofAbovePrimeDividing a p) := by
-      rw [FinPlace.range_ofAbovePrimeDividing h_norm]
-      exact hu
-    obtain ⟨⟨i, v, _, hv⟩, rfl⟩ := h_mem
-    exact ⟨i, hv⟩
-  have h_free (w : FinPlace (P.E s)) (hw : w ∈ S) : a ∉ w.asIdeal ∧ a ∉ (star w).asIdeal :=
-    CyclotomicTower.Parameters.not_mem_and_star_not_mem_of_mem_splitPrime
-      (S := {u | a ∈ u.asIdeal}) p h_mod h_split h_lt h_support (h_above w hw)
-  exact (inf_supportedOn_le_principalLevel h_free).trans
-    (principalLevel_le_levelOf_of_dvd (w := FinPlace.ofAbovePrimeDividing a p)
-      (fun ⟨_, _, h, _⟩ ↦ h) dvd_rfl)
-
-end AutomorphicForm
-
 /-! ## Standard data -/
 
 section
@@ -112,7 +63,7 @@ lemma inf_supportedOn_le_chosenLevel {P : Parameters} (D : AdmissibleData P) {j 
     {S : Set (FinPlace D.E)} (hS : ∀ w ∈ S, ↑D.N ∈ w.asIdeal) :
     stdLevel D.E (D.X j) ⊓ Gf.supportedOn (D.X j) S ≤ D.chosenLevel :=
   AutomorphicForm.inf_supportedOn_le_levelOf_twoPrimeDivisors D.levelPrime
-    (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+    D.N_modEq_one_conductor
     D.levelPrime_modEq_one (fun _ ↦ D.nat_lt_of_hasLogBound) D.piM_mul_star hS
 
 open scoped Classical in
@@ -121,7 +72,7 @@ noncomputable abbrev scalingResidue {P : Parameters} (D : AdmissibleData P) (w :
   leastFullOrderResidue w.val D.N D.N_prime (by
     rw [Fintype.card_eq_nat_card, card_ResField]
     exact (isSplitLevel_placesDividingLevelGenerator
-      (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+      D.N_modEq_one_conductor
       D.piN_mul_star).q_eq w w.property)
 
 open scoped Classical in
@@ -131,7 +82,7 @@ lemma scalingResidue_spec {P : Parameters} (D : AdmissibleData P) (w : D.piNPlac
     D.scalingResidue w < D.N ∧ (D.scalingResidue w : ResField w.val) ≠ 0 ∧
       orderOf (D.scalingResidue w : ResField w.val) = Nat.card (ResField w.val)ˣ := by
   exact AutomorphicForm.find_natCast_orderOf_eq_natCard_units_at_splitDivisor
-    (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+    D.N_modEq_one_conductor
     D.piN_mul_star (mem_placesDividingLevelGenerator.1 w.property)
 
 /-- The norm-one idele from the local unit given by the least residue of full order at `w`.
@@ -154,7 +105,7 @@ lemma scalarFin_scalingGenerator_mem_chosenLevel {P : Parameters} (D : Admissibl
     (w : D.piNPlaces) :
     scalarFin (D.X j) (D.scalingGenerator w) ∈ D.chosenLevel := by
   have h_split : IsSplitLevel D.piNPlaces D.N :=
-    isSplitLevel_placesDividingLevelGenerator (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one_conductor D.piN_mul_star
   exact D.inf_supportedOn_le_chosenLevel (by simp [h_split.natCast_level_mem])
     (D.scalarFin_scalingGenerator_mem_maxCompactAt w _)
 
@@ -175,11 +126,10 @@ def ramifiedSourceProjection {P : Parameters} (D : AdmissibleData P) : Module.En
 private lemma ramifiedSourceProjection_isProj {P : Parameters} (D : AdmissibleData P) :
     LinearMap.IsProj (⨅ w : D.piNPlaces, LinearMap.ker (∑ i ∈ range (D.N - 1),
       D.centralRep (D.scalingGenerator w) ^ i)) D.ramifiedSourceProjection := by
-  have h_mod := Parameters.modEq_one_of_q₂_sq
-    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   exact AutomorphicForm.isProj_cyclicAverageComplementProduct_algFormCentralRep_divStar_locIdele
     (I := D.InitIndex 0) (J := D.chosenLevel)
-    (κ := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    (κ := D.liftColumnCounts)
     (e := D.lastEntry 0)
     (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star)
     (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
@@ -195,7 +145,7 @@ private lemma ramifiedSourceProjection_isIdempotentElem {P : Parameters} (D : Ad
 /-- The ramified source forms, cut out in the level `D.levelX 0` by the projection
 `∏ w, (1 - q_w)` that kills the cyclic mean at each prime `w ∣ π`. -/
 def RamifiedSourceForm {P : Parameters} (D : AdmissibleData P) : Submodule ℂ D.SourceForm :=
-  projectedLevelSpace (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0)) (D.levelX 0) 1
+  projectedLevelSpace (algFormRep D.liftColumnCounts (D.lastEntry 0)) (D.levelX 0) 1
     D.ramifiedSourceProjection (by exact ramifiedSourceProjection_isIdempotentElem D)
 
 /-- The ramified source forms are exactly the vectors killed by every cyclic sum at `w ∣ π`. -/

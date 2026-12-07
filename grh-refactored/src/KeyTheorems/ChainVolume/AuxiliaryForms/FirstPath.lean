@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.ChainVolume.AuxiliaryForms.PeterssonChainPairings
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.SingleLifts.SignedBlockDescentPair
@@ -41,7 +42,6 @@ public import AutomorphicTheory.ThetaLift.Chains.BlockParabolicLevelLifts
 public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
@@ -58,6 +58,7 @@ public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import KeyTheorems.ChainVolume.AuxiliaryForms.DeepLevelVanishing
 public import KeyTheorems.ChainVolume.AuxiliaryForms.GridFirstColumns
 public import KeyTheorems.ChainVolume.ChainDeterminants.ChainGramForms
+import all KeyTheorems.ChainVolume.AuxiliaryForms.PeterssonChainPairings
 
 /-!
 # The maps `Θ^♭` and `res^♭`, and the first path
@@ -94,7 +95,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `LowerBound.AuxiliaryForms.DeepLevelVanishing` for related work.
+See `KeyTheorems.ChainVolume.AuxiliaryForms.DeepLevelVanishing` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift Weil GoodTwists
@@ -120,19 +121,6 @@ namespace ThetaLift
 
 open Matrix Modulus Space
 
-/-- A character with tame part supported on the modulus is trivial on the determinant of an
-integral point reducing to the identity. -/
-private lemma _root_.ClassField.AutChar.HasWeight.apply_det_eq_one_of_reductionGL_eq_one
-    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    {χ : AutChar E} {weight : NumberField.InfinitePlace E → ℤ}
-    {ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ} {M : Modulus E}
-    (h_weight : χ.HasWeight weight ψ) (h_unramified : ∀ w ∉ M.places, ψ w = 1)
-    (s : n → ℤˣ) {u : stdLevel E n} (hu : M.reductionGL u = 1) :
-    χ.val (detFin s u.val) = 1 := by
-  have h_value : (χ.val (detFin s u.val) : ℂ) = M.charOfTamePart ψ (M.reductionGL u).val.det :=
-    h_weight.apply_det_eq_charOfTamePart h_unramified u
-  ext
-  simp [h_value, hu]
 
 /-- Integral points trivial modulo `M` fix the datum if the modulus contains the support of the
 base character and, when the twist is present, the support of the twist. -/
@@ -166,30 +154,6 @@ private lemma HasGridTameCharacters.pairWeil_modDatum_eq_self
     (h_chars.target_hasWeight i).apply_det_eq_one_of_reductionGL_eq_one h_unramified s hu, hu, hu']
   simp
 
-/-- A residue basis change transports a point mass. On a transposed lift the
-resulting character is the quotient of the target and source residue determinants. -/
-private lemma Exchange.formRep_modTransposedLift_single_of_residue_determinants
-    {E n n' : Type} [Field E] [CMType E] [WeilData E]
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {s : n → ℤˣ} {t : n' → ℤˣ} (S : Space E n s) (T : Space E n' t)
-    (a : ∀ (I : Type) [Fintype I], AutChar E) (M : Modulus E) (χ : MulChar M.ResidueRing ℂ)
-    (P : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ)
-    {e : GInf E s → ℂ} {e' : GInf E t → ℂ} {X Y : Matrix n' n M.ResidueRing}
-    (u : stdLevel E n) (v : stdLevel E n')
-    (h_matrix : X = (M.reductionGL v)⁻¹.val * Y * (M.reductionGL u).val)
-    (h_source : (a n').val (G.det (s := s) (1, u.val)) = χ (M.reductionGL u).val.det)
-    (h_target : (a n).val (G.det (s := t) (1, v.val)) = χ (M.reductionGL v).val.det)
-    (h_arrow : IsArrow (pairThetaKer S T (a n) (a n')).swap e' e
-      (modDatum S T M (Pi.single X 1) (Fock.polyVector (realSigns E (homSigns s t)) P)))
-    (f : T.Form e') :
-    S.formRep e u.val (modTransposedLift S T a P (Pi.single X 1) e' e f) =
-      (χ.toUnitHom ((M.reductionGL v).det / (M.reductionGL u).det) : ℂ) •
-        modTransposedLift S T a P (Pi.single Y 1) e' e (T.formRep e' v.val f) := by
-  have h_char : pairChar (s := s) (s' := t) (a n) (a n') ((1, u.val), (1, v.val)) =
-      (χ.toUnitHom ((M.reductionGL v).det / (M.reductionGL u).det) : ℂ) := by
-    simp [pairChar_apply, h_source, h_target, div_eq_mul_inv]
-  simpa only [h_char] using h_arrow.formRep_formLift_of_eq_smul
-    (pairWeil_modDatum_single u v h_matrix) f
 
 /-- Moving the datum on an edge gives the corresponding determinant character in the transposed lift. -/
 private lemma Exchange.formRep_modTransposedLift_edge_of_residue_determinants
@@ -265,269 +229,10 @@ private lemma diagonalLinePeriod_formRep_block
 
 end ThetaLift
 
-namespace ThetaLift
-
-open MeasureTheory Space Submodule
-
-/-- The weighted lift chain and the weighted transposed chain can be paired at any common stage.
-At each step the same scalar weights the lift and the transposed lift. -/
-private lemma integral_descendingChain_mul_compUpTo
-    {E : Type} [Field E] [CMType E] {n : ℕ → Type}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] {s : ∀ i, n i → ℤˣ}
-    (V : ∀ i, Space E (n i) (s i)) {e e' : ∀ i, GInf E (s i) → ℂ}
-    {X : ℕ → Type*} [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℂ (X i)]
-    [∀ i, CompleteSpace (X i)]
-    (K : ∀ i, ThetaKernel (X i) (V i) (V (i + 1))) (datum : ∀ i, X i) (w : ℕ → ℂ)
-    (lift : ∀ i, (V i).Form (e i) →ₗ[ℂ] (V (i + 1)).Form (e (i + 1)))
-    (descent : ∀ i, (V (i + 1)).Form (e' (i + 1)) →ₗ[ℂ] (V i).Form (e' i))
-    {m : ℕ} (h_edge : ∀ i < m,
-      IsArrow (K i) (e i) (e (i + 1)) (datum i) ∧
-        IsArrow (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (h_lift_eq : ∀ i < m, lift i = formLift (K i) (e i) (e (i + 1)) (datum i))
-    (h_descent_eq : ∀ i < m,
-      descent i = w i • formLift (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (y : (V 0).Form (e 0)) (x : (V m).Form (e' m)) :
-    let up (i : ℕ) := w i • lift i
-    ∀ i ≤ m,
-      ∫ g : G E (s i), LinearMap.descendingChain (F := fun b ↦ (V b).Form (e' b)) descent m i x g *
-          compUpTo (M := fun b ↦ (V b).Form (e b)) up i y g ∂(V i).quotMeasure =
-        ∫ g : G E (s 0), LinearMap.descendingChain (F := fun b ↦ (V b).Form (e' b)) descent m 0 x g * y g
-          ∂(V 0).quotMeasure := by
-  intro up i hi
-  induction i with
-  | zero => rfl
-  | succ i ih => ?_
-  obtain ⟨h_lift, h_swap⟩ := h_edge i hi
-  have h_transpose (z : (V (i + 1)).Form (e' (i + 1))) (u : (V i).Form (e i)) :
-      ∫ g, z g * up i u g ∂(V (i + 1)).quotMeasure =
-        ∫ g, descent i z g * u g ∂(V i).quotMeasure := by
-    simp only [up, h_lift_eq i hi, h_descent_eq i hi, LinearMap.smul_apply]
-    rw [← map_smul]
-    refine (h_lift.integral_mul_formLift_swap h_swap (w i • u) z).trans ?_
-    congr 1 with g
-    exact mul_right_comm (w i) (u g) _
-  rw [MatrixAlgebra.compUpTo_succ_apply, h_transpose, ← ih (Nat.le_of_succ_le hi),
-    LinearMap.descendingChain_of_lt (F := fun b ↦ (V b).Form (e' b)) descent hi, LinearMap.comp_apply]
-
-/-- The transposed chain maps onto the lower level when the weighted lift is injective
-on the conjugate level and its conjugate lies in the upper level. -/
-private theorem levelSpace_eq_map_descendingChain_of_injective_weightedLift
-    {E : Type} [Field E] [CMType E] {n : ℕ → Type}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] {s : ∀ i, n i → ℤˣ}
-    (V : ∀ i, Space E (n i) (s i)) {e e' : ∀ i, GInf E (s i) → ℂ}
-    {X : ℕ → Type*} [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℂ (X i)]
-    [∀ i, CompleteSpace (X i)]
-    (K : ∀ i, ThetaKernel (X i) (V i) (V (i + 1))) (datum : ∀ i, X i) (w : ℕ → ℂ)
-    (lift : ∀ i, (V i).Form (e i) →ₗ[ℂ] (V (i + 1)).Form (e (i + 1)))
-    (descent : ∀ i, (V (i + 1)).Form (e' (i + 1)) →ₗ[ℂ] (V i).Form (e' i))
-    {m : ℕ} {J : Subgroup (Gf E (n 0))} {H : Subgroup (Gf E (n m))}
-    [Module.Finite ℂ (levelSpace ((V m).formRep (e' m)) H)]
-    (h_conj₀ : e 0 = star (e' 0)) (h_conjₘ : e' m = star (e m))
-    (h_edge : ∀ i < m,
-      IsArrow (K i) (e i) (e (i + 1)) (datum i) ∧
-        IsArrow (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (h_lift_eq : ∀ i < m, lift i = formLift (K i) (e i) (e (i + 1)) (datum i))
-    (h_descent_eq : ∀ i < m,
-      descent i = w i • formLift (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (h_map : (levelSpace ((V m).formRep (e' m)) H).map
-      (LinearMap.descendingChain (F := fun i ↦ (V i).Form (e' i)) descent m 0) ≤ levelSpace ((V 0).formRep (e' 0)) J)
-    (h_lift_level : ∀ y ∈ levelSpace ((V 0).formRep (e 0)) J,
-      conjForm h_conjₘ (compUpTo (fun i ↦ w i • lift i) m y) ∈
-        levelSpace ((V m).formRep (e' m)) H)
-    (h_lift_zero : ∀ y ∈ levelSpace ((V 0).formRep (e 0)) J,
-      compUpTo (fun i ↦ w i • lift i) m y = 0 → y = 0) :
-    levelSpace ((V 0).formRep (e' 0)) J =
-      (levelSpace ((V m).formRep (e' m)) H).map (LinearMap.descendingChain (F := fun i ↦ (V i).Form (e' i)) descent m 0) := by
-  let lower := levelSpace ((V 0).formRep (e' 0)) J
-  let upper := levelSpace ((V m).formRep (e' m)) H
-  let A := LinearMap.descendingChain (F := fun i ↦ (V i).Form (e' i)) descent m 0
-  change lower = upper.map A
-  have h_le : upper.map A ≤ lower := h_map
-  suffices h_orth : (upper.map A)ᗮ ⊓ lower ≤ ⊥ by
-    simpa [le_bot_iff.1 h_orth] using (sup_orthogonal_inf_of_hasOrthogonalProjection h_le).symm
-  rintro z ⟨h_orth, h_level⟩
-  let y := conjForm h_conj₀ z
-  have hy : y ∈ levelSpace ((V 0).formRep (e 0)) J :=
-    mem_levelSpace_formRep_iff.2 fun k hk g ↦
-      congrArg star (mem_levelSpace_formRep_iff.1 h_level k hk g)
-  let U := compUpTo (fun i ↦ w i • lift i) m y
-  let x := conjForm h_conjₘ U
-  have hx : x ∈ upper := h_lift_level y hy
-  have h_pair : ∫ g, x g * U g ∂(V m).quotMeasure =
-      ∫ g, y g * A x g ∂(V 0).quotMeasure := by
-    simpa only [A, U, LinearMap.descendingChain_self, LinearMap.id_apply,
-      mul_comm (LinearMap.descendingChain (F := fun i ↦ (V i).Form (e' i)) descent m 0 x _)] using
-      integral_descendingChain_mul_compUpTo V K datum w lift descent h_edge h_lift_eq h_descent_eq y x m le_rfl
-  have h_inner : inner ℂ U U = inner ℂ z (A x) := h_pair
-  have hU : U = 0 := by
-    simpa [inner_eq_zero_symm.1 (h_orth _ ⟨x, hx, rfl⟩)] using h_inner
-  have hy_zero := h_lift_zero y hy hU
-  exact Subtype.ext (star_eq_zero.1 (congrArg Subtype.val hy_zero))
-
-end ThetaLift
-
-namespace ThetaLift.IsArrow
-
-open Space
-
-/-- A finite point that fixes the datum on the target side fixes each scalar multiple of its
-lift. -/
-private lemma formRep_smul_formLift_eq_self_of_datum_fixed
-    {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {s : n → ℤˣ} {t : n' → ℤˣ} {S : Space E n s} {T : Space E n' t}
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
-    {K : ThetaKernel X S T} {e : GInf E s → ℂ} {e' : GInf E t → ℂ} {φ : X}
-    (hφ : IsArrow K e e' φ) {k' : Gf E n'} (h_fix : K.ω ((1, 1), 1, k') φ = φ)
-    (w : ℂ) (y : S.Form e) :
-    T.formRep e' k' (w • formLift K e e' φ y) = w • formLift K e e' φ y := by
-  rw [map_smul]
-  refine congrArg (w • ·) ?_
-  simpa only [map_one, Module.End.one_apply, one_smul] using
-    hφ.formRep_formLift_of_eq_smul (k := 1) (k' := k') (c := 1)
-      (h_fix.trans (one_smul ℂ φ).symm) y
-
-end ThetaLift.IsArrow
-
-namespace UnitaryGroups.Space
-
-/-- A linear map lands in the level subspace if its images are fixed by the level subgroup. -/
-private lemma map_le_levelSpace_of_formRep_fixed
-    {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    {s : n → ℤˣ} {V : Space E n s} {e : GInf E s → ℂ} {K : Subgroup (Gf E n)}
-    {X : Type*} [AddCommGroup X] [Module ℂ X]
-    (A : Submodule ℂ X) (L : X →ₗ[ℂ] V.Form e)
-    (h_fixed : ∀ f ∈ A, ∀ k ∈ K, V.formRep e k (L f) = L f) :
-    A.map L ≤ levelSpace (V.formRep e) K := by
-  rintro _ ⟨f, hf, rfl⟩
-  exact mem_levelSpace_formRep_iff.2 fun k hk g ↦
-    congrArg (fun y : V.Form e ↦ y g) (h_fixed f hf k hk)
-
-end UnitaryGroups.Space
-
-namespace UnitaryGroups.Space
-
-open MeasureTheory
-
-variable {E n n' Θ : Type} [Field E] [CMType E]
-  [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-  {s : n → ℤˣ} {t : n' → ℤˣ} {V : Space E n s} {W : Space E n' t}
-  {e e' : GInf E s → ℂ} {κ : GInf E t → ℂ}
-  {X : Type*} [AddCommGroup X] [Module ℂ X] {A : Submodule ℂ (V.Form e)}
-
-/-- A restriction has the diagonal period formula on the given test spaces. The pairing uses
-conjugation on the test form and the descent of the form being restricted. -/
-def HasPeterssonDiagonalPeriodFormula (test : Θ → Submodule ℂ (V.Form e))
-    (he : e' = star e) (period : Θ → V.Form e' →ₗ[ℂ] W.Form κ →ₗ[ℂ] ℂ)
-    (descent : X →ₗ[ℂ] W.Form κ) (r : X →ₗ[ℂ] A) : Prop :=
-  ∀ (φ : X) (θ : Θ), ∀ y ∈ test θ,
-    V.petersson y (r φ) = period θ (conjForm he y) (descent φ)
-
-/-- In the bilinear period, one tests the formula with the conjugate of the first form. -/
-private lemma HasPeterssonDiagonalPeriodFormula.integral_mul
-    {test : Θ → Submodule ℂ (V.Form e)} {he : e' = star e}
-    {period : Θ → V.Form e' →ₗ[ℂ] W.Form κ →ₗ[ℂ] ℂ}
-    {descent : X →ₗ[ℂ] W.Form κ} {r : X →ₗ[ℂ] A}
-    (hr : HasPeterssonDiagonalPeriodFormula test he period descent r)
-    (h_back : e = star e') {θ : Θ} {y : V.Form e'} (hy : conjForm h_back y ∈ test θ) (φ : X) :
-    ∫ x, y x * (r φ).1 x ∂V.quotMeasure = period θ y (descent φ) := by
-  have h_conj : conjForm he (conjForm h_back y) = y := by
-    apply Subtype.ext
-    funext x
-    exact star_star _
-  simpa [petersson] using! (hr φ θ (conjForm h_back y) hy).trans
-    (congrArg (fun f ↦ period θ f (descent φ)) h_conj)
-
-end UnitaryGroups.Space
-
-namespace ThetaLift.IsArrow
-
-open Space
-
-/-- If the last step of a descending chain is a weighted lift, a finite point fixing the
-last datum fixes the value of the chain. -/
-private lemma formRep_descendingChain_eq_self_of_datum_fixed
-    {E : Type} [Field E] [CMType E] {n : ℕ → Type}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] {s : ∀ i, n i → ℤˣ}
-    {V : ∀ i, Space E (n i) (s i)} {e : ∀ i, GInf E (s i) → ℂ} {m i : ℕ}
-    {step : ∀ i, (V (i + 1)).Form (e (i + 1)) →ₗ[ℂ] (V i).Form (e i)} (hi : i < m)
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
-    {K : ThetaKernel X (V (i + 1)) (V i)} {φ : X}
-    (hφ : IsArrow K (e (i + 1)) (e i) φ) {k : Gf E (n i)}
-    (h_fix : K.ω ((1, 1), 1, k) φ = φ) {w : ℂ}
-    (h_step : step i = w • formLift K (e (i + 1)) (e i) φ) (y : (V m).Form (e m)) :
-    let chain := LinearMap.descendingChain (F := fun j ↦ (V j).Form (e j)) step m
-    (V i).formRep (e i) k (chain i y) = chain i y := by
-  dsimp only
-  rw [LinearMap.descendingChain_of_lt (F := fun j ↦ (V j).Form (e j)) step hi,
-    LinearMap.comp_apply, h_step, LinearMap.smul_apply]
-  exact hφ.formRep_smul_formLift_eq_self_of_datum_fixed h_fix w _
-
-end ThetaLift.IsArrow
 
 namespace ThetaLift
 
 open MeasureTheory Space
-
-/-- If the last datum is fixed by the terminal level, the conjugate of the
-weighted lift chain lies in that level subspace. -/
-private lemma conjForm_weightedChain_mem_levelSpace_of_fixed_datum
-    {E : Type} [Field E] [CMType E] {n : ℕ → Type}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] {s : ∀ i, n i → ℤˣ}
-    (V : ∀ i, Space E (n i) (s i)) {e : ∀ i, GInf E (s i) → ℂ}
-    {X : ℕ → Type*} [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℂ (X i)]
-    [∀ i, CompleteSpace (X i)]
-    (K : ∀ i, ThetaKernel (X i) (V i) (V (i + 1))) (datum : ∀ i, X i)
-    (w : ℕ → ℂ)
-    (lift : ∀ i, (V i).Form (e i) →ₗ[ℂ] (V (i + 1)).Form (e (i + 1)))
-    (H : ∀ i, Subgroup (Gf E (n i))) {m : ℕ} (hm : 0 < m)
-    {e' : GInf E (s m) → ℂ} (h_conj : e' = star (e m))
-    (h_arrow : ∀ i < m, IsArrow (K i) (e i) (e (i + 1)) (datum i))
-    (h_lift : ∀ i < m, lift i = formLift (K i) (e i) (e (i + 1)) (datum i))
-    (h_fixed : ∀ i < m, ∀ u ∈ H (i + 1), (K i).ω ((1, 1), 1, u) (datum i) = datum i)
-    (y : (V 0).Form (e 0)) :
-    conjForm h_conj (compUpTo (fun i ↦ w i • lift i) m y) ∈
-      levelSpace ((V m).formRep e') (H m) := by
-  obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
-  rw [MatrixAlgebra.compUpTo_succ_apply, LinearMap.smul_apply, h_lift i (Nat.lt_succ_self _)]
-  refine mem_levelSpace_formRep_iff.2 fun k hk g ↦ ?_
-  have h_invariant := (h_arrow i (Nat.lt_succ_self _)).formRep_smul_formLift_eq_self_of_datum_fixed
-    (h_fixed i (Nat.lt_succ_self _) k hk) (w i) (compUpTo (fun i ↦ w i • lift i) i y)
-  exact congrArg star (congrFun (congrArg Subtype.val h_invariant) g)
-
-/-- Fixed endpoint data put the two chains at the required levels, so injectivity of the lift yields surjectivity of its transpose. -/
-private theorem levelSpace_eq_map_descendingChain_of_fixed_datum_and_injective
-    {E : Type} [Field E] [CMType E] {n : ℕ → Type}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] {s : ∀ i, n i → ℤˣ}
-    (V : ∀ i, Space E (n i) (s i)) {e e' : ∀ i, GInf E (s i) → ℂ}
-    {X : ℕ → Type*} [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℂ (X i)]
-    [∀ i, CompleteSpace (X i)]
-    (K : ∀ i, ThetaKernel (X i) (V i) (V (i + 1))) (datum : ∀ i, X i) (w : ℕ → ℂ)
-    (lift : ∀ i, (V i).Form (e i) →ₗ[ℂ] (V (i + 1)).Form (e (i + 1)))
-    (descent : ∀ i, (V (i + 1)).Form (e' (i + 1)) →ₗ[ℂ] (V i).Form (e' i))
-    (H : ∀ i, Subgroup (Gf E (n i))) {m : ℕ} (hm : 0 < m)
-    [Module.Finite ℂ (levelSpace ((V m).formRep (e' m)) (H m))]
-    (h_conj₀ : e 0 = star (e' 0)) (h_conjₘ : e' m = star (e m))
-    (h_edge : ∀ i < m,
-      IsArrow (K i) (e i) (e (i + 1)) (datum i) ∧
-        IsArrow (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (h_lift_eq : ∀ i < m, lift i = formLift (K i) (e i) (e (i + 1)) (datum i))
-    (h_descent_eq : ∀ i < m,
-      descent i = w i • formLift (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (h_first : ∀ k ∈ H 0, (K 0).swap.ω ((1, 1), 1, k) (datum 0) = datum 0)
-    (h_last : ∀ i < m, ∀ k ∈ H (i + 1), (K i).ω ((1, 1), 1, k) (datum i) = datum i)
-    (h_lift_zero : ∀ y ∈ levelSpace ((V 0).formRep (e 0)) (H 0),
-      compUpTo (fun i ↦ w i • lift i) m y = 0 → y = 0) :
-    levelSpace ((V 0).formRep (e' 0)) (H 0) =
-      (levelSpace ((V m).formRep (e' m)) (H m)).map
-        (LinearMap.descendingChain (F := fun i ↦ (V i).Form (e' i)) descent m 0) := by
-  refine levelSpace_eq_map_descendingChain_of_injective_weightedLift V K datum w lift descent
-    h_conj₀ h_conjₘ h_edge h_lift_eq h_descent_eq ?_ ?_ h_lift_zero
-  · refine Space.map_le_levelSpace_of_formRep_fixed _ _ fun y _ k hk ↦ ?_
-    exact (h_edge 0 hm).2.formRep_descendingChain_eq_self_of_datum_fixed
-      (step := descent) hm (h_first k hk) (h_descent_eq 0 hm) y
-  · intro y _
-    exact conjForm_weightedChain_mem_levelSpace_of_fixed_datum V K datum w lift H hm h_conjₘ
-      (fun i hi ↦ (h_edge i hi).1) h_lift_eq h_last y
 
 /-- The triangle makes its weighted first row injective on the initial level,
 so the descending chain reaches every form at that level. -/
@@ -581,54 +286,11 @@ theorem levelSpace_eq_map_descendingChain_of_reductionGL_eq_one_and_triangle
       exact h_zero
     exact congrArg Subtype.val (h_triangle.eq_zero_of_weightedChain_eq_zero m 0 (by simp) z hz)
 
-/-- Transposing the weighted lift chain gives the diagonal period when the
-first transposed datum is fixed by the group of the test level. -/
-private lemma integral_compUpTo_eq_diagonalPeriod_of_fixed_datum
-    {E q Θ : Type} [Field E] [CMType E] [Fintype q] [DecidableEq q]
-    {n : ℕ → Type} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
-    {s : ∀ i, n i → ℤˣ} {t : q → ℤˣ}
-    (V : ∀ i, Space E (n i) (s i)) {W : Space E q t}
-    {e e' : ∀ i, GInf E (s i) → ℂ} {κ : GInf E t → ℂ}
-    {M : Type*} [AddCommGroup M] [Module ℂ M] {A : Submodule ℂ ((V 0).Form (e 0))}
-    {J : Θ → Subgroup (Gf E (n 0))} {he : e' 0 = star (e 0)}
-    {period : Θ → (V 0).Form (e' 0) →ₗ[ℂ] W.Form κ →ₗ[ℂ] ℂ}
-    {descent : M →ₗ[ℂ] W.Form κ} {r : M →ₗ[ℂ] A}
-    (h_period : Space.HasPeterssonDiagonalPeriodFormula
-      (fun θ ↦ levelSpace ((V 0).formRep (e 0)) (J θ)) he period descent r)
-    {X : ℕ → Type*} [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℂ (X i)]
-    [∀ i, CompleteSpace (X i)]
-    (K : ∀ i, ThetaKernel (X i) (V i) (V (i + 1))) (datum : ∀ i, X i) (w : ℕ → ℂ)
-    (lift : ∀ i, (V i).Form (e i) →ₗ[ℂ] (V (i + 1)).Form (e (i + 1)))
-    (down : ∀ i, (V (i + 1)).Form (e' (i + 1)) →ₗ[ℂ] (V i).Form (e' i))
-    {m : ℕ} (hm : 0 < m) (h_edge : ∀ i < m,
-      IsArrow (K i) (e i) (e (i + 1)) (datum i) ∧
-        IsArrow (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (h_lift_eq : ∀ i < m, lift i = formLift (K i) (e i) (e (i + 1)) (datum i))
-    (h_down_eq : ∀ i < m, down i = w i • formLift (K i).swap (e' (i + 1)) (e' i) (datum i))
-    (θ : Θ) (h_fixed : ∀ k ∈ J θ, (K 0).swap.ω ((1, 1), 1, k) (datum 0) = datum 0)
-    (y : (V m).Form (e' m)) (φ : M) :
-    ∫ x, y x * compUpTo (fun i ↦ w i • lift i) m (r φ).val x ∂(V m).quotMeasure =
-      period θ (LinearMap.descendingChain (F := fun i ↦ (V i).Form (e' i)) down m 0 y) (descent φ) := by
-  let y₀ := LinearMap.descendingChain (F := fun i ↦ (V i).Form (e' i)) down m 0 y
-  have h_back : e 0 = star (e' 0) := by rw [he, star_star]
-  have h_level : conjForm h_back y₀ ∈ levelSpace ((V 0).formRep (e 0)) (J θ) := by
-    refine mem_levelSpace_formRep_iff.2 fun k hk x ↦ ?_
-    have h_fix : (V 0).formRep (e' 0) k y₀ = y₀ :=
-      IsArrow.formRep_descendingChain_eq_self_of_datum_fixed hm (h_edge 0 hm).2
-        (h_fixed k hk) (h_down_eq 0 hm) y
-    exact congrArg (fun v : (V 0).Form (e' 0) ↦ star (v x)) h_fix
-  calc
-    _ = ∫ x, y₀ x * (r φ).val x ∂(V 0).quotMeasure := by
-      simpa only [y₀, LinearMap.descendingChain_self, LinearMap.id_apply] using
-        integral_descendingChain_mul_compUpTo V K datum w lift down
-          h_edge h_lift_eq h_down_eq (r φ).val y m le_rfl
-    _ = _ := h_period.integral_mul h_back h_level φ
 
-open NumberField Matrix Fintype in
-/-- For the diagonal line period, simultaneous block translation preserves the
-pairing of the two transposed chains. The period therefore expands in the
-first-path residue data with the same comparison factor. -/
-private lemma diagonalLinePeriod_transposedChain_eq
+open NumberField Matrix Fintype Finset in
+/-- The weighted matrix-chain pairings for the diagonal line period write
+back to the first grid period. -/
+private lemma firstPathMatrixPairings_eq_firstPathPeriod
     {E : Type} [Field E] [CMType E] [WeilData E]
     {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)] {m : ℕ}
     (M₀ T₀ M : Modulus E) (T : Bool → Modulus E) (h : ∀ z, M.ideal ≤ (T z).ideal)
@@ -668,35 +330,33 @@ private lemma diagonalLinePeriod_transposedChain_eq
     let down (z : Bool) (i j : ℕ) (X : Matrix (ι (z, i, j + 1)) (ι (z, i, j)) M.ResidueRing) :=
       modTransposedLift (V z i j) (V z i (j + 1)) (α z i j) (poly z i j)
         (Pi.single X 1) (κ z i (j + 1)) (κ z i j)
-    let step (z : Bool) (j : ℕ) :=
-      (card (GL (ι (z, 0, j)) (T z).ResidueRing) : ℂ) •
-        modTransposedLift (V z 0 j) (V z 0 (j + 1)) (α z 0 j) (poly z 0 j)
-          (Pi.single (reference z j) 1) (κ z 0 (j + 1)) (κ z 0 j)
-    let chain (z : Bool) := LinearMap.descendingChain (F := fun j ↦ (V z 0 j).Form (κ z 0 j)) (step z) m
     let ρ (z : Bool) := Ideal.Quotient.factor (h z)
     let level (z : Bool) (i : ℕ) := gridNodeResidueLevel (ι := ι) (ρ true) (z, 0, i)
     let p : GridPath 0 m 0 0 := .column m.zero_le
     let map (S : GridEdgeTuple M.ResidueRing ι) (z : Bool) :=
       gridPathFormMap (V z) (κ z) (fun i j ↦ down z i j (S (columnEdge z i j)))
         (fun i j ↦ right z i j (S (rowEdge z i j))) p
-    P (chain false 0 y) (chain true 0 φ) =
+    (∏ z : Bool, ∏ i ∈ Ico 0 m, (card (GL (ι (z, 0, i)) (T z).ResidueRing) : ℂ)) *
+      (∑ Y : ∀ z (i : ↥(Ico 0 m)), Matrix (ι (z, 0, i.val + 1)) (ι (z, 0, i.val)) M.ResidueRing,
+        (∏ z : Bool, ∏ i : ↥(Ico 0 m), reducedPointDatum (ρ z) (reference z i.val) (Y z i)) *
+          P (LinearMap.descendingChainWithMatrices (n := fun i ↦ ι (false, 0, i))
+              (F := fun i ↦ (V false 0 i).Form (κ false 0 i)) (down false 0) (Y false) y)
+            (LinearMap.descendingChainWithMatrices (n := fun i ↦ ι (true, 0, i))
+              (F := fun i ↦ (V true 0 i).Form (κ true 0 i)) (down true 0) (Y true) φ)) =
       firstPathLevelFactor T₀ M₀ m (fun i ↦ ι (false, 0, i)) *
         ∑ S ∈ gridTuplesOn M.ResidueRing ι (TwoGridPath.first m).edges,
           firstPathDatum m level (blockInlGL σ) χ (firstPointDatum ρ m reference) S *
             P (map S false y) (map S true φ) := by
-  intro P down step chain ρ level p map
-  refine diagonalPeriodForm_transposedChain_eq M₀ T₀ M T h h_local h_ratio hm V κ σ χ reference down right
-    P (diagonalLinePeriod_formRep_block (d := true) hK ε σ h_sign h_space a g)
-    ?_ chain (fun z ↦ LinearMap.descendingChain_self
-      (F := fun j ↦ (V z 0 j).Form (κ z 0 j)) (step z) m) ?_ y φ
-  · intro z gr S j hj u v hu hv f
-    exact Exchange.formRep_modTransposedLift_edge_of_residue_determinants
-      (ι := ι) (p := (z, 0, j)) (q := (z, 0, j + 1))
-      (V z 0 j) (V z 0 (j + 1)) (α z 0 j) M χ (poly z 0 j) gr S u v hu hv
-      (h_source z j hj u) (h_target z j hj v) (h_arrow z j hj _) f
-  · intro z j hj
-    exact Exchange.descendingChain_eq_comp_sum_reducedPointDatum (V z 0) (κ z 0) (α z 0)
-      (h z) (reference z) (poly z 0) hj
+  intro P down ρ level p map
+  rw [← sum_firstPointDatum_eq_sum_descendingChainPairings m V κ ρ reference down right P y φ]
+  refine firstPointPeriod_mul_levelOrders_eq_firstPathPeriod M₀ T₀ M T h h_local h_ratio hm
+    V κ σ χ reference down right P (diagonalLinePeriod_formRep_block (d := true) hK ε σ h_sign h_space a g)
+    ?_ y φ
+  intro z gr S j hj u v hu hv f
+  exact Exchange.formRep_modTransposedLift_edge_of_residue_determinants
+    (ι := ι) (p := (z, 0, j)) (q := (z, 0, j + 1))
+    (V z 0 j) (V z 0 (j + 1)) (α z 0 j) M χ (poly z 0 j) gr S u v hu hv
+    (h_source z j hj u) (h_target z j hj v) (h_arrow z j hj _) f
 
 open NumberField Matrix Fintype in
 /-- The Petersson pairing transposes the weighted lower column, and the common
@@ -784,12 +444,27 @@ private lemma integral_compUpTo_eq_firstPathPeriod_of_peterssonFormula
     obtain ⟨u, rfl, hu⟩ := h_J k hk
     exact HasGridTameCharacters.pairWeil_modDatum_eq_self (V false 0 0) (V false 0 1)
       h_chars () hu (u' := 1) (map_one _) (Pi.single (reference false 0) 1) (vacuum false 0)
-  have h_integral := integral_compUpTo_eq_diagonalPeriod_of_fixed_datum
-    (V false 0) (e := β false) (e' := κ false 0) h_period (kernel false)
-    (fun j ↦ datum false j (T false) (reference false j)) (weight false)
-    ascend (step false) hm (fun j hj ↦ h_arrows false j hj (T false) (reference false j))
-    (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) () h_fixed y φ
-  exact h_integral.trans (diagonalLinePeriod_transposedChain_eq
+  let edgeWeight (z : Bool) (j : ℕ) := reducedPointDatum (ρ z) (reference z j)
+  have h_step (z : Bool) (j : ℕ) : step z j =
+      weight z j • ∑ Y, edgeWeight z j Y • down z 0 j Y :=
+    congrArg (fun L : (V z 0 (j + 1)).Form (κ z 0 (j + 1)) →ₗ[ℂ]
+        (V z 0 j).Form (κ z 0 j) ↦ weight z j • L)
+      (modTransposedLift_eq_sum_reducedPointDatum (V z 0 j) (V z 0 (j + 1))
+        (α z 0 j) (h z) (reference z j) (poly z 0 j) (κ z 0 (j + 1)) (κ z 0 j))
+  have h_upper : chain true = LinearMap.descendingChain
+      (F := fun j ↦ (V true 0 j).Form (κ true 0 j))
+      (fun j ↦ weight true j • ∑ Y, edgeWeight true j Y • down true 0 j Y) m 0 :=
+    LinearMap.descendingChain_congr_on (F := fun j ↦ (V true 0 j).Form (κ true 0 j))
+      (step true) (fun j ↦ weight true j • ∑ Y, edgeWeight true j Y • down true 0 j Y)
+      m.zero_le (fun j _ ↦ h_step true j)
+  rw [h_upper] at h_period
+  have h_integral := integral_compUpTo_eq_weighted_descending_chain_pairings
+    (n := fun z j ↦ ι (z, 0, j)) (fun z j ↦ V z 0 j) (fun z j ↦ κ z 0 j) (β false)
+    hm P r toForm (kernel false) (fun j ↦ datum false j (T false) (reference false j))
+    weight ascend (fun z j ↦ down z 0 j) edgeWeight h_period
+    (fun j hj ↦ h_arrows false j hj (T false) (reference false j)) (fun _ _ ↦ rfl)
+    (fun j _ ↦ (h_step false j).symm) h_fixed y φ
+  exact h_integral.trans (firstPathMatrixPairings_eq_firstPathPeriod
     M₀ T₀ M T h h_local h_ratio hm V κ σ χ reference α poly right hK ε h_sign h_space a g
     h_source h_target (fun z j hj X ↦ (h_arrows z j hj M X).2) y (toForm φ))
 
@@ -870,10 +545,18 @@ theorem integral_compUpTo_eq_firstPathPeriod_of_levelPlaces
   have h_ratio : (card (T 1 false).ResidueRing : ℂ) / card (M 1).ResidueRing =
       card (T ϑ false).ResidueRing / (card (M ϑ).ResidueRing : ℂ) :=
     LevelPlaces.card_levelModulus_div_eq_of_same_chosen_places chosen (apart 1) (apart ϑ) 1 depth
+  have h_trivialAt (w : FinPlace E) (hw : w ∉ (M ϑ).places) :
+      ω w = 1 ∧ ϑ.tamePart w = 1 :=
+    ⟨hOff w (fun hw' ↦ hw ((h_places ϑ).ge (Or.inl hw'))),
+      ϑ.tamePart_eq_one w (fun hw' ↦ hw ((h_places ϑ).ge (Or.inr hw')))⟩
   have h_det (c : Bool) (j : ℕ) (n : Type) [Fintype n] {n' : Type}
-      [Fintype n'] [DecidableEq n'] :=
-    gridLiftChar_apply_det (n := n') (M ϑ) (h_places ϑ).ge
-      (gridLiftChar_hasWeight h₀ hχ gap ϑ.toTameChar c j (card n)) hOff ϑ.tamePart_eq_one
+      [Fintype n'] [DecidableEq n'] (s : n' → ℤˣ) (u : stdLevel E n') :
+      (α ϑ c j n).val (G.det (s := s) (1, u.val)) =
+        (M ϑ).charOfTamePart (gridLiftTamePart ω ϑ.tamePart c j) ((M ϑ).reductionGL u).val.det := by
+    refine (gridLiftChar_hasWeight h₀ hχ gap ϑ.toTameChar c j (card n)).apply_det_eq_charOfTamePart
+      (fun w hw ↦ ?_) u
+    obtain ⟨h_base, h_twist⟩ := h_trivialAt w hw
+    cases c <;> simp [gridLiftTamePart, h_base, h_twist]
   have h_char (z : Bool) (j : ℕ) :
       χM (columnEdge z 0 j) =
         (M ϑ).charOfTamePart (gridLiftTamePart ω ϑ.tamePart (!z) j) := by

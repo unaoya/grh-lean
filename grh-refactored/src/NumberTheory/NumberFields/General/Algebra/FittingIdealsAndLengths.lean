@@ -1,6 +1,8 @@
 module
 
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteForm
+public import Foundations.LinearAlgebra.General.LinearAlgebra.RelativeLength
+public import Foundations.LinearAlgebra.NumberTheory.General.DiscreteValuationRingLength
 
 /-!
 # Relations, relative lengths and Fitting ideals for Selmer group estimates
@@ -58,12 +60,6 @@ variable {O O' Γ n A : Type*} [CommRing O] [CommRing O'] [Fintype n] [Decidable
   {c : Γ → n → B} (φ : B →ₗ[O] B') (e : O →+* O') (Z : Submodule O (Γ → n → O))
   {S' T' : Submodule A M'} (f : M →ₗ[A] M') {a p : O}
 
-/-- O is a discrete valuation ring (in particular a domain). -/
-class DVR (O : Type*) [CommRing O] extends IsDomain O, IsDiscreteValuationRing O
-
-/-- The quotient ring O/aO. -/
-abbrev QuotSpan (a : O) : Type _ := O ⧸ Ideal.span {a}
-
 /-- O is a discrete valuation ring of characteristic 0, finite and free over ℤ_ℓ, with finite
 quotients by nonzero ideals: the integer ring of a finite extension of ℚ_ℓ. -/
 class PadicIntegerRing (O : Type*) (ℓ : outParam ℕ) [Fact ℓ.Prime]
@@ -93,16 +89,6 @@ def mapRel (f : Γ →₀ Matrix n n O) : Γ →₀ Matrix n n O' := f.mapRange 
 /-- The linear relations of Z: the finitely supported matrix-valued f on Γ with Σ_γ f(γ)z(γ) = 0
 in O^n for all z in Z. -/
 def relationsOn : Set (Γ →₀ Matrix n n O) := {f : Γ →₀ Matrix n n O | ∀ z ∈ Z, relEval O f z = 0}
-
-/-- The length of S/(S ∩ T) as an A-module, for submodules S, T of M. -/
-def relLength : ℕ∞ := length A (S ⧸ T.submoduleOf S)
-
-lemma relLength_ker : relLength S f.ker = length A (S.map f) := by
-  rw [← f.range_domRestrict S]
-  exact (f.domRestrict S).quotKerEquivRange.length_eq
-
-lemma relLength_eq_length_map_mkQ : relLength S T = length A (S.map T.mkQ) := by
-  simp [← relLength_ker]
 
 lemma relLength_comap : relLength S (Submodule.comap f T') = relLength (S.map f) T' := by
   rw [← T'.ker_mkQ, ← f.ker_comp, relLength_ker, map_comp, relLength_ker]
@@ -239,9 +225,6 @@ lemma length_obeying_relationsOn_le [Nonempty n] [Module.Finite O Z] :
     _ = length O (Fin (finrank O φ.range) → B) := (b.constr O).length_eq.symm
     _ = finrank O φ.range * length O B := by simp
     _ ≤ finrank O Z * length O B := by grw [φ.range.finrank_le, finrank_linearMap_self]
-
-@[simp]
-lemma length_quot_span_eq_addVal : length O (QuotSpan a) = addVal O a := Ring.ord_eq_addVal a
 
 lemma addVal_prod (f : m → O) : addVal O (∏ i : m, f i) = ∑ i : m, addVal O (f i) := by
   induction (Finset.univ : Finset m) using Finset.cons_induction with

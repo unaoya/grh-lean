@@ -11,7 +11,7 @@ public import AutomorphicTheory.AutomorphicForm.Spaces.LiftTowerGrading
 The space `Y_k` has definite part `X_k` and a string indexed by the remaining basis vectors.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

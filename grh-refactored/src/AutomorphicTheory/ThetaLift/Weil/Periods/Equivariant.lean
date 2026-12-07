@@ -421,13 +421,6 @@ lemma IsEquivariant.eq_sourceFn {W : Y.besselGroup → ℂ} (hW : Y.IsEquivarian
   simpa only [h_levi, sourceFn, leviPart, besselUnipotentFactor] using
     hW.apply_eq_unipotentChar_mul_inclX hs r
 
-/-- The group `R(F_∞)` of real points of `R`. -/
-def besselReal : Subgroup (GInf E ε) := Y.besselGroup.comap (MonoidHom.inl (GInf E ε) (Gf E ι))
-
-/-- The group `R(F_∞)` of real points of `R` is closed. -/
-instance : IsClosed (Y.besselReal : Set (GInf E ε)) :=
-  (inferInstance : IsClosed (Y.besselGroup : Set (G E ε))).preimage (Continuous.prodMk_left 1)
-
 end UnitaryGroups.Grading
 namespace ThetaLift
 end ThetaLift

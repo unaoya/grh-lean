@@ -1,5 +1,7 @@
 module
 
+import MainProof.Data.FullMarkCovering
+import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
 public import MainProof.Data.CompositeLift
 import MainProof.Data.PrimeLosses
 public import MainProof.Data.TranslationIntegrality
@@ -44,6 +46,7 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import Representations.SchurModule.YoungDiagram.General.TruncatedDiagramCounts
+import AutomorphicTheory.ThetaLift.Divisibility.ExceptionalPrimes.MarkedDiagramScaling
 public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
@@ -109,6 +112,18 @@ private lemma sum_lastEntry_eq_sum_star_of_mem_mark {P : Parameters} {D : Admiss
   exact_mod_cast h
 
 
+/-- Every collision has positive exponent, so the collision exponent pays for them in all lifts. -/
+private lemma mul_collisionSum_le_collisionExponent {P : Parameters} {D : AdmissibleData P}
+    {p : ℕ} [Fact p.Prime] :
+    D.m * ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) ≤
+      D.collisionExponent p := by
+  have h_sum : ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) ≤
+      2 * D.f * D.a / p := by
+    simpa only [pow_one] using ThetaFunction.collisionSum_le_of_exponent_ge P.d p
+      (Nat.cast_nonneg D.a) D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) (o := 1)
+      (fun h ↦ (mem_positivePartnerExponents.1 h.1).1)
+  exact (mul_le_mul_of_nonneg_left h_sum (Nat.cast_nonneg D.m)).trans (Nat.le_ceil _)
+
 /-- At a small exceptional prime, a vector in the local source module has
 expanded-lift loss bounded by the full marked-prime loss minus the gain. -/
 theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleData P} {p : ℕ}
@@ -136,23 +151,20 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
   let := D.cyclotomicPlaceOrder
   let Λ := D.fullMark (p := p)
   have h_cover : NumberFields.IsConjugateCoveringImage Λ D.aPlaces (inducedPlace (p := p)) :=
-    Parameters.isConjugateCoveringImage_firstConjugateImage_of_class_one
-      (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) D.aPlaces
-      (fun _ ↦ by simp [aPlaces]) h_exc.chiK_eq_neg_one h_exc.odd_o₀
-      (D.m_even.two_dvd.trans h_exc.m_dvd_orderOf)
+    IsExceptional.isConjugateCoveringImage_fullMark (D := D) (p := p) h_exc
   let h_geometry := h_cover.toIsConjugateDisjointImage
-  simp only [localSourceModule, localSourceModuleAt, h_mem, h_exc, dite_true] at hφ
+  simp only [D.localSourceModule_eq_atExceptional h_mem h_exc, exceptionalSourceModule,
+    markedHeckeSourceModule_eq_listProduct] at hφ
   have hp_level := (NumberFields.prime_not_dvd_level_product_of_lt_cutoff
     D.levelPrime_prime D.N_prime h_small.1 (fun _ ↦ D.le_of_hasLogBound) D.le_of_hasLogBound).2.2
-  have h_above (l : Λ) : (p : NumberField.RingOfIntegers D.E) ∈ l.val.asIdeal :=
-    Parameters.natCast_mem_asIdeal_of_mem_image_inducedPlace (h_geometry.subset_image l.2)
-  have h_split (l : Λ) : l.val.IsSplit :=
-    FinPlace.isSplit_of_mem_of_star_notMem l.2 (h_geometry.star_notMem l.val l.2)
-  have h_sph (l : Λ) : maxCompactAt (D.X 0) l.val ≤ D.levelX 0 :=
-    maxCompactAt_le_of_prime_not_dvd_congruenceNorms
+  have h_local (l : Λ) : l.val.IsSplit ∧ maxCompactAt (D.X 0) l.val ≤ D.levelX 0 :=
+    h_geometry.isSplit_and_maxCompactAt_le
       (J := D.levelX 0) (u := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+      (fun τ _ ↦ p_mem_inducedPlace (p := p) τ)
       D.piM_mul_star D.piN_mul_star (fun ⟨_, _, hw, _⟩ ↦ hw)
-      hp_level (h_above l) le_rfl
+      hp_level le_rfl l.2
+  have h_split (l : Λ) := (h_local l).1
+  have h_sph (l : Λ) := (h_local l).2
   let Y : Module.End embValRing D.SourceForm :=
     scaledSplitHeckeAtLevelProduct (p := p) (algFormRep columns (D.lastEntry 0))
       (D.levelX 0) IsLevel.le Λ.attach.toList (fun l : Λ ↦ l.val) h_sph
@@ -178,17 +190,8 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
       rw [n_apply]
       exact (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k).trans_le
         (le_columnStageRank D.k D.t (j + 1))
-    calc
-      _ = (D.a : ℝ) * #(D.aPlaces ∩ placesInducing Λ) :=
-        sum_heightOneColumns_columnCountsAt D.k D.t D.gap D.a D.aPlaces (D.liftWeight 1)
-          h_rank (placesInducing Λ)
-      _ = _ := by
-        rw [← Nat.cast_sum]
-        have h_fibers := D.aPlaces.sum_scaledFiberCard (inducedPlace (p := p)) D.a Λ
-        rw [show D.aPlaces ∩ placesInducing Λ =
-          D.aPlaces.filter (fun τ ↦ inducedPlace (p := p) τ ∈ Λ) by
-            simp only [placesInducing, Finset.inter_filter, Finset.inter_univ]]
-        exact_mod_cast h_fibers.symm
+    exact sum_heightOneColumns_columnCountsAt_filterPreimage D.k D.t D.gap D.a
+      D.aPlaces (D.liftWeight 1) (inducedPlace (p := p)) Λ h_rank
   have h_moved_gauge (v : D.SourceForm) (hv : v ∈ D.IntegralSourceForm) :
       GaugeLe 1 (p ^ ∑ j ∈ range D.m, transferCost j) (chainMap ((Y ^ D.m) v)) := by
     have h := ThetaLift.gaugeLe_weightedChainSum_markedHeckeProduct_pow_of_neighbors
@@ -215,15 +218,6 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
       v hv.2
     simpa only [h_set, card_X, transferCost] using! h
   have h_ne : p ≠ P.d := ne_of_chiK_ne_zero (by simp [h_exc.1])
-  have h_sum : ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅
-      (fun e ↦ D.placeOfInt (-p ^ e)) ≤ 2 * D.f * D.a / p := by
-    simpa only [pow_one] using ThetaFunction.collisionSum_le_of_exponent_ge P.d p
-      (Nat.cast_nonneg D.a) D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) (o := 1)
-      (fun h ↦ (mem_positivePartnerExponents.1 h.1).1)
-  have h_collision_bound :
-      D.m * ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅
-        (fun e ↦ D.placeOfInt (-p ^ e)) ≤ D.collisionExponent p :=
-    (mul_le_mul_of_nonneg_left h_sum (Nat.cast_nonneg D.m)).trans (Nat.le_ceil _)
   refine (ThetaLift.gaugeLe_of_mem_markedSource
     (P := P) (s := D.towerExp) (p := p) (m := D.m) (k := D.k) (a := D.a)
     chainMap (M := D.IntegralSourceForm) (T := Y ^ D.m) (cut := D.collisionExponent p)
@@ -233,7 +227,7 @@ theorem gaugeLe_expandedChain_of_exceptional {P : Parameters} {D : AdmissibleDat
     (Parameters.collisionSum_eq_zero_of_inert_and_conjugate_cover
       D.a D.aPlaces Λ h_exc.1 h_cover.mem_or_star_mem) D.diagramWeightBounds_for_chainGauge h_moved_gauge
       (fun v hv ↦ gaugeLe_expandedChain_of_smallNonsplit hQ h_small h_support h_chain hv)
-    h_collision_bound φ hφ).rpow_mono ?_
+    (mul_collisionSum_le_collisionExponent (D := D)) φ hφ).rpow_mono ?_
   rw [D.exceptionalPrimeLoss_eq_of_inert h_exc.1 (inferInstance : PadicPlace p)]
   apply sub_le_sub_right
   apply add_le_add le_rfl

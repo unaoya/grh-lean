@@ -2,7 +2,7 @@ module
 
 public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixWeightsAndSubstitutions
 public import Foundations.LinearAlgebra.General.LinearAlgebra.WeightsAndPolynomials
-public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
+public import Representations.SchurModule.YoungDiagram.General.DiagramBoxCount
 
 /-!
 # Counting boxes in compatible Young diagrams
@@ -10,15 +10,13 @@ public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 For diagrams that fit two ranks, the sum of the retained row lengths is the number of boxes.
 -/
 
-open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open FormalSeries MatrixAlgebra ThetaFunction
 
 namespace MatrixAlgebra.FitsRanks
 end MatrixAlgebra.FitsRanks
 
 @[expose] public section
 
-
-open Exchange
 
 namespace DiscreteSeries
 

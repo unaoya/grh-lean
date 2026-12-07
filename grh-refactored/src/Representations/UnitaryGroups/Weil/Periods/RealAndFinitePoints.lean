@@ -1,7 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.Weil.Periods.BesselIntegral
-public import AutomorphicTheory.ThetaLift.Weil.Periods.Equivariant
+public import Representations.UnitaryGroups.Weil.Periods.RealBesselGroup
 
 /-!
 # Real and finite points of the Bessel group

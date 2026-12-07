@@ -54,8 +54,8 @@ Notions from other files:
 
 Source: undetermined. The products of forms arise from the congruence classes of the glued lattices.
 
-See `LowerBound.ComparisonOperators.GluingMaps` and
-`LowerBound.ComparisonOperators.FirstFactorBounds` for related work.
+See `KeyTheorems.ChainVolume.ComparisonOperators.GluingMaps` for gluing maps and
+`KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds` for first-factor bounds.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil Weil
@@ -173,7 +173,7 @@ not integral at the places of `ϖ² Q`. Consider two functions of `T`, supported
 `(ϖ γ⁻¹) T ≡ ϖ ι` modulo `ϖ²`, where `γ = L.point` and `L.reducedScaledInverse` is `ϖ γ⁻¹` modulo `ϖ²`. On
 its support each is the product over the twist places of the residue characters `O.tamePart` at the
 determinant of the rows `O.incl` of `T`. Then the extension of the first at `γ⁻¹ x` equals that of
-the second at `x`. Formerly `ThetaLift.Rows.DividedSplitting.liftFn_datum_point_inv_mul`. -/
+the second at `x`. -/
 lemma _root_.ThetaLift.Rows.DividedLattice.liftFn_datum_point_inv_mul
     (L : DividedLattice O) (x : n × r → 𝔸f E) :
     (O.levelModulus 2).liftFn
@@ -243,7 +243,7 @@ characters `O.charW`, `O.charV` of the two spaces, the Fock polynomial `O.fockPo
 conjugate vector, and the following function of `S` modulo `ϖ² Q`. It is `0` unless
 `(ϖ γ⁻¹) S ≡ ϖ • inclMatrix _ O.incl` modulo `ϖ²`, and it is then the product over the twist places,
 those of `Q`, of the residue characters `O.tamePart` at the determinant of the rows `O.incl` of
-`S`. Formerly `ThetaLift.Rows.DividedSplitting.normalizedDescent_classForm_mul`. -/
+`S`. -/
 lemma _root_.ThetaLift.Rows.DividedLattice.normalizedDescent_classForm_mul [WeilData E]
     (L : DividedLattice O) (v : WeylIndex n O.columnCount → ℂ) (g : G E O.signs) (h : Gf E n) :
     O.normalizedDescent (classForm O (h * L.point) v) g =

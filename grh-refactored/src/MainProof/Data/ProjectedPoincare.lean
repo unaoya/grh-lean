@@ -1,5 +1,7 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.GeneratorPlaces
 public import MainProof.Data.RowChain
 
 public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds
@@ -42,7 +44,6 @@ public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
@@ -70,7 +71,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import MainProof.Data.ColumnLiftData
 public import MainProof.Data.CompositeLift
 public import AutomorphicTheory.AutomorphicForm.Spaces.ProjectedPoincareNorm
@@ -109,7 +110,7 @@ open Seesaw in
 when it gives the identity for every tame character with admissible coefficients
 and an invariant glued tensor. -/
 def IsSeesawScale {P : Parameters} {D : AdmissibleData P}
-    (t : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ)
+    (t : (WeylIndex (D.X 0) D.liftColumnCounts → ℂ) →ₗ[ℂ] ℂ)
     (g : GInf D.E (D.signsY 0)) (scale : ℂˣ) : Prop :=
   SeesawScaleOfComposites (fun ϑ (φ : D.RamifiedSourceForm) ↦ lowerChain ϑ (D.poincareAt g t φ))
     (fun ϑ Ψ (φ : D.RamifiedSourceForm) ↦ compositeLift ϑ Ψ φ)

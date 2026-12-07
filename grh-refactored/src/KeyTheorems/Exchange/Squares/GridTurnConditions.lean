@@ -26,20 +26,25 @@ noncomputable def matchingCharacter {R : Type} [CommRing R] {ι : GridNode → T
     (c : GridCorner ι B T) (χ : GridNode × GridNode → MulChar R ℂ) : MulChar R ℂ :=
   (χ (c.low, c.fst) * χ (c.lowExt, c.snd))⁻¹
 
-variable {R : Type} [CommRing R] {ι : GridNode → Type} {B T : Type}
-    [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)] [Fintype T] [DecidableEq T]
-    (c : GridCorner ι B T)
+variable {ι : GridNode → Type} {B T : Type} (c : GridCorner ι B T)
 
-/-- The conditions for a corner to turn a path with preserved edges `w`. The group `G`
-acts at the nodes, and `χ` gives the determinant characters on the edges. -/
-structure IsTurn (G : Subgroup (GridNodeFamily R ι))
-    (χ : GridNode × GridNode → MulChar R ℂ) (w : Finset (GridNode × GridNode)) : Prop where
+/-- The sides of the corner are distinct from the preserved edges of the path. -/
+structure HasDisjointTurnEdges (w : Finset (GridNode × GridNode)) : Prop where
   /-- The two kept nodes differ. -/
   fst_ne_snd : c.fst ≠ c.snd
   /-- The removed nodes are not on the new edges. -/
   ne_low_and_ne_lowExt : ∀ q ∈ [c.fst, c.snd, c.high, c.highExt], q ≠ c.low ∧ q ≠ c.lowExt
   /-- The other edges avoid the removed nodes and do not end at the added ones. -/
   endpoints_notMem : ∀ e ∈ w, e.1 ∉ [c.low, c.lowExt] ∧ e.2 ∉ [c.low, c.lowExt, c.high, c.highExt]
+
+section TurnSides
+
+variable {R : Type} [CommRing R]
+    [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)] [Fintype T] [DecidableEq T]
+
+/-- The group actions, edge directions, and characters on the sides of a turn are compatible. -/
+structure HasCompatibleTurnSides (G : Subgroup (GridNodeFamily R ι))
+    (χ : GridNode × GridNode → MulChar R ℂ) : Prop where
   /-- One old edge is vertical, and the new edge at the same kept node is not. -/
   vertical : IsGridVerticalEdge c.low c.fst ∧ ¬IsGridVerticalEdge c.fst c.high ∨
     IsGridVerticalEdge c.lowExt c.snd ∧ ¬IsGridVerticalEdge c.snd c.highExt
@@ -53,24 +58,30 @@ structure IsTurn (G : Subgroup (GridNodeFamily R ι))
   /-- The node `V'` is inner: any element `k` may act there, through `k ⊕ 1` at `Ṽ'`. -/
   updateLow_spec (g : GridNodeFamily R ι) (hg : g ∈ G)
       (k : GL (ι c.low) R) :
-    let g' := c.updateLow g k;
-    g' ∈ G ∧ g' c.low = k ∧
-      g' c.lowExt = blockInlGL c.lowEquiv k ∧ ∀ q : GridNode, q ≠ c.low → q ≠ c.lowExt → g' q = g q
+    c.updateLow g k ∈ G ∧ c.updateLow g k c.low = k ∧
+      c.updateLow g k c.lowExt = blockInlGL c.lowEquiv k ∧
+      ∀ q : GridNode, q ≠ c.low → q ≠ c.lowExt → c.updateLow g k q = g q
 
-namespace IsTurn
+/-- A turn combines the path conditions with the group and character conditions at the corner. -/
+structure IsTurn (G : Subgroup (GridNodeFamily R ι))
+    (χ : GridNode × GridNode → MulChar R ℂ) (w : Finset (GridNode × GridNode)) : Prop
+    extends c.HasDisjointTurnEdges w, c.HasCompatibleTurnSides G χ
 
-variable {c} {G : Subgroup (GridNodeFamily R ι)} {χ : GridNode × GridNode → MulChar R ℂ}
-    {w : Finset (GridNode × GridNode)}
+end TurnSides
 
-lemma low_notMem (hc : c.IsTurn G χ w) : (c.low, c.fst) ∉ w := by grind [→ hc.endpoints_notMem]
+namespace HasDisjointTurnEdges
 
-lemma lowExt_notMem (hc : c.IsTurn G χ w) : (c.lowExt, c.snd) ∉ w := by grind [→ hc.endpoints_notMem]
+variable {c} {w : Finset (GridNode × GridNode)}
 
-lemma high_notMem (hc : c.IsTurn G χ w) : (c.fst, c.high) ∉ w := by grind [→ hc.endpoints_notMem]
+lemma low_notMem (hc : c.HasDisjointTurnEdges w) : (c.low, c.fst) ∉ w := by grind [→ hc.endpoints_notMem]
 
-lemma highExt_notMem (hc : c.IsTurn G χ w) : (c.snd, c.highExt) ∉ w := by
+lemma lowExt_notMem (hc : c.HasDisjointTurnEdges w) : (c.lowExt, c.snd) ∉ w := by grind [→ hc.endpoints_notMem]
+
+lemma high_notMem (hc : c.HasDisjointTurnEdges w) : (c.fst, c.high) ∉ w := by grind [→ hc.endpoints_notMem]
+
+lemma highExt_notMem (hc : c.HasDisjointTurnEdges w) : (c.snd, c.highExt) ∉ w := by
   grind [→ hc.endpoints_notMem]
 
-end IsTurn
+end HasDisjointTurnEdges
 
 end ThetaLift.GridCorner

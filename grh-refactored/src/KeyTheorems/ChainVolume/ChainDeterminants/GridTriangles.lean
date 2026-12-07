@@ -46,7 +46,7 @@ open Fintype
 
 /-- `card I + 1 + t ≤ 2 * halfGap` when the base rank is at most one block and
 the block with its extra line fits in the half-gap. -/
-private lemma card_add_block_le_two_mul_halfGap {I : Type} [Fintype I] {r t halfGap : ℕ}
+lemma card_add_block_le_two_mul_halfGap {I : Type} [Fintype I] {r t halfGap : ℕ}
     (number : I ≃ Fin r) (h_rank : r ≤ t) (h_gap : t + 1 ≤ halfGap) :
     card I + 1 + t ≤ 2 * halfGap := by
   rw [Fintype.card_congr number, Fintype.card_fin]
@@ -70,7 +70,7 @@ private lemma card_gridTriangle_le_mul_gap {I : Type} [Fintype I] {t gap j : ℕ
 
 /-- The two middle corners have equal rank. The top column has two additional
 blocks relative to the bottom column. -/
-private lemma gridSquare_middle_rank {I : Type} [Fintype I] (t : ℕ) (z : Bool) (n : ℕ) :
+lemma gridSquare_middle_rank {I : Type} [Fintype I] (t : ℕ) (z : Bool) (n : ℕ) :
     let low := GridNodeIndex I t z 0 n
     let middle := GridNodeIndex I t z 0 (n + 1)
     let high := GridNodeIndex I t z 0 (n + 1 + 1)
@@ -85,7 +85,7 @@ private lemma gridSquare_middle_rank {I : Type} [Fintype I] (t : ℕ) (z : Bool)
 /-- The two middle corners of a grid square satisfy the negative-sign
 and weight bounds required by the square identity. The bounds use the
 rank of the base, the block length and the weight gap. -/
-private lemma gridSquare_middle_bounds {I : Type} [Fintype I]
+lemma gridSquare_middle_bounds {I : Type} [Fintype I]
     {r k t gap : ℕ} (number : I ≃ Fin r) (z : Bool) (i n : ℕ)
     (h_rank : r + 6 ≤ t) (h_gap : card I + 1 + t ≤ gap) :
     let J := GridNodeIndex I t z 0 (n + 1)
@@ -102,7 +102,7 @@ private lemma gridSquare_middle_bounds {I : Type} [Fintype I]
 /-- The two diagonals of a grid square have the same rank and number of
 negative signs. Thus the middle-corner bounds apply also to the outer
 corners. -/
-private lemma gridSquare_outer_bounds {I : Type} [Fintype I]
+lemma gridSquare_outer_bounds {I : Type} [Fintype I]
     {r k t gap : ℕ} (number : I ≃ Fin r) (z : Bool) (i n : ℕ)
     (h_rank : r + 6 ≤ t) (h_gap : card I + 1 + t ≤ gap) :
     let lower := GridNodeIndex I t z 0 n
@@ -304,7 +304,7 @@ private lemma HasAbsUpToNormPower.squareLawFourierFactor_mul_div
   simpa only [mul_one, add_zero] using HasAbsUpToNormPower.mul_twistNorm h_gauss h_exchange
 
 /-- The squared norm of a square coefficient determines its stage quotient ratio and twist-norm exponent. -/
-private lemma CriticalPair.hasAbsUpToNormPower_of_quotient
+lemma CriticalPair.hasAbsUpToNormPower_of_quotient
     {E : Type} [Field E] [CMType E] [WeilData E]
     {allowed : Set (FinPlace E)} {pointUpper : ℕ} {weightUpper : ℝ} {level m i n : ℕ}
     (p : CriticalPair E allowed pointUpper weightUpper) (liftCharacter : ℕ → AutChar E)
@@ -348,7 +348,7 @@ open ThetaLift.Exchange
 
 /-- `iteratedNextDatum Ψ 0 = Ψ` and `iteratedNextDatum Ψ (n + 1) = nextDatum (iteratedNextDatum Ψ n)`
 extend a datum by one block in each index at every step. -/
-private def iteratedNextDatum {R S B : Type} [CommRing R] [DecidableEq R] [Fintype R]
+def iteratedNextDatum {R S B : Type} [CommRing R] [DecidableEq R] [Fintype R]
     [Fintype S] [DecidableEq S] [Fintype B] [DecidableEq B]
     (Ψ : Matrix (S ⊕ B) S R → ℂ) :
     ∀ n : ℕ, Matrix (BlockIndex S B (n + 1)) (BlockIndex S B n) R → ℂ :=
@@ -360,7 +360,7 @@ namespace ThetaLift.Exchange
 
 /-- `modLiftAdjoint S T a P Ψ e e' x = conjForm (modTransposedLift … (conjForm x))`
 transposes the theta lift on the conjugate types `star e'` and `star e`. -/
-private def modLiftAdjoint {E N N' : Type} [Field E] [CMType E] [WeilData E]
+def modLiftAdjoint {E N N' : Type} [Field E] [CMType E] [WeilData E]
     [Fintype N] [DecidableEq N] [Fintype N'] [DecidableEq N']
     {s : N → ℤˣ} {s' : N' → ℤˣ} (S : Space E N s) (T : Space E N' s')
     (a : ∀ (K : Type) [Fintype K], AutChar E) {M : Modulus E}
@@ -372,7 +372,7 @@ private def modLiftAdjoint {E N N' : Type} [Field E] [CMType E] [WeilData E]
 
 /-- Along an edge, `⟪Θ y, x⟫ = ⟪y, conjForm (Θᵗ (conjForm x))⟫`, where `Θᵗ` is the
 transposed lift between the conjugate types. -/
-private lemma IsEdgeFamily.inner_modLift_adjoint
+lemma IsEdgeFamily.inner_modLift_adjoint
     {E N N' I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype N] [DecidableEq N] [Fintype N'] [DecidableEq N']
     {s : N → ℤˣ} {s' : N' → ℤˣ}
@@ -415,7 +415,7 @@ private theorem IsEdgeFamily.exists_adjoint_finiteDatum
 /-- The two weighted inner products satisfy `left t = (conj (β t))⁻¹ * right t`,
 with `‖β t‖ ^ 2 = C' * lValueProd (M t).places (ν t) gap` for a common real constant `C'`.
 The four edge families give the square law. The far edge uses `nextDatum` of the near datum. -/
-private theorem exists_inner_modTransposedLift_eq_of_isEdgeFamily
+theorem exists_inner_modTransposedLift_eq_of_isEdgeFamily
     {E a n b I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype a] [DecidableEq a] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]
     {sA : a → ℤˣ} {sN : n → ℤˣ} {sAB : a ⊕ b → ℤˣ} {sNB : n ⊕ b → ℤˣ}
@@ -730,7 +730,7 @@ open ComplexInnerProductSpace in
 /-- Compute adjoint commutation from the six edge conditions and the modulus of
 the twisted family. The rank increment gives the exponent of the coefficient
 in the twist norm. -/
-private theorem exists_adjoint_comm_of_edges
+theorem exists_adjoint_comm_of_edges
     {E I a b : Type} [Field E] [CMType E] [WeilData E] [Fintype I]
     [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
     {sA : a → ℤˣ} {sN sAB : a ⊕ b → ℤˣ} {sNB : (a ⊕ b) ⊕ b → ℤˣ}

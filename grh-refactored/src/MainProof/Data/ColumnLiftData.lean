@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import MainProof.Data.LiftCharacters
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
 public import AutomorphicTheory.ThetaLift.EdgePairs.GluedVacuumTensors
@@ -41,7 +42,6 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothRe
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.SourceFormSpace
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts
@@ -69,11 +69,11 @@ section LiftKernelDefs
 
 variable {P : Parameters} {D : AdmissibleData P} (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : ℕ)
 
-/-- The column numbers `(columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))` and determinant exponents `D.lastEntry j` form a lift weight
+/-- The column numbers `D.liftColumnCounts` and determinant exponents `D.lastEntry j` form a lift weight
 (`IsLiftWeight`) from `X_j = D.X j` to `X_{j+1}` along the exponent ⌊n_{j+1} / 2⌋ - κ_{j+1}. That
 is, n_j < n_{j+1}, and no column has a height strictly between n_j and n_{j+1}. Also,
 `D.lastEntry j τ` is this exponent plus the number of columns of height n_j at `τ`. -/
-lemma isLiftWeight_columnCount (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+lemma isLiftWeight_columnCount (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) D.liftColumnCounts
     (fun τ : D.Φ ↦ (Fintype.card (D.X (j + 1)) / 2 : ℕ) - D.liftWeight (j + 1) τ)
       (D.lastEntry j) := by
   have h_rank : Fintype.card (D.X j) < Fintype.card (D.X (j + 1)) := by grind [card_X, columnStageRank_succ]
@@ -82,8 +82,7 @@ lemma isLiftWeight_columnCount (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) (c
   · simpa only [rankAt, card_X] using hu
   · have h_entry :
         D.lastEntry j τ = D.n (j + 1) / 2 - D.liftWeight (j + 1) τ +
-          (columnCountsAt D.k D.t D.gap (D.liftWeight 1)
-            (firstRowExcessAt D.aPlaces D.a)) τ (D.n j) :=
+          D.liftColumnCounts τ (D.n j) :=
       SchurModule.lastWeightEntryAt_eq_columnCountAt
         (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
         D.t_odd D.k_add_t_add_one_le_halfGap (firstRowExcessAt D.aPlaces D.a τ) (D.weight τ) j
@@ -119,7 +118,7 @@ scaled by π_M times the period `P.jetScale D.towerExp`, where π_M is the conju
 `D.piMBar` of K of norm `D.M`. -/
 @[simps! -isSimp ω]
 def liftKernel :
-    Kernel (D.X j) (D.X (j + 1)) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry j) (D.lastEntry (j + 1))
+    Kernel (D.X j) (D.X (j + 1)) D.liftColumnCounts (D.lastEntry j) (D.lastEntry (j + 1))
       (D.levelX j)
       (D.homX j).finitePart :=
   -- Both characters are twists of `chainChar ϑ (j + 1)`, whose weight is

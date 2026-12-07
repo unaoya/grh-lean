@@ -1,7 +1,8 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.WeightRepresentation
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
+public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalInstances
 
 /-!
 # Norm bound for Schur matrices and basic facts on the weight representations

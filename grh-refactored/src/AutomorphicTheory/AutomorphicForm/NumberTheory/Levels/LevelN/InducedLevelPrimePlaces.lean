@@ -2,7 +2,8 @@ module
 
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.LevelPrimePlaces
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.LevelGenerator
+public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 
 /-!

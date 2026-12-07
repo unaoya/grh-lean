@@ -1,6 +1,7 @@
 module
 
 public import AutomorphicTheory.ThetaLift.Grid.CornerMatrices
+public import KeyTheorems.Exchange.Squares.ColumnFourier
 public import KeyTheorems.Exchange.Squares.InvertibleCompletions
 
 /-!
@@ -32,7 +33,14 @@ variable {R : Type} [CommRing R] [Fintype R]
 matrices of `S` on the other edges of the grid. -/
 def columnFourier (ψ : AddChar R ℂ) (Ψ' : GridEdgeTuple R ι → ℂ)
     (S : GridEdgeTuple R ι) (v' : Matrix T B R) (y : Matrix (ι c.fst ⊕ B) (ι c.low) R) : ℂ :=
-  ∑ v : Matrix B T R, ψ (v' * v).trace * Ψ' (c.oldTuple S y v)
+  Exchange.lineColumnFourier ψ (fun y v ↦ Ψ' (c.oldTuple S y v)) v' y
+
+/-- Evaluate the transform by summing over the columns of the line. -/
+lemma columnFourier_apply (ψ : AddChar R ℂ) (Ψ' : GridEdgeTuple R ι → ℂ)
+    (S : GridEdgeTuple R ι) (v' : Matrix T B R) (y : Matrix (ι c.fst ⊕ B) (ι c.low) R) :
+    c.columnFourier ψ Ψ' S v' y =
+      ∑ v : Matrix B T R, ψ (v' * v).trace * Ψ' (c.oldTuple S y v) :=
+  Exchange.lineColumnFourier_apply ψ (fun y v ↦ Ψ' (c.oldTuple S y v)) v' y
 
 variable [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)]
 

@@ -1,7 +1,10 @@
 module
 
+public import KeyTheorems.ChainVolume.AuxiliaryForms.SpaceReindexing
 public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurnKernels
 public import KeyTheorems.ChainVolume.AuxiliaryForms.GridLevelFactors
+public import KeyTheorems.Exchange.Squares.TwistNormLaw
+public import AutomorphicTheory.Weil.DualPair.TwistLevelModulus
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.ChosenPlaceResidues
 
 /-!
@@ -78,32 +81,6 @@ private theorem exists_transfersGridPeriods_of_turn
 
 end ThetaLift
 
-namespace UnitaryGroups.Space
-
-variable {E n m : Type} [Field E] [CMType E]
-  [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
-  {s : n → ℤˣ} {t : m → ℤˣ}
-
-/-- `T.IsReindexOf S e` means that `e` identifies the signs and `T` is the
-reindexing of `S` along `e`. -/
-structure IsReindexOf (T : Space E m t) (S : Space E n s) (e : n ≃ m) : Prop where
-  /-- The signs of the two spaces agree under the index equivalence. -/
-  signs_comp_symm : s ∘ e.symm = t
-  /-- The target space is the source space with its indices relabelled. -/
-  eq_reindex : T = S.reindex e signs_comp_symm
-
-/-- `T.IsReindexOf S e` is equivalent to the existence of a sign identification
-with `T = S.reindex e he`. -/
-lemma isReindexOf_iff {T : Space E m t} {S : Space E n s} {e : n ≃ m} :
-    T.IsReindexOf S e ↔ ∃ he : s ∘ e.symm = t, T = S.reindex e he :=
-  ⟨fun h ↦ ⟨h.signs_comp_symm, h.eq_reindex⟩, fun ⟨he, hT⟩ ↦ ⟨he, hT⟩⟩
-
-/-- `S.reindex e he` is a reindexing of `S` along `e`. -/
-lemma isReindexOf_reindex (S : Space E n s) (e : n ≃ m) (he : s ∘ e.symm = t) :
-    (S.reindex e he).IsReindexOf S e :=
-  ⟨he, rfl⟩
-
-end UnitaryGroups.Space
 
 namespace ThetaLift
 
@@ -150,6 +127,125 @@ private lemma IsEdgeFamily.comp
   rcases h with ⟨hk, hl, γ, γ', ψ, hγ, hγ', hP⟩
   exact ⟨hk, hl, γ, γ', fun x ↦ ψ (f x), fun x ↦ hγ (f x), fun x ↦ hγ' (f x), hP⟩
 
+/-- The ranks and signs of a numbered square satisfy the dimension, signature and parity
+conditions for its two composite lifts. -/
+private lemma numberedSquareBounds
+    {I : Type} [Fintype I] [DecidableEq I] {m t r baseRank a b : ℕ}
+    (number : I ≃ Fin r) (z : Bool) (ht : 0 < t) (hb : b < m)
+    {sgn : ∀ i j, GridNodeIndex I t z i j → ℤˣ}
+    (h_card : ∀ i j, card (GridNodeIndex I t z i j) =
+      baseRank + z.toNat + i * (t + z.toNat) + j * (t - z.toNat))
+    (h_neg : ∀ i j, negCount (sgn i j) = (m - j + z.toNat) / 2)
+    (h_baseRank : m ≤ baseRank) :
+    card (GridNodeIndex I t z (a + 1) (b + 1)) = card (GridNodeIndex I t z a b) + 2 * t ∧
+    negCount (Sum.elim (sgn a (b + 1)) (sgn (a + 1) b)) =
+      negCount (sgn (a + 1) (b + 1)) + negCount (sgn a b) ∧
+    2 * negCount (Sum.elim (sgn a (b + 1)) (sgn (a + 1) b)) + 2 ≤
+      card (GridNodeIndex I t z a (b + 1) ⊕ GridNodeIndex I t z (a + 1) b) ∧
+    2 ∣ card (GridNodeIndex I t z a (b + 1) ⊕ GridNodeIndex I t z (a + 1) b) := by
+  obtain ⟨h_rank, h_signs⟩ :=
+    gridSquare_rank_eq_and_negCount_eq (a := a) (b := b) (t := t) z ht h_card h_neg
+  refine ⟨h_rank, h_signs, ?_, ?_⟩
+  · rw [MatrixAlgebra.Exchange.negCount_sumElim, h_neg, h_neg, Fintype.card_sum, h_card, h_card]
+    have hz : z.toNat ≤ 1 := by cases z <;> decide
+    omega
+  · rw [← Fintype.card_congr (gridSquareEquivAt number t z a b), Fintype.card_sum, h_rank]
+    exact ⟨card (GridNodeIndex I t z a b) + t, by omega⟩
+
+section NumberedSquare
+
+variable {E I A : Type} [Field E] [CMType E] [WeilData E]
+  [Fintype I] [DecidableEq I] [Fintype A] [Nonempty A]
+  {levelModulus m t baseRank halfGap depth r a b : ℕ} [NeZero depth] {z : Bool}
+
+
+/-- The two composite lifts of a numbered square satisfy the square law with the
+stage norm ratio. The rank and signature conditions follow from the grid indices. -/
+private theorem exists_numberedSquareLaw
+    (number : I ≃ Fin r) {sgn : ∀ i j, GridNodeIndex I t z i j → ℤˣ}
+    (V : ∀ i j, Space E (GridNodeIndex I t z i j) (sgn i j))
+    (κ : ∀ i j, Bool → GInf E (sgn i j) → ℂ)
+    (chosen : A → FinPlace E)
+    (apart : ∀ ϑ : MFoldTwist E levelModulus m, IsConjApart (Sum.elim chosen (Subtype.val : ϑ.Q → FinPlace E)))
+    {χ₀ χ : AutChar E} {weight : NumberField.InfinitePlace E → ℕ}
+    {ω : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (B : ℝ) (h₀ : χ₀.HasWeight (fun v ↦ -(liftWeightAt (weight v) halfGap 0 : ℤ)) 1)
+    (h_level : HasWeightZeroAndPowerTameSupport χ ω (Set.range chosen) {(a + 1 + (b + 1) : ℤ)})
+    (ht : 0 < t) (h_half : t ≤ halfGap) (ha : a < m) (hb : b < m)
+    (h_weight : ∀ i ≤ m, ∀ v, (liftWeightAt (weight v) halfGap i : ℝ) ≤ 2 * B)
+    (h_card : ∀ i j, card (GridNodeIndex I t z i j) = baseRank + z.toNat + i * (t + z.toNat) + j * (t - z.toNat))
+    (h_neg : ∀ i j, negCount (sgn i j) = (m - j + z.toNat) / 2)
+    (h_baseRank : m ≤ baseRank)
+    (h_card₁ : card (GridNodeIndex I t z a (b + 1)) ≤ 2 * halfGap) (h_card₂ : card (GridNodeIndex I t z (a + 1) b) ≤ 2 * halfGap)
+    {Φ₁ : MvPolynomial (NumberField.InfinitePlace E × GridNodeIndex I t z (a + 1) (b + 1) × GridNodeIndex I t z a (b + 1)) ℂ}
+    {Φ₂ : MvPolynomial (NumberField.InfinitePlace E × GridNodeIndex I t z (a + 1) (b + 1) × GridNodeIndex I t z (a + 1) b) ℂ}
+    {Φ₁' : MvPolynomial (NumberField.InfinitePlace E × GridNodeIndex I t z a (b + 1) × GridNodeIndex I t z a b) ℂ}
+    {Φ₂' : MvPolynomial (NumberField.InfinitePlace E × GridNodeIndex I t z (a + 1) b × GridNodeIndex I t z a b) ℂ}
+    (h₂ : IsEdgeFamily (fun (ϑ : MFoldTwist E levelModulus m) (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar (!z) b (card n))
+      (κ (a + 1) b) (κ (a + 1) (b + 1)) false Φ₂)
+    (h₁ : IsEdgeFamily (fun (ϑ : MFoldTwist E levelModulus m) (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z a (card n))
+      (κ a (b + 1)) (κ (a + 1) (b + 1)) true Φ₁)
+    (h₂' : IsEdgeFamily (fun (ϑ : MFoldTwist E levelModulus m) (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z a (card n))
+      (κ a b) (κ (a + 1) b) true Φ₂')
+    (h₁' : IsEdgeFamily (fun (ϑ : MFoldTwist E levelModulus m) (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar (!z) b (card n))
+      (κ a b) (κ a (b + 1)) false Φ₁') :
+    ∃ (C : ℂ) (c : MFoldTwist E levelModulus m → ℂˣ),
+      HasAbsUpToSomeNormPower (fun ϑ : MFoldTwist E levelModulus m ↦ ϑ.normQ) (fun ϑ ↦ c ϑ)
+        (if z then turnRatio χ₀ χ (2 * halfGap) (Set.range chosen) t b a
+          else turnRatio χ₀ χ (2 * halfGap) (Set.range chosen) t a b) ∧
+      ∀ (ϑ : MFoldTwist E levelModulus m) (f : (V a (b + 1)).Form (κ a (b + 1) true))
+        (l : (V (a + 1) b).Form (κ (a + 1) b true) →ₗ[ℂ] ℂ),
+        SquareLaw
+          (gridEdgeResidueCharacter (twistLevelModulus chosen ϑ.Q (apart ϑ) depth)
+              (gridLiftTamePart ω ϑ.tamePart) (columnEdge z a b) *
+            gridEdgeResidueCharacter (twistLevelModulus chosen ϑ.Q (apart ϑ) depth)
+              (gridLiftTamePart ω ϑ.tamePart) (rowEdge z a b))⁻¹
+          (gridSquareEquivAt number t z a b) (C / c ϑ)
+          (fun x : Matrix (GridNodeIndex I t z (a + 1) (b + 1)) (GridNodeIndex I t z a (b + 1) ⊕ GridNodeIndex I t z (a + 1) b)
+              (twistLevelModulus chosen ϑ.Q (apart ϑ) depth).ResidueRing ↦
+            l (modTransposedLift (V (a + 1) b) (V (a + 1) (b + 1))
+              (fun (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar (!z) b (card n))
+              Φ₂ (Pi.single x.toCols₂ 1) (κ (a + 1) (b + 1) true) (κ (a + 1) b true)
+              (modLift (V a (b + 1)) (V (a + 1) (b + 1))
+                (fun (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z a (card n))
+                Φ₁ (Pi.single x.toCols₁ 1) (κ a (b + 1) true) (κ (a + 1) (b + 1) true) f)))
+          (fun y : Matrix (GridNodeIndex I t z a (b + 1) ⊕ GridNodeIndex I t z (a + 1) b) (GridNodeIndex I t z a b)
+              (twistLevelModulus chosen ϑ.Q (apart ϑ) depth).ResidueRing ↦
+            l (modLift (V a b) (V (a + 1) b)
+              (fun (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z a (card n))
+              Φ₂' (Pi.single y.toRows₂ 1) (κ a b true) (κ (a + 1) b true)
+              (modTransposedLift (V a b) (V a (b + 1))
+                (fun (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar (!z) b (card n))
+                Φ₁' (Pi.single y.toRows₁ 1) (κ a (b + 1) true) (κ a b true) f))) := by
+  obtain ⟨h_rank, h_signs, h_few_neg, h_even⟩ :=
+    numberedSquareBounds (a := a) (b := b) number z ht hb h_card h_neg h_baseRank
+  let p := gridSquareTwistedStage z ha hb
+  let q := gridSquareUntwistedStage z ha hb
+  have h_support : HasWeightZeroAndPowerTameSupport χ ω (Set.range chosen) {((p : ℕ) + (q : ℕ) : ℤ)} := by
+    have h_stages : ((p : ℕ) + (q : ℕ) : ℤ) = (a + 1 + (b + 1) : ℤ) :=
+      gridSquare_stageSum z ha hb
+    rw [h_stages]
+    exact h_level
+  obtain ⟨C, c, hc, h_square⟩ :=
+    Exchange.exists_squareLaw_hasAbsUpToNormPower_of_isEdgeFamily (e := depth)
+      (V a b) (V (a + 1) (b + 1)) (V a (b + 1)) (V (a + 1) b)
+      p q chosen apart B h₀ h_support ht h_half
+      (h_weight _ p.property.2) (h_weight _ q.property.2) (gridSquareEquivAt number t z a b)
+      h_signs h_rank h_few_neg h_card₁ h_card₂
+      (fun (ϑ : MFoldTwist E levelModulus m) (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z a (card n))
+      (fun (ϑ : MFoldTwist E levelModulus m) (n : Type) [Fintype n] ↦ gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar (!z) b (card n))
+      h₂ h₁ h₂' h₁' (by
+        intro ϑ r₁ r₂ _ _ h_sum
+        exact gridSquare_liftChar_mul_eq_rankTwist χ₀ χ (2 * halfGap) ϑ z ha hb h_even
+          (h_sum.trans Fintype.card_sum.symm))
+  refine ⟨C, c, ?_, fun ϑ f l ↦ ?_⟩
+  · simpa only [p, q, gridSquare_normRatio] using hc
+  · rw [gridSquare_residueCharacter (twistLevelModulus chosen ϑ.Q (apart ϑ) depth) ω ϑ.tamePart z ha hb]
+    exact h_square ϑ f l
+
+end NumberedSquare
+
+
 /-- The square law and the reversal of the line give the transfer across a
 diagonal square, with the norm of the transfer scalar controlled by the turn ratio. -/
 private theorem exists_transfersGridPeriods_at_numberedDiagonal
@@ -182,8 +278,7 @@ private theorem exists_transfersGridPeriods_at_numberedDiagonal
       ((V false i i).sum (signedSpace E fun _ : Unit ↦ (-1) ^ i)) (diagonal i))
     (hκ : ∀ i ≤ m, IsConjKernelPair (κ false i i)) :
     let Θ := MFoldTwist E levelModulus m
-    let levels (ϑ : Θ) := LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (apart ϑ)
-    let M (ϑ : Θ) := (levels ϑ).levelModulus depth
+    let M (ϑ : Θ) := twistLevelModulus chosen ϑ.Q (apart ϑ) depth
     let a (ϑ : Θ) (z : Bool) (i : ℕ) (n : Type) [Fintype n] :=
       gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z i (card n)
     ∀ (level : ∀ ϑ z, Subgroup (GL (GridNodeIndex I t z 0 m) (M ϑ).ResidueRing))
@@ -216,25 +311,21 @@ private theorem exists_transfersGridPeriods_at_numberedDiagonal
         TransfersGridPeriods admissible period Prod.fst (TwoGridPath.downPath q) (TwoGridPath.rightPath q)
           (fun ϑ ↦ vectorCountBound (M ϑ).ResidueRing (2 * finalRank)) c
           (fun Ψ ϑ ↦ diagonalTurnDatum corner σ (χM ϑ) (ψ ϑ) (Ψ ϑ)) := by
-  intro Θ levels M a level pDown pRight h_down h_right down right χM corner σ ψ admissible period ratio
+  intro Θ M a level pDown pRight h_down h_right down right χM corner σ ψ admissible period ratio
   let hm_sign := h_matching.signs_comp_symm
   let hm_space := h_matching.eq_reindex
   let ι (p : GridNode) := GridNodeIndex I t p.1 p.2.1 p.2.2
-  let (ϑ : Θ) : Nonempty (levels ϑ).ChosenIndex := inferInstanceAs (Nonempty A)
+  let (ϑ : Θ) : Nonempty (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (apart ϑ)).ChosenIndex :=
+    inferInstanceAs (Nonempty A)
   have h_rank : card I = r := (card_congr number).trans (Fintype.card_fin r)
   have h_card (i j : ℕ) : card (GridNodeIndex I t false i j) = r + i * t + j * t := by
     simp only [card_gridNodeIndex, h_rank, Bool.toNat_false, Nat.add_zero, Nat.sub_zero]
-  have h_few_neg : 2 * negCount (Sum.elim (sgn false j (j + 1)) (sgn false (j + 1) j)) + 2 ≤
-      card (ι (false, j, j + 1) ⊕ ι (false, j + 1, j)) := by
-    simp only [negCount_sumElim, h_neg, ι, card_sum, h_card]
-    omega
-  obtain ⟨κ₀, c, hc, h_law⟩ := exists_squareLaw_grid_hasAbsUpToNormPower
-    (z := false) (baseRank := r) (finalRank := finalRank) (a := j) (b := j) (halfGap := halfGap)
-    (e := depth) (V false) (κ false) chosen apart B h₀ h_level ht h_half hj hj
-    h_weight
-    (fun i j ↦ by simpa only [Bool.toNat_false, Nat.add_zero, Nat.sub_zero] using h_card i j)
-    (fun i j ↦ by simpa only [Bool.toNat_false, Nat.add_zero] using h_neg i j)
-    h_few_neg h_card_le h_finalRank σ
+  obtain ⟨κ₀, c, hc, h_law⟩ := exists_numberedSquareLaw (z := false) (a := j) (b := j)
+    (depth := depth) number (V false) (κ false) chosen apart B h₀ h_level ht h_half hj hj h_weight
+    (fun i k ↦ by simpa only [Bool.toNat_false, Nat.add_zero, Nat.sub_zero] using h_card i k)
+    (fun i k ↦ by simpa only [Bool.toNat_false, Nat.add_zero] using h_neg i k) h_baseRank
+    ((h_card_le j (j + 1) hj.le hj).trans (Nat.mul_le_mul_left 2 h_finalRank))
+    ((h_card_le (j + 1) j hj hj.le).trans (Nat.mul_le_mul_left 2 h_finalRank))
     (h_down false (j + 1) j hj hj) (h_right false j (j + 1) hj hj)
     (h_right false j j hj hj.le) (h_down false j j hj.le hj)
   let ε : ℤˣ := (-1) ^ (j + 1)
@@ -275,45 +366,56 @@ private theorem exists_transfersGridPeriods_at_numberedDiagonal
   let row (Ψ : Family) (p : Test) (x : Triple) :=
     corner.rowPeriodSum edges hk p.1 (rowWeight x p) (left x) (rightForm x)
       (fun X f ↦ down x.1 false (j + 1) j X.toCols₂ (right x.1 false j (j + 1) X.toCols₁ f)) (Ψ x.1)
-  have h_columnEdges : corner.oldEdges edges = (TwoGridPath.downPath q).edges :=
-    (TwoGridPath.edges_downPath q).symm
-  have h_rowEdges : corner.newEdges edges = (TwoGridPath.rightPath q).edges :=
-    (TwoGridPath.edges_rightPath q).symm
   have h_odd_at (i : ℕ) : Odd (card (ι (false, i, i))) := by
     rw [h_card i i, add_assoc]
     exact h_odd.add_even (Even.add_self (i * t))
+  have h_diagonalChar (ϑ : Θ) (i : ℕ) (z : Bool) :
+      a ϑ z j (ι (true, i, i)) =
+        a ϑ z j (ι (false, i, i)) * WeilData.upsilonU1 ^ z.toNat :=
+    gridLiftChar_card_sum_unit_of_odd χ₀ χ (2 * halfGap) ϑ.toTameChar z j
+      (diagonal i) (h_odd_at i)
+  have h_matchingChar (ϑ : Θ) (z : Bool) :
+      a ϑ z j (ι (true, j, j + 1)) = a ϑ z j (ι (false, j + 1, j)) :=
+    congrArg (gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z j) (card_congr (matching j).symm)
   refine TransfersGridPeriods.of_column_row_comparison
     (admissible := admissible) (period := period) (twist := Prod.fst)
     (c := c) (line := c_line) κ₀ column row ?_ ?_ ?_
   · intro Ψ' Ξ h_column
     exact diagonalLinePeriod_proportional_of_columnPeriod
       (V false j j) (V true j j) (V false (j + 1) j) (V true j (j + 1))
-      (fun _ ↦ (-1) ^ j) (diagonal j) (h_diagonal j hj.le).signs_comp_symm (h_diagonal j hj.le).eq_reindex (h_odd_at j)
-      (matching j) hm_sign hm_space χ₀ χ (2 * halfGap) j (fun x : Triple ↦ x.1.toTameChar)
+      (fun _ ↦ (-1) ^ j) (diagonal j) (h_diagonal j hj.le).signs_comp_symm (h_diagonal j hj.le).eq_reindex
+      (matching j) hm_sign hm_space (fun x : Triple ↦ a x.1 false j)
+      (fun x ↦ by simpa only [Bool.toNat_false, pow_zero, mul_one] using h_diagonalChar x.1 j false)
+      (fun x ↦ h_matchingChar x.1 false)
       (fun x ↦ M x.1) (fun x ↦ L x.1)
       (fun x ↦ gridTuplesOn (M x.1).ResidueRing ι (TwoGridPath.downPath q).edges)
       (fun x ↦ Ψ' x.1) Ξ (fun _ S ↦ S (columnEdge true j j))
-      (fun x S ↦ down x.1 false j j (corner.oldMatrix S).toRows₁ (left x S)) rightForm
+      (fun x S ↦ down x.1 false j j (S (columnEdge false j j)) (left x S)) rightForm
       (IsEdgeFamily.comp (h_right false j j hj hj.le) Prod.fst)
       (IsEdgeFamily.comp (h_down true j j hj.le hj) Prod.fst) (fun z p ↦ by
-        simpa only [column, GridCorner.columnPeriodSum_def, h_columnEdges]
-          using! h_column (z, p))
+        refine (h_column (z, p)).imp fun β hβ x ↦ ?_
+        exact (GridCorner.columnPeriodSum_eq_sum_downPath (ι := ι) q matching diagonal
+          hk z (columnWeight x (z, p)) (left x) (rightForm x)
+          (fun Y f ↦ down x.1 false j j Y f) (fun Y f ↦ right x.1 false j j Y f) (Ψ' x.1)).symm.trans (hβ x))
   · intro Ψ Ξ h_path p
-    have h_span : row Ψ p ∈ ℂ ∙ Ξ := by
-      simpa only [row, GridCorner.rowPeriodSum_def, h_rowEdges] using!
-        rowPeriod_mem_span_of_diagonalLinePeriod
-          (V false (j + 1) j) (V true j (j + 1)) (V false (j + 1) (j + 1)) (V true (j + 1) (j + 1))
-          (fun _ ↦ ε) (matching j) hm_sign hm_space
-          (diagonal (j + 1)) (h_diagonal (j + 1) hj).signs_comp_symm (h_diagonal (j + 1) hj).eq_reindex (h_odd_at (j + 1))
-          χ₀ χ (2 * halfGap) j (fun x : Triple ↦ x.1.toTameChar)
-          (fun x ↦ M x.1) (fun x ↦ (M x.1).flipScalar ^ (j + 1))
-          (fun x ↦ gridTuplesOn (M x.1).ResidueRing ι (TwoGridPath.rightPath q).edges)
-          (fun x ↦ Ψ x.1) Ξ (fun _ S ↦ S (rowEdge true j (j + 1)))
-          rightForm (fun x S ↦ right x.1 false j (j + 1) (corner.newMatrix S).toCols₁ (left x S))
-          p.1 (flip p.2) (IsEdgeFamily.comp (h_right true j (j + 1) hj hj) Prod.fst)
-          (IsEdgeFamily.comp (h_down false (j + 1) j hj hj) Prod.fst) h_path
-    obtain ⟨β, hβ⟩ := Submodule.mem_span_singleton.1 h_span
-    exact ⟨β, fun x ↦ (congrFun hβ x).symm⟩
+    obtain ⟨β, hβ⟩ := Submodule.mem_span_singleton.1 (rowPeriod_mem_span_of_diagonalLinePeriod
+        (V false (j + 1) j) (V true j (j + 1)) (V false (j + 1) (j + 1)) (V true (j + 1) (j + 1))
+        (fun _ ↦ ε) (matching j) hm_sign hm_space
+        (diagonal (j + 1)) (h_diagonal (j + 1) hj).signs_comp_symm (h_diagonal (j + 1) hj).eq_reindex
+        (fun x : Triple ↦ a x.1 true j)
+        (fun x ↦ by simpa only [Bool.toNat_true, pow_one] using h_diagonalChar x.1 (j + 1) true)
+        (fun x ↦ h_matchingChar x.1 true)
+        (fun x ↦ M x.1) (fun x ↦ (M x.1).flipScalar ^ (j + 1))
+        (fun x ↦ gridTuplesOn (M x.1).ResidueRing ι (TwoGridPath.rightPath q).edges)
+        (fun x ↦ Ψ x.1) Ξ (fun _ S ↦ S (rowEdge true j (j + 1)))
+        rightForm (fun x S ↦ right x.1 false j (j + 1) (S (rowEdge false j (j + 1))) (left x S))
+        p.1 (flip p.2) (IsEdgeFamily.comp (h_right true j (j + 1) hj hj) Prod.fst)
+        (IsEdgeFamily.comp (h_down false (j + 1) j hj hj) Prod.fst) h_path)
+    refine ⟨β, fun x ↦ ?_⟩
+    exact (GridCorner.rowPeriodSum_eq_sum_rightPath (ι := ι) q matching diagonal
+      hk p.1 (rowWeight x p) (left x) (rightForm x)
+      (fun X f ↦ right x.1 false j (j + 1) X f) (fun X f ↦ down x.1 false (j + 1) j X f) (Ψ x.1)).trans
+        ((congrFun hβ x).symm)
   · intro N Ψ' hΨ'
     have h_matched (ϑ : Θ) := GridCorner.isGridPathDatum_turned_atDiagonal (ι := ι) hj (M ϑ)
       (gridLiftTamePart ω ϑ.tamePart) (level ϑ) matching diagonal q σ (ψ ϑ)
@@ -368,8 +470,7 @@ private theorem exists_transfersGridPeriods_along_numberedTurns
     (h_baseRank : m ≤ baseRank)
     (h_card_le : ∀ z i j, i ≤ m → j ≤ m → card (GridNodeIndex I t z i j) ≤ 2 * finalRank)
     (h_finalRank : finalRank ≤ halfGap) :
-    let levels (ϑ : Θ) := LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (apart ϑ)
-    let M (ϑ : Θ) := (levels ϑ).levelModulus depth
+    let M (ϑ : Θ) := twistLevelModulus chosen ϑ.Q (apart ϑ) depth
     let tame (ϑ : Θ) := gridLiftTamePart ω ϑ.tamePart
     let char (ϑ : Θ) (z : Bool) (i : ℕ) (n : Type) [Fintype n] :=
       liftChar χ₀ χ (2 * halfGap) (bif z then ϑ.pow (i + 1) else ClassField.TameChar.one) (i + 1) *
@@ -411,7 +512,7 @@ private theorem exists_transfersGridPeriods_along_numberedTurns
         (∏ s ∈ range m ×ˢ range m, ratio s.1 s.2) ∧
       TransfersGridPeriods admissible period Prod.fst (.first m) (.last m) (bound ^ m ^ 2)
         c (applyGridPathTurns turn (m ^ 2) (.first m)) := by
-  intro levels M tame char level diagonal pDown pRight h_down h_right down right P corner ε ψ bound h_bound
+  intro M tame char level diagonal pDown pRight h_down h_right down right P corner ε ψ bound h_bound
     admissible period ratio h_diag turn
   refine exists_transfersGridPeriods_first_last_of_modulusNormPowers
     (admissible := admissible) (period := period) (twist := Prod.fst) (k := bound)
@@ -427,31 +528,22 @@ private theorem exists_transfersGridPeriods_along_numberedTurns
     (fun _ _ _ _ _ h hΨ ↦ hΨ.mono h) h_bound ?_ h_diag hi hj
   intro z a b hab hb
   have ha := hab.trans hb
-  have h_few_neg :
-      2 * negCount (Sum.elim (sgn z a (b + 1)) (sgn z (a + 1) b)) + 2 ≤
-        card (GridNodeIndex I t z a (b + 1) ⊕ GridNodeIndex I t z (a + 1) b) := by
-    rw [MatrixAlgebra.Exchange.negCount_sumElim, h_neg z a (b + 1), h_neg z (a + 1) b,
-      Fintype.card_sum, h_card z a (b + 1), h_card z (a + 1) b]
-    have hz : z.toNat ≤ 1 := by cases z <;> decide
-    omega
-  let σ := gridSquareEquivAt number t z a b
-  obtain ⟨C, c, hc, h_law⟩ := exists_squareLaw_grid_hasAbsUpToNormPower
-    (e := depth) (V z) (κ z) chosen apart B h₀
-    (h_level.mono_powers (Set.singleton_subset_iff.2 ⟨a, b, hab, hb, rfl⟩))
-    ht h_half ha hb h_weight
-    (h_card z) (h_neg z) h_few_neg (h_card_le z) h_finalRank
-    σ
-    (h_down z (a + 1) b (Nat.succ_le_of_lt ha) hb) (h_right z a (b + 1) ha (Nat.succ_le_of_lt hb))
+  have h_support : HasWeightZeroAndPowerTameSupport χ ω (Set.range chosen) {(a + 1 + (b + 1) : ℤ)} :=
+    h_level.mono_powers (Set.singleton_subset_iff.2 ⟨a, b, hab, hb, rfl⟩)
+  obtain ⟨C, c, hc, h_law⟩ := exists_numberedSquareLaw (depth := depth) number (V z) (κ z)
+    chosen apart B h₀ h_support ht h_half ha hb h_weight (h_card z) (h_neg z) h_baseRank
+    ((h_card_le z a (b + 1) ha.le hb).trans (Nat.mul_le_mul_left 2 h_finalRank))
+    ((h_card_le z (a + 1) b ha hb.le).trans (Nat.mul_le_mul_left 2 h_finalRank))
+    (h_down z (a + 1) b ha hb) (h_right z a (b + 1) ha hb)
     (h_right z a b ha hb.le) (h_down z a b ha.le hb)
   refine ⟨c, hc, fun Γ q r hΓ ↦ ?_⟩
   refine transfersPeriods_off_diagonal (ι := fun p ↦ GridNodeIndex I t p.1 p.2.1 p.2.2)
     (m := m) (a := a) (b := b) (z := z) (s := sgn) M tame level diagonal V
-    (fun z i j ↦ κ z i j true) down right P hab hb σ C c ?_ Γ q r hΓ
+    (fun z i j ↦ κ z i j true) down right P hab hb (gridSquareEquivAt number t z a b) C c ?_ Γ q r hΓ
   intro ϑ f l
   have h_one : (1 : ClassField.Twist E levelModulus).toTameChar = ClassField.TameChar.one := rfl
-  simpa only [M, tame, down, right, char, h_one, GridCorner.matchingCharacter, GridCorner.offDiagonal,
-    columnEdge, rowEdge] using
-    h_law ϑ f l
+  simpa only [M, tame, down, right, char, h_one, gridLiftChar, Bool.not_not,
+    GridCorner.matchingCharacter, GridCorner.offDiagonal, columnEdge, rowEdge] using h_law ϑ f l
 
 end NumberedTurn
 
@@ -486,8 +578,7 @@ theorem exists_transfersGridPeriods_along_numberedTurns_of_diagonalSpaces
       ((V false i i).sum (signedSpace E fun _ : Unit ↦ (-1) ^ i)) (diagonal i))
     (hκ : ∀ i ≤ m, IsConjKernelPair (κ false i i)) :
     let Θ := MFoldTwist E levelModulus m
-    let levels (ϑ : Θ) := LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (apart ϑ)
-    let M (ϑ : Θ) := (levels ϑ).levelModulus depth
+    let M (ϑ : Θ) := twistLevelModulus chosen ϑ.Q (apart ϑ) depth
     let tame (ϑ : Θ) := gridLiftTamePart ω ϑ.tamePart
     let char (ϑ : Θ) (z : Bool) (i : ℕ) (n : Type) [Fintype n] :=
       gridLiftChar χ₀ χ (2 * halfGap) ϑ.toTameChar z i (card n)
@@ -523,10 +614,19 @@ theorem exists_transfersGridPeriods_along_numberedTurns_of_diagonalSpaces
         (∏ s ∈ range m ×ˢ range m, ratio s.1 s.2) ∧
       TransfersGridPeriods admissible period Prod.fst (.first m) (.last m) (bound ^ m ^ 2)
         c (applyGridPathTurns turn (m ^ 2) (.first m)) := by
-  intro Θ levels M tame char level pDown pRight h_down h_right down right P corner ε ψ bound
+  intro Θ M tame char level pDown pRight h_down h_right down right P corner ε ψ bound
     admissible period ratio turn
-  let (ϑ : Θ) : Nonempty (levels ϑ).ChosenIndex := inferInstanceAs (Nonempty A)
+  let (ϑ : Θ) : Nonempty (LevelPlaces.ofFamilyAndFinset chosen ϑ.Q (apart ϑ)).ChosenIndex :=
+    inferInstanceAs (Nonempty A)
   have h_rank : card I = r := (card_congr number).trans (Fintype.card_fin r)
+  have h_diagonalTurn (j : ℕ) (hj : j < m) :=
+    exists_transfersGridPeriods_at_numberedDiagonal (finalRank := finalRank) (depth := depth)
+      number V κ chosen apart B h₀
+      (h_level.mono_powers (Set.singleton_subset_iff.2 ⟨j, j, le_rfl, hj, rfl⟩))
+      ht h_half hj h_weight
+      (fun i k ↦ by simpa only [Bool.toNat_false, Nat.add_zero] using h_neg false i k)
+      h_baseRank h_odd (h_card_le false) h_finalRank matching diagonal (h_matching j) h_diagonal hκ
+      level pDown pRight h_down h_right
   exact exists_transfersGridPeriods_along_numberedTurns
     (baseRank := r) (finalRank := finalRank) (depth := depth)
     number V κ chosen apart B h₀
@@ -537,13 +637,7 @@ theorem exists_transfersGridPeriods_along_numberedTurns_of_diagonalSpaces
     h_neg h_baseRank h_card_le
     h_finalRank
     level (fun _ j ↦ Exchange.blockInlGL (diagonal j)) pDown pRight h_down h_right
-    P corner ε ψ bound (fun _ ↦ pow_pos Fintype.card_pos _) fun j hj ↦
-      exists_transfersGridPeriods_at_numberedDiagonal (finalRank := finalRank) (depth := depth)
-        number V κ chosen apart B h₀
-        (h_level.mono_powers (Set.singleton_subset_iff.2 ⟨j, j, le_rfl, hj, rfl⟩))
-        ht h_half hj h_weight
-        (fun i j ↦ by simpa only [Bool.toNat_false, Nat.add_zero] using h_neg false i j)
-        h_baseRank h_odd (h_card_le false) h_finalRank matching diagonal (h_matching j) h_diagonal hκ level pDown pRight h_down h_right
+    P corner ε ψ bound (fun _ ↦ pow_pos Fintype.card_pos _) h_diagonalTurn
 
 end ThetaLift
 

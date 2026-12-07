@@ -1,6 +1,6 @@
 module
 
-public import AutomorphicTheory.Weil.ArithmeticData
+public import NumberTheory.ClassField.SplittingCharacters.WeilArithmeticData
 
 /-!
 # Weil data with a root of unity

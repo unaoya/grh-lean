@@ -28,11 +28,11 @@ intertwining identities, and a bound for the original datum at the neighboring l
 * `ThetaLift.gaugeLe_weightedChainSum_endPow_of_step` uses the transfer at each stage to
   bound the weighted chain on the image of a power of the source endomorphism.
 
-The standard application is in `UpperBound.Divisibility.LocalDivisibility`.
+The standard application is in `MainProof.UpperBound.ProjectedPoincareMinorCoordinates`.
 
 ## Relation to the literature
 
-See `UpperBound.Divisibility.LevelPrime.ValuationAtLevel` for related work.
+See `AutomorphicTheory.ThetaLift.Divisibility.LevelPrime.ValuationAtLevel` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil

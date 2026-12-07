@@ -33,6 +33,18 @@ noncomputable abbrev regularMainPairLift (ϑ : ClassField.TameChar D.E (D.M * D.
     (p := a.val) (n := ClassField.RankOneIndex a.val.z) a.prop.hasLiftRank
     ϑ (D.levelPlaces ϑ) (a.val.mul_tamePart_eq_one_off_levelPlaces ϑ) (D.piMBar : ℂ)
 
+/-- The projection denominator and main-pair pairing bounds for the standard
+lifts at a given stage, tame character, and p-adic embedding. -/
+abbrev HasRegularProjectionAndPairingBoundsAt
+    (ϑ : ClassField.TameChar D.E (D.M * D.N)) (j : D.LiftIndex) (ι : PrimePadicIso) : Prop :=
+  ThetaLift.Selmer.HasProjectionAndPairingBounds ι.iso
+    (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).range
+    (fun a : {p : D.CriticalPair // p.IsMainPair j} ↦
+      a.val.lValueData a.prop.hasLiftRank ϑ)
+    (D.regularMainPairLift ϑ j)
+    (D.regularProjectionLogBound ι.prime)
+    (D.mainPairProjectionPairingLogBound ι.prime)
+
 /-- The first level prime exceeds `(2 * k) ^ 2` when `k ≤ 2 * D.n D.m`. -/
 lemma two_mul_rank_sq_lt_firstLevelPrime {k : ℕ} (hk : k ≤ 2 * D.n D.m) :
     (2 * k) ^ 2 < D.levelPrime 0 := by

@@ -3,6 +3,7 @@ module
 public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfer
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.LocalFormTypes
 public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.HeckeDegrees
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.ProfiniteRing
 

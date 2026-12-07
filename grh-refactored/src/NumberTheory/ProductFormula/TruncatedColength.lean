@@ -15,7 +15,7 @@ Adjoining scalar identity columns measures the image modulo that scalar.
 Source: new. Definitions and estimates set up for this proof.
 -/
 
-open MatrixAlgebra NumberFields Selmer
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 

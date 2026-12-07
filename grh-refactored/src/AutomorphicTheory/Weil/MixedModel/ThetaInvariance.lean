@@ -1,7 +1,6 @@
 module
 
 public import AutomorphicTheory.Weil.MixedModel.ZeroTerm
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 
 /-!
 # Mixed model of the Weil representation: Levi intertwining and invariance of θ

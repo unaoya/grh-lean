@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.ChainVolume.ComparisonOperators.ArchimedeanLogBounds
 public import AutomorphicTheory.ThetaLift.Chains.VolumeReciprocal
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRatios
 
@@ -73,9 +74,11 @@ lemma normalizedLiftVolumeReciprocal_one_ne_zero
     (pow_ne_zero _ (pow_ne_zero _ (prod_ne_zero_iff.2 fun i _ ↦ h_main i)))
 
 
-/-- The archimedean comparison allowance for the specified places, steps and height. -/
+/-- The archimedean comparison allowance for the specified places, steps and height.
+One carrier allowance bounds the carrier contribution, another bounds the squared gluing
+scale, and the third bounds the remaining gluing and frame terms together. -/
 noncomputable abbrev comparisonOperatorArchLogBound
     (infinitePlaces steps : ℕ) (height logHeight : ℝ) : ℝ :=
-  3 * ((infinitePlaces : ℝ) * steps * height * logHeight ^ 2)
+  3 * carrierArchLogBound infinitePlaces steps height logHeight
 
 end ThetaLift

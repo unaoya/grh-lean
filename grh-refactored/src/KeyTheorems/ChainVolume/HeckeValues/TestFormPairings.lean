@@ -238,7 +238,8 @@ private theorem pointForm_mem_integralForm {p : ℕ} [Fact p.Prime] {E r n : Typ
   let k : stdLevel E n := pointLift hY e
   unfold pointForm classForm
   intro g
-  refine (weylGauge_deltaForm_le (x := h * (k : Gf E n)) LevelPlaces.isOfFinOrder_level_char).trans ?_
+  refine (weylGauge_deltaForm_le (χ := O.levelChar) (κ := O.columnCount) (e := O.detExp)
+    (x := h * (k : Gf E n)) (v := v) (g := g) LevelPlaces.isOfFinOrder_level_char).trans ?_
   rwa [weylGauge_mul_of_mem_integralAbove h (stdLevel_le_localLevel k.2)]
 
 section ClassSum
@@ -325,8 +326,8 @@ private theorem smul_apply_pairLiftClassSum
     dot_mulVec_eq_sum_sum, -norm_pow]
   congr! 6
   rename_i h i hi j hj
-  rw [h_pair h j]
-  ring!
+  rw [h_pair h j, apply_eq_evalForm]
+  ring
 
 /-- Three successive weighted class sums turn a factorized kernel pairing
 into the product of the three normalized squared lift norms. -/
@@ -452,6 +453,7 @@ private theorem inner_pointForm_kernelForm_of_common_chosenPlaces
           Y₂.kernelForm g h₂ i₂ * Y₃.kernelForm g h₃ i₃ * Y₁.kernelForm g h₁ i₁) := by
   classical
   intro u lift X Y₁ Y₂ Y₃ x₀ c h_pol h_char g h₁ h₂ h₃ i₁ i₂ i₃
+  -- The three auxiliary rows are empty, and the twist places lie outside the chosen set.
   have h_deg₁ : Y₁.rowLength = 0 := funext fun τ ↦ by simp [Y₁, lift, hq₁.1 τ]
   have h_deg₂ : Y₂.rowLength = 0 := funext fun τ ↦ by simp [Y₂, lift, hq₂.1 τ]
   have h_deg₃ : Y₃.rowLength = 0 := funext fun τ ↦ by simp [Y₃, lift, hq₃.1 τ]
@@ -563,6 +565,7 @@ private theorem isTestForm_flatPairLiftClassSum_pointForm
             ((den : ℂ) * gramForm 1 ((den : ℂ) • (vacuum • Y.pairLift) h₁)) • F h₁)) := by
   classical
   intro u L L₀ X Y h_order h_lift x₀ c h_fix h₂ h₃ F
+  -- At a twist place only the main twist contributes to the tame character.
   have h_twist_univ : (Finset.univ : Finset L₀.TwistIndex) = ∅ := by
     let _ : IsEmpty L₀.TwistIndex := ⟨nofun⟩
     exact Finset.univ_eq_empty
@@ -819,6 +822,7 @@ private theorem monomialPointClassSum_isTestForm_of_common_chosenPlaces
   obtain ⟨_, h_fix⟩ := integralWeylCoefficients_spec X (.trans .inl .inl) hα
   have h_unit : u.normQ = 1 := by simp [u, ClassField.TameChar.normQ]
   have hp₀ : p.Coprime u.normQ := h_unit.symm ▸ Nat.coprime_one_right p
+  -- Trivial stabilizers on the subfamily give a common denominator for the class weights.
   have h_free {n : Type} [Fintype n] [DecidableEq n] (hn : Fintype.card n ≤ rank)
       (g : Gf (P.E s) n) :
       classAut stdRatPoints (levelOf (n := n) chosen ⊥) g = ⊥ := by
@@ -835,6 +839,7 @@ private theorem monomialPointClassSum_isTestForm_of_common_chosenPlaces
     omega
   have h_source (g : Gf (P.E s) Unit) : classAut stdRatPoints (levelOf (n := Unit) chosen ⊥) g = ⊥ :=
     h_free h_unit_rank g
+  -- The level ideal contains the twist norm times the chosen-place factor.
   have h_mod (ψ : ClassField.TameChar (P.E s) levelModulus)
       (h_sep : IsConjApart (Sum.elim chosen (Subtype.val : ψ.Q → FinPlace (P.E s)))) :
       ((ψ.normQ * M : ℕ) : 𝓞 (P.E s)) ∈ ((LevelPlaces.ofFamilyAndFinset chosen ψ.Q h_sep).levelModulus 1).ideal := by
@@ -852,6 +857,7 @@ private theorem monomialPointClassSum_isTestForm_of_common_chosenPlaces
       H ψ (LevelPlaces.ofFamilyAndFinset chosen ψ.Q h_sep) _ scaleGenerator M hM (h_mod ψ h_sep) v hprime h_source
   have h_last_rank : Fintype.card (Fin (2 * mainPair.z - 20)) ≤ rank := by simpa using h_last
   have h_four_rank : Fintype.card (Fin 4) ≤ rank := by simpa using h_four
+  -- Apply the class-sum test-form criterion in the order of the three auxiliary blocks.
   refine flatPairLiftClassSum_isTestForm φ₂ groupOrder den₂ ϑ.normQ
     (funext fun τ ↦ by simp [Y₂, lift, hq₂.1 τ]) hp
     (h_order h_four_rank levelOf_le_stdLevel) (h_lift hq₂ ϑ h_apart hp) fun h₂ ↦ ?_
@@ -1218,6 +1224,35 @@ private lemma sharpnessVacuumScale_ne_zero_and_norm_map_le
 
 end ThetaFunction
 
+namespace ThetaLift
+
+/-- The class-count factor for an empty-row block. At modulus zero the level factor is one,
+preserving the convention in the logarithmic bound. -/
+noncomputable def emptyRowClassCountFactor (P : Parameters) (s G rank : ℕ) : ℝ :=
+  let f := Core.numInfPlaces (P.E s)
+  let c : ℕ := 1 + 2 * (6 * (P.q₁ s * P.d) * (f * rank) ^ 2) ^ 3
+  (c : ℝ) ^ (4 * f * rank ^ 2) * ((max 1 G : ℕ) : ℝ) ^ (2 * f * rank ^ 2)
+
+/-- The logarithmic form of the class-count factor. -/
+lemma emptyRowClassCountFactor_eq_exp (P : Parameters) (s G rank : ℕ) :
+    emptyRowClassCountFactor P s G rank =
+      exp ((4 * Core.numInfPlaces (P.E s) * rank ^ 2 : ℕ) *
+        log (1 + 2 * (6 * (P.q₁ s * P.d) * (Core.numInfPlaces (P.E s) * rank) ^ 2) ^ 3 : ℕ) +
+        (2 * Core.numInfPlaces (P.E s) * rank ^ 2 : ℕ) * log G) := by
+  have h_basis : (0 : ℝ) <
+      ((1 + 2 * (6 * (P.q₁ s * P.d) * (Core.numInfPlaces (P.E s) * rank) ^ 2) ^ 3 : ℕ) : ℝ) := by
+    positivity
+  have h_level : (0 : ℝ) < ((max 1 G : ℕ) : ℝ) :=
+    Nat.cast_pos.2 (lt_of_lt_of_le Nat.one_pos (le_max_left 1 G))
+  have h_log : log ((max 1 G : ℕ) : ℝ) = log G := by
+    cases G with
+    | zero => norm_num
+    | succ G => rw [max_eq_right (Nat.succ_le_succ (Nat.zero_le G))]
+  rw [emptyRowClassCountFactor, ← h_log, exp_add]
+  simp only [exp_nat_mul, exp_log h_basis, exp_log h_level]
+
+end ThetaLift
+
 namespace ClassField.CriticalPair
 
 open NumberField in
@@ -1240,13 +1275,14 @@ private lemma norm_map_flatIntegralAlgebraicPartAtLevel_le
     let C := card (n × Unit → (X.descentPair.levelModulus 1).ResidueRing) *
       exp (P.vacuumConjugateExponent s (card n) + card (P.Φ s × n × Unit) * log 4)
     let f := Core.numInfPlaces (P.E s)
-    let c : ℕ := 1 + 2 * (6 * (P.q₁ s * P.d) * (f * r) ^ 2) ^ 3
-    let size := exp ((4 * f * r ^ 2 : ℕ) * log c + (2 * f * r ^ 2 : ℕ) * log G)
     let multiplier := log order + 8 * f * q.z * log M
     ‖σ (q.integralAlgebraicPartAtLevel hq.hasLiftRank ψ places h_unram
         generator M (Core.numInfPlaces (P.E s)) order)‖ ≤
-      exp multiplier * (size * (size * C) ^ 2) := by
-  intro ψ h_unram X C f c size multiplier
+      exp multiplier * (ThetaLift.emptyRowClassCountFactor P s G r *
+        (ThetaLift.emptyRowClassCountFactor P s G r * C) ^ 2) := by
+  intro ψ h_unram X C f multiplier
+  let size := ThetaLift.emptyRowClassCountFactor P s G r
+  let c : ℕ := 1 + 2 * (6 * (P.q₁ s * P.d) * (f * r) ^ 2) ^ 3
   have h_rank_one : card Unit ≤ r := by
     rw [Fintype.card_unit]
     have h_card := hq.hasLiftRank.1
@@ -1254,8 +1290,10 @@ private lemma norm_map_flatIntegralAlgebraicPartAtLevel_le
     omega
   have h_count {m : Type} [Fintype m] [DecidableEq m] {K : Subgroup (Gf (P.E s) m)}
       (hm : card m ≤ r) (hK : principalLevel m (G : 𝓞 (P.E s)) ≤ K) :
-      Nat.card (StdClasses K) ≤ size :=
-    Space.card_stdClasses_le_exp_add_log_of_shortBasis P.conductor_mem_differentIdeal G r hm hK
+      Nat.card (StdClasses K) ≤ size := by
+    dsimp only [size]
+    rw [ThetaLift.emptyRowClassCountFactor_eq_exp]
+    exact Space.card_stdClasses_le_exp_add_log_of_shortBasis P.conductor_mem_differentIdeal G r hm hK
       (B₀ := (4 * f * r ^ 2 : ℕ) * log c) (B₁ := (2 * f * r ^ 2 : ℕ)) le_rfl le_rfl
   have hK : Nat.card (StdClasses X.chosenLevel) ≤ size :=
     h_count h_rank_one (principalLevel_le_levelOf fun i ↦ h_level (.inl i))
@@ -1312,8 +1350,7 @@ noncomputable def emptyRowConjugateNormBound
   let f := Core.numInfPlaces (P.E s)
   let multiplier := log (NumberFields.residueLinearGroupOrder chosen ambientRank) +
     8 * f * (m / 2 : ℕ) * log M
-  let shortBasis : ℕ := 1 + 2 * (6 * (P.q₁ s * P.d) * (f * rank) ^ 2) ^ 3
-  let classSize := exp ((4 * f * rank ^ 2 : ℕ) * log shortBasis + (2 * f * rank ^ 2 : ℕ) * log G)
+  let classSize := emptyRowClassCountFactor P s G rank
   let residueBound := (∏ i, ((chosen i).q : ℝ)) ^ m *
     exp (P.vacuumConjugateExponent s m + (Fintype.card (P.Φ s) * m : ℕ) * log 4)
   exp multiplier * (classSize * (classSize * residueBound) ^ 2)
@@ -1360,6 +1397,7 @@ private theorem testCoefficientGeometricMeanAtLevel_spec
       mean ^ card Γ = ∏ χ, part₃ χ * part₁ χ := by
   classical
   intro u level unram f order part part₁ part₃ mean t c₀ vacuumBound emptyRowBound
+  -- Every integral algebraic part is nonzero at the untwisted character.
   have h_genC : (generator : ℂ) ≠ 0 := by simp [h_generator]
   have h_unram (pair : ClassField.CriticalPair (P.E s) allowed pointUpper weightUpper)
       (ψ : TameChar (P.E s) levelModulus) (w : FinPlace (P.E s))
@@ -1370,6 +1408,7 @@ private theorem testCoefficientGeometricMeanAtLevel_spec
       part q H ≠ 0 :=
     ClassField.CriticalPair.integralAlgebraicPartAtLevel_ne_zero H chosen h_apart (h_unram q)
       (generator : ℂ) (q.liftNormalization_ne_zero (s := s) h_genC (card m)) h_chosen u M f order
+  -- For conjugate bounds the untwisted residue order is the product over the chosen places.
   let : IsEmpty (level u).TwistIndex := ⟨nofun⟩
   have h_G_mem (i : (level u).ChosenIndex ⊕ (level u).TwistIndex) :
       (↑G : 𝓞 (P.E s)) ∈ ((level u).placeAt i).asIdeal := by
@@ -1392,6 +1431,7 @@ private theorem testCoefficientGeometricMeanAtLevel_spec
       (ClassField.CriticalPair.norm_map_flatIntegralAlgebraicPartAtLevel_le
         (levelModulus := levelModulus) H (level u) h_chosen.symm.subset (generator : ℂ)
         M order G rank hm h_G_mem σ)
+  -- Combine the vacuum bound and the three block bounds by taking the geometric mean.
   have h_four' : card (Fin 4) ≤ rank := (Fintype.card_fin 4).le.trans h_four
   obtain ⟨ht_ne, ht_bound⟩ :=
     ThetaFunction.sharpnessVacuumScale_ne_zero_and_norm_map_le (M := M) (h := h) degree y hy
@@ -1478,11 +1518,13 @@ theorem mainPairTestCoefficientAtLevel_spec
   let ν : P.Φ s × Unit →₀ ℕ := Finsupp.equivFunOnFinite.symm fun x ↦ degree x.1
   let t := sharpnessVacuumScale P s M h degree y
   have h_genC : (scaleGenerator : ℂ) ≠ 0 := hlevel.coe_ne_zero
+  -- The vacuum and the three empty-row blocks give a nonzero coefficient and its conjugate bound.
   have h₁ := emptyRowPairAtLastBlock_spec hAllowed h_bound h_last h_lastPoint
   have h₃ := emptyRowPair_spec hAllowed h_bound (Fin 4) (by simp)
     (by simpa only [Fintype.card_fin] using h_fourPoint) (by simp)
   have hq₁ (χ : tameChars hAllowed.toFinset) : (q₁ χ).HasEmptyRow (Fin (2 * mainPair.z - 20)) := (h₁ χ).2
   have hq₃ (χ : tameChars hAllowed.toFinset) : (q₃ χ).HasEmptyRow (Fin 4) := (h₃ χ).2
+  -- The level frame supplies the depth bound used for the local Taylor coefficient.
   have h_depth := (ThetaFunction.sharpnessVacuumScale_spec_of_levelFrame
     scaleGenerator hlevel weight ν h_frame h_degree h_couplings y hy).2.2
   have h_generator : scaleGenerator ≠ 0 := NumberFields.ne_zero_of_mul_star_eq_natCast hlevel.1
@@ -1501,6 +1543,7 @@ theorem mainPairTestCoefficientAtLevel_spec
   have hc₀ : c₀ = t * A * mean := rfl
   rw [hc₀]
   refine ⟨hc_ne, fun σ ↦ by simpa only [Fintype.card_fin] using hc_bound σ, ?_⟩
+  -- At a prime coprime to the twist, read off the Taylor coefficient at the common level.
   intro p _ _ ϑ hp X
   let θ := ϑ.toTameChar
   let Y₂ := ClassField.CriticalPair.lValueData hq₂.hasLiftRank θ (level θ) (unram q₂ θ)
@@ -1539,6 +1582,7 @@ theorem mainPairTestCoefficientAtLevel_spec
     ((level θ).levelModulus 1 false) χ₀ degree α x₀ hα (V ^ 12) (V ^ (2 * mainPair.z - 20 + 8))
     jetBase t A (part q₂ hq₂.hasLiftRank θ) (q₂.ratio θ) ht_ne h_ratio
     (ClassField.CriticalPair.ratio_ne_zero q₂ θ hAllowed 1) h_coeff ?_
+  -- Realize each character term by a monomial test form with the same kernel pairing.
   intro ψ₁ ψ₃
   let ψ := ψ₃ * ψ₁
   let Y₁ := ClassField.CriticalPair.lValueData (hq₁ ψ₁).hasLiftRank u (level u) (unram (q₁ ψ₁) u)
@@ -1552,16 +1596,9 @@ theorem mainPairTestCoefficientAtLevel_spec
     h_main (hq₁ ψ₁) hq₂ (hq₃ ψ₃) θ chosen h_chosen.symm.subset (h_apart θ) (h_apart u)
     h_ramified (fun i ↦ ϑ.tamePart_ne_one _ i.2) h_large subfamily h_inj h_card h_q h_rankSize
     h_ambient h_lastRank h_fourRank scaleGenerator M (NeZero.ne M) h_M_mem hp x₀ α hα (χ₀ / ψ.1.1) h_char
-  let test : X.descentPair.FormV := Ξ
-  have h_pairing (g : Gf (P.E s) Unit) :
-      inner ℂ test (X.kernelForm g) * (stdClassSum X.chosenLevel 1 ^ 3 * V ^ (2 * mainPair.z - 20 + 8)) =
-        (∏ τ, (degree τ).factorial : ℕ) / α.prod (fun _ n ↦ (n.factorial : ℂ)) *
-          part₁ ψ₁ * part₃ ψ₃ * part q₂ hq₂.hasLiftRank θ *
-          modKernel (stdSpace (P.E s) Unit) (stdSpace (P.E s) (Fin 12)) 1 (χ₀ / ψ.1.1)
-            ((level θ).levelModulus 1 false) (Pi.single x₀ 1) (MvPolynomial.monomial α 1) (1, g) 1 :=
-    h_pair g
-  refine ⟨test, h_test, fun g ↦ ?_⟩
-  rw [h_pairing g, modKernel_div_apply, mul_assoc (_ / _), mul_comm (part₁ ψ₁)]
+  refine ⟨Ξ, h_test, fun g ↦ ?_⟩
+  rw [h_pair g, modKernel_div_apply, mul_assoc (_ / _), mul_comm (part₁ ψ₁)]
+  rfl
 
 end ThetaLift
 

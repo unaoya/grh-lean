@@ -24,7 +24,6 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharact
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import MainProof.Data.LiftRanks
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftTowerGrading
 public import AutomorphicTheory.AutomorphicForm.General.GluedLevel
 

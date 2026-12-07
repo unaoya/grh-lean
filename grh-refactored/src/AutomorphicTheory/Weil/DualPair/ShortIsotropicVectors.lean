@@ -2,7 +2,6 @@ module
 
 public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import AutomorphicTheory.Weil.DualPair.Defs
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 
 /-!
 # Short isotropic vectors and means of theta functionals over isotropic subspaces

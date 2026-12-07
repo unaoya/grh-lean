@@ -1,5 +1,6 @@
 module
 
+public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalPeterssonPairings
 public import KeyTheorems.ChainVolume.Chain.Moduli
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.StackedDeterminant
@@ -16,7 +17,6 @@ public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaLift.Chains.LiftLawsModuloN
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
@@ -51,6 +51,8 @@ public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.ApartLevelPlaces
 public import NumberTheory.NumberFields.General.NumberTheory.LevelGeneratorPlaces
 public import KeyTheorems.ChainVolume.AuxiliaryForms.GridLevelFactors
+public import KeyTheorems.ChainVolume.GridPaths.PathData
+import all KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalPeterssonPairings
 
 /-!
 # Diagonal periods of the first columns
@@ -85,91 +87,6 @@ open Exchange
 
 noncomputable section
 
-namespace UnitaryGroups.Space
-
-/-- The finite adelic action on forms is smooth, since each form has an open level. -/
-private lemma isSmoothRep_formRep {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    {s : n → ℤˣ} (V : Space E n s) (e : GInf E s → ℂ) : IsSmoothRep (V.formRep e) :=
-  ⟨fun y ↦ by
-    obtain ⟨K, hK⟩ := y.2.exists_level
-    filter_upwards [K.mem_nhds_one] with k hk using Subtype.ext (funext (hK k hk))⟩
-
-open Function Matrix in
-/-- Simultaneous right translation by `u` and its block inclusion preserves the
-period integral of two forms along the inclusion with an added line. -/
-lemma integral_blockRestriction_mul_formRep
-    {E n n' : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {s : n → ℤˣ} {t : n' → ℤˣ} (V : Space E n s) (W : Space E n' t)
-    (ε : ℤˣ) (σ : n ⊕ Unit ≃ n') (hs : Sum.elim s (fun _ : Unit ↦ ε) ∘ σ.symm = t)
-    (hW : W = (V.sum (signedSpace E fun _ : Unit ↦ ε)).reindex σ hs)
-    (a : Gf E Unit) (g : GInf E t) (u : Gf E n)
-    {e : GInf E s → ℂ} {f : GInf E t → ℂ} (y : V.Form e) (φ : W.Form f) :
-    (∫ x, (V.formRep e u y).1 x *
-      (W.formRep f (U.block σ (u, 1)) φ).1
-        (G.reindex σ hs (G.sum (x, 1, a)) * (g, 1)) ∂V.quotMeasure) =
-    ∫ x, y.1 x * φ.1 (G.reindex σ hs (G.sum (x, 1, a)) * (g, 1)) ∂V.quotMeasure := by
-  let ι (x : G E s) : G E t := .reindex σ hs (.sum (x, 1, a))
-  let F (x : G E s) : ℂ := y.1 x * φ.1 (ι x * (g, 1))
-  have h_rat : V.Γ.FixesLeft F := fun γ hγ x ↦ by
-    let γ' : G E t := .reindex σ hs (.sum (γ, 1))
-    have hγ' : γ' ∈ W.Γ := by
-      rw [hW]
-      simp_all [γ', mem_Gamma_iff_range, Space.reindex, Space.sum, ← map_inv,
-        reindex_equiv σ, -coe_units_inv, -RingHom.mem_range, Matrix.fromBlocks_multiply]
-    have h_mul : ι (γ * x) = γ' * ι x := by simp [ι, γ', ← map_mul]
-    simp only [F, h_mul, mul_assoc, y.2.rat_mul _ hγ, φ.2.rat_mul _ hγ']
-  have h_cont : Continuous F := y.2.continuous.mul (φ.2.continuous.comp (by fun_prop))
-  have h_mul (x) : ι (x * (1, u)) = ι x * (1, U.block σ (u, 1)) := by
-    refine Prod.ext ?_ ?_
-    · simp [ι, Prod.mul_def]
-      rfl
-    · refine .trans ?_ ((U.block σ).map_mul (x.2, a) (u, 1))
-      simp
-      rfl
-  refine Eq.trans ?_ (integral_comp_mul_right (1, u) h_rat h_cont).1
-  apply MeasureTheory.integral_congr_ae
-  filter_upwards with x
-  refine (congrArg₂ (· * ·) (Space.formRep_apply u y x)
-    (Space.formRep_apply (U.block σ (u, 1)) φ (ι x * (g, 1)))).trans ?_
-  simp only [F, h_mul]
-  simp [Prod.mul_def]
-
-/-- Reverse the inputs and conjugate the diagonal period after passing the first
-form through the conjugation map. -/
-noncomputable def conjugateDiagonalPeriod
-    {E n n' : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-    {s : n → ℤˣ} {t : n' → ℤˣ} {V : Space E n s} {W : Space E n' t}
-    {e e' : GInf E s → ℂ} {f : GInf E t → ℂ}
-    (he : e' = star e) (period : V.Form e' →ₗ[ℂ] W.Form f →ₗ[ℂ] ℂ) :
-    W.Form f →ₗ⋆[ℂ] V.Form e →ₗ[ℂ] ℂ :=
-  (period ∘ₛₗ conjForm he).flip.compr₂ₛₗ (starLinearEquiv ℂ).toLinearMap
-
-section PeterssonMap
-
-variable {E n n' : Type} [Field E] [CMType E]
-  [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-  {s : n → ℤˣ} {t : n' → ℤˣ} {V : Space E n s} {W : Space E n' t}
-  {e : GInf E s → ℂ} {f : GInf E t → ℂ}
-  (A : Submodule ℂ (V.Form e)) (B : Submodule ℂ (W.Form f)) [Module.Finite ℂ A]
-  (period : W.Form f →ₗ⋆[ℂ] V.Form e →ₗ[ℂ] ℂ)
-
-/-- Represent the conjugate diagonal period as a Petersson product on the finite
-dimensional subspace `A`. For each input in `B`, this is the adjoint of the period
-functional evaluated at one. -/
-noncomputable def diagonalPeterssonMap : B →ₗ[ℂ] A :=
-  LinearMap.applyₗ 1 ∘ₗ LinearMap.adjoint.toLinearMap ∘ₛₗ period.domRestrict₁₂ B A
-
-/-- On the chosen subspace, the Petersson product with the representing form gives
-the conjugate period functional. -/
-lemma diagonalPeterssonMap_inner (φ : B) (y : A) :
-    innerₛₗ ℂ (diagonalPeterssonMap A B period φ).val y.val = period φ.val y.val := by
-  simpa [diagonalPeterssonMap] using! ((period φ.val).domRestrict A).adjoint_inner_left y 1
-
-end PeterssonMap
-
-end UnitaryGroups.Space
 
 namespace ThetaLift
 
@@ -203,19 +120,55 @@ lemma formRep_formMap_column_tupleAction
         (fun a b ↦ right a b (T (rowEdge z a b))) (GridPath.column hb)
     (V 0 b).formRep (κ 0 b) k.val (map (gridTupleAction g S) F) =
       gridEdgeCharProd χ g ((GridPath.column hb).edges z) • map S F := by
-  induction hb using Nat.decreasingInduction with
-  | self => simp [GridPath.column_self, gridPathFormMap, GridPath.edges, gridEdgeCharProd, hk_end rfl]
-  | of_succ b hb ih =>
-    let u : stdLevel E (ι (z, 0, b + 1)) :=
-      if b + 1 = m then 1 else Rows.liftMod (g (z, 0, b + 1))
-    have hu : g (z, 0, b + 1) = 𝔪.reductionGL u := by grind [reductionGL_liftMod]
-    have he : columnEdge z 0 b ∉ (GridPath.column hb).edges z := by
-      intro h_mem
-      obtain ⟨-, -, h_le, -⟩ := GridPath.eq_and_le_of_mem_edges h_mem
-      simp at h_le
-    simp only [GridPath.column_of_lt hb, gridPathFormMap, GridPath.edges, LinearMap.comp_apply]
-    rw [h_edge b hb k u hk hu, ih u hu (ite_eq_left ·), map_smul, smul_smul]
-    simp [gridEdgeCharProd, prod_insert he]
+  intro map
+  let u (i : ℕ) : stdLevel E (ι (z, 0, i)) :=
+    if h : i = b then h.symm ▸ k else if i = m then 1 else Rows.liftMod (g (z, 0, i))
+  have hu (i : ℕ) : g (z, 0, i) = 𝔪.reductionGL (u i) := by
+    by_cases hi : i = b
+    · subst i
+      simpa [u] using hk
+    · by_cases hm : i = m
+      · subst i
+        simp [u, hi, hg_end]
+      · simp [u, hi, hm, reductionGL_liftMod]
+  have hu_end : u m = 1 := by
+    by_cases hmb : m = b
+    · subst m
+      simp [u, hk_end rfl]
+    · simp [u, hmb]
+  let act (i : ℕ) (Y : Matrix (ι (z, 0, i + 1)) (ι (z, 0, i)) 𝔪.ResidueRing) :=
+    ((g (z, 0, i + 1))⁻¹).val * Y * (g (z, 0, i)).val
+  let rep (i : ℕ) := (V 0 i).formRep (κ 0 i) (u i).val
+  let char (i : ℕ) := gridEdgeCharProd χ g {columnEdge z 0 i}
+  let X (i : ↥(Ico b m)) := S (columnEdge z 0 i.val)
+  have h_step (i : ↥(Ico b m)) :
+      (rep i.val).comp (down 0 i.val (act i.val (X i))) =
+        char i.val • ((down 0 i.val (X i)).comp (rep (i.val + 1))) := by
+    ext x : 1
+    simp only [LinearMap.comp_apply, LinearMap.smul_apply]
+    exact h_edge i.val (mem_Ico.mp i.property).2 (u i.val) (u (i.val + 1))
+      (hu i.val) (hu (i.val + 1)) x
+  have h_map (T : GridEdgeTuple 𝔪.ResidueRing ι) : map T =
+      LinearMap.descendingChainWithMatrices (n := fun i ↦ ι (z, 0, i))
+        (F := fun i ↦ (V 0 i).Form (κ 0 i)) (fun i ↦ down 0 i)
+        (fun i : ↥(Ico b m) ↦ T (columnEdge z 0 i.val)) :=
+    GridPath.column_formMap_eq_descendingChainWithMatrices hb T z V κ down right
+  have h_char : (∏ i ∈ Ico b m, char i) = gridEdgeCharProd χ g ((GridPath.column hb).edges z) := by
+    rw [GridPath.edges_column, gridEdgeCharProd, Finset.prod_image]
+    · simp [char, gridEdgeCharProd]
+    · intro i _ j _ hij
+      exact congrArg (fun e : GridNode × GridNode ↦ e.1.2.2) hij
+  have h_eq := LinearMap.descendingChain_matrix_equivariance (n := fun i ↦ ι (z, 0, i))
+    (F := fun i ↦ (V 0 i).Form (κ 0 i)) hb (fun i ↦ down 0 i) act rep char X h_step
+  have h_rep_start : rep b = (V 0 b).formRep (κ 0 b) k.val := by simp [rep, u]
+  have h_rep_end : rep m = LinearMap.id := by
+    simp [rep, hu_end]
+    rfl
+  have h_eval := LinearMap.congr_fun h_eq F
+  simp only [LinearMap.comp_apply, LinearMap.smul_apply, h_rep_start, h_rep_end,
+    LinearMap.id_apply, h_char] at h_eval
+  rw [h_map (gridTupleAction g S), h_map S]
+  exact h_eval
 
 /-- Applying an invertible matrix family to the tuple of edge matrices multiplies
 the period of the transported forms by the product of the two column characters.

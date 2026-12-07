@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
@@ -212,12 +213,12 @@ lemma heckeTransferCoeffAt_spec {p : ℕ} [hp : Fact p.Prime]
       (star (D.piM : 𝔸f D.E))) :
     (j < D.m → ∀ i : ℕ, heckeTransferCoeffAt h_geometry h_exc hl ϑ j i ∈ embValRing) ∧
       ∀ x ∈ Ψ.support,
-        ∀ φ ∈ sphericalAt (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0) (n := D.X 0)) l,
+        ∀ φ ∈ sphericalAt (algFormRep D.liftColumnCounts (D.lastEntry 0) (n := D.X 0)) l,
           ∑ i ≤ Nat.clog p D.m, heckeTransferCoeffAt h_geometry h_exc hl ϑ j i •
-              heckeSplit (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry (j + 1))) (FinPlace.isSplit_of_mem_of_star_notMem hl (h_geometry.star_notMem l hl)) i
+              heckeSplit (algFormRep D.liftColumnCounts (D.lastEntry (j + 1))) (FinPlace.isSplit_of_mem_of_star_notMem hl (h_geometry.star_notMem l hl)) i
                 (chain (D.liftKernel ϑ) (D.translateDatum x) (j + 1) φ) =
             (p : ℂ) ^ D.transferExponent p • chain (D.liftKernel ϑ) (D.translateDatum x) (j + 1)
-              (heckeSplit (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0)) (FinPlace.isSplit_of_mem_of_star_notMem hl (h_geometry.star_notMem l hl))
+              (heckeSplit (algFormRep D.liftColumnCounts (D.lastEntry 0)) (FinPlace.isSplit_of_mem_of_star_notMem hl (h_geometry.star_notMem l hl))
                 (Nat.clog p D.m) φ) := by
   let c := convolvedHeckeTransferCoeff (scaledLiftTransferCoeffAt h_geometry h_exc hl ϑ) (Nat.clog p D.m) (j + 1)
   refine ⟨fun hj i ↦ ?_, fun x hx φ hφ ↦ ?_⟩

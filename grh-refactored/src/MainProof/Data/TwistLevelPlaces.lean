@@ -1,7 +1,7 @@
 module
 
 public import MainProof.Data.LiftCharacters
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.LevelGenerator
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import MainProof.Data.ChosenLevel

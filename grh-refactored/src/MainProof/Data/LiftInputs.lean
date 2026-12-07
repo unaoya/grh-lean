@@ -68,7 +68,7 @@ open Selmer
 
 local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
-  P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+  P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (D.N_modEq_one_conductor)
 
 namespace AdmissibleData
 

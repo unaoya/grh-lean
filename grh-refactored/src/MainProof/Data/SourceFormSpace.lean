@@ -29,7 +29,11 @@ variable {P : Parameters} (D : AdmissibleData P)
 
 /-- The source forms on `X₀`, fixed by the initial level `D.levelX 0`. -/
 abbrev SourceForm :=
-  levelSpace (algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry 0)) (D.levelX 0) 1
+  levelSpace (algFormRep D.liftColumnCounts (D.lastEntry 0)) (D.levelX 0) 1
+
+/-- Source forms are the initial level-fixed vectors of the algebraic form representation. -/
+lemma sourceForm_eq_levelSpace :
+    D.SourceForm = levelSpace (algFormRep D.liftColumnCounts (D.lastEntry 0)) (D.levelX 0) 1 := rfl
 
 end AdmissibleData
 

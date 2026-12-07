@@ -1,5 +1,7 @@
 module
 
+import AutomorphicTheory.ThetaFunction.NumberTheory.Marked.MarkedImageInvariance
+import AutomorphicTheory.ThetaLift.Divisibility.MarkedLiftLossBounds
 public import AutomorphicTheory.AutomorphicForm.General.GaugeLatticeSum
 public import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
 public import AutomorphicTheory.ThetaLift.Chains.ChainGauge
@@ -15,6 +17,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RestrictionGauge
 public import AutomorphicTheory.ThetaLift.UpperRow.ChainValuation
 public import MainProof.Data.ColumnLiftData
+public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.LevelPrimes
@@ -42,7 +45,7 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import Representations.SchurModule.YoungDiagram.General.TruncatedDiagramCounts
-public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
+public import MainProof.Data.NearPairs
 public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
@@ -84,98 +87,7 @@ open Selmer
 
 noncomputable section
 
-section
-
-open Finset in
-/-- Marked lift losses agree when the marks have the same cardinality, their
-inducing sets coincide, and the summed scaled a-place counts agree. -/
-private lemma AdmissibleData.markedLiftLoss_eq_of_card_and_scalingSum_eq {E : Type} [Field E] [NumberField E]
-    [DecidableEq (NumberField.InfinitePlace E)]
-    {marks marks' : Finset (FinPlace E)}
-    {inducing inducing' : Finset (NumberField.InfinitePlace E)}
-    {scaledCount scaledCount' : FinPlace E → ℕ}
-    (h_card : marks.card = marks'.card) (h_inducing : inducing = inducing')
-    (h_count : ∑ w ∈ marks, scaledCount w = ∑ w ∈ marks', scaledCount' w)
-    (aPlaces : Finset (NumberField.InfinitePlace E))
-    (columns : NumberField.InfinitePlace E → ℕ → ℕ) (rankAt : ℕ → ℕ)
-    (m f p : ℕ) (transfer restored : ℝ) (collision : ℕ) :
-    markedLiftLoss marks inducing aPlaces columns rankAt m f p transfer restored scaledCount
-        collision =
-      markedLiftLoss marks' inducing' aPlaces columns rankAt m f p transfer restored scaledCount'
-        collision := by
-  have h_colength :
-      marks.markedColengthLoss scaledCount m f p collision =
-        marks'.markedColengthLoss scaledCount' m f p collision := by
-    simp only [Finset.markedColengthLoss, sum_add_distrib, ← sum_div, ← mul_sum,
-      sum_const, nsmul_eq_mul, ← Nat.cast_sum, h_card, h_count]
-  have h_neighbor :
-      markedNeighborLoss marks inducing aPlaces columns rankAt m (p.clog m) transfer restored =
-        markedNeighborLoss marks' inducing' aPlaces columns rankAt m (p.clog m)
-          transfer restored := by
-    unfold markedNeighborLoss
-    rw [h_card, h_inducing]
-  exact congrArg₂ (fun neighbor colength ↦ max 0 neighbor + colength) h_neighbor h_colength
-
-/-- A loss independent of the embedding equals its value at any specified embedding. -/
-private lemma AdmissibleData.uniformMarkedLiftLoss_eq (p : ℕ) [Fact p.Prime] {I : Type*}
-    (marks : PadicPlace p → Finset I) (cost : PadicPlace p → Finset I → ℝ)
-    (ι : PadicPlace p) (h_eq : ∀ i, cost i (marks i) = cost ι (marks ι)) :
-    uniformMarkedLiftLoss p marks cost = cost ι (marks ι) := by
-  unfold uniformMarkedLiftLoss
-  rw [dite_eq_left (Nonempty.intro ι)]
-  exact h_eq _
-
-end
-
-namespace Finset
-
-/-- Two maps preserving equality and conjugacy select the same number of first conjugate
-images, and an element induces a selected image for either both maps or neither. -/
-private lemma firstConjugateImage_card_eq_and_mem_iff
-    {A B : Type*} [LinearOrder A] [DecidableEq B] [Star B] (source : Finset A)
-    {f g : A → B}
-    (h_eq : ∀ σ τ, f σ = f τ ↔ g σ = g τ)
-    (h_star : ∀ σ τ, f σ = star (f τ) ↔ g σ = star (g τ)) :
-    #(source.firstConjugateImage f) = #(source.firstConjugateImage g) ∧
-      ∀ τ, f τ ∈ source.firstConjugateImage f ↔ g τ ∈ source.firstConjugateImage g := by
-  classical
-  have h_index {b c : B} (h : ∀ σ, f σ = b ↔ g σ = c) :
-      (source.sort.map f).idxOf b = (source.sort.map g).idxOf c := by
-    simp only [List.idxOf, List.findIdx_map]
-    congr 1
-    funext σ
-    apply Bool.eq_iff_iff.2
-    simpa only [Function.comp_apply, beq_iff_eq] using (h σ)
-  have h_mem (τ : A) :
-      f τ ∈ source.firstConjugateImage f ↔ g τ ∈ source.firstConjugateImage g := by
-    simp only [firstConjugateImage, mem_filter, mem_image,
-      h_index (fun σ ↦ h_eq σ τ), h_index (fun σ ↦ h_star σ τ), h_eq]
-  have h_card (u : A → B) :
-      #((source.firstConjugateImage u).image (source.sort.map u).idxOf) =
-        #(source.firstConjugateImage u) := by
-    apply card_image_of_injOn
-    intro a ha b _ h
-    obtain ⟨σ, hσ, rfl⟩ := mem_image.1 (firstConjugateImage_subset _ _ ha)
-    exact (List.idxOf_inj (List.mem_map.2 ⟨σ, (mem_sort _).2 hσ, rfl⟩)).1 h
-  refine ⟨(h_card f).symm.trans ((congrArg Finset.card ?_).trans (h_card g)), h_mem⟩
-  ext i
-  constructor
-  · rintro hi
-    obtain ⟨w, hw, rfl⟩ := mem_image.1 hi
-    obtain ⟨τ, _, rfl⟩ := mem_image.1 (firstConjugateImage_subset _ _ hw)
-    exact mem_image.2 ⟨g τ, (h_mem τ).1 hw, (h_index (fun σ ↦ h_eq σ τ)).symm⟩
-  · rintro hi
-    obtain ⟨w, hw, rfl⟩ := mem_image.1 hi
-    obtain ⟨τ, _, rfl⟩ := mem_image.1 (firstConjugateImage_subset _ _ hw)
-    exact mem_image.2 ⟨f τ, (h_mem τ).2 hw, h_index (fun σ ↦ h_eq σ τ)⟩
-
-end Finset
-
 namespace AdmissibleData
-
-/-- The column counts `κ(τ, h)` for the initial lifted diagram. -/
-abbrev liftColumnCounts {P : Parameters} (D : AdmissibleData P) : D.Φ → ℕ → ℕ :=
-  columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
 
 open Finset Real
 

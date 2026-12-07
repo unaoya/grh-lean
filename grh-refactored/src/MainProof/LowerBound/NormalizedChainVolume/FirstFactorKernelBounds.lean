@@ -1,8 +1,10 @@
 module
 
+public import KeyTheorems.ChainVolume.ComparisonOperators.ArchimedeanLogBounds
+public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorSizeBound
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorKernelBounds
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.ClassNumberBounds
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import MainProof.LowerBound.NormalizedChainVolume.LineCoordinates
 
 /-! # Standard kernel bounds for the comparison -/
@@ -27,36 +29,6 @@ open _root_.Exchange (firstFactorChar)
 
 noncomputable section
 
-open Real Fintype NeZero in
-/-- Bound the squared first-factor size by adding the logarithmic bounds for the
-class numbers, the kernel factors, the residue general linear group and the denominator. -/
-private lemma Exchange.firstFactorSize_sq_le_exp
-    {E : Type} [Field E] [CMType E]
-    (𝔪 : Modulus E) (φ : ℂ ≃+* ℂ) {m g M n e d : ℕ} {H : ℤ} {a b : ℝ}
-    (hg : 0 < g) (hM : 0 < M) (hH : 0 < H)
-    (h_denominator : H ≤ ((M : ℤ) ^ n) ^ 3)
-    (h_carrier : Nat.card (StdClasses (stdLevel E (CarrierIndex m))) ≤ exp a)
-    (h_source : Nat.card (StdClasses (stdLevel E (Fin m))) ≤ exp a)
-    (h_residue : Nat.card 𝔪.ResidueRing ≤ (M ^ 2) ^ e) :
-    ‖φ (g ^ 2)‖ ^ 2 *
-        (Nat.card (StdClasses (stdLevel E (CarrierIndex m))) *
-          (Nat.card (StdClasses (stdLevel E (Fin m))) *
-            (exp b * exp b *
-              (exp b * Fintype.card (GL (CarrierIndex m) 𝔪.ResidueRing) *
-                √((H : ℝ) ^ 2 * (M ^ 9) ^ d))))) ^ 2 ≤
-      exp (4 * log g + 2 * (2 * a + 3 * b + 2 * e * (3 * m) ^ 2 * log M +
-        3 * n * log M + 9 * d * log M / 2)) := by
-  have : NeZero g := ⟨hg.ne'⟩
-  have : NeZero M := ⟨hM.ne'⟩
-  have h_group : card (GL (CarrierIndex m) 𝔪.ResidueRing) ≤
-      ((M ^ 2) ^ e) ^ Fintype.card (CarrierIndex m) ^ 2 := by
-    rw [card_eq_nat_card]
-    exact (card_GL_le _).trans (Nat.pow_le_pow_left h_residue _)
-  grw [h_carrier, h_source, h_denominator, h_group, ← le_exp_of_log_le]
-  all_goals simp [log_mul, ne, log_sqrt, pos, sqrt_eq_zero', ← pow_mul]
-  ring_nf
-  exact le_rfl
-
 namespace AdmissibleData
 
 open Real Matrix Finset Rows MvPolynomial Ideal ComplexConjugate Sum Fintype NeZero RingHom
@@ -80,7 +52,7 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
             (rexp D.x₁ * rexp D.x₁ *
               (rexp D.x₁ * Fintype.card (GL (CarrierIndex D.m) (D.untwistedModulus 2).ResidueRing) *
                 √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q)))))) ^ 2 ≤
-      rexp (D.f * D.m * D.b * D.logB ^ 2) := by
+      rexp (ThetaLift.carrierArchLogBound D.f D.m D.b D.logB) := by
   -- The scales bound the logarithm of the product after the class-number, residue-ring,
   -- and denominator estimates are applied.
   have h_scale :
@@ -88,7 +60,8 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
         2 * (2 * D.x ^ 29 + 3 * D.x₁ +
           2 * (2 * Core.numInfPlaces D.E) * (3 * D.m) ^ 2 * log D.M +
           3 * n * log D.M + 9 * ((12 * D.m + 1) * q) * log D.M / 2) ≤
-      D.f * D.m * D.b * D.logB ^ 2 := by
+      ThetaLift.carrierArchLogBound D.f D.m D.b D.logB := by
+    unfold ThetaLift.carrierArchLogBound
     grw [hn, hq]
     exact D.le_of_hasLogBound
   have h_carrier : card (CarrierIndex D.m) ≤ D.n D.m := by simpa using D.nat_le_of_hasLogBound

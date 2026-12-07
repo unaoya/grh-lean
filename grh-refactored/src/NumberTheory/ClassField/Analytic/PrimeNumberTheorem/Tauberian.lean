@@ -1,3 +1,0 @@
-module
-
-public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.LaplaceWindows

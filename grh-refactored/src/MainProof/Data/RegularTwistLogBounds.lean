@@ -51,7 +51,7 @@ for a projection, per unit rank. The ramification allowance has coefficient `2 t
 for each occurrence counted by the rank difference in the Ribet estimate.
 The former name `clearingBound` referred to clearing the projection denominators with an
 endomorphism. -/
-noncomputable abbrev projectionDenominatorValuationBound : NNReal :=
+noncomputable abbrev _root_.AdmissibleData.projectionDenominatorValuationBound : NNReal :=
   let groupVal := padicValNat p D.chosenGroupOrder
   let oddBound := oddClassLengthBoundingInteger D.t (P.algebraMap_mem_cycloField (s := D.towerExp))
   projectionDenominatorValuationBudget D.t
@@ -70,7 +70,7 @@ noncomputable def regularRatioLogBound (p : ℕ) : ℝ :=
   GoodTwists.Selmer.inverseRatioLogAtPrime p D.levelPrime (twistRamificationAllowance p)
 
 /-- The logarithmic allowance for clearing a projection at the prime `p`. -/
-noncomputable def regularProjectionLogBound (p : ℕ) : ℝ := projectionDenominatorValuationBound D p * log p
+noncomputable def regularProjectionLogBound (p : ℕ) : ℝ := D.projectionDenominatorValuationBound p * log p
 
 /-- The allowance for a main-pair projection pairing includes the valuation of the rank-one
 class number.
@@ -78,6 +78,6 @@ The former name `regularDenominatorBound` referred to the bound for the rank-one
 family of twists. -/
 noncomputable def mainPairProjectionPairingLogBound (p : ℕ) : ℝ :=
   GoodTwists.Selmer.projectionPairingLogAtPrime p
-    (Nat.card (StdClasses (n := Unit) D.chosenLevel)) (projectionDenominatorValuationBound D p)
+    (Nat.card (StdClasses (n := Unit) D.chosenLevel)) (D.projectionDenominatorValuationBound p)
 
 end AdmissibleData

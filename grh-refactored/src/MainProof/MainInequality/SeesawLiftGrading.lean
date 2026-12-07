@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LevelPrimes
 public import MainProof.Data.LiftTowerGrading
 
 /-!
@@ -89,7 +90,7 @@ lemma map_stringMapFin_latticePlus_gradingY (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ +
     rw [h_exp]
     exact D.spansLattice_gradingY j hj
   exact (h_spans k _).map_stringMapFin_latticePlus (h_spans (k + 1) hk)
-    (Seesaw.isSplitSquarefree_principalIdeleOfNormEq (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star) rfl D.v_gradingY_genericConst_eq_ideleA_mul_star
+    (Seesaw.isSplitSquarefree_principalIdeleOfNormEq D.N_modEq_one_conductor D.piN_mul_star) rfl D.v_gradingY_genericConst_eq_ideleA_mul_star
 
 end AdmissibleData
 

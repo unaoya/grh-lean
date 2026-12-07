@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.AutomorphicForm.Spaces.ProjectedPoincare
 public import MainProof.Data.RowChainLift
 public import MainProof.Data.PoincareMap
@@ -42,7 +43,7 @@ open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
 variable {P : Parameters} (D : AdmissibleData P)
 
 variable (g₀ : GInf D.E (D.signsY 0))
-  (t₀ : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
+  (t₀ : (WeylIndex (D.X 0) D.liftColumnCounts → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
 
 /-- Apply the Poincaré map at the real point `g₀` with the coefficient `t₀` to a ramified source
 form divided by `scale`. Then project its translate by `s` onto the good forms and multiply by

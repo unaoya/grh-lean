@@ -1,5 +1,6 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Grid.ResidueTameCharacters
 public import AutomorphicTheory.ThetaLift.Grid.PathData
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 
@@ -21,14 +22,10 @@ open ClassField Fintype NumberFields
 
 open Exchange
 
+
 namespace ThetaLift
 
 variable {E : Type} [Field E] [CMType E]
-
-/-- The tame part of the lift character before reduction modulo the grid modulus. -/
-noncomputable def gridLiftTamePart (base twist : ∀ w : FinPlace E, MulChar (ResField w) ℂ)
-    (vertical : Bool) (j : ℕ) : ∀ w : FinPlace E, MulChar (ResField w) ℂ :=
-  base ^ ((j + 1 : ℕ) : ℤ) * (bif vertical then twist ^ (j + 1) else 1)
 
 /-- The residue character of an edge uses the tame character at its changing index. -/
 noncomputable def gridEdgeResidueCharacter (M : Modulus E)
@@ -39,17 +36,6 @@ noncomputable def gridEdgeResidueCharacter (M : Modulus E)
 
 end ThetaLift
 
-namespace NumberFields.Modulus
-
-variable {E : Type} [Field E] [CMType E]
-
-/-- The character of a residue ring is multiplicative in the given tame parts. -/
-lemma charOfTamePart_mul (M : Modulus E) (ψ ψ' : ∀ w : FinPlace E, MulChar (ResField w) ℂ) :
-    M.charOfTamePart (ψ * ψ') = M.charOfTamePart ψ * M.charOfTamePart ψ' := by
-  ext
-  apply finprod_mul_distrib <;> toFinite_tac
-
-end NumberFields.Modulus
 
 namespace ThetaLift
 

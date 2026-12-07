@@ -1,5 +1,10 @@
 module
 
+public import MainProof.Data.FullMarkCovering
+public import MainProof.Data.LiftColumnCounts
+import MainProof.Data.LevelPrimes
+public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedLocalCompact
+public import AutomorphicTheory.AutomorphicForm.SourceForms.MarkedHeckeSourceModule
 public import MainProof.Data.IntegralSourceForms
 public import AutomorphicTheory.AutomorphicForm.General.LocalSourceModule
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
@@ -52,7 +57,7 @@ noncomputable section
 
 local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
-  P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+  P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (D.N_modEq_one_conductor)
 
 section PlacesAtLevel
 
@@ -67,8 +72,23 @@ variable {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
 /-- Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. -/
 abbrev formRepAtN (j : ℕ) : Rep ℂ (GL (D.X j) (LocProd (P.conjugateInducedPlaces D.towerExp D.N))) :=
   Rep.of (X := D.FormX j)
-    ((algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    ((algFormRep D.liftColumnCounts
       (D.lastEntry j)).comp (D.conjEmbedGL j))
+
+/-- The split-level representation is the action on algebraic forms pulled back along
+the conjugated level embedding. -/
+lemma formRepAtN_def (j : ℕ) :
+    D.formRepAtN j = Rep.of (X := D.FormX j)
+      ((algFormRep D.liftColumnCounts (D.lastEntry j)).comp
+        (conjugatedLevelEmbedding (P.conjugateInducedPlaces D.towerExp D.N) (D.diagPointN j))) := rfl
+
+/-- The action at the split level evaluates the algebraic representation on the
+conjugated adelic matrix. -/
+lemma formRepAtN_ρ_apply (j : ℕ)
+    (a : GL (D.X j) (LocProd (P.conjugateInducedPlaces D.towerExp D.N))) :
+    (D.formRepAtN j).ρ a = algFormRep D.liftColumnCounts (D.lastEntry j)
+      (conjugatedLevelEmbedding (P.conjugateInducedPlaces D.towerExp D.N) (D.diagPointN j) a) :=
+  rfl
 
 /-- Let `Σ_N = (P.conjugateInducedPlaces D.towerExp D.N)` be the conjugates of the places of `E` above `N = D.N` induced by
 the embedding `ιₚ` of `[PadicPlace D.N]`, and let `δ_j = D.diagPointN j` be the point supported
@@ -80,7 +100,7 @@ of the unitary group of the hermitian space `X_j` (basis `D.X j`) that lie in th
 `1` modulo `N`. -/
 lemma atPlaces_conj_mem_mirabolic {j : ℕ} (k : D.levelX j) :
     atPlaces (P.conjugateInducedPlaces D.towerExp D.N) ((D.diagPointN j)⁻¹ * k.val * D.diagPointN j) ∈ mirabolic := by
-  have h_mod := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   exact atPlaces_conj_levelDiagonalPoint_mem_mirabolic
     (I := D.InitIndex j) (N := D.N) (places := P.conjugateInducedPlaces D.towerExp D.N)
     (chosen := D.piNPlaces) (a := D.piN) (J := D.chosenLevel)
@@ -105,7 +125,30 @@ end
 
 namespace AdmissibleData
 
-open scoped Classical Pointwise in
+open scoped Classical in
+/-- The integral source enlarged using the Hecke product at the full mark of a
+small exceptional prime. -/
+noncomputable def exceptionalSourceModule {P : Parameters} (D : AdmissibleData P) (p : ℕ)
+    [Fact p.Prime] [PadicPlace p] (hm : p ∈ D.smallNonsplitPrimes) (he : D.IsExceptional p) :
+    Submodule embValRing D.SourceForm :=
+  let marks := D.fullMark (p := p)
+  letI := D.cyclotomicPlaceOrder
+  have h_cover : NumberFields.IsConjugateCoveringImage marks D.aPlaces (inducedPlace (p := p)) :=
+    IsExceptional.isConjugateCoveringImage_fullMark (D := D) (p := p) he
+  have hp_lt := (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hm).1
+  have hp_level := (NumberFields.prime_not_dvd_level_product_of_lt_cutoff
+    D.levelPrime_prime D.N_prime hp_lt (fun _ ↦ D.le_of_hasLogBound) D.le_of_hasLogBound).2.2
+  have h_local (l : FinPlace D.E) (hl : l ∈ marks) :
+      l.IsSplit ∧ maxCompactAt (D.X 0) l ≤ D.levelX 0 :=
+    h_cover.toIsConjugateDisjointImage.isSplit_and_maxCompactAt_le
+      (J := D.levelX 0) (u := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+      (fun τ _ ↦ p_mem_inducedPlace (p := p) τ)
+      D.piM_mul_star D.piN_mul_star (fun ⟨_, _, hw, _⟩ ↦ hw) hp_level le_rfl hl
+  markedHeckeSourceModule p (algFormRep D.liftColumnCounts (D.lastEntry 0))
+    (D.levelX 0) IsLevel.le D.IntegralSourceForm marks
+    (fun l hl ↦ (h_local l hl).2) (fun l hl ↦ (h_local l hl).1)
+    (p.clog D.m) D.m (D.collisionExponent p) (D.heckeScalingExponent (p := p))
+
 /-- At an exceptional prime below `x₁`, the local source module is `Y ^ m M + p ^ j_p M`. Here `M`
 is the integral source and `Y` is the scaled Hecke product for the full mark. The exponent
 `j_p` is `collisionExponent p`. At the level prime the module is the pullback of
@@ -113,32 +156,27 @@ is the integral source and `Y` is the scaled Hecke product for the full mark. Th
 noncomputable def localSourceModule {P : Parameters} (D : AdmissibleData P) (p : ℕ) [hp : Fact p.Prime]
     [pl : PadicPlace p] : Submodule embValRing D.SourceForm :=
   localSourceModuleAt p D.N D.smallNonsplitPrimes (D.IsExceptional p) D.IntegralSourceForm
-    (fun hm he ↦
-      let marks := D.fullMark (p := p)
-      letI := D.cyclotomicPlaceOrder
-      have h_cover : NumberFields.IsConjugateCoveringImage marks D.aPlaces (inducedPlace (p := p)) :=
-        Parameters.isConjugateCoveringImage_firstConjugateImage_of_class_one
-          (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) D.aPlaces
-          (fun _ ↦ by simp [aPlaces]) he.chiK_eq_neg_one he.odd_o₀
-          (D.m_even.two_dvd.trans he.m_dvd_orderOf)
-      have hp_lt := (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hm).1
-      have hp_level := (NumberFields.prime_not_dvd_level_product_of_lt_cutoff
-        D.levelPrime_prime D.N_prime hp_lt (fun _ ↦ D.le_of_hasLogBound) D.le_of_hasLogBound).2.2
-      scaledSplitHeckeAtLevelProduct (p := p)
-        (algFormRep
-          (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
-          (D.lastEntry 0))
-        (D.levelX 0) IsLevel.le marks.attach.toList (fun l : marks ↦ l.val)
-        (fun l ↦ maxCompactAt_le_of_prime_not_dvd_congruenceNorms
-          (J := D.levelX 0) (u := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-          D.piM_mul_star D.piN_mul_star (fun ⟨_, _, hw, _⟩ ↦ hw)
-          hp_level (Parameters.natCast_mem_asIdeal_of_mem_image_inducedPlace
-            (h_cover.subset_image l.2)) le_rfl)
-        (fun l ↦ FinPlace.isSplit_of_mem_of_star_notMem l.2 (h_cover.star_notMem l.val l.2))
-        (p.clog D.m)
-        (fun l ↦ D.heckeScalingExponent l.val))
-    D.m (D.collisionExponent p) fun hn ↦
+    (D.exceptionalSourceModule p) fun hn ↦
       match p, hn, hp, pl with
       | _, rfl, _, _ => D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing)
+
+/-- At a small exceptional prime the selector gives the marked Hecke source module. -/
+lemma localSourceModule_eq_atExceptional {P : Parameters} (D : AdmissibleData P) {p : ℕ}
+    [Fact p.Prime] [PadicPlace p] (hm : p ∈ D.smallNonsplitPrimes) (he : D.IsExceptional p) :
+    D.localSourceModule p = D.exceptionalSourceModule p hm he :=
+  localSourceModuleAt_eq_exceptional _ _ _ hm he
+
+/-- At the level prime the selector gives the pullback of the Up-integral forms. -/
+lemma localSourceModule_eq_atLevel {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
+    (hN : D.N ∉ D.smallNonsplitPrimes) :
+    D.localSourceModule D.N = D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing) :=
+  localSourceModuleAt_eq_level _ _ _ hN rfl
+
+/-- At an ordinary prime the selector gives the integral source. -/
+lemma localSourceModule_eq_integral {P : Parameters} (D : AdmissibleData P) {p : ℕ}
+    [Fact p.Prime] [PadicPlace p] (hN : p ≠ D.N)
+    (h : ¬(p ∈ D.smallNonsplitPrimes ∧ D.IsExceptional p)) :
+    D.localSourceModule p = D.IntegralSourceForm :=
+  localSourceModuleAt_eq_integral _ _ _ hN h
 
 end AdmissibleData

@@ -1,6 +1,7 @@
 module
 
-public import Representations.UnitaryGroups.Adelic.Unitary.StrongApproximation
+public import NumberTheory.NumberFields.Adelic.Adeles.AdditiveStrongApproximation
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.AdditiveCharacter
 public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.FrameCoordinates
 public import NumberTheory.NumberFields.General.NumberTheory.CMBase
 public import Foundations.Analysis.General.Measure.HaarModulus

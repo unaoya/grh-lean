@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import MainProof.Data.PrimeSums
 public import MainProof.Data.TerminalBranching
 public import AutomorphicTheory.ThetaLift.Size.CompositeLiftSize
@@ -32,6 +33,7 @@ public import AutomorphicTheory.ThetaFunction.Galois.JetConjugationData
 public import AutomorphicTheory.ThetaLift.Chains.ConjugateNorm
 public import AutomorphicTheory.ThetaLift.Chains.CompositeLogErrors
 public import AutomorphicTheory.ThetaLift.Chains.CoefficientBounds
+import AutomorphicTheory.ThetaLift.Chains.ResidueMatrixCoefficientBound
 public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PrimeSumRemainder
 public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
@@ -56,18 +58,20 @@ section SizeBound
 
 open Finset Matrix NumberField Real
 
-/-- The two powers of the residue matrix count combine to three times the chain length. -/
-private lemma seesawChainCoeffBound_residueMatrixCardBound
-    (M f n m varrho : ℕ) (hm : m = 2 * varrho + 2) :
-    seesawChainCoeffBound (residueMatrixCardBound M f n) m varrho =
-      (M : ℝ) ^ (3 * f * m * n ^ 2) := by
-  rw [seesawChainCoeffBound, residueMatrixCardBound, ← hm]
-  push_cast
-  ring
-
 namespace AdmissibleData
 
 open Parameters Stirling
+
+/-- The logarithmic jet growth bound at step `j`. -/
+noncomputable abbrev jetExponent {P : Parameters} (D : AdmissibleData P) (j : ℕ) : ℝ :=
+  ThetaLift.jetMapConjugateExponentAt
+    (P.vacuumConjugateExponent D.towerExp (D.n (j + 1) * D.n j))
+    (D.n j) (D.n (j + 1)) D.a (rankAt fun _ : D.Φ ↦ D.X (j + 1))
+    D.liftColumnCounts D.jetSize
+
+/-- The sum of the logarithmic jet costs of the rows at step `j`. -/
+noncomputable abbrev rowSize {P : Parameters} (D : AdmissibleData P) (j : ℕ) : ℝ :=
+  rowSizeSumAt (D.n j) (D.n (j + 1)) D.liftColumnCounts D.jetSize
 
 /-- The four terms of the squared-norm exponent of the composite lift beyond its main term:
 row slack, chain expansion, restriction, and the excess of the long-row size. -/
@@ -75,11 +79,7 @@ noncomputable def compositeLiftLogError {P : Parameters} (D : AdmissibleData P) 
   ThetaLift.compositeLiftLogError D.levelX D.m
       (ThetaLift.expandedTranslationLogBound (stdSpace D.E (D.X D.m)) D.N D.m
           (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ))
-      (fun j ↦ ThetaLift.jetMapConjugateExponentAt
-        (P.vacuumConjugateExponent D.towerExp (D.n (j + 1) * D.n j))
-        (D.n j) (D.n (j + 1)) D.a (rankAt fun _ : D.Φ ↦ D.X (j + 1))
-        (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) D.jetSize) (fun j ↦ rowSizeSumAt (D.n j) (D.n (j + 1))
-          (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) D.jetSize)
+      D.jetExponent D.rowSize
     (rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap
       (rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp)))
     (ThetaLift.restrictionLogError D.E D.N D.branchingLogNormSqBound (D.m * D.halfGap))
@@ -147,18 +147,13 @@ private lemma rowSizeSlackAt_le_half_errorUnit {P : Parameters} (D : AdmissibleD
 /-- The four errors of the squared-norm exponent together are at most `errorUnit`. -/
 lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P) :
     D.compositeLiftLogError ≤ D.errorUnit := by
-  let columns := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
-  let jetExponent (j : ℕ) := ThetaLift.jetMapConjugateExponentAt
-    (P.vacuumConjugateExponent D.towerExp (D.n (j + 1) * D.n j))
-    (D.n j) (D.n (j + 1)) D.a (rankAt fun _ : D.Φ ↦ D.X (j + 1)) columns D.jetSize
-  let rowSize (j : ℕ) := rowSizeSumAt (D.n j) (D.n (j + 1)) columns D.jetSize
   let f := Core.numInfPlaces D.E
   let r := 2 * D.n D.m
   let c : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * r) ^ 2) ^ 3
   let classLog := (4 * f * r ^ 2 : ℕ) * log c + (2 * f * r ^ 2 : ℕ) * log ↑(D.M * D.N)
   let coeffLog := ThetaLift.expandedTranslationLogBound (stdSpace D.E (D.X D.m)) D.N D.m
     (seesawChainCoeffBound (residueMatrixCardBound D.M D.f (D.n D.m)) D.m D.ϱ)
-  let jetCost := ∑ j ∈ range D.m, (jetExponent j - rowSize j / 2)
+  let jetCost := ∑ j ∈ range D.m, (D.jetExponent j - D.rowSize j / 2)
   let rowSlack := rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap
     (rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp))
   let restriction := ThetaLift.restrictionLogError D.E D.N D.branchingLogNormSqBound (D.m * D.halfGap)
@@ -175,7 +170,7 @@ lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P)
     (fun j ↦ by
       rw [D.card_X]
       exact (D.n_mono j.isLt.le).trans (by dsimp [r]; omega))
-    coeffLog jetExponent rowSize
+    coeffLog D.jetExponent D.rowSize
   have h_raw : D.compositeLiftLogError ≤
       rowSlack + 2 * (D.m * classLog + coeffLog + jetCost) + restriction + longRows :=
     add_le_add (add_le_add (add_le_add (le_refl rowSlack) h_chain) (le_refl restriction)) (le_refl longRows)
@@ -184,28 +179,24 @@ lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : AdmissibleData P)
     push_cast
     exact D.le_of_hasLogBound
   have h_jet (j : ℕ) (hj : j < D.m) :
-      jetExponent j - rowSize j / 2 ≤ D.x ^ 50 := by
-    have h_upper : D.HasLogUpper (j : ℕ) (D.logX / 2 + 2) := D.hasLogUpper_of_le hj.le
-    have h_row (τ : D.Φ) (i : ℕ) :
-        diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1))
-          columns (τ, i) ≤
-          rowMainLengthAt D.k (firstRowExcessAt D.aPlaces D.a τ) (D.weight τ) i + D.halfGap ^ 2 := by
-      have h_rank : rankAt (fun _ : D.Φ ↦ D.X (j + 1)) = fun _ ↦ D.n (j + 1) :=
-        funext fun _ ↦ D.card_X (j + 1)
-      rw [h_rank]
-      exact SchurModule.diagramWeight_le_rowMainLength_add_halfGap_sq D.k D.t D.m D.halfGap
-        D.weight (firstRowExcessAt D.aPlaces D.a)
-        (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
-        D.k_add_t_add_one_le_halfGap
-        (show D.m * D.gap + D.halfGap ≤ D.halfGap ^ 2 from D.nat_le_of_hasLogBound) hj τ i
-    have h_main (τ : D.Φ) (i : ℕ) :=
-      ThetaLift.rowMainLength_add_halfGap_sq_le D.k D.a D.halfGap (D.natB + D.offWeight)
-        (firstRowExcessAt D.aPlaces D.a τ) (D.weight τ) i
-        (by unfold firstRowExcessAt; split_ifs <;> omega) (D.weight_le_natB_add_offWeight τ)
-        D.nat_le_of_hasLogBound
-    refine (ThetaLift.jetMapConjugateExponentAt_sub_half_rowSize_le
-      (W := 2 * D.a) _ _ _ _ _ _ _ (fun τ i ↦ (h_row τ i).trans (h_main τ i))).trans ?_
-    simp only [vacuumConjugateExponent, n_apply, Nat.cast_mul, Nat.cast_ofNat]
+      D.jetExponent j - D.rowSize j / 2 ≤ D.x ^ 50 := by
+    have h_upper : D.HasLogUpper j (D.logX / 2 + 2) := D.hasLogUpper_of_le hj.le
+    have h_rank : rankAt (fun _ : D.Φ ↦ D.X (j + 1)) = fun _ ↦ D.n (j + 1) :=
+      funext fun _ ↦ D.card_X (j + 1)
+    have h_bound := ThetaLift.jetMapConjugateExponentAt_sub_half_rowSize_le_of_towerBounds
+      (a := D.a) (k := D.k) (t := D.t) (m := D.m) (halfGap := D.halfGap)
+      (shortBound := D.natB + D.offWeight)
+      (P.vacuumConjugateExponent D.towerExp (D.n (j + 1) * D.n j)) D.weight
+      (firstRowExcessAt D.aPlaces D.a) D.jetSize
+      (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
+      D.k_add_t_add_one_le_halfGap
+      (show D.m * D.gap + D.halfGap ≤ D.halfGap ^ 2 from D.nat_le_of_hasLogBound)
+      (fun τ ↦ by unfold firstRowExcessAt; split_ifs <;> omega) D.weight_le_natB_add_offWeight
+      D.nat_le_of_hasLogBound hj
+    unfold jetExponent rowSize
+    rw [h_rank]
+    refine h_bound.trans ?_
+    simp only [vacuumConjugateExponent, columnStageRank, n_apply, Nat.cast_mul, Nat.cast_ofNat]
     exact D.le_of_hasLogBound
   have h_jetCost : jetCost ≤ D.m * D.x ^ 50 := by
     simpa only [jetCost, sum_const, card_range, nsmul_eq_mul] using

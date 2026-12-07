@@ -78,6 +78,13 @@ structure SquareLaw [CommRing R] (χ : MulChar R ℂ) (σ : b ⊕ a ≃ n) (c : 
   sum_eq_of_areMatched (Φ : Matrix a n R → ℂ) (Ψ : Matrix n b R → ℂ) :
       AreMatched ⊤ σ χ Φ Ψ → ∑ y : Matrix n b R, Ψ y * L' y = c * ∑ x : Matrix a n R, Φ x * L x
 
+/-- Scaling the old side of the square scales the constant by the same factor. -/
+lemma SquareLaw.const_mul [CommRing R] {χ : MulChar R ℂ} {σ : b ⊕ a ≃ n} {C : ℂ}
+    {L : Matrix a n R → ℂ} {L' : Matrix n b R → ℂ}
+    (h : SquareLaw χ σ C L L') (c : ℂ) : SquareLaw χ σ (c * C) L (fun Y ↦ c * L' Y) := by
+  refine ⟨h.left_mul, fun k y ↦ by rw [h.right_mul, mul_left_comm], fun Φ Ψ h_match ↦ ?_⟩
+  simp_rw [mul_left_comm _ c, ← Finset.mul_sum, h.sum_eq_of_areMatched Φ Ψ h_match, mul_assoc]
+
 variable (R) in
 /-- The point datum: the indicator function of the inclusion matrix `(1; 0)` among the
 `(a ⊕ b) × a` matrices. -/

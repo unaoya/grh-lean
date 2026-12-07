@@ -72,7 +72,7 @@ lemma vacuumProjFinPart_translateDatum
   intro w hw
   have h_split : IsSplitLevel placesDividingPiN D.N :=
     isSplitLevel_placesDividingLevelGenerator
-      (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star
+      (D.N_modEq_one_conductor) D.piN_mul_star
   have hN : ↑D.N ∈ w.asIdeal := (h_split.natCast_mem_iff w).2 hw
   exact ⟨w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.coprime_mul_left.cast hN,
     (D.not_isChosen_of_N_mem hN).2⟩
@@ -88,7 +88,7 @@ lemma isJointlyInvariant_unglued
         (P.vacuumScale D.towerExp) (D.ϱ + 1) Ψ)) :
     IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
       (fun x : D.Translations ↦ Ψ x • .id) D.translateDatum := by
-  have h_mod := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   have h_split : IsSplitLevel placesDividingPiN D.N :=
     isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
   have h_piN : D.piN ≠ 0 := left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _))

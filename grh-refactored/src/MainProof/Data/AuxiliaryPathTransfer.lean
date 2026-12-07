@@ -126,14 +126,18 @@ noncomputable abbrev lastPathKernel (D : AdmissibleData P)
     (gridChar_hasWeight ϑ z j (D.GridIndex z (j + 1) D.m))
     (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))
 
+/-- The determinant exponent at the source of an edge of the last path. -/
+noncomputable abbrev lastPathDetExp (z : Bool) (j : ℕ) :=
+  liftSourceDetExp (D.GridIndex z j D.m) (D.lastPathColumns z)
+    (D.gridWeight z j (D.GridIndex z (j + 1) D.m))
+
 /-- `D.lastPathTerminalPeriod x` is the terminal branching class period
 divided by the residue general linear group order at the first lower node. -/
 noncomputable abbrev lastPathTerminalPeriod (D : AdmissibleData P) (x : D.PeriodTriple) : ℂ :=
   letI := D.isStd_gridSpace_last
   ThetaLift.lastPathBranchingClassPeriod (ι := D.NodeIndex) (m := D.m)
     (κ := D.lastPathColumns)
-    (e := fun z j ↦ liftSourceDetExp (D.GridIndex z j D.m) (D.lastPathColumns z)
-      (D.gridWeight z j (D.GridIndex z (j + 1) D.m)))
+    (e := lastPathDetExp (D := D))
     (l := D.gridParam false 0 D.m D.m) (gridModulus x.1)
     (reduceToTriangle x.1 true) (P.vacuumScale D.towerExp) (D.lastPathTransformedDatum x.1)
     (D.gridDiagEquiv D.m) ((D.lastPathWeights false).2.2 D.m le_rfl)
@@ -163,8 +167,7 @@ lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : AdmissibleData P) :
   let chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime
   let : Nonempty ((i : Fin 2) × FinPlace.AbovePrimeDividing D.piM (D.levelPrime i)) :=
     D.levelPlacesChosenIndexNonempty ClassField.TameChar.one
-  let matching (i : ℕ) := (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-    D.r_add_one D.t_odd i).symm
+  let matching := D.gridSubdiagonalMatching
   have h_sign (i : ℕ) := orderedGridSubdiagonalMatching_spec D.basisNumber D.k D.t D.m
     D.r_add_one D.t_odd i
   obtain ⟨h_datum, c, hc, h_back⟩ := ThetaLift.exists_firstLastPathGridTransfer_of_diagonalSpaces
@@ -198,9 +201,7 @@ lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : AdmissibleData P) :
       D.k_pos D.k_add_t_add_one_le_halfGap D.r_add_one D.r_odd D.t_odd hi hj
       (D.gridUp_separation z (by omega) hj))
   rw [D.range_chosenPlace] at hc
-  let expAt (z : Bool) (i : ℕ) := liftSourceDetExp (D.GridIndex z i D.m) (columnsOfLastPath z)
-    (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1) D.m))
-      (D.liftWeight (i + 1) τ))
+  let expAt := lastPathDetExp (D := D)
   let param (z : Bool) (i : ℕ) := -(D.gridParam z 0 i D.m)
   let harmonic (z : Bool) (i : ℕ) := harmonicThetaLiftCoeff (columnsOfLastPath z) (expAt z (i + 1))
     (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1) D.m))
@@ -211,9 +212,7 @@ lemma exists_firstPathPeriodTransfer_with_lastPathDatum (D : AdmissibleData P) :
   let rowCoeff (z : Bool) := ThetaLift.lastPathLiftCoeff (fun i ↦ D.GridIndex z i D.m) (P.vacuumScale D.towerExp)
     (harmonic z) (reference z) D.m
   let branch (g : GInf D.E (D.gridSigns true 0 D.m D.m)) : ℂ := branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (columnsOfLastPath true)
-    (liftSourceDetExp (D.GridIndex true D.m D.m) (columnsOfLastPath true)
-      (fun τ : D.Φ ↦ gridWeightAt true (Fintype.card (D.GridIndex true (D.m + 1) D.m))
-        (D.liftWeight (D.m + 1) τ))) (D.gridParam false 0 D.m D.m) (-(D.gridParam true 0 D.m D.m))
+    (expAt true D.m) (D.gridParam false 0 D.m D.m) (-(D.gridParam true 0 D.m D.m))
     (D.gridSigns_eq_one le_rfl ▸ g)
   have h_last (g : GInf D.E (D.gridSigns true 0 D.m D.m)) (x : D.PeriodTriple) :
       gridPeriod (.last D.m) Ψ g x = ThetaLift.lastPathProportionalFactor

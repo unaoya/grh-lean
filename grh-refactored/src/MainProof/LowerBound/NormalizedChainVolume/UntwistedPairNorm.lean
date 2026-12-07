@@ -1,5 +1,6 @@
 module
 
+import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairRankBounds
 public import KeyTheorems.GoodTwists.RegularFamily.Statement
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPart
 public import KeyTheorems.Exchange.NumberTheory.Twists.LValueRatios
@@ -13,7 +14,7 @@ public import MainProof.Data.SourceFormSpace
 public import MainProof.Data.TargetParameter
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import MainProof.Data.CharacterLiftNorm
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import AutomorphicTheory.ThetaLift.PairLifts.AlgebraicPartJetBounds
 public import NumberTheory.ProductFormula.PrimePadicIso
@@ -40,26 +41,6 @@ open Rows
 open ProductFormula
 
 noncomputable section
-
-namespace ClassField.CriticalPair
-
-open Fintype NumberField Real
-
-variable {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
-  {pointUpper : ℕ} {weightUpper : ℝ} {p : CriticalPair E allowed pointUpper weightUpper}
-  {j m r : ℕ} {ω : (w : FinPlace E) → MulChar (ResField w) ℂ}
-  {liftWeightAtJ : InfinitePlace E → ℕ}
-
-/-- A main pair has rank at least four. Its rank is at most `pointUpper` if twice the upper
-bound on its point is at most `pointUpper`. -/
-private lemma IsMainPair.card_rankOneIndex_mem_Icc (hp : p.IsMainPair j m r ω liftWeightAtJ)
-    (hr : 2 * r ≤ pointUpper) : card (RankOneIndex p.z) ∈ Set.Icc 4 pointUpper := by
-  obtain ⟨h_card, h_two⟩ := hp.hasLiftRank
-  have hz := hp.z_mem.2
-  rw [h_card]
-  exact ⟨by omega, (Nat.mul_le_mul_left 2 hz).trans hr⟩
-
-end ClassField.CriticalPair
 
 /-! ## Standard data -/
 

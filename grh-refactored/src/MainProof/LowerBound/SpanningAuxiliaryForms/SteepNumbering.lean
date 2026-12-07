@@ -1,6 +1,6 @@
 module
 
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.SteepParameters
 public import MainProof.Data.RowIndices
 public import MainProof.Data.LiftRanks

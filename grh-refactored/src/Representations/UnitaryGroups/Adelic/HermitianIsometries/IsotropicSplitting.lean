@@ -1,7 +1,7 @@
 module
 
 public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
-public import AutomorphicTheory.Weil.Construction.FiniteMultiplier
+public import NumberTheory.ClassField.SplittingCharacters.TraceOneAdele
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.RationalCoordinates
 public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.RationalPoints
 public import Representations.UnitaryGroups.Adelic.Unitary.Defs
@@ -54,7 +54,7 @@ Notions from other files:
 Known; see `Lib.Adelic.Witt.IwasawaDecomposition` and `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
-open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
@@ -118,7 +118,7 @@ lemma signs_comp_refl {m : Sort*} {t : m → ℤˣ} : t ∘ Equiv.refl m = t := 
 
 attribute [local simp] Exchange.IsOrthoIntegral
 
-open Analysis.Exchange NumberFields.Exchange in
+open NumberFields.Exchange in
 /-- The adelic frame `x` of hyperbolic space is orthonormal at infinity and integral. -/
 lemma Exchange.isOrthoIntegral_hyperbolicSpace_x : IsOrthoIntegral (hyperbolicSpace E p).x.val := by
   -- The entries are integral; at the infinite places the diagonal entries of
@@ -129,7 +129,7 @@ lemma Exchange.isOrthoIntegral_hyperbolicSpace_x : IsOrthoIntegral (hyperbolicSp
       ← Complex.ofReal_mul, ite_add_ite, h_half, eq_comm]
   · simp [hyperbolicSpace, ite_mem, star_mem_Ô, traceOneAdele_mem, mul_mem, Matrix.one_apply]
 
-open Analysis.Exchange NumberFields.Exchange in
+open NumberFields.Exchange in
 /-- The inverse `x⁻¹` of the adelic frame of hyperbolic space is orthonormal at infinity and
 integral. -/
 lemma Exchange.isOrthoIntegral_hyperbolicSpace_x_inv :
@@ -141,7 +141,7 @@ lemma Exchange.isOrthoIntegral_hyperbolicSpace_x_inv :
   · simp [hyperbolicSpace, ← map_inv, ite_mem, star_mem_Ô, traceOneAdele_mem, mul_mem,
       Matrix.one_apply]
 
-open Analysis.Exchange NumberFields.Exchange in
+open NumberFields.Exchange in
 /-- For the hyperbolic space `hyperbolicSpace E p` of rank `2 p` (Gram matrix with blocks
 `(0, 1; 1, 0)`), consider its adelic frame `x`, which carries the Gram matrix to the signed standard
 form with signs `+1` on the first `p` and `−1` on the last `p` coordinates. Both `x` and its inverse
@@ -153,7 +153,7 @@ lemma Exchange.isOrthoIntegral_hyperbolicSpace :
   ⟨isOrthoIntegral_hyperbolicSpace_x, isOrthoIntegral_hyperbolicSpace_x_inv⟩
 
 namespace Exchange.IsOrthoIntegral
-open Analysis.Exchange NumberFields.Exchange
+open NumberFields.Exchange
 
 omit [WeilData E] in
 lemma one [Fintype n] :
@@ -300,7 +300,7 @@ structure Space.Splitting (p : Type*) [Fintype p] [DecidableEq p] where
   /-- The rank of V is the rank of V₀ plus twice the number of columns of k. -/
   protected card_eq : card n = card n₀ + 2 * card p
 
-open Analysis.Exchange NumberFields.Exchange in
+open NumberFields.Exchange in
 variable (p) in
 /-- The orthogonal sum of hyperbolic space of rank 2p and V₀. -/
 def Exchange.hyperbolicSum : Space E ((p ⊕ p) ⊕ n₀) (hyperbolicSigns p ⊕ᵥ s₀) :=
@@ -308,7 +308,7 @@ def Exchange.hyperbolicSum : Space E ((p ⊕ p) ⊕ n₀) (hyperbolicSigns p ⊕
 
 variable {V V₀}
 
-open Analysis.Exchange NumberFields.Exchange in
+open NumberFields.Exchange in
 /-- The splitting of `V` over `V₀` whose frames `l`, `k` and embedding `i` are the three column
 blocks of a matrix `M` over `E`, given that `Mᴴ J M` is the Gram matrix of hyperbolic space plus
 `V₀` (the hypothesis `h_gram`) and that the ranks agree (the hypothesis `h_card`). -/

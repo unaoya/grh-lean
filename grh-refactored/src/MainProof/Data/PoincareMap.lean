@@ -11,7 +11,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Scala
 public import MainProof.Data.ChosenLevel
 public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import Representations.UnitaryGroups.Weil.Periods.Grading
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 
 /-!
 # The Poincaré map
@@ -36,7 +36,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `UpperBound.Seesaw.SeesawIdentity` for related work.
+See `MainProof.MainInequality.SeesawIdentity` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil

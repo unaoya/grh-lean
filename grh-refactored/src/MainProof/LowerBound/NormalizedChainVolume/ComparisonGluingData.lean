@@ -12,7 +12,7 @@ public import KeyTheorems.ChainVolume.ComparisonOperators.ProductsSpan
 public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.KernelClassPairing
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -58,7 +58,6 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.Chose
 public import MainProof.Data.LevelMChosenPlaces
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -85,7 +84,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import Representations.FiniteGL.BadTypeCoefficients
@@ -96,6 +95,8 @@ public import AutomorphicTheory.AutomorphicForm.FormSpaces.GoodLevelDimension
 public import KeyTheorems.ChainVolume.ComparisonOperators.GluingMapBounds
 public import KeyTheorems.ChainVolume.ComparisonOperators.GluingMaps
 public import KeyTheorems.ChainVolume.ComparisonOperators.GluedFalseLiftPeriods
+
+public import KeyTheorems.ChainVolume.CarrierForms.ExchangeKernelsAtRows
 
 /-!
 # Gluing data for the normalized chain volume
@@ -146,11 +147,6 @@ variable {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex)
 
 /-! ### Tuples of forms on `V°`, the splitting and the lattices -/
 
-/-- The hook number `hk` of the negative partition `μ⁻` gives the weight of the forms on
-`V°` used by the comparison operator. The source in the literature is undetermined. -/
-abbrev hookNumberMinus : ℤ :=
-  hookNumber (untwistedDescentPair j).colsMinus (rankAt fun _ ↦ (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r))
-
 /-- `𝒜^⊕`: one copy of the forms on `V°` for each choice. The level `J (ϖ²)` is sufficiently small
 (all stabilisers of classes are trivial), so a form is the table of its values at representatives
 of the classes, and an inner product is a plain sum over the classes. -/
@@ -159,9 +155,39 @@ abbrev _root_.AdmissibleData.FormTuple : Type := PiLp 2 fun _ : (Exchange.Choice
 
 variable (ϑ : (ClassField.Twist D.E (D.M * D.N)))
 
+/-! ### The first factors -/
+
+/-- The unscaled first-factor series `Υ_{ϑ,i}` at the finite point `h`. -/
+abbrev _root_.AdmissibleData.firstFactorSeries (bases : Exchange.ShortRowBases D.m D.piM)
+    (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))
+    (h : Gf D.E (FirstFactorIndex D.RowIndex D.m j)) :
+    WeylIndex (FirstFactorIndex D.RowIndex D.m j) (untwistedDescentPair j).colsPlus → ℂ :=
+  Exchange.firstFactorSeriesAtRows D.RowIndex D.m j (D.posRank j)
+    (D.twistModulus ϑ 2) (D.untwistedModulus 2)
+    (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ))
+    (Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j)
+    (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar) i.matrix
+    (untwistedDescentPair j).colsPlus
+    (Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j)
+      (Exchange.rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos))
+    i.rowChoice.rows (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1) i.rowChoice.classRep h
+
+/-- The first factor `φ″_{ϑ,i}` is the complex conjugate of `c″ Υ_{ϑ,i}`,
+where `c″ = leftSideSeriesScale j` and `Υ_{ϑ,i}` is the first-factor series. -/
+def _root_.AdmissibleData.firstFactor (bases : Exchange.ShortRowBases D.m D.piM)
+    (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))
+    (h : Gf D.E (FirstFactorIndex D.RowIndex D.m j)) :
+    WeylIndex (FirstFactorIndex D.RowIndex D.m j) (untwistedDescentPair j).colsPlus → ℂ :=
+  star (leftSideSeriesScale j • AdmissibleData.firstFactorSeries j ϑ bases i h)
+
+/-- The hook number `hk` of the negative partition `μ⁻` gives the weight of the forms on
+`V°` used by the comparison operator. The source in the literature is undetermined. -/
+abbrev _root_.AdmissibleData.hookNumberMinus : ℤ :=
+  hookNumber (untwistedDescentPair j).colsMinus (rankAt fun _ ↦ (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r))
+
 /-- The positive and negative column heights of the standard descent pair are below the
 ranks of the first and second carrier factors. -/
-lemma hasColumnsBelow_carrierFactors :
+lemma _root_.AdmissibleData.hasColumnsBelow_carrierFactors :
     HasColumnsBelow (D.RowIndex ⊕ Fin D.t) (FirstFactorIndex D.RowIndex D.m j)
       (D.descentPair ϑ j).colsPlus ∧
     HasColumnsBelow (D.RowIndex ⊕ Fin D.t) (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)
@@ -187,7 +213,7 @@ lemma hasColumnsBelow_carrierFactors :
       omega
 
 /-- The terminal block length is at least the row rank plus `9 * D.m + 1`. -/
-lemma rowRank_add_nine_mul_m_add_one_le_blockLength :
+lemma _root_.AdmissibleData.rowRank_add_nine_mul_m_add_one_le_blockLength :
     D.r + 9 * D.m + 1 ≤ D.t := by
   have h_rows : 9 * D.m + 3 ≤ D.r := by
     simpa only [D.card_rowIndex] using D.nine_mul_m_add_three_le_card_rowIndex
@@ -196,7 +222,7 @@ lemma rowRank_add_nine_mul_m_add_one_le_blockLength :
 
 /-- For each residue matrix used in gluing, the lattice at the chosen places for the trivial
 twist. Its point is used at every twist. -/
-abbrev GluingLattices :=
+abbrev _root_.AdmissibleData.GluingLattices :=
   Matrix (CarrierIndex D.m) (FirstFactorIndex D.RowIndex D.m j)
       (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).chosenModulusSq.ResidueRing →
     DividedLattice (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j)
@@ -204,38 +230,13 @@ abbrev GluingLattices :=
 -- Keeps definitional checks from unfolding the finite sums.
 /-- The lattice at the twist `ϑ` with the same point as the supplied lattice for the residue
 matrix `i.1` at the trivial twist. -/
-def glueLattice (L : GluingLattices j) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) :
+def _root_.AdmissibleData.glueLattice (L : AdmissibleData.GluingLattices j) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) :
     DividedLattice (D.descentPair ϑ j) :=
   { L i.1 with }
 
-/-! ### The first factors -/
-
-/-- The unscaled first-factor series `Υ_{ϑ,i}` at the finite point `h`. -/
-abbrev firstFactorSeries (bases : Exchange.ShortRowBases D.m D.piM)
-    (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))
-    (h : Gf D.E (FirstFactorIndex D.RowIndex D.m j)) :
-    WeylIndex (FirstFactorIndex D.RowIndex D.m j) (untwistedDescentPair j).colsPlus → ℂ :=
-  let cols := (untwistedDescentPair j).colsPlus
-  let order := Exchange.positiveColumnEquiv D.basisNumber D.m j (D.posRank j)
-    (Exchange.rowRank_add_stage_eq_posRank_add_chainLength D.r D.k D.m j D.r_add_one D.k_pos)
-  let rows := Exchange.constantRows D.m j (D.posRank j) cols i.rowChoice.rows
-    (UnitaryGroups.Space.classBasisRows bases i.rowChoice.1)
-  Exchange.leftSideSeries (n := D.RowIndex) D.m j
-      (D.twistModulus ϑ 2) (D.untwistedModulus 2)
-      (ThetaLift.Rows.reduceToChosenModulusSq (S := D.levelPlaces ϑ))
-      (Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j)
-      (ClassField.AutChar.twistedPower D.chiM j ϑ.toTameChar) i.matrix i.rowChoice.classRep
-      (Exchange.stackedDetProdCoords cols order rows) h
-
-/-- The first factor `φ″_{ϑ,i}`, the complex conjugate of `c″ Υ_{ϑ,i}`, where `Υ_{ϑ,i}`
-(`leftSideSeries`) is a function on the finite points of `U(V″)` and `c″ = leftSideSeriesScale j`. -/
-def firstFactor (bases : (Exchange.ShortRowBases D.m D.piM)) (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) (h : Gf D.E (FirstFactorIndex D.RowIndex D.m j)) :
-    WeylIndex (FirstFactorIndex D.RowIndex D.m j) (untwistedDescentPair j).colsPlus → ℂ :=
-  star (leftSideSeriesScale j • firstFactorSeries j ϑ bases i h)
-
 /-- `2 * card D.RowIndex + 2 * card (FirstFactorIndex D.RowIndex D.m j) + 3` is less than
 the target rank of the standard descent pair. -/
-lemma two_mul_card_add_firstFactor_lt_targetRank :
+lemma _root_.AdmissibleData.two_mul_card_add_firstFactor_lt_targetRank :
     2 * card D.RowIndex + 2 * card (FirstFactorIndex D.RowIndex D.m j) + 3 <
       card (D.RowIndex ⊕ Fin D.t) := by
   rw [D.card_rowIndex_sum_fin, D.card_rowIndex,
@@ -247,7 +248,7 @@ lemma two_mul_card_add_firstFactor_lt_targetRank :
 
 /-- `(2 * card (SecondFactorIndex D.RowIndex D.m D.t D.r))^2 < D.levelPrime 0`
 bounds the rank used in the residue-class pairing. -/
-lemma sq_two_mul_card_secondFactorIndex_lt_levelPrime (D : AdmissibleData P) :
+lemma _root_.AdmissibleData.sq_two_mul_card_secondFactorIndex_lt_levelPrime (D : AdmissibleData P) :
     (2 * card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)) ^ 2 < D.levelPrime 0 := by
   have h_second : card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) ≤ D.t :=
     Exchange.card_secondFactorIndex_le D.card_rowIndex.le (by
@@ -262,7 +263,7 @@ lemma sq_two_mul_card_secondFactorIndex_lt_levelPrime (D : AdmissibleData P) :
 
 /-- The orthogonal of the projected principal-level lift is the orthogonal of the
 range of the lift restricted to the good forms. -/
-lemma projectedLiftOrthogonal_eq_goodLift_range_orthogonal :
+lemma _root_.AdmissibleData.projectedLiftOrthogonal_eq_goodLift_range_orthogonal :
     (D.descentPair ϑ j).projectedLiftOrthogonal (D.fitsParams_descentPair ϑ j) D.e₀ =
       (D.goodLift ϑ j).rangeᗮ := by
   classical
@@ -300,7 +301,7 @@ lemma projectedLiftOrthogonal_eq_goodLift_range_orthogonal :
     _ = _ := congrArg (fun f : D.GoodForm (D.spaceW j) →ₗ[ℂ] O.FormV ↦ f.rangeᗮ) h_restricted
 
 /-- The tame part of the descent character at a chosen place has order dividing `q₂`. -/
-lemma descentPair_tamePart_chosenPlace_pow_q₂_eq_one (i : (D.descentPair ϑ j).ChosenIndex) :
+lemma _root_.AdmissibleData.descentPair_tamePart_chosenPlace_pow_q₂_eq_one (i : (D.descentPair ϑ j).ChosenIndex) :
     (D.descentPair ϑ j).tamePart ((D.descentPair ϑ j).chosenPlace i) ^ P.q₂ D.towerExp = 1 := by
   have h_mem : D.piM ∈ ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) i).asIdeal := by
     obtain ⟨k, w, hw, -⟩ := i

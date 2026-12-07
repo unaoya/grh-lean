@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.ClassField.HeckeL.NormOneEulerProductProperties
-public import AutomorphicTheory.Weil.WeilData
+public import NumberTheory.ClassField.SplittingCharacters.WeilData
 public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 
 /-! # Algebraic base change of weighted norm-one characters -/

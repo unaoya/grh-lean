@@ -1,8 +1,9 @@
 module
 
+import NumberTheory.ClassField.NumberTheory.Twists.CriticalPairRankBounds
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -18,7 +19,7 @@ public import AutomorphicTheory.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.AdmissibleData
 public import KeyTheorems.ChainVolume.CarrierForms.ClassSumExchanges
 public import KeyTheorems.ChainVolume.CarrierForms.FirstFactorBounds
-public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
+public import MainProof.Data.NearPairs
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import NumberTheory.ClassField.NumberTheory.Twists.LValues.CriticalPairRatios
@@ -72,24 +73,6 @@ open PoincareMap
 
 noncomputable section
 
-namespace ClassField.CriticalPair
-
-open NumberField Fintype
-
-/-- The last of the four rank-one blocks has at least four indices, and no more than the
-allowed rank, under bounds on the two endpoints for the main pair's evaluation point. -/
-private lemma IsMainPair.lastBlockRank_bounds
-    {E : Type} [Field E] [CMType E] {allowed : Set (FinPlace E)}
-    {pointUpper : ℕ} {weightUpper : ℝ} {p : CriticalPair E allowed pointUpper weightUpper}
-    {j m r : ℕ} {ω : (w : FinPlace E) → MulChar (ResField w) ℂ}
-    {liftWeightAtJ : InfinitePlace E → ℕ}
-    (hp : p.IsMainPair j m r ω liftWeightAtJ) (hm : 11 ≤ m) (hr : 2 * r ≤ pointUpper) :
-    12 ≤ p.z ∧ 2 * p.z - 20 ≤ pointUpper := by
-  obtain ⟨h_min, h_max⟩ := hp.z_mem
-  exact ⟨by omega, by omega⟩
-
-end ClassField.CriticalPair
-
 open Matrix Fintype Real Finset IsUltrametricDist Rows ThetaLift.LValueData Submodule AutChar
 
 /-! ## Standard data -/
@@ -111,11 +94,38 @@ noncomputable def integralAlgebraicPartGeometricMean {n : Type} [Fintype n] [Dec
     (fun χ ↦ (q₃ χ).integralAlgebraicPart (hq₃ χ).hasLiftRank .one)
     (fun χ ↦ (q₁ χ).integralAlgebraicPart (hq₁ χ).hasLiftRank .one)
 
-/-- The standard last block has rank `2 * z - 20 ≤ t` and `12 ≤ z`. -/
-lemma mainPairLastBlockRank_bounds {j : D.LiftIndex} {mainPair : D.CriticalPair}
-    (hMainPair : mainPair.IsMainPair j) : 12 ≤ mainPair.z ∧ 2 * mainPair.z - 20 ≤ D.t :=
-  ClassField.CriticalPair.IsMainPair.lastBlockRank_bounds hMainPair (by have := D.ten_thousand_le_m; omega)
-    (Nat.mul_le_mul_right D.r (by decide : 2 ≤ 5))
+/-- The point of the standard main pair satisfies the lower bound for the last block. -/
+lemma twelve_le_mainPair_z {j : D.LiftIndex} {mainPair : D.CriticalPair}
+    (hMainPair : mainPair.IsMainPair j) : 12 ≤ mainPair.z :=
+  (ClassField.CriticalPair.IsMainPair.lastBlockRank_bounds hMainPair (by have := D.ten_thousand_le_m; omega)
+    (Nat.mul_le_mul_right D.r (by decide : 2 ≤ 5))).1
+
+/-- The last block of the standard main pair has rank at most the ambient bound. -/
+lemma mainPairLastBlockRank_le_t {j : D.LiftIndex} {mainPair : D.CriticalPair}
+    (hMainPair : mainPair.IsMainPair j) : 2 * mainPair.z - 20 ≤ D.t :=
+  (ClassField.CriticalPair.IsMainPair.lastBlockRank_bounds hMainPair (by have := D.ten_thousand_le_m; omega)
+    (Nat.mul_le_mul_right D.r (by decide : 2 ≤ 5))).2
+
+/-- The untwisted integral part in the last block for the given tame character. -/
+noncomputable def mainPairLastBlockValue {j : D.LiftIndex}
+    {mainPair : D.CriticalPair} (hp : mainPair.IsMainPair j)
+    (χ : tameChars D.finite_isChosen.toFinset) : ℂ :=
+  let pair : D.CriticalPair := emptyRowPairAtLastBlock D.finite_isChosen D.le_of_hasLogBound
+    mainPair.z (twelve_le_mainPair_z hp) (mainPairLastBlockRank_le_t hp) χ
+  let h_empty : pair.HasEmptyRow (Fin (2 * mainPair.z - 20)) :=
+    (emptyRowPairAtLastBlock_spec D.finite_isChosen D.le_of_hasLogBound
+    (twelve_le_mainPair_z hp) (mainPairLastBlockRank_le_t hp) χ).2
+  pair.integralAlgebraicPart h_empty.hasLiftRank .one
+
+/-- The untwisted integral part in the four-row block for the given tame character. -/
+noncomputable def mainPairFourRowBlockValue
+    (χ : tameChars D.finite_isChosen.toFinset) : ℂ :=
+  let h_rows : Fintype.card (Fin 4) ≤ D.t :=
+    (Fintype.card_fin 4).trans_le D.nat_le_of_hasLogBound
+  let pair : D.CriticalPair := emptyRowPair D.finite_isChosen D.le_of_hasLogBound (Fin 4) (by simp) h_rows χ
+  let h_empty : pair.HasEmptyRow (Fin 4) :=
+    (emptyRowPair_spec D.finite_isChosen D.le_of_hasLogBound (Fin 4) (by simp) h_rows (by simp) χ).2
+  pair.integralAlgebraicPart h_empty.hasLiftRank .one
 
 /-- At the supplied point `y`, the test-form coefficient is the product of the sharpness
 vacuum scale, the untwisted empty-row block value, and the character mean of the last two blocks. -/
@@ -123,14 +133,10 @@ noncomputable def mainPairTestCoefficient {j : D.LiftIndex} {mainPair q₂ : D.C
     (hMainPair : mainPair.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4))
     (y : Fin 12 × Unit → 𝔸f D.E) : ℂ :=
   letI : Fintype (tameChars D.finite_isChosen.toFinset) := ofFinite _
-  let h_last : 12 ≤ mainPair.z ∧ 2 * mainPair.z - 20 ≤ D.t :=
-    mainPairLastBlockRank_bounds hMainPair
   testFormMultiplier P D.towerExp D.M D.lossFactorCount (fun τ ↦ mainPair.negWeight τ - mainPair.z)
     y (q₂.integralAlgebraicPart hq₂.hasLiftRank .one)
-    (integralAlgebraicPartGeometricMean
-      (fun χ ↦ (emptyRowPairAtLastBlock_spec D.finite_isChosen D.le_of_hasLogBound h_last.1 h_last.2 χ).2)
-      (fun χ ↦ (emptyRowPair_spec D.finite_isChosen D.le_of_hasLogBound (Fin 4)
-        (by simp) ((Fintype.card_fin 4).trans_le D.nat_le_of_hasLogBound) (by simp) χ).2))
+    (ThetaLift.finiteProductGeometricMean (mainPairFourRowBlockValue (D := D))
+      (mainPairLastBlockValue hMainPair))
 
 /-- The sharpness vacuum contributes at most the exponential of the standard degree budget. -/
 private lemma sharpnessVacuumConjugateBound_le_standardExp (D : AdmissibleData P) (degree : D.Φ → ℕ)
@@ -144,12 +150,11 @@ private lemma sharpnessVacuumConjugateBound_le_standardExp (D : AdmissibleData P
 
 /-- The common-level class-count bound is at most `exp (D.x ^ 30)`. -/
 private lemma emptyRowClassCountBound_le_exp (D : AdmissibleData P) :
-    let f := Core.numInfPlaces D.E
-    let rank := 2 * D.n D.m
-    let shortBasis : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * rank) ^ 2) ^ 3
-    exp ((4 * f * rank ^ 2 : ℕ) * log shortBasis + (2 * f * rank ^ 2 : ℕ) * log D.M) ≤
-      exp (D.x ^ 30) := by
-  intro f rank shortBasis
+    ThetaLift.emptyRowClassCountFactor P D.towerExp D.M (2 * D.n D.m) ≤ exp (D.x ^ 30) := by
+  rw [ThetaLift.emptyRowClassCountFactor_eq_exp]
+  let f := Core.numInfPlaces D.E
+  let rank := 2 * D.n D.m
+  let shortBasis : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * rank) ^ 2) ^ 3
   have h_basis : ((4 * f * rank ^ 2 : ℕ) : ℝ) * log shortBasis ≤ D.x ^ 29 := by
     simpa only [rank, shortBasis, f, Nat.cast_mul, Nat.cast_ofNat] using D.le_of_hasLogBound
   have h_level : ((2 * f * rank ^ 2 : ℕ) : ℝ) ≤ D.x ^ 29 := by
@@ -169,22 +174,26 @@ private lemma emptyRowMultiplierLog_le (D : AdmissibleData P) (m : ℕ) (hm : m 
     D.hasLogUpper_of_le ((Nat.div_le_self _ _).trans hm)
   exact D.le_of_hasLogBound
 
+/-- The conjugate norm bound for one standard empty-row block of rank `m`. -/
+noncomputable abbrev emptyRowConjugateBound (D : AdmissibleData P) (m : ℕ) : ℝ :=
+  ThetaLift.emptyRowConjugateNormBound P D.towerExp D.M D.M (2 * D.n D.m)
+    (D.r * D.t) m (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
+
 /-- The class-count, normalization, residue and vacuum factors for one empty-row block
 give a conjugate bound of `exp (D.x ^ 34)` at every rank at most `D.t`. -/
 private lemma emptyRowConjugateBound_le_exp (D : AdmissibleData P) (m : ℕ) (hm : m ≤ D.t) :
-    let chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime
-    let f := Core.numInfPlaces D.E
-    let rank := 2 * D.n D.m
-    let shortBasis : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * rank) ^ 2) ^ 3
-    let classSize := exp ((4 * f * rank ^ 2 : ℕ) * log shortBasis + (2 * f * rank ^ 2 : ℕ) * log D.M)
-    let C := (∏ i, ((chosen i).q : ℝ)) ^ m *
-      exp (P.vacuumConjugateExponent D.towerExp m + (card D.Φ * m : ℕ) * log 4)
-    exp (log D.chosenGroupOrder + 8 * f * (m / 2 : ℕ) * log D.M) *
-      (classSize * (classSize * C) ^ 2) ≤ exp (D.x ^ 34) := by
-  intro chosen f rank shortBasis classSize C
+    D.emptyRowConjugateBound m ≤ exp (D.x ^ 34) := by
+  let chosen := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime
+  let classSize := ThetaLift.emptyRowClassCountFactor P D.towerExp D.M (2 * D.n D.m)
+  let C := (∏ i, ((chosen i).q : ℝ)) ^ m *
+    exp (P.vacuumConjugateExponent D.towerExp m + (card D.Φ * m : ℕ) * log 4)
+  have h_conjugateBound : D.emptyRowConjugateBound m =
+      exp (log D.chosenGroupOrder + 8 * D.f * (m / 2 : ℕ) * log D.M) *
+        (classSize * (classSize * C) ^ 2) := rfl
+  rw [h_conjugateBound]
   let : D.HasLogUpper m (5 * D.logX + 8) := D.hasLogUpper_of_le hm
   have h_class : classSize ≤ exp (D.x ^ 30) := emptyRowClassCountBound_le_exp D
-  have h_multiplier : log D.chosenGroupOrder + 8 * f * (m / 2 : ℕ) * log D.M ≤ D.x ^ 33 :=
+  have h_multiplier : log D.chosenGroupOrder + 8 * D.f * (m / 2 : ℕ) * log D.M ≤ D.x ^ 33 :=
     emptyRowMultiplierLog_le D m hm
   have h_residue : (∏ i, ((chosen i).q : ℝ)) = (D.M ^ D.f : ℝ) := by
     exact_mod_cast (D.prod_q_chosenPlace : (∏ i, (chosen i).q) = D.M ^ D.f)
@@ -193,20 +202,25 @@ private lemma emptyRowConjugateBound_le_exp (D : AdmissibleData P) (m : ℕ) (hm
     positivity
   calc
     _ ≤ exp (D.x ^ 33) * (exp (D.x ^ 30) * (exp (D.x ^ 30) * C) ^ 2) := by
-      have h_nonneg : 0 ≤ classSize := (exp_pos _).le
+      have h_nonneg : 0 ≤ classSize := by
+        simp only [classSize, ThetaLift.emptyRowClassCountFactor_eq_exp]
+        exact (exp_pos _).le
       gcongr
     _ ≤ _ := by
       apply le_exp_of_log_le
       simpa [C, h_residue, Parameters.vacuumConjugateExponent, log_mul, NeZero.ne] using D.le_of_hasLogBound
 
+/-- The size of the frame required by the test coefficient. -/
+noncomputable abbrev mainPairTestLevelFrame (D : AdmissibleData P) : ℕ :=
+  D.q₁ * P.pairedOrbitLength D.towerExp +
+    ⌈6 * D.f * D.b⌉₊ * (D.q₁ + P.pairedOrbitLength D.towerExp)
+
 /-- The paired period and degree budget give a frame of size `q₁ * period + R * (q₁ + period) ≤ M`. -/
 lemma mainPairTestLevelFrame_le (D : AdmissibleData P) :
-    let period := P.pairedOrbitLength D.towerExp
-    let R := ⌈6 * D.f * D.b⌉₊
-    D.q₁ * period + R * (D.q₁ + period) ≤ D.M := by
-  intro period R
+    D.mainPairTestLevelFrame ≤ D.M := by
+  let period := P.pairedOrbitLength D.towerExp
   have h_pow : D.HasLogUpper ((P.d : ℝ) ^ P.ceilLogQ₁ D.towerExp) (D.logB / 100) := by
-    rw [hasLogUpper_iff, abs_of_nonneg (by positivity)]
+    rw [hasLogUpper_iff, abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) _)]
     exact P.pow_ceilLogQ₁_le_exp D.towerExp D.le_of_hasLogBound
   have h_short : (period : ℝ) ≤ D.b :=
     pairedOrbitLength_le_of_dualBasis_bound P D.towerExp
@@ -323,22 +337,25 @@ lemma fortyFive_lt_two_mul_mainPair_z (hMainPair : mainPair.IsMainPair j) : 45 <
 /-- The product of the vacuum and three empty-row bounds is at most
 `exp (f * m / k * b + 3 * x ^ 34)` for the standard main pair. -/
 lemma mainPairTestConjugateBounds_le_exp (hMainPair : mainPair.IsMainPair j) :
-    let degree := fun τ : D.Φ ↦ mainPair.negWeight τ - mainPair.z
-    let emptyRowBound (m : ℕ) := ThetaLift.emptyRowConjugateNormBound P D.towerExp D.M D.M
-      (2 * D.n D.m) (D.r * D.t) m (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-    sharpnessVacuumConjugateBound P D.towerExp D.M D.lossFactorCount degree *
-        emptyRowBound 4 * (emptyRowBound 4 * emptyRowBound (2 * mainPair.z - 20)) ≤
+    sharpnessVacuumConjugateBound P D.towerExp D.M D.lossFactorCount
+        (fun τ : D.Φ ↦ mainPair.negWeight τ - mainPair.z) *
+      D.emptyRowConjugateBound 4 *
+      (D.emptyRowConjugateBound 4 * D.emptyRowConjugateBound (2 * mainPair.z - 20)) ≤
       exp (D.f * D.m / D.k * D.b + 3 * D.x ^ 34) := by
-  intro degree emptyRowBound
+  let degree := fun τ : D.Φ ↦ mainPair.negWeight τ - mainPair.z
   have h_conditions := mainPairTestDegreeConditions hMainPair
   have h_vacuum := sharpnessVacuumConjugateBound_le_standardExp D degree (fun τ ↦ h_conditions.2.1 τ)
   have h₄ := emptyRowConjugateBound_le_exp D 4 D.nat_le_of_hasLogBound
-  have h_last := emptyRowConjugateBound_le_exp D (2 * mainPair.z - 20) (mainPairLastBlockRank_bounds hMainPair).2
+  have h_last := emptyRowConjugateBound_le_exp D (2 * mainPair.z - 20) (mainPairLastBlockRank_le_t hMainPair)
+  have h_nonneg (m : ℕ) : 0 ≤ D.emptyRowConjugateBound m := by
+    rw [emptyRowConjugateBound.eq_def, ThetaLift.emptyRowConjugateNormBound.eq_def]
+    rw [ThetaLift.emptyRowClassCountFactor_eq_exp]
+    exact mul_nonneg (exp_nonneg _) (mul_nonneg (exp_nonneg _) (sq_nonneg _))
   calc
-    _ ≤ exp (D.f * D.m / D.k * D.b) * exp (D.x ^ 34) * (exp (D.x ^ 34) * exp (D.x ^ 34)) := by
-      simp only [emptyRowBound, ThetaLift.emptyRowConjugateNormBound]
-      gcongr
-      exacts [h₄, h₄, h_last]
+    _ ≤ exp (D.f * D.m / D.k * D.b) * exp (D.x ^ 34) * (exp (D.x ^ 34) * exp (D.x ^ 34)) :=
+      mul_le_mul (mul_le_mul h_vacuum h₄ (h_nonneg 4) (exp_nonneg _))
+        (mul_le_mul h₄ h_last (h_nonneg _) (exp_nonneg _))
+        (mul_nonneg (h_nonneg 4) (h_nonneg _)) (mul_nonneg (exp_nonneg _) (exp_nonneg _))
     _ = _ := by
       simp only [← exp_add]
       ring_nf

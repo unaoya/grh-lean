@@ -1,5 +1,7 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.GeneratorPlaces
 public import MainProof.Data.CompositeLift
 public import MainProof.Data.TerminalBranching
 public import MainProof.Data.LevelPrimeCharacters
@@ -38,7 +40,7 @@ section DualPoint
 
 local instance {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
-  P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+  P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (D.N_modEq_one_conductor)
 
 variable {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
 
@@ -46,12 +48,20 @@ variable {P : Parameters} (D : AdmissibleData P) [PadicPlace D.N]
 abbrev dualPointN (j : ℕ) : Gf D.E (D.X j) :=
   IsSplitLevel.dualLevelDiagonalPoint (N := D.N) (P.conjugateInducedPlaces D.towerExp D.N) (D.InitIndex j) D.piNPlaces
 
+/-- The inverse split-level diagonal takes the level point to its dual. -/
+lemma diagPointN_mul_embedGL_diagNInv (j : ℕ) :
+    D.diagPointN j * IsSplitLevel.embedGL
+      (IsSplitLevel.diagNInv (P := P.conjugateInducedPlaces D.towerExp D.N) (n := D.InitIndex j)) =
+      D.dualPointN j := by
+  simp only [diagPointN, diagPoint, dualPointN, IsSplitLevel.dualLevelDiagonalPoint,
+    IsSplitLevel.levelDiagonalPoint, map_inv]
+
 end DualPoint
 
 variable {P : Parameters} (D : AdmissibleData P)
 
 variable (g₀ : GInf D.E (D.signsY 0))
-  (t₀ : (WeylIndex (D.X 0) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
+  (t₀ : (WeylIndex (D.X 0) D.liftColumnCounts → ℂ) →ₗ[ℂ] ℂ) (scale : ℂˣ)
 
 /-- Evaluate the projected map at a ramified source form using the scaled inclusion. -/
 lemma projectedPoincareAt_apply (s : D.chosenGL) (φ : D.RamifiedSourceForm) :
@@ -92,8 +102,7 @@ lemma expandedChainDatum_spec
         ThetaLift.restrictWeightedChainSum (D.liftKernel ϑ) (expandChain Ψ) D.translateDatum D.m
           D.SourceForm D.restrictToY φ := by
   classical
-  have h_mod := Parameters.modEq_one_of_q₂_sq (P := P)
-    (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   have h_split : IsSplitLevel D.piNPlaces D.N :=
     isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
   have h_m := D.m_eq_two_mul_varrho_add_two
@@ -126,7 +135,7 @@ lemma expandedChainDatum_spec
     exact h_inv
   rw [compositeLift, ThetaLift.restrictPairedTensorLift, h_lift]
   let forms (j : ℕ) := AlgForm (D.X j)
-    (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    D.liftColumnCounts
     (fun τ ↦ lastWeightEntryAt j (D.n (j - 1)) (D.liftWeight j τ))
   have h_stage {l : ℕ} (hl : l = D.m) (F : ∀ j : ℕ, forms j) :
       LinearEquiv.cast (R := ℂ) (M := fun j ↦ ↥(forms j)) hl (F l) = F D.m := by

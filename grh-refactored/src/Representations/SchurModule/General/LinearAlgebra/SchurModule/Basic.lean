@@ -1,6 +1,8 @@
 module
 
 public import Foundations.PowerSeries.General.Algebra.FockPolynomialOperations
+public import Foundations.PowerSeries.General.Algebra.HomogeneousMonomials
+public import Foundations.PowerSeries.General.Algebra.SymmetricPowerMatrices
 public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixWeightsAndSubstitutions
 public import Foundations.LinearAlgebra.Base
 public import Foundations.PowerSeries.General.Algebra.PolynomialOperators
@@ -343,9 +345,7 @@ def toPoly : (WeylIndexFamily n κ → R) →ₗ[R] MatrixPoly ((τ : Φ) × n �
 as a tensor it is the tensor of `y` (`fillingMatrixOver_mulVec_weylEval`). -/
 def weylEval (i : WeylIndexFamily n κ) : R := (nablaBasis R n κ i).eval y
 
-variable [Fintype m] (z : Matrix m σ R) {R' : Type _} [CommRing R'] [Fintype σ] [DecidableEq σ]
-
-/-! ### Linear substitutions, symmetric powers and polynomials from coefficients -/
+/-! ### Linear substitutions and the Fock pairing -/
 
 /-- The chain rule for a linear substitution: the derivative of `p(zᵀx)` in `x_i` is
 `Σ_a z_{ia} (∂p/∂x_a)(zᵀx)`. -/
@@ -377,73 +377,6 @@ lemma fockPairing_linSubst {σ m R : Type} [CommRing R] [Fintype m] (z : Matrix 
     have h_subst : linSubst zᵀ (p * X i) = ∑ a : σ, z i a • (linSubst zᵀ p * X a) := by
       simp [linSubst, univ.mul_sum]
     simp [fockPairing_mul_X, pderiv_linSubst, h_subst, hp, -fockPairing]
-
-variable {n} (a : ℕ) (ψ : R →+* R') (A B : Matrix σ σ R)
-
-variable (σ) in
-/-- The exponents of the monomials of degree `a` in variables indexed by `σ`. -/
-abbrev Monomials : Type := ↥((univ : Finset σ).finsuppAntidiag a)
-
-omit [DecidableEq σ] in
-/-- `linSubst A` substitutes for each variable the linear form of the matching row of `Aᵀ`. -/
-lemma linSubst_eq_bind₁ : linSubst A = bind₁ Aᵀ.toMvPolynomial := by
-  ext s : 1
-  simp [linSubst, Matrix.toMvPolynomial, smul_eq_C_mul, C_mul_X_eq_monomial]
-
-@[simp]
-lemma linSubst_one : linSubst 1 f = f := by simp [linSubst_eq_bind₁]
-
-omit [DecidableEq σ] in
-lemma linSubst_mul : linSubst (A * B) f = linSubst A (linSubst B f) := by
-  simp [linSubst_eq_bind₁, bind₁_bind₁, ← toMvPolynomial_mul]
-
-variable {a f} {S : Type _} [Fintype S] [DecidableEq S] (α : Monomials σ a)
-
-lemma Monomials.degree_eq : α.val.degree = a := by
-  simpa [degree_eq_sum] using (mem_finsuppAntidiag.mp α.property).left
-
-lemma Monomials.isHomogeneous_linSubst : (linSubst A (monomial α 1)).IsHomogeneous a := by
-  rw [linSubst_eq_bind₁, ← aeval_eq_bind₁]
-  simpa only [one_mul] using
-    (isHomogeneous_monomial (1 : R) α.degree_eq).aeval _ Aᵀ.toMvPolynomial_isHomogeneous
-
-/-- A polynomial `f`, homogeneous of degree `a` in finitely many variables, is the sum of its terms
-`f.coeff β • X ^ β` over the exponents `β` of degree `a`. -/
-lemma sum_monomials_eq_of_isHomogeneous (hf : f.IsHomogeneous a) :
-    ∑ β : Monomials σ a, f.coeff β • monomial β 1 = f := by
-  ext d
-  -- Only the term `β = d` contributes; if `d` has another degree, `f.coeff d = 0`.
-  simpa [coeff_sum, eq_comm, sum_attach _ fun β ↦ ite _ (f.coeff β) 0, ← degree_eq_sum] using
-    hf.coeff_eq_zero (d := d)
-
-/-- The a-th symmetric power: the homomorphism sending a square matrix A to the matrix, in the
-monomial basis, of `FormalSeries.linSubst` A on forms of degree a. -/
-def symPowMatrix (a : ℕ) : Matrix σ σ R →* Matrix (Monomials σ a) (Monomials σ a) R where
-  toFun A := of fun β α ↦ (linSubst A (monomial α.1 1)).coeff β.1
-  map_one' := by simp [eq_comm, one_apply, ← ext_iff]
-  map_mul' A B := by
-    ext β α
-    -- Expand `linSubst B (monomial α 1)` in the monomials of degree `a`, then apply `linSubst A`.
-    show (linSubst (A * B) (monomial α.1 1)).coeff β.1 = _
-    rw [linSubst_mul, ← sum_monomials_eq_of_isHomogeneous (α.isHomogeneous_linSubst B)]
-    simp [mul_comm, Matrix.mul_apply]
-
-/-- For a family `β` of degree-`a` exponent vectors indexed by `S`, the single exponent vector on
-the variables `(b, s)` whose value is `β_s(b)`. -/
-def exponentOf : (S → Monomials σ a) ↪ σ × S →₀ ℕ where
-  toFun β := equivFunOnFinite.symm fun x ↦ (β x.2).1 x.1
-  inj' :=
-    id fun β β' h ↦ by
-      ext s t
-      exact DFunLike.congr_fun h (t, s)
-
-/-- For a coefficient function F on families β of degree-a exponents, the polynomial ∑_β F(β)
-x^β in the variables (b,s). -/
-def polyOfCoeffs : ((S → Monomials σ a) → R) →ₗ[R] MvPolynomial (σ × S) R :=
-  ∑ β : S → Monomials σ a, monomial (R := R) (exponentOf β) ∘ₗ LinearMap.proj β
-
-lemma symPowMatrix_map : symPowMatrix a (A.map ψ) = (symPowMatrix a A).map ψ := by
-  simp [symPowMatrix, ← coeff_map, map_linSubst, ← ext_iff]
 
 end SchurModule
 

@@ -38,16 +38,6 @@ noncomputable abbrev leftSideSeriesScale (j : D.LiftIndex) : ℂ :=
   Exchange.leftSideSeriesScaleAt (n := D.RowIndex) P D.towerExp D.m j (stackedMinorDegree j)
     (D.M ^ 2) D.chosenGroupOrder (stackedMinorDenominator j)
 
-/-- `D.posRank j < card (FirstFactorIndex D.RowIndex D.m j)` leaves room for the
-positive columns in the first-factor index set. -/
-lemma posRank_lt_card_firstFactorIndex (j : D.LiftIndex) :
-    D.posRank j < card (FirstFactorIndex D.RowIndex D.m j) := by
-  have h_stage := j.property.2
-  rw [Exchange.card_firstFactorIndex h_stage, D.card_rowIndex]
-  have hk := D.k_le_r
-  unfold AdmissibleData.posRank DiscreteSeries.positiveRankAt
-  omega
-
 /-- The first-factor kernel has `r + 11*m + 1` rows, so the row count times
 `(M^4)^2` is at most `M^9`. -/
 lemma firstFactorRowCount_mul_radius_sq_le (j : D.LiftIndex) :
@@ -69,15 +59,6 @@ lemma isKernelPolydiscRadius_M_sq {d : ℕ} (hd : d ≤ D.M) :
   have hΩ : 0 < P.bigOmega D.towerExp := Parameters.bigOmega_pos
   grw [hd]
   exact D.le_of_hasLogBound
-
-/-- At degree `d ≤ D.M` and level containing `D.M ^ 2`, the conjugate kernel bound
-is at most `exp D.x₁` when each rank is at most `D.gap`. -/
-lemma modKernelConjugateBound_le_exp_x₁ {L N : Type}
-    [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
-    {d : ℕ} {𝔪 : Modulus D.E} (hL : card L ≤ D.gap) (hN : card N ≤ D.gap)
-    (hd : d ≤ D.M) (h𝔪 : ↑(D.M ^ 2) ∈ 𝔪.ideal) :
-    modKernelConjugateBound L N P D.towerExp (D.M ^ 2) d 𝔪 ≤ rexp D.x₁ :=
-  M_pow_mul_card_mul_exp_le hL hN hd h𝔪 D.le_of_hasLogBound
 
 end AdmissibleData
 

@@ -3,7 +3,6 @@ module
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.Landherr
-public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 public import Foundations.LinearAlgebra.General.LinearAlgebra.PolarDecomposition
 public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting

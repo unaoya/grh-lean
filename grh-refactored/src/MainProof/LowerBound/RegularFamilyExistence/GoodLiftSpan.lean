@@ -1,5 +1,7 @@
 module
 
+public import MainProof.Data.RegularLiftEigenspaces
+public import MainProof.Data.RegularLiftParameters
 public import MainProof.Data.DescentPairOfData
 
 public import KeyTheorems.GoodTwists.RegularFamily.ProjectionForLifts
@@ -39,11 +41,6 @@ open Submodule MonoidAlgebra Representation Gf Module ComplexOrder
 variable {s s' : D.RowIndex → ℤˣ}
 variable (V : Space D.E D.RowIndex s) (V' : Space D.E D.RowIndex s')
 
-/-- The part of the forms of principal level on `V` for the eigensystem `p`: the forms on which
-the Hecke operator at each `(w, i)` acts by the scalar `p (w, i)`. -/
-def eigenPart (p : FinPlace D.E × ℕ → ℂ) : Submodule ℂ (D.PrincipalForm V) :=
-  ⨅ x : FinPlace D.E × ℕ, ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW x).val V).eigenspace (p x)
-
 /-- Let the parameter `D.paramW` have gap `D.gap` for the signs of `V` and of `V'`. An eigensystem
 `q` that does not occur in the good forms of `V'` does not occur in those of `V`. -/
 private lemma goodForm_inf_eigenPart_eq_bot_of_eq_bot
@@ -59,12 +56,6 @@ private lemma goodForm_inf_eigenPart_eq_bot_of_eq_bot
     hs hs' (P.q₂ D.towerExp) (0 : Fin 2) q).2 h_bot
 
 end GoodEigenspaces
-
-/-- The two level primes and chosen places of the regular family. -/
-abbrev regularLiftLevel : LiftLevel D.E := ⟨D.levelPrime, {w | D.IsChosen w}⟩
-
-/-- The rank and stage bounds of the regular family. -/
-abbrev regularLiftRanks : LiftRankBounds := ⟨D.r, D.t, D.m, D.k⟩
 
 /-- The source principal forms in the descent datum are the standard principal forms. -/
 private lemma descentPair_principalFormW_eq (ϑ : ClassField.TameChar D.E (D.M * D.N))
@@ -111,6 +102,6 @@ theorem goodLift_range_le_span_hasLiftHeckePolynomial_of_regularLevel
       (D.goodForm_inf_eigenPart_eq_bot_of_eq_bot (D.spaceW j) (D.spaceW D.m) h_bot))
   dsimp only at h_span
   rw [h_range] at h_span
-  with_reducible exact h_span
+  exact h_span
 
 end AdmissibleData

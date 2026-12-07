@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import MainProof.Data.LiftTowerGrading
 public import AutomorphicTheory.AutomorphicForm.Spaces.Forms
@@ -14,7 +15,7 @@ determinant exponent. The forms on `Y_j` use its doubled Harish-Chandra
 parameter and signs, with the conjugate type used in the Petersson pairing.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil ThetaLift
 
 @[expose] public section
 
@@ -32,9 +33,9 @@ open Exchange Finset Fintype Nat
 
 variable {P : Parameters} (D : AdmissibleData P)
 
-/-- Smooth algebraic forms on `X_j` of weight (`(columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))`, `D.lastEntry j`). -/
-abbrev FormX (j : ℕ) : Submodule ℂ (Gf D.E (D.X j) → WeylIndex (D.X j) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) → ℂ) :=
-  AlgForm (D.X j) (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (D.lastEntry j)
+/-- Smooth algebraic forms on `X_j` of weight (`D.liftColumnCounts`, `D.lastEntry j`). -/
+abbrev FormX (j : ℕ) : Submodule ℂ (Gf D.E (D.X j) → WeylIndex (D.X j) D.liftColumnCounts → ℂ) :=
+  AlgForm (D.X j) D.liftColumnCounts (D.lastEntry j)
 
 variable {D}
 
@@ -45,9 +46,9 @@ variable (D)
 /-! ## Standard data -/
 
 /-- The doubled parameter `D.paramY D.m` of `Y_m` lists, in some order, the entries of twice the
-Harish-Chandra parameter λ + ρ of the weight λ with column numbers `(branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap))` and determinant
+Harish-Chandra parameter λ + ρ of the weight λ with column numbers `(branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap))` and determinant
 exponent `D.lastEntry D.m`. -/
-lemma isHCParam_paramY : IsHCParam (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) (D.paramY D.m) := by
+lemma isHCParam_paramY : IsHCParam (branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) (D.paramY D.m) := by
   exact DiscreteSeries.isHCParam_gridParamAt_lastRowStage D.basisNumber D.r_add_one
     (one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k)
     (Nat.lt_of_lt_of_le (by decide : 0 < 10000) D.ten_thousand_le_m)

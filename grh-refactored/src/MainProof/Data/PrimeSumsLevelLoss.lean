@@ -1,6 +1,6 @@
 module
 
-public import MainProof.Data.PrimeLossBounds
+public import MainProof.Data.LevelPrimeLiftLoss
 
 /-!
 # Contribution of the level prime to the standard loss budget

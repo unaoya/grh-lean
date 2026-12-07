@@ -3,7 +3,7 @@ module
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import AutomorphicTheory.AutomorphicForm.Spaces.StandardLines
-public import AutomorphicTheory.Weil.ArithmeticData
+public import NumberTheory.ClassField.SplittingCharacters.WeilArithmeticData
 public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 
 /-! # Gradings and lattices in a tower of lifts -/

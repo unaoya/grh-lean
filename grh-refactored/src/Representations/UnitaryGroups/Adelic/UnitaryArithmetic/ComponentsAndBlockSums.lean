@@ -2,6 +2,7 @@ module
 
 public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
+public import NumberTheory.NumberFields.General.NumberTheory.ConjugateDisjointPlaces
 
 /-!
 # Components of unitary adelic points at places; sums and moves of hermitian spaces
@@ -85,10 +86,6 @@ lemma isCompact_localIntGL (w : FinPlace E) :
   isCompact_intGL (isCompact_LocInt w)
 
 variable [IsCMField E] (S : Set (FinPlace E)) {g k : Gf E n} {u : FinPlace E} (w : FinPlace E)
-
-/-- The set S of finite places is disjoint from its complex conjugate: its places are not
-self-conjugate, and it holds at most one place of each conjugate pair. -/
-abbrev _root_.Set.IsConjDisjoint : Prop := Disjoint S (star ⁻¹' S)
 
 @[fun_prop]
 lemma Gf.continuous_atPlace : Continuous (Gf.atPlace (n := n) w) := by

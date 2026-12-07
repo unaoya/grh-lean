@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.ClassField.Grunwald
-public import AutomorphicTheory.Weil.WeilData
+public import NumberTheory.ClassField.SplittingCharacters.WeilData
 
 /-! # CM steps with Weil data and a prescribed local character -/
 

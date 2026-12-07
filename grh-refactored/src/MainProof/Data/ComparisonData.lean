@@ -9,7 +9,7 @@ public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.KernelSeparationBounds
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierCharacters
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -36,7 +36,6 @@ public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
 public import AutomorphicTheory.ThetaLift.Chains.LiftLawsModuloN
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -67,7 +66,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import KeyTheorems.ChainVolume.ComparisonGeometry.ComparisonData
 
 /-!
@@ -116,14 +115,6 @@ W_j to I_{r+t}, with a `numbering` of the basis vectors of W_j and the numbers `
 abbrev untwistedDescentPair : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) :=
   D.descentPair ClassField.TameChar.one j
 
-/-- The splitting character contributes `firstFactorCharExp` to the weight and has trivial tame
-part, so the tame part of the first-factor character is that of the lift. -/
-instance firstFactorChar_hasWeight :
-    (firstFactorChar (D.liftChar ϑ j) D.t D.k j).HasWeight (fun τ : D.Φ ↦ firstFactorCharExp D.t D.k j + -D.liftWeight j τ)
-      (D.liftTamePart ϑ j) := by
-  simpa only [← D.liftWeight_add 0, Nat.zero_add] using
-    Exchange.firstFactorChar_liftChar_hasWeight D.chiZero_hasWeight D.chiM_hasWeight D.gap D.t D.k j ϑ
-
 /-- The function `𝖥_i(g)` on `U(W_j)`, for a choice `i`: a matrix `Λ = i.1` modulo `ϖ²`, and a class
 and rows `i.2`. It is the integral, for the measure `UnitaryGroups.Space.quotMeasure` on the unitary group
 of the space `S` of signature `(2m, m)` modulo its rational points, of the carrier
@@ -144,17 +135,6 @@ abbrev traceDatumCarrierPeriod (bases : (Exchange.ShortRowBases D.m D.piM)) (i :
 end AdmissibleData
 
 /-! ## Determinant count and character exponent at each infinite place -/
-
-/-- Let `D` be admissible data, `1 ≤ j ≤ m` and `τ` an infinite place. The `j`-th lift goes from the
-unitary group of `W_j`, of rank `r`, to the definite unitary group of rank `r + t`; its character
-has weight `-κ_j` at `τ`, with `κ_j = D.liftWeight j τ`. The set `DetIndex j τ` has one element for
-each column of the partition `μ⁺` that belongs to the plus signs of `W_j` at `τ`, so its cardinality
-is the largest part `μ₁⁺`. Then `μ₁⁺ + firstFactorCharExp D.t D.k j = κ_j`, where
-`firstFactorCharExp D.t D.k j = j + ⌊(t + k - 1) / 2⌋` with `t = D.t = 5 r` and `k = D.k = r + 1 - m`. -/
-lemma AdmissibleData.card_detIndex_add_firstFactorCharExp {P : Parameters} {D : AdmissibleData P} (j : D.LiftIndex)
-    (τ : D.Φ) : Fintype.card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus τ h) D.reducedHalfGap) + firstFactorCharExp D.t D.k j = D.liftWeight j τ := by
-  exact Exchange.card_detIndex_add_firstFactorCharExp_eq_liftWeightAt
-    (weight := D.weight τ) D.k_pos j.property.1 D.k_even D.k_add_t_add_one_le_halfGap
 
 /-- At each infinite place, the first-factor character has weight minus the number of
 determinant factors contributed by the positive columns. -/

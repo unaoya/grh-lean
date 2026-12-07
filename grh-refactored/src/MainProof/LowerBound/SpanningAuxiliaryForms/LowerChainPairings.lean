@@ -4,7 +4,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Definite
 public import KeyTheorems.ChainVolume.AuxiliaryForms.InitialAlgebraicForms
 public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
 public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathBounds
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AlgebraicLevelFamilies
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BranchingPairingBounds
 public import AutomorphicTheory.ThetaLift.Grid.EdgeVacuumData
@@ -98,6 +98,11 @@ noncomputable abbrev firstPathInitialDatum (D : AdmissibleData P)
         (ThetaLift.gridLiftTamePart D.chiMLocal ϑ.tamePart))
       (ThetaLift.firstPointDatum (reduceToTriangle ϑ) D.m (fun _ _ ↦ MatrixAlgebra.inclMatrix _ .inl))
 
+/-- Match the two subdiagonal nodes used at a turn of the standard grid. -/
+abbrev gridSubdiagonalMatching (D : AdmissibleData P) (j : ℕ) :
+    D.GridIndex false (j + 1) j ≃ D.GridIndex true j (j + 1) :=
+  (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m D.r_add_one D.t_odd j).symm
+
 /-- `lastPathTransformedDatum D ϑ` transfers `D.firstPathInitialDatum ϑ`
 through the numbered diagonal turns. -/
 noncomputable abbrev lastPathTransformedDatum (D : AdmissibleData P)
@@ -105,9 +110,7 @@ noncomputable abbrev lastPathTransformedDatum (D : AdmissibleData P)
     GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ :=
   ThetaLift.numberedLastPathDatum (m := D.m) (R := fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ (gridModulus ϑ).ResidueRing)
     D.basisNumber D.t
-      (ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex)
-        (fun i ↦ (orderedGridSubdiagonalMatching D.basisNumber D.k D.t D.m
-          D.r_add_one D.t_odd i).symm) D.gridDiagEquiv)
+      (ThetaLift.GridCorner.atDiagonal (ι := D.NodeIndex) D.gridSubdiagonalMatching D.gridDiagEquiv)
     (fun j ↦
       ThetaLift.gridSquareEquivAt D.basisNumber D.t false j j)
     (fun ϑ ↦ gridEdgeResidueCharacter (gridModulus ϑ)

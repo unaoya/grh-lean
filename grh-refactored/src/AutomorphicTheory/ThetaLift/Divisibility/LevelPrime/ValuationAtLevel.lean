@@ -1,7 +1,9 @@
 module
 
 import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.LevelGenerator
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
+public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
 public import AutomorphicTheory.ThetaLift.Divisibility.LevelPrime.LevelPrimeLiftValuation
 import AutomorphicTheory.ThetaLift.Chains.ChainGauge

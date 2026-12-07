@@ -11,6 +11,7 @@ public import Representations.DiscreteSeries.YoungDiagram.General.GridMatching
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import AutomorphicTheory.ThetaLift.Chains.LiftCharacters
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
+public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixChains
 public import Representations.DiscreteSeries.YoungDiagram.Grids.CornerCounts
 public import Representations.SchurModule.YoungDiagram.General.TowerWeights
 
@@ -41,34 +42,6 @@ open Rows
 open Exchange
 
 noncomputable section
-
-namespace LinearMap
-
-variable {F : ℕ → Type*} [∀ j, AddCommMonoid (F j)] [∀ j, Module ℂ (F j)]
-    {m j : ℕ}
-
-/-- Compose the successive maps from stage `m` down to stage `j`. At stage `m` this is the
-identity, and above stage `m` it is zero. -/
-def descendingChain (step : ∀ i, F (i + 1) →ₗ[ℂ] F i) (m j : ℕ) :
-    F m →ₗ[ℂ] F j :=
-  if j < m then
-    (step j).comp (descendingChain step m (j + 1))
-  else if h : m = j then
-    h ▸ (LinearMap.id : F m →ₗ[ℂ] F m)
-  else
-    0
-
-/-- Below the top of the chain, the composite first descends to the next stage. -/
-lemma descendingChain_of_lt (step : ∀ i, F (i + 1) →ₗ[ℂ] F i) (hj : j < m) :
-    descendingChain step m j = (step j).comp (descendingChain step m (j + 1)) := by
-  rw [descendingChain, ite_eq_left hj]
-
-/-- At the top stage no maps have been applied. -/
-lemma descendingChain_self (step : ∀ i, F (i + 1) →ₗ[ℂ] F i) (m : ℕ) :
-    descendingChain step m m = LinearMap.id := by
-  rw [descendingChain, ite_eq_right (lt_irrefl _), dite_eq_left rfl]
-
-end LinearMap
 
 namespace ThetaLift
 
@@ -367,6 +340,29 @@ def formMap (p : GridPath a₀ b₀ a b) (S : GridEdgeTuple R ι) (z : Bool)
     (V a₀ b₀).Form (κ a₀ b₀) →ₗ[ℂ] (V a b).Form (κ a b) :=
   gridPathFormMap V κ (fun i j ↦ down i j (S (columnEdge z i j)))
     (fun i j ↦ right i j (S (rowEdge z i j))) p
+
+/-- A column path composes the descending chain evaluated at the matrices on its edges. -/
+lemma column_formMap_eq_descendingChainWithMatrices [CommRing R] {m b : ℕ}
+    (hb : b ≤ m) (S : GridEdgeTuple R ι) (z : Bool)
+    {s : ∀ i j, ι (z, i, j) → ℤˣ}
+    (V : ∀ i j, Space E (ι (z, i, j)) (s i j))
+    (κ : ∀ i j, GInf E (s i j) → ℂ)
+    (down : ∀ i j, Matrix (ι (z, i, j + 1)) (ι (z, i, j)) R →
+      (V i (j + 1)).Form (κ i (j + 1)) →ₗ[ℂ] (V i j).Form (κ i j))
+    (right : ∀ i j, Matrix (ι (z, i + 1, j)) (ι (z, i, j)) R →
+      (V i j).Form (κ i j) →ₗ[ℂ] (V (i + 1) j).Form (κ (i + 1) j)) :
+    gridPathFormMap V κ (fun i j ↦ down i j (S (columnEdge z i j)))
+      (fun i j ↦ right i j (S (rowEdge z i j))) (GridPath.column hb) =
+      LinearMap.descendingChainWithMatrices (n := fun i ↦ ι (z, 0, i))
+        (F := fun i ↦ (V 0 i).Form (κ 0 i)) (fun i ↦ down 0 i)
+        (fun i : ↥(Finset.Ico b m) ↦ S (columnEdge z 0 i.val)) := by
+  induction hb using Nat.decreasingInduction with
+  | self =>
+    simp [GridPath.column_self, gridPathFormMap, LinearMap.descendingChainWithMatrices,
+      LinearMap.descendingChain_self]
+  | of_succ i hi ih =>
+    rw [LinearMap.descendingChainWithMatrices_cons hi, GridPath.column_of_lt hi]
+    simp only [gridPathFormMap, ih]
 
 /-- Only the matrices on the edges traversed by the path affect the resulting map of forms. -/
 lemma formMap_congr (p : GridPath a₀ b₀ a b) {S S' : GridEdgeTuple R ι} (z : Bool)

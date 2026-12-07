@@ -376,8 +376,6 @@ lemma Exchange.card_detIndex_eq_shiftedParameter_sub
       (entries 0 + 1) - (entries (rank - 1) + (max rank 1 : ℕ)) + extra := by
   let shifted (h : ℕ) : ℤ := entries (h - 1) + (max h 1 : ℕ)
   let columns := SchurModule.positiveColumnCounts entries cut
-  change (Fintype.card (DetIndex (fun i : Fin rank ↦ columns i) extra) : ℤ) =
-    shifted 0 - shifted rank + extra
   have h_diff (i : ℕ) (hi : i ∈ range rank) :
       (columns i : ℤ) = shifted i - shifted (i + 1) := by
     simp only [columns, SchurModule.positiveColumnCounts_apply, shifted, max_eq_left (h_cut i (mem_range.1 hi)), Nat.add_sub_cancel]
@@ -389,8 +387,12 @@ lemma Exchange.card_detIndex_eq_shiftedParameter_sub
   have h_card : Fintype.card (DetIndex (fun i : Fin rank ↦ columns i) extra) =
       ∑ i ∈ range rank, columns i + extra := by
     simp [Finset.sum_range]
-  simp only [h_card, Nat.cast_add, Nat.cast_sum]
-  rw [sum_congr rfl h_diff, sum_range_sub']
+  have h_telescopes :
+      (Fintype.card (DetIndex (fun i : Fin rank ↦ columns i) extra) : ℤ) =
+        shifted 0 - shifted rank + extra := by
+    simp only [h_card, Nat.cast_add, Nat.cast_sum]
+    rw [sum_congr rfl h_diff, sum_range_sub']
+  exact h_telescopes
 
 /-- The telescoped target parameter gives the number of determinants and the
 complementary exponent in the first-factor character. -/
@@ -499,9 +501,14 @@ lemma Exchange.lowerBound_negativeColumns_at_targetCut
       (SchurModule.negativeColumnCounts (targetParameterAt k weight halfGap)
         (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) r (m - j)) := by
   let i := r - (m - j)
-  change bound ≤ (targetParameterAt k weight halfGap (i - 1) ⊓
-    (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) -
-      targetParameterAt k weight halfGap i - 1).toNat
+  have h_columns :
+      SchurModule.negativeColumnCounts (targetParameterAt k weight halfGap)
+        (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2) r (m - j) =
+      ((targetParameterAt k weight halfGap (i - 1) ⊓
+        (-(liftWeightAt weight halfGap j : ℤ) - (t : ℤ) / 2)) -
+        targetParameterAt k weight halfGap i - 1).toNat :=
+    SchurModule.negativeColumnCounts_apply ..
+  rw [h_columns]
   have hi : i + 1 - k = j := by dsimp [i]; omega
   have h_prev : i - 1 + 1 - k = j - 1 := by dsimp [i]; omega
   have h_cut : ¬ i + 1 < k := by dsimp [i]; omega
@@ -533,7 +540,6 @@ lemma ThetaLift.DescentPair.FitsParams.colsMinus_negCount_le_sum
     let S := (Finset.univ : Finset r).filter (fun a ↦ O.signs a = -1)
     let T := (Finset.univ : Finset r).filter
       (fun a ↦ O.signs a = O.signs c ∧ O.signs c * l τ c < O.signs c * l τ a)
-    change T.card < S.card
     have hc_mem : c ∈ S := by simp [S, hc]
     have h_subset : T ⊆ S.erase c := by
       intro a ha
@@ -543,8 +549,9 @@ lemma ThetaLift.DescentPair.FitsParams.colsMinus_negCount_le_sum
       exact (lt_irrefl _ ha.2)
     have h_card := Finset.card_le_card h_subset
     rw [Finset.card_erase_of_mem hc_mem] at h_card
-    have h_pos : 0 < S.card := Finset.card_pos.2 ⟨c, hc_mem⟩
-    omega
+    have h_strict : T.card < S.card :=
+      h_card.trans_lt (Nat.sub_lt (Finset.card_pos.2 ⟨c, hc_mem⟩) Nat.one_pos)
+    exact h_strict
   exact Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) (Finset.mem_Ioo.2 ⟨h_number, h_upper⟩)
 
 /-- Every doubled target parameter entry is bounded by twice the last lift weight. -/
@@ -608,27 +615,28 @@ lemma ThetaLift.DescentPair.FitsParams.numbering_lt_iff_signed_param_gt
   let val (c : r) := (O.signs b : ℤ) * l τ c
   let above (c : r) := (Finset.univ : Finset r).filter
     (fun i ↦ O.signs i = O.signs b ∧ val c < val i)
-  change (above a).card < (above b).card ↔ val b < val a
-  constructor
-  · intro h
-    by_contra! hab
-    have h_subset : above b ⊆ above a := by
-      intro i hi
-      simp only [above, mem_filter, mem_univ, true_and] at hi ⊢
-      exact ⟨hi.1, hab.trans_lt hi.2⟩
-    exact (not_lt_of_ge (Finset.card_le_card h_subset)) h
-  · intro hba
-    have ha_mem : a ∈ above b := by simp [above, h_sign, hba]
-    have h_subset : above a ⊆ (above b).erase a := by
-      intro i hi
-      simp only [above, mem_filter, mem_univ, true_and] at hi
-      refine mem_erase.2 ⟨?_, by simp [above, hi.1, hba.trans hi.2]⟩
-      rintro rfl
-      exact lt_irrefl _ hi.2
-    have h_card := Finset.card_le_card h_subset
-    rw [Finset.card_erase_of_mem ha_mem] at h_card
-    have h_pos : 0 < (above b).card := Finset.card_pos.2 ⟨a, ha_mem⟩
-    omega
+  have h_order : (above a).card < (above b).card ↔ val b < val a := by
+    constructor
+    · intro h
+      by_contra! hab
+      have h_subset : above b ⊆ above a := by
+        intro i hi
+        simp only [above, mem_filter, mem_univ, true_and] at hi ⊢
+        exact ⟨hi.1, hab.trans_lt hi.2⟩
+      exact (not_lt_of_ge (Finset.card_le_card h_subset)) h
+    · intro hba
+      have ha_mem : a ∈ above b := by simp [above, h_sign, hba]
+      have h_subset : above a ⊆ (above b).erase a := by
+        intro i hi
+        simp only [above, mem_filter, mem_univ, true_and] at hi
+        refine mem_erase.2 ⟨?_, by simp [above, hi.1, hba.trans hi.2]⟩
+        rintro rfl
+        exact lt_irrefl _ hi.2
+      have h_card := Finset.card_le_card h_subset
+      rw [Finset.card_erase_of_mem ha_mem] at h_card
+      have h_pos : 0 < (above b).card := Finset.card_pos.2 ⟨a, ha_mem⟩
+      omega
+  exact h_order
 
 /-- The fitted parameter separates rows of the same sign, so its numbering gives
 a positive-first order without any extra ordering data. -/

@@ -7,6 +7,7 @@ public import AutomorphicTheory.ThetaLift.Chains.ScaledLiftPairing
 public import AutomorphicTheory.AutomorphicForm.General.BlockResidueLevel
 public import MainProof.Data.RowLiftData
 public import MainProof.Data.Forms
+public import MainProof.Data.LiftColumnCounts
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenIdeles
 public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
@@ -28,7 +29,6 @@ public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -59,7 +59,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 
 /-!
 # Row-chain theta lift
@@ -88,6 +88,23 @@ variable {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℂ U]
 
 variable {P : Parameters} (D : AdmissibleData P)
 
+/-- The lower chain on principal forms, with its block-parabolic residue level and character. -/
+abbrev lowerChainLevelLift (ϑ : ClassField.TameChar D.E (D.M * D.N)) :
+    D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] (D.levelPlaces ϑ).LevelForm
+      (blockParabolicResidueLevel (D.levelPlaces ϑ).placeAt
+        (blockNumber (R := RowBasisIndex (D.n 0) D.m) (T := Fin D.t) D.m))
+      (blockParabolicResidueDetChar (D.levelPlaces ϑ).placeAt (blockNumber D.m) Fin.succ
+        (fun x l ↦ chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)))
+      (branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
+  ThetaLift.blockParabolicLevelLift (R := RowBasisIndex (D.n 0) D.m) (T := Fin D.t)
+      (D.levelPlaces ϑ) D.m (D.principalRep (D.spaceY 0)) (D.lowerChain ϑ)
+      (fun x l ↦ chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x))
+      (blockParabolicResidueDetChar (D.levelPlaces ϑ).placeAt
+        (blockNumber (R := RowBasisIndex (D.n 0) D.m) (T := Fin D.t) D.m) Fin.succ
+        (fun x l ↦ chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)))
+      (D.hasBlockParabolicLiftLaw_lowerChain ϑ)
+      (fun g ↦ blockParabolicResidueDetChar_apply _ _ _ _ g)
+
 /-- The level-restricted lower chain ι_ϑ on the target forms, that is, on the good
 forms on Y₀. It takes values in the algebraic forms on Y_m whose weight has `columnsY` columns of
 each height and last entry `lastEntry m`, and whose level is `AutomorphicForm.blockParabolicLevel`
@@ -100,16 +117,8 @@ abbrev Θ (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :
         (blockNumber (R := RowBasisIndex (D.n 0) D.m) (T := Fin D.t) D.m))
       (blockParabolicResidueDetChar (D.levelPlaces ϑ.toTameChar).placeAt (blockNumber D.m) Fin.succ
         (fun x l ↦ chainTamePart ϑ.toTameChar l ((D.levelPlaces ϑ.toTameChar).placeAt x)))
-      (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
-  (ThetaLift.blockParabolicLevelLift (R := RowBasisIndex (D.n 0) D.m) (T := Fin D.t)
-      (D.levelPlaces ϑ.toTameChar) D.m (D.principalRep (D.spaceY 0)) (D.lowerChain ϑ.toTameChar)
-      (fun x l ↦ chainTamePart ϑ.toTameChar l ((D.levelPlaces ϑ.toTameChar).placeAt x))
-      (blockParabolicResidueDetChar (D.levelPlaces ϑ.toTameChar).placeAt
-        (blockNumber (R := RowBasisIndex (D.n 0) D.m) (T := Fin D.t) D.m) Fin.succ
-        (fun x l ↦ chainTamePart ϑ.toTameChar l ((D.levelPlaces ϑ.toTameChar).placeAt x)))
-      (D.hasBlockParabolicLiftLaw_lowerChain ϑ.toTameChar)
-      (fun g ↦ blockParabolicResidueDetChar_apply _ _ _ _ g)) ∘ₗ
-    D.TargetForm.subtype
+      (branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
+  D.lowerChainLevelLift ϑ.toTameChar ∘ₗ D.TargetForm.subtype
 
 end
 

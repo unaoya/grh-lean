@@ -118,6 +118,30 @@ lemma _root_.ThetaLift.jetMapConjugateExponentAt_sub_half_rowSize_le
   simp only [sum_const, card_univ, card_range, nsmul_eq_mul]
   exact le_of_eq (by ring)
 
+/-- For the lift tower, the row lengths are at most `2 * a`. Subtracting half of
+the baseline row cost leaves the vacuum, jet variables and the bounded row excess. -/
+lemma _root_.ThetaLift.jetMapConjugateExponentAt_sub_half_rowSize_le_of_towerBounds
+    {Φ : Type} [Fintype Φ] {a k t m halfGap shortBound j : ℕ}
+    (vacuum : ℝ) (short long : Φ → ℕ) (jetSize : ℕ → ℝ)
+    (hk : 1 < k) (hGap : k + t + 1 ≤ halfGap)
+    (hRowSlack : m * (2 * halfGap) + halfGap ≤ halfGap ^ 2)
+    (hLong : ∀ τ, long τ ≤ a) (hShort : ∀ τ, short τ ≤ shortBound)
+    (hTotal : shortBound + halfGap ^ 2 ≤ a) (hj : j < m) :
+    jetMapConjugateExponentAt vacuum (columnStageRank k t j) (columnStageRank k t (j + 1)) a
+        (fun _ : Φ ↦ columnStageRank k t (j + 1))
+        (columnCountsAt k t (2 * halfGap) (fun τ ↦ liftWeightAt (short τ) halfGap 1) long) jetSize -
+      rowSizeSumAt (columnStageRank k t j) (columnStageRank k t (j + 1))
+        (columnCountsAt k t (2 * halfGap) (fun τ ↦ liftWeightAt (short τ) halfGap 1) long) jetSize / 2 ≤
+      vacuum + Fintype.card Φ * (columnStageRank k t (j + 1) * columnStageRank k t j) *
+        log (2 * ((a : ℝ) + 1) + 2) +
+      Fintype.card Φ * columnStageRank k t j * (((2 * a : ℕ) : ℝ) / (a + 1)) / 2 := by
+  refine ThetaLift.jetMapConjugateExponentAt_sub_half_rowSize_le (W := 2 * a) _ _ _ _ _ _ _ ?_
+  intro τ i
+  exact (diagramWeight_le_rowMainLength_add_halfGap_sq k t m halfGap short long
+    hk hGap hRowSlack hj τ i).trans
+    (ThetaLift.rowMainLength_add_halfGap_sq_le k a halfGap shortBound (long τ) (short τ) i
+      (hLong τ) (hShort τ) hTotal)
+
 /-- With a principal level at each stage, the logarithmic chain cost is at most
 `2 * (m * classLog + C + ∑ j < m, (jet j - row j / 2))`, where `classLog`
 comes from the short-basis count at modulus `G`. -/

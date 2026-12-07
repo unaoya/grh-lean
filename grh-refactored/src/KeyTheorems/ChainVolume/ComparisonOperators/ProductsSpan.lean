@@ -537,7 +537,9 @@ private lemma realPairWeil_fockLetters_mem_span_nablaBasis
       Submodule.span ℂ (Set.range fun i : WeylIndexFamily (fun _ : InfinitePlace E ↦ n') κ ↦
         polyVector (realSigns E (homSigns s 1)) (fockLetters s ord η (nablaBasis ℂ (fun _ ↦ n') κ i))) := by
   rw [realPairWeil_fockLetters]
-  aesop (add safe sum_mem, simp [toPoly, linearCombination_apply])
+  simp [toPoly, linearCombination_apply]
+  exact Submodule.sum_mem _ fun _ _ ↦ Submodule.smul_mem _ _ (Submodule.sum_mem _ fun i _ ↦
+    Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩))
 
 /-- Orthogonality to the class pairings of a definite theta kernel forces the
 real reproducing integral to vanish. The polynomial in each reproducing term

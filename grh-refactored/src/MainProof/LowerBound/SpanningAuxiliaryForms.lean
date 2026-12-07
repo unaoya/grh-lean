@@ -1,5 +1,8 @@
 module
 
+import MainProof.Data.RowChainLift
+
+import MainProof.Data.GoodCentralProjection
 public import MainProof.Data.RowChain
 
 public import MainProof.Data.RegularTwistLogBounds
@@ -27,7 +30,7 @@ public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
@@ -60,7 +63,6 @@ public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -91,7 +93,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import MainProof.LowerBound.SpanningAuxiliaryForms.StationaryRestriction
 public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
@@ -154,7 +156,7 @@ private theorem span_auxiliaryForms_of_pathData
     span ℂ {y : D.TargetForm |
       ThetaLift.HasAuxiliaryLiftBounds (fun ϑ ↦ D.Θ ϑ) 1 (firstPathScalarRatio scalar)
         (fun ι ϑ ↦ Nat.Coprime ι.prime ϑ.normQ)
-        (fun _ ↦ exp (D.x ^ 99 + D.x ^ 202 * D.b ^ 2)) y} = ⊤ := by
+        (fun _ ↦ exp (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b)) y} = ⊤ := by
   intro h_transfer
   obtain ⟨h_scalar_ne, h_scalar_one, h_scalar_norm⟩ :=
     ThetaLift.firstPathScalarRatio_spec_of_liftWeights (halfGap := D.halfGap)
@@ -171,13 +173,7 @@ private theorem span_auxiliaryForms_of_pathData
   let levelPlacesForTwist (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :=
     D.levelPlaces ϑ.toTameChar
   let levelLift (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :=
-    let S := levelPlacesForTwist ϑ
-    let ψ := fun x (l : Fin D.m) ↦ chainTamePart ϑ.toTameChar l (S.placeAt x)
-    ThetaLift.blockParabolicLevelLift (R := D.RowIndex) (T := Fin D.t)
-      S D.m (D.principalRep (D.spaceY 0)) (D.lowerChain ϑ.toTameChar) ψ
-      (blockParabolicResidueDetChar S.placeAt (blockNumber D.m) Fin.succ ψ)
-      (hasBlockParabolicLiftLaw_lowerChain ϑ.toTameChar)
-      (fun g ↦ blockParabolicResidueDetChar_apply _ _ _ _ g)
+    D.lowerChainLevelLift ϑ.toTameChar
   have h_period :=
     ThetaLift.isLiftPeriodPairing_of_firstPathPeriodTransfer
       (S := levelPlacesForTwist) (r := r)
@@ -196,9 +192,7 @@ private theorem span_auxiliaryForms_of_pathData
         exact h_integral)
   have h_bounds := lastPathBranchingPeriodOnGrid_boundedIntegral h_lastPathDatum
   -- The scaled projection sends the spanning short lifts to integral target forms.
-  have h_e₀_central : MatrixAlgebra.IsCentralProj D.e₀ := by
-    classical
-    exact FiniteGL.isCentralProj_sum_tupleIdem
+  have h_e₀_central := D.isCentralProj_e₀
   have h_aux := ThetaLift.span_auxiliaryLifts_of_gridRestriction
     h_r (auxiliaryShortGridForms_span (D := D)) 1 h_scalar_one
     (dualPairingMatrix_spec D.isHCParam_paramY ((D.lastPathWeights false).2.2 0 zero_le))
@@ -208,18 +202,18 @@ private theorem span_auxiliaryForms_of_pathData
   refine eq_top_mono (span_mono ?_) h_aux
   intro y hy
   refine HasAuxiliaryLiftBounds.mono_normBound hy fun σ ↦ ?_
-  rw [exp_add]
+  rw [ThetaLift.auxiliaryFormLogNormSqBound, exp_add]
   exact mul_le_mul (auxiliaryProjectionFactor_le_exp σ) h_period_norm (sq_nonneg _) (exp_nonneg _)
 
 /-- A normalized scalar gives auxiliary forms spanning the target, with its modulus
 equal to the product of the turn factors times a power of the twisting norm. -/
-theorem exists_spanningAuxiliaryForms_and_scalarNorm :
+private theorem exists_spanningAuxiliaryForms_and_scalarNorm :
     ∃ (γ : ClassField.MFoldTwist D.E (D.M * D.N) D.m → ℂ) (e : ℤ),
       (∀ ϑ, γ ϑ ≠ 0) ∧
       span ℂ {y : D.TargetForm |
         ThetaLift.HasAuxiliaryLiftBounds (fun ϑ ↦ D.Θ ϑ) 1 γ
           (fun ι ϑ ↦ Nat.Coprime ι.prime ϑ.normQ)
-          (fun _ ↦ exp (D.x ^ 99 + D.x ^ 202 * D.b ^ 2)) y} = ⊤ ∧
+          (fun _ ↦ exp (ThetaLift.auxiliaryFormLogNormSqBound D.x D.b)) y} = ⊤ ∧
       ∀ ϑ, ‖γ ϑ‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
         ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m,
           ThetaLift.turnRatio D.chiZero D.chiM D.gap {w | w.Divides D.piM} D.t i j ϑ := by

@@ -35,7 +35,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `GoodTwists.Twisting.TwistingTheorem` for related work.
+See `KeyTheorems.GoodTwists.RegularFamily.Twisting.TwistingTheorem` for related work.
 -/
 
 open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil

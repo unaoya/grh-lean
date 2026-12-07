@@ -2,7 +2,6 @@ module
 
 public import NumberTheory.ClassField.Global.ArtinMap
 public import NumberTheory.NumberFields.ClassField.Places.Ideles
-public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 
 /-! # Galois characters from the norm-one torus -/
 

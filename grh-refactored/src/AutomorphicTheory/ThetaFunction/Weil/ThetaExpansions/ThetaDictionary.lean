@@ -1,7 +1,7 @@
 module
 
 public import Foundations.LinearAlgebra.General.FullRankLattices
-public import GaloisRepresentations.Existence.Shimura.Uniformisation.AdelicFrames
+public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.AdelicTorsion
 public import Foundations.LinearAlgebra.General.Analysis.RealComplexForms
 public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 public import AutomorphicTheory.Weil.Construction.RealThetaFunctions

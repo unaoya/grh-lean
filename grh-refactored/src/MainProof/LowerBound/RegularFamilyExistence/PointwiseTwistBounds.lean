@@ -1,5 +1,7 @@
 module
 
+public import MainProof.Data.RegularLiftEigenspaces
+import MainProof.Data.RegularLiftParameters
 public import MainProof.Data.DescentPairOfData
 
 public import KeyTheorems.GoodTwists.RegularFamily.CrystallineWindows
@@ -9,7 +11,7 @@ public import MainProof.Data.RegularTwistBounds
 public import MainProof.Data.LiftSpaces
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import MainProof.Data.GridCentres
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import MainProof.Data.PrincipalForms
 public import MainProof.Data.TwistLevelPlaces
 public import MainProof.Data.GradedLiftSpaces
@@ -60,7 +62,6 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import AutomorphicTheory.ThetaLift.Chains.Gluing
@@ -133,19 +134,13 @@ open ClassField.Selmer CyclotomicTower.Selmer GoodTwists.Selmer MatrixAlgebra.Se
   PadicHodge.Selmer ThetaLift.Selmer Space in
 /-- At a prime and embedding, a twist gives the inverse-ratio, lift projection, and
 main-pair pairing bounds through short Selmer groups. -/
-lemma AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds
+theorem AdmissibleData.exists_twist_with_inverseRatio_projection_and_pairing_bounds
     {P : Parameters} (D : AdmissibleData P) (place : PrimePadicIso) :
     ∃ τ : ClassField.MFoldTwist D.E (D.M * D.N) D.m,
       τ.HasInverseRatioBoundAt (allowed := {w | D.IsChosen w}) (pointUpper := D.t)
         (weightUpper := 4 * D.b) place (D.regularRatioLogBound place.prime) ∧
       ∀ j : D.LiftIndex,
-        HasProjectionAndPairingBounds place.iso
-          (D.descentPair (τ.powTwist j).toTameChar j) D.e₀
-          (D.goodLift (τ.powTwist j).toTameChar j).range
-          (fun a : {pair : D.CriticalPair // pair.IsMainPair j} ↦
-            a.val.lValueData a.prop.hasLiftRank (τ.powTwist j).toTameChar)
-          (D.regularMainPairLift (τ.powTwist j).toTameChar j)
-          (D.regularProjectionLogBound place.prime) (D.mainPairProjectionPairingLogBound place.prime) := by
+        D.HasRegularProjectionAndPairingBoundsAt (τ.powTwist j).toTameChar j place := by
   let p : ℕ := place.prime
   let ι : PadicIso p := ⟨place.iso⟩
   let : ThePrime p := ⟨⟩

@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.GeneratorPlaces
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import MainProof.Data.LevelPrimes
 public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation

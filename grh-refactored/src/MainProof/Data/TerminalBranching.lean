@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import AutomorphicTheory.ThetaLift.UpperRow.ColumnLiftData
 public import MainProof.Data.LiftTowerGrading
 public import MainProof.Data.Sizes.Magnitudes
@@ -41,7 +42,7 @@ noncomputable abbrev branchingLogNormSqBound : ℝ :=
   SchurModule.branchingLogNormSqBound D.tallColumnBoxBound
 
 local notation "sourceColumns" =>
-  columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)
+  D.liftColumnCounts
 
 local notation "keptColumns" => keptColumnsAt D.k D.t D.halfGap
 

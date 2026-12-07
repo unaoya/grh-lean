@@ -21,11 +21,12 @@ public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurnKernels
 public import KeyTheorems.ChainVolume.AuxiliaryForms.DiagonalTurns
 public import KeyTheorems.ChainVolume.AuxiliaryForms.FirstPath
 public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathPairings
+public import KeyTheorems.ChainVolume.AuxiliaryForms.LastPathLogBounds
 public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
@@ -58,7 +59,6 @@ public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -89,8 +89,9 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.HookNumberBounds
 public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
 public import MainProof.Data.AuxiliaryPathTransfer
 
@@ -118,159 +119,6 @@ open ThetaLift.Rows Rows
 open ThetaLift.Rows
 
 open ProductFormula
-
-namespace ThetaLift
-
-open Real NumberField in
-/-- The last path has the branching denominator and one common lift denominator
-for every edge on each of its two rows. -/
-private lemma lastPathPeriodDenominator_branching_ne_zero_and_log
-    {E n n' : Type} [Field E] [CMType E] [Fintype n] [Fintype n']
-    (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ) (l : InfinitePlace E → n → ℤ)
-    (d a m lift : ℕ) (hd : d ≠ 0) (ha : a ≠ 0) (h_lift : lift ≠ 0) :
-    let N := lastPathBranchingPeriodDenominator n' κ e l d a m lift
-    N ≠ 0 ∧ Real.log (N : ℝ) =
-      (∑ τ : InfinitePlace E,
-        m * ((branchingLineExponent (n' := n') κ e l τ).natAbs : ℝ) * (Real.log d + Real.log a)) +
-        (m * Real.log lift + m * Real.log lift) := by
-  dsimp only [lastPathBranchingPeriodDenominator]
-  rw [gridPathPeriodDenominator_last_const]
-  have h_pairing : branchingPairingDenominator n' κ e l d a m ≠ 0 := by
-    simp [branchingPairingDenominator, hd, ha, Finset.prod_eq_zero_iff]
-  refine ⟨mul_ne_zero h_pairing (mul_ne_zero (pow_ne_zero _ h_lift) (pow_ne_zero _ h_lift)), ?_⟩
-  calc
-    _ = log (branchingPairingDenominator n' κ e l d a m : ℝ) +
-        (m * log lift + m * log lift) := by
-      simp [log_mul, h_pairing, h_lift]
-    _ = _ := by
-      simp [branchingPairingDenominator, log_prod, log_mul, hd, ha, -Nat.cast_natAbs]
-
-open Real NumberField Matrix in
-/-- The branching line exponent is bounded by the number of boxes and the terminal
-Harish-Chandra parameter bound. This bounds the logarithm of the last path denominator. -/
-private lemma lastPathPeriodDenominator_branching_ne_zero_and_log_le_of_param_bound
-    {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [Fintype n'] [DecidableEq n'] [Nonempty n']
-    {s : n → ℤˣ} {t : n' → ℤˣ} {r : Unit → ℤˣ} {σ : n ⊕ Unit ≃ n'}
-    {hσ : (s ⊕ᵥ r) ∘ σ.symm = t}
-    {κ κ' : InfinitePlace E → ℕ → ℕ} {e e' : InfinitePlace E → ℤ}
-    {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
-    {B : Matrix (WeylIndex n κ') (WeylIndex n' κ) ℤ} {C : GInf E t → ℂ}
-    (h_branch : IsBranchingPairing hσ e e' l l' B C)
-    (hl' : IsHCParam κ e l') {boxBound paramBound : ℕ}
-    (h_boxes : boxes κ (Fintype.card n') ≤ boxBound)
-    (h_param : ∀ τ a, |l' τ a| ≤ (paramBound : ℤ))
-    (d a m lift : ℕ) (hd : d ≠ 0) (ha : a ≠ 0) (h_lift : lift ≠ 0) :
-    let N := lastPathBranchingPeriodDenominator n' κ e l d a m lift
-    N ≠ 0 ∧ Real.log (N : ℝ) ≤
-      (∑ _τ : InfinitePlace E, (m : ℝ) * ((boxBound + paramBound : ℕ) : ℝ) *
-        (Real.log d + Real.log a)) + (m * Real.log lift + m * Real.log lift) := by
-  dsimp only
-  have h_exact := lastPathPeriodDenominator_branching_ne_zero_and_log
-    (n' := n') κ e l d a m lift hd ha h_lift
-  refine ⟨h_exact.1, ?_⟩
-  rw [h_exact.2]
-  apply add_le_add_left
-  refine Finset.sum_le_sum fun τ _ ↦ ?_
-  have h_exponent :
-      (branchingLineExponent (n' := n') κ e l τ).natAbs ≤ boxBound + paramBound :=
-    (h_branch.equivariant_spec.2 τ).trans
-      (add_le_add h_boxes (DiscreteSeries.Exchange.natAbs_le_of_isHCParam hl' (h_param τ)))
-  have h_exponent_real :
-      ((branchingLineExponent (n' := n') κ e l τ).natAbs : ℝ) ≤ ((boxBound + paramBound : ℕ) : ℝ) := by
-    exact_mod_cast h_exponent
-  have h_log_d : 0 ≤ Real.log d := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 hd)
-  have h_log_a : 0 ≤ Real.log a := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 ha)
-  exact mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left h_exponent_real (Nat.cast_nonneg m))
-    (add_nonneg h_log_d h_log_a)
-
-open Real NumberField Matrix in
-/-- The interlacing parameters determine the branching matrix, and the lift
-denominator gives the common edge contribution to the last-path bound. -/
-private lemma lastPathPeriodDenominator_branching_ne_zero_and_log_le_of_liftDenominator
-    {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
-    [Fintype n'] [DecidableEq n'] [Nonempty n]
-    {s : n → ℤˣ} {t : n' → ℤˣ} {r : Unit → ℤˣ} {σ : n ⊕ Unit ≃ n'}
-    {κ κ' : NumberField.InfinitePlace E → ℕ → ℕ} {e e' : NumberField.InfinitePlace E → ℤ}
-    {l : NumberField.InfinitePlace E → n → ℤ} {l' : NumberField.InfinitePlace E → n' → ℤ}
-    (hσ : (s ⊕ᵥ r) ∘ σ.symm = t) (ht : t = 1)
-    (hl' : IsHCParam κ e l') (hl : IsHCParam κ' e' (-l))
-    (h_interlace : ∀ (τ : NumberField.InfinitePlace E) (x : ℤ),
-      ((Finset.univ.filter (fun j : n' ↦ x < l' τ j)).card -
-        (Finset.univ.filter (fun i : n ↦ x < l τ i)).card : ℤ) ∈ Finset.Icc 0 1)
-    {boxBound paramBound : ℕ}
-    (h_boxes : boxes κ (Fintype.card n') ≤ boxBound)
-    (h_param : ∀ τ a, |l' τ a| ≤ (paramBound : ℤ))
-    (M a m depth columnRank fieldDegree rowRank : ℕ) (hM : M ≠ 0) (ha : a ≠ 0) (hd : fieldDegree ≠ 0) :
-    let f := Core.numInfPlaces E
-    let N := lastPathBranchingPeriodDenominator n' κ e l (M ^ depth) a m
-      (liftDenominator M depth f columnRank fieldDegree rowRank)
-    let logLift := 2 * f * (2 * (columnRank : ℝ) * (2 * columnRank)) * (depth * Real.log M) +
-      depth * (rowRank : ℝ) ^ 4 * (depth * Real.log M + Real.log fieldDegree)
-    N ≠ 0 ∧ Real.log (N : ℝ) ≤
-      (∑ _τ : NumberField.InfinitePlace E, (m : ℝ) * ((boxBound + paramBound : ℕ) : ℝ) *
-        (depth * Real.log M + Real.log a)) + (m * logLift + m * logLift) := by
-  intro f N logLift
-  let : Nonempty n' := ⟨σ (.inr ())⟩
-  have h_branch := branchingPairingMatrix_spec hσ ht hl' hl h_interlace
-  let lift := liftDenominator M depth f columnRank fieldDegree rowRank
-  have h_lift : lift ≠ 0 := by simp [lift, liftDenominator, hM, hd]
-  have h_log : Real.log (lift : ℝ) = logLift := by
-    simp [lift, liftDenominator, logLift, log_mul, hM, hd]
-  simpa only [Nat.cast_pow, Real.log_pow, h_log] using
-    lastPathPeriodDenominator_branching_ne_zero_and_log_le_of_param_bound
-      h_branch hl' h_boxes h_param (M ^ depth) a m lift (pow_ne_zero _ hM) ha h_lift
-
-/-- Count the powers from all turns, both paths' edge matrices, the endpoint branching
-pairing and the class and edge bounds in the last path norm estimate. -/
-private lemma log_lastPathBranchingNormFactor
-    (R : Type*) [Fintype R] [Nonempty R] (m rank boxBound : ℕ)
-    (G H : ℝ) (hG : G ≠ 0) (hH : H ≠ 0) :
-    let matrices := edgeMatrixCountBound R rank ^ (2 * m)
-    let terms := gridPathDatumRootCountBound (TwoGridPath.last m) (vectorCountBound R rank) matrices * matrices
-    Real.log (lastPathBranchingNormFactor m terms boxBound G H) =
-      ((rank : ℝ) * m ^ 2 + 4 * m * (rank : ℝ) ^ 2) * Real.log (Fintype.card R) +
-        (2 * (m : ℝ) + 1) * Real.log H + 3 * (boxBound : ℝ) * Real.log boxBound +
-        2 * (m : ℝ) * Real.log G := by
-  dsimp only [lastPathBranchingNormFactor]
-  rw [gridPathDatumRootCountBound_last]
-  have hR : (Fintype.card R : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
-  have h_branch : ((boxBound : ℝ) ^ boxBound) ≠ 0 := by
-    cases boxBound with
-    | zero => simp
-    | succ n => exact pow_ne_zero _ (Nat.cast_ne_zero.2 n.succ_ne_zero)
-  push_cast
-  simp [Real.log_mul, Real.log_pow, hG, hH, hR, h_branch]
-  ring
-
-/-- The diagram bound for the hook number gives a squared norm bound when
-combined with the denominator and the bound for the period. -/
-private lemma hookNumber_mul_periodBound_sq_le_exp
-    {Φ : Type} [Fintype Φ] (κ : Φ → ℕ → ℕ) (rank : Φ → ℕ)
-    {N boxBound : ℕ} {sourceLog denominatorLog periodLog productLog : ℝ}
-    (h_boxes : (∑ τ : Φ, ∑ h ∈ Finset.range (rank τ), h * κ τ h) ≤ boxBound)
-    (h_denominator : (N : ℝ) ≤ Real.exp denominatorLog)
-    (h_product : (((boxBound : ℝ) ^ boxBound) ^ 3) *
-      Real.exp denominatorLog * Real.exp periodLog ≤ Real.exp productLog) :
-    ((hookNumber κ rank : ℝ) * N * (Real.exp periodLog * Real.sqrt (Real.exp sourceLog))) ^ 2 ≤
-      Real.exp (2 * productLog + sourceLog) := by
-  have h_hook : (0 : ℝ) ≤ hookNumber κ rank := by exact_mod_cast hookNumber_pos.le
-  have h_hook_le : (hookNumber κ rank : ℝ) ≤ ((boxBound : ℝ) ^ boxBound) ^ 3 := by
-    exact_mod_cast (hookNumber_le h_boxes)
-  have h_scale : (hookNumber κ rank : ℝ) * N * Real.exp periodLog ≤ Real.exp productLog :=
-    (mul_le_mul_of_nonneg_right
-      (mul_le_mul h_hook_le h_denominator (Nat.cast_nonneg N) (by positivity))
-      (Real.exp_nonneg _)).trans h_product
-  calc
-    _ ≤ (Real.exp productLog * Real.sqrt (Real.exp sourceLog)) ^ 2 := by
-      apply pow_le_pow_left₀ (mul_nonneg (mul_nonneg h_hook (Nat.cast_nonneg N)) (by positivity))
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_right h_scale (Real.sqrt_nonneg _)
-    _ = _ := by
-      rw [mul_pow, Real.sq_sqrt (Real.exp_nonneg _), ← Real.exp_nat_mul, Nat.cast_ofNat, Real.exp_add]
-
-end ThetaLift
 
 namespace AdmissibleData
 
@@ -305,10 +153,9 @@ private lemma lastPath_classCountExp_le : exp (D.x ^ 29 + D.x ^ 29 * log (1 * D.
 /-- At the trivial twist the number of classes at each last-path node fits
 the common exponential bound. -/
 private lemma lastPath_card_stdClasses_le_exp (z : Bool) (j : ℕ) (hj : j ≤ D.m) :
-    let ϑ₀ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
-    (Nat.card (StdClasses (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ₀)
-      (reduceToTriangle ϑ₀ true) (z, j, D.m))) : ℝ) ≤ exp (D.x ^ 99 * D.b ^ 2) := by
-  intro ϑ₀
+    (Nat.card (StdClasses (gridNodeLevel (ι := D.NodeIndex) (gridModulus (D := D) 1)
+      (reduceToTriangle (D := D) 1 true) (z, j, D.m))) : ℝ) ≤ exp (D.x ^ 99 * D.b ^ 2) := by
+  let ϑ₀ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
   have h_normQ : ϑ₀.toTameChar.normQ = 1 := rfl
   have h_mem : ((1 * D.M ^ D.natB : ℕ) : NumberField.RingOfIntegers D.E) ∈ (gridModulus ϑ₀).ideal := by
     rw [← h_normQ]
@@ -328,35 +175,26 @@ private lemma auxiliaryPeriodAllowance_product_le :
   apply le_exp_of_log_le
   simpa [log_mul, NeZero.ne] using D.le_of_hasLogBound
 
-/-- The last path's weighted datum has the tuple count bound from the vectors at
-each turn and the matrices along the two rows. -/
-private noncomputable abbrev lastPathGridTupleCountBound
-    (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) : ℕ :=
-  ThetaLift.lastPathGridTupleCountBound (gridModulus ϑ).ResidueRing D.m (2 * D.n D.m)
-
 /-- The logarithm of the last-row period coefficient is at most
 `D.x ^ 200 * D.b ^ 2` at the trivial twist. -/
 private lemma lastPathBranchingNormLog_le :
-    let ϑ₀ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
-    let modulus := gridModulus ϑ₀
-    let matrices := ThetaLift.edgeMatrixCountBound modulus.ResidueRing (2 * D.n D.m) ^ (2 * D.m)
-    let G := exp (D.x ^ 99 * D.b ^ 2)
-    let terms := lastPathGridTupleCountBound ϑ₀ * matrices
-    log (ThetaLift.lastPathBranchingNormFactor D.m terms (D.natB * D.r ^ 4) G G) ≤
+    log (ThetaLift.lastPathBranchingNormFactor D.m
+      (ThetaLift.lastPathBranchingTermCount (gridModulus (D := D) 1).ResidueRing D.m (2 * D.n D.m))
+      (D.natB * D.r ^ 4) (exp (D.x ^ 99 * D.b ^ 2)) (exp (D.x ^ 99 * D.b ^ 2))) ≤
       D.x ^ 200 * D.b ^ 2 := by
-  intro ϑ₀ modulus matrices G terms
-  dsimp only [terms, lastPathGridTupleCountBound, ThetaLift.lastPathGridTupleCountBound, matrices]
-  rw [ThetaLift.log_lastPathBranchingNormFactor _ _ _ _ G G (exp_ne_zero _) (exp_ne_zero _)]
-  simpa [modulus, ϑ₀, log_mul, G, NeZero.ne, lastPath_twistModulus_card, prod_q_chosenPlace,
+  rw [ThetaLift.log_lastPathBranchingNormFactor _ _ _ _ _ _ (exp_ne_zero _) (exp_ne_zero _)]
+  simpa [log_mul, NeZero.ne, lastPath_twistModulus_card, prod_q_chosenPlace,
     ClassField.MFoldTwist.toTwist_one, ClassField.Twist.Q_one] using D.le_of_hasLogBound
+
+/-- The conjugate period bound after factoring out the norm of the test vector. -/
+noncomputable abbrev lastPathPeriodNormBound : ℝ :=
+  exp (D.x ^ 200 * D.b ^ 2) * √(exp (D.x ^ 99 * D.b ^ 2))
 
 /-- `(hook * N * periodBound) ^ 2 ≤ exp (D.x ^ 202 * D.b ^ 2)` bounds the squared period
 norm after applying the hook number and the period denominator `N`. -/
 lemma auxiliaryPeriodNormFactor_le_exp (N : ℕ) (hN : N ≤ exp (D.x ^ 99 * D.b ^ 2)) :
-    let rank := rankAt fun _ : D.Φ ↦ D.Y D.m
-    let hook : ℝ := hookNumber (D.lastPathColumns false) rank
-    let periodBound := exp (D.x ^ 200 * D.b ^ 2) * √(exp (D.x ^ 99 * D.b ^ 2))
-    (hook * N * periodBound) ^ 2 ≤ exp (D.x ^ 202 * D.b ^ 2) := by
+    ((hookNumber (D.lastPathColumns false) (rankAt fun _ : D.Φ ↦ D.Y D.m) : ℝ) *
+      N * lastPathPeriodNormBound (D := D)) ^ 2 ≤ exp (D.x ^ 202 * D.b ^ 2) := by
   have h_rank : card (D.GridIndex false 0 D.m) = card (D.Y D.m) :=
     Fintype.card_congr (Equiv.cast
       (D.gridIndex_eq_gridNodeIndex false 0 D.m : D.GridIndex false 0 D.m = D.Y D.m))
@@ -370,35 +208,32 @@ lemma auxiliaryPeriodNormFactor_le_exp (N : ℕ) (hN : N ≤ exp (D.x ^ 99 * D.b
     (auxiliaryPeriodAllowance_product_le (D := D))
   exact h_sq.trans (exp_le_exp.2 D.le_of_hasLogBound)
 
-/-- The sum of the branching and edge-denominator log bounds fits
-`D.x ^ 99 * D.b ^ 2`. -/
-private lemma lastPathDenominatorLogBound_le :
-    let f := Core.numInfPlaces D.E
-    let rank := columnStageRank D.k D.t D.m
-    let logLift := 2 * f * (2 * (rank : ℝ) * (2 * rank)) * (D.natB * log D.M) +
-      D.natB * (D.r : ℝ) ^ 4 * (D.natB * log D.M + log P.d)
-    (∑ _τ : D.Φ, (D.m : ℝ) * ((D.natB * D.r ^ 4 + ⌈20 * D.b⌉₊ : ℕ) : ℝ) *
-      (D.natB * log D.M + log D.q₁)) + (D.m * logLift + D.m * logLift) ≤
-      D.x ^ 99 * D.b ^ 2 := by
-  intro f rank logLift
-  have h_log_q : log D.q₁ = log P.q₀ + log (towerDeg D.towerExp) := by
-    simp [AdmissibleData.q₁, Parameters.q₁, log_mul, NeZero.ne]
-  rw [h_log_q]
-  simpa [f, rank, logLift] using D.le_of_hasLogBound
-
 /-- The common denominator of the lifts on the two rows of the last path. -/
 noncomputable abbrev lastPathEdgeDenominator : ℕ :=
   ThetaLift.liftDenominator D.M D.natB (Core.numInfPlaces D.E)
     (columnStageRank D.k D.t D.m) P.d D.r
+
+/-- The sum of the branching and edge-denominator log bounds fits
+`D.x ^ 99 * D.b ^ 2`. -/
+private lemma lastPathDenominatorLogBound_le :
+    (∑ _τ : D.Φ, (D.m : ℝ) * ((D.natB * D.r ^ 4 + ⌈20 * D.b⌉₊ : ℕ) : ℝ) *
+      (D.natB * log D.M + log D.q₁)) +
+      (D.m * log (lastPathEdgeDenominator (D := D) : ℝ) +
+        D.m * log (lastPathEdgeDenominator (D := D) : ℝ)) ≤
+      D.x ^ 99 * D.b ^ 2 := by
+  have h_log_q : log D.q₁ = log P.q₀ + log (towerDeg D.towerExp) := by
+    simp [AdmissibleData.q₁, Parameters.q₁, log_mul, NeZero.ne]
+  rw [lastPathEdgeDenominator, ThetaLift.log_liftDenominator _ _ _ _ _ _
+    (NeZero.ne _) (NeZero.ne _), h_log_q]
+  simpa using D.le_of_hasLogBound
 
 /-- The terminal edge denominator clears the local vacuum datum at every prime
 coprime to the twisting norm. -/
 private lemma lastPath_smul_edgeVacuumDatum_mem_raises {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (hp : p.Coprime ϑ.normQ)
     (S : GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (z : Bool) (j : ℕ) (hj : j < D.m) :
-    let M := gridModulus ϑ
     (lastPathEdgeDenominator (D := D) : ℂ) •
-      gridEdgeVacuumDatum M (P.vacuumScale D.towerExp) S (rowEdge z j D.m) ∈
+      gridEdgeVacuumDatum (gridModulus ϑ) (P.vacuumScale D.towerExp) S (rowEdge z j D.m) ∈
         (D.lastPathKernel ϑ z j).raises 1 1 1 :=
   P.smul_vacuumDatum_indicator_mem_raises_of_rank_le
     (A := D.M) (depth := D.natB) (columnRank := columnStageRank D.k D.t D.m) (rowRank := D.r)
@@ -418,11 +253,8 @@ private lemma lastPath_sqrt_weylNormSq_edgeVacuumDatum_le (σ : ℂ ≃+* ℂ)
     (z : Bool) (j : ℕ) (hj : j < D.m)
     (g : Gf D.E (D.GridIndex z j D.m)) (h : Gf D.E (D.GridIndex z (j + 1) D.m))
     (v : WeylIndex (D.GridIndex z j D.m) (D.lastPathColumns z) → ℂ) :
-    let ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
-    let M := gridModulus ϑ
-    let k := D.lastPathKernel ϑ z j
-    √(weylNormSq (σ ∘ k.jetMap (k.ω (g, h)
-      (gridEdgeVacuumDatum M (P.vacuumScale D.towerExp) S (rowEdge z j D.m))) v)) ≤
+    √(weylNormSq (σ ∘ (D.lastPathKernel 1 z j).jetMap ((D.lastPathKernel 1 z j).ω (g, h)
+      (gridEdgeVacuumDatum (gridModulus (D := D) 1) (P.vacuumScale D.towerExp) S (rowEdge z j D.m))) v)) ≤
       exp (D.x ^ 99 * D.b ^ 2) * √(weylNormSq (σ ∘ v)) :=
   P.sqrt_weylNormSq_vacuumDatum_indicator_le_of_boxes_le
     (ha := lastPathSourceChar_hasWeight (D := D) 1 z j)
@@ -436,8 +268,7 @@ lifts along both rows of the last path. -/
 noncomputable abbrev lastPathPeriodDenominator : ℕ :=
   ThetaLift.lastPathBranchingPeriodDenominator (D.GridIndex true D.m D.m)
     (D.lastPathColumns true)
-    (liftSourceDetExp (D.GridIndex true D.m D.m) (D.lastPathColumns true)
-      (D.gridWeight true D.m (D.GridIndex true (D.m + 1) D.m)))
+    (lastPathDetExp (D := D) true D.m)
     (D.gridParam false 0 D.m D.m) (D.M ^ D.natB) D.q₁ D.m
     (lastPathEdgeDenominator (D := D))
 
@@ -455,10 +286,6 @@ lemma lastPathPeriodDenominator_ne_zero_and_le_exp :
     D.M D.q₁ D.m D.natB (columnStageRank D.k D.t D.m) P.d D.r
     (NeZero.ne _) (NeZero.ne _) (NeZero.ne _)
   exact ⟨h_bound.1, le_exp_of_log_le (h_bound.2.trans (lastPathDenominatorLogBound_le (D := D)))⟩
-
-/-- The conjugate period bound after factoring out the norm of the test vector. -/
-noncomputable abbrev lastPathPeriodNormBound : ℝ :=
-  exp (D.x ^ 200 * D.b ^ 2) * √(exp (D.x ^ 99 * D.b ^ 2))
 
 /-- The common rank bound for the last-path grid nodes. -/
 private noncomputable abbrev lastPathClassRank : ℕ := 2 * D.n D.m
@@ -535,8 +362,7 @@ private theorem lastPathBranchingPeriodOnGrid_norm_le
   let ϑ₀ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
   let modulus := gridModulus ϑ₀
   let B : ℝ := exp (D.x ^ 99 * D.b ^ 2)
-  let terms := lastPathGridTupleCountBound ϑ₀ *
-    ThetaLift.edgeMatrixCountBound modulus.ResidueRing (lastPathClassRank (D := D)) ^ (2 * D.m)
+  let terms := ThetaLift.lastPathBranchingTermCount modulus.ResidueRing D.m (lastPathClassRank (D := D))
   let normFactor := ThetaLift.lastPathBranchingNormFactor D.m terms (D.natB * D.r ^ 4) B B
   have hC : normFactor * √B ≤ lastPathPeriodNormBound (D := D) :=
     mul_le_mul_of_nonneg_right (le_exp_of_log_le (lastPathBranchingNormLog_le (D := D))) (sqrt_nonneg _)

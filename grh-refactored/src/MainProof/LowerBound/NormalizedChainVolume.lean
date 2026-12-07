@@ -1,5 +1,10 @@
 module
 
+import MainProof.LowerBound.NormalizedChainVolume.TestCoefficientBounds
+import MainProof.LowerBound.NormalizedChainVolume.FirstGridArrow
+public import MainProof.LowerBound.NormalizedChainVolume.VacuumPointReciprocal
+public import MainProof.Data.ComparisonResidueCardinality
+public import MainProof.Data.GoodCentralProjection
 public import MainProof.Data.DescentPairOfData
 
 public import MainProof.LowerBound.NormalizedChainVolume.ClassSumExchanges
@@ -39,7 +44,7 @@ public import AutomorphicTheory.AutomorphicForm.Levels.FirstFactorModulus
 public import NumberTheory.ClassField.NumberTheory.Twists.TrivialTwist
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import AutomorphicTheory.ThetaLift.Kernels.DefiniteKernelSize
-public import MainProof.LowerBound.NormalizedChainVolume.ClassNumberBounds
+public import MainProof.Data.ClassNumberBounds
 public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import AutomorphicTheory.AutomorphicForm.General.ShortLevelForms
 public import AutomorphicTheory.ThetaLift.Chains.PeriodLiftSpanning
@@ -72,7 +77,6 @@ public import AutomorphicTheory.ThetaLift.LowerRow.RowChain
 public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import MainProof.Data.SourceFormSpace
@@ -103,7 +107,7 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import Representations.DiscreteSeries.YoungDiagram.General.RowBasis
 public import MainProof.LowerBound.SpanningAuxiliaryForms.StationaryRestriction
 public import MainProof.LowerBound.SpanningAuxiliaryForms.InitialForms
@@ -151,7 +155,7 @@ public import NumberTheory.ClassField.NumberTheory.Zeros.WeightedPrimeSums
 public import MainProof.Data.PrimeLossBounds
 public import Mathlib.Analysis.SpecialFunctions.Stirling
 public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
-public import MainProof.Data.ChainGramForms
+public import MainProof.Data.StandardGridTriangles
 
 /-!
 # Theorem C: normalized volumes of the lift chain
@@ -167,7 +171,7 @@ the first-path period formula.
 -/
 
 open AutomorphicForm ClassField CyclotomicTower GoodTwists NumberFields ProductFormula Weil
-open ThetaLift.Rows Rows ThetaLift.Rows ThetaLift.Rows
+open ThetaLift.Rows Rows
 
 @[expose] public section
 
@@ -177,13 +181,9 @@ open ChainVolume
 
 open ThetaLift
 
-open GoodTwists.Selmer Selmer Selmer
+open GoodTwists.Selmer Selmer
 
 open Exchange
-
-open Exchange
-
-open ThetaLift.Rows Rows ThetaLift.Rows
 
 namespace AdmissibleData
 
@@ -197,22 +197,6 @@ tame part, χ = `D.chiM` has weight 0 and tame part `D.chiMLocal`, υ is the res
 character `Weil.WeilData.upsilonU1` and Δ = `D.gap` is the gap. -/
 noncomputable abbrev untwistedLiftChar (j : ℕ) : AutChar D.E :=
   ThetaLift.untwistedLiftChar D.chiZero D.chiM D.gap j
-
-section VacuumPoint
-
-open _root_.Exchange (heckeMainIndices)
-
-variable {q₂ : D.CriticalPair} (hq₂ : q₂.HasEmptyRow (Fin 4))
-  (y₀ : Fin 12 × Unit → 𝔸f D.E)
-
-/-- The normalized main-pair reciprocal using the test coefficient at the
-supplied vacuum point. -/
-noncomputable def mainPairReciprocalAtVacuumPoint (j : D.LiftIndex) (a : ↥(heckeMainIndices D.m D.k)) :
-    (ClassField.Twist D.E (D.M * D.N)) → ℂ :=
-  let hp := isMainPair_lowerPoint_exchangePair_none j a.2
-  normalizedMainPairReciprocal hp (mainPairEmptyRow_hasEmptyRow hp) (mainPairTestCoefficient hp hq₂ y₀)
-
-end VacuumPoint
 
 /-- Every allowed signed power of the level character has the same chosen support. -/
 private lemma signed_tamePower_ne_one_iff_isChosen {a : ℕ} (ha : 0 < a) (hle : a ≤ 2 * D.m)
@@ -229,27 +213,6 @@ private lemma tamePower_ne_one_iff_isChosen (a : ℕ) (ha : 0 < a) (hle : a ≤ 
 /-- The block length allows the four-row vacuum pair: `4 ≤ D.t`. -/
 private lemma four_le_blockLength : 4 ≤ D.t := D.nat_le_of_hasLogBound
 
-/-- The underlying weight is at most the jet degree of the main pair. -/
-private lemma weight_le_mainPair_jetDegree {j : D.LiftIndex} {p : D.CriticalPair}
-    (hp : p.IsMainPair j) (τ : D.Φ) : D.weight τ ≤ p.negWeight τ - p.z := by
-  have h_lower : D.weight τ + D.t ≤ D.liftWeight j τ := by
-    rw [D.liftWeight_eq j τ]
-    have h_gap := D.k_add_t_add_one_le_halfGap
-    omega
-  have h_weight := hp.le_negWeight τ
-  have h_point := hp.z_mem.2
-  omega
-
-/-- The level is at least the period scale used to compare jet costs. -/
-private lemma mainPair_periodScale_le : 1 ≤ (D.M : ℝ) / P.bigOmega D.towerExp :=
-  D.le_of_hasLogBound
-
-/-- The denominator contribution of the empty-row pair fits the base log budget. -/
-private lemma mainPair_denominatorLog_le (q : D.CriticalPair) :
-    log D.chosenGroupOrder + 8 * D.f * q.z * log D.M ≤ D.x ^ 33 := by
-  let : D.HasLogUpper q.z (5 * D.logX + 8) := D.hasLogUpper_of_le q.z_mem.2
-  exact D.le_of_hasLogBound
-
 section
 
 open ThetaLift UnitaryGroups NumberField ComplexConjugate Matrix Function DescentPair Rows
@@ -264,13 +227,7 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
       (θ ι).HasInverseRatioBoundAt (allowed := {w | D.IsChosen w}) (pointUpper := D.t)
         (weightUpper := 4 * D.b) ι (D.regularRatioLogBound ι.prime))
     (h_projection : ∀ (j : D.LiftIndex) (ι : PrimePadicIso),
-      ThetaLift.Selmer.HasProjectionAndPairingBounds ι.iso
-        (D.descentPair ((θ ι).powTwist j).toTameChar j) D.e₀
-        (D.goodLift ((θ ι).powTwist j).toTameChar j).range
-        (fun a : {pair : D.CriticalPair // pair.IsMainPair j} ↦
-          a.val.lValueData a.prop.hasLiftRank ((θ ι).powTwist j).toTameChar)
-        (D.regularMainPairLift ((θ ι).powTwist j).toTameChar j)
-        (D.regularProjectionLogBound ι.prime) (D.mainPairProjectionPairingLogBound ι.prime)) :
+      D.HasRegularProjectionAndPairingBoundsAt ((θ ι).powTwist j).toTameChar j ι) :
     ∃ F : ClassField.MFoldTwist D.E (D.M * D.N) D.m → ℂ,
       (∀ ϑ, F ϑ * D.targetTwistedLattice.volume ϑ = F 1 * D.targetTwistedLattice.volume 1) ∧
       F 1 ≠ 0 ∧
@@ -293,23 +250,20 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
   let χ : tameChars D.finite_isChosen.toFinset :=
     ⟨(D.chiM, D.chiMLocal), D.chiM_hasWeight, fun w hw ↦
       D.chiMLocal_eq_one_of_not_isChosen (fun h ↦ hw (D.finite_isChosen.mem_toFinset.2 h))⟩
+  have h_fourRows : Fintype.card (Fin 4) ≤ D.t := by
+    simpa only [Fintype.card_fin] using four_le_blockLength (D := D)
   let q₂ := ThetaLift.emptyRowPair (pointUpper := D.t) (weightUpper := 4 * D.b)
-    D.finite_isChosen D.le_of_hasLogBound (Fin 4) (by simp)
-    (by simpa only [Fintype.card_fin] using four_le_blockLength (D := D)) χ
+    D.finite_isChosen D.le_of_hasLogBound (Fin 4) (by simp) h_fourRows χ
   have ⟨hq₂, hq₂_ram⟩ : q₂.HasEmptyRow (Fin 4) ∧ q₂.IsRamified :=
     ThetaLift.emptyRowPair_hasEmptyRow_and_isRamified D.finite_isChosen D.le_of_hasLogBound
-      (Fin 4) (by simp) (by simpa only [Fintype.card_fin] using four_le_blockLength (D := D))
-      (by simp) χ (fun w hw ↦ (h_support w).2 hw)
+      (Fin 4) (by simp) h_fourRows (by simp) χ (fun w hw ↦ (h_support w).2 hw)
   let index (i : Fin D.m) : D.LiftIndex := ⟨i + 1, by simp⟩
   let R (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (i : Fin D.m) :=
     rallisOnGood (ϑ.pow (i + 1)) (index i) (D.spaceW (index i))
   let S (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (i : ℕ) :=
     rallisOnGood (ϑ.pow (i + 1)) (i + 1) (D.spaceY 0)
-  let q (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) := (D.descentPair ϑ 1).twistFactor
   let gramScale (i : Fin D.m) :=
-    (D.descentPair .one (index i)).rallisGramFactorAtChosenPlaces
-      (fun τ ↦ DiscreteSeries.paramWAt D.basisNumber
-        (SchurModule.targetParameterAt D.k (D.weight τ) D.halfGap))
+    (D.descentPair .one (index i)).rallisGramFactorAtChosenPlaces D.paramW
   let jOf (a : ↥(Icc 1 D.m)) : D.LiftIndex := ⟨a.1, mem_Icc.1 a.2⟩
   have h_mainPair (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :=
     isMainPair_lowerPoint_exchangePair_none (jOf a) i.2
@@ -319,51 +273,22 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
   let firstPrimePlace (w : D.ChosenPlace 0) : (i : Fin 2) × D.ChosenPlace i := ⟨0, w⟩
   have h_family := chosenPlaces_isCommonResidueCardSubfamily (D := D) 0
   have h_coefficient (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :=
-    let hMain := h_mainPair a i
-    let h_last := (mainPairLastBlockRank_bounds hMain).2
-    ThetaLift.mainPairTestCoefficientAtLevel_spec
-      (P := P) (s := D.towerExp) (M := D.M) (k := D.k) (h := D.lossFactorCount)
-      (R := ⌈6 * D.f * D.b⌉₊) (levelModulus := D.M * D.N)
-      hMain.hasLiftRank hq₂ D.t_le_four_mul_b h_last chosen D.range_chosenPlace
-      (fun χ ↦ (D.levelPlaces χ).apart) (mainPair_tamePart_ne_one_at_chosenPlace hMain)
-      (fortyFive_lt_two_mul_mainPair_z hMain)
-      firstPrimePlace h_family.injective h_family.card_eq
-      (residueCard := D.levelPrime 0) (rank := 2 * D.n D.m) (ambientRank := D.r * D.t)
-      h_family.residueCard_eq D.sq_four_mul_finalRank_lt_levelPrime_zero
-      D.two_mul_finalRank_le_rowCount_mul_t (h_last.trans D.t_le_two_mul_finalRank)
-      D.piMBar D.isSharpnessLevel_piMBar D.range_chosenPlace D.intValuation_piM D.weight
-      D.mainPairTestLevelFrame_le (mainPairTestTripleDegree_le hMain)
-      (mainPairTestHasSharpnessCouplings hMain) y₀ hy₀
-  have h_coefficient_arch (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) (σ : ℂ ≃+* ℂ) :=
-    ((h_coefficient a i).2.1 σ).trans (mainPairTestConjugateBounds_le_exp (h_mainPair a i))
+    mainPairTestCoefficient_bounds (h_mainPair a i) hq₂ y₀ hy₀
   let lift (w : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (a : ↥(Icc 1 D.m)) :=
     D.goodLift (w.powTwist (jOf a)) (jOf a)
   let T (w : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (a : ↥(Icc 1 D.m)) :=
     comparisonOperatorAt bases (jOf a) (L (jOf a)) (w.powTwist (jOf a))
-  let matrixCard (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) : ℂ :=
-    Fintype.card (D.GridIndex false 0 1 × D.GridIndex false 0 0 → (triangleModulus false ϑ).ResidueRing)
-  let C (i : ℕ) :=
-    SiegelWeil.jointHarmonicPeterssonFactor (D.gridSigns false i 0 0) (D.gridSpace i false 0 1)
-      (D.gridWeight (!false) (0 + i) (D.GridIndex false 0 0))
-      (D.gridWeight (!false) (0 + i) (D.GridIndex false 0 1))
-      (D.gridParam false i 0 0) (D.gridParam false i 0 1)
+  let matrixCard := firstGridArrowMatrixCard D
+  let C := firstGridArrowPeterssonFactor D
   let O := D.descentPair .one 1
   let : IsEmpty O.TwistIndex := ⟨nofun⟩
-  obtain ⟨d, h_triangle, h_moduli⟩ := D.exists_isTriangle false
+  obtain ⟨d, h_triangle, h_moduli⟩ := D.exists_isTriangle_and_hasSquareModuli_standard
   let α := D.mainPairBaseHeckeLogBound - D.mainPairHeckeJetLog
   have h_untwisted (a : ↥(Icc 1 D.m)) (i : ↥(heckeMainIndices D.m D.k)) :
       mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a) i 1 ≠ 0 ∧
         ∀ σ : ℂ ≃+* ℂ, ‖σ (mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a) i 1)‖ ≤ exp α := by
-    simpa only [α, mainPairBaseHeckeLogBound, mainPairReciprocalAtVacuumPoint,
-      mainPairHeckeJetLog, ThetaLift.mainPairHeckeJetLog, AdmissibleData.jetSize, Parameters.jetLogSize,
-      normalizedMainPairReciprocal, ClassField.Twist.normQ_one, one_pow] using!
-      ClassField.CriticalPair.untwistedTestFormReciprocalAtLevel_spec_of_logBounds
-        (levelModulus := D.M * D.N) (h_mainPair a i).hasLiftRank (h_emptyRow a i)
-        (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (fun χ ↦ (D.levelPlaces χ).apart)
-        D.range_chosenPlace D.piMBar (M := D.M) (order := D.chosenGroupOrder)
-        (by simpa [AdmissibleData.M] using D.piMBar_mul_star) (h_coefficient a i).1 (h_coefficient_arch a i)
-        (mainPair_periodScale_le (D := D)) (weight_le_mainPair_jetDegree (h_mainPair a i))
-        (mainPair_denominatorLog_le _)
+    obtain ⟨h_nonzero, h_arch, _⟩ := h_coefficient a i
+    exact mainPairReciprocalAtVacuumPoint_untwisted_spec hq₂ y₀ (jOf a) i h_nonzero h_arch
   have h_exchangeRamified (j : D.LiftIndex) (sign : Option ℤˣ) :
       (exchangePair j sign).IsRamified := by
     have h_tame : (exchangePair j sign).tamePart = D.chiMLocal ^ ((↑(sign.getD 1) : ℤ) * j.val) := by
@@ -386,7 +311,7 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
     (fun w a ↦ D.descentPair (w.powTwist (jOf a)) (jOf a)) lift T
     (fun a ↦ exchangePair (jOf a)) (fun a ↦ mainPairReciprocalAtVacuumPoint hq₂ y₀ (jOf a))
     R S
-    h_triangle (h_moduli rfl) D.TargetForm.subtypeₗᵢ C matrixCard
+    h_triangle h_moduli D.TargetForm.subtypeₗᵢ C matrixCard
     (fun ϑ i x y ↦ SiegelWeil.cosetTerm (Fintype.card (D.GridIndex false 0 1))
       (D.gridChar ϑ true i (D.GridIndex false 0 1)) (triangleModulus false ϑ).places.conjClosureᶜ
       x.val y.val.val)
@@ -408,9 +333,7 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
     ?mainPairRatio
     (fun w a ↦ goodLift_injective (w.powTwist (jOf a)).toTameChar (jOf a))
     (e₀ := fun _ _ ↦ D.e₀) (comparisonLog := D.comparisonOperatorArchLogBound)
-    ?comparison (fun _ ↦ show MatrixAlgebra.IsCentralProj D.e₀ from by
-      classical
-      exact FiniteGL.isCentralProj_sum_tupleIdem) ?rangeSpan
+    ?comparison (fun _ ↦ D.isCentralProj_e₀) ?rangeSpan
     (mainLogAt := fun _ _ ↦ α) (mainLog := D.k * α)
     ?mainNonzero
     ?mainArch
@@ -427,36 +350,7 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
   case firstArrow =>
     refine ⟨?_, fun i _ ϑ x y ↦
       hasSum_cosetTerm_principalRallisOperator (ϑ.pow (i + 1)) (i + 1) (D.spaceY 0) x y.val⟩
-    intro i hi ϑ x y
-    obtain ⟨h_principal, h_std⟩ := D.triangleCornerLevel_bounds false ϑ
-    obtain ⟨h_correspond, h_rank⟩ :=
-      ThetaLift.firstGridArrow_paramsCorrespond_and_rank (offset := i) D.basisNumber false D.weight
-        D.k_pos D.k_add_t_add_one_le_halfGap D.r_add_one D.r_odd D.t_odd (by omega)
-        (D.triangle_downBlock_separation false (by omega))
-        (by simpa only [D.card_rowIndex] using D.r_add_six_le_t)
-    have h_edges := ThetaLift.isEdgeFamily_gridTriangle_right (n := 0) (offset := i) D.basisNumber false
-      D.chiZero_hasWeight D.chiM_hasWeight (fun w : MFoldTwist D.E (D.M * D.N) D.m ↦ w.toTameChar)
-      D.k_pos D.k_add_t_add_one_le_halfGap D.r_add_one D.r_odd D.t_odd (by omega)
-      (D.triangle_downBlock_separation false (by omega))
-    have h_arrow := h_edges.isArrow_lift (D.gridSpace i false 0 0) (D.gridSpace i false 0 1)
-      (pointDatum (triangleModulus false ϑ).ResidueRing) ϑ
-    have h_sum := ThetaLift.SiegelWeil.hasSum_pointDatum_of_alongNat
-      (n := D.GridIndex false 0 0) (B := Fin D.t)
-      (s := fun j ↦ D.gridSigns false j 0 0) (modulus := triangleModulus false ϑ)
-      (fun j ↦ D.gridSpace j false 0 0) i (D.gridSpace i false 0 1)
-      (fun j ↦ D.gridParam false j 0 0) (D.gridParam false i 0 1)
-      (fun j ↦ ThetaLift.formNegEquiv (D.gridSpace j false 0 0) (D.gridParam false j 0 0))
-      (fun j ↦ ThetaLift.formNegEquiv_formRep (D.gridSpace j false 0 0) (D.gridParam false j 0 0))
-      (a := D.gridChar ϑ true (0 + i) (D.GridIndex false 0 0))
-      (b := D.gridChar ϑ true (0 + i) (D.GridIndex false 0 1))
-      h_correspond h_rank
-      (.inr ((D.levelPlaces (triangleTwist ϑ false)).nonempty_levelModulus_places
-        (D.triangleExponent false) true))
-      (D.gridChar_tamePart_eq_one_off_triangleModulus false ϑ i)
-      h_arrow h_principal h_std x.val y.val.val y.val.prop
-    refine h_sum.congr_fun fun q ↦ ?_
-    simp only [C, matrixCard, Nat.zero_add]
-    rfl
+    exact hasSum_firstGridArrow D
   case terminal =>
     refine HasRallisTerminalLevel.of_twistPlaces (O₀ := O) (O := fun ϑ ↦ D.descentPair ϑ 1)
       (order := D.triangleGLCard false) (matrixCard := matrixCard)
@@ -481,14 +375,11 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
   case rangeSpan =>
     intro a
     let j := jOf a
-    let spansLiftHecke (ϑ : ClassField.Twist D.E (D.M * D.N)) : Prop :=
-      (D.goodLift ϑ j).range ≤ Submodule.span ℂ
-        {y | y ∈ ((D.descentPair ϑ j).groupAlgAction D.e₀).range ∧
-          ∃ z : FinPlace D.E → ℕ → ℂ, (D.descentPair ϑ j).HasLiftHeckePolynomial y z}
-    with_reducible change
-      spansLiftHecke ((1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m).powTwist j)
-    rw [ClassField.MFoldTwist.one_powTwist]
-    with_reducible exact goodLift_range_le_span_hasLiftHeckePolynomial j 1
+    let ϑ := (1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m).powTwist j
+    have h_liftRange : (lift 1 a).range = (D.goodLift ϑ j).range := rfl
+    calc
+      (lift 1 a).range = (D.goodLift ϑ j).range := h_liftRange
+      _ ≤ _ := goodLift_range_le_span_hasLiftHeckePolynomial j ϑ
   case mainNonzero => exact fun a i ↦ (h_untwisted a i).1
   case mainArch => exact fun σ a i ↦ (h_untwisted a i).2 σ
   case mainSum =>
@@ -500,7 +391,7 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
     let p := (exchangePair j none).lowerPoint i
     let hp := h_mainPair a i
     let hq := h_emptyRow a i
-    have h_test := (h_coefficient a i).2.2
+    obtain ⟨h_nonzero, _, h_test⟩ := h_coefficient a i
     have h_rank := hq.hasLiftRank.card_le_twice_of_pointUpper_le
       (D.nat_le_of_hasLogBound : D.t ≤ D.n D.m)
     have h_integral := ClassField.CriticalPair.norm_map_untwistedIntegralAlgebraicPartAtLevel_le_one
@@ -509,16 +400,15 @@ theorem exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_boun
       h_family.injective h_family.card_eq h_family.residueCard_eq
       (D.two_mul_rank_sq_lt_firstLevelPrime h_rank) (h_rank.trans D.nat_le_of_hasLogBound)
       D.piMBar D.M (NeZero.ne D.M) (levelNorm_mem_chosenPlaces (D := D)) ι.iso
-    exact ClassField.CriticalPair.norm_padic_testFormReciprocalAtLevel_le
-      (p := p) q₂ hp.hasLiftRank D.finite_isChosen
-      ϑ.toTameChar (D.levelPlaces ϑ) (p.mul_tamePart_eq_one_off_levelPlaces ϑ.toTameChar)
-      (D.piMBar : ℂ) ι ((mainPairEmptyRow hp).integralAlgebraicPart hq.hasLiftRank .one)
-      (mainPairTestCoefficient hp hq₂ y₀) (h_coefficient a i).1 h_integral
+    let X := p.lValueData hp.hasLiftRank ϑ.toTameChar
+    let φ := D.regularMainPairLift ϑ.toTameChar j ⟨p, hp⟩
+    exact ClassField.CriticalPair.norm_padic_testFormReciprocal_le_of_pairRatio
+      q₂ D.finite_isChosen ϑ.toTameChar ι (Fintype.card (ClassField.RankOneIndex p.z))
+      ((mainPairEmptyRow hp).integralAlgebraicPart hq.hasLiftRank .one)
+      (mainPairTestCoefficient hp hq₂ y₀) φ (X.descentPair.IsTestForm ι.prime)
+      h_nonzero h_integral
       (fun e ↦ @h_test ι.prime _ e ϑ (h_ratio ι).coprime)
-      (by
-        intro Ξ Ξ' hΞ hΞ'
-        with_reducible
-          exact (h_projection j ι).mainPair ⟨p, hp⟩ (Ξ := Ξ) (Ξ' := Ξ') hΞ hΞ')
+      (fun {_ _} hΞ hΞ' ↦ (h_projection j ι).mainPair ⟨p, hp⟩ hΞ hΞ')
       ((h_ratio ι).norm_inv_ratio_le j q₂ 1 hq₂_ram)
 
 end

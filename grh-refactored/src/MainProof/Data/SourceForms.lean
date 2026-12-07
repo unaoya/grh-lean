@@ -1,5 +1,7 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
+public import MainProof.Data.GeneratorPlaces
 public import MainProof.Data.IntegralSourceForms
 public import MainProof.Data.RamificationProjection
 public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
@@ -58,11 +60,10 @@ by right translation by its scalar matrix. The ramified source forms, those whos
 product of the operators `1 - z_w` over all `w` dividing `π`. -/
 lemma ramifiedSourceForm_eq_range {P : Parameters} (D : AdmissibleData P) :
     D.RamifiedSourceForm = (D.ramifyingOp univ).range := by
-  have h_mod := Parameters.modEq_one_of_q₂_sq
-    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   exact AutomorphicForm.range_cyclicAverageComplementProduct_algFormCentralRep_divStar_locIdele_eq_range
     (I := D.InitIndex 0) (J := D.chosenLevel)
-    (κ := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+    (κ := D.liftColumnCounts)
     (e := D.lastEntry 0)
     (isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star)
     (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
@@ -76,8 +77,7 @@ private lemma N_sub_one_le_relIndex_levelX {P : Parameters} (D : AdmissibleData 
     {K : Subgroup (Gf D.E (D.X 0))} [hK : IsLevel K]
     (h_mem : scalarFin (D.X 0) (D.scalingGenerator w) ∈ K) :
     D.N - 1 ≤ (D.levelX 0).relIndex K := by
-  have h_mod := Parameters.modEq_one_of_q₂_sq
-    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_mod := D.N_modEq_one_conductor
   have h_split := isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
   have h_order := (D.scalingResidue_spec w).2.2
   rw [Nat.card_units, card_ResField, h_split.q_eq w w.property] at h_order
@@ -127,7 +127,7 @@ source forms, where `f` is the number of infinite places of `E`. -/
 lemma le_finrank_ramifiedSourceForm {P : Parameters} (D : AdmissibleData P) :
     (1 - D.f / (D.N - 1 : ℝ)) * finrank ℂ D.SourceForm ≤ finrank ℂ D.RamifiedSourceForm := by
   have h_card : D.piNPlaces.card = D.f :=
-    card_placesDividingLevelGenerator (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star
+    card_placesDividingLevelGenerator D.N_modEq_one_conductor D.piN_mul_star
   have h_rank : Fintype.card (D.X 0) ≤ 2 * D.n D.m := by
     rw [card_X]
     exact (D.n_mono D.m.zero_le).trans (Nat.le_mul_of_pos_left _ two_pos)
@@ -140,7 +140,7 @@ lemma le_finrank_ramifiedSourceForm {P : Parameters} (D : AdmissibleData P) :
       finrank ℂ (D.ramifyingOp univ).range := by
     simpa only [SourceForm, ramifyingOp, centralRep, scalingRelIndex, scalingLevel] using!
       AutomorphicForm.mul_finrank_levelSpace_le_finrank_range_prod_centralDifferences
-        (n := D.X 0) (ι := D.piNPlaces) (K := D.levelX 0) (κ := columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
+        (n := D.X 0) (ι := D.piNPlaces) (K := D.levelX 0) (κ := D.liftColumnCounts)
         (e := D.lastEntry 0) univ D.scalingGenerator D.classAut_levelX_zero_eq_bot
         (fun w _ ↦ D.isLevel_scalingLevel w)
         (fun w _ ↦ D.classAut_eq_bot_of_le_chosenLevel (D.scalingLevel_le_chosenLevel w) h_rank)

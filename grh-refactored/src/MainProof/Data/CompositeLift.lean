@@ -1,5 +1,6 @@
 module
 
+public import MainProof.Data.LiftColumnCounts
 public import MainProof.Data.ColumnLiftData
 public import MainProof.Data.TerminalBranching
 
@@ -54,7 +55,7 @@ local notation "placesDividingPiN" => placesDividingLevelGenerator D.piN
 the restriction of forms from `X_m` to `Y_m`. -/
 noncomputable def compositeLift
     (ϑ : ClassField.TameChar D.E (D.M * D.N)) (Ψ : D.Translations →₀ ℂ) (φ : D.SourceForm) :
-    AlgForm (E := D.E) (RowStageIndex (D.n 0) D.t D.m D.m) (branchingColumnCountsAt (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
+    AlgForm (E := D.E) (RowStageIndex (D.n 0) D.t D.m D.m) (branchingColumnCountsAt D.liftColumnCounts (keptColumnsAt D.k D.t D.halfGap)) (D.lastEntry D.m) :=
   ThetaLift.restrictPairedTensorLift (D.liftKernel ϑ) D.m_eq_two_mul_varrho_add_two.symm
     D.restrictToY
     (ThetaLift.Seesaw.gluedScaledVacuumTensorSum (fun j ↦ stdSpace D.E (D.X j))

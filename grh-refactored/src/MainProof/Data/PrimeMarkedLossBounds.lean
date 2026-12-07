@@ -1,5 +1,7 @@
 module
 
+import AutomorphicTheory.ThetaLift.Divisibility.MarkedLiftLossBounds
+import MainProof.Data.FullMarkCovering
 public import MainProof.Data.PrimeLosses
 public import AutomorphicTheory.AutomorphicForm.General.GaugeLatticeSum
 public import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
@@ -43,7 +45,7 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeGains
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.DiagramComparison
 public import Representations.SchurModule.YoungDiagram.General.TruncatedDiagramCounts
-public import MainProof.LowerBound.NormalizedChainVolume.NearPairs
+public import MainProof.Data.NearPairs
 public import MainProof.Data.PrimeLossBounds
 public import AutomorphicTheory.ThetaLift.Divisibility.GainComparison
 public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
@@ -75,21 +77,6 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 public section
 
 open Selmer
-
-section
-
-/-- A nonnegative upper bound for each marked loss bounds the loss at the
-chosen embedding. -/
-private lemma AdmissibleData.uniformMarkedLiftLoss_le (p : ℕ) [Fact p.Prime] {I : Type*}
-    (marks : PadicPlace p → Finset I) (cost : PadicPlace p → Finset I → ℝ)
-    {bound : ℝ} (h_nonneg : 0 ≤ bound) (h_cost : ∀ i, cost i (marks i) ≤ bound) :
-    uniformMarkedLiftLoss p marks cost ≤ bound := by
-  unfold uniformMarkedLiftLoss
-  split_ifs with h
-  · exact h_cost (Classical.choice h)
-  · exact h_nonneg
-
-end
 
 namespace AdmissibleData
 
@@ -142,10 +129,7 @@ private lemma fullMarkLoss_le {p : ℕ} [Fact p.Prime] [PadicPlace p]
   let := D.cyclotomicPlaceOrder
   intro Λ
   have h_cover : NumberFields.IsConjugateCoveringImage Λ D.aPlaces (inducedPlace (p := p)) :=
-    Parameters.isConjugateCoveringImage_firstConjugateImage_of_class_one
-      (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp))) D.aPlaces
-      (fun _ ↦ by simp [aPlaces]) he.chiK_eq_neg_one he.odd_o₀
-      (D.m_even.two_dvd.trans he.m_dvd_orderOf)
+    IsExceptional.isConjugateCoveringImage_fullMark (D := D) (p := p) he
   let h_geometry := h_cover.toIsConjugateDisjointImage
   have hm : (0 : ℝ) < D.m := HasLogBound.pos D
   have hf : (0 : ℝ) < D.f := HasLogBound.pos D

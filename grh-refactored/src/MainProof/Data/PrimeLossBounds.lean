@@ -5,7 +5,8 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.SmallNonspl
 public import MainProof.Data.Sizes.LiftIndices
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.PlaceClasses
 public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SplitPrimeValuations
+public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosure
 public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
 public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
@@ -21,7 +22,7 @@ The upper-bound estimates compare the jump and the gain at each prime and bound 
 allowed loss.
 -/
 
-open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -109,32 +110,5 @@ end
 end AdmissibleData
 
 end SizeEstimates
-
-namespace AdmissibleData
-
-open Finset Real
-
-variable {P : Parameters} (D : AdmissibleData P)
-
-section
-
-open Nat Parameters
-
-variable {D} {p : ℕ} [q : Fact p.Prime]
-
-/-- Every collision has positive exponent, so the collision exponent pays for them in all lifts. -/
-lemma mul_collisionSum_le_collisionExponent :
-    D.m * ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) ≤
-      D.collisionExponent p := by
-  have h_sum : ThetaFunction.collisionSum P.d p D.a D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) ≤
-      2 * D.f * D.a / p := by
-    simpa only [pow_one] using ThetaFunction.collisionSum_le_of_exponent_ge P.d p
-      (Nat.cast_nonneg D.a) D.aPlaces ∅ (fun e ↦ D.placeOfInt (-p ^ e)) (o := 1)
-      (fun h ↦ (mem_positivePartnerExponents.1 h.1).1)
-  exact (mul_le_mul_of_nonneg_left h_sum (Nat.cast_nonneg D.m)).trans (Nat.le_ceil _)
-
-end
-
-end AdmissibleData
 
 end

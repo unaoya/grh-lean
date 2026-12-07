@@ -3,18 +3,19 @@ module
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Idele
 public import AutomorphicTheory.Weil.YoungDiagram.Grids.DescentCentres
 public import Representations.SchurModule.YoungDiagram.Sizes.SourceColumnBounds
-public import MainProof.LowerBound.NormalizedChainVolume.IndexCounts
+public import MainProof.Data.IndexCounts
 public import KeyTheorems.PoincareMap.BesselSeriesData.BesselLocalBounds
 public import KeyTheorems.PoincareMap.RealPlace.LocalAverageData
 public import Representations.DiscreteSeries.Character.FormalDegree -- shake: keep
-public import MainProof.LowerBound.SpanningAuxiliaryForms.SteepNumbering
+public import AutomorphicTheory.Weil.YoungDiagram.Grids.SteepNumbering
 public import MainProof.Data.RowIndices
-public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import MainProof.Data.LiftRanks
 public import MainProof.Data.SourceLevel
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import MainProof.Data.ColumnLiftData
 public import MainProof.Data.ChosenLevel
+public import MainProof.Data.LevelPrimes
+public import MainProof.Data.LiftColumnCounts
 public import MainProof.Data.ChosenResidueGroupOrders
 public import NumberTheory.ClassField.NumberTheory.Twists.TameTwists
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelM.ChosenPlaceFamily
@@ -24,7 +25,7 @@ public import Representations.SchurModule.YoungDiagram.Weights.Weights
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import Representations.UnitaryGroups.Weil.Periods.Grading
-public import MainProof.LowerBound.SpanningAuxiliaryForms.Parameters
+public import MainProof.Data.Parameters
 public import KeyTheorems.PoincareMap.RealPlace.Basic.VolumeBounds
 public import KeyTheorems.PoincareMap.RealPlace.CutTailBound
 public import KeyTheorems.PoincareMap.RealPlace.SchurBound
@@ -41,6 +42,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.JetRowCosts
 public import MainProof.Data.TargetParameter -- shake: keep
 public import MainProof.Data.GradedLiftSpaces
 public import KeyTheorems.PoincareMap.BesselPoincare.LocalBesselSystems
+public import KeyTheorems.PoincareMap.BesselPoincare.BesselSystemFromHCParam
 
 /-!
 # Filling data from admissible data, with Bessel systems at the real places
@@ -131,8 +133,7 @@ noncomputable instance unitarySignFrameY : UnitarySignFrame D.shape (D.signsY 0 
 
 /-- The real point at which the normalized Bessel average is formed. -/
 noncomputable def besselAveragePoint (v : D.Φ) : D.shape.G₁ :=
-  let columns := columnCountsAt D.k D.t D.gap (D.liftWeight 1)
-    (firstRowExcessAt D.aPlaces D.a) v
+  let columns := D.liftColumnCounts v
   let hu := besselValueParameter_spec D.shape columns
   let i := lowestKTypeIndex D.shape (hu.injective ())
   let direction := Equiv.swap (.inr ()) i
@@ -151,11 +152,84 @@ noncomputable def besselAveragePoint (v : D.Φ) : D.shape.G₁ :=
     (ha := by
       have h_card : card D.shape.κ = D.k := card_columnBasisIndex_stage_zero D.t D.k_pos
       have hk : 1 < D.k := one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k
-      simpa [direction, i, columns, columnCountsAt] using (lowestKTypeIndex_spec_of_columnCountAt D.shape D.k D.t D.gap
+      simpa [direction, i, columns, liftColumnCounts, columnCountsAt] using (lowestKTypeIndex_spec_of_columnCountAt D.shape D.k D.t D.gap
         (D.liftWeight 1 v) (firstRowExcessAt D.aPlaces D.a v) hu h_card hk).1)
     (hB := (D.le_of_hasLogBound : (1 : ℝ) ≤ D.liftWeight 0 v))
 
--- Keeps definitional checks from unfolding the finite sums.
+section StationaryPointBounds
+
+noncomputable local instance : SignFrame D.shape.J₁ (D.signsY 0 ·) :=
+  D.unitarySignFrameY.toSignFrame
+
+/-- The stationary Bessel point satisfies the length and volume bounds for normalization. -/
+private lemma besselAveragePoint_length_and_volume_le (v : D.Φ)
+    (h_gap : (toHCParam (D.signsY 0 ·) (D.paramW v)).HasLargeGap (D.r ^ 7))
+    (h_abs : ∀ i, |D.paramW v i| ≤ (3 * D.a : ℕ)) :
+    besselLength (D.besselAveragePoint v) ≤ D.b ^ (5 * D.shape.n) ∧
+      besselBallVolume (ε := (D.signsY 0 ·)) (D.besselAveragePoint v) ≤
+        .ofReal (D.b ^ (3 * (20 * (D.shape.r + D.shape.k) ^ 2))) *
+          (.ofReal (toHCParam (D.signsY 0 ·) (D.paramW v)).formalDegree *
+            ∫⁻ y : D.shape.G₁, ‖besselAverage (toHCParam (D.signsY 0 ·) (D.paramW v))
+              (unitarySchurRep (𝔰 := D.shape) (fun _ : Unit ↦ D.liftColumnCounts v))
+              (D.besselAveragePoint v)
+              (unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.liftColumnCounts v)
+                (besselValueParameter D.shape (D.liftColumnCounts v))) y‖ₑ ^ 2 ∂besselQuotMeasure) := by
+  let l := toHCParam (D.signsY 0 ·) (D.paramW v)
+  let columns := D.liftColumnCounts v
+  let hu := besselValueParameter_spec D.shape columns
+  have hu_gap : (toHCParam 1 (besselValueParameter D.shape columns ())).HasLargeGap (D.r ^ 7) :=
+    hu.hasGap () _
+  have h_card : D.shape.k = D.k := card_columnBasisIndex_stage_zero D.t D.k_pos
+  have hk : 1 < D.k := one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k
+  have h_first := firstRowExcessAt_le D.aPlaces D.a v
+  have h_upper_rank : D.k ≤ D.a := D.nat_le_of_hasLogBound
+  obtain ⟨hx, h_volume⟩ := PoincareMap.stationaryBesselPoint_spec_for_initialColumns (l := l)
+    (DiscreteSeries.isSteep_gridParamAt_origin (t := D.t) (weight := D.weight v)
+      false D.basisNumber (by grind [D.n_apply_zero])
+      (by have := D.k_pos; rw [D.n_apply_zero]; omega) D.k_even (by
+        simp only [Bool.toNat_false, add_zero]
+        have := D.r_add_one
+        have := D.k_add_t_add_one_le_halfGap
+        have := D.hundred_mul_m_le_k
+        omega)
+      D.k_add_t_add_one_le_halfGap D.r_odd D.t_odd
+      (D.nat_le_of_hasLogBound : 2 * D.gap ≤ D.liftWeight 1 v)
+      (D.nat_le_of_hasLogBound : D.gap ^ 2 ≤ D.liftWeight 0 v)) (Equiv.refl _) D.k D.t D.gap
+    (D.liftWeight 1 v) (firstRowExcessAt D.aPlaces D.a v) hu h_card hk
+    (L := 3 * D.a) (b := D.b) (β := D.b ^ 3) (hK := by omega)
+    (hB := (D.le_of_hasLogBound : (1 : ℝ) ≤ D.liftWeight 0 v))
+    (hb := liftWeight_add_columnCountsAt_one_le D.k D.t D.gap D.a D.aPlaces
+      (D.liftWeight 1) v (D.liftWeight 0 v) D.b D.le_of_hasLogBound)
+    (hb_rank := D.le_of_hasLogBound)
+    (hl := h_gap) (hu := hu_gap) (hL := h_abs)
+    (hβ := D.le_of_hasLogBound) (h_rank := by
+      rw [h_card]
+      exact D.le_of_hasLogBound)
+    (h_excess := by
+      rw [h_card]
+      exact D.le_of_hasLogBound)
+  refine ⟨hx, ?_⟩
+  rw [pow_mul]
+  exact h_volume
+
+end StationaryPointBounds
+
+/-- The exponent in the stationary volume bound fits the normalization estimate. -/
+private lemma besselAverageVolumeExponent_le :
+    3 * (20 * (D.shape.r + D.shape.k) ^ 2) + 99 * D.shape.r ^ 2 ≤ 400 * D.shape.r ^ 2 := by
+  have hk : D.shape.k ≤ D.shape.r :=
+    (card_columnBasisIndex_stage_zero D.t D.k_pos).trans_le (D.k_le_r.trans D.card_rowIndex.ge)
+  nlinarith
+
+/-- The standard ranks and base supply the real-place size bounds. -/
+private lemma besselRealPlaceSizes :
+    Floors.RealPlaceSizes D.shape (D.b ^ (6 * D.shape.n + 2))
+      (D.shape.k - (3 * D.shape.n + 6)) D.b :=
+  have h_card : D.shape.k = D.k := card_columnBasisIndex_stage_zero D.t D.k_pos
+  Floors.RealPlaceSizes.of_rank_bounds D.shape (b := D.b) D.le_of_hasLogBound
+    (by rw [h_card]; exact D.nat_lt_of_hasLogBound)
+    (h_card.ge.trans' D.nat_le_of_hasLogBound) D.nat_le_of_hasLogBound D.le_of_hasLogBound
+
 /-- The Bessel system at the real place `v`, together with the stationary point, normalization and
 value vector of its full Bessel average. -/
 noncomputable def besselSystemWithAverage (v : D.Φ) :
@@ -168,94 +242,15 @@ noncomputable def besselSystemWithAverage (v : D.Φ) :
       (3 * D.a) D.b D.r_add_one (by have := D.k_add_t_add_one_le_halfGap; omega)
       (D.liftWeight_le_two_mul_b le_rfl v) D.nat_le_of_hasLogBound
   let h_gap : l.HasLargeGap (D.r ^ 7) := (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
-  let h_deg_pos : 0 < l.formalDegree := formalDegree_pos h_gap
-  let weight (_ : Unit) := (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v
-  let rep := unitarySchurRep (𝔰 := D.shape) weight
-  let h_rep := unitarySchurRep_spec (𝔰 := D.shape) (besselValueParameter_spec D.shape ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v))
-  let h_irred := h_rep.2.1
-  let h_cont := h_rep.2.2.1
-  let I : Type := WeylIndex D.shape.κ weight
-  let e : EuclideanSpace ℂ I :=
-    unitarySchurVector (𝔰 := D.shape) weight (besselValueParameter D.shape ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v))
-  let he : ‖e‖ = 1 := unitarySchurVector_norm (𝔰 := D.shape) (besselValueParameter_spec D.shape ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v))
-  let x := D.besselAveragePoint v
-  have h_point : besselLength x ≤ D.b ^ (5 * D.shape.n) ∧
-      besselBallVolume (ε := ε) x ≤
-        .ofReal (D.b ^ (3 * (20 * (D.shape.r + D.shape.k) ^ 2))) * (.ofReal l.formalDegree *
-          ∫⁻ y : D.shape.G₁, ‖besselAverage l rep x e y‖ₑ ^ 2 ∂besselQuotMeasure) := by
-    let hu := besselValueParameter_spec D.shape ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v)
-    have hu_gap : (toHCParam 1 (besselValueParameter D.shape ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v) ())).HasLargeGap (D.r ^ 7) :=
-      hu.hasGap () _
-    have h_card : D.shape.k = D.k := card_columnBasisIndex_stage_zero D.t D.k_pos
-    have hk : 1 < D.k := one_lt_rank_of_liftBounds D.ten_thousand_le_m D.hundred_mul_m_le_k
-    have h_first := firstRowExcessAt_le D.aPlaces D.a v
-    have h_upper_rank : D.k ≤ D.a := D.nat_le_of_hasLogBound
-    obtain ⟨hx, h_volume⟩ := PoincareMap.stationaryBesselPoint_spec_for_initialColumns (l := l)
-      (DiscreteSeries.isSteep_gridParamAt_origin (t := D.t) (weight := D.weight v)
-        false D.basisNumber (by grind [D.n_apply_zero])
-        (by have := D.k_pos; rw [D.n_apply_zero]; omega) D.k_even (by
-          simp only [Bool.toNat_false, add_zero]
-          have := D.r_add_one
-          have := D.k_add_t_add_one_le_halfGap
-          have := D.hundred_mul_m_le_k
-          omega)
-        D.k_add_t_add_one_le_halfGap D.r_odd D.t_odd
-        (D.nat_le_of_hasLogBound : 2 * D.gap ≤ D.liftWeight 1 v)
-        (D.nat_le_of_hasLogBound : D.gap ^ 2 ≤ D.liftWeight 0 v)) (Equiv.refl _) D.k D.t D.gap
-      (D.liftWeight 1 v) (firstRowExcessAt D.aPlaces D.a v) hu h_card hk
-      (L := 3 * D.a) (b := D.b) (β := D.b ^ 3) (hK := by omega)
-      (hB := (D.le_of_hasLogBound : (1 : ℝ) ≤ D.liftWeight 0 v))
-      (hb := liftWeight_add_columnCountsAt_one_le D.k D.t D.gap D.a D.aPlaces
-        (D.liftWeight 1) v (D.liftWeight 0 v) D.b D.le_of_hasLogBound)
-      (hb_rank := D.le_of_hasLogBound)
-      (hl := h_gap) (hu := hu_gap) (hL := abs_paramWAt_le_of_liftWeight_le D.basisNumber D.k D.m (D.weight v) D.halfGap
-        (3 * D.a) D.b D.r_add_one (by have := D.k_add_t_add_one_le_halfGap; omega)
-        (D.liftWeight_le_two_mul_b le_rfl v) D.nat_le_of_hasLogBound)
-      (hβ := D.le_of_hasLogBound) (h_rank := by
-        rw [h_card]
-        exact D.le_of_hasLogBound)
-      (h_excess := by
-        rw [h_card]
-        exact D.le_of_hasLogBound)
-    refine ⟨hx, ?_⟩
-    rw [pow_mul]
-    exact h_volume
-  let hx := h_point.1
-  let h_volume := h_point.2
-  let F := normalizedBesselAverage x h_cont he h_gap
-  let h_norm := normalizedBesselAverage_spec h_gap h_abs D.f h_cont he h_volume hx
+  let columns := D.liftColumnCounts v
+  BesselSystem.ofHCParam (m := 3 * (20 * (D.shape.r + D.shape.k) ^ 2))
+    l columns (D.besselAveragePoint v) h_gap h_abs
+    (by exact (besselAveragePoint_length_and_volume_le D v h_gap h_abs).2)
+    (by exact (besselAveragePoint_length_and_volume_le D v h_gap h_abs).1)
     (hb_large := D.le_of_hasLogBound) (hr := D.nat_le_of_hasLogBound)
-    (hm := by
-      have hk : D.shape.k ≤ D.shape.r := (card_columnBasisIndex_stage_zero D.t D.k_pos).trans_le (D.k_le_r.trans D.card_rowIndex.ge)
-      nlinarith) (hL_le := D.le_of_hasLogBound) (hf := D.nat_le_of_hasLogBound)
-  let hF_fix := h_norm.1
-  let h_tail := h_norm.2
-  let hF : IsBesselFunction rep F := h_tail.isBesselFunction .full
-  have hF_norm : ∫⁻ y : D.shape.G₁, ‖F y‖ₑ ^ 2 ∂besselQuotMeasure = card I :=
-    h_tail.lintegral_sq_full_eq
-  have h_schur (P : ℝ) (hP : D.b ^ 5 ≤ P) :
-      HasSchurBound F rep P (.ofReal l.formalDegree⁻¹ * card I) := by
-    rw [← hF_norm]
-    exact hF.hasSchurBound_of_convolve_eq h_gap h_abs h_tail.integrable P hF_fix
-      (D.le_of_hasLogBound.trans hP)
-  have h_card : D.shape.k = D.k := card_columnBasisIndex_stage_zero D.t D.k_pos
-  let h_sizes :=
-    Floors.RealPlaceSizes.of_rank_bounds D.shape (b := D.b) D.le_of_hasLogBound
-      (by rw [h_card]; exact D.nat_lt_of_hasLogBound)
-      (h_card.ge.trans' D.nat_le_of_hasLogBound) D.nat_le_of_hasLogBound D.le_of_hasLogBound
-  let J := Floors.cutBesselLocalCorrelation (F := besselCut D.b F) ⟨h_tail, h_sizes, h_irred⟩
-  let B : BesselSystem D.shape D.b D.f :=
-    { Index := I
-      besselFn := FullOrCut.select F (besselCut D.b F)
-      deg := l.formalDegree
-      deg_pos := h_deg_pos
-      rep := rep
-      isCutPair := h_tail
-      irreducible := h_irred
-      hasSchurBound := h_schur
-      eight_mul_rank_le := D.le_of_hasLogBound
-      bandLimit := J }
-  ⟨B, BesselAverageData.ofNormalizedBesselAverage B (l := l) x h_cont he h_gap (fun _ ↦ rfl)⟩
+    (hm := by exact besselAverageVolumeExponent_le D) (hL_le := D.le_of_hasLogBound)
+    (hf := D.nat_le_of_hasLogBound) (h_schurScale := D.le_of_hasLogBound)
+    (by exact besselRealPlaceSizes D) D.le_of_hasLogBound
 
 end BesselSystemExists
 
@@ -276,7 +271,7 @@ idele of π (in the field `piN`), the primes p₀, p₁ with chosen places, `del
 constructed by `AdmissibleData.besselSystemWithAverage`. The type of these systems is stated in
 `AdmissibleData.isDiscreteSeriesBessel_filling_besselSystem`. -/
 noncomputable def filling : BesselSeriesData D.E D.shape :=
-  let h_mod := Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  let h_mod := D.N_modEq_one_conductor
   letI := isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
   let h_split := Seesaw.isSplitSquarefree_principalIdeleOfNormEq h_mod D.piN_mul_star
   { N := D.N
@@ -343,10 +338,10 @@ noncomputable def filling : BesselSeriesData D.E D.shape :=
       D.nat_le_of_hasLogBound.trans (card_columnBasisIndex_stage_zero D.t D.k_pos).ge⟩ }
 
 /-- The Bessel system of `D.filling` at the infinite place `v` has type
-`(D.paramW v, (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v)`: its full function is the Bessel function of the discrete series of
-parameter `D.paramW v`, with values in the representation of U(X₀) of weight `(columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v`. -/
+`(D.paramW v, D.liftColumnCounts v)`: its full function is the Bessel function of the discrete series of
+parameter `D.paramW v`, with values in the representation of U(X₀) of weight `D.liftColumnCounts v`. -/
 lemma isDiscreteSeriesBessel_filling_besselSystem (v : D.Φ) :
-    BesselSeriesData.IsDiscreteSeriesBessel (D.filling.besselSystem v) (D.paramW v) ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v) := by
+    BesselSeriesData.IsDiscreteSeriesBessel (D.filling.besselSystem v) (D.paramW v) (D.liftColumnCounts v) := by
   have : IsHermitianInvolution D.shape.J₁ := PoincareMap.RealPlace.isHermitianInvolution_J₁
   let B := (D.besselSystemWithAverage v).1
   have h_rank : Fintype.card D.shape.BesselIndex = D.r := D.card_rowIndex
@@ -357,7 +352,7 @@ lemma isDiscreteSeriesBessel_filling_besselSystem (v : D.Φ) :
     (D.nat_le_of_hasLogBound : 2 * D.gap ≤ D.liftWeight 1 v)
     (D.nat_le_of_hasLogBound : gapThreshold D.shape.BesselIndex (D.r ^ 7) ≤ D.gap)
     (by rw [h_rank]; exact D.nat_le_of_hasLogBound)
-    ((columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)) v)
+    (D.liftColumnCounts v)
     B.besselFn B.isCutPair B.hasSchurBound B.eight_mul_rank_le B.bandLimit
     (D.besselSystemWithAverage v).2 rfl
 
