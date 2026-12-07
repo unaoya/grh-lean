@@ -3905,6 +3905,35 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 時機は、linter の波の区切りで（同じファイルを二つの作業で触らない）。
 
+### A と F の、1,000 行を超えるファイルの切り方の案（41 件）への返事（2026-12-07 20:5x、文書役）
+
+根拠は `study/private/par/for-main/REVIEW_AF_split_20261207.md`（調べの作業が、grh-view（3d06da68d）の 41 ファイル全部で、案の範囲ごとに宣言を割り振り、逆向きの参照と private のまたぎを字句で照らした。Lean は動かしていない。「逆向き 0」は、申告と合う）。**通す 28、直して通す 13、戻す 0**（A：18・7・0、F：10・6・0）。
+
+**全件に付ける条件**
+- 元のモジュールを、分割先を import し直すだけの入口として残さない（code-quality「直に import する」）。部分の一つが元の名前を引き継ぎ、importer は、使う部分を直に import する。
+- 行の範囲は、実施する時の版で取り直す。
+- 名前は、リポジトリ全体で読み違えない名前に。汎用の語（`Definitions`、`Assembly`、`Applications`）と、二つの主題を `And` でつないだ名前は避ける。
+
+**直して通すもの**
+
+| レーン | ファイル | 直す点 |
+|---|---|---|
+| A | Theorem（A2） | 二つめの名前 `AlgebraicallyClosedFieldExtension` は場面の名前。主張の名前に |
+| A | ReciprocityComponentBounds（A4） | 案のままだと 1,078 行のファイルが残る。531 行の `##` で切り、private の補題四つを公開にして、三つに |
+| A | FamilyFromPoints（A6） | `ThetaFamilyAssembly` を、元の名前に戻す |
+| A | LineBundles（A13） | `LineBundleDefinitions` を、元の名前 `LineBundles` に |
+| A | Etale/Basic（A18） | `CohomologyDefinitions` を、見出しの数学から（例 `CohomologyAsExt`）。五つに切るのは通す |
+| A | Ainf（A19） | `ThetaKernel` は、テータ持ち上げの核と読み違える。`AinfThetaKernel` など |
+| A | TorsionTheories（A22） | 五つを三つに。486–1027 行が、元の名前を引き継ぐ |
+| F | ArtinMap | 一つめの中身は大域の Artin 写像なのに、名前が `LocalReciprocityData`。名前を直し、ノルムの部分は構成に入れて、四つに |
+| F | FirstMinimumShortBases | `Applications` は使い道の名前。直交和の部分は `FirstMinimumBounds` へ、残りを `EffectiveAdelicApproximation` など |
+| F | FloorGroups | 四つめの名前を、中身の主役（Bessel 部分群）から |
+| F | TiedTraces | 見出しが二つ、節が三つなので、五つを三つに |
+| F | RealPlaceGauge | `Assembly` を、元の名前 `RealPlaceGauge` に戻す |
+| F | HallAlgebra | 五つを三つに（Hall 代数／ブロック平均／随伴） |
+
+ほかの 28 件は、案のとおり。気付き：F の `ParabolicThetaPeriods` は通すが、同じフォルダの `ParabolicThetaTerms` と主題が重なる（切る時に、境目を見てほしい）。時機は、linter の波の区切りで（同じファイルを、二つの作業で触らない）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
