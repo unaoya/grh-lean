@@ -7307,7 +7307,7 @@ $\Gamma$ を有限群、$\rho$ を $\Gamma$ の有限次元の内積空間 $T$ �
 
 %% BLOCK id=RUGY kind=def topic=tb-pm-filling
 %%   lean=BesselSeriesData,HasLevelAndSizeBounds,Shape
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[充填データ（要約）]\label{def:PM-filling}
 \leanhead{\lean{BesselSeriesData}、\lean{BesselSeriesData.HasLevelAndSizeBounds}、\lean{Shape}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:60、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:560、Foundations/LinearAlgebra/General/Groups/BesselGroups.lean:44}
 $E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\mathfrak{s}$ を形（数 $\varrho$、$k$。$n = \varrho + 1$）とする。\textbf{充填データ} $S$ は、次の組である。
@@ -7343,7 +7343,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 
 %% BLOCK id=9UHR kind=def topic=tb-pm-filling
 %%   lean=Classes,BesselCoord,ResidueGL,sourceDim,unipotentCovolume,mainSecondMoment,identitySecondMoment
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[源、群、数]\label{def:PM-quantities}
 \leanhead{\lean{BesselSeriesData.Classes}、\lean{BesselSeriesData.BesselCoord}、\lean{BesselSeriesData.ResidueGL}、\lean{BesselSeriesData.sourceDim}、\lean{BesselSeriesData.unipotentCovolume}、\lean{BesselSeriesData.mainSecondMoment}、\lean{BesselSeriesData.identitySecondMoment}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:230、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:198、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:194、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:527、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:300、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:537、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:551}
 \begin{itemize}[nosep]
@@ -7364,7 +7364,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 
 %% BLOCK id=HZ1B kind=def topic=tb-pm-blocks
 %%   lean=MatchesGradedSpace,petersson_poincare,amplitudeSum,HasAmplitudeBlocks
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[ポアンカレ写像、振幅の区画]\label{def:PM-map}
 \leanhead{\lean{BesselSeriesData.MatchesGradedSpace}、\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.HasAmplitudeBlocks}}{KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:48、KeyTheorems/PoincareMap/Map.lean:111、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:745、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:51}
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -7388,7 +7388,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 
 %% BLOCK id=1YTC kind=thm topic=tb-pm-blocks
 %%   lean=petersson_poincare,hasAmplitudeBlocks_smul_of_inner_eq
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[展開：ポアンカレ写像は、振幅の区画を持つ]\label{thm:PM-unfold}
 \leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{KeyTheorems/PoincareMap/Map.lean:111、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:72}
 $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)$、$a' = (c', i')$、標準のレベルの元 $\kappa$ で、選んだ素点での還元が $s \in \bar{\mathsf G}$ のものについて
@@ -7413,7 +7413,7 @@ $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)
 
 %% BLOCK id=R1KZ kind=def topic=tb-pm-exits
 %%   lean=IsNearIsometry
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[ほぼ等長]\label{def:PM-near}
 \leanhead{\lean{IsNearIsometry}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:147}
 $A : \mathcal{S} \to \mathcal{V}$ が\textbf{誤差 $\varepsilon$ でほぼ等長}とは：$\mathcal{S}$ のすべての部分空間 $U$ について、$\dim U - \varepsilon\dim\mathcal{S} \le \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2$。
@@ -7422,7 +7422,7 @@ $A : \mathcal{S} \to \mathcal{V}$ が\textbf{誤差 $\varepsilon$ でほぼ等�
 
 %% BLOCK id=K6WL kind=thm topic=tb-pm-exits
 %%   lean=isNearIsometry_piTensorElem_comp,nearIsometryError
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[ほぼ等長]\label{thm:PM-isometry}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{KeyTheorems/PoincareMap/NearIsometry.lean:163}
 $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i$ を、$\bar{\mathsf G}$ の、$p_i$ の上の因子の群環の、中心的な冪等元で
@@ -7435,7 +7435,7 @@ $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の
 
 %% BLOCK id=32ZR kind=thm topic=tb-pm-exits
 %%   lean=sum_hilbertSchmidtNorm_sq_le,HasBesselLocalBounds,secondMomentFactor
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[二次モーメント]\label{thm:PM-moment}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:211}
 $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g_i$ は要らない）。さらに、各無限素点のベッセル系が、局所の評価を満たすとする（\lean{BesselSeriesData.HasBesselLocalBounds}。ほぼ等長には無い仮定。中身は \ref{sec:PM-real}）。このとき
@@ -7589,7 +7589,7 @@ $Y_0$ は、$X_0$ に $z$ と $\varrho$ 個の双曲平面を足した空間で�
 
 %% BLOCK id=1ZZZ kind=def topic=tb-pm-period
 %%   lean=besselPeriodOn,poincareAt
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[ベッセル周期と、ポアンカレ写像]\label{def:PM-period-general}
 \leanhead{\lean{UnitaryGroups.Grading.besselPeriodOn}、\lean{AdmissibleData.poincareAt}}{AutomorphicTheory/AutomorphicForm/General/LevelTrace.lean:156、MainProof/Data/PoincareMap.lean:58}
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -7626,7 +7626,7 @@ $D$ をデータ、$\mathcal{A}(X_0)$ を源の形式の空間（\texttt{D.Sourc
 
 %% BLOCK id=4W0P kind=thm topic=tb-pm-period
 %%   lean=inner_rieszMap
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{theorem}[ポアンカレ写像は、周期の随伴]\label{thm:PM-period-adjoint}
 \leanhead{\lean{AutomorphicForm.inner_rieszMap}}{AutomorphicTheory/AutomorphicForm/General/LevelTrace.lean:45}
 $\varphi \in \mathcal{A}(X_0)$、$y \in \mathcal{A}(Y_0)$ について
@@ -7659,7 +7659,7 @@ $J \subset G_0(\mathbb{A}_f)$ を部分群で、$J_M/(J \cap J_M)$ が有限の�
 
 %% BLOCK id=663J kind=def topic=tb-pm-series
 %%   lean=MatchesGradedSpace,stdPrincipalLevel
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[空間が充填データに合う]\label{def:PM-matches}
 \leanhead{\lean{BesselSeriesData.MatchesGradedSpace}、\lean{BesselSeriesData.stdPrincipalLevel}}{KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:48、KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:75}
 $S$ を充填データ、$\varepsilon \in \{\pm1\}^{\mathcal{B}}$ を符号、$V$ を符号 $\varepsilon$ の $E$ 上のエルミート空間とする（$\mathcal{B}$ は $V$ の基底の添字の集合。$\mathcal{B}$ = \texttt{𝔰.BesselIndex}）。さらに、次のものを取る。
@@ -7683,7 +7683,7 @@ $K^{\mathrm{std}}(M) \subset U(V)(\mathbb{A}_f)$ を、正規直交の局所基�
 
 %% BLOCK id=VZXL kind=def topic=tb-pm-series
 %%   lean=classSupportedBesselCoord,poincareSeries,poincareMap
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[ポアンカレ級数（充填データの形）]\label{def:PM-series}
 \leanhead{\lean{classSupportedBesselCoord}、\lean{BesselSeriesData.MatchesGradedSpace.poincareSeries}、\lean{BesselSeriesData.MatchesGradedSpace.poincareMap}}{KeyTheorems/PoincareMap/Series/PoincareSeries.lean:66、KeyTheorems/PoincareMap/Series/PoincareSeries.lean:121、KeyTheorems/PoincareMap/Map.lean:60}
 $V$ が $S$ に合うとする（定義~\ref{def:PM-matches}）。
@@ -7710,7 +7710,7 @@ $\phi \in \mathbb{C}^{\mathrm{Cl}\times I}$ のポアンカレ級数は
 
 %% BLOCK id=KJTS kind=thm topic=tb-pm-series
 %%   lean=coe_poincareMap
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[ポアンカレ写像の値は、級数]\label{thm:PM-series-form}
 \leanhead{\lean{BesselSeriesData.MatchesGradedSpace.coe_poincareMap}}{KeyTheorems/PoincareMap/Map.lean:79}
 $V$ が $S$ に合うとする。$S$ が条件（\texttt{HasLevelAndSizeBounds}）を満たし、$E$ が 1 の原始 $5040$ 乗根を含むとする。このとき、すべての $\phi \in \mathbb{C}^{\mathrm{Cl}\times I}$ について、$\mathcal{P}\phi$ は、関数として $\mathrm{Ps}(\phi)$ に等しい。
@@ -7754,7 +7754,7 @@ $V$ が $S$ に合うとする。$S$ が条件（\texttt{HasLevelAndSizeBounds}�
 
 %% BLOCK id=LLFS kind=def topic=tb-pm-amplitude
 %%   lean=ratToInf,ratToFin,latticeStabilizer,principalLevel,reducedImage
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[群と還元]\label{def:PM-groups}
 \leanhead{\lean{BesselSeriesData.ratToInf}、\lean{BesselSeriesData.ratToFin}、\lean{BesselSeriesData.latticeStabilizer}、\lean{BesselSeriesData.principalLevel}、\lean{BesselSeriesData.reducedImage}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:396、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:400、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:242、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:252、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:256}
 \begin{itemize}[nosep]
@@ -7771,7 +7771,7 @@ $V$ が $S$ に合うとする。$S$ が条件（\texttt{HasLevelAndSizeBounds}�
 
 %% BLOCK id=ULS5 kind=def topic=tb-pm-amplitude
 %%   lean=classRep,translateByClassReps,termsOver
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[項]\label{def:PM-terms}
 \leanhead{\lean{BesselSeriesData.classRep}、\lean{BesselSeriesData.translateByClassReps}、\lean{BesselSeriesData.termsOver}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:414、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:418、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:423}
 $c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とする（\lean{BesselSeriesData.classRep}）。$c, c' \in \mathrm{Cl}$、$s \in \bar{\mathsf{G}}$ について、\textbf{$(c, s, c')$ の上の項}の集合を
@@ -7784,7 +7784,7 @@ $c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とす
 
 %% BLOCK id=GF4S kind=def topic=tb-pm-amplitude
 %%   lean=classUnipotent,classUnipotent₀,classFixerCutoff,classCutoff,reducedIndicator,reducedPoints,residueDomain,besselU,ratTriangle
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[類の切り取り]\label{def:PM-cutoff}
 \leanhead{\lean{BesselSeriesData.classUnipotent}、\lean{BesselSeriesData.classUnipotent₀}、\lean{BesselSeriesData.classFixerCutoff}、\lean{BesselSeriesData.classCutoff}、\lean{BesselSeriesData.reducedIndicator}、\lean{BesselSeriesData.reducedPoints}、\lean{BesselSeriesData.residueDomain}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:428、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:432、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:707、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:711、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:488、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:483、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:454}
 \begin{itemize}[nosep]
@@ -7804,7 +7804,7 @@ $c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とす
 
 %% BLOCK id=3JXW kind=def topic=tb-pm-amplitude
 %%   lean=besselFn,besselKernel,amplitude,amplitudeSum,secondMoment
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[ベッセル関数、振幅、振幅の和、二次モーメント]\label{def:PM-amplitude}
 \leanhead{\lean{BesselSeriesData.besselFn}、\lean{BesselSeriesData.besselKernel}、\lean{BesselSeriesData.amplitude}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.secondMoment}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:516、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:521、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:733、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:745、KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:39}
 各無限素点 $v$ のベッセル系（定義~\ref{def:PM-bessel-system}）の関数を $W_v$（\texttt{full}）、$W_v^\flat$（\texttt{cut}）とする。$W^\bullet$ は $W$ または $W^\flat$ を表す。
@@ -7831,7 +7831,7 @@ $\beta\beta'$ は \texttt{toReal} で実数にする。値が $\infty$ の点で
 
 %% BLOCK id=5ASL kind=thm topic=tb-pm-unfold
 %%   lean=petersson_poincare
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[展開：ペテルソン内積は振幅の和（再掲、Lean の形）]\label{thm:PM-petersson}
 \leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}}{KeyTheorems/PoincareMap/Map.lean:111}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$V$ が $S$ に合うとする。$c, c' \in \mathrm{Cl}$、$i, i' \in I$ を取る。$k$ を標準のレベル（\texttt{stdLevel}）の元で、選んだ素点での還元の族が $s \in \bar{\mathsf{G}}$ になるものとする。このとき
@@ -7844,7 +7844,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$V$ が
 
 %% BLOCK id=LGHB kind=thm topic=tb-pm-unfold
 %%   lean=hasAmplitudeBlocks_smul_of_inner_eq
-%%   basis=lean-statement
+%%   basis=report
 \begin{lemma}[倍率を合わせる]\label{lem:PM-blocks-scale}
 \leanhead{\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:72}
 $\rho$ を $\bar{\mathsf{G}}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像、$c_0 > 0$ とする。すべての $s$ と $x = (c, i)$、$y = (c', j)$ について
@@ -7891,7 +7891,7 @@ $\rho$ を $\bar{\mathsf{G}}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C
 
 %% BLOCK id=6QRY kind=def topic=tb-pm-split
 %%   lean=besselS,partialUnitriangularGroup
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[ベッセル部分群]\label{def:PM-bessel-subgroup}
 \leanhead{\lean{Shape.Form.besselS}、\lean{Shape.Form.partialUnitriangularGroup}}{KeyTheorems/PoincareMap/DiscreteSeries/Bruhat/FloorGroups.lean:833、KeyTheorems/PoincareMap/DiscreteSeries/Bruhat/FloorGroups.lean:212}
 基底の添字 $\mathcal{B}$ の上に、準位 $\mathrm{lev}$ と階 $\mathrm{fl}$ を、次の表で定める（$0 \le a < \varrho$、$\kappa$ は $X_0$ の添字、$z$ は最後の中央のベクトル）。
@@ -7915,7 +7915,7 @@ $\mathrm{fl}$ & $a$ & $n$ & $\varrho$ & $a$ \\
 
 %% BLOCK id=QNHF kind=def topic=tb-pm-bessel-translate
 %%   lean=besselTranslate,unipotentChar,reducedChar,reducedCharMean
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[ベッセルの平行移動と、冪単の指標]\label{def:PM-translate}
 \leanhead{\lean{BesselSeriesData.besselTranslate}、\lean{BesselSeriesData.unipotentChar}、\lean{BesselSeriesData.reducedChar}、\lean{BesselSeriesData.reducedCharMean}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:95、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:801、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:71、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:108}
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -7932,7 +7932,7 @@ $\mathrm{fl}$ & $a$ & $n$ & $\varrho$ & $a$ \\
 
 %% BLOCK id=URH5 kind=thm topic=tb-pm-bessel-translate
 %%   lean=besselTranslate_eq_zero,besselTranslate_one,besselTranslate_mul,adjoint_besselTranslate,hilbertSchmidtNorm_besselTranslate_comp
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[$r_\psi$ は、$\bar R_0$ のユニタリ表現]\label{thm:PM-translate-rep}
 \leanhead{\lean{BesselSeriesData.besselTranslate_eq_zero}、\lean{BesselSeriesData.besselTranslate_one}、\lean{BesselSeriesData.besselTranslate_mul}、\lean{BesselSeriesData.adjoint_besselTranslate}、\lean{BesselSeriesData.hilbertSchmidtNorm_besselTranslate_comp}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:108、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:137、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:145、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:187、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:199}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。
@@ -7947,7 +7947,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 
 %% BLOCK id=L1J9 kind=thm topic=tb-pm-bessel-translate
 %%   lean=adjoint_comp_rep_mul_right,rep_comp_eq_comp_besselTranslate,adjoint_comp_rep_mul_left
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[同変性]\label{thm:PM-equivariant}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_right}、\lean{BesselSeriesData.HasAmplitudeBlocks.rep_comp_eq_comp_besselTranslate}、\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_left}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:232、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:285、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:319}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho, P)$ が振幅の区画を持つとする。$t \in \bar{R}_0$ とする。
@@ -7960,7 +7960,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho,
 
 %% BLOCK id=N21S kind=thm topic=tb-pm-bessel-translate
 %%   lean=trace_besselTranslate_eq_mul_reducedChar,sum_norm_reducedCharMean_sq_le,re_sum_coeff_mul_trace_besselTranslate_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[跡の評価]\label{thm:PM-translate-trace}
 \leanhead{\lean{BesselSeriesData.trace_besselTranslate_eq_mul_reducedChar}、\lean{BesselSeriesData.sum_norm_reducedCharMean_sq_le}、\lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:113、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:441、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:466}
 $E$ がヴェイユのデータ（\texttt{WeilData}）を持ち、$S$ が条件を満たすとする。
@@ -7978,7 +7978,7 @@ $E$ がヴェイユのデータ（\texttt{WeilData}）を持ち、$S$ が条件�
 
 %% BLOCK id=0GF9 kind=thm topic=tb-pm-split
 %%   lean=amplitudeSum_eq_inter_compl_add_inter,hilbertSchmidtNorm_sub_besselTranslate_sq
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[和を二つに分ける等式]\label{thm:PM-split}
 \leanhead{\lean{BesselSeriesData.amplitudeSum_eq_inter_compl_add_inter}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_besselTranslate_sq}}{KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:55、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:345}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。
@@ -8028,7 +8028,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 
 %% BLOCK id=32G9 kind=thm topic=tb-pm-remaining
 %%   lean=secondMoment_compl_besselS_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[ベッセル部分群の近くの、残りの項の二次モーメント]\label{thm:PM-remaining}
 \leanhead{\lean{BesselSeriesData.secondMoment_compl_besselS_le}}{KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:686}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$i \in \{0, 1\}$ について $\Omega_i = \{s \in \bar{\mathsf{G}} : \exists t \in \bar{R}_0,\ s_i = t_i\}$ とする（$s_i$ は $\bar{\mathsf{G}}_i$ 成分）。このとき
@@ -8040,7 +8040,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 
 %% BLOCK id=VU67 kind=thm topic=tb-pm-remaining
 %%   lean=sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le,hilbertSchmidtNorm_sub_one_sq_le,hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[作用素の形の出口]\label{thm:PM-remaining-op}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:380、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:419、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:473}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho, P)$ が振幅の区画を持つとする（$\mathcal{V}$ は有限次元）。
@@ -8078,7 +8078,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho,
 
 %% BLOCK id=VUU8 kind=def topic=tb-pm-remaining-steps
 %%   lean=termDisc,remainingTerms,UnipotentCharAgreesOnConjugateIntersection,HasCellRank,cellRank,link,termsOfLink,HasBoxOverlap,boxedPoints,HasNonzeroFrameIntersectionAt,frameIntersectionPlaceNormProd,linkSecondMoment
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[項の分類]\label{def:PM-term-classes}
 \leanhead{\lean{BesselSeriesData.termDisc}、\lean{BesselSeriesData.remainingTerms}、\lean{UnipotentCharAgreesOnConjugateIntersection}、\lean{BesselSeriesData.HasCellRank}、\lean{BesselSeriesData.cellRank}、\lean{link}、\lean{BesselSeriesData.termsOfLink}、\lean{HasBoxOverlap}、\lean{BesselSeriesData.boxedPoints}、\lean{HasNonzeroFrameIntersectionAt}、\lean{frameIntersectionPlaceNormProd}、\lean{BesselSeriesData.linkSecondMoment}}{KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:316、KeyTheorems/PoincareMap/Terms/Contributing/TermStructure.lean:778、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:164、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:142、KeyTheorems/PoincareMap/RemainingTerms/TermLattices/TermAndPairLattices.lean:97、KeyTheorems/PoincareMap/RealPlace/Basic/FrameLattice.lean:273、KeyTheorems/PoincareMap/BesselSeriesData/FillingDataAndTerms.lean:816、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:159、KeyTheorems/PoincareMap/BesselSeriesData/Box/UnfoldingBox.lean:192、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:96、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:104、KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:46}
 $\gamma \in G(E)$ について、$Z(\gamma) = \bigl(h(f_a, \gamma f_b)\bigr)_{0 \le a, b \le \varrho}$ とし、$D_l(\gamma)$ を、その $l$ 次の首座小行列式とする。
@@ -8118,7 +8118,7 @@ $[\cdot]$ は中央の座標を表す。$\mathcal{T}_\Lambda = \{\gamma : \maths
 
 %% BLOCK id=S7W6 kind=thm topic=tb-pm-remaining-steps
 %%   lean=sqrt_secondMoment_compl_besselS_le,AvoidsScalarCosets
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[二乗の展開]\label{thm:PM-square-expansion-raw}
 \leanhead{\lean{BesselSeriesData.sqrt_secondMoment_compl_besselS_le}、\lean{BesselSeriesData.AvoidsScalarCosets}}{KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:612、KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:334}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$\Omega$ は、次の条件を満たすとする：$\zeta\bar\zeta = 1$、$\zeta \ne 1$ の整な $\zeta \in E$ について、$\Omega$ は $\zeta\bar{R}_0$ と交わらない。$C \ge 0$ で $\mathsf{L}(\{\mathsf{g} \ne 0\}, \Omega) \le C\nu^2$ ならば
@@ -8130,7 +8130,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 
 %% BLOCK id=5UFH kind=thm topic=tb-pm-remaining-steps
 %%   lean=secondMoment_remainingTerms_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[残りの項：一つのリンクに帰着]\label{thm:PM-link-reduction}
 \leanhead{\lean{BesselSeriesData.secondMoment_remainingTerms_le}}{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean:259}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$w \ge 0$ で $\mathsf{L}(\{\mathsf{g} \ne 0\}, \Omega) \le w\nu^2$ ならば
@@ -8142,7 +8142,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 
 %% BLOCK id=SZ6M kind=thm topic=tb-pm-remaining-steps
 %%   lean=linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[残りの項：リンクごと]\label{thm:PM-one-link}
 \leanhead{\lean{BesselSeriesData.linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd}}{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean:327}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$z \in \mathbb{N}$、$z \ne 0$ で、すべての $s \in \Omega$ について $z \le \mathrm{mn}(s)$ ならば
@@ -8154,7 +8154,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 
 %% BLOCK id=7R1K kind=thm topic=tb-pm-remaining-steps
 %%   lean=secondMoment_sub_cut_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[切り取りの誤差]\label{thm:PM-cut-error}
 \leanhead{\lean{BesselSeriesData.secondMoment_sub_cut_le}}{KeyTheorems/PoincareMap/RemainingTerms/Schur/Size/RemainingTermsSize.lean:141}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。すべての $U \subset G(E)$、$\Omega$ について
@@ -8217,7 +8217,7 @@ $c^+$ はリンクの余次元、$G$ はゲージ（\texttt{levelGauge}）であ
 
 %% BLOCK id=LDV1 kind=def topic=tb-pm-main
 %%   lean=HasNonzeroLeadingFrameMinorsAtSomePlace,residueFrameVectorStabilizer,frameVectorStabilizerAtPlaces,InScalarCoset
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[開いた元、枠のベクトルの固定群]\label{def:PM-open}
 \leanhead{\lean{HasNonzeroLeadingFrameMinorsAtSomePlace}、\lean{residueFrameVectorStabilizer}、\lean{frameVectorStabilizerAtPlaces}、\lean{BesselSeriesData.InScalarCoset}}{KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:157、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:44、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:130、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:166}
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -8244,7 +8244,7 @@ $c^+$ はリンクの余次元、$G$ はゲージ（\texttt{levelGauge}）であ
 
 %% BLOCK id=NP2W kind=thm topic=tb-pm-main
 %%   lean=secondMoment_frameStabilizer_openCell_le,HasBesselLocalBounds
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[開いた元の上の二次モーメント]\label{thm:PM-main-open}
 \leanhead{\lean{BesselSeriesData.secondMoment_frameStabilizer_openCell_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/FixerBounds.lean:217}
 $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセル系が局所の評価を持つ（\lean{BesselSeriesData.HasBesselLocalBounds}、定義~\ref{def:PM-local-bounds}）とする。$F \subset \mathrm{Pl}_0$ と族 $(d_w)$ について
@@ -8256,7 +8256,7 @@ $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセ
 
 %% BLOCK id=GXU1 kind=thm topic=tb-pm-main
 %%   lean=linkSecondMoment_openCell_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[主項：リンクごとの和]\label{thm:PM-main-links}
 \leanhead{\lean{linkSecondMoment_openCell_le}}{KeyTheorems/PoincareMap/MainTerm/OpenCellMoment.lean:143}
 仮定は定理~\ref{thm:PM-main-open} と同じとする。このとき
@@ -8313,7 +8313,7 @@ $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセ
 
 %% BLOCK id=G4XG kind=thm topic=tb-pm-hs-lemmas
 %%   lean=isNearIsometry_of_hilbertSchmidtNorm_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{lemma}[$A^*A - 1$ が小さければ、ほぼ等長]\label{lem:PM-HS-neariso}
 \leanhead{\lean{isNearIsometry_of_hilbertSchmidtNorm_le}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:152}
 $A : \mathcal{S} \to \mathcal{V}$、$\varepsilon \ge 0$ とする。$\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim\mathcal{S}$ ならば、$A$ は誤差 $\varepsilon$ でほぼ等長である（定義~\ref{def:PM-near}）。
@@ -8322,7 +8322,7 @@ $A : \mathcal{S} \to \mathcal{V}$、$\varepsilon \ge 0$ とする。$\|A^*A - 1\
 
 %% BLOCK id=AJNA kind=thm topic=tb-pm-hs-lemmas
 %%   lean=proj_comp
-%%   basis=lean-statement
+%%   basis=report
 \begin{lemma}[射影を合成したほぼ等長]\label{lem:PM-HS-projcomp}
 \leanhead{\lean{IsNearIsometry.proj_comp}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:223}
 $A$ が誤差 $\varepsilon$ でほぼ等長で、$\mathrm{pr}$ が $\mathcal{V}$ の直交射影、$\|(1 - \mathrm{pr})A\|_{\mathrm{HS}}^2 \le \delta\dim\mathcal{S}$ ならば、$\mathrm{pr}\circ A$ は誤差 $\varepsilon + \delta$ でほぼ等長である。
@@ -8331,7 +8331,7 @@ $A$ が誤差 $\varepsilon$ でほぼ等長で、$\mathrm{pr}$ が $\mathcal{V}$
 
 %% BLOCK id=A0GU kind=thm topic=tb-pm-hs-lemmas
 %%   lean=hilbertSchmidtNorm_one_sub_mul_comp_sq_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{lemma}[二つの射影の積が削る分]\label{lem:PM-HS-onesub}
 \leanhead{\lean{hilbertSchmidtNorm_one_sub_mul_comp_sq_le}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:201}
 $p$ が直交射影で、$q$ が任意の自己準同型ならば、次が成り立つ。
@@ -8364,7 +8364,7 @@ $p$ が直交射影で、$q$ が任意の自己準同型ならば、次が成り
 
 %% BLOCK id=AJBA kind=def topic=tb-pm-isometry
 %%   lean=nearIsometryError
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[ほぼ等長の誤差]\label{def:PM-error}
 \leanhead{\lean{BesselSeriesData.nearIsometryError}}{KeyTheorems/PoincareMap/NearIsometry.lean:158}
 $\mathrm{err}_{\mathrm{iso}}(b) = b^{-6} + 4\,b^{-4}$。
@@ -8378,7 +8378,7 @@ $\mathrm{err}_{\mathrm{iso}}(b) = b^{-6} + 4\,b^{-4}$。
 
 %% BLOCK id=2RQ5 kind=thm topic=tb-pm-isometry
 %%   lean=isNearIsometry_piTensorElem_comp
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[ほぼ等長]\label{thm:PM-isometry-goal}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{KeyTheorems/PoincareMap/NearIsometry.lean:163}
 $E$ がヴェイユのデータを持ち、$S$ が条件を満たすとする。$\rho$ を $\bar{\mathsf{G}}$ の、有限次元の $\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i \in \mathbb{C}[\bar{\mathsf{G}}_i]$ を中心的な冪等元で、$\mathrm{Re}\,(1 - g_i)(1) \le \tfrac12b^{-8}$ を満たすものとする。$e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf{G}}]$ とする（係数は $e_0(s) = g_0(s_0)\,g_1(s_1)$。\texttt{piTensorElem}）。このとき、$\rho(e_0)\circ P$ は、誤差 $\mathrm{err}_{\mathrm{iso}}(b)$ でほぼ等長である。
@@ -8387,7 +8387,7 @@ $E$ がヴェイユのデータを持ち、$S$ が条件を満たすとする。
 
 %% BLOCK id=46TL kind=thm topic=tb-pm-isometry
 %%   lean=hilbertSchmidtNorm_asAlgebraHom_comp_sq_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[一つの素数で削る分]\label{thm:PM-one-prime}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le}}{KeyTheorems/PoincareMap/NearIsometry.lean:37}
 仮定は定理~\ref{thm:PM-isometry-goal} と同じとする。$i \in \{0, 1\}$、$x \in \mathbb{C}[\bar{\mathsf{G}}_i]$ を中心的な冪等元で、$\mathrm{Re}\,x(1) \le \tfrac12b^{-8}$ を満たすものとする。このとき
@@ -8399,7 +8399,7 @@ $E$ がヴェイユのデータを持ち、$S$ が条件を満たすとする。
 
 %% BLOCK id=LT9J kind=thm topic=tb-pm-isometry
 %%   lean=hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[二つの素数で削る分]\label{thm:PM-two-primes}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le}}{KeyTheorems/PoincareMap/NearIsometry.lean:116}
 仮定は定理~\ref{thm:PM-isometry-goal} と同じとする。このとき
@@ -8449,7 +8449,7 @@ $E$ がヴェイユのデータを持ち、$S$ が条件を満たすとする。
 
 %% BLOCK id=79QZ kind=def topic=tb-pm-moment
 %%   lean=secondMomentFactor
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[二次モーメントの因子]\label{def:PM-factor}
 \leanhead{\lean{BesselSeriesData.secondMomentFactor}}{KeyTheorems/PoincareMap/SecondMoment.lean:37}
 $\mathrm{fac}_{\mathrm{mom}}(b) = \dfrac{1 + 4/b^4}{1 - b^{-4}}$。
@@ -8463,7 +8463,7 @@ $\mathrm{fac}_{\mathrm{mom}}(b) = \dfrac{1 + 4/b^4}{1 - b^{-4}}$。
 
 %% BLOCK id=GYBE kind=thm topic=tb-pm-moment
 %%   lean=sum_hilbertSchmidtNorm_sq_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[二次モーメント]\label{thm:PM-moment-goal}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:211}
 $E$ がヴェイユのデータを持ち、$S$ が条件を満たし、\textbf{ベッセル系が局所の評価を持つ}（定義~\ref{def:PM-local-bounds}）とする。$\rho$ を $\bar{\mathsf{G}}$ の、有限次元の $\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。このとき
@@ -8475,7 +8475,7 @@ $E$ がヴェイユのデータを持ち、$S$ が条件を満たし、\textbf{�
 
 %% BLOCK id=KPPS kind=thm topic=tb-pm-moment
 %%   lean=hilbertSchmidtNorm_sq_eq_secondMoment,hilbertSchmidtNorm_adjoint_comp_sq_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[区画のノルムは、二次モーメント]\label{thm:PM-hs-moment}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:151、KeyTheorems/PoincareMap/SecondMoment.lean:177}
 $(\rho, P)$ が振幅の区画を持つとする。
@@ -8488,7 +8488,7 @@ $(\rho, P)$ が振幅の区画を持つとする。
 
 %% BLOCK id=TGP2 kind=thm topic=tb-pm-moment
 %%   lean=sum_secondMoment_le
-%%   basis=lean-statement
+%%   basis=report
 \begin{theorem}[正型の関数の和]\label{thm:PM-moment-abstract}
 \leanhead{\lean{BesselSeriesData.sum_secondMoment_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:43}
 $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセル系が局所の評価を持つとする。$\beta(s) = \mathsf{E}(A^{\mathrm{full}}_{G(E)}, \{s\})$ とする。次の二つを仮定する。
@@ -8547,7 +8547,7 @@ $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセ
 
 %% BLOCK id=NTGC kind=def topic=tb-pm-bessel-system
 %%   lean=besselLength,InCut
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[ベッセル関数、長さ]\label{def:PM-bessel-function}
 \leanhead{\lean{besselLength}、\lean{InCut}}{KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:74、KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:677}
 $\mathcal{I}$ を有限集合、$\pi : U(X_0)(\mathbb{C}) \to U_{\mathcal{I}}(\mathbb{C})$ をユニタリ表現とする。$F : G_1 \to \mathbb{C}^{\mathcal{I}}$ が\textbf{型 $\pi$ のベッセル関数}（\texttt{IsBesselFunction}）とは、有界可測で、次の二つを満たすことである。
@@ -8561,7 +8561,7 @@ $y \in G_1$ の\textbf{長さ}は $\ell(y) = \inf_{s \in \mathsf{S}(\mathbb{C})}
 
 %% BLOCK id=08B3 kind=def topic=tb-pm-bessel-system
 %%   lean=BesselSystem,IsCutPair
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[ベッセル系]\label{def:PM-bessel-system}
 \leanhead{\lean{BesselSystem}、\lean{IsCutPair}}{KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:840、KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:811}
 実数 $b$ と自然数 $f$ について、\textbf{ベッセル系}は、次の組である。
@@ -8589,7 +8589,7 @@ $y \in G_1$ の\textbf{長さ}は $\ell(y) = \inf_{s \in \mathsf{S}(\mathbb{C})}
 
 %% BLOCK id=D2YE kind=def topic=tb-pm-bessel-system
 %%   lean=HasLocalBounds,HasBesselLocalBounds
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{definition}[局所の評価]\label{def:PM-local-bounds}
 \leanhead{\lean{HasLocalBounds}、\lean{BesselSeriesData.HasBesselLocalBounds}}{KeyTheorems/PoincareMap/RealPlace/Basic/LocalBounds.lean:30、KeyTheorems/PoincareMap/BesselSeriesData/BesselLocalBounds.lean:24}
 $W^\flat$ と $\deg$、$J$ が\textbf{局所の評価を持つ}とは、次の二つが成り立つことである。
@@ -8608,7 +8608,7 @@ $S$ のベッセル系が局所の評価を持つとは、各 $v$ で、$S$ の�
 
 %% BLOCK id=U75T kind=def topic=tb-pm-bessel-system
 %%   lean=IsDiscreteSeriesBessel
-%%   basis=lean-statement
+%%   basis=report
 \begin{definition}[離散系列型のベッセル系]\label{def:PM-ds-bessel}
 \leanhead{\lean{BesselSeriesData.IsDiscreteSeriesBessel}}{KeyTheorems/PoincareMap/RealPlace/BesselSystemType.lean:39}
 ベッセル系が\textbf{型 $(l, k_w)$} であるとは、次の四つが成り立つことである。
@@ -8628,7 +8628,7 @@ $S$ のベッセル系が局所の評価を持つとは、各 $v$ で、$S$ の�
 
 %% BLOCK id=118X kind=thm topic=tb-pm-ds-exits
 %%   lean=stationaryPeriodPoint_spec
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{theorem}[停留点での周期の下界]\label{thm:PM-stationary}
 \leanhead{\lean{DiscreteSeries.IsSteep.stationaryPeriodPoint_spec}}{Representations/DiscreteSeries/StationaryPeriod.lean:819}
 $l$ が $U(\varepsilon)$ の、$(X, M', B)$ について急な（\texttt{IsSteep}）パラメータとし、$-l'$ が $U(\varepsilon \oplus 1)$ の、$(X, M' + 1, B)$ について急なパラメータとする（$M'$ は偶数、$B \ge 1$）。次も仮定する。
@@ -8651,7 +8651,7 @@ $l$ が $U(\varepsilon)$ の、$(X, M', B)$ について急な（\texttt{IsSteep
 
 %% BLOCK id=9CFC kind=thm topic=tb-pm-ds-exits
 %%   lean=laplace_method
-%%   basis=lean-statement collated=snap-20261207-4
+%%   basis=report
 \begin{theorem}[ラプラスの方法]\label{thm:PM-laplace}
 \leanhead{\lean{DiscreteSeries.IsLaplaceDatum.laplace_method}}{Representations/DiscreteSeries/LaplaceMethod.lean:530}
 $j : S' \to U(\varepsilon)\times U(\eta)$ と $\varphi$ がラプラスのデータ（\texttt{IsLaplaceDatum}）で、パラメータの大きさについての上と同じ型の仮定を満たすとする。このとき、被積分関数 $\theta$ は可積分で、次が成り立つ。
