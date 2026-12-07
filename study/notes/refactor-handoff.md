@@ -4101,6 +4101,17 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 任意：`localSourceModuleAt` の `exceptional : Prop` を `ℕ → Prop` に揃えると、二つの選び方に、同じ述語を、同じ形で渡せる。排他の補題は、最後の定理に使わないので、置かない（置くなら `src/Unused/`）。
 - D の #35（下界の側の六つの種類）との流儀：揃う（どちらも、種類を `Finset ℕ` への所属で書く）。違うのは性質で、**上界の側の四つは分割、下界の側の六つは重なってよい集合**。
 
+### C の署名の案（文書 #28・#6）への返事（2026-12-08 1:1x、文書役）
+
+根拠は `study/private/par/for-main/REVIEW_C_doc_signatures_20261208.md`（調べの作業が、grh-view で確かめた。#28 は、実数の計算の部分（最後の段、一素数の和、b ≥ 1000 での旧い誤差との比べ）を証明まで。#6 は、二つの定義と、`.jetMap` の等式、大きさの定理の新しい形を、型検査まで。確かめ用のファイルは scratchpad/reviewC2/）。**どちらも、直して通す。進めてよい。**
+
+| # | 判定 | 直す点 |
+|---|---|---|
+| 28（ポアンカレ写像の、丸める前の誤差） | 直して通す | 誤差は、依頼の形 `3b⁻²⁰ + 2(b⁻⁴ + 3b⁻²⁰)` のまま、定理 B の入口まで、丸めずに届く（よい）。(1) `hilbertSchmidtNorm_adjoint_comp_sq_le`（SecondMoment.lean:189 の近く。いまは (1+b⁻⁶)² D_X）も、案の表に入れて、(1+3b⁻²⁰)² D_X に（b⁻⁶ に丸め直すと、二次モーメントの側に、丸めが残る）。(2) `nearIsometryError` を開いて使っている三か所（`spanningError_le`・`spanningTranslateFactor_le`・`poincareSpanningError_pos`）は、比べの補題を一つ置いて直す。(3) 任意：六つの主張に、字面で出る 3b⁻²⁰ に、名前を付ける |
+| 6（テータ核の尺度） | 直して通す | (1) 同じ核 `thetaKernel _ (c * P.jetScale s)` を、案の外の九つのファイルも書いている（同じファイルの `smul_mem_raises_of_dvd`、NeighborLiftValuation、MarkedChainGauge、LevelPrime、OrdinaryPrimeChainGauge、ChainSize、AuxiliaryPathTransfer（`1 * jetScale`）ほか）：全部を付け替える（同じ核を、二通りに書かない）。(2) 名前：`thetaKernelAt` の「At」は、何も言っていない。置き場のファイルの名前と注釈に合わせて、`normalizedThetaKernel`／`normalizedSchurJet` の形に。(3) 生の `thetaKernel` の、尺度の引数の名前を `c` から `t` に |
+
+**追加の依頼（文書 #56。C。急がない）。** 同じファイルの `sqrt_secondMoment_compl_besselS_le` も、2b⁻²⁰ を b⁻¹⁵ に丸めている。#28 と同じ趣旨で、丸めない形に（署名の案から）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
