@@ -3523,6 +3523,19 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 （先に頼んだ分：`isAdmissibleCombination_seesawDatum_of_pairCombinations`＝A、`testFormReciprocalAtLevel_mul_ratio`・`norm_padic_testFormReciprocalAtLevel_le`＝C。）
 
+### B へ：補助の形式のスカラー γ の式を与える段を、公開の定理に（2026-12-07。文書役。利用者の決定。`MainProof/LowerBound/SpanningAuxiliaryForms.lean` の三つの定理の主張を、印 snap-20261207-4 で読んだ。Lean は動かしていない。**署名の案を先に**）
+
+- いまの形：公開の定理は `AdmissibleData.exists_spanningAuxiliaryForms_of_inverseRatioBounds` 一つ。良いひねりの族 `θ` と、ι ごとの比の上界 `hθ` を仮定に取り、「`γ` が在って、`γ ≠ 0`、補助の形式が張り、`‖ι (‖γ (θ ι)‖²)⁻¹‖ ≤ exp (…)`」を結論する。その手前の段（private）に、数学の中身が在る：
+  - `span_auxiliaryForms_of_pathData`（private）：`γ 1 = 1`。
+  - `exists_spanningAuxiliaryForms_and_scalarNorm`（private）：`∃ γ e, (∀ ϑ, γ ϑ ≠ 0) ∧ span … = ⊤ ∧ ∀ ϑ, ‖γ ϑ‖ = ϑ.normQ ^ (e / 2) * ∏ i < m, ∏ j < m, turnRatio … i j ϑ`。
+- 利用者の決定：**`‖γ ϑ‖` の式を与える段を、公開の定理にする。** 式（導手のノルムの冪と、L 値の比の積）は、数学として意味の在る主張で、ι ごとの評価は、そこから出る補題。局所（ι ごとの評価）と大域（式）を、別々の定理として見えるようにする。文書も、この二つを、別々の定理として書く。
+- 頼む形：
+  1. 段の定理を公開に：「`γ` と `e` が在って、`γ ≠ 0`、補助の形式が張り、すべての `ϑ` で `‖γ ϑ‖ = …`」。名前は主張から（`…_and_scalarNorm` は、使い道の名前でないので、近い形でよい。`exists_spanningAuxiliaryForms_with_norm_eq_normQ_rpow_mul_prod_turnRatio` の類。長すぎるなら、右辺の積に、名前の付いた定義を。`turnRatio` の名前の直しは、名前の回で）。`γ 1 = 1` も、結論に入れられるなら入れる（使い手が要るかを見る。要らなければ、入れない）。
+  2. ι ごとの評価：「`‖γ ϑ‖` が、その式で与えられ、`ϑ` が、ι で、比が `ρ` 以下なら、`‖ι (‖γ ϑ‖²)⁻¹‖ ≤ exp (…)`」を、**一つの ι と、一つの ϑ についての補題**として（族 `θ` を取らない。いまの `ThetaLift.norm_padic_inv_sq_le_of_turnRatio_product` が、その形なら、それを使う）。
+  3. いまの公開の定理 `…_of_inverseRatioBounds` は、1 と 2 を合わせる数行に（積公式の出口が使う形のまま、残してよい）。
+- `γ` が存在で与えられている（式で与えられていない）点は、いまは、そのまま。
+- 署名の案を、REPORT_B に。型検査まで。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
