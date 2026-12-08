@@ -143,7 +143,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \textbf{この文書が読むのは、grh 版そのものではない。grh 版を元にして、コードを整理し直した版である。}整理は、読みやすくするために、この文書を書くのと並行して進めている（コードの書き換えは AI による）。設定のデータを途中の定理から外す、存在定理から選んでいた値を式で与える、定義を Mathlib のものに合わせる、ファイルと名前を主題で並べ直す、などである。証明の方法は grh 版のままである。文書は、整理したコードに合わせて書いている。
 
-宣言の名前と場所は、整理した版の、印 \texttt{snap-20261207-7}（コミット \texttt{82ab43af5}、2026-12-07。全体のビルドと、五つの主定理の公理の検査を通った版）の時点のものである。だから、この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いものが在る（主不等式から後の部分の変更点は、\ref{sec:app-changes}）。議論の細部が、Alpöge のもとの証明と同じとは限らない。
+宣言の名前と場所は、整理した版の、印 \texttt{snap-20261208-1}（コミット \texttt{60eaca8bb}、2026-12-08。全体のビルドと、五つの主定理の公理の検査を通った版）の時点のものである。だから、この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いものが在る（主不等式から後の部分の変更点は、\ref{sec:app-changes}）。議論の細部が、Alpöge のもとの証明と同じとは限らない。
 %% END 4PES
 
 %% BLOCK id=QZ62 kind=prose role=main topic=certainty
@@ -3988,7 +3988,7 @@ $\mathrm{mk}_p = \mathrm{mk}_{p,\iota_p}$。$\iota_p$ は、$p$ の上の $\iota
   \mathrm{Gain} = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \widehat{\mathrm{Gain}} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p
 \]
 （定義~\ref{def:gain-sums}。$\mathrm{gain}_p$ は定義~\ref{def:primenumbers}、$g_p$ は定義~\ref{def:err-p}）。
-Lean では、二つとも名前の付いた定義で（\lean{AdmissibleData.gainSum}、\lean{AdmissibleData.roundedGainSum}。和の範囲 $\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ は \lean{AdmissibleData.gainPrimes}）、どちらも、$D$ を取らない一般の和 \lean{ProductFormula.weightedLogSum} の当てはめである。主不等式 \lean{star_inequality} は、この二つを、格子の定理の $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$（Lean の変数 \texttt{G}、\texttt{Ghat}）に渡す。和の範囲が違う理由と、差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ は、解釈~\ref{int:MI-gain} の終わり。
+Lean では、二つとも名前の付いた定義で（\lean{AdmissibleData.gainSum}、\lean{AdmissibleData.roundedGainSum}。和の範囲 $\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ は \lean{AdmissibleData.gainPrimes}）、どちらも、$D$ を取らない一般の和 \lean{ProductFormula.weightedLogSum} の当てはめである。主不等式 \lean{star_inequality} は、この二つを、定理 C の短い族の形（系~\ref{thm:C-short}）の $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$（Lean の変数 \texttt{G}、\texttt{Ghat}）に渡す。和の範囲が違う理由と、差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ は、解釈~\ref{int:MI-gain} の終わり。
 \end{interpretation}
 %% END 67CK
 
@@ -5071,7 +5071,7 @@ $F$ & $-\,\mathrm{dim}\,m\,k\sum_\tau s_\infty(w(\tau))$ & $+\,\mathrm{dim}\,m\,
 \[
   0 \;\le\; (n - \mathrm{dim})\,\mathrm{main} \;-\; n\,m\cdot\mathrm{rem} \;+\; (\text{誤差}) .
 \]
-Lean では、この足し算を、打ち消しの補題 \lean{ProductFormula.TwistedLattice.mul_sub_le_of_placewise_logBounds} が、表の六つの欄を別々の上界として受け取って行う（系~\ref{thm:C-short} の証明。$F$ の二つの欄の主な部分は、定義~\ref{def:F-bounds} (3) の $-\mathrm{dim}\cdot M_\infty$ と $\mathrm{dim}\cdot M_{\mathrm{fin}}$。残りは $(n - \mathrm{dim})(M_\infty - M_{\mathrm{fin}}) = (n - \mathrm{dim})\,\mathrm{main}$）。$\mathrm{main} \ge 0$ なので $(n - \mathrm{dim})\,\mathrm{main} \le 0$ は捨て（捨ててよい理由は、解釈~\ref{int:MI-abstract-notes} の一つめ）、$n$ で割り、$\mathrm{dim}$ に比例する誤差に $\mathrm{dim}/n \le 2$ を使ってまとめると、主不等式になる（六つの段の概略は \ref{sec:MI-check}）。$y$ の有限素点の欄は、丸めた利得 $\widehat{\mathrm{Gain}}$ を、$\mathrm{Gain}$ の等式で開いた形で、差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ は誤差に入る。$\mathrm{main}$ と利得は、格子の定理の中で、誤差なしで消える（抽象の形で消える数の表は \ref{sec:MI-abstract-ideal}、Lean のどの段で消えるかは解釈~\ref{int:assembly-proof-notes}）。
+Lean では、この足し算を、打ち消しの補題 \lean{ProductFormula.TwistedLattice.mul_sub_le_of_placewise_logBounds} が、表の六つの欄を別々の上界として受け取って行う（系~\ref{thm:C-short} の証明。$F$ の二つの欄の主な部分は、定義~\ref{def:F-bounds} (3) の $-\mathrm{dim}\cdot M_\infty$ と $\mathrm{dim}\cdot M_{\mathrm{fin}}$。残りは $(n - \mathrm{dim})(M_\infty - M_{\mathrm{fin}}) = (n - \mathrm{dim})\,\mathrm{main}$）。$\mathrm{main} \ge 0$ なので $(n - \mathrm{dim})\,\mathrm{main} \le 0$ は捨て（捨ててよい理由は、解釈~\ref{int:MI-abstract-notes} の一つめ）、$n$ で割り、$\mathrm{dim}$ に比例する誤差に $\mathrm{dim}/n \le 2$ を使ってまとめると、主不等式になる（六つの段の概略は \ref{sec:MI-check}）。$y$ の有限素点の欄は、丸めた利得 $\widehat{\mathrm{Gain}}$ を、$\mathrm{Gain}$ の等式で開いた形で、差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$ は誤差に入る。$\mathrm{main}$ と利得は、系~\ref{thm:C-short} の証明の中の、打ち消しの補題~\ref{lem:MI-placewise-cancel} で、誤差なしで消える（抽象の形で消える数の表は \ref{sec:MI-abstract-ideal}、Lean のどの段で消えるかは解釈~\ref{int:assembly-proof-notes}）。
 
 \textbf{行ごとに、図形の部分で読む。}（①〜④ の番号は、解釈~\ref{int:MI-ell-detail} でも使う。行ごとの見方は、解釈~\ref{int:MI-ell-detail}、\ref{int:sfin-birth} と組み立ての式を合わせた、書き手の読みである。$y$ 一本・$F$ 一次元あたりで言う。）
 \begin{itemize}[leftmargin=*,nosep]
@@ -5237,7 +5237,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \bottomrule
 \end{tabular}
 \end{center}
-二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである（定理~\ref{thm:C} の中の格子の定理）。
+二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである（系~\ref{thm:C-short} の証明の中の、打ち消しの補題~\ref{lem:MI-placewise-cancel}）。
 
 \textbf{長さの上界 $\ell$ は、生の大きさである。}積公式で意味があるのは、「大きさ $-$ 割り切れ方」で、これが $\mathrm{main} - m\cdot\mathrm{rem}$（と、超過）である。$\ell$ は、持ち上げた形式のノルムの二乗 $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2$ の上界の、対数で（定理~\ref{thm:Aa}）、引いた割り切れ方 $2\mathrm{Gain}$ を、足し戻した形になる：
 \[
@@ -5251,7 +5251,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \]
 右辺で、$s_{\mathrm{fin}}$ は、$\mathrm{main}$ と $\mathrm{rem}$ の中に引かれた形で、$2\mathrm{Gain}$ の中に足された形で入っていて、合わせると消える。$s_{\mathrm{main}}$ も、$\mathrm{rem}$ と端数の間で、足して引いているだけである。\textbf{つまり、$\ell$ の式は、大きさの合計 $\mathrm{Size} - \#\Phi_a\,a\log p_N$ を、書き分けたものにすぎない。}残りの $\log B_0$、$E_{\mathrm{comp}}$、$\log K_{\mathrm{cl}}$ が、誤差（④）で、端数は $E_{\mathrm{comp}}$ に入っている。
 
-\textbf{なぜ、わざわざ $2\mathrm{Gain}$ を分けて持つか。}定理 A(a) は、大きさだけを測る（jet の行列の積。$s_\infty$）。定理 A(b) は、割り切れ方だけを測る（同じ行列の、$p$ 進の評価）：像は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れ、指数に $-g_p$ として入り、格子の定理の結論で $2$ 倍されて、$-2\widehat{\mathrm{Gain}}$ になる。組み立てで、$+2\mathrm{Gain}$ と $-2\widehat{\mathrm{Gain}}$ が打ち消し、差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$（整数への丸めと、損 $\mathrm{err}_p$）だけが、誤差に残る。大きさ（無限素点）と割り切れ方（有限素点）は、別々の定理で測り、積公式（格子の定理の中）で、はじめて合わせる。$\ell$ の式に $2\mathrm{Gain}$ が見えているのは、その合わせる相手を、あらかじめ名指ししてあるからである。係数が $2$ なのは、ノルムの二乗を測っているから（$\mathrm{gain}_p$ の定義の $v_p$ と、$s_{\mathrm{fin}}$ の $\Lambda_K$ の間で、ちょうど $2$ 倍になる。上の等式）。
+\textbf{なぜ、わざわざ $2\mathrm{Gain}$ を分けて持つか。}定理 A(a) は、大きさだけを測る（jet の行列の積。$s_\infty$）。定理 A(b) は、割り切れ方だけを測る（同じ行列の、$p$ 進の評価）：像は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れ、指数に $-g_p$ として入り、系~\ref{thm:C-short} の中で $2$ 倍されて、$-2\widehat{\mathrm{Gain}}$ になる。組み立てで、$+2\mathrm{Gain}$ と $-2\widehat{\mathrm{Gain}}$ が打ち消し、差 $\mathrm{Gain} - \widehat{\mathrm{Gain}}$（整数への丸めと、損 $\mathrm{err}_p$）だけが、誤差に残る。大きさ（無限素点）と割り切れ方（有限素点）は、別々の定理で測り、積公式（格子の定理~\ref{thm:MI-short-family}）と、打ち消しの補題~\ref{lem:MI-placewise-cancel} で、はじめて合わせる。$\ell$ の式に $2\mathrm{Gain}$ が見えているのは、その合わせる相手を、あらかじめ名指ししてあるからである。係数が $2$ なのは、ノルムの二乗を測っているから（$\mathrm{gain}_p$ の定義の $v_p$ と、$s_{\mathrm{fin}}$ の $\Lambda_K$ の間で、ちょうど $2$ 倍になる。上の等式）。
 
 \textbf{一言で言うと、$\mathrm{Gain}$ は、「ベクトルが、整な格子の点より、どれだけ余分に割り切れるか」の合計である。}持ち上げた形式は、長いが、その分、格子の深い所にある。長さだけ見ると損をしているが、指数が負になることで、取り返す。
 

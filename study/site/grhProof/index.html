@@ -23,7 +23,7 @@
 </ul>
 <p><strong>対象の版。</strong>証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。Alpöge の Lean の証明には、それを短く書き直した版（grh 版）が在る。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（<span class="src">grh/README.md</span> と <span class="src">grh/NOTICE</span> による）。grh 版（<span class="src">grh-lean</span> の <span class="src">grh/</span>、コミット <span class="lean"><code>72fead1</code></span>）は、手元でビルドが通り（エラー 0、<code>sorry</code> 0）、五つの主定理の公理は <code>propext</code>・<code>Classical.choice</code>・<code>Quot.sound</code> だけであることを確かめた。</p>
 <p><strong>この文書が読むのは、grh 版そのものではない。grh 版を元にして、コードを整理し直した版である。</strong>整理は、読みやすくするために、この文書を書くのと並行して進めている（コードの書き換えは AI による）。設定のデータを途中の定理から外す、存在定理から選んでいた値を式で与える、定義を Mathlib のものに合わせる、ファイルと名前を主題で並べ直す、などである。証明の方法は grh 版のままである。文書は、整理したコードに合わせて書いている。</p>
-<p>宣言の名前と場所は、整理した版の、印 <code>snap-20261207-7</code>（コミット <code>82ab43af5</code>、2026-12-07。全体のビルドと、五つの主定理の公理の検査を通った版）の時点のものである。だから、この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いものが在る（主不等式から後の部分の変更点は、<a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>）。議論の細部が、Alpöge のもとの証明と同じとは限らない。</p>
+<p>宣言の名前と場所は、整理した版の、印 <code>snap-20261208-1</code>（コミット <code>60eaca8bb</code>、2026-12-08。全体のビルドと、五つの主定理の公理の検査を通った版）の時点のものである。だから、この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いものが在る（主不等式から後の部分の変更点は、<a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>）。議論の細部が、Alpöge のもとの証明と同じとは限らない。</p>
 <p><strong>いまの状態</strong>（2026-12-07）。</p>
 <ul>
 <li><p>定理・定義の環境は、2026-12-07 に、全部の章で、Lean の主張と照らし直した（照らした印は、ブロックのタグに在る）。Lean が一般の形の所は、一般の形を環境に、データへの当てはめを、直後の解釈に書いた。</p></li>
