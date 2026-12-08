@@ -4528,12 +4528,12 @@ $g \in G_\infty(Y_0)$、$l \in V_0^{\vee}$ とし、$\lambda \in \mathbb{C}^\tim
 
 %% BLOCK id=CTWA kind=def topic=gt-small-ratio
 %%   lean=lValueNormRatio,lValueNormRatioProd
-%%   basis=lean-statement collated=snap-20261207-6
+%%   basis=lean-statement collated=snap-20261208-1
 \begin{definition}[$L$ 値の比]\label{def:C-lratio}
 \leanhead{\lean{lValueNormRatio}、\lean{lValueNormRatioProd}}{NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeValueNormRatios.lean:21、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeValueNormRatios.lean:26}
-$\nu$ を $U(1)(\mathbb{A})$ の指標、$z \ge 1$ を整数、$\psi \in \mathrm{Tm}$、$s \in \{\pm1\}$ とする。
+$\nu$ を $U(1)(\mathbb{A})$ の指標、$z \ge 1$ を整数、$\psi \in \mathrm{Tm}$、$\epsilon \in \{\pm1\}$ とする。
 \[
-  \mathrm{rat}(\nu, z; \psi, s) \;=\; \frac{\bigl|L^{M\mathfrak{Q}}\bigl(z, (\nu\psi^{s})^{-1}\bigr)\bigr|}{\bigl|L^{M}\bigl(z, \nu^{-1}\bigr)\bigr|},\qquad
+  \mathrm{rat}(\nu, z; \psi, \epsilon) \;=\; \frac{\bigl|L^{M\mathfrak{Q}}\bigl(z, (\nu\psi^{\epsilon})^{-1}\bigr)\bigr|}{\bigl|L^{M}\bigl(z, \nu^{-1}\bigr)\bigr|},\qquad
   \Lambda_t(\nu; \psi) \;=\; \prod_{z = 1}^{t}\mathrm{rat}(\nu, z; \psi, 1) .
 \]
 $L^M$ は、選んだ素点（$M$ を割る素点）とその共役でのオイラー因子を除いたヘッケの $L$ 関数、$L^{M\mathfrak{Q}}$ は、さらに $\psi$ の導手の素点 $\mathfrak{Q}$ とその共役でも除いたもの。
@@ -4610,9 +4610,9 @@ $\mathcal{M}$ を $E$ の有限素点の集合、$z_{\max} \in \mathbb{N}$、$w_
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\xi \in \mathrm{Tw}^{(m)}$、$R_\ast \in \mathbb{R}$ とする。\textbf{$\xi$ が、$\iota$ で、比が $R_\ast$ 以下}（$\mathcal{M}$、$z_{\max}$、$w_{\max}$ について）とは：
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $p \nmid q_\xi$。
-\item すべての $1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$ について
+\item すべての $1 \le j \le m$、$\epsilon \in \{\pm1\}$ と、分岐した組 $(\nu, z)$ について
 \[
-  \bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi^{\,j}, s)^{-1}\bigr)\bigr|_p \;\le\; e^{R_\ast} .
+  \bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi^{\,j}, \epsilon)^{-1}\bigr)\bigr|_p \;\le\; e^{R_\ast} .
 \]
 \end{enumerate}
 \end{definition}
@@ -5008,7 +5008,8 @@ $\mathrm{dim} \ne 0$ とする。$n$、$y_1, \dots, y_n$、$\delta$、$(e_p)_p$�
   hd/.style={font=\footnotesize\bfseries, align=center},
   can/.style={draw=blue!60!black, line width=0.8pt},
   canlab/.style={font=\scriptsize, text=blue!60!black, fill=white, inner sep=1pt, align=center},
-  rem/.style={draw=red!70!black, line width=0.8pt}]
+  rem/.style={draw=red!70!black, line width=0.8pt},
+  num/.style={font=\footnotesize, fill=white, inner sep=0.4pt}]
 % 見出し
 \node[hd] at (37,14) {無限素点};
 \node[hd] at (88,14) {有限素点};
@@ -5018,8 +5019,8 @@ $\mathrm{dim} \ne 0$ とする。$n$、$y_1, \dots, y_n$、$\delta$、$(e_p)_p$�
 % 格子
 \node[cell, minimum height=16mm] at (37,0) {};
 \node[cell, minimum height=16mm] at (88,0) {};
-\node[cell, minimum height=10mm] at (37,-20) {誤差（粗い長さ）};
-\node[cell, minimum height=10mm] at (88,-20) {誤差（整にする分母）};
+\node[cell, minimum height=10mm] at (37,-20) {④\ 誤差（粗い長さ）};
+\node[cell, minimum height=10mm] at (88,-20) {④\ 誤差（整にする分母）};
 \node[cell, minimum height=10mm] at (37,-36) {};
 \node[cell, minimum height=10mm] at (88,-36) {};
 % y の中身：上が長い行、下が短い行
@@ -5033,8 +5034,10 @@ $\mathrm{dim} \ne 0$ とする。$n$、$y_1, \dots, y_n$、$\delta$、$(e_p)_p$�
 % 打ち消し（同じ種類の素点の中で）
 \draw[can, <->] (ys.east) -- (62.5,-3.5) -- node[canlab, rotate=90] {大きさどうし} (62.5,-36) -- (Fi.east);
 \draw[can, <->] (fs.east) -- (114,-3.5) -- node[canlab, rotate=90] {割り切れ方どうし} (114,-36) -- (Ff.east);
+\node[num, text=blue!60!black] at (62.5,0.5) {①};
+\node[num, text=blue!60!black] at (114,0) {①};
 % 残るもの
-\node[draw=red!70!black, line width=0.8pt, align=center, font=\footnotesize] (rest) at (137.5,0) {長い行のずれ\\[1pt]
+\node[draw=red!70!black, line width=0.8pt, align=center, font=\footnotesize] (rest) at (137.5,0) {{\color{red!70!black}③}\ 長い行のずれ\\[1pt]
   $n\,m\,\#\Phi_a\,s_{\mathrm{main}}$\\ $-\,n\,m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$\\[1pt] $= -\,n\,m\cdot\mathrm{rem}$};
 \draw[rem, ->] (yl.north) -- (37,10.5) -| (rest.north);
 \draw[rem, ->] (fl.east) -- (fl.east -| rest.west);
@@ -5045,7 +5048,7 @@ $\mathrm{dim} \ne 0$ とする。$n$、$y_1, \dots, y_n$、$\delta$、$(e_p)_p$�
 \draw[->] (rest) -- (sum);
 \draw[->] (sum) -- node[left, font=\scriptsize, align=right] {$n$ で割り、\\$\mathrm{dim}/n \le 2$ でまとめる} (mi);
 \end{tikzpicture}
-\caption{積公式の六つの項（解釈~\ref{int:MI-fourparts} の表）と、打ち消し合う組。青い線の二組（短い行の、大きさどうしと、割り切れ方どうし）は消え、本数の差の分は捨てる。赤の長い行は、$F$ の側に相手が無く、$-n\,m\cdot\mathrm{rem}$ として残る。読み方（①〜④）は、解釈~\ref{int:MI-fourparts}。$F$ の有限素点の欄は、上界（以下）。}\label{fig:MI-sixterms}
+\caption{積公式の六つの項（解釈~\ref{int:MI-fourparts} の表）と、打ち消し合う組。青い線の二組（短い行の、大きさどうしと、割り切れ方どうし）は消え、本数の差の分は捨てる。赤の長い行は、$F$ の側に相手が無く、$-n\,m\cdot\mathrm{rem}$ として残る。読み方（①〜④）は、解釈~\ref{int:MI-fourparts}：青の二組が ①（短い行。消える）、赤が ③（長い行のずれ。残る）、$z$ の二つの欄が ④（誤差）。② は、$y$・無限素点の欄の中で済む（定理 A(a) の中で $a\log p_N$ を引き、$s_\infty(a)$ を $s_{\mathrm{main}}$ と端数に分ける。解釈~\ref{int:MI-excess2}）。図は、その後の量 $s_{\mathrm{main}}$ を描き、端数は誤差に入る。$F$ の有限素点の欄は、上界（以下）。}\label{fig:MI-sixterms}
 \end{figure}
 %% END YV67
 
@@ -5346,7 +5349,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
   $|\iota(F(\xi_\iota))|_p \le p^{\mathrm{Err}_p}$};
 % 章（左：無限素点の側と、本数）
 \node[key] (Aa) at (17,2) {\textbf{\ref{part:A} 章　定理 A(a)}\\ 長さ：シーソー、\\ jet の大きさ\\[1pt]
-  $\bigstar$ 超過の残り\\ $\quad\le 32fa\log b$};
+  $\bigstar$ 超過の残り（②）\\ $\quad\le 32fa\log b$};
 \node[key] (B) at (17,-27) {\textbf{\ref{part:B} 章　定理 B}\\ $n \ge (1 - 4/b^2)\,\mathrm{dim}$（(iii) を補題~\ref{lem:B-deficit} で丸めて）\\
   $\#\mathfrak{t}\cdot\dim\mathcal{A}_X$\\ $\quad\le \tfrac52\bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\bigr)\,\mathrm{dim}$\\[1pt]
   ポアンカレ写像の誤差\\ $\quad 3b^{-20} + 2(b^{-4} + 3b^{-20})$\\
@@ -8928,7 +8931,7 @@ $y$ の二つは、$\ell$ と $\mathsf{l}_\infty$、$\mathsf{l}_{\mathrm f}$ の
 一段下の二つの和の上界：
 \begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
 \item \textbf{$F$ の素点ごとの上界の和}（private の補題 \texttt{AdmissibleData.sum\_chainReciprocalLocalLogBound\_le}、\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:260}）。主張は $\sum_{p \in U}\mathrm{chain}_p \le \mathrm{dim}\cdot M_{\mathrm{fin}} + E_{\mathrm{fin}}$（$U$ は素数の有限集合）。一般の定理 \lean{ThetaLift.sum_chainReciprocalLocalLogBound_le_of_level_and_weights} に、データの数（階数 $r$、長さ $t$、間隔の半分、$m$、$k$、レベル $M$ など）と、データの大きさの比べ（\lean{le_of_hasLogBound} から出る private の補題たち）を入れるだけである。有限素点の分だけで、無限素点の上界 $A_\infty$ は、和に入れない（$A_\infty$ は、段 2 の等式で書き直すだけ）。
-\item \textbf{補うベクトルの分母の和}（\lean{AdmissibleData.sum_auxiliaryScalarInverseLocalLogBound_le}、その中身の \lean{ThetaLift.sum_auxiliaryScalarInverseLocalLogBound_le_of_splitPrimeProductNorm}。補題~\ref{lem:C-aux-sum}）。上界を $x_1$ として入れる（その仮定は、データの比べ）。
+\item \textbf{補うベクトルの分母の和}（補題~\ref{lem:C-aux-sum-data}。\lean{AdmissibleData.sum_auxiliaryScalarInverseLocalLogBound_le}、その中身の \lean{ThetaLift.sum_auxiliaryScalarInverseLocalLogBound_le_of_splitPrimeProductNorm}。補題~\ref{lem:C-aux-sum}）。上界を $x_1$ として入れる（その仮定は、データの比べ）。
 \end{enumerate}
 \end{proof}
 %% END P28S
@@ -14536,7 +14539,7 @@ $\eta$ は同型なので、$\dim\mathsf{S} = \dim\mathsf{S}'$、$\dim\eta(\math
 \item (5) $\mathcal{T} \ne 0$ は、private の \texttt{targetDim\_pos}。中身は \lean{AdmissibleData.finrank_targetForm_ne_zero}（証明は、ポアンカレ写像を使わない：二つの、$M$ の側の素数の射影の跡から出す）。
 \item (6) $0 < \varepsilon_{\mathrm{sp}} < \tfrac1{16}$（$b \ge 1000$ から。\lean{AdmissibleData.poincareSpanningError_pos}、\lean{AdmissibleData.poincareSpanningError_lt_one_div_sixteen}）。
 \item (7) ほぼ等長は、定理~\ref{thm:B-isometry}（\lean{AdmissibleData.isNearIsometry_projectedScaledPoincare}）。
-\item (8) 二次モーメントは、定理~\ref{thm:B-moment} に、$n_0 = \mathrm{dim}$ と、解釈~\ref{int:MI-dims-data} の (a)(b)（Lean の補題 \lean{AdmissibleData.targetDim_le_card_mul_besselDegree_mul_mass}、\lean{AdmissibleData.sum_hilbertSchmidtNorm_sq_scaledPoincare_le}）を入れたもの。誤差は $\mathrm{fac}_{\mathrm{mom}}(b) - 1 \le \varepsilon_{\mathrm{sp}}$（最大を取ってあるので）。
+\item (8) 二次モーメントは、定理~\ref{thm:B-moment} に、$n_0 = \mathrm{dim}$ と、補題~\ref{lem:B-targetdim-le}、\ref{lem:B-moment-data}（読み方は解釈~\ref{int:MI-dims-data} の (a)(b)）を入れたもの。誤差は $\mathrm{fac}_{\mathrm{mom}}(b) - 1 \le \varepsilon_{\mathrm{sp}}$（最大を取ってあるので）。
 \end{enumerate}
 結論 (i)(ii)(iv) は、そのまま定理~\ref{thm:B} の (i)(ii)(iv) になる。(iii) は、一般の形の (iii) の不足 $16\,\varepsilon_{\mathrm{sp}}\,\mathrm{dim} + \#\mathfrak{t}\cdot(\dim\mathcal{A}_X - \dim\mathcal{A}_X^{\mathrm{ram}})$ の後半を、二段で書き直したものである（丸めない）。
 \begin{enumerate}[leftmargin=*,nosep]
@@ -14676,16 +14679,41 @@ $\mathfrak{F}$ を充填データとし、$\mathrm{Cl}$ を類の集合、$I$ �
 \end{lemma}
 %% END MEG2
 
+%% BLOCK id=TT6C kind=thm topic=tb-dims
+%%   lean=targetDim_le_card_mul_besselDegree_mul_mass,targetDim_eq_finrank_goodForm_spaceW,finrank_principalForm_spaceW,besselDegree,chosenGL
+%%   uses=MEG2 basis=lean-statement collated=snap-20261208-1
+\begin{lemma}[目標の次元の上界]\label{lem:B-targetdim-le}
+\leanhead{\lean{AdmissibleData.targetDim_le_card_mul_besselDegree_mul_mass}}{MainProof/MainInequality/MainInequality/PoincareSpan.lean:173}
+データ $D$ について、$\bar{\mathsf G}$ をデータの有限群（\lean{AdmissibleData.chosenGL}）、$\deg$ を充填データのベッセル系の次数の積（\lean{PoincareMap.BesselSeriesData.besselDegree}）、$\mathrm{mass}_r$ を $E$ の上の階数 $r$ の質量とする。このとき
+\[
+  \mathrm{dim} \;\le\; \#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r .
+\]
+\end{lemma}
+%% END TT6C
+
+%% BLOCK id=3AH3 kind=thm topic=tb-dims
+%%   lean=sum_hilbertSchmidtNorm_sq_scaledPoincare_le,secondMomentFactor,mainSecondMoment,scaledPoincare,principalRep
+%%   uses=MEG2 basis=lean-statement collated=snap-20261208-1
+\begin{lemma}[データでの二次モーメントの上界]\label{lem:B-moment-data}
+\leanhead{\lean{AdmissibleData.sum_hilbertSchmidtNorm_sq_scaledPoincare_le}}{MainProof/MainInequality/MainInequality/PoincareSpan.lean:161}
+データ $D$ について、$\bar{\mathsf G}$ をデータの有限群、$\rho$ を $\bar{\mathsf G}$ の $\mathcal{A}^{\mathrm{pr}}(Y_0)$ への作用（\lean{AdmissibleData.principalRep}）、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{A}^{\mathrm{pr}}(Y_0)$ を定数倍したポアンカレ写像（定義~\ref{def:B-scaled}）、$D_X = \#\mathrm{Cl}\cdot\#I$（補題~\ref{lem:MI-dims}）、$\deg$、$\mathrm{mass}_r$ を補題~\ref{lem:B-targetdim-le} のもの、$\mathrm{fac}_{\mathrm{mom}}(b)$ を二次モーメントの因子（定義~\ref{def:PM-factor}）とする。このとき
+\[
+  \sum_{s \in \bar{\mathsf G}}\bigl\|P^{*}\rho(s)P\bigr\|_{\mathrm{HS}}^{2} \;\le\; \mathrm{fac}_{\mathrm{mom}}(b)\cdot\frac{D_X^{2}}{\deg\cdot\mathrm{mass}_r}
+\]
+（右辺は、Lean では $\mathrm{fac}_{\mathrm{mom}}(b)$ と \lean{PoincareMap.BesselSeriesData.mainSecondMoment} の積）。
+\end{lemma}
+%% END 3AH3
+
 %% BLOCK id=9PST kind=interp role=summary topic=tb-dims
 %%   lean=targetDim_le_card_mul_besselDegree_mul_mass,finrank_principalForm_spaceW,sum_hilbertSchmidtNorm_sq_scaledPoincare_le,targetDim_eq_finrank_goodForm_spaceW
 %%   uses=MEG2,LMLY basis=lean-statement collated=snap-20261208-1
 \begin{interpretation}[データでの、源と目標の次元]\label{int:MI-dims-data}
-（データ $D$ で読んだ形。(a) と (b) は、Lean では、\src{MainProof/MainInequality/MainInequality/PoincareSpan.lean} の補題 \lean{AdmissibleData.targetDim_le_card_mul_besselDegree_mul_mass}（中で \lean{AdmissibleData.finrank_principalForm_spaceW} を使う）と \lean{AdmissibleData.sum_hilbertSchmidtNorm_sq_scaledPoincare_le}。）
+（データ $D$ で読んだ形。(a) と (b) の主張は、補題~\ref{lem:B-targetdim-le}（Lean の証明の中で \lean{AdmissibleData.finrank_principalForm_spaceW} を使う）と補題~\ref{lem:B-moment-data}。ここには、その読み方を書く。）
 
 $\mathrm{Cl}_X$ を、源の群 $U(X_0)$ の、源のレベルについての類の集合、$I_X$ を、無限素点ごとのベッセル系の座標の添字の組の集合とする。$D_X = \#\mathrm{Cl}_X\cdot\#I_X$ は、座標 $\eta$（定義~\ref{def:B-scaled} の後の注意）を通して、$\dim\mathcal{A}_X$ に等しい。
 \begin{enumerate}[label=(\alph*),nosep]
-\item $\mathrm{dim} \;\le\; \#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$。右辺は、定値の空間 $W_m$ の上の、主合同部分群のレベルの形式の空間の次元に等しい（$\mathrm{dim}$ は、$W_m$ の上の良い形式の次元に等しい。\lean{AdmissibleData.targetDim_eq_finrank_goodForm_spaceW}）。
-\item 注意~\ref{rem:PM-moment-regroup} の形を、$\Gamma = \bar{\mathsf G}$、$\epsilon$ = 剰余の群の付け替え（\texttt{residueGLMulEquivChosenGL}）、$\mathcal{V} = \mathcal{A}^{\mathrm{pr}}(Y_0)$、$B = P$（定義~\ref{def:B-scaled}）で使うと
+\item $\mathrm{dim} \;\le\; \#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$（補題~\ref{lem:B-targetdim-le}）。右辺は、定値の空間 $W_m$ の上の、主合同部分群のレベルの形式の空間の次元に等しい（$\mathrm{dim}$ は、$W_m$ の上の良い形式の次元に等しい。\lean{AdmissibleData.targetDim_eq_finrank_goodForm_spaceW}）。
+\item 補題~\ref{lem:B-moment-data} は、注意~\ref{rem:PM-moment-regroup} の形を、$\Gamma = \bar{\mathsf G}$、$\epsilon$ = 剰余の群の付け替え（\texttt{residueGLMulEquivChosenGL}）、$\mathcal{V} = \mathcal{A}^{\mathrm{pr}}(Y_0)$、$B = P$（定義~\ref{def:B-scaled}）で使ったもの（Lean の証明は、その一回の呼び出し）：
 \[
   \sum_{s \in \bar{\mathsf G}}\bigl\|P^{*}\rho(s)P\bigr\|_{\mathrm{HS}}^{2} \;\le\; \mathrm{fac}_{\mathrm{mom}}(b)\cdot\frac{D_X^{2}}{\deg\cdot\mathrm{mass}_r} .
 \]
@@ -15146,7 +15174,7 @@ $1 \le j \le m$ とする。$\vartheta$ を $U(1)(\mathbb{A})$ の保型指標�
   H_j(\vartheta) &= q_\vartheta^{-e_j}\Bigl(\prod_aG_a(\vartheta)\cdot\prod_b\mathrm{rat}_b(\vartheta)^{-1}\Bigr)^{2}, \\
   F_j(\vartheta) &= \det\bigl(\mathrm{pr}\,U_\vartheta\bigr)\cdot H_j(\vartheta)^{\mathrm{dim}} .
 \end{align*}
-$\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ での持ち上げの像へ直交射影で圧縮したもの。$a$ は、主な組の添字（\lean{heckeMainIndices}）、$b$ は、分岐した組の添字（\lean{lowerExchangeRatioIndices}）、$\mathrm{rat}_b(\vartheta)$ は、$b$ 番目の分岐した組の、$\vartheta^{s_b}$（$s_b \in \{\pm1\}$ は、その組の符号）での $L$ 値の比、$e_j \in \mathbb{N}$ は、導手のノルムの冪の指数（Lean の \texttt{LiftHeckeFactors} の欄 \texttt{exponent}。当てはめでの値は \lean{ClassField.twistModulusNormExponent}）。$H_j$ の中の積 $\prod_aG_a(\vartheta)\cdot\prod_b\mathrm{rat}_b(\vartheta)^{-1}$ は、Lean の定義 \lean{ClassField.heckeReciprocalProd}（主な組の数と、分岐した組の比の逆数の、積だけ）に当たる。導手のノルムの逆冪 $q_\vartheta^{-e_j}$ と二乗は、定義に入れず、\lean{ThetaLift.normalizedLiftVolumeReciprocal} の式と、それを使う補題の主張（補題~\ref{lem:C-hecke-recip-padic}）に、式で書いてある。
+$\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ での持ち上げの像へ直交射影で圧縮したもの。$a$ は、主な組の添字（\lean{heckeMainIndices}）、$b$ は、分岐した組の添字（\lean{lowerExchangeRatioIndices}）、$\mathrm{rat}_b(\vartheta)$ は、$b$ 番目の分岐した組の、$\vartheta^{\epsilon_b}$（$\epsilon_b \in \{\pm1\}$ は、その組の符号）での $L$ 値の比、$e_j \in \mathbb{N}$ は、導手のノルムの冪の指数（Lean の \texttt{LiftHeckeFactors} の欄 \texttt{exponent}。当てはめでの値は \lean{ClassField.twistModulusNormExponent}）。$H_j$ の中の積 $\prod_aG_a(\vartheta)\cdot\prod_b\mathrm{rat}_b(\vartheta)^{-1}$ は、Lean の定義 \lean{ClassField.heckeReciprocalProd}（主な組の数と、分岐した組の比の逆数の、積だけ）に当たる。導手のノルムの逆冪 $q_\vartheta^{-e_j}$ と二乗は、定義に入れず、\lean{ThetaLift.normalizedLiftVolumeReciprocal} の式と、それを使う補題の主張（補題~\ref{lem:C-hecke-recip-padic}）に、式で書いてある。
 \end{definition}
 %% END G3E9
 
@@ -15177,7 +15205,7 @@ $\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ で�
   \item \textbf{どの $L$ 関数か。}CM 体 $E$ のヘッケ $L$ 関数。指標 $\nu$ は $U(1)(\mathbb{A})$ の指標（重さ $-c$、$z \le c(v) \le 4b$）、点は整数 $z$（$1 \le z \le t$）。組 $(\nu, z)$ を、臨界の組と呼ぶ。レベルの素点（と、ひねりの導手 $\mathfrak{Q}$）でのオイラー因子は、除く。
   \item \textbf{$\mathrm{hv}_j$ の中身。}比較作用素の族の値 $\mathrm{hv}_j$（$L$ 値の積。\lean{heckeValueProd}）の比は、臨界の組の比 $\mathrm{rat}$（定義~\ref{def:C-lratio}）の積に分かれる：
   \[
-    \frac{\mathrm{hv}_j(\psi)}{\mathrm{hv}_j(1)} \;=\; (\mathrm{N}\mathfrak{Q})^{e_j}\Bigl(\prod_{a}\mathrm{rat}(\text{主な組}_a;\ \psi)\cdot\prod_{b}\mathrm{rat}(\text{分岐した組}_b;\ \psi, s_b)\Bigr)^{2},
+    \frac{\mathrm{hv}_j(\psi)}{\mathrm{hv}_j(1)} \;=\; (\mathrm{N}\mathfrak{Q})^{e_j}\Bigl(\prod_{a}\mathrm{rat}(\text{主な組}_a;\ \psi)\cdot\prod_{b}\mathrm{rat}(\text{分岐した組}_b;\ \psi, \epsilon_b)\Bigr)^{2},
   \]
   主な組は $k/2$ 個、分岐した組は $5m$ 個。
   \item \textbf{戻し方。}臨界の組 $(\nu, z)$ ごとに、指標 $\nu\psi$ を、$U(1)$ から、定値の $U(2z)$ へ、テータで持ち上げる。その形式 $\varphi$ のノルムの二乗が、$L$ 値の、明示的な定数倍になる（内積公式を、定数関数 $1$ に当てたもの）：$\|\varphi\|^2 = (\text{定数})\cdot|L^{M\mathfrak{Q}}(z, (\nu\psi)^{-1})|$。$\varphi$ は、定値の群の上の形式で、有限個の点の上の値で決まる。$\|\varphi\|^2/(\mathrm{N}\mathfrak{Q})^{2z - 1}$ を、代数的な部分と呼ぶ。
@@ -15256,7 +15284,7 @@ $A$ は、空の行を持つ組 $(\nu', z)$ の、ひねらない値の、整な
 %%   uses=5MCZ,7G58,UW2E,G3E9 basis=lean-statement collated=snap-20261208-1
 \begin{lemma}[体積の逆数の等式]\label{lem:C-F-eq}
 \leanhead{\lean{ThetaLift.normalizedChainVolumeReciprocal_mul_normDet_sq_eq}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean:439}
-$m$、$k$、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\mathrm{Tw}^{(m)}$ を、あるレベルの $m$ 重のひねりの集合、$\mathcal{M}$ を $E$ の有限素点の有限集合で、すべての $\vartheta \in \mathrm{Tw}^{(m)}$ で $\mathcal{M} \cap \mathfrak{Q}_\vartheta = \emptyset$ とする。$\mathsf{U}$ を、次元が正の、有限次元の複素内積空間、$\vartheta \in \mathrm{Tw}^{(m)}$ ごとに線形写像 $\Theta_\vartheta : \mathsf{U} \to \mathsf{Z}_\vartheta$（有限次元の内積空間へ）と、降下の対 $O_\vartheta$ を取る。段 $1 \le j \le m$ ごとに、$\dim\mathsf{X}_j = \dim\mathsf{U}$ の有限次元の内積空間 $\mathsf{X}_j$、$\vartheta$ ごとの有限次元の内積空間 $\mathsf{V}_{\vartheta,j}$、単射な線形写像 $u_{\vartheta,j} : \mathsf{X}_j \to \mathsf{V}_{\vartheta,j}$、$T_{\vartheta,j} \in \mathrm{End}_{\mathbb{C}}\mathsf{V}_{\vartheta,j}$、$A_j \in \mathrm{End}_{\mathbb{C}}\mathsf{X}_j$ を取る。さらに、指標の列 $(\chi_i)_{i \in \mathbb{N}}$、段ごとの三つの臨界の組 $P_{j,s}$（$s \in \{\ast, +1, -1\}$。$P_{j,\ast}$ の点は主な組の点、$P_{j,\pm1}$ の点は符号の点）、主な組の添字 $a$ ごとの関数 $G_{j,a}$（ひねり $\to \mathbb{C}$）、段の差 $1 \le n \le m$ ごとの臨界の組 $P'_n$（指標は $\chi_{i+n}/\chi_i$（$\forall\,i$）、点は $z_{\max}$、分岐した）を取る。次を仮定する。
+$m$、$k$、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\mathrm{Tw}^{(m)}$ を、あるレベルの $m$ 重のひねりの集合、$\mathcal{M}$ を $E$ の有限素点の有限集合で、すべての $\vartheta \in \mathrm{Tw}^{(m)}$ で $\mathcal{M} \cap \mathfrak{Q}_\vartheta = \emptyset$ とする。$\mathsf{U}$ を、次元が正の、有限次元の複素内積空間、$\vartheta \in \mathrm{Tw}^{(m)}$ ごとに線形写像 $\Theta_\vartheta : \mathsf{U} \to \mathsf{Z}_\vartheta$（有限次元の内積空間へ）と、降下の対 $O_\vartheta$ を取る。段 $1 \le j \le m$ ごとに、$\dim\mathsf{X}_j = \dim\mathsf{U}$ の有限次元の内積空間 $\mathsf{X}_j$、$\vartheta$ ごとの有限次元の内積空間 $\mathsf{V}_{\vartheta,j}$、単射な線形写像 $u_{\vartheta,j} : \mathsf{X}_j \to \mathsf{V}_{\vartheta,j}$、$T_{\vartheta,j} \in \mathrm{End}_{\mathbb{C}}\mathsf{V}_{\vartheta,j}$、$A_j \in \mathrm{End}_{\mathbb{C}}\mathsf{X}_j$ を取る。さらに、指標の列 $(\chi_i)_{i \in \mathbb{N}}$、段ごとの三つの臨界の組 $P_{j,\epsilon}$（$\epsilon \in \{\ast, +1, -1\}$。$P_{j,\ast}$ の点は主な組の点、$P_{j,\pm1}$ の点は符号の点）、主な組の添字 $a$ ごとの関数 $G_{j,a}$（ひねり $\to \mathbb{C}$）、段の差 $1 \le n \le m$ ごとの臨界の組 $P'_n$（指標は $\chi_{i+n}/\chi_i$（$\forall\,i$）、点は $z_{\max}$、分岐した）を取る。次を仮定する。
 \begin{enumerate}[label=(\alph*),nosep]
 \item（鎖のグラムの等式の材料。\lean{ThetaLift.RallisChainGramData}。\ref{sec:C-general} の初めの表の四つの構造）重みつきの三角形が \lean{MatrixAlgebra.Exchange.IsTriangle} と、比 $\mathrm{rat}_{ik}$（定義~\ref{def:C-liftdet-general}。$\mathcal{M}$、$z_{\max}$ で）についての \lean{MatrixAlgebra.Exchange.HasSquareModuli} を満たし、最初の矢のラリスの和（ラリスの級数の作用素 $\mathcal{R}_{\vartheta,i} \in \mathrm{End}\,\mathsf{U}$ について）と、終わりのレベルの条件が成り立ち、$\langle\Theta_\vartheta x, \Theta_\vartheta y\rangle$ が、レベルの指数と定数の積に、重みつきの鎖の像の内積を掛けたものに等しい（$\forall\,\vartheta, x, y$）。
 \item（段ごとのラリスの式）数 $a_i \in \mathbb{C}$ と $\mathcal{R}'_{\vartheta,i} \in \mathrm{End}\,\mathsf{X}_{i+1}$ があって、$\langle u_{\vartheta,i+1}x, u_{\vartheta,i+1}y\rangle = a_i\,\kappa(O_{\vartheta})\,\langle x, \mathcal{R}'_{\vartheta,i}\,y\rangle$（$\kappa(O_\vartheta)$ はひねりの因子）、$\det\mathcal{R}'_{\vartheta,i} = \det\mathcal{R}_{\vartheta,i}$（$0 \le i < m$）。
@@ -15264,7 +15292,7 @@ $m$、$k$、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\mathrm{Tw}
 \[
   \langle u_{\vartheta,j}x,\ T_{\vartheta,j}\,u_{\vartheta,j}y\rangle \;=\; \frac{v_j(\vartheta)}{v_j(1)}\,\langle x, A_j\,y\rangle,
 \]
-$v_j(\vartheta) = \prod_{s}L_\ast^{\mathcal{M} \cup \mathfrak{Q}_\vartheta}\bigl((\nu_{j,s}\vartheta^{\,j\bar{s}})^{-1}, z_{j,s}\bigr)$（$(\nu_{j,s}, z_{j,s}) = P_{j,s}$、$\bar s$ は $s$ の符号で $\bar\ast = 1$。$L_\ast^{\mathcal{N}}(\nu, z) = \prod_{w \in \mathcal{N}}q_w^{\,z^2}\prod_{z'=1}^{z}|L^{\mathcal{N}}(z', \nu)|^2$。\lean{Exchange.lValueProd}）。
+$v_j(\vartheta) = \prod_{\epsilon}L_\ast^{\mathcal{M} \cup \mathfrak{Q}_\vartheta}\bigl((\nu_{j,\epsilon}\vartheta^{\,j\bar{\epsilon}})^{-1}, z_{j,\epsilon}\bigr)$（$(\nu_{j,\epsilon}, z_{j,\epsilon}) = P_{j,\epsilon}$、$\bar{\epsilon}$ は $\epsilon$ の符号で $\bar\ast = 1$。$L_\ast^{\mathcal{N}}(\nu, z) = \prod_{w \in \mathcal{N}}q_w^{\,z^2}\prod_{z'=1}^{z}|L^{\mathcal{N}}(z', \nu)|^2$。\lean{Exchange.lValueProd}）。
 \item（主な組の等式）すべての $j$、$a$、$\vartheta$ で $G_{j,a}(\vartheta^{\,j})\cdot\mathrm{rat}(P_{j,\ast,a}; \vartheta^{\,j}) = G_{j,a}(1)$（$P_{j,\ast,a}$ は $P_{j,\ast}$ の $a$ 番目の下の点）。
 \end{enumerate}
 $F$ を、$e = e_{\mathrm{ch}}$ と、$G_{j,a}$、$P_{j,\pm1}$ から作る $L$ 値の因子で、定義~\ref{def:C-F} の式で作る（入れ方は注意~\ref{rem:C-F-inputs}）。このとき、すべての $\vartheta, \vartheta_0 \in \mathrm{Tw}^{(m)}$ で
@@ -15453,11 +15481,11 @@ $\Theta_1 : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 %%   basis=lean-statement collated=snap-20261208-1
 \begin{theorem}[$F_j$ の等式]\label{thm:C-liftcost}\label{lem:C-liftF}
 \leanhead{\lean{ThetaLift.normalizedLiftVolumeReciprocal_mul_normDet_sq}、\lean{ThetaLift.normalizedLiftVolumeReciprocal}}{KeyTheorems/ChainVolume/SingleLiftVolumeDeterminant.lean:26、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:68}
-$\mathsf{X}$、$\mathsf{V}$ を有限次元の複素内積空間、$u : \mathsf{X} \to \mathsf{V}$ を単射な線形写像、$T \in \mathrm{End}_{\mathbb{C}}\mathsf{V}$、$\mathcal{M}$ を有限素点の集合とする。$F_j(\vartheta)$ は、$u$、$T$ と、主な因子・分岐した組から、定義~\ref{def:C-Fj} の式で作った数とする。$|\det u|^2 = \det(u^*u)$。三つの臨界の組 $(\nu_s, z_s)$（$s \in \{\ast, +1, -1\}$。組 $\ast$ の下の点が主な組、組 $\pm1$ の下の点が分岐した組。点 $z_s$ は、Lean で決めた点）、ひねり $\vartheta \in \mathrm{Tw}^{(1)}$、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw}^{(1)} \to \mathbb{C}$、$A \in \mathrm{End}_{\mathbb{C}}\mathsf{X}$ を取る。$\mathcal{M}$ は有限で、$\vartheta$ の導手の素点の集合 $\mathfrak{Q}_\vartheta$ と交わらず、$G_a(\vartheta)\cdot\mathrm{rat}_a(\vartheta) = G_a(1)$（$\forall\,a$。$\mathrm{rat}_a$ は、$a$ 番目の主な組の $L$ 値の比）とする。
+$\mathsf{X}$、$\mathsf{V}$ を有限次元の複素内積空間、$u : \mathsf{X} \to \mathsf{V}$ を単射な線形写像、$T \in \mathrm{End}_{\mathbb{C}}\mathsf{V}$、$\mathcal{M}$ を有限素点の集合とする。$F_j(\vartheta)$ は、$u$、$T$ と、主な因子・分岐した組から、定義~\ref{def:C-Fj} の式で作った数とする。$|\det u|^2 = \det(u^*u)$。三つの臨界の組 $(\nu_\epsilon, z_\epsilon)$（$\epsilon \in \{\ast, +1, -1\}$。組 $\ast$ の下の点が主な組、組 $\pm1$ の下の点が分岐した組。点 $z_\epsilon$ は、Lean で決めた点）、ひねり $\vartheta \in \mathrm{Tw}^{(1)}$、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw}^{(1)} \to \mathbb{C}$、$A \in \mathrm{End}_{\mathbb{C}}\mathsf{X}$ を取る。$\mathcal{M}$ は有限で、$\vartheta$ の導手の素点の集合 $\mathfrak{Q}_\vartheta$ と交わらず、$G_a(\vartheta)\cdot\mathrm{rat}_a(\vartheta) = G_a(1)$（$\forall\,a$。$\mathrm{rat}_a$ は、$a$ 番目の主な組の $L$ 値の比）とする。
 \[
   L_\ast^{\mathcal{M}}(\nu, z) = \prod_{w \in \mathcal{M}}q_w^{\,z^2}\prod_{z' = 1}^{z}\bigl|L^{\mathcal{M}}(z', \nu)\bigr|^2,\qquad
-  \mathrm{base} = \prod_sL_\ast^{\mathcal{M}}(\nu_s^{-1}, z_s),\qquad
-  \mathrm{tw} = \prod_sL_\ast^{\mathcal{M} \cup \mathfrak{Q}_\vartheta}\bigl((\nu_s\vartheta^{s})^{-1}, z_s\bigr)
+  \mathrm{base} = \prod_{\epsilon}L_\ast^{\mathcal{M}}(\nu_\epsilon^{-1}, z_\epsilon),\qquad
+  \mathrm{tw} = \prod_{\epsilon}L_\ast^{\mathcal{M} \cup \mathfrak{Q}_\vartheta}\bigl((\nu_\epsilon\vartheta^{\epsilon})^{-1}, z_\epsilon\bigr)
 \]
 （$\vartheta^{\ast} = \vartheta$）と置く。$\mathrm{base} \ne 0$ で、すべての $x, y \in \mathsf{X}$ で $\langle u x, T u y\rangle = \tfrac{\mathrm{tw}}{\mathrm{base}}\,\langle x, A y\rangle$ なら、主な因子を $G_a(\vartheta)$ とした $F_j(\vartheta)$ について
 \[
@@ -15605,14 +15633,14 @@ $s_\infty^{M} = s_\infty$（jet の大きさ \lean{AdmissibleData.LevelPrimes.je
 %%   uses=5MCZ,G3E9,YP4J,6A1B,6AH6 basis=lean-statement collated=snap-20261208-1
 \begin{lemma}[$F$ の、一つの $\iota$ での大きさ]\label{lem:C-F-fin}
 \leanhead{\lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection}}{KeyTheorems/ChainVolume/ChainVolumeBounds.lean:319}
-$m$、$k$ を偶数、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\mathcal{M}$ を有限素点の集合、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$e \in \mathbb{Z}$、$\vartheta$ を $m$ 重のひねり、$(\chi_i)_i$ を指標の列とする。段の差 $1 \le n \le m$ ごとの臨界の組 $P'_n$（指標 $\chi_{i+n}/\chi_i$、点 $z_{\max}$、分岐した）、段 $1 \le j \le m$ ごとに、降下の対 $O_j$（行の添字の個数 $\#r$、行き先の形式の空間 $\mathsf{V}_j$）、$\dim\mathsf{X}_j = \dim\mathsf{U}$ の $\mathsf{X}_j$、単射な $u_j : \mathsf{X}_j \to \mathsf{V}_j$、$T_j \in \mathrm{End}_{\mathbb{C}}\mathsf{V}_j$、分岐した臨界の組 $P_{j,s}$、主な因子 $G_{j,a} \in \mathbb{C}$、群環の元 $e_j$ を取り、$R_\ast$、$\beta$、$\beta'$、$\mathrm{ps} \in \mathbb{R}$ とする。次を仮定する。
+$m$、$k$ を偶数、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\mathcal{M}$ を有限素点の集合、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$e \in \mathbb{Z}$、$\vartheta$ を $m$ 重のひねり、$(\chi_i)_i$ を指標の列とする。段の差 $1 \le n \le m$ ごとの臨界の組 $P'_n$（指標 $\chi_{i+n}/\chi_i$、点 $z_{\max}$、分岐した）、段 $1 \le j \le m$ ごとに、降下の対 $O_j$（行の添字の個数 $\#r$、行き先の形式の空間 $\mathsf{V}_j$）、$\dim\mathsf{X}_j = \dim\mathsf{U}$ の $\mathsf{X}_j$、単射な $u_j : \mathsf{X}_j \to \mathsf{V}_j$、$T_j \in \mathrm{End}_{\mathbb{C}}\mathsf{V}_j$、分岐した臨界の組 $P_{j,\epsilon}$、主な因子 $G_{j,a} \in \mathbb{C}$、群環の元 $e_j$ を取り、$R_\ast$、$\beta$、$\beta'$、$\mathrm{ps} \in \mathbb{R}$ とする。次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\vartheta$ は、$\iota$ で比が $R_\ast$ 以下（定義~\ref{def:C-smallratios}。$\mathcal{M}$、$z_{\max}$、$w_{\max}$ について）。
 \item すべての $j$ で、$u_j$ の像の上に、$\iota$ で射影の分母を $\beta$ で払う作用素がある（定義~\ref{def:C-denominators} (1)。$O_j$、$e_j$ について）。
 \item $u_j$ の像の元 $z$ が $\iota$ で整なら $T_jz$ も整。$T_jz$ は偽の持ち上げに直交する。
 \item $|\iota(G_{j,a})|_p \le \exp(\beta' + 2R_\ast + 2\,\mathrm{ps})$（$\forall\,j, a$）。
 \end{enumerate}
-$F(\vartheta)$ を、$u_j$、$T_j$、主な因子 $G_{j,a}$、組 $P_{j,s}$ から、定義~\ref{def:C-F} の式で作った数とする。このとき
+$F(\vartheta)$ を、$u_j$、$T_j$、主な因子 $G_{j,a}$、組 $P_{j,\epsilon}$ から、定義~\ref{def:C-F} の式で作った数とする。このとき
 \[
   |\iota(F(\vartheta))|_p \;\le\; \exp\Bigl(\dim\mathsf{U}\binom{m}{2}z_{\max}R_\ast + m\cdot\dim\mathsf{U}\cdot\bigl(\#r\,\beta + k\,(\beta' + 2R_\ast + 2\,\mathrm{ps}) + 10\,m\,R_\ast\bigr)\Bigr) .
 \]
@@ -15661,13 +15689,13 @@ $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$（$p$ は素数）、$\vartheta$ �
 %%   basis=lean-statement collated=snap-20261208-1
 \begin{lemma}[$F_j$ の、一つの $\iota$ での大きさ]\label{int:C-liftcost-padic}\label{lem:C-liftcost-padic}
 \leanhead{\lean{ThetaLift.norm_padic_normalizedLiftVolumeReciprocal_le_of_clearsProjection}}{KeyTheorems/ChainVolume/ChainVolumeBounds.lean:287}
-$\mathsf{X}$ を有限次元の複素内積空間、$O$ を降下の対（階数 $r$。$\#r$ はその添字の個数）、$\mathsf{V}$ を $O$ の行き先の形式の空間、$u : \mathsf{X} \to \mathsf{V}$ を線形写像、$T \in \mathrm{End}_{\mathbb{C}}\mathsf{V}$、$\mathcal{M}$ を有限素点の集合、$\vartheta$ をひねり、$m, k \in \mathbb{N}$、臨界の組 $P_s$（$s \in \{\ast, +1, -1\}$）、主な組の添字 $a$ ごとの $G_a \in \mathbb{C}$、$e_0$ を $O$ の群環の元、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\beta, a', R_\ast \in \mathbb{R}$ とする。$F_j(\vartheta)$ は、$u$、$T$、主な因子 $G_a$、組 $P_s$ の下の点から、定義~\ref{def:C-Fj} の式で作った数（\lean{ThetaLift.normalizedLiftVolumeReciprocal}）。次を仮定する。
+$\mathsf{X}$ を有限次元の複素内積空間、$O$ を降下の対（階数 $r$。$\#r$ はその添字の個数）、$\mathsf{V}$ を $O$ の行き先の形式の空間、$u : \mathsf{X} \to \mathsf{V}$ を線形写像、$T \in \mathrm{End}_{\mathbb{C}}\mathsf{V}$、$\mathcal{M}$ を有限素点の集合、$\vartheta$ をひねり、$m, k \in \mathbb{N}$、臨界の組 $P_\epsilon$（$\epsilon \in \{\ast, +1, -1\}$）、主な組の添字 $a$ ごとの $G_a \in \mathbb{C}$、$e_0$ を $O$ の群環の元、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\beta, a', R_\ast \in \mathbb{R}$ とする。$F_j(\vartheta)$ は、$u$、$T$、主な因子 $G_a$、組 $P_\epsilon$ の下の点から、定義~\ref{def:C-Fj} の式で作った数（\lean{ThetaLift.normalizedLiftVolumeReciprocal}）。次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $m$、$k$ は偶数、$p \nmid q_\vartheta$、$u$ は単射。
 \item $u$ の像 $\mathcal{Z}$ の上の作用素 $\Lambda$ で、$\iota$、$\beta$ について射影の分母を払うもの（定義~\ref{def:C-denominators} (1)。\lean{ThetaLift.Selmer.ClearsProjectionAt}）がある。
 \item $z \in \mathcal{Z}$ が $\iota$ で整なら、$Tz$ も $\iota$ で整。すべての $z \in \mathcal{Z}$ で、$Tz$ は（$e_0$、$\mathcal{Z}^{\perp}$ について）偽の持ち上げに直交する。
 \item $|\iota(G_a)|_p \le e^{a'}$（すべての主な組の添字 $a$。\lean{heckeMainIndices}）。
-\item 下の比の添字 $(s, i)$（\lean{lowerExchangeRatioIndices}：$s \in \{\ast, +1, -1\}$、$1 \le i \le 7\lfloor m/2\rfloor$（$s = \ast$）、$1 \le i \le m$（$s = +1$）、$1 \le i \le \lfloor m/2\rfloor$（$s = -1$。\lean{signPoint}））ごとに、$P_s$ の $i$ 番目の下の点を $(\nu, z)$ として、$\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \vartheta, \bar{s})^{-1}\bigr)\bigr|_p \le e^{R_\ast}$（$\bar{s} = s$（$s = \pm1$）、$\bar{s} = 1$（$s = \ast$））。
+\item 下の比の添字 $(\epsilon, i)$（\lean{lowerExchangeRatioIndices}：$\epsilon \in \{\ast, +1, -1\}$、$1 \le i \le 7\lfloor m/2\rfloor$（$\epsilon = \ast$）、$1 \le i \le m$（$\epsilon = +1$）、$1 \le i \le \lfloor m/2\rfloor$（$\epsilon = -1$。\lean{signPoint}））ごとに、$P_\epsilon$ の $i$ 番目の下の点を $(\nu, z)$ として、$\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \vartheta, \bar{\epsilon})^{-1}\bigr)\bigr|_p \le e^{R_\ast}$（$\bar{\epsilon} = \epsilon$（$\epsilon = \pm1$）、$\bar{\epsilon} = 1$（$\epsilon = \ast$））。
 \end{enumerate}
 このとき
 \[
@@ -15681,11 +15709,11 @@ $\mathsf{X}$ を有限次元の複素内積空間、$O$ を降下の対（階数
 %%   uses=G3E9 basis=lean-statement collated=snap-20261208-1
 \begin{lemma}[$L$ 値の因子 $H_j$ の、一つの $\iota$ での大きさ]\label{lem:C-hecke-recip-padic}
 \leanhead{\lean{ClassField.CriticalPair.norm_padic_scaled_heckeReciprocalProd_sq_le}、\lean{ClassField.heckeReciprocalProd}、\lean{ClassField.twistModulusNormExponent}}{KeyTheorems/ChainVolume/HeckeValues/HeckeValueFactors.lean:110、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeReciprocals.lean:20、NumberTheory/ClassField/NumberTheory/Twists/LValues/HeckeReciprocals.lean:32}
-$m$、$k$ を偶数、$P_s$（$s \in \{\ast, +1, -1\}$）を臨界の組、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}^{(1)}$ で $p \nmid q_\vartheta$ とする。主な組の添字 $a$（$7\lfloor m/2\rfloor < a \le 7\lfloor m/2\rfloor + k/2$。\lean{heckeMainIndices}）ごとに $G_a \in \mathbb{C}$、実数 $a'$、$\rho'$ を取る。下の比の添字 $(s, i)$（\lean{lowerExchangeRatioIndices}。補題~\ref{lem:C-liftcost-padic} の (5)）ごとに、$P_s$ の $i$ 番目の下の点を $P_{s,i}$ と書く。$e_{\mathrm{tw}} = \sum_s z_s^2$（$z_s$ は $P_s$ の点。\lean{ClassField.twistModulusNormExponent}）とし
+$m$、$k$ を偶数、$P_\epsilon$（$\epsilon \in \{\ast, +1, -1\}$）を臨界の組、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}^{(1)}$ で $p \nmid q_\vartheta$ とする。主な組の添字 $a$（$7\lfloor m/2\rfloor < a \le 7\lfloor m/2\rfloor + k/2$。\lean{heckeMainIndices}）ごとに $G_a \in \mathbb{C}$、実数 $a'$、$\rho'$ を取る。下の比の添字 $(\epsilon, i)$（\lean{lowerExchangeRatioIndices}。補題~\ref{lem:C-liftcost-padic} の (5)）ごとに、$P_\epsilon$ の $i$ 番目の下の点を $P_{\epsilon,i}$ と書く。$e_{\mathrm{tw}} = \sum_\epsilon z_\epsilon^2$（$z_\epsilon$ は $P_\epsilon$ の点。\lean{ClassField.twistModulusNormExponent}）とし
 \[
-  H(\vartheta) \;=\; q_\vartheta^{-e_{\mathrm{tw}}}\Bigl(\prod_aG_a\cdot\prod_{(s,i)}\mathrm{rat}(P_{s,i}; \vartheta, \bar s)^{-1}\Bigr)^{2}
+  H(\vartheta) \;=\; q_\vartheta^{-e_{\mathrm{tw}}}\Bigl(\prod_aG_a\cdot\prod_{(\epsilon,i)}\mathrm{rat}(P_{\epsilon,i}; \vartheta, \bar{\epsilon})^{-1}\Bigr)^{2}
 \]
-（定義~\ref{def:C-Fj} の $H_j$。括弧の中の積が \lean{ClassField.heckeReciprocalProd}）と置く。$|\iota(G_a)|_p \le e^{a'}$（$\forall\,a$）、$|\iota(\mathrm{rat}(P_{s,i}; \vartheta, \bar s)^{-1})|_p \le e^{\rho'}$（$\forall\,(s, i)$）なら
+（定義~\ref{def:C-Fj} の $H_j$。括弧の中の積が \lean{ClassField.heckeReciprocalProd}）と置く。$|\iota(G_a)|_p \le e^{a'}$（$\forall\,a$）、$|\iota(\mathrm{rat}(P_{\epsilon,i}; \vartheta, \bar{\epsilon})^{-1})|_p \le e^{\rho'}$（$\forall\,(\epsilon, i)$）なら
 \[
   |\iota(H(\vartheta))|_p \;\le\; \exp\bigl(k\,a' + 10\,m\,\rho'\bigr) .
 \]
@@ -15699,13 +15727,13 @@ $m$、$k$ を偶数、$P_s$（$s \in \{\ast, +1, -1\}$）を臨界の組、$\iot
 （Lean の証明は 33 行。）
 \begin{enumerate}[label=段 \arabic*.,leftmargin=*,nosep]
 \item \textbf{導手のノルムの冪は、$p$ 進の単数}：$p \nmid q_\vartheta$ なので $|\iota(q_\vartheta^{-e_{\mathrm{tw}}})|_p = 1$。
-\item \textbf{積の大きさ}（\lean{Finset.norm_map_inv_mul_prod_inv_sq_le}。主張だけ）：$|\iota(q_\vartheta^{-e_{\mathrm{tw}}}(\prod_aG_a\prod_{(s,i)}\mathrm{rat}(P_{s,i}; \vartheta, \bar s)^{-1})^2)|_p$ は、$|\iota(q_\vartheta^{-e_{\mathrm{tw}}})|_p \le 1$ のとき、各因子の上界の和の二倍で抑えられる：
+\item \textbf{積の大きさ}（\lean{Finset.norm_map_inv_mul_prod_inv_sq_le}。主張だけ）：$|\iota(q_\vartheta^{-e_{\mathrm{tw}}}(\prod_aG_a\prod_{(\epsilon,i)}\mathrm{rat}(P_{\epsilon,i}; \vartheta, \bar{\epsilon})^{-1})^2)|_p$ は、$|\iota(q_\vartheta^{-e_{\mathrm{tw}}})|_p \le 1$ のとき、各因子の上界の和の二倍で抑えられる：
 \[
-  |\iota(H(\vartheta))|_p \;\le\; \exp\Bigl(2\bigl(\#\{a\}\cdot a' + \#\{(s, i)\}\cdot\rho'\bigr)\Bigr) .
+  |\iota(H(\vartheta))|_p \;\le\; \exp\Bigl(2\bigl(\#\{a\}\cdot a' + \#\{(\epsilon, i)\}\cdot\rho'\bigr)\Bigr) .
 \]
-\item \textbf{添字の数を入れる}：$2\cdot\#\{a\} = k$（\lean{Exchange.two_mul_card_heckeMainIndices}。$k$ は偶数）、$\#\{(s, i)\} = 7\cdot\tfrac{m}{2} + m + \tfrac{m}{2} = 5m$（\lean{Exchange.card_lowerExchangeRatioIndices}。$m$ は偶数）。したがって
+\item \textbf{添字の数を入れる}：$2\cdot\#\{a\} = k$（\lean{Exchange.two_mul_card_heckeMainIndices}。$k$ は偶数）、$\#\{(\epsilon, i)\} = 7\cdot\tfrac{m}{2} + m + \tfrac{m}{2} = 5m$（\lean{Exchange.card_lowerExchangeRatioIndices}。$m$ は偶数）。したがって
 \[
-  2\bigl(\#\{a\}\cdot a' + \#\{(s, i)\}\cdot\rho'\bigr) \;=\; k\,a' + 10\,m\,\rho' .
+  2\bigl(\#\{a\}\cdot a' + \#\{(\epsilon, i)\}\cdot\rho'\bigr) \;=\; k\,a' + 10\,m\,\rho' .
 \]
 \end{enumerate}
 補題~\ref{lem:C-liftcost-padic} の証明では、$a' = \beta' + 2R_\ast + 2\,\mathrm{ps}$（主な組の $G$ の上界。定理~\ref{thm:C-G-padic-data}）、$\rho' = R_\ast$（比の条件）で使い、$\mathrm{chain}_p$ の項 $k(d_p + 2R_p + 2\,\mathrm{fin}_p\log p) + 10\,m\,R_p$ になる。
@@ -16433,7 +16461,7 @@ $\mathrm{Bad}$ を、$p\cdot($ひねりの法$)$ を割る $E$ の有限素点�
 \item $\xi^{\,j}$ は $\mathrm{Bad}$ について補助的で、分岐が $\varepsilon$ 以下（\lean{GoodTwists.Selmer.IsAuxTwist}：導手 $\mathfrak{Q}$ は $\mathrm{Bad}$ について補助的（定義~\ref{def:C-auxset}）、$\psi_{\mathrm{Gal}}$ は反円分的、$\sum_{w \in \mathfrak{Q}}v(\psi_{\mathrm{Gal}}(\gamma_w) - 1) \le \varepsilon$）、
 \item すべての $i \in A$ で、$R_0(i)$ を $\psi_{\mathrm{Gal}}$ でひねったものの、可除な係数のセルマー群（$\mathfrak{Q}$ での分岐を許す）の長さが $\mathrm{sel}(p;\ f_E, \bar{r}, \bar{N}, \varepsilon)$ 以下（\lean{HasDivisibleSelmerLengthLe}。$\mathrm{sel}$ は定義~\ref{def:C-localexp-general}）、
 \item 同じことが、すべての $i \in B$ の $R_1(i)$ で成り立ち、
-\item すべての分岐した組 $(\nu, z)$ と $u \in \{\pm1\}$ で $\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi^{\,j}, u)^{-1}\bigr)\bigr|_p \le \exp\bigl(\mathrm{rrlog}(p;\ P_0, P_1, \varepsilon)\bigr)$（$\mathrm{rat}$ は定義~\ref{def:C-lratio}）
+\item すべての分岐した組 $(\nu, z)$ と $\epsilon \in \{\pm1\}$ で $\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi^{\,j}, \epsilon)^{-1}\bigr)\bigr|_p \le \exp\bigl(\mathrm{rrlog}(p;\ P_0, P_1, \varepsilon)\bigr)$（$\mathrm{rat}$ は定義~\ref{def:C-lratio}）
 \end{enumerate}
 を満たすものがある。
 \end{theorem}
@@ -16605,7 +16633,7 @@ $(\nu\vartheta)_E(\varpi_v)$ は、$\nu\vartheta$ の $E$ への底変換の、$
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$N \in \mathbb{N}$（$pN \ne 0$。ひねりの法）、$\mathcal{M}$ を $E$ の有限素点の集合、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$ とし、$\mathrm{Bad}_{pN}$ を、$pN$ を割る $E$ の有限素点の集合とする。次を仮定する。
 \begin{itemize}[nosep]
 \item $v \notin \mathrm{Bad}_{pN}$ なら、$v \nmid p$、$v \notin \mathcal{M}$、$\bar{v} \notin \mathcal{M}$。
-\item 有限素点 $w$ について、$w \in \mathcal{M}$、$w^c \notin \mathcal{M}$、$w \nmid p$。$(\nu, z)$ は組（定義~\ref{def:C-smallratios}）で、$\nu_w \ne 1$。$\delta \in \{\pm1\}$。
+\item 有限素点 $w$ について、$w \in \mathcal{M}$、$w^c \notin \mathcal{M}$、$w \nmid p$。$(\nu, z)$ は組（定義~\ref{def:C-smallratios}）で、$\nu_w \ne 1$。$\epsilon \in \{\pm1\}$。
 \item $z \ge 2$ なら、$F_{>1} : \mathrm{Tm} \to \mathbb{C}$ は、$(\nu, z)$ についての $(\{z\}, 0)$ のひねりの測度。$z = 1$ なら、$F_1 : \mathrm{Tm} \to \mathbb{C}$ は、$(\nu, z)$ についての $(\{0, 1\}, 1)$ のひねりの測度（定義~\ref{def:C-twistmeasure}）。
 \end{itemize}
 $g_0$ を、$w$ での馴分岐の惰性の生成元とする。このとき、$\mathrm{Bad}_{pN}$、$g_0$ についてのスティッケルベルガーの系 $Y$（定義~\ref{def:C-stickelberger}。群環の元 $\Theta_{\mathfrak{Q}}$ の族）があって
@@ -16613,7 +16641,7 @@ $g_0$ を、$w$ での馴分岐の惰性の生成元とする。このとき、$
 \item $\beta_Y \le v\bigl(1(\Theta_\emptyset)\bigr) + 4\,v(\mathrm{N}w - 1)$。
 \item $\xi \in \mathrm{Tw}^{(1)}$ で、導手 $\mathfrak{Q}_\xi$ が $\mathrm{Bad}_{pN}$ について補助的（定義~\ref{def:C-auxset}）で、$\xi$ の逆の $p$ 進のガロア指標 $\psi_{\mathrm{Gal}}$ が、$p$ の上で自明な、法 $\mathfrak{Q}_\xi$ の $U(1)$ のイデール類指標から来る（\lean{CyclotomicTower.IsFromU1}）なら
 \[
-  \bigl|\psi_{\mathrm{Gal}}(\Theta_{\mathfrak{Q}_\xi})\bigr|_p \;=\; \bigl|1(\Theta_\emptyset)\bigr|_p\cdot\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi, \delta)\bigr)\bigr|_p^{\,i},\qquad i = \begin{cases}2 & (z = 1) \\ 1 & (z \ge 2)\end{cases}
+  \bigl|\psi_{\mathrm{Gal}}(\Theta_{\mathfrak{Q}_\xi})\bigr|_p \;=\; \bigl|1(\Theta_\emptyset)\bigr|_p\cdot\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi, \epsilon)\bigr)\bigr|_p^{\,i},\qquad i = \begin{cases}2 & (z = 1) \\ 1 & (z \ge 2)\end{cases}
 \]
 （$\mathrm{rat}$ は、定義~\ref{def:C-lratio} の、$L$ 値の比）。
 \end{enumerate}
@@ -16627,7 +16655,7 @@ $g_0$ を、$w$ での馴分岐の惰性の生成元とする。このとき、$
 \leanhead{\lean{GoodTwists.Selmer.exists_stickelbergerSystem_ellVal_le_of_criticalTwistMeasures}}{KeyTheorems/GoodTwists/RegularFamily/Twisting/LValueSystems.lean:486}
 定理~\ref{thm:C-bridge-L} と同じ仮定の下で、$\mathrm{Bad}_{pN}$、$g_0$ についてのスティッケルベルガーの系 $Y$ があって、定理~\ref{thm:C-bridge-L} (2) の条件を満たすすべての $\xi$ と、すべての $c \in [0, \infty]$ について
 \[
-  v\bigl(\psi_{\mathrm{Gal}}(\Theta_{\mathfrak{Q}_\xi})\bigr) \le \beta_Y + c \quad\Longrightarrow\quad v\bigl(\iota(\mathrm{rat}(\nu, z; \xi, \delta))\bigr) \le 4\,v(\mathrm{N}w - 1) + c .
+  v\bigl(\psi_{\mathrm{Gal}}(\Theta_{\mathfrak{Q}_\xi})\bigr) \le \beta_Y + c \quad\Longrightarrow\quad v\bigl(\iota(\mathrm{rat}(\nu, z; \xi, \epsilon))\bigr) \le 4\,v(\mathrm{N}w - 1) + c .
 \]
 \end{lemma}
 %% END ZACX
@@ -17023,7 +17051,7 @@ $A' = (4\bar{f} + 3)\bar{r} + 8\bar{f}\bar{t} + 3 + (4\bar{t} + 1)\bar{h}^{22} +
   \sum_{p \in U}\pi_p &\;\le\; \Pi := 4f\Bigl(c_{\mathrm{tame}}\log M + 3\cdot10^5\,\frac{m}{k}\log C_{\mathrm{crys}}\Bigr) \;+\; A\log N_{\mathrm{GL}} \;+\; t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) \;+\; 2(1 + 2t), \\
   \sum_{p \in U}d_p &\;\le\; \Pi + \log h_1,
 \end{align*}
-$A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{crys}}$ は、結晶的な損失をまとめた自然数（\lean{crystallineLossInteger}。$\sum_p\mathrm{crys}_p\log p \le \log C_{\mathrm{crys}}$ の形で使う、と読んだ）、$N_{\mathrm{cyc}}$ は、$E$ を含む円分体の導手、$h_E$ は $E$ の類数。したがって、$(R_p)$ について比が小さい族では、$\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)\bigr|_p$ の対数の、素数についての和は $R$ 以下。補う側（補うベクトルの分母）の和は、\ref{sec:C-aux-sum}。
+$A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{crys}}$ は、結晶的な損失をまとめた自然数（\lean{crystallineLossInteger}。$\sum_p\mathrm{crys}_p\log p \le \log C_{\mathrm{crys}}$ の形で使う、と読んだ）、$N_{\mathrm{cyc}}$ は、$E$ を含む円分体の導手、$h_E$ は $E$ の類数。したがって、$(R_p)$ について比が小さい族では、$\bigl|\iota\bigl(\mathrm{rat}(\nu, z; \xi_\iota^{\,j}, \epsilon)^{-1}\bigr)\bigr|_p$ の対数の、素数についての和は $R$ 以下。補う側（補うベクトルの分母）の和は、\ref{sec:C-aux-sum}。
 \end{interpretation}
 %% END MF8P
 
@@ -17290,11 +17318,24 @@ Lean（場所） & 主張 & 段 \\
 \end{proof}
 %% END JL32
 
+%% BLOCK id=4J5E kind=thm topic=gt-aux-height
+%%   lean=sum_auxiliaryScalarInverseLocalLogBound_le,auxiliaryScalarInverseLocalLogBound,auxiliaryScalarInverseNormSqLogBound,regularRatioLogBound
+%%   uses=9JKP basis=lean-statement collated=snap-20261208-1
+\begin{lemma}[補うベクトルの分母の和（データの形）]\label{lem:C-aux-sum-data}
+\leanhead{\lean{AdmissibleData.sum_auxiliaryScalarInverseLocalLogBound_le}}{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:162}
+データ $D$ と、素数の有限集合 $U$ について（$R_p$ は定義~\ref{def:C-localexp} の数。\lean{AdmissibleData.regularRatioLogBound}）
+\[
+  \sum_{p \in U}2\,m^2\,t\,R_p \;\le\; 2\,m^2\,t\,x_1 .
+\]
+（左辺の各項は \lean{AdmissibleData.auxiliaryScalarInverseLocalLogBound}、右辺は \lean{ThetaLift.auxiliaryScalarInverseNormSqLogBound}$(m, t, x_1)$。）
+\end{lemma}
+%% END 4J5E
+
 %% BLOCK id=Y118 kind=interp role=summary topic=gt-aux-height
 %%   lean=sum_auxiliaryScalarInverseLocalLogBound_le_of_splitPrimeProductNorm,regularRatioLogBound,auxiliaryScalarInverseNormSqLogBound,sum_auxiliaryScalarInverseLocalLogBound_le,targetDim_mul_mainAmount_sub_le_of_covolumeLe
 %%   uses=9JKP,P28S basis=lean-proof collated=snap-20261208-1
 \begin{interpretation}[データでの当てはめ：$b_\gamma = 2m^2t\,x_1$]\label{int:C-aux-sum-data}
-定理 C の証明（\ref{sec:thmC-proof} の段 5 の (b)）は、補題~\ref{lem:C-aux-sum} を、$(P_0, P_1) = (p_0, p_1)$（レベルの二つの素数）、$\alpha = \pi_M$、$\mathrm{rk} = rt$、$A_0 = (4f + 3)\,r$、$R = x_1$、データの $m$、$z_{\max} = t$ で使う。このとき $N_{\mathrm{GL}}(\alpha, \mathrm{rk})$ は、定義~\ref{def:C-localexp} の $N_{\mathrm{GL}}$、$\mathrm{rrlog}(p; p_0, p_1, 2^{-p}) = R_p$ で、補題の左辺の各項は、出口の局所の上界 $2m^2t\,R_p$（定理~\ref{thm:C-aux-lean} (3)）である。仮定の二つ、$(4f + 3)\,r \ge 8$ と $(4f + 3)\,r\log N_{\mathrm{GL}} + 2 \le x_1$ は、データの大きさの比べ（private の補題）。Lean では、この当てはめが、補題 \lean{AdmissibleData.sum_auxiliaryScalarInverseLocalLogBound_le}（\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean}）で、定理 C の証明（\lean{AdmissibleData.targetDim_mul_mainAmount_sub_le_of_covolumeLe}）が呼ぶ。だから
+定理 C の証明（\ref{sec:thmC-proof} の段 5 の (b)）は、補題~\ref{lem:C-aux-sum} を、$(P_0, P_1) = (p_0, p_1)$（レベルの二つの素数）、$\alpha = \pi_M$、$\mathrm{rk} = rt$、$A_0 = (4f + 3)\,r$、$R = x_1$、データの $m$、$z_{\max} = t$ で使う。このとき $N_{\mathrm{GL}}(\alpha, \mathrm{rk})$ は、定義~\ref{def:C-localexp} の $N_{\mathrm{GL}}$、$\mathrm{rrlog}(p; p_0, p_1, 2^{-p}) = R_p$ で、補題の左辺の各項は、出口の局所の上界 $2m^2t\,R_p$（定理~\ref{thm:C-aux-lean} (3)）である。仮定の二つ、$(4f + 3)\,r \ge 8$ と $(4f + 3)\,r\log N_{\mathrm{GL}} + 2 \le x_1$ は、データの大きさの比べ（private の補題）。Lean では、この当てはめが、補題~\ref{lem:C-aux-sum-data}（\lean{AdmissibleData.sum_auxiliaryScalarInverseLocalLogBound_le}）で、定理 C の証明（\lean{AdmissibleData.targetDim_mul_mainAmount_sub_le_of_covolumeLe}）が呼ぶ。だから
 \[
   \sum_{p \in U}2\,m^2\,t\,R_p \;\le\; 2\,m^2\,t\,x_1 \;=\; b_\gamma .
 \]
@@ -17567,7 +17608,7 @@ $c_1$ & $\mathrm{Re}\,G_1(1) = -1 - C$（$= c_{d,1}$） & \ref{def:quantities} &
 \item $\lambda$：目標への写像のスケール（定義~\ref{def:maps}）。添字の付いた $\lambda_{d,q}$ は重み（定義~\ref{def:lambda}）、$\lambda_p$ は良いひねりの局所の損（定義~\ref{def:C-localexp}）、$\lambda_X$ は \ref{part:B} の数。\ref{part:A} の補題の中では、$\lambda_1$、$\lambda_2$ を行の長さ、$\lambda$ を図形にも使う（その補題の中だけ）。持ち上げの写像は $\mathrm{lf}$、点の移動は $r_i$、$r_{s,t}$。
 \item $c_p$：補うベクトルの分母の指数（仮定 (H6)。当てはめでは $c_p\log p = 2m^2t\,R_p$）だけ。良いひねりの予算は $\mathrm{bud}_p$。$C$：チョウラ・セルバーグの定数だけ（極の型の増え方は $C_{\mathcal{E}}$、係数の和の対数は $\varkappa$）。
 \item $e$：族の指数 $e_p$、行列式の冪 $e_j(\tau)$、指数 $e \in I_p$、冪等元 $e_0$、基底 $e_i$（添字の形で別。$e_j(\tau)$ は Lean の変数 \texttt{e} に合わせた）。
-\item $\varepsilon$：長さの上界の誤差、精度の指数（$x^{-1/2+\varepsilon}$）、符号 $\varepsilon_j(\mathsf{n})$。$\delta$：指数の誤差 $\mathrm{dim}\,I_0$、片側の評価の証明の中の余り $\delta = \min(1/200, \varepsilon/7)$（\ref{sec:main-to-rh}、\ref{sec:main-to-rh-proofs}）、$d$ の選び方の節の $\delta$（その節の中だけ）。芯の補題~\ref{lem:MI-core} の指数の和の上界は $\delta'$。相対的なずれは、文字を置かず $\mathrm{rem}/(f\,a)$ と書く（\ref{sec:MI-m-deeper}）。
+\item $\varepsilon$：長さの上界の誤差、精度の指数（$x^{-1/2+\varepsilon}$）、符号 $\varepsilon_j(\mathsf{n})$。別の字形の $\epsilon$ は、$L$ 値の比 $\mathrm{rat}(\nu, z; \psi, \epsilon)$ の符号（$\epsilon \in \{\pm1\}$、指数 $\psi^{\epsilon}$。定義~\ref{def:C-lratio}。下の比の添字では $\epsilon \in \{\ast, \pm1\}$）。損の上界の $\epsilon_p$（$m$ か $1$。補題~\ref{lem:Ab-kind-bounds}）は、添字の形で別。表と補題の中の $\epsilon$（ほぼ等長の誤差、真偽の値、剰余の群の付け替えなど）は、その場かぎり。$\delta$：指数の誤差 $\mathrm{dim}\,I_0$、片側の評価の証明の中の余り $\delta = \min(1/200, \varepsilon/7)$（\ref{sec:main-to-rh}、\ref{sec:main-to-rh-proofs}）、$d$ の選び方の節の $\delta$（その節の中だけ）。芯の補題~\ref{lem:MI-core} の指数の和の上界は $\delta'$。相対的なずれは、文字を置かず $\mathrm{rem}/(f\,a)$ と書く（\ref{sec:MI-m-deeper}）。
 \item $A$：格子の定理の和の上界 $A$（芯の補題では $\alpha$）、$A_\infty$、印の尺度 $A_{\mathfrak{l}}$、\ref{part:C} と \ref{part:aux} の定数 $A_j$ など（その節の中で断る）。
 \item $Z$：体積 $Z(\psi)$、$Z_j(\psi)$、補う集合 $Z^{\mathrm{aux}}$。定義~\ref{def:quantities} (4) の中の $Z(s) = (s - 1)\zeta(s)$ は、その式の中だけ。
 \item $Q$：比 $\#\Phi_a/\#\Phi_b$。ひねりの導手の素点の集合は $\mathfrak{Q}$。\ref{part:twists} の有限体の位数 $Q = q^{r/3}$ と、\ref{part:seesaw} の一般の補題の集合 $Q_i$ は、その場かぎり。
