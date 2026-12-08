@@ -4133,11 +4133,11 @@ $\mathrm{Gain}$、$\widehat{\mathrm{Gain}}$ & --- & --- & 利得の和と、整�
 \begin{definition}[誤差の量]\label{def:C-errors}
 \leanhead{\lean{projectionDenominatorLogBudget}、\lean{mainPairInverseRatioLogError}、\lean{ThetaLift.carrierArchLogBound}、\lean{ThetaLift.comparisonFrameArchLogBound}、\lean{ThetaLift.comparisonStageArchLogBound}、\lean{AdmissibleData.comparisonGluingScaleLogBound}、\lean{AdmissibleData.comparisonStageArchLogBound}、\lean{AdmissibleData.chainLiftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}、\lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqLogBound}}{MainProof/Data/CriticalPairs.lean:277、MainProof/Data/CriticalPairs.lean:298、KeyTheorems/ChainVolume/ComparisonOperators/ArchimedeanLogBounds.lean:18、KeyTheorems/ChainVolume/ComparisonOperators/OperatorHeight.lean:44、KeyTheorems/ChainVolume/ComparisonOperators/OperatorHeight.lean:49、MainProof/LowerBound/NormalizedChainVolume/ComparisonOperatorFamily.lean:259、MainProof/LowerBound/NormalizedChainVolume/ComparisonOperatorFamily.lean:292、MainProof/MainInequality/TotalRemainderOfShortFamily.lean:103、MainProof/Data/CriticalPairs.lean:439、KeyTheorems/ChainVolume/LogBounds.lean:21、KeyTheorems/ChainVolume/LogBounds.lean:26}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{比較作用素の、一段の指数（一般の形）。}実数 $S$、$T$、$\mathrm{fr}$ について $\mathrm{st}(S, T, \mathrm{fr}) = S + T + \tfrac12 S + \mathrm{fr}$。自然数 $f'$、$m'$、$t'$、$\Delta'$ と実数 $h$ について $\mathrm{car}(f', m', h) = f'm'h(\log h)^2$、$\mathrm{fr}(f', t', \Delta') = N'(t' + 1) + 6N'^2$（$N' = f't'^2\Delta'$）。
-\item \textbf{データでの値。}$1 \le j \le m$ について（$\Delta$ は隙間）
+\item \textbf{比較作用素の、一段の指数（一般の形）。}一般の関数は、サンセリフの字で書く（データでの値は、(2) の立体の字）。実数 $\xi_1$、$\xi_2$、$\xi_3$ について $\mathsf{st}(\xi_1, \xi_2, \xi_3) = \xi_1 + \xi_2 + \tfrac12\xi_1 + \xi_3$。自然数 $f'$、$m'$、$t'$、$\Delta'$ と実数 $\xi$ について $\mathsf{car}(f', m', \xi) = f'm'\xi(\log\xi)^2$、$\mathsf{fr}(f', t', \Delta') = N'(t' + 1) + 6N'^2$（$N' = f't'^2\Delta'$）。
+\item \textbf{データでの値。}$1 \le j \le m$ について（$\Delta$ は間隔。定義~\ref{def:gap-weights}）
 \begin{align*}
-  \mathrm{car} &= \mathrm{car}(f, m, b) = fmb(\log b)^2,\qquad \mathrm{frame} = \mathrm{fr}(f, t, \Delta), \\
-  \lambda_j &= \mathrm{st}(\mathrm{gl}_j, \mathrm{car}, \mathrm{frame}) = \mathrm{gl}_j + \mathrm{car} + \tfrac12\mathrm{gl}_j + \mathrm{frame} .
+  \mathrm{car} &= \mathsf{car}(f, m, b) = fmb(\log b)^2,\qquad \mathrm{frame} = \mathsf{fr}(f, t, \Delta), \\
+  \lambda_j &= \mathsf{st}(\mathrm{gl}_j, \mathrm{car}, \mathrm{frame}) = \mathrm{gl}_j + \mathrm{car} + \tfrac12\mathrm{gl}_j + \mathrm{frame} .
 \end{align*}
 $\mathrm{gl}_j$ は、段 $j$ の貼り合わせの尺度の、二乗の対数の上界（\lean{AdmissibleData.comparisonGluingScaleLogBound}。一般の \lean{Exchange.gluingScaleLogBound} に、データの数を入れたもの）。
 \item \textbf{誤差の量}：
@@ -4584,7 +4584,7 @@ $\gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$ と $e \in \mathbb{Z}$ があって
 \begin{interpretation}[データでの、曲がり角の比と補助の形式]\label{int:C-aux-data}
 （定義~\ref{def:C-aux} を、データで使う形。下の (1)(2) を一つにした宣言は、いまの Lean に無い。入れ方は、定理~\ref{thm:C-aux-formula}、\ref{thm:C-aux-lean} の主張の中に在る。）
 \begin{enumerate}[label=(\arabic*),nosep]
-\item 曲がり角の比は、$\chi_0$、$\chi$ をデータの二つの指標（\lean{AdmissibleData.chiZero}、\lean{AdmissibleData.chiM}）、$g = \Delta$（隙間。\lean{AdmissibleData.TowerRanks.gap}）、$\mathcal{M}$ を選んだ素点の集合、$z_{\max} = t$ として使う。$0 \le i, j < m$ の $m^2$ 個を使う。$\chi_j'$ は、$j$ 本目の持ち上げの、ひねらない指標である。
+\item 曲がり角の比は、$\chi_0$、$\chi$ をデータの二つの指標（\lean{AdmissibleData.chiZero}、\lean{AdmissibleData.chiM}）、$g = \Delta$（間隔。\lean{AdmissibleData.TowerRanks.gap}）、$\mathcal{M}$ を選んだ素点の集合、$z_{\max} = t$ として使う。$0 \le i, j < m$ の $m^2$ 個を使う。$\chi_j'$ は、$j$ 本目の持ち上げの、ひねらない指標である。
 \item 補助の形式は、$O = \mathrm{Tw}^{(m)}$、$\mathsf{U} = \mathcal{T}$、$T_\vartheta = \Theta_\vartheta$（\lean{AdmissibleData.Θ}）、基点のひねり $\vartheta_0 = 1$（自明なひねり）、$\mathfrak{A} = \{(\iota, \vartheta) : p \nmid q_\vartheta\}$、$B(\sigma) = e^{b_{\mathrm{aux}}}$（$b_{\mathrm{aux}}$ は定義~\ref{def:C-errors}）として使う。$z \in \mathcal{T}$ が補助の形式であるとは：$p \nmid q_\vartheta$ のすべての $\iota$、$\vartheta$ で $\gamma(\vartheta)\,\Theta_\vartheta(z)$ が $\iota$ で整、かつ、すべての $\sigma$ で $\|\Theta_1z\|_\sigma^2 \le e^{b_{\mathrm{aux}}}$。
 \end{enumerate}
 \end{interpretation}
@@ -4664,7 +4664,7 @@ $N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位
   \eta_p &= t\,v_p(h_{\mathrm{odd}}) + \Bigl(8ft + 2 + (4t + 1)\bigl(\tfrac{\Delta}{2}\bigr)^{22} + \tfrac{\Delta}{2}\Bigr)v_p(N_{\mathrm{GL}}), \\
   \mathrm{bud}_p &= \lambda_p + \mathrm{sel}_p + 2t\cdot\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})
 \end{align*}
-（$\mathrm{crys}_p = \mathrm{crys}(\Delta/2, b, p)$、$\Delta/2$ は、半分の隙間）。素数ごとの、三つの上界（対数の単位）を
+（$\mathrm{crys}_p = \mathrm{crys}(\Delta/2, b, p)$、$\Delta/2$ は、間隔の半分）。素数ごとの、三つの上界（対数の単位）を
 \[
   R_p = \mathrm{rrlog}(p;\ p_0, p_1, \mathrm{ram}_p) = r_p\log p,\qquad \pi_p = \mathrm{bud}_p\log p,\qquad d_p = \mathrm{pairlog}(p;\ h_1, \mathrm{bud}_p) = \bigl(\mathrm{bud}_p + v_p(h_1)\bigr)\log p
 \]
@@ -8927,7 +8927,7 @@ $y$ の二つは、$\ell$ と $\mathsf{l}_\infty$、$\mathsf{l}_{\mathrm f}$ の
 \end{enumerate}
 一段下の二つの和の上界：
 \begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
-\item \textbf{$F$ の素点ごとの上界の和}（private の補題 \texttt{AdmissibleData.sum\_chainReciprocalLocalLogBound\_le}、\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:260}）。主張は $\sum_{p \in U}\mathrm{chain}_p \le \mathrm{dim}\cdot M_{\mathrm{fin}} + E_{\mathrm{fin}}$（$U$ は素数の有限集合）。一般の定理 \lean{ThetaLift.sum_chainReciprocalLocalLogBound_le_of_level_and_weights} に、データの数（階数 $r$、長さ $t$、半分の隙間、$m$、$k$、レベル $M$ など）と、データの大きさの比べ（\lean{le_of_hasLogBound} から出る private の補題たち）を入れるだけである。有限素点の分だけで、無限素点の上界 $A_\infty$ は、和に入れない（$A_\infty$ は、段 2 の等式で書き直すだけ）。
+\item \textbf{$F$ の素点ごとの上界の和}（private の補題 \texttt{AdmissibleData.sum\_chainReciprocalLocalLogBound\_le}、\src{MainProof/MainInequality/TotalRemainderOfShortFamily.lean:260}）。主張は $\sum_{p \in U}\mathrm{chain}_p \le \mathrm{dim}\cdot M_{\mathrm{fin}} + E_{\mathrm{fin}}$（$U$ は素数の有限集合）。一般の定理 \lean{ThetaLift.sum_chainReciprocalLocalLogBound_le_of_level_and_weights} に、データの数（階数 $r$、長さ $t$、間隔の半分、$m$、$k$、レベル $M$ など）と、データの大きさの比べ（\lean{le_of_hasLogBound} から出る private の補題たち）を入れるだけである。有限素点の分だけで、無限素点の上界 $A_\infty$ は、和に入れない（$A_\infty$ は、段 2 の等式で書き直すだけ）。
 \item \textbf{補うベクトルの分母の和}（\lean{AdmissibleData.sum_auxiliaryScalarInverseLocalLogBound_le}、その中身の \lean{ThetaLift.sum_auxiliaryScalarInverseLocalLogBound_le_of_splitPrimeProductNorm}。補題~\ref{lem:C-aux-sum}）。上界を $x_1$ として入れる（その仮定は、データの比べ）。
 \end{enumerate}
 \end{proof}
@@ -16713,7 +16713,7 @@ $\mathrm{sel} \in [0, \infty]$ とする。$y \in \mathcal{A}(V)$ が、$\mathca
 %%   basis=lean-statement collated=snap-20261207-6
 \begin{theorem}[分母の上界、出口の形]\label{thm:C-ribetexit}
 \leanhead{\lean{GoodTwists.Selmer.denominatorLe_of_lift_generators}}{KeyTheorems/GoodTwists/RegularFamily/DenominatorForLifts.lean:609}
-$E$ を、$1$ の $5040$ 乗根を含む CM 体（ヴェイユのデータつき）で、無限素点の数を $f_E$ とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、レベル（二つの素数 $P_0$、$P_1$ と選んだ素点。\lean{GoodTwists.Selmer.LiftLevel}）、階数の上界 $\bar{r}, \bar{t}, \bar{m}, \bar{k}$（\lean{GoodTwists.Selmer.LiftRankBounds}）、隙間の半分 $\bar{h}$ を持つ重さの予定（\lean{GoodTwists.Selmer.LiftWeightSchedule}）、跳びの窓（その上の端の数 $\bar{b}$。\lean{GoodTwists.Selmer.LiftJumpWindows}）、馴分岐の指標の族 $\omega$、自然数 $\bar{N}$、$\vartheta \in \mathrm{Tw}^{(1)}$、$\mathrm{ram}, \mathrm{sel} \in [0, \infty]$、$O$、$e_0$、$\mathcal{Z}$、$r'$、$t'$ を定理~\ref{thm:C-ribet} のとおり、$\beta \ge 0$ とする。次を仮定する。
+$E$ を、$1$ の $5040$ 乗根を含む CM 体（ヴェイユのデータつき）で、無限素点の数を $f_E$ とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、レベル（二つの素数 $P_0$、$P_1$ と選んだ素点。\lean{GoodTwists.Selmer.LiftLevel}）、階数の上界 $\bar{r}, \bar{t}, \bar{m}, \bar{k}$（\lean{GoodTwists.Selmer.LiftRankBounds}）、間隔の半分 $\bar{h}$ を持つ重さの予定（\lean{GoodTwists.Selmer.LiftWeightSchedule}）、跳びの窓（その上の端の数 $\bar{b}$。\lean{GoodTwists.Selmer.LiftJumpWindows}）、馴分岐の指標の族 $\omega$、自然数 $\bar{N}$、$\vartheta \in \mathrm{Tw}^{(1)}$、$\mathrm{ram}, \mathrm{sel} \in [0, \infty]$、$O$、$e_0$、$\mathcal{Z}$、$r'$、$t'$ を定理~\ref{thm:C-ribet} のとおり、$\beta \ge 0$ とする。次を仮定する。
 \begin{enumerate}[label=(\alph*),nosep]
 \item （レベルとひねり）レベルが、$\omega$、$\bar{N}$ について射影のレベル（\lean{GoodTwists.Selmer.LiftLevel.HasProjectionLevel}）。悪い素点の有限集合 $\mathrm{Bad}$ が、$p$ の上の素点とレベルの上の素点を含む。$\vartheta$ が $\mathrm{Bad}$ について補助的で分岐が $\mathrm{ram}$ 以下（\lean{GoodTwists.Selmer.IsAuxTwist}）。$\mathrm{sel} < \infty$。
 \item （重さと跳び）窓の端が重さの予定に合う。文字の読み取りの条件（Lean の仮定 \texttt{h\_letters}）。
