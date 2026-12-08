@@ -5350,7 +5350,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 % 章（左：無限素点の側と、本数）
 \node[key] (Aa) at (17,2) {\textbf{\ref{part:A} 章　定理 A(a)}\\ 長さ：シーソー、\\ jet の大きさ\\[1pt]
   $\bigstar$ 超過の残り（②）\\ $\quad\le 32fa\log b$};
-\node[key] (B) at (17,-27) {\textbf{\ref{part:B} 章　定理 B}\\ $n \ge (1 - 4/b^2)\,\mathrm{dim}$（(iii) を補題~\ref{lem:B-deficit} で丸めて）\\
+\node[key] (B) at (17,-27) {\textbf{\ref{part:B} 章　定理 B}\\ $n \ge (1 - 4/b^2)\,\mathrm{dim}$\\ $\quad$（(iii) を、補題~\ref{lem:B-deficit} で）\\
   $\#\mathfrak{t}\cdot\dim\mathcal{A}_X$\\ $\quad\le \tfrac52\bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\bigr)\,\mathrm{dim}$\\[1pt]
   ポアンカレ写像の誤差\\ $\quad 3b^{-20} + 2(b^{-4} + 3b^{-20})$\\
   $\bigstar$ $p_N$ の窓、\\ $\quad 512000\,n_{\mathrm{fr}}^9 \le k$};
@@ -10638,9 +10638,9 @@ $\mathrm{kept}(h) = \Delta/2 - (t + 1)/2$（$h = k + j(t + 1)$）、$\mathrm{kep
 %%   basis=lean-statement collated=snap-20261207-6
 \begin{definition}[ヤング図形の大きさ]\label{def:diagramsize}
 \leanhead{\lean{ThetaLift.rowSizeSumAt}、\lean{MatrixAlgebra.diagramWeight}}{AutomorphicTheory/ThetaLift/Kernels/RowCosts.lean:32、Foundations/LinearAlgebra/General/LinearAlgebra/WeightsAndPolynomials.lean:83}
-$\Phi$ を有限集合、$n, n' \in \mathbb{N}$、$\kappa : \Phi \times \mathbb{N} \to \mathbb{N}$（$\kappa_\tau(h')$ は、$\tau$ での高さ $h'$ の列の本数）、$c : \mathbb{N} \to \mathbb{R}$（一行の値段）とする。$\ell_{\tau,i}(n')$ を、階数 $n'$ で読んだ第 $i$ 行の長さ（定義~\ref{def:jetmatrix} (1)。$\tau \in \Phi$、$i \in \mathbb{N}$）として
+$\Phi$ を有限集合、$n, n' \in \mathbb{N}$、$\kappa : \Phi \times \mathbb{N} \to \mathbb{N}$（$\kappa_\tau(h')$ は、$\tau$ での高さ $h'$ の列の本数）、$\mathsf{v} : \mathbb{N} \to \mathbb{R}$（一行の値段。Lean の引数の名前は \texttt{c}）とする。$\ell_{\tau,i}(n')$ を、階数 $n'$ で読んだ第 $i$ 行の長さ（定義~\ref{def:jetmatrix} (1)。$\tau \in \Phi$、$i \in \mathbb{N}$）として
 \[
-  \mathrm{RS}(n, n'; \kappa, c) \;=\; \sum_{\tau \in \Phi}\ \sum_{i < n}c\bigl(\ell_{\tau,i}(n')\bigr)
+  \mathrm{RS}(n, n'; \kappa, \mathsf{v}) \;=\; \sum_{\tau \in \Phi}\ \sum_{i < n}\mathsf{v}\bigl(\ell_{\tau,i}(n')\bigr)
 \]
 と置く。
 \end{definition}
@@ -11029,10 +11029,10 @@ $fa(\log b)^3$ は誤差の単位 $u$（\lean{errorUnit}。定義~\ref{def:quant
 \begin{lemma}[主な量の間の関係（数の計算）]\label{lem:numbers}
 \leanhead{\lean{ThetaFunction.directionAmount_sub_remainder_add_two_mul_sum_gain_eq}、\lean{ThetaFunction.mul_jetSize_sub_logMean_sub_logLevel_le}}{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:174、AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean:282}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $\Phi$ を（乗法つきの）有限集合、$A \subset \Phi$、$a, m, k \in \mathbb{N}$、$\mathrm{pl} : \mathbb{Z} \to \Phi$、$w : \Phi \to \mathbb{N}$、$c : \mathbb{N} \to \mathbb{R}$、$\mu \in \mathbb{R}$、$x_1 \in \mathbb{R}$ とし、$0 < x_1$、$\lceil x_1\rceil \le a$、$a/x_1 \le w(\tau) \le a$（$\forall\,\tau \in \Phi$）を仮定する。$s_{\mathrm{fin}}$、$\mathcal{P}_{\mathrm{ns}}$、$\mathrm{gain}_p$ を、定義~\ref{def:quantities} (2)、定義~\ref{def:primenumbers} の式を、この $(a, m, k, A, \mathrm{pl}, w, x_1)$ で作ったもの（$\Phi_a$ の代わりに $A$）とする。このとき
+\item $\Phi$ を（乗法つきの）有限集合、$A \subset \Phi$、$a, m, k \in \mathbb{N}$、$\mathrm{pl} : \mathbb{Z} \to \Phi$、$w : \Phi \to \mathbb{N}$、$\mathsf{v} : \mathbb{N} \to \mathbb{R}$、$\mu \in \mathbb{R}$、$x_1 \in \mathbb{R}$ とし、$0 < x_1$、$\lceil x_1\rceil \le a$、$a/x_1 \le w(\tau) \le a$（$\forall\,\tau \in \Phi$）を仮定する。$s_{\mathrm{fin}}$、$\mathcal{P}_{\mathrm{ns}}$、$\mathrm{gain}_p$ を、定義~\ref{def:quantities} (2)、定義~\ref{def:primenumbers} の式を、この $(a, m, k, A, \mathrm{pl}, w, x_1)$ で作ったもの（$\Phi_a$ の代わりに $A$）とする。このとき
 \begin{align*}
-  & m\,k\sum_{\tau \in \Phi}\Bigl(c\bigl(w(\tau)\bigr) - s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr)\Bigr) - m\sum_{\tau \in A}\bigl(s_{\mathrm{fin}}(a, \tau) - \mu\bigr) + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
-  &\qquad=\; m\cdot\#A\cdot\mu + m\,k\sum_{\tau \in \Phi}c\bigl(w(\tau)\bigr) .
+  & m\,k\sum_{\tau \in \Phi}\Bigl(\mathsf{v}\bigl(w(\tau)\bigr) - s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr)\Bigr) - m\sum_{\tau \in A}\bigl(s_{\mathrm{fin}}(a, \tau) - \mu\bigr) + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
+  &\qquad=\; m\cdot\#A\cdot\mu + m\,k\sum_{\tau \in \Phi}\mathsf{v}\bigl(w(\tau)\bigr) .
 \end{align*}
 \item $a, m, N, M \in \mathbb{N}$、$\tilde w : \Phi \to \mathbb{N}$、$\beta \in \mathbb{R}$ とし、$0 < a$、$0 < M$ を仮定する（$\Phi$、$E$、$\Omega$、$c_1$ は、パラメータと塔の段から決まるもの）。$\bar{\omega} = \frac{1}{\#\Phi}\sum_{\tau \in \Phi}\log \tilde w(\tau)$、$G = \log\bigl(M\,\mathrm{rd}_E/2\pi\bigr)$、$s(a) = \log a! + a\log(M/\Omega)$、$s'(a) = a\bigl(\log a - \bar{\omega} + c_1\bigr)$ と置く。$m(\bar{\omega} + G) - \bigl(G + \tfrac{15}{2}\beta\bigr) \le \log N$ なら
 \[
@@ -11045,7 +11045,7 @@ $fa(\log b)^3$ は誤差の単位 $u$（\lean{errorUnit}。定義~\ref{def:quant
 %% BLOCK id=HXDS kind=proof topic=aa-numbers
 %%   lean=directionAmount_sub_remainder_add_two_mul_sum_gain_eq,two_mul_sum_gainAtPrime_mul_log,primeSum_eq_sum_localPrimeSum,directionAmount,gainAtPrime,mul_jetSize_sub_logMean_sub_logLevel_le,jetSize_sub_logMean_le,re_logDerivMean_one,logLevelMin uses=BDYX,P9RX,X8KW basis=lean-proof collated=snap-20261208-1
 \begin{proof}[補題~\ref{lem:numbers} の証明の概略（Lean の本文を読んだ。素数ごとへの分解と、スターリングの評価は、主張だけ）]
-\textbf{(1)} 左辺の第一項は、定義（\lean{ClassField.directionAmount}）で $m\,k\sum_{\tau}\bigl(c(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ と書いたもの。
+\textbf{(1)} 左辺の第一項は、定義（\lean{ClassField.directionAmount}）で $m\,k\sum_{\tau}\bigl(\mathsf{v}(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ と書いたもの。
 \begin{enumerate}[label=段 \arabic*.,leftmargin=*,nosep]
 \item （利得の和を、$s_{\mathrm{fin}}$ で書く。\lean{ThetaFunction.two_mul_sum_gainAtPrime_mul_log}）
 \[
@@ -11054,9 +11054,9 @@ $fa(\log b)^3$ は誤差の単位 $u$（\lean{errorUnit}。定義~\ref{def:quant
 その証明は三つの書き換え：(i) $\lceil x_1\rceil$ より小さい素数のうち、$\mathcal{P}_{\mathrm{ns}}$ に入らないもの（分解する素数）では $I_p = \emptyset$ なので $\mathrm{gain}_p = 0$。和を $\{p < \lceil x_1\rceil\}$ に広げてよい。(ii) $s_{\mathrm{fin}}(y, \tau) = \sum_{p < \lceil x_1\rceil}2\,s_p(y, \tau)\log p$（$y \le a$。主張だけ。補題~\ref{lem:primesum-local}。仮定 $a/x_1 \le w(\tau) \le a$ を使う）を、$y = a$（$\tau \in A$）と $y = w(\tau)$ に使い、$\tau$ と $p$ の和を入れ替える。(iii) $\mathrm{gain}_p$ の定義（定義~\ref{def:primenumbers} (2) の式）で、$p$ ごとに一致する。
 \item （代入して整理）段 1 を左辺の第三項に入れると、$s_{\mathrm{fin}}$ の項が打ち消す：
 \begin{align*}
-  & m\,k\sum_{\tau}c(w(\tau)) - m\,k\sum_{\tau}s_{\mathrm{fin}}(w(\tau), \tau) - m\sum_{\tau \in A}s_{\mathrm{fin}}(a, \tau) + m\cdot\#A\cdot\mu \\
+  & m\,k\sum_{\tau}\mathsf{v}(w(\tau)) - m\,k\sum_{\tau}s_{\mathrm{fin}}(w(\tau), \tau) - m\sum_{\tau \in A}s_{\mathrm{fin}}(a, \tau) + m\cdot\#A\cdot\mu \\
   &\qquad + m\sum_{\tau \in A}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_{\tau}s_{\mathrm{fin}}(w(\tau), \tau)
-  \;=\; m\cdot\#A\cdot\mu + m\,k\sum_{\tau}c(w(\tau)) .
+  \;=\; m\cdot\#A\cdot\mu + m\,k\sum_{\tau}\mathsf{v}(w(\tau)) .
 \end{align*}
 （Lean は \texttt{ring}。）
 \end{enumerate}
