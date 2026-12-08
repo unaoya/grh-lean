@@ -3090,7 +3090,7 @@ $\mathsf{S}$、$\mathsf{T}$ をエルミート空間で、$2\cdot\mathrm{rk}\,\m
 %%   lean=petersson_lift_eq_integral,petersson_formLift_eq_rallisSeries,inner_goodLift_goodLift,hasSum_cosetTerm_principalRallisOperator
 %%   uses=X41Z basis=lean-statement collated=snap-20261207-7
 \begin{remark}
-既知の結果（Lean の注釈による：S. Rallis, LNM 1245 (1987)、J.-S. Li, Crelle 428 (1992)。単射性は Rallis, Compositio 52 (1984)）。Lean では、積分の形 \lean{ThetaLift.SiegelWeil.IsSharp.petersson_lift_eq_integral}（同じファイルの :276。$\langle\Theta y', \Theta y\rangle$ が、$U(S)$ の実の点の上の積分に等しい）から出す。\ref{part:C} で使う所（主張だけ。依存は追っていない）：段ごとのラリスの式（定理~\ref{thm:C-general-exit} (b)。データでは \lean{AdmissibleData.inner_goodLift_goodLift}、\src{MainProof/LowerBound/NormalizedChainVolume/GoodLiftStages.lean:218}）、最初の矢のラリスの和（(a)。\lean{AdmissibleData.hasSum_cosetTerm_principalRallisOperator}、同じファイルの :166）、階数 $1$ の持ち上げのノルム（段 (5)。\lean{ThetaLift.LValueData.inner_thetaLift_constForm_self}）。
+既知の結果（Lean の注釈による：S. Rallis, LNM 1245 (1987)、J.-S. Li, Crelle 428 (1992)。単射性は Rallis, Compositio 52 (1984)）。Lean では、積分の形 \lean{ThetaLift.SiegelWeil.IsSharp.petersson_lift_eq_integral}（同じファイルの :276。$\langle\Theta y', \Theta y\rangle$ が、$U(S)$ の実の点の上の積分に等しい）から出す。\ref{part:C} で使う所（主張だけ。依存は追っていない）：段ごとのラリスの式（補題~\ref{lem:C-F-eq} の仮定 (b)。データでは \lean{AdmissibleData.inner_goodLift_goodLift}、\src{MainProof/LowerBound/NormalizedChainVolume/GoodLiftStages.lean:218}）、最初の矢のラリスの和（同じ補題の仮定 (a)。\lean{AdmissibleData.hasSum_cosetTerm_principalRallisOperator}、同じファイルの :166）、階数 $1$ の持ち上げのノルム（段 (5)。\lean{ThetaLift.LValueData.inner_thetaLift_constForm_self}）。
 \end{remark}
 %% END FUHE
 
@@ -4857,7 +4857,7 @@ $\mathrm{dim} \ne 0$ とする。$\xi = (\xi_\iota)_\iota$ を、$\mathrm{Tw}^{(
 %%   lean=AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,targetDim_mul_mainAmount_sub_le_of_covolumeLe
 %%   uses=3GFM,EYAJ,MQWU,6J4G basis=lean-statement collated=snap-20261208-1
 \begin{interpretation}[仮定 (H1)〜(H3) との対応]\label{int:F-exit}
-結論の (i)(ii) が (H1)、(iii) が (H2)（$\mathrm{Err} = A_\infty + \mathrm{dim}\cdot\mathrm{main}$ と置く）、(iv) が (H3)（$\mathrm{Err}_p\log p = \mathrm{chain}_p$）である（当てはめの表、\ref{sec:MI-product}）。仮定ごとの公開の宣言は無く、この一つの定理が、三つをまとめて与える。定理~\ref{thm:F-exit} は、三つのデータの補題（補題~\ref{lem:C-F-eq}、\ref{lem:C-F-one}、\ref{lem:C-F-fin}）で示す。その入力は、一般の出口（定理~\ref{thm:C-general-exit}。Lean では \texttt{Unused} の宣言）の仮定の形である（解釈~\ref{int:C-general-exit-data}）。仮定 (1)(2) を満たす族 $\xi$ は、良いひねりの定理~\ref{thm:C-goodtwists}（(1)(2) を一つの存在の結論として与える）から、$\iota$ ごとに一つ選んで作る。定理 C（\lean{AdmissibleData.targetDim_mul_mainAmount_sub_le_of_covolumeLe}）は、\textbf{同じ族 $\xi$ を、(H6) の補助の形式の定理~\ref{thm:C-aux-lean} にも渡す}（そこで使うのは、(1) の比の条件だけ）。二つの上界が、格子の定理の入口で、どう和にされるかは、解釈~\ref{int:MI-F-sum}。証明は \ref{part:C}。
+結論の (i)(ii) が (H1)、(iii) が (H2)（$\mathrm{Err} = A_\infty + \mathrm{dim}\cdot\mathrm{main}$ と置く）、(iv) が (H3)（$\mathrm{Err}_p\log p = \mathrm{chain}_p$）である（当てはめの表、\ref{sec:MI-product}）。仮定ごとの公開の宣言は無く、この一つの定理が、三つをまとめて与える。定理~\ref{thm:F-exit} は、三つのデータの補題（補題~\ref{lem:C-F-eq}、\ref{lem:C-F-one}、\ref{lem:C-F-fin}）で示す。その入力は、三つの補題の仮定の形である（\ref{thm:C-general-exit}、解釈~\ref{int:C-general-exit-data}）。仮定 (1)(2) を満たす族 $\xi$ は、良いひねりの定理~\ref{thm:C-goodtwists}（(1)(2) を一つの存在の結論として与える）から、$\iota$ ごとに一つ選んで作る。定理 C（\lean{AdmissibleData.targetDim_mul_mainAmount_sub_le_of_covolumeLe}）は、\textbf{同じ族 $\xi$ を、(H6) の補助の形式の定理~\ref{thm:C-aux-lean} にも渡す}（そこで使うのは、(1) の比の条件だけ）。二つの上界が、格子の定理の入口で、どう和にされるかは、解釈~\ref{int:MI-F-sum}。証明は \ref{part:C}。
 \end{interpretation}
 %% END 59K4
 
@@ -14841,18 +14841,18 @@ $b$ の冪への換算 & $M \le b^{23}$、$p_i \le b^{11}$、$p_N \le b^{60n_{\m
 \section{体積の逆数 $F$}\label{part:C}
 
 %% BLOCK id=81FM kind=link topic=guide
-%%   lean=exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,normalizedTargetChainVolumeReciprocal,normalizedTargetChainVolumeReciprocal_mul_volume_eq,normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le,norm_padic_normalizedTargetChainVolumeReciprocal_le,exists_normalizedChainVolumeReciprocal_of_rallis,mainAmount_nonneg
+%%   lean=exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,normalizedTargetChainVolumeReciprocal,normalizedTargetChainVolumeReciprocal_mul_volume_eq,normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le,norm_padic_normalizedTargetChainVolumeReciprocal_le,mainAmount_nonneg
 %%   uses=3GFM,LQ95 basis=lean-statement collated=snap-20261208-1
 \noindent\textbf{この章で示すこと。}第一部 章~\ref{part:claims} の定理~\ref{thm:F-exit}（体積の逆数 $F$ と、その二つの上界。Lean の \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds}）の証明である。結論の (i)(ii) が仮定 (H1)、(iii) が (H2)、(iv) が (H3) に当たる（解釈~\ref{int:F-exit}）。(H7)（$\mathrm{main} \ge 0$）は、この章ではなく、数論の側の補題 \lean{mainAmount_nonneg} が受け持つ（注の \ref{sec:MI-H7}）。
 
-\noindent\textbf{Lean の証明の形。}データの出口は、$F$ を、存在から選ばず、式で与える：定義~\ref{def:C-F} の式に、データの入力を入れた数 \lean{AdmissibleData.normalizedTargetChainVolumeReciprocal}。結論ごとに、データの補題が一つずつあり、それぞれが、データによらない一般の補題を一つ呼ぶ：(i) 等式（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_mul_volume_eq} → 補題~\ref{lem:C-F-eq}）、(ii)(iii) $F(1) \ne 0$ と無限素点（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le} → 補題~\ref{lem:C-F-one}）、(iv) 有限素点（\lean{AdmissibleData.norm_padic_normalizedTargetChainVolumeReciprocal_le} → 補題~\ref{lem:C-F-fin}）。三つの補題の仮定を一つにまとめた一般の出口 \lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis}（定理~\ref{thm:C-general-exit}）は、Lean では証明に使わない宣言の置き場所（\texttt{Unused}）にあり、データの出口は、これを通らない。この章では、仮定の一覧として、一般の出口を残す。
+\noindent\textbf{Lean の証明の形。}データの出口は、$F$ を、存在から選ばず、式で与える：定義~\ref{def:C-F} の式に、データの入力を入れた数 \lean{AdmissibleData.normalizedTargetChainVolumeReciprocal}。結論ごとに、データの補題が一つずつあり、それぞれが、データによらない一般の補題を一つ呼ぶ：(i) 等式（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_mul_volume_eq} → 補題~\ref{lem:C-F-eq}）、(ii)(iii) $F(1) \ne 0$ と無限素点（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le} → 補題~\ref{lem:C-F-one}）、(iv) 有限素点（\lean{AdmissibleData.norm_padic_normalizedTargetChainVolumeReciprocal_le} → 補題~\ref{lem:C-F-fin}）。三つの一般の補題の仮定と結論は、\ref{thm:C-general-exit} に一覧にした。
 
-\noindent\textbf{節の順。}方針と $F$ の意味（\ref{sec:C-flow}）→ 一般の出口と、比較作用素の族（\ref{sec:C-general}）→ $F$ の作りと、一般の出口の証明（\ref{sec:C-construct}）→ 結論ごとの三つの節（\ref{sec:C-chain}、\ref{sec:C-arch}、\ref{sec:C-fin}）→ 比較作用素の族の存在（\ref{sec:C-comparison}）。結論の節を、出口の結論の順に並べたのは、Lean の証明が、その順に補題を呼ぶからである。使う第一部の定義：ひねりの集合 $\mathrm{Tm}$、$\mathrm{Tw}^{(m)}$（定義~\ref{def:twists}）、上界の式 $A_\infty$、$\mathrm{chain}_p$（定義~\ref{def:F-bounds}）、比の条件（定義~\ref{def:C-smallratios}）、分母の条件（定義~\ref{def:C-denominators-data}）、素数ごとの数（定義~\ref{def:C-localexp}）。データ、空間、写像の記号は、\ref{part:stage} のもの。
+\noindent\textbf{節の順。}方針と $F$ の意味（\ref{sec:C-flow}）→ 逆体積の三つの補題と、比較作用素の族（\ref{sec:C-general}）→ $F$ の作り（\ref{sec:C-construct}）→ 結論ごとの三つの節（\ref{sec:C-chain}、\ref{sec:C-arch}、\ref{sec:C-fin}）→ 比較作用素の族の存在（\ref{sec:C-comparison}）。結論の節を、出口の結論の順に並べたのは、Lean の証明が、その順に補題を呼ぶからである。使う第一部の定義：ひねりの集合 $\mathrm{Tm}$、$\mathrm{Tw}^{(m)}$（定義~\ref{def:twists}）、上界の式 $A_\infty$、$\mathrm{chain}_p$（定義~\ref{def:F-bounds}）、比の条件（定義~\ref{def:C-smallratios}）、分母の条件（定義~\ref{def:C-denominators-data}）、素数ごとの数（定義~\ref{def:C-localexp}）。データ、空間、写像の記号は、\ref{part:stage} のもの。
 %% END 81FM
 
 %% BLOCK id=D20B kind=box topic=certainty
 %%   basis=reading collated=snap-20261208-1
-\noindent\textbf{確かさ（版）。}定理・定義・補題の環境は、いまの Lean（各ブロックのタグの \texttt{collated=} の印。多くは \texttt{snap-20261208-1}）と照らした。データの出口と、その三つの補題、三つの補題が呼ぶ一般の補題、出口の証明が使う三つ（主な組の逆数の、無限素点と有限素点の上界、比較作用素の族の存在）の、証明の概略は、Lean の証明の段を追った。一般の出口（\texttt{Unused}）の証明の概略は、前の版（\texttt{snap-20261207-7}）で読んだもの。鎖の行列式の分解、三角形を通したラリスの積、試験の係数 $c_0$ の上界、ヘッケの値の逆数の $p$ 進の上界も、証明を読んだ。方針の節（\ref{sec:C-flow}）と、各節の地の文の「段 (1)〜(6)」の解説は、人（数学者）とのやり取りで整理した説明を、結論ごとの節に並べ直したもので、Lean の宣言は文の中に引く。
+\noindent\textbf{確かさ（版）。}定理・定義・補題の環境は、いまの Lean（各ブロックのタグの \texttt{collated=} の印。多くは \texttt{snap-20261208-1}）と照らした。データの出口と、その三つの補題、三つの補題が呼ぶ一般の補題、出口の証明が使う三つ（主な組の逆数の、無限素点と有限素点の上界、比較作用素の族の存在）の、証明の概略は、Lean の証明の段を追った。鎖の行列式の分解、\texttt{Unused} の存在の形の定理が三つの補題を呼ぶ所（注意~\ref{rem:C-F-inputs}）、三角形を通したラリスの積、試験の係数 $c_0$ の上界、ヘッケの値の逆数の $p$ 進の上界も、証明を読んだ。方針の節（\ref{sec:C-flow}）と、各節の地の文の「段 (1)〜(6)」の解説は、人（数学者）とのやり取りで整理した説明を、結論ごとの節に並べ直したもので、Lean の宣言は文の中に引く。
 %% END D20B
 
 %% BLOCK id=4RYU kind=prose role=pointer topic=grounds-F-arch,grounds-F-fin
@@ -14970,12 +14970,12 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 \end{interpretation}
 %% END VBWD
 
-\subsection{一般の出口と、比較作用素の族}\label{sec:C-general}
+\subsection{逆体積の三つの補題と、比較作用素の族}\label{sec:C-general}
 
 %% BLOCK id=7G58 kind=table role=pointer topic=cf-chain-det
 %%   lean=IsTriangle,HasSquareModuli,HasRallisFirstArrowSums,HasRallisTerminalLevel,HasAbsUpToNormPower,weightedChain,SquareCommutes,SquareAdjoint,twistFactor,gramFactor,RallisChainGramData
 %%   basis=lean-statement collated=snap-20261208-1
-\paragraph{一般の出口の仮定に出る構造（定義の式）。}鎖のグラムの等式（\ref{sec:C-chain} の段 2）の材料である。四つの構造の欄を、Lean の定義のとおりに式で書く。
+\paragraph{等式の補題の仮定に出る構造（定義の式）。}鎖のグラムの等式（\ref{sec:C-chain} の段 2）の材料である。四つの構造の欄を、Lean の定義のとおりに式で書く。
 \begin{center}\footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
 \toprule
@@ -15038,43 +15038,36 @@ $\mathcal{I}$ を添字の集合、$\mathsf{X}$ を有限次元の複素内積�
 %% BLOCK id=6QC5 kind=remark topic=cf-comparison
 %%   lean=normalizedTargetChainVolumeReciprocal_mul_volume_eq,normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le,norm_padic_normalizedTargetChainVolumeReciprocal_le,IsComparisonOperatorFamily,powTwist,comparisonOperator_pairing_of_period
 %%   uses=YCJA basis=lean-proof collated=snap-20261208-1
-\begin{remark}
+\begin{remark}\label{rem:C-comparison-fields}
 欄ごとの使い手（データの出口の三つの補題の証明を見た。族は、$\vartheta \mapsto \vartheta^{\,j}$ で引き戻してから使う。\lean{ThetaLift.DescentPair.IsComparisonOperatorFamily.powTwist}）：(2) は等式 (i)（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_mul_volume_eq}。補題~\ref{lem:C-F-eq} の仮定）、(1) は $F(1) \ne 0$（補題~\ref{lem:C-F-one} の仮定 $\langle u x, T u x\rangle \ne 0$）、(3) は (ii)(iii) と (iv)、(4) は (iii)、(5) は (iv)（補題~\ref{lem:C-F-fin}）。基準点の値 $v(\vartheta_0) \ne 0$ は、族の欄に無く、族を作る一般の定理の仮定である（\lean{ThetaLift.DescentPair.comparisonOperator_pairing_of_period}。データでは、$v$ が $L$ 値の積で、$L$ 値が $0$ でないことから与える。定理~\ref{thm:C-comparison-exists} の証明の段 6）。
 \end{remark}
 %% END 6QC5
 
-%% BLOCK id=MQWU kind=thm topic=cf-F
-%%   lean=exists_normalizedChainVolumeReciprocal_of_rallis,chainReciprocalArchLogBound,chainReciprocalLocalLogBound,liftReciprocalLocalLogBound,HasInverseRatioBoundAt,ClearsProjectionAt
-%%   uses=7G58,YCJA,UW2E,YP4J,6A1B basis=lean-statement collated=snap-20261208-1
-\begin{theorem}[体積の逆数の、一般の出口]\label{thm:C-general-exit}
-\leanhead{\lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis}、\lean{ThetaLift.chainReciprocalArchLogBound}、\lean{ThetaLift.chainReciprocalLocalLogBound}、\lean{ThetaLift.liftReciprocalLocalLogBound}}{Unused/KeyTheorems/ChainVolume/ChainDeterminants/RallisVolumeExistence.lean:65、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:161、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:175、AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:168}
-$m$、$k$ を偶数、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\mathrm{Tw}^{(m)}$ を、あるレベルの $m$ 重のひねりの集合、$\mathcal{M}$ を $E$ の有限素点の有限集合で、すべての $\vartheta \in \mathrm{Tw}^{(m)}$ で $\mathcal{M} \cap \mathfrak{Q}_\vartheta = \emptyset$ とする。$\mathsf{U}$ を、次元が正の、有限次元の複素内積空間、$\vartheta \in \mathrm{Tw}^{(m)}$ ごとに線形写像 $\Theta_\vartheta : \mathsf{U} \to \mathsf{Z}_\vartheta$（有限次元の内積空間へ）を取る。段 $1 \le j \le m$ ごとに、$\dim\mathsf{X}_j = \dim\mathsf{U}$ の有限次元の内積空間 $\mathsf{X}_j$、$\vartheta$ ごとの降下の対 $O_{\vartheta,j}$（行き先の形式の空間 $\mathsf{V}_{\vartheta,j}$）、単射な線形写像 $u_{\vartheta,j} : \mathsf{X}_j \to \mathsf{V}_{\vartheta,j}$、$T_{\vartheta,j} \in \mathrm{End}_{\mathbb{C}}\mathsf{V}_{\vartheta,j}$、群環の元 $e_{\vartheta,j}$ を取る。さらに、指標の列 $(\chi_i)_{i \in \mathbb{N}}$、段ごとの三つの分岐した臨界の組 $P_{j,s}$（$s \in \{\ast, +1, -1\}$。$P_{j,\ast}$ の下の点が主な組）、主な組の添字 $a$ ごとの関数 $G_{j,a}$（ひねり $\to \mathbb{C}$）、実数 $\lambda$、$\alpha_{j,a}$、$\alpha$ を取る。次を仮定する。
-\begin{enumerate}[label=(\alph*),nosep]
-\item（鎖のグラムの等式の材料。\ref{sec:C-general} の初めの表の四つの構造）重みつきの三角形が \lean{MatrixAlgebra.Exchange.IsTriangle} と、比 $\mathrm{rat}_{ik}$（定義~\ref{def:C-liftdet-general}。$\mathcal{M}$、$z_{\max}$ で）についての \lean{MatrixAlgebra.Exchange.HasSquareModuli} を満たし、最初の矢のラリスの和（ラリスの級数の作用素 $\mathcal{R}_{\vartheta,i} \in \mathrm{End}\,\mathsf{U}$ について）と、終わりのレベルの条件が成り立ち、$\langle\Theta_\vartheta x, \Theta_\vartheta y\rangle$ が、レベルの指数と定数の積に、重みつきの鎖の像の内積を掛けたものに等しい（$\forall\,\vartheta, x, y$）。
-\item（段ごとのラリスの式）数 $a_i \in \mathbb{C}$ と $\mathcal{R}'_{\vartheta,i} \in \mathrm{End}\,\mathsf{X}_{i+1}$ があって、$\langle u_{\vartheta,i+1}x, u_{\vartheta,i+1}y\rangle = a_i\,\kappa(O_{\vartheta})\,\langle x, \mathcal{R}'_{\vartheta,i}\,y\rangle$（$\kappa(O_\vartheta)$ はひねりの因子）、$\det\mathcal{R}'_{\vartheta,i} = \det\mathcal{R}_{\vartheta,i}$（$0 \le i < m$）。段の差 $1 \le n \le m$ ごとの分岐した臨界の組 $P'_n$ の指標は $\chi_{i+n}/\chi_i$（$\forall\,i$）、点は $z_{\max}$。
-\item（比較作用素）各 $j$ で、$\vartheta \mapsto (O_{\vartheta,j}, u_{\vartheta,j}, T_{\vartheta,j})$ は、基点 $1$、$v_j(\vartheta) = \prod_{s}L_\ast^{\mathcal{M} \cup \mathfrak{Q}_\vartheta}\bigl((\nu_{j,s}\vartheta^{\,j\bar{s}})^{-1}, z_{j,s}\bigr)$（$(\nu_{j,s}, z_{j,s}) = P_{j,s}$、$\bar s$ は $s$ の符号で $\bar\ast = 1$。$L_\ast^{\mathcal{N}}(\nu, z) = \prod_{w \in \mathcal{N}}q_w^{\,z^2}\prod_{z'=1}^{z}|L^{\mathcal{N}}(z', \nu)|^2$。\lean{Exchange.lValueProd}）、$e_{\vartheta,j}$、$\lambda$、$\mathfrak{A} = \{(\vartheta, p) : p \nmid q_\vartheta\}$ についての比較作用素の族（定義~\ref{def:C-comparison-family}）。$e_{1,j}$ は中心的なべき等元で、$u_{1,j}$ の像は、$e_{1,j}$ の像の中の、ヘッケ多項式を持つ形式で張られる。
-\item（主な組）すべての $j$、$a$、$\vartheta$ で $G_{j,a}(\vartheta^{\,j})\cdot\mathrm{rat}(P_{j,\ast,a}; \vartheta^{\,j}) = G_{j,a}(1)$（$P_{j,\ast,a}$ は $P_{j,\ast}$ の $a$ 番目の下の点）。$G_{j,a}(1) \ne 0$、$|\sigma(G_{j,a}(1))| \le e^{\alpha_{j,a}}$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）、$2\sum_a\alpha_{j,a} \le \alpha$。
-\item（良いひねり）素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ ごとに、$\xi_\iota \in \mathrm{Tw}^{(m)}$ と実数 $R_{\ast,\iota}$、$\beta_\iota$、$\beta'_\iota$、$\mathrm{ps}_\iota$ を取る。$\xi_\iota$ は $\iota$ で比が $R_{\ast,\iota}$ 以下（定義~\ref{def:C-smallratios}。$\mathcal{M}$、$z_{\max}$、$w_{\max}$ について）。すべての $j$ で、$u_{\xi_\iota,j}$ の像の上に、$\iota$ で射影の分母を $\beta_\iota$ で払う作用素がある（定義~\ref{def:C-denominators} (1)。$O_{\xi_\iota,j}$、$e_{\xi_\iota,j}$ について）。$|\iota(G_{j,a}(\xi_\iota^{\,j}))|_p \le \exp(\beta'_\iota + 2R_{\ast,\iota} + 2\,\mathrm{ps}_\iota)$（$\forall\,j, a$）。
-\end{enumerate}
-このとき、$F : \mathrm{Tw}^{(m)} \to \mathbb{C}$ があって
-\begin{enumerate}[label=(\roman*),nosep]
-\item $F(\vartheta)\,|\det\Theta_\vartheta|^2 = F(1)\,|\det\Theta_1|^2$（$\forall\,\vartheta \in \mathrm{Tw}^{(m)}$。$|\det f|^2 = \det(f^*f)$）、
-\item $F(1) \ne 0$、
-\item $|\sigma(F(1))| \le \exp\bigl(m\cdot\dim\mathsf{U}\cdot(\lambda + \alpha)\bigr)$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$）、
-\item すべての $\iota$ で、$p \nmid q_{\xi_\iota}$、かつ
-\[
-  |\iota(F(\xi_\iota))|_p \;\le\; \exp\Bigl(\dim\mathsf{U}\binom{m}{2}z_{\max}\,R_{\ast,\iota} + m\cdot\dim\mathsf{U}\cdot\bigl(\#r\,\beta_\iota + k\,(\beta'_\iota + 2R_{\ast,\iota} + 2\,\mathrm{ps}_\iota) + 10\,m\,R_{\ast,\iota}\bigr)\Bigr)
-\]
-（$\#r$ は降下の対の行の添字の個数）。
-\end{enumerate}
-\end{theorem}
+%% BLOCK id=MQWU kind=table role=pointer topic=cf-F
+%%   lean=normalizedChainVolumeReciprocal_mul_normDet_sq_eq,normalizedChainVolumeReciprocal_one_ne_zero_and_norm_map_le,norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection,normalizedTargetChainVolumeReciprocal_mul_volume_eq,normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le,norm_padic_normalizedTargetChainVolumeReciprocal_le,RallisChainGramData,HasInverseRatioBoundAt,ClearsProjectionAt,chainReciprocalLocalLogBound,liftReciprocalLocalLogBound,exists_normalizedChainVolumeReciprocal_of_rallis,chainReciprocalArchLogBound
+%%   uses=5MCZ,5LZS,DEJZ,QP5P,YCJA basis=lean-statement collated=snap-20261208-1
+\paragraph{逆体積の三つの補題。}\setcurrentlabel{表「逆体積の三つの補題」}\label{thm:C-general-exit}$F$ は、定義~\ref{def:C-F} の式で定める数で、存在から選ばない。$F$ について使うのは、次の表の三つの補題で、どれも、データを取らない一般の形である（記号と仮定の全文は、各補題の環境）。データの出口（定理~\ref{thm:F-exit}）は、三つを、解釈~\ref{int:C-general-exit-data} の入力で束ねる。
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\toprule
+補題 & 仮定 & 結論 \\
+\midrule
+補題~\ref{lem:C-F-eq}（等式） & (a) 鎖のグラムの等式の材料（\ref{sec:C-general} の初めの表の四つの構造と、$\langle\Theta_\vartheta x, \Theta_\vartheta y\rangle$ の鎖の式。\lean{ThetaLift.RallisChainGramData}）。(b) 段ごとのラリスの式 $\langle u_{\vartheta,i+1}x, u_{\vartheta,i+1}y\rangle = a_i\,\kappa(O_\vartheta)\,\langle x, \mathcal{R}'_{\vartheta,i}y\rangle$、$\det\mathcal{R}'_{\vartheta,i} = \det\mathcal{R}_{\vartheta,i}$。(c) 比較作用素の対の式 $\langle u_{\vartheta,j}x, T_{\vartheta,j}u_{\vartheta,j}y\rangle = \tfrac{v_j(\vartheta)}{v_j(1)}\langle x, A_jy\rangle$（$v_j$ は $L$ 値の積）。(d) 主な組の等式 $G_{j,a}(\vartheta^{\,j})\,\mathrm{rat}(P_{j,\ast,a}; \vartheta^{\,j}) = G_{j,a}(1)$。良いひねりは使わない。 & $F(\vartheta)\,|\det\Theta_\vartheta|^2 = F(\vartheta_0)\,|\det\Theta_{\vartheta_0}|^2$（$\forall\,\vartheta, \vartheta_0 \in \mathrm{Tw}^{(m)}$） \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.97\linewidth}@{}}{\quad Lean：一般の形 \lean{ThetaLift.normalizedChainVolumeReciprocal_mul_normDet_sq_eq}。データの出口 \lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_mul_volume_eq}。} \\[3pt]
+補題~\ref{lem:C-F-one}（無限素点） & $r_e(1) = 1$。比較作用素：$\langle u_jx, T_ju_jx\rangle \ne 0$（$x \ne 0$）、$T_jz$ は偽の持ち上げに直交、$\|T_jz\|_\sigma^2 \le e^{2\lambda_j}\|z\|_\sigma^2$（段ごとの指数 $\lambda_j$）。主な組の評価：$h_{j,a} \ne 0$、$|\sigma(h_{j,a})| \le e^{\alpha_{j,a}}$、$2\sum_a\alpha_{j,a} \le \alpha$（当てはめでは $h_{j,a} = G_{j,a}(1)$）。 & $F(1) \ne 0$、$|\sigma(F(1))| \le \exp\bigl(\sum_{j=1}^{m}\dim\mathsf{U}\cdot(\lambda_j + \alpha)\bigr)$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$） \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.97\linewidth}@{}}{\quad Lean：一般の形 \lean{ThetaLift.normalizedChainVolumeReciprocal_one_ne_zero_and_norm_map_le}。データの出口 \lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le}。} \\[3pt]
+補題~\ref{lem:C-F-fin}（有限素点 $\iota$） & 比の条件：$\vartheta$ は $\iota$ で比が $R_\ast$ 以下（\lean{ClassField.MFoldTwist.HasInverseRatioBoundAt}。$p \nmid q_\vartheta$ を含む）。射影の分母を $\beta$ で払う作用素（\lean{ThetaLift.Selmer.ClearsProjectionAt}）。比較作用素：$T_j$ は $\iota$ で整を保ち、偽の持ち上げに直交（族の欄 (5) を、$\mathfrak{A} = \{(\vartheta, p) : p \nmid q_\vartheta\}$ で読む）。主な組の評価：$|\iota(G_{j,a})|_p \le \exp(\beta' + 2R_\ast + 2\,\mathrm{ps})$。 & $|\iota(F(\vartheta))|_p \le \exp\bigl(\dim\mathsf{U}\binom{m}{2}z_{\max}R_\ast + m\cdot\dim\mathsf{U}\cdot(\#r\,\beta + k\,(\beta' + 2R_\ast + 2\,\mathrm{ps}) + 10\,m\,R_\ast)\bigr)$ \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.97\linewidth}@{}}{\quad Lean：一般の形 \lean{ThetaLift.norm_padic_normalizedChainVolumeReciprocal_le_of_clearsProjection}（右辺は \lean{ThetaLift.chainReciprocalLocalLogBound}、\lean{ThetaLift.liftReciprocalLocalLogBound}。\src{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:175}、同じファイルの :168）。データの出口 \lean{AdmissibleData.norm_padic_normalizedTargetChainVolumeReciprocal_le}。} \\
+\bottomrule
+\end{tabular}
+\end{center}
+三つの補題の仮定を一つにまとめ、$F$ を存在の形で述べた定理は、Lean の \texttt{src/Unused/} に在り（\lean{ThetaLift.exists_normalizedChainVolumeReciprocal_of_rallis}、\src{Unused/KeyTheorems/ChainVolume/ChainDeterminants/RallisVolumeExistence.lean:65}。主な証明は使わない）、そこでは、比較作用素の上界が、段によらない一つの指数 $\lambda$ の一様の形で、無限素点の上界は $m\cdot\dim\mathsf{U}\cdot(\lambda + \alpha)$（\lean{ThetaLift.chainReciprocalArchLogBound}、\src{AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:161}）である。
 %% END MQWU
 
 %% BLOCK id=6W0H kind=interp role=main topic=cf-F
-%%   lean=exists_normalizedChainVolumeReciprocal_of_rallis
-%%   uses=MQWU basis=lean-statement collated=snap-20261208-1
+%%   uses=MQWU,5LZS,DEJZ,QP5P basis=lean-statement collated=snap-20261208-1
 \begin{interpretation}[$F$ の三つの性質]\label{lem:C-chainF}
-定理~\ref{thm:C-general-exit} は、Lean では \texttt{Unused} にあり、データの出口は、これを通らずに、三つの補題（\ref{sec:C-chain}、\ref{sec:C-arch}、\ref{sec:C-fin}）を直に呼ぶ。違いは (iii) だけで、定理~\ref{thm:C-general-exit} は比較作用素の指数 $\lambda$ を段によらない一つの数で取るが、データの出口は、段ごとの指数 $\lambda_j$ で補題~\ref{lem:C-F-one} を呼ぶ（解釈~\ref{int:C-general-exit-data}）。定理~\ref{thm:C-general-exit} を、$F$ の性質として読むと、次の三つである（$F$ は、証明の中で、定義~\ref{def:C-F} の式で作る数。$\mathrm{Tw} = \mathrm{Tw}^{(m)}$）。
+三つの補題（\ref{thm:C-general-exit}。節は \ref{sec:C-chain}、\ref{sec:C-arch}、\ref{sec:C-fin}）を、$F$ の性質として読むと、次の三つである（$F$ は、定義~\ref{def:C-F} の式で作る数。$\mathrm{Tw} = \mathrm{Tw}^{(m)}$）。データの出口は、三つの補題を直に呼び、無限素点では、段ごとの指数 $\lambda_j$ で補題~\ref{lem:C-F-one} を使う（解釈~\ref{int:C-general-exit-data}）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{等式。}すべての $\psi \in \mathrm{Tw}^{(m)}$ で $F(\psi)\,Z(\psi) = F(1)\,Z(1)$。良いひねりは使わない。
 \item \textbf{無限素点。}$F(1) = \prod_jF_j(1)$（スカラー $r_e(1) = 1$）なので、段ごとに $|\sigma(F_j(1))| \le e^{a_j}$ なら $|\sigma(F(1))| \le e^{\sum_ja_j}$。$F(1) \ne 0$ も、段ごとの $F_j(1) \ne 0$ から。
@@ -15086,15 +15079,15 @@ $m$、$k$ を偶数、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\
 %% BLOCK id=46Z3 kind=interp role=summary topic=application
 %%   lean=exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds,normalizedTargetChainVolumeReciprocal,isComparisonOperatorFamily_comparisonOperatorAt,mainPairReciprocalAtVacuumPoint,comparisonStageArchLogBound,chainComparisonArchLogBound,chainReciprocalStageArchLogBound,regularRatioLogBound,regularProjectionLogBound,mainPairProjectionPairingLogBound,localPrimeSumTotal,goodLift,descentPair,untwistedLiftChar,quotientPair
 %%   uses=MQWU,3GFM,LQ95 basis=lean-statement collated=snap-20261208-1
-\begin{interpretation}[データへの当てはめ：定理~\ref{thm:F-exit} の入力は、定理~\ref{thm:C-general-exit} の仮定の形]\label{int:C-general-exit-data}
-データの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds} は、$F$ を \lean{AdmissibleData.normalizedTargetChainVolumeReciprocal}（定義~\ref{def:C-F} の式に、下の入力を入れた数）とし、三つの補題~\ref{lem:C-F-eq}、\ref{lem:C-F-one}、\ref{lem:C-F-fin} に、定理~\ref{thm:C-general-exit} の仮定 (a)〜(e) と同じ形の入力を渡したものである。入れるものは、次のとおり。
+\begin{interpretation}[データへの当てはめ：定理~\ref{thm:F-exit} の入力は、三つの補題の仮定の形]\label{int:C-general-exit-data}
+データの出口 \lean{AdmissibleData.exists_normalizedChainVolume_of_inverseRatio_projection_and_pairing_bounds} は、$F$ を \lean{AdmissibleData.normalizedTargetChainVolumeReciprocal}（定義~\ref{def:C-F} の式に、下の入力を入れた数）とし、三つの補題~\ref{lem:C-F-eq}、\ref{lem:C-F-one}、\ref{lem:C-F-fin}（\ref{thm:C-general-exit}）に、その仮定の形の入力を渡したものである。入れるものは、次のとおり（記号は三つの補題のもの。補題~\ref{lem:C-F-fin} の数は $\iota$ ごとに入れる）。
 \begin{itemize}[leftmargin=*,nosep]
 \item $\mathsf{U} = \mathcal{T}$、$\Theta_\psi$ は下の反復持ち上げ（\lean{AdmissibleData.Θ}）、$z_{\max} = t$、$w_{\max} = 4b$、$\mathcal{M}$ は選んだ素点の集合、$\chi_j$ はひねらない持ち上げの指標（\lean{AdmissibleData.untwistedLiftChar}）、$P'_n$ は \lean{AdmissibleData.quotientPair}。
 \item 段 $j$：$\mathsf{X}_j$ は $W_j$ の上の良い形式（定義~\ref{def:C-auxspaces}）、$O_{\psi,j}$ は $j$ 本目の降下の対（ひねり $\psi^{\,j}$。\lean{AdmissibleData.descentPair}）、$u_{\psi,j}$ は一本の持ち上げ（\lean{AdmissibleData.goodLift}）、$T_{\psi,j}$ は比較作用素（定理~\ref{thm:C-comparison-exists} の族）、$e_{\psi,j} = e_0$（良い型の冪等元）。
 \item $G_{j,a}$ は主な組の、正規化した逆数（定義~\ref{def:C-G}。真空の点 $y_0$ と、階数 $4$ の空の行を持つ組 $(\nu_2, z_2)$ で作る。\lean{AdmissibleData.mainPairReciprocalAtVacuumPoint}）。
-\item 数：比較作用素の指数は、段ごとに $\lambda_j = \mathrm{gl}_j + \mathrm{car} + \tfrac12\mathrm{gl}_j + \mathrm{frame}$（\lean{AdmissibleData.comparisonStageArchLogBound}。記号は、この章の初めの「示すこと」）、$\alpha_{j,a} = \alpha_0 := x^{33} + 8f + 2(\tfrac{fm}{k}b + 3x^{34}) - \sum_\tau s_\infty(w(\tau))$（定理~\ref{thm:C-G-arch}）、$\alpha = k\,\alpha_0$（主な組は $k/2$ 個）。$\xi_\iota$ は定理~\ref{thm:F-exit} の族、$R_{\ast,\iota} = R_p$、$\beta_\iota = \pi_p$、$\beta'_\iota = d_p$（定義~\ref{def:C-localexp}）、$\mathrm{ps}_\iota = \mathrm{fin}_p\log p$（\lean{ThetaFunction.localPrimeSumTotal}）。
+\item 数：比較作用素の指数は、段ごとに $\lambda_j = \mathrm{gl}_j + \mathrm{car} + \tfrac12\mathrm{gl}_j + \mathrm{frame}$（\lean{AdmissibleData.comparisonStageArchLogBound}。記号は、この章の初めの「示すこと」）、$\alpha_{j,a} = \alpha_0 := x^{33} + 8f + 2(\tfrac{fm}{k}b + 3x^{34}) - \sum_\tau s_\infty(w(\tau))$（定理~\ref{thm:C-G-arch}）、$\alpha = k\,\alpha_0$（主な組は $k/2$ 個）。補題~\ref{lem:C-F-fin} は、$\iota$ ごとに、$\vartheta = \xi_\iota$（定理~\ref{thm:F-exit} の族）、$R_\ast = R_p$、$\beta = \pi_p$、$\beta' = d_p$（定義~\ref{def:C-localexp}）、$\mathrm{ps} = \mathrm{fin}_p\log p$（\lean{ThetaFunction.localPrimeSumTotal}）で使う。
 \end{itemize}
-結論の (iii) の指数は、補題~\ref{lem:C-F-one} の $\sum_j\mathrm{dim}\,(\lambda_j + k\,\alpha_0)$ を並べ替えた $\mathrm{dim}\cdot\bigl(\sum_j\lambda_j + m\,k\,\alpha_0\bigr) = A_\infty$（\lean{AdmissibleData.chainReciprocalStageArchLogBound}。$\sum_j\lambda_j$ は \lean{AdmissibleData.chainComparisonArchLogBound}）、(iv) の指数は（$\#r = r$）$\mathrm{chain}_p$ になり、定義~\ref{def:F-bounds} の式と一致する。$|\det\Theta_\psi|^2$ は、目標の格子の体積 $Z(\psi)$（定義~\ref{def:C-volume}）。定理~\ref{thm:C-general-exit} の (iii) の形（$\lambda$ が段によらない）で読むなら、$\lambda = \max_j\lambda_j$ と置くことになるが、Lean は、そうしない（丸めない）。
+結論の (iii) の指数は、補題~\ref{lem:C-F-one} の $\sum_j\mathrm{dim}\,(\lambda_j + k\,\alpha_0)$ を並べ替えた $\mathrm{dim}\cdot\bigl(\sum_j\lambda_j + m\,k\,\alpha_0\bigr) = A_\infty$（\lean{AdmissibleData.chainReciprocalStageArchLogBound}。$\sum_j\lambda_j$ は \lean{AdmissibleData.chainComparisonArchLogBound}）、(iv) の指数は（$\#r = r$）$\mathrm{chain}_p$ になり、定義~\ref{def:F-bounds} の式と一致する。$|\det\Theta_\psi|^2$ は、目標の格子の体積 $Z(\psi)$（定義~\ref{def:C-volume}）。\texttt{Unused} の存在の形の定理（\ref{thm:C-general-exit} の後の一文。$\lambda$ が段によらない）で読むなら、$\lambda = \max_j\lambda_j$ と置くことになるが、データの出口は、そうしない（丸めない）。
 \end{interpretation}
 %% END 46Z3
 
@@ -15106,7 +15099,7 @@ $m$、$k$ を偶数、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\
 \begin{enumerate}[label=段 \arabic*.,leftmargin=*,nosep]
 \item \textbf{素点によらない材料を、一度だけ選ぶ。}短い基底の族（\lean{UnitaryGroups.Space.exists_shortBasisFamily}）、貼り合わせの格子（\lean{ThetaLift.Rows.DividedSplitting.exists_isGluedFamily}）、整な真空の値が $0$ でない点 $y_0$（\lean{CyclotomicTower.Parameters.exists_intVacuum_ne_zero}）、階数 $4$ の、空の行を持つ、分岐した組 $(\nu_2, z_2)$（\lean{ThetaLift.emptyRowPair}）。どれも、すべての $\iota$ で同じものを使う。
 \item \textbf{比較作用素：}段ごとの比較作用素の族（定理~\ref{thm:C-comparison-exists}。指数 $\lambda_j$。$\dim\mathcal{T} \ne 0$ を使う）を、$\psi \mapsto \psi^{\,j}$ で引き戻す。三つの補題のどれでも、これを使う。
-\item \textbf{(i)}（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_mul_volume_eq} → 補題~\ref{lem:C-F-eq}）：仮定 (a)(b) の三角形（\lean{AdmissibleData.exists_isTriangle_and_hasSquareModuli_standard}）、最初の矢の和、終わりのレベル（\ref{sec:C-general} の初めの表）、段ごとのラリスの式（\lean{AdmissibleData.inner_goodLift_goodLift}、\lean{AdmissibleData.det_rallisOnGood_spaceW_eq}）、主な組の等式（補題~\ref{lem:C-G-ratio}。\lean{ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio}）、族の欄 (2)。
+\item \textbf{(i)}（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_mul_volume_eq} → 補題~\ref{lem:C-F-eq}）：補題の仮定 (a)(b) は、三角形（\lean{AdmissibleData.exists_isTriangle_and_hasSquareModuli_standard}）、最初の矢の和、終わりのレベル（\ref{sec:C-general} の初めの表）、段ごとのラリスの式（\lean{AdmissibleData.inner_goodLift_goodLift}、\lean{AdmissibleData.det_rallisOnGood_spaceW_eq}）、(d) は主な組の等式（補題~\ref{lem:C-G-ratio}。\lean{ClassField.CriticalPair.testFormReciprocalAtLevel_mul_ratio}）、(c) は族の欄 (2)。
 \item \textbf{(ii)(iii)}（\lean{AdmissibleData.normalizedTargetChainVolumeReciprocal_one_ne_zero_and_norm_map_le} → 補題~\ref{lem:C-F-one}）：$r_e(1) = 1$、族の欄 (1)(3)(4)（指数 $\lambda_j$）、$G_{j,a}(1) \ne 0$ と無限素点の上界 $\alpha_0$（定理~\ref{thm:C-G-arch}）。補題の指数 $\sum_j\mathrm{dim}\,(\lambda_j + k\,\alpha_0)$ を、$A_\infty$ の形に並べ替える。
 \item \textbf{(iv)}（\lean{AdmissibleData.norm_padic_normalizedTargetChainVolumeReciprocal_le} → 補題~\ref{lem:C-F-fin}）：比の条件と、射影の分母は、定理~\ref{thm:F-exit} の仮定 (1)(2) そのもの。族の欄 (3)(5)。主な組の $\iota$ での上界は、定理~\ref{thm:C-G-padic-data}。
 \end{enumerate}
@@ -15114,7 +15107,7 @@ $m$、$k$ を偶数、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\
 \end{proof}
 %% END 506U
 
-\subsection{$F$ の作りと、一般の出口の証明}\label{sec:C-construct}\label{sec:C-hecke}\label{sec:C-step5}
+\subsection{$F$ の作り}\label{sec:C-construct}\label{sec:C-hecke}\label{sec:C-step5}
 
 %% BLOCK id=UW2E kind=def topic=cf-scalar-ratio
 %%   lean=quotientRatio
@@ -15244,38 +15237,39 @@ $A$ は、空の行を持つ組 $(\nu', z)$ の、ひねらない値の、整な
 \noindent 真空の倍率 $\kappa$ について：$0$ でないフーリエ係数は、どれも上の条件を満たす（\lean{CyclotomicTower.Parameters.isVacuumScale_weilFourierCoefficient}）。\lean{CyclotomicTower.Parameters.vacuumScale} が選ぶ所は、二つの格子の商の代表系、真空のテータ関数が $0$ でない点、$0$ でない係数の添字の三つで、下流が使うのは条件 \lean{CyclotomicTower.Parameters.IsVacuumScale} だけである。
 %% END WX2F
 
-%% BLOCK id=LGYB kind=proof topic=cf-F
-%%   lean=exists_normalizedChainVolumeReciprocal_of_rallis,normalizedChainVolumeReciprocal,chainNormQRatioFactor_one_of_criticalPairs,chainModulusExponent
+%% BLOCK id=LGYB kind=remark topic=cf-F
+%%   lean=exists_normalizedChainVolumeReciprocal_of_rallis,normalizedChainVolumeReciprocal,chainNormQRatioFactor_one_of_criticalPairs,chainModulusExponent,ofSignedCriticalPairs
 %%   uses=MQWU,5MCZ,G3E9,5LZS,DEJZ,QP5P,YCJA basis=lean-proof collated=snap-20261208-1
-\begin{proof}[定理~\ref{thm:C-general-exit} の証明の概略]
-（Lean の証明の段を追った。\texttt{Unused} の宣言で、データの出口は使わない。）$e = e_{\mathrm{ch}}$（\lean{ThetaLift.chainModulusExponent}。$m$、$z_{\max}$ と、終わりのレベルの指数から決まる整数）と置き、段 $j$ の $L$ 値の因子 $H_j(\vartheta)$ を、主な因子 $G_{j,a}(\vartheta^{\,j})$ と、分岐した組 $P_{j,\pm1}$ の下の点から作る。
+\begin{remark}[三つの補題に入れる $F$]\label{rem:C-F-inputs}
+三つの補題（\ref{thm:C-general-exit}）は、同じ $F$ を、次の形で取る（Lean の主張による）：$e = e_{\mathrm{ch}}$（\lean{ThetaLift.chainModulusExponent}。$m$、$z_{\max}$ と、終わりのレベルの指数から決まる整数）、段 $j$ の $L$ 値の因子 $H_j(\vartheta)$ は、主な因子 $G_{j,a}(\vartheta^{\,j})$ と、分岐した組 $P_{j,\pm1}$ の下の点から作る（\lean{ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs}）、
 \[
   F(\vartheta) \;=\; r_e(\vartheta)^{-\dim\mathsf{U}}\prod_{j=1}^{m}F_j(\vartheta^{\,j})
 \]
-（定義~\ref{def:C-F}。$F_j$ は、$u_{\vartheta,j}$、$T_{\vartheta,j}$、$H_j(\vartheta)$ から定義~\ref{def:C-Fj} の式で）とする。
-\begin{enumerate}[label=段 \arabic*.,leftmargin=*,nosep]
-\item \textbf{(i)}：補題~\ref{lem:C-F-eq} を、$A_j = u_{1,j}^*T_{1,j}u_{1,j}$ で使う。その仮定の対の式は、比較作用素の族の欄 (2)（pairing）を、$\mathfrak{Q}_1 = \emptyset$ で読んだもの。
-\item \textbf{$r_e(1) = 1$}：$\mathrm{rat}_{ij}(1) = 1$ で $q_1 = 1$（\lean{ThetaLift.chainNormQRatioFactor_one_of_criticalPairs}）。
-\item \textbf{(ii)(iii)}：補題~\ref{lem:C-F-one} を使う。仮定のうち、$\langle u x, T u x\rangle \ne 0$ は欄 (1)（$\langle u x, T u x\rangle = \langle x, A x\rangle > 0$）、偽の持ち上げとの直交は欄 (3)、ノルムの上界は欄 (4) から。主な因子は仮定 (d)。補題~\ref{lem:C-F-one} は段ごとの指数 $\lambda_j$ を取るので、すべての段で $\lambda_j = \lambda$ と置いて使う（private の \texttt{normalizedChainVolumeReciprocal\_one\_uniform\_bound}）。指数 $\sum_j\dim\mathsf{U}\,(\lambda + \alpha)$ が、$m\cdot\dim\mathsf{U}\cdot(\lambda + \alpha)$ である。
-\item \textbf{(iv)}：補題~\ref{lem:C-F-fin} を、$\vartheta = \xi_\iota$ で使う。$p \nmid q_{\xi_\iota}$ は比の条件の (1)、整は欄 (5)、直交は欄 (3)、分母と主な因子は仮定 (e)。
-\end{enumerate}
-\end{proof}
+（定義~\ref{def:C-F}。$F_j$ は、$u_{\vartheta,j}$、$T_{\vartheta,j}$、$H_j(\vartheta)$ から定義~\ref{def:C-Fj} の式で）。補題~\ref{lem:C-F-one} の仮定 $r_e(1) = 1$ は、段の差の組 $P'_n$ が分岐し、指標が $\chi_{i+n}/\chi_i$、点が $z_{\max}$ のとき、$\mathrm{rat}_{ij}(1) = 1$ と $q_1 = 1$ から出る（\lean{ThetaLift.chainNormQRatioFactor_one_of_criticalPairs}。データの出口も、これで与える）。比較作用素の族（定義~\ref{def:C-comparison-family}）からは、補題~\ref{lem:C-F-eq} の $A_j = u_{1,j}^*T_{1,j}u_{1,j}$（族の定義の $A$）と、その仮定 (c)（欄 (2) を $\mathfrak{Q}_1 = \emptyset$ で読んだもの）が出る。ほかの欄の行き先は、注意~\ref{rem:C-comparison-fields}。\texttt{Unused} の存在の形の定理（表の後の一文）は、三つの補題を、$\vartheta_0 = 1$、$\vartheta = \xi_\iota$ と、すべての段で $\lambda_j = \lambda$（private の \texttt{normalizedChainVolumeReciprocal\_one\_uniform\_bound}）で呼ぶ。
+\end{remark}
 %% END LGYB
 
 \subsection{(i) 等式 $F(\psi)\,Z(\psi) = F(1)\,Z(1)$}\label{sec:C-chain}\label{sec:C-steps123}\label{sec:C-squares}\label{sec:C-auxspaces}
 
 %% BLOCK id=5LZS kind=thm topic=cf-F
-%%   lean=normalizedChainVolumeReciprocal_mul_normDet_sq_eq,RallisChainGramData
-%%   uses=MQWU,5MCZ,7G58 basis=lean-statement collated=snap-20261208-1
+%%   lean=normalizedChainVolumeReciprocal_mul_normDet_sq_eq,RallisChainGramData,lValueProd
+%%   uses=5MCZ,7G58,UW2E,G3E9 basis=lean-statement collated=snap-20261208-1
 \begin{lemma}[体積の逆数の等式]\label{lem:C-F-eq}
-\leanhead{\lean{ThetaLift.normalizedChainVolumeReciprocal_mul_normDet_sq_eq}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean:433}
-定理~\ref{thm:C-general-exit} の仮定 (a)（Lean では構造 \lean{ThetaLift.RallisChainGramData}）(b) と、(d) の等式 $G_{j,a}(\vartheta^{\,j})\cdot\mathrm{rat}(P_{j,\ast,a}; \vartheta^{\,j}) = G_{j,a}(1)$ を仮定し、各 $u_{\vartheta,j}$ は単射とする。段ごとに $A_j \in \mathrm{End}_{\mathbb{C}}\mathsf{X}_j$ があって、すべての $\vartheta$、$x, y \in \mathsf{X}_j$ で
+\leanhead{\lean{ThetaLift.normalizedChainVolumeReciprocal_mul_normDet_sq_eq}}{KeyTheorems/ChainVolume/ChainDeterminants/RallisProductDeterminant.lean:439}
+$m$、$k$、$z_{\max} \in \mathbb{N}$、$w_{\max} \in \mathbb{R}$、$\mathrm{Tw}^{(m)}$ を、あるレベルの $m$ 重のひねりの集合、$\mathcal{M}$ を $E$ の有限素点の有限集合で、すべての $\vartheta \in \mathrm{Tw}^{(m)}$ で $\mathcal{M} \cap \mathfrak{Q}_\vartheta = \emptyset$ とする。$\mathsf{U}$ を、次元が正の、有限次元の複素内積空間、$\vartheta \in \mathrm{Tw}^{(m)}$ ごとに線形写像 $\Theta_\vartheta : \mathsf{U} \to \mathsf{Z}_\vartheta$（有限次元の内積空間へ）と、降下の対 $O_\vartheta$ を取る。段 $1 \le j \le m$ ごとに、$\dim\mathsf{X}_j = \dim\mathsf{U}$ の有限次元の内積空間 $\mathsf{X}_j$、$\vartheta$ ごとの有限次元の内積空間 $\mathsf{V}_{\vartheta,j}$、単射な線形写像 $u_{\vartheta,j} : \mathsf{X}_j \to \mathsf{V}_{\vartheta,j}$、$T_{\vartheta,j} \in \mathrm{End}_{\mathbb{C}}\mathsf{V}_{\vartheta,j}$、$A_j \in \mathrm{End}_{\mathbb{C}}\mathsf{X}_j$ を取る。さらに、指標の列 $(\chi_i)_{i \in \mathbb{N}}$、段ごとの三つの臨界の組 $P_{j,s}$（$s \in \{\ast, +1, -1\}$。$P_{j,\ast}$ の点は主な組の点、$P_{j,\pm1}$ の点は符号の点）、主な組の添字 $a$ ごとの関数 $G_{j,a}$（ひねり $\to \mathbb{C}$）、段の差 $1 \le n \le m$ ごとの臨界の組 $P'_n$（指標は $\chi_{i+n}/\chi_i$（$\forall\,i$）、点は $z_{\max}$、分岐した）を取る。次を仮定する。
+\begin{enumerate}[label=(\alph*),nosep]
+\item（鎖のグラムの等式の材料。\lean{ThetaLift.RallisChainGramData}。\ref{sec:C-general} の初めの表の四つの構造）重みつきの三角形が \lean{MatrixAlgebra.Exchange.IsTriangle} と、比 $\mathrm{rat}_{ik}$（定義~\ref{def:C-liftdet-general}。$\mathcal{M}$、$z_{\max}$ で）についての \lean{MatrixAlgebra.Exchange.HasSquareModuli} を満たし、最初の矢のラリスの和（ラリスの級数の作用素 $\mathcal{R}_{\vartheta,i} \in \mathrm{End}\,\mathsf{U}$ について）と、終わりのレベルの条件が成り立ち、$\langle\Theta_\vartheta x, \Theta_\vartheta y\rangle$ が、レベルの指数と定数の積に、重みつきの鎖の像の内積を掛けたものに等しい（$\forall\,\vartheta, x, y$）。
+\item（段ごとのラリスの式）数 $a_i \in \mathbb{C}$ と $\mathcal{R}'_{\vartheta,i} \in \mathrm{End}\,\mathsf{X}_{i+1}$ があって、$\langle u_{\vartheta,i+1}x, u_{\vartheta,i+1}y\rangle = a_i\,\kappa(O_{\vartheta})\,\langle x, \mathcal{R}'_{\vartheta,i}\,y\rangle$（$\kappa(O_\vartheta)$ はひねりの因子）、$\det\mathcal{R}'_{\vartheta,i} = \det\mathcal{R}_{\vartheta,i}$（$0 \le i < m$）。
+\item（比較作用素の対の式）すべての $\vartheta$、$j$、$x, y \in \mathsf{X}_j$ で
 \[
-  \langle u_{\vartheta,j}x,\ T_{\vartheta,j}\,u_{\vartheta,j}y\rangle \;=\; \frac{v_j(\vartheta)}{v_j(1)}\,\langle x, A_j\,y\rangle
+  \langle u_{\vartheta,j}x,\ T_{\vartheta,j}\,u_{\vartheta,j}y\rangle \;=\; \frac{v_j(\vartheta)}{v_j(1)}\,\langle x, A_j\,y\rangle,
 \]
-（$v_j$ は定理~\ref{thm:C-general-exit} (c) の $L$ 値の積）とする。$F$ を、$e = e_{\mathrm{ch}}$ で、定義~\ref{def:C-F} の式で作る。このとき、すべての $\vartheta, \vartheta_0 \in \mathrm{Tw}^{(m)}$ で
+$v_j(\vartheta) = \prod_{s}L_\ast^{\mathcal{M} \cup \mathfrak{Q}_\vartheta}\bigl((\nu_{j,s}\vartheta^{\,j\bar{s}})^{-1}, z_{j,s}\bigr)$（$(\nu_{j,s}, z_{j,s}) = P_{j,s}$、$\bar s$ は $s$ の符号で $\bar\ast = 1$。$L_\ast^{\mathcal{N}}(\nu, z) = \prod_{w \in \mathcal{N}}q_w^{\,z^2}\prod_{z'=1}^{z}|L^{\mathcal{N}}(z', \nu)|^2$。\lean{Exchange.lValueProd}）。
+\item（主な組の等式）すべての $j$、$a$、$\vartheta$ で $G_{j,a}(\vartheta^{\,j})\cdot\mathrm{rat}(P_{j,\ast,a}; \vartheta^{\,j}) = G_{j,a}(1)$（$P_{j,\ast,a}$ は $P_{j,\ast}$ の $a$ 番目の下の点）。
+\end{enumerate}
+$F$ を、$e = e_{\mathrm{ch}}$ と、$G_{j,a}$、$P_{j,\pm1}$ から作る $L$ 値の因子で、定義~\ref{def:C-F} の式で作る（入れ方は注意~\ref{rem:C-F-inputs}）。このとき、すべての $\vartheta, \vartheta_0 \in \mathrm{Tw}^{(m)}$ で
 \[
-  F(\vartheta)\,|\det\Theta_\vartheta|^2 \;=\; F(\vartheta_0)\,|\det\Theta_{\vartheta_0}|^2 .
+  F(\vartheta)\,|\det\Theta_\vartheta|^2 \;=\; F(\vartheta_0)\,|\det\Theta_{\vartheta_0}|^2\qquad(|\det f|^2 = \det(f^*f)) .
 \]
 \end{lemma}
 %% END 5LZS
@@ -15366,7 +15360,7 @@ $A$ は、空の行を持つ組 $(\nu', z)$ の、ひねらない値の、整な
 \]
 $R_j^{V}$ は、ラリスの公式の級数が定める作用素（定理~\ref{thm:C-rallis} の $\mathcal{R}$）で、階数 $r$ の空間 $V$ ごとに、$V$ の上の良い形式の空間の\textbf{自己準同型}を与える（\lean{restrictOfHasSumInner}。一つの式が、どの空間の上の形式にも作用素を定める）。ここでは $V = Y_0$（$Y_0$ の上の良い形式が、$\mathcal{T}$）。定数は二つ：$c_{\mathfrak{Q}} = (\mathrm{N}\mathfrak{Q})^{rt}\prod_{w \in \mathfrak{Q}}\prod_{t < i \le t + r}(1 - q_w^{-i})$（式。$\mathfrak{Q}$ は $\psi$ の導手の素点）と、$c(\psi)$（存在で与えられ、大きさだけ分かる：$|c(\psi)| = C\,(\mathrm{N}\mathfrak{Q})^{e/2}\prod_{i < j}\mathrm{rat}_{ij}(\psi)$。$C > 0$、$e \in \mathbb{Z}$ は $\psi$ によらない。$\mathrm{rat}_{ij}$ は、$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）。\textbf{この定数は、誤差に効く}：体積の比では $C$ が消え、$\bigl((\mathrm{N}\mathfrak{Q})^{e/2}\prod\mathrm{rat}_{ij}\bigr)^{\mathrm{dim}}$ が残る。その逆数の、$\iota$ での大きさが、$\mathrm{chain}_p$ の項 $\mathrm{dim}\binom{m}{2}t\,R_p$ である（補題~\ref{lem:C-chain-scalar-padic}）。
 
-\noindent\textbf{(2)}\ \textbf{$Y_0$ から $W_j$ へ移す}（\lean{AutomorphicForm.finrank_goodTupleFamilies_inf_iInf_eigenspace_eq_and_eq_bot}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$（定理~\ref{thm:C-general-exit} (b) の $\det\mathcal{R}' = \det\mathcal{R}$）。
+\noindent\textbf{(2)}\ \textbf{$Y_0$ から $W_j$ へ移す}（\lean{AutomorphicForm.finrank_goodTupleFamilies_inf_iInf_eigenspace_eq_and_eq_bot}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$（補題~\ref{lem:C-F-eq} の仮定 (b) の $\det\mathcal{R}' = \det\mathcal{R}$）。
 
 \noindent\textbf{(3)}\ \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式の、\textbf{一回目}。\lean{ThetaLift.DescentPair.injective_and_adjoint_comp_eq_of_eq_thetaLiftAtPrincipalLevel}、\lean{MatrixAlgebra.normDet_sq_eq_pow_mul_det_of_inner_eq_smul}）：$\mathsf{u}_j$ を、$W_j$ の上の形式から、定値の空間 $V^{\mathrm{aux}}_j$ の上の形式への持ち上げ（ひねりは $\psi^{\,j}$。解釈~\ref{def:C-liftdet}）とすると
 \[
@@ -16169,10 +16163,10 @@ $\mathrm{LS}_{\vartheta,i}$ は三度目の交換の左辺（\texttt{thirdExchan
 \item 出口の三つの結論は、互いに独立な三つの補題から出る（Lean のデータの出口も、三つのデータの補題に分かれている）。比較作用素の族の五つの欄は、結論ごとに使う欄が分かれる（定義~\ref{def:C-comparison-family} の直後の注意）。
 \item $F(1) \ne 0$ の根拠は、$L$ 値ではなく、族の欄 (1)（$\langle x, u^*Tu\,x\rangle > 0$）と、主な組の $G(1) \ne 0$ である。欄 (1) は、データでは交換の係数が $0$ でないこと（products span）から来る。
 \item 無限素点の上界は、鎖の大きさの一般の補題（補題~\ref{lem:C-chainF-norm}）を通らず、$r_e(1) = 1$ で積に直してから、段ごとの上界を掛ける。補題~\ref{lem:C-chainF-norm} を使うのは (iv) だけである。
-\item 一般の出口の仮定は四十ほどで、うち (a) の鎖のグラムの等式の材料は、等式 (i) にしか効かない。(e) の良いひねりは (iv) にしか効かない。
+\item 三つの補題の仮定は、結論ごとに分かれる（\ref{thm:C-general-exit}）。鎖のグラムの等式の材料（補題~\ref{lem:C-F-eq} の (a)）は等式 (i) にしか効かず、良いひねり（補題~\ref{lem:C-F-fin} の比の条件と射影の分母）は (iv) にしか効かない。三つを一つの存在の形にまとめると、仮定は四十ほどになる。
 \item ラリスの積 \lean{ThetaLift.rallisProduct} は $S_0S_1\cdots S_{m-1}$（$S_{m-1}$ が先に作用する）で、以前の版の文書は逆の順に書いていた。行列式にしか使わないので、結論には効かない。
 \item 基準点の値 $\mathrm{hv}(1) \ne 0$ は、$L$ 値が $0$ でないことから出し、族を作る一般の定理の仮定として渡す（定理~\ref{thm:C-comparison-exists} の証明の段 6）。交換の係数 $c'_\vartheta \ne 0$ は、別に、周期 $\Theta^\circ$ の単射性から出る。二つは、独立な事実である。
-\item 比較作用素の指数は、段ごとの $\lambda_j = \mathrm{gl}_j + \mathrm{car} + \mathrm{gl}_j/2 + \mathrm{frame}$（$\mathrm{car} = fmb(\log b)^2$）のまま $F$ の上界 $A_\infty$ に入り、$\tfrac{11}{4}\mathrm{car}$ にまとめるのは主不等式の側の一度だけである。段によらない一様の値 $3\,\mathrm{car}$ は、データの側には残っていない（\texttt{Unused} の一般の出口と、\lean{ThetaLift.chainReciprocalArchLogBound} だけが、段によらない指数の形を持つ）。
+\item 比較作用素の指数は、段ごとの $\lambda_j = \mathrm{gl}_j + \mathrm{car} + \mathrm{gl}_j/2 + \mathrm{frame}$（$\mathrm{car} = fmb(\log b)^2$）のまま $F$ の上界 $A_\infty$ に入り、$\tfrac{11}{4}\mathrm{car}$ にまとめるのは主不等式の側の一度だけである。段によらない一様の値 $3\,\mathrm{car}$ は、データの側には残っていない（\texttt{Unused} の存在の形の定理（\ref{thm:C-general-exit} の後の一文）と、\lean{ThetaLift.chainReciprocalArchLogBound} だけが、段によらない指数の形を持つ）。
 \item 主な組の逆数の、無限素点の上界で、データに固有の段は、数の確認三つ（jet の次数の下界 $w(\tau) \le c_\nu(\tau) - z$、$1 \le M/\Omega$、分母の対数 $\le x^{33}$）だけで、残りは一般の補題である。有限素点の上界で $\mathrm{fin}_p$ が入るのは、試験形式の一か所（補題~\ref{lem:C-c0-bounds} の (3)）だけである。
 \end{itemize}
 \end{interpretation}
