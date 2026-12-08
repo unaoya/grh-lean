@@ -158,10 +158,10 @@
 <li><p><strong>もう一つの格子 <span class="math inline">\(\tilde{Y}\)</span></strong>（塊の長さ <span class="math inline">\(t + 1\)</span> と <span class="math inline">\(t - 1\)</span>）は、下界の側でだけ使われる。上の列との対応は、確かめていない。</p></li>
 <li><p><strong>本当に要る指数</strong>が、いくつかは、丸めを外した後でないと、分からない：多くの誤差が、「<span class="math inline">\(x_1\)</span> 以下」「<span class="math inline">\(b\)</span> 以下」「<span class="math inline">\(u\)</span> 以下」と丸めてあり、元の大きさが見えない。途中の定理が、「この比べを仮定する」という形になれば（設定のデータを外す書き換え）、どの定理が、どの比べを要るかが、主張に出てくる。</p></li>
 <li><p><strong>五つの条件</strong>（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-which">9.5.6</a>）。(S5) を、入力の側の指数の和で使うかは、確かめていない。(S1) の <span class="math inline">\(10^{12}\)</span> が、ほかの入力（定理 A、体積の側、良いひねりの中）で、どこまで要るかは、調べていない。</p></li>
-<li><p><strong>この先を調べる場所。</strong>精度の <span class="math inline">\(\varepsilon\)</span> と、<span class="math inline">\(\omega\)</span> の位数の調べ（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">9.5.1</a>）は、数の出どころまでである。その先は、証明の中身で、次の所を読むことになる（どちらも、まだ読んでいない）。</p>
+<li><p><strong>この先を調べる場所。</strong>精度の <span class="math inline">\(\varepsilon\)</span> と、<span class="math inline">\(\omega\)</span> の位数の調べ（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-parameters">9.5.1</a>）は、数の出どころまでである。その先は、証明の中身で、次の所を読むことになる（一つ目は、まだ読んでいない。二つ目は、出口の証明の段までは読んだ）。</p>
 <ul>
 <li><p><strong>補助の素点で切り分けた後</strong>（リベの方法の作用素から、射影の分母の評価まで）：<span class="src">KeyTheorems/GoodTwists/Denominators/</span>（<code>TaylorWilesPlaces.lean</code>、<code>RibetOperators.lean</code>、<code>HeckeStrings.lean</code>）。この文書では、<a class="ref" href="sec-C-goodtwists.html#sec:C-twistproof">18.1</a>。</p></li>
-<li><p><strong>偽の持ち上げと、比較作用素の圧縮の評価</strong>：<span class="src">AutomorphicTheory/ThetaLift/DescentPair/FalseLifts/</span>、<span class="src">KeyTheorems/ChainVolume/ComparisonOperators/</span>。この文書では、<a class="ref" href="sec-C-comparison.html#sec:C-comparison">17.7</a>（比較作用素の作りと、偽の持ち上げ。定理 <a class="ref" href="sec-C-comparison.html#thm:C-comparison-exists">17.7.1</a> の証明は、頭だけを見た）。</p></li>
+<li><p><strong>偽の持ち上げと、比較作用素の圧縮の評価</strong>：<span class="src">AutomorphicTheory/ThetaLift/DescentPair/FalseLifts/</span>、<span class="src">KeyTheorems/ChainVolume/ComparisonOperators/</span>。この文書では、<a class="ref" href="sec-C-comparison.html#sec:C-comparison">17.7</a>（比較作用素の作りと、偽の持ち上げ。定理 <a class="ref" href="sec-C-comparison.html#thm:C-comparison-exists">17.7.1</a> の証明は、Lean の本文を段ごとに読んで概略を書いた（段 3〜5 の三つの補題も）。その下の一般の定理（三度目の交換、products span の消滅、圧縮の評価）と、<code>FalseLifts/</code> の中身は、まだ読んでいない）。</p></li>
 </ul></li>
 </ul>
 </div>
