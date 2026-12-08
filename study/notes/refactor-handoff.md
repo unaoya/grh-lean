@@ -4278,6 +4278,42 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 
 **残る点（別の札で、案を出してほしい。急がない）：** 残る一度の丸め（≤ e^{x²⁰²b²}）は、出口 `auxiliaryPeriodNormFactor_le_exp`（下界の側）に在り、主不等式の側ではない。b_aux = x⁹⁹ + x²⁰²b² は、主不等式の側（LogCostBounds）で、もう一度 ≤ 2x₁²b² と丸められる。決まり（丸めるのは主不等式の側で一度だけ）に合わせるには、丸めない量のまま b_aux まで運び、比べを一つにする。b_aux は、定理 C の主張と、文書の多くの所に出るので、主張の変わる宣言の一覧から。
 
+
+### 文書から見つけた Lean の直し・その 5（文書を snap-20261208-1 に合わせる途中で。2026-12-08）
+
+文書を新しい印に合わせる時、前の版と新しい版を読み比べて見つけたもの。利用者の了承済み。根拠の表：study/private/par/for-main/ALIGN_20261208_finish.md の (5)（括弧の中の番号は、その表の番号）。持ち主は、監視が、ファイルから決めて配る。
+
+**すぐ直すもの（直す形が決まっている）**
+
+| # | 直すこと | 場所 | 決まり |
+|---|---|---|---|
+| 82（1） | 一様の比較作用素の指数 `ThetaLift.chainReciprocalArchLogBound` と、書き換えの補題 `chainReciprocalArchLogBound_mul_sub_eq` の使い手が、Unused の一般の出口だけ。Unused へ移すか、外す（#61 の返事の (3)） | AutomorphicTheory/ThetaLift/Chains/VolumeReciprocal.lean:161、KeyTheorems/ChainVolume/ChainVolumeLogBounds.lean:31 | 証明に使わない宣言の置き場所 |
+| 83（2） | `mul_totalRemainder_le_of_short_target_family_stageSum` の `_stageSum` を、元の名前に戻す（#61 の返事の (d)） | MainProof/MainInequality/TotalRemainderOfShortFamily.lean:341 | 名前 |
+| 84（17） | #63 の残り：族の一般の定理は積の形だが、データの側は、商の形から `eq_div_iff` で作っている。根元の交換の補題を、積の形に | ComparisonOperatorFamily.lean:674 | 同じ対象を二通りで書かない |
+| 85（9） | #79 の第二波の念押し：例外の素数の損で、丸めた橋 `markedOperatorColength_of_conjugateDisjointImage`（c_div + 2Nc₀ ≤ 3c_div）と、丸めない `isOntoUpToColength_scaledSplitHeckeAtLevel_of_mark` が並んでいる。`Finset.markedElementaryDivisorLoss` は使い手が無い。補題の名前 `three_mul_card_mul_inverse_powers_le` も、丸めた 3 を指したまま | ColengthAtExceptionalPrime.lean:138、MarkOperator.lean:241・276、MeanDepthBound.lean:38 | 不等式は丸めない、二通り |
+| 86（6） | 主不等式の側の丸めの補題が、三つのファイルに分かれている（11/4 は LogCostBounds、4/b² は MainInequality の `h_few`、u は TotalRemainderOfShortFamily の `primeLossLogBound_le_errorUnit`）。一つのファイル（LogCostBounds）に集める | 同左 | 丸めるのは、主不等式で一度だけ（場所も一か所に） |
+| 87（7） | 損の和を u と比べる所で、5fa/m ≤ 5fa と緩めて、57fa にしている。丸めない係数のまま、u と比べる（余裕は在る） | TotalRemainderOfShortFamily.lean:65 | 不等式は丸めない |
+| 88（8） | 定理 B の周りに残る丸め：fac_mom = (1 + 4b⁻⁴)/(1 − b⁻⁴)（(1 + b⁻⁴)² を丸めた）、`sum_hilbertSchmidtNorm_sq_le` の (1 + 3b⁻²⁰)² ≤ 4、`spanningError_le` の三段（err_iso ≤ b⁻⁶ + 4b⁻⁴ ≤ 6b⁻⁴）、名前の無い 3b⁻²⁰（kf ≥ 40 で揃えた数。出どころは b⁻²⁰ + b^(−kf/2)）。出どころの形で運び、比べは主不等式の側へ。主張の変わる宣言の一覧から | KeyTheorems/PoincareMap/FixerBounds.lean:236、NearIsometry.lean:170、SecondMoment.lean:45 | 不等式は丸めない |
+| 89（3） | 同じ条件が、構造体の欄と、それを述べ直した補題の両方に在る：`log_N_mem_levelWindow`／`log_N_mem`、`towerDeg_le_card_bPlaces_mul_log_natB`／`towerDeg_le_card_bPlaces_mul`、`weight_eq`（rfl）。欄を、`logB`・段 4 の `M` で述べられる形にして、補題を外す（段の順の制約で出来ないものは、その旨を） | MainProof/Data/Defs.lean:353 ほか | 同じ対象を二通りで書かない |
+| 90（4） | 重さが二通り：`weight := placeWeight …` と `offWeight := a / natX₁`。一つの式に | WeightScales | 同じ対象を二通りで書かない |
+| 91（15） | 同じ対象の二通り：(i) `heckeReciprocalProd` と、`normalizedLiftVolumeReciprocal` の中の `let heckeReciprocal`。(ii) `scaledBlockPeriodCoefficient` と、補題の結論に直に書いた式。(iii) `translatedProjectedMap` と、`exists_few_translates_finrank_map_ge` の結論に直に書いた写像。定義の方で書く | VolumeReciprocal.lean:72、FinalRestriction.lean、TheoremB.lean | 同じ対象を二通りで書かない |
+| 92（16） | 同じ 5 行の証明が二か所（#64 の後の、`formLiftWithLevelIndex` のスカラーの移動）。一行の補題に | ChainPeriods.lean:114、FirstLiftPeriod.lean | 重複 |
+| 93（11） | private になったが、文書が証明の段として引く宣言：`span_integral_at_primes_with_short_projected_normSq_le`（定理 A(a) の段）、`normDet_sq_eq_baseFactor_mul_prod_of_rallis`（(H1) の要）、`neg_add_chainVolumeFiniteBound_eq`、`ramifiedLocalSourceModuleAt_eq_upIntegral`。公開に戻す | Spanning.lean:95 ほか | 文書が引く宣言は公開 |
+| 94（23） | `h_res`（`c • restrictToY ψ = B ψ(diag)`）を、データの定理の中で出している。`restrictToY` の側の補題に | SeesawIdentity | 小さい |
+
+**署名の案を、先に出してほしいもの（直し方が一つに決まらない）**
+
+| # | 何を考えるか | 場所 |
+|---|---|---|
+| 95（5） | 段 1（`TowerRanks`）に `0 < natX` が無く、`exp_logX` が段 3 からしか成り立たない。k の引き算が正確であること（`r_add_one`）も、段 5 の補題。段 1 に x ≥ 1 を置けば、段 1 で言える | TowerRanks、AdmissibleData.r_add_one |
+| 96（13） | E_pair（`mainPairInverseRatioLogError`）が、無限素点の分と有限素点の分にまたがる。#49 の後は、分けて使っている。二つの定義に分けるか、比べの側で開くか | CriticalPairs.lean:298 |
+| 97（20） | 「良いひねり」が、二つの述語の組で書いて在る。一つの述語に | GoodTwists |
+| 98（14） | 段の貼り合わせの指数 gl_j が、七つの数を入れた長い当てはめ。数を束ねた定義に（文書の定義に、式で書けるように） | ComparisonOperatorFamily.lean:259 |
+| 99（12） | 打ち消しの回り道：系は、共体積の形の結論から h_product を作り直して、打ち消しの補題に入れる。打ち消しの補題の、z の二つの仮定は le_rfl で埋めている。格子の定理の入口を、無限・有限の二つの欄で受ける形にし、z の欄を外せるか | TotalRemainderOfShortFamily.lean、ShortFamilyBound.lean:76 |
+| 100（21） | #Φ_a を掛けない、素点ごとの形 m(s_∞(a) − s_main) − a log p_N ≤ 32a log b の宣言が無い。局所の形を宣言に | CompositeLiftBounds.lean:86 |
+
+今回は出さないもの：数・使い道で付いた名前（表の 10。名前の直しの回で、まとめて）、積公式と Mathlib（表の 19。#71 で、自前の補題を残すと決めた）、150 行の証明（表の 24。速さの一覧の側）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
