@@ -8,7 +8,7 @@
 <h2 id="sec:MI-tool"><span class="secno" data-lv="1">4.2</span> 積公式と、抽象的な形</h2>
 <p><span class="anchor"></span><span class="anchor" id="part:framework"></span></p>
 <p>証明の道具は、積公式一つである。この節では、まず、積公式の補題と、その使い方（上界の和は、負になれない）、階乗の絵を見る。次に、主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張（抽象的な形）として述べる：設定と定義（<a class="ref" href="#sec:MI-abstract">4.2.2</a>。体積、共体積、小行列式のノルムと指数）、理想の形（<a class="ref" href="#sec:MI-picture">4.2.3</a>。格子の絵、測る一つの数 <span class="math inline">\(W\)</span>、正確な形）、現実の形（<a class="ref" href="#sec:MI-abstract-partial">4.2.4</a>。格子の定理と打ち消しの補題、格子の定理の二つの補題（芯、一つの <span class="math inline">\(\iota\)</span> での評価）、主不等式が出る理由）。最後に、Lean での形（<a class="ref" href="#sec:MI-abstract-lean">4.2.5</a>。四つの層）を置く。定理と補題の証明は、<a class="ref" href="sec-assembly-lattice-proof.html#sec:assembly-lattice-proof">12.1</a>。抽象的な形に、具体的な対象を入れる所は、<a class="ref" href="part-claims.html#part:claims">7</a> の頭の <a class="ref" href="sec-MI-application.html#sec:MI-application">7.1</a>、組み立ての段は <a class="ref" href="part-build.html#part:build">8</a> の <a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">8.3</a>、Lean の証明に沿った計算は <a class="ref" href="sec-MI-proof.html#sec:MI-proof">12.3</a> に置く。</p>
-<h3 id="zztok1016zz-積公式上界の和は負になれない"><span class="secno" data-lv="2">4.2.1</span> 積公式：上界の和は、負になれない</h3>
+<h3 id="zztok1020zz-積公式上界の和は負になれない"><span class="secno" data-lv="2">4.2.1</span> 積公式：上界の和は、負になれない</h3>
 <p><span class="anchor" id="sec:MI-product-formula"></span></p>
 <div class="env thm" data-num="4.2.1" id="lem:C-rational"><p class="env-head"><span class="env-name">補題 4.2.1</span><span class="env-title">（積公式：すべての素点で抑えた、<span class="math inline">\(0\)</span> でない数）</span></p>
 <p><span class="anchor" id="lem:MI-product"></span></p>
@@ -48,7 +48,7 @@
 <li><p><strong>両方を、積公式で合わせて、初めて、素数についての和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> が、大きさ <span class="math inline">\(s_\infty\)</span> と比べられる。</strong>知りたい量（素数の分布）は、<span class="math inline">\(p\)</span> 進の側に入っていて、それを取り出す相手が、無限素点の側の大きさである。</p></li>
 </ul>
 </div>
-<h3 id="zztok1043zz-抽象的な形設定"><span class="secno" data-lv="2">4.2.2</span> 抽象的な形：設定</h3>
+<h3 id="zztok1047zz-抽象的な形設定"><span class="secno" data-lv="2">4.2.2</span> 抽象的な形：設定</h3>
 <p><span class="anchor" id="sec:MI-abstract"></span></p>
 <p>主不等式の証明の骨組みを、保型形式もテータも出てこない、ひねり付きの格子と、計量の付いたベクトル空間だけの主張として、取り出したものである。この枠組みの対象を、仮定を満たすように、結論が主不等式になるように、実際に作ることが、証明の中身である。<strong>Lean に在る</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L23"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_span_eq_top</code></a> と、打ち消しの補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L74"><code>ProductFormula.TwistedLattice.mul_sub_le_of_placewise_logBounds</code></a>。<a class="ref" href="#sec:MI-abstract-lean">4.2.5</a>）。</p>
 <ul>
@@ -90,7 +90,7 @@
 <div class="env ex" data-num="4.2.9" id="int:index-why"><p class="env-head"><span class="env-name">解釈 4.2.9</span><span class="env-title">（指数を、述語でなく量で持つ理由）</span></p>
 <p> 積公式の補題が使うのは、ひねり一つ分だけである（補題 <a class="ref" href="#lem:C-product">4.2.16</a>）。そこで、ひねり一つごとに、座標の行列の、最大の小行列式のノルム <span class="math inline">\(N_\iota\)</span> を取る：存在が無く、式で決まる数である（もとのコードの、存在を含む述語との比べは、付録 <a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>）。源の側の余長（<span class="math inline">\(\mathrm{coN}_\iota\)</span>。定義 <a class="ref" href="sec-six-claims.html#def:index-colength">7.3.18</a>。基底があれば基底で実現される：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/CoordinateMinors.lean#L132"><code>ProductFormula.colengthNorm_eq_coordinateAllMinorNorm_basis</code></a>）と、源の加群の余長が <span class="math inline">\(p^{\mathrm{colen}_p}\)</span> を割ること（定義 <a class="ref" href="sec-stateAb.html#def:colength">15.1.1</a>）は、まだ、行列の存在の形である。 <strong>基底を取る定義との比べ</strong>（書き手の見立て。Lean では確かめていない）<strong>。</strong>同じ数を定める、もう一つの自然な仕方は、基底を取るものである：<span class="math inline">\(\Lambda_\iota(\mathfrak{c})\)</span> と、<span class="math inline">\(y\)</span> の張る空間 <span class="math inline">\(\langle y\rangle\)</span> の共通部分の基底 <span class="math inline">\(b\)</span> を取り、<span class="math inline">\(y = g\,b\)</span> と書いて、<span class="math inline">\(|\iota(\det g)|_p\)</span> を取る（付値環の上で、<span class="math inline">\(\mathcal{O}_\iota^{N}\)</span> と部分空間の共通部分は、直和因子になる自由加群、という事実を使う）。Lean は、基底を取らず、座標の行列の、小行列式の最大を取った。<span class="math inline">\(\Lambda_\iota(\mathfrak{c})\)</span> が、座標の格子 <span class="math inline">\(\mathcal{O}_\iota^{J}\)</span> の直和因子なら、二つは同じ数になるはずである（最大の小行列式を実現する列を選ぶと、その逆行列が、整な側へ運ぶ行列になる）。この見方では、<span class="math inline">\(N_\iota(\mathfrak{c}; y)\)</span> は、<span class="math inline">\(y\)</span> が、整な基底から、どれだけずれているかを、行列式の大きさで測った数である。小行列式の形は、基底の存在を示さなくてよい分、定義が軽い。当てはめ（章 <a class="ref" href="part-claims.html#part:claims">7</a>）で、<span class="math inline">\(T_\psi(y)\)</span> が、行き先の空間の、数体の上の構造について有理的かは、確かめていない（有理的なら、この数は、<span class="math inline">\(p\)</span> 進体の整数環の上の、普通の長さから決まる）。</p>
 </div>
-<h3 id="zztok1083zz-理想の形短いベクトルと共体積の大きい格子"><span class="secno" data-lv="2">4.2.3</span> 理想の形：短いベクトルと、共体積の大きい格子</h3>
+<h3 id="zztok1087zz-理想の形短いベクトルと共体積の大きい格子"><span class="secno" data-lv="2">4.2.3</span> 理想の形：短いベクトルと、共体積の大きい格子</h3>
 <p><span class="anchor" id="sec:MI-picture"></span><span class="anchor" id="sec:MI-abstract-ideal"></span></p>
 <div class="env ex" data-num="4.2.10" id="int:MI-lattice"><p class="env-head"><span class="env-name">解釈 4.2.10</span><span class="env-title">（格子の言葉で言うと（絵））</span></p>
 <p> （書き手の絵である。）主不等式の証明は、数の幾何の形をしている：<strong>共体積の大きい格子の中に、短いベクトルは、独立には、そう多く取れない。</strong>舞台は、目標の空間 <span class="math inline">\(\mathcal{T}\)</span>（<span class="math inline">\(\dim\mathcal{T}\)</span> 次元）を、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> で送った先である。</p>
@@ -207,7 +207,7 @@
 </tbody>
 </table></div>
 </div>
-<h3 id="zztok1120zz-現実の形短いベクトルが基底に足りない"><span class="secno" data-lv="2">4.2.4</span> 現実の形：短いベクトルが、基底に足りない</h3>
+<h3 id="zztok1124zz-現実の形短いベクトルが基底に足りない"><span class="secno" data-lv="2">4.2.4</span> 現実の形：短いベクトルが、基底に足りない</h3>
 <p><span class="anchor" id="sec:MI-abstract-partial"></span><span class="anchor" id="sec:C-lattice"></span></p>
 <p><strong>理想の形は、そのままでは実現できない。</strong>(H4) を満たす、<span class="math inline">\(V\)</span> の基底は、取れない。取れるのは、<span class="math inline">\(n &lt; \mathrm{dim}\)</span> 本の、一次独立な、短いベクトルだけである。そこで、残りの <span class="math inline">\(\mathrm{dim} - n\)</span> 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。少し複雑になるが、同じ仕組みで、不等式が出る。</p>
 <p><strong>仮定の変え方。</strong>(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、<span class="math inline">\(n\)</span> 本についての仮定に替え、補うベクトルの仮定を足す。Lean の定理（定理 <a class="ref" href="#thm:MI-short-family">4.2.12</a>）は、短さの代わりに族の共体積を取り、<span class="math inline">\(\mathrm{Main}\)</span> などの消える数を開かない一般の形で、消える数の打ち消しは、別の補題（補題 <a class="ref" href="#lem:MI-placewise-cancel">4.2.13</a>）が行う。定理の (1)〜(6) と、理想の形の表の対応、二つを合わせた剰余の評価は、定理の後の解釈 <a class="ref" href="#int:MI-short-family">4.2.14</a>。</p>
@@ -293,7 +293,7 @@
 <li><p>設計 3：残る項が <span class="math inline">\(m\)</span> 倍になり、誤差は <span class="math inline">\(m\)</span> 倍にならないように、持ち上げを <span class="math inline">\(m\)</span> 本つなぐ（<span class="math inline">\(1/m \approx x^{-1/2}\)</span> の節約。<a class="ref" href="sec-MI-m.html#sec:MI-m-deeper">9.4.2</a>）。</p></li>
 </ul>
 </div>
-<h3 id="zztok1185zz-lean-に在るもの四つの層"><span class="secno" data-lv="2">4.2.5</span> Lean に在るもの：四つの層</h3>
+<h3 id="zztok1189zz-lean-に在るもの四つの層"><span class="secno" data-lv="2">4.2.5</span> Lean に在るもの：四つの層</h3>
 <p><span class="anchor" id="sec:MI-abstract-lean"></span></p>
 <p>現実の形（<a class="ref" href="#sec:MI-abstract-partial">4.2.4</a>）の定理と補題が、Lean に在る（<span class="src">NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean</span>、<span class="src">NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean</span>）。Lean での重ねを「層」と呼ぶ（組み立ての「六つの段」（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">8.3</a>）とは別）。もとのコードの定理 C との関係は、付録 <a class="ref" href="sec-app-changes.html#sec:app-changes">A.2</a>。</p>
 <div class="env ex" data-num="4.2.19" id="int:MI-lean-layers"><p class="env-head"><span class="env-name">解釈 4.2.19</span><span class="env-title">（Lean の四つの層と、抽象的な形の対応）</span></p>

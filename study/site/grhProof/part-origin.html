@@ -8,7 +8,7 @@
 <h2 id="part:origin"><span class="secno" data-lv="1">A.3</span> 発想の経緯</h2>
 <p><span class="anchor"></span><span class="anchor" id="sec:design-origin"></span></p>
 <p class="note"><strong>確かさ。</strong>証明の著者 Levent Alpöge が、X に書いた投稿（<code>https://x.com/__alpoge__/status/2127854463473815749</code>。くだけた調子の文章）を、利用者が示した。書き手は、貼られた本文を読んだ（ページ自体は、開いていない）。「著者の言葉」は、その要約と、短い引用である。「この文書との対応」は、書き手の読みで、著者が、そう言っているのではない。読み切れなかった所は、最後に書く。</p>
-<p><strong>著者の言葉</strong>（要約）。</p>
+<p><strong>著者の言葉</strong>（投稿の要約と、短い引用。書き手の当てはめは、ここには入れず、次の「この文書との対応」に分けて書く）。</p>
 <ol class="ol-arabicparen">
 <li><p><strong>持ち上げの本数が <span class="math inline">\(\sqrt{x}\)</span> であることは、強制される。</strong>“Square root many is simply forced so in a literal reading not even an idea (provided one can get the parameters to work out)”。強調したかったのは、心理的な驚きの方である：テータ持ち上げの本数が、変数で、しかも冪である（“a variable, hell a freaking power, number of theta lifts”）。</p></li>
 <li><p><strong>前の段階の試み。</strong>素数の和の関数を、<span class="math inline">\(\mathrm{GL}_5\)</span> の六重被覆の上のテータ（「メビウスは保型的」）と、ポアンカレ級数の内積に書き、コーシー・シュワルツを使う証明があった。一つめのノルムは易しく、二つめを、ミラボリック部分群を通して、階数 <span class="math inline">\(2\)</span>（か <span class="math inline">\(3\)</span>）の格子についての和に整理する。その線で、<span class="math inline">\(9/10\)</span> くらいまでは、自然に行ける。しかし、それは「ハッセのために戦うダヴェンポート」のようなもので、最後まで、その線で戦う気は無かった。</p></li>
@@ -17,7 +17,8 @@
 <li><p><strong>ステパノフ型の行列式。</strong>残ったのは、「生まれつき保型的な」ステパノフ型の行列式（“a relevant ‘natively-automorphic’ … Stepanov-style determinant”）で、だから、失敗する可能性は無い、と思った。</p></li>
 <li><p><strong>符号と、整性。</strong>ヴェイユやドリーニュの定理の、簡単な証明は、左辺の符号が一つ分かれば済む（あるいは、単数根の整性）。その「符号が定まること」「整性」を、正則性として解釈した。関数体では、ラフォルグを通して、保型的になるが、ここでは、全部を、保型の世界でやる必要があると考えた。</p></li>
 </ol>
-<p><strong>この文書との対応</strong>（書き手の読み）。</p>
+<p><strong>この文書との対応</strong>（書き手の推測。Lean からは確かめられない）。左の欄は著者の言葉、右の欄は、書き手が、それに当てた、この文書の箇所である。著者は、この当てはめを述べていない（著者の <span class="math inline">\(\mathbf{1}_A\)</span>、<span class="math inline">\(\mathbf{1}_B\)</span>、<span class="math inline">\(O(2, n)\)</span>、「<span class="math inline">\(2\)</span> を持ち上げた」を、この文書の何に当てるかも、書き手の推測）。右の欄の数学そのものは、引いた箇所で Lean と照らしてある。</p>
+<p><strong>字の断り。</strong>著者の <span class="math inline">\(W(\mathbf{1}_A + 2\,\mathbf{1}_B)\)</span> の <span class="math inline">\(W\)</span> は、ヴェイユの明示公式の汎関数（書き手の読み）で、主不等式で測る一つの数 <span class="math inline">\(W = F(1)\cdot\det(\cdots)\)</span>（<a class="ref" href="sec-MI-product.html#sec:MI-product">7.2</a>）とは、別の物である。字が同じなのは、偶然である（Lean には、明示公式もヴェイユの汎関数も無い）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:94%;">
 <colgroup>
@@ -26,8 +27,8 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">著者の言葉</th>
-<th style="text-align: left;">この文書で調べたこと</th>
+<th style="text-align: left;">著者の言葉（引用・要約）</th>
+<th style="text-align: left;">書き手が当てた、この文書の箇所（推測）</th>
 </tr>
 </thead>
 <tbody>
@@ -37,7 +38,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">ステパノフ型の行列式</td>
-<td style="text-align: left;">グラム行列式を含む数 <span class="math inline">\(W \ne 0\)</span> を、各素点で上から抑え、積公式で、「上界の和は、負になれない」（解釈 <a class="ref" href="sec-MI-tool.html#int:MI-productidea">4.2.3</a>、<a class="ref" href="sec-MI-product.html#sec:MI-product">7.2</a>）</td>
+<td style="text-align: left;">グラム行列式を含む数 <span class="math inline">\(W \ne 0\)</span>（著者の <span class="math inline">\(W\)</span> とは別物）を、各素点で上から抑え、積公式で、「上界の和は、負になれない」（解釈 <a class="ref" href="sec-MI-tool.html#int:MI-productidea">4.2.3</a>、<a class="ref" href="sec-MI-product.html#sec:MI-product">7.2</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">二つの区間 <span class="math inline">\(A\)</span>、<span class="math inline">\(B\)</span> に、重みの付いた試験関数</td>

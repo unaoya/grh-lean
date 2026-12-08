@@ -1104,7 +1104,7 @@ $-\nu$ のマイナスのため、「$\nu \equiv 1$」が「$\Phi_b \equiv -1$�
 %% END 2FJY
 
 %% BLOCK id=K520 kind=interp role=main topic=smain-reading
-%%   lean=mainPrimeSum,chowlaSelbergConst
+%%   lean=mainPrimeSum,chowlaSelbergConst,mean_weightedPrimeSum_eq_mainPrimeSum_add_mean_remainder
 %%   uses=9RF9,2FJY,7BLG,3ZV3 basis=hand-calc collated=snap-20261207-7
 \begin{interpretation}[$s_{\mathrm{main}}$ は、平均の主項]\label{int:MI-excess-shift}
 \textbf{$\tau$ は、ずらしである。}一般には、和を、行き先の素点 $\tau' = \mathrm{pl}(-\nu)\tau$ で分ける：
@@ -1121,7 +1121,7 @@ $\tfrac1f\sum_{\tau'}\log w(\tau') = \log\bar{w}$ は、重さの幾何平均の
 \[
   \#\Phi_a\,s_{\mathrm{main}} \;=\; a\Bigl(\#\Phi_a\bigl(\log x_1 + c_{d,1}\bigr) + \#\Phi_b\,\frac{\log x - \log x_1}{\varphi(q_0)}\Bigr)
 \]
-は等式で（式~\eqref{eq:rem-smain} の $T = \Phi_b$ の場合）、右辺が $\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項（式~\eqref{eq:rem-sfin} の二つめの括弧）である。$\Phi$ の全体での平均も、等式で書ける（書き手の計算。Lean に、この形の補題は無い。導き方は注意~\ref{rem:smain-averages}）：
+は等式で（式~\eqref{eq:rem-smain} の $T = \Phi_b$ の場合）、右辺が $\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項（式~\eqref{eq:rem-sfin} の二つめの括弧）である。$\Phi$ の全体での平均も、等式で書ける（Lean の補題 \lean{ThetaFunction.mean_weightedPrimeSum_eq_mainPrimeSum_add_mean_remainder}。導き方は注意~\ref{rem:smain-averages}）：
 \[
   \frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;=\; s_{\mathrm{main}} \;+\; \frac{a}{f}\sum_{\tau' \in \Phi}R_{d,1}\bigl(a/w(\tau')\bigr) .
 \]
@@ -1241,7 +1241,7 @@ Lean のコードで確かめたことを、次に並べる。
 %%   lean=exists_prime_modEq_one_log_mem_Icc,IsLargeScale.exists_isAdmissibleData uses=CC54
 %%   basis=reading collated=snap-20261205-3
 \begin{remark}[素性]
-既知の道具の組み合わせである。命題は \src{MainProof/Data/Existence.lean}、その下の存在の補題（\lean{IsLargeScale.exists_isAdmissibleData}）は \src{AutomorphicTheory/ThetaFunction/CMConstants/AdmissibleDataExistence.lean} に在る。使う既知の結果は、Behrend 型の集合（Lean の注釈による：``Known result: Behrend's construction for several equations at once.'' Shapira, Acta Arith.\ 2006、Behrend, PNAS 32, 1946、Alon--Shapira 2006 の Lemma 4.1（プレプリントの番号））と、算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem_Icc}。Lean の注釈による：``It is a consequence of the Siegel--Walfisz theorem.'' Montgomery--Vaughan Cor.~11.19）、$K$ の類群での鳩の巣論法、二平方和。証明は \ref{sec:app-exists}、材料ごとの補題は、その節の表（主張だけ）。
+既知の道具の組み合わせである。命題は \src{MainProof/Data/Existence.lean}、その下の存在の補題（\lean{IsLargeScale.exists_isAdmissibleData}）は \src{AutomorphicTheory/ThetaFunction/CMConstants/AdmissibleDataExistence.lean} に在る。使う既知の結果は、Behrend 型の集合（Lean の注釈による：``Source: known. Behrend's construction for several equations at once'' Shapira, Acta Arith.\ 2006、Behrend, PNAS 32, 1946、Alon--Shapira 2006 の Lemma 4.1（プレプリントの番号））と、算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem_Icc}。Lean の注釈による：``It is a consequence of the Siegel--Walfisz theorem.'' Montgomery--Vaughan Cor.~11.19）、$K$ の類群での鳩の巣論法、二平方和。証明は \ref{sec:app-exists}、材料ごとの補題は、その節の表（主張だけ）。
 \end{remark}
 %% END 8AFS
 
@@ -1697,14 +1697,18 @@ $E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。類 $d_0$
 %% BLOCK id=27WD kind=interp role=summary topic=criterion-views
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[誤差項を直接評価する、という向き]\label{int:direct}
-「誤差項を直接評価して、零点が無いことを出す」向きは、同値の片側として古典的で、リーマン予想への攻め方として昔からある：素数定理の初等的証明（Selberg、Erdős 1949。Lean の注釈には無い）、ゲルフォント–シュニレルマンの方法（次数 $n$ の整数係数の多項式 $\mathsf{P}$ について $\int_0^1 \mathsf{P}$ の分母は $\mathrm{lcm}(1,\dots,n+1) = e^{\Psi(n+1)}$ を割り、$0$ でなければ $|\int_0^1 \mathsf{P}| \ge e^{-\Psi(n+1)}$。大きさと割り切れ方の比較からチェビシェフ型の評価）、有限体上の曲線のリーマン予想の Stepanov–Bombieri の証明（点の個数を補助多項式で直接評価）。主不等式の証明も、大きさと割り切れ方を比べる型である：一つの数 $W \ne 0$ について、積公式の各項（無限素点での大きさ、有限素点での割り切れ方）を、互いにうまく打ち消し合うように上から評価し、積公式から「上界の和は負になれない」ことを使って不等式を出す。上から評価する短いベクトルの側が上界の側（\ref{part:A}、\ref{part:Ab}、\ref{part:B}）、体積の逆数の側が下界の側（\ref{part:C} と \ref{part:twists}）である（\ref{part:story}）。
+\textbf{Lean の注釈が挙げる先例。}主不等式のファイルの注釈は、``Earlier bounds for sums over primes by size against divisibility''（大きさと割り切れ方を比べて、素数の和を抑えた、以前の結果）として、Pritsker、Granville--Stark、Bombieri、van Frankenhuijsen の四つを挙げる（Lean の注釈による。題と年は、直後の注意~\ref{rem:MI-literature}）。四つの位置づけを説明する文は、注釈に無い。
+
+\textbf{書き手の補足}（ここの三項は、Lean の注釈には無い。書き手が添えた）。「誤差項を直接評価して、零点が無いことを出す」向きは、同値の片側として古典的で、リーマン予想への攻め方として昔からある。(1) 素数定理の初等的証明（Selberg、Erdős 1949）。(2) ゲルフォント--シュニレルマンの方法（注釈が挙げる Pritsker の論文の題にある方法）：次数 $n$ の整数係数の多項式 $\mathsf{P}$ について $\int_0^1 \mathsf{P}$ の分母は $\mathrm{lcm}(1,\dots,n+1) = e^{\Psi(n+1)}$ を割り、$0$ でなければ $|\int_0^1 \mathsf{P}| \ge e^{-\Psi(n+1)}$。大きさと割り切れ方の比較から、チェビシェフ型の評価が出る。(3) 注釈が挙げる Bombieri の報告は、題に ``(d'après S. A. Stepanov)'' と付く、ステパノフの方法の解説で、有限体上の曲線のリーマン予想を、点の個数を補助多項式で直接評価して示す（Lean の別の注釈、\src{KeyTheorems/HeckeColength/ElementaryDivisorTheorem.lean} は、重複度つきの根の数え上げを ``as in Stepanov's method'' と言って、同じ報告を引く）。
+
+\textbf{主不等式との対応}（書き手の読み）。注釈の言う ``size against divisibility'' は、主不等式の証明の型でもある：一つの数 $W \ne 0$ について、積公式の各項（無限素点での大きさ、有限素点での割り切れ方）を、互いにうまく打ち消し合うように上から評価し、積公式から「上界の和は負になれない」ことを使って不等式を出す。上から評価する短いベクトルの側が上界の側（\ref{part:A}、\ref{part:Ab}、\ref{part:B}）、体積の逆数の側が下界の側（\ref{part:C} と \ref{part:twists}）である（\ref{part:story}）。
 \end{interpretation}
 %% END 27WD
 
 %% BLOCK id=RNA6 kind=remark topic=criterion-views
-%%   basis=lean-statement collated=snap-20261205-3
-\begin{remark}
-\src{MainProof/MainInequality/MainInequality.lean} の注釈は、関連文献に Pritsker（ゲルフォント–シュニレルマンの方法と素数定理、2005）、Granville–Stark（2000）、Bombieri（Bourbaki 430、1973）、van Frankenhuijsen（2008）を挙げている。
+%%   basis=lean-statement collated=snap-20261208-1
+\begin{remark}\label{rem:MI-literature}
+\src{MainProof/MainInequality/MainInequality.lean}（:214〜220）の注釈「Relation to the literature」の全文：``Earlier bounds for sums over primes by size against divisibility: Pritsker, The Gelfond--Schnirelman method in prime number theory, 2005; Granville--Stark, ABC implies no Siegel zeros for L-functions of characters with negative discriminant, 2000; Bombieri, Counting points on curves over finite fields, Sém.\ Bourbaki 430, 1973; van Frankenhuijsen, The Riemann hypothesis for function fields over a finite field, 2008.''
 \end{remark}
 %% END RNA6
 
@@ -1842,7 +1846,7 @@ Mathlib の \texttt{RiemannHypothesis} が成り立つ。
 事実 & 使う所 & 注釈の言い方と文献 & 置き場所 \\
 \midrule
 主不等式 & 系~\ref{cor:Rx} & 主不等式の証明（\ref{part:assembly}〜\ref{part:design}、\ref{sec:MI-ground}〜\ref{part:aux}） & New \\[2pt]
-Behrend 型の構成 & データの存在（命題~\ref{prop:exists}） & ``Known result: Behrend's construction for several equations at once.'' Shapira, Acta Arith.\ 2006（after Behrend, PNAS 32, 1946）; Alon--Shapira (2006), Lemma 4.1（プレプリントの番号） & New \\[2pt]
+Behrend 型の構成 & データの存在（命題~\ref{prop:exists}） & ``Source: known. Behrend's construction for several equations at once'' Shapira, Acta Arith.\ 2006（after Behrend, PNAS 32, 1946）; Alon--Shapira (2006), Lemma 4.1（プレプリントの番号） & New \\[2pt]
 類群の鳩の巣、二平方和 & データの存在 & 文献は注釈に無い & New \\[2pt]
 素数の窓（定理~\ref{thm:prime-window}） & データの存在 & ``Known result: \dots\ It is a consequence of the Siegel--Walfisz theorem. Only one prime is found, in a long window, \dots'' MV Cor.~11.19 & 主題別 \\[2pt]
 固定した円板での $L$ 関数の上界（補題~\ref{lem:disc-bound}） & 素数の窓の入力（補題~\ref{lem:near-one}） & ファイルの注釈 ``Known result: the transformation formula and the Mellin transform of the theta series of a Dirichlet character.'' Davenport; MV ch.~10 & Lib \\[2pt]
@@ -6834,7 +6838,7 @@ $-1\le-1/2+6\delta\le0$ なので、$y\ge2$ なら $x^{-1/2+6\delta}=\lfloor y\r
 %% END 7BLG
 
 %% BLOCK id=3ZV3 kind=remark topic=rem-identity
-%%   lean=card_mul_weightedLogMean_of_two_values,sum_lambdaKResidueClass_mul_posPart uses=7BLG,6EAG,YV01,K520
+%%   lean=card_mul_weightedLogMean_of_two_values,sum_lambdaKResidueClass_mul_posPart,mean_weightedPrimeSum_eq_mainPrimeSum_add_mean_remainder uses=7BLG,6EAG,YV01,K520
 %%   basis=hand-calc collated=snap-20261207-7
 \begin{remark}[$s_{\mathrm{main}}$ を、$\Phi_a$ の上と $\Phi$ の全体で平均する]\label{rem:smain-averages}
 \textbf{(1) $\Phi_a$ の上：Lean の等式。}式~\eqref{eq:rem-smain} は、非公開の補題 \lean{card_mul_weightedLogMean_of_two_values} の結論（その $f_0$ が $\varphi(q_0)$、定数 $c$ が $c_{d,1}$）そのものである。データ（解釈~\ref{int:MI-remeq-data}：$T=\Phi_b$、$\tilde w=w$）では
@@ -6843,7 +6847,7 @@ $-1\le-1/2+6\delta\le0$ なので、$y\ge2$ なら $x^{-1/2+6\delta}=\lfloor y\r
 \]
 で、右辺は、式~\eqref{eq:rem-sfin} の主項の部分、つまり $\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)$ の主項である。解釈~\ref{int:MI-excess-shift} の「$\Phi_a$ での平均の主項」は、この等式のこと。
 
-\textbf{(2) $\Phi$ の全体：書き手の計算}（Lean に、この形の補題は無い）。$\nu$ を止めると、$\tau\mapsto\mathrm{pl}(-\nu)\tau$ は $\Phi$ の全単射である（$\nu$ が $q_1$ と素でなければ恒等写像。段 3 の約束）。だから、行き先 $\tau'=\mathrm{pl}(-\nu)\tau$ で数え直して
+\textbf{(2) $\Phi$ の全体：Lean の等式。}\lean{ThetaFunction.mean_weightedPrimeSum_eq_mainPrimeSum_add_mean_remainder}（\src{AutomorphicTheory/ThetaFunction/NumberTheory/PrimeSums/PrimeSumRemainder.lean}:355）が、下の等式を、一般の重さ $\tilde w$ で述べる（$s_{\mathrm{main}}$ の $f$ の欄に $\#\Phi$ を入れた形）。下の導き方は、その証明（行き先 $\tau'$ で数え直してから、段 5 の式を使う）と同じ筋である。$\nu$ を止めると、$\tau\mapsto\mathrm{pl}(-\nu)\tau$ は $\Phi$ の全単射である（$\nu$ が $q_1$ と素でなければ恒等写像。段 3 の約束）。だから、行き先 $\tau'=\mathrm{pl}(-\nu)\tau$ で数え直して
 \[
   \sum_{\tau\in\Phi}s_{\mathrm{fin}}(a,\tau) = \sum_{\tau'\in\Phi}\ \sum_{1\le\nu\le a}\Lambda_K(\nu)\bigl(a/\nu - \tilde w(\tau')\bigr)_+ .
 \]
@@ -19138,7 +19142,7 @@ $c_1$ & $\mathrm{Re}\,G_1(1) = -1 - C$（$= c_{d,1}$） & \ref{def:quantities} &
 \begin{itemize}[leftmargin=*,nosep]
 \item $d$：素数（$K = \mathbb{Q}(\sqrt{-d})$）。目標の次元は $\dim\mathcal{T}$（式の中では $\mathrm{dim}$。\ref{def:target} の断り）で、$d$ では書かない。\ref{part:C} 以降では、射影の分母 $d_p$、$d = (d_p)_p$ もある。
 \item $w$：重さ $w(\tau)$ と、$E$ の有限素点 $w$（$w \in P_N$、$w \mid \pi_M$）。重さの幾何平均は $\bar{w}$、素点の共役は $w^c$。
-\item $W$：積公式の数 $W$、補助の空間 $W_j$、重さの和 $W_{i,\iota}$（添字の形で別）。\ref{part:B} のベッセル関数 $W$、$W^\flat$、$\rho_W$ は、その章の中だけ。補題~\ref{lem:rem} の重さは $\tilde w$。
+\item $W$：積公式の数 $W$、補助の空間 $W_j$、重さの和 $W_{i,\iota}$（添字の形で別）。\ref{part:B} のベッセル関数 $W$、$W^\flat$、$\rho_W$ は、その章の中だけ。補題~\ref{lem:rem} の重さは $\tilde w$。付録の「発想の経緯」（\ref{sec:design-origin}）で引く著者の $W(\mathbf{1}_A + 2\,\mathbf{1}_B)$ は、ヴェイユの汎関数で、積公式の数 $W$ とは別物。
 \item $t$：$t = 5r$。窓の補題の尺度は $h$（\ref{sec:main-to-rh}、\ref{sec:app-window}）。$h$ は、ほかに、列の高さ、点 $h \in G(Y_m)$、$h_2 = \Delta/2$ にも使う。線形形式は $l$（\ref{def:poincare}）、平行移動の集合は $\mathfrak{t} \subset \bar{\mathsf G}$（\ref{sec:MI-inputs}）、$\bar{\mathsf G}$ の元は $s$、$s'$。\ref{part:B} の充填データの群は $\bar{\mathsf G}_{\mathfrak F}$ と書いて、$\bar{\mathsf G}$ と分ける（Lean では別の型で、同型。定義~\ref{def:PM-groups}）。
 \item $\ell$：長さの上界と、行の長さ $\ell_{\tau,i}$、素数ごとの余長 $\ell_p$。
 \item $\lambda$：目標への写像のスケール（定義~\ref{def:maps}）。添字の付いた $\lambda_{d,q}$ は重み（定義~\ref{def:lambda}）、$\lambda_p$ は良いひねりの局所の損（定義~\ref{def:C-localexp}）、$\lambda_X$ は \ref{part:B} の数。\ref{part:A} の補題の中では、$\lambda_1$、$\lambda_2$ を行の長さ、$\lambda$ を図形にも使う（その補題の中だけ）。持ち上げの写像は $\mathrm{lf}$、点の移動は $r_i$、$r_{s,t}$。
@@ -19301,7 +19305,7 @@ $c_1$ & $\mathrm{Re}\,G_1(1) = -1 - C$（$= c_{d,1}$） & \ref{def:quantities} &
 
 %% BLOCK id=M7ZR kind=prose role=main topic=ap-author-words
 %%   basis=reading
-\textbf{著者の言葉}（要約）。
+\textbf{著者の言葉}（投稿の要約と、短い引用。書き手の当てはめは、ここには入れず、次の「この文書との対応」に分けて書く）。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{持ち上げの本数が $\sqrt{x}$ であることは、強制される。}“Square root many is simply forced so in a literal reading not even an idea (provided one can get the parameters to work out)”。強調したかったのは、心理的な驚きの方である：テータ持ち上げの本数が、変数で、しかも冪である（“a variable, hell a freaking power, number of theta lifts”）。
 \item \textbf{前の段階の試み。}素数の和の関数を、$\mathrm{GL}_5$ の六重被覆の上のテータ（「メビウスは保型的」）と、ポアンカレ級数の内積に書き、コーシー・シュワルツを使う証明があった。一つめのノルムは易しく、二つめを、ミラボリック部分群を通して、階数 $2$（か $3$）の格子についての和に整理する。その線で、$9/10$ くらいまでは、自然に行ける。しかし、それは「ハッセのために戦うダヴェンポート」のようなもので、最後まで、その線で戦う気は無かった。
@@ -19314,14 +19318,16 @@ $c_1$ & $\mathrm{Re}\,G_1(1) = -1 - C$（$= c_{d,1}$） & \ref{def:quantities} &
 
 %% BLOCK id=LRPN kind=prose role=main topic=ap-origin-match
 %%   basis=reading
-\textbf{この文書との対応}（書き手の読み）。
+\textbf{この文書との対応}（書き手の推測。Lean からは確かめられない）。左の欄は著者の言葉、右の欄は、書き手が、それに当てた、この文書の箇所である。著者は、この当てはめを述べていない（著者の $\mathbf{1}_A$、$\mathbf{1}_B$、$O(2, n)$、「$2$ を持ち上げた」を、この文書の何に当てるかも、書き手の推測）。右の欄の数学そのものは、引いた箇所で Lean と照らしてある。
+
+\textbf{字の断り。}著者の $W(\mathbf{1}_A + 2\,\mathbf{1}_B)$ の $W$ は、ヴェイユの明示公式の汎関数（書き手の読み）で、主不等式で測る一つの数 $W = F(1)\cdot\det(\cdots)$（\ref{sec:MI-product}）とは、別の物である。字が同じなのは、偶然である（Lean には、明示公式もヴェイユの汎関数も無い）。
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}@{}}
 \toprule
-著者の言葉 & この文書で調べたこと \\
+著者の言葉（引用・要約） & 書き手が当てた、この文書の箇所（推測） \\
 \midrule
 $\sqrt{x}$ 本は、強制される & 二種類の誤差の釣り合い $\mathrm{rem}/(f\,a) \lesssim 1/m + m/x$。最小が $m = \sqrt{x}$（解釈~\ref{int:MI-m-balance}） \\[2pt]
-ステパノフ型の行列式 & グラム行列式を含む数 $W \ne 0$ を、各素点で上から抑え、積公式で、「上界の和は、負になれない」（解釈~\ref{int:MI-productidea}、\ref{sec:MI-product}） \\[2pt]
+ステパノフ型の行列式 & グラム行列式を含む数 $W \ne 0$（著者の $W$ とは別物）を、各素点で上から抑え、積公式で、「上界の和は、負になれない」（解釈~\ref{int:MI-productidea}、\ref{sec:MI-product}） \\[2pt]
 二つの区間 $A$、$B$ に、重みの付いた試験関数 & $\mathrm{rem}$ の形：$q_0$ を法として $1$ の類を $x$ まで、ほかを $x_1$ まで数えた和の、ずれ（解釈~\ref{int:MI-excess}） \\[2pt]
 テータ持ち上げが、$2$ を持ち上げた & 主不等式の左辺の $m$：長い行のずれが、$m$ 回数えられる（解釈~\ref{int:MI-m-gainside}）。「$2$ が $m$ になった」は、書き手の推測 \\[2pt]
 周期の行列式 & シーソーで運ぶベッセル周期（\ref{sec:seesaw}）と、その値を並べたグラム行列式 \\[2pt]
