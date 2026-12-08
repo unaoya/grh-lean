@@ -184,6 +184,7 @@
 | $\mu$、$\mu'$ | 定理 thm:jetsize の保型指標（重さ $e_\mu$、$e_{\mu'}$） | $a$、$b$ |
 | $n_{\mathrm{fr}}$ | $\varrho + 1$（枠のベクトルの本数。8・9・16 章） | $n$ |
 | $c_{\mathrm{ker}}$ | テータ核の尺度（正規化の定数。Lean の \texttt{normalizedThetaKernel} の引数 \texttt{c}。上の列では $\pi_M$。核の行列は $\mathcal{J}_{c_{\mathrm{ker}}\varpi_{\mathrm{jet}}}$）（2026-12-08） | $c$（共体積） |
+| $\mathrm{ks}$ | 核の行列の定義（def:jetmatrix）の中の、変数の尺度（任意の複素数。$F_{\mathrm{ks},\phi}$、$\mathcal{J}_{\mathrm{ks}}(\phi)$。Lean の \texttt{thetaKernel} の引数 \texttt{c}。正規化した核では $\mathrm{ks} = c_{\mathrm{ker}}\varpi_{\mathrm{jet}}$）（2026-12-08） | $c$（共体積）。$\varsigma$（$Y_j$ の型）、$\mathrm{sc}_v$（16 章の尺度）は使用済み |
 
 ## 8. 用語
 
